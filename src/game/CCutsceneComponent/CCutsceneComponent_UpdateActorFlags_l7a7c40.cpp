@@ -1,7 +1,7 @@
 // CCutsceneComponent's unit: finds the source's current entry (99999 when there is none) and passes
 // each actor, and the main actor, its flag for that entry (fn_71002334fc).
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"
 #include "game/UnkTU2661.h"
@@ -66,8 +66,8 @@ static inline void Update(UnkCutsceneActorRef_l7a7c40* e) {
     if (e->state == 1) {
         {
             UnkRefPtr r = fn_710023b580(e->values);
-            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&e->actor),
-                          reinterpret_cast<const base::UnkRefHandle*>(&r));
+            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&e->actor),
+                          reinterpret_cast<const base::CountedRef*>(&r));
         }
         e->state = 2;
     }

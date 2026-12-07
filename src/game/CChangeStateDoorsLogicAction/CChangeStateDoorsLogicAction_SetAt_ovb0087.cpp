@@ -5,7 +5,7 @@
 // assignment of the iterator's cached (index, element) value, which may own its pair or refer to the iterator's
 // (state 2). Names and layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CChangeStateDoorsLogicAction.h"
@@ -22,7 +22,7 @@ struct UnkDoorSetElem_ovb0087 {
     u32 list_flags;
     base::IAllocator* list_allocator;
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
     u32 field_0x40;
 
     UnkErasedVector* List() { return reinterpret_cast<UnkErasedVector*>(&list_data); }
@@ -42,7 +42,7 @@ struct UnkDoorSetElem_ovb0087 {
         owner.ptr = nullptr;
     }
     void Assign(const UnkDoorSetElem_ovb0087& other) {
-        const base::UnkRefHandle* src = &other.owner;
+        const base::CountedRef* src = &other.owner;
         fn_710031d208(&owner, src);
         field_0x30 = other.field_0x30;
         fn_710023b29c(List(), other.List());
@@ -83,7 +83,7 @@ struct UnkDoorSetVector_ovb0087 {
 void fn_7100a3b374(UnkDoorSetVector_ovb0087* self, const u32* index, const UnkDoorSetElem_ovb0087* value) {
     u32 i = *index;
     self->GrowTo(i);
-    const base::UnkRefHandle* src = &value->owner;
+    const base::CountedRef* src = &value->owner;
     UnkDoorSetElem_ovb0087* e = &self->data[i];
     fn_710031d208(&e->owner, src);
     e->field_0x30 = value->field_0x30;
@@ -96,7 +96,7 @@ void fn_7100a3b4e0(UnkDoorSetVector_ovb0087* self, const u32* index, UnkDoorSetE
     u32 i = *index;
     self->GrowTo(i);
     UnkDoorSetElem_ovb0087* data = self->data;
-    const base::UnkRefHandle* src = &value->owner;
+    const base::CountedRef* src = &value->owner;
     UnkDoorSetElem_ovb0087* e = &data[i];
     fn_710031d208(&e->owner, src);
     UnkErasedVector* list = value->List();

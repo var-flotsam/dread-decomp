@@ -2,7 +2,7 @@
 // its state machine for state 3; otherwise it plays the open animation and shield flags, notifies that it
 // opened, refreshes its two linked lights and registers itself. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CElectricReactionComponent.h"
@@ -63,7 +63,7 @@ struct UnkDoorLink_l8d8190 {
     u8 source[0x28];
     s32 state;                    // 0x28
     u8 pad_0x2c[4];
-    base::UnkRefHandle handle;    // 0x30
+    base::CountedRef handle;    // 0x30
     u8 pad_0x38[8];
 
     // The linked object, resolving the handle first if it is still pending.
@@ -71,7 +71,7 @@ struct UnkDoorLink_l8d8190 {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

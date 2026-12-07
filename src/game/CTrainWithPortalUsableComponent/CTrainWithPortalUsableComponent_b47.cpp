@@ -1,6 +1,6 @@
 // CTrainWithPortalUsableComponent unit (tools/tu_map.py): resolves the handle at +0x5a8 (source +0x578,
 // state +0x5a0) and gives the actor it names one of two timeline keys. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
 #include "base/UnkDestructors.h"
@@ -21,13 +21,13 @@ struct UnkLazyHandle_TrainB47 {
     u8 source[0x28];
     u32 state;
     u32 pad;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     bool Resolve() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

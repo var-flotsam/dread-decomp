@@ -11,7 +11,7 @@
 // names and the base are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/ReflectedValue.h"
 #include "types.h"
 
@@ -33,7 +33,7 @@ template <class T>
 struct CGameLink : UnkGameLinkBase {  // vtable g_unk_7101a20950
     u32 state;  // 0x30: 1 until resolved, then 2
     u8 pad_0x34[0x4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     virtual ~CGameLink() {
         if (base::UnkRefCounted* p = handle.ptr) {

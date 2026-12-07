@@ -2,7 +2,7 @@
 // the first lazy reference (+0x5b0), sends its object's +0x220 mode 0, hooks the listener at +0x628 to it, then
 // resolves the second (+0x5f0) and sends that one mode 2; without a first object it calls vf_0x2b8(1).
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/AnimTime.h"
 #include "game_s2/WeakHandle.h"
@@ -39,13 +39,13 @@ struct UnkLazyRef_la787cc {
     u8 source[0x28];
     u32 state;
     u32 pad_0x2c;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     UnkCapsuleCounted_la787cc* Get() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

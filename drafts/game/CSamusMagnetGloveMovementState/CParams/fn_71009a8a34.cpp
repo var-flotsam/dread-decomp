@@ -1,6 +1,6 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: moves the pending magnet target (+0x208) into the current
 // one (+0x1c0) and clears the pending one by assigning it a fresh target. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU365.h"
 #include "game/malloc.h"
 #include "game_s2/WeakHandle.h"
@@ -47,7 +47,7 @@ struct UnkMagnetRef_l9a8a34 {
 
     UnkMagnetRef_l9a8a34() = default;
     UnkMagnetRef_l9a8a34& operator=(const UnkMagnetRef_l9a8a34& other) {
-        fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(this), reinterpret_cast<const base::UnkRefHandle*>(&other));
+        fn_710031d208(reinterpret_cast<base::CountedRef*>(this), reinterpret_cast<const base::CountedRef*>(&other));
         return *this;
     }
     ~UnkMagnetRef_l9a8a34() {

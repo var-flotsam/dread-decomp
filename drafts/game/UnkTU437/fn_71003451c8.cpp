@@ -4,7 +4,7 @@
 // layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/UnkMatrix44.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU1176.h"
@@ -68,7 +68,7 @@ struct UnkCentralUnit_l3451c8 {
     u8 sources[0x28];
     s32 source_state;
     u8 pad_0x52c[4];
-    base::UnkRefHandle source;
+    base::CountedRef source;
     u8 pad_0x538[0x6d8 - 0x538];
     UnkAimTargetRef_l3451c8* target;
 };
@@ -109,7 +109,7 @@ bool fn_71003451c8(UnkAimOwner_l3451c8* self, UnkVec3f* out) {
         if (kind == 5) {
             if (unit->source_state == 1) {
                 base::UnkRefPtrMember next = fn_7100353be8(unit->sources);
-                fn_710031d208(&unit->source, reinterpret_cast<const base::UnkRefHandle*>(&next));
+                fn_710031d208(&unit->source, reinterpret_cast<const base::CountedRef*>(&next));
                 unit->source_state = 2;
             }
             UnkAimSourceRef_l3451c8* source = reinterpret_cast<UnkAimSourceRef_l3451c8*>(unit->source.ptr);

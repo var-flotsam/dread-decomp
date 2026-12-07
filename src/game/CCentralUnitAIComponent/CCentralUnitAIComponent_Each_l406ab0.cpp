@@ -1,7 +1,7 @@
 // CCentralUnitAIComponent's unit (tools/tu_map.py unit 614): for each of the component's links at
 // +0x146d0, takes a copy of it, resolves the copy, and hands the linked object's part to fn_7100232c68.
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/UnkCallbackSet_7101a20950.h"
@@ -37,8 +37,8 @@ inline void* CentralUnitLinkTarget_l406ab0(UnkCallbackSet_7101a20950& link) {
     if (link.field_0x30 == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
-            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&link.owner),
-                          reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link.owner),
+                          reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.field_0x30 = 2;
     }

@@ -1,7 +1,7 @@
 // CDemolitionBlockComponent's unit (tools/tu_map.py 1211): restores the block from the blackboard. Reads the
 // stored "used" flag of the current scenario's section; a used block tells its owner's source to stop, an unused
 // one sends each holder's target its two messages and sets it enabled or not. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -37,13 +37,13 @@ struct UnkHolder_l7b046c {
     u8 key[0x28];  // 0x8
     u32 state;     // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     void* Target() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fetched = fn_7100353be8(key);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fetched));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fetched));
             }
             state = 2;
         }

@@ -2,7 +2,7 @@
 // +0x5f8 (source at +0x5c8; state at +0x5f0 is 1 until the handle takes its value and 2 after; the shape of
 // CMagmaKraidScenarioControllerComponent_b45.cpp's fn_710091793c) and stores `value` at +0x2f8 of what
 // fn_7100897b0c finds for the object the handle names. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"
@@ -28,14 +28,14 @@ struct UnkShootActivatorHidrogiga_b47 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x5f4;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 void fn_7100898498(UnkShootActivatorHidrogiga_b47* self, bool value) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

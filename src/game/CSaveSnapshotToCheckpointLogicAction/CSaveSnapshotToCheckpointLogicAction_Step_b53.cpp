@@ -4,7 +4,7 @@
 // +0x28, state +0x50, handle +0x58) and hands the game manager the two texts, the actor's name (its +0x30
 // id; empty without an actor) as a string and the flag at +0x60 (fn_7100dfc344). Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
@@ -44,7 +44,7 @@ struct UnkSaveSnapshotAction_b53 {
     u8 source[0x28];                  // 0x28
     u32 state;                        // 0x50
     u8 pad_0x54[4];
-    base::UnkRefHandle handle;  // 0x58
+    base::CountedRef handle;  // 0x58
     bool flag;                  // 0x60
 };
 
@@ -56,7 +56,7 @@ void CSaveSnapshotToCheckpointLogicAction_ForwardSnapshotCheckpointAndStartPoint
     if (self->state == 1) {
         {
             UnkRefPtr fresh = fn_710023b580(self->source);
-            fn_7100234f78(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_7100234f78(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

@@ -1,7 +1,7 @@
 // CDemolitionBlockActivatableActorLifeComponent unit: on the first pass (state 1) takes the handle built from the
 // controller at +0x470 into the slot at +0x4a0, then hands the slot's target and two string ids of the
 // object at +0x4a8 to fn_710082e5ec. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 #include <new>
@@ -24,7 +24,7 @@ struct UnkActivatable_l8c3dcc {
     u8 field_0x470[0x28];
     u32 state;
     u8 pad_0x49c[4];
-    base::UnkRefHandle target;
+    base::CountedRef target;
     UnkInfo_l8c3dcc* info;
 };
 
@@ -34,7 +34,7 @@ void CDemolitionBlockActivatableActorLifeComponent_PassActivatableObjAnimsToCont
     alignas(8) u8 sb[8];
     if (self->state == 1) {
         base::UnkRefPtrMember* handle = new (sh) base::UnkRefPtrMember(fn_7100353be8(self->field_0x470));
-        fn_710031d208(&self->target, reinterpret_cast<base::UnkRefHandle*>(handle));
+        fn_710031d208(&self->target, reinterpret_cast<base::CountedRef*>(handle));
         handle->~UnkRefPtrMember();
         self->state = 2;
     }

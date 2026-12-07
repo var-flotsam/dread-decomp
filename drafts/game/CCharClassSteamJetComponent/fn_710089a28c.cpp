@@ -2,7 +2,7 @@
 // timer and passes the progress to its own vtable slot 0x170; then it either sets a level from two actors'
 // heights or eases the current level (+0xe0) towards a target and hands it to the jet actor's component.
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/UnkTU437.h"
@@ -16,7 +16,7 @@ struct UnkSteamJetActor_l89a28c {
 };
 
 struct UnkCountedActor_l89a28c : base::UnkRefCounted {
-    base::UnkRefHandle object;  // 0x10
+    base::CountedRef object;  // 0x10
     UnkSteamJetActor_l89a28c* Actor() const { return reinterpret_cast<UnkSteamJetActor_l89a28c*>(object.ptr); }
 };
 
@@ -25,7 +25,7 @@ struct UnkLazyHandle_l89a28c {
     u8 source[0x28];            // 0x0
     u32 state;                  // 0x28
     u32 pad_0x2c;
-    base::UnkRefHandle handle;  // 0x30
+    base::CountedRef handle;  // 0x30
 };
 
 // A component that shows a level (vtable slot 0x170).
@@ -105,7 +105,7 @@ static inline void ResolveBase(UnkSteamJet_l89a28c* self) {
     if (self->base_actor.state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->base_actor.source);
-            fn_710031d208(&self->base_actor.handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->base_actor.handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->base_actor.state = 2;
     }
@@ -115,7 +115,7 @@ static inline void ResolveJet(UnkSteamJet_l89a28c* self) {
     if (self->jet_actor.state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->jet_actor.source);
-            fn_710031d208(&self->jet_actor.handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->jet_actor.handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->jet_actor.state = 2;
     }

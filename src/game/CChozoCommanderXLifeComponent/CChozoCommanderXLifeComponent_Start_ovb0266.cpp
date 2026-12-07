@@ -5,7 +5,7 @@
 // it, else runs fn_71008bdd84. Then stores true under "SG_ChozoCommander_X" in the current scenario's
 // blackboard section (as src/game/CAbilityShinespark/CAbilityShinespark_Glow_ovb0045.cpp). Names and layouts
 // are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
@@ -51,7 +51,7 @@ struct UnkCommanderLife_b0266 {
     u8 items[0x28];  // 0x2b8
     u32 state;       // 0x2e0
     u32 pad_0x2e4;
-    base::UnkRefHandle handle;  // 0x2e8
+    base::CountedRef handle;  // 0x2e8
 };
 static_assert(__builtin_offsetof(UnkCommanderLife_b0266, handle) == 0x2e8, "layout");
 
@@ -67,7 +67,7 @@ static inline UnkCountedA5_b76* ResolvedHandle(UnkCommanderLife_b0266* self) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->items);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

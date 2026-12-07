@@ -4,7 +4,7 @@
 // src/game_s1/fn_71000d4d50.cpp declares (the 0x28-byte operands are the vectors). Names and
 // layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCompared_0x28b.h"
 #include "game/UnkTU437.h"
@@ -28,7 +28,7 @@ struct UnkEntityLink_b54 {
         if (state == 1) {
             {
                 UnkRef ref = fn_7100353be8(key);
-                fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&handle), reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_710031d208(reinterpret_cast<base::CountedRef*>(&handle), reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

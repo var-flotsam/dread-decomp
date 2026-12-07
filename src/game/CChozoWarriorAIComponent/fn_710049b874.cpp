@@ -2,7 +2,7 @@
 // counted reference with fn_710023b580 on the member at +0x149e0, hands it to the one at +0x14a10
 // (fn_7100234f78) and moves to state 2. Then, if the object that member points at has a target at
 // +0x10, runs fn_710049b920 on the component.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game_s2/WeakHandle.h"
 #include "game/UnkBossAIComponent.h"
 
@@ -16,7 +16,7 @@ struct UnkComponent_49b874 {
     u8 field_0x149e0[0x28];
     u32 field_0x14a08;
     u8 pad_0x14a0c[4];
-    base::UnkRefHandle field_0x14a10;
+    base::CountedRef field_0x14a10;
 };
 
 void fn_710049b920(UnkComponent_49b874* self);
@@ -28,7 +28,7 @@ void fn_710049b874(UnkComponent_49b874* self, void* arg) {
         {
             UnkRefPtr reference = fn_710023b580(self->field_0x149e0);
             // The reference's pointer is the handle's.
-            fn_7100234f78(&self->field_0x14a10, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&self->field_0x14a10, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->field_0x14a08 = 2;
     }

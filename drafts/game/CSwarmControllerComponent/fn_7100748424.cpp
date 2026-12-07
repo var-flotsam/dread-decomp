@@ -2,7 +2,7 @@
 // position), sizes the member list at +0x208 for all members, sets the fill ratios, resolves the linked actor
 // (state 1 at +0x70), seeds each member's +0x184 from the tunables and links +0x260 into the manager
 // g_unk_7101d47360 (created on first use; its list at +0xa60). Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -89,7 +89,7 @@ struct UnkSwarmController_l748424 {
     u8 field_0x48[0x28];  // the link's source property
     u32 linkState;        // 0x70
     u8 pad_0x74[4];
-    base::UnkRefHandle link;  // 0x78
+    base::CountedRef link;  // 0x78
     void* linkData;           // 0x80
     u8 pad_0x88[0x60];
     UnkSwarmDef_l748424* def;  // 0xe8
@@ -145,7 +145,7 @@ void fn_7100748424(UnkSwarmController_l748424* self) {
         if (self->linkState == 1) {
             {
                 UnkRefPtr reference = fn_710023b580(self->field_0x48);
-                fn_7100234f78(&self->link, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+                fn_7100234f78(&self->link, reinterpret_cast<const base::CountedRef*>(&reference));
             }
             self->linkState = 2;
         }

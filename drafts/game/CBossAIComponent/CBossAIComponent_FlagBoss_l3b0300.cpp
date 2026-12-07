@@ -2,7 +2,7 @@
 // actor, and stores true under that actor's name in "aBossDiscovered" in the current scenario's section of
 // each of the game manager's three blackboards; then sets a flag on the component. Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
@@ -37,7 +37,7 @@ struct UnkBossObject_l3b0300 {
     u8 callbacks[0x28];  // 0x68
     u32 state;           // 0x90
     u8 pad_0x94[0x4];
-    base::UnkRefHandle handle;  // 0x98
+    base::CountedRef handle;  // 0x98
 };
 static_assert(__builtin_offsetof(UnkBossObject_l3b0300, handle) == 0x98, "layout");
 
@@ -87,7 +87,7 @@ void fn_71003b0300(UnkBossAI_l3b0300* self) {
     if (boss->state == 1) {
         {
             UnkRefPtr ref = fn_710023b580(boss->callbacks);
-            fn_7100234f78(&boss->handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(&boss->handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         boss->state = 2;
     }

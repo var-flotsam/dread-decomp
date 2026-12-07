@@ -3,7 +3,7 @@
 // the animation a fixed request with mode 2, silences the layer node and hooks the listener (+0x14e10) to
 // the animation. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -47,13 +47,13 @@ struct UnkKraidLink_l5fc028 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     WeakHandle* Handle() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

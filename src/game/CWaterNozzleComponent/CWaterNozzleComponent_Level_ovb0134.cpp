@@ -5,7 +5,7 @@
 // and the nozzle waits for it (+0x2f8), the owner (+0x30) gets g_unk_710164af50 (fn_7100d7c828) once
 // its height plus the offset (+0x2f0, its +0x58) reaches that level. Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/UnkCountedWater_b51.h"
@@ -39,7 +39,7 @@ struct UnkWaterNozzleU_ovb0134 {
     u8 source[0x28];  // 0x2b8
     u32 state;        // 0x2e0
     u32 pad_0x2e4;
-    base::UnkRefHandle handle;          // 0x2e8
+    base::CountedRef handle;          // 0x2e8
     UnkNozzleOffset_ovb0134* offset;    // 0x2f0
     bool waiting;                       // 0x2f8
 };
@@ -50,7 +50,7 @@ static inline void Resolve(UnkWaterNozzleU_ovb0134* self) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

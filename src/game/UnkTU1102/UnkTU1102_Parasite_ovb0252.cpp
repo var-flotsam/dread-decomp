@@ -4,7 +4,7 @@
 // state's effect, fn_71006e8a18 steps the state, fn_71006e9fcc takes a target. Names and layouts are
 // placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -47,12 +47,12 @@ void fn_71006e808c(UnkXParasiteAI* self) {
     UnkXParasiteResult_b0252 found = XParasiteAI_FindFarthestEntry(self);
     if (found.ptr && found.ptr->target && self->field_0x147b8) {
         fn_7101127c24(SpawnPoint(self->field_0x147b0), AsWeakTarget(self->owner), 0, false, 5, false, nullptr);
-        fn_71006eb8cc(reinterpret_cast<base::UnkRefHandle*>(&self->field_0x147b0), reinterpret_cast<const base::UnkRefHandle*>(&found));
+        fn_71006eb8cc(reinterpret_cast<base::CountedRef*>(&self->field_0x147b0), reinterpret_cast<const base::CountedRef*>(&found));
         self->field_0x147b8 = false;
     }
     fn_7101127c24(SpawnPoint(self->field_0x147b0), AsWeakTarget(self->owner), 1,
                   self->field_0x147b8 ? false : self->released == 0, self->field_0x14724, self->field_0x146e8 != 0, Inner(found.ptr));
-    reinterpret_cast<base::UnkRefHandle*>(&self->field_0x147b0)->Set(nullptr);
+    reinterpret_cast<base::CountedRef*>(&self->field_0x147b0)->Set(nullptr);
 }
 
 // ---- fn_71006e9fcc ----

@@ -3,7 +3,7 @@
 // +0x58, the word at +0x50, the array at +0x28 and the member at +0x60 are assigned. Names and
 // layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -15,12 +15,12 @@ struct UnkGoTransformParams {
     u8 pad_0x20[0x8];
     UnkErasedVector field_0x28;
     u32 field_0x50;
-    base::UnkRefHandle field_0x58;
+    base::CountedRef field_0x58;
     u8 field_0x60[0x8];
 
     UnkGoTransformParams& operator=(const UnkGoTransformParams& other) {
         if (this != &other) {
-            const base::UnkRefHandle* handle = &other.field_0x58;
+            const base::CountedRef* handle = &other.field_0x58;
             field_0x8 = other.field_0x8;
             fn_7100234f78(&field_0x58, handle);
             field_0x50 = other.field_0x50;

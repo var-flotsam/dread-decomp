@@ -5,7 +5,7 @@
 #include "game/CFootstepPlatformComponent.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CAutoolAIComponent.h"
 #include "game/CComponent.h"
@@ -38,7 +38,7 @@ struct UnkFootstepPlatform_l7e7e2c {
     u8 source[0x28];  // 0x50
     u32 state;        // 0x78
     u32 pad_0x7c;
-    base::UnkRefHandle handle;  // 0x80
+    base::CountedRef handle;  // 0x80
     u8 pad_0x88[0xc8 - 0x88];
     bool pending;     // 0xc8
     f32 wait;         // 0xcc
@@ -55,7 +55,7 @@ static inline void Resolve_l7e7e2c(UnkFootstepPlatform_l7e7e2c* self) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

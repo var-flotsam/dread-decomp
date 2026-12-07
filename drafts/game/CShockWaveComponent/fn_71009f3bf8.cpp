@@ -1,7 +1,7 @@
 // CShockWaveComponent's unit (tools/tu_map.py unit 1505): the copy assignment of the component's 0x210-byte
 // member (fn_71009f3bf8; game/CShockWaveComponent.h declares it as a free function): member by member, the trivial runs copied as blocks, the rest through their own
 // assignments. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -31,7 +31,7 @@ struct UnkShockWaveString_l9f3bf8 {
 };
 
 struct UnkShockWaveHandle_l9f3bf8 {
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     UnkShockWaveHandle_l9f3bf8& operator=(const UnkShockWaveHandle_l9f3bf8& other) {
         fn_710031d208(&handle, &other.handle);
         return *this;

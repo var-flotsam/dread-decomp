@@ -2,7 +2,7 @@
 // at +0x38 of the holder (source +0x8, state +0x30; the shape of CTutoExitLogicAction_b47.cpp) as a
 // reflected value of the type fn_7100407170 describes, holding a counted reference to it. Names and
 // layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"
@@ -24,14 +24,14 @@ struct UnkCentralHolder_b49 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 UnkReflValue fn_7100407018(UnkCentralHolder_b49* holder) {
     if (holder->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(holder->source);
-            fn_710031d208(&holder->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&holder->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         holder->state = 2;
     }

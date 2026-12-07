@@ -5,7 +5,7 @@
 // both state machines for state 1 and releases the dialog. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "../UnkSmRequest_A5_b73.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
@@ -177,7 +177,7 @@ struct UnkCommanderUsable_la69c70 {
     u8 source[0x28];  // 0x9a8
     u32 state;        // 0x9d0
     u32 pad_0x9d4;
-    base::UnkRefHandle handle;  // 0x9d8
+    base::CountedRef handle;  // 0x9d8
     u8 pad_0x9e0;
     bool first;  // 0x9e1
     u8 pad_0x9e2[0xa18 - 0x9e2];
@@ -239,7 +239,7 @@ void fn_7100a69c70(UnkCommanderUsable_la69c70* self, f32 dt) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

@@ -2,7 +2,7 @@
 // callback set, resolves its target to a door and applies the entry's state to it (0 sets the
 // door life, 1 opens it, 2 locks it, 3 unlocks it). Names and layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -18,7 +18,7 @@ using base::global::CStrId;
 
 struct UnkCallbackSet_la39310 : UnkCallbackBase {
     virtual void vf8();
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     __attribute__((always_inline)) ~UnkCallbackSet_la39310() {
         if (base::UnkRefCounted* p = owner.ptr) {
@@ -61,7 +61,7 @@ void fn_7100a39310(UnkTutoExitAction_b47* action) {
         if (entry.set.field_0x30 == 1) {
             {
                 base::UnkRefPtrMember ref = fn_7100353be8(&entry.set.callbacks);
-                fn_710031d208(&entry.set.owner, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_710031d208(&entry.set.owner, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             entry.set.field_0x30 = 2;
         }

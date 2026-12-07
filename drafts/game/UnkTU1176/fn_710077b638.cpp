@@ -8,7 +8,7 @@
 #include "base/UnkDestructors.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/UnkNamedRegistry.h"
@@ -306,7 +306,7 @@ struct UnkSource_b0230 {
     u32 state;
     union {
         UnkRefObject* handle;            // 0x38
-        base::UnkRefHandle handle_slot;  // the same pointer, as fn_710031d208 takes it
+        base::CountedRef handle_slot;  // the same pointer, as fn_710031d208 takes it
     };
 };
 static_assert(sizeof(UnkSource_b0230) == 0x40, "UnkSource_b0230 layout");
@@ -325,7 +325,7 @@ void fn_7100772cf8(UnkCentral_b0230* self, const CStrId* name) {
     if (src->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(&src->items);
-            fn_710031d208(&src->handle_slot, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&src->handle_slot, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         src->state = 2;
     }
@@ -345,8 +345,8 @@ void fn_7100772cf8(UnkCentral_b0230* self, const CStrId* name) {
         return;
     UnkSource_b0230 tmp;
     fn_7100772eb0(&tmp, found);
-    const base::UnkRefHandle* from_handle = &tmp.handle_slot;
-    base::UnkRefHandle* to_handle = reinterpret_cast<base::UnkRefHandle*>(reinterpret_cast<u8*>(self) + 0x578);
+    const base::CountedRef* from_handle = &tmp.handle_slot;
+    base::CountedRef* to_handle = reinterpret_cast<base::CountedRef*>(reinterpret_cast<u8*>(self) + 0x578);
     fn_710031d208(to_handle, from_handle);
     u32 tmp_state = tmp.state;
     UnkErasedVector* to = reinterpret_cast<UnkErasedVector*>(reinterpret_cast<u8*>(self) + 0x548);
@@ -394,7 +394,7 @@ __attribute__((always_inline)) static inline void ForEachSource_b0230(UnkCentral
     for (UnkSource_b0230* end = it + self->source_count; it != end; ++it) {
         if (it->state == 1) {
             UnkRef* fresh = new (storage) UnkRef(fn_7100353be8(&it->items));
-            fn_710031d208(&it->handle_slot, reinterpret_cast<const base::UnkRefHandle*>(fresh));
+            fn_710031d208(&it->handle_slot, reinterpret_cast<const base::CountedRef*>(fresh));
             fresh->~UnkRef();
             it->state = 2;
         }
@@ -539,7 +539,7 @@ __attribute__((noinline)) void fn_7100772eb0(UnkSource_b0230* self, UnkWeakTarge
         ++weak->ref_count;
         handle = weak;
     }
-    fn_710031d208(&self->handle_slot, reinterpret_cast<const base::UnkRefHandle*>(&handle));
+    fn_710031d208(&self->handle_slot, reinterpret_cast<const base::CountedRef*>(&handle));
     self->state = 2;
     if (handle && --handle->ref_count == 0)
         handle->vf_0x10();
@@ -677,7 +677,7 @@ __attribute__((always_inline)) static inline void ResolveSource2_b0230(UnkSource
     if (source->state == 1) {
         {
             UnkRefPtr fresh = fn_710023b580(&source->items);
-            fn_7100234f78(&source->handle_slot, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_7100234f78(&source->handle_slot, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         source->state = 2;
     }

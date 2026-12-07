@@ -2,7 +2,7 @@
 // and the owner's named collider, copies the four values of the target fn_710110c438 reports, resets both
 // shoot activators, and, when the lazily resolved link's target is a cutscene that is playing, registers the
 // callback fn_71005c4824 with the game manager. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -89,7 +89,7 @@ struct UnkHydrogigaState_l5be0ec {
     u8 source[0x28];  // +0x3c0
     u32 link_state;   // +0x3e8
     u8 pad_0x3ec[4];
-    base::UnkRefHandle link;  // +0x3f0
+    base::CountedRef link;  // +0x3f0
     u8 pad_0x3f8[0x450 - 0x3f8];
     f32 values[4];  // +0x450
 };
@@ -112,7 +112,7 @@ static inline WeakHandle* Link(UnkHydrogigaState_l5be0ec* state) {
     case 1:
         {
             base::UnkRefPtrMember reference = fn_7100353be8(state->source);
-            fn_710031d208(&state->link, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_710031d208(&state->link, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         state->link_state = 2;
         break;

@@ -4,7 +4,7 @@
 // a started flag (+0x9e0) and two registrations (+0x9e8, +0xa00: the registration, this component and a
 // callback). Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -80,7 +80,7 @@ struct UnkAccessPointSource_ovb0085 {
     u32 state;
     union {
         base::UnkRefPtrMember handle;    // 0x38
-        base::UnkRefHandle handle_slot;  // the same pointer, as fn_710031d208 takes it
+        base::CountedRef handle_slot;  // the same pointer, as fn_710031d208 takes it
     };
 
     void Destroy() {
@@ -128,7 +128,7 @@ struct UnkAccessPointCommander_ovb0085 {
         if (source.state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(&source.items);
-                fn_710031d208(&source.handle_slot, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&source.handle_slot, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             source.state = 2;
         }

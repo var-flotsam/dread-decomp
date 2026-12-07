@@ -4,7 +4,7 @@
 // +0x390 and the state becomes 2; when the slot's target has an object, that object's name (+0x30) is copied
 // to the pickable's id at +0x120; then, when the player already has the item (fn_71009d377c), the entity at
 // +0x30 is switched off (fn_7100232864). Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CItemLifeComponent.h"
@@ -48,7 +48,7 @@ struct UnkPowerUpLifeStep_ovb0126 {
     u8 field_0x390[0x28];
     u32 state;  // 0x3b8
     u8 pad_0x3bc[4];
-    base::UnkRefHandle slot;  // 0x3c0
+    base::CountedRef slot;  // 0x3c0
     UnkPowerUpLifeHandle_ovb0126* handle;  // 0x3c8
 };
 
@@ -61,7 +61,7 @@ void fn_71008e504c(UnkPowerUpLifeStep_ovb0126* self, CBlackboard* blackboard) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember handle = fn_7100353be8(self->field_0x390);
-            fn_710031d208(&self->slot, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&self->slot, reinterpret_cast<base::CountedRef*>(&handle));
         }
         self->state = 2;
     }

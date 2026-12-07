@@ -1,5 +1,5 @@
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "types.h"
@@ -28,14 +28,14 @@ struct UnkProtoCentralUnit_ovb0265 {
     u8 field_0xa08[0x28];
     u32 state;  // 0xa30
     u8 pad_0xa34[4];
-    base::UnkRefHandle target;  // 0xa38
+    base::CountedRef target;  // 0xa38
 };
 
 static inline void TakeTarget(UnkProtoCentralUnit_ovb0265* self) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember handle = fn_7100353be8(self->field_0xa08);
-            fn_710031d208(&self->target, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&self->target, reinterpret_cast<base::CountedRef*>(&handle));
         }
         self->state = 2;
     }
