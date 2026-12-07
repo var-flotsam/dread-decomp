@@ -22,11 +22,6 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 
 struct UnkReadArg_b0026;
 
-// One entry of the listing (0x68 bytes). The list keeps them after a 4-byte count, so they are only 4-aligned.
-#pragma pack(push, 4)
-
-#pragma pack(pop)
-
 bool fn_71000ee4e8(void* reader, u32 kind, UnkReadArg_b0026* arg, const base::global::CStrId* name);
 // Neither reader is handed a first argument: the original leaves x0 as the call above returned it (the
 // definition of fn_71000eed30 in UnkTU92_Reflist_ovb0236.cpp names it `u32 flag` and never reads it).

@@ -3,6 +3,9 @@
 #include "types.h"
 #include "game/UnkListEntry_b0236.h"
 
+// The entries (0x68 bytes each) follow a 4-byte count, so they are only 4-aligned.
+#pragma pack(push, 4)
+
 struct UnkEntryList_b0236 {
     u32 count;
     UnkListEntry_b0236 entries[100];
@@ -16,3 +19,5 @@ struct UnkListOwner_b0236 {
     s32 field_0x28b8;
     u8 field_0x28bc;
 };
+
+#pragma pack(pop)
