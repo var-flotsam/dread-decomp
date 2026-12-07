@@ -98,6 +98,11 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - Turning a pad into typed `field_0x..` members frees no function: a placeholder member holds a function in `reflection-open` exactly as a pad does (`CCharClassAttack`'s six pads, #1038; `CCharClassWeaponMovement`'s two, #1040, each left one or more `field_0x..`). Naming `CAttack::field_0x14` (`waiting_for_track`, #1034) freed 8 functions, not the hundreds expected, because each of the 41 declared subclasses has its own `pad_0x28`. `CAttack`'s slot 13 is the over-check the attack component's update polls; `fn_7100360b84` (CAttack's start check) reads nearly all of `CCharClassAttack`; `fn_7100d4bc00` parses a collision-layer name list into a mask; properties registered through invokers (offset `0xffffffff` in `reflection_fields.csv`) are placed from their getter invoker's returned address (session log, #1032, #1034, #1038, #1040).
 - The fifth read of `reflection-declared` passed, 20 of 20 (seed 2026120605, population 9,152, generator commit 2dec55205c06), after #1039 and #1041 fixed the fourth's two failures. Under a stricter reading `CBehavior::kind` (constants only constructors write) would have to be a documented unknown (14 of 20), and every generated `src/reflection/` file's opening comment still describes the namespace form, untrue for declared classes: fix in `tools/gen_reflection.py` (session log, #1044).
 - A hand-written source that reads a generated member through a view of another type must read every use through the same accessor: a mix of the member's own type and the view lets the compiler fold the field's address once and changes the loads (`CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider`, #1032). `base::global::UnkNameHash` is now `PrecomputedHash`, the tag that selects `CName(tag, u64 h)` (#1037) (session log).
+- Two three-float vector types, not one: `base::math::CVector3D` (reflected, trivially copied: the compiler-generated copies of reflected structures holding one, eight functions in four classes, match only with a trivially copied member) and a second type with a user-provided word-by-word copy that reflection never shows (a trivial copy breaks two of three functions in `src/game/UnkXformAngles.cpp` and changes 273 files; `src/game/UnkCollisionContacts.cpp` needs both side by side). Folding them (#1055) lost 47 matches and made 10 `proved` rows stale, and no rewrite recovers them; the second is `base::math::Vector3` (inferred, #1058; no code changed), and its header says why it is not `CVector3D`. Reusable: before folding two same-looking types, look for reflected structures that hold one by value, since their copies are the compiler's and show which copy the original had (session log, #1055, #1058).
+- A steering form recorded in a comment as needed can be retested cheaply: #1050 made both unions that held link code out of the count (around `CountedRef::ptr` and `ErasedValue::ops`) plain members, and CI's `check` alone (all 10,264 objects, no `REGRESSION`) was the proof: no byte changed. Try a form's removal when its type is next touched, not only when its function is (session log, #1050).
+- Type names several files define: same text everywhere moves to one header mechanically (#1046, #1048, #1052: 35, 34 and 28 names; `struct_check` names in more than one file 234 to about 136, 20 same-text names left with their reasons in #1052). A move must carry any `#pragma pack` around the definition: `struct_check` compares text with preprocessor lines blanked, and seven functions lost their match when three layouts lost their packing (#1048). Renaming the generic placeholders that look unrelated (`UnkSelf`, `UnkOwner`, `UnkNode`, `UnkEffect`, `UnkGraphicsSystem`) broke a compile or `decl_check` every time: each file's copy is passed to a function a header declares with the shared name, so they are one type seen differently. The files that disagree about a member are listed in #1054, the worklist for those names (session log, #1046, #1048, #1052, #1054).
+- Naming the shared handle types: `base::UnkRefHandle` is `base::CountedRef` (inferred), `UnkErasedVector` and its parts are `ErasedValueVector`, `OwnedErasedValueVector`, `ErasedValue`, `ErasedValueOps` (inferred; kept a plain struct because `CRntVector`'s default member initialisers would run in constructors that build the array field by field), `UnkGameLinkBase` is `CBaseGameLink` (reflection's name), `UnkMatrix44` is `base::math::Matrix44` (inferred). Hand-written enum declarations of 179 reflected enums say `s32`, the descriptors' type, with no byte change, and the other eight enums followed once `src/clones/` and the generated headers were regenerated (#1057) (session log, #1047, #1049, #1050, #1051, #1056, #1057).
+- `tools/refl_families.py` looks a name up for what the text means by it (qualified name, member access, bare name in the class, a name the function declares itself); a charge the text does not decide is made and marked `(by bare name)` in `--why`. By the description's count from tracked files, 121 functions moved from `reflection-open` to `reflection-declared` and none the other way. The sixth read of `reflection-declared` passed, 20 of 20 (#1059, seed 2026120701, population 9,285, generator commit 242fd480a393), but none of its 20 functions entered the family through the new lookup (all are declared under the old rule too), so the rule's cases are untested by a read. Both the fifth and the sixth reader flagged, as a reading that would fail all 20, the opening comment of every `src/reflection/` file and the comment above `DREAD_REFL_GETTER_BODY_`, which still describe the namespace form (session log, #1053, #1059).
 
 **Transform nodes and math**
 - `UnkXform` layout (4x4 matrix, angle 0x40, scale 0x4c, flags 0x58); the same memory viewed through two struct paths defeats alias analysis, so use one view per function: [hubs batch 2](JOURNAL_through_2026-11-22.md#slice-1-hubs-batch-2).
@@ -324,7 +329,385 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through 802fe3add58e80c97b0d5bd588346608fa1fec0f -->
+<!-- journal_sync: through d1447ef51c8854fb01218d89f4c55261a6eb2c26 -->
+
+**Record the 2026-12-07 read of reflection-declared: pass, 20 of 20 (#1059, 2026-12-07).**
+
+Records an independent sampled read of `reflection-declared` in `data/family_reads.csv` (one row). This is the first read since #1053 changed how `tools/refl_families.py` looks up a name.
+
+**Verdict: pass, 20 of 20.** Sample: `python tools/refl_families.py --version 2.1.0 --sample reflection-declared --seed 2026120701`, 20 of 9,285 functions. Generator commit `242fd480a393`.
+
+**Primary reading.** I used the same reach as the last seven readers: the function's own text, the class and its whole base chain, members held by value (followed transitively), the types a declaration names, and any inline code the text names or implies (the `CClass` constructor template, `CStrId`, `CRntString`, `CFilePathStrId`). A documented unknown with its comment and row is not a placeholder. I kept this reading so that this read compares with the earlier ones.
+
+**Alternative readings**
+- **0 of 20** if comments that describe the old namespace form count against a function. Every `src/reflection/` file still opens with a comment saying each class's functions sit "in a namespace of its name" with `T::refl_InitClass`, which is untrue of declared classes. The comment above `DREAD_REFL_GETTER_BODY_` in `base/reflection/ReflectedClass.h` says the same thing, and it is in reach of every `refl_GetClass` and descriptor constructor. Earlier readers noted the file comment without counting it, and I did the same. The fix is in `gen_reflection.py`'s file comment and the macro comment: say the functions are the class's static members and the descriptor constructor is `CClass::CClass<T::refl_Description>`.
+- **19 of 20** if a placeholder anywhere in the source file counts. `CCharClassMushroomPlatformComponent::refl_MoveAssign` shares its file with `CMushroomPlatformComponent`, whose header has `pad_0x240`, `pad_0x3f8` and `pad_0x470`. Its own text (`return nullptr;`) does not reach that class.
+- **2 of 20** if `StringPoolStorage`'s aligned byte storage counts. 18 of the 20 reach it through `CStrId`. Earlier readers called it explained, not erased.
+- **20 of 20** if a member counts only where the function's code touches it.
+
+**The #1053 cases.** I ran the rule as it stood before #1053 (`d6388a722^1:tools/refl_families.py`, loaded in memory) on today's tree, over the same 20 functions. All 20 are in `reflection-declared` under the old rule too, so none of them is in the family only because of the new lookup. This sample therefore does not test those cases. About 121 of 9,285 functions moved, so a sample of 20 is expected to hold fewer than one.
+
+**Renames and enums.** None of the 20 reaches `base::CountedRef`, `ErasedValueVector`, `CBaseGameLink`, `base::math::Matrix44` or `base::math::Vector3`. `base/math/CVector.h` is reached through `CSamusMovementState::CParams::offset`, and it names `Vector3` only in a comment, which is true. None of the 20 reaches the eight newly valued enums either. Other enums met in the sample are generated with every registered value: `EFXType`, `ELinkType`, `EDemolitionPhase` and `ENavMeshItemType`. Apart from the enum base changes, every shared header in reach is unchanged since the last read.
+
+**Inferred names (judged on their headers, not reached by the sample)**
+- `Vector3` and `Matrix44`: the comments say why each name is inferred and why it is kept apart from `CVector3D`. Neither claims more than three or sixteen floats. `Vector3`'s word-by-word copies cast `this` to a `may_alias` `u32` array, which is a form a strict reader would question.
+- `CountedRef`: the comment describes the count-then-release behaviour the name claims, and says why `CWeakPtr` is not used.
+- `ErasedValueVector`: the role is stated, but `ErasedValueOps` still has `void* field_0x0[6]` and `ErasedValueVector` has `bool field_0x14`.
+- `CBaseGameLink` is reflection's name, so it is sourced, not inferred.
+
+| # | File | Function | Verdict | Note | Only since #1053 |
+|---|---|---|---|---|---|
+| 1 | CCharClassAreaSoundEffectsComponent.cpp | refl_AddAttributes | pass | empty; component chain to CActorComponentDef (field_0x21 documented) | no |
+| 2 | CCharClassSaveStationUsableComponent.cpp | refl_GetClass | pass | CCharClassUsableComponent's CRntString/CFilePathStrId members clean | no |
+| 3 | CCharClassBumpedTrack.cpp | refl_AddAttributes | pass | two named attributes; CTrack cls/start/end | no |
+| 4 | CCharClassDemolitionBlockActivatableActorLifeComponent.cpp | refl_AddAttributes | pass | empty; CDamageSourceFactor by value, EDemolitionPhase with values | no |
+| 5 | CCharClassKraidMoveDownZiplineEvent.cpp | refl_Hash | pass | one line; CEvent's TEventPropsFlags | no |
+| 6 | CCharClassLogicSoundEvent.cpp | CClass::CClass<refl_Description> | pass | two CStrId members | no |
+| 7 | CCharClassFXCreateAndLinkEvent.cpp | refl_Hash | pass | base holds EFXType/ELinkType with values | no |
+| 8 | CCharClassBumpedTrack.cpp | CClass::CClass<refl_Description> | pass | as 3 | no |
+| 9 | CCharClassSetEntityStateEvent.cpp | refl_GetClass | pass | CName and bool members | no |
+| 10 | querysystem_CChozoRobotSoldierIsInShootingPositionPathFilter.cpp | refl_GetClass | pass | CFilter name/bNegate | no |
+| 11 | CCharClassStopPlayerTimelineEvent.cpp | refl_Equals | pass | one line | no |
+| 12 | CCharClassIgnoreMovementTrack.cpp | refl_Destroy | pass | one line | no |
+| 13 | CCharClassIgnoreViewDirChangeTrack.cpp | refl_AddFields | pass | empty | no |
+| 14 | CCharClassAnimationNavMeshItemComponent.cpp | refl_CopyAssign | pass | ENavMeshItemType with values | no |
+| 15 | CCharClassDeactivateCaterzillaEvent.cpp | refl_TypeOf | pass | through refl_GetDynamicClass | no |
+| 16 | CCharClassMushroomPlatformComponent.cpp | refl_MoveAssign | pass | file also holds CMushroomPlatformComponent (pads), not reached | no |
+| 17 | CCharClassStopDarknessEvent.cpp | refl_Destroy | pass | CStrId and f32 members | no |
+| 18 | CSamusGrabMovementState_CParams.cpp | CClass::CClass<refl_Description> | pass | ActionInsertRequest, SamusMovementOffsetMode, CVector3D | no |
+| 19 | CCharClassGhostTimeTrack.cpp | refl_AddFields | pass | empty | no |
+| 20 | CCharClassBumpedTrack.cpp | refl_GetClass | pass | as 3 | no |
+
+No function failed under the primary reading. 18 of the 20 reach documented unknowns: `IAllocator`'s five slots and `BlockPool`'s overrides; 10 of them also `CVariable::field_0xa9` and `CFunction::field_0xb1`/`vf_0x20`; 5 also `CActorComponentDef::field_0x21`. Each has its comment, and none fails a function.
+
+Checks: `python tools/policy_check.py` passes. `python -m unittest discover -s tools/tests -t .` runs 2,547 tests, OK.
+
+**Rename UnkVec3f to base::math::Vector3 (inferred name) (#1058, 2026-12-07).**
+
+Before: the three-float vector with a user-provided copy was `struct UnkVec3f`, defined in `include/game/UnkXformNode.h` and named in about 470 hand-written sources, 40 headers and about 380 drafts.
+
+After: it is `base::math::Vector3` in a header of its own, `include/base/math/Vector3.h` (body unchanged; the `a_u32` typedef it needs moves there, and `UnkXformNode.h` includes the header, so code that saw `a_u32` through it still does). Every use outside generated directories, forward declarations included, names the new type: 851 files in `src/`, `include/` and `drafts/`, plus `drafts/INDEX.csv`. Forward declarations became `namespace base::math { struct Vector3; }`, as #1056 did for `Matrix44`.
+
+**The name is inferred.** No reflection type, RTTI name or string names it, so it has no `C` prefix, and the header comment says so. It is replaced when a source turns up.
+
+**Why it is not `base::math::CVector3D`** (the findings of #1055's closing comment, now in the `Vector3.h` header comment; `CVector.h` gets one sentence pointing at it): `CVector3D` is trivially copied, as the compiler-generated copies of reflected structures holding one show (eight functions in `CCooldownXBossLavaDropsMovementDef`, `KeyElementValue<TBigkranXSpitLaunchPattern>`, `CSamusMagnetGloveMovementState::CParams` and `minimap::CAnimatedValue::SAnimConfig` match only with a trivially copied member). This type needs its word-by-word copy (a trivial one breaks two of three functions in `src/game/UnkXformAngles.cpp` and changes 273 files). `src/game/UnkCollisionContacts.cpp` needs both side by side.
+
+**No code changed.** Only the type's spelling, and the type's header. Other names that start with the old one (`UnkVec3fR`, `UnkVec3f_<suffix>`, `UnkVec3fCopy_ovb0032`, `UnkVec3fOps.h`, `UnkVec3fVector`) are untouched: `git grep -c "UnkVec3f[A-Za-z0-9_]"` over `src`, `include` and `drafts` gives the same files and counts as on `origin/main`. Two tool files mention the old name in prose and changed that word only (`tools/batch/tips.md`, a docstring in `tools/decl_plan.py`).
+
+**Checks** (local, with the game files): `verify.py --version 2.1.0 --wait 90` PASS, no REGRESSION, DUPLICATE or hand-written RELOC; main's line unchanged: `O 96405, m 567, M 342, W 1`. No `data/` row changed and no equivalence row went stale. `gen_classes.py --check`, `gen_commands.py --check`, `decl_check.py --strict --base origin/main` (none new), `struct_check.py --base origin/main` (0), `fakematch.py --unset --strict` (only the 5 marked as the original's own), `documented_unknowns.py --check`, `rename.py --check` (0 problems), `drafts.py build-check --base origin/main` (breaks 0, repairs 0, 0 new that do not build), and the unit tests (2547, OK) all pass.
+
+**Reflection sub-families** (`refl_families.py`), unchanged by a rename:
+
+| Sub-family | Before | After |
+|---|---|---|
+| declared | 9,285 | 9,285 |
+| open | 7,748 | 7,748 |
+| functions | 135 | 135 |
+| undeclared | 5,052 | 5,052 |
+| other | 3,996 | 3,996 |
+
+**Still mentions the old name:** `data/names.csv` (edited only through `tools/rename.py`), `docs/` and `briefs/` (history). No generated directory names it.
+
+**Regenerate clones and the eight reflected enums after the renames (#1057, 2026-12-07).**
+
+Regeneration that cloud sessions without the game files left for a session with them (#1047, #1049, #1050, #1051, #1056).
+
+**Clones.** `src/clones/` regenerated by `gen_clones` (through `verify.py --regen`): it now spells `base::CountedRef` and `base::math::Matrix44`. Nothing outside `docs/`, `briefs/`, `data/names.csv` and the journals names `UnkRefHandle` or `UnkMatrix44` as those types any more, so both aliases (in `include/base/CountedRef.h` and `include/base/math/Matrix44.h`) and their comments are removed. No byte change.
+
+**The eight enums.** `ELOSMode`, `ELOSCheckLevel`, `EInFrustumMode`, `EDamageType`, `EDamageStrength`, `EForcedDamageMode`, `base::serialization::EPersistence` and `gameeditor::EEditorModeDataFlow`: their 24 hand-written declarations (six headers, ten sources) go from `: u32` to `: s32`, the descriptors' type (#1041 held them because a hand-written `u32` and a generated `s32` cannot be declared together; after the regenerate no `: u32` declaration of any of the eight remains, so all eight descriptors say `int`). Regenerated with `gen_fields, gen_classes, gen_reflection, gen_types`:
+
+- The eight are now declared with their registered values in generated headers under `include/reflected/`; the generated forward declarations in `src/reflection/` and `src/reflection_types/` say `s32`.
+- The six `data/class_member_types.csv` rows for them (all but `EPersistence` and `EEditorModeDataFlow`) are removed; the five class headers that used them now include the enum headers.
+- The hand-written declarations stay as forward declarations (`enum class E : s32;`), which agree with the generated full declarations; `decl_check` and `struct_check` are unchanged.
+- A first regenerate with the rows still in place failed to build 39 sources (`CCharClassAIComponent.h` still declared two enums `u32`); removing the rows and regenerating again fixed it. No function's bytes changed, so nothing was backed out.
+- Nine files in `src/reflection_types/` came out with line-ending changes only and were restored.
+
+**Checks.** `verify.py` on the final tree: PASS, `O 96405 -> 96405 (+0); O 96405, m 567, M 342, W 1`, 0 regressions, policy 0 problems. Also passing: `gen_classes.py --check`, `gen_commands.py --check`, `decl_check --strict --base origin/main` (none new), `struct_check --base origin/main` (0 names worse), `fakematch --unset --strict` (5 reads, all marked as the original's), `documented_unknowns --check`, `rename --check`, `equiv_test --prune --write` (0 of 895 rows taken out), `drafts.py build-check --base origin/main` (breaks 0, repairs 0), and the tool tests (2547, OK).
+
+`gen_classes.py --rule`: 1839 of 2355 reflected classes pass. The count did not move here: 1839 is the figure #1042's description gives after it, and this change's enum headers add no class to it. (An earlier figure, 1800, is from #1041's description.)
+
+**Rename UnkMatrix44 to base::math::Matrix44 (#1056, 2026-12-07).**
+
+Before: the 4x4 matrix was `struct UnkMatrix44` with its copy helper `UnkCopyMatrix`, in `include/base/UnkMatrix44.h`, named in 308 hand-written sources, 20 headers and 361 drafts.
+
+After: it is `base::math::Matrix44` with `base::math::CopyMatrix` beside it, in `include/base/math/Matrix44.h` (the old header is gone; the function declarations it held move with it, unchanged but for the type). Every use outside generated directories, forward declarations and `#include` lines included, names the new ones: 307 files in `src/`, 20 in `include/`, 360 drafts and `drafts/INDEX.csv`.
+
+**The name is inferred.** No source for it turned up: `data/reflection_types.csv` and `data/reflection_fields.csv` have no matrix type (the reflected `base::math` types are `CVector2D`, `CVector3D`, `CVector4D`, `EMaxAxis` and `ETransformSpace`); nothing in `src/reflection_types/` or `include/reflected/` names one; the matrix has no virtual functions, so no RTTI name, and no string in the tree names it. So it has no `C` prefix, and the header comment says the name is inferred and lists where it looked. It replaces the inferred name when a source turns up.
+
+**Bytes.** A rename only: the layout and `CopyMatrix`'s body are as they were. Functions declared without an asm label get new mangled names, with every declaration and its definition changed together. This session has no game files, so it compiled the 307 changed sources and `src/clones/clones_00.cpp` with the system Clang 18 and the project's flags, before and after, and compared the disassembly with names stripped: all identical (one file times out under that compiler and was not compared). The `check` job on this head is the proof.
+
+**Generated directories.** `src/clones/clones_00.cpp` still names `UnkMatrix44` in its explicit instantiations of `base::refl_SetMatrix`. `include/base/math/Matrix44.h` keeps `using UnkMatrix44 = base::math::Matrix44;` for it alone, and `tools/gen_clones.py` now writes `base::math::Matrix44`, so regenerating `src/clones/` removes the last use and the alias can go. Nothing else under a generated directory names the matrix.
+
+**Left alone.** `data/names.csv` mentions `UnkMatrix44` in descriptions (edited only through `tools/rename.py`); the journals mention it as history.
+
+**Relation to brief K's vector pull request.** Brief K asked for this after the vector rename (#1055) was green. #1055 is not green and needs the maintainer's decision (see its description), so this branch starts from `origin/main` and does not depend on it; the two touch some of the same lines and the second to merge will need `origin/main` merged in. An earlier push of this work, `claude/matrix44-name`, sat on top of #1055 and is not used.
+
+Checks on this head, run locally: `policy_check.py` (0 problems), `decl_check.py --strict --base origin/main` (pass, none new), `struct_check.py --base origin/main` (pass), `rename.py --check` (0 problems), `documented_unknowns.py --check` (pass). `fakematch.py --unset --strict` and the unit tests need the project compiler and Python packages this session does not have; CI runs them.
+
+**refl_families.py: look a name up for what the text means by it (#1053, 2026-12-07).**
+
+Before: `tools/refl_families.py` looked up every name a function's text reaches by bare name, so a function was charged with the placeholders of any declaration of that name anywhere in its includes. A reflected class's description naming `size` or `equals`, or a vector's move constructor reading `other.data`, pulled in another class's `refl_Description`, another specialization's labelled `equals`, or `UnkErasedVector`'s `data`.
+
+After: a name is looked up for what the text means by it, as far as the text shows without a compiler, and a charge the text does not decide is still made but marked `(by bare name)` in `--why`.
+
+Brief O, `briefs/O_refl_families_lookups.md`.
+
+**Where a bare name stood for "any declaration of this name" (step 1 of the brief):**
+1. The main loop of `reach()`: each identifier of a text brought every visible declaration of it (statements and types).
+2. `reach()`'s `bodies(name, None, ...)`: each identifier brought every body a header defines under that name, in any class.
+3. Left by name, as before: a type's base list (`base_names`), the types a declaration names, macros, and the namespace of a free function a header defines. Overloads are not told apart.
+
+**Lookups changed (1 and 2):**
+- A **qualified name** (`A::name`, `A<B>::name`) means a member of `A` or of a class `A` derives from, or a declaration in namespace `A`. For a class template, only the specialization its arguments name. Spellings are compared without namespace qualifiers. Where the arguments are not all types the headers show (a template's parameter), every specialization still charges, marked.
+- A **member access** (`obj.name`, `obj->name`, `this->name`) means a member of the object's type when the same text declares the object (`T* obj`, `T&& other`). An object of unknown type falls back to every declaration, marked.
+- A **bare name** means a member of the class the code is in (the function's own class for its own text, plus its bases and the classes it is nested in), else a declaration at namespace scope. If only other classes declare it, every declaration still charges, marked.
+- A name the function's **own text declares** (a parameter, a local, a description's own `size` or `equals`) names nothing outside it. Bodies in headers already worked this way.
+- `definitions()` now gives a class template's inline members their class. Before, `template <class T> struct X { X() {...} };` left the constructor with no owner, so reaching `X` did not bring it. This makes the rule stricter, not looser.
+
+To support this, `scoped_declarations()` records the namespaces and classes around each declaration, including the class and arguments of an out-of-class `T A<B>::name asm(...)`. `uses()` records how a text names each identifier. `declarations()` keeps its old shape.
+
+**Tests** (`Lookups`, 7 tests on made-up sources): each changed lookup has a case the old rule charged and the new one does not, which I checked against the old module. Each also has a case where the charge must stay: another class's labelled `Make`, `Holder::Size`'s labelled global, the namespace's own `Make`, a labelled overload, a labelled specialization. Undecided cases are checked to carry the mark.
+
+`data/family_reads.csv` is unchanged. The rule change moves functions between sub-families, so the maintainer decides what that means for the recorded reads.
+
+**Give hand-written enum declarations their descriptors' underlying type (#1051, 2026-12-07).**
+
+Before: 228 hand-written declarations of 187 reflected enums said `u32` where the descriptor says `int`.
+
+After: 204 of them, of 179 enums, in 142 files, say `s32`. The other 24, of the eight enums generated code also declares, keep `u32` until the maintainer regenerates (below). Only `: u32` changed; no use or generated file did.
+
+**Bytes.** I compiled the 2,993 sources that are or include a changed file (generated units too) with the project compiler, at `origin/main` and here: every object is byte-identical. Nothing was backed out. CI `check` is the proof of record.
+
+### Step 1: hand-written declarations of table enums
+
+263 declarations of 219 enums in `include/` and `src/` outside generated directories, matched by qualified name (`namespace A { enum class E : T; }` is `A::E`); descriptor base from `gen_classes.reflected_enums()`. "×n" counts declarations; `A::{B C}` is `A::B` and `A::C`.
+
+| Hand-written → descriptor | Enums | Decls | Names |
+|---|---|---|---|
+| `u32` → `s32`, changed here | 179 | 204 | CAIComponent::PathLimitSelectionMode, CAIManager::{EAIGroup EBumpMode}, CAbilityMultiLockon::SSubState, CAutoolAIComponent::EThrusterMode, CAutsniperShootAttack::{EAutsniperState ELaserState}, CBigFistAttack::EBigFistAttackState, CBigkranXMagmaRainAttack::EState, CBigkranXSpitAttack::EState, CCentralUnitCannonAIComponent::EState, CCentralUnitComponent::ECentralUnitMode, CCharClassAnalogAimTrack::EAbortAnalogAimInput, CCharClassDredhedAIComponent::ESubspecies, CCharClassDropterAIComponent::ESubspecies, CCharClassEnemyMovement::ETurn180Mode, CCharClassFlockingSwarmControllerComponent::SRotationMode, CCharClassGooplotAIComponent::ESubspecies, CCharClassHecathonAIComponent::ESubspecies, CCharClassInfesterAIComponent::ESubspecies, CCharClassNailongThornsAttack::EDepthornAttackType, CCharClassPoisonFlyAIComponent::ESubspecies, CCharClassProjectileMovement::EProjectileMeleeHitReaction, CCharClassQuetzoaAIComponent::ESubspecies, CCharClassRodomithonXAIComponent::SFirePillarConfig::EType, CCharClassRodotukAIComponent::SAbsorbConfig::EType, CCharClassSabotoruAIComponent::ESubspecies, CCharClassSetCameraNearEvent::EDir, CCharClassTakumakuAIComponent::ESubspecies, CCharClassToStateTrack::EMaintainFrameMode, CCharClassVulkranAIComponent::{EDir ESubspecies}, CCharClassYamplotXAIComponent::ESubspecies, CChozoCommanderKiGrabAttack::SState, CChozoCommanderUltimateGrabAttack::SState, CChozoWarriorAIComponent::ETransformationType, CChozoWarriorXUltimateGrabAttack::SState, CChozoZombieXPoisonClawsAttack::EState, CDoorLifeComponent::SState×4, CDoorShieldLifeComponent::{EColor EDoorsShieldType}, CElectricGeneratorComponent::EBlackOutZone, CEmmyAIComponent::ETargetPerceptionType×2, CEmmyStateOverrideLogicAction::EMode, CEscapeSequenceExplosionComponent::EExplosionType, CExplosionGfx::ETransitionOperationMode, CForbiddenEdgesLogicAction::EState, CForcedMovementAreaComponent::EForcedDirection, CGoliathAttack::EGoliathAttackState, CGrabComponent::ELinkMode, CGroundShockerAttack::EState, CInfesterShootAttack::EState, CLiquidPoolBaseComponent::ELiquidType, CMeleeComponent::EMeleeTrailFXType, CNailongAIComponent::EType, CNailongThornsAttack::EState, CNailuggerAcidBallsAttack::EState, CNavMeshItemStage::ESide×2, CPerceptionModifierLogicAction::EMode, CPrologueMode::SState, CRinkaUnitComponent::{ECentralUnitType ERinkaType}, CSabotoruTurnInDoorAttack::EState, CSamusMagnetGloveMovementState::ESurfaceType, CSamusMovement::EUpdateCollisionsPhaseOrder, CSaveGameLogicAction::EDestination, CScourgeTongueSlashAttack::EState, CShakernautDoubleGroundShockAttack::{ESide EState}, CShakernautPiercingLaserAttack::{ESide EState}, CShelmitPlasmaRayAttack::EAttackState, CSideEnemyMovement::EDir, CSluggerSpitAttack::EState, CTakumakuDashAttack::EState, CThermalDeviceComponent::EPipeGroup×3, CTimelineComponent::ENextPolicy, CTriggerComponent::EEvent, CXParasiteAIComponent::EXParasiteBehaviorType, EAIAnimationStates, EAimDirection, EAmiibo, EAnimationTag, EAutsharpSpawnPointDir, EAutsniperSpawnPointDir, EBreakableTileType, ECaterzillaSpawnPointDir, ECaterzillaSpawnPointOrder, ECoolShinesparkSituation, ECutPathMode×3, EDemolitionPhase, EDifficultyMode, EElevatorDirection, EEmmyAlertLevel, EEntryType, EEventProps, EExecutionReturnValue, EFXType×2, EFollowInPathOrientation, EFollowPathRotationMode, EForceOpticCamouflageMode, EGrabEmmySamusQTEMode, EIceMode, EInputAction, EInputAimDir, EJumpType, ELavaCarpetState, ELavaDropArm, ELavaDropArmPos, ELinkType×2, ELoadingScreen, EMarkerType, EMinimapFowType, EMinimapMode, ENavMeshItemType, ENavigablePathType×3, EPickingMode, ERotationDirection, ESamusUsingGrapplePullPointStatePullStage, EShellState, EShieldAction, EShinesparkTravellingDirection, ESlidleOutSpawnPointDir, ESpinningNailsSpeed, ESpinningNailsState, ESwifterSpawnGroupDirection×2, ESwifterSpawnGroupSpawnMode, EThermalFreezeRoomType, EThermalHeatRoomType, ETooltipCond, ETooltipType, ETrainDirection, EWalkInputMode, EWings, EXpawnAngPolicy×3, eDoorStateLogicAction, GUI::CButton::TextAlign, GUI::CGlobalMapComposition::SState, GUI::CHUD::EForceVisibilityState, GUI::CMapMenuController::SState, IPath::EType, SDropProbabilities::{SDir SType}, SLoadScenarioRequest::EMode, animtree::CAnimatedNodeDef::EAnimNodeType, base::animation::EBlendFunction, base::curves::{EInterpMode EKeysType ETimeType}, base::global::timeline::ELayer, base::input::ERumbleType, base::math::{EMaxAxis ETransformSpace}, base::reflection::{EAttributeTarget×2 ECollectionAccessMode}, base::serialization::EDeserializeCollectionElementMode×2, base::snd::{EAttenuationCurve×2 ELowPassFilter×2 EPositionalType×2 EReverbIntensity×2 ESndLogicId×2 ESndPlayerId×2 ESndType ESoundGroupIds}, behaviortree::CParallel::EPolicy, behaviortree::CScaredAction::EState, cutscene::{EDevelopmentState ETakePlayMode×2}, engine::scene::sceneItems::EItemType, engine::utils::{ELightPreset EMaterialConstantColor}, game::curves::EProcessorType, gameeditor::EPersistenceTarget, media::EMovieStatus, minimap::EIconAnimID, msapi::api::idx::{EDataType EPrimitiveType}, msapi::api::shdr::EShaderType, navmesh::ENavMeshGroup |
+| `u32` → `s32`, left for the regenerate | 8 | 24 | EDamageStrength×4, EDamageType×2, EForcedDamageMode×2, EInFrustumMode×4, ELOSCheckLevel×2, ELOSMode×4, base::serialization::EPersistence×3, gameeditor::EEditorModeDataFlow×3 |
+| `s32` = `s32` | 2 | 2 | CSpawnPointComponent::{EDynamicSpawnPositionMode EXCellSpawnPositionMode} |
+| `u32` = `u32` | 30 | 33 | CAbilityOpticCamouflage::{ESelectionInput ESelectionMode}, CAnimationPrefix::SPrefix::Enum, CGrappleBeamGun::{ESelectionInput ESelectionMode}, EActorLayer, ELightAttachment×2, ELightType×2, ESubAreaItem, EWeaponState, EWeaponType, SLinkType::ELinkType, behaviortree::SCompareOperator::Enum, behaviortree::SStatus::Enum, darkness::EDarknessPreset, game::logic::collision::EColMat×2, msapi::api::rs::ERenderStateValue, msapi::api::tex::{EArrangement EComponents EFiltering ETiling}, msapi::api::types::blendFactor::EBlendFactor, msapi::api::types::blendOp::EBlendOp, msapi::api::types::cmpMode::ECmpMode, msapi::api::types::cullMode::ECullMode, msapi::api::types::fillMode::EFillMode, msapi::api::types::stencilOp::EStencilOp, msapi::api::types::textureAddress::ETextureAddress, msapi::api::types::textureFilter::ETextureFilter, msapi::material::ETranslucencyType |
+
+### Steps 2 and 3: the eight reached enums, for the maintainer
+
+`ELOSMode`, `ELOSCheckLevel`, `EInFrustumMode`, `EDamageType`, `EDamageStrength`, `EForcedDamageMode`, `base::serialization::EPersistence`, `gameeditor::EEditorModeDataFlow`. With their 24 declarations at `s32`, 61 units stop compiling (enumeration redeclared with a different underlying type): 58 generated units whose forward declarations say `u32`, and three hand-written units that include `include/reflected/CCharClassAIComponent.h`. Ready as one change:
+
+1. `: u32` to `: s32` on all 24: `include/base/reflection/CEnumType.h`; `include/game/` `CPerceptionRuleSetLayout.h`, `DamageRequest.h`, `UnkTU2702.h`, `UnkTU36.h`, `UnkTU89.h`; `src/game/CCharClassAIComponent/fn_7100408c20.cpp`, `fn_7100415e18.cpp`; `src/game/CCutsceneComponent/fn_71007a2fb4.cpp`; `src/game/UnkTU2666/UnkTU2666_lua_ovb0161.cpp`; `src/game_aca57c/fn_7100d9c14c.cpp`; `src/game_s1/fn_710002d840.cpp`, `fn_71000ed100.cpp`; `src/game_s7/fn_71008c18b0.cpp`, `fn_71008c36a0.cpp`, `fn_7101116680.cpp`.
+2. Regenerate (`gen_types.py`, `gen_classes.py`): `hand_enum_bases()` then gives `s32` and `top_level_enums` takes the eight.
+3. The six `data/class_member_types.csv` rows that wait for this (all but `EPersistence` and `EEditorModeDataFlow`) are left as they are.
+
+### Step 4: enumerator lists
+
+- `base::reflection::EAttributeTarget` (`ReflectedAttributes.h`) agrees with the table.
+- `CSpawnPointComponent::EXCellSpawnPositionMode` and `EDynamicSpawnPositionMode` are empty unscoped enums. Both table lists have an `Invalid`, so filling both would declare `CSpawnPointComponent::Invalid` twice. Left empty; `enum class` would allow it.
+
+### Step 5: bare numbers
+
+None: in the touched files these enums appear only in type-object registrations and `Attributes::target`.
+
+### Also found
+
+- `hand_enum_bases()` reads `EAttributeTarget` as a global enum: `HAND_ENUM` sees only a `namespace X {` on the same line. No table enum has that name, so nothing generated depended on it.
+- `drafts/game/UnkTU1376/fn_71008d1e1c.cpp` and `fn_71008d5200.cpp` still declare `CDoorLifeComponent::SState : u32`; both still build. Left alone (outside `include/` and `src/`).
+
+**Name the game link base CBaseGameLink and try plain members for its two union forms (#1050, 2026-12-07).**
+
+Before: the base of every `CGameLink<T>` was the placeholder `UnkGameLinkBase`, and the two members a link's code goes through, the counted reference's pointer and the erased value's function table, were each wrapped in a one-member union (a steering form).
+
+After: the base is `CBaseGameLink`, and (pending CI's `check`) both members are plain. Brief N, third of three pull requests. **Merge after #1047 and #1049**: this branch has both merged in, so until they land their diffs show here too; its own changes are the last two commits.
+
+**Why `CBaseGameLink` (from reflection).** Reflection registers a class named `"CBaseGameLink"` (`fn_7100da54b0`, in `src/base/reflection/fn_7100adcf10.cpp`), and every `CGameLink<T>` registration passes that class's type as its parent: `CGameLink<CActor>` (`src/game_s7/fn_710024cc40.cpp`), `CGameLink<CEntity>` (`fn_7100d8a790.cpp`), `CGameLink<CLogicCamera>` and `CGameLink<CSpawnPointComponent>` (`fn_7101132ba0.cpp`). The header comment names the source. The members (`callbacks`, `state`, `handle`) keep their names, which the comment now marks as inferred from what the lookup and the destructors do with them.
+
+**The two steering forms.** `CGameLink.h` itself holds no union; the two forms that hold link code out of the count are in the types it is built from: the anonymous union around `CountedRef::ptr` (the link's `handle`) and the one around `ErasedValue::ops` (each value in the link's `callbacks`). Both were added with their types, and their comments gave the reason: the original reloads the pointer after the count increment, and reloads the array's fields after storing the table pointer. Commit `160cb9e3` makes both plain members, and the notes about them leave the header comments. CI's `check` on that head diffed all 10,264 objects with no `REGRESSION`, `DUPLICATE` or build failure, and `data/functions/` came out unchanged, so the bytes stay and both forms go. No new steering form is added.
+
+**Files touched by this PR's own commits (3).** `include/game/CGameLink.h` (the base's name and the comment), `include/base/CountedRef.h` and `include/base/ErasedValueVector.h` (the two unions and their notes). Nothing generated names `UnkGameLinkBase`; `src/reflection/class_descriptors_00.cpp` and `src/reflection_types/pointer_types_03.cpp` already spell `CBaseGameLink` and include neither header, so there is nothing to regenerate.
+
+**Name the type-erased value array: UnkErasedVector becomes ErasedValueVector (#1049, 2026-12-07).**
+
+Before: the engine array of type-erased values and its parts were placeholders: `UnkErasedVector`, its owning form `UnkOwnedErasedVector`, the 16-byte value `UnkErasedValue_0x10` and its function table `UnkErasedOps`, used in 113 hand-written files.
+
+After: they are `ErasedValueVector`, `OwnedErasedValueVector`, `ErasedValue` and `ErasedValueOps`, declared in `include/base/ErasedValueVector.h` (was `UnkErasedVector.h`); the clear's source moves to `src/base/ErasedValueVector.cpp`. Brief N, second of three pull requests. **Merge after #1047**: this branch has #1047 merged in, because the two renames touch neighbouring include lines in about 60 files; until #1047 lands its diff shows here too.
+
+**Why these names (inferred).** Each value is a storage word and a pointer to its type's function table, whose copy, move and destroy entries the array calls. The values are reflected values of any type: `ParseValueFromBracketedNumberOrStrId` (`fn_7100ad32d0`, `src/game/UnkTU1632/UnkTU1632_Values_ovb0217.cpp`) returns a `u32` or a `CStrId` as one, each typed by its reflection type, and the caller appends it to the array. A game link's callback array is the owning form. No RTTI, reflection string or mercury-engine-data-structures entry names any of the four types, so the names are inferred and the header says so. `ErasedValueVector` is the phrase the tree already uses (`ConstructErasedValueVectorFromArray`, `fn_7100ad3404`, in `data/names.csv`).
+
+**Why not `CRntVector<ErasedValue>`.** The layout is `base::global::CRntVector`'s, but the template has default member initialisers, so its default constructor would run wherever this array is a member and change the code of the constructors that build it field by field (`fn_71007abba4`). It stays a plain struct with the same layout.
+
+**Members.** `storage`, `ops`, `copy`, `move`, `destroy`, `data`, `count`, `capacity`, `step`, `flags` and `allocator` were already named. `field_0x14` keeps its name: it sits where `CRntVector` keeps `grow_on_access`, but nothing reads it for this array, so the tree gives no role for it here; a comment says so. `ErasedValueOps::field_0x0[6]` (slots nobody calls through this type) keeps its name.
+
+**Files touched (115).** The header and the source file (moved), and 113 hand-written sources and headers under `src/`, `include/` and `drafts/` (the type names and the include path only). Nothing generated or in `tools/` spells these names, so there is nothing to regenerate.
+
+**No code changed.** The diff is the type names, the include path, the header comment and one member comment. The steering form (the union around `ops`) is unchanged here; whether a plain member keeps the bytes is tried separately in the game-link pull request.
+
+**Left alone.** `data/names.csv` rows `0x7100ad3118` and `0x7100ad3404` mention the old names in their reasons; that file changes only through `tools/rename.py`.
+
+**Name the counted reference slot: base::UnkRefHandle becomes base::CountedRef (#1047, 2026-12-07).**
+
+Before: the slot that holds a counted pointer (the handle inside every `CGameLink`, every weak-handle slot an object reports, and the clone templates' handle assignment) was called `base::UnkRefHandle`, a placeholder in about 240 hand-written files.
+
+After: it is `base::CountedRef`, declared in `include/base/CountedRef.h` (the header moves with the type). Brief N, first of three pull requests.
+
+**Why this name (inferred).** The type is one pointer to a `base::UnkRefCounted` (count at +8, deleted through its vtable) and a `Set` that takes a count on the new object before it drops the old one, deleting it at zero. The tree already calls this a counted reference (`game_s2/WeakHandle.h`, `fn_710023b580`'s comment). No RTTI, reflection string or mercury-engine-data-structures entry names the type, so the name is inferred and the header says so. Reflection does name `base::global::CWeakPtr<T>` (`data/inline_statics.csv`, `data/functions/main_02.csv`), but nothing in the tree ties that typed template to this untyped slot, which also serves as an object's own handle slot (`UnkRefSource::vf_0x28`), so it is not claimed here.
+
+**Members.** `ptr` and `Set` keep their names; both are read and written throughout.
+
+**Files touched (240).** `include/base/CountedRef.h` (was `UnkRefHandle.h`), 236 hand-written sources and headers under `src/`, `include/` and `drafts/` (the type name and the include path only), and `tools/gen_clones.py`: the three explicit-instantiation strings that spell the type, with no other change. No test spells it.
+
+**For the maintainer to regenerate.** `src/clones/clones_00.cpp` to `clones_06.cpp` still spell `base::UnkRefHandle` in 39 explicit instantiations. Until `gen_clones.py` is rerun, `using UnkRefHandle = CountedRef;` in `base/CountedRef.h` keeps them compiling; delete the alias after regenerating. Nothing in `src/reflection/` or `include/reflected/` names the type.
+
+**No code changed.** The diff is the type name, the include path, the header comment and the alias. The steering form (the union around `ptr`) is unchanged here; whether a plain member keeps the bytes is tried separately in the game-link pull request.
+
+**Left alone.** `src/game_hi/fn_71011b69d8.cpp`'s local `UnkRefHandle_71011b69d8` is a different, file-local type. `game_s2/WeakHandle.h`'s `UnkRefPtr` (over `UnkRefObject`, released through slot 0x10) looks like the same counted reference seen through another base; merging the two is a separate change.
+
+**Type names in more than one file: SDK allocator, and the list of layout disagreements (#1054, 2026-12-07).**
+
+Before: `nn::mem::StandardAllocator` was defined in two files, `src/engine/SystemStartup.cpp` and `src/game/malloc/malloc_init_ovb0042.cpp`, each declaring only the members it calls.
+
+After: `malloc_init_ovb0042.cpp` includes `<nn/mem.h>` (the SDK's, or the port runtime's on the PC), whose class has the constructor it calls, and drops its local copy. `SystemStartup.cpp` keeps its copy on purpose: its comment says it declares SDK calls in the form the imports carry, and the SDK header's `Initialize` takes `size_t` where it has `u64`.
+
+How: step 2 of the type-conflicts pass. One include is added and one local class removed, and the constructor's mangled name is the same either way. Most of this PR is the step 3 list below.
+
+### Why no renames
+
+Renaming the generic placeholders that looked unrelated (`UnkSelf`, `UnkOwner`, `UnkNode`, `UnkEffect`, `UnkGraphicsSystem`) broke a compile or `decl_check` every time. Each file's copy is passed to a function a header declares with the shared name, for example `fn_7100ac3880(UnkSelf*)`, `CBaseObject_ApplyDefaultValues(UnkNode*)`, or the `Restart<Timing, Shift>` template shared by both `UnkEffect` copies. So these are one type seen differently in each file. I backed the renames out and listed them below.
+
+**Type names, batch 3: 28 same-text definitions moved with what they need (#1052, 2026-12-07).**
+
+Brief M, step 1, batch 3: the same-text type names whose definitions could not move on their own, because the sources gave them something only those sources declared. Independent of #1046 and #1048 (no file in common).
+
+Before: 28 type names were defined, word for word, in two or three files each.
+
+After: each is defined once. Two had a header already (`game/UnkHandleTarget.h`, `game/UnkLuaStrData.h`); the rest are in 16 new headers:
+
+| Header | Types |
+|---|---|
+| `base/UnkFileHashMap.h` | `UnkFileHashNode`, `UnkFileHashMap` |
+| `base/UnkPathIdPairMap_b45a1.h` | `UnkIdPathValue_b45a1`, `UnkPathIdPairMap_b45a1` |
+| `game/UnkAnimState_l1757f4.h` | `UnkAnimState_l1757f4`, the `base::UnkPoolListTraits<UnkAnimPoolTag_l1757f4>` specialisation |
+| `game/UnkCapsuleContact.h` | `UnkCapsuleCircle`, `UnkCapsuleBox`, `UnkCapsuleContact` |
+| `game/UnkDoorStateMachine_l8d0250.h` | `UnkDoorState_l8d0250`, `UnkDoorStateMachine_l8d0250` |
+| `game/UnkEmmySearchCallback_b0068.h` | `UnkEmmySearchCallback_b0068` |
+| `game/UnkFanBombList_ovb0122.h` | `UnkFanBombEntry_ovb0122`, `UnkFanBombList_ovb0122` |
+| `game/UnkGuiLayerSlot.h` | `UnkGuiLayerSlot` |
+| `game/UnkLuaDoorTarget.h` | `UnkLuaDoorObj`, `UnkLuaDoorTarget` |
+| `game/UnkMapNameId.h` | `UnkMapNameId` |
+| `game/UnkMaterialValuesVector.h` | `UnkMaterialValues`, `UnkMaterialValuesVector` |
+| `game/UnkOffset_d5925c.h` | `UnkOffset_d5925c` |
+| `game/UnkRumbleComponent_l9da364.h` | `UnkRumbleComponent_l9da364` |
+| `game/UnkScenarioIdList_ovb0097.h` | `UnkScenarioIdList_ovb0097` |
+| `game/UnkShootActivator_ovb0126.h` | `UnkShootActivatorVtable_ovb0126`, `UnkShootActivator_ovb0126` |
+| `game/UnkStrIdPairVariant.h` | `template UnkStrIdPairVariant` |
+
+- **What moved with them.** The sources' `using base::global::CStrId;` (and the like for `StringPoolEntry`, `CVector2D`, `CVector3D`, `ReflectedObject`, `CRntVector`) become qualified names in the headers; `UnkStrIdPairVariant` takes a member alias for `base::UnkStrIdMember` so its destructor calls read as before. Forward declarations go into the headers (`UnkAnimPoolTag_l1757f4`, `UnkEmmySearchingAction_b0068`, `UnkRumbleOwner_l9da364`, `UnkShootActivator_ovb0126`), and so do the `UnkDoorStatePtr_l8d0250` typedef, the `UnkRumbleEntries_ovb0083` alias and `unk_7101a1e4d8` (the material block's vtable), each removed from both sources that declared it. `UnkFileHashNode`'s key is spelled `base::UnkStrIdMemberOf<g_file_path_pool>`, which is what the sources' local `FileKey` alias names.
+- **Check.** Every new header compiles on its own, and every edited source compiles, with a host Clang (`-fsyntax-only`, the project's include paths). No project compiler here, so the byte proof is CI's `check` job.
+- **Backed out:** nothing.
+
+**Same-text names left, and why** (after #1046, #1048 and this PR, 20 names):
+
+- `UnkIterValue` (`game/UnkCallbackSetVector.h` and 5 sources): the text is the same, but its `UnkCallbackSetElem` is a different type in the header and in the five sources.
+- `UnkPointList`: one file's `UnkVec3` is a local struct, the other's an alias of `CVector3D`.
+- `UnkRefPtrArray`: the source's includes already define a different `UnkRefPtr` (`game_s2/WeakHandle.h`).
+- `UnkLuaScratchStack`: its `UnkLuaScratch` differs between files.
+- `UnkKeyedThreeArrays`, `UnkIdRecord18`, `UnkIdRecord28`, `UnkIdRecordTable`: they use a file-local alias `UnkReleasedStrId` that clashes with the struct of that name in `base/UnkReleasedStrId.h`.
+- `UnkMovedPair`, `UnkEntryVector`: they use local `UnkEntry` and `UnkMovedEntry` types that differ between the files and from `game/UnkEntry.h`.
+- `UnkRecordB0_b44a1`: its move constructor calls `fn_7100097d18`, declared in five hand-written sources; a header declaration needs all of them moved.
+- `UnkButtonId_ovb0108`, `UnkLeaveParams_l9968ec`, `UnkGrabAttack_b59`, `UnkStrIdOut_b0266`: they need a header that lives under `src/` (`game_s7/UnkGuiS7.h`, `game/UnkSmRequest_A5_b73.h`, `game/CSensorDoorComponent/UnkDoorStateMachine_b58.h`, `game_5821e4/CAttackDtor.h`).
+- `UnkCallbackIdList`: in an anonymous namespace in one file (a header would change its linkage).
+- `template UnkValueHolder`: shares its name with the struct in `game/UnkValueHolder.h`.
+- Three `base::UnkIdValueTraits<UnkIdValueVecTag_b43a3<...>>` specialisations: not attempted.
+
+| `tools/struct_check.py` | origin/main | this PR |
+|---|---|---|
+| names in more than one file | 234 | 206 |
+| definitions beyond the first | 397 | 368 |
+| same text everywhere | 117 | 89 |
+| different texts | 117 | 117 |
+
+With #1046 and #1048 as well: 137 names in more than one file, 20 with the same text.
+
+Disagreement list (step 3): none in this batch; every type moved here has one text.
+
+**Type names, batch 2: 34 more same-text definitions moved to one header each (#1048, 2026-12-07).**
+
+Brief M, step 1, batch 2 of 2 of the mechanical moves: type names that several hand-written sources define with the same text everywhere now have one definition, in a header, and each of those sources includes it. Independent of #1046 (no file in common).
+
+Before: 34 type names were defined, word for word, in two to four files each.
+
+After: each is defined once, in 22 new headers named for the type (types used together share one header):
+
+| New header | Types |
+|---|---|
+| `game/UnkFootstepMovement.h` | `UnkFootstepMovement` |
+| `game/UnkGfx258_b0247.h` | `UnkRenderItem_b0247`, `UnkRenderCmd_b0247`, `UnkDrawState_b0247`, `UnkDrawState2_b0247`, `UnkRenderEntry_b0247`, `UnkGfx258_b0247` |
+| `game/UnkIdHashData_b0209.h` | `UnkIdHashData_b0209` |
+| `game/UnkInventory_7101147868.h` | `UnkKeyData`, `UnkAmountNode`, `UnkInventory_7101147868` |
+| `game/UnkListOwner_b0236.h` | `UnkEntryList_b0236`, `UnkListOwner_b0236` |
+| `game/UnkNavMeshPoint_b0252.h` | `UnkNavMeshPoint_b0252` |
+| `game/UnkPathPointVec.h` | `UnkPathPointE`, `UnkPathPointVec` |
+| `game/UnkPolygon108.h` | `UnkPolyPoint108`, `UnkPolygon108` |
+| `game/UnkPowerUpLifeType_b52.h` | `UnkPowerUpLifeType_b52` |
+| `game/UnkReadyObject_l6fe894.h` | `UnkReadyObject_l6fe894` |
+| `game/UnkRecordList_b218.h` | `UnkRecordList_b218` |
+| `game/UnkReturnAreaOwner_ovb0123.h` | `UnkReturnAreaKey_ovb0123`, `UnkReturnAreaModel_ovb0123`, `UnkReturnAreaRender_ovb0123`, `UnkReturnAreaOwner_ovb0123` |
+| `game/UnkShakernautCtrl_b53.h` | `UnkShakernautCtrl_b53` |
+| `game/UnkSlotTable_b0238.h` | `UnkSlot_b0238`, `UnkSlotTable_b0238` |
+| `game/UnkStruct_71008651c8_Entry.h` | `UnkStruct_71008651c8_Entry` |
+| `game/UnkTU2200Elem_lc91f48.h` | `UnkTU2200Elem_lc91f48` |
+| `game/UnkTrailColor_ovb0137.h` | `UnkTrailColor_ovb0137` |
+| `game/UnkVoiceStat.h` | `UnkVoiceStat` |
+| `game/UnkXParasiteMode_A3_b75.h` | `UnkXParasiteMode_A3_b75` |
+| `game/UnkZiplineLink_b49.h` | `UnkZiplineLink_b49` |
+
+- **How.** As in #1046: each definition (with the comment directly above it) is cut from every source, the first source's text goes into the header with the includes it cannot compile without, and the include is added in alphabetical place. Bodies are unchanged; comments that only pointed at another source were dropped.
+- **Check.** Every new header compiles on its own, and every edited source compiles, with a host Clang (`-fsyntax-only`, the project's include paths). No project compiler here, so the byte proof is CI's `check` job. Moving a type's text into a header changes no code.
+- **Packing.** `UnkEntryList_b0236`, `UnkListOwner_b0236` and `UnkRecordList_b218` were defined inside `#pragma pack(push, 4)` in their sources; the first CI run showed seven functions of those units (`InitReflValueListWithRoot`, `fn_71000ee9fc`, `fn_71000eef84`, `fn_7100e1cc70`, `fn_7100e1cfec`, `fn_7100e1d414`, `fn_7100e1d790`) losing their match once the layouts lost it. Their headers now keep the same packing. Reusable: `struct_check` compares text with preprocessor lines blanked, so a move must carry any `#pragma pack` around the definition.
+- **Backed out:** nothing.
+
+| `tools/struct_check.py` | origin/main | this PR |
+|---|---|---|
+| names in more than one file | 234 | 200 |
+| definitions beyond the first | 397 | 360 |
+| same text everywhere | 117 | 83 |
+| different texts | 117 | 117 |
+
+With #1046 as well: 166 names in more than one file, 48 with the same text.
+
+Disagreement list (step 3): none in this batch; every type moved here has one text.
+
+**Type names, batch 1: 35 same-text definitions moved to one header each (#1046, 2026-12-07).**
+
+Brief M, step 1, batch 1 of 2: type names that several hand-written sources define with the same text everywhere now have one definition, in a header, and each of those sources includes it.
+
+Before: 35 type names were defined, word for word, in two to four files each.
+
+After: each is defined once. 14 already had a header that defined them (`base/AudioOut.h`, `game/UnkAIReach.h`, `game/UnkArrayPairRecord_le53cac.h`, `game/UnkBlob_u71.h`, `game/UnkEffectParams_b0117.h`, `game/UnkGameManagerNamedDef.h`, `game/UnkKraidCreatureVec.h`, `game/UnkMat4f.h`, `game/UnkMatrix44_7100078c9c.h`, `game/UnkMtx44_b46a2.h`, `game/UnkMusicMode.h`, `game/UnkProfileSaveArg.h`, `game/UnkSlomoFlags.h`, `game/UnkVec3Result.h`); the sources' copies are dropped and the header included. The other 21 go into 10 new headers named for the type, types used together in one header:
+
+| New header | Types |
+|---|---|
+| `engine/UnkCapsule2D.h` | `UnkCapsule2D` |
+| `engine/UnkGfxStageProgram.h` | `UnkGfxUniformBlock`, `UnkGfxUniform`, `UnkGfxStageProgram` |
+| `game/CChozoCommanderZeroLaserGroundedAttackLayout.h` | `CChozoCommanderZeroLaserGroundedAttack` (the unit header stays declarations only, as `CChozoCommanderGroundAttackLayout.h` does) |
+| `game/UnkAnimUpdate.h` | `UnkAnimChannel`, `UnkAnimUpdate` |
+| `game/UnkAtkLink_o0319.h` | `UnkAtkLink_o0319` |
+| `game/UnkBatalloonGroupHandle_l3dd8b0.h` | `UnkBatalloonMember_l3dd8b0`, `UnkBatalloonGroup_l3dd8b0`, `UnkBatalloonGroupSource_l3dd8b0`, `UnkBatalloonGroupHandle_l3dd8b0` |
+| `game/UnkBossCameraCtrl.h` | `UnkBossCameraCtrl` |
+| `game/UnkEmmyAttackComponent_A3_b64.h` | `UnkTileHitLink1_A3_b64`, `UnkTileHitLink0_A3_b64`, `UnkTileHit_A3_b64`, `UnkTileHitOwner_A3_b64`, `UnkEmmyAttackComponent_A3_b64` |
+| `game/UnkEnergyWaveAttack_ovb0102.h` | `UnkVec3_ovb0102`, `UnkEnergyWaveAttack_ovb0102` |
+| `game/UnkEntry_l61d2c8.h` | `UnkEntry_l61d2c8` |
+
+- **How.** A script cut each definition (with the comment directly above it) out of every source, put the first source's text in the header with the includes it needs (the first source's own includes, reduced to the ones the header cannot compile without), and added the include in alphabetical place. Bodies are unchanged; comments that only pointed at another source ("As src/... defines them") were dropped.
+- **Check.** Every new header compiles on its own, and every edited source compiles, with a host Clang (`-fsyntax-only`, the project's include paths). No project compiler here, so the byte proof is CI's `check` job. Moving a type's text into a header changes no code.
+- **Backed out:** nothing.
+- **Left for batch 2 and later:** 34 more names that compile the same way (next PR); the rest need a file-local type, forward declaration or global moved with them, or depend on one another across files, and are worked by hand. `UnkCallbackIdList` is in an anonymous namespace in one file (moving it would change linkage) and the template `UnkValueHolder` shares its name with the struct in `game/UnkValueHolder.h`, so both stay for now.
+
+| `tools/struct_check.py` | origin/main | this PR |
+|---|---|---|
+| names in more than one file | 234 | 199 |
+| definitions beyond the first | 397 | 358 |
+| same text everywhere | 117 | 82 |
+| different texts | 117 | 117 |
+
+Disagreement list (step 3): none in this batch; every type moved here has one text.
 
 **Record the fifth 2026-12-06 read of reflection-declared: pass, 20 of 20 (#1044, 2026-12-06).**
 
