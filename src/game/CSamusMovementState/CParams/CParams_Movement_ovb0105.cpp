@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkTU811.h"
 #include "reflected/CSamusMovementState/CParams.h"
 #include "types.h"
 
@@ -97,7 +98,6 @@ bool CSamusMovementState_ApplyOffsetToTarget(CSamusMovementState::CParams* self,
 }
 
 struct UnkEmmyAIStagger_b57a3;
-void fn_7100552f10(UnkEmmyAIStagger_b57a3* self);
 
 struct UnkSamusEmmyOwner_b0105 {
     u8 pad_0x0[0x240];

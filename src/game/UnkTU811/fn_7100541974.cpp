@@ -32,7 +32,6 @@ void fn_71002b1de0(void* group, void* entry);
 extern UnkSpawnGroupKey g_unk_71726e1f60 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726e1fa0 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726e20b0 __attribute__((visibility("hidden")));
-extern const UnkVec3 g_unk_7101649ed8 __attribute__((visibility("hidden")));
 
 // An entry registered in a deferred set (the entry is the registration's address).
 struct UnkRegistration_l541974 {

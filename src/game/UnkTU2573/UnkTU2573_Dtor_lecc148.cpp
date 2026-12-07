@@ -55,8 +55,8 @@ void fn_7100ecc148(UnkShot_lecc148* self) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }
-    self->path.ids.path.~UnkStrIdMemberOf();
-    self->path.ids.id.~UnkStrIdMemberOf();
+    self->path.ids.path.~CFilePathStrId();
+    self->path.ids.id.~CStrId();
     self->field_0x120.Free();
     self->field_0xf8.Free();
     self->field_0x78.~UnkShotRef_lecc148();

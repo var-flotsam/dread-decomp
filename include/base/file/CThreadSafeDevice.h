@@ -3,11 +3,11 @@
 // CThreadSafeDevice: functions of this translation unit that other files call (tools/tu_map.py unit 68,
 // 0x710008c7d4-0x710008ef54). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
-struct UnkStrIdPathPair;
 struct UnkEntry_0x30;
 struct UnkPathPairTemp_b45a1;
 struct UnkStrPair_0x10;

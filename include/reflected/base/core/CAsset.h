@@ -21,7 +21,12 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     struct refl_Description;
     ~CAsset() override;
-    u8 pad_0x8[0x50];
+    u8 pad_0x8[0x4c];
+    s32 ref_count;  // 0x54: the asset's reference count (the name is inferred)
 };
 }  // namespace base::core
 static_assert(sizeof(base::core::CAsset) == 0x58, "base::core::CAsset size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(base::core::CAsset, ref_count) == 0x54, "base::core::CAsset::ref_count");
+#pragma GCC diagnostic pop

@@ -4916,7 +4916,7 @@ address,size,name,name_source,subsystem,status
 0x7100daf558,384,base::reflection::refl_InitType<EAmiibo>,reflection,engine/reflection,O
 0x7100daf6d8,4,fn_7100daf6d8,unknown,engine/reflection?,O
 0x7100daf6dc,8712,fn_7100daf6dc,unknown,engine/reflection?,U
-0x7100db18e4,252,fn_7100db18e4,unknown,engine/reflection?,U
+0x7100db18e4,252,fn_7100db18e4,unknown,engine/reflection?,O
 0x7100db19e0,1624,fn_7100db19e0,unknown,engine/reflection?,O
 0x7100db2038,12,fn_7100db2038,unknown,engine/reflection?,O
 0x7100db2044,12,fn_7100db2044,unknown,engine/reflection?,O
@@ -5401,7 +5401,7 @@ address,size,name,name_source,subsystem,status
 0x7100dde000,200,fn_7100dde000,unknown,unknown,O
 0x7100dde0c8,28,fn_7100dde0c8,unknown,unknown,O
 0x7100dde0e4,312,fn_7100dde0e4,unknown,unknown,O
-0x7100dde21c,456,fn_7100dde21c,unknown,unknown,U
+0x7100dde21c,456,fn_7100dde21c,unknown,unknown,O
 0x7100dde3e4,492,fn_7100dde3e4,unknown,unknown,U
 0x7100dde5d0,328,fn_7100dde5d0,unknown,unknown,U
 0x7100dde718,132,fn_7100dde718,unknown,unknown,O

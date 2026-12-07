@@ -32,9 +32,10 @@ public:
     base::global::CStrId sTime;  // 0x30
     base::global::CStrId sTunable;  // 0x38
     base::global::CStrId sTunableVar;  // 0x40
-    u8 pad_0x48[0x8];
+    f32 wait_time = 0.0f;  // 0x48: how long this run of the action waits (the name is inferred)
+    f32 elapsed_time = 0.0f;  // 0x4c: the time waited so far in this run (the name is inferred)
     bool bWaitTick;  // 0x50
-    u8 pad_0x51[0x1];
+    bool wait_tick_pending = false;  // 0x51: set by bWaitTick for the run's first timed update, which then returns Running even when the time is up, so the action never succeeds on that update (the name is inferred)
     bool bShouldHaveLOS;  // 0x52
 };
 }  // namespace behaviortree
@@ -45,6 +46,9 @@ static_assert(offsetof(behaviortree::CWaitAction, fTime) == 0x2c, "behaviortree:
 static_assert(offsetof(behaviortree::CWaitAction, sTime) == 0x30, "behaviortree::CWaitAction::sTime");
 static_assert(offsetof(behaviortree::CWaitAction, sTunable) == 0x38, "behaviortree::CWaitAction::sTunable");
 static_assert(offsetof(behaviortree::CWaitAction, sTunableVar) == 0x40, "behaviortree::CWaitAction::sTunableVar");
+static_assert(offsetof(behaviortree::CWaitAction, wait_time) == 0x48, "behaviortree::CWaitAction::wait_time");
+static_assert(offsetof(behaviortree::CWaitAction, elapsed_time) == 0x4c, "behaviortree::CWaitAction::elapsed_time");
 static_assert(offsetof(behaviortree::CWaitAction, bWaitTick) == 0x50, "behaviortree::CWaitAction::bWaitTick");
+static_assert(offsetof(behaviortree::CWaitAction, wait_tick_pending) == 0x51, "behaviortree::CWaitAction::wait_tick_pending");
 static_assert(offsetof(behaviortree::CWaitAction, bShouldHaveLOS) == 0x52, "behaviortree::CWaitAction::bShouldHaveLOS");
 #pragma GCC diagnostic pop

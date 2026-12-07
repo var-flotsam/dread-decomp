@@ -1142,7 +1142,6 @@ static_assert(__builtin_offsetof(UnkSoundStart, enabled) == 0x16c, "UnkSoundStar
 // handle's sound's setters (nn::atk, stubbed on the port).
 s32 fn_710120a274(u8* player, void** handle, u32 sound, void* x3, const u8* info);
 f32 fn_710120e5c8(void* sound);
-void fn_710120e5b8(void* sound, f32 value);
 void fn_710120e648(void* sound, u32 value);
 void fn_710120e650(void* sound, f32 value);
 bool fn_7100132d20();
