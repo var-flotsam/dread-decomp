@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
 #include "types.h"
+const base::reflection::AttributeKey& fn_71000905e0();

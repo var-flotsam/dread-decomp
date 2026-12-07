@@ -2513,7 +2513,7 @@ address,size,name,name_source,subsystem,status
 0x7100e9b6ac,296,fn_7100e9b6ac,unknown,unknown,O
 0x7100e9b7d4,320,fn_7100e9b7d4,unknown,gui?,U
 0x7100e9b914,76,CMinimapManager_ContainsIdInD642c8List,inferred,unknown,O
-0x7100e9b960,1188,fn_7100e9b960,unknown,game/components?,U
+0x7100e9b960,1188,fn_7100e9b960,unknown,game/components?,O
 0x7100e9be04,348,fn_7100e9be04,unknown,unknown,O
 0x7100e9bf60,268,fn_7100e9bf60,unknown,engine/reflection?,M
 0x7100e9c06c,492,fn_7100e9c06c,unknown,unknown,O
