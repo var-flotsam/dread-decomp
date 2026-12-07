@@ -200,7 +200,7 @@ bool fn_710092e4e8(UnkMelee2_ovb0041* self, UnkMeleeVictim_ovb0041* victim) {
 // The weapon movement a victim without animation component may have (its movement's +0x10).
 struct UnkMeleeWeaponMovement_ovb0041 : ReflectedObject {
     u8 pad_0x8[0x5c];
-    bool field_0x64;
+    bool can_be_meleed;  // CCharClassWeaponMovement::can_be_meleed
 };
 struct UnkMeleeMovementView_ovb0041 {
     u8 pad_0x0[0x10];
@@ -268,7 +268,7 @@ static inline bool HitLands(UnkMelee2_ovb0041* self, UnkMeleeHitMsg_ovb0041* msg
     UnkMeleeWeaponMovement_ovb0041* weapon = movement->weapon;
     if (!weapon || !fn_710009d50c(weapon->refl_GetDynamicClass(), fn_7100ab25ec()))
         return false;
-    return weapon->field_0x64;
+    return weapon->can_be_meleed;
 }
 
 bool fn_7100931804(UnkMelee2_ovb0041* self, UnkMeleeHitMsg_ovb0041* msg) {

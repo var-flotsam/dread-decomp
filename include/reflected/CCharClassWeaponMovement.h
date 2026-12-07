@@ -31,7 +31,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassWeaponMovement() override;
-    bool field_0x64 = false;  // 0x64
+    bool can_be_meleed = false;  // 0x64: whether the owner's melee lands on the projectile (the name is inferred)
     base::global::CRntString sDamageID;  // 0x68: the reflected property's storage, which its getter and setter invokers address (the name is the property's)
     base::global::CRntString sDamageSource;  // 0x98: the reflected property's storage, which its getter and setter invokers address (the name is the property's)
     u32 damage_source_mask = 0;  // 0xc8: the damage kinds of sDamageSource, as bits (the name is inferred)
@@ -49,7 +49,7 @@ public:
 static_assert(sizeof(CCharClassWeaponMovement) == 0xf0, "CCharClassWeaponMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CCharClassWeaponMovement, field_0x64) == 0x64, "CCharClassWeaponMovement::field_0x64");
+static_assert(offsetof(CCharClassWeaponMovement, can_be_meleed) == 0x64, "CCharClassWeaponMovement::can_be_meleed");
 static_assert(offsetof(CCharClassWeaponMovement, sDamageID) == 0x68, "CCharClassWeaponMovement::sDamageID");
 static_assert(offsetof(CCharClassWeaponMovement, sDamageSource) == 0x98, "CCharClassWeaponMovement::sDamageSource");
 static_assert(offsetof(CCharClassWeaponMovement, damage_source_mask) == 0xc8, "CCharClassWeaponMovement::damage_source_mask");
