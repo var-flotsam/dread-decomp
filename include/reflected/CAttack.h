@@ -31,7 +31,7 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CAttack();  // fn_71003606c0
-    CEntity* owner = nullptr;  // 0x8: the entity the attack belongs to (the name is inferred; hand-written sources read it as game/UnkActor.h's UnkActor through OwnerActor, game/CAttack.h)
+    CEntity* owner = nullptr;  // 0x8: the entity the attack belongs to (the name is inferred; hand-written sources read it through the OwnerActor view in game/CAttack.h)
     f32 elapsed_time = 0.0f;  // 0x10: the time since the attack started (the name is inferred)
     bool waiting_for_track = false;  // 0x14: set while the attack waits to start its attack track, so that it is not taken as over (the name is inferred)
     u64 end_timeline_hash = 0xffffffffffffffff;  // 0x18: the key of the timeline the attack plays when it ends (the name is inferred)
