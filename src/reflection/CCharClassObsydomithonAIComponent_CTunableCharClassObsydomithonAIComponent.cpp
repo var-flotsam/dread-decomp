@@ -9,6 +9,7 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassObsydomithonAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -59,7 +60,6 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassObsydomithonAIComponent::CTunableCharClassObsydomithonAIComponent, base::tunable::CTunable);
 
 // CCharClassObsydomithonAIComponent
-namespace CCharClassObsydomithonAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassObsydomithonAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

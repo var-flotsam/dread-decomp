@@ -10,6 +10,8 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassQuetzoaChargeAttack.h"
+#include "reflected/CCharClassQuetzoaEnergyWaveAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -60,8 +62,6 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassQuetzoaAIComponent::CTunableCharClassQuetzoaAIComponent, base::tunable::CTunable);
 
 // CCharClassQuetzoaAIComponent
-namespace CCharClassQuetzoaChargeAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassQuetzoaEnergyWaveAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassQuetzoaAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

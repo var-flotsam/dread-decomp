@@ -7,6 +7,12 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoWarriorXChangeWallAttack.h"
+#include "reflected/CCharClassChozoWarriorXGlaiveSpinAttack.h"
+#include "reflected/CCharClassChozoWarriorXLandAttack.h"
+#include "reflected/CCharClassChozoWarriorXSpitAttack.h"
+#include "reflected/CCharClassChozoWarriorXUltimateGrabAttack.h"
+#include "reflected/CCharClassChozoWarriorXWallClimbAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,12 +24,6 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoWarriorXAIComponent
-namespace CCharClassChozoWarriorXChangeWallAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoWarriorXGlaiveSpinAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoWarriorXLandAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoWarriorXSpitAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoWarriorXUltimateGrabAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoWarriorXWallClimbAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassChozoWarriorXAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

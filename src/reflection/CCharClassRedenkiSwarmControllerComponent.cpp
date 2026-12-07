@@ -7,62 +7,59 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassRedenkiSwarmControllerComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassRedenkiSwarmControllerComponent
-namespace CCharClassRedenkiSwarmControllerComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fDistToStartCharge", 0x47c, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistToEndRecovery", 0x478, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(bool, "bAlwaysForceRailMovement", 0x49c, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fPathRecalculationTime", 0x480, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAttackPathLength", 0x484, (DefaultValue, 1600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistToForceAttack", 0x490, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinChaos", 0x488, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxChaos", 0x48c, (DefaultValue, 2.5f));
-    DREAD_REFLECTED_FIELD(f32, "fMinMovementAnimSpeed", 0x494, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxMovementAnimSpeed", 0x498, (DefaultValue, 4.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWallChargeStunDuration", 0x4a0, (DefaultValue, 0.6f));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCombatSoundSmallGroup", 0x4c8, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCombatSoundMediumGroup", 0x4f8, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCombatSoundLargeGroup", 0x528, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPreparationSoundSmallGroup", 0x558, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPreparationSoundMediumGroup", 0x588, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPreparationSoundLargeGroup", 0x5b8, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sStartChargeSoundSmallGroup", 0x5e8, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sStartChargeSoundMediumGroup", 0x618, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sStartChargeSoundLargeGroup", 0x648, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCollisionWithWallSoundSmallGroup", 0x678, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCollisionWithWallSoundMediumGroup", 0x6a8, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCollisionWithWallSoundLargeGroup", 0x6d8, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(bool, "bPreparationBackAllowed", 0x4a4, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fMinPreparationTime", 0x4a8, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fBackDistanceLength", 0x4ac, (DefaultValue, 0.35f));
-    DREAD_REFLECTED_FIELD(f32, "fBackDistanceWidth", 0x4b0, (DefaultValue, 1.2f));
-    DREAD_REFLECTED_FIELD(f32, "fAttackCooldown", 0x4b4, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(f32, "fAngleLimitDeg", 0x4b8, (DefaultValue, 20.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinDistForAngleLimit", 0x4c0, (DefaultValue, 100.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassRedenkiSwarmControllerComponent::refl_AddAttributes(CClass*) {}
+void CCharClassRedenkiSwarmControllerComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fDistToStartCharge", offsetof(CCharClassRedenkiSwarmControllerComponent, fDistToStartCharge), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistToEndRecovery", offsetof(CCharClassRedenkiSwarmControllerComponent, fDistToEndRecovery), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(bool, "bAlwaysForceRailMovement", offsetof(CCharClassRedenkiSwarmControllerComponent, bAlwaysForceRailMovement), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fPathRecalculationTime", offsetof(CCharClassRedenkiSwarmControllerComponent, fPathRecalculationTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAttackPathLength", offsetof(CCharClassRedenkiSwarmControllerComponent, fAttackPathLength), (DefaultValue, 1600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistToForceAttack", offsetof(CCharClassRedenkiSwarmControllerComponent, fDistToForceAttack), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinChaos", offsetof(CCharClassRedenkiSwarmControllerComponent, fMinChaos), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxChaos", offsetof(CCharClassRedenkiSwarmControllerComponent, fMaxChaos), (DefaultValue, 2.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMinMovementAnimSpeed", offsetof(CCharClassRedenkiSwarmControllerComponent, fMinMovementAnimSpeed), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxMovementAnimSpeed", offsetof(CCharClassRedenkiSwarmControllerComponent, fMaxMovementAnimSpeed), (DefaultValue, 4.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWallChargeStunDuration", offsetof(CCharClassRedenkiSwarmControllerComponent, fWallChargeStunDuration), (DefaultValue, 0.6f));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCombatSoundSmallGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sCombatSoundSmallGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCombatSoundMediumGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sCombatSoundMediumGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCombatSoundLargeGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sCombatSoundLargeGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPreparationSoundSmallGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sPreparationSoundSmallGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPreparationSoundMediumGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sPreparationSoundMediumGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPreparationSoundLargeGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sPreparationSoundLargeGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sStartChargeSoundSmallGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sStartChargeSoundSmallGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sStartChargeSoundMediumGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sStartChargeSoundMediumGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sStartChargeSoundLargeGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sStartChargeSoundLargeGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCollisionWithWallSoundSmallGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sCollisionWithWallSoundSmallGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCollisionWithWallSoundMediumGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sCollisionWithWallSoundMediumGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sCollisionWithWallSoundLargeGroup", offsetof(CCharClassRedenkiSwarmControllerComponent, sCollisionWithWallSoundLargeGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(bool, "bPreparationBackAllowed", offsetof(CCharClassRedenkiSwarmControllerComponent, bPreparationBackAllowed), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fMinPreparationTime", offsetof(CCharClassRedenkiSwarmControllerComponent, fMinPreparationTime), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fBackDistanceLength", offsetof(CCharClassRedenkiSwarmControllerComponent, fBackDistanceLength), (DefaultValue, 0.35f));
+    DREAD_REFLECTED_FIELD(f32, "fBackDistanceWidth", offsetof(CCharClassRedenkiSwarmControllerComponent, fBackDistanceWidth), (DefaultValue, 1.2f));
+    DREAD_REFLECTED_FIELD(f32, "fAttackCooldown", offsetof(CCharClassRedenkiSwarmControllerComponent, fAttackCooldown), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fAngleLimitDeg", offsetof(CCharClassRedenkiSwarmControllerComponent, fAngleLimitDeg), (DefaultValue, 20.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinDistForAngleLimit", offsetof(CCharClassRedenkiSwarmControllerComponent, fMinDistForAngleLimit), (DefaultValue, 100.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x828;
+bool CCharClassRedenkiSwarmControllerComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassRedenkiSwarmControllerComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRedenkiSwarmControllerComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassRedenkiSwarmControllerComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRedenkiSwarmControllerComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassRedenkiSwarmControllerComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassRedenkiSwarmControllerComponent::refl_Destroy(void* obj) { static_cast<CCharClassRedenkiSwarmControllerComponent*>(obj)->~CCharClassRedenkiSwarmControllerComponent(); }
+void* CCharClassRedenkiSwarmControllerComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassRedenkiSwarmControllerComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassRedenkiSwarmControllerComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassRedenkiSwarmControllerComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -73,5 +70,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassRedenkiSwarmControllerComponent
-DREAD_REFLECTED_CLASS(CCharClassRedenkiSwarmControllerComponent, CCharClassFlockingSwarmControllerComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRedenkiSwarmControllerComponent, CCharClassFlockingSwarmControllerComponent);
+#pragma GCC diagnostic pop

@@ -9,87 +9,82 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassEmmyLabAIComponent.h"
+#include "reflected/CCharClassEmmyLabAIComponent/CTunableEmmyLabAIComponent.h"
+#include "reflected/CEmmyConfiguration.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassEmmyLabAIComponent
-namespace CCharClassEmmyLabAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x620;
+void CCharClassEmmyLabAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassEmmyLabAIComponent::refl_AddFields(CClass*) {}
+bool CCharClassEmmyLabAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassEmmyLabAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassEmmyLabAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassEmmyLabAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassEmmyLabAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassEmmyLabAIComponent*>(obj)->~CCharClassEmmyLabAIComponent(); }
+struct CCharClassEmmyLabAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassEmmyLabAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassEmmyLabAIComponent
-DREAD_REFLECTED_CLASS(CCharClassEmmyLabAIComponent, CCharClassEmmyAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyLabAIComponent, CCharClassEmmyAIComponent);
 
 // CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent
-namespace CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent { extern bool refl_fields_added asm("g_unk_71726dc228"); }
-namespace CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726dbfa0"); }
-namespace CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004f687c"); }
-namespace CEmmyConfiguration { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726dc228");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726dbfa0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004f687c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", 0x28);
-    DREAD_REFLECTED_FIELD(f32, "fHeadHeatIncrementFactor", 0x228, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToStartHeatRecover", 0x22c, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(f32, "fHeadHeatRecoveredPerSecond", 0x230, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1PatrolSpeed", 0x234, (DefaultValue, 0.8f), (ShowInConfig, true), (Description, "Speed booster phase 1 patrol speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1PatrolSearchSpeed", 0x238, (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 patrol search speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1PatrolSearch2Speed", 0x258, (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 patrol search 2 speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1SearchSpeed", 0x23c, (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 search speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(bool, "bSpeedBoosterPhase1ChaseSpeedModulation", 0x240, (DefaultValue, false), (ShowInConfig, true), (Description, "Speed booster phase 1 chase speed modulation"), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1ChaseSpeed", 0x244, (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 chase speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1CloseChaseSpeed", 0x248, (DefaultValue, 1.8f), (ShowInConfig, true), (Description, "Speed booster phase 1 close chase speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1FarDistChaseSpeed", 0x24c, (DefaultValue, 850.0f), (ShowInConfig, true), (Description, "Speed booster phase 1 far dist chase speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 50.0f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1CloseDistChaseSpeed", 0x250, (DefaultValue, 300.0f), (ShowInConfig, true), (Description, "Speed booster phase 1 close dist chase speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 50.0f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1OutOfCameraSpeed", 0x254, (DefaultValue, 3.0f), (ShowInConfig, true), (Description, "Speed booster phase 1 out of camera speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1Search2Speed", 0x25c, (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 search 2 speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorOnChaseSpeed", 0x260, (DefaultValue, 0.8f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector on chase speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorOnOutOfCameraSpeed", 0x264, (DefaultValue, 3.0f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector on out of camera speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedChaseFarSpeed", 0x268, (DefaultValue, 0.8f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed chase far speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedChaseCloseSpeed", 0x26c, (DefaultValue, 0.8f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed chase close speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedChase2FeetFarSpeed", 0x270, (DefaultValue, 0.9f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed chase 2 feet far speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedChase2FeetCloseSpeed", 0x274, (DefaultValue, 0.3f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed chase 2 feet close speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedOutOfCameraFarSpeed", 0x278, (DefaultValue, 4.0f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed out of cmaera far speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedOutOfCameraCloseSpeed", 0x27c, (DefaultValue, 3.0f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed out of cmaera close speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectionHeadImpactedSpeedFactor", 0x280, (DefaultValue, 0.5f), (ShowInConfig, true), (Description, "Speed booster phase 2 protection head impacted speed factor"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterAudioVolumeIncrease", 0x284, (DefaultValue, 1.5f), (ShowInConfig, true), (Description, "Speed booster VolumeIncrease"), (MinValue, 1.0f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmyLabAIComponent, rConfig));
+    DREAD_REFLECTED_FIELD(f32, "fHeadHeatIncrementFactor", offsetof(CTunableEmmyLabAIComponent, fHeadHeatIncrementFactor), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToStartHeatRecover", offsetof(CTunableEmmyLabAIComponent, fTimeToStartHeatRecover), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(f32, "fHeadHeatRecoveredPerSecond", offsetof(CTunableEmmyLabAIComponent, fHeadHeatRecoveredPerSecond), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1PatrolSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1PatrolSpeed), (DefaultValue, 0.8f), (ShowInConfig, true), (Description, "Speed booster phase 1 patrol speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1PatrolSearchSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1PatrolSearchSpeed), (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 patrol search speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1PatrolSearch2Speed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1PatrolSearch2Speed), (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 patrol search 2 speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1SearchSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1SearchSpeed), (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 search speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(bool, "bSpeedBoosterPhase1ChaseSpeedModulation", offsetof(CTunableEmmyLabAIComponent, bSpeedBoosterPhase1ChaseSpeedModulation), (DefaultValue, false), (ShowInConfig, true), (Description, "Speed booster phase 1 chase speed modulation"), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1ChaseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1ChaseSpeed), (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 chase speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1CloseChaseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1CloseChaseSpeed), (DefaultValue, 1.8f), (ShowInConfig, true), (Description, "Speed booster phase 1 close chase speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1FarDistChaseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1FarDistChaseSpeed), (DefaultValue, 850.0f), (ShowInConfig, true), (Description, "Speed booster phase 1 far dist chase speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 50.0f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1CloseDistChaseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1CloseDistChaseSpeed), (DefaultValue, 300.0f), (ShowInConfig, true), (Description, "Speed booster phase 1 close dist chase speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 50.0f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1OutOfCameraSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1OutOfCameraSpeed), (DefaultValue, 3.0f), (ShowInConfig, true), (Description, "Speed booster phase 1 out of camera speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase1Search2Speed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase1Search2Speed), (DefaultValue, 2.1f), (ShowInConfig, true), (Description, "Speed booster phase 1 search 2 speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorOnChaseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorOnChaseSpeed), (DefaultValue, 0.8f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector on chase speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorOnOutOfCameraSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorOnOutOfCameraSpeed), (DefaultValue, 3.0f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector on out of camera speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedChaseFarSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorDestroyedChaseFarSpeed), (DefaultValue, 0.8f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed chase far speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedChaseCloseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorDestroyedChaseCloseSpeed), (DefaultValue, 0.8f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed chase close speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedChase2FeetFarSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorDestroyedChase2FeetFarSpeed), (DefaultValue, 0.9f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed chase 2 feet far speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedChase2FeetCloseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorDestroyedChase2FeetCloseSpeed), (DefaultValue, 0.3f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed chase 2 feet close speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedOutOfCameraFarSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorDestroyedOutOfCameraFarSpeed), (DefaultValue, 4.0f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed out of cmaera far speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedOutOfCameraCloseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorDestroyedOutOfCameraCloseSpeed), (DefaultValue, 3.0f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed out of cmaera close speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectionHeadImpactedSpeedFactor", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectionHeadImpactedSpeedFactor), (DefaultValue, 0.5f), (ShowInConfig, true), (Description, "Speed booster phase 2 protection head impacted speed factor"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterAudioVolumeIncrease", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterAudioVolumeIncrease), (DefaultValue, 1.5f), (ShowInConfig, true), (Description, "Speed booster VolumeIncrease"), (MinValue, 1.0f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x288;
+bool CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableEmmyLabAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_Destroy(void* obj) { static_cast<CTunableEmmyLabAIComponent*>(obj)->~CTunableEmmyLabAIComponent(); }
+void* CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableEmmyLabAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -100,5 +95,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

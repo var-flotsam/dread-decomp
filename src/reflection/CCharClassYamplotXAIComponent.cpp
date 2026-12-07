@@ -8,6 +8,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassYamplotXBiteAttack.h"
+#include "reflected/CCharClassYamplotXStepAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -19,8 +21,6 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassYamplotXAIComponent
-namespace CCharClassYamplotXBiteAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassYamplotXStepAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassYamplotXAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

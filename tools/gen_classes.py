@@ -833,6 +833,17 @@ class Unit:
     # classes whose statics (STATICS_LINE) it declares in a namespace of the class's name: tools/gen_reflection.py
     # declares them at the unit's scope instead once the class is declared (class_statics_by_name)
     statics: set[str] = field(default_factory=set)
+    # the classes its reflected fields have as their type (CLASS_FIELD): tools/gen_reflection.py declares such a
+    # class's getter in a namespace of its name (FIELD_GETTER) while the class is not declared, and includes the
+    # class's header instead once it is (with_declared_field_classes)
+    fields: set[str] = field(default_factory=set)
+
+
+# A reflected field of a class type (base/reflection/ReflectedFields.h), and that class's getter as
+# tools/gen_reflection.py declares it while the class is not declared (readable_class_lines):
+# `namespace X { const base::reflection::CClass* refl_GetClass(); }`.
+CLASS_FIELD = re.compile(r"\bDREAD_REFLECTED_CLASS_FIELD\(([\w:]+),")
+FIELD_GETTER = re.compile(r"^namespace ([\w:]+) \{ const base::reflection::CClass\* refl_GetClass\(\); \}$", re.M)
 
 
 # A class's statics as tools/gen_reflection.py declares them while the class keeps the namespace form
@@ -870,6 +881,10 @@ def reflection_blocks() -> tuple[set[str], dict[str, str], dict[str, set[str]], 
             starts.add(m.start())
         for m in STATICS_LINE.finditer(text):
             unit.statics.add(m.group(1))
+            starts.add(m.start())
+        unit.fields = set(CLASS_FIELD.findall(text))
+        for m in FIELD_GETTER.finditer(text):
+            unit.fields.add(m.group(1))
             starts.add(m.start())
         for m in NAMESPACE_OPEN.finditer(text):
             if m.start() not in starts:
@@ -998,13 +1013,16 @@ def clashes(classes: set[str], types: dict[str, dict], units: list[Unit],
     enum class E : u32; }`) opens X's namespace unless X's header declares E (`nested`: class -> its nested enums):
     a unit that sees the class drops that line (tools/gen_reflection.py, without_nested_declarations). A class's
     statics open its namespace only while it keeps the namespace form: a declared class's are declared at the
-    unit's scope (tools/gen_reflection.py, class_statics_by_name). A unit that includes a class's header sees the
-    classes it is nested in too (deps)."""
+    unit's scope (tools/gen_reflection.py, class_statics_by_name). The getter of a field's class opens the class's
+    namespace while the class is not declared; a declared one's header is included instead (tools/gen_reflection.py,
+    with_declared_field_classes). A unit that includes a class's header sees the classes it is nested in too (deps)."""
     out: dict[str, str] = {}
     for u in units:
-        converted = (u.done | set(u.blocks)) & classes
+        converted = (u.done | set(u.blocks) | u.fields) & classes
         included = {b for c in converted for b in deps(c, types)}
         opened = set(u.opened)
+        for t in u.fields - classes:
+            opened |= prefixes(t)
         opened |= {scope for scope, e in u.enums if e not in (nested or {}).get(scope, {})}
         for s in u.statics - classes:
             opened |= prefixes(s)

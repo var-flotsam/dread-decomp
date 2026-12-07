@@ -19,6 +19,8 @@ using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "reflected/COffset.h"
+#include "reflected/CCharClassNailongThornsAttack.h"
+#include "reflected/CCharClassNailuggerAcidBallsAttack.h"
 #include "base/reflection/ValueOps.h"
 namespace base::serialization { enum class EPersistence : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
@@ -124,8 +126,6 @@ DREAD_REFLECTED_ROOT_CLASS(CPattern);
 // CCharClassNailongAIComponent
 extern base::reflection::CType g_unk_71726f5280;
 extern base::reflection::CType g_unk_71726f5eb8;
-namespace CCharClassNailongThornsAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassNailuggerAcidBallsAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassNailongAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

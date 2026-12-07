@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassShakernautDoubleGroundShockAttack.h"
+#include "reflected/CCharClassShakernautPiercingLaserAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,8 +20,6 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassShakernautAIComponent
-namespace CCharClassShakernautDoubleGroundShockAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassShakernautPiercingLaserAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassShakernautAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

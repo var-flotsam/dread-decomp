@@ -7,34 +7,31 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassDemolitionBlockActivatableActorLifeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassDemolitionBlockActivatableActorLifeComponent
-namespace CCharClassDemolitionBlockActivatableActorLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sActivatableObjAnim", 0x150, (DefaultValue, ""), (Description, "Animation on activation object"));
-    DREAD_REFLECTED_FIELD(CStrId, "sActivatableObjAnimRelax", 0x158, (DefaultValue, ""), (Description, "Animation relax on activation object"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassDemolitionBlockActivatableActorLifeComponent::refl_AddAttributes(CClass*) {}
+void CCharClassDemolitionBlockActivatableActorLifeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sActivatableObjAnim", offsetof(CCharClassDemolitionBlockActivatableActorLifeComponent, sActivatableObjAnim), (DefaultValue, ""), (Description, "Animation on activation object"));
+    DREAD_REFLECTED_FIELD(CStrId, "sActivatableObjAnimRelax", offsetof(CCharClassDemolitionBlockActivatableActorLifeComponent, sActivatableObjAnimRelax), (DefaultValue, ""), (Description, "Animation relax on activation object"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x160;
+bool CCharClassDemolitionBlockActivatableActorLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassDemolitionBlockActivatableActorLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassDemolitionBlockActivatableActorLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassDemolitionBlockActivatableActorLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassDemolitionBlockActivatableActorLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassDemolitionBlockActivatableActorLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassDemolitionBlockActivatableActorLifeComponent::refl_Destroy(void* obj) { static_cast<CCharClassDemolitionBlockActivatableActorLifeComponent*>(obj)->~CCharClassDemolitionBlockActivatableActorLifeComponent(); }
+void* CCharClassDemolitionBlockActivatableActorLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassDemolitionBlockActivatableActorLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassDemolitionBlockActivatableActorLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassDemolitionBlockActivatableActorLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -45,5 +42,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassDemolitionBlockActivatableActorLifeComponent
-DREAD_REFLECTED_CLASS(CCharClassDemolitionBlockActivatableActorLifeComponent, CCharClassDemolitionBlockLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassDemolitionBlockActivatableActorLifeComponent, CCharClassDemolitionBlockLifeComponent);
+#pragma GCC diagnostic pop

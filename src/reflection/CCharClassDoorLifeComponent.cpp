@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassDoorLifeComponent.h"
 namespace base::math { class CVector4D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector4D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -45,9 +42,8 @@ base::reflection::CTypedValue fn_71008b3324(void* data, void* object, base::refl
 void fn_71008b28c4(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71008b33b4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b2a40(CFunction* fn, const char* name);
-namespace CCharClassDoorLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CCharClassDoorLifeComponent::refl_AddAttributes(CClass*) {}
+void CCharClassDoorLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_fMinTimeClosed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008b2d64);
     DREAD_REFLECTED_FUNCTION("_fMinTimeClosed_SetterFunction")
         fn_71008b1b68(fn, "_fMinTimeClosed_SetterFunction");
@@ -93,17 +89,16 @@ void refl_AddFields(CClass* cls) {
         fn_71008b2a40(fn, "_m_bStartOpened_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bStartOpened", (DefaultValue, false), (Description, "Doorframe must start as opened"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x150;
+bool CCharClassDoorLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassDoorLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassDoorLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassDoorLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassDoorLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassDoorLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassDoorLifeComponent::refl_Destroy(void* obj) { static_cast<CCharClassDoorLifeComponent*>(obj)->~CCharClassDoorLifeComponent(); }
+void* CCharClassDoorLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassDoorLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassDoorLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassDoorLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -114,5 +109,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassDoorLifeComponent
-DREAD_REFLECTED_CLASS(CCharClassDoorLifeComponent, CCharClassItemLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassDoorLifeComponent, CCharClassItemLifeComponent);
