@@ -2,14 +2,10 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
+#include "game/UnkMat4f.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-// As src/game/UnkSpawnVolume.cpp names it.
-struct UnkMat4f {
-    f32 m[4][4];
-};
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkMat4f fn_7100079c60(const UnkVec3f* from, const UnkVec3f* to) {

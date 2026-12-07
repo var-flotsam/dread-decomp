@@ -17,6 +17,7 @@
 #include "game/UnkTU57.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
+#include "game/UnkProfileSaveArg.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
@@ -28,11 +29,6 @@ struct Uuid {
 Uuid GenerateUuid();
 s32 TSNPrintf(char* buffer, u64 size, const char* format, ...);
 }  // namespace nn::util
-
-struct UnkProfileSaveArg {
-    void* field_0x0;
-    void* field_0x8;
-};
 
 // As its definition (src/game/UnkTU2553/UnkTU2553_Manager_ovb0205.cpp) has it.
 
