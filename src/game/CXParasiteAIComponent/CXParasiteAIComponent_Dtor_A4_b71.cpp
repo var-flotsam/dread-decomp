@@ -3,11 +3,10 @@
 // binding's file path id first) and the array of entries, drops the reference at +0x146d0, then runs the
 // base's destructor, fn_7100369380. Names are placeholders.
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkTU1102.h"
 #include "game/UnkXParasiteAI.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-extern void* g_unk_7101a6a1c8[];
 
 // One counted reference less; the last one deletes the object (vtable slot 0x10).
 static inline void Release(UnkRefObject* p) {

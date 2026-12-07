@@ -3586,7 +3586,7 @@ address,size,name,name_source,subsystem,status
 0x71007b4a5c,8,CEmmyValveComponent::refl_Equals,reflection,game/components,O
 0x71007b4a64,8,CEmmyValveComponent::refl_Hash,reflection,game/components,O
 0x71007b4a6c,28,CEmmyValveComponent::refl_TypeOf,reflection,game/components,O
-0x71007b4a88,260,CEmmyValveComponent::refl_Construct,reflection,game/components,U
+0x71007b4a88,260,CEmmyValveComponent::refl_Construct,reflection,game/components,O
 0x71007b4b8c,4,CEmmyValveComponent::refl_CopyConstruct,reflection,game/components,O
 0x71007b4b90,4,CEmmyValveComponent::refl_MoveConstruct,reflection,game/components,O
 0x71007b4b94,12,CEmmyValveComponent::refl_Destroy,reflection,game/components,O
@@ -4465,7 +4465,7 @@ address,size,name,name_source,subsystem,status
 0x71007d4880,8,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Equals,reflection,game/characters,O
 0x71007d4888,8,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Hash,reflection,game/characters,O
 0x71007d4890,28,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_TypeOf,reflection,game/characters,O
-0x71007d48ac,104,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Construct,reflection,game/characters,U
+0x71007d48ac,104,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Construct,reflection,game/characters,O
 0x71007d4914,4,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_CopyConstruct,reflection,game/characters,O
 0x71007d4918,4,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_MoveConstruct,reflection,game/characters,O
 0x71007d491c,12,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Destroy,reflection,game/characters,O

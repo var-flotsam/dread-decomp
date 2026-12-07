@@ -51,3 +51,4 @@ void fn_7100d97c30(UnkReflType* self, const base::global::CStrId& name, void (*i
 void fn_7100d99934(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100d9b18c(UnkIdRecord60* self, UnkIdRecord60* other);
 void fn_7100d9bffc(UnkLightsElem_b42a3* self, const UnkLightsElem_b42a3* other);
+void fn_7100d9b128(UnkLightsElem_b42a3* self);

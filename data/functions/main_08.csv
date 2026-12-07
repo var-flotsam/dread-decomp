@@ -5105,7 +5105,7 @@ address,size,name,name_source,subsystem,status
 0x71008f49d4,8,CSegmentLightComponent::refl_CopyAssign,reflection,game/components,O
 0x71008f49dc,8,CSegmentLightComponent::refl_MoveAssign,reflection,game/components,O
 0x71008f49e4,188,fn_71008f49e4,unknown,game/components?,O
-0x71008f4aa0,392,fn_71008f4aa0,unknown,game/components?,U
+0x71008f4aa0,392,fn_71008f4aa0,unknown,game/components?,O
 0x71008f4c28,12,fn_71008f4c28,unknown,game/components?,O
 0x71008f4c34,132,fn_71008f4c34,unknown,game/components?,O
 0x71008f4cb8,248,fn_71008f4cb8,unknown,game/components?,O
