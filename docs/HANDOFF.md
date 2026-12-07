@@ -25,11 +25,14 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   (item (s); the coordinator recommends no); the coordinator's calls of 2026-12-06, to confirm (item (al)). For
   notice: what is left of `flatten` (item (v)); 0x7100d54d78 (item (w)); `NoContact()` in four files (item
   (x)); #922's shared-address list (item (p)). **Workers:** no helper scripts under `build/` (a junction to the
-  main checkout's; item (ab)). The queue, nearest first: the census's next placeholders, a member at a time
-  (`CMovementComponent::field_0x100`, 313 functions; `CCharClassAIComponent::field_0x15c`, 101;
-  `CCameraCtrl::field_0x18`, 68; `CBaseTriggerComponent`'s pad, 56; items (ac), (bb), (bh)); the
-  `reflection-undeclared` survey's batches (item (bk)); a read of `reflection-declared` after each large batch
-  ((bg)); the readers' open point left ((aw)); the allocator class batch (item (am)); the old-style invokers (item (an)); the
+  main checkout's; item (ab)). The queue, nearest first: briefs K to O (#1043, Duet credit ending 2026-12-08; item
+  (bp)); the fifth read's two open points, the generated sources' opening comment (fix in
+  `tools/gen_reflection.py`, batched with other generator changes) and the stricter reading of `CBehavior::kind`
+  (item (bn)); names for the members that hold `reflection-open`, since typed `field_0x..` members free nothing
+  (item (bm); the survey's estimates: `CMovementComponent`/`CollisionHit` about 489, GUI classes under
+  `CDisplayObject` 468, `CCharClassAIComponent` with `CPerceptionRuleSet::field_0x39` 346, `CLifeComponent` 219,
+  `CUsableComponent` 192; items (ac), (bb), (bh)); what is left of `reflection-undeclared` ((bl)); the readers'
+  open point left ((aw)); the allocator class batch (item (am)); the old-style invokers (item (an)); the
   ref-counted hub (item (ag)); the views of `CFunction` (item (af)); the 18 untried minors of the 15-to-19 band (item (y); the 5-to-14 bands are triaged and
   the lookup-order, not-void and sum-of-squares recipes are spent); `check.py` resolving a generated
   `refl_FindTyped` specialization to its address (0x71005f5f1c, for the held draft 0x71005f5c3c; item (ad)); the GrowAt copies and other
@@ -47,16 +50,16 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   `O`, 565 `m`, 342 `M`, 1 `W`, 4,077 `U`; `data/equivalence.csv` holds 895 rows: 240 proved, 59 tested, 301
   `behaves`, 266 `inconclusive`, 29 `fail` (digest a2; rules 11 rows current only through
   `data/equivalence_kept.csv`). `check.py` was not rerun for this page.
-- **What moved since the last round** (#1023 to #1028; journal): layouts and names only. No status changed
-  (`O` 96,389, `m` 565, `U` 4,077) and the headline stays **23.44%** (`reflection-declared` 7,562); the read of
-  #1021 still holds, since none of these touched its three tools (#1027 changed only `gen_clones.py`). Laid out
-  over their padding: `CWeaponMovement` with `DamageRequest` and `WeaponHit` (#1023), `CCameraCtrl` with
-  `CameraView` and its callback sets (#1024), `CMovementComponent` with `CollisionHit` (#1025). They freed no
-  function: each moved the first placeholder in reach to a member or type further on (`followups.md`, (bh)).
-  Renamed, both inferred: `base::UnkDeferredSet`/`UnkDeferredCallback` to `DeferredSet`/`DeferredCallback`
-  (#1027, 124 files) and `UnkXform` to `Transform` (#1028, 299 files). #1026 settled the readers' points (ax) to
-  (ba): `GameBBPropDef`'s slots named, `bone_mask_id` signed, `maintain_frame_unit`, and the evidence of
-  `CBehavior::status` and `CVariable::field_0xa9`.
+- **What moved since the last round** (#1030 to #1044; journal): the generators declared more classes and the
+  headline went from 23.44% to **24.15%**. The fourth read of `reflection-declared` (#1036) **failed, 18 of 20**
+  (enums without values; `CBehavior::status`); fixed by #1039 (`kind`, `BehaviorKind`) and #1041 (238 enums
+  with registered values), and the fifth **passed, 20 of 20** (#1044, seed 2026120605, population 9,152,
+  generator commit 2dec55205c06). `reflection-undeclared` fell from 11,560 to **5,052** functions (generator support, #1030 to #1033,
+  #1035, #1041, #1042; `followups.md`, (bl)), most into `reflection-open` (**7,881**, held by placeholder
+  members; (bm)); naming `CAttack::field_0x14` (#1034) freed 8 functions and the pads of `CCharClassAttack` and
+  `CCharClassWeaponMovement` (#1038, #1040) none. `UnkNameHash` became `PrecomputedHash` (#1037). The pull
+  requests' check summaries read `O 96405, m 567`; this page counts the status column of `data/functions/`
+  (96,389 `O`; `check.py` derives statuses afresh from the sources); the 16 are not reconciled.
 - **What to match next** (owner, 2026-11-17, #565): the cheapest or most unlocking functions, not the boot
   path (`tools/hubs.py --ready`); since 2026-12-03 (owner) the existing drafts, the minors and the generated
   reflection families, on subscription agents (no API batch tools in December). Procedure in
@@ -70,7 +73,7 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 | Area | State |
 |---|---|
 | Phases 1-3 (dump, recon, compiler) | **Done.** `docs/recon.md`, `docs/compiler.md` |
-| Generators | **In maintenance.** `src/lifted/` 46,443 functions; the lifter's byte mode is at its limit. Output counts once its family passes a sampled read; the reflection family has 11 reads in `data/family_reads.csv`; the latest (2026-12-06, `reflection-declared`, #1021, generator commit 8c656d92c40d) **passed, 20 of 20**, and holds while `tools/gen_reflection.py`, `gen_classes.py` and `refl_families.py` are unchanged (new member rows are data, #979, but a large layout batch gets a re-read, item (bg)). No other sub-family or family has been read. The next placeholders: `followups.md`, item (ac) |
+| Generators | **In maintenance.** `src/lifted/` 46,443 functions; the lifter's byte mode is at its limit. Output counts once its family passes a sampled read; the reflection family has 13 reads in `data/family_reads.csv`; the latest (2026-12-06, `reflection-declared`, #1044, seed 2026120605, generator commit 2dec55205c06) **passed, 20 of 20**, after a fail (#1036, 18 of 20). Other readings it gives: 14 of 20 if `CBehavior::kind` must be a documented unknown; 0 of 20 if the generated files' opening comment counts. It holds while the three generator tools stay unchanged; the comment fix (`tools/gen_reflection.py`) makes it stale, so batch it. Sub-families (`tools/refl_families.py --version 2.1.0`, 26,216 functions): declared 9,152, open 7,881, functions 135, undeclared 5,052, other 3,996. No other sub-family or family has been read. The next placeholders: `followups.md`, items (ac), (bm) |
 | Hand matching | **In progress.** Declarations and type names: `tools/decl_check.py`, `tools/struct_check.py` |
 | Drafts | **2,103 drafts** (`drafts/INDEX.csv`, counted by script on 2026-12-06 after #1028, unchanged since #1021; `drafts.py build-check` 2,065 of 2,104 build after #1009, item (aq)); 9 graded `match` and held, among them 0x71005c3160 and 0x71005f5c3c (#957; item (ad)). 0x710049a664 stays a held byte match for the owner (its index note still says 16 unchecked relocations; 14 since #940). What still holds the held drafts: #917's "Still held" and `followups.md`, items (b) and (l) |
 | Proofs | Renaming walk and symbolic proof, both by default; seven adversarial review rounds, both proofs held in round 7; the one proof/emulator contradiction was the emulator's (#858). V3 (nightly re-judging, digest a2) is merged (#889) and kept off by the owner (2026-12-03). `equiv_test.py` releases each function's runs once its verdict is recorded (#904) and has per-function limits (#912: `--max-memory-mb`, `--max-seconds-per-function`; a limit verdict is never written); its peak per function is not reduced yet. It models the guard runtime and gives each guard both states (#930, rules 12 for the guarded rows only; `data/equivalence_kept.csv` is the fail-closed list of rules-11 rows that stay current). Open: three proved rows (0x710014d9e8, 0x710021f168, 0x7100eeb498) stop on the cross-check's bound; for 0x710014d9e8 the memory growth is not live Python objects and its cause is not found |
@@ -91,9 +94,9 @@ Generated by `tools/progress.py --slice boot --handoff` on 2026-12-06 from `data
 
 Done, whole binary (`O`, or `m` that `tools/equiv_test.py` proved equivalent): **73.47%**; 240 of the 565 `m` functions are verified (115,844 bytes); 58 more are tested only (the emulator test alone, tier 3, not done; 18,516 bytes).
 
-Completeness, whole binary (`tools/progress.py --quality`): matching and clean in form **23.44%** (17,836 functions; byte-matching, hand-written, no steering form 18.62%, plus generated, read and passed 4.81%); byte-matching but not clean in form yet 49.42% (generated source not yet read 43.99%, hand-written with a steering form 5.43%); identical behaviour with other bytes 0.62% (240 functions, proved, a match for later); tested (same instructions, the emulator test alone, tier 3) 0.10% (58 functions); functional (same results on every input tried, tier 3) 0.62% (301 functions). Names are a second figure, on the next line.
+Completeness, whole binary (`tools/progress.py --quality`): matching and clean in form **24.15%** (19,426 functions; byte-matching, hand-written, no steering form 18.62%, plus generated, read and passed 5.53%); byte-matching but not clean in form yet 48.70% (generated source not yet read 43.28%, hand-written with a steering form 5.43%); identical behaviour with other bytes 0.62% (240 functions, proved, a match for later); tested (same instructions, the emulator test alone, tier 3) 0.10% (58 functions); functional (same results on every input tried, tier 3) 0.62% (301 functions). Names are a second figure, on the next line.
 
-Names, whole binary (`tools/progress.py --quality`), a second figure beside the headline, not a cut to it: named **0.08%** (80 functions) = own name from a source 0.03% (26) + own name inferred 0.05% (54); a real name in the source only, not counted, 0.00% (2). Of byte-matching, hand-written, no steering form: names loose 0.08% (82 functions; touching a documented unknown 0.00%, 0), names strict 0.06% (59), per function (595 by file); generated, clean, not yet read 0.00% (0); generated, read and passed 4.81% (7,562). Names are a floor a tool can see, not a reading.
+Names, whole binary (`tools/progress.py --quality`), a second figure beside the headline, not a cut to it: named **0.08%** (80 functions) = own name from a source 0.03% (26) + own name inferred 0.05% (54); a real name in the source only, not counted, 0.00% (2). Of byte-matching, hand-written, no steering form: names loose 0.08% (82 functions; touching a documented unknown 0.00%, 0), names strict 0.06% (59), per function (595 by file); generated, clean, not yet read 0.00% (0); generated, read and passed 5.53% (9,152). Names are a floor a tool can see, not a reading.
 
 Near misses, whole binary (`tools/progress.py --fuzzy`): 248 functions not yet done are at 95% similarity or more (0.18 MB); fuzzy match, each function's bytes weighted by its similarity, 78.30%. Closeness, not completion: no threshold uses it.
 <!-- progress:end -->
@@ -106,9 +109,9 @@ in the PR title. Matching pull requests commit the status rows `check.py --updat
 | Stream | Next |
 |---|---|
 | Hand matching | The minors' last mile (journal index, "Permuter clues and the minors' last mile"): the bands of 1 to 14 differing instructions are triaged (#935 to #947, #953) and the three #953 recipes gave 0 of 31 more in #957; left, the 18 untried minors of the 15-to-19 band (`followups.md`, (y)). The near misses of the lean waves, by `equiv_test.py --any-kind` and the permuter (0x7100dcc404, 0x7101189e6c, 0x71008be4e0); a rerun of the twin re-harvest; whole-unit files where local statics must line up (#644). The lean line (1 to 4 KB) and the large functions are parked |
-| Layouts, a class at a time | The census's first placeholders (`followups.md`, (bh)): `CMovementComponent`'s and `CCameraCtrl`'s placeholder members, `DamageRequest`'s fields, `CBaseTriggerComponent`, `CAIAttackComponent` ((ac), (au), (bi)); the `reflection-undeclared` survey's batches ((bk)); `CCharClassAIComponent`'s 28 placeholder members ((bb)); the classes `gen_fields.py` still holds back ((bd)); the day's local views ((bf)); `UnkDefaultAllocator` and `UnkSubAllocator` on `IAllocator` ((am)); the pool copies still storing the vtable by hand ((af)); the animtree views and slots ((as)); `ActionInsertRequest`'s leftovers ((at)); a header batch naming the id-table slots the wave-5 workers met ((r)); type names with differing texts (`tools/struct_check.py`); the four ref-counted declarations as one class ((ag)); `CBehaviorTree` and `CActor` ((ai), (aj)); one shared record type for `UnkIdWords4` (#848). Worked example: `include/game/UnkXParasiteAI.h` |
+| Layouts, a class at a time | Names for the placeholder members that hold `reflection-open`, not more typed `field_0x..` rows (`followups.md`, (bm), (bh)): `CMovementComponent`'s and `CCameraCtrl`'s placeholder members, `DamageRequest`'s fields, `CCharClassAttack`'s 21 (after the AI-component members they are compared with), `CBaseTriggerComponent`, `CAIAttackComponent` ((ac), (au), (bi)); what is left of `reflection-undeclared` ((bl)), the 59 hand-written `CAttack` subclass layouts and the briefs K to O ((bp)); `CCharClassAIComponent`'s 28 placeholder members ((bb)); the classes `gen_fields.py` still holds back ((bd)); the day's local views ((bf)); `UnkDefaultAllocator` and `UnkSubAllocator` on `IAllocator` ((am)); the pool copies still storing the vtable by hand ((af)); the animtree views and slots ((as)); `ActionInsertRequest`'s leftovers ((at)); a header batch naming the id-table slots the wave-5 workers met ((r)); type names with differing texts (`tools/struct_check.py`); the four ref-counted declarations as one class ((ag)); `CBehaviorTree` and `CActor` ((ai), (aj)); one shared record type for `UnkIdWords4` (#848). Worked example: `include/game/UnkXParasiteAI.h` |
 | Proof and drafts | The seven minors still differing in a value (`followups.md`, (q); #923 fixed six of 13); the permuter's write-back bug on special members ((t); the clue job is done, #934); the owner's word on own-local-static ceilings (0x710049a664, 0x71005c3160) and on the void-return question ((s)); the drafts #917 still holds, by reason; harness reach for the inconclusive rows (coverage and access limits; `followups.md` B5); B and J stay strict; the owner's word on switching V3 on. The drafts that do not build. The unjudged bands are swept and not worth sweeping again (#918) |
-| Readability | `reflection-declared` passed its read again (#1021, after a fail in #1011); next, the census's next placeholders (`refl_families.py --census`; `followups.md`, (ac)), the readers' open point left ((aw); (ax) to (ba) settled in #1026), and a re-read after each large layout batch ((bg)); a change to `gen_classes.py` or `refl_families.py` makes the pass stale, so batch such changes ((ap)); the old-style invokers ((an)); `flatten` beyond `GrowAt`'s callers ((v)); names through `rename.py` only |
+| Readability | `reflection-declared` passed its fifth read (#1044, 20 of 20) after the fourth failed (#1036); next, the census's next placeholders (`refl_families.py --census`; `followups.md`, (ac)), the fifth read's open points ((bn): the generated files' opening comment, `CBehavior::kind` as a documented unknown), the readers' open point left ((aw); (ax) to (ba) settled in #1026, `CBehavior`'s word superseded by #1039), and a re-read after each large layout or generator batch ((bg)); a change to `gen_classes.py` or `refl_families.py` makes the pass stale, so batch such changes ((ap)); the old-style invokers ((an)); `flatten` beyond `GrowAt`'s callers ((v)); names through `rename.py` only |
 | Tooling | `tu_map.py --function` rewrites `data/tu_map.csv` ((av)); `gen_classes.py` cannot lay out a subclass registering members in its base's bytes ((bc)); the documented-unknown offset assert in `gen_classes.py` ((ap)); the relocations still unchecked: statics at shared addresses (345 addresses named by several symbols, 28 shared with a named global; `followups.md`, (p)), undecoded own-section tables, local statics (item 4); inline special members beyond the two `data/special_copies.csv` rows ((z)); file-local class vtables ((w)); a generated `refl_FindTyped` specialization resolved to its address ((ad)); a flaky Windows tool test ((ae)); the kit problems wave 5 met (`followups.md`, (r)); `check.py`'s `EQUIV-UNJUDGED` warning (8 minors left with no verdict row after #918, all stopped at a limit; per #918, not rerun here); the IR check of the model-output screen and a memory limit for candidate compiles (T2, T6); the lean kit's findings (#848); the journal rollover is by hand |
 | Port layer, lifter | **On hold** with the port (`docs/PORT_PLAN.md`) |
 
@@ -132,6 +135,10 @@ tries in a row (#935); 0x710049a664 and 0x71005c3160 held for the owner. On 2026
 `followups.md`, (al)): the tenth documented unknown after a whole-binary search (#991); inferred type names
 without the `C` prefix; layout growth of a passed sub-family through data only; merges with `check` skipped
 by the workflow's cache rule after confirming the earlier passing run (again #1019, #1020, #1023, #1026);
-`verify.py`'s new `gen_fields` step (#1017); the eleventh documented unknown removed by naming the member
-(#1020); the renames of #1008 (446 files), #1027 (124) and #1028 (299) as ordinary pull requests; a worker
-allowed to edit `tools/gen_clones.py`'s type spellings for #1027. Earlier decisions: `docs/reference.md`, "Decisions made".
+`verify.py`'s `gen_fields` step (#1017); the eleventh documented unknown removed by naming the member (#1020);
+the renames of #1008, #1027 and #1028 as ordinary pull requests; a worker allowed to edit `tools/gen_clones.py`'s
+type spellings (#1027). Later that day (the coordinator's, not the owner's; `followups.md`, (al), calls 12 to
+20): generator changes for nested enums, `CTunable*` classes, enum values and classes held by value as ordinary
+pull requests (#1031, #1033, #1041, #1042), workers allowed to edit five generator files and one line of
+`tools/refl_attrs.py`, #1033's no-address design, `BehaviorKind` (#1039), merges with `check` skipped on identical
+inputs (#1036, #1040, #1042), briefs K to O. Earlier decisions: `docs/reference.md`, "Decisions made".
