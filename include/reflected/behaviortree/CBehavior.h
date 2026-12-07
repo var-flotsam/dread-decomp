@@ -7,6 +7,7 @@
 
 #include "reflected/CGameObject.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/behaviortree/BehaviorKind.h"
 #include "types.h"
 
 class CEntity;
@@ -31,7 +32,7 @@ public:
     behaviortree::CBehaviorTree* tree;  // 0x10: the behaviour tree the node belongs to (the name is inferred)
     CEntity* entity;  // 0x18: the entity the behaviour acts for: the entity of the AI component that runs the tree (the name is inferred)
     WeakHandle* parent;  // 0x20: a weak reference to the node that holds this one, a composite or a decorator (the name is inferred)
-    s32 status;  // 0x28: the behaviour's status (the name is inferred and doubtful: the values are per-class constants, not the reflected behaviortree::SStatus::Enum values the tree passes; no reader found, so no enum is given)
+    behaviortree::BehaviorKind kind;  // 0x28: which base class the node was built as, set once by the constructors (the name and the type game/behaviortree/BehaviorKind.h are inferred; no reader is known)
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CBehavior) == 0x30, "behaviortree::CBehavior size");
@@ -40,5 +41,5 @@ static_assert(sizeof(behaviortree::CBehavior) == 0x30, "behaviortree::CBehavior 
 static_assert(offsetof(behaviortree::CBehavior, tree) == 0x10, "behaviortree::CBehavior::tree");
 static_assert(offsetof(behaviortree::CBehavior, entity) == 0x18, "behaviortree::CBehavior::entity");
 static_assert(offsetof(behaviortree::CBehavior, parent) == 0x20, "behaviortree::CBehavior::parent");
-static_assert(offsetof(behaviortree::CBehavior, status) == 0x28, "behaviortree::CBehavior::status");
+static_assert(offsetof(behaviortree::CBehavior, kind) == 0x28, "behaviortree::CBehavior::kind");
 #pragma GCC diagnostic pop
