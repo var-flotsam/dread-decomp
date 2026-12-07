@@ -36,9 +36,9 @@ struct UnkSoundProofLinkBase_la3037c {
         if (callbacks.data) {
             for (u64 i = 0; i < callbacks.count; ++i) {
                 ErasedValue& v = callbacks.data[i];
-                if (v.ops) {
-                    v.ops->destroy(&v);
-                    v.ops = nullptr;
+                if (v.type) {
+                    v.type->m_destroy(&v);
+                    v.type = nullptr;
                 }
             }
             callbacks.count = 0;

@@ -34,11 +34,11 @@ void fn_710023b424(ErasedValueVector* self, const ErasedValue* value) {
     } else {
         p = self->data;
     }
-    p[n].ops = nullptr;
-    ErasedValueOps* ops = value->ops;
-    if (ops->copy) {
-        p[n].ops = ops;
-        ops->copy(&p[n], value);
+    p[n].type = nullptr;
+    const base::reflection::CType* type = value->type;
+    if (type->m_copyConstruct) {
+        p[n].type = type;
+        type->m_copyConstruct(&p[n], value);
     }
     ++self->count;
 }
