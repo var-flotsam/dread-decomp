@@ -305,6 +305,18 @@ def main() -> int:
     for a, n in sorted(gen_reflection.loose_names(orig, args.version, attached, {t.name for t in types.values()}).items()):
         put(a, n, "reflection")
 
+    # 3b''. Each class's own refl_GetDynamicClass: the function that calls the class's getter and returns its
+    # descriptor (gen_reflection.dynamic_class_names), the name tools/gen_reflection.py defines it under.
+    descriptors: dict[int, tuple[str, int]] = {}
+    for t in types.values():
+        if t.kind == "class":
+            g = gen_reflection.Getter(t.name, t.getter)
+            gen_reflection.analyse(orig, g, class_getters, "")
+            if g.descriptor is not None:
+                descriptors[t.getter] = (t.name, g.descriptor)
+    for a, n in sorted(gen_reflection.dynamic_class_names(orig, descriptors, set(names)).items()):
+        put(a, n, "reflection")
+
     # 3c. Enums whose value operations src/reflection_types/ writes with base/reflection/ValueOps.h: those
     # functions and the descriptor constructor, by enum (ValueOps<E>::Construct, refl_InitType<E>), the
     # names tools/gen_types.py writes them under.

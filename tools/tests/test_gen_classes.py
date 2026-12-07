@@ -158,6 +158,18 @@ class ExtraTables(unittest.TestCase):
         self.assertIn("    const base::reflection::CClass* cls;  // 0x8", lines)
         self.assertFalse([line for line in lines if "pad_0x" in line])
 
+    def test_a_derived_class_declares_its_own_dynamic_class(self):
+        """A class data/functions/ names a refl_GetDynamicClass for overrides the root's; one without doesn't."""
+        override = "    const base::reflection::CClass* refl_GetDynamicClass() const override;"
+        lines, _ = gc.class_lines("CLeaf", TYPES, FIELDS, refl={"CLeaf": {"refl_GetClass", "refl_GetDynamicClass"}})
+        self.assertIn(override, lines)
+        lines, _ = gc.class_lines("CLeaf", TYPES, FIELDS, refl={"CLeaf": {"refl_GetClass"}})
+        self.assertNotIn(override, lines)
+        root, _ = gc.class_lines("base::core::CRoot", TYPES, FIELDS,
+                                 refl={"base::core::CRoot": {"refl_GetDynamicClass"}})
+        self.assertNotIn(override, root)
+        self.assertIn("    virtual const base::reflection::CClass* refl_GetDynamicClass() const;", root)
+
     def test_a_pointer_to_a_forward_declared_type(self):
         root = "base::core::CRoot"
         extra = gc.Extra(members={root: [member(root, "0x8", "WeakHandle*", "weak_handle")]})
