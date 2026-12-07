@@ -36,10 +36,10 @@ public:
     bool bCheckInFrustum;  // 0x4c
     f32 min_time_in_frustum = 0.4f;  // 0x50: how long the owner must have been in the frustum, when bCheckInFrustum is set (the name is inferred)
     bool skip_frustum_check_in_melee_camera = false;  // 0x54: the frustum time is not required while the melee camera is active (the name is inferred)
-    s32 line_of_sight_test = 0;  // 0x58: which clear-path test between the owner and the target must pass (0: none; the name is inferred)
-    u32 line_of_sight_steps = 3;  // 0x5c: the number of segments line_of_sight_test's mode 3 casts (the name is inferred)
-    base::math::CVector2D line_of_sight_owner_offset = {};  // 0x60: where on the owner the clear-path test starts, in the owner's facing (the name is inferred)
-    base::math::CVector2D line_of_sight_target_offset = {};  // 0x68: where on the target the clear-path test ends (the name is inferred)
+    s32 clear_path_test = 0;  // 0x58: which clear-path test between the owner and the target must pass (0: none; the name is inferred)
+    u32 clear_path_steps = 3;  // 0x5c: the number of segments clear_path_test's mode 3 casts (the name is inferred)
+    base::math::CVector2D clear_path_owner_offset = {};  // 0x60: where on the owner the clear-path test starts, in the owner's facing (the name is inferred)
+    base::math::CVector2D clear_path_target_offset = {};  // 0x68: where on the target the clear-path test ends (the name is inferred)
     // Documented unknown: a time the AI component's timer at +0x1110 must reach, gated by its list at +0x1168; neither has a name (data/documented_unknowns.csv)
     f32 field_0x70 = -1.0f;  // 0x70
     // Documented unknown: bit flags refusing the attack on target states none of which has a name (data/documented_unknowns.csv)
@@ -71,10 +71,8 @@ public:
     // Documented unknown: bit flags on target states that have no name (data/documented_unknowns.csv)
     u32 field_0xb0 = 0;  // 0xb0
     bool check_straight_line_distance = false;  // 0xb4: fMinDistance and fMaxDistance are also checked against the straight-line distance to the target (the name is inferred)
-    // Documented unknown: the low end of a range for an unnamed float of the boss AI component (data/documented_unknowns.csv)
-    f32 field_0xb8 = -1.0f;  // 0xb8
-    // Documented unknown: the high end of the range of field_0xb8 (data/documented_unknowns.csv)
-    f32 field_0xbc = -1.0f;  // 0xbc
+    f32 min_time_near_arena_limit = -1.0f;  // 0xb8: how long the boss must have been near the arena limit on its target's side (negative: no minimum; the name is inferred)
+    f32 max_time_near_arena_limit = -1.0f;  // 0xbc: how long the boss may have been near the arena limit on its target's side (negative: no maximum; the name is inferred)
     bool blocked_by_melee_camera = true;  // 0xc0: the attack does not start while the melee camera is active (the name is inferred)
     base::global::CStrId repeat_group;  // 0xc8: attacks sharing this id count as repeats of each other (the name is inferred)
     f32 fMinTimeToReachDesiredAttackPos;  // 0xd0
@@ -98,10 +96,10 @@ static_assert(offsetof(CCharClassAttack, target_flying_condition) == 0x48, "CCha
 static_assert(offsetof(CCharClassAttack, bCheckInFrustum) == 0x4c, "CCharClassAttack::bCheckInFrustum");
 static_assert(offsetof(CCharClassAttack, min_time_in_frustum) == 0x50, "CCharClassAttack::min_time_in_frustum");
 static_assert(offsetof(CCharClassAttack, skip_frustum_check_in_melee_camera) == 0x54, "CCharClassAttack::skip_frustum_check_in_melee_camera");
-static_assert(offsetof(CCharClassAttack, line_of_sight_test) == 0x58, "CCharClassAttack::line_of_sight_test");
-static_assert(offsetof(CCharClassAttack, line_of_sight_steps) == 0x5c, "CCharClassAttack::line_of_sight_steps");
-static_assert(offsetof(CCharClassAttack, line_of_sight_owner_offset) == 0x60, "CCharClassAttack::line_of_sight_owner_offset");
-static_assert(offsetof(CCharClassAttack, line_of_sight_target_offset) == 0x68, "CCharClassAttack::line_of_sight_target_offset");
+static_assert(offsetof(CCharClassAttack, clear_path_test) == 0x58, "CCharClassAttack::clear_path_test");
+static_assert(offsetof(CCharClassAttack, clear_path_steps) == 0x5c, "CCharClassAttack::clear_path_steps");
+static_assert(offsetof(CCharClassAttack, clear_path_owner_offset) == 0x60, "CCharClassAttack::clear_path_owner_offset");
+static_assert(offsetof(CCharClassAttack, clear_path_target_offset) == 0x68, "CCharClassAttack::clear_path_target_offset");
 static_assert(offsetof(CCharClassAttack, bCheckTargetReachable) == 0x79, "CCharClassAttack::bCheckTargetReachable");
 static_assert(offsetof(CCharClassAttack, bCheckTargetOnFloor) == 0x7a, "CCharClassAttack::bCheckTargetOnFloor");
 static_assert(offsetof(CCharClassAttack, bCheckTargetDetected) == 0x7b, "CCharClassAttack::bCheckTargetDetected");
@@ -117,6 +115,8 @@ static_assert(offsetof(CCharClassAttack, iMaxWithoutLaunch) == 0xa8, "CCharClass
 static_assert(offsetof(CCharClassAttack, bCheckViewDirection) == 0xac, "CCharClassAttack::bCheckViewDirection");
 static_assert(offsetof(CCharClassAttack, bCheckNotViewDirection) == 0xad, "CCharClassAttack::bCheckNotViewDirection");
 static_assert(offsetof(CCharClassAttack, check_straight_line_distance) == 0xb4, "CCharClassAttack::check_straight_line_distance");
+static_assert(offsetof(CCharClassAttack, min_time_near_arena_limit) == 0xb8, "CCharClassAttack::min_time_near_arena_limit");
+static_assert(offsetof(CCharClassAttack, max_time_near_arena_limit) == 0xbc, "CCharClassAttack::max_time_near_arena_limit");
 static_assert(offsetof(CCharClassAttack, blocked_by_melee_camera) == 0xc0, "CCharClassAttack::blocked_by_melee_camera");
 static_assert(offsetof(CCharClassAttack, repeat_group) == 0xc8, "CCharClassAttack::repeat_group");
 static_assert(offsetof(CCharClassAttack, fMinTimeToReachDesiredAttackPos) == 0xd0, "CCharClassAttack::fMinTimeToReachDesiredAttackPos");
