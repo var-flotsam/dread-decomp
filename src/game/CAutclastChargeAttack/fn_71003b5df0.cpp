@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkChargeEntry_ovb0016.h"
+#include "game/UnkEffectParams_b0117.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -44,31 +45,6 @@ struct UnkChargeEntry_l3b5df0 {
 };
 
 struct UnkChargeEntry_ovb0016;
-
-// The block handed to the owner's +0x218 (fn_71010c7e6c); the vtable tells the kinds apart.
-struct UnkEffectParams_b0117 {
-    void** vtable;
-    u8 pad_0x8[4];
-    u8 field_0xc;
-    u8 pad_0xd[7];
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    u8 field_0x18[13];
-    u8 pad_0x25[3];
-    u8 field_0x28[13];
-    u8 pad_0x35[3];
-    u32 field_0x38;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-    u8 field_0x3e;
-    u8 field_0x3f;
-    u8 pad_0x40;
-    u8 field_0x41;
-    u8 pad_0x42[2];
-    u8 field_0x44[13];
-    u8 field_0x51;
-    u8 field_0x52;
-};
 
 struct UnkAutclastChargeAttack_l3b5df0 {
     void** vtable;

@@ -6,15 +6,10 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"
+#include "game/UnkBossCameraCtrl.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
-
-// The camera controller once it tests as a CBossCameraCtrl (fn_710074eca8): the field written here.
-struct UnkBossCameraCtrl : UnkCameraCtrl {
-    u8 pad_0x28[0x31c];
-    f32 field_0x344;
-};
 
 extern f32 g_unk_7101a58f74;
 extern f32 g_unk_7101a58f78;

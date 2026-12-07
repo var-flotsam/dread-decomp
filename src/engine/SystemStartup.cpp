@@ -182,6 +182,7 @@ void fn_7100132730() {
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
+#include "engine/UnkCapsule2D.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
@@ -776,13 +777,6 @@ void fn_7100132a30(s32 value) {
 
 #include <float.h>
 #include <string.h>
-
-// A capsule standing on the y axis: its centre, the half length of its straight part and its radius.
-struct UnkCapsule2D {
-    UnkVec2Result center;
-    f32 half_height;
-    f32 radius;
-};
 
 // The names src/game/UnkCollisionContacts.cpp declares the tests with.
 struct UnkShape8Geometry;
