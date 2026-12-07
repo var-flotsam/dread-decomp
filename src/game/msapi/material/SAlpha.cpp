@@ -15,51 +15,14 @@
 #include "game/UnkTU56.h"
 #include "game/msapi/material/SAlpha.h"
 #include "types.h"
+#include "game/UnkMaterialValuesVector.h"
 
 using base::global::CRntFile;
 using base::global::CStrId;
 
 // The element's vtable (reached through the GOT); its slot 1 is the complete destructor.
-extern char unk_7101a1e4d8[];
 
-struct UnkMaterialValues {
-    char* vtable;
-    CStrId id;
-    UnkMaterialValuesData d;
-
-    UnkMaterialValues(const UnkMaterialValues& other) : vtable(unk_7101a1e4d8 + 0x10), id(other.id), d(other.d) {}
-
-    void Destroy() { reinterpret_cast<void (*)(UnkMaterialValues*)>(reinterpret_cast<void**>(vtable)[1])(this); }
-};
 static_assert(sizeof(UnkMaterialValues) == 0x38, "UnkMaterialValues placeholder layout");
-
-// The array (base/global/CRntVector.h's layout); fn_71001a9bd0 resizes it.
-struct UnkMaterialValuesVector : base::global::CRntVector<UnkMaterialValues> {
-    // Grows the array to hold n elements, copying them over and destroying the old ones.
-    void Reserve(u32 n) {
-        if (capacity < n) {
-            UnkMaterialValues* p =
-                static_cast<UnkMaterialValues*>(allocator->Allocate((u64)n * sizeof(UnkMaterialValues), 8, flags));
-            if (data) {
-                UnkMaterialValues* src = data;
-                UnkMaterialValues* dst = p;
-                for (u32 i = 0; i < count; ++i, ++dst, ++src) {
-                    new (dst) UnkMaterialValues(*src);
-                    src->Destroy();
-                }
-                allocator->Free(data);
-            }
-            data = p;
-            capacity = n;
-        }
-    }
-    // The last element (the first when there is none).
-    UnkMaterialValues* Back() {
-        u32 n = count;
-        UnkMaterialValues* end = data + n;
-        return n ? end - 1 : end;
-    }
-};
 
 // A string id built in place to be moved into an element (so never destroyed).
 struct UnkMovedId {

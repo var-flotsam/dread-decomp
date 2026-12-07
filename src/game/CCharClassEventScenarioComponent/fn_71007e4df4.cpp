@@ -6,17 +6,12 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassEventScenarioComponent.h"
+#include "game/UnkScenarioIdList_ovb0097.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
 
-// As src/game/CCharClassEventScenarioComponent/CCharClassEventScenarioComponent_Scenario_ovb0097.cpp
-// defines it.
-struct __attribute__((packed)) UnkScenarioIdList_ovb0097 {
-    u32 count;
-    CStrId ids[4];  // 0x4
-};
 static_assert(sizeof(UnkScenarioIdList_ovb0097) == 0x24, "UnkScenarioIdList_ovb0097 layout");
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
