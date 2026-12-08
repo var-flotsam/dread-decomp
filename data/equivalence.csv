@@ -204,6 +204,7 @@ address,digest,verdict,rules,detail
 0x71001eaa28,a2:c702459ba07f846573f8bcafd0c86ddb,inconclusive,11,only 76% of the original's instructions ran on inputs that were compared
 0x71001fca5c,a2:af3666d5e1a5fdb61d0477dfc26f28c2,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x710020db44,a2:f8658914ddb5a396cf13a53241ecfeaa,behaves,11,5 of 5 mutants rejected; similarity 18.9%; control; mutants 6 made; 5 tried; 5 rejected; 0 unjudged; 0 same co
+0x7100215ef4,a2:4cef4bf63be45a85c68e2d825fe8f32f,proved,12,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas
 0x71002165e8,a2:c789a896224bc9a1afff2811dd3a0325,behaves,11,8 of 8 mutants rejected; similarity 17.0%; operations; mutants 15 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100216698,a2:ba9319342c60e06c89ec25a9c1c55b74,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x710021688c,a2:72c2622808aeab159b817868abd4c600,tested,11,tested (symbolic proof refused: events: the block at +0x0; the stores after the last call or barrier: the stor
