@@ -14,7 +14,7 @@
 #include "game/GUI/DisplayState.h"
 #include "types.h"
 
-namespace GUI { class CDisplayObjectContainer; }
+namespace GUI { class CDisplayObject; }
 namespace GUI { class CDisplayObjectDef; }
 
 namespace GUI {
@@ -40,7 +40,7 @@ public:
     GUI::DisplayState local_state;  // 0x78: the object's own display state (the name is inferred)
     base::global::CRntDictionary<u32, void*> event_handlers;  // 0xb8: the Lua event handlers by event kind; the handler lists' class has no name yet (the name is inferred)
     base::FixedVector<void*, 3> effects;  // 0x100: objects the display object owns and updates each step (the blink and fade effects among them); their base class has no name yet (the name is inferred)
-    GUI::CDisplayObjectContainer* parent = nullptr;  // 0x120: the container the object is a child of (the name is inferred)
+    GUI::CDisplayObject* parent = nullptr;  // 0x120: the container the object is a child of, a GUI::CDisplayObjectContainer, declared through its base (data/class_member_types.csv says why) (the name is inferred)
     void* state_object = nullptr;  // 0x128: the object the State property's name comes from; its class has no name yet (the name is inferred)
     base::global::CStrId sID;  // 0x130: the reflected property sID's storage (the name is the property's)
     s32 FocusIdx;  // 0x138: the reflected property FocusIdx's storage (the name is the property's); the constructor leaves it unset
