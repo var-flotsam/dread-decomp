@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkTU2568.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU367.h"
 #include "types.h"
@@ -13,8 +14,6 @@ using base::math::CVector2D;
 struct UnkStruct_7100286798;
 struct UnkActor_7100286798;
 struct UnkStruct_7100286624;
-
-bool fn_7100ebfa6c(UnkNavMeshManager* self, UnkNavQuery* query, void* path);
 
 // The navigation query as this function fills it.
 struct UnkSwarmNavQuery_l73cbe4 {

@@ -4,6 +4,7 @@
 #include "../../game_s7/UnkHandleS7.h"
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU131.h"
 #include "game/UnkTU2557.h"
@@ -76,8 +77,6 @@ struct UnkStateList_71010e2278 {
     u32 grow;
 };
 
-void fn_71010e7a04(UnkStateList_71010e2278* list, u32 n);  // reserves
-
 struct UnkSceneBase_71010e2278 {
     virtual void vf_0x0();
 };
@@ -92,8 +91,6 @@ struct UnkSceneXform_71010e2278 {
 struct UnkSceneObj_71010e2278 : UnkSceneBase_71010e2278, UnkSceneNode {
     UnkSceneXform_71010e2278 xform;
 };
-
-extern char g_unk_7172a045f0[] __attribute__((visibility("hidden")));
 
 struct UnkOwner_71010e2278 {
     u8 unk_0x0[0x40];

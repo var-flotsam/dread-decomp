@@ -23,8 +23,6 @@ extern base::math::CVector4D g_unk_7101a1e98c __attribute__((visibility("hidden"
 extern base::math::CVector4D g_unk_7101a1e99c __attribute__((visibility("hidden")));
 
 void fn_710015c3f0(UnkBoundTarget* target);
-void fn_710015c420(void* object, u32* w, u32* h);
-void fn_710014cfb4(UnkSetupSub_b0237* sub, u32 a, f32* v);
 void fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
 void fn_710015bef0(base::math::Matrix44* m, f32 v);
 void fn_710015bf00(bool keep, UnkFlipState_b0151* state);

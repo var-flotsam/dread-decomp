@@ -3326,7 +3326,7 @@ address,size,name,name_source,subsystem,status
 0x7101096540,344,lua_bind::ImpactPlayerRightEmmyWave,string,script/bindings,O
 0x71010966a0,348,lua_bind::ImpactPlayerLeftIce,string,script/bindings,O
 0x7101096800,344,lua_bind::ImpactPlayerRightIce,string,script/bindings,O
-0x7101096960,188,lua_bind::PowerBombFade,string,script/bindings,U
+0x7101096960,188,lua_bind::PowerBombFade,string,script/bindings,O
 0x7101096a20,60,lua_bind::SetPerformanceInfoEnabled,string,script/bindings,O
 0x7101096a60,52,lua_bind::GetPerformanceInfoEnabled,string,script/bindings,O
 0x7101096aa0,20,lua_bind::GetForcedTooltip,string,script/bindings,O
@@ -4470,7 +4470,7 @@ address,size,name,name_source,subsystem,status
 0x71010e167c,376,fn_71010e167c,unknown,unknown,O
 0x71010e17f4,220,base::reflection::refl_GetType<CCameraComponent*>,reflection,engine/reflection,O
 0x71010e18d0,220,base::reflection::refl_GetType<CCameraComponent const*>,reflection,engine/reflection,O
-0x71010e19ac,404,fn_71010e19ac,unknown,game/components?,U
+0x71010e19ac,404,fn_71010e19ac,unknown,game/components?,O
 0x71010e1b40,56,fn_71010e1b40,unknown,unknown,O
 0x71010e1b78,60,fn_71010e1b78,unknown,unknown,O
 0x71010e1bb4,344,fn_71010e1bb4,unknown,unknown,O
