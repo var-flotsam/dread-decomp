@@ -111,8 +111,6 @@ struct UnkGrabSm_b61 {
     f32 field_0x6bc;
 };
 
-void CEmmyGrabSamusAttack_UpdateEffectsFromCountdown(UnkGrabSm_b61* self);
-
 // Grab hold: while the target has no "ignore melee" track, counts down and then asks for state 10.
 void fn_710050d67c(UnkGrabSm_b61* self, f32 dt) {
     self->timer += dt;

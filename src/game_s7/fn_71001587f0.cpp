@@ -136,7 +136,6 @@ nn::vi::Layer** fn_7100153cc0();
 void* fn_7100153e00();
 void* fn_7100153e10();
 void* fn_7100153d10(u32 index);
-void* fn_7100153d30(u32 index);
 void* fn_7100153db0(u32 index);
 void fn_7100154770(void* device, GetProcFn get_proc);
 void fn_7100153350();

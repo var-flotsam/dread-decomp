@@ -1,4 +1,4 @@
-// Unit 2730: advances the frame timer and works out a progress factor from the length of the sound
+// Unit 2730: advances the frame timer and works out a progress step from the length of the sound
 // named by the object's path id. Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkGameManager.h"
@@ -41,14 +41,12 @@ f32 fn_710119a3d0(UnkSoundOwner_l19a3d0* self) {
     f32 scale = self->info->scale;
     AdvanceFrameTimer(g_unk_7101d47328,
                       reinterpret_cast<UnkGameManagerScale_l19a3d0*>(g_unk_7101d47310)->time_scale);
-    f32 frame = reinterpret_cast<UnkFrameTimer_l19a3d0*>(g_unk_7101d47328)->frame_time;
-    f32 prev = g_unk_7172a0bca0;
+    f32 step = reinterpret_cast<UnkFrameTimer_l19a3d0*>(g_unk_7101d47328)->frame_time;
+    if (length > 0)
+        step = length - g_unk_7172a0bca0;
     g_unk_7172a0bca0 = length;
-    f32 step = length > 0 ? length - prev : frame;
-    f32 ratio = (scale > 0 && length > 0) ? length / scale : 1.0f;
     f32 rest = length - scale;
-    f32 clamped = !(rest < 0.0f) ? rest : 0.0f;
-    if (rest <= 0.5f)
-        return ratio * step;
-    return clamped;
+    f32 overrun = !(rest < 0.0f) ? rest : 0.0f;
+    f32 ratio = (scale > 0 && length > 0) ? length / scale : 1.0f;
+    return rest <= 0.5f ? ratio * step : overrun;
 }

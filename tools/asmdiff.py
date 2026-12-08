@@ -28,7 +28,9 @@ no more entries than that, and every entry must lead inside the function (kind `
 Conditional branches, other section-relative references (a table whose dispatch is not decoded, wide
 strings, local data) and symbols that do not resolve are counted as unchecked by kind, never as a
 mismatch; the references to guard variables and inline functions' statics among the unresolved ones
-are listed in RelocReport.statics, for check.py to verify across functions (tools/dread/inline_statics.py).
+are listed in RelocReport.statics, for check.py to verify across functions (tools/dread/inline_statics.py), and
+the references to a static or guard of a function of the object itself (one that is not inline) in
+RelocReport.owned, for check.py to compare with what that function encodes (inline_statics.owned).
 
 Usage:
   python tools/asmdiff.py --version 2.1.0 build/obj/foo.o [-v] [--no-reloc]
@@ -235,6 +237,10 @@ class RelocReport:
     # of an inline function (inline_static) whose address the original encodes: still counted as unresolved here;
     # check.py verifies them across every function that names them (tools/dread/inline_statics.py)
     statics: list[tuple[str, str, int]] = field(default_factory=list)
+    # (offset, symbol, use, original address) of each unresolved reference to a function-local static or guard
+    # that belongs to our object alone (local_static): still counted as unresolved here; check.py compares it with
+    # the address the static's own function encodes, when that function matches (tools/dread/inline_statics.py)
+    owned: list[tuple[int, str, str, int]] = field(default_factory=list)
 
     def merge(self, other: RelocReport) -> None:
         self.checked.update(other.checked)
@@ -242,6 +248,7 @@ class RelocReport:
         self.mismatches.extend(other.mismatches)
         self.unresolved.extend(other.unresolved)
         self.statics.extend(other.statics)
+        self.owned.extend(other.owned)
 
 
 class Original:
@@ -619,6 +626,14 @@ def inline_static(r: ObjReloc) -> bool:
     return r.symbol.startswith(("_ZGV", "_ZZ")) and r.bind in ("weak", "global", "undefined")
 
 
+def local_static(r: ObjReloc) -> bool:
+    """A reference to a function-local static (`_ZZ<function>E...`) or its guard (`_ZGVZ<function>E...`) that our
+    object alone has: a static of a function that is not inline, local to the object (a section-relative reference
+    the reader turned back into the symbol has no binding). Its function is in the same object, and what that
+    function's own code encodes for it in the original is its address (tools/dread/inline_statics.py, owned)."""
+    return r.symbol.startswith(("_ZGVZ", "_ZZ")) and r.bind in ("local", "") and not r.section
+
+
 @dataclass(frozen=True)
 class JumpTable:
     """A switch's jump table as the dispatch after its adrp + add decodes it (jump_table): `data` is our table's
@@ -895,6 +910,8 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                 rep.unresolved.append((r.symbol, "got"))
                 if inline_static(r) and not r.addend:
                     rep.statics.append((r.symbol, "got", actual))
+                elif local_static(r) and not r.addend:
+                    rep.owned.append((off, r.symbol, "got", actual))
             else:
                 rep.unchecked["got-unknown"] += 1
         elif r.type == GOT_LO12:
@@ -902,9 +919,12 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
         elif expected is None:
             rep.unchecked["unresolved"] += 1
             rep.unresolved.append((r.symbol, "address"))
-            if inline_static(r) and r.type in ADRP_TYPES and off in partner:
+            if (inline_static(r) or local_static(r)) and r.type in ADRP_TYPES and off in partner:
                 where = adrp_target(insn(off), pc) + lo12_field(insn(partner[off]), res.relocs[partner[off]].type)
-                rep.statics.append((r.symbol, "address", where - r.addend))
+                if inline_static(r):
+                    rep.statics.append((r.symbol, "address", where - r.addend))
+                else:
+                    rep.owned.append((off, r.symbol, "address", where - r.addend))
         elif r.type in ADRP_TYPES:
             page = adrp_target(insn(off), pc)
             if off in partner:

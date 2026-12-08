@@ -2442,7 +2442,7 @@ address,size,name,name_source,subsystem,status
 0x7100980880,600,fn_7100980880,unknown,unknown,O
 0x7100980ad8,504,fn_7100980ad8,unknown,unknown,O
 0x7100980cd0,272,fn_7100980cd0,unknown,unknown,O
-0x7100980de0,616,fn_7100980de0,unknown,unknown,U
+0x7100980de0,616,fn_7100980de0,unknown,unknown,O
 0x7100981048,280,fn_7100981048,unknown,unknown,O
 0x7100981160,256,fn_7100981160,unknown,unknown,O
 0x7100981260,692,fn_7100981260,unknown,unknown,U
@@ -4278,7 +4278,7 @@ address,size,name,name_source,subsystem,status
 0x71009e5330,4356,fn_71009e5330,unknown,game/player?,U
 0x71009e6434,32,fn_71009e6434,unknown,game/player?,O
 0x71009e6454,560,fn_71009e6454,unknown,game/player?,U
-0x71009e6684,700,fn_71009e6684,unknown,game/player?,U
+0x71009e6684,700,fn_71009e6684,unknown,game/player?,O
 0x71009e6940,132,CSamusMovement_IsGhostAuraInState3To6,inferred,game/player?,O
 0x71009e69c4,316,fn_71009e69c4,unknown,game/player?,O
 0x71009e6b00,1180,fn_71009e6b00,unknown,game/player?,U
@@ -4335,7 +4335,7 @@ address,size,name,name_source,subsystem,status
 0x71009eaa88,900,fn_71009eaa88,unknown,game/player?,U
 0x71009eae0c,32,fn_71009eae0c,unknown,game/player?,O
 0x71009eae2c,332,fn_71009eae2c,unknown,game/player?,U
-0x71009eaf78,712,fn_71009eaf78,unknown,game/player?,U
+0x71009eaf78,712,fn_71009eaf78,unknown,game/player?,O
 0x71009eb240,2456,fn_71009eb240,unknown,game/player?,U
 0x71009ebbd8,484,fn_71009ebbd8,unknown,game/player?,U
 0x71009ebdbc,64,fn_71009ebdbc,unknown,game/player?,O
