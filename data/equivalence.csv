@@ -413,6 +413,7 @@ address,digest,verdict,rules,detail
 0x71006bb2c4,a2:c96f6ae955983e72b66f8fc76358726d,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71006c20cc,a2:dc4ed7db165f7713f085fa9d0b0d2310,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71006cea10,a2:0aecb821cef0ad21a15da257e3bd5909,behaves,11,8 of 8 mutants rejected; similarity 1.9%; control; mutants 61 made; 8 tried; 8 rejected; 0 unjudged; 0 same co
+0x71006d51a4,a2:8a5358c4fcb12b616257b47afecc28a9,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71006d5938,a2:4c903408c56030323238538c26ce190c,behaves,11,8 of 8 mutants rejected; similarity 18.2%; calls; mutants 8 made; 8 tried; 8 rejected; 0 unjudged; 0 same code
 0x71006d6144,a2:de37e81c8bad99af1d6cc2671bc1b920,behaves,11,7 of 7 mutants rejected; similarity 94.7%; control; mutants 7 made; 7 tried; 7 rejected; 0 unjudged; 0 same co
 0x71006eb484,a2:7941ffe9fafe277186975da83c36ab56,inconclusive,11,only 95% of the original's instructions ran on inputs that were compared

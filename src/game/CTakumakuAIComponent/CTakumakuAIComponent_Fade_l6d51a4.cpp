@@ -2,12 +2,12 @@
 // (its speed picked by the playing animation), the value is eased with sines and pushed out.
 // Names and layouts are placeholders.
 #include "types.h"
+#include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/CTakumakuAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 
 extern "C" float sinf(float);
-
-void fn_7101177a70(void* handle, u64 key);
 
 struct UnkTakumakuOwner_l6d51a4 {
     u8 pad_0x0[0x220];
@@ -45,8 +45,7 @@ struct UnkTakumakuAI_l6d51a4 {
     UnkTakumakuBlend_l6d51a4 blend;
 };
 
-void fn_71006d6038(UnkTakumakuAI_l6d51a4* self, f32 value);
-
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71006d51a4(UnkTakumakuAI_l6d51a4* self, f32 dt) {
     UnkAnimationComponent* animation;
     UnkTakumakuOwner_l6d51a4* owner = self->owner;
@@ -89,7 +88,8 @@ void fn_71006d51a4(UnkTakumakuAI_l6d51a4* self, f32 dt) {
         current = value;
         blend.current = value;
     }
-    fn_71006d6038(self, current);
+    // The same component, in the layer weight's setter's layout.
+    fn_71006d6038(reinterpret_cast<UnkTakumakuLayer_b0012*>(self), current);
 
     if (blend.current < eps) {
         if (animation) {
