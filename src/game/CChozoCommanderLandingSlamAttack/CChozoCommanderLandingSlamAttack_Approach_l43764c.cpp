@@ -92,7 +92,7 @@ struct UnkSlamGotoParams_l43764c {
     void SetValue(const CType* type, const void* object) {
         const CType* current = value.type;
         if (current && value.by_reference == 0 &&
-            (current == type ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(type) + 0x48) != nullptr
+            (current == type ? type->m_copyAssign != nullptr
                              : fn_710009d52c(type, current))) {
             fn_71000a1cc8(&value, type, object);
         } else {
