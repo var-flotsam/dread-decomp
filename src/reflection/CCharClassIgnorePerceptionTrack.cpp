@@ -36,3 +36,4 @@ struct CCharClassIgnorePerceptionTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnorePerceptionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnorePerceptionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

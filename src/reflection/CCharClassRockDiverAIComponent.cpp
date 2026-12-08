@@ -38,6 +38,7 @@ struct CCharClassRockDiverAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRockDiverAIComponent, CCharClassBehaviorTreeAIComponent);
+const base::reflection::CClass* CCharClassRockDiverAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent
@@ -77,4 +78,5 @@ struct CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::re
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -51,3 +51,4 @@ struct CCharClassOverrideAnalogAimInvalidAnglesTrack::refl_Description : ClassDe
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassOverrideAnalogAimInvalidAnglesTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassOverrideAnalogAimInvalidAnglesTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

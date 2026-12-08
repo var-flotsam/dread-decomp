@@ -22,6 +22,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPickableItemComponent() override;
     u8 pad_0x98[0x88];
     base::global::CStrId sStartPoint;  // 0x120

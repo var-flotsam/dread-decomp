@@ -39,4 +39,5 @@ struct querysystem::CSameEntitySideFilter::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CSameEntitySideFilter, querysystem::CFilter);
+const base::reflection::CClass* querysystem::CSameEntitySideFilter::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

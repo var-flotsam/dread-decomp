@@ -25,3 +25,4 @@ struct CActionSet::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CActionSet, base::core::CAsset);
+const base::reflection::CClass* CActionSet::refl_GetDynamicClass() const { return refl_GetClass(); }

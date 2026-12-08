@@ -42,4 +42,5 @@ struct CCharClassActivateAutsharpEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassActivateAutsharpEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassActivateAutsharpEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFXCreateTrailEvent() override;
     base::global::CStrId sName;  // 0x10
     base::global::CFilePathStrId sMaterial;  // 0x18

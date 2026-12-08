@@ -26,6 +26,7 @@ struct CChozoCommanderEnergyShardsSphereMovementComponent::refl_Description : Cl
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CChozoCommanderEnergyShardsSphereMovementComponent, CProjectileMovement);
+const base::reflection::CClass* CChozoCommanderEnergyShardsSphereMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

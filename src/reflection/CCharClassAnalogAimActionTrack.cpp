@@ -36,3 +36,4 @@ struct CCharClassAnalogAimActionTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAnalogAimActionTrack, CCharClassToStateTrack);
+const base::reflection::CClass* CCharClassAnalogAimActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

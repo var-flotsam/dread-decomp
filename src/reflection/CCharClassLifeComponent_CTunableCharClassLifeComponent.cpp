@@ -185,6 +185,7 @@ struct CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_Description
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLifeComponent::CTunableCharClassLifeComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassLifeComponent
@@ -224,4 +225,5 @@ struct CCharClassLifeComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLifeComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

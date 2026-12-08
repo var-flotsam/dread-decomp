@@ -44,4 +44,5 @@ struct CCharClassShipRechargeComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassShipRechargeComponent, CCharClassUsableComponent);
+const base::reflection::CClass* CCharClassShipRechargeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

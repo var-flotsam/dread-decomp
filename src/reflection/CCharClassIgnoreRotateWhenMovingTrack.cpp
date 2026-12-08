@@ -36,3 +36,4 @@ struct CCharClassIgnoreRotateWhenMovingTrack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreRotateWhenMovingTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreRotateWhenMovingTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassLetBossDieTrack() override;
 };
 static_assert(sizeof(CCharClassLetBossDieTrack) == 0x18, "CCharClassLetBossDieTrack size");

@@ -74,14 +74,6 @@ void fn_71007b1090() {
     return;
 }
 
-namespace callee { char* fn_71007afadc(); }
-namespace h { extern HIDDEN char g_unk_717271a0d0[]; }
-char* fn_71007b1254() {
-    char* r0_0 = callee::fn_71007afadc();
-    char* r1_0 = (char*)h::g_unk_717271a0d0;
-    return r1_0;
-}
-
 u32 fn_71007b12f0() {
     u32 r0_0 = 0x1;
     return r0_0;
@@ -253,14 +245,6 @@ void fn_71007b2bf0(char* p0, f32 f0) {
     return;
 }
 
-namespace callee { char* fn_71007b1ea8(); }
-namespace h { extern HIDDEN char g_unk_717271a410[]; }
-char* fn_71007b3f4c() {
-    char* r0_0 = callee::fn_71007b1ea8();
-    char* r1_0 = (char*)h::g_unk_717271a410;
-    return r1_0;
-}
-
 u32 fn_71007b4274() {
     u32 r0_0 = 0x1;
     return r0_0;
@@ -415,14 +399,6 @@ char* fn_71007b49ac(char* p0) {
     *(u64*)((char*)(r0_19) + 0) = (u64)(u64)(r14_8);
     char* r16_0 = r0_19;
     return callee::fn_7100023854(r16_0);
-}
-
-namespace callee { char* fn_71007b1c28(); }
-namespace h { extern HIDDEN char g_unk_717271a2d8[]; }
-char* fn_71007b4a1c() {
-    char* r0_0 = callee::fn_71007b1c28();
-    char* r1_0 = (char*)h::g_unk_717271a2d8;
-    return r1_0;
 }
 
 namespace callee { char* fn_7100083c00(char*); }
@@ -638,14 +614,6 @@ void fn_71007b6ca4(char* p0, u32 p1) {
     return;
 }
 
-namespace callee { char* fn_71007b55e4(); }
-namespace h { extern HIDDEN char g_unk_717271a6f8[]; }
-char* fn_71007b6d3c() {
-    char* r0_0 = callee::fn_71007b55e4();
-    char* r1_0 = (char*)h::g_unk_717271a6f8;
-    return r1_0;
-}
-
 extern char g_unk_7101a70870[];
 namespace callee { char* fn_710002f67c(char*); }
 namespace callee { char* fn_71004f3ea4(u64, char*); }
@@ -726,14 +694,6 @@ char* fn_71007b6eb0(char* p0) {
     return callee::fn_7100023854(r19_0);
 }
 
-namespace callee { char* fn_71007b4fb0(); }
-namespace h { extern HIDDEN char g_unk_717271a5c0[]; }
-char* fn_71007b6f28() {
-    char* r0_0 = callee::fn_71007b4fb0();
-    char* r1_0 = (char*)h::g_unk_717271a5c0;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100083c00(char*); }
 namespace callee { char* fn_71011acd74(char*); }
 char* fn_71007b6f44(char* p0) {
@@ -788,14 +748,6 @@ char* fn_71007b7780(char* p0) {
     char* r1_0 = callee::fn_71011acd74(p0);
     char* r2_0 = r0_19;
     return callee::fn_7100083c00(r2_0);
-}
-
-namespace callee { char* fn_71007b7384(); }
-namespace h { extern HIDDEN char g_unk_717271a858[]; }
-char* fn_71007b77a4() {
-    char* r0_0 = callee::fn_71007b7384();
-    char* r1_0 = (char*)h::g_unk_717271a858;
-    return r1_0;
 }
 
 extern char g_unk_7101a70a38[];
@@ -1053,14 +1005,6 @@ void fn_71007b8550(char* p0, f32 f0) {
     return;
 }
 
-namespace callee { char* fn_71007b78f4(); }
-namespace h { extern HIDDEN char g_unk_717271a9d0[]; }
-char* fn_71007b9064() {
-    char* r0_0 = callee::fn_71007b78f4();
-    char* r1_0 = (char*)h::g_unk_717271a9d0;
-    return r1_0;
-}
-
 namespace callee { char* fn_71007b8e48(u64); }
 UnkResult fn_71007b9228(char* p0, char* p1) {
     UnkResult ret;
@@ -1308,22 +1252,6 @@ char* fn_71007ba0d8(char* p0) {
     return r1_0;
 }
 
-namespace callee { char* fn_71007b960c(); }
-namespace h { extern HIDDEN char g_unk_717271abb0[]; }
-char* fn_71007bb068() {
-    char* r0_0 = callee::fn_71007b960c();
-    char* r1_0 = (char*)h::g_unk_717271abb0;
-    return r1_0;
-}
-
-namespace callee { char* fn_71007b9974(); }
-namespace h { extern HIDDEN char g_unk_717271ace8[]; }
-char* fn_71007bb108() {
-    char* r0_0 = callee::fn_71007b9974();
-    char* r1_0 = (char*)h::g_unk_717271ace8;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100075104(char*); }
 namespace callee { char* fn_7100083c00(char*); }
 char* fn_71007bb124(char* p0) {
@@ -1465,14 +1393,6 @@ void fn_71007bb904(char* p0, char* p1) {
     return;
 }
 
-namespace callee { char* fn_71007bb564(); }
-namespace h { extern HIDDEN char g_unk_717271ae48[]; }
-char* fn_71007bba1c() {
-    char* r0_0 = callee::fn_71007bb564();
-    char* r1_0 = (char*)h::g_unk_717271ae48;
-    return r1_0;
-}
-
 u32 fn_71007bbabc() {
     u32 r0_0 = 0x1;
     return r0_0;
@@ -1539,14 +1459,6 @@ char* fn_71007bc6f8(char* p0) {
     u32 r8_2 = 0x1;
     char* r9_0 = ((char* (*)(u64, char*, u32))(r6_8))(r0_0, r7_1, r8_2);
     return r9_0;
-}
-
-namespace callee { char* fn_71007bbbf4(); }
-namespace h { extern HIDDEN char g_unk_717271afa8[]; }
-char* fn_71007bc7d0() {
-    char* r0_0 = callee::fn_71007bbbf4();
-    char* r1_0 = (char*)h::g_unk_717271afa8;
-    return r1_0;
 }
 
 u32 fn_71007bc870() {
@@ -1721,14 +1633,6 @@ char* fn_71007bd7c8(char* p0) {
     u32 r8_2 = 0x1;
     char* r9_0 = ((char* (*)(u64, char*, u32))(r6_8))(r0_0, r7_1, r8_2);
     return r9_0;
-}
-
-namespace callee { char* fn_71007bccc4(); }
-namespace h { extern HIDDEN char g_unk_717271b108[]; }
-char* fn_71007bd8a0() {
-    char* r0_0 = callee::fn_71007bccc4();
-    char* r1_0 = (char*)h::g_unk_717271b108;
-    return r1_0;
 }
 
 u32 fn_71007bd940() {
@@ -1911,14 +1815,6 @@ void fn_71007be134(char* p0, char* p1) {
         m0 = r3_0;
     }
     return;
-}
-
-namespace callee { char* fn_71007bdd94(); }
-namespace h { extern HIDDEN char g_unk_717271b268[]; }
-char* fn_71007be170() {
-    char* r0_0 = callee::fn_71007bdd94();
-    char* r1_0 = (char*)h::g_unk_717271b268;
-    return r1_0;
 }
 
 u32 fn_71007be210() {

@@ -36,3 +36,4 @@ struct CCharClassRunNearWallTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRunNearWallTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassRunNearWallTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

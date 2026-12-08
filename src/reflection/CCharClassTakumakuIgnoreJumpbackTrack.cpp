@@ -36,3 +36,4 @@ struct CCharClassTakumakuIgnoreJumpbackTrack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTakumakuIgnoreJumpbackTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassTakumakuIgnoreJumpbackTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -1302,14 +1302,6 @@ u32 fn_7100017390(char* p0, char* p1) {
     return r13_0;
 }
 
-namespace callee { char* fn_7100016894(); }
-namespace h { extern HIDDEN char g_unk_7101d4d860[]; }
-char* fn_710001792c() {
-    char* r0_0 = callee::fn_7100016894();
-    char* r1_0 = (char*)h::g_unk_7101d4d860;
-    return r1_0;
-}
-
 extern char g_unk_7101d4d840[];
 namespace callee { char* fn_7100000250(char*, char*, char*); }
 namespace callee { char* fn_71000003d4(char*, char*, u32); }

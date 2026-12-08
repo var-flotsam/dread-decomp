@@ -36,3 +36,4 @@ struct CCharClassIgnoreMagnetGloveMovementTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreMagnetGloveMovementTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreMagnetGloveMovementTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

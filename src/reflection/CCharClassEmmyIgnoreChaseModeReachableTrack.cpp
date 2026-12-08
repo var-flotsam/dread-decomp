@@ -36,3 +36,4 @@ struct CCharClassEmmyIgnoreChaseModeReachableTrack::refl_Description : ClassDesc
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyIgnoreChaseModeReachableTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassEmmyIgnoreChaseModeReachableTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

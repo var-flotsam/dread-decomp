@@ -34,3 +34,4 @@ struct CProtoCentralUnitComponentDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CProtoCentralUnitComponentDef, CCentralUnitComponentDef);
+const base::reflection::CClass* CProtoCentralUnitComponentDef::refl_GetDynamicClass() const { return refl_GetClass(); }

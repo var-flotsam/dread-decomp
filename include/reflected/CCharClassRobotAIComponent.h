@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassRobotAIComponent() override;
     base::global::CFilePathStrId sBumpedFX;  // 0x510
     base::global::CStrId sDeathTimeline;  // 0x518

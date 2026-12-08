@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassDoorLifeComponent() override;
     bool closes_automatically = true;  // 0x11c: whether the door closes by itself after it opens (the name is inferred)
     f32 fMinTimeClosed = 0.0f;  // 0x120: the reflected property fMinTimeClosed's storage (the name is the property's)

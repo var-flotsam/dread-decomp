@@ -48,3 +48,4 @@ struct CCharClassAreaSoundComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAreaSoundComponent, CCharClassSoundTriggerComponent);
+const base::reflection::CClass* CCharClassAreaSoundComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

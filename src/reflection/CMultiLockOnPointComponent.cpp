@@ -48,3 +48,4 @@ struct CMultiLockOnPointComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CMultiLockOnPointComponent, CActivatableByProjectileComponent);
+const base::reflection::CClass* CMultiLockOnPointComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -86,6 +86,7 @@ struct CPlayerMovement::CTunablePlayerMovement::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPlayerMovement::CTunablePlayerMovement, base::tunable::CTunable);
+const base::reflection::CClass* CPlayerMovement::CTunablePlayerMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

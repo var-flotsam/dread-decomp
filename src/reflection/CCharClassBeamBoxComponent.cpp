@@ -34,3 +34,4 @@ struct CCharClassBeamBoxComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassBeamBoxComponent, CCharClassItemLifeComponent);
+const base::reflection::CClass* CCharClassBeamBoxComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

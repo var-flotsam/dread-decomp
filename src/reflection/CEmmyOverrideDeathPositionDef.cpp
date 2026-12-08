@@ -56,6 +56,7 @@ struct CEmmyOverrideDeathPositionDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyOverrideDeathPositionDef);
+const base::reflection::CClass* CEmmyOverrideDeathPositionDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEmmyAutoForbiddenEdgesDef
 void CEmmyAutoForbiddenEdgesDef::refl_AddAttributes(CClass*) {}
@@ -85,6 +86,7 @@ struct CEmmyAutoForbiddenEdgesDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyAutoForbiddenEdgesDef);
+const base::reflection::CClass* CEmmyAutoForbiddenEdgesDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEmmyAutoGlobalSmartLinkDef
 void CEmmyAutoGlobalSmartLinkDef::refl_AddAttributes(CClass*) {}
@@ -113,6 +115,7 @@ struct CEmmyAutoGlobalSmartLinkDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyAutoGlobalSmartLinkDef);
+const base::reflection::CClass* CEmmyAutoGlobalSmartLinkDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

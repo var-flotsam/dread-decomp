@@ -25,6 +25,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassCooldownXBossDamageShapesTrack() override;
     u8 pad_0x18[0x30];
     base::global::CStrId sDamageID;  // 0x48

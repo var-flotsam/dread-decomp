@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSetMaterialPropertyTransitionEvent() override;
     base::global::CStrId sMaterialName;  // 0x10
     engine::utils::EMaterialConstantColor ePropertyName;  // 0x18

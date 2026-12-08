@@ -34,3 +34,4 @@ struct behaviortree::CChozoRobotSoldierIsMeleeEntityCondition::refl_Description 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CChozoRobotSoldierIsMeleeEntityCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CChozoRobotSoldierIsMeleeEntityCondition::refl_GetDynamicClass() const { return refl_GetClass(); }

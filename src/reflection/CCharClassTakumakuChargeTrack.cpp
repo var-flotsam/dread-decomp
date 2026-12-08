@@ -36,3 +36,4 @@ struct CCharClassTakumakuChargeTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTakumakuChargeTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassTakumakuChargeTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

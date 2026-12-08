@@ -44,4 +44,5 @@ struct CMagnetSlidingBlockCounterWeightMovablePlatformComponent::refl_Descriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CMagnetSlidingBlockCounterWeightMovablePlatformComponent, CMagnetMovablePlatformComponent);
+const base::reflection::CClass* CMagnetSlidingBlockCounterWeightMovablePlatformComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

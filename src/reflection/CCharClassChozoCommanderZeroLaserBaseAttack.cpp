@@ -26,3 +26,4 @@ struct CCharClassChozoCommanderZeroLaserBaseAttack::refl_Description : ClassDesc
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderZeroLaserBaseAttack, CCharClassChozoCommanderAttack);
+const base::reflection::CClass* CCharClassChozoCommanderZeroLaserBaseAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassHangableGrappleSurfaceComponent() override;
     f32 fMagnetSurfaceMaxIntensityOnGrappleNotAllowed;  // 0x68
     base::global::CStrId sGrappleHelperColliderId;  // 0x70

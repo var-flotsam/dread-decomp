@@ -34,6 +34,7 @@ struct CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Description : Clas
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierDisruptionFieldAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack
 extern bool refl_fields_added asm("g_unk_71726cb438");
@@ -77,4 +78,5 @@ struct CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoR
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

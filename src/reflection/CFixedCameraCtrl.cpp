@@ -24,3 +24,4 @@ struct CFixedCameraCtrl::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CFixedCameraCtrl, CCameraCtrl);
+const base::reflection::CClass* CFixedCameraCtrl::refl_GetDynamicClass() const { return refl_GetClass(); }

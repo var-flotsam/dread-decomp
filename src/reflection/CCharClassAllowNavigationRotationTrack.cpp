@@ -36,3 +36,4 @@ struct CCharClassAllowNavigationRotationTrack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAllowNavigationRotationTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassAllowNavigationRotationTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -34,3 +34,4 @@ struct CCharClassXParasiteDropComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassXParasiteDropComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassXParasiteDropComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

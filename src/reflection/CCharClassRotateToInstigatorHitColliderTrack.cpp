@@ -36,3 +36,4 @@ struct CCharClassRotateToInstigatorHitColliderTrack::refl_Description : ClassDes
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRotateToInstigatorHitColliderTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassRotateToInstigatorHitColliderTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

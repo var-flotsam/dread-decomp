@@ -50,3 +50,4 @@ struct querysystem::CDistanceEvaluator::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CDistanceEvaluator, querysystem::CEvaluator);
+const base::reflection::CClass* querysystem::CDistanceEvaluator::refl_GetDynamicClass() const { return refl_GetClass(); }

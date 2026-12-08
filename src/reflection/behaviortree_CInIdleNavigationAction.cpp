@@ -34,3 +34,4 @@ struct behaviortree::CInIdleNavigationAction::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CInIdleNavigationAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CInIdleNavigationAction::refl_GetDynamicClass() const { return refl_GetClass(); }

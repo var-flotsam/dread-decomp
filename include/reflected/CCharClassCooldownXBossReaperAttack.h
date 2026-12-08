@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassCooldownXBossReaperAttack() override;
 };
 static_assert(sizeof(CCharClassCooldownXBossReaperAttack) == 0x100, "CCharClassCooldownXBossReaperAttack size");

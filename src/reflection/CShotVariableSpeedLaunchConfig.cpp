@@ -42,4 +42,5 @@ struct CShotVariableSpeedLaunchConfig::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CShotVariableSpeedLaunchConfig, CShotLaunchConfig);
+const base::reflection::CClass* CShotVariableSpeedLaunchConfig::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

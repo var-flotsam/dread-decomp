@@ -34,3 +34,4 @@ struct CSwingableGrapplePointComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSwingableGrapplePointComponent, CGrapplePointComponent);
+const base::reflection::CClass* CSwingableGrapplePointComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -219,14 +219,6 @@ u32 fn_7101037bac(char* p0) {
     return r2_0;
 }
 
-namespace callee { char* fn_710102df18(); }
-namespace h { extern HIDDEN char g_unk_71729fb350[]; }
-char* fn_7101037f68() {
-    char* r0_0 = callee::fn_710102df18();
-    char* r1_0 = (char*)h::g_unk_71729fb350;
-    return r1_0;
-}
-
 extern char g_unk_71729f9fe8[];
 namespace callee { char* fn_710009dcd8(char*, u64); }
 UnkResult fn_71010380f0(char* p0) {

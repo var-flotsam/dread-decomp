@@ -57,6 +57,7 @@ struct CCooldownXBossFireBallDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCooldownXBossFireBallDef);
+const base::reflection::CClass* CCooldownXBossFireBallDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCooldownXBossFireWallDef

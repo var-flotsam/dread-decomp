@@ -26,3 +26,4 @@ struct GUI::CCreditsButton::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CCreditsButton, GUI::CButton);
+const base::reflection::CClass* GUI::CCreditsButton::refl_GetDynamicClass() const { return refl_GetClass(); }

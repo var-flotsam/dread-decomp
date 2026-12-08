@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SAlpha() override;
     bool bEnabled;  // 0x8
     msapi::api::types::cmpMode::ECmpMode eFunction;  // 0xc

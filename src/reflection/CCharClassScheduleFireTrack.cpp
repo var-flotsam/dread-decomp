@@ -36,3 +36,4 @@ struct CCharClassScheduleFireTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScheduleFireTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassScheduleFireTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

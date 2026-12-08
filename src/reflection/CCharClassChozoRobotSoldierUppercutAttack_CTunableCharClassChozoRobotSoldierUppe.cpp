@@ -56,6 +56,7 @@ struct CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSol
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassChozoRobotSoldierUppercutAttack
@@ -82,4 +83,5 @@ struct CCharClassChozoRobotSoldierUppercutAttack::refl_Description : ClassDescri
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierUppercutAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassChozoRobotSoldierUppercutAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

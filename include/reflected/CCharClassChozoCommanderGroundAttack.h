@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoCommanderGroundAttack() override;
     f32 fDesiredDistanceToAttack;  // 0xf0
     f32 fMinHyperDashDistance;  // 0xf4

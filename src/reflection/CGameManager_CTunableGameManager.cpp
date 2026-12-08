@@ -61,6 +61,7 @@ struct CGameManager::CTunableGameManager::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CGameManager::CTunableGameManager, base::tunable::CTunable);
+const base::reflection::CClass* CGameManager::CTunableGameManager::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CGameManager::CTunableGraphicSettings
@@ -86,6 +87,7 @@ struct CGameManager::CTunableGraphicSettings::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CGameManager::CTunableGraphicSettings, base::tunable::CTunable);
+const base::reflection::CClass* CGameManager::CTunableGraphicSettings::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CGameManager::CTunableMusicVolume
 extern bool g_unk_71727be900;
@@ -124,6 +126,7 @@ struct CGameManager::CTunableMusicVolume::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CGameManager::CTunableMusicVolume, base::tunable::CTunable);
+const base::reflection::CClass* CGameManager::CTunableMusicVolume::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CGameManager::CTunableEnemies
@@ -149,6 +152,7 @@ struct CGameManager::CTunableEnemies::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CGameManager::CTunableEnemies, base::tunable::CTunable);
+const base::reflection::CClass* CGameManager::CTunableEnemies::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

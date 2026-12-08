@@ -43,4 +43,5 @@ struct behaviortree::CCentralUnitActivateWeaponAction::refl_Description : ClassD
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CCentralUnitActivateWeaponAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CCentralUnitActivateWeaponAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -24,6 +24,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBatalloonGoToTargetAction() override;
     f32 fAcceleration;  // 0x2c
     f32 fSpeedMultiplier;  // 0x30

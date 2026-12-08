@@ -26,3 +26,4 @@ struct CBeamDoorLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBeamDoorLifeComponent, CDoorShieldLifeComponent);
+const base::reflection::CClass* CBeamDoorLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

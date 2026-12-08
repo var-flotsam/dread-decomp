@@ -34,3 +34,4 @@ struct behaviortree::CIsFacingTarget::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CIsFacingTarget, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CIsFacingTarget::refl_GetDynamicClass() const { return refl_GetClass(); }

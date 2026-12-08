@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEventPropComponent() override;
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x40: the blackboard ids of the unit's registered properties, as in CActivatableComponent (the name is inferred)
     bool event_pending;  // 0x78: whether the event is pending, saved to the blackboard as "EventPending" (the name is inferred, from the blackboard property)

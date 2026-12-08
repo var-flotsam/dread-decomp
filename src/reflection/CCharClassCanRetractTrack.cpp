@@ -36,3 +36,4 @@ struct CCharClassCanRetractTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCanRetractTrack, CCharClassToStateTrack);
+const base::reflection::CClass* CCharClassCanRetractTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

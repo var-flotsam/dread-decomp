@@ -34,3 +34,4 @@ struct behaviortree::CGroundShockerFollowPathAction::refl_Description : ClassDes
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CGroundShockerFollowPathAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CGroundShockerFollowPathAction::refl_GetDynamicClass() const { return refl_GetClass(); }

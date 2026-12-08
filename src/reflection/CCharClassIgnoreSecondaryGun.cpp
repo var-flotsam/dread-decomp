@@ -36,3 +36,4 @@ struct CCharClassIgnoreSecondaryGun::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreSecondaryGun, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreSecondaryGun::refl_GetDynamicClass() const { return refl_GetClass(); }

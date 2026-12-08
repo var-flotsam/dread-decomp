@@ -38,3 +38,4 @@ struct CCharClassForceUpdateEnvironmentEvent::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassForceUpdateEnvironmentEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassForceUpdateEnvironmentEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

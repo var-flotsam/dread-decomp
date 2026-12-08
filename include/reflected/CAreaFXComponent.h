@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAreaFXComponent() override;
     alignas(4) u8 pad_0x48[0xc80];
     base::global::CFilePathStrId sModelResPath;  // 0xcc8

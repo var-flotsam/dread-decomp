@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraFX_Shake() override;
     CCameraFX_Shake();  // fn_71010f3d20
     f32 fTime;  // 0x34

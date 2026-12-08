@@ -30,6 +30,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSwarmControllerComponent() override;
     bool bIsWater;  // 0x58
     f32 fMinTimeInNode = 2.0f;  // 0x5c: the reflected property fMinTimeInNode's storage (the name is the property's)

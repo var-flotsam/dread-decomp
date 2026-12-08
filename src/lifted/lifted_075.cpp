@@ -285,22 +285,6 @@ char* fn_7100751608() {
     return callee::fn_7100de94cc(r1_0, r2_1);
 }
 
-namespace callee { char* fn_7100751108(); }
-namespace h { extern HIDDEN char g_unk_7172711258[]; }
-char* fn_7100751620() {
-    char* r0_0 = callee::fn_7100751108();
-    char* r1_0 = (char*)h::g_unk_7172711258;
-    return r1_0;
-}
-
-namespace callee { char* fn_7100750d48(); }
-namespace h { extern HIDDEN char g_unk_7172711120[]; }
-char* fn_7100751860() {
-    char* r0_0 = callee::fn_7100750d48();
-    char* r1_0 = (char*)h::g_unk_7172711120;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100083c00(char*); }
 namespace callee { char* fn_71011acd74(char*); }
 char* fn_710075187c(char* p0) {

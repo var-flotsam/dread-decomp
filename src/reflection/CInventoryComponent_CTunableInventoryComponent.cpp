@@ -60,6 +60,7 @@ struct CInventoryComponent::CTunableInventoryComponent::refl_Description : Class
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CInventoryComponent::CTunableInventoryComponent, base::tunable::CTunable);
+const base::reflection::CClass* CInventoryComponent::CTunableInventoryComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CInventoryComponent
 void fn_7101140d84(CFunction* fn, const char* name);
@@ -92,3 +93,4 @@ struct CInventoryComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CInventoryComponent, CComponent);
+const base::reflection::CClass* CInventoryComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

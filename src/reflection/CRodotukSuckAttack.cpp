@@ -30,3 +30,4 @@ struct CRodotukSuckAttack::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CRodotukSuckAttack, CAttack);
+const base::reflection::CClass* CRodotukSuckAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

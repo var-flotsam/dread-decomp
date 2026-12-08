@@ -39,6 +39,7 @@ struct CCharClassHecathonAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHecathonAIComponent, CCharClassBehaviorTreeAIComponent);
+const base::reflection::CClass* CCharClassHecathonAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent
@@ -94,4 +95,5 @@ struct CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -32,3 +32,4 @@ struct CMagnetSlidingBlockRailComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CMagnetSlidingBlockRailComponent, CComponent);
+const base::reflection::CClass* CMagnetSlidingBlockRailComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

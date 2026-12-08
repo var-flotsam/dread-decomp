@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFanComponent() override;
     base::global::CFilePathStrId sFX_wind;  // 0x60
     base::global::CFilePathStrId sFX_hurricane;  // 0x68

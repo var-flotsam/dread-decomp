@@ -26,3 +26,4 @@ struct CFulmiteBellyMineAttackComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CFulmiteBellyMineAttackComponent, CAIAttackComponent);
+const base::reflection::CClass* CFulmiteBellyMineAttackComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

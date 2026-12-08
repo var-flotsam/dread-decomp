@@ -26,3 +26,4 @@ struct CCharClassYamplotXBiteAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassYamplotXBiteAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassYamplotXBiteAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

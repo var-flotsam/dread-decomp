@@ -50,3 +50,4 @@ struct CPowerGeneratorComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPowerGeneratorComponent, CActivatableComponent);
+const base::reflection::CClass* CPowerGeneratorComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -55,4 +55,5 @@ struct CCharClassChozoCommanderSentenceSphereMovementComponent::refl_Description
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderSentenceSphereMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassChozoCommanderSentenceSphereMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

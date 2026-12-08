@@ -41,4 +41,5 @@ struct animtree::CLookAtEntityControlDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CLookAtEntityControlDef, animtree::CLookAtPosControlDef);
+const base::reflection::CClass* animtree::CLookAtEntityControlDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

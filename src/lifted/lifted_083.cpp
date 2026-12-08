@@ -370,14 +370,6 @@ bool fn_7100831e3c(char* p0, char* p1) {
     return r1_0;
 }
 
-namespace callee { char* fn_71008317d4(); }
-namespace h { extern HIDDEN char g_unk_71727257c0[]; }
-char* fn_7100831e4c() {
-    char* r0_0 = callee::fn_71008317d4();
-    char* r1_0 = (char*)h::g_unk_71727257c0;
-    return r1_0;
-}
-
 extern char g_unk_7101a775f0[];
 namespace callee { char* fn_7100023854(char*); }
 namespace callee { char* fn_71010c4148(char*); }

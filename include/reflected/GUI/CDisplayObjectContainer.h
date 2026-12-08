@@ -24,6 +24,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDisplayObjectContainer() override;
     base::global::CRntString sChildToFocus;  // 0x190
     base::global::CPooledList<GUI::CDisplayObject*> lstChildren;  // 0x1c0

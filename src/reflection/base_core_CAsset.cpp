@@ -24,3 +24,4 @@ struct base::core::CAsset::refl_Description : ClassDescription {
     static constexpr auto type_of = &refl_TypeOf;
 };
 DREAD_REFLECTED_DECLARED_CLASS(base::core::CAsset, base::core::CBaseObject);
+const base::reflection::CClass* base::core::CAsset::refl_GetDynamicClass() const { return refl_GetClass(); }

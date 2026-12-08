@@ -26,3 +26,4 @@ struct CSabotoruLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSabotoruLifeComponent, CEnemyLifeComponent);
+const base::reflection::CClass* CSabotoruLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

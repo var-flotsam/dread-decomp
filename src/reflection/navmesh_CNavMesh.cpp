@@ -33,3 +33,4 @@ struct navmesh::CNavMesh::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(navmesh::CNavMesh, CGameObject);
+const base::reflection::CClass* navmesh::CNavMesh::refl_GetDynamicClass() const { return refl_GetClass(); }

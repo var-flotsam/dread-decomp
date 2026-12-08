@@ -24,3 +24,4 @@ struct CHyperBeamBlockLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CHyperBeamBlockLifeComponent, CItemLifeComponent);
+const base::reflection::CClass* CHyperBeamBlockLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

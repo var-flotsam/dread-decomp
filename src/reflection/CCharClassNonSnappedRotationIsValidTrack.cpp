@@ -36,3 +36,4 @@ struct CCharClassNonSnappedRotationIsValidTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassNonSnappedRotationIsValidTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassNonSnappedRotationIsValidTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

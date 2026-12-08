@@ -36,3 +36,4 @@ struct CCharClassIgnoreOpticCamouflageTrack::refl_Description : ClassDescription
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreOpticCamouflageTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreOpticCamouflageTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

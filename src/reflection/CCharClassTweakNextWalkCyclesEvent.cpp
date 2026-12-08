@@ -38,3 +38,4 @@ struct CCharClassTweakNextWalkCyclesEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakNextWalkCyclesEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassTweakNextWalkCyclesEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -33,6 +33,7 @@ struct behaviortree::CBehavior::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CBehavior, CGameObject);
+const base::reflection::CClass* behaviortree::CBehavior::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 void fn_71003958e8();
 void fn_7100395950();

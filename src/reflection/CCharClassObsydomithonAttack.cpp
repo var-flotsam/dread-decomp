@@ -39,6 +39,7 @@ struct CCharClassObsydomithonAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassObsydomithonAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassObsydomithonAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack
@@ -82,4 +83,5 @@ struct CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_D
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

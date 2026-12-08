@@ -34,3 +34,4 @@ struct CCharClassFulmiteBellyMineMovementComponent::refl_Description : ClassDesc
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFulmiteBellyMineMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassFulmiteBellyMineMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

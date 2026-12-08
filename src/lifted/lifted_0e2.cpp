@@ -447,14 +447,6 @@ UnkResult fn_7100e2d7a0() {
     return ret;
 }
 
-namespace callee { char* fn_7100e1e360(); }
-namespace h { extern HIDDEN char g_unk_71727c14b8[]; }
-char* fn_7100e2f1ec() {
-    char* r0_0 = callee::fn_7100e1e360();
-    char* r1_0 = (char*)h::g_unk_71727c14b8;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100e2e8a4(char*, char*, char*, u32); }
 char* fn_7100e2f98c(char* p0, char* p1, char* p2, u32 p3) {
     u32 r0_3 = (u32)(u64)(p3) & (u32)(1);

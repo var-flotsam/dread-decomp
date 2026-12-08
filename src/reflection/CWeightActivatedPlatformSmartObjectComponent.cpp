@@ -43,6 +43,7 @@ struct CWeightActivatedPlatformSmartObjectComponent::refl_Description : ClassDes
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CWeightActivatedPlatformSmartObjectComponent, CSmartObjectComponent);
+const base::reflection::CClass* CWeightActivatedPlatformSmartObjectComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

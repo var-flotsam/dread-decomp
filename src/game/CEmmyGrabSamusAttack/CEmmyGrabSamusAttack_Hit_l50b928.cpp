@@ -30,8 +30,6 @@ struct UnkDoorKeyOwner_dae8a4;
 struct UnkEmmyAIStagger_b57a3;
 struct UnkGrabAttack6_ovb0014;
 
-const base::reflection::CClass* fn_7100c15fd8();  // CCharClassEmmyGrabOnlyImpactTrack::refl_GetClass
-
 struct UnkGrabAnswer_ovb0014 {
     f32 x, y, z;
     UnkGrabAnswer_ovb0014() : x(0.0f), y(0.0f), z(0.0f) {}

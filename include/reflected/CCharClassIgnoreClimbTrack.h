@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassIgnoreClimbTrack() override;
 };
 static_assert(sizeof(CCharClassIgnoreClimbTrack) == 0x18, "CCharClassIgnoreClimbTrack size");

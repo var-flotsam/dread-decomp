@@ -26,3 +26,4 @@ struct CHecathonLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CHecathonLifeComponent, CEnemyLifeComponent);
+const base::reflection::CClass* CHecathonLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

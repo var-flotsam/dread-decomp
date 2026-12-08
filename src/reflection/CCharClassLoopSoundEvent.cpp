@@ -55,4 +55,5 @@ struct CCharClassLoopSoundEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLoopSoundEvent, CCharClassSoundBaseEvent);
+const base::reflection::CClass* CCharClassLoopSoundEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

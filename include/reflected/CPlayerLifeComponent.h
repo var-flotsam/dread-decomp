@@ -25,6 +25,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPlayerLifeComponent() override;
     u8 pad_0x248[0xb8];
     base::global::CStrId sImpactHardAnim;  // 0x300

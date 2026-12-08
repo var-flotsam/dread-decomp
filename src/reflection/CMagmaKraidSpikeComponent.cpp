@@ -34,3 +34,4 @@ struct CMagmaKraidSpikeComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CMagmaKraidSpikeComponent, CComponent);
+const base::reflection::CClass* CMagmaKraidSpikeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

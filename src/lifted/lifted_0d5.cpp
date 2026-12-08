@@ -473,14 +473,6 @@ u32 fn_7100d5e5b4(char* p0, char* p1) {
     return (u32)(u64)(r18_0);
 }
 
-namespace callee { char* fn_7100d5d240(); }
-namespace h { extern HIDDEN char g_unk_71727b3090[]; }
-char* fn_7100d5e608() {
-    char* r0_0 = callee::fn_7100d5d240();
-    char* r1_0 = (char*)h::g_unk_71727b3090;
-    return r1_0;
-}
-
 u32 fn_7100d5e624() {
     u32 r0_0 = 0x4;
     return r0_0;

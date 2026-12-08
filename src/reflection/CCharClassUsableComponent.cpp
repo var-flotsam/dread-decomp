@@ -74,4 +74,5 @@ struct CCharClassUsableComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassUsableComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassUsableComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

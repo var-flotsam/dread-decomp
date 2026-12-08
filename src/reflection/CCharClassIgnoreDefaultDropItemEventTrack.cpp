@@ -36,3 +36,4 @@ struct CCharClassIgnoreDefaultDropItemEventTrack::refl_Description : ClassDescri
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreDefaultDropItemEventTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreDefaultDropItemEventTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

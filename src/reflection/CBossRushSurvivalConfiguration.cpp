@@ -48,6 +48,7 @@ struct CBossRushSurvivalConfiguration::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CBossRushSurvivalConfiguration);
+const base::reflection::CClass* CBossRushSurvivalConfiguration::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CBossRushDebugTime
@@ -76,6 +77,7 @@ struct CBossRushDebugTime::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CBossRushDebugTime);
+const base::reflection::CClass* CBossRushDebugTime::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CBossRushManager::CTunableBossRushManager
@@ -101,6 +103,7 @@ struct CBossRushManager::CTunableBossRushManager::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBossRushManager::CTunableBossRushManager, base::tunable::CTunable);
+const base::reflection::CClass* CBossRushManager::CTunableBossRushManager::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 void fn_7100dcefb8();
 void fn_7100dcf020();

@@ -402,4 +402,5 @@ struct CCharClassEnemyMovement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEnemyMovement, CCharClassCharacterMovement);
+const base::reflection::CClass* CCharClassEnemyMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

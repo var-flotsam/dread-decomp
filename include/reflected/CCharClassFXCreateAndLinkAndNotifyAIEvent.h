@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFXCreateAndLinkAndNotifyAIEvent() override;
 };
 static_assert(sizeof(CCharClassFXCreateAndLinkAndNotifyAIEvent) == 0x70, "CCharClassFXCreateAndLinkAndNotifyAIEvent size");

@@ -22,6 +22,7 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassEmmyAIComponent() override;
     CCharClassEmmyGrabSamusAttack grab_samus_attack_def;  // 0x510: the definition of the E.M.M.I.'s grab attack (the name is inferred)
     bool plans_patrol_route = true;  // 0x600: the patrol action plans a route to a random destination of the patrol graph (the name is inferred)

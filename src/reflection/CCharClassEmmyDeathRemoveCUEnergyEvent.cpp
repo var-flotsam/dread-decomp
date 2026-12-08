@@ -38,3 +38,4 @@ struct CCharClassEmmyDeathRemoveCUEnergyEvent::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyDeathRemoveCUEnergyEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassEmmyDeathRemoveCUEnergyEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

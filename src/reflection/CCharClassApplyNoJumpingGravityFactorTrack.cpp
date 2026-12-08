@@ -36,3 +36,4 @@ struct CCharClassApplyNoJumpingGravityFactorTrack::refl_Description : ClassDescr
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassApplyNoJumpingGravityFactorTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassApplyNoJumpingGravityFactorTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

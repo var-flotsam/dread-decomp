@@ -36,3 +36,4 @@ struct CCharClassApplyShootReactionTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassApplyShootReactionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassApplyShootReactionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

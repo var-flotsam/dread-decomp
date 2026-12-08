@@ -45,3 +45,4 @@ struct CCharacterLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharacterLifeComponent, CLifeComponent);
+const base::reflection::CClass* CCharacterLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

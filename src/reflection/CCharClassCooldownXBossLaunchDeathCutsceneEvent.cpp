@@ -38,3 +38,4 @@ struct CCharClassCooldownXBossLaunchDeathCutsceneEvent::refl_Description : Class
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLaunchDeathCutsceneEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassCooldownXBossLaunchDeathCutsceneEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -43,4 +43,5 @@ struct behaviortree::CRepeatIfSuccess::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CRepeatIfSuccess, behaviortree::CDecorator);
+const base::reflection::CClass* behaviortree::CRepeatIfSuccess::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

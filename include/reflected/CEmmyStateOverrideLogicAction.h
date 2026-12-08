@@ -30,6 +30,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEmmyStateOverrideLogicAction() override;
     EMode eMode;  // 0x10
 };

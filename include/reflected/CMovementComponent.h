@@ -30,6 +30,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMovementComponent() override;
     base::math::CVector3D direction = {1.0f, 0.0f, 0.0f};  // 0x40: the direction the component moves in at speed (the name is inferred)
     base::math::CVector3D last_direction = {1.0f, 0.0f, 0.0f};  // 0x4c: direction as of the step before (the name is inferred)

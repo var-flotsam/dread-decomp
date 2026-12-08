@@ -36,3 +36,4 @@ struct CCharClassIgnoreRecoilTopBoneMaskTrack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreRecoilTopBoneMaskTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreRecoilTopBoneMaskTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

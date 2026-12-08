@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActorComponent() override;
     CActorComponentDef* definition;  // 0x10: the component's definition, its character class (the name is inferred)
     CActor* owner;  // 0x18: the actor the component belongs to (the name is inferred)

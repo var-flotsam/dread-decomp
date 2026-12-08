@@ -70,6 +70,7 @@ struct CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassBlockableWarningRadius
@@ -96,3 +97,4 @@ struct CCharClassBlockableWarningRadius::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassBlockableWarningRadius, CCharClassComponent);
+const base::reflection::CClass* CCharClassBlockableWarningRadius::refl_GetDynamicClass() const { return refl_GetClass(); }

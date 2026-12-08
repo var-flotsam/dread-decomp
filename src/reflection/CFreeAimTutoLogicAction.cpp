@@ -40,3 +40,4 @@ struct CFreeAimTutoLogicAction::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CFreeAimTutoLogicAction, CTriggerLogicAction);
+const base::reflection::CClass* CFreeAimTutoLogicAction::refl_GetDynamicClass() const { return refl_GetClass(); }

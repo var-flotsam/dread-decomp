@@ -45,4 +45,5 @@ struct CCharClassSetCutsceneActorVolumeOverrideEvent::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetCutsceneActorVolumeOverrideEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetCutsceneActorVolumeOverrideEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

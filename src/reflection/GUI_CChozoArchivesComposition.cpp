@@ -26,3 +26,4 @@ struct GUI::CChozoArchivesComposition::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CChozoArchivesComposition, GUI::CChozoGalleryBase);
+const base::reflection::CClass* GUI::CChozoArchivesComposition::refl_GetDynamicClass() const { return refl_GetClass(); }

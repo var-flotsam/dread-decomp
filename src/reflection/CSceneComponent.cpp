@@ -30,3 +30,4 @@ struct CSceneComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSceneComponent, CComponent);
+const base::reflection::CClass* CSceneComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

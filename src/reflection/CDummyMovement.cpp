@@ -34,3 +34,4 @@ struct CDummyMovement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDummyMovement, CMovementComponent);
+const base::reflection::CClass* CDummyMovement::refl_GetDynamicClass() const { return refl_GetClass(); }

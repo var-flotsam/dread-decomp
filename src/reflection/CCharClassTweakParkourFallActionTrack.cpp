@@ -36,3 +36,4 @@ struct CCharClassTweakParkourFallActionTrack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakParkourFallActionTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassTweakParkourFallActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

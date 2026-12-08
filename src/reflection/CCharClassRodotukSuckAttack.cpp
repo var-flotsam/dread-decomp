@@ -27,6 +27,7 @@ struct CCharClassRodotukSuckAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRodotukSuckAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassRodotukSuckAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack
 void CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_AddAttributes(CClass*) {}
@@ -51,3 +52,4 @@ struct CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_Des
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

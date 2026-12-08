@@ -39,6 +39,7 @@ struct CCharClassScorpiusPoisonousGasAttack::refl_Description : ClassDescription
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusPoisonousGasAttack, CCharClassScorpiusAttack);
+const base::reflection::CClass* CCharClassScorpiusPoisonousGasAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack
@@ -85,4 +86,5 @@ struct CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousG
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

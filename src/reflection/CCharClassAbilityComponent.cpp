@@ -34,3 +34,4 @@ struct CCharClassAbilityComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAbilityComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassAbilityComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

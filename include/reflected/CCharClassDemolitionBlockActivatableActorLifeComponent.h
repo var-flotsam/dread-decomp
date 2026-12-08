@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassDemolitionBlockActivatableActorLifeComponent() override;
     base::global::CStrId sActivatableObjAnim;  // 0x150
     base::global::CStrId sActivatableObjAnimRelax;  // 0x158

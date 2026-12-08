@@ -38,3 +38,4 @@ struct CCharClassUsableFadeInEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassUsableFadeInEvent, CCharClassBaseFadeInEvent);
+const base::reflection::CClass* CCharClassUsableFadeInEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

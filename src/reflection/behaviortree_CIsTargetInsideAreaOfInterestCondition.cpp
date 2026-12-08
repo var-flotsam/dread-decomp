@@ -34,3 +34,4 @@ struct behaviortree::CIsTargetInsideAreaOfInterestCondition::refl_Description : 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CIsTargetInsideAreaOfInterestCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CIsTargetInsideAreaOfInterestCondition::refl_GetDynamicClass() const { return refl_GetClass(); }

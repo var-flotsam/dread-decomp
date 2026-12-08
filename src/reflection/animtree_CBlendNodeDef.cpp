@@ -37,3 +37,4 @@ struct animtree::CBlendNodeDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CBlendNodeDef, animtree::CAnimTreeElementDef);
+const base::reflection::CClass* animtree::CBlendNodeDef::refl_GetDynamicClass() const { return refl_GetClass(); }

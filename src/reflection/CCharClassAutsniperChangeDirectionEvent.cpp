@@ -38,3 +38,4 @@ struct CCharClassAutsniperChangeDirectionEvent::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutsniperChangeDirectionEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassAutsniperChangeDirectionEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

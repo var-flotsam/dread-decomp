@@ -36,3 +36,4 @@ struct CCharClassParkourTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassParkourTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassParkourTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

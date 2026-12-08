@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSamusLegsNodesOverrideWithBlendspaceTrack() override;
 };
 static_assert(sizeof(CCharClassSamusLegsNodesOverrideWithBlendspaceTrack) == 0x18, "CCharClassSamusLegsNodesOverrideWithBlendspaceTrack size");

@@ -26,3 +26,4 @@ struct CPickableSpringBallComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPickableSpringBallComponent, CPickableItemComponent);
+const base::reflection::CClass* CPickableSpringBallComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

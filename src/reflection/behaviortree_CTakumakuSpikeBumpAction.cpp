@@ -34,3 +34,4 @@ struct behaviortree::CTakumakuSpikeBumpAction::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CTakumakuSpikeBumpAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CTakumakuSpikeBumpAction::refl_GetDynamicClass() const { return refl_GetClass(); }

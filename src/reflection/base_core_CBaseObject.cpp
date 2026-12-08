@@ -47,3 +47,4 @@ struct base::core::CBaseObject::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(base::core::CBaseObject);
+const base::reflection::CClass* base::core::CBaseObject::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CStopInIdleAction() override;
     u8 pad_0x2c[0x10];
     f32 fTimeWaitting;  // 0x3c

@@ -34,3 +34,4 @@ struct CCharClassAreaMusicComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAreaMusicComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassAreaMusicComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassComponent() override;
     base::global::CRntVector<ComponentFunction> functions;  // 0x30: the functions the component calls on the entity's component of its name when the entity is created or reset (the name is from mercury-engine-data-structures; the element type's name is inferred, game/ComponentFunction.h)
 };

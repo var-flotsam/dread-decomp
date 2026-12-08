@@ -36,3 +36,4 @@ struct CCharClassYamplotXConcatSLTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassYamplotXConcatSLTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassYamplotXConcatSLTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

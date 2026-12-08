@@ -73,6 +73,7 @@ struct GUI::CDisplayObjectContainer::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CDisplayObjectContainer, GUI::CDisplayObject);
+const base::reflection::CClass* GUI::CDisplayObjectContainer::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 void fn_71011da3d0();

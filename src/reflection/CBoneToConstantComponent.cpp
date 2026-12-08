@@ -34,3 +34,4 @@ struct CBoneToConstantComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBoneToConstantComponent, CSceneComponent);
+const base::reflection::CClass* CBoneToConstantComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

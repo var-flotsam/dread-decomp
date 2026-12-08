@@ -21,6 +21,7 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     static void refl_Construct(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRenderRes() override;
     u8 pad_0x70[0x20];
 };

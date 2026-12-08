@@ -38,3 +38,4 @@ struct CCharClassHideProtectorEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHideProtectorEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassHideProtectorEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

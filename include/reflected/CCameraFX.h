@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraFX() override;
     base::global::CStrId sID;  // 0x10
     base::math::CVector3D direction;  // 0x18: the direction the effect is played in, in the camera's axes (the name is inferred, from PlayDirectionalCameraFXPreset)

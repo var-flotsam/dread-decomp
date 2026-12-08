@@ -42,6 +42,7 @@ struct CDroppableComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDroppableComponent, CComponent);
+const base::reflection::CClass* CDroppableComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CDroppableComponent::CTunableDroppable
@@ -82,6 +83,7 @@ struct CDroppableComponent::CTunableDroppable::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDroppableComponent::CTunableDroppable, base::tunable::CTunable);
+const base::reflection::CClass* CDroppableComponent::CTunableDroppable::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

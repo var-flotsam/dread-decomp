@@ -36,3 +36,4 @@ struct CCharClassAllowAlternativeActionsTrack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAllowAlternativeActionsTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassAllowAlternativeActionsTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

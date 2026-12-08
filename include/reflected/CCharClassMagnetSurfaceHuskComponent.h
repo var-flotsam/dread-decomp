@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMagnetSurfaceHuskComponent() override;
     base::global::CStrId sHuskName;  // 0x58
     base::global::CStrId sBrokenHuskName;  // 0x60

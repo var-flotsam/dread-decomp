@@ -34,3 +34,4 @@ struct behaviortree::CObsydomithonActivationAction::refl_Description : ClassDesc
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CObsydomithonActivationAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CObsydomithonActivationAction::refl_GetDynamicClass() const { return refl_GetClass(); }

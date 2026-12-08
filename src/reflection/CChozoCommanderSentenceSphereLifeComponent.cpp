@@ -26,3 +26,4 @@ struct CChozoCommanderSentenceSphereLifeComponent::refl_Description : ClassDescr
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CChozoCommanderSentenceSphereLifeComponent, CBasicLifeComponent);
+const base::reflection::CClass* CChozoCommanderSentenceSphereLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

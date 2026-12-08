@@ -55,6 +55,7 @@ struct CCharClassCooldownXBossStrongWhipAttack::CTunableCharClassCooldownXBossSt
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossStrongWhipAttack::CTunableCharClassCooldownXBossStrongWhipAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassCooldownXBossStrongWhipAttack::CTunableCharClassCooldownXBossStrongWhipAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossStrongWhipAttack
@@ -77,4 +78,5 @@ struct CCharClassCooldownXBossStrongWhipAttack::refl_Description : ClassDescript
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossStrongWhipAttack, CCharClassCooldownXBossAttack);
+const base::reflection::CClass* CCharClassCooldownXBossStrongWhipAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -40,4 +40,5 @@ struct CCharClassHydrogigaCancelAttackActionTrack::refl_Description : ClassDescr
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHydrogigaCancelAttackActionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassHydrogigaCancelAttackActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

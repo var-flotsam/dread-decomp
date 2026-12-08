@@ -52,4 +52,5 @@ struct behaviortree::CXParasiteGoToPointAction::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CXParasiteGoToPointAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CXParasiteGoToPointAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

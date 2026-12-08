@@ -35,4 +35,5 @@ struct CHoldPlayerDirectionOnSubAreaChangeLogicAction::refl_Description : ClassD
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CHoldPlayerDirectionOnSubAreaChangeLogicAction, CTriggerLogicAction);
+const base::reflection::CClass* CHoldPlayerDirectionOnSubAreaChangeLogicAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

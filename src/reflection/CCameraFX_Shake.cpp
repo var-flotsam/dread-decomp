@@ -47,4 +47,5 @@ struct CCameraFX_Shake::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCameraFX_Shake, CCameraFX);
+const base::reflection::CClass* CCameraFX_Shake::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

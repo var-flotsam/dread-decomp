@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPositionalSoundComponent() override;
     u8 pad_0x3d[0x33];
     f32 fMinAtt;  // 0x70

@@ -26,3 +26,4 @@ struct CPowerBombBlockLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPowerBombBlockLifeComponent, CLifeComponent);
+const base::reflection::CClass* CPowerBombBlockLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

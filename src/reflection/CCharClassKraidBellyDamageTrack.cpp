@@ -36,3 +36,4 @@ struct CCharClassKraidBellyDamageTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidBellyDamageTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassKraidBellyDamageTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

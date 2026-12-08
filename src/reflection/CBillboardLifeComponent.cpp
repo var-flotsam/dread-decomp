@@ -26,3 +26,4 @@ struct CBillboardLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBillboardLifeComponent, CLifeComponent);
+const base::reflection::CClass* CBillboardLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

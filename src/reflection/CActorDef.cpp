@@ -33,3 +33,4 @@ struct CActorDef::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CActorDef, base::core::CDefinition);
+const base::reflection::CClass* CActorDef::refl_GetDynamicClass() const { return refl_GetClass(); }
