@@ -45,7 +45,7 @@ public:
     base::global::CStrId sLeftNeighbour;  // 0x240
     base::global::CStrId sRightNeighbour;  // 0x248
     bool bDebugBehaviour;  // 0x250
-    bool fade_on_focus = false;  // 0x251: the button shows its background only while it has the focus (the name is inferred)
+    bool show_background_on_focus = false;  // 0x251: the button shows its background only while it has the focus (the name is inferred)
     base::DeferredCallback<bool> on_accept_state_finished;  // 0x258: activates the button once the background's OnAccept skin state has played (the name is inferred)
     WeakHandle* root_handle = nullptr;  // 0x270: a weak handle to the button's topmost ancestor (the name is inferred)
     GUI::CSprite* background = nullptr;  // 0x278: the sprite behind the button (the name is inferred, after the child name Background)
@@ -66,7 +66,7 @@ static_assert(offsetof(GUI::CButton, sBottomNeighbour) == 0x238, "GUI::CButton::
 static_assert(offsetof(GUI::CButton, sLeftNeighbour) == 0x240, "GUI::CButton::sLeftNeighbour");
 static_assert(offsetof(GUI::CButton, sRightNeighbour) == 0x248, "GUI::CButton::sRightNeighbour");
 static_assert(offsetof(GUI::CButton, bDebugBehaviour) == 0x250, "GUI::CButton::bDebugBehaviour");
-static_assert(offsetof(GUI::CButton, fade_on_focus) == 0x251, "GUI::CButton::fade_on_focus");
+static_assert(offsetof(GUI::CButton, show_background_on_focus) == 0x251, "GUI::CButton::show_background_on_focus");
 static_assert(offsetof(GUI::CButton, on_accept_state_finished) == 0x258, "GUI::CButton::on_accept_state_finished");
 static_assert(offsetof(GUI::CButton, root_handle) == 0x270, "GUI::CButton::root_handle");
 static_assert(offsetof(GUI::CButton, background) == 0x278, "GUI::CButton::background");
