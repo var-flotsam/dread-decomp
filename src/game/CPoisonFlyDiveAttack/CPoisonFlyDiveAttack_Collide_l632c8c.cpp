@@ -1,13 +1,16 @@
 // The CPoisonFlyDiveAttack unit. fn_7100632c8c: in state 4, a hit whose normal does not face along the dive
 // direction (+0x48) and that is not a CCollisionComponent fn_710063337c accepts sends the owner's
 // sub-object a fixed hash and moves to state 5. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CPoisonFlyDiveAttack.h"
 #include "types.h"
 
-void* fn_710063337c(void* object);
+struct UnkWeakTarget;
+struct UnkThermalComponent_ovb0097;
+
+UnkThermalComponent_ovb0097* fn_710063337c(UnkWeakTarget* entity);
 
 struct UnkDiveVec_l632c8c {
     f32 x;
@@ -16,12 +19,15 @@ struct UnkDiveVec_l632c8c {
 };
 
 inline f32 Dot(const UnkDiveVec_l632c8c& a, const UnkDiveVec_l632c8c& b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
+    f32 x = a.x;
+    f32 y = a.y;
+    f32 z = a.z;
+    return x * b.x + y * b.y + b.z * z;
 }
 
 struct UnkDiveCollider_l632c8c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
-    void* field_0x18;
+    UnkWeakTarget* field_0x18;
 };
 static_assert(__builtin_offsetof(UnkDiveCollider_l632c8c, field_0x18) == 0x18, "layout");
 
