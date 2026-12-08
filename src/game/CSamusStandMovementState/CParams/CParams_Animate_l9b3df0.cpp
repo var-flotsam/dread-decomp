@@ -4,6 +4,8 @@
 #include "base/math/Matrix44.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
+#include "game/CCharacterMovement.h"
+#include "game/UnkTU1501.h"
 #include "types.h"
 
 struct UnkMovement_l9b3df0 {
@@ -35,10 +37,15 @@ struct UnkParams_l9b3df0 {
     UnkMovement_l9b3df0* movement;  // 0x38
 };
 
-ActionInsertRequest fn_71009767f4(UnkMovement_l9b3df0* movement, bool flag);
-bool fn_71009ea3e4(UnkMovement_l9b3df0* movement);
 ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag);
-ActionInsertRequest fn_7100976944(UnkMovement_l9b3df0* movement, bool flag);
+
+// The movement in the views its units' functions take.
+static inline UnkTrackMovement_ovb0021* Track(UnkMovement_l9b3df0* movement) {
+    return reinterpret_cast<UnkTrackMovement_ovb0021*>(movement);
+}
+static inline UnkSamusMovement* Samus(UnkMovement_l9b3df0* movement) {
+    return reinterpret_cast<UnkSamusMovement*>(movement);
+}
 
 static inline bool NearZero(f32 v) { return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f; }
 
@@ -47,16 +54,17 @@ static inline void Send(UnkParams_l9b3df0* self, const ActionInsertRequest& requ
         self->owner->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71009b3df0(UnkParams_l9b3df0* self) {
     UnkMovement_l9b3df0* movement = self->movement;
     if (NearZero(movement->speed)) {
-        Send(self, fn_71009767f4(movement, false));
+        Send(self, fn_71009767f4(Track(movement), false));
         return;
     }
     UnkMode_l9b3df0* mode = self->owner->mode;
     if (mode && mode->locked)
         return;
-    if (fn_71009ea3e4(movement)) {
+    if (fn_71009ea3e4(Samus(movement))) {
         Send(self, fn_71009ed9bc(self->movement, false));
         return;
     }
@@ -66,5 +74,5 @@ void fn_71009b3df0(UnkParams_l9b3df0* self) {
     const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 forward = x * m.m[2] + y * m.m[6] + z * m.m[10];
     if (NearZero(forward) || forward >= 0.0f)
-        Send(self, fn_7100976944(self->movement, false));
+        Send(self, fn_7100976944(Track(self->movement), false));
 }

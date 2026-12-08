@@ -523,6 +523,7 @@ address,digest,verdict,rules,detail
 0x71009a0984,a2:11c114ccd28248b49880acf2bd4cd7e9,behaves,12,8 of 13 mutants rejected; similarity 93.2%; operations; mutants 17 made; 13 tried; 8 rejected; 5 unjudged; 0 s
 0x71009a610c,a2:f09db4adb80430ee99679f4ff3eeb38b,tested,11,tested (symbolic proof refused: events: the block at +0x0; the stores before call or barrier 2: the stores dif
 0x71009ab3e8,a2:4b23604bda87df688bfb896f40f659ee,behaves,11,8 of 8 mutants rejected; similarity 29.7%; operations; mutants 33 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
+0x71009b3df0,a2:8a3afa42331310b41337cc973b7bf0b9,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71009bd560,a2:b7e80a51793aa1742f0df7003c9b5518,behaves,11,8 of 8 mutants rejected; similarity 4.9%; control; mutants 35 made; 8 tried; 8 rejected; 0 unjudged; 0 same co
 0x71009bfda8,a2:c8883a17c225c27489c043c6a5affeae,inconclusive,11,only 86% of the original's instructions ran on inputs that were compared
 0x71009ca9fc,a2:0a87e43a51fd5585253d2bca9f848c1d,behaves,11,8 of 8 mutants rejected; similarity 14.6%; operations; mutants 13 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
