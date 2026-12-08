@@ -191,6 +191,7 @@ address,digest,verdict,rules,detail
 0x71001cafa0,a2:5a952b10ec4ccfe8b830a43677fb328d,behaves,11,8 of 8 mutants rejected; similarity 7.5%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 same
 0x71001cb51c,a2:5ffc5433e9d37929a75720b7c12d95d0,behaves,11,8 of 8 mutants rejected; similarity 44.4%; operations; mutants 18 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x71001cb604,a2:f4f0534ed6843dd57215851fe1d9066a,fail,11,input 0: event 13 before the original's fault
+0x71001ce514,a2:391098325cf8746fddc8584ee8f42f92,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71001d2b8c,a2:56eb4af8781ddf0a847b224327e85b43,inconclusive,11,2 of 6 conditional branches went only one way
 0x71001d2e0c,a2:61c40e6e160e3a6ef9413c93c25ec47e,behaves,11,8 of 8 mutants rejected; similarity 31.6%; operations; mutants 22 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x71001d48cc,a2:caa18069b75ecc5d53503bcb0565cc92,inconclusive,11,behaves; but mutant 1 passes too (for (u32 i = 0; i <= 16; ++i)); also after a targeted search: the inputs can

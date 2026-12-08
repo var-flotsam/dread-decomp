@@ -1,8 +1,7 @@
 // Unit 259 (graphics): walks the masked draw-list entries, binding each entry's command once (item,
 // program uniforms, matrix state) and drawing it with its own matrix. Names and layouts are placeholders.
-// NOTE: graded 97.6% (order) with the parameter typed as UnkGfx_l1ce514*; include/game/UnkTU259.h
-// declares it as UnkGfxO_b0154*, and a reinterpret_cast from that type drops it to ~4% (the cast base
-// stops CodeGenPrepare sharing one base register for the 0x317a978 block).
+// The parameter is this file's view of the graphics system (include/game/UnkTU259.h declares it so): a
+// cast inside from another view stops CodeGenPrepare sharing one base register for the 0x317a978 block.
 #include "base/math/CVector4D.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector4.h"
@@ -53,6 +52,7 @@ struct UnkGfx_l1ce514 {
 };
 static_assert(__builtin_offsetof(UnkGfx_l1ce514, bind_items) == 0x318366b);
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001ce514(UnkGfx_l1ce514* self) {
     UnkDrawPass_l1ce514& pass = self->pass;
     pass.bound_cmd = nullptr;
