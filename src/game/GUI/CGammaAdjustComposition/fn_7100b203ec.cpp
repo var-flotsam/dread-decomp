@@ -24,8 +24,6 @@ struct UnkGuiEvent_b49 {
 // As src/game/GUI/CDisplayObject.cpp defines it.
 void fn_71011cc65c(f32 x, UnkGuiDisplayObject* self);
 
-extern UnkStateKey g_unk_71729f0298;  // The gamma slider's sound event.
-
 struct UnkGraphicSettings_lb203ec {
     u8 pad_0x0[0x24];
     f32 gamma;  // 0x24
@@ -68,6 +66,7 @@ static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     return r;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100b203ec(UnkGammaAdjustComposition_lb203ec* self, UnkGuiEvent_b49* event) {
     fn_71011d99e4(reinterpret_cast<UnkGuiDisplayObject*>(self), event);
     if (event->kind != 2)
@@ -99,5 +98,6 @@ void fn_7100b203ec(UnkGammaAdjustComposition_lb203ec* self, UnkGuiEvent_b49* eve
     f32 width = PlacementValue(self->slider_bar) - PlacementValue(self->slider_handle);
     fn_71011cc65c(width / self->step_count * self->step, self->slider_handle);
     fn_71011cd5a0(self->slider_handle);
-    fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0298, self);
+    // The event is named by its reflected type object.
+    fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0298), self);
 }

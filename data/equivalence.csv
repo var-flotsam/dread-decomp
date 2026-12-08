@@ -588,6 +588,7 @@ address,digest,verdict,rules,detail
 0x7100b1a568,a2:c69a53376127a33a5a38d24c51ea2218,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b1b030,a2:52fd4c3cbb9835eb14a571f7ae16fb0c,behaves,11,8 of 8 mutants rejected; similarity 7.8%; operations; mutants 22 made; 8 tried; 8 rejected; 0 unjudged; 0 same
 0x7100b1b544,a2:fe821f2e113957d0e2c9c768cd3f0984,inconclusive,11,only 97% of the original's instructions ran on inputs that were compared
+0x7100b203ec,a2:94d9552b739506d4154b437f741f211b,proved,12,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc
 0x7100b2a450,a2:e25eb8939d942b5967632d5982421379,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b2bb00,a2:d3ef7f59404f68993f592513a8115f0e,inconclusive,11,the IR declares no result; and x0 differs at the return (callers may read it; or it is scratch)
 0x7100b2c6a0,a2:7b1a9caae052682a1c9ca4b6bf83aa46,inconclusive,11,only 89% of the original's instructions ran on inputs that were compared

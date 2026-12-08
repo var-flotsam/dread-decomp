@@ -61,8 +61,6 @@ struct UnkGuiEvent_b48a3;
 
 struct UnkStateSink;
 struct UnkStateKey;
-struct UnkEnumType;
-extern UnkEnumType g_unk_71729f0298;
 
 struct UnkPowerDescScrollEvent {
     u8 pad_0x0[0x8];
