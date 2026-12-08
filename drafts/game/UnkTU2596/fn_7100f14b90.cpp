@@ -3,6 +3,8 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2571.h"
+#include "game/UnkTU2596.h"
 #include <stdio.h>
 #include "types.h"
 
@@ -11,10 +13,8 @@ using base::global::CRntString;
 struct UnkWideStr_0x20;
 void fn_7100066b38(UnkWideStr_0x20* self, const char* str);
 void* fn_7100deab70(UnkGameManager* self, const CRntString& name);
-u32 fn_7100f14e80();
 void fn_7100ec65fc(u8* self);
 extern u8* g_unk_71726bc558;
-f32 fn_7100ec73b4(u8* self);
 f32 fn_7100ec73c4(u8* self);
 
 // A text of 32-bit characters built from a string (fn_7100066b38).

@@ -3,6 +3,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
+#include "game/UnkTU2648.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -11,7 +12,6 @@ using base::global::StringPoolEntry;
 
 struct UnkIdMap_l03f804;
 struct UnkIdNode_l03f804;
-UnkIdNode_l03f804* fn_710103f804(UnkIdMap_l03f804* self, const CStrId* key);
 
 // A node of the map: its key first, the bucket chain at +0x5e8.
 struct UnkIdNode_l03ffdc {

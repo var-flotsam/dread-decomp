@@ -8,6 +8,9 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
 
+struct UnkKeyBuckets_b0200;
+struct UnkKeyIter_b0200;
+
 // Removes the id from the vector of hidden icon kinds (src/game/UnkTU2566/UnkTU2566_RemoveId_le9565c.cpp).
 void fn_7100e9565c(base::global::CRntVector<base::global::CStrId>* self, const base::global::CStrId* id);
 struct UnkMapNamedDef_b49;
@@ -53,3 +56,4 @@ void fn_7100e9d7fc(UnkMapData* self);
 extern UnkMapNamedDef_b49 g_unk_71727c9e00;
 extern void* g_unk_7101ca9e38[];
 void* fn_7100e94428(void* world, base::global::CStrId* id);
+UnkKeyIter_b0200 fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const base::global::CStrId* key);

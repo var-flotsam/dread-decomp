@@ -472,7 +472,7 @@ address,size,name,name_source,subsystem,status
 0x7100118ef0,432,fn_7100118ef0,unknown,ai/navmesh?,U
 0x71001190a0,304,GetAdjacentPolygonEdgeAlongDirection,inferred,unknown,O
 0x71001191d0,956,fn_71001191d0,unknown,unknown,U
-0x710011958c,332,fn_710011958c,unknown,ai/behaviortree?,U
+0x710011958c,332,fn_710011958c,unknown,ai/behaviortree?,O
 0x71001196d8,296,fn_71001196d8,unknown,unknown,O
 0x7100119800,904,fn_7100119800,unknown,unknown,U
 0x7100119b88,132,fn_7100119b88,unknown,unknown,O

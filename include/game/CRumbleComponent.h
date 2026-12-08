@@ -4,8 +4,15 @@
 // 0x71009d9dc0-0x71009dc3bc). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/UnkHandle.h"
+#include "base/global/CStrId.h"
+#include "game/UnkHyperBeamEffectHandle.h"
 #include "types.h"
 
+struct UnkHyperBeamEffectDesc;
+struct UnkRumbleDesc_l9dae9c;
+struct UnkSoundDef;
 struct CRumbleComponent;
 struct UnkRumbleParams;
 base::UnkHandle fn_71009dacbc(CRumbleComponent* self, const UnkRumbleParams* params, bool a, bool b);
+UnkHyperBeamEffectHandle fn_71009da8f4(CRumbleComponent* self, const UnkHyperBeamEffectDesc* desc, const base::global::CStrId* name, u32 a, u32 b, u32 c);
+void fn_71009dae9c(void* self, UnkSoundDef* def, f32* scales, u32 index, UnkRumbleDesc_l9dae9c* out);

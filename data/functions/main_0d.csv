@@ -2592,7 +2592,7 @@ address,size,name,name_source,subsystem,status
 0x7100d46c58,4,fn_7100d46c58,unknown,unknown,O
 0x7100d46c5c,4,fn_7100d46c5c,unknown,unknown,O
 0x7100d46c60,64,fn_7100d46c60,unknown,unknown,O
-0x7100d46ca0,428,fn_7100d46ca0,unknown,unknown,U
+0x7100d46ca0,428,fn_7100d46ca0,unknown,unknown,O
 0x7100d46e4c,64,fn_7100d46e4c,unknown,game/components?,O
 0x7100d46e8c,428,fn_7100d46e8c,unknown,unknown,U
 0x7100d47038,1020,fn_7100d47038,unknown,game?,U

@@ -9,6 +9,7 @@
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 
+struct UnkTracker_71008618cc;
 struct UnkLavaDropsShape_A2_b71;
 
 namespace base::reflection {
@@ -52,3 +53,4 @@ bool fn_7100d57ca0(UnkLavaDropsShape_A2_b71* self, void* body, void* other, void
 bool fn_7100d5bfbc(UnkTree* self, u32 mask, UnkBvhCollider* shape, void* arg, u32 arg2);
 // The box query.
 UnkColliderResult fn_7100d58ee4(base::reflection::ReflectedObject* obj, void* a, void* b, u32 layers, void* c, u32 d);
+void fn_7100d59994(UnkTracker_71008618cc*, base::reflection::ReflectedObject*);

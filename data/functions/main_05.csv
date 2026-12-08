@@ -337,7 +337,7 @@ address,size,name,name_source,subsystem,status
 0x7100514064,8,behaviortree::CEmmyChaseAction::refl_CopyAssign,reflection,ai/behaviortree,O
 0x710051406c,8,behaviortree::CEmmyChaseAction::refl_MoveAssign,reflection,ai/behaviortree,O
 0x7100514074,24,fn_7100514074,unknown,ai/behaviortree?,O
-0x710051408c,32,fn_710051408c,unknown,ai/behaviortree?,U
+0x710051408c,32,fn_710051408c,unknown,ai/behaviortree?,O
 0x71005140ac,4,fn_71005140ac,unknown,ai/behaviortree?,O
 0x71005140b0,360,fn_71005140b0,unknown,ai/behaviortree?,O
 0x7100514218,4,behaviortree::CEmmyPatrolAction::refl_AddAttributes,reflection,ai/behaviortree,O

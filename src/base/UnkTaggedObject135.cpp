@@ -16,7 +16,10 @@ struct UnkTaggedObject135 {
 struct UnkTU250Object;
 void fn_71001bcbec(UnkTU250Object* self, void* arg);  // the sub-object's constructor
 
-void fn_71001478bc(UnkTaggedObject135* self) {
+struct UnkWidgetArg;
+
+// The caller (fn_71011bd3b8) passes its own last argument in x1; this constructor never reads it.
+void fn_71001478bc(UnkTaggedObject135* self, UnkWidgetArg* /*arg*/) {
     self->flags_lo = 0xf000;
     self->flags_hi = 0xff09;
     self->tag = 0x600d600d;
