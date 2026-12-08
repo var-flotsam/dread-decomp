@@ -166,7 +166,7 @@ address,size,name,name_source,subsystem,status
 0x71005077f8,560,CEmmyGrabSamusAttack_BuildAnimationIdForKind,inferred,game/ai?,O
 0x7100507a28,764,fn_7100507a28,unknown,game/ai?,O
 0x7100507d24,776,fn_7100507d24,unknown,game/ai?,O
-0x710050802c,320,fn_710050802c,unknown,game/ai?,U
+0x710050802c,320,fn_710050802c,unknown,game/ai?,O
 0x710050816c,880,fn_710050816c,unknown,game/ai?,O
 0x71005084dc,3320,fn_71005084dc,unknown,game/ai?,U
 0x71005091d4,512,fn_71005091d4,unknown,game/ai?,O

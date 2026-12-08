@@ -11,6 +11,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTU811.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
 
@@ -27,8 +28,6 @@ struct UnkEmmyMsgAI_A3_b64 {
     u8 pad_0x38[0x29ef0 - 0x38];
     UnkEmmyMsgRecord_A3_b64 record;
 };
-
-void fn_710054efb0(UnkEmmyMsgAI_A3_b64* self, u32 kind, f32 value);
 
 // The owner's part at +0x260.
 static inline void* Part260_A3_b64(UnkActor* owner) {

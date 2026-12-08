@@ -4537,7 +4537,7 @@ address,size,name,name_source,subsystem,status
 0x71003d5c7c,712,fn_71003d5c7c,unknown,game/ai?,U
 0x71003d5f44,1028,fn_71003d5f44,unknown,game/ai?,U
 0x71003d6348,940,fn_71003d6348,unknown,game/ai?,U
-0x71003d66f4,416,fn_71003d66f4,unknown,game/ai?,U
+0x71003d66f4,416,fn_71003d66f4,unknown,game/ai?,O
 0x71003d6894,284,CAutsniperShootAttack_UpdateBlockeableWarningTimers,inferred,game/ai?,O
 0x71003d69b0,212,CAutsniperShootAttack_TickBeforeShootTimerToState5,inferred,game/ai?,O
 0x71003d6a84,348,CAutsniperShootAttack_AdvanceAfterShootTimer,inferred,game/ai?,O

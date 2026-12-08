@@ -105,3 +105,4 @@ bool fn_7100de9460(char* self, const base::UnkStrIdMember* key);
 void fn_7100e01164(UnkGameManager* self, bool flag);
 void fn_7100e02984(UnkGameManager* manager);
 extern UnkResourceCache_ca4ec* g_unk_71727bed88;
+void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
