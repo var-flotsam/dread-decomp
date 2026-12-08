@@ -63,8 +63,6 @@ static_assert(__builtin_offsetof(UnkList_l201054, sendsInput) == 0x260, "sendsIn
 struct UnkGuiEventData_ovb0182;
 struct UnkButtonLabels_l1c06a4;
 
-bool fn_71011c06a4(UnkButtonLabels_l1c06a4* self, u32 state);
-
 // The entry as a button, or null when it is not one.
 static inline UnkListButton_l201054* AsButton(UnkGuiDisplayObject* item) {
     if (item && fn_710009d50c(item->GetClass(), fn_71011be400()))

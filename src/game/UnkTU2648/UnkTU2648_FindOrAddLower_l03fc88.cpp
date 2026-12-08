@@ -14,7 +14,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 void fn_710103693c(void* value, UnkNoArg);
-void fn_7101036fb8(void* value, const void* arg);
 
 // The 0x5d0-byte value: built, moved and destroyed out of line; a string id at 0x58.
 struct UnkValue_l03fc88 {

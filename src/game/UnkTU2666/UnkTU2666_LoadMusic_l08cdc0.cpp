@@ -8,6 +8,7 @@
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkTU2677.h"
 #include "game/sound/CMusicManager.h"
+#include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game/sound/UnkMusicPathVec.h"
 #include "types.h"
 
@@ -80,8 +81,6 @@ struct UnkMusicKind_l08cdc0 {
     UnkMusicKind_l08cdc0(u32 v) : value(v) {}
     UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
 };
-
-void fn_7100fd54c4(void* manager, s32 slot, const UnkMusicRequest_l08cdc0* request, UnkMusicKind_l08cdc0 kind);
 
 // The music manager, created on first use.
 static inline void* MusicManager_l08cdc0() {

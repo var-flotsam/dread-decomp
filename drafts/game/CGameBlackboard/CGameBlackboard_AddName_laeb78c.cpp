@@ -7,6 +7,7 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/CPlaythrough.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,7 +17,6 @@ struct UnkReleasedId_ovb0064;
 struct UnkOwnedSet_ovb0064;
 void fn_7100aef764(base::global::CRntSmallDictionary<UnkReleasedId_ovb0064, UnkOwnedSet_ovb0064>* self,
                    u32 capacity);
-extern void* g_unk_71726ad550;
 void* fn_7100ae09a4(void* registry, CStrId id);
 
 // The names of a section, each with the object the registry has for it.

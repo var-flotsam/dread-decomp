@@ -11,6 +11,7 @@
 #include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2729.h"
+#include "game/UnkTU341.h"
 #include "game/UnkTU344.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -19,7 +20,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkActorParts_b52;
-void fn_71002328dc(UnkActorParts_b52* self);
 
 // The creation flags fn_7101193f88 takes.
 struct alignas(8) UnkSpawnFlags_le0014c {

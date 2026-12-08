@@ -4,6 +4,9 @@
 // 0x7100816e70-0x7100821f40). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkTarget1449;
+
 extern void* g_unk_7101a75548[];
 namespace base { namespace reflection { struct UnkTunable; } }
 extern base::reflection::UnkTunable g_unk_71727232d8;
@@ -11,3 +14,4 @@ struct UnkGrappleAnswer_b50;  // game/UnkGrappleAnswer_b50.h
 struct UnkGrappleBeam_b50;
 // Defined in src/game/CGrappleBeamComponent/CGrappleBeamComponent_b50.cpp.
 UnkGrappleAnswer_b50 fn_710081b920(UnkGrappleBeam_b50* self);
+bool fn_710081b0d0(UnkTarget1449* self, bool flag);

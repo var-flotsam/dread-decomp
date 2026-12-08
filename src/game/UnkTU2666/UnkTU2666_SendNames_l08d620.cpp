@@ -112,8 +112,6 @@ struct UnkApCallback_la6faf0 {
 };
 
 // The existing declaration (fn_7100a6faf0.cpp) returns void; this caller uses the bool it returns.
-bool fn_7100fb7a1c(f32 a, f32 b, void* manager, const CRntVector<CStrId>* names, u32 c, u32 d, void* e,
-                   UnkApCallback_la6faf0 callback);
 
 // The names manager (0xa0 bytes), created on first use.
 static inline void* NamesManager() {

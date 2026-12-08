@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkPoolBox.h"
 #include "game/UnkTU270.h"
+#include "game/UnkTU302.h"
 #include "game/UnkTU307.h"
 #include "types.h"
 
@@ -47,7 +48,6 @@ using UnkTree_l1ec378 = base::global::CRntVector<UnkTreeNode_ovb0254>;
 struct UnkTreeNode_l1eaca8;
 struct UnkViewBox_b0247;
 struct UnkUnit301Value;
-void fn_710021273c(base::global::CRntVector<UnkTreeNode_l1eaca8>* self);
 void fn_71001ec680(base::global::CRntVector<UnkTreeNode_ovb0254>* self, u32 n);
 void fn_710021234c(UnkViewBox_b0247* self);
 UnkUnit301Value* fn_7100212530(UnkUnit301Value* self, const UnkUnit301Value* other, u32 tag);

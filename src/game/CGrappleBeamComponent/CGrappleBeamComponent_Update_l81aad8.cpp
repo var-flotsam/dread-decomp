@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
+#include "game/CGrappleBeamComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkStateMachineFind.h"
@@ -184,7 +185,6 @@ static_assert(__builtin_offsetof(UnkGrappleBeam_l81aad8, field_0x715) == 0x715, 
 struct UnkGrappleBeam_l81ade8;
 void fn_710081ade8(UnkGrappleBeam_l81ade8* self);
 struct UnkTarget1449;
-bool fn_710081b0d0(UnkTarget1449* self, bool flag);
 
 static inline bool IsNearZero(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;

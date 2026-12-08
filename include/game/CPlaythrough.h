@@ -7,3 +7,4 @@
 #include "types.h"
 const base::reflection::CType* fn_71002ee1dc();
 extern void* g_unk_7101a22200[];
+extern void* g_unk_71726ad550;

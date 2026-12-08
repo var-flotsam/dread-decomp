@@ -5,6 +5,7 @@
 
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"
+#include "game/CPlaythrough.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU83.h"
@@ -17,7 +18,6 @@ struct UnkBBProperty_l074560 : GameBBPropDef {
     CGameBBPropID qid;
 };
 
-extern void* g_unk_71726ad550;
 UnkBBProperty_l074560* fn_7100ae11b4(void* registry, CStrId name, UnkVersionEntry* group);
 
 int fn_7101074560(lua_State* L) {

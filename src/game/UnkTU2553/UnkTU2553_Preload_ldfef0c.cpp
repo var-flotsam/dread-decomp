@@ -10,6 +10,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkSphereList.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2739.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -38,7 +39,6 @@ struct UnkSoundPlayer_ldfef0c {
 };
 
 void* fn_7100833f4c(UnkActor_ldfef0c* actor);
-void fn_71011aa898(UnkModelManager* self, u64* path);  // takes the path id
 
 // The model manager, made on first use.
 static inline UnkModelManager* ModelManager() {

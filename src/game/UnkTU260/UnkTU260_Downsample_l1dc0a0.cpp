@@ -10,7 +10,6 @@ struct UnkRenderTargetA1;
 
 f32 fn_71001d0a58(UnkRenderTargetA1* target);
 f32 fn_71001d0a1c(UnkRenderTargetA1* target);
-f32 fn_71001d08f4(void* obj);
 
 struct UnkSlotTriple_l1dc0a0 {
     void* first;   // 0x0

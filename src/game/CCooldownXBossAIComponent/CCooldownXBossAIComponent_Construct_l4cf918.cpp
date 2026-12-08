@@ -7,12 +7,11 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CCooldownXBossAIComponent.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU341.h"
 #include "types.h"
-
-extern void* g_unk_7101a3ed58[];
 
 struct UnkNode_71004c3590;
 struct UnkWindTunnelNode;

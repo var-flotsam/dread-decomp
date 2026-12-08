@@ -9,6 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGameObject.h"
 #include "game/PropertyBag.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU83.h"
@@ -18,7 +19,6 @@
 using base::global::CStrId;
 
 struct UnkCameraCtrl;
-void fn_710104418c(UnkCameraCtrl* self, PropertyBag* bag);
 
 // A reflected type as the factory reads it: the object's size and its in-place constructor.
 struct UnkFxType_le03b08 : base::reflection::ReflectedObject {

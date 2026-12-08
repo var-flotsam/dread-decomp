@@ -6,6 +6,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkLuaVec3_b0164.h"
 #include "game/UnkTU1643.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2728.h"
 #include "game/UnkTU426.h"
@@ -14,11 +15,7 @@
 using base::global::CStrId;
 
 struct UnkResourceManager;
-bool fn_71002f70b0(UnkResourceManager* self, const CStrId* first, const CStrId* second);
-void fn_7100df2dd4(UnkGameManager* self, const CStrId& a, u8 b1, u8 b2, u8 b3, u8 b4, u8 b5, const CStrId& c,
-                   const CStrId& d, const UnkLuaVec3_b0164& v);
 struct UnkPackLoader_b0163;
-void fn_7101192ae8(UnkPackLoader_b0163* self);
 
 s32 fn_71010885d0(lua_State* L) {
     static CStrId s_official("pt_official", true);

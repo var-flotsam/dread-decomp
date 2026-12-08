@@ -24,8 +24,6 @@ static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrI
     return fn_71003327a4(&def.name, &name);
 }
 
-void fn_7101198e88(UnkNoArg, bool a, bool b, bool c, bool d);
-
 // The game manager's fields this function reads.
 struct UnkManager_l198c0c {
     u8 pad_0x0[0x4a0];

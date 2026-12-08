@@ -22,7 +22,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkActorParts_b52;
-void fn_71002328dc(UnkActorParts_b52* self);
 
 // The creation flags fn_7101193f88 takes.
 struct alignas(8) UnkSpawnFlags_le0014c {

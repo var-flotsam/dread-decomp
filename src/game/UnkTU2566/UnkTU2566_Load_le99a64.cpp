@@ -17,10 +17,6 @@ using base::global::CStrId;
 struct UnkMinimapOwner;
 struct UnkRecord118;
 
-void fn_7100ea09a0(UnkMinimapOwner* self, void* record, u32 flag);
-extern UnkPropertyEx<> g_unk_71727ca190;
-extern base::reflection::CType g_unk_71727cb000;
-
 struct UnkRecord118_le99a64 {
     u64 words[0x118 / 8];
 

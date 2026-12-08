@@ -4,7 +4,9 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CBombMovement.h"
 #include "game/CDroppableComponent.h"
+#include "game/CWeaponMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkTU2510.h"
@@ -14,13 +16,9 @@
 
 using base::reflection::ReflectedObject;
 
-extern void* g_unk_7101a94fd8[];
-
 struct UnkLavaDropsShape_A2_b71;
 struct UnkGrappleBeamHit_ovb0047;
 struct UnkGrappleHitData_ovb0047;
-void fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, ReflectedObject* tiles, void* a, void* b,
-                   UnkGrappleHitData_ovb0047* hit);
 
 struct UnkMissileVec_labb000 {
     f32 x;
