@@ -3479,7 +3479,7 @@ address,size,name,name_source,subsystem,status
 0x710027fe8c,432,fn_710027fe8c,unknown,ai/navmesh?,O
 0x710028003c,536,fn_710028003c,unknown,ai/navmesh?,O
 0x7100280254,336,fn_7100280254,unknown,ai/navmesh?,O
-0x71002803a4,440,fn_71002803a4,unknown,ai/navmesh?,U
+0x71002803a4,440,fn_71002803a4,unknown,ai/navmesh?,O
 0x710028055c,580,fn_710028055c,unknown,ai/navmesh?,U
 0x71002807a0,404,fn_71002807a0,unknown,ai/navmesh?,O
 0x7100280934,536,InvokeDeferredCallbacksU16,inferred,ai/navmesh?,O

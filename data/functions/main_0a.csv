@@ -5370,7 +5370,7 @@ address,size,name,name_source,subsystem,status
 0x7100add514,372,CTunableMenuHelperClass::refl_InitClass,reflection,game,O
 0x7100add688,380,fn_7100add688,unknown,game?,O
 0x7100add810,808,fn_7100add810,unknown,game?,O
-0x7100addb40,392,fn_7100addb40,unknown,game?,U
+0x7100addb40,392,fn_7100addb40,unknown,game?,O
 0x7100addcc8,276,fn_7100addcc8,unknown,game?,U
 0x7100addddc,232,CTunableMenuHelperClass_SetIdPairAndFlag,inferred,game?,O
 0x7100addec4,1664,fn_7100addec4,unknown,game?,U

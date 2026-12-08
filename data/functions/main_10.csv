@@ -3359,7 +3359,7 @@ address,size,name,name_source,subsystem,status
 0x7101098660,344,lua_bind::CreateCompInstanceEx,string,script/bindings,O
 0x71010987c0,224,lua_bind::CreateMSCPInstanceEx,string,script/bindings,O
 0x71010988a0,1720,lua_bind::SetMenuListValues,string,script/bindings,U
-0x7101098f60,396,lua_bind::SetMenuListValue,string,script/bindings,U
+0x7101098f60,396,lua_bind::SetMenuListValue,string,script/bindings,O
 0x71010990f0,600,lua_bind::CreateHUDRoot,string,script/bindings,O
 0x7101099350,192,lua_bind::SetProperties,string,script/bindings,O
 0x7101099410,140,lua_bind::SpriteSetUseColorModeDefault,string,script/bindings,O
