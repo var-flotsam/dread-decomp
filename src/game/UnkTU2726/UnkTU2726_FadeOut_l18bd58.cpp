@@ -17,7 +17,6 @@
 #include "game/UnkPlayer.h"
 
 struct UnkEnvironmentFade;
-struct UnkEnvFadeColor;
 
 struct Unk1_710118bd58 {
     u8 pad_0x0[0x260];

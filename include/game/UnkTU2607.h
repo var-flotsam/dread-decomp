@@ -25,5 +25,5 @@ void fn_7100f985d8(f32 time, UnkEnvironmentFade* self, const base::math::CVector
 void fn_7100f984ac(f32 time, UnkEnvironmentFade* self, const base::math::UnkVector4D* a,
                    const base::math::UnkVector4D* b, const base::math::UnkVector4D* c);
 void fn_7100f98f28(f32 to, f32 time, UnkEnvironmentFade* self);
-struct UnkEnvFadeColor;
+using UnkEnvFadeColor = base::math::UnkVector4D;  // a fade's colour
 void fn_7100f97f64(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to);

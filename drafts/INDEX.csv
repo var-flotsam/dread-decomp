@@ -1651,6 +1651,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710094de1c,1236,drafts/game/UnkTU1428/fn_710094de1c.cpp,operations,84.1,45,pilot14o,static sound desc sits 0x2c8 past the path static (unit bss layout); so its init stores differ; fx argument sc
 0x7100951bf4,812,drafts/game/CMovablePlatformComponent/fn_7100951bf4.cpp,control flow,53.7,91,lean-r2ki,return value after the query's destructor: original keeps the hit flag and branches on it (cbz) after the ref
 0x7100951f40,1864,drafts/game/CMovablePlatformComponent/fn_7100951f40.cpp,control flow,12.4,400,sib-cloud-c,control flow (45 vs 42 branches): player-carry lookup paths; player position kept in GPRs (int loads) in origi
+0x7100953638,776,drafts/game/CWeightActivableMovablePlatformComponent/CWeightActivableMovablePlatformComponent_Update_l953638.cpp,match,100.0,0,lean-r,matches; held: 8 unchecked GOT relocations to the inline helpers' statics UnkAll_SpitSend/UnkNone_SpitSend and their guards
 0x71009549c0,1620,drafts/game/UnkTU1434/fn_71009549c0.cpp,control flow,17.3,332,lean-r2ki,entry checks merged (flag and movement null tests fold into one branch); state-chain jump layout (jumps 12 vs
 0x7100955564,688,drafts/game/UnkTU1436/fn_7100955564.cpp,calls,19.8,108,lean-r2ki,Clang merges the two fn_71009767f4 branches the original keeps apart; result-struct copy order
 0x7100955950,1364,drafts/game/UnkTU1437/fn_7100955950.cpp,control flow,7.7,314,lean-r2kg,branch layout of the state/turn chains and the 0x2c request copy differ; callees right

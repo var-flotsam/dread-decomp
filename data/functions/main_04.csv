@@ -856,7 +856,7 @@ address,size,name,name_source,subsystem,status
 0x710042790c,388,CChozoCommanderAuraScratchAttack::refl_InitClass,reflection,game/ai,O
 0x7100427a90,52,fn_7100427a90,unknown,game/ai?,O
 0x7100427ac4,96,fn_7100427ac4,unknown,game/ai?,O
-0x7100427b24,432,fn_7100427b24,unknown,game/ai?,U
+0x7100427b24,432,fn_7100427b24,unknown,game/ai?,O
 0x7100427cd4,472,fn_7100427cd4,unknown,game/ai?,U
 0x7100427eac,116,fn_7100427eac,unknown,game/ai?,O
 0x7100427f20,148,fn_7100427f20,unknown,game/ai?,O

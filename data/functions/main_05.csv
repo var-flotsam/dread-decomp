@@ -3829,7 +3829,7 @@ address,size,name,name_source,subsystem,status
 0x71005ca770,356,CInfesterAIComponent::refl_InitClass,reflection,game/ai,O
 0x71005ca8d4,292,fn_71005ca8d4,unknown,game/ai?,O
 0x71005ca9f8,36,fn_71005ca9f8,unknown,game/ai?,O
-0x71005caa1c,732,fn_71005caa1c,unknown,game/ai?,U
+0x71005caa1c,732,fn_71005caa1c,unknown,game/ai?,O
 0x71005cacf8,104,fn_71005cacf8,unknown,game/ai?,O
 0x71005cad60,196,fn_71005cad60,unknown,game/ai?,O
 0x71005cae24,220,fn_71005cae24,unknown,game/ai?,O
