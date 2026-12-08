@@ -566,7 +566,7 @@ address,size,name,name_source,subsystem,status
 0x7100211b08,92,fn_7100211b08,unknown,unknown,O
 0x7100211b64,116,fn_7100211b64,unknown,unknown,O
 0x7100211bd8,108,fn_7100211bd8,unknown,unknown,O
-0x7100211c44,624,fn_7100211c44,unknown,unknown,U
+0x7100211c44,624,fn_7100211c44,unknown,unknown,O
 0x7100211eb4,36,fn_7100211eb4,unknown,unknown,O
 0x7100211ed8,180,fn_7100211ed8,unknown,unknown,O
 0x7100211f8c,180,fn_7100211f8c,unknown,unknown,O

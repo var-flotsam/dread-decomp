@@ -1,16 +1,16 @@
 #pragma once
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 
-// A counted resource reference (base/UnkCountedResource.h), as src/game/UnkEnvironmentFade.cpp's.
+// A counted resource reference (base/core/CAsset.h), as src/game/UnkEnvironmentFade.cpp's.
 struct UnkLightResRef {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
-    void Set(UnkCountedResource* p) {
+    void Set(base::core::CAsset* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;

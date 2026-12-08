@@ -3,9 +3,9 @@
 #include "game/UnkResourceNode.h"
 
 struct UnkShared54Ref {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
-    explicit UnkShared54Ref(UnkCountedResource* p) : ptr(nullptr) {
+    explicit UnkShared54Ref(base::core::CAsset* p) : ptr(nullptr) {
         if (p) {
             ++p->ref_count;
             ptr = p;
@@ -13,11 +13,11 @@ struct UnkShared54Ref {
     }
     ~UnkShared54Ref();
 
-    UnkShared54Ref& operator=(UnkCountedResource* p) {
+    UnkShared54Ref& operator=(base::core::CAsset* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkCountedResource* old = ptr) {
+            if (base::core::CAsset* old = ptr) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }

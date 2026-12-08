@@ -7,7 +7,7 @@
 #include <new>
 
 #include "base/global/CRntDictionary.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkPairArrays.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -19,11 +19,11 @@
 #include "types.h"
 
 // A counted reference to a resource, set as base::core::CAssetLink's (src/base/core/CAssetLink.cpp).
-static inline void SetCountedRef(UnkCountedResource*& ref, UnkCountedResource* res) {
+static inline void SetCountedRef(base::core::CAsset*& ref, base::core::CAsset* res) {
     if (ref != res) {
         if (res)
             ++res->ref_count;
-        UnkCountedResource* old = ref;
+        base::core::CAsset* old = ref;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         ref = res;
@@ -54,7 +54,7 @@ struct UnkModelNode {
     virtual void vf_0x90();
 
     u8 pad_0x8[0x70];
-    UnkCountedResource* resource;  // 0x78
+    base::core::CAsset* resource;  // 0x78
     u8 pad_0x80[0xe8];
 };
 static_assert(sizeof(UnkModelNode) == 0x168, "UnkModelNode placeholder layout");
@@ -62,7 +62,7 @@ static_assert(sizeof(UnkModelNode) == 0x168, "UnkModelNode placeholder layout");
 struct UnkModelInstance {
     u32 flags;
     u32 field_0x4;
-    UnkCountedResource* resource;  // 0x8
+    base::core::CAsset* resource;  // 0x8
     UnkModelInstance* self;        // 0x10
     alignas(8) u8 node[sizeof(UnkModelNode)];  // 0x18: an UnkModelNode (its dynamic type unknown here)
 

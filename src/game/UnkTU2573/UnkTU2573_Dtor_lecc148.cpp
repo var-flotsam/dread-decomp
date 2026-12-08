@@ -1,7 +1,7 @@
 // Unit 2573: a shot's destructor (the shot CTunableShotManager's copy constructor fn_7100eddc68 builds):
 // the path and its resource, the two vectors of counted references, then the counted references.
 // Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
@@ -51,7 +51,7 @@ static_assert(__builtin_offsetof(UnkShot_lecc148, path) == 0x158, "placeholder l
 void fn_7100ecc148(UnkShot_lecc148* self) {
     self->vtable = &g_unk_7101ca9fe0[2];
     fn_7100027044(&self->path);
-    if (UnkCountedResource* r = self->path.resource) {
+    if (base::core::CAsset* r = self->path.resource) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }

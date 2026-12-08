@@ -7,7 +7,7 @@
 // the per-group level setter and the save of the group settings. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -99,7 +99,7 @@ struct UnkRef_ovb0015 {
         if (UnkShared_ovb0015* p = other.ptr) {
             ++*reinterpret_cast<UnkAliasS32_ovb0015*>(&p->ref_count);
             if (auto* held = ptr; held && --held->ref_count == 0)
-                fn_710001737c(reinterpret_cast<UnkCountedResource*>(held));
+                fn_710001737c(reinterpret_cast<base::core::CAsset*>(held));
             ptr = p;
         }
     }

@@ -1,18 +1,18 @@
 // Unit 426: asks an object (virtual slot 2) for a counted resource and returns it by value.
 // Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "types.h"
 
 struct UnkResRef_l2f7048 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkResRef_l2f7048() : ptr(nullptr) {}
     UnkResRef_l2f7048& operator=(const UnkResRef_l2f7048& other) {
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;

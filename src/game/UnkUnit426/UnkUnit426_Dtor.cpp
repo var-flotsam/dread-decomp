@@ -3,7 +3,7 @@
 // buffers through the allocator at +0x88, then does the same for the second base's member at
 // +0x10 (fn_71002f6ac0, the buffer at +0x10, the allocator at +0x30). Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU426.h"
 #include "types.h"
@@ -25,7 +25,7 @@ struct UnkUnit426Object {
     UnkUnit426Member68 member;   // 0x68
     u8 pad_0x78[0x10];
     base::IAllocator* allocator;  // 0x88
-    UnkCountedResource* resource;   // 0x90
+    base::core::CAsset* resource;   // 0x90
 };
 
 void fn_71002f7930(UnkUnit426Member68* member);
@@ -33,7 +33,7 @@ void fn_71002f7930(UnkUnit426Member68* member);
 void fn_71002f650c(UnkUnit426Object* self) {
     self->vtable = g_unk_7101a222e8 + 0x10;
     self->vtable2 = g_unk_7101a222e8 + 0x40;
-    if (UnkCountedResource* r = self->resource) {
+    if (base::core::CAsset* r = self->resource) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }

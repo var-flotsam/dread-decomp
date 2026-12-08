@@ -1,6 +1,6 @@
 // CAnimationComponent unit (tools/tu_map.py, the name from reflection). Names and layouts are placeholders.
 #include "base/UnkCountedDeferredSet.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
@@ -24,22 +24,22 @@ void fn_7101178e08(UnkAnimComponent_b52* self, u32 value, bool apply, bool flag,
 // A counted reference whose move constructor starts empty and assigns: it takes a new reference to the other's
 // resource (the other keeps its own until it is destroyed).
 struct UnkAnimResRef_b52 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkAnimResRef_b52(UnkAnimResRef_b52&& other) {
         ptr = nullptr;
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
         }
     }
     ~UnkAnimResRef_b52() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }

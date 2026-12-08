@@ -6,7 +6,7 @@
 // (slot 0x20) and releases the resources the names load that nothing else holds. Names and layouts
 // are placeholders.
 #include "base/UnkCloneRecords.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkHashStream.h"
 #include "base/global/CRntVector.h"
@@ -71,8 +71,8 @@ struct UnkActorDefUser_ovb0118 {
 void fn_7100255158(void* object) {
     UnkActorDefUser_ovb0118* self = static_cast<UnkActorDefUser_ovb0118*>(object);
     for (base::UnkStrIdMember* id = self->names.data, *end = id + self->names.count; id != end; ++id) {
-        UnkCountedResource* resource =
-            reinterpret_cast<UnkCountedResource*>(fn_7101193e88(g_unk_71726a0220, id));
+        base::core::CAsset* resource =
+            reinterpret_cast<base::core::CAsset*>(fn_7101193e88(g_unk_71726a0220, id));
         if (resource && --resource->ref_count == 0)
             fn_710001737c(resource);
     }
@@ -139,7 +139,7 @@ struct UnkSpawnDefRef_b52;
 // What fn_71011938bc returns, as this unit holds it: the resource is released when nothing else
 // holds it (its count is not touched here).
 struct UnkActorDefRef_ovb0118 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
     ~UnkActorDefRef_ovb0118() {
         if (ptr && ptr->ref_count == 0)
             fn_710001737c(ptr);

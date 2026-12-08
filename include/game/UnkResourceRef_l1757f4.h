@@ -4,10 +4,10 @@
 
 // A counted reference to a resource.
 struct UnkResourceRef_l1757f4 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkResourceRef_l1757f4() {
-        UnkCountedResource* resource = ptr;
+        base::core::CAsset* resource = ptr;
         if (resource && --resource->ref_count == 0)
             fn_710001737c(resource);
     }

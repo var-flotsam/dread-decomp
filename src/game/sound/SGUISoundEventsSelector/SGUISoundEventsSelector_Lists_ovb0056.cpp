@@ -4,7 +4,7 @@
 // and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
@@ -31,13 +31,13 @@ struct UnkSoundList_ovb56 {
     u32 count;      // 0x20
     u8 unk_0x24[0xc];
     IAllocator* allocator;        // 0x30
-    UnkCountedResource* resource;  // 0x38
+    base::core::CAsset* resource;  // 0x38
 };
 
 static inline void Destroy_ovb56(UnkSoundList_ovb56* self) {
     self->vtable = &g_unk_7101caba70[2];
     self->vtable_8 = &g_unk_7101caba70[9];
-    if (UnkCountedResource* resource = self->resource) {
+    if (base::core::CAsset* resource = self->resource) {
         if (--resource->ref_count == 0)
             fn_710001737c(resource);
     }

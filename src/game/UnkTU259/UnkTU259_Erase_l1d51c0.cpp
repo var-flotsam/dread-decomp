@@ -2,7 +2,7 @@
 // alongside, by moving the last record and id into its place. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -10,15 +10,15 @@ using base::global::CStrId;
 
 // A counted reference to a resource.
 struct UnkResRef_l1d51c0 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkResRef_l1d51c0(const UnkResRef_l1d51c0& other) : ptr(nullptr) { *this = other; }
     UnkResRef_l1d51c0& operator=(const UnkResRef_l1d51c0& other) {
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -26,7 +26,7 @@ struct UnkResRef_l1d51c0 {
         return *this;
     }
     ~UnkResRef_l1d51c0() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }

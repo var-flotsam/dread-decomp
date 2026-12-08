@@ -3,7 +3,7 @@
 // empty. A record is a word, a file-path id and a counted resource reference in
 // fn_710000e4dc (base::animation::CBlendSpaceResource's unit 14); fn_7100268074 is the same code
 // in navmesh::CDynamicSmartLinkGroup's unit (351) for a record without the word. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
@@ -13,10 +13,10 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 struct UnkCountedRef_b58m {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkCountedRef_b58m() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }

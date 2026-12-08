@@ -2,7 +2,6 @@
 // at 0x30): a found resource is sent an event (vtable unk_7101a19610, with the two extra
 // arguments) through fn_7100017390, a missing one is created through the map's vf_0x48. Either
 // way a new reference is returned. One map type per bucket accessor (fn_7100d94654 and others).
-#include "base/UnkCountedResource.h"
 #include "base/core/CAsset.h"
 #include "game/UnkBuckets.h"
 #include "game/UnkKeyObject.h"
@@ -37,7 +36,7 @@ static inline UnkShared54Ref GetOrCreate(UnkResourceMap<Tag>* self,
             }
         }
     }
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
     if (found) {
         resource = found->value;
         UnkResourceEvent event;
