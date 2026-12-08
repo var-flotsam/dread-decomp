@@ -11,10 +11,10 @@
 #include "game/CAutsniperShootAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU2523.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 
 using base::reflection::ReflectedObject;
 
@@ -24,7 +24,7 @@ using base::reflection::ReflectedObject;
 // declare them.
 struct UnkEntityWithSound;
 struct UnkShipRechargeEntity_b49a4;
-UnkSoundHandle fn_7100d7c590(UnkEntityWithSound* self, void* a);
+base::snd::SoundHandle fn_7100d7c590(UnkEntityWithSound* self, void* a);
 struct UnkSelf_71003d5a14;
 struct UnkVec3_71003d5a14;
 
@@ -117,7 +117,7 @@ void fn_71003d57dc(UnkAutsniperShootAttack_ovb0122* self) {
     if (self->state == 4 && __builtin_expect(self->mode != 2, 1)) {
         self->mode = 2;
         fn_710117abfc(self->owner->anim, 1, g_unk_71726bf838.anim, 0xf4061ff25a2163d6);
-        UnkSoundHandle h = fn_7100d7c590(reinterpret_cast<UnkEntityWithSound*>(self->owner), &g_unk_71726bf838);
+        base::snd::SoundHandle h = fn_7100d7c590(reinterpret_cast<UnkEntityWithSound*>(self->owner), &g_unk_71726bf838);
         if (h.ref && h.serial != -1 && h.ref->serial == h.serial && h.ref->object)
             fn_7100d7c510(reinterpret_cast<UnkShipRechargeEntity_b49a4*>(self->owner), &h, 0.0f, 0.0f);
     }

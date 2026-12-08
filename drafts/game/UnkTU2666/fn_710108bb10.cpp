@@ -7,7 +7,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -22,7 +22,7 @@ struct UnkNamedKey_b0163 {
     u64 hash;  // 0x30
 };
 
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 // The entity of the given name and kind in the game manager.
 static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& id, u32 kind_value) {

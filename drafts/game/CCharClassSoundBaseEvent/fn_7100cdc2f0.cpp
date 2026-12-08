@@ -11,7 +11,7 @@
 #include "game/UnkTU102.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -26,11 +26,11 @@ struct UnkSoundRefView_lcdc2f0 {
     s64 serial;
 };
 
-static inline const UnkSoundRefView_lcdc2f0* View(const UnkSoundHandle& handle) {
+static inline const UnkSoundRefView_lcdc2f0* View(const base::snd::SoundHandle& handle) {
     return reinterpret_cast<const UnkSoundRefView_lcdc2f0*>(handle.ref);
 }
 
-static inline bool Valid(const UnkSoundHandle& handle) {
+static inline bool Valid(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_lcdc2f0* ref = View(handle);
     return ref && ref->serial == handle.serial && handle.serial != -1;
 }
@@ -60,7 +60,7 @@ static inline const CRntString& StringOf(const CFilePathStrId& path) {
     return path.data->String();
 }
 
-UnkSoundHandle fn_7100cdc2f0(UnkCharClassSoundEvent_b0080* self, const void* a10, const void* a18,
+base::snd::SoundHandle fn_7100cdc2f0(UnkCharClassSoundEvent_b0080* self, const void* a10, const void* a18,
                              const void* a20, const void* a28, const void* a30, const void* a38, const void* a40,
                              f32 f58, f32 f5c, f32 f60, f32 f64, f32 f68, f32 f70, f32 f74, f32 f7c,
                              const void* a48, const void* a90, const CStrId* id, const void* a88, bool b6c,
@@ -69,7 +69,7 @@ UnkSoundHandle fn_7100cdc2f0(UnkCharClassSoundEvent_b0080* self, const void* a10
     if (!target->entity || target->entity->field_0x1b5)
         return g_unk_7108b6c460;
 
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     handle.ref = nullptr;
     handle.serial = -1;
     const CFilePathStrId* paths[8] = {PathOf(a10), PathOf(a18), PathOf(a20), PathOf(a28),

@@ -9,7 +9,7 @@
 #include "game/UnkTU2725.h"
 #include "game/UnkTU2727.h"
 #include "game/UnkTU57.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -63,7 +63,7 @@ struct UnkMainMenu_l1902d4 {
     void* field_0x70;
     UnkMenuEntry_l1902d4 entries[3];  // 0x78
     bool field_0x438;
-    UnkSoundHandle sound;  // 0x440
+    base::snd::SoundHandle sound;  // 0x440
 };
 static_assert(__builtin_offsetof(UnkMainMenu_l1902d4, entries) == 0x78, "layout");
 static_assert(__builtin_offsetof(UnkMainMenu_l1902d4, sound) == 0x440, "layout");

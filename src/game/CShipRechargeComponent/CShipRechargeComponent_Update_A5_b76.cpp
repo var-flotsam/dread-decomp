@@ -21,13 +21,13 @@
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkSaveGamePair_b54.h"
 #include "game/UnkSoundEntry_A5_b76.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkSoundRef_A5_b76.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -35,8 +35,8 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 // Whether the sound a handle refers to is still the one it was started as, and playing.
-static inline bool IsPlaying(const UnkSoundHandle& handle) {
-    const UnkSoundRef* ref = handle.ref;
+static inline bool IsPlaying(const base::snd::SoundHandle& handle) {
+    const base::snd::SoundSlot* ref = handle.ref;
     return ref && ref->serial == handle.serial && handle.serial != -1 && ref->object;
 }
 
@@ -59,7 +59,7 @@ struct UnkShipRecharge_la8b840 {
     u8 pad_0x8[0x28];
     UnkShipRechargeOwner_la8b840* owner;  // 0x30
     u8 pad_0x38[0x540 - 0x38];
-    UnkSoundHandle loop_sound;  // 0x540
+    base::snd::SoundHandle loop_sound;  // 0x540
 };
 
 // The id's text as a string, counting the read.
@@ -115,7 +115,7 @@ struct UnkShipRecharge_la8bc44 {
     u8 pad_0xf0[0x449];
     bool field_0x539;
     u8 pad_0x53a[0x6];
-    UnkSoundHandle sound;  // +0x540
+    base::snd::SoundHandle sound;  // +0x540
 };
 static_assert(__builtin_offsetof(UnkShipRecharge_la8bc44, field_0x539) == 0x539, "");
 static_assert(__builtin_offsetof(UnkShipRecharge_la8bc44, sound) == 0x540, "");

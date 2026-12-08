@@ -9,10 +9,10 @@
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSound.h"
 #include "game/CComponent.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -20,7 +20,7 @@ using base::reflection::ReflectedObject;
 struct UnkSoundMgr;
 
 // The object a handle names while it is still the one the handle was made for.
-inline UnkSound* GetSoundObject_b50(const UnkSoundHandle* handle) {
+inline UnkSound* GetSoundObject_b50(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->serial != -1 && handle->ref->serial == handle->serial)
         return handle->ref->object;
     return nullptr;
@@ -99,7 +99,7 @@ struct UnkAudio_b50 {
     u8 field_0x40[0x10];
 };
 
-UnkSoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const UnkSoundRequest_b50* request) {
+base::snd::SoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const UnkSoundRequest_b50* request) {
     if (!self->vf_47())
         return g_unk_7108b6c460;
     ReflectedObject* component = self->owner->field_0x28;
@@ -108,7 +108,7 @@ UnkSoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const
         if (limit >= 0 && fn_7100108254(g_unk_7101d4d820, request->field_0x20) >= (u32)limit)
             return g_unk_7108b6c460;
     }
-    UnkSoundHandle handle = fn_71001080b0(g_unk_7101d4d820, request);
+    base::snd::SoundHandle handle = fn_71001080b0(g_unk_7101d4d820, request);
     if (UnkSound* object = GetSoundObject_b50(&handle)) {
         if (object->field_0x124)
             fn_7100106024(object, self->field_0x40);

@@ -4,12 +4,12 @@
 
 #include "game/CAudioComponent.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 // As src/game/CAudioComponent/CAudioComponent_b50.cpp defines them.
 struct UnkSoundObject_b50;
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSoundObject_b50* object;
     s64 serial;
 };
@@ -24,7 +24,7 @@ struct UnkSoundVolume_l71a398 {
 
 struct UnkSoundSlot_l71a398 {
     u8 pad_0x0[0x78];
-    UnkSoundHandle handle;  // 0x78
+    base::snd::SoundHandle handle;  // 0x78
     u8 pad_0x88[0x48];
 };
 static_assert(sizeof(UnkSoundSlot_l71a398) == 0xd0, "UnkSoundSlot_l71a398");
@@ -41,7 +41,7 @@ static_assert(__builtin_offsetof(UnkAudioVolumes_l71a398, volumes) == 0xec, "vol
 // The categories, in the order they are updated.
 extern const s32 g_unk_710164a8c0[11];
 
-static inline UnkSoundVolume_l71a398* Resolve_l71a398(const UnkSoundHandle* handle) {
+static inline UnkSoundVolume_l71a398* Resolve_l71a398(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return reinterpret_cast<UnkSoundVolume_l71a398*>(handle->ref->object);
     return nullptr;

@@ -23,7 +23,7 @@
 #include "game/UnkTypedValue.h"
 #include "game/UnkXformNode.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -34,7 +34,7 @@ using base::global::CStrId;
 using base::global::StrIdInline;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 void* fn_7100df6d84(UnkGameManager* gm);
 
 // The property as a blackboard definition (game/UnkGameBlackboard.h): its qualified id at +0x10.

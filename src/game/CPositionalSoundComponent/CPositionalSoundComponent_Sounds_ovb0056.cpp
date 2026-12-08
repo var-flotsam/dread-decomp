@@ -7,10 +7,10 @@
 #include "game/CActorComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -19,7 +19,7 @@ struct UnkSoundMgr;
 struct UnkPathNode_CEntity_2;
 struct UnkLightingComponent3;
 
-static inline UnkSound* GetSound_ovb56(const UnkSoundHandle* handle) {
+static inline UnkSound* GetSound_ovb56(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -31,7 +31,7 @@ struct UnkPositionalSound_ovb56 {
     u8 unk_0x4c[4];
     CFilePathStrId paths[4];  // 0x50
     u8 unk_0x70[0x18];
-    UnkSoundHandle handles[2];  // 0x88
+    base::snd::SoundHandle handles[2];  // 0x88
     bool bLoop;
     u8 unk_0xa9[0x13];
     f32 fFadeOutTime;

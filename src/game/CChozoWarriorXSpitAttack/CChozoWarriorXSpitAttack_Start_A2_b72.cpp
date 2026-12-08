@@ -8,14 +8,14 @@
 #include "game/UnkAttack.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2772.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAttackBase;
 void fn_7100485918();
 
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 
 struct UnkSpitTrackLink_A2_b72 {
     u8 pad_0x0[0x8];
@@ -37,7 +37,7 @@ struct UnkSpitAttack_A2_b72 {
     u64 field_0x78[2];
     u32 field_0x88;
     u8 pad_0x8c[0xc];
-    UnkSoundHandle sound;           // 0x98
+    base::snd::SoundHandle sound;           // 0x98
     UnkSpitTrackLink_A2_b72 link;   // 0xa8
     UnkWeakRef handle;          // 0xc0
 };

@@ -23,7 +23,7 @@
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
 #include "game/operator_new.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 
 using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
@@ -287,7 +287,7 @@ void fn_7100101fb0(UnkSndSys_b0185* self, const u32* id) {
 
 // ---- the playing sound of a path ----
 
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 
 struct UnkPlayingHandle_ovb0074 {
     void* ref;

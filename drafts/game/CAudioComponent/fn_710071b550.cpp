@@ -11,14 +11,14 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkSoundObject_b50;
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSoundObject_b50* object;
     s64 serial;
 };
@@ -34,7 +34,7 @@ UnkHandle fn_7100d7c6c8(UnkEntityWithSound* self, void* a, bool b, bool c, bool 
 
 struct UnkAudio_b50;
 struct UnkSoundRequest_b50;
-UnkSoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const UnkSoundRequest_b50* request);
+base::snd::SoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const UnkSoundRequest_b50* request);
 
 struct UnkStruct_710071faf4;
 void fn_710071faf4(UnkStruct_710071faf4* self, const UnkStruct_710071faf4* other);
@@ -43,7 +43,7 @@ void fn_710071f878(UnkAudioSound_ovb0015* self);
 void fn_710010602c(UnkSoundObject_b50* object, u32 value);
 
 // The object a handle names while it is still the one the handle was made for.
-inline UnkSoundObject_b50* GetSoundObject_b550(const UnkSoundHandle* handle) {
+inline UnkSoundObject_b50* GetSoundObject_b550(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->serial != -1 && handle->ref->serial == handle->serial)
         return handle->ref->object;
     return nullptr;
@@ -82,7 +82,7 @@ void fn_710071b39c(UnkSoundRequest_b550* self, const UnkSoundRequest_b550* other
 struct UnkAudioSlot_b550 {
     u8 pad_0x0[0x8];
     UnkSoundRequest_b550 request;  // 0x8
-    UnkSoundHandle handle;         // 0x78
+    base::snd::SoundHandle handle;         // 0x78
     UnkHandle rumble;              // 0x88
     u8 pad_0x98[0x28];
     bool stopped;  // 0xc0
@@ -189,7 +189,7 @@ struct UnkGameManagerRefs_b550 {
     UnkGameManagerObjRef_b550* field_0x29a8;
 };
 
-UnkSoundHandle fn_710071b550(UnkEntitySoundComponent* component, const u32* params, bool a, bool b, bool c) {
+base::snd::SoundHandle fn_710071b550(UnkEntitySoundComponent* component, const u32* params, bool a, bool b, bool c) {
     UnkAudio_b550* self = reinterpret_cast<UnkAudio_b550*>(component);
     const UnkSoundRequest_b550* request = reinterpret_cast<const UnkSoundRequest_b550*>(params);
     if (!self->vf_47())
@@ -221,7 +221,7 @@ UnkSoundHandle fn_710071b550(UnkEntitySoundComponent* component, const u32* para
     p.volume = volume * self->bus_volumes[bus];
     p.level = self->group_levels[group];
 
-    UnkSoundHandle handle = CAudioComponent_PlaySoundWithLimitCheck(reinterpret_cast<UnkAudio_b50*>(self),
+    base::snd::SoundHandle handle = CAudioComponent_PlaySoundWithLimitCheck(reinterpret_cast<UnkAudio_b50*>(self),
                                           reinterpret_cast<const UnkSoundRequest_b50*>(&p));
     UnkHandle rumble = {nullptr, (u64)-1};
     if (GetSoundObject_b550(&handle)) {

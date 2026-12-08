@@ -73,7 +73,7 @@ u32 CHyperBeamGun_GetChargeBlockFlags(CHyperBeamGun_ovb0127* self) {
 
 struct UnkWorld;
 struct UnkPart;
-struct UnkSoundHandle;
+namespace base::snd { struct SoundHandle; }
 struct UnkShipRechargeEntity_b49a4;
 
 struct UnkHyperBeamPart_ovb0127 {
@@ -133,7 +133,7 @@ static inline void DisablePart(CHyperBeamGunState_ovb0127* self, u64 hash) {
 static inline void StopSound(CHyperBeamGunState_ovb0127* self, UnkHyperBeamSound_ovb0127* sound) {
     if (sound->IsPlaying())
         fn_7100d7c510(reinterpret_cast<UnkShipRechargeEntity_b49a4*>(self->owner),
-                      reinterpret_cast<UnkSoundHandle*>(sound), 0.0f, 0.0f);
+                      reinterpret_cast<base::snd::SoundHandle*>(sound), 0.0f, 0.0f);
 }
 
 void fn_7100846830(CHyperBeamGunState_ovb0127* self) {

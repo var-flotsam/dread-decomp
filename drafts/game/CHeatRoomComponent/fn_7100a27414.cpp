@@ -9,14 +9,14 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 
 struct UnkDamageTrigger_b0119;
 // The definition (CCharClassBaseDamageTriggerComponent_Update_ovb0119.cpp) has two parameters; the
@@ -31,7 +31,7 @@ struct UnkSoundRefView_la27414 {
     s64 serial;
 };
 
-static inline void* Playing(const UnkSoundHandle& handle) {
+static inline void* Playing(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_la27414* ref = reinterpret_cast<const UnkSoundRefView_la27414*>(handle.ref);
     if (ref && ref->serial == handle.serial && handle.serial != -1)
         return ref->sound;
@@ -58,7 +58,7 @@ struct UnkHeatRoom_la27414 {
     CStrId preset;               // 0xc58
     u8 pad_0xc60[0x8];
     bool has_preset;     // 0xc68
-    UnkSoundHandle sound;  // 0xc70
+    base::snd::SoundHandle sound;  // 0xc70
 };
 static_assert(__builtin_offsetof(UnkHeatRoom_la27414, sound) == 0xc70, "layout");
 

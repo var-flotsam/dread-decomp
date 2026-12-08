@@ -4,7 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -33,7 +33,7 @@ struct UnkFreezeRoom_la22cf4 {
     u8 pad_0xbe1[0xc1c - 0xbe1];
     s32 field_0xc1c;
     CFilePathStrId enter_path;  // 0xc20
-    UnkSoundHandle enter_sound;  // 0xc28
+    base::snd::SoundHandle enter_sound;  // 0xc28
     CStrId environment;        // 0xc38
     CStrId field_0xc40;
     bool field_0xc48;

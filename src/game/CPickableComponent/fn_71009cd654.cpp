@@ -4,7 +4,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -17,7 +17,7 @@ struct UnkSoundRefView_l9cd654 {
     s64 serial;
 };
 
-static inline bool Playing(const UnkSoundHandle& handle) {
+static inline bool Playing(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_l9cd654* ref = reinterpret_cast<const UnkSoundRefView_l9cd654*>(handle.ref);
     return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
 }
@@ -26,7 +26,7 @@ struct UnkPickableComponent_l9cd654 {
     u8 pad_0x0[0x30];
     UnkEntityWithSound* entity;  // 0x30
     u8 pad_0x38[0x28];
-    UnkSoundHandle loop_sound;  // 0x60
+    base::snd::SoundHandle loop_sound;  // 0x60
 };
 
 void fn_71009cd654(UnkPickableComponent_l9cd654* self) {

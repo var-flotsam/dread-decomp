@@ -15,7 +15,7 @@ using base::global::StringPool;
 
 struct UnkInterp_7100105d34;
 
-struct UnkSoundHandle;
+namespace base::snd { struct SoundHandle; }
 struct UnkEntityWithSound;
 
 struct UnkStrIdPathRecord_b48;

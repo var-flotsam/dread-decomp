@@ -10,7 +10,7 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2677.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -60,7 +60,7 @@ struct UnkCutscene_l06a57c {
     f32 field_0x118;
     u8 pad_0x11c[0x2f8 - 0x11c];
     UnkCutsceneDef_l06a57c* def;
-    UnkSoundHandle sound;
+    base::snd::SoundHandle sound;
     u8 pad_0x310[0x4b0 - 0x310];
     s32 state;
     u32 field_0x4b4;

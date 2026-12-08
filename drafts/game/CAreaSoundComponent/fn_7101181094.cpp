@@ -14,7 +14,7 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -26,7 +26,7 @@ using base::global::StringPoolEntry;
 void fn_7100718388(void* self, void* arg);
 
 // As src/game/CAreaSoundComponent/CAreaSoundComponent_Paths_ovb0062.cpp defines it.
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSound* object;
     s64 serial;
 };
@@ -106,7 +106,7 @@ struct UnkAreaSound_l181094 {
     u32 field_0x9b8;
     u8 pad_0x9bc[0xad0 - 0x9bc];
     void* listener;              // 0xad0
-    UnkSoundHandle handles[3];   // 0xad8
+    base::snd::SoundHandle handles[3];   // 0xad8
     CFilePathStrId paths[3];     // 0xb08
     u32 field_0xb20;
     u32 field_0xb24;
@@ -121,7 +121,7 @@ struct UnkAreaSound_l181094 {
     f32 field_0xb64;
 };
 
-inline UnkSound* GetSound_l181094(const UnkSoundHandle* handle) {
+inline UnkSound* GetSound_l181094(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -143,7 +143,7 @@ void fn_7101181094(UnkAreaSound_l181094* self, void* arg, const base::math::CVec
             UnkPlayingHandle_ovb0074 playing =
                 CSoundSystem_PlayOrRestartSound(reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820),
                               reinterpret_cast<UnkSoundDesc_ovb0074*>(&s_stream));
-            self->handles[2].ref = reinterpret_cast<UnkSoundRef*>(playing.ref);
+            self->handles[2].ref = reinterpret_cast<base::snd::SoundSlot*>(playing.ref);
             self->handles[2].serial = playing.serial;
         } else {
             static UnkSoundDesc s_sound;

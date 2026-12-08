@@ -7,7 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU32.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -16,7 +16,7 @@ using base::global::StringPoolEntry;
 struct UnkEntityWithSound;
 
 // The player's sound call (src/game/CEntity_2.cpp), as called here: with flags last.
-using UnkPlayAtFn_l658460 = UnkSoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
+using UnkPlayAtFn_l658460 = base::snd::SoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
 
 // A sound: its id, its file path and the resource they resolve to (game/UnkTU32.h's
 // base::core::CAssetLink), each counted.

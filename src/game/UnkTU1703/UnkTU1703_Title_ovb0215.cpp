@@ -15,16 +15,16 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTitleScreenB.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "game/UnkTitleScreenA.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 
 extern char g_unk_7101a9d190[];  // the member's vtable
 
 // Tells the playing sound to fade out and forgets it.
-static inline void FadeOut(UnkSoundHandle* handle) {
-    UnkSoundRef* ref = handle->ref;
+static inline void FadeOut(base::snd::SoundHandle* handle) {
+    base::snd::SoundSlot* ref = handle->ref;
     if (ref && ref->serial == handle->serial && handle->serial != -1 && ref->object) {
         fn_7100105a80(ref->object, 0.2f, 0.0f);
         *handle = g_unk_7108b6c460;
@@ -48,7 +48,7 @@ struct UnkMainMenuMember2f8_ovb0126 {
     char* vtable;
     u64 field_0x8;
     u8 pad_0x10[0x20];
-    UnkSoundHandle sound;  // 0x30
+    base::snd::SoundHandle sound;  // 0x30
 };
 
 void fn_7100b52460(UnkMainMenuMember2f8_ovb0126* self) {
@@ -60,7 +60,7 @@ void fn_7100b52460(UnkMainMenuMember2f8_ovb0126* self) {
 
 struct UnkTitlePhase_ovb0215 {
     u8 pad_0x0[0x30];
-    UnkSoundHandle sound;  // 0x30
+    base::snd::SoundHandle sound;  // 0x30
 };
 
 void fn_7100b54418(UnkTitlePhase_ovb0215* self) {
