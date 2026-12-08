@@ -1494,7 +1494,7 @@ address,size,name,name_source,subsystem,status
 0x7100b40f2c,1468,fn_7100b40f2c,unknown,unknown,U
 0x7100b414e8,16,fn_7100b414e8,unknown,unknown,O
 0x7100b414f8,1044,fn_7100b414f8,unknown,unknown,M
-0x7100b4190c,1360,fn_7100b4190c,unknown,gui?,U
+0x7100b4190c,1360,fn_7100b4190c,unknown,gui?,O
 0x7100b41e5c,40,fn_7100b41e5c,unknown,gui?,O
 0x7100b41e84,296,fn_7100b41e84,unknown,unknown,M
 0x7100b41fac,60,fn_7100b41fac,unknown,gui?,O
