@@ -1171,7 +1171,7 @@ address,size,name,name_source,subsystem,status
 0x71004374d0,96,fn_71004374d0,unknown,game/ai?,O
 0x7100437530,244,CChozoCommanderLandingSlamAttack_CanStart,inferred,game/ai?,O
 0x7100437624,40,fn_7100437624,unknown,game/ai?,O
-0x710043764c,636,fn_710043764c,unknown,game/ai?,U
+0x710043764c,636,fn_710043764c,unknown,game/ai?,m
 0x71004378c8,104,fn_71004378c8,unknown,game/ai?,O
 0x7100437930,788,CChozoCommanderLandingSlamAttack_UpdateStage,inferred,game/ai?,O
 0x7100437c44,396,CChozoCommanderLandingSlamAttack_EnterStage1,inferred,game/ai?,O
@@ -2121,7 +2121,7 @@ address,size,name,name_source,subsystem,status
 0x7100466d54,644,fn_7100466d54,unknown,game/ai?,U
 0x7100466fd8,720,fn_7100466fd8,unknown,game/ai?,O
 0x71004672a8,560,fn_71004672a8,unknown,game/ai?,O
-0x71004674d8,684,fn_71004674d8,unknown,game/ai?,U
+0x71004674d8,684,fn_71004674d8,unknown,game/ai?,O
 0x7100467784,28,fn_7100467784,unknown,game/ai?,O
 0x71004677a0,100,fn_71004677a0,unknown,game/ai?,O
 0x7100467804,92,fn_7100467804,unknown,game/ai?,O

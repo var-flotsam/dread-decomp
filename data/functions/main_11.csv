@@ -2168,11 +2168,11 @@ address,size,name,name_source,subsystem,status
 0x71011966cc,1320,fn_71011966cc,unknown,unknown,U
 0x7101196bf4,180,fn_7101196bf4,unknown,unknown,O
 0x7101196ca8,36,fn_7101196ca8,unknown,unknown,O
-0x7101196ccc,640,fn_7101196ccc,unknown,game/components?,U
+0x7101196ccc,640,fn_7101196ccc,unknown,game/components?,O
 0x7101196f4c,140,fn_7101196f4c,unknown,game/world?,O
 0x7101196fd8,48,fn_7101196fd8,unknown,unknown,O
 0x7101197008,648,fn_7101197008,unknown,script/bindings?,U
-0x7101197290,1148,fn_7101197290,unknown,unknown,U
+0x7101197290,1148,fn_7101197290,unknown,unknown,O
 0x710119770c,256,fn_710119770c,unknown,unknown,O
 0x710119780c,724,fn_710119780c,unknown,unknown,M
 0x7101197ae0,476,fn_7101197ae0,unknown,unknown,O

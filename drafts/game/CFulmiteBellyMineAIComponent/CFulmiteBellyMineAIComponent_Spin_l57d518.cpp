@@ -20,7 +20,6 @@ struct UnkLookAtPosControl_b69;
 extern __attribute__((visibility("hidden"))) char g_unk_71726e4758[];
 
 bool fn_71002d603c(UnkLookAtPosControl_b69* self);
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 void fn_71002e28d0(UnkWaterEntry_b57* entry, const UnkWaterLevel_b57* level);
 
 struct UnkBoneEntry_l57d518 {

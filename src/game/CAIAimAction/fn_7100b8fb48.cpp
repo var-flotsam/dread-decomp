@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkTU23.h"
 #include "types.h"
 
@@ -43,7 +44,6 @@ struct UnkAimSamples_b8fb48 {
     u32 count;  // 0x8
 };
 
-void fn_7100467cc4(UnkAimSamples_b8fb48* self, s32 capacity);
 void fn_710062fe68(UnkAimSamples_b8fb48* self, const UnkAimSample_b8fb48* sample);
 void fn_71000152b8(UnkAimPose_b8fb48* pose, u64 bone);
 void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 time, UnkAimPose_b8fb48* pose);
