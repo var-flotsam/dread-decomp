@@ -42,28 +42,26 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   permuter's write-back fix (item (t)); the seven minors failing on a value (item (q)); the id-table slots
   (item (r)); the twin re-harvest's remainder (item (n)). The lean line is parked below `lined` 0.4871 for 1
   to 4 KB functions and large functions are parked as model work (`docs/reference.md`, "Decisions made").
+- **Owner decisions pending (this round):** (a) the held byte matches on a function's own local statics, on the
+  string-id table helper with a destructor, and on template-instance calls; (b) #1108, the prover's back-edge
+  register-permutation rule, which proves no function today (the coordinator recommends not merging it).
+  **Candidate jobs:** the `.bss` order of guard statics, per unit; unifying the `CAsset` record layouts deferred in
+  #1110; promoting the two unit-210 particle builders that already prove (0x7100171420, 0x71001784c8).
 - **The headline** (owner, 2026-11-23, #641): matching and clean in form, hand-written with no steering form
   or from a generated family that passed its sampled read (`data/family_reads.csv`). Names are a second figure
   beside it, inferred names their own tier. The metric itself is readable, matching code, whoever or whatever
   wrote it (#560; `CLAUDE.md`, "Purpose and completion"). `tools/progress.py --quality` prints all of it.
 - **Tier 2 is applied** (owner, 2026-12-01; #856, rules 11 since #888): only `equiv_test.py`'s `proved` (walk
   or symbolic proof, cross-checked by the emulator test, which is bounded in memory and time) grants "verified
-  equivalent"; an emulator pass alone is `tested`, tier 3. Counted by script over `data/functions/`: 96,389
-  `O`, 565 `m`, 342 `M`, 1 `W`, 4,077 `U`; `data/equivalence.csv` holds 895 rows: 240 proved, 59 tested, 301
+  equivalent"; an emulator pass alone is `tested`, tier 3. Counted by script over `data/functions/`: 96,701
+  `O`, 667 `m`, 342 `M`, 1 `W`, 3,663 `U`; `data/equivalence.csv` holds 997 rows: 342 proved, 59 tested, 301
   `behaves`, 266 `inconclusive`, 29 `fail` (digest a2; rules 11 rows current only through
   `data/equivalence_kept.csv`). `check.py` was not rerun for this page.
-- **What moved since the last round** (#1046 to #1059; journal): the Duet credit's briefs K to O landed (#1055
-  closed) and the headline went from 24.15% to **24.22%**. Names: `base::CountedRef` (#1047), `ErasedValueVector`
-  and its parts (#1049), `CBaseGameLink` from reflection (#1050; both steering unions became plain members with
-  no byte change), `base::math::Matrix44` (#1056), `base::math::Vector3` (#1058); #1055's finding is that
-  `CVector3D` and the second three-float type are two types (item (br)). 97 same-text type names moved to one
-  header each (#1046, #1048, #1052): `struct_check.py` 234 to 136 names in more than one file, 20 with the same
-  text; the layout disagreements are #1054's list. Enum declarations take the descriptors' `s32` (#1051, #1057).
-  #1053 changed `refl_families.py`'s lookups; the sixth read **passed, 20 of 20** (#1059, seed 2026120701,
-  population 9,285, generator commit 242fd480a393). `reflection-open` fell from 7,881 to **7,748**; naming
-  `UnkVec3f` freed nothing. The pull requests' check summaries read `O 96405, m 567`; this page counts the status
-  column of `data/functions/` (96,389 `O`; `check.py` derives statuses afresh from the sources); the 16 are not
-  reconciled (item (bv)).
+- **What moved since the last round** (#1062 to #1113; journal): lean batches F to R landed (never-tried pools
+  of functions with their callees done, and near-miss retries); five ceiling rounds of held matches on
+  inline-helper statics (#1091, #1095, #1100, #1109, #1112); 27 declaration-held functions (#1113); the unit-210
+  particle builders (8 matched, 20 proved); `CUsableComponent` and `CAsset` members. The headline
+  matching-and-clean figure went from 24.22% to **26.14%**.
 - **What to match next** (owner, 2026-11-17, #565): the cheapest or most unlocking functions, not the boot
   path (`tools/hubs.py --ready`); since 2026-12-03 (owner) the existing drafts, the minors and the generated
   reflection families, on subscription agents (no API batch tools in December). Procedure in
