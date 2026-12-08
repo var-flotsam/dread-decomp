@@ -754,7 +754,8 @@ bool fn_7100eb3278(void* self);
 bool fn_7100eb331c(void* self);
 void fn_7100eb2e8c(void* self);
 void fn_7100eb2ea4(void* self);
-void fn_7100eb2eac(void* self);
+struct UnkMinimapManager_leb2eac;
+bool fn_7100eb2eac(UnkMinimapManager_leb2eac* self, const base::global::CStrId* id);
 void fn_7100eb33c8(void* self);
 void fn_7100eb33a4(void* self);
 void fn_7100eb37d8(void* self);
@@ -1048,7 +1049,7 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     cb[14] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb331c)};
     cb[15] = {0, self, fn_7100eb2e8c};
     cb[16] = {0, self, fn_7100eb2ea4};
-    cb[17] = {0, self, fn_7100eb2eac};
+    cb[17] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb2eac)};
     cb[18] = {0, self, fn_7100eb33c8};
     cb[19] = {0, self, fn_7100eb33a4};
     self->field_0xd641b8 = 0;
