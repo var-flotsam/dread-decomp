@@ -11,6 +11,7 @@
 #include "game/SLogicPathNode.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkTU1161.h"
+#include "game/UnkVec3Result.h"
 #include "game/UnkXformNode.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
@@ -18,13 +19,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// Returned through x8, so the original's result type is not trivially copyable.
-struct UnkVec3Result {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkVec3Result(const UnkVec3Result& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 struct UnkPathPointInit {
     void** vtable;
@@ -157,10 +151,6 @@ struct UnkFlockingSwarm_l73f888 {
 static_assert(__builtin_offsetof(UnkFlockingSwarm_l73f888, path) == 0x2c8, "layout");
 static_assert(__builtin_offsetof(UnkFlockingSwarm_l73f888, target) == 0x320, "layout");
 
-struct UnkRedenkiSwarm_ovb0084;
-struct UnkRedenkiScratch_ovb0084;
-bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, CVector2D* from, CVector2D* to, UnkRedenkiScratch_ovb0084* scratch,
-                   bool flag);
 struct UnkSwarmController_A5_b68;
 void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
 UnkSwarmNode_l73f888* fn_7100749e44(UnkFlockingSwarm_l73f888* self, UnkSwarmNodeKey_l73f888* key);

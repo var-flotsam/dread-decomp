@@ -6,8 +6,6 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-void fn_7100232938(void* self);
-
 struct UnkEntity_ldec088 {
     u8 pad_0x0[0x1b2];
     bool field_0x1b2;

@@ -4,9 +4,9 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkTU218.h"
+#include "game/UnkTU2185.h"
 #include "types.h"
 
-u32 fn_7100c7b648(u64 hash);
 [[noreturn]] void fn_7100c7f3e0();
 
 struct UnkColorSink_f13c {

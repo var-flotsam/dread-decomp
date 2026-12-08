@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 134: constructor of a tagged object: vtables, widget sub-object at +0x28, a
 // registered member at +0x168. Names and layouts are placeholders.
 #include "game/UnkSwitchObject.h"
+#include "game/UnkTU134.h"
 #include "game/UnkTU32.h"
 #include "types.h"
 
@@ -9,8 +10,6 @@ using base::global::CStrId;
 struct UnkWidget_20823c;
 struct UnkWidgetArg;
 void fn_710020823c(UnkWidget_20823c* self, UnkWidgetArg* a);
-
-extern char g_unk_7101a1c9e0[];
 
 struct UnkTagged134_l14699c {
     void* vtable;

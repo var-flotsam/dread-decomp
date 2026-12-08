@@ -3,6 +3,7 @@
 // CFlockingSwarmControllerComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1158,
 // 0x7100737af0-0x7100744c80). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/math/CVector.h"
 #include "types.h"
 
 struct UnkRedenkiSwarm_b46a2;
@@ -25,3 +26,8 @@ struct UnkFlockingSwarmController;
 // then every member's position and target are refreshed before the members are steered (fn_710074124c).
 void fn_7100741aa8(UnkFlockingSwarmController* self, f32 dt);
 void fn_710073f888(UnkFlockingSwarmController* self);
+struct UnkRedenkiSwarm_ovb0084;
+struct UnkRedenkiScratch_ovb0084;
+// Whether a route from `from` to `to` can be found.
+bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, base::math::CVector2D* from, base::math::CVector2D* to,
+                   UnkRedenkiScratch_ovb0084* scratch, bool flag);

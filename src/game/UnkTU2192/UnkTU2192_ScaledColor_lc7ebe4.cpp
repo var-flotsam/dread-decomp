@@ -2,10 +2,10 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
+#include "game/UnkTU2185.h"
 #include "types.h"
 
 [[noreturn]] void fn_7100c7ed50();
-u32 fn_7100c7b648(u64 hash);
 
 struct UnkColorTarget_be4 {
     virtual void vf_0x0();

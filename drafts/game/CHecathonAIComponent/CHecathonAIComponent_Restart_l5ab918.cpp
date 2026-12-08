@@ -1,7 +1,7 @@
 // CHecathonAIComponent's unit: ends the attack started at +0x147c8 (starts the plankton FX and the
 // g_unk_710164a0b8 timeline id unless the stop-cone track is playing), re-arms the attack and reloads
 // the delays from the tunable g_unk_71726e8d00. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"

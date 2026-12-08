@@ -5,6 +5,7 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU218.h"
+#include "game/UnkTU2185.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -78,7 +79,6 @@ struct UnkTU2193 {
     u32 field_0x38;
 };
 
-u32 fn_7100c7b648(u64 hash);
 [[noreturn]] void fn_7100c7f0a0();
 
 static inline f32 NonNegative(f32 v) {

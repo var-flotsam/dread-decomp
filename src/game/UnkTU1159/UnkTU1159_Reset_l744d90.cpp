@@ -2,6 +2,7 @@
 // two flags on its owner. Names and layouts are placeholders.
 #include "base/color/CColor4F.h"
 #include "game/UnkTU1159.h"
+#include "game/UnkTU1160.h"
 #include "types.h"
 
 struct UnkOwner1159 {
@@ -45,8 +46,6 @@ struct UnkReset1159 {
 static_assert(__builtin_offsetof(UnkReset1159, field_0x188) == 0x188);
 static_assert(__builtin_offsetof(UnkReset1159, color_0x118) == 0x118);
 static_assert(__builtin_offsetof(UnkReset1159, field_0xd8) == 0xd8);
-
-void fn_710074580c(void* sub);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100744d90(UnkUnit2560Element* element) {

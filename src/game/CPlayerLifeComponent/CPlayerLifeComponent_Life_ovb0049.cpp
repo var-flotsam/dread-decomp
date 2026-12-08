@@ -40,9 +40,6 @@ struct UnkStateSink;
 struct UnkStateKey;
 struct UnkEnumType;
 
-extern const u64 g_unk_710164d050;
-extern const u64 g_unk_710164d058;
-extern const u64 g_unk_710164d060;
 extern char g_unk_7101cb3f98[];
 extern UnkEnumType g_unk_71729f02a8;
 

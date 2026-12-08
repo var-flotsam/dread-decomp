@@ -834,7 +834,7 @@ address,size,name,name_source,subsystem,status
 0x7100426c70,4,fn_7100426c70,unknown,game/ai?,O
 0x7100426c74,8,fn_7100426c74,unknown,game/ai?,O
 0x7100426c7c,360,CChozoCommanderAttack_GetDCShotAimAngle,inferred,game/ai?,O
-0x7100426de4,464,fn_7100426de4,unknown,game/ai?,U
+0x7100426de4,464,fn_7100426de4,unknown,game/ai?,m
 0x7100426fb4,148,CChozoCommanderAttack_SwitchOnPart,inferred,game/ai?,O
 0x7100427048,1336,fn_7100427048,unknown,game/ai?,U
 0x7100427580,80,fn_7100427580,unknown,game/ai?,O

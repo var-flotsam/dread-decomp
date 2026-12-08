@@ -17,7 +17,7 @@ struct UnkSpitTunables {
     f32 field_0xfc;
 };
 
-struct UnkSluggerSpitAttack {
+struct UnkSluggerSpitAttack_l6c20cc {
     u8 pad_0x0[0x28];
     UnkSpitTunables* field_0x28;
 };
@@ -31,7 +31,7 @@ inline base::math::Vector3 Rotate(const base::math::Vector3& axis, const base::m
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71006c20cc(UnkSluggerSpitAttack* self, const base::math::Vector3* dir, base::math::CVector3D* outDir,
+void fn_71006c20cc(UnkSluggerSpitAttack_l6c20cc* self, const base::math::Vector3* dir, base::math::CVector3D* outDir,
                    f32* outAngle, f32* outA, f32* outB) {
     base::math::Vector3 side = Rotate(base::math::Vector3(0.0f, 0.0f, 1.0f), dir);
 

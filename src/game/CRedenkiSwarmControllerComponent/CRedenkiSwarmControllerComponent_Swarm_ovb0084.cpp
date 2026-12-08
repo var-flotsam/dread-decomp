@@ -448,10 +448,6 @@ struct UnkRedenkiCheck_ovb0084 {
     }
 };
 
-struct UnkRedenkiSwarm_ovb0084;
-bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, CVector2D* from, CVector2D* to, UnkRedenkiScratch_ovb0084* scratch,
-                   bool flag);
-
 bool fn_7100655390(UnkRedenkiCheck_ovb0084* self, CVector2D* point, bool flag) {
     UnkRedenkiPlayerState_ovb0084* player =
         static_cast<UnkRedenkiPlayerState_ovb0084*>(fn_7100df57f4(g_unk_7101d47310));
@@ -751,9 +747,6 @@ struct UnkRedenkiPath_ovb0084 {
     virtual UnkRedenkiPathPoint_ovb0084* Point(u32 i);  // 0x30
 };
 
-struct UnkRedenkiSwarm_ovb0084;
-bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, CVector2D* from, CVector2D* to, UnkRedenkiScratch_ovb0084* scratch,
-                   bool flag);
 void CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(UnkRedenkiSwarm_ovb0084* self, u32 index, UnkRedenkiPath_ovb0084* path);
 
 bool fn_7100658310(UnkRedenkiSwarm_ovb0084* self, UnkRedenkiPath_ovb0084* path, const CVector3D* target, bool flag) {

@@ -3,6 +3,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CPlayerLifeComponent.h"
 #include "game/UnkPlayerLife_ovb0049.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU39.h"
@@ -10,10 +11,6 @@
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-extern const u64 g_unk_710164d050;
-extern const u64 g_unk_710164d058;
-extern const u64 g_unk_710164d060;
 
 // Ends the grace period and clears the timeline ids it set.
 static inline void ClearGrace(UnkPlayerLife_ovb0049* self) {

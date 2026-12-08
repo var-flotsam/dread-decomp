@@ -52,7 +52,6 @@ void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class,
 // Steps of the entity's set-up and update.
 void fn_71002324f0(void* entity);
 void fn_71002325f8(void* entity);
-void fn_7100232938(void* entity);
 void fn_7100d7b068(void* entity, f32 dt, bool flag);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 
