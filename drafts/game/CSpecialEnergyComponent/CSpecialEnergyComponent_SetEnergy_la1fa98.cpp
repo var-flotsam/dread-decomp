@@ -92,7 +92,7 @@ static inline bool IsPlaying_la1fa98(UnkTimelineComponent* timeline, u64 id) {
 }
 
 static inline bool IsNear_la1fa98(f32 value, f32 target) {
-    return value - 0.001f <= target && value + 0.001f >= target;
+    return target >= value - 0.001f && target <= value + 0.001f;
 }
 
 void fn_7100a1fa98(UnkLifeComponent* life, bool notify, bool effects, f32 value) {
@@ -103,9 +103,7 @@ void fn_7100a1fa98(UnkLifeComponent* life, bool notify, bool effects, f32 value)
     if (value <= 0.0f)
         energy = 0.0f;
     energy = energy < 0.5f ? 0.0f : energy;
-    f32 low = energy - 1e-05f;
-    f32 high = energy + 1e-05f;
-    if (high >= previous && low <= previous)
+    if (previous >= energy - 1e-05f && previous <= energy + 1e-05f)
         return;
 
     if (energy < previous)

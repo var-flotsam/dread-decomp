@@ -1,5 +1,6 @@
 // CWorldGraph unit (tools/tu_map.py): the index of the 0x80-byte entry (array at +0x30, count at +0x38)
 // whose key at +8 equals the given one, or -1. Names and layouts are placeholders.
+#include "game/CWorldGraph.h"
 #include "types.h"
 
 struct UnkWorldGraphEntry_b47a3 {
