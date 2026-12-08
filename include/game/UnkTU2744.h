@@ -34,3 +34,4 @@ UnkGuiDisplayObject* CGUIManager_FindDisplayObjectByPath(UnkGuiRoot* root, const
 extern void* g_unk_7101cb58e8[];  // the base vtable
 UnkUnit2754Item* fn_71011ba1d4(UnkGuiRoot* root, const base::global::CStrId& name);
 void* fn_71011b8470(UnkGuiPathCache* self, const base::global::CFilePathStrId* key);
+bool fn_71011b3838(UnkGuiRoot* root);

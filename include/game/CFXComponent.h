@@ -37,3 +37,4 @@ void fn_71011531cc(UnkFXComponent_b0052* self, u32 flag, __attribute__((noescape
 void fn_710115351c(UnkFXComponent_b0052* component);
 void fn_710115399c(UnkFXComponent_ovb51* self, void* item, f32 value);
 void* fn_7101156c6c(char* array, void* it);
+void fn_710115649c(void* p);
