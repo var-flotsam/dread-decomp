@@ -99,7 +99,6 @@ static_assert(__builtin_offsetof(UnkGrabHold_l50c698, machine.pending) == 0xcc, 
 struct UnkGrabSm_b61;
 struct UnkGrabAttack_b58a3;
 struct UnkEmmyAI_b61;
-void CEmmyGrabSamusAttack_UpdateEffectsFromCountdown(UnkGrabSm_b61* self);
 void fn_7100507a28(UnkGrabAttack_b58a3* self);
 void fn_710116a160(UnkGrabPart_l50c698* self, const CStrId* id, f32 value);
 

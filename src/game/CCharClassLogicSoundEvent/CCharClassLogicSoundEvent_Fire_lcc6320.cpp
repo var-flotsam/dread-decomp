@@ -17,10 +17,25 @@ struct UnkSoundEvent_lcc6788 {
     u8 pad_0x34[0x14];
 };
 
+// A counted reference to an event.
 struct UnkSoundEventRef_lcc6788 {
     UnkSoundEvent_lcc6788* ptr;
 
     UnkSoundEventRef_lcc6788() : ptr(nullptr) {}
+    explicit UnkSoundEventRef_lcc6788(UnkSoundEvent_lcc6788* p) : ptr(p) {
+        if (ptr)
+            ++ptr->ref_count;
+    }
+    UnkSoundEventRef_lcc6788& operator=(const UnkSoundEventRef_lcc6788& other) {
+        if (UnkSoundEvent_lcc6788* p = other.ptr) {
+            UnkSoundEvent_lcc6788* old = ptr;
+            ptr = p;
+            ++p->ref_count;
+            if (old && --old->ref_count == 0)
+                delete old;
+        }
+        return *this;
+    }
     ~UnkSoundEventRef_lcc6788() {
         if (ptr && --ptr->ref_count == 0)
             delete ptr;

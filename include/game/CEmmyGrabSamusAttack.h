@@ -36,3 +36,5 @@ extern void* g_unk_7101a479c8[];
 // Builds an array of four inline strings in `storage` and copies up to four of `strs` into it.
 void fn_7100505000(void* storage, const UnkInlineStr50* strs, u64 count);
 extern base::global::CStrId g_unk_71726de5c8 __attribute__((visibility("hidden")));
+struct UnkGrabSm_b61;
+void CEmmyGrabSamusAttack_UpdateEffectsFromCountdown(UnkGrabSm_b61* self);
