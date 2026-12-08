@@ -10,14 +10,13 @@
 #include "game/PropertyBag.h"
 #include "game/UnkAmiiboCallback_laf0d38.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2727.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-char* fn_7101192390(char* p0);
 
 struct UnkMainMenu_l191684 {
     u8 pad_0x0[0x540];
@@ -46,18 +45,20 @@ static inline bool IsSlotProfile(const CRntString* profile, u32 index) {
                          reinterpret_cast<const UnkCompared_0x30*>(&id));
 }
 
+// The bag of slot 0, 1 or 2 (index is one of them).
 static inline PropertyBag* SlotBag(UnkFileMenu_l191684* self, u32 index) {
     switch (index) {
+    case 0:
+        return &self->slots[0].bag;
     case 1:
         return &self->slots[1].bag;
     case 2:
         return &self->slots[2].bag;
-    default:
-        return &self->slots[0].bag;
     }
+    __builtin_unreachable();
 }
 
-void fn_7101191684(UnkFileMenu_l191684* self, void* unused, const CRntString* profile) {
+void fn_7101191684(UnkFileMenu_l191684* self, void* source, const CRntString* profile) {
     u32 index;
     if (IsSlotProfile(profile, 0))
         index = 0;

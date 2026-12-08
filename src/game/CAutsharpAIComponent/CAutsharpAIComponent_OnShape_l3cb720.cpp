@@ -3,6 +3,7 @@
 // holds, tested with the shared shape tester. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/UnkBreakableTarget.h"
@@ -57,6 +58,10 @@ static inline UnkShapeTester_A5_b68* GetTester_l3cb720() {
     return g_unk_71726a47a0;
 }
 
+static inline CVector3D Pos_l3cb720(const UnkAutsharpOwner_l3cb720* a) {
+    return {a->x, a->y, a->z};
+}
+
 bool fn_71003cb720(UnkAutsharpAI_l3cb720* self) {
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
@@ -84,14 +89,7 @@ bool fn_71003cb720(UnkAutsharpAI_l3cb720* self) {
     CVector2D pos;
     {
         const UnkAutsharpOwner_l3cb720* owner = self->owner;
-        f32 dist = owner->reach + owner->reach;
-        f32 sx = dir.x * dist;
-        f32 sy = dist * dir.y;
-        f32 sz = dist * dir.z;
-        f32 x = owner->x;
-        f32 y = owner->y;
-        f32 z = owner->z;
-        CVector3D ahead = {x + sx, y + sy, z + sz};
+        CVector3D ahead = Pos_l3cb720(owner) + dir * (owner->reach + owner->reach);
         fn_710007b430(&pos, &ahead);
     }
     return fn_7100d572f8(tester, tracker->shape, &pos, &g_unk_710164779c, 0).flags & 1;

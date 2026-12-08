@@ -14,3 +14,4 @@ struct UnkNamedUser;
 // The user registered for `name` with the named object.
 UnkNamedUser* fn_7101190890(UnkNamedObject* self, base::global::CRntString name);
 extern void* g_unk_7101cb51b8[];
+char* fn_7101192390(char* p0);
