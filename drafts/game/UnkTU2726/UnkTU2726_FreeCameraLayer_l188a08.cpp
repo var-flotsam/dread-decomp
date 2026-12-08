@@ -5,6 +5,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU2744.h"
 #include "types.h"
 
 struct UnkMenuOwner_l188a08 {
@@ -12,7 +13,6 @@ struct UnkMenuOwner_l188a08 {
     bool active;
 };
 
-bool fn_71011b3838(UnkGuiRoot* root);
 bool fn_7100219d08(UnkRenderManager* self, u32 layer);
 const base::reflection::CType* fn_71010eee94();  // CFreeCameraCtrl::refl_GetClass
 

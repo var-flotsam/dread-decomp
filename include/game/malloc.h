@@ -49,3 +49,5 @@ bool fn_710012b330(const UnkBox2D* a, const void* b, UnkContactBuffer<4>* out, b
 bool fn_7100126bf0(const void* b, const UnkCircle2D* a, UnkContactBuffer<8>* out, bool flag);
 bool fn_7100127720(const UnkCircle2D* a, const UnkCircle2D& b, UnkContactBuffer<2>* out, bool flag);
 extern nn::mem::StandardAllocator g_unk_710ab70000 __attribute__((visibility("hidden")));  // The SDK heap.
+// The moving point against a circle (`mode` 2 at the corners).
+bool fn_710012c840(const UnkSweep2D* sweep, const UnkCircle2D* circle, UnkContact2D* out, s32 mode);

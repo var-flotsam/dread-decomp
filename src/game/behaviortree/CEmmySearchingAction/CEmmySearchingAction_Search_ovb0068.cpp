@@ -97,8 +97,6 @@ bool fn_710051a00c(UnkEmmySearchingAction_b0068* self);
 void fn_710051aaec(UnkEmmySearchingAction_b0068* self);
 s32 fn_71005193a0(UnkEmmySearchingAction_b0068* self, bool a, bool b);
 bool fn_71005472bc(UnkEmmyAI_b0068* ai);
-void fn_710051d694(UnkEmmySearchingAction_b0068* self);
-void fn_710051d698(UnkEmmySearchingAction_b0068* self);
 void fn_710051d60c(UnkEmmySearchingAction_b0068* self);
 
 // Starts a search when one can run (fn_7100519cec, or the AI's fn_71005472bc and a second try),

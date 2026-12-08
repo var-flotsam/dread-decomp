@@ -6,6 +6,8 @@
 #include "game/CBlackboard.h"
 #include "types.h"
 
+struct UnkShinesparkInput;
+struct UnkShinesparkMotion;
 struct UnkPropertyName;
 struct UnkTypedValue;
 struct UnkTunable;
@@ -20,3 +22,4 @@ extern char g_unk_7101a234f8[];
 void fn_7100332c80(CBlackboard::CSection* section, UnkPropertyName* name, const UnkTypedValue* value);
 extern const u64 g_unk_7101648f30;
 extern void* g_unk_7101a23590[];
+void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput* input, const void* table, f32 target, f32 height, f32 rate);

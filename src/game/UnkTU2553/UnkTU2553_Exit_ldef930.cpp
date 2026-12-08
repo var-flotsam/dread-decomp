@@ -8,6 +8,7 @@
 #include "game/CBlackboard.h"
 #include "game/CBombGun.h"
 #include "game/CHydrogigaAIComponent.h"
+#include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
@@ -34,7 +35,6 @@ struct UnkActorDefFactory;
 struct UnkSweepList_b49;
 struct UnkActor_71002329e8;
 
-namespace callee { char* fn_71011a2d7c(u64); }
 void fn_71011a19a4(void* self);
 void fn_7100def678(UnkGameManager* self, const CRntString& name, const char* fmt, ...);
 void fn_7100de70a8(UnkGameManager* self);
@@ -129,7 +129,7 @@ void fn_7100def930(UnkGameManager* self, u32 flags) {
     fn_71011aa820(Instance(g_unk_71726b0cd8, 0x1e8, fn_71011a870c));
     fn_7100219210(reinterpret_cast<char*>(g_unk_7101d47300));
     if (self->field_0x608) {
-        callee::fn_71011a2d7c(reinterpret_cast<u64>(self->field_0x608));
+        fn_71011a2d7c(self->field_0x608);
         if (!IsEditor(self))
             fn_7100def678(self, CRntString("OnExit"), g_empty_text);
         fn_7100def888(reinterpret_cast<char*>(self));
