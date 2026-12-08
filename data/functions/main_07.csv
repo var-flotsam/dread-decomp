@@ -2058,7 +2058,7 @@ address,size,name,name_source,subsystem,status
 0x7100774014,220,fn_7100774014,unknown,unknown,O
 0x71007740f0,156,fn_71007740f0,unknown,unknown,O
 0x710077418c,396,fn_710077418c,unknown,unknown,O
-0x7100774318,440,fn_7100774318,unknown,unknown,U
+0x7100774318,440,fn_7100774318,unknown,unknown,O
 0x71007744d0,1284,fn_71007744d0,unknown,unknown,U
 0x71007749d4,336,fn_71007749d4,unknown,unknown,O
 0x7100774b24,608,fn_7100774b24,unknown,unknown,U
@@ -3649,7 +3649,7 @@ address,size,name,name_source,subsystem,status
 0x71007b7008,28,CDoorEmmyFXComponent::refl_TypeOf,reflection,game/components,O
 0x71007b7024,100,CDoorEmmyFXComponent::refl_Construct,reflection,game/components,O
 0x71007b7088,80,CDoorEmmyFXComponent::refl_Destroy,reflection,game/components,O
-0x71007b70d8,172,fn_71007b70d8,unknown,unknown,U
+0x71007b70d8,172,fn_71007b70d8,unknown,unknown,O
 0x71007b7190,496,CDoorEmmyFXComponent_InitStatics,inferred,unknown,O
 0x71007b7380,4,CCharClassSensorDoorComponent::refl_AddAttributes,reflection,game/characters,O
 0x71007b7384,244,CCharClassSensorDoorComponent::refl_GetClass,reflection,game/characters,O
@@ -3946,7 +3946,7 @@ address,size,name,name_source,subsystem,status
 0x71007c395c,220,fn_71007c395c,unknown,game/components?,O
 0x71007c3a38,2208,fn_71007c3a38,unknown,game/components?,U
 0x71007c42d8,220,fn_71007c42d8,unknown,game/components?,O
-0x71007c43b4,388,fn_71007c43b4,unknown,game/components?,U
+0x71007c43b4,388,fn_71007c43b4,unknown,game/components?,O
 0x71007c4538,380,fn_71007c4538,unknown,game/components?,O
 0x71007c46b4,268,fn_71007c46b4,unknown,game/components?,O
 0x71007c47c0,660,fn_71007c47c0,unknown,game/components?,U

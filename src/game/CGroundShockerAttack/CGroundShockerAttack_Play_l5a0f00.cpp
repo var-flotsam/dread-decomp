@@ -5,13 +5,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/CGroundShockerAIComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-void fn_71005a50ec(ReflectedObject* ai);
 
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726e8050;  // the animation's name
 extern const UnkAnimKey_l38ce9c g_unk_7101649fc8;

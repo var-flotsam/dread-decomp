@@ -14,8 +14,6 @@
 
 struct UnkAnimationComponent;
 
-bool fn_7101179e68(void* anim, UnkCutsceneTimeline* timeline, u64 key, base::math::Matrix44* out, u32 b);
-
 struct UnkKiStrikeCommander_l4367c0 {
     u8 pad_0x0[0x15d1c];
     f32 field_0x15d1c[3];

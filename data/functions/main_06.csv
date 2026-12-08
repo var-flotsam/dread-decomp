@@ -3817,7 +3817,7 @@ address,size,name,name_source,subsystem,status
 0x7100695900,1144,fn_7100695900,unknown,game/ai?,U
 0x7100695d78,492,fn_7100695d78,unknown,game/ai?,U
 0x7100695f64,292,fn_7100695f64,unknown,game/ai?,O
-0x7100696088,464,fn_7100696088,unknown,game/ai?,U
+0x7100696088,464,fn_7100696088,unknown,game/ai?,O
 0x7100696258,792,CScorpiusAIComponent_MovePoisonousGasAttackToListFront,inferred,game/ai?,O
 0x7100696570,352,fn_7100696570,unknown,game/ai?,U
 0x71006966d0,692,fn_71006966d0,unknown,game/ai?,U

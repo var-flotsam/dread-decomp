@@ -2521,7 +2521,7 @@ address,size,name,name_source,subsystem,status
 0x7100e9c43c,1904,fn_7100e9c43c,unknown,game/core?,U
 0x7100e9cbac,352,fn_7100e9cbac,unknown,unknown,O
 0x7100e9cd0c,940,fn_7100e9cd0c,unknown,unknown,U
-0x7100e9d0b8,320,fn_7100e9d0b8,unknown,unknown,U
+0x7100e9d0b8,320,fn_7100e9d0b8,unknown,unknown,O
 0x7100e9d1f8,560,fn_7100e9d1f8,unknown,engine/reflection?,m
 0x7100e9d428,168,fn_7100e9d428,unknown,game/components?,O
 0x7100e9d4d0,168,fn_7100e9d4d0,unknown,engine/reflection?,O
@@ -3767,7 +3767,7 @@ address,size,name,name_source,subsystem,status
 0x7100edce2c,696,fn_7100edce2c,unknown,game?,O
 0x7100edd0e4,8,fn_7100edd0e4,unknown,game?,O
 0x7100edd0ec,12,fn_7100edd0ec,unknown,game?,O
-0x7100edd0f8,196,fn_7100edd0f8,unknown,game?,U
+0x7100edd0f8,196,fn_7100edd0f8,unknown,game?,O
 0x7100edd1bc,176,fn_7100edd1bc,unknown,game?,O
 0x7100edd26c,12,CShotAudioWeaponPresets::refl_Equals,reflection,game,O
 0x7100edd278,8,CShotAudioWeaponPresets::refl_Hash,reflection,game,O

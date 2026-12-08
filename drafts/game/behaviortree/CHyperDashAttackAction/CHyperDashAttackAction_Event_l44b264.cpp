@@ -1,7 +1,7 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): the node's event handler. On one
 // of two animation events, turns the owner toward its target when it does not face it already and plays the
 // turn action; on a third event moves to state 2. Returns true. Names and layouts are placeholders.
-#include "../../../game_s2/UnkSpitSend.h"
+#include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"

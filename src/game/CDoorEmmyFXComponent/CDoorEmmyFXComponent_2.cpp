@@ -9,8 +9,6 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-extern base::global::CStrId g_unk_717271a590 __attribute__((visibility("hidden")));
-
 struct UnkDoorEmmyFX {
     u8 pad_0x0[0x30];
     UnkActor* actor;

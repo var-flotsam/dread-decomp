@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CDemolitionBlockLifeComponent.h"
 #include "game/CGameLink.h"
 #include "game/CLifeComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
@@ -18,7 +19,6 @@ using base::global::StringPoolEntry;
 
 struct CActor;
 
-extern void* g_unk_7101a7e3c8[];
 void fn_71008c8ca8(void* self);
 
 // A string id copied from a global id, its count incremented unless it is the pool's empty string.

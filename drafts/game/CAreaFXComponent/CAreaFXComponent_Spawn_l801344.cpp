@@ -2,6 +2,7 @@
 // sets its four-float value and, on the first forced spawn, registers the component's collision entry.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CAreaFXComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
@@ -14,7 +15,6 @@ struct UnkAreaFXNames {
 };
 
 __attribute__((visibility("hidden"))) extern UnkAreaFXNames g_unk_7172721508;
-extern CStrId g_unk_7172721530 __attribute__((visibility("hidden")));
 
 struct UnkFXObject;
 struct UnkFXManager;

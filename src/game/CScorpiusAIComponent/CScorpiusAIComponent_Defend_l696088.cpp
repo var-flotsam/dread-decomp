@@ -11,13 +11,19 @@
 #include "reflected/CCharClassScorpiusAllowDefensiveAttacksTrack.h"
 #include "types.h"
 
-// A list of nodes (link at +8) freed through the allocator.
+// A node of the list below: its link to the next node is at +8.
+struct UnkQueryNode_l696088 {
+    u64 field_0x0;
+    UnkQueryNode_l696088* next;
+};
+
+// A list of nodes freed through the allocator.
 struct UnkQueryNodeList_l696088 : base::UnkVtableList<void> {
     ~UnkQueryNodeList_l696088() {
         vtable = g_unk_7101a21540 + 0x10;
-        void* n = head;
+        UnkQueryNode_l696088* n = static_cast<UnkQueryNode_l696088*>(head);
         while (n) {
-            void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
+            UnkQueryNode_l696088* next = n->next;
             allocator->Free(n);
             n = next;
         }

@@ -1275,7 +1275,7 @@ address,size,name,name_source,subsystem,status
 0x710115596c,264,fn_710115596c,unknown,game/components?,U
 0x7101155a74,720,fn_7101155a74,unknown,game/components?,U
 0x7101155d44,156,fn_7101155d44,unknown,game/components?,O
-0x7101155de0,436,fn_7101155de0,unknown,game/components?,U
+0x7101155de0,436,fn_7101155de0,unknown,game/components?,O
 0x7101155f94,196,fn_7101155f94,unknown,game/components?,O
 0x7101156058,152,fn_7101156058,unknown,game/components?,O
 0x71011560f0,328,fn_71011560f0,unknown,game/components?,O
@@ -1724,7 +1724,7 @@ address,size,name,name_source,subsystem,status
 0x7101173c60,380,CModelUpdaterComponent_QueueProceduralNodeMove,inferred,game/components?,O
 0x7101173ddc,280,fn_7101173ddc,unknown,game/components?,O
 0x7101173ef4,724,fn_7101173ef4,unknown,game/components?,U
-0x71011741c8,332,fn_71011741c8,unknown,game/components?,U
+0x71011741c8,332,fn_71011741c8,unknown,game/components?,O
 0x7101174314,168,CModelUpdaterComponent_ReleaseModelAndApplyPath,inferred,game/components?,O
 0x71011743bc,92,CModelUpdaterComponent_ModelHasPartWithId,inferred,game/components?,O
 0x7101174418,28,fn_7101174418,unknown,game/components?,O
@@ -1989,7 +1989,7 @@ address,size,name,name_source,subsystem,status
 0x71011849c8,724,fn_71011849c8,unknown,game?,O
 0x7101184c9c,2484,fn_7101184c9c,unknown,game?,U
 0x7101185650,208,fn_7101185650,unknown,game?,O
-0x7101185720,392,fn_7101185720,unknown,game?,U
+0x7101185720,392,fn_7101185720,unknown,game?,O
 0x71011858a8,60,fn_71011858a8,unknown,game?,O
 0x71011858e4,32,fn_71011858e4,unknown,game?,O
 0x7101185904,880,fn_7101185904,unknown,game?,U
@@ -3176,7 +3176,7 @@ address,size,name,name_source,subsystem,status
 0x71011d3954,76,fn_71011d3954,unknown,engine/reflection?,O
 0x71011d39a0,156,fn_71011d39a0,unknown,unknown,O
 0x71011d3a3c,76,fn_71011d3a3c,unknown,engine/reflection?,O
-0x71011d3a88,236,fn_71011d3a88,unknown,unknown,U
+0x71011d3a88,236,fn_71011d3a88,unknown,unknown,O
 0x71011d3b74,76,fn_71011d3b74,unknown,engine/reflection?,O
 0x71011d3bc0,68,fn_71011d3bc0,unknown,unknown,O
 0x71011d3c04,76,fn_71011d3c04,unknown,engine/reflection?,O

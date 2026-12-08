@@ -1,7 +1,7 @@
 address,size,name,name_source,subsystem,status
 0x71008008b0,1224,fn_71008008b0,unknown,game/components?,U
 0x7100800d78,1484,fn_7100800d78,unknown,game/components?,U
-0x7100801344,472,fn_7100801344,unknown,game/components?,U
+0x7100801344,472,fn_7100801344,unknown,game/components?,O
 0x710080151c,1520,fn_710080151c,unknown,game/components?,U
 0x7100801b0c,108,fn_7100801b0c,unknown,game/components?,O
 0x7100801b78,1068,fn_7100801b78,unknown,game/components?,U
@@ -4218,7 +4218,7 @@ address,size,name,name_source,subsystem,status
 0x71008c477c,484,CDemolitionBlockLifeComponent::refl_AddFields,reflection,game/components,O
 0x71008c4960,352,CDemolitionBlockLifeComponent::refl_InitClass,reflection,game/components,O
 0x71008c4ac0,180,fn_71008c4ac0,unknown,game/components?,O
-0x71008c4b74,592,fn_71008c4b74,unknown,game/components?,U
+0x71008c4b74,592,fn_71008c4b74,unknown,game/components?,O
 0x71008c4dc4,804,fn_71008c4dc4,unknown,game/components?,O
 0x71008c50e8,36,fn_71008c50e8,unknown,game/components?,O
 0x71008c510c,120,fn_71008c510c,unknown,game/components?,O
