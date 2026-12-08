@@ -19,7 +19,8 @@
 //     (fn_71011d3cec) gives the name of the root's entry with this key (fn_71011b7a4c), and the
 //     composition takes the parent's when it is INT32_MAX;
 //   - enabled and visible are what the Enabled and Visible properties read (fn_71011d38ac, fn_71011d3954);
-//     the composition keeps each only where both the object and its parent have it.
+//     the composition keeps each only where both the object and its parent have it;
+//   - in_root_tree: see the member.
 
 #include "base/math/CVector.h"
 #include "types.h"
@@ -38,10 +39,14 @@ struct DisplayState {
     s32 stage_key = 0x7fffffff;
     bool enabled = true;
     bool visible = true;
-    // Documented unknown: the constructor (fn_71011cce1c) clears it in both copies and the composition
-    // (fn_7100b1c56c) copies the parent's; no other writer was found. Eight loads in the GUI root's unit and
-    // five in the display object's test it on the derived copy (data/documented_unknowns.csv).
-    bool field_0x3e = false;
+    // Set only on the GUI manager's root object: its set-up (fn_71011b2f58) builds the root and sets it
+    // through fn_71011d0030, the one writer of the local copy besides the constructor (fn_71011cce1c),
+    // which clears both. The composition (fn_7100b1c56c) takes the parent's, so in the derived copy it says
+    // the object hangs, through its parents, under that root (the name is inferred). The readers gate on it
+    // so: the Enabled and Disabled events (kinds 0 and 1) follow derived enabled together with it
+    // (fn_71011cdce8 and the parent setter fn_71011cef74), the root gives focus only to an object that has
+    // it (fn_71011b6bbc), and a Focusable change reaches the root only while it is set (fn_71011cf2a4).
+    bool in_root_tree = false;
 };
 static_assert(sizeof(DisplayState) == 0x40, "GUI::DisplayState layout");
 
