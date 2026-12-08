@@ -15,6 +15,7 @@
 #include "game/UnkTU2747.h"
 #include "game/UnkTunableLabelView_b0266.h"
 #include "../../../src/game_s7/UnkGuiS7.h"
+#include "game/lua_lib.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -23,7 +24,6 @@ UnkGuiDisplayObject* fn_710109b870(lua_State* L, int index);
 void fn_71011cfdb8(UnkGuiDisplayObject* self, const base::math::CVector2D* scale);
 void fn_71011f88e8(UnkGuiDisplayObject* self, bool value);
 UnkGuiDisplayObject* CList_CreateListComposition();
-int fn_7101075ad0(lua_State* L, UnkGuiDisplayObject* object);
 
 struct UnkVec2_l0981d0 {
     f32 x, y;

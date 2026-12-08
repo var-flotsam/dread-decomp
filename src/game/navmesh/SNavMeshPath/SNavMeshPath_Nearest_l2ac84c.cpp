@@ -2,13 +2,11 @@
 // point and the squared distance to it. Names and layouts are placeholders.
 #include <math.h>
 
+#include "game/UnkTU53.h"
 #include "game/UnkVec3.h"
 #include "types.h"
 
 struct UnkVec3_71001262e0;
-
-f32 fn_7100076640(const UnkVec3_71001262e0* a, const UnkVec3_71001262e0* b, const UnkVec3_71001262e0* p,
-                  UnkVec3_71001262e0* closest, f32* t);
 
 struct UnkNavElement_l2ac84c {
     virtual void vf_0x0();

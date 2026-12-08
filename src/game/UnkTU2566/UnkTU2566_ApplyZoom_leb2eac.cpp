@@ -9,7 +9,6 @@
 using base::global::CStrId;
 
 struct UnkMinimapSetter_b0200;
-void fn_7100e8fb5c(UnkMinimapSetter_b0200* self, bool a, bool b);
 
 struct UnkMinimapTunableView_leb2eac {
     u8 pad_0x0[0x294];

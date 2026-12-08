@@ -9,11 +9,10 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkTU361.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU376.h"
 #include "types.h"
-
-void fn_71002874bc(void* self);
 
 // A cell id and side (0xffff and 0xff for none), as UnkIdKindKey; built empty out of line.
 struct UnkNavSide_laa5980 {

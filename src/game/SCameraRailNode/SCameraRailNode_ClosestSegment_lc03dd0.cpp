@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkTU53.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -12,8 +13,6 @@ extern "C" f32 sqrtf(f32);
 struct UnkVec3_71001262e0;
 
 // Squared distance from p to the segment a-b; closest point and parameter are optional.
-f32 fn_7100076640(const UnkVec3_71001262e0* a, const UnkVec3_71001262e0* b, const UnkVec3_71001262e0* p,
-                  UnkVec3_71001262e0* closest, f32* t);
 
 struct UnkCameraRailNode {
     virtual void vf_0x0();

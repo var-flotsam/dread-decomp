@@ -4,6 +4,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGrappleBeamComponent.h"
 #include "game/UnkSmOwner_b60.h"
 #include "types.h"
 
@@ -13,7 +14,6 @@ struct UnkGrappleBeamHit_ovb0047;
 struct UnkGrappleHitData_ovb0047;
 struct UnkTarget1449;
 
-bool fn_710081b0d0(UnkTarget1449* self, bool flag);
 void fn_710081c584(UnkSmOwner_b60<0x480>* self, void* point);
 ReflectedObject* fn_710081c4a8(void* owner);
 

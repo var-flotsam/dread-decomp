@@ -3,13 +3,13 @@
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "game/CGooplotAIComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
 struct UnkGooshockerAI_l59ee10;
-void fn_710059b0c0(UnkGooshockerAI_l59ee10* self, const CVector3D* dir, bool arg2, bool arg3);
 
 struct UnkGooplotAI_l59bea4 {
     u8 pad_0x0[0x30];

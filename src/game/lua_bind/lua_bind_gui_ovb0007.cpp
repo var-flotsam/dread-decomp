@@ -42,6 +42,7 @@
 #include "game/UnkTU2761.h"
 #include "game/UnkTUProperty.h"
 #include "game/lua_bind.h"
+#include "game/lua_lib.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -262,8 +263,6 @@ int SetSamusMenuCompositionLuaCallbackOnClosed(lua_State* L) {
     return 0;
 }
 }  // namespace lua_bind
-
-int fn_7101075ad0(lua_State* L, UnkGuiDisplayObject* object);
 
 namespace lua_bind {
 int CreateMSCPInstanceEx(lua_State* L) {

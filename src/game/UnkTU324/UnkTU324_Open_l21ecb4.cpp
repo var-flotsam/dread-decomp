@@ -9,6 +9,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkPathKey.h"
+#include "game/UnkTU325.h"
 #include "types.h"
 
 struct UnkMediaOpen_l21ecb4 {
@@ -34,7 +35,6 @@ struct UnkRegistryVtable_l21ecb4 {
                 base::IAllocator* allocator, s32 align, s32 flags);
 };
 
-u32 fn_7100220880(const char* path);
 void fn_710021eed0(UnkMediaOpen_l21ecb4* self);
 
 // Holds a mutex for its scope.

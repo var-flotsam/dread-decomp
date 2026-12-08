@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
+#include "game/CScourgeAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkTU365.h"
@@ -113,10 +114,6 @@ struct UnkScanAI_l69fbf4 {
     u8 pad_0x0[0x30];
     UnkActor* actor;  // 0x30
 };
-
-bool fn_710069fe28(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, const base::math::Vector3* pos,
-                   const base::math::Vector3* forward, const base::math::Vector3* up, u32 mask,
-                   UnkProbeQuery_l6a01f8* query, f32* distance, bool flag);
 
 bool fn_710069fbf4(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, const base::math::Vector3* pos,
                    const base::math::Vector3* forward, const base::math::Vector3* up, f32* distance) {

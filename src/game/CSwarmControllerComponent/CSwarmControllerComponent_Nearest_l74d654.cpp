@@ -12,7 +12,6 @@ using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 struct UnkOffsetObj_1159_l7452d0;
-base::math::Vector3 fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self);
 
 __attribute__((visibility("hidden"))) extern const Vector3 g_unk_710164aa08;
 

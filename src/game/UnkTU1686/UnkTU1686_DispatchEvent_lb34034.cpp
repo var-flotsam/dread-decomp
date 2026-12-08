@@ -7,9 +7,8 @@
 #include "game/UnkGuiEvent.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
+#include "game/lua_lib.h"
 #include "types.h"
-
-int fn_7101075ad0(lua_State* L, UnkGuiDisplayObject* object);
 
 extern const char* g_unk_7101cb6fd8[];  // the 43 event names, by kind
 

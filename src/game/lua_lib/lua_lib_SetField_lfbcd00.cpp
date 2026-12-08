@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
+#include "game/CGameObject.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkTU2676.h"
 #include "game/UnkTU85.h"
@@ -19,7 +20,6 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::UnkReflValue;
 
-bool fn_7101043a04(UnkCameraCtrl* controller, const char* name, lua_State* L, s32 mode);
 UnkReflValue fn_7100fbdfd0(lua_State* L, s32 index);
 
 // The userdata's referent: the game object, null once deleted.

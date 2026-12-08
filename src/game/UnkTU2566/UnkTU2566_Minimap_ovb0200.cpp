@@ -530,7 +530,6 @@ void fn_7100eafeb8(base::global::CRntVector<UnkIdWords_b0200c>* self, UnkIdWords
 struct UnkMinimapOwner;
 void fn_7100e8f6bc(UnkMinimapOwner* self);
 struct UnkMinimapSetter_b0200;
-void fn_7100e8fb5c(UnkMinimapSetter_b0200* self, bool a, bool b);
 
 struct UnkMapMenuRef_b0200 {
     UnkMapMenuHolder* target;  // 0x0

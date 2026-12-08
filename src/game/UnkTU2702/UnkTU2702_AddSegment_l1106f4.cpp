@@ -4,6 +4,8 @@
 #include "base/UnkIdKindKey.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2702.h"
+#include "game/UnkTU361.h"
 #include "types.h"
 
 float sqrtf(float);
@@ -56,8 +58,6 @@ struct UnkPathRequest_l1106f4 {
     bool relative;  // 0x40
 };
 
-void fn_71002874bc(void* self);
-
 // A key not set yet (fn_71002874bc builds it).
 struct UnkBlankKey_l1106f4 {
     u16 id;
@@ -76,7 +76,6 @@ struct UnkNewSeg_l1106f4 {
     f32 dir[2];    // 0x18
 };
 
-void fn_7101110330(UnkPathList_ovb0146* list, f32 step);
 void fn_71011104c0(UnkPathAI_ovb0146* self, UnkIdKindKey* key, f32* p);
 
 static inline void SetEnd(UnkPathNode_ovb0146* n, const f32* p) {

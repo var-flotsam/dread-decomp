@@ -8,6 +8,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/CCameraComponent.h"
 #include "game/PropertyBag.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2677.h"
@@ -17,8 +18,6 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkReceiver;
-void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a,
-                   const UnkBagPair& b);
 
 struct UnkIdHash_l0873f0 {
     u8 pad_0x0[0x30];

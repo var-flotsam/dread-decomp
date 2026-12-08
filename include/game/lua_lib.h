@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
+#include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 
 struct UnkGameObjectTyped_ovb0115;
@@ -16,3 +17,5 @@ int fn_7100fbc4e0(lua_State* L, void* arg);
 int fn_7100fbe7b0(lua_State* L, UnkGameObjectTyped_ovb0115* value, base::global::CStrId* name);
 const base::reflection::CType* fn_7100fc036c();
 char* fn_71010c1050(char* p0, u32 p1);
+char* fn_7100fbc470(char* p0, u32 p1);
+int fn_7101075ad0(lua_State* L, UnkGuiDisplayObject* object);

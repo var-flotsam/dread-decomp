@@ -7,8 +7,6 @@
 #include "game/lua_lib.h"
 #include "types.h"
 
-char* fn_7100fbc470(char* p0, u32 p1);
-
 struct UnkWrittenObject {
     u8 pad_0x0[0x10];
     const char* field_0x10;
