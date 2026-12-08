@@ -18,7 +18,6 @@
 
 using base::math::CVector3D;
 
-const base::reflection::CClass* fn_7100c54948();  // CCharClassTrackTargetTrack::refl_GetClass
 struct UnkLookAt_l3fd194;
 
 struct UnkLookAt_l543484 {
