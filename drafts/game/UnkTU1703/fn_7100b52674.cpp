@@ -13,11 +13,11 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2768.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -44,7 +44,7 @@ struct UnkGammaScreen_lb52674 {
     u8 pad_0x26[2];
     f32 field_0x28;
     u8 pad_0x2c[4];
-    UnkSoundHandle sound;  // 0x30
+    base::snd::SoundHandle sound;  // 0x30
     bool field_0x40;
 };
 

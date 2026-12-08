@@ -14,7 +14,7 @@
 #include "game/UnkTU99.h"
 #include "game/UnkVoiceStat.h"
 #include "game/operator_new.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 
 using base::global::CFilePathStrId;
 using base::snd::UnkSoundSystemATK;
@@ -43,7 +43,7 @@ struct UnkPathSystem {
     nn::os::MutexType mutex;
 };
 
-UnkSoundHandle fn_71000fd778(UnkSoundSystemATK* self, const CFilePathStrId& path) {
+base::snd::SoundHandle fn_71000fd778(UnkSoundSystemATK* self, const CFilePathStrId& path) {
     if (g_unk_7108b6ab60 == 1)
         return {g_unk_7108b6c460.ref, g_unk_7108b6c460.serial};
     UnkPathSystem* system = reinterpret_cast<UnkPathSystem*>(self);
@@ -62,13 +62,13 @@ UnkSoundHandle fn_71000fd778(UnkSoundSystemATK* self, const CFilePathStrId& path
         }
         slot.id.data = &pool->empty;
     }
-    UnkSoundHandle result = {nullptr, -1};
+    base::snd::SoundHandle result = {nullptr, -1};
     for (UnkPathVoice **it = system->list_0x418, **end = it + system->count_0x420; it != end; ++it) {
         if ((*it)->path->key == key) {
             u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(system->pool),
                                       reinterpret_cast<UnkSoundVoice2_b56*>(*it));
             UnkVoiceStat* stat = system->stats + index;
-            result = {reinterpret_cast<UnkSoundRef*>(stat), stat->serial};
+            result = {reinterpret_cast<base::snd::SoundSlot*>(stat), stat->serial};
             break;
         }
     }

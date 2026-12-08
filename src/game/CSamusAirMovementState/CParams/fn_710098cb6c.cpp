@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU2772.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "game/UnkTU2523.h"
 
@@ -20,7 +20,7 @@ struct UnkAirParams_l98cb6c {
 };
 
 // NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkSoundHandle fn_710098cb6c(UnkAirParams_l98cb6c* self) {
+base::snd::SoundHandle fn_710098cb6c(UnkAirParams_l98cb6c* self) {
     static const CFilePathStrId s_oil_out_1("actors/morphball/spiderball_oil_out_01.wav", true);
     static const CFilePathStrId s_oil_out_2("actors/morphball/spiderball_oil_out_02.wav", true);
     static UnkSoundDesc s_desc;

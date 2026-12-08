@@ -5,7 +5,7 @@
 
 #include "base/UnkCloneRecords.h"
 #include "base/UnkCollectionIter.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
@@ -35,7 +35,7 @@ struct UnkMapEntry_lb3cb50 {
 };
 static_assert(sizeof(UnkMapEntry_lb3cb50) == 0x28, "UnkMapEntry layout");
 
-struct UnkMapResource_lb3cb50 : UnkCountedResource {
+struct UnkMapResource_lb3cb50 : base::core::CAsset {
     u8 pad_0x58[0x6190 - 0x58];
     UnkMapEntry_lb3cb50* values;  // 0x6190
     CStrId* keys;  // 0x6198

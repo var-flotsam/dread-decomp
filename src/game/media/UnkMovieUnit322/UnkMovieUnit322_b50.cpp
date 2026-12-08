@@ -2,7 +2,7 @@
 // counted resource (+0x10), an array of shared objects (+0x18, with its allocator at +0x38) and a
 // member at +0x40. Its destructor (fn_710021c808) and deleting destructor (fn_710021c9d8). Names and
 // layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "types.h"
 
 // An object shared through an atomic count at +8; slot 0x10 destroys it.
@@ -31,7 +31,7 @@ public:
 struct UnkMovieUnit322_b50 {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkCountedResource* field_0x10;
+    base::core::CAsset* field_0x10;
     UnkShared_b50** field_0x18;
     u32 field_0x20;  // count
     u32 field_0x24;  // capacity
@@ -58,7 +58,7 @@ static inline void Destroy_b50(UnkMovieUnit322_b50* self) {
         self->field_0x38->vf_0x48(self->field_0x18);
         self->field_0x24 = 0;
     }
-    if (UnkCountedResource* res = self->field_0x10) {
+    if (base::core::CAsset* res = self->field_0x10) {
         if (--res->ref_count == 0)
             fn_710001737c(res);
     }

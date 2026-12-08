@@ -9,7 +9,7 @@
 #include "base/snd/UnkSound.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "game/UnkTU2523.h"
 
@@ -103,7 +103,7 @@ struct UnkShakernautSound_l6b1228 {
     UnkRange_l6b1228 first;   // 0x1487c
     UnkRange_l6b1228 second;  // 0x14884
     u8 pad_0x24[4];
-    UnkSoundHandle handle;  // 0x14890
+    base::snd::SoundHandle handle;  // 0x14890
 
     UnkSound* Playing() const {
         const UnkSoundRefView_l6b1228* ref = reinterpret_cast<const UnkSoundRefView_l6b1228*>(handle.ref);

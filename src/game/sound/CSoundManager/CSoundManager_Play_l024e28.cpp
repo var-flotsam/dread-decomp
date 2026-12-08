@@ -7,7 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/CSoundSystem.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2647.h"
@@ -15,7 +15,7 @@
 // Needs CSoundManager.h to declare the last parameter u32 (it says bool); include it once it does.
 struct UnkDropTarget;
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -52,13 +52,13 @@ inline u32 PlayIndex_l024e28(const UnkSoundManager_l024e28& manager, u32 index) 
 }
 
 // The sound a handle names while it is still the one the handle was made for.
-inline UnkSound* GetSoundObject_l024e28(const UnkSoundHandle* handle) {
+inline UnkSound* GetSoundObject_l024e28(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->serial != -1 && handle->ref->serial == handle->serial)
         return handle->ref->object;
     return nullptr;
 }
 
-UnkSoundHandle CSoundManager_PlayPresetFromIdPath(UnkDropTarget* self, const UnkStrIdPathPair* ids, void* a, u32 b) {
+base::snd::SoundHandle CSoundManager_PlayPresetFromIdPath(UnkDropTarget* self, const UnkStrIdPathPair* ids, void* a, u32 b) {
     const UnkSoundSource_l024e28* source = reinterpret_cast<const UnkSoundSource_l024e28*>(ids);
     UnkAudioPreset_l024e28* preset = nullptr;
     if (source->id.data != &g_string_pool->empty && source->path.data != &g_file_path_pool->empty) {
@@ -73,7 +73,7 @@ UnkSoundHandle CSoundManager_PlayPresetFromIdPath(UnkDropTarget* self, const Unk
     UnkInlineSoundDesc sound;
     fn_7101037bc0(reinterpret_cast<UnkSoundDef*>(preset), &sound, static_cast<f32*>(a), index);
 
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     if (sound.path.data == &g_file_path_pool->empty && preset->field_0x5a8 > 0.0f) {
         handle = g_unk_7108b6c460;
     } else {

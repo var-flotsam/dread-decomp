@@ -10,7 +10,7 @@
 #include "game/UnkTU1134.h"
 #include "game/UnkTU2661.h"
 #include "game/media/CMediaStream.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "../../game_aca57c/UnkBufferString.h"
 #include "types.h"
 
@@ -32,7 +32,7 @@ struct UnkCutsceneStream_l0673fc {
     u64 field_0x178;
     u8 bone_filter[0x178];  // 0x180
     u64 field_0x2f8;
-    UnkSoundHandle sound;  // 0x300
+    base::snd::SoundHandle sound;  // 0x300
     CFilePathStrId path;  // 0x310
     CFilePathStrId field_0x318;
     UnkBufferString<0x80, g_unk_7101a1b750> name;  // 0x320

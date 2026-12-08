@@ -2728,7 +2728,7 @@ address,size,name,name_source,subsystem,status
 0x7101077360,176,lua_bind::ImportLibraryWithName,string,script/bindings,O
 0x7101077410,76,lua_bind::ReleaseAllLUALibraries,string,script/bindings,O
 0x7101077460,76,lua_bind::LogLUALibraries,string,script/bindings,O
-0x71010774b0,704,lua_bind::GetFileInfo,string,script/bindings,U
+0x71010774b0,704,lua_bind::GetFileInfo,string,script/bindings,O
 0x7101077770,224,lua_bind::ReloadLuaScripts,string,script/bindings,O
 0x7101077850,104,lua_bind::GetCurrentLanguageSuffix,string,script/bindings,O
 0x71010778c0,104,lua_bind::GetCurrentLanguage,string,script/bindings,O
@@ -3128,7 +3128,7 @@ address,size,name,name_source,subsystem,status
 0x710108eeb0,76,lua_bind::PlayCurrentEnvironmentSound,string,script/bindings,O
 0x710108ef00,328,lua_bind::RecoverMissiles,string,script/bindings,O
 0x710108f050,400,lua_bind::GetItemAmount,string,script/bindings,O
-0x710108f1e0,492,lua_bind::SetItemAmount,string,script/bindings,U
+0x710108f1e0,492,lua_bind::SetItemAmount,string,script/bindings,O
 0x710108f3d0,416,lua_bind::HasItem,string,script/bindings,O
 0x710108f570,404,lua_bind::SetItem,string,script/bindings,O
 0x710108f710,108,lua_bind::SetLoadingScreen,string,script/bindings,O

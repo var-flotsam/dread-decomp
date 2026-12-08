@@ -5,7 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -30,13 +30,13 @@ struct UnkLoopSoundRef_l9459b8 {
     s64 serial;
 };
 
-static inline UnkLoopSoundRef_l9459b8* Ref(const UnkSoundHandle& handle) {
+static inline UnkLoopSoundRef_l9459b8* Ref(const base::snd::SoundHandle& handle) {
     return reinterpret_cast<UnkLoopSoundRef_l9459b8*>(handle.ref);
 }
-static inline bool Playing(const UnkSoundHandle& handle) {
+static inline bool Playing(const base::snd::SoundHandle& handle) {
     return Ref(handle) && Ref(handle)->serial == handle.serial && handle.serial != -1 && Ref(handle)->sound;
 }
-static inline UnkLoopSound_l9459b8* Get(const UnkSoundHandle& handle) {
+static inline UnkLoopSound_l9459b8* Get(const base::snd::SoundHandle& handle) {
     return Ref(handle) && Ref(handle)->serial == handle.serial && handle.serial != -1 ? Ref(handle)->sound : nullptr;
 }
 
@@ -58,7 +58,7 @@ struct UnkBallActor_l9459b8 {
 };
 
 // Stops a sound the actor plays (fn_7100d7c558, in CEntity's unit).
-void fn_7100d7c558(UnkBallActor_l9459b8* actor, UnkSoundHandle* handle, f32 fade, f32 delay);
+void fn_7100d7c558(UnkBallActor_l9459b8* actor, base::snd::SoundHandle* handle, f32 fade, f32 delay);
 // Moves a playing sound to a position.
 void fn_7100105ebc(UnkLoopSound_l9459b8* sound, const CVector3D& pos);
 
@@ -81,11 +81,11 @@ struct UnkBallMovement_l9459b8 {
     u8 pad_0x38[0x2288 - 0x38];
     s32 mode;  // +0x2288
     u8 pad_0x228c[0x2320 - 0x228c];
-    UnkSoundHandle idle_loop;  // +0x2320
-    UnkSoundHandle field_0x2330;
+    base::snd::SoundHandle idle_loop;  // +0x2320
+    base::snd::SoundHandle field_0x2330;
     u8 pad_0x2340[0x10];
-    UnkSoundHandle slow_loop;  // +0x2350
-    UnkSoundHandle fast_loop;  // +0x2360
+    base::snd::SoundHandle slow_loop;  // +0x2350
+    base::snd::SoundHandle fast_loop;  // +0x2360
     u8 pad_0x2370[0x23c0 - 0x2370];
     f32 speed;  // +0x23c0
     u8 pad_0x23c4[0x254c - 0x23c4];
@@ -93,7 +93,7 @@ struct UnkBallMovement_l9459b8 {
 };
 
 void fn_71009459b8(UnkBallMovement_l9459b8* self, f32 dt) {
-    UnkSoundHandle loop;
+    base::snd::SoundHandle loop;
     CFilePathStrId name;
     if (self->mode == 4) {
         if (self->fast) {

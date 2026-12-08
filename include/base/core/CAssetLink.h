@@ -18,8 +18,8 @@
 // resource registry (fn_71000267f8), or null; reflection registers nothing for it. Both member names are
 // inferred (the property's name is "assetID").
 
-#include "base/UnkCountedResource.h"
 #include "base/core/AssetID.h"
+#include "base/core/CAsset.h"
 #include "types.h"
 
 namespace base::core {

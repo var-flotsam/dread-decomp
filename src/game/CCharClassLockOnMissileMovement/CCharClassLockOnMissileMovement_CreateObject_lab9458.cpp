@@ -1,7 +1,7 @@
 // CCharClassLockOnMissileMovement unit: creates a 0x2a0-byte scene object, hands it the resource (also to
 // its node, which is then updated) and enters it in the owner's chained hash map. Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU116.h"
@@ -15,13 +15,13 @@ struct UnkSceneNode_lab9458 {
 };
 
 struct UnkResRef_lab9458 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
-    void Set(UnkCountedResource* p) {
+    void Set(base::core::CAsset* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -47,7 +47,7 @@ struct UnkTaggedObject116_ovb0168;
 
 using UnkSceneMap_lab9458 = base::global::CRntDictionary<u8*, UnkSceneObject_lab9458*>;
 
-u8* fn_7100ab9458(UnkSceneMap_lab9458* map, UnkCountedResource* resource, UnkSceneObject_lab9458** out,
+u8* fn_7100ab9458(UnkSceneMap_lab9458* map, base::core::CAsset* resource, UnkSceneObject_lab9458** out,
                   const CStrId* name) {
     auto* obj = static_cast<UnkSceneObject_lab9458*>(AllocateObject(sizeof(UnkSceneObject_lab9458), 0x38));
     fn_7100140bbc(reinterpret_cast<UnkTaggedObject116_ovb0168*>(obj), name);

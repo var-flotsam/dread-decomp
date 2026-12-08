@@ -3767,7 +3767,7 @@ address,size,name,name_source,subsystem,status
 0x7100edce2c,696,fn_7100edce2c,unknown,game?,O
 0x7100edd0e4,8,fn_7100edd0e4,unknown,game?,O
 0x7100edd0ec,12,fn_7100edd0ec,unknown,game?,O
-0x7100edd0f8,196,fn_7100edd0f8,unknown,game?,U
+0x7100edd0f8,196,fn_7100edd0f8,unknown,game?,O
 0x7100edd1bc,176,fn_7100edd1bc,unknown,game?,O
 0x7100edd26c,12,CShotAudioWeaponPresets::refl_Equals,reflection,game,O
 0x7100edd278,8,CShotAudioWeaponPresets::refl_Hash,reflection,game,O

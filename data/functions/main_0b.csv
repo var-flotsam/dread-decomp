@@ -2753,7 +2753,7 @@ address,size,name,name_source,subsystem,status
 0x7100b86870,64,fn_7100b86870,unknown,gui?,O
 0x7100b868b0,388,fn_7100b868b0,unknown,gui?,U
 0x7100b86a34,52,fn_7100b86a34,unknown,gui?,O
-0x7100b86a68,188,fn_7100b86a68,unknown,gui?,U
+0x7100b86a68,188,fn_7100b86a68,unknown,gui?,m
 0x7100b86b24,44,fn_7100b86b24,unknown,gui?,O
 0x7100b86b50,52,fn_7100b86b50,unknown,gui?,O
 0x7100b86b84,536,fn_7100b86b84,unknown,gui?,U

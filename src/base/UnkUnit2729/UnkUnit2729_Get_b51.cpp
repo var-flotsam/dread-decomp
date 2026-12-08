@@ -2,7 +2,7 @@
 // chained hash map hashed by the two halves of the 64-bit id at +0x30 of the key (see
 // UnkUnit2729_Find_b50.cpp for a sibling). A miss falls back to fn_71011939dc, which builds and adds.
 // Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/CActorDef.h"
 #include "game/UnkTU2729.h"
@@ -16,7 +16,7 @@ struct UnkKey_71011938bc {
 
 struct UnkNode_71011938bc {
     UnkKey_71011938bc* key;
-    UnkCountedResource* value;
+    base::core::CAsset* value;
     UnkNode_71011938bc* next;
 };
 
@@ -29,7 +29,7 @@ struct UnkCache_71011938bc {
 
 // A counted reference (returned in memory: it has a destructor).
 struct UnkRef_71011938bc {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
     ~UnkRef_71011938bc();
 };
 
@@ -42,7 +42,7 @@ base::global::CFilePathStrId fn_710025539c(UnkKey_71011938bc* const* key);
 
 // The miss path: builds the resource from the key and the path (or the key's default path when the
 // path is empty) and adds it to the cache.
-UnkCountedResource* CreateAndCacheResourceOnLookupMiss(UnkCache_71011938bc* self, UnkKey_71011938bc* const* key,
+base::core::CAsset* CreateAndCacheResourceOnLookupMiss(UnkCache_71011938bc* self, UnkKey_71011938bc* const* key,
                                   const base::global::CFilePathStrId* path) {
     base::global::CFilePathStrId tmp = path->data != &g_file_path_pool->empty
                                            ? base::global::CFilePathStrId(*path)
@@ -53,7 +53,7 @@ UnkCountedResource* CreateAndCacheResourceOnLookupMiss(UnkCache_71011938bc* self
     if (v)
         fn_7101193cb4(reinterpret_cast<UnkCache_71011934b0*>(self), v,
                       reinterpret_cast<UnkKey_71011934b0* const*>(&tmp));
-    return reinterpret_cast<UnkCountedResource*>(v);
+    return reinterpret_cast<base::core::CAsset*>(v);
 }
 
 UnkRef_71011938bc fn_71011938bc(UnkCache_71011938bc* self, UnkKey_71011938bc* const* key,
@@ -65,7 +65,7 @@ UnkRef_71011938bc fn_71011938bc(UnkCache_71011938bc* self, UnkKey_71011938bc* co
         if (b < self->count) {
             for (UnkNode_71011938bc* node = self->buckets[b]; node; node = node->next) {
                 if (node->key == k) {
-                    UnkCountedResource* v = node->value;
+                    base::core::CAsset* v = node->value;
                     if (!v)
                         break;
                     s32 n = v->ref_count + 1;
@@ -78,7 +78,7 @@ UnkRef_71011938bc fn_71011938bc(UnkCache_71011938bc* self, UnkKey_71011938bc* co
             }
         }
     }
-    UnkCountedResource* v = CreateAndCacheResourceOnLookupMiss(self, key, path);
+    base::core::CAsset* v = CreateAndCacheResourceOnLookupMiss(self, key, path);
     ref.ptr = nullptr;
     if (v) {
         ++v->ref_count;

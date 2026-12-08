@@ -4,10 +4,10 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
-#include "game/sound/UnkSoundHandle.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 
-inline UnkSound* UnkSoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
+inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
 
 struct UnkShipRechargeEntity_b49a4;
 
@@ -15,7 +15,7 @@ struct UnkShipRecharge_b49a4 {
     u8 pad_0x0[0x30];
     UnkShipRechargeEntity_b49a4* entity;
     u8 pad_0x38[0x508];
-    UnkSoundHandle sound;  // +0x540
+    base::snd::SoundHandle sound;  // +0x540
 };
 
 void CShipRechargeComponent_StopSound(UnkShipRecharge_b49a4* self) {

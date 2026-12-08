@@ -2,7 +2,7 @@
 // keeping those whose required flags the component allows, sorts it and optionally applies it.
 // Names and layouts are placeholders.
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkReleasedStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
@@ -11,7 +11,7 @@
 const base::reflection::CClass* fn_71011abbd4();  // CCharClass::refl_GetClass
 
 // A counted resource with the flags it requires.
-struct UnkAnimEntry : UnkCountedResource {
+struct UnkAnimEntry : base::core::CAsset {
     u8 pad_0x58[0x8];
     u32 required_flags;
 };

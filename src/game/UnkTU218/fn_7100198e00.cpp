@@ -3,7 +3,7 @@
 // destroys its maps and runs the base destructor (fn_710019e82c). Names and layouts are placeholders.
 #include <string.h>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU218.h"
@@ -24,10 +24,10 @@ struct UnkOwned_l198e00 {
 
 // A counted reference: dropping the last one releases the resource.
 struct UnkResRef_l198e00 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkResRef_l198e00() {
-        UnkCountedResource* resource = ptr;
+        base::core::CAsset* resource = ptr;
         if (resource && --resource->ref_count == 0)
             fn_710001737c(resource);
     }

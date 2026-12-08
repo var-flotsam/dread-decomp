@@ -28,15 +28,15 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
-#include "game/sound/UnkSoundHandle.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 
 // A handle on a sound: the reference and the serial it was taken with; the sound is gone once the
 // reference's serial differs (or the handle's is -1).
-inline UnkSound* UnkSoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
+inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
 
 struct UnkWordPair_fb89b4 {
     u64 field_0x0;
@@ -47,7 +47,7 @@ struct UnkWordPair_fb89b4 {
 // lowered (negative until read) and its two timings.
 struct UnkAdamDialog {
     u8 unk_0x0[0x8];
-    UnkSoundHandle voice;      // +0x8
+    base::snd::SoundHandle voice;      // +0x8
     UnkWordPair_fb89b4 field_0x18;    // +0x18
     CRntString field_0x28;     // +0x28
     u8 unk_0x58[0x30];

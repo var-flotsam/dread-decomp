@@ -5,14 +5,14 @@
 // iterator's constructor and assignment re-point its cached value through fn_7100266c44, kept out of
 // line. Names are placeholders.
 #include "base/UnkCollectionIter.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
 // A counted reference released by its destructor.
 struct UnkSmartLinkIterRef_b52 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkSmartLinkIterRef_b52() {
         if (ptr && --ptr->ref_count == 0)

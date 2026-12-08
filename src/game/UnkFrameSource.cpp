@@ -6,7 +6,7 @@
 // fn_71001bd5a8.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU224.h"
@@ -86,9 +86,9 @@ struct UnkFramePair {
     }
 };
 
-// The resource the source reads (base/UnkCountedResource.h): of kind 4, with the frame data at
+// The resource the source reads (base/core/CAsset.h): of kind 4, with the frame data at
 // +0x70.
-struct UnkFrameResource : UnkCountedResource {
+struct UnkFrameResource : base::core::CAsset {
     u8 pad_0x58[0x18];
     void* field_0x70;
     u32 field_0x78;

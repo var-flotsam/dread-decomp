@@ -6,15 +6,15 @@
 #include "base/snd/UnkSound.h"
 #include "game/CPositionalSoundComponent.h"
 #include "game/UnkComponent.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-static inline UnkSound* GetSound_l14b930(const UnkSoundHandle* handle) {
+static inline UnkSound* GetSound_l14b930(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -35,7 +35,7 @@ struct UnkPositionalSound_l14b930 {
     u8 unk_0x48[8];
     CFilePathStrId paths[4];  // 0x50
     u8 unk_0x70[0x18];
-    UnkSoundHandle handles[2];  // 0x88
+    base::snd::SoundHandle handles[2];  // 0x88
     u8 unk_0xa8[8];
     CStrId field_0xb0;
     u8 unk_0xb8[4];

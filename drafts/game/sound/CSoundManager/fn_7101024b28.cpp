@@ -12,14 +12,14 @@
 #include "game/UnkTU2647.h"
 #include "game/sound/CSoundManager.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkSoundObject_b50;
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSoundObject_b50* object;
     s64 serial;
 };
@@ -55,14 +55,14 @@ inline u32 PlayIndex_l024b28(const UnkSoundManager_l024b28& manager, u32 index) 
 }
 
 // The sound a handle names while it is still the one the handle was made for.
-inline UnkSoundObject_b50* GetSoundObject_l024b28(const UnkSoundHandle* handle) {
+inline UnkSoundObject_b50* GetSoundObject_l024b28(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->serial != -1 && handle->ref->serial == handle->serial)
         return handle->ref->object;
     return nullptr;
 }
 
 // Starts the described sound; a positioned preset plays at `pos`, unless it is muted (field_0x5c5).
-inline UnkSoundHandle Start_l024b28(const UnkAudioPreset_l024b28* preset, UnkInlineSoundDesc& sound,
+inline base::snd::SoundHandle Start_l024b28(const UnkAudioPreset_l024b28* preset, UnkInlineSoundDesc& sound,
                                     const f32* pos) {
     if (preset->field_0x574) {
         if (preset->field_0x5c5)
@@ -74,7 +74,7 @@ inline UnkSoundHandle Start_l024b28(const UnkAudioPreset_l024b28* preset, UnkInl
     return fn_71001080b0(g_unk_7101d4d820, reinterpret_cast<const UnkSoundRequest_b50*>(&sound));
 }
 
-UnkSoundHandle fn_7101024b28(UnkDropTarget* self, void* record, void* source, void* a, u32 b) {
+base::snd::SoundHandle fn_7101024b28(UnkDropTarget* self, void* record, void* source, void* a, u32 b) {
     const UnkSoundSource_l024b28* sound_source = static_cast<const UnkSoundSource_l024b28*>(record);
     const f32* pos = static_cast<const f32*>(source);
     UnkAudioPreset_l024b28* preset = nullptr;
@@ -92,7 +92,7 @@ UnkSoundHandle fn_7101024b28(UnkDropTarget* self, void* record, void* source, vo
     fn_7101037bc0(reinterpret_cast<UnkSoundDef*>(preset), &sound,
                   static_cast<f32*>(a), index);
 
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     if (sound.path.data == &g_file_path_pool->empty && preset->field_0x5a8 > 0.0f) {
         handle = g_unk_7108b6c460;
     } else {

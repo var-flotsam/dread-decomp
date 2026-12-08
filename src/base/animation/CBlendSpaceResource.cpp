@@ -108,7 +108,7 @@ void fn_7100fc3320(const UnkParseContext* ctx, const CType* type) {
 
 #include <string.h>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
@@ -130,7 +130,7 @@ extern UnkParseCallbacks g_unk_7101d4cde8 __attribute__((visibility("hidden")));
 // The resource registry and its lookup (as src/base/core/CAssetLink.cpp declares them).
 struct UnkRegistry_7100d92158;
 struct UnkAssetResRef {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
     ~UnkAssetResRef() {
         if (ptr && --ptr->ref_count == 0)
             fn_710001737c(ptr);
@@ -154,7 +154,7 @@ static inline bool Parse(UnkFileReader* reader, UnkReadTarget* target) {
 struct UnkBlendSpaceAnim {
     u64 field_0x0;
     CFilePathStrId path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 };
 
 struct UnkBlendSpace {
@@ -176,18 +176,18 @@ struct UnkAnimIds {
 static inline void Resolve(UnkBlendSpaceAnim* a, UnkAssetResRef& found) {
     // The resource, kept (counted) only when it is an asset.
     UnkAssetResRef kept{nullptr};
-    if (UnkCountedResource* r = found.ptr) {
+    if (base::core::CAsset* r = found.ptr) {
         auto* obj = reinterpret_cast<UnkBlendSpace*>(r);
         if (fn_710009d50c(obj->vf_0x0(), reinterpret_cast<const CType*>(fn_7100016894()))) {
             ++r->ref_count;
             kept.ptr = r;
         }
     }
-    UnkCountedResource* res = kept.ptr;
+    base::core::CAsset* res = kept.ptr;
     if (a->resource != res) {
         if (res)
             ++res->ref_count;
-        if (UnkCountedResource* old = a->resource) {
+        if (base::core::CAsset* old = a->resource) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
         }
@@ -244,12 +244,12 @@ bool fn_710000af7c(UnkBlendSpace* self) {
                 if (blend) {
                     UnkAnimIds ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4c138), a->path};
                     UnkAssetResRef found = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0,
-                                                         reinterpret_cast<const UnkStrIdPathPair*>(&ids), true, nullptr);
+                                                         reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
                     Resolve(a, found);
                 } else {
                     UnkAnimIds ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4b418), a->path};
                     UnkAssetResRef found = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0,
-                                                         reinterpret_cast<const UnkStrIdPathPair*>(&ids), true, nullptr);
+                                                         reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
                     Resolve(a, found);
                 }
             }

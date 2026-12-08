@@ -111,7 +111,7 @@ struct UnkMapSound_lb40740 {
     UnkPlayingSound_ovb0074* Playback() const { return reinterpret_cast<UnkPlayingSound_ovb0074*>(Get()); }
     UnkInterp_7100105d34* Interp() const { return reinterpret_cast<UnkInterp_7100105d34*>(Get()); }
     void Play(UnkEnumType* event, void* owner) {
-        UnkSoundHandle handle = fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(event), owner);
+        base::snd::SoundHandle handle = fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(event), owner);
         ref = reinterpret_cast<UnkSoundRef_lb40740*>(handle.ref);
         serial = handle.serial;
     }

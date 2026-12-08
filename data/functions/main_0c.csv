@@ -5616,7 +5616,7 @@ address,size,name,name_source,subsystem,status
 0x7100cba8ec,388,CCharClassFadeOutEvent::refl_InitClass,reflection,game/characters,O
 0x7100cbaa70,4,fn_7100cbaa70,unknown,game/characters?,O
 0x7100cbaa74,36,fn_7100cbaa74,unknown,game/characters?,O
-0x7100cbaa98,80,fn_7100cbaa98,unknown,game/characters?,U
+0x7100cbaa98,80,fn_7100cbaa98,unknown,game/characters?,O
 0x7100cbaae8,28,fn_7100cbaae8,unknown,game/characters?,O
 0x7100cbab04,12,CCharClassFadeOutEvent::refl_Equals,reflection,game/characters,O
 0x7100cbab10,8,CCharClassFadeOutEvent::refl_Hash,reflection,game/characters,O

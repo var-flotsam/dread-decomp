@@ -1,7 +1,7 @@
 // CChozoRobotSoldierCannonShotAttack's unit: once (until g_unk_71726cb9c0 is set), restarts the owner's
 // main track with a mode-2 send, samples its aim action's "DC_Shot" bone into g_unk_71726cb9c8 and sends the
 // track's own action back at the time it had. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

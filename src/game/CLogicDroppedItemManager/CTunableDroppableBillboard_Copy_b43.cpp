@@ -2,7 +2,7 @@
 // of a billboard description: three words and a block of plain values, then three entries of a name, a
 // file path and a counted resource reference (taken from the other's when it has one). Names and
 // layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -13,12 +13,12 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkBillboardRes_b43a3 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkBillboardRes_b43a3(const UnkBillboardRes_b43a3& other) : ptr(nullptr) {
-        if (UnkCountedResource* p = other.ptr) {
+        if (base::core::CAsset* p = other.ptr) {
             ++p->ref_count;
-            if (UnkCountedResource* old = ptr) {
+            if (base::core::CAsset* old = ptr) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }
