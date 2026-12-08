@@ -16,7 +16,6 @@
 struct UnkInterp_7100105d34;
 
 struct UnkActor;
-struct UnkStrIdPathPair;
 
 namespace base::snd { struct SoundHandle; }
 struct UnkEntityWithSound;

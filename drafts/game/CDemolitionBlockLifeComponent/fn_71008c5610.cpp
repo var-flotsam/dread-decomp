@@ -16,7 +16,6 @@ using base::global::CStrId;
 
 struct UnkActor;
 struct UnkEntityWithSound;
-struct UnkStrIdPathPair;
 
 struct UnkDemolitionCollider_l8c5610 {
     u8 pad_0x0[0x6a];

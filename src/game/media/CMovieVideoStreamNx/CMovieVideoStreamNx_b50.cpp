@@ -40,7 +40,6 @@ struct UnkMovieVideoStreamNx2_b50 {
 };
 
 struct UnkGraphicsSystem;
-struct UnkCountedResource;
 struct UnkPlayer;
 void fn_7100224bcc(UnkPlayer* owner, void* texture);
 void* fn_7100224b00(UnkPlayer* owner, s32 width, s32 height);

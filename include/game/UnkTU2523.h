@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/SoundHandle.h"
+#include "base/UnkStrIdPathPair.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -26,7 +27,6 @@ struct UnkKraidCreatureVec;
 struct UnkPlayer;
 struct UnkShipRechargeEntity_b49a4;
 namespace base::snd { struct SoundHandle; }
-struct UnkStrIdPathPair;
 struct UnkWeakTarget;
 void* fn_7100d7842c(void* self);
 UnkKraidCreatureVec fn_7100d7be08(void* actor);

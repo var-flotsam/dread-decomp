@@ -3,6 +3,7 @@
 // CSoundManager: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2646,
 // 0x710101facc-0x710102cba4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
@@ -10,7 +11,6 @@
 struct UnkSoundOwned_b0038;
 struct UnkAudioPreset_b0038;
 namespace base::snd { struct SoundHandle; }
-struct UnkStrIdPathPair;
 struct UnkDropPlayer_ovb0208;
 struct UnkDropTarget;
 base::snd::SoundHandle fn_7101024b28(UnkDropTarget* self, void* record, void* source, void* a, u32 b);

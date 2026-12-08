@@ -14,7 +14,6 @@
 #include "types.h"
 
 struct UnkIdPair;
-struct UnkStrIdPathPair;
 struct UnkDropTarget;
 namespace base::snd { struct SoundSlot; }
 

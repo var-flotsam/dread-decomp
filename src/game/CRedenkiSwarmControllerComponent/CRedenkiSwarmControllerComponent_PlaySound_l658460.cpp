@@ -14,7 +14,6 @@ using base::global::CRntVector;
 using base::global::StringPoolEntry;
 
 struct UnkEntityWithSound;
-struct UnkStrIdPathPair;
 
 // The player's sound call (src/game/CEntity_2.cpp), as called here: with flags last.
 using UnkPlayAtFn_l658460 = base::snd::SoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);

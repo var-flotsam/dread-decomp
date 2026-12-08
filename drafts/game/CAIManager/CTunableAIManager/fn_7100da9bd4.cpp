@@ -22,9 +22,11 @@
 using base::global::CStrId;
 
 struct UnkSceneMap_lc93ff8;
-struct UnkCountedResource;
+namespace base::core {
+class CAsset;
+}  // namespace base::core
 struct UnkSceneObject_lc93ff8;
-UnkSceneObject_lc93ff8* fn_7100c93ff8(UnkSceneMap_lc93ff8* map, UnkCountedResource* resource,
+UnkSceneObject_lc93ff8* fn_7100c93ff8(UnkSceneMap_lc93ff8* map, base::core::CAsset* resource,
                                       UnkSceneObject_lc93ff8** out, const void* arg);
 
 // From src/game/UnkUnit224/fn_710019db08.cpp (the same definition).
