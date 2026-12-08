@@ -325,11 +325,6 @@ void fn_7100e2ebf4(void* self_, void* item_, void* arg_, u32 flags) {
     }
 }
 
-inline UnkGameManagerIdTable& IdTable_ovb0208() {
-    static UnkGameManagerIdTable s_table;
-    return s_table;
-}
-
 struct UnkDropPlayerSub2_ovb0208 {
     u8 pad_0x0[0x2a8];
     void* field_0x2a8;
@@ -370,7 +365,7 @@ void fn_7100e2e9b0(void* self_, void* item_, void* arg_, u32 flags) {
             fn_7101023f04(g_unk_7101d47318, self->entry, player, nullptr, 0);
     }
     UnkDropPlayerSub2_ovb0208* player = reinterpret_cast<UnkDropPlayerSub2_ovb0208*>(fn_7100dec788(g_unk_7101d47310));
-    void* r = fn_7100bab1e8(player->field_0x2a8, reinterpret_cast<u8*>(&IdTable_ovb0208()) + 0x4c0);
+    void* r = fn_7100bab1e8(player->field_0x2a8, &GameManagerIdTable().field_0x4c0);
     if (r)
         fn_710084f8c4(r);
 }

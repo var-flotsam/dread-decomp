@@ -23,11 +23,6 @@
 
 using base::global::CStrId;
 
-inline CStrId* FlagName_ovb0124() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return &s_table.field_0x8f0;
-}
-
 struct UnkPatrolOwner_ovb0124 {
     u8 pad_0x0[0x1138];
     f32 field_0x1138;
@@ -113,11 +108,11 @@ void CInFuryPatrolAction_ClearFlagsAndReleaseListener(UnkPatrolAction_ovb0124* s
     bool value = false;
     if (UnkPatrolOwner_ovb0124* owner = self->owner) {
         CBlackboard* blackboard = &owner->blackboard;
-        CStrId* name = FlagName_ovb0124();
+        CStrId* name = &GameManagerIdTable().field_0x8f0;
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, g_unk_71726b7cb8)) {
             bool found = fn_710006d11c(section, name, &value);
             if (value && found) {
-                CStrId* name2 = FlagName_ovb0124();
+                CStrId* name2 = &GameManagerIdTable().field_0x8f0;
                 bool cleared = false;
                 if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
                     if (!blackboard->field_0xe8) {
@@ -149,14 +144,14 @@ static inline void TakeFlag_ovb0124(UnkPatrolAction_ovb0124* self, UnkPatrolOwne
     if (!owner)
         return;
     CBlackboard* blackboard = &owner->blackboard;
-    CStrId* name = FlagName_ovb0124();
+    CStrId* name = &GameManagerIdTable().field_0x8f0;
     CBlackboard::CSection* section = fn_7101047270(blackboard, g_unk_71726b7cb8);
     if (!section)
         return;
     bool found = fn_710006d11c(section, name, &value);
     if (!value || !found)
         return;
-    CStrId* name2 = FlagName_ovb0124();
+    CStrId* name2 = &GameManagerIdTable().field_0x8f0;
     bool cleared = false;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {

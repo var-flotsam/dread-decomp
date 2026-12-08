@@ -266,10 +266,7 @@ void fn_71009a2060(UnkHangState_l9a2060* self) {
                 if (self->movement->field_0x7e4) {
                     req.params.id = GameManagerIdTable().field_0x1570.data->Key();
                 } else if (turn) {
-                    // Slot 0x21a0 of the table, not named in its header yet.
-                    req.params.id = reinterpret_cast<const base::global::CStrId&>(
-                                        GameManagerIdTable().pad_0x20f8[0x21a0 - 0x20f8])
-                                        .data->Key();
+                    req.params.id = GameManagerIdTable().field_0x21a0.data->Key();
                 } else {
                     req.params.id = GameManagerIdTable().field_0xff8.data->Key();
                     req.params.desc = reinterpret_cast<const UnkHangDesc_l9a2060&>(g_action_blend_time_zero);

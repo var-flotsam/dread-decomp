@@ -127,8 +127,7 @@ static const u64 kAimHash = 0x56FFAA4887B8E2E8;
 static const u64 kHoldHash = 0x46CB3337BFED7326;
 
 inline const CStrId& DefaultAimId_c9a818() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return *reinterpret_cast<const CStrId*>(s_table.pad_0xd88);  // the slot at 0xd88
+    return GameManagerIdTable().field_0xd88;
 }
 
 // The time of the playing track of class `cls`, or `fallback` without one.

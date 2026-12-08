@@ -107,12 +107,12 @@ struct UnkOwner_71010e2278 {
     u8 field_0x1a8[0x8];
 
     template <class T>
-    inline T* Create(u32 key, UnkArg1_71010e2278* a1,
+    inline T* Create(CStrId UnkGameManagerIdTable::*name, UnkArg1_71010e2278* a1,
                      UnkArg2_71010e2278* a2) {
         T* s = new (AllocateObject(sizeof(T), 5)) T;
         if (s)
             s->vf_0x18();
-        s->Init(this, &Key(key), a1, a2, field_0xe4, field_0xe8, field_0x48);
+        s->Init(this, &(GameManagerIdTable().*name), a1, a2, field_0xe4, field_0xe8, field_0x48);
         return s;
     }
 
@@ -148,41 +148,41 @@ void CCameraComponent_CreateSceneObjectAndControllers(UnkOwner_71010e2278* self,
     self->field_0xd8.z = z;
     fn_7100219bb4(g_unk_7101d47300, self->scene, 0);
 
-    auto* first = self->Create<UnkState_7100934724>(0x17e0, a1, a2);
+    auto* first = self->Create<UnkState_7100934724>(&UnkGameManagerIdTable::field_0x17e0, a1, a2);
     first->SetField26c(85.0f);
     self->Add(first);
-    self->Add(self->Create<UnkState_71010f06bc>(0x1cf0, a1, a2));
-    self->Add(self->Create<UnkState_71010ef0ec>(0x1080, a1, a2));
-    self->Add(self->Create<UnkState_71009ca94c>(0x1c08, a1, a2));
-    self->Add(self->Create<UnkState_71010e81e8>(0x7c8, a1, a2));
-    self->Add(self->Create<UnkState_7100a20b10>(0x22a8, a1, a2));
-    self->Add(self->Create<UnkState_71009278cc>(0x1780, a1, a2));
-    self->Add(self->Create<UnkState_71007d324c>(0xee8, a1, a2));
-    self->Add(self->Create<UnkState_710074ef00>(0x998, a1, a2));
-    self->Add(self->Create<UnkState_71007af56c>(0xd78, a1, a2));
+    self->Add(self->Create<UnkState_71010f06bc>(&UnkGameManagerIdTable::field_0x1cf0, a1, a2));
+    self->Add(self->Create<UnkState_71010ef0ec>(&UnkGameManagerIdTable::field_0x1080, a1, a2));
+    self->Add(self->Create<UnkState_71009ca94c>(&UnkGameManagerIdTable::field_0x1c08, a1, a2));
+    self->Add(self->Create<UnkState_71010e81e8>(&UnkGameManagerIdTable::field_0x7c8, a1, a2));
+    self->Add(self->Create<UnkState_7100a20b10>(&UnkGameManagerIdTable::field_0x22a8, a1, a2));
+    self->Add(self->Create<UnkState_71009278cc>(&UnkGameManagerIdTable::field_0x1780, a1, a2));
+    self->Add(self->Create<UnkState_71007d324c>(&UnkGameManagerIdTable::field_0xee8, a1, a2));
+    self->Add(self->Create<UnkState_710074ef00>(&UnkGameManagerIdTable::field_0x998, a1, a2));
+    self->Add(self->Create<UnkState_71007af56c>(&UnkGameManagerIdTable::field_0xd78, a1, a2));
     {
-        auto* s = self->Create<UnkState_7100722124>(0x868, a1, a2);
+        auto* s = self->Create<UnkState_7100722124>(&UnkGameManagerIdTable::field_0x868, a1, a2);
         // Shares the first state's handle, creating it if needed.
         SetRef(s->Field228(), Handle(first));
         self->Add(s);
     }
-    self->Add(self->Create<UnkState_71009d63bc>(0x1d30, a1, a2));
-    self->Add(self->Create<UnkState_71007e5dc0>(0x17e8, a1, a2));
+    self->Add(self->Create<UnkState_71009d63bc>(&UnkGameManagerIdTable::field_0x1d30, a1, a2));
+    self->Add(self->Create<UnkState_71007e5dc0>(&UnkGameManagerIdTable::field_0x17e8, a1, a2));
     {
-        auto* s = self->Create<UnkState_71007977dc>(0x17f0, a1, a2);
+        auto* s = self->Create<UnkState_71007977dc>(&UnkGameManagerIdTable::field_0x17f0, a1, a2);
         s->SetField1d8(3);
         self->Add(s);
     }
     {
-        auto* s = self->Create<UnkState_71007977dc>(0x17f8, a1, a2);
+        auto* s = self->Create<UnkState_71007977dc>(&UnkGameManagerIdTable::field_0x17f8, a1, a2);
         s->SetField1d8(1);
         self->Add(s);
     }
     {
-        auto* s = self->Create<UnkState_71007977dc>(0x1800, a1, a2);
+        auto* s = self->Create<UnkState_71007977dc>(&UnkGameManagerIdTable::field_0x1800, a1, a2);
         s->SetField1d8(2);
         self->Add(s);
     }
-    self->Add(self->Create<UnkState_710086e7c8>(0x1380, a1, a2));
-    self->Add(self->Create<UnkState_7100797cac>(0xc10, a1, a2));
+    self->Add(self->Create<UnkState_710086e7c8>(&UnkGameManagerIdTable::field_0x1380, a1, a2));
+    self->Add(self->Create<UnkState_7100797cac>(&UnkGameManagerIdTable::field_0xc10, a1, a2));
 }

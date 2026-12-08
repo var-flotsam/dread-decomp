@@ -19,11 +19,6 @@ void fn_7100016c44(void* self, const void* other);
 struct UnkPathIdTable_710103c4e8;
 void fn_7101036a9c(UnkPathIdTable_710103c4e8* self);
 
-inline const UnkGameManagerIdTable& PresetIds_l036fb8() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table;
-}
-
 // A pair of values (a range, as far as the defaults tell).
 struct UnkPresetRange_l036fb8 {
     f32 min;
@@ -75,7 +70,7 @@ void fn_7101036fb8(void* value, const void* arg) {
     const auto* other = static_cast<const UnkAudioPreset_l036fb8*>(arg);
     fn_7100016c44(self, other);
     self->vtable = g_unk_7101cac748 + 0x10;
-    new (&self->id_a) CStrId(PresetIds_l036fb8().field_0x14e0);
+    new (&self->id_a) CStrId(GameManagerIdTable().field_0x14e0);
     new (&self->id_b) CStrId(base::global::CStrId::Empty());
     fn_7101036a9c(reinterpret_cast<UnkPathIdTable_710103c4e8*>(self->items));
     new (&self->settings) UnkPresetSettings_l036fb8;
@@ -120,7 +115,7 @@ void fn_7101041d34(void* value, const void* arg) {
     auto* self = static_cast<UnkAudioPreset_l036fb8*>(value);
     fn_7100016ad8(self);
     self->vtable = g_unk_7101cac748 + 0x10;
-    new (&self->id_a) CStrId(PresetIds_l036fb8().field_0x14e0);
+    new (&self->id_a) CStrId(GameManagerIdTable().field_0x14e0);
     new (&self->id_b) CStrId(base::global::CStrId::Empty());
     fn_7101036a9c(reinterpret_cast<UnkPathIdTable_710103c4e8*>(self->items));
     new (&self->settings) UnkPresetSettings_l036fb8;
@@ -132,7 +127,7 @@ void fn_710103693c(void* value, UnkNoArg) {
     auto* self = static_cast<UnkAudioPreset_l036fb8*>(value);
     fn_7100016ad8(self);
     self->vtable = g_unk_7101cac748 + 0x10;
-    new (&self->id_a) CStrId(PresetIds_l036fb8().field_0x14e0);
+    new (&self->id_a) CStrId(GameManagerIdTable().field_0x14e0);
     new (&self->id_b) CStrId(base::global::CStrId::Empty());
     fn_7101036a9c(reinterpret_cast<UnkPathIdTable_710103c4e8*>(self->items));
     new (&self->settings) UnkPresetSettings_l036fb8;

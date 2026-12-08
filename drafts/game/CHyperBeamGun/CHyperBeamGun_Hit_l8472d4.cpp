@@ -146,12 +146,9 @@ struct UnkHyperBeamGun_l8472d4 {
 
 u32 fn_7100867f38(UnkHyperBeamGun_l8472d4* self);
 
-// The id of the model matrix asked for: the game's id table's slot at +0xd58 (the table's header has no
-// member there yet).
+// The id of the model matrix asked for: the game's id table's slot at +0xd58.
 inline u64 MatrixKey_l8472d4() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    const base::global::CStrId* id = reinterpret_cast<const base::global::CStrId*>(&s_table.pad_0xd48[0x10]);
-    return static_cast<const StringPoolEntry*>(id->data)->Key();
+    return static_cast<const StringPoolEntry*>(GameManagerIdTable().field_0xd58.data)->Key();
 }
 
 void fn_71008472d4(UnkHyperBeamGun_l8472d4* self, UnkBeamHit_l8472d4* hit, void* arg, const UnkVec3_l8472d4* point,

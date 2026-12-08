@@ -150,10 +150,9 @@ struct UnkQuery_l28a764 {
 __attribute__((visibility("hidden"))) extern bool g_unk_71726a47e8;
 __attribute__((visibility("hidden"))) extern base::global::CRntVector<UnkWeakRef_l28a764> g_unk_71726a4828;
 
-// The id of the AI component in the game manager's id table. Needs `u64 field_0x6c0;` in
-// UnkGameManagerIdTable (include/game/UnkGameManagerIdTable.h), which does not name it yet.
+// The id of the AI component in the game manager's id table (the callee reads the slot as a u64).
 static inline const u64* AIComponentId() {
-    return &GameManagerIdTable().field_0x6c0;
+    return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x6c0);
 }
 
 static inline bool Contains(const base::global::CRntVector<UnkNavResRef_b64a2>& list, const UnkSpawnDefRef_b52& def) {

@@ -146,15 +146,11 @@ bool fn_7101190fa4(UnkMainMenu_ovb0186* self, void* arg) {
 
 // Two string ids of the id table (game/UnkGameManagerIdTable.h), at +0x1cb0 and +0x1cb8, name the entries
 // the lookup tells apart.
-inline UnkGameManagerIdTable* IdTable_ovb0186() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return &s_table;
-}
 
 // Takes a reference on the name (an untyped store: the table's pointer is read again after it).
 #define NAME_OF(slot)                                                           \
     ({                                                                          \
-        UnkGameManagerIdTable* table = IdTable_ovb0186();                       \
+        UnkGameManagerIdTable* table = &GameManagerIdTable();                   \
         StringPoolEntry* entry = table->slot.data;                              \
         u32 count = entry->reads + 1;                                           \
         entry->reads = count;                                                   \

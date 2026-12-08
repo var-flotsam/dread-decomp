@@ -2,7 +2,6 @@
 // entry. With a model already shown, its resource is swapped for the entry's (nothing when the
 // path is the same); otherwise a model is created on the component's layer, scaled and placed by
 // one of its bones. Names and layouts are placeholders.
-// Needs UnkGameManagerIdTable::field_0xd18 (a CStrId at 0xd18; tested with build/lean/scratch/UnkGameManagerIdTable.h).
 #include "game/UnkGameManagerIdTable.h"
 #include "base/UnkCloneCalls.h"
 #include "base/core/CAsset.h"

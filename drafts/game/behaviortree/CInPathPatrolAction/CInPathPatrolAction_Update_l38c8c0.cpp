@@ -31,7 +31,7 @@ struct UnkPatrolAI_l38c8c0 {
 
     // Plays `anim` from its start, with the table's default key.
     bool Play(const CStrId* anim) {
-        const CStrId& slot = *reinterpret_cast<const CStrId*>(&GameManagerIdTable().pad_0x1000[0xc0]);
+        const CStrId& slot = GameManagerIdTable().field_0x10c0;
         u64 key = slot.data->Key();
         u32 flags = 0;
         return fn_7101110964(reinterpret_cast<UnkInPathPatrolAI_l38ce9c*>(this), anim,

@@ -62,24 +62,24 @@ static inline void ShowPart(UnkModelUpdater_l171fcc* self, const char* name, boo
 u32 fn_7101171fcc(UnkModelUpdater_ovb0032* updater, UnkProp* p) {
     // This handler's view of the updater.
     UnkModelUpdater_l171fcc* self = reinterpret_cast<UnkModelUpdater_l171fcc*>(updater);
-    if (Is(p, Key(0x2018))) {
+    if (Is(p, GameManagerIdTable().field_0x2018)) {
         s32 layer = -1;
         CRntFile_Read(reinterpret_cast<CRntFile*>(p->stream), &layer, 4, 1);
         self->layer = layer;
         return true;
     }
-    if (Is(p, Key(0x2000))) {
+    if (Is(p, GameManagerIdTable().field_0x2000)) {
         const char* name;
         CRntFile_ReadCString(p->stream, &name);
         self->name_hash = StringCrc64(name, __builtin_strlen(name));
         return true;
     }
-    if (Is(p, Key(0x1668))) {
+    if (Is(p, GameManagerIdTable().field_0x1668)) {
         auto* stream = reinterpret_cast<UnkHashStream_0x38*>(p->stream);
         CRntFile_Seek(reinterpret_cast<CRntFile*>(p->stream), fn_710007c1a4(stream), 0);
         return self->model != nullptr;
     }
-    if (Is(p, Key(0x20c0))) {
+    if (Is(p, GameManagerIdTable().field_0x20c0)) {
         // Shows one of the parts named <prefix><first> to <prefix><last>, picked at random.
         s32 first;
         s32 last;
@@ -109,13 +109,13 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* updater, UnkProp* p) {
         }
         return true;
     }
-    if (Is(p, Key(0x2060))) {
+    if (Is(p, GameManagerIdTable().field_0x2060)) {
         bool visible;
         CRntFile_ReadFormat(p->stream, "b", &visible);
         fn_71009f19b0(self, visible);
         return true;
     }
-    if (Is(p, Key(0x2030))) {
+    if (Is(p, GameManagerIdTable().field_0x2030)) {
         bool a;
         bool b;
         CRntFile_ReadFormat(p->stream, "bb", &a, &b);
@@ -125,7 +125,7 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* updater, UnkProp* p) {
         self->model->slots->field_0x35d = b;
         return true;
     }
-    if (Is(p, Key(0x1fb0)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1fb0) && p->set) {
         f32 radius = -1.0f;
         base::math::Vector3 center(0.0f, 0.0f, 0.0f);
         CRntFile_ReadFormat(p->stream, "ffff", &radius, &center.x, &center.y, &center.z);
@@ -139,7 +139,7 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* updater, UnkProp* p) {
         }
         return true;
     }
-    if (Is(p, Key(0x2040)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x2040) && p->set) {
         CRntFile_ReadFormat(p->stream, "b", &self->field_0x158);
         return true;
     }

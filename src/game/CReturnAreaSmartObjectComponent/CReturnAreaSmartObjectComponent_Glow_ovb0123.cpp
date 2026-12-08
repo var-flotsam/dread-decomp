@@ -21,11 +21,6 @@ using base::global::CStrId;
 struct UnkPlayer;
 struct UnkKraidGrab_b57a4;
 
-inline UnkGameManagerIdTable& ReturnAreaIdTable() {
-    static UnkGameManagerIdTable s_table;
-    return s_table;
-}
-
 // The grab request handed to the player's grabber (as CUnlockAreaSmartObjectComponent's).
 struct UnkReturnAreaGrab_ovb0123 {
     u8 pad_0x0[0x10];
@@ -60,10 +55,10 @@ void fn_7100a0610c(UnkReturnAreaSmartObject_ovb0123* self, f32 time, u32 which, 
     u64 key;
     switch (which) {
     case 0:
-        key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(ReturnAreaIdTable().field_0x18f0.data)->key;
+        key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(GameManagerIdTable().field_0x18f0.data)->key;
         break;
     case 1:
-        key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(ReturnAreaIdTable().field_0x18e8.data)->key;
+        key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(GameManagerIdTable().field_0x18e8.data)->key;
         break;
     default:
         key = static_cast<u64>(-1);
@@ -97,7 +92,7 @@ void fn_7100a05ec8(UnkReturnAreaSmartObject_ovb0123* self) {
     if (!model)
         return;
     CColor4F color(1.0f, 1.0f, 1.0f, 1.0f);
-    u64 key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(ReturnAreaIdTable().field_0x18e8.data)->key;
+    u64 key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(GameManagerIdTable().field_0x18e8.data)->key;
     fn_71001c2bac(model->slots, key, 0, &color, 1);
     f32 missing = 1.0f - color.a;
     if (!(missing + 0.001f >= 0.0f) || !(missing - 0.001f <= 0.0f))

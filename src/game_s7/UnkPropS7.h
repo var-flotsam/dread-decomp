@@ -8,6 +8,7 @@
 
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU56.h"
 
 namespace unk_prop {
@@ -45,24 +46,7 @@ struct UnkProp {
     bool set;  // true: store the stream's value in the object; false: write the value out
 };
 
-// The id table (the function-local static that fn_7100031894 constructs). It needs a size:
-// with an empty type, Clang treats a store through any pointer as unable to reach a key, and
-// the key's pointer is not reloaded.
-struct UnkIdTable {
-    u8 unk_0x0[0x2800];
-    UnkIdTable();  // fn_7100031894
-    ~UnkIdTable();
-};
-
-inline UnkIdTable& IdTable() {
-    static UnkIdTable s_table;
-    return s_table;
-}
-
-// The key at `offset` in the id table.
-inline const CStrId& Key(u32 offset) {
-    return *reinterpret_cast<const CStrId*>(IdTable().unk_0x0 + offset);
-}
+// The keys are slots of the id table, GameManagerIdTable() (game/UnkGameManagerIdTable.h).
 
 inline UnkKeyName* KeyName(const CStrId& key) {
     return reinterpret_cast<UnkKeyName*>(key.data);

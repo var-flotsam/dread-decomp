@@ -22,9 +22,9 @@ struct UnkMultiModelUpdater_l93881c;
 struct UnkMultiModel_l93852c;
 
 u32 CMultiModelUpdaterComponent_ReadProperty(UnkMultiModelUpdater_l93881c* self, UnkProp* p) {
-    if (Is(p, Key(0x1668)))
+    if (Is(p, GameManagerIdTable().field_0x1668))
         return true;
-    if (!Is(p, Key(0x690)))
+    if (!Is(p, GameManagerIdTable().field_0x690))
         // The base model updater's handler.
         return fn_7101171fcc(reinterpret_cast<UnkModelUpdater_ovb0032*>(self), p);
     CRntFile* file = reinterpret_cast<CRntFile*>(p->stream);

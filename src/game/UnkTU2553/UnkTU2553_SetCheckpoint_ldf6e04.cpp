@@ -17,11 +17,6 @@
 
 using base::global::CStrId;
 
-inline const CStrId& SectionId_ldf6e04() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return *reinterpret_cast<const CStrId*>(s_table.pad_0x0 + 0x1bd0);
-}
-
 static inline const CGameBBPropID& DefId_ldf6e04(UnkPropertyEx<>& def) {
     CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
@@ -43,7 +38,7 @@ static inline void SetString_ldf6e04(CBlackboard* blackboard, const CStrId& sect
 }
 
 void fn_7100df6e04(UnkGameManager* self, void* level, void* scenario, void* start) {
-    CStrId section = SectionId_ldf6e04();
+    CStrId section = GameManagerIdTable().field_0x1bd0;
     CBlackboard* blackboard = &self->field_0x968;
     SetString_ldf6e04(blackboard, section, g_unk_71727599d0, level);
     SetString_ldf6e04(blackboard, section, g_unk_7172759a10, scenario);

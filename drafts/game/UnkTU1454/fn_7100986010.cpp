@@ -221,9 +221,9 @@ static inline f32 Clamp(f32 v, const f32& lo, const f32& hi) {
     return lo >= v ? lo : (hi <= v ? hi : v);
 }
 
-// The id table's slot at 0x21a0 (no member yet).
+// The id table's slot at 0x21a0.
 static inline const CStrId& TurnIdSlot_21a0() {
-    return *reinterpret_cast<const CStrId*>(&GameManagerIdTable().pad_0x20f8[0x21a0 - 0x20f8]);
+    return GameManagerIdTable().field_0x21a0;
 }
 
 void fn_7100986010(UnkTurnSelf_l986010* self, UnkTurnObject_l986010* object, UnkReflValue* value) {

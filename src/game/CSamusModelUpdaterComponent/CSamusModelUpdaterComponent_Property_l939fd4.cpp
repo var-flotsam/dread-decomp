@@ -19,7 +19,7 @@ struct UnkSamusModelUpdater_l939fd4 {
 };
 
 u32 CSamusModelUpdaterComponent_ReadProperty(UnkSamusModelUpdater_l939fd4* self, UnkProp* p) {
-    if (!Is(p, Key(0x1ff8)))
+    if (!Is(p, GameManagerIdTable().field_0x1ff8))
         return CMultiModelUpdaterComponent_ReadProperty(reinterpret_cast<UnkMultiModelUpdater_l93881c*>(self), p);
     {
         const char* name;

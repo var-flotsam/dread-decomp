@@ -42,16 +42,16 @@ struct UnkPickableItem_9cf8f8 {
 u32 fn_71009cd1b4(UnkPickableItem_9cf8f8* self, UnkProp* p);
 
 u32 CPickableItemComponent_GetSetProperty(UnkPickableItem_9cf8f8* self, UnkProp* p) {
-    if (Is(p, Key(0x1198)) && !p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1198) && !p->set) {
         CRntFile_Seek(reinterpret_cast<CRntFile*>(p->stream), 0, 0);
         const char* text = self->NameText().data;
         return CRntFile_WriteFormat(p->stream, "s", text ? text : "") != 0;
     }
-    if (Is(p, Key(0x1190)) && !p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1190) && !p->set) {
         CRntFile_Seek(reinterpret_cast<CRntFile*>(p->stream), 0, 0);
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->field_0xa8) != 0;
     }
-    if (p->set && Is(p, Key(0x1658)))
+    if (p->set && Is(p, GameManagerIdTable().field_0x1658))
         return CRntFile_ReadFormat(p->stream, "f", &self->field_0x50) != 0;
     return fn_71009cd1b4(self, p);
 }

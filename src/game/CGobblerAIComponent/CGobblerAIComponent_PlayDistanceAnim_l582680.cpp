@@ -25,8 +25,7 @@ struct UnkGobblerAI_l582680 {
 
 // The request's id: the game's id table's slot at +0xc80.
 inline u64 RequestHash_l582680() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return static_cast<const StringPoolEntry*>(s_table.field_0xc80.data)->Key();
+    return static_cast<const StringPoolEntry*>(GameManagerIdTable().field_0xc80.data)->Key();
 }
 
 static inline void Send_l582680(void* animation, u64 hash, const void* desc, base::reflection::UnkReflTypeIdArg* mode,
