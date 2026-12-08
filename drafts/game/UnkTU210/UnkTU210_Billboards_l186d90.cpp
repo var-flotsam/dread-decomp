@@ -68,9 +68,9 @@ void fn_710016fa84(UnkEmitter_l186d90* self, const base::math::Vector3* dir, con
                    base::math::Vector3* up, base::math::Vector3* right);
 
 void fn_7100186d90(UnkEmitter_l186d90* self, const base::math::Vector3* direction) {
+    UnkQuad_l186d90* quads = static_cast<UnkQuad_l186d90*>(g_unk_716e34c3d0);
     base::math::Vector3 up(0.0f, 0.0f, 0.0f);
     base::math::Vector3 right(0.0f, 0.0f, 0.0f);
-    UnkQuad_l186d90* quads = static_cast<UnkQuad_l186d90*>(g_unk_716e34c3d0);
     base::math::Vector3 dir = *direction;
 
     if (!self->world_space) {
@@ -84,26 +84,21 @@ void fn_7100186d90(UnkEmitter_l186d90* self, const base::math::Vector3* directio
 
     fn_710016fa84(self, &dir, &self->field_0x90.value, &up, &right);
 
-    u32 count = self->count;
-    if (count == 0)
-        return;
-
     s32 flags = self->flags;
-    f32 sizeX = self->size.x;
-    f32 sizeY = self->size.y;
-    f32 sumX = sizeX * (f32)(flags & 2);
-    f32 sumY = sizeY * (f32)(flags & 2);
-    f32 prodX = sizeX * (f32)(flags & 1);
-    f32 prodY = sizeY * (f32)(flags & 1);
+    f32 sumX = (flags & 2) * self->size.x;
+    f32 sumY = self->size.y * (flags & 2);
+    f32 prodX = self->size.x * (flags & 1);
+    f32 prodY = self->size.y * (flags & 1);
 
-    for (u32 i = 0; i < count; i++) {
+    // The exit counts the particles left down to zero while i indexes them.
+    for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
         u32 particle = indices[i];
+        const base::math::Vector3& center = self->position.data[particle];
         const base::math::Vector3* a = self->field_0xb8.At(particle);
         const base::math::Vector3* b = self->field_0xe0.At(particle);
-        const base::math::Vector3& center = self->position.data[particle];
-        f32 width = sumX * (a->x + b->x) + prodX * (a->x * b->x);
         f32 height = sumY * (a->y + b->y) + prodY * (a->y * b->y);
+        f32 width = sumX * (a->x + b->x) + prodX * (a->x * b->x);
         f32 rx = right.x * width;
         f32 ry = width * right.y;
         f32 rz = width * right.z;
