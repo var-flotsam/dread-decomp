@@ -116,7 +116,6 @@ _EXTERN = re.compile(r"\bextern\s*$")
 _INLINE_NAMESPACE = re.compile(r"\binline\s+namespace\b[^;{}]*$")
 # A name a type, an enumeration or a namespace is given (its last part), for the tree's index of where each is.
 _DECLARED = re.compile(r"\b(?:struct|class|union|enum|namespace)\s+(?:\w+\s*::\s*)*(\w+)")
-_ALIAS = re.compile(r"\bnamespace\s+(\w+)\s*=\s*((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;")
 # The relations that carry a family name to another name (family): a class head with a base clause (group 1 the
 # head's names, group 2 its bases), a `using` alias, a typedef, a namespace alias, a macro.
 _REL_BASES = re.compile(r"\b(?:struct|class)\b([^;{}]*?)(?<!:):(?!:)([^;{}]*)\{")
@@ -416,10 +415,16 @@ def _relations(code: str) -> list[tuple[frozenset[str], frozenset[str], bool]]:
     return [r for r in out if r[0] and r[1]]
 
 
-def _directive_spaces(code: str, scopes: Scopes) -> set[str]:
-    """The names of the namespaces of the text that hold a `using namespace` (lookup through them goes on)."""
-    return {p for m in _DIRECTIVE.finditer(code) for i in scopes.chain(m.start())
-            if scopes.regions[i][2] == "namespace" for p in _parts(scopes.regions[i][3])}
+def _directive_relations(code: str, scopes: Scopes) -> list[tuple[frozenset[str], frozenset[str], bool]]:
+    """A relation of each `using namespace T` inside a namespace S: lookup in S finds what T holds, so S joins
+    the family when T's name does."""
+    out = []
+    for m in _DIRECTIVE.finditer(code):
+        spaces = frozenset(p for i in scopes.chain(m.start()) if scopes.regions[i][2] == "namespace"
+                           for p in _parts(scopes.regions[i][3]) if p != ANONYMOUS)
+        if spaces:
+            out.append((spaces, frozenset(_parts(m.group(1))), False))
+    return out
 
 
 def _macro_named(code: str, scopes: Scopes, s: str, macros, calls=None):
@@ -468,7 +473,7 @@ def family(code: str, scopes: Scopes, qualified: str, tree) -> frozenset[str]:
         seeds |= _holders(_macro_named(code, scopes, s, macros), qualified)
     if not base and not seeds:
         return base   # no nested namesake anywhere: no family
-    rel = _relations(code)
+    rel = _relations(code) + (_directive_relations(code, scopes) if "using" in code else [])
     if seeds <= base and not any(not n <= base and (w & base or (m and s in w)) for n, w, m in rel):
         return base
     return _closure(base | seeds, (tree.relations() if tree is not None else []) + rel, s)
@@ -476,8 +481,8 @@ def family(code: str, scopes: Scopes, qualified: str, tree) -> frozenset[str]:
 
 def undecided(code: str, scopes: Scopes, qualified: str, tree) -> bool:
     """Whether the text is undecided for the listed class (module docstring): its family is not empty, and the
-    text spells a family name, or has a `using namespace` of a name not provably unrelated (a family name, a
-    namespace alias, a namespace that itself holds a `using namespace`)."""
+    text spells a family name, or has a `using namespace` of one (a namespace alias of a holder, or a namespace
+    whose own `using namespace` leads to one, is in the family through its relation)."""
     fam = family(code, scopes, qualified, tree)
     if not fam:
         return False
@@ -487,15 +492,11 @@ def undecided(code: str, scopes: Scopes, qualified: str, tree) -> bool:
 
 
 def _open_directives(code: str, scopes: Scopes, fam: frozenset[str], tree) -> list[re.Match]:
-    """The text's `using namespace` directives of a name not provably unrelated to the family: a family name, a
-    namespace alias (the text's or the tree's), or a namespace that itself holds a `using namespace`."""
-    directives = list(_DIRECTIVE.finditer(code))
-    if not directives or not fam:
+    """The text's `using namespace` directives that name a family name (`fam`: this text's family, which takes in
+    namespace aliases of a holder and namespaces whose own directive leads to one, from the tree and the text)."""
+    if not fam:
         return []
-    unknown = set(fam) | {m.group(1) for m in _ALIAS.finditer(code)} | _directive_spaces(code, scopes)
-    if tree is not None:
-        unknown |= tree.aliases() | tree.directive_spaces()
-    return [m for m in directives if set(_parts(m.group(1))) & unknown]
+    return [m for m in _DIRECTIVE.finditer(code) if set(_parts(m.group(1))) & fam]
 
 
 def _rooted(chain: str) -> bool:
@@ -581,10 +582,8 @@ class Hierarchy:
         self._derives: dict[tuple[str, str, str, int], bool] = {}
         self._declared: dict[str, list[str]] = {}   # {name: files that may give a type or namespace that name}
         self._scoped: dict[str, frozenset[str]] = {}
-        self._aliases: set[str] = set()   # the names the tree gives a namespace alias (`namespace G = game;`)
         self._relations: list | None = None   # what carries a family name to another name (_relations)
         self._keyed: list[str] = []   # the files that may hold a relation
-        self._directive_spaces: set[str] = set()   # namespaces that hold a `using namespace`
         self._family: dict[str, frozenset[str]] = {}
         self._macros: set[str] = set()   # the tree's function-like macros
         self._calls: dict[str, set[str]] = {}   # {an upper-case name called like a macro: the files that do}
@@ -608,8 +607,6 @@ class Hierarchy:
                     if not any(k in text for k in ("struct", "class", "using", "typedef", "define", "namespace")):
                         continue
                     code = strip(text.replace("\r\n", "\n"))
-                    if "namespace" in text:
-                        self._aliases.update(a for a, _ in _ALIAS.findall(code))
                     if "struct" in text or "class" in text:
                         self._unparsed |= _unparsed(code)
                     self._keyed.append(rel)
@@ -620,8 +617,8 @@ class Hierarchy:
         return self._where
 
     def _scan(self):
-        """The relations and the namespaces that hold a directive, read on first need: only a class with a
-        nested namesake needs them."""
+        """The relations (_relations, _directive_relations), read on first need: only a class with a nested
+        namesake needs them."""
         if self._relations is None:
             self._index()
             self._relations = []
@@ -629,14 +626,7 @@ class Hierarchy:
                 code = strip((self.root / rel).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n"))
                 self._relations += _relations(code)
                 if "using" in code and "namespace" in code and _DIRECTIVE.search(code):
-                    self._directive_spaces |= _directive_spaces(code, Scopes(code))
-
-    def aliases(self) -> frozenset[str]:
-        """The names the tree gives a namespace alias."""
-        self._index()
-        if not isinstance(self._aliases, frozenset):
-            self._aliases = frozenset(self._aliases)
-        return self._aliases
+                    self._relations += _directive_relations(code, Scopes(code))
 
     def relations(self) -> list:
         """The tree's relations that carry a family name to other names (_relations)."""
@@ -647,11 +637,6 @@ class Hierarchy:
         """The tree's function-like macros."""
         self._index()
         return self._macros
-
-    def directive_spaces(self) -> set[str]:
-        """The names of the tree's namespaces that hold a `using namespace`."""
-        self._scan()
-        return self._directive_spaces
 
     def family(self, qualified: str) -> frozenset[str]:
         """The listed class's family over the tree (module docstring)."""
