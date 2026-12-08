@@ -245,6 +245,7 @@ generated,unresolved,27372
 0x71003f3c6c,unresolved,2
 0x71003f4d28,unresolved,17
 0x71003f7034,unresolved,40
+0x71003f7488,unresolved,18
 0x71003f775c,unresolved,10
 0x71003fc8f4,unresolved,20
 0x71003fd320,unresolved,20
@@ -275,6 +276,7 @@ generated,unresolved,27372
 0x710042995c,unresolved,5
 0x7100429d10,unresolved,10
 0x710042cb8c,unresolved,8
+0x710042d88c,unresolved,18
 0x710042f13c,unresolved,28
 0x710042f570,unresolved,8
 0x71004321a0,unresolved,15
@@ -298,6 +300,7 @@ generated,unresolved,27372
 0x7100448b30,unresolved,4
 0x71004495a8,unresolved,4
 0x710044a540,unresolved,8
+0x710044a790,unresolved,8
 0x710044b264,unresolved,10
 0x710044e264,unresolved,4
 0x710045043c,unresolved,8
@@ -309,6 +312,7 @@ generated,unresolved,27372
 0x7100456ac0,unresolved,4
 0x710045a754,unresolved,10
 0x710045b780,unresolved,10
+0x710045c5e8,unresolved,8
 0x7100466a1c,unresolved,10
 0x7100466fd8,unresolved,15
 0x7100468c94,unresolved,8
@@ -674,6 +678,7 @@ generated,unresolved,27372
 0x710079479c,unresolved,16
 0x7100797234,unresolved,8
 0x71007a5b3c,unresolved,16
+0x71007a63fc,unresolved,4
 0x71007a8eec,unresolved,3
 0x71007a9e60,unresolved,2
 0x71007aa1d0,unresolved,4
@@ -723,6 +728,7 @@ generated,unresolved,27372
 0x7100826634,unresolved,8
 0x710082bec4,unresolved,8
 0x710082ccec,unresolved,1
+0x710082e5ec,unresolved,8
 0x7100830d38,unresolved,4
 0x7100831aa0,unresolved,8
 0x7100833a58,unresolved,5
@@ -1279,6 +1285,7 @@ generated,unresolved,27372
 0x7100fc8024,unresolved,4
 0x7100fc9084,unresolved,4
 0x7100fd16ec,unresolved,15
+0x7100fd8404,unresolved,7
 0x7100fed7b0,unresolved,4
 0x7100fed9dc,unresolved,4
 0x7100feee0c,unresolved,4
@@ -1382,6 +1389,7 @@ generated,unresolved,27372
 0x710113dbb4,unresolved,12
 0x710113eb5c,unresolved,10
 0x710113ee18,unresolved,18
+0x71011403b0,unresolved,5
 0x71011406cc,unresolved,8
 0x710114112c,unresolved,4
 0x71011415f4,unresolved,32
@@ -1416,6 +1424,8 @@ generated,unresolved,27372
 0x71011823a4,unresolved,15
 0x7101184028,unresolved,10
 0x71011849c8,unresolved,2
+0x7101187f44,unresolved,8
+0x710118ba9c,unresolved,20
 0x710118cdfc,unresolved,34
 0x7101190890,unresolved,5
 0x7101192664,unresolved,5

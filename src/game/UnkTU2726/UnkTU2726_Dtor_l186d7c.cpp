@@ -6,7 +6,9 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2725.h"
+#include "game/UnkTU2726.h"
 #include "game/UnkTU39.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -16,9 +18,6 @@ using base::global::CRntString;
 extern void* g_unk_7101cb50f8[];
 // The two render items the in-game menu shows on layer 2.
 __attribute__((visibility("hidden"))) extern UnkItemBase_71011a91c4* g_unk_7172a0b8f0[2];
-
-void fn_7101187e2c();
-void fn_7100e02984(UnkGameManager* manager);
 
 // A callback registered with a deferred set: unregistered when destroyed.
 struct UnkIngameCallback_l186d7c {

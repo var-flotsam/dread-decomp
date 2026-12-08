@@ -1388,7 +1388,7 @@ address,size,name,name_source,subsystem,status
 0x7100b33f90,28,fn_7100b33f90,unknown,gui?,O
 0x7100b33fac,68,fn_7100b33fac,unknown,gui?,O
 0x7100b33ff0,68,fn_7100b33ff0,unknown,gui?,O
-0x7100b34034,360,fn_7100b34034,unknown,gui?,U
+0x7100b34034,360,fn_7100b34034,unknown,gui?,O
 0x7100b341a0,140,fn_7100b341a0,unknown,gui?,O
 0x7100b3422c,4,GUI::CMainMenu::refl_AddAttributes,reflection,gui,O
 0x7100b34230,244,GUI::CMainMenu::refl_GetClass,reflection,gui,O
@@ -2012,7 +2012,7 @@ address,size,name,name_source,subsystem,status
 0x7100b61484,488,fn_7100b61484,unknown,gui?,O
 0x7100b6166c,4,fn_7100b6166c,unknown,gui?,O
 0x7100b61670,216,fn_7100b61670,unknown,gui?,O
-0x7100b61748,620,fn_7100b61748,unknown,gui?,U
+0x7100b61748,620,fn_7100b61748,unknown,gui?,O
 0x7100b619b4,344,fn_7100b619b4,unknown,gui?,O
 0x7100b61b0c,360,fn_7100b61b0c,unknown,gui?,O
 0x7100b61c74,252,fn_7100b61c74,unknown,gui?,O
@@ -3004,7 +3004,7 @@ address,size,name,name_source,subsystem,status
 0x7100b91030,896,fn_7100b91030,unknown,unknown,m
 0x7100b913b0,4,fn_7100b913b0,unknown,unknown,O
 0x7100b913b4,1124,fn_7100b913b4,unknown,audio?,U
-0x7100b91818,776,fn_7100b91818,unknown,audio?,U
+0x7100b91818,776,fn_7100b91818,unknown,audio?,m
 0x7100b91b20,280,fn_7100b91b20,unknown,unknown,O
 0x7100b91c38,688,fn_7100b91c38,unknown,unknown,O
 0x7100b91ee8,760,fn_7100b91ee8,unknown,unknown,U

@@ -15,6 +15,7 @@
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CDropLayout.h"
 #include "game/CInventoryComponent.h"
+#include "game/CMissileBaseGun.h"
 #include "game/CPickable.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkGameManager.h"
@@ -335,7 +336,6 @@ struct UnkDropPlayerSub2_ovb0208 {
 };
 void* fn_71006eb3a8(void* h);
 void* fn_7100bab1e8(void* owner, void* key);
-void fn_710084f8c4(void* arg);
 
 struct UnkDropManager4_ovb0208 {
     u8 pad_0x0[0xa098];

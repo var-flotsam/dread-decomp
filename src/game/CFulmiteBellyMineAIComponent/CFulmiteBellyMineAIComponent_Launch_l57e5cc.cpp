@@ -5,13 +5,11 @@
 
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "game/CFulmiteBellyMineAIComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkBellyMineAI_A3_b64;
-void fn_710057ec5c(UnkBellyMineAI_A3_b64* self, u64 hash);
 
 struct UnkBellyMineOwner_l57e5cc {
     u8 pad_0x0[0x1d8];

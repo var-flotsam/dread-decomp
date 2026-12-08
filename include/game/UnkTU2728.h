@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "types.h"
 void fn_7101192628(void* self);
+void fn_7101192a4c(void* self);

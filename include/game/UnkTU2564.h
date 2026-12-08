@@ -113,3 +113,4 @@ extern base::global::CStrId g_unk_71727c82a0;
 extern base::global::CStrId g_unk_71727c82a8;
 extern base::global::CStrId g_unk_71727c82b0;
 extern base::global::CStrId g_unk_71727c82b8;
+extern base::global::CStrId g_unk_71727c8318;

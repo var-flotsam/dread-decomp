@@ -7,3 +7,4 @@
 
 struct UnkPlacedObj;
 bool fn_710118a8d0(UnkPlacedObj* placed);
+void fn_7101187e2c();

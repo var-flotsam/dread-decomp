@@ -176,7 +176,6 @@ void fn_7100015c70(const UnkStartupSettings* settings, CFilePathStrId root);
 void fn_71010c2050(u32* a, u32* b, bool* c, bool* d);
 void fn_71002182c0(const UnkRenderSetup* setup, const CFilePathStrId* root);
 // The flag is passed as 1; the callee stores and passes on 1 whatever it gets.
-void fn_7100218a1c(UnkRenderManager* self, bool flag);
 // Among other things, ends the console's start-up logo (nn::oe::FinishStartupLogo,
 // port/runtime/include/nn/oe.h).
 void fn_7100adfb20(const UnkStartupFlags* flags, CFilePathStrId root);
