@@ -2305,7 +2305,7 @@ address,size,name,name_source,subsystem,status
 0x71011a2e1c,56,fn_71011a2e1c,unknown,game/world?,O
 0x71011a2e54,360,CScenario_FindNearestNonDebugActorToPoint,inferred,game/world?,O
 0x71011a2fbc,20,fn_71011a2fbc,unknown,game/world?,O
-0x71011a2fd0,592,fn_71011a2fd0,unknown,game/world?,U
+0x71011a2fd0,592,fn_71011a2fd0,unknown,game/world?,O
 0x71011a3220,20,fn_71011a3220,unknown,game/world?,O
 0x71011a3234,164,fn_71011a3234,unknown,game/world?,O
 0x71011a32d8,668,fn_71011a32d8,unknown,game/world?,U
@@ -2585,9 +2585,9 @@ address,size,name,name_source,subsystem,status
 0x71011b80b8,84,fn_71011b80b8,unknown,unknown,O
 0x71011b810c,84,fn_71011b810c,unknown,gui?,O
 0x71011b8160,84,fn_71011b8160,unknown,gui?,O
-0x71011b81b4,400,fn_71011b81b4,unknown,script/bindings?,U
+0x71011b81b4,400,fn_71011b81b4,unknown,script/bindings?,O
 0x71011b8344,300,fn_71011b8344,unknown,gui?,O
-0x71011b8470,396,fn_71011b8470,unknown,gui?,U
+0x71011b8470,396,fn_71011b8470,unknown,gui?,m
 0x71011b85fc,296,fn_71011b85fc,unknown,unknown,O
 0x71011b8724,108,fn_71011b8724,unknown,gui?,O
 0x71011b8790,156,fn_71011b8790,unknown,gui?,O
@@ -2715,7 +2715,7 @@ address,size,name,name_source,subsystem,status
 0x71011bd218,32,fn_71011bd218,unknown,gui?,O
 0x71011bd238,72,fn_71011bd238,unknown,gui?,O
 0x71011bd280,312,fn_71011bd280,unknown,gui?,O
-0x71011bd3b8,328,fn_71011bd3b8,unknown,gui?,U
+0x71011bd3b8,328,fn_71011bd3b8,unknown,gui?,O
 0x71011bd500,696,fn_71011bd500,unknown,gui?,U
 0x71011bd7b8,320,fn_71011bd7b8,unknown,gui?,O
 0x71011bd900,760,fn_71011bd900,unknown,gui?,O

@@ -8,13 +8,13 @@
 #include "game/CCollisionComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2510.h"
 #include "types.h"
 
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
 
 struct UnkTracker_71008618cc;
-void fn_7100d59994(UnkTracker_71008618cc* self, ReflectedObject* collider);
 void fn_7100d5a304(UnkTracker_71008618cc* self, ReflectedObject* group);
 
 struct UnkStruct_71008618cc;

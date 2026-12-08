@@ -23,7 +23,6 @@
 using base::reflection::ReflectedObject;
 
 struct UnkEmmyChaseAction3_ovb0001;
-bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self);
 struct UnkEmmyAI3_ovb0001;
 struct UnkEmmy811;
 void fn_71005480dc(UnkEmmy811* self, s32 phase);

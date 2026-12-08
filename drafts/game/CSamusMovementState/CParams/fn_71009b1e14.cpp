@@ -7,7 +7,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -16,7 +16,7 @@ using base::global::CStrId;
 extern "C" int rand();
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_717273caf0;
 

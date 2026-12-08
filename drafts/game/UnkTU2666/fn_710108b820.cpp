@@ -7,7 +7,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "../../../src/game_aca57c/UnkBufferString.h"
 
@@ -21,7 +21,7 @@ using base::global::StrIdBase;
 extern void* g_unk_7101a1b750[];
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 // A string id built from a string's text (fn_7100000850), released when it goes.
 struct UnkTextId_l08b820 {

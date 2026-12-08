@@ -12,14 +12,14 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU1376.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::color::CColor4F;
 using base::global::CFilePathStrId;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 struct UnkInterp_7100105d34;
 extern CColor4F g_unk_7172731404[3];
 
@@ -64,8 +64,8 @@ struct UnkDoorLife_l8d3e44 {
     u8 pad_0x6a4[0x6b8 - 0x6a4];
     CColor4F colours[3];  // 0x6b8
     u8 pad_0x6e8[0xac8 - 0x6e8];
-    UnkSoundHandle sound_a;  // 0xac8
-    UnkSoundHandle sound_b;  // 0xad8
+    base::snd::SoundHandle sound_a;  // 0xac8
+    base::snd::SoundHandle sound_b;  // 0xad8
 
     // The component's virtual handlers (vtable slots 0x1d8 to 0x1e8).
     bool vf_0x1d8(UnkDoorTouch_l8d3e44* touch) {
@@ -92,7 +92,7 @@ static inline void SetPosition(UnkInlineSoundDesc& desc, const UnkDoorLife_l8d3e
 }
 
 // Fades the sound the handle refers to when it still plays; starts the description otherwise.
-static inline void PlayOrFade(UnkDoorLife_l8d3e44* self, UnkSoundHandle* handle, UnkSoundDesc* desc) {
+static inline void PlayOrFade(UnkDoorLife_l8d3e44* self, base::snd::SoundHandle* handle, UnkSoundDesc* desc) {
     UnkDoorSound_l8d3e44* view = reinterpret_cast<UnkDoorSound_l8d3e44*>(handle);
     if (view->Playing()) {
         fn_71001059f0(view->ref->sound, 0.2f);

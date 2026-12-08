@@ -9,7 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -18,7 +18,7 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 struct UnkDamageTrigger_b0119;
 void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg, void* arg2);
 void* fn_7100d8efc0(void* manager, const CStrId* name);
@@ -93,7 +93,7 @@ struct UnkSoundRefView_la23b80 {
     s64 serial;
 };
 
-static inline bool IsPlaying(const UnkSoundHandle& handle) {
+static inline bool IsPlaying(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_la23b80* ref = reinterpret_cast<const UnkSoundRefView_la23b80*>(handle.ref);
     return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
 }
@@ -116,7 +116,7 @@ struct UnkFreezeRoom_la23b80 {
     s32 field_0x9b8;
     u8 pad_0x9bc[0xc20 - 0x9bc];
     CFilePathStrId enter_path;  // 0xc20
-    UnkSoundHandle enter_sound;  // 0xc28
+    base::snd::SoundHandle enter_sound;  // 0xc28
     CStrId environment;          // 0xc38
     u8 pad_0xc40[0x8];
     bool has_environment;  // 0xc48

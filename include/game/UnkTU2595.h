@@ -9,3 +9,5 @@
 struct UnkSingleton2595_b49a6;
 extern UnkSingleton2595_b49a6* g_unk_71729dc210;
 extern base::global::CRntString g_unk_71729dc240 __attribute__((visibility("hidden")));
+extern char g_unk_7101caa6d8[];
+extern char g_unk_7101caa840[];

@@ -9,7 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -17,7 +17,7 @@ using base::reflection::ReflectedObject;
 
 // As src/game/CAudioComponent/CAudioComponent_Sounds_ovb0015.cpp has them.
 struct UnkSoundObject_b50;
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSoundObject_b50* object;
     s64 serial;
 };
@@ -28,7 +28,7 @@ struct UnkStruct_710071faf4;
 void fn_710071faf4(UnkStruct_710071faf4* self, const UnkStruct_710071faf4* other);
 
 // The sound object a slot's handle names while it is current.
-static inline UnkSoundObject_b50* Resolve(const UnkSoundHandle& handle) {
+static inline UnkSoundObject_b50* Resolve(const base::snd::SoundHandle& handle) {
     if (!handle.ref || handle.ref->serial != handle.serial || handle.serial == -1)
         return nullptr;
     return handle.ref->object;
@@ -39,7 +39,7 @@ struct UnkAudioSound_l71da58 {
     u8 pad_0x0[0x20];
     base::UnkPooledString name;  // 0x20
     u8 pad_0x28[0x78 - 0x28];
-    UnkSoundHandle handle;  // 0x78
+    base::snd::SoundHandle handle;  // 0x78
     u8 pad_0x88[0xb0 - 0x88];
     f32 field_0xb0;
     u8 pad_0xb4[0xc4 - 0xb4];

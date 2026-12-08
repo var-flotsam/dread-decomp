@@ -27,8 +27,8 @@
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-#include "game/sound/UnkSoundHandle.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 
 using base::global::CStrId;
 
@@ -45,7 +45,7 @@ struct UnkSaveCallback_ovb0118 {
 struct UnkGuiComposition_ovb0090;
 struct UnkMapCallback_ovb0090;
 
-inline UnkSound* UnkSoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
+inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
 
 struct UnkShipRechargeEntity_b49a4;
 
@@ -74,7 +74,7 @@ struct UnkSaveStation_ovb0118 {
     u8 pad_0x38[0xb0];
     WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x450];
-    UnkSoundHandle sound;  // 0x540
+    base::snd::SoundHandle sound;  // 0x540
 };
 
 extern const u64 g_unk_710164b5c0;

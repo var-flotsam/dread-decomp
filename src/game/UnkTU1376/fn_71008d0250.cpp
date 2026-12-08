@@ -14,7 +14,7 @@
 #include "game/UnkTU1376.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU39.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 #include "../../game_s2/UnkSpitSend.h"
@@ -65,7 +65,7 @@ struct UnkDoorLife_l8d0250 {
     u8 pad_0x7c5[0x9f8 - 0x7c5];
     UnkDoorConfig_l8d0250* config;  // 0x9f8
     u8 pad_0xa00[0xac8 - 0xa00];
-    UnkSoundHandle sounds[2];  // 0xac8
+    base::snd::SoundHandle sounds[2];  // 0xac8
     u8 pad_0xae8[2];
     bool field_0xaea;
     bool field_0xaeb;

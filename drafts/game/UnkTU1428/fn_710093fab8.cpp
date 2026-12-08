@@ -4,7 +4,7 @@
 // placeholders.
 #include "base/math/CVector.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -21,12 +21,12 @@ struct UnkRollSound_93fab8 {
 };
 
 // The sound manager's reference block of a handle.
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkRollSound_93fab8* sound;
     s64 serial;
 };
 
-inline UnkRollSound_93fab8* SoundOf_93fab8(const UnkSoundHandle& handle) {
+inline UnkRollSound_93fab8* SoundOf_93fab8(const base::snd::SoundHandle& handle) {
     if (handle.ref && handle.ref->serial == handle.serial && handle.serial != -1)
         return handle.ref->sound;
     return nullptr;
@@ -48,18 +48,18 @@ struct UnkMorphBallMovement_93fab8 {
     u8 pad_0x38[0x2250];
     u32 mode;  // 0x2288
     u8 pad_0x228c[0x94];
-    UnkSoundHandle sound_default;  // 0x2320
-    UnkSoundHandle sound_mode2;    // 0x2330
+    base::snd::SoundHandle sound_default;  // 0x2320
+    base::snd::SoundHandle sound_mode2;    // 0x2330
     u8 pad_0x2340[0x10];
-    UnkSoundHandle sound_mode4;      // 0x2350
-    UnkSoundHandle sound_mode4_alt;  // 0x2360
+    base::snd::SoundHandle sound_mode4;      // 0x2350
+    base::snd::SoundHandle sound_mode4_alt;  // 0x2360
     u8 pad_0x2370[0x1dc];
     bool use_alt;  // 0x254c
 };
 static_assert(__builtin_offsetof(UnkMorphBallMovement_93fab8, use_alt) == 0x254c, "use_alt");
 
 // Stops the handle's sound with a fade (the definition is generated: src/lifted/).
-void fn_7100d7c558(UnkRollSoundOwner_93fab8* owner, UnkSoundHandle* handle, f32 fade, f32 delay);
+void fn_7100d7c558(UnkRollSoundOwner_93fab8* owner, base::snd::SoundHandle* handle, f32 fade, f32 delay);
 // Moves the sound to a position (the definition is generated: src/lifted/).
 void fn_7100105ebc(UnkRollSound_93fab8* sound, const CVector3D& position);
 
@@ -71,7 +71,7 @@ static inline f32 Clamp(f32 v, f32 min, f32 max) {
 }
 
 void fn_710093fab8(UnkMorphBallMovement_93fab8* self, f32 dt, bool rolling) {
-    UnkSoundHandle handle = g_unk_7108b6c460;
+    base::snd::SoundHandle handle = g_unk_7108b6c460;
     switch (self->mode) {
     case 4:
         handle = !self->use_alt ? self->sound_mode4 : self->sound_mode4_alt;

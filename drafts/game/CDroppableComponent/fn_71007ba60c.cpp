@@ -9,13 +9,13 @@
 #include "game/CComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "game/UnkXformNode.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 struct UnkDropHolder_l7ba60c {
@@ -67,7 +67,7 @@ struct UnkDroppable_l7ba60c {
     f32 fleeDir[3];  // 0x64
     f32 fleeSpeed;  // 0x70
     u8 pad_0x74[4];
-    UnkSoundHandle sound;  // 0x78
+    base::snd::SoundHandle sound;  // 0x78
     u8 pad_0x88[0x18];
     UnkDropHolder_l7ba60c* holder;  // 0xa0
 
@@ -81,7 +81,7 @@ UnkDropPlayerItem_l7ba60c* fn_71007bad34(UnkPlayer* player);
 void fn_71009ce294(void* target, UnkPlayer* player);
 extern UnkDropTunables_l7ba60c g_unk_717271ab10;
 
-static inline UnkSound* GetSound_l7ba60c(const UnkSoundHandle* handle) {
+static inline UnkSound* GetSound_l7ba60c(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;

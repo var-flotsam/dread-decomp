@@ -23,6 +23,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2506.h"
+#include "game/UnkTU2508.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU58.h"
@@ -491,8 +492,6 @@ void fn_7100977cec(UnkProbeMovement_ovb0021* self, UnkHeightOut_c4* out) {
 
 // ----
 
-extern void* g_unk_7101a854c8[];  // CCharacterMovement's vtable (reached through the GOT)
-
 struct UnkMoveSlot_0xb0 {
     u8 data[0xb0];
 };
@@ -500,7 +499,6 @@ struct UnkMoveSlot_0xb0 {
 struct UnkMoveTracker_ovb0021 {
     u8 data[0x8];
 };
-void fn_7100d4c17c(UnkMoveTracker_ovb0021* self);
 void fn_7100d4c190(UnkMoveTracker_ovb0021* self);
 
 struct UnkCharacterMovementFull_ovb0021;

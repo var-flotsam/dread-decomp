@@ -1,5 +1,6 @@
 // CSluggerSpitAttack's unit: runs the aim query fn_71006c1c04 and, when it succeeds or no aim is held
 // yet, keeps its answer (the track, three points and three angles). Names and layouts are placeholders.
+#include "game/CSluggerSpitAttack.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -64,10 +65,6 @@ struct UnkSluggerAim_l6c0e38 {
     f32 field_0xd8;
     f32 field_0xdc;
 };
-
-void fn_71006c1c04(UnkSluggerAim_l6c0e38* self, bool mode, base::math::Vector3* angles, bool* ok,
-                   UnkSluggerAimTrack_l6c0e38* track, base::math::Vector3* p0, base::math::Vector3* p1, f32* f0, f32* f1, base::math::Vector3* p2,
-                   f32* f2, bool flag);
 
 void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* attack, bool mode, base::math::Vector3* angles) {
     auto* self = reinterpret_cast<UnkSluggerAim_l6c0e38*>(attack);

@@ -7,8 +7,10 @@
 #include "base/global/CStrId.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/CClass.h"
+#include "base/global/CFilePathStrId.h"
 #include "types.h"
 
+struct UnkGuiPathCache;
 struct UnkUnit2754Item;
 struct UnkWeakTarget;
 struct UnkButtonTemplate_ovb0108;
@@ -31,3 +33,4 @@ const base::reflection::CType* fn_71011b1d2c();
 UnkGuiDisplayObject* CGUIManager_FindDisplayObjectByPath(UnkGuiRoot* root, const char* const* path);
 extern void* g_unk_7101cb58e8[];  // the base vtable
 UnkUnit2754Item* fn_71011ba1d4(UnkGuiRoot* root, const base::global::CStrId& name);
+void* fn_71011b8470(UnkGuiPathCache* self, const base::global::CFilePathStrId* key);

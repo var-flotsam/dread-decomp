@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityOpticCamouflage.h"
+#include "game/CLifeComponent.h"
 #include "game/CSpecialEnergyComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -16,7 +17,6 @@ struct UnkSpecialEnergyComponent;
 struct UnkLifeValues;
 struct UnkTarget429;
 
-bool CLifeComponent_SubtractLifeAmount(UnkLifeValues* self, f32 amount);
 void CAbilityOpticCamouflage_PulseModelColor(UnkOpticAbility_ovb0059* self, f32 dt);
 
 extern const u64 g_unk_7101648e28;  // the timeline event played when the energy runs out

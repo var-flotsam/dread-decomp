@@ -10,7 +10,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -23,7 +23,7 @@ struct UnkSoundRefView_la89dc0 {
     s64 serial;
 };
 
-static inline void* Playing(const UnkSoundHandle& handle) {
+static inline void* Playing(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_la89dc0* ref = reinterpret_cast<const UnkSoundRefView_la89dc0*>(handle.ref);
     if (ref && ref->serial == handle.serial && handle.serial != -1)
         return ref->sound;
@@ -44,7 +44,7 @@ struct UnkSaveStation_la89dc0 {
     u8 pad_0x38[0xb0];
     WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x450];
-    UnkSoundHandle sound;  // 0x540
+    base::snd::SoundHandle sound;  // 0x540
     u8 pad_0x550[0x8];
     u32 field_0x558;
 
