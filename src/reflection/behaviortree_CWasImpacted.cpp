@@ -44,4 +44,5 @@ struct behaviortree::CWasImpacted::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CWasImpacted, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CWasImpacted::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

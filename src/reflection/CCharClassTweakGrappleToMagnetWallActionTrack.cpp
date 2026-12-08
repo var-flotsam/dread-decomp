@@ -36,3 +36,4 @@ struct CCharClassTweakGrappleToMagnetWallActionTrack::refl_Description : ClassDe
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakGrappleToMagnetWallActionTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassTweakGrappleToMagnetWallActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

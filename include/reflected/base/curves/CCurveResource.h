@@ -26,6 +26,7 @@ public:
     static void refl_Destroy(void* obj);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCurveResource() override;
     std::unique_ptr<base::IBuffer> file_buffer;  // 0x58: the buffer the .bcurv file was loaded into, which the resource owns (the name is inferred)
     base::curves::CurveFile* curves;  // 0x60: the contents of the loaded .bcurv file: its header, the offsets of its curves and the curves (the name is inferred)

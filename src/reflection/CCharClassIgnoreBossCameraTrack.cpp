@@ -36,3 +36,4 @@ struct CCharClassIgnoreBossCameraTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreBossCameraTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreBossCameraTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

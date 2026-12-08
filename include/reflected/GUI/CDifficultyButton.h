@@ -24,6 +24,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDifficultyButton() override;
     u8 pad_0x2a8[0x4];
     s32 iDifficulty;  // 0x2ac

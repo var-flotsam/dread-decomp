@@ -15,8 +15,6 @@
 
 using base::global::CStrId;
 
-const base::reflection::CClass* fn_7100d233f8();  // CCharClassOverrideMeleeCameraFXPresetTrack::refl_GetClass
-
 // The default preset and the default second id of the grab camera.
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726eb478;
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726eb480;

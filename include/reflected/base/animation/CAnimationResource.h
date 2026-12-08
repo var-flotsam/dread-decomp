@@ -27,6 +27,7 @@ public:
     static void refl_Destroy(void* obj);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimationResource() override;
     std::unique_ptr<base::IBuffer> file_buffer;  // 0x58: the buffer the .bcskla file was loaded into, which the resource owns (the name is inferred)
     base::animation::AnimationFile* animation;  // 0x60: the contents of the loaded .bcskla file: its header and its tracks (the name is inferred)

@@ -30,3 +30,4 @@ struct behaviortree::CComposite::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CComposite, behaviortree::CBehavior);
+const base::reflection::CClass* behaviortree::CComposite::refl_GetDynamicClass() const { return refl_GetClass(); }

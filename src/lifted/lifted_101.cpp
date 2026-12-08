@@ -47,14 +47,6 @@ typedef s32 __attribute__((may_alias)) a_s32;
 typedef f32 __attribute__((may_alias)) a_f32;
 typedef f64 __attribute__((may_alias)) a_f64;
 
-namespace callee { char* fn_7101007db0(); }
-namespace h { extern HIDDEN char g_unk_71729f82c0[]; }
-char* fn_710101a31c() {
-    char* r0_0 = callee::fn_7101007db0();
-    char* r1_0 = (char*)h::g_unk_71729f82c0;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100075104(char*); }
 namespace callee { char* fn_7100083c00(char*); }
 char* fn_710101a338(char* p0) {

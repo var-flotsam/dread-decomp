@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraFX_RandShake() override;
     CCameraFX_RandShake();
     base::global::CStrId sFunction = {"", true};  // 0x58

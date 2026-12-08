@@ -44,6 +44,7 @@ struct CQuarentineDoorComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CQuarentineDoorComponent, CEventPropComponent);
+const base::reflection::CClass* CQuarentineDoorComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

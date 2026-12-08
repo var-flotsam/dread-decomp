@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSensorDoorComponent() override;
     f32 fDelayCloseTime;  // 0x58
     f32 fDelayOpenTime;  // 0x5c

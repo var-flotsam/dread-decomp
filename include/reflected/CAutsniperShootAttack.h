@@ -44,6 +44,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAutsniperShootAttack() override;
     u8 pad_0x28[0x12b38];
 };

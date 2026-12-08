@@ -33,6 +33,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSamusMovement() override;
     u8 pad_0x2278[0x3200];
     base::math::CVector3D fFixedRightLegOffsetGoingUp;  // 0x5478

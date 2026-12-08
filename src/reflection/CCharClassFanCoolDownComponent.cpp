@@ -42,6 +42,7 @@ struct CCharClassFanCoolDownComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFanCoolDownComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassFanCoolDownComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CFanCoolDownComponent
 base::reflection::CTypedValue fn_7100880ea4(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -74,3 +75,4 @@ struct CFanCoolDownComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CFanCoolDownComponent, CComponent);
+const base::reflection::CClass* CFanCoolDownComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

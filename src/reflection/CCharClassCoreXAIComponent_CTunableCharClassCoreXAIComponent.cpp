@@ -39,6 +39,7 @@ struct CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_Descr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassCoreXAIComponent
 #pragma GCC diagnostic push
@@ -72,4 +73,5 @@ struct CCharClassCoreXAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCoreXAIComponent, CCharClassBossAIComponent);
+const base::reflection::CClass* CCharClassCoreXAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

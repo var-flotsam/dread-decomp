@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassNoApplyPushActionTrack() override;
 };
 static_assert(sizeof(CCharClassNoApplyPushActionTrack) == 0x18, "CCharClassNoApplyPushActionTrack size");

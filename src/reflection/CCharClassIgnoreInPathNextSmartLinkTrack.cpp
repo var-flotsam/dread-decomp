@@ -36,3 +36,4 @@ struct CCharClassIgnoreInPathNextSmartLinkTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreInPathNextSmartLinkTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreInPathNextSmartLinkTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFireActionBaseTrack() override;
     base::global::CStrId sActionForward;  // 0x38
     base::global::CStrId sActionForwardShort;  // 0x40

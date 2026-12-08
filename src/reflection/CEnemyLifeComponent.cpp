@@ -56,6 +56,7 @@ struct CEnemyLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CEnemyLifeComponent, CCharacterLifeComponent);
+const base::reflection::CClass* CEnemyLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEnemyLifeComponent::CTunableEnemyLifeComponent
 extern bool refl_fields_added asm("g_unk_7172a09b90");
@@ -95,6 +96,7 @@ struct CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_Description : Class
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CEnemyLifeComponent::CTunableEnemyLifeComponent, base::tunable::CTunable);
+const base::reflection::CClass* CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

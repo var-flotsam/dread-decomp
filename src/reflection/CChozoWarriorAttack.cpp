@@ -30,3 +30,4 @@ struct CChozoWarriorAttack::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CChozoWarriorAttack, CAttack);
+const base::reflection::CClass* CChozoWarriorAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

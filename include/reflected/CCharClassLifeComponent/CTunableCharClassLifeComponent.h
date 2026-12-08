@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunableCharClassLifeComponent() override;
     f32 fLifeArachnus;  // 0x24
     f32 fLifeArmadigger;  // 0x28

@@ -37,6 +37,7 @@ struct CAutofocusAimCameraCtrl::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAutofocusAimCameraCtrl, CCameraCtrl);
+const base::reflection::CClass* CAutofocusAimCameraCtrl::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl
 extern bool refl_fields_added asm("g_unk_717270f988");
@@ -100,4 +101,5 @@ struct CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_Description
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl, base::tunable::CTunable);
+const base::reflection::CClass* CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

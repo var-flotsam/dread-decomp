@@ -60,6 +60,7 @@ struct CComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CComponent, CActorComponent);
+const base::reflection::CClass* CComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 void fn_71010c4718();
 void fn_71010c4780();

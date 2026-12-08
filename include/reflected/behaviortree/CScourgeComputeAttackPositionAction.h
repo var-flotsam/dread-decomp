@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScourgeComputeAttackPositionAction() override;
     base::global::CStrId sPos;  // 0x30
     base::global::CStrId sClockwise;  // 0x38

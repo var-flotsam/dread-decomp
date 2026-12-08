@@ -38,3 +38,4 @@ struct CCharClassDoorShieldUnBlockEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassDoorShieldUnBlockEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassDoorShieldUnBlockEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

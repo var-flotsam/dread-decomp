@@ -36,3 +36,4 @@ struct CCharClassIgnorePriorityOfFallOnChangeDirTrack::refl_Description : ClassD
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnorePriorityOfFallOnChangeDirTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnorePriorityOfFallOnChangeDirTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

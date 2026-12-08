@@ -63,6 +63,7 @@ struct CPlayerMovement::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPlayerMovement, CCharacterMovement);
+const base::reflection::CClass* CPlayerMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

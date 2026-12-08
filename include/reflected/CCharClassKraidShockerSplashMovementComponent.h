@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassKraidShockerSplashMovementComponent() override;
 };
 static_assert(sizeof(CCharClassKraidShockerSplashMovementComponent) == 0x138, "CCharClassKraidShockerSplashMovementComponent size");

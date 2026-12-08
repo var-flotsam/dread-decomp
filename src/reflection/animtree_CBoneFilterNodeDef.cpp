@@ -46,3 +46,4 @@ struct animtree::CBoneFilterNodeDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CBoneFilterNodeDef, animtree::CAnimTreeElementDef);
+const base::reflection::CClass* animtree::CBoneFilterNodeDef::refl_GetDynamicClass() const { return refl_GetClass(); }

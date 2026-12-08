@@ -38,3 +38,4 @@ struct CCharClassMagnetSurfaceTransitionCompletedEvent::refl_Description : Class
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMagnetSurfaceTransitionCompletedEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassMagnetSurfaceTransitionCompletedEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

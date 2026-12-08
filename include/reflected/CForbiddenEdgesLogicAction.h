@@ -32,6 +32,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CForbiddenEdgesLogicAction() override;
     CGameLink<CEntity> wpSpawnPoint;  // 0x10
     CGameLink<CActor> wpLogicShape;  // 0x50

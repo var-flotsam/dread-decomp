@@ -61,6 +61,7 @@ struct CAIManager::CTunableAIManager::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAIManager::CTunableAIManager, base::tunable::CTunable);
+const base::reflection::CClass* CAIManager::CTunableAIManager::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

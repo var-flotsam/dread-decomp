@@ -54,6 +54,7 @@ struct base::input::CRumbleManager::CTunableRumbleManager::refl_Description : Cl
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(base::input::CRumbleManager::CTunableRumbleManager, base::tunable::CTunable);
+const base::reflection::CClass* base::input::CRumbleManager::CTunableRumbleManager::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

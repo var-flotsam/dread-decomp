@@ -26,3 +26,4 @@ struct CFulmiteBellyMineMovementComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CFulmiteBellyMineMovementComponent, CProjectileMovement);
+const base::reflection::CClass* CFulmiteBellyMineMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

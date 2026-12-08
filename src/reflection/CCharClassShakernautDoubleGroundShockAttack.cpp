@@ -38,4 +38,5 @@ struct CCharClassShakernautDoubleGroundShockAttack::refl_Description : ClassDesc
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassShakernautDoubleGroundShockAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassShakernautDoubleGroundShockAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

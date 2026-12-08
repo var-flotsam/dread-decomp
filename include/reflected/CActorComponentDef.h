@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActorComponentDef() override;
     base::global::CStrId name;  // 0x8: the component's name in its actor definition (the name is inferred)
     base::global::CStrId type;  // 0x10: the name of the component's class (the name is mercury-engine-data-structures')

@@ -84,3 +84,4 @@ struct GUI::CSprite::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CSprite, GUI::CDisplayObject);
+const base::reflection::CClass* GUI::CSprite::refl_GetDynamicClass() const { return refl_GetClass(); }

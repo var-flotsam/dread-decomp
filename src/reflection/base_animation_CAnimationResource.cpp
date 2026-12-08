@@ -37,3 +37,4 @@ struct base::animation::CAnimationResource::refl_Description : ClassDescription 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(base::animation::CAnimationResource, base::core::CAsset);
+const base::reflection::CClass* base::animation::CAnimationResource::refl_GetDynamicClass() const { return refl_GetClass(); }

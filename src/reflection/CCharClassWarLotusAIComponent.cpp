@@ -36,4 +36,5 @@ struct CCharClassWarLotusAIComponent::refl_Description : ClassDescription {
     static constexpr auto construct = &refl_Construct;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassWarLotusAIComponent, CCharClassBehaviorTreeAIComponent);
+const base::reflection::CClass* CCharClassWarLotusAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

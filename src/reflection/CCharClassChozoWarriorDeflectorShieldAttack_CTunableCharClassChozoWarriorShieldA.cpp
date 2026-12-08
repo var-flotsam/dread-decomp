@@ -56,6 +56,7 @@ struct CCharClassChozoWarriorDeflectorShieldAttack::CTunableCharClassChozoWarrio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorDeflectorShieldAttack::CTunableCharClassChozoWarriorShieldAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassChozoWarriorDeflectorShieldAttack::CTunableCharClassChozoWarriorShieldAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassChozoWarriorDeflectorShieldAttack
@@ -74,3 +75,4 @@ struct CCharClassChozoWarriorDeflectorShieldAttack::refl_Description : ClassDesc
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorDeflectorShieldAttack, CCharClassChozoWarriorAttack);
+const base::reflection::CClass* CCharClassChozoWarriorDeflectorShieldAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

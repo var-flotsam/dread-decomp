@@ -58,6 +58,7 @@ struct CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorX
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassChozoWarriorXUltimateGrabAttack
@@ -80,4 +81,5 @@ struct CCharClassChozoWarriorXUltimateGrabAttack::refl_Description : ClassDescri
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXUltimateGrabAttack, CCharClassChozoWarriorAttack);
+const base::reflection::CClass* CCharClassChozoWarriorXUltimateGrabAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -43,6 +43,7 @@ struct CCharClassMushroomPlatformComponent::refl_Description : ClassDescription 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMushroomPlatformComponent, CCharClassLifeComponent);
+const base::reflection::CClass* CCharClassMushroomPlatformComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CMushroomPlatformComponent
@@ -64,6 +65,7 @@ struct CMushroomPlatformComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CMushroomPlatformComponent, CLifeComponent);
+const base::reflection::CClass* CMushroomPlatformComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

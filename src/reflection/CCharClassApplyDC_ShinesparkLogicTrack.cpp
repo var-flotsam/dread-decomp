@@ -36,3 +36,4 @@ struct CCharClassApplyDC_ShinesparkLogicTrack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassApplyDC_ShinesparkLogicTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassApplyDC_ShinesparkLogicTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

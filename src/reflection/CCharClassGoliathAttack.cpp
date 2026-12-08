@@ -38,6 +38,7 @@ struct CCharClassGoliathAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGoliathAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassGoliathAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassGoliathAttack::CTunableCharClassGoliathAttack
@@ -84,4 +85,5 @@ struct CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_Description
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGoliathAttack::CTunableCharClassGoliathAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

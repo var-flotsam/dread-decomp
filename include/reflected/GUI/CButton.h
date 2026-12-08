@@ -39,6 +39,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CButton() override;
     base::global::CStrId sTopNeighbour;  // 0x230
     base::global::CStrId sBottomNeighbour;  // 0x238

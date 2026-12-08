@@ -34,3 +34,4 @@ struct CCharClassHomingMovement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHomingMovement, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassHomingMovement::refl_GetDynamicClass() const { return refl_GetClass(); }

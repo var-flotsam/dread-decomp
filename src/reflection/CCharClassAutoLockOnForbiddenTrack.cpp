@@ -36,3 +36,4 @@ struct CCharClassAutoLockOnForbiddenTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutoLockOnForbiddenTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassAutoLockOnForbiddenTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

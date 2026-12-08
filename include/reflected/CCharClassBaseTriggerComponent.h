@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBaseTriggerComponent() override;
     // Documented unknown: set to true by the constructors and read nowhere a whole-binary search found (data/documented_unknowns.csv)
     bool field_0x58;  // 0x58

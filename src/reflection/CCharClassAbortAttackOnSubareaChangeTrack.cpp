@@ -36,3 +36,4 @@ struct CCharClassAbortAttackOnSubareaChangeTrack::refl_Description : ClassDescri
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAbortAttackOnSubareaChangeTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassAbortAttackOnSubareaChangeTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

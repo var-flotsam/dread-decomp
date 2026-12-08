@@ -71,6 +71,7 @@ struct CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLav
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCooldownXBossLavaDropsMovementDef
@@ -99,6 +100,7 @@ struct CCooldownXBossLavaDropsMovementDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCooldownXBossLavaDropsMovementDef);
+const base::reflection::CClass* CCooldownXBossLavaDropsMovementDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCooldownXBossLavaDropsDef
@@ -150,6 +152,7 @@ struct CCharClassCooldownXBossLavaDropsAttack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLavaDropsAttack, CCharClassCooldownXBossAttack);
+const base::reflection::CClass* CCharClassCooldownXBossLavaDropsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 const base::reflection::CType* fn_71004acd8c();
 const base::reflection::CType* fn_71004ad458();

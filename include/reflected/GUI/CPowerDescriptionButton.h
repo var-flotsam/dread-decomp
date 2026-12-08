@@ -24,6 +24,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPowerDescriptionButton() override;
     base::global::CRntString sPowerName;  // 0x2a8
     base::global::CRntString sPowerDescription;  // 0x2d8

@@ -38,3 +38,4 @@ struct CCharClassLaunchJumpFXEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLaunchJumpFXEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassLaunchJumpFXEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

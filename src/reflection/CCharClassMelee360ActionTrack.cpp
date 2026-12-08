@@ -36,3 +36,4 @@ struct CCharClassMelee360ActionTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMelee360ActionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassMelee360ActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -48,6 +48,7 @@ struct CCharClassShootActivatorHidrogigaComponent::refl_Description : ClassDescr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassShootActivatorHidrogigaComponent, CCharClassShootActivatorComponent);
+const base::reflection::CClass* CCharClassShootActivatorHidrogigaComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CShootActivatorHidrogigaComponent
 namespace CShootActivatorHidrogigaComponent {

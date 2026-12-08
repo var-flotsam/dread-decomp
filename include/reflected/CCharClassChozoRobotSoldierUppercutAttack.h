@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoRobotSoldierUppercutAttack() override;
     f32 fTraveledMaxDistanceToAddToMaxDistance;  // 0xec
     f32 fDistanceToReachableTarget;  // 0xf0

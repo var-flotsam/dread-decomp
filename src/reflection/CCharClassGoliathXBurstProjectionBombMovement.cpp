@@ -49,4 +49,5 @@ struct CCharClassGoliathXBurstProjectionBombMovement::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGoliathXBurstProjectionBombMovement, CCharClassWeaponMovement);
+const base::reflection::CClass* CCharClassGoliathXBurstProjectionBombMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoCommanderXLifeComponent() override;
     f32 fTimeToWin;  // 0xa4
     f32 fImpactedPlayRate;  // 0xa8

@@ -30,6 +30,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLavaPumpComponent() override;
     CCharClassLavaPumpComponent* lava_pump_def;  // 0x80: the component's definition as a CCharClassLavaPumpComponent, or null when it is not one (the name is inferred, like CGrapplePointComponent's grapple_point_def)
     CAnimationComponent* animation;  // 0x88: the owner's animation component, found by its "ANIMATION" name (the name is inferred)

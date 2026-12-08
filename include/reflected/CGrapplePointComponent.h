@@ -29,6 +29,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGrapplePointComponent() override;
     WeakHandle* attached;  // 0x40: a weak reference to the object whose grapple beam is attached to the point, null while none is (the name is inferred)
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x48: the blackboard ids of the unit's registered properties, as in CActivatableComponent (the name is inferred)

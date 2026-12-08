@@ -38,3 +38,4 @@ struct CCharClassRecalculatePathEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRecalculatePathEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassRecalculatePathEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

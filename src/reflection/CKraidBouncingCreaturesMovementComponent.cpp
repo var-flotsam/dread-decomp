@@ -26,3 +26,4 @@ struct CKraidBouncingCreaturesMovementComponent::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CKraidBouncingCreaturesMovementComponent, CProjectileMovement);
+const base::reflection::CClass* CKraidBouncingCreaturesMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -36,3 +36,4 @@ struct CCharClassObsydomithonIdleTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassObsydomithonIdleTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassObsydomithonIdleTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

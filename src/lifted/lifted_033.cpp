@@ -1930,14 +1930,6 @@ char* fn_710033fcac(char* p0) {
     return callee::fn_7100083c00(r2_0);
 }
 
-namespace callee { char* fn_710033fa2c(); }
-namespace h { extern HIDDEN char g_unk_71726b12f8[]; }
-char* fn_710033fcd0() {
-    char* r0_0 = callee::fn_710033fa2c();
-    char* r1_0 = (char*)h::g_unk_71726b12f8;
-    return r1_0;
-}
-
 extern char g_unk_7101a23a60[];
 namespace callee { char* fn_7100023854(char*); }
 namespace callee { char* fn_71011acd10(char*); }

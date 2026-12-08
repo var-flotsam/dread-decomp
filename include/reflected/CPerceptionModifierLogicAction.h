@@ -32,6 +32,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPerceptionModifierLogicAction() override;
     EMode eMode;  // 0x10
     CGameLink<CActor> wpPerceivedPosition;  // 0x18

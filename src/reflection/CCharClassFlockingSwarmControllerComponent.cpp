@@ -62,4 +62,5 @@ struct CCharClassFlockingSwarmControllerComponent::refl_Description : ClassDescr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFlockingSwarmControllerComponent, CCharClassSwarmControllerComponent);
+const base::reflection::CClass* CCharClassFlockingSwarmControllerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

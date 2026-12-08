@@ -24,7 +24,10 @@ class Subsystems(unittest.TestCase):
     def test_runtime(self):
         self.check({"std::vector<int>::push_back": "runtime", "__cxa_atexit": "runtime",
                     "operator new": "runtime", "memcpy": "runtime", "strlen": "runtime",
-                    "nnMain": "runtime", "_DT_INIT": "runtime"})
+                    "nnMain": "runtime", "_DT_INIT": "runtime",
+                    "virtual thunk to std::basic_ios::~basic_ios": "runtime",
+                    "non-virtual thunk to std::basic_ios::~basic_ios": "runtime"})
+        self.assertIsNone(g.subsystem_for("virtual thunk to CFoo::~CFoo"))
 
     def test_engine_namespaces(self):
         self.check({"base::reflection::CClass": "engine/reflection", "base::core::CObject": "engine/base",

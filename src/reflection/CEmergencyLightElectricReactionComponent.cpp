@@ -34,3 +34,4 @@ struct CEmergencyLightElectricReactionComponent::refl_Description : ClassDescrip
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CEmergencyLightElectricReactionComponent, CElectricReactionComponent);
+const base::reflection::CClass* CEmergencyLightElectricReactionComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

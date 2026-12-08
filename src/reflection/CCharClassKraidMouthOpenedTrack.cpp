@@ -36,3 +36,4 @@ struct CCharClassKraidMouthOpenedTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidMouthOpenedTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassKraidMouthOpenedTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

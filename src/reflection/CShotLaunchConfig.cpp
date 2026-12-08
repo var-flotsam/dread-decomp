@@ -44,6 +44,7 @@ struct CShotLaunchConfig::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CShotLaunchConfig);
+const base::reflection::CClass* CShotLaunchConfig::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 void fn_71009fbcac();

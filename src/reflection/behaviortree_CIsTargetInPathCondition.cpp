@@ -45,4 +45,5 @@ struct behaviortree::CIsTargetInPathCondition::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CIsTargetInPathCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CIsTargetInPathCondition::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

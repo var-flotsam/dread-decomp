@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassHideProtectorEvent() override;
 };
 static_assert(sizeof(CCharClassHideProtectorEvent) == 0x10, "CCharClassHideProtectorEvent size");

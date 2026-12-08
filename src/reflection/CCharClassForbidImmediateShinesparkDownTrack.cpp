@@ -36,3 +36,4 @@ struct CCharClassForbidImmediateShinesparkDownTrack::refl_Description : ClassDes
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassForbidImmediateShinesparkDownTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassForbidImmediateShinesparkDownTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

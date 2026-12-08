@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraFX_SteadyCamera() override;
     f32 fMinAngleXAxis;  // 0x34
     f32 fMinAngleYAxis;  // 0x38

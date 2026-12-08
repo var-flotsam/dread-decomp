@@ -61,4 +61,5 @@ struct CCharClassSamusMovement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSamusMovement, CCharClassPlayerMovement);
+const base::reflection::CClass* CCharClassSamusMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

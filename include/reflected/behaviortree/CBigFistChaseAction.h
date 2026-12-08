@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBigFistChaseAction() override;
     f32 fReachedDistance;  // 0x2c
     f32 fDesiredChaseDistance;  // 0x30

@@ -42,6 +42,7 @@ struct CCharClassBaseTriggerComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassBaseTriggerComponent, CCharClassActivatableComponent);
+const base::reflection::CClass* CCharClassBaseTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CBaseTriggerComponent
 void fn_7100a46978(CFunction* fn, const char* name);
@@ -77,4 +78,5 @@ struct CBaseTriggerComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBaseTriggerComponent, CActivatableComponent);
+const base::reflection::CClass* CBaseTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

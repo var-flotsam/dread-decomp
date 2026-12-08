@@ -36,3 +36,4 @@ struct CCharClassIgnoreHangTransitionToShootingPoseTrack::refl_Description : Cla
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreHangTransitionToShootingPoseTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreHangTransitionToShootingPoseTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

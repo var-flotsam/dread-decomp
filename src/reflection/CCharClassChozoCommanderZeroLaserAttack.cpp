@@ -43,4 +43,5 @@ struct CCharClassChozoCommanderZeroLaserAttack::refl_Description : ClassDescript
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderZeroLaserAttack, CCharClassChozoCommanderAirAttack);
+const base::reflection::CClass* CCharClassChozoCommanderZeroLaserAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

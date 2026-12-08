@@ -40,4 +40,5 @@ struct CCharClassFireActionBaseTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFireActionBaseTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassFireActionBaseTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

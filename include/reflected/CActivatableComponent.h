@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActivatableComponent() override;
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x40: the blackboard ids of the unit's registered properties, under the owner's name (the name is inferred)
     bool loaded;  // 0x78: set once the component has read its state from the blackboard (the name is inferred)

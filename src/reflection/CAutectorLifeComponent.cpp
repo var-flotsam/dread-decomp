@@ -26,3 +26,4 @@ struct CAutectorLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAutectorLifeComponent, CEnemyLifeComponent);
+const base::reflection::CClass* CAutectorLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

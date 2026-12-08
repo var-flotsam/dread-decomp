@@ -26,3 +26,4 @@ struct GUI::CLegendMenuEntryItemRenderer::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CLegendMenuEntryItemRenderer, GUI::CItemRenderer);
+const base::reflection::CClass* GUI::CLegendMenuEntryItemRenderer::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -22,6 +22,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSceneComponent() override;
     u32 layer;  // 0x40: the render layer of the component's scene nodes (the name is inferred)
     bool visible;  // 0x44: whether the component itself is shown, before its actor's visibility (the name is inferred)

@@ -34,3 +34,4 @@ struct behaviortree::CSabotoruIsFarFromCornerCondition::refl_Description : Class
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CSabotoruIsFarFromCornerCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CSabotoruIsFarFromCornerCondition::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -38,3 +38,4 @@ struct CCharClassFXSetAutoManagedEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFXSetAutoManagedEvent, ICharClassFXSetAutoManagedEvent);
+const base::reflection::CClass* CCharClassFXSetAutoManagedEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -23,6 +23,7 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     static void refl_Construct(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRes() override;
     base::IBuffer* buffer;  // 0x58: the buffer holding the loaded file's contents, from the device that read it (the name is inferred; the type is the buffer interface base/IBuffer.h declares, which base::HeapBuffer and the other devices' buffers implement)
     u32 alloc_flags;  // 0x60: the allocation flags the file's buffer is allocated with (the name is inferred, as base::global::CRntFile's `alloc_flags`)

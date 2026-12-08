@@ -36,3 +36,4 @@ struct CCharClassTweakFallForwardActionTrack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakFallForwardActionTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassTweakFallForwardActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

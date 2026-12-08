@@ -60,6 +60,7 @@ struct CAttackPreset::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CAttackPreset);
+const base::reflection::CClass* CAttackPreset::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 void fn_7100366c78();

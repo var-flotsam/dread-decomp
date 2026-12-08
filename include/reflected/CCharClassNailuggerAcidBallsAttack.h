@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassNailuggerAcidBallsAttack() override;
     f32 fIntervalMin;  // 0xec
     f32 fIntervalMax;  // 0xf0

@@ -34,3 +34,4 @@ struct behaviortree::CNailongFollowPathAction::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CNailongFollowPathAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CNailongFollowPathAction::refl_GetDynamicClass() const { return refl_GetClass(); }

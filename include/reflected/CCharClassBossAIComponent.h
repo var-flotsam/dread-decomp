@@ -22,6 +22,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBossAIComponent() override;
     bool boss_handling_disabled = false;  // 0x50c: when set, the boss AI skips its boss steps (life bar, death and start-of-combat events, damage feedback) and the actor is not handled as a boss (the name is inferred)
     bool bUseIsInFrustumForBossCamera = true;  // 0x50d: the reflected property bUseIsInFrustumForBossCamera's storage (the name is the property's)

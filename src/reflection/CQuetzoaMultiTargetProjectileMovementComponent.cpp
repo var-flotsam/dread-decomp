@@ -26,3 +26,4 @@ struct CQuetzoaMultiTargetProjectileMovementComponent::refl_Description : ClassD
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CQuetzoaMultiTargetProjectileMovementComponent, CProjectileMovement);
+const base::reflection::CClass* CQuetzoaMultiTargetProjectileMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

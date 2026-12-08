@@ -36,3 +36,4 @@ struct CCharClassGunUnpossessCheckCantFireTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGunUnpossessCheckCantFireTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassGunUnpossessCheckCantFireTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

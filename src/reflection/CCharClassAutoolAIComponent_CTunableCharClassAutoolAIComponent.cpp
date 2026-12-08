@@ -65,6 +65,7 @@ struct CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_Des
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassAutoolAIComponent
@@ -83,3 +84,4 @@ struct CCharClassAutoolAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutoolAIComponent, CCharClassRobotAIComponent);
+const base::reflection::CClass* CCharClassAutoolAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

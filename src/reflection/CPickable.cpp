@@ -34,3 +34,4 @@ struct CPickable::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPickable, CGameObject);
+const base::reflection::CClass* CPickable::refl_GetDynamicClass() const { return refl_GetClass(); }

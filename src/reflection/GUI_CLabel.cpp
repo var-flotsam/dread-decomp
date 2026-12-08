@@ -120,3 +120,4 @@ struct GUI::CLabel::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CLabel, GUI::CDisplayObject);
+const base::reflection::CClass* GUI::CLabel::refl_GetDynamicClass() const { return refl_GetClass(); }

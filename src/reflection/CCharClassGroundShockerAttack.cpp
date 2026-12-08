@@ -34,6 +34,7 @@ struct CCharClassGroundShockerAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGroundShockerAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassGroundShockerAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack
 extern bool refl_fields_added asm("g_unk_71726e7c20");
@@ -77,4 +78,5 @@ struct CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

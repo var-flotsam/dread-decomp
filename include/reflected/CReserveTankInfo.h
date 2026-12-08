@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CReserveTankInfo() override;
     CGameBBPropID active_flag_id;  // 0x10: the blackboard id of the tank's "..._ACTIVE" flag, whether the reserve tank is active (the name is inferred, from the property names)
     CGameBBPropID full_flag_id;  // 0x20: the blackboard id of the tank's "..._FULL" flag, whether the reserve tank is full (the name is inferred, from the property names)

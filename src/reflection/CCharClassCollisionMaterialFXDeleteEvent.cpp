@@ -38,3 +38,4 @@ struct CCharClassCollisionMaterialFXDeleteEvent::refl_Description : ClassDescrip
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCollisionMaterialFXDeleteEvent, ICharClassFXDeleteEvent);
+const base::reflection::CClass* CCharClassCollisionMaterialFXDeleteEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

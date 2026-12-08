@@ -32,6 +32,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CUsableComponent() override;
     u8 pad_0x3d[0x8b];
     bool moving_user;  // 0xc8: whether the update is still moving the player from move_user_start onto the usable's position (the name is inferred)

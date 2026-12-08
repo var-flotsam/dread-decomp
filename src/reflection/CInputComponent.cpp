@@ -54,6 +54,7 @@ struct CInputComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CInputComponent, CComponent);
+const base::reflection::CClass* CInputComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CInputComponent::CTunableInputComponent
 extern bool refl_fields_added asm("g_unk_71727298f8");
@@ -99,6 +100,7 @@ struct CInputComponent::CTunableInputComponent::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CInputComponent::CTunableInputComponent, base::tunable::CTunable);
+const base::reflection::CClass* CInputComponent::CTunableInputComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

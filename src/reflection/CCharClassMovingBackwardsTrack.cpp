@@ -36,3 +36,4 @@ struct CCharClassMovingBackwardsTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMovingBackwardsTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassMovingBackwardsTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -43,6 +43,7 @@ struct CCharClassLockOnMissileMovement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLockOnMissileMovement, CCharClassMissileMovement);
+const base::reflection::CClass* CCharClassLockOnMissileMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CLockOnMissileMovement::CTunableLockOnMissileMovement
 extern bool refl_fields_added asm("g_unk_71727548d0");
@@ -95,6 +96,7 @@ struct CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_Description :
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CLockOnMissileMovement::CTunableLockOnMissileMovement, base::tunable::CTunable);
+const base::reflection::CClass* CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CLockOnMissileMovement
@@ -113,6 +115,7 @@ struct CLockOnMissileMovement::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CLockOnMissileMovement, CMissileMovement);
+const base::reflection::CClass* CLockOnMissileMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

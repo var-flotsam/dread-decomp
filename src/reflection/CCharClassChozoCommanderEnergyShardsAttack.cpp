@@ -36,4 +36,5 @@ struct CCharClassChozoCommanderEnergyShardsAttack::refl_Description : ClassDescr
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderEnergyShardsAttack, CCharClassChozoCommanderGroundAttack);
+const base::reflection::CClass* CCharClassChozoCommanderEnergyShardsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

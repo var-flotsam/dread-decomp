@@ -28,3 +28,4 @@ struct animtree::CAnimTreeElement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CAnimTreeElement, CGameObject);
+const base::reflection::CClass* animtree::CAnimTreeElement::refl_GetDynamicClass() const { return refl_GetClass(); }

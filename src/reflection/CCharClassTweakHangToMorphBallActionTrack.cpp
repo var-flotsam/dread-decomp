@@ -36,3 +36,4 @@ struct CCharClassTweakHangToMorphBallActionTrack::refl_Description : ClassDescri
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakHangToMorphBallActionTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassTweakHangToMorphBallActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

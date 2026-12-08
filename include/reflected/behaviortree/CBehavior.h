@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBehavior() override;
     behaviortree::CBehaviorTree* tree;  // 0x10: the behaviour tree the node belongs to (the name is inferred)
     CEntity* entity;  // 0x18: the entity the behaviour acts for: the entity of the AI component that runs the tree (the name is inferred)

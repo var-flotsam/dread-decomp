@@ -44,4 +44,5 @@ struct CCharClassSetMusicInGameStateEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetMusicInGameStateEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetMusicInGameStateEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

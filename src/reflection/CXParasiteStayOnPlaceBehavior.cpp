@@ -44,3 +44,4 @@ struct CXParasiteStayOnPlaceBehavior::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CXParasiteStayOnPlaceBehavior, CXParasiteBehavior);
+const base::reflection::CClass* CXParasiteStayOnPlaceBehavior::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -51,3 +51,4 @@ struct game::logic::collision::CCircleShape2D::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(game::logic::collision::CCircleShape2D, game::logic::collision::CShape);
+const base::reflection::CClass* game::logic::collision::CCircleShape2D::refl_GetDynamicClass() const { return refl_GetClass(); }

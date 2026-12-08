@@ -36,3 +36,4 @@ struct CCharClassMagnetCeiling45UpToRunTrack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMagnetCeiling45UpToRunTrack, CCharClassToStateTrack);
+const base::reflection::CClass* CCharClassMagnetCeiling45UpToRunTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

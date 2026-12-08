@@ -22,6 +22,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CProjectileMovement() override;
     f32 fMaxDist;  // 0x480
     f32 fMaxLifeTime;  // 0x484

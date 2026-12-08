@@ -34,3 +34,4 @@ struct behaviortree::CScorpiusRegereratingMaskAction::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CScorpiusRegereratingMaskAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CScorpiusRegereratingMaskAction::refl_GetDynamicClass() const { return refl_GetClass(); }

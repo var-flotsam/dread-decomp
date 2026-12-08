@@ -46,4 +46,5 @@ struct animtree::CSamusLegsBoneControlDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CSamusLegsBoneControlDef, animtree::CCallbackBoneControlDef);
+const base::reflection::CClass* animtree::CSamusLegsBoneControlDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -22,6 +22,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBehaviorTreeAIComponent() override;
     base::global::CFilePathStrId sBehaviorTreePath;  // 0x500
     f32 fMaxCrazyTime;  // 0x508

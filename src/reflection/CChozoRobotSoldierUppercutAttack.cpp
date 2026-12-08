@@ -30,3 +30,4 @@ struct CChozoRobotSoldierUppercutAttack::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CChozoRobotSoldierUppercutAttack, CAttack);
+const base::reflection::CClass* CChozoRobotSoldierUppercutAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

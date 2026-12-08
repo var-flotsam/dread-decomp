@@ -34,3 +34,4 @@ struct CCharClassHecathonLifeComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHecathonLifeComponent, CCharClassEnemyLifeComponent);
+const base::reflection::CClass* CCharClassHecathonLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

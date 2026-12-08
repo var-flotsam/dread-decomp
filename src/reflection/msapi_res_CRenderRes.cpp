@@ -24,6 +24,7 @@ struct msapi::res::CRenderRes::refl_Description : ClassDescription {
     static constexpr auto construct = &refl_Construct;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::res::CRenderRes, base::res::CRes);
+const base::reflection::CClass* msapi::res::CRenderRes::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

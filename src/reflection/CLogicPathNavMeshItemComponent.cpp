@@ -43,3 +43,4 @@ struct CLogicPathNavMeshItemComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CLogicPathNavMeshItemComponent, CNavMeshItemComponent);
+const base::reflection::CClass* CLogicPathNavMeshItemComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

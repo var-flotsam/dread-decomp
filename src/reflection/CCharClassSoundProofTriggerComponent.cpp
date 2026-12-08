@@ -48,6 +48,7 @@ struct CCharClassSoundProofTriggerComponent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSoundProofTriggerComponent, CCharClassBaseTriggerComponent);
+const base::reflection::CClass* CCharClassSoundProofTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CSoundProofTriggerComponent
 #pragma GCC diagnostic push
@@ -80,4 +81,5 @@ struct CSoundProofTriggerComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSoundProofTriggerComponent, CBaseTriggerComponent);
+const base::reflection::CClass* CSoundProofTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

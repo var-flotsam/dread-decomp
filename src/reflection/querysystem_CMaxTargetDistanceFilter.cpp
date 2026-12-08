@@ -39,4 +39,5 @@ struct querysystem::CMaxTargetDistanceFilter::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CMaxTargetDistanceFilter, querysystem::CFilter);
+const base::reflection::CClass* querysystem::CMaxTargetDistanceFilter::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

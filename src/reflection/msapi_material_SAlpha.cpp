@@ -64,6 +64,7 @@ struct msapi::material::SAlpha::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SAlpha, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::SAlpha::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // msapi::material::SBlend
@@ -99,6 +100,7 @@ struct msapi::material::SBlend::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SBlend, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::SBlend::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // msapi::material::SCull
@@ -131,6 +133,7 @@ struct msapi::material::SCull::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SCull, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::SCull::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // msapi::material::SStencil
@@ -170,6 +173,7 @@ struct msapi::material::SStencil::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SStencil, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::SStencil::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // msapi::material::SDepth
@@ -205,6 +209,7 @@ struct msapi::material::SDepth::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SDepth, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::SDepth::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // msapi::material::SFill
@@ -237,6 +242,7 @@ struct msapi::material::SFill::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SFill, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::SFill::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // msapi::material::SConstant
@@ -305,6 +311,7 @@ struct msapi::material::SStage::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SStage, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::SStage::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // msapi::material::STexture
@@ -353,6 +360,7 @@ struct msapi::material::STexture::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::STexture, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::STexture::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // msapi::material::CMaterial
@@ -383,6 +391,7 @@ struct msapi::material::CMaterial::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(msapi::material::CMaterial, base::core::CBaseObject);
+const base::reflection::CClass* msapi::material::CMaterial::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

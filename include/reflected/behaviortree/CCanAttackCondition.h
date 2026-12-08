@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCanAttackCondition() override;
     base::global::CRntString sAttack;  // 0x38
     bool bCheckRotation;  // 0x68

@@ -26,3 +26,4 @@ struct CCharClassHydrogigaTongueSwirlAttack::refl_Description : ClassDescription
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHydrogigaTongueSwirlAttack, CCharClassHydrogigaAttack);
+const base::reflection::CClass* CCharClassHydrogigaTongueSwirlAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

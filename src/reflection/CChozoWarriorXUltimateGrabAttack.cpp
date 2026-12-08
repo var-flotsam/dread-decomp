@@ -31,6 +31,7 @@ struct CChozoWarriorXUltimateGrabAttack::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CChozoWarriorXUltimateGrabAttack, CChozoWarriorAttack);
+const base::reflection::CClass* CChozoWarriorXUltimateGrabAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack
 void CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_AddAttributes(CClass*) {}
@@ -55,3 +56,4 @@ struct CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack, base::tunable::CTunable);
+const base::reflection::CClass* CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

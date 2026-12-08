@@ -50,4 +50,5 @@ struct CTrainUsableComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CTrainUsableComponent, CUsableComponent);
+const base::reflection::CClass* CTrainUsableComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

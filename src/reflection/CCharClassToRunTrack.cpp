@@ -36,3 +36,4 @@ struct CCharClassToRunTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassToRunTrack, CCharClassToStateTrack);
+const base::reflection::CClass* CCharClassToRunTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

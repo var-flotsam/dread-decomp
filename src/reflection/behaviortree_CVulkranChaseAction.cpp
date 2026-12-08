@@ -34,3 +34,4 @@ struct behaviortree::CVulkranChaseAction::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CVulkranChaseAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CVulkranChaseAction::refl_GetDynamicClass() const { return refl_GetClass(); }

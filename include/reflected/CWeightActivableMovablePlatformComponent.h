@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWeightActivableMovablePlatformComponent() override;
     u8 pad_0x250[0x20];
     base::global::CStrId sOnActivatedLuaCallback;  // 0x270

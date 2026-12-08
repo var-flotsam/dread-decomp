@@ -26,3 +26,4 @@ struct CCharClassHydrogigaTentacleBashAttack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHydrogigaTentacleBashAttack, CCharClassHydrogigaAttack);
+const base::reflection::CClass* CCharClassHydrogigaTentacleBashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

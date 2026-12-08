@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassScriptComponent() override;
 };
 static_assert(sizeof(CCharClassScriptComponent) == 0x58, "CCharClassScriptComponent size");

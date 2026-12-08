@@ -27,3 +27,4 @@ struct base::global::timeline::CTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(base::global::timeline::CTrack);
+const base::reflection::CClass* base::global::timeline::CTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

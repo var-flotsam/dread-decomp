@@ -39,3 +39,4 @@ struct CCharClassChozoCommanderDestroySentenceSpheresEvent::refl_Description : C
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderDestroySentenceSpheresEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassChozoCommanderDestroySentenceSpheresEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

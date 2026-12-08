@@ -754,14 +754,6 @@ u32 fn_7100c94fcc(char* p0) {
     return r14_0;
 }
 
-namespace callee { char* fn_7100c948c0(); }
-namespace h { extern HIDDEN char g_unk_7172795448[]; }
-char* fn_7100c9501c() {
-    char* r0_0 = callee::fn_7100c948c0();
-    char* r1_0 = (char*)h::g_unk_7172795448;
-    return r1_0;
-}
-
 extern char g_unk_7101a20950[];
 extern char g_unk_7101a20998[];
 extern char g_unk_7101a33fa0[];

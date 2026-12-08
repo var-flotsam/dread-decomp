@@ -300,3 +300,4 @@ struct GUI::CDisplayObject::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CDisplayObject, CGameObject);
+const base::reflection::CClass* GUI::CDisplayObject::refl_GetDynamicClass() const { return refl_GetClass(); }

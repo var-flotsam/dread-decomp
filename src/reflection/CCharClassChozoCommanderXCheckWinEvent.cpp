@@ -38,3 +38,4 @@ struct CCharClassChozoCommanderXCheckWinEvent::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderXCheckWinEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassChozoCommanderXCheckWinEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

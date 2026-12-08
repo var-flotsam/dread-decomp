@@ -26,3 +26,4 @@ struct CNailuggerAcidBallMovementComponent::refl_Description : ClassDescription 
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CNailuggerAcidBallMovementComponent, CProjectileMovement);
+const base::reflection::CClass* CNailuggerAcidBallMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -34,3 +34,4 @@ struct CCharClassRumbleComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRumbleComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassRumbleComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

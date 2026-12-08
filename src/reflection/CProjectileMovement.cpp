@@ -41,6 +41,7 @@ struct CProjectileMovement::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CProjectileMovement, CWeaponMovement);
+const base::reflection::CClass* CProjectileMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

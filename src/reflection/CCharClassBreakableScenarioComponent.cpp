@@ -55,6 +55,7 @@ struct CCharClassBreakableScenarioComponent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassBreakableScenarioComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassBreakableScenarioComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CBreakableScenarioComponent
 #pragma GCC diagnostic push
@@ -76,6 +77,7 @@ struct CBreakableScenarioComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBreakableScenarioComponent, CComponent);
+const base::reflection::CClass* CBreakableScenarioComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

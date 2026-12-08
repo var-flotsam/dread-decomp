@@ -22,6 +22,7 @@ public:
     static s32 refl_Hash();
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAsset() override;
     base::core::AssetID asset_id;  // 0x8: the id and file path the asset is known by (the name is inferred)
     base::core::AssetPathTable paths;  // 0x18: the rules for finding the files the asset depends on, by asset type, searched from the asset's own folder (the name is inferred)

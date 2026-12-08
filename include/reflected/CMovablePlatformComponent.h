@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMovablePlatformComponent() override;
     CCharClassMovablePlatformComponent* movable_platform_def;  // 0x230: the platform's definition, when it is a movable platform's (the name is inferred, like CGrapplePointComponent's grapple_point_def)
     base::math::CVector3D held_back_move;  // 0x238: the part of the platform's move held back because the player was in the way, made in a later update (the name is inferred)

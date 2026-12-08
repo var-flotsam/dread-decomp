@@ -42,4 +42,5 @@ struct CCharClassStopForceEmmyChasePulseEvent::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassStopForceEmmyChasePulseEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassStopForceEmmyChasePulseEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

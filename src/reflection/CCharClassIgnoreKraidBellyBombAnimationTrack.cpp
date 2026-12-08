@@ -36,3 +36,4 @@ struct CCharClassIgnoreKraidBellyBombAnimationTrack::refl_Description : ClassDes
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreKraidBellyBombAnimationTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreKraidBellyBombAnimationTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

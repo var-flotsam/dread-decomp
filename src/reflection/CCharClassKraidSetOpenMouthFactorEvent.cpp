@@ -42,4 +42,5 @@ struct CCharClassKraidSetOpenMouthFactorEvent::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidSetOpenMouthFactorEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassKraidSetOpenMouthFactorEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

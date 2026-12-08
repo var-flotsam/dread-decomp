@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CStringEqualsCondition() override;
     base::global::CRntString sRawValue;  // 0x38
     base::global::CStrId sBlackboardValue;  // 0x68

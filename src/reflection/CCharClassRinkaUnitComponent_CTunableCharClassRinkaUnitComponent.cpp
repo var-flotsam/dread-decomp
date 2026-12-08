@@ -56,6 +56,7 @@ struct CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_D
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassRinkaUnitComponent
@@ -82,3 +83,4 @@ struct CCharClassRinkaUnitComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRinkaUnitComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassRinkaUnitComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

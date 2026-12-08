@@ -57,6 +57,7 @@ struct CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAtta
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassQuetzoaEnergyWaveAttack
@@ -75,3 +76,4 @@ struct CCharClassQuetzoaEnergyWaveAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassQuetzoaEnergyWaveAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassQuetzoaEnergyWaveAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

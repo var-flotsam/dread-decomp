@@ -34,6 +34,7 @@ struct CCharClassCentralUnitCannonAIComponent::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCentralUnitCannonAIComponent, CCharClassAIComponent);
+const base::reflection::CClass* CCharClassCentralUnitCannonAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent
 extern bool refl_fields_added asm("g_unk_71726c32d8");
@@ -75,4 +76,5 @@ struct CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCanno
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

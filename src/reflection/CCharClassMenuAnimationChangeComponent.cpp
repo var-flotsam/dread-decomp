@@ -34,3 +34,4 @@ struct CCharClassMenuAnimationChangeComponent::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMenuAnimationChangeComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassMenuAnimationChangeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

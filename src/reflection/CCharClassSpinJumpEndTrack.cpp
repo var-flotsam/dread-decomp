@@ -36,3 +36,4 @@ struct CCharClassSpinJumpEndTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSpinJumpEndTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassSpinJumpEndTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

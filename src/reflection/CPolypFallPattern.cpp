@@ -47,6 +47,7 @@ struct CPolypFallPattern::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CPolypFallPattern);
+const base::reflection::CClass* CPolypFallPattern::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassHydrogigaPolypsAttack

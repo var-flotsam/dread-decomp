@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSetSubAreaSetupEvent() override;
     base::global::CStrId sSetup;  // 0x10
     base::global::CStrId sSubArea;  // 0x18

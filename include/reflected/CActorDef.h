@@ -24,6 +24,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActorDef() override;
     bool pooled;  // 0x60: whether the actors of this definition come from a pool made in advance (the name is inferred)
     s32 pool_size;  // 0x64: how many actors the definition's pool holds (the name is inferred)

@@ -51,3 +51,4 @@ struct CDemolitionBlockComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDemolitionBlockComponent, CActivatableComponent);
+const base::reflection::CClass* CDemolitionBlockComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

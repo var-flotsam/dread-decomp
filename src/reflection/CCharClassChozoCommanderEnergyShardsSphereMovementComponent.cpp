@@ -48,4 +48,5 @@ struct CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_Descrip
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -40,4 +40,5 @@ struct CCharClassTweakPowerBombCharClassTrack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakPowerBombCharClassTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassTweakPowerBombCharClassTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

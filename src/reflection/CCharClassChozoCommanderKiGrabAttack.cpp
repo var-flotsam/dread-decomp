@@ -26,3 +26,4 @@ struct CCharClassChozoCommanderKiGrabAttack::refl_Description : ClassDescription
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderKiGrabAttack, CCharClassChozoCommanderAttack);
+const base::reflection::CClass* CCharClassChozoCommanderKiGrabAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

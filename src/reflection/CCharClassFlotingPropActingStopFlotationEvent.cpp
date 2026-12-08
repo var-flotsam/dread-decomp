@@ -38,3 +38,4 @@ struct CCharClassFlotingPropActingStopFlotationEvent::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFlotingPropActingStopFlotationEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassFlotingPropActingStopFlotationEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

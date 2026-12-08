@@ -26,3 +26,4 @@ struct CBillboardCollisionComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBillboardCollisionComponent, CCollisionComponent);
+const base::reflection::CClass* CBillboardCollisionComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -44,4 +44,5 @@ struct CCharClassSluggerAcidBallMovementComponent::refl_Description : ClassDescr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSluggerAcidBallMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassSluggerAcidBallMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -26,3 +26,4 @@ struct behaviortree::CEmmyPatrolSearchingAction::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CEmmyPatrolSearchingAction, behaviortree::CEmmyPatrolBaseAction);
+const base::reflection::CClass* behaviortree::CEmmyPatrolSearchingAction::refl_GetDynamicClass() const { return refl_GetClass(); }

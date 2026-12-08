@@ -26,3 +26,4 @@ struct CLavapumpThermalReactionComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CLavapumpThermalReactionComponent, CThermalReactionComponent);
+const base::reflection::CClass* CLavapumpThermalReactionComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

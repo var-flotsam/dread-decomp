@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CXParasiteGoToPointAction() override;
     base::global::CStrId sGoToPosBlackboard;  // 0x30
     base::global::CStrId sGoToEntityBlackboard;  // 0x38

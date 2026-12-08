@@ -43,4 +43,5 @@ struct behaviortree::CComputeTargetPositionInPathAction::refl_Description : Clas
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CComputeTargetPositionInPathAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CComputeTargetPositionInPathAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
