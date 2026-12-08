@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkAtkTable;
 struct UnkAtkBankView_b0148;
 struct UnkAtkLookup_b0148;
 struct UnkAtkTask;
@@ -78,3 +79,4 @@ void fn_710120f188(void* a, void* b, void* c, void* d);
 void fn_710120e5b8(void* sound, f32 value);
 void fn_71012304b4(UnkAtkBankView_b0148* view, void* data);
 bool fn_7101230604(UnkAtkBankView_b0148* view, UnkAtkLookup_b0148* out, u32 id, u32 flags);
+void* fn_7101213640(UnkAtkTable* self);

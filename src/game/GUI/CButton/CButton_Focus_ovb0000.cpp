@@ -36,7 +36,7 @@ struct UnkGuiButtonFocus_ovb0000 {
     UnkGuiDisplayObject* parent;  // 0x120
     u8 pad_0x128[0x128];
     bool tint_on_focus;  // 0x250
-    bool fade_on_focus;  // 0x251
+    bool show_background_on_focus;  // 0x251
     u8 pad_0x252[0x26];
     UnkGuiDisplayObject* sprite;  // 0x278
     u8 pad_0x280[0xc];
@@ -63,7 +63,7 @@ void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self) {
         self->alpha = self->sprite->field_0xa0[3];
         UnkButtonColor_ovb0000 color(0.6f, 0.6f, 0.6f, 1.0f);
         self->SetColor(color);
-    } else if (self->fade_on_focus) {
+    } else if (self->show_background_on_focus) {
         self->SetAlpha(1.0f);
     } else {
         UnkGuiDisplayObject* parent = self->parent;
@@ -80,7 +80,7 @@ void fn_71011bf660(UnkGuiButtonFocus_ovb0000* self) {
         UnkButtonColor_ovb0000 color(0.4f, 0.4f, 0.4f, self->alpha);
         unk_gui::fn_71011cfc24(sprite, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
         fn_71011f9878(self->sprite);
-    } else if (self->fade_on_focus) {
+    } else if (self->show_background_on_focus) {
         self->SetAlpha(0.0f);
     } else {
         self->vf_0x1e8("OnFocusLost", false);
