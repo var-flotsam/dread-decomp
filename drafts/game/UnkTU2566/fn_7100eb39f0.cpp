@@ -8,7 +8,6 @@
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"
 #include "base/global/UnkTwoStepStrId.h"
-#include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
 

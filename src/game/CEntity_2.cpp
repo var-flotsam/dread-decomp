@@ -92,8 +92,8 @@ UnkSoundHandle fn_710071ce1c(UnkEntitySoundComponent* self, void* a, void* b, vo
 UnkHandle fn_71009db0f4(CRumbleComponent* self, void* a, void* b, bool c, bool d, bool e);
 UnkHandle fn_71009db2e0(CRumbleComponent* self, void* a, bool b, bool c, bool d);
 UnkHandle fn_71009db4b8(CRumbleComponent* self, void* a, bool b, bool c, bool d);
-UnkHandle fn_71009db690(CRumbleComponent* self, void* a, void* b, void* c, void* d);
-UnkHandle fn_71009db880(CRumbleComponent* self, void* a, void* b, void* c);
+UnkHandle fn_71009db690(CRumbleComponent* self, void* a, void* b, void* c, u32 index);
+UnkHandle fn_71009db880(CRumbleComponent* self, void* a, void* b, u32 index);
 
 UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d) {
     if (self->sound) return fn_710071c080(self->sound, a, b, c, d);
@@ -129,11 +129,11 @@ UnkHandle fn_7100d7c704(UnkEntityWithSound* self, void* a, bool b, bool c, bool 
     if (self->rumble) return fn_71009db4b8(self->rumble, a, b, c, d);
     return g_unk_7101d586c0;
 }
-UnkHandle fn_7100d7c740(UnkEntityWithSound* self, void* a, void* b, void* c, void* d) {
+UnkHandle fn_7100d7c740(UnkEntityWithSound* self, void* a, void* b, void* c, u32 d) {
     if (self->rumble) return fn_71009db690(self->rumble, a, b, c, d);
     return g_unk_7101d586c0;
 }
-UnkHandle fn_7100d7c770(UnkEntityWithSound* self, void* a, void* b, void* c) {
+UnkHandle fn_7100d7c770(UnkEntityWithSound* self, void* a, void* b, u32 c) {
     if (self->rumble) return fn_71009db880(self->rumble, a, b, c);
     return g_unk_7101d586c0;
 }

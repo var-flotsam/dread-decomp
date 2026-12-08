@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
+#include "game/CLightManager.h"
 #include "game/UnkTU2604.h"
 #include "game/UnkTU2640.h"
 #include "game/sound/UnkMusicMapValue.h"
@@ -93,7 +94,6 @@ static inline void* Erase(void* map, const CStrId* key, F destroy) {
 }  // namespace
 
 void fn_7100fed6cc(char*);
-void fn_7100e0da38(void*);
 
 void* fn_7100f796b8(UnkStrIdMap_b41a3<0x3c0>* map, const CStrId* key) {
     return Erase<0x3c0, true>(map, key, [](char* p) { fn_7100d8f9e4(p); });

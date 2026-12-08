@@ -5,14 +5,13 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbility.h"
+#include "game/CAbilitySonar.h"
 #include "game/CGameObject.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU32.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-extern void* g_unk_7101a235c0[];  // CAbilitySonar's vtable
 
 void fn_7100a0f758();
 void fn_7100a0df38();
