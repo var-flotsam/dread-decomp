@@ -47,3 +47,4 @@ char* fn_7100219210(char* p0);
 void fn_7100218a1c(UnkRenderManager* self, bool flag);
 void fn_7100219e7c(UnkRenderManager* self, u32 index, u32 value);
 void fn_7100219e88(UnkRenderManager* self, u32 view, f32 x, f32 y);
+void fn_7100218b68(UnkRenderManager* manager, s32 mode);

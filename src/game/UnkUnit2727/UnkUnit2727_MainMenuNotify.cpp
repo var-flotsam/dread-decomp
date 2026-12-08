@@ -3,10 +3,9 @@
 // (g_unk_7101d47310) through fn_7100dec69c. Names are placeholders.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
 #include "types.h"
-
-void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag);
 
 void fn_7101190838(f32 value) {
     if (fn_7101196fd8(g_unk_7101d47330))

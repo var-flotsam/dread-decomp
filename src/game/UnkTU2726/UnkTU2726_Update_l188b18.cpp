@@ -9,12 +9,11 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
+#include "game/UnkTU2744.h"
 #include "types.h"
 
 struct UnkIngameMenu_l188b18;
 
-bool fn_71011b3838(UnkGuiRoot* root);
-void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag);
 void fn_7100dad940(char* self, float delta);
 void fn_7101188c2c(UnkIngameMenu_l188b18* self, f32 dt);
 

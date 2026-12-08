@@ -1,6 +1,8 @@
 // CAbilityShinespark unit: steers a sideways spark, either through the shared steering helper or by
 // clamping the velocity along the horizontal axis. Names and layouts are placeholders.
 #include "base/math/Vector3.h"
+#include "game/CAbilityShinespark.h"
+#include "game/UnkTU2508.h"
 #include "types.h"
 
 struct UnkShinesparkMotion {
@@ -20,10 +22,6 @@ struct UnkShinesparkInput {
 };
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_7101648eb0[];
-
-base::math::Vector3 fn_7100d4dce4(const base::math::Vector3& v, const base::math::Vector3& axis, f32 limit);
-void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput* input, const void* table,
-                   f32 target, f32 height, f32 rate);
 
 static inline bool IsNearZero(f32 value) {
     return value - 0.001f <= 0.0f && value + 0.001f >= 0.0f;

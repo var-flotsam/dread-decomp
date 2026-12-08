@@ -33,14 +33,14 @@ struct UnkNodeClass {
     }
 };
 
-struct UnkNode {
+struct UnkNode_ldb40dc {
     virtual UnkNodeClass* GetClass();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
-    virtual void AddChild(UnkNode* child);
+    virtual void AddChild(UnkNode_ldb40dc* child);
 
     // The descriptor of the field with this id in the node's class, or null.
     UnkNodeField* FindField(u64 id) {
@@ -59,9 +59,9 @@ struct UnkTypeEntry {
     void (*construct)(void* obj);  // 0x28
 };
 
-void fn_7100023d2c(UnkNode* node, UnkNodeField* field, base::global::CRntFile* file);
+void fn_7100023d2c(UnkNode_ldb40dc* node, UnkNodeField* field, base::global::CRntFile* file);
 
-UnkNode* fn_7100db40dc(base::global::CRntFile* file) {
+UnkNode_ldb40dc* fn_7100db40dc(base::global::CRntFile* file) {
     u64 typeId;
     s32 fieldCount;
     CRntFile_Read(file, &typeId, 8, 1);
@@ -76,11 +76,11 @@ UnkNode* fn_7100db40dc(base::global::CRntFile* file) {
         }
     }
 
-    UnkNode* node = nullptr;
+    UnkNode_ldb40dc* node = nullptr;
     if (fn_710009d50c((const base::reflection::CType*)entry,
                       (const base::reflection::CType*)behaviortree::CBehavior::refl_GetClass()) &&
         entry->construct != nullptr) {
-        node = (UnkNode*)GetDefaultAllocator()->Allocate(entry->size, 8, 4);
+        node = (UnkNode_ldb40dc*)GetDefaultAllocator()->Allocate(entry->size, 8, 4);
         if (node != nullptr) {
             entry->construct(node);
         }

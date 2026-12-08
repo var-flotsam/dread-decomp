@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"
+#include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -24,11 +25,7 @@ struct UnkRush_b0195;
 struct UnkMenu_l18a284;
 
 void CAudioComponent_ClearSoundSlots(UnkAudioComponent_ovb0015* self, bool flag);
-void fn_7100218b68(UnkRenderManager* manager, s32 mode);
-void* fn_7100d8dff0(void* manager);
-namespace callee { char* fn_71011a2d7c(u64); }
 void fn_7100dcc110(UnkRush_b0195* self);
-void fn_7100dff93c(UnkGameManager* manager);
 void fn_7101189cdc(UnkMenu_l18a284* self);
 
 struct UnkMenu_l18a284 {
@@ -107,7 +104,7 @@ void fn_710118a284(UnkMenu_l18a284* self) {
     fn_7100218b68(g_unk_7101d47300, self->field_0x250);
     if (Game()->field_0x178) {
         if (Game()->field_0x608)
-            callee::fn_71011a2d7c(reinterpret_cast<u64>(Game()->field_0x608));
+            fn_71011a2d7c(Game()->field_0x608);
         fn_71002334fc(reinterpret_cast<UnkStruct_71002334fc*>(player), true);
         fn_7100d8dff0(EnvironmentManager());
         fn_7100d8e0a0(EnvironmentManager());

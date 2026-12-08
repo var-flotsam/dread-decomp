@@ -26,7 +26,6 @@
 
 struct UnkResourceGroup;
 void fn_7100ecb00c(UnkResourceGroup* self);
-void fn_7100218b68(UnkRenderManager* manager, s32 mode);
 void fn_7100df6c48(UnkGameManager* manager);
 void fn_7100defe10(UnkGameManager* self);
 void fn_71011a5648(UnkObj_71011a50cc* self);
