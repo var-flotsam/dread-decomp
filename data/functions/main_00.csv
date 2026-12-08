@@ -58,7 +58,7 @@ address,size,name,name_source,subsystem,status
 0x71000032ac,152,fn_71000032ac,unknown,engine/base?,O
 0x7100003344,260,fn_7100003344,unknown,engine/base?,O
 0x7100003448,56,fn_7100003448,unknown,engine/base?,O
-0x7100003480,156,fn_7100003480,unknown,engine/base?,U
+0x7100003480,156,fn_7100003480,unknown,engine/base?,O
 0x710000351c,4,base::animation::CAnimationBlendSkeletonTransformer::refl_AddAttributes,reflection,engine/base,O
 0x7100003520,244,base::animation::CAnimationBlendSkeletonTransformer::refl_GetClass,reflection,engine/base,O
 0x7100003614,4,base::animation::CAnimationBlendSkeletonTransformer::refl_AddFields,reflection,engine/base,O
