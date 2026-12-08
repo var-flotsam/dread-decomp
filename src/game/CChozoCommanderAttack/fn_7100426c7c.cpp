@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAIAimAction.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -38,9 +39,6 @@ struct UnkPosition {
     u32 field_0x4;
     u32 field_0x8;
 };
-
-bool fn_7100b8fa7c(UnkAimAction* action, f32* angle, const base::math::Matrix44* matrix, u64* hash, UnkPosition* position,
-                   bool flag, bool flag2);
 
 f32 CChozoCommanderAttack_GetDCShotAimAngle(UnkAimOwner* self, bool flag) {
     f32 result = 0.0f;

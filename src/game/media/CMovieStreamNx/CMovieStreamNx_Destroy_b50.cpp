@@ -3,14 +3,8 @@
 // +0x50 and two fixed rings of 64 entries (4-byte words at +0x2c0, 24-byte records at +0x408), each
 // with a vtable of its own; a ring's destructor walks its entries and empties it. Names are placeholders.
 #include "game/media/CMovieStreamNx.h"
+#include "game/media/MovieDecoder.h"
 #include "types.h"
-
-namespace movie {
-class Decoder {
-public:
-    ~Decoder();
-};
-}  // namespace movie
 
 namespace {
 
