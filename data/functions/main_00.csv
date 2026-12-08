@@ -653,7 +653,7 @@ address,size,name,name_source,subsystem,status
 0x71000173e0,1176,fn_71000173e0,unknown,engine/base?,U
 0x7100017878,180,fn_7100017878,unknown,engine/base?,O
 0x710001792c,28,fn_710001792c,unknown,engine/base?,O
-0x7100017948,600,fn_7100017948,unknown,engine/base?,U
+0x7100017948,600,fn_7100017948,unknown,engine/base?,O
 0x7100017ba0,328,fn_7100017ba0,unknown,engine/base?,O
 0x7100017ce8,1060,fn_7100017ce8,unknown,engine/base?,m
 0x710001810c,312,fn_710001810c,unknown,engine/base?,O
@@ -1453,7 +1453,7 @@ address,size,name,name_source,subsystem,status
 0x7100068e08,172,fn_7100068e08,unknown,engine/reflection?,O
 0x7100068eb4,168,fn_7100068eb4,unknown,engine/reflection?,O
 0x7100068f5c,2240,fn_7100068f5c,unknown,engine/reflection?,O
-0x710006981c,288,fn_710006981c,unknown,engine/reflection?,U
+0x710006981c,288,fn_710006981c,unknown,engine/reflection?,O
 0x710006993c,100,fn_710006993c,unknown,engine/reflection?,U
 0x71000699a0,100,fn_71000699a0,unknown,engine/reflection?,U
 0x7100069a04,28,MakeEntryRangeFromPositionToTableEnd,inferred,engine/reflection?,O
