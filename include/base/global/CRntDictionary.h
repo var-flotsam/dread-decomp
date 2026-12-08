@@ -11,7 +11,15 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+// [[noreturn]] may only be on the first declaration and may not be added later. A source that includes
+// <assert.h> first (it defines assert) has already declared it without one, so that case adds the GNU
+// attribute instead, which a later declaration may add; otherwise this is the first declaration and
+// matches the [[noreturn]] ones other sources write.
+#ifdef assert
+extern "C" __attribute__((noreturn)) void __assert_fail(const char* expr, const char* file, int line, const char* func);
+#else
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
+#endif
 
 namespace base::global {
 
