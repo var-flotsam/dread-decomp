@@ -182,7 +182,6 @@ bool fn_7100339a50(UnkResHolder* self, const CFilePathStrId& path);
 struct UnkRenderPool;
 struct UnkSonarModel_ovb0085;
 void fn_7100145bdc(UnkSonarModel_ovb0085* self, const CStrId* name);
-void fn_710014699c(UnkSwitchObject* self, const CStrId* name);
 void fn_71001c08d8(void* object);
 void fn_71002084a8(void* object);
 

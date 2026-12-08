@@ -207,7 +207,7 @@ struct UnkSweep2D {
 };
 
 // The segment's copy assignment (start, end and the cached length).
-// The moving point against a segment; against a circle (`mode` 2 at the corners).
+// The moving point against a segment; against a circle (fn_710012c840, `mode` 2 at the corners).
 
 static inline CVector2D UnkVec(f32 x, f32 y) {
     CVector2D v;

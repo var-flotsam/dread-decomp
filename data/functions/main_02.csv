@@ -608,7 +608,7 @@ address,size,name,name_source,subsystem,status
 0x7100215ea8,28,fn_7100215ea8,unknown,unknown,O
 0x7100215ec4,24,fn_7100215ec4,unknown,unknown,O
 0x7100215edc,24,fn_7100215edc,unknown,unknown,O
-0x7100215ef4,52,fn_7100215ef4,unknown,unknown,U
+0x7100215ef4,52,fn_7100215ef4,unknown,unknown,m
 0x7100215f28,56,fn_7100215f28,unknown,unknown,O
 0x7100215f60,192,ExtendBoundingBoxToContainPoint,inferred,unknown,O
 0x7100216020,112,fn_7100216020,unknown,unknown,O

@@ -25,7 +25,6 @@ template <u32 Offset>
 struct UnkSmOwner_A5_b62;  // src/game/UnkStateMachineUpdateA5_b62.cpp
 
 struct UnkLayerNode;
-void fn_7101177a70(void* handle, u64 key);
 
 // The animation's tree nodes by name (parallel key and value arrays).
 struct UnkFrozenNodeMap_ov110 {

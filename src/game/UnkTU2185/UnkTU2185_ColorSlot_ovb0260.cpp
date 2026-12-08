@@ -2,6 +2,7 @@
 // handler that sends a clamped color to a particle target. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
+#include "game/UnkTU2185.h"
 #include "types.h"
 
 struct UnkSampleParams;

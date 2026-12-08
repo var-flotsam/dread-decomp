@@ -40,6 +40,7 @@ UnkNameHolder_b0161* fn_7100232fcc(void* object);
 void fn_71002486a8(UnkNodeMap_710025ad0c* map, UnkNode_710025ad0c* node);  // Removes a node.
 void fn_710023272c(void* actor);
 void fn_710023298c(UnkTreeNode* self);
+void fn_7100232938(void* entity);
 void fn_71002329e8(UnkActor_71002329e8* self);
 UnkPowerUpLifeRef_b52* fn_7100232f18(UnkPowerUpLifeEntry_b52* entry);
 void fn_7100239e0c(char*);

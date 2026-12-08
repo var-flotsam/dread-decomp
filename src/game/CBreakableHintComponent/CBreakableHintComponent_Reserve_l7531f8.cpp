@@ -6,11 +6,10 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/CBreakableHintComponent.h"
 #include "types.h"
 
-using UnkLogicShapeFlagMap_ovb0037 = base::global::CRntSmallDictionary<base::global::CStrId, bool>;
-
-void fn_71007531f8(UnkLogicShapeFlagMap_ovb0037* self, u32 capacity) {
+void fn_71007531f8(base::global::CRntSmallDictionary<base::global::CStrId, bool>* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     bool* values = static_cast<bool*>(self->allocator->Allocate((u64)capacity, 8, self->flags));

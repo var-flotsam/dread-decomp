@@ -140,8 +140,6 @@ bool CBigkranXAIComponent_GetNextPatternEntry(UnkBigkranXAI_ovb0125* self, u32* 
     return true;
 }
 
-bool fn_71003f50d0(UnkBigkranXAI_ovb0125* self, u64* out, f32 b, f32 angle, f32 c);
-
 // Counts the timer down; when it runs out, tries the next entry of the pattern and waits for its
 // duration, or keeps waiting when it can't be used.
 static inline void Advance(UnkBigkranXAI_ovb0125* self, f32 dt) {
@@ -153,7 +151,7 @@ static inline void Advance(UnkBigkranXAI_ovb0125* self, f32 dt) {
             f32 angle = -1.0f;
             f32 timer;
             if (CBigkranXAIComponent_GetNextPatternEntry(self, &self->next, &b, &angle, &c)) {
-                u64 out = 0;
+                UnkMagmaBall_l3f50d0* out = nullptr;
                 if (fn_71003f50d0(self, &out, b, angle, c)) {
                     if (self->active) {
                         u32 last = self->pattern.entries.count - 1;

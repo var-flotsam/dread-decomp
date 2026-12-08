@@ -17,6 +17,7 @@
 #include "game/UnkTU131.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU133.h"
+#include "game/UnkTU134.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU32.h"
 #include "types.h"
@@ -212,7 +213,6 @@ void fn_710014528c(UnkTaggedHeader* self) { UnkTagged131::Destroy(self); }
 void fn_7100145304(UnkTaggedHeader* self) { UnkTagged131::Delete(self); }
 
 // Unit 134.
-extern char g_unk_7101a1c9e0[];
 void fn_71002084ac(void* sub);
 void fn_7100208338(void* sub);
 using UnkTagged134 = UnkTaggedClass<g_unk_7101a1c9e0, 0x1d0, fn_71002084ac, 0x168, fn_7100208338>;

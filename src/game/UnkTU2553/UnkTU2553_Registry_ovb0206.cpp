@@ -152,7 +152,6 @@ struct UnkEntityState;
 void fn_71011a2e1c(UnkGameManagerSub_0x608* env);
 void fn_71011a2dac(UnkGameManagerSub_0x608* env);
 void fn_7100dea304(UnkGameManager* self, void* object);
-void fn_7100dec088(UnkGameManager* self);
 
 struct UnkNode_decc8c {
     struct UnkEntry {

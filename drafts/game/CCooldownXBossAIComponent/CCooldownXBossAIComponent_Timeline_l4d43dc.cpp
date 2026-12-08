@@ -4,6 +4,7 @@
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
+#include "game/CCooldownXBossAIComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineCalls.h"
