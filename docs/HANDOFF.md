@@ -4,8 +4,8 @@ The current state in one screen, for the next developer, human or AI. Rules and 
 `CLAUDE.md`; the route to a running PC build in `docs/PORT_PLAN.md`; stable facts (repository map,
 rebuilding from scratch, key facts about the binary, decisions made, gotchas) in `docs/reference.md`;
 history and the index of matching findings in `docs/JOURNAL.md` (older entries in
-`docs/JOURNAL_through_2026-11-22.md`, `docs/JOURNAL_through_2026-11-24.md` and
-`docs/JOURNAL_through_2026-12-02.md`: a tracked file may not pass 1 MB).
+`docs/JOURNAL_through_2026-11-22.md`, `docs/JOURNAL_through_2026-11-24.md`,
+`docs/JOURNAL_through_2026-12-02.md` and `docs/JOURNAL_through_2026-12-04.md`: a tracked file may not pass 1 MB).
 
 **Who edits this page:** only the session that merges a round of pull requests, after the merge.
 Feature branches add a journal entry instead and leave this page alone, so it never conflicts.
@@ -42,28 +42,26 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   permuter's write-back fix (item (t)); the seven minors failing on a value (item (q)); the id-table slots
   (item (r)); the twin re-harvest's remainder (item (n)). The lean line is parked below `lined` 0.4871 for 1
   to 4 KB functions and large functions are parked as model work (`docs/reference.md`, "Decisions made").
+- **Owner decisions pending (this round):** (a) the held byte matches on a function's own local statics, on the
+  string-id table helper with a destructor, and on template-instance calls; (b) #1108, the prover's back-edge
+  register-permutation rule, which proves no function today (the coordinator recommends not merging it).
+  **Candidate jobs:** the `.bss` order of guard statics, per unit; unifying the `CAsset` record layouts deferred in
+  #1110; promoting the two unit-210 particle builders that already prove (0x7100171420, 0x71001784c8).
 - **The headline** (owner, 2026-11-23, #641): matching and clean in form, hand-written with no steering form
   or from a generated family that passed its sampled read (`data/family_reads.csv`). Names are a second figure
   beside it, inferred names their own tier. The metric itself is readable, matching code, whoever or whatever
   wrote it (#560; `CLAUDE.md`, "Purpose and completion"). `tools/progress.py --quality` prints all of it.
 - **Tier 2 is applied** (owner, 2026-12-01; #856, rules 11 since #888): only `equiv_test.py`'s `proved` (walk
   or symbolic proof, cross-checked by the emulator test, which is bounded in memory and time) grants "verified
-  equivalent"; an emulator pass alone is `tested`, tier 3. Counted by script over `data/functions/`: 96,389
-  `O`, 565 `m`, 342 `M`, 1 `W`, 4,077 `U`; `data/equivalence.csv` holds 895 rows: 240 proved, 59 tested, 301
+  equivalent"; an emulator pass alone is `tested`, tier 3. Counted by script over `data/functions/`: 96,701
+  `O`, 667 `m`, 342 `M`, 1 `W`, 3,663 `U`; `data/equivalence.csv` holds 997 rows: 342 proved, 59 tested, 301
   `behaves`, 266 `inconclusive`, 29 `fail` (digest a2; rules 11 rows current only through
   `data/equivalence_kept.csv`). `check.py` was not rerun for this page.
-- **What moved since the last round** (#1046 to #1059; journal): the Duet credit's briefs K to O landed (#1055
-  closed) and the headline went from 24.15% to **24.22%**. Names: `base::CountedRef` (#1047), `ErasedValueVector`
-  and its parts (#1049), `CBaseGameLink` from reflection (#1050; both steering unions became plain members with
-  no byte change), `base::math::Matrix44` (#1056), `base::math::Vector3` (#1058); #1055's finding is that
-  `CVector3D` and the second three-float type are two types (item (br)). 97 same-text type names moved to one
-  header each (#1046, #1048, #1052): `struct_check.py` 234 to 136 names in more than one file, 20 with the same
-  text; the layout disagreements are #1054's list. Enum declarations take the descriptors' `s32` (#1051, #1057).
-  #1053 changed `refl_families.py`'s lookups; the sixth read **passed, 20 of 20** (#1059, seed 2026120701,
-  population 9,285, generator commit 242fd480a393). `reflection-open` fell from 7,881 to **7,748**; naming
-  `UnkVec3f` freed nothing. The pull requests' check summaries read `O 96405, m 567`; this page counts the status
-  column of `data/functions/` (96,389 `O`; `check.py` derives statuses afresh from the sources); the 16 are not
-  reconciled (item (bv)).
+- **What moved since the last round** (#1062 to #1113; journal): lean batches F to R landed (never-tried pools
+  of functions with their callees done, and near-miss retries); five ceiling rounds of held matches on
+  inline-helper statics (#1091, #1095, #1100, #1109, #1112); 27 declaration-held functions (#1113); the unit-210
+  particle builders (8 matched, 20 proved); `CUsableComponent` and `CAsset` members. The headline
+  matching-and-clean figure went from 24.22% to **26.14%**.
 - **What to match next** (owner, 2026-11-17, #565): the cheapest or most unlocking functions, not the boot
   path (`tools/hubs.py --ready`); since 2026-12-03 (owner) the existing drafts, the minors and the generated
   reflection families, on subscription agents (no API batch tools in December). Procedure in
@@ -89,20 +87,20 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 ## Progress
 
 <!-- progress:begin -->
-Generated by `tools/progress.py --slice boot --handoff` on 2026-12-07 from `data/functions/`; rerun it rather than edit.
+Generated by `tools/progress.py --slice boot --handoff` on 2026-12-08 from `data/functions/`; rerun it rather than edit.
 
 | Scope | Functions | Bytes | `O` matching (bytes) | `O`+`m` usable | `U` left |
 |---|---|---|---|---|---|
-| Whole binary (`L` excluded) | 101,374 | 18.77 MB | **72.86%** (96,389) | 75.47% | 4,077 |
-| Boot slice (from `nnMain`, direct calls) | 4,091 | 1.71 MB | **50.92%** (3,274) | 59.23% | 567 |
+| Whole binary (`L` excluded) | 101,374 | 18.77 MB | **73.77%** (96,701) | 76.74% | 3,663 |
+| Boot slice (from `nnMain`, direct calls) | 4,091 | 1.71 MB | **51.93%** (3,304) | 60.60% | 524 |
 
-Done, whole binary (`O`, or `m` that `tools/equiv_test.py` proved equivalent): **73.47%**; 240 of the 565 `m` functions are verified (115,844 bytes); 58 more are tested only (the emulator test alone, tier 3, not done; 18,516 bytes).
+Done, whole binary (`O`, or `m` that `tools/equiv_test.py` proved equivalent): **74.75%**; 342 of the 667 `m` functions are verified (183,356 bytes); 58 more are tested only (the emulator test alone, tier 3, not done; 18,516 bytes).
 
-Completeness, whole binary (`tools/progress.py --quality`): matching and clean in form **24.22%** (19,572 functions; byte-matching, hand-written, no steering form 18.64%, plus generated, read and passed 5.58%); byte-matching but not clean in form yet 48.64% (generated source not yet read 43.23%, hand-written with a steering form 5.41%); identical behaviour with other bytes 0.62% (240 functions, proved, a match for later); tested (same instructions, the emulator test alone, tier 3) 0.10% (58 functions); functional (same results on every input tried, tier 3) 0.62% (301 functions). Names are a second figure, on the next line.
+Completeness, whole binary (`tools/progress.py --quality`): matching and clean in form **26.14%** (22,131 functions; byte-matching, hand-written, no steering form 19.41%, plus generated, read and passed 6.73%); byte-matching but not clean in form yet 47.51% (generated source not yet read 42.07%, hand-written with a steering form 5.44%); identical behaviour with other bytes 0.98% (342 functions, proved, a match for later); tested (same instructions, the emulator test alone, tier 3) 0.10% (58 functions); functional (same results on every input tried, tier 3) 0.62% (301 functions). Names are a second figure, on the next line.
 
-Names, whole binary (`tools/progress.py --quality`), a second figure beside the headline, not a cut to it: named **0.08%** (86 functions) = own name from a source 0.03% (26) + own name inferred 0.05% (60); a real name in the source only, not counted, 0.01% (3). Of byte-matching, hand-written, no steering form: names loose 0.09% (89 functions; touching a documented unknown 0.00%, 0), names strict 0.06% (64), per function (595 by file); generated, clean, not yet read 0.00% (0); generated, read and passed 5.58% (9,285). Names are a floor a tool can see, not a reading.
+Names, whole binary (`tools/progress.py --quality`), a second figure beside the headline, not a cut to it: named **0.08%** (86 functions) = own name from a source 0.03% (26) + own name inferred 0.05% (60); a real name in the source only, not counted, 0.01% (3). Of byte-matching, hand-written, no steering form: names loose 0.09% (89 functions; touching a documented unknown 0.00%, 0), names strict 0.06% (64), per function (595 by file); generated, clean, not yet read 0.00% (0); generated, read and passed 6.73% (11,575). Names are a floor a tool can see, not a reading.
 
-Near misses, whole binary (`tools/progress.py --fuzzy`): 248 functions not yet done are at 95% similarity or more (0.18 MB); fuzzy match, each function's bytes weighted by its similarity, 78.30%. Closeness, not completion: no threshold uses it.
+Near misses, whole binary (`tools/progress.py --fuzzy`): 337 functions not yet done are at 95% similarity or more (0.23 MB); fuzzy match, each function's bytes weighted by its similarity, 80.48%. Closeness, not completion: no threshold uses it.
 <!-- progress:end -->
 
 ## Workstreams and next steps
