@@ -1,5 +1,6 @@
 // Unit 40: drops the lookup table a holder keeps, loads the one at `path` and keeps its name.
 // Names and layouts are placeholders.
+#include "base/HeapBuffer.h"
 #include "base/UnkResKey.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/res/CRes.h"  // g_unk_7101d67758: the lookup tables' resource type
@@ -13,16 +14,6 @@ struct __attribute__((packed)) UnkLutName {
     u8 pad_0x0[0x7];
     u32 length;  // 0x7
     char text[1];  // 0xb
-};
-
-// The object a lookup table keeps at +0x58.
-struct UnkLutData {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual const UnkLutName* vf_0x28();  // the table's name
 };
 
 struct UnkLutHolder {
@@ -66,8 +57,8 @@ void fn_7100065fe8(void* handle, const UnkPathId_la721e0* path_id) {
                 fn_710009d50c(&base::reflection::ClassOf(asset), base::res::CRes::refl_GetClass())
                     ? static_cast<base::res::CRes*>(asset)
                     : nullptr;
-            UnkLutData* data = *reinterpret_cast<UnkLutData* const*>(res->pad_0x58);
-            const UnkLutName* lut_name = data->vf_0x28();
+            // The loaded file's contents start with the table's name.
+            const UnkLutName* lut_name = static_cast<const UnkLutName*>(res->buffer->Contents());
             self->name_length = lut_name->length;
             self->name = lut_name->text;
         }
