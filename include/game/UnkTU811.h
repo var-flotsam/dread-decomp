@@ -6,8 +6,10 @@
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkStepper;
 struct UnkEmmyMsgAI_A3_b64;
 struct UnkEmmyAIStagger_b57a3;
 struct UnkEmmyAI_l544fb8;
@@ -84,3 +86,4 @@ void fn_7100552a34(UnkEmmyAI_l552a34* self, bool value, bool force);
 void fn_7100545138(UnkEmmyActor_b55* self);
 void fn_7100552f10(UnkEmmyAIStagger_b57a3* self);
 void fn_710054efb0(UnkEmmyMsgAI_A3_b64* self, u32 kind, f32 value);
+bool fn_71005528fc(UnkStepper* self, const base::math::CVector2D* point);

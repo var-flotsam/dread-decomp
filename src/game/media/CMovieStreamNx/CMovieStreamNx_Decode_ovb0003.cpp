@@ -7,16 +7,8 @@
 #include "game/MediaData.h"
 #include "game/media/CMediaStream.h"
 #include "game/media/MovieBuffer.h"
+#include "game/media/MovieDecoder.h"
 #include "types.h"
-
-namespace movie {
-class DecoderEvents;
-class Decoder {
-public:
-    s32 RegisterClientEvents(DecoderEvents* events);
-    s32 Configure(MediaData* format);
-};
-}  // namespace movie
 
 namespace nn::os {
 struct MultiWaitHolderType;
