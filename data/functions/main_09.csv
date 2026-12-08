@@ -1282,7 +1282,7 @@ address,size,name,name_source,subsystem,status
 0x710092b548,188,fn_710092b548,unknown,game/components?,O
 0x710092b604,68,fn_710092b604,unknown,game/components?,O
 0x710092b648,68,fn_710092b648,unknown,game/components?,O
-0x710092b68c,108,fn_710092b68c,unknown,game/components?,U
+0x710092b68c,108,fn_710092b68c,unknown,game/components?,O
 0x710092b6f8,64,fn_710092b6f8,unknown,game/components?,O
 0x710092b738,568,fn_710092b738,unknown,game/components?,O
 0x710092b970,9828,fn_710092b970,unknown,game/components?,U
