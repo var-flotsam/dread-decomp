@@ -1959,7 +1959,7 @@ address,size,name,name_source,subsystem,status
 0x710057cd48,760,fn_710057cd48,unknown,game/ai?,U
 0x710057d040,1240,fn_710057d040,unknown,game/ai?,U
 0x710057d518,472,fn_710057d518,unknown,game/ai?,U
-0x710057d6f0,360,fn_710057d6f0,unknown,game/ai?,O
+0x710057d6f0,360,fn_710057d6f0,unknown,game/ai?,U
 0x710057d858,644,fn_710057d858,unknown,game/ai?,U
 0x710057dadc,496,CFulmiteBellyMineAIComponent_PlayOrUpdateSoundVolumeAndPitch,inferred,game/ai?,O
 0x710057dccc,444,fn_710057dccc,unknown,game/ai?,U
