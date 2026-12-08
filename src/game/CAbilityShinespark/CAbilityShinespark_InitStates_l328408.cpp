@@ -13,7 +13,8 @@ void fn_7100332328();
 void fn_710033232c();
 void fn_7100332330();
 void fn_7100332334();
-void fn_7100332338();
+struct UnkShinesparkUpdate_l332338;
+void fn_7100332338(UnkShinesparkUpdate_l332338* self, f32 dt);
 void fn_7100332404();
 void fn_7100332408();
 void fn_710033240c();
@@ -83,6 +84,7 @@ void fn_7100328408(UnkShinespark_l328408* self) {
     Bind(self, &self->states[0], fn_7100332310, fn_7100332314, fn_7100332318);
     Bind(self, &self->states[1], fn_710033231c, fn_7100332320, fn_7100332324);
     Bind(self, &self->states[2], fn_7100332328, fn_710033232c, fn_7100332330);
-    Bind(self, &self->states[3], fn_7100332334, fn_7100332338, fn_7100332404);
+    // The update callback takes (state owner, dt); the delegate stores it type-erased.
+    Bind(self, &self->states[3], fn_7100332334, reinterpret_cast<void (*)()>(fn_7100332338), fn_7100332404);
     Bind(self, &self->states[4], fn_7100332408, fn_710033240c, fn_7100332464);
 }

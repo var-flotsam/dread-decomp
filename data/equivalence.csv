@@ -262,6 +262,8 @@ address,digest,verdict,rules,detail
 0x710031ce68,a2:16e7c5914fb16f201dd8b1efde1e2e1b,behaves,11,8 of 8 mutants rejected; similarity 12.9%; operations; mutants 26 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x71003239e0,a2:6ea0c9fab29614e3c63a82c9910df29b,behaves,11,8 of 8 mutants rejected; similarity 0.0%; operations; mutants 37 made; 8 tried; 8 rejected; 0 unjudged; 0 same
 0x7100323e10,a2:d77fc1d845cdf58f0da824cfe8fe615a,behaves,11,8 of 8 mutants rejected; similarity 35.4%; operations; mutants 32 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
+0x710032aad8,a2:d59e75124578580002159bb78fb9015f,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
+0x710032ac08,a2:2f72530153012e630629994a190f5b4e,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100331c08,a2:ec912054ee508bfe3a91164a6b6319e4,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100336ca0,a2:05b6bf841360038e3cbb40670f26d41c,inconclusive,11,only 45% of the original's instructions ran on inputs that were compared
 0x71003376b0,a2:7d886d9d4126be551549260859a960bd,inconclusive,11,only 92% of the original's instructions ran on inputs that were compared
@@ -905,6 +907,7 @@ address,digest,verdict,rules,detail
 0x710117c430,a2:42b80e05829e86fec4be9733460dbd00,inconclusive,11,only 43% of the original's instructions ran on inputs that were compared
 0x710117e5b0,a2:f247bf9631391f46a21b5ab85073f02a,inconclusive,11,only 49% of the original's instructions ran on inputs that were compared
 0x7101180224,a2:68b4ab8ec565bd5d17fd9557c90015c2,behaves,12,8 of 8 mutants rejected; similarity 6.1%; operations; mutants 32 made; 8 tried; 8 rejected; 0 unjudged; 0 same
+0x7101188b18,a2:4fc0b8728390ae65a5f7e3ef1748c89a,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71011902d4,a2:6467c551ae326012c6a3a0dd5753ebdd,behaves,11,8 of 8 mutants rejected; similarity 42.8%; operations; mutants 22 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x710119780c,a2:2112e6370199e5d9e14511fbcdd88442,behaves,11,8 of 8 mutants rejected; similarity 86.7%; operations; mutants 15 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x710119a610,a2:ec34033f176742705bd9045a6dea35bc,proved,11,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc

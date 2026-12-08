@@ -4512,7 +4512,7 @@ address,size,name,name_source,subsystem,status
 0x71009f3f1c,356,fn_71009f3f1c,unknown,game/components?,O
 0x71009f4080,1036,fn_71009f4080,unknown,game/components?,U
 0x71009f448c,36,fn_71009f448c,unknown,game/components?,O
-0x71009f44b0,308,fn_71009f44b0,unknown,game/components?,U
+0x71009f44b0,308,fn_71009f44b0,unknown,game/components?,O
 0x71009f45e4,1556,fn_71009f45e4,unknown,game/components?,U
 0x71009f4bf8,288,CShockWaveComponent_AddActor,inferred,game/components?,O
 0x71009f4d18,560,CShockWaveComponent_CanHitActor,inferred,game/components?,O

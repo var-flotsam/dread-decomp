@@ -4964,7 +4964,7 @@ address,size,name,name_source,subsystem,status
 0x7100db3f24,376,fn_7100db3f24,unknown,game/characters?,U
 0x7100db409c,40,fn_7100db409c,unknown,game/ai?,O
 0x7100db40c4,24,fn_7100db40c4,unknown,game/ai?,O
-0x7100db40dc,552,fn_7100db40dc,unknown,engine/reflection?,U
+0x7100db40dc,552,fn_7100db40dc,unknown,engine/reflection?,O
 0x7100db4304,56,fn_7100db4304,unknown,game/characters?,O
 0x7100db433c,36,fn_7100db433c,unknown,unknown,O
 0x7100db4360,212,fn_7100db4360,unknown,ai/behaviortree?,O

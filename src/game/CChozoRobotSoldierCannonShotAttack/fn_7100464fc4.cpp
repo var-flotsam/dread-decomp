@@ -5,6 +5,7 @@
 // layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkAttack.h"
 #include "game/UnkTU2772.h"
@@ -97,8 +98,6 @@ struct UnkCannonShot_l464fc4 {
     u8 pad_0x69[3];
     u32 shot;  // 0x6c
 };
-
-f32 fn_710046534c(UnkCannonShot_l464fc4* self);
 
 // The way the owner's z axis points back.
 static inline base::math::Vector3 Back(UnkCannonShot_l464fc4* self) {
