@@ -10,6 +10,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CActorComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/CWaterPlatformUsableComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2702.h"
@@ -22,7 +23,6 @@ using base::global::CStrId;
 struct UnkSmBase_b60;
 
 // The platform's two collision object names (the second right after the first).
-extern CStrId g_unk_71727537e8[2] __attribute__((visibility("hidden")));
 
 struct UnkWaterPlatformXform_b0105 {
     u8 pad_0x0[0xc];

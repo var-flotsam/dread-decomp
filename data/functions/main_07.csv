@@ -1141,7 +1141,7 @@ address,size,name,name_source,subsystem,status
 0x71007453a8,92,StartColorFadeFromToOverTime,inferred,game/components?,O
 0x7100745404,60,fn_7100745404,unknown,game/components?,O
 0x7100745440,60,fn_7100745440,unknown,game/components?,O
-0x710074547c,352,fn_710074547c,unknown,game/components?,U
+0x710074547c,352,fn_710074547c,unknown,game/components?,m
 0x71007455dc,144,GetPositionFromParentAndOffset,inferred,game/components?,O
 0x710074566c,144,fn_710074566c,unknown,game/components?,O
 0x71007456fc,24,fn_71007456fc,unknown,game/components?,O
@@ -5428,7 +5428,7 @@ address,size,name,name_source,subsystem,status
 0x71007fd990,660,fn_71007fd990,unknown,game/components?,O
 0x71007fdc30,332,fn_71007fdc30,unknown,game/components?,U
 0x71007fdd80,352,fn_71007fdd80,unknown,game/components?,O
-0x71007fdee0,264,fn_71007fdee0,unknown,game/components?,U
+0x71007fdee0,264,fn_71007fdee0,unknown,game/components?,O
 0x71007fdff0,152,fn_71007fdff0,unknown,game/components?,O
 0x71007fe090,340,fn_71007fe090,unknown,game/components?,O
 0x71007fe1e4,308,fn_71007fe1e4,unknown,game/components?,O

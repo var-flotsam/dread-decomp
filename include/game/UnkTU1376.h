@@ -42,3 +42,5 @@ void fn_71008d2c28(UnkTimelineUserA5_b61* self, const u64* key);
 // The door events: opened (+0x0) and registered (+0x80).
 extern UnkStruct_7172731438 g_unk_7172731438;
 void fn_71008d1944(UnkDoor_b0251* self, bool on);
+// The key the door's light colour is set under (fn_71008e7e98); read by both of this unit's light resets.
+extern u64 g_unk_710164b098 __attribute__((visibility("hidden")));

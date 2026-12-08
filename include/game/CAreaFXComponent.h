@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkAreaFXPoint_ovb0081;
+
 // The rectangle the area effect covers: its low corner, then its high corner. Copied field by field (a
 // user-written copy), so passed by value in memory.
 struct UnkAreaFXRecord_A5_b66 {
@@ -24,3 +26,4 @@ struct UnkSelf_af41;
 UnkAreaFXResult_A5_b66 fn_71007fdc30(UnkAreaFXRecord_A5_b66 record, void* a, void* b);
 void CAreaFXComponent_SyncOwnerAngleToStored(UnkSelf_af41* self);
 extern base::global::CStrId g_unk_7172721530 __attribute__((visibility("hidden")));
+s32 fn_71007fdd80(UnkAreaFXRecord_A5_b66 record, void* target, UnkAreaFXPoint_ovb0081* out);

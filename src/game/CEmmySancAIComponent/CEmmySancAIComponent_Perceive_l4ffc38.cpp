@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAIManager/CTunableAIManager.h"
+#include "game/CEmmySancAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLuaStrData.h"
 #include "game/UnkManager_71726af468.h"
@@ -13,8 +14,6 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-
-extern CStrId g_unk_71726dd8f8 __attribute__((visibility("hidden")));
 
 struct UnkBox_l4ffc38 {
     CVector3D min;

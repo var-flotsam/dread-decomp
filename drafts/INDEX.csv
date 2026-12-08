@@ -528,6 +528,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710032366c,884,drafts/game/CAbilityOpticCamouflage/fn_710032366c.cpp,operations,5.0,207,lean-r2kg,original saves one more callee-saved reg (x25; hoisted 0.1f bits in the EMMY loop); everything after the prolo
 0x7100327d20,812,drafts/game/CAbilityShinespark/CAbilityShinespark_Ctor_l327d20.cpp,registers or order,99.0,2,lean-nt1k-b,two zero stores of state[1] (0x4f8/0x500) swapped
 0x710032995c,1560,drafts/game/CAbilityShinespark/fn_710032995c.cpp,control flow,13.6,336,sib-cloud-1,opcodes 99.4% same order but state 4/5 test merged (and/ccmp) where original keeps cmp 5 / cmp 4 separate; shi
+0x710032a3b4,504,drafts/game/CAbilityShinespark/CAbilityShinespark_Reset_l32a3b4.cpp,match,100.0,0,lean-f,matches; held: 8 unchecked relocations over the ceiling (guard and static of inline template helper refl_GetEnumZero s_value; two instances); needs a ceiling raise
 0x710032a5ac,1324,drafts/game/CAbilityShinespark/fn_710032a5ac.cpp,control flow,16.6,272,lean-fam0a,direction tests: last component of each alternative compiles to cset/and instead of branches; half-extent and
 0x710032b448,2120,drafts/game/CAbilityShinespark/fn_710032b448.cpp,control flow,12.3,451,sib-cloud-a,extra d10 spill and byte-counter loop setup differ in prologue (shifts everything); opcodes 88% in order
 0x710032bd6c,660,drafts/game/CAbilityShinespark/fn_710032bd6c.cpp,operations,83.6,27,lean-r2kh,query constructor store order and final point update scheduling (z before y)

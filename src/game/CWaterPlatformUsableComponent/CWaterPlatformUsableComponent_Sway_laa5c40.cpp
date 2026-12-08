@@ -13,13 +13,13 @@
 #include "game/UnkTU54.h"
 #include "game/UnkWaterEntry_b57.h"
 #include "game/UnkWaterOwner_b57.h"
+#include "game/animtree/CAnimTreeControl.h"
+#include "game/animtree/CBoneControl.h"
 #include "types.h"
 
 extern __attribute__((visibility("hidden"))) char g_unk_71727537f8[];
 
 struct UnkLegNode;
-void fn_71002d60c4(UnkLegNode* self, f32 weight);
-char* fn_71002e28d0(char* p0, char* p1);
 
 struct UnkWaterPlatformSway_laa5c40 {
     u8 pad_0x0[0x30];

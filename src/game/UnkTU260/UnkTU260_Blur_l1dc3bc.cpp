@@ -1,15 +1,11 @@
 // Unit 260 (render passes): runs a repeated two-pass filter over the targets of one slot pair, shrinking
 // the pass parameters each round. Names and layouts are placeholders.
 #include "game/UnkTU151.h"
+#include "game/UnkTU179.h"
+#include "game/UnkTU259.h"
 #include "types.h"
 
 struct UnkRenderTargetA1;
-
-void fn_710015c420(void* object, u32* w, u32* h);
-void fn_710014cfb4(UnkSetupSub_b0237* sub, u32 a, f32* v);
-f32 fn_71001d0a70(UnkRenderTargetA1* target);
-f32 fn_71001d0a7c(UnkRenderTargetA1* target);
-f32 fn_71001d0a34(UnkRenderTargetA1* target);
 
 struct UnkSlotPair_l1dc3bc {
     void* source;  // 0x0

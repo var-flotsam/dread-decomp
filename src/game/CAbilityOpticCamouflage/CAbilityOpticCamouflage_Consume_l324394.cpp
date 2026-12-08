@@ -2,14 +2,13 @@
 // amount of special energy; without, it either switches the cloak off or takes the cost out of life.
 // Names and layouts are placeholders.
 #include "game/CAbilityOpticCamouflage.h"
+#include "game/CLifeComponent.h"
 #include "game/CSpecialEnergyComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "types.h"
 
-struct UnkLifeValues;
 struct UnkTarget429;
 
-bool CLifeComponent_SubtractLifeAmount(UnkLifeValues* self, f32 amount);
 f32 fn_71003245a4(void* self, const UnkCameraCtrl* gun);
 f32 fn_7100324470(void* self, UnkCameraCtrl* gun);
 

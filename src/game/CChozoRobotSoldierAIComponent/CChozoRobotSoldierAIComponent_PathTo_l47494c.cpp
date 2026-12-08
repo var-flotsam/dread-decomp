@@ -7,19 +7,15 @@
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkTU2568.h"
 #include "game/UnkTU357.h"
+#include "game/behaviortree/CGoToPointAction.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkNavPathCandidate;
-
-bool fn_7100ebfa6c(UnkNavMeshManager* self, UnkNavQuery* query, void* path);
-bool fn_71003809ec(void* ctx, u16 cell, u8 side, void* a3, void* a4, u64 a5, u32 a6, u32 a7);
-void fn_7100380a04();
-bool fn_7100380a10(void* ctx, UnkNavPathCandidate* candidate, u16 cell);
-void fn_71003809f8();
 
 // The navigation query this function fills (0x1b8 bytes).
 struct UnkSoldierNavQuery {

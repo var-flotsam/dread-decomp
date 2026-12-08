@@ -20,7 +20,6 @@ using base::color::CColor4F;
 using base::math::CVector4D;
 
 struct UnkLightingComponent2;
-extern u64 g_unk_710164b098 __attribute__((visibility("hidden")));
 extern UnkProperty g_unk_7172731730 __attribute__((visibility("hidden")));
 
 struct UnkDoorOwner_l8d7a88 {

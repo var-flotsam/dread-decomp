@@ -8,7 +8,6 @@
 struct UnkAtkBankView_b0148 {
     u8 storage[0x10];
 };
-void fn_71012304b4(UnkAtkBankView_b0148* view, void* data);
 
 struct UnkAtkLookup_b0148 {
     u32 index;  // 0x0
@@ -17,7 +16,6 @@ struct UnkAtkLookup_b0148 {
     u8 field_0xc;
     u8 pad_0xd[0xb];
 };
-bool fn_7101230604(UnkAtkBankView_b0148* view, UnkAtkLookup_b0148* out, u32 id, u32 flags);
 
 struct UnkAtkHeap_b0150;
 bool fn_7101211e48(UnkAtkLoader* self, u32 id, u32 index, UnkAtkHeap_b0150* heap, void* arg);

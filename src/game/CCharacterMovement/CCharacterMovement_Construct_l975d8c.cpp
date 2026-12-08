@@ -3,16 +3,15 @@
 #include "base/UnkInitRecord_0x5c.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Matrix44.h"
+#include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkTU2508.h"
 #include "game/UnkTU39.h"
 #include "types.h"
-
-extern void* g_unk_7101a854c8[];  // CCharacterMovement's vtable (reached through the GOT)
 
 struct UnkRefObject;
 struct WeakHandle;
 struct UnkMoveTracker_ovb0021;
-void fn_7100d4c17c(UnkMoveTracker_ovb0021* self);
 
 struct UnkCharMoveVirtual_A5_b65;
 void fn_710097a838(UnkCharMoveVirtual_A5_b65* self, void* a, void* b, void* c, void* d, void* e, void* f);

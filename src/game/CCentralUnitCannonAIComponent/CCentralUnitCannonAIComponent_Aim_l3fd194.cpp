@@ -6,6 +6,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU399.h"
+#include "game/animtree/CAnimTreeControl.h"
 #include "game/animtree/CLookAtPosControl.h"
 #include "types.h"
 
@@ -20,7 +21,6 @@ struct UnkLookAt_l3fd194 {
     UnkLookAtPosControl_b69* PosControl() { return reinterpret_cast<UnkLookAtPosControl_b69*>(this); }
 };
 
-bool fn_71002d603c(UnkLookAtPosControl_b69* self);
 void fn_71002e288c(UnkLookAt_l3fd194* control, u64 id);
 
 struct UnkCharClass_l3fd194 {

@@ -2,13 +2,11 @@
 // state-7 sub state). With energy left it spends the tunable amount of special energy; without, it either
 // switches the cloak off or takes the tunable amount out of life. Names and layouts are placeholders.
 #include "game/CAbilityOpticCamouflage.h"
+#include "game/CLifeComponent.h"
 #include "game/CSpecialEnergyComponent.h"
 #include "types.h"
 
-struct UnkLifeValues;
 struct UnkTarget429;
-
-bool CLifeComponent_SubtractLifeAmount(UnkLifeValues* self, f32 amount);
 
 struct UnkOpticTunable_l3246d8 {
     u8 pad_0x0[0x5c];

@@ -1,6 +1,6 @@
 #pragma once
 
-// CCharacterMovement: functions of this translation unit that other files call (tools/tu_map.py unit 1445,
+// CCharacterMovement: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1445,
 // 0x71009754a4-0x710097aa78). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "game/UnkXformNode.h"
@@ -35,3 +35,4 @@ void fn_710097973c(UnkCharacterMovementOwner_ovb0021* self);
 bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask, const base::math::CVector3D* pos, base::math::CVector3D* out_point, UnkCollisionHit* out_hit, const base::math::CVector3D* dir);
 void fn_7100978aa8(UnkBody_l9e13b4* body, UnkOwner_l9e13b4* owner, f32 dt);
 void fn_710097a664(UnkMorphBall_l94b548* self, UnkProbeHit_l94b548* hit);
+extern void* g_unk_7101a854c8[];

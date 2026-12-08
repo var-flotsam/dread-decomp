@@ -13,16 +13,14 @@
 #include "game/UnkTU399.h"
 #include "game/UnkWaterEntry_b57.h"
 #include "game/UnkWaterSub_b57.h"
+#include "game/animtree/CAnimTreeControl.h"
+#include "game/animtree/CBoneControl.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-extern CStrId g_unk_71727537e8[2] __attribute__((visibility("hidden")));
-
 struct UnkLegNode;
 struct UnkWaterPlatform2_b0105;
-void fn_71002d60c4(UnkLegNode* self, f32 weight);
-char* fn_71002e28d0(char* p0, char* p1);
 UnkMatrix44_7100078c9c fn_7100078c9c(f32 x, f32 y, f32 z);
 
 struct UnkWaterShape_laa6a2c {

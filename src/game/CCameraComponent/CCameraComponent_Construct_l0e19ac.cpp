@@ -3,19 +3,14 @@
 // resets both slots to their start values. Names and layouts are placeholders.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
+#include "game/CCameraComponent.h"
 #include "game/CComponent.h"
 #include "game/CPhotoModeCameraCtrl.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
-extern char g_unk_7101cb1390[];
-extern char g_unk_7101cb1510[];
-extern char g_unk_7101cb1530[];
-extern char g_unk_7172a045f0[] __attribute__((visibility("hidden")));
-
 struct UnkStateList_71010e2278;
-void fn_71010e7a04(UnkStateList_71010e2278* list, u32 n);  // reserves
 
 struct UnkCameraNodeList_l0e19ac {
     char* vtable;
