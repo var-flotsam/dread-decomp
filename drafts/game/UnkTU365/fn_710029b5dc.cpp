@@ -310,7 +310,7 @@ static inline bool HasBreakableTarget(UnkNavActor_l29b5dc* actor) {
     return target && target->field_0x10;
 }
 
-// The id of the AI component in an actor definition (needs UnkGameManagerIdTable::field_0x6c0, a CStrId).
+// The id of the AI component in an actor definition (the callee reads the id table's slot as a u64).
 static inline const u64* AIComponentId() {
     return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x6c0);
 }

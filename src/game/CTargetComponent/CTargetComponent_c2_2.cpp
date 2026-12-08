@@ -20,7 +20,7 @@ struct UnkObj_71011823a4 {
 };
 
 u32 fn_71011823a4(UnkObj_71011823a4* self, UnkProp* p) {
-    if (Is(p, Key(0xc28)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0xc28) && p->set) {
         CRntFile* file = reinterpret_cast<CRntFile*>(p->stream);
         char buf[0x200] = {};
         CRntFile_Read(file, &self->field_0x40, 4, 1);
@@ -29,14 +29,14 @@ u32 fn_71011823a4(UnkObj_71011823a4* self, UnkProp* p) {
         CRntString_AssignCString(&self->field_0x50, buf);
         return true;
     }
-    if (Is(p, Key(0x21e0)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x21e0) && p->set) {
         if (!self->field_0x49) {
             self->field_0x49 = true;
             self->field_0x44 = 0;
         }
         return true;
     }
-    if (Is(p, Key(0x2230)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x2230) && p->set) {
         if (self->field_0x49)
             self->field_0x49 = false;
         return true;

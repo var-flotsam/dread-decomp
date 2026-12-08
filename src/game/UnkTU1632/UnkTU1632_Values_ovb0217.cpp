@@ -72,18 +72,13 @@ bool fn_7100ad2d90(UnkPathArgs_b0217* a, UnkPathArgs_b0217* b) {
 
 struct UnkReflPathArg_ovb0106;
 
-inline const CStrId& IdAt_b0217(u32 offset) {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return *reinterpret_cast<const CStrId*>(s_table.pad_0x0 + offset);
-}
-
 // A string-id value, destroyed at exit by fn_710010c424, after 16 bytes of other data.
 struct UnkIdValueHolder_b0217 {
     u64 field_0x0[2];
     UnkValue value;
 
     __attribute__((always_inline)) UnkIdValueHolder_b0217()
-        : value(CStrId(IdAt_b0217(0x1e08)), refl_TypeOf<base::reflection::ValueType<CStrId>>) {
+        : value(CStrId(GameManagerIdTable().field_0x1e08), refl_TypeOf<base::reflection::ValueType<CStrId>>) {
         fn_7100000250(fn_710010c424, &value, g_unk_7101a19000);
     }
 };

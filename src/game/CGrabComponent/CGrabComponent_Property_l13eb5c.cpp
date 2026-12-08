@@ -44,7 +44,7 @@ static inline bool IsCharClass(ReflectedObject* obj) {
 
 u32 CGrabComponent_GetGrabbedCharClassNameProp(UnkGrabComponent_b3eb5c* self, UnkComponentProp* prop) {
     UnkProp* p = reinterpret_cast<UnkProp*>(prop);
-    if (!Is(p, Key(0x1220)) || p->set)
+    if (!Is(p, GameManagerIdTable().field_0x1220) || p->set)
         return fn_71010c4250(self, prop);
     UnkGrabOwner_b3eb5c* owner = self->field_0xd0 ? self->field_0xd0->owner : nullptr;
     CStrId name(StrIdInline(), nullptr, false);

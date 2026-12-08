@@ -36,17 +36,6 @@ struct UnkInPathPatrolAI_l38ce9c;
 struct UnkAnimKey_l38ce9c;
 struct UnkAnimFlags_l38ce9c;
 
-// The id table's slot this action reads (not yet a member of UnkGameManagerIdTable).
-struct UnkFleeIdTable_l3e3ab4 {
-    u8 pad_0x0[0x10c0];
-    CStrId field_0x10c0;
-};
-
-inline const CStrId& FleeId_l3e3ab4() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return reinterpret_cast<const UnkFleeIdTable_l3e3ab4*>(&s_table)->field_0x10c0;
-}
-
 // A direction that may be unset: three floats and a flag, cleared as 13 bytes.
 struct UnkOptDir_l3e3ab4 {
     base::math::Vector3 value;
@@ -129,7 +118,7 @@ u32 fn_71003e3ab4(UnkBigFistChangeToFlee_l3e3ab4* self) {
         !OnTrack(self->animation, fn_7100c1181c()))
         return 5;
 
-    if (!CanFlee(self->ai, FleeId_l3e3ab4()))
+    if (!CanFlee(self->ai, GameManagerIdTable().field_0x10c0))
         return 6;
 
     UnkBigFistLink_l3e3ab4* link = &self->link;

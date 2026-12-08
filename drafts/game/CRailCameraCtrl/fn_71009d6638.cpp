@@ -130,7 +130,7 @@ static inline void Attach(UnkRailCameraCtrl_l9d6638* self, UnkRailCam_l9d6638* c
 
 // The id table's kind after the fixed camera kind (+0x17e0): a camera that also takes the target.
 static inline const CStrId& AimedKind() {
-    return *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x17e8);
+    return GameManagerIdTable().field_0x17e8;
 }
 
 // A fixed camera only runs (or restarts on a reset).

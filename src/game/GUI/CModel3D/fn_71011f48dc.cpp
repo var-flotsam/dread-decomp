@@ -142,7 +142,7 @@ static inline bool Visible(const UnkModelState_l1f48dc* state) {
 
 // The id table's slot at +0xd18: the name of the part's height slot.
 static inline const CStrId& HeightSlot() {
-    return *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0xcd0 + (0xd18 - 0xcd0));
+    return GameManagerIdTable().field_0xd18;
 }
 
 // Eases `value` toward `target` at `speed`, a thirtieth of the way per unit.

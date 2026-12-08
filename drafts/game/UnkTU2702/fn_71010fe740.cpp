@@ -22,9 +22,7 @@ struct UnkScenarioIdList_ovb0097;
 void fn_71004db7f8();
 
 inline const CStrId& TrackedId_l0fe740() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    // The slot at +0x24f0 (game/UnkGameManagerIdTable.h names no member there yet).
-    return *reinterpret_cast<const CStrId*>(&s_table.pad_0x2440[0x24f0 - 0x2440]);
+    return GameManagerIdTable().field_0x24f0;
 }
 
 // A 4-byte element whose out-of-line destructor is empty.

@@ -12,11 +12,6 @@
 
 using base::global::CStrId;
 
-inline UnkGameManagerIdTable& GrappleIdTable() {
-    static UnkGameManagerIdTable s_table;
-    return s_table;
-}
-
 struct UnkTunable;
 
 struct UnkGrappleTunableView_ovb0132 {
@@ -98,5 +93,5 @@ void fn_7100833a58(UnkGrappleBeamGun_ovb0132* self) {
         if (fn_71008408b0(gun, self))
             return;
     }
-    CGunComponent_CancelPendingIdOrPopQueuedId(reinterpret_cast<UnkGun_ovb0091*>(self->owner->gun), GrappleIdTable().field_0x1240);
+    CGunComponent_CancelPendingIdOrPopQueuedId(reinterpret_cast<UnkGun_ovb0091*>(self->owner->gun), GameManagerIdTable().field_0x1240);
 }

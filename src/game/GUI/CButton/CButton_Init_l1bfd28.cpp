@@ -18,12 +18,6 @@
 
 using base::global::CStrId;
 
-// The id table (its slots at +0x8a8 and +0x1588 are the sprite and label names).
-inline const UnkGameManagerIdTable& ButtonIds_l1bfd28() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table;
-}
-
 struct UnkButtonColor_l1bfd28 {
     f32 r, g, b, a;
     UnkButtonColor_l1bfd28(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
@@ -76,13 +70,13 @@ void fn_71011bfd28(UnkRumbleTunableButton_ovb0085* button) {
         AssignRef(&self->owner, handle);
     }
     if (!self->sprite) {
-        UnkGuiDisplayObject* child = fn_71011d94d4(self, ButtonIds_l1bfd28().field_0x8a8);
+        UnkGuiDisplayObject* child = fn_71011d94d4(self, GameManagerIdTable().field_0x8a8);
         self->sprite = child && fn_710009d50c(child->GetClass(), fn_71011f6890()) ? child : nullptr;
         fn_71011d0088(self->sprite, false);
         self->ShowUnfocused();
     }
     if (!self->label) {
-        UnkGuiDisplayObject* child = fn_71011d94d4(self, ButtonIds_l1bfd28().field_0x1588);
+        UnkGuiDisplayObject* child = fn_71011d94d4(self, GameManagerIdTable().field_0x1588);
         if (child && fn_710009d50c(child->GetClass(), fn_71011e8dfc())) {
             self->label = child;
             fn_71011d0088(child, false);

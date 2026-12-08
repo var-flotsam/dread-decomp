@@ -28,20 +28,20 @@ struct UnkPositionalSound_l14c878 {
 static_assert(__builtin_offsetof(UnkPositionalSound_l14c878, bLoop) == 0xa8, "layout");
 
 u32 CPositionalSoundComponent_ReadProperty(UnkPositionalSound_l14c878* self, UnkProp* p) {
-    if (Is(p, Key(0x1498)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1498) && p->set) {
         CRntFile_ReadFormat(p->stream, "ffff", &self->fVol, &self->fPitch, &self->fMinAtt,
                       &self->fMaxAtt);
         return true;
     }
-    if (Is(p, Key(0x1ff0)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1ff0) && p->set) {
         CRntFile_ReadFormat(p->stream, "b", &self->bLoop);
         return true;
     }
-    if (Is(p, Key(0x1fe8)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1fe8) && p->set) {
         CRntFile_ReadFormat(p->stream, "f", &self->fLaunchEvery);
         return true;
     }
-    if (Is(p, Key(0x1fa8)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1fa8) && p->set) {
         CRntFile* file = reinterpret_cast<CRntFile*>(p->stream);
         for (int i = 0; file->position < file->size && i < self->path_count; ++i) {
             const char* path;

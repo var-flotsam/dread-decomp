@@ -28,11 +28,6 @@ struct UnkTunable_ovb0207 {
     UnkTunableVtbl_ovb0207* vtbl;
 };
 
-inline const CStrId& SectionId_ovb0207(u32 offset) {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return *reinterpret_cast<const CStrId*>(s_table.pad_0x0 + offset);
-}
-
 static inline void Lock_ovb0207(CBlackboard* blackboard, const CStrId& id) {
     CBlackboard::CSection* s = fn_71010472e0(blackboard, id);
     s->data.field_0x38 = true;
@@ -48,8 +43,8 @@ bool fn_7100dfbe78(UnkGameManager* self, void* text) {
     UnkTunableVtbl_ovb0207* vtbl = tunable->vtbl;
     CBlackboard* blackboard = &self->field_0x968;
     vtbl->vf_0x18(tunable);
-    Lock_ovb0207(blackboard, SectionId_ovb0207(0x1148));
-    Lock_ovb0207(blackboard, SectionId_ovb0207(0x1bd0));
+    Lock_ovb0207(blackboard, GameManagerIdTable().field_0x1148);
+    Lock_ovb0207(blackboard, GameManagerIdTable().field_0x1bd0);
     {
         CStrId id = self->field_0x608 ? fn_71011a2fbc(self->field_0x608) : base::global::CStrId::Empty();
         Lock_ovb0207(blackboard, id);

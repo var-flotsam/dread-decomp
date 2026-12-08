@@ -76,12 +76,6 @@ struct UnkManagerView_l7e3f6c {
     UnkActorNode_l7e3f6c* actors;  // 0x20
 };
 
-// The id table's id at +0xa88, which the table's header has no member for.
-struct UnkIdTableView_l7e3f6c {
-    u8 pad_0x0[0xa88];
-    CStrId field_0xa88;
-};
-
 struct UnkScenarioComponent_l7e3f6c {
     u8 pad_0x0[0xf8];
     UnkScenarioShape_l7e3f6c* shape;  // 0xf8
@@ -89,11 +83,6 @@ struct UnkScenarioComponent_l7e3f6c {
     bool check_actors;  // 0x1ea
 };
 static_assert(__builtin_offsetof(UnkScenarioComponent_l7e3f6c, check_actors) == 0x1ea, "layout");
-
-inline const CStrId& ShapeId_l7e3f6c() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return reinterpret_cast<UnkIdTableView_l7e3f6c*>(&s_table)->field_0xa88;
-}
 
 static inline UnkManager_71726af468* GetManager() {
     if (!g_unk_71726af468) {
@@ -141,7 +130,7 @@ bool fn_71007e3f6c(UnkScenarioComponent_l7e3f6c* self) {
         if (!HasCollision(*actor))
             continue;
         UnkScenarioShape_l7e3f6c* other =
-            reinterpret_cast<UnkScenarioShape_l7e3f6c*>(fn_7100864194(actor->field_0x2a0, &ShapeId_l7e3f6c()));
+            reinterpret_cast<UnkScenarioShape_l7e3f6c*>(fn_7100864194(actor->field_0x2a0, &GameManagerIdTable().field_0xa88));
         if (!other)
             continue;
         UnkScenarioBox_l7e3f6c a = self->shape->Bounds();

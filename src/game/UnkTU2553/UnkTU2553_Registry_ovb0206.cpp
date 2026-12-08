@@ -430,13 +430,8 @@ struct UnkIdTextData_df703c {
     };
 };
 
-inline UnkGameManagerIdTable& IdTable_df703c() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table;
-}
-
-inline CRntString TableText_df703c(u32 offset) {
-    const CStrId& id = *reinterpret_cast<const CStrId*>(IdTable_df703c().pad_0x0 + offset);
+inline CRntString TableText_df703c(CStrId UnkGameManagerIdTable::*slot) {
+    const CStrId& id = GameManagerIdTable().*slot;
     UnkIdTextData_df703c* data = reinterpret_cast<UnkIdTextData_df703c*>(id.data);
     ++data->reads;
     return CRntString(reinterpret_cast<UnkIdTextData_df703c*>(id.data)->str);
@@ -445,10 +440,10 @@ inline CRntString TableText_df703c(u32 offset) {
 CRntString fn_7100df703c(u32 kind) {
     u8 k = kind;
     if (k == 1)
-        return TableText_df703c(0x1cb0);
+        return TableText_df703c(&UnkGameManagerIdTable::field_0x1cb0);
     if (k == 2)
-        return TableText_df703c(0x1cb8);
-    return TableText_df703c(0x1ca8);
+        return TableText_df703c(&UnkGameManagerIdTable::field_0x1cb8);
+    return TableText_df703c(&UnkGameManagerIdTable::field_0x1ca8);
 }
 
 // ---- fn_7100df2dd4 ----
@@ -1018,7 +1013,7 @@ void fn_7100dfa010(UnkGameManager* manager, UnkLoadRequest_dfa010* request) {
         if (u8* inner = *reinterpret_cast<u8**>(self->field_0x2270 + 0x10))
             fn_7100b8903c(reinterpret_cast<UnkTutorialComposition*>(inner), nullptr);
     }
-    const CRntString& text = IdText(*reinterpret_cast<CStrId*>(IdTable_df703c().pad_0x0 + 0x16a8));
+    const CRntString& text = IdText(GameManagerIdTable().field_0x16a8);
     UnkNamedObject* found = nullptr;
     for (UnkNamedNode_ovb0206* n = self->field_0x478; n; n = n->next) {
         if (Equal(&n->value->name, &text)) {

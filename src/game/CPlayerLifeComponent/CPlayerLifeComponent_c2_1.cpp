@@ -12,7 +12,7 @@ struct UnkObj_7101165a40 {
 u32 CLifeComponent_ReadWriteProperty(UnkObj_7101165a40* self, UnkProp* p);
 
 u32 fn_7101165a40(UnkObj_7101165a40* self, UnkProp* p) {
-    if (!p->set && Is(p, Key(0xcf8)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0xcf8))
         return CRntFile_WriteFormat(p->stream, "i", self->field_0x314) != 0;
     return CLifeComponent_ReadWriteProperty(self, p);
 }

@@ -55,11 +55,6 @@ static inline const CRntString& IdString_ldfde4c(const CStrId& id) {
     return id.data->String();
 }
 
-inline UnkGameManagerIdTable& IdTable_ldfde4c() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table;
-}
-
 // The game manager's members this uses (game/UnkGameManager.h leaves them as padding).
 struct UnkGameManagerSlots_ldfde4c {
     u8 pad_0x0[0x478];
@@ -81,8 +76,7 @@ s32 fn_7100dfde4c(UnkGameManager* manager) {
     blackboards.PushBack(self->field_0xbf8);
     blackboards.PushBack(self->field_0x820);
     const CRntString& scenario = self->field_0x7f0;
-    // The slot is read as a string id here.
-    const CRntString& key = IdString_ldfde4c(*reinterpret_cast<CStrId*>(IdTable_ldfde4c().pad_0x0 + 0x16a8));
+    const CRntString& key = IdString_ldfde4c(GameManagerIdTable().field_0x16a8);
     UnkNamedObject_ldfde4c* found = nullptr;
     for (UnkNamedNode_ldfde4c* n = self->field_0x478; n; n = n->next) {
         if (fn_710007f120(reinterpret_cast<const UnkCompared_0x30*>(&n->value->name),

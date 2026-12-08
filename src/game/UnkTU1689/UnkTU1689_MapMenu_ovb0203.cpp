@@ -475,11 +475,6 @@ void fn_7100b422a8();
 void fn_7100b42be0(UnkMenuListener_ovb0203* listener, void* arg);
 struct UnkStateOwner;
 
-inline const CStrId& SectionId_ovb0203(u32 offset) {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return *reinterpret_cast<const CStrId*>(s_table.pad_0x0 + offset);
-}
-
 struct UnkIngameMenuState_ovb0203 {
     u8 pad_0x0[0x2e0];
     s32 state;  // 0x2e0
@@ -491,7 +486,7 @@ void fn_7100b42148(UnkMapMenuController_ovb0203* self, void* arg) {
         fn_7100b2eaac(reinterpret_cast<UnkStateOwner*>(fn_7100deac84(g_unk_7101d47310)), 7, true, true);
     bool flag = false;
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
-    const CStrId& section_id = SectionId_ovb0203(0x1150);
+    const CStrId& section_id = GameManagerIdTable().field_0x1150;
     CGameBBPropID& qid = ItemQualifiedId(g_unk_7172759478);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172759478), base::global::CStrId::Empty());

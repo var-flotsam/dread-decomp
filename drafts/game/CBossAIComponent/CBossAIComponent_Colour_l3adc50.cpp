@@ -14,13 +14,6 @@
 using base::global::CStrId;
 using base::math::CVector4D;
 
-// The id of the character class whose colours fade differently (slot 0x6f0 of the id table, which
-// include/game/UnkGameManagerIdTable.h does not name yet).
-inline const CStrId& FadeClassId_l3adc50() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return reinterpret_cast<const CStrId&>(s_table.pad_0x630[0x6f0 - 0x630]);
-}
-
 struct UnkCharClassObj_l3adc50 {
     void** vtable;
     u8 pad_0x8[0x90];
@@ -97,7 +90,8 @@ void fn_71003adc50(UnkBossColorAI_ovb0102* ai, UnkBossColorLink_ovb0102* link_ar
 
     UnkCharClassObj_l3adc50* obj = self->owner->char_class;
     UnkCharClassObj_l3adc50* cls = obj && fn_710009d50c(obj->vf_0x0(), fn_71011abbd4()) ? obj : nullptr;
-    if (cls->name == FadeClassId_l3adc50()) {
+    // The character class whose colours fade differently.
+    if (cls->name == GameManagerIdTable().field_0x6f0) {
         f32 t = value < 0.5f ? fn_7100076020(value * 2.0f, "i2") : 0.0f;
         for (u32 i = 0; i < self->entry_count; i++) {
             UnkColourEntry_l3adc50* e = &self->entries[i];

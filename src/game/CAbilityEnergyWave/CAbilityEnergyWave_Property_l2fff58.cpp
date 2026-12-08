@@ -33,7 +33,7 @@ struct UnkEnergyWave_l2fff58;
 UnkEnergyWaveEntry_l2fff58* fn_71003000cc(UnkEnergyWave_l2fff58* self, const CStrId* name);
 
 u32 fn_71002fff58(UnkEnergyWave_l2fff58* self, UnkProp* p) {
-    if (Is(p, Key(0x678))) {
+    if (Is(p, GameManagerIdTable().field_0x678)) {
         const char* text;
         CRntFile_ReadCString(p->stream, &text);
         UnkEnergyWaveEntry_l2fff58* entry;

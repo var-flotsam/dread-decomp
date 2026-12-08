@@ -90,7 +90,7 @@ u32 CCameraComponent_HandleProperty(UnkCameraComponent_l0e4ab8* self, UnkProp* p
                 return result;
         }
     }
-    if (Is(p, Key(0x1458)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1458) && p->set) {
         f32 x, y, z;
         UnkArg1_71010e2278* a1;
         UnkArg2_71010e2278* a2;
@@ -98,7 +98,7 @@ u32 CCameraComponent_HandleProperty(UnkCameraComponent_l0e4ab8* self, UnkProp* p
         CCameraComponent_CreateSceneObjectAndControllers(reinterpret_cast<UnkOwner_71010e2278*>(self), a1, a2, x, y, z);
         return true;
     }
-    if (Is(p, Key(0xa80)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0xa80) && p->set) {
         char buf[0x80];
         u8 flag;
         CRntFile_ReadFormat(p->stream, "sb", buf, &flag);
@@ -110,19 +110,19 @@ u32 CCameraComponent_HandleProperty(UnkCameraComponent_l0e4ab8* self, UnkProp* p
                           reinterpret_cast<UnkCamEntry_ovb5*>(*it), on);
         return true;
     }
-    if (Is(p, Key(0x2228)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x2228) && p->set) {
         fn_71010e51e4(reinterpret_cast<UnkCamComp7_ovb5*>(self));
         return true;
     }
-    if (!p->set && Is(p, Key(0xdc0)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0xdc0))
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->field_0x48) != 0;
-    if (p->set && Is(p, Key(0xdc0)))
+    if (p->set && Is(p, GameManagerIdTable().field_0xdc0))
         return CRntFile_ReadFormat(p->stream, "f", &self->field_0x48) != 0;
-    if (!p->set && Is(p, Key(0xda0)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0xda0))
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->default_fov) != 0;
-    if (p->set && Is(p, Key(0xda0)))
+    if (p->set && Is(p, GameManagerIdTable().field_0xda0))
         return CRntFile_ReadFormat(p->stream, "f", &self->default_fov) != 0;
-    if (p->set && Is(p, Key(0x13d0)))
+    if (p->set && Is(p, GameManagerIdTable().field_0x13d0))
         return CRntFile_ReadFormat(p->stream, "b", &self->scaled) != 0;
     return fn_71010c4250(reinterpret_cast<UnkBaseComponent*>(self), reinterpret_cast<UnkComponentProp*>(p));
 }

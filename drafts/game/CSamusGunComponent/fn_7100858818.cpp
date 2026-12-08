@@ -292,7 +292,6 @@ static inline void ApplyReset_l858818(UnkSamusGun_l858818* self) {
 static inline void SendContacts_l858818(UnkSamusGun_l858818* self) {
     void* tracker = g_unk_7101d47310->field_0x608->field_0x820;
     UnkCollisionContainer* container = self->owner->field_0x2a0;
-    // Needs the slot as a member of include/game/UnkGameManagerIdTable.h: base::global::CStrId field_0x2180.
     UnkCollisionObject* object = fn_7100864194(container, &GameManagerIdTable().field_0x2180);
     const f32(*transform)[4] = reinterpret_cast<UnkCollisionShape_l858818*>(object)->vtable->vf_0x70(
         reinterpret_cast<UnkCollisionShape_l858818*>(object));

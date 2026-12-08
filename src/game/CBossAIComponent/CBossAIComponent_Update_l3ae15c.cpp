@@ -26,11 +26,6 @@ void CBossAIComponent_UpdateDamageFX(UnkBossBlinkAI_ovb0102* self, f32 dt);
 bool fn_71010e390c(void* menu, const CStrId* id);
 bool fn_710110c4f8(void* self, bool flag);
 
-inline const CStrId& LifeBarId_l3ae15c() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table.field_0x998;
-}
-
 struct UnkBossLife_l3ae15c {
     u8 pad_0x0[0x50];
     f32 max;
@@ -100,7 +95,7 @@ void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt) {
         return;
     }
     if (self->owner->field_0x1b8 &&
-        fn_71010e390c(fn_7100defcec(g_unk_7101d47310), &LifeBarId_l3ae15c())) {
+        fn_71010e390c(fn_7100defcec(g_unk_7101d47310), &GameManagerIdTable().field_0x998)) {
         UnkFadeQuads_ovb0259* bar = &self->life_bar;
         UnkBossLife_l3ae15c* life = static_cast<UnkBossLife_l3ae15c*>(self->owner->field_0x1b8);
         if (life->max > 1.1920929e-07f)

@@ -70,8 +70,8 @@ void fn_7100543484(UnkEmmyLook_l543484* self) {
     void* anim = self->owner->field_0x220;
     if (!anim)
         return;
-    // The look-at control's id: a slot of the id table that has no member yet.
-    const void* key = GameManagerIdTable().pad_0x18f8 + (0x1978 - 0x18f8);
+    // The look-at control's id.
+    const void* key = &GameManagerIdTable().field_0x1978;
     UnkLookAt_l543484* look = reinterpret_cast<UnkLookAt_l543484*>(
         fn_71002d57ac(static_cast<UnkAnimOwner_l543484*>(anim)->registry, key));
     if (!look)

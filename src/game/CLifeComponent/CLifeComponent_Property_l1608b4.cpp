@@ -31,23 +31,23 @@ struct UnkObj_7101165a40;
 
 u32 CLifeComponent_ReadWriteProperty(UnkObj_7101165a40* component, UnkProp* p) {
     UnkLifeComp_l1608b4* self = reinterpret_cast<UnkLifeComp_l1608b4*>(component);
-    if (!p->set && Is(p, Key(0x1720)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0x1720))
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->life) != 0;
-    if (!p->set && Is(p, Key(0x1510)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0x1510))
         return CRntFile_WriteFormat(p->stream, "b", self->state == 2) != 0;
-    if (!p->set && Is(p, Key(0xcd0)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0xcd0))
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->shield) != 0;
-    if (!p->set && Is(p, Key(0xcd8)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0xcd8))
         return CRntFile_WriteFormat(p->stream, "f", self->life > 1.1920929e-07f ? (f64)(self->shield / self->life) : 0.0) != 0;
-    if (p->set && Is(p, Key(0x1fb8)))
+    if (p->set && Is(p, GameManagerIdTable().field_0x1fb8))
         return CRntFile_ReadFormat(p->stream, "fff", &self->field_0xe4, &self->field_0xe8, &self->field_0xec) != 0;
-    if (Is(p, Key(0x1fc0))) {
+    if (Is(p, GameManagerIdTable().field_0x1fc0)) {
         char buf[0x80];
         CRntFile_ReadFormat(p->stream, "s", buf);
         CRntString_AssignCString(&self->name, buf);
         return 1;
     }
-    if (Is(p, Key(0x1470))) {
+    if (Is(p, GameManagerIdTable().field_0x1470)) {
         fn_710115fd10(reinterpret_cast<UnkLifeComponentFull_ovb0000*>(self));
         return 1;
     }

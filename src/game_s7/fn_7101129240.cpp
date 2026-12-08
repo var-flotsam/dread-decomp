@@ -22,46 +22,46 @@ struct UnkObj_7101129240 {
 };
 
 u32 fn_7101129240(UnkObj_7101129240* self, UnkProp* p) {
-    if (!p->set && Is(p, Key(0x1758)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0x1758))
         return CRntFile_WriteFormat(p->stream, "i", self->field_0x110) != 0;
-    if (p->set && Is(p, Key(0x1758)))
+    if (p->set && Is(p, GameManagerIdTable().field_0x1758))
         return CRntFile_ReadFormat(p->stream, "i", &self->field_0x110) != 0;
-    if (!p->set && Is(p, Key(0x19c0)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0x19c0))
         return CRntFile_WriteFormat(p->stream, "i", self->field_0x388) != 0;
-    if (p->set && Is(p, Key(0x19c0)))
+    if (p->set && Is(p, GameManagerIdTable().field_0x19c0))
         return CRntFile_ReadFormat(p->stream, "i", &self->field_0x388) != 0;
-    if (Is(p, Key(0xaa8)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0xaa8) && p->set) {
         char buf[0x80];
         CRntFile_ReadFormat(p->stream, "s", buf);
         CStrId id(buf, true);
         self->field_0x48 = id;
         return true;
     }
-    if (Is(p, Key(0x21c8)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x21c8) && p->set) {
         char buf[0x80];
         CRntFile_ReadFormat(p->stream, "s", buf);
         self->field_0xa0.ReleaseAndTake(base::global::CStrId(buf, true));
         return true;
     }
-    if (Is(p, Key(0x2148)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x2148) && p->set) {
         bool value;
         CRntFile_ReadFormat(p->stream, "b", &value);
         self->field_0x108 = value;
         return true;
     }
-    if (Is(p, Key(0x1a80)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1a80) && p->set) {
         char buf[0x80];
         CRntFile_ReadFormat(p->stream, "s", buf);
         CRntString_AssignCString(&self->field_0xa8, buf);
         return true;
     }
-    if (Is(p, Key(0x1ad8)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1ad8) && p->set) {
         char buf[0x80];
         CRntFile_ReadFormat(p->stream, "s", buf);
         CRntString_AssignCString(&self->field_0xd8, buf);
         return true;
     }
-    if (Is(p, Key(0x1178)) && p->set) {
+    if (Is(p, GameManagerIdTable().field_0x1178) && p->set) {
         fn_7101129b08(self, false);
         return true;
     }

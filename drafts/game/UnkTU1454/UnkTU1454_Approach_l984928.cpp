@@ -127,7 +127,7 @@ void fn_7100984928(Unk_l984928* self) {
     case false:
         self->machine.Request(1);
         self->out_of_reach = true;
-        u64 hash = (*reinterpret_cast<UnkIdHolder_l984928**>(&GameManagerIdTable().pad_0x1278[0x1280 - 0x1278]))->hash;
+        u64 hash = reinterpret_cast<UnkIdHolder_l984928*>(GameManagerIdTable().field_0x1280.data)->hash;
         base::reflection::UnkReflTypeIdArg near_mode;
         near_mode.id = 0;
         base::reflection::UnkReflTypeIdArg near_mask;

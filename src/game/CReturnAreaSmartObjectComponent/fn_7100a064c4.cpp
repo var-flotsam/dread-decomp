@@ -14,11 +14,6 @@ using base::color::CColor4F;
 
 struct UnkStruct_7101176ea8;
 
-inline UnkGameManagerIdTable& ReturnAreaIdTable() {
-    static UnkGameManagerIdTable s_table;
-    return s_table;
-}
-
 struct UnkReturnAreaSmartObject_la064c4 {
     u8 pad_0x0[0x30];
     UnkReturnAreaOwner_ovb0123* owner;  // 0x30
@@ -57,14 +52,14 @@ void fn_7100a064c4(UnkReturnAreaSmartObject_la064c4* self) {
     if (player && (actions = player->actions)) {
         UnkReturnAreaEntries_la064c4 entries;
         entries.count = 0;
-        u64 key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(ReturnAreaIdTable().field_0x22b8.data)->key;
+        u64 key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(GameManagerIdTable().field_0x22b8.data)->key;
         if (fn_7101176ce8(actions, &entries, reinterpret_cast<void*>(key)))
             time = entries.items[0]->time;
     }
     CColor4F color(1.0f, 1.0f, 1.0f, 1.0f);
-    u64 key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(ReturnAreaIdTable().field_0x18e8.data)->key;
+    u64 key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(GameManagerIdTable().field_0x18e8.data)->key;
     fn_71001c2bac(model->slots, key, 0, &color, 1);
     color.a = 1.0f;
-    key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(ReturnAreaIdTable().field_0x18e8.data)->key;
+    key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(GameManagerIdTable().field_0x18e8.data)->key;
     fn_71001c3040(model->slots, key, 0, &color.r, 1, time);
 }

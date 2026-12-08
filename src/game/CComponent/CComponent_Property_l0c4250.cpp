@@ -39,11 +39,11 @@ static inline bool IsCharClass(ReflectedObject* obj) {
 
 u32 fn_71010c4250(UnkBaseComponent* self, UnkComponentProp* prop) {
     UnkProp* p = reinterpret_cast<UnkProp*>(prop);
-    if (!p->set && Is(p, Key(0xe88)))
+    if (!p->set && Is(p, GameManagerIdTable().field_0xe88))
         return CRntFile_WriteFormat(p->stream, "b", self->unk_0x38[4]) != 0;
-    if (p->set && Is(p, Key(0xe88)))
+    if (p->set && Is(p, GameManagerIdTable().field_0xe88))
         return CRntFile_ReadFormat(p->stream, "b", &self->unk_0x38[4]) != 0;
-    if (Is(p, Key(0xaa8)) && !p->set) {
+    if (Is(p, GameManagerIdTable().field_0xaa8) && !p->set) {
         char buf[0x80];
         if (self->field_0x30 && Owner(self)->object && IsCharClass(Owner(self)->object)) {
             ReflectedObject* obj = Owner(self)->object;

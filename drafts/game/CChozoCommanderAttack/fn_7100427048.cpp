@@ -178,7 +178,7 @@ void fn_7100427048(UnkCommanderAttack_l427048* self, f32 unused, f32 width, void
     node.m[10] = 1.0f;
     node.m[5] = 1.0f;
     node.m[0] = 1.0f;
-    FindNode(model, *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0xd48 + 0x10), &node);
+    FindNode(model, GameManagerIdTable().field_0xd58, &node);
     base::math::Vector3 facing(node.m[0], node.m[4], 0.0f);
     base::math::Vector3 position(node.m[3], node.m[7], node.m[11]);
     base::math::Vector3 start = position;

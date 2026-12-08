@@ -151,7 +151,7 @@ static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
 
 // The id of the archive section that holds the slot's rewards (a slot of the game's id table).
 static inline const CStrId& ArchiveSectionId() {
-    return reinterpret_cast<const CStrId&>(GameManagerIdTable().pad_0x1bf0);
+    return GameManagerIdTable().field_0x1bf0;
 }
 
 template <class Tag>

@@ -40,19 +40,19 @@ struct UnkActorComp_l24fc10 {
 };
 
 u32 fn_710024fc10(UnkActorComp_l24fc10* self, UnkProp* p) {
-    if (Is(p, Key(0x2008))) {
+    if (Is(p, GameManagerIdTable().field_0x2008)) {
         self->vf_0xb8(p->stream);
         return 1;
     }
-    if (Is(p, Key(0x2010))) {
+    if (Is(p, GameManagerIdTable().field_0x2010)) {
         self->vf_0xc0(p->stream);
         return 1;
     }
-    if (Is(p, Key(0x8c8))) {
+    if (Is(p, GameManagerIdTable().field_0x8c8)) {
         self->vf_0x58();
         return 1;
     }
-    if (Is(p, Key(0x1fc8))) {
+    if (Is(p, GameManagerIdTable().field_0x1fc8)) {
         bool value = false;
         CRntFile_Read(reinterpret_cast<base::global::CRntFile*>(p->stream), &value, 1, 1);
         bool flag = value;
@@ -87,7 +87,7 @@ u32 fn_710024fc10(UnkActorComp_l24fc10* self, UnkProp* p) {
         }
         return 1;
     }
-    if (Is(p, Key(0x2058))) {
+    if (Is(p, GameManagerIdTable().field_0x2058)) {
         const char* name;
         CRntFile_ReadCString(p->stream, &name);
         u64 crc = StringCrc64(name, __builtin_strlen(name));

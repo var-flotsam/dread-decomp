@@ -1,14 +1,13 @@
 // CCutsceneComponent's unit: copies a byte array into the entry named `id`: the component's own
 // entry when `id` is the id table's key at 0x1f00, otherwise the first entry in the list at 0xd0 with
 // that name. Names and layouts are placeholders.
-#include "../../../src/game_s7/UnkPropS7.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using unk_prop::Key;
 
 struct UnkCutsceneEntry_l7a9a04 {
     void** vtable;
@@ -27,7 +26,7 @@ struct UnkCutsceneComponent_l7a9a04 {
 static_assert(__builtin_offsetof(UnkCutsceneComponent_l7a9a04, own) == 0x158, "layout");
 
 void fn_71007a9a04(UnkCutsceneComponent_l7a9a04* self, const CStrId& id, const CRntVector<u8>& bytes) {
-    if (id == Key(0x1f00)) {
+    if (id == GameManagerIdTable().field_0x1f00) {
         for (u32 i = 0; i < bytes.count; ++i)
             self->own.bytes.GrowAt(i) = bytes.data[i];
         return;
