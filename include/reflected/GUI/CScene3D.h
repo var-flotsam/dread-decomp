@@ -23,7 +23,7 @@ public:
     static void refl_Destroy(void* obj);
     struct refl_Description;
     ~CScene3D() override;
-    u8 pad_0x190[0xcc8];
+    alignas(8) u8 pad_0x190[0xcc8];
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CScene3D) == 0xe58, "GUI::CScene3D size");

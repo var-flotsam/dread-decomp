@@ -11,7 +11,9 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
+// The GNU attribute, not [[noreturn]]: a source that includes <assert.h> first has already declared it
+// without one, and only the GNU form may be added on a later declaration.
+extern "C" __attribute__((noreturn)) void __assert_fail(const char* expr, const char* file, int line, const char* func);
 
 namespace base::global {
 

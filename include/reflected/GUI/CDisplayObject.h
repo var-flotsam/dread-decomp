@@ -6,8 +6,16 @@
 #include <cstddef>
 
 #include "reflected/CGameObject.h"
+#include "base/FixedVector.h"
+#include "base/global/CRntDictionary.h"
+#include "base/global/CRntString.h"
+#include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/GUI/DisplayState.h"
 #include "types.h"
+
+namespace GUI { class CDisplayObjectContainer; }
+namespace GUI { class CDisplayObjectDef; }
 
 namespace GUI {
 class CDisplayObject : public CGameObject {
@@ -23,7 +31,63 @@ public:
     static void refl_Destroy(void* obj);
     struct refl_Description;
     ~CDisplayObject() override;
-    u8 pad_0x10[0x180];
+    bool skin_state_locked = false;  // 0x10: while set, a new skin state is refused until the current one has played out (the name is inferred)
+    base::global::CStrId sSkinName;  // 0x18: the reflected property sSkinName's storage (the name is the property's)
+    base::global::CStrId skin_state_name;  // 0x20: the name of the skin state playing, empty when none (the name is inferred)
+    GUI::CDisplayObjectDef* def = nullptr;  // 0x28: the object's definition in its skin (the name is inferred)
+    void* state_player = nullptr;  // 0x30: the player of the skin state named by skin_state_name; its class has no name yet (the name is inferred)
+    GUI::DisplayState derived_state;  // 0x38: the display state composed with the parent's (the name is inferred)
+    GUI::DisplayState local_state;  // 0x78: the object's own display state (the name is inferred)
+    base::global::CRntDictionary<u32, void*> event_handlers;  // 0xb8: the Lua event handlers by event kind; the handler lists' class has no name yet (the name is inferred)
+    base::FixedVector<void*, 3> effects;  // 0x100: objects the display object owns and updates each step (the blink and fade effects among them); their base class has no name yet (the name is inferred)
+    GUI::CDisplayObjectContainer* parent = nullptr;  // 0x120: the container the object is a child of (the name is inferred)
+    void* state_object = nullptr;  // 0x128: the object the State property's name comes from; its class has no name yet (the name is inferred)
+    base::global::CStrId sID;  // 0x130: the reflected property sID's storage (the name is the property's)
+    s32 FocusIdx;  // 0x138: the reflected property FocusIdx's storage (the name is the property's); the constructor leaves it unset
+    s32 sort_key = 0;  // 0x13c: the place the object was given in the drawing order (the name is inferred)
+    s32 sort_key_override;  // 0x140: the drawing order the object was given in place of sort_key, INT32_MAX when none (the name is inferred, after the reflected function SetSortKeyOverride); the constructor leaves it unset
+    u32 change_flags = 0xffffffffu;  // 0x144: what changed since the derived state was last composed, a bit per kind (the name is inferred)
+    void* clickable_area_shape = nullptr;  // 0x148: the shape the object is clicked in, when it has one; its class has no name yet (the name is inferred)
+    base::global::CRntString ClickableAreaShapeID;  // 0x150: the reflected property ClickableAreaShapeID's storage, as text (the name is the property's)
+    bool initialized = false;  // 0x180: whether Init has run and Release has not (the name is inferred)
+    bool Focusable = false;  // 0x181: the reflected property Focusable's storage (the name is the property's)
+    bool DragDropEnabled = false;  // 0x182: the reflected property DragDropEnabled's storage (the name is the property's)
+    bool derived_state_stale = true;  // 0x183: derived_state must be composed again (the name is inferred)
+    bool dirty = true;  // 0x184: the object changed since vf_0x60 last ran (the name is inferred)
+    bool Autosize;  // 0x185: the reflected property Autosize's storage (the name is the property's); the constructor leaves it unset
+    bool sort_key_changed = true;  // 0x186: sort_key changed since vf_0x68 last ran (the name is inferred)
+    bool queued_for_update = false;  // 0x187: the object is in the GUI root's list of objects to update (the name is inferred)
+    bool keep_updating = false;  // 0x188: while set, the GUI root updates the object every frame even when nothing changed (the name is inferred)
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CDisplayObject) == 0x190, "GUI::CDisplayObject size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(GUI::CDisplayObject, skin_state_locked) == 0x10, "GUI::CDisplayObject::skin_state_locked");
+static_assert(offsetof(GUI::CDisplayObject, sSkinName) == 0x18, "GUI::CDisplayObject::sSkinName");
+static_assert(offsetof(GUI::CDisplayObject, skin_state_name) == 0x20, "GUI::CDisplayObject::skin_state_name");
+static_assert(offsetof(GUI::CDisplayObject, def) == 0x28, "GUI::CDisplayObject::def");
+static_assert(offsetof(GUI::CDisplayObject, state_player) == 0x30, "GUI::CDisplayObject::state_player");
+static_assert(offsetof(GUI::CDisplayObject, derived_state) == 0x38, "GUI::CDisplayObject::derived_state");
+static_assert(offsetof(GUI::CDisplayObject, local_state) == 0x78, "GUI::CDisplayObject::local_state");
+static_assert(offsetof(GUI::CDisplayObject, event_handlers) == 0xb8, "GUI::CDisplayObject::event_handlers");
+static_assert(offsetof(GUI::CDisplayObject, effects) == 0x100, "GUI::CDisplayObject::effects");
+static_assert(offsetof(GUI::CDisplayObject, parent) == 0x120, "GUI::CDisplayObject::parent");
+static_assert(offsetof(GUI::CDisplayObject, state_object) == 0x128, "GUI::CDisplayObject::state_object");
+static_assert(offsetof(GUI::CDisplayObject, sID) == 0x130, "GUI::CDisplayObject::sID");
+static_assert(offsetof(GUI::CDisplayObject, FocusIdx) == 0x138, "GUI::CDisplayObject::FocusIdx");
+static_assert(offsetof(GUI::CDisplayObject, sort_key) == 0x13c, "GUI::CDisplayObject::sort_key");
+static_assert(offsetof(GUI::CDisplayObject, sort_key_override) == 0x140, "GUI::CDisplayObject::sort_key_override");
+static_assert(offsetof(GUI::CDisplayObject, change_flags) == 0x144, "GUI::CDisplayObject::change_flags");
+static_assert(offsetof(GUI::CDisplayObject, clickable_area_shape) == 0x148, "GUI::CDisplayObject::clickable_area_shape");
+static_assert(offsetof(GUI::CDisplayObject, ClickableAreaShapeID) == 0x150, "GUI::CDisplayObject::ClickableAreaShapeID");
+static_assert(offsetof(GUI::CDisplayObject, initialized) == 0x180, "GUI::CDisplayObject::initialized");
+static_assert(offsetof(GUI::CDisplayObject, Focusable) == 0x181, "GUI::CDisplayObject::Focusable");
+static_assert(offsetof(GUI::CDisplayObject, DragDropEnabled) == 0x182, "GUI::CDisplayObject::DragDropEnabled");
+static_assert(offsetof(GUI::CDisplayObject, derived_state_stale) == 0x183, "GUI::CDisplayObject::derived_state_stale");
+static_assert(offsetof(GUI::CDisplayObject, dirty) == 0x184, "GUI::CDisplayObject::dirty");
+static_assert(offsetof(GUI::CDisplayObject, Autosize) == 0x185, "GUI::CDisplayObject::Autosize");
+static_assert(offsetof(GUI::CDisplayObject, sort_key_changed) == 0x186, "GUI::CDisplayObject::sort_key_changed");
+static_assert(offsetof(GUI::CDisplayObject, queued_for_update) == 0x187, "GUI::CDisplayObject::queued_for_update");
+static_assert(offsetof(GUI::CDisplayObject, keep_updating) == 0x188, "GUI::CDisplayObject::keep_updating");
+#pragma GCC diagnostic pop

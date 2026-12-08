@@ -23,7 +23,7 @@ public:
     static void refl_Destroy(void* obj);
     struct refl_Description;
     ~CLabel() override;
-    u8 pad_0x190[0x1b0];
+    alignas(8) u8 pad_0x190[0x1b0];
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CLabel) == 0x340, "GUI::CLabel size");
