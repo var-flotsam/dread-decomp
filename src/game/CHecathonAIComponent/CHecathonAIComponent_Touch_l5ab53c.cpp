@@ -138,6 +138,16 @@ static inline bool InState6(UnkHecathonAbility_l5ab53c* ability) {
     return ability && ability->GetState() == 6;
 }
 
+// True while the player is speed-boosting or shinesparking (either ability in state 6).
+static inline bool IsBoosting(UnkActor* player) {
+    auto* abilities = static_cast<UnkAbilitySet*>(player->field_0x2e0);
+    if (!abilities)
+        return false;
+    UnkHecathonAbility_l5ab53c* boost = FindAbility<fn_710033a31c>(abilities, fn_710033b6a4());
+    UnkHecathonAbility_l5ab53c* spark = FindAbility<fn_71003255a4>(abilities, fn_7100327d14());
+    return InState6(boost) || InState6(spark);
+}
+
 void fn_71005ab53c(UnkHecathonAI_l5ab53c* self, UnkLavaDropsShape_A2_b71* shape) {
     if (!self->armed)
         return;
@@ -151,16 +161,8 @@ void fn_71005ab53c(UnkHecathonAI_l5ab53c* self, UnkLavaDropsShape_A2_b71* shape)
     }
     if (touching) {
         UnkActor* player = fn_7100d7c990(self->owner);
-        if (!player)
-            goto done;
-        if (auto* abilities = static_cast<UnkAbilitySet*>(player->field_0x2e0)) {
-            UnkHecathonAbility_l5ab53c* boost = FindAbility<fn_710033a31c>(abilities, fn_710033b6a4());
-            UnkHecathonAbility_l5ab53c* spark = FindAbility<fn_71003255a4>(abilities, fn_7100327d14());
-            if (InState6(boost) || InState6(spark))
-                goto done;
-        }
-        self->field_0x1477c = reinterpret_cast<const UnkHecathonTunable_l5ab53c*>(&g_unk_71726e8d00)->field_0x44;
-        {
+        if (player && !IsBoosting(player)) {
+            self->field_0x1477c = reinterpret_cast<const UnkHecathonTunable_l5ab53c*>(&g_unk_71726e8d00)->field_0x44;
             UnkHecathonDamage_l5ab53c request;
             const auto* tunable = reinterpret_cast<const UnkHecathonDamageTunable_l5ab53c*>(&g_unk_7172716160);
             f32 damage;
@@ -185,6 +187,5 @@ void fn_71005ab53c(UnkHecathonAI_l5ab53c* self, UnkLavaDropsShape_A2_b71* shape)
         if (UnkActor* player = fn_7100d7c990(self->owner))
             fn_710116a170(player->field_0x1c0, self->owner->field_0x30);
     }
-done:
     self->touching = touching;
 }

@@ -85,6 +85,13 @@ struct UnkRewardText_b0242 {
     explicit UnkRewardText_b0242(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
 };
 
+// A reward entry of the rewards screen (0x14 bytes); kind 1 is the one the reveal waits for.
+struct UnkRewardEntry_b0242 {
+    s32 field_0x0;
+    s32 kind;  // 0x4
+    u8 pad_0x8[0xc];
+};
+
 struct UnkRewardsMode_b0242 {
     u8 pad_0x0[0x50];
     s32 field_0x50;
@@ -95,7 +102,8 @@ struct UnkRewardsMode_b0242 {
     u8 pad_0x64[4];
     const char* field_0x68[3];
     UnkGuiDisplayObject* field_0x80[4];
-    u8 pad_0xa0[0x998];
+    u8 pad_0xa0[0x38];
+    UnkRewardEntry_b0242 entries[120];  // 0xd8
     u32 count;  // 0xa38
     u8 pad_0xa3c[4];
     u32 field_0xa40;

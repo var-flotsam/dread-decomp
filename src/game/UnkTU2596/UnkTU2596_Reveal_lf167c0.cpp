@@ -10,6 +10,13 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+// A reward entry of the rewards screen (0x14 bytes); kind 1 is the one the reveal waits for.
+struct UnkRewardEntry_b0242 {
+    s32 field_0x0;
+    s32 kind;  // 0x4
+    u8 pad_0x8[0xc];
+};
+
 struct UnkRewardsMode_b0242 {
     u8 pad_0x0[0x50];
     s32 field_0x50;
@@ -20,7 +27,8 @@ struct UnkRewardsMode_b0242 {
     u8 pad_0x64[4];
     const char* field_0x68[3];
     UnkGuiDisplayObject* field_0x80[4];
-    u8 pad_0xa0[0x998];
+    u8 pad_0xa0[0x38];
+    UnkRewardEntry_b0242 entries[120];  // 0xd8
     u32 count;  // 0xa38
     u8 pad_0xa3c[4];
     u32 field_0xa40;
@@ -71,9 +79,9 @@ static inline u8* Timer() {
     return t;
 }
 
-// The kind of the reward entry at an index (0x14 bytes each from +0xdc).
-inline s32 EntryKind(UnkRewardsMode_b0242* self, s32 index) {
-    return *reinterpret_cast<s32*>(reinterpret_cast<u8*>(self) + (s64)index * 20 + 0xdc);
+// The kind of the reward entry at an index.
+static inline s32 EntryKind(const UnkRewardsMode_b0242* self, s32 index) {
+    return self->entries[index].kind;
 }
 
 void fn_7100f167c0(UnkRewardsMode_b0242* self, f32 dt) {
