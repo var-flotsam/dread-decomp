@@ -1,7 +1,6 @@
 // CAccessPointComponent unit (tools/tu_map.py, unit 1581): the access point's destructor body. It releases
-// the members fn_7100a6c9f4 builds, in reverse: the name, the registry map, the arrays, the listener, the
-// deferred-set registration, the four states, the state machine, the chained map, three string ids and the
-// callback set, then runs the usable component's destructor. Names and layouts are placeholders.
+// its members in reverse: the name, the registry map, the arrays, the listener, the registration, the four
+// states, the state machine, the chained map, three string ids and the callback set. Names and layouts are placeholders.
 #include "base/UnkChainedMap.h"
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
@@ -71,6 +70,11 @@ static_assert(sizeof(UnkApCallbacks_la6ce48) == 0x60, "layout");
 struct UnkApDelegate_la6ce48 {
     void* object;
     void (*function)();
+
+    void Clear() {
+        object = nullptr;
+        function = nullptr;
+    }
 };
 
 struct UnkApMachine_la6ce48;
@@ -142,11 +146,11 @@ static_assert(__builtin_offsetof(UnkAp_la6ce48, registry) == 0x928, "layout");
 static_assert(__builtin_offsetof(UnkAp_la6ce48, name) == 0x990, "layout");
 
 static inline void DestroyState(UnkApState_la6ce48* state) {
-    state->field_0x30 = {nullptr, nullptr};
-    state->field_0x40 = {nullptr, nullptr};
-    state->field_0x50 = {nullptr, nullptr};
-    state->field_0x60 = 0;
     state->field_0x68 = 0;
+    state->field_0x60 = 0;
+    state->field_0x50.Clear();
+    state->field_0x40.Clear();
+    state->field_0x30.Clear();
     state->vtable = g_unk_7101a902c8 + 2;
     fn_71000a1c60(&state->value);
 }
@@ -156,7 +160,8 @@ static inline void Release(UnkRefObject* p) {
         p->vf_0x10();
 }
 
-void fn_7100a6ce48(UnkAp_la6ce48* self) {
+void fn_7100a6ce48(void* object) {
+    UnkAp_la6ce48* self = static_cast<UnkAp_la6ce48*>(object);
     self->vtable = g_unk_7101a8fe10 + 2;
     self->name.~CStrId();
     fn_7100065f0c(self->field_0x978);
@@ -182,8 +187,7 @@ void fn_7100a6ce48(UnkAp_la6ce48* self) {
         self->registrations->Remove(reinterpret_cast<UnkClone_fn_7100a73fd0*>(&self->registrations));
         self->registrations = nullptr;
     }
-    self->field_0x868.function = nullptr;
-    self->field_0x868.object = nullptr;
+    self->field_0x868.Clear();
 
     DestroyState(&self->states[3]);
     DestroyState(&self->states[2]);

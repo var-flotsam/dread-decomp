@@ -1,13 +1,13 @@
 // GUI::CModel3D unit: creates the model updater component's def, names it "MODELUPDATER" and appends it
 // to the character class's component defs. Names and layouts are placeholders.
 #include "types.h"
-#include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponentDef.h"
+#include "game/ComponentKinds.h"
 #include "game/UnkKeyId_b0129.h"
 #include "reflected/CActorComponentDef.h"
 
@@ -32,19 +32,6 @@ struct UnkCharClass_l1f3f88 {
     base::global::CRntVector<CActorComponentDef*> field_0xa0;  // 0xa0
 };
 
-// The "MODELUPDATER" id, built on first use and released at exit.
-struct UnkModelUpdaterId_l1f3f88 {
-    base::global::StrIdBase field_0x0;  // 0x0
-    UnkModelUpdaterId_l1f3f88() : field_0x0("MODELUPDATER", true) {
-        fn_7100000250(CStrId_Destroy, this, g_unk_7101a19000);
-    }
-};
-
-inline const CStrId& ModelUpdaterId_l1f3f88() {
-    static UnkModelUpdaterId_l1f3f88 s_id;
-    return static_cast<const CStrId&>(s_id.field_0x0);
-}
-
 // Creates an instance of the registered class when it is an actor component def.
 static inline CActorComponentDef* CreateDef(UnkRegClass_b0129* reg) {
     if (!fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(reg),
@@ -67,7 +54,7 @@ CActorComponentDef* fn_71011f3f88(base::core::CAsset* char_class) {
     UnkCharClass_l1f3f88* self = reinterpret_cast<UnkCharClass_l1f3f88*>(char_class);
     UnkRegClass_b0129* reg = fn_7100253834(reinterpret_cast<const UnkKeyId_b0129*>(&fn_710116f89c()->sName));
     CActorComponentDef* def = CreateDef(reg);
-    def->name = ModelUpdaterId_l1f3f88();
+    def->name = Kind_MODELUPDATER();
     SetClassName(def, fn_710116f89c()->sName);
     self->field_0xa0.PushBack(def);
     return def;
