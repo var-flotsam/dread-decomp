@@ -31,7 +31,7 @@ struct UnkSoundStart98 {
     bool field_0x75;
     bool field_0x76;
     bool field_0x77;
-    bool field_0x78;  // the first player is in use
+    bool field_0x78;  // a sound was given
     bool field_0x79;
     bool field_0x7a;
     bool field_0x7b;
@@ -50,20 +50,20 @@ void fn_71000f37e8(UnkSoundStart98* self, void* target, void* sound, u32 id, u64
     fn_7101206444(reinterpret_cast<u8*>(self->field_0x38), target);
     fn_71012053d4(self->field_0x30, base::math::simd::Vec4{0.0f, 0.0f, 0.0f, 0.0f});
     fn_7101205404(self->field_0x30, base::math::simd::Vec4{0.0f, 0.0f, 0.0f, 0.0f});
+    self->field_0x73 = false;
     self->field_0x74 = false;
     self->field_0x75 = false;
     self->field_0x76 = false;
-    self->field_0x73 = false;
-    self->field_0x72 = true;
-    self->field_0x78 = sound != nullptr;
     self->field_0x40 = id;
     self->field_0x48 = key;
+    self->field_0x72 = true;
+    self->field_0x78 = sound != nullptr;
     self->field_0x79 = false;
     self->field_0x77 = false;
-    self->field_0x7a = false;
     self->field_0x7b = false;
+    self->field_0x7a = false;
     self->field_0x54 = 0;
     self->field_0x68 = -1;
-    self->field_0x70 = false;
     self->field_0x71 = false;
+    self->field_0x70 = false;
 }

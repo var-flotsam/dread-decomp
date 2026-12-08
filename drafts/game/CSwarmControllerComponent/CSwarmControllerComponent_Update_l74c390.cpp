@@ -157,16 +157,17 @@ void fn_710074c390(UnkSwarmController_74c390* self, f32 dt) {
                 UnkBillboard_74c390* billboard = fn_710009d50c(obj->GetClass(), fn_710072be34()) ? obj : nullptr;
                 f32 reach = radius + billboard->width * -0.5f;
                 if (reach * reach > distance_sq) {
-                    f32 speed = member->acceleration * dt + member->speed;
-                    speed = speed > 0.0f ? speed : 0.0f;
+                    f32 acceleration = member->acceleration;
+                    f32 speed = member->speed + acceleration * dt;
+                    speed = 0.0f < speed ? speed : 0.0f;
                     member->speed = speed;
-                    f32 step = speed * dt;
+                    f32 step = dt * speed;
                     f32 dx = member->direction.x * step;
                     f32 dy = member->direction.y * step;
                     f32 dz = member->direction.z * step;
-                    pos.x += dx;
-                    pos.y += dy;
-                    pos.z += dz;
+                    pos.x = dx + pos.x;
+                    pos.y = pos.y + dy;
+                    pos.z = pos.z + dz;
                     fn_710074566c(reinterpret_cast<UnkStruct_71007455dc*>(member), &pos.x);
                 }
             }

@@ -1,9 +1,11 @@
+// Unit 1449: the point at the owner's reach towards a target: half the collider's width plus 50 (or 100
+// without one, 0 when fn_710097e23c finds something) along the direction from the actor to the target.
+// Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
 
 using base::global::CStrId;
 
@@ -134,10 +136,10 @@ base::math::Vector3 fn_710097c53c(UnkFollower_b0197* self, const UnkFollowTarget
     f32 tx = target->x_0x44;
     f32 ty = target->y_0x54;
     f32 tz = target->z_0x64;
-    base::math::Vector3 u = Normalized(base::math::Vector3(tx, ty, tz) - actor->vf_0x188());
-    f32 sx = reach * u.x;
-    f32 sy = reach * u.y;
-    f32 sz = reach * u.z;
-    base::math::Vector3 q = actor->vf_0x188();
-    return base::math::Vector3(sx + q.x, sy + q.y, sz + q.z);
+    base::math::Vector3 dir = Normalized(base::math::Vector3(tx, ty, tz) - actor->vf_0x188());
+    f32 offset_y = reach * dir.y;
+    f32 offset_x = reach * dir.x;
+    f32 offset_z = reach * dir.z;
+    base::math::Vector3 from = actor->vf_0x188();
+    return base::math::Vector3(offset_x + from.x, offset_y + from.y, offset_z + from.z);
 }
