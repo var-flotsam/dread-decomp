@@ -4,6 +4,7 @@
 // 0x71002f650c-0x71002f8194). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/UnkStrIdPathPair.h"
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkNode;
@@ -17,3 +18,4 @@ UnkNode_71002f7324** fn_71002f7a2c(void* buckets, u32 index);
 extern UnkResourceManager* g_unk_71726ae8a8;
 extern void* g_unk_7101a22398[];
 extern char g_unk_7101a222e8[];
+bool fn_71002f70b0(UnkResourceManager* self, const base::global::CStrId* first, const base::global::CStrId* second);

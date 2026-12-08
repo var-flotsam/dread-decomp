@@ -18,3 +18,4 @@ bool fn_71011a91c4(UnkModelManager* self, void* handle, u32 id);
 void fn_71011a9bb4(UnkModelManager* self, UnkFxObject_ovb0041* fx);
 void fn_71011aa820(UnkModelManager* self);
 void fn_71011aa5a4(UnkFxCache* cache, const base::global::CFilePathStrId* path);
+void fn_71011aa898(UnkModelManager* self, u64* model);

@@ -160,7 +160,6 @@ struct UnkPackLoader_b0163;
 
 UnkPackRef_b0163 fn_7101197008(UnkPackManager_b0163* self, const CFilePathStrId& path, const UnkMaskedId& id,
                                bool flag);
-void fn_7101192ae8(UnkPackLoader_b0163* self);
 
 namespace lua_bind {
 s32 LaunchCutscene(lua_State* L) {
@@ -696,7 +695,6 @@ s32 LaunchCutsceneAtFrame(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkResourceManager;
-bool fn_71002f70b0(UnkResourceManager* self, const CStrId* first, const CStrId* second);
 void fn_7101097030();
 
 struct UnkEndGameNode_b0163 {

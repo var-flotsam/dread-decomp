@@ -236,9 +236,6 @@ s32 HasItem(lua_State* L) {
 }
 }  // namespace lua_bind
 
-void fn_7100df2dd4(UnkGameManager* self, const CStrId& a, u8 b1, u8 b2, u8 b3, u8 b4, u8 b5, const CStrId& c,
-                   const CStrId& d, const UnkLuaVec3_b0164& v);
-
 namespace lua_bind {
 s32 PlayCutsceneOnScenarioLoaded(lua_State* L) {
     const char* s1;

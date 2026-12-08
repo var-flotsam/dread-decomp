@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkActorParts_b52;
 class UnkActor_7100233910;
 struct UnkMatrix4_b0233;
 struct UnkTeleporterObject_b0233;
@@ -75,3 +76,4 @@ void fn_71002337d0(UnkScenarioObject_ovb0032* object, UnkScenario_ovb0032* scena
 void fn_710023ae38(void* self);
 void fn_7100233f84(UnkTeleporterObject_b0233* object, UnkMatrix4_b0233* matrix, bool);
 void fn_7100233910(UnkActor_7100233910* self, bool value);
+void fn_71002328dc(UnkActorParts_b52* self);

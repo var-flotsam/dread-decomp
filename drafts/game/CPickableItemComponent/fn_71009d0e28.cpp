@@ -7,6 +7,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
+#include "game/CPlaythrough.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -26,7 +27,6 @@ struct UnkStrIdHandle {
 };
 void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 
-extern void* g_unk_71726ad550;
 void* fn_7100ae09a4(void* registry, CStrId id);
 
 f32 fn_7101142988(UnkInventory* inventory, const CGameBBPropID& item, f32 fallback);
