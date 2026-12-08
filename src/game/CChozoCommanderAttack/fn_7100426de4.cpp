@@ -4,8 +4,9 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "../../../src/game_s7/PropertyBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
+#include "game/CChozoCommanderBeamBurstAttack.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -61,7 +62,10 @@ public:
 };
 static_assert(__builtin_offsetof(UnkCommanderAttack_l426de4, angle) == 0x28, "layout");
 
-void fn_7100426de4(UnkCommanderAttack_l426de4* self, bool flag, f32 speed, f32 min_rate, f32 max_rate) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7100426de4(UnkBurstStart_ovb0135* attack, bool flag, f32 speed, f32 min_rate, f32 max_rate) {
+    // This unit's view of the attack.
+    UnkCommanderAttack_l426de4* self = reinterpret_cast<UnkCommanderAttack_l426de4*>(attack);
     if (!self->owner->animation)
         return;
     f32 target = self->vf_0xf0(flag);

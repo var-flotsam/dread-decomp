@@ -312,6 +312,7 @@ address,digest,verdict,rules,detail
 0x71003fbe0c,a2:1ea7819682e320ae9eb2f71a211068f8,behaves,11,7 of 7 mutants rejected; similarity 78.8%; operations; mutants 9 made; 7 tried; 7 rejected; 0 unjudged; 0 same
 0x71003fd0b0,a2:d0f872fe5934fdf87a50a90fdf6e3367,inconclusive,11,behaves; but mutant 0 passes too (f32 up = value >= lo ? value : lo;); also after a targeted search: the input
 0x710041c498,a2:7c6159e2f1c796bc6a3c12f45c08b824,behaves,11,8 of 8 mutants rejected; similarity 25.9%; control; mutants 22 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
+0x7100426de4,a2:73bf3f6fdc8a6ee57bdbb9644239e0e5,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100430124,a2:10355d89d2ccf1ac0514d14d85192185,behaves,11,8 of 8 mutants rejected; similarity 51.5%; operations; mutants 44 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100430830,a2:3248e6a1af0e0ea3132f363389408538,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100437038,a2:6140128d7e9276550fb7607a7b6dc332,behaves,11,3 of 3 mutants rejected (a small body: every mutant that builds to other code rejected); similarity 93.9%; ope
