@@ -2442,7 +2442,7 @@ address,size,name,name_source,subsystem,status
 0x7100980880,600,fn_7100980880,unknown,unknown,O
 0x7100980ad8,504,fn_7100980ad8,unknown,unknown,O
 0x7100980cd0,272,fn_7100980cd0,unknown,unknown,O
-0x7100980de0,616,fn_7100980de0,unknown,unknown,U
+0x7100980de0,616,fn_7100980de0,unknown,unknown,O
 0x7100981048,280,fn_7100981048,unknown,unknown,O
 0x7100981160,256,fn_7100981160,unknown,unknown,O
 0x7100981260,692,fn_7100981260,unknown,unknown,U

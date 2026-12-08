@@ -2,6 +2,7 @@
 // target position, with the "init" animation (when playing) held at its last frame meanwhile; returns the
 // angle in radians, or 0. Names and layouts are placeholders.
 #include "game/CActionInstance.h"
+#include "game/CAIAimAction.h"
 #include "types.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
@@ -30,9 +31,6 @@ struct UnkCannonShotAimState_l46534c {
 
 struct UnkTrackObject_7101178010;
 struct UnkPlayer_b42;
-
-bool fn_7100b8fa7c(UnkAimAction* action, f32* angle, const base::math::Matrix44* matrix, u64* hash, UnkPosition* position,
-                   bool flag, bool flag2);
 
 f32 fn_710046534c(UnkCannonShot_l464fc4* shot) {
     auto* self = reinterpret_cast<UnkCannonShotAimState_l46534c*>(shot);

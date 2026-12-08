@@ -1,7 +1,7 @@
 // CChozoCommanderKiStrikeAttack's unit: per-frame update of the strike while its phase is 0. Resets the game
 // manager's state, then, once the owner's track carries a modify-damage track, either finishes the opening
 // action or keeps sending it. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityEnergyWave.h"
