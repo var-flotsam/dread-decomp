@@ -158,8 +158,8 @@ u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) 
     if (!event->collider || !self->owner->collision || !self->owner->animation)
         return 2;
     const CStrId* name = fn_7100864018(self->owner->collision, event->collider);
-    u32 result;
     bool body_hit;
+    u32 result;
     if (IsMask(name)) {
         if (!(event->flags & 0x2000041e))
             return 2;
@@ -217,9 +217,12 @@ u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) 
         if (!(*name == g_unk_71727041f0)) {
             UnkCollisionObject* body = fn_7100864194(self->owner->collision, &g_unk_71727041f0);
             base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(body));
-            f32 dx = event->x - transform.m[3];
-            f32 dy = event->y - transform.m[7];
-            f32 dz = event->z - transform.m[11];
+            f32 body_y = transform.m[7];
+            f32 body_x = transform.m[3];
+            f32 body_z = transform.m[11];
+            f32 dx = event->x - body_x;
+            f32 dy = event->y - body_y;
+            f32 dz = event->z - body_z;
             if (!(dx * dx + dy * dy + dz * dz <= 19600.0f)) {
                 const auto* tunables = reinterpret_cast<const UnkScorpiusTunables_l696f04*>(&g_unk_7172703e88);
                 fn_71008c1538(request, event->damage * tunables->field_0x54);

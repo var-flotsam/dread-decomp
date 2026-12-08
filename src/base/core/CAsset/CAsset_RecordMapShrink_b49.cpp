@@ -1,46 +1,30 @@
-// Unit 24 (base::core::CAsset): the map of string ids to 0x80-byte records (the types of
-// src/base/UnkAssetRecordMap.cpp and src/base/core/CAsset/fn_7100018558.cpp). fn_710001871c
-// reallocates both arrays to the current count: the records are moved over and destroyed, the
-// keys copied (counting a use) and released. Names and layouts are placeholders.
+// Unit 24 (base::core::CAsset): the dictionary of an AssetPathTable (base/core/AssetPathTable.h), string
+// ids to base::core::AssetTypePaths records. fn_710001871c reallocates both arrays to the current count: the
+// records are moved over and destroyed (fn_7100017ce8), the keys copied (counting a use) and released.
 
 #include <new>
 
-#include "base/UnkAssetKeyedMap.h"
-#include "base/UnkDestructors.h"
-#include "base/UnkStrIdPathPair.h"
+#include "base/core/AssetPathTable.h"
+#include "base/core/AssetTypePaths.h"
 #include "base/global/CRntSmallDictionary.h"
-#include "base/global/CRntVector.h"
-#include "base/core/CAsset.h"
-#include "base/global/CFilePathStrId.h"
+#include "base/global/CStrId.h"
 #include "types.h"
 
-using UnkAssetStrId = base::UnkStrIdMember;
-using UnkAssetPathId = base::UnkStrIdMemberOf<g_file_path_pool>;
+using base::core::AssetTypePaths;
+using base::global::CRntSmallDictionary;
+using base::global::CStrId;
 
-struct UnkRecord80 {
-    UnkAssetKeyedMap<UnkStrIdPathPair, UnkAssetPathId> field_0x0;
-    UnkAssetKeyedMap<UnkStrIdPathPair, UnkAssetPathId> field_0x28;
-    base::global::CRntVector<UnkAssetPathId> field_0x50;
-    UnkAssetPathId field_0x78;
-
-    UnkRecord80(UnkRecord80&& other) = default;
-};
-static_assert(sizeof(UnkRecord80) == 0x80, "UnkRecord80 layout");
-
-template <class V>
-using UnkIdMap = base::global::CRntSmallDictionary<UnkAssetStrId, V>;
-
-void fn_710001871c(UnkIdMap<UnkRecord80>* self) {
+void fn_710001871c(CRntSmallDictionary<CStrId, AssetTypePaths>* self) {
     if (self->count != self->capacity) {
-        UnkRecord80* values = static_cast<UnkRecord80*>(
-            self->allocator->Allocate((u64)self->count * sizeof(UnkRecord80), 8, self->flags));
-        UnkAssetStrId* keys = static_cast<UnkAssetStrId*>(
-            self->allocator->Allocate((u64)self->count * sizeof(UnkAssetStrId), 8, self->flags));
+        AssetTypePaths* values = static_cast<AssetTypePaths*>(
+            self->allocator->Allocate((u64)self->count * sizeof(AssetTypePaths), 8, self->flags));
+        CStrId* keys = static_cast<CStrId*>(
+            self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
         if (self->values) {
-            UnkRecord80* src = self->values;
-            UnkRecord80* dst = values;
+            AssetTypePaths* src = self->values;
+            AssetTypePaths* dst = values;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
-                new (dst) UnkRecord80(static_cast<UnkRecord80&&>(*src));
+                AssetTypePaths::MoveConstruct(dst, *src);
                 fn_7100017ce8(src);
             }
             self->allocator->Free(self->values);
@@ -48,15 +32,12 @@ void fn_710001871c(UnkIdMap<UnkRecord80>* self) {
         if (self->keys) {
             // A 64-bit index for the new array beside the 32-bit counter: the end test compares
             // 32 bits (as fn_710000542c).
-            UnkAssetStrId* src = self->keys;
+            CStrId* src = self->keys;
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
                 asm("" : "+r"(src));  // the old keys are walked by pointer
-                base::global::StringPoolEntry* data = src->data;
-                keys[j].data = data;
-                if (&g_string_pool->empty != data)
-                    ++data->ref_count;
-                src->~UnkAssetStrId();
+                new (&keys[j]) CStrId(*src);
+                src->~CStrId();
             }
             self->allocator->Free(self->keys);
         }

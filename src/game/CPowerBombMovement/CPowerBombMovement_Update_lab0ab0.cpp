@@ -22,6 +22,7 @@
 #include "game/UnkTU53.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
+#include "game/UnkTU1102.h"
 
 using base::reflection::ReflectedObject;
 
@@ -87,7 +88,6 @@ struct UnkTgmRefVector_b205 {
     UnkTgmRef_b205** data;
     u32 count;
 };
-UnkTgmRefVector_b205* fn_71006e9fb4();
 
 struct UnkXParasiteAI;
 struct UnkVector3_b55;
@@ -186,6 +186,7 @@ static inline UnkPbParasite_lab0ab0* Parasite(UnkTgmRef_b205* ref) {
     return ref ? reinterpret_cast<UnkPbParasite_lab0ab0*>(ref->target) : nullptr;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
     const UnkPbTunables_lab0ab0& tunables = g_unk_7172754138;
     if (self->field_0x4c8) {
@@ -239,8 +240,8 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
         if (!fn_71006eb590(reinterpret_cast<UnkXParasiteAI*>(parasite)))
             continue;
         UnkPbPos_lab0ab0* owner = self->owner;
-        UnkPbPos_lab0ab0* actor = parasite->actor;
         f32 ox = owner->x, oy = owner->y, oz = owner->z;
+        UnkPbPos_lab0ab0* actor = parasite->actor;
         f32 tx = actor->x, ty = actor->y, tz = actor->z;
         f32 dx = ox - tx;
         f32 dy = oy - ty;
@@ -251,7 +252,7 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
             point = point + UnkPbVec2_lab0ab0{0.0f, RandomRange(0.0f, parasite->spread_x)};
             base::math::Vector3 target(point.x, point.y, 0.0f);
             CXParasiteAIComponent_SetBeingAttractedToPowerBombPos(reinterpret_cast<UnkXParasiteAI*>(parasite),
-                                           reinterpret_cast<UnkVector3_b55*>(&target));
+                                                                  reinterpret_cast<UnkVector3_b55*>(&target));
         }
     }
     fn_7100e2eef8(HitManager(), base::math::Vector3(self->owner->x, self->owner->y, 0.0f), fabsf(self->radius));
