@@ -505,7 +505,7 @@ address,size,name,name_source,subsystem,status
 0x710120fe18,12,fn_710120fe18,unknown,unknown,O
 0x710120fe24,268,fn_710120fe24,unknown,unknown,U
 0x710120ff30,92,fn_710120ff30,unknown,unknown,O
-0x710120ff8c,48,fn_710120ff8c,unknown,unknown,U
+0x710120ff8c,48,fn_710120ff8c,unknown,unknown,O
 0x710120ffbc,12,fn_710120ffbc,unknown,unknown,O
 0x710120ffc8,384,fn_710120ffc8,unknown,unknown,O
 0x7101210148,12,fn_7101210148,unknown,unknown,O
