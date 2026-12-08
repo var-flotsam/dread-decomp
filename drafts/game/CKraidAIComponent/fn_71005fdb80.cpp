@@ -11,6 +11,7 @@
 #include "game/CBombMovement.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CInputComponent.h"
+#include "game/CPlayerLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFlagListS7.h"
@@ -41,8 +42,6 @@ extern CStrId g_unk_71726f3790 __attribute__((visibility("hidden")));
 extern u64 g_unk_710164a220;  // the timeline id set when a bomb timer runs out
 extern u64 g_unk_710164a228;  // the timeline id set when bombs appear
 extern UnkTunable g_unk_7172753ad0;
-
-void fn_710116a168(void* target, void* key);
 
 struct UnkFanBombEntry_ovb0122 {
     u8 pad_0x0[0x10];

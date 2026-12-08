@@ -198,7 +198,6 @@ UnkEnumType* fn_7100231b40();
 void fn_7100248cd4(void* dst, const void* src);
 extern TypeConverter g_unk_717269c4b8;
 void fn_710023de90(void* dst, const void* src) __attribute__((visibility("hidden")));
-UnkEnumType* fn_7100231c1c();
 extern UnkNamedValue g_unk_717269c4e0;
 extern UnkNamedValue g_unk_717269c4f0;
 extern UnkNamedValue g_unk_717269c500;

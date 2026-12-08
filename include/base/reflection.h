@@ -160,5 +160,6 @@ UnkStrIdRecord_lfa4b64* fn_7100fa4b64(UnkStrIdRecord_lfa4b64* self, const UnkStr
 extern char g_unk_7101cab428[];
 void fn_710025ad0c(char*);
 void fn_7100fa45a4(UnkObject_lfa45a4* self);
+void fn_7100202d44(UnkItem* item, bool value);
 void* fn_7100d8dff0(void* manager);
 void fn_7100204460(UnkRectEntries_ovb0061* self, const UnkRectEntry_ovb0061* value);

@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"
 #include "game/UnkBoxVector_b0236.h"
+#include "game/UnkTU107.h"
 #include "types.h"
 
 struct UnkRect_b0236 {
@@ -12,7 +13,6 @@ struct UnkRect_b0236 {
     UnkRect_b0236(f32 a, f32 b, f32 c, f32 d) : min_x(a), min_y(b), max_x(c), max_y(d) {}
 };
 
-void fn_710010d604(UnkBox_b0236* box);
 void fn_710010d640(UnkBox_b0236* box, u32 word, const UnkRect_b0236& rect);
 
 // Sets the number of boxes: grows the array if needed and constructs the new ones.
