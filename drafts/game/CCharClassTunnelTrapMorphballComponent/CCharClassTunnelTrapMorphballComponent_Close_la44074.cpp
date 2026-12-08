@@ -1,9 +1,10 @@
-// CCharClassTunnelTrapMorphballComponent's unit (tools/tu_map.py unit 1560): closes the trap at once: resets
-// its colliders, lowers the owner's shield, plays the close action, clears the navigation item and stores
-// the "forced opened" flag in the current scenario's blackboard section. Names and layouts are placeholders.
+// CCharClassTunnelTrapMorphballComponent's unit: closes the trap at once: resets its colliders, lowers the
+// owner's shield, plays the close action, clears the navigation item and stores the "forced opened" flag in
+// the current scenario's blackboard section. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassTunnelTrapMorphballComponent.h"
@@ -21,10 +22,7 @@
 using base::global::CStrId;
 
 struct UnkWeakTarget;
-struct UnkDoorLifeOwner_b56;
-struct UnkDoorLifeShield_b56;
 
-UnkDoorLifeShield_b56* fn_710030a820(UnkDoorLifeOwner_b56* owner);
 void fn_71007e9ea0(char* p0, u32 p1);
 
 struct UnkTunnelTrapCloseOwner_la44074 {
@@ -53,6 +51,17 @@ static inline void SetCollider(UnkCollisionContainer* collisions, const CStrId* 
     fn_7100d35a98(reinterpret_cast<UnkEntry*>(fn_71008640a4(collisions, name)), enabled);
 }
 
+// Stores `value` under `name` in `section` unless the blackboard is locked.
+static inline void SetSectionBool(CBlackboard* blackboard, CBlackboard::CSection* section, UnkPropertyName* name,
+                                  bool value) {
+    if (!blackboard->field_0xe8) {
+        UnkTypedValue v;
+        v.type = base::reflection::ValueType<bool>();
+        v.value = &value;
+        fn_7100332c80(section, name, &v);
+    }
+}
+
 void fn_7100a44074(UnkTunnelTrapMorphball* trap) {
     UnkTunnelTrapClose_la44074* self = reinterpret_cast<UnkTunnelTrapClose_la44074*>(trap);
     void* animation = self->owner->animation;
@@ -79,8 +88,8 @@ void fn_7100a44074(UnkTunnelTrapMorphball* trap) {
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(animation, 0x6909d27d2c787fba, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                                          &g_anim_time_ref_start, &mask);
+    CAnimationComponent_SendActionToTrack(animation, 0x6909d27d2c787fba, 0xf4061ff25a2163d6, &mode,
+                                          &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     fn_71009c0f1c(target, 0x13ae275a1bcd6558);
     fn_71009c0974(target, false);
 
@@ -94,20 +103,14 @@ void fn_7100a44074(UnkTunnelTrapMorphball* trap) {
     u64 index = 0;
     if (n) {
         index = n;
+        u64* keys = self->keys;
         u64 key = (u64)g_unk_717274a648.name.data;
         for (u64 i = 0; i != n; ++i) {
-            if (self->keys[i] == key) {
+            if (keys[i] == key) {
                 index = i;
                 break;
             }
         }
     }
-    UnkPropertyName* name = &self->values[index].name;
-    bool forced = true;
-    if (!blackboard->field_0xe8) {
-        UnkTypedValue v;
-        v.type = base::reflection::ValueType<bool>();
-        v.value = &forced;
-        fn_7100332c80(section, name, &v);
-    }
+    SetSectionBool(blackboard, section, &self->values[index].name, true);
 }

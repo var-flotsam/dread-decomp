@@ -1,10 +1,11 @@
 // Unit 1454 (tools/tu_map.py): fn_7100984928 switches the state machine at +0xe0 to state 2 when the target is
 // out of reach (fn_7100984d24), else to state 1, sends the owner's animation component the matching id and
-// resets the values at +0x3c0. Names and layouts are placeholders.
-// NON_MATCHING(major): the two sends' arguments share stack slots here; the original gives each its own.
-#include "../../../src/game_s2/UnkSpitSend.h"
+// resets the values at +0x3c0 (a switch on the result: each case's send arguments keep their own stack slots).
+// Names and layouts are placeholders.
+#include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1450.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
 struct UnkNpc_b0248;
@@ -86,7 +87,7 @@ static_assert(sizeof(UnkMachine_l984928) == 0xb0, "layout");
 
 struct UnkOwner_l984928 {
     u8 pad_0x0[0x220];
-    void* animation;
+    UnkAnimationComponent* animation;
 };
 
 struct UnkLink_l984928 {
@@ -111,28 +112,28 @@ struct Unk_l984928 {
 static_assert(__builtin_offsetof(Unk_l984928, out_of_reach) == 0x3dc, "layout");
 
 void fn_7100984928(Unk_l984928* self) {
-    base::reflection::UnkReflTypeIdArg reach_mode;
-    base::reflection::UnkReflTypeIdArg reach_mask;
-    base::reflection::UnkReflTypeIdArg near_mode;
-    base::reflection::UnkReflTypeIdArg near_mask;
     UnkLink_l984928* link = reinterpret_cast<UnkLink_l984928*>(fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self)));
-    void* animation = link->owner->animation;
-    if (fn_7100984d24(reinterpret_cast<UnkNpc_b0248*>(self))) {
+    UnkAnimationComponent* animation = link->owner->animation;
+    switch (fn_7100984d24(reinterpret_cast<UnkNpc_b0248*>(self))) {
+    case true:
         self->machine.Request(2);
         self->out_of_reach = false;
+        base::reflection::UnkReflTypeIdArg reach_mode;
         reach_mode.id = 0;
+        base::reflection::UnkReflTypeIdArg reach_mask;
         reach_mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, 0x21b0cb7fad9ee1b6, 0xf4061ff25a2163d6, &reach_mode, &g_action_blend_time_default,
-                      &g_anim_time_ref_start, &reach_mask);
-    } else {
+        CAnimationComponent_SendActionToTrack(animation, 0x21b0cb7fad9ee1b6, 0xf4061ff25a2163d6, &reach_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &reach_mask);
+        break;
+    case false:
         self->machine.Request(1);
         self->out_of_reach = true;
-        u64 hash =
-            (*reinterpret_cast<UnkIdHolder_l984928**>(reinterpret_cast<char*>(&GameManagerIdTable()) + 0x1280))->hash;
+        u64 hash = (*reinterpret_cast<UnkIdHolder_l984928**>(&GameManagerIdTable().pad_0x1278[0x1280 - 0x1278]))->hash;
+        base::reflection::UnkReflTypeIdArg near_mode;
         near_mode.id = 0;
+        base::reflection::UnkReflTypeIdArg near_mask;
         near_mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &near_mode, &g_action_blend_time_default, &g_anim_time_ref_start,
-                      &near_mask);
+        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &near_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &near_mask);
+        break;
     }
     self->field_0x3c0 = true;
     self->field_0x3c4.x = 0.0f;

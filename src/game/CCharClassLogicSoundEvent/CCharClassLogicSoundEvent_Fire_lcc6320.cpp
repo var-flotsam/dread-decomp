@@ -1,4 +1,4 @@
-// CCharClassLogicSoundEvent's unit: creates the sound event of this logic for an actor, at the position of
+// CCharClassLogicSoundEvent's unit: fires the sound event of this logic for an actor, at the position of
 // the actor, moved to the transform of the node its second id names when there is one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -28,7 +28,6 @@ struct UnkSoundEventRef_lcc6788 {
 };
 
 struct UnkSoundEventLogic_lcc6788;
-struct UnkSoundEventDef_lcc6788;
 struct UnkSoundEventArg_lcc6788;
 
 UnkSoundEventRef_lcc6788 fn_7100cc6788(UnkSoundEventLogic_lcc6788* self, const CStrId* name, void* owner,
@@ -58,6 +57,7 @@ struct UnkLogicSoundEventFire {
     CStrId node;  // 0x18
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100cc6320(UnkLogicSoundEventFire* self, UnkSoundActor_lcc6320** actor_ref) {
     UnkSoundActor_lcc6320* actor = *actor_ref;
     f32 x = actor->x;
@@ -80,8 +80,8 @@ void fn_7100cc6320(UnkLogicSoundEventFire* self, UnkSoundActor_lcc6320** actor_r
             }
         }
     }
-    UnkSoundEventRef_lcc6788 event = fn_7100cc6788(
-        reinterpret_cast<UnkSoundEventLogic_lcc6788*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x1b00),
-        &self->name, &pos, reinterpret_cast<const u64*>(actor_ref),
+    // The sound event list of the game manager sits at +0x1b00.
+    fn_7100cc6788(
+        reinterpret_cast<UnkSoundEventLogic_lcc6788*>(g_unk_7101d47310->pad_0x1b00), &self->name, &pos, reinterpret_cast<const u64*>(actor_ref),
         reinterpret_cast<const UnkSoundEventArg_lcc6788*>(&g_unk_7108b6c460));
 }

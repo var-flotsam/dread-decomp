@@ -22,8 +22,8 @@ void fn_71009a2b98(UnkHangParams_l9a2b98* self, f32* out_a, f32* out_angle, bool
     const base::math::CVector2D& a = holder->segment.start;
     const base::math::CVector2D& b = holder->segment.end;
     f32 angle = 3.926991f;
-    bool same_x = a.x - g_unk_7101647774 <= b.x && a.x + g_unk_7101647774 >= b.x;
-    if (!same_x || !(a.y - g_unk_7101647774 <= b.y && a.y + g_unk_7101647774 >= b.y)) {
+    if (!(a.x - g_unk_7101647774 <= b.x && a.x + g_unk_7101647774 >= b.x &&
+          a.y - g_unk_7101647774 <= b.y && a.y + g_unk_7101647774 >= b.y)) {
         if (fn_7100125fbc(&holder->segment) > 100.0f)
             angle = 4.1887903f;
     }

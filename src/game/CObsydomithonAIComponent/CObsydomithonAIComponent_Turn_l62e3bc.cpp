@@ -64,6 +64,11 @@ static inline void Push_l62e3bc(UnkObsyFacing_l62e3bc* f, f32 value) {
     f->count++;
 }
 
+// The facing turns down (or stays) unless the aim lies above it.
+static inline bool TurnsDown_l62e3bc(f32 aim, f32 cur) {
+    return !(aim > cur);
+}
+
 static inline bool AimAtTarget_l62e3bc(UnkObsydomithonAI_l62e3bc* self) {
     if (!fn_7100d7c990(self->owner))
         return false;
@@ -139,7 +144,7 @@ void fn_710062e3bc(UnkObsydomithonAI_l62e3bc* self, f32 dt) {
     f32 high = cur + step;
     f32 down = aim > low ? aim : low;
     f32 up = aim < high ? aim : high;
-    f32 facing = !(aim > cur) ? down : up;
+    f32 facing = TurnsDown_l62e3bc(aim, cur) ? down : up;
     f->facing = facing;
     if (facing < -0.001f)
         f->facing = facing += 360.0f;

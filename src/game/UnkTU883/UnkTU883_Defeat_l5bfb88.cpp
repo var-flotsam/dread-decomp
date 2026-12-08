@@ -1,7 +1,6 @@
 // CHydrogigaAIComponent's unit: what the component does when Hydrogiga is defeated: sends the
 // "#MLOG_DEFEAT_BOSS_HYDROGIGA" message, resets the collisions, stops the player's object, the dropped
 // items and the component, fades two music slots and runs the owner's defeat step. Names and layouts are placeholders.
-// Best graded version (attempt 1, 96.7%): only the CStrId temporary and the callback share a stack slot here.
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/CBossAIComponent.h"
@@ -23,7 +22,7 @@
 
 using base::global::CStrId;
 
-char* fn_710034f8d8(char* p0);
+void fn_710034f8d8(void*);
 void fn_7100e2e78c(void* self_, bool flag);
 char* fn_71005c4824(char* p0, char* p1, char* p2);
 
@@ -31,6 +30,8 @@ struct UnkHydrogigaAI_l5bfb88 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
 };
+
+static inline UnkMlogMessage_b42a1 MlogMessage(CStrId text) { return UnkMlogMessage_b42a1(text); }
 
 static inline void* DroppedItemManager() {
     if (!g_unk_71726eb3e8) {
@@ -51,7 +52,7 @@ static inline void* MusicManager() {
 }
 
 bool fn_71005bfb88(UnkHydrogigaAI_l5bfb88* self) {
-    UnkMlogMessage_b42a1 message(CStrId("#MLOG_DEFEAT_BOSS_HYDROGIGA", true));
+    UnkMlogMessage_b42a1 message = MlogMessage(CStrId("#MLOG_DEFEAT_BOSS_HYDROGIGA", true));
     fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128, &message);
 
     if (UnkCollisionContainer* collision = self->owner->field_0x2a0)
@@ -59,7 +60,7 @@ bool fn_71005bfb88(UnkHydrogigaAI_l5bfb88* self) {
 
     if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
         if (void* object = player->field_0x2b0)
-            fn_710034f8d8(static_cast<char*>(object));
+            fn_710034f8d8(object);
     }
 
     fn_7100e2e78c(DroppedItemManager(), false);
