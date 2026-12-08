@@ -46,6 +46,7 @@
 #include "game/UnkTU2689.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTrackLink_b152.h"
 #include "game/UnkXformNode.h"
@@ -194,7 +195,6 @@ struct UnkGun_ovb0091;
 void fn_7100846e64(void* beam, u32 mode);
 void fn_710083ed38(UnkGun_ovb0091* self);
 bool fn_710035343c(void* obj);
-void fn_710034f8d8(void* obj);
 
 static inline bool SameId_b152(const CStrId& a, const CStrId& b) {
     return a.data == b.data;

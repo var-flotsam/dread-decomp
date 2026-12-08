@@ -31,6 +31,11 @@ inline base::math::CVector2D Negated(const base::math::CVector2D& v) {
     return {-v.x, -v.y};
 }
 
+// The point seen in the plane of the wall.
+struct UnkWallPoint_l9e6684 : base::math::CVector2D {
+    explicit UnkWallPoint_l9e6684(const base::math::CVector3D& v) { fn_710007b430(this, &v); }
+};
+
 struct UnkMoveState_l9e6684 {
     u8 pad_0x0[0x10];
     s32 kind;
@@ -157,15 +162,11 @@ bool fn_71009e6684(UnkSamusMovement_l9e6684* self, void* unused, const UnkContac
     UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(base::math::Vector3(t->m[0][3], t->m[1][3], t->m[2][3]));
 
     UnkStruct_0x48* polygon = ResolveHandleToPoolSlot(&collection->polygons, contact->polygon);
-    base::math::CVector2D origin;
-    fn_710007b430(&origin, &contact->point);
-    UnkProbePoint_l9e6684 ahead = fn_71001182bc(polygon, 0.1f, origin, dir, xf);
+    UnkProbePoint_l9e6684 ahead = fn_71001182bc(polygon, 0.1f, UnkWallPoint_l9e6684(contact->point), dir, xf);
 
     polygon = ResolveHandleToPoolSlot(&collection->polygons, contact->polygon);
-    base::math::CVector2D origin2;
-    fn_710007b430(&origin2, &contact->point);
-    base::math::CVector2D back = Negated(dir);
-    UnkProbePoint_l9e6684 behind = fn_71001182bc(polygon, 0.1f, origin2, back, xf);
+    UnkProbePoint_l9e6684 behind =
+        fn_71001182bc(polygon, 0.1f, UnkWallPoint_l9e6684(contact->point), Negated(dir), xf);
 
     return fabsf(behind.x - ahead.x) < 100.001f;
 }

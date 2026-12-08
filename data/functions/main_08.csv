@@ -3443,7 +3443,7 @@ address,size,name,name_source,subsystem,status
 0x710089f230,4,fn_710089f230,unknown,unknown,O
 0x710089f234,4,fn_710089f234,unknown,unknown,O
 0x710089f238,344,fn_710089f238,unknown,game/components?,O
-0x710089f390,460,fn_710089f390,unknown,engine/reflection?,U
+0x710089f390,460,fn_710089f390,unknown,engine/reflection?,m
 0x710089f55c,216,fn_710089f55c,unknown,game/components?,O
 0x710089f634,212,fn_710089f634,unknown,game/components?,O
 0x710089f708,92,fn_710089f708,unknown,unknown,O

@@ -18,3 +18,4 @@ void fn_7100a46e78(CFreezeRoomComponent* self);
 bool fn_7100a47e00(UnkMagmaArea_b50*, const base::math::CVector2D*);
 void fn_7100a46b64(char*);
 extern void* g_unk_7101a8ebc8[];
+void fn_7100a48fe0(void* self, f32 angle, f32 a, f32 b, const base::math::CVector2D* dir);
