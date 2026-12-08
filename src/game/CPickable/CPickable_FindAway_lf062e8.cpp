@@ -1,11 +1,11 @@
 // CPickable unit (2591): the position of the first of the pickable's objects (+0x20, count +0x30) that is
 // not within 0.001 of the target (+0x7c) on every axis, or the target when all are. Names and layouts are
 // placeholders.
+#include "game/UnkTU1159.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkOffsetObj_1159_l7452d0;
-base::math::Vector3 fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self);
 
 struct UnkPickable_lf062e8 {
     u8 pad_0x0[0x20];

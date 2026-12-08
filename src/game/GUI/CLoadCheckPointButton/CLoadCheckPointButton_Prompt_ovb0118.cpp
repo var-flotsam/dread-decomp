@@ -16,6 +16,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRef_ovb0118.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2559.h"
 #include "types.h"
 
@@ -66,7 +67,6 @@ void fn_7100b30d70(UnkLoadCheckPointMenu_ovb0118* menu, bool flag);
 
 // A lazily created singleton (0x28 bytes).
 struct UnkLoadCheckPointSingleton_ovb0118;
-void fn_7100dff93c(UnkGameManager* manager);
 
 void fn_7100b33d28(UnkLoadCheckPointButton_ovb0118* self) {
     UnkGameManager* manager = g_unk_7101d47310;

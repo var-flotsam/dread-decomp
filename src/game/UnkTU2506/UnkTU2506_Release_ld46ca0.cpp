@@ -5,6 +5,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "types.h"
 
@@ -31,8 +32,6 @@ struct UnkTU2506Owner_ld46ca0 {
 };
 static_assert(__builtin_offsetof(UnkTU2506Owner_ld46ca0, busy) == 0x140, "UnkTU2506Owner_ld46ca0 layout");
 static_assert(__builtin_offsetof(UnkTU2506Owner_ld46ca0, pending) == 0x148, "UnkTU2506Owner_ld46ca0 layout");
-
-void fn_7100d47038(UnkTU2506Owner_ld46ca0* self, UnkCollider_ld46ca0* collider);
 
 static inline ReflectedObject* ObjectOf(UnkObjectNode_ld46ca0* node) {
     return reinterpret_cast<ReflectedObject*>(node->value);

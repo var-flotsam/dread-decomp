@@ -19,6 +19,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCameraComponent.h"
 #include "game/CCharClassAttack.h"
+#include "game/CGameObject.h"
 #include "game/CInventoryComponent.h"
 #include "game/CReserveTankInfo.h"
 #include "game/UnkCentralUnitEntry.h"
@@ -109,7 +110,6 @@ s32 CreateLogicCamera(lua_State* L) {
 
 struct UnkCameraCtrl;
 void fn_7101043f74(UnkCameraCtrl* self, PropertyBag* bag);
-void fn_710104418c(UnkCameraCtrl* self, PropertyBag* bag);
 
 namespace lua_bind {
 s32 GetCameraCtrlValues(lua_State* L) {

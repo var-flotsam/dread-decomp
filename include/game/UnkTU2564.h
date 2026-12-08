@@ -40,6 +40,7 @@ extern base::global::StrIdBase g_unk_71727c8010;
 extern base::global::StrIdBase g_unk_71727c8020;
 extern base::global::StrIdBase g_unk_71727c8028;
 extern base::global::CStrId g_unk_71727c8058;
+extern base::global::CStrId g_unk_71727c8108;
 extern base::global::CStrId g_unk_71727c8110;
 extern base::global::CStrId g_unk_71727c8198;  // "DoorPresenceL"
 extern base::global::CStrId g_unk_71727c81a0;
@@ -113,3 +114,4 @@ extern base::global::CStrId g_unk_71727c82a0;
 extern base::global::CStrId g_unk_71727c82a8;
 extern base::global::CStrId g_unk_71727c82b0;
 extern base::global::CStrId g_unk_71727c82b8;
+extern base::global::CStrId g_unk_71727c8318;

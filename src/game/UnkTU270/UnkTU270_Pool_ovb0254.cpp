@@ -161,7 +161,6 @@ void fn_71001ec680(base::global::CRntVector<UnkTreeNode_ovb0254>* self, u32 n) {
 
 void fn_7100215dac(UnkPoolBox* self);                                  // its default constructor
 struct UnkBounded;
-base::math::Vector3 fn_7100215ef4(UnkPoolBox* self);                              // its centre
 base::math::Vector3 fn_7100215e38(UnkPoolBox* self);                              // its size
 
 // A node whose bounds are eight points.

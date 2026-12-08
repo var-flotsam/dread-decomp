@@ -8,6 +8,7 @@
 #include "base/math/CVector4D.h"
 #include "types.h"
 
+struct UnkEmmyMsgAI_A3_b64;
 struct UnkEmmyAIStagger_b57a3;
 struct UnkEmmyAI_l544fb8;
 struct UnkEmmyAI3_ovb0001;
@@ -78,5 +79,8 @@ base::math::UnkVector4D fn_710054b4b0(UnkEmmyAI_l54b93c* self);
 extern void* g_unk_7101a49310[];
 void fn_7100546654(UnkEmmyAI3_ovb0001* ai);
 bool fn_7100544fb8(UnkEmmyAI_l544fb8* self, bool force);
+struct UnkEmmyAI_l552a34;  // the E.M.M.I. AI component as its quiet flag's setter reads it
+void fn_7100552a34(UnkEmmyAI_l552a34* self, bool value, bool force);
 void fn_7100545138(UnkEmmyActor_b55* self);
 void fn_7100552f10(UnkEmmyAIStagger_b57a3* self);
+void fn_710054efb0(UnkEmmyMsgAI_A3_b64* self, u32 kind, f32 value);

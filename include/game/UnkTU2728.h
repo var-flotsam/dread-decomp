@@ -4,4 +4,9 @@
 // 0x7101192628-0x7101192c5c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkPackLoader_b0163;
+
 void fn_7101192628(void* self);
+void fn_7101192a4c(void* self);
+void fn_7101192ae8(UnkPackLoader_b0163* self);

@@ -16,6 +16,7 @@
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU56.h"
+#include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
@@ -116,9 +117,6 @@ struct UnkMusicRequest {
     CStrId name{"", true};  // 0x58
 };
 static_assert(sizeof(UnkMusicRequest) == 0x60, "UnkMusicRequest placeholder layout");
-
-// Fills the two requests a music id stands for.
-void fn_7100fd73a4(UnkMusicManager* self, const CStrId* id, UnkMusicRequest* first, UnkMusicRequest* second);
 
 // Whether the music `name` stands for is already what plays (on the channels in `mask`).
 // NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.

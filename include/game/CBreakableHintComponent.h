@@ -5,7 +5,12 @@
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
 #include "base/DeferredSet.h"
+#include "base/global/CRntSmallDictionary.h"
+#include "base/global/CStrId.h"
 #include "types.h"
+
+// Grows a flags-by-name dictionary's arrays to `capacity` (its reserve; the instance this unit holds).
+void fn_71007531f8(base::global::CRntSmallDictionary<base::global::CStrId, bool>* self, u32 capacity);
 
 struct UnkHintRef_ovb0093;
 struct UnkBreakableHint_A3_b72;

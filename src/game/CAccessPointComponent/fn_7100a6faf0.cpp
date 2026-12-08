@@ -57,8 +57,6 @@ struct UnkGuiRef_la6faf0 {
 };
 
 // The manager the names go to (0xa0 bytes), created on first use.
-void fn_7100fb7a1c(f32 a, f32 b, void* manager, const CRntVector<CStrId>* names, u32 c, u32 d, void* e,
-                   UnkApCallback_la6faf0 callback);
 
 static inline void* NamesManager() {
     void* manager = g_unk_717274ea80;

@@ -7,6 +7,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
+#include "game/CModelUpdaterComponent.h"
 #include "game/CMultiModelUpdaterComponent.h"
 #include "types.h"
 
@@ -17,7 +18,6 @@ using base::global::StrIdInline;
 
 struct UnkMultiModelUpdater_l93881c;
 
-u32 fn_7101171fcc(UnkMultiModelUpdater_l93881c* self, UnkProp* p);
 // As src/game/CMultiModelUpdaterComponent/CMultiModelUpdaterComponent_AddModel_l93852c.cpp defines it.
 struct UnkMultiModel_l93852c;
 
@@ -25,7 +25,8 @@ u32 CMultiModelUpdaterComponent_ReadProperty(UnkMultiModelUpdater_l93881c* self,
     if (Is(p, Key(0x1668)))
         return true;
     if (!Is(p, Key(0x690)))
-        return fn_7101171fcc(self, p);
+        // The base model updater's handler.
+        return fn_7101171fcc(reinterpret_cast<UnkModelUpdater_ovb0032*>(self), p);
     CRntFile* file = reinterpret_cast<CRntFile*>(p->stream);
     const char* name;
     CRntFile_ReadCString(file, &name);

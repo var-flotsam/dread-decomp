@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/UnkNoArg.h"
 #include "types.h"
 
 struct UnkOwner_b0188;
@@ -34,3 +35,4 @@ void fn_710119780c(UnkObj_710119770c* self, const base::global::CStrId& id);
 // Tells the GUI root about a file-path id.
 void fn_710119a110(void* root, const base::UnkStrIdMemberOf<g_file_path_pool>* id);
 void fn_7101196bf4(UnkOwner_b0188* self, bool release);
+void fn_7101198e88(UnkNoArg, bool a, bool b, bool c, bool d);

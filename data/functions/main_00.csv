@@ -1269,7 +1269,7 @@ address,size,name,name_source,subsystem,status
 0x710002e224,456,fn_710002e224,unknown,engine/base?,U
 0x710002e3ec,12,fn_710002e3ec,unknown,engine/base?,O
 0x710002e3f8,112,fn_710002e3f8,unknown,engine/base?,O
-0x710002e468,628,fn_710002e468,unknown,engine/base?,U
+0x710002e468,628,fn_710002e468,unknown,engine/base?,O
 0x710002e6e0,1008,fn_710002e6e0,unknown,engine/base?,U
 0x710002ead0,52,fn_710002ead0,unknown,engine/base?,O
 0x710002eb04,316,fn_710002eb04,unknown,engine/base?,O
@@ -1346,7 +1346,7 @@ address,size,name,name_source,subsystem,status
 0x7100065efc,16,fn_7100065efc,unknown,engine/base?,O
 0x7100065f0c,68,fn_7100065f0c,unknown,engine/base?,O
 0x7100065f50,152,fn_7100065f50,unknown,engine/base?,U
-0x7100065fe8,740,fn_7100065fe8,unknown,engine/base?,U
+0x7100065fe8,740,fn_7100065fe8,unknown,engine/base?,O
 0x71000662cc,12,base::global::CLut::refl_Equals,reflection,engine/base,O
 0x71000662d8,8,base::global::CLut::refl_Hash,reflection,engine/base,O
 0x71000662e0,12,base::global::CLut::refl_TypeOf,reflection,engine/base,O
@@ -1579,7 +1579,7 @@ address,size,name,name_source,subsystem,status
 0x710006deac,1756,fn_710006deac,unknown,unknown,m
 0x710006e588,8,fn_710006e588,unknown,unknown,O
 0x710006e590,532,fn_710006e590,unknown,unknown,U
-0x710006e7a4,348,fn_710006e7a4,unknown,unknown,U
+0x710006e7a4,348,fn_710006e7a4,unknown,unknown,O
 0x710006e900,852,fn_710006e900,unknown,unknown,U
 0x710006ec54,892,fn_710006ec54,unknown,unknown,U
 0x710006efd0,56,fn_710006efd0,unknown,unknown,O
@@ -1680,7 +1680,7 @@ address,size,name,name_source,subsystem,status
 0x710007388c,116,fn_710007388c,unknown,engine/base?,O
 0x7100073900,504,fn_7100073900,unknown,engine/base?,O
 0x7100073af8,680,fn_7100073af8,unknown,engine/base?,U
-0x7100073da0,424,fn_7100073da0,unknown,engine/base?,U
+0x7100073da0,424,fn_7100073da0,unknown,engine/base?,O
 0x7100073f48,652,fn_7100073f48,unknown,engine/base?,O
 0x71000741d4,384,fn_71000741d4,unknown,engine/base?,O
 0x7100074354,488,fn_7100074354,unknown,engine/base?,O
@@ -2506,7 +2506,7 @@ address,size,name,name_source,subsystem,status
 0x7100094ec0,256,fn_7100094ec0,unknown,engine/reflection?,O
 0x7100094fc0,1732,fn_7100094fc0,unknown,engine/reflection?,U
 0x7100095684,240,fn_7100095684,unknown,engine/reflection?,O
-0x7100095774,340,fn_7100095774,unknown,engine/reflection?,U
+0x7100095774,340,fn_7100095774,unknown,engine/reflection?,m
 0x71000958c8,516,fn_71000958c8,unknown,engine/reflection?,U
 0x7100095acc,272,fn_7100095acc,unknown,engine/reflection?,O
 0x7100095bdc,200,fn_7100095bdc,unknown,engine/reflection?,O
@@ -2666,7 +2666,7 @@ address,size,name,name_source,subsystem,status
 0x710009ae5c,500,ResizeParameterAttributes,inferred,engine/reflection?,O
 0x710009b050,1052,fn_710009b050,unknown,engine/reflection?,m
 0x710009b46c,296,fn_710009b46c,unknown,engine/reflection?,O
-0x710009b594,220,fn_710009b594,unknown,engine/reflection?,U
+0x710009b594,220,fn_710009b594,unknown,engine/reflection?,O
 0x710009b670,8,fn_710009b670,unknown,engine/reflection?,O
 0x710009b678,8,fn_710009b678,unknown,engine/reflection?,O
 0x710009b680,8,fn_710009b680,unknown,engine/reflection?,O
@@ -5755,7 +5755,7 @@ address,size,name,name_source,subsystem,status
 0x71000f6890,4,fn_71000f6890,unknown,unknown,O
 0x71000f6894,40,fn_71000f6894,unknown,unknown,O
 0x71000f68bc,1936,fn_71000f68bc,unknown,engine/base?,m
-0x71000f704c,764,fn_71000f704c,unknown,engine/base?,U
+0x71000f704c,764,fn_71000f704c,unknown,engine/base?,O
 0x71000f7348,908,fn_71000f7348,unknown,engine/base?,U
 0x71000f76d4,60,fn_71000f76d4,unknown,unknown,O
 0x71000f7710,240,fn_71000f7710,unknown,unknown,O
@@ -5766,7 +5766,7 @@ address,size,name,name_source,subsystem,status
 0x71000f88b8,632,fn_71000f88b8,unknown,unknown,O
 0x71000f8b30,2336,fn_71000f8b30,unknown,unknown,U
 0x71000f9450,340,fn_71000f9450,unknown,unknown,U
-0x71000f95b0,264,fn_71000f95b0,unknown,unknown,U
+0x71000f95b0,264,fn_71000f95b0,unknown,unknown,O
 0x71000f96b8,72,fn_71000f96b8,unknown,engine/base?,O
 0x71000f9700,1568,fn_71000f9700,unknown,engine/base?,U
 0x71000f9d20,356,fn_71000f9d20,unknown,engine/base?,O
@@ -5774,12 +5774,12 @@ address,size,name,name_source,subsystem,status
 0x71000f9f64,196,fn_71000f9f64,unknown,unknown,O
 0x71000fa028,52,fn_71000fa028,unknown,engine/base?,O
 0x71000fa05c,892,fn_71000fa05c,unknown,unknown,U
-0x71000fa3d8,820,fn_71000fa3d8,unknown,unknown,U
+0x71000fa3d8,820,fn_71000fa3d8,unknown,unknown,O
 0x71000fa70c,952,fn_71000fa70c,unknown,unknown,O
 0x71000faac4,296,fn_71000faac4,unknown,unknown,O
 0x71000fabec,1108,fn_71000fabec,unknown,unknown,U
 0x71000fb040,1344,fn_71000fb040,unknown,unknown,U
-0x71000fb580,1140,fn_71000fb580,unknown,unknown,U
+0x71000fb580,1140,fn_71000fb580,unknown,unknown,O
 0x71000fb9f4,260,fn_71000fb9f4,unknown,unknown,O
 0x71000fbaf8,232,CSoundSystemATK_PushCommandToSecondQueue,inferred,unknown,O
 0x71000fbbe0,88,fn_71000fbbe0,unknown,engine/base?,O

@@ -6,10 +6,13 @@
 #include "base/reflection/CClass.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/UnkDestructors.h"
 #include "base/UnkNamedRegistry.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
+struct UnkLuaVec3_b0164;
+struct UnkResourceCache_ca4ec;
 struct UnkSaveGamePair_b54;
 struct UnkCamCtrl_ovb5;
 struct CBlackboard;
@@ -97,3 +100,19 @@ void fn_7100def930(UnkGameManager* self, u32 flags);
 void fn_7100e00b48(UnkGameManager* self);
 s32 fn_7100dfecec(UnkGameManager* manager, s32 flag);
 void fn_7100dfee18(UnkGameManager*);
+bool fn_7100de9460(char* self, const base::UnkStrIdMember* key);
+// Shuts the game manager's session down. Every caller passes a second argument (false in the two
+// matched ones); the body never reads it.
+void fn_7100e01164(UnkGameManager* self, bool flag);
+// Runs fn_7100de9f78 on every entity of the list at +0x2690, empties it and re-initialises the ones not
+// flagged at +0x1b2.
+void fn_7100dec088(UnkGameManager* self);
+void fn_7100e02984(UnkGameManager* manager);
+extern UnkResourceCache_ca4ec* g_unk_71727bed88;
+void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
+void fn_7100df2dd4(UnkGameManager* self, const base::global::CStrId& a, u8 b1, u8 b2, u8 b3, u8 b4, u8 b5, const base::global::CStrId& c, const base::global::CStrId& d, const UnkLuaVec3_b0164& v);
+void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag);
+// A lazily created singleton (0x28 bytes).
+void fn_7100dff93c(UnkGameManager* manager);
+void fn_7100dfef0c(UnkGameManager*);
+void fn_7100e010a0(UnkGameManager* self, u32 value);

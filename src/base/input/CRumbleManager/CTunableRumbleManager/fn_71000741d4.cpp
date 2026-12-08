@@ -4,6 +4,7 @@
 // node, returning the next node in list order. Names and fields are placeholders.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkFileHashMap.h"
+#include "base/input/CRumbleManager/CTunableRumbleManager.h"
 
 using FileKey = base::UnkStrIdMemberOf<g_file_path_pool>;
 
@@ -42,5 +43,5 @@ static inline UnkFileHashNode* Erase(UnkFileHashMap* m, const FileKey* key) {
     return next;
 }
 
-void* fn_71000741d4(UnkFileHashMap* m, const FileKey* key) { return Erase(m, key); }
+void* fn_71000741d4(UnkFileHashMap* m, const base::UnkStrIdMemberOf<g_file_path_pool>* key) { return Erase(m, key); }
 void* fn_71011aa6a0(UnkFileHashMap* m, const FileKey* key) { return Erase(m, key); }

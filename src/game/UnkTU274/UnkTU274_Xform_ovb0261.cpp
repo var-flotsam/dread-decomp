@@ -1,6 +1,7 @@
 // Unit 274 (tools/tu_map.py, no reliable name): setters of a transform node (include/game/UnkXformNode.h)
 // that pass the changed transform on to the target's matrix copy (the target's holder at +0x78, its
 // matrix at +0x28): a whole matrix, and the angles. Names and layouts are placeholders.
+#include "game/UnkTU274.h"
 #include "game/UnkXformNode.h"
 
 extern u32 g_unk_716e597830 __attribute__((visibility("hidden")));

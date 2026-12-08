@@ -15,12 +15,11 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU54.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 
 struct UnkObsydomithonAttack;
 f32 fn_7100629368(UnkObsydomithonAttack* self);

@@ -5,8 +5,11 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/UnkReflValue.h"
+#include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 
+struct UnkTypedPair_ovb0016;
 struct UnkGameObjectTyped_ovb0115;
 struct UnkRcBinding_b0163;
 struct lua_State;
@@ -16,3 +19,8 @@ int fn_7100fbc4e0(lua_State* L, void* arg);
 int fn_7100fbe7b0(lua_State* L, UnkGameObjectTyped_ovb0115* value, base::global::CStrId* name);
 const base::reflection::CType* fn_7100fc036c();
 char* fn_71010c1050(char* p0, u32 p1);
+char* fn_7100fbc470(char* p0, u32 p1);
+int fn_7101075ad0(lua_State* L, UnkGuiDisplayObject* object);
+// The Lua value at `index` as a reflected value.
+base::reflection::UnkReflValue fn_7100fbdfd0(lua_State* L, s32 index);
+int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, base::global::CStrId* name);

@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"
+#include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU83.h"
 #include "game_s2/WeakHandle.h"
@@ -15,7 +16,6 @@ using base::global::StringPoolEntry;
 
 struct UnkScenarioLayer_ovb0032;
 struct UnkScenarioKey_ovb0032;
-void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_ovb0032* const* key);
 
 // A string id: moves take the id and leave the pool's empty string.
 struct UnkId_eb87c {

@@ -3,6 +3,7 @@
 // CWeaponMovement: functions of this translation unit that other files call (tools/tu_map.py unit 1624,
 // 0x7100ac6c44-0x7100ac88dc). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/reflection/CClass.h"
 #include "types.h"
 
 struct UnkGrappleBeamHit_ovb0047;
@@ -20,3 +21,4 @@ UnkSphereList* fn_7100ac73b0();
 bool fn_7100ac79d8(void* self, void* actor, void* info);
 char* fn_7100ac77c0();
 s32 fn_7100ac7f08(UnkGrappleBeamHit_ovb0047* self, void* object, UnkGrappleHitData_ovb0047* hit, void* extra);
+void fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, base::reflection::ReflectedObject* tiles, void* a, void* b, UnkGrappleHitData_ovb0047* hit);

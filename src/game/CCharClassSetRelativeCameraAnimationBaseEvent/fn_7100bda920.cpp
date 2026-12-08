@@ -1,6 +1,7 @@
 // Describes an object's settings in a property bag and hands the bag to a manager-owned
 // receiver. Layouts are placeholders.
 #include "../../game_s7/PropertyBagS7.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
 
 
@@ -40,8 +41,6 @@ struct UnkObj_7100bda920 {
 };
 
 struct UnkReceiver;
-void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a,
-                   const UnkBagPair& b);
 
 void fn_7100bda920(UnkObj_7100bda920* self, UnkHandle_7100bda920* handle) {
     if (!handle->ptr)

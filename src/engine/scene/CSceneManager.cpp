@@ -159,7 +159,7 @@ struct UnkSceneLayerDesc {
     bool field_0x16;
     bool field_0x17;
 };
-void fn_71001fc1c4(UnkSceneManager* self, const UnkSceneLayerDesc* desc);  // registers a layer kind
+bool fn_71001fc1c4(UnkSceneManager* self, const UnkSceneLayerDesc* desc);  // registers a layer kind
 // Creates the drawer (src/base/UnkStruct3088Factory.cpp).
 void* fn_7100150ff0(u32 id, bool small, bool large, bool none);
 // Copy-assigns an entry array.

@@ -35,7 +35,6 @@ struct UnkStepper {
 };
 
 bool fn_71005528fc(UnkStepper* self, const CVector2D* point);
-void fn_7100552a34(UnkStepper* self, bool a, bool b);
 // Updates whether the owner can reach its target and returns it (src/game/UnkTU811/UnkTU811_UpdateReach_l544fb8.cpp).
 struct UnkEmmyAI_l544fb8;
 
@@ -64,7 +63,8 @@ bool fn_71005416bc(UnkStepper* self, bool flag) {
         fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&pos));
         found = fn_71005528fc(self, &point);
     }
-    fn_7100552a34(self, found, flag);
+    // The same component, in the quiet flag's setter's layout.
+    fn_7100552a34(reinterpret_cast<UnkEmmyAI_l552a34*>(self), found, flag);
     if (!self->field_0x14c35)
         return false;
     if (self->field_0x14c34)

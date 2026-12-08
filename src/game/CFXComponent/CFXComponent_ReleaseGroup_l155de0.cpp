@@ -7,8 +7,6 @@
 
 using base::global::StringPoolEntry;
 
-void* fn_7101156c6c(char* array, void* it);
-
 struct UnkFXName_l155de0 {
     u8 pad_0x0[0x30];
     u64 hash;

@@ -8,3 +8,9 @@
 struct UnkMagmaRainAI_b49;
 void fn_71003f4f0c(UnkMagmaRainAI_b49* ai, bool);
 extern void* g_unk_7101a31448[];  // The component's vtable.
+
+struct UnkBigkranXAI_ovb0125;
+struct UnkMagmaBall_l3f50d0;
+// Spawns a magma ball for the next pattern entry and hands back its movement component in `out` (null when
+// it could not be made).
+bool fn_71003f50d0(UnkBigkranXAI_ovb0125* self, UnkMagmaBall_l3f50d0** out, f32 speed, f32 angle, f32 delay);

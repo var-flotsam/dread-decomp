@@ -23,8 +23,6 @@ struct UnkCamMask_b0101 {
     UnkCamMask_b0101(const UnkCamMask_b0101& o) : bits(o.bits) {}
 };
 
-void fn_7100facf04(UnkSubArea* area, UnkMask mask, bool on);
-
 // The pooled string a CStrId points to, as far as its hash at +0x30.
 struct UnkStrIdData_led3a4 {
     u8 pad_0x0[0x30];

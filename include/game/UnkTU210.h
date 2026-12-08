@@ -5,7 +5,14 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+namespace base {
+namespace math {
+struct CVector3D;
+}
+}  // namespace base
+
 struct UnkSlot_b0235;
+struct UnkOwner_710016fa84;
 
 extern UnkSlot_b0235* g_unk_716e34c420[];  // the slot table (game/UnkSlot_b0235.h)
 extern u32 g_unk_716e34e428;               // the top of the slot table's used part
@@ -15,3 +22,8 @@ extern void** g_unk_716e34c3c0;
 extern u32 g_unk_716e34c3c8;
 extern void* g_unk_716e34c3d0;
 extern u32 g_unk_716e34c3d8;
+
+// The two axes perpendicular to `up` that a particle's quad spans (game_lo/fn_710016fa84.cpp).
+void fn_710016fa84(UnkOwner_710016fa84* self, const base::math::CVector3D* up,
+                   const base::math::CVector3D* rot, base::math::CVector3D* side,
+                   base::math::CVector3D* fwd);

@@ -22,6 +22,7 @@
 #include "game/UnkTU2523.h"
 #include "game/CShotManager/UnkShotEffect_b0011.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2739.h"
 #include "game/UnkTU290.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU437.h"
@@ -151,8 +152,6 @@ void CShotManager_AcquireShotLights(UnkShotManager_b0011* self) {
     }
     self->field_0x1260 = 0;
 }
-
-void fn_71011aa898(UnkModelManager* self, u64* model);
 
 static inline UnkModelManager* ModelManager_b0011() {
     if (!g_unk_71726b0cd8) {

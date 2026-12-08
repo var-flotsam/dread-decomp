@@ -66,8 +66,6 @@ struct UnkGrappleCollider_ovb0047 {
     void* field_0x30;
 };
 
-void fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, ReflectedObject* tiles, void* a, void* b,
-                   UnkGrappleHitData_ovb0047* hit);
 void fn_710081c220(UnkGrappleBeamHit_ovb0047* self, UnkGrappleHitData_ovb0047* hit, ReflectedObject* point);
 
 // A random value in [min, max] from rand()'s 15 bits.

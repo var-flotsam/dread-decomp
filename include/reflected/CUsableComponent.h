@@ -6,8 +6,13 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/math/CVector.h"
+#include "base/reflection/PropertyBlackboardIds.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
+
+class CCharClassUsableComponent;
+struct WeakHandle;
 
 class CUsableComponent : public CComponent {
 public:
@@ -29,12 +34,43 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CUsableComponent() override;
-    u8 pad_0x3d[0xc0];
+    u8 pad_0x3d[0x8b];
+    bool moving_user;  // 0xc8: whether the update is still moving the player from move_user_start onto the usable's position (the name is inferred)
+    u8 pad_0xc9[0x7];
+    f32 move_user_time;  // 0xd0: the time the player has been moved for (the name is inferred)
+    base::math::CVector3D move_user_start;  // 0xd4: the player's position when the move onto the usable started (the name is inferred)
+    u8 pad_0xe0[0x8];
+    WeakHandle* user;  // 0xe8: a weak reference to the actor using the usable (the name is inferred)
+    bool use_timed;  // 0xf0: whether the use lasts fUseTime (the name is inferred)
+    f32 use_time_left;  // 0xf4: the time left before a timed use is done (the name is inferred, from fUseTime)
+    bool discovered;  // 0xf8: whether the usable has been discovered, saved to the blackboard as "Discovered" (the name is inferred, from the blackboard property)
+    bool finds_cube_map;  // 0xf9: whether the usable looks up the cube map component linked with its owner (the name is inferred)
+    bool activated;  // 0xfa: whether the usable has been activated, the state the reflected function Activate sets (the name is inferred)
+    u8 pad_0xfb[0x2];
     bool bFadeInActived;  // 0xfd
-    u8 pad_0xfe[0x43e];
+    u8 pad_0xfe[0x3c2];
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x4c0: the blackboard ids of the unit's registered properties, as in CActivatableComponent (the name is inferred)
+    u8 pad_0x4f8[0x8];
+    CCharClassUsableComponent* usable_def;  // 0x500: the component's definition as a CCharClassUsableComponent, or null when it is not one (the name is inferred, like CGrapplePointComponent's grapple_point_def)
+    bool facing_right;  // 0x508: whether the player faced right when the use started (the name is inferred)
+    WeakHandle* cube_map;  // 0x510: a weak reference to the cube map component linked with the owner, found when finds_cube_map is set (the name is inferred)
+    u8 pad_0x518[0x24];
 };
 static_assert(sizeof(CUsableComponent) == 0x540, "CUsableComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CUsableComponent, moving_user) == 0xc8, "CUsableComponent::moving_user");
+static_assert(offsetof(CUsableComponent, move_user_time) == 0xd0, "CUsableComponent::move_user_time");
+static_assert(offsetof(CUsableComponent, move_user_start) == 0xd4, "CUsableComponent::move_user_start");
+static_assert(offsetof(CUsableComponent, user) == 0xe8, "CUsableComponent::user");
+static_assert(offsetof(CUsableComponent, use_timed) == 0xf0, "CUsableComponent::use_timed");
+static_assert(offsetof(CUsableComponent, use_time_left) == 0xf4, "CUsableComponent::use_time_left");
+static_assert(offsetof(CUsableComponent, discovered) == 0xf8, "CUsableComponent::discovered");
+static_assert(offsetof(CUsableComponent, finds_cube_map) == 0xf9, "CUsableComponent::finds_cube_map");
+static_assert(offsetof(CUsableComponent, activated) == 0xfa, "CUsableComponent::activated");
 static_assert(offsetof(CUsableComponent, bFadeInActived) == 0xfd, "CUsableComponent::bFadeInActived");
+static_assert(offsetof(CUsableComponent, blackboard_ids) == 0x4c0, "CUsableComponent::blackboard_ids");
+static_assert(offsetof(CUsableComponent, usable_def) == 0x500, "CUsableComponent::usable_def");
+static_assert(offsetof(CUsableComponent, facing_right) == 0x508, "CUsableComponent::facing_right");
+static_assert(offsetof(CUsableComponent, cube_map) == 0x510, "CUsableComponent::cube_map");
 #pragma GCC diagnostic pop

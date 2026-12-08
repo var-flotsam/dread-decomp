@@ -18,6 +18,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU785.h"
 #include "game/UnkTimelineComponent.h"
@@ -44,7 +45,6 @@ void fn_710083f24c(UnkPlayerPart_b62a3* self);
 void CGunComponent_CancelPendingIdOrPopQueuedId(UnkGun_ovb0091* self, const CStrId& id);
 void fn_7100300ebc(UnkLifePart_l167348* self, UnkLifeDamage_l167348* damage);
 void fn_7100347864(UnkLifeAim_l167348* self);
-void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
 void fn_7100947298(UnkMorphBallMovement* self, bool enable, f32 value);
 void fn_710031433c(UnkLifeMovement_l167348* target, void* params);
 base::math::Vector3 fn_7101158fa0(UnkPlayerLife_l167348* self, UnkLifeDamage_l167348* damage);

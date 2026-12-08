@@ -3,6 +3,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/TypeObject.h"
+#include "game/CSluggerSpitAttack.h"
 
 using namespace unk_static_init;
 
@@ -29,8 +30,6 @@ extern TypeConverter g_unk_7172707b50;
 extern TypeConverter g_unk_7172707b70;
 void fn_71006c3b84(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71006c3b90(void* dst, const void* src) __attribute__((visibility("hidden")));
-using UnkVec3 = base::math::CVector3D;
-extern UnkVec3 g_unk_7172707b90;
 
 void CSluggerSpitAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172707ba0.ids);

@@ -65,8 +65,6 @@ struct UnkMissionLog_lb586a8 {
     UnkMissionLogRef_lb586a8* prev_arrow;  // 0x300
 };
 
-extern UnkStateKey g_unk_71729f0298;
-
 static inline UnkGuiDisplayObject* Get(UnkMissionLogRef_lb586a8* ref) {
     return ref ? ref->target : nullptr;
 }
@@ -176,7 +174,8 @@ void fn_7100b586a8(UnkMissionLog_lb586a8* self, UnkMissionLogEvent_lb586a8* even
         }
         fn_71011cdc30(Get(self->prev_arrow), page >= 1);
         fn_71011cca3c(self->page_bar, self->page_step * (f32)page);
-        fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0298, self);
+        // The event is named by its reflected type object.
+        fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0298), self);
         event->handled = true;
     }
 }

@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CElectricGeneratorComponent.h"
 #include "game/CScenario.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
@@ -22,12 +23,9 @@
 
 using base::global::CStrId;
 
-struct UnkGeneratorRecord_ovb0120;
-UnkGeneratorRecord_ovb0120* fn_7100a7cd10(base::global::CRntVector<UnkGeneratorRecord_ovb0120>* self, u32 index);
 
 struct UnkScenarioKey_ovb0032;
 struct UnkScenarioLayer_ovb0032;
-void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_ovb0032* const* key);
 
 struct UnkSubArea;
 // The record's id for the scenario's layer of the given kind (as src/game/CSubAreaManager.cpp declares it).
@@ -38,9 +36,7 @@ struct UnkSwitchable_la7d13c {
         reinterpret_cast<void (*)(UnkSwitchable_la7d13c*, bool)>(vtable[0x168 / 8])(this, on);
     }
 };
-struct UnkLight_la7d13c;
 UnkSwitchable_la7d13c* fn_7100a7cee8(void* object);
-UnkLight_la7d13c* fn_7100a7cfc4(void* object);
 void fn_710079fc24(UnkLight_la7d13c* light, bool flag, f32 a, f32 b);
 
 // A record as this function reads it: its sub-area id first.

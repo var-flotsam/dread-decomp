@@ -74,7 +74,7 @@ void fn_71001cde84(UnkRenderTargetA1* self, u32 pass, bool full, bool unused) {
             object->callback(object);
         }
         if (self->field_0x317a978 && (self->field_0x317a97c & self->pass))
-            fn_71001ce514(reinterpret_cast<UnkGfxO_b0154*>(self));
+            fn_71001ce514(reinterpret_cast<UnkGfx_l1ce514*>(self));
     } else {
         fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 1, 0, 0);
         UnkPassEntryA1* entry = self->entries;

@@ -17,6 +17,7 @@
 #include "game/UnkTU2730.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
+#include "game/UnkTU315.h"
 #include "game/nn/time.h"
 #include "types.h"
 
@@ -26,8 +27,6 @@ using base::global::CStrId;
 struct UnkStruct_71011ebdb4;
 struct UnkCamComp7_ovb5;
 
-void fn_7100218a1c(UnkRenderManager* self, bool flag);
-void fn_7100218b68(UnkRenderManager* manager, s32 mode);
 void fn_7100df6c6c(UnkGameManager* self);
 void fn_7100df5e50(UnkGameManager* self, const char* name);
 void fn_71011867ec(char* self, const CRntString* name);
