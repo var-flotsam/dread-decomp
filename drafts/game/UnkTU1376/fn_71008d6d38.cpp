@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -14,7 +14,7 @@ using base::global::CStrId;
 // The unit's own path id (set up by the unit's static initialiser).
 static CFilePathStrId g_unk_7172731728;
 
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 struct UnkDoorLife_l8d6d38 {
     u8 pad_0x0[0x30];

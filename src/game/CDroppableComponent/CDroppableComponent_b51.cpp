@@ -6,7 +6,7 @@
 #include "game/CComponent.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -44,7 +44,7 @@ bool fn_71007ba2d4(UnkDroppable_b51* self) {
 
 struct UnkHandleOwner_71010c4230;
 
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 extern s32 g_unk_717271ab44;
 
 struct UnkSoundEntry_b51 {
@@ -58,7 +58,7 @@ struct UnkDroppableStop_b51 {
     u8 pad_0x0[0x30];
     void* owner;
     u8 pad_0x38[0x40];
-    UnkSoundHandle sound;       // 0x78
+    base::snd::SoundHandle sound;       // 0x78
     base::core::CAssetLink path;  // 0x88
 };
 

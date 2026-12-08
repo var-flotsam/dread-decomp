@@ -34,9 +34,9 @@
 #include "game/UnkTU811.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 
 using base::global::CStrId;
 
@@ -141,7 +141,7 @@ bool fn_710055749c(UnkNavAI_b0193* self, const base::math::CVector2D* point, u16
 
 // ---- 71005593f0
 struct UnkShipRechargeEntity_b49a4;
-static inline UnkSound* GetSound_b0193(const UnkSoundHandle* handle) {
+static inline UnkSound* GetSound_b0193(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -154,7 +154,7 @@ struct UnkEmmyStateAI_b0193 {
     u32 field_0x14c54;
     u8 field_0x14c58;
     u8 unk_0x14c59[0x294e8 - 0x14c59];
-    UnkSoundHandle field_0x294e8[2];
+    base::snd::SoundHandle field_0x294e8[2];
 };
 
 void fn_7100559518(UnkEmmyStateAI_b0193* self);
@@ -256,7 +256,7 @@ struct UnkHandleAI_b0193 {
     u8 unk_0x0[0x30];
     UnkHandleOwner_b0193* field_0x30;
     u8 unk_0x38[0x294e8 - 0x38];
-    UnkSoundHandle field_0x294e8[4];
+    base::snd::SoundHandle field_0x294e8[4];
 };
 
 #define RELEASE_HANDLE_b0193(self, effects, i)                                \

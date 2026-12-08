@@ -11,10 +11,10 @@
 #include "game/CActorComponent.h"
 #include "game/CAreaSoundComponent.h"
 #include "game/CCharClassBaseTriggerComponent.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -48,7 +48,7 @@ void fn_7101180754(UnkAreaSoundComponent_ovb0062* self) {
     fn_710024f910(reinterpret_cast<UnkLightingComponent3*>(self));
 }
 
-static inline UnkSound* GetSound_ovb0062(const UnkSoundHandle* handle) {
+static inline UnkSound* GetSound_ovb0062(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -56,7 +56,7 @@ static inline UnkSound* GetSound_ovb0062(const UnkSoundHandle* handle) {
 
 struct UnkAreaSoundHandles_ovb0062 {
     u8 unk_0x0[0xad8];
-    UnkSoundHandle handles[3];  // 0xad8
+    base::snd::SoundHandle handles[3];  // 0xad8
 };
 
 static inline void Forget_ovb0062(UnkAreaSoundHandles_ovb0062* self, UnkSound* sound) {
@@ -86,7 +86,7 @@ struct UnkAreaSoundDtor_ovb0062 {
     void* vtable;
     u8 unk_0x8[0xac8];
     void* listener_vtable;      // 0xad0
-    UnkSoundHandle handles[3];  // 0xad8
+    base::snd::SoundHandle handles[3];  // 0xad8
     CFilePathStrId paths[3];    // 0xb08
 };
 
@@ -110,7 +110,7 @@ static inline void Release_ovb0062(CFilePathStrId* path) {
 void fn_71011804b0(UnkAreaSoundDtor_ovb0062* self) {
     self->vtable = g_unk_7101cb48a0 + 0x10;
     self->listener_vtable = g_unk_7101cb48a0 + 0x220;
-    UnkSoundHandle* handle = nullptr;
+    base::snd::SoundHandle* handle = nullptr;
     UnkSound* sound = nullptr;
     if (GetSound_ovb0062(&self->handles[0])) {
         handle = &self->handles[0];

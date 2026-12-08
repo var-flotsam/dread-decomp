@@ -11,7 +11,7 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU99.h"
 #include "game/operator_new.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 
 using base::global::CFilePathStrId;
 using base::snd::UnkSoundSystemATK;
@@ -26,7 +26,7 @@ struct UnkVoiceStat_b56 {
 struct UnkVoiceStats_b56;
 UnkVoiceStat_b56& fn_7100103da0(UnkVoiceStats_b56* self, u32 index);
 UnkSoundVoice2_b56* fn_71000fd89c(UnkSoundSystemVoices_b56* self);
-UnkSoundHandle fn_71000fd778(UnkSoundSystemATK* self, const CFilePathStrId& path);
+base::snd::SoundHandle fn_71000fd778(UnkSoundSystemATK* self, const CFilePathStrId& path);
 extern const f32 g_unk_71016479f8[] __attribute__((visibility("hidden")));  // level values
 
 // A voice as the start sets it up.
@@ -145,11 +145,11 @@ struct UnkStartSystem_l0fdb1c {
         return false;
     }
 
-    UnkSoundHandle HandleOf(UnkStartVoice_l0fdb1c* voice) {
+    base::snd::SoundHandle HandleOf(UnkStartVoice_l0fdb1c* voice) {
         u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(pool),
                                   reinterpret_cast<UnkSoundVoice2_b56*>(voice));
         UnkVoiceStat_b56& stat = fn_7100103da0(reinterpret_cast<UnkVoiceStats_b56*>(stats), index);
-        return {reinterpret_cast<UnkSoundRef*>(&stat), static_cast<s64>(stat.released)};
+        return {reinterpret_cast<base::snd::SoundSlot*>(&stat), static_cast<s64>(stat.released)};
     }
 };
 static_assert(__builtin_offsetof(UnkStartSystem_l0fdb1c, pool) == 0x398, "layout");
@@ -161,7 +161,7 @@ static inline CFilePathStrId SoundPath(const CFilePathStrId& path) {
     return fn_71000f63b0(path);
 }
 
-static inline UnkStartVoice_l0fdb1c* VoiceOf(const UnkSoundHandle& handle) {
+static inline UnkStartVoice_l0fdb1c* VoiceOf(const base::snd::SoundHandle& handle) {
     UnkStartRef_l0fdb1c* ref = reinterpret_cast<UnkStartRef_l0fdb1c*>(handle.ref);
     if (ref && handle.serial != -1 && ref->serial == handle.serial)
         return ref->voice;
@@ -169,7 +169,7 @@ static inline UnkStartVoice_l0fdb1c* VoiceOf(const UnkSoundHandle& handle) {
 }
 
 // The start itself, under the system's mutex.
-static UnkSoundHandle Start(UnkStartSystem_l0fdb1c* self, const UnkStartDesc_l0fdb1c* desc,
+static base::snd::SoundHandle Start(UnkStartSystem_l0fdb1c* self, const UnkStartDesc_l0fdb1c* desc,
                             const UnkStartTrackList_l0fdb1c* list) {
     UnkSoundSystemATK* atk = reinterpret_cast<UnkSoundSystemATK*>(self);
     void* member = self;
@@ -230,13 +230,13 @@ static UnkSoundHandle Start(UnkStartSystem_l0fdb1c* self, const UnkStartDesc_l0f
     return self->HandleOf(voice);
 }
 
-UnkSoundHandle fn_71000fdb1c(void* member, UnkSoundDesc_ovb0074* desc, void* tracks) {
+base::snd::SoundHandle fn_71000fdb1c(void* member, UnkSoundDesc_ovb0074* desc, void* tracks) {
     if (g_unk_7108b6ab60 == 1)
         return {g_unk_7108b6c460.ref, g_unk_7108b6c460.serial};
     UnkStartSystem_l0fdb1c* self = static_cast<UnkStartSystem_l0fdb1c*>(member);
     fn_7100132cd0();
     fn_710006691c(&self->mutex);
-    UnkSoundHandle result = Start(self, reinterpret_cast<const UnkStartDesc_l0fdb1c*>(desc),
+    base::snd::SoundHandle result = Start(self, reinterpret_cast<const UnkStartDesc_l0fdb1c*>(desc),
                                   static_cast<const UnkStartTrackList_l0fdb1c*>(tracks));
     fn_7100066920(&self->mutex);
     return result;

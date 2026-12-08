@@ -2166,7 +2166,7 @@ address,size,name,name_source,subsystem,status
 0x7100583da0,116,fn_7100583da0,unknown,game/ai?,O
 0x7100583e14,96,fn_7100583e14,unknown,game/ai?,O
 0x7100583e74,1820,fn_7100583e74,unknown,game/ai?,U
-0x7100584590,532,fn_7100584590,unknown,game/ai?,U
+0x7100584590,532,fn_7100584590,unknown,game/ai?,O
 0x71005847a4,332,CGoliathXBurstProjectionBombsAttack_UpdateWaveTimer,inferred,game/ai?,O
 0x71005848f0,452,fn_71005848f0,unknown,game/ai?,U
 0x7100584ab4,4,fn_7100584ab4,unknown,game/ai?,O
@@ -3558,7 +3558,7 @@ address,size,name,name_source,subsystem,status
 0x71005c0314,280,fn_71005c0314,unknown,game/ai?,O
 0x71005c042c,388,fn_71005c042c,unknown,game/ai?,U
 0x71005c05b0,332,fn_71005c05b0,unknown,game/ai?,O
-0x71005c06fc,832,fn_71005c06fc,unknown,game/ai?,U
+0x71005c06fc,832,fn_71005c06fc,unknown,game/ai?,O
 0x71005c0a3c,724,fn_71005c0a3c,unknown,game/ai?,O
 0x71005c0d10,356,fn_71005c0d10,unknown,game/ai?,O
 0x71005c0e74,136,fn_71005c0e74,unknown,game/ai?,O

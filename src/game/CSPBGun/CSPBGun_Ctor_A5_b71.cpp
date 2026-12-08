@@ -5,7 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/core/CBaseObject.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 struct UnkNode;
@@ -13,7 +13,7 @@ struct UnkBeamGun_A5_b71;
 void fn_710082fa78(UnkBeamGun_A5_b71* self);
 extern void* g_unk_7101a79800[];
 
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 
 struct UnkSPBGunCtor_A5_b71 {
     void* vtable;
@@ -25,7 +25,7 @@ struct UnkSPBGunCtor_A5_b71 {
     f32 field_0x1884;
     f32 field_0x1888;
     u8 pad_0x188c[0x4];
-    UnkSoundHandle sound;  // 0x1890
+    base::snd::SoundHandle sound;  // 0x1890
     u32 field_0x18a0;
     u16 field_0x18a4;
     u8 pad_0x18a6[0x2];

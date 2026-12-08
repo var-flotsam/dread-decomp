@@ -7,12 +7,12 @@
 #include "base/snd/UnkSound.h"
 #include "game/CAudioComponent.h"
 #include "game/UnkTU50.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 // As src/game/CAudioComponent/CAudioComponent_Sounds_ovb0015.cpp has them.
 struct UnkSoundObject_b50;
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSoundObject_b50* object;
     s64 serial;
 };
@@ -42,7 +42,7 @@ struct UnkAudioFadeHandle_l71a524 {
 };
 
 // The sound object a slot's handle names while it is current.
-static inline UnkSoundObject_b50* Resolve(const UnkSoundHandle& handle) {
+static inline UnkSoundObject_b50* Resolve(const base::snd::SoundHandle& handle) {
     if (!handle.ref || handle.ref->serial != handle.serial || handle.serial == -1)
         return nullptr;
     return handle.ref->object;
@@ -57,7 +57,7 @@ struct UnkAudioStopSound_l71a524 {
     u8 pad_0x5c[0x76 - 0x5c];
     bool field_0x76;
     u8 pad_0x77;
-    UnkSoundHandle handle;             // 0x78
+    base::snd::SoundHandle handle;             // 0x78
     UnkAudioFadeHandle_l71a524 fader;  // 0x88
     u8 pad_0x98[0xc0 - 0x98];
     u8 stopping;  // 0xc0: set once the slot is told to stop

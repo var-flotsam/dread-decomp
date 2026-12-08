@@ -13,7 +13,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/UnkOwnedList.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -208,7 +208,7 @@ struct UnkSoundRefView_l53f510 {
     s64 serial;
 };
 
-static inline UnkSound* Playing(const UnkSoundHandle& handle) {
+static inline UnkSound* Playing(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_l53f510* ref = reinterpret_cast<const UnkSoundRefView_l53f510*>(handle.ref);
     if (ref && ref->serial == handle.serial && handle.serial != -1)
         return ref->sound;
@@ -262,7 +262,7 @@ struct UnkEmmyAIComponent_l53f510 : UnkAIComponentBase_l53f510 {
     UnkMoveRecord_l53f510 record_0x29418;
     UnkDeferredSlot_l53f510 deferred_0x294c8;
     u8 pad_0x294e0[0x48];
-    UnkSoundHandle sound;  // 0x29528
+    base::snd::SoundHandle sound;  // 0x29528
     u8 pad_0x29538[0x20];
     UnkRefPtrMember ref_0x29558;
     UnkMoveSlot_l53f510 move_0x29560;

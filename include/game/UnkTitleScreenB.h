@@ -1,7 +1,7 @@
 #pragma once
 
 #include "game/UnkGuiDisplayObject.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 struct UnkTitleScreenB {
@@ -12,5 +12,5 @@ struct UnkTitleScreenB {
     f32 delay;  // 0x18
     bool done;  // 0x1c
     u8 pad_0x1d[0x13];
-    UnkSoundHandle sound;  // 0x30
+    base::snd::SoundHandle sound;  // 0x30
 };

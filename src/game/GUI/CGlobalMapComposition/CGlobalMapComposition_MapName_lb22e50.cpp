@@ -206,8 +206,8 @@ struct UnkGlobalMapView_b28144 {
     CStrId selected_area;  // 0x6f8
     CStrId hovered;        // 0x700
     u8 pad_0x708[0x8];
-    UnkSoundHandle open_sound;   // 0x710
-    UnkSoundHandle close_sound;  // 0x720
+    base::snd::SoundHandle open_sound;   // 0x710
+    base::snd::SoundHandle close_sound;  // 0x720
     u8 pad_0x730[0x10];
     UnkMapListener listener_a;  // 0x740
     UnkMapListener listener_b;  // 0x758

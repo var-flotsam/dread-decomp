@@ -4,13 +4,13 @@
 // live count g_unk_717270f61c drops by one; each 0xb0-byte entry of the second array whose handle
 // (+0x0) names it gets its flag at +0xa9 set. Names and layouts are placeholders.
 #include "game/CAudioComponent.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 // As src/game/CAudioComponent/CAudioComponent_b50.cpp defines them.
-static inline UnkSound* Resolve_b65a4(const UnkSoundHandle* handle) {
+static inline UnkSound* Resolve_b65a4(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -18,7 +18,7 @@ static inline UnkSound* Resolve_b65a4(const UnkSoundHandle* handle) {
 
 struct UnkSoundSlot_b65a4 {
     u8 pad_0x0[0x78];
-    UnkSoundHandle handle;  // 0x78
+    base::snd::SoundHandle handle;  // 0x78
     u8 pad_0x88[0x38];
     bool stopped;  // 0xc0
     u8 pad_0xc1[0xf];
@@ -26,7 +26,7 @@ struct UnkSoundSlot_b65a4 {
 static_assert(sizeof(UnkSoundSlot_b65a4) == 0xd0, "UnkSoundSlot_b65a4");
 
 struct UnkSoundLink_b65a4 {
-    UnkSoundHandle handle;  // 0x0
+    base::snd::SoundHandle handle;  // 0x0
     u8 pad_0x10[0x99];
     bool stopped;  // 0xa9
     u8 pad_0xaa[0x6];

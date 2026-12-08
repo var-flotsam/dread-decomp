@@ -11,11 +11,11 @@
 #include "base/snd/UnkSound.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/UnkXformNode.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -30,7 +30,7 @@ const char* CPositionalSoundComponent_PickRandomSoundPath(UnkPositionalSound_ovb
 struct UnkPositionalUpdate_l14c068;
 void fn_7100108084(UnkSoundMgr* mgr, base::math::CVector3D* a, base::math::CVector3D* b, base::math::CVector3D* c);
 void fn_7100105ebc(UnkSound* sound, const base::math::Vector3* pos);
-UnkSoundHandle fn_710114c618(UnkPositionalUpdate_l14c068* self, const CFilePathStrId* id, bool first);
+base::snd::SoundHandle fn_710114c618(UnkPositionalUpdate_l14c068* self, const CFilePathStrId* id, bool first);
 
 struct UnkSoundOwner_l14c068 {
     u8 pad_0x0[0x44];
@@ -61,7 +61,7 @@ struct UnkPositionalUpdate_l14c068 {
     f32 delay;     // 0x78
     u8 pad_0x7c[8];
     f32 timer;     // 0x84
-    UnkSoundHandle handles[2];  // 0x88
+    base::snd::SoundHandle handles[2];  // 0x88
     bool active;   // 0xa8
     u8 pad_0xa9[7];
     CStrId joint;  // 0xb0
@@ -73,7 +73,7 @@ struct UnkPositionalUpdate_l14c068 {
 };
 static_assert(__builtin_offsetof(UnkPositionalUpdate_l14c068, holder) == 0xc8, "");
 
-static inline UnkSound* GetSound_l14c068(const UnkSoundHandle* handle) {
+static inline UnkSound* GetSound_l14c068(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -101,7 +101,7 @@ static inline const char* Use_l14c068(const CFilePathStrId* path) {
 }
 
 // Stops the sound of a handle (fading by the component's time) and empties the handle.
-inline void Stop_l14c068(UnkPositionalUpdate_l14c068* self, UnkSoundHandle* handle) {
+inline void Stop_l14c068(UnkPositionalUpdate_l14c068* self, base::snd::SoundHandle* handle) {
     if (UnkSound* sound = GetSound_l14c068(handle)) {
         fn_7100105a80(sound, self->fade, 0.0f);
         *handle = g_unk_7108b6c460;
@@ -115,7 +115,7 @@ inline void Start_l14c068(UnkPositionalUpdate_l14c068* self, bool first) {
                                reinterpret_cast<const CRntString*>(Use_l14c068(&GameManagerIdTable().field_0x5f8))))
         return;
     UnkPathId_l14c068 id(*reinterpret_cast<const CRntString*>(picked));
-    UnkSoundHandle* handle = &self->handles[first ? 0 : 1];
+    base::snd::SoundHandle* handle = &self->handles[first ? 0 : 1];
     *handle = fn_710114c618(self, &id.id, first);
     if (UnkSound* sound = GetSound_l14c068(handle))
         fn_7100106024(reinterpret_cast<UnkSound*>(sound), self->field_0x40);
@@ -149,7 +149,7 @@ void fn_710114c068(UnkPositionalUpdate_l14c068* self, f32 dt) {
         return;
     }
 
-    UnkSoundHandle* handle = &self->handles[0];
+    base::snd::SoundHandle* handle = &self->handles[0];
     UnkSound* sound = GetSound_l14c068(handle);
     if (self->active) {
         if (!sound) {
