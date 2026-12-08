@@ -110,7 +110,14 @@ _INLINE_NAMESPACE = re.compile(r"\binline\s+namespace\b[^;{}]*$")
 _DECLARED = re.compile(r"\b(?:struct|class|union|enum|namespace)\s+(?:\w+\s*::\s*)*(\w+)")
 # The qualified name of an out-of-line function definition up to its parameter list: inside its parameters and
 # body, unqualified lookup goes through the class's scope first.
-_QUALIFIED_DEF = re.compile(r"(?:\w+\s*::\s*)+(?:~\s*)?(?:operator\b[^(;{}]*?|\w+)\s*\(")
+_QUALIFIER = r"(?:\w+\s*(?:<[^;{}()]*>\s*)?::\s*)+"   # `a::`, `Outer<T>::`: a template-id qualifies too
+_QUALIFIED_DEF = re.compile(_QUALIFIER + r"(?:~\s*)?(?:operator\b[^(;{}]*?|\w+)\s*\(")
+# A qualified declarator followed by its initializer or parameters (`bool P::s_b = `, `int P::a[2] = `,
+# `T P::x{`): what follows is looked up in P's scope first.
+_QUALIFIED_DECL = re.compile(_QUALIFIER + r"~?\w+\s*(?:\[[^\]]*\]\s*)*[=({]")
+# A class defined with a qualified name (`struct P::E : B`): its base clause is looked up in P's scope first.
+_QUALIFIED_TYPE = re.compile(r"\b(?:struct|class|union)\s+" + _QUALIFIER + r"\w+")
+_ALIAS = re.compile(r"\bnamespace\s+(\w+)\s*=\s*((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;")
 # What may stand between a definition's parameter list and its body: qualifiers and a constructor's initializers.
 _DEF_TAIL = re.compile(r"(?:\s|\bconst\b|\bnoexcept\b|\boverride\b|\bfinal\b)*(?::(?!:)[^;{}]*)?\s*")
 # What may come before an out-of-line definition's qualified name: its return type and template head.
@@ -362,6 +369,9 @@ def _clashes(code: str, scopes: Scopes, qualified: str) -> bool:
     if re.search(r"\busing\s+" + s + r"\s*=|\btypedef\b[^;{}]*\b" + s + r"\s*;|\b(?:class|typename)\s+" + s
                  + r"\s*(?=[,>=])", code):
         return True
+    for m in _USING_DECL(short(qualified)).finditer(code):
+        if not resolves(m.group(1), m.start(), scopes, qualified, ([], [])):
+            return True   # a using-declaration that brings in some other class of the name (or through an alias)
     for i, r in enumerate(scopes.regions):
         if r[2] == "type" and _parts(r[3])[-1:] == [short(qualified)]:
             full = scopes.full_name(i)
@@ -371,7 +381,50 @@ def _clashes(code: str, scopes: Scopes, qualified: str) -> bool:
     return False
 
 
-def _others(code: str, scopes: Scopes, qualified: str, tree) -> frozenset[str]:
+def _USING_DECL(s: str) -> re.Pattern:
+    """A using-declaration of the short name `s` (`using a::b::s;`); group 1 is the name as written."""
+    return re.compile(r"\busing\s+((?:::\s*)?(?:\w+\s*::\s*)+" + re.escape(s) + r")\s*;")
+
+
+def _wide_usings(code: str, scopes: Scopes, aliases: frozenset[str] = frozenset()):
+    """(`using namespace` paths, `using` names, undecided) of the text, read widely for refusing: each as written
+    from every enclosing namespace of where it stands (not only from the global one), a namespace alias of the
+    text (`namespace G = game;`) expanded at its first part. `undecided` is true when a `using` starts with a
+    namespace alias the text does not define but the tree does (`aliases`): what it brings in is not known."""
+    local = {m.group(1): _parts(m.group(2)) for m in _ALIAS.finditer(code)}
+    spaces: list[list[str]] = []
+    names: list[list[str]] = []
+    undecided = False
+    for m in re.finditer(r"\busing\s+(namespace\s+)?((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;", code):
+        parts = _parts(m.group(2))
+        if parts and parts[0] in local:
+            parts = local[parts[0]] + parts[1:]
+        elif parts and parts[0] in aliases:
+            undecided = True
+        where = [p for i in scopes.chain(m.start()) if scopes.regions[i][2] == "namespace"
+                 for p in _parts(scopes.regions[i][3])]
+        out = spaces if m.group(1) else names
+        out.extend(where[:k] + parts for k in range(len(where) + 1))
+    return spaces, names, undecided
+
+
+class _Others:
+    """The other classes of a listed class's short name (`names`), with what is needed to refuse a name that may
+    stand for one of them: the text's `using`s read widely (_wide_usings)."""
+
+    def __init__(self, names: frozenset[str], code: str = "", scopes: Scopes | None = None,
+                 aliases: frozenset[str] = frozenset()):
+        self.names = names
+        self.wide = _wide_usings(code, scopes, aliases) if names and scopes is not None else ([], [], False)
+
+    def __bool__(self) -> bool:
+        return bool(self.names)
+
+    def __iter__(self):
+        return iter(self.names)
+
+
+def _others(code: str, scopes: Scopes, qualified: str, tree) -> _Others:
     """The full names, other than `qualified`, that the text and the tree give a type, a forward declaration or
     a namespace of its short name (also without their anonymous and inline levels)."""
     s = short(qualified)
@@ -379,12 +432,14 @@ def _others(code: str, scopes: Scopes, qualified: str, tree) -> frozenset[str]:
     for full, _, _, plain in _named(code, scopes, s):
         out.update(n for n in (full, plain) if n)
     out.discard(qualified)
-    return frozenset(out)
+    return _Others(frozenset(out), code, scopes, tree.aliases() if tree is not None else frozenset())
 
 
 def _class_context(code: str, scopes: Scopes, pos: int) -> bool:
-    """Whether unqualified lookup at `pos` may go through a class's scope: inside a type's block, or inside the
-    parameters or body of a function defined with a qualified name (`P::f(...) {`), lambdas in it included."""
+    """Whether unqualified lookup at `pos` may go through a class's scope: inside a type's block; inside the
+    parameters or body of a function defined with a qualified name (`P::f(...) {`, `Outer<T>::f(...) {`),
+    lambdas in it included; in the base clause of a class defined with a qualified name (`struct P::E : B`); or
+    after a qualified declarator in its statement (`bool P::s_b = ...`, an initializer)."""
     for r in scopes.regions:
         if r[0] < pos < r[1]:
             if r[2] == "type":
@@ -395,20 +450,27 @@ def _class_context(code: str, scopes: Scopes, pos: int) -> bool:
             m = _QUALIFIED_DEF.search(code, r[5], r[0])
             if m and m.end() <= pos:
                 return True
-    return False
+    prefix = code[_statement_start(code, pos):pos]
+    return bool(_QUALIFIED_DECL.search(prefix) or _QUALIFIED_TYPE.search(prefix))
 
 
-def _ambiguous(code: str, chain: str, pos: int, scopes: Scopes, usings, others: frozenset[str]) -> bool:
+def _ambiguous(code: str, chain: str, pos: int, scopes: Scopes, usings, others: _Others) -> bool:
     """Whether the name `chain`, written at `pos`, may name one of `others` instead of the listed class: it
-    resolves to one from where it stands, or it is a trailing part of one's name and lookup there may go through
-    a class's scope (_class_context), which the pattern does not follow."""
+    resolves to one from where it stands (through the text's `using`s read widely, namespace aliases expanded),
+    the text has a `using` through an alias it does not define, or the name is a trailing part of one's name and
+    lookup there may go through a class's scope (_class_context), which the pattern does not follow. Whatever the
+    pattern cannot decide refuses."""
     if not others:
         return False
+    spaces, names, undecided = others.wide
+    if undecided:
+        return True
+    wide = (spaces + usings[0], names + usings[1])
     parts = _parts(chain)
     rooted = re.sub(r"\s+", "", chain).startswith("::")
     context = None
     for f in others:
-        if resolves(chain, pos, scopes, f, usings):
+        if resolves(chain, pos, scopes, f, wide):
             return True
         fp = _parts(f)
         if not rooted and parts and len(fp) > len(parts) and fp[-len(parts):] == parts:
@@ -419,7 +481,7 @@ def _ambiguous(code: str, chain: str, pos: int, scopes: Scopes, usings, others: 
     return False
 
 
-SLOT =re.compile(r"vf_0x[0-9a-f]+|vf_\d+")   # the slot forms of MEMBER: an override can carry only these
+SLOT = re.compile(r"vf_0x[0-9a-f]+|vf_\d+")   # the slot forms of MEMBER: an override can carry only these
 MAX_DEPTH = 8   # the most steps from a derived class to the listed class the rule follows
 _TYPE_BASES = re.compile(r"\b(?:struct|class)\s+(?:\w+\s*::\s*)*\w+\s*(?:\bfinal\b\s*)?:(?!:)([^;{}]*)$")
 _BASE_SPEC = re.compile(r"\s*(?:\b(?:public|protected|private|virtual)\b\s*)*((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*$")
@@ -498,6 +560,7 @@ class Hierarchy:
         self._derives: dict[tuple[str, str, str, int], bool] = {}
         self._declared: dict[str, list[str]] = {}   # {name: files that may give a type or namespace that name}
         self._scoped: dict[str, frozenset[str]] = {}
+        self._aliases: set[str] = set()   # the names the tree gives a namespace alias (`namespace G = game;`)
 
     def _index(self) -> dict[str, list[str]]:
         if self._where is None:
@@ -515,9 +578,18 @@ class Hierarchy:
                         self._where.setdefault(name, []).append(rel)
                     for name in set(_DECLARED.findall(text)):
                         self._declared.setdefault(name, []).append(rel)
+                    if "namespace" in text:
+                        self._aliases.update(a for a, _ in _ALIAS.findall(text))
                     if "struct" in text or "class" in text:
                         self._unparsed |= _unparsed(strip(text))
         return self._where
+
+    def aliases(self) -> frozenset[str]:
+        """The names the tree gives a namespace alias."""
+        self._index()
+        if not isinstance(self._aliases, frozenset):
+            self._aliases = frozenset(self._aliases)
+        return self._aliases
 
     def scoped(self, name: str) -> frozenset[str]:
         """The full names the tree gives a type, a forward declaration or a namespace whose own name is `name`
@@ -588,7 +660,7 @@ def block_derives(code: str, scopes: Scopes, usings, i: int, q: str, tree: Hiera
         # a class of q's short name elsewhere in the tree (strictly inside q's scope, else --check fails) may be
         # what the base names from here
         return not _conflicts(code, scopes, q) and not _ambiguous(code, chain, pos, scopes, usings,
-                                                                    tree.scoped(short(q)) - {q})
+                                                                    _others(code, scopes, q, tree))
     if depth <= 1:
         return False
     name = _parts(chain)[-1]
@@ -1015,20 +1087,34 @@ def file_problems(rel: str, text: str, rows: list[dict], root: Path | None = Non
             scope = c.rsplit("::", 1)[0] if "::" in c else "the global"
             out.append(f"{rel}:{line(o)}: declares a {s} outside {scope} namespace")
         # a `using` that brings another class of the name into a scope, where the short name stands for it too
-        brings = [m for m in re.finditer(r"\busing\b", code)]
-        others = _others(code, scopes, c, tree if tree is not None else Hierarchy(None)) if brings else ()
-        if others:
-            usings = ([], [])
-            for m in re.finditer(r"\busing\s+namespace\s+((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;", code):
-                hit = sorted(f for f in others if resolves(m.group(1) + "::" + s, m.start(), scopes, f, usings))
-                if hit:
-                    out.append(f"{rel}:{line(m.start())}: brings {hit[0]} into scope (using namespace), where {s} "
-                               f"names it as well as {c}")
-            for m in re.finditer(r"\busing\s+((?:::\s*)?(?:\w+\s*::\s*)+" + e + r")\s*;", code):
-                hit = sorted(f for f in others if resolves(m.group(1), m.start(), scopes, f, usings))
-                if hit:
-                    out.append(f"{rel}:{line(m.start())}: brings {hit[0]} into scope (using), where {s} names it "
-                               f"as well as {c}")
+        # (a using-declaration of the name is one only when it names the listed class, as written from where it
+        # stands: through a namespace alias or into another namespace, it may name another class)
+        for m in _USING_DECL(s).finditer(code):
+            if not resolves(m.group(1), m.start(), scopes, c, ([], [])):
+                out.append(f"{rel}:{line(m.start())}: brings {re.sub(r'[ \t\n]+', '', m.group(1))} into scope "
+                           f"(using), which is not plainly {c}: {s} may name it")
+        if not re.search(r"\busing\s+namespace\b", code):
+            continue
+        tree = tree if tree is not None else Hierarchy(None)
+        others = _others(code, scopes, c, tree)
+        if not others:
+            continue
+        local = {a.group(1): _parts(a.group(2)) for a in _ALIAS.finditer(code)}
+        for m in re.finditer(r"\busing\s+namespace\s+((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;", code):
+            parts = _parts(m.group(1))
+            if parts and parts[0] not in local and parts[0] in tree.aliases():
+                out.append(f"{rel}:{line(m.start())}: brings a namespace into scope through an alias defined "
+                           f"elsewhere (using namespace), which may hold another {s} than {c}")
+                continue
+            if parts and parts[0] in local:
+                parts = local[parts[0]] + parts[1:]
+            where = [p for i in scopes.chain(m.start()) if scopes.regions[i][2] == "namespace"
+                     for p in _parts(scopes.regions[i][3])]
+            spots = [where[:k] + parts + [s] for k in range(len(where) + 1)]
+            hit = sorted(f for f in others if _parts(f) in spots)
+            if hit:
+                out.append(f"{rel}:{line(m.start())}: brings {hit[0]} into scope (using namespace), where {s} "
+                           f"names it as well as {c}")
     return out
 
 

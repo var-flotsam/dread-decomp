@@ -572,6 +572,83 @@ class QualifiedNames(unittest.TestCase):
                          ["CActorDef::field_0x68", "CActorDef::vf_0x20"])
 
 
+class QualifiedNamesReview(unittest.TestCase):
+    """The adversarial review of the qualified-name rule (2026-12-08): four places where C++ lookup finds the
+    other class of the name and the first version tied the listed one. Wherever the pattern cannot decide, it
+    refuses."""
+
+    DEF = QualifiedNames.DEF.replace("    virtual", "    // Documented unknown: no caller.\n    virtual")
+    HEADER = QualifiedNames.HEADER
+    ROWS = [dict(QualifiedNames.ROW, member="field_0x68"), dict(QualifiedNames.ROW, member="vf_0x20")]
+    OUTER_T = "template<class T> struct Outer {\n  struct CActorDef { bool field_0x68; };\n  void f(CActorDef* p);\n};\n"
+
+    def run_on(self, files: dict[str, str], focus: str, rows=None):
+        """(--check's problems, the lines of the ties in `focus`) over a temporary tree holding the listed class."""
+        rows = self.ROWS if rows is None else rows
+        with tree(None, dict({self.HEADER: self.DEF}, **files)) as d:
+            code = du.strip((Path(d) / focus).read_text(encoding="utf-8"))
+            s = du.spans(code, du.index(rows), focus, du.uses_index(rows), du.Hierarchy(Path(d)))
+            return du.problems(rows, Path(d)), [code.count("\n", 0, o) + 1 for o in sorted(s)]
+
+    def test_a1_a_member_of_a_class_template_defined_out_of_line(self):
+        got = self.run_on({"include/Outer.h": self.OUTER_T, "src/x.cpp":
+                           "template<class T> void Outer<T>::f(CActorDef* p) { auto m = &CActorDef::field_0x68; }\n"},
+                          "src/x.cpp")
+        self.assertEqual(got, ([], []))
+
+    def test_a1b_through_a_variable_in_a_file_already_listed(self):
+        rows = [dict(self.ROWS[0], uses="src/x.cpp"), self.ROWS[1]]
+        got = self.run_on({"include/Outer.h": self.OUTER_T, "src/x.cpp":
+                           "void g(CActorDef* a) { a->field_0x68 = 1; }\n"
+                           "template<class T> void Outer<T>::f(CActorDef* p) { p->field_0x68 = 1; }\n"},
+                          "src/x.cpp", rows)
+        self.assertEqual(got, ([], [1]))   # the free function's use only
+
+    def test_a2_a_using_declaration_through_a_namespace_alias(self):
+        game = {"include/game/G.h": "namespace game { struct CActorDef { bool field_0x68; }; }\n"}
+        for text in ("namespace G = game;\nnamespace other {\nusing G::CActorDef;\n"
+                     "void f() { auto m = &CActorDef::field_0x68; }\n}\n",
+                     "namespace other {\nusing game::CActorDef;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n"):
+            problems, lines = self.run_on(dict(game, **{"src/y.cpp": text}), "src/y.cpp")
+            self.assertEqual(lines, [], text)
+            self.assertEqual(len(problems), 1, problems)
+            self.assertIn("into scope (using), which is not plainly CActorDef", problems[0])
+        # a using-declaration of the listed class itself is no problem
+        self.assertEqual(self.run_on({"src/y.cpp": "namespace other { using ::CActorDef; }\n"}, "src/y.cpp"), ([], []))
+
+    def test_a2b_a_using_directive_through_a_namespace_alias(self):
+        text = ("namespace other {\nnamespace inner { struct CActorDef { bool field_0x68; }; }\n"
+                "namespace I = inner;\nusing namespace I;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n")
+        problems, lines = self.run_on({"src/y.cpp": text}, "src/y.cpp")
+        self.assertEqual(lines, [])
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("src/y.cpp:4: brings other::inner::CActorDef into scope (using namespace)", problems[0])
+        # an alias the text does not define: what it brings in is not known, so the check refuses
+        problems, lines = self.run_on({"src/a.h": "namespace inner { struct CActorDef {}; }\nnamespace I = inner;\n",
+                                       "src/y.cpp": "using namespace I;\nvoid f() { auto m = &CActorDef::field_0x68; }\n"},
+                                      "src/y.cpp")
+        self.assertEqual(lines, [])
+        self.assertTrue(any("through an alias defined elsewhere" in p for p in problems), problems)
+
+    def test_a3_the_base_clause_of_a_class_defined_with_a_qualified_name(self):
+        files = {"include/CCutSceneDef.h": "struct CCutSceneDef { struct CActorDef; struct E; };\n",
+                 "include/CCutSceneDef_A.h": "struct CCutSceneDef::CActorDef { virtual void vf_0x20(); };\n",
+                 "src/e.cpp": "struct CCutSceneDef::E : CActorDef {\n"
+                              "    // Documented unknown (CActorDef::vf_0x20): empty.\n    void vf_0x20() override;\n};\n"}
+        self.assertEqual(self.run_on(files, "src/e.cpp"), ([], []))
+        # control: the same class at namespace scope derives from the listed class, and its override ties
+        files["src/e.cpp"] = files["src/e.cpp"].replace("struct CCutSceneDef::E", "struct E")
+        self.assertEqual(self.run_on(files, "src/e.cpp"), ([], [3]))
+
+    def test_a4_the_initializer_of_a_qualified_declarator(self):
+        files = {"include/CCutSceneDef.h": "struct CCutSceneDef {\n  struct CActorDef { bool field_0x68; };\n"
+                                           "  static bool s_b;\n};\n",
+                 "src/s.cpp": "bool CCutSceneDef::s_b = sizeof(CActorDef::field_0x68) == 1;\n"}
+        self.assertEqual(self.run_on(files, "src/s.cpp"), ([], []))
+        files["src/s.cpp"] = "bool s_b = sizeof(CActorDef::field_0x68) == 1;\n"   # control: namespace scope ties
+        self.assertEqual(self.run_on(files, "src/s.cpp"), ([], [1]))
+
+
 class Tool(unittest.TestCase):
     def test_the_table_in_this_repository_agrees_with_the_source(self):
         self.assertEqual(du.problems(), [])
