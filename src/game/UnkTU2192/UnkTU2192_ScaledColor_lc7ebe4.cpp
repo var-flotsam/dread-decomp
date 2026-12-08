@@ -65,7 +65,12 @@ struct UnkColorParams_be4 {
     u32 failed;                // 0x38
 };
 
-void fn_7100c7ebe4(UnkColorParams_be4* params) {
+// The sampled parameter block (src/game_aca57c/fn_7100c79a80.cpp's UnkSampleParams), seen through this
+// handler's view.
+struct UnkSampleParams;
+
+void fn_7100c7ebe4(UnkSampleParams* p_) {
+    UnkColorParams_be4* params = reinterpret_cast<UnkColorParams_be4*>(p_);
     if (params->failed)
         fn_7100c7ed50();
     void* world = params->owner->world;

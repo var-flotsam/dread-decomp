@@ -75,7 +75,13 @@ static inline void SetSlot(base::math::CVector4D* colors, UnkColorSink_f13c** si
         *sink->value = v;
 }
 
-void fn_7100c7f13c(UnkColorParams_f13c* params) {
+// The sampled parameter block (src/game_aca57c/fn_7100c79a80.cpp's UnkSampleParams), seen through this
+// handler's view.
+struct UnkSampleParams;
+
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7100c7f13c(UnkSampleParams* p_) {
+    UnkColorParams_f13c* params = reinterpret_cast<UnkColorParams_f13c*>(p_);
     if (params->failed)
         fn_7100c7f3e0();
     UnkRender_f13c* render = params->owner->render;

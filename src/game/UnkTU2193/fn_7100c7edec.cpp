@@ -94,7 +94,13 @@ static inline s32 KindOf(u64 name) {
     return StringCrc64("E_GEOMETRY", 10) == name ? 2 : 0x7fffffff;
 }
 
-void fn_7100c7edec(UnkTU2193* self) {
+// The sampled parameter block (src/game_aca57c/fn_7100c79a80.cpp's UnkSampleParams), seen through this
+// handler's view.
+struct UnkSampleParams;
+
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7100c7edec(UnkSampleParams* params) {
+    UnkTU2193* self = reinterpret_cast<UnkTU2193*>(params);
     if (self->field_0x38)
         fn_7100c7f0a0();
     UnkBoneConstantModel* model = self->owner->model;

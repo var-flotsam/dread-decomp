@@ -643,6 +643,8 @@ address,digest,verdict,rules,detail
 0x7100c77e78,a2:8fada17aa36aa437c916d1ad4ab4e1f9,inconclusive,11,only 88% of the original's instructions ran on inputs that were compared
 0x7100c782d0,a2:525a301816a81a9c7943bb83f62bec94,inconclusive,11,only 98% of the original's instructions ran on inputs that were compared
 0x7100c787ec,a2:090d61f9b7c99e58ee3258677f5765fb,inconclusive,11,only 98% of the original's instructions ran on inputs that were compared
+0x7100c7edec,a2:c3b654482c13406367b0e86488026262,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
+0x7100c7f13c,a2:954a03925a30baf3b0b6768bfa28b73f,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100c8bd98,a2:063f38bc2b435d79fca26b7db185c008,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100c8dca4,a2:4aa21b5703aaae7424d43f8f30c7d7d5,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100c8f02c,a2:2f4436b5dee15f4db2cde8f7c1c435b9,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
