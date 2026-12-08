@@ -47,7 +47,6 @@ struct UnkMusicRequest {
 static_assert(sizeof(UnkMusicRequest) == 0x60, "UnkMusicRequest placeholder layout");
 
 // Fills the two requests a music id stands for.
-void fn_7100fd73a4(UnkMusicManager* self, const CStrId* id, UnkMusicRequest* first, UnkMusicRequest* second);
 
 // The music id built from a name (fn_7100000850 builds it in place), released in one step.
 struct UnkMusicNameId_fd76d4 {
