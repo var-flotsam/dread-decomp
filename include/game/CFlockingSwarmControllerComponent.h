@@ -24,3 +24,4 @@ struct UnkFlockingSwarmController;
 // The update step: the recorded positions age by `dt` (each that runs out is dropped), the clocks advance,
 // then every member's position and target are refreshed before the members are steered (fn_710074124c).
 void fn_7100741aa8(UnkFlockingSwarmController* self, f32 dt);
+void fn_710073f888(UnkFlockingSwarmController* self);

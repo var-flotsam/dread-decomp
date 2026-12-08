@@ -173,7 +173,10 @@ static inline bool NotNearZero(f32 v) {
     return !(v + 0.1f >= 0.0f) || !(v - 0.1f <= 0.0f);
 }
 
-void fn_710073f888(UnkFlockingSwarm_l73f888* self) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_710073f888(UnkFlockingSwarmController* controller) {
+    // This function's view of the controller.
+    UnkFlockingSwarm_l73f888* self = reinterpret_cast<UnkFlockingSwarm_l73f888*>(controller);
     UnkSwarmUpdate_b65a4* update = reinterpret_cast<UnkSwarmUpdate_b65a4*>(self);
     UnkVec3Result pos = fn_7100745e24(fn_7100739c64(update));
     UnkSwarmNodeKey_l73f888 target = {};

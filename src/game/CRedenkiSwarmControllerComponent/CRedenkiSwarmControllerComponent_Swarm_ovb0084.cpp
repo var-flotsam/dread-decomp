@@ -250,8 +250,6 @@ struct UnkRedenkiCtrl_Members_ovb0084 {
     UnkRedenkiData_Members_ovb0084* data;  // 0xe8
 };
 
-void fn_710073f888(UnkRedenkiCtrl_Members_ovb0084* self);
-
 void fn_71006503ac(UnkRedenkiCtrl_Members_ovb0084* self) {
     fn_710074c304(reinterpret_cast<UnkSwarmList_A5_b65*>(self));
     for (s32 i = 0; i < self->data->list->count; i++) {
@@ -265,7 +263,8 @@ void fn_71006503ac(UnkRedenkiCtrl_Members_ovb0084* self) {
                 fn_7100655280(reinterpret_cast<UnkRedenkiController_b55*>(self), reinterpret_cast<UnkTarget*>(member));
         }
     }
-    fn_710073f888(self);
+    // The Redenki controller is a flocking swarm controller.
+    fn_710073f888(reinterpret_cast<UnkFlockingSwarmController*>(self));
 }
 
 // ---- fn_7100652288: the start: ids at +0x318/+0x534/+0x538 from the tuning, then a path from the swarm's position
