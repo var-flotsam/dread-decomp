@@ -975,7 +975,7 @@ address,size,name,name_source,subsystem,status
 0x710091ff88,288,fn_710091ff88,unknown,game/components?,O
 0x71009200a8,256,fn_71009200a8,unknown,game/components?,O
 0x71009201a8,544,CMagnetSlidingBlockComponent_StartLoopRumble,inferred,game/components?,O
-0x71009203c8,884,fn_71009203c8,unknown,game/components?,U
+0x71009203c8,884,fn_71009203c8,unknown,game/components?,O
 0x710092073c,752,fn_710092073c,unknown,game/components?,O
 0x7100920a2c,4,fn_7100920a2c,unknown,game/components?,O
 0x7100920a30,444,fn_7100920a30,unknown,game/components?,O
@@ -4331,7 +4331,7 @@ address,size,name,name_source,subsystem,status
 0x71009ea3d4,16,fn_71009ea3d4,unknown,game/player?,O
 0x71009ea3e4,640,fn_71009ea3e4,unknown,game/player?,U
 0x71009ea664,400,IsCapsuleSweepAheadInFacingDirectionClear,inferred,game/player?,O
-0x71009ea7f4,660,fn_71009ea7f4,unknown,game/player?,U
+0x71009ea7f4,660,fn_71009ea7f4,unknown,game/player?,O
 0x71009eaa88,900,fn_71009eaa88,unknown,game/player?,U
 0x71009eae0c,32,fn_71009eae0c,unknown,game/player?,O
 0x71009eae2c,332,fn_71009eae2c,unknown,game/player?,U

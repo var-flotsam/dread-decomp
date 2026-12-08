@@ -1285,7 +1285,7 @@ address,size,name,name_source,subsystem,status
 0x710103f97c,276,fn_710103f97c,unknown,engine/reflection?,O
 0x710103fa90,236,fn_710103fa90,unknown,unknown,O
 0x710103fb7c,268,fn_710103fb7c,unknown,engine/reflection?,O
-0x710103fc88,852,fn_710103fc88,unknown,unknown,U
+0x710103fc88,852,fn_710103fc88,unknown,unknown,O
 0x710103ffdc,516,fn_710103ffdc,unknown,unknown,O
 0x71010401e0,272,fn_71010401e0,unknown,engine/reflection?,m
 0x71010402f0,364,base::reflection::refl_InitType<sound::CAudioPresets const*>,reflection,engine/reflection,O
@@ -3082,15 +3082,15 @@ address,size,name,name_source,subsystem,status
 0x710108c890,200,lua_bind::PlaySound,string,script/bindings,O
 0x710108c960,68,lua_bind::StopAllSFXSounds,string,script/bindings,O
 0x710108c9b0,200,lua_bind::PlayGUISound,string,script/bindings,O
-0x710108ca80,824,lua_bind::PlayStream,string,script/bindings,U
-0x710108cdc0,816,lua_bind::PlayLoadingStream,string,script/bindings,U
+0x710108ca80,824,lua_bind::PlayStream,string,script/bindings,O
+0x710108cdc0,816,lua_bind::PlayLoadingStream,string,script/bindings,O
 0x710108d0f0,268,lua_bind::PlayMusic,string,script/bindings,O
 0x710108d200,272,lua_bind::PlayMusicFromLoopStart,string,script/bindings,O
 0x710108d310,292,lua_bind::PlayMusicFromSecond,string,script/bindings,O
 0x710108d440,172,lua_bind::PlayLoadingMusic,string,script/bindings,O
 0x710108d4f0,212,lua_bind::StopStream,string,script/bindings,O
 0x710108d5d0,80,lua_bind::FadeOutStream,string,script/bindings,O
-0x710108d620,908,lua_bind::PlayCaptionSoundList,string,script/bindings,U
+0x710108d620,908,lua_bind::PlayCaptionSoundList,string,script/bindings,O
 0x710108d9b0,108,lua_bind::SetCaptionsAllowed,string,script/bindings,O
 0x710108da20,92,lua_bind::GetCaptionsAllowed,string,script/bindings,O
 0x710108da80,824,lua_bind::CreateEntityPositionalSound,string,script/bindings,U

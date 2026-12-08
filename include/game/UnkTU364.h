@@ -3,6 +3,11 @@
 // UnkTU364: functions of this translation unit that other files call (tools/tu_map.py unit 364,
 // 0x71002879ec-0x7100288e2c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/UnkIdKindKey.h"
+#include "base/global/CRntVector.h"
+#include "game_s2/UnkOwnedList.h"
 #include "types.h"
+UnkOwnedList* GetOrGrowOwnedListAt(base::global::CRntVector<UnkOwnedList>* self, u32 index);
 void fn_7100288320(void* self, u16 a, u8 b);
 void fn_7100288634(void* self, u16 a, u8 b);
+void fn_7100288a0c(void* set, UnkIdKindKey* key);

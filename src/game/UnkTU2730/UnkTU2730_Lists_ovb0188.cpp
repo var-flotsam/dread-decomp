@@ -217,8 +217,6 @@ void fn_710119a50c(UnkIdHolder_b0188* self) {
     ClearSection(self);
 }
 
-void fn_7101198e88(UnkNoArg, bool a, bool b, bool c, bool d);
-
 void fn_71011990e8(UnkIdHolder_b0188* self) {
     ClearSection(self);
     // The callee's first argument carries nothing: it does not read x0, and the original does not set it.

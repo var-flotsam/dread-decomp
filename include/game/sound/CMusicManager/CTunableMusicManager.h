@@ -6,6 +6,8 @@
 #include "base/global/CRntString.h"
 #include "types.h"
 
+struct UnkMusicKind_l08cdc0;
+struct UnkMusicRequest_l08cdc0;
 struct UnkTuneMgrView_b0019;
 struct UnkMusicMode;
 struct UnkArray_fdd2b4;
@@ -37,3 +39,4 @@ void fn_7100fd82dc(UnkMusicMgr_b0019* self, const base::global::CRntString* name
                    f32 time);
 bool fn_7100fd6f74(void* music, const char* name, const u32* mask);
 void fn_7100fdbd84(UnkMgr_0xf18* self, u32 flag);
+void fn_7100fd54c4(void* manager, s32 slot, const UnkMusicRequest_l08cdc0* request, UnkMusicKind_l08cdc0 kind);

@@ -25,3 +25,4 @@ using UnkBombOnTiles_ovb0078 = void (UnkBombHitHandler_ovb0078::*)(UnkBombHitObj
 void CBombMovement_DispatchHitByClass(UnkBombHitHandler_ovb0078* self, u32* kinds, void* arg, UnkBombHitInfo_ovb0078* info,
                    f32 value, UnkBombOnActor_ovb0078 on_actor, UnkBombOnTiles_ovb0078 on_tiles);
 void fn_7100aaa024(CGoliathXBurstProjectionBombMovement* self);
+extern void* g_unk_7101a94fd8[];
