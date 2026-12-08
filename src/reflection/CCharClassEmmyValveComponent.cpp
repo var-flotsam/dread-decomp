@@ -42,6 +42,7 @@ struct CCharClassEmmyValveComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyValveComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassEmmyValveComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEmmyValveComponent
 base::reflection::CTypedValue fn_71007b4bb0(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -76,6 +77,7 @@ struct CEmmyValveComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CEmmyValveComponent, CComponent);
+const base::reflection::CClass* CEmmyValveComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -43,4 +43,5 @@ struct CSetActorEnabledLogicAction::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSetActorEnabledLogicAction, CTriggerLogicAction);
+const base::reflection::CClass* CSetActorEnabledLogicAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBaseGroundShockerAIComponent() override;
     f32 fDefaultMotionSpeed;  // 0x50c
     f32 fCombatMotionSpeed;  // 0x510

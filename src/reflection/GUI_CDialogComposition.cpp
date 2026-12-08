@@ -26,6 +26,7 @@ struct GUI::CDialogComposition::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CDialogComposition, GUI::CDisplayObjectContainer);
+const base::reflection::CClass* GUI::CDialogComposition::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

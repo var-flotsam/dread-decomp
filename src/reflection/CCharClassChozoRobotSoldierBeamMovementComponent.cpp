@@ -43,4 +43,5 @@ struct CCharClassChozoRobotSoldierBeamMovementComponent::refl_Description : Clas
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierBeamMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassChozoRobotSoldierBeamMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

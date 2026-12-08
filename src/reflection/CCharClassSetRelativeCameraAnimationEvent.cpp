@@ -38,3 +38,4 @@ struct CCharClassSetRelativeCameraAnimationEvent::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetRelativeCameraAnimationEvent, CCharClassSetRelativeCameraAnimationBaseEvent);
+const base::reflection::CClass* CCharClassSetRelativeCameraAnimationEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

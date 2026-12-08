@@ -36,3 +36,4 @@ struct CCharClassKraidAllowGhostDashGrabTrack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidAllowGhostDashGrabTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassKraidAllowGhostDashGrabTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

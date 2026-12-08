@@ -36,3 +36,4 @@ struct CCharClassUltimateGrabEnergyRecharge::refl_Description : ClassDescription
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassUltimateGrabEnergyRecharge, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassUltimateGrabEnergyRecharge::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -34,3 +34,4 @@ struct behaviortree::CGoToWallFronPathAction::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CGoToWallFronPathAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CGoToWallFronPathAction::refl_GetDynamicClass() const { return refl_GetClass(); }

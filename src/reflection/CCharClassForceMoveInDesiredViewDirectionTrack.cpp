@@ -36,3 +36,4 @@ struct CCharClassForceMoveInDesiredViewDirectionTrack::refl_Description : ClassD
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassForceMoveInDesiredViewDirectionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassForceMoveInDesiredViewDirectionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

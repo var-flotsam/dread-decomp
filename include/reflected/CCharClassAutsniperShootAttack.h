@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassAutsniperShootAttack() override;
     f32 fTimeToReload;  // 0xec
     f32 fTimeToChargeRay;  // 0xf0

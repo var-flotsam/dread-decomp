@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraComponent() override;
     u8 pad_0x3d[0xbe3];
     bool bIgnoreSlomo;  // 0xc20

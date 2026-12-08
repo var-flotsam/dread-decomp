@@ -34,3 +34,4 @@ struct CCharClassVulkranMagmaBallMovementComponent::refl_Description : ClassDesc
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassVulkranMagmaBallMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassVulkranMagmaBallMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

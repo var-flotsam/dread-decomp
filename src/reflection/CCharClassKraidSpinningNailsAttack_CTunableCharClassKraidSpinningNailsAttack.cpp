@@ -90,6 +90,7 @@ struct CKraidSpinningNailsDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CKraidSpinningNailsDef);
+const base::reflection::CClass* CKraidSpinningNailsDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassKraidSpinningNailsAttack

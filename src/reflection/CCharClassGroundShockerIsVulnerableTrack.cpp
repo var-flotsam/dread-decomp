@@ -36,3 +36,4 @@ struct CCharClassGroundShockerIsVulnerableTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGroundShockerIsVulnerableTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassGroundShockerIsVulnerableTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

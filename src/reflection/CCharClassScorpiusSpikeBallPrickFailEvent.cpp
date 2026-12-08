@@ -38,3 +38,4 @@ struct CCharClassScorpiusSpikeBallPrickFailEvent::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusSpikeBallPrickFailEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassScorpiusSpikeBallPrickFailEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

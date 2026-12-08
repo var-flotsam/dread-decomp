@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMissileMovement() override;
     u8 pad_0x5d0[0x8];
     base::global::CStrId sTrailFX;  // 0x5d8

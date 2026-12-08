@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassTurnTrack() override;
 };
 static_assert(sizeof(CCharClassTurnTrack) == 0x18, "CCharClassTurnTrack size");

@@ -38,3 +38,4 @@ struct CCharClassStartCentralUnitProtoEvent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassStartCentralUnitProtoEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassStartCentralUnitProtoEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -43,4 +43,5 @@ struct behaviortree::CCanDoAttackCondition::refl_Description : ClassDescription 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CCanDoAttackCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CCanDoAttackCondition::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -30,3 +30,4 @@ struct CCooldownXBossLaserBiteAttack::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCooldownXBossLaserBiteAttack, CCooldownXBossAttack);
+const base::reflection::CClass* CCooldownXBossLaserBiteAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -36,3 +36,4 @@ struct CCharClassFloorSlideDefaultMeleeTrack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFloorSlideDefaultMeleeTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassFloorSlideDefaultMeleeTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -38,3 +38,4 @@ struct CCharClassSetMeAsEntityToFollowEvent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetMeAsEntityToFollowEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetMeAsEntityToFollowEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

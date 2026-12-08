@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMovementComponent() override;
     bool bWantsCheckViewDirInComputeKinematicRotationDelta;  // 0x58
     f32 fPhysicsVelocityFriction;  // 0x5c: the friction applied to the physics velocity (the name is the reflected property's)

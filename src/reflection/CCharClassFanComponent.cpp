@@ -47,6 +47,7 @@ struct CCharClassFanComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFanComponent, CCharClassBaseTriggerComponent);
+const base::reflection::CClass* CCharClassFanComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CFanComponent
@@ -100,3 +101,4 @@ struct CFanComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CFanComponent, CBaseTriggerComponent);
+const base::reflection::CClass* CFanComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -26,3 +26,4 @@ struct CPickableSuitComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPickableSuitComponent, CPickableItemComponent);
+const base::reflection::CClass* CPickableSuitComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

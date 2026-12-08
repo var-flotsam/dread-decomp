@@ -40,4 +40,5 @@ struct CCharClassTweakFloorSlideEndWallActionTrack::refl_Description : ClassDesc
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakFloorSlideEndWallActionTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassTweakFloorSlideEndWallActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

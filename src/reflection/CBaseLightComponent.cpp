@@ -128,3 +128,4 @@ struct CBaseLightComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBaseLightComponent, CComponent);
+const base::reflection::CClass* CBaseLightComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -38,3 +38,4 @@ struct CCharClassAutsharpSPInitMovementEvent::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutsharpSPInitMovementEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassAutsharpSPInitMovementEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

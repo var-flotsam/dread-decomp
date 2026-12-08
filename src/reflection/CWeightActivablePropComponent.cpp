@@ -34,3 +34,4 @@ struct CWeightActivablePropComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CWeightActivablePropComponent, CComponent);
+const base::reflection::CClass* CWeightActivablePropComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

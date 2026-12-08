@@ -44,4 +44,5 @@ struct CCharClassCooldownXBossFireBallMovementComponent::refl_Description : Clas
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossFireBallMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassCooldownXBossFireBallMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

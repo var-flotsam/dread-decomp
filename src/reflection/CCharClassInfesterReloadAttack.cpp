@@ -26,3 +26,4 @@ struct CCharClassInfesterReloadAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassInfesterReloadAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassInfesterReloadAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

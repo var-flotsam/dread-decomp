@@ -24,6 +24,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassCentralUnitAIComponent() override;
     bool bPlaceholder;  // 0x50c
     base::global::CStrId sArmorLifeTunableId;  // 0x510

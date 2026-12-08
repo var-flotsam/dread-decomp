@@ -42,6 +42,7 @@ struct CUnlockAreaSmartObjectComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CUnlockAreaSmartObjectComponent, CSmartObjectComponent);
+const base::reflection::CClass* CUnlockAreaSmartObjectComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent
 extern bool refl_fields_added asm("g_unk_71727430d0");
@@ -81,4 +82,5 @@ struct CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent, base::tunable::CTunable);
+const base::reflection::CClass* CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

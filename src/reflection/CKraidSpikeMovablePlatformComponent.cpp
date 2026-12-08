@@ -34,3 +34,4 @@ struct CKraidSpikeMovablePlatformComponent::refl_Description : ClassDescription 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CKraidSpikeMovablePlatformComponent, CMovablePlatformComponent);
+const base::reflection::CClass* CKraidSpikeMovablePlatformComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

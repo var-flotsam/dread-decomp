@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassGrapplePointComponent() override;
     bool bAutoEnableGlow;  // 0x58: whether the grapple point's glow effect is enabled automatically (the name is the reflected property's)
     base::global::CStrId sGrappleDragWide;  // 0x60

@@ -210,6 +210,7 @@ struct CMinimapManager::CTunableMinimapManager::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CMinimapManager::CTunableMinimapManager, base::tunable::CTunable);
+const base::reflection::CClass* CMinimapManager::CTunableMinimapManager::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

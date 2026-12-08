@@ -40,4 +40,5 @@ struct CCharClassTweakTurnActionTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakTurnActionTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassTweakTurnActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -45,4 +45,5 @@ struct CAISmartObjectComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAISmartObjectComponent, CComponent);
+const base::reflection::CClass* CAISmartObjectComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -24,6 +24,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGoToTargetAction() override;
     u8 pad_0x2c[0x12a8c];
     f32 fReachedDistance;  // 0x12ab8

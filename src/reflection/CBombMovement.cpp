@@ -46,6 +46,7 @@ struct CBombMovement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBombMovement, CWeaponMovement);
+const base::reflection::CClass* CBombMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CBombMovement::CTunableBombMovement
@@ -89,6 +90,7 @@ struct CBombMovement::CTunableBombMovement::refl_Description : ClassDescription 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBombMovement::CTunableBombMovement, base::tunable::CTunable);
+const base::reflection::CClass* CBombMovement::CTunableBombMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

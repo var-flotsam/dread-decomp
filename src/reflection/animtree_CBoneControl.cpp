@@ -28,3 +28,4 @@ struct animtree::CBoneControl::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CBoneControl, animtree::CAnimTreeControl);
+const base::reflection::CClass* animtree::CBoneControl::refl_GetDynamicClass() const { return refl_GetClass(); }

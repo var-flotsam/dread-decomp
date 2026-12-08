@@ -52,4 +52,5 @@ struct CCharClassSetMaterialPropertyBonePositionEvent::refl_Description : ClassD
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetMaterialPropertyBonePositionEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetMaterialPropertyBonePositionEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -36,3 +36,4 @@ struct CCharClassFadeToBlackDeathTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFadeToBlackDeathTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassFadeToBlackDeathTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

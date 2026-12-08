@@ -30,3 +30,4 @@ struct CNavMeshItemStage::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CNavMeshItemStage);
+const base::reflection::CClass* CNavMeshItemStage::refl_GetDynamicClass() const { return refl_GetClass(); }

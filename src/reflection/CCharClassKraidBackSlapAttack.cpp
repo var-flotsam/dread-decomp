@@ -34,6 +34,7 @@ struct CCharClassKraidBackSlapAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidBackSlapAttack, CCharClassKraidAttack);
+const base::reflection::CClass* CCharClassKraidBackSlapAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack
 extern bool refl_fields_added asm("g_unk_71726ee930");
@@ -72,4 +73,5 @@ struct CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

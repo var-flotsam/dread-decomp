@@ -37,3 +37,4 @@ struct base::curves::CCurveResource::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(base::curves::CCurveResource, base::core::CAsset);
+const base::reflection::CClass* base::curves::CCurveResource::refl_GetDynamicClass() const { return refl_GetClass(); }

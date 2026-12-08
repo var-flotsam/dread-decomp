@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMapAcquisitionComponent() override;
     base::global::CStrId sLiteralID;  // 0x540
     u8 pad_0x548[0x2f8];

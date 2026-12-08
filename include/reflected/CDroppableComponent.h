@@ -29,6 +29,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDroppableComponent() override;
     f32 fMaxTimeAlive;  // 0x40
     f32 time_alive = 0.0f;  // 0x44: the time since the component was reset (the name is inferred)

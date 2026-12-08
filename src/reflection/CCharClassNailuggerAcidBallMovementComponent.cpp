@@ -34,3 +34,4 @@ struct CCharClassNailuggerAcidBallMovementComponent::refl_Description : ClassDes
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassNailuggerAcidBallMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassNailuggerAcidBallMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

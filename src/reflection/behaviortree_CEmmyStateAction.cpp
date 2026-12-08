@@ -30,3 +30,4 @@ struct behaviortree::CEmmyStateAction::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CEmmyStateAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CEmmyStateAction::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -26,3 +26,4 @@ struct CEmmyAttackComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CEmmyAttackComponent, CAIAttackComponent);
+const base::reflection::CClass* CEmmyAttackComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

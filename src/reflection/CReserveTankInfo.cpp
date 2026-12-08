@@ -42,6 +42,7 @@ struct CReserveTankInfo::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CReserveTankInfo, CGameObject);
+const base::reflection::CClass* CReserveTankInfo::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CReserveTankInfo::CTunableReserveTanks
 extern bool refl_fields_added asm("g_unk_71729dbbf0");
@@ -82,4 +83,5 @@ struct CReserveTankInfo::CTunableReserveTanks::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CReserveTankInfo::CTunableReserveTanks, base::tunable::CTunable);
+const base::reflection::CClass* CReserveTankInfo::CTunableReserveTanks::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

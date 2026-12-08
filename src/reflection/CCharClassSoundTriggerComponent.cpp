@@ -45,6 +45,7 @@ struct CCharClassSoundTriggerComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSoundTriggerComponent, CCharClassBaseTriggerComponent);
+const base::reflection::CClass* CCharClassSoundTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CSoundTrigger
 base::reflection::CTypedValue fn_7100718544(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -81,6 +82,7 @@ struct CSoundTrigger::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSoundTrigger, CBaseTriggerComponent);
+const base::reflection::CClass* CSoundTrigger::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -42,4 +42,5 @@ struct CCharClassChangeAIAnimationStateEvent::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChangeAIAnimationStateEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassChangeAIAnimationStateEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

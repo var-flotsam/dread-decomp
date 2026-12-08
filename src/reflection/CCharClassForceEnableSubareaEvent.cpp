@@ -52,4 +52,5 @@ struct CCharClassForceEnableSubareaEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassForceEnableSubareaEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassForceEnableSubareaEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

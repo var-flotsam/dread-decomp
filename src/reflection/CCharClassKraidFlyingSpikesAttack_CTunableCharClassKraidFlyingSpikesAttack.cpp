@@ -55,6 +55,7 @@ struct CCharClassKraidFlyingSpikesAttack::CTunableCharClassKraidFlyingSpikesAtta
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidFlyingSpikesAttack::CTunableCharClassKraidFlyingSpikesAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassKraidFlyingSpikesAttack::CTunableCharClassKraidFlyingSpikesAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassKraidFlyingSpikesAttack
@@ -82,4 +83,5 @@ struct CCharClassKraidFlyingSpikesAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidFlyingSpikesAttack, CCharClassKraidAttack);
+const base::reflection::CClass* CCharClassKraidFlyingSpikesAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

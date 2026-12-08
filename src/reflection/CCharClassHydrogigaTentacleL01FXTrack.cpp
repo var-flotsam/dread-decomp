@@ -36,3 +36,4 @@ struct CCharClassHydrogigaTentacleL01FXTrack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHydrogigaTentacleL01FXTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassHydrogigaTentacleL01FXTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

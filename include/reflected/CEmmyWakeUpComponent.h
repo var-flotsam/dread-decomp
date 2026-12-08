@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEmmyWakeUpComponent() override;
     CGameLink<CActor> wpCentralUnit;  // 0x80
     u8 pad_0xc0[0x20];

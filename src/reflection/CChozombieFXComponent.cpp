@@ -34,3 +34,4 @@ struct CChozombieFXComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CChozombieFXComponent, CSceneComponent);
+const base::reflection::CClass* CChozombieFXComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

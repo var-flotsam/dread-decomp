@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBaseBigFistAIComponent() override;
     f32 fMaxHeightAttackBehindDist;  // 0x524
     f32 fMaxHeightAttackFrontalDist;  // 0x528

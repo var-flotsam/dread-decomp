@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMovablePlatformComponent() override;
     base::global::CStrId sMovableColliderId;  // 0x68
     bool bDisableOnActivatedOnLoadScenario;  // 0x70

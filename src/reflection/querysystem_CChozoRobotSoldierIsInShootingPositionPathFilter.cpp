@@ -30,3 +30,4 @@ struct querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter::refl_Descr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter, querysystem::CFilter);
+const base::reflection::CClass* querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter::refl_GetDynamicClass() const { return refl_GetClass(); }

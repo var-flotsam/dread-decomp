@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWaterPlatformUsableComponent() override;
     u8 pad_0x53c[0x10];
     f32 fTotalMetersToFill;  // 0x54c

@@ -36,3 +36,4 @@ struct CCharClassMorphBallLauncherMovementTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMorphBallLauncherMovementTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassMorphBallLauncherMovementTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

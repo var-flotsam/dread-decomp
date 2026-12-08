@@ -30,3 +30,4 @@ struct CAttack::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CAttack);
+const base::reflection::CClass* CAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

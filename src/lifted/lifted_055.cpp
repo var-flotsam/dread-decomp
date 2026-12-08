@@ -426,30 +426,6 @@ f32 fn_710055c2b8(char* p0) {
     return r6_100;
 }
 
-namespace callee { char* fn_7100531c10(); }
-namespace h { extern HIDDEN char g_unk_71726e2470[]; }
-char* fn_710055c2e4() {
-    char* r0_0 = callee::fn_7100531c10();
-    char* r1_0 = (char*)h::g_unk_71726e2470;
-    return r1_0;
-}
-
-namespace callee { char* fn_71005332f4(); }
-namespace h { extern HIDDEN char g_unk_71726e25a8[]; }
-char* fn_710055c300() {
-    char* r0_0 = callee::fn_71005332f4();
-    char* r1_0 = (char*)h::g_unk_71726e25a8;
-    return r1_0;
-}
-
-namespace callee { char* fn_7100534bf4(); }
-namespace h { extern HIDDEN char g_unk_71726e26e0[]; }
-char* fn_710055c31c() {
-    char* r0_0 = callee::fn_7100534bf4();
-    char* r1_0 = (char*)h::g_unk_71726e26e0;
-    return r1_0;
-}
-
 namespace callee { char* fn_710053b934(); }
 namespace h { extern HIDDEN char g_unk_71726e2950[]; }
 char* fn_710055c338() {

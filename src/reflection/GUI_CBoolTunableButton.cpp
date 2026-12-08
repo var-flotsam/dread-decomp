@@ -36,4 +36,5 @@ struct GUI::CBoolTunableButton::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CBoolTunableButton, GUI::CButton);
+const base::reflection::CClass* GUI::CBoolTunableButton::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

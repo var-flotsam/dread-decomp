@@ -36,3 +36,4 @@ struct CCharClassGunCheckBackAnalogDistanceTrack::refl_Description : ClassDescri
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGunCheckBackAnalogDistanceTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassGunCheckBackAnalogDistanceTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

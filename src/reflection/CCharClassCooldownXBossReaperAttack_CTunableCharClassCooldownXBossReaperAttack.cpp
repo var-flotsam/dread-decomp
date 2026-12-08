@@ -55,6 +55,7 @@ struct CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaper
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossReaperAttack
@@ -73,3 +74,4 @@ struct CCharClassCooldownXBossReaperAttack::refl_Description : ClassDescription 
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossReaperAttack, CCharClassCooldownXBossAttack);
+const base::reflection::CClass* CCharClassCooldownXBossReaperAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

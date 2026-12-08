@@ -38,3 +38,4 @@ struct CCharClassActivateCaterzillaMovementEvent::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassActivateCaterzillaMovementEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassActivateCaterzillaMovementEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

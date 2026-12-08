@@ -26,3 +26,4 @@ struct CInfesterBallMovementComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CInfesterBallMovementComponent, CProjectileMovement);
+const base::reflection::CClass* CInfesterBallMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

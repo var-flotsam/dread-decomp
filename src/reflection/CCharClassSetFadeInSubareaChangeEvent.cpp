@@ -42,4 +42,5 @@ struct CCharClassSetFadeInSubareaChangeEvent::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetFadeInSubareaChangeEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetFadeInSubareaChangeEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

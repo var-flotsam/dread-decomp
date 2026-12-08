@@ -34,3 +34,4 @@ struct behaviortree::CIsTargetReachableCondition::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CIsTargetReachableCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CIsTargetReachableCondition::refl_GetDynamicClass() const { return refl_GetClass(); }

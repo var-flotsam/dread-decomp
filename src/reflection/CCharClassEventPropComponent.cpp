@@ -42,6 +42,7 @@ struct CCharClassEventPropComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEventPropComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassEventPropComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEventPropComponent
 base::reflection::CTypedValue fn_71007dcd08(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -70,3 +71,4 @@ struct CEventPropComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CEventPropComponent, CComponent);
+const base::reflection::CClass* CEventPropComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

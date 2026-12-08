@@ -34,3 +34,4 @@ struct CFactionComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CFactionComponent, CComponent);
+const base::reflection::CClass* CFactionComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

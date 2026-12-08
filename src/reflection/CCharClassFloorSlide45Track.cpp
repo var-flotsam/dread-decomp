@@ -36,3 +36,4 @@ struct CCharClassFloorSlide45Track::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFloorSlide45Track, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassFloorSlide45Track::refl_GetDynamicClass() const { return refl_GetClass(); }

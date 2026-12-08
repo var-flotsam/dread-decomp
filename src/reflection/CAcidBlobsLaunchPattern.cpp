@@ -50,6 +50,7 @@ struct CAcidBlobsLaunchPattern::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CAcidBlobsLaunchPattern);
+const base::reflection::CClass* CAcidBlobsLaunchPattern::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack

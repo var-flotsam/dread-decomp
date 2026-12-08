@@ -26,3 +26,4 @@ struct CDredhedAttackComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDredhedAttackComponent, CAIAttackComponent);
+const base::reflection::CClass* CDredhedAttackComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

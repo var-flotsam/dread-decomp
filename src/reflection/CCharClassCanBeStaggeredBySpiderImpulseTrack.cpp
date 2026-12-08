@@ -36,3 +36,4 @@ struct CCharClassCanBeStaggeredBySpiderImpulseTrack::refl_Description : ClassDes
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCanBeStaggeredBySpiderImpulseTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassCanBeStaggeredBySpiderImpulseTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

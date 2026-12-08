@@ -34,3 +34,4 @@ struct CCharClassTriggerNavMeshItemComponent::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTriggerNavMeshItemComponent, CCharClassNavMeshItemComponent);
+const base::reflection::CClass* CCharClassTriggerNavMeshItemComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

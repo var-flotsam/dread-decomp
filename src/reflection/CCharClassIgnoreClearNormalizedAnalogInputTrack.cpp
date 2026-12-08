@@ -36,3 +36,4 @@ struct CCharClassIgnoreClearNormalizedAnalogInputTrack::refl_Description : Class
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreClearNormalizedAnalogInputTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreClearNormalizedAnalogInputTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

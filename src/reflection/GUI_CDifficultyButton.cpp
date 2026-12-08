@@ -37,6 +37,7 @@ struct GUI::CDifficultyButton::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CDifficultyButton, GUI::CChangeMenuStateButton);
+const base::reflection::CClass* GUI::CDifficultyButton::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

@@ -30,3 +30,4 @@ struct querysystem::CCurrentEvaluator::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CCurrentEvaluator, querysystem::CEvaluator);
+const base::reflection::CClass* querysystem::CCurrentEvaluator::refl_GetDynamicClass() const { return refl_GetClass(); }

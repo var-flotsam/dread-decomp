@@ -34,6 +34,7 @@ struct behaviortree::CBigFistChangeToCombatAction::refl_Description : ClassDescr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CBigFistChangeToCombatAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CBigFistChangeToCombatAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

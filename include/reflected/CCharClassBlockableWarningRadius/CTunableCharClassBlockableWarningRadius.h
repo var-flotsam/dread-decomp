@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunableCharClassBlockableWarningRadius() override;
     f32 fBlockableAttackWarningRadiusGooplot;  // 0x24
     f32 fBlockableAttackWarningRadiusChozoCommanderKiCounter;  // 0x28

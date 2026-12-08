@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassShowCutsceneActorEvent() override;
     base::global::CStrId sActorNameLike;  // 0x10
     bool bResetMaterialAnimation;  // 0x18

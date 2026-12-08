@@ -70,3 +70,4 @@ struct CCharClassPersistenceComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassPersistenceComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassPersistenceComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

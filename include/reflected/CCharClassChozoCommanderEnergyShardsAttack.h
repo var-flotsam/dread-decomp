@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoCommanderEnergyShardsAttack() override;
     f32 fMinDistanceToWall;  // 0xfc
     f32 fSphereHeight;  // 0x100

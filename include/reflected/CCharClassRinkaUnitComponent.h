@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassRinkaUnitComponent() override;
 };
 static_assert(sizeof(CCharClassRinkaUnitComponent) == 0x58, "CCharClassRinkaUnitComponent size");

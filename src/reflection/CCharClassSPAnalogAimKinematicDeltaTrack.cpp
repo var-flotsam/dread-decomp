@@ -36,3 +36,4 @@ struct CCharClassSPAnalogAimKinematicDeltaTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSPAnalogAimKinematicDeltaTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassSPAnalogAimKinematicDeltaTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

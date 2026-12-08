@@ -34,3 +34,4 @@ struct behaviortree::CHasAttackOrderCondition::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CHasAttackOrderCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CHasAttackOrderCondition::refl_GetDynamicClass() const { return refl_GetClass(); }

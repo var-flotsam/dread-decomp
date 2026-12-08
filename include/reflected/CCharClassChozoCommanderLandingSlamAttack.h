@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoCommanderLandingSlamAttack() override;
     f32 fHeightToSamus;  // 0xf0
     f32 fTimeTracking;  // 0xf4

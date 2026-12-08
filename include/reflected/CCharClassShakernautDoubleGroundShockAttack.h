@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassShakernautDoubleGroundShockAttack() override;
     f32 fTimeToChargeDoubleGroundShock;  // 0xec
     u32 uNumShocks;  // 0xf0

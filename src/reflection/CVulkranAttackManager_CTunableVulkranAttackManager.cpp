@@ -54,4 +54,5 @@ struct CVulkranAttackManager::CTunableVulkranAttackManager::refl_Description : C
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CVulkranAttackManager::CTunableVulkranAttackManager, base::tunable::CTunable);
+const base::reflection::CClass* CVulkranAttackManager::CTunableVulkranAttackManager::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -38,3 +38,4 @@ struct CCharClassSetDesiredViewDirToPlayerEvent::refl_Description : ClassDescrip
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetDesiredViewDirToPlayerEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetDesiredViewDirToPlayerEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

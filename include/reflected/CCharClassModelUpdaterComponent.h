@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassModelUpdaterComponent() override;
     base::math::CVector3D vInitPosWorldOffset;  // 0x58
     base::math::CVector3D vInitAngWorldOffset;  // 0x64

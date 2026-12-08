@@ -43,4 +43,5 @@ struct CCharClassSetEntityVisibilityStateEvent::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetEntityVisibilityStateEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetEntityVisibilityStateEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

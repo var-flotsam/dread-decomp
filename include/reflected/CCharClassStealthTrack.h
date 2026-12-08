@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassStealthTrack() override;
 };
 static_assert(sizeof(CCharClassStealthTrack) == 0x18, "CCharClassStealthTrack size");

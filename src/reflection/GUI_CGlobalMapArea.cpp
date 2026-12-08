@@ -39,6 +39,7 @@ struct GUI::CGlobalMapArea::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CGlobalMapArea, GUI::CDisplayObjectContainer);
+const base::reflection::CClass* GUI::CGlobalMapArea::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

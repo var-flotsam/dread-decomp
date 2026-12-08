@@ -36,3 +36,4 @@ struct CCharClassScorpiusAllowAttackSuccessTrack::refl_Description : ClassDescri
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusAllowAttackSuccessTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassScorpiusAllowAttackSuccessTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

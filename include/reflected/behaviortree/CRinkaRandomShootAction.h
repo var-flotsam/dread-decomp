@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRinkaRandomShootAction() override;
     s32 iSpawnPointIndex;  // 0x2c
     f32 fRinkaTypeAProbability;  // 0x30

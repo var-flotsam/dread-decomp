@@ -30,3 +30,4 @@ struct behaviortree::CDecorator::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CDecorator, behaviortree::CBehavior);
+const base::reflection::CClass* behaviortree::CDecorator::refl_GetDynamicClass() const { return refl_GetClass(); }

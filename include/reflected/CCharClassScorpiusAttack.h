@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassScorpiusAttack() override;
     bool bAnimateTail;  // 0xec
     f32 fTailBlendTime;  // 0xf0

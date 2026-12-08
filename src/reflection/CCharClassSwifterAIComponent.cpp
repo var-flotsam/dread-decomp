@@ -34,6 +34,7 @@ struct CCharClassSwifterAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSwifterAIComponent, CCharClassBehaviorTreeAIComponent);
+const base::reflection::CClass* CCharClassSwifterAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent
 extern bool refl_fields_added asm("g_unk_7172708d50");
@@ -72,4 +73,5 @@ struct CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_D
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

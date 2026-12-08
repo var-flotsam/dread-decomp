@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPullableGrapplePointComponent() override;
     s32 used;  // 0x88: the point's used state, saved to the blackboard as the "Used" flag (nonzero is used); fn_710082cdb0 compares it with a side, 1 or -1 (the name is inferred, from the blackboard property)
 };

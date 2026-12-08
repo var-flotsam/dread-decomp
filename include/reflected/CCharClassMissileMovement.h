@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMissileMovement() override;
     f32 fInitialSpeed;  // 0x134
     f32 fTimeInInitialSpeed;  // 0x138

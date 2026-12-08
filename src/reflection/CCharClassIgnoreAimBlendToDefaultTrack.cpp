@@ -36,3 +36,4 @@ struct CCharClassIgnoreAimBlendToDefaultTrack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreAimBlendToDefaultTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreAimBlendToDefaultTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

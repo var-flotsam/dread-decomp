@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMagmaKraidSpikeComponent() override;
 };
 static_assert(sizeof(CMagmaKraidSpikeComponent) == 0x40, "CMagmaKraidSpikeComponent size");

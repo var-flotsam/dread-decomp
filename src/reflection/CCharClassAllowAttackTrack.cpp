@@ -36,3 +36,4 @@ struct CCharClassAllowAttackTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAllowAttackTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassAllowAttackTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -36,3 +36,4 @@ struct CCharClassAllowGrazeTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAllowGrazeTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassAllowGrazeTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

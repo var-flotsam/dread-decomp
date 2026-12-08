@@ -34,3 +34,4 @@ struct CCharClassDizzeanSwarmControllerComponent::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassDizzeanSwarmControllerComponent, CCharClassFlockingSwarmControllerComponent);
+const base::reflection::CClass* CCharClassDizzeanSwarmControllerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

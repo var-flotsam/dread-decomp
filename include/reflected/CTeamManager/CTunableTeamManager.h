@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunableTeamManager() override;
     f32 fCoordinatedAttacksMinTime;  // 0x24
     f32 fCoordinatedAttacksMaxTime;  // 0x28

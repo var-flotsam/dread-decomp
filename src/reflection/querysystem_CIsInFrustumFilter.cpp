@@ -39,4 +39,5 @@ struct querysystem::CIsInFrustumFilter::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CIsInFrustumFilter, querysystem::CFilter);
+const base::reflection::CClass* querysystem::CIsInFrustumFilter::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

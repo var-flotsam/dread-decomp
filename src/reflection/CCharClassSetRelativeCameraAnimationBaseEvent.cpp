@@ -65,4 +65,5 @@ struct CCharClassSetRelativeCameraAnimationBaseEvent::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetRelativeCameraAnimationBaseEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetRelativeCameraAnimationBaseEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

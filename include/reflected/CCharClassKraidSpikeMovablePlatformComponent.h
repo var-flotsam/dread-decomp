@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassKraidSpikeMovablePlatformComponent() override;
     f32 fInitialMotionSpeed;  // 0x74
     f32 fMotionSpeed;  // 0x78

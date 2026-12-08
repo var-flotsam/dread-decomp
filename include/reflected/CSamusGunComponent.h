@@ -24,6 +24,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSamusGunComponent() override;
     base::global::CStrId sSpinAttackFX;  // 0x328
     u8 pad_0x330[0x8];

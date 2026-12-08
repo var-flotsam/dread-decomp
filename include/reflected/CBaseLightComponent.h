@@ -22,6 +22,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBaseLightComponent() override;
     base::math::CVector3D last_position;  // 0x40: the entity position the light was last moved to (the name is inferred)
     base::math::CVector3D last_rotation;  // 0x4c: the entity rotation the light's direction was last set from (the name is inferred)

@@ -34,3 +34,4 @@ struct behaviortree::CFlyingChaseTargetAction::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CFlyingChaseTargetAction, behaviortree::CChaseTargetAction);
+const base::reflection::CClass* behaviortree::CFlyingChaseTargetAction::refl_GetDynamicClass() const { return refl_GetClass(); }

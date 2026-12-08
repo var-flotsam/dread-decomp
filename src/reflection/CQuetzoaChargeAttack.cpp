@@ -30,3 +30,4 @@ struct CQuetzoaChargeAttack::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CQuetzoaChargeAttack, CAttack);
+const base::reflection::CClass* CQuetzoaChargeAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

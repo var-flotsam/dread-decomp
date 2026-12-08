@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSoundProofTriggerComponent() override;
     base::global::CRntVector<CGameLink<CActor>> vActorsToIgnore;  // 0xac0
     base::snd::ELowPassFilter eLowPassFilterToApply;  // 0xae8

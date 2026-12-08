@@ -30,3 +30,4 @@ struct CAnimationNavMeshItemStage::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAnimationNavMeshItemStage, CNavMeshItemStage);
+const base::reflection::CClass* CAnimationNavMeshItemStage::refl_GetDynamicClass() const { return refl_GetClass(); }

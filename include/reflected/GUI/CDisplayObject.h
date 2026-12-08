@@ -30,6 +30,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDisplayObject() override;
     bool skin_state_locked = false;  // 0x10: while set, a new skin state is refused until the current one has played out (the name is inferred)
     base::global::CStrId sSkinName;  // 0x18: the reflected property sSkinName's storage (the name is the property's)

@@ -38,3 +38,4 @@ struct CCharClassXParasiteAbsorbedEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassXParasiteAbsorbedEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassXParasiteAbsorbedEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

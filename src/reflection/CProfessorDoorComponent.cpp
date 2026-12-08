@@ -47,3 +47,4 @@ struct CProfessorDoorComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CProfessorDoorComponent, CEventPropComponent);
+const base::reflection::CClass* CProfessorDoorComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

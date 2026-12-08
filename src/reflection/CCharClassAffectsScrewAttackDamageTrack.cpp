@@ -36,3 +36,4 @@ struct CCharClassAffectsScrewAttackDamageTrack::refl_Description : ClassDescript
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAffectsScrewAttackDamageTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassAffectsScrewAttackDamageTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

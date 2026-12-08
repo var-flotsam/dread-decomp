@@ -26,6 +26,7 @@ struct GUI::CCustomMarkersDialog::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CCustomMarkersDialog, GUI::CDisplayObjectContainer);
+const base::reflection::CClass* GUI::CCustomMarkersDialog::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

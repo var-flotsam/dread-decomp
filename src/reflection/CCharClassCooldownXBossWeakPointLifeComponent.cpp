@@ -34,3 +34,4 @@ struct CCharClassCooldownXBossWeakPointLifeComponent::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossWeakPointLifeComponent, CCharClassBasicLifeComponent);
+const base::reflection::CClass* CCharClassCooldownXBossWeakPointLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

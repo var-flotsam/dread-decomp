@@ -36,3 +36,4 @@ struct CCharClassCanStartLavaStreamAttackTrack::refl_Description : ClassDescript
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCanStartLavaStreamAttackTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassCanStartLavaStreamAttackTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

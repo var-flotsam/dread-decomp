@@ -64,6 +64,8 @@ gap either; a derived class with a member the generator cannot spell is not decl
 A root class's virtual table is declared as the reflection sources call it: the class getter in slot 0
 and the destructor after it (base/reflection/ReflectedClass.h, ClassOf and Destroy). The getter has no
 known name and is called by what it returns, refl_GetDynamicClass (base/reflection/CClass.h, ReflectedObject).
+A class data/functions/ names a T::refl_GetDynamicClass for (tools/gen_reflection.py, dynamic_class_names)
+declares its override; its reflection source defines it beside the getter.
 Every other class declares its destructor out of line
 (`~T() override;`, or a `dtor` row's declaration), defined nowhere here: it is the class's key function, so
 no unit that constructs the class emits a weak copy of its virtual table or of the implicit destructors.
@@ -604,10 +606,14 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
                   "    virtual const base::reflection::CClass* refl_GetDynamicClass() const;"]
         if not has_dtor:
             lines.append(f"    virtual ~{short}();")
-    elif not has_dtor:
-        # Declared out of line (defined with the original's virtual table, not in a source here): the class's
-        # key function, so no unit that constructs it emits a weak copy of its virtual table or destructor.
-        lines.append(f"    ~{short}() override;")
+    else:
+        if refl is not None and "refl_GetDynamicClass" in refl.get(name, ()):
+            # its own (src/reflection/, beside its getter; tools/gen_reflection.py, dynamic_class_names)
+            lines.append("    const base::reflection::CClass* refl_GetDynamicClass() const override;")
+        if not has_dtor:
+            # Declared out of line (defined with the original's virtual table, not in a source here): the class's
+            # key function, so no unit that constructs it emits a weak copy of its virtual table or destructor.
+            lines.append(f"    ~{short}() override;")
     lines += [*methods, *body, "};", *after]
     if outer:
         lines.append(f"}}  // namespace {'::'.join(outer)}")

@@ -52,6 +52,7 @@ struct CPlayerLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPlayerLifeComponent, CCharacterLifeComponent);
+const base::reflection::CClass* CPlayerLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CPlayerLifeComponent::CTunablePlayerLifeComponent
@@ -133,6 +134,7 @@ struct CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_Description : Cla
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPlayerLifeComponent::CTunablePlayerLifeComponent, base::tunable::CTunable);
+const base::reflection::CClass* CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

@@ -36,3 +36,4 @@ struct CCharClassTweakFloorSlide45InitActionTrack::refl_Description : ClassDescr
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakFloorSlide45InitActionTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassTweakFloorSlide45InitActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

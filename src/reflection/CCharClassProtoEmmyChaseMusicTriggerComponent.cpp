@@ -35,6 +35,7 @@ struct CCharClassProtoEmmyChaseMusicTriggerComponent::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassProtoEmmyChaseMusicTriggerComponent, CCharClassBaseTriggerComponent);
+const base::reflection::CClass* CCharClassProtoEmmyChaseMusicTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CProtoEmmyChaseMusicTriggerComponent
 void CProtoEmmyChaseMusicTriggerComponent::refl_AddAttributes(CClass*) {}
@@ -56,3 +57,4 @@ struct CProtoEmmyChaseMusicTriggerComponent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CProtoEmmyChaseMusicTriggerComponent, CBaseTriggerComponent);
+const base::reflection::CClass* CProtoEmmyChaseMusicTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -34,6 +34,7 @@ struct CCharClassKraidShockerSplashAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidShockerSplashAttack, CCharClassKraidAttack);
+const base::reflection::CClass* CCharClassKraidShockerSplashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack
 extern bool refl_fields_added asm("g_unk_71726f0868");
@@ -72,4 +73,5 @@ struct CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAt
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

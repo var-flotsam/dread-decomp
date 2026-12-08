@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CStartPointComponent() override;
     base::global::CRntString sOnTeleport;  // 0x40
     base::global::CStrId sOnTeleportLogicCamera;  // 0x70

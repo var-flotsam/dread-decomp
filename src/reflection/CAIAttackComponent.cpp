@@ -26,3 +26,4 @@ struct CAIAttackComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAIAttackComponent, CAttackComponent);
+const base::reflection::CClass* CAIAttackComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

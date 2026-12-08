@@ -34,3 +34,4 @@ struct CPersistenceComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CPersistenceComponent, CComponent);
+const base::reflection::CClass* CPersistenceComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

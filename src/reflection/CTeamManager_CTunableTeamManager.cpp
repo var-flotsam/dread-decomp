@@ -55,4 +55,5 @@ struct CTeamManager::CTunableTeamManager::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CTeamManager::CTunableTeamManager, base::tunable::CTunable);
+const base::reflection::CClass* CTeamManager::CTunableTeamManager::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

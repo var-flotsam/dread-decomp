@@ -42,4 +42,5 @@ struct CCharClassChozoWarriorSetShieldEnabledEvent::refl_Description : ClassDesc
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorSetShieldEnabledEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassChozoWarriorSetShieldEnabledEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

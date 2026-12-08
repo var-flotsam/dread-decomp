@@ -49,6 +49,7 @@ struct CCharClassDoorEmmyFXComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassDoorEmmyFXComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassDoorEmmyFXComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CDoorEmmyFXComponent
 void CDoorEmmyFXComponent::refl_AddAttributes(CClass*) {}
@@ -64,6 +65,7 @@ struct CDoorEmmyFXComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDoorEmmyFXComponent, CComponent);
+const base::reflection::CClass* CDoorEmmyFXComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

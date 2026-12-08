@@ -36,3 +36,4 @@ struct CCharClassNeedSmallestHittableTrack::refl_Description : ClassDescription 
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassNeedSmallestHittableTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassNeedSmallestHittableTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

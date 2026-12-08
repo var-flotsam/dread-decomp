@@ -34,6 +34,7 @@ struct CCharClassKraidFierceSwipeAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidFierceSwipeAttack, CCharClassKraidAttack);
+const base::reflection::CClass* CCharClassKraidFierceSwipeAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassKraidFierceSwipeAttack::CTunableCharClassKraidFierceSwipeAttack
 extern bool refl_fields_added asm("g_unk_71726f02c8");
@@ -72,4 +73,5 @@ struct CCharClassKraidFierceSwipeAttack::CTunableCharClassKraidFierceSwipeAttack
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidFierceSwipeAttack::CTunableCharClassKraidFierceSwipeAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassKraidFierceSwipeAttack::CTunableCharClassKraidFierceSwipeAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

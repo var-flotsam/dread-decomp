@@ -34,3 +34,4 @@ struct behaviortree::CChozoRobotSoldierIsRangedEntityCondition::refl_Description
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CChozoRobotSoldierIsRangedEntityCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CChozoRobotSoldierIsRangedEntityCondition::refl_GetDynamicClass() const { return refl_GetClass(); }

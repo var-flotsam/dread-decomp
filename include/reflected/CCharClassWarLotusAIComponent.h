@@ -20,6 +20,7 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     static void refl_Construct(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassWarLotusAIComponent() override;
     f32 fImpactToRelaxTime;  // 0x50c
     f32 fBumpToRelaxTime;  // 0x510

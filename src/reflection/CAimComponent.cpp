@@ -74,6 +74,7 @@ struct CAimComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAimComponent, CComponent);
+const base::reflection::CClass* CAimComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CAimComponent::CTunableAim
@@ -136,6 +137,7 @@ struct CAimComponent::CTunableAim::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAimComponent::CTunableAim, base::tunable::CTunable);
+const base::reflection::CClass* CAimComponent::CTunableAim::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

@@ -30,3 +30,4 @@ struct querysystem::CChozoRobotSoldierMinTargetDistanceFilter::refl_Description 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CChozoRobotSoldierMinTargetDistanceFilter, querysystem::CMinTargetDistanceFilter);
+const base::reflection::CClass* querysystem::CChozoRobotSoldierMinTargetDistanceFilter::refl_GetDynamicClass() const { return refl_GetClass(); }

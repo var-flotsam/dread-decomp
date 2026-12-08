@@ -61,6 +61,7 @@ struct CWaterNozzleComponent::CTunableWaterNozzle::refl_Description : ClassDescr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CWaterNozzleComponent::CTunableWaterNozzle, base::tunable::CTunable);
+const base::reflection::CClass* CWaterNozzleComponent::CTunableWaterNozzle::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CWaterNozzleComponent
@@ -90,6 +91,7 @@ struct CWaterNozzleComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CWaterNozzleComponent, CComponent);
+const base::reflection::CClass* CWaterNozzleComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

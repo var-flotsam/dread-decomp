@@ -36,3 +36,4 @@ struct CCharClassCantBeGrappledTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCantBeGrappledTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassCantBeGrappledTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

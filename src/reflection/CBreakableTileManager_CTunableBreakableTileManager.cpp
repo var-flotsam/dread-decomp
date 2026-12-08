@@ -63,4 +63,5 @@ struct CBreakableTileManager::CTunableBreakableTileManager::refl_Description : C
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBreakableTileManager::CTunableBreakableTileManager, base::tunable::CTunable);
+const base::reflection::CClass* CBreakableTileManager::CTunableBreakableTileManager::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

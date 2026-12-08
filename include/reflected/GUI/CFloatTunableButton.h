@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFloatTunableButton() override;
     u8 pad_0x2a1[0xf];
     f32 fTunableValue;  // 0x2b0

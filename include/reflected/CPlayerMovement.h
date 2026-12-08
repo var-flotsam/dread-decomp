@@ -22,6 +22,7 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPlayerMovement() override;
     u8 pad_0x6e8[0xe4];
     f32 fImpactImpulseX;  // 0x7cc

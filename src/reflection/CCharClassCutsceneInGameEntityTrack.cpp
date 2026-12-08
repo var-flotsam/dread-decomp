@@ -36,3 +36,4 @@ struct CCharClassCutsceneInGameEntityTrack::refl_Description : ClassDescription 
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCutsceneInGameEntityTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassCutsceneInGameEntityTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

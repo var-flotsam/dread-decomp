@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMagnetHuskSetBreakableEvent() override;
     base::global::CName sEntityName;  // 0x10
     bool bBreakable;  // 0x18

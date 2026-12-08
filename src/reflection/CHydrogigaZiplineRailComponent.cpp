@@ -49,3 +49,4 @@ struct CHydrogigaZiplineRailComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CHydrogigaZiplineRailComponent, CComponent);
+const base::reflection::CClass* CHydrogigaZiplineRailComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

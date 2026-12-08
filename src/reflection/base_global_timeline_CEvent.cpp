@@ -28,3 +28,4 @@ struct base::global::timeline::CEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(base::global::timeline::CEvent);
+const base::reflection::CClass* base::global::timeline::CEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

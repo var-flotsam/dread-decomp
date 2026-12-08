@@ -38,3 +38,4 @@ struct CCharClassFXCreateAndLinkAndNotifyAIEvent::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFXCreateAndLinkAndNotifyAIEvent, CCharClassFXCreateAndLinkBaseEvent);
+const base::reflection::CClass* CCharClassFXCreateAndLinkAndNotifyAIEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

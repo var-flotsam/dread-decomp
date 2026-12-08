@@ -36,3 +36,4 @@ struct CCharClassRecoilTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRecoilTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassRecoilTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

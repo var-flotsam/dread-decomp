@@ -41,6 +41,7 @@ struct querysystem::CEvaluator::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(querysystem::CEvaluator);
+const base::reflection::CClass* querysystem::CEvaluator::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 void fn_71002b82f4();

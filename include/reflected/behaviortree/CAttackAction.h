@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAttackAction() override;
     base::global::CRntString sAttack;  // 0x30
     base::global::CStrId sAttackBlc;  // 0x60

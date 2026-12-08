@@ -456,14 +456,6 @@ char* fn_71002337c4(char* p0, u32 p1) {
     return p0;
 }
 
-namespace callee { char* fn_7100227448(); }
-namespace h { extern HIDDEN char g_unk_717269f450[]; }
-char* fn_7100233f24() {
-    char* r0_0 = callee::fn_7100227448();
-    char* r1_0 = (char*)h::g_unk_717269f450;
-    return r1_0;
-}
-
 char* fn_7100233f40(char* p0) {
     char* r0_0 = (p0) + 8;
     return r0_0;

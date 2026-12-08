@@ -61,6 +61,7 @@ struct game::logic::collision::CAABoxShape2D::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(game::logic::collision::CAABoxShape2D, game::logic::collision::CShape);
+const base::reflection::CClass* game::logic::collision::CAABoxShape2D::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 void fn_7100d5e7b8();
 void fn_7100d5e820();

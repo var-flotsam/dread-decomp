@@ -38,3 +38,4 @@ struct CCharClassShowSmartObjectDialogEvent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassShowSmartObjectDialogEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassShowSmartObjectDialogEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

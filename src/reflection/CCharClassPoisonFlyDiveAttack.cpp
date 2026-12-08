@@ -39,6 +39,7 @@ struct CCharClassPoisonFlyDiveAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassPoisonFlyDiveAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassPoisonFlyDiveAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack
@@ -79,4 +80,5 @@ struct CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -37,4 +37,5 @@ struct CCharClassGoliathXBurstProjectionBombsAttack::refl_Description : ClassDes
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGoliathXBurstProjectionBombsAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassGoliathXBurstProjectionBombsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

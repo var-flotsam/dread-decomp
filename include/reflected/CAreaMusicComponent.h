@@ -24,6 +24,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAreaMusicComponent() override;
     f32 fEnterFadeIn;  // 0xacc
     f32 fEnterFadeOut;  // 0xad0

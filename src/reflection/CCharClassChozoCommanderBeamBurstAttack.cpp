@@ -34,6 +34,7 @@ struct CCharClassChozoCommanderBeamBurstAttack::refl_Description : ClassDescript
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderBeamBurstAttack, CCharClassChozoCommanderAirAttack);
+const base::reflection::CClass* CCharClassChozoCommanderBeamBurstAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack
 extern bool refl_fields_added asm("g_unk_71726c5740");
@@ -85,4 +86,5 @@ struct CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderB
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

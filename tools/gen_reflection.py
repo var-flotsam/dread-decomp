@@ -622,6 +622,34 @@ def loose_names(orig: asmdiff.Original, version: str, attached: dict[int, str], 
     return out
 
 
+# A class's own refl_GetDynamicClass (base/reflection/CClass.h, ReflectedObject): `return refl_GetClass();` in
+# its getter's unit, where Clang knows the getter returns its descriptor's constant address and returns that in
+# place of the call's result (as LOCAL_PARENT_GETTER does with its parent's).
+DYNAMIC_CLASS_CODE = ("stp x29, x30, [sp, #-0x10]!", "mov x29, sp", "bl #", "adrp x0, #", "add x0, x0", "ldp x29, x30, [sp], #0x10",
+                      "ret")
+
+
+def dynamic_class_names(orig: asmdiff.Original, descriptors: dict[int, tuple[str, int]],
+                        named: set[int] = frozenset()) -> dict[int, str]:
+    """Address -> data/functions/ name (T::refl_GetDynamicClass) of each function that is DYNAMIC_CLASS_CODE: it
+    calls a class's getter and returns that class's descriptor (`descriptors`: getter -> (class, its descriptor's
+    address)). A class with more than one such function among those not `named` already (its refl_TypeOf can have
+    the same code) names none."""
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    cs.detail = True
+    found: dict[int, list[int]] = {}
+    size = 4 * len(DYNAMIC_CLASS_CODE)
+    for a in sorted(a for a, s in orig.sizes.items() if s == size and a not in named):
+        ins = list(cs.disasm(orig.function(a), a))
+        if len(ins) != len(DYNAMIC_CLASS_CODE) or not all(
+                f"{x.mnemonic} {x.op_str}".startswith(want) for x, want in zip(ins, DYNAMIC_CLASS_CODE)):
+            continue
+        getter = ins[2].operands[0].imm
+        if getter in descriptors and ins[3].operands[1].imm + ins[4].operands[2].imm == descriptors[getter][1]:
+            found.setdefault(getter, []).append(a)
+    return {a[0]: f"{descriptors[g][0]}::refl_GetDynamicClass" for g, a in found.items() if len(a) == 1}
+
+
 # The pair a collection's key-element iterator yields, as the static initialiser names its descriptor.
 KEY_VALUE_RE = re.compile(r"base::reflection::CollectionTypeMapper<(.+)>::TKeyElement(Const)?Iterator::value_type")
 # Its class (base/reflection/KeyElementValue.h), as data/functions/ names it.
@@ -1320,6 +1348,35 @@ def with_declared_classes(text: str, includes: dict[str, str], sizes: dict[str, 
             new = with_include(new, f'#include "{include}"')
     new = with_declared_field_classes(new, includes)
     return without_nested_declarations(with_declared_parents(new, includes, bases), includes, bases, nested)
+
+
+DECLARED_GETTER_RE = re.compile(r"^DREAD_REFLECTED_DECLARED_(?:ROOT_)?CLASS\(([\w:]+)[,)].*$", re.M)
+
+
+def with_dynamic_class_overrides(text: str, dynamic: set[str] | frozenset) -> str:
+    """`text` with the refl_GetDynamicClass of each declared class whose getter it defines and that has one
+    (`dynamic`: the classes data/functions/ names T::refl_GetDynamicClass for, dynamic_class_names), defined after
+    the getter: its own unit's getter is what makes the original return the descriptor's address."""
+    def one(m: re.Match) -> str:
+        name = m.group(1)
+        if name not in dynamic or f" {name}::refl_GetDynamicClass() const " in text:
+            return m.group(0)
+        return (f"{m.group(0)}{chr(10)}const base::reflection::CClass* {name}::refl_GetDynamicClass() const "
+                f"{{ return refl_GetClass(); }}")
+    return DECLARED_GETTER_RE.sub(one, text)
+
+
+def dynamic_classes() -> frozenset[str]:
+    """The classes data/functions/ names a refl_GetDynamicClass for, but those whose one a hand-written source
+    defines (by its address)."""
+    import gen_lift
+    by_hand = gen_lift.defined_outside(gen_lift.OUT, also=gen_lift.TAGGED_DIRS)
+    out = set()
+    for f in (ROOT / "data" / "functions").glob("main_*.csv"):
+        with f.open(newline="", encoding="utf-8") as fh:
+            out |= {r["name"].removesuffix("::refl_GetDynamicClass") for r in csv.DictReader(fh)
+                    if r["name"].endswith("::refl_GetDynamicClass") and int(r["address"], 16) not in by_hand}
+    return frozenset(out)
 
 
 # The getter of a class a reflected field has as its type, declared in a namespace of the class's name for
@@ -2063,11 +2120,13 @@ def main() -> int:
     typed_keys = typed_attribute_keys()
     # Classes tools/gen_classes.py declares: their blocks as the class's members.
     declared = declared_classes()
+    dynamic = dynamic_classes()
     for f in sorted(OUT.glob("*.cpp")):
         old = f.read_text(encoding="utf-8")
         new = with_final_includes(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys)),
                                                         set(declared[0])))
-        new = with_form_header(without_unused_declared_usings(with_declared_classes(new, *declared)))
+        new = with_dynamic_class_overrides(with_declared_classes(new, *declared), dynamic)
+        new = with_form_header(without_unused_declared_usings(new))
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))
     # Pointer types of a local class, by type, where the file now declares the class: each file that changes is

@@ -39,4 +39,5 @@ struct CCharClassShakernautPiercingLaserAttack::refl_Description : ClassDescript
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassShakernautPiercingLaserAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassShakernautPiercingLaserAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

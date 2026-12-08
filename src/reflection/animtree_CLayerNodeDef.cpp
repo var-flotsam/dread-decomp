@@ -41,4 +41,5 @@ struct animtree::CLayerNodeDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CLayerNodeDef, animtree::CAnimTreeElementDef);
+const base::reflection::CClass* animtree::CLayerNodeDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

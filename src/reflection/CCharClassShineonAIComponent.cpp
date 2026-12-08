@@ -42,6 +42,7 @@ struct CCharClassShineonAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassShineonAIComponent, CCharClassBehaviorTreeAIComponent);
+const base::reflection::CClass* CCharClassShineonAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent
@@ -81,4 +82,5 @@ struct CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_D
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

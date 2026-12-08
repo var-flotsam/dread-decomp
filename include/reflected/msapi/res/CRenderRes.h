@@ -21,6 +21,7 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     static void refl_Construct(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRenderRes() override;
     void* object;  // 0x70: the object the resource's file is built into, of the class object_kind names; void* because the nine kinds share no base (the name is inferred)
     s32 object_kind;  // 0x78: which kind of object `object` is, from the file's magic (the name is inferred)

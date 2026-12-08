@@ -42,6 +42,7 @@ struct GUI::CHUD::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CHUD, GUI::CDisplayObjectContainer);
+const base::reflection::CClass* GUI::CHUD::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // GUI::CHUD::SResourceAnimation
 void GUI::CHUD::SResourceAnimation::refl_AddAttributes(CClass*) {}
@@ -61,6 +62,7 @@ struct GUI::CHUD::SResourceAnimation::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(GUI::CHUD::SResourceAnimation);
+const base::reflection::CClass* GUI::CHUD::SResourceAnimation::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // GUI::CHUD::CMissileAnimation
 void GUI::CHUD::CMissileAnimation::refl_AddAttributes(CClass*) {}
@@ -81,6 +83,7 @@ struct GUI::CHUD::CMissileAnimation::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CHUD::CMissileAnimation, GUI::CHUD::SResourceAnimation);
+const base::reflection::CClass* GUI::CHUD::CMissileAnimation::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // GUI::CHUD::CBombAnimation
 void GUI::CHUD::CBombAnimation::refl_AddAttributes(CClass*) {}
@@ -101,6 +104,7 @@ struct GUI::CHUD::CBombAnimation::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CHUD::CBombAnimation, GUI::CHUD::SResourceAnimation);
+const base::reflection::CClass* GUI::CHUD::CBombAnimation::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // GUI::CHUD::CEnergyAnimation
 void GUI::CHUD::CEnergyAnimation::refl_AddAttributes(CClass*) {}
@@ -121,6 +125,7 @@ struct GUI::CHUD::CEnergyAnimation::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CHUD::CEnergyAnimation, GUI::CHUD::SResourceAnimation);
+const base::reflection::CClass* GUI::CHUD::CEnergyAnimation::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

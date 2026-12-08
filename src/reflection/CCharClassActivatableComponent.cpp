@@ -42,6 +42,7 @@ struct CCharClassActivatableComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassActivatableComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassActivatableComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CActivatableComponent
 base::reflection::CTypedValue fn_7100878d94(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -72,3 +73,4 @@ struct CActivatableComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CActivatableComponent, CComponent);
+const base::reflection::CClass* CActivatableComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

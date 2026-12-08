@@ -35,6 +35,7 @@ struct CCharClassAimCameraEnabledVisibleOnlyComponent::refl_Description : ClassD
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAimCameraEnabledVisibleOnlyComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassAimCameraEnabledVisibleOnlyComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CAimCameraEnabledVisibleOnlyComponent
 void CAimCameraEnabledVisibleOnlyComponent::refl_AddAttributes(CClass*) {}
@@ -60,3 +61,4 @@ struct CAimCameraEnabledVisibleOnlyComponent::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAimCameraEnabledVisibleOnlyComponent, CComponent);
+const base::reflection::CClass* CAimCameraEnabledVisibleOnlyComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

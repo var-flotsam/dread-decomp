@@ -50,6 +50,7 @@ struct CBouncingCreaturesLaunchPattern::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CBouncingCreaturesLaunchPattern);
+const base::reflection::CClass* CBouncingCreaturesLaunchPattern::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack

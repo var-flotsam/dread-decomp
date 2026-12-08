@@ -22,6 +22,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassCooldownXBossAttack() override;
     f32 fLaserWidth;  // 0xec
     base::global::CStrId sStartLavaTL;  // 0xf0

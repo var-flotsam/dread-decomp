@@ -26,6 +26,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraCtrl() override;
     bool bEnabled;  // 0x10
     void* field_0x18;  // 0x18: the object the controller was possessed with; its class is not established (no RTTI, reflection or declaration ties one to it)
