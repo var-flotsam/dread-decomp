@@ -11,7 +11,6 @@
 using base::global::CStrId;
 
 struct UnkResourceManager;
-bool fn_71002f70b0(UnkResourceManager* self, const CStrId* first, const CStrId* second);
 
 int fn_71010786f0(lua_State* L) {
     const char* name;

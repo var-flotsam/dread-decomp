@@ -3,11 +3,11 @@
 #include <new>
 
 #include "base/global/CStrId.h"
+#include "game/CPlaythrough.h"
 #include "game/UnkStrIdHandle.h"
 
 using base::global::CStrId;
 
-extern void* g_unk_71726ad550;
 void* fn_7100ae09a4(void* registry, CStrId id);
 
 void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id) {

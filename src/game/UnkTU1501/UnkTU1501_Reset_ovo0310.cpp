@@ -5,6 +5,7 @@
 #include "game/UnkMode_b152.h"
 #include "game/UnkMove_b152.h"
 #include "game/UnkStaticZero_b152.h"
+#include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU437.h"
@@ -65,8 +66,6 @@ void fn_71009e76f4(UnkMove_b152* self) {
         fn_710034eaec(obj, self->field_0x3a8);
 }
 
-
-extern u8 g_unk_7172740ff0 __attribute__((visibility("hidden")));
 
 struct UnkBlock5198_b152 {
     u8 field_0x0;

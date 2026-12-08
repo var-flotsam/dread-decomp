@@ -3,6 +3,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU270.h"
+#include "game/UnkTU302.h"
 #include "game/UnkTU307.h"
 #include "types.h"
 
@@ -32,8 +33,6 @@ struct UnkTreeNode_l1eaca8 {
     u8 pad_0x20[0x20];
     ~UnkTreeNode_l1eaca8() { fn_7100215e1c(reinterpret_cast<UnkPoolBox*>(box)); }
 };
-
-void fn_710021273c(base::global::CRntVector<UnkTreeNode_l1eaca8>* self);
 
 struct UnkPool_l1eaca8 {
     char* vtable;

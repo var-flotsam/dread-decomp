@@ -4,6 +4,7 @@
 // placeholders.
 #include <new>
 
+#include "base/UnkNoArg.h"
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -125,8 +126,9 @@ void fn_7101041d34(void* value, const void* arg) {
     new (&self->settings) UnkPresetSettings_l036fb8;
 }
 
-// The same constructor again, as a second function of its own in the original.
-void fn_710103693c(void* value, const void* arg) {
+// The same constructor again, as a second function of its own in the original; its callers leave the
+// second argument register unloaded.
+void fn_710103693c(void* value, UnkNoArg) {
     auto* self = static_cast<UnkAudioPreset_l036fb8*>(value);
     fn_7100016ad8(self);
     self->vtable = g_unk_7101cac748 + 0x10;

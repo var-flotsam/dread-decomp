@@ -650,8 +650,6 @@ void fn_7100775918(UnkCentralUnit* unit, void* arg) {
 
 struct UnkInventory;
 struct UnkEnergyWaveFxComp_b49;
-extern char g_unk_710164aa98[];
-extern char g_unk_710164aaa0[];
 
 struct UnkEnergyPlayer_b0230 {
     u8 pad_0x0[0x220];

@@ -44,7 +44,7 @@ address,size,name,name_source,subsystem,status
 0x7100e0398c,88,fn_7100e0398c,unknown,game?,O
 0x7100e039e4,148,fn_7100e039e4,unknown,game?,O
 0x7100e03a78,144,fn_7100e03a78,unknown,unknown,O
-0x7100e03b08,624,fn_7100e03b08,unknown,unknown,U
+0x7100e03b08,624,fn_7100e03b08,unknown,unknown,O
 0x7100e03d78,472,fn_7100e03d78,unknown,unknown,O
 0x7100e03f50,2204,fn_7100e03f50,unknown,unknown,U
 0x7100e047ec,8,fn_7100e047ec,unknown,script/bindings?,O
@@ -2493,12 +2493,12 @@ address,size,name,name_source,subsystem,status
 0x7100e984a4,436,fn_7100e984a4,unknown,unknown,O
 0x7100e98658,36,fn_7100e98658,unknown,gui?,O
 0x7100e9867c,236,fn_7100e9867c,unknown,gui?,O
-0x7100e98768,720,fn_7100e98768,unknown,unknown,U
+0x7100e98768,720,fn_7100e98768,unknown,unknown,m
 0x7100e98a38,2408,fn_7100e98a38,unknown,unknown,U
 0x7100e993a0,788,fn_7100e993a0,unknown,unknown,U
 0x7100e996b4,668,fn_7100e996b4,unknown,game/ai?,O
 0x7100e99950,276,CMinimapManager_ReadFlagFromBlackboard,inferred,game/core?,O
-0x7100e99a64,680,fn_7100e99a64,unknown,unknown,U
+0x7100e99a64,680,fn_7100e99a64,unknown,unknown,m
 0x7100e99d0c,268,fn_7100e99d0c,unknown,unknown,O
 0x7100e99e18,480,fn_7100e99e18,unknown,game/components?,O
 0x7100e99ff8,3292,fn_7100e99ff8,unknown,unknown,U
