@@ -5279,7 +5279,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd7b44,248,fn_7100fd7b44,unknown,audio?,O
 0x7100fd7c3c,1696,fn_7100fd7c3c,unknown,audio?,U
 0x7100fd82dc,296,fn_7100fd82dc,unknown,audio?,O
-0x7100fd8404,796,fn_7100fd8404,unknown,audio?,U
+0x7100fd8404,796,fn_7100fd8404,unknown,audio?,O
 0x7100fd8720,832,fn_7100fd8720,unknown,audio?,O
 0x7100fd8a60,1336,fn_7100fd8a60,unknown,audio?,O
 0x7100fd8f98,320,fn_7100fd8f98,unknown,audio?,O
