@@ -15,21 +15,14 @@ struct UnkArray_0x4_7100288950 {
     u32 count;
 };
 
-struct UnkCell_7100288950 {
-    u8 pad_0x0[0x8];
-    u32 side_count;
-};
-
+// The per-cell lists: their count is the cell's side count.
 struct UnkGenerator_7100288950 {
-    u8 pad_0x0[0x8];
-    u32 cell_count;
+    base::global::CRntVector<UnkOwnedList> cells;
 };
-
-UnkCell_7100288950* GetOrGrowOwnedListAt(UnkGenerator_7100288950* self, u32 index);
 
 void fn_7100288950(UnkGenerator_7100288950* self, const UnkArray_0x4_7100288950* entries) {
-    for (u16 i = 0; i < self->cell_count; ++i) {
-        for (u8 j = 0; j < GetOrGrowOwnedListAt(self, i)->side_count; ++j)
+    for (u16 i = 0; i < self->cells.count; ++i) {
+        for (u8 j = 0; j < GetOrGrowOwnedListAt(&self->cells, i)->count; ++j)
             fn_7100288634(self, i, j);
     }
     for (const UnkEntry_0x4_7100288950 *it = entries->data, *end = it + entries->count; it != end; ++it)
