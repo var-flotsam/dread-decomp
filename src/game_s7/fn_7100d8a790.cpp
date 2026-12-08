@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/UnkTU341.h"
 #include "game/UnkTUInit.h"
 
 using namespace unk_static_init;
@@ -148,7 +149,6 @@ struct UnkHandleSet_ld8a39c;
 UnkHandleSet_ld8a39c* fn_7100d8a39c(UnkHandleSet_ld8a39c* self, const UnkHandleSet_ld8a39c* other);
 extern TypeConverter g_unk_71727b6bc0;
 void fn_7100d8a538(void* dst, const void* src);
-UnkEnumType* fn_7100231c1c();
 extern UnkNamedValue g_unk_71727b6be0;
 
 void InitStatics_CEntityCollectionTypes() {

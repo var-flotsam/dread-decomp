@@ -10,6 +10,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CFXComponent.h"
+#include "game/CPlayerLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU1370.h"
@@ -32,8 +33,6 @@ extern CStrId g_unk_71726d7b68 __attribute__((visibility("hidden")));
 
 bool fn_7100d635fc(UnkLavaOutlines_l4c493c* outlines, const CVector2D* point, f32 margin);
 void fn_71004c51e4(UnkLavaAttackOutlines_ovb0059* self, const CVector3D* from, const CVector3D* to);
-void fn_710116a168(void* target, void* key);
-void fn_710116a170(void* target, void* key);
 bool fn_71001c2a2c(UnkSlots* self, u32 kind, const CColor4F* color, u32 mode);
 
 // The damage request sent to the player's damage receiver.

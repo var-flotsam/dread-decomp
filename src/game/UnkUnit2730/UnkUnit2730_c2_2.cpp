@@ -4,6 +4,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
 #include "types.h"
 
@@ -45,8 +46,6 @@ struct UnkBuiltId_710119770c {
     explicit UnkBuiltId_710119770c(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
     ~UnkBuiltId_710119770c() { id.~CStrId(); }
 };
-
-void fn_7100e010a0(UnkGameManager* self, u32 value);
 
 void fn_710119770c(UnkObj_710119770c* self, UnkActor_710119770c* actor) {
     if (!fn_7100deabe4(g_unk_7101d47310) && !fn_7100deac04(g_unk_7101d47310)) {

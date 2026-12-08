@@ -381,8 +381,9 @@ void fn_7100718c80(UnkAudioComponent_ovb0015* self) {
 
 // Stops every slot: a sound still playing has its values saved into the slot and is stopped
 // (fn_7100105034), the slot gets the empty handle; the live count drops for each slot. Then every
-// slot's ids are released and the array emptied.
-void CAudioComponent_ClearSoundSlots(UnkAudioComponent_ovb0015* self) {
+// slot's ids are released and the array emptied. The caller fn_710118a284 passes true for the second
+// parameter; this body never reads it.
+void CAudioComponent_ClearSoundSlots(UnkAudioComponent_ovb0015* self, bool flag) {
     UnkAudioSound_ovb0015* end = self->sounds.data + self->sounds.count;
     for (UnkAudioSound_ovb0015* s = self->sounds.data; s != end; ++s) {
         if (UnkAudioSoundState_ovb0015* state =

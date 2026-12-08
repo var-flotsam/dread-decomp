@@ -3,8 +3,8 @@
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "game/UnkCircle2D.h"
-#include "game/UnkTU110.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
+#include "game/malloc.h"
 #include "types.h"
 
 struct UnkWorld;

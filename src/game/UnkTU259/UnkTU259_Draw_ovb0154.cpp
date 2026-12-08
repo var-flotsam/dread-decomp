@@ -47,9 +47,6 @@ extern UnkVec4_b0154r g_unk_7101647c5c __attribute__((visibility("hidden")));
 extern UnkVec4_b0154r g_unk_7101647c2c __attribute__((visibility("hidden")));
 extern UnkHandle* g_unk_716e595ee8;
 extern UnkHandle* g_unk_716e595ef0;
-extern UnkHandle* g_unk_716e595ed0;
-extern UnkHandle* g_unk_716e595ed8;
-extern UnkHandle* g_unk_716e595ee0;
 extern "C" float powf(float, float);
 
 void fn_71001ce86c(UnkGfxJ_b0154* self, s32 a);

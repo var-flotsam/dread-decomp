@@ -356,7 +356,7 @@ address,size,name,name_source,subsystem,status
 0x710010d640,36,fn_710010d640,unknown,engine/base?,O
 0x710010d664,40,fn_710010d664,unknown,engine/base?,O
 0x710010d68c,92,fn_710010d68c,unknown,engine/base?,O
-0x710010d6e8,780,fn_710010d6e8,unknown,engine/base?,U
+0x710010d6e8,780,fn_710010d6e8,unknown,engine/base?,O
 0x710010d9f4,8,fn_710010d9f4,unknown,engine/base?,O
 0x710010d9fc,968,fn_710010d9fc,unknown,engine/base?,M
 0x710010ddc4,444,ReadWordAndRectArrayFromFile,inferred,engine/base?,O
@@ -3203,7 +3203,7 @@ address,size,name,name_source,subsystem,status
 0x710019693c,64,fn_710019693c,unknown,gui?,O
 0x710019697c,44,fn_710019697c,unknown,gui?,O
 0x71001969a8,44,fn_71001969a8,unknown,gui?,O
-0x71001969d4,996,fn_71001969d4,unknown,engine/reflection?,U
+0x71001969d4,996,fn_71001969d4,unknown,engine/reflection?,m
 0x7100196dc0,140,fn_7100196dc0,unknown,unknown,O
 0x7100196e4c,24,fn_7100196e4c,unknown,unknown,O
 0x7100196e64,24,fn_7100196e64,unknown,unknown,O
@@ -4043,7 +4043,7 @@ address,size,name,name_source,subsystem,status
 0x71001d2ea4,72,fn_71001d2ea4,unknown,unknown,O
 0x71001d2eec,212,fn_71001d2eec,unknown,unknown,O
 0x71001d2fc0,864,fn_71001d2fc0,unknown,unknown,U
-0x71001d3320,924,fn_71001d3320,unknown,unknown,U
+0x71001d3320,924,fn_71001d3320,unknown,unknown,O
 0x71001d36bc,1704,fn_71001d36bc,unknown,unknown,U
 0x71001d3d64,1184,fn_71001d3d64,unknown,engine/reflection?,U
 0x71001d4204,284,fn_71001d4204,unknown,unknown,O
@@ -4106,7 +4106,7 @@ address,size,name,name_source,subsystem,status
 0x71001d85b8,712,fn_71001d85b8,unknown,unknown,U
 0x71001d8880,196,fn_71001d8880,unknown,unknown,O
 0x71001d8944,1236,fn_71001d8944,unknown,unknown,U
-0x71001d8e18,736,fn_71001d8e18,unknown,unknown,U
+0x71001d8e18,736,fn_71001d8e18,unknown,unknown,m
 0x71001d90f8,540,fn_71001d90f8,unknown,unknown,U
 0x71001d9314,8,fn_71001d9314,unknown,unknown,O
 0x71001d931c,4,fn_71001d931c,unknown,unknown,O
@@ -4744,7 +4744,7 @@ address,size,name,name_source,subsystem,status
 0x71001fbc54,388,engine::scene::CSceneManager::refl_InitClass,reflection,engine,O
 0x71001fbde0,268,fn_71001fbde0,unknown,engine/reflection?,O
 0x71001fbeec,728,fn_71001fbeec,unknown,engine?,m
-0x71001fc1c4,636,fn_71001fc1c4,unknown,engine/reflection?,U
+0x71001fc1c4,636,fn_71001fc1c4,unknown,engine/reflection?,O
 0x71001fc440,268,fn_71001fc440,unknown,engine/reflection?,O
 0x71001fc54c,336,base::global::CRntVector<engine::scene::CSceneSlot*>::GrowAt,reflection,engine/base,O
 0x71001fc69c,56,fn_71001fc69c,unknown,unknown,O
