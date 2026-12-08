@@ -7,6 +7,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU399.h"
 #include "game/animtree/CAnimTreeControl.h"
+#include "game/animtree/CBoneControl.h"
 #include "game/animtree/CLookAtPosControl.h"
 #include "types.h"
 
@@ -20,8 +21,6 @@ struct UnkLookAt_l3fd194 {
     void vf_0x78() { reinterpret_cast<void (*)(UnkLookAt_l3fd194*)>(vtable[15])(this); }
     UnkLookAtPosControl_b69* PosControl() { return reinterpret_cast<UnkLookAtPosControl_b69*>(this); }
 };
-
-void fn_71002e288c(UnkLookAt_l3fd194* control, u64 id);
 
 struct UnkCharClass_l3fd194 {
     u8 pad_0x0[0x40];

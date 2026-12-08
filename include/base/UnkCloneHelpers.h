@@ -897,18 +897,7 @@ void refl_PushPair(char* self) {
 // Calls each callback in a deferred set with a value, last first, dropping those that return
 // non-zero; then applies the pending removals and additions (fn_710003152c and its copies).
 namespace base {
-// A callback held in a DeferredSet: the set that holds it, a context and a function called with the
-// context and a value, which returns non-zero to be dropped. The name is inferred from that use; no
-// RTTI, reflected type or string names it. `owner` is cleared when the set drops it or is destroyed
-// (src/game/UnkTU39/UnkTU39_Dtors_ovb0250.cpp) and set to the new set when one is moved
-// (UnkTU39_SetMove_ovb0250.cpp).
-template <class Arg>
-struct DeferredCallback {
-    void* owner;
-    void* context;
-    u32 (*fn)(void* context, Arg value);
-};
-
+// DeferredCallback, the callback such a set holds, is in base/DeferredSet.h.
 template <class Tag>
 struct UnkDeferredInvokeTraits;  // at(items, index): the slot of an item (out of line)
 

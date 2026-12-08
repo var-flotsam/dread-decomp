@@ -40,6 +40,18 @@ struct DeferredSet {
 };
 static_assert(sizeof(DeferredSet<void>) == 0x80, "DeferredSet layout");
 
+// A callback held in a DeferredSet: the set that holds it, a context and a function called with the
+// context and a value, which returns non-zero to be dropped. The name is inferred from that use; no
+// RTTI, reflected type or string names it. `owner` is cleared when the set drops it or is destroyed
+// (src/game/UnkTU39/UnkTU39_Dtors_ovb0250.cpp) and set to the new set when one is moved
+// (UnkTU39_SetMove_ovb0250.cpp).
+template <class Arg>
+struct DeferredCallback {
+    void* owner;
+    void* context;
+    u32 (*fn)(void* context, Arg value);
+};
+
 }  // namespace base
 
 // The out-of-line Add and Remove of a set (the item is a registration entry's address). Both are

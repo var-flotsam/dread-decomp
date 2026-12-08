@@ -20,7 +20,7 @@ struct UnkAimMatrix {
 };
 
 struct UnkShakernautAim {
-    u8 pad_0x0[0x8];
+    void* field_0x0;
     void* field_0x8;
     CVector2D* field_0x10;
 };
