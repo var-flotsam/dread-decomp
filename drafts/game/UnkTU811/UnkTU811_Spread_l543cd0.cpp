@@ -95,8 +95,8 @@ void fn_7100543cd0(UnkEmmyTracker_l543cd0* self, const CVector2D* pos, f32 dt) {
             self->positions.list.PushBack(node);
         }
 
-        f32 sum_x = 0.0f;
         f32 sum_y = 0.0f;
+        f32 sum_x = 0.0f;
         for (u32 i = 0; i < count; ++i) {
             const UnkPointNode_l543cd0* p = self->positions.At(i);
             sum_x += p->x;
