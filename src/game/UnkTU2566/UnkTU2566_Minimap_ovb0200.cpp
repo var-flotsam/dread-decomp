@@ -68,24 +68,6 @@ UnkIdSlot_b0200* fn_7100eb0058(void* array, u32 index) {
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-
-struct UnkMapData;
-
-// A cutscene path and the guard of its one-time construction.
-struct UnkPathSlot_b0200 {
-    u8 path[8];
-    u64 guard;
-};
-extern UnkPathSlot_b0200 g_unk_71729cdb28 __attribute__((visibility("hidden")));
-
-struct UnkMapEvent_b0200 {
-    u8 pad_0x0[8];
-    f32 value;   // 0x8
-    bool valid;  // 0xc
-};
-
 // A string id and two words; moved with the id taken bitwise and the old one left empty, and released in
 // two steps.
 struct UnkIdWords_b0200 {

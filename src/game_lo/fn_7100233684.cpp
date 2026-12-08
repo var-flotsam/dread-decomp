@@ -5,6 +5,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ComponentKinds.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -19,14 +20,8 @@ struct UnkStruct_7100233684 {
     base::UnkKeyedArray<UnkTag_7100233684, StringPoolEntry*, ReflectedObject*> components;
 };
 
-// The id lives in an inline function: its guard and object are reached through the GOT.
-inline const CStrId& ModelUpdaterId_7100233684() {
-    static CStrId s_id("MODELUPDATER", true);
-    return s_id;
-}
-
 ReflectedObject* fn_7100233684(UnkStruct_7100233684* self) {
-    ReflectedObject** p = self->components.Find(ModelUpdaterId_7100233684().data);
+    ReflectedObject** p = self->components.Find(Kind_MODELUPDATER().data);
     if (p == self->components.End())
         return nullptr;
     ReflectedObject* c = *p;
