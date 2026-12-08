@@ -1,11 +1,11 @@
-// nn::atk unit: sets up a wave file reader. In mode 1 the data is kept as it is; in mode 0 the "FWAV"
+// UnkTU2772 (nn::atk): sets up a wave file reader. In mode 1 the data is kept as it is; in mode 0 the "FWAV"
 // header is checked and the bodies of its INFO and DATA blocks are found. Names and layouts are placeholders.
+#include "game/UnkTU2772.h"
 #include "types.h"
 
 struct UnkAtkTable;
 char* fn_710121371c(char* p0);
 void* fn_7101213600(UnkAtkTable* self);
-void* fn_7101213640(UnkAtkTable* self);
 
 struct UnkAtkFileHeader_l2132e8 {
     u32 signature;  // "FWAV"
@@ -36,15 +36,6 @@ static const u32 kWaveSignature = 0x56415746;  // "FWAV"
 static const u32 kInfoSignature = 0x4f464e49;  // "INFO"
 static const u32 kDataSignature = 0x41544144;  // "DATA"
 
-static inline bool IsValidWaveFile(const UnkAtkFileHeader_l2132e8* header) {
-    if (header->signature != kWaveSignature)
-        return false;
-    if (header->byteOrder != static_cast<s16>(0xfeff))
-        return false;
-    if (header->version < 0x10000 || header->version > 0x10200)
-        return false;
-    return true;
-}
 
 void fn_71012132e8(UnkAtkWaveReader_l2132e8* self, const UnkAtkFileHeader_l2132e8* file, s8 mode) {
     self->header = nullptr;
@@ -54,7 +45,9 @@ void fn_71012132e8(UnkAtkWaveReader_l2132e8* self, const UnkAtkFileHeader_l2132e
     self->mode = mode;
     switch (mode) {
     case 0:
-        if (!IsValidWaveFile(file))
+        // a little-endian "FWAV" file of versions 1.0.0.0 to 1.2.0.0
+        if (file->signature != kWaveSignature || file->byteOrder != static_cast<s16>(0xfeff) ||
+            file->version < 0x10000 || file->version > 0x10200)
             return;
         break;
     case 1:

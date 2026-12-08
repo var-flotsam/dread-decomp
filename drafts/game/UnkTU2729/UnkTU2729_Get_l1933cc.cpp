@@ -41,8 +41,7 @@ struct UnkRef_71011933cc {
     UnkCounted_71011934b0* ptr;
     UnkRef_71011933cc() { *reinterpret_cast<u64*>(&ptr) = 0; }
     UnkRef_71011933cc(UnkCounted_71011934b0* p) {
-        if (p)
-            ++p->ref_count;
+        ++p->ref_count;
         ptr = p;
     }
     UnkRef_71011933cc(const UnkRef_71011933cc& other) {
@@ -58,8 +57,8 @@ struct UnkRef_71011933cc {
 
 char** fn_71011955d4(char*, u32);
 
-UnkRef_71011933cc fn_71011933cc(UnkCache_71011934b0* self, UnkEntry_71011933cc* entry) {
-    UnkKey_71011934b0* const* key = &entry->key;
+// The cached object for a key, built and cached on a miss (empty when it cannot be built).
+inline UnkRef_71011933cc FindOrCreate(UnkCache_71011934b0* self, UnkKey_71011934b0* const* key) {
     UnkCounted_71011934b0* value = nullptr;
     if (self->count) {
         u32 b = ((*key)->id_lo ^ (*key)->id_hi) % self->buckets;
@@ -80,6 +79,10 @@ UnkRef_71011933cc fn_71011933cc(UnkCache_71011934b0* self, UnkEntry_71011933cc* 
             return UnkRef_71011933cc();
         fn_7101193cb4(self, value, key);
     }
-    UnkRef_71011933cc ref(value);
+    return UnkRef_71011933cc(value);
+}
+
+UnkRef_71011933cc fn_71011933cc(UnkCache_71011934b0* self, UnkEntry_71011933cc* entry) {
+    const UnkRef_71011933cc& ref = FindOrCreate(self, &entry->key);
     return ref;
 }

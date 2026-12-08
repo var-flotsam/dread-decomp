@@ -11,14 +11,15 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU399.h"
+#include "game/animtree/CAnimTreeControl.h"
+#include "game/animtree/CBoneControl.h"
 #include "game/animtree/CLookAtPosControl.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
 const base::reflection::CClass* fn_7100c54948();  // CCharClassTrackTargetTrack::refl_GetClass
-bool fn_71002d603c(UnkLookAtPosControl_b69* self);
-char* fn_71002e288c(char* self, char* id);
+struct UnkLookAt_l3fd194;
 
 struct UnkLookAt_l543484 {
     void** vtable;
@@ -65,17 +66,12 @@ struct UnkEmmyLook_l543484 {
     }
 };
 
-// The id the look-at control is registered under (+0x1978 of the game manager's id table).
-inline const void* LookAtKey_l543484() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return reinterpret_cast<const char*>(&s_table) + 0x1978;
-}
-
 void fn_7100543484(UnkEmmyLook_l543484* self) {
     void* anim = self->owner->field_0x220;
     if (!anim)
         return;
-    const void* key = LookAtKey_l543484();
+    // The look-at control's id: a slot of the id table that has no member yet.
+    const void* key = GameManagerIdTable().pad_0x18f8 + (0x1978 - 0x18f8);
     UnkLookAt_l543484* look = reinterpret_cast<UnkLookAt_l543484*>(
         fn_71002d57ac(static_cast<UnkAnimOwner_l543484*>(anim)->registry, key));
     if (!look)
@@ -87,33 +83,35 @@ void fn_7100543484(UnkEmmyLook_l543484* self) {
     UnkActor* target = fn_7100d7c990(self->owner);
     bool canLook = self->CanLook();
     UnkMode_l543484* modeObj = static_cast<UnkMode_l543484*>(self->owner->field_0x1b8);
-    bool busy = false;
-    if (modeObj)
-        busy = modeObj->mode == 2;
+    bool busy = modeObj && modeObj->mode == 2;
 
-    if (!target || !hasTrack || !canLook || busy) {
+    if (target && hasTrack && canLook && !busy) {
+        bool near = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(anim), 10);
+        UnkActor* actor = fn_7100d7c990(self->owner);
+        f32 y = actor->field_0x54 - 30.0f;
+        f32 x = actor->field_0x44;
+        f32 z = actor->field_0x64;
+        CVector3D pos;
+        pos.x = x;
+        pos.z = z;
+        pos.y = y;
+        look->field_0x70 = 1;
+        look->field_0x74 = 2;
+        CLookAtPosControl_SetTargetPos(look->Control(), pos, -1.0f);
+        look->field_0x30 = 0.08f;
+        look->field_0x34 = 0.08f;
+        look->field_0x88 = near ? -0.45f : -1.2f;
+        look->field_0x8c = 0.9f;
+        look->field_0x84 = 0.0f;
+        fn_71002e288c(reinterpret_cast<UnkLookAt_l3fd194*>(look), 0xe864f8533b15425aULL);
+        if (!fn_71002d603c(look->Control()))
+            look->Refresh();
+    } else {
         if (busy) {
             look->field_0x30 = 0.0f;
             look->field_0x34 = 0.0f;
         }
         if (look->active)
             look->Release();
-        return;
     }
-
-    bool near = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(anim), 10);
-    UnkActor* actor = fn_7100d7c990(self->owner);
-    CVector3D pos = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
-    pos.y -= 30.0f;
-    look->field_0x70 = 1;
-    look->field_0x74 = 2;
-    CLookAtPosControl_SetTargetPos(look->Control(), pos, -1.0f);
-    look->field_0x30 = 0.08f;
-    look->field_0x34 = 0.08f;
-    look->field_0x88 = near ? -0.45f : -1.2f;
-    look->field_0x8c = 0.9f;
-    look->field_0x84 = 0.0f;
-    fn_71002e288c(reinterpret_cast<char*>(look), reinterpret_cast<char*>(0xe864f8533b15425aULL));
-    if (!fn_71002d603c(look->Control()))
-        look->Refresh();
 }
