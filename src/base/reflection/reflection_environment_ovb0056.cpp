@@ -20,6 +20,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2607.h"
+#include "game/UnkTU315.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game/sound/UnkMusicMapValue.h"
@@ -145,7 +146,6 @@ struct UnkEnvironmentFade;
 using UnkEnvFadeColor = base::math::UnkVector4D;
 using base::math::CVector2D;
 bool fn_7100219f64(UnkRenderManager* self, u32 index);
-void fn_7100219e7c(UnkRenderManager* self, u32 index, u32 value);
 
 struct UnkEnvPreset_ovb56 {
     u8 unk_0x0[0xc];

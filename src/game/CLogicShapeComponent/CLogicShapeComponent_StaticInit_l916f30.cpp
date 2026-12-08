@@ -12,6 +12,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/CLogicShapeComponent.h"  // g_unk_7172735f58: the dictionary type
 #include "game/UnkTUInit.h"
 #include "types.h"
 
@@ -53,9 +54,6 @@ void fn_7100913a58(CClass* cls);
 void fn_71009137f8(CType* type, const CStrId& name, const CType* base, void* a, void (*init)(CClass*), void* b);
 void fn_7100913ddc(CType* type, const CStrId& name, const CType* base, void* a, void (*init)(CClass*), void* b);
 
-// The dictionary type (refl_InitType<CRntSmallDictionary<CStrId, bool>>).
-struct UnkEnumType;
-extern UnkEnumType g_unk_7172735f58;
 void fn_710091403c(UnkReflType* self, const CStrId& name, void* a, void* b);
 
 // The "pLogicShape" value (a string id).

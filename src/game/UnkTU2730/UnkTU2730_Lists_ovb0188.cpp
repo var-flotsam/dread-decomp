@@ -517,7 +517,6 @@ struct UnkComponentOwner;
 struct UnkDropTarget;
 
 void fn_7100d7ae80(UnkComponentOwner* self);
-void fn_7101192a4c(void* self);
 void fn_7100219c44(UnkRenderManager* self, u32 value);
 void fn_710021a09c(UnkRenderManager* self, u32 value);
 void fn_7101196ccc(void* self);
