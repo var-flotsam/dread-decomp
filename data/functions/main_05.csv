@@ -837,7 +837,7 @@ address,size,name,name_source,subsystem,status
 0x71005421d8,1968,fn_71005421d8,unknown,unknown,U
 0x7100542988,1984,fn_7100542988,unknown,unknown,U
 0x7100543148,828,fn_7100543148,unknown,unknown,U
-0x7100543484,612,fn_7100543484,unknown,unknown,U
+0x7100543484,612,fn_7100543484,unknown,unknown,O
 0x71005436e8,416,fn_71005436e8,unknown,unknown,O
 0x7100543888,680,fn_7100543888,unknown,game/components?,U
 0x7100543b30,416,fn_7100543b30,unknown,ai/behaviortree?,O
