@@ -809,7 +809,7 @@ address,size,name,name_source,subsystem,status
 0x7100723e20,304,fn_7100723e20,unknown,game/components?,O
 0x7100723f50,1156,fn_7100723f50,unknown,game/components?,U
 0x71007243d4,52,fn_71007243d4,unknown,game/components?,O
-0x7100724408,608,fn_7100724408,unknown,game/components?,U
+0x7100724408,608,fn_7100724408,unknown,game/components?,m
 0x7100724668,1088,fn_7100724668,unknown,game/components?,U
 0x7100724aa8,1060,fn_7100724aa8,unknown,game/components?,U
 0x7100724ecc,744,fn_7100724ecc,unknown,game/components?,O

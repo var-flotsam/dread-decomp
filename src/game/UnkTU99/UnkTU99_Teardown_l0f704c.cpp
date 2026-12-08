@@ -28,9 +28,9 @@ struct UnkPtrVec {
 };
 static_assert(sizeof(UnkPtrVec) == 0x28, "");
 
-struct UnkMapNode {
+struct UnkMapNode_l0f704c {
     u8 pad_0x0[0x10];
-    UnkMapNode* next;
+    UnkMapNode_l0f704c* next;
 };
 
 // A hash map: its nodes are chained from `head`, its buckets are a vector of pointers.
@@ -40,12 +40,12 @@ struct UnkNodeMap {
     u32 size;
     UnkPtrVec buckets;
     u64 field_0x38;
-    UnkMapNode* head;
+    UnkMapNode_l0f704c* head;
 
     void Destroy() {
         if (size) {
-            for (UnkMapNode* node = head; node;) {
-                UnkMapNode* next = node->next;
+            for (UnkMapNode_l0f704c* node = head; node;) {
+                UnkMapNode_l0f704c* next = node->next;
                 allocator->Free(node);
                 node = next;
             }
