@@ -14,6 +14,8 @@
 // (fn_710001b12c): it joins the folder of the table's base_path, then of the caller's path, with directory and
 // the file name, then each of search_paths with the file name, and takes the first file that exists.
 
+#include <new>
+
 #include "base/core/AssetID.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -35,7 +37,29 @@ struct AssetTypePaths {
     // The folder joined to the base folders before the search list is tried (fn_710001b12c), set by
     // fn_710001ae44.
     base::global::CFilePathStrId directory;  // 0x78
+
+    // The record's move into a slot that holds no record yet, inlined where the table's dictionary
+    // relocates its records (fn_710001871c): each member is taken from `other`, which is left empty.
+    static void MoveConstruct(AssetTypePaths* slot, AssetTypePaths& other) {
+        using Dictionary = base::global::CRntSmallDictionary<base::global::CFilePathStrId, AssetID>;
+        using List = base::global::CRntVector<base::global::CFilePathStrId>;
+        new (&slot->path_overrides) Dictionary(static_cast<Dictionary&&>(other.path_overrides));
+        new (&slot->field_0x28) Dictionary(static_cast<Dictionary&&>(other.field_0x28));
+        new (&slot->search_paths) List(static_cast<List&&>(other.search_paths));
+        base::global::CFilePathStrId::MoveConstruct(&slot->directory, other.directory);
+    }
 };
 static_assert(sizeof(AssetTypePaths) == 0x80, "base::core::AssetTypePaths layout");
 
 }  // namespace base::core
+
+// The record's copy constructor and its destructor, out of line (src/base/core/CAsset/CAsset_Records_ovb0129.cpp,
+// src/base/UnkAssetRecordMap.cpp).
+void fn_7100017ba0(base::core::AssetTypePaths* self, const base::core::AssetTypePaths* other);
+void fn_7100017ce8(base::core::AssetTypePaths* self);
+// The copy constructor of the record's dictionaries, and their reserve
+// (src/base/core/CAsset/UnkIdRecordMapCopy_b45.cpp, src/base/core/CAsset/fn_7100018244.cpp).
+void fn_710001810c(base::global::CRntSmallDictionary<base::global::CFilePathStrId, base::core::AssetID>* self,
+                   const base::global::CRntSmallDictionary<base::global::CFilePathStrId, base::core::AssetID>* other);
+void fn_7100018244(base::global::CRntSmallDictionary<base::global::CFilePathStrId, base::core::AssetID>* self,
+                   u32 capacity);

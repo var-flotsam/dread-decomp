@@ -131,7 +131,7 @@ void fn_710001acf8(AssetPathTable* self, const CStrId* key,
         if ((s32)n >= (s32)new_capacity)
             for (;;) {
             }
-        fn_7100018450(reinterpret_cast<UnkResPathVec*>(&list), new_capacity);
+        fn_7100018450(&list, new_capacity);
         // Copied bitwise, then the reference taken: the pool is reloaded after the store.
         CFilePathStrId* slot = &list.data[list.count];
         StringPoolEntry* value = it->data;
