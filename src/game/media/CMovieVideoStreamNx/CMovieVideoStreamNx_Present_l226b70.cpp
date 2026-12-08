@@ -3,32 +3,9 @@
 #include "game/MediaData.h"
 #include "game/UnkMutexLock.h"
 #include "game/UnkTU172.h"
+#include "game/media/MovieBuffer.h"
+#include "game/media/MovieDecoder.h"
 #include "types.h"
-
-namespace movie {
-class Buffer {
-public:
-    Buffer();
-    explicit Buffer(u64 size);
-    Buffer(void* data, u64 size);
-    Buffer(const Buffer& other);
-    ~Buffer();
-    void SetRange(s32 offset, s32 size);
-    void SetNvnDev(void* device);
-    void SetNvnSync(void* sync);
-    void SetDataAndCapacity(void* data, u64 capacity);
-
-private:
-    u8 storage[0x40];
-};
-
-class Decoder {
-public:
-    s32 GetOutputBufferFormat(s32 index, MediaData* format);
-    s32 GetOutputBuffer(s32 index, Buffer* buffer);
-    s32 ReleaseOutputBufferIndex(s32 index);
-};
-}  // namespace movie
 
 // One decoded frame waiting to be shown.
 struct UnkMovieFrame_l226b70 {
@@ -79,7 +56,6 @@ void fn_71002268dc(UnkMovieVideoStreamNx_b50* self, movie::MediaData* format);
 void fn_710021ba40(UnkMovieVideoStreamNx_l226b70* self);
 void fn_7100159bd0();
 void fn_7100159be0();
-void* fn_7100153d30(u32 index);
 
 enum FrameTiming { kFrameDue, kFrameLate, kFrameEarly };
 

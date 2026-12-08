@@ -4,15 +4,9 @@
 #include "game/MediaData.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU259.h"
+#include "game/media/MovieDecoder.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
-
-namespace movie {
-class Decoder {
-public:
-    s32 GetOutputFormat(MediaData* out);
-};
-}  // namespace movie
 
 struct UnkMovieSource_b50 {
     u8 pad_0x0[0x20];
