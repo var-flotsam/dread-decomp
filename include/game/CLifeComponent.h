@@ -27,5 +27,7 @@ void fn_710116179c(void* signal, UnkLifeChange_ovb0000* change);
 struct UnkLifeValues_b49;
 bool CLifeComponent_RemoveLifePct(UnkLifeValues_b49* self, f32 fraction);
 bool fn_71011603a4(UnkLifeValues_b49* self, f32 fraction);
+struct UnkLifeValues;
+bool CLifeComponent_SubtractLifeAmount(UnkLifeValues* self, f32 amount);
 void fn_710115fd10(UnkLifeComponentFull_ovb0000* self);
 extern void* g_unk_7101cb3db0[];

@@ -9,7 +9,7 @@
 // fn_710001c720; fn_710001d3cc, fn_710001da74). Move-assignments of the latter (fn_710001d658)
 // and of values holding a word, a file path id and a counted resource (fn_710000da34).
 #include "base/UnkCollectionIter.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -228,16 +228,16 @@ __attribute__((flatten)) void fn_710001d3cc(UnkIterValue<UnkReleasedIdPair>* sel
 
 __attribute__((flatten)) void fn_710001da74(UnkIterValue<UnkReleasedIdPair>* self) { self->Reset(); }
 
-// A counted resource (base/UnkCountedResource.h), referenced and assigned by pointer.
+// A counted resource (base/core/CAsset.h), referenced and assigned by pointer.
 struct UnkAssignedRef54 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkAssignedRef54& operator=(const UnkAssignedRef54& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkCountedResource* old = ptr) {
+            if (base::core::CAsset* old = ptr) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }
@@ -246,7 +246,7 @@ struct UnkAssignedRef54 {
         return *this;
     }
     ~UnkAssignedRef54() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }

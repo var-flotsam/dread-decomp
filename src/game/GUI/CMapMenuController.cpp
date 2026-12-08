@@ -5,7 +5,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -40,7 +40,7 @@ struct UnkMapMarker {
 static_assert(sizeof(UnkMapMarker) == 0x80, "UnkMapMarker layout");
 
 // The markers of a map: a counted resource holding the records and their keys.
-struct UnkMapMarkers : UnkCountedResource {
+struct UnkMapMarkers : base::core::CAsset {
     u8 pad_0x58[0x6250];
     UnkMapMarker* values;
     CStrId* keys;

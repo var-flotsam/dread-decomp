@@ -6,7 +6,7 @@
 // layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "game/UnkLightNode.h"
 #include "game/UnkSpotLightBase.h"
@@ -26,7 +26,7 @@ using UnkSpotLightMap = base::global::CRntDictionary<UnkSpotLightBase*, UnkSpotL
 // Creates a scene object, hands it the resource (also at +0x98 and through its node's vf_0x90
 // when there is one) and enters it in the map. Stores the object in `out` when given and returns
 // its base.
-UnkSpotLightBase* fn_71008fa8f8(UnkSpotLightMap* map, UnkCountedResource* resource, UnkSpotLightObject** out,
+UnkSpotLightBase* fn_71008fa8f8(UnkSpotLightMap* map, base::core::CAsset* resource, UnkSpotLightObject** out,
                                 const void* arg) {
     auto* obj = static_cast<UnkSpotLightObject*>(AllocateObject(sizeof(UnkSpotLightObject), 0x38));
     fn_7100144bac(obj, arg);

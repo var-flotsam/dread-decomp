@@ -4,7 +4,7 @@
 #include <new>
 #include <utility>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/operator_new.h"
@@ -26,9 +26,9 @@ extern UnkPlaybackPool_l013734 g_unk_7101d4d418;
 
 // A counted reference to a resource (count at +0x54).
 struct UnkResourceRef_l013734 {
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
-    explicit UnkResourceRef_l013734(UnkCountedResource* r) : resource(r) {
+    explicit UnkResourceRef_l013734(base::core::CAsset* r) : resource(r) {
         if (resource)
             resource->ref_count++;
     }
@@ -175,9 +175,9 @@ struct UnkResourceHolder_l013734 {
     base::reflection::ReflectedObject* resource;
 };
 
-static inline UnkCountedResource* AsAnimationResource(base::reflection::ReflectedObject* object) {
+static inline base::core::CAsset* AsAnimationResource(base::reflection::ReflectedObject* object) {
     if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710000430c()))
-        return reinterpret_cast<UnkCountedResource*>(object);
+        return reinterpret_cast<base::core::CAsset*>(object);
     return nullptr;
 }
 

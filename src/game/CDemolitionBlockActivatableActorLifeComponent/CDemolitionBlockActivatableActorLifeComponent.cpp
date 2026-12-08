@@ -6,7 +6,8 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-void fn_71008c4b74(void* self);
+struct UnkDemolitionBlockLifeComponent_l8c4b74;
+void fn_71008c4b74(UnkDemolitionBlockLifeComponent_l8c4b74* self);
 extern void* g_unk_7101a7e1c0[];
 
 struct UnkDemolitionBlockActivatableActorLifeComponent_40dc {
@@ -24,7 +25,7 @@ struct UnkDemolitionBlockActivatableActorLifeComponent_40dc {
 };
 
 void fn_71008c40dc(UnkDemolitionBlockActivatableActorLifeComponent_40dc* self) {
-    fn_71008c4b74(self);
+    fn_71008c4b74(reinterpret_cast<UnkDemolitionBlockLifeComponent_l8c4b74*>(self));
     self->vtable = g_unk_7101a7e1c0 + 2;
     self->field_0x468 = g_unk_7101a20998 + 2;
     self->field_0x470 = 0;

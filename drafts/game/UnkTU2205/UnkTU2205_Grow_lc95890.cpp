@@ -2,19 +2,19 @@
 // Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
 struct UnkEntry_7100c95890 {
     u32 field_0x0[6];
-    UnkCountedResource* res;
+    base::core::CAsset* res;
     u64 field_0x20;
 
     UnkEntry_7100c95890(const UnkEntry_7100c95890& o)
         : field_0x0{o.field_0x0[0], o.field_0x0[1], o.field_0x0[2], o.field_0x0[3], o.field_0x0[4], o.field_0x0[5]}, res(nullptr) {
-        UnkCountedResource* r = o.res;
+        base::core::CAsset* r = o.res;
         if (r) {
             ++r->ref_count;
             if (res && --res->ref_count == 0)

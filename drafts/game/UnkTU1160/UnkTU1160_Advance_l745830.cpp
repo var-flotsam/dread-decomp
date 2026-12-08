@@ -1,0 +1,104 @@
+// Unit 1160: advances a per-frame animation track player by a time step and samples the current frame.
+// Names and layouts are placeholders.
+#include "types.h"
+
+struct UnkTrackVec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+struct UnkTrackClip {
+    u64 id;
+    bool loop;
+    u8 pad_0x9[7];
+    UnkTrackVec3* positions;
+    u32 frameCount;
+    u8 pad_0x1c[0x1c];
+    f32* scales;
+    u32 scaleCount;
+    u8 pad_0x44[0x1c];
+    u8* flags;
+    u32 flagCount;
+    u8 pad_0x6c[0x1c];
+    f32* weights;
+    u32 weightCount;
+};
+
+struct UnkSync;
+
+struct UnkTrackPlayer {
+    u8 pad_0x0[0x10];
+    UnkTrackClip* pending;
+    f32 pendingWeight;
+    u8 pad_0x1c[4];
+    UnkTrackClip* clip;
+    u32 state;
+    f32 time;
+    f32 weight;
+    UnkTrackVec3 position;
+    f32 scale;
+    u8 flag;
+    u8 pad_0x45[3];
+    f32 blend;
+    u8 pad_0x4c[4];
+    void* callbackCtx;
+    bool (*onEnd)(void*);
+};
+
+void fn_7100745830(UnkTrackPlayer* self, UnkSync* sync, f32 dt, f32 syncTime) {
+    UnkTrackClip* clip = self->clip;
+    if (clip == nullptr) {
+        self->position.z = 0.0f;
+        self->scale = 1.0f;
+        self->flag = 0;
+        self->position.x = 0.0f;
+        self->position.y = 0.0f;
+        self->blend = 1.0f;
+        return;
+    }
+
+    u32 count = clip->frameCount;
+    f32 time = syncTime;
+    if (sync == nullptr || (self->state & 1) == 0) {
+        self->time += dt;
+        f32 duration = (f32)count / 30.0f;
+        if (clip->loop) {
+            while (self->time > duration) {
+                self->time -= duration;
+            }
+        } else if (self->time > duration) {
+            self->time = duration;
+            if (self->onEnd == nullptr || !self->onEnd(self->callbackCtx)) {
+                UnkTrackClip* next = self->pending;
+                if (next != nullptr && (self->clip == nullptr || self->clip->id != next->id)) {
+                    self->clip = next;
+                    self->state = 0;
+                    self->time = 0.0f;
+                    self->weight = self->pendingWeight;
+                }
+            }
+        }
+        time = self->time;
+        clip = self->clip;
+    }
+
+    u32 frame = (u32)(time * 30.0f);
+    if (frame >= count) {
+        frame = count - 1;
+    }
+    const UnkTrackVec3& p = clip->positions[frame];
+    f32 weight = self->weight;
+    self->position.x = weight * p.x;
+    self->position.y = weight * p.y;
+    self->position.z = weight * p.z;
+    if (clip->scaleCount != 0) {
+        self->scale = clip->scales[frame];
+    }
+    if (clip->flagCount != 0) {
+        self->flag = clip->flags[frame];
+    }
+    if (clip->weightCount != 0) {
+        self->blend = clip->weights[frame];
+    }
+}

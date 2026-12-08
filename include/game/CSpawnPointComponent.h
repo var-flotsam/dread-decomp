@@ -7,7 +7,7 @@
 // is left untyped: each source reads it through its own view, until the actor has one layout. The members the
 // destructor (fn_7101125c90) destroys have the types it destroys them as: the links are CGameLink<CActor>
 // (destroyed inline as members, through their vtable as array elements), +0x290 an owned id table.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
@@ -27,7 +27,7 @@ struct CSpawnPointComponent : UnkBaseComponent {
 
     base::UnkRefPtrMember field_0x40;
     base::global::CStrId field_0x48;
-    UnkCountedResource* field_0x50;  // released by the destructor (fn_710001737c at the last reference)
+    base::core::CAsset* field_0x50;  // released by the destructor (fn_710001737c at the last reference)
     base::global::CStrId field_0x58;
     CGameLink<CActor> field_0x60;  // not reflected: the object told of each spawn (its vtable slot 0x178)
     base::global::CStrId sStartAnimation;         // 0xa0

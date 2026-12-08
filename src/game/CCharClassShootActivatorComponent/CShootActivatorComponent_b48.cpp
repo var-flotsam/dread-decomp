@@ -28,7 +28,7 @@ struct UnkSoundHandle_b48 {
     bool Playing() const { return ref && ref->serial == serial && serial != -1 && ref->sound; }
 };
 
-struct UnkSoundHandle;
+namespace base::snd { struct SoundHandle; }
 struct UnkEntityWithSound;
 
 struct UnkShootActivatorValue_b48 {

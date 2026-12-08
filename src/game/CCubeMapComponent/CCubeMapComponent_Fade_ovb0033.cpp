@@ -10,7 +10,7 @@
 // at +0x10 of a base::res::CRes) or a shared empty path (fn_710079ff50, fn_71007a0310). Names and
 // layouts are placeholders.
 #include "base/UnkAtExit.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -37,14 +37,14 @@ struct UnkCubeMapComponent_ovb0033 {
     void** vtable;
     u8 pad_0x8[0x48];
     UnkItemBase_71011a91c4* render_a;  // 0x50
-    UnkCountedResource* res_a;         // 0x58
+    base::core::CAsset* res_a;         // 0x58
     UnkItemBase_71011a91c4* render_b;  // 0x60
-    UnkCountedResource* res_b;         // 0x68
+    base::core::CAsset* res_b;         // 0x68
     u8 pad_0x70[0x18];
     StringPoolEntry* name;  // 0x88, a CStrId
 };
 
-static inline void Release(UnkCountedResource* res) {
+static inline void Release(base::core::CAsset* res) {
     if (res && --res->ref_count == 0)
         fn_710001737c(res);
 }

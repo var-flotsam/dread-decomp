@@ -15,9 +15,6 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-extern void* g_unk_7101a7a568[];
-extern void* g_unk_7101a7a710[];
-extern char g_unk_7101a7a730[];
 struct UnkOuterList_A4_b75;
 void DestroyStrIdKeyedListOfLists(UnkOuterList_A4_b75* self);
 

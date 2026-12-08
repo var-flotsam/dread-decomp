@@ -5,15 +5,15 @@
 #include "base/UnkStrIdPathPair.h"
 #include "types.h"
 
-static inline void Drop(UnkCountedResource* r) {
+static inline void Drop(base::core::CAsset* r) {
     if (--r->ref_count == 0)
         fn_710001737c(r);
 }
 
 void fn_7100027044(base::core::CAssetLink* self) {
-    self->ids.id.~UnkStrIdMemberOf();
-    self->ids.path.~UnkStrIdMemberOf();
-    if (UnkCountedResource* r = self->resource) {
+    self->ids.id.~CStrId();
+    self->ids.path.~CFilePathStrId();
+    if (base::core::CAsset* r = self->resource) {
         Drop(r);
         self->resource = nullptr;
     }
@@ -25,8 +25,8 @@ struct UnkIdPair;
 void fn_7100026f70(UnkIdPair* pair) {
     base::core::CAssetLink* self = reinterpret_cast<base::core::CAssetLink*>(pair);
     fn_7100027044(self);
-    if (UnkCountedResource* r = self->resource)
+    if (base::core::CAsset* r = self->resource)
         Drop(r);
-    self->ids.path.~UnkStrIdMemberOf();
-    self->ids.id.~UnkStrIdMemberOf();
+    self->ids.path.~CFilePathStrId();
+    self->ids.id.~CStrId();
 }

@@ -1,6 +1,6 @@
 // sound::SGUISoundEventsSelector's unit: clears a sound list, dropping its counted resource and
 // stopping the sounds its entries still hold. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU50.h"
 #include "types.h"
@@ -30,12 +30,12 @@ struct UnkSoundList_lfca47c {
     u8 pad_0x18[8];
     u32 count;
     u8 pad_0x24[0x14];
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 };
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100fca47c(UnkSoundList_lfca47c* self) {
-    if (UnkCountedResource* resource = self->resource) {
+    if (base::core::CAsset* resource = self->resource) {
         if (--resource->ref_count == 0)
             fn_710001737c(resource);
         self->resource = nullptr;

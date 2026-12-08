@@ -23,9 +23,13 @@ public:
     static void refl_Destroy(void* obj);
     struct refl_Description;
     ~CCharClassBossAIComponent() override;
-    u8 pad_0x50c[0x3];
+    bool boss_handling_disabled = false;  // 0x50c: when set, the boss AI skips its boss steps (life bar, death and start-of-combat events, damage feedback) and the actor is not handled as a boss (the name is inferred)
+    bool bUseIsInFrustumForBossCamera = true;  // 0x50d: the reflected property bUseIsInFrustumForBossCamera's storage (the name is the property's)
+    bool bUseAngry = false;  // 0x50e: the reflected property bUseAngry's storage (the name is the property's)
     bool bManuallyRemoveFromTeamManager;  // 0x50f
-    u8 pad_0x510[0x3];
+    bool bWantsLifeFeedback = false;  // 0x510: the reflected property bWantsLifeFeedback's storage (the name is the property's)
+    bool bRemovePlayerInputOnDeath = true;  // 0x511: the reflected property bRemovePlayerInputOnDeath's storage (the name is the property's)
+    bool bSetPlayerInvulnerableWithReactionOnDeath = true;  // 0x512: the reflected property bSetPlayerInvulnerableWithReactionOnDeath's storage (the name is the property's)
     bool bOpenDoorWhenDie;  // 0x513
     base::global::CStrId sInventoryItemOnKilled;  // 0x518
     bool bCheckOrientationInGrab;  // 0x520
@@ -35,7 +39,13 @@ public:
 static_assert(sizeof(CCharClassBossAIComponent) == 0x528, "CCharClassBossAIComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCharClassBossAIComponent, boss_handling_disabled) == 0x50c, "CCharClassBossAIComponent::boss_handling_disabled");
+static_assert(offsetof(CCharClassBossAIComponent, bUseIsInFrustumForBossCamera) == 0x50d, "CCharClassBossAIComponent::bUseIsInFrustumForBossCamera");
+static_assert(offsetof(CCharClassBossAIComponent, bUseAngry) == 0x50e, "CCharClassBossAIComponent::bUseAngry");
 static_assert(offsetof(CCharClassBossAIComponent, bManuallyRemoveFromTeamManager) == 0x50f, "CCharClassBossAIComponent::bManuallyRemoveFromTeamManager");
+static_assert(offsetof(CCharClassBossAIComponent, bWantsLifeFeedback) == 0x510, "CCharClassBossAIComponent::bWantsLifeFeedback");
+static_assert(offsetof(CCharClassBossAIComponent, bRemovePlayerInputOnDeath) == 0x511, "CCharClassBossAIComponent::bRemovePlayerInputOnDeath");
+static_assert(offsetof(CCharClassBossAIComponent, bSetPlayerInvulnerableWithReactionOnDeath) == 0x512, "CCharClassBossAIComponent::bSetPlayerInvulnerableWithReactionOnDeath");
 static_assert(offsetof(CCharClassBossAIComponent, bOpenDoorWhenDie) == 0x513, "CCharClassBossAIComponent::bOpenDoorWhenDie");
 static_assert(offsetof(CCharClassBossAIComponent, sInventoryItemOnKilled) == 0x518, "CCharClassBossAIComponent::sInventoryItemOnKilled");
 static_assert(offsetof(CCharClassBossAIComponent, bCheckOrientationInGrab) == 0x520, "CCharClassBossAIComponent::bCheckOrientationInGrab");

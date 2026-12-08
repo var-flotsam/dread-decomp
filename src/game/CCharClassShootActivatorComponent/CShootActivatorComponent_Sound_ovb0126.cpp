@@ -18,9 +18,8 @@
 struct UnkInterp_7100105d34;
 
 struct UnkActor;
-struct UnkStrIdPathPair;
 
-struct UnkSoundHandle;
+namespace base::snd { struct SoundHandle; }
 struct UnkEntityWithSound;
 
 struct UnkShootActivator_ovb0126;

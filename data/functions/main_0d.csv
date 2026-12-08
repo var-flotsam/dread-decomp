@@ -2592,9 +2592,9 @@ address,size,name,name_source,subsystem,status
 0x7100d46c58,4,fn_7100d46c58,unknown,unknown,O
 0x7100d46c5c,4,fn_7100d46c5c,unknown,unknown,O
 0x7100d46c60,64,fn_7100d46c60,unknown,unknown,O
-0x7100d46ca0,428,fn_7100d46ca0,unknown,unknown,U
+0x7100d46ca0,428,fn_7100d46ca0,unknown,unknown,O
 0x7100d46e4c,64,fn_7100d46e4c,unknown,game/components?,O
-0x7100d46e8c,428,fn_7100d46e8c,unknown,unknown,U
+0x7100d46e8c,428,fn_7100d46e8c,unknown,unknown,O
 0x7100d47038,1020,fn_7100d47038,unknown,game?,U
 0x7100d47434,440,fn_7100d47434,unknown,unknown,U
 0x7100d475ec,248,fn_7100d475ec,unknown,ai/navmesh?,O
@@ -4184,7 +4184,7 @@ address,size,name,name_source,subsystem,status
 0x7100d8a150,8,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<CGameLink<CEntity>>>>::End",reflection,engine/reflection,O
 0x7100d8a158,292,fn_7100d8a158,unknown,unknown,O
 0x7100d8a27c,288,fn_7100d8a27c,unknown,unknown,O
-0x7100d8a39c,412,fn_7100d8a39c,unknown,unknown,U
+0x7100d8a39c,412,fn_7100d8a39c,unknown,unknown,O
 0x7100d8a538,600,fn_7100d8a538,unknown,game?,U
 0x7100d8a790,4100,InitStatics_CEntityCollectionTypes,inferred,engine/reflection?,O
 0x7100d8b794,80,fn_7100d8b794,unknown,unknown,O
@@ -4828,7 +4828,7 @@ address,size,name,name_source,subsystem,status
 0x7100da9990,580,fn_7100da9990,unknown,game/ai?,U
 0x7100da9bd4,692,fn_7100da9bd4,unknown,unknown,U
 0x7100da9e88,216,fn_7100da9e88,unknown,game?,O
-0x7100da9f60,312,fn_7100da9f60,unknown,game?,U
+0x7100da9f60,312,fn_7100da9f60,unknown,game?,O
 0x7100daa098,216,fn_7100daa098,unknown,script/bindings?,O
 0x7100daa170,8,fn_7100daa170,unknown,unknown,O
 0x7100daa178,304,fn_7100daa178,unknown,unknown,O
@@ -5307,7 +5307,7 @@ address,size,name,name_source,subsystem,status
 0x7100dd7ca8,1312,fn_7100dd7ca8,unknown,game?,U
 0x7100dd81c8,224,fn_7100dd81c8,unknown,unknown,O
 0x7100dd82a8,488,fn_7100dd82a8,unknown,unknown,O
-0x7100dd8490,176,fn_7100dd8490,unknown,gui?,U
+0x7100dd8490,176,fn_7100dd8490,unknown,gui?,O
 0x7100dd8540,1052,fn_7100dd8540,unknown,unknown,U
 0x7100dd895c,400,fn_7100dd895c,unknown,unknown,U
 0x7100dd8aec,328,fn_7100dd8aec,unknown,unknown,O

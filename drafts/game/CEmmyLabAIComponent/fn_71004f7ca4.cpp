@@ -12,13 +12,13 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
+#include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 // The two search states' ids, declared as raw storage (as CEmmyAIComponent_IsStateId_b56.cpp does).
 extern char g_unk_71726df038[];
-extern char g_unk_71726df1a0[];
 // The blackboard property holding the chase mode.
 extern char g_unk_71726debe0[];
 // A global speed factor.

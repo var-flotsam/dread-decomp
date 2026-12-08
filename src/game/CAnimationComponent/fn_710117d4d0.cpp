@@ -4,29 +4,29 @@
 // libc++ 9.0.1, so its body is the adapted copy in lib/libcxx/sort.h.
 #include <algorithm>
 #include "../../../lib/libcxx/sort.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "types.h"
 
-// The resource of base/UnkCountedResource.h with the sort key at +0x60. The handles hold the
+// The resource of base/core/CAsset.h with the sort key at +0x60. The handles hold the
 // resource type itself (a conversion at the free call folds a known-null argument differently
 // and changes both non-matching sorts); the comparator casts for the key.
-struct UnkObj_0117d4d0 : UnkCountedResource {
+struct UnkObj_0117d4d0 : base::core::CAsset {
     u8 pad_0x58[8];
     u32 field_0x60;
 };
 
 struct UnkRef {
-    UnkCountedResource* p;
+    base::core::CAsset* p;
     UnkRef(const UnkRef& o) : p(o.p) {
         if (p)
             ++p->ref_count;
     }
     UnkRef& operator=(const UnkRef& o) {
-        UnkCountedResource* np = o.p;
+        base::core::CAsset* np = o.p;
         if (p != np) {
             if (np)
                 ++np->ref_count;
-            UnkCountedResource* old = p;
+            base::core::CAsset* old = p;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             p = np;
@@ -34,7 +34,7 @@ struct UnkRef {
         return *this;
     }
     ~UnkRef() {
-        UnkCountedResource* old = p;
+        base::core::CAsset* old = p;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
     }

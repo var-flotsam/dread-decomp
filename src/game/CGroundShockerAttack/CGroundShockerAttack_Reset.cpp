@@ -4,6 +4,7 @@
 // CGroundShockerAIComponent. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGroundShockerAIComponent.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 
@@ -29,8 +30,6 @@ struct UnkGroundShockerActor {
     u8 pad_0x0[0x240];
     ReflectedObject* ai;  // 0x240
 };
-
-void fn_71005a50ec(ReflectedObject* ai);
 
 void CGroundShockerAttack_Reset(UnkGroundShockerAttack* self) {
     fn_71003609b8(self);

@@ -8,8 +8,10 @@
 #include "base/global/CRntVector.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "game/UnkTimelineId.h"
+#include "base/math/Matrix44.h"
 #include "types.h"
 
+struct UnkCutsceneTimeline;
 struct UnkStruct_71007142e8;
 struct UnkAnimTags_ovb0010;
 struct UnkFlags_7101176ea8;
@@ -80,3 +82,4 @@ struct UnkParent_71002d58e4;
 void fn_71002d58e4(UnkParent_71002d58e4* self, const float* dt);
 struct UnkOwner_710070f098;
 void SetKeyEntryInListSortedByValueDesc(UnkOwner_710070f098* self, u32 value, u32 extra);
+bool fn_7101179e68(void* anim, UnkCutsceneTimeline* timeline, u64 key, base::math::Matrix44* out, u32 b);

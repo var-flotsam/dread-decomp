@@ -3,14 +3,11 @@
 // Names and layouts are placeholders.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU39.h"
 #include "types.h"
-
-extern char g_unk_7101cb1390[];
-extern char g_unk_7101cb1510[];
-extern char g_unk_7101cb1530[];
 
 void fn_71010e1d70(UnkKeyedStrIds* self);
 

@@ -13,7 +13,7 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/UnkTU32.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -22,7 +22,7 @@ using base::global::StringPoolEntry;
 using base::math::CVector3D;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
+base::snd::SoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
 
 // Moves a playing sound to `position`.
 void fn_7100105ebc(UnkSound* self, const CVector3D* position);

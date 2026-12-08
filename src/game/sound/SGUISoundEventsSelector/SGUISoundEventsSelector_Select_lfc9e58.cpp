@@ -1,6 +1,6 @@
 // sound::SGUISoundEventsSelector: picks the sound event for a GUI event id, the candidate whose
 // condition scores highest among those that define the id. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU32.h"
@@ -18,13 +18,13 @@ struct UnkSoundEventRecord {
     union {
         base::global::CFilePathStrId path;
     };
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkSoundEventRecord(const base::global::CStrId& i, const base::global::CFilePathStrId& p)
         : id(i), path(p), resource(nullptr) {}
     UnkSoundEventRecord(const UnkSoundEventRecord& other) : id(other.id), path(other.path) {
         resource = nullptr;
-        if (UnkCountedResource* r = other.resource) {
+        if (base::core::CAsset* r = other.resource) {
             ++r->ref_count;
             resource = r;
         }

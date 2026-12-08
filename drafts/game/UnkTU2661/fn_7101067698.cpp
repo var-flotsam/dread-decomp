@@ -1,7 +1,7 @@
 // Unit 2661 (CCutscene::CTunableCutscene): loads a cutscene from its file. Reads the CCutSceneDef
 // it holds, then sets up what the definition names: its shot models, sounds, lights, action set,
 // actors and the "streams_cutscenes_<name>_wav" stream path. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkFileReader.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
@@ -42,15 +42,15 @@ extern UnkParseCallbacks g_unk_7172a014c8 __attribute__((visibility("hidden")));
 
 // A counted reference to a resource, as the registry returns it (in memory).
 struct UnkAssetResRef {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkAssetResRef() : ptr(nullptr) {}
     UnkAssetResRef& operator=(const UnkAssetResRef& other) {
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -192,7 +192,7 @@ static inline void SetUpRead(UnkReadTarget* target, void* def, u32 mode) {
 // The resource as an action set: a counted reference, or none when it is not one.
 static inline UnkAssetResRef AsActionSet(const UnkAssetResRef& found) {
     UnkAssetResRef set;
-    UnkCountedResource* r = found.ptr;
+    base::core::CAsset* r = found.ptr;
     if (r && fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(r)->refl_GetDynamicClass(), fn_7100b8bbf4())) {
         ++r->ref_count;
         set.ptr = r;
@@ -258,7 +258,7 @@ bool fn_7101067698(UnkCutscene_l067698* self, const CFilePathStrId* path) {
                 CStrId type = ActionSetType();
                 UnkResourceIds_l067698 ids{type, self->action_set_path};
                 UnkAssetResRef found =
-                    MakeResourceFromRegistryFactory(registry, reinterpret_cast<const UnkStrIdPathPair*>(&ids), true, nullptr);
+                    MakeResourceFromRegistryFactory(registry, reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
                 self->action_set = AsActionSet(found);
             }
 

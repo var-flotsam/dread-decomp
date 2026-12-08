@@ -80,25 +80,23 @@ void fn_7100183e6c(UnkEmitter_l183e6c* self, const base::math::Vector3& view) {
     }
     fn_710016fa84(self, &dir, &self->velocity.value, &axis_a, &axis_b);
 
-    u32 count = self->count;
     s32 flags = self->size_flags;
-    f32 width = self->width;
-    f32 height = self->height;
     f32 sum_scale = flags & 2;
-    f32 sum_w = width * sum_scale;
-    f32 sum_h = height * sum_scale;
+    f32 sum_w = sum_scale * self->width;
+    f32 sum_h = self->height * sum_scale;
     f32 product_scale = flags & 1;
-    f32 product_w = width * product_scale;
-    f32 product_h = height * product_scale;
-    for (u32 i = 0; i < count; ++i) {
+    f32 product_w = self->width * product_scale;
+    f32 product_h = self->height * product_scale;
+    for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         UnkQuad_l183e6c* q = &out[i];
 
-        u32 particle = self->indices[i];
+        const u32* indices = self->indices;
+        u32 particle = indices[i];
+        const base::math::Vector3& p = self->position.data[particle];
         const base::math::Vector3& a = self->size_a.Get(particle);
         const base::math::Vector3& b = self->size_b.Get(particle);
-        const base::math::Vector3& p = self->position.data[particle];
-        f32 w = sum_w * (a.x + b.x) + product_w * (a.x * b.x);
         f32 h = sum_h * (a.y + b.y) + product_h * (a.y * b.y);
+        f32 w = sum_w * (a.x + b.x) + product_w * (a.x * b.x);
         f32 wx = axis_b.x * w, wy = w * axis_b.y, wz = w * axis_b.z;
         f32 hx = h * axis_a.x, hy = h * axis_a.y, hz = h * axis_a.z;
 
@@ -123,7 +121,7 @@ void fn_7100183e6c(UnkEmitter_l183e6c* self, const base::math::Vector3& view) {
         q->v[0].b = q->v[1].b = q->v[2].b = q->v[3].b = rgb.z;
         q->v[0].a = q->v[1].a = q->v[2].a = q->v[3].a = alpha;
 
-        particle = self->indices[i];
+        particle = indices[i];
         const UnkVec2f_l183e6c& off = self->uv_offset.value;
         const UnkVec2f_l183e6c& scale = self->uv_scale.Get(particle);
         f32 angle = self->rotation.Get(particle);

@@ -5,7 +5,8 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
+#include "base/UnkStrIdPathPair.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -25,16 +26,15 @@ struct UnkEntityWithSound;
 struct UnkKraidCreatureVec;
 struct UnkPlayer;
 struct UnkShipRechargeEntity_b49a4;
-struct UnkSoundHandle;
-struct UnkStrIdPathPair;
+namespace base::snd { struct SoundHandle; }
 struct UnkWeakTarget;
 void* fn_7100d7842c(void* self);
 UnkKraidCreatureVec fn_7100d7be08(void* actor);
-void fn_7100d7c510(UnkShipRechargeEntity_b49a4* entity, UnkSoundHandle* handle, f32 fade, f32 delay);
+void fn_7100d7c510(UnkShipRechargeEntity_b49a4* entity, base::snd::SoundHandle* handle, f32 fade, f32 delay);
 const UnkDropCameraVec3* fn_7100d7c9f4(UnkPlayer* player);
-UnkSoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b, void* c);
+base::snd::SoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b, void* c);
 // Plays a sound description (game/sound/UnkSoundDesc.h) on the entity, if it has a sound component.
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* desc, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* desc, void* b, bool c, bool d, bool e);
 void fn_7100d7b054(void* target, f32 delay);
 void fn_7100d7c548(UnkActor* self, const UnkStrIdPathPair* ids, f32 blend, f32 start);
 UnkEntityBox fn_7100d7bc70(const UnkEntityBounds* self);
@@ -52,7 +52,7 @@ UnkHyperBeamEffectHandle fn_7100d7c614(UnkActor* owner, const UnkHyperBeamEffect
 void fn_7100d8865c(base::global::CRntVector<UnkEntry_b43a3>* self, const UnkEntry_b43a3* value);
 char* fn_7100d7820c(char* p0, u32 p1, u32 p2, u32 p3, u32 p4);
 // Defined in this unit and called from other units' files (placeholder name).
-UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
+base::snd::SoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
 extern void* g_unk_7101aa8e80[];
 base::math::Vector3 fn_7100d7c7a0(const UnkEntityCollided* self);
 void* fn_7100d7c214(char* self);

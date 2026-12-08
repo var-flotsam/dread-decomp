@@ -1,7 +1,7 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): the material's destructor: empties it
 // (fn_71001a6418), frees its ids, value blocks and passes, releases its key and resources, destroys
 // its header blocks and runs the base destructor. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -28,7 +28,7 @@ struct UnkMaterialPass_l1a60e4 : UnkMaterialElem_l1a60e4 {
 
 struct UnkMaterial_l1a60e4 {
     void** vtable;
-    UnkCountedResource* resource;  // 0x8
+    base::core::CAsset* resource;  // 0x8
     CStrId field_0x10;
     u8 pad_0x18[0x8];
     CStrId field_0x20;
@@ -48,7 +48,7 @@ struct UnkMaterial_l1a60e4 {
     CRntVector<UnkMaterialValue_l1a60e4> values;  // 0x330
     CRntVector<UnkMaterialPass_l1a60e4> passes;  // 0x358
     u8 pad_0x380[0x8];
-    UnkCountedResource* field_0x388;
+    base::core::CAsset* field_0x388;
     u8 pad_0x390[0x8];
     CStrId key;  // 0x398
     u8 pad_0x3a0[0x8];
@@ -57,7 +57,7 @@ struct UnkMaterial_l1a60e4 {
 static_assert(__builtin_offsetof(UnkMaterial_l1a60e4, values) == 0x330, "layout");
 static_assert(__builtin_offsetof(UnkMaterial_l1a60e4, ids) == 0x3a8, "layout");
 
-static inline void Release(UnkCountedResource* resource) {
+static inline void Release(base::core::CAsset* resource) {
     if (resource && --resource->ref_count == 0)
         fn_710001737c(resource);
 }

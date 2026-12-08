@@ -109,14 +109,16 @@ void fn_7100179fd0(UnkEmitter_l179fd0* self, const base::math::Vector3& directio
     f32 u3 = cos_neg_half - sin_neg_half;
     f32 v3 = sin_half + cos_half;
     f32 u1 = cos_neg_half - sin_half;
-    for (s32 i = 0; i != (s32)count; ++i) {
-        const u32& particle = self->indices[i];
+    for (u32 i = 0, left = count; left != 0; left--, i++) {
+        const u32* indices = self->indices;
+        const u32& particle = indices[i];
         UnkQuad_l179fd0& q = quads[i];
 
+        const base::math::Vector3& p = self->position.data[particle];
         const base::math::Vector3& a = self->field_0xb8.Get(particle);
         const base::math::Vector3& b = self->field_0xe0.Get(particle);
-        f32 fx = size_x * add * (a.x + b.x) + size_x * mul * (a.x * b.x);
         f32 fy = size_y * add * (a.y + b.y) + size_y * mul * (a.y * b.y);
+        f32 fx = size_x * add * (a.x + b.x) + size_x * mul * (a.x * b.x);
         f32 rx = right.x * fx;
         f32 ry = fx * right.y;
         f32 rz = fx * right.z;
@@ -124,7 +126,6 @@ void fn_7100179fd0(UnkEmitter_l179fd0* self, const base::math::Vector3& directio
         f32 uy = fy * up.y;
         f32 uz = fy * up.z;
 
-        const base::math::Vector3& p = self->position.data[particle];
         for (u32 k = 0; k < 4; ++k) {
             q.v[k].x = p.x + rx * self->corners[k].x + ux * self->corners[k].y;
             q.v[k].y = p.y + ry * self->corners[k].x + uy * self->corners[k].y;

@@ -166,7 +166,7 @@ address,size,name,name_source,subsystem,status
 0x71005077f8,560,CEmmyGrabSamusAttack_BuildAnimationIdForKind,inferred,game/ai?,O
 0x7100507a28,764,fn_7100507a28,unknown,game/ai?,O
 0x7100507d24,776,fn_7100507d24,unknown,game/ai?,O
-0x710050802c,320,fn_710050802c,unknown,game/ai?,U
+0x710050802c,320,fn_710050802c,unknown,game/ai?,O
 0x710050816c,880,fn_710050816c,unknown,game/ai?,O
 0x71005084dc,3320,fn_71005084dc,unknown,game/ai?,U
 0x71005091d4,512,fn_71005091d4,unknown,game/ai?,O
@@ -203,7 +203,7 @@ address,size,name,name_source,subsystem,status
 0x710050d150,960,fn_710050d150,unknown,game/ai?,U
 0x710050d510,364,fn_710050d510,unknown,game/ai?,O
 0x710050d67c,336,fn_710050d67c,unknown,game/ai?,O
-0x710050d7cc,408,fn_710050d7cc,unknown,game/ai?,U
+0x710050d7cc,408,fn_710050d7cc,unknown,game/ai?,m
 0x710050d964,648,fn_710050d964,unknown,game/ai?,U
 0x710050dbec,1944,fn_710050dbec,unknown,game/ai?,U
 0x710050e384,344,fn_710050e384,unknown,game/ai?,O
@@ -337,7 +337,7 @@ address,size,name,name_source,subsystem,status
 0x7100514064,8,behaviortree::CEmmyChaseAction::refl_CopyAssign,reflection,ai/behaviortree,O
 0x710051406c,8,behaviortree::CEmmyChaseAction::refl_MoveAssign,reflection,ai/behaviortree,O
 0x7100514074,24,fn_7100514074,unknown,ai/behaviortree?,O
-0x710051408c,32,fn_710051408c,unknown,ai/behaviortree?,U
+0x710051408c,32,fn_710051408c,unknown,ai/behaviortree?,O
 0x71005140ac,4,fn_71005140ac,unknown,ai/behaviortree?,O
 0x71005140b0,360,fn_71005140b0,unknown,ai/behaviortree?,O
 0x7100514218,4,behaviortree::CEmmyPatrolAction::refl_AddAttributes,reflection,ai/behaviortree,O
@@ -2166,7 +2166,7 @@ address,size,name,name_source,subsystem,status
 0x7100583da0,116,fn_7100583da0,unknown,game/ai?,O
 0x7100583e14,96,fn_7100583e14,unknown,game/ai?,O
 0x7100583e74,1820,fn_7100583e74,unknown,game/ai?,U
-0x7100584590,532,fn_7100584590,unknown,game/ai?,U
+0x7100584590,532,fn_7100584590,unknown,game/ai?,O
 0x71005847a4,332,CGoliathXBurstProjectionBombsAttack_UpdateWaveTimer,inferred,game/ai?,O
 0x71005848f0,452,fn_71005848f0,unknown,game/ai?,U
 0x7100584ab4,4,fn_7100584ab4,unknown,game/ai?,O
@@ -2800,7 +2800,7 @@ address,size,name,name_source,subsystem,status
 0x71005a0af4,204,fn_71005a0af4,unknown,game/ai?,O
 0x71005a0bc0,184,CGroundShockerAttack_Reset,inferred,game/ai?,O
 0x71005a0c78,648,fn_71005a0c78,unknown,game/ai?,U
-0x71005a0f00,272,fn_71005a0f00,unknown,game/ai?,U
+0x71005a0f00,272,fn_71005a0f00,unknown,game/ai?,O
 0x71005a1010,268,fn_71005a1010,unknown,game/ai?,O
 0x71005a111c,28,fn_71005a111c,unknown,game/ai?,O
 0x71005a1138,144,fn_71005a1138,unknown,game/ai?,O
@@ -3558,7 +3558,7 @@ address,size,name,name_source,subsystem,status
 0x71005c0314,280,fn_71005c0314,unknown,game/ai?,O
 0x71005c042c,388,fn_71005c042c,unknown,game/ai?,U
 0x71005c05b0,332,fn_71005c05b0,unknown,game/ai?,O
-0x71005c06fc,832,fn_71005c06fc,unknown,game/ai?,U
+0x71005c06fc,832,fn_71005c06fc,unknown,game/ai?,O
 0x71005c0a3c,724,fn_71005c0a3c,unknown,game/ai?,O
 0x71005c0d10,356,fn_71005c0d10,unknown,game/ai?,O
 0x71005c0e74,136,fn_71005c0e74,unknown,game/ai?,O

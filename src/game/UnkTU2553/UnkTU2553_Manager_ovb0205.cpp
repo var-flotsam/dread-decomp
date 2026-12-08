@@ -616,7 +616,8 @@ void fn_7100dee270(UnkGameManager* manager) {
 // ---- the handle walk shared by fn_7100dffd48 and fn_7100dfff10
 struct UnkTgmEntity_b205;
 void fn_7100d7b238(UnkTgmEntity_b205* entity, CBlackboard* blackboard);
-void fn_7100f0bf10(void* self);
+struct UnkPlayerInfo_lf0bf10;
+void fn_7100f0bf10(UnkPlayerInfo_lf0bf10* self);
 struct UnkTgmHandleTarget_b205 {
     u8 pad_0x0[0x10];
     UnkTgmEntity_b205* target;
@@ -646,7 +647,7 @@ static inline void ResetHandles(UnkTgmHandles_b205* self) {
         fn_7100d7b238(a, blackboard);
     if (c)
         fn_7100d7b238(c, blackboard);
-    fn_7100f0bf10(self->field_0x38);
+    fn_7100f0bf10(reinterpret_cast<UnkPlayerInfo_lf0bf10*>(self->field_0x38));
     bool on = true;
     fn_71000303c0(reinterpret_cast<DeferredSet<DeferredCallback<bool>>*>(self->field_0x2478), &on);
 }

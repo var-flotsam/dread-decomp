@@ -3,12 +3,12 @@
 // UnkTU27: functions and globals of this translation unit that other files use (tools/tu_map.py unit 27,
 // 0x710001fa30-0x71000233dc). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkAssetResRef;
-struct UnkStrIdPathPair;
 struct UnkEntry_7100d92158;
 struct UnkFactoryEntry;
 struct UnkRegistryKey;
@@ -26,6 +26,6 @@ UnkFactoryEntry* fn_7100020320(UnkRegistry_7100d92158* registry, const UnkRegist
 
 // The resource the ids name, looked up in the registry (the flag's and the last argument's meanings are unknown; the
 // last is a 64-bit word).
-UnkAssetResRef MakeResourceFromRegistryFactory(UnkRegistry_7100d92158* registry, const UnkStrIdPathPair* ids, bool a, void* b);
+UnkAssetResRef MakeResourceFromRegistryFactory(UnkRegistry_7100d92158* registry, const base::core::AssetID* ids, bool a, void* b);
 void fn_71000231f4(base::global::CRntVector<u8>* vector, u32 capacity);
 extern base::global::CStrId g_unk_7101d4e590;

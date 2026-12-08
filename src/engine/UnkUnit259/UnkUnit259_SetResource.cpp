@@ -1,7 +1,7 @@
 // Unit 259 of tools/tu_map.py (0x71001c6960-0x71001d948c): setting the counted resource held at
 // +0x317ac98 of a large engine object, and caching it at +0x317aca0 converted by fn_71001b363c when
 // it is of the class fn_71001b122c describes (null otherwise). Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU239.h"
@@ -12,7 +12,7 @@ using base::reflection::ReflectedObject;
 struct UnkCountedObject259 : ReflectedObject {
     u8 pad_0x8[0x4c];
     union {
-        s32 ref_count;  // 0x54, as UnkCountedResource's
+        s32 ref_count;  // 0x54, as base::core::CAsset's
     };
 };
 
@@ -29,7 +29,7 @@ void fn_71001d5434(char* self, UnkCountedObject259* const* source) {
             ++p->ref_count;
         UnkCountedObject259* old = slot->resource;
         if (old && --old->ref_count == 0)
-            fn_710001737c(reinterpret_cast<UnkCountedResource*>(old));
+            fn_710001737c(reinterpret_cast<base::core::CAsset*>(old));
         slot->resource = p;
     }
     void* converted;

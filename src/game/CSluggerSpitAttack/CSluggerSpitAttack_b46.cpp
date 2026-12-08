@@ -4,6 +4,7 @@
 // most pi per second, and hands it in degrees to the owner's property bag (+0x220, its +0x80).
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CSluggerSpitAttack.h"
 #include "game/UnkXformNode.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "game_s2/UnkSpitAttack.h"
@@ -35,8 +36,6 @@ struct UnkSluggerSpitAttack_b46a2 {
     f32 target_angle;
     f32 angle;
 };
-
-void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, base::math::Vector3* angles);
 
 void CSluggerSpitAttack_Update(UnkSluggerSpitAttack_b46a2* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);

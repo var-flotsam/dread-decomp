@@ -11,21 +11,23 @@
 // (0x7100026d44) builds the empty ids and no asset, as the constructor here does. CAssetLink is not a
 // template: the mangled names of its collection types (data/inline_statics.csv) spell one plain class.
 //
-// The member names are inferred: reflection registers no fields of the class. `ids` is the pair the link is
-// made from (its converter from text builds them with fn_710001f074, as base::core::AssetID's converter
-// does: base/UnkStrIdPathPair.h); `resource` is the counted asset the ids resolve to through the resource
-// registry (fn_71000267f8), or null.
+// Its members: `ids` is the AssetID the link is made from, at offset 0. The class's field registration
+// (fn_71000262b8) registers it as the property "assetID", typed AssetID, whose getter (fn_7100027244) returns
+// the link itself; the link's converter from text builds it with fn_710001f074, as AssetID's converter does
+// (base/core/AssetID.h). `resource` is the counted asset (base::core::CAsset) the ids resolve to through the
+// resource registry (fn_71000267f8), or null; reflection registers nothing for it. Both member names are
+// inferred (the property's name is "assetID").
 
-#include "base/UnkCountedResource.h"
-#include "base/UnkStrIdPathPair.h"
+#include "base/core/AssetID.h"
+#include "base/core/CAsset.h"
 #include "types.h"
 
 namespace base::core {
 
 class CAssetLink {
 public:
-    UnkStrIdPathPair ids;
-    UnkCountedResource* resource;
+    AssetID ids;
+    CAsset* resource;
 
     CAssetLink() : resource(nullptr) {}
 };
@@ -35,7 +37,7 @@ static_assert(sizeof(CAssetLink) == 0x18, "base::core::CAssetLink layout");
 
 // Assigns both ids from `other` (a string id and a file-path id: only the pair's two words are
 // read) and, when both are set, resolves the asset again (fn_710002038c; src/base/core/CAssetLink.cpp).
-void fn_71000267f8(base::core::CAssetLink* self, const UnkStrIdPathPair& other);
+void fn_71000267f8(base::core::CAssetLink* self, const base::core::AssetID& other);
 
 // Releases the ids and drops the asset (src/base/UnkUnit32/UnkUnit32_Release.cpp).
 void fn_7100027044(base::core::CAssetLink* self);

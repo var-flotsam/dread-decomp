@@ -68,8 +68,8 @@ void ResetXformToIdentity(void* self) {
 base::core::CAssetLink* fn_7100027118(base::core::CAssetLink* self, base::core::CAssetLink* other) {
     self->ids.id = other->ids.id;
     self->ids.path = other->ids.path;
-    UnkCountedResource* res = other->resource;
-    UnkCountedResource* old = self->resource;
+    base::core::CAsset* res = other->resource;
+    base::core::CAsset* old = self->resource;
     if (old != res) {
         if (res)
             ++res->ref_count;
@@ -113,8 +113,8 @@ struct UnkResourceIds_ovb0177 {
     base::global::CFilePathStrId path;
 };
 
-void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, UnkCountedResource* resource) {
-    UnkCountedResource* old = self->resource;
+void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, base::core::CAsset* resource) {
+    base::core::CAsset* old = self->resource;
     if (old != resource) {
         if (resource)
             ++resource->ref_count;
@@ -139,8 +139,8 @@ void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, UnkCountedRe
         new (&t.id) base::global::CStrId(base::global::CStrId::Empty());
         new (&t.path) base::global::CFilePathStrId(g_empty_file_path_id);
     }
-    self->ids.id = reinterpret_cast<const base::UnkStrIdMember&>(t.id);
-    self->ids.path = reinterpret_cast<const base::UnkStrIdMemberOf<g_file_path_pool>&>(t.path);
+    self->ids.id = t.id;
+    self->ids.path = t.path;
     t.path.~CFilePathStrId();
     t.id.~CStrId();
 }

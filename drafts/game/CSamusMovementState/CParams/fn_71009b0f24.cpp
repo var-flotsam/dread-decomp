@@ -8,8 +8,9 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU2553.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -18,10 +19,9 @@ using base::global::CStrId;
 struct UnkMove_b152;
 bool fn_71009e7f20(UnkMove_b152* self);
 bool fn_71009e8218(UnkMove_b152* self, const UnkRequest_7101176ea8* request, bool flag);
-void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 struct UnkMorphDesc_l9b0f24 {
     u64 words[2];

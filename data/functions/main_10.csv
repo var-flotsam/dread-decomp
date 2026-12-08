@@ -1282,9 +1282,9 @@ address,size,name,name_source,subsystem,status
 0x710103f140,860,fn_710103f140,unknown,engine/reflection?,U
 0x710103f49c,872,fn_710103f49c,unknown,engine/reflection?,U
 0x710103f804,376,fn_710103f804,unknown,unknown,O
-0x710103f97c,276,fn_710103f97c,unknown,engine/reflection?,U
+0x710103f97c,276,fn_710103f97c,unknown,engine/reflection?,O
 0x710103fa90,236,fn_710103fa90,unknown,unknown,O
-0x710103fb7c,268,fn_710103fb7c,unknown,engine/reflection?,U
+0x710103fb7c,268,fn_710103fb7c,unknown,engine/reflection?,O
 0x710103fc88,852,fn_710103fc88,unknown,unknown,U
 0x710103ffdc,516,fn_710103ffdc,unknown,unknown,O
 0x71010401e0,272,fn_71010401e0,unknown,engine/reflection?,m
@@ -2728,7 +2728,7 @@ address,size,name,name_source,subsystem,status
 0x7101077360,176,lua_bind::ImportLibraryWithName,string,script/bindings,O
 0x7101077410,76,lua_bind::ReleaseAllLUALibraries,string,script/bindings,O
 0x7101077460,76,lua_bind::LogLUALibraries,string,script/bindings,O
-0x71010774b0,704,lua_bind::GetFileInfo,string,script/bindings,U
+0x71010774b0,704,lua_bind::GetFileInfo,string,script/bindings,O
 0x7101077770,224,lua_bind::ReloadLuaScripts,string,script/bindings,O
 0x7101077850,104,lua_bind::GetCurrentLanguageSuffix,string,script/bindings,O
 0x71010778c0,104,lua_bind::GetCurrentLanguage,string,script/bindings,O
@@ -3128,7 +3128,7 @@ address,size,name,name_source,subsystem,status
 0x710108eeb0,76,lua_bind::PlayCurrentEnvironmentSound,string,script/bindings,O
 0x710108ef00,328,lua_bind::RecoverMissiles,string,script/bindings,O
 0x710108f050,400,lua_bind::GetItemAmount,string,script/bindings,O
-0x710108f1e0,492,lua_bind::SetItemAmount,string,script/bindings,U
+0x710108f1e0,492,lua_bind::SetItemAmount,string,script/bindings,O
 0x710108f3d0,416,lua_bind::HasItem,string,script/bindings,O
 0x710108f570,404,lua_bind::SetItem,string,script/bindings,O
 0x710108f710,108,lua_bind::SetLoadingScreen,string,script/bindings,O
@@ -3326,7 +3326,7 @@ address,size,name,name_source,subsystem,status
 0x7101096540,344,lua_bind::ImpactPlayerRightEmmyWave,string,script/bindings,O
 0x71010966a0,348,lua_bind::ImpactPlayerLeftIce,string,script/bindings,O
 0x7101096800,344,lua_bind::ImpactPlayerRightIce,string,script/bindings,O
-0x7101096960,188,lua_bind::PowerBombFade,string,script/bindings,U
+0x7101096960,188,lua_bind::PowerBombFade,string,script/bindings,O
 0x7101096a20,60,lua_bind::SetPerformanceInfoEnabled,string,script/bindings,O
 0x7101096a60,52,lua_bind::GetPerformanceInfoEnabled,string,script/bindings,O
 0x7101096aa0,20,lua_bind::GetForcedTooltip,string,script/bindings,O
@@ -3359,7 +3359,7 @@ address,size,name,name_source,subsystem,status
 0x7101098660,344,lua_bind::CreateCompInstanceEx,string,script/bindings,O
 0x71010987c0,224,lua_bind::CreateMSCPInstanceEx,string,script/bindings,O
 0x71010988a0,1720,lua_bind::SetMenuListValues,string,script/bindings,U
-0x7101098f60,396,lua_bind::SetMenuListValue,string,script/bindings,U
+0x7101098f60,396,lua_bind::SetMenuListValue,string,script/bindings,O
 0x71010990f0,600,lua_bind::CreateHUDRoot,string,script/bindings,O
 0x7101099350,192,lua_bind::SetProperties,string,script/bindings,O
 0x7101099410,140,lua_bind::SpriteSetUseColorModeDefault,string,script/bindings,O
@@ -4355,7 +4355,7 @@ address,size,name,name_source,subsystem,status
 0x71010d87a0,180,fn_71010d87a0,unknown,game/player?,O
 0x71010d8854,1820,fn_71010d8854,unknown,game/player?,U
 0x71010d8f70,92,fn_71010d8f70,unknown,game/player?,O
-0x71010d8fcc,140,fn_71010d8fcc,unknown,game/player?,U
+0x71010d8fcc,140,fn_71010d8fcc,unknown,game/player?,O
 0x71010d9058,1180,fn_71010d9058,unknown,game/player?,U
 0x71010d94f4,120,fn_71010d94f4,unknown,game/player?,M
 0x71010d956c,204,fn_71010d956c,unknown,game/player?,O
@@ -4470,7 +4470,7 @@ address,size,name,name_source,subsystem,status
 0x71010e167c,376,fn_71010e167c,unknown,unknown,O
 0x71010e17f4,220,base::reflection::refl_GetType<CCameraComponent*>,reflection,engine/reflection,O
 0x71010e18d0,220,base::reflection::refl_GetType<CCameraComponent const*>,reflection,engine/reflection,O
-0x71010e19ac,404,fn_71010e19ac,unknown,game/components?,U
+0x71010e19ac,404,fn_71010e19ac,unknown,game/components?,O
 0x71010e1b40,56,fn_71010e1b40,unknown,unknown,O
 0x71010e1b78,60,fn_71010e1b78,unknown,unknown,O
 0x71010e1bb4,344,fn_71010e1bb4,unknown,unknown,O

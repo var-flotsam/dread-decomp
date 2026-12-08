@@ -7,7 +7,7 @@
 #include <new>
 
 #include "base/global/CRntDictionary.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkPairArrays.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -19,11 +19,11 @@
 #include "types.h"
 
 // A counted reference to a resource, set as base::core::CAssetLink's (src/base/core/CAssetLink.cpp).
-static inline void SetCountedRef(UnkCountedResource*& ref, UnkCountedResource* res) {
+static inline void SetCountedRef(base::core::CAsset*& ref, base::core::CAsset* res) {
     if (ref != res) {
         if (res)
             ++res->ref_count;
-        UnkCountedResource* old = ref;
+        base::core::CAsset* old = ref;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         ref = res;
@@ -54,7 +54,7 @@ struct UnkModelNode {
     virtual void vf_0x90();
 
     u8 pad_0x8[0x70];
-    UnkCountedResource* resource;  // 0x78
+    base::core::CAsset* resource;  // 0x78
     u8 pad_0x80[0xe8];
 };
 static_assert(sizeof(UnkModelNode) == 0x168, "UnkModelNode placeholder layout");
@@ -62,7 +62,7 @@ static_assert(sizeof(UnkModelNode) == 0x168, "UnkModelNode placeholder layout");
 struct UnkModelInstance {
     u32 flags;
     u32 field_0x4;
-    UnkCountedResource* resource;  // 0x8
+    base::core::CAsset* resource;  // 0x8
     UnkModelInstance* self;        // 0x10
     alignas(8) u8 node[sizeof(UnkModelNode)];  // 0x18: an UnkModelNode (its dynamic type unknown here)
 
@@ -80,7 +80,7 @@ using UnkInstanceSet = base::global::CRntDictionary<u64, u64>;
 // The pool's creator for these instances (like fn_7100149930, fn_71006cae2c and fn_7100a0feac for
 // its other objects): an instance named `name` drawing `resource` (also given to its node, which is
 // then updated), added to the pool's set and returned, also through `out` when given.
-UnkModelInstance* fn_710021d3d4(UnkRenderPool* pool, UnkCountedResource* resource, UnkModelInstance** out,
+UnkModelInstance* fn_710021d3d4(UnkRenderPool* pool, base::core::CAsset* resource, UnkModelInstance** out,
                                 const base::global::CStrId* name) {
     UnkInstanceSet* set = reinterpret_cast<UnkInstanceSet*>(pool);
     auto* instance = static_cast<UnkModelInstance*>(AllocateObject(sizeof(UnkModelInstance), 0x38));

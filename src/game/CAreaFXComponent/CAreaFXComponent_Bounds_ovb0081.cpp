@@ -12,8 +12,6 @@ struct UnkAreaFXPointPair_ovb0081 {
     UnkAreaFXPoint_ovb0081 second;
 };
 
-s32 fn_71007fdd80(UnkAreaFXRecord_A5_b66 record, void* target, UnkAreaFXPoint_ovb0081* out);
-
 UnkAreaFXPointPair_ovb0081 fn_71007fe090(UnkAreaFXRecord_A5_b66 record, void* a, void* b, void* c, bool* hit) {
     UnkAreaFXPointPair_ovb0081 out;
     s32 r = fn_71007fdd80(record, b, &out.first);
