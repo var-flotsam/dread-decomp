@@ -537,7 +537,7 @@ inline UnkLocal_w::UnkLocal_w(void* actor, void* arg) {
     fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), static_cast<UnkActor*>(actor), arg);
 }
 struct UnkTargetSelf_w;
-void fn_71010ffeb8(UnkTargetSelf_w* self, void* first, bool a, bool b);
+bool fn_71010ffeb8(UnkTargetSelf_w* self, void* first, bool a, bool b);
 
 struct UnkPresetObj_w {
     void** vtable;

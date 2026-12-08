@@ -195,9 +195,9 @@ address,size,name,name_source,subsystem,status
 0x7100e0a88c,336,fn_7100e0a88c,unknown,unknown,O
 0x7100e0a9dc,976,fn_7100e0a9dc,unknown,engine/reflection?,U
 0x7100e0adac,964,fn_7100e0adac,unknown,engine/reflection?,U
-0x7100e0b170,384,fn_7100e0b170,unknown,unknown,U
+0x7100e0b170,384,fn_7100e0b170,unknown,unknown,O
 0x7100e0b2f0,8,fn_7100e0b2f0,unknown,unknown,O
-0x7100e0b2f8,564,fn_7100e0b2f8,unknown,unknown,U
+0x7100e0b2f8,564,fn_7100e0b2f8,unknown,unknown,O
 0x7100e0b52c,300,fn_7100e0b52c,unknown,unknown,O
 0x7100e0b658,280,fn_7100e0b658,unknown,unknown,O
 0x7100e0b770,280,fn_7100e0b770,unknown,game/components?,O
@@ -2468,7 +2468,7 @@ address,size,name,name_source,subsystem,status
 0x7100e94428,148,fn_7100e94428,unknown,unknown,O
 0x7100e944bc,332,fn_7100e944bc,unknown,unknown,O
 0x7100e94608,284,fn_7100e94608,unknown,engine/reflection?,O
-0x7100e94724,400,fn_7100e94724,unknown,unknown,U
+0x7100e94724,400,fn_7100e94724,unknown,unknown,O
 0x7100e948b4,440,fn_7100e948b4,unknown,unknown,U
 0x7100e94a6c,932,fn_7100e94a6c,unknown,unknown,U
 0x7100e94e10,552,fn_7100e94e10,unknown,unknown,m
@@ -3146,7 +3146,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb2cc0,460,fn_7100eb2cc0,unknown,unknown,O
 0x7100eb2e8c,24,fn_7100eb2e8c,unknown,unknown,O
 0x7100eb2ea4,8,fn_7100eb2ea4,unknown,unknown,O
-0x7100eb2eac,292,fn_7100eb2eac,unknown,unknown,U
+0x7100eb2eac,292,fn_7100eb2eac,unknown,unknown,O
 0x7100eb2fd0,24,fn_7100eb2fd0,unknown,unknown,O
 0x7100eb2fe8,200,fn_7100eb2fe8,unknown,unknown,O
 0x7100eb30b0,24,fn_7100eb30b0,unknown,unknown,O
@@ -3893,7 +3893,7 @@ address,size,name,name_source,subsystem,status
 0x7100eecb08,408,fn_7100eecb08,unknown,unknown,O
 0x7100eecca0,104,fn_7100eecca0,unknown,game/world?,O
 0x7100eecd08,264,fn_7100eecd08,unknown,unknown,O
-0x7100eece10,364,fn_7100eece10,unknown,engine/reflection?,U
+0x7100eece10,364,fn_7100eece10,unknown,engine/reflection?,O
 0x7100eecf7c,236,fn_7100eecf7c,unknown,game?,O
 0x7100eed068,828,fn_7100eed068,unknown,unknown,U
 0x7100eed3a4,268,fn_7100eed3a4,unknown,game?,U

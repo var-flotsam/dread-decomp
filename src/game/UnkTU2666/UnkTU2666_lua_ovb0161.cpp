@@ -21,6 +21,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCameraComponent.h"
 #include "game/CCollisionMaterialCacheComponent.h"
+#include "game/CGameObject.h"
 #include "game/CInventoryComponent.h"
 #include "game/CLandmarkComponent.h"
 #include "game/UnkActor.h"
@@ -343,7 +344,6 @@ s32 fn_71010866b0(lua_State* L) {
 
 // ---- a camera controller by name ----
 struct UnkCameraCtrl;
-bool fn_7101043a04(UnkCameraCtrl* controller, const char* name, lua_State* L, s32 mode);
 
 namespace lua_bind {
 s32 SetCameraCtrlValue(lua_State* L) {

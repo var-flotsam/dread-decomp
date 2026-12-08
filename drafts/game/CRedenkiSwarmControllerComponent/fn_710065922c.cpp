@@ -75,7 +75,6 @@ struct UnkRedenkiCellArray_ovb0084;
 
 u8 fn_71007452a4(UnkTarget* target);
 void fn_71007456fc(UnkTarget* target, u8 value);
-base::math::Vector3 fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self);
 void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
 void fn_710065b1b0(UnkRedenkiSubLists_ovb0084* self, u32 n);
 void fn_710065a37c(UnkRedenkiFxCtrl_ovb0084* self, UnkRedenkiDart_ovb0084* member);

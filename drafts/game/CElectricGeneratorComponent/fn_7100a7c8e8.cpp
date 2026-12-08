@@ -34,7 +34,6 @@ const CStrId* fn_7100fac818(UnkSubArea* area, u32 index);
 
 struct UnkScenarioLayer_ovb0032;
 struct UnkScenarioKey_ovb0032;
-void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_ovb0032* const* key);
 
 struct UnkBreakableTarget {
     u8 pad_0x0[0x10];

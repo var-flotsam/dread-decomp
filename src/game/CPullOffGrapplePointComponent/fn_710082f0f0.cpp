@@ -1,6 +1,7 @@
 // Static initialiser of a reflected component's unit.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CPullOffGrapplePointComponent.h"
 
 using namespace unk_static_init;
 
@@ -15,7 +16,6 @@ struct UnkStatics_710082f0f0 {
 };
 extern UnkStatics_710082f0f0 g_unk_7172725048 __attribute__((visibility("hidden")));
 extern StrIdBase g_unk_7172724fd0;
-extern UnkProperty g_unk_7172724fd8;
 extern void* g_unk_7101a76fa8[];
 void fn_710082ec70(UnkProperty* p);
 void fn_710082d53c(void* p);

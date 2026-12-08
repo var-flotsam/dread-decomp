@@ -110,11 +110,11 @@ void fn_71001794d4(UnkEmitter_l1794d4* self, const base::math::Vector3& view) {
     f32 u2 = hc - nhs, v2 = nhs + hc;
     f32 u3 = nhc - nhs, v3 = hs + hc;
 
-    u32 count = self->count;
-    for (u32 i = 0; i != count; ++i) {
+    for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         UnkQuad_l1794d4* q = &out[i];
 
-        const base::math::Vector3& p = self->position.data[self->indices[i]];
+        const u32* indices = self->indices;
+        const base::math::Vector3& p = self->position.data[indices[i]];
         q->v[0].x = x0 + p.x;
         q->v[0].y = y0 + p.y;
         q->v[0].z = z0 + p.z;
@@ -128,7 +128,7 @@ void fn_71001794d4(UnkEmitter_l1794d4* self, const base::math::Vector3& view) {
         q->v[3].y = y3 + p.y;
         q->v[3].z = z3 + p.z;
 
-        u32 particle = self->indices[i];
+        u32 particle = indices[i];
         const base::math::Vector3& rgb = self->color.Get(particle);
         const f32& alpha = self->alpha.Get(particle);
         q->v[0].r = q->v[1].r = q->v[2].r = q->v[3].r = rgb.x;
@@ -136,7 +136,7 @@ void fn_71001794d4(UnkEmitter_l1794d4* self, const base::math::Vector3& view) {
         q->v[0].b = q->v[1].b = q->v[2].b = q->v[3].b = rgb.z;
         q->v[0].a = q->v[1].a = q->v[2].a = q->v[3].a = alpha;
 
-        particle = self->indices[i];
+        particle = indices[i];
         const UnkVec2f_l1794d4& off = self->uv_offset.Get(particle);
         const UnkVec2f_l1794d4& scale = self->uv_scale.Get(particle);
         q->v[0].u = (u0 - off.x) * scale.x + 0.5f;

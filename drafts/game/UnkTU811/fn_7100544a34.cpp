@@ -15,6 +15,7 @@
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
+#include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -29,7 +30,6 @@ void fn_710051d464(CBlackboard::CSection* section, UnkPropertyName* name, CStrId
 struct UnkEnumType;
 UnkEnumType* fn_710009ffd4();  // base::global::TRntString256's type
 
-extern char g_unk_71726df1a0[];
 extern const u32 g_unk_7101649db8;
 
 inline const UnkGameManagerIdTable& IdTable_l544a34() {

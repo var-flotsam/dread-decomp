@@ -3,6 +3,7 @@
 // when the entity has none. The signature is the one src/game/CHyperBeamGun.cpp calls it with.
 // The three flags are bools (only bit 0 is passed on). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CRumbleComponent.h"
 #include "game/UnkHandle.h"
 #include "game/UnkTU50.h"
 #include "types.h"
@@ -20,9 +21,6 @@ struct UnkEntityWithRumble {
     u8 pad_0x0[0x2c0];
     CRumbleComponent* rumble;
 };
-
-UnkHyperBeamEffectHandle fn_71009da8f4(CRumbleComponent* self, const UnkHyperBeamEffectDesc* desc, const CStrId* name,
-                                       u32 a, u32 b, u32 c);
 
 UnkHyperBeamEffectHandle fn_7100d7c614(UnkActor* owner, const UnkHyperBeamEffectDesc* desc, const CStrId* name,
                                        u32 a, u32 b, u32 c) {

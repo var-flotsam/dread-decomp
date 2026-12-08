@@ -38,7 +38,7 @@ address,size,name,name_source,subsystem,status
 0x7100c038b8,372,fn_7100c038b8,unknown,game?,O
 0x7100c03a2c,692,fn_7100c03a2c,unknown,engine/reflection?,U
 0x7100c03ce0,240,fn_7100c03ce0,unknown,unknown,O
-0x7100c03dd0,540,fn_7100c03dd0,unknown,game?,U
+0x7100c03dd0,540,fn_7100c03dd0,unknown,game?,O
 0x7100c03fec,100,fn_7100c03fec,unknown,unknown,O
 0x7100c04050,228,fn_7100c04050,unknown,game/components?,O
 0x7100c04134,304,fn_7100c04134,unknown,game/components?,O
@@ -4479,7 +4479,7 @@ address,size,name,name_source,subsystem,status
 0x7100c8d55c,48,CCutSceneDef::CActorDef::refl_MoveAssign,reflection,game/cutscene,O
 0x7100c8d58c,1076,fn_7100c8d58c,unknown,game/cutscene?,O
 0x7100c8d9c0,740,fn_7100c8d9c0,unknown,unknown,U
-0x7100c8dca4,320,fn_7100c8dca4,unknown,game/cutscene?,U
+0x7100c8dca4,320,fn_7100c8dca4,unknown,game/cutscene?,m
 0x7100c8dde4,592,fn_7100c8dde4,unknown,unknown,U
 0x7100c8e034,944,fn_7100c8e034,unknown,unknown,O
 0x7100c8e3e4,12,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CActorDef>>::refl_Equals,reflection,engine/reflection,O
@@ -5521,7 +5521,7 @@ address,size,name,name_source,subsystem,status
 0x7100cb7a04,380,fn_7100cb7a04,unknown,game/characters?,O
 0x7100cb7b80,428,fn_7100cb7b80,unknown,game/characters?,O
 0x7100cb7d2c,36,fn_7100cb7d2c,unknown,game/characters?,O
-0x7100cb7d50,576,fn_7100cb7d50,unknown,game/characters?,U
+0x7100cb7d50,576,fn_7100cb7d50,unknown,game/characters?,O
 0x7100cb7f90,412,CCharClassDropItemOverwriteProbabilitiesEvent_BuildDropParams,inferred,game/characters?,O
 0x7100cb812c,60,fn_7100cb812c,unknown,game/characters?,O
 0x7100cb8168,28,fn_7100cb8168,unknown,game/characters?,O

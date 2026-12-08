@@ -9,7 +9,6 @@ using base::global::CStrId;
 
 struct UnkWeakTarget;
 // As src/game/CGameManager.cpp defines it.
-void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
 
 struct UnkRegisteredLink_b0181 {
     u8 pad_0x0[0x10];

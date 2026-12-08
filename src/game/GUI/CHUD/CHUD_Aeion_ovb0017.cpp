@@ -133,8 +133,6 @@ struct UnkAeionIdList_ovb0017 {
     UnkAeionIdEntry_ovb0017* data;
     u32 count;
 };
-extern __attribute__((visibility("hidden"))) UnkAeionIdList_ovb0017 g_unk_7172a10040;
-void fn_71011df1b0();
 
 // A change to one of the Aeion ids resets the gauge; a change to ITEM_OPTIC_CAMOUFLAGE also stops
 // the energy's recovery. Returns whether it was that.

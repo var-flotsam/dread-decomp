@@ -5,6 +5,7 @@
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkTU2744.h"
 #include "types.h"
 
 struct UnkGuiRoundFrame {
@@ -79,7 +80,6 @@ struct UnkGuiPathCache {
 };
 
 CFilePathStrId fn_71011b85fc(UnkGuiPathCache* self, const base::global::CStrId* name);
-void* fn_71011b8470(UnkGuiPathCache* self, const CFilePathStrId* key);
 
 // The object cached for the path of `name` (fn_71011b85fc), loading it (fn_71011b8470) when it is
 // not cached yet; null for the empty path. `name` passes through untouched in the original (callers

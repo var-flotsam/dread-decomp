@@ -10,11 +10,6 @@
 // Signature as src/game/CEmmyWaveMovementComponent/fn_7100503068.cpp declares it.
 struct UnkObj;
 
-struct UnkSentenceSphereMovement_b46a1 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;
-};
-
 bool fn_710045c8dc(UnkSentenceSphereMovement_b46a1* self, void* a1, void* a2, void* a3, void* a4, void* a5) {
     bool result = fn_7100ac4ec0(reinterpret_cast<UnkObj*>(self), a1, a2, a3, a4, a5);
     if (result) {

@@ -323,7 +323,7 @@ address,size,name,name_source,subsystem,status
 0x7100f12f00,140,fn_7100f12f00,unknown,unknown,O
 0x7100f12f8c,524,fn_7100f12f8c,unknown,engine/reflection?,O
 0x7100f13198,384,base::reflection::refl_InitType<CPrologueMode::SState>,reflection,engine/reflection,O
-0x7100f13318,256,fn_7100f13318,unknown,engine/reflection?,U
+0x7100f13318,256,fn_7100f13318,unknown,engine/reflection?,O
 0x7100f13418,184,fn_7100f13418,unknown,engine/reflection?,O
 0x7100f134d0,44,fn_7100f134d0,unknown,engine/reflection?,O
 0x7100f134fc,28,fn_7100f134fc,unknown,engine/reflection?,O
@@ -386,7 +386,7 @@ address,size,name,name_source,subsystem,status
 0x7100f14b80,12,fn_7100f14b80,unknown,unknown,O
 0x7100f14b90,260,fn_7100f14b90,unknown,game?,U
 0x7100f14ca0,268,fn_7100f14ca0,unknown,game?,U
-0x7100f14db0,208,fn_7100f14db0,unknown,game?,U
+0x7100f14db0,208,fn_7100f14db0,unknown,game?,O
 0x7100f14e80,252,fn_7100f14e80,unknown,unknown,O
 0x7100f14f80,212,fn_7100f14f80,unknown,unknown,O
 0x7100f15054,1236,fn_7100f15054,unknown,unknown,O
@@ -3644,7 +3644,7 @@ address,size,name,name_source,subsystem,status
 0x7100f89678,416,fn_7100f89678,unknown,game?,O
 0x7100f89818,400,fn_7100f89818,unknown,game?,U
 0x7100f899a8,700,fn_7100f899a8,unknown,game?,O
-0x7100f89c64,480,fn_7100f89c64,unknown,game?,U
+0x7100f89c64,480,fn_7100f89c64,unknown,game?,O
 0x7100f89e44,404,fn_7100f89e44,unknown,game?,O
 0x7100f89fd8,376,fn_7100f89fd8,unknown,game?,O
 0x7100f8a150,364,base::reflection::refl_InitType<CEnvironmentMusicPresets const*>,reflection,engine/reflection,O
@@ -4134,7 +4134,7 @@ address,size,name,name_source,subsystem,status
 0x7100f9bf8c,504,fn_7100f9bf8c,unknown,game?,O
 0x7100f9c184,204,fn_7100f9c184,unknown,game?,O
 0x7100f9c250,112,fn_7100f9c250,unknown,game?,O
-0x7100f9c2c0,496,fn_7100f9c2c0,unknown,game?,U
+0x7100f9c2c0,496,fn_7100f9c2c0,unknown,game?,O
 0x7100f9c4b0,364,base::reflection::refl_InitType<CEnvironmentVisualPresets const*>,reflection,engine/reflection,O
 0x7100f9c61c,96,fn_7100f9c61c,unknown,game?,O
 0x7100f9c67c,12,fn_7100f9c67c,unknown,game?,O
@@ -4865,7 +4865,7 @@ address,size,name,name_source,subsystem,status
 0x7100fb9cb0,1856,lua_bind::AddPatrol,string,script/bindings,U
 0x7100fba3f0,1160,lua_bind::SetPatrolFinalNode,string,script/bindings,U
 0x7100fba880,1160,lua_bind::RemovePatrolFinalNode,string,script/bindings,U
-0x7100fbad10,404,lua_bind::SetPatrolGroupRepetitions,string,script/bindings,U
+0x7100fbad10,404,lua_bind::SetPatrolGroupRepetitions,string,script/bindings,O
 0x7100fbaeb0,1524,lua_bind::GeneratePatrolLinks,string,script/bindings,m
 0x7100fbb4b0,436,lua_bind::SetWorldGraphToEmmy,string,script/bindings,O
 0x7100fbb670,100,lua_bind::ResetEmmyPhase1Mode,string,script/bindings,O
@@ -4909,7 +4909,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbcb54,20,base::reflection::ValueOps<luaGameObject*>::MoveAssign,reflection,engine/reflection,O
 0x7100fbcb70,128,lua_lib::__gc,string,script/bindings,O
 0x7100fbcbf0,260,lua_lib::__eq,string,script/bindings,O
-0x7100fbcd00,512,lua_lib::__newindex,string,script/bindings,U
+0x7100fbcd00,512,lua_lib::__newindex,string,script/bindings,O
 0x7100fbcf00,856,lua_lib::__index,string,script/bindings,U
 0x7100fbd260,184,fn_7100fbd260,unknown,engine/reflection?,O
 0x7100fbd320,276,fn_7100fbd320,unknown,unknown,O
@@ -5279,7 +5279,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd7b44,248,fn_7100fd7b44,unknown,audio?,O
 0x7100fd7c3c,1696,fn_7100fd7c3c,unknown,audio?,U
 0x7100fd82dc,296,fn_7100fd82dc,unknown,audio?,O
-0x7100fd8404,796,fn_7100fd8404,unknown,audio?,U
+0x7100fd8404,796,fn_7100fd8404,unknown,audio?,O
 0x7100fd8720,832,fn_7100fd8720,unknown,audio?,O
 0x7100fd8a60,1336,fn_7100fd8a60,unknown,audio?,O
 0x7100fd8f98,320,fn_7100fd8f98,unknown,audio?,O

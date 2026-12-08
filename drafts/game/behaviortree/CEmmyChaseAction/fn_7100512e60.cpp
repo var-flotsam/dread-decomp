@@ -18,17 +18,16 @@
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
+#include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
 struct UnkEmmyChaseAction3_ovb0001;
-bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self);
 struct UnkEmmyAI3_ovb0001;
 struct UnkEmmy811;
 void fn_71005480dc(UnkEmmy811* self, s32 phase);
 
-extern char g_unk_71726df1a0[];
 extern UnkPropertyName g_unk_71726df1b8;
 
 // The EMMY's AI component (CEmmyAIComponent).
