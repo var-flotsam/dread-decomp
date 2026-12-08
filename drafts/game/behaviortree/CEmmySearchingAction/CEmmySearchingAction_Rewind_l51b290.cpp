@@ -1,0 +1,168 @@
+// behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): drops the search path's steps
+// after a given one and walks forward again from it, collecting each step's children for the next.
+// Names and layouts are placeholders.
+#include "base/global/CRntVector.h"
+#include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReflCast.h"
+#include "game/behaviortree/CEmmySearchingAction.h"
+#include "types.h"
+
+extern char g_unk_7101a47fd0[];
+
+struct UnkRecord_b257g;
+struct UnkChild_b257g;
+void CollectRecordChildrenAcceptedByFilter(UnkRecord_b257g* self, bool a, u32 b,
+                                           base::global::CRntVector<UnkChild_b257g*>* out);
+
+struct UnkEmmyAI_l51b290 {
+    void** vtable;
+
+    const base::reflection::CClass* vf_0x0() {
+        return reinterpret_cast<const base::reflection::CClass* (*)(UnkEmmyAI_l51b290*)>(vtable[0])(this);
+    }
+};
+
+struct UnkEmmyActor_l51b290 {
+    u8 pad_0x0[0x240];
+    UnkEmmyAI_l51b290* ai;  // 0x240
+};
+
+// One step of the path: the record it stands on and where.
+struct UnkPathStep_l51b290 {
+    void* vtable;
+    UnkRecord_b257g* record;  // 0x8
+    u64 field_0x10;
+    u32 field_0x18;
+    u32 field_0x1c;
+
+    UnkPathStep_l51b290(const UnkPathStep_l51b290& other)
+        : vtable(g_unk_7101a47fa8 + 2), record(other.record), field_0x10(other.field_0x10),
+          field_0x18(other.field_0x18), field_0x1c(other.field_0x1c) {}
+    UnkPathStep_l51b290& operator=(const UnkPathStep_l51b290& other) {
+        record = other.record;
+        field_0x10 = other.field_0x10;
+        field_0x18 = other.field_0x18;
+        field_0x1c = other.field_0x1c;
+        return *this;
+    }
+};
+
+struct UnkPathNode_l51b290 {
+    UnkPathStep_l51b290 step;
+    UnkPathNode_l51b290* next;  // 0x20
+};
+
+struct UnkPath_l51b290 {
+    void* vtable;
+    u32 count;  // 0x8
+    UnkPathNode_l51b290* head;  // 0x10
+    UnkPathNode_l51b290* tail;  // 0x18
+    base::IAllocator* allocator;  // 0x20
+
+    UnkPathStep_l51b290* At(u32 index) {
+        if (index >= count)
+            return nullptr;
+        UnkPathNode_l51b290** link = &head;
+        for (u32 left = count; left != 0; --left, --index) {
+            UnkPathNode_l51b290* node = *link;
+            if (index == 0)
+                return &node->step;
+            link = &node->next;
+        }
+        return nullptr;
+    }
+
+    void RemoveAt(u32 index) {
+        if (index >= count)
+            return;
+        UnkPathNode_l51b290* node = head;
+        if (!node)
+            return;
+        UnkPathNode_l51b290* next = node->next;
+        if (index == 0) {
+            head = next;
+        } else {
+            UnkPathNode_l51b290* prev = nullptr;
+            for (; index != 0; --index) {
+                if (!next)
+                    return;
+                prev = node;
+                node = next;
+                next = node->next;
+            }
+            prev->next = next;
+            if (node == tail)
+                tail = prev;
+        }
+        if (--count == 0) {
+            head = nullptr;
+            tail = nullptr;
+        }
+        allocator->Free(node);
+    }
+};
+
+struct UnkTempListNode_l51b290 {
+    void* value;
+    UnkTempListNode_l51b290* next;  // 0x8
+};
+
+struct UnkTempList_l51b290 {
+    void* vtable;
+    u32 count;
+    UnkTempListNode_l51b290* head;
+    UnkTempListNode_l51b290* tail;
+    base::IAllocator* allocator;
+    u32 tag;
+
+    UnkTempList_l51b290()
+        : vtable(g_unk_7101a47fd0 + 0x10), count(0), head(nullptr), tail(nullptr),
+          allocator(GetDefaultAllocator()), tag(0x13) {}
+    ~UnkTempList_l51b290() {
+        vtable = g_unk_7101a47fd0 + 0x10;
+        for (UnkTempListNode_l51b290* node = head; node;) {
+            UnkTempListNode_l51b290* next = node->next;
+            allocator->Free(node);
+            node = next;
+        }
+    }
+};
+
+struct UnkEmmySearchingAction_l51b290 {
+    u8 pad_0x0[0x18];
+    UnkEmmyActor_l51b290* actor;  // 0x18
+    u8 pad_0x20[0x12af0 - 0x20];
+    bool field_0x12af0;
+    u8 pad_0x12af1[0xf];
+    UnkPath_l51b290 path;  // 0x12b00
+};
+static_assert(__builtin_offsetof(UnkEmmySearchingAction_l51b290, path.allocator) == 0x12b20, "layout");
+
+bool fn_71005472bc(UnkEmmyAI_l51b290* ai);
+bool fn_710051bb04(UnkEmmySearchingAction_l51b290* self, UnkPathStep_l51b290* step,
+                   base::global::CRntVector<UnkChild_b257g*>* children, UnkTempList_l51b290* list, void* target,
+                   bool flag);
+
+void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
+                   const base::global::CRntVector<UnkChild_b257g*>& children, void* target) {
+    UnkEmmyAI_l51b290* ai = self->actor->ai;
+    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+        return;
+
+    self->field_0x12af0 = false;
+    UnkPathStep_l51b290 step = *self->path.At(index);
+    UnkTempList_l51b290 list;
+    u32 dropped = self->path.count - index - 1;
+    for (u32 i = 0; i < dropped; ++i)
+        self->path.RemoveAt(self->path.count - 1);
+
+    base::global::CRntVector<UnkChild_b257g*> found(children);
+    for (u32 i = 0; i < dropped; ++i) {
+        if (!fn_710051bb04(self, &step, &found, &list, target, false))
+            break;
+        step = *self->path.At(self->path.count - 1);
+        found.Clear();
+        CollectRecordChildrenAcceptedByFilter(step.record, fn_71005472bc(ai), 0, &found);
+    }
+    found.Free();
+}

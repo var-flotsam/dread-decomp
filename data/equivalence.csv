@@ -415,6 +415,7 @@ address,digest,verdict,rules,detail
 0x71006eb484,a2:7941ffe9fafe277186975da83c36ab56,inconclusive,11,only 95% of the original's instructions ran on inputs that were compared
 0x71006f09cc,a2:d0d7489ea4c0312d9e42f3bade369c2a,behaves,11,8 of 8 mutants rejected; similarity 34.5%; operations; mutants 31 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x71006f0ab4,a2:1faa46dad5d8777246a53b49c35e935a,behaves,11,8 of 8 mutants rejected; similarity 19.1%; control; mutants 27 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
+0x71006f3494,a2:3c8799e857fcf73f068c07c43ffca2f1,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71006fc4fc,a2:6e686dc67ac4e1d14810e61d46f6fae1,tested,11,tested (symbolic proof refused: events: the block at +0x0; the stores before call or barrier 2: the stores dif
 0x71006fdba4,a2:c65b8c9ec97bea5c8b2c16fbe8d44b9e,behaves,11,3 of 3 mutants rejected (a small body: every mutant that builds to other code rejected); similarity 31.7%; ope
 0x71006fe9d4,a2:2bbffeec3a8110f7a7ff5c9761f98ff8,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
@@ -424,6 +425,7 @@ address,digest,verdict,rules,detail
 0x7100703814,a2:fa100aa477a8204d41b39d7fc7a277d7,behaves,11,8 of 8 mutants rejected; similarity 4.0%; operations; mutants 48 made; 8 tried; 8 rejected; 0 unjudged; 0 same
 0x7100703fec,a2:017b138df01b53f045bdc8189ce8823f,behaves,11,8 of 8 mutants rejected; similarity 79.6%; operations; mutants 48 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100714808,a2:6beb90857e8d5902a4d203e9225305bb,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
+0x7100724408,a2:21798e259fdb8150b8b038e1ba5c4068,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100736b6c,a2:948a9e84aa6b37f04fe6899b5662664c,behaves,11,8 of 8 mutants rejected; similarity 35.4%; control; mutants 53 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
 0x71007384cc,a2:d05e66f3943ef2276b9d2536ee11896c,inconclusive,11,a run made more than 4096 accesses: not every way to alias is known
 0x71007397a0,a2:f632c3945a2858ae54036621c99d93a4,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
