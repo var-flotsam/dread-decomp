@@ -4,11 +4,11 @@
 // (fn_7100d7c828). Names and layouts are placeholders.
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTimelineComponent.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 struct UnkShotManager_b0011;
-UnkSoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant);
+base::snd::SoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant);
 
 struct UnkGun_l835c1c {
     u8 pad_0x0[0x18];

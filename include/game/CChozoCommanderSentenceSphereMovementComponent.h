@@ -5,5 +5,18 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkSentenceSphereMovement_b46a1;
+struct UnkActor;
+
+// The sentence sphere's movement component, as far as its functions read it.
+struct UnkSentenceSphereMovement_b46a1 {
+    u8 pad_0x0[0x30];
+    UnkActor* owner;
+    u8 pad_0x38[0x5dc - 0x38];
+    f32 field_0x5dc;  // the effect's scale, by +0x5e0
+    f32 field_0x5e0;
+    u8 pad_0x5e4[0x4];
+    bool activated;  // 0x5e8
+};
+static_assert(__builtin_offsetof(UnkSentenceSphereMovement_b46a1, activated) == 0x5e8, "layout");
+
 void fn_710045c5e8(UnkSentenceSphereMovement_b46a1*, u32);

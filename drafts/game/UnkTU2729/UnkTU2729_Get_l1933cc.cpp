@@ -1,0 +1,85 @@
+// From unit 2729: looks up the counted object cached for an entry's key (a chained hash map hashed by the
+// two halves of the key's 64-bit id), building and caching it on a miss, and returns a reference to it.
+// Names and layouts are placeholders.
+#include "base/core/CAsset.h"
+#include "base/global/CStrId.h"
+#include "game/CActorDef.h"
+#include "game/UnkTU2729.h"
+#include "types.h"
+
+struct UnkKey_71011934b0 {
+    u8 pad_0x0[0x30];
+    u32 id_lo;
+    u32 id_hi;
+};
+
+struct UnkCounted_71011934b0 {
+    u8 pad_0x0[0x54];
+    u32 ref_count;
+};
+
+struct UnkNode_71011934b0 {
+    UnkKey_71011934b0* key;
+    UnkCounted_71011934b0* value;
+    UnkNode_71011934b0* next;
+};
+
+struct UnkCache_71011934b0 {
+    u8 pad_0x0[0xa0];
+    u8 map[0x8];  // +0xa0
+    u32 count;    // +0xa8
+    u32 buckets;  // +0xac
+};
+
+struct UnkEntry_71011933cc {
+    u8 pad_0x0[0x8];
+    UnkKey_71011934b0* key;  // +0x8
+};
+
+// A counted reference to a cached object (returned in memory: it has a destructor).
+struct UnkRef_71011933cc {
+    UnkCounted_71011934b0* ptr;
+    UnkRef_71011933cc() { *reinterpret_cast<u64*>(&ptr) = 0; }
+    UnkRef_71011933cc(UnkCounted_71011934b0* p) {
+        if (p)
+            ++p->ref_count;
+        ptr = p;
+    }
+    UnkRef_71011933cc(const UnkRef_71011933cc& other) {
+        ptr = other.ptr;
+        if (ptr)
+            ++ptr->ref_count;
+    }
+    ~UnkRef_71011933cc() {
+        if (ptr && --ptr->ref_count == 0)
+            fn_710001737c(reinterpret_cast<base::core::CAsset*>(ptr));
+    }
+};
+
+char** fn_71011955d4(char*, u32);
+
+UnkRef_71011933cc fn_71011933cc(UnkCache_71011934b0* self, UnkEntry_71011933cc* entry) {
+    UnkKey_71011934b0* const* key = &entry->key;
+    UnkCounted_71011934b0* value = nullptr;
+    if (self->count) {
+        u32 b = ((*key)->id_lo ^ (*key)->id_hi) % self->buckets;
+        if (b < self->count) {
+            UnkNode_71011934b0* node =
+                *reinterpret_cast<UnkNode_71011934b0**>(fn_71011955d4(reinterpret_cast<char*>(self->map), b));
+            for (; node; node = node->next) {
+                if (node->key == *key) {
+                    value = node->value;
+                    break;
+                }
+            }
+        }
+    }
+    if (!value) {
+        value = fn_7100255ce8(base::global::CStrId::Empty(), key, 0);
+        if (!value)
+            return UnkRef_71011933cc();
+        fn_7101193cb4(self, value, key);
+    }
+    UnkRef_71011933cc ref(value);
+    return ref;
+}

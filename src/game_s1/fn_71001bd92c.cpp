@@ -4,7 +4,7 @@
 // id at 0x18 (fn_7100071928).
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
@@ -16,10 +16,10 @@ struct UnkMember_71001bd92c {
 };
 
 struct UnkCountedRef_71001bd92c {
-    UnkCountedResource* counted;
+    base::core::CAsset* counted;
 
     ~UnkCountedRef_71001bd92c() {
-        if (UnkCountedResource* held = counted; held && --held->ref_count == 0)
+        if (base::core::CAsset* held = counted; held && --held->ref_count == 0)
             fn_710001737c(held);
     }
 };

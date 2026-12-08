@@ -706,8 +706,6 @@ s32 ReloadLuaScripts(lua_State* L) {
 
 struct UnkEnumInfo;
 
-UnkReflValue fn_7100fbdfd0(lua_State* L, s32 index);
-
 // The value's storage: through field_0x0 when flagged or when it doesn't fit in 8 bytes, else inline.
 static inline u64 TypeSize(const CType* type) {
     return type->m_size;

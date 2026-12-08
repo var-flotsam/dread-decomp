@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkDoorLifeOwner_b56;
+struct UnkDoorLifeShield_b56;
 struct UnkAccessTarget_la70e48;
 struct CGrappleBeamGun;
 struct UnkAuraGunOwner;
@@ -33,3 +35,4 @@ extern f32 g_unk_7101a22a78;
 extern f32 g_unk_7101a22a7c;
 void fn_710031433c(UnkAccessTarget_la70e48* target, void* params);
 extern void* g_unk_7101a22c60[];
+UnkDoorLifeShield_b56* fn_710030a820(UnkDoorLifeOwner_b56* owner);

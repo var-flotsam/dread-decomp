@@ -4,7 +4,7 @@
 #include "base/global/CRntDictionary.h"
 #include "base/UnkChainedMap.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU291.h"
@@ -42,18 +42,18 @@ struct UnkResourceHolder_b0252 {
     u8 pad_0x0[8];
     u8 field_0x8;  // the map node, passed by address
     u8 pad_0x9[7];
-    UnkCountedResource* resource;  // 0x10
+    base::core::CAsset* resource;  // 0x10
     u8 pad_0x18[8];
     UnkDeletable_b0252 sub;  // 0x20
     u8 pad_0x28[0x98 - 0x28];
-    UnkCountedResource* second;  // 0x98
+    base::core::CAsset* second;  // 0x98
 };
 
-static inline void Assign(UnkCountedResource** slot, UnkCountedResource* r) {
+static inline void Assign(base::core::CAsset** slot, base::core::CAsset* r) {
     if (*slot != r) {
         if (r)
             ++r->ref_count;
-        if (UnkCountedResource* old = *slot) {
+        if (base::core::CAsset* old = *slot) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
         }
@@ -61,7 +61,7 @@ static inline void Assign(UnkCountedResource** slot, UnkCountedResource* r) {
     }
 }
 
-void* fn_7100141f1c(UnkPoolMap_b0252* map, UnkCountedResource* resource, UnkResourceHolder_b0252** out, UnkTaggedSubArg* name) {
+void* fn_7100141f1c(UnkPoolMap_b0252* map, base::core::CAsset* resource, UnkResourceHolder_b0252** out, UnkTaggedSubArg* name) {
     UnkResourceHolder_b0252* object = static_cast<UnkResourceHolder_b0252*>(AllocateObject(0x218, 0x32));
     fn_710014333c(reinterpret_cast<UnkTaggedSubObject127*>(object), name);
     void* node = nullptr;

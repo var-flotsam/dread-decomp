@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAreaFXComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
@@ -20,7 +21,6 @@ struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
 struct UnkEntry;
 
-extern CStrId g_unk_7172721530 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172721538[] __attribute__((visibility("hidden")));
 
 // A vector copied a component at a time.

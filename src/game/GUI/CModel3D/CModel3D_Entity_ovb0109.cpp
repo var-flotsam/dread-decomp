@@ -9,7 +9,7 @@
 //   state the id table names at +0x1d78).
 // Names and layouts are placeholders.
 #include "../../../game_s2/UnkSpitSend.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -43,8 +43,10 @@ struct UnkCls_710117af10;
 
 // The character class with this name.
 UnkSpawnDefRef_b52 fn_7100e051b4(UnkActorDefFactory* factory, const CStrId* name);
-// Applies a character class to the model.
-void fn_71011f3f88(UnkCountedResource* char_class);
+class CActorComponentDef;
+
+// Adds a model-updater component definition to a character class and returns it.
+CActorComponentDef* fn_71011f3f88(base::core::CAsset* char_class);
 // The entity the game manager creates under `name` from a character class.
 void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class, bool flag);
 // Steps of the entity's set-up and update.
@@ -143,7 +145,7 @@ static inline u64 Hash(const CStrId& id) {
 void fn_71011f3cfc(UnkGuiModel3D_ovb0109* self) {
     self->vtable = g_unk_7101cb6608 + 0x10;
     self->idle_event.Reset();
-    if (UnkCountedResource* p = self->char_class.ptr) {
+    if (base::core::CAsset* p = self->char_class.ptr) {
         if (--p->ref_count == 0)
             fn_710001737c(p);
     }

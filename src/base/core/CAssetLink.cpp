@@ -3,7 +3,7 @@
 // resource the pair resolves to (base/UnkStrIdPathPair.h's base::core::CAssetLink). Assigning new
 // ids resolves the resource again through the resource registry. Names are placeholders.
 #include "base/UnkAssetResRef.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "game/UnkTU27.h"

@@ -3,6 +3,7 @@
 #include "base/UnkIdKindKey.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2702.h"
 #include "types.h"
 
 float sqrtf(float);
@@ -37,8 +38,6 @@ struct UnkPathAI_ovb0146 {
     UnkPathShape_ovb0146* shape;  // 0x1610
 };
 static_assert(__builtin_offsetof(UnkPathAI_ovb0146, shape) == 0x1610, "UnkPathAI_ovb0146 layout");
-
-void fn_7101110330(UnkPathList_ovb0146* list, f32 step);
 
 static inline void SetEnd(UnkPathNode_ovb0146* n, const f32* p) {
     n->end[0] = p[0];

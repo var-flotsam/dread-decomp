@@ -7,7 +7,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 extern "C" int __cxa_guard_acquire(u64* guard);
@@ -27,7 +27,7 @@ struct UnkSoundBlock_fca550 {
 };
 
 // What a handle names while its block still has the handle's serial; null otherwise.
-static inline void* HandleObject_fca550(const UnkSoundHandle& handle) {
+static inline void* HandleObject_fca550(const base::snd::SoundHandle& handle) {
     const UnkSoundBlock_fca550* block = reinterpret_cast<const UnkSoundBlock_fca550*>(handle.ref);
     if (block && handle.serial != -1 && block->serial == handle.serial)
         return block->object;
@@ -35,8 +35,8 @@ static inline void* HandleObject_fca550(const UnkSoundHandle& handle) {
 }
 
 struct UnkSoundMapEntry_fca550 {
-    UnkSoundHandle sound;
-    UnkSoundHandle field_0x10;
+    base::snd::SoundHandle sound;
+    base::snd::SoundHandle field_0x10;
 };
 
 // A map of entries with a parallel key array.
@@ -92,7 +92,7 @@ u64* fn_71000d3b38(base::global::CRntVector<u64>* array, u32 index);
 void fn_7100fca550(UnkSoundMap_fca550* self, bool all) {
     if (all) {
         for (UnkSoundMapEntry_fca550& entry : *self) {
-            UnkSoundHandle second = entry.field_0x10;
+            base::snd::SoundHandle second = entry.field_0x10;
             if (void* sound = HandleObject_fca550(entry.sound))
                 fn_7100105034(sound);
             if (void* object = HandleObject_fca550(second))

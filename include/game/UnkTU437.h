@@ -27,3 +27,4 @@ base::UnkRefPtrMember fn_7100353be8(void* self);  // Returned in memory (x8): a 
 void fn_710034f54c(void* object, u32 id, UnkBeamVec_ovb0138* dir);
 bool fn_710034f8dc(UnkAimComponent_34f8dc* self);
 base::reflection::ReflectedObject* fn_710034dd54(void* object);
+u32 fn_710034f544(char* p0);

@@ -8,7 +8,7 @@
 #include "game/UnkTU284.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -17,12 +17,12 @@ void fn_7100208fa4(UnkXformNode* self, const base::math::Vector3* v);
 
 // As src/game/CAutsniperShootAttack/CAutsniperShootAttack_Modes_ovb0122.cpp spells them.
 struct UnkSound;
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSound* sound;
     s64 serial;
 };
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c590(UnkEntityWithSound* self, void* a);
+base::snd::SoundHandle fn_7100d7c590(UnkEntityWithSound* self, void* a);
 
 // The charge sound's id.
 extern u8 g_unk_71726bf830[] __attribute__((visibility("hidden")));
@@ -89,15 +89,15 @@ struct UnkSniperShootAttack_l3d6348 {
 };
 static_assert(__builtin_offsetof(UnkSniperShootAttack_l3d6348, timer) == 0x90, "layout");
 
-static inline UnkSoundHandle ChargeSound(UnkSniperShootAttack_l3d6348* self) {
+static inline base::snd::SoundHandle ChargeSound(UnkSniperShootAttack_l3d6348* self) {
     return fn_7100d7c590(reinterpret_cast<UnkEntityWithSound*>(self->owner), g_unk_71726bf830);
 }
 
-static inline bool Playing(const UnkSoundHandle& h) {
+static inline bool Playing(const base::snd::SoundHandle& h) {
     return h.ref && h.serial != -1 && h.ref->serial == h.serial && h.ref->sound;
 }
 
-static inline UnkInterp_7100105d34* Get(const UnkSoundHandle& h) {
+static inline UnkInterp_7100105d34* Get(const base::snd::SoundHandle& h) {
     if (h.ref && h.serial != -1 && h.ref->serial == h.serial)
         return reinterpret_cast<UnkInterp_7100105d34*>(h.ref->sound);
     return nullptr;

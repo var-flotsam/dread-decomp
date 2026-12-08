@@ -1,10 +1,10 @@
 // UnkTU2626: removes the entry of a sound from a list of sound handles with a parallel array of values
 // (swap with the last entry). Names and layouts are placeholders.
-#include "game/UnkSoundRef.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundSlot.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
-static inline UnkSound* GetSound_lfce47c(const UnkSoundHandle* handle) {
+static inline UnkSound* GetSound_lfce47c(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -12,7 +12,7 @@ static inline UnkSound* GetSound_lfce47c(const UnkSoundHandle* handle) {
 
 struct UnkSoundList_lfce47c {
     u8 pad_0x0[8];
-    UnkSoundHandle* handles;
+    base::snd::SoundHandle* handles;
     void** values;
     u32 count;
 
@@ -23,9 +23,9 @@ static_assert(__builtin_offsetof(UnkSoundList_lfce47c, count) == 0x18, "layout")
 void UnkSoundList_lfce47c::Remove(UnkSound* sound) {
     if (!sound || !count)
         return;
-    UnkSoundHandle* end = handles + count;
-    UnkSoundHandle* found = end;
-    for (UnkSoundHandle* handle = handles; handle != end; handle++) {
+    base::snd::SoundHandle* end = handles + count;
+    base::snd::SoundHandle* found = end;
+    for (base::snd::SoundHandle* handle = handles; handle != end; handle++) {
         if (GetSound_lfce47c(handle) == sound) {
             found = handle;
             break;
@@ -34,7 +34,7 @@ void UnkSoundList_lfce47c::Remove(UnkSound* sound) {
     if (found == end)
         return;
     void* value = values[(u32)(found - handles)];
-    UnkSoundHandle* slot = handles;
+    base::snd::SoundHandle* slot = handles;
     u64 i = 0;
     for (; i != count; i++, slot++) {
         if (values[i] == value)

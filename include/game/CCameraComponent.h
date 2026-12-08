@@ -1,12 +1,16 @@
 #pragma once
 
-// CCameraComponent: functions of this translation unit that other files call (tools/tu_map.py unit 2691,
+// CCameraComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2691,
 // 0x71010df6c0-0x71010e7f8c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct PropertyBag;
+struct UnkBagPair;
+struct UnkReceiver;
+struct UnkStateList_71010e2278;
 struct UnkCamComp2_ovb5;
 struct UnkCamEntry_ovb5;
 struct UnkCameraCtrl;
@@ -17,3 +21,9 @@ void fn_71010e4168(void* holder, const base::global::CStrId* id, bool flag);
 void fn_71010e4a80(void* self, base::global::CStrId* id);
 void fn_71010e46cc(void* object, bool value);
 const base::reflection::CType* fn_71010df6c0();
+void fn_71010e7a04(UnkStateList_71010e2278* list, u32 n);
+extern char g_unk_7101cb1390[];
+extern char g_unk_7101cb1510[];
+extern char g_unk_7101cb1530[];
+extern char g_unk_7172a045f0[] __attribute__((visibility("hidden")));
+void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a, const UnkBagPair& b);

@@ -70,7 +70,7 @@ struct UnkLightPath_ovb0061 {
     base::core::CAssetLink value;
     ~UnkLightPath_ovb0061() {
         fn_7100027044(&value);
-        if (UnkCountedResource* r = value.resource) {
+        if (base::core::CAsset* r = value.resource) {
             if (--r->ref_count == 0)
                 fn_710001737c(r);
         }

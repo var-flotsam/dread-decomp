@@ -3,7 +3,6 @@
 // destructor. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
@@ -42,26 +41,26 @@ struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
     }
 };
 
-// A counted reference to a resource (base/UnkCountedResource.h); moves copy it.
+// A counted reference to a resource (base/core/CAsset.h); moves copy it.
 struct UnkSmartLinkRef_ovb0128 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkSmartLinkRef_ovb0128() : ptr(nullptr) {}
     UnkSmartLinkRef_ovb0128(const UnkSmartLinkRef_ovb0128& other) : ptr(nullptr) {
-        if (UnkCountedResource* p = other.ptr)
+        if (base::core::CAsset* p = other.ptr)
             Assign(p);
     }
     ~UnkSmartLinkRef_ovb0128() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }
     }
 
     // Takes a reference to p (not null), dropping the held one.
-    void Assign(UnkCountedResource* p) {
+    void Assign(base::core::CAsset* p) {
         ++p->ref_count;
-        if (UnkCountedResource* old = ptr) {
+        if (base::core::CAsset* old = ptr) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
         }

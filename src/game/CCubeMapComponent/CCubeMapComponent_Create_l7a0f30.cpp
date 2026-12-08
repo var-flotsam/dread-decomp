@@ -1,7 +1,7 @@
 // Unit 1207 (CCubeMapComponent): creates a 0x130-byte scene object (constructor fn_710014194c), prepares
 // its node, hands it the resource (also to its node, which is then updated) and enters it in the pool's
 // chained hash map. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "types.h"
 
@@ -30,13 +30,13 @@ struct UnkCubeMapNode_l7a0f30 {
 
 // A counted resource reference.
 struct UnkResRef_l7a0f30 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
-    void Set(UnkCountedResource* p) {
+    void Set(base::core::CAsset* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -67,7 +67,7 @@ void fn_71001f37b0(UnkCubeMapNode_l7a0f30* node);
 // The scene objects by themselves.
 using UnkCubeMapMap_l7a0f30 = base::global::CRntDictionary<UnkCubeMapObject_l7a0f30*, UnkCubeMapObject_l7a0f30*>;
 
-UnkCubeMapObject_l7a0f30* fn_71007a0f30(UnkCubeMapMap_l7a0f30* map, UnkCountedResource* resource,
+UnkCubeMapObject_l7a0f30* fn_71007a0f30(UnkCubeMapMap_l7a0f30* map, base::core::CAsset* resource,
                                         UnkCubeMapObject_l7a0f30** out, UnkWidgetArg* arg) {
     auto* obj = static_cast<UnkCubeMapObject_l7a0f30*>(AllocateObject(sizeof(UnkCubeMapObject_l7a0f30), 0x38));
     fn_710014194c(reinterpret_cast<UnkTaggedObject_l14194c*>(obj), arg);

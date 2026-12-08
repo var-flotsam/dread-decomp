@@ -5,7 +5,7 @@
 #include "game/UnkTU1728.h"
 #include "types.h"
 #include <new>
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkOwnedList.h"
 
@@ -101,22 +101,22 @@ struct UnkRawVec_b0246 {
 };
 
 struct UnkCountedRef_b0246 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkCountedRef_b0246(UnkCountedRef_b0246&& other) {
         ptr = nullptr;
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
         }
     }
     ~UnkCountedRef_b0246() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }

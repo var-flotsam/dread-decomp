@@ -3,7 +3,7 @@
 // programs. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -54,7 +54,7 @@ static inline void Append(CRntVector<UnkResRef>& vector, const UnkResRef& value)
 }
 
 // The resource if it is a render resource (msapi::res::CRenderRes), else null.
-static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
+static inline base::core::CAsset* AsRenderRes(base::core::CAsset* res) {
     if (!res)
         return nullptr;
     const base::reflection::ReflectedObject* obj = reinterpret_cast<const base::reflection::ReflectedObject*>(res);

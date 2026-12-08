@@ -7,14 +7,14 @@
 #include "base/snd/UnkSound.h"
 #include "game/UnkTU811.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::CFilePathStrId;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726e2010;
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726e2028;
@@ -26,17 +26,17 @@ struct UnkSoundRefView_l5596c4 {
     s64 serial;
 };
 
-static inline UnkSound* Playing(const UnkSoundHandle& handle) {
+static inline UnkSound* Playing(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_l5596c4* ref = reinterpret_cast<const UnkSoundRefView_l5596c4*>(handle.ref);
     if (ref && ref->serial == handle.serial && handle.serial != -1)
         return ref->sound;
     return nullptr;
 }
 
-static inline bool IsPlaying(const UnkSoundHandle& handle) { return Playing(handle) != nullptr; }
+static inline bool IsPlaying(const base::snd::SoundHandle& handle) { return Playing(handle) != nullptr; }
 
 // Fades the sound out if it is playing; says whether it was.
-static inline bool FadeOut(const UnkSoundHandle& handle) {
+static inline bool FadeOut(const base::snd::SoundHandle& handle) {
     if (UnkSound* sound = Playing(handle)) {
         fn_7100105a80(sound, 0.2f, 0.0f);
         return true;
@@ -82,13 +82,13 @@ struct UnkEmmyAI_l5596c4 {
     bool field_0x14c59;
     bool loud;  // 0x14c5a
     u8 pad_0x14c5b[0x294e8 - 0x14c5b];
-    UnkSoundHandle sounds[3];  // 0x294e8
+    base::snd::SoundHandle sounds[3];  // 0x294e8
     u8 pad_0x29518[0x29ee0 - 0x29518];
     UnkEmmySoundConfig_l5596c4* config;  // 0x29ee0
 };
 static_assert(__builtin_offsetof(UnkEmmyAI_l5596c4, config) == 0x29ee0, "layout");
 
-static inline UnkSoundHandle Play(UnkEmmyAI_l5596c4* self, UnkSoundDesc* desc) {
+static inline base::snd::SoundHandle Play(UnkEmmyAI_l5596c4* self, UnkSoundDesc* desc) {
     return fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->entity), desc,
                          const_cast<CStrId*>(&g_empty_str_id), false, true, true);
 }

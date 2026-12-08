@@ -17,14 +17,14 @@ struct UnkMgr;
 struct UnkPathNode_CEntity_2;
 struct UnkPlayingHandle_ovb0074;
 struct UnkSoundDesc_ovb0074;
-struct UnkSoundHandle;
+namespace base::snd { struct SoundHandle; }
 struct UnkSoundMgr;
 struct UnkSoundRequest_b50;
 struct UnkSoundSystemPlayView_ovb0074;
 void fn_710010808c(UnkSoundMgr* self, UnkPathNode_CEntity_2* node);  // Takes a path.
 void fn_7100108094(UnkSoundMgr* self, UnkPathNode_CEntity_2* node);  // Releases a path.
 void fn_710010806c(UnkSoundMgr* self, f32 amount);
-UnkSoundHandle fn_71001080b0(UnkSoundMgr* mgr, const UnkSoundRequest_b50* request);
+base::snd::SoundHandle fn_71001080b0(UnkSoundMgr* mgr, const UnkSoundRequest_b50* request);
 UnkPlayingHandle_ovb0074 CSoundSystem_PlayOrRestartSound(UnkSoundSystemPlayView_ovb0074* self, UnkSoundDesc_ovb0074* desc);
 void fn_7100108a98(UnkSoundMgr* mgr, u64 handle, bool flag, f32 value);
 void fn_7100108b0c(UnkSoundMgr* self, u32 kind, f32 time);
@@ -42,3 +42,4 @@ void fn_7100108c94(UnkSoundMgr* self, const base::global::CFilePathStrId* path);
 void fn_7100108b34(UnkSoundMgr* self, u32 group, bool on, f32 fade);
 void fn_7100108030(UnkSoundSystem_b65a1* self, bool a, bool b);
 void fn_7100108b1c(UnkSoundMgr* manager);
+void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);

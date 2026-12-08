@@ -3817,7 +3817,7 @@ address,size,name,name_source,subsystem,status
 0x7100695900,1144,fn_7100695900,unknown,game/ai?,U
 0x7100695d78,492,fn_7100695d78,unknown,game/ai?,U
 0x7100695f64,292,fn_7100695f64,unknown,game/ai?,O
-0x7100696088,464,fn_7100696088,unknown,game/ai?,U
+0x7100696088,464,fn_7100696088,unknown,game/ai?,O
 0x7100696258,792,CScorpiusAIComponent_MovePoisonousGasAttackToListFront,inferred,game/ai?,O
 0x7100696570,352,fn_7100696570,unknown,game/ai?,U
 0x71006966d0,692,fn_71006966d0,unknown,game/ai?,U
@@ -4036,10 +4036,10 @@ address,size,name,name_source,subsystem,status
 0x710069f728,516,fn_710069f728,unknown,game/ai?,O
 0x710069f92c,356,fn_710069f92c,unknown,game/ai?,O
 0x710069fa90,356,fn_710069fa90,unknown,game/ai?,U
-0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,U
+0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,O
 0x710069fe28,508,fn_710069fe28,unknown,game/ai?,U
 0x71006a0024,468,fn_71006a0024,unknown,game/ai?,U
-0x71006a01f8,444,fn_71006a01f8,unknown,game/ai?,U
+0x71006a01f8,444,fn_71006a01f8,unknown,game/ai?,O
 0x71006a03b4,4,fn_71006a03b4,unknown,game/ai?,O
 0x71006a03b8,200,fn_71006a03b8,unknown,game/ai?,O
 0x71006a0480,172,fn_71006a0480,unknown,game/ai?,U
@@ -4684,7 +4684,7 @@ address,size,name,name_source,subsystem,status
 0x71006c0b98,672,fn_71006c0b98,unknown,game/ai?,U
 0x71006c0e38,524,fn_71006c0e38,unknown,game/ai?,O
 0x71006c1044,196,CSluggerSpitAttack_CanStart,inferred,game/ai?,O
-0x71006c1108,480,fn_71006c1108,unknown,game/ai?,U
+0x71006c1108,480,fn_71006c1108,unknown,game/ai?,O
 0x71006c12e8,1960,fn_71006c12e8,unknown,game/ai?,U
 0x71006c1a90,372,fn_71006c1a90,unknown,game/ai?,U
 0x71006c1c04,1224,fn_71006c1c04,unknown,game/ai?,U
@@ -4694,7 +4694,7 @@ address,size,name,name_source,subsystem,status
 0x71006c26fc,2980,fn_71006c26fc,unknown,game/ai?,O
 0x71006c32a0,904,fn_71006c32a0,unknown,game/ai?,U
 0x71006c3628,628,fn_71006c3628,unknown,game/ai?,U
-0x71006c389c,304,fn_71006c389c,unknown,game/ai?,U
+0x71006c389c,304,fn_71006c389c,unknown,game/ai?,O
 0x71006c39cc,124,CSluggerSpitAttack_Reset,inferred,game/ai?,O
 0x71006c3a48,28,fn_71006c3a48,unknown,game/ai?,O
 0x71006c3a64,252,fn_71006c3a64,unknown,game/ai?,O

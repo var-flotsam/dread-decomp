@@ -8,6 +8,7 @@
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkPath442.h"
+#include "game/UnkTU361.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU376.h"
 #include "types.h"
@@ -15,7 +16,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-void fn_71002874bc(void* self);
 // Constructs a hit from a cell, a side and a point.
 void fn_71002875d8(UnkNavMeshHit* self, u16 cell, u8 side, const CVector2D* at);
 

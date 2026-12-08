@@ -9,7 +9,7 @@
 #include "base/core/CAssetLink.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 struct WeakHandle;
@@ -39,7 +39,7 @@ public:
     bool spawning = false;  // 0x60: whether the drop is still being pushed out by its spawn (the name is inferred, from the tunable's fSpawnSpeedFactor and fMaxSpawnVelocity that limit the push)
     base::math::CVector3D spawn_direction = {};  // 0x64: the direction of the spawn push (the name is inferred)
     f32 spawn_distance_left = 0.0f;  // 0x70: the distance the spawn push has still to cover (the name is inferred)
-    UnkSoundHandle move_sound;  // 0x78: the sound played while the drop moves (the name is inferred)
+    base::snd::SoundHandle move_sound;  // 0x78: the sound played while the drop moves (the name is inferred)
     base::core::CAssetLink move_sound_path;  // 0x88: the id and file path of move_sound, with the resource it resolves to (the name is inferred)
     WeakHandle* pickable;  // 0xa0: a weak handle on the owner's pickable component (the name is inferred)
 };

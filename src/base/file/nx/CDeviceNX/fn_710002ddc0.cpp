@@ -6,7 +6,6 @@
 // array at 0x68, above a base whose destructor is fn_7100016f88: fn_710026cd30, fn_710026cdcc.
 // And a class (vtable unk_7101a1e4d8) with the id at 8 and an allocator-owned block at 0x30,
 // above a base whose destructor is fn_710002384c: fn_71001a98dc, fn_71001a9978.
-#include "base/UnkCountedResource.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
@@ -146,12 +145,12 @@ extern char unk_7101a1e2c8[];
 struct UnkCountedId_710019e8c0 {
     char* vtable;
     base::UnkStrIdMember id;
-    UnkCountedResource* counted;
+    base::core::CAsset* counted;
 };
 
 void fn_710019e8c0(UnkCountedId_710019e8c0* self) {
     self->vtable = unk_7101a1e2c8 + 0x10;
-    if (UnkCountedResource* counted = self->counted) {
+    if (base::core::CAsset* counted = self->counted) {
         if (--counted->ref_count == 0)
             fn_710001737c(counted);
     }

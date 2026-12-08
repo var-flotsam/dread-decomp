@@ -26,7 +26,7 @@
 #include "game/UnkTU315.h"
 #include "game/UnkTU437.h"
 #include "game/sound/CSoundManager.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -70,7 +70,7 @@ static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x6c8) == 0x6c8, "U
 static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x1238) == 0x1238, "UnkShotManager_b0011 layout");
 static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x1260) == 0x1260, "UnkShotManager_b0011 layout");
 
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 
 struct UnkPlayer;
 struct UnkActor;
@@ -81,13 +81,13 @@ void fn_7101025560(UnkDropTarget* self, const UnkStrIdPathPair* ids, f32 blend, 
 
 // The player's sound calls (src/game/CEntity_2.cpp) and the drop manager's, as called here: with a
 // flag last and the handle returned.
-using UnkPlayFn_b0011 = UnkSoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, bool);
-using UnkPlayAtFn_b0011 = UnkSoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
-using UnkDropPlayAtFn_b0011 = UnkSoundHandle (*)(UnkDropTarget*, const UnkStrIdPathPair*, void*, void*, u32);
+using UnkPlayFn_b0011 = base::snd::SoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, bool);
+using UnkPlayAtFn_b0011 = base::snd::SoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
+using UnkDropPlayAtFn_b0011 = base::snd::SoundHandle (*)(UnkDropTarget*, const UnkStrIdPathPair*, void*, void*, u32);
 
 // Plays the sound of a shot type and variant at `source` through the player, or through the drop
 // manager when there is no player; the empty handle when the sound has no id or path.
-UnkSoundHandle fn_7100ed6910(UnkShotManager_b0011* self, void* source, u32 type, u32 variant, u32 flags) {
+base::snd::SoundHandle fn_7100ed6910(UnkShotManager_b0011* self, void* source, u32 type, u32 variant, u32 flags) {
     UnkShotSound_b0011& sound = self->field_0x6c8[type][variant];
     if (sound.ids.id.data == &g_string_pool->empty || !self->HasPath(type, variant))
         return g_unk_7108b6c460;
@@ -99,7 +99,7 @@ UnkSoundHandle fn_7100ed6910(UnkShotManager_b0011* self, void* source, u32 type,
 }
 
 // The same without a source.
-UnkSoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant) {
+base::snd::SoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant) {
     UnkShotSound_b0011& sound = self->field_0x6c8[type][variant];
     if (sound.ids.id.data == &g_string_pool->empty || !self->HasPath(type, variant))
         return g_unk_7108b6c460;

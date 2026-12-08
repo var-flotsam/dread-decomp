@@ -1,6 +1,6 @@
 // The minimap manager's unit (CMinimapManager, CTunableMinimapManager): the owner's destructor, the
 // constructor (fn_7100e8c114) undone member by member in reverse. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
@@ -154,8 +154,8 @@ struct UnkMinimapManager_e8cbdc {
     void** vtable;
     CRntVector<void*> field_0x8;  // the base class's member
     u8 unk_0x30[0x30];
-    UnkCountedResource* field_0x60;
-    UnkCountedResource* field_0x68;
+    base::core::CAsset* field_0x60;
+    base::core::CAsset* field_0x68;
     UnkMinimapArrays_e8cbdc field_0x70;
     u8 unk_0x98[0x78];
     CStrId field_0x110;
@@ -282,10 +282,10 @@ void fn_7100e8cbdc(UnkMinimapManager_e8cbdc* self) {
     self->field_0x110.~CStrId();
     fn_7100eb346c(reinterpret_cast<UnkResIdTable*>(&self->field_0x70));
     self->field_0x70.FreeArrays();
-    if (UnkCountedResource* p = self->field_0x68)
+    if (base::core::CAsset* p = self->field_0x68)
         if (--p->ref_count == 0)
             fn_710001737c(p);
-    if (UnkCountedResource* p = self->field_0x60)
+    if (base::core::CAsset* p = self->field_0x60)
         if (--p->ref_count == 0)
             fn_710001737c(p);
 

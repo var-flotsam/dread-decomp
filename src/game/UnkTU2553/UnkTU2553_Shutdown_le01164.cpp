@@ -132,7 +132,8 @@ static inline void* MusicManager() {
     return manager;
 }
 
-void fn_7100e01164(UnkGameManager* self) {
+// `flag` is passed by every caller and never read here.
+void fn_7100e01164(UnkGameManager* self, bool flag) {
     UnkGameManagerShutdownView* view = reinterpret_cast<UnkGameManagerShutdownView*>(self);
     fn_71011aa820(Instance(g_unk_71726b0cd8, 0x1e8, fn_71011a870c));
     fn_7100219210(reinterpret_cast<char*>(g_unk_7101d47300));

@@ -2,7 +2,7 @@
 // releases its ids), the objects of the vector at +0xa0, drops the counted resource at +0x118,
 // frees the two key/value tables at +0xc8 and +0xf0, then the keyed table and the object at +0x70,
 // and runs the base destructor. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
@@ -37,7 +37,7 @@ struct UnkTreeOwner_b0249 {
     base::global::CRntVector<UnkPolymorphic_b0249*> list;  // 0xa0
     UnkPlainPair_b0249 pair_a;    // 0xc8
     UnkPlainPair_b0249 pair_b;    // 0xf0
-    UnkCountedResource* resource; // 0x118
+    base::core::CAsset* resource; // 0x118
 };
 
 void fn_71002df74c(UnkTreeOwner_b0249* self);
@@ -64,7 +64,7 @@ void fn_71002d52f0(UnkTreeOwner_b0249* self) {
                 (*p)->Delete();
     }
     self->list.count = 0;
-    if (UnkCountedResource* r = self->resource) {
+    if (base::core::CAsset* r = self->resource) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }

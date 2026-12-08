@@ -13,6 +13,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
+#include "game/animtree/CAnimTreeControl.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -31,7 +32,6 @@ struct UnkLegNode {
     u8 pad_0x8[0x8];
     UnkLegNodeInfo* field_0x10;
 };
-void fn_71002d60c4(UnkLegNode* self, f32 weight);
 
 // The current mode (+0x2d08): its kind at +0x10 (0xf when there is none).
 struct UnkSamusMode {

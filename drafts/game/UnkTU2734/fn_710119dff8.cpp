@@ -2,7 +2,7 @@
 // there already: a node with as many pooled actor slots as the definition asks for, then (with `recurse`) the
 // definitions its children name. Names and layouts are placeholders.
 #include "UnkLeftoverReg.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -22,7 +22,7 @@ struct UnkPowerUpLifeEntry_b52;
 struct UnkPoolOwner_b0231;
 UnkPowerUpLifeEntry_b52* fn_710119e5b8(UnkUnusedArg_b49, UnkPoolOwner_b0231* owner);
 base::reflection::ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
-void fn_710119dff8(UnkSubAreaGuiCache* self, UnkCountedResource* def, bool flag);
+void fn_710119dff8(UnkSubAreaGuiCache* self, base::core::CAsset* def, bool flag);
 
 namespace {
 
@@ -141,7 +141,7 @@ struct UnkGuiDef_l19dff8 {
 
 }  // namespace
 
-void fn_710119dff8(UnkSubAreaGuiCache* cache, UnkCountedResource* resource, bool recurse) {
+void fn_710119dff8(UnkSubAreaGuiCache* cache, base::core::CAsset* resource, bool recurse) {
     UnkGuiCache_l19dff8* self = reinterpret_cast<UnkGuiCache_l19dff8*>(cache);
     UnkGuiDef_l19dff8* def = reinterpret_cast<UnkGuiDef_l19dff8*>(resource);
     if (self->Contains(&def->key))
@@ -165,7 +165,7 @@ void fn_710119dff8(UnkSubAreaGuiCache* cache, UnkCountedResource* resource, bool
             if (self->Contains(it))
                 continue;
             if (base::reflection::ReflectedObject* child = fn_7101193ee0(g_unk_71726a0220, it))
-                fn_710119dff8(cache, reinterpret_cast<UnkCountedResource*>(child), true);
+                fn_710119dff8(cache, reinterpret_cast<base::core::CAsset*>(child), true);
         }
     }
 }

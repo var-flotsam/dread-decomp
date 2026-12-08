@@ -1,7 +1,7 @@
 // Unit 1728 (timeline motion): destroys a timeline set. Its keyed parts are cleared first, then its
 // members are released last to first: the tracks, the owned objects, the shared part, the keyed parts'
 // arrays, the key list, the resource and the name. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -14,7 +14,7 @@ using base::global::CRntVector;
 
 struct UnkRecord120;
 
-static inline void ReleaseResource(UnkCountedResource* resource) {
+static inline void ReleaseResource(base::core::CAsset* resource) {
     if (resource && --resource->ref_count == 0)
         fn_710001737c(resource);
 }
@@ -30,7 +30,7 @@ struct UnkTimelineTrack_lb8a7d0 {
     u64 field_0x0;
     CRntVector<u32> field_0x8;
     CRntVector<u32> field_0x30;
-    UnkCountedResource* resource;  // +0x58
+    base::core::CAsset* resource;  // +0x58
 
     ~UnkTimelineTrack_lb8a7d0() {
         ReleaseResource(resource);
@@ -54,7 +54,7 @@ struct UnkTimelineSet_lb8a7d0 {
     u8 pad_0x0[0x38];
     base::UnkStrIdMember name;               // +0x38
     u8 pad_0x40[0x10];
-    UnkCountedResource* resource;            // +0x50
+    base::core::CAsset* resource;            // +0x50
     CRntVector<u32> keys;                    // +0x58
     UnkTimelineParts_lb8a7d0 parts;          // +0x80
     u8 shared_part[0xc8];                    // +0xa8

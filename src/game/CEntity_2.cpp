@@ -26,7 +26,7 @@
 #include "game/UnkTU63.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCollider.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
 
@@ -74,7 +74,7 @@ void fn_7100d7b394(UnkEntityComponents* self, void* a) {
 
 // Forwarders to the entity's sound component (+0x2b8) and rumble component (+0x2c0): each returns the
 // component's handle, or the empty handle when the entity has no such component.
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 struct UnkHandleTarget;
 
 struct UnkEntitySoundComponent;
@@ -86,28 +86,28 @@ struct UnkEntityWithSound {
     CRumbleComponent* rumble;
 };
 
-UnkSoundHandle fn_710071c080(UnkEntitySoundComponent* self, void* a, void* b, void* c, void* d);
-UnkSoundHandle fn_710071a8d0(UnkEntitySoundComponent* self, void* a, void* b, bool c, bool d, bool e);
-UnkSoundHandle fn_710071ce1c(UnkEntitySoundComponent* self, void* a, void* b, void* c);
+base::snd::SoundHandle fn_710071c080(UnkEntitySoundComponent* self, void* a, void* b, void* c, void* d);
+base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_710071ce1c(UnkEntitySoundComponent* self, void* a, void* b, void* c);
 UnkHandle fn_71009db0f4(CRumbleComponent* self, void* a, void* b, bool c, bool d, bool e);
 UnkHandle fn_71009db2e0(CRumbleComponent* self, void* a, bool b, bool c, bool d);
 UnkHandle fn_71009db4b8(CRumbleComponent* self, void* a, bool b, bool c, bool d);
-UnkHandle fn_71009db690(CRumbleComponent* self, void* a, void* b, void* c, void* d);
-UnkHandle fn_71009db880(CRumbleComponent* self, void* a, void* b, void* c);
+UnkHandle fn_71009db690(CRumbleComponent* self, void* a, void* b, void* c, u32 index);
+UnkHandle fn_71009db880(CRumbleComponent* self, void* a, void* b, u32 index);
 
-UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d) {
+base::snd::SoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d) {
     if (self->sound) return fn_710071c080(self->sound, a, b, c, d);
     return g_unk_7108b6c460;
 }
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e) {
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e) {
     if (self->sound) return fn_710071a8d0(self->sound, a, b, c, d, e);
     return g_unk_7108b6c460;
 }
-UnkSoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b, void* c) {
+base::snd::SoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b, void* c) {
     if (self->sound) return fn_710071ce1c(self->sound, a, b, c);
     return g_unk_7108b6c460;
 }
-UnkSoundHandle fn_7100d7c590(UnkEntityWithSound* self, void* a) {
+base::snd::SoundHandle fn_7100d7c590(UnkEntityWithSound* self, void* a) {
     if (self->sound) return CAudioComponent_FindSoundHandleByPath(self->sound, a);
     return g_unk_7108b6c460;
 }
@@ -129,24 +129,24 @@ UnkHandle fn_7100d7c704(UnkEntityWithSound* self, void* a, bool b, bool c, bool 
     if (self->rumble) return fn_71009db4b8(self->rumble, a, b, c, d);
     return g_unk_7101d586c0;
 }
-UnkHandle fn_7100d7c740(UnkEntityWithSound* self, void* a, void* b, void* c, void* d) {
+UnkHandle fn_7100d7c740(UnkEntityWithSound* self, void* a, void* b, void* c, u32 d) {
     if (self->rumble) return fn_71009db690(self->rumble, a, b, c, d);
     return g_unk_7101d586c0;
 }
-UnkHandle fn_7100d7c770(UnkEntityWithSound* self, void* a, void* b, void* c) {
+UnkHandle fn_7100d7c770(UnkEntityWithSound* self, void* a, void* b, u32 c) {
     if (self->rumble) return fn_71009db880(self->rumble, a, b, c);
     return g_unk_7101d586c0;
 }
 
 // The same through the sound component, falling back to the static sound players by kind.
-UnkSoundHandle fn_710071bae8(UnkEntitySoundComponent* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_710071bae8(UnkEntitySoundComponent* self, const u32* params, bool a, bool b, bool c);
 struct UnkStateSink;
-UnkSoundHandle fn_7100fca8cc(void* player, const u32* params);
-UnkSoundHandle fn_710101f154(void* player, const u32* params);
+base::snd::SoundHandle fn_7100fca8cc(void* player, const u32* params);
+base::snd::SoundHandle fn_710101f154(void* player, const u32* params);
 
-UnkSoundHandle fn_710071b550(UnkEntitySoundComponent* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_710071b550(UnkEntitySoundComponent* self, const u32* params, bool a, bool b, bool c);
 
-UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c) {
+base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c) {
     if (self->sound) return fn_710071b550(self->sound, params, a, b, c);
     if (reinterpret_cast<const u8*>(params)[0x6c]) return g_unk_7108b6c460;
     if (*params == 0) return fn_710101f154(g_unk_71727b85d0, params);
@@ -154,7 +154,7 @@ UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a
     return g_unk_7108b6c460;
 }
 
-UnkSoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c) {
+base::snd::SoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c) {
     if (self->sound) return fn_710071bae8(self->sound, params, a, b, c);
     if (*params == 0) return fn_710101f154(g_unk_71727b85d0, params);
     if (*params == 4) return fn_7100fca8cc(g_unk_717275c380, params);

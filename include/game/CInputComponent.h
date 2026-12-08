@@ -19,3 +19,6 @@ void fn_7100874460(void* list, UnkWeakTarget** item);
 void fn_7100872908(void*, void*);
 void fn_71008724b4(f32 time, UnkInputComponent* self, void* arg, bool reset);
 void fn_7100871d7c(UnkInputComponentState* self);
+extern void* g_unk_7101a7a568[];
+extern void* g_unk_7101a7a710[];
+extern char g_unk_7101a7a730[];

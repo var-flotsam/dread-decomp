@@ -28,7 +28,6 @@ using base::global::CStrId;
 
 // Calls the script function `name`, collecting what it returns in `results`.
 bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
-void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
 
 struct UnkIngameMenu_l18cdfc {
     u8 pad_0x0[0x260];

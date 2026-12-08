@@ -9,7 +9,7 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -30,7 +30,7 @@ struct UnkGooshockerSoundRef_l59eae0 {
     s64 serial;
 };
 
-static inline UnkGooshockerSound_l59eae0* Playing(const UnkSoundHandle& handle) {
+static inline UnkGooshockerSound_l59eae0* Playing(const base::snd::SoundHandle& handle) {
     const UnkGooshockerSoundRef_l59eae0* ref = reinterpret_cast<const UnkGooshockerSoundRef_l59eae0*>(handle.ref);
     if (ref && ref->serial == handle.serial && handle.serial != -1)
         return ref->sound;
@@ -67,7 +67,7 @@ struct UnkGooshockerAI_l59eae0 {
     u8 pad_0x146e8[0x147f8 - 0x146e8];
     s32 field_0x147f8;
     u8 pad_0x147fc[0x148b0 - 0x147fc];
-    UnkSoundHandle sound;  // 0x148b0
+    base::snd::SoundHandle sound;  // 0x148b0
     UnkGooshockerTunable_l59eae0* tunable;  // 0x148c0
     f32 field_0x148c8;
     u8 pad_0x148cc[0x148e0 - 0x148cc];

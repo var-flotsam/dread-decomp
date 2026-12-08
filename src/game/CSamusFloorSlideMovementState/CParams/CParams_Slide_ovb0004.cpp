@@ -677,7 +677,7 @@ void fn_7100991d0c(void* p) {
     self->vtable = &g_unk_7101a86930[2];
     fn_710002f67c(self->timer);
     fn_7100027044(&self->path);
-    if (UnkCountedResource* resource = self->path.resource)
+    if (base::core::CAsset* resource = self->path.resource)
         if (--resource->ref_count == 0)
             fn_710001737c(resource);
     ReleaseId_ovb0004(&self->path.ids.path.data, &g_file_path_pool);

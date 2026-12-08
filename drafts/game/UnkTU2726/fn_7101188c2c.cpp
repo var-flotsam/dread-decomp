@@ -15,6 +15,7 @@
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/snd/CSoundSystem.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CPopUpComposition.h"
@@ -41,7 +42,6 @@ using base::math::CVector4D;
 
 // Calls the script function `name`, collecting what it returns in `results`.
 bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
-void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
 base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 // As src/game/UnkTU2523/UnkTU2523_Misc_ovb0220.cpp defines it.
 struct UnkEntityUpd_b0220;

@@ -21,8 +21,6 @@ using base::global::CStrId;
 struct UnkTutorialComposition;
 struct UnkMlogMessage_b42a1;
 struct UnkReceiver;
-void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a,
-                   const UnkBagPair& b);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726de600;
 __attribute__((visibility("hidden"))) extern u8 g_unk_71726de5a8[];

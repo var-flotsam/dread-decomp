@@ -2,9 +2,9 @@
 
 #include "base/UnkPathIdsFromText.h"
 
-// A reference-counted resource (base/UnkCountedResource.h), dropped when the handle dies.
+// A reference-counted resource (base/core/CAsset.h), dropped when the handle dies.
 struct UnkResourceHandle {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkResourceHandle() {
         if (auto* held = ptr; held && --held->ref_count == 0)

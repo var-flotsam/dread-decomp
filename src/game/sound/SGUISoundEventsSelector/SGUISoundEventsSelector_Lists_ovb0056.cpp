@@ -4,7 +4,7 @@
 // and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
@@ -31,13 +31,13 @@ struct UnkSoundList_ovb56 {
     u32 count;      // 0x20
     u8 unk_0x24[0xc];
     IAllocator* allocator;        // 0x30
-    UnkCountedResource* resource;  // 0x38
+    base::core::CAsset* resource;  // 0x38
 };
 
 static inline void Destroy_ovb56(UnkSoundList_ovb56* self) {
     self->vtable = &g_unk_7101caba70[2];
     self->vtable_8 = &g_unk_7101caba70[9];
-    if (UnkCountedResource* resource = self->resource) {
+    if (base::core::CAsset* resource = self->resource) {
         if (--resource->ref_count == 0)
             fn_710001737c(resource);
     }
@@ -184,11 +184,11 @@ struct UnkStateSink {
 
 // Plays the sound the selector picks for `event` from `source` through the drop manager; the empty
 // handle when the pick has no id or no path.
-UnkSoundHandle fn_7100fc9d78(UnkStateSink* self, UnkStateKey* event, void* state) {
+base::snd::SoundHandle fn_7100fc9d78(UnkStateSink* self, UnkStateKey* event, void* state) {
     UnkSelectorSource_ovb56* source = static_cast<UnkSelectorSource_ovb56*>(state);
     UnkSoundEventsSelector_ovb56* selector = self->selector;
     UnkSelectedIds_ovb56 ids = fn_7100fc9e58(selector, event, UnkTypedObject_ovb56(source));
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     if (ids.id != &g_string_pool->empty && ids.path != &g_file_path_pool->empty)
         handle = CSoundManager_PlayPresetFromIdPath(g_unk_7101d47318, reinterpret_cast<const UnkStrIdPathPair*>(&ids), nullptr, false);
     else

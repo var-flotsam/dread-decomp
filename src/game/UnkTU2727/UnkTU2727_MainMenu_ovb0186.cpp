@@ -15,14 +15,14 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiRoot.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2725.h"
 #include "game/UnkTU2727.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -78,7 +78,7 @@ struct UnkMainMenu_ovb0186 : UnkMainMenuBase_ovb0186 {
     UnkMenuEntry_ovb0186 entry_0x1b8;
     UnkMenuEntry_ovb0186 entry_0x2f8;
     u8 pad_0x438[8];
-    UnkSoundHandle sound;  // 0x440
+    base::snd::SoundHandle sound;  // 0x440
 
     __attribute__((always_inline)) ~UnkMainMenu_ovb0186() {
         vtable = &g_unk_7101cb51b8[2];
@@ -89,7 +89,7 @@ struct UnkMainMenu_ovb0186 : UnkMainMenuBase_ovb0186 {
 
     // Tells the playing sound to fade out and forgets it.
     void FadeOutSound() {
-        UnkSoundRef* ref = sound.ref;
+        base::snd::SoundSlot* ref = sound.ref;
         if (ref && ref->serial == sound.serial && sound.serial != -1 && ref->object) {
             fn_7100105a80(ref->object, 0.0f, 0.0f);
             sound = g_unk_7108b6c460;
@@ -99,7 +99,7 @@ struct UnkMainMenu_ovb0186 : UnkMainMenuBase_ovb0186 {
 static_assert(__builtin_offsetof(UnkMainMenu_ovb0186, sound) == 0x440, "layout");
 
 void fn_7101190700(UnkMainMenu_ovb0186* self) {
-    UnkSoundRef* ref = self->sound.ref;
+    base::snd::SoundSlot* ref = self->sound.ref;
     if (ref && ref->serial == self->sound.serial && self->sound.serial != -1 && ref->object) {
         fn_7100105a80(ref->object, 0.0f, 0.0f);
         self->sound = g_unk_7108b6c460;

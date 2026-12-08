@@ -7,7 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkTU101.h"
 #include "game/sound/SGUISoundEventsSelector.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 extern "C" int __cxa_guard_acquire(u64* guard);
@@ -20,7 +20,7 @@ struct UnkSoundBlock_fca0f0 {
 };
 
 // The sound a handle names while its block still has the handle's serial; null otherwise.
-static inline void* HandleSound_fca0f0(const UnkSoundHandle& handle) {
+static inline void* HandleSound_fca0f0(const base::snd::SoundHandle& handle) {
     const UnkSoundBlock_fca0f0* block = reinterpret_cast<const UnkSoundBlock_fca0f0*>(handle.ref);
     if (block && handle.serial != -1 && block->serial == handle.serial)
         return block->sound;
@@ -28,8 +28,8 @@ static inline void* HandleSound_fca0f0(const UnkSoundHandle& handle) {
 }
 
 struct UnkSoundMapEntry_fca0f0 {
-    UnkSoundHandle handle;
-    UnkSoundHandle field_0x10;
+    base::snd::SoundHandle handle;
+    base::snd::SoundHandle field_0x10;
 };
 
 // A map of entries with a parallel key array.

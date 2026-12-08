@@ -38,7 +38,6 @@ UnkFrostbiteComponent* fn_710032bc90(void* linked);
 bool fn_71010db7f8(UnkPlayerMovementCache* movement, void* out);
 f32 fn_71009403c4(UnkBody_l32b448* body);
 void fn_7100947298(UnkMorphBallMovement* self, bool enable, f32 value);
-void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
 void fn_7100d7c828(UnkActor* self, const u64* key, bool flag);
 void fn_710117ab48(UnkAnimationComponent* self, bool flag, f32 value);
 

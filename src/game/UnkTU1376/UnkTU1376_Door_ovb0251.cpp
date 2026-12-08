@@ -150,7 +150,6 @@ struct UnkDoorFlag_b0251 {
     bool field_0x2c;
 };
 
-bool fn_7100de9460(char* self, const base::UnkStrIdMember* key);
 extern base::UnkStrIdMember g_unk_7172731758 __attribute__((visibility("hidden")));
 extern CType g_unk_7172731af8 __attribute__((visibility("hidden")));
 
@@ -441,7 +440,6 @@ using base::math::CVector4D;
 struct UnkDoorLock;
 struct UnkUnit2186Object;
 struct UnkLightingComponent2;
-extern u64 g_unk_710164b098 __attribute__((visibility("hidden")));
 struct UnkEnumType;
 namespace CDoorLifeComponent { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");

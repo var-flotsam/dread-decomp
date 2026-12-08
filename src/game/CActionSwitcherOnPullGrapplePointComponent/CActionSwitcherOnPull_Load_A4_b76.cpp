@@ -41,7 +41,6 @@ struct UnkGrappleUsed_A4_b76 {
 };
 
 void CGrapplePointComponent_LoadFromBlackboard(UnkGrappleUsed_A4_b76* self, CBlackboard* blackboard);
-CStrId fn_7100822a1c(UnkGrappleUsed_A4_b76* self);
 
 void CActionSwitcherOnPullGrapplePointComponent_LoadFromBlackboard(UnkGrappleUsed_A4_b76* self, CBlackboard* blackboard) {
     CGrapplePointComponent_LoadFromBlackboard(self, blackboard);

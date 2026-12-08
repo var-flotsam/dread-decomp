@@ -7,7 +7,7 @@
 #include <new>
 #include <string.h>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -25,7 +25,7 @@ struct UnkKey_caed8 {
 
 struct UnkNode_caed8 {
     UnkKey_caed8* key;
-    UnkCountedResource* value;
+    base::core::CAsset* value;
     UnkNode_caed8* next;
 };
 
@@ -49,7 +49,7 @@ struct UnkOwner_caed8 {
 
 // A counted reference (returned in memory: it has a destructor).
 struct UnkRef_caed8 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
     ~UnkRef_caed8() {
         if (ptr && --ptr->ref_count == 0)
             fn_710001737c(ptr);
@@ -119,7 +119,7 @@ using UnkPathId_ecb4ac = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkNode_ecb4ac {
     UnkPathId_ecb4ac key;       // 0x0
-    UnkCountedResource* value;  // 0x8
+    base::core::CAsset* value;  // 0x8
     UnkNode_ecb4ac* next;       // 0x10
 };
 
@@ -146,7 +146,7 @@ void fn_7100ecb4ac(UnkMap_ecb4ac* self) {
         for (u32 i = 0; i < n; ++i) {
             UnkNode_ecb4ac* node = *reinterpret_cast<UnkNode_ecb4ac**>(fn_7100ecba2c(reinterpret_cast<UnkMap_caed8*>(self), i));
             while (node) {
-                UnkCountedResource* value = node->value;
+                base::core::CAsset* value = node->value;
                 UnkNode_ecb4ac* next = node->next;
                 if (value && --value->ref_count == 0)
                     fn_710001737c(value);

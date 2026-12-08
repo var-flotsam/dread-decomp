@@ -1,7 +1,7 @@
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): the copy constructor of a model
 // map value: a name, a file path, a counted resource and one more word. Both ids start empty, then
 // every member is assigned from the source. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkModelValue_b0119.h"
@@ -15,15 +15,15 @@ using base::global::CStrId;
 // A counted reference to the loaded resource (as UnkResRef, base/UnkResKey.h, with the source's
 // pointer read first).
 struct UnkModelResRef_l939804 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkModelResRef_l939804() : ptr(nullptr) {}
     UnkModelResRef_l939804& operator=(const UnkModelResRef_l939804& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;

@@ -85,7 +85,7 @@ address,size,name,name_source,subsystem,status
 0x7100303484,1164,CAbilityEnergyWave::CTunableAbilityEnergyWave::refl_AddFields,reflection,game,O
 0x7100303910,388,CAbilityEnergyWave::CTunableAbilityEnergyWave::refl_InitClass,reflection,game,O
 0x7100303a94,696,fn_7100303a94,unknown,game?,O
-0x7100303d4c,992,fn_7100303d4c,unknown,game?,U
+0x7100303d4c,992,fn_7100303d4c,unknown,game?,O
 0x710030412c,8,fn_710030412c,unknown,game?,O
 0x7100304134,4,fn_7100304134,unknown,game?,O
 0x7100304138,4,fn_7100304138,unknown,game?,O
@@ -185,7 +185,7 @@ address,size,name,name_source,subsystem,status
 0x710030def0,260,fn_710030def0,unknown,game?,O
 0x710030dff4,3496,fn_710030dff4,unknown,game?,U
 0x710030ed9c,5064,fn_710030ed9c,unknown,game?,U
-0x7100310164,900,fn_7100310164,unknown,game?,U
+0x7100310164,900,fn_7100310164,unknown,game?,O
 0x71003104e8,3368,fn_71003104e8,unknown,game?,U
 0x7100311210,3320,fn_7100311210,unknown,game?,U
 0x7100311f08,220,fn_7100311f08,unknown,game?,O
@@ -412,10 +412,10 @@ address,size,name,name_source,subsystem,status
 0x7100324280,4,fn_7100324280,unknown,game?,O
 0x7100324284,116,fn_7100324284,unknown,game?,O
 0x71003242f8,156,fn_71003242f8,unknown,game?,O
-0x7100324394,220,fn_7100324394,unknown,game?,U
+0x7100324394,220,fn_7100324394,unknown,game?,O
 0x7100324470,308,fn_7100324470,unknown,game?,O
 0x71003245a4,308,fn_71003245a4,unknown,game?,O
-0x71003246d8,216,fn_71003246d8,unknown,game?,U
+0x71003246d8,216,fn_71003246d8,unknown,game?,O
 0x71003247b0,28,fn_71003247b0,unknown,game?,O
 0x71003247cc,144,CAbilityOpticCamouflage_Destroy,inferred,game?,O
 0x710032485c,416,CAbilityOpticCamouflage_DestroyAndDelete,inferred,game?,O
@@ -511,7 +511,7 @@ address,size,name,name_source,subsystem,status
 0x7100329958,4,fn_7100329958,unknown,unknown,O
 0x710032995c,1560,fn_710032995c,unknown,unknown,U
 0x7100329f74,1088,fn_7100329f74,unknown,unknown,O
-0x710032a3b4,504,fn_710032a3b4,unknown,unknown,U
+0x710032a3b4,504,fn_710032a3b4,unknown,unknown,O
 0x710032a5ac,1324,fn_710032a5ac,unknown,unknown,U
 0x710032aad8,304,fn_710032aad8,unknown,unknown,U
 0x710032ac08,296,fn_710032ac08,unknown,unknown,U
@@ -543,7 +543,7 @@ address,size,name,name_source,subsystem,status
 0x710032f9b0,424,fn_710032f9b0,unknown,game/components?,O
 0x710032fb58,1252,fn_710032fb58,unknown,unknown,U
 0x710033003c,1576,fn_710033003c,unknown,unknown,U
-0x7100330664,588,fn_7100330664,unknown,unknown,U
+0x7100330664,588,fn_7100330664,unknown,unknown,O
 0x71003308b0,776,fn_71003308b0,unknown,game/components?,U
 0x7100330bb8,132,fn_7100330bb8,unknown,game?,O
 0x7100330c3c,660,fn_7100330c3c,unknown,game/components?,O
@@ -682,7 +682,7 @@ address,size,name,name_source,subsystem,status
 0x710033462c,500,fn_710033462c,unknown,game?,O
 0x7100334820,268,fn_7100334820,unknown,game?,O
 0x710033492c,696,fn_710033492c,unknown,game?,O
-0x7100334be4,380,fn_7100334be4,unknown,game?,U
+0x7100334be4,380,fn_7100334be4,unknown,game?,O
 0x7100334d60,128,fn_7100334d60,unknown,game?,O
 0x7100334de0,68,fn_7100334de0,unknown,game?,O
 0x7100334e24,628,fn_7100334e24,unknown,game?,O
@@ -774,7 +774,7 @@ address,size,name,name_source,subsystem,status
 0x710033bd64,512,fn_710033bd64,unknown,game?,O
 0x710033bf64,524,CAbilitySpeedBooster_UpdateModelTint,inferred,game?,O
 0x710033c170,4,fn_710033c170,unknown,game?,O
-0x710033c174,368,fn_710033c174,unknown,game?,U
+0x710033c174,368,fn_710033c174,unknown,game?,O
 0x710033c2e4,108,fn_710033c2e4,unknown,game?,O
 0x710033c350,380,fn_710033c350,unknown,game?,O
 0x710033c4cc,52,fn_710033c4cc,unknown,game?,O
@@ -4537,7 +4537,7 @@ address,size,name,name_source,subsystem,status
 0x71003d5c7c,712,fn_71003d5c7c,unknown,game/ai?,U
 0x71003d5f44,1028,fn_71003d5f44,unknown,game/ai?,U
 0x71003d6348,940,fn_71003d6348,unknown,game/ai?,U
-0x71003d66f4,416,fn_71003d66f4,unknown,game/ai?,U
+0x71003d66f4,416,fn_71003d66f4,unknown,game/ai?,O
 0x71003d6894,284,CAutsniperShootAttack_UpdateBlockeableWarningTimers,inferred,game/ai?,O
 0x71003d69b0,212,CAutsniperShootAttack_TickBeforeShootTimerToState5,inferred,game/ai?,O
 0x71003d6a84,348,CAutsniperShootAttack_AdvanceAfterShootTimer,inferred,game/ai?,O
@@ -5341,7 +5341,7 @@ address,size,name,name_source,subsystem,status
 0x71003f6d90,616,fn_71003f6d90,unknown,game/ai?,U
 0x71003f6ff8,60,fn_71003f6ff8,unknown,game/ai?,O
 0x71003f7034,1108,fn_71003f7034,unknown,game/ai?,O
-0x71003f7488,676,fn_71003f7488,unknown,game/ai?,U
+0x71003f7488,676,fn_71003f7488,unknown,game/ai?,O
 0x71003f772c,44,fn_71003f772c,unknown,game/ai?,O
 0x71003f7758,4,fn_71003f7758,unknown,game/ai?,O
 0x71003f775c,368,CCaterzillaAIComponent_SendRelaxSpawn90,inferred,game/ai?,O
@@ -5425,7 +5425,7 @@ address,size,name,name_source,subsystem,status
 0x71003fcdc0,460,fn_71003fcdc0,unknown,game/ai?,O
 0x71003fcf8c,292,fn_71003fcf8c,unknown,game/ai?,O
 0x71003fd0b0,228,fn_71003fd0b0,unknown,game/ai?,m
-0x71003fd194,396,fn_71003fd194,unknown,game/ai?,U
+0x71003fd194,396,fn_71003fd194,unknown,game/ai?,O
 0x71003fd320,512,fn_71003fd320,unknown,game/ai?,O
 0x71003fd520,588,fn_71003fd520,unknown,game/ai?,U
 0x71003fd76c,364,fn_71003fd76c,unknown,game/ai?,O

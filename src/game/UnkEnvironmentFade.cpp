@@ -14,6 +14,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2607.h"
+#include "game/UnkTU315.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -198,11 +199,11 @@ void fn_7100f98410(f32 to, f32 time, UnkEnvironmentFade* self) {
 
 // UnkResRef's assignment with the other pointer read first.
 static inline void Assign(UnkResRef* self, const UnkResRef& other) {
-    UnkCountedResource* p = other.ptr;
+    base::core::CAsset* p = other.ptr;
     if (self->ptr != p) {
         if (p)
             ++p->ref_count;
-        UnkCountedResource* old = self->ptr;
+        base::core::CAsset* old = self->ptr;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         self->ptr = p;
@@ -212,7 +213,7 @@ static inline void Assign(UnkResRef* self, const UnkResRef& other) {
 // The texture parameter as the render manager takes it: the flag at +0x271 and the texture.
 struct UnkTextureParam {
     u64 flag;
-    UnkCountedResource* texture;
+    base::core::CAsset* texture;
 };
 
 // Sets the texture's path: loads the texture it names (none for the empty path) and passes it to
@@ -234,7 +235,7 @@ void fn_7100f989f0(UnkEnvironmentFade* self, const CFilePathStrId& path) {
         own->data = d;
     }
     if (own->data == &g_file_path_pool->empty) {
-        if (UnkCountedResource* old = self->field_0x280.ptr) {
+        if (base::core::CAsset* old = self->field_0x280.ptr) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
             self->field_0x280.ptr = nullptr;
@@ -473,7 +474,6 @@ void fn_7100f9b170(f32 dt, UnkEnvironmentFade* self);  // what runs while +0x344
 // (src/game/UnkRenderManager.cpp) and two vectors of its settings block.
 void fn_7100219fcc(f32 value, UnkRenderManager* self, u32 view);
 void fn_7100219fdc(f32 value, UnkRenderManager* self, u32 view);
-void fn_7100219e88(UnkRenderManager* self, u32 view, f32 x, f32 y);
 void fn_7100219ff4(UnkRenderManager* self, const UnkFadeVec3* value);
 void fn_710021a020(UnkRenderManager* self, const UnkFadeVec3* value);
 

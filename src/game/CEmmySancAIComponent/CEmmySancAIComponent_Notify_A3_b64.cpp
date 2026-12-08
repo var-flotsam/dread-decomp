@@ -3,12 +3,11 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAIManager/CTunableAIManager.h"
+#include "game/CEmmySancAIComponent.h"
 #include "game/UnkManager_71726af468.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-extern CStrId g_unk_71726dd8f8 __attribute__((visibility("hidden")));
 
 void fn_71004ffe18() {
     UnkManager_71726af468* m = g_unk_71726af468;

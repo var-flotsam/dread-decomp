@@ -20,8 +20,8 @@
 #include "game/UnkUnit2728.h"
 #include "game/UnkUnit2728Holder.h"
 #include "types.h"
-#include "game/sound/UnkSoundHandle.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 
 using base::global::CStrId;
 
@@ -73,10 +73,10 @@ void fn_7101192664(UnkUnit2728* self, const CStrId* key) {
     }
 }
 
-inline UnkSound* UnkSoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
+inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
 
 struct UnkVoice_b0255 {
-    UnkSoundHandle handle;  // 0x0
+    base::snd::SoundHandle handle;  // 0x0
     u64 field_0x10;
     u64 field_0x18;
     u8 unk_0x20[8];
