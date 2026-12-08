@@ -9,7 +9,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
-namespace base { struct HeapBuffer; }
+namespace base { struct IBuffer; }
 
 namespace base::res {
 class CRes : public base::core::CAsset {
@@ -24,7 +24,7 @@ public:
     static void refl_Construct(void* obj);
     struct refl_Description;
     ~CRes() override;
-    base::HeapBuffer* buffer;  // 0x58: the buffer holding the loaded file's contents, from the device that read it (the name is inferred; the type is the interface base/HeapBuffer.h declares, which the pack device's view shares, as base::global::CRntFile's `buffer` has it)
+    base::IBuffer* buffer;  // 0x58: the buffer holding the loaded file's contents, from the device that read it (the name is inferred; the type is the buffer interface base/IBuffer.h declares, which base::HeapBuffer and the other devices' buffers implement)
     u32 alloc_flags;  // 0x60: the allocation flags the file's buffer is allocated with (the name is inferred, as base::global::CRntFile's `alloc_flags`)
     u64 size;  // 0x68: the size in bytes of what the resource holds: the file's contents, or what the render resource builds from them (the name is inferred)
 };
