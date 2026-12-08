@@ -23,7 +23,7 @@ static inline u32 IdHash(const StringPoolEntry* data) {
 
 struct UnkResPathNode {
     StringPoolEntry* path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
     UnkResPathNode* next;
 };
 
@@ -79,7 +79,7 @@ UnkResRef fn_71000eac38(UnkResRegistry* registry, const UnkResKey* key) {
         if (b < node->paths.count) {
             for (UnkResPathNode* p = *fn_71000ec350(&node->paths, b); p; p = p->next) {
                 if (p->path == key->path.data) {
-                    if (UnkCountedResource* res = p->resource) {
+                    if (base::core::CAsset* res = p->resource) {
                         UnkResRef r;
                         ++res->ref_count;
                         r.ptr = res;

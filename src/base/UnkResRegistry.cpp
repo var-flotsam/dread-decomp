@@ -169,7 +169,7 @@ void fn_71000e9c78(UnkResRegistry* self) {
 
 // ---- fn_71000ead80: the resource a key names ----
 
-// A counted resource (base/UnkCountedResource.h) whose count is accessed as a plain word.
+// A counted resource (base/base::core::CAsset.h) whose count is accessed as a plain word.
 struct UnkPlainCountedRes {
     u8 unk_0x0[0x54];
     s32 ref_count;
@@ -178,7 +178,7 @@ struct UnkPlainCountedRes {
 // The resource already loaded under `key`, counted (null when there is none).
 UnkResRef fn_71000eac38(UnkResRegistry* self, const UnkResKey* key);
 // Loads the resource `key` names (null when it can't), uncounted.
-UnkCountedResource* fn_71000eaf20(UnkResRegistry* self, const UnkResKey* key, u8 flag, void* a);
+base::core::CAsset* fn_71000eaf20(UnkResRegistry* self, const UnkResKey* key, u8 flag, void* a);
 
 // The record of `key`'s type, or the slot past the last one: the names and the records walked
 // together.
@@ -208,7 +208,7 @@ static inline u64 FindDescIndex(UnkResRegistry* self, const UnkResKey* key) {
 UnkResRef fn_71000ead80(UnkResRegistry* self, const UnkResKey* key, u8 flag, void* a) {
     UnkResRef result = fn_71000eac38(self, key);
     if (!result.ptr) {
-        if (UnkCountedResource* res = fn_71000eaf20(self, key, flag, a)) {
+        if (base::core::CAsset* res = fn_71000eaf20(self, key, flag, a)) {
             ++res->ref_count;
             result.ptr = res;
         } else {

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGroundShockerAIComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
@@ -27,7 +28,6 @@ extern char g_unk_71726e8050[] __attribute__((visibility("hidden")));
 
 struct UnkGroundShockerComponent;
 void fn_71005a5110(UnkGroundShockerComponent* self, f32 value);
-void fn_71005a50ec(ReflectedObject* ai);
 void fn_71005a4bd8(ReflectedObject* ai, f32 value);
 bool fn_71005a4c84(ReflectedObject* ai, const char* name, f32* distance, CVector3D* point);
 void fn_7101110964(ReflectedObject* ai, const char* name, const u64* key, const u32* flags, f32 a, f32 b);

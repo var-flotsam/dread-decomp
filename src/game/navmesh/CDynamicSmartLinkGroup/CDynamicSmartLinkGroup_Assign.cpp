@@ -5,7 +5,7 @@
 // The member types have external linkage: in an anonymous namespace the path id's loads come out
 // in the other order.
 #include "base/UnkCollectionIter.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
@@ -51,14 +51,14 @@ struct UnkSmartLinkGroupPathId {
 
 // A counted reference whose assignment reads the source pointer first.
 struct UnkSmartLinkGroupRef {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkSmartLinkGroupRef& operator=(const UnkSmartLinkGroupRef& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;

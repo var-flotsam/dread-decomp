@@ -4218,7 +4218,7 @@ address,size,name,name_source,subsystem,status
 0x71008c477c,484,CDemolitionBlockLifeComponent::refl_AddFields,reflection,game/components,O
 0x71008c4960,352,CDemolitionBlockLifeComponent::refl_InitClass,reflection,game/components,O
 0x71008c4ac0,180,fn_71008c4ac0,unknown,game/components?,O
-0x71008c4b74,592,fn_71008c4b74,unknown,game/components?,U
+0x71008c4b74,592,fn_71008c4b74,unknown,game/components?,O
 0x71008c4dc4,804,fn_71008c4dc4,unknown,game/components?,O
 0x71008c50e8,36,fn_71008c50e8,unknown,game/components?,O
 0x71008c510c,120,fn_71008c510c,unknown,game/components?,O

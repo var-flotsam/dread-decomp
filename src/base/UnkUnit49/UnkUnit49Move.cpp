@@ -2,7 +2,7 @@
 // 0x20-byte value (its descriptor's fn_0x50): a counted resource reference at +0x0 (copied), a
 // 0xc-byte block at +0x8 and a file-path id at +0x18 (moved: the source gets the pool's empty id).
 // Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -10,14 +10,14 @@
 namespace {
 // A counted reference whose assignment reads the source pointer first.
 struct UnkUnit49Ref {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkUnit49Ref& operator=(const UnkUnit49Ref& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;

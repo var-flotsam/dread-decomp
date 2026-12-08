@@ -2,6 +2,7 @@
 // a segment there and back when the rectangle is flat; a debug outline count caps the shapes at 20.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CAreaFXComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU108.h"
@@ -14,7 +15,6 @@ struct UnkTileOutlines;
 struct UnkVec3_71003e6530;
 void fn_7100d62e04(UnkTileOutlines* self, UnkTileOutline* outline);
 
-extern CStrId g_unk_7172721530 __attribute__((visibility("hidden")));
 // The outline names: twenty string ids after 0x30 bytes of other statics.
 struct UnkOutlineIds_l80151c {
     u8 pad_0x0[0x30];

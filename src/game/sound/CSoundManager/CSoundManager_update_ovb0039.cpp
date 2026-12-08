@@ -2,7 +2,7 @@
 // assignment of a list of two parallel arrays sharing one count. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -130,13 +130,13 @@ struct UnkPathId_ovb0039 {
 struct UnkSoundIdResource_ovb0039 {
     CStrId id;
     UnkPathId_ovb0039 path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkSoundIdResource_ovb0039(const UnkSoundIdResource_ovb0039& other)
         : id(other.id), path(other.path), resource(nullptr) {
-        if (UnkCountedResource* r = other.resource) {
+        if (base::core::CAsset* r = other.resource) {
             ++r->ref_count;
-            if (UnkCountedResource* old = resource) {
+            if (base::core::CAsset* old = resource) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }

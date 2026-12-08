@@ -59,7 +59,7 @@ struct UnkIdPairValue_71011dfeb0 {
 
 // fn_71000267f8 on the resource pair stored in `pair`: the value is the ids alone.
 static inline void AssignIds(u8* pair, const UnkIdPairValue_71011dfeb0& value) {
-    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), reinterpret_cast<const UnkStrIdPathPair&>(value));
+    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), reinterpret_cast<const base::core::AssetID&>(value));
 }
 
 struct UnkPanel_71011dfeb0;

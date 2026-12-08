@@ -32,7 +32,7 @@ struct UnkShootActivator_l89091c;
 
 struct UnkShootActivatorVtable_l89091c {
     void* pad_0x0[0x40];
-    UnkStrIdPathPair (*vf_0x200)(UnkShootActivator_l89091c* self);
+    base::core::AssetID (*vf_0x200)(UnkShootActivator_l89091c* self);
 };
 
 struct UnkShootActivator_l89091c {

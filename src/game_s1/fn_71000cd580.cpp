@@ -14,7 +14,7 @@
 #include <new>
 
 #include "base/UnkCollectionIter.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"
@@ -101,14 +101,14 @@ struct UnkCopiedRef {
     UnkCopiedRef(const UnkCopiedRef& other) : ptr(nullptr) { AssignRef(&ptr, other.ptr); }
 };
 
-// A counted resource (base/UnkCountedResource.h), referenced the same way.
+// A counted resource (base/core/CAsset.h), referenced the same way.
 struct UnkCopiedRef54 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkCopiedRef54(const UnkCopiedRef54& other) : ptr(nullptr) {
-        if (UnkCountedResource* p = other.ptr) {
+        if (base::core::CAsset* p = other.ptr) {
             ++p->ref_count;
-            if (UnkCountedResource* old = ptr) {
+            if (base::core::CAsset* old = ptr) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }

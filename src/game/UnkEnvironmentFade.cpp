@@ -198,11 +198,11 @@ void fn_7100f98410(f32 to, f32 time, UnkEnvironmentFade* self) {
 
 // UnkResRef's assignment with the other pointer read first.
 static inline void Assign(UnkResRef* self, const UnkResRef& other) {
-    UnkCountedResource* p = other.ptr;
+    base::core::CAsset* p = other.ptr;
     if (self->ptr != p) {
         if (p)
             ++p->ref_count;
-        UnkCountedResource* old = self->ptr;
+        base::core::CAsset* old = self->ptr;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         self->ptr = p;
@@ -212,7 +212,7 @@ static inline void Assign(UnkResRef* self, const UnkResRef& other) {
 // The texture parameter as the render manager takes it: the flag at +0x271 and the texture.
 struct UnkTextureParam {
     u64 flag;
-    UnkCountedResource* texture;
+    base::core::CAsset* texture;
 };
 
 // Sets the texture's path: loads the texture it names (none for the empty path) and passes it to
@@ -234,7 +234,7 @@ void fn_7100f989f0(UnkEnvironmentFade* self, const CFilePathStrId& path) {
         own->data = d;
     }
     if (own->data == &g_file_path_pool->empty) {
-        if (UnkCountedResource* old = self->field_0x280.ptr) {
+        if (base::core::CAsset* old = self->field_0x280.ptr) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
             self->field_0x280.ptr = nullptr;

@@ -3128,7 +3128,7 @@ address,size,name,name_source,subsystem,status
 0x710108eeb0,76,lua_bind::PlayCurrentEnvironmentSound,string,script/bindings,O
 0x710108ef00,328,lua_bind::RecoverMissiles,string,script/bindings,O
 0x710108f050,400,lua_bind::GetItemAmount,string,script/bindings,O
-0x710108f1e0,492,lua_bind::SetItemAmount,string,script/bindings,U
+0x710108f1e0,492,lua_bind::SetItemAmount,string,script/bindings,O
 0x710108f3d0,416,lua_bind::HasItem,string,script/bindings,O
 0x710108f570,404,lua_bind::SetItem,string,script/bindings,O
 0x710108f710,108,lua_bind::SetLoadingScreen,string,script/bindings,O

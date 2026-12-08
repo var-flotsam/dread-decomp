@@ -1,7 +1,7 @@
 // Unit 2568: drops one use of the smart-link group registered under a key and, when that was the last
 // one, removes the matching entry from the manager's list of counted resources. Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkLinkedList.h"
 #include "game/UnkNavMeshManager.h"
@@ -72,7 +72,7 @@ struct UnkResList_ec1138 : base::UnkLinkedList<UnkResNode_ec1138> {
         }
         if (UnkRes_ec1138* res = node->res) {
             if (--res->ref_count == 0)
-                fn_710001737c(reinterpret_cast<UnkCountedResource*>(res));
+                fn_710001737c(reinterpret_cast<base::core::CAsset*>(res));
         }
         allocator->Free(node);
     }

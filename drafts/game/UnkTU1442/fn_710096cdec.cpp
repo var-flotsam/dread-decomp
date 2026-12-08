@@ -2,7 +2,7 @@
 // It walks round the corner the path's current point sits on, then asks every smart-link rule of
 // the owner's group for steps and keeps those whose cell and side the path passes, searching from
 // the current point in the walk's direction. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -58,24 +58,24 @@ struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
 };
 
 struct UnkSmartLinkRef_ovb0128 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkSmartLinkRef_ovb0128() : ptr(nullptr) {}
     UnkSmartLinkRef_ovb0128(const UnkSmartLinkRef_ovb0128& other) : ptr(nullptr) {
-        if (UnkCountedResource* p = other.ptr)
+        if (base::core::CAsset* p = other.ptr)
             Assign(p);
     }
     ~UnkSmartLinkRef_ovb0128() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }
     }
 
     // Takes a reference to p (not null), dropping the held one.
-    void Assign(UnkCountedResource* p) {
+    void Assign(base::core::CAsset* p) {
         ++p->ref_count;
-        if (UnkCountedResource* old = ptr) {
+        if (base::core::CAsset* old = ptr) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
         }
@@ -370,7 +370,7 @@ void fn_710096cdec(char* raw, bool backwards) {
     s32 delta = forward ? 1 : -1;
     UnkLinkList_l96cdec links(fn_710026626c(group));
     for (UnkSmartLinkEntry_ovb0128 link : links) {
-        UnkCountedResource* object = link.object.ptr;
+        base::core::CAsset* object = link.object.ptr;
         if (!object)
             continue;
         UnkSmartLinkRules_l96cdec* rules = reinterpret_cast<UnkSmartLinkRules_l96cdec*>(object);
