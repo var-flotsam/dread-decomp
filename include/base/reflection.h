@@ -13,6 +13,8 @@
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 
+struct UnkRectEntries_ovb0061;
+struct UnkRectEntry_ovb0061;
 struct UnkObject_lfa45a4;
 struct UnkStrIdRecord_lfa4b64;
 struct UnkOwnedC_ld8d45c;
@@ -159,3 +161,4 @@ extern char g_unk_7101cab428[];
 void fn_710025ad0c(char*);
 void fn_7100fa45a4(UnkObject_lfa45a4* self);
 void* fn_7100d8dff0(void* manager);
+void fn_7100204460(UnkRectEntries_ovb0061* self, const UnkRectEntry_ovb0061* value);

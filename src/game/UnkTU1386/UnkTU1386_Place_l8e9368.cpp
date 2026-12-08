@@ -3,6 +3,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkTU1382.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3_b42.h"
@@ -14,10 +15,7 @@ using base::global::StringPoolEntry;
 struct UnkMat4f;
 
 // The rotation matrix for three angles, returned through x8.
-base::math::Matrix44 fn_7100078e54(f32 x, f32 y, f32 z);
 // The rotation part of a transform, returned through x8.
-base::math::Matrix44 fn_7100076e30(const base::math::Matrix44& src);
-UnkVec3_b42 fn_71008e62b8(const UnkVec3_b42* value, s32 mode);
 // The point the final matrix places.
 __attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164b1c0;
 

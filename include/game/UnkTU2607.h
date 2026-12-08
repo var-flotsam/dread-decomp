@@ -24,3 +24,6 @@ void fn_7100f985d8(f32 time, UnkEnvironmentFade* self, const base::math::CVector
 // Starts channel 8 (three colours) fading from the light's current colours (or from `a`) to `a`, `b` and `c`.
 void fn_7100f984ac(f32 time, UnkEnvironmentFade* self, const base::math::UnkVector4D* a,
                    const base::math::UnkVector4D* b, const base::math::UnkVector4D* c);
+void fn_7100f98f28(f32 to, f32 time, UnkEnvironmentFade* self);
+struct UnkEnvFadeColor;
+void fn_7100f97f64(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to);

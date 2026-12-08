@@ -1,5 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): starts a fade of the environment to black and fog,
 // then stores the player's facing and rotation. Names and layouts are placeholders.
+#include "game/UnkTU2607.h"
 #include "types.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/color/CColor4F.h"
@@ -17,8 +18,6 @@
 
 struct UnkEnvironmentFade;
 struct UnkEnvFadeColor;
-void fn_7100f97f64(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to);
-void fn_7100f98f28(f32 to, f32 time, UnkEnvironmentFade* self);
 
 struct Unk1_710118bd58 {
     u8 pad_0x0[0x260];

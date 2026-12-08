@@ -11,12 +11,9 @@
 #include "types.h"
 #include "game/UnkHandleTarget.h"
 #include "base/UnkFileHashMap.h"
-
-struct UnkRumbleManager;
+#include "game/UnkTU47.h"
 
 using FileKey = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-void* fn_71000741d4(UnkFileHashMap* m, const FileKey* key);
 
 // A loaded rumble file: its resource and its path (the cache's key).
 struct UnkRumbleFile_l073f48 {
@@ -39,8 +36,6 @@ struct UnkRumbleEffect_l073f48 {
     u8 pad_0x9d[6];
     bool finished;  // +0xa3
 };
-
-void fn_7100070548(UnkRumbleManager* self, UnkRumbleEffect_l073f48* effect);
 
 struct UnkRumbleManager_l073f48 {
     u8 pad_0x0[0x20d0];

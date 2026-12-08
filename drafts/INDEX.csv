@@ -396,6 +396,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71002003ec,236,drafts/base/reflection/reflection_ApplyFirstActive_l2003ec.cpp,operations,61.0,23,lean-nt400-b,load order of vec words and record reload; operations
 0x71002027a8,244,drafts/base/reflection/reflection_EraseByKey_l2027a8.cpp,control flow,0.0,58,lean-nt400-b,find loop shape (original computes end and counts bytes down) and erase loop
 0x710020296c,148,drafts/base/reflection/reflection_SetRatioAll_l20296c.cpp,operations,0.0,37,lean-nt400-b,store order of copied value and zero-check order; best was attempt 2 pointer loop with whole-struct copy
+0x71002045d0,808,drafts/base/reflection/reflection_Assign_l2045d0.cpp,match,100.0,0,lean-r,matches (permuter); held: its UnkRect*_ovb0061 types differ from reflection_rects_ovb0061.cpp's; the unit's rect types want one header
 0x710020e960,1368,drafts/game/UnkTU294/fn_710020e960.cpp,calls,14.0,269,lean-r2kf,block layout of the inlined CRntVector::PushBack grow check (grow path placed inline; not out of line) and 14
 0x710020f450,552,drafts/game/UnkTU296/fn_710020f450.cpp,control flow,90.1,11,overnight,
 0x71002121b8,256,drafts/game/UnkTU300/fn_71002121b8.cpp,operations,57.8,27,match-fd-pilot1,first draft: Scales the box about a point: reads vf_0x48 (centre); vf_0x38 (min); vf_0x40 (max); then sets max via vf_0x30 and min vi; any-kind test (RULES 11; 2026-12-03): fail; call 3 gets another value in argument v0; not to be promoted unchanged

@@ -5,6 +5,7 @@
 
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
+#include "base/reflection.h"
 #include "types.h"
 
 using base::IAllocator;
@@ -59,8 +60,6 @@ struct UnkRectEntries_ovb0061 {
         capacity = new_capacity;
     }
 };
-
-void fn_7100204460(UnkRectEntries_ovb0061* self, const UnkRectEntry_ovb0061* value);
 
 // A pointer array with base/global/CRntVector.h's layout.
 struct UnkRectPtrArray_ovb0061 {

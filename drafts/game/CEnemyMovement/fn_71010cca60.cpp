@@ -15,6 +15,7 @@
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
+#include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassCanFallTrack.h"
 #include "types.h"
@@ -22,7 +23,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-base::math::Matrix44 fn_7100078e54(f32 x, f32 y, f32 z);
 bool fn_710097a664(void* self, void* arg);
 
 struct UnkRefCounted_l0cca60 {
