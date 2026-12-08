@@ -613,7 +613,7 @@ inline void* FindByName_b0163(UnkGameManager* manager, const char* name) {
 }
 
 void fn_71010c7284(ComponentMessage* self, const CStrId* id, const CRntString* text, bool set, void* extra);
-void fn_71010bf250(lua_State* L, s32 kind, const char* name, base::global::CRntFile* file);
+int fn_71010bf250(lua_State* L, s32 kind, const char* name, base::global::CRntFile* file);
 void fn_7100233a38(void* object, ComponentMessage* command);
 
 namespace lua_bind {

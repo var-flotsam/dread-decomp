@@ -52,5 +52,8 @@ namespace nn::oe {
 nn::TimeSpan GetProgramTotalActiveTime();
 }  // namespace nn::oe
 
-// The program's total active time in milliseconds (fn_7100080bd0).
-s64 fn_7100080bd0() { return DivideBy1000(nn::oe::GetProgramTotalActiveTime().nanoseconds) / 1000; }
+struct UnkGfxFrameSource;
+
+// The program's total active time in milliseconds (fn_7100080bd0). Its callers pass the frame
+// source in x0 (fn_71000f95b0), which it does not read.
+s64 fn_7100080bd0(UnkGfxFrameSource* /*timer*/) { return DivideBy1000(nn::oe::GetProgramTotalActiveTime().nanoseconds) / 1000; }

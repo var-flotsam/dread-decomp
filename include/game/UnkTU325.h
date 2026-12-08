@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "types.h"
 void fn_71002207bc(void* part);
+u32 fn_7100220880(const char* path);

@@ -92,7 +92,6 @@ struct UnkMessage {
 };
 
 struct UnkOffsetObj_1159_l7452d0;
-base::math::Vector3 fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self);
 
 struct UnkDropSpawnComp_ovb0096;
 bool fn_71007c1d50(UnkDropSpawnComp_ovb0096* self);

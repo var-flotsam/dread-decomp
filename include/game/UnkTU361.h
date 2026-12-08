@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "types.h"
 u32 PackIdAndKindIntoHashKey(u16 a, u8 b);
+void fn_71002874bc(void* self);

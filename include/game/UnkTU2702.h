@@ -15,6 +15,7 @@ bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
 #include "base/reflection/TypeObject.h"
 
+struct UnkPathList_ovb0146;
 struct UnkAnimFlags_l38ce9c;
 struct UnkAnimKey_l38ce9c;
 struct UnkInPathPatrolAI_l38ce9c;
@@ -134,3 +135,4 @@ void fn_71011088ec(void* self, void* arg0, void* arg1);
 bool fn_710110c83c(void* object);
 bool fn_7101110964(UnkInPathPatrolAI_l38ce9c* ai, const base::global::CStrId* anim, const UnkAnimKey_l38ce9c* key, const UnkAnimFlags_l38ce9c* flags, f32 a, f32 b);
 int fn_710110a6bc(UnkYamplotXAIView_l6f2de0* self, const UnkYamplotXCandidate_l6f2de0* candidates, const UnkYamplotXPosOverride_l6f2de0* over);
+void fn_7101110330(UnkPathList_ovb0146* list, f32 step);
