@@ -166,7 +166,7 @@ address,size,name,name_source,subsystem,status
 0x71005077f8,560,CEmmyGrabSamusAttack_BuildAnimationIdForKind,inferred,game/ai?,O
 0x7100507a28,764,fn_7100507a28,unknown,game/ai?,O
 0x7100507d24,776,fn_7100507d24,unknown,game/ai?,O
-0x710050802c,320,fn_710050802c,unknown,game/ai?,U
+0x710050802c,320,fn_710050802c,unknown,game/ai?,O
 0x710050816c,880,fn_710050816c,unknown,game/ai?,O
 0x71005084dc,3320,fn_71005084dc,unknown,game/ai?,U
 0x71005091d4,512,fn_71005091d4,unknown,game/ai?,O
@@ -337,7 +337,7 @@ address,size,name,name_source,subsystem,status
 0x7100514064,8,behaviortree::CEmmyChaseAction::refl_CopyAssign,reflection,ai/behaviortree,O
 0x710051406c,8,behaviortree::CEmmyChaseAction::refl_MoveAssign,reflection,ai/behaviortree,O
 0x7100514074,24,fn_7100514074,unknown,ai/behaviortree?,O
-0x710051408c,32,fn_710051408c,unknown,ai/behaviortree?,U
+0x710051408c,32,fn_710051408c,unknown,ai/behaviortree?,O
 0x71005140ac,4,fn_71005140ac,unknown,ai/behaviortree?,O
 0x71005140b0,360,fn_71005140b0,unknown,ai/behaviortree?,O
 0x7100514218,4,behaviortree::CEmmyPatrolAction::refl_AddAttributes,reflection,ai/behaviortree,O

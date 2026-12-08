@@ -21,6 +21,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2571.h"
 #include "game/UnkTU2578.h"
+#include "game/UnkTU2596.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2725.h"
 #include "game/UnkTU2732.h"
@@ -35,8 +36,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-f32 fn_7100ec73b4(u8* self);
-u32 fn_7100f14e80();
 bool fn_7100f14f80(s32 kind, s32 variant);
 
 // The music manager (as src/base/input/UnkPadVibration.cpp declares it).

@@ -84,25 +84,23 @@ void fn_7100176fc8(UnkEmitter_l176fc8* self, const base::math::Vector3& directio
     }
     fn_710016fa84(self, dir, self->field_0x90.value, up, right);
 
-    u32 count = self->count;
-    if (count == 0)
-        return;
-
     s32 flags = self->flags;
     f32 add = flags & 2;
-    f32 add_x = self->size_x * add;
+    f32 add_x = add * self->size_x;
     f32 add_y = self->size_y * add;
     f32 mul = flags & 1;
     f32 mul_x = self->size_x * mul;
     f32 mul_y = self->size_y * mul;
-    for (u32 i = 0; i != count; ++i) {
-        const u32& particle = self->indices[i];
+    for (u32 i = 0, left = self->count; left != 0; left--, i++) {
+        const u32* indices = self->indices;
+        u32 particle = indices[i];
         UnkQuad_l176fc8& q = quads[i];
 
+        const base::math::Vector3& p = self->position.data[particle];
         const base::math::Vector3& a = self->field_0xb8.Get(particle);
         const base::math::Vector3& b = self->field_0xe0.Get(particle);
-        f32 fx = add_x * (a.x + b.x) + mul_x * (a.x * b.x);
         f32 fy = add_y * (a.y + b.y) + mul_y * (a.y * b.y);
+        f32 fx = add_x * (a.x + b.x) + mul_x * (a.x * b.x);
         f32 rx = right.x * fx;
         f32 ry = fx * right.y;
         f32 rz = fx * right.z;
@@ -110,43 +108,34 @@ void fn_7100176fc8(UnkEmitter_l176fc8* self, const base::math::Vector3& directio
         f32 uy = fy * up.y;
         f32 uz = fy * up.z;
 
-        const base::math::Vector3& p = self->position.data[particle];
         for (u32 k = 0; k < 4; ++k) {
             q.v[k].x = p.x + rx * self->corners[k].x + ux * self->corners[k].y;
             q.v[k].y = p.y + ry * self->corners[k].x + uy * self->corners[k].y;
             q.v[k].z = p.z + rz * self->corners[k].x + uz * self->corners[k].y;
         }
 
-        const f32& alpha = self->alpha.Get(particle);
+        const f32& alpha = self->alpha.Get(indices[i]);
         q.v[0].r = q.v[1].r = q.v[2].r = q.v[3].r = self->color.value.x;
         q.v[0].g = q.v[1].g = q.v[2].g = q.v[3].g = self->color.value.y;
         q.v[0].b = q.v[1].b = q.v[2].b = q.v[3].b = self->color.value.z;
         q.v[0].a = q.v[1].a = q.v[2].a = q.v[3].a = alpha;
 
         // The texture's corners, turned by the particle's rotation angle.
-        const UnkVec2f_l176fc8& offset = self->uv_offset.Get(particle);
-        f32 angle = self->rotation.Get(particle);
+        const UnkVec2f_l176fc8& offset = self->uv_offset.Get(indices[i]);
+        f32 angle = self->rotation.Get(indices[i]);
         f32 s = sinf(angle);
         f32 c = cosf(angle);
         f32 sin_half = s * 0.5f;
         f32 sin_neg_half = s * -0.5f;
         f32 cos_half = c * 0.5f;
         f32 cos_neg_half = c * -0.5f;
-        f32 u0 = cos_half - sin_half;
-        f32 v0 = sin_neg_half + cos_neg_half;
-        f32 u1 = cos_neg_half - sin_half;
-        f32 v1 = sin_half + cos_neg_half;
-        f32 u2 = cos_half - sin_neg_half;
-        f32 v2 = sin_neg_half + cos_half;
-        f32 u3 = cos_neg_half - sin_neg_half;
-        f32 v3 = sin_half + cos_half;
-        q.v[0].u = (u0 - offset.x) * self->uv_scale.value.x + 0.5f;
-        q.v[0].v = (v0 - offset.y) * self->uv_scale.value.y + 0.5f;
-        q.v[1].u = (u1 - offset.x) * self->uv_scale.value.x + 0.5f;
-        q.v[1].v = (v1 - offset.y) * self->uv_scale.value.y + 0.5f;
-        q.v[2].u = (u2 - offset.x) * self->uv_scale.value.x + 0.5f;
-        q.v[2].v = (v2 - offset.y) * self->uv_scale.value.y + 0.5f;
-        q.v[3].u = (u3 - offset.x) * self->uv_scale.value.x + 0.5f;
-        q.v[3].v = (v3 - offset.y) * self->uv_scale.value.y + 0.5f;
+        q.v[0].u = (cos_half - sin_half - offset.x) * self->uv_scale.value.x + 0.5f;
+        q.v[0].v = (sin_neg_half + cos_neg_half - offset.y) * self->uv_scale.value.y + 0.5f;
+        q.v[1].u = (cos_neg_half - sin_half - offset.x) * self->uv_scale.value.x + 0.5f;
+        q.v[1].v = (sin_half + cos_neg_half - offset.y) * self->uv_scale.value.y + 0.5f;
+        q.v[2].u = (cos_half - sin_neg_half - offset.x) * self->uv_scale.value.x + 0.5f;
+        q.v[2].v = (sin_neg_half + cos_half - offset.y) * self->uv_scale.value.y + 0.5f;
+        q.v[3].u = (cos_neg_half - sin_neg_half - offset.x) * self->uv_scale.value.x + 0.5f;
+        q.v[3].v = (sin_half + cos_half - offset.y) * self->uv_scale.value.y + 0.5f;
     }
 }

@@ -9,6 +9,7 @@
 // 0; then calls fn_71007e9ea0(1) on the owner's object fn_710030a820 finds, if any.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/CActorComponent.h"
 #include "game/CDoorCentralUnitLifeComponent.h"
 #include "game/UnkDoorLifeOwner_b56.h"
@@ -40,7 +41,6 @@ struct UnkIdHolder_b56dl {
 struct UnkDoorLife_l8d8190;
 void fn_71008d8190(UnkDoorLife_l8d8190* self);
 struct UnkDoorLifeShield_b56;
-UnkDoorLifeShield_b56* fn_710030a820(UnkDoorLifeOwner_b56* owner);
 void fn_71007e9ea0(UnkDoorLifeShield_b56* shield, bool flag);
 
 void fn_71008ca0b8(UnkDoorLife_b56* self, bool closed) {

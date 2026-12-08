@@ -52,7 +52,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 // The display object at argument `index` (not decompiled yet).
-UnkGuiDisplayObject* fn_710109b870(lua_State* L, int index);
 void fn_71011ba65c(UnkGuiRoot* root, const CRntString& name);
 void fn_71011b8be0(UnkGuiRoot* root, const CRntString& name);
 void fn_71011ba2d4(UnkGuiRoot* root, const CRntString& name);

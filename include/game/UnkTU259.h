@@ -57,3 +57,6 @@ extern f32 g_unk_7101a1e720[] __attribute__((visibility("hidden")));
 f32 fn_71001d0a34(UnkRenderTargetA1* target);
 f32 fn_71001d0a70(UnkRenderTargetA1* target);
 f32 fn_71001d0a7c(UnkRenderTargetA1* target);
+bool fn_71001cb51c(UnkRenderTargetA1* target);
+bool fn_71001d206c(UnkRenderTargetA1* target);
+void fn_71001d44bc(UnkRenderTargetA1* target, void* a);

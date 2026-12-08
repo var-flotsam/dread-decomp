@@ -334,7 +334,7 @@ address,size,name,name_source,subsystem,status
 0x7100b0b728,496,base::reflection::refl_InitType<base::global::CRntVector<GUI::CDisplayObjectStateDef*>>,reflection,engine/reflection,O
 0x7100b0b918,84,fn_7100b0b918,unknown,engine/reflection?,O
 0x7100b0b96c,112,fn_7100b0b96c,unknown,engine/reflection?,O
-0x7100b0b9dc,292,fn_7100b0b9dc,unknown,unknown,U
+0x7100b0b9dc,292,fn_7100b0b9dc,unknown,unknown,O
 0x7100b0bb00,360,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectStateDef*>>::TElementIterator>,reflection,engine/reflection,O
 0x7100b0bc68,88,fn_7100b0bc68,unknown,engine/reflection?,O
 0x7100b0bcc0,12,fn_7100b0bcc0,unknown,unknown,O
@@ -1475,7 +1475,7 @@ address,size,name,name_source,subsystem,status
 0x7100b3d140,44,fn_7100b3d140,unknown,audio?,O
 0x7100b3d16c,96,fn_7100b3d16c,unknown,gui?,O
 0x7100b3d1cc,252,fn_7100b3d1cc,unknown,unknown,O
-0x7100b3d2c8,316,fn_7100b3d2c8,unknown,engine/reflection?,U
+0x7100b3d2c8,316,fn_7100b3d2c8,unknown,engine/reflection?,m
 0x7100b3d404,260,fn_7100b3d404,unknown,unknown,U
 0x7100b3d508,432,fn_7100b3d508,unknown,unknown,U
 0x7100b3d6b8,1320,fn_7100b3d6b8,unknown,audio?,U
@@ -1537,7 +1537,7 @@ address,size,name,name_source,subsystem,status
 0x7100b45acc,144,fn_7100b45acc,unknown,unknown,O
 0x7100b45b5c,272,fn_7100b45b5c,unknown,gui?,O
 0x7100b45c6c,140,fn_7100b45c6c,unknown,engine/reflection?,O
-0x7100b45cf8,356,fn_7100b45cf8,unknown,engine/reflection?,U
+0x7100b45cf8,356,fn_7100b45cf8,unknown,engine/reflection?,O
 0x7100b45e5c,768,fn_7100b45e5c,unknown,unknown,U
 0x7100b4615c,68,fn_7100b4615c,unknown,unknown,O
 0x7100b461a0,160,fn_7100b461a0,unknown,gui?,O
@@ -2200,7 +2200,7 @@ address,size,name,name_source,subsystem,status
 0x7100b74ab8,76,fn_7100b74ab8,unknown,gui?,O
 0x7100b74b04,68,fn_7100b74b04,unknown,gui?,O
 0x7100b74b48,84,fn_7100b74b48,unknown,gui?,O
-0x7100b74b9c,320,fn_7100b74b9c,unknown,gui?,U
+0x7100b74b9c,320,fn_7100b74b9c,unknown,gui?,O
 0x7100b74ce0,696,fn_7100b74ce0,unknown,gui?,U
 0x7100b74fa0,188,fn_7100b74fa0,unknown,gui?,O
 0x7100b7505c,4,GUI::CScrollMenuEntryItemRenderer::refl_AddAttributes,reflection,gui,O
@@ -2969,7 +2969,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8f5dc,4,CAIAimAction::refl_AddFields,reflection,game/ai,O
 0x7100b8f5e0,388,CAIAimAction::refl_InitClass,reflection,game/ai,O
 0x7100b8f764,792,fn_7100b8f764,unknown,game/ai?,U
-0x7100b8fa7c,204,fn_7100b8fa7c,unknown,game/ai?,U
+0x7100b8fa7c,204,fn_7100b8fa7c,unknown,game/ai?,O
 0x7100b8fb48,420,fn_7100b8fb48,unknown,game/ai?,m
 0x7100b8fcec,120,fn_7100b8fcec,unknown,game/ai?,O
 0x7100b8fd64,28,fn_7100b8fd64,unknown,game/ai?,O
@@ -3269,7 +3269,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9ace0,388,CCharClassAutectorExplosionEvent::refl_InitClass,reflection,game/characters,O
 0x7100b9ae64,4,fn_7100b9ae64,unknown,game/characters?,O
 0x7100b9ae68,36,fn_7100b9ae68,unknown,game/characters?,O
-0x7100b9ae8c,600,fn_7100b9ae8c,unknown,game/characters?,U
+0x7100b9ae8c,600,fn_7100b9ae8c,unknown,game/characters?,O
 0x7100b9b0e4,28,fn_7100b9b0e4,unknown,game/characters?,O
 0x7100b9b100,12,CCharClassAutectorExplosionEvent::refl_Equals,reflection,game/characters,O
 0x7100b9b10c,8,CCharClassAutectorExplosionEvent::refl_Hash,reflection,game/characters,O

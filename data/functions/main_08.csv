@@ -1,7 +1,7 @@
 address,size,name,name_source,subsystem,status
 0x71008008b0,1224,fn_71008008b0,unknown,game/components?,U
 0x7100800d78,1484,fn_7100800d78,unknown,game/components?,U
-0x7100801344,472,fn_7100801344,unknown,game/components?,U
+0x7100801344,472,fn_7100801344,unknown,game/components?,O
 0x710080151c,1520,fn_710080151c,unknown,game/components?,U
 0x7100801b0c,108,fn_7100801b0c,unknown,game/components?,O
 0x7100801b78,1068,fn_7100801b78,unknown,game/components?,U
@@ -2366,7 +2366,7 @@ address,size,name,name_source,subsystem,status
 0x7100870c08,1444,CInputComponent::CTunableInputComponent::refl_AddFields,reflection,game/components,O
 0x71008711ac,388,CInputComponent::CTunableInputComponent::refl_InitClass,reflection,game/components,O
 0x7100871330,696,fn_7100871330,unknown,game/components?,O
-0x71008715e8,492,fn_71008715e8,unknown,game/components?,U
+0x71008715e8,492,fn_71008715e8,unknown,game/components?,O
 0x71008717d4,1448,fn_71008717d4,unknown,game/components?,M
 0x7100871d7c,88,fn_7100871d7c,unknown,game/components?,O
 0x7100871dd4,536,fn_7100871dd4,unknown,game/components?,O

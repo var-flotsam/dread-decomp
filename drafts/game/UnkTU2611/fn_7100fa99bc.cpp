@@ -5,6 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection.h"
 #include "game/UnkTU2611.h"
 #include "types.h"
 
@@ -12,7 +13,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 struct UnkObject_lfa45a4;
-void fn_7100fa45a4(UnkObject_lfa45a4* self);
 void fn_7100fa64bc(void* self);
 
 struct UnkSubareaStaticZero_lfa99bc {

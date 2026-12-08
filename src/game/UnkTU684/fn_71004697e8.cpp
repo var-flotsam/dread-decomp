@@ -97,7 +97,6 @@ static_assert(sizeof(UnkShockWaveDesc_l4697e8) == 0x210, "");
 static_assert(__builtin_offsetof(UnkShockWaveDesc_l4697e8, name) == 0x1b0, "");
 
 // Spawns the shock wave described for its owner.
-void fn_71009f51f8(UnkShockWaveDesc_l4697e8* desc, UnkActor* owner);
 
 // Picks the field's effect for the AI component's mode and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_l4697e8* desc, bool boosted) {

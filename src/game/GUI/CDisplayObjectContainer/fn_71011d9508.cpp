@@ -63,9 +63,6 @@ struct UnkDisplayObject_71011d9508 {
     UnkChildLink_71011d9508* children;
 };
 
-void fn_71009319dc(const char* str, const char* sep, UnkTokenList_0x70* out);
-void fn_7100931c34(UnkTokenList_0x70* list);
-
 static inline UnkDisplayObject_71011d9508* AsContainer(UnkGuiDisplayObject* object) {
     return reinterpret_cast<UnkDisplayObject_71011d9508*>(object);
 }

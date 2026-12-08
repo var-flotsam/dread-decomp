@@ -299,12 +299,7 @@ UnkIdValueVec_b43a3<g_unk_7101cab338>* fn_7100f6e964(UnkIdValueVec_b43a3<g_unk_7
     return base::refl_IdValueAssign(self, other);
 }
 
-namespace env_move {
-struct CEnvironmentData;
-}
-
 void fn_7100f42c44(void*, void*);
-void fn_7100f44fd8(env_move::CEnvironmentData* self, env_move::CEnvironmentData* other);
 
 // The environment data a map node holds (0x3a8 bytes), copied and moved out of line.
 struct UnkEnvValue_b0196 {
