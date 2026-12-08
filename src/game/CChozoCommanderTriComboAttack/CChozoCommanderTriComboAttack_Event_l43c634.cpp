@@ -5,7 +5,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
 struct UnkTriComboEventId_l43c634 {
