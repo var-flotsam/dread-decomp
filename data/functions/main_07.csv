@@ -3203,7 +3203,7 @@ address,size,name,name_source,subsystem,status
 0x71007a6214,352,CCutsceneComponent_ResetActorsAndReleaseRecords,inferred,unknown,O
 0x71007a6374,100,fn_71007a6374,unknown,unknown,O
 0x71007a63d8,36,fn_71007a63d8,unknown,unknown,O
-0x71007a63fc,860,fn_71007a63fc,unknown,game/components?,U
+0x71007a63fc,860,fn_71007a63fc,unknown,game/components?,O
 0x71007a6758,1024,fn_71007a6758,unknown,game/components?,U
 0x71007a6b58,532,fn_71007a6b58,unknown,game/components?,m
 0x71007a6d6c,172,fn_71007a6d6c,unknown,unknown,O

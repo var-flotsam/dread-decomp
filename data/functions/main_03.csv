@@ -5341,7 +5341,7 @@ address,size,name,name_source,subsystem,status
 0x71003f6d90,616,fn_71003f6d90,unknown,game/ai?,U
 0x71003f6ff8,60,fn_71003f6ff8,unknown,game/ai?,O
 0x71003f7034,1108,fn_71003f7034,unknown,game/ai?,O
-0x71003f7488,676,fn_71003f7488,unknown,game/ai?,U
+0x71003f7488,676,fn_71003f7488,unknown,game/ai?,O
 0x71003f772c,44,fn_71003f772c,unknown,game/ai?,O
 0x71003f7758,4,fn_71003f7758,unknown,game/ai?,O
 0x71003f775c,368,CCaterzillaAIComponent_SendRelaxSpawn90,inferred,game/ai?,O
