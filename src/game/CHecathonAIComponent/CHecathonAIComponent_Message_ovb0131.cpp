@@ -12,6 +12,7 @@
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CCharClassHecathonAIComponent.h"
 #include "game/CFXComponent.h"
+#include "game/CHecathonAIComponent.h"
 #include "game/CHecathonPlanktonFXComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkSwitchObject.h"
@@ -28,10 +29,6 @@ struct UnkPlanktonFX_A3_b71;
 struct UnkWorld;
 struct UnkPart;
 struct UnkObject;
-
-struct UnkHecathonMsg_ovb0131;
-void fn_71005ab080(UnkHecathonMsg_ovb0131* self, bool flag);
-void fn_71005ab414(UnkHecathonMsg_ovb0131* self, bool flag);
 
 struct UnkHecathonFXData_ovb0131 {
     u8 pad_0x0[0x258];
@@ -100,7 +97,8 @@ u32 fn_71005abb48(UnkHecathonMsg_ovb0131* self, UnkHecathonMessage_ovb0131* msg)
     if (flag) {
         if (!playing) {
             state->active = false;
-            fn_71005ab080(self, false);
+            // The same component, in the timeline functions' layout.
+            fn_71005ab080(reinterpret_cast<UnkHecathonAI_b60*>(self), false);
             fn_710080c5d4(reinterpret_cast<UnkPlanktonFX_A3_b71*>(
                               base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(self->field_0x18)),
                           reinterpret_cast<const UnkHecathonTunable_71005abb48*>(&g_unk_71726e8d00)->field_0x28);
@@ -113,7 +111,8 @@ u32 fn_71005abb48(UnkHecathonMsg_ovb0131* self, UnkHecathonMessage_ovb0131* msg)
     } else {
         if (!playing && !state->busy) {
             state->active = true;
-            fn_71005ab414(self, false);
+            // The same component, in the timeline functions' layout.
+            fn_71005ab414(reinterpret_cast<UnkHecathonAI_b60*>(self), false);
         }
         if (state->effect_on) {
             UnkWorld* fx = self->owner->fx;

@@ -5,3 +5,15 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern void* g_unk_7101a4f7f0[];  // The component's vtable.
+
+// The component as include/game/UnkHecathonAI_b60.h lays it out.
+struct UnkHecathonAI_b60;
+// Turn the attack's timeline entry off / on (the second argument is unused).
+void fn_71005ab080(UnkHecathonAI_b60* self, bool);
+void fn_71005ab414(UnkHecathonAI_b60* self, bool);
+// Reset the attack; end it and re-arm it.
+void fn_71005a9eac(UnkHecathonAI_b60* self);
+void fn_71005ab918(UnkHecathonAI_b60* self);
+
+struct UnkHecathonKey_b60;
+extern UnkHecathonKey_b60 g_unk_710164a0b8;  // reached through the GOT
