@@ -2,10 +2,8 @@
 // edges a->b and b->c, skipping points already marked in the mask, and returns the bits of the points whose
 // cast hit. Names and layouts are placeholders.
 #include "base/math/Vector3.h"
+#include "game/CPowerBombMovement.h"
 #include "types.h"
-
-// The twelve points around the bomb (offsets before its rotation).
-__attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164b6f8[12];
 
 struct UnkPowerBombCaster_laaef20;
 bool fn_7100aaf0b0(UnkPowerBombCaster_laaef20* caster, const base::math::Vector3* start,
