@@ -213,7 +213,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710013caac,2148,drafts/game/UnkTU112/fn_710013caac.cpp,calls,7.7,494,lean-r6k,same calls and control flow; stack layout (frame 0x840 vs 0x850; in/out 8 bytes off); callee-saved register an
 0x710013ffbc,744,drafts/game/UnkTU112/fn_710013ffbc.cpp,control flow,46.4,95,lean-r2kd,notify loop matches; removed-list find loop is peeled (first compare hoisted) in ours; original walks index an
 0x71001421e0,444,drafts/game/UnkTU122/fn_71001421e0.cpp,calls,75.0,24,lean-ob1,case 20 (vtable slot 3 call) not tail-merged into the virtual-delete case's blr; block order around cases 18-2
-0x710014699c,160,drafts/game/UnkTU134/UnkTU134_Construct_l14699c.cpp,match,100.0,0,lean-nt400,matches; held: 1 declaration problem: src/game/UnkTU134/UnkTU134_Construct_l14699c.cpp:31 fn_710014699c: defined as void fn_710014699c(UnkTagged134_l14699c*; UnkWidgetArg*) -> declared elsewhere with other types;...
 0x710014736c,92,drafts/game/UnkTU134/UnkTU134_Activate_l14736c.cpp,operations,0.0,23,lean-nt400,extra callee-saved reg: constant 1 hoisted and shared
 0x7100147730,208,drafts/game/UnkTU134/UnkTU134_CopyWords_l147730.cpp,operations,3.8,49,lean-nt400,original keeps this-0x20 base and offset 0x40 unfolded
 0x710014a934,224,drafts/game/UnkTU143/UnkTU143_Recurse_l14a934.cpp,match,100.0,0,lean-nt400,matches; held: three callee signatures and its own differ from existing declarations (fn_71000152b8; fn_7100195304; fn_710014a934)

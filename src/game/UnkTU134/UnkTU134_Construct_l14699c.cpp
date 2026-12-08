@@ -1,7 +1,10 @@
 // tools/tu_map.py unit 134: constructor of a tagged object: vtables, widget sub-object at +0x28, a
 // registered member at +0x168. Names and layouts are placeholders.
+#include "game/UnkSwitchObject.h"
 #include "game/UnkTU32.h"
 #include "types.h"
+
+using base::global::CStrId;
 
 struct UnkWidget_20823c;
 struct UnkWidgetArg;
@@ -28,13 +31,17 @@ struct UnkTagged134_l14699c {
 };
 static_assert(__builtin_offsetof(UnkTagged134_l14699c, field_0x244) == 0x244, "layout");
 
-void fn_710014699c(UnkTagged134_l14699c* self, UnkWidgetArg* arg) {
+void fn_710014699c(UnkSwitchObject* object, const CStrId* name) {
+    // This unit's view of the object: the header spells out only what the switch reads.
+    UnkTagged134_l14699c* self = reinterpret_cast<UnkTagged134_l14699c*>(object);
     self->resource = nullptr;
     self->flags = 0xff09f000;
     self->tag = 0x600d600d;
     self->vtable = g_unk_7101a1c9e0 + 0x10;
     self->vtable_0x20 = g_unk_7101a1c9e0 + 0x1d0;
-    fn_710020823c(reinterpret_cast<UnkWidget_20823c*>(self->sub), arg);
+    // The sub-object's constructor takes the name as its own placeholder argument type.
+    fn_710020823c(reinterpret_cast<UnkWidget_20823c*>(self->sub),
+                  reinterpret_cast<UnkWidgetArg*>(const_cast<CStrId*>(name)));
     self->field_0x160 = 0;
     fn_71000255c4(self->member);
     self->flag_0x240 = 0;
