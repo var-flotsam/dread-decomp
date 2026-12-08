@@ -1,28 +1,23 @@
-// Unit 25: looks an id pair up in the two-level table; when both ids come back empty, takes the
-// pair the fallback lookup returns instead. Names and layouts are placeholders.
+// Unit 25: resolves an AssetID through an asset path table (base/core/AssetPathTable.h): the
+// AssetID the type's record gives the path without a search; when both ids come back empty, the one
+// the search returns instead.
 
+#include "base/core/AssetID.h"
+#include "base/core/AssetPathTable.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
+using base::core::AssetPathTable;
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPool;
 using base::global::StringPoolEntry;
 
-template <class Value>
-struct UnkKeyedTable;
-struct UnkInnerEntry;
-struct UnkIdKey;
+using UnkResult = base::core::AssetID;
 
-struct UnkResult {
-    CStrId name;
-    CFilePathStrId path;
-    UnkResult() : name(base::global::CStrId::Empty()), path(g_empty_file_path_id) {}
-};
-
-UnkResult fn_710001af30(UnkKeyedTable<UnkInnerEntry>* table, const UnkIdKey* key);
-UnkResult fn_710001b12c(UnkKeyedTable<UnkInnerEntry>* table, const UnkIdKey* key, u64 arg);
+UnkResult fn_710001af30(AssetPathTable* table, const UnkResult* key);
+UnkResult fn_710001b12c(AssetPathTable* table, const UnkResult* key, u64 arg);
 
 // Releases `old`, the id `dst` holds (left empty), then takes `src`'s; `src` is left empty.
 inline void TakeName(CStrId& dst, StringPoolEntry* old, CStrId& src) {
@@ -51,16 +46,16 @@ inline void TakePath(CFilePathStrId& dst, StringPoolEntry* old, CFilePathStrId& 
     src.data = &pool->empty;
 }
 
-UnkResult fn_710001b870(UnkKeyedTable<UnkInnerEntry>* table, const UnkIdKey* key, u64 arg) {
+UnkResult fn_710001b870(AssetPathTable* table, const UnkResult* key, u64 arg) {
     UnkResult result = fn_710001af30(table, key);
-    StringPoolEntry* name = result.name.data;
+    StringPoolEntry* name = result.id.data;
     if (name != &g_string_pool->empty)
         return result;
     StringPoolEntry* path = result.path.data;
     if (path != &g_file_path_pool->empty)
         return result;
     UnkResult fallback = fn_710001b12c(table, key, arg);
-    TakeName(result.name, name, fallback.name);
+    TakeName(result.id, name, fallback.id);
     TakePath(result.path, path, fallback.path);
     return result;
 }
