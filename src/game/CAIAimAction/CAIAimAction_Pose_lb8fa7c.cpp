@@ -4,12 +4,10 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAIAimAction.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU19.h"
 #include "types.h"
-
-using UnkAimAction = UnkTrackAction;
-struct UnkPosition;
 
 struct UnkAimBlendSpace_ovb0115 {
     virtual const base::reflection::CType* GetClass();

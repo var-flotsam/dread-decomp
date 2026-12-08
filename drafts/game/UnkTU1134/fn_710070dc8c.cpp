@@ -1,4 +1,5 @@
 #include "base/global/CStrId.h"
+#include "game/CActionInstance.h"
 #include "game/UnkMotionRule.h"
 #include "types.h"
 
@@ -108,7 +109,6 @@ struct UnkTU1134_b257a {
 };
 
 bool fn_7100c95ed8(UnkPlayer_b42*);
-s32 fn_7100c95f28(UnkPlayer_b42*);
 f32 fn_7100c95f34(UnkPlayer_b42*);
 f32 fn_7100b8aff0(f32, const UnkAnimTiming*);
 void fn_7100b8b3bc(UnkTimeline*, void*, UnkMotionTracks*, const u32*, f32, f32);
