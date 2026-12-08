@@ -1,6 +1,6 @@
-// base::animation::CAnimationBlendSkeletonTransformer's unit (tools/tu_map.py unit 10): the destructor
-// of a blend state that clears itself first (three growable arrays emptied, the rest zeroed), then
-// releases its first two arrays' storage. Names and layouts are placeholders.
+// base::animation::CAnimationBlendSkeletonTransformer's unit: the destructor of a blend state that clears
+// itself first (three growable arrays emptied, the rest zeroed), then its arrays release their storage.
+// Names and layouts are placeholders.
 #include <string.h>
 
 #include "game/UnkTU9.h"
@@ -11,6 +11,12 @@ struct UnkBlendArray_l003480 {
     s32 capacity;
     void* data;
 
+    // What the owner's destructor does with each array: frees the storage, leaving the members as they are.
+    void Release() {
+        if (data)
+            fn_7100002cd0(data);
+    }
+
     void Free() {
         if (data) {
             count = 0;
@@ -18,12 +24,6 @@ struct UnkBlendArray_l003480 {
             fn_7100002cd0(data);
             data = nullptr;
         }
-    }
-
-    // What the owner's destructor does with the storage: frees it, leaving the members as they are.
-    void Release() {
-        if (data)
-            fn_7100002cd0(data);
     }
 };
 
@@ -53,10 +53,9 @@ struct UnkBlendState_l003480 {
     }
 };
 
-// The destructor: clears the state, then frees the storage of the arrays at 0x20 and 0x10 (the one at
-// 0x30 is left to its owner).
 void fn_7100003480(UnkBlendState_l003480* self) {
     self->Clear();
+    self->array_0x30.Release();
     self->array_0x20.Release();
     self->array_0x10.Release();
 }

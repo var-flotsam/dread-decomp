@@ -1,8 +1,6 @@
 // CChozoCommanderAuraScratchAttack's unit (tools/tu_map.py unit 645): the scratch's start. After the ground
-// attack's step (fn_710042bb3c), with a commander AI and the owner's spawner (+0x2a0), spawns the unit's
-// object (slot 0x168, as src/game/UnkUnit1049/UnkUnit1049_b50.cpp) and hands its part of kind 4 the AI's
-// area (+0x15d1c) raised by 150, then starts the part (slot 0x80) and releases the object (slot 0x48).
-// Names and layouts are placeholders.
+// attack's step, with a commander AI and the owner's spawner, spawns the unit's object and hands its part of
+// kind 4 the AI's area raised by 150, then starts the part. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -92,9 +90,9 @@ void fn_7100427cd4(UnkScratchAttack_l427cd4* self) {
     if (!spawned)
         return;
     u32 field_0x0 = ai->area.field_0x0;
+    u32 field_0xc = ai->area.field_0xc;
     f32 y = ai->area.y + 150.0f;
     u32 field_0x8 = ai->area.field_0x8;
-    u32 field_0xc = ai->area.field_0xc;
     UnkScratchPart_l427cd4* part = AreaPart(spawned->part);
     part->area.field_0x0 = field_0x0;
     part->area.y = y;
