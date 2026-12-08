@@ -1,5 +1,6 @@
 // UnkTU2772 (nn::atk): fills a wave-info record (format, loop, rate, frames, per-channel data and ADPCM
 // parameters) from a wave file's info block, or from the other reader kind. Names and layouts are placeholders.
+#include "game/UnkTU2772.h"
 #include "types.h"
 
 struct UnkAtkTable;
@@ -7,7 +8,6 @@ struct UnkAtkTable;
 char* fn_7101213684(char* p0, u32 p1);
 char* fn_71012136ac(char* p0, char* p1);
 char* fn_71012136b8(char* p0);
-void* fn_7101213640(UnkAtkTable* self);
 u32 fn_7101213724(char* p0, char* p1);
 
 struct UnkAtkAdpcmParam_2133d8 {

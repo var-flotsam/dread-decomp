@@ -15,8 +15,6 @@ using unk_static_init::UnkEnumType;
 
 extern UnkEnumType g_unk_71729f01e8;
 
-s32 fn_7100df71d4(UnkGameManager* manager, const CRntString& name);
-
 // One of the main menu's entries.
 struct UnkMenuEntry_lb00d5c {
     bool marked;

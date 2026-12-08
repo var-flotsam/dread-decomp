@@ -12,6 +12,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU399.h"
 #include "game/animtree/CAnimTreeControl.h"
+#include "game/animtree/CBoneControl.h"
 #include "game/animtree/CLookAtPosControl.h"
 #include "types.h"
 
@@ -19,7 +20,6 @@ using base::math::CVector3D;
 
 const base::reflection::CClass* fn_7100c54948();  // CCharClassTrackTargetTrack::refl_GetClass
 struct UnkLookAt_l3fd194;
-void fn_71002e288c(UnkLookAt_l3fd194*, u64);
 
 struct UnkLookAt_l543484 {
     void** vtable;
