@@ -308,7 +308,7 @@ address,size,name,name_source,subsystem,status
 0x7100f11780,1384,CReserveTankInfo_InitStatics,inferred,game?,O
 0x7100f11ce8,216,fn_7100f11ce8,unknown,unknown,O
 0x7100f11dc0,136,fn_7100f11dc0,unknown,unknown,O
-0x7100f11e48,788,fn_7100f11e48,unknown,game/ai?,U
+0x7100f11e48,788,fn_7100f11e48,unknown,game/ai?,O
 0x7100f1215c,936,fn_7100f1215c,unknown,game/ai?,U
 0x7100f12504,1280,fn_7100f12504,unknown,unknown,U
 0x7100f12a04,4,fn_7100f12a04,unknown,game/ai?,O
@@ -400,8 +400,8 @@ address,size,name,name_source,subsystem,status
 0x7100f1641c,208,fn_7100f1641c,unknown,game?,O
 0x7100f164ec,264,fn_7100f164ec,unknown,unknown,O
 0x7100f165f4,460,fn_7100f165f4,unknown,unknown,O
-0x7100f167c0,624,fn_7100f167c0,unknown,unknown,U
-0x7100f16a30,992,fn_7100f16a30,unknown,gui?,U
+0x7100f167c0,624,fn_7100f167c0,unknown,unknown,O
+0x7100f16a30,992,fn_7100f16a30,unknown,gui?,O
 0x7100f16e10,596,fn_7100f16e10,unknown,gui?,U
 0x7100f17064,436,fn_7100f17064,unknown,audio?,O
 0x7100f17218,440,fn_7100f17218,unknown,game?,O
@@ -4910,7 +4910,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbcb70,128,lua_lib::__gc,string,script/bindings,O
 0x7100fbcbf0,260,lua_lib::__eq,string,script/bindings,O
 0x7100fbcd00,512,lua_lib::__newindex,string,script/bindings,O
-0x7100fbcf00,856,lua_lib::__index,string,script/bindings,U
+0x7100fbcf00,856,lua_lib::__index,string,script/bindings,O
 0x7100fbd260,184,fn_7100fbd260,unknown,engine/reflection?,O
 0x7100fbd320,276,fn_7100fbd320,unknown,unknown,O
 0x7100fbd434,572,fn_7100fbd434,unknown,unknown,U

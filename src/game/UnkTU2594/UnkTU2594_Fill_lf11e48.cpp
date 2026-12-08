@@ -4,6 +4,7 @@
 #include <new>
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkStateMachinePool.h"
 #include "game/UnkTU1118.h"
 #include "types.h"
 
@@ -68,19 +69,6 @@ struct UnkPoolEntry_lf11e48 {
     bool field_0x4c;                      // 0x4c
 };
 static_assert(__builtin_offsetof(UnkPoolEntry_lf11e48, field_0x4c) == 0x4c, "layout");
-
-// The pool (0x40 bytes; the navigation component names it "NavComponentStateMachinePool").
-struct UnkStateMachinePool {
-    CStrId name;                                                // 0x0
-    base::global::CRntVector<UnkPoolEntry_lf11e48*> entries;    // 0x8
-    u32 field_0x30;                                             // 0x30
-    u32 field_0x34;                                             // 0x34
-    u32 field_0x38;                                             // 0x38
-
-    void SetName(const CStrId& name) asm("fn_7100f11e48");
-};
-static_assert(__builtin_offsetof(UnkStateMachinePool, field_0x38) == 0x38, "layout");
-static_assert(sizeof(UnkStateMachinePool) == 0x40, "size");
 
 void UnkStateMachinePool::SetName(const CStrId& new_name) {
     field_0x38 = 16;

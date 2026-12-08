@@ -10,8 +10,6 @@
 
 struct UnkAimSamples_b8fb48;
 
-extern bool g_unk_71726cb9c0;
-
 // One sample: the time and the bone's matrix.
 struct UnkAimSample_b8fb48 {
     f32 time;

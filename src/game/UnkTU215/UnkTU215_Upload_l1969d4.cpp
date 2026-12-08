@@ -25,7 +25,7 @@ struct UnkQuadColor {
     f32 a;
 };
 
-struct UnkQuadCorners {
+struct UnkQuadPoints_l1969d4 {
     UnkQuadPoint points[4];
 };
 
@@ -56,8 +56,8 @@ struct UnkQuadBatch {
     u8 pad_0x30[0x68];
     u32 current;
     u8 pad_0x9c[0x64];
-    UnkQuadCorners* corners;
-    UnkQuadCorners* rects;
+    UnkQuadPoints_l1969d4* corners;
+    UnkQuadPoints_l1969d4* rects;
     UnkQuadColors* colors;
     u32 capacity;
     u8 pad_0x11c[0xc];
@@ -87,8 +87,8 @@ void fn_71001969d4(UnkQuadBatch* self) {
     self->dirty = 0;
 
     UnkQuadColors* colors = self->colors;
-    UnkQuadCorners* rectData = self->rects;
-    UnkQuadCorners* cornerData = self->corners;
+    UnkQuadPoints_l1969d4* rectData = self->rects;
+    UnkQuadPoints_l1969d4* cornerData = self->corners;
     for (u64 i = 0; i < self->count; i++) {
         UnkQuadItem* item = self->items[i];
 
@@ -102,7 +102,7 @@ void fn_71001969d4(UnkQuadBatch* self) {
             base::math::Vector3 p1 = TransformPointByMatrixWithPerspectiveDivide(mat, &g_unk_7101a1e054);
             base::math::Vector3 p2 = TransformPointByMatrixWithPerspectiveDivide(mat, &g_unk_7101a1e060);
             base::math::Vector3 p3 = TransformPointByMatrixWithPerspectiveDivide(mat, &g_unk_7101a1e06c);
-            UnkQuadCorners& corners = cornerData[i];
+            UnkQuadPoints_l1969d4& corners = cornerData[i];
             corners.points[0].x = p0.x;
             corners.points[0].y = p0.y;
             corners.points[1].x = p1.x;
@@ -115,7 +115,7 @@ void fn_71001969d4(UnkQuadBatch* self) {
 
         if (item->rectDirty || self->refreshAll) {
             item->rectDirty = 0;
-            UnkQuadCorners& rect = rectData[i];
+            UnkQuadPoints_l1969d4& rect = rectData[i];
             rect.points[0].x = item->x;
             rect.points[0].y = item->y + item->height;
             rect.points[1].x = item->x;

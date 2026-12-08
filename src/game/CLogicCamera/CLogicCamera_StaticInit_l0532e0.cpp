@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/UnkTU341.h"
 
 using namespace unk_static_init;
 
@@ -43,7 +44,6 @@ extern TypeConverter g_unk_71729fde70;
 UnkEnumType* fn_7100231b40();
 void fn_71010532c8(void* dst, const void* src);
 extern TypeConverter g_unk_71729fde90;
-UnkEnumType* fn_7100231c1c();
 void fn_7101052448(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CLogicCamera_InitStatics() {

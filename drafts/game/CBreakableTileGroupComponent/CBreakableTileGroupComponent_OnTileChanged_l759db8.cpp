@@ -19,7 +19,7 @@
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
-#include "../../game_aca57c/UnkBufferString.h"
+#include "../../../src/game_aca57c/UnkBufferString.h"
 
 using base::global::CStrId;
 

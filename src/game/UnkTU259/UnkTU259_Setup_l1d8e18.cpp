@@ -6,12 +6,6 @@
 #include "game/UnkTU259.h"
 #include "types.h"
 
-struct UnkHandle;
-
-extern UnkHandle* g_unk_716e595ed0;
-extern UnkHandle* g_unk_716e595ed8;
-extern UnkHandle* g_unk_716e595ee0;
-
 struct UnkFilterPasses_l1d8e18 {
     u8 pad_0x0[0x8];
     void* view;  // 0x8

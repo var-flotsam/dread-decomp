@@ -19,8 +19,6 @@ struct UnkAimSamples_b8fb48;
 void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
                    f32 start, f32 end, f32 step);
 
-extern bool g_unk_71726cb9c0;
-
 struct UnkCannonShotAnimation_l466fd8 {
     u8 pad_0x0[0x30];
     u64 hash;  // 0x30
