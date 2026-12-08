@@ -37,7 +37,7 @@ struct UnkButtonSprite_l1bfd28 {
 struct UnkGuiButton_l1bfd28 : UnkGuiDisplayObject {
     u8 pad_0x198[0x250 - 0x198];
     bool tint_on_focus;  // 0x250
-    bool fade_on_focus;  // 0x251
+    bool show_background_on_focus;  // 0x251
     u8 pad_0x252[0x270 - 0x252];
     WeakHandle* owner;           // 0x270
     UnkGuiDisplayObject* sprite;    // 0x278
@@ -59,7 +59,7 @@ struct UnkGuiButton_l1bfd28 : UnkGuiDisplayObject {
             UnkButtonColor_l1bfd28 color(0.4f, 0.4f, 0.4f, alpha);
             unk_gui::fn_71011cfc24(s, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
             fn_71011f9878(sprite);
-        } else if (fade_on_focus) {
+        } else if (show_background_on_focus) {
             unk_gui::fn_71011cfba8(sprite, 0.0f);
             fn_71011f9878(sprite);
         } else {
