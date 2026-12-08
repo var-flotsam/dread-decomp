@@ -11,10 +11,6 @@
 
 using base::global::CRntString;
 
-using unk_static_init::UnkEnumType;
-
-extern UnkEnumType g_unk_71729f01e8;
-
 // One of the main menu's entries.
 struct UnkMenuEntry_lb00d5c {
     bool marked;
