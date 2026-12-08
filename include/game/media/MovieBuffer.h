@@ -15,6 +15,9 @@ public:
     Buffer(const Buffer& other);
     ~Buffer();
     void SetRange(s32 offset, s32 size);
+    void SetNvnDev(void* device);
+    void SetNvnSync(void* sync);
+    void SetDataAndCapacity(void* data, u64 capacity);
 
 private:
     u8 storage[0x40];
