@@ -491,8 +491,11 @@ class QualifiedNames(unittest.TestCase):
             # a text that spells it is undecided: the class's own block only
             self.assertEqual(self.ties(self.DEF + other + use, files=files),
                              ["CActorDef::field_0x68", "CActorDef::vf_0x20"], other)
-        # and a name written from the global scope, the one positive case there
+        # not even a name written from the global scope ties there (the shortcut was dropped, review round 3)
         self.assertEqual(self.ties(self.NESTED + "void k() { auto p = &::CActorDef::field_0x68; }\n"
+                                   "void g(::CActorDef* a) { a->field_0x68 = 1; }"), [])
+        # in a text that does not spell the holder, it ties as before
+        self.assertEqual(self.ties("void k() { auto p = &::CActorDef::field_0x68; }\n"
                                    "void g(::CActorDef* a) { a->field_0x68 = 1; }"),
                          ["CActorDef::field_0x68", "CActorDef::field_0x68"])
 
@@ -507,13 +510,12 @@ class QualifiedNames(unittest.TestCase):
         with tree(None, dict({self.HEADER: self.DEF}, **files)) as d:
             self.assertEqual(du.undecided_files([self.ROW], Path(d)),
                              {"CActorDef": ["src/reflection/k.cpp", "include/reflected/CCutSceneDef.h"]})
-        # a use of the member name in an undecided file is refused unless written from the global scope
-        files["src/game/b.cpp"] = "void CCutSceneDef::h(CActorDef* a) { a->field_0x68 = 1; }\n"
-        got = self.check(files, [dict(self.ROW, uses="src/game/a.cpp")])
-        self.assertEqual(len(got), 1, got)
-        self.assertTrue(got[0].startswith("src/game/b.cpp:1: field_0x68 here may belong to another class"), got)
-        files["src/game/b.cpp"] = "void CCutSceneDef::h(::CActorDef* a) { a->field_0x68 = 1; }\n"
-        self.assertEqual(self.check(files, [dict(self.ROW, uses="src/game/a.cpp src/game/b.cpp")]), [])
+        # a use of the member name in an undecided file is refused, however the class is written
+        for written in ("CActorDef", "::CActorDef"):
+            files["src/game/b.cpp"] = f"void CCutSceneDef::h({written}* a) {{ a->field_0x68 = 1; }}\n"
+            got = self.check(files, [dict(self.ROW, uses="src/game/a.cpp")])
+            self.assertEqual(len(got), 1, got)
+            self.assertTrue(got[0].startswith("src/game/b.cpp:1: field_0x68 here may belong to another class"), got)
         # for a row at the global scope, a class in any namespace is inside its scope as well; a sibling
         # namespace's class beside a namespaced row still clashes (Tree.test_each_kind_of_other_type)
         self.assertEqual(self.check({"src/x.cpp": "namespace game { struct CActorDef {}; struct CActorDef; }\n"}), [])
@@ -577,7 +579,7 @@ class QualifiedNames(unittest.TestCase):
         both = dict(self.OUTER, **self.INNER)
         self.assertEqual(self.ties(code, both), ["CActorDef::field_0x68", "CActorDef::vf_0x20"])   # undecided
         self.assertEqual(self.ties(code.replace("a->", "a->x; ::CActorDef* c; c->"), both),
-                         ["CActorDef::field_0x68", "CActorDef::vf_0x20", "CActorDef::field_0x68"])
+                         ["CActorDef::field_0x68", "CActorDef::vf_0x20"])   # not even through `::CActorDef`
         # the nested row alone, in a text that holds only the nested class
         self.assertEqual(self.ties(self.NESTED + "void g(CCutSceneDef::CActorDef* b) { b->field_0x68 = 1; }",
                                    self.INNER), ["CCutSceneDef::CActorDef::field_0x68"] * 2)
@@ -590,12 +592,15 @@ class QualifiedNames(unittest.TestCase):
         files = {"src/reflection/k.cpp": self.GENERATED}
         self.assertEqual(self.ties(self.DEF + "namespace CCutSceneDef { " + derived + " }", files=files),
                          ["CActorDef::field_0x68", "CActorDef::vf_0x20"])
-        # in a text undecided for the class (it spells the holder, defined elsewhere), a base written from the
-        # global scope ties, a bare one does not
+        # in a text undecided for the class (it spells the holder, defined elsewhere), no base ties, bare or
+        # written from the global scope
         files = {"include/reflected/CCutSceneDef.h": self.NESTED}
         text = self.DEF + "void CCutSceneDef::h(CCutSceneDef* p);\n" + derived
         self.assertEqual(self.ties(text, files=files), ["CActorDef::field_0x68", "CActorDef::vf_0x20"])
         self.assertEqual(self.ties(text.replace(": CActorDef", ": ::CActorDef"), files=files),
+                         ["CActorDef::field_0x68", "CActorDef::vf_0x20"])
+        # and outside it, a rooted base ties as before
+        self.assertEqual(self.ties(self.DEF + derived.replace(": CActorDef", ": ::CActorDef"), files=files),
                          ["CActorDef::field_0x68", "CActorDef::vf_0x20", "CActorDef::vf_0x20"])
 
 
@@ -730,10 +735,48 @@ class QualifiedNamesReview(unittest.TestCase):
             # and nothing in the focus file is tied but the listed class's own lines (none of these is in it)
             self.assertEqual(lines, [], name)
 
-    def test_the_rooted_name_is_the_one_positive_case(self):   # round 1, C3
-        files = {"include/CCutSceneDef.h": self.HOLDER + "  void g(::CActorDef* a) { a->field_0x68 = 1; }\n};\n"}
-        rows = [dict(self.ROWS[0], uses="include/CCutSceneDef.h"), self.ROWS[1]]
-        self.assertEqual(self.run_on(files, "include/CCutSceneDef.h", rows), ([], [3]))
+    # Round 3 (2026-12-08): a `::` that continues a qualifier after `)`, `>`, `]` or a name was read as a rooted
+    # name. Each of these the old tool refused; each must fail --check and tie nothing, decided file or not.
+    HOLDER_H = {"include/H.h": "struct CCutSceneDef {\n  struct CActorDef { bool field_0x68; };\n};\n"
+                               "CCutSceneDef MakeHolder();\n#define H(x) x##SceneDef\n"}
+    CONTINUED = {
+        "E1 template-id qualifier": ({"include/A.h": "template<class T> struct Outer {\n  struct CActorDef "
+            "{ bool field_0x68; };\n};\n", "src/x.cpp": "void f() { auto m = &Outer<int>::CActorDef::field_0x68; }\n"}, ""),
+        "E2 decltype qualifier, no family word": (dict(HOLDER_H, **{"src/x.cpp":
+            "void f() { auto h = MakeHolder(); auto m = &decltype(h)::CActorDef::field_0x68; }\n"}), ""),
+        "E2b decltype qualifier with whitespace": (dict(HOLDER_H, **{"src/x.cpp":
+            "void f() { auto h = MakeHolder(); auto m = &decltype(h) ::CActorDef::field_0x68; }\n"}), ""),
+        "E2c decltype qualifier as a variable's type": (dict(HOLDER_H, **{"src/x.cpp":
+            "void f() { auto h = MakeHolder(); decltype(h) :: CActorDef* a = nullptr; a->field_0x68 = 1; }\n"}),
+            "src/x.cpp"),
+        "E3 token-pasting macro": (dict(HOLDER_H, **{"src/x.cpp":
+            "void f() { auto m = &H(CCut)::CActorDef::field_0x68; }\n"}), ""),
+        "E4 decltype of the holder, undecided file": (dict(HOLDER_H, **{"src/x.cpp":
+            "void f() { auto m = &decltype(CCutSceneDef())::CActorDef::field_0x68; }\n"}), ""),
+        "E5 the rooted name inside the holder": ({"include/H.h": "struct CCutSceneDef {\n  struct CActorDef "
+            "{ bool field_0x68; };\n  void g(::CActorDef* a) { a->field_0x68 = 1; }\n};\n"}, "include/H.h"),
+        "E6 the nested-class route inside #if 0": ({"include/H.h": "#if 0\nstruct CCutSceneDef {\n  struct CActorDef "
+            "{ bool field_0x68; };\n};\n#endif\n", "src/x.cpp":
+            "#if 0\nvoid CCutSceneDef::g() { auto m = &CActorDef::field_0x68; }\n#endif\n"}, ""),
+        "E6b an alias of the holder inside #ifdef": ({"include/H.h": "struct CCutSceneDef {\n  struct CActorDef "
+            "{ bool field_0x68; };\n  void g();\n};\n#ifdef NEVER\ntypedef CCutSceneDef CS;\n#endif\n", "src/x.cpp":
+            "#ifdef NEVER\nvoid CS::g() { auto m = &CActorDef::field_0x68; }\n#endif\n"}, ""),
+    }
+
+    def test_a_continued_qualifier_ties_nothing_and_refuses(self):
+        for name, (files, uses) in self.CONTINUED.items():
+            focus = next(f for f in files if f.startswith("src/")) if "src/x.cpp" in files else "include/H.h"
+            rows = [dict(self.ROWS[0], uses=uses), self.ROWS[1]]
+            problems, lines = self.run_on(files, focus, rows)
+            self.assertEqual(lines, [], name)
+            self.assertTrue(any("field_0x68" in p and focus in p for p in problems), (name, problems))
+
+    def test_a_rooted_name_ties_only_where_nothing_continues_it(self):
+        for code, want in (("void f() { auto m = &::CActorDef::field_0x68; }\n", [1]),
+                           ("struct D { ::CActorDef* a; };\nvoid f(D d) { ::CActorDef* a = d.a; a->field_0x68 = 1; }\n",
+                            [2])):
+            rows = [dict(self.ROWS[0], uses="src/x.cpp" if "a->" in code else ""), self.ROWS[1]]
+            self.assertEqual(self.run_on({"src/x.cpp": code}, "src/x.cpp", rows), ([], want), code)
 
     def test_without_the_holder_in_reach_it_ties_as_before(self):   # controls of D1 to D4
         for name in ("D1", "D2", "D3", "D4"):

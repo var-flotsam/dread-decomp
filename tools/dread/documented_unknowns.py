@@ -68,14 +68,16 @@ beside a listed `CActorDef`): it is another class, not a clash. The rule does no
 declarators; it fails closed by file instead (the review rounds of 2026-12-08). The listed class's *family*
 (family) is computed over the tree: the holders of every such nested class (each part of the name that holds it),
 every class that names one of them in its base clause, every typedef, `using` alias and namespace alias of any of
-them, and every macro whose body names one of them or the class's short name, to a fixed point. A text that
-spells a family name anywhere in its code, or has a `using namespace` of a name not provably unrelated (one that
-is a family name, a namespace alias of the tree, or a namespace that itself holds a `using namespace`), is
-*undecided* for the class (undecided): there the short name ties nothing, and only the class's own block and a
-name written from the global scope (`::CActorDef::field_0x68`, a variable of type `::CActorDef*`) tie;
-tools/documented_unknowns.py --check fails on every other spelling of a listed member name in it
-(undecided_problems). In any other text the nested class cannot be named by the short name, so the rules above
-hold as they did. A class with no nested namesake has an empty family and is untouched. An anonymous namespace
+them, every namespace whose `using namespace` leads to one of them, and every macro whose body names one of them
+or the class's short name, to a fixed point. A text that spells a family name anywhere in its code (in `#if 0` as
+anywhere else) is *undecided* for the class (undecided): there nothing ties but the class's own block, not even a
+name written from the global scope, and tools/documented_unknowns.py --check fails on every other spelling of a
+listed member name in it and on a `using namespace` of a family name (undecided_problems). In any other text the
+nested class cannot be named by the short name, so the rules above hold as they did, with one more refusal in
+every text: a qualified name of the short name ties only when the pattern reads its whole qualifier, so nothing
+ties through `Outer<int>::C`, `decltype(h)::C` or `M(x)::C` (a `::` after `)`, `>`, `]` or a name), and a listed
+member reached through such a name, or through a qualified name of another class, is a --check problem
+(qualified_problems). A class with no nested namesake has an empty family and is untouched. An anonymous namespace
 is a level of the name of what it holds. The same name on any other class, or on an object whose type the text
 does not show, stays a placeholder.
 
@@ -499,8 +501,25 @@ def _open_directives(code: str, scopes: Scopes, fam: frozenset[str], tree) -> li
     return [m for m in _DIRECTIVE.finditer(code) if set(_parts(m.group(1))) & fam]
 
 
-def _rooted(chain: str) -> bool:
-    return re.sub(r"\s+", "", chain).startswith("::")
+# Keywords that may stand directly before a leading `::` without continuing a qualifier through it.
+_BEFORE_ROOT = frozenset("return new delete typename struct class union enum const volatile static virtual public "
+                         "private protected inline constexpr friend throw case else do extern mutable explicit "
+                         "sizeof typedef using".split())
+
+
+def _continued(code: str, start: int, chain: str) -> bool:
+    """Whether the name `chain` written at `start` continues a qualifier the pattern did not take in: `::` stands
+    before it (`A<int> :: C`), or it starts with `::` after a name, `)`, `>` or `]` (`decltype(h)::C`,
+    `Outer<int>::C`, `M(x)::C`). Comments are already blanked, so whitespace is all that is skipped."""
+    before = code[:start].rstrip()
+    if before.endswith(":"):
+        return True
+    if not re.sub(r"\s+", "", chain).startswith("::"):
+        return False
+    if before.endswith((")", ">", "]")):
+        return True
+    w = re.search(r"\w+$", before)
+    return bool(w) and w.group(0) not in _BEFORE_ROOT
 
 
 SLOT = re.compile(r"vf_0x[0-9a-f]+|vf_\d+")   # the slot forms of MEMBER: an override can carry only these
@@ -717,9 +736,8 @@ def block_derives(code: str, scopes: Scopes, usings, i: int, q: str, tree: Hiera
         return False
     chain, pos = bases[0]
     if resolves(chain, pos, scopes, q, usings):
-        # in a text undecided for q (a nested class of its short name may be what the base names), only a base
-        # written from the global scope
-        return not _conflicts(code, scopes, q) and (_rooted(chain) or not undecided(code, scopes, q, tree))
+        # never in a text undecided for q (a nested class of its short name may be what the base names)
+        return not _conflicts(code, scopes, q) and not undecided(code, scopes, q, tree)
     if depth <= 1:
         return False
     name = _parts(chain)[-1]
@@ -843,10 +861,12 @@ def _scope_of(code: str, scopes: Scopes, fn: int, o: int) -> int | None:
 
 
 def _variable_ties(code: str, scopes: Scopes, usings, q: str, members: frozenset[str],
-                   rooted_only: bool = False) -> dict[int, str]:
-    """{offset: "qualified::member"} of the uses the variable rule would tie, wherever the text is; with
-    `rooted_only` (a text undecided for q), only through a type written from the global scope (`::q`)."""
+                   undecided_text: bool = False) -> dict[int, str]:
+    """{offset: "qualified::member"} of the uses the variable rule would tie, wherever the text is; none in a
+    text undecided for q, and none through a type whose qualifier continues one the pattern did not read."""
     out: dict[int, str] = {}
+    if undecided_text:
+        return out
     for a in re.finditer(r"\b(\w+)\s*(?:->|\.)\s*(\w+)\b", code):
         var, mem = a.group(1), a.group(2)
         if mem not in members or var == "this":
@@ -872,7 +892,7 @@ def _variable_ties(code: str, scopes: Scopes, usings, q: str, members: frozenset
             if k in ch:
                 seen.append((o, t))
         if (seen and resolves(seen[-1][1], seen[-1][0], scopes, q, usings)
-                and (not rooted_only or _rooted(seen[-1][1]))):
+                and not _continued(code, seen[-1][0], seen[-1][1])):
             out[a.start(2)] = f"{q}::{mem}"
     return out
 
@@ -919,8 +939,8 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
         if _clashes(code, scopes, q):
             continue
         # a text undecided for q (a nested class of its short name may be named here): only the class's own block
-        # and names written from the global scope tie
-        rooted_only = undecided(code, scopes, q, tree)
+        # ties
+        undecided_text = undecided(code, scopes, q, tree)
         word =re.compile(r"\b(" + "|".join(map(re.escape, sorted(members))) + r")\b")
         s = re.escape(short(q))
         # the class's own block, its direct declarations only
@@ -929,14 +949,14 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
                 for m in word.finditer(code, r[0], r[1]):
                     if scopes.innermost(m.start()) == i and _member_decl(code, m):
                         out[m.start()] = f"{q}::{m.group(1)}"
-        # qualified by the class
+        # qualified by the class, through a qualifier the pattern reads whole
         for m in re.finditer(r"(?<![\w:])((?:::\s*)?(?:\w+\s*::\s*)*" + s + r")\s*::\s*(\w+)\b", code):
-            if (m.group(2) in members and resolves(m.group(1), m.start(), scopes, q, usings)
-                    and (not rooted_only or _rooted(m.group(1)))):
+            if (m.group(2) in members and not undecided_text and not _continued(code, m.start(), m.group(1))
+                    and resolves(m.group(1), m.start(), scopes, q, usings)):
                 out[m.start(2)] = f"{q}::{m.group(2)}"
         # bare in the body of the class's own function defined out of its block, at namespace scope
         for m in re.finditer(r"(?<![\w:])((?:::\s*)?(?:\w+\s*::\s*)*" + s + r")\s*::\s*~?\w+\s*\(", code):
-            if (rooted_only or scopes.namespaces(m.start()) is None
+            if (undecided_text or scopes.namespaces(m.start()) is None or _continued(code, m.start(), m.group(1))
                     or not resolves(m.group(1), m.start(), scopes, q, usings)):
                 continue
             depth, j = 0, m.end() - 1
@@ -965,7 +985,7 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
                 out[u.start()] = f"{q}::{u.group(1)}"
         # on a plain variable of the class's type, in a file the row acknowledges
         if path is not None:
-            for o, name in _variable_ties(code, scopes, usings, q, members, rooted_only).items():
+            for o, name in _variable_ties(code, scopes, usings, q, members, undecided_text).items():
                 if path in uses.get((q, name.rsplit("::", 1)[1]), ()):
                     out.setdefault(o, name)
     return out
@@ -1180,8 +1200,8 @@ def undecided_files(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None 
 
 def undecided_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = None) -> list[str]:
     """Each spelling of a listed member's name in a source undecided for its class (module docstring) that the
-    class's own block or a name written from the global scope does not tie: what the old rule refused as a
-    clash, which a person resolves by writing `::Class` or by moving the use out of the holder's reach."""
+    class's own block does not tie: what the old rule refused as a clash, which a person resolves by moving the
+    use out of the holder's reach."""
     tree = tree or Hierarchy(root)
     table, acknowledged, out = index(rows), uses_index(rows), []
     for q, files in sorted(undecided_files(rows, root, tree).items()):
@@ -1206,7 +1226,52 @@ def undecided_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | No
                 if m.start() not in tied:
                     out.append(f"{rel}:{code.count(chr(10), 0, m.start()) + 1}: {m.group(1)} here may belong to "
                                f"another class of the name {short(q)} (the file names {q}'s nested namesake's "
-                               f"holder or a `using namespace`): write the class as ::{q} or move the use")
+                               f"holder or a `using namespace`): move the use out of the holder's reach")
+    return out
+
+
+def qualified_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = None) -> list[str]:
+    """Each listed member reached, in a source not undecided for its class, through a qualified name of the
+    class's short name that is not plainly the class: a qualifier the pattern does not read whole (`Outer<int>::`,
+    `decltype(h)::`, `M(x)::`) or one that names another class, written before `::member` or as the type of the
+    variable the member is read on. Such a name ties nothing, so the old rule's refusal stands."""
+    tree = tree or Hierarchy(root)
+    table, out = index(rows), []
+    for rel, text in _sources(rows, root):
+        code = strip(text.replace("\r\n", "\n"))
+        scopes, usings = None, None
+        for q, members in sorted(table.items()):
+            s = short(q)
+            if s not in code or not any(m in code for m in members):
+                continue
+            if scopes is None:
+                scopes, usings = Scopes(code), _usings(code)
+            if undecided(code, scopes, q, tree):
+                continue   # every spelling there is reported by undecided_problems
+
+            def foreign(chain: str, at: int) -> bool:
+                return _continued(code, at, chain) or ("::" in chain and not resolves(chain, at, scopes, q, usings))
+
+            def foreign_end(end: int) -> bool:
+                """Whether the qualified name ending at `end` (in q's short name) is foreign, taking in the whole
+                chain the pattern can read before it."""
+                c = re.search(r"((?:::\s*)?(?:\w+\s*::\s*)*" + re.escape(s) + r")$", code[:end])
+                return bool(c) and foreign(c.group(1), c.start(1))
+
+            word = "|".join(map(re.escape, sorted(members)))
+            found = [m.start(2) for m in re.finditer(r"(?<![\w:])((?:::\s*)?(?:\w+\s*::\s*)*" + re.escape(s)
+                                                     + r")\s*::\s*(" + word + r")\b", code)
+                     if foreign(m.group(1), m.start())]
+            for a in re.finditer(r"\b(\w+)\s*(?:->|\.)\s*(" + word + r")\b", code):
+                # the variable's type spelled `...::Short` before it, whatever the declaration pattern reads
+                typed = re.finditer(r"::\s*" + re.escape(s) + r"\b(?=\s*(?:\bconst\b\s*)?[*&]*\s*(?:\bconst\b\s*)?"
+                                    + re.escape(a.group(1)) + r"\b)", code)
+                if any(foreign_end(t.end()) for t in typed):
+                    found.append(a.start(2))
+            for o in sorted(set(found)):
+                out.append(f"{rel}:{code.count(chr(10), 0, o) + 1}: {_WORD.match(code, o).group(0)} is reached "
+                           f"through a qualified {s} that is not plainly {q} (a qualifier the pattern does not "
+                           f"read whole, or another class): write {q} by its own name or move the use")
     return out
 
 
@@ -1264,4 +1329,4 @@ def problems(rows: list[dict] | None = None, root: Path = ROOT) -> list[str]:
     tree = Hierarchy(root)   # one index of the tree for the three passes that read it
     return (row_problems(rows) + source_problems(rows, root) + tree_problems(rows, root, tree)
             + uses_problems(rows, root, tree) + override_problems(rows, root, tree)
-            + undecided_problems(rows, root, tree))
+            + undecided_problems(rows, root, tree) + qualified_problems(rows, root, tree))
