@@ -1,13 +1,12 @@
-// Unit 1386 (tools/tu_map.py): places the target's node, as unit 1383's fn_71008e67c8 does, at a scaled
-// distance. Takes the actor's rotation (its world matrix with the translation dropped and the scale divided out),
-// turns its angles through fn_71008e62b8 (or, when the actor's model has the named frame, that frame's angles),
-// and moves the target node to the point g_unk_710164b1c0 rotated by them and the offset, times the scale at
-// +0xb4. Names and layouts are placeholders.
+// Unit 1386: places the target's node at a scaled distance, rotated by the actor's angles (or those of a
+// named frame of its model) and an offset. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkTU1382.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3_b42.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -17,8 +16,6 @@ struct UnkMat4f;
 
 // The rotation matrix for three angles, returned through x8.
 // The rotation part of a transform, returned through x8.
-base::math::Matrix44 fn_7100076e30(Transform* x);
-base::math::Vector3 fn_71008e62b8(const base::math::Vector3* angles, u32 kind);
 // The point the final matrix places.
 __attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164b1c0;
 
@@ -42,6 +39,13 @@ struct UnkPlaceNode_l8e9368 {
     base::math::Vector3 pos;  // 0x30
     u8 pad_0x3c[0x1b8 - 0x3c];
     bool dirty;  // 0x1b8
+
+    void SetPos(f32 x, f32 y, f32 z) {
+        dirty = true;
+        pos.x = x;
+        pos.y = y;
+        pos.z = z;
+    }
 };
 
 struct UnkPlaceObject_l8e9368 {
@@ -86,9 +90,14 @@ static inline base::math::Matrix44 Unscaled(Transform& xform) {
     return fn_71000127c8(fn_7100079138(Inverse(scale.x), Inverse(scale.y), Inverse(scale.z)), rotation);
 }
 
-static inline base::math::Vector3 AngleOf(const base::math::Matrix44& m, u32 kind) {
+// The angles fn_71008e62b8 makes of `angles` for `kind`.
+static inline UnkVec3_b42 Turn(const base::math::Vector3& angles, s32 kind) {
+    return fn_71008e62b8(reinterpret_cast<const UnkVec3_b42*>(&angles), kind);
+}
+
+static inline UnkVec3_b42 AngleOf(const base::math::Matrix44& m, s32 kind) {
     base::math::Vector3 angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
-    return fn_71008e62b8(&angles, kind);
+    return fn_71008e62b8(reinterpret_cast<const UnkVec3_b42*>(&angles), kind);
 }
 
 // Where the matrix places the point g_unk_710164b1c0.
@@ -101,6 +110,7 @@ static inline bool FrameOf(UnkEntity* model, u64 key, base::math::Matrix44* out)
     return fn_71011735e8(model, &key, out, 0);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71008e9368(UnkPlace_l8e9368* self) {
     if (!self->info)
         return;
@@ -108,8 +118,8 @@ void fn_71008e9368(UnkPlace_l8e9368* self) {
     if (!actor)
         return;
     UnkPlaceOffset_l8e9368 offset = self->offset;
-    u32 kind = self->info->kind;
-    base::math::Vector3 angle = AngleOf(Unscaled(actor->xform), kind);
+    s32 kind = self->info->kind;
+    UnkVec3_b42 angle =AngleOf(Unscaled(actor->xform), kind);
     StringPoolEntry* frame = self->info->frame;
     if (frame != &g_string_pool->empty) {
         if (UnkEntity* model = self->actor->model) {
@@ -119,9 +129,9 @@ void fn_71008e9368(UnkPlace_l8e9368* self) {
                 base::math::Vector3 s = fn_7100076cec(xform);
                 if (s.x != 0.0f && s.y != 0.0f && s.z != 0.0f)
                     fn_71000774fc(xform);
-                base::math::Matrix44 r = fn_7100076e30(xform);
-                base::math::Vector3 angles = fn_7100076acc(reinterpret_cast<const Transform*>(&r));
-                angle = fn_71008e62b8(&angles, kind);
+                base::math::Matrix44 r = fn_7100076e30(m);
+                UnkVec3_b42 frameAngle = Turn(fn_7100076acc(reinterpret_cast<const Transform*>(&r)), kind);
+                angle = frameAngle;
             }
         }
     }
@@ -129,14 +139,7 @@ void fn_71008e9368(UnkPlace_l8e9368* self) {
     base::math::Vector3 pos = Place(fn_71000127c8(fn_7100078e54(angle.x, angle.y, angle.z),
                                        fn_7100078e54(offset.x, offset.y, offset.z)));
     f32 scale = self->scale;
-    f32 x = scale * pos.x;
-    f32 y = scale * pos.y;
-    f32 z = scale * pos.z;
     UnkPlaceObject_l8e9368* object = target->object;
-    UnkPlaceNode_l8e9368* node = object->node;
-    node->dirty = true;
-    node->pos.x = x;
-    node->pos.y = y;
-    node->pos.z = z;
+    object->node->SetPos(scale * pos.x, scale * pos.y, scale * pos.z);
     fn_71001bdc3c(object);
 }

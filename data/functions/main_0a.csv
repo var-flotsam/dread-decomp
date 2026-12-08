@@ -1904,7 +1904,7 @@ address,size,name,name_source,subsystem,status
 0x7100a48994,460,fn_7100a48994,unknown,unknown,M
 0x7100a48b60,220,fn_7100a48b60,unknown,game/components?,O
 0x7100a48c3c,428,fn_7100a48c3c,unknown,game?,O
-0x7100a48de8,504,fn_7100a48de8,unknown,game/components?,U
+0x7100a48de8,504,fn_7100a48de8,unknown,game/components?,O
 0x7100a48fe0,524,fn_7100a48fe0,unknown,game?,O
 0x7100a491ec,28,fn_7100a491ec,unknown,game/components?,O
 0x7100a49208,8,CCharClassBaseTriggerComponent::refl_Equals,reflection,game/characters,O

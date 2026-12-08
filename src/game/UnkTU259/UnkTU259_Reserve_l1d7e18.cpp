@@ -11,19 +11,22 @@
 
 using base::global::CStrId;
 
-// A counted reference to a resource; assigning one takes the new reference before dropping the old.
+// A counted reference to a resource; assigning another one takes the new reference before
+// dropping the old.
 struct UnkResHandle_l1d7e18 {
     base::core::CAsset* ptr;
 
     UnkResHandle_l1d7e18() : ptr(nullptr) {}
     UnkResHandle_l1d7e18& operator=(const UnkResHandle_l1d7e18& other) {
-        base::core::CAsset* p = other.ptr;
-        if (p)
-            ++p->ref_count;
-        base::core::CAsset* old = ptr;
-        if (old && --old->ref_count == 0)
-            fn_710001737c(old);
-        ptr = p;
+        if (other.ptr != ptr) {
+            base::core::CAsset* p = other.ptr;
+            if (p)
+                ++p->ref_count;
+            base::core::CAsset* old = ptr;
+            if (old && --old->ref_count == 0)
+                fn_710001737c(old);
+            ptr = p;
+        }
         return *this;
     }
     ~UnkResHandle_l1d7e18() {

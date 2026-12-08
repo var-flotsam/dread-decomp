@@ -176,8 +176,8 @@ struct UnkEnvironmentVisuals {
 };
 
 // The fading settings' setters (unit 2607; src/game/UnkEnvironmentFade.cpp defines the first
-// ones). Each starts a channel's fade over `time`, or sets a value at once.
-void fn_7100f97f64(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to);
+// ones). Each starts a channel's fade over `time`, or sets a value at once (fn_7100f97f64 is in
+// game/UnkTU2607.h).
 void fn_7100f9800c(f32 to, f32 time, UnkEnvironmentFade* self);
 // The three that take a value as a copy in memory have it before the time (the original makes
 // the copy before it reads the time).
@@ -202,7 +202,6 @@ void fn_7100f989f0(UnkEnvironmentFade* self, const CFilePathStrId& path);
 void fn_7100f98e64(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f98ebc(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f98f14(UnkEnvironmentFade* self, bool value);
-void fn_7100f98f28(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f98f80(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f98fd8(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f99030(f32 to, f32 time, UnkEnvironmentFade* self);

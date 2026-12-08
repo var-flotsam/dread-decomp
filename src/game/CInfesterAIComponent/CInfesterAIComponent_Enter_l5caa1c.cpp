@@ -1,11 +1,11 @@
 // CInfesterAIComponent's unit (tools/tu_map.py, unit 892): fn_71005caa1c enters the AI's state: after the base
-// (fn_7100369650) it hands the actor to one of the manager's two sets, resets the state at +0x146c8 from its
-// parameters, plays the actor's animations and stores the target's position as "vPlayerPos" in the blackboard.
-// Names and layouts are placeholders.
+// (fn_7100369650) it hands the actor to one of the manager's two sets, resets the state at +0x146c8, plays the
+// actor's animations and stores the actor's position as "vPlayerPos" in the blackboard. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
+#include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
@@ -22,13 +22,9 @@ using base::math::CVector3D;
 
 struct UnkNodeSet_b43a1;
 struct UnkNodeSet_b44a2;
-struct UnkAnimComponent_b52;
-struct UnkActorTarget;
 
 void fn_710057a224(UnkNodeSet_b43a1* self, u64 v);
 void fn_71005cd094(UnkNodeSet_b44a2* self, u64 v);
-void fn_7101178e08(UnkAnimComponent_b52* self, u32 value, bool apply, bool flag, f32 time);
-void fn_710117662c(UnkActorTarget* self, u32 value, u32 extra, bool apply, bool flag, f32 time);
 
 // The key of the name that keeps the state's flag at +0x18 clear.
 static const u64 kNoFlagKey = 0x3a883c06e570d93eull;
@@ -40,17 +36,12 @@ struct UnkInfesterParams_l5caa1c {
     u32 mode;     // 0x518
 };
 
-struct UnkInfesterFlags_l5caa1c {
-    bool field_0x0;
-    bool field_0x1;
-};
-
 struct UnkInfesterEnter_l5caa1c {
     UnkInfesterParams_l5caa1c* params;
     u32 field_0x8;
     u32 field_0xc;
     u32 field_0x10;
-    UnkInfesterFlags_l5caa1c flags;  // 0x14
+    u16 field_0x14;
     bool field_0x16;
     bool field_0x17;
     bool field_0x18;
@@ -92,19 +83,18 @@ void fn_71005caa1c(UnkInfesterEnterAI_l5caa1c* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     u32 mode = enter->params->mode;
     UnkManager_71726af468* manager = Manager();
-    // The manager's two sets, at +0x4f0 and +0x568.
     if (mode)
-        fn_710057a224(reinterpret_cast<UnkNodeSet_b43a1*>(&manager->field_0x330[0x4f0 - 0x330]),
+        fn_710057a224(reinterpret_cast<UnkNodeSet_b43a1*>(manager->field_0x4f0),
                       reinterpret_cast<u64>(self->actor));
     else
-        fn_71005cd094(reinterpret_cast<UnkNodeSet_b44a2*>(&manager->field_0x330[0x568 - 0x330]),
+        fn_71005cd094(reinterpret_cast<UnkNodeSet_b44a2*>(manager->field_0x568),
                       reinterpret_cast<u64>(self->actor));
 
     UnkInfesterParams_l5caa1c* params = enter->params;
     enter->field_0x8 = 0;
     enter->field_0xc = params->field_0x50c;
     enter->field_0x10 = 0;
-    enter->flags = UnkInfesterFlags_l5caa1c{false, true};
+    enter->field_0x14 = 0x100;
     enter->field_0x16 = false;
     enter->field_0x17 = false;
     enter->field_0x18 = true;
@@ -115,8 +105,8 @@ void fn_71005caa1c(UnkInfesterEnterAI_l5caa1c* self) {
         enter->field_0x18 = false;
 
     if (void* anim = self->actor->field_0x220) {
-        fn_7101178e08(static_cast<UnkAnimComponent_b52*>(anim), 0xb, false, false, -1.0f);
-        fn_7101178e08(static_cast<UnkAnimComponent_b52*>(anim), 0xc, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(anim), 0xb, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(anim), 0xc, false, false, -1.0f);
         fn_710117662c(static_cast<UnkActorTarget*>(anim), 6, 0, false, false, -1.0f);
         if (void* model = self->actor->field_0x228) {
             CStrId name(enter->params->name);
