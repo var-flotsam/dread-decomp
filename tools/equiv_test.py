@@ -268,7 +268,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 12  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
+RULES = 13  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
 #            raise when a rule above, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
@@ -316,12 +316,19 @@ RULES = 12  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            and detail. These change runs only where the original calls the guard runtime or __cxa_atexit, or
 #            makes a load-acquire, so the rows judged under 11 at the other addresses stay current
 #            (data/equivalence_kept.csv, rules_current()); the proofs are untouched.)
+#            (13, 2026-12-08: the symbolic proof's loop-header rule (tools/dread/symbolic.py, LOOP_RUNS): a proof
+#            that fails is run again with one-to-one renamings fixed into loop headers, each checked on every edge
+#            into the header. It runs only after a refusal and can turn only a refusal into `proved`; every row of
+#            data/equivalence.csv was judged again by both proofs, the old and the new, on the same inputs: no
+#            verdict and no refusal's message changed, so the rows judged under 12 stay current, and those under 11
+#            that 12 kept.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
 # tool, say) is stale. 11 -> 12: every row under 11 in data/equivalence.csv on 2026-12-05 whose original calls none
 # of __cxa_guard_acquire, __cxa_guard_release, __cxa_guard_abort and __cxa_atexit and makes no load-acquire (852 of
-# 948). Addresses only, the binary's metadata; a raise that changes every function's runs empties the file.
+# 948). 12 -> 13: every row under 12 in data/equivalence.csv on 2026-12-08 (129), the rows under 11 keeping their
+# entries. Addresses only, the binary's metadata; a raise that changes every function's runs empties the file.
 KEPT_TABLE = ROOT / "data" / "equivalence_kept.csv"
 _kept: dict[str, frozenset[int]] | None = None
 
