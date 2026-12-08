@@ -23,7 +23,7 @@ public:
     static void refl_Destroy(void* obj);
     struct refl_Description;
     ~CSprite() override;
-    u8 pad_0x190[0x60];
+    alignas(8) u8 pad_0x190[0x60];
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CSprite) == 0x1f0, "GUI::CSprite size");
