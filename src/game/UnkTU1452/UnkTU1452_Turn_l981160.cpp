@@ -2,10 +2,10 @@
 // faces (its transform's y angle), the owner's state and the given flags and speed.
 // Names and layouts are placeholders.
 #include "game/UnkTU1450.h"
+#include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-u32 fn_710034f544(char* p0);
 void fn_7100981604(UnkUnit1452_b56* self, bool flag);
 void fn_71009817c4(UnkUnit1452_b56* self, bool flag);
 void fn_7100981aac(UnkUnit1452_b56* self, bool flag);

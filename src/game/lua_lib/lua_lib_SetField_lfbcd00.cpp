@@ -20,8 +20,6 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::UnkReflValue;
 
-UnkReflValue fn_7100fbdfd0(lua_State* L, s32 index);
-
 // The userdata's referent: the game object, null once deleted.
 struct UnkGameObjectRef_lfbcd00 {
     u8 pad_0x0[0x10];

@@ -17,6 +17,7 @@
 #include "base/math/UnkZeroVector4.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityEnergyWave.h"
+#include "game/CAutofocusAimCameraCtrlTunable.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -40,7 +41,6 @@ struct UnkUnit2547;
 void fn_7100ddbabc(UnkUnit2547* self, u32 state, f32 value);
 struct UnkFixedCamera_fc;
 struct UnkArg_fc;
-extern base::reflection::UnkTunable g_unk_717270f910;
 struct UnkAimTunable;
 
 // The aim tunables' colours (g_unk_71726b1438).

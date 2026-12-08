@@ -10,8 +10,6 @@
 #include "game/lua_lib.h"
 #include "types.h"
 
-extern const char* g_unk_7101cb6fd8[];  // the 43 event names, by kind
-
 // The display object's name data: the text and a reference count.
 struct UnkGuiObjectName {
     u8 pad_0x0[0x10];
@@ -32,13 +30,13 @@ struct UnkGuiObjectHandle {
 };
 
 // The event as this handler reads it.
-struct UnkGuiEventView {
+struct UnkGuiEventView_lb34034 {
     UnkGuiObjectHandle* field_0x0;
     u32 field_0x8;
     u8 pad_0xc[0xe];
     bool field_0x1a;
 };
-static_assert(__builtin_offsetof(UnkGuiEventView, field_0x1a) == 0x1a, "UnkGuiEventView layout");
+static_assert(__builtin_offsetof(UnkGuiEventView_lb34034, field_0x1a) == 0x1a, "UnkGuiEventView_lb34034 layout");
 
 struct UnkGuiHandlerOwner {
     virtual void vf_0x0();
@@ -51,7 +49,7 @@ struct UnkGuiLuaHandler {
     UnkGuiHandlerOwner* field_0x8;
 };
 
-void fn_7100b34034(UnkGuiLuaHandler* self, UnkGuiEventView* ev) {
+void fn_7100b34034(UnkGuiLuaHandler* self, UnkGuiEventView_lb34034* ev) {
     base::global::CRntString name(g_unk_7101cb6fd8[ev->field_0x8]);
     UnkGuiObject* object = ev->field_0x0 ? ev->field_0x0->field_0x10 : nullptr;
     if (self->field_0x8 == nullptr || !self->field_0x8->vf_0x10())

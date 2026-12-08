@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAutofocusAimCameraCtrlTunable.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
@@ -10,11 +11,6 @@
 #include "reflected/CAutofocusAimCameraCtrl.h"
 #include "reflected/CAutofocusAimCameraCtrl/CTunableAutofocusAimCameraCtrl.h"
 #include "types.h"
-
-namespace base { namespace reflection { struct UnkTunable; } }
-
-// CTunableAutofocusAimCameraCtrl's tunable object.
-extern base::reflection::UnkTunable g_unk_717270f910;
 
 bool fn_7100dadf20();
 

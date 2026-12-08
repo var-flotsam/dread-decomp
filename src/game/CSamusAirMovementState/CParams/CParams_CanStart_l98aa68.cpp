@@ -3,11 +3,11 @@
 // blocking checks holds) and then hands on to fn_710098afb0. Names and layouts are placeholders.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
+#include "game/UnkTU437.h"
 #include "types.h"
 
 struct UnkSamusMovementB47;
 bool fn_71009ebe04(UnkSamusMovementB47* self);
-u32 fn_710034f544(char* p0);
 
 struct UnkAirLink_l98aa68 {
     u8 pad_0x0[0x70];
