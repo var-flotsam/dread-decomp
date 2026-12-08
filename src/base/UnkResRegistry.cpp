@@ -11,6 +11,7 @@
 #include "base/UnkResDesc.h"
 #include "base/UnkResKey.h"
 #include "base/UnkResPathVec.h"
+#include "base/core/AssetPathTable.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/file/UnkFileCacheSet.h"
@@ -132,13 +133,12 @@ struct UnkResRegistry {
     u8 field_0x10[0x50];             // built by fn_71000e9d60
     UnkResSet set;                   // 0x60
     UnkResDescArrays descs;          // 0xf0
-    u8 field_0x118[0x30];            // built by fn_7100016b80
+    base::core::AssetPathTable paths;  // 0x118: the search rules of each registered type
     u8 field_0x148[0x70];            // a pooled list (fn_71000e9f00)
 };
 static_assert(sizeof(UnkResRegistry) == 0x1b8, "");
 
 void fn_71000e9d60(void* self, u32 a, u32 flags);
-void fn_7100016b80(void* self);
 void fn_71000e9f00(void* list, u32 n, u32, u32 flags, IAllocator* allocator);
 
 // The registry's constructor.
@@ -163,7 +163,7 @@ void fn_71000e9c78(UnkResRegistry* self) {
     self->descs.step = 10;
     self->descs.flags = 0xe;
     self->descs.allocator = GetDefaultAllocator();
-    fn_7100016b80(self->field_0x118);
+    fn_7100016b80(&self->paths);
     fn_71000e9f00(self->field_0x148, 10, 0, 0x13, nullptr);
 }
 

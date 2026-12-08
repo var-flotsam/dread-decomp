@@ -7,6 +7,7 @@
 
 #include "reflected/base/core/CBaseObject.h"
 #include "base/core/AssetID.h"
+#include "base/core/AssetPathTable.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -23,7 +24,8 @@ public:
     struct refl_Description;
     ~CAsset() override;
     base::core::AssetID asset_id;  // 0x8: the id and file path the asset is known by (the name is inferred)
-    u8 pad_0x18[0x38];
+    base::core::AssetPathTable paths;  // 0x18: the rules for finding the files the asset depends on, by asset type, searched from the asset's own folder (the name is inferred)
+    base::core::AssetPathTable* fallback_paths;  // 0x48: the table a dependency is resolved through when the asset's own gives nothing, from the load request (the name is inferred)
     bool reloading;  // 0x50: set while the asset is emptied and loaded again in place (the name is inferred)
     s32 ref_count;  // 0x54: the asset's reference count (the name is inferred)
 };
@@ -32,6 +34,8 @@ static_assert(sizeof(base::core::CAsset) == 0x58, "base::core::CAsset size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(base::core::CAsset, asset_id) == 0x8, "base::core::CAsset::asset_id");
+static_assert(offsetof(base::core::CAsset, paths) == 0x18, "base::core::CAsset::paths");
+static_assert(offsetof(base::core::CAsset, fallback_paths) == 0x48, "base::core::CAsset::fallback_paths");
 static_assert(offsetof(base::core::CAsset, reloading) == 0x50, "base::core::CAsset::reloading");
 static_assert(offsetof(base::core::CAsset, ref_count) == 0x54, "base::core::CAsset::ref_count");
 #pragma GCC diagnostic pop
