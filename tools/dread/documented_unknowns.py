@@ -75,9 +75,10 @@ name written from the global scope, and tools/documented_unknowns.py --check fai
 listed member name in it and on a `using namespace` of a family name (undecided_problems). In any other text the
 nested class cannot be named by the short name, so the rules above hold as they did, with one more refusal in
 every text: a qualified name of the short name ties only when the pattern reads its whole qualifier, so nothing
-ties through `Outer<int>::C`, `decltype(h)::C` or `M(x)::C` (a `::` after `)`, `>`, `]` or a name), and a listed
-member reached through such a name, or through a qualified name of another class, is a --check problem
-(qualified_problems). A class with no nested namesake has an empty family and is untouched. An anonymous namespace
+ties through `Outer<int>::C`, `decltype(h)::C` or `M(x)::C` (a `::` after `)`, `>`, `]` or a name), nor where a
+macro the tree or the text defines, or a call of one, stands directly before the name (`decltype(h) SEP C`), and
+a listed member reached through such a name, or through a qualified name of another class, is a --check problem
+(qualified_problems), as is any `#define` whose name is a listed class's short name. A class with no nested namesake has an empty family and is untouched. An anonymous namespace
 is a level of the name of what it holds. The same name on any other class, or on an object whose type the text
 does not show, stays a placeholder.
 
@@ -507,12 +508,37 @@ _BEFORE_ROOT = frozenset("return new delete typename struct class union enum con
                          "sizeof typedef using".split())
 
 
-def _continued(code: str, start: int, chain: str) -> bool:
+_DEFINE_NAME = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)", re.M)
+
+
+def _after_macro(before: str, macros) -> bool:
+    """Whether `before` (stripped at its end) ends in a macro the tree or the text defines: its name, or a call
+    of it ending in `)`. What a macro expands to is not read, so it may end in `::` (`#define SEP ::`)."""
+    if not macros:
+        return False
+    if before.endswith(")"):
+        depth, i = 0, len(before) - 1
+        for i in range(len(before) - 1, -1, -1):
+            depth += (before[i] == ")") - (before[i] == "(")
+            if depth == 0:
+                break
+        before = before[:i].rstrip()
+    w = re.search(r"\w+$", before)
+    return bool(w) and w.group(0) in macros
+
+
+def _macro_names(code: str, tree) -> frozenset[str]:
+    """The macro names the tree (`tree`, a Hierarchy) and the text `code` define."""
+    return frozenset(tree.defined()) | frozenset(_DEFINE_NAME.findall(code))
+
+
+def _continued(code: str, start: int, chain: str, macros=frozenset()) -> bool:
     """Whether the name `chain` written at `start` continues a qualifier the pattern did not take in: `::` stands
-    before it (`A<int> :: C`), or it starts with `::` after a name, `)`, `>` or `]` (`decltype(h)::C`,
-    `Outer<int>::C`, `M(x)::C`). Comments are already blanked, so whitespace is all that is skipped."""
+    before it (`A<int> :: C`), a macro of `macros` (or a call of one) does (`decltype(h) SEP C`, `Q(x) C`), or it
+    starts with `::` after a name, `)`, `>` or `]` (`decltype(h)::C`, `Outer<int>::C`, `M(x)::C`). Comments are
+    already blanked, so whitespace is all that is skipped."""
     before = code[:start].rstrip()
-    if before.endswith(":"):
+    if before.endswith(":") or _after_macro(before, macros):
         return True
     if not re.sub(r"\s+", "", chain).startswith("::"):
         return False
@@ -605,6 +631,7 @@ class Hierarchy:
         self._keyed: list[str] = []   # the files that may hold a relation
         self._family: dict[str, frozenset[str]] = {}
         self._macros: set[str] = set()   # the tree's function-like macros
+        self._defined: set[str] = set()   # every macro name the tree defines, object-like or function-like
         self._calls: dict[str, set[str]] = {}   # {an upper-case name called like a macro: the files that do}
 
     def _index(self) -> dict[str, list[str]]:
@@ -631,6 +658,7 @@ class Hierarchy:
                     self._keyed.append(rel)
                     if "define" in code:
                         self._macros.update(_FN_MACRO.findall(code))
+                        self._defined.update(_DEFINE_NAME.findall(code))
                     for c in _UPPER_CALL.finditer(code):
                         self._calls.setdefault(c.group(1), set()).add(rel)
         return self._where
@@ -656,6 +684,11 @@ class Hierarchy:
         """The tree's function-like macros."""
         self._index()
         return self._macros
+
+    def defined(self) -> set[str]:
+        """Every macro name the tree defines."""
+        self._index()
+        return self._defined
 
     def family(self, qualified: str) -> frozenset[str]:
         """The listed class's family over the tree (module docstring)."""
@@ -861,9 +894,10 @@ def _scope_of(code: str, scopes: Scopes, fn: int, o: int) -> int | None:
 
 
 def _variable_ties(code: str, scopes: Scopes, usings, q: str, members: frozenset[str],
-                   undecided_text: bool = False) -> dict[int, str]:
+                   undecided_text: bool = False, macros=frozenset()) -> dict[int, str]:
     """{offset: "qualified::member"} of the uses the variable rule would tie, wherever the text is; none in a
-    text undecided for q, and none through a type whose qualifier continues one the pattern did not read."""
+    text undecided for q, and none through a type whose qualifier continues one the pattern did not read (or a
+    macro of `macros` stands before it)."""
     out: dict[int, str] = {}
     if undecided_text:
         return out
@@ -892,7 +926,7 @@ def _variable_ties(code: str, scopes: Scopes, usings, q: str, members: frozenset
             if k in ch:
                 seen.append((o, t))
         if (seen and resolves(seen[-1][1], seen[-1][0], scopes, q, usings)
-                and not _continued(code, seen[-1][0], seen[-1][1])):
+                and not _continued(code, seen[-1][0], seen[-1][1], macros)):
             out[a.start(2)] = f"{q}::{mem}"
     return out
 
@@ -911,7 +945,8 @@ def variable_ties(code: str, table: dict[str, frozenset[str]] | None = None,
     scopes, usings, out = Scopes(code), _usings(code), {}
     for q, members in todo.items():
         if not _clashes(code, scopes, q):
-            out.update(_variable_ties(code, scopes, usings, q, members, undecided(code, scopes, q, tree)))
+            out.update(_variable_ties(code, scopes, usings, q, members, undecided(code, scopes, q, tree),
+                                      _macro_names(code, tree)))
     return out
 
 
@@ -941,6 +976,7 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
         # a text undecided for q (a nested class of its short name may be named here): only the class's own block
         # ties
         undecided_text = undecided(code, scopes, q, tree)
+        macros = _macro_names(code, tree)
         word =re.compile(r"\b(" + "|".join(map(re.escape, sorted(members))) + r")\b")
         s = re.escape(short(q))
         # the class's own block, its direct declarations only
@@ -951,13 +987,13 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
                         out[m.start()] = f"{q}::{m.group(1)}"
         # qualified by the class, through a qualifier the pattern reads whole
         for m in re.finditer(r"(?<![\w:])((?:::\s*)?(?:\w+\s*::\s*)*" + s + r")\s*::\s*(\w+)\b", code):
-            if (m.group(2) in members and not undecided_text and not _continued(code, m.start(), m.group(1))
-                    and resolves(m.group(1), m.start(), scopes, q, usings)):
+            if (m.group(2) in members and not undecided_text
+                    and not _continued(code, m.start(), m.group(1), macros) and resolves(m.group(1), m.start(), scopes, q, usings)):
                 out[m.start(2)] = f"{q}::{m.group(2)}"
         # bare in the body of the class's own function defined out of its block, at namespace scope
         for m in re.finditer(r"(?<![\w:])((?:::\s*)?(?:\w+\s*::\s*)*" + s + r")\s*::\s*~?\w+\s*\(", code):
-            if (undecided_text or scopes.namespaces(m.start()) is None or _continued(code, m.start(), m.group(1))
-                    or not resolves(m.group(1), m.start(), scopes, q, usings)):
+            if (undecided_text or scopes.namespaces(m.start()) is None
+                    or _continued(code, m.start(), m.group(1), macros) or not resolves(m.group(1), m.start(), scopes, q, usings)):
                 continue
             depth, j = 0, m.end() - 1
             for j in range(m.end() - 1, len(code)):
@@ -985,7 +1021,7 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
                 out[u.start()] = f"{q}::{u.group(1)}"
         # on a plain variable of the class's type, in a file the row acknowledges
         if path is not None:
-            for o, name in _variable_ties(code, scopes, usings, q, members, undecided_text).items():
+            for o, name in _variable_ties(code, scopes, usings, q, members, undecided_text, macros).items():
                 if path in uses.get((q, name.rsplit("::", 1)[1]), ()):
                     out.setdefault(o, name)
     return out
@@ -1234,23 +1270,31 @@ def qualified_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | No
     """Each listed member reached, in a source not undecided for its class, through a qualified name of the
     class's short name that is not plainly the class: a qualifier the pattern does not read whole (`Outer<int>::`,
     `decltype(h)::`, `M(x)::`) or one that names another class, written before `::member` or as the type of the
-    variable the member is read on. Such a name ties nothing, so the old rule's refusal stands."""
+    variable the member is read on, or one a macro stands before (`decltype(h) SEP C`). Such a name ties nothing,
+    so the old rule's refusal stands. And every `#define` of a listed class's short name, anywhere."""
     tree = tree or Hierarchy(root)
     table, out = index(rows), []
     for rel, text in _sources(rows, root):
         code = strip(text.replace("\r\n", "\n"))
-        scopes, usings = None, None
+        scopes, usings, macros = None, None, None
+        # no file may make a listed class's short name a macro: every spelling of it would then be something else
+        names = {short(q) for q in table}
+        for m in _DEFINE_NAME.finditer(code):
+            if m.group(1) in names:
+                out.append(f"{rel}:{code.count(chr(10), 0, m.start()) + 1}: defines a macro named {m.group(1)}, the "
+                           f"short name of a listed class: no file may redefine it")
         for q, members in sorted(table.items()):
             s = short(q)
             if s not in code or not any(m in code for m in members):
                 continue
             if scopes is None:
-                scopes, usings = Scopes(code), _usings(code)
+                scopes, usings, macros = Scopes(code), _usings(code), _macro_names(code, tree)
             if undecided(code, scopes, q, tree):
                 continue   # every spelling there is reported by undecided_problems
 
             def foreign(chain: str, at: int) -> bool:
-                return _continued(code, at, chain) or ("::" in chain and not resolves(chain, at, scopes, q, usings))
+                return (_continued(code, at, chain, macros)
+                        or ("::" in chain and not resolves(chain, at, scopes, q, usings)))
 
             def foreign_end(end: int) -> bool:
                 """Whether the qualified name ending at `end` (in q's short name) is foreign, taking in the whole
@@ -1263,8 +1307,8 @@ def qualified_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | No
                                                      + r")\s*::\s*(" + word + r")\b", code)
                      if foreign(m.group(1), m.start())]
             for a in re.finditer(r"\b(\w+)\s*(?:->|\.)\s*(" + word + r")\b", code):
-                # the variable's type spelled `...::Short` before it, whatever the declaration pattern reads
-                typed = re.finditer(r"::\s*" + re.escape(s) + r"\b(?=\s*(?:\bconst\b\s*)?[*&]*\s*(?:\bconst\b\s*)?"
+                # the variable's type spelled `...Short` before it, whatever the declaration pattern reads
+                typed = re.finditer(r"(?<!\w)" + re.escape(s) + r"\b(?=\s*(?:\bconst\b\s*)?[*&]*\s*(?:\bconst\b\s*)?"
                                     + re.escape(a.group(1)) + r"\b)", code)
                 if any(foreign_end(t.end()) for t in typed):
                     found.append(a.start(2))

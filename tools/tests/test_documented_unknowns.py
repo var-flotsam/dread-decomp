@@ -761,7 +761,22 @@ class QualifiedNamesReview(unittest.TestCase):
         "E6b an alias of the holder inside #ifdef": ({"include/H.h": "struct CCutSceneDef {\n  struct CActorDef "
             "{ bool field_0x68; };\n  void g();\n};\n#ifdef NEVER\ntypedef CCutSceneDef CS;\n#endif\n", "src/x.cpp":
             "#ifdef NEVER\nvoid CS::g() { auto m = &CActorDef::field_0x68; }\n#endif\n"}, ""),
+        # final pass: a macro the tree defines standing before the name may expand to `::`
+        "E7 an object-like macro before the name": (dict(HOLDER_H, **{"include/S.h": "#define SEP ::\n", "src/x.cpp":
+            "void f() { auto h = MakeHolder(); auto m = &decltype(h) SEP CActorDef::field_0x68; }\n"}), ""),
+        "E7b the same as a variable's type": (dict(HOLDER_H, **{"include/S.h": "#define SEP ::\n", "src/x.cpp":
+            "void f() { auto h = MakeHolder(); decltype(h) SEP CActorDef* a = nullptr; a->field_0x68 = 1; }\n"}),
+            "src/x.cpp"),
+        "E7c a function-like macro before the name": (dict(HOLDER_H, **{"include/S.h": "#define Q(x) x::\n",
+            "src/x.cpp": "void f() { auto h = MakeHolder(); auto m = &Q(decltype(h)) CActorDef::field_0x68; }\n"}), ""),
     }
+
+    def test_a_macro_named_as_a_listed_class_refuses(self):
+        files = dict(self.HOLDER_H, **{"include/M.h": "#define CActorDef CCutSceneDef::CActorDef\n",
+                                       "src/x.cpp": "void f(CActorDef* a) { auto m = &CActorDef::field_0x68; }\n"})
+        problems, _ = self.run_on(files, "src/x.cpp")
+        self.assertIn("include/M.h:1: defines a macro named CActorDef, the short name of a listed class: no file may "
+                      "redefine it", problems)
 
     def test_a_continued_qualifier_ties_nothing_and_refuses(self):
         for name, (files, uses) in self.CONTINUED.items():
