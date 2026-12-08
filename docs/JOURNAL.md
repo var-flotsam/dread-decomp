@@ -239,9 +239,12 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - The six libc calls whose effect is known (`strcmp`, `strlen`, `memcmp` write nothing; `memcpy`, `memmove`, `memset` write only their destination) run as the C library does under the strict test, on both sides, and are not numbered among the calls (`LIBC_EFFECTS`, RULES 11); that rule alone made two `behaves` rows inconclusive, because a copy whose length comes from an unknown call or from random memory now runs past the access bound. Four more harness faults failed functions that behave: an out-parameter fill wider than its object, an escaped object's extent cut short by an unrelated local, an empty literal anchored to another table's string tail, and a self-call comparing argument registers the function never takes (`_IR_SKIP` could not strip `dereferenceable(N)`) (session log, #888).
 - The memory growth of a proved function's cross-check (0x710014d9e8, about 0.5 GB per 15 s) is not live Python objects: tracemalloc counts 1.1 GB in a 4.5 GB process, the kept machines and stack sets stay small, and the cause (transient allocations, fragmentation or native memory) is not found; the bound keeps the row `proved` (session log, #888).
 - The digest of a verdict row ("a2") covers every read-only range its function's relocations reach, by bytes and by how the function reaches it, and the ranges those point into; an unnamed target (a jump table) reaches to the next named symbol, the next relocation target in its section or the section's end, so it can only change more often, never less. `equiv_test.py --restamp` moves "a1" rows to "a2" and refuses a row that matches no format of the current code. The verdicts are judged again nightly and on a changed row by `tools/equiv_audit.py`: a worse fresh verdict fails, a `tested` or `behaves` row that comes back inconclusive gets one more pass at twice the budget, and a `proved` row has no allowance (session log, #889).
-- A failing `check.py --update` still writes the new statuses to `data/functions/`, so the next run reports every held function as a `REGRESSION`; restore `data/functions/` before the rerun: [lean-i](#session-log-newest-first) (#1094).
-- `coord.py file` keeps the older draft when a new text ties its similarity, which lost cleaner worker texts; `worker.md` says to delete a non-matching `src` file while batch briefs forbid deletes: [lean-r](#session-log-newest-first) (#1111), [lean-o](#session-log-newest-first) (#1106), [lean-n](#session-log-newest-first) (#1104).
-- Near-miss retries fail where the named difference is the `.bss` order of guard statics (a unit-level problem): [lean-r](#session-log-newest-first) (#1111).
+- A failing `check.py --update` still writes the new statuses to `data/functions/`, so the next run reports every held function as a `REGRESSION`; restore `data/functions/` before the rerun: [lean-i](#session-log-newest-first) (#1094).
+
+- `coord.py file` keeps the older draft when a new text ties its similarity, which lost cleaner worker texts; `worker.md` says to delete a non-matching `src` file while batch briefs forbid deletes: [lean-r](#session-log-newest-first) (#1111), [lean-o](#session-log-newest-first) (#1106), [lean-n](#session-log-newest-first) (#1104).
+
+- Near-miss retries fail where the named difference is the `.bss` order of guard statics (a unit-level problem): [lean-r](#session-log-newest-first) (#1111).
+
 
 **Port: shaders**
 - `.bshdat` layout, the GLSL in each stage's debug section, and the two rewrites glslang needs (block `location` to the compiler's binding, `GL_NV_explicit_typecast`): [shader packages parsed](#session-log-newest-first).
@@ -332,10 +335,1015 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - Lookups through `fn_7100deba8c` / `fn_7100debbc8` with `&key, &kind` match when the kind global is read into a plain local before the key and the addressed `alignas(8)` kind is set from it after; a minor whose original leaves a value in x0 at the return may be non-void (0x7100ed6448 returns the picked shot, and its callers use it); a sum of squares where the original finishes x and y before z takes the z term as its own `+=` after them (#953: 5 matched; the 10-to-14 band is fully triaged, 18 of the 15-to-19 band untried). The three recipes gave 0 of 31 further minors and majors (#957), where x0 of one state-machine template proved scratch: that vein is spent. Two smaller ones from #957: an FP quotient's dividend written as its own local first; a pointer argument read into a local ahead of an unrelated global read (session log, #953, #957).
 - A byte-size loop guard (array byte size tested for zero where our code tests the count) blocks 0x7100558948, 0x710031a460, 0x710097c738 and 0x7100d49508; no plain loop form reproduces it, so it may be a shared container helper: [lean-n](#session-log-newest-first) (#1104).
 - The fixed-list `Add(const T&)` shape (count, then 0x48-byte records copied by one callee) appears in at least six functions; a draft that calls the copy constructor with one argument is that shape: [declaration-held drafts](#session-log-newest-first) (#1113).
+- One-function-per-file builds put a unit's internal statics at other offsets than the original (the compiler merges them into one block by size, then unit order); build the unit whole with `tools/unit_try.py`. 33 drafts carry this cause, up to 187 may, and three `tu_map` boundaries look wrong: [coordinator notes, 2026-12-08 (after #1115)](#session-log-newest-first).
+- A reference to a matched function's own local static is now compared with what that function encodes: [check.py: own statics](#session-log-newest-first) (#1119).
+- Census of 2,757 drafts by blocking cause (code shape 2,301; registers or order only 239), and 1,676 call a function defined only in lifted code: [coordinator notes, 2026-12-08 (after #1115)](#session-log-newest-first).
+- A grep over the whole-range disassembly stops silently at embedded data; search function by function: same entry.
 
 ## Session log (newest first)
 
-<!-- journal_sync: through 4417c54c141959ba7aa74963ca03ae9546e977a2 -->
+<!-- journal_sync: through ba2336b3be78914f8d45f0ea842d8b7905d7dac4 -->
+
+**Coordinator notes, 2026-12-08 (after #1115).**
+
+Prover and check:
+- #1108 (a back-edge rule for the symbolic prover) was closed unmerged: it proved nothing on the particle builders it was written for. The note above that calls it open is out of date.
+- `check.py` now compares a reference to a matched function's own local static with what that function encodes (#1119). On 2026-12-08 the owner extended the relocation-ceiling approval to a function's own local static and its guard, on per-site checks.
+
+Guard-static order: a build of one function per file places a unit's internal statics at different offsets than the original, because the compiler merges a unit's internal globals into one block ordered by size, then by order in the unit. The fix is building units whole (`tools/unit_try.py`). Three unit boundaries in `data/tu_map.csv` look wrong (2539/2540, 180/181, perhaps 1428). 33 drafts are recorded with this cause; up to 187 may share it.
+
+Lean batches on leftover pools without a reference match are spent: S 1 of 11, T 3 of 18, Y 0 of 21, X 3 of 20 (about $10 per matched KB), W2 2 of 15. Near-miss draft retries paid: V at $4.11 per KB and Z's first wave at $3.62; Z's later waves went over the $5.00 stop line.
+
+Census of 2,757 drafts by blocking cause (2026-12-08):
+
+| Cause | Drafts |
+|---|---|
+| Code shape | 2,301 |
+| Registers or order only | 239 |
+| Held on a declaration another file owns | 94 |
+| Does not build | 43 |
+| Static layout | 33 |
+| Byte-matching but held on an unchecked reference | 29 |
+| Recorded as blocked on lifted or generated code | 13 |
+
+Separately, 1,676 drafts call a function defined only in lifted code, and 360 of those disagree with its placeholder on argument count.
+
+Merges with CI's check skipped under the two allowed conditions (`docs/maintaining.md`): #1115 and #1127 (no source change: docs or drafts only), #1120 and #1139 (a check with identical inputs had already passed).
+
+Shared-build lessons:
+- Parallel worktrees sharing `build/` make `verify` report false regressions against a baseline another worktree raised, and queue for hours on the check lock. Cap regenerating jobs at two.
+- A grep over the whole-range disassembly stops silently at embedded data; search function by function.
+- `drafts/INDEX.csv` conflicts on nearly every merge of a lean batch; a merge driver or a regenerate step is owed.
+
+Class members landed 2026-12-08: CAsset records unified (#1132), CAnimationResource (#1128), CCurveResource (#1134), CButton (#1135), CActorDef (#1136; three bools still placeholders pending a tool fix), CRes (#1133), CRenderRes (#1139). Not started: CAudioPreset (its fields are registered through accessors), CCharClass, CActionSet, CSprite, CLabel, CDynamicSmartLinkRules. The findings are in the bodies of #1134, #1136, #1135 and #1133 (#1139 is its sibling).
+
+**msapi::res::CRenderRes: object, object_kind, unpacked and unpacked_size laid out (#1139, 2026-12-08).**
+
+`msapi::res::CRenderRes` was `pad_0x70[0x20]` after CRes's bytes. Four new rows of `data/class_members.csv` now lay out its members, and `include/reflected/msapi/res/CRenderRes.h` is regenerated from them. No source, reflection table or string names these members, so all four names are inferred.
+
+- +0x70 `void* object`: the object the file is built into.
+- +0x78 `s32 object_kind`: which of nine kinds that object is.
+- +0x80 `void* unpacked`: a texture file's contents, unpacked from gzip.
+- +0x88 `u64 unpacked_size`: their size.
+
+**This builds on #1133** (CRes's members, which this branch merges). Merge #1133 first; until then this diff also shows #1133's changes.
+
+**Census** (`tools/refl_families.py`). "Before" is this branch with the CRes branch's versions of the two changed files; "after" is this branch.
+
+| Sub-family | Before | After |
+|---|---|---|
+| reflection-declared | 11,708 | 11,715 |
+| reflection-open | 5,340 | 5,333 |
+| reflection-functions, -undeclared, -other | 137 / 5,035 / 4,005 | unchanged |
+
+Seven functions move from open to declared.
+
+**base::res::CRes: buffer, alloc_flags and size laid out (#1133, 2026-12-08).**
+
+`base::res::CRes` was `pad_0x58[0x18]` after CAsset's bytes. This lays out its three members from three new rows of `data/class_members.csv` (and one of `data/class_member_types.csv`); `include/reflected/base/res/CRes.h` is regenerated from them. No source, reflection table or string names them, so all three names are inferred.
+
+- +0x58 `base::IBuffer* buffer`: the buffer the file was read into.
+- +0x60 `u32 alloc_flags`: the allocation flags that buffer is allocated with.
+- +0x64: four bytes of alignment padding, left to the compiler.
+- +0x68 `u64 size`: the size in bytes of what the resource holds.
+
+The one hand-written source that read the pad, the lookup-table setter `fn_7100065fe8` (`src/game/UnkTU40/UnkTU40_SetLut_l065fe8.cpp`), now calls `res->buffer->Contents()` instead of casting `pad_0x58` to its own one-slot view (`UnkLutData`, removed). It includes `base/IBuffer.h` for the call and still matches.
+
+**Census** (`tools/refl_families.py`, the reflection getters and helpers, on this branch before and after the four changed files):
+
+| Sub-family | Before | After |
+|---|---|---|
+| reflection-declared | 11,610 | 11,617 |
+| reflection-open | 5,438 | 5,431 |
+| other sub-families (functions, undeclared, other) | unchanged | unchanged |
+
+Seven functions move from open to declared; `CRes::refl_TypeOf` now reads `reflection-declared` under `--why`. CRenderRes's own functions stay open: it still has its own `pad_0x70` (the next pull request). These counts were taken against the first merge of main, with the member typed `base::HeapBuffer*`. A pointer member brings only its initializer into reach, so the change to `base::IBuffer*` should not move them; they were not recounted.
+
+**base::curves::CCurveResource: file_buffer and curves replace pad_0x58; CurveFile header (#1134, 2026-12-08).**
+
+`base::curves::CCurveResource` was CAsset plus `pad_0x58[0x10]`. Both members in the pad are now laid out, and the pad is gone. They are two new rows in `data/class_members.csv` and one in `data/class_member_types.csv`, and `include/reflected/base/curves/CCurveResource.h` is regenerated from them.
+
+**This builds on #1128 (CAnimationResource).** That pull request adds `base::IBuffer`, which this one reuses, and this branch contains it. Merge #1128 first. Once it is in `main`, this pull request's own diff is:
+- `include/base/curves/CurveFile.h`;
+- the CCurveResource rows in `data/class_members.csv`;
+- the `CurveFile*` row in `data/class_member_types.csv`, and the `IBuffer` row's note, which now names this class too;
+- two rows in `data/documented_unknowns.csv`;
+- the regenerated header.
+
+**One new hand-written header:** `base::curves::CurveFile` (`include/base/curves/CurveFile.h`) is the header of a `.bcurv` file in memory.
+- Its name is inferred: no reflection entry, RTTI or string names it, and mercury-engine-data-structures has no reader for the format.
+- Its first two words are **documented unknowns**, with two new rows in `data/documented_unknowns.csv`.
+
+No code changes, and no function's bytes change. The census is below.
+
+### base::curves::CCurveResource
+
+| Offset | Type | Outcome | Readers and writers |
+|---|---|---|---|
+| 0x58 | `std::unique_ptr<base::IBuffer>` `file_buffer` | inferred | **Set to null** by refl_Construct (`fn_7100029ea8`).<br>**The load** (virtual slot 4, `fn_7100029cbc`) has the file registry load the file (format tag 0x56, alignment 0x80). It puts the new buffer here and deletes the old one through slot 1.<br>**Emptied and deleted** by slot 5 (`fn_7100029d90`) and by the destructors (`fn_7100029de4`, `fn_7100029e2c`), in the order `std::unique_ptr::reset` uses.<br>**Read** only by the load, which takes the buffer's contents (slot 7) into `curves`.<br>The same member as CAnimationResource's `file_buffer` (#1128). |
+| 0x60 | `base::curves::CurveFile*` `curves` | inferred | **Set to null** by refl_Construct. **Set** by the load to the new buffer's contents. **Cleared** by slot 5.<br>**Read** through a curve resource found by its class: `fn_710009d50c` against the getter `fn_7100029a50`. Besides the class's own functions, the getter's only callers are the two below and the factory `fn_7100020ac0`.<ul><li>Unit 2181's record keeps a curve resource at its +0x58 (`fn_7100c7ab58`). Its fifteen samplers (`fn_7100c79a80` and siblings, `src/game_aca57c/fn_7100c79a80.cpp`) evaluate each of `curve_count` curves at one value (`fn_7100027910`).</li><li>CScorpiusAIComponent's `fn_7100695900` evaluates the first curve and, when `curve_count` is at least 2, the second.</li></ul> |
+
+No sourced names: CCurveResource registers no fields (its `refl_AddFields` is empty).
+
+### base::curves::CurveFile (new header)
+
+| Offset | Type | Name | Outcome and evidence |
+|---|---|---|---|
+| 0x0 | `u32` | `field_0x0` | **Documented unknown.** The files in the game's packs that were looked at hold 1 here. No reader was found. |
+| 0x4 | `u32` | `field_0x4` | **Documented unknown.** The files that were looked at hold a mask with one bit per curve: 0x7f with seven curves, 0x1f with five. No reader was found. |
+| 0x8 | `u32` | `curve_count` | **Inferred.** The samplers loop to it; `fn_7100695900` compares it with 2, unsigned. |
+| 0xc | `u32[]` | `curve_offsets` | **Inferred.** Curve *i* starts at `curve_offsets` plus `curve_offsets[i]` bytes: the samplers (`UnkOffsetTable::Get`) and `fn_7100695900` both add it that way. The files that were looked at agree: the first offset is 4 times the count. |
+
+**What a curve is.** A curve's first word picks, by its low four bits, an evaluator from the table at 0x7101d4ee20 (`fn_7100027910`). The header leaves curves untyped; `CurveFile::Curve(i)` returns the address `fn_7100027910` takes.
+
+The two documented unknowns describe file contents. To see them, a few `.bcurv` files from the packs were read locally with mercury-engine-data-structures' pkg reader: cutscene depth-of-field and blur curves. Nothing from them is committed beyond the two values described.
+
+**CActorDef: lay out pad_0x60 (nine members; three flags stay placeholders) (#1136, 2026-12-08).**
+
+`CActorDef` was `pad_0x60[0x70]` after `base::core::CDefinition` (CAsset's own members were cleared by #1101 and #1110). This lays out the pad from the constructor (`fn_7100254d6c`), the header read (`fn_7100256268`), the destructor and the class's readers: nine rows in `data/class_members.csv`, one new row in `data/class_member_types.csv` and a header of its own for the new member type (`include/game/ActorComponentDefVector.h`, which spells `CRntVector<CActorComponentDef*>`). `include/reflected/CActorDef.h` is regenerated from them; `include/reflected/CCharClass.h` changes only by `alignas(8)` on its own pad, which now follows a base whose last member is a `bool`. Code, function status and drafts are unchanged.
+
+- Two names are mercury-engine-data-structures' (its bmsad header's `sub_actors` and the file's `components`): the reads store each straight into its member.
+- Four names are inferred from their readers: `pooled`, `pool_size`, `name` and `loaded_at_startup`. The pool is named by the binary itself: the pool's actors are named from a `"pool#%s@%s%d"` format.
+- Three flags keep placeholder names, `field_0x68`, `field_0x69` and `field_0x6a`. They were meant to be documented unknowns, but `tools/documented_unknowns.py --check` refuses any row for `CActorDef`: the generated `src/reflection/key_element_values_01.cpp` declares `CCutSceneDef::CActorDef`, a second type of the same short name, and the tool ties names by short name (see "What remains").
+
+**This frees no function**: every `reflection-open` function CActorDef held is still held by those three placeholders. CCharClass's functions are also held by CCharClass's own `pad_0xd0`.
+
+**CAnimationResource: lay out its members (file buffer, animation file, root motion track) (#1128, 2026-12-08).**
+
+`base::animation::CAnimationResource` was CAsset plus `pad_0x58[0x18]`. All three members in the pad are now laid out, and the pad is gone. They are three new rows in `data/class_members.csv` and three in `data/class_member_types.csv`, and `include/reflected/base/animation/CAnimationResource.h` is regenerated from them.
+
+Three new hand-written headers give the members their types. Each name is inferred, because no reflection entry, RTTI or string names any of them:
+
+- **`base::IBuffer`** (`include/base/IBuffer.h`) is a block of bytes behind a virtual interface of nine slots.
+  - Two classes implement it. `base::HeapBuffer` holds one block from an allocator. The file cache device's handle (vtable 0x7101a1af58) forwards each slot to the buffer it holds.
+  - The file registry's load (slot 0x28 of `g_unk_7101d4b5a0`, `fn_7100087ecc`) gives the caller one of the two, depending on the device.
+  - Slot 4 (`vf_0x20`) is a **documented unknown**, with a new row in `data/documented_unknowns.csv`.
+- **`base::animation::AnimationFile`** (`include/base/animation/AnimationFile.h`) is the header of a `.bcskla` file in memory. The layout agrees with mercury-engine-data-structures' `BCSKLA_DREAD`.
+- **`base::animation::AnimationTrack`** (`include/base/animation/AnimationTrack.h`) is one bone's track, 0x30 bytes, and `AnimationChannel` is one of its nine channels. The layout agrees with mercury-engine-data-structures' `BoneTrack_Dread`.
+
+No code changes, and no function's bytes change. **10 functions move from `reflection-open` to `reflection-declared`**, the ones the pad held (census below; #1101 counted 10 CAnimationResource functions behind it).
+
+### base::animation::CAnimationResource
+
+| Offset | Type | Outcome | Readers and writers |
+|---|---|---|---|
+| 0x58 | `std::unique_ptr<base::IBuffer>` `file_buffer` | inferred | **Set to null** by refl_Construct (`fn_710000568c`).<br>**The load** (virtual slot 4, `fn_7100004db0`) has the registry load the file (format tag 10, alignment 0x80). It puts the new buffer here and deletes the one it replaces through slot 1.<br>**Emptied and deleted** by slot 5 (`fn_7100004ed0`) and by the destructors (`fn_7100004fcc`, `fn_7100005014`), in the order `std::unique_ptr::reset` uses.<br>**Read** only by the load, which takes the buffer's contents (slot 7) into `animation`. |
+| 0x60 | `base::animation::AnimationFile*` `animation` | inferred | **Zeroed** by refl_Construct. **Set** by the load: cleared first, then the new buffer's contents.<br>**Read** by:<ul><li>slot 6 (`fn_7100004ef0`), which finds a bone's track and evaluates it at the given time times `frame_count` (`fn_7100012b60`);</li><li>slot 7 (`fn_7100004f50`), which reads `frame_count`;</li><li>CSkeletalAnimation's unit (tools/tu_map.py unit 21), through the resource it holds at its +0x8: `fn_7100013be4` applies every track to the skeleton's matrices, and `fn_7100013a4c` and `fn_7100013b6c` read `wrap_mode`.</li></ul> |
+| 0x68 | `base::animation::AnimationTrack*` `root_motion_track` | inferred | **Zeroed** by refl_Construct.<br>**Set** by the load when the file has contents: the first track whose `bone_id` is the hash 0x6c164c71ad4ccaf4, or null. mercury-engine-data-structures' property names give that hash as `DC_RootMotion`.<br>**Read** only by slot 7 (`fn_7100004f50`). It evaluates the track between two times (`fn_7100012d6c`) and gives the identity matrix when the track is null. |
+
+No sourced names: CAnimationResource registers no fields (its `refl_AddFields` is empty).
+
+### base::animation::AnimationFile (new header)
+
+| Offset | Type | Name | Evidence |
+|---|---|---|---|
+| 0x0 | `char[4]` | `magic` | "MANM" in mercury-engine-data-structures; no reader in main was looked for |
+| 0x4 | `u16`, `u8`, `u8` | `version_major`, `version_minor`, `version_patch` | mercury-engine-data-structures' VersionAdapter (1.10.0) |
+| 0x8 | `s32` | `wrap_mode` | **Inferred.** `fn_7100013b6c` passes it as the mode of `fn_7100027990`: 0 clamps, 1 wraps, 2 reflects (`src/game/UnkTU34/UnkTU34_Range_ovb0211.cpp`). `fn_7100013a4c` reports an animation whose mode is not 0 as never finished. mercury-engine-data-structures leaves this word unnamed ("possibly looping"). |
+| 0xc | `f32` | `frame_count` | `fn_7100004ef0` and `fn_7100004f50` multiply the time they are given by it; mercury-engine-data-structures uses the same name |
+| 0x10 | `s32` | `track_count` | compared as signed by `fn_7100004db0` and `fn_7100004ef0` |
+| 0x18 | `AnimationTrack[]` | `tracks` | |
+
+### base::animation::AnimationTrack (new header)
+
+| Offset | Type | Name | Evidence |
+|---|---|---|---|
+| 0x0 | `u64` | `bone_id` | **The track's id.** `fn_7100004ef0` compares it with the id it is given. `fn_7100013be4` looks up the skeleton's matrix by it (`fn_7100015508`). |
+| 0x8 | `u32` | `keyframed_channels` | **A bit per channel.** `EvaluateAnimTrackMatrixAtTime` (`fn_7100012b60`) picks each channel's evaluator by its bit, from the pair at 0x7101a19088. `fn_7100004d9c` reads a constant, and `fn_7100004da4` evaluates keyframes at `channels` plus the offset. |
+| 0xc | `AnimationChannel[9]` | `channels` | **A union** of `f32 value` and `u32 keyframes_offset`. In order: translation, rotation angles, scale. |
+
+### base::IBuffer (new header)
+
+| Slot | Name | Evidence (base::HeapBuffer's implementation) |
+|---|---|---|
+| 0, 1 | destructors | |
+| 2 | `IsAllocated` | `fn_7100081278` |
+| 3 | `Free` | `fn_71000811e0` |
+| 4 | `vf_0x20` | **Documented unknown.** HeapBuffer's (`fn_7100081288`) stores 3 into a value of more than 16 bytes returned in memory; the handle forwards it. No caller was found (search below). |
+| 5 | `Contents` | `fn_7100081294` |
+| 6 | `Size` | `fn_710008129c` |
+| 7 | `MutableContents` | `fn_71000812a4`, used by the resource loads |
+| 8 | `Resize` | `fn_7100081214` |
+
+**`HeapBuffer` and the cache handle are not yet folded onto `IBuffer`.** `base/HeapBuffer.h` and `base/UnkHandle.h` still declare them on their own, without a base. `base/HeapBuffer.h` keeps its own placeholder `vf_0x20`, and the tree's other spellings of the registry's out parameter (`base::HeapBuffer**` in `src/game/UnkTU56/UnkTU56_Open_l07c1ac.cpp`, `base::global::CRntFile::buffer`) stay as they are.
+
+**GUI::CButton: lay out pad_0x251 as nine inferred members and one documented unknown (#1135, 2026-12-08).**
+
+`GUI::CButton`'s unlaid bytes (`pad_0x251`, 0x251-0x2a1) become ten members: nine with inferred names and one documented unknown. The rows are in `data/class_members.csv`, `data/class_member_types.csv` and `data/documented_unknowns.csv`. `include/reflected/GUI/CButton.h` is regenerated from them. No function's bytes change.
+
+One header move makes the 0x258 member typeable. `base::DeferredCallback<Arg>` (the callback a `base::DeferredSet` holds) moves out of `include/base/UnkCloneHelpers.h` and into `include/base/DeferredSet.h`, unchanged. `UnkCloneHelpers.h` already includes that header, so every user still sees it. The reflected header now includes `DeferredSet.h` and not the clone helpers.
+
+CButton was the only holder of 74 `reflection-open` functions (refl_families, before), and it shares 86 more with its subclasses and other holders.
+
+**lean-x: 3 matches, 1 proved minor, 16 drafts (one wave of 16) (#1130, 2026-12-08).**
+
+Lean batch lean-x: one wave of 16 Opus `lean-worker` agents (budget 4 attempts, `--per-worker 5`, `--order nearest`, Ghidra on), run on spare capacity before the weekly reset at the owner's request. Queue: what lean-s left untried (19 small, 29 large), re-filtered against `origin/main` (status `U`, no row in `drafts/INDEX.csv`): all 48 kept. The wave took 20 of them; 28 stay queued in this run's state, untried.
+
+**Matched (3, 1,404 bytes), landed in `src/`:**
+- `0x71006afc28` (664 B), `CShakernautAIComponent_FindAim_l6afc28.cpp`, on attempt 2. The worker reached the aim struct's first member through a cast of its padding. That member is now a real `void* field_0x0`, in this file and in its sibling `CShakernautAIComponent_ScoreAngle_l6afec0.cpp`, which defines the same struct. Both still match.
+- `0x7100a128f0` (564 B), `CSwifterSpawnGroupComponent_PlaceMembers_la128f0.cpp`, on attempt 4. An earlier text matched its bytes but called the `int` overload of `std::to_string` where the original calls the `unsigned` one; an unsigned counter fixed it, with no RELOC line.
+- `0x7100148190` (220 B), `UnkTU140_DrawBox_l148190.cpp`. The declaration in `include/game/UnkTU140.h` was wrong: the function returns a bool and takes its fourth argument as a `u32` mode it compares with 1. The header now says so and the file includes it. Both callers pass the same constant, and `check.py` shows no regression.
+
+**Proved minor (1, 400 bytes):** `0x7100aaef20`, `CPowerBombMovement_TraceEdges_laaef20.cpp`. Same instructions in another order: the zero-extension of the 16-bit mask is scheduled after the first shift, so two registers come out swapped. The permuter brought it from 11 differing instructions to 2 without a match. `equiv_test.py` says `proved` (symbolic). The table of twelve bomb points it shares with `CPowerBombMovement_Hit_laae780.cpp` is now declared once, in a new unit header `include/game/CPowerBombMovement.h`. `Hit` still matches.
+
+**Drafts (16 filed, each with its best text and graded row):** `CBlendSpace1D` sample (the original duplicates the edge-case tails and its search loop is rotated), reflection ApplyRect (a `csel` against the fallback rect where ours branches), `CAbilityMultiLockon` CanLock (13 calls against 11; the original shares one call), `CBigFistAIComponent` CrazyTime (loops unrolled by 2 where the original unrolls by 4), `CBlackboard` ReadEntries (the original duplicates the key destroy), three `CChozoRobotSoldierAIComponent` functions (block layout; header layouts lack fields at +0x24/+0x28 of the tuning global and +0x2a0 of the manager), `CShotVariableSpeedLaunchConfig` Launch (min/max speed loaded into swapped registers), `IDisplayObjectTrack` Sample (the key-array address is computed early), `UnkTU140` DrawCircle (the original spills three values; its frame is 0x10 larger), `UnkTU234` Relocate (the node pointer is kept in a stack slot), `UnkTU2732` Get (an inline constructor's 60-entry loop is fully unrolled where the original unrolls it by 2), `UnkTU356` Expand and SidePoint, `UnkTU99` StartPath (75.6%; the sign-extension of the channel index is folded into each address).
+
+**Cost:** API-equivalent $14.06 for 17 transcripts, $9.94 per matched KB on the stop line's figure (line $5.00; the wave was one `wave 16`, before the line applied, and no further wave was started). Workers alone: $11.92, $8.43 per matched KB. 71% was spent on jobs where nothing matched. Matches came on attempts 2, 3 and 4. 1 of 4 jobs with a reference match matched, against 2 of 16 without one.
+
+**Kit notes:** prepare took about 6 minutes with Ghidra contexts for 48 functions. The brief told workers not to delete files, which overrides worker.md's step that removes a non-matching `src/` file. Every worker left its file in place, and `coord.py file` moved all of them to `drafts/` cleanly. A worker that restores its best text after its budget is spent leaves a text that was never graded in that form; filing graded it, and no grade differed. No `RECOVERED`, `REQUEUED` or `GAVE UP` lines. Gates on the merged tree: `check.py --update` (no REGRESSION, DUPLICATE, EQUIV, REFS or RELOC), `decl_check --strict`, `struct_check`, `fakematch --unset --strict`, `documented_unknowns --check`, `rename --check`, `name_check --strict`, `equiv_test --prune`, `drafts.py build-check`, `policy_check`, `gen_commands --check`, the port sweep and the tool tests.
+
+**lean-z: 11 near-miss drafts matched (third retry tier) (#1131, 2026-12-08).**
+
+Lean batch Z: a third tier of near-miss draft retries. The first part ran on spare capacity before the weekly reset (time, not cost per KB, was the constraint). The second part ran after the reset under the normal stop line.
+
+**Queue.** lean-v's selection script with the bar lowered. A draft qualified when it was in `drafts/INDEX.csv` on `origin/main` and:
+- its difference is `operations` or `conditions`;
+- its similarity is 80% or more, or it differs by at most 20 instructions;
+- it is up to 1,400 bytes;
+- lean-r and lean-v did not queue it (lean-v, PR #1124, is not merged, so every address it queued is excluded);
+- its note does not say "held";
+- its cause is not a guard-static order or a declaration another file owns.
+
+The pool was 151, and the 64 with the fewest differing instructions were queued. Opus `lean-worker`s, budget 4, `--per-worker 5`, `--order nearest`, Ghidra on.
+
+**Part 1** (before the reset). One wave of 16 jobs covered 18 functions, and 8 matched.
+
+**Part 2** (after the reset):
+- The first wave of 8 jobs graded nothing. Merging `origin/main` had changed three verifier files (`tools/asmdiff.py`, `tools/check.py`, `tools/dread/inline_statics.py`), so `try.py` refused every job with `VERIFIER CHANGED` and no attempts were spent. Its ungraded texts were set aside under `build/`.
+- The remaining 46 functions were prepared again on the new verifiers.
+- Two waves ran: 24 functions attempted and 5 matched.
+- The third wave stopped at the stop line ($8.50 per matched KB against $5.00), so 22 queued functions were not attempted.
+
+**Matched and landed (11, 3,244 bytes).** All are byte matches, and each prior draft is retired. The run matched 12; `0x7100017948` is no longer credited here (below).
+- `0x71003f9d0c` (UnkTU604, 476 B): written like the matched reference, with a separate pool struct and an inline `PushBack`.
+- `0x7101191684` (UnkTU2727, 796 B): the slot switch lists cases 0, 1 and 2 and ends in `__builtin_unreachable()`, as its matched sibling does.
+- `0x710115596c` (CFXComponent, 264 B): the index helper returns u64 with a u32 cast on a hit, as its sibling does; the struct names now follow the sibling's.
+- `0x7100017948` (CAsset, 600 B): not credited to this PR. #1132 (the CAsset record unification) merged first and holds it as a match on the unified `AssetPathTable`/`AssetTypePaths` layouts. This branch kept main's file and dropped its own (`src/base/core/CAsset/CAsset_RecordMapReserve_l017948.cpp`). None of this branch's other files uses the old record types.
+- `0x7100773284` (UnkTU1176, 284 B): typing the key as a pointer gives Clang's pointer-inequality branch weights, and with them the original's layout.
+- `0x710006981c` (UnkTU42, 288 B): a walking destination pointer with a u32 counter gives the 32-bit loop compare.
+- `0x71003cb720` (CAutsharpAIComponent, 324 B): uses the vector operators from `base/math/CVectorOps.h` instead of per-component math.
+- `0x7100d35b14` (CBroadphaseObject, 208 B): its parameter list now follows the existing declaration.
+- `0x7101230724` (UnkTU2772, 68 B): the lookup goes through an inline member helper that takes the reference as a pointer.
+- `0x71012132e8` (UnkTU2772, 240 B): the header check is a single `||` condition written in the caller.
+- `0x710092b68c` (CMeleeComponent, 108 B): the owner list is read as `base::FixedVector`, which gives the original's count check before the loop.
+- `0x7100b00d5c` (CDeleteSlotButton, 188 B): the main menu's entries are a flat array of four per save slot, reached through an inline accessor.
+
+**Held (1).** `0x7100543484` (UnkTU811, 612 B) is a byte match, but `check.py` found 5 unchecked relocations above its ceiling (0). Kind: the guard and the static of an inline helper, `GameManagerIdTable()::s_table`. The ceiling was not raised, so the match sits in `drafts/` as `match` with that note. Its text also reaches an id-table slot as `pad_0x18f8 + (0x1978 - 0x18f8)`, because `UnkGameManagerIdTable` has no member there; a `field_0x1978` member would read better.
+
+**Improved drafts (12).** Each was refiled with its better text:
+
+| Function | Before | After |
+|---|---|---|
+| `0x71010ce104` | 95.3% | 96.0% |
+| `0x71010cde34` | 95.3% | 96.0% |
+| `0x71010c9c34` | 95.3% | 96.0% |
+| `0x71011933cc` | 71.9% | 77.2% |
+| `0x71000fc18c` | 95.7% | 99.3% |
+| `0x71000fc3c0` | 94.4% | 99.1% |
+| `0x71002a2160` | 87.6% | 93.3% |
+| `0x710002dedc` | 58.5% | 73.2% |
+| `0x71000cef84` | 14.3% | 42.9% |
+| `0x7100b19584` | 14.3% | 38.1% |
+| `0x7100121ac4` | 8.7% | 17.4% |
+| `0x7100c0b2f0` | 13.0% | 17.4% |
+
+`0x71010c9c34` was refiled by hand from the worker's best text, since filing had kept the older draft.
+
+**Kinds of difference that did not close:**
+- **The at-most-ten loop counter** (`0x71010ce104`, `0x71010c9c34`, `0x71010cde34`, `0x7100f12c90`). Clang rewrites the exit test as an add, then a compare with 10 (LFTR); the original compares with 8 before the add.
+- **The data pointer of an erase loop** (`0x71003edc30`, `0x71000cb7ac`, `0x71000cef84`, `0x7100121ac4`, `0x7100c0b2f0`, `0x7100b19584`, `0x7100b17dac`, `0x71002cb9e0`). The original loads it before the loop and again in the latch; ours loads it once, at the loop top.
+- **The guard bit** (`0x71000fd308`, `0x7100100170`, `0x71000fc18c`, `0x71000fc3c0`). The queue-off flag is tested with `tbz` and the return block first; a `u8 != 0` test gives `cbz`.
+- **Others:**
+  - an index shifted and then masked (`0x710075ed10`, `0x7100667c84`);
+  - a negate kept apart from its multiply (`0x710015c020`);
+  - a compare order (`0x7100fce18c`, `0x71007d5cb4`, `0x710122faa0`);
+  - a tested stored byte (`0x71001f9e8c`);
+  - a separate flag folded away (`0x710088af9c`);
+  - a twice-stored reference count (`0x71011933cc`);
+  - a barrier-only prior draft (`0x7100b4c684`).
+
+**Declarations.**
+- `decl_plan`/`hub_migrate` moved five shared callee declarations into unit headers: `fn_7101157dbc` (CFXComponent.h), `fn_7101192390` (UnkTU2727.h), `fn_7101213640` (UnkTU2772.h), `fn_7100df71d4` (UnkTU2553.h) and `fn_71002e288c` (animtree/CBoneControl.h).
+- `g_unk_71729f01e8` (the "OnDeleteGame" sound event) is now declared once, in `game/sound/SGUISoundEventsSelector.h`, beside its siblings.
+- A worker noted that `UnkRecord80` in the two `CAsset` files differs from the byte-array one in `include/game/UnkRecord80.h`. The clash predates this branch, and `struct_check` passes.
+
+**Cost** (API-equivalent):
+
+| | Jobs | Cost | Per matched KB | Notes |
+|---|---|---|---|---|
+| Part 1 | 17 | $11.47 | $3.62 | coordinator $3.09 |
+| Part 2 | 16 | $10.10 | $8.50 | stop line; 78% on jobs with no match |
+
+The refused wave's 8 jobs are not in either figure.
+
+Over the 3,244 bytes credited here, both parts come to $6.65 per KB. 49 graded attempts in part 1; matches came on attempts 1 to 4.
+
+**Kit notes.**
+- No `RECOVERED`, `REQUEUED` or `GAVE UP` lines.
+- Lesson: merging `origin/main` between waves can change a verifier file and void every later job. Land the run's matches before such a merge, or prepare again right after it.
+- Workers were told never to delete files, which overrides `worker.md`'s step of deleting a non-matching `src/` file. They left their best text in place, and `coord.py file` moved it, as intended.
+
+**Gates on the merged tree.**
+- `check.py --update`: no REGRESSION, DUPLICATE, REFS, RELOC or UNCHECKED line (once the held match was moved out); the 8 `EQUIV-UNJUDGED` warnings are about functions this branch does not touch.
+- `decl_check --strict`: PASS.
+- `struct_check`: PASS.
+- `fakematch --unset --strict`: clean.
+- `documented_unknowns --check`, `rename --check`, `gen_commands --check`, `policy_check`: clean.
+- `equiv_test --prune`: nothing to remove.
+- Tool tests: pass (2589).
+- `drafts.py build-check --base origin/main`: breaks 0 drafts, and 0 new drafts fail to build (40 fail on both sides).
+
+**lean-y: file 21 drafts from one wave of 16 Opus workers (no matches) (#1127, 2026-12-08).**
+
+lean-y: one wave of 16 Opus `lean-worker` agents (budget 4, `--per-worker 5`, `--order nearest`, Ghidra on) on the 21 functions of lean-p's queue that neither lean-p nor lean-t attempted. Before the run they were re-filtered against `origin/main`: all 21 were still status `U` with no `drafts/INDEX.csv` row. The owner asked for one wide wave to use spare capacity before the weekly reset, so there was no pilot and no second round.
+
+**Result: 0 of 21 matched. All 21 are filed as drafts** under `drafts/game/...` with graded rows in `drafts/INDEX.csv`. None were registers-only, so the permuter, `equiv_test.py` and promotion had nothing to work on. All 21 are large (1048 to 1356 bytes), and only 2 had a reference match.
+
+Best grades: 7100126550 (2D segment closest points) 62%, 7100162530 (instanced vertex layout bind) 46%, 710113e31c (CGrabComponent carry) 48%, 710012f260 (moving circle against segment) 33%. Each of the rest is at 30% or below.
+
+The recorded differences, by kind:
+- **Stack frame size or slot sharing:** 710094d75c, 710038c8c0, 71007061e0, 710096ac48, 7100127fc0, 71005c6458, 710051ade4, 7100e907e4.
+- **Duplicated tails:** the original repeats calls or stores that our build shares. 71009c6220 and 71009c5d6c (21 calls against 18), 7100719e40.
+- **Branch and block layout:** 7100ece124, 7100652f9c, 710037dbc8.
+- **Instruction count and scheduling:** 71001ba374, 710096f2b8, 7100126550, 710012f260, 7100162530 (a stride value goes through w8 and then a mov).
+
+A worker's last graded text is filed even where an earlier attempt scored higher, because the later one was closer in shape. This applies to 710051bb04, 71007061e0, 710096f2b8 and 7100e907e4.
+
+**Leads for the next attempt:**
+- 71009c6220 and 71009c5d6c are the same function with three constants or callees swapped. try.py reports strict aliasing taking each from 15.6% to 56.8%, so one local probably explains a large part of the gap.
+- 710051ade4 calls 710051bb04. The two drafts describe the same list and target types under different forward-declared names, and should share them once either one lands.
+- 710038c8c0 reads the id-table slot at +0x10c0 through `UnkGameManagerIdTable`'s padding. That slot needs a real member before the function can land.
+- 7100ece124 passes a pointer as the 4th argument of `CShotManager_StartExplosionEffect`, but the definition in `src/game/CShotManager/CTunableShotManager/` declares that parameter as `u32`. The existing declaration is likely wrong. It was not changed here.
+
+**Cost (API-equivalent, `usage.py`):** $20.12 in all, of which $18.66 was the 16 workers and $1.46 the coordinator. Nothing matched, so all of it went to jobs without a match and there is no per-KB figure. 82 attempts were graded.
+
+**Kit notes:**
+- The run told workers to leave a non-matching file in `src/`, which conflicts with worker.md's "move to drafts and delete the src file". Some workers therefore wrote no `build/lean/drafts/` copy. `coord.py file` filed every one from the file left in `src/` and left `src/` clean.
+- There were no `RECOVERED`, `REQUEUED` or `GAVE UP` lines.
+- The earlier kit state was set aside as `build/lean-t-w2`.
+
+**Gates:** all pass.
+- `check.py --update`: no REGRESSION, DUPLICATE, REFS or RELOC lines, and no data changes. The 8 EQUIV-UNJUDGED warnings are already on main.
+- Also passed: `decl_check --strict`, `struct_check`, `fakematch --unset --strict`, `documented_unknowns --check`, `rename --check`, `policy_check`, `gen_commands --check`, `equiv_test --prune` (0 rows) and the tool tests (2575 OK).
+- `drafts.py build-check`: all 21 new drafts compile. The 40 drafts that fail are already on main.
+
+**lean-v: second round of near-miss draft retries (9 matches, 2 proved minors) (#1124, 2026-12-08).**
+
+Lean batch **lean-v**: a second round of retries of near-miss drafts. The queue was drafts with status U and kind `operations` that were at least 90% similar or had at most 12 differing instructions, up to 1,400 bytes. It left out what lean-r attempted, held rows, drafts whose note puts the cause in guard-static .bss order or in a declaration another file owns, and the 27 drafts batch W takes. The pool was 57 functions; the best 48, ranked by fewest differing instructions then size, were queued (`--order nearest`). Each worker started from the prior draft. Settings: Opus workers, budget 4, up to 5 functions per worker, Ghidra on, six waves.
+
+Pilot: 6 of the first 16 matched, so the run went on. In all, workers matched 17 of the 48 functions. 9 of those 17 land.
+
+### Landed
+
+- **9 byte matches** (5,364 bytes): 0x710050c698 (CEmmyGrabSamusAttack Update), 0x710057d858 (CFulmiteBellyMineAIComponent Bounce), 0x7100136f38 (CTunable JoinIds), 0x710064b0b4 (CQuetzoaAIComponent PathPoint), 0x7100d47434 (unit 2506 Erase), 0x71005bfb88 (Hydrogiga Defeat), 0x710062e3bc (CObsydomithonAIComponent Turn), and 0x71009eaf78 and 0x71009e6684 (unit 1501 MotionClear and LedgeProbe). 0x71005bfb88 reaches the game manager's message queue through the byte-offset form that its sibling Defeat sources already use: the manager's header has no field there.
+- **2 proved minors** (752 bytes). The permuter did not match either. `equiv_test.py` then gave both the verdict `proved`, and they landed as `NON_MATCHING(minor)`:
+  - 0x710089f390 (CCharClassSteamJetComponent Box): one register, proved by the renaming walk.
+  - 0x7100cc6320 (CCharClassLogicSoundEvent Fire): argument setup order, proved symbolically.
+The 17 worker matches came 5 on the first attempt, 6 on the second, 2 on the third and 4 on the fourth. What fixed them was mostly one of these:
+- a load order set by reading a field into a local first;
+- stack slots set by which locals are temporaries;
+- an existing shared helper (`FindStateById`, `MlogMessage`, `UnkGroupArray`) used in place of a local copy;
+- a condition placed in a small inline helper, which gives the original's `fcsel` sense.
+
+### Matched but held in drafts
+
+**Held on unchecked relocations.** These four are held because check.py found unchecked relocations. The reloc ceiling was not raised for any of them.
+
+- **0x7100436004** (CChozoCommanderKiStrikeAttack Place): 6 GOT relocations. Kind: the guard and static of the inline template `refl_GetStrIdTable<...>()`, and that table's destructor (a template instance).
+- **0x7100984928** (unit 1454 Approach): 23 GOT relocations. Kind: the statics and guards of the inline helpers `UnkAll_SpitSend()`, `UnkNone_SpitSend()` and `GameManagerIdTable()`. It also matches only as a `switch` on a bool.
+- **0x7100c12c00** (CCharClassCooldownXBossDamageShapesTrack SplitIds): 3 GOT relocations. Kind: the static and guard of the inline helper `base::global::EnsureStringPool()`.
+- **0x710120ff8c** (unit 2772 TypeToValue): 1 section relocation. Kind: its own jump table, the lookup table its `switch` compiles to. try.py compares only instructions, so the table's three values were compared with the original's by hand. They agree.
+
+**Held on declarations.** These four are held on declarations another file owns.
+
+- **0x71004df920** (CDaivoAIComponent Probe): the original passes three pointers to fn_71004e05d8, setting x2 at both calls. Its definition in `CDaivoSwarmControllerComponent_Swarm_ovb0012.cpp` takes two.
+- **0x7100011760** (unit 15 DestroyCallbacks): it needs `g_unk_7101d4d0f0` as an array of two `std::function`. `UnkTU16_Curve_ovb0225.cpp` declares it as `UnkCurveEntry_b0225[]`, and with that unbounded type the code differs.
+- **0x71006935a4** (CScorpiusAIComponent Finish): it matches as `(self, bool, bool)`. `include/game/CScorpiusAIComponent.h` declares `(UnkScorpiusAI_l697ce0*, s32, bool)`, and the worker's tries with the header's form changed the code at entry.
+- **0x7100983970** (unit 1454 YawMatrix): it matches as `(target, f32, bool)` with a target that has fields at 0x0 and 0xb8. Its caller `UnkTU1454_Turn_l98475c.cpp` declares `(UnkTurnTarget_l98475c*, bool, f32)`, and the two target types need one shared layout.
+
+### What did not match, and why
+
+27 functions did not match. The causes that recur:
+
+- **A post- or pre-indexed store** folded where the original keeps a separate `add`: 0x7100edc6ac, 0x7100edc93c, 0x710112f368, 0x7100c8f200.
+- **An inverted `fcsel` or branch condition** (`gt` or `le` against the original's `hi` or `ls`): 0x710119a3d0, 0x7100f047c8, 0x710032f35c, 0x71009a2b98 (one `b.le` against `b.ls`) and 0x7100007198.
+- **Stack-slot sharing:** 0x71009f81d8, 0x7100a44074, 0x71004d35b0.
+- **Guard-static .bss layout**, where another of the unit's statics sits between a guard and its object: 0x71006619f8, 0x7100b6575c, 0x7100d8db30. Their old notes did not name it.
+- **Instruction order only:** 0x71008e8d90 and 0x71008e6a5c, where the light-data load is scheduled among the clamps.
+- **Others:**
+  - 0x710097e088: a byte-count loop.
+  - 0x71001b1a30: an address held in a register against recomputed at the join.
+  - 0x71002c58cc: `sub`+`cbnz` against `subs`+`b.hs`.
+  - 0x710118977c: a missing zero-extend.
+  - 0x7100b7c598: an extra `and` before a compare.
+  - 0x710010790c: unaligned store split.
+  - 0x710089a7c0: the callee's `WeakHandle**` parameter merges two addresses.
+  - 0x710064cc30: cross-product operand order.
+  - 0x71006a8760: integer against float stores.
+  - 0x71009b9aec: index width in an inlined map add.
+  - 0x710007ca94: a hoisted address.
+  - 0x71005f535c: switch-case fadd placement.
+
+Filing kept the older draft wherever it graded at least as high. Newer, better drafts were filed for:
+- 0x710064cc30 (96.8%), 0x7100a44074 (95.6%), 0x71002c58cc (98.9%) and 0x71009a2b98 (97.6%);
+- 0x7100d8db30 (97.5%), whose note now names the static layout;
+- 0x710119a3d0 (89.3%).
+
+### Fixes to existing files
+
+- `include/game/CEmmyGrabSamusAttack.h` now holds the one declaration of `CEmmyGrabSamusAttack_UpdateEffectsFromCountdown`. The match and `UnkStateMachineSetA3_b61.cpp` dropped their local copies.
+- `hub_migrate.py` moved five shared declarations into unit headers: `CCharClassBaseTriggerComponent.h`, `CEmmyGrabSamusAttack.h`, `CObsydomithonAIComponent.h` and `UnkTU437.h`.
+- The CCharClassLogicSoundEvent Fire source now defines `UnkSoundEventRef_lcc6788` with the same text as `fn_7100cc6788.cpp`, so struct_check counts one definition.
+
+### Gates (on the tree merged with origin/main)
+
+- `check.py --update`: no REGRESSION, DUPLICATE, EQUIV, REFS or hand-written RELOC line. Unchecked relocations are at the ceiling (12,620 hand-written). The first run listed 4 matches above it; those are the 4 held on relocations above. The EQUIV-UNJUDGED warnings are for 8 minors already on main.
+- `decl_check --strict` and `struct_check`: PASS against origin/main.
+- `fakematch --unset --strict`: clean. The only reads it lists are the 5 already marked as the original's own.
+- `fakematch --list` on the changed files: only the offset form in 0x71005bfb88 (above).
+- `documented_unknowns --check`, `rename --check`, `policy_check` and `gen_commands --check`: pass.
+- `equiv_test --prune`: no rows to take out.
+- Tool tests: 2,575 OK.
+- `drafts.py build-check`: 40 drafts do not build, the same 40 lean-r reported. None is a file this branch touches.
+
+### Cost
+
+$31.49 API-equivalent in all: workers $23.92 over 44 jobs, coordinator $7.57. The median start was 8,184 tokens. 58% ($18.23) went on jobs that matched nothing.
+
+- **The kit's stop-line figure: $4.11 per matched KB.** That is below the $5.00 line. The kit counts the 13 matches `land` staged (7.7 KB).
+- **What lands is less:** 4 of those 13 were then held on relocations. Per KB that lands the cost is $5.87 for the 9 byte matches (5,364 bytes) and $5.15 counting the 2 proved minors (6,116 bytes).
+
+The run used no `--past-stop-line`. Six waves were started, the last at 06:49 ET.
+
+Recommendation: run a guard-static check (`check.py`'s UNCHECKED test) before landing, so that matches held on relocations are seen at the land step. All 8 holds here came from two causes: unchecked relocations and another file's declarations.
+
+### Kit notes
+
+- The brief's "never delete files" overrides worker.md's step that removes a non-matching file from `src/`. Every worker left its file in place, and some first tried to delete and were refused. `coord.py file` moved them all out of `src/`, so nothing was lost. worker.md could say that filing does this.
+- On a tie, filing keeps the older draft. That happened for 14 functions here, as lean-r noted.
+- The selection's text filter for guard-static .bss order caught one draft. Three more misses had that cause without a note saying so.
+- No RECOVERED, REQUEUED or GAVE UP lines appeared.
+
+**Move the asset path records onto AssetPathTable and AssetTypePaths (#1132, 2026-12-08).**
+
+Follow-on to #1110. The remaining code for `base::core::AssetPathTable` and `base::core::AssetTypePaths` now uses those two types. Their functions are declared once in the two headers. The placeholder layouts and the casts they needed are gone.
+
+### Shared templates: only new members, nothing existing changed
+
+- **`CRntVector`**: a constructor `CRntVector(SettingsOf, const CRntVector&)`. It builds an empty vector that takes the other vector's step, growth flag, allocation flags and allocator. A copy whose reserve is out of line starts this way.
+- **`CFilePathStrId`**: `MoveConstruct(slot, other)`, the same as `CStrId`'s. It takes the id into storage that holds no id yet and leaves the other one empty.
+- **`AssetTypePaths`**: `MoveConstruct(slot, other)`, the record's move. Each member is moved in turn. The table's dictionary uses it when it relocates its records.
+- **`UnkResPathVec`** now derives from `CRntVector<CFilePathStrId>`. The layout is the same, and `field_0x14` is now the base's `grow_on_access`. `fn_7100018450` (the list's out-of-line reserve) now takes `CRntVector<CFilePathStrId>*`. Every existing caller converts to that without a cast, and the cast in `src/base/UnkStrIdPathPair.cpp` is gone.
+
+No destructor was added to `CRntSmallDictionary`. Its users across the tree, generated code included, rely on it having none. Each owner destroys its dictionaries explicitly, as before.
+
+### Files moved onto the real types
+
+| File | Now typed on | Functions |
+|---|---|---|
+| `src/base/core/CAsset/CAsset_Records_ovb0129.cpp` | `AssetTypePaths`; the asset body's +0x18 is an `AssetPathTable` | `fn_7100017ba0` (the record's copy; the list is copied with the out-of-line reserve, written as a local helper) and `fn_7100016f88` match. `fn_71000171a0` is unchanged. |
+| `src/base/UnkAssetRecordMap.cpp` | `AssetTypePaths` | `fn_7100017ce8` (the record's destructor) **now matches; it was `m`**. The two dictionaries are destroyed in the function body. A shared helper is not inlined at this size, and written out this way the order difference is also gone. |
+| `src/base/core/CAsset/CAsset_RecordMapShrink_b49.cpp` | `CRntSmallDictionary<CStrId, AssetTypePaths>` | `fn_710001871c` matches. |
+| `src/base/core/CAsset/fn_7100017948.cpp` (promoted from `drafts/`) | the same dictionary | `fn_7100017948` (the reserve) **now matches; it was `U`, a draft at 99.3%**. The key loop walks the new array with a pointer, not an index. |
+| `src/base/core/CAsset/fn_7100018558.cpp` | the same dictionary; the shared `Assign` template now takes the dictionary type | `fn_7100018558` and `fn_710025ff90` match. |
+| `src/base/core/CAsset/UnkIdRecordMapCopy_b45.cpp` | `AssetPathTable`, `CRntSmallDictionary<CFilePathStrId, AssetID>`, `base::core::CAsset` | `fn_7100016cfc`, `fn_710001810c` and `CAsset_MoveAssign` match. `CAsset_MoveAssign` is now written on `CAsset` itself: `ref_count`, `reloading`, `asset_id`, `paths` and `fallback_paths`. |
+| `src/base/core/CAsset/fn_7100018244.cpp` | `CRntSmallDictionary<CFilePathStrId, AssetID>` | `fn_7100018244` matches, now without its local id types or its casts. |
+| `src/game/UnkTU88/fn_71000ebad4.cpp` | the registry's +0x118 is an `AssetPathTable` | `fn_71000ebad4` matches. |
+
+### Removed
+
+These placeholders are gone:
+
+- `UnkRecord80`, the three local definitions and the forward declaration in `include/base/core/CAsset.h`.
+- `UnkIdMap`, `UnkAssetRecordMap_b0129`, `UnkIdRecordMapWithPath_b45a1`, `UnkRecord80Bytes_b45a1` and `UnkAssetRecordHolder_b45a1`.
+- `UnkRecord80Slot_l0ebad4` and the id types local to `fn_7100018244`.
+- `include/base/UnkPathIdPairMap_b45a1.h`, which nothing uses now.
+
+`include/game/UnkRecord80.h` stays: it is an unrelated record used by three other files.
+
+### Other edits for the new types
+
+- **`UnkResPathVec` users.** `src/base/UnkResRegistry.cpp` (its copy constructor uses the new constructor), `src/base/reflection/UnkUnit83/UnkStrIdVecCopy_b60.cpp` and `src/game/msapi/res/CRenderRes/CRenderRes_Data_ovb0076.cpp` (they use `grow_on_access` now). Two `Insert` instantiations name the base vector type, in `src/base/reflection/UnkIdVecInsert_b58.cpp` and `src/game/UnkTU83/UnkTU83_VectorIds_ovb0174.cpp`.
+- **`data/documented_unknowns.csv`.** The `AssetTypePaths::field_0x28` row now lists the three files that reach it through a typed variable: the header's move, the destructor and the copy. Each one only moves, destroys or copies it, as the row already says.
+
+### Still on their own spelling
+
+- `fn_71000171a0`'s asset layout. It reads the load request's +0x8 as a word (`base::UnkLoadRequest::field_0x8`). Typing that word means changing that class.
+- `fn_7100016f88` keeps a local asset body type, because it stores the vtable pointer itself.
+- The drafts that #1110 listed are untouched, apart from the reserve that was promoted: `drafts/game/UnkTU25/fn_710001ab7c.cpp`, `fn_710001b12c.cpp`, the `CModelUpdaterComponent` draft `fn_7101171a08`, `CAsset_Resolve_l0173e0` and `UnkTU88_Resolve_l0ea448`. They still compile on their own local declarations.
+
+**Five held byte matches on inline-helper and own local statics (#1125, 2026-12-08).**
+
+Lands five byte matches held in `drafts/` on unchecked relocations.
+
+Inline-helper statics (standing approval of 2026-12-04):
+- `0x7100435da8` (CChozoCommanderKiStrikeAttack, 604 bytes): 8 sites, the statics and guards of `UnkAll_SpitSend` and `UnkNone_SpitSend`, each listed in `data/inline_statics.csv`.
+
+A function's own local static and its guard (owner's approval of 2026-12-08, on per-site checks):
+- `0x710046534c` (CChozoRobotSoldierCannonShotAttack, 504 bytes): 4 sites, `s_init`.
+- `0x710050b928` (CEmmyGrabSamusAttack, 1,000 bytes): 8 sites, `s_character` and `s_emmy_grab`.
+- `0x71005c3160` (UnkTU883, 372 bytes): 4 sites, `s_rail`.
+- `0x71010885d0` (UnkTU2666, 736 bytes): 4 sites, `s_official`.
+
+For each own-static site: the symbol is local to the object, the address the original encodes is in `.bss`, the guard sits 8 bytes after its static, and no source, header, draft or data file names either address. The hand-written ceiling in `data/reloc_ceiling.csv` rises by 28.
+
+**lean-w2: permuter-closer draft retries, the 15 lean-w did not attempt (#1129, 2026-12-08).**
+
+Lean batch **lean-w2**: the 15 permuter-closer drafts that batch lean-w (#1123) stopped before attempting. The settings were the same as lean-w: Opus workers, budget 4, prior draft in context, `--order nearest`, Ghidra on. Each job prompt named the sweep's closer text as a hint about which declaration order or expression form moves the registers. It was not text to keep, and no steering forms were allowed. All 15 ran in one wave of 14 jobs, with no pilot rule (owner's override for this run, to use spare capacity before the weekly reset). The 12 functions lean-w attempted are left alone.
+
+Of the 15: **2 matched, 1 proved, 1 landed as a match, 1 match held.**
+
+### Landed
+
+- **0x7100003480** (CAnimationBlendSkeletonTransformer unit, 156 bytes), byte match. The prior draft cleared the state and then freed only two of its three growable arrays. The original clears all three and then releases each one, last array first, the way member destructors run. The release of the third array compiles to nothing, but writing it makes the compiler reload the field the way the original does. The permuter's hint swapped the two frees, which changes behaviour, so the worker did not use it.
+- **0x7100ab0ab0** (CPowerBombMovement Update, 1,324 bytes), `NON_MATCHING(minor)`, **proved** by `equiv_test.py` (symbolic). One readable change from the hint moved it from 97.0% to 99.4%: the parasite's actor pointer is read after the owner's position is loaded. The one difference left is two constant moves in swapped order before a virtual call.
+
+### Matched but held in drafts
+
+- **0x7100a6ce48** (CAccessPointComponent destructor, 1,380 bytes). It matched on attempt 2. The fix was to clear the state delegates from the highest field down, with a `Clear()` helper. It is held because of **1 unchecked relocation**. Kind: a template instance call, `base::DeferredSet<UnkClone_fn_7100a73fd0>::Remove`, declared `extern template`. The reloc ceiling was not raised. Its draft row says so.
+
+### What did not match, and why
+
+`equiv_test.py` gave these verdicts on each registers-or-order text:
+
+- **tested** (emulator only; the proof was refused):
+  - 0x71010ed044: 92.6%, the order of two memsets. The symbolic proof was refused on the stores after the last call.
+  - 0x71005cf514: 97.8%. Two independent fadds are swapped, and so are the operands of one fmul. The renaming walk was not proved.
+  - 0x710097c53c: 93.7%, up from 90.6%. The y product now comes first. The symbolic proof was refused because a load moved.
+  - 0x71000f37e8: 92.5%, up from 84.9%, a store order. The symbolic proof was refused on a `movi` the proof does not model.
+- **inconclusive** (not enough coverage):
+  - 0x71003de8b8: 98.3%, x8/x9 swapped; 60% covered.
+  - 0x71007e35fc: 97.1%, up from 94.1%, x21/x22 swapped; one branch went only one way.
+  - 0x7100428d50: 99.2%, up from 97.5%, one argument move scheduled late; 92% covered.
+  - 0x710074c390: 98.9%, one value in s1 instead of s0; 85% covered.
+  - 0x7100543cd0: 98.4%, up from 97.1%, a division order and an s9/s10 swap; 62% covered.
+- **fail**: 0x7100558bcc. The existing draft, which filing kept at the same 93.8%, passes a different argument to one call. The worker's new text drops the old draft's union and offset casts, but it scored no higher, so filing kept the old one.
+- **0x7100a1fa98**: 99.1%, up from 98.1%, registers or order. The worker's last graded attempt was `operations`, so the coordinator filed its best text, the one graded `registers`. The tolerance-check compares still differ, so no proof was tried.
+- **0x710096b334**: the worker's readable texts reached 53.7% at best (`operations`). The prior draft gets its 98.1% from a `__builtin_memcpy` through `u32`, which the rules forbid. Filing kept the prior draft.
+
+The permuter, run again on the 8 registers-only drafts, matched none and brought none closer (1,500 tries each).
+
+### Gates (on the tree merged with origin/main)
+
+- `check.py --update`: no REGRESSION, DUPLICATE, REFS or hand-written RELOC line. Unchecked relocations are at the ceiling (12620). The EQUIV-UNJUDGED warnings come from main, not this branch.
+- `decl_check --strict` and `struct_check`: PASS against origin/main.
+- `fakematch --unset --strict`: clean. `fakematch --list`: none on the new files.
+- `documented_unknowns --check`, `rename --check`, `policy_check` and `gen_commands --check`: pass.
+- `equiv_test --prune`: 0 rows to remove.
+- `drafts.py build-check --base origin/main`: breaks 0. The 40 drafts that do not build are the same on both sides.
+- Tool tests: all 2,575 pass.
+
+### Cost
+
+$10.97 API-equivalent, or $7.31 per matched KB by the kit's count. That count includes the held 0x7100a6ce48. It is above the $5.00 stop line, but this run was one wave by the owner's override and never met the line. Workers alone came to $7.58 ($5.05/KB). Coordinator overhead was $3.39. $6.75 (62%) went on jobs that matched nothing. There were 14 worker jobs and 46 graded attempts. The median start was 8,316 tokens. Both matches came on attempt 2.
+
+### Kit notes
+
+- **Earlier run state.** lean-w's `build/lean` state was renamed to `build/lean-w-state` before `prepare.py`. The kit still has no command for this.
+- **Leftover src files.** Under the no-delete rule, workers left their non-matching `src/` files in place, and `coord.py file` removed them.
+- **The worker's best text.** For a worker whose last graded text was worse in kind than its best, `file` grades the `src/` file. That is the last text, not the best one. The coordinator put the best text back for 0x7100a1fa98 by hand.
+- One worker tried a `git rm --cached` once. The permission system denied it, and nothing changed.
+- No RECOVERED, REQUEUED or GAVE UP lines appeared.
+
+**Component kind-id helpers in a header; parked static drafts use the shared helpers (#1126, 2026-12-08).**
+
+Follows up the six byte matches #1125 left in drafts because a per-site check of their relocations failed. All six still byte-match; none lands yet, because every one still has references `check.py` cannot resolve (UNCHECKED, over a ceiling of 0). Raising a ceiling is the coordinator's decision, so they stay in `drafts/` with updated notes.
+
+### Source fixes
+
+- **`include/game/ComponentKinds.h` (new).** The 32 `Kind_<NAME>()` helpers (a component kind's id, an inline function with a function-local static) moved out of `src/game_s7/fn_7100d78a30.cpp` into a header of their own, unchanged. `src/game/UnkTU2704/fn_710112a558.cpp` drops its own copy of `Kind_COLLISION()` and `src/game_lo/fn_7100233684.cpp` drops `ModelUpdaterId_7100233684()` (the same object as `Kind_MODELUPDATER()`); both include the header instead. All three still match. `data/inline_statics.csv` loses the two rows of the dropped helper's static and guard; `Kind_MODELUPDATER`'s rows were already there at the same addresses.
+- **`0x71011f3f88`** now uses `Kind_MODELUPDATER()` instead of a local helper with a hand-written at-exit registration; **`0x7100e9cd0c`** uses `Kind_LIFE()` instead of `StaticName_71726a47a8()`. Both still match.
+- **`0x710049a664`** uses `GameManagerIdTable().field_0x1780` instead of a duplicate helper that named the table by an asm label. Still matches.
+- **`0x7100e9d0b8`**: a whole-binary scan of ADRP pairs finds no function other than this one that references its static (0x71729cdb28) or its guard (0x71729cdb30). The `g_unk_71729cdb28` declared in `src/game/UnkTU2566/UnkTU2566_Minimap_ovb0200.cpp` had no reader in that file (it came in with batch b0200 unused), so it is removed with the other unused declarations beside it (`UnkPathSlot_b0200`, `UnkMapEvent_b0200`, the guard functions). The function keeps `s_intro` as its own local static. The minimap file's 11 functions still match.
+
+### Why each one is still held
+
+`check.py --update` with the four promoted reported:
+- `0x7100e9d0b8`: 4 unresolved, its own `s_intro` and guard. Only one function uses them, so they cannot be verified as an inline static.
+- `0x71011f3f88`: 7 unresolved GOT references to `Kind_MODELUPDATER`'s static and guard. The address is also referenced as generated reflection statics (`refl_GetStaticStrId` and `refl_FindTyped` instances), so it is a shared address.
+- `0x7100e9cd0c`: 9 unresolved GOT references to `Kind_LIFE`'s and `EnsureStringPool`'s statics and guards. Both addresses are shared in the same way.
+- `0x710049a664`: 17 unresolved: its own local statics `s_counter` and `s_diss` (one user each), and `GameManagerIdTable`'s guard and table (the guard's address is referenced as 19 other symbols).
+
+These clear in one of two ways: the reflection generators name one helper per kind id, or the coordinator raises the ceiling.
+
+`0x7100dadb30` and `0x710114c618` are unchanged. Each has a function-local `s_desc` with its guard 8 bytes before it, and four 64-bit load/store low-12 sites (from two ADRPs) at `s_desc + 0x20`. The sites' offsets and the addresses the original encodes there were reported to the coordinator for verification. A whole-binary scan finds no other function referencing either range. The guard sits below its variable, the reverse of the order `tools/dread/inline_statics.py` expects (its rule 5).
+
+### Checks
+
+`check.py --version 2.1.0`: no REGRESSION, DUPLICATE, RELOC or UNCHECKED line once the four are back in drafts. `decl_check.py --strict --base origin/main`, `struct_check.py --base origin/main`, `fakematch.py --unset --strict`, `rename.py --check`, `drafts.py build-check` and `policy_check.py` pass.
+
+**lean-w: permuter near-miss retries, 1 match landed, 2 held (#1123, 2026-12-08).**
+
+Lean batch **lean-w**: retries of 27 registers-or-order drafts that a permuter sweep had brought closer without matching. Each worker (Opus, budget 4, prior draft in its context) was pointed at the permuter's closer text as a hint for which declaration order or expression form moves the registers, and asked for the readable form of that change. All 27 were still drafts on origin/main. The pilot rule (stop if fewer than 3 of the first 12 match or prove) stopped the run after 12 functions: 2 matched, 0 proved. 15 were never attempted and stay drafts as they were.
+
+### Landed
+
+- **0x7100070f00** (unit 48, 100 bytes), byte match. The fade fields at +0x160 are their own struct with a `Start(target, time)` member. The function takes a third parameter, an `f32` duration in s0.
+- **Fix to an existing file.** `src/game/UnkTU47/UnkTU47_SetEnabled_l0702a4.cpp` declared that callee with two parameters, and its caller `fn_71000702a4` passed nothing in s0. The caller hands its own s0 on unchanged, so it now takes `f32 duration` and passes it through. It still matches.
+- **`include/game/CPoisonFlyDiveAttack.h`** now holds the one declaration of `fn_710063337c`. `hub_migrate.py` moved the copy from the CThermalReactionComponent Freeze source there, together with one draft's copy.
+
+### Matched but held in drafts
+
+- **0x7100632c8c** (CPoisonFlyDiveAttack Collide, 424 bytes). The permuter matched the worker's text with a generated-looking dot product. A rewrite with plain locals (`x * b.x + y * b.y + b.z * z`) also matches. It is held because of **8 unchecked GOT relocations**. Kind: the statics and guards of the inline helpers `UnkAll_SpitSend()` and `UnkNone_SpitSend()`. The reloc ceiling was not raised.
+- **0x710069409c** (CScorpiusAIComponent, 788 bytes). It matches only with a `goto` that jumps past four declarations so they get no lifetime markers. That is a steering form, not a goto the original plausibly had, so the text is held as a draft with that note.
+
+### What did not match, and why
+
+No text was proved. The proved count is 0. `equiv_test.py` gave these verdicts:
+
+- **tested** (emulator test only; the proof was refused):
+  - 0x7100427cd4: 98.3%, w22/w23 swapped. Renaming was not proved: 5 relocations unresolved.
+  - 0x71005f3584: 95.2%. The symbolic proof was refused on an inline helper's guard-static GOT slot.
+  - 0x71009f85fc: 81%, order of zero stores. The symbolic proof was refused on an indirect jump.
+- **inconclusive** (not enough coverage):
+  - 0x7100482aec: 99.6% after the permuter run. One register differs; 83% of instructions were covered.
+  - 0x7100696f04: 98.3%, order of the body-distance arithmetic; 68% covered.
+  - 0x7100a9ad48: 98.1%, a compare scheduled above a store; 86% covered.
+  - 0x71010603f4: 79.4%, two pointers swapped; one branch went only one way.
+  - 0x7101127834: 92.1%, order of a flag test and the argument setup; 3 branches went one way.
+- **fail**: 0x71001da650. The worker's text passes a different second argument to 0x71001d09a8. The older draft text, at the same 91.9%, was kept by filing.
+
+Workers declined the closer text twice because it changed behaviour. For 0x7100a9ad48 it moved a store under a branch. For 0x71001da650 it reordered three calls.
+
+Not attempted (pilot stop): 0x710096b334, 0x71005cf514, 0x710074c390, 0x7100a1fa98, 0x7100ab0ab0, 0x7100003480, 0x71000f37e8, 0x71003de8b8, 0x7100543cd0, 0x7100558bcc, 0x7100428d50, 0x71007e35fc, 0x710097c53c, 0x7100a6ce48, 0x71010ed044.
+
+### Gates (on the tree merged with origin/main)
+
+- `check.py --update`: no REGRESSION, DUPLICATE, REFS or hand-written RELOC line. Unchecked relocations are at the ceiling (12620). The EQUIV-UNJUDGED warnings are main's, not this branch's.
+- `decl_check --strict` and `struct_check`: PASS against origin/main.
+- `fakematch --unset --strict`: clean.
+- `documented_unknowns --check`, `rename --check`, `policy_check` and `gen_commands --check`: pass.
+- `equiv_test --prune`: 0 rows to remove.
+- `drafts.py build-check`: 40 drafts do not build, the same 40 as before. None is a file this branch touches.
+- Tool tests: 2,575 OK.
+
+### Cost
+
+$11.83 API-equivalent, or $13.64 per matched KB by the kit's count, which includes the held 0x710069409c. That is above the $5.00 stop line, but the run stopped on the pilot rule, not the line. Workers alone came to $4.97 ($5.74/KB). Coordinator overhead was $6.86, and $3.73 (32%) went on jobs that matched nothing. 11 worker jobs; median start 8,371 tokens; matches came on attempts 2 and 3.
+
+### Kit notes
+
+- **Earlier run state.** This worktree's earlier `build/lean` state was set aside as `build/lean-prev-before-lean-w`. The kit has no command for this.
+- **Ghidra lock.** `prepare.py --ghidra` failed twice with a Ghidra project lock: this worktree's `build/ghidra` is a junction to the main checkout's project, which another batch's prepare was using at the same time. It succeeded once that run finished.
+- **Leftover src files.** worker.md tells a worker to delete its non-matching `src/` file. Under the no-delete rule they left it, and `coord.py file` removed them.
+- **Registers-only drafts and proofs.** The permuter on the 6 registers-only drafts matched 1 (0x7100632c8c) and brought 0x7100482aec to one differing instruction. Proofs keep failing on inline-helper guard statics and unresolved relocations, so registers-only drafts in these units rarely reach tier 2.
+- No RECOVERED, REQUEUED or GAVE UP lines appeared.
+
+**check.py: compare references to a matched function's own statics with what that function encodes (#1119, 2026-12-08).**
+
+The verifier half of #1118, on its own, with the fixes an independent review asked for. A change to what grades a match is not reviewed beside the matches it grades (`tools/policy_check.py`), so this pull request changes tools and their tests only: no `src/`, `data/` or generated file, and no `Verifier-Change` trailer. `data/reloc_ceiling.csv` stays as on `main`: the rule only moves references from unchecked to checked or to a `RELOC` line, never the other way, so `main`'s ceiling still holds; the `check` job here is the proof run on today's tree. The generator move of #1118 follows separately, on top of this.
+
+### The rule: references to a matched function's own statics are compared
+
+A function-local static of a function that is not inline (`_ZZ<encoding>E...`, its guard `_ZGVZ<encoding>E...`) is local to its function's object: no name carries its address, so `check.py` counted every reference to it as unresolved. It appears outside its own function where the function was inlined, or where another function of the unit folds a call to it into its result (a class's `refl_GetDynamicClass` returning its getter's descriptor). Files: `tools/asmdiff.py` (`local_static`, `RelocReport.owned`), `tools/dread/inline_statics.py` (`owner_symbol`, `owned`, `owned_key`, `verify_owned`; `verify` gains `order`), `tools/check.py` (`owned_statics`, `owned_uses`, `report_owned`; `with_statics` takes the verified owned keys).
+
+What it accepts:
+
+1. A reference bound local to our object (binding `local` or none, and not a section-relative reference) to `_ZZ<encoding>E...` or `_ZGVZ<encoding>E...` belongs to F, the one function of the object whose symbol is `_Z<encoding>`.
+2. When F maps to an original address and matches byte for byte with no wrong relocation of any kind, the one address F's own code encodes for the static in the original is the static's address.
+3. Every other reference to it in a matching function of the object is compared with that address. A different address is a `RELOC` line of kind `static`, and the function is demoted like any wrong global. An equal address makes the reference a candidate.
+4. The candidates, F's own references included, count as checked (kind `static`) under the inline statics' conditions other than the record and the guard's order: a guard in `.bss`, a variable in `.data` or `.bss`; no other symbol (owned or inline) referenced at that address; no named global or function of the tree at it; at least two functions naming it. Nothing is written to `data/inline_statics.csv`: F's matched code is the record. Each static is verified under `<symbol>@<F's address>`, since two objects can have the same local symbol.
+
+Every refusal (the references stay unresolved, as before):
+
+- no function of the object, or more than one, is F (`no owner`);
+- F is not mapped to an address, does not match, or has a wrong relocation, an owned static's included (`owner not matched`);
+- F does not reference the static (`owner does not name it`);
+- F's own references give more than one address (`owner's references disagree`);
+- a guard outside `.bss`, or a variable outside `.data` and `.bss` (`not writable data`);
+- another symbol referenced at the same address, for example two objects' statics at one address: our link has two objects where the original has one (`shared address`);
+- a named global or function of the tree at the address, such as a `g_unk_<addr>` in another source (`named global`);
+- only one function names it, typically the owner alone (`single user`).
+
+None of these fails the run; `check.py` prints the first few of each as `STATIC-UNVERIFIED` and a summary line, `statics of matched functions: ...`.
+
+### Why it is sound
+
+The address a reference is compared with and the address it encodes are read from two different functions of the original: F's code gives the static's address, and each other reference's own instruction gives the address it uses. A wrong source can make one function's reference look right only by being wrong in the same way in another, separately matched function. That is why at least two functions must name the static: the owner alone is only one reading and verifies nothing. The owner must itself be fully verified, so a wrong address cannot be taken from a function that is wrong somewhere else.
+
+### The guard-after-variable condition is dropped here
+
+For inline statics, the guard is told from its variable by their order (the guard after the variable). Here F's matched code already says which address is the guard, the one it acquires, and which is the variable. The linker places a guard local to its object before its variable as often as not (most reflection getters), so the condition would refuse correct references and adds no proof.
+
+### The review's findings, and how each was fixed
+
+1. (Medium) The diff cache's digest (`check.py` `diff_inputs`) did not cover `tools/dread/inline_statics.py`, though `owner_symbol` and `owned` now run inside `diff_entries` and their results are cached per object. It is now one of the digest's parts, so a change to that file invalidates cached verdicts.
+2. (Low) "F has no wrong relocation" was evaluated before the owned statics' own mismatches existed, so an owner that gained a `static` mismatch (for another function's static) still served as owner. `owned_statics` now derives in rounds: derive, find the owners that would themselves gain a mismatch, take them out of the matched set, derive again, until no owner has one. Each round only removes owners, so it ends. An owner with any mismatch, owned ones included, derives nothing. Two owners that each disagree with the other's static are both dropped, and neither reference becomes a mismatch, since nothing says which of the two is wrong. A test runs the case in both orders of the object.
+3. Tests for every acceptance and refusal path, below.
+4. Nit: `rises =[]` spacing in `run()` (and the same spacing in one test).
+
+### Tests (`tools/tests/test_reloc_verify.py`, made-up names and addresses only)
+
+From #1118: local statics collected with their offsets; owner mapping basics; an agreeing reference verified; a disagreeing one a `RELOC ... static` line; underivable cases (owner with a wrong relocation, owner absent, no owner, owner's references disagreeing) left unchecked.
+
+Added:
+- owner does not name its static (`OWNER_SILENT`);
+- the owner alone is a single user;
+- owner mapping for a lambda's call operator (its static and guard), a local class's member function, a discriminated static (`_0`), one function template instance beside another, and an anonymous-namespace function;
+- the `local_static` binding test: `local` and none accepted; `weak`, `global` and `undefined` refused (those go to the inline rule), as are a section-relative reference and a `_ZGVN` guard of a static data member;
+- refusals for owned keys: a guard in `.data`, a variable in the code, a named global's address, two objects' statics at one address;
+- a guard named where the original has the variable, in a function that is not the owner: a `RELOC` line;
+- one wrong reference among three: a `RELOC` line for it, the other two still verified;
+- fix 2: an owner with a wrong reference to another function's static derives nothing, in either order of the object; two owners that disagree with each other derive nothing and leave no mismatch.
+
+### Known limits
+
+The named-global condition reads `g_unk_`/`unk_`/`fn_<addr>` names from the tree and the name tables. It does not see addresses named only through vtable, runtime-symbol or label tables. This predates the rule and is the same for the inline statics.
+
+**lean-s: lean-o's untried small tier (1 match, pilot stop); movie::Decoder in one header (#1122, 2026-12-08).**
+
+Lean run lean-s: the 59 functions lean-o queued and never tried (30 small, 29 large), taken from lean-o's queue in
+its order and re-filtered against `origin/main` (status `U`, no `drafts/INDEX.csv` row, not in lean-t's list of
+lean-p's untried functions). Nothing dropped. Opus `lean-worker`s, budget 4, 5 per worker, `--order nearest`,
+Ghidra on. The small tier went first; only 4 of its 30 had a reference match.
+
+**Stopped after one wave, under the pilot rule.** The first wave tried 11 small functions and matched 1. Even if
+the 12th had matched, that would make 2 of 12, under the 3 the rule needs. The large tier was not started,
+because the small tier fell short of 1 in 4. 19 small and 29 large functions stay untried.
+
+### Matched (1, 556 bytes)
+
+- `0x7100226b70` (media::CMovieVideoStreamNx): under the stream's lock, drops the decoded frames that are already
+  late and copies the first one that is due into the frame texture. Matched on attempt 3, with no reference
+  match.
+
+### Registers or order only (2, not proved; drafts)
+
+- `0x71007588dc` (CBreakableTileGroupComponent, 88%). The permuter brought it from 17 to 6 differing
+  instructions without a match. That text is in the run's build directory, not in the draft. `equiv_test`:
+  inconclusive.
+- `0x71001aa8c8` (unit 231, 66.7%). The permuter found nothing. `equiv_test`: `tested` only, so it stays tier 3.
+
+### Drafts (10)
+
+All 10 are filed with graded rows: the two above and 8 that differ.
+- `0x710054f8e8` (unit 811): one branch too many in its tail.
+- `0x71004ea344` (CDropterDiveAttack): the original holds a float in a GPR across a call, so ours is one
+  instruction short. The worker typed the second parameter `bool`, but a sibling file declares it `u32 kind`.
+- `0x71010692a0` (unit 2661): the original passes the game manager to `fn_7100de9ae4`, whose definition in
+  `UnkTU2553_Manager_ovb0205.cpp` takes no parameter.
+- `0x710006e590` (unit 46): the filed text is the worker's last attempt (6.8%), not its best one (18.4%).
+  `0x71009a2a84` is the same case: filed at 10.7%, best 60.7%. That worker chose the later text on purpose because
+  its opcode order was closer.
+- `0x71001aa480`, `0x7101068f7c`, `0x7101068d70`: loop or search shape differs (calls or control flow).
+
+### Fixes to existing files
+
+- `fn_7100226b70` is declared with the `s32` result it has (the original returns 0) in
+  `CMovieVideoStreamNx_b50.cpp`. Every function in that file still matches.
+- `movie::Decoder` is declared once, in the new header `include/game/media/MovieDecoder.h`. It holds the members
+  the hand-written sources call, plus the decoder enums. Before this change four movie-stream files each had a
+  different local class. They now include the header, so struct_check goes from 116 to 115 names with different
+  texts.
+- `movie::Buffer` gains `SetNvnDev`, `SetNvnSync` and `SetDataAndCapacity` in `include/game/media/MovieBuffer.h`.
+- `fn_7100153d30` is declared in its unit header `include/game/UnkTU172.h`, and `src/game_s7/fn_71001587f0.cpp`
+  no longer has its own copy.
+
+### Cost
+
+9 transcripts: 8 workers and the coordinator, all Opus. $11.24 API-equivalent. The stop line's figure is
+$20.70 per matched KB, over the $5.00 line: workers alone $10.33, the coordinator $5.63, most of it on the gates
+and the header fix. $4.97 (44%) went on jobs where nothing matched. Matches came on attempt 3 (1). By tier: small 1 of 11 plus 2 registers-only; large not tried.
+
+### Kit notes
+
+- No `RECOVERED`, `REQUEUED` or `GAVE UP` lines.
+- lean-o's kit state was set aside in the run's build directory before preparing. lean-p's queue (lean-t's
+  list) was read from its set-aside copy.
+- Workers again left non-matching files in `src/` because of the "never delete" rule, and `coord.py file`
+  moved them to `drafts/`. Where a worker's best graded text differed from what was left in `src/`, the
+  last text is the one filed.
+- Recommendation: lean-o's untried tail is poor. The small leftovers matched 1 in 11, with few reference
+  matches. Do not run these 48 again with the same settings. Their nearest-match scores are low, so a pool ranked
+  by callees done or by reference likeness should come first.
+
+Gates (the branch is up to date with `origin/main`):
+- `check.py --update`: no REGRESSION, DUPLICATE, REFS or RELOC line. The 8 EQUIV-UNJUDGED warnings are on
+  `main`'s functions.
+- Pass: `decl_check --strict` (160/235, as on `main`), `struct_check`, `documented_unknowns --check`,
+  `rename --check` and `gen_commands --check`.
+- No problems: `fakematch --unset --strict` (only the original's own unset reads), `equiv_test --prune`
+  (0 rows), `name_check --strict` and `policy_check`.
+- `drafts.py build-check`: 40 failures, all of them older drafts, none of this run's.
+- Port sweep: 0 of 10,684 sources failed. Tool tests: 2,575 OK.
+
+**lean-u: 3 matches landed, 3 held, 10 drafts (#1121, 2026-12-08).**
+
+Lean batch U: Opus `lean-worker` agents, budget 4, `--per-worker 5`, `--order nearest`, Ghidra on, two waves.
+
+**Queue.** A fresh pool on current `origin/main`: status `U`, no row in `drafts/INDEX.csv`, 200 to 1,400 bytes,
+every callee done (O, proved m, or L), leaving out the functions queued by lean-o/lean-s and lean-t. That pool
+held only 12 functions, under 16, so it was widened to functions with exactly one undone callee that have a
+reference match (3 more): 15 in all, ranked by reference match, then shared callee or unit neighbour.
+
+**Results.** 15 attempted; 6 matched by the workers (2 on the first attempt, 2 on the third, 2 on the fourth),
+1 registers-only, 8 differ.
+
+- Landed in `src/` (matching, `O`): `fn_7100980de0` (UnkTU1452, 616 B), `fn_7100d4787c` (UnkTU2506, 452 B),
+  `fn_7100558ed8` (UnkTU811 / CEmmyAIComponent, 548 B). 3 functions, 1,616 bytes.
+- Matches held in `drafts/` (match grade, with the reason in the row):
+  - `fn_7100435da8` (CChozoCommanderKiStrikeAttack, 604 B): 8 unchecked relocations, all guard variables and
+    statics of the inline helpers `UnkAll_SpitSend` and `UnkNone_SpitSend` (kind: guard or static of an inline
+    helper). Needs a reloc ceiling raise, which this run may not make.
+  - `fn_710046534c` (CChozoRobotSoldierCannonShotAttack, 504 B): 4 unchecked relocations, the function's own
+    local static `s_init` and its guard (kind: the function's own local static).
+  - `fn_7100c8d9c0` (CCutSceneDef unit, 740 B): a copy assignment that returns `self`. The generated
+    `src/clones/clones_04.cpp`, and `CCutSceneDef_b42.cpp` after it, declare it returning `void`. A `void`
+    result drops the original's return move (96.8%), so it waits for the clones generator to declare the
+    pointer result.
+- Registers-only: `fn_7100981260` (UnkTU1452, 97.7%). Two direction floats take s8/s9 the other way round.
+  The permuter ran 1,500 tries without a match, and `equiv_test.py` says inconclusive, so it stays a draft.
+- Differ, filed as drafts: `fn_7100ccb2cc` (77.6%, stack frame 0xb0 against 0xc0), `fn_7100466d54` (60.9%, an
+  extra callee-saved d11), `fn_71000fb040` (41.4%, a different constant hoisted), `fn_71008008b0` (32.8%,
+  control flow), `fn_7100ece7fc` (32.7%, float order), `fn_7100b400cc` (23.4%, a flag compared as an int),
+  `fn_710006e900` and `fn_710006ec54` (12.3% and 10.3%, if-conversion chosen differently from case to case).
+
+**Fixes to existing files.**
+- `CBombMovement_Hits_ovb0078.cpp` declares `fn_7100558ed8` with the typed parameters of its new definition,
+  and casts at the call. `fn_7100aaa6d0` still matches.
+- `fn_7100b8fa7c` is declared once, in a new unit header `include/game/CAIAimAction.h`, which the definition
+  and `fn_7100426c7c.cpp` include. Both still match.
+- `decl_plan` and `hub_migrate` moved `fn_71005528fc`, `fn_7100c95f28` and `fn_710070d884` into their unit headers.
+
+**Cost.** $14.97 API-equivalent over 13 transcripts, the coordinator's included. The stop line's figure is
+$5.63 per matched KB (line $5.00), counting the 5 matches `land` graded, 2.7 KB, two of them since held.
+Workers alone: $10.40, $3.91 per matched KB. Coordinator overhead: $4.57. Jobs with no match: $6.19 (41%). The
+line was checked only before the second wave, which handed out the rest of the queue. No wave was run past it.
+
+**Kit notes.**
+- The pool of ready functions in this size band is nearly used up: 12 with every callee done, 3 more with one.
+- Workers left their non-matching `src/` files in place, as the brief told them to. `coord.py file` moved them
+  to `drafts/` without trouble.
+- `coord.py stats` still counts the two matches held on relocations as matched, because `land` graded them
+  before `check.py` ran.
+
+**Gates** (on the finished tree): `check.py --update` reports no REGRESSION, DUPLICATE, REFS or new RELOC lines
+(the hand-written ceiling is back at 12,620). The 8 EQUIV-UNJUDGED warnings were already on main. These pass:
+`decl_check.py --strict`, `struct_check.py`, `fakematch.py --unset --strict`, `documented_unknowns.py --check`,
+`rename.py --check`, `equiv_test.py --prune` (0 rows), `policy_check`, `gen_commands.py --check`, `port_sweep.py`, the tool tests.
+`drafts.py build-check` fails 40 drafts, none of them from this run or touched by it.
+
+**lean-t: 3 matches (two lua_bind patrol-node bindings, a map marker label), 15 drafts (#1120, 2026-12-08).**
+
+Lean batch T: the 39 functions lean-p queued and never attempted (never-tried `U`, 1,025 to 1,400 bytes,
+exactly one undone callee), re-filtered against `origin/main` (all 39 still `U`, none with a draft row, none in
+lean-s's or lean-o's queues). None of the 39 had a reference match at or above `similar.py`'s 0.45 floor, so
+they were taken in order of their best `lined` score. Opus `lean-worker`s, budget 4, `--per-worker 5`,
+`--order nearest`, Ghidra on. Wave 1: the top 10 (7 jobs), 3 matched. With the run at $3.33 per matched KB the
+cap of 10 was lifted for one more wave: the next 14 were prepared and the first 8 of them ran as wave 2 (8 jobs);
+none matched, which put the run over the $5.00 stop line, so the last 6 of those 14 were not started. 18
+functions attempted in all; 21 of the 39 were never attempted.
+
+**Matched (3, 3,680 bytes), all byte-for-byte:**
+- `0x7100fba880` and `0x7100fba3f0` (`src/game/lua_bind/lua_bind_NodeIndices_*.cpp`): one Lua binding twice,
+  differing only in the final callee. The first matched once the copy into the vector used
+  `CRntVector::PushBackCopy` (a plain `PushBack` gave a smaller frame).
+- `0x7100b4190c` (`src/game/UnkTU1689/UnkTU1689_MarkerLabel_lb4190c.cpp`), with the signature
+  `CMapMenuController.cpp` already declares.
+
+**Declarations.** `CWorldGraph_FindNodeIndexById` is now declared once, in `include/game/CWorldGraph.h`
+(its unit header), and included by its definition, `UnkTU1115_Registry_ovb0255.cpp` and the two new files
+instead of three local prototypes. The marker kinds' nine name globals moved to `include/game/UnkTU1689.h`
+(`hub_migrate.py`), shared with `src/game_s7/fn_7100b48ca0.cpp`.
+
+**Not matched (15, all filed under `drafts/` as `lean-t`).** Wave 1:
+- `0x7101065c4c` 99.4% (operations): only the stack slot of one flags temporary differs (it shares a slot
+  with an inline string; the original gives it its own). Its file also declares `fn_710117617c` with two
+  parameters where the definition in `CAnimationComponent_Tracks_ovb0009.cpp` has one: the original call
+  loads a second argument register; to settle when that declaration moves.
+- `0x710019cab0` 93.3% (operations): the index-fill loop's schedule and two stack slots.
+- `0x71002a28f4` 72.9% (control flow): one missing register move in the removal loop shifts the rest.
+- `0x71008472d4` 69.6% (operations): one extra 8-byte stack slot, two argument registers swapped. The draft
+  reads an id-table entry through a padding array; `include/game/UnkGameManagerIdTable.h` lacks that member.
+- `0x7100b444ec` 67.4% (operations): x/y register swap in a box-centre computation, one instruction short.
+- `0x71003b6584` 47.6% (operations): construction order of a stack struct.
+- `0x7100299ec4` 31.0% (calls): one call more than the original, likely a duplicated vector append.
+
+Wave 2:
+- `0x7100dd7ca8` 99.4% (conditions): a range check compiles as `>= 4, higher` instead of `>= 5, higher or
+  same`; two spellings tried, a `switch` over the five cases not yet.
+- `0x71002842e4` 88.5% (operations): opcodes and control flow agree in full; two registers swap in one loop.
+- `0x71009ad000` 45.1% (control flow): the placement of one early-return block and a flag test.
+- `0x71003f2024` 37.3% (operations): frame 0x10 smaller (one local not sharing the original's slot), 5
+  instructions short. Reads two members through view-struct casts the headers lack.
+- `0x710083f7b0` 21.7% (control flow): block layout (a tail block placed at the end).
+- `0x7100eeeda4` 20.9% (operations): one extra instruction and two swapped registers.
+- `0x71002ebe84` 12.5% (control flow): two compares in a find-or-insert loop folded away.
+- `0x7100221d48` 8.4% (control flow, filed text; the worker's best was 13.1%): branch layout and a spill.
+  The draft carries its own copy of `movie::Buffer` with five accessors `include/game/media/MovieBuffer.h`
+  does not declare.
+
+No registers-only results, so no permuter or equivalence step.
+
+**Cost.** API-equivalent $20.33 for the run (wave 1 $11.95 including the coordinator to that point, wave 2
+$8.38 workers only), for 3,680 matched bytes: $5.66 per matched KB, over the $5.00 line, so no third wave.
+Wave 1 alone was $3.33 per matched KB. 3 of 18 attempted matched, all in wave 1; matches came on attempts 1,
+2 and 4. The functions without a reference match from lean-p (1 of 15) and here (3 of 18, two of them one
+pair) suggest queuing near-identical pairs in one job first and leaving the rest of this pool.
+
+**Kit notes.** lean-p's kit state set aside as `build/lean-p-run`, wave 1's as `build/lean-t-w1` (prepare.py
+writes a fresh queue, so wave 2 has its own state and cost accounting; the run figure above adds the two).
+Workers were told to delete nothing; several reported that `worker.md` says to delete the `src/` file of a
+non-match, and `coord.py file` moved those files itself, so that instruction is not needed. No `RECOVERED`,
+`REQUEUED` or `GAVE UP` lines. One worker used a pipe in one command.
+
+**Land five held functions: two proved unit-210 builders, three matches with shared layouts (#1117, 2026-12-08).**
+
+Five functions that already matched or already proved equivalent come out of drafts/. Each was held on a declaration or a type name, not on its code. Three byte-match and two land as tier 2. Two shared layouts move into headers of their own on the way.
+
+### Landed
+
+**0x7100171420 and 0x71001784c8** are unit 210's particle builders (billboards and quads). They land as `NON_MATCHING(minor)` with their `data/equivalence.csv` rows, in the same way as the twenty siblings of #1102. `tools/equiv_test.py` (rules 12) proves both `proved` (symbolic). Both differ from the original in instruction order only.
+- On 0x7100171420, the emulator cross-check was inconclusive at 99% coverage.
+- On 0x71001784c8, the cross-check stopped at its 300 s time limit.
+
+Only the proof grants the tier, so neither cross-check result changes it.
+
+**0x7100449bdc** is behaviortree::CHyperDashAttackAction's dash start. It matches.
+- The permuter's text differed from the draft in two ways: the null-check chain tests the AI first, and the distance vector is declared before the reads.
+- The permuter's redundant parentheses in that chain turned out to be unneeded. The test reads as one plain `&&` chain.
+- The draft and the node's start (0x71004496a8) each defined `UnkHyperDashAttackAction_l4496a8`. The two definitions are now one layout in `include/game/behaviortree/UnkHyperDashAttackAction_l4496a8.h`. Its owner is the shared `UnkActor`, so the start's private actor struct is gone. The start now reads the AI component through `UnkActor`'s `field_0x240` and still matches.
+
+**0x71002045d0** is unit 281's rectangle owner assignment (reflection). It matches.
+- Its rectangle types (`UnkRect_ovb0061`, `UnkRectValue_ovb0061`, `UnkRectEntry_ovb0061`, `UnkRectEntries_ovb0061`, `UnkRectPtrArray_ovb0061`) were partial copies of the definitions in `src/base/reflection/reflection_rects_ovb0061.cpp`.
+- Those definitions moved to `include/base/reflection/UnkRectEntries_ovb0061.h`, and both files use it. The fuller definitions are kept: the default constructors, `IsSet`, `operator[]` and the pointer array's constructors.
+- The draft's unused entry-list wrapper struct was dropped.
+- All seven matched functions of the rects file still match.
+- A try at reading the other's capacity only once in the entries assignment did not match, so the permuter's local stays.
+
+**0x7100759db8** is CBreakableTileGroupComponent's tile-change handler. It matches.
+- Its callee 0x710009ffd4 is `base::reflection::PrimitiveType<base::global::TRntString256>::Get()`: `data/reflection_types.csv` gives that address, and `src/reflection_types/primitive_types_00.cpp` instantiates it.
+- The handler now calls it by that name through `base/reflection/PrimitiveType.h` and an `extern template` line, as `src/base/reflection/CType/fn_710009e1b0.cpp` already does. It no longer declares `fn_710009ffd4`, so decl_check counts no tenth copy.
+- No header or generated file was touched for this. The nine hand-written files that declare `UnkEnumType* fn_710009ffd4()` are unchanged. They could move to the same form one by one.
+- The handler's `UnkBreakablePart` was a same-text copy of the one in `CBreakableScenarioComponent_b36.cpp`. It moved to `include/game/UnkBreakablePart.h`, and that file's function still matches.
+
+### Not landed
+
+None. Every item yielded.
+
+### Checks
+
+Every already-matched function in each touched file was re-graded with trymatch, and all still match. On the branch:
+- decl_check `--strict --base origin/main`: no new copies.
+- struct_check `--base origin/main`: no name with more different definitions.
+- `fakematch --unset --strict`, `rename --check` and `policy_check` pass.
+- `drafts build-check --base origin/main`: breaks none.
+- `check.py --update`: no REGRESSION, DUPLICATE, REFS, hand-written RELOC or UNCHECKED line. The three matches are `O` and the two proved builders `m`; its EQUIV-UNJUDGED warnings are about eight older functions, none of these.
+- `equiv_test --prune`: nothing to prune.
+- `documented_unknowns --check` passes.
+
+The struct_check count of same-text copies is unchanged: the handler's `UnkBreakablePart` copy, which would have added one, went into its header.
+
+**GUI::CDisplayObject laid out (26 members, GUI::DisplayState); CPooledList's node pool (#1116, 2026-12-08).**
+
+`GUI::CDisplayObject`'s unlaid bytes (`pad_0x10`, 0x10-0x190) become 26 members, and `base::global::CPooledList`'s `field_0x28` (0x48 bytes) becomes the list's node pool (`u32 flags` at 0x28, `base::BlockPool pool` at 0x30). A new hand-written struct, `GUI::DisplayState` (`include/game/GUI/DisplayState.h`, 0x40 bytes), holds the object's two display states. The rows are in `data/class_members.csv` and `data/class_member_types.csv`; `include/reflected/GUI/CDisplayObject.h` and the subclasses' headers are regenerated from them. No function's bytes change.
+
+Two header fixes were needed to keep everything building:
+
+- `include/base/global/CRntDictionary.h` declared `__assert_fail` with `[[noreturn]]`. Now that `reflected/GUI/CDisplayObject.h` includes it, sources that include `<assert.h>` first (`GUI_CButton.cpp`, `GUI_CDisplayObjectContainer.cpp`, `GUI_CList.cpp`) failed to build, because `[[noreturn]]` may not be added after a first declaration. Sources that write their own `[[noreturn]]` declaration after it fail the other way round. The header now uses `[[noreturn]]` unless `assert` is already defined, and the GNU attribute (which may be added later) when it is. Codegen is the same.
+- `parent` (0x120) is declared `GUI::CDisplayObject*`, not `GUI::CDisplayObjectContainer*`. A forward declaration of the container in `reflected/GUI/CDisplayObject.h` breaks `tools/gen_reflection.py`'s trial builds of the container's own unit, which spell the container's statics in the namespace form `GUI::CDisplayObjectContainer`. That dropped the container's 13 pointer-type functions from `src/reflection/GUI_CDisplayObjectContainer.cpp` (13 regressions). The object is a container, held through its base; the row says so. Fixing the generator's trial to use the class form would let the row say `CDisplayObjectContainer*`.
+
+**base::core::AssetPathTable and AssetTypePaths: CAsset's last pad laid out (paths at 0x18, fallback_paths at 0x48) (#1110, 2026-12-08).**
+
+`base::core::CAsset` had no names for bytes 0x18 to 0x4f (`pad_0x18[0x38]`, #1101). This PR adds two types for them, each with one declaration in a header of its own under `include/base/core/`. The names are inferred, because no reflection entry, RTTI or string names either type:
+
+- **`base::core::AssetPathTable`** (0x30 bytes, `AssetPathTable.h`). The rules for finding asset files, by asset type, plus the path the search starts from.
+- **`base::core::AssetTypePaths`** (0x80 bytes, `AssetTypePaths.h`). The table's value for one asset type.
+
+CAsset's +0x18 becomes `AssetPathTable paths` and +0x48 becomes `AssetPathTable* fallback_paths`. These are two new rows in `data/class_members.csv` and two in `data/class_member_types.csv`, and `include/reflected/base/core/CAsset.h` is regenerated from them. CAsset now has no pad, and the 17 functions that only CAsset held now count as `reflection-declared`.
+
+The names describe what the code does, not the "dependency map" first suggested. The resource registry keeps one table for every asset type it registers, and each asset keeps one for its own dependencies. Both are used to turn an AssetID into a file path.
+
+### base::core::AssetPathTable (0x30)
+
+| Offset | Type | Outcome | Readers and writers |
+|---|---|---|---|
+| 0x0 | `CRntSmallDictionary<CStrId, AssetTypePaths>` `types` | inferred | **Built** by `fn_7100016b80`: empty arrays, growth step 10, flags 0xe, default allocator. **Copied** by `fn_7100016cfc`; **assigned** by `fn_7100018558`; **destroyed** with CAsset (`fn_7100016f88`).<br>**Keyed by** the AssetID's string id. The registry adds its records from each type it registers: `fn_71000ea29c` calls `fn_710001acf8` and `fn_710001ae44` with the type's id. `fn_710001af30` and `fn_710001b12c` look a record up by the key's id. |
+| 0x28 | `CFilePathStrId` `base_path` | inferred | **Set** to the empty path by `fn_7100016b80`. `fn_71000171a0` sets an asset's table to the asset's own file path.<br>**Read** by `fn_710001b12c`: it uses the text up to the last `/` as the first base folder of the search. The registry's resolution (`fn_71000ea448`) passes another table's +0x28 as the caller's base path. |
+
+### base::core::AssetTypePaths (0x80)
+
+| Offset | Type | Outcome | Readers and writers |
+|---|---|---|---|
+| 0x0 | `CRntSmallDictionary<CFilePathStrId, AssetID>` `path_overrides` | inferred | **Built** empty by the append `fn_710001ab7c`; **copied** by `fn_710001810c` from `fn_7100017ba0`.<br>**Read** by `fn_710001af30`, which returns the AssetID under the file path. `fn_710001b870` keeps that result when it is set and only searches otherwise. The value is an AssetID because the copy counts its two words on the string pool and then the file-path pool. |
+| 0x28 | the same dictionary type, `field_0x28` | **documented unknown** (row added) | Built empty by `fn_710001ab7c`. Otherwise it is only handled together with the rest of the record:<br>- copied (`fn_7100017ba0`);<br>- moved: the dictionary's growth `fn_7100017948` and shrink `fn_710001871c` move a record's words inline when they relocate the records;<br>- assigned (`fn_7100018558`);<br>- destroyed (`fn_7100017ce8`).<br>Nothing adds to it or reads it. See "The search" below. |
+| 0x50 | `CRntVector<CFilePathStrId>` `search_paths` | inferred | **Built** with flags 9 by `fn_710001ab7c`. **Appended to** by `fn_710001acf8`, from the vector at +0x60 of the type record the registry registers.<br>**Read** by `fn_710001b12c`: each entry is joined with the file name, and the first file that exists wins. |
+| 0x78 | `CFilePathStrId` `directory` | inferred | **Set** by `fn_710001ae44`, from +0x88 of the registered type record.<br>**Read** by `fn_710001b12c`: it is joined to each base folder before the search list is tried, and only when it is not empty. |
+
+### CAsset
+
+| Offset | Type | Outcome | Readers and writers |
+|---|---|---|---|
+| 0x18 | `base::core::AssetPathTable` `paths` | inferred | **Built** by the constructor `fn_7100016ad8` through `fn_7100016b80`. **Copied** by `fn_7100016c44` through `fn_7100016cfc`. `CAsset_MoveAssign` assigns the dictionary with `fn_7100018558` and then the path. The destructor releases the path and then the dictionary.<br>`fn_71000171a0` sets its base path to the asset's key path. `fn_71000173e0` resolves a dependency through it with `fn_710001b870`. |
+| 0x48 | `base::core::AssetPathTable*` `fallback_paths` | inferred | The constructor leaves it unset. The copy constructor copies it; `CAsset_MoveAssign` takes it and clears the other's. `fn_71000171a0` stores the load request's +0x8 here, or null when there is no request.<br>`fn_71000173e0` resolves through the table it points to when `paths` gives no AssetID. |
+
+**Held byte match at 0x71004d43dc on inline-helper statics (#1114, 2026-12-08).**
+
+Lands the byte match at `0x71004d43dc` (CCooldownXBossAIComponent), which #1113 left in `drafts/` because its only unchecked relocations are to statics of inline helpers: 18 sites, the statics and guards of `UnkAll_SpitSend` and `UnkNone_SpitSend`.
+
+Each site was resolved from the object's relocation to its slot and target and is listed in `data/inline_statics.csv`; none is a callee, another unit's global or a template instance call. The hand-written ceiling in `data/reloc_ceiling.csv` rises by 18 under the owner's standing approval for guard variables and statics of inline helpers (2026-12-04).
+
+`check.py --update` shows no REGRESSION, DUPLICATE, REFS or hand-written RELOC line.
 
 **Coordinator notes, 2026-12-07 to 2026-12-08.**
 
