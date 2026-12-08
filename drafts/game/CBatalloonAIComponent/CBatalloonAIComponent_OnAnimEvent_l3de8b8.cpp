@@ -1,6 +1,6 @@
-// CBatalloonAIComponent's unit (tools/tu_map.py unit 583): answers an animation event. Events 6 and 12 clear
-// the sync state; event 11 sends a request to the animation and, on the first one that is taken, gives
-// every other Batalloon of the spawn group a random delay and marks it synced. Names and layouts are placeholders.
+// CBatalloonAIComponent's unit: answers an animation event. Events 6 and 12 clear the sync state; event 11
+// sends a request to the animation and, on the first one that is taken, gives every other Batalloon of the
+// spawn group a random delay and marks it synced. Names and layouts are placeholders.
 #include <stdlib.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
@@ -212,8 +212,8 @@ void fn_71003de8b8(UnkBatalloonAI_l3de8b8* self, s32 event) {
         UnkBatalloonTunables_l3de8b8* tunables = self->tunables;
         f32 range = tunables->range;
         if (range > 0.001f) {
-            f32 range2 = range * range;
             f32 dist2 = DistanceSquared(self->owner, actor);
+            f32 range2 = range * range;
             delay = delay * (dist2 > range2 ? range2 : dist2) / range2;
         }
         other->delay = delay + RandomRange(tunables->randMin, tunables->randMax);
