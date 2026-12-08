@@ -42,7 +42,6 @@ using base::math::CVector4D;
 
 // Calls the script function `name`, collecting what it returns in `results`.
 bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 // As src/game/UnkTU2523/UnkTU2523_Misc_ovb0220.cpp defines it.
 struct UnkEntityUpd_b0220;
 void fn_7100d7b068(UnkEntityUpd_b0220* self, f32 dt, bool flag);

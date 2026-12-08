@@ -21,8 +21,6 @@
 
 using base::global::CStrId;
 
-extern void* g_unk_7101a3ed58[];  // the component's vtable
-
 struct UnkCooldownXRecord_ovb0088;
 void fn_71004cb4cc(void* self);
 struct UnkLavaDropsAttack_ovb0111;

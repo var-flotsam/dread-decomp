@@ -4964,7 +4964,7 @@ address,size,name,name_source,subsystem,status
 0x7100db3f24,376,fn_7100db3f24,unknown,game/characters?,U
 0x7100db409c,40,fn_7100db409c,unknown,game/ai?,O
 0x7100db40c4,24,fn_7100db40c4,unknown,game/ai?,O
-0x7100db40dc,552,fn_7100db40dc,unknown,engine/reflection?,U
+0x7100db40dc,552,fn_7100db40dc,unknown,engine/reflection?,O
 0x7100db4304,56,fn_7100db4304,unknown,game/characters?,O
 0x7100db433c,36,fn_7100db433c,unknown,unknown,O
 0x7100db4360,212,fn_7100db4360,unknown,ai/behaviortree?,O
@@ -5430,7 +5430,7 @@ address,size,name,name_source,subsystem,status
 0x7100de08f0,960,fn_7100de08f0,unknown,game?,O
 0x7100de0cb0,1752,fn_7100de0cb0,unknown,game?,U
 0x7100de1388,36,CExplosionGfx_GetMaxOfLengthAndRandomDelay,inferred,game?,O
-0x7100de13ac,612,fn_7100de13ac,unknown,game?,U
+0x7100de13ac,612,fn_7100de13ac,unknown,game?,O
 0x7100de1610,28,fn_7100de1610,unknown,game?,O
 0x7100de162c,368,fn_7100de162c,unknown,game?,O
 0x7100de179c,104,fn_7100de179c,unknown,game?,O
@@ -5702,7 +5702,7 @@ address,size,name,name_source,subsystem,status
 0x7100dfecec,228,fn_7100dfecec,unknown,unknown,O
 0x7100dfedd0,72,fn_7100dfedd0,unknown,script/bindings?,O
 0x7100dfee18,244,fn_7100dfee18,unknown,unknown,O
-0x7100dfef0c,668,fn_7100dfef0c,unknown,unknown,U
+0x7100dfef0c,668,fn_7100dfef0c,unknown,unknown,O
 0x7100dff1a8,1940,fn_7100dff1a8,unknown,script/bindings?,U
 0x7100dff93c,12,fn_7100dff93c,unknown,unknown,O
 0x7100dff948,756,fn_7100dff948,unknown,unknown,U

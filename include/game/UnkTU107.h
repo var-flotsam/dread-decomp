@@ -6,6 +6,7 @@
 #include "base/global/CRntFile.h"
 #include "types.h"
 
+struct UnkBox_b0236;
 struct UnkCapsule2D;
 struct UnkCircle2D;
 struct UnkNavMeshTree;
@@ -21,3 +22,4 @@ base::math::Vector3 fn_710010df80(void* unused, UnkBoxVector_b0236* boxes, u32 f
 // The mean squared distance per axis from `point` to the centres of boxes [begin, end).
 base::math::Vector3 ComputeBoxCentersMeanSquaredDistanceToPoint(const void* self, UnkBoxVector_b0236* boxes, u32 begin, u32 end, const base::math::Vector3* point);
 bool fn_710010f838(const UnkCircle2D* circle, const UnkCapsule2D* capsule, f32 tolerance);
+void fn_710010d604(UnkBox_b0236* box);

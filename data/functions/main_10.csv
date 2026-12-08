@@ -1285,7 +1285,7 @@ address,size,name,name_source,subsystem,status
 0x710103f97c,276,fn_710103f97c,unknown,engine/reflection?,O
 0x710103fa90,236,fn_710103fa90,unknown,unknown,O
 0x710103fb7c,268,fn_710103fb7c,unknown,engine/reflection?,O
-0x710103fc88,852,fn_710103fc88,unknown,unknown,U
+0x710103fc88,852,fn_710103fc88,unknown,unknown,O
 0x710103ffdc,516,fn_710103ffdc,unknown,unknown,O
 0x71010401e0,272,fn_71010401e0,unknown,engine/reflection?,m
 0x71010402f0,364,base::reflection::refl_InitType<sound::CAudioPresets const*>,reflection,engine/reflection,O
@@ -2668,7 +2668,7 @@ address,size,name,name_source,subsystem,status
 0x71010744c0,40,lua_bind::Load,string,script/bindings,O
 0x71010744f0,68,lua_bind::CopyCurrentToCheckPointAndSaveData,string,script/bindings,O
 0x7101074540,32,lua_bind::InitDebugGameBlackboard,string,script/bindings,O
-0x7101074560,732,lua_bind::RegisterLUAProp,string,script/bindings,U
+0x7101074560,732,lua_bind::RegisterLUAProp,string,script/bindings,O
 0x7101074840,208,lua_bind::ExistsProps,string,script/bindings,O
 0x7101074910,356,lua_bind::ExistsProp,string,script/bindings,O
 0x7101074a80,768,lua_bind::GetProp,string,script/bindings,O
@@ -3082,15 +3082,15 @@ address,size,name,name_source,subsystem,status
 0x710108c890,200,lua_bind::PlaySound,string,script/bindings,O
 0x710108c960,68,lua_bind::StopAllSFXSounds,string,script/bindings,O
 0x710108c9b0,200,lua_bind::PlayGUISound,string,script/bindings,O
-0x710108ca80,824,lua_bind::PlayStream,string,script/bindings,U
-0x710108cdc0,816,lua_bind::PlayLoadingStream,string,script/bindings,U
+0x710108ca80,824,lua_bind::PlayStream,string,script/bindings,O
+0x710108cdc0,816,lua_bind::PlayLoadingStream,string,script/bindings,O
 0x710108d0f0,268,lua_bind::PlayMusic,string,script/bindings,O
 0x710108d200,272,lua_bind::PlayMusicFromLoopStart,string,script/bindings,O
 0x710108d310,292,lua_bind::PlayMusicFromSecond,string,script/bindings,O
 0x710108d440,172,lua_bind::PlayLoadingMusic,string,script/bindings,O
 0x710108d4f0,212,lua_bind::StopStream,string,script/bindings,O
 0x710108d5d0,80,lua_bind::FadeOutStream,string,script/bindings,O
-0x710108d620,908,lua_bind::PlayCaptionSoundList,string,script/bindings,U
+0x710108d620,908,lua_bind::PlayCaptionSoundList,string,script/bindings,O
 0x710108d9b0,108,lua_bind::SetCaptionsAllowed,string,script/bindings,O
 0x710108da20,92,lua_bind::GetCaptionsAllowed,string,script/bindings,O
 0x710108da80,824,lua_bind::CreateEntityPositionalSound,string,script/bindings,U
@@ -3163,7 +3163,7 @@ address,size,name,name_source,subsystem,status
 0x7101090430,8,lua_bind::LogPackNoCurrentlyUsedPfgFiles,string,script/bindings,O
 0x7101090440,8,lua_bind::PackSanityCheck,string,script/bindings,O
 0x7101090450,928,lua_bind::SetMaterialProperty,string,script/bindings,O
-0x71010907f0,1136,lua_bind::SetMaterialPropertyTransition,string,script/bindings,U
+0x71010907f0,1136,lua_bind::SetMaterialPropertyTransition,string,script/bindings,O
 0x7101090c60,92,fn_7101090c60,unknown,script/bindings?,O
 0x7101090cc0,8,lua_bind::FactorizerTest,string,script/bindings,O
 0x7101090cd0,192,lua_bind::AddCameraFXPreset,string,script/bindings,O
@@ -3177,7 +3177,7 @@ address,size,name,name_source,subsystem,status
 0x7101091040,984,lua_bind::PlayMusicStream,string,script/bindings,U
 0x7101091420,344,lua_bind::StopMusic,string,script/bindings,O
 0x7101091580,444,lua_bind::StopMusicPreset,string,script/bindings,O
-0x7101091740,728,lua_bind::StopMusicStream,string,script/bindings,U
+0x7101091740,728,lua_bind::StopMusicStream,string,script/bindings,O
 0x7101091a20,180,lua_bind::IsPlayingPreset,string,script/bindings,O
 0x7101091ae0,468,lua_bind::StopMusicWithFade,string,script/bindings,O
 0x7101091cc0,136,lua_bind::StopCurrentMusicTrack,string,script/bindings,O
@@ -4360,7 +4360,7 @@ address,size,name,name_source,subsystem,status
 0x71010d94f4,120,fn_71010d94f4,unknown,game/player?,M
 0x71010d956c,204,fn_71010d956c,unknown,game/player?,O
 0x71010d9638,316,fn_71010d9638,unknown,game/player?,O
-0x71010d9774,328,fn_71010d9774,unknown,game/player?,U
+0x71010d9774,328,fn_71010d9774,unknown,game/player?,O
 0x71010d98bc,164,fn_71010d98bc,unknown,game/player?,O
 0x71010d9960,56,fn_71010d9960,unknown,game/player?,O
 0x71010d9998,56,fn_71010d9998,unknown,game/player?,O
@@ -4674,7 +4674,7 @@ address,size,name,name_source,subsystem,status
 0x71010ef2fc,36,fn_71010ef2fc,unknown,game?,O
 0x71010ef320,252,fn_71010ef320,unknown,game?,O
 0x71010ef41c,392,fn_71010ef41c,unknown,game?,O
-0x71010ef5a4,532,fn_71010ef5a4,unknown,game?,U
+0x71010ef5a4,532,fn_71010ef5a4,unknown,game?,O
 0x71010ef7b8,672,fn_71010ef7b8,unknown,game?,U
 0x71010efa58,1688,fn_71010efa58,unknown,game?,U
 0x71010f00f0,52,fn_71010f00f0,unknown,game?,O

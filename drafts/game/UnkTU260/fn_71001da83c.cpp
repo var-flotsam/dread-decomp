@@ -46,7 +46,6 @@ bool fn_71001d48cc(UnkRenderTargetA1* target, void* a, f32 b);
 void fn_71001d4dbc(UnkRenderTargetA1* target, void* a, void* b);
 void fn_71001d0ae4(UnkRenderTargetA1* target);
 f32 fn_71001d0ac0(UnkRenderTargetA1* target);
-f32 fn_71001d08f4(void* obj);
 void fn_71001d0ad8(void* object, f32 value);
 void fn_71001d0acc(void* object, f32 value);
 void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* viewport, f32 r, f32 g, f32 b);

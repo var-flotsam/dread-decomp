@@ -27,7 +27,6 @@ using base::global::CStrId;
 struct UnkStruct_71011ebdb4;
 struct UnkCamComp7_ovb5;
 
-void fn_7100218b68(UnkRenderManager* manager, s32 mode);
 void fn_7100df6c6c(UnkGameManager* self);
 void fn_7100df5e50(UnkGameManager* self, const char* name);
 void fn_71011867ec(char* self, const CRntString* name);

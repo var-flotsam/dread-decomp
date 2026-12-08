@@ -217,8 +217,6 @@ void fn_710119a50c(UnkIdHolder_b0188* self) {
     ClearSection(self);
 }
 
-void fn_7101198e88(UnkNoArg, bool a, bool b, bool c, bool d);
-
 void fn_71011990e8(UnkIdHolder_b0188* self) {
     ClearSection(self);
     // The callee's first argument carries nothing: it does not read x0, and the original does not set it.
@@ -517,8 +515,6 @@ struct UnkComponentOwner;
 struct UnkDropTarget;
 
 void fn_7100d7ae80(UnkComponentOwner* self);
-void fn_7100219c44(UnkRenderManager* self, u32 value);
-void fn_710021a09c(UnkRenderManager* self, u32 value);
 void fn_7101196ccc(void* self);
 
 struct UnkCallback_b0188 {

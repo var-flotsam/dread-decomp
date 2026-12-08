@@ -1295,7 +1295,7 @@ address,size,name,name_source,subsystem,status
 0x7100b30928,984,fn_7100b30928,unknown,gui?,M
 0x7100b30d00,112,fn_7100b30d00,unknown,gui?,U
 0x7100b30d70,560,fn_7100b30d70,unknown,gui?,U
-0x7100b30fa0,884,fn_7100b30fa0,unknown,gui?,U
+0x7100b30fa0,884,fn_7100b30fa0,unknown,gui?,O
 0x7100b31314,28,fn_7100b31314,unknown,gui?,O
 0x7100b31330,8,GUI::CIngameMenu::refl_Equals,reflection,gui,O
 0x7100b31338,8,GUI::CIngameMenu::refl_Hash,reflection,gui,O
@@ -1306,7 +1306,7 @@ address,size,name,name_source,subsystem,status
 0x7100b313bc,8,fn_7100b313bc,unknown,gui?,O
 0x7100b313c4,124,fn_7100b313c4,unknown,gui?,O
 0x7100b31440,36,fn_7100b31440,unknown,gui?,O
-0x7100b31464,780,fn_7100b31464,unknown,gui?,U
+0x7100b31464,780,fn_7100b31464,unknown,gui?,O
 0x7100b31770,400,fn_7100b31770,unknown,gui?,O
 0x7100b31900,436,fn_7100b31900,unknown,gui?,O
 0x7100b31ac0,436,fn_7100b31ac0,unknown,gui?,O

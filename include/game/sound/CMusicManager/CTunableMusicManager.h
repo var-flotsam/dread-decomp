@@ -4,8 +4,13 @@
 // 0x7100fd1c7c-0x7100fdeaa4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CRntString.h"
+#include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkMusicManager;
+struct UnkMusicRequest;
+struct UnkMusicKind_l08cdc0;
+struct UnkMusicRequest_l08cdc0;
 struct UnkTuneMgrView_b0019;
 struct UnkMusicMode;
 struct UnkArray_fdd2b4;
@@ -27,7 +32,7 @@ void fn_7100fde4d8(UnkArray_fdd2b4*, u32);
 // Stops every active entry of slot `index` and empties it.
 void fn_7100fd8720(UnkMusicSlotOwner_fd8720* self, u32 index);
 void fn_7100fde6c4(UnkNode_0x68*);  // A node's destructor.
-void fn_7100fd90d8(f32 a, f32 b, void* music, const base::global::CRntString* name, u32 c, const UnkMusicMode* d, u32 e, u32 f, void* g);
+bool fn_7100fd90d8(f32 a, f32 b, void* music, const base::global::CRntString* name, u32 c, const UnkMusicMode* d, u32 e, u32 f, void* g);
 bool fn_7100fd76d4(void* manager, const base::global::CRntString* name);
 extern char g_unk_7101cac1e0[];
 f32 fn_7100fdc468(UnkTuneMgrView_b0019* manager, const u64* path);
@@ -37,3 +42,6 @@ void fn_7100fd82dc(UnkMusicMgr_b0019* self, const base::global::CRntString* name
                    f32 time);
 bool fn_7100fd6f74(void* music, const char* name, const u32* mask);
 void fn_7100fdbd84(UnkMgr_0xf18* self, u32 flag);
+void fn_7100fd54c4(void* manager, s32 slot, const UnkMusicRequest_l08cdc0* request, UnkMusicKind_l08cdc0 kind);
+// Fills the two requests a music id stands for.
+void fn_7100fd73a4(UnkMusicManager* self, const base::global::CStrId* id, UnkMusicRequest* first, UnkMusicRequest* second);

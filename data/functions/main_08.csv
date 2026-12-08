@@ -483,7 +483,7 @@ address,size,name,name_source,subsystem,status
 0x7100819d6c,292,fn_7100819d6c,unknown,game/components?,O
 0x7100819e90,2156,fn_7100819e90,unknown,game/components?,U
 0x710081a6fc,988,fn_710081a6fc,unknown,game/components?,U
-0x710081aad8,784,fn_710081aad8,unknown,game/components?,U
+0x710081aad8,784,fn_710081aad8,unknown,game/components?,m
 0x710081ade8,744,fn_710081ade8,unknown,game/components?,O
 0x710081b0d0,868,fn_710081b0d0,unknown,game/components?,U
 0x710081b434,220,fn_710081b434,unknown,game/components?,O
@@ -1394,7 +1394,7 @@ address,size,name,name_source,subsystem,status
 0x7100840064,280,fn_7100840064,unknown,game/components?,O
 0x710084017c,304,fn_710084017c,unknown,game/components?,O
 0x71008402ac,504,fn_71008402ac,unknown,game/components?,O
-0x71008404a4,820,fn_71008404a4,unknown,game/components?,U
+0x71008404a4,820,fn_71008404a4,unknown,game/components?,O
 0x71008407d8,28,fn_71008407d8,unknown,game/components?,O
 0x71008407f4,8,fn_71008407f4,unknown,game/components?,O
 0x71008407fc,44,fn_71008407fc,unknown,game/components?,m
@@ -4727,7 +4727,7 @@ address,size,name,name_source,subsystem,status
 0x71008e6498,16,fn_71008e6498,unknown,unknown,O
 0x71008e64a8,84,fn_71008e64a8,unknown,game/components?,O
 0x71008e64fc,716,fn_71008e64fc,unknown,engine/reflection?,U
-0x71008e67c8,660,fn_71008e67c8,unknown,engine/reflection?,U
+0x71008e67c8,660,fn_71008e67c8,unknown,engine/reflection?,O
 0x71008e6a5c,100,fn_71008e6a5c,unknown,unknown,U
 0x71008e6ac0,24,fn_71008e6ac0,unknown,unknown,O
 0x71008e6ad8,16,fn_71008e6ad8,unknown,unknown,O
@@ -4825,7 +4825,7 @@ address,size,name,name_source,subsystem,status
 0x71008e9038,16,fn_71008e9038,unknown,game/components?,O
 0x71008e9048,84,fn_71008e9048,unknown,game/components?,O
 0x71008e909c,716,fn_71008e909c,unknown,game/components?,U
-0x71008e9368,672,fn_71008e9368,unknown,game/components?,U
+0x71008e9368,672,fn_71008e9368,unknown,game/components?,m
 0x71008e9608,100,fn_71008e9608,unknown,game/components?,m
 0x71008e966c,228,fn_71008e966c,unknown,game/components?,O
 0x71008e9750,24,fn_71008e9750,unknown,game/components?,O

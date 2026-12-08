@@ -4267,7 +4267,7 @@ address,size,name,name_source,subsystem,status
 0x7100c87684,504,fn_7100c87684,unknown,unknown,O
 0x7100c8787c,220,fn_7100c8787c,unknown,game/cutscene?,O
 0x7100c87958,548,fn_7100c87958,unknown,unknown,U
-0x7100c87b7c,620,fn_7100c87b7c,unknown,game/cutscene?,U
+0x7100c87b7c,620,fn_7100c87b7c,unknown,game/cutscene?,O
 0x7100c87de8,368,fn_7100c87de8,unknown,game/cutscene?,O
 0x7100c87f58,104,fn_7100c87f58,unknown,unknown,O
 0x7100c87fc0,12,fn_7100c87fc0,unknown,unknown,O
@@ -4731,7 +4731,7 @@ address,size,name,name_source,subsystem,status
 0x7100c97038,276,fn_7100c97038,unknown,game?,U
 0x7100c9714c,472,fn_7100c9714c,unknown,game?,U
 0x7100c97324,960,fn_7100c97324,unknown,game?,U
-0x7100c976e4,388,fn_7100c976e4,unknown,game?,U
+0x7100c976e4,388,fn_7100c976e4,unknown,game?,O
 0x7100c97868,116,fn_7100c97868,unknown,game?,O
 0x7100c978dc,84,fn_7100c978dc,unknown,game?,O
 0x7100c97930,120,fn_7100c97930,unknown,game?,O

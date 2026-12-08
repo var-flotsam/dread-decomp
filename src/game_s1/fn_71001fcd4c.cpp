@@ -71,7 +71,6 @@ bool fn_7100202e08(UnkItem* item, void* arg);
 bool fn_71002026cc(UnkItem* item, void* arg);
 void fn_7100202ec4(UnkItem* item, bool value);
 void fn_7100202d5c(UnkItem* item, bool value);
-void fn_7100202d44(UnkItem* item, bool value);
 void fn_7100202fa0(UnkItem* item, u64 value, f32 f);
 f32 fn_7100202f54(UnkItem* item);
 

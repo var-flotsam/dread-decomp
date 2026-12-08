@@ -8,8 +8,6 @@
 #include "game/UnkTU0.h"
 #include "types.h"
 
-void* fn_7100d8dff0(void* manager);
-
 static inline void* GetEnvironmentManager() {
     void* manager = g_unk_7101d47368;
     if (!manager) {
