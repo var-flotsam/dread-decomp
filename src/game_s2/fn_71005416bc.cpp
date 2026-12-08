@@ -34,7 +34,6 @@ struct UnkStepper {
     u8 field_0x14c35;
 };
 
-bool fn_71005528fc(UnkStepper* self, const CVector2D* point);
 // Updates whether the owner can reach its target and returns it (src/game/UnkTU811/UnkTU811_UpdateReach_l544fb8.cpp).
 struct UnkEmmyAI_l544fb8;
 
