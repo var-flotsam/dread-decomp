@@ -2,20 +2,20 @@
 // cannot end yet: plays the closing effect (white in one mode when the team instance has nothing set),
 // sets the state to 6, resets the timer and fades out its sound. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/CBossAIComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModeFlags.h"
-#include "game/UnkSoundRef.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkVec_710048a194.h"
-#include "game/sound/UnkSoundHandle.h"
 #include "types.h"
 
-inline UnkSound* UnkSoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
+inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
 
 struct UnkAccessPointTarget_ovb0085;
 bool fn_71010692a0(UnkAccessPointTarget_ovb0085* self, bool flag);
@@ -34,7 +34,7 @@ struct UnkTeamInstance_l069138 {
 
 struct UnkCutsceneStep_l069138 {
     u8 pad_0x0[0x300];
-    UnkSoundHandle sound;  // +0x300
+    base::snd::SoundHandle sound;  // +0x300
     u8 pad_0x310[0x1a0];
     s32 state;  // +0x4b0
     u8 pad_0x4b4[0xc];
