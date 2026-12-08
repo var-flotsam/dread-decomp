@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
 
@@ -99,7 +100,8 @@ static_assert(__builtin_offsetof(UnkMinimapNode_leb39f0, next) == 0x15f8, "UnkMi
 // The set (base/global/ChainedHashSet.h).
 using UnkMinimapSet_leb39f0 = base::global::ChainedHashSet<UnkMinimapNode_leb39f0>;
 
-UnkPoolIter fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const CStrId* key) {
+// Returns the shared header's iterator type (include/game/UnkTU2566.h); it has the pool iterator's layout.
+UnkKeyIter_b0200 fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const CStrId* key) {
     UnkMinimapSet_leb39f0* set = reinterpret_cast<UnkMinimapSet_leb39f0*>(buckets);
     ++set->version;
     UnkMinimapNode_leb39f0* node = static_cast<UnkMinimapNode_leb39f0*>(
@@ -122,5 +124,6 @@ UnkPoolIter fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const CStrId* key) {
     node->next = *head;
     *head = node;
     ++set->node_count;
-    return UnkPoolIter(reinterpret_cast<char*>(node), nullptr, reinterpret_cast<char*>(set), bucket);
+    UnkPoolIter it(reinterpret_cast<char*>(node), nullptr, reinterpret_cast<char*>(set), bucket);
+    return *reinterpret_cast<UnkKeyIter_b0200*>(&it);
 }

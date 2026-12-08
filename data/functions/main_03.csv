@@ -682,7 +682,7 @@ address,size,name,name_source,subsystem,status
 0x710033462c,500,fn_710033462c,unknown,game?,O
 0x7100334820,268,fn_7100334820,unknown,game?,O
 0x710033492c,696,fn_710033492c,unknown,game?,O
-0x7100334be4,380,fn_7100334be4,unknown,game?,U
+0x7100334be4,380,fn_7100334be4,unknown,game?,O
 0x7100334d60,128,fn_7100334d60,unknown,game?,O
 0x7100334de0,68,fn_7100334de0,unknown,game?,O
 0x7100334e24,628,fn_7100334e24,unknown,game?,O

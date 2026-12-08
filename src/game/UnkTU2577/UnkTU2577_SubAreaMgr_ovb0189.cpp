@@ -19,6 +19,7 @@
 #include "game/UnkSubArea.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
+#include "game/UnkTU2510.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"

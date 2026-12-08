@@ -537,6 +537,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710032edd0,560,drafts/game/CAbilityShinespark/CAbilityShinespark_CanSpark_l32edd0.cpp,control flow,12.9,121,lean-e,state dispatch at +0x6b0->0x10: original tests 4; then 3; then reloads state and tests 5; could not reproduce
 0x710032f678,408,drafts/game/CAbilityShinespark/fn_710032f678.cpp,operations,21.6,76,lean-oc1,limit selection: original selects addresses (add+csel) for three limits and the high limit by value after the
 0x710033003c,1576,drafts/game/CAbilityShinespark/fn_710033003c.cpp,calls,17.1,325,lean-r2kh,two extra calls (likely the hit-list destructor emitted twice); structure and layouts drafted; later diff unse
+0x7100330664,588,drafts/game/CAbilityShinespark/CAbilityShinespark_Release_l330664.cpp,match,100.0,0,lean-g,matches; held: check.py needs its reloc ceiling raised (13 unresolved GOT references to the guards and statics of the inline GameManagerIdTable() and UnkAll_SpitSend()); not raised in this run
 0x71003308b0,776,drafts/game/CAbilityShinespark/fn_71003308b0.cpp,operations,71.6,55,lean-r2kh,float local and request mode swap stack slots (0x1c/0x18); register swaps in the bag lookup; later lines unsee
 0x7100335858,648,drafts/game/CAbilitySonar/fn_7100335858.cpp,operations,49.7,81,lean-fam0a,fn_71003356ac call: original leaves x0 unloaded (its self param is unused; needs UnkNoArg in its definition);
 0x7100335b58,864,drafts/game/CAbilitySonar/fn_7100335b58.cpp,operations,86.6,29,lean-sib4,pulse loop: original iterates by byte count from the count field (end computed once); comparator stored after
@@ -1491,6 +1492,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710092a3ac,1932,drafts/game/CMeleeComponent/CMeleeComponent_Perform_l92a3ac.cpp,calls,4.1,337,lean-w5-20261205,calls 42 vs 50: the two id-table send sites (0x968/0x948) merge; losing their separate guard blocks and 5 stac
 0x710092ab38,1464,drafts/game/CMeleeComponent/fn_710092ab38.cpp,control flow,6.3,335,lean-r2ki,block layout: action-id join and string-pool GOT load placed differently from the first branch on; rest unchec
 0x710092b68c,108,drafts/game/CMeleeComponent/CMeleeComponent_AnyOwnerFlag_l92b68c.cpp,conditions,59.3,11,lean-nt400,loop counter kept as byte count (lsl #3; subs 8) and register choice; KIND conditions
+0x710092b738,568,drafts/game/CMeleeComponent/CMeleeComponent_Attack_l92b738.cpp,match,100.0,0,lean-g,matches; held: check.py needs its reloc ceiling raised (10 unresolved GOT references to the guard and static of the inline GameManagerIdTable()); not raised in this run
 0x710092e5c0,636,drafts/game/CMeleeComponent/CMeleeComponent_InSector_l92e5c0.cpp,conditions,88.7,18,lean-nt1k-b,b.lt vs b.mi on the < 0 tests (write as !(x >= 0)); registers in the mirror block
 0x710092fc8c,872,drafts/game/CMeleeComponent/fn_710092fc8c.cpp,control flow,5.4,206,lean-r2kc,original keeps the two damage-request paths (life amount / item 1000) separate up to the +0x60 store; ours mer
 0x71009304b8,532,drafts/game/CMeleeComponent/fn_71009304b8.cpp,control flow,10.6,118,lean-r2kc,original keeps the to-handle's old-value release unfolded (reload+Delete) and holds both handle pointers in x2
@@ -2129,6 +2131,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100fa99bc,2588,drafts/game/UnkTU2611/fn_7100fa99bc.cpp,control flow,4.4,616,lean-w1t-20261204,g_empty_str_id/g_string_pool loaded PC-relative not via GOT; extra stack frame 0x80 vs 0x60; id assign/reset s
 0x7100faa3d8,1556,drafts/game/UnkTU2611/fn_7100faa3d8.cpp,operations,40.6,226,fable1,
 0x7100fadb10,1576,drafts/game/UnkTU2612/fn_7100fadb10.cpp,control flow,9.4,348,lean-r2kf,count must be 64-bit (initializer-list size): with u64 count (scratch build/lean/scratch/UnkTU2612_FromList_lf
+0x7100fb5058,424,drafts/base/reflection/reflection_FindOrAdd_lfb5058.cpp,match,100.0,0,lean-g,matches; held: check.py needs its reloc ceiling raised (1 unresolved call to the template instance CRntVector<UnkCloneOwner<...>>::GrowAt); not raised in this run
 0x7100fbbd78,624,drafts/game/lua_bind/lua_bind_Copy_lfbbd78.cpp,match,100.0,0,lean-nt1k,matches; held: copies the declaration of CopyConstructNestedRntVector (its UnkOuterVec type has no header yet)
 0x7100fbd434,572,drafts/game/lua_lib/fn_7100fbd434.cpp,control flow,46.2,68,lean-r2kc,original reloads the pool before the ids at +0x8 and +0x0 (ours keeps it in a register across all seven); +0x1
 0x7100fbd670,1964,drafts/game/lua_lib/fn_7100fbd670.cpp,calls,5.7,460,lean-r2kc,60 calls vs 57: original shares one push-method tail (lua_pushstring/pushcclosure) and one visitor push betwee | B2 (2026-12-01): builds again: CTypedValue's flag at +0x14 is by_reference now
