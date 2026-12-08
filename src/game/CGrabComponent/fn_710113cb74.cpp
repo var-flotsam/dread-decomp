@@ -17,8 +17,6 @@ struct UnkAnimActionSetsOwner;
 struct UnkAnimationComponent;
 struct UnkEntity;
 
-bool fn_7101179e68(void* anim, UnkCutsceneTimeline* timeline, u64 key, base::math::Matrix44* out, u32 b);
-
 struct UnkGrabNode_l13cb74 {
     u8 pad_0x0[0x60];
     f32 height;  // 0x60

@@ -1145,7 +1145,7 @@ address,size,name,name_source,subsystem,status
 0x7100436004,636,fn_7100436004,unknown,game/ai?,U
 0x7100436280,4,fn_7100436280,unknown,game/ai?,O
 0x7100436284,804,fn_7100436284,unknown,game/ai?,U
-0x71004365a8,536,fn_71004365a8,unknown,game/ai?,U
+0x71004365a8,536,fn_71004365a8,unknown,game/ai?,O
 0x71004367c0,500,fn_71004367c0,unknown,game/ai?,U
 0x71004369b4,432,CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition,inferred,game/ai?,O
 0x7100436b64,24,fn_7100436b64,unknown,game/ai?,O
