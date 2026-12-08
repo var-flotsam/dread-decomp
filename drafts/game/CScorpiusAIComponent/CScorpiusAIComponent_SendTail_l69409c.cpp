@@ -41,7 +41,7 @@ struct UnkScorpiusKey_b59a4 {
     }
 };
 
-// The value descriptor of a send (the default one is g_unk_7172769740).
+// The value descriptor of a send (the default one is g_anim_time_ref_start).
 struct UnkSendValue_l69409c {
     u32 field_0x0;
     u32 field_0x4;
@@ -69,15 +69,13 @@ struct UnkSendRange_l69409c {
     explicit UnkSendRange_l69409c(UnkSendFloat_l69409c v) : field_0x0(-1), value(v) {}
 };
 
-bool fn_7101176e78(UnkStruct_7101176ea8* self, void* key, void** out);
-
 // Sends `hash` under `kind` with the mode, the range of `a` and the value descriptor given; the mode and the mask
 // are filled in the caller's.
 static inline bool Send(void* target, u64 hash, u64 kind, base::reflection::UnkReflTypeIdArg* mode,
-                        u32 modeId, UnkSendFloat_l69409c a, const UnkSendValue_l69409c* desc,
+                        u32 modeId, f32 a, const UnkSendValue_l69409c* desc,
                         base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = modeId;
-    UnkSendRange_l69409c range(a);
+    UnkSendRange_l69409c range(MakeSendFloat_l69409c(a));
     mask->id = UnkAll_SpitSend().value;
     return CAnimationComponent_SendActionToTrack(target, hash, kind, mode, &range, desc, mask);
 }
@@ -100,8 +98,7 @@ bool fn_710069409c(UnkScorpiusAI_b59a4* self, const UnkScorpiusKey_b59a4* id, bo
     base::reflection::UnkReflTypeIdArg mask;
     u64 hash;
     u32 modeId = flag ? 2 : 0;
-    UnkSendFloat_l69409c value = MakeSendFloat_l69409c(a);
-    bool sent = Send(target, id->Hash(), track, &mode, modeId, value, &desc, &mask);
+    bool sent = Send(target, id->Hash(), track, &mode, modeId, a, &desc, &mask);
     {
         CRntString name = CRntString_ConcatCString(&id->Str(), "_taillayer");
         fn_7100066630(&hash, &name);
@@ -111,6 +108,6 @@ bool fn_710069409c(UnkScorpiusAI_b59a4* self, const UnkScorpiusKey_b59a4* id, bo
     base::reflection::UnkReflTypeIdArg mode2, mask2, mode3, mask3;
 send:
     if (fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(target), reinterpret_cast<void*>(hash), nullptr))
-        return sent & Send(target, hash, layer, &mode2, modeId, value, &desc, &mask2);
-    return sent & Send(target, id->Hash(), layer, &mode3, modeId, value, &desc, &mask3);
+        return sent & Send(target, hash, layer, &mode2, modeId, a, &desc, &mask2);
+    return sent & Send(target, id->Hash(), layer, &mode3, modeId, a, &desc, &mask3);
 }

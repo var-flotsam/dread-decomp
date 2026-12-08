@@ -1,7 +1,6 @@
 // CChozoWarriorXLandAttack's unit: the landing's shockwaves. When the owner's AI (+0x240) is a
 // CChozoWarriorXAIComponent and the owner has the component at +0x258, builds a shock wave
-// description (fn_71009f35b0) from the owner and the attack's tunables, spawns it once toward each side
-// (fn_71009f51f8) and hands both waves to the AI (fn_710048f9d4). Names and layouts are placeholders.
+// description and spawns it toward each side, then hands both waves to the AI. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -118,7 +117,7 @@ struct UnkLandAttack_l482aec {
 };
 
 static inline bool IsEmpty(const CStrId& id) {
-    return &g_string_pool->empty == id.data;
+    return id.data == &g_string_pool->empty;
 }
 
 void fn_7100482aec(UnkLandAttack_l482aec* self) {
@@ -148,12 +147,13 @@ void fn_7100482aec(UnkLandAttack_l482aec* self) {
     wave->field_0x10c = 1;
     {
         CStrId effect = ai->WaveEffect(g_unk_71726cf068);
+        const CStrId& chosen = IsEmpty(effect) ? g_unk_71726cf068 : effect;
         UnkRequest* request = reinterpret_cast<UnkRequest*>(wave->request);
-        wave->effect = IsEmpty(effect) ? g_unk_71726cf068 : effect;
+        wave->effect = chosen;
         fn_71008c1538(request, fn_7100789f5c(&wave->effect));
+        wave->field_0x138 = true;
         wave->time = LandTunables().wave_time;
         wave->speed = LandTunables().wave_speed;
-        wave->field_0x138 = true;
         wave->field_0x1fc = true;
         wave->left_x = left_x;
         wave->field_0x110 = true;
