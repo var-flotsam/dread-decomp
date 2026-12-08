@@ -6,6 +6,8 @@
 #include <cstddef>
 
 #include "reflected/base/core/CAsset.h"
+#include "base/IBuffer.h"
+#include "base/curves/CurveFile.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -25,7 +27,13 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCurveResource() override;
-    u8 pad_0x58[0x10];
+    std::unique_ptr<base::IBuffer> file_buffer;  // 0x58: the buffer the .bcurv file was loaded into, which the resource owns (the name is inferred)
+    base::curves::CurveFile* curves;  // 0x60: the contents of the loaded .bcurv file: its header, the offsets of its curves and the curves (the name is inferred)
 };
 }  // namespace base::curves
 static_assert(sizeof(base::curves::CCurveResource) == 0x68, "base::curves::CCurveResource size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(base::curves::CCurveResource, file_buffer) == 0x58, "base::curves::CCurveResource::file_buffer");
+static_assert(offsetof(base::curves::CCurveResource, curves) == 0x60, "base::curves::CCurveResource::curves");
+#pragma GCC diagnostic pop
