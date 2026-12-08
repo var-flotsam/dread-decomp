@@ -9,8 +9,9 @@
 
 struct UnkStateObject;
 struct UnkNode;
+struct UnkDoorEmmyFX;
 extern void* g_unk_7101a70870[];
-void fn_71007b70d8(void* owner);
+u32 fn_71007b70d8(UnkDoorEmmyFX* self, bool on);
 
 struct UnkDoorEmmyFXComponent {
     void** vtable;
@@ -21,7 +22,7 @@ struct UnkDoorEmmyFXComponent {
     u8 pad_0x50[0x8];
     u64 field_0x58;
     UnkDoorEmmyFXComponent* field_0x60;
-    void (*field_0x68)(void*);
+    u32 (*field_0x68)(UnkDoorEmmyFX*, bool);
     u8 field_0x70[0xb0];
     u64 field_0x120;
     u32 field_0x128;
