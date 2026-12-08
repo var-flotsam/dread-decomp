@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
@@ -17,9 +18,6 @@ struct UnkAimSamples_b8fb48;
 
 void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
                    f32 start, f32 end, f32 step);
-
-extern bool g_unk_71726cb9c0;
-extern UnkAimSamples_b8fb48 g_unk_71726cb9c8;
 
 struct UnkCannonShotAnimation_l466fd8 {
     u8 pad_0x0[0x30];

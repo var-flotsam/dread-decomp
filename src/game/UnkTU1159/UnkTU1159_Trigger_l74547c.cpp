@@ -8,8 +8,6 @@
 #include "game/UnkTU54.h"
 #include "types.h"
 
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
-
 struct UnkTU1159Obj {
     u8 pad_0x0[0x28];
     s32 field_0x28;

@@ -16,7 +16,6 @@ using base::global::StringPoolEntry;
 struct UnkMat4f;
 
 // The rotation matrix for three angles, returned through x8.
-base::math::Matrix44 fn_7100078e54(f32 x, f32 y, f32 z);
 // The rotation part of a transform, returned through x8.
 base::math::Matrix44 fn_7100076e30(Transform* x);
 base::math::Vector3 fn_71008e62b8(const base::math::Vector3* angles, u32 kind);

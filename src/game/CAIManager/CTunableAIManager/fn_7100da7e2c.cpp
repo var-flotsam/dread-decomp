@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkStateMachinePool.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -57,11 +58,6 @@ struct UnkMember_0x5e0 {
 struct UnkMember_0x928 {
     UnkMember_0x928() asm("fn_71003dbf20");  // fn_71003dbf20
     alignas(8) u8 unk[0x260];
-};
-struct UnkStateMachinePool {
-    UnkStateMachinePool() asm("fn_7100f11ce8");                // fn_7100f11ce8
-    void SetName(const CStrId& name) asm("fn_7100f11e48");     // fn_7100f11e48
-    alignas(8) u8 unk[0x40];
 };
 struct UnkMember_0x2528 {
     UnkMember_0x2528(u32 a, u32 b, u32 c, void* d) asm("fn_7100da809c");  // fn_7100da809c

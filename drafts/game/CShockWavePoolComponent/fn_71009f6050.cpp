@@ -2,6 +2,7 @@
 // it hands the owner's +0x30 back to the active player's actor (fn_710116a170) when it had taken it, then
 // removes its two render items from the render manager. Names and layouts are placeholders.
 #include "game/CComponent.h"
+#include "game/CPlayerLifeComponent.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"
 
@@ -43,7 +44,6 @@ struct UnkShockWavePoolRelease {
 };
 
 UnkShockWavePoolSlot* fn_7101139134(u32 index);
-void fn_710116a170(void* self, void* item);
 
 // The first player's actor's target, or null when there is none.
 inline UnkShockWavePoolTarget* PlayerTarget() {
