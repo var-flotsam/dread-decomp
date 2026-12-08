@@ -1475,7 +1475,7 @@ address,size,name,name_source,subsystem,status
 0x7100b3d140,44,fn_7100b3d140,unknown,audio?,O
 0x7100b3d16c,96,fn_7100b3d16c,unknown,gui?,O
 0x7100b3d1cc,252,fn_7100b3d1cc,unknown,unknown,O
-0x7100b3d2c8,316,fn_7100b3d2c8,unknown,engine/reflection?,U
+0x7100b3d2c8,316,fn_7100b3d2c8,unknown,engine/reflection?,m
 0x7100b3d404,260,fn_7100b3d404,unknown,unknown,U
 0x7100b3d508,432,fn_7100b3d508,unknown,unknown,U
 0x7100b3d6b8,1320,fn_7100b3d6b8,unknown,audio?,U
@@ -1537,7 +1537,7 @@ address,size,name,name_source,subsystem,status
 0x7100b45acc,144,fn_7100b45acc,unknown,unknown,O
 0x7100b45b5c,272,fn_7100b45b5c,unknown,gui?,O
 0x7100b45c6c,140,fn_7100b45c6c,unknown,engine/reflection?,O
-0x7100b45cf8,356,fn_7100b45cf8,unknown,engine/reflection?,U
+0x7100b45cf8,356,fn_7100b45cf8,unknown,engine/reflection?,O
 0x7100b45e5c,768,fn_7100b45e5c,unknown,unknown,U
 0x7100b4615c,68,fn_7100b4615c,unknown,unknown,O
 0x7100b461a0,160,fn_7100b461a0,unknown,gui?,O
@@ -3269,7 +3269,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9ace0,388,CCharClassAutectorExplosionEvent::refl_InitClass,reflection,game/characters,O
 0x7100b9ae64,4,fn_7100b9ae64,unknown,game/characters?,O
 0x7100b9ae68,36,fn_7100b9ae68,unknown,game/characters?,O
-0x7100b9ae8c,600,fn_7100b9ae8c,unknown,game/characters?,U
+0x7100b9ae8c,600,fn_7100b9ae8c,unknown,game/characters?,O
 0x7100b9b0e4,28,fn_7100b9b0e4,unknown,game/characters?,O
 0x7100b9b100,12,CCharClassAutectorExplosionEvent::refl_Equals,reflection,game/characters,O
 0x7100b9b10c,8,CCharClassAutectorExplosionEvent::refl_Hash,reflection,game/characters,O

@@ -27,8 +27,6 @@ using base::global::CStrId;
 struct UnkSelf;
 struct UnkEmmyActor_b55;
 
-extern char g_unk_71726df1a0[];
-
 // The point the AI component is told to go to (fn_7100552d78).
 struct UnkEmmyGoal_l515904 {
     u32 field_0x0;
