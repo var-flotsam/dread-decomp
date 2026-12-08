@@ -14,6 +14,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCollisionComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/CObsydomithonAIComponent.h"
 #include "game/CObsydomithonAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -72,7 +73,6 @@ void fn_710062e6c4(UnkObsydomithonAI_b0129a* self, UnkActor* actor, UnkObsydomit
 }
 
 extern "C" f32 atan2f(f32 y, f32 x);
-extern CStrId g_unk_71726f9428 __attribute__((visibility("hidden")));
 
 struct UnkObsyVec_b0129b {
     f32 x, y, z;
@@ -161,7 +161,6 @@ void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle) {
         fn_710033187c(&ctrl->bag, g_unk_71726f9428, facing->facing);
 }
 
-extern CStrId g_unk_71726f9428 __attribute__((visibility("hidden")));
 struct UnkObsyAI_A3_b75;
 void fn_710062cf68(UnkObsyAI_A3_b75* self);
 bool fn_7100c978dc(void* track, const base::reflection::CClass* cls);

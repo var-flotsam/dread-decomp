@@ -25,12 +25,6 @@ struct UnkImpactAI_l108b98;
 void CSynchronizedBlockCameraCtrl_SetTarget(UnkSyncBlockCameraTarget* self, UnkWeakTarget* target);
 void fn_7101108b98(UnkImpactAI_l108b98* self);
 
-// The melee camera's id: the game's id table's slot at +0x1780.
-inline const CStrId& MeleeCameraId_l49a664() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table.field_0x1780;
-}
-
 // A CMeleeCameraCtrl: its FX preset, the direction it looks along and its tuning.
 struct UnkMeleeCameraCtrl_l49a664 {
     void** vtable;
@@ -93,7 +87,7 @@ void fn_710049a664(UnkChozoWarriorAI_l49a664* self) {
     UnkCameraCtrl* current = fn_71010e2080(holder);
     if (current && fn_710009d50c(current->vf_0x0(), fn_7100927674()))
         return;
-    UnkCameraCtrl* found = fn_71010e389c(holder, const_cast<CStrId*>(&MeleeCameraId_l49a664()));
+    UnkCameraCtrl* found = fn_71010e389c(holder, &GameManagerIdTable().field_0x1780);
     if (!found || found->vf_0x0() != fn_7100927674())
         return;
     auto* ctrl = reinterpret_cast<UnkMeleeCameraCtrl_l49a664*>(found);
@@ -122,5 +116,5 @@ void fn_710049a664(UnkChozoWarriorAI_l49a664* self) {
     ctrl->field_0x2d4 = 0.5f;
     ctrl->field_0x2d8 = 0.01f;
     ctrl->effect = s_diss;
-    fn_71010e4168(holder, &MeleeCameraId_l49a664(), false);
+    fn_71010e4168(holder, &GameManagerIdTable().field_0x1780, false);
 }

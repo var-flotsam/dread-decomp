@@ -30,3 +30,4 @@ bool fn_710034f8dc(UnkAimComponent_34f8dc* self);
 base::reflection::ReflectedObject* fn_710034dd54(void* object);
 u32 fn_710034f544(char* p0);
 void* fn_710034df0c(char* self, const base::global::CStrId* id);
+void fn_710034f8d8(void* obj);
