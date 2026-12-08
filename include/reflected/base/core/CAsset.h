@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/base/core/CBaseObject.h"
+#include "base/core/AssetID.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -21,12 +22,16 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     struct refl_Description;
     ~CAsset() override;
-    u8 pad_0x8[0x4c];
+    base::core::AssetID asset_id;  // 0x8: the id and file path the asset is known by (the name is inferred)
+    u8 pad_0x18[0x38];
+    bool reloading;  // 0x50: set while the asset is emptied and loaded again in place (the name is inferred)
     s32 ref_count;  // 0x54: the asset's reference count (the name is inferred)
 };
 }  // namespace base::core
 static_assert(sizeof(base::core::CAsset) == 0x58, "base::core::CAsset size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(base::core::CAsset, asset_id) == 0x8, "base::core::CAsset::asset_id");
+static_assert(offsetof(base::core::CAsset, reloading) == 0x50, "base::core::CAsset::reloading");
 static_assert(offsetof(base::core::CAsset, ref_count) == 0x54, "base::core::CAsset::ref_count");
 #pragma GCC diagnostic pop
