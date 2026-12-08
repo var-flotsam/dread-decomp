@@ -41,7 +41,6 @@ struct UnkSoundMgr;
 struct UnkSoundHandle_b46a1;
 
 // ---- game manager, one name key ----
-s32 fn_7100df71d4(UnkGameManager* self, const CRntString& name);
 
 namespace lua_bind {
 s32 DeleteProfile(lua_State* L) {

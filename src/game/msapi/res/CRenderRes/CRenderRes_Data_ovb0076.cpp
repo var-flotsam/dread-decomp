@@ -75,7 +75,7 @@ void fn_71001b1478(UnkResPathVec* self, const CFilePathStrId* ids, u64 count, u3
     self->count = 0;
     self->capacity = 0;
     self->step = step;
-    self->field_0x14 = step != 0;
+    self->grow_on_access = step != 0;
     self->flags = flags;
     if (!allocator)
         allocator = GetDefaultAllocator();

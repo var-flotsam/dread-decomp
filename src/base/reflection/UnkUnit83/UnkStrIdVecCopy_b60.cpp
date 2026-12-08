@@ -18,7 +18,7 @@ void fn_71000d0634(UnkResPathVec* self, const UnkResPathVec* other) {
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     fn_7100018450(self, other->capacity);

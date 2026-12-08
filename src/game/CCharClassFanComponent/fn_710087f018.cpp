@@ -2,11 +2,11 @@
 // scaled half-vector's projection on. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
+#include "game/CCharClassBaseTriggerComponent.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 
 struct UnkMat4f;
-void fn_7100a48fe0(void* self, f32 angle, f32 a, f32 b, const base::math::CVector2D* dir);
 extern const base::math::Vector3 g_unk_710164ae30 __attribute__((visibility("hidden")));
 
 struct UnkFanNode {

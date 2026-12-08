@@ -23,7 +23,6 @@ using base::global::CStrId;
 
 struct UnkDoorKeyOwner_dae8a4;
 void fn_710116a158(void* self, CStrId* id);
-extern CStrId g_unk_71726de5c8 __attribute__((visibility("hidden")));
 
 struct UnkGrabPlayer_l507d24 {
     u8 pad_0x0[0x1c0];

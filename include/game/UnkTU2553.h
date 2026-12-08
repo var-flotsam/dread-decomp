@@ -116,3 +116,4 @@ void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag);
 void fn_7100dff93c(UnkGameManager* manager);
 void fn_7100dfef0c(UnkGameManager*);
 void fn_7100e010a0(UnkGameManager* self, u32 value);
+s32 fn_7100df71d4(UnkGameManager* manager, const base::global::CRntString& name);

@@ -1,7 +1,6 @@
 // CQuetzoaEnergyWaveMovementComponent's unit (tools/tu_map.py): launches the wave once (state +0x5ec
-// from 0 to 1): orients the owner's object from fn_71003be154 along the given direction, sets the id
-// g_unk_710164a3d0 on the owner's timeline, and aims 20 units above the given position. Names and
-// layouts are placeholders.
+// from 0 to 1): orients the owner's object along the given direction, sets an id on the owner's
+// timeline, and aims 20 units above the given position. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
@@ -11,12 +10,23 @@
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 
-void fn_71007d2ce0(char* self, const base::math::Matrix44* m);
+void fn_71007d2ce0(char* self, const base::math::Matrix44& m);
 void fn_71007d2d64(char* self);
+
+inline base::math::Vector3 Cross(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.z * b.y - a.y * b.z, a.x * b.z - a.z * b.x, a.y * b.x - a.x * b.y);
+}
+
+// The matrix with the given axes as its columns and the given origin.
+inline base::math::Matrix44 Basis(const base::math::Vector3& x, const base::math::Vector3& y,
+                                  const base::math::Vector3& z, const base::math::Vector3* origin) {
+    base::math::Matrix44 m;
+    fn_71000769f0(&m, &x, &y, &z, origin);
+    return m;
+}
 
 struct UnkEnergyWaveLaunchKey_l64cc30;
 extern UnkEnergyWaveLaunchKey_l64cc30 g_unk_710164a3d0;  // reached through the GOT
-
 
 struct UnkEnergyWaveLaunch_l64cc30 {
     u8 pad_0x0[0x14];
@@ -50,11 +60,8 @@ void fn_710064cc30(UnkEnergyWave_l64cc30* self, void* sender, const UnkEnergyWav
             fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         base::math::Vector3 axis;
         axis = base::math::Vector3(m.m[0], m.m[4], m.m[8]);
-        base::math::Vector3 side(axis.y * dir.z - axis.z * dir.y, axis.z * dir.x - dir.z * axis.x,
-                                 dir.y * axis.x - axis.y * dir.x);
-        base::math::Matrix44 orient;
-        fn_71000769f0(&orient, &axis, &dir, &side, origin);
-        fn_71007d2ce0(obj, &orient);
+        base::math::Vector3 side = Cross(dir, axis);
+        fn_71007d2ce0(obj, Basis(axis, dir, side, origin));
         fn_71007d2d64(obj);
     }
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {

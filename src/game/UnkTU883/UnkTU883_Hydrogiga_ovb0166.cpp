@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
+#include "game/UnkHydrogigaAI_b0166.h"
 #include "game/UnkHydrogigaEntry_b0166.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2702.h"
@@ -44,31 +45,6 @@ struct UnkHydrogigaOther_b0166 {
     u8 pad_0x0[0x28];
     UnkHydrogigaList_b0166 list;  // 0x28
 };
-
-// What a part's object at +0x10 holds: an id and the two values compared by fn_71005c0f2c.
-struct UnkHydrogigaObject_b0166 {
-    u8 pad_0x0[0x18];
-    u64 id;  // 0x18
-    u8 pad_0x20[0x490];
-    f32 field_0x4b0;
-    u8 pad_0x4b4[8];
-    f32 field_0x4bc;
-};
-
-struct UnkHydrogigaPart_b0166 {
-    u8 pad_0x0[0x10];
-    UnkHydrogigaObject_b0166* object;
-};
-
-struct UnkHydrogigaAI_b0166 {
-    u8 pad_0x0[0x149a8];
-    UnkHydrogigaPart_b0166* parts[2];  // 0x149a8
-    u8 pad_0x149b8[1];
-    bool pending;  // 0x149b9
-    u8 pad_0x149ba[0x4e00 - 0x49ba];
-    u8 entry[0x8];  // 0x14e00
-};
-static_assert(__builtin_offsetof(UnkHydrogigaAI_b0166, entry) == 0x14e00, "layout");
 
 // Declared with the Quetzoa component's types in src/game/CQuetzoaXAIComponent/CQuetzoaXAIComponent_List_ovb0134.cpp.
 struct UnkQuetzoaXAI_ovb0134;
