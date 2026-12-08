@@ -59,8 +59,6 @@ struct UnkFXComponent_l153c6c {
     UnkFXEffectList_l153c6c effects;  // 0x50
 };
 
-void fn_7101157dbc(UnkFXEffectList_l153c6c* self, UnkFXEffectEntry_l153c6c* entry);
-
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
         UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));

@@ -10,14 +10,13 @@
 #include "game/PropertyBag.h"
 #include "game/UnkAmiiboCallback_laf0d38.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2727.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-char* fn_7101192390(char* p0);
 
 struct UnkMainMenu_l191684 {
     u8 pad_0x0[0x540];
