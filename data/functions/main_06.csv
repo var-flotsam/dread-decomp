@@ -4684,7 +4684,7 @@ address,size,name,name_source,subsystem,status
 0x71006c0b98,672,fn_71006c0b98,unknown,game/ai?,U
 0x71006c0e38,524,fn_71006c0e38,unknown,game/ai?,O
 0x71006c1044,196,CSluggerSpitAttack_CanStart,inferred,game/ai?,O
-0x71006c1108,480,fn_71006c1108,unknown,game/ai?,U
+0x71006c1108,480,fn_71006c1108,unknown,game/ai?,O
 0x71006c12e8,1960,fn_71006c12e8,unknown,game/ai?,U
 0x71006c1a90,372,fn_71006c1a90,unknown,game/ai?,U
 0x71006c1c04,1224,fn_71006c1c04,unknown,game/ai?,U
@@ -4694,7 +4694,7 @@ address,size,name,name_source,subsystem,status
 0x71006c26fc,2980,fn_71006c26fc,unknown,game/ai?,O
 0x71006c32a0,904,fn_71006c32a0,unknown,game/ai?,U
 0x71006c3628,628,fn_71006c3628,unknown,game/ai?,U
-0x71006c389c,304,fn_71006c389c,unknown,game/ai?,U
+0x71006c389c,304,fn_71006c389c,unknown,game/ai?,O
 0x71006c39cc,124,CSluggerSpitAttack_Reset,inferred,game/ai?,O
 0x71006c3a48,28,fn_71006c3a48,unknown,game/ai?,O
 0x71006c3a64,252,fn_71006c3a64,unknown,game/ai?,O

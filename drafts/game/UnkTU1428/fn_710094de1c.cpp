@@ -22,7 +22,7 @@
 #include "game/UnkVec.h"
 #include "game/UnkXformNode.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -31,7 +31,7 @@ using base::global::CStrId;
 struct UnkBallActor_l9459b8;
 
 // Stops a sound the actor plays (in CEntity's unit).
-void fn_7100d7c558(UnkBallActor_l9459b8* actor, UnkSoundHandle* handle, f32 fade, f32 delay);
+void fn_7100d7c558(UnkBallActor_l9459b8* actor, base::snd::SoundHandle* handle, f32 fade, f32 delay);
 
 struct UnkBallHit_l94de1c {
     u8 pad_0x0[0x20];
@@ -58,7 +58,7 @@ struct UnkMorphBall_l94de1c {
     u8 pad_0x38[0x2288 - 0x38];
     s32 mode;  // 0x2288
     u8 pad_0x228c[0x2340 - 0x228c];
-    UnkSoundHandle roll_sound;  // 0x2340
+    base::snd::SoundHandle roll_sound;  // 0x2340
     u8 pad_0x2350[0x2540 - 0x2350];
     bool hard_landing;  // 0x2540
     u8 pad_0x2541[0x2590 - 0x2541];
@@ -74,7 +74,7 @@ struct UnkSoundRefView_l94de1c {
     s64 serial;
 };
 
-static inline bool Playing(const UnkSoundHandle& handle) {
+static inline bool Playing(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_l94de1c* ref = reinterpret_cast<const UnkSoundRefView_l94de1c*>(handle.ref);
     return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
 }

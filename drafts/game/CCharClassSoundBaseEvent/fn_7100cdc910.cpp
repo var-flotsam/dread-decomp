@@ -10,7 +10,7 @@
 #include "game/UnkTU102.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
@@ -26,11 +26,11 @@ struct UnkSoundRefView_lcdc910 {
     s64 serial;
 };
 
-static inline const UnkSoundRefView_lcdc910* View(const UnkSoundHandle& handle) {
+static inline const UnkSoundRefView_lcdc910* View(const base::snd::SoundHandle& handle) {
     return reinterpret_cast<const UnkSoundRefView_lcdc910*>(handle.ref);
 }
 
-static inline bool Valid(const UnkSoundHandle& handle) {
+static inline bool Valid(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_lcdc910* ref = View(handle);
     return ref && handle.serial != -1 && ref->serial == handle.serial;
 }
@@ -67,7 +67,7 @@ void fn_7100cdc910(UnkLoopSoundEvent_ovb0066* self, UnkStrIdMemberOf<g_file_path
     s_desc.field_0x6e = g;
 
     UnkSoundTarget_lcdc910* target = static_cast<UnkSoundTarget_lcdc910*>(arg);
-    UnkSoundHandle handle = fn_7100d7c374(target->entity, &s_desc, const_cast<CStrId*>(a), c, e, d);
+    base::snd::SoundHandle handle = fn_7100d7c374(target->entity, &s_desc, const_cast<CStrId*>(a), c, e, d);
     if (Valid(handle) && View(handle)->sound && f7 >= 0.0f)
         fn_7100d7c510(reinterpret_cast<UnkShipRechargeEntity_b49a4*>(target->entity), &handle, f6, f7);
 }

@@ -8,14 +8,14 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkSoundObject_b50;
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSoundObject_b50* object;
     s64 serial;
 };
@@ -35,14 +35,14 @@ inline const UnkSoundObjectView_l71f208* View_l71f208(const UnkSoundObject_b50* 
 }
 
 // The object a handle names while it is still the one the handle was made for.
-inline UnkSoundObject_b50* Resolve_l71f208(const UnkSoundHandle* handle) {
+inline UnkSoundObject_b50* Resolve_l71f208(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
 }
 
 // The same, with the checks in the order the sound manager's callers make them.
-inline UnkSoundObject_b50* GetSoundObject_l71f208(const UnkSoundHandle* handle) {
+inline UnkSoundObject_b50* GetSoundObject_l71f208(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->serial != -1 && handle->ref->serial == handle->serial)
         return handle->ref->object;
     return nullptr;
@@ -65,7 +65,7 @@ struct UnkAudioPreset_l71f208 : base::reflection::ReflectedObject {
 static_assert(__builtin_offsetof(UnkAudioPreset_l71f208, field_0x5bc) == 0x5bc, "layout");
 
 struct UnkAudioEntry_l71f208 {
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     u8 pad_0x10[0x80];
     CStrId id;
     CFilePathStrId path;
@@ -77,7 +77,7 @@ static_assert(__builtin_offsetof(UnkAudioEntry_l71f208, preset) == 0xa0, "layout
 
 struct UnkAudioSlot_l71f208 {
     u8 pad_0x0[0x78];
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     u8 pad_0x88[0x48];
 };
 static_assert(sizeof(UnkAudioSlot_l71f208) == 0xd0, "layout");
@@ -142,7 +142,7 @@ void fn_710071f208(UnkAudioComponent_l71f208* self, UnkAudioEntry_l71f208* entry
     if (!preset || !fn_710009d50c(preset->refl_GetDynamicClass(), fn_710102df18()))
         return;
 
-    UnkSoundHandle handle = entry->handle;
+    base::snd::SoundHandle handle = entry->handle;
     UnkSoundObject_b50* sound = GetSoundObject_l71f208(&handle);
     if (!sound) {
         // Not bound yet: take the handle of the component's sound that plays this preset.

@@ -5,10 +5,10 @@
 #include "game/UnkTU1323.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
-#include "game/sound/UnkSoundHandle.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 
-inline UnkSound* UnkSoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
+inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
 
 // Signature as src/game/CShipRechargeComponent/CShipRechargeComponent_StopSound_b49a4.cpp declares it.
 struct UnkShipRechargeEntity_b49a4;
@@ -24,14 +24,14 @@ struct UnkHeatableShieldEntry_A5_b71 {
     u8 pad_0x64[0x3c];
     u16 field_0xa0;
     u8 pad_0xa2[0x6];
-    UnkSoundHandle sound_a;  // 0xa8
-    UnkSoundHandle sound_b;  // 0xb8
+    base::snd::SoundHandle sound_a;  // 0xa8
+    base::snd::SoundHandle sound_b;  // 0xb8
     UnkShipRechargeEntity_b49a4* entity;  // 0xc8
 };
 static_assert(__builtin_offsetof(UnkHeatableShieldEntry_A5_b71, entity) == 0xc8, "layout");
 
 static inline void Stop_A5_b71(UnkHeatableShieldEntry_A5_b71* self,
-                               UnkSoundHandle* h) {
+                               base::snd::SoundHandle* h) {
     if (h->Get() == nullptr)
         return;
     fn_7100d7c510(self->entity, h, 0.0f, 0.0f);

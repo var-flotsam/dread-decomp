@@ -412,10 +412,10 @@ address,size,name,name_source,subsystem,status
 0x7100324280,4,fn_7100324280,unknown,game?,O
 0x7100324284,116,fn_7100324284,unknown,game?,O
 0x71003242f8,156,fn_71003242f8,unknown,game?,O
-0x7100324394,220,fn_7100324394,unknown,game?,U
+0x7100324394,220,fn_7100324394,unknown,game?,O
 0x7100324470,308,fn_7100324470,unknown,game?,O
 0x71003245a4,308,fn_71003245a4,unknown,game?,O
-0x71003246d8,216,fn_71003246d8,unknown,game?,U
+0x71003246d8,216,fn_71003246d8,unknown,game?,O
 0x71003247b0,28,fn_71003247b0,unknown,game?,O
 0x71003247cc,144,CAbilityOpticCamouflage_Destroy,inferred,game?,O
 0x710032485c,416,CAbilityOpticCamouflage_DestroyAndDelete,inferred,game?,O
@@ -682,7 +682,7 @@ address,size,name,name_source,subsystem,status
 0x710033462c,500,fn_710033462c,unknown,game?,O
 0x7100334820,268,fn_7100334820,unknown,game?,O
 0x710033492c,696,fn_710033492c,unknown,game?,O
-0x7100334be4,380,fn_7100334be4,unknown,game?,U
+0x7100334be4,380,fn_7100334be4,unknown,game?,O
 0x7100334d60,128,fn_7100334d60,unknown,game?,O
 0x7100334de0,68,fn_7100334de0,unknown,game?,O
 0x7100334e24,628,fn_7100334e24,unknown,game?,O
@@ -5425,7 +5425,7 @@ address,size,name,name_source,subsystem,status
 0x71003fcdc0,460,fn_71003fcdc0,unknown,game/ai?,O
 0x71003fcf8c,292,fn_71003fcf8c,unknown,game/ai?,O
 0x71003fd0b0,228,fn_71003fd0b0,unknown,game/ai?,m
-0x71003fd194,396,fn_71003fd194,unknown,game/ai?,U
+0x71003fd194,396,fn_71003fd194,unknown,game/ai?,O
 0x71003fd320,512,fn_71003fd320,unknown,game/ai?,O
 0x71003fd520,588,fn_71003fd520,unknown,game/ai?,U
 0x71003fd76c,364,fn_71003fd76c,unknown,game/ai?,O

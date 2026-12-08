@@ -19,7 +19,6 @@ using base::reflection::ReflectedObject;
 
 // As src/game/CAreaFXComponent/CAreaFXComponent_Colliders_ovb0081.cpp declares it.
 struct UnkTracker_71008618cc;
-void fn_7100d59994(UnkTracker_71008618cc*, ReflectedObject*);
 
 struct UnkStruct_7100861148_Collider;
 

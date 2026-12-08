@@ -15,7 +15,7 @@
 #include "game/UnkTU104.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU315.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -28,7 +28,7 @@ struct UnkSoundObject_b50 {
     bool field_0x124;
 };
 
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSoundObject_b50* object;
     s64 serial;
 };
@@ -54,7 +54,7 @@ struct UnkSound_l71e668 {
 };
 
 // The sound a handle names while it is still the one the handle was made for.
-inline UnkSound_l71e668* GetSound_l71e668(const UnkSoundHandle* handle) {
+inline UnkSound_l71e668* GetSound_l71e668(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return reinterpret_cast<UnkSound_l71e668*>(handle->ref->object);
     return nullptr;
@@ -112,7 +112,7 @@ struct UnkSoundEntry_l71e668 {
     u8 pad_0x74;
     bool limit_range;  // 0x75
     u8 pad_0x76[0x78 - 0x76];
-    UnkSoundHandle handle;  // 0x78
+    base::snd::SoundHandle handle;  // 0x78
     u8 pad_0x88[0x98 - 0x88];
     UnkStrIdPathPair ids;  // 0x98
     u8 pad_0xa8[0xb0 - 0xa8];
@@ -135,7 +135,7 @@ struct UnkPreset_l71e668 : ReflectedObject {
 };
 
 struct UnkPresetRecord_l71e668 {
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     u8 pad_0x10[0x90 - 0x10];
     UnkStrIdPathPair ids;       // 0x90
     ReflectedObject* preset;      // 0xa0
@@ -166,8 +166,8 @@ struct UnkAudio_l71e668 {
 struct UnkAudio_b50;
 struct UnkSoundRequest_b50;
 struct UnkSoundRequest_b0038;
-UnkSoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const UnkSoundRequest_b50* request);
-UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request);
+base::snd::SoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const UnkSoundRequest_b50* request);
+base::snd::SoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request);
 void fn_710071b39c(UnkSoundRequest_l71e668* request, const void* params);
 void fn_71001060e8(UnkSound_l71e668* sound, f32 a, f32 b, f32 c);
 s32 fn_7100108c24(UnkSoundMgr* self, u32 group);
@@ -206,7 +206,7 @@ static void Play_l71e668(UnkAudio_l71e668* self, UnkSoundEntry_l71e668* entry, b
     } else if (!self->CanPlay()) {
         entry->handle = g_unk_7108b6c460;
     } else {
-        UnkSoundHandle handle = fn_710102540c(g_unk_7101d47318, &entry->ids,
+        base::snd::SoundHandle handle = fn_710102540c(g_unk_7101d47318, &entry->ids,
                                               reinterpret_cast<const UnkSoundRequest_b0038*>(&request));
         if (handle.ref && handle.serial != -1 && handle.ref->serial == handle.serial) {
             UnkSoundObject_b50* object = handle.ref->object;

@@ -11,14 +11,14 @@
 #include "game/CBlackboard.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 
 // The blackboard flags that ask for the two sounds, and the sounds' file path.
 extern CStrId g_unk_71726df1a8;

@@ -6,7 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CSwarmControllerComponent.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -101,7 +101,7 @@ static inline void Append(UnkWeakRefList_l0244a8* list, const UnkShotWeakRef& re
     ++list->count;
 }
 
-void fn_71010244a8(UnkDropTarget* target, UnkSoundHandle handle) {
+void fn_71010244a8(UnkDropTarget* target, base::snd::SoundHandle handle) {
     UnkSoundManager_l0244a8* self = reinterpret_cast<UnkSoundManager_l0244a8*>(target);
     UnkShotWeakRef ref = {reinterpret_cast<UnkShotWeakTarget*>(handle.ref), handle.serial};
     void* object = Resolve(ref);

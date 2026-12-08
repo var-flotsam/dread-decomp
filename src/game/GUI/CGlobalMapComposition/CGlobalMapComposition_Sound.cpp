@@ -3,7 +3,7 @@
 // 0x71729f0240 (fn_7100fc9d78 returns it). Names and layouts are placeholders.
 #include "base/snd/UnkSound.h"
 #include "game/GUI/CAmiiboComposition.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
@@ -14,7 +14,7 @@ extern UnkEnumType g_unk_71729f0240;
 
 // The reference block as this file reads it.
 // The handle's sound while its serial is still the block's.
-static inline UnkSound* SoundOf(const UnkSoundHandle& handle) {
+static inline UnkSound* SoundOf(const base::snd::SoundHandle& handle) {
     if (handle.ref && handle.ref->serial == handle.serial && handle.serial != -1)
         return handle.ref->object;
     return nullptr;
@@ -22,7 +22,7 @@ static inline UnkSound* SoundOf(const UnkSoundHandle& handle) {
 
 struct UnkGlobalMapComposition {
     u8 pad_0x0[0x720];
-    UnkSoundHandle sound;  // 0x720
+    base::snd::SoundHandle sound;  // 0x720
 };
 
 bool fn_7100b2b4a0(UnkGlobalMapComposition* self) {

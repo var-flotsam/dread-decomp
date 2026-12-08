@@ -18,7 +18,6 @@ struct UnkStrIdRecord_lfa4b64;
 struct UnkSubAreaRecord_0x188;
 struct UnkSubArea;
 // As src/base/reflection/reflection_Construct_lfa45a4.cpp defines it.
-void fn_7100fa45a4(UnkObject_lfa45a4* self);
 // As src/base/reflection/reflection_Assign_lfa579c.cpp defines it.
 UnkRecord_lfa579c* fn_7100fa579c(UnkRecord_lfa579c* self, const UnkRecord_lfa579c* other);
 // As src/base/reflection/reflection_Assign_lfa4b64.cpp defines it.

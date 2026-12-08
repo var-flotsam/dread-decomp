@@ -3,6 +3,7 @@
 // resource, the sub-object at +0x18 (fn_71001b3ebc), the self pointer, then the flags' upper half
 // set to 10. Names and layouts are placeholders.
 #include "types.h"
+#include "base/global/CStrId.h"
 
 struct UnkTaggedObject123 {
     u16 flags_lo;
@@ -15,7 +16,8 @@ struct UnkTaggedObject123 {
 
 void fn_71001b3ebc(void* sub);  // the sub-object's constructor
 
-void fn_710014297c(UnkTaggedObject123* self) {
+// The caller (fn_7100b74b9c) passes the object's name in x1; this constructor never reads it.
+void fn_710014297c(UnkTaggedObject123* self, const base::global::CStrId* /*name*/) {
     self->flags_lo = 0xf000;
     self->flags_hi = 0xff09;
     self->tag = 0x600d600d;

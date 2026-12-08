@@ -8,13 +8,13 @@
 #include "base/global/CStrId.h"
 #include "game/CComponent.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 
 struct UnkParent;
 
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 
 extern base::global::CRntString g_unk_717271ab80 __attribute__((visibility("hidden")));
 
@@ -30,7 +30,7 @@ struct UnkDroppable_b50 {
     u8 pad_0x61[0xf];
     u32 field_0x70;
     u8 pad_0x74[0x4];
-    UnkSoundHandle sound;       // 0x78
+    base::snd::SoundHandle sound;       // 0x78
     base::core::CAssetLink path;  // 0x88
 };
 

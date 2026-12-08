@@ -4,6 +4,9 @@
 // 0x710014c660-0x710014dc2c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkSetupSub_b0237;
+
 void fn_710014d9e8(void* block, u32 arg);
 
 struct UnkSetupSub_b0237 {
@@ -20,3 +23,4 @@ void fn_710014d17c(UnkSetupSub_b0237* sub, UnkSetupArg_b0237* arg);
 void fn_710014cb98(UnkSetupSub_b0237* sub, u32 a, void* id, u32 b, u32 c);
 void fn_710014c864(UnkSetupSub_b0237* sub, void* p, u32 a);
 u64 fn_710014d1a0(UnkSetupSub_b0237* sub);
+void fn_710014cfb4(UnkSetupSub_b0237* sub, u32 a, f32* v);

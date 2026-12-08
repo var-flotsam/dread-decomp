@@ -10,7 +10,7 @@
 #include "game/UnkTU2561.h"
 #include "game/UnkTU2562.h"
 #include "game/UnkTU57.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using namespace unk_static_init;
@@ -43,9 +43,9 @@ extern UnkStatics_le1dde0 g_unk_71727c1358 __attribute__((visibility("hidden")))
 
 void fn_7100e1dbc0(void*) __attribute__((visibility("hidden")));
 extern char g_unk_71727c10c0[];
-extern UnkSoundHandle g_unk_71727c1328;
-extern UnkSoundHandle g_unk_71727c1338;
-extern UnkSoundHandle g_unk_71727c1348;
+extern base::snd::SoundHandle g_unk_71727c1328;
+extern base::snd::SoundHandle g_unk_71727c1338;
+extern base::snd::SoundHandle g_unk_71727c1348;
 
 static inline void InitString_le1dde0(CRntString* string, const char* text) {
     new (string) CRntString(text);

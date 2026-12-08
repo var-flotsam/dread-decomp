@@ -6,7 +6,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -24,7 +24,7 @@ struct UnkHandle {
 
 struct UnkEntityWithSound;
 struct UnkRumbleParams;
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 UnkHandle fn_7100d7c650(UnkEntityWithSound* self, const UnkRumbleParams* params, bool a, bool b, bool c);
 
 // The unit's two hit sounds (file-path ids built by its static initialiser).

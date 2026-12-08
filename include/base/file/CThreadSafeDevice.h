@@ -8,6 +8,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkDevicePath_ovb0109;
+struct UnkPathId_ovb0109;
 struct UnkEntry_0x30;
 struct UnkPathPairTemp_b45a1;
 struct UnkStrPair_0x10;
@@ -20,3 +22,4 @@ void fn_710008d2ec(UnkStrPair_0x10* self, const base::global::CFilePathStrId* pa
 // Sets `id` and `file` from the file-path id `path`; always returns true.
 bool fn_710008d99c(const base::global::CFilePathStrId* path, base::global::CStrId* id, base::global::CFilePathStrId* file);
 UnkStrIdPathPair* fn_710008d830(UnkStrIdPathPair* dst, const UnkStrIdPathPair* src);
+UnkPathId_ovb0109 fn_710008dd5c(const UnkDevicePath_ovb0109* self);

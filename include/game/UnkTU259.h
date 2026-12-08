@@ -54,3 +54,6 @@ void fn_71001cf9ec(UnkGfxJ_b0154* self);
 void fn_71001cfe44(UnkGfxJ_b0154* self);
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595bb8[];
 extern f32 g_unk_7101a1e720[] __attribute__((visibility("hidden")));
+f32 fn_71001d0a34(UnkRenderTargetA1* target);
+f32 fn_71001d0a70(UnkRenderTargetA1* target);
+f32 fn_71001d0a7c(UnkRenderTargetA1* target);

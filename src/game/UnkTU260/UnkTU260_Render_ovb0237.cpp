@@ -63,11 +63,6 @@ struct UnkParamB_b0237 {
     u8 field_0x24;
 };
 
-void fn_710015c420(void* object, u32* w, u32* h);
-void fn_710014cfb4(UnkSetupSub_b0237* sub, u32 a, f32* v);
-f32 fn_71001d0a70(UnkRenderTargetA1* target);
-f32 fn_71001d0a7c(UnkRenderTargetA1* target);
-f32 fn_71001d0a34(UnkRenderTargetA1* target);
 void fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
 
 
