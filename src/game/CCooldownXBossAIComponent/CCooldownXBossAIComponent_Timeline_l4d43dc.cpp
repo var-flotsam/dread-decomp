@@ -1,9 +1,10 @@
 // CCooldownXBossAIComponent unit: when the owner's part (+0x278) points back at this component and the link
 // names an object, either switches that object's state on and sets one of its timeline entries, or sets one
 // on the given actor's timeline. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
+#include "game/CCooldownXBossAIComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineCalls.h"

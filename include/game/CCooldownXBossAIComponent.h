@@ -6,7 +6,9 @@
 #include "types.h"
 
 struct UnkCooldownXRecord_ovb0088;
-struct UnkAIComponent_71004d771c;
-void fn_71004d43dc(UnkAIComponent_71004d771c*, void*);
+struct UnkCooldownXBossAI_l4d43dc;
+struct UnkCooldownActor_l4d43dc;
+// The boss AI component and the actor whose timeline it sets (layouts in the definition's file).
+void fn_71004d43dc(UnkCooldownXBossAI_l4d43dc* self, UnkCooldownActor_l4d43dc* actor);
 void fn_71004d0b00(UnkCooldownXRecord_ovb0088* self);
 extern void* g_unk_7101a3ed58[];
