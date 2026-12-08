@@ -4,7 +4,7 @@
 // the nodes its entries pair up; selects the definition's start entry. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkPairArrays.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntVector.h"
@@ -90,7 +90,7 @@ struct UnkDefWalks_l2d4920 {
     u32 field_0xa8;
 };
 
-struct UnkAnimTreeDef_l2d4920 : UnkCountedResource {
+struct UnkAnimTreeDef_l2d4920 : base::core::CAsset {
     UnkDefWalks_l2d4920 walks;  // 0x58
 };
 static_assert(__builtin_offsetof(UnkAnimTreeDef_l2d4920, walks.field_0xa8) == 0x100, "layout");
@@ -142,7 +142,7 @@ struct UnkAnimTree_l2d4920 {
     CRntVector<void*> others;           // 0xa0
     base::UnkPairArrays animated;       // 0xc8: the animated nodes and their ids
     base::UnkPairArrays pair_b;         // 0xf0
-    UnkCountedResource* definition;     // 0x118
+    base::core::CAsset* definition;     // 0x118
 };
 static_assert(__builtin_offsetof(UnkAnimTree_l2d4920, definition) == 0x118, "layout");
 
@@ -173,10 +173,10 @@ static inline void Add(base::UnkPairArrays& pairs, UnkAnimNode_l2d4920* node, u6
 }
 
 // Takes a reference to `resource` and drops the one `slot` held.
-static inline void Assign(UnkCountedResource*& slot, UnkCountedResource* resource) {
+static inline void Assign(base::core::CAsset*& slot, base::core::CAsset* resource) {
     if (resource)
         ++resource->ref_count;
-    if (UnkCountedResource* old = slot) {
+    if (base::core::CAsset* old = slot) {
         if (--old->ref_count == 0)
             fn_710001737c(old);
     }

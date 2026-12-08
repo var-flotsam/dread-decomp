@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CShotManager/CTunableShotManager.h"
@@ -89,7 +89,7 @@ struct UnkShot_leddc68 {
     UnkWords3_leddc68 field_0x148;
     CStrId field_0x158;
     CFilePathStrId field_0x160;
-    UnkCountedResource* field_0x168;
+    base::core::CAsset* field_0x168;
     UnkWords3_leddc68 field_0x170;
     u32 field_0x17c[16];
     UnkWords2_leddc68 field_0x1bc;
@@ -100,11 +100,11 @@ static_assert(__builtin_offsetof(UnkShot_leddc68, field_0x158) == 0x158, "placeh
 static_assert(__builtin_offsetof(UnkShot_leddc68, field_0x1c4) == 0x1c4, "placeholder layout");
 static_assert(sizeof(UnkShot_leddc68) == 0x290, "placeholder layout");
 
-static inline void AssignResource(UnkCountedResource** slot, UnkCountedResource* p) {
+static inline void AssignResource(base::core::CAsset** slot, base::core::CAsset* p) {
     if (*slot != p) {
         if (p)
             ++p->ref_count;
-        if (UnkCountedResource* old = *slot) {
+        if (base::core::CAsset* old = *slot) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
         }

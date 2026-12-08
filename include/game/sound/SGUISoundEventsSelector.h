@@ -3,7 +3,7 @@
 // SGUISoundEventsSelector: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2625,
 // 0x7100fc87ec-0x7100fcd378). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 struct UnkStateKey;
@@ -16,7 +16,7 @@ struct UnkStateKey;   // What names the event: the callers pass the address of a
 extern UnkStateKey g_unk_71729f0188;  // The focus sound's event.
 // Plays the sound the selector picks for the event `key` names, for the object `state`; the empty handle
 // (no reference, serial -1) when it picks none.
-UnkSoundHandle fn_7100fc9d78(UnkStateSink* sink, UnkStateKey* key, void* state);
+base::snd::SoundHandle fn_7100fc9d78(UnkStateSink* sink, UnkStateKey* key, void* state);
 namespace unk_static_init {
 struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type object
 }  // namespace unk_static_init

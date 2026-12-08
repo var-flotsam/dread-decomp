@@ -11,7 +11,7 @@
 #include "game/CDropLayout.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2562.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -27,7 +27,7 @@ struct UnkDropSettings_e211cc {
     u32 field_0x8;  // not set by the constructor
     s32 field_0xc;
     s32 field_0x10;
-    UnkSoundHandle sound;  // 0x18
+    base::snd::SoundHandle sound;  // 0x18
     CStrId id;             // 0x28
     CFilePathStrId path;   // 0x30
     u64 field_0x38[9];

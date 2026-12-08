@@ -38,7 +38,7 @@ struct UnkDoorEmmyFX_b50;
 
 // The chase's callbacks, handed to the animation component and the enemy movement.
 void fn_7100514074(UnkEmmyChaseAction_l511be4* self);
-void fn_710051408c(UnkEmmyChaseAction_l511be4* self);
+void fn_710051408c(UnkEmmyChaseAction_l511be4* self, s32 from, s32 to);
 
 extern CStrId g_unk_71726dec08 __attribute__((visibility("hidden")));
 
@@ -57,6 +57,12 @@ struct UnkChaseDelegate_l511be4 {
     void (*function)(UnkEmmyChaseAction_l511be4*);
 };
 
+// The movement's callback, called with the old and the new state.
+struct UnkChaseStateDelegate_l511be4 {
+    UnkEmmyChaseAction_l511be4* object;
+    void (*function)(UnkEmmyChaseAction_l511be4*, s32 from, s32 to);
+};
+
 // What the action registers with the animation component: a link and the callback.
 struct UnkChaseListener_l511be4 {
     void* field_0x0;
@@ -65,7 +71,7 @@ struct UnkChaseListener_l511be4 {
 
 struct UnkEmmyMovement_l511be4 {
     u8 pad_0x0[0x19e0];
-    UnkChaseDelegate_l511be4 callback;  // 0x19e0
+    UnkChaseStateDelegate_l511be4 callback;  // 0x19e0
 };
 
 // The tunable's switch for the doors' EMMY effect.
@@ -118,7 +124,7 @@ struct UnkEmmyChaseAction_l511be4 {
     u32 field_0x8c;
     u32 field_0x90;
     u8 pad_0x94[0x98 - 0x94];
-    UnkChaseDelegate_l511be4 movement_callback;  // 0x98
+    UnkChaseStateDelegate_l511be4 movement_callback;  // 0x98
 };
 static_assert(__builtin_offsetof(UnkEmmyChaseAction_l511be4, listener) == 0x60, "layout");
 static_assert(__builtin_offsetof(UnkEmmyChaseAction_l511be4, movement_callback) == 0x98, "layout");

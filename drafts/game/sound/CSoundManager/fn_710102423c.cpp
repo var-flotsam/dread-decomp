@@ -5,12 +5,12 @@
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
 
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     void* object;
     s64 serial;
 };
@@ -34,18 +34,18 @@ struct UnkPresetLimits_l02423c {
 
 // The playing sounds by preset key: the groups and their keys side by side.
 struct UnkSoundGroups_l02423c {
-    CRntVector<UnkSoundHandle>* groups;  // 0x68
+    CRntVector<base::snd::SoundHandle>* groups;  // 0x68
     u64* keys;                           // 0x70
     u32 count;                           // 0x78
 
-    CRntVector<UnkSoundHandle>* Find(u64 key) {
+    CRntVector<base::snd::SoundHandle>* Find(u64 key) {
         for (u32 i = 0; i < count; ++i) {
             if (keys[i] == key)
                 return &groups[i];
         }
         return &groups[count];
     }
-    CRntVector<UnkSoundHandle>* End() { return &groups[count]; }
+    CRntVector<base::snd::SoundHandle>* End() { return &groups[count]; }
 };
 
 struct UnkSoundManager_l02423c {
@@ -53,14 +53,14 @@ struct UnkSoundManager_l02423c {
     UnkSoundGroups_l02423c sounds;  // 0x68
 };
 
-void fn_710102576c(UnkDropTarget* self, UnkSoundHandle handle);
+void fn_710102576c(UnkDropTarget* self, base::snd::SoundHandle handle);
 
-static inline bool IsPlaying(const UnkSoundHandle& handle) {
+static inline bool IsPlaying(const base::snd::SoundHandle& handle) {
     return handle.ref && handle.serial != -1 && handle.ref->serial == handle.serial && handle.ref->object;
 }
 
 // The sound's volume; the largest float when the handle no longer plays.
-static inline f32 Volume(const UnkSoundHandle& handle) {
+static inline f32 Volume(const base::snd::SoundHandle& handle) {
     if (IsPlaying(handle))
         return static_cast<UnkPlayingSound_l02423c*>(handle.ref->object)->volume;
     return 3.4028235e38f;
@@ -74,10 +74,10 @@ bool fn_710102423c(UnkDropTarget* target, UnkAudioPreset_b0038* audio_preset) {
     if (self->sounds.Find(preset->key) == self->sounds.End())
         return true;
 
-    CRntVector<UnkSoundHandle>* group = self->sounds.Find(preset->key);
+    CRntVector<base::snd::SoundHandle>* group = self->sounds.Find(preset->key);
     if (preset->min_volume >= 0.0f && group->count != 0) {
         f32 quietest = 3.4028235e38f;
-        for (UnkSoundHandle* it = group->data; it != group->data + group->count; ++it) {
+        for (base::snd::SoundHandle* it = group->data; it != group->data + group->count; ++it) {
             f32 volume = Volume(*it);
             quietest = volume < quietest ? volume : quietest;
         }
@@ -89,9 +89,9 @@ bool fn_710102423c(UnkDropTarget* target, UnkAudioPreset_b0038* audio_preset) {
     if (limit < 1 || limit > static_cast<s32>(group->count))
         return true;
 
-    UnkSoundHandle loudest = g_unk_7108b6c460;
+    base::snd::SoundHandle loudest = g_unk_7108b6c460;
     f32 loudest_volume = -3.4028235e38f;
-    for (UnkSoundHandle* it = group->data; it != group->data + group->count; ++it) {
+    for (base::snd::SoundHandle* it = group->data; it != group->data + group->count; ++it) {
         f32 volume = Volume(*it);
         if (volume > loudest_volume) {
             loudest_volume = volume;

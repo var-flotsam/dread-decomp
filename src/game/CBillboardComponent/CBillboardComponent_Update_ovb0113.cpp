@@ -8,12 +8,12 @@
 #include "game/CAudioComponent.h"
 #include "game/CComponent.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU243.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTU272.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 struct UnkHandleOwner_71010c4230;
@@ -65,7 +65,7 @@ struct UnkBillboardComponent_ovb0113 {
     u32 glow_id;    // 0x4c
     struct UnkBillboardItem_ovb0113* items;  // 0x50
     u8 pad_0x58[0x98 - 0x58];
-    UnkSoundHandle effect;  // 0x98
+    base::snd::SoundHandle effect;  // 0x98
     s32 field_0xa8;
     u8 pad_0xac[0x110 - 0xac];
     s32 item_count;  // 0x110
@@ -87,7 +87,7 @@ void CBillboardComponent_SwitchOffEntriesAndStopEffect(UnkBillboardComponent_ovb
     SwitchOff(&self->id);
     SwitchOff(&self->glow_id);
     self->field_0xa8 = -1;
-    UnkSoundRef* ref = self->effect.ref;
+    base::snd::SoundSlot* ref = self->effect.ref;
     if (ref && ref->serial == self->effect.serial && self->effect.serial != -1 && ref->object) {
         fn_7100719894(self->owner ? self->owner->effects : nullptr, self->effect, -1.0f, 0.0f);
         self->effect = g_unk_7108b6c460;

@@ -12,7 +12,7 @@
 #include "game/UnkTU99.h"
 #include "game/UnkVoiceStat.h"
 #include "game/operator_new.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 
 using base::global::CStrId;
 using base::snd::UnkSoundSystemATK;
@@ -39,7 +39,7 @@ struct UnkNamedSystem {
 };
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkSoundHandle fn_71000fcd10(UnkSoundSystemATK* self, const CStrId& id, bool lowest) {
+base::snd::SoundHandle fn_71000fcd10(UnkSoundSystemATK* self, const CStrId& id, bool lowest) {
     if (g_unk_7108b6ab60 == 1)
         return {g_unk_7108b6c460.ref, g_unk_7108b6c460.serial};
     UnkNamedSystem* system = reinterpret_cast<UnkNamedSystem*>(self);
@@ -70,14 +70,14 @@ UnkSoundHandle fn_71000fcd10(UnkSoundSystemATK* self, const CStrId& id, bool low
             }
         }
     }
-    UnkSoundHandle result;
+    base::snd::SoundHandle result;
     if (!found) {
         result = {g_unk_7108b6c460.ref, g_unk_7108b6c460.serial};
     } else {
         u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(system->pool),
                                   reinterpret_cast<UnkSoundVoice2_b56*>(found));
         UnkVoiceStat* stat = system->stats + index;
-        result = {reinterpret_cast<UnkSoundRef*>(stat), stat->serial};
+        result = {reinterpret_cast<base::snd::SoundSlot*>(stat), stat->serial};
     }
     fn_7100066920(&system->mutex);
     return result;

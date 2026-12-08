@@ -2,7 +2,7 @@
 // every listed actor whose definition's AI component is set (each definition looked up once), then
 // tells whether any of those targets' trackers reports either half of `query`. Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -19,22 +19,22 @@
 
 // A counted reference whose move constructor starts empty and takes a new reference to the other's resource.
 struct UnkNavResRef_b64a2 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkNavResRef_b64a2(UnkNavResRef_b64a2&& other) {
         ptr = nullptr;
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
         }
     }
     ~UnkNavResRef_b64a2() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }
@@ -42,14 +42,14 @@ struct UnkNavResRef_b64a2 {
 
 // A counted reference like UnkResRef (base/UnkResKey.h) whose destructor reads the pointer once.
 struct UnkSpawnDefRef_b52 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkSpawnDefRef_b52& operator=(const UnkSpawnDefRef_b52& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -57,7 +57,7 @@ struct UnkSpawnDefRef_b52 {
         return *this;
     }
     ~UnkSpawnDefRef_b52() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "game/UnkResourceKey.h"
 
 struct UnkResourceNode {
     UnkKeyObject* key;
-    UnkCountedResource* value;
+    base::core::CAsset* value;
     UnkResourceNode* next;
 };

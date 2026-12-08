@@ -21,7 +21,7 @@ struct UnkStrData_7100073da0 {
 
 // A loaded rumble file: its counted resource and its path id.
 struct UnkRumbleFile_7100073da0 {
-    UnkCountedResource* field_0x0;  // 0x0
+    base::core::CAsset* field_0x0;  // 0x0
     u8 pad_0x8[0x10];
     UnkStrData_7100073da0* field_0x18;  // 0x18
 };
@@ -101,7 +101,7 @@ bool fn_7100073da0(Unk7_7100073da0* self, UnkRumbleEffect_7100073da0* effect) {
     if (effect->field_0x9c) {
         UnkRumbleFile_7100073da0* file = effect->field_0x68;
         if (FindFile(&self->field_0x20d0, &file->field_0x18)) {
-            UnkCountedResource* res = file->field_0x0;
+            base::core::CAsset* res = file->field_0x0;
             if (--res->ref_count == 0) {
                 fn_710001737c(res);
                 fn_71000741d4(reinterpret_cast<UnkFileHashMap*>(&self->field_0x20d0),

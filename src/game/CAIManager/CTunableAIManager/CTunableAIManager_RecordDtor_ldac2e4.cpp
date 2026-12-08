@@ -4,11 +4,11 @@
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSound.h"
 #include "game/CAIManager/CTunableAIManager.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU39.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -26,8 +26,8 @@ struct UnkAIRecord_dac2e4 {
     u32 count;
     UnkPackedRef_dac2e4 items[2];
     u8 unk_0x1c[0x20 - 0x1c];
-    UnkSoundHandle sound_0x20;
-    UnkSoundHandle sound_0x30;
+    base::snd::SoundHandle sound_0x20;
+    base::snd::SoundHandle sound_0x30;
     u8 unk_0x40[0x45 - 0x40];
     bool muted_0x45;
     bool muted_0x46;
@@ -50,7 +50,7 @@ static inline void Release(UnkRefObject* p) {
         p->vf_0x10();
 }
 
-static inline void FadeOut(UnkSoundHandle& handle) {
+static inline void FadeOut(base::snd::SoundHandle& handle) {
     if (handle.ref && handle.ref->serial == handle.serial && handle.serial != -1) {
         if (UnkSound* sound = reinterpret_cast<UnkSound*>(handle.ref->object)) {
             fn_7100105a80(sound, 0.2f, 0.0f);

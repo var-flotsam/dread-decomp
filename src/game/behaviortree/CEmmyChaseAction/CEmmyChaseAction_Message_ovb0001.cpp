@@ -10,7 +10,6 @@
 #include "types.h"
 
 struct UnkEmmyChaseAction3_ovb0001;
-bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self);
 struct UnkEmmyAI3_ovb0001;
 
 struct UnkIdData_ovb0001 {

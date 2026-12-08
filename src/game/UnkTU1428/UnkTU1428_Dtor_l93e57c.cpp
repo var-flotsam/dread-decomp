@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit (hint only): the movement's destructor body. Drops its counted references,
 // releases its string and file-path ids, frees its node list, resource and input handler, then runs the
 // base destructor. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -101,7 +101,7 @@ struct UnkBallNodeList_l93e57c {
 struct UnkBallResource_l93e57c {
     UnkBallStrId_l93e57c id;
     UnkBallPathId_l93e57c path;
-    UnkCountedResource* res;
+    base::core::CAsset* res;
 };
 
 struct UnkBallHandlerTarget_l93e57c {
@@ -188,7 +188,7 @@ void fn_710093e57c(UnkBallMovement_l93e57c* self) {
     self->field_0x23e0.Destroy();
     UnkBallResource_l93e57c& resource = self->field_0x2370;
     fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(&resource));
-    if (UnkCountedResource* r = resource.res) {
+    if (base::core::CAsset* r = resource.res) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }

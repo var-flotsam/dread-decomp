@@ -68,8 +68,8 @@ void ResetXformToIdentity(void* self) {
 base::core::CAssetLink* fn_7100027118(base::core::CAssetLink* self, base::core::CAssetLink* other) {
     self->ids.id = other->ids.id;
     self->ids.path = other->ids.path;
-    UnkCountedResource* res = other->resource;
-    UnkCountedResource* old = self->resource;
+    base::core::CAsset* res = other->resource;
+    base::core::CAsset* old = self->resource;
     if (old != res) {
         if (res)
             ++res->ref_count;
@@ -113,8 +113,8 @@ struct UnkResourceIds_ovb0177 {
     base::global::CFilePathStrId path;
 };
 
-void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, UnkCountedResource* resource) {
-    UnkCountedResource* old = self->resource;
+void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, base::core::CAsset* resource) {
+    base::core::CAsset* old = self->resource;
     if (old != resource) {
         if (resource)
             ++resource->ref_count;

@@ -14,7 +14,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineCalls.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -89,7 +89,7 @@ struct UnkSoundDesc_l843a50 {
 static_assert(__builtin_offsetof(UnkSoundDesc_l843a50, field_0x6c) == 0x6c, "layout");
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 
 // The handle's view of the reference block.
 struct UnkSoundRefView_l843a50 {
@@ -97,7 +97,7 @@ struct UnkSoundRefView_l843a50 {
     s64 serial;
 };
 
-static inline bool IsPlaying(const UnkSoundHandle& handle) {
+static inline bool IsPlaying(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_l843a50* ref = reinterpret_cast<const UnkSoundRefView_l843a50*>(handle.ref);
     return ref && ref->serial == handle.serial && handle.serial != -1 && ref->playing;
 }
@@ -133,8 +133,8 @@ struct CHyperBeamGun_l843a50 {
     u8 pad_0x20[0x1884];
     u32 field_0x18a4;
     u8 pad_0x18a8[0x10];
-    UnkSoundHandle sound_a;  // 0x18b8
-    UnkSoundHandle sound_b;  // 0x18c8
+    base::snd::SoundHandle sound_a;  // 0x18b8
+    base::snd::SoundHandle sound_b;  // 0x18c8
     u8 pad_0x18d8[0x20];
     bool field_0x18f8;
     bool field_0x18f9;
@@ -178,7 +178,7 @@ static inline void SendTimelineId(UnkTimelineComponent* timeline, const u64* id)
     fn_7100a2cb7c(timeline, id, &arg.id, false, -1.0f);
 }
 
-static inline void StopSound(CHyperBeamGun_l843a50* self, UnkSoundHandle* sound) {
+static inline void StopSound(CHyperBeamGun_l843a50* self, base::snd::SoundHandle* sound) {
     if (IsPlaying(*sound))
         fn_7100d7c510(reinterpret_cast<UnkShipRechargeEntity_b49a4*>(self->owner), sound, 0.0f, 0.0f);
 }

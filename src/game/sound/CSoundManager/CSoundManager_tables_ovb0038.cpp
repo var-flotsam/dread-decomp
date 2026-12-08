@@ -8,7 +8,6 @@
 #include <new>
 
 #include "../../CMinimapData/UnkStrIdIterBeginEnd_A6_b75.h"
-#include "base/UnkCountedResource.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -34,11 +33,11 @@
 #include "game/UnkTU56.h"
 #include "game/sound/CSoundManager.h"
 #include "game/sound/SGUISoundEventsSelector.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
@@ -61,13 +60,13 @@ struct UnkSoundPathId_b0038 {
 struct UnkSoundIdResource_b0038 {
     CStrId id;
     UnkSoundPathId_b0038 path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkSoundIdResource_b0038(const UnkSoundIdResource_b0038& other)
         : id(other.id), path(other.path), resource(nullptr) {
-        if (UnkCountedResource* r = other.resource) {
+        if (base::core::CAsset* r = other.resource) {
             ++r->ref_count;
-            if (UnkCountedResource* old = resource) {
+            if (base::core::CAsset* old = resource) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }
@@ -210,9 +209,9 @@ void fn_7101029d40(UnkSoundIdTable_b0038* self, const UnkSoundIdTable_b0038* oth
         if (&g_file_path_pool->empty != dst->path.data)
             ++dst->path.data->ref_count;
         dst->resource = nullptr;
-        if (UnkCountedResource* r = src->resource) {
+        if (base::core::CAsset* r = src->resource) {
             ++r->ref_count;
-            if (UnkCountedResource* old = dst->resource) {
+            if (base::core::CAsset* old = dst->resource) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }
@@ -698,7 +697,7 @@ struct UnkSoundRequest_b0038 {
     base::global::StringPoolEntry* path;
 };
 
-UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {
+base::snd::SoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {
     UnkAudioPreset_b0038* preset = nullptr;
     if (ids->id.data != &g_string_pool->empty && ids->path.data != &g_file_path_pool->empty) {
         auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const base::core::CAssetLink*>(ids)->resource);
@@ -707,7 +706,7 @@ UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, c
     }
     if (fn_710102423c(self, preset) && request->key == preset->key &&
         (request->path != &g_file_path_pool->empty || !(preset->field_0x5a8 > 0.0f))) {
-        UnkSoundHandle handle =
+        base::snd::SoundHandle handle =
             fn_71001080b0(g_unk_7101d4d820, reinterpret_cast<const UnkSoundRequest_b50*>(request));
         if (handle.ref && handle.serial != -1 && handle.ref->serial == handle.serial && handle.ref->object)
             fn_71010244a8(self, handle);

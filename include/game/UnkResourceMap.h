@@ -13,7 +13,7 @@ struct UnkResourceMap {
     virtual void vf_0x30();
     virtual void vf_0x38();
     virtual void vf_0x40();
-    virtual UnkCountedResource* vf_0x48(const UnkResourceKey& key, u32 arg, void* data);
+    virtual base::core::CAsset* vf_0x48(const UnkResourceKey& key, u32 arg, void* data);
 
     UnkBuckets buckets;
 };

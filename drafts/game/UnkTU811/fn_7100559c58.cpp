@@ -7,7 +7,7 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -20,7 +20,7 @@ struct UnkSoundRefView_l559c58 {
     s64 serial;
 };
 
-static inline bool Playing(const UnkSoundHandle& handle) {
+static inline bool Playing(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_l559c58* ref = reinterpret_cast<const UnkSoundRefView_l559c58*>(handle.ref);
     return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
 }
@@ -79,7 +79,7 @@ struct UnkEmmyStateAI_l559c58 {
     u8 pad_0x0[0x30];
     UnkEmmyEntity_l559c58* entity;  // 0x30
     u8 pad_0x38[0x29518 - 0x38];
-    UnkSoundHandle sound;           // 0x29518
+    base::snd::SoundHandle sound;           // 0x29518
     u8 pad_0x29528[0x29ee0 - 0x29528];
     UnkEmmySettingsSource_l559c58* settings;  // 0x29ee0
 };

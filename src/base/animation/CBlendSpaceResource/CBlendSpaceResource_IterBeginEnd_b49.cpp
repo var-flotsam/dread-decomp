@@ -4,14 +4,14 @@
 // reference, as in CBlendSpaceResource_MapSet_b49.cpp). The iterator's constructor and assignment
 // re-point its cached value through fn_710000c3dc, kept out of line. Names are placeholders.
 #include "base/UnkCollectionIter.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
 // A counted reference released by its destructor.
 struct UnkBlendIterRef_b49a1 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkBlendIterRef_b49a1() {
         if (ptr && --ptr->ref_count == 0)

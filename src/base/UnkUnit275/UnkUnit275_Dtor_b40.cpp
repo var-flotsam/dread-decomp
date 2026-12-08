@@ -3,7 +3,7 @@
 // string id at 0x10, a counted resource at 0x78 and a member at 0x80 (destroyed by fn_7100216934); the
 // base marks the word at 0x100 with 0xdeaddead. Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU275.h"
@@ -19,10 +19,10 @@ struct UnkMember275 {
 };
 
 struct UnkCountedRef275 {
-    UnkCountedResource* counted;
+    base::core::CAsset* counted;
 
     ~UnkCountedRef275() {
-        if (UnkCountedResource* held = counted; held && --held->ref_count == 0)
+        if (base::core::CAsset* held = counted; held && --held->ref_count == 0)
             fn_710001737c(held);
     }
 };

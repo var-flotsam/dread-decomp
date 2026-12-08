@@ -8,6 +8,7 @@
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CDemolitionBlockLifeComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
@@ -15,8 +16,6 @@
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-extern void* g_unk_7101a7e3c8[];
 
 struct UnkDemolitionCallbacks_l8c4dc4;
 template <>

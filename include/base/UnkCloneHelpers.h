@@ -12,7 +12,7 @@
 #include "base/BlockPool.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkCountedDeferredSet.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkHashStream.h"
@@ -1405,7 +1405,7 @@ void refl_OwnerDtor(char* self) {
     *reinterpret_cast<char**>(self) = Traits::base_vtable() + 0x10;
     *reinterpret_cast<u32*>(self + 0x100) = 0xdeaddead;
     fn_7100216934(self + 0x80);
-    if (UnkCountedResource* counted = *reinterpret_cast<UnkCountedResource**>(self + 0x78)) {
+    if (base::core::CAsset* counted = *reinterpret_cast<base::core::CAsset**>(self + 0x78)) {
         if (--counted->ref_count == 0)
             fn_710001737c(counted);
     }

@@ -4,7 +4,7 @@
 // 0x7100fcd380-0x7100fce7dc). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 // A voice call on the sound player.
-UnkSoundHandle fn_7100fcdf00(void* player, f32 volume, const base::global::CStrId& name, bool arg3);
+base::snd::SoundHandle fn_7100fcdf00(void* player, f32 volume, const base::global::CStrId& name, bool arg3);

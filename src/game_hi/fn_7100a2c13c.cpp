@@ -3,7 +3,7 @@
 // counted resource held for the lookup) is searched for the id (remapped first through the owner's
 // +0x240 object when there is one) paired with a constant second key. Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActionSet.h"
@@ -15,7 +15,7 @@ extern const u64 g_unk_710164b510 __attribute__((visibility("hidden")));  // the
 
 struct UnkTimelineCharClass {
     u8 pad_0x0[0xf8];
-    UnkCountedResource* actions;
+    base::core::CAsset* actions;
 };
 
 struct UnkTimelineOwner_a2c13c {
@@ -44,7 +44,7 @@ UnkTimelineResourceEntry* fn_7100a2c13c(UnkTimelineComponent* self, const u64* i
     // The cast's result is used unchecked, as in the original.
     UnkTimelineCharClass* char_class = reinterpret_cast<UnkTimelineCharClass*>(
         base::reflection::refl_CastTo<UnkCharClassCast_a2c13c>(owner->char_class));
-    UnkCountedResource* actions = char_class->actions;
+    base::core::CAsset* actions = char_class->actions;
     if (!actions)
         return nullptr;
     ++actions->ref_count;

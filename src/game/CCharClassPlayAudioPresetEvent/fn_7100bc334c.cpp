@@ -2,7 +2,7 @@
 // vtable is set, the id at 0x18 is handed to fn_7100027044, then the refcounted pointer at 0x28
 // (count at 0x54, freed by fn_710001737c), the file path at 0x20 and the string ids at 0x18 and
 // 0x10 are released and the base destructor (fn_7100067ed4) runs.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

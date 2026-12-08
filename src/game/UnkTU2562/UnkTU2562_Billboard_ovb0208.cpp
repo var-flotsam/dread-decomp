@@ -21,7 +21,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkModelManager.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1102.h"
@@ -34,7 +34,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkXformNode.h"
 #include "game/sound/CSoundManager.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -119,7 +119,7 @@ struct UnkDropElem_ovb0208 {
 struct UnkDropManagerE_ovb0208 {
     UnkDropElem_ovb0208 elems[128];  // 0x0
     u8 pad_0x7800[0x7820 - 0x7800];
-    UnkSoundHandle sound;  // 0x7820
+    base::snd::SoundHandle sound;  // 0x7820
     u8 pad_0x7830[0xa01c - 0x7830];
     u32 field_0xa01c;
     u8 pad_0xa020[0xa0c8 - 0xa020];
@@ -220,7 +220,7 @@ void fn_7100e2e78c(void* self_, bool flag) {
     for (u32 i = 0; i < 128; ++i)
         if (self->elems[i].bytes[0x7d])
             fn_7100e2d80c(self, reinterpret_cast<UnkDropSlot_ovb0208*>(&self->elems[i].bytes[8]), player, flag);
-    UnkSoundHandle* handle = &self->sound;
+    base::snd::SoundHandle* handle = &self->sound;
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1 && handle->ref->object) {
         fn_7100105a80(handle->ref->object, 0.2f, 0.0f);
         UnkSound* sound = nullptr;

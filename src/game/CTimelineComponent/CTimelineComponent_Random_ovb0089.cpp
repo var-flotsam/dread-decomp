@@ -1,7 +1,7 @@
 // CTimelineComponent unit (tools/tu_map.py): plays a random timeline event of the owner's
 // CCharClass (its events list at +0xf8, held by reference while in use), never the one played last
 // (+0x64) when there is a choice. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CTimelineComponent.h"
@@ -18,7 +18,7 @@ struct UnkTimelineEventNode_ovb0089 {
     UnkTimelineEventNode_ovb0089* next;  // 0x1d0
 };
 
-struct UnkTimelineEvents_ovb0089 : UnkCountedResource {
+struct UnkTimelineEvents_ovb0089 : base::core::CAsset {
     u8 pad_0x58[0x74 - 0x58];
     s32 count;  // 0x74
     u8 pad_0x78[0xa8 - 0x78];

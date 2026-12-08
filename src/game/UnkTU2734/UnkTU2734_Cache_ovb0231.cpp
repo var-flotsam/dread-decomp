@@ -1,7 +1,7 @@
 // Unit 2734 (tools/tu_map.py; the sub-area GUI cache, game/UnkSubAreaGuiCache.h): the cache keeps its
 // nodes in a hash table on the key (+0x10) and in a list (+0x40); a node's entry (+0x8) holds the
 // actor slots of one actor definition. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CFilePathStrId.h"
@@ -125,7 +125,7 @@ struct UnkSweepEntry_b49;
 struct UnkSweepList_b49;
 struct UnkSweepNode_b49;
 void fn_710119e83c(UnkGuiNode_b0231* node);
-void fn_710119dff8(UnkSubAreaGuiCache* self, UnkCountedResource* def, bool flag);
+void fn_710119dff8(UnkSubAreaGuiCache* self, base::core::CAsset* def, bool flag);
 
 // Whether the actor's definition class matches.
 static inline UnkGuiOwned_b0231* CastOwned(UnkGuiOwned_b0231* o) {
@@ -298,9 +298,9 @@ struct UnkSpawnDefRef_b52;
 // What fn_71011938bc returns, as this unit holds it: the resource's count is dropped when the handle
 // goes.
 struct UnkDefHandle_b0231 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
     ~UnkDefHandle_b0231() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }

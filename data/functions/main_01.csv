@@ -472,7 +472,7 @@ address,size,name,name_source,subsystem,status
 0x7100118ef0,432,fn_7100118ef0,unknown,ai/navmesh?,U
 0x71001190a0,304,GetAdjacentPolygonEdgeAlongDirection,inferred,unknown,O
 0x71001191d0,956,fn_71001191d0,unknown,unknown,U
-0x710011958c,332,fn_710011958c,unknown,ai/behaviortree?,U
+0x710011958c,332,fn_710011958c,unknown,ai/behaviortree?,O
 0x71001196d8,296,fn_71001196d8,unknown,unknown,O
 0x7100119800,904,fn_7100119800,unknown,unknown,U
 0x7100119b88,132,fn_7100119b88,unknown,unknown,O
@@ -3251,7 +3251,7 @@ address,size,name,name_source,subsystem,status
 0x710019a684,1160,fn_710019a684,unknown,unknown,U
 0x710019ab0c,736,fn_710019ab0c,unknown,unknown,O
 0x710019adec,192,fn_710019adec,unknown,unknown,O
-0x710019aeac,728,fn_710019aeac,unknown,engine/reflection?,U
+0x710019aeac,728,fn_710019aeac,unknown,engine/reflection?,O
 0x710019b184,384,fn_710019b184,unknown,engine/reflection?,O
 0x710019b304,560,fn_710019b304,unknown,engine/reflection?,U
 0x710019b534,32,fn_710019b534,unknown,unknown,O
@@ -3653,7 +3653,7 @@ address,size,name,name_source,subsystem,status
 0x71001b15b4,196,fn_71001b15b4,unknown,msapi?,O
 0x71001b1680,940,fn_71001b1680,unknown,msapi?,O
 0x71001b1a30,340,fn_71001b1a30,unknown,msapi?,U
-0x71001b1b90,504,fn_71001b1b90,unknown,msapi?,U
+0x71001b1b90,504,fn_71001b1b90,unknown,msapi?,O
 0x71001b1d88,20,fn_71001b1d88,unknown,msapi?,O
 0x71001b1d9c,52,fn_71001b1d9c,unknown,msapi?,O
 0x71001b1dd0,2520,fn_71001b1dd0,unknown,msapi?,m
@@ -4137,7 +4137,7 @@ address,size,name,name_source,subsystem,status
 0x71001dbe3c,372,fn_71001dbe3c,unknown,unknown,O
 0x71001dbfb0,240,fn_71001dbfb0,unknown,unknown,O
 0x71001dc0a0,796,fn_71001dc0a0,unknown,unknown,U
-0x71001dc3bc,588,fn_71001dc3bc,unknown,unknown,U
+0x71001dc3bc,588,fn_71001dc3bc,unknown,unknown,O
 0x71001dc608,3488,fn_71001dc608,unknown,unknown,U
 0x71001dd3a8,2136,fn_71001dd3a8,unknown,engine/reflection?,U
 0x71001ddc00,1960,fn_71001ddc00,unknown,engine/reflection?,U

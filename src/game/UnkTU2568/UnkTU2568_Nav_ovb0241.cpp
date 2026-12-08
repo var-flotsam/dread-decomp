@@ -9,7 +9,7 @@
 // are placeholders.
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkParallelFind.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -126,7 +126,7 @@ extern char g_unk_7101ca9f70[];
 
 struct UnkNavNode_af414 {
     u8 pad_0x0[0x8];
-    UnkCountedResource* resource;  // 0x8
+    base::core::CAsset* resource;  // 0x8
     UnkNavNode_af414* next;        // 0x10
 };
 
@@ -144,7 +144,7 @@ struct UnkNavNodePool_af414 {
     void FreeNodes() {
         for (UnkNavNode_af414* n = head; n;) {
             UnkNavNode_af414* next = n->next;
-            if (UnkCountedResource* r = n->resource) {
+            if (base::core::CAsset* r = n->resource) {
                 if (--r->ref_count == 0)
                     fn_710001737c(r);
             }

@@ -7,7 +7,7 @@
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 // As src/base/snd/CSoundSystem/CSoundSystem_Groups_ovb0074.cpp defines them.

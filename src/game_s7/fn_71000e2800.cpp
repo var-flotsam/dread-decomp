@@ -414,7 +414,6 @@ void fn_71000b5568(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d5fa98[];
 extern char g_unk_7101d5fa99[];
 UnkEnumType* fn_71000b56ec();
-extern char g_unk_7101d5faa0[];
 void fn_71000b57c8(void* obj, const CStrId& name, void* a, void* b);
 extern char g_unk_7101d5fc10[];
 extern char g_unk_7101d5fc11[];
@@ -452,7 +451,6 @@ void fn_71000b7458(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d60288[];
 extern char g_unk_7101d60289[];
 UnkEnumType* fn_71000b75dc();
-extern char g_unk_7101d60290[];
 void fn_71000b76b8(void* obj, const CStrId& name, void* a, void* b);
 extern char g_unk_7101d60400[];
 extern char g_unk_7101d60401[];

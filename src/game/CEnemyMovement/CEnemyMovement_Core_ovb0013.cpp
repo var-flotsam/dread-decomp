@@ -37,7 +37,8 @@ extern void* g_unk_7101cb0688[];
 struct UnkUnit1441;
 struct UnkUnit1443;
 struct UnkUnit1436;
-void fn_7100975d8c(void* self);
+struct UnkCharacterMovement_l975d8c;
+void fn_7100975d8c(UnkCharacterMovement_l975d8c* self);
 struct UnkObject_l969ff4;
 void fn_7100969ff4(UnkObject_l969ff4* self, u32 arg);
 void fn_710096939c(UnkUnit1441* self, u32 arg);
@@ -137,7 +138,8 @@ static_assert(__builtin_offsetof(UnkEnemyMovement_t, field_0x19fc) == 0x19fc, "l
 static_assert(__builtin_offsetof(UnkEnemyMovement_t, field_0x1c18) == 0x1c18, "layout");
 
 void fn_71010c7920(UnkEnemyMovement_t* self) {
-    fn_7100975d8c(self);
+    // The base constructor: CEnemyMovement begins with the character-movement layout.
+    fn_7100975d8c(reinterpret_cast<UnkCharacterMovement_l975d8c*>(self));
     self->vtable = &g_unk_7101cb0218[2];
     self->vtable_0x6e8 = &g_unk_7101cb0218[0x3d0 / 8];
     self->field_0x6f0 = true;

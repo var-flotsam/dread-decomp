@@ -7,7 +7,7 @@
 #include "types.h"
 using base::UnkStrIdMember;
 struct UnkResIdTable {  // the head of a larger object
-    UnkCountedResource** refs;
+    base::core::CAsset** refs;
     UnkStrIdMember* ids;
     u32 count;
 };
@@ -17,7 +17,7 @@ static inline void Clear(UnkResIdTable* self) {
             self->ids[i].~UnkStrIdMember();
     if (self->refs && self->count)
         for (u64 i = 0; i < self->count; ++i)
-            if (UnkCountedResource* p = self->refs[i])
+            if (base::core::CAsset* p = self->refs[i])
                 if (--p->ref_count == 0)
                     fn_710001737c(p);
     self->count = 0;

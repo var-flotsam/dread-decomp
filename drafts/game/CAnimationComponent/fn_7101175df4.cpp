@@ -3,7 +3,7 @@
 // tracks up when the animation class names a path. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -17,7 +17,7 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 // An animation resource: counted, with the mask of the states it is for.
-struct UnkAnimRes_l175df4 : UnkCountedResource {
+struct UnkAnimRes_l175df4 : base::core::CAsset {
     u8 pad_0x58[0x8];
     u32 mask;  // 0x60
 };

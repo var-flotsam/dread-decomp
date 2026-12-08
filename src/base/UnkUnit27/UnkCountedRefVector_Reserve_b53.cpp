@@ -2,7 +2,7 @@
 // (base::global::CRntVector's Reserve written out, as fn_710117c2e4 in
 // src/game/CAnimationComponent/CAnimationComponent_b52.cpp). The signature is the one
 // src/engine/UnkGraphicsSystem.cpp declares. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCountedRef_b53.h"
 #include "types.h"

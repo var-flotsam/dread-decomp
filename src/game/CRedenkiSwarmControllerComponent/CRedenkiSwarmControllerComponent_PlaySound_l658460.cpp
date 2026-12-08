@@ -1,13 +1,13 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py, unit 977): plays the sound a pending swarm
 // change asks for (mode 1, 2 or 4 at +0x544), at the level the swarm's size reaches (the settings'
 // thresholds at +0x8c and +0x90), then clears the request. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU32.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -16,14 +16,14 @@ using base::global::StringPoolEntry;
 struct UnkEntityWithSound;
 
 // The player's sound call (src/game/CEntity_2.cpp), as called here: with flags last.
-using UnkPlayAtFn_l658460 = UnkSoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
+using UnkPlayAtFn_l658460 = base::snd::SoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
 
 // A sound: its id, its file path and the resource they resolve to (game/UnkTU32.h's
 // base::core::CAssetLink), each counted.
 struct UnkSoundRecord_l658460 {
     StringPoolEntry* id;
     StringPoolEntry* path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkSoundRecord_l658460() {
         id = base::global::CStrId::Empty().data;
@@ -42,7 +42,7 @@ struct UnkSoundRecord_l658460 {
         if (&g_file_path_pool->empty != path)
             ++path->ref_count;
         resource = nullptr;
-        if (UnkCountedResource* r = other.resource) {
+        if (base::core::CAsset* r = other.resource) {
             ++r->ref_count;
             resource = r;
         }

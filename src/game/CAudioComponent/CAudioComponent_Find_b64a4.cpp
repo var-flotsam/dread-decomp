@@ -3,16 +3,16 @@
 // handle. Names and layouts are placeholders.
 #include "game/CAudioComponent.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 
 struct UnkAudioEntry_b64a4 {
     u8 pad_0x0[0x28];
     u64 key;
     u8 pad_0x30[0x48];
-    UnkSoundHandle handle;  // 0x78
+    base::snd::SoundHandle handle;  // 0x78
     u8 pad_0x88[0x48];
 };
 
@@ -25,7 +25,7 @@ struct UnkAudioFind_b64a4 {
 // Signature as src/game/CEntity_2.cpp declares it.
 struct UnkEntitySoundComponent;
 
-UnkSoundHandle CAudioComponent_FindSoundHandleByPath(UnkEntitySoundComponent* component, void* a) {
+base::snd::SoundHandle CAudioComponent_FindSoundHandleByPath(UnkEntitySoundComponent* component, void* a) {
     UnkAudioFind_b64a4* self = reinterpret_cast<UnkAudioFind_b64a4*>(component);
     const u64* key = static_cast<const u64*>(a);
     UnkAudioEntry_b64a4* e = self->entries;
