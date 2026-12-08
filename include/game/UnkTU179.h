@@ -14,3 +14,4 @@ void fn_710015c250(UnkHandle* handle);
 void fn_710015c2d0(UnkEntry_71001cdba4* entry);
 void* fn_710015c450(UnkBoundTarget* target);
 s32 fn_710015c460();
+void fn_710015c420(void* object, u32* w, u32* h);
