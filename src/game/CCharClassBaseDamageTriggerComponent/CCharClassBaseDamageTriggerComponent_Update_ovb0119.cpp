@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassBaseTriggerComponent.h"
+#include "game/CPlayerLifeComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
@@ -84,7 +85,6 @@ struct UnkFan_A4_b74;
 struct UnkRequest;
 struct UnkGooplotRequest_b63a3;
 struct UnkBase_71003cc474;
-void fn_710116a168(void* target, void* key);
 
 // The damage request (0x100 bytes): its source handle at +0x8.
 struct UnkDamageRequest_b0119 {

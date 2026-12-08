@@ -22,6 +22,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU437.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
@@ -665,7 +666,6 @@ void fn_710083ae88(UnkGun_ovb0091* self, bool on) {
     }
 }
 
-void* fn_710034df0c(char* self, const CStrId* id);
 void fn_7100835bd8(void* object, const u64* a, const u64* b, const u64* c, const u64* d, const u64* e,
                    const u64* f, const u64* g);
 

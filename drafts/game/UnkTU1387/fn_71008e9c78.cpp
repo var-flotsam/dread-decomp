@@ -20,7 +20,6 @@ struct UnkVec3_b42 {
 UnkVec3_b42 fn_71008e62b8(const UnkVec3_b42* value, s32 mode);
 
 base::math::Matrix44 fn_7100076e30(const base::math::Matrix44& src);
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 
 extern const base::math::Vector3 g_unk_710164b1cc __attribute__((visibility("hidden")));  // the forward axis
 

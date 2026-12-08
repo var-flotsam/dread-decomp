@@ -5,24 +5,21 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 
-struct UnkCannonSource;
-
 struct UnkCannonShotAim {
     u8 pad_0x0[0x8];
-    UnkCannonSource* field_0x8;
+    const Matrix44* frame;  // 0x8: the frame fn_71004674d8 aims from
     CVector2D* field_0x10;
 };
 
-Matrix44 fn_71004674d8(UnkCannonShotAim* self, UnkCannonSource* source);
-
 bool fn_71004672a8(UnkCannonShotAim* self, f32 value, f32* bestScore, f32* bestValue,
                    Matrix44* bestMatrix) {
-    Matrix44 m = fn_71004674d8(self, self->field_0x8);
+    Matrix44 m = fn_71004674d8(self, *self->frame, value);
     const CVector2D* target = self->field_0x10;
 
     // The translation column, then the x axis column, each projected onto the plane.
