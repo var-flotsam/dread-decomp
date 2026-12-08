@@ -1,5 +1,6 @@
 // Unit 1454: applies a pending turn to a target's matrix (the rotation fn_7100983970 builds), then
 // clears it. Names and layouts are placeholders.
+#include "game/UnkTU54.h"
 #include "types.h"
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
@@ -23,7 +24,6 @@ struct UnkTurnTarget_l98475c {
 };
 
 base::math::Matrix44 fn_7100983970(UnkTurnTarget_l98475c* target, bool flag, f32 turn);
-bool fn_7100076a5c(const base::math::Matrix44* m);
 
 void fn_710098475c(UnkTurnSelf_l98475c* self, void*, void*, UnkTurnTarget_l98475c* target) {
     UnkTurnOwner_l98475c* owner = reinterpret_cast<UnkTurnOwner_l98475c*>(

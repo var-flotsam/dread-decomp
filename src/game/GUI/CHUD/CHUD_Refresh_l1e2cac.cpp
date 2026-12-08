@@ -4,6 +4,7 @@
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
+#include "game/GUI/CHUD.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2553.h"
@@ -27,8 +28,6 @@ struct UnkAeionIdList_ovb0017 {
     UnkAeionIdEntry_ovb0017* data;
     u32 count;
 };
-extern __attribute__((visibility("hidden"))) UnkAeionIdList_ovb0017 g_unk_7172a10040;
-void fn_71011df1b0();
 
 void fn_71011cfd34(char* p0, f32 f0);
 

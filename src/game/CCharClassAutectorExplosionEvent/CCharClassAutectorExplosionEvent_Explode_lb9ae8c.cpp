@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCharClassAttackComponent.h"
+#include "game/CCharClassAutectorAIComponent.h"
 #include "game/CShockWaveComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
@@ -16,9 +17,7 @@ using base::global::CStrId;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_717276aad8;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_717276aae0;
 
-// The Autector's tunable.
-extern UnkTunable g_unk_71726bdb98;
-
+// The Autector's tunable, g_unk_71726bdb98.
 struct UnkAutectorTunable_lb9ae8c : UnkTunable {
     u8 pad_0x8[0x24 - 0x8];
     f32 radius;  // 0x24
@@ -73,7 +72,6 @@ static_assert(__builtin_offsetof(UnkShockWaveDesc_lb9ae8c, name) == 0x1b0, "");
 struct UnkShockWaveDesc_l4697e8;
 
 // Spawns the shock wave described for its owner.
-void fn_71009f51f8(UnkShockWaveDesc_l4697e8* desc, UnkActor* owner);
 
 // Sets the explosion's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_lb9ae8c* desc) {

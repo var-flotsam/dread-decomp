@@ -7,11 +7,11 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2677.h"
+#include "game/lua_bind.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-UnkGuiDisplayObject* fn_710109b870(lua_State* L, int index);
 void fn_7100b00370(UnkGuiDisplayObject* button, CStrId name);
 
 template <const base::reflection::CClass* (*Class)()>

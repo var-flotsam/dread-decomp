@@ -38,9 +38,6 @@ struct UnkTargetCounter_l1e8824 {
 
 extern CStrId g_unk_716e5969b8 __attribute__((visibility("hidden")));
 
-bool fn_71001d206c(UnkRenderTargetA1* target);
-bool fn_71001cb51c(UnkRenderTargetA1* target);
-void fn_71001d44bc(UnkRenderTargetA1* target, void* a);
 void fn_71001e8670(UnkPassOwner_l1e8824* self, UnkRect_l1e8824* rect, bool a, bool b, base::math::Vector3 v,
                    f32 f);
 

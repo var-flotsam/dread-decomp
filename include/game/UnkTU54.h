@@ -34,3 +34,4 @@ base::math::Vector3 fn_710007a450(void* xform, const base::math::Vector3* v);
 base::math::Vector3 RotateVec3ByAngles(const base::math::Vector3& v, const base::math::Vector3& angles);  // `v` rotated by three angles.
 void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 void fn_710007839c(base::math::Matrix44* m);
+bool fn_7100076a5c(const base::math::Matrix44* m);

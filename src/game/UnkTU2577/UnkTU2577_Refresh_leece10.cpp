@@ -13,7 +13,6 @@
 
 struct UnkObj_7100e01680;
 bool fn_7100e01d74(UnkObj_7100e01680* self);
-void fn_7100facf04(UnkSubArea* area, UnkMask mask, bool on);
 
 struct UnkSubAreaRec_leece10 {
     u8 pad_0x0[0x188];

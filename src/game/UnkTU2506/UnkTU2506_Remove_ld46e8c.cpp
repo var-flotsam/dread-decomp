@@ -5,6 +5,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "types.h"
 
@@ -32,8 +33,6 @@ struct UnkColliderSet_ld46e8c {
 };
 static_assert(__builtin_offsetof(UnkColliderSet_ld46e8c, locked) == 0x140, "layout");
 static_assert(__builtin_offsetof(UnkColliderSet_ld46e8c, pending) == 0x178, "layout");
-
-void fn_7100d47038(UnkColliderSet_ld46e8c* self, UnkStruct_7100861148_Collider* group);
 
 using EntryList = base::UnkLinkedList<UnkColliderNode_ld46e8c>;
 
@@ -72,7 +71,8 @@ void fn_7100d46e8c(UnkColliderSet_ld46e8c* self, UnkColliderNode_ld46e8c** handl
         auto* group = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d454fc())
                           ? static_cast<UnkStruct_7100861148_Collider*>(object)
                           : nullptr;
-        fn_7100d47038(self, group);
+        // fn_7100d47038 is declared with fn_7100d46ca0's views of the owner and the collider.
+        fn_7100d47038(reinterpret_cast<UnkTU2506Owner_ld46ca0*>(self), reinterpret_cast<UnkCollider_ld46ca0*>(group));
         if (group->field_0x30)
             fn_7100d5ac50(group->field_0x30, group);
     }

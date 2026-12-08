@@ -6,16 +6,12 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
+#include "game/UnkTU2599.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-namespace env_move {
-struct CEnvironmentData;
-}
-
 void fn_7100f42880(env_move::CEnvironmentData* self);
-void fn_7100f44fd8(env_move::CEnvironmentData* self, env_move::CEnvironmentData* other);
 
 // The 0x3a8-byte environment data the dictionary keeps under a name; built, moved and destroyed out of line.
 struct UnkEnvEntry_lf9c2c0 {

@@ -8,12 +8,10 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"
 #include "game/CComponent.h"
+#include "game/CInputComponent.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
-extern void* g_unk_7101a7a568[];
-extern void* g_unk_7101a7a710[];
-extern char g_unk_7101a7a730[];
 struct UnkInputMap_l8717d4;
 void fn_71008717d4(UnkInputMap_l8717d4* self, const char* key);
 void fn_710086f350(void* self);

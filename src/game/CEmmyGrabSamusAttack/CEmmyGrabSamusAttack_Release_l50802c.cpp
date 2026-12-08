@@ -8,16 +8,13 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU811.h"
+#include "game/behaviortree/CEmmySearchingAction.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
 
 using base::reflection::CClass;
 
 struct UnkEmmyMsgAI_A3_b64;
-
-void fn_710054efb0(UnkEmmyMsgAI_A3_b64* self, u32 kind, f32 value);
-void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
-extern char g_unk_71726df1a0[];
 
 struct UnkEmmyTunable_l50802c {
     u8 pad_0x0[0x59];
