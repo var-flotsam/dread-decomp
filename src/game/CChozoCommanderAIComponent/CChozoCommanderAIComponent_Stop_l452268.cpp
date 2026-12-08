@@ -4,6 +4,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CFXComponent.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -14,8 +15,6 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "types.h"
-
-void fn_710115649c(void* p);
 
 struct UnkChozoStoppable_l452268 {
     void** vtable;

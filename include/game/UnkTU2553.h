@@ -111,3 +111,5 @@ void fn_7100df2dd4(UnkGameManager* self, const base::global::CStrId& a, u8 b1, u
 void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag);
 // A lazily created singleton (0x28 bytes).
 void fn_7100dff93c(UnkGameManager* manager);
+void fn_7100dfef0c(UnkGameManager*);
+void fn_7100e010a0(UnkGameManager* self, u32 value);

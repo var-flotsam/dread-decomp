@@ -25,7 +25,9 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
+#include "game/CLogicShapeComponent.h"
 #include "game/CMinimapData.h"
+#include "game/UnkCentralUnitList.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPart48.h"
 #include "game/UnkTU25.h"
@@ -244,7 +246,6 @@ struct UnkTracker;
 
 struct UnkFreezeRoom_ovb0106;
 struct UnkFreezeList_ovb0106;
-UnkHandleList_b0223* fn_7100914230(UnkRoom_b0223* self);
 UnkHandleList_b0223* fn_7100a26740(UnkRoom_b0223* self);
 void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
 
@@ -334,11 +335,11 @@ void fn_7100e41028(UnkRoom_b0223* self) {
 }
 
 void fn_7100e41268(UnkRoom_b0223* self) {
-    ForEachPlace<0x30, 0x6050, 0x43fa0000, false>(self, fn_7100914230(self), fn_710076238c);
+    ForEachPlace<0x30, 0x6050, 0x43fa0000, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_7100914230()), fn_710076238c);
 }
 
 void fn_7100e41d40(UnkRoom_b0223* self) {
-    ForEachPlace<0x30, 0x6118, 0x43c80000, false>(self, fn_7100914230(self), fn_7100751c60);
+    ForEachPlace<0x30, 0x6118, 0x43c80000, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_7100914230()), fn_7100751c60);
 }
 
 void fn_7100e40a34(UnkRoom_b0223* self) {
