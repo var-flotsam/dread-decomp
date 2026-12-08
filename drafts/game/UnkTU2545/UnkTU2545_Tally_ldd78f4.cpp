@@ -15,7 +15,6 @@
 #include "game/UnkTU32.h"
 #include "game/UnkTU58.h"
 #include "game/sound/CSoundManager.h"
-#include "game/sound/UnkSoundHandle.h"
 #include "types.h"
 
 struct UnkPanel_b0277;
