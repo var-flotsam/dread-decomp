@@ -37,7 +37,9 @@ bool fn_71004d771c(UnkSelf_71004d771c* self, void* a1, void* a2, void* a3, void*
     if (self->owner && self->owner->object) {
         UnkAIComponent_71004d771c* component = self->owner->object->component;
         if (component && fn_710009d50c(component->vf_0x0(), fn_71004cf318()))
-            fn_71004d43dc(component, self->field_0x30);
+            // The component is the boss AI and the object at 0x30 the actor, as fn_71004d43dc reads them.
+            fn_71004d43dc(reinterpret_cast<UnkCooldownXBossAI_l4d43dc*>(component),
+                          static_cast<UnkCooldownActor_l4d43dc*>(self->field_0x30));
     }
     fn_7100232c68(self->field_0x30);
     return fn_7100ac4c04(self, a1, a2, a3, a4, a5);

@@ -5,7 +5,7 @@ address,size,name,name_source,subsystem,status
 0x7100700d58,192,fn_7100700d58,unknown,unknown,O
 0x7100700e18,104,fn_7100700e18,unknown,ai/behaviortree?,O
 0x7100700e80,192,fn_7100700e80,unknown,unknown,O
-0x7100700f40,116,fn_7100700f40,unknown,unknown,U
+0x7100700f40,116,fn_7100700f40,unknown,unknown,m
 0x7100700fc0,140,fn_7100700fc0,unknown,unknown,O
 0x710070104c,196,fn_710070104c,unknown,game/ai?,O
 0x7100701110,56,fn_7100701110,unknown,game/ai?,O
@@ -1095,7 +1095,7 @@ address,size,name,name_source,subsystem,status
 0x710073edd0,120,fn_710073edd0,unknown,game/components?,O
 0x710073ee48,2420,fn_710073ee48,unknown,game/components?,U
 0x710073f7bc,204,fn_710073f7bc,unknown,game/components?,O
-0x710073f888,1568,fn_710073f888,unknown,game/components?,U
+0x710073f888,1568,fn_710073f888,unknown,game/components?,m
 0x710073fea8,2040,fn_710073fea8,unknown,game/components?,U
 0x71007406a0,2408,fn_71007406a0,unknown,game/components?,U
 0x7100741008,156,fn_7100741008,unknown,game/components?,O
@@ -1131,7 +1131,7 @@ address,size,name,name_source,subsystem,status
 0x7100744c80,200,fn_7100744c80,unknown,game/components?,U
 0x7100744d48,20,fn_7100744d48,unknown,game/components?,O
 0x7100744d5c,52,fn_7100744d5c,unknown,game/components?,O
-0x7100744d90,140,fn_7100744d90,unknown,game/components?,U
+0x7100744d90,140,fn_7100744d90,unknown,game/components?,m
 0x7100744e1c,48,fn_7100744e1c,unknown,game/components?,O
 0x7100744e4c,356,fn_7100744e4c,unknown,game/components?,O
 0x7100744fb0,544,fn_7100744fb0,unknown,game/components?,O
@@ -1372,7 +1372,7 @@ address,size,name,name_source,subsystem,status
 0x71007521f8,16,fn_71007521f8,unknown,game/components?,O
 0x7100752208,464,fn_7100752208,unknown,game/components?,O
 0x71007523d8,16,fn_71007523d8,unknown,game/components?,O
-0x71007523e8,964,fn_71007523e8,unknown,game/components?,U
+0x71007523e8,964,fn_71007523e8,unknown,game/components?,O
 0x71007527ac,396,fn_71007527ac,unknown,game/components?,O
 0x7100752938,4,fn_7100752938,unknown,game/components?,O
 0x710075293c,28,fn_710075293c,unknown,game/components?,O
@@ -1833,7 +1833,7 @@ address,size,name,name_source,subsystem,status
 0x7100762c98,20,fn_7100762c98,unknown,game/components?,O
 0x7100762cac,644,fn_7100762cac,unknown,game/components?,O
 0x7100762f30,52,fn_7100762f30,unknown,game/components?,O
-0x7100762f64,948,fn_7100762f64,unknown,game/components?,U
+0x7100762f64,948,fn_7100762f64,unknown,game/components?,O
 0x7100763318,204,CBreakableVignetteComponent_ApplyBrokenStateAndLinkToManager,inferred,game/components?,O
 0x71007633e4,48,fn_71007633e4,unknown,game/components?,O
 0x7100763414,264,CBreakableVignetteComponent_UpdateCheckPlayerInsideShape,inferred,game/components?,O

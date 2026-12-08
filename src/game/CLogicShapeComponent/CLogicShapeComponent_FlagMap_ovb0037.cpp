@@ -16,6 +16,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CActorComponent.h"
+#include "game/CBreakableHintComponent.h"
 #include "game/UnkTU2505.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -30,7 +31,6 @@ using base::global::StringPoolEntry;
 using UnkLogicShapeFlagMap_ovb0037 = base::global::CRntSmallDictionary<CStrId, bool>;
 
 bool* fn_7100916c9c(UnkLogicShapeFlagMap_ovb0037* self, bool* it);
-void fn_71007531f8(UnkLogicShapeFlagMap_ovb0037* self, u32 capacity);
 
 void fn_7100916418(UnkLogicShapeFlagMap_ovb0037* self, const CStrId* key) {
     bool* it = self->Find(*key);

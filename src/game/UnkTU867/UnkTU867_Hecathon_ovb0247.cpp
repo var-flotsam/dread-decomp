@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CHecathonAIComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -18,8 +19,6 @@ struct UnkHecathonComponent_b0247 {
     u8 pad_0x147a0[0x60];
 };
 static_assert(__builtin_offsetof(UnkHecathonComponent_b0247, field_0x1479c) == 0x1479c, "layout");
-
-void fn_71005ab918(UnkHecathonComponent_b0247* component);
 
 static inline bool InRange(UnkHecathonComponent_b0247& component, f32 distance, f32 radius) {
     return (distance < radius) | (component.field_0x1479c == -1.0f);
@@ -57,7 +56,8 @@ void fn_71005aca7c(UnkActorList_b0247* self, UnkActor* origin, f32 radius) {
                 f32 dy = a2.y - b2.y;
                 f32 distance = sqrtf(dx * dx + dy * dy);
                 if (InRange(*component, distance, radius))
-                    fn_71005ab918(component);
+                    // The same component, in the attack functions' layout.
+                    fn_71005ab918(reinterpret_cast<UnkHecathonAI_b60*>(component));
             }
         }
     }

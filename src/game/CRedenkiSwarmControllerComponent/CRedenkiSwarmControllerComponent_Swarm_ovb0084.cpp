@@ -250,8 +250,6 @@ struct UnkRedenkiCtrl_Members_ovb0084 {
     UnkRedenkiData_Members_ovb0084* data;  // 0xe8
 };
 
-void fn_710073f888(UnkRedenkiCtrl_Members_ovb0084* self);
-
 void fn_71006503ac(UnkRedenkiCtrl_Members_ovb0084* self) {
     fn_710074c304(reinterpret_cast<UnkSwarmList_A5_b65*>(self));
     for (s32 i = 0; i < self->data->list->count; i++) {
@@ -265,7 +263,8 @@ void fn_71006503ac(UnkRedenkiCtrl_Members_ovb0084* self) {
                 fn_7100655280(reinterpret_cast<UnkRedenkiController_b55*>(self), reinterpret_cast<UnkTarget*>(member));
         }
     }
-    fn_710073f888(self);
+    // The Redenki controller is a flocking swarm controller.
+    fn_710073f888(reinterpret_cast<UnkFlockingSwarmController*>(self));
 }
 
 // ---- fn_7100652288: the start: ids at +0x318/+0x534/+0x538 from the tuning, then a path from the swarm's position
@@ -448,10 +447,6 @@ struct UnkRedenkiCheck_ovb0084 {
         return reinterpret_cast<UnkRedenkiCheckArea_ovb0084* (*)(UnkRedenkiCheck_ovb0084*)>(vtable[slot / 8])(this);
     }
 };
-
-struct UnkRedenkiSwarm_ovb0084;
-bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, CVector2D* from, CVector2D* to, UnkRedenkiScratch_ovb0084* scratch,
-                   bool flag);
 
 bool fn_7100655390(UnkRedenkiCheck_ovb0084* self, CVector2D* point, bool flag) {
     UnkRedenkiPlayerState_ovb0084* player =
@@ -752,9 +747,6 @@ struct UnkRedenkiPath_ovb0084 {
     virtual UnkRedenkiPathPoint_ovb0084* Point(u32 i);  // 0x30
 };
 
-struct UnkRedenkiSwarm_ovb0084;
-bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, CVector2D* from, CVector2D* to, UnkRedenkiScratch_ovb0084* scratch,
-                   bool flag);
 void CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(UnkRedenkiSwarm_ovb0084* self, u32 index, UnkRedenkiPath_ovb0084* path);
 
 bool fn_7100658310(UnkRedenkiSwarm_ovb0084* self, UnkRedenkiPath_ovb0084* path, const CVector3D* target, bool flag) {

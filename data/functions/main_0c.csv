@@ -4202,13 +4202,13 @@ address,size,name,name_source,subsystem,status
 0x7100c7d990,2324,fn_7100c7d990,unknown,unknown,O
 0x7100c7e2a4,44,fn_7100c7e2a4,unknown,engine/reflection?,O
 0x7100c7e2d0,2324,fn_7100c7e2d0,unknown,unknown,O
-0x7100c7ebe4,364,fn_7100c7ebe4,unknown,engine/reflection?,U
+0x7100c7ebe4,364,fn_7100c7ebe4,unknown,engine/reflection?,O
 0x7100c7ed50,12,fn_7100c7ed50,unknown,unknown,O
 0x7100c7ed60,140,fn_7100c7ed60,unknown,unknown,O
-0x7100c7edec,688,fn_7100c7edec,unknown,engine/reflection?,U
+0x7100c7edec,688,fn_7100c7edec,unknown,engine/reflection?,m
 0x7100c7f0a0,12,fn_7100c7f0a0,unknown,unknown,O
 0x7100c7f0b0,140,fn_7100c7f0b0,unknown,unknown,O
-0x7100c7f13c,672,fn_7100c7f13c,unknown,engine/reflection?,U
+0x7100c7f13c,672,fn_7100c7f13c,unknown,engine/reflection?,m
 0x7100c7f3e0,12,fn_7100c7f3e0,unknown,unknown,O
 0x7100c7f3f0,140,fn_7100c7f3f0,unknown,unknown,O
 0x7100c7f480,140,fn_7100c7f480,unknown,unknown,O

@@ -1494,7 +1494,7 @@ address,size,name,name_source,subsystem,status
 0x7101164df4,4,fn_7101164df4,unknown,game/player?,O
 0x7101164df8,72,fn_7101164df8,unknown,game/player?,O
 0x7101164e40,204,fn_7101164e40,unknown,game/player?,O
-0x7101164f0c,628,fn_7101164f0c,unknown,game/player?,U
+0x7101164f0c,628,fn_7101164f0c,unknown,game/player?,O
 0x7101165180,1568,fn_7101165180,unknown,game/player?,O
 0x71011657a0,164,fn_71011657a0,unknown,game/player?,O
 0x7101165844,100,fn_7101165844,unknown,game/player?,O
@@ -1512,7 +1512,7 @@ address,size,name,name_source,subsystem,status
 0x7101166c6c,1748,fn_7101166c6c,unknown,game/player?,U
 0x7101167340,8,fn_7101167340,unknown,game/player?,O
 0x7101167348,1956,fn_7101167348,unknown,game/player?,U
-0x7101167aec,692,fn_7101167aec,unknown,game/player?,U
+0x7101167aec,692,fn_7101167aec,unknown,game/player?,O
 0x7101167da0,68,fn_7101167da0,unknown,game/player?,O
 0x7101167de4,116,fn_7101167de4,unknown,game/player?,O
 0x7101167e58,5556,fn_7101167e58,unknown,game/player?,U
@@ -1683,7 +1683,7 @@ address,size,name,name_source,subsystem,status
 0x710117152c,164,fn_710117152c,unknown,game/components?,O
 0x71011715d0,1080,fn_71011715d0,unknown,game/components?,U
 0x7101171a08,1476,fn_7101171a08,unknown,game/components?,U
-0x7101171fcc,1944,fn_7101171fcc,unknown,game/components?,U
+0x7101171fcc,1944,fn_7101171fcc,unknown,game/components?,m
 0x7101172764,28,fn_7101172764,unknown,game/components?,O
 0x7101172780,28,fn_7101172780,unknown,game/components?,O
 0x710117279c,76,fn_710117279c,unknown,game/components?,O
@@ -2063,7 +2063,7 @@ address,size,name,name_source,subsystem,status
 0x710118b384,260,fn_710118b384,unknown,unknown,O
 0x710118b488,1556,fn_710118b488,unknown,unknown,U
 0x710118ba9c,700,fn_710118ba9c,unknown,audio?,O
-0x710118bd58,504,fn_710118bd58,unknown,unknown,U
+0x710118bd58,504,fn_710118bd58,unknown,unknown,O
 0x710118bf50,2128,fn_710118bf50,unknown,unknown,U
 0x710118c7a0,1628,fn_710118c7a0,unknown,unknown,U
 0x710118cdfc,1292,fn_710118cdfc,unknown,unknown,O
@@ -3778,7 +3778,7 @@ address,size,name,name_source,subsystem,status
 0x71011eec60,16,fn_71011eec60,unknown,gui?,O
 0x71011eec70,352,fn_71011eec70,unknown,gui?,O
 0x71011eedd0,292,CLabel_GetVisibleLineCount,inferred,gui?,O
-0x71011eeef4,468,fn_71011eeef4,unknown,gui?,U
+0x71011eeef4,468,fn_71011eeef4,unknown,gui?,O
 0x71011ef0c8,156,fn_71011ef0c8,unknown,gui?,O
 0x71011ef164,388,fn_71011ef164,unknown,gui?,O
 0x71011ef2e8,156,fn_71011ef2e8,unknown,gui?,O

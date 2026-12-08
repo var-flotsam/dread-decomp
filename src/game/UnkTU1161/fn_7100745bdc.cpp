@@ -2,10 +2,10 @@
 // sub-object at +0xe8 reset (fn_710074580c), and the entries of the list at +0xb8 (count at +0xc0)
 // released one by one. Names and layouts are placeholders.
 #include "game/UnkTU1159.h"
+#include "game/UnkTU1160.h"
 #include "types.h"
 
 struct UnkEntryList_b0202;
-void fn_710074580c(void* sub);
 UnkUnit2560Element** fn_7100745c5c(UnkEntryList_b0202* list, u32 index);
 
 struct UnkEntryList_b0202 {

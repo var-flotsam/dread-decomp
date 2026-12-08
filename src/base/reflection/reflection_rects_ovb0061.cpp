@@ -80,8 +80,6 @@ struct UnkRectEntries_ovb0061 {
     }
 };
 
-void fn_7100204460(UnkRectEntries_ovb0061* self, const UnkRectEntry_ovb0061* value);
-
 // Resizes to n entries, default-constructing the new ones.
 void fn_71002056f0(UnkRectEntries_ovb0061* self, u32 n) {
     if (self->capacity < n)

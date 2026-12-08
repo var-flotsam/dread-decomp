@@ -12,3 +12,5 @@ void ExtendBoundingBoxToContainPoint(UnkBounded* self, const void* point);  // G
 void fn_7100215e1c(UnkPoolBox* self);
 // The box's base constructor.
 void fn_7100215dcc(UnkPoolBox* self, const base::math::Vector3* min, const base::math::Vector3* max);
+// The box's centre.
+base::math::Vector3 fn_7100215ef4(UnkPoolBox* self);

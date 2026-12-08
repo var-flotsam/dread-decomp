@@ -20,6 +20,9 @@ bool fn_7101173964(void* self);
 extern void* g_unk_7101cb46a0[];
 bool fn_71011735e8(UnkEntity* entity, const void* key, base::math::Matrix44* out, u32 flags);
 void fn_7101171a08(UnkModelUpdater_ovb0032* self, const void* path, const base::global::CRntString* extra);
+namespace unk_prop { struct UnkProp; }
+// The component's property handler (the multi-model updater's handler passes the keys it does not take).
+u32 fn_7101171fcc(UnkModelUpdater_ovb0032* self, unk_prop::UnkProp* p);
 extern void* g_unk_7101cb4508[];
 char* fn_71011729a8(char* p0);
 bool fn_7101173914(char* p0, char* p1);

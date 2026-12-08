@@ -191,7 +191,7 @@ void fn_7100428af4(UnkBurstStart_ovb0135* self) {
     UnkBurstParams_ovb0135 params;
     fn_71006f4b0c(self->owner->navigation, &params, 0);
     f32 time = reinterpret_cast<const UnkTunableView_7100428af4*>(&g_unk_71726c56e8)->field_0x2c;
-    fn_7100426de4(self, 0, 1.0f, time, time);
+    fn_7100426de4(self, false, 1.0f, time, time);
     self->field_0x6c = 0;
 }
 
