@@ -86,7 +86,7 @@ struct UnkMovieVideoThread_b50 {
     UnkMovieVideoStreamNx2_b50* field_0x1f0;
 };
 
-void fn_7100226b70(UnkMovieVideoStreamNx2_b50* self);
+s32 fn_7100226b70(UnkMovieVideoStreamNx2_b50* self);
 void fn_71000810c0(s64 microseconds);
 
 // The decode loop: until the state is 3, decodes (unless bit 2 of +0x40 is set) and sleeps for the
