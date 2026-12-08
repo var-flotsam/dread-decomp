@@ -5971,7 +5971,7 @@ address,size,name,name_source,subsystem,status
 0x7100cc60dc,348,fn_7100cc60dc,unknown,game/characters?,O
 0x7100cc6238,196,fn_7100cc6238,unknown,game/characters?,O
 0x7100cc62fc,36,fn_7100cc62fc,unknown,game/characters?,O
-0x7100cc6320,292,fn_7100cc6320,unknown,game/characters?,U
+0x7100cc6320,292,fn_7100cc6320,unknown,game/characters?,m
 0x7100cc6444,28,fn_7100cc6444,unknown,game/characters?,O
 0x7100cc6460,8,fn_7100cc6460,unknown,game/characters?,O
 0x7100cc6468,12,CCharClassLogicSoundEvent::refl_Equals,reflection,game/characters,O
