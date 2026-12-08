@@ -4,6 +4,7 @@
 #include "base/UnkAim.h"
 #include "base/global/CStrId.h"
 #include "game/CFrozenComponent.h"
+#include "game/CObsydomithonAIComponent.h"
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -14,8 +15,6 @@
 using base::global::CStrId;
 
 extern "C" f32 atan2f(f32 y, f32 x);
-extern CStrId g_unk_71726f9428 __attribute__((visibility("hidden")));
-extern f32 g_unk_71726f9404;
 
 struct UnkObsyTunable_l62e3bc {
     u8 pad_0x0[0x24];

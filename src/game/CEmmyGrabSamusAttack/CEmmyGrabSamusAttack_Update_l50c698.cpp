@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CEmmyGrabSamusAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -101,7 +102,6 @@ struct UnkEmmyAI_b61;
 void CEmmyGrabSamusAttack_UpdateEffectsFromCountdown(UnkGrabSm_b61* self);
 void fn_7100507a28(UnkGrabAttack_b58a3* self);
 void fn_710116a160(UnkGrabPart_l50c698* self, const CStrId* id, f32 value);
-extern CStrId g_unk_71726de5c8 __attribute__((visibility("hidden")));
 
 void fn_710050c698(UnkGrabHold_l50c698* self, f32 dt) {
     if (!self->holding) {

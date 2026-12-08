@@ -4,6 +4,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
+#include "game/CCharClassBaseTriggerComponent.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -11,7 +12,6 @@
 struct UnkMat4f;
 struct UnkSteamJet_ovb0008;
 
-void fn_7100a48fe0(void* self, f32 angle, f32 a, f32 b, const base::math::CVector2D* dir);
 __attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164af38;
 
 struct UnkSteamJetBoxOwner_l89f390 {

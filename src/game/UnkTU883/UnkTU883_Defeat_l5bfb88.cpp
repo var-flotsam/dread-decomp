@@ -16,13 +16,13 @@
 #include "game/UnkTU2562.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU341.h"
+#include "game/UnkTU437.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-void fn_710034f8d8(void*);
 void fn_7100e2e78c(void* self_, bool flag);
 char* fn_71005c4824(char* p0, char* p1, char* p2);
 

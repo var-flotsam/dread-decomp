@@ -1,0 +1,9 @@
+#pragma once
+
+// CObsydomithonAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 948,
+// 0x710062c518-0x7100630144). One declaration per symbol: include this instead of declaring one.
+// Names and layouts are placeholders.
+#include "base/global/CStrId.h"
+#include "types.h"
+extern f32 g_unk_71726f9404;
+extern base::global::CStrId g_unk_71726f9428 __attribute__((visibility("hidden")));

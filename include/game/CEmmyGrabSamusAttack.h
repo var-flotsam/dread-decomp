@@ -3,6 +3,7 @@
 // CEmmyGrabSamusAttack: functions and globals of this translation unit that other files use (tools/tu_map.py unit 800,
 // 0x7100504d5c-0x7100511964). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkColorIn_710050f26c;
@@ -34,3 +35,4 @@ extern UnkGrabInputArg_b61 g_unk_71726de5d0 __attribute__((visibility("hidden"))
 extern void* g_unk_7101a479c8[];
 // Builds an array of four inline strings in `storage` and copies up to four of `strs` into it.
 void fn_7100505000(void* storage, const UnkInlineStr50* strs, u64 count);
+extern base::global::CStrId g_unk_71726de5c8 __attribute__((visibility("hidden")));
