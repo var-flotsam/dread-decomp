@@ -6,6 +6,9 @@
 #include <cstddef>
 
 #include "reflected/base/core/CAsset.h"
+#include "base/IBuffer.h"
+#include "base/animation/AnimationFile.h"
+#include "base/animation/AnimationTrack.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -26,7 +29,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimationResource() override;
-    u8 pad_0x58[0x18];
+    std::unique_ptr<base::IBuffer> file_buffer;  // 0x58: the buffer the .bcskla file was loaded into, which the resource owns (the name is inferred)
+    base::animation::AnimationFile* animation;  // 0x60: the contents of the loaded .bcskla file: its header and its tracks (the name is inferred)
+    base::animation::AnimationTrack* root_motion_track;  // 0x68: the file's DC_RootMotion track, the motion of the animated object as a whole rather than of one bone (the name is inferred)
 };
 }  // namespace base::animation
 static_assert(sizeof(base::animation::CAnimationResource) == 0x70, "base::animation::CAnimationResource size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(base::animation::CAnimationResource, file_buffer) == 0x58, "base::animation::CAnimationResource::file_buffer");
+static_assert(offsetof(base::animation::CAnimationResource, animation) == 0x60, "base::animation::CAnimationResource::animation");
+static_assert(offsetof(base::animation::CAnimationResource, root_motion_track) == 0x68, "base::animation::CAnimationResource::root_motion_track");
+#pragma GCC diagnostic pop

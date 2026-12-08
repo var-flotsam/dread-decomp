@@ -14,8 +14,11 @@ source no longer agrees: the header is gone, does not define the class's block i
 does not declare a member of that name directly (renamed, or removed), or the comment directly above the member
 does not say "Documented unknown". It also fails when any source under src/, include/, drafts/ or lib/ (its
 submodules when checked out) defines another type with a listed class's short name, defines the class outside
-its listed header, aliases the name or uses it as a template parameter, or declares it ahead in another
-namespace: the rule ties names by what a text shows, so the tree must hold one type of that name. And it pins
+its listed header or twice in it, aliases the name or uses it as a template parameter, or declares it ahead in
+another namespace: the rule ties names by what a text shows, so the tree must hold one type of that name in
+reach of the class's own scope. A class matches its row by its qualified name: another class of the short name
+strictly inside the row's scope (a class or namespace there holds it, as `CCutSceneDef::CActorDef` beside
+`CActorDef`) is a different class, not a clash, unless a `using` brings it into a scope. And it pins
 the uses through a variable: it fails, naming the file and line, where the variable rule would tie a use in a
 file the row's `uses` column does not list, and on a listed file that no longer has such a use (stale), so a new
 use, true or false, waits for a person to check the variable's type and add the file. It fails, too, on an

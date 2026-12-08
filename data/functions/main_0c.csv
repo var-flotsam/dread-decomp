@@ -654,7 +654,7 @@ address,size,name,name_source,subsystem,status
 0x7100c12908,380,fn_7100c12908,unknown,game/characters?,O
 0x7100c12a84,344,fn_7100c12a84,unknown,game/characters?,O
 0x7100c12bdc,36,fn_7100c12bdc,unknown,game/characters?,O
-0x7100c12c00,784,fn_7100c12c00,unknown,game/characters?,U
+0x7100c12c00,784,fn_7100c12c00,unknown,game/characters?,O
 0x7100c12f10,28,CCharClassCooldownXBossDamageShapesTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100c12f2c,12,CCharClassCooldownXBossDamageShapesTrack::refl_Equals,reflection,game/characters,O
 0x7100c12f38,8,CCharClassCooldownXBossDamageShapesTrack::refl_Hash,reflection,game/characters,O

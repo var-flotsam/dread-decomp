@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+namespace base { struct IBuffer; }
+
 namespace base::res {
 class CRes : public base::core::CAsset {
 public:
@@ -23,7 +25,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRes() override;
-    u8 pad_0x58[0x18];
+    base::IBuffer* buffer;  // 0x58: the buffer holding the loaded file's contents, from the device that read it (the name is inferred; the type is the buffer interface base/IBuffer.h declares, which base::HeapBuffer and the other devices' buffers implement)
+    u32 alloc_flags;  // 0x60: the allocation flags the file's buffer is allocated with (the name is inferred, as base::global::CRntFile's `alloc_flags`)
+    u64 size;  // 0x68: the size in bytes of what the resource holds: the file's contents, or what the render resource builds from them (the name is inferred)
 };
 }  // namespace base::res
 static_assert(sizeof(base::res::CRes) == 0x70, "base::res::CRes size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(base::res::CRes, buffer) == 0x58, "base::res::CRes::buffer");
+static_assert(offsetof(base::res::CRes, alloc_flags) == 0x60, "base::res::CRes::alloc_flags");
+static_assert(offsetof(base::res::CRes, size) == 0x68, "base::res::CRes::size");
+#pragma GCC diagnostic pop

@@ -51,7 +51,7 @@ before vendoring anything.
 
 | Project | Version | Used for | License |
 |---|---|---|---|
-| [randovania/mercury-engine-data-structures](https://github.com/randovania/mercury-engine-data-structures) (MEDS) | 0.36.2 (PyPI) | Dread type names and hierarchy, property names, `files.toc` / `.pkg` parsing, asset-ID hashing | MIT |
+| [randovania/mercury-engine-data-structures](https://github.com/randovania/mercury-engine-data-structures) (MEDS) | 0.36.2 (PyPI) | Dread type names and hierarchy, property names, `files.toc` / `.pkg` parsing, asset-ID hashing, the `.bcskla` layout | MIT |
 | [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | 12.1.4 (release zip, SHA-256 checked) | Headless auto-analysis and exports; its AArch64 SLEIGH specification gives the raw P-code the semantic-lift oracle executes (`tools/ghidra/pcode.py`, `tools/pcode_emu.py`) | Apache-2.0 |
 | PyGhidra | 3.1.0 (wheel bundled with Ghidra, installed offline) | Driving Ghidra from Python | Apache-2.0 |
 | [llvm/llvm-project](https://github.com/llvm/llvm-project) | 23.1.3 (winget; `llvm-readobj`, `llvm-objdump`, `llvm-cxxfilt`) | Inspection and demangling | Apache-2.0 with LLVM exception |

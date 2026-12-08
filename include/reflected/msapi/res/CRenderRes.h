@@ -23,7 +23,17 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRenderRes() override;
-    u8 pad_0x70[0x20];
+    void* object;  // 0x70: the object the resource's file is built into, of the class object_kind names; void* because the nine kinds share no base (the name is inferred)
+    s32 object_kind;  // 0x78: which kind of object `object` is, from the file's magic (the name is inferred)
+    void* unpacked;  // 0x80: the texture file's contents unpacked from gzip, while the load builds the texture from them (the name is inferred)
+    u64 unpacked_size;  // 0x88: the size in bytes of `unpacked` (the name is inferred)
 };
 }  // namespace msapi::res
 static_assert(sizeof(msapi::res::CRenderRes) == 0x90, "msapi::res::CRenderRes size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(msapi::res::CRenderRes, object) == 0x70, "msapi::res::CRenderRes::object");
+static_assert(offsetof(msapi::res::CRenderRes, object_kind) == 0x78, "msapi::res::CRenderRes::object_kind");
+static_assert(offsetof(msapi::res::CRenderRes, unpacked) == 0x80, "msapi::res::CRenderRes::unpacked");
+static_assert(offsetof(msapi::res::CRenderRes, unpacked_size) == 0x88, "msapi::res::CRenderRes::unpacked_size");
+#pragma GCC diagnostic pop

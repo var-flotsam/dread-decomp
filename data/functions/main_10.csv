@@ -3883,7 +3883,7 @@ address,size,name,name_source,subsystem,status
 0x71010befa0,28,fn_71010befa0,unknown,unknown,O
 0x71010befc0,28,fn_71010befc0,unknown,unknown,O
 0x71010befe0,620,fn_71010befe0,unknown,unknown,U
-0x71010bf250,428,fn_71010bf250,unknown,script/bindings?,U
+0x71010bf250,428,fn_71010bf250,unknown,script/bindings?,O
 0x71010bf400,768,fn_71010bf400,unknown,unknown,m
 0x71010bf700,1748,fn_71010bf700,unknown,script/bindings?,U
 0x71010bfde0,1164,fn_71010bfde0,unknown,script/bindings?,U

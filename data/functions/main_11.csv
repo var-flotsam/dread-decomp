@@ -1181,7 +1181,7 @@ address,size,name,name_source,subsystem,status
 0x710114be28,388,CPositionalSoundComponent_PickRandomSoundPath,inferred,game/components?,O
 0x710114bfac,188,fn_710114bfac,unknown,game/components?,m
 0x710114c068,1456,fn_710114c068,unknown,game/components?,U
-0x710114c618,608,fn_710114c618,unknown,game/components?,U
+0x710114c618,608,fn_710114c618,unknown,game/components?,O
 0x710114c878,984,CPositionalSoundComponent_ReadProperty,inferred,game/components?,O
 0x710114cc50,128,fn_710114cc50,unknown,game/components?,O
 0x710114ccd0,132,fn_710114ccd0,unknown,game/components?,U
@@ -3854,7 +3854,7 @@ address,size,name,name_source,subsystem,status
 0x71011f3cfc,236,fn_71011f3cfc,unknown,gui?,O
 0x71011f3de8,36,fn_71011f3de8,unknown,gui?,O
 0x71011f3e0c,380,CModel3D_ResetDefaultsWithCustomCharClass,inferred,gui?,O
-0x71011f3f88,740,fn_71011f3f88,unknown,gui?,U
+0x71011f3f88,740,fn_71011f3f88,unknown,gui?,O
 0x71011f426c,228,fn_71011f426c,unknown,gui?,O
 0x71011f4350,576,fn_71011f4350,unknown,gui?,O
 0x71011f4590,272,CModel3D_CreateEntityByCharClassId,inferred,gui?,O
