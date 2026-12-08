@@ -535,6 +535,204 @@ class Symbolic(unittest.TestCase):
         self.assertFalse(symbolic.prove(code(a), code(b), args=X0X1X2)[0])
 
 
+# The loop-header rule (tools/dread/symbolic.py, the comment above LOOP_RUNS): two loops that keep two values in
+# swapped registers all the way round. In each original below i (the index) and s (a sum) both start at 0, so on
+# entry either register of ours holds what either of the original's does, and the proof as it chooses a
+# renaming keeps a wrong one; ours swaps them. Written for this test; `bl` to a far address stands for a call.
+#   SUM:   mov x8, xzr; mov x9, xzr; 1: ldr w10, [x0, x8, lsl #2]; add x8, x8, #1; add x9, x9, x10;
+#          cmp x8, x1; b.ne 1b; mov x0, x9; ret   (ours: x8 and x9 swapped, the two adds in the other order)
+SUM_A = [0xaa1f03e8, 0xaa1f03e9, 0xb868780a, 0x91000508, 0x8b0a0129, 0xeb01011f, 0x54ffff81, 0xaa0903e0, RET]
+SUM_B = [0xaa1f03e9, 0xaa1f03e8, 0xb869780a, 0x8b0a0108, 0x91000529, 0xeb01013f, 0x54ffff81, 0xaa0803e0, RET]
+#   the same, the header a block of its own that reads neither: 1: ldr w10, [x2]; cbz w10, 2f; ldr w10, [x0, i,
+#   lsl #2]; add s, s, x10; 2: add i, i, #1; cmp i, x1; b.ne 1b; mov x0, s; ret
+MULTI_A = [0xaa1f03e8, 0xaa1f03e9, 0xb940004a, 0x3400006a, 0xb868780a, 0x8b0a0129, 0x91000508, 0xeb01011f,
+           0x54ffff41, 0xaa0903e0, RET]
+MULTI_B = [0xaa1f03e9, 0xaa1f03e8, 0xb940004a, 0x3400006a, 0xb869780a, 0x8b0a0108, 0x91000529, 0xeb01013f,
+           0x54ffff41, 0xaa0803e0, RET]
+#   a call in the loop, i in x19 and s in x20 (callee-saved), the count in x21: frame; mov x21, x0; mov x19, xzr;
+#   mov x20, xzr; 1: mov x0, x19; bl f; add x20, x20, x0; add x19, x19, #1; cmp x19, x21; b.ne 1b; mov x0, x20;
+#   restore; ret   (ours: x19 and x20 swapped in the loop)
+CALL_A = [0xa9bd7bfd, 0xf9000bf5, 0xa9024ff4, 0x910003fd, 0xaa0003f5, 0xaa1f03f3, 0xaa1f03f4, 0xaa1303e0,
+          0x94004000, 0x8b000294, 0x91000673, 0xeb15027f, 0x54ffff61, 0xaa1403e0, 0xa9424ff4, 0xf9400bf5,
+          0xa8c37bfd, RET]
+CALL_B = [0xa9bd7bfd, 0xf9000bf5, 0xa9024ff4, 0x910003fd, 0xaa0003f5, 0xaa1f03f4, 0xaa1f03f3, 0xaa1403e0,
+          0x94004000, 0x8b000273, 0x91000694, 0xeb15029f, 0x54ffff61, 0xaa1303e0, 0xa9424ff4, 0xf9400bf5,
+          0xa8c37bfd, RET]
+#   two back edges: 1: ldr w10, [x0, i, lsl #2]; add i, i, #1; cbz w10, 2f; add s, s, x10; cmp i, x1; b.ne 1b;
+#   b 3f; 2: add s, s, #7; cmp i, x1; b.ne 1b; 3: mov x0, s; ret
+TWO_A = [0xaa1f03e8, 0xaa1f03e9, 0xb868780a, 0x91000508, 0x340000aa, 0x8b0a0129, 0xeb01011f, 0x54ffff61,
+         0x14000004, 0x91001d29, 0xeb01011f, 0x54fffee1, 0xaa0903e0, RET]
+TWO_B = [0xaa1f03e9, 0xaa1f03e8, 0xb869780a, 0x91000529, 0x340000aa, 0x8b0a0108, 0xeb01013f, 0x54ffff61,
+         0x14000004, 0x91001d08, 0xeb01013f, 0x54fffee1, 0xaa0803e0, RET]
+#   nested loops: 1: mov x11, xzr; 2: ldr w10, [x0, x11, lsl #2]; add s, s, x10; add x11, x11, #1; cmp x11, x2;
+#   b.ne 2b; add i, i, #1; cmp i, x1; b.ne 1b; mov x0, s; ret
+NEST_A = [0xaa1f03e8, 0xaa1f03e9, 0xaa1f03eb, 0xb86b780a, 0x8b0a0129, 0x9100056b, 0xeb02017f, 0x54ffff81,
+          0x91000508, 0xeb01011f, 0x54ffff01, 0xaa0903e0, RET]
+NEST_B = [0xaa1f03e9, 0xaa1f03e8, 0xaa1f03eb, 0xb86b780a, 0x8b0a0108, 0x9100056b, 0xeb02017f, 0x54ffff81,
+          0x91000529, 0xeb01013f, 0x54ffff01, 0xaa0803e0, RET]
+#   two exits: 1: ldr w10, [x0, i, lsl #2]; cbz w10, 2f; add i, i, #1; add s, s, x10; cmp i, x1; b.ne 1b;
+#   2: mov x0, s; ret
+EXITS_A = [0xaa1f03e8, 0xaa1f03e9, 0xb868780a, 0x340000aa, 0x91000508, 0x8b0a0129, 0xeb01011f, 0x54ffff61,
+           0xaa0903e0, RET]
+EXITS_B = [0xaa1f03e9, 0xaa1f03e8, 0xb869780a, 0x340000aa, 0x91000529, 0x8b0a0108, 0xeb01013f, 0x54ffff61,
+           0xaa0803e0, RET]
+A2 = {"results": [("x", 0)], "args": [("x", 0), ("x", 1)]}
+A4 = {"results": [("x", 0)], "args": [("x", 0), ("x", 1), ("x", 2), ("x", 3)]}
+A1 = {"results": [("x", 0)], "args": [("x", 0)]}
+LOOP_HEADERS = [
+    # --- a consistent swap: proved
+    ("the plain swap", SUM_A, SUM_B, True, A2),
+    ("the swap, the header a block that reads neither", MULTI_A, MULTI_B, True, A4),
+    ("the swap with a call in the loop (callee-saved registers)", CALL_A, CALL_B, True, A1),
+    ("the swap kept on two back edges", TWO_A, TWO_B, True, A2),
+    ("the swap kept in nested loops", NEST_A, NEST_B, True, A4),
+    ("the swap kept on two exits", EXITS_A, EXITS_B, True, A2),
+    # --- refused
+    # (a) swapped consistently in the body, wrong on entry: the original's s starts at x2, ours's i does
+    ("(a) the renaming wrong on entry", [0xaa1f03e8, 0xaa0203e9] + SUM_A[2:], [0xaa0203e9, 0xaa1f03e8] + SUM_B[2:],
+     False, A4),
+    # (b) ours right on entry and in the first pass, then i and s change registers on the back edge: add x11,
+    #     x8, #1; add x8, x9, x10; mov x9, x11; cmp x9, x1
+    ("(b) the roles swapped on the back edge in ours only", SUM_A,
+     [0xaa1f03e8, 0xaa1f03e9, 0xb868780a, 0x9100050b, 0x8b0a0128, 0xaa0b03e9, 0xeb01013f, 0x54ffff61, 0xaa0803e0,
+      RET], False, A2),
+    # (c) two back edges, ours swapped on one and not on the other (the second latch: add x10, x8, #7; mov x8, x9;
+    #     mov x9, x10; cmp x8, x1; b.ne 1b; then the exit swaps them back)
+    ("(c) two back edges whose renamings conflict", TWO_A,
+     [0xaa1f03e9, 0xaa1f03e8, 0xb869780a, 0x91000529, 0x340000aa, 0x8b0a0108, 0xeb01013f, 0x54ffff61, 0x14000008,
+      0x91001d0a, 0xaa0903e8, 0xaa0a03e9, 0xeb01011f, 0x54fffea1, 0xaa0803e9, 0xaa0a03e8, 0xaa0803e0, RET],
+     False, A2),
+    # (c) nested loops: ours swaps i and s on each pass of the inner loop (add x12, x8, x10; mov x8, x9;
+    #     mov x9, x12)
+    ("(c) nested loops whose renamings conflict", NEST_A,
+     [0xaa1f03e9, 0xaa1f03e8, 0xaa1f03eb, 0xb86b780a, 0x8b0a010c, 0xaa0903e8, 0xaa0c03e9, 0x9100056b, 0xeb02017f,
+      0x54ffff41, 0x91000529, 0xeb01013f, 0x54fffec1, 0xaa0803e0, RET], False, A4),
+    # (d) the original keeps i and j = 2i (ldr w10, [x0, x8, lsl #2]; str w10, [x3, x9, lsl #2]; add x8, x8, #1;
+    #     add x9, x9, #2), ours one register for both: only a map of two registers onto one would do
+    ("(d) two of the original's registers onto one of ours",
+     [0xaa1f03e8, 0xaa1f03e9, 0xb868780a, 0xb829786a, 0x91000508, 0x91000929, 0xeb01011f, 0x54ffff61, RET],
+     [0xaa1f03e8, 0xb868780a, 0xb828786a, 0x91000508, 0xeb01011f, 0x54ffff81, RET], False, A4),
+    # (e) swapped right in the loop, but ours returns its i
+    ("(e) the other value live out after the loop", SUM_A, SUM_B[:7] + [0xaa0903e0, RET], False, A2),
+    # (f) as the call's swap, ours's s kept in x9 (caller-saved) across the call: nothing of ours carries it round
+    ("(f) a caller-saved register of ours across the call", CALL_A,
+     CALL_B[:6] + [0xaa1f03e9] + CALL_B[7:9] + [0x8b000129] + CALL_B[10:13] + [0xaa0903e0] + CALL_B[14:],
+     False, A1),
+    # (f) ours's i in x9 (caller-saved), read before the call and counted on after it (mov x0, x9; bl f; add x20,
+    #     x20, x0; add x9, x9, #1): x19 to x9 is a bijection on entry, and the call breaks it
+    ("(f) a caller-saved register of ours read before the call and after it", CALL_A,
+     CALL_A[:5] + [0xaa1f03e9, 0xaa1f03f4, 0xaa0903e0, 0x94004000, 0x8b000294, 0x91000529, 0xeb15013f]
+     + CALL_A[12:], False, A1),
+    # (g) two exits into one block: on the early one (a zero word) ours has i and s the other way round (1: ldr
+    #     w10, [x0, x9, lsl #2]; add x11, x8, x10; add x8, x9, #1; mov x9, x11; cbz w10, 2f; then swaps back for
+    #     the loop), and the block returns x8
+    ("(g) two exits into one block with other renamings",
+     [0xaa1f03e8, 0xaa1f03e9, 0xb868780a, 0x8b0a0129, 0x91000508, 0x3400006a, 0xeb01011f, 0x54ffff61, 0xaa0903e0,
+      RET],
+     [0xaa1f03e9, 0xaa1f03e8, 0xb869780a, 0x8b0a010b, 0x91000528, 0xaa0b03e9, 0x340000ca, 0xaa0803eb, 0xaa0903e8,
+      0xaa0b03e9, 0xeb01013f, 0x54fffee1, 0xaa0803e0, RET], False, A2),
+]
+
+
+@unittest.skipIf(symbolic is None, "capstone is not installed")
+class LoopHeaderRule(unittest.TestCase):
+    def runs(self, a, b, kw) -> tuple[bool, str, int]:
+        """symbolic.prove, and how many runs of the proof it made (the first, then the rule's)."""
+        made = []
+        real = symbolic._Proof.__init__
+
+        def init(s, *args, **kwargs):
+            made.append(kwargs.get("pins"))
+            real(s, *args, **kwargs)
+        with mock.patch.object(symbolic._Proof, "__init__", init):
+            ok, why = symbolic.prove(code(a), code(b), **kw)
+        return ok, why, len(made)
+
+    def test_cases(self):
+        names = [c[0] for c in LOOP_HEADERS]
+        self.assertEqual(len(names), len(set(names)))
+        for name, a, b, want, kw in LOOP_HEADERS:
+            with self.subTest(name):
+                ok, why, runs = self.runs(a, b, kw)
+                self.assertEqual(ok, want, why)
+                if want:   # (proved by the rule, not by the first run: the rule is what these test)
+                    self.assertGreater(runs, 1)
+                    with mock.patch.object(symbolic, "LOOP_RUNS", 0):
+                        self.assertFalse(symbolic.prove(code(a), code(b), **kw)[0])
+
+    def test_the_rule_is_tried_on_the_refusals(self):
+        # each refusal whose loop allows a bijection on entry is refused after the rule's runs, not before them;
+        # two have none (no register of ours carries the original's second value round), and the rule has nothing
+        # to try; a refusal's message is the first run's, as without the rule
+        none = {"(d) two of the original's registers onto one of ours",
+                "(f) a caller-saved register of ours across the call"}
+        for name, a, b, want, kw in LOOP_HEADERS:
+            if want:
+                continue
+            with self.subTest(name):
+                ok, why, runs = self.runs(a, b, kw)
+                self.assertFalse(ok)
+                with mock.patch.object(symbolic, "LOOP_RUNS", 0):
+                    self.assertEqual(symbolic.prove(code(a), code(b), **kw), (False, why))
+                self.assertEqual(runs == 1, name in none, why)
+
+    def test_a_fixed_renaming_is_checked_on_the_edges_into_the_loop(self):
+        # (a): the swap holds on the back edge but not on the edge into the loop
+        _, a, b, _, kw = next(c for c in LOOP_HEADERS if c[0].startswith("(a)"))
+        x8, x9 = ("x", 8), ("x", 9)
+        proof = symbolic._Proof(code(a), code(b), 0, kw["results"], kw["args"], None)
+        with self.assertRaises(symbolic.NoProof):
+            proof.run()
+        head = proof.headers_met[0][0]
+        live = proof.a.live_in[head]
+        swap = {r: (x9 if r == x8 else x8 if r == x9 else r) for r in live}
+        pinned = symbolic._Proof(code(a), code(b), 0, kw["results"], kw["args"], None, pins={head: swap})
+        with self.assertRaises(symbolic.NoProof) as e:
+            pinned.run()
+        self.assertIn("a loop's renaming", str(e.exception))
+
+    def test_a_fixed_renaming_must_be_a_bijection(self):
+        # the plain swap's header with x8 and x9 both mapped to ours's x9: refused before anything is run under it
+        x8, x9 = ("x", 8), ("x", 9)
+        proof = symbolic._Proof(code(SUM_A), code(SUM_B), 0, A2["results"], A2["args"], None)
+        with self.assertRaises(symbolic.NoProof):
+            proof.run()
+        head = proof.headers_met[0][0]
+        right = {r: (x9 if r == x8 else x8 if r == x9 else r) for r in proof.a.live_in[head]}
+        for pi in ({**right, x9: x9}, {r: s for r, s in right.items() if r != x8}):
+            with self.subTest(str(pi)):
+                pinned = symbolic._Proof(code(SUM_A), code(SUM_B), 0, A2["results"], A2["args"], None,
+                                         pins={head: pi})
+                with self.assertRaises(symbolic.NoProof) as e:
+                    pinned.run()
+                self.assertIn("no bijection", str(e.exception))
+        pinned = symbolic._Proof(code(SUM_A), code(SUM_B), 0, A2["results"], A2["args"], None, pins={head: right})
+        pinned.run()   # (the right one passes)
+
+    def test_bijections_only(self):
+        # every renaming the rule offers is one to one, onto the registers live into ours
+        for name, a, b, _, kw in LOOP_HEADERS:
+            with self.subTest(name):
+                proof = symbolic._Proof(code(a), code(b), 0, kw["results"], kw["args"], None)
+                try:
+                    proof.run()
+                except symbolic.NoProof:
+                    pass
+                for x, bij in proof.headers_met:
+                    for pi in bij:
+                        self.assertTrue(proof._is_bijection(x, proof._pairs[x], pi))
+
+    def test_the_walk_already_proves_a_swap_in_the_same_order(self):
+        # tools/dread/renaming.py carries register pairs to a fixed point (a join keeps the pairs every path brings
+        # in), so a loop's registers swapped in the same order need no rule of its own there
+        from dread import renaming
+        same_order_b = [0xaa1f03e9, 0xaa1f03e8, 0xb869780a, 0x91000529, 0x8b0a0108, 0xeb01013f, 0x54ffff81,
+                        0xaa0803e0, RET]   # SUM_A with x8 and x9 swapped
+        self.assertEqual(renaming.prove(code(SUM_A), code(same_order_b), **A2), (True, ""))
+        ok, _ = renaming.prove(code(SUM_A), code(SUM_A[:7] + [0xaa0803e0, RET]), **A2)
+        self.assertFalse(ok)
+
+
 class _Original:
     """The parts of asmdiff.Original that equiv_test.linked_code reads, over a function and some data."""
 

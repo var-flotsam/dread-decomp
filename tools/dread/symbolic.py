@@ -51,8 +51,10 @@ It needs no emulator, no inputs and no game data, and nothing is sampled: a pass
              the term some register of ours holds there. That correspondence is the successor's renaming, chosen
              when it is first run from every edge into it run so far (blocks run in the original's reverse
              postorder, so only back edges come later; where it is ambiguous, up to AMBIGUOUS choices are tried
-             against the block), and every later edge into it must agree. Terms that reach none of these are dead
-             and ignored.
+             against the block), and every later edge into it must agree. Should the proof fail, it is run again
+             with the renaming into a loop's header fixed to another one-to-one choice, checked on every edge into
+             the header, the entering ones and the back edges (the loop-header rule, at LOOP_RUNS; 2026-12-08).
+             Terms that reach none of these are dead and ignored.
   calls      as tools/dread/renaming.py: each argument register the callee reads (call_args; every one for an
              indirect call) must be equal unless the original's holds a value no one set (it is no argument
              then), and sp and x18 equal. After a call x0, x1 and v0-v3 are the callee's results (equal terms in
@@ -157,12 +159,76 @@ def prove(orig: bytes, ours: bytes, base: int = 0, results=None, args=None, call
     """(True, "") when `ours` does what `orig` does by the rules in the module's docstring, else (False, which
     rule and where). Both are placed at `base` (pc-relative operands decode to absolute addresses there); a
     relocation in ours must already be filled with the original's target. `results`, `args`, `call_args` as
-    tools/dread/renaming.py's prove (call_args by the original's offset)."""
+    tools/dread/renaming.py's prove (call_args by the original's offset).
+
+    When the proof as it chooses renamings fails, the loop-header rule (_loop_headers_search) tries it again
+    with other renamings into the loops' headers, each a bijection checked on every edge into the header."""
+    proof = None
     try:
-        _Proof(orig, ours, base, results, args, call_args).run()
+        proof = _Proof(orig, ours, base, results, args, call_args)
+        proof.run()
         return True, ""
     except NoProof as e:
-        return False, str(e)
+        first = e
+    if proof is not None and _loop_headers_search(orig, ours, base, results, args, call_args, proof.headers_met):
+        return True, ""
+    return False, str(first)
+
+
+# The loop-header rule (owner, 2026-12-08: "I'd like to avoid silently passing a bug"; the one extension approved).
+#
+# What it accepts. The proof gives each block of the original a renaming into its block of ours (which register
+# of ours holds the value of each register live into it), chosen when the block is first run from the edges run
+# so far: for a loop's header, the edges that enter the loop, never the back edges, which are run later and only
+# checked (_check_edge). Where the entering edges allow several renamings (two registers holding equal values on
+# entry: a counter and an index both 0), the proof keeps the first under which the header's own block agrees, and
+# a loop whose two versions keep such registers swapped all the way round is refused on its back edge, or in a
+# later block, though another choice would have held. This rule runs the whole proof again with the renaming into
+# one or more loop headers fixed to another choice, and accepts the function when one such run passes.
+#
+# Why it is sound. Nothing new is assumed and no check is relaxed: every run is the proof of the module's
+# docstring with every one of its checks. Only the choice of renaming into a header differs, and the proof never
+# depended on how a renaming was chosen, only on its being checked on every edge into its block: on the edges that
+# enter the loop (here by _check_edge, since a fixed choice does not come from them) and on every back edge (as
+# before, _check_edge, when that edge is run). A renaming that holds on entry and is preserved by every path that
+# comes back to the header is an inductive invariant of the pair of loops (a fixed point: it holds at the header
+# on the first pass, and if it holds at the header it holds again on each return); each block between is run
+# under it, with its stores, loads, calls, conditions and live-out registers compared as always. Memory, the
+# flags and the stack are reasoned about exactly as before: a renaming names registers only.
+#
+# Where it refuses (no proof, the first failure's message, as before):
+#   - a fixed renaming that is not a bijection between the registers live into the original's header and those
+#     live into ours (two of one version's registers with one partner, a register of either left without one);
+#   - a fixed renaming that does not hold on an edge entering the loop (a forward edge), or on any back edge;
+#   - a fixed renaming under which any block of the function, the header or any other, disagrees by the rules
+#     above (an effect, a load, a branch condition, a call's argument, a result, a register live out);
+#   - two back edges into one header, nested loops, or exits by different paths whose renamings conflict: each
+#     edge is checked against the one renaming of the block it enters, so a conflict is a failed check;
+#   - more than LOOP_RUNS runs needed (the choices tried, in a fixed order: the headers as the proof meets them,
+#     each header's bijections in the order of _renames' preference).
+LOOP_RUNS = 32
+
+
+def _loop_headers_search(orig, ours, base, results, args, call_args, headers_met) -> bool:
+    """Whether a run of the proof with the renamings into some loop headers fixed (`pins`) passes: the rule in
+    the comment above. Each failed run names the loop headers it met, in the order it met them, with their
+    bijections (headers_met); the first one no pin fixes yet is fixed to each of its bijections in turn, depth
+    first, at most LOOP_RUNS runs in all."""
+    def branch(pins: dict, met) -> list[dict]:
+        nxt = next(((x, bij) for x, bij in met if x not in pins), None)
+        return [] if nxt is None else [{**pins, nxt[0]: pi} for pi in reversed(nxt[1])]   # (first tried first)
+    todo = branch({}, headers_met)
+    runs = 0
+    while todo and runs < LOOP_RUNS:
+        pins = todo.pop()
+        runs += 1
+        proof = _Proof(orig, ours, base, results, args, call_args, pins=pins)
+        try:
+            proof.run()
+            return True
+        except NoProof:
+            todo += branch(pins, proof.headers_met)
+    return False
 
 
 class _Op:
@@ -441,8 +507,12 @@ class _Run:
 
 
 class _Proof:
-    def __init__(self, orig, ours, base, results, args, call_args):
+    def __init__(self, orig, ours, base, results, args, call_args, pins=None):
         self.base = base
+        # The loop-header rule (the comment above LOOP_RUNS): the renamings fixed into some loop headers, by the
+        # original's block, and the headers this run meets, in order, each with its bijections.
+        self.pins: dict[int, dict] = dict(pins or {})
+        self.headers_met: list[tuple[int, list[dict]]] = []
         self.results = list(RESULTS_ALL if results is None else results)
         self.junk0 = set(ENTRY_JUNK) | ({FLAGS})
         if args is not None:
@@ -493,6 +563,9 @@ class _Proof:
         exits: dict[int, tuple] = {}         # A block -> (A run, B run)
         edges: dict[int, list[int]] = collections.defaultdict(list)   # A block -> executed A predecessors
         entry_has_preds = bool(a.blocks[0].preds) or bool(b.blocks[0].preds)
+        # a loop's header: a block of the original with an edge into it from a block not before it in the
+        # reverse postorder (a back edge)
+        headers = {x for x in order for p in a.blocks[x].preds if p in order and order[p] >= order[x]}
         todo = [(order[0], 0)]
         queued = {0}
         while todo:
@@ -500,6 +573,21 @@ class _Proof:
             y = pair[x]
             if x == 0:
                 choices = [None if not entry_has_preds else {r: r for r in LOCS}]
+            elif x in headers:
+                options = self._options(x, y, edges[x], exits)
+                self.headers_met.append((x, self._bijections(x, y, options)))
+                if x in self.pins:
+                    # (the loop-header rule: a fixed renaming, which does not come from the edges run so far, so
+                    # it is checked on each of them here; the back edges are checked when they are run, below)
+                    pi = self.pins[x]
+                    if not self._is_bijection(x, y, pi):
+                        raise NoProof(f"live-out: into the block at +{self._at(a, x)}: the fixed renaming is no "
+                                      f"bijection")
+                    for p in edges[x]:
+                        self._check_edge(p, x, pi, exits)
+                    choices = [pi]
+                else:
+                    choices = self._renames(x, y, edges[x], exits)
             else:
                 choices = self._renames(x, y, edges[x], exits)
             first = None
@@ -556,6 +644,50 @@ class _Proof:
         """The renamings into block x (ours: y) to try, best first: for each register live into the original's
         block, a register of ours that holds the same term on every edge run so far (where the original's holds
         a value no one set, any). More than one when that is ambiguous (at most AMBIGUOUS)."""
+        options = self._options(x, y, preds, exits)
+        out = [{r: c[0] for r, c in options.items()}]
+        for r, c in options.items():
+            for alt in c[1:]:
+                for base in list(out):
+                    if len(out) >= AMBIGUOUS:
+                        return out
+                    out.append({**base, r: alt})
+        return out
+
+    def _bijections(self, x: int, y: int, options: dict) -> list[dict]:
+        """The loop-header rule's renamings into block x (ours: y): every one-to-one map, at most LOOP_RUNS, from
+        the registers live into the original's block onto those live into ours, each register to one of its
+        options (_options), in the order of their preference. None when there is none."""
+        live_b = self.b.live_in[y]
+        regs = list(options)
+        if len(regs) != len(live_b) or any(not set(c) & live_b for c in options.values()):
+            return []
+        out: list[dict] = []
+
+        def assign(k: int, used: set, pi: dict):
+            if len(out) >= LOOP_RUNS:
+                return
+            if k == len(regs):
+                out.append(dict(pi))
+                return
+            r = regs[k]
+            for s in options[r]:
+                if s in live_b and s not in used:
+                    pi[r] = s
+                    assign(k + 1, used | {s}, pi)
+                    del pi[r]
+        assign(0, set(), {})
+        return out
+
+    def _is_bijection(self, x: int, y: int, pi: dict) -> bool:
+        """Whether a renaming maps the registers live into the original's block x one to one onto those live
+        into ours (y)."""
+        return (set(pi) == set(self.a.live_in[x]) and len(set(pi.values())) == len(pi)
+                and set(pi.values()) == set(self.b.live_in[y]))
+
+    def _options(self, x: int, y: int, preds: list[int], exits) -> dict:
+        """For each register live into the original's block x, the registers of ours (block y) that hold its
+        term on every edge run so far, best first (see _renames)."""
         live_b = self.b.live_in[y]
         options = {}
         for r in sorted(self.a.live_in[x]):
@@ -578,15 +710,7 @@ class _Proof:
         # best first: the same register; else one no other register of the original keeps as itself (a
         # renaming is most often one to one), live into our block
         kept = {r for r, c in options.items() if r in c}
-        options = {r: sorted(c, key=lambda s: (s != r, s in kept, s not in live_b, s)) for r, c in options.items()}
-        out = [{r: c[0] for r, c in options.items()}]
-        for r, c in options.items():
-            for alt in c[1:]:
-                for base in list(out):
-                    if len(out) >= AMBIGUOUS:
-                        return out
-                    out.append({**base, r: alt})
-        return out
+        return {r: sorted(c, key=lambda s: (s != r, s in kept, s not in live_b, s)) for r, c in options.items()}
 
     def _closest(self, r, preds, exits):
         """(the original's term for r on the first edge where no register of ours holds it, ours in the same
