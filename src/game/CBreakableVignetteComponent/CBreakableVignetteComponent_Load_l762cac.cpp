@@ -5,6 +5,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBlackboard.h"
 #include "game/CBreakableVignetteComponent.h"
+#include "game/CLogicShapeComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -13,13 +14,7 @@
 #include "game/UnkTU315.h"
 #include "types.h"
 
-namespace unk_static_init {
-struct UnkEnumType;
-}
 using base::global::CStrId;
-using unk_static_init::UnkEnumType;
-
-extern UnkEnumType g_unk_7172735f58;
 
 struct UnkEntity_l762cac {
     u8 pad_0x0[0x30];

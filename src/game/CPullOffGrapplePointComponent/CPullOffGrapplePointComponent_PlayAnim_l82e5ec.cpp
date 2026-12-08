@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CGrapplePointComponent.h"
+#include "game/CPullOffGrapplePointComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU437.h"
@@ -16,9 +18,6 @@
 using base::global::CStrId;
 
 struct UnkGrappleUsed_A4_b76;
-
-CStrId fn_7100822a1c(UnkGrappleUsed_A4_b76* self);
-extern UnkProperty g_unk_7172724fd8;
 
 struct UnkPullOffTarget_l82e5ec {
     u8 pad_0x0[0x220];

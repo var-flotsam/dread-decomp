@@ -2,6 +2,8 @@
 // object and keeps a weak reference (+0x510) to the object its linked entries name.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CElectricGeneratorComponent.h"
+#include "game/CScenario.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -39,13 +41,8 @@ struct UnkUsableComponent_la9f33c {
     WeakHandle* linked;
 };
 
-struct UnkGeneratorRecord_ovb0120;
-struct UnkLight_la7d13c;
 struct UnkScenarioKey_ovb0032;
 struct UnkScenarioLayer_ovb0032;
-UnkGeneratorRecord_ovb0120* fn_7100a7cd10(base::global::CRntVector<UnkGeneratorRecord_ovb0120>* self, u32 index);
-void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_ovb0032* const* key);
-UnkLight_la7d13c* fn_7100a7cfc4(void* object);
 
 // The entries of one kind that the sub-area named `id` holds.
 static inline UnkUsableEntryList_la9f33c* AreaEntries(UnkGameManagerSub_0x608* points, u32 kind,

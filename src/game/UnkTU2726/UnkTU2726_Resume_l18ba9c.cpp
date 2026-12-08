@@ -10,14 +10,12 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU315.h"
 #include "game/UnkVec_710048a194.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
-void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
-void fn_7100219e7c(UnkRenderManager* self, u32 index, u32 value);
-void fn_7100219e88(UnkRenderManager* self, u32 view, f32 x, f32 y);
 void fn_7100219ef4(UnkRenderManager* self, const f32* rect, u32 view);
 
 struct UnkIngameMenu_l18ba9c {

@@ -7,3 +7,4 @@
 #include "types.h"
 
 extern const UnkResType g_unk_7101d676d8;  // the rumble files' resource type (built by fn_71000e9730)
+extern const UnkResType g_unk_7101d67758;

@@ -2,12 +2,11 @@
 // Names and layouts are placeholders.
 #include "base/UnkResKey.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/res/CRes.h"  // g_unk_7101d67758: the lookup tables' resource type
 #include "reflected/base/res/CRes.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
-
-extern const UnkResType g_unk_7101d67758;  // the lookup tables' resource type
 
 // The name a loaded table reports: its length (unaligned at +7) and its characters after it.
 struct __attribute__((packed)) UnkLutName {

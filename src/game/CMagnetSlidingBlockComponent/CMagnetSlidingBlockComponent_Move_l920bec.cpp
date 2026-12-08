@@ -9,9 +9,6 @@
 #include "game/UnkTU437.h"
 #include "types.h"
 
-// The block's timeline key.
-extern const u64 g_unk_710164b248 __attribute__((visibility("hidden")));
-
 struct UnkSlideState_l920bec {
     virtual void vf_0x0();
     virtual void vf_0x8();

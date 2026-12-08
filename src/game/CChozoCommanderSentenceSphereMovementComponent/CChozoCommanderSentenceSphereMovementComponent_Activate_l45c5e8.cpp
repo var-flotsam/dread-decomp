@@ -21,16 +21,6 @@ using base::global::CFilePathStrId;
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726ca100;  // the effect for a hit
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726ca108;  // the effect otherwise
 
-struct UnkSentenceSphereMovement_b46a1 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;
-    u8 pad_0x38[0x5dc - 0x38];
-    f32 field_0x5dc;
-    f32 field_0x5e0;
-    u8 pad_0x5e4[0x4];
-    bool activated;  // 0x5e8
-};
-static_assert(__builtin_offsetof(UnkSentenceSphereMovement_b46a1, activated) == 0x5e8, "layout");
 
 struct UnkFxObjectVtable_l45c5e8 {
     void* unk_0x0[2];

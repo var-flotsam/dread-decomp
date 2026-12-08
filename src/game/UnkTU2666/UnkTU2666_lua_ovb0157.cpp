@@ -26,6 +26,7 @@
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2669.h"
 #include "game/UnkTU2677.h"
+#include "game/UnkTU2737.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU99.h"
 #include "game/lua_lib.h"
@@ -383,7 +384,6 @@ s32 ReleaseLibrary(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkObj_71011a50cc;
-void fn_71011a50cc(UnkObj_71011a50cc* self);
 void fn_71011a5cdc(UnkObj_71011a50cc* self, const CRntString& name);
 
 namespace lua_bind {

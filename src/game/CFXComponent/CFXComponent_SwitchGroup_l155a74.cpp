@@ -10,8 +10,6 @@
 
 using base::global::StringPoolEntry;
 
-void* fn_7101156c6c(char* array, void* it);
-
 struct UnkFXSwitchEffect {
     void** vtable;
     u8 pad_0x8[3];

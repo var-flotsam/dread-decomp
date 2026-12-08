@@ -124,9 +124,6 @@ struct CMagnetSlidingBlockComponent;
 
 struct UnkHandleOwner_71010c4230;
 
-// The block's timeline key.
-extern const u64 g_unk_710164b248 __attribute__((visibility("hidden")));
-
 struct UnkMagnetState_b0086 {
     u8 pad_0x0[0x10];
     s32 kind;

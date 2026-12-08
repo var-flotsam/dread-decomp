@@ -12,8 +12,6 @@
 
 using base::global::CStrId;
 
-extern CStrId g_unk_71727c8318;
-
 inline const CStrId& StaticName_71726a47a8() {
     static CStrId s("LIFE", true);
     return s;

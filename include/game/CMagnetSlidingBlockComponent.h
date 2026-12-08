@@ -17,3 +17,5 @@ extern UnkProperty g_unk_7172737530;
 UnkMagnetSlidingBlockRail_ovb0097* fn_710091f6bc(void* object);
 void CMagnetSlidingBlockComponent_SetCollidersAndSpeed(UnkMagnetSlidingBlock_b0086* self, bool on);
 extern base::global::CStrId g_unk_71727375d8 __attribute__((visibility("hidden")));
+// The block's timeline key.
+extern const u64 g_unk_710164b248 __attribute__((visibility("hidden")));

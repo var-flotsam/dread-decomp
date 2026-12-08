@@ -13,26 +13,22 @@
 #include "game/UnkTU1643.h"
 #include "game/UnkTU2538.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2572.h"
 #include "engine/scene/UnkToggle.h"
+#include "game/UnkTU2726.h"
 #include "game/UnkTU2728.h"
 #include "game/UnkTU2730.h"
+#include "game/UnkTU2737.h"
+#include "game/UnkTU315.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
-struct UnkResourceCache_ca4ec;
 struct UnkResourceGroup;
-extern UnkResourceCache_ca4ec* g_unk_71727bed88;
-void fn_7100eca4ec(UnkResourceCache_ca4ec* self);
 void fn_7100ecb00c(UnkResourceGroup* self);
-void fn_7100218a1c(UnkRenderManager* self, bool flag);
 void fn_7100218b68(UnkRenderManager* manager, s32 mode);
 void fn_7100df6c48(UnkGameManager* manager);
-void fn_7101192a4c(void* self);
 void fn_7100defe10(UnkGameManager* self);
-void fn_7100e02984(UnkGameManager* manager);
-void fn_7101187e2c();
-void fn_71011a50cc(UnkObj_71011a50cc* self);
 void fn_71011a5648(UnkObj_71011a50cc* self);
 
 // A menu item with its visibility toggle at +0x18.

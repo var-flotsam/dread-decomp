@@ -6,6 +6,7 @@
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "game/CFulmiteBellyMineAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
@@ -18,8 +19,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkBellyMineAI_A3_b64;
-void fn_710057ec5c(UnkBellyMineAI_A3_b64* self, u64 hash);
 
 // A reference to a counted object (base::RefCounted), released when the count drops to zero.
 struct UnkHitRefA_ovb0198u {

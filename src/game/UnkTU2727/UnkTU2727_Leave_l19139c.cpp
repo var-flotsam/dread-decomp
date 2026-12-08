@@ -13,8 +13,8 @@
 #include "game/UnkTU2578.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU99.h"
-#include "game/sound/UnkSoundHandle.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
 #include "base/global/StringPoolInternals.h"
 #include "types.h"
 
@@ -55,7 +55,7 @@ struct UnkMainMenu_l19139c {
     u8 pad_0x58[0x10];
     UnkMenuWidgetHolder_l19139c* credits[2];   // 0x68
     u8 pad_0x78[0x3c8];
-    UnkSoundHandle sound;                      // 0x440
+    base::snd::SoundHandle sound;              // 0x440
 };
 
 struct UnkMusicState_l19139c {
@@ -80,8 +80,8 @@ static inline void DropWidget(UnkMenuWidgetHolder_l19139c* const& holder) {
 }
 
 // Tells the playing sound to stop and forgets it.
-static inline void FadeOut(UnkSoundHandle* handle) {
-    UnkSoundRef* ref = handle->ref;
+static inline void FadeOut(base::snd::SoundHandle* handle) {
+    base::snd::SoundSlot* ref = handle->ref;
     if (ref && ref->serial == handle->serial && handle->serial != -1 && ref->object) {
         fn_7100105a80(ref->object, 0.0f, 0.0f);
         *handle = g_unk_7108b6c460;
