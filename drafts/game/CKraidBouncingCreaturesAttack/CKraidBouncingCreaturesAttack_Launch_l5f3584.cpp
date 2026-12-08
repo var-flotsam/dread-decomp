@@ -51,6 +51,8 @@ struct UnkKraidBouncingAttack_l5f3584 {
     u32 index;  // 0x38
     u32 slot;  // 0x3c
     f32 time;  // 0x40
+
+    UnkKraidBouncingList_l5f3584* CurrentList() { return &set->lists[index]; }
 };
 
 struct UnkKraidBouncingEvent_l5f3584 {
@@ -79,14 +81,14 @@ bool fn_71005f3584(UnkKraidBouncingAttack_l5f3584* self, const UnkKraidBouncingE
 start:
     if (event->kind != 1)
         return true;
+    u32 count = self->CurrentList()->count;
     void* animation = self->owner->animation;
-    if (self->slot != self->set->lists[self->index].count) {
+    if (self->slot != count) {
         ReflectedObject* ai = self->owner->ai;
         ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
         if (!fn_71005fd848(kraid)) {
-            UnkKraidBouncingList_l5f3584* list = &self->set->lists[self->index];
             auto* entry = static_cast<UnkKraidBouncingEntry_l5f3584*>(
-                *fn_71005e2c08(reinterpret_cast<UnkKraidBouncingList_b57a4*>(list), self->slot));
+                *fn_71005e2c08(reinterpret_cast<UnkKraidBouncingList_b57a4*>(self->CurrentList()), self->slot));
             if (entry && entry->time != 0.0f) {
                 Send(animation, 0xa5133ff8f4e5d6c8ull, 2, &launch_mode, &launch_mask);
                 self->time = entry->time;

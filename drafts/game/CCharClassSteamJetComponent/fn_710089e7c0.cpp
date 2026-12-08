@@ -3,6 +3,7 @@
 // fade, and while growing (+0xc98) eases its size in over +0xc88 seconds. Names and layouts are placeholders.
 #include "base/CountedRef.h"
 #include "game/CActorComponent.h"
+#include "game/CPoisonFlyDiveAttack.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU285.h"
 #include "game/UnkTU53.h"
@@ -17,7 +18,6 @@ struct UnkThermalComponent_ovb0097;
 struct UnkWeakTarget;
 
 void fn_7100a45ac4(UnkCharClassDamageTrigger_b0119* self, f32 dt);
-UnkThermalComponent_ovb0097* fn_710063337c(UnkWeakTarget* entity);
 void fn_710089ebd0(UnkSteamJet_ovb0008* self);
 void fn_710089ed88(UnkSteamJet_ovb0008* self, bool on);
 void fn_710089ee54(UnkSteamJet_ovb0008* self);

@@ -2,10 +2,10 @@
 // an entry with an object; the lookup is fn_7101177cac's (src/game/CAnimationComponent/fn_710117af10.cpp).
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTU1134.h"
 #include "types.h"
 
 struct UnkTrackObject_7101178010;
-void fn_710070d884(UnkTrackObject_7101178010* obj, bool flag, f32 time);
 
 // `time` (s0) reaches fn_710070d884 untouched in the original; CBigFistAttack passes 30.0f
 // (tools/forwarded_args.py).
