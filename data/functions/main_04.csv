@@ -993,7 +993,7 @@ address,size,name,name_source,subsystem,status
 0x710042ce00,400,fn_710042ce00,unknown,game/ai?,O
 0x710042cf90,180,fn_710042cf90,unknown,game/ai?,O
 0x710042d044,2120,fn_710042d044,unknown,game/ai?,U
-0x710042d88c,788,fn_710042d88c,unknown,game/ai?,U
+0x710042d88c,788,fn_710042d88c,unknown,game/ai?,O
 0x710042dba0,92,CChozoCommanderHypersparkAttack_GetDirection,inferred,game/ai?,O
 0x710042dbfc,316,fn_710042dbfc,unknown,game/ai?,O
 0x710042dd38,28,fn_710042dd38,unknown,game/ai?,O
@@ -1495,7 +1495,7 @@ address,size,name,name_source,subsystem,status
 0x710044a010,1240,fn_710044a010,unknown,ai/behaviortree?,U
 0x710044a4e8,88,fn_710044a4e8,unknown,ai/behaviortree?,O
 0x710044a540,592,fn_710044a540,unknown,ai/behaviortree?,O
-0x710044a790,856,fn_710044a790,unknown,ai/behaviortree?,U
+0x710044a790,856,fn_710044a790,unknown,ai/behaviortree?,O
 0x710044aae8,820,fn_710044aae8,unknown,ai/behaviortree?,U
 0x710044ae1c,580,fn_710044ae1c,unknown,ai/behaviortree?,U
 0x710044b060,516,fn_710044b060,unknown,ai/behaviortree?,O
@@ -1807,7 +1807,7 @@ address,size,name,name_source,subsystem,status
 0x710045c17c,1024,fn_710045c17c,unknown,game/components?,U
 0x710045c57c,4,fn_710045c57c,unknown,game/components?,O
 0x710045c580,104,fn_710045c580,unknown,game/components?,O
-0x710045c5e8,756,fn_710045c5e8,unknown,game/components?,U
+0x710045c5e8,756,fn_710045c5e8,unknown,game/components?,O
 0x710045c8dc,84,fn_710045c8dc,unknown,game/components?,O
 0x710045c930,156,CChozoCommanderSentenceSphereMovementComponent_FillDamageParams,inferred,game/components?,O
 0x710045c9cc,8,fn_710045c9cc,unknown,game/components?,O

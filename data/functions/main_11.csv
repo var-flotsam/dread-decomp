@@ -1099,7 +1099,7 @@ address,size,name,name_source,subsystem,status
 0x710113fdf8,388,CInventoryComponent::CTunableInventoryComponent::refl_InitClass,reflection,game/components,O
 0x710113ff7c,380,fn_710113ff7c,unknown,game/components?,O
 0x71011400f8,696,fn_71011400f8,unknown,game/components?,O
-0x71011403b0,772,fn_71011403b0,unknown,game/components?,U
+0x71011403b0,772,fn_71011403b0,unknown,game/components?,O
 0x71011406b4,24,fn_71011406b4,unknown,game/components?,O
 0x71011406cc,500,fn_71011406cc,unknown,game/components?,O
 0x71011408c0,4,CInventoryComponent::refl_AddAttributes,reflection,game/components,O
@@ -2036,7 +2036,7 @@ address,size,name,name_source,subsystem,status
 0x7101187644,1516,fn_7101187644,unknown,gui?,U
 0x7101187c30,508,fn_7101187c30,unknown,unknown,O
 0x7101187e2c,280,fn_7101187e2c,unknown,unknown,O
-0x7101187f44,784,fn_7101187f44,unknown,audio?,U
+0x7101187f44,784,fn_7101187f44,unknown,audio?,O
 0x7101188254,324,fn_7101188254,unknown,gui?,O
 0x7101188398,108,fn_7101188398,unknown,gui?,O
 0x7101188404,1540,fn_7101188404,unknown,game?,U
@@ -2062,7 +2062,7 @@ address,size,name,name_source,subsystem,status
 0x710118ae80,1284,fn_710118ae80,unknown,unknown,O
 0x710118b384,260,fn_710118b384,unknown,unknown,O
 0x710118b488,1556,fn_710118b488,unknown,unknown,U
-0x710118ba9c,700,fn_710118ba9c,unknown,audio?,U
+0x710118ba9c,700,fn_710118ba9c,unknown,audio?,O
 0x710118bd58,504,fn_710118bd58,unknown,unknown,U
 0x710118bf50,2128,fn_710118bf50,unknown,unknown,U
 0x710118c7a0,1628,fn_710118c7a0,unknown,unknown,U
