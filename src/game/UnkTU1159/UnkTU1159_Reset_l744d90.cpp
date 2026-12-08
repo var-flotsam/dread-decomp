@@ -1,6 +1,7 @@
 // Unit 1159: resets an object's state fields to their defaults, then assigns a colour and clears
 // two flags on its owner. Names and layouts are placeholders.
 #include "base/color/CColor4F.h"
+#include "game/UnkTU1159.h"
 #include "types.h"
 
 struct UnkOwner1159 {
@@ -47,7 +48,10 @@ static_assert(__builtin_offsetof(UnkReset1159, field_0xd8) == 0xd8);
 
 void fn_710074580c(void* sub);
 
-void fn_7100744d90(UnkReset1159* self) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7100744d90(UnkUnit2560Element* element) {
+    // This unit's view of the element: the shared header has it as 0x190 opaque bytes.
+    UnkReset1159* self = reinterpret_cast<UnkReset1159*>(element);
     self->field_0x20 = -1;
     self->field_0x2c = 0;
     self->field_0x30 = 0;
