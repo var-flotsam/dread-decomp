@@ -14,7 +14,7 @@
 #include "game/CGunComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -89,7 +89,7 @@ struct UnkGunComponent_l838c7c : UnkBaseComponent {
     u8 pad_0x211[0x7];
     bool field_0x218;
     UnkGunListeners_l838c7c listeners;  // 0x220
-    UnkSoundHandle sound;               // 0x2a8
+    base::snd::SoundHandle sound;               // 0x2a8
     u8 field_0x2b8;
     u8 field_0x2b9;
     UnkGunTrack_l838c7c tracks[4];      // 0x2c0

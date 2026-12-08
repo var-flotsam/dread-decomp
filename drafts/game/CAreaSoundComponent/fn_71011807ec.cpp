@@ -8,11 +8,11 @@
 #include "base/global/StringPool.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -84,8 +84,8 @@ struct UnkAreaSound_l1807ec {
     s32 mode;                          // 0x9b8
     u8 pad_0x9bc[0xad0 - 0x9bc];
     u8 field_0xad0[8];
-    UnkSoundHandle handle_a;           // 0xad8
-    UnkSoundHandle handle_b;           // 0xae8
+    base::snd::SoundHandle handle_a;           // 0xad8
+    base::snd::SoundHandle handle_b;           // 0xae8
     u8 pad_0xaf8[0xb08 - 0xaf8];
     base::global::CFilePathStrId path_a;     // 0xb08
     base::global::CFilePathStrId path_b;     // 0xb10
@@ -110,17 +110,17 @@ static_assert(__builtin_offsetof(UnkAreaSound_l1807ec, field_0xb54) == 0xb54, "l
 void fn_71007181ec(UnkAreaSound_l1807ec* self);
 
 // The sound a handle names while it is still the one the handle was made for.
-inline UnkSound* SoundOf_l1807ec(const UnkSoundHandle& handle) {
+inline UnkSound* SoundOf_l1807ec(const base::snd::SoundHandle& handle) {
     if (handle.ref && handle.ref->serial == handle.serial && handle.serial != -1)
         return handle.ref->object;
     return nullptr;
 }
 
-static inline UnkSoundHandle PlayStream_l1807ec(UnkStreamDesc_l1807ec* desc) {
+static inline base::snd::SoundHandle PlayStream_l1807ec(UnkStreamDesc_l1807ec* desc) {
     UnkPlayingHandle_ovb0074 h = CSoundSystem_PlayOrRestartSound(
         reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820), reinterpret_cast<UnkSoundDesc_ovb0074*>(desc));
-    UnkSoundHandle out;
-    out.ref = reinterpret_cast<UnkSoundRef*>(h.ref);
+    base::snd::SoundHandle out;
+    out.ref = reinterpret_cast<base::snd::SoundSlot*>(h.ref);
     out.serial = h.serial;
     return out;
 }

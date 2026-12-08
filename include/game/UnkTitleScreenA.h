@@ -2,7 +2,7 @@
 
 // One object that 2 files viewed in part (fn_7100b53b44 and fn_7100b53fa0 are declared with it in both; views of 64 and 48 bytes whose shared offsets agree). Names and layouts are placeholders.
 #include "types.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 
 struct UnkGuiDisplayObject;
 
@@ -17,5 +17,5 @@ struct UnkTitleScreenA {
     u8 pad_0x26[0x2];
     f32 field_0x28;
     u8 pad_0x2c[0x4];
-    UnkSoundHandle sound;
+    base::snd::SoundHandle sound;
 };

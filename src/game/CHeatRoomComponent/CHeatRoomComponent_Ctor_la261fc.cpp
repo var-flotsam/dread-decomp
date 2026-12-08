@@ -9,7 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CHeatRoomComponent.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -40,7 +40,7 @@ struct UnkHeatRoom_la261fc {
     CStrId environment;                     // 0xc58
     CStrId previous_environment;            // 0xc60
     bool field_0xc68;
-    UnkSoundHandle sound;  // 0xc70
+    base::snd::SoundHandle sound;  // 0xc70
     bool field_0xc80;
     bool field_0xc81;
 };

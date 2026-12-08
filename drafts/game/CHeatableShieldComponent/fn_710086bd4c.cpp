@@ -3,20 +3,20 @@
 // Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 // The shield sound path, set up by the unit's static initialiser.
 static CFilePathStrId s_shield_sound_path;
 
 struct UnkSound;
-struct UnkSoundRef {
+struct base::snd::SoundSlot {
     UnkSound* sound;
     s64 serial;
 };
@@ -57,10 +57,10 @@ struct UnkHeatableShield_l86bd4c {
 
 struct UnkHeatableShieldEntry_l86bd4c {
     u8 pad_0x0[0xb8];
-    UnkSoundHandle sound;  // 0xb8
+    base::snd::SoundHandle sound;  // 0xb8
 };
 
-static inline bool Playing(const UnkSoundHandle& h) {
+static inline bool Playing(const base::snd::SoundHandle& h) {
     return h.ref && h.ref->serial == h.serial && h.serial != -1 && h.ref->sound;
 }
 

@@ -12,7 +12,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -26,7 +26,7 @@ struct lua_State;
 // The vtable of the allocator that follows a string with 0x80 bytes of inline storage.
 extern void* g_unk_7101a1b750[];
 
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 // A string with 0x80 bytes of inline storage (0xc8 bytes).
 struct UnkInlineString_l08b410 {

@@ -7,7 +7,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTimelineComponent.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 
 extern const char g_unk_7172739498[] __attribute__((visibility("hidden")));
 
@@ -38,7 +38,7 @@ struct __attribute__((packed)) UnkBallMovement_l947dc4 {
     u8 pad_0x6f4[0x1b94];
     s32 field_0x2288;
     u8 pad_0x228c[0xb4];
-    UnkSoundHandle field_0x2340;
+    base::snd::SoundHandle field_0x2340;
     u8 pad_0x2350[0x60];
     u8 field_0x23b0;
     u8 pad_0x23b1[0x7];

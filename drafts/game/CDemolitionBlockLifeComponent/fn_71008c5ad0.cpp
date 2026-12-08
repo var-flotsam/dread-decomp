@@ -33,7 +33,7 @@
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineComponent.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -154,7 +154,7 @@ struct UnkDemolitionBlockLoad {
     u8 pad_0x2c0[0x2c8 - 0x2c0];
     UnkStrIdPathPair dissolve_sound;  // 0x2c8
     u8 pad_0x2d8[0x300 - 0x2d8];
-    UnkSoundHandle sound;  // 0x300
+    base::snd::SoundHandle sound;  // 0x300
     u8 pad_0x310[0x350 - 0x310];
     UnkHitInfo_A5_b63* drop;  // 0x350
     s32 level;                // 0x358

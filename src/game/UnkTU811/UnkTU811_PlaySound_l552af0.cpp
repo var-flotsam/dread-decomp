@@ -6,13 +6,13 @@
 #include "game/UnkTU101.h"
 #include "game/sound/SoundPathCopyTag.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
+base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726e2058;
 
@@ -27,7 +27,7 @@ struct UnkSoundRefView_l552af0 {
     s64 serial;
 };
 
-static inline UnkSound* Playing(const UnkSoundHandle& handle) {
+static inline UnkSound* Playing(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_l552af0* ref = reinterpret_cast<const UnkSoundRefView_l552af0*>(handle.ref);
     if (ref && ref->serial == handle.serial && handle.serial != -1)
         return ref->sound;
@@ -38,7 +38,7 @@ struct UnkEmmyAI_l552af0 {
     u8 pad_0x0[0x30];
     UnkEntity_l552af0* entity;  // 0x30
     u8 pad_0x38[0x29528 - 0x38];
-    UnkSoundHandle sound;  // 0x29528
+    base::snd::SoundHandle sound;  // 0x29528
 };
 
 void fn_7100552af0(UnkEmmyAI_l552af0* self) {

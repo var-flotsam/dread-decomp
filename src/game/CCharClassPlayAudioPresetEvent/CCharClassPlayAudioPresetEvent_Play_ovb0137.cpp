@@ -12,7 +12,7 @@
 using base::global::CRntString;
 using base::global::StringPoolEntry;
 
-struct UnkSoundHandle;
+namespace base::snd { struct SoundHandle; }
 struct UnkEntityWithSound;
 
 // A pooled string's record: the text at +0x10 and a use count at +0x44.

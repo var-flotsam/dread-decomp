@@ -8,7 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,7 +16,7 @@ using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
 
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
+base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 using UnkPathMember_l551588 = base::UnkStrIdMemberOf<g_file_path_pool>;
 static UnkPathMember_l551588 s_path_l551588;
