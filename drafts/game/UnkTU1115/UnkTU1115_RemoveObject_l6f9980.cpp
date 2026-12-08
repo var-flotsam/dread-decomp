@@ -9,7 +9,7 @@ using base::global::CRntVector;
 struct UnkQueryEntry_b50;
 struct UnkQueryList_b50;
 void RefreshRegistryObjectGraphNodeIndices(UnkQueryEntry_b50* entry);
-void AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* id, UnkQueryEntry_b50* const* entry);
+u64* AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry);
 
 // An object of the registry, deleted through its virtual destructor.
 struct UnkRegObj_l6f9980 {
@@ -17,56 +17,50 @@ struct UnkRegObj_l6f9980 {
     u32 id;  // 0x8
 };
 
-// A value of the index: an object pointer, held as an 8-byte value of unknown type (copied as bytes).
-struct UnkIndexValue_l6f9980 {
-    u8 bytes[8];
-
-    UnkRegObj_l6f9980* Object() const { return *reinterpret_cast<UnkRegObj_l6f9980* const*>(bytes); }
-};
-
 // Parallel arrays of objects and their ids.
 struct UnkIdIndex_l6f9980 {
-    UnkIndexValue_l6f9980* values;  // 0x0
-    u32* keys;                      // 0x8
-    u32 count;                      // 0x10
-    u32 capacity;                   // 0x14
-    u32 step;                       // 0x18
-    u32 flags;                      // 0x1c
-    base::IAllocator* allocator;  // 0x20
+    UnkRegObj_l6f9980** values;  // 0x0
+    u32* keys;                   // 0x8
+    u32 count;                   // 0x10
+    u32 capacity;                // 0x14
+    u32 step;                    // 0x18
+    u32 flags;                   // 0x1c
+    base::IAllocator* allocator; // 0x20
 
     // The position of `key`, or the count when it is not filed.
     u64 IndexOf(u32 key) const {
-        for (u64 i = 0; i != count; ++i) {
+        u64 i = 0;
+        for (; i != count; ++i) {
             if (keys[i] == key)
-                return i;
+                break;
         }
-        return count;
+        return i;
     }
 
-    UnkIndexValue_l6f9980* Find(u32 key) {
-        for (u64 i = 0; i != count; ++i) {
+    UnkRegObj_l6f9980** Find(u32 key) {
+        for (u32 i = 0; i < count; ++i) {
             if (keys[i] == key)
                 return &values[i];
         }
-        return values + count;
+        return &values[count];
     }
-    bool Contains(u32 key) { return Find(key) != values + count; }
+    bool Contains(u32 key) { return Find(key) != &values[count]; }
 
-    UnkIndexValue_l6f9980& operator[](u32 key) { return values[IndexOf(key)]; }
-
-    // Takes the entry at `index` out, moving the last one into its place.
-    void EraseAt(u32 index) {
-        if (index != count - 1) {
-            values[index] = values[count - 1];
-            keys[index] = keys[count - 1];
-        }
-        count = count - 1;
-    }
+    UnkRegObj_l6f9980*& operator[](u32 key) { return values[IndexOf(key)]; }
 
     void Erase(u32 key) {
+        if (count == 0)
+            return;
         u64 index = IndexOf(key);
-        if (index != count)
-            EraseAt(index);
+        if (index == count)
+            return;
+        u32 last = count - 1;
+        if (index != last) {
+            values[index] = values[last];
+            keys[index] = keys[count - 1];
+            last = count - 1;
+        }
+        count = last;
     }
 };
 
@@ -81,7 +75,7 @@ void fn_71006f9980(UnkQueryList_b50* registry, u32 id) {
     auto* self = reinterpret_cast<UnkRegistry_l6f9980*>(registry);
     if (!self->index.Contains(id))
         return;
-    UnkRegObj_l6f9980* obj = self->index[id].Object();
+    UnkRegObj_l6f9980* obj = self->index[id];
     if (!obj)
         return;
     self->index.Erase(id);

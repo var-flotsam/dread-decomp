@@ -1,12 +1,13 @@
-// Unit 1383 (tools/tu_map.py): places the target's node. Takes the actor's rotation (its world matrix with the
-// translation dropped and the scale divided out), turns its angles through fn_71008e62b8 (or, when the actor's
-// model has the named frame, that frame's angles), and moves the target node to the offset rotated by them.
-// Names and layouts are placeholders.
+// Unit 1383: places the target's node. Takes the actor's rotation (its world matrix with the translation
+// dropped and the scale divided out), or the named model frame's, turns its angles through fn_71008e62b8 and
+// moves the target node to a point rotated by them and the offset. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkTU1382.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3_b42.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -14,16 +15,12 @@ using base::global::StringPoolEntry;
 
 struct UnkMat4f;
 
-// The rotation matrix for three angles, returned through x8.
-// The rotation part of a transform, returned through x8.
-base::math::Matrix44 fn_7100076e30(Transform* x);
-base::math::Vector3 fn_71008e62b8(const base::math::Vector3* angles, u32 kind);
 // The point the final matrix places.
 __attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164b1b0;
 
 struct UnkPlaceInfo_l8e67c8 {
     u8 pad_0x0[0x4];
-    u32 kind;  // 0x4
+    s32 kind;  // 0x4
     u8 pad_0x8[0x8];
     StringPoolEntry* frame;  // 0x10: a string id
 };
@@ -83,9 +80,16 @@ static inline base::math::Matrix44 Unscaled(Transform& xform) {
     return fn_71000127c8(fn_7100079138(Inverse(scale.x), Inverse(scale.y), Inverse(scale.z)), rotation);
 }
 
-static inline base::math::Vector3 AngleOf(const base::math::Matrix44& m, u32 kind) {
-    base::math::Vector3 angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
-    return fn_71008e62b8(&angles, kind);
+static inline base::math::Vector3 AnglesOf(const base::math::Matrix44& m) {
+    return fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+}
+
+static inline UnkVec3_b42 ForKind(const base::math::Vector3& angles, s32 kind) {
+    return fn_71008e62b8(reinterpret_cast<const UnkVec3_b42*>(&angles), kind);
+}
+
+static inline base::math::Vector3 Place(const base::math::Matrix44& m) {
+    return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &g_unk_710164b1b0);
 }
 
 // The model's frame named by `key`.
@@ -100,8 +104,8 @@ void fn_71008e67c8(UnkPlace_l8e67c8* self) {
     if (!actor)
         return;
     UnkPlaceOffset_l8e67c8 offset = self->offset;
-    u32 kind = self->info->kind;
-    base::math::Vector3 angle = AngleOf(Unscaled(actor->xform), kind);
+    s32 kind = self->info->kind;
+    UnkVec3_b42 angle = ForKind(AnglesOf(Unscaled(actor->xform)), kind);
     StringPoolEntry* frame = self->info->frame;
     if (frame != &g_string_pool->empty) {
         if (UnkEntity* model = self->actor->model) {
@@ -111,14 +115,13 @@ void fn_71008e67c8(UnkPlace_l8e67c8* self) {
                 base::math::Vector3 s = fn_7100076cec(xform);
                 if (s.x != 0.0f && s.y != 0.0f && s.z != 0.0f)
                     fn_71000774fc(xform);
-                angle = AngleOf(fn_7100076e30(xform), kind);
+                angle = ForKind(AnglesOf(fn_7100076e30(m)), kind);
             }
         }
     }
     UnkPlaceTarget_l8e67c8* target = self->target;
-    base::math::Matrix44 m = fn_71000127c8(fn_7100078e54(angle.x, angle.y, angle.z),
-                                  fn_7100078e54(offset.x, offset.y, offset.z));
-    base::math::Vector3 pos = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &g_unk_710164b1b0);
+    base::math::Vector3 pos = Place(fn_71000127c8(fn_7100078e54(angle.x, angle.y, angle.z),
+                                                  fn_7100078e54(offset.x, offset.y, offset.z)));
     UnkPlaceObject_l8e67c8* object = target->object;
     UnkPlaceNode_l8e67c8* node = object->node;
     node->pos = pos;

@@ -1,3 +1,5 @@
+// UnkTU244: sets a view's projection (field of view, near/far) and places it at a position looking down -z.
+// Names and layouts are placeholders.
 #include "types.h"
 #include "game/UnkTU244.h"
 #include "game/UnkTU311.h"
@@ -42,6 +44,7 @@ static inline f32 SinOverCos(f32 a) {
 }
 
 // x is an angle in degrees, y and z two distances (z kept above y), key the position.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001b7bb8(UnkUnit282Element* element, void* key, f32 x, f32 y, f32 z) {
     auto* self = reinterpret_cast<UnkView_71001b7bb8*>(element);
     const base::math::Vector3* pos = static_cast<const base::math::Vector3*>(key);
@@ -51,28 +54,25 @@ void fn_71001b7bb8(UnkUnit282Element* element, void* key, f32 x, f32 y, f32 z) {
     self->field_0x88 = hi < z ? z : hi;
 
     f32 dist = __builtin_fmaxf(__builtin_fabsf(pos->z), 1.0f);
-    self->field_0xc0.x = 0.0f;
-    self->field_0xc0.y = 1.0f;
-    self->field_0xc0.z = 0.0f;
     self->field_0xcc.x = -1.0f;
     self->field_0xcc.y = 0.0f;
     self->field_0xcc.z = 0.0f;
+    self->field_0xc0.x = 0.0f;
+    self->field_0xc0.y = 1.0f;
+    self->field_0xc0.z = 0.0f;
     self->field_0x9c = dist;
     self->field_0x74 = dist;
 
     self->field_0xa8.x = pos->x;
     self->field_0xa8.y = pos->y;
     self->field_0xa8.z = pos->z;
-    self->field_0x80 = x;
     self->field_0xb4.x = 0.0f;
     self->field_0xb4.y = 0.0f;
     self->field_0xb4.z = -1.0f;
-    f32 dx = self->field_0xb4.x * dist;
-    f32 dy = self->field_0xb4.y * dist;
-    f32 dz = self->field_0xb4.z * dist;
-    f32 tx = self->field_0xa8.x + dx;
-    f32 ty = self->field_0xa8.y + dy;
-    f32 tz = self->field_0xa8.z + dz;
+    self->field_0x80 = x;
+    f32 tx = dist * self->field_0xb4.x + self->field_0xa8.x;
+    f32 ty = dist * self->field_0xb4.y + self->field_0xa8.y;
+    f32 tz = dist * self->field_0xb4.z + self->field_0xa8.z;
     self->field_0xd8.x = tx;
     self->field_0xd8.y = ty;
     self->field_0xd8.z = tz;
@@ -82,9 +82,9 @@ void fn_71001b7bb8(UnkUnit282Element* element, void* key, f32 x, f32 y, f32 z) {
     f32 c = __builtin_cosf(half);
     self->field_0x26c = c;
     f32 inv = 1.0f / c;
-    self->field_0x270 = inv;
     self->field_0x274 = c * c;
     self->field_0x278 = inv * self->field_0x268;
+    self->field_0x270 = inv;
 
     self->field_0x7c = SinOverCos(DegreesToRadians(x * 0.5f));
     f32 rad = DegreesToRadians(fn_7100217ee0(self->field_0x80, self->field_0x94));

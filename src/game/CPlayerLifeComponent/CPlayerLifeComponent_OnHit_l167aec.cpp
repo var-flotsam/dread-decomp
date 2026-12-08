@@ -1,31 +1,24 @@
-// DRAFT: 97.7%, KIND operations, 4 differing instructions, same size. What still differs:
-// 1. Timer test: the original keeps cset le / cset pl, tests `answer`, then orr (second, first) + cbz.
-//    This form gives the inverted pair (cset hi / cset mi, and, tbnz). Tried, no better: an inline
-//    helper returning the bool (either polarity), `!(time > -0.001f) || !(time < 0.2f)`, a ternary,
-//    `if (answer)` or `if (answer && ready)` nested around the call; worse (28.9%): the condition
-//    written inside the if, the flags as two locals, `|` for `||`, a `waiting` local.
-// The normalise matches through Normalized (game/UnkVec3fOps.h) applied to push itself.
 // CPlayerLifeComponent (unit 2716): reacts to a hit. Picks the hit direction, lets the attacker's
 // component answer the hit, passes the resulting push to the player's movement and, for hit kinds
-// 4 and 5, sends the game manager an event with the push's direction.
-// Names and layouts are placeholders.
+// 4 and 5, sends the game manager an event with the push's direction. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkHit;
+struct UnkHit_l167aec;
 
 // The player's movement (owner +0x200): takes the push.
 struct UnkHitMovement {
     void** vtable;
 
-    void vf_0x390(base::math::Vector3* push, UnkHit* hit) {
-        reinterpret_cast<void (*)(UnkHitMovement*, base::math::Vector3*, UnkHit*)>(vtable[0x390 / 8])(this, push, hit);
+    void vf_0x390(base::math::Vector3* push, UnkHit_l167aec* hit) {
+        reinterpret_cast<void (*)(UnkHitMovement*, base::math::Vector3*, UnkHit_l167aec*)>(vtable[0x390 / 8])(this, push, hit);
     }
 };
 
@@ -40,8 +33,8 @@ struct UnkHitFacing {
 struct UnkHitAnswer {
     void** vtable;
 
-    bool vf_0x680(UnkHit* hit, base::global::CFilePathStrId* path) {
-        return reinterpret_cast<bool (*)(UnkHitAnswer*, UnkHit*, base::global::CFilePathStrId*)>(
+    bool vf_0x680(UnkHit_l167aec* hit, base::global::CFilePathStrId* path) {
+        return reinterpret_cast<bool (*)(UnkHitAnswer*, UnkHit_l167aec*, base::global::CFilePathStrId*)>(
             vtable[0x680 / 8])(this, hit, path);
     }
 };
@@ -65,7 +58,7 @@ struct UnkHitSource {
     UnkHitAttacker* field_0x10;
 };
 
-struct UnkHit {
+struct UnkHit_l167aec {
     u8 pad_0x0[8];
     UnkHitSource* field_0x8;
     u8 pad_0x10[8];
@@ -79,26 +72,28 @@ struct UnkHit {
     u8 pad_0xcc[8];
     bool field_0xd4;
 };
-static_assert(__builtin_offsetof(UnkHit, field_0xc8) == 0xc8, "UnkHit layout");
+static_assert(__builtin_offsetof(UnkHit_l167aec, field_0xc8) == 0xc8, "UnkHit_l167aec layout");
 
-struct CPlayerLifeComponent {
+// The parts of CPlayerLifeComponent this function reads.
+struct UnkPlayerLife_l167aec {
     u8 pad_0x0[0x30];
     UnkHitOwner* field_0x30;
     u8 pad_0x38[0x428];
     f32 field_0x460;  // time since the attacker last answered a hit
 };
-static_assert(__builtin_offsetof(CPlayerLifeComponent, field_0x460) == 0x460, "CPlayerLifeComponent layout");
+static_assert(__builtin_offsetof(UnkPlayerLife_l167aec, field_0x460) == 0x460, "UnkPlayerLife_l167aec layout");
 
-struct UnkVec;
+struct UnkTU2689Speed;
+struct UnkTU2689SpeedFacing;
+struct UnkTU2689SpeedInput;
 
-base::math::Vector3 fn_7101158fa0(CPlayerLifeComponent* self, UnkHit* hit);
-base::math::Vector3 fn_71010d8590(UnkHitMovement* movement, base::math::Vector3* direction, UnkHit* hit);
-void fn_7101100d0c(UnkHitAnswer* answer, UnkHit* hit, base::global::CFilePathStrId* path);
-void fn_7100e038b0(UnkGameManager* dispatcher, void* key, UnkVec* vec, u64 arg);
+base::math::Vector3 fn_7101158fa0(UnkPlayerLife_l167aec* self, UnkHit_l167aec* hit);
+base::math::Vector3 fn_71010d8590(UnkTU2689Speed*, const UnkTU2689SpeedFacing*, const UnkTU2689SpeedInput*);
+void fn_7101100d0c(UnkHitAnswer* answer, UnkHit_l167aec* hit, base::global::CFilePathStrId* path);
 
 extern char g_unk_7172a0a198[] __attribute__((visibility("hidden")));  // the event's key
 
-void fn_7101167aec(CPlayerLifeComponent* self, UnkHit* hit) {
+void fn_7101167aec(UnkPlayerLife_l167aec* self, UnkHit_l167aec* hit) {
     UnkHitOwner* owner = self->field_0x30;
     UnkHitMovement* movement = owner->field_0x200;
     if (!movement)
@@ -114,15 +109,18 @@ void fn_7101167aec(CPlayerLifeComponent* self, UnkHit* hit) {
         base::global::CFilePathStrId path(g_empty_file_path_id);
         if (hit->field_0xd4 && (hit->field_0x1c != 2 || hit->field_0x18)) {
             f32 time = self->field_0x460;
-            bool ready = time <= -0.001f || !(time < 0.2f);
-            if (answer && ready && answer->vf_0x680(hit, &path)) {
+            bool ready = !(time > -0.001f) || !(time < 0.2f);
+            if (ready && answer && answer->vf_0x680(hit, &path)) {
                 fn_7101100d0c(answer, hit, &path);
                 self->field_0x460 = 0.0f;
             }
         }
     }
 
-    base::math::Vector3 push = fn_71010d8590(movement, &direction, hit);
+    base::math::Vector3 push =
+        fn_71010d8590(reinterpret_cast<UnkTU2689Speed*>(movement),
+                      reinterpret_cast<const UnkTU2689SpeedFacing*>(&direction),
+                      reinterpret_cast<const UnkTU2689SpeedInput*>(hit));
     movement->vf_0x390(&push, hit);
 
     if (!hit->field_0x22 && (hit->field_0xc8 & ~1u) == 4) {

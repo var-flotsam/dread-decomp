@@ -81,17 +81,16 @@ static inline void Reserve(UnkGlyphVector_l1eeef4* glyphs, u32 capacity) {
 }
 
 // The glyph at `index`; a growing array is first grown to hold it, with empty glyphs.
-static inline UnkLabelGlyph_l1eeef4& GlyphAt(UnkGlyphVector_l1eeef4* glyphs, u64 index) {
+static inline UnkLabelGlyph_l1eeef4& GlyphAt(UnkGlyphVector_l1eeef4* glyphs, u32 index) {
     if (glyphs->grow_on_access && glyphs->count <= index) {
         u32 capacity = glyphs->capacity;
         if (capacity <= index && glyphs->step != 0)
-            capacity = ((u32)index / glyphs->step + 1) * glyphs->step;
+            capacity = (index / glyphs->step + 1) * glyphs->step;
         Reserve(glyphs, capacity);
-        u64 n = index + 1;
-        Reserve(glyphs, n);
-        for (u64 i = glyphs->count; i < n; ++i)
+        Reserve(glyphs, index + 1);
+        for (u32 i = glyphs->count; i < index + 1; ++i)
             new (&glyphs->data[i]) UnkLabelGlyph_l1eeef4();
-        glyphs->count = n;
+        glyphs->count = index + 1;
     }
     return glyphs->data[index];
 }
@@ -107,7 +106,7 @@ void fn_71011eeef4(UnkGuiDisplayObject* label) {
             UnkLabelRun_l1eeef4* run = node->run;
             fn_710020c248(&run->field_0x68->field_0x20, depth);
             u32 count = run->glyphs.count;
-            for (u64 i = 0; i < count; ++i) {
+            for (u32 i = 0; i < count; ++i) {
                 UnkLabelGlyph_l1eeef4& glyph = GlyphAt(&run->glyphs, i);
                 if (glyph.object)
                     fn_710020ad90(&glyph.object->node, depth);

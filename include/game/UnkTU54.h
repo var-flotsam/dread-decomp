@@ -36,3 +36,4 @@ void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, cons
 void fn_710007839c(base::math::Matrix44* m);
 bool fn_7100076a5c(const base::math::Matrix44* m);
 base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
+base::math::Matrix44 fn_7100076e30(const base::math::Matrix44& src);

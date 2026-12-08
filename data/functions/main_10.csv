@@ -3163,7 +3163,7 @@ address,size,name,name_source,subsystem,status
 0x7101090430,8,lua_bind::LogPackNoCurrentlyUsedPfgFiles,string,script/bindings,O
 0x7101090440,8,lua_bind::PackSanityCheck,string,script/bindings,O
 0x7101090450,928,lua_bind::SetMaterialProperty,string,script/bindings,O
-0x71010907f0,1136,lua_bind::SetMaterialPropertyTransition,string,script/bindings,U
+0x71010907f0,1136,lua_bind::SetMaterialPropertyTransition,string,script/bindings,O
 0x7101090c60,92,fn_7101090c60,unknown,script/bindings?,O
 0x7101090cc0,8,lua_bind::FactorizerTest,string,script/bindings,O
 0x7101090cd0,192,lua_bind::AddCameraFXPreset,string,script/bindings,O
@@ -4360,7 +4360,7 @@ address,size,name,name_source,subsystem,status
 0x71010d94f4,120,fn_71010d94f4,unknown,game/player?,M
 0x71010d956c,204,fn_71010d956c,unknown,game/player?,O
 0x71010d9638,316,fn_71010d9638,unknown,game/player?,O
-0x71010d9774,328,fn_71010d9774,unknown,game/player?,U
+0x71010d9774,328,fn_71010d9774,unknown,game/player?,O
 0x71010d98bc,164,fn_71010d98bc,unknown,game/player?,O
 0x71010d9960,56,fn_71010d9960,unknown,game/player?,O
 0x71010d9998,56,fn_71010d9998,unknown,game/player?,O

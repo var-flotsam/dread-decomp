@@ -40,23 +40,32 @@ struct UnkStepResult_l0d43f8 {
 
 base::math::Vector3 fn_7100714d78(const Transform* self, const base::math::Matrix44* m);
 
+// Samples the timeline over its whole length into `motion`, every track flag set.
+inline void SampleWhole(UnkTimeline* timeline, UnkStruct_71007142e8* motion) {
+    UnkMotionTracks* tracks = timeline->tracks;
+    UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
+    fn_7100b8b3bc(timeline, motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
+}
+
+// The height the motion moves by, through `m`.
+inline f32 MovedY(const UnkStruct_71007142e8* motion, const base::math::Matrix44* m) {
+    base::math::Vector3 moved = fn_7100714d78(reinterpret_cast<const Transform*>(motion), m);
+    return moved.y;
+}
+
 UnkStepResult_l0d43f8 fn_71010d43f8(void* self, UnkTimeline* timeline, const base::math::Vector3* from, const base::math::Matrix44* m,
                                     f32 to_y, f32 max_time) {
     UnkStruct_71007142e8 motion;
     fn_71007142e8(&motion);
-    UnkMotionTracks* tracks = timeline->tracks;
-    {
-        UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
-        fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
-    }
+    SampleWhole(timeline, &motion);
     UnkStepResult_l0d43f8 r;
     f32 t = motion.time;
     if (t > 1.1920929e-7f) {
         if (t > max_time)
             t = max_time;
         r.time = t;
-        base::math::Vector3 d = fn_7100714d78(reinterpret_cast<const Transform*>(&motion), m);
-        r.velocity.y = (to_y - (from->y + d.y)) / t;
+        f32 moved_y = MovedY(&motion, m);
+        r.velocity.y = (to_y - (from->y + moved_y)) / t;
     }
     return r;
 }

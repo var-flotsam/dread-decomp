@@ -1,7 +1,6 @@
 // CInfesterShootAttack's unit (tools/tu_map.py unit 887): whether the shot may start. The base check and a
 // target are needed, the actor's AI must be a CInfesterAIComponent and its CEnemyMovement in mode 1, the
-// AI must find a side to shoot from within reach, and the AI's checks for the current state must pass;
-// then the answer is the inverse of fn_71005c6da0. Names and layouts are placeholders.
+// AI must find a side to shoot from within reach, and the AI's state checks must pass. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -103,21 +102,19 @@ bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
     UnkInfesterMovement_l5c6b28* movement = reinterpret_cast<UnkInfesterMovement_l5c6b28*>(movementObject);
 
     UnkInfesterShot_l5c6b28& shot = ai->shot;
-    bool inReach;
-    if (shot.state->mode != 0 || !(Facing(self) > 0.0f) ||
-        fn_71005cbcb4(reinterpret_cast<UnkInfesterAI_ovb0130*>(ai))) {
-        inReach = true;
-    } else {
-        inReach = Below(Owner(self)->y, fn_7100d7c990(OwnerActor(self))->field_0x37c,
-                        fn_7100d7c990(OwnerActor(self))->field_0x54) &
-                  (ai->field_0x3f == 0);
-    }
-    f32 reach = Owner(self)->radius + 100.0f;
+    bool inReach = shot.state->mode != 0 || !(Facing(self) > 0.0f) ||
+                   fn_71005cbcb4(reinterpret_cast<UnkInfesterAI_ovb0130*>(ai)) ||
+                   (Below(Owner(self)->y, fn_7100d7c990(OwnerActor(self))->field_0x37c,
+                          fn_7100d7c990(OwnerActor(self))->field_0x54) &
+                    (ai->field_0x3f == 0));
     UnkShotLimits_l5c6b28 limits = movement->limits;
+    f32 reach = Owner(self)->radius + 100.0f;
     u32 side;
     fn_71005cc96c(reinterpret_cast<UnkInfesterSelf_l5cc96c*>(ai), &side);
     bool found = fn_71005cc54c(ai, static_cast<u8>(side), limits, reach);
-    if (!inReach || !found || !shot.ready)
+    if (!inReach)
+        return false;
+    if (!found || !shot.ready)
         return false;
 
     if (shot.state->mode == 0) {
