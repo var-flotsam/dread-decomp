@@ -5304,7 +5304,7 @@ address,size,name,name_source,subsystem,status
 0x71003f4d28,484,fn_71003f4d28,unknown,game/ai?,O
 0x71003f4f0c,48,fn_71003f4f0c,unknown,game/ai?,O
 0x71003f4f3c,404,CBigkranXAIComponent_GetNextPatternEntry,inferred,game/ai?,O
-0x71003f50d0,672,fn_71003f50d0,unknown,game/ai?,U
+0x71003f50d0,672,fn_71003f50d0,unknown,game/ai?,m
 0x71003f5370,28,fn_71003f5370,unknown,game/ai?,O
 0x71003f538c,132,fn_71003f538c,unknown,game/ai?,O
 0x71003f5410,8,CBigkranXAIComponent::refl_Equals,reflection,game/ai,O

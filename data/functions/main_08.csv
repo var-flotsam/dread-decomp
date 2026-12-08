@@ -4436,7 +4436,7 @@ address,size,name,name_source,subsystem,status
 0x71008dbbb8,36,fn_71008dbbb8,unknown,unknown,O
 0x71008dbbdc,204,fn_71008dbbdc,unknown,game/components?,O
 0x71008dbca8,192,fn_71008dbca8,unknown,unknown,O
-0x71008dbd68,116,fn_71008dbd68,unknown,unknown,U
+0x71008dbd68,116,fn_71008dbd68,unknown,unknown,m
 0x71008dbddc,348,fn_71008dbddc,unknown,game/components?,O
 0x71008dbf38,20,base::reflection::ValueOps<CDoorLifeComponent::SState>::Equals,reflection,engine/reflection,O
 0x71008dbf4c,8,base::reflection::ValueOps<CDoorLifeComponent::SState>::Hash,reflection,engine/reflection,O

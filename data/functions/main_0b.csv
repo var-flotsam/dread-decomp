@@ -1080,7 +1080,7 @@ address,size,name,name_source,subsystem,status
 0x7100b20108,4,fn_7100b20108,unknown,gui?,O
 0x7100b2010c,36,fn_7100b2010c,unknown,gui?,O
 0x7100b20130,700,CGammaAdjustComposition_FindContentAndGammaSliderParts,inferred,gui?,O
-0x7100b203ec,1072,fn_7100b203ec,unknown,gui?,U
+0x7100b203ec,1072,fn_7100b203ec,unknown,gui?,m
 0x7100b2081c,588,fn_7100b2081c,unknown,gui?,U
 0x7100b20a68,156,fn_7100b20a68,unknown,gui?,O
 0x7100b20b04,512,fn_7100b20b04,unknown,gui?,O

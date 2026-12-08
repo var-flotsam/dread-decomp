@@ -3,6 +3,7 @@
 // the state is reset from the tunable and the attack is reset. Names and layouts are placeholders.
 #include "base/CountedRef.h"
 #include "game/CCharClassHecathonAIComponent.h"
+#include "game/CHecathonAIComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
@@ -12,9 +13,6 @@
 struct UnkActor;
 struct UnkNodeSet_b43a1;
 void fn_71005ac8f4(UnkNodeSet_b43a1* self, u64 v);
-
-struct UnkHecathonAI_b60;  // The same component, as CHecathonAIComponent_Timeline_b60.cpp lays it out.
-void fn_71005a9eac(UnkHecathonAI_b60* self);
 
 struct UnkHecathonTunable_l5a9a04 {
     u8 pad_0x0[0x44];

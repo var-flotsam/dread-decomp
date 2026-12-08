@@ -834,7 +834,7 @@ address,size,name,name_source,subsystem,status
 0x7100426c70,4,fn_7100426c70,unknown,game/ai?,O
 0x7100426c74,8,fn_7100426c74,unknown,game/ai?,O
 0x7100426c7c,360,CChozoCommanderAttack_GetDCShotAimAngle,inferred,game/ai?,O
-0x7100426de4,464,fn_7100426de4,unknown,game/ai?,U
+0x7100426de4,464,fn_7100426de4,unknown,game/ai?,m
 0x7100426fb4,148,CChozoCommanderAttack_SwitchOnPart,inferred,game/ai?,O
 0x7100427048,1336,fn_7100427048,unknown,game/ai?,U
 0x7100427580,80,fn_7100427580,unknown,game/ai?,O
@@ -5095,7 +5095,7 @@ address,size,name,name_source,subsystem,status
 0x71004d41f8,16,fn_71004d41f8,unknown,game/ai?,O
 0x71004d4208,292,fn_71004d4208,unknown,game/ai?,O
 0x71004d432c,176,fn_71004d432c,unknown,game/ai?,O
-0x71004d43dc,864,fn_71004d43dc,unknown,game/ai?,U
+0x71004d43dc,864,fn_71004d43dc,unknown,game/ai?,O
 0x71004d473c,216,fn_71004d473c,unknown,game/ai?,O
 0x71004d4814,392,fn_71004d4814,unknown,game/ai?,O
 0x71004d499c,140,fn_71004d499c,unknown,game/ai?,O

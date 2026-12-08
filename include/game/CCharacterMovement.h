@@ -36,3 +36,10 @@ bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step,
 void fn_7100978aa8(UnkBody_l9e13b4* body, UnkOwner_l9e13b4* owner, f32 dt);
 void fn_710097a664(UnkMorphBall_l94b548* self, UnkProbeHit_l94b548* hit);
 extern void* g_unk_7101a854c8[];
+
+// The movement as its request builders read it (CCharacterMovement_Movement_ovb0021.cpp).
+struct UnkTrackMovement_ovb0021;
+struct ActionInsertRequest;
+// Build the idle and the walking animation requests.
+ActionInsertRequest fn_71009767f4(UnkTrackMovement_ovb0021* self, bool forced);
+ActionInsertRequest fn_7100976944(UnkTrackMovement_ovb0021* self, bool forced);

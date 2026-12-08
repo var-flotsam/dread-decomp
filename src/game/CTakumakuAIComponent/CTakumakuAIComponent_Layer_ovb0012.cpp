@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkMotionRule.h"

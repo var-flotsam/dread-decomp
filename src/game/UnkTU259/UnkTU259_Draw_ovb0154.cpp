@@ -525,7 +525,8 @@ void fn_71001cf5e4(UnkGfxO_b0154* self, s32 mode) {
         object->callback(object);
     }
     if (mode != 2 && self->field_0x317a978)
-        fn_71001ce514(self);
+        // The same graphics system, in the draw list's layout.
+        fn_71001ce514(reinterpret_cast<UnkGfx_l1ce514*>(self));
 }
 
 struct UnkViewport_b0154s {

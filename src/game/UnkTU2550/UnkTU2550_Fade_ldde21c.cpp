@@ -2,6 +2,7 @@
 // Names and layouts are placeholders.
 #include "base/math/CVector4D.h"
 #include "engine/scene/UnkToggle.h"
+#include "game/UnkTU220.h"
 #include "game/UnkTU274.h"
 #include "types.h"
 
@@ -36,9 +37,6 @@ struct UnkGameObject_0x150 {
     u8 pad_0x149[0x7];
 };
 static_assert(sizeof(UnkGameObject_0x150) == 0x150, "layout");
-
-const CVector4D* fn_710019a404(UnkMaterial_dde21c* self, u32 index);
-void fn_710019a3d8(UnkMaterial_dde21c* self, u32 index, const CVector4D* value);
 
 static inline void Hide(UnkMarker_dde21c* marker) {
     UnkToggle* toggle = reinterpret_cast<UnkToggle*>(marker->field_0x18);

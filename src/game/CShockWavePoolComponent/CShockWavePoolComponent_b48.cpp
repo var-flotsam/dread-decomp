@@ -16,7 +16,6 @@ struct UnkShockWavePoolMember;
 struct UnkShockWavePoolFreshB48 : UnkShockWavePoolMember {
     UnkShockWavePoolFreshB48() { fn_71009f5730(reinterpret_cast<char*>(this)); }
 };
-void fn_71009f5d50(UnkShockWavePoolMember* self, const UnkShockWavePoolMember* other);  // assignment
 
 struct UnkShockWavePoolNodeB48 {
     u64 field_0x0;

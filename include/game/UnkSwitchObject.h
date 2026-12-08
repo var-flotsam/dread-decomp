@@ -6,6 +6,7 @@
 // Only the members the definition touches are spelled out; names and layout are placeholders.
 
 #include "base/UnkCloneCalls.h"
+#include "base/global/CStrId.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"
 
@@ -28,6 +29,10 @@ struct UnkSwitchObject {
     s32 field_0x244;
 };
 static_assert(__builtin_offsetof(UnkSwitchObject, field_0x244) == 0x244, "UnkSwitchObject placeholder layout");
+
+// Unit 134's constructor of the object (src/game/UnkTU134/UnkTU134_Construct_l14699c.cpp); `name` is handed
+// on to the sub-object at +0x28.
+void fn_710014699c(UnkSwitchObject* self, const base::global::CStrId* name);
 
 // Switches `self` on or off. Defined in src/game_lo/fn_7100146e60.cpp.
 void fn_7100146e60(UnkSwitchObject* self, bool enable);

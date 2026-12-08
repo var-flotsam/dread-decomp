@@ -941,7 +941,7 @@ address,size,name,name_source,subsystem,status
 0x710055231c,8,fn_710055231c,unknown,unknown,O
 0x7100552324,1496,fn_7100552324,unknown,unknown,U
 0x71005528fc,312,fn_71005528fc,unknown,ai/navmesh?,O
-0x7100552a34,188,fn_7100552a34,unknown,unknown,U
+0x7100552a34,188,fn_7100552a34,unknown,unknown,m
 0x7100552af0,648,fn_7100552af0,unknown,unknown,O
 0x7100552d78,4,fn_7100552d78,unknown,ai/behaviortree?,O
 0x7100552d7c,24,fn_7100552d7c,unknown,unknown,O

@@ -31,6 +31,7 @@ extern unk_static_init::UnkEnumType g_unk_71729f01f8;  // A profile button's sou
 extern unk_static_init::UnkEnumType g_unk_71729f0228;
 extern unk_static_init::UnkEnumType g_unk_71729f0278;
 extern unk_static_init::UnkEnumType g_unk_71729f0248;  // The global map's open sound event.
+extern unk_static_init::UnkEnumType g_unk_71729f0298;  // The gamma slider's sound event.
 extern UnkStateKey g_unk_71729f0178;
 extern UnkStateKey g_unk_71729f0180;
 extern void* g_unk_7101caba70[];  // the sound list's vtable group (two address points)

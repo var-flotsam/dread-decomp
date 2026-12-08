@@ -109,7 +109,6 @@ extern CStrId g_unk_71727c80a8;
 extern CStrId g_unk_71727c80f0;
 extern CStrId g_unk_71727c80f8;
 extern CStrId g_unk_71727c8100;
-extern CStrId g_unk_71727c8108;
 extern CStrId g_unk_71727c81e0;
 extern CStrId g_unk_71727c8228;
 extern CStrId g_unk_71727c8230;

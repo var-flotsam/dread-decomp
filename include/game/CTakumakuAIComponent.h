@@ -6,3 +6,8 @@
 #include "types.h"
 bool fn_71006d44a0(void*);
 extern f32 g_unk_7101a67de8;
+
+// The component as its layer weight's setter reads it (CTakumakuAIComponent_Layer_ovb0012.cpp).
+struct UnkTakumakuLayer_b0012;
+// Forwards the layer weight to the owner's anim-tree layer node.
+void fn_71006d6038(UnkTakumakuLayer_b0012* self, f32 value);
