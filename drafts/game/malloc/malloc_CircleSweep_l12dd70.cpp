@@ -12,8 +12,6 @@
 
 using base::math::CVector2D;
 
-bool fn_710012c840(const UnkSweep2D* sweep, const UnkCircle2D* circle, UnkContact2D* out, s32 mode);
-
 bool fn_710012dd70(const UnkCircle2D* a, void* x5, const UnkCircle2D& b, UnkContactPoint* out) {
     const CVector2D* step = static_cast<const CVector2D*>(x5);
     f32 x = a->x;

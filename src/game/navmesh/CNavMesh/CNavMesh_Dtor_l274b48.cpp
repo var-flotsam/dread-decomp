@@ -21,7 +21,6 @@ struct UnkNavTablesE93c;
 template <class V>
 struct UnkNavLoadMap;
 struct UnkNavLoadSlot360;
-void fn_710027e5a0(UnkNavTablesE5a0* self);
 void fn_710027e93c(UnkNavTablesE93c* self);
 void fn_710027e818(UnkNavLoadMap<UnkNavLoadMap<base::global::CRntVector<UnkNavLoadSlot360>>>* self);
 struct UnkClone_fn_710027e494;

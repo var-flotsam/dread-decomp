@@ -4043,7 +4043,7 @@ address,size,name,name_source,subsystem,status
 0x71001d2ea4,72,fn_71001d2ea4,unknown,unknown,O
 0x71001d2eec,212,fn_71001d2eec,unknown,unknown,O
 0x71001d2fc0,864,fn_71001d2fc0,unknown,unknown,U
-0x71001d3320,924,fn_71001d3320,unknown,unknown,U
+0x71001d3320,924,fn_71001d3320,unknown,unknown,O
 0x71001d36bc,1704,fn_71001d36bc,unknown,unknown,U
 0x71001d3d64,1184,fn_71001d3d64,unknown,engine/reflection?,U
 0x71001d4204,284,fn_71001d4204,unknown,unknown,O

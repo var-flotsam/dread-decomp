@@ -9,6 +9,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "types.h"
 
+struct UnkNavTablesE5a0;
 struct UnkElem;
 struct UnkNavMesh;
 struct UnkDirectionFilter;
@@ -38,3 +39,5 @@ bool fn_710027b780(UnkNavMesh* mesh, const base::math::CVector2D* point, u32 fla
 Vec2_ebfa7c* CNavMesh_GetVertex(UnkNavMesh* mesh, u16 index);
 bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const base::math::CVector2D* widths, u32 flags, u16* out_cell, u8* out_side);
 bool fn_710027df74(void* obj, UnkElem* elem);
+// The table clears (CNavMesh_Misc_ovb0018.cpp, UnkNavLoadMapClear_A1_b76.cpp, src/clones/).
+void fn_710027e5a0(UnkNavTablesE5a0* self);

@@ -439,7 +439,7 @@ address,size,name,name_source,subsystem,status
 0x7100519218,392,CEmmySearchingAction_TryStartSearch,inferred,ai/behaviortree?,O
 0x71005193a0,1100,fn_71005193a0,unknown,ai/behaviortree?,U
 0x71005197ec,8,fn_71005197ec,unknown,ai/behaviortree?,O
-0x71005197f4,852,fn_71005197f4,unknown,ai/behaviortree?,U
+0x71005197f4,852,fn_71005197f4,unknown,ai/behaviortree?,O
 0x7100519b48,172,fn_7100519b48,unknown,ai/behaviortree?,O
 0x7100519bf4,248,fn_7100519bf4,unknown,ai/behaviortree?,O
 0x7100519cec,800,fn_7100519cec,unknown,ai/behaviortree?,U

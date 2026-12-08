@@ -145,7 +145,9 @@ struct UnkGameManager {
     void* field_0x2258;  // a GUI flag reference: its +0x10 holds the composition (fn_7100b2de48)
     u8 pad_0x2260[0x10];
     void* field_0x2270;    // another
-    u8 pad_0x2278[0x1cc];
+    u8 pad_0x2278[0xc];
+    u32 field_0x2284;  // a stamp that caches compare against to see whether to rebuild (fn_71006f3494)
+    u8 pad_0x2288[0x1bc];
     f32 field_0x2444;  // the game time (fn_7100a5ee80 adds to it and compares; fn_7101105990 copies it)
     u8 pad_0x2448[0x8];
     UnkGameManagerIdLists field_0x2450;  // objects by the id they register under (fn_7100de9540)
