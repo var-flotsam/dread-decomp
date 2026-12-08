@@ -113,7 +113,7 @@ void fn_710018d3d0(UnkEmitter_l18d3d0* self, const base::math::Vector3* directio
     f32 prodX = sizeX * (f32)(flags & 1);
     f32 prodY = sizeY * (f32)(flags & 1);
 
-    for (u32 i = 0; i < count; i++) {
+    for (u32 i = 0, left = count; left != 0; left--, i++) {
         u32 particle = self->indices[i];
         const base::math::Vector3* a = self->field_0xb8.At(particle);
         const base::math::Vector3* b = self->field_0xe0.At(particle);
