@@ -1376,7 +1376,7 @@ address,size,name,name_source,subsystem,status
 0x71006325d0,752,fn_71006325d0,unknown,game/ai?,U
 0x71006328c0,492,fn_71006328c0,unknown,game/ai?,U
 0x7100632aac,480,fn_7100632aac,unknown,game/ai?,O
-0x7100632c8c,424,fn_7100632c8c,unknown,game/ai?,U
+0x7100632c8c,424,fn_7100632c8c,unknown,game/ai?,O
 0x7100632e34,176,CPoisonFlyDiveAttack_ClearStateAndReleaseHandle,inferred,game/ai?,O
 0x7100632ee4,320,fn_7100632ee4,unknown,game/ai?,O
 0x7100633024,8,fn_7100633024,unknown,game/ai?,O
