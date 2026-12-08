@@ -122,6 +122,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71000cef84,84,drafts/game/UnkTU83/fn_71000cef84.cpp,operations,14.3,15,lean-b1,loop reload/index shape (lsl/lsr 3) not reproduced; unrolled instead
 0x71000d0dc0,316,drafts/game/UnkTU83/fn_71000d0dc0.cpp,operations,55.7,35,lean-b1,index register split and pool reload after move-from folded (312 vs 316 bytes); sibling of fn_71000ce604 on CF
 0x71000e8044,212,drafts/game/UnkTU85/fn_71000e8044.cpp,control flow,34.0,31,lean-b1,control flow: not-found path jumps to shared end compare instead of duplicating it; found path laid out after
+0x71000ea448,2032,drafts/game/UnkTU88/UnkTU88_Resolve_l0ea448.cpp,control flow,28.7,356,lean-q,the branch for a path containing '/' (copy the id; empty path) compiles 26 instructions longer; which shifts t
 0x71000eaf20,984,drafts/game/UnkTU88/fn_71000eaf20.cpp,registers or order,65.4,85,lean-ob1,registers only with a u32 flag (src/base/UnkResRegistry.cpp declares u8; the caller's declaration must follow)
 0x71000eb420,512,drafts/game/UnkTU88/UnkTU88_Acquire_l0eb420.cpp,control flow,48.4,58,lean-j,block layout of record lookup (found path out of line); separate result tail after fn_7100017390; GOT load ord
 0x71000eb984,324,drafts/game/UnkTU88/fn_71000eb984.cpp,control flow,51.9,39,fd-run2,first draft: Same walk; but the resource's path is viewed as UnkPooledStrId<g_unk_7101d47200> (as AssetName's path is) and the elemen
@@ -195,6 +196,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710012c3b0,456,drafts/game/malloc/fn_710012c3b0.cpp,operations,22.8,87,lean-o1,point-count expression (closed compare not CSEd with edge count xor); loop register shifts
 0x710012c6e0,120,drafts/game/malloc/fn_710012c6e0.cpp,operations,16.7,24,lean-b2,original zero-stores the result before the early-out; only that str xzr and a load-order shift differ
 0x710012c840,604,drafts/game/malloc/fn_710012c840.cpp,registers or order,61.6,58,lean-oc2,start/center float register allocation (s10/s11 vs temporaries)
+0x710012ce70,1652,drafts/game/malloc/malloc_SweepSegment_l12ce70.cpp,operations,10.4,369,lean-q,stack layout (edge/size slots 0x10 off); size kept in regs; hit zeroing before count check; near-zero test bra
 0x710012d4f0,448,drafts/game/malloc/fn_710012d4f0.cpp,operations,31.0,77,lean-p1,constant/half-size scheduling at entry; axis case stores single floats in the original; pairs here
 0x710012d770,484,drafts/game/malloc/malloc_BoxVsOrientedBox_l12d770.cpp,operations,80.2,24,lean-f,local box from size: fmul/stp schedule differs; stack slots of step/flat/world results swapped
 0x710012dd70,312,drafts/game/malloc/malloc_CircleSweep_l12dd70.cpp,operations,10.3,67,lean-j,b's center is held in GPRs (ldp w22;w23) across the call in the original; ours keeps floats or copies 8 bytes
@@ -467,6 +469,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71002a25f0,772,drafts/game/UnkTU365/fn_71002a25f0.cpp,control flow,29.0,131,lean-r2kh,block layout of the second polygon prev-edge index (EdgeCount fallback inline vs out of line); rest of diff un
 0x71002a2dc8,704,drafts/game/UnkTU365/fn_71002a2dc8.cpp,control flow,14.9,149,lean-r2kb,stack slot order of segment vs end point; and the link-at-index loop shape (head check before index countdown)
 0x71002a3dbc,500,drafts/game/UnkTU365/fn_71002a3dbc.cpp,control flow,18.9,101,lean-r2kh,near-test branch shape (fccmp condition order) and 8 extra bytes; per-axis loop helper gets layout close
+0x71002a3fb0,1564,drafts/game/UnkTU365/UnkTU365_TraceOutline_l2a3fb0.cpp,control flow,11.3,331,lean-q,control flow: 42 vs 44 branches in the edge-matching chain and exit test; segment index math scheduled differe
 0x71002a45cc,584,drafts/game/UnkTU365/fn_71002a45cc.cpp,control flow,40.4,84,lean-r2kh,one extra jump in the link search/loop exit; stack slots and edge-cursor load order differ
 0x71002a4e74,1752,drafts/game/UnkTU365/UnkTU365_NextPortal_l2a4e74.cpp,operations,1.3,432,lean-d,operations: opcodes 98.2% in order; but ours uses x27/x28 (extra callee-saved; 448 vs 438 insns) and frame 0xe
 0x71002a6598,1312,drafts/game/UnkTU365/UnkTU365_SidePortals_l2a6598.cpp,control flow,16.1,274,lean-d,control flow: vertex-id search guard order and the 20-retry lookup loop shape differ; 91% opcodes in order (dr
@@ -1132,6 +1135,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71006966d0,692,drafts/game/CScorpiusAIComponent/fn_71006966d0.cpp,control flow,50.3,86,lean-r2ki,block layout of the attack-choice tails; second-or-third pick compiles to csel instead of the shared tst/cinc
 0x7100696f04,1916,drafts/game/CScorpiusAIComponent/fn_7100696f04.cpp,registers or order,97.5,12,lean-fam0a,ALIAS: 10.4% -> 95.8% without strict aliasing (unit 1027 not in data/unit_flags.csv); original reloads event d
 0x710069b410,1168,drafts/game/CScourgeTongueSlashAttack/fn_710069b410.cpp,build fails,,,pilot14o,our build threads the null-AI path straight to return (the original rechecks owner and char class on each cast
+0x710069bfe8,1528,drafts/game/CScourgeTongueSlashAttack/CScourgeTongueSlashAttack_Begin_l69bfe8.cpp,control flow,36.6,235,lean-q,control flow: 33 vs 31 branches; 13 vs 12 jumps in the turn-track choice; register choice (x22/x24)
 0x710069d8c4,740,drafts/game/behaviortree/CScourgeComputeAttackPositionAction/fn_710069d8c4.cpp,operations,43.2,102,sib-cloud-1,near-box compare loads/order differ; fmov-from-int regs for start pos; call order of fn_71010cc3a4 add
 0x710069fa90,356,drafts/game/CScourgeAIComponent/CScourgeAIComponent_Quad_l69fa90.cpp,operations,9.0,80,lean-nt400-b,operations: cross product and rotate-call setup order/stack layout (dir at sp; center at sp+0x10; rotated at s
 0x710069fe28,508,drafts/game/CScourgeAIComponent/CScourgeAIComponent_Reach_l69fe28.cpp,operations,5.5,116,lean-nt1k-b,AI cast result folded to a bool (original keeps the pointer in x23 and selects it); frame 8 bytes smaller; x27
@@ -1245,6 +1249,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100705830,564,drafts/game/UnkTU1127/fn_7100705830.cpp,operations,3.5,134,lean-r2kg,the already-listed search loop: the original keeps a found flag (cset/orr) with a pointer latch and loads the
 0x7100705a64,408,drafts/game/UnkTU1127/fn_7100705a64.cpp,operations,52.4,48,lean-r2kg,inlined erase: the widened loop counter copy (mov) is placed before the first release in the original; and the
 0x7100705cec,1260,drafts/game/UnkTU1128/fn_7100705cec.cpp,control flow,17.5,258,lean-r2ki,block layout (fn_71007080dc branch placed last; one branch more) and a few scheduling differences in the segme
+0x7100706b10,1532,drafts/game/UnkTU1130/UnkTU1130_FindPath_l706b10.cpp,control flow,4.4,366,lean-q,early path now bl+b (query declared at top); self->path address not hoisted before 0x12ac0 test; rest of diff
 0x71007077c8,1208,drafts/game/UnkTU1130/fn_71007077c8.cpp,operations,44.7,166,pilot14o,one instruction short (301 vs 302) and registers differ from the top on; opcodes 96.5% in order; misaligned pa
 0x710070da74,536,drafts/game/UnkTU1134/UnkTU1134_Start_l70da74.cpp,operations,61.9,43,lean-j,def->field_0x34 read as byte (bitfield) not word; field_0x14/bit-1 test not merged into cmp+ccmp; guarded-stat
 0x710070dc8c,364,drafts/game/UnkTU1134/fn_710070dc8c.cpp,registers or order,97.8,2,overnight,
@@ -2063,6 +2068,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100daeb50,304,drafts/game/CAIManager/CTunableAIManager/fn_7100daeb50.cpp,operations,40.3,45,lean-b4,float compare order and register use differ; any-kind test (RULES 11; 2026-12-03): fail; on an input where the original faults; its calls or stores part from the original's before that fault; not to be promoted unchanged
 0x7100db27a8,600,drafts/game/UnkTU2542/UnkTU2542_CreateTree_ldb27a8.cpp,control flow,39.3,88,lean-j,cast-ref assignment: original keeps the cast result in a fresh register (csel x8) and has an extra null path (
 0x7100db3f24,376,drafts/game/UnkTU2543/UnkTU2543_Unregister_ldb3f24.cpp,control flow,24.5,64,lean-g,draft (Find helper + Erase) is 348 B vs 376 B; 95% opcode shape: an inlined null check or duplicated count-dec
+0x7100db7b6c,1512,drafts/game/UnkTU2544/UnkTU2544_Construct_ldb7b6c.cpp,operations,60.3,147,lean-q,inlined state Add loop: original guards on count*8 and keeps begin across the three Adds (end = begin + bytes)
 0x7100dca36c,412,drafts/game/UnkTU2544/fn_7100dca36c.cpp,registers or order,98.1,2,overnight,proved by tools/equiv_test.py; held: 15 declaration problems: src/game/UnkTU2544/fn_7100dca36c.cpp:367 fn_7100dcc2cc: void fn_7100dcc2cc(UnkRush_b0195*) -> declared in include/game/UnkTU2544.h: include that header and drop this declar...
 0x7100dcafbc,444,drafts/game/UnkTU2544/fn_7100dcafbc.cpp,registers or order,98.2,2,overnight,
 0x7100dcbd88,476,drafts/game/UnkTU2544/fn_7100dcbd88.cpp,registers or order,99.2,1,overnight,

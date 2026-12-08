@@ -20,6 +20,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkShotWeakRef.h"
+#include "game/UnkSwarmRecord_l74b1ec.h"
 #include "game/UnkSwarmSlot.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
@@ -93,25 +94,6 @@ struct UnkSwarmOwner_ovb6 {
     UnkSwarmOwnerPart_ovb6* field_0x1b8;
 };
 
-// The layout of a base::global::CRntVector, freed when it goes out of scope.
-struct UnkSwarmTargets_ovb6 {
-    void** data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkSwarmTargets_ovb6() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 struct UnkSwarmController_ovb6 {
     virtual void vf_0x0();
     u8 pad_0x8[0x28];
@@ -141,7 +123,7 @@ struct UnkSwarmController_ovb6 {
     typedef void (*StepFn)(UnkSwarmController_ovb6*, f32);
     typedef void (*GroupStepFn)(UnkSwarmController_ovb6*, f32, s32);
     typedef bool (*AcceptsFn)(UnkSwarmController_ovb6*, UnkSwarmMember_ovb6*, void*);
-    typedef void (*TargetsFn)(UnkSwarmController_ovb6*, f32, UnkSwarmTargets_ovb6*);
+    typedef void (*TargetsFn)(UnkSwarmController_ovb6*, f32, base::global::CRntVector<UnkSwarmRecord_l74b1ec>*);
     template <class Fn>
     Fn Slot(u32 offset) {
         return (*reinterpret_cast<Fn**>(this))[offset / 8];
@@ -273,7 +255,10 @@ struct UnkSwarmPlayer_ovb6 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-UnkSwarmTargets_ovb6 fn_710074ab2c(UnkSwarmController_ovb6* self);
+// Plays the pending sound and returns every group's weight and weighted centre
+// (CSwarmControllerComponent_Targets_l74ab2c.cpp, which has its own view of the controller).
+struct UnkSwarmController_l74ab2c;
+base::global::CRntVector<UnkSwarmRecord_l74b1ec> fn_710074ab2c(UnkSwarmController_l74ab2c* self);
 void fn_710074a360(UnkSwarmController_ovb6* self, f32 dt);
 
 void fn_710074a0d4(UnkSwarmController_ovb6* self, f32 dt) {
@@ -285,8 +270,10 @@ void fn_710074a0d4(UnkSwarmController_ovb6* self, f32 dt) {
     }
     fn_710074a200(self, dt);
     {
-        UnkSwarmTargets_ovb6 targets = fn_710074ab2c(self);
+        base::global::CRntVector<UnkSwarmRecord_l74b1ec> targets =
+            fn_710074ab2c(reinterpret_cast<UnkSwarmController_l74ab2c*>(self));
         self->Slot<UnkSwarmController_ovb6::TargetsFn>(0x230)(self, dt, &targets);
+        targets.Free();
     }
     if (self->slots.count != 0) {
         // An unused array (only its default allocator is fetched).
