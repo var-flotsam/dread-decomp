@@ -9,12 +9,12 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkRefElem_b0188 {
+struct UnkRefElem_l196ccc {
     base::RefCounted* ref;
     u64 fields[6];
 
-    UnkRefElem_b0188() : ref(nullptr) {}
-    UnkRefElem_b0188(UnkRefElem_b0188&& o) : ref(nullptr) {
+    UnkRefElem_l196ccc() : ref(nullptr) {}
+    UnkRefElem_l196ccc(UnkRefElem_l196ccc&& o) : ref(nullptr) {
         if (base::RefCounted* p = o.ref) {
             ++p->ref_count;
             if (base::RefCounted* old = ref)
@@ -24,7 +24,7 @@ struct UnkRefElem_b0188 {
         }
         __builtin_memcpy(fields, o.fields, sizeof(fields));
     }
-    ~UnkRefElem_b0188() {
+    ~UnkRefElem_l196ccc() {
         if (base::RefCounted* p = ref)
             if (--p->ref_count == 0)
                 p->Delete();
@@ -51,7 +51,7 @@ struct UnkVolumeSetting_l199ac4 {
     f32 time;
 };
 
-static inline UnkVolumeSetting_l199ac4& Setting(UnkRefElem_b0188& entry) {
+static inline UnkVolumeSetting_l199ac4& Setting(UnkRefElem_l196ccc& entry) {
     return *reinterpret_cast<UnkVolumeSetting_l199ac4*>(entry.fields);
 }
 
@@ -79,7 +79,7 @@ static_assert(__builtin_offsetof(UnkSoundActor_l199ac4, audio) == 0x2b8, "layout
 
 struct UnkVolumeOwner_l199ac4 {
     u8 pad_0x0[0xb20];
-    base::global::CRntVector<UnkRefElem_b0188> entries;  // 0xb20
+    base::global::CRntVector<UnkRefElem_l196ccc> entries;  // 0xb20
 };
 
 UnkSoundCtl_l199ac4* fn_7101199e2c(UnkSoundActor_l199ac4* actor);
@@ -89,7 +89,7 @@ void fn_7101181564(UnkSoundCtl_l199ac4* self, f32 volume, f32 time);
 
 void fn_7101196ccc(void* self) {
     UnkVolumeOwner_l199ac4* owner = static_cast<UnkVolumeOwner_l199ac4*>(self);
-    for (UnkRefElem_b0188& entry : owner->entries) {
+    for (UnkRefElem_l196ccc& entry : owner->entries) {
         WeakHandle* handle = reinterpret_cast<WeakHandle*>(entry.ref);
         if (!handle)
             continue;
