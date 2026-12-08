@@ -13,6 +13,7 @@
 #include "game/CCharClassAutectorAIComponent.h"
 #include "game/CDrop.h"
 #include "game/CSpawnPointComponent.h"
+#include "game/ComponentKinds.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -119,11 +120,6 @@ static inline UnkSubAreaGuiCache* Cache() {
         g_unk_71727254f8 = cache;
     }
     return g_unk_71727254f8;
-}
-
-inline const CStrId& Kind_COLLISION() {
-    static const CStrId s_id("COLLISION", true);
-    return s_id;
 }
 
 // Whether the spawned class is the one named.
