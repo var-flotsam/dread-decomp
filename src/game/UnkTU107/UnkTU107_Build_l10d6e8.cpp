@@ -10,7 +10,6 @@ struct UnkBox_710010e470;
 struct UnkItem_l10d6e8;
 using E = UnkBox_710010e470;
 
-void fn_710010d604(UnkBox_b0236* box);
 char* fn_710010d664(char* p0, char* p1, u32 p2);
 void fn_710010d9fc(base::global::CRntVector<E>* tree, base::global::CRntVector<E>* boxes, u32 first, u32 last);
 

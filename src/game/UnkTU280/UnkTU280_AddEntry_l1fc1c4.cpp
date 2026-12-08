@@ -46,7 +46,6 @@ char* fn_710020dfbc(char* p0, u32 p1);
 char* fn_710020f13c(char* p0, u32 p1);
 char* fn_710020ffbc(char* p0);
 void fn_71001ffb38(UnkRectOwner_ovb0061* self, u32 a, UnkRectParent_ovb0061* parent, u32 b, bool flag);
-void fn_7100202d44(UnkItem* item, bool value);
 void fn_71001ffea4(UnkEntry_l1fc1c4* self);
 
 bool fn_71001fc1c4(UnkSceneManager* self, const UnkSceneLayerDesc* desc) {

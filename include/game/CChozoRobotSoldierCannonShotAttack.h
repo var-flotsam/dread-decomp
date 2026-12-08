@@ -4,5 +4,10 @@
 // 0x7100464700-0x7100467e70). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkAimSamples_b8fb48;
+
 extern u8 g_unk_71726cbb88[];
 extern void* g_unk_7101a383a0[];  // the cannon shot attack's vtable
+void fn_7100467cc4(UnkAimSamples_b8fb48* self, s32 capacity);
+extern UnkAimSamples_b8fb48 g_unk_71726cb9c8;

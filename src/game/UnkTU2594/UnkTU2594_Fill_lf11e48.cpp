@@ -4,6 +4,7 @@
 #include <new>
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU1118.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -20,7 +21,6 @@ struct UnkUnit1120Object_b69a4;
 struct UnkUnit1125Object_b0187f;
 
 void fn_7100702140(UnkGotoTargetNew* self, u32 id);
-void fn_71006fc4fc(UnkTU1118Object* self, u32 id);
 void fn_71006fbbfc(UnkObject1117_b0202* self, u32 id);
 void fn_71006ff6ec(UnkTU1119Object* self, u32 id);
 void fn_71007032cc(UnkHandler<UnkBytes3>* self, u32 id);

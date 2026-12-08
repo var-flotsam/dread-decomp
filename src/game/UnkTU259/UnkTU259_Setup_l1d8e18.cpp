@@ -3,6 +3,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"
+#include "game/UnkTU259.h"
 #include "types.h"
 
 struct UnkHandle;
@@ -10,8 +11,6 @@ struct UnkHandle;
 extern UnkHandle* g_unk_716e595ed0;
 extern UnkHandle* g_unk_716e595ed8;
 extern UnkHandle* g_unk_716e595ee0;
-
-f32 fn_71001d08f4(void* obj);
 
 struct UnkFilterPasses_l1d8e18 {
     u8 pad_0x0[0x8];

@@ -13,7 +13,6 @@
 base::math::Vector3 fn_71008e6254(const base::math::Vector3* v, s32 kind);
 UnkVec3_b42 fn_71008e62b8(const UnkVec3_b42* value, s32 mode);
 base::math::Matrix44 fn_7100076e30(const base::math::Matrix44& src);
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 
 struct UnkLightSource_8e64fc {
     u8 pad_0x0[0x4];

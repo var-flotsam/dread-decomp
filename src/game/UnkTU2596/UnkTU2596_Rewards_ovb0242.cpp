@@ -373,8 +373,6 @@ bool fn_7100f14f80(s32 kind, s32 variant) {
 struct UnkMusicTrigger;
 
 extern void* g_unk_7101caaf80[];
-extern void* g_unk_71729dc270[];
-extern void* g_unk_71729dc2a8[];
 
 // The constructor's view of the same object: its vtable and the name at +0x8.
 struct UnkRewardsCtorView_b0242 {

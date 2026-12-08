@@ -120,7 +120,6 @@ static_assert(__builtin_offsetof(UnkAutsharpAI_b0117, field_0x14785) == 0x14785,
 struct UnkLookAtPosControl_b69;
 bool fn_71002d603c(UnkLookAtPosControl_b69* self);
 char* fn_71002e28d0(char* p0, char* p1);
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 __attribute__((visibility("hidden"))) extern char g_unk_71726bee30[];
 
 // The owner's animation tree (+0x220): its bone controls are registered at +0x40.

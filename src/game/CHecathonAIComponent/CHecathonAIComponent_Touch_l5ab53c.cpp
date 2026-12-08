@@ -9,6 +9,7 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CCharClassHecathonAIComponent.h"
+#include "game/CPlayerLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
@@ -29,9 +30,6 @@ struct UnkRequest;
 struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
 struct UnkLavaDropsShape_A2_b71;
-
-void fn_710116a168(void* target, void* key);
-void fn_710116a170(void* self, void* item);
 
 struct UnkHecathonTunable_l5ab53c {
     u8 pad_0x0[0x44];

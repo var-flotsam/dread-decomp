@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkTU2676.h"
+#include "game/lua_lib.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -41,7 +42,6 @@ struct UnkTypedPair_ovb0016 {
 struct UnkEnumType;
 
 UnkEnumType* fn_7100231c1c();
-int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name);
 __attribute__((visibility("hidden"))) int fn_7100fbc640(lua_State* L);
 
 // The class's field with that name hash, null when there is none.

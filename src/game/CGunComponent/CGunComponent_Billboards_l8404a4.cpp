@@ -4,6 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU437.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
@@ -18,7 +19,6 @@ struct UnkGunBillboardKey_ovb0049 {
     u8 index;
 };
 
-void* fn_710034df0c(char* self, const CStrId* id);
 void fn_71008366fc(UnkGunBillboards_ovb0049* self, const void* path, u32 columns, u32 rows, u32 mode,
                    UnkGunBillboardKey_ovb0049 key, f32 size);
 

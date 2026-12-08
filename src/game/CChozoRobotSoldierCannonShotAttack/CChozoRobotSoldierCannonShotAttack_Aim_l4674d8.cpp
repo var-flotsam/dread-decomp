@@ -2,6 +2,7 @@
 // sampled table g_unk_71726cb9c8 (one sample per degree), turned by the frame's rotation and moved to its
 // translation; identity until the table is sampled. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -9,11 +10,7 @@
 
 struct UnkAimSamples_b8fb48;
 
-void fn_7100467cc4(UnkAimSamples_b8fb48* self, s32 capacity);
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
-
 extern bool g_unk_71726cb9c0;
-extern UnkAimSamples_b8fb48 g_unk_71726cb9c8;
 
 // One sample: the time and the bone's matrix.
 struct UnkAimSample_b8fb48 {

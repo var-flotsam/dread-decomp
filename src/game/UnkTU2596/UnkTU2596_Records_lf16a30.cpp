@@ -1,8 +1,10 @@
 // Unit 2596: the rewards screen's records step: updates its twenty-five record panels, shows those whose
 // time has come, and after three and a half seconds either moves on (a finished entry) or fades.
 // Names and layouts are placeholders.
+#include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkTU2596.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkVec_710048a194.h"
 #include "types.h"
@@ -59,13 +61,9 @@ struct UnkRecordStep_lf16a30 {
     u8 pad_0x8[0x10];
 };
 
-extern void* g_unk_71729dc270[];
-extern void* g_unk_71729dc2a8[];
 __attribute__((visibility("hidden"))) extern UnkRecordStep_lf16a30 g_unk_710164c028[25];
 
 struct UnkLabelScroller_b0035;
-void fn_71011ef574(UnkLabelScroller_b0035* self);
-char* fn_7100f15ce0(u32 mode);
 
 // The type and the kind of the reward entry at an index.
 static inline s32 EntryType(const UnkRewardsMode_b0242* self, s32 index) {

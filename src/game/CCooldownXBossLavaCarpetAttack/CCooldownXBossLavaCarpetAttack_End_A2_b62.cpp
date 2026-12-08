@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCooldownXBossAttack.h"
+#include "game/CPlayerLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTimelineCalls.h"
@@ -25,7 +26,6 @@ struct UnkLaserBite_b59;
 struct UnkZiplineLinkTarget_b49;
 struct UnkCarpetAI_b62a2;
 void fn_71004d4a28(UnkCarpetAI_b62a2* ai);
-void fn_710116a170(void* self, void* item);
 
 struct UnkCarpetAI_b62a2 {
     virtual const CClass* vf_0x0();

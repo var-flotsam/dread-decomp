@@ -75,7 +75,6 @@ struct UnkTypedPair_ovb0016 {
     void* obj;
 };
 
-int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name);
 void fn_7100fc0a80(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name);
 
 // Where the value lives: inline when it fits in 8 bytes, else through field_0x0.

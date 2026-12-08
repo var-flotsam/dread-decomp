@@ -27,7 +27,6 @@ struct UnkGrappleAnswer_b50;
 // The acid ball actor's definition.
 extern CStrId g_unk_71726f8570 __attribute__((visibility("hidden")));
 
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 void* fn_7100625618(void* owner);  // refl_FindTyped of "MOVEMENT".
 
 struct UnkOwner_l6250c0 {

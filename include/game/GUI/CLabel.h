@@ -9,6 +9,7 @@
 #include "base/global/CRntString.h"
 #include "types.h"
 
+struct UnkLabelScroller_b0035;
 struct UnkLabelLayout;
 struct UnkStruct_71011ebdb4;
 void fn_71011ebdb4(UnkStruct_71011ebdb4* self);
@@ -29,3 +30,4 @@ void fn_71011f05d4(UnkGlyphVector* self, u32 capacity);
 UnkGlyphVector* fn_71011ee3b4(UnkGlyphVector* self, const UnkGlyphVector* other);
 void fn_71011ecfbc(UnkGuiDisplayObject* label, const char32_t* text);  // Sets the label's text.
 void fn_71011ec424(UnkGuiDisplayObject* label, const base::global::CRntString& text);
+void fn_71011ef574(UnkLabelScroller_b0035* self);

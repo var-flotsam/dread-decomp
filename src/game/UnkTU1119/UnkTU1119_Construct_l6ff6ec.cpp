@@ -2,11 +2,11 @@
 // the vtable and builds the member at +0x12ca8 (a derived kind of 1118's member). Names and layouts are
 // placeholders.
 #include "base/global/CRntVector.h"
+#include "game/UnkTU1118.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "types.h"
 
 struct UnkTU1118Object;
-void fn_71006fc4fc(UnkTU1118Object* self, u32 id);
 
 extern char g_unk_7101a6b9c0[];
 extern char g_unk_7101a264a8[];

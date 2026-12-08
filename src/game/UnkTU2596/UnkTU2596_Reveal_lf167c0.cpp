@@ -2,9 +2,11 @@
 // has come, and once the timer passes five seconds with a pending entry, either finishes or fades.
 // Names and layouts are placeholders.
 #include "game/CBossAIComponent.h"
+#include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2571.h"
+#include "game/UnkTU2596.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkVec_710048a194.h"
 #include "base/global/CRntVector.h"
@@ -62,12 +64,9 @@ struct UnkRevealStep_lf167c0 {
     u8 pad_0x8[0x10];
 };
 
-extern void* g_unk_71729dc270[];
 __attribute__((visibility("hidden"))) extern UnkRevealStep_lf167c0 g_unk_710164bf80[7];
 
 struct UnkLabelScroller_b0035;
-void fn_71011ef574(UnkLabelScroller_b0035* self);
-char* fn_7100f15ce0(u32 mode);
 
 static inline u8* Timer() {
     u8* t = g_unk_71726bc558;
