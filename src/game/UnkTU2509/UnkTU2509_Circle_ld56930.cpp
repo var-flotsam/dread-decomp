@@ -2,6 +2,8 @@
 // offered to the shape's filter, then reported to the sink at the shape's depth.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "game/UnkCircle2D.h"
+#include "game/UnkTU110.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "types.h"
 
@@ -64,14 +66,6 @@ inline UnkFlags_d56604 Report_d56930(void* sink, const Vec3_d56604& point, const
     return reply;
 }
 
-// A circle in the plane.
-struct UnkCircle_d56930 {
-    base::math::CVector2D center;
-    f32 radius;
-};
-
-// The circle test: the sweep against the circle.
-bool fn_710012c840(const UnkQueryBox* sweep, const UnkCircle_d56930* circle, UnkSweepContact_d56930* out, u32 arg2);
 
 typedef UnkFlags_d56604 (*UnkShapeFilter_d56930)(void* ctx, const UnkQueryBox* box, UnkShape2* shape, const UnkMtx34* xf,
                                                  UnkSweepContact_d56930* contact);
@@ -85,16 +79,21 @@ struct UnkCircleShape_d56930 {
     f32 radius;                     // 0xa8
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkFlags_d56604 fn_7100d56930(UnkWorld* self, const UnkQueryBox* box, UnkShape2* shape, const UnkMtx34* xf, void* arg,
                               u32 arg2) {
     UnkCircleShape_d56930* s = reinterpret_cast<UnkCircleShape_d56930*>(shape);
     UnkFlags_d56604 result = NoFlags_d56604();
     const base::math::CVector2D origin{0.0f, 0.0f};
-    UnkCircle_d56930 circle;
+    UnkCircle2D circle;
     circle.radius = s->radius;
-    circle.center = Add2(base::math::CVector2D{xf->m[3], xf->m[7]}, origin);
+    base::math::CVector2D center = Add2(base::math::CVector2D{xf->m[3], xf->m[7]}, origin);
+    circle.x = center.x;
+    circle.y = center.y;
     UnkSweepContact_d56930 contact;
-    if (fn_710012c840(box, &circle, &contact, arg2)) {
+    // The query box is the sweep, and the contact the 2D tests' contact, as fn_710012c840 reads them.
+    if (fn_710012c840(reinterpret_cast<const UnkSweep2D*>(box), &circle, reinterpret_cast<UnkContact2D*>(&contact),
+                      arg2)) {
         UnkSweepContact_d56930 hit = contact;
         if (!arg) {
             result = MakeFlags(3);
