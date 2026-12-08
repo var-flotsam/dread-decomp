@@ -1,10 +1,8 @@
 // Unit 2567: true when the object has a current entry with a non-zero weight and its owner's id is neither of two global ids.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/UnkTU2564.h"
 #include "types.h"
-
-extern base::global::CStrId g_unk_71727c8108;
-extern base::global::CStrId g_unk_71727c8110;
 
 struct UnkIdOwner_leb7f08 {
     base::global::CStrId id;
@@ -26,6 +24,7 @@ struct UnkWeightedSet_leb7f08 {
 };
 static_assert(__builtin_offsetof(UnkWeightedSet_leb7f08, records) == 0x64, "layout");
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100eb7f08(UnkWeightedSet_leb7f08* self) {
     if (self->owner && self->current != 0xffffffff && self->records[self->current].weight != 0.0f) {
         const base::global::CStrId& id = self->owner->id;
