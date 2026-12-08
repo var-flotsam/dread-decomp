@@ -2682,7 +2682,7 @@ address,size,name,name_source,subsystem,status
 0x710059bcd8,16,fn_710059bcd8,unknown,game/ai?,O
 0x710059bce8,260,fn_710059bce8,unknown,game/ai?,M
 0x710059bdec,184,fn_710059bdec,unknown,game/ai?,O
-0x710059bea4,424,fn_710059bea4,unknown,game/ai?,U
+0x710059bea4,424,fn_710059bea4,unknown,game/ai?,m
 0x710059c04c,376,fn_710059c04c,unknown,game/ai?,O
 0x710059c1c4,28,fn_710059c1c4,unknown,game/ai?,O
 0x710059c1e0,132,fn_710059c1e0,unknown,game/ai?,O

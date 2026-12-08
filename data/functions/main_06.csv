@@ -4036,10 +4036,10 @@ address,size,name,name_source,subsystem,status
 0x710069f728,516,fn_710069f728,unknown,game/ai?,O
 0x710069f92c,356,fn_710069f92c,unknown,game/ai?,O
 0x710069fa90,356,fn_710069fa90,unknown,game/ai?,U
-0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,U
+0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,O
 0x710069fe28,508,fn_710069fe28,unknown,game/ai?,U
 0x71006a0024,468,fn_71006a0024,unknown,game/ai?,U
-0x71006a01f8,444,fn_71006a01f8,unknown,game/ai?,U
+0x71006a01f8,444,fn_71006a01f8,unknown,game/ai?,O
 0x71006a03b4,4,fn_71006a03b4,unknown,game/ai?,O
 0x71006a03b8,200,fn_71006a03b8,unknown,game/ai?,O
 0x71006a0480,172,fn_71006a0480,unknown,game/ai?,U
