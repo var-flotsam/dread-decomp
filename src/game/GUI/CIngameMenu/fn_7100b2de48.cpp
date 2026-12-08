@@ -3,7 +3,7 @@
 // of the global object, and unless the game manager's object at 0x498 is already in place
 // (vf_0x68), sets it up (vf_0x70) and records two flags, applying each (fn_71011cdc30) that is
 // set. Finally the global at 0x7101d47340 (created on first use) gets 0xfd.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "UnkArmMemberFn.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
@@ -940,7 +940,7 @@ struct UnkIdPairValue_b2de48 {
 
 // fn_71000267f8 on the id pair: the pair is the ids and the resource, the value the ids alone.
 static inline void AssignIds(UnkIdPair* pair, const UnkIdPairValue_b2de48& value) {
-    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), reinterpret_cast<const UnkStrIdPathPair&>(value));
+    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), reinterpret_cast<const base::core::AssetID&>(value));
 }
 void fn_71011d931c(UnkMenuStates* self);
 void CIngameMenu_BuildStateTable(UnkMenuStates* self);

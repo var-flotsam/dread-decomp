@@ -4,7 +4,7 @@
 // the object's base at +8; the layout of base/UnkHashMap.h). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "game/UnkLightBase.h"
 #include "game/UnkLightNode.h"
@@ -24,7 +24,7 @@ using UnkLightMap = base::global::CRntDictionary<UnkLightBase*, UnkLightObject*>
 // Creates a scene object, hands it the resource (also at +0xa0 and through its node's vf_0x90
 // when there is one) and enters it in the map. Stores the object in `out` when given and returns
 // its base.
-UnkLightBase* fn_71008f2444(UnkLightMap* map, UnkCountedResource* resource, UnkLightObject** out,
+UnkLightBase* fn_71008f2444(UnkLightMap* map, base::core::CAsset* resource, UnkLightObject** out,
                             const void* arg) {
     auto* obj = static_cast<UnkLightObject*>(AllocateObject(sizeof(UnkLightObject), 0x38));
     fn_710014419c(obj, arg);

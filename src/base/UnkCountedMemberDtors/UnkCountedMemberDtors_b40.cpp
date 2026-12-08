@@ -3,7 +3,7 @@
 // 247, 250 and 256 of tools/tu_map.py; the same shape as fn_71001bd92c (src/game_s1/fn_71001bd92c.cpp).
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU216.h"
@@ -17,10 +17,10 @@ struct UnkMember_b40 {
 };
 
 struct UnkCountedRef_b40 {
-    UnkCountedResource* counted;
+    base::core::CAsset* counted;
 
     ~UnkCountedRef_b40() {
-        if (UnkCountedResource* held = counted; held && --held->ref_count == 0)
+        if (base::core::CAsset* held = counted; held && --held->ref_count == 0)
             fn_710001737c(held);
     }
 };

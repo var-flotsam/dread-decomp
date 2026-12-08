@@ -1,7 +1,7 @@
 // Unit 260 (render passes, no reliable name): sets one render property, chosen by its string-id hash, from
 // the value it points to: render-target state, flags kept in globals, and the owner's own settings (the
 // setter beside fn_71001e065c's query). Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
@@ -54,9 +54,9 @@ void fn_710014f48c(void* object);
 
 // A counted reference to a resource.
 struct UnkResourceRef_l1dfc74 {
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
-    explicit UnkResourceRef_l1dfc74(UnkCountedResource* r) : resource(nullptr) {
+    explicit UnkResourceRef_l1dfc74(base::core::CAsset* r) : resource(nullptr) {
         if (r) {
             ++r->ref_count;
             resource = r;

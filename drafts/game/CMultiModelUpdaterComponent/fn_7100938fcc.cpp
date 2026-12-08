@@ -5,7 +5,7 @@
 // Needs UnkGameManagerIdTable::field_0xd18 (a CStrId at 0xd18; tested with build/lean/scratch/UnkGameManagerIdTable.h).
 #include "game/UnkGameManagerIdTable.h"
 #include "base/UnkCloneCalls.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -31,9 +31,9 @@ struct UnkResourceHolder_b0252;
 struct UnkClone_fn_71001c3314;
 extern template void base::refl_SetBool<UnkClone_fn_71001c3314, 0x360>(char*, bool);
 
-void fn_71001434b8(UnkModel* model, UnkCountedResource* resource);
+void fn_71001434b8(UnkModel* model, base::core::CAsset* resource);
 void fn_71001435f0(UnkModel* model, const base::math::Vector3* scale);
-void* fn_7100141f1c(UnkPoolMap_b0252* map, UnkCountedResource* resource, UnkResourceHolder_b0252** out,
+void* fn_7100141f1c(UnkPoolMap_b0252* map, base::core::CAsset* resource, UnkResourceHolder_b0252** out,
                    UnkTaggedSubArg* name);
 s32 fn_71001c14fc(UnkBoneOwner* self, const u64& key);
 bool fn_71001c1c70(UnkBoneOwner* self, u32 index, base::math::Matrix44* out);
@@ -74,7 +74,7 @@ struct UnkModelSettings_l938fcc {
 struct UnkModelEntryView_l938fcc {
     CStrId name;
     CFilePathStrId path;
-    UnkCountedResource* resource;  // 0x10
+    base::core::CAsset* resource;  // 0x10
     u64 field_0x18;
 };
 
@@ -102,7 +102,7 @@ static inline UnkPathRes_l938fcc* AsPathRes(ReflectedObject* res) {
     return fn_710009d50c(res->refl_GetDynamicClass(), fn_71000e8a5c()) ? static_cast<UnkPathRes_l938fcc*>(res) : nullptr;
 }
 
-static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
+static inline base::core::CAsset* AsRenderRes(base::core::CAsset* res) {
     if (!res)
         return nullptr;
     ReflectedObject* object = reinterpret_cast<ReflectedObject*>(res);
@@ -142,7 +142,7 @@ bool fn_7100938fcc(UnkMultiModel_A5_b67* component, UnkModelEntry_A5_b67* modelE
     if (model) {
         if (AsPathRes(model->resource)->path.data == entry->path.data)
             return false;
-        UnkCountedResource* resource = entry->resource;
+        base::core::CAsset* resource = entry->resource;
         if (!resource)
             return true;
         model = self->model;
@@ -155,7 +155,7 @@ bool fn_7100938fcc(UnkMultiModel_A5_b67* component, UnkModelEntry_A5_b67* modelE
         s32 layer = fn_710024fbc8(self) ? self->layer : -1;
         UnkRenderManager* manager = g_unk_7101d47300;
         {
-            UnkCountedResource* resource = AsRenderRes(entry->resource);
+            base::core::CAsset* resource = AsRenderRes(entry->resource);
             UnkModelInstance_l938fcc* created = nullptr;
             fn_7100141f1c(reinterpret_cast<UnkPoolMap_b0252*>(manager->field_0x218), resource,
                           reinterpret_cast<UnkResourceHolder_b0252**>(&created),

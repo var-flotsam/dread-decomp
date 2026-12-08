@@ -1,7 +1,7 @@
 // tools/tu_map.py unit 2202: creates a 0x140-byte scene object (constructor fn_7100147eec), prepares
 // its holder, hands it the resource (also to its node, which is then updated) and enters it in the
 // pool's chained hash map. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "types.h"
 
@@ -28,15 +28,15 @@ struct UnkSceneNode_lc93ff8 {
     virtual void vf_0x90();
 };
 
-// A counted resource reference (base/UnkCountedResource.h).
+// A counted resource reference (base/core/CAsset.h).
 struct UnkResRef_lc93ff8 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
-    void Set(UnkCountedResource* p) {
+    void Set(base::core::CAsset* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -67,7 +67,7 @@ void fn_7100147eec(UnkSceneObject_lc93ff8* self, const void* arg);
 // The scene objects by themselves.
 using UnkSceneMap_lc93ff8 = base::global::CRntDictionary<UnkSceneObject_lc93ff8*, UnkSceneObject_lc93ff8*>;
 
-UnkSceneObject_lc93ff8* fn_7100c93ff8(UnkSceneMap_lc93ff8* map, UnkCountedResource* resource,
+UnkSceneObject_lc93ff8* fn_7100c93ff8(UnkSceneMap_lc93ff8* map, base::core::CAsset* resource,
                                       UnkSceneObject_lc93ff8** out, const void* arg) {
     auto* obj = static_cast<UnkSceneObject_lc93ff8*>(AllocateObject(sizeof(UnkSceneObject_lc93ff8), 0x38));
     fn_7100147eec(obj, arg);

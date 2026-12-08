@@ -3,9 +3,9 @@
 // The resource registry's key and reference types, and the lookups that use them. The registry is
 // the object g_unk_7101d472f8 points at (src/base/UnkResRegistry.cpp builds it); a resource is named
 // by its type's name and its file path, and a holder keeps a counted reference to it
-// (base/UnkCountedResource.h). Names and layouts are placeholders inferred from the code.
+// (base/core/CAsset.h). Names and layouts are placeholders inferred from the code.
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkResType.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -53,15 +53,15 @@ struct UnkResKey {
 
 // A counted reference to a resource.
 struct UnkResRef {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkResRef() : ptr(nullptr) {}
     UnkResRef& operator=(const UnkResRef& other) {
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;

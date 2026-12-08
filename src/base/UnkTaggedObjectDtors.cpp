@@ -6,7 +6,7 @@
 // comes as the complete destructor and the deleting one (the game's operator delete), and the
 // two-base ones also through the second base (the pointer is that base's). The vtables are
 // g_unk_<addr> + 0x10 (the second base's further on). Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU116.h"
 #include "game/UnkTU125.h"
@@ -25,13 +25,13 @@ struct UnkTaggedHeader {
     void* vtable;
     u32 flags;
     u32 tag;                       // 0xc, 0xdeaddead once destroyed
-    UnkCountedResource* resource;  // 0x10
+    base::core::CAsset* resource;  // 0x10
     void* self;                    // 0x18
 };
 
 static inline void ReleaseTagged(UnkTaggedHeader* self) {
     self->tag = 0xdeaddead;
-    if (UnkCountedResource* r = self->resource) {
+    if (base::core::CAsset* r = self->resource) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }

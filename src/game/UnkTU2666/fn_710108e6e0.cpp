@@ -1,6 +1,6 @@
 // Unit 2666 (lua_bind): plays the audio preset named by the string argument, resolved under
 // "audiopreset:system/snd/presets/". Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
@@ -48,13 +48,13 @@ struct UnkInlineString_l08e6e0 {
 struct UnkPreset_l08e6e0 {
     CStrId id;
     CFilePathStrId path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkPreset_l08e6e0() : id(g_empty_str_id), path(g_empty_file_path_id), resource(nullptr) {}
     // Empties the ids and drops the resource (the ids' destructors run after it).
     void Release() {
         fn_7100027044(Resource());
-        if (UnkCountedResource* r = resource) {
+        if (base::core::CAsset* r = resource) {
             if (--r->ref_count == 0)
                 fn_710001737c(r);
         }

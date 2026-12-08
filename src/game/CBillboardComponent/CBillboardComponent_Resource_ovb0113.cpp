@@ -11,10 +11,10 @@
 #include "types.h"
 
 // A holder's assignment from a resource known to be there.
-static inline void Assign(UnkResRef* dst, UnkCountedResource* p) {
+static inline void Assign(UnkResRef* dst, base::core::CAsset* p) {
     if (dst->ptr != p) {
         ++p->ref_count;
-        UnkCountedResource* old = dst->ptr;
+        base::core::CAsset* old = dst->ptr;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         dst->ptr = p;
@@ -24,7 +24,7 @@ static inline void Assign(UnkResRef* dst, UnkCountedResource* p) {
 bool fn_710072a000(UnkResHolder2* self, const UnkResKey* key) {
 
     UnkResRef resource = fn_71000ead80(g_unk_7101d472f8, key, self->flag, nullptr);
-    UnkCountedResource* p = resource.ptr;
+    base::core::CAsset* p = resource.ptr;
     if (!p)
         return false;
     Assign(&self->first, p);
