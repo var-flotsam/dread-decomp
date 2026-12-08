@@ -1,68 +1,46 @@
-// Unit 24 (base::core::CAsset): the copy constructor of a map of string ids to 0x80-byte records
-// (values at 0, keys at 8, sharing one count; the layout of fn_7100018558's map in
-// src/base/core/CAsset/fn_7100018558.cpp) followed by a file path id at 0x28. The storage is
-// reserved (fn_7100017948), the records copied one by one (fn_7100017ba0), then the keys and the
-// path copied, counting a use of each. Names and layouts are placeholders.
-#include "base/UnkDestructors.h"
-#include "base/global/CRntVector.h"
+// Unit 24 (base::core::CAsset): the copy constructor of an AssetPathTable (base/core/AssetPathTable.h)
+// and of its records' dictionaries, and base::core::CAsset's move-assignment. The table's dictionary is
+// reserved (fn_7100017948), its records copied one by one (fn_7100017ba0), then the keys and the base
+// path copied, counting a use of each.
+#include <new>
+
+#include "base/core/AssetPathTable.h"
+#include "base/core/AssetTypePaths.h"
 #include "base/core/CAsset.h"
+#include "base/global/CFilePathStrId.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"
-#include "base/UnkPathIdPairMap_b45a1.h"
 
+using base::core::AssetID;
+using base::core::AssetPathTable;
+using base::core::CAsset;
+using base::global::CFilePathStrId;
+using base::global::CRntSmallDictionary;
+using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-// As src/base/core/CAsset/fn_7100018558.cpp declares them.
-template <class V>
-struct UnkIdMap;
-struct UnkRecord80;
-using UnkIdRecordMap = UnkIdMap<UnkRecord80>;
-void fn_7100017948(UnkIdRecordMap* self, u32 capacity);  // Reserve
-
-struct UnkRecord80Bytes_b45a1 {
-    u64 words[0x80 / 8];
-};
-
-struct UnkIdRecordMapWithPath_b45a1 {
-    UnkRecord80Bytes_b45a1* values;
-    StringPoolEntry** keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-    StringPoolEntry* path;  // 0x28, a file path id
-};
-
-void fn_7100016cfc(UnkIdRecordMapWithPath_b45a1* self, const UnkIdRecordMapWithPath_b45a1* other) {
-    self->keys = nullptr;
-    self->count = 0;
-    self->capacity = 0;
-    self->values = nullptr;
-    self->step = other->step;
-    self->flags = other->flags;
-    self->allocator = other->allocator;
-    fn_7100017948(reinterpret_cast<UnkIdRecordMap*>(self), other->count);
-    self->count = other->count;
-    for (u64 i = 0; i < self->count; ++i)
-        fn_7100017ba0(reinterpret_cast<UnkRecord80*>(&self->values[i]),
-                      reinterpret_cast<const UnkRecord80*>(&other->values[i]));
-    self->count = other->count;
-    for (u64 i = 0; i < self->count; ++i) {
-        StringPoolEntry* data = other->keys[i];
-        self->keys[i] = data;
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    StringPoolEntry* path = other->path;
-    self->path = path;
-    if (&g_file_path_pool->empty != path)
-        ++path->ref_count;
+void fn_7100016cfc(AssetPathTable* self, const AssetPathTable* other) {
+    auto& types = self->types;
+    types.keys = nullptr;
+    types.count = 0;
+    types.capacity = 0;
+    types.values = nullptr;
+    types.step = other->types.step;
+    types.flags = other->types.flags;
+    types.allocator = other->types.allocator;
+    fn_7100017948(&types, other->types.count);
+    types.count = other->types.count;
+    for (u64 i = 0; i < types.count; ++i)
+        fn_7100017ba0(&types.values[i], &other->types.values[i]);
+    types.count = other->types.count;
+    for (u64 i = 0; i < types.count; ++i)
+        new (&types.keys[i]) CStrId(other->types.keys[i]);
+    new (&self->base_path) CFilePathStrId(other->base_path);
 }
 
-void fn_7100018244(UnkPathIdPairMap_b45a1* self, u32 capacity);  // Reserve
-
-void fn_710001810c(UnkPathIdPairMap_b45a1* self, const UnkPathIdPairMap_b45a1* other) {
+void fn_710001810c(CRntSmallDictionary<CFilePathStrId, AssetID>* self,
+                   const CRntSmallDictionary<CFilePathStrId, AssetID>* other) {
     self->keys = nullptr;
     self->count = 0;
     self->capacity = 0;
@@ -73,56 +51,35 @@ void fn_710001810c(UnkPathIdPairMap_b45a1* self, const UnkPathIdPairMap_b45a1* o
     fn_7100018244(self, other->count);
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        UnkIdPathValue_b45a1* dst = &self->values[i];
-        const UnkIdPathValue_b45a1* src = &other->values[i];
-        StringPoolEntry* id = src->id;
-        dst->id = id;
+        AssetID* dst = &self->values[i];
+        const AssetID* src = &other->values[i];
+        // Each id copied bitwise, then its reference taken.
+        StringPoolEntry* id = src->id.data;
+        dst->id.data = id;
         if (&g_string_pool->empty != id)
             ++id->ref_count;
-        StringPoolEntry* path = src->path;
-        dst->path = path;
+        StringPoolEntry* path = src->path.data;
+        dst->path.data = path;
         if (&g_file_path_pool->empty != path)
             ++path->ref_count;
     }
     self->count = other->count;
-    for (u64 i = 0; i < self->count; ++i) {
-        StringPoolEntry* data = other->keys[i];
-        self->keys[i] = data;
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
+    for (u64 i = 0; i < self->count; ++i)
+        new (&self->keys[i]) CFilePathStrId(other->keys[i]);
 }
 
-// As src/base/core/CAsset/fn_7100018558.cpp declares it: the map's copy-assignment.
-UnkIdRecordMap* fn_7100018558(UnkIdRecordMap* self, const UnkIdRecordMap* other);
-
-// An object holding an id, a file path id, a map of ids to records with a file path id (the type
-// fn_7100016cfc copies) and an owned pointer, with a flag and a word at its end.
-struct UnkAssetRecordHolder_b45a1 {
-    void* vtable;
-    base::UnkStrIdMember id;                                // 0x8
-    base::UnkStrIdMemberOf<g_file_path_pool> path;          // 0x10
-    UnkIdRecordMapWithPath_b45a1 records;                   // 0x18, its path at 0x40
-    void* owned;                                            // 0x48
-    bool flag;                                              // 0x50
-    u32 word;                                               // 0x54
-};
-static_assert(__builtin_offsetof(UnkAssetRecordHolder_b45a1, owned) == 0x48, "UnkAssetRecordHolder_b45a1 layout");
-
-// Its move-assignment: the flag, the word and the pointer are taken (the other's cleared), the
-// ids and the map copied.
-UnkAssetRecordHolder_b45a1* CAsset_MoveAssign(UnkAssetRecordHolder_b45a1* self, UnkAssetRecordHolder_b45a1* other) {
-    self->word = other->word;
-    self->flag = other->flag;
-    other->word = 0;
-    other->flag = false;
-    self->id = other->id;
-    self->path = other->path;
-    fn_7100018558(reinterpret_cast<UnkIdRecordMap*>(&self->records),
-                  reinterpret_cast<const UnkIdRecordMap*>(&other->records));
-    reinterpret_cast<base::UnkStrIdMemberOf<g_file_path_pool>&>(self->records.path) =
-        reinterpret_cast<const base::UnkStrIdMemberOf<g_file_path_pool>&>(other->records.path);
-    self->owned = other->owned;
-    other->owned = nullptr;
+// CAsset's move-assignment: the reference count, the reloading flag and the fallback table are taken (the
+// other's cleared), the AssetID and the table copied.
+CAsset* CAsset_MoveAssign(CAsset* self, CAsset* other) {
+    self->ref_count = other->ref_count;
+    self->reloading = other->reloading;
+    other->ref_count = 0;
+    other->reloading = false;
+    self->asset_id.id = other->asset_id.id;
+    self->asset_id.path = other->asset_id.path;
+    fn_7100018558(&self->paths.types, &other->paths.types);
+    self->paths.base_path = other->paths.base_path;
+    self->fallback_paths = other->fallback_paths;
+    other->fallback_paths = nullptr;
     return self;
 }
