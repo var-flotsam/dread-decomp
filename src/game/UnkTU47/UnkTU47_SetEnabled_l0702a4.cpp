@@ -4,7 +4,7 @@
 
 struct UnkRumblePlayer_l0702a4;
 
-void fn_7100070f00(UnkRumblePlayer_l0702a4* player, bool enabled);
+void fn_7100070f00(UnkRumblePlayer_l0702a4* player, bool enabled, f32 duration);
 
 struct UnkRumbleTable_l0702a4 {
     u8 pad_0x0[0x20a0];
@@ -28,9 +28,10 @@ struct UnkRumbleTable_l0702a4 {
     }
 };
 
-void fn_71000702a4(UnkRumbleTable_l0702a4* self, u64 key, bool enabled) {
+// `duration` stays in s0 untouched and goes on to the player (unit 48).
+void fn_71000702a4(UnkRumbleTable_l0702a4* self, u64 key, bool enabled, f32 duration) {
     if (!self->Has(key))
         return;
     if (UnkRumblePlayer_l0702a4* player = self->At(key))
-        fn_7100070f00(player, enabled);
+        fn_7100070f00(player, enabled, duration);
 }

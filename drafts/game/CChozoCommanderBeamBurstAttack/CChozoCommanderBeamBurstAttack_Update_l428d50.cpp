@@ -1,14 +1,13 @@
-// CChozoCommanderBeamBurstAttack's unit (tools/tu_map.py unit 646): the burst's update, by state. 0 waits
-// until the target is close enough and starts the burst; 1 aims and, after the aiming time, starts the
-// charge; 2 charges, then casts the beam (state 3); 3 turns the beam, hurts what it hits (fn_7100429b58)
-// and ends with fn_7100429d10 when the shooting time runs out or the hit lands; 4 sends the fired event's
-// request once. Names and layouts are placeholders.
+// CChozoCommanderBeamBurstAttack's unit: the burst's update, by state. 0 waits until the target is close
+// enough and starts the burst; 1 aims, then charges; 2 charges, then casts the beam; 3 turns the beam and
+// hurts what it hits; 4 sends the fired request once. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CChozoCommanderBeamBurstAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTimelineCalls.h"
@@ -27,15 +26,15 @@ extern void* g_unk_7101a35488[];
 // CTunableCharClassChozoCommanderBeamBurstAttack, as far as the update reads it.
 struct UnkBurstTunable_l428d50 {
     u8 pad_0x0[0x28];
-    f32 closest_dist_to_start_attack;  // 0x28 fClosestDistToStartAttack
-    f32 aim_angle_interp_speed;        // 0x2c fAimAngleInterpSpeed
-    f32 shot_angle_interp_speed_min;   // 0x30 fShotAngleInterpSpeedMin
-    f32 shot_angle_interp_speed_max;   // 0x34 fShotAngleInterpSpeedMax
-    f32 time_aiming;                   // 0x38 fTimeAiming
-    f32 time_shooting_init;            // 0x3c fTimeShootingInit
+    f32 closest_dist_to_start_attack;  // 0x28
+    f32 aim_angle_interp_speed;        // 0x2c
+    f32 shot_angle_interp_speed_min;   // 0x30
+    f32 shot_angle_interp_speed_max;   // 0x34
+    f32 time_aiming;                   // 0x38
+    f32 time_shooting_init;            // 0x3c
     u8 pad_0x40[0x8];
-    f32 time_to_impact;                 // 0x48 fTimeToImpact
-    f32 time_to_reset_hitting_player;   // 0x4c fTimeToResetHittingPlayer
+    f32 time_to_impact;                // 0x48
+    f32 time_to_reset_hitting_player;  // 0x4c
 };
 
 // What the beam's ray met: a handle on the collider, a second reference and the hit point.
@@ -103,19 +102,21 @@ struct UnkBurstFiredArg_l428d50 {
     u32 field_0x0;
     u32 field_0x4;
     u32 value;
+
+    explicit UnkBurstFiredArg_l428d50(u32 v) : field_0x0(0), field_0x4(1), value(v) {}
 };
 
-struct UnkBurstStart_ovb0135;
 struct UnkBurstAim_ovb0135;
 struct UnkBurstAimPoint_ovb0135;
 struct UnkBeamBurstFire_A2_b75;
+struct UnkBeamBurstAttack_b61a2;
+struct UnkChozoCommanderAttack_A2_b69;
 void fn_7100428af4(UnkBurstStart_ovb0135* self);
-void fn_7100426de4(UnkBurstStart_ovb0135* self, u32 a, f32 b, f32 c, f32 d);
 void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* point);
 void fn_7100429d10(UnkBeamBurstFire_A2_b75* self);
-void CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(UnkBeamBurstUpdate_l428d50* self);
+void CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(UnkBeamBurstAttack_b61a2* self);
 void fn_71004294d8(UnkBeamBurstUpdate_l428d50* self, UnkBurstHit_l428d50* hit);
-void CChozoCommanderAttack_SwitchOnPart(UnkBeamBurstUpdate_l428d50* self);
+void CChozoCommanderAttack_SwitchOnPart(UnkChozoCommanderAttack_A2_b69* self);
 void fn_7100427048(UnkBeamBurstUpdate_l428d50* self, f32 dt, f32 scale, const void* a, const void* b,
                    UnkBurstHit_l428d50* hit);
 void fn_7100427580(UnkBeamBurstUpdate_l428d50* self);
@@ -158,11 +159,12 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
         break;
     }
     case 1: {
-        fn_7100426de4(Start(self), 0, dt, tunable.aim_angle_interp_speed, tunable.aim_angle_interp_speed);
+        f32 aim_speed = tunable.aim_angle_interp_speed;
+        fn_7100426de4(Start(self), false, dt, aim_speed, aim_speed);
         UnkBurstHit_l428d50 hit;
         self->aim_time += dt;
         if (self->aim_time >= 0.2f)
-            CChozoCommanderAttack_SwitchOnPart(self);
+            CChozoCommanderAttack_SwitchOnPart(reinterpret_cast<UnkChozoCommanderAttack_A2_b69*>(self));
         fn_7100427048(self, dt, 1.0f, g_unk_7101a35478, g_unk_7101a35488, &hit);
         if (self->aim_time >= tunable.time_aiming) {
             void* animation = self->owner->field_0x220;
@@ -170,8 +172,9 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
             mode.id = 0;
             UnkReflTypeIdArg mask;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0xba65be312e2807a6, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                          &g_anim_time_ref_from_player_frames, &mask);
+            CAnimationComponent_SendActionToTrack(animation, 0xba65be312e2807a6, 0xf4061ff25a2163d6, &mode,
+                                                  &g_action_blend_time_default, &g_anim_time_ref_from_player_frames,
+                                                  &mask);
             fn_7100427580(self);
             self->state = 2;
             self->charge_time = 0.0f;
@@ -185,7 +188,7 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
     case 2: {
         self->charge_time += dt;
         if (self->charge_time >= tunable.time_shooting_init) {
-            CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(self);
+            CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(reinterpret_cast<UnkBeamBurstAttack_b61a2*>(self));
             UnkBurstHit_l428d50 hit;
             fn_71004294d8(self, &hit);
             fn_710042995c(reinterpret_cast<UnkBurstAim_ovb0135*>(self),
@@ -197,7 +200,8 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
         break;
     }
     case 3: {
-        fn_7100426de4(Start(self), 0, dt, tunable.shot_angle_interp_speed_min, tunable.shot_angle_interp_speed_max);
+        fn_7100426de4(Start(self), false, dt, tunable.shot_angle_interp_speed_min,
+                      tunable.shot_angle_interp_speed_max);
         UnkBurstHit_l428d50 hit;
         fn_71004294d8(self, &hit);
         fn_710042995c(reinterpret_cast<UnkBurstAim_ovb0135*>(self),
@@ -231,13 +235,10 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
         if (self->fired) {
             void* animation = self->owner->field_0x220;
             fired_mode.id = 2;
-            UnkBurstFiredArg_l428d50 arg;
-            arg.field_0x0 = 0;
-            arg.field_0x4 = 1;
-            arg.value = self->fired_value;
+            UnkBurstFiredArg_l428d50 arg(self->fired_value);
             fired_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0xf08bac6b45a8080e, 0xf4061ff25a2163d6, &fired_mode, &g_action_blend_time_default, &arg,
-                          &fired_mask);
+            CAnimationComponent_SendActionToTrack(animation, 0xf08bac6b45a8080e, 0xf4061ff25a2163d6, &fired_mode,
+                                                  &g_action_blend_time_default, &arg, &fired_mask);
             self->fired = false;
         }
         break;

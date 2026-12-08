@@ -3040,7 +3040,7 @@ address,size,name,name_source,subsystem,status
 0x7101088310,8,lua_bind::PrintEntitiesToUpdateInCutscene,string,script/bindings,O
 0x7101088320,332,lua_bind::SetLoadingMode,string,script/bindings,O
 0x7101088470,348,lua_bind::LaunchCutscene,string,script/bindings,O
-0x71010885d0,736,lua_bind::LaunchCutsceneFromPlaythrough,string,script/bindings,U
+0x71010885d0,736,lua_bind::LaunchCutsceneFromPlaythrough,string,script/bindings,O
 0x71010888b0,428,lua_bind::PlayCutsceneOnScenarioLoaded,string,script/bindings,O
 0x7101088a60,348,lua_bind::LaunchCutsceneSyncLoad,string,script/bindings,O
 0x7101088bc0,376,lua_bind::LaunchCutsceneAtFrame,string,script/bindings,O

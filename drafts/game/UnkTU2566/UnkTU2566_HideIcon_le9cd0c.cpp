@@ -5,17 +5,13 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ComponentKinds.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-inline const CStrId& StaticName_71726a47a8() {
-    static CStrId s("LIFE", true);
-    return s;
-}
 
 struct UnkPickable_le9cd0c {
     virtual const base::reflection::CType* GetClass() const;
@@ -58,7 +54,7 @@ bool fn_7100e9cd0c(UnkMinimapManager_le9cd0c* self, UnkPickable_le9cd0c* pickabl
             icon = g_unk_71727c8318;
             fn_7100e9c43c(reinterpret_cast<UnkMapData*>(self), &pickable->item);
         }
-    } else if (pickable->pickup == StaticName_71726a47a8()) {
+    } else if (pickable->pickup == Kind_LIFE()) {
         if (pickable->kind == 2)
             icon = g_unk_71727c8328;
         else
