@@ -237,7 +237,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710016fd48,764,drafts/game/UnkTU210/UnkTU210_Upload_l16fd48.cpp,operations,1.0,181,lean-m,8 instructions short: original spills count*36 (u64) to the stack across the calls (frame 0x70 vs 0x60); block
 0x7100170044,320,drafts/game/UnkTU210/fn_7100170044.cpp,operations,77.8,17,lean-b6,behaves (functional); held: 2 declaration problems: src/game/UnkTU210/fn_7100170044.cpp:37 g_unk_716e34e430: void* g_unk_716e34e430[] -> declared in include/game/UnkTU210.h: include that header and drop this declaration
 0x71001708fc,1424,drafts/game/UnkTU210/UnkTU210_Billboards_l1708fc.cpp,operations,30.3,246,lean-k,2 instructions short (354 vs 356) and 2 extra stack slots later in the loop; position.data load scheduled earl
-0x7100171420,1376,drafts/game/UnkTU210/UnkTU210_Billboards_l171420.cpp,registers or order,93.6,22,lean-k,size_x/size_y in swapped s-registers; hoisted size products and corner-offset spills scheduled in another orde
 0x7100171980,1440,drafts/game/UnkTU210/fn_7100171980.cpp,operations,11.4,312,lean-r2kh,loop counter: ours strength-reduces i to i*4 (u32/s32/u64; for/do-while all same); original keeps i with 32-bi
 0x7100171f20,1400,drafts/game/UnkTU210/UnkTU210_Billboards_l171f20.cpp,registers or order,97.1,10,lean-k,positions pointer load scheduled early in loop body; shifting registers
 0x71001729dc,1436,drafts/game/UnkTU210/fn_71001729dc.cpp,operations,11.4,311,lean-r2kh,loop counter: ours strength-reduces i to i*4; original keeps i (32-bit cmp) and i<<2; one more spill (frame 0x
@@ -249,7 +248,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100176fc8,1356,drafts/game/UnkTU210/UnkTU210_Billboards_l176fc8.cpp,registers or order,97.6,8,lean-d,loop IV fixed (countdown exit beside i); 8 insns order in width/height; symbolic proof fails (v0 at sinf)
 0x7100177514,1316,drafts/game/UnkTU210/fn_7100177514.cpp,operations,46.8,172,lean-r2kh,loop induction: original keeps u32 counter i (lsl each pass) and count in w20; ours strength-reduces to byte o
 0x7100177f94,1332,drafts/game/UnkTU210/UnkTU210_Quads_l177f94.cpp,registers or order,97.0,10,lean-k,scale_x/flag-factor registers swapped; size-attribute pointer registers and load order
-0x71001784c8,1280,drafts/game/UnkTU210/UnkTU210_Quads_l1784c8.cpp,registers or order,97.5,8,lean-k,width/height in swapped s8/s9; size product scheduling
 0x71001794d4,1352,drafts/game/UnkTU210/UnkTU210_BuildQuads_l1794d4.cpp,operations,17.1,280,lean-d,loop IV fixed (countdown exit beside i; cmp w and lsl as original); preamble float loads/spills differ
 0x7100179a1c,1460,drafts/game/UnkTU210/UnkTU210_Billboards_l179a1c.cpp,operations,79.5,75,lean-k,preheader: UV half-terms and size-flag products scheduled/spilled in another order; callee-saved register choi
 0x7100179fd0,1324,drafts/game/UnkTU210/UnkTU210_Billboards_l179fd0.cpp,registers or order,87.0,43,lean-d,loop IV fixed (countdown exit beside i); hoisted UV and flag-scale constants scheduled differently
@@ -396,7 +394,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71002003ec,236,drafts/base/reflection/reflection_ApplyFirstActive_l2003ec.cpp,operations,61.0,23,lean-nt400-b,load order of vec words and record reload; operations
 0x71002027a8,244,drafts/base/reflection/reflection_EraseByKey_l2027a8.cpp,control flow,0.0,58,lean-nt400-b,find loop shape (original computes end and counts bytes down) and erase loop
 0x710020296c,148,drafts/base/reflection/reflection_SetRatioAll_l20296c.cpp,operations,0.0,37,lean-nt400-b,store order of copied value and zero-check order; best was attempt 2 pointer loop with whole-struct copy
-0x71002045d0,808,drafts/base/reflection/reflection_Assign_l2045d0.cpp,match,100.0,0,lean-r,matches (permuter); held: its UnkRect*_ovb0061 types differ from reflection_rects_ovb0061.cpp's; the unit's rect types want one header
 0x710020e960,1368,drafts/game/UnkTU294/fn_710020e960.cpp,calls,14.0,269,lean-r2kf,block layout of the inlined CRntVector::PushBack grow check (grow path placed inline; not out of line) and 14
 0x710020f450,552,drafts/game/UnkTU296/fn_710020f450.cpp,control flow,90.1,11,overnight,
 0x71002121b8,256,drafts/game/UnkTU300/fn_71002121b8.cpp,operations,57.8,27,match-fd-pilot1,first draft: Scales the box about a point: reads vf_0x48 (centre); vf_0x38 (min); vf_0x40 (max); then sets max via vf_0x30 and min vi; any-kind test (RULES 11; 2026-12-03): fail; call 3 gets another value in argument v0; not to be promoted unchanged
@@ -733,7 +730,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71004482d0,352,drafts/game/CChozoCommanderZeroLaserGroundedAttack/fn_71004482d0.cpp,control flow,72.2,23,lean-sib2,failure path of fn_7100b8fa7c rematerializes 0 in s8; block layout of the shared return differs
 0x7100448430,1132,drafts/game/CChozoCommanderZeroLaserGroundedAttack/fn_7100448430.cpp,control flow,0.0,275,lean-w1c-20261204,control flow off by one branch; frame 0x90 vs 0xa0; one extra callee-saved register
 0x7100449944,664,drafts/game/behaviortree/CHyperDashAttackAction/CHyperDashAttackAction_Pursue_l449944.cpp,calls,15.7,138,lean-m,original calls fn_7100d7c990 at two sites (tail-duplicated) and keeps the base x in w24 (int reg) with x26 liv
-0x7100449bdc,620,drafts/game/behaviortree/CHyperDashAttackAction/CHyperDashAttackAction_Start_l449bdc.cpp,registers or order,94.2,9,lean-l,null-check order of target/player (x19/x20) and x24/x25 swap; two float loads scheduled differently in the vec
 0x710044aae8,820,drafts/game/behaviortree/CHyperDashAttackAction/CHyperDashAttackAction_Aim_l44aae8.cpp,operations,27.3,147,lean-i,owner x kept in an int register (ldr w21/fmov) in original; 2 instructions short; rest shifts; scheduling of d
 0x710044ae1c,580,drafts/game/behaviortree/CHyperDashAttackAction/CHyperDashAttackAction_Dash_l44ae1c.cpp,operations,5.3,137,lean-e,extra callee-saved x23 shifts stack by 0x10 (opcodes 93.6% same order); effect block store order
 0x710044ede8,1096,drafts/game/CChozoCommanderAIComponent/fn_710044ede8.cpp,operations,17.2,174,pilot14s,constructor with large inline pool/state init; layout and store order of inlined members unresolved; vtable lo
@@ -1344,7 +1340,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71007505b0,404,drafts/game/CBossCameraCtrl/fn_71007505b0.cpp,operations,37.6,63,lean-fam0a,float op scheduling (same 101 insns; order differs); callee fn_710076438c defined as (self; f32) but original
 0x7100750948,364,drafts/game/CBossCameraCtrl/fn_7100750948.cpp,operations,25.3,68,lean-ob2,find loop shape (original walks two pointers with byte counter); dtor reloads handle before vcall
 0x7100759440,1780,drafts/game/CBreakableTileGroupComponent/fn_7100759440.cpp,calls,2.5,420,lean-r2kb,full structure written (read MINIMAP_TILES map; rebuild owner entry; store back); frame 0x10 larger (extra spi
-0x7100759db8,748,drafts/game/CBreakableTileGroupComponent/CBreakableTileGroupComponent_OnTileChanged_l759db8.cpp,match,100.0,0,lean-m,matches (permuter); held: its fn_710009ffd4 declaration would be a 10th copy (decl_check --strict) and decl_plan cannot plan a header for it (the generated clones declare it with another type)
 0x710075ed10,92,drafts/game/CBreakableTileGroupComponent/CBreakableTileGroupComponent_EraseElement_l75ed10.cpp,operations,26.1,15,lean-nt400,index address folding (and x;0xffffffff0) and memcpy call target differ
 0x710075f0a0,448,drafts/game/CBreakableTileGroupComponent/fn_710075f0a0.cpp,operations,50.9,52,lean-r2kb,identical to 710075f260: out-of-line CRntVector<16-byte>::Insert; the header Insert instantiated scores the sa
 0x710075f260,448,drafts/game/CBreakableTileGroupComponent/fn_710075f260.cpp,operations,50.9,52,lean-r2kb,out-of-line CRntVector<16-byte>::Insert; shared element-store tail placed at the end instead of after the shif

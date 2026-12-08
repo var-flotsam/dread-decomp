@@ -6,100 +6,8 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
+#include "base/reflection/UnkRectEntries_ovb0061.h"
 #include "types.h"
-
-using base::IAllocator;
-
-struct UnkRect_ovb0061 {
-    u32 x;
-    u32 y;
-    u32 w;
-    u32 h;
-};
-
-// A rectangle with two factors (0 and 1 by default); copied member by member.
-struct UnkRectValue_ovb0061 {
-    UnkRect_ovb0061 rect;
-    f32 field_0x10;
-    f32 field_0x14;
-
-    UnkRectValue_ovb0061(const UnkRectValue_ovb0061& o)
-        : rect{o.rect.x, o.rect.y, o.rect.w, o.rect.h}, field_0x10(o.field_0x10), field_0x14(o.field_0x14) {}
-    UnkRectValue_ovb0061& operator=(const UnkRectValue_ovb0061&) = default;
-};
-
-struct UnkRectEntry_ovb0061 {
-    void* owner;
-    UnkRectValue_ovb0061 value;  // +0x8
-    u8 selected;                 // +0x20
-
-    UnkRectEntry_ovb0061(const UnkRectEntry_ovb0061& o) : owner(o.owner), value(o.value), selected(o.selected) {}
-};
-static_assert(sizeof(UnkRectEntry_ovb0061) == 0x28, "UnkRectEntry_ovb0061 layout");
-
-struct UnkRectEntries_ovb0061 {
-    UnkRectEntry_ovb0061* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool growable;
-    u32 flags;
-    IAllocator* allocator;
-
-    void Reallocate(u32 new_capacity) {
-        UnkRectEntry_ovb0061* p = static_cast<UnkRectEntry_ovb0061*>(
-            allocator->Allocate((u64)new_capacity * sizeof(UnkRectEntry_ovb0061), 8, flags));
-        if (data) {
-            UnkRectEntry_ovb0061* src = data;
-            UnkRectEntry_ovb0061* dst = p;
-            for (u32 i = 0; i < count; ++i, ++dst, ++src)
-                new (dst) UnkRectEntry_ovb0061(*src);
-            allocator->Free(data);
-        }
-        data = p;
-        capacity = new_capacity;
-    }
-};
-
-// A pointer array with base/global/CRntVector.h's layout.
-struct UnkRectPtrArray_ovb0061 {
-    void** data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool growable;
-    u32 flags;
-    IAllocator* allocator;
-
-    void Reallocate(u32 n) {
-        void** p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
-        if (data) {
-            __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-            allocator->Free(data);
-        }
-        data = p;
-        capacity = n;
-    }
-
-    void Reserve(u32 n) {
-        if (capacity < n)
-            Reallocate(n);
-    }
-};
-
-// The entry array, assigned by emptying it, reserving the other's capacity and appending each entry.
-struct UnkRectEntryList_l2045d0 : UnkRectEntries_ovb0061 {
-    UnkRectEntryList_l2045d0& operator=(const UnkRectEntryList_l2045d0& other) {
-        if (this != &other) {
-            count = 0;
-            if (capacity < other.capacity)
-                Reallocate(other.capacity);
-            for (const UnkRectEntry_ovb0061 *e = other.data, *end = e + other.count; e != end; ++e)
-                fn_7100204460(this, e);
-        }
-        return *this;
-    }
-};
 
 // A pointer array, assigned by copying the other's pointers in.
 struct UnkRectPtrList_l2045d0 : UnkRectPtrArray_ovb0061 {
@@ -164,7 +72,7 @@ struct UnkRectFlags_l2045d0 {
 
 struct UnkRectOwner_l2045d0 {
     u32 field_0x0;
-    UnkRectEntryList_l2045d0 entries;  // +0x8
+    UnkRectEntries_ovb0061 entries;    // +0x8
     UnkRectLayout_l2045d0 layout;      // +0x30
     UnkRectPtrList_l2045d0 field_0xa8;
     UnkRectDisplay_l2045d0 display;    // +0xd0
@@ -180,7 +88,7 @@ static_assert(__builtin_offsetof(UnkRectOwner_l2045d0, flags) == 0x140, "UnkRect
 static inline void AssignEntries(UnkRectEntries_ovb0061* self, const UnkRectEntries_ovb0061* other) {
     if (self != other) {
         self->count = 0;
-        auto capacity = other->capacity;
+        u32 capacity = other->capacity;
         if (self->capacity < capacity)
             self->Reallocate(other->capacity);
         for (const UnkRectEntry_ovb0061 *e = other->data, *end = e + other->count; e != end; ++e)

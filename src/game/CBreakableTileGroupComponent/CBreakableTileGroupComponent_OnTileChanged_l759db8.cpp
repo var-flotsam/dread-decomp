@@ -4,6 +4,8 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkScaleTolerance.h"
+#include "base/reflection/CType.h"
+#include "base/reflection/PrimitiveType.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
@@ -12,6 +14,7 @@
 #include "game/CBreakableVignetteComponent.h"
 #include "game/CCharClassBreakableScenarioComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkBreakablePart.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU365.h"
@@ -19,23 +22,19 @@
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
-#include "../../../src/game_aca57c/UnkBufferString.h"
+#include "../../game_aca57c/UnkBufferString.h"
 
 using base::global::CStrId;
+using base::reflection::CType;
+using base::reflection::PrimitiveType;
 
-struct UnkEnumType;
-UnkEnumType* fn_710009ffd4();  // base::global::TRntString256's type
+namespace base::global {
+class TRntString256;
+}
+// Instantiated with the other reflected primitive types (src/reflection_types/).
+extern template const CType& PrimitiveType<base::global::TRntString256>::Get();
+
 f32 fn_7100c9e290(char* p0);
-
-struct UnkBreakablePart {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual bool vf_0x20();
-    u8 pad_0x8[0x38];
-};
-static_assert(sizeof(UnkBreakablePart) == 0x40, "UnkBreakablePart placeholder layout");
 
 // A tile of the group as fn_7100ca1ea8 gives it.
 struct UnkTile_l759db8 {
@@ -114,7 +113,7 @@ static void StoreTileStates(UnkTileGroupComponent_l759db8* self, void* states) {
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue typed;
-            typed.type = reinterpret_cast<const base::reflection::CType*>(fn_710009ffd4());
+            typed.type = &PrimitiveType<base::global::TRntString256>::Get();
             typed.value = states;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&value->id), &typed);
         }
