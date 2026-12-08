@@ -11,9 +11,9 @@ struct UnkObj_7101126e88 {
 };
 
 void fn_7101126e88(UnkObj_7101126e88* self, PropertyBag* bag) {
-    fn_710050e4dc(bag, BagKey(0x2140), UseBagName(self->field_0x0));
-    fn_710050e4dc(bag, BagKey(0x2150), UseBagName(self->field_0x8));
-    fn_710050e4dc(bag, BagKey(0x1958), UseBagName(self->field_0x10));
-    fn_710050e4dc(bag, BagKey(0xaa8), UseBagName(self->field_0x18));
-    fn_710050f4ac(bag, BagKey(0x1170), self->field_0x20);
+    fn_710050e4dc(bag, GameManagerIdTable().field_0x2140, UseBagName(self->field_0x0));
+    fn_710050e4dc(bag, GameManagerIdTable().field_0x2150, UseBagName(self->field_0x8));
+    fn_710050e4dc(bag, GameManagerIdTable().field_0x1958, UseBagName(self->field_0x10));
+    fn_710050e4dc(bag, GameManagerIdTable().field_0xaa8, UseBagName(self->field_0x18));
+    fn_710050f4ac(bag, GameManagerIdTable().field_0x1170, self->field_0x20);
 }

@@ -73,11 +73,6 @@ static_assert(__builtin_offsetof(UnkList_l1ffb8c, quiet) == 0x260, "quiet");
 struct UnkGuiDisplayObject;
 struct UnkGuiEventData_ovb0182;
 
-// The id table's id at `index`.
-inline const CStrId& TableId(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
-
 // An id's text, counting the read.
 inline const char* Text(const CStrId& id) {
     ++id.data->reads;
@@ -96,9 +91,9 @@ void CList_ActivateSelectedItem(UnkList_l1ffb8c* self, UnkListEvent_l1ffb8c* eve
         item->vf_0xf0(event);
         if (!event->handled) {
             PropertyBag bag;
-            fn_710050e4dc(&bag, TableId(0x3ec), Text(item->name));
+            fn_710050e4dc(&bag, GameManagerIdTable().field_0x1f60, Text(item->name));
             {
-                const CStrId& key = TableId(0xcb);
+                const CStrId& key = GameManagerIdTable().field_0x658;
                 base::UnkNamedEntry button;
                 CRntString_ConstructFromCString(&button, "ActivationButton");
                 const char* text = reinterpret_cast<base::global::CRntString*>(&button)->data;

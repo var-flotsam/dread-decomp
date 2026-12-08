@@ -4,6 +4,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "types.h"
 
@@ -107,12 +108,12 @@ void fn_71003697f0(UnkStruct_710036974c* component) {
     base::reflection::UnkReflTypeIdArg mode2;
     base::reflection::UnkReflTypeIdArg mask2;
     u64 hash;
-    hash = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0xc90 / 8].data->Key();
+    hash = GameManagerIdTable().field_0xc90.data->Key();
     mode1.id = 1;
     mask1.id = UnkAll_SpitSend().value;
     if (CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start, &mask1))
         goto done;
-    hash = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x1d78 / 8].data->Key();
+    hash = GameManagerIdTable().field_0x1d78.data->Key();
     mode2.id = 1;
     mask2.id = UnkAll_SpitSend().value;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);

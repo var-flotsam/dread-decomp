@@ -63,9 +63,13 @@ defined in 60 files, each with the one or two slots it reads and its own copy of
 destructor (`fn_7100031894`, `fn_71000407f0`). It is `include/game/UnkGameManagerIdTable.h` now, with every slot
 those files name as a `CStrId`; a file that reads a slot's data as a record of its own casts at the read. 16
 more files that saw the same table under a struct name of their own (`UnkIdTable_b55sh`, ...), with the
-constructor named in a comment and not by a label, were folded in the same day. Two views are left:
-`UnkReflSingleton` in `base/reflection/UnkReflStatics.h`, which the generated sources use, and the one in
-`src/game_s7/UnkPropS7.h`, which reads the table as bytes.
+constructor named in a comment and not by a label, were folded in the same day. The byte reads of
+`src/game_s7/UnkPropS7.h` were folded first; the last separate views, `UnkReflSingleton` in
+`base/reflection/UnkReflStatics.h` and `BagKey` in `src/game_s7/PropertyBagS7.h`, on 2026-12-08: hand-written
+code reads named members of `GameManagerIdTable()`. What is left is
+`refl_GetSingletonPart` in `base/reflection/UnkReflStatics.h`, which the generated reflection statics use: it
+adds a per-class offset to `&GameManagerIdTable()`, and the generated `src/reflection` still indexes the table
+through `refl_GetStrIdTable`.
 
 ## Shared functions the mechanical header migration could not move
 

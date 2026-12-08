@@ -23,6 +23,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
@@ -318,12 +319,6 @@ static inline bool Accepts(UnkGrabComponent_ovb0057* self, UnkGrabRequest_ovb005
     return fn_710113d4f4(self, &req, req.field_0x34, other);
 }
 
-static inline u64 SingletonHash(u32 offset) {
-    const CStrId* id = reinterpret_cast<const CStrId*>(
-        reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + offset);
-    return id->data->Key();
-}
-
 void fn_710113af2c(UnkGrabParams_ovb0057* self) {
     UnkGrabInfo_ovb0057& info = self->info;
     self->state = 0;
@@ -538,8 +533,8 @@ void fn_710113d940(void* grabber, UnkKraidGrab_b57a4* grab, void* owner) {
 
 void CGrabComponent_RequestAnimAndClearTarget(UnkGrabComponent_ovb0057* self) {
     if (UnkAnimationComponent* anim = self->owner->field_0x220) {
-        if (fn_710117ae38(anim, SingletonHash(0x848), false)) {
-            u64 hash = SingletonHash(0x850);
+        if (fn_710117ae38(anim, GameManagerIdTable().field_0x848.data->Key(), false)) {
+            u64 hash = GameManagerIdTable().field_0x850.data->Key();
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg mask;

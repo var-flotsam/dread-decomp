@@ -12,6 +12,7 @@
 #include "game/PropertyBag.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU56.h"
@@ -59,7 +60,7 @@ s32 fn_7100dfb930() {
         s32 progress = 0;
         if (total > 0) {
             CBlackboard* blackboard = &manager->field_0x968;
-            const CStrId& section = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229];
+            const CStrId& section = GameManagerIdTable().field_0x1148;
             if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
                 fn_7100395a30(s, &name, &progress);
             if (total > 0)

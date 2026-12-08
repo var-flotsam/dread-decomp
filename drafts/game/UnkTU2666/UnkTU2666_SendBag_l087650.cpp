@@ -55,7 +55,7 @@ s32 fn_7101087650(lua_State* L) {
             target = fn_7100debbc8(manager, &key, &kind);
         }
         if (target) {
-            const CStrId& path_id = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0xfa];
+            const CStrId& path_id = GameManagerIdTable().field_0x7d0;
             PropertyRecord* it = FindRecord_l087650(bag, path_id);
             const char* text = nullptr;
             if (it != &bag.records.data[bag.records.count] && it->kind == 's')

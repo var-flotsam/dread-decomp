@@ -105,7 +105,7 @@ struct UnkTU2702AI_l0fee24 {
 };
 
 static inline const CStrId& SingletonStrId_l0fee24(u64 offset) {
-    return *reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) +
+    return *reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(&GameManagerIdTable()) +
                                             offset);
 }
 

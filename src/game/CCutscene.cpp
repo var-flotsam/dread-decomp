@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNamedNode.h"
 #include "game/UnkNodeArrayCopy.h"
 #include "game/UnkTU0.h"
@@ -190,8 +191,7 @@ void __stable_sort<UnkNamedNodeOrder&, UnkNamedNode**>(UnkNamedNode** first, Unk
 UnkNamedNode* fn_7100195304(UnkNamedNode* node, u32 index);
 
 static inline const base::global::CStrId& UnkDcRoot() {
-    return *reinterpret_cast<const base::global::CStrId*>(
-        reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + 0xd40);  // "DC_Root"
+    return GameManagerIdTable().field_0xd40;  // "DC_Root"
 }
 
 // The name of a node under `a`'s "DC_Root" that `b`'s tree also has: among the root's children

@@ -92,9 +92,7 @@ void fn_71010ef7b8(UnkFreeCameraCtrl_l0ef7b8* self) {
         fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(movement),
                       reinterpret_cast<const UnkMovementVec_71010d08d4*>(&zero), true);
         UnkWeakTarget* target = fn_71007e4924(player);
-        u64 hash = reinterpret_cast<UnkCamId_l0ef7b8*>(
-                       *reinterpret_cast<void**>(reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x1d78))
-                       ->hash;
+        u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 1;
         base::reflection::UnkReflTypeIdArg mask;

@@ -367,7 +367,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         bool overrides = false;
         PropertyBag results;
         if (CallScriptFunctionByName(&results, "CurrentScenario.GetOnDeathOverrides", g_empty_text)) {
-            UnkScriptValue_l188c2c* it = FindValue_l188c2c(results, BagKey(0x1218));
+            UnkScriptValue_l188c2c* it = FindValue_l188c2c(results, GameManagerIdTable().field_0x1218);
             if (it != &Values_l188c2c(results)[results.records.count] && it->type == 'b') {
                 CRntFile_Seek(&results.stream, it->offset, 0);
                 fn_710007c70c(&results.stream, &overrides, 1);

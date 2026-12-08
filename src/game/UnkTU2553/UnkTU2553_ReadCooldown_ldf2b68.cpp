@@ -5,6 +5,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU39.h"
@@ -30,15 +31,15 @@ void fn_7100df2b68(void* manager) {
     self->cooldown = false;
     bool finished = false;
     CBlackboard* blackboard = &self->blackboard;
-    ReadFlag_ldf2b68(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+    ReadFlag_ldf2b68(blackboard, GameManagerIdTable().field_0x1148,
                      g_unk_7172759278, &finished);
     if (!finished) {
-        ReadFlag_ldf2b68(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+        ReadFlag_ldf2b68(blackboard, GameManagerIdTable().field_0x1148,
                          g_unk_7172759238, &self->cooldown);
         fn_71000303c0(&self->cooldown_watchers, &self->cooldown);
     }
     self->field_0x2442 = false;
-    ReadFlag_ldf2b68(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x22a],
+    ReadFlag_ldf2b68(blackboard, GameManagerIdTable().field_0x1150,
                      g_unk_7172759178, &self->field_0x2442);
     fn_71000303c0(&self->field_0x1ea8, &self->field_0x2442);
 }

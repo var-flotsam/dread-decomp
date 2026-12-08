@@ -1,10 +1,10 @@
 // Unit 1449 (tools/tu_map.py; no reflected class). fn_710097d71c picks a target: the gun owner's
-// (fn_710030c5fc) gun named by the id at +0x1240 of the reflection singleton, when it has one that
+// (fn_710030c5fc) gun named by the id at +0x1240 of the game manager's id table, when it has one that
 // accepts (fn_710081b0d0), else the owner's fallback (fn_710099b5b8). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CGrappleBeamComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -30,8 +30,7 @@ struct UnkGun1449 {
 };
 
 static inline const CStrId& Name_1449() {
-    return *reinterpret_cast<const CStrId*>(reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) +
-                                            0x1240);
+    return GameManagerIdTable().field_0x1240;
 }
 
 void fn_710097d71c(char* self) {

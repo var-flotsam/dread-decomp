@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1450.h"
 #include "types.h"
 #include <math.h>
@@ -51,8 +52,7 @@ struct UnkStep_b0249 {
 static_assert(__builtin_offsetof(UnkStep_b0249, field_0xe0) == 0xe0, "layout");
 
 static inline const CStrId& Name_b0249() {
-    return *reinterpret_cast<const CStrId*>(reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) +
-                                            0x1240);
+    return GameManagerIdTable().field_0x1240;
 }
 
 void fn_7100981514(UnkStep_b0249* self, void* arg) {

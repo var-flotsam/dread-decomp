@@ -4,6 +4,7 @@
 // for that id and the word at +0xc8 is set to 1. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
@@ -32,7 +33,7 @@ void CAutomperAutomaticIrradiationAttack_SetIrradiationDamage(void* self, void* 
     UnkIrradiationSource_A2_b71* source = request->source;
     if (!source)
         return;
-    const CStrId& id = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x1d9];
+    const CStrId& id = GameManagerIdTable().field_0xec8;
     if (source->id.data != id.data)
         return;
     request->id = g_unk_71726be008;

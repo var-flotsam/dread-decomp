@@ -12,6 +12,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU23.h"
@@ -67,18 +68,18 @@ void fn_7100df93d4(UnkGameManager* manager) {
     CBlackboard* blackboard = &self->options;
 
     s32 volume = 10;
-    ReadInt_ldf93d4(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x40a], g_unk_7172759b10,
+    ReadInt_ldf93d4(blackboard, GameManagerIdTable().field_0x2050, g_unk_7172759b10,
                     &volume);
     f32 level = (volume - 1) * 0.1f;
     fn_710010806c(g_unk_7101d4d820, level);
     static_cast<UnkMusicVtable_ldf93d4*>(MusicManager_ldf93d4())->vf_0x10(0.0f);
 
     s32 music = 10;
-    ReadInt_ldf93d4(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x40a], g_unk_7172759bd0,
+    ReadInt_ldf93d4(blackboard, GameManagerIdTable().field_0x2050, g_unk_7172759bd0,
                     &music);
 
     s32 rumble = 2;
-    ReadInt_ldf93d4(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x40a], g_unk_7172759b90,
+    ReadInt_ldf93d4(blackboard, GameManagerIdTable().field_0x2050, g_unk_7172759b90,
                     &rumble);
     fn_7100074e3c(RumbleManager_ldf93d4(), rumble == 2);
 }

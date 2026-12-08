@@ -73,18 +73,18 @@ void fn_710050dbec(UnkEmmyGrab_l50dbec* self) {
     if (receiver) {
         {
         PropertyBag bag;
-        fn_710033187c(&bag, BagKey(0xf60), 0.0f);
-        fn_710033187c(&bag, BagKey(0x1490), 0.0f);
-        fn_710050f4ac(&bag, BagKey(0x14e8), false);
-        fn_710050f4ac(&bag, BagKey(0x14f0), true);
-        fn_710050f4ac(&bag, BagKey(0x1d40), true);
-        fn_710050f4ac(&bag, BagKey(0x1dd0), true);
-        fn_710050f4ac(&bag, BagKey(0x1680), true);
-        fn_710050f4ac(&bag, BagKey(0x508), false);
-        fn_710050e4dc(&bag, BagKey(0x7d8), g_empty_text);
+        fn_710033187c(&bag, GameManagerIdTable().field_0xf60, 0.0f);
+        fn_710033187c(&bag, GameManagerIdTable().field_0x1490, 0.0f);
+        fn_710050f4ac(&bag, GameManagerIdTable().field_0x14e8, false);
+        fn_710050f4ac(&bag, GameManagerIdTable().field_0x14f0, true);
+        fn_710050f4ac(&bag, GameManagerIdTable().field_0x1d40, true);
+        fn_710050f4ac(&bag, GameManagerIdTable().field_0x1dd0, true);
+        fn_710050f4ac(&bag, GameManagerIdTable().field_0x1680, true);
+        fn_710050f4ac(&bag, GameManagerIdTable().field_0x508, false);
+        fn_710050e4dc(&bag, GameManagerIdTable().field_0x7d8, g_empty_text);
         fn_71010e560c(receiver, &bag, reinterpret_cast<void*>(self->owner), g_unk_71726de5d8, UnkBagPair(), UnkBagPair());
         }
-        UnkCameraCtrl* ctrl = fn_71010e389c(receiver, const_cast<CStrId*>(&BagKey(0x7c8)));
+        UnkCameraCtrl* ctrl = fn_71010e389c(receiver, &GameManagerIdTable().field_0x7c8);
         if (ctrl && ctrl->vf_0x0() == fn_71010e7f90())
             fn_710002fd10(reinterpret_cast<UnkGuiKeyList*>(reinterpret_cast<u8*>(ctrl) + 0x5a8),
                           reinterpret_cast<CStrId*>(g_unk_71726de5a8));

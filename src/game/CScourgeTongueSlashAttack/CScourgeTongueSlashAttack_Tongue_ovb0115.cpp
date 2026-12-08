@@ -18,6 +18,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CLifeComponent.h"
 #include "game/CScourgeAIComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CScourgeTongueSlashAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -245,8 +246,7 @@ void CScourgeTongueSlashAttack_SetTongueBreakableTileBlockerOutline(UnkScourgeSl
     UnkScourgeCollider_ovb0115* collider =
         reinterpret_cast<UnkScourgeCollider_ovb0115*>(fn_71008640a4(collision, &g_unk_7172704968));
     if (!collider) {
-        const CStrId* type = reinterpret_cast<const CStrId*>(
-            reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x1f98);  // "POLYCOLLECTION2D"
+        const CStrId* type = &GameManagerIdTable().field_0x1f98;  // "POLYCOLLECTION2D"
         UnkCreateCollider_ovb0115 create =
             (*reinterpret_cast<UnkCreateCollider_ovb0115**>(collision))[0x168 / 8];
         collider = create(collision, &g_unk_7172704968, &g_unk_7172704968 + 1, &base::global::CStrId::Empty(), type, 0x2000, 0,

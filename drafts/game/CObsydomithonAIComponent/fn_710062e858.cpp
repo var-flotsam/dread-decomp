@@ -37,8 +37,7 @@ CStrId fn_710062e858(UnkObsydomithonAI_l62e858* self, UnkActor* other) {
     m.m[5] = 1.0f;
     m.m[0] = 1.0f;
     if (model) {
-        u64 id = (*reinterpret_cast<UnkObsydomithonIdHolder_l62e858**>(
-                      reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0xd60))->id;
+        u64 id = GameManagerIdTable().field_0xd60.data->Key();
         if (fn_71011735e8(model, &id, &m, 0))
             pos = base::math::Vector3(m.m[3], m.m[7], m.m[11]);
     }

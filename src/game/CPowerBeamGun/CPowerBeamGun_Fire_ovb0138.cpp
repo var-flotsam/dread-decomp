@@ -1,6 +1,6 @@
 // CPowerBeamGun's unit (tools/tu_map.py): firing a shot. Once the gun's slot 0x48 allows it, the
-// shot starts at the owner's position (or the point its component at +0x228 gives for the singleton's
-// id), goes along the direction of the animation component's current bone (fn_710034f54c) and plays
+// shot starts at the owner's position (or the point its component at +0x228 gives for the id table's
+// string id at +0xd58), goes along the direction of the animation component's current bone (fn_710034f54c) and plays
 // its sound (fn_7100ed6910, kind 4 for a charged shot). Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -10,8 +10,8 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkBeamAnimation_ovb0138.h"
-#include "game/UnkBeamIdHolder_ovb0138.h"
 #include "game/UnkBeamVec_ovb0138.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU437.h"
 #include "types.h"
 #include "game/UnkHyperBeamSoundHandle.h"
@@ -77,8 +77,7 @@ bool CPowerBeamGun_FireShot(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* 
     pos.y = y;
     pos.z = z;
     if (void* target = owner->field_0x228) {
-        u64 id = (*reinterpret_cast<UnkBeamIdHolder_ovb0138**>(
-                      reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0xd58))->id;
+        u64 id = GameManagerIdTable().field_0xd58.data->Key();
         fn_710117364c(target, &id, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
     }
     UnkBeamVec_ovb0138 dir;

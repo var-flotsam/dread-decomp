@@ -203,8 +203,7 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShotArg_l84ec4c* shot)
     position.y = owner->y;
     position.z = owner->z;
     if (void* target = owner->field_0x228) {
-        u64 id = (*reinterpret_cast<UnkBeamIdHolder_ovb0138**>(
-                      reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0xd58))->id;
+        u64 id = GameManagerIdTable().field_0xd58.data->Key();
         fn_710117364c(target, &id, reinterpret_cast<UnkGrappleAnswer_b50*>(&position));
     }
     CVector3D dir;

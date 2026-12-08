@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkEntityBox.h"
 #include "game/UnkStruct_71008651c8_Entry.h"
@@ -79,7 +80,7 @@ bool fn_71009cd9e0(UnkPickable_l9cd9e0* self, UnkPickerActor_l9cd9e0* actor) {
         UnkOut_71008651c8 found(0xf);
         CCollisionComponent_CollectRecordsBySecondaryId(
             actor->colliders,
-            reinterpret_cast<void* const*>(&base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x12f]),
+            reinterpret_cast<void* const*>(&GameManagerIdTable().field_0x978),
             &found);
         overlaps = AnyColliderOverlaps(found, mine);
         found.Free();

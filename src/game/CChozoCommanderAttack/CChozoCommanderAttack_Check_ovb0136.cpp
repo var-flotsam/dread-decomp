@@ -8,6 +8,7 @@
 #include "game/CAttack.h"
 #include "game/CGunComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 struct UnkStruct_710083e9d4;
@@ -52,7 +53,7 @@ struct UnkCommanderAttack_ovb0136 {
 };
 
 static inline const u64* PowerBombId() {
-    return reinterpret_cast<const u64*>(reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + 0x4c8);
+    return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x4c8);
 }
 
 static inline bool PowerBombAllows() {

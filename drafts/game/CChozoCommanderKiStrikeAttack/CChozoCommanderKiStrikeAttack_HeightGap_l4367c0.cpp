@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
@@ -25,7 +26,7 @@ struct UnkKiStrike_l4367c0 {
 };
 
 static inline u64 GrabBoneKey() {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x1a7].data->Key();
+    return GameManagerIdTable().field_0xd38.data->Key();
 }
 
 f32 fn_71004367c0(UnkKiStrike_l4367c0* self) {

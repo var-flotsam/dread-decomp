@@ -10,6 +10,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTileOutline.h"
@@ -123,8 +124,7 @@ void CChozoWarriorAttack_UpdateSweptTriangleCollider(UnkChozoWarriorAttack_l4936
     if (!collider) {
         self->last_tip = tip;
         UnkEmptyId_l4936f8 none;
-        const CStrId* type = reinterpret_cast<const CStrId*>(
-            reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x1f98);  // "POLYCOLLECTION2D"
+        const CStrId* type = &GameManagerIdTable().field_0x1f98;  // "POLYCOLLECTION2D"
         UnkCreateCollider_l4936f8 create = (*reinterpret_cast<UnkCreateCollider_l4936f8**>(collision))[0x168 / 8];
         collider = create(collision, &g_unk_71726d0890, &g_unk_71726d0890, reinterpret_cast<const CStrId*>(&none),
                           type, 0x20000100, 0, 1, nullptr, -1, nullptr, -1, nullptr, -1, false, false, true);

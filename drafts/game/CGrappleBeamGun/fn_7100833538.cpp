@@ -57,7 +57,7 @@ template <>
 base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100833f4c>(void*);
 
 static inline char* IdTable() {
-    return reinterpret_cast<char*>(&base::reflection::refl_GetSingleton());
+    return reinterpret_cast<char*>(&GameManagerIdTable());
 }
 
 void fn_7100833538(UnkGrappleBeamGun_l833538* self) {

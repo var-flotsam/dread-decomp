@@ -1,5 +1,5 @@
 // CEmmyAIComponent's unit (tools/tu_map.py): a message handler that never consumes the message. For the
-// message id at +0x18c0 of the singleton (fn_7100031894), when the record at +0x29ef0 is not in state 1
+// message id at +0x18c0 of the id table (fn_7100031894), when the record at +0x29ef0 is not in state 1
 // nor locked (+0x4) and the owner's (+0x30) animation does not play the CCharClassBumpedTrack class: an
 // owner whose +0x218 fn_7100979ef0 accepts clears the record's flag +0x800; otherwise, unless that part
 // is in mode 1 with a part at +0x260 that fn_710113d83c says no to (which sets the flag), asks
@@ -11,6 +11,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU811.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
@@ -35,8 +36,8 @@ static inline void* Part260_A3_b64(UnkActor* owner) {
 }
 
 bool fn_71005519cc(UnkEmmyMsgAI_A3_b64* self, const u64* message) {
-    const u64* id =
-        reinterpret_cast<const u64*>(reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x18c0);
+    // A message id is a string id's entry, compared as a word.
+    const u64* id = reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x18c0);
     if (*message != *id)
         return false;
     UnkEmmyMsgRecord_A3_b64* record = &self->record;

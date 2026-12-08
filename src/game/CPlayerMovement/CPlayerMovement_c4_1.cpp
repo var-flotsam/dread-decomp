@@ -1,6 +1,6 @@
 // CPlayerMovement unit: resetting the player's movement state.
 #include "base/global/CStrId.h"
-#include "base/reflection/UnkReflStatics.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
 
@@ -48,8 +48,7 @@ struct UnkPlayerMovement_c4 {
 };
 
 static inline const base::global::CStrId& ResetId_c4() {
-    return *reinterpret_cast<const base::global::CStrId*>(
-        reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + 0x1d78);
+    return GameManagerIdTable().field_0x1d78;
 }
 
 void CPlayerMovement_Reset(UnkPlayerMovement_c4* self, u32 flags) {

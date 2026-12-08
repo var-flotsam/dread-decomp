@@ -131,8 +131,7 @@ void fn_71004c19d0(UnkCooldownBeam_l4c19d0* self) {
         UnkCollisionContainer* collision = self->owner->collision;
         {
             UnkEmptyId_l4c19d0 none;
-            const CStrId* type = reinterpret_cast<const CStrId*>(
-                reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x19d0);
+            const CStrId* type = &GameManagerIdTable().field_0x19d0;
             UnkCreateCollider_l4c19d0 create = (*reinterpret_cast<UnkCreateCollider_l4c19d0**>(collision))[0x168 / 8];
             self->collider = create(collision, &g_unk_71726d7890, &g_unk_71726d7890,
                                     reinterpret_cast<const CStrId*>(&none), type, 0x100, 0, 1, nullptr, -1, nullptr,

@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
@@ -73,7 +74,7 @@ void fn_7100436004(UnkKiStrike_l436004* self) {
     bone.m[0] = 1.0f;
 
     UnkCutsceneTimeline* timeline = static_cast<UnkCutsceneTimeline*>(fn_7101177d2c(anim, kRootTrack));
-    u64 key = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x1a7].data->Key();
+    u64 key = GameManagerIdTable().field_0xd38.data->Key();
     fn_710117808c(anim, kRootTrack);
     if (!fn_7101179e68(anim, timeline, key, &bone, 2))
         return;

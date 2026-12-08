@@ -135,7 +135,7 @@ void fn_710118c7a0(UnkIngameMenu_l18c7a0* self) {
     second->vtable->SetAngle(second, &angle, true);
 
     f32 facing = player->xform.GetMatrix().m[2];
-    CRntString side(StringOf_l18c7a0(BagKey(0xd78)));
+    CRntString side(StringOf_l18c7a0(GameManagerIdTable().field_0xd78));
     CRntString_AppendCString(&side, facing > 0.0f ? "right" : "left");
 
     void* first_animation = first->animation;

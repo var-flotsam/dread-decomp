@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNamedNode.h"
 #include "game/UnkNodeArrayCopy.h"
 #include "game/UnkTU212.h"
@@ -58,7 +59,7 @@ void fn_7101072a80(UnkNamedNode** first, UnkNamedNode** last);
 
 // The "DC_Root" id of the reflection id table.
 static inline const CStrId& DcRoot_l065a10() {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x1a8];
+    return GameManagerIdTable().field_0xd40;
 }
 
 CStrId fn_7101065a10(UnkNamedTreeOwner_l065a10* self) {

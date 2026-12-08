@@ -8,6 +8,7 @@
 #include "base/global/StringPool.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkSpawnDefRef_b52.h"
@@ -103,9 +104,9 @@ void* fn_7100e003ac(void* manager) {
         return existing;
 
     UnkSpawnDefRef_b52 def = fn_71011938bc(
-        g_unk_71726a0220, &base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x314], &g_empty_file_path_id);
+        g_unk_71726a0220, &GameManagerIdTable().field_0x18a0, &g_empty_file_path_id);
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    const CRntString& name = IdString_le003ac(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x314]);
+    const CRntString& name = IdString_le003ac(GameManagerIdTable().field_0x18a0);
     void* char_class = CastTo_le003ac<fn_71011abbd4>(def.ptr);
     UnkSpawnFlags_le0014c flags = {g_unk_7172a0ba4c};
     auto* entity = static_cast<UnkSecondEntity_le003ac*>(

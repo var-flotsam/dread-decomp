@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkSpawnDefRef_b52.h"
@@ -72,9 +73,9 @@ void* fn_7100e0014c(void* manager) {
         return existing;
 
     UnkSpawnDefRef_b52 def = fn_71011938bc(
-        g_unk_71726a0220, &base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x3e1], &g_empty_file_path_id);
+        g_unk_71726a0220, &GameManagerIdTable().field_0x1f08, &g_empty_file_path_id);
     auto* entity = static_cast<UnkMainEntity_le0014c*>(CastTo_le0014c<fn_7100d70c20>(
-        fn_7101193f88(g_unk_71726a0220, &IdString_le0014c(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x3e0]),
+        fn_7101193f88(g_unk_71726a0220, &IdString_le0014c(GameManagerIdTable().field_0x1f00),
                       CastTo_le0014c<fn_71011abbd4>(def.ptr), UnkSpawnFlags_le0014c{g_unk_7172a0ba4c}, nullptr)));
     entity->flags |= 8;
     entity->field_0x3a4 = true;

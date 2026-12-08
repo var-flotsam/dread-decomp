@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/PropertyBlackboardIds.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTimelineCalls.h"
 
 namespace base::reflection {
@@ -200,20 +201,11 @@ void refl_SendTypeId(void* self) {
     }
 }
 
-// A large object built once (fn_7100031894); getters return one of its parts.
-struct UnkReflSingleton {
-    UnkReflSingleton();  // fn_7100031894
-    ~UnkReflSingleton();
-};
-
-inline UnkReflSingleton& refl_GetSingleton() {
-    static UnkReflSingleton s_singleton;
-    return s_singleton;
-}
-
+// One string id of the game manager's id table (game/UnkGameManagerIdTable.h), at
+// UnkReflStatic<G>::offset in it.
 template <class G>
 void* refl_GetSingletonPart() {
-    return reinterpret_cast<char*>(&refl_GetSingleton()) + UnkReflStatic<G>::offset;
+    return reinterpret_cast<char*>(&GameManagerIdTable()) + UnkReflStatic<G>::offset;
 }
 
 }  // namespace base::reflection

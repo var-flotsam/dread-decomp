@@ -96,9 +96,7 @@ void fn_710092b738(UnkMelee_l92b738* self, UnkMeleeHit_l92b738* hit) {
     else
         collider = fn_71008642c4(reinterpret_cast<UnkCollisionComponent_b44a2*>(hit->source->actor->collision), 0x100);
     if (!collider) {
-        // The table's string id at +0x978 has no member of its own.
-        collider = fn_71008640a4(hit->source->actor->collision,
-                                 reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x978));
+        collider = fn_71008640a4(hit->source->actor->collision, &GameManagerIdTable().field_0x978);
         if (!collider)
             collider = fn_71008640a4(hit->source->actor->collision, &GameManagerIdTable().field_0x18c0);
     }

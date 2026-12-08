@@ -1,17 +1,16 @@
-// Unit 2729: whether a string id is one of eleven fixed names of the reflection id table.
+// Unit 2729: whether a string id is one of eleven fixed names of the game manager's id table.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-static inline const CStrId& TableId(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
-
 bool fn_710119447c(const CStrId& id) {
-    return id == TableId(0xdc) || id == TableId(0xdd) || id == TableId(0xde) || id == TableId(0x22c) ||
-           id == TableId(0x22d) || id == TableId(0x4ad) || id == TableId(0x4ae) || id == TableId(0x340) ||
-           id == TableId(0x341) || id == TableId(0x3a0) || id == TableId(0x2fb);
+    return id == GameManagerIdTable().field_0x6e0 || id == GameManagerIdTable().field_0x6e8 ||
+           id == GameManagerIdTable().field_0x6f0 || id == GameManagerIdTable().field_0x1160 ||
+           id == GameManagerIdTable().field_0x1168 || id == GameManagerIdTable().field_0x2568 ||
+           id == GameManagerIdTable().field_0x2570 || id == GameManagerIdTable().field_0x1a00 ||
+           id == GameManagerIdTable().field_0x1a08 || id == GameManagerIdTable().field_0x1d00 ||
+           id == GameManagerIdTable().field_0x17d8;
 }

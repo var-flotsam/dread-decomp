@@ -11,6 +11,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/math/Matrix44.h"
@@ -74,8 +75,7 @@ void fn_71005b39d8(UnkBraidStart_ovb0132* self) {
     UnkCollisionContainer* collision = reinterpret_cast<UnkBraidOwnerView2_ovb0132*>(owner)->collision;
     if (!collision)
         return;
-    const CStrId* type =
-        reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x628);
+    const CStrId* type = &GameManagerIdTable().field_0x628;
     UnkBraidCreateCollider_ovb0132 create = (*reinterpret_cast<UnkBraidCreateCollider_ovb0132**>(collision))[0x168 / 8];
     create(collision, &g_unk_71726eaa10, &g_unk_71726eaa10, &base::global::CStrId::Empty(), type, 0x180, 0, 1, nullptr, -1,
            nullptr, -1, nullptr, -1, false, false, true);
