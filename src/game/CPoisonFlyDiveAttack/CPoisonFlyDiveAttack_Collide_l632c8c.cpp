@@ -10,8 +10,6 @@
 struct UnkWeakTarget;
 struct UnkThermalComponent_ovb0097;
 
-UnkThermalComponent_ovb0097* fn_710063337c(UnkWeakTarget* entity);
-
 struct UnkDiveVec_l632c8c {
     f32 x;
     f32 y;
