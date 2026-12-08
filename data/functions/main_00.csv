@@ -653,9 +653,9 @@ address,size,name,name_source,subsystem,status
 0x71000173e0,1176,fn_71000173e0,unknown,engine/base?,U
 0x7100017878,180,fn_7100017878,unknown,engine/base?,O
 0x710001792c,28,fn_710001792c,unknown,engine/base?,O
-0x7100017948,600,fn_7100017948,unknown,engine/base?,U
+0x7100017948,600,fn_7100017948,unknown,engine/base?,O
 0x7100017ba0,328,fn_7100017ba0,unknown,engine/base?,O
-0x7100017ce8,1060,fn_7100017ce8,unknown,engine/base?,m
+0x7100017ce8,1060,fn_7100017ce8,unknown,engine/base?,O
 0x710001810c,312,fn_710001810c,unknown,engine/base?,O
 0x7100018244,524,fn_7100018244,unknown,engine/base?,O
 0x7100018450,264,fn_7100018450,unknown,engine/base?,O

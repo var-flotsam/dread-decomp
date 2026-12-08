@@ -117,14 +117,16 @@ struct UnkRecordList_l2c58cc {
     }
 
     UnkRecord_l2c58cc& At(u32 index) {
-        if (grow_on_access && count <= index) {
-            u32 cap = capacity;
-            if (cap <= index && step != 0)
-                cap = (index / step + 1) * step;
-            Reserve(cap);
-            u32 n = index + 1;
-            Reserve(n);
-            count = n;
+        if (index >= count) {
+            if (grow_on_access) {
+                u32 cap = capacity;
+                if (cap <= index && step != 0)
+                    cap = (index / step + 1) * step;
+                Reserve(cap);
+                u32 n = index + 1;
+                Reserve(n);
+                count = n;
+            }
         }
         return data[index];
     }

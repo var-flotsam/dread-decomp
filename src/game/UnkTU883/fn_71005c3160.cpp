@@ -4,6 +4,7 @@
 // objects' second flag on (fn_7100898498) and sets +0x149c0. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHydrogigaAI_b0166.h"
 #include "types.h"
 #include "game/UnkTU2553.h"
 
@@ -21,18 +22,6 @@ void fn_7100898498(UnkShootActivatorHidrogiga_b47* self, bool value);
 struct UnkStrIdHashed_b0166 {
     u8 pad_0x0[0x30];
     u64 hash;
-};
-
-struct UnkHydrogigaPart_b0166 {
-    u8 pad_0x0[0x10];
-    void* object;
-};
-
-struct UnkHydrogigaAI_b0166 {
-    u8 pad_0x0[0x149a8];
-    UnkHydrogigaPart_b0166* parts[2];  // 0x149a8
-    u8 pad_0x149b8[8];
-    bool field_0x149c0;
 };
 
 static inline void* ObjectOf(UnkHydrogigaPart_b0166* part) { return part ? part->object : nullptr; }

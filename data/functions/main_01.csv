@@ -1167,7 +1167,7 @@ address,size,name,name_source,subsystem,status
 0x7100136bfc,500,"base::reflection::refl_InitType<base::global::CRntSmallDictionary<base::global::CRntString, base::tunable::CTunable*>>",reflection,engine/reflection,O
 0x7100136df0,220,"base::reflection::refl_GetType<base::global::CRntSmallDictionary<base::global::CRntString, base::tunable::CTunable*>*>",reflection,engine/reflection,O
 0x7100136ecc,108,fn_7100136ecc,unknown,engine/reflection?,O
-0x7100136f38,352,fn_7100136f38,unknown,engine/reflection?,U
+0x7100136f38,352,fn_7100136f38,unknown,engine/reflection?,O
 0x7100137098,368,base::reflection::refl_InitType<base::tunable::CTunable*>,reflection,engine/reflection,O
 0x7100137208,104,fn_7100137208,unknown,engine/reflection?,O
 0x7100137270,12,fn_7100137270,unknown,unknown,O

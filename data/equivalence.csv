@@ -6,7 +6,6 @@ address,digest,verdict,rules,detail
 0x710000cf10,a2:93dcaa5f0138dfed9d1c8ffabf673636,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71000127c8,a2:ddf9cfb2b4f7c5583aba6bbbc76f4994,behaves,11,8 of 8 mutants rejected; similarity 0.0%; operations; mutants 28 made; 8 tried; 8 rejected; 0 unjudged; 0 same
 0x7100015b6c,a2:577398fa11f0a9f029c47fe0c292fd65,tested,11,tested (symbolic proof refused: return: the block at +0x3c: the result in x0 differs: another operation)
-0x7100017ce8,a2:eaff44e4de681892c766ce6823f4af7f,inconclusive,11,only 99% of the original's instructions ran on inputs that were compared
 0x710002589c,a2:9cb82290cbb19329cae8daa04c4af6e1,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100027fa4,a2:2f9c960774f7a288d83c04b6c4660f3f,behaves,11,8 of 8 mutants rejected; similarity 50.0%; operations; mutants 55 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x71000282dc,a2:51624c8549b08d959b4bec9cc5c906ff,behaves,11,8 of 8 mutants rejected; similarity 37.2%; operations; mutants 55 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
@@ -497,6 +496,7 @@ address,digest,verdict,rules,detail
 0x710087f018,a2:a3d08a48c8db6892b787511cefc71204,proved,11,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas
 0x7100887074,a2:363b8af126ab2019abfddb936e6685fc,behaves,12,8 of 8 mutants rejected; similarity 2.3%; control; mutants 59 made; 8 tried; 8 rejected; 0 unjudged; 0 same co
 0x710089ebd0,a2:a389fbbf83016f974af4dd4c15df9e11,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
+0x710089f390,a2:0299ea4a9cfcc336fd3b9d11db1daafb,proved,12,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas
 0x71008d0a08,a2:3a4d2537be455dba7b49200cabbd40d8,behaves,11,8 of 8 mutants rejected; similarity 39.3%; control; mutants 21 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
 0x71008d1604,a2:14384fb0509eef47f5eca4425610007c,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71008d586c,a2:81a976f2a58474ad48b305f161b1a772,inconclusive,11,only 94% of the original's instructions ran on inputs that were compared
@@ -677,6 +677,7 @@ address,digest,verdict,rules,detail
 0x7100ca1180,a2:ee1dbb9a7efb50ab1b1598b4615e9d93,inconclusive,11,only 23% of the original's instructions ran on inputs that were compared
 0x7100ca1ecc,a2:dfeee9cbd7966042ded9fef5e597d32a,behaves,11,8 of 8 mutants rejected; similarity 38.9%; control; mutants 52 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
 0x7100caacd0,a2:c44f27830bb55380921590c3a460aa49,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
+0x7100cc6320,a2:c177b42eea5109ae4a379eab742e7817,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100cfca0c,a2:046dd5dfc29677726c4b306b7bbd33f7,fail,11,input 0: event 8 before the original's fault
 0x7100d1b8c4,a2:853dfa05a19878df2f53164d6b8b34e6,behaves,11,2 of 2 mutants rejected (a small body: every mutant that builds to other code rejected); similarity 91.7%; ope
 0x7100d1ee94,a2:acfd59b57695a0290f0741edc597f174,inconclusive,11,behaves; but only 1 mutants rejected (at least 4): too few to show the test sees such changes; mutants 1 made;

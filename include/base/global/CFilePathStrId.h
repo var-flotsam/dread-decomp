@@ -107,6 +107,13 @@ public:
         }
     }
 
+    // As CStrId's: the take into a slot that holds no id yet, leaving `other` the empty id and releasing
+    // nothing (a dictionary relocating its records, fn_710001871c).
+    static void MoveConstruct(CFilePathStrId* slot, CFilePathStrId& other) {
+        slot->data = other.data;
+        other.data = &g_file_path_pool->empty;
+    }
+
     // Ids are equal when they share the pooled string.
     bool operator==(const CFilePathStrId& other) const { return data == other.data; }
     // The bucket hash of an id: its string's hash, folded to one word.
