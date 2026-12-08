@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
+#include "game/behaviortree/UnkHyperDashAttackAction_l4496a8.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -33,25 +34,6 @@ struct UnkDashAI_l4496a8 {
     const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkDashAI_l4496a8*)>(vtable[0])(this); }
 };
 
-struct UnkDashActor_l4496a8 {
-    u8 pad_0x0[0x240];
-    UnkDashAI_l4496a8* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    void* field_0x298;
-};
-
-struct UnkHyperDashAttackAction_l4496a8 {
-    u8 pad_0x0[0x18];
-    UnkDashActor_l4496a8* actor;  // 0x18
-    u8 pad_0x20[0x10];
-    CRntString name;  // 0x30
-    CStrId name_property;  // 0x60
-    u8 pad_0x68;
-    bool started;  // 0x69
-    u8 pad_0x6a[6];
-    bool field_0x70;
-};
-
 namespace base {
 namespace reflection {
 struct ReflectedObject;
@@ -65,7 +47,7 @@ void CHyperDashAttackAction_Start(UnkHyperDashAttackAction_l4496a8* self) {
     self->started = false;
     UnkDashAI_l4496a8* commander = nullptr;
     if (self->actor) {
-        UnkDashAI_l4496a8* ai = self->actor->ai;
+        UnkDashAI_l4496a8* ai = static_cast<UnkDashAI_l4496a8*>(self->actor->field_0x240);
         if (ai && fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
             commander = ai;
     }

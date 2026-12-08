@@ -11,6 +11,7 @@
 #include "game/UnkTU394.h"
 #include "game/behaviortree/CAttackAction.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
+#include "game/behaviortree/UnkHyperDashAttackAction_l4496a8.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
 
@@ -95,11 +96,6 @@ struct UnkCommanderAI_l449bdc {
 };
 static_assert(__builtin_offsetof(UnkCommanderAI_l449bdc, field_0x15ed0) == 0x15ed0, "layout");
 
-struct UnkHyperDashAttackAction_l4496a8 {
-    u8 pad_0x0[0x18];
-    UnkActor* actor;  // 0x18
-};
-
 // The actor's AI component when it is a CChozoCommanderAIComponent.
 static inline UnkCommanderAI_l449bdc* GetCommanderAI(UnkActor* actor) {
     base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(actor->field_0x240);
@@ -111,9 +107,9 @@ static inline UnkCommanderAI_l449bdc* GetCommanderAI(UnkActor* actor) {
 bool fn_7100449bdc(UnkHyperDashAttackAction_l4496a8* self, void* target, bool flag) {
     UnkCommanderAI_l449bdc* ai = self->actor ? GetCommanderAI(self->actor) : nullptr;
     void* player = self->actor ? fn_71003729a8(reinterpret_cast<UnkAttackActor_ovb0128*>(self->actor)) : nullptr;
-    UnkActor* other = self->actor ? fn_7100d7c990(self->actor) : nullptr;
     bool started = false;
-    if (!(other && target && player && ai))
+    UnkActor* other = self->actor ? fn_7100d7c990(self->actor) : nullptr;
+    if (!(ai && player && target && other))
         return started;
 
     UnkAttackQuery_l449bdc query(self->actor, ai->params);
@@ -123,10 +119,10 @@ bool fn_7100449bdc(UnkHyperDashAttackAction_l4496a8* self, void* target, bool fl
         if (dashMode && dashMode->field_0xec == 1) {
             distance = fabsf(self->actor->field_0x44 - other->field_0x44);
         } else {
-            f32 ox = other->field_0x44, oy = other->field_0x54, oz = other->field_0x64;
-            UnkActor* actor = self->actor;
-            f32 ax = actor->field_0x44, ay = actor->field_0x54, az = actor->field_0x64;
             base::math::CVector3D diff;
+            UnkActor* actor = self->actor;
+            f32 ox = other->field_0x44, oy = other->field_0x54, oz = other->field_0x64;
+            f32 ax = actor->field_0x44, ay = actor->field_0x54, az = actor->field_0x64;
             diff.x = ax - ox;
             diff.y = ay - oy;
             diff.z = az - oz;

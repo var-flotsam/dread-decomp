@@ -140,7 +140,7 @@ address,size,name,name_source,subsystem,status
 0x7100204110,552,fn_7100204110,unknown,unknown,O
 0x7100204338,296,fn_7100204338,unknown,unknown,O
 0x7100204460,368,fn_7100204460,unknown,unknown,O
-0x71002045d0,808,fn_71002045d0,unknown,engine?,U
+0x71002045d0,808,fn_71002045d0,unknown,engine?,O
 0x71002048f8,76,fn_71002048f8,unknown,engine/reflection?,O
 0x7100204944,176,base::reflection::KeyElementValue<base::global::CRntVector<engine::scene::CSceneSlot*>>::refl_Equals,reflection,engine/reflection,O
 0x71002049f4,8,base::reflection::KeyElementValue<base::global::CRntVector<engine::scene::CSceneSlot*>>::refl_Hash,reflection,engine/reflection,O

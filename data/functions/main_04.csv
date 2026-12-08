@@ -1490,7 +1490,7 @@ address,size,name,name_source,subsystem,status
 0x71004496a8,448,CHyperDashAttackAction_Start,inferred,ai/behaviortree?,O
 0x7100449868,220,CHyperDashAttackAction_GetNamedOrCurrentAttack,inferred,ai/behaviortree?,O
 0x7100449944,664,fn_7100449944,unknown,ai/behaviortree?,U
-0x7100449bdc,620,fn_7100449bdc,unknown,ai/behaviortree?,U
+0x7100449bdc,620,fn_7100449bdc,unknown,ai/behaviortree?,O
 0x7100449e48,456,fn_7100449e48,unknown,ai/behaviortree?,O
 0x710044a010,1240,fn_710044a010,unknown,ai/behaviortree?,U
 0x710044a4e8,88,fn_710044a4e8,unknown,ai/behaviortree?,O
