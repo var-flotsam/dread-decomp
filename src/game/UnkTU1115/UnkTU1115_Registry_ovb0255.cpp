@@ -8,11 +8,9 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CWorldGraph.h"
 #include "game/UnkTU1115.h"
 #include "types.h"
-
-struct UnkWorldGraphEntries_b47a3;
-s32 CWorldGraph_FindNodeIndexById(UnkWorldGraphEntries_b47a3* self, const u64* key);
 
 // The registry keyed tables: records (or u32 keys) with a bucket array beside them.
 struct UnkTable_b0255 {
