@@ -3635,7 +3635,7 @@ address,size,name,name_source,subsystem,status
 0x71001afb7c,328,msapi::res::CProgramResource::refl_InitClass,reflection,msapi,O
 0x71001afcc4,312,fn_71001afcc4,unknown,msapi?,O
 0x71001afdfc,140,fn_71001afdfc,unknown,msapi?,O
-0x71001afe88,456,fn_71001afe88,unknown,msapi?,U
+0x71001afe88,456,fn_71001afe88,unknown,msapi?,O
 0x71001b0050,1444,fn_71001b0050,unknown,msapi?,U
 0x71001b05f4,2344,fn_71001b05f4,unknown,msapi?,U
 0x71001b0f1c,8,fn_71001b0f1c,unknown,msapi?,O

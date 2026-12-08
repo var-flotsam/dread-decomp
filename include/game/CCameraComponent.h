@@ -7,6 +7,9 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct PropertyBag;
+struct UnkBagPair;
+struct UnkReceiver;
 struct UnkStateList_71010e2278;
 struct UnkCamComp2_ovb5;
 struct UnkCamEntry_ovb5;
@@ -23,3 +26,4 @@ extern char g_unk_7101cb1390[];
 extern char g_unk_7101cb1510[];
 extern char g_unk_7101cb1530[];
 extern char g_unk_7172a045f0[] __attribute__((visibility("hidden")));
+void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a, const UnkBagPair& b);

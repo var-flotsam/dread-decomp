@@ -8,6 +8,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/CGooplotAIComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -40,8 +41,6 @@ struct UnkGooshockerHit_l59ee10 {
     u8 pad_0x0[0xb4];
     u16 flags;  // 0xb4
 };
-
-void fn_710059b0c0(UnkGooshockerAI_l59ee10* self, const CVector3D* dir, bool arg2, bool arg3);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_710059ee10(UnkGooshockerAI_l59ee10* self, const UnkGooshockerHit_l59ee10* hit) {

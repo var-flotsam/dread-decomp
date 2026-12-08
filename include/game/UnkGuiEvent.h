@@ -23,3 +23,5 @@ void fn_710120235c(UnkGuiEvent* self, UnkGuiDisplayObject* object, const s32* ki
 // Destroys the event (frees an owned bag; src/game/GUI/UnkGuiEvent.cpp).
 void fn_7101202488(UnkGuiEvent* self);
 PropertyBag* fn_71012024f4(UnkGuiEvent* ev);
+
+extern const char* g_unk_7101cb6fd8[];  // the 43 event names, by kind

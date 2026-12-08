@@ -1388,7 +1388,7 @@ address,size,name,name_source,subsystem,status
 0x7100b33f90,28,fn_7100b33f90,unknown,gui?,O
 0x7100b33fac,68,fn_7100b33fac,unknown,gui?,O
 0x7100b33ff0,68,fn_7100b33ff0,unknown,gui?,O
-0x7100b34034,360,fn_7100b34034,unknown,gui?,U
+0x7100b34034,360,fn_7100b34034,unknown,gui?,O
 0x7100b341a0,140,fn_7100b341a0,unknown,gui?,O
 0x7100b3422c,4,GUI::CMainMenu::refl_AddAttributes,reflection,gui,O
 0x7100b34230,244,GUI::CMainMenu::refl_GetClass,reflection,gui,O

@@ -62,7 +62,7 @@ void fn_710021e6e8(UnkMediaConstruct324* obj);
 void fn_71002206fc(void* obj);
 void fn_710021d394(char*, void*, u32);
 void fn_710021ff8c(void* obj, void* pair);
-void fn_710021ecb4(void* obj, const UnkPathKey& path, u32 a, bool b);
+s32 fn_710021ecb4(void* obj, const UnkPathKey& path, u32 a, bool b);
 void fn_710021d238(base::global::CRntVector<UnkRef>* vec, u32 n);
 
 struct UnkCab8Obj_b0246 : UnkRefObj_ovb0246 {

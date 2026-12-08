@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -18,20 +19,6 @@
 
 struct UnkInventory;
 struct UnkAbility;
-
-struct UnkAirRequest_B71a6 {
-    void* vtable;
-    u8 pad_0x8[0x80 - 0x8];
-    base::UnkRefPtrMember ref_0x80;
-    base::UnkRefPtrMember ref_0x88;
-    u8 pad_0x90[0xa0 - 0x90];
-    u64 value;
-
-    UnkAirRequest_B71a6();
-    ~UnkAirRequest_B71a6() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a874f0) + 0x10;
-    }
-};
 
 struct UnkAirMoveState_B71a6 {
     void* vtable;
@@ -58,10 +45,6 @@ struct UnkAirOwner_B71a6 {
     UnkInventory* inventory;
 };
 
-struct UnkAirWords_B71a6 {
-    u32 a, b, c;
-};
-
 struct UnkAirTarget_B71a6;
 
 struct UnkAirState_B71a6 {
@@ -73,8 +56,6 @@ struct UnkAirState_B71a6 {
     UnkAirMove_B71a6* movement;
 };
 
-void fn_71009a609c(UnkAirRequest_B71a6* self);
-inline UnkAirRequest_B71a6::UnkAirRequest_B71a6() { fn_71009a609c(this); }
 bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words, s32 a, UnkAirRequest_B71a6* req,
                    s32 b);
 

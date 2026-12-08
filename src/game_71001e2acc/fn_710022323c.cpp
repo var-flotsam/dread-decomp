@@ -6,6 +6,7 @@
 // values passed to slot 0x18.
 #include <cstdio>
 
+#include "game/UnkTU325.h"
 #include "types.h"
 
 typedef u32 UnkAliasedCount;
@@ -37,7 +38,6 @@ struct UnkExtractor_710022323c {
     }
 };
 
-u32 fn_7100220880(const char* name);
 u32 fn_7100225570(u32 type);
 void fn_7101239ca0(UnkExtractor_710022323c* self, u32 type);  // movie::Extractor::Extractor
 extern void* g_unk_7101a205a0[];
