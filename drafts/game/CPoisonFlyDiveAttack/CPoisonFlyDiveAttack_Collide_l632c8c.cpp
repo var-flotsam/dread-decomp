@@ -7,7 +7,8 @@
 #include "game/CPoisonFlyDiveAttack.h"
 #include "types.h"
 
-void* fn_710063337c(void* object);
+struct UnkWeakTarget;
+struct UnkThermalComponent_ovb0097;
 
 struct UnkDiveVec_l632c8c {
     f32 x;
@@ -16,12 +17,15 @@ struct UnkDiveVec_l632c8c {
 };
 
 inline f32 Dot(const UnkDiveVec_l632c8c& a, const UnkDiveVec_l632c8c& b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
+    f32 x = a.x;
+    f32 y = a.y;
+    f32 z = a.z;
+    return x * b.x + y * b.y + b.z * z;
 }
 
 struct UnkDiveCollider_l632c8c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
-    void* field_0x18;
+    UnkWeakTarget* field_0x18;
 };
 static_assert(__builtin_offsetof(UnkDiveCollider_l632c8c, field_0x18) == 0x18, "layout");
 
