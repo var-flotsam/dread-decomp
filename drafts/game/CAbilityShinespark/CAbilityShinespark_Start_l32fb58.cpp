@@ -99,7 +99,7 @@ struct UnkShinespark_l32fb58 {
 };
 static_assert(__builtin_offsetof(UnkShinespark_l32fb58, start_pos) == 0x458, "");
 
-void fn_710032f4cc(UnkShinespark_b56* self, UnkDirOut_b56* dir);
+void CAbilityShinespark_SnapDirectionToTunableAngle(UnkShinespark_b56* self, UnkDirOut_b56* dir);
 __attribute__((visibility("hidden"))) extern const UnkMovementVec_71010d08d4 g_unk_7101648e68;
 extern const u64 g_unk_7101648ea8;  // reached through the GOT
 
@@ -136,7 +136,7 @@ void fn_710032fb58(UnkShinespark_l32fb58* self) {
         dir.y = 0.0f;
         dir.z = 0.0f;
     }
-    fn_710032f4cc(reinterpret_cast<UnkShinespark_b56*>(self), reinterpret_cast<UnkDirOut_b56*>(&dir));
+    CAbilityShinespark_SnapDirectionToTunableAngle(reinterpret_cast<UnkShinespark_b56*>(self), reinterpret_cast<UnkDirOut_b56*>(&dir));
 
     u64 action;
     UnkVec_l32fb58 spark_dir;

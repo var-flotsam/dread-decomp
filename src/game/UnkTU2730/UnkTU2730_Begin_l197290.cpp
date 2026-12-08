@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"
+#include "game/CFXComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/CTimelineComponent.h"
 #include "game/CWeaponMovement.h"
@@ -29,7 +30,6 @@ using base::reflection::ReflectedObject;
 struct UnkComponentOwner;
 
 void fn_7100d7adec(UnkComponentOwner* self);
-void fn_710115649c(void* self);
 
 struct UnkCinematic_l197290;
 UnkCinematic_l197290* fn_710084d7f0(void* owner);
