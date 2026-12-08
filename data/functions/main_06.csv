@@ -1300,7 +1300,7 @@ address,size,name,name_source,subsystem,status
 0x710062d098,4652,fn_710062d098,unknown,game/ai?,U
 0x710062e2c4,120,fn_710062e2c4,unknown,game/ai?,O
 0x710062e33c,128,fn_710062e33c,unknown,game/ai?,O
-0x710062e3bc,776,fn_710062e3bc,unknown,game/ai?,U
+0x710062e3bc,776,fn_710062e3bc,unknown,game/ai?,O
 0x710062e6c4,328,fn_710062e6c4,unknown,game/ai?,O
 0x710062e80c,76,fn_710062e80c,unknown,game/ai?,O
 0x710062e858,492,fn_710062e858,unknown,game/ai?,U
@@ -1972,7 +1972,7 @@ address,size,name,name_source,subsystem,status
 0x710064a8cc,664,fn_710064a8cc,unknown,game/ai?,U
 0x710064ab64,308,CQuetzoaAIComponent_UpdateIsInCombatAreaBlackboard,inferred,game/ai?,O
 0x710064ac98,1052,fn_710064ac98,unknown,game/ai?,U
-0x710064b0b4,372,fn_710064b0b4,unknown,game/ai?,U
+0x710064b0b4,372,fn_710064b0b4,unknown,game/ai?,O
 0x710064b228,408,fn_710064b228,unknown,game/ai?,U
 0x710064b3c0,52,fn_710064b3c0,unknown,game/ai?,O
 0x710064b3f4,1168,fn_710064b3f4,unknown,game/ai?,U

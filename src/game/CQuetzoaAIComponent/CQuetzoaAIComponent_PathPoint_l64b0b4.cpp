@@ -63,16 +63,46 @@ struct UnkQuetzoaAI_l64b0b4 {
     UnkPathHandle_l64b0b4* path;  // 0x14ac0
 };
 
-UnkMinimapPathPoint fn_710064b0b4(UnkQuetzoaAI_l64b0b4* self, const CVector3D* point) {
-    UnkMinimapPathPoint result;
-    result.v.x = point->x;
-    result.v.y = point->y;
-    result.v.z = point->z;
+// As src/game/CQuetzoaAIComponent/CQuetzoaAIComponent_Dodge_A3_b76.cpp declares them.
+struct UnkQuetzoaDodgeAI_A3_b76;
+
+struct UnkQuetzoaPos_A3_b76 {
+    alignas(8) u32 v[4];  // 16 bytes: shares the name's slot and keeps its own place
+    UnkQuetzoaPos_A3_b76(u32 x, u32 y, u32 z) {
+        v[0] = x;
+        v[1] = y;
+        v[2] = z;
+    }
+};
+
+// Returned in memory: the type is not trivially copyable.
+// 16 bytes: the original keeps its slot above the position's.
+struct UnkQuetzoaVec_A3_b76 {
+    f32 x, y, z;
+    u32 unk_0xc;
+    UnkQuetzoaVec_A3_b76() = default;
+    UnkQuetzoaVec_A3_b76(const UnkQuetzoaVec_A3_b76& o) : x(o.x), y(o.y), z(o.z) {}
+    UnkQuetzoaVec_A3_b76& operator=(const UnkQuetzoaVec_A3_b76& o) {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+
+UnkQuetzoaVec_A3_b76 fn_710064b0b4(UnkQuetzoaDodgeAI_A3_b76* ai, const UnkQuetzoaPos_A3_b76& pos) {
+    UnkQuetzoaAI_l64b0b4* self = reinterpret_cast<UnkQuetzoaAI_l64b0b4*>(ai);
+    const CVector3D* point = reinterpret_cast<const CVector3D*>(&pos);
+    UnkQuetzoaVec_A3_b76 result;
+    result.x = point->x;
+    result.y = point->y;
+    result.z = point->z;
     UnkPathHandle_l64b0b4* handle = self->path;
     if (!handle)
         return result;
+    bool loaded = handle->field_0x8 != 0;
     UnkPathOwner_l64b0b4* owner = handle->owner;
-    if (handle->field_0x8 == 0)
+    if (!loaded)
         handle->Load();
     if (!owner)
         return result;
@@ -83,6 +113,9 @@ UnkMinimapPathPoint fn_710064b0b4(UnkQuetzoaAI_l64b0b4* self, const CVector3D* p
     f32 t;
     f32 distance;
     fn_7101059fec(shapes, point, &shape, &segment, &t, &distance);
-    result = fn_71010596ac(&copy, segment, t);
+    UnkMinimapPathPoint nearest = fn_71010596ac(&copy, segment, t);
+    result.x = nearest.v.x;
+    result.y = nearest.v.y;
+    result.z = nearest.v.z;
     return result;
 }
