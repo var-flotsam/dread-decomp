@@ -606,7 +606,9 @@ void fn_7100b31440();
 void fn_7100b313bc();
 void fn_7100b313c4();
 void fn_7100b31394();
-void fn_7100b31464();
+struct UnkIngameMenu_lb30fa0;
+struct UnkMsg_lb30fa0;
+bool fn_7100b31464(UnkIngameMenu_lb30fa0* self, UnkMsg_lb30fa0 msg);
 
 struct UnkMenuStatesBase {
     void** vtable;
@@ -735,7 +737,7 @@ struct UnkMenuStates : UnkMenuStatesVtable {
     UnkIdPair field_0x368;
     UnkPtrArray_b2de48 field_0x380{0xf};
     UnkCallback<fn_71004f3ea4, fn_71004f3cf0> field_0x3a8{this, fn_7100b31394};
-    UnkCallback<fn_7100b31770, fn_7100b31900> field_0x3c0{this, fn_7100b31464};
+    UnkCallback<fn_7100b31770, fn_7100b31900> field_0x3c0{this, reinterpret_cast<void (*)()>(fn_7100b31464)};
     struct UnkMember3d8 {
         u8 unk_0x0[0xb0];
 

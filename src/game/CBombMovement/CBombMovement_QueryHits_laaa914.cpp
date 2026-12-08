@@ -12,8 +12,6 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-extern void* g_unk_7101a94fd8[];
-
 struct UnkLavaDropsShape_A2_b71;
 
 static inline void ReleaseRef_laaa914(UnkRefObject* p) {

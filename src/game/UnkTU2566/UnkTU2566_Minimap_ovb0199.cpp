@@ -201,7 +201,6 @@ void fn_7100e9b4b0(void* self_) {
 
 // ---- fn_7100ea5960 ----
 // Sets the value of the keyed record and refreshes (fn_7100ea585c).
-void fn_7100ea09a0(UnkMinimapOwner* self, void* record, u32 flag);
 
 struct UnkMmRecord_b0199 {
     u32 field_0x0;
@@ -235,9 +234,6 @@ void fn_7100ea5960(UnkMmOwner2_b0199* self, u32 key, u32 value) {
 
 // ---- fn_7100ea585c ----
 // Publishes the owner keyed table (+0xd643f0) under the current scenario section in the blackboard.
-
-extern UnkPropertyEx<> g_unk_71727ca190;
-extern base::reflection::CType g_unk_71727cb000;
 
 void fn_7100ea585c(UnkMmOwner_b0199* self) {
     UnkGameManager* manager = g_unk_7101d47310;

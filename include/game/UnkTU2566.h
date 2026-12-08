@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/UnkTUProperty.h"
+#include "base/reflection/CClass.h"
 #include "types.h"
 #include "base/global/CRntVector.h"
 
@@ -59,3 +60,6 @@ extern void* g_unk_7101ca9e38[];
 void* fn_7100e94428(void* world, base::global::CStrId* id);
 void fn_7100e8fb5c(UnkMinimapSetter_b0200* self, bool a, bool b);
 UnkKeyIter_b0200 fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const base::global::CStrId* key);
+void fn_7100ea09a0(UnkMinimapOwner* self, void* record, u32 flag);
+extern UnkPropertyEx<> g_unk_71727ca190;
+extern base::reflection::CType g_unk_71727cb000;
