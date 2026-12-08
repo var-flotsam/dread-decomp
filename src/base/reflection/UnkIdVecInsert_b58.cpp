@@ -64,7 +64,7 @@ void fn_71000ce49c(base::UnkStrIdVec* self, base::global::CStrId* value, u32 ind
 }
 
 void fn_71000d0c58(UnkResPathVec* self, base::global::CFilePathStrId* value, u32 index) {
-    Insert<UnkResPathVec, &g_file_path_pool, fn_7100018450>(
+    Insert<base::global::CRntVector<base::global::CFilePathStrId>, &g_file_path_pool, fn_7100018450>(
         self, reinterpret_cast<base::UnkPooledString*>(value), index);
 }
 

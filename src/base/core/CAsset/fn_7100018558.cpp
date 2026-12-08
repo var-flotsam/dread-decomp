@@ -2,26 +2,25 @@
 // (the comments are adapted from the original's): fn_7100018558, fn_710025ff90. Copy-assignments of maps of ids to
 // records (values at 0, keys at 8, sharing one count): both sides are destroyed, the storage is reallocated when the
 // other's count differs from the capacity, then the values are assigned and the keys copied, counting a use of each.
+#include "base/core/AssetPathTable.h"
+#include "base/core/AssetTypePaths.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
-#include "game/UnkRecord80.h"
 #include "types.h"
 
 using namespace base::global;
 
-template <class V>
-using UnkStrIdKeyedMap = base::global::CRntSmallDictionary<UnkStrIdTwoStep, V>;
-
-template <class V, void (*Destroy)(V*), void (*Free)(UnkStrIdKeyedMap<V>*), void (*Allocate)(UnkStrIdKeyedMap<V>*, u32),
-          void (*AssignValue)(V*, const V*)>
-static inline UnkStrIdKeyedMap<V>* Assign(UnkStrIdKeyedMap<V>* self, const UnkStrIdKeyedMap<V>* other) {
+template <class Map, void (*Destroy)(typename Map::value_type*), void (*Free)(Map*), void (*Allocate)(Map*, u32),
+          void (*AssignValue)(typename Map::value_type*, const typename Map::value_type*)>
+static inline Map* Assign(Map* self, const Map* other) {
+    using K = typename Map::key_type;
     if (self != other) {
         if (self->keys)
             for (u64 i = 0; i < self->count; ++i)
-                self->keys[i].~UnkStrIdTwoStep();
+                self->keys[i].~K();
         if (self->values)
             for (u32 i = 0; i < self->count; ++i)
                 Destroy(&self->values[i]);
@@ -44,12 +43,12 @@ static inline UnkStrIdKeyedMap<V>* Assign(UnkStrIdKeyedMap<V>* self, const UnkSt
     return self;
 }
 
-using UnkIdRecordMap = UnkStrIdKeyedMap<UnkRecord80>;
-void fn_710001871c(UnkIdRecordMap* self);             // frees the storage
-void fn_7100017948(UnkIdRecordMap* self, u32 capacity);  // Reserve
+using base::core::AssetTypePaths;
 
-UnkIdRecordMap* fn_7100018558(UnkIdRecordMap* self, const UnkIdRecordMap* other) {
-    return Assign<UnkRecord80, fn_7100017ce8, fn_710001871c, fn_7100017948, fn_7100017ba0>(self, other);
+CRntSmallDictionary<CStrId, AssetTypePaths>* fn_7100018558(CRntSmallDictionary<CStrId, AssetTypePaths>* self,
+                                                           const CRntSmallDictionary<CStrId, AssetTypePaths>* other) {
+    return Assign<CRntSmallDictionary<CStrId, AssetTypePaths>, fn_7100017ce8, fn_710001871c, fn_7100017948,
+                  fn_7100017ba0>(self, other);
 }
 
 // Ids to 0x60-byte objects destroyed through their vtable.
@@ -60,11 +59,11 @@ struct UnkVirtualRecord60 {
 inline void DestroyVirtual(UnkVirtualRecord60* record) {
     record->~UnkVirtualRecord60();
 }
-using UnkIdVirtualRecordMap = UnkStrIdKeyedMap<UnkVirtualRecord60>;
+using UnkIdVirtualRecordMap = CRntSmallDictionary<UnkStrIdTwoStep, UnkVirtualRecord60>;
 void fn_7100260164(UnkIdVirtualRecordMap* self);                // frees the storage
 void fn_710025fdf4(UnkIdVirtualRecordMap* self, u32 capacity);  // Reserve
 void fn_710025f17c(UnkVirtualRecord60* self, const UnkVirtualRecord60* other);
 
 UnkIdVirtualRecordMap* fn_710025ff90(UnkIdVirtualRecordMap* self, const UnkIdVirtualRecordMap* other) {
-    return Assign<UnkVirtualRecord60, DestroyVirtual, fn_7100260164, fn_710025fdf4, fn_710025f17c>(self, other);
+    return Assign<UnkIdVirtualRecordMap, DestroyVirtual, fn_7100260164, fn_710025fdf4, fn_710025f17c>(self, other);
 }

@@ -6,7 +6,6 @@ address,digest,verdict,rules,detail
 0x710000cf10,a2:93dcaa5f0138dfed9d1c8ffabf673636,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71000127c8,a2:ddf9cfb2b4f7c5583aba6bbbc76f4994,behaves,11,8 of 8 mutants rejected; similarity 0.0%; operations; mutants 28 made; 8 tried; 8 rejected; 0 unjudged; 0 same
 0x7100015b6c,a2:577398fa11f0a9f029c47fe0c292fd65,tested,11,tested (symbolic proof refused: return: the block at +0x3c: the result in x0 differs: another operation)
-0x7100017ce8,a2:eaff44e4de681892c766ce6823f4af7f,inconclusive,11,only 99% of the original's instructions ran on inputs that were compared
 0x710002589c,a2:9cb82290cbb19329cae8daa04c4af6e1,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100027fa4,a2:2f9c960774f7a288d83c04b6c4660f3f,behaves,11,8 of 8 mutants rejected; similarity 50.0%; operations; mutants 55 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x71000282dc,a2:51624c8549b08d959b4bec9cc5c906ff,behaves,11,8 of 8 mutants rejected; similarity 37.2%; operations; mutants 55 made; 8 tried; 8 rejected; 0 unjudged; 0 sam

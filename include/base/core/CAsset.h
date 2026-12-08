@@ -19,11 +19,8 @@
 
 struct UnkRefCounted_2f7324;
 struct UnkAssetResRef;
-struct UnkRecord80;
 void fn_7100016f88(void* self);
 void fn_7100016ad8(void* self);
-void fn_7100017ba0(UnkRecord80* self, const UnkRecord80* other);
-void fn_7100017ce8(UnkRecord80* record);  // The record's destructor.
 
 // Frees an asset whose last reference was dropped: fn_7100020468 looks the asset's descriptor up in the
 // registry and hands the asset to the matching entry's factory (its vf_0x28). The definition is generated

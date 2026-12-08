@@ -17,7 +17,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100015680,372,drafts/game/UnkTU23/fn_7100015680.cpp,control flow,31.2,59,lean-b5,null check emitted as separate cbz instead of cmp+ccmp; copy placement and last-column restore ordering
 0x71000157f4,496,drafts/game/UnkTU23/UnkTU23_Blend_l0157f4.cpp,registers or order,12.9,108,lean-e,same instructions; register/order differ around loop start (values vs cursor kept in separate registers)
 0x71000173e0,1176,drafts/base/core/CAsset/CAsset_Resolve_l0173e0.cpp,control flow,81.0,54,lean-p,tail: original stores result ptr before the ref-count inc (folded inc/dec; count stored back) and duplicates o
-0x7100017948,600,drafts/base/core/CAsset/fn_7100017948.cpp,conditions,99.3,1,v2c-rejudge,its runs make more than 4096 distinct accesses; so not every way to alias is known (equiv_test rules 5: inconclusive; was behaves); the file's other function stays in src/
 0x710001ab7c,380,drafts/game/UnkTU25/fn_710001ab7c.cpp,registers or order,97.9,2,lean-b4,load of count/values after key retain is split across the two paths (extra branch); address of pool and a few
 0x710001b12c,1860,drafts/game/UnkTU25/fn_710001b12c.cpp,control flow,20.0,370,lean-r2k,directory text/length read through the CRntString view keeps data+0x10 live in a register (one extra mov per d
 0x710001b870,384,drafts/game/UnkTU25/UnkTU25_LookupOrFallback_l01b870.cpp,control flow,39.6,58,lean-j,fallback.name's destructor tail differs (one branch/jump extra); the release keeps the pool in x0 rather than
