@@ -9,7 +9,6 @@
 #include "game/UnkTU0.h"
 
 extern u8 g_unk_7101d676d1[];              // the unit's list of reflected types
-extern const UnkResType g_unk_7101d67758;  // the lookup tables' resource type
 
 // The unit's statics after its resource types: its copies of the two header-defined string ids
 // and the type object the unit registers.

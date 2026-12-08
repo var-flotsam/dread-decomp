@@ -10,6 +10,8 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU2553.h"
+#include "game/UnkTU2572.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -18,11 +20,8 @@ using base::global::StringPool;
 using base::reflection::ReflectedObject;
 
 // The cache of loaded models, created on first use.
-struct UnkResourceCache_ca4ec;
 struct UnkHashedSetOwner;
 struct UnkHashedHandle;
-extern UnkResourceCache_ca4ec* g_unk_71727bed88;
-void fn_7100eca4ec(UnkResourceCache_ca4ec* self);
 bool fn_7100ecafa8(UnkHashedSetOwner* self, UnkHashedHandle* owner);
 struct UnkModel_l170f9c;
 void fn_7100eca914(UnkResourceCache_ca4ec* self, CFilePathStrId* path, UnkModel_l170f9c* model);

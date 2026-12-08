@@ -4,6 +4,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBreakableVignetteComponent.h"
 #include "game/CEmmyProtoAIComponent.h"
+#include "game/CLogicShapeComponent.h"
 
 using namespace unk_static_init;
 
@@ -14,7 +15,6 @@ struct UnkStatics_7100763a90 {
     u8 field_0x28[8];
 };
 extern UnkStatics_7100763a90 g_unk_7172713408 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_7172735f58;
 extern char g_unk_7172713400[];
 
 void CBreakableVignetteComponent_InitStatics() {

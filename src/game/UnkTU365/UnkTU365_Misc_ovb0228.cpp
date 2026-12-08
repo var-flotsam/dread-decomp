@@ -14,6 +14,7 @@
 #include "game/UnkPoint_ovb0229.h"
 #include "game/UnkSortedList_ovb0229.h"
 #include "game/UnkTU109.h"
+#include "game/UnkTU361.h"
 #include "game/UnkTU365.h"
 #include "game/UnkU16Array_b0228.h"
 #include "game/navmesh/CNavMesh.h"
@@ -646,7 +647,6 @@ void fn_71002a9558(base::global::CRntVector<UnkBigSlot_b0228>* self, u32 capacit
 
 // ---- fn_71002a0a00 ----
 // A 4-byte key built by an out-of-line constructor (fn_71002874bc) and destroyed by fn_71002874dc.
-void fn_71002874bc(void* self);
 
 struct UnkKeyCtor_b0228 {
     u32 value;

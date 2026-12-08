@@ -484,7 +484,7 @@ address,size,name,name_source,subsystem,status
 0x7100819e90,2156,fn_7100819e90,unknown,game/components?,U
 0x710081a6fc,988,fn_710081a6fc,unknown,game/components?,U
 0x710081aad8,784,fn_710081aad8,unknown,game/components?,U
-0x710081ade8,744,fn_710081ade8,unknown,game/components?,U
+0x710081ade8,744,fn_710081ade8,unknown,game/components?,O
 0x710081b0d0,868,fn_710081b0d0,unknown,game/components?,U
 0x710081b434,220,fn_710081b434,unknown,game/components?,O
 0x710081b510,276,fn_710081b510,unknown,game/components?,O
@@ -497,7 +497,7 @@ address,size,name,name_source,subsystem,status
 0x710081bf14,528,fn_710081bf14,unknown,game/components?,U
 0x710081c124,56,fn_710081c124,unknown,game/components?,O
 0x710081c15c,196,fn_710081c15c,unknown,game/components?,O
-0x710081c220,400,fn_710081c220,unknown,game/components?,U
+0x710081c220,400,fn_710081c220,unknown,game/components?,m
 0x710081c3b0,248,fn_710081c3b0,unknown,game/components?,O
 0x710081c4a8,220,fn_710081c4a8,unknown,game/components?,O
 0x710081c584,268,fn_710081c584,unknown,game/components?,O
@@ -1009,7 +1009,7 @@ address,size,name,name_source,subsystem,status
 0x710082e238,128,fn_710082e238,unknown,game/components?,O
 0x710082e2b8,600,fn_710082e2b8,unknown,game/components?,U
 0x710082e510,220,fn_710082e510,unknown,game/components?,O
-0x710082e5ec,608,fn_710082e5ec,unknown,game/components?,U
+0x710082e5ec,608,fn_710082e5ec,unknown,game/components?,O
 0x710082e84c,28,fn_710082e84c,unknown,game/components?,O
 0x710082e868,132,fn_710082e868,unknown,game/components?,O
 0x710082e8ec,128,fn_710082e8ec,unknown,game/components?,O
@@ -2366,7 +2366,7 @@ address,size,name,name_source,subsystem,status
 0x7100870c08,1444,CInputComponent::CTunableInputComponent::refl_AddFields,reflection,game/components,O
 0x71008711ac,388,CInputComponent::CTunableInputComponent::refl_InitClass,reflection,game/components,O
 0x7100871330,696,fn_7100871330,unknown,game/components?,O
-0x71008715e8,492,fn_71008715e8,unknown,game/components?,U
+0x71008715e8,492,fn_71008715e8,unknown,game/components?,O
 0x71008717d4,1448,fn_71008717d4,unknown,game/components?,M
 0x7100871d7c,88,fn_7100871d7c,unknown,game/components?,O
 0x7100871dd4,536,fn_7100871dd4,unknown,game/components?,O

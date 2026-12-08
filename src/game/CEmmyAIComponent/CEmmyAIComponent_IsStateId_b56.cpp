@@ -8,13 +8,13 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
+#include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 // The ids compared with, declared as raw storage (as CEmmyStateOverrideLogicAction_SetUp_b55.cpp does
 // g_unk_71726ded60).
-extern char g_unk_71726df1a0[];
 extern char g_unk_71726df038[];
 
 struct UnkEmmyStateIdTest_b56a3 {

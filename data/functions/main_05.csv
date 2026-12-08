@@ -166,7 +166,7 @@ address,size,name,name_source,subsystem,status
 0x71005077f8,560,CEmmyGrabSamusAttack_BuildAnimationIdForKind,inferred,game/ai?,O
 0x7100507a28,764,fn_7100507a28,unknown,game/ai?,O
 0x7100507d24,776,fn_7100507d24,unknown,game/ai?,O
-0x710050802c,320,fn_710050802c,unknown,game/ai?,U
+0x710050802c,320,fn_710050802c,unknown,game/ai?,O
 0x710050816c,880,fn_710050816c,unknown,game/ai?,O
 0x71005084dc,3320,fn_71005084dc,unknown,game/ai?,U
 0x71005091d4,512,fn_71005091d4,unknown,game/ai?,O
@@ -1970,7 +1970,7 @@ address,size,name,name_source,subsystem,status
 0x710057e218,96,fn_710057e218,unknown,game/ai?,O
 0x710057e278,852,fn_710057e278,unknown,game/ai?,U
 0x710057e5cc,504,fn_710057e5cc,unknown,game/ai?,O
-0x710057e7c4,928,fn_710057e7c4,unknown,game/ai?,U
+0x710057e7c4,928,fn_710057e7c4,unknown,game/ai?,O
 0x710057eb64,248,fn_710057eb64,unknown,game/ai?,O
 0x710057ec5c,292,fn_710057ec5c,unknown,game/ai?,O
 0x710057ed80,204,fn_710057ed80,unknown,game/ai?,O
@@ -2682,7 +2682,7 @@ address,size,name,name_source,subsystem,status
 0x710059bcd8,16,fn_710059bcd8,unknown,game/ai?,O
 0x710059bce8,260,fn_710059bce8,unknown,game/ai?,M
 0x710059bdec,184,fn_710059bdec,unknown,game/ai?,O
-0x710059bea4,424,fn_710059bea4,unknown,game/ai?,U
+0x710059bea4,424,fn_710059bea4,unknown,game/ai?,m
 0x710059c04c,376,fn_710059c04c,unknown,game/ai?,O
 0x710059c1c4,28,fn_710059c1c4,unknown,game/ai?,O
 0x710059c1e0,132,fn_710059c1e0,unknown,game/ai?,O

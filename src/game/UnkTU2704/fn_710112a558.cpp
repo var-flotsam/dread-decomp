@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBombGun.h"
+#include "game/CCharClassAutectorAIComponent.h"
 #include "game/CDrop.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkCollisionShape.h"
@@ -45,9 +46,7 @@ ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);
 void fn_710112ab08(CSpawnPointComponent* self, base::math::Vector3* pos, base::math::Vector3* angle);
 
-// The Autector's tunable.
-extern UnkTunable g_unk_71726bdb98;
-
+// The Autector's tunable, g_unk_71726bdb98.
 struct UnkAutectorTunable_l12a558 : UnkTunable {
     u8 pad_0x8[0x28];
     bool field_0x30;

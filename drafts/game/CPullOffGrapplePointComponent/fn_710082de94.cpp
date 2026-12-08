@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CGrapplePointComponent.h"
+#include "game/CPullOffGrapplePointComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
@@ -16,13 +17,10 @@
 
 using base::global::CStrId;
 
-extern UnkProperty g_unk_7172724fd8;
-
 struct UnkGrapplePoint_b49;
 struct UnkGrappleUsed_A4_b76;
 struct UnkPullableGrapplePoint_b54;
 void CGrapplePointComponent_LoadFromBlackboard(UnkGrapplePoint_b49* self, CBlackboard* blackboard);
-CStrId fn_7100822a1c(UnkGrappleUsed_A4_b76* self);
 
 // A string id's data as far as its hash goes.
 struct UnkStrIdHash_l82de94 {

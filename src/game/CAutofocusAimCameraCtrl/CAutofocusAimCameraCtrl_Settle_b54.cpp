@@ -3,10 +3,8 @@
 // below the tunable's +0x2c threshold the value becomes +0x24 minus itself, else 0. The tunable is
 // CTunableAutofocusAimCameraCtrl's global (src/reflection/CAutofocusAimCameraCtrl.cpp). Names and layouts
 // are placeholders.
-#include "base/reflection/ReflectedAttributes.h"
+#include "game/CAutofocusAimCameraCtrlTunable.h"
 #include "types.h"
-
-extern base::reflection::UnkTunable g_unk_717270f910;
 
 struct UnkAutofocusTunable_b54 {
     u8 pad_0x0[0x24];

@@ -7,6 +7,7 @@
 // parent, with an optional local matrix at +0x84. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU32.h"
+#include "game/UnkTU54.h"
 #include "types.h"
 
 struct UnkTransformNode {
@@ -86,8 +87,6 @@ void fn_71000257e0(UnkTransformNode* self, bool reset) {
         --self->parent->count;
     Clear(self);
 }
-
-bool fn_7100076a5c(const base::math::Matrix44* m);  // whether the matrix is the identity
 
 // Moves the node (the member at `link`) under `target` in `mode`'s slot: it leaves its parent first (its transform
 // reset and updated), then goes first among the new parent's children, keeping `extra` as its local matrix when

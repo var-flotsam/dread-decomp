@@ -1,6 +1,7 @@
 // Squared distance from a 2D point to a 2D segment, through the 3D version (z = 0); optionally
 // returns the closest point (x and y) and the segment parameter.
 #include "base/math/CVector.h"
+#include "game/UnkTU53.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -15,8 +16,6 @@ struct UnkVec3_71001262e0 {
 };
 
 // Squared distance from p to the segment a-b; closest point and parameter are optional.
-f32 fn_7100076640(const UnkVec3_71001262e0* a, const UnkVec3_71001262e0* b, const UnkVec3_71001262e0* p,
-                  UnkVec3_71001262e0* closest, f32* t);
 
 struct UnkSegment2D_71001262e0 {
     CVector2D start;

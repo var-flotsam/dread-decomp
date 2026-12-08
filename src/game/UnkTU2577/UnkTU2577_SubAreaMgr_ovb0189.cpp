@@ -305,7 +305,6 @@ void fn_7100ef1d24(base::global::CRntVector<UnkSubAreaRecord_0x188>* self, u32 n
 }
 
 // ---- the sub-areas' mask updates ----
-void fn_7100facf04(UnkSubArea* area, UnkMask mask, bool on);
 
 struct UnkSubAreaRec_b189 {
     u8 pad_0x0[0x188];

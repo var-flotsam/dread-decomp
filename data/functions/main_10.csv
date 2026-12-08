@@ -1935,7 +1935,7 @@ address,size,name,name_source,subsystem,status
 0x7101059278,56,fn_7101059278,unknown,game/components?,O
 0x71010592b0,104,fn_71010592b0,unknown,game/components?,O
 0x7101059318,44,fn_7101059318,unknown,game/components?,O
-0x7101059344,464,fn_7101059344,unknown,unknown,U
+0x7101059344,464,fn_7101059344,unknown,unknown,O
 0x7101059514,28,fn_7101059514,unknown,unknown,O
 0x7101059530,380,fn_7101059530,unknown,unknown,O
 0x71010596ac,232,fn_71010596ac,unknown,unknown,O
@@ -3359,7 +3359,7 @@ address,size,name,name_source,subsystem,status
 0x7101098660,344,lua_bind::CreateCompInstanceEx,string,script/bindings,O
 0x71010987c0,224,lua_bind::CreateMSCPInstanceEx,string,script/bindings,O
 0x71010988a0,1720,lua_bind::SetMenuListValues,string,script/bindings,U
-0x7101098f60,396,lua_bind::SetMenuListValue,string,script/bindings,U
+0x7101098f60,396,lua_bind::SetMenuListValue,string,script/bindings,O
 0x71010990f0,600,lua_bind::CreateHUDRoot,string,script/bindings,O
 0x7101099350,192,lua_bind::SetProperties,string,script/bindings,O
 0x7101099410,140,lua_bind::SpriteSetUseColorModeDefault,string,script/bindings,O
@@ -4926,4 +4926,4 @@ address,size,name,name_source,subsystem,status
 0x71010ffc20,24,fn_71010ffc20,unknown,game/components?,O
 0x71010ffc38,516,fn_71010ffc38,unknown,unknown,O
 0x71010ffe3c,124,fn_71010ffe3c,unknown,unknown,O
-0x71010ffeb8,552,fn_71010ffeb8,unknown,game?,U
+0x71010ffeb8,552,fn_71010ffeb8,unknown,game?,O

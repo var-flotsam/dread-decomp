@@ -150,7 +150,6 @@ struct UnkDoorFlag_b0251 {
     bool field_0x2c;
 };
 
-bool fn_7100de9460(char* self, const base::UnkStrIdMember* key);
 extern base::UnkStrIdMember g_unk_7172731758 __attribute__((visibility("hidden")));
 extern CType g_unk_7172731af8 __attribute__((visibility("hidden")));
 

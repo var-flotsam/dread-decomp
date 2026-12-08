@@ -12,13 +12,13 @@
 struct UnkTaggedObject135;
 struct UnkWidgetArg;
 struct UnkTaggedObject;
-struct UnkResHolder2;
+struct UnkFrameHolder;
 struct UnkGuiSubObject_l1bd3b8;
 
 void fn_71001478bc(UnkTaggedObject135* self, UnkWidgetArg* arg);
 void fn_71001bcd94(UnkGuiSubObject_l1bd3b8* sub);
 void fn_7100147900(UnkTaggedObject* self);
-bool fn_71011bd500(UnkResHolder2* self, const base::global::CFilePathStrId& path);
+bool fn_71011bd500(UnkFrameHolder* self, const base::global::CFilePathStrId& path);
 
 struct UnkGuiObject_l1bd3b8 {
     u8 pad_0x0[0x18];
@@ -36,7 +36,7 @@ UnkGuiObject_l1bd3b8* fn_71011bd3b8(void* pool, const base::global::CFilePathStr
     UnkGuiObject_l1bd3b8* result = nullptr;
     if (object) {
         fn_71001bcd94(reinterpret_cast<UnkGuiSubObject_l1bd3b8*>(object->sub));
-        if (path->data != &g_file_path_pool->empty && !fn_71011bd500(reinterpret_cast<UnkResHolder2*>(object), *path)) {
+        if (path->data != &g_file_path_pool->empty && !fn_71011bd500(reinterpret_cast<UnkFrameHolder*>(object), *path)) {
             fn_7100147900(reinterpret_cast<UnkTaggedObject*>(object));
             operator delete(object);
             return nullptr;

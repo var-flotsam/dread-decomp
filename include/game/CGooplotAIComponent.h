@@ -3,8 +3,10 @@
 // CGooplotAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 851,
 // 0x710059969c-0x710059c5d8). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkGooshockerAI_l59ee10;
 struct UnkGooplotAI;
 namespace base::math { struct Vector3; }
 void fn_710059aa2c(UnkGooplotAI* ai);
@@ -15,3 +17,4 @@ void fn_710059ae78(UnkGooplotAI* ai);
 base::math::Vector3 fn_710059b7ec(UnkGooplotAI* self);
 extern void* g_unk_7101a4d0c8[];  // The component's vtable.
 extern void* g_unk_7101a4d8b8[];
+void fn_710059b0c0(UnkGooshockerAI_l59ee10* self, const base::math::CVector3D* dir, bool arg2, bool arg3);

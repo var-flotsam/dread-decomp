@@ -36,3 +36,4 @@ void fn_710115217c(void* object, void* effect, u32 a, u32 b, const base::global:
 void fn_71011531cc(UnkFXComponent_b0052* self, u32 flag, __attribute__((noescape)) void* arg, f32 value);
 void fn_710115351c(UnkFXComponent_b0052* component);
 void fn_710115399c(UnkFXComponent_ovb51* self, void* item, f32 value);
+void* fn_7101156c6c(char* array, void* it);
