@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CBigkranXAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU341.h"
@@ -121,7 +122,11 @@ static inline UnkDefName_l3f50d0* Name_l3f50d0(const CStrId& id) {
     return reinterpret_cast<UnkDefName_l3f50d0*>(id.data);
 }
 
-bool fn_71003f50d0(UnkBigkranXAI_l3f50d0* self, UnkMagmaBall_l3f50d0** out, f32 speed, f32 angle, f32 field_0x108) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+bool fn_71003f50d0(UnkBigkranXAI_ovb0125* component, UnkMagmaBall_l3f50d0** out, f32 speed, f32 angle,
+                   f32 field_0x108) {
+    // This unit's view of the component.
+    UnkBigkranXAI_l3f50d0* self = reinterpret_cast<UnkBigkranXAI_l3f50d0*>(component);
     UnkActorDefFactory* factory = g_unk_71726a0220;
     UnkDefType_l3f50d0 type;
     CStrId* def = BallDef_l3f50d0(self);

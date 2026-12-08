@@ -308,6 +308,7 @@ address,digest,verdict,rules,detail
 0x71003f2710,a2:88088092997e7c17215370ff74bd729d,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71003f28c8,a2:7bd3798d3b748b1ab0d778586e13420a,inconclusive,11,only 99% of the original's instructions ran on inputs that were compared
 0x71003f2a8c,a2:01666ee1f662724aeed46b68b32f956e,inconclusive,11,only 97% of the original's instructions ran on inputs that were compared
+0x71003f50d0,a2:cf093d14c124673b8d99d1aa97648d66,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71003fa71c,a2:6bfe71b8da27b9857aa93c62bfdb9833,behaves,11,3 of 3 mutants rejected (a small body: every mutant that builds to other code rejected); similarity 15.3%; cal
 0x71003fbe0c,a2:1ea7819682e320ae9eb2f71a211068f8,behaves,11,7 of 7 mutants rejected; similarity 78.8%; operations; mutants 9 made; 7 tried; 7 rejected; 0 unjudged; 0 same
 0x71003fd0b0,a2:d0f872fe5934fdf87a50a90fdf6e3367,inconclusive,11,behaves; but mutant 0 passes too (f32 up = value >= lo ? value : lo;); also after a targeted search: the input
