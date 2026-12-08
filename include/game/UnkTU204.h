@@ -6,7 +6,9 @@
 #include "types.h"
 
 struct UnkRegistry_710014c790;
-struct UnkCountedResource;
+namespace base::core {
+class CAsset;
+}  // namespace base::core
 namespace base::global {
 class CFilePathStrId;
 class CStrId;
@@ -20,4 +22,4 @@ base::global::CFilePathStrId fn_7100169c74(const base::global::CStrId& name);
 extern void* g_unk_716e34c2e0;
 void* fn_7100169be4(UnkRegistry_710014c790* registry, const void* key);
 // Registers the resource under a name in the registry.
-void fn_7100169d28(UnkRegistry_710014c790* registry, const base::global::CStrId& name, UnkCountedResource* resource);
+void fn_7100169d28(UnkRegistry_710014c790* registry, const base::global::CStrId& name, base::core::CAsset* resource);

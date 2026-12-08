@@ -6,6 +6,7 @@
 #include "game/UnkTU2568.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU363.h"
+#include "game/UnkTU372.h"
 #include "game/UnkTU373.h"
 #include "game/UnkTU39.h"
 #include "types.h"
@@ -19,7 +20,6 @@ struct UnkNavCellData_a1644;
 bool fn_71002b361c(UnkNavCellData_a1644* data, u32 flags);
 bool fn_71002b497c(UnkNavMeshReach_0x5038* tester, UnkNavCellData_a1644* from, UnkNavCellData_a1644* to, u32 flags,
                    u32 extra);
-bool fn_71002b3c98(void* object);
 char* fn_7100287904(char* p0, char* p1);
 
 // One link of a cell: the cell it leads to and the point data a candidate is built from.

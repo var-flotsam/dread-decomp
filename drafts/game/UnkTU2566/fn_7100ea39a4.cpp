@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"
 #include "game/CBlackboard.h"
+#include "game/CBreakableVignetteComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -27,7 +28,6 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 using unk_static_init::UnkEnumType;
 
-extern UnkPropertyEx<> g_unk_71727133c0;  // OCCLUDER_VIGNETTES
 extern UnkEnumType g_unk_7172735f58;      // its value type
 
 struct UnkMinimapMarkerColor;

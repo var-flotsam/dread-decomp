@@ -51,8 +51,8 @@ struct UnkTextId {
 
 // Releases an id in two steps (the id and its count reloaded after the decrement, the pool after
 // a release), leaving the empty id when there is a pool.
-template <StringPool*& Pool>
-static inline void UnkResetId(base::UnkStrIdMemberOf<Pool>& id) {
+template <StringPool*& Pool, class Id>
+static inline void UnkResetId(Id& id) {
     if (StringPool* pool = Pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
@@ -67,15 +67,14 @@ static inline void UnkResetId(base::UnkStrIdMemberOf<Pool>& id) {
 
 // The id's move-assignment: released as UnkResetId does, then the temporary's taken (CStrId's
 // ReleaseAndTake).
-static inline void UnkTakeId(base::UnkStrIdMember& id, UnkTextId<g_string_pool>&& other) {
-    UnkResetId(id);
+static inline void UnkTakeId(CStrId& id, UnkTextId<g_string_pool>&& other) {
+    UnkResetId<g_string_pool>(id);
     id.data = other.data;
     other.data = &g_string_pool->empty;
 }
 
 // The path's: the release without the reset (StrIdBase::MoveFrom on the file-path pool).
-static inline void UnkTakeId(base::UnkStrIdMemberOf<g_file_path_pool>& id,
-                             UnkTextId<g_file_path_pool>&& other) {
+static inline void UnkTakeId(CFilePathStrId& id, UnkTextId<g_file_path_pool>&& other) {
     StringPool* pool = g_file_path_pool;
     if (pool) {
         if (id.data && id.data != &pool->empty) {
@@ -100,8 +99,8 @@ void fn_710001a8b4(UnkStrIdPathPair* self, const CRntString* text) {
         u32 rest = text->length - start;
         UnkTakeId(self->path, UnkTextId<g_file_path_pool>(UnkPairText(text->data + start, rest)));
     } else {
-        UnkResetId(self->id);
-        UnkResetId(self->path);
+        UnkResetId<g_string_pool>(self->id);
+        UnkResetId<g_file_path_pool>(self->path);
     }
 }
 

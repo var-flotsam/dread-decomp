@@ -2479,7 +2479,7 @@ address,size,name,name_source,subsystem,status
 0x710015f500,624,fn_710015f500,unknown,unknown,m
 0x710015f770,160,SetGraphicsSlotPointer,inferred,msapi?,O
 0x710015f810,100,fn_710015f810,unknown,unknown,O
-0x710015f880,1220,fn_710015f880,unknown,unknown,U
+0x710015f880,1220,fn_710015f880,unknown,unknown,m
 0x710015fd50,664,fn_710015fd50,unknown,unknown,O
 0x710015fff0,624,CreateRowStridedTextureRecord,inferred,unknown,O
 0x7100160260,632,fn_7100160260,unknown,unknown,O
@@ -3251,7 +3251,7 @@ address,size,name,name_source,subsystem,status
 0x710019a684,1160,fn_710019a684,unknown,unknown,U
 0x710019ab0c,736,fn_710019ab0c,unknown,unknown,O
 0x710019adec,192,fn_710019adec,unknown,unknown,O
-0x710019aeac,728,fn_710019aeac,unknown,engine/reflection?,U
+0x710019aeac,728,fn_710019aeac,unknown,engine/reflection?,O
 0x710019b184,384,fn_710019b184,unknown,engine/reflection?,O
 0x710019b304,560,fn_710019b304,unknown,engine/reflection?,U
 0x710019b534,32,fn_710019b534,unknown,unknown,O
@@ -3669,7 +3669,7 @@ address,size,name,name_source,subsystem,status
 0x71001b2e44,8,fn_71001b2e44,unknown,msapi?,O
 0x71001b2e4c,8,fn_71001b2e4c,unknown,msapi?,O
 0x71001b2e54,8,fn_71001b2e54,unknown,msapi?,O
-0x71001b2e60,1544,fn_71001b2e60,unknown,msapi?,U
+0x71001b2e60,1544,fn_71001b2e60,unknown,msapi?,O
 0x71001b3468,88,fn_71001b3468,unknown,msapi?,O
 0x71001b34c0,380,msapi::res::CTextureResource::refl_InitClass,reflection,msapi,O
 0x71001b363c,36,fn_71001b363c,unknown,msapi?,O
