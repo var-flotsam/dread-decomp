@@ -97,3 +97,6 @@ void fn_7100def930(UnkGameManager* self, u32 flags);
 void fn_7100e00b48(UnkGameManager* self);
 s32 fn_7100dfecec(UnkGameManager* manager, s32 flag);
 void fn_7100dfee18(UnkGameManager*);
+// Shuts the game manager's session down. Every caller passes a second argument (false in the two
+// matched ones); the body never reads it.
+void fn_7100e01164(UnkGameManager* self, bool flag);
