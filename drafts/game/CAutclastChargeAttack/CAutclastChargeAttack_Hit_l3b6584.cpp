@@ -1,0 +1,257 @@
+// CAutclastChargeAttack's unit: while the charge lasts, counts its timer down, grows a rotated box in front
+// of the owner and, when the player's body touches it (and the player is not speed-boosting or
+// shinesparking), sends the player's life component a damage request. Names and layouts are placeholders.
+#include "base/math/CVector.h"
+#include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReflCast.h"
+#include "game/CAbilityEnergyWave.h"
+#include "game/CAbilityShinespark.h"
+#include "game/CAbilitySpeedBooster.h"
+#include "game/CCharClassAttackComponent.h"
+#include "game/CCharClassAutclastAIComponent.h"
+#include "game/UnkActor.h"
+#include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkTU1370.h"
+#include "game/UnkTU2510.h"
+#include "game/UnkTU2523.h"
+#include "game/UnkTU2689.h"
+#include "game/UnkTU365.h"
+#include "game/UnkTU54.h"
+#include "game_s2/WeakHandle.h"
+#include "types.h"
+#include <math.h>
+
+using base::reflection::CClass;
+
+struct UnkAbility;
+struct UnkAbilitySet;
+struct UnkRequest;
+struct UnkStruct_71008c0c74;
+struct UnkBase_71003cc474;
+struct UnkLavaDropsShape_A2_b71;
+
+// What the rotated shape is built from: its centre, its rotation, its two extents and its angle.
+struct UnkRotatedShapeDesc_a48fe0 {
+    base::math::CVector2D center;  // 0x0
+    base::math::CVector2D axis_x;  // 0x8
+    base::math::CVector2D axis_y;  // 0x10
+    base::math::CVector2D size;    // 0x18
+    f32 angle;                     // 0x20
+    u32 field_0x24;                // 0x24
+};
+
+struct UnkRotatedShape_a48fe0;
+void fn_7100d68324(UnkRotatedShape_a48fe0* self, const UnkRotatedShapeDesc_a48fe0* desc);
+char* fn_7100d6845c(char* p0);
+
+struct UnkChargeTunable_l3b6584 {
+    u8 pad_0x0[0x48];
+    f32 duration;  // 0x48
+};
+
+struct UnkChargeDamageTunable_l3b6584 {
+    u8 pad_0x0[0x30];
+    f32 damage;  // 0x30
+};
+
+// The rotated box, built on the stack.
+struct UnkChargeShape_l3b6584 {
+    u64 storage[0xd8 / 8];
+
+    explicit UnkChargeShape_l3b6584(const UnkRotatedShapeDesc_a48fe0& desc) {
+        fn_7100d68324(reinterpret_cast<UnkRotatedShape_a48fe0*>(this), &desc);
+    }
+    ~UnkChargeShape_l3b6584() { fn_7100d6845c(reinterpret_cast<char*>(this)); }
+    UnkLavaDropsShape_A2_b71* Shape() { return reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this); }
+};
+
+struct UnkHitObj_l3b6584 {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    s32 ref_count;
+    void* field_0x10;
+};
+
+struct UnkHitRef_l3b6584 {
+    UnkHitObj_l3b6584* ptr;
+
+    UnkHitRef_l3b6584() : ptr(nullptr) {}
+    ~UnkHitRef_l3b6584() {
+        if (UnkHitObj_l3b6584* p = ptr) {
+            if (--p->ref_count == 0)
+                p->vf_0x10();
+        }
+    }
+};
+
+struct UnkHitVec_l3b6584 {
+    f32 x, y, z;
+    UnkHitVec_l3b6584(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
+};
+
+// The part of a contact the damage request takes over.
+struct UnkHitInfo_l3b6584 {
+    s32 id;
+    UnkHitVec_l3b6584 point;
+    UnkHitVec_l3b6584 field_0x10;
+    UnkHitVec_l3b6584 normal;
+    u32 field_0x28;
+    u32 flags;
+
+    UnkHitInfo_l3b6584()
+        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x10(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x28(0),
+          flags(0) {}
+};
+
+// The contact the overlap test fills.
+struct UnkHit_l3b6584 {
+    void** vtable;
+    UnkHitRef_l3b6584 object;
+    UnkHitRef_l3b6584 field_0x10;
+    UnkHitInfo_l3b6584 info;  // 0x18
+    u32 field_0x48;
+
+    UnkHit_l3b6584() : field_0x48(0) { vtable = g_unk_7101a20ed8 + 2; }
+    ~UnkHit_l3b6584() { vtable = g_unk_7101a20ed8 + 2; }
+};
+static_assert(sizeof(UnkHit_l3b6584) == 0x50, "UnkHit_l3b6584 layout");
+
+struct UnkChargeDamage_l3b6584 {
+    void* vtable;
+    WeakHandle* source;  // 0x8
+    WeakHandle* target;  // 0x10
+    u8 pad_0x18[0x12];
+    bool field_0x2a;
+    u8 pad_0x2b[0x35];
+    void* hit_object;         // 0x60
+    UnkHitInfo_l3b6584 hit;   // 0x68
+    u8 pad_0x98[0x18];
+    u32 field_0xb0;
+    u8 pad_0xb4[0x14];
+    u32 field_0xc8;
+    u8 pad_0xcc[0x34];
+
+    UnkChargeDamage_l3b6584() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
+    ~UnkChargeDamage_l3b6584() { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(this)); }
+};
+static_assert(sizeof(UnkChargeDamage_l3b6584) == 0x100, "UnkChargeDamage_l3b6584 layout");
+static_assert(__builtin_offsetof(UnkChargeDamage_l3b6584, field_0xc8) == 0xc8, "layout");
+
+struct UnkChargeLife_l3b6584 {
+    void** vtable;
+
+    void vf_0x188(UnkChargeDamage_l3b6584* request) {
+        reinterpret_cast<void (*)(UnkChargeLife_l3b6584*, UnkChargeDamage_l3b6584*)>(vtable[0x188 / 8])(this,
+                                                                                                    request);
+    }
+};
+
+struct UnkChargeAbilityState_l3b6584 {
+    u8 pad_0x0[0x10];
+    s32 state;
+};
+
+struct UnkChargeAbility_l3b6584 {
+    virtual const CClass* vf_0x0();
+    u8 pad_0x8[0x18];
+    UnkChargeAbilityState_l3b6584* sub;  // 0x20
+    u8 pad_0x28[0x8c];
+    s32 state;  // 0xb4
+
+    s32 GetState() const {
+        if (state == 7)
+            return sub ? sub->state : 7;
+        return state;
+    }
+};
+
+struct UnkChargeOwnerRef_l3b6584 {
+    u8 pad_0x0[0x10];
+    UnkActor* actor;  // 0x10
+};
+
+struct UnkAutclastCharge_l3b6584 {
+    f32 timer;                         // 0x0
+    f32 length;                        // 0x4
+    f32 height;                        // 0x8
+    base::math::CVector2D center;      // 0xc
+    f32 offset_x;                      // 0x14
+    f32 offset_y;                      // 0x18
+    f32 angle;                         // 0x1c
+    UnkChargeOwnerRef_l3b6584* owner;  // 0x20
+
+    UnkActor* Actor() const { return owner ? owner->actor : nullptr; }
+};
+
+template <const CClass* (*GetClass)()>
+static inline UnkChargeAbility_l3b6584* FindAbility(UnkAbilitySet* abilities, u64 id) {
+    auto* ability = reinterpret_cast<UnkChargeAbility_l3b6584*>(fn_71003012f8(abilities, id));
+    if (!ability)
+        return nullptr;
+    return fn_710009d50c(ability->vf_0x0(), GetClass()) ? ability : nullptr;
+}
+
+static inline bool InState6(UnkChargeAbility_l3b6584* ability) {
+    return ability && ability->GetState() == 6;
+}
+
+// True while the player is speed-boosting or shinesparking (either ability in state 6).
+static inline bool IsBoosting(UnkActor* player) {
+    auto* abilities = static_cast<UnkAbilitySet*>(player->field_0x2e0);
+    if (!abilities)
+        return false;
+    UnkChargeAbility_l3b6584* boost = FindAbility<fn_710033a31c>(abilities, fn_710033b6a4());
+    UnkChargeAbility_l3b6584* spark = FindAbility<fn_71003255a4>(abilities, fn_7100327d14());
+    return InState6(boost) || InState6(spark);
+}
+
+void fn_71003b6584(UnkAutclastCharge_l3b6584* self, f32 dt) {
+    if (self->timer <= 0.0f || !self->Actor())
+        return;
+    f32 timer = self->timer - dt;
+    self->timer = timer;
+    const auto* tunable = reinterpret_cast<const UnkChargeTunable_l3b6584*>(&g_unk_71726bd2c8);
+    f32 grown = self->length * (1.0f - timer / tunable->duration);
+    f32 height = self->height;
+    f32 angle = self->angle;
+
+    UnkRotatedShapeDesc_a48fe0 desc;
+    desc.center.x = self->center.x;
+    desc.center.y = self->center.y;
+    f32 length = grown < self->length ? grown : self->length;
+    desc.axis_x = {cosf(angle), sinf(angle)};
+    desc.axis_y = {-sinf(angle), cosf(angle)};
+    desc.size = {length, height};
+    desc.angle = angle;
+    desc.field_0x24 = 0;
+    UnkChargeShape_l3b6584 shape(desc);
+
+    base::math::Vector3 offset(length * self->offset_x * 0.5f, length * self->offset_y * 0.5f, 0.0f);
+    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(offset);
+
+    UnkActor* actor = self->Actor();
+    if (!actor)
+        return;
+    UnkActor* player = fn_7100d7c990(actor);
+    if (!player)
+        return;
+    void* body = fn_71010d7a6c(player->field_0x200);
+    if (!body)
+        return;
+
+    UnkHit_l3b6584 hit;
+    if (fn_7100d57ca0(shape.Shape(), &xf, body, &hit, 0) && !IsBoosting(player)) {
+        UnkChargeDamage_l3b6584 request;
+        request.field_0xc8 = 1;
+        request.field_0xb0 = 2;
+        AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
+        AssignRef(&request.target, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(player)));
+        fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
+                      reinterpret_cast<const UnkChargeDamageTunable_l3b6584*>(&g_unk_7172716160)->damage);
+        request.hit_object = hit.object.ptr ? hit.object.ptr->field_0x10 : nullptr;
+        request.hit = hit.info;
+        request.field_0x2a = false;
+        reinterpret_cast<UnkChargeLife_l3b6584*>(fn_7100d7c990(self->Actor())->field_0x1c0)->vf_0x188(&request);
+    }
+}

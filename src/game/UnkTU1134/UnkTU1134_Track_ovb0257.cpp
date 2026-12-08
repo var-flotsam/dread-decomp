@@ -117,7 +117,6 @@ struct UnkTU1134_b257a {
     u16 field_0x174;
 };
 
-s32 fn_7100c95f28(UnkPlayer_b42*);
 f32 fn_7100c95f34(UnkPlayer_b42*);
 void fn_7100714dac(void* part);
 void fn_7100c976e4(UnkRefObj_b257a* self, UnkArgs_b257a* args);

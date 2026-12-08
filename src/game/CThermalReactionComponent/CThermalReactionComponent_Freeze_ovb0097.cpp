@@ -4,6 +4,7 @@
 // placeholders.
 #include "game/CActorComponent.h"
 #include "game/CForcedMovementAreaComponent.h"
+#include "game/CPoisonFlyDiveAttack.h"
 #include "game/CThermalReactionComponent.h"
 #include "game/UnkTU367.h"
 #include "types.h"
@@ -18,7 +19,6 @@ struct UnkThermalComponent_ovb0097 {
 };
 
 UnkThermalComponent_ovb0097* fn_7100a29260(UnkWeakTarget* entity);
-UnkThermalComponent_ovb0097* fn_710063337c(UnkWeakTarget* entity);
 UnkThermalComponent_ovb0097* fn_7100a290a8(UnkWeakTarget* entity);
 bool fn_7100a928ec(UnkThermalComponent_ovb0097* component, bool frozen);
 u32 fn_7100a8f448(UnkThermalComponent_ovb0097* component, bool frozen);
