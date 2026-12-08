@@ -2668,7 +2668,7 @@ address,size,name,name_source,subsystem,status
 0x71010744c0,40,lua_bind::Load,string,script/bindings,O
 0x71010744f0,68,lua_bind::CopyCurrentToCheckPointAndSaveData,string,script/bindings,O
 0x7101074540,32,lua_bind::InitDebugGameBlackboard,string,script/bindings,O
-0x7101074560,732,lua_bind::RegisterLUAProp,string,script/bindings,U
+0x7101074560,732,lua_bind::RegisterLUAProp,string,script/bindings,O
 0x7101074840,208,lua_bind::ExistsProps,string,script/bindings,O
 0x7101074910,356,lua_bind::ExistsProp,string,script/bindings,O
 0x7101074a80,768,lua_bind::GetProp,string,script/bindings,O
@@ -3177,7 +3177,7 @@ address,size,name,name_source,subsystem,status
 0x7101091040,984,lua_bind::PlayMusicStream,string,script/bindings,U
 0x7101091420,344,lua_bind::StopMusic,string,script/bindings,O
 0x7101091580,444,lua_bind::StopMusicPreset,string,script/bindings,O
-0x7101091740,728,lua_bind::StopMusicStream,string,script/bindings,U
+0x7101091740,728,lua_bind::StopMusicStream,string,script/bindings,O
 0x7101091a20,180,lua_bind::IsPlayingPreset,string,script/bindings,O
 0x7101091ae0,468,lua_bind::StopMusicWithFade,string,script/bindings,O
 0x7101091cc0,136,lua_bind::StopCurrentMusicTrack,string,script/bindings,O
@@ -4674,7 +4674,7 @@ address,size,name,name_source,subsystem,status
 0x71010ef2fc,36,fn_71010ef2fc,unknown,game?,O
 0x71010ef320,252,fn_71010ef320,unknown,game?,O
 0x71010ef41c,392,fn_71010ef41c,unknown,game?,O
-0x71010ef5a4,532,fn_71010ef5a4,unknown,game?,U
+0x71010ef5a4,532,fn_71010ef5a4,unknown,game?,O
 0x71010ef7b8,672,fn_71010ef7b8,unknown,game?,U
 0x71010efa58,1688,fn_71010efa58,unknown,game?,U
 0x71010f00f0,52,fn_71010f00f0,unknown,game?,O

@@ -723,7 +723,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710043399c,588,drafts/game/CChozoCommanderKiGrabAttack/fn_710043399c.cpp,operations,23.1,113,lean-r2kd,store scheduling: entry index/vtable stores vs block zeroing order and GOT load placement
 0x71004351c0,488,drafts/game/CChozoCommanderKiStrikeAttack/fn_71004351c0.cpp,calls,27.9,82,lean-sib2,original keeps the commander AI in two registers (x20 for the distance calls; x23 for the +0x15d08 state) with
 0x710043559c,2060,drafts/game/CChozoCommanderKiStrikeAttack/fn_710043559c.cpp,control flow,26.2,376,sib-cloud-a,control flow 86% opcode order; effect-sink params land at sp+8 not sp+0 (stack slot sharing); flag/ready regis
-0x7100436284,804,drafts/game/CChozoCommanderKiStrikeAttack/CChozoCommanderKiStrikeAttack_Start_l436284.cpp,match,100.0,0,lean-l,matches; held: 22 unchecked GOT relocs to UnkAll_SpitSend/UnkNone_SpitSend statics and guards (inline-helper statics); needs a ceiling raise
 0x71004367c0,500,drafts/game/CChozoCommanderKiStrikeAttack/CChozoCommanderKiStrikeAttack_HeightGap_l4367c0.cpp,match,100.0,0,lean-e,matches; held: needs a relocation-ceiling raise (6 unresolved: the inline refl_GetStrIdTable<485331507348> static table; its guard and destructor)
 0x7100436c80,376,drafts/game/CChozoCommanderKiStrikeAttack/fn_7100436c80.cpp,operations,35.1,61,lean-sib2,y must be held as an integer (x21) across both calls and the spot base kept as one pointer (+0x15d1c); a UnkVe
 0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/fn_7100438a44.cpp,conditions,23.1,40,lean,
@@ -744,7 +743,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100450084,524,drafts/game/CChozoCommanderAIComponent/fn_7100450084.cpp,operations,94.7,7,lean-fam0a,tail: original loads the handle (+0x15f20) before storing the link's context/callback; so no pre-indexed load;
 0x7100451000,2428,drafts/game/CChozoCommanderAIComponent/CChozoCommanderAIComponent_Aura_l451000.cpp,operations,14.2,481,lean-d,ours is 76 instructions shorter after the first colour blend (531 vs 607); the diff only showed the early sche
 0x71004519b8,1712,drafts/game/CChozoCommanderAIComponent/fn_71004519b8.cpp,operations,0.2,425,lean-fam0a,stack frame 0x110 vs 0xe0 (x28 spill): ours shares stack slots between the shield and stage-change locals; opc
-0x7100452268,928,drafts/game/CChozoCommanderAIComponent/CChozoCommanderAIComponent_Stop_l452268.cpp,match,100.0,0,lean-l,matches; held: 23 unchecked GOT relocs to GameManagerIdTable and UnkAll_SpitSend statics and guards (inline-helper statics); needs a ceiling raise
 0x710045270c,2544,drafts/game/CChozoCommanderAIComponent/fn_710045270c.cpp,operations,5.8,592,sib-cloud-a,budget spent (two attempts wasted on --full reruns); music request block and event structure not yet matching;
 0x710045332c,2648,drafts/game/CChozoCommanderAIComponent/fn_710045332c.cpp,operations,40.6,391,lean-r6kb,frame 0x10 smaller (send mode/id slots shared; original keeps 5 separate 8-byte slots below the motion block);
 0x710045457c,312,drafts/game/CChozoCommanderAIComponent/fn_710045457c.cpp,operations,30.8,53,fd-run2,first draft: First write: delays the owner (+0x30) by 0.1f; then calls fn_7100df28d0 with three counted strings from a three-pointer; any-kind test (RULES 11; 2026-12-03): fail; it writes a byte that the original leaves unwritten before a call; not to be promoted unchanged
@@ -1349,7 +1347,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100771ea4,1104,drafts/game/UnkTU1176/UnkTU1176_AlarmColor_l771ea4.cpp,control flow,38.8,162,lean-w5-20261205,control flow: original keeps sub/cmp after the state phi (default 8 not folded); hunting-check join layout; ad
 0x71007724c4,332,drafts/game/UnkTU1176/UnkTU1176_Volume_l7724c4.cpp,operations,20.2,66,lean-h,epilogue tail-duplicated into the float-list branch; original branches to one shared ret. Calls and body other
 0x7100773284,284,drafts/game/UnkTU1176/fn_7100773284.cpp,conditions,78.9,15,lean-ob3,block layout: original puts the early-return epilogue after the key compare and tests busy with cbnz; uses Unk
-0x71007738c8,684,drafts/game/UnkTU1176/UnkTU1176_Drain_l7738c8.cpp,match,100.0,0,lean-l,matches; held: 8 unchecked GOT relocs to UnkAll_SpitSend/UnkNone_SpitSend statics and guards (inline-helper statics); needs a ceiling raise
 0x71007744d0,1284,drafts/game/UnkTU1176/fn_71007744d0.cpp,operations,41.6,187,sib-cloud-1,stack slot layout (ref/vec/buffer at sp+8; loop CStrId at sp+0); hidden-vs-GOT globals; early branch order; op
 0x710077b638,204,drafts/game/UnkTU1176/fn_710077b638.cpp,control flow,94.1,3,overnight,behaves (functional); held: src/ defines 18 other functions of this file already: fn_710077045c (0x710077045c); fn_71007726e4 (0x71007726e4); fn_71007727f0 (0x71007727f0); fn_7100772a04 (0x7100772a04); fn_7100772b50 (0x710077...
 0x710077ded0,520,drafts/game/CProtoCentralUnitComponent/fn_710077ded0.cpp,operations,96.9,4,overnight,
@@ -1401,7 +1398,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71007f48d8,1204,drafts/game/CFrozenAsFrostbiteComponent/fn_71007f48d8.cpp,calls,62.5,31,sib-cloud-1,stack slot sharing (key/colour/bounds at sp+0x10; position at sp+0; one callee-saved reg fewer; frame 0x70 vs
 0x71007fa75c,1160,drafts/game/CFrozenComponent/fn_71007fa75c.cpp,control flow,24.5,215,lean-r2kd,block placement: string-id cleanup placed at the end instead of after the freeze-in-frame path; node lookup ha
 0x71007faec0,352,drafts/game/CFrozenComponent/CFrozenComponent_EnterFrozen_l7faec0.cpp,control flow,4.5,77,lean-nt400,control flow: original threads null-current id=5 phi and owner checks differently (17 vs 14 branches)
-0x71007fcae4,784,drafts/game/CCharClassFrozenAsPlatformComponent/CCharClassFrozenAsPlatformComponent_Split_l7fcae4.cpp,match,100.0,0,lean-l,matches; held: 3 unchecked GOT relocs to EnsureStringPool's s_holder and guard (inline-helper static); needs a ceiling raise
 0x71007fcdf4,600,drafts/game/CCharClassFrozenAsPlatformComponent/fn_71007fcdf4.cpp,operations,89.4,15,lean-callee1,count reloaded after node link stores in the append (alias-like reload); shared count store; draft still uses
 0x71007fdc30,332,drafts/game/CAreaFXComponent/fn_71007fdc30.cpp,control flow,8.4,73,lean-r2kh,clamp emits fcsel not branches; zero-store scheduling; record/result need f32 layout (shared u32 defs)
 0x71007fe49c,540,drafts/game/CAreaFXComponent/fn_71007fe49c.cpp,operations,0.7,123,lean-fam0a,rect result copies: original keeps the sret result in x21-x24 and makes two stack copies before fn_71007ff210;
@@ -2366,7 +2362,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7101071bc0,792,drafts/game/UnkTU2661/fn_7101071bc0.cpp,control flow,60.1,79,fable1,
 0x71010721f0,2180,drafts/game/UnkTU2661/fn_71010721f0.cpp,control flow,17.5,449,lean-r6k,libc++ __inplace_merge written out; register allocation/spills and unroll-remainder counter forms differ (copy
 0x7101073c30,1112,drafts/game/UnkTU2662/fn_7101073c30.cpp,calls,7.2,237,lean-r2kg,stack slot order (buffer at sp+8 not sp+4); the float case's miss path shares a push; and the parameter search
-0x7101074560,732,drafts/game/lua_bind/lua_bind_PropertyId_l074560.cpp,match,100.0,0,lean-l,matches; held: 4 unchecked GOT relocs to EnsureStringPool's s_holder and guard (inline-helper static); needs a ceiling raise
 0x71010786f0,520,drafts/game/UnkTU2666/UnkTU2666_Query_l0786f0.cpp,control flow,30.6,89,lean-g,moved-from CStrId temp keeps its emptying store (extra branch); original drops it entirely
 0x710107bc60,400,drafts/game/UnkTU2666/fn_710107bc60.cpp,operations,50.0,50,lean-b4,stack slot order (value float and string-id temps) and GOT register choice; one attempt unused; any-kind test (RULES 11; 2026-12-03): fail; the original writes a byte that it leaves unwritten before a call; not to be promoted unchanged
 0x710107bf80,1260,drafts/game/UnkTU2666/UnkTU2666_AbilityStatus_l07bf80.cpp,operations,33.3,208,lean-d,null-ability path: original keeps a phi of &ability->def (const 0xc8 on null path; add x27;#0xc8 otherwise) be
@@ -2388,7 +2383,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710108bdd0,700,drafts/game/UnkTU2666/fn_710108bdd0.cpp,operations,85.1,24,lean-r2kc,only the static params init differs: guard-to-object offset 0x1c0 in the original (unit GlobalMerge of statics
 0x710108c4d0,692,drafts/game/UnkTU2666/fn_710108c4d0.cpp,operations,82.7,26,lean-r2kc,only the static sound-params init differs: original object sits 0x228 past its guard in .bss (offsets beyond s
 0x710108da80,824,drafts/game/UnkTU2666/fn_710108da80.cpp,operations,85.4,26,lean-r2kb,only the static params initialiser differs: original guard is 0x290 below the object (bss layout of the unit);
-0x7101091740,728,drafts/game/UnkTU2666/UnkTU2666_SetMusicSlot_l091740.cpp,match,100.0,0,lean-l,matches; held: 8 unchecked GOT relocs to UnkMaskOf<UnkMusicMaskTag>::All/None statics and guards (inline-helper statics); needs a ceiling raise
 0x7101095fb0,552,drafts/game/UnkTU2666/fn_7101095fb0.cpp,registers or order,99.3,1,overnight,
 0x710109703c,448,drafts/game/UnkTU2666/fn_710109703c.cpp,calls,14.3,37,lean-oc2,original reloads count after each element store (record type field aliases the vector count; ours is struct-pa
 0x71010971fc,452,drafts/game/UnkTU2666/fn_71010971fc.cpp,control flow,23.0,82,lean-oc2,grow loop copies 24 bytes (original 20 bytes field-wise with count reload); exhausted-search block placed inli
@@ -2450,7 +2444,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71010ed98c,984,drafts/game/CCameraCtrl/fn_71010ed98c.cpp,calls,0.8,207,lean-oc2,original reloads pointers after f32 copies (desc+0x10; params+0x130; scene) as if the scalar fields were may_a
 0x71010ee5d8,740,drafts/game/CCameraCtrl/fn_71010ee5d8.cpp,control flow,21.1,139,lean-sib3,position snap/lerp: store typing (float x; int y/z pair) and block layout of the t>=1 checks; dir/up lerp oper
 0x71010ee8bc,328,drafts/game/CCameraCtrl/fn_71010ee8bc.cpp,calls,31.7,43,lean-ob3,loop unswitch layout: first fetch and null-source call duplicated; negative-time loop placed first in original
-0x71010ef5a4,532,drafts/game/CFreeCameraCtrl/CFreeCameraCtrl_Events_l0ef5a4.cpp,match,100.0,0,lean-j,matches (permuter); held: 6 unchecked GOT relocations to GameManagerIdTable()::s_table and its guard (inline-helper static); needs a ceiling raise
 0x71010ef7b8,672,drafts/game/CFreeCameraCtrl/CFreeCameraCtrl_Activate_l0ef7b8.cpp,operations,20.1,134,lean-i,pos vector stores: original keeps x store apart and pairs y;z (stp) with z loaded first; ours splits or merges
 0x71010efa58,1688,drafts/game/CFreeCameraCtrl/fn_71010efa58.cpp,operations,14.5,357,sib-cloud-1,budget spent; 5 insns off (x23 saved for old fwd; look struct slot; hi compare; spill slot sp+0xc; R z operand
 0x71010f1544,568,drafts/game/CCameraFX_CrossShake/fn_71010f1544.cpp,registers or order,90.8,13,lean-fam0a,self/camera in x22/x23 swapped; z sum operand order (pos.z + offset vs offset + pos.z); fn_71010f3eb0 declared
