@@ -446,6 +446,12 @@ class OwnedStatics(unittest.TestCase):
         # The static: Get's two references and Dynamic's agree. The guard: Get alone names it.
         self.assertEqual(ok, {key: BSS})
         self.assertEqual(reasons(problems), [(inline_statics.owned_key(OWNED_GUARD, GET_AT), inline_statics.SINGLE)])
+        # A guard before its variable does not matter here (the function's own code says which is which).
+        guard = inline_statics.owned_key(OWNED_GUARD, GET_AT)
+        both, _ = inline_statics.verify_owned(
+            [inline_statics.Use(f"{a:#x}", s, "address", where) for a in (GET_AT, DYNAMIC_AT)
+             for s, where in ((key, BSS + 0x10), (guard, BSS + 8))], region)
+        self.assertEqual(both, {key: BSS + 0x10, guard: BSS + 8})
         checked, unchecked, unresolved = check.with_statics(entries[1], {}, ok)
         self.assertEqual((checked, unchecked, unresolved), (Counter({"static": 1}), Counter(), []))
         checked, unchecked, unresolved = check.with_statics(entries[0], {}, ok)

@@ -48,8 +48,8 @@ function that is not inline (local to that function's object; a getter's descrip
 its unit folds the getter's call into its result) is compared with what that function itself encodes for it in
 the original, when the function maps to an address and matches with no wrong relocation (inline_statics.owned):
 a different address is a RELOC line (kind `static`); the agreeing references, the function's own with them, count
-as `static` once the conditions above other than the record hold (at least two functions, writable data, no other
-symbol or named global there); otherwise they stay unchecked. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+as `static` once the conditions above other than the record and the guard's order hold (at least two functions,
+writable data, no other symbol or named global there); otherwise they stay unchecked. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).

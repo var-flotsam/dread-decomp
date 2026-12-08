@@ -125,8 +125,9 @@ def named_addresses(roots: tuple[Path, ...] = (SRC, INCLUDE), csvs: tuple[Path, 
 
 
 def verify(uses: list[Use], recorded: dict[str, int], region, named: set[int] | frozenset[int] = frozenset(),
-           update: bool = False) -> tuple[dict[str, int], dict[str, int], list[Problem]]:
+           update: bool = False, order: bool = True) -> tuple[dict[str, int], dict[str, int], list[Problem]]:
     """(verified symbol -> address, recordable symbol -> address, problems) for every symbol `uses` names.
+    With `order` False, condition 5 (the guard after its variable) is not required.
     `region(address)` says which part of the original module an address is in (asmdiff.Original.region: "data",
     "bss", ...); `named` holds the addresses the names of the tree stand for (named_addresses). Recordable: the
     symbols that satisfy the module docstring's 1 and 2, whose rows --update writes. Without `update`, a recordable
@@ -172,7 +173,7 @@ def verify(uses: list[Use], recorded: dict[str, int], region, named: set[int] | 
     unverified = {p.symbol for p in problems}
     for symbol, address in sorted(recordable.items()):
         variable = guarded(symbol)
-        if is_guard(symbol) and variable in recordable and address <= recordable[variable]:
+        if order and is_guard(symbol) and variable in recordable and address <= recordable[variable]:
             why = f"the guard ({address:#x}) is not after its variable ({recordable[variable]:#x})"
             problems += [Problem(s, ORDER, why) for s in (symbol, variable) if s not in unverified]
     if not update:
@@ -193,7 +194,7 @@ def verify(uses: list[Use], recorded: dict[str, int], region, named: set[int] | 
 # reference to it in a matching function of the object is compared with that address: equal, it is a candidate;
 # different, it is a mismatch (check.py prints a RELOC line, kind `static`). The candidates, F's own references
 # with them, are verified across the tree as the inline statics are (verify_owned: writable data, no other symbol
-# or named global at the address, at least two functions, the guard after its variable); data/inline_statics.csv
+# or named global at the address, at least two functions; not the guard's order); data/inline_statics.csv
 # records none of them, since F's matched code is the record. Not derivable, and left unresolved as before: no
 # function of the object, or more than one, is F; F is not mapped, does not match, or has a wrong relocation; F
 # does not reference the static; F's own references disagree.
@@ -257,11 +258,14 @@ def owned_key(symbol: str, owner_address: int) -> str:
 def verify_owned(uses: list[Use], region, named: set[int] | frozenset[int] = frozenset(),
                  others: list[Use] = ()) -> tuple[dict[str, int], list[Problem]]:
     """(verified key -> address, problems) for the owned statics' candidate references `uses` (Use.symbol is
-    owned_key's): verify's conditions 2 to 5, with `others` (the inline statics' references) counted as other
+    owned_key's): verify's conditions 2 to 4, with `others` (the inline statics' references) counted as other
     symbols at their addresses. Condition 1 holds by construction (owned leaves only the references that agree
-    with the owner's), and nothing is recorded, so none of these problems fails the run."""
+    with the owner's), and nothing is recorded, so none of these problems fails the run. Condition 5 does not
+    apply: the static's own function's matched code says which address is the guard (the one it acquires) and
+    which the variable, and the linker places the guard of a static local to its object before its variable as
+    often as not (true of most reflection getters when this was written)."""
     keys = {u.symbol for u in uses}
-    ok, _recordable, problems = verify([*uses, *others], {}, region, named, update=True)
+    ok, _recordable, problems = verify([*uses, *others], {}, region, named, update=True, order=False)
     return {s: a for s, a in ok.items() if s in keys}, [p for p in problems if p.symbol in keys]
 
 
