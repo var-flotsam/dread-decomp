@@ -3163,7 +3163,7 @@ address,size,name,name_source,subsystem,status
 0x7101090430,8,lua_bind::LogPackNoCurrentlyUsedPfgFiles,string,script/bindings,O
 0x7101090440,8,lua_bind::PackSanityCheck,string,script/bindings,O
 0x7101090450,928,lua_bind::SetMaterialProperty,string,script/bindings,O
-0x71010907f0,1136,lua_bind::SetMaterialPropertyTransition,string,script/bindings,U
+0x71010907f0,1136,lua_bind::SetMaterialPropertyTransition,string,script/bindings,O
 0x7101090c60,92,fn_7101090c60,unknown,script/bindings?,O
 0x7101090cc0,8,lua_bind::FactorizerTest,string,script/bindings,O
 0x7101090cd0,192,lua_bind::AddCameraFXPreset,string,script/bindings,O
