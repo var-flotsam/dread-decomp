@@ -25,8 +25,7 @@ struct AnimationFile {
     // last frame, 1 wrapped around (a loop), 2 reflected back and forth. fn_7100013b6c maps the advanced time
     // with it; fn_7100013a4c reports an animation that does not clamp as never finished.
     s32 wrap_mode;  // 0x8
-    // The animation's length in frames: fn_7100004ef0 and fn_7100004f50 multiply a fraction of the animation by
-    // it to get the time to evaluate a track at.
+    // fn_7100004ef0 and fn_7100004f50 multiply the time they are given by it before they evaluate a track.
     f32 frame_count;  // 0xc
     s32 track_count;  // 0x10
     AnimationTrack tracks[1];  // 0x18, track_count of them
