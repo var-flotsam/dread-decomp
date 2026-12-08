@@ -1831,7 +1831,7 @@ address,size,name,name_source,subsystem,status
 0x7100762c34,60,fn_7100762c34,unknown,game/components?,O
 0x7100762c70,40,fn_7100762c70,unknown,game/components?,O
 0x7100762c98,20,fn_7100762c98,unknown,game/components?,O
-0x7100762cac,644,fn_7100762cac,unknown,game/components?,U
+0x7100762cac,644,fn_7100762cac,unknown,game/components?,O
 0x7100762f30,52,fn_7100762f30,unknown,game/components?,O
 0x7100762f64,948,fn_7100762f64,unknown,game/components?,U
 0x7100763318,204,CBreakableVignetteComponent_ApplyBrokenStateAndLinkToManager,inferred,game/components?,O

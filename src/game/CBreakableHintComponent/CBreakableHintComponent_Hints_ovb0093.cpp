@@ -25,6 +25,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/CLogicShapeComponent.h"  // g_unk_7172735f58: the hints' value type
 #include "game/UnkTU2553.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
@@ -340,13 +341,8 @@ void fn_71007527ac(UnkBreakableHint_ovb0093* self, f32 dt) {
     }
 }
 
-namespace unk_static_init {
-struct UnkEnumType;
-}
 using base::global::CStrId;
 using unk_static_init::UnkEnumType;
-
-extern UnkEnumType g_unk_7172735f58;      // its value type
 
 // The stored hints: whether each entity's hint is shown, keyed by the entity id.
 struct UnkHintFlags_ovb0093 {

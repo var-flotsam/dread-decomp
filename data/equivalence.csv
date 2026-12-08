@@ -598,6 +598,7 @@ address,digest,verdict,rules,detail
 0x7100b8dff0,a2:18b736becddd2b42924387768c6b49d9,inconclusive,11,only 86% of the original's instructions ran on inputs that were compared
 0x7100b8fb48,a2:9b172c04e4d17ca80f97df2275530fde,proved,11,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc
 0x7100b91030,a2:9a90ddf70fcf4c370d8745fe03521144,inconclusive,11,2 of 9 conditional branches went only one way
+0x7100b91818,a2:8d412c89799afd612234136c5a37d257,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b921e0,a2:15dea76acaf33ab60e1d9e67f7e96989,inconclusive,11,unresolved vtable for std::__1::__function::__func<std::__1::__bind<void (UnkPractice_7100b921e0::*)(); UnkPra
 0x7100b94320,a2:176f2eaf7a6beb2e135d50ac601a3e75,inconclusive,11,unresolved vtable for std::__1::__function::__func<std::__1::__bind<void (UnkResults_7100b94320::*)(); UnkResu
 0x7100b94bec,a2:7bb9d512eb4a4d2fabcd95594459aca5,tested,11,tested (symbolic proof refused: a section-relative relocation (.rodata._Z13fn_7100b94becP17UnkReveal_lb94becf)

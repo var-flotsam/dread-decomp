@@ -979,7 +979,7 @@ address,size,name,name_source,subsystem,status
 0x710092073c,752,fn_710092073c,unknown,game/components?,O
 0x7100920a2c,4,fn_7100920a2c,unknown,game/components?,O
 0x7100920a30,444,fn_7100920a30,unknown,game/components?,O
-0x7100920bec,848,fn_7100920bec,unknown,game/components?,U
+0x7100920bec,848,fn_7100920bec,unknown,game/components?,O
 0x7100920f3c,4,fn_7100920f3c,unknown,game/components?,O
 0x7100920f40,252,CMagnetSlidingBlockComponent_SetCollidersAndSpeed,inferred,game/components?,O
 0x710092103c,76,fn_710092103c,unknown,game/components?,O
@@ -4262,7 +4262,7 @@ address,size,name,name_source,subsystem,status
 0x71009e2c34,1096,fn_71009e2c34,unknown,game/player?,U
 0x71009e307c,268,fn_71009e307c,unknown,game/player?,O
 0x71009e3188,408,ApplySamusForwardBackwardScaleOrReset,inferred,game/player?,O
-0x71009e3320,644,fn_71009e3320,unknown,game/player?,U
+0x71009e3320,644,fn_71009e3320,unknown,game/player?,O
 0x71009e35a4,3168,fn_71009e35a4,unknown,game/player?,U
 0x71009e4204,764,fn_71009e4204,unknown,game/player?,U
 0x71009e4500,136,fn_71009e4500,unknown,game/player?,O
