@@ -159,3 +159,4 @@ extern char g_unk_7101cab428[];
 void fn_710025ad0c(char*);
 void fn_7100fa45a4(UnkObject_lfa45a4* self);
 void fn_7100202d44(UnkItem* item, bool value);
+void* fn_7100d8dff0(void* manager);

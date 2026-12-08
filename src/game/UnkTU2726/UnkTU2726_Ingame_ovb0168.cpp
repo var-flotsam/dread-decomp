@@ -185,7 +185,6 @@ using base::global::CStrId;
 struct UnkPlacedObj;
 struct UnkPlayer;
 
-bool fn_71011b3838(UnkGuiRoot* root);
 bool fn_71008723f4(void* object, const CStrId* id);
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);

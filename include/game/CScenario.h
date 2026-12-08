@@ -16,4 +16,5 @@ void fn_71011a2770(UnkGameManagerSub_0x608* points, void* object);
 // Reads the string id under the property `name` names (refl_GetKeyedValue for CStrId).
 void fn_71011a2fd0(UnkGameManagerSub_0x608* self, const base::global::CStrId& id, bool arg2);
 base::global::CStrId fn_71011a2fbc(UnkGameManagerSub_0x608*);
+char* fn_71011a2d7c(UnkGameManagerSub_0x608* scenario);
 void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_ovb0032* const* key);
