@@ -7,19 +7,13 @@
 #include <new>
 
 #include "game/media/CMovieStreamNx.h"
+#include "game/media/MovieDecoder.h"
 #include "types.h"
 
 // The SDK's movie library, as far as this unit calls it (the port declares the same names in
 // port/runtime/include/movie.h).
 namespace movie {
-enum DecoderType : s32 {};
-enum DecoderOutputFormat : s32 {};
-enum DecoderMode : s32 {};
 s32 GetThreadPriority();
-class Decoder {
-public:
-    Decoder(DecoderType type, DecoderOutputFormat format, DecoderMode mode, s32 priority);
-};
 }  // namespace movie
 
 // What the stream plays: +0x4 says whether it is a stream of its own, +0x8 its kind.

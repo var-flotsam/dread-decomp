@@ -1069,7 +1069,7 @@ address,size,name,name_source,subsystem,status
 0x7100226ab0,120,CMovieVideoStreamNx_ResizeFromDecoderFormatAndForward,inferred,media?,O
 0x7100226b28,60,fn_7100226b28,unknown,media?,O
 0x7100226b64,12,fn_7100226b64,unknown,media?,O
-0x7100226b70,556,fn_7100226b70,unknown,media?,U
+0x7100226b70,556,fn_7100226b70,unknown,media?,O
 0x7100226d9c,276,fn_7100226d9c,unknown,media?,U
 0x7100226eb0,8,fn_7100226eb0,unknown,media?,O
 0x7100226eb8,28,fn_7100226eb8,unknown,media?,O
