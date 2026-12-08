@@ -4,6 +4,8 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "engine/scene/UnkToggle.h"
+#include "game/UnkTU220.h"
+#include "game/UnkTU2550.h"
 #include "game/UnkTU274.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -12,11 +14,9 @@ using base::math::CVector4D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkMaterial_dde3e4;
-
 struct UnkModel_dde3e4 {
     u8 pad_0x0[0x78];
-    UnkMaterial_dde3e4* field_0x78;
+    UnkMaterial_dde21c* field_0x78;
     f32 field_0x80;
     f32 field_0x84;
     u8 pad_0x88;
@@ -46,8 +46,6 @@ struct UnkMarkerDesc_dde3e4 {
     f32 size;                 // 0x4c
 };
 
-void fn_71001f4a60(UnkToggle* self, const Matrix44* transform);
-void fn_710019a3d8(UnkMaterial_dde3e4* self, u32 index, const CVector4D* value);
 
 // Sets one of the marker's colours, with its alpha cleared.
 inline void SetColor(UnkMarker_dde3e4* marker, u32 index, const CVector4D& rgb) {
@@ -56,7 +54,11 @@ inline void SetColor(UnkMarker_dde3e4* marker, u32 index, const CVector4D& rgb) 
     fn_710019a3d8(marker->field_0x128->field_0x78, index, &color);
 }
 
-UnkMarker_dde3e4* fn_7100dde3e4(UnkMarkerPools_dde3e4* self, const UnkMarkerDesc_dde3e4* desc) {
+// The pools and the shard in this function's views.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+UnkMarker_dde3e4* fn_7100dde3e4(UnkGameObject_0x150* object, const UnkIceShard_ovb0122* shard) {
+    UnkMarkerPools_dde3e4* self = reinterpret_cast<UnkMarkerPools_dde3e4*>(object);
+    const UnkMarkerDesc_dde3e4* desc = reinterpret_cast<const UnkMarkerDesc_dde3e4*>(shard);
     Matrix44 scale = fn_7100079138(desc->scale.x, desc->scale.y, desc->scale.z);
 
     Vector3 forward = desc->direction;
@@ -78,7 +80,8 @@ UnkMarker_dde3e4* fn_7100dde3e4(UnkMarkerPools_dde3e4* self, const UnkMarkerDesc
     UnkToggle* toggle = reinterpret_cast<UnkToggle*>(marker->field_0x18);
     fn_71001f4c94(toggle, true);
     fn_71001f4338(toggle, true);
-    fn_71001f4a60(toggle, &transform);
+    // The same node, as a transform node.
+    fn_71001f4a60(reinterpret_cast<UnkXformNode*>(toggle), &transform);
 
     marker->field_0x128->field_0x89 = true;
     f32 size = desc->size > 0.0f ? desc->size : 2.0f;
