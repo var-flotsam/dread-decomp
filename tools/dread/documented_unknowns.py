@@ -61,15 +61,23 @@ show the class plainly. A name is tied only:
     A same-named function without `override`, a data member, a non-virtual function, one in a class not derived
     from C, or a use through a variable of D's type stays a placeholder.
 A text that defines another type of the class's short name, aliases it (`using C = ...`, `typedef`) or uses it
-as a template parameter ties nothing to that class. The one exception is a class strictly inside the listed
-class's own scope, held by a class or namespace there through no anonymous or inline namespace
-(`CCutSceneDef::CActorDef` beside a listed `CActorDef`): it is another class, not a clash, and instead each name
-that may stand for it ties nothing (_ambiguous): one that resolves to it from where it stands, and one that is a
-trailing part of its name written where lookup may go through a class's scope (in a type's block, in the
-parameters or body of a function defined with a qualified name). Those classes are the text's and the tree's
-(Hierarchy.scoped: types, forward declarations and namespaces of the name). The override rule keeps refusing in a
-text that holds one. An anonymous namespace is a level of the name of what it holds. The same name on any other
-class, or on an object whose type the text does not show, stays a placeholder.
+as a template parameter, or brings a class of the name in with a using-declaration that does not name the listed
+class as written, ties nothing to that class. The one exception is a class strictly inside the listed class's
+own scope, held by a class or namespace there through no anonymous or inline namespace (`CCutSceneDef::CActorDef`
+beside a listed `CActorDef`): it is another class, not a clash. The rule does not decide scopes by parsing
+declarators; it fails closed by file instead (the review rounds of 2026-12-08). The listed class's *family*
+(family) is computed over the tree: the holders of every such nested class (each part of the name that holds it),
+every class that names one of them in its base clause, every typedef, `using` alias and namespace alias of any of
+them, and every macro whose body names one of them or the class's short name, to a fixed point. A text that
+spells a family name anywhere in its code, or has a `using namespace` of a name not provably unrelated (one that
+is a family name, a namespace alias of the tree, or a namespace that itself holds a `using namespace`), is
+*undecided* for the class (undecided): there the short name ties nothing, and only the class's own block and a
+name written from the global scope (`::CActorDef::field_0x68`, a variable of type `::CActorDef*`) tie;
+tools/documented_unknowns.py --check fails on every other spelling of a listed member name in it
+(undecided_problems). In any other text the nested class cannot be named by the short name, so the rules above
+hold as they did. A class with no nested namesake has an empty family and is untouched. An anonymous namespace
+is a level of the name of what it holds. The same name on any other class, or on an object whose type the text
+does not show, stays a placeholder.
 
 Known limits:
   - the preprocessor is not modelled: `#if 0` blocks and `#define` lines inside a class block are read as code;
@@ -108,16 +116,22 @@ _EXTERN = re.compile(r"\bextern\s*$")
 _INLINE_NAMESPACE = re.compile(r"\binline\s+namespace\b[^;{}]*$")
 # A name a type, an enumeration or a namespace is given (its last part), for the tree's index of where each is.
 _DECLARED = re.compile(r"\b(?:struct|class|union|enum|namespace)\s+(?:\w+\s*::\s*)*(\w+)")
-# The qualified name of an out-of-line function definition up to its parameter list: inside its parameters and
-# body, unqualified lookup goes through the class's scope first.
-_QUALIFIER = r"(?:\w+\s*(?:<[^;{}()]*>\s*)?::\s*)+"   # `a::`, `Outer<T>::`: a template-id qualifies too
-_QUALIFIED_DEF = re.compile(_QUALIFIER + r"(?:~\s*)?(?:operator\b[^(;{}]*?|\w+)\s*\(")
-# A qualified declarator followed by its initializer or parameters (`bool P::s_b = `, `int P::a[2] = `,
-# `T P::x{`): what follows is looked up in P's scope first.
-_QUALIFIED_DECL = re.compile(_QUALIFIER + r"~?\w+\s*(?:\[[^\]]*\]\s*)*[=({]")
-# A class defined with a qualified name (`struct P::E : B`): its base clause is looked up in P's scope first.
-_QUALIFIED_TYPE = re.compile(r"\b(?:struct|class|union)\s+" + _QUALIFIER + r"\w+")
 _ALIAS = re.compile(r"\bnamespace\s+(\w+)\s*=\s*((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;")
+# The relations that carry a family name to another name (family): a class head with a base clause (group 1 the
+# head's names, group 2 its bases), a `using` alias, a typedef, a namespace alias, a macro.
+_REL_BASES = re.compile(r"\b(?:struct|class)\b([^;{}]*?)(?<!:):(?!:)([^;{}]*)\{")
+_REL_USING = re.compile(r"\busing\s+(\w+)\s*=([^;]*);")
+_REL_TYPEDEF = re.compile(r"\btypedef\b([^;{}]*?)\b(\w+)\s*(?:\[[^\]]*\]\s*)*;")
+_REL_NSALIAS = re.compile(r"\bnamespace\s+(\w+)\s*=([^;{}]*);")
+_REL_MACRO = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)((?:[^\n]*\\\n)*[^\n]*)", re.M)
+_FN_MACRO = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)\(", re.M)   # a function-like macro's name
+_CALL = re.compile(r"\b(\w+)\s*\(([^()]*)\)")
+_UPPER_CALL = re.compile(r"\b([A-Z_][A-Z0-9_]+)\s*\(([^()]*)\)")   # the tree's index of macro-like calls
+_DIRECTIVE = re.compile(r"\busing\s+namespace\s+((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;")
+_WORD = re.compile(r"[A-Za-z_]\w*")
+_KEYWORDS = frozenset("struct class union enum namespace public private protected virtual final typename template "
+                      "using typedef const volatile static inline constexpr unsigned signed int char bool short long "
+                      "float double void auto return sizeof decltype alignas define if else for while do".split())
 # What may stand between a definition's parameter list and its body: qualifiers and a constructor's initializers.
 _DEF_TAIL = re.compile(r"(?:\s|\bconst\b|\bnoexcept\b|\boverride\b|\bfinal\b)*(?::(?!:)[^;{}]*)?\s*")
 # What may come before an out-of-line definition's qualified name: its return type and template head.
@@ -356,15 +370,15 @@ def _inside(full: str, qualified: str) -> bool:
     """Whether `full` names a class of `qualified`'s short name strictly inside `qualified`'s own scope: a class
     or namespace there holds it (`CCutSceneDef::CActorDef` for `CActorDef`, `ns::X::CVar` for `ns::CVar`).
     Lookup from `qualified`'s scope and above never finds it by the short name; only from inside that deeper
-    scope, which _ambiguous refuses."""
+    scope, which a text can reach only by spelling a family name (undecided)."""
     f, q = _parts(full), _parts(qualified)
     return len(f) > len(q) and f[-1] == q[-1] and f[:len(q) - 1] == q[:-1]
 
 
 def _clashes(code: str, scopes: Scopes, qualified: str) -> bool:
     """_conflicts, except that a class strictly inside the listed class's own scope (_inside, through no
-    anonymous or inline namespace) is another class, not a clash: the places its name could stand for it are
-    refused one by one (_ambiguous)."""
+    anonymous or inline namespace) is another class, not a clash (the text is then undecided for it); and a
+    using-declaration of the short name that does not name the listed class as written is one."""
     s = re.escape(short(qualified))
     if re.search(r"\busing\s+" + s + r"\s*=|\btypedef\b[^;{}]*\b" + s + r"\s*;|\b(?:class|typename)\s+" + s
                  + r"\s*(?=[,>=])", code):
@@ -386,99 +400,106 @@ def _USING_DECL(s: str) -> re.Pattern:
     return re.compile(r"\busing\s+((?:::\s*)?(?:\w+\s*::\s*)+" + re.escape(s) + r")\s*;")
 
 
-def _wide_usings(code: str, scopes: Scopes, aliases: frozenset[str] = frozenset()):
-    """(`using namespace` paths, `using` names, undecided) of the text, read widely for refusing: each as written
-    from every enclosing namespace of where it stands (not only from the global one), a namespace alias of the
-    text (`namespace G = game;`) expanded at its first part. `undecided` is true when a `using` starts with a
-    namespace alias the text does not define but the tree does (`aliases`): what it brings in is not known."""
-    local = {m.group(1): _parts(m.group(2)) for m in _ALIAS.finditer(code)}
-    spaces: list[list[str]] = []
-    names: list[list[str]] = []
-    undecided = False
-    for m in re.finditer(r"\busing\s+(namespace\s+)?((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;", code):
-        parts = _parts(m.group(2))
-        if parts and parts[0] in local:
-            parts = local[parts[0]] + parts[1:]
-        elif parts and parts[0] in aliases:
-            undecided = True
-        where = [p for i in scopes.chain(m.start()) if scopes.regions[i][2] == "namespace"
-                 for p in _parts(scopes.regions[i][3])]
-        out = spaces if m.group(1) else names
-        out.extend(where[:k] + parts for k in range(len(where) + 1))
-    return spaces, names, undecided
+def _words(text: str) -> frozenset[str]:
+    return frozenset(_WORD.findall(text)) - _KEYWORDS
 
 
-class _Others:
-    """The other classes of a listed class's short name (`names`), with what is needed to refuse a name that may
-    stand for one of them: the text's `using`s read widely (_wide_usings)."""
-
-    def __init__(self, names: frozenset[str], code: str = "", scopes: Scopes | None = None,
-                 aliases: frozenset[str] = frozenset()):
-        self.names = names
-        self.wide = _wide_usings(code, scopes, aliases) if names and scopes is not None else ([], [], False)
-
-    def __bool__(self) -> bool:
-        return bool(self.names)
-
-    def __iter__(self):
-        return iter(self.names)
+def _relations(code: str) -> list[tuple[frozenset[str], frozenset[str], bool]]:
+    """(names, words, is a macro) of each relation of the text that carries a family name to other names: a class
+    head with a base clause (every name of the head, from its bases), a `using` alias, a typedef, a namespace
+    alias, a macro (its name, from its body)."""
+    out = [(_words(m.group(1)), _words(m.group(2)), False) for m in _REL_BASES.finditer(code)]
+    out += [(frozenset({m.group(1)}), _words(m.group(2)), False) for m in _REL_USING.finditer(code)]
+    out += [(frozenset({m.group(2)}), _words(m.group(1)), False) for m in _REL_TYPEDEF.finditer(code)]
+    out += [(frozenset({m.group(1)}), _words(m.group(2)), False) for m in _REL_NSALIAS.finditer(code)]
+    out += [(frozenset({m.group(1)}), _words(m.group(2)), True) for m in _REL_MACRO.finditer(code)]
+    return [r for r in out if r[0] and r[1]]
 
 
-def _others(code: str, scopes: Scopes, qualified: str, tree) -> _Others:
-    """The full names, other than `qualified`, that the text and the tree give a type, a forward declaration or
-    a namespace of its short name (also without their anonymous and inline levels)."""
+def _directive_spaces(code: str, scopes: Scopes) -> set[str]:
+    """The names of the namespaces of the text that hold a `using namespace` (lookup through them goes on)."""
+    return {p for m in _DIRECTIVE.finditer(code) for i in scopes.chain(m.start())
+            if scopes.regions[i][2] == "namespace" for p in _parts(scopes.regions[i][3])}
+
+
+def _macro_named(code: str, scopes: Scopes, s: str, macros, calls=None):
+    """The full names a function-like macro (one of `macros`) may give a class of the short name `s`: each call
+    of one with `s` among its arguments directly in a type's block or a namespace (not in a body) is read as a
+    class of that name there (`struct CCutSceneDef { NEST(CActorDef) };`)."""
+    for m in (calls if calls is not None else _CALL.finditer(code)):
+        if m.group(1) not in macros or s not in _WORD.findall(m.group(2)):
+            continue
+        k = scopes.innermost(m.start())
+        path = _path(scopes, k)
+        if path is not None:
+            yield "::".join(path + [s])
+
+
+def _holders(names, qualified: str) -> set[str]:
+    """The parts of the names (each a class of `qualified`'s short name) that hold one strictly inside
+    `qualified`'s scope: `CCutSceneDef` of `CCutSceneDef::CActorDef` beside `CActorDef`."""
+    q = _parts(qualified)
+    return {p for f in names if f and f != qualified and _inside(f, qualified) for p in _parts(f)[len(q) - 1:-1]}
+
+
+def _closure(seeds: set[str], relations, s: str) -> frozenset[str]:
+    """`seeds` and every name a relation carries one of them to (a macro also from the short name `s`), to a
+    fixed point."""
+    fam = set(seeds)
+    changed = True
+    while changed:
+        changed = False
+        for names, words, macro in relations:
+            if not names <= fam and (words & fam or (macro and s in words)):
+                fam |= names
+                changed = True
+    fam.discard(s)
+    return frozenset(fam)
+
+
+def family(code: str, scopes: Scopes, qualified: str, tree) -> frozenset[str]:
+    """The listed class's family (module docstring), over the tree and this text: empty when no class of its short
+    name sits inside its scope and no macro names it."""
     s = short(qualified)
-    out = set(tree.scoped(s)) if tree is not None else set()
-    for full, _, _, plain in _named(code, scopes, s):
-        out.update(n for n in (full, plain) if n)
-    out.discard(qualified)
-    return _Others(frozenset(out), code, scopes, tree.aliases() if tree is not None else frozenset())
+    base = tree.family(qualified) if tree is not None else frozenset()
+    seeds = _holders((f for full, _, _, plain in _named(code, scopes, s) for f in (full, plain)), qualified)
+    if "(" in code and s in code:
+        macros = set(_FN_MACRO.findall(code)) | (tree.macros() if tree is not None else set())
+        seeds |= _holders(_macro_named(code, scopes, s, macros), qualified)
+    if not base and not seeds:
+        return base   # no nested namesake anywhere: no family
+    rel = _relations(code)
+    if seeds <= base and not any(not n <= base and (w & base or (m and s in w)) for n, w, m in rel):
+        return base
+    return _closure(base | seeds, (tree.relations() if tree is not None else []) + rel, s)
 
 
-def _class_context(code: str, scopes: Scopes, pos: int) -> bool:
-    """Whether unqualified lookup at `pos` may go through a class's scope: inside a type's block; inside the
-    parameters or body of a function defined with a qualified name (`P::f(...) {`, `Outer<T>::f(...) {`),
-    lambdas in it included; in the base clause of a class defined with a qualified name (`struct P::E : B`); or
-    after a qualified declarator in its statement (`bool P::s_b = ...`, an initializer)."""
-    for r in scopes.regions:
-        if r[0] < pos < r[1]:
-            if r[2] == "type":
-                return True
-            if r[2] == "other" and _QUALIFIED_DEF.search(code, r[5], r[0]):
-                return True
-        elif r[2] == "other" and r[5] <= pos <= r[0]:
-            m = _QUALIFIED_DEF.search(code, r[5], r[0])
-            if m and m.end() <= pos:
-                return True
-    prefix = code[_statement_start(code, pos):pos]
-    return bool(_QUALIFIED_DECL.search(prefix) or _QUALIFIED_TYPE.search(prefix))
-
-
-def _ambiguous(code: str, chain: str, pos: int, scopes: Scopes, usings, others: _Others) -> bool:
-    """Whether the name `chain`, written at `pos`, may name one of `others` instead of the listed class: it
-    resolves to one from where it stands (through the text's `using`s read widely, namespace aliases expanded),
-    the text has a `using` through an alias it does not define, or the name is a trailing part of one's name and
-    lookup there may go through a class's scope (_class_context), which the pattern does not follow. Whatever the
-    pattern cannot decide refuses."""
-    if not others:
+def undecided(code: str, scopes: Scopes, qualified: str, tree) -> bool:
+    """Whether the text is undecided for the listed class (module docstring): its family is not empty, and the
+    text spells a family name, or has a `using namespace` of a name not provably unrelated (a family name, a
+    namespace alias, a namespace that itself holds a `using namespace`)."""
+    fam = family(code, scopes, qualified, tree)
+    if not fam:
         return False
-    spaces, names, undecided = others.wide
-    if undecided:
+    if set(_WORD.findall(code)) & fam:
         return True
-    wide = (spaces + usings[0], names + usings[1])
-    parts = _parts(chain)
-    rooted = re.sub(r"\s+", "", chain).startswith("::")
-    context = None
-    for f in others:
-        if resolves(chain, pos, scopes, f, wide):
-            return True
-        fp = _parts(f)
-        if not rooted and parts and len(fp) > len(parts) and fp[-len(parts):] == parts:
-            if context is None:
-                context = _class_context(code, scopes, pos)
-            if context:
-                return True
-    return False
+    return bool(_open_directives(code, scopes, fam, tree))
+
+
+def _open_directives(code: str, scopes: Scopes, fam: frozenset[str], tree) -> list[re.Match]:
+    """The text's `using namespace` directives of a name not provably unrelated to the family: a family name, a
+    namespace alias (the text's or the tree's), or a namespace that itself holds a `using namespace`."""
+    directives = list(_DIRECTIVE.finditer(code))
+    if not directives or not fam:
+        return []
+    unknown = set(fam) | {m.group(1) for m in _ALIAS.finditer(code)} | _directive_spaces(code, scopes)
+    if tree is not None:
+        unknown |= tree.aliases() | tree.directive_spaces()
+    return [m for m in directives if set(_parts(m.group(1))) & unknown]
+
+
+def _rooted(chain: str) -> bool:
+    return re.sub(r"\s+", "", chain).startswith("::")
 
 
 SLOT = re.compile(r"vf_0x[0-9a-f]+|vf_\d+")   # the slot forms of MEMBER: an override can carry only these
@@ -561,6 +582,12 @@ class Hierarchy:
         self._declared: dict[str, list[str]] = {}   # {name: files that may give a type or namespace that name}
         self._scoped: dict[str, frozenset[str]] = {}
         self._aliases: set[str] = set()   # the names the tree gives a namespace alias (`namespace G = game;`)
+        self._relations: list | None = None   # what carries a family name to another name (_relations)
+        self._keyed: list[str] = []   # the files that may hold a relation
+        self._directive_spaces: set[str] = set()   # namespaces that hold a `using namespace`
+        self._family: dict[str, frozenset[str]] = {}
+        self._macros: set[str] = set()   # the tree's function-like macros
+        self._calls: dict[str, set[str]] = {}   # {an upper-case name called like a macro: the files that do}
 
     def _index(self) -> dict[str, list[str]]:
         if self._where is None:
@@ -578,11 +605,31 @@ class Hierarchy:
                         self._where.setdefault(name, []).append(rel)
                     for name in set(_DECLARED.findall(text)):
                         self._declared.setdefault(name, []).append(rel)
+                    if not any(k in text for k in ("struct", "class", "using", "typedef", "define", "namespace")):
+                        continue
+                    code = strip(text.replace("\r\n", "\n"))
                     if "namespace" in text:
-                        self._aliases.update(a for a, _ in _ALIAS.findall(text))
+                        self._aliases.update(a for a, _ in _ALIAS.findall(code))
                     if "struct" in text or "class" in text:
-                        self._unparsed |= _unparsed(strip(text))
+                        self._unparsed |= _unparsed(code)
+                    self._keyed.append(rel)
+                    if "define" in code:
+                        self._macros.update(_FN_MACRO.findall(code))
+                    for c in _UPPER_CALL.finditer(code):
+                        self._calls.setdefault(c.group(1), set()).add(rel)
         return self._where
+
+    def _scan(self):
+        """The relations and the namespaces that hold a directive, read on first need: only a class with a
+        nested namesake needs them."""
+        if self._relations is None:
+            self._index()
+            self._relations = []
+            for rel in self._keyed:
+                code = strip((self.root / rel).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n"))
+                self._relations += _relations(code)
+                if "using" in code and "namespace" in code and _DIRECTIVE.search(code):
+                    self._directive_spaces |= _directive_spaces(code, Scopes(code))
 
     def aliases(self) -> frozenset[str]:
         """The names the tree gives a namespace alias."""
@@ -590,6 +637,34 @@ class Hierarchy:
         if not isinstance(self._aliases, frozenset):
             self._aliases = frozenset(self._aliases)
         return self._aliases
+
+    def relations(self) -> list:
+        """The tree's relations that carry a family name to other names (_relations)."""
+        self._scan()
+        return self._relations
+
+    def macros(self) -> set[str]:
+        """The tree's function-like macros."""
+        self._index()
+        return self._macros
+
+    def directive_spaces(self) -> set[str]:
+        """The names of the tree's namespaces that hold a `using namespace`."""
+        self._scan()
+        return self._directive_spaces
+
+    def family(self, qualified: str) -> frozenset[str]:
+        """The listed class's family over the tree (module docstring)."""
+        if qualified not in self._family:
+            s = short(qualified)
+            seeds = _holders(self.scoped(s), qualified)
+            for rel in sorted({f for name in self.macros() for f in self._calls.get(name, ())}):
+                code, scopes, _ = self._file(rel)
+                if s in code:
+                    calls = [c for c in _UPPER_CALL.finditer(code) if c.group(1) in self._macros]
+                    seeds |= _holders(_macro_named(code, scopes, s, self._macros, calls), qualified)
+            self._family[qualified] = _closure(seeds, self.relations(), s) if seeds else frozenset()
+        return self._family[qualified]
 
     def scoped(self, name: str) -> frozenset[str]:
         """The full names the tree gives a type, a forward declaration or a namespace whose own name is `name`
@@ -657,10 +732,9 @@ def block_derives(code: str, scopes: Scopes, usings, i: int, q: str, tree: Hiera
         return False
     chain, pos = bases[0]
     if resolves(chain, pos, scopes, q, usings):
-        # a class of q's short name elsewhere in the tree (strictly inside q's scope, else --check fails) may be
-        # what the base names from here
-        return not _conflicts(code, scopes, q) and not _ambiguous(code, chain, pos, scopes, usings,
-                                                                    _others(code, scopes, q, tree))
+        # in a text undecided for q (a nested class of its short name may be what the base names), only a base
+        # written from the global scope
+        return not _conflicts(code, scopes, q) and (_rooted(chain) or not undecided(code, scopes, q, tree))
     if depth <= 1:
         return False
     name = _parts(chain)[-1]
@@ -784,9 +858,9 @@ def _scope_of(code: str, scopes: Scopes, fn: int, o: int) -> int | None:
 
 
 def _variable_ties(code: str, scopes: Scopes, usings, q: str, members: frozenset[str],
-                   others: frozenset[str] = frozenset()) -> dict[int, str]:
-    """{offset: "qualified::member"} of the uses the variable rule would tie, wherever the text is; a type that
-    may name one of `others` (_ambiguous) ties nothing."""
+                   rooted_only: bool = False) -> dict[int, str]:
+    """{offset: "qualified::member"} of the uses the variable rule would tie, wherever the text is; with
+    `rooted_only` (a text undecided for q), only through a type written from the global scope (`::q`)."""
     out: dict[int, str] = {}
     for a in re.finditer(r"\b(\w+)\s*(?:->|\.)\s*(\w+)\b", code):
         var, mem = a.group(1), a.group(2)
@@ -813,7 +887,7 @@ def _variable_ties(code: str, scopes: Scopes, usings, q: str, members: frozenset
             if k in ch:
                 seen.append((o, t))
         if (seen and resolves(seen[-1][1], seen[-1][0], scopes, q, usings)
-                and not _ambiguous(code, seen[-1][1], seen[-1][0], scopes, usings, others)):
+                and (not rooted_only or _rooted(seen[-1][1]))):
             out[a.start(2)] = f"{q}::{mem}"
     return out
 
@@ -822,8 +896,7 @@ def variable_ties(code: str, table: dict[str, frozenset[str]] | None = None,
                   tree: Hierarchy | None = None) -> dict[int, str]:
     """{offset: "qualified::member"} of the uses in `code` (comments and strings already blanked) the variable
     rule would tie in any file, acknowledged or not: what tools/documented_unknowns.py --check pins. `tree` gives
-    the other classes of a listed class's short name (by default the repository's with the default table, else
-    the text's own only)."""
+    a listed class's family (by default the repository's with the default table, else the text's own only)."""
     if tree is None:
         tree = default_hierarchy() if table is None else Hierarchy(None)
     table = default() if table is None else table
@@ -833,7 +906,7 @@ def variable_ties(code: str, table: dict[str, frozenset[str]] | None = None,
     scopes, usings, out = Scopes(code), _usings(code), {}
     for q, members in todo.items():
         if not _clashes(code, scopes, q):
-            out.update(_variable_ties(code, scopes, usings, q, members, _others(code, scopes, q, tree)))
+            out.update(_variable_ties(code, scopes, usings, q, members, undecided(code, scopes, q, tree)))
     return out
 
 
@@ -860,9 +933,10 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
     for q, members in todo.items():
         if _clashes(code, scopes, q):
             continue
-        # another class of the short name, strictly inside q's scope: each name that may stand for it refuses
-        others = _others(code, scopes, q, tree)
-        word = re.compile(r"\b(" + "|".join(map(re.escape, sorted(members))) + r")\b")
+        # a text undecided for q (a nested class of its short name may be named here): only the class's own block
+        # and names written from the global scope tie
+        rooted_only = undecided(code, scopes, q, tree)
+        word =re.compile(r"\b(" + "|".join(map(re.escape, sorted(members))) + r")\b")
         s = re.escape(short(q))
         # the class's own block, its direct declarations only
         for i, r in enumerate(scopes.regions):
@@ -873,12 +947,12 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
         # qualified by the class
         for m in re.finditer(r"(?<![\w:])((?:::\s*)?(?:\w+\s*::\s*)*" + s + r")\s*::\s*(\w+)\b", code):
             if (m.group(2) in members and resolves(m.group(1), m.start(), scopes, q, usings)
-                    and not _ambiguous(code, m.group(1), m.start(), scopes, usings, others)):
+                    and (not rooted_only or _rooted(m.group(1)))):
                 out[m.start(2)] = f"{q}::{m.group(2)}"
         # bare in the body of the class's own function defined out of its block, at namespace scope
         for m in re.finditer(r"(?<![\w:])((?:::\s*)?(?:\w+\s*::\s*)*" + s + r")\s*::\s*~?\w+\s*\(", code):
-            if (scopes.namespaces(m.start()) is None or not resolves(m.group(1), m.start(), scopes, q, usings)
-                    or _ambiguous(code, m.group(1), m.start(), scopes, usings, others)):
+            if (rooted_only or scopes.namespaces(m.start()) is None
+                    or not resolves(m.group(1), m.start(), scopes, q, usings)):
                 continue
             depth, j = 0, m.end() - 1
             for j in range(m.end() - 1, len(code)):
@@ -906,7 +980,7 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str |
                 out[u.start()] = f"{q}::{u.group(1)}"
         # on a plain variable of the class's type, in a file the row acknowledges
         if path is not None:
-            for o, name in _variable_ties(code, scopes, usings, q, members, others).items():
+            for o, name in _variable_ties(code, scopes, usings, q, members, rooted_only).items():
                 if path in uses.get((q, name.rsplit("::", 1)[1]), ()):
                     out.setdefault(o, name)
     return out
@@ -1093,28 +1167,61 @@ def file_problems(rel: str, text: str, rows: list[dict], root: Path | None = Non
             if not resolves(m.group(1), m.start(), scopes, c, ([], [])):
                 out.append(f"{rel}:{line(m.start())}: brings {re.sub(r'[ \t\n]+', '', m.group(1))} into scope "
                            f"(using), which is not plainly {c}: {s} may name it")
-        if not re.search(r"\busing\s+namespace\b", code):
+    return out
+
+
+def undecided_files(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = None) -> dict[str, list[str]]:
+    """{listed class: the sources under SOURCE_DIRS undecided for it} for each class whose family is not empty."""
+    tree = tree or Hierarchy(root)
+    fams = {q: tree.family(q) for q in index(rows)}
+    fams = {q: f for q, f in fams.items() if f}
+    out: dict[str, list[str]] = {q: [] for q in fams}
+    if not fams:
+        return out
+    for d in SOURCE_DIRS:
+        base = root / d
+        if not base.is_dir():
             continue
-        tree = tree if tree is not None else Hierarchy(None)
-        others = _others(code, scopes, c, tree)
-        if not others:
-            continue
-        local = {a.group(1): _parts(a.group(2)) for a in _ALIAS.finditer(code)}
-        for m in re.finditer(r"\busing\s+namespace\s+((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*;", code):
-            parts = _parts(m.group(1))
-            if parts and parts[0] not in local and parts[0] in tree.aliases():
-                out.append(f"{rel}:{line(m.start())}: brings a namespace into scope through an alias defined "
-                           f"elsewhere (using namespace), which may hold another {s} than {c}")
+        for p in sorted(base.rglob("*")):
+            if p.suffix not in SOURCE_SUFFIXES or not p.is_file():
                 continue
-            if parts and parts[0] in local:
-                parts = local[parts[0]] + parts[1:]
-            where = [p for i in scopes.chain(m.start()) if scopes.regions[i][2] == "namespace"
-                     for p in _parts(scopes.regions[i][3])]
-            spots = [where[:k] + parts + [s] for k in range(len(where) + 1)]
-            hit = sorted(f for f in others if _parts(f) in spots)
-            if hit:
-                out.append(f"{rel}:{line(m.start())}: brings {hit[0]} into scope (using namespace), where {s} "
-                           f"names it as well as {c}")
+            code = strip(p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n"))
+            words = set(_WORD.findall(code))
+            for q in fams:
+                if (words & fams[q] or "namespace" in words) and undecided(code, Scopes(code), q, tree):
+                    out[q].append(p.relative_to(root).as_posix())
+    return out
+
+
+def undecided_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = None) -> list[str]:
+    """Each spelling of a listed member's name in a source undecided for its class (module docstring) that the
+    class's own block or a name written from the global scope does not tie: what the old rule refused as a
+    clash, which a person resolves by writing `::Class` or by moving the use out of the holder's reach."""
+    tree = tree or Hierarchy(root)
+    table, acknowledged, out = index(rows), uses_index(rows), []
+    for q, files in sorted(undecided_files(rows, root, tree).items()):
+        members = table[q]
+        word = re.compile(r"\b(" + "|".join(map(re.escape, sorted(members))) + r")\b")
+        for rel in files:
+            code = strip((root / rel).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n"))
+            scopes = Scopes(code)
+            # a directive reaches every text that includes this one, which may not spell a family name itself
+            for m in _open_directives(code, scopes, family(code, scopes, q, tree), tree):
+                out.append(f"{rel}:{code.count(chr(10), 0, m.start()) + 1}: `using namespace` of a name that may "
+                           f"hold or lead to another class of the name {short(q)}, for every file that includes "
+                           f"this one: name the namespace's classes explicitly instead")
+            if not word.search(code):
+                continue
+            tied = spans(code, {q: members}, rel, {k: v for k, v in acknowledged.items() if k[0] == q}, tree)
+            for m in word.finditer(code):
+                k = scopes.innermost(m.start())
+                if (k != -1 and scopes.regions[k][2] == "type" and scopes.full_name(k) not in (None, q)
+                        and _member_decl(code, m)):
+                    continue   # another class's own member, declared in its block: not a use of q's
+                if m.start() not in tied:
+                    out.append(f"{rel}:{code.count(chr(10), 0, m.start()) + 1}: {m.group(1)} here may belong to "
+                               f"another class of the name {short(q)} (the file names {q}'s nested namesake's "
+                               f"holder or a `using namespace`): write the class as ::{q} or move the use")
     return out
 
 
@@ -1171,4 +1278,5 @@ def problems(rows: list[dict] | None = None, root: Path = ROOT) -> list[str]:
     rows = read() if rows is None else rows
     tree = Hierarchy(root)   # one index of the tree for the three passes that read it
     return (row_problems(rows) + source_problems(rows, root) + tree_problems(rows, root, tree)
-            + uses_problems(rows, root, tree) + override_problems(rows, root, tree))
+            + uses_problems(rows, root, tree) + override_problems(rows, root, tree)
+            + undecided_problems(rows, root, tree))

@@ -452,8 +452,9 @@ class Tree(unittest.TestCase):
 
 class QualifiedNames(unittest.TestCase):
     """A row matches its class by qualified name: a class of the same short name strictly inside the row's scope
-    (a nested class, or the reflection generator's namespace spelling of one) is another class, not a clash;
-    every name that may stand for it ties nothing; anything else that shares the name still refuses."""
+    (a nested class, or the reflection generator's namespace spelling of one) is another class, not a clash. A
+    text that spells its holder's family is undecided and ties only the class's own block and `::` names; any
+    other text ties as before; anything else that shares the name still refuses."""
 
     OUTER = {"CActorDef": frozenset({"field_0x68", "vf_0x20"})}
     INNER = {"CCutSceneDef::CActorDef": frozenset({"field_0x68"})}
@@ -480,12 +481,19 @@ class QualifiedNames(unittest.TestCase):
 
     # (a) a nested class of the same short name no longer blocks the row
     def test_a_nested_class_does_not_block_the_row(self):
-        use = "void f(CActorDef* a) { a->field_0x68 = 1; }\n"
+        use = "void f(CActorDef* a) { a->field_0x68 = 1; }\nvoid k() { auto p = &CActorDef::field_0x68; }\n"
+        # a text that does not spell the holder ties as before, with the nested class elsewhere in the tree
         for other in (self.NESTED, self.GENERATED, "namespace CCutSceneDef::CActorDef { int k; }\n"):
-            self.assertEqual(self.ties(self.DEF + other + use),
-                             ["CActorDef::field_0x68", "CActorDef::vf_0x20", "CActorDef::field_0x68"], other)
-        self.assertEqual(self.ties(self.NESTED + "void CActorDef::g() { field_0x68 = 1; }\n"
-                                   "void k() { auto p = &::CActorDef::field_0x68; }"),
+            files = {"include/reflected/CCutSceneDef.h": other}
+            self.assertEqual(self.ties(self.DEF + use, files=files),
+                             ["CActorDef::field_0x68", "CActorDef::vf_0x20", "CActorDef::field_0x68",
+                              "CActorDef::field_0x68"], other)
+            # a text that spells it is undecided: the class's own block only
+            self.assertEqual(self.ties(self.DEF + other + use, files=files),
+                             ["CActorDef::field_0x68", "CActorDef::vf_0x20"], other)
+        # and a name written from the global scope, the one positive case there
+        self.assertEqual(self.ties(self.NESTED + "void k() { auto p = &::CActorDef::field_0x68; }\n"
+                                   "void g(::CActorDef* a) { a->field_0x68 = 1; }"),
                          ["CActorDef::field_0x68", "CActorDef::field_0x68"])
 
     def test_the_check_accepts_the_row_beside_a_nested_class(self):
@@ -496,6 +504,16 @@ class QualifiedNames(unittest.TestCase):
         self.assertEqual(len(got), 1, got)   # the use through a variable is pinned as before
         self.assertTrue(got[0].startswith("src/game/a.cpp:1: a use of CActorDef::field_0x68 through a variable"), got)
         self.assertEqual(self.check(files, [dict(self.ROW, uses="src/game/a.cpp")]), [])
+        with tree(None, dict({self.HEADER: self.DEF}, **files)) as d:
+            self.assertEqual(du.undecided_files([self.ROW], Path(d)),
+                             {"CActorDef": ["src/reflection/k.cpp", "include/reflected/CCutSceneDef.h"]})
+        # a use of the member name in an undecided file is refused unless written from the global scope
+        files["src/game/b.cpp"] = "void CCutSceneDef::h(CActorDef* a) { a->field_0x68 = 1; }\n"
+        got = self.check(files, [dict(self.ROW, uses="src/game/a.cpp")])
+        self.assertEqual(len(got), 1, got)
+        self.assertTrue(got[0].startswith("src/game/b.cpp:1: field_0x68 here may belong to another class"), got)
+        files["src/game/b.cpp"] = "void CCutSceneDef::h(::CActorDef* a) { a->field_0x68 = 1; }\n"
+        self.assertEqual(self.check(files, [dict(self.ROW, uses="src/game/a.cpp src/game/b.cpp")]), [])
         # for a row at the global scope, a class in any namespace is inside its scope as well; a sibling
         # namespace's class beside a namespaced row still clashes (Tree.test_each_kind_of_other_type)
         self.assertEqual(self.check({"src/x.cpp": "namespace game { struct CActorDef {}; struct CActorDef; }\n"}), [])
@@ -513,8 +531,9 @@ class QualifiedNames(unittest.TestCase):
                             "defines a type named CActorDef (CCutSceneDef::v1::CActorDef)"),
                            ("void f() { struct CActorDef {}; }\n", "defines a type named CActorDef (in a body)"),
                            ("void f() { struct CActorDef; }\n", "declares a CActorDef outside the global"),
-                           (self.GENERATED + "using namespace CCutSceneDef;\n", "brings CCutSceneDef::CActorDef into scope"),
-                           (self.GENERATED + "using CCutSceneDef::CActorDef;\n", "brings CCutSceneDef::CActorDef into scope"),
+                           (self.GENERATED + "using namespace CCutSceneDef;\n", "`using namespace` of a name that may"),
+                           (self.GENERATED + "using CCutSceneDef::CActorDef;\n",
+                            "brings CCutSceneDef::CActorDef into scope (using), which is not plainly CActorDef"),
                            ("using CActorDef = int;\n", "aliases the name CActorDef")):
             got = self.check({"src/x.cpp": text})
             self.assertEqual(len(got), 1, (text, got))
@@ -556,7 +575,8 @@ class QualifiedNames(unittest.TestCase):
         self.assertEqual(self.ties(code, self.INNER), [])
         # both rows: the outer variable is the outer class's use only, the nested one is no one's
         both = dict(self.OUTER, **self.INNER)
-        self.assertEqual(self.ties(code, both),
+        self.assertEqual(self.ties(code, both), ["CActorDef::field_0x68", "CActorDef::vf_0x20"])   # undecided
+        self.assertEqual(self.ties(code.replace("a->", "a->x; ::CActorDef* c; c->"), both),
                          ["CActorDef::field_0x68", "CActorDef::vf_0x20", "CActorDef::field_0x68"])
         # the nested row alone, in a text that holds only the nested class
         self.assertEqual(self.ties(self.NESTED + "void g(CCutSceneDef::CActorDef* b) { b->field_0x68 = 1; }",
@@ -570,6 +590,13 @@ class QualifiedNames(unittest.TestCase):
         files = {"src/reflection/k.cpp": self.GENERATED}
         self.assertEqual(self.ties(self.DEF + "namespace CCutSceneDef { " + derived + " }", files=files),
                          ["CActorDef::field_0x68", "CActorDef::vf_0x20"])
+        # in a text undecided for the class (it spells the holder, defined elsewhere), a base written from the
+        # global scope ties, a bare one does not
+        files = {"include/reflected/CCutSceneDef.h": self.NESTED}
+        text = self.DEF + "void CCutSceneDef::h(CCutSceneDef* p);\n" + derived
+        self.assertEqual(self.ties(text, files=files), ["CActorDef::field_0x68", "CActorDef::vf_0x20"])
+        self.assertEqual(self.ties(text.replace(": CActorDef", ": ::CActorDef"), files=files),
+                         ["CActorDef::field_0x68", "CActorDef::vf_0x20", "CActorDef::vf_0x20"])
 
 
 class QualifiedNamesReview(unittest.TestCase):
@@ -590,63 +617,130 @@ class QualifiedNamesReview(unittest.TestCase):
             s = du.spans(code, du.index(rows), focus, du.uses_index(rows), du.Hierarchy(Path(d)))
             return du.problems(rows, Path(d)), [code.count("\n", 0, o) + 1 for o in sorted(s)]
 
-    def test_a1_a_member_of_a_class_template_defined_out_of_line(self):
-        got = self.run_on({"include/Outer.h": self.OUTER_T, "src/x.cpp":
-                           "template<class T> void Outer<T>::f(CActorDef* p) { auto m = &CActorDef::field_0x68; }\n"},
-                          "src/x.cpp")
-        self.assertEqual(got, ([], []))
+    # Each review fixture (2026-12-08, rounds 1 and 2): (files, the `uses` of field_0x68, the file looked at).
+    # Every one names the nested class or another class of the name somewhere C++ lookup reaches; the rule must
+    # refuse it (a --check problem) or tie nothing there.
+    HOLDER = "struct CCutSceneDef {\n  struct CActorDef { bool field_0x68; };\n"
+    GAME = {"include/game/G.h": "namespace game { struct CActorDef { bool field_0x68; }; }\n"}
+    ATTACKS = {
+        # round 1
+        "A1 member of a class template, out of line": ({"include/Outer.h": OUTER_T, "src/x.cpp":
+            "template<class T> void Outer<T>::f(CActorDef* p) { auto m = &CActorDef::field_0x68; }\n"}, "", "src/x.cpp"),
+        "A1b the same through a variable, file listed": ({"include/Outer.h": OUTER_T, "src/x.cpp":
+            "template<class T> void Outer<T>::f(CActorDef* p) { p->field_0x68 = 1; }\n"}, "src/x.cpp", "src/x.cpp"),
+        "A2 using-declaration through a namespace alias": (dict(GAME, **{"src/y.cpp":
+            "namespace G = game;\nnamespace other {\nusing G::CActorDef;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n"}),
+            "", "src/y.cpp"),
+        "A2c using-declaration of another namespace's class": (dict(GAME, **{"src/y.cpp":
+            "namespace other {\nusing game::CActorDef;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n"}), "", "src/y.cpp"),
+        "A2b using namespace through an alias": ({"src/y.cpp":
+            "namespace other {\nnamespace inner { struct CActorDef { bool field_0x68; }; }\n"
+            "namespace I = inner;\nusing namespace I;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n"}, "", "src/y.cpp"),
+        "A3 base clause of a class defined with a qualified name": ({
+            "include/CCutSceneDef.h": "struct CCutSceneDef { struct CActorDef; struct E; };\n",
+            "include/CCutSceneDef_A.h": "struct CCutSceneDef::CActorDef { virtual void vf_0x20(); };\n",
+            "src/e.cpp": "struct CCutSceneDef::E : CActorDef {\n"
+                         "    // Documented unknown (CActorDef::vf_0x20): empty.\n    void vf_0x20() override;\n};\n"},
+            "", "src/e.cpp"),
+        "A4 initializer of a static member": ({"include/CCutSceneDef.h": HOLDER + "  static bool s_b;\n};\n",
+            "src/s.cpp": "bool CCutSceneDef::s_b = sizeof(CActorDef::field_0x68) == 1;\n"}, "", "src/s.cpp"),
+        "C1 out-of-line member of the holder": ({"include/CCutSceneDef.h": HOLDER + "  void f(CActorDef* p);\n};\n",
+            "src/x.cpp": "void CCutSceneDef::f(CActorDef* p) { p->field_0x68 = 1; auto m = &CActorDef::field_0x68; }\n"},
+            "src/x.cpp", "src/x.cpp"),
+        "C2 out-of-line member of a class derived from the holder": ({
+            "include/CCutSceneDef.h": HOLDER + "};\nstruct D : CCutSceneDef { void g(); };\n",
+            "src/x.cpp": "void D::g() { auto m = &CActorDef::field_0x68; }\n"}, "", "src/x.cpp"),
+        "C4 the nested class derives from the listed one": ({
+            "include/CCutSceneDef.h": "struct CCutSceneDef {\n  struct CActorDef : ::CActorDef { };\n};\n",
+            "src/e.cpp": "struct E : CCutSceneDef::CActorDef {\n    // Documented unknown (CActorDef::vf_0x20): x.\n"
+                         "    void vf_0x20() override;\n};\n"}, "", "src/e.cpp"),
+        "C5 base of the nested name inside a class derived from the holder": ({
+            "include/CCutSceneDef.h": "struct CCutSceneDef {\n  struct CActorDef { virtual void vf_0x20(); };\n};\n",
+            "src/e.cpp": "struct D : CCutSceneDef {\n  struct E : CActorDef {\n    // Documented unknown (CActorDef::vf_0x20): x.\n"
+                         "    void vf_0x20() override;\n  };\n};\n"}, "", "src/e.cpp"),
+        "C6 inline namespace": ({"src/x.cpp": "namespace N { inline namespace v1 { struct CActorDef { bool field_0x68; }; } }\n"},
+                                "", "src/x.cpp"),
+        "C7 using namespace in a namespace": ({"src/y.cpp":
+            "namespace other {\nnamespace inner { struct CActorDef { bool field_0x68; }; }\n"
+            "using namespace inner;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n"}, "", "src/y.cpp"),
+        "C8 a nested class made by a macro": ({"include/CCutSceneDef.h": "#define NEST(n) struct n { bool field_0x68; };\n"
+            "struct CCutSceneDef {\n  NEST(CActorDef)\n  void g(CActorDef* a) { a->field_0x68 = 1; }\n};\n"},
+            "include/CCutSceneDef.h", "include/CCutSceneDef.h"),
+        "C10 a namespace's class, used inside it": (dict(GAME, **{"src/y.cpp":
+            "namespace game { namespace sub { void f(CActorDef* a) { a->field_0x68 = 1; } } }\n"}), "src/y.cpp", "src/y.cpp"),
+        # round 2
+        "B1 nested template qualifier": ({"include/A.h": "template<class T> struct A {\n  struct CActorDef { bool field_0x68; };\n"
+            "  template<class U> struct B { void f(); };\n};\n", "src/x.cpp":
+            "template<class T> template<class U> void A<T>::B<U>::f() { auto m = &CActorDef::field_0x68; }\n"}, "", "src/x.cpp"),
+        "B1b template argument with parentheses": ({"include/A.h": "template<int N> struct Outer {\n"
+            "  struct CActorDef { bool field_0x68; };\n  void f();\n};\n", "src/x.cpp":
+            "template<> void Outer<sizeof(int)>::f() { auto m = &CActorDef::field_0x68; }\n"}, "", "src/x.cpp"),
+        "B2 using-declaration through an alias in a body": (dict(GAME, **{"src/y.cpp":
+            "namespace G = game;\nvoid f() { using G::CActorDef; auto m = &CActorDef::field_0x68; }\n"}), "", "src/y.cpp"),
+        "B2b using-declaration in a class body": ({"include/game/G.h":
+            "namespace game { struct Base { struct CActorDef { bool field_0x68; }; }; }\n", "src/y.cpp":
+            "struct D : game::Base { using game::Base::CActorDef; void g() { auto m = &CActorDef::field_0x68; } };\n"},
+            "", "src/y.cpp"),
+        "B3 alias of an alias, using namespace": ({"src/y.cpp": "namespace other {\nnamespace inner { struct CActorDef "
+            "{ bool field_0x68; }; }\nnamespace I = inner;\nnamespace J = I;\nusing namespace J;\n"
+            "void f() { auto m = &CActorDef::field_0x68; }\n}\n"}, "", "src/y.cpp"),
+        "B3b alias of an alias, using-declaration": (dict(GAME, **{"src/y.cpp": "namespace G = game;\nnamespace H = G;\n"
+            "namespace other { using H::CActorDef; void f() { auto m = &CActorDef::field_0x68; } }\n"}), "", "src/y.cpp"),
+        "B3c alias of an alias across files": ({"include/al.h": "namespace other { namespace inner { struct CActorDef "
+            "{ bool field_0x68; }; }\nnamespace I = inner; }\n", "src/y.cpp":
+            "namespace other {\nnamespace J = I;\nusing namespace J;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n"},
+            "", "src/y.cpp"),
+        "B4 base clause over lines": ({"include/CCutSceneDef.h": "struct CCutSceneDef { struct CActorDef; struct E; };\n",
+            "include/CCutSceneDef_A.h": "struct CCutSceneDef::CActorDef { virtual void vf_0x20(); };\n",
+            "src/e.cpp": "struct CCutSceneDef::E final\n    : public\n      CActorDef\n{\n"
+                         "    // Documented unknown (CActorDef::vf_0x20): empty.\n    void vf_0x20() override;\n};\n"},
+            "", "src/e.cpp"),
+        "B4b out-of-line nested class with an alignas head": ({"include/CCutSceneDef.h": HOLDER + "  struct E;\n};\n",
+            "src/e.cpp": "struct alignas(8) CCutSceneDef::E {\n  void g() { auto m = &CActorDef::field_0x68; }\n};\n"},
+            "", "src/e.cpp"),
+        "B5 in-class initializers": ({"include/CCutSceneDef.h": HOLDER + "  static constexpr int s = "
+            "sizeof(CActorDef::field_0x68);\n  int d = sizeof(CActorDef::field_0x68);\n};\n"}, "", "include/CCutSceneDef.h"),
+        "B6 static array member": ({"include/CCutSceneDef.h": HOLDER + "  static int s_a[2];\n};\n",
+            "src/s.cpp": "int CCutSceneDef::s_a[2] = { 0, sizeof(CActorDef::field_0x68) };\n"}, "", "src/s.cpp"),
+        "B6b static member initialized by a lambda": ({"include/CCutSceneDef.h": HOLDER + "  static int (*s_f)();\n};\n",
+            "src/s.cpp": "int (*CCutSceneDef::s_f)() = []() { return int(sizeof(CActorDef::field_0x68)); };\n"},
+            "", "src/s.cpp"),
+        "B7 return type outside, parameters inside": ({"include/CCutSceneDef.h": HOLDER + "  ::CActorDef* Get(CActorDef* p);\n};\n",
+            "src/g.cpp": "CActorDef* CCutSceneDef::Get(CActorDef* p) { p->field_0x68 = 1; return nullptr; }\n"
+                         "decltype(CActorDef::field_0x68) h();\n"}, "src/g.cpp", "src/g.cpp"),
+        "B8 trailing return type": ({"include/CCutSceneDef.h": HOLDER + "  auto Get() -> decltype(CActorDef::field_0x68);\n};\n",
+            "src/g.cpp": "auto CCutSceneDef::Get() -> decltype(CActorDef::field_0x68) { return 0; }\n"}, "", "src/g.cpp"),
+        # round 3: the holder reached by another name, in a file that never spells it
+        "D1 a class derived from the holder, in another file": ({"include/CCutSceneDef.h": HOLDER + "};\n",
+            "include/D.h": "struct D : CCutSceneDef { void f(); };\n",
+            "src/d.cpp": "void D::f() { CActorDef x; x.field_0x68 = 1; }\n"}, "src/d.cpp", "src/d.cpp"),
+        "D2 a typedef of the holder": ({"include/CCutSceneDef.h": HOLDER + "  void f();\n};\ntypedef CCutSceneDef CS;\n",
+            "src/d.cpp": "void CS::f() { CActorDef x; x.field_0x68 = 1; }\n"}, "src/d.cpp", "src/d.cpp"),
+        "D3 a using alias of the holder": ({"include/CCutSceneDef.h": HOLDER + "  void f();\n};\nusing CS = CCutSceneDef;\n",
+            "src/d.cpp": "void CS::f() { CActorDef x; x.field_0x68 = 1; }\n"}, "src/d.cpp", "src/d.cpp"),
+        "D4 a macro that names the holder": ({"include/CCutSceneDef.h": HOLDER + "  void f();\n};\n#define IN_CS(f) void CCutSceneDef::f()\n",
+            "src/d.cpp": "IN_CS(f) { CActorDef x; x.field_0x68 = 1; }\n"}, "src/d.cpp", "src/d.cpp"),
+    }
 
-    def test_a1b_through_a_variable_in_a_file_already_listed(self):
-        rows = [dict(self.ROWS[0], uses="src/x.cpp"), self.ROWS[1]]
-        got = self.run_on({"include/Outer.h": self.OUTER_T, "src/x.cpp":
-                           "void g(CActorDef* a) { a->field_0x68 = 1; }\n"
-                           "template<class T> void Outer<T>::f(CActorDef* p) { p->field_0x68 = 1; }\n"},
-                          "src/x.cpp", rows)
-        self.assertEqual(got, ([], [1]))   # the free function's use only
+    def test_every_review_fixture_refuses_or_ties_nothing(self):
+        for name, (files, uses, focus) in self.ATTACKS.items():
+            rows = [dict(self.ROWS[0], uses=uses), self.ROWS[1]]
+            problems, lines = self.run_on(files, focus, rows)
+            self.assertTrue(problems or not lines, (name, problems, lines))
+            # and nothing in the focus file is tied but the listed class's own lines (none of these is in it)
+            self.assertEqual(lines, [], name)
 
-    def test_a2_a_using_declaration_through_a_namespace_alias(self):
-        game = {"include/game/G.h": "namespace game { struct CActorDef { bool field_0x68; }; }\n"}
-        for text in ("namespace G = game;\nnamespace other {\nusing G::CActorDef;\n"
-                     "void f() { auto m = &CActorDef::field_0x68; }\n}\n",
-                     "namespace other {\nusing game::CActorDef;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n"):
-            problems, lines = self.run_on(dict(game, **{"src/y.cpp": text}), "src/y.cpp")
-            self.assertEqual(lines, [], text)
-            self.assertEqual(len(problems), 1, problems)
-            self.assertIn("into scope (using), which is not plainly CActorDef", problems[0])
-        # a using-declaration of the listed class itself is no problem
-        self.assertEqual(self.run_on({"src/y.cpp": "namespace other { using ::CActorDef; }\n"}, "src/y.cpp"), ([], []))
+    def test_the_rooted_name_is_the_one_positive_case(self):   # round 1, C3
+        files = {"include/CCutSceneDef.h": self.HOLDER + "  void g(::CActorDef* a) { a->field_0x68 = 1; }\n};\n"}
+        rows = [dict(self.ROWS[0], uses="include/CCutSceneDef.h"), self.ROWS[1]]
+        self.assertEqual(self.run_on(files, "include/CCutSceneDef.h", rows), ([], [3]))
 
-    def test_a2b_a_using_directive_through_a_namespace_alias(self):
-        text = ("namespace other {\nnamespace inner { struct CActorDef { bool field_0x68; }; }\n"
-                "namespace I = inner;\nusing namespace I;\nvoid f() { auto m = &CActorDef::field_0x68; }\n}\n")
-        problems, lines = self.run_on({"src/y.cpp": text}, "src/y.cpp")
-        self.assertEqual(lines, [])
-        self.assertEqual(len(problems), 1, problems)
-        self.assertIn("src/y.cpp:4: brings other::inner::CActorDef into scope (using namespace)", problems[0])
-        # an alias the text does not define: what it brings in is not known, so the check refuses
-        problems, lines = self.run_on({"src/a.h": "namespace inner { struct CActorDef {}; }\nnamespace I = inner;\n",
-                                       "src/y.cpp": "using namespace I;\nvoid f() { auto m = &CActorDef::field_0x68; }\n"},
-                                      "src/y.cpp")
-        self.assertEqual(lines, [])
-        self.assertTrue(any("through an alias defined elsewhere" in p for p in problems), problems)
-
-    def test_a3_the_base_clause_of_a_class_defined_with_a_qualified_name(self):
-        files = {"include/CCutSceneDef.h": "struct CCutSceneDef { struct CActorDef; struct E; };\n",
-                 "include/CCutSceneDef_A.h": "struct CCutSceneDef::CActorDef { virtual void vf_0x20(); };\n",
-                 "src/e.cpp": "struct CCutSceneDef::E : CActorDef {\n"
-                              "    // Documented unknown (CActorDef::vf_0x20): empty.\n    void vf_0x20() override;\n};\n"}
-        self.assertEqual(self.run_on(files, "src/e.cpp"), ([], []))
-        # control: the same class at namespace scope derives from the listed class, and its override ties
-        files["src/e.cpp"] = files["src/e.cpp"].replace("struct CCutSceneDef::E", "struct E")
-        self.assertEqual(self.run_on(files, "src/e.cpp"), ([], [3]))
-
-    def test_a4_the_initializer_of_a_qualified_declarator(self):
-        files = {"include/CCutSceneDef.h": "struct CCutSceneDef {\n  struct CActorDef { bool field_0x68; };\n"
-                                           "  static bool s_b;\n};\n",
-                 "src/s.cpp": "bool CCutSceneDef::s_b = sizeof(CActorDef::field_0x68) == 1;\n"}
-        self.assertEqual(self.run_on(files, "src/s.cpp"), ([], []))
-        files["src/s.cpp"] = "bool s_b = sizeof(CActorDef::field_0x68) == 1;\n"   # control: namespace scope ties
-        self.assertEqual(self.run_on(files, "src/s.cpp"), ([], [1]))
+    def test_without_the_holder_in_reach_it_ties_as_before(self):   # controls of D1 to D4
+        for name in ("D1", "D2", "D3", "D4"):
+            files, uses, focus = next(v for k, v in self.ATTACKS.items() if k.startswith(name))
+            files = dict(files, **{focus: "void f() { CActorDef x; x.field_0x68 = 1; }\n"})
+            rows = [dict(self.ROWS[0], uses=uses), self.ROWS[1]]
+            self.assertEqual(self.run_on(files, focus, rows), ([], [1]), name)
 
 
 class Tool(unittest.TestCase):
