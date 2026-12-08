@@ -5258,7 +5258,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd440c,36,fn_7100fd440c,unknown,audio?,O
 0x7100fd4430,276,fn_7100fd4430,unknown,audio?,O
 0x7100fd4544,2164,fn_7100fd4544,unknown,audio?,U
-0x7100fd4db8,1000,fn_7100fd4db8,unknown,audio?,U
+0x7100fd4db8,1000,fn_7100fd4db8,unknown,audio?,O
 0x7100fd51a0,424,fn_7100fd51a0,unknown,audio?,O
 0x7100fd5348,380,fn_7100fd5348,unknown,audio?,O
 0x7100fd54c4,1484,fn_7100fd54c4,unknown,audio?,U

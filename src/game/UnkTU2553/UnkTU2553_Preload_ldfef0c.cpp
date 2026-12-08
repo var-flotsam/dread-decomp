@@ -8,6 +8,7 @@
 #include "game/CWeaponMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkSphereEntry.h"
 #include "game/UnkSphereList.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2739.h"
@@ -27,11 +28,6 @@ struct UnkComponent_ldfef0c {
     UnkActor_ldfef0c* owner;  // 0x30
 };
 static_assert(__builtin_offsetof(UnkComponent_ldfef0c, owner) == 0x30, "UnkComponent_ldfef0c layout");
-
-struct UnkSphereEntry {
-    u8 pad_0x0[0x10];
-    UnkComponent_ldfef0c* component;
-};
 
 struct UnkSoundPlayer_ldfef0c {
     u8 pad_0x0[0x1270];
@@ -56,7 +52,7 @@ void fn_7100dfef0c(UnkGameManager* self) {
 
     UnkSphereList* list = fn_7100ac73b0();
     for (UnkSphereEntry **it = list->data, **end = it + list->count; it != end; ++it) {
-        UnkComponent_ldfef0c* found = (*it)->component;
+        UnkComponent_ldfef0c* found = reinterpret_cast<UnkComponent_ldfef0c*>((*it)->object);
         UnkComponent_ldfef0c* component =
             fn_710009d50c(found->GetClass(), reinterpret_cast<const base::reflection::CType*>(fn_71010c23d0()))
                 ? found

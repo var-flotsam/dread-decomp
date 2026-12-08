@@ -1,7 +1,7 @@
 // CChozoCommanderAIComponent unit: stops the owner's helpers, sends the owner's animation the id table's +0x1d78
 // action (mode 2) on its own and again when the player has an animation, pokes the current camera controller and
 // runs fn_7100232c68 on every sentence-sphere movement component. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CWeaponMovement.h"

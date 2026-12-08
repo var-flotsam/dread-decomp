@@ -1,7 +1,7 @@
 // UnkTU1176 unit (CCentralUnitComponent): drains the player's central unit energy items, then resets the
 // owner's energy effects, sends its class a request and notifies the active ability and the owner's
 // +0x2b0 component. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/CModelUpdaterComponent.h"

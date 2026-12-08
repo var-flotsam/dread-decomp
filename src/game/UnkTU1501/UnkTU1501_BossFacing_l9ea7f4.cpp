@@ -4,9 +4,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkTU1501.h"
 #include "types.h"
-
-__attribute__((visibility("hidden"))) extern u8 g_unk_7172740ff0;
 
 struct UnkReflObj_l9ea7f4 {
     virtual const base::reflection::CType* GetClass();
