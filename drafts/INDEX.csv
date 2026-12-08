@@ -246,16 +246,16 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100175fd8,1360,drafts/game/UnkTU210/fn_7100175fd8.cpp,operations,21.3,267,lean-r2kh,loop counter: ours strength-reduces i to i*4 (end=count<<2); original keeps i with lsl and 32-bit cmp; 2 insns
 0x7100176528,1316,drafts/game/UnkTU210/fn_7100176528.cpp,operations,24.6,237,lean-r2kh,loop induction: original keeps i and reloads indices[i] per use with madd idx*12; ours strength-reduces to a b
 0x7100176a4c,1404,drafts/game/UnkTU210/fn_7100176a4c.cpp,operations,18.5,280,lean-r2kh,loop IV: LSR makes an i*4 IV vs count*4 for every loop form tried (u32/s32/u64/u16; <; !=; do-while; quads[i]
-0x7100176fc8,1356,drafts/game/UnkTU210/UnkTU210_Billboards_l176fc8.cpp,operations,55.8,150,lean-d,same instruction count; loop keeps a byte-offset IV against count*4 where the original keeps i (cmp w); prolog
+0x7100176fc8,1356,drafts/game/UnkTU210/UnkTU210_Billboards_l176fc8.cpp,registers or order,97.6,8,lean-d,loop IV fixed (countdown exit beside i); 8 insns order in width/height; symbolic proof fails (v0 at sinf)
 0x7100177514,1316,drafts/game/UnkTU210/fn_7100177514.cpp,operations,46.8,172,lean-r2kh,loop induction: original keeps u32 counter i (lsl each pass) and count in w20; ours strength-reduces to byte o
 0x7100177a38,1372,drafts/game/UnkTU210/fn_7100177a38.cpp,operations,12.2,300,lean-r2kh,loop counter: original keeps i (lsl; 32-bit cmp vs count in a register); ours strength-reduces to i*4; best dr
 0x7100177f94,1332,drafts/game/UnkTU210/fn_7100177f94.cpp,operations,45.6,178,lean-r2kh,loop induction: original keeps i unscaled (lsl per use) with count in a saved reg; ours scales i by 4
 0x71001784c8,1280,drafts/game/UnkTU210/fn_71001784c8.cpp,operations,26.5,235,lean-r2kh,loop IV: LSR uses a byte-offset IV where the original keeps i (int/u32/!= all same); width/height registers sw
 0x71001789c8,1484,drafts/game/UnkTU210/fn_71001789c8.cpp,operations,50.7,182,lean-r2kh,loop IV: s32 i<count keeps i but guard is cmp/b.lt not cbz; !=/u32-count forms give cbz but strength-reduce i
 0x7100178f94,1344,drafts/game/UnkTU210/fn_7100178f94.cpp,operations,40.2,201,lean-r2kh,same insn count; loop IV: original keeps i (lsl x;i;#2 per iteration; cmp w count;w i+1); ours strength-reduce
-0x71001794d4,1352,drafts/game/UnkTU210/UnkTU210_BuildQuads_l1794d4.cpp,operations,21.4,265,lean-d,338 vs 341 insns; field load order/spills before sinf/cosf differ; loop body unseen
+0x71001794d4,1352,drafts/game/UnkTU210/UnkTU210_BuildQuads_l1794d4.cpp,operations,17.1,280,lean-d,loop IV fixed (countdown exit beside i; cmp w and lsl as original); preamble float loads/spills differ
 0x7100179a1c,1460,drafts/game/UnkTU210/fn_7100179a1c.cpp,operations,36.2,233,lean-r2kh,loop counter: original widens i to 64-bit but keeps a 32-bit cmp; natural u32/s32 loops strength-reduce to i*4
-0x7100179fd0,1324,drafts/game/UnkTU210/UnkTU210_Billboards_l179fd0.cpp,operations,38.1,205,lean-d,same instruction count; hoisted UV-rotation and flag-scale computations scheduled differently; loop register a
+0x7100179fd0,1324,drafts/game/UnkTU210/UnkTU210_Billboards_l179fd0.cpp,registers or order,87.0,43,lean-d,loop IV fixed (countdown exit beside i); hoisted UV and flag-scale constants scheduled differently
 0x710017a4fc,1336,drafts/game/UnkTU210/fn_710017a4fc.cpp,operations,21.9,248,lean-r2kh,pre-loop load/spill order (sizeA split; angle early); loop: original reloads per-iteration pointers and index
 0x710017aa34,1452,drafts/game/UnkTU210/fn_710017aa34.cpp,operations,13.5,313,lean-r2kh,loop counter: ours strength-reduces i to i*4 vs original i with 32-bit cmp and i<<2 (one spill short; frame 0x
 0x710017afe0,1320,drafts/game/UnkTU210/fn_710017afe0.cpp,operations,24.8,248,lean-r2kh,loop IV: orig keeps i and shifts it each pass; ours strength-reduces to a byte offset (shifts all registers);
@@ -265,7 +265,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710017c4dc,1312,drafts/game/UnkTU210/fn_710017c4dc.cpp,operations,22.6,251,lean-r2kh,pre-sinf load schedule and spill slots differ (sizeA spilled vs kept; scaleX/Y slots swapped); 7-8 insns short
 0x710017c9fc,1456,drafts/game/UnkTU210/fn_710017c9fc.cpp,operations,37.6,227,lean-r2kh,loop counter: original widens i to 64-bit but keeps a 32-bit cmp (i<<2 per use); u32/s32 with < or != all stre
 0x710017cfac,1320,drafts/game/UnkTU210/fn_710017cfac.cpp,operations,36.4,210,lean-r2kh,loop IV: orig keeps i and shifts it each pass; ours strength-reduces to a byte offset (shifts all registers);
-0x710017d4d4,1332,drafts/game/UnkTU210/UnkTU210_BuildQuads_l17d4d4.cpp,operations,22.1,259,lean-d,333 vs 335 insns; which fields stay in callee-saved regs vs spill before sinf/cosf differs (size_a.x kept; not
+0x710017d4d4,1332,drafts/game/UnkTU210/UnkTU210_BuildQuads_l17d4d4.cpp,operations,21.3,262,lean-d,loop IV fixed (countdown exit beside i); which preamble floats stay in callee-saved regs vs spill differs
 0x710017da08,1424,drafts/game/UnkTU210/fn_710017da08.cpp,operations,65.2,124,lean-r2kh,loop shape fixed by u32 i with a signed (s32) index into indices (as an int-indexed accessor would give); rest
 0x710017df98,1300,drafts/game/UnkTU210/fn_710017df98.cpp,operations,28.8,228,lean-r2kh,vertex color stores and index reloads: aliasing/types of the vertex buffer fields
 0x710017e4ac,1312,drafts/game/UnkTU210/fn_710017e4ac.cpp,operations,22.3,252,lean-r2kh,load/spill order before sinf (sizeA split; angle position); loop still 9 insns short; draft is attempt 4 (22%)
@@ -282,19 +282,19 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100181eb0,1360,drafts/game/UnkTU210/fn_7100181eb0.cpp,operations,44.1,187,lean-r2kh,loop IV strength-reduced (i*4 vs i; quad+0x48 base); UV offset fadd(s*-0.5;..) folded to fsub and CSEd (3 fewe
 0x7100182400,1316,drafts/game/UnkTU210/fn_7100182400.cpp,operations,46.8,172,lean-r2kh,original keeps one more callee-saved register (x27; frame 0x100 vs 0xf0) so the whole function shifts; loop in
 0x7100182924,1404,drafts/game/UnkTU210/fn_7100182924.cpp,operations,18.5,280,lean-r2kh,same loop IV blocker as 7100176a4c (LSR i*4 vs count*4; original keeps i; 32-bit exit compare); rest of the bo
-0x7100182ea0,1356,drafts/game/UnkTU210/UnkTU210_Billboards_l182ea0.cpp,operations,55.8,150,lean-d,same instruction count; loop keeps a byte-offset IV against count*4 where the original keeps i (cmp w); plus h
+0x7100182ea0,1356,drafts/game/UnkTU210/UnkTU210_Billboards_l182ea0.cpp,registers or order,97.6,8,lean-d,loop IV fixed (countdown exit beside i); 8 insns order in width/height; symbolic proof fails (v0 at sinf)
 0x71001833ec,1316,drafts/game/UnkTU210/fn_71001833ec.cpp,operations,22.8,253,lean-r2kh,loop IV strength-reduced to byte offset (orig keeps i; cmp w); orig reloads indices[i] after float stores; UV
 0x7100183910,1372,drafts/game/UnkTU210/fn_7100183910.cpp,operations,11.7,296,lean-r2kh,loop keeps i and i*4 apart in original (one more spill); scheduling of size sums
-0x7100183e6c,1332,drafts/game/UnkTU210/UnkTU210_BuildQuads_l183e6c.cpp,operations,45.5,181,lean-d,333 vs 334 insns: loop counter strength-reduced to a byte offset (i*4; limit count<<2) where the original keep
+0x7100183e6c,1332,drafts/game/UnkTU210/UnkTU210_BuildQuads_l183e6c.cpp,registers or order,97.6,8,lean-d,loop IV fixed (countdown exit beside i); 8 insns order in width/height; symbolic proof fails (v0 at sinf)
 0x71001843a0,1280,drafts/game/UnkTU210/fn_71001843a0.cpp,operations,30.6,219,lean-r2kh,loop body: 19 fewer insns; store/reload order of quad vertex writes and loop counter form
 0x71001848a0,1408,drafts/game/UnkTU210/fn_71001848a0.cpp,operations,19.6,276,lean-r2kh,loop induction (i and i*4 kept apart; 0x140 spilled) and texture offsets: original adds s*-0.5 and c*-0.5 wher
-0x7100184e20,1360,drafts/game/UnkTU210/UnkTU210_BuildQuads_l184e20.cpp,operations,22.1,264,lean-d,loop induction: ours strength-reduces particles[i] to a byte offset with end=count*4 and keeps the vertex-buff
+0x7100184e20,1360,drafts/game/UnkTU210/UnkTU210_BuildQuads_l184e20.cpp,registers or order,97.6,8,lean-d,loop IV fixed (countdown exit beside i); 8 insns order in width/height; symbolic proof fails (v0 at sinf)
 0x7100185370,1304,drafts/game/UnkTU210/fn_7100185370.cpp,operations,38.0,202,lean-r2kh,loop counter form (LSR byte-offset IV vs original i) shifts all registers
 0x7100185888,1380,drafts/game/UnkTU210/fn_7100185888.cpp,operations,58.6,143,lean-r2kh,loop: original has cbz guard and 32-bit exit compare on a 64-bit i; s32 i < s32 count gives b.lt guard and 64-
 0x7100185dec,1340,drafts/game/UnkTU210/fn_7100185dec.cpp,operations,55.5,149,lean-r2kh,same insn count; loop IV: original keeps i (lsl per iteration; cmp w count); ours strength-reduces to byte off
 0x7100186328,1288,drafts/game/UnkTU210/fn_7100186328.cpp,operations,1.2,317,lean-r2kh,loop shape and schedule: original keeps index IV and reloads; colour stored per field to v3..v0; uv fadd forms
 0x7100186830,1376,drafts/game/UnkTU210/fn_7100186830.cpp,operations,20.0,275,lean-r2kh,loop IV: original keeps i (32-bit compare) and recomputes i*4; ours strength-reduces to i*4
-0x7100186d90,1328,drafts/game/UnkTU210/UnkTU210_Billboards_l186d90.cpp,operations,66.0,113,lean-d,loop induction: ours compares i*4 against count*4 (lsl of count); original keeps a 32-bit counter plus a quad
+0x7100186d90,1328,drafts/game/UnkTU210/UnkTU210_Billboards_l186d90.cpp,registers or order,97.6,8,lean-d,loop IV fixed (countdown exit beside i); 8 insns order in width/height; symbolic proof fails (v0 at sinf)
 0x71001872c0,1288,drafts/game/UnkTU210/fn_71001872c0.cpp,operations,49.4,163,lean-r2kh,same length; loop IV is a byte offset (orig: i counter; 32-bit cmp; cbz guard); some pre-loop scheduling; vert
 0x71001877c8,1344,drafts/game/UnkTU210/fn_71001877c8.cpp,operations,20.8,264,lean-r2kh,loop IV strength-reduced to byte offset (original keeps i and i*4 in callee-saved regs); which shifts spills (
 0x7100187d08,1304,drafts/game/UnkTU210/fn_7100187d08.cpp,operations,57.1,140,lean-r2kh,loop counter form: LSR picks a byte-offset IV where the original keeps i (try int i < u32 count)
@@ -311,10 +311,10 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710018b5a8,1364,drafts/game/UnkTU210/fn_710018b5a8.cpp,operations,15.2,287,lean-r2kh,loop counter strength-reduced to i*4 (original keeps i; lsl; 32-bit cmp); so fewer spills and a smaller frame
 0x710018bafc,1248,drafts/game/UnkTU210/fn_710018bafc.cpp,control flow,34.0,204,lean-r2kh,signed loop counter adds a count<1 check; colour copied word by word in the original; loop induction and float
 0x710018bfdc,1260,drafts/game/UnkTU210/fn_710018bfdc.cpp,operations,24.8,233,lean-r2kh,loop aliasing: original reloads index/uvScales per iteration but not count; pos stores interleaved; uv csel vs
-0x710018c4c8,1352,drafts/game/UnkTU210/UnkTU210_Billboards_l18c4c8.cpp,operations,9.7,305,lean-d,frame 0x120 vs 0x110; 3 extra insns; opcodes 79.8% in order; spills differ; diff past prologue not visible
+0x710018c4c8,1352,drafts/game/UnkTU210/UnkTU210_Billboards_l18c4c8.cpp,operations,19.2,272,lean-d,loop IV fixed (countdown exit beside i); frame now matches; preamble spills of per-particle call differ
 0x710018ca10,1248,drafts/game/UnkTU210/fn_710018ca10.cpp,operations,25.6,225,lean-r2kh,original's vertex stores alias everything (corners; positions; index and the indices pointer reload after each
 0x710018cef0,1248,drafts/game/UnkTU210/fn_710018cef0.cpp,operations,23.7,236,lean-r2kh,original reloads the particle index and copies colour word by word after the position stores (stores look char
-0x710018d3d0,1324,drafts/game/UnkTU210/UnkTU210_Billboards_l18d3d0.cpp,operations,11.4,293,lean-d,frame 0x110 vs 0x100; 2 fewer insns; original spills more (default pointers; uv/size products); diff beyond th
+0x710018d3d0,1324,drafts/game/UnkTU210/UnkTU210_Billboards_l18d3d0.cpp,operations,11.4,293,lean-d,loop IV fixed (countdown exit beside i); original spills more (default pointers; uv/size products)
 0x710018d8fc,1212,drafts/game/UnkTU210/fn_710018d8fc.cpp,operations,19.5,241,lean-r2kh,loop memory aliasing: original reloads emitter pointers per particle; 297/303 insns (may_alias vertex 300)
 0x710018ddb8,1232,drafts/game/UnkTU210/fn_710018ddb8.cpp,control flow,24.4,232,lean-r2kh,colour pick compiles to a branch (original csel over an unconditional madd) and the loop rotates; float schedu
 0x710018e288,1320,drafts/game/UnkTU210/fn_710018e288.cpp,operations,13.2,286,lean-r2kh,loop IV: orig keeps i plus i<<2 (one more GPR; 0x110 frame); register allocation of hoisted size products vs U
@@ -537,7 +537,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710032366c,884,drafts/game/CAbilityOpticCamouflage/fn_710032366c.cpp,operations,5.0,207,lean-r2kg,original saves one more callee-saved reg (x25; hoisted 0.1f bits in the EMMY loop); everything after the prolo
 0x7100327d20,812,drafts/game/CAbilityShinespark/CAbilityShinespark_Ctor_l327d20.cpp,registers or order,99.0,2,lean-nt1k-b,two zero stores of state[1] (0x4f8/0x500) swapped
 0x710032995c,1560,drafts/game/CAbilityShinespark/fn_710032995c.cpp,control flow,13.6,336,sib-cloud-1,opcodes 99.4% same order but state 4/5 test merged (and/ccmp) where original keeps cmp 5 / cmp 4 separate; shi
-0x710032a3b4,504,drafts/game/CAbilityShinespark/CAbilityShinespark_Reset_l32a3b4.cpp,match,100.0,0,lean-f,matches; held: 8 unchecked relocations over the ceiling (guard and static of inline template helper refl_GetEnumZero s_value; two instances); needs a ceiling raise
 0x710032a5ac,1324,drafts/game/CAbilityShinespark/fn_710032a5ac.cpp,control flow,16.6,272,lean-fam0a,direction tests: last component of each alternative compiles to cset/and instead of branches; half-extent and
 0x710032b448,2120,drafts/game/CAbilityShinespark/fn_710032b448.cpp,control flow,12.3,451,sib-cloud-a,extra d10 spill and byte-counter loop setup differ in prologue (shifts everything); opcodes 88% in order
 0x710032bd6c,660,drafts/game/CAbilityShinespark/fn_710032bd6c.cpp,operations,83.6,27,lean-r2kh,query constructor store order and final point update scheduling (z before y)
@@ -548,7 +547,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710032f35c,368,drafts/game/CAbilityShinespark/CAbilityShinespark_Turn_l32f35c.cpp,operations,91.3,8,lean-f,angle-tolerance compare materializes +0.001 before -0.001 (swapped s2/s3); clamp fcsel operands swapped (ls vs
 0x710032f678,408,drafts/game/CAbilityShinespark/fn_710032f678.cpp,operations,21.6,76,lean-oc1,limit selection: original selects addresses (add+csel) for three limits and the high limit by value after the
 0x710033003c,1576,drafts/game/CAbilityShinespark/fn_710033003c.cpp,calls,17.1,325,lean-r2kh,two extra calls (likely the hit-list destructor emitted twice); structure and layouts drafted; later diff unse
-0x7100330664,588,drafts/game/CAbilityShinespark/CAbilityShinespark_Release_l330664.cpp,match,100.0,0,lean-g,matches; held: check.py needs its reloc ceiling raised (13 unresolved GOT references to the guards and statics of the inline GameManagerIdTable() and UnkAll_SpitSend()); not raised in this run
 0x71003308b0,776,drafts/game/CAbilityShinespark/fn_71003308b0.cpp,operations,71.6,55,lean-r2kh,float local and request mode swap stack slots (0x1c/0x18); register swaps in the bag lookup; later lines unsee
 0x7100335858,648,drafts/game/CAbilitySonar/fn_7100335858.cpp,operations,49.7,81,lean-fam0a,fn_71003356ac call: original leaves x0 unloaded (its self param is unused; needs UnkNoArg in its definition);
 0x7100335b58,864,drafts/game/CAbilitySonar/fn_7100335b58.cpp,operations,86.6,29,lean-sib4,pulse loop: original iterates by byte count from the count field (end computed once); comparator stored after
@@ -714,7 +712,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710043f048,2436,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043f048.cpp,calls,0.0,1,pilot14s,only a skeleton written: 2.4KB function with no reference (grab description copy; transform build; weak-link r
 0x710043f9cc,824,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043f9cc.cpp,operations,39.8,119,lean-r2ki,original moves the grabbed actor's position as 32-bit integer words (ldr/stp w; fmov for the arithmetic); ours
 0x710043fd04,672,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043fd04.cpp,operations,19.6,133,lean-r2ki,kind-12 path with +0x6d0 <= 0: original duplicates the player-table load (index w1 sxtw); ours merges it with
-0x7100444378,404,drafts/game/CChozoCommanderZeroLaserAttack/CChozoCommanderZeroLaserAttack_Start_l444378.cpp,match,100.0,0,lean-e,matches; held: needs a relocation-ceiling raise (10 unresolved: the inline statics UnkAll_SpitSend and UnkNone_SpitSend s_value and their guards)
 0x710044450c,456,drafts/game/CChozoCommanderZeroLaserAttack/CChozoCommanderZeroLaserAttack_Aim_l44450c.cpp,operations,81.6,21,lean-f,g_unk_7101649670/688 should be hidden (PC-relative) not GOT; rest is store scheduling of the params block
 0x71004469b4,2348,drafts/game/CChozoCommanderZeroLaserGroundedAttack/fn_71004469b4.cpp,calls,4.9,553,sib-cloud-a,calls 44 vs 45; opcodes 73% in order; frame/slots now match; item-lookup prefix and control-flow order differ
 0x71004482d0,352,drafts/game/CChozoCommanderZeroLaserGroundedAttack/fn_71004482d0.cpp,control flow,72.2,23,lean-sib2,failure path of fn_7100b8fa7c rematerializes 0 in s8; block layout of the shared return differs
@@ -722,7 +719,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710044a790,856,drafts/game/behaviortree/CHyperDashAttackAction/CHyperDashAttackAction_Launch_l44a790.cpp,match,100.0,0,lean-i,matches; held: 8 unchecked relocations over the ceiling (UnkAll_SpitSend/UnkNone_SpitSend local statics and guards)
 0x710044aae8,820,drafts/game/behaviortree/CHyperDashAttackAction/CHyperDashAttackAction_Aim_l44aae8.cpp,operations,27.3,147,lean-i,owner x kept in an int register (ldr w21/fmov) in original; 2 instructions short; rest shifts; scheduling of d
 0x710044ae1c,580,drafts/game/behaviortree/CHyperDashAttackAction/CHyperDashAttackAction_Dash_l44ae1c.cpp,operations,5.3,137,lean-e,extra callee-saved x23 shifts stack by 0x10 (opcodes 93.6% same order); effect block store order
-0x710044b264,588,drafts/game/behaviortree/CHyperDashAttackAction/CHyperDashAttackAction_Event_l44b264.cpp,match,100.0,0,lean-e,matches; held: needs a relocation-ceiling raise (10 unresolved: the inline statics UnkAll_SpitSend and UnkNone_SpitSend s_value and their guards)
 0x710044ede8,1096,drafts/game/CChozoCommanderAIComponent/fn_710044ede8.cpp,operations,17.2,174,pilot14s,constructor with large inline pool/state init; layout and store order of inlined members unresolved; vtable lo
 0x710044ff4c,172,drafts/game/CChozoCommanderAIComponent/fn_710044ff4c.cpp,operations,7.0,34,lean-fam0a,store grouping: original bases the state stores at +0x15cf8 and +0x15ebc (both set before the call); likely a; any-kind test (RULES 11; 2026-12-03): fail; it writes a byte that the original leaves unwritten before a call; not to be promoted unchanged
 0x7100450084,524,drafts/game/CChozoCommanderAIComponent/fn_7100450084.cpp,operations,94.7,7,lean-fam0a,tail: original loads the handle (+0x15f20) before storing the link's context/callback; so no pre-indexed load;
@@ -1370,7 +1366,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71007fe49c,540,drafts/game/CAreaFXComponent/fn_71007fe49c.cpp,operations,0.7,123,lean-fam0a,rect result copies: original keeps the sret result in x21-x24 and makes two stack copies before fn_71007ff210;
 0x71007fe794,988,drafts/game/CAreaFXComponent/fn_71007fe794.cpp,registers or order,93.9,15,lean-r2kh,owner reload for pos hoisted into the angle-computing path; track null test scheduled before the state==4 comp
 0x71007feb70,812,drafts/game/CAreaFXComponent/fn_71007feb70.cpp,operations,36.3,129,lean-r2kh,hit-path stores: original keeps the dead z store and reloads self->owner after it (pos store aliases); query v
-0x7100801344,472,drafts/game/CAreaFXComponent/CAreaFXComponent_Spawn_l801344.cpp,match,100.0,0,lean-e,matches; held: needs a relocation-ceiling raise (5 unresolved: the inline static GameManagerIdTable s_table and its guard)
 0x710080151c,1520,drafts/game/CAreaFXComponent/fn_710080151c.cpp,operations,76.3,90,pilot14o,stack slots of outline and point swapped (sp+0x58 vs 0x48); self/layer registers swapped; counter store order
 0x7100801b78,1068,drafts/game/CAreaFXComponent/fn_7100801b78.cpp,registers or order,88.0,32,sib-cloud-b,an extra phi for the movement pointer after the owner checks (bitcast between fn_71010d0e38's param type and t
 0x7100802244,428,drafts/game/CAreaFXComponent/fn_7100802244.cpp,calls,1.7,105,lean-r2kf,Clang threads the null-animation path through the scope constructor (one extra ctor call; &scope kept in x21);
@@ -1541,7 +1536,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710092a3ac,1932,drafts/game/CMeleeComponent/CMeleeComponent_Perform_l92a3ac.cpp,calls,4.1,337,lean-w5-20261205,calls 42 vs 50: the two id-table send sites (0x968/0x948) merge; losing their separate guard blocks and 5 stac
 0x710092ab38,1464,drafts/game/CMeleeComponent/fn_710092ab38.cpp,control flow,6.3,335,lean-r2ki,block layout: action-id join and string-pool GOT load placed differently from the first branch on; rest unchec
 0x710092b68c,108,drafts/game/CMeleeComponent/CMeleeComponent_AnyOwnerFlag_l92b68c.cpp,conditions,59.3,11,lean-nt400,loop counter kept as byte count (lsl #3; subs 8) and register choice; KIND conditions
-0x710092b738,568,drafts/game/CMeleeComponent/CMeleeComponent_Attack_l92b738.cpp,match,100.0,0,lean-g,matches; held: check.py needs its reloc ceiling raised (10 unresolved GOT references to the guard and static of the inline GameManagerIdTable()); not raised in this run
 0x710092e5c0,636,drafts/game/CMeleeComponent/CMeleeComponent_InSector_l92e5c0.cpp,conditions,88.7,18,lean-nt1k-b,b.lt vs b.mi on the < 0 tests (write as !(x >= 0)); registers in the mirror block
 0x710092fc8c,872,drafts/game/CMeleeComponent/fn_710092fc8c.cpp,control flow,5.4,206,lean-r2kc,original keeps the two damage-request paths (life amount / item 1000) separate up to the +0x60 store; ours mer
 0x71009304b8,532,drafts/game/CMeleeComponent/fn_71009304b8.cpp,control flow,10.6,118,lean-r2kc,original keeps the to-handle's old-value release unfolded (reload+Delete) and holds both handle pointers in x2
