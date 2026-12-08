@@ -7,6 +7,8 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkFXEffectEntry_l153c6c;
+struct UnkFXEffectList_l153c6c;
 struct UnkFXComponent_ovb51;
 struct UnkFXList_l1579c8;
 void fn_71011579c8(UnkFXList_l1579c8* self, u32 capacity);  // Grows the list to `capacity` (fn_71011579c8.cpp).
@@ -38,3 +40,4 @@ void fn_710115351c(UnkFXComponent_b0052* component);
 void fn_710115399c(UnkFXComponent_ovb51* self, void* item, f32 value);
 void* fn_7101156c6c(char* array, void* it);
 void fn_710115649c(void* p);
+void fn_7101157dbc(UnkFXEffectList_l153c6c* self, UnkFXEffectEntry_l153c6c* entry);

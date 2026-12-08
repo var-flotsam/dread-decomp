@@ -1,5 +1,5 @@
 // A method of the unit of base::file::nx::CDeviceNX: counts a use on the file object `*handle` names,
-// builds the full path of its path string and creates that directory, then commits the save data.
+// builds the full path of its path string, creates that directory and commits the save data.
 // Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -30,12 +30,12 @@ s32 fn_710002dedc(UnkDevice_710002dedc* self, UnkDeviceFile_710002dedc** handle)
     void* table = &self->table;
     ++(*handle)->use_count;
     base::global::CRntString full = fn_710002df80(table, (*handle)->path);
-    s32 result = nn::fs::CreateDirectory(full.data ? full.data : g_empty_text);
-    s32 ret = 0x7fffffff;
-    if (result == 0) {
-        s32 committed = nn::fs::CommitSaveData("savedata");
-        if (!(result | committed))
-            ret = 0;
-    }
+    s32 created = nn::fs::CreateDirectory(full.data ? full.data : g_empty_text);
+    s32 committed = created;
+    if (created == 0)
+        committed = nn::fs::CommitSaveData("savedata");
+    s32 ret = 0;
+    if (created != 0 || committed != 0)
+        ret = 0x7fffffff;
     return ret;
 }

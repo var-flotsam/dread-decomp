@@ -30,6 +30,21 @@ struct UnkKiStrikeTarget_l436004 {
         reinterpret_cast<void (*)(UnkKiStrikeTarget_l436004*, Transform*, UnkXformChange_l436004*)>(
             vtable[0x118 / 8])(this, &transform, &change);
     }
+
+    // Transform::SetAngle written on the actor, then reported as an angle change.
+    void Turn(const base::math::Vector3& v) {
+        Transform* xf = &transform;
+        if ((transform.flags & 0xc) == 8) {
+            transform.scale = fn_7100076cec(xf);
+            transform.flags |= 4;
+        }
+        transform.angle = v;
+        transform.flags = (transform.flags & ~8u) | 2;
+        UnkXformChange_l436004 change;
+        change.kind = 2;
+        reinterpret_cast<void (*)(UnkKiStrikeTarget_l436004*, Transform*, UnkXformChange_l436004*)>(
+            vtable[0x118 / 8])(this, xf, &change);
+    }
 };
 static_assert(__builtin_offsetof(UnkKiStrikeTarget_l436004, transform.flags) == 0x90, "layout");
 static_assert(__builtin_offsetof(UnkKiStrikeTarget_l436004, turned) == 0x3c0, "layout");
@@ -71,7 +86,6 @@ void fn_7100436004(UnkKiStrike_l436004* self) {
 
     f32 side = OwnerMatrix_l436004(self).m[2];
     target = TargetOf_l436004(self);
-    target->transform.SetAngle(base::math::Vector3(0.0f, side > 0.0f ? -1.5707964f : 1.5707964f, 0.0f));
-    target->Commit(2);
+    target->Turn(base::math::Vector3(0.0f, side > 0.0f ? -1.5707964f : 1.5707964f, 0.0f));
     target->turned = true;
 }

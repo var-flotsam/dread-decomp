@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBlackboard.h"
+#include "game/CEmmyGrabSamusAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -32,7 +33,6 @@ using base::reflection::CClass;
 
 void fn_7100ddbabc(UnkUnit2547* self, u32 state, f32 value);
 void fn_710116a150(void* self, CStrId* id);
-extern CStrId g_unk_71726de5c8 __attribute__((visibility("hidden")));
 // The blackboard property holding the grab's kind.
 extern char g_unk_71726debe0[];
 

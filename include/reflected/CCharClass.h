@@ -22,6 +22,6 @@ public:
     static void refl_Destroy(void* obj);
     struct refl_Description;
     ~CCharClass() override;
-    u8 pad_0xd0[0x98];
+    alignas(8) u8 pad_0xd0[0x98];
 };
 static_assert(sizeof(CCharClass) == 0x168, "CCharClass size");

@@ -1,6 +1,6 @@
 // Unit 40: drops the lookup table a holder keeps, loads the one at `path` and keeps its name.
 // Names and layouts are placeholders.
-#include "base/HeapBuffer.h"
+#include "base/IBuffer.h"
 #include "base/UnkResKey.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/res/CRes.h"  // g_unk_7101d67758: the lookup tables' resource type
