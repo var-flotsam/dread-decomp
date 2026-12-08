@@ -4,6 +4,7 @@
 #include "types.h"
 #include "base/math/Vector3.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/CSluggerSpitAttack.h"
 #include "game/UnkTU54.h"
 
 #include <math.h>
@@ -21,8 +22,6 @@ struct UnkSluggerSpitAttack {
     UnkSpitTunables* field_0x28;
 };
 
-extern base::math::CVector3D g_unk_7172707b90;
-
 inline bool IsNear(const f32& value, const f32& target) {
     return value + 0.001f >= target && value - 0.001f <= target;
 }
@@ -31,6 +30,7 @@ inline base::math::Vector3 Rotate(const base::math::Vector3& axis, const base::m
     return fn_710007a450((void*)&axis, dir);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71006c20cc(UnkSluggerSpitAttack* self, const base::math::Vector3* dir, base::math::CVector3D* outDir,
                    f32* outAngle, f32* outA, f32* outB) {
     base::math::Vector3 side = Rotate(base::math::Vector3(0.0f, 0.0f, 1.0f), dir);
