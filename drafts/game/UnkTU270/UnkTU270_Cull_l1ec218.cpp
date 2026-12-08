@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU302.h"
 #include "types.h"
 
 struct UnkTreeNode_l1eaca8;
@@ -13,7 +14,6 @@ struct UnkFrustum_ovb0254;
 struct UnkKeyed_ovb0254;
 struct UnkSlots;
 
-void fn_710021273c(base::global::CRntVector<UnkTreeNode_l1eaca8>* self);
 void fn_71001ec09c(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view, UnkPoolEntry_ovb0254** out1, UnkNoArg, void** out2, UnkNoArg,
                    u32* count1, u32* count2);
 void fn_71001ea860(s32 left, s32 right, UnkKeyed_ovb0254** items);
