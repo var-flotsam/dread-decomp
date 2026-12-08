@@ -4,6 +4,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CPowerBombMovement.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -18,9 +19,8 @@ using base::reflection::ReflectedObject;
 struct UnkMorphBallMovement_laae780;
 void fn_710094bfe8(UnkMorphBallMovement_laae780* movement, const CVector3D* pos, const CVector2D* scale);
 
-// The twelve points around the bomb (offsets before its rotation) and the scales the morph ball is
-// pushed with from each, on the two kinds of ground.
-__attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164b6f8[12];
+// The scales the morph ball is pushed with from each of the twelve points around the bomb
+// (game/CPowerBombMovement.h), on the two kinds of ground.
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b788[12];
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b7e8[12];
 
