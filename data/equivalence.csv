@@ -357,6 +357,7 @@ address,digest,verdict,rules,detail
 0x7100551470,a2:3a73c7e99b495c9f4eeadbf95f0f5c54,behaves,11,8 of 8 mutants rejected; similarity 28.3%; control; mutants 19 made; 8 tried; 8 rejected; 0 unjudged; 1 same c
 0x7100551e4c,a2:fffe50fe61a05937af1bfa5db7472e00,behaves,11,8 of 8 mutants rejected; similarity 56.2%; operations; mutants 17 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100551f0c,a2:fcd7594b54cabdf461684bbf876c64d1,behaves,11,8 of 9 mutants rejected; similarity 75.0%; operations; mutants 22 made; 9 tried; 8 rejected; 1 unjudged; 0 sam
+0x7100552a34,a2:f0201d7ce3120798ae9266b0601558ba,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100556c00,a2:1404d7df7915919247c976929b600052,behaves,11,8 of 8 mutants rejected; similarity 60.0%; operations; mutants 50 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100558838,a2:64b925c32b71cb20596c22e51ddd5bd5,tested,11,tested (symbolic proof refused: live-out: into the block at +0xfc: the original's v0 holds a value no register
 0x710055b444,a2:fc086e3cb5ab7c5e82af9681a5a36cf5,behaves,11,8 of 8 mutants rejected; similarity 12.2%; control; mutants 13 made; 8 tried; 8 rejected; 0 unjudged; 0 same c

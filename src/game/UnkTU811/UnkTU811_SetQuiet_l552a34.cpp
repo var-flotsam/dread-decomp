@@ -15,6 +15,7 @@ struct UnkEmmyAI_l552a34 {
 };
 static_assert(__builtin_offsetof(UnkEmmyAI_l552a34, field_0x29eec) == 0x29eec, "layout");
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100552a34(UnkEmmyAI_l552a34* self, bool value, bool force) {
     if (!force && self->field_0x14c35 == value)
         return;
