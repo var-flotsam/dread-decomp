@@ -1,7 +1,7 @@
 // CChozoCommanderHypersparkAttack's unit: on an event of kind 1 with a fixed id, turns the owner toward the
 // actor it acts against, plays one of two actions by whether it now faces that way, and drops the weak
 // handle at +0x90 after unlinking +0x78 from its target. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"

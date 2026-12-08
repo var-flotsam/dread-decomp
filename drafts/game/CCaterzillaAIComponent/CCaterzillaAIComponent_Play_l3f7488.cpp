@@ -2,7 +2,7 @@
 // sends the owner's animation component one of two actions by the flag; without it, the speed (time over
 // the duration at +0x14720) is stored first. Names and layouts are placeholders.
 #include "game_s2/UnkParams.h"
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "types.h"
 
 struct UnkCaterzillaOwner_l3f7488 {

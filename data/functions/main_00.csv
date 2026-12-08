@@ -1346,7 +1346,7 @@ address,size,name,name_source,subsystem,status
 0x7100065efc,16,fn_7100065efc,unknown,engine/base?,O
 0x7100065f0c,68,fn_7100065f0c,unknown,engine/base?,O
 0x7100065f50,152,fn_7100065f50,unknown,engine/base?,U
-0x7100065fe8,740,fn_7100065fe8,unknown,engine/base?,U
+0x7100065fe8,740,fn_7100065fe8,unknown,engine/base?,O
 0x71000662cc,12,base::global::CLut::refl_Equals,reflection,engine/base,O
 0x71000662d8,8,base::global::CLut::refl_Hash,reflection,engine/base,O
 0x71000662e0,12,base::global::CLut::refl_TypeOf,reflection,engine/base,O
