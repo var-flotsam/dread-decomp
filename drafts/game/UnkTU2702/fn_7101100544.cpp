@@ -1,7 +1,7 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): warns that a blockable attack is coming: plays the effect
 // the owner's CCharClassTryToLaunchBlockableAttackWarningTrack names (or "blockableattackwarning") and the
 // blockable-attack audio preset. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
@@ -48,7 +48,7 @@ struct UnkAI_l100544 {
 struct UnkPresetSound_l100544 {
     CStrId type;
     CFilePathStrId path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkPresetSound_l100544() : type(g_empty_str_id), path(g_empty_file_path_id), resource(nullptr) {}
 

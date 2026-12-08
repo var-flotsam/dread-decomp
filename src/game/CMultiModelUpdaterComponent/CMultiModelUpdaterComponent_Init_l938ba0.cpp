@@ -1,7 +1,7 @@
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): builds a model map value from
 // a name, a file path and a counted resource; its last word starts at zero. Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkModelValue_b0119.h"
@@ -14,14 +14,14 @@ using base::global::CStrId;
 
 // A counted reference to the loaded resource (as UnkResRef, base/UnkResKey.h).
 struct UnkModelResRef_l938ba0 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkModelResRef_l938ba0() : ptr(nullptr) {}
-    void Set(UnkCountedResource* p) {
+    void Set(base::core::CAsset* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -53,7 +53,7 @@ static inline void InitEmptyPath(CFilePathStrId* id) {
 }
 
 void fn_7100938ba0(UnkModelValue_b0119* self, const CStrId* name, const CFilePathStrId* path,
-                   UnkCountedResource* resource) {
+                   base::core::CAsset* resource) {
     UnkModel_l938ba0* model = reinterpret_cast<UnkModel_l938ba0*>(self);
     InitEmptyStrId(&model->name);
     InitEmptyPath(&model->path);

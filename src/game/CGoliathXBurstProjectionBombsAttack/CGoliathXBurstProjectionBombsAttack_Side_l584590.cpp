@@ -2,7 +2,7 @@
 // CGoliathXAIComponent, the target in front of the owner (or, by a 30% chance, behind it the first time)
 // selects one id; otherwise the other. Names and layouts are placeholders.
 #include <stdlib.h>
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

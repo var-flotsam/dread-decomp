@@ -1,7 +1,7 @@
 // CLightManager unit (tools/tu_map.py): the light manager's set-up. Registers the manager for the
 // "lightsdef" type, then creates its pools of directional, omni, spot and segment light objects up
 // front (128, 256, 128 and 128 of them). Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -45,13 +45,13 @@ struct UnkSpotLightMap;
 struct UnkLightMap;
 struct UnkSegmentLightMap;
 
-UnkDirLightBase* fn_71008ebca8(UnkDirLightMap* map, UnkCountedResource* resource, UnkDirLightObject** out,
+UnkDirLightBase* fn_71008ebca8(UnkDirLightMap* map, base::core::CAsset* resource, UnkDirLightObject** out,
                                const void* arg);
-UnkLightBase* fn_71008f2444(UnkLightMap* map, UnkCountedResource* resource, UnkLightObject** out,
+UnkLightBase* fn_71008f2444(UnkLightMap* map, base::core::CAsset* resource, UnkLightObject** out,
                             const void* arg);
-UnkSpotLightBase* fn_71008fa8f8(UnkSpotLightMap* map, UnkCountedResource* resource, UnkSpotLightObject** out,
+UnkSpotLightBase* fn_71008fa8f8(UnkSpotLightMap* map, base::core::CAsset* resource, UnkSpotLightObject** out,
                                 const void* arg);
-UnkSegmentLightBase* fn_71008f5084(UnkSegmentLightMap* map, UnkCountedResource* resource,
+UnkSegmentLightBase* fn_71008f5084(UnkSegmentLightMap* map, base::core::CAsset* resource,
                                    UnkSegmentLightObject** out, const void* arg);
 
 // The light manager (0x198 bytes): a pair of light lists for each kind, the first filled here.
@@ -101,7 +101,7 @@ struct UnkLightsDefRegistration {
 // Creates a light object of one kind in the render manager's pool (with no resource) and puts it on
 // the default layer.
 template <class Light, class Base, class Map>
-static inline Light* NewLight(Base* (*create)(Map*, UnkCountedResource*, Light**, const void*)) {
+static inline Light* NewLight(Base* (*create)(Map*, base::core::CAsset*, Light**, const void*)) {
     UnkRenderManager* renderer = g_unk_7101d47300;
     Light* light = nullptr;
     create(reinterpret_cast<Map*>(renderer->field_0x218), nullptr, &light, &g_empty_str_id);

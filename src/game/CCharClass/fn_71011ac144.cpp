@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/UnkAssetResRef.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CFilePathStrId.h"
@@ -24,16 +24,16 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 // An action set: a counted resource with its name at +0x58.
-struct UnkActionSet_l1ac144 : UnkCountedResource {
+struct UnkActionSet_l1ac144 : base::core::CAsset {
     CStrId name;  // 0x58
 };
 
 // Points `slot` at `p`, taking a reference to it and dropping the old one.
-static inline void Assign(UnkCountedResource*& slot, UnkCountedResource* p) {
+static inline void Assign(base::core::CAsset*& slot, base::core::CAsset* p) {
     if (slot != p) {
         if (p)
             ++p->ref_count;
-        UnkCountedResource* old = slot;
+        base::core::CAsset* old = slot;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         slot = p;
@@ -49,13 +49,13 @@ struct UnkActionSetIds_l1ac144 {
 };
 
 static inline UnkAssetResRef Resolve(UnkRegistry_7100d92158* registry, const UnkActionSetIds_l1ac144& ids) {
-    return MakeResourceFromRegistryFactory(registry, reinterpret_cast<const UnkStrIdPathPair*>(&ids), true, nullptr);
+    return MakeResourceFromRegistryFactory(registry, reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
 }
 
 // The resource as an action set (a new reference), or none when it is not one.
 static inline UnkAssetResRef AsActionSet(const UnkAssetResRef& found) {
     UnkAssetResRef set;
-    UnkCountedResource* res = found.ptr;
+    base::core::CAsset* res = found.ptr;
     if (res && fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(res)->refl_GetDynamicClass(), fn_7100b8bbf4()))
         Assign(set.ptr, res);
     return set;
@@ -64,14 +64,14 @@ static inline UnkAssetResRef AsActionSet(const UnkAssetResRef& found) {
 struct UnkCharClass_l1ac144 {
     u8 pad_0x0[0xd0];
     UnkCountedRefArrays_l2a6d38 action_sets;  // 0xd0
-    UnkCountedResource* timeline;             // 0xf8
+    base::core::CAsset* timeline;             // 0xf8
 
-    void AddActionSet(const CStrId& name, UnkCountedResource* set) {
+    void AddActionSet(const CStrId& name, base::core::CAsset* set) {
         UnkCountedRefArrays_l2a6d38& d = action_sets;
         if (d.count == d.capacity)
             fn_71002a6d38(&d, d.count + d.step);
         new (&d.keys[d.count]) CStrId(name);
-        UnkCountedResource*& slot = d.values[d.count].ptr;
+        base::core::CAsset*& slot = d.values[d.count].ptr;
         slot = nullptr;
         Assign(slot, set);
         ++d.count;

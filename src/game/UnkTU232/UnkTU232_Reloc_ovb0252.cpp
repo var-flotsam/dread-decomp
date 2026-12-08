@@ -1,6 +1,6 @@
 // Unit 232 (data/tu_map.csv, no reliable name): the release of a resource block with its two counted
 // resources: the header's pointers turn into offsets from it. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "types.h"
 
 typedef u64 UnkAliasU64_b0252;
@@ -14,14 +14,14 @@ struct UnkRelocHeader_b0252 {
 };
 
 struct UnkResourceRef_b0252 {
-    UnkCountedResource* p;
+    base::core::CAsset* p;
     ~UnkResourceRef_b0252() {
-        UnkCountedResource* r = p;
+        base::core::CAsset* r = p;
         if (r && --r->ref_count == 0)
             fn_710001737c(r);
     }
     void Reset() {
-        UnkCountedResource* r = p;
+        base::core::CAsset* r = p;
         if (r) {
             if (--r->ref_count == 0)
                 fn_710001737c(r);

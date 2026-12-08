@@ -3,7 +3,7 @@
 // Grows both to a new capacity. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -13,21 +13,21 @@ using base::global::CStrId;
 
 // A counted reference to a resource; assigning one takes the new reference before dropping the old.
 struct UnkResHandle_l1d7e18 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkResHandle_l1d7e18() : ptr(nullptr) {}
     UnkResHandle_l1d7e18& operator=(const UnkResHandle_l1d7e18& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (p)
             ++p->ref_count;
-        UnkCountedResource* old = ptr;
+        base::core::CAsset* old = ptr;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         ptr = p;
         return *this;
     }
     ~UnkResHandle_l1d7e18() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }

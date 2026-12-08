@@ -1145,7 +1145,7 @@ address,size,name,name_source,subsystem,status
 0x7100436004,636,fn_7100436004,unknown,game/ai?,U
 0x7100436280,4,fn_7100436280,unknown,game/ai?,O
 0x7100436284,804,fn_7100436284,unknown,game/ai?,U
-0x71004365a8,536,fn_71004365a8,unknown,game/ai?,U
+0x71004365a8,536,fn_71004365a8,unknown,game/ai?,O
 0x71004367c0,500,fn_71004367c0,unknown,game/ai?,U
 0x71004369b4,432,CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition,inferred,game/ai?,O
 0x7100436b64,24,fn_7100436b64,unknown,game/ai?,O
@@ -1262,7 +1262,7 @@ address,size,name,name_source,subsystem,status
 0x710043c5c8,100,CChozoCommanderTriComboAttack_Reset,inferred,game/ai?,O
 0x710043c62c,4,fn_710043c62c,unknown,game/ai?,O
 0x710043c630,4,fn_710043c630,unknown,game/ai?,O
-0x710043c634,648,fn_710043c634,unknown,game/ai?,U
+0x710043c634,648,fn_710043c634,unknown,game/ai?,O
 0x710043c8bc,28,fn_710043c8bc,unknown,game/ai?,O
 0x710043c8d8,144,fn_710043c8d8,unknown,game/ai?,O
 0x710043c968,136,fn_710043c968,unknown,game/ai?,O
@@ -2119,7 +2119,7 @@ address,size,name,name_source,subsystem,status
 0x7100466b80,248,fn_7100466b80,unknown,game/ai?,U
 0x7100466c78,220,fn_7100466c78,unknown,game/ai?,O
 0x7100466d54,644,fn_7100466d54,unknown,game/ai?,U
-0x7100466fd8,720,fn_7100466fd8,unknown,game/ai?,U
+0x7100466fd8,720,fn_7100466fd8,unknown,game/ai?,O
 0x71004672a8,560,fn_71004672a8,unknown,game/ai?,U
 0x71004674d8,684,fn_71004674d8,unknown,game/ai?,U
 0x7100467784,28,fn_7100467784,unknown,game/ai?,O

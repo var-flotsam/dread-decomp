@@ -8,7 +8,6 @@
 #include <new>
 
 #include "../../CMinimapData/UnkStrIdIterBeginEnd_A6_b75.h"
-#include "base/UnkCountedResource.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -61,13 +60,13 @@ struct UnkSoundPathId_b0038 {
 struct UnkSoundIdResource_b0038 {
     CStrId id;
     UnkSoundPathId_b0038 path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkSoundIdResource_b0038(const UnkSoundIdResource_b0038& other)
         : id(other.id), path(other.path), resource(nullptr) {
-        if (UnkCountedResource* r = other.resource) {
+        if (base::core::CAsset* r = other.resource) {
             ++r->ref_count;
-            if (UnkCountedResource* old = resource) {
+            if (base::core::CAsset* old = resource) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }
@@ -210,9 +209,9 @@ void fn_7101029d40(UnkSoundIdTable_b0038* self, const UnkSoundIdTable_b0038* oth
         if (&g_file_path_pool->empty != dst->path.data)
             ++dst->path.data->ref_count;
         dst->resource = nullptr;
-        if (UnkCountedResource* r = src->resource) {
+        if (base::core::CAsset* r = src->resource) {
             ++r->ref_count;
-            if (UnkCountedResource* old = dst->resource) {
+            if (base::core::CAsset* old = dst->resource) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }

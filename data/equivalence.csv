@@ -322,6 +322,7 @@ address,digest,verdict,rules,detail
 0x71004e490c,a2:094bdcd1d22dbdf4a853d1c9c2434681,behaves,11,8 of 8 mutants rejected; similarity 30.7%; control; mutants 63 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
 0x71004e78b8,a2:861fd65daedf871c1280b4bab4afcabe,behaves,11,8 of 8 mutants rejected; similarity 96.6%; operations; mutants 23 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x71004ea104,a2:4695dbff5726bdc0be54e0162e9bc04a,tested,11,tested (symbolic proof refused: events: the block at +0xa4; the stores before call or barrier 1: the stores di
+0x710050d7cc,a2:452f33a9cb4f47e2c6c0a894874f8c9e,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x710050e4dc,a2:26f6bdc22f9ac7ddd130b39c8f0a963b,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x710050f26c,a2:e1ac6e6eca809abab0d4c816436c22b5,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100511be4,a2:775e55e4194af446cf18192432720406,behaves,11,8 of 8 mutants rejected; similarity 66.7%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
@@ -502,6 +503,7 @@ address,digest,verdict,rules,detail
 0x7100a0f074,a2:4b9f85af701863c5c070681d0d71aacd,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100a0fbd8,a2:f86b96bfb460e829c6402377e91067e3,behaves,11,8 of 8 mutants rejected; similarity 74.6%; operations; mutants 30 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100a0fcc4,a2:a0ddc65b7f1bdfa1b3b13d525161e0e0,behaves,11,8 of 8 mutants rejected; similarity 28.1%; control; mutants 8 made; 8 tried; 8 rejected; 0 unjudged; 0 same co
+0x7100a1f998,a2:64ad1b17fc555eaf62fdb8ddfeb2146c,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100a2b7b8,a2:e4d833de821cddf604f060de2d34e988,inconclusive,11,only 96% of the original's instructions ran on inputs that were compared
 0x7100a2cb7c,a2:3d2c45385acc848b20c973c549ff21a3,inconclusive,11,only 81% of the original's instructions ran on inputs that were compared
 0x7100a48994,a2:a14736e23d37e621a73fcf12c5e32b3e,behaves,11,8 of 8 mutants rejected; similarity 33.0%; control; mutants 40 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
@@ -577,6 +579,7 @@ address,digest,verdict,rules,detail
 0x7100b72940,a2:6a5423b46bb740cf636bd93d580f11e3,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b72b30,a2:b0aefe238898944f9786a1335651412f,proved,11,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc
 0x7100b73298,a2:784ef0eb491890398b1d4edfd598c93f,proved,12,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc
+0x7100b86a68,a2:bf1840d8378c6387df67f4ad9b56740f,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b8aff0,a2:89b39b31eb5f1e68020a03ed92de91c3,behaves,11,8 of 8 mutants rejected; similarity 47.5%; operations; mutants 36 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100b8b3bc,a2:c99d1dc864ad17eaa095bc699980e74f,fail,11,input 0: call 0 to 0x7: argument v3 (0x0 vs 0x5)
 0x7100b8deec,a2:a29c59467f0913e12f539b2ac215f5c8,inconclusive,11,behaves; but mutant 4 passes too (return fn_7100b8aff0(0; timing);); also after a targeted search: the inputs 
@@ -759,6 +762,7 @@ address,digest,verdict,rules,detail
 0x7100f02740,a2:62a33ed3e45c65801e49a83cb57c5dee,inconclusive,11,only 97% of the original's instructions ran on inputs that were compared
 0x7100f0588c,a2:a46ac6f4feeeefcfe924ad19d6e89541,tested,11,tested (symbolic proof refused: events: the block at +0x0; the stores after the last call or barrier: the stor
 0x7100f0644c,a2:9fb01ff8b1443b5d782e7514095065af,tested,11,tested (symbolic proof refused: indirect jump: +0xe0 br)
+0x7100f0bf10,a2:580a4646f59253ca5eea79fe956db453,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100f44fd8,a2:c16ae06e2e511bc4ff6974790a720f14,fail,11,input 9: event 16 before the original's fault
 0x7100f477a0,a2:b08ff3c4d801bb4711adf1b8143031cd,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100f843e8,a2:5a1fd427f6a83da0d7cd8a93b8dd2d4f,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes

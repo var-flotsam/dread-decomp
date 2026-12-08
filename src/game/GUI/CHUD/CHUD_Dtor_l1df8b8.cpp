@@ -1,7 +1,7 @@
 // GUI::CHUD's unit (tools/tu_map.py unit 2751): the HUD's destructor. It releases the path slot, unhooks
 // its listeners from their sets, frees its two arrays, drops its counted references and runs the base GUI
 // object's destructor. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
@@ -82,7 +82,7 @@ struct UnkHudPathSlot {
 
     ~UnkHudPathSlot() {
         fn_7100027044(&value);
-        if (UnkCountedResource* r = value.resource) {
+        if (base::core::CAsset* r = value.resource) {
             if (--r->ref_count == 0)
                 fn_710001737c(r);
         }

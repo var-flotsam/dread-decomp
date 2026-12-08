@@ -1,6 +1,6 @@
 // CFulmiteBellyMineAIComponent's unit (tools/tu_map.py unit 826): the mine's sound (fn_710057dadc).
 // Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -38,10 +38,10 @@ struct UnkMineSoundId_ovb0132 {
 };
 
 struct UnkMineSoundResource_ovb0132 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkMineSoundResource_ovb0132() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }

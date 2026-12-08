@@ -2,7 +2,7 @@
 // fn_71010673fc constructs: every member in turn, the counted media base keeping its own vtable and count.
 // Names and layouts are placeholders.
 #include "../../game_aca57c/UnkBufferString.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -40,14 +40,14 @@ struct alignas(8) UnkCutsceneRecord_l071240 {
 
 // A counted reference to a resource.
 struct UnkResourceRef_l071240 {
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkResourceRef_l071240& operator=(const UnkResourceRef_l071240& other) {
-        UnkCountedResource* r = other.resource;
+        base::core::CAsset* r = other.resource;
         if (resource != r) {
             if (r)
                 ++r->ref_count;
-            if (UnkCountedResource* old = resource) {
+            if (base::core::CAsset* old = resource) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }

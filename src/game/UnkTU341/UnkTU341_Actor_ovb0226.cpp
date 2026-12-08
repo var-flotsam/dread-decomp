@@ -4,7 +4,7 @@
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCloneCalls.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/ErasedValueVector.h"
 #include "base/UnkParallelFind.h"
 #include "base/CountedRef.h"
@@ -1023,7 +1023,7 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkKeyedStrIdMapA_ovb0062;
-void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, UnkCountedResource* resource);
+void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, base::core::CAsset* resource);
 
 struct UnkActor_7100232160;
 struct UnkEntryDef_7100232160 {
@@ -1137,7 +1137,7 @@ bool fn_7100232160(UnkActor_7100232160* self, const UnkSource_7100232160* other)
     if (self->path_res.ids.id.data != &g_string_pool->empty && self->path_res.ids.path.data != &g_file_path_pool->empty)
         return false;
     self->name = other->name;
-    SetStrIdPathResourceFromResource(&self->path_res, reinterpret_cast<UnkCountedResource*>(other->resource));
+    SetStrIdPathResourceFromResource(&self->path_res, reinterpret_cast<base::core::CAsset*>(other->resource));
     UnkResourceList_7100232160* list = other->resource;
     for (UnkEntry_7100232160 **it = list->entries, **end = it + list->entry_count; it != end; ++it) {
         if (!(*it)->active)

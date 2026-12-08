@@ -5,7 +5,7 @@
 #include <new>
 
 #include "base/UnkCloneRecords.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkShared54Ptr.h"

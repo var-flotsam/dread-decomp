@@ -2,7 +2,7 @@
 // releases the texture held at +0x68, loads the one the path names (none for the empty path), and hands it,
 // if it is a base::res::CRes, to the render object, which is told of the change. Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -21,11 +21,11 @@ struct UnkCubeMapComponent_l7a0068 {
 };
 
 // Points `ref` at `res`, counting the new reference and releasing the old one.
-static inline void SetRes_l7a0068(UnkResRef& ref, UnkCountedResource* res) {
+static inline void SetRes_l7a0068(UnkResRef& ref, base::core::CAsset* res) {
     if (ref.ptr != res) {
         if (res)
             ++res->ref_count;
-        UnkCountedResource* old = ref.ptr;
+        base::core::CAsset* old = ref.ptr;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         ref.ptr = res;
@@ -33,13 +33,13 @@ static inline void SetRes_l7a0068(UnkResRef& ref, UnkCountedResource* res) {
 }
 
 // The resource if it is a base::res::CRes, else null.
-static inline UnkCountedResource* AsRes_l7a0068(UnkCountedResource* res) {
+static inline base::core::CAsset* AsRes_l7a0068(base::core::CAsset* res) {
     ReflectedObject* obj = reinterpret_cast<ReflectedObject*>(res);
     return res && fn_710009d50c(obj->refl_GetDynamicClass(), reinterpret_cast<const CType*>(fn_71000e8a5c())) ? res : nullptr;
 }
 
 // Hands the texture to the render object, which is told of the change when there is one.
-static inline void SetTexture_l7a0068(UnkResHolder2* render, UnkCountedResource* texture) {
+static inline void SetTexture_l7a0068(UnkResHolder2* render, base::core::CAsset* texture) {
     SetRes_l7a0068(render->first, texture);
     if (texture) {
         SetRes_l7a0068(render->second, texture);
@@ -48,7 +48,7 @@ static inline void SetTexture_l7a0068(UnkResHolder2* render, UnkCountedResource*
 }
 
 void fn_71007a0068(UnkCubeMapComponent_l7a0068* self, const CFilePathStrId& path) {
-    if (UnkCountedResource* old = self->texture.ptr) {
+    if (base::core::CAsset* old = self->texture.ptr) {
         if (--old->ref_count == 0)
             fn_710001737c(old);
         self->texture.ptr = nullptr;

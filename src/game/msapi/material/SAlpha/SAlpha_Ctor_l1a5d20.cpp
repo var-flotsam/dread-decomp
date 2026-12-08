@@ -3,7 +3,7 @@
 // pass and id arrays, and an empty key. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -63,7 +63,7 @@ struct UnkMaterialPass_l1a5d20 {
 
 struct UnkMaterial_l1a5d20 {
     void** vtable;
-    UnkCountedResource* resource;  // 0x8
+    base::core::CAsset* resource;  // 0x8
     StringPoolEntry* field_0x10;
     u8 pad_0x18[0x8];
     StringPoolEntry* field_0x20;
@@ -77,7 +77,7 @@ struct UnkMaterial_l1a5d20 {
     CRntVector<UnkMaterialValue_l1a5d20> values;  // 0x330
     CRntVector<UnkMaterialPass_l1a5d20> passes;  // 0x358
     u8 pad_0x380[0x8];
-    UnkCountedResource* field_0x388;
+    base::core::CAsset* field_0x388;
     void* handle;  // 0x390
     StringPoolEntry* key;  // 0x398
     u32 field_0x3a0;

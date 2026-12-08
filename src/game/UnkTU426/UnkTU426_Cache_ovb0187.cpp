@@ -3,7 +3,7 @@
 // wanted kind (g_unk_71727b9e30) is also added to the cache's two parallel arrays (references at +0x68, ids
 // at +0x70, count +0x78, capacity +0x7c, growth +0x80; fn_71002f7c08 grows them). Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2527.h"
 #include <new>
@@ -13,7 +13,7 @@
 using base::global::CStrId;
 
 struct UnkResRef_b0187q {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
     ~UnkResRef_b0187q();
 };
 
@@ -22,15 +22,15 @@ struct UnkResSource_b0187q {
 };
 
 struct UnkResKeyHolder_b0187q;
-UnkCountedResource* fn_71002f6ebc(UnkResSource_b0187q* source, const char* const* key, u32 flags, void* extra);
-CStrId* fn_71002ec88c(UnkCountedResource* resource);
+base::core::CAsset* fn_71002f6ebc(UnkResSource_b0187q* source, const char* const* key, u32 flags, void* extra);
+CStrId* fn_71002ec88c(base::core::CAsset* resource);
 void ReserveStrIdCountedRefDictionaryCapacity(void* arrays, u32 capacity);
 
 struct UnkResCache_b0187q {
     u8 pad_0x0[0x8];
     u8 source[0x60];  // 0x8, a polymorphic member
     u8 pad_0x68_unused[0];
-    UnkCountedResource** refs;  // 0x68
+    base::core::CAsset** refs;  // 0x68
     CStrId* ids;                // 0x70
     u32 count;                  // 0x78
     u32 capacity;               // 0x7c
@@ -42,11 +42,11 @@ UnkResRef_b0187q fn_71002f6d18(UnkResCache_b0187q* self, const char* const* key,
     UnkResRef_b0187q result = source->vf_0x0(key, flags, extra);
     if (result.ptr)
         return result;
-    UnkCountedResource* created = fn_71002f6ebc(source, key, flags, extra);
+    base::core::CAsset* created = fn_71002f6ebc(source, key, flags, extra);
     if (result.ptr != created) {
         if (created)
             ++created->ref_count;
-        UnkCountedResource* old = result.ptr;
+        base::core::CAsset* old = result.ptr;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         result.ptr = created;
@@ -64,11 +64,11 @@ UnkResRef_b0187q fn_71002f6d18(UnkResCache_b0187q* self, const char* const* key,
     slot->data = d;
     if (&g_string_pool->empty != d)
         ++d->ref_count;
-    UnkCountedResource** refs = self->refs;
+    base::core::CAsset** refs = self->refs;
     u32 n = self->count;
     refs[n] = nullptr;
     ++created->ref_count;
-    UnkCountedResource* old = refs[n];
+    base::core::CAsset* old = refs[n];
     if (old && --old->ref_count == 0)
         fn_710001737c(old);
     refs[n] = created;

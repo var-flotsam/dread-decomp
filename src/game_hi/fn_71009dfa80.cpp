@@ -1,6 +1,6 @@
 // Destructor body of a large owner object: releases its listeners, ref-counted pointers, node
 // list, handler and resource members and calls the destructors of its many embedded members.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntString.h"
 #include "game/CAbilityEnergyWave.h"
@@ -196,11 +196,11 @@ struct UnkHandlerDerived {
 struct UnkResource {
     UnkStrIdField<&g_string_pool> id;
     UnkStrIdField<&g_file_path_pool> path;
-    UnkCountedResource* res;
+    base::core::CAsset* res;
 
     __attribute__((always_inline)) void Destroy() {
         fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(this));
-        if (UnkCountedResource* r = res) {
+        if (base::core::CAsset* r = res) {
             if (--r->ref_count == 0)
                 fn_710001737c(r);
         }

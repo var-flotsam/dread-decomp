@@ -1,15 +1,15 @@
-// The destructor of a handle holding a counted resource (base/UnkCountedResource.h), one copy per
+// The destructor of a handle holding a counted resource (base/core/CAsset.h), one copy per
 // unit: the system fonts' unit registers the first with __cxa_atexit for its two font handles
 // (src/game_s1/fn_71001545d0.cpp); the others are CPlaythrough's and CPlaythroughDef's reflected
 // destructors. Drops the reference, freeing the resource when it was the last. Names are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "types.h"
 
 struct UnkCountedHandle_b42a1 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     void Release() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }

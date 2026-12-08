@@ -3,7 +3,7 @@
 // their rumble files, then frees the cached files no effect uses any more (every cached file when asked to
 // unload all). Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "game/UnkTU50.h"
@@ -20,7 +20,7 @@ void* fn_71000741d4(UnkFileHashMap* m, const FileKey* key);
 
 // A loaded rumble file: its resource and its path (the cache's key).
 struct UnkRumbleFile_l073f48 {
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
     u8 pad_0x8[0x10];
     FileKey path;  // +0x18
 };
@@ -93,7 +93,7 @@ void fn_7100073f48(UnkRumbleManager* manager, bool stopAll, bool unloadAll) {
             if (effect->playing) {
                 UnkRumbleFile_l073f48* file = effect->file;
                 if (Contains(&self->files, &file->path)) {
-                    UnkCountedResource* resource = file->resource;
+                    base::core::CAsset* resource = file->resource;
                     if (--resource->ref_count == 0) {
                         fn_710001737c(resource);
                         fn_71000741d4(&self->files, &file->path);
@@ -121,7 +121,7 @@ void fn_7100073f48(UnkRumbleManager* manager, bool stopAll, bool unloadAll) {
     if (unloadAll) {
         while (node) {
             UnkRumbleFile_l073f48* file = reinterpret_cast<UnkCachedFile_l073f48*>(node)->file;
-            if (UnkCountedResource* resource = file->resource) {
+            if (base::core::CAsset* resource = file->resource) {
                 fn_710001737c(resource);
                 node = static_cast<UnkFileHashNode*>(fn_71000741d4(&self->files, &file->path));
                 GetDefaultAllocator()->Free(file);
@@ -132,7 +132,7 @@ void fn_7100073f48(UnkRumbleManager* manager, bool stopAll, bool unloadAll) {
     } else {
         while (node) {
             UnkRumbleFile_l073f48* file = reinterpret_cast<UnkCachedFile_l073f48*>(node)->file;
-            UnkCountedResource* resource = file->resource;
+            base::core::CAsset* resource = file->resource;
             if (resource && resource->ref_count == 0) {
                 resource->ref_count = -1;
                 node = static_cast<UnkFileHashNode*>(fn_71000741d4(&self->files, &file->path));

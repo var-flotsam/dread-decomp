@@ -6,7 +6,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "game/UnkDirLightBase.h"
 #include "game/UnkDirLightObject.h"
@@ -26,7 +26,7 @@ using UnkDirLightMap = base::global::CRntDictionary<UnkDirLightBase*, UnkDirLigh
 // Creates a scene object, hands it the resource (also at +0x98 and through its node's vf_0x90
 // when there is one) and enters it in the map. Stores the object in `out` when given and returns
 // its base.
-UnkDirLightBase* fn_71008ebca8(UnkDirLightMap* map, UnkCountedResource* resource, UnkDirLightObject** out,
+UnkDirLightBase* fn_71008ebca8(UnkDirLightMap* map, base::core::CAsset* resource, UnkDirLightObject** out,
                                const void* arg) {
     auto* obj = static_cast<UnkDirLightObject*>(AllocateObject(sizeof(UnkDirLightObject), 0x38));
     fn_7100143b3c(obj, arg);

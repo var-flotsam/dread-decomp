@@ -1,7 +1,7 @@
 // CGameManager::CTunableGameManager's unit (unit 2553, hint only): creates the entity `name` from the
 // character class of the same name unless one by that name exists, and when it is an entity sets its camera
 // up above the player. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -21,14 +21,14 @@ struct UnkActorDefFactory;
 // A counted reference to a resource whose destructor reads the pointer once (as in
 // src/game/CSpawnPointComponent/CSpawnPointComponent_b52.cpp).
 struct UnkSpawnDefRef_b52 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkSpawnDefRef_b52& operator=(const UnkSpawnDefRef_b52& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -36,7 +36,7 @@ struct UnkSpawnDefRef_b52 {
         return *this;
     }
     ~UnkSpawnDefRef_b52() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }
@@ -47,8 +47,8 @@ void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class,
 void fn_71002324f0(void* entity);
 struct UnkActor_71002325f8;
 void fn_71002325f8(UnkActor_71002325f8* self);
-void fn_7100df60c0(UnkCountedResource* char_class);
-void fn_7100df63a4(UnkCountedResource* char_class);
+void fn_7100df60c0(base::core::CAsset* char_class);
+void fn_7100df63a4(base::core::CAsset* char_class);
 
 struct UnkVec3_df5e50 {
     f32 x, y, z;

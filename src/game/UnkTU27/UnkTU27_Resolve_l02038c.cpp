@@ -3,7 +3,7 @@
 // string id, and the found entry's factory (+0x8) makes the resource (vtable slot 1). The flag and
 // the last argument are not read. Names and layouts are placeholders.
 #include "base/UnkAssetResRef.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "game/UnkTU27.h"
 #include "types.h"
@@ -38,7 +38,7 @@ struct UnkResRegistry_l02038c {
     UnkResFactoryMap_l02038c factories;
 };
 
-UnkAssetResRef MakeResourceFromRegistryFactory(UnkRegistry_7100d92158* registry, const UnkStrIdPathPair* ids, bool a, void* b) {
+UnkAssetResRef MakeResourceFromRegistryFactory(UnkRegistry_7100d92158* registry, const base::core::AssetID* ids, bool a, void* b) {
     UnkResFactoryMap_l02038c& factories = reinterpret_cast<UnkResRegistry_l02038c*>(registry)->factories;
     UnkAssetResRef result;
     UnkResFactoryEntry_l02038c* it = factories.Find(ids->id.data);
