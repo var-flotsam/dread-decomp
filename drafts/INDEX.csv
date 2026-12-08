@@ -2385,6 +2385,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710108bdd0,700,drafts/game/UnkTU2666/fn_710108bdd0.cpp,operations,85.1,24,lean-r2kc,only the static params init differs: guard-to-object offset 0x1c0 in the original (unit GlobalMerge of statics
 0x710108c4d0,692,drafts/game/UnkTU2666/fn_710108c4d0.cpp,operations,82.7,26,lean-r2kc,only the static sound-params init differs: original object sits 0x228 past its guard in .bss (offsets beyond s
 0x710108da80,824,drafts/game/UnkTU2666/fn_710108da80.cpp,operations,85.4,26,lean-r2kb,only the static params initialiser differs: original guard is 0x290 below the object (bss layout of the unit);
+0x71010907f0,1136,drafts/game/UnkTU2666/UnkTU2666_BlendColor_l0907f0.cpp,match,100.0,0,lean-p,matches; held: 11 unchecked relocations; all GameManagerIdTable()::s_table and its guard (static of an inline helper); needs a reloc-ceiling raise or a verified static
 0x7101095fb0,552,drafts/game/UnkTU2666/fn_7101095fb0.cpp,registers or order,99.3,1,overnight,
 0x710109703c,448,drafts/game/UnkTU2666/fn_710109703c.cpp,calls,14.3,37,lean-oc2,original reloads count after each element store (record type field aliases the vector count; ours is struct-pa
 0x71010971fc,452,drafts/game/UnkTU2666/fn_71010971fc.cpp,control flow,23.0,82,lean-oc2,grow loop copies 24 bytes (original 20 bytes field-wise with count reload); exhausted-search block placed inli
@@ -2586,6 +2587,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7101191cc0,1720,drafts/game/UnkTU2727/fn_7101191cc0.cpp,control flow,80.9,80,lean-w1t-20261204,control flow: two fewer branches near the end; one store and an argument check ordered differently
 0x71011933cc,228,drafts/game/UnkTU2729/UnkTU2729_Get_l1933cc.cpp,operations,71.9,15,lean-e,original keeps a first ref_count store before the sret ptr store then stores again and tail-calls fn_710001737
 0x7101196284,1096,drafts/game/UnkTU2730/UnkTU2730_Construct_l196284.cpp,operations,56.6,117,lean-w5-20261205,opcodes 96% same order; 2 insns short; register choice differs (w22/w24 vs w20/w23); struct layout guessed; ca
+0x7101197290,1148,drafts/game/UnkTU2730/UnkTU2730_Begin_l197290.cpp,match,100.0,0,lean-p,matches; held: 16 unchecked relocations; RumbleChannelsAll_l18cdfc/RumbleChannelsNone_l18cdfc and UnkMaskOf<UnkMusicMaskTag>::All statics with their guards (statics of inline helpers); needs a reloc-ceiling raise or a verified static
 0x7101198e88,608,drafts/game/UnkTU2730/fn_7101198e88.cpp,operations,38.8,93,lean-o1,near registers-only: original spills &iter.value.element to [sp] in the preheader (one extra live value; regs
 0x71011991c4,796,drafts/game/UnkTU2730/fn_71011991c4.cpp,operations,14.5,170,lean-ob3,list count must be read without type-based alias info (original reloads it after node-link stores; with a unio
 0x7101199768,176,drafts/game/UnkTU2730/UnkTU2730_RemoveEntry_l199768.cpp,operations,9.1,39,lean-nt400,original indexes via element-end pointer (offsets -8/-0x10); ours uses base+8
