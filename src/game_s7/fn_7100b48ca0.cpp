@@ -68,15 +68,6 @@ extern StrIdBase g_unk_7172763ca8;
 extern StrIdBase g_unk_7172763cb0;
 extern StrIdBase g_unk_7172763cb8;
 extern StrIdBase g_unk_7172763cc0;
-extern StrIdBase g_unk_7172763cc8;
-extern StrIdBase g_unk_7172763cd0;
-extern StrIdBase g_unk_7172763cd8;
-extern StrIdBase g_unk_7172763ce0;
-extern StrIdBase g_unk_7172763ce8;
-extern StrIdBase g_unk_7172763cf0;
-extern StrIdBase g_unk_7172763cf8;
-extern StrIdBase g_unk_7172763d00;
-extern StrIdBase g_unk_7172763d08;
 
 void InitMapMenuControllerStatics() {
     InitHeaderIds(&g_unk_7172763d5c.ids);

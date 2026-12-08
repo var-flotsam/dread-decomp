@@ -4863,8 +4863,8 @@ address,size,name,name_source,subsystem,status
 0x7100fb99a0,532,lua_bind::AddWorldGraphLink,string,script/bindings,O
 0x7100fb9bc0,228,lua_bind::ClearWorldGraph,string,script/bindings,O
 0x7100fb9cb0,1856,lua_bind::AddPatrol,string,script/bindings,U
-0x7100fba3f0,1160,lua_bind::SetPatrolFinalNode,string,script/bindings,U
-0x7100fba880,1160,lua_bind::RemovePatrolFinalNode,string,script/bindings,U
+0x7100fba3f0,1160,lua_bind::SetPatrolFinalNode,string,script/bindings,O
+0x7100fba880,1160,lua_bind::RemovePatrolFinalNode,string,script/bindings,O
 0x7100fbad10,404,lua_bind::SetPatrolGroupRepetitions,string,script/bindings,O
 0x7100fbaeb0,1524,lua_bind::GeneratePatrolLinks,string,script/bindings,m
 0x7100fbb4b0,436,lua_bind::SetWorldGraphToEmmy,string,script/bindings,O
