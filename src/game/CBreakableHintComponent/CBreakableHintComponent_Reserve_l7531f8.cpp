@@ -6,6 +6,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/CBreakableHintComponent.h"
 #include "types.h"
 
 using UnkLogicShapeFlagMap_ovb0037 = base::global::CRntSmallDictionary<base::global::CStrId, bool>;

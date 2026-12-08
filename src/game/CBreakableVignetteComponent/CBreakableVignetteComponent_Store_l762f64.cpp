@@ -6,7 +6,9 @@
 #include "base/global/CStrId.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CBreakableHintComponent.h"
 #include "game/CBreakableVignetteComponent.h"
+#include "game/CLogicShapeComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -18,11 +20,7 @@
 
 using base::global::CStrId;
 
-struct UnkEnumType;
-extern UnkEnumType g_unk_7172735f58;
-
 using UnkLogicShapeFlagMap_ovb0037 = base::global::CRntSmallDictionary<CStrId, bool>;
-void fn_71007531f8(UnkLogicShapeFlagMap_ovb0037* self, u32 capacity);
 
 // The flags by owner name, freed on destruction.
 struct UnkVignetteFlags_l762f64 : UnkLogicShapeFlagMap_ovb0037 {

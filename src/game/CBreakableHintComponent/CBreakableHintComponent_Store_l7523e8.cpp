@@ -8,6 +8,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CBreakableHintComponent.h"
+#include "game/CLogicShapeComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -19,13 +20,6 @@
 
 using base::global::CRntSmallDictionary;
 using base::global::CStrId;
-
-using UnkLogicShapeFlagMap_ovb0037 = base::global::CRntSmallDictionary<base::global::CStrId, bool>;
-void fn_71007531f8(UnkLogicShapeFlagMap_ovb0037* self, u32 capacity);
-
-// The dictionary's reflected type (flags by name).
-struct UnkEnumType;
-extern UnkEnumType g_unk_7172735f58;
 
 // The hint flags by owner name, freed on destruction.
 struct UnkHintFlags_l7523e8 : CRntSmallDictionary<CStrId, bool> {
