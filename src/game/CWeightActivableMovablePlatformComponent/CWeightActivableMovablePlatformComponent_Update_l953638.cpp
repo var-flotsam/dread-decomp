@@ -1,8 +1,7 @@
 // CWeightActivableMovablePlatformComponent unit (unit 1432): the update. After the base update, until the
 // platform is on (+0x278): when the player's collision component stands on this platform's owner, it sends
-// the owner's animation the definition's (+0x250) request, notifies the owner's object, turns the platform on,
-// stores that in the current scenario's blackboard and calls the script function named at +0x270.
-// Names and layouts are placeholders.
+// the owner's animation the definition's request, turns the platform on, records it in the blackboard and
+// calls the script function named at +0x270. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -101,15 +100,6 @@ inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section, UnkPr
     }
 }
 
-// Sends `target` a request with mode 0 under `hash`; false when it was not taken.
-inline bool SendRequest(void* target, u64 hash) {
-    base::reflection::UnkReflTypeIdArg mode;
-    mode.id = 0;
-    base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
-    return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
-}
-
 void fn_7100953638(UnkWeightPlatform_l953638* self, f32 dt) {
     fn_71009517dc(self, dt);
     if (self->on)
@@ -125,7 +115,15 @@ void fn_7100953638(UnkWeightPlatform_l953638* self, f32 dt) {
     UnkWeightOwner_l953638* owner = collision->owner;
     if (owner != self->owner)
         return;
-    if (!SendRequest(owner->animation, self->def->id.data->Key()))
+
+    void* animation = owner->animation;
+    u64 hash = self->def->id.data->Key();
+    u32 mode = 0;  // only the first word of the mode argument is read
+    base::reflection::UnkReflTypeIdArg mask;
+    mask.id = UnkAll_SpitSend().value;
+    if (!CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull,
+                                               reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
+                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask))
         return;
     if (void* object = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(object, 0xb15b31b835c17820ull);

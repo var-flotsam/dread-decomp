@@ -1,7 +1,7 @@
+// CCharClassBaseTriggerComponent's unit: replaces the trigger's collider with a new one shaped as an
+// axis-aligned box. Names and layouts are placeholders.
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
-#include "base/core/AssetName.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassEventScenarioComponent.h"
@@ -9,9 +9,7 @@
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CAABoxShape2D.h"
-#include "base/UnkPooledStrId.h"
 #include "game/UnkBox2D.h"
-#include "game/UnkCollisionRecord.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkEntry.h"
 
@@ -54,23 +52,6 @@ struct Unk1_7100a48de8 {
     base::math::CVector3D field_0xc;  // 0xc
 };
 
-static inline base::math::CVector3D Scale_7100a48de8(const base::math::CVector3D& v, f32 k) {
-    return {v.x * k, v.y * k, v.z * k};
-}
-
-static inline base::math::CVector3D Sub_7100a48de8(const base::math::CVector3D& a, const base::math::CVector3D& b) {
-    return {a.x - b.x, a.y - b.y, a.z - b.z};
-}
-
-static inline base::math::CVector3D Add_7100a48de8(const base::math::CVector3D& a, const base::math::CVector3D& b) {
-    return {a.x + b.x, a.y + b.y, a.z + b.z};
-}
-
-static inline void ProjectBox_7100a48de8(UnkBox2D* out, const Unk1_7100a48de8& box) {
-    fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&out->x0), &box.field_0x0);
-    fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&out->x1), &box.field_0xc);
-}
-
 static inline UnkManager_7100863a8c* Manager_7100a48de8() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
@@ -79,6 +60,13 @@ static inline UnkManager_7100863a8c* Manager_7100a48de8() {
         g_unk_71726a4788 = m;
     }
     return m;
+}
+
+// Has the manager create a collider for `owner` under `name`.
+static inline Unk2_7100a48de8* CreateCollider_7100a48de8(UnkManager_7100863a8c* manager, void* owner,
+                                                         base::global::CStrId name) {
+    return reinterpret_cast<Unk2_7100a48de8*>(
+        fn_71007e44b8(reinterpret_cast<UnkStruct_71007e44b8*>(manager), owner, &name, 0));
 }
 
 // Replaces the collider with a new one named after the actor, shaped as the box of `size` around `center`.
@@ -91,21 +79,20 @@ void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self_, const base::math::Vector3* s
         self->field_0x88 = nullptr;
     }
     UnkManager_7100863a8c* manager = Manager_7100a48de8();
-    {
-        base::global::CStrId name(self->field_0x30->field_0x30);
-        self->field_0x88 = reinterpret_cast<Unk2_7100a48de8*>(
-            fn_71007e44b8(reinterpret_cast<UnkStruct_71007e44b8*>(manager), self, &name, 0));
-    }
+    self->field_0x88 = CreateCollider_7100a48de8(manager, self, base::global::CStrId(self->field_0x30->field_0x30));
     self->field_0x88->vf_0x60(0);
     self->field_0x88->vf_0x30(true);
     if (self->field_0x30) {
-        base::math::CVector3D half = Scale_7100a48de8(size, 0.5f);
+        f32 hx = size.x * 0.5f;
+        f32 hy = size.y * 0.5f;
+        f32 hz = size.z * 0.5f;
         Unk1_7100a48de8 box;
-        box.field_0x0 = Sub_7100a48de8(center, half);
-        box.field_0xc = Add_7100a48de8(half, center);
+        box.field_0x0 = {center.x - hx, center.y - hy, center.z - hz};
+        box.field_0xc = {hx + center.x, hy + center.y, hz + center.z};
         UnkCollisionShape* shape = static_cast<UnkCollisionShape*>(AllocateObject(0xc0, 5));
         UnkBox2D box2d;
-        ProjectBox_7100a48de8(&box2d, box);
+        fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&box2d.x0), &box.field_0x0);
+        fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&box2d.x1), &box.field_0xc);
         fn_7100d5e1f8(shape, &box2d);
         self->field_0x90 = shape;
         fn_7100d36e24(reinterpret_cast<UnkTriggerCollider_b0058*>(self->field_0x88), shape);

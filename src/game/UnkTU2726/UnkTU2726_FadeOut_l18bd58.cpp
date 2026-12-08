@@ -1,3 +1,5 @@
+// Unit 2726 (gui/scripts/msemenu_ingame.lua): starts a fade of the environment to black and fog,
+// then stores the player's facing and rotation. Names and layouts are placeholders.
 #include "types.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/color/CColor4F.h"
@@ -47,6 +49,12 @@ static inline UnkEnvironmentFade* GetEnvFade_710118bd58() {
     return reinterpret_cast<UnkEnvironmentFade*>(&static_cast<UnkEnvManager_710118bd58*>(env)->field_0x28);
 }
 
+// Fades the environment to a colour over the given time.
+static inline void FadeToColor_710118bd58(UnkEnvironmentFade* fade, f32 time, const base::color::CColor4F& color) {
+    base::math::UnkVector4D to = fn_7100030878(&color);
+    fn_7100f97f64(time, fade, reinterpret_cast<const UnkEnvFadeColor*>(&to));
+}
+
 template <class T>
 static inline s32 Sign_710118bd58(T v) {
     return (T(0) < v) - (v < T(0));
@@ -59,9 +67,8 @@ void fn_710118bd58(Unk1_710118bd58* self) {
     UnkEnvironmentFade* fade = GetEnvFade_710118bd58();
     f32 time = self->field_0x264 * 0.5f;
     {
-        base::color::CColor4F color(0.0f, 0.0f, 0.0f, 1.0f);
-        base::math::UnkVector4D to = fn_7100030878(&color);
-        fn_7100f97f64(time, fade, reinterpret_cast<const UnkEnvFadeColor*>(&to));
+        base::color::CColor4F black(0.0f, 0.0f, 0.0f, 1.0f);
+        FadeToColor_710118bd58(fade, time, black);
     }
     fade = GetEnvFade_710118bd58();
     fn_7100f98f28(-10.0f, self->field_0x264 * 0.5f, fade);

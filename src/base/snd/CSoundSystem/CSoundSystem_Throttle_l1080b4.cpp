@@ -7,7 +7,6 @@
 #include "game/UnkTU101.h"
 #include "types.h"
 
-
 struct UnkPlayingSound_ovb0074 {
     u8 pad_0x0[0xd8];
     u32 variant;  // 0xd8
@@ -58,18 +57,20 @@ struct UnkSoundSystemThrottle_l1080b4 {
 };
 static_assert(__builtin_offsetof(UnkSoundSystemThrottle_l1080b4, mask_b) == 0x40091c, "layout");
 
-u32 fn_71000fd308(void* member);
+// How many sounds with this path are playing.
+u32 fn_71000fd308(void* member, const base::global::CFilePathStrId* path);
 UnkPlayingHandle_l1080b4 fn_71000fc98c(void* member, UnkSoundDesc_l1080b4* desc);
 
 UnkPlayingHandle_l1080b4 fn_71001080b4(UnkSoundSystemThrottle_l1080b4* self, UnkSoundDesc_l1080b4* desc) {
-    if (desc->path.data != &g_file_path_pool->empty) {
+    const base::global::CFilePathStrId* path = &desc->path;
+    if (path->data != &g_file_path_pool->empty) {
         s32 group = desc->Group();
         if (self->enabled[group]) {
             f32 now = reinterpret_cast<UnkFrameTimer_l1080b4*>(g_unk_7101d47328)->time;
             f32& last = self->last_played[group];
             if (now - last >= self->interval[group]) {
                 last = now;
-                if (fn_71000fd308(self->member) <= 4) {
+                if (fn_71000fd308(self->member, path) <= 4) {
                     UnkPlayingHandle_l1080b4 handle = fn_71000fc98c(self->member, desc);
                     const UnkPlayingHandle_l1080b4& empty =
                         reinterpret_cast<const UnkPlayingHandle_l1080b4&>(g_unk_7108b6c460);

@@ -12,7 +12,9 @@ struct UnkManager_71726af468 {
     u8 pad_0x138[0x2b8 - 0x138];
     u8 field_0x2b8[0x330 - 0x2b8];  // a set of values (fn_71005ac994 removes one)
     u8 field_0x330[0x38];  // the registry at +0x330
-    u8 field_0x368[0x5e0 - 0x368];  // a registry Vulkran registers with (fn_71006ded20)
+    u8 field_0x368[0x4f0 - 0x368];  // a registry Vulkran registers with (fn_71006ded20)
+    u8 field_0x4f0[0x568 - 0x4f0];  // a node set infesters are added to (fn_710057a224)
+    u8 field_0x568[0x5e0 - 0x568];  // a node set infesters are added to (fn_71005cd094)
     u8 field_0x5e0[0x348];  // the list actors are handed to (fn_71006a23c4, fn_71006a22b0)
     u8 pad_0x928[0x2410 - 0x928];
     void* field_0x2410;

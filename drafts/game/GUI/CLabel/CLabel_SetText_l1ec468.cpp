@@ -50,7 +50,7 @@ struct UnkLabelTexts {
     UnkLayoutText shown;  // 0x218
     UnkLayoutText text;   // 0x238
     u8 unk_0x258[0xa4];
-    bool replace_keys;  // 0x2fc
+    u8 replace_keys;  // 0x2fc, nonzero when keys are replaced
 };
 
 // A string id built from a string's text, out of line (fn_7100000850).
@@ -107,6 +107,11 @@ static inline void Append(UnkLayoutText& text, const UnkGuiText& other) {
     fn_7100067204(&text, &other);
 }
 
+// Whether a character opens a key: a '#' while the label replaces keys.
+inline bool StartsKey(const UnkLabelTexts& label, char32_t c) {
+    return (c == '#') & (label.replace_keys != 0);
+}
+
 void fn_71011ec468(UnkGuiDisplayObject* self, const UnkGuiText& newText, bool force) {
     UnkLabelTexts* label = reinterpret_cast<UnkLabelTexts*>(self);
     const UnkLayoutText& text = reinterpret_cast<const UnkLayoutText&>(newText);
@@ -129,7 +134,7 @@ void fn_71011ec468(UnkGuiDisplayObject* self, const UnkGuiText& newText, bool fo
             } else {
                 fn_7100067430(&key, c);
             }
-        } else if (c == '#' && label->replace_keys) {
+        } else if (StartsKey(*label, c)) {
             fn_7100066af0(&key, EmptyText());
             inKey = true;
         } else {

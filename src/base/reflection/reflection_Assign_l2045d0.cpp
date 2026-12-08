@@ -9,15 +9,11 @@
 
 using base::IAllocator;
 
-extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
-
 struct UnkRect_ovb0061 {
     u32 x;
     u32 y;
     u32 w;
     u32 h;
-
-    bool IsSet() const { return w || h || x || y; }
 };
 
 // A rectangle with two factors (0 and 1 by default); copied member by member.
@@ -26,7 +22,6 @@ struct UnkRectValue_ovb0061 {
     f32 field_0x10;
     f32 field_0x14;
 
-    UnkRectValue_ovb0061() : rect{0, 0, 0, 0}, field_0x10(0.0f), field_0x14(1.0f) {}
     UnkRectValue_ovb0061(const UnkRectValue_ovb0061& o)
         : rect{o.rect.x, o.rect.y, o.rect.w, o.rect.h}, field_0x10(o.field_0x10), field_0x14(o.field_0x14) {}
     UnkRectValue_ovb0061& operator=(const UnkRectValue_ovb0061&) = default;
@@ -37,11 +32,7 @@ struct UnkRectEntry_ovb0061 {
     UnkRectValue_ovb0061 value;  // +0x8
     u8 selected;                 // +0x20
 
-    UnkRectEntry_ovb0061() : owner(nullptr), selected(0) {}
-    UnkRectEntry_ovb0061(const UnkRectEntry_ovb0061& o) : owner(o.owner), value(o.value) {
-        // Copied as a plain byte (an untyped store: the array's count is read again after it).
-        __builtin_memcpy(&selected, &o.selected, sizeof(selected));
-    }
+    UnkRectEntry_ovb0061(const UnkRectEntry_ovb0061& o) : owner(o.owner), value(o.value), selected(o.selected) {}
 };
 static_assert(sizeof(UnkRectEntry_ovb0061) == 0x28, "UnkRectEntry_ovb0061 layout");
 
@@ -53,12 +44,6 @@ struct UnkRectEntries_ovb0061 {
     bool growable;
     u32 flags;
     IAllocator* allocator;
-
-    UnkRectEntry_ovb0061& operator[](u32 i) {
-        if (!(i < count))
-            __assert_fail("i < m_iSize", "..\\Base/global/RntVector.h", 0x15b, "operator[]");
-        return data[i];
-    }
 
     void Reallocate(u32 new_capacity) {
         UnkRectEntry_ovb0061* p = static_cast<UnkRectEntry_ovb0061*>(
@@ -77,7 +62,7 @@ struct UnkRectEntries_ovb0061 {
 
 void fn_7100204460(UnkRectEntries_ovb0061* self, const UnkRectEntry_ovb0061* value);
 
-// A pointer array with base/global/CRntVector.h's layout, made with its growth step and flags.
+// A pointer array with base/global/CRntVector.h's layout.
 struct UnkRectPtrArray_ovb0061 {
     void** data;
     u32 count;
@@ -86,18 +71,6 @@ struct UnkRectPtrArray_ovb0061 {
     bool growable;
     u32 flags;
     IAllocator* allocator;
-
-    UnkRectPtrArray_ovb0061(u32 step_, u32 flags_)
-        : data(nullptr), count(0), capacity(0), step(step_), growable(true), flags(flags_),
-          allocator(GetDefaultAllocator()) {}
-    UnkRectPtrArray_ovb0061(const UnkRectPtrArray_ovb0061& o)
-        : data(nullptr), count(0), capacity(0), step(o.step), growable(o.growable), flags(o.flags),
-          allocator(o.allocator) {
-        if (u32 n = o.capacity)
-            Reallocate(n);
-        __builtin_memcpy(data, o.data, (u64)o.count * sizeof(void*));
-        count = o.count;
-    }
 
     void Reallocate(u32 n) {
         void** p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
@@ -204,9 +177,21 @@ struct UnkRectOwner_l2045d0 {
 static_assert(__builtin_offsetof(UnkRectOwner_l2045d0, name) == 0x110, "UnkRectOwner_l2045d0 layout");
 static_assert(__builtin_offsetof(UnkRectOwner_l2045d0, flags) == 0x140, "UnkRectOwner_l2045d0 layout");
 
+// Copy assignment of the entries: emptied, reserved to the other's capacity, and each appended.
+static inline void AssignEntries(UnkRectEntries_ovb0061* self, const UnkRectEntries_ovb0061* other) {
+    if (self != other) {
+        self->count = 0;
+        auto capacity = other->capacity;
+        if (self->capacity < capacity)
+            self->Reallocate(other->capacity);
+        for (const UnkRectEntry_ovb0061 *e = other->data, *end = e + other->count; e != end; ++e)
+            fn_7100204460(self, e);
+    }
+}
+
 UnkRectOwner_l2045d0* fn_71002045d0(UnkRectOwner_l2045d0* self, const UnkRectOwner_l2045d0* other) {
     self->field_0x0 = other->field_0x0;
-    self->entries = other->entries;
+    AssignEntries(&self->entries, &other->entries);
     self->layout = other->layout;
     self->field_0xa8 = other->field_0xa8;
     self->display = other->display;

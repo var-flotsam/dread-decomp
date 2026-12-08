@@ -1,36 +1,22 @@
 // CChozoCommanderAuraScratchAttack's unit (tools/tu_map.py unit 645): whether the scratch may start. The
-// base check (fn_710042bb38) must pass and no sentence sphere may be tracked; then, for a commander AI with
-// its tunables whose readiness test (fn_7100453d84) passes and a target, the commander's value
-// (fn_71010fc478) must be within 150 of the owner's x unless the AI's flag (+0x15ed0) is clear and both of
-// the request's values are -1. Names and layouts are placeholders.
+// base check must pass and no sentence sphere may be tracked; then a commander AI's target must be within
+// reach unless its request is unset. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
+#include "game/CChozoCommanderGroundAttack.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkSphereEntry.h"
+#include "game/UnkSphereList.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-// As src/game/CChozoCommanderHypersparkAttack/CChozoCommanderHypersparkAttack_Aim_ovb0023.cpp declares it.
-struct UnkHypersparkAttack3_ovb0023;
-bool fn_710042bb38(UnkHypersparkAttack3_ovb0023* self);
-
-// As src/game/UnkUnit665/UnkUnit665_IsReady.cpp defines it.
 struct UnkUnit665Object;
 bool fn_7100453d84(const UnkUnit665Object* self);
-
-struct UnkSphereEntry {
-    u8 pad_0x0[0x10];
-    ReflectedObject* object;  // 0x10
-};
-
-struct UnkSphereList {
-    UnkSphereEntry** data;
-    u32 count;
-};
 
 struct UnkScratchCommanderAI_l427b24 : ReflectedObject {
     u8 pad_0x8[0x8];
@@ -83,7 +69,7 @@ bool fn_7100427b24(CAttack* self, UnkScratchRequest_l427b24* request) {
         return true;
     if (!fn_7100453d84(reinterpret_cast<const UnkUnit665Object*>(ai)))
         return false;
-    bool in_reach = true;
+    int in_reach = 1;
     if (fn_7100d7c990(OwnerActor(self))) {
         f32 value;
         fn_71010fc478(ai, &value);
