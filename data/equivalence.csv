@@ -543,6 +543,7 @@ address,digest,verdict,rules,detail
 0x71009eef24,a2:e75219bfc85a37d55b25cdd013d21656,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x71009f35b0,a2:6f7ce651dc01585e713c99d1e7f4bad2,behaves,12,8 of 9 mutants rejected; similarity 42.2%; operations; mutants 63 made; 9 tried; 8 rejected; 1 unjudged; 0 sam
 0x71009f5730,a2:3a644f7dec65b08105b6b1171da1b9dc,behaves,12,8 of 9 mutants rejected; similarity 36.2%; operations; mutants 64 made; 9 tried; 8 rejected; 1 unjudged; 0 sam
+0x71009f5d50,a2:1afb448fa0d491ee251f994c16b78b2e,proved,12,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc
 0x7100a064c4,a2:2a6d5bfa645cf7d9bfd5e850d0484093,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100a09bf8,a2:7a738c14076006a08cd12c2c7a7779a2,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100a0ea54,a2:5e50387c91afc7899aa5346ea3817ad4,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes

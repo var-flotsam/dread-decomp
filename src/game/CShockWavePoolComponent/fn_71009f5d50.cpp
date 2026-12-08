@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
+#include "game/UnkShockWavePoolMember.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -87,7 +88,11 @@ static_assert(__builtin_offsetof(UnkShockWaveDef_l9f5d50, field_0x1b8) == 0x1b8,
 static_assert(__builtin_offsetof(UnkShockWaveDef_l9f5d50, field_0x1fc) == 0x1fc, "layout");
 static_assert(__builtin_offsetof(UnkShockWaveDef_l9f5d50, field_0x224) == 0x224, "layout");
 
-UnkShockWaveDef_l9f5d50* fn_71009f5d50(UnkShockWaveDef_l9f5d50* self, const UnkShockWaveDef_l9f5d50* other) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+UnkShockWavePoolMember* fn_71009f5d50(UnkShockWavePoolMember* member, const UnkShockWavePoolMember* source) {
+    // This unit's view of the member.
+    UnkShockWaveDef_l9f5d50* self = reinterpret_cast<UnkShockWaveDef_l9f5d50*>(member);
+    const UnkShockWaveDef_l9f5d50* other = reinterpret_cast<const UnkShockWaveDef_l9f5d50*>(source);
     fn_7100400364(reinterpret_cast<UnkWeaponDamage_ovb0054*>(self->field_0x8),
                   reinterpret_cast<const UnkWeaponDamage_ovb0054*>(other->field_0x8));
     self->field_0x108 = other->field_0x108;
@@ -118,5 +123,5 @@ UnkShockWaveDef_l9f5d50* fn_71009f5d50(UnkShockWaveDef_l9f5d50* self, const UnkS
     fn_7100125b44(reinterpret_cast<UnkSegment2D*>(self->field_0x210),
                   reinterpret_cast<const UnkSegment2D*>(other->field_0x210));
     self->field_0x224 = other->field_0x224;
-    return self;
+    return member;
 }
