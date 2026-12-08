@@ -4,6 +4,7 @@
 #include <stdlib.h>
 
 #include "base/math/Matrix44.h"
+#include "game/CExplosionGfx.h"
 #include "game/CExplosionGfxLayout.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -15,8 +16,6 @@ struct UnkExplosionTarget {
     base::math::Vector3 pos;
 };
 void fn_7100ddecd8(UnkExplosionTarget* target, f32 delay);
-void fn_7100de0cb0(CExplosionGfx* self, UnkExplosionTarget* target, const base::math::Vector3* pos, const base::math::Vector3* scale,
-                   u32 flags);
 
 static inline f32 Rand01() { return (f32)((rand() & 0x7fff) * (1.0 / 32767.0)); }
 static inline f32 RandRange(f32 lo, f32 hi) {
