@@ -778,6 +778,21 @@ class QualifiedNamesReview(unittest.TestCase):
         self.assertIn("include/M.h:1: defines a macro named CActorDef, the short name of a listed class: no file may "
                       "redefine it", problems)
 
+    def test_a_macro_named_as_a_listed_class_across_a_continued_line_refuses(self):   # final review, F3
+        for text in ("#define \\\nCActorDef CCutSceneDef::CActorDef\n", "#  def\\\nine CAct\\\norDef X\n"):
+            problems, _ = self.run_on(dict(self.HOLDER_H, **{"include/M.h": "int a;\n" + text}), "include/H.h")
+            self.assertIn("include/M.h:2: defines a macro named CActorDef, the short name of a listed class: no file "
+                          "may redefine it", problems, text)
+
+    def test_a_macro_named_as_a_listed_class_in_port_or_the_flags_refuses(self):   # final review, F2
+        problems, _ = self.run_on(dict(self.HOLDER_H, **{"port/src/m.h": "#define CActorDef int\n"}), "include/H.h")
+        self.assertIn("port/src/m.h:1: defines a macro named CActorDef, the short name of a listed class: no file may "
+                      "redefine it", problems)
+        problems, _ = self.run_on(dict(self.HOLDER_H, **{"tools/buildcfg.py": "FLAGS = [\"-O2\",\n  \"-DCActorDef=int\"]\n"}),
+                                  "include/H.h")
+        self.assertIn("tools/buildcfg.py:2: defines a macro named CActorDef for every source (-D), the short name of a "
+                      "listed class: no flag may redefine it", problems)
+
     def test_a_continued_qualifier_ties_nothing_and_refuses(self):
         for name, (files, uses) in self.CONTINUED.items():
             focus = next(f for f in files if f.startswith("src/")) if "src/x.cpp" in files else "include/H.h"

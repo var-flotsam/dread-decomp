@@ -78,7 +78,8 @@ every text: a qualified name of the short name ties only when the pattern reads 
 ties through `Outer<int>::C`, `decltype(h)::C` or `M(x)::C` (a `::` after `)`, `>`, `]` or a name), nor where a
 macro the tree or the text defines, or a call of one, stands directly before the name (`decltype(h) SEP C`), and
 a listed member reached through such a name, or through a qualified name of another class, is a --check problem
-(qualified_problems), as is any `#define` whose name is a listed class's short name. A class with no nested namesake has an empty family and is untouched. An anonymous namespace
+(qualified_problems), as is any `#define` whose name is a listed class's short name (continued lines joined,
+under port/ as well) and any `-D` of one in tools/buildcfg.py (define_problems). A class with no nested namesake has an empty family and is untouched. An anonymous namespace
 is a level of the name of what it holds. The same name on any other class, or on an object whose type the text
 does not show, stays a placeholder.
 
@@ -509,6 +510,26 @@ _BEFORE_ROOT = frozenset("return new delete typename struct class union enum con
 
 
 _DEFINE_NAME = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)", re.M)
+_SPLICE = re.compile(r"\\[ \t]*\r?\n")
+
+
+def _logical_lines(text: str):
+    """(first physical line number, logical line) of `text`, with backslash-continued lines joined."""
+    first, parts = None, []
+    for n, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+        first = n if first is None else first
+        if line.rstrip(" \t").endswith("\\"):
+            parts.append(line.rstrip(" \t")[:-1])
+            continue
+        yield first, "".join(parts) + line
+        first, parts = None, []
+    if parts:
+        yield first, "".join(parts)
+
+
+def _defines(code: str) -> list[str]:
+    """The macro names `code` defines, continued lines joined (`#define \\` then the name)."""
+    return _DEFINE_NAME.findall(_SPLICE.sub("", code))
 
 
 def _after_macro(before: str, macros) -> bool:
@@ -529,7 +550,7 @@ def _after_macro(before: str, macros) -> bool:
 
 def _macro_names(code: str, tree) -> frozenset[str]:
     """The macro names the tree (`tree`, a Hierarchy) and the text `code` define."""
-    return frozenset(tree.defined()) | frozenset(_DEFINE_NAME.findall(code))
+    return frozenset(tree.defined()) | frozenset(_defines(code))
 
 
 def _continued(code: str, start: int, chain: str, macros=frozenset()) -> bool:
@@ -658,7 +679,7 @@ class Hierarchy:
                     self._keyed.append(rel)
                     if "define" in code:
                         self._macros.update(_FN_MACRO.findall(code))
-                        self._defined.update(_DEFINE_NAME.findall(code))
+                        self._defined.update(_defines(code))
                     for c in _UPPER_CALL.finditer(code):
                         self._calls.setdefault(c.group(1), set()).add(rel)
         return self._where
@@ -1271,18 +1292,12 @@ def qualified_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | No
     class's short name that is not plainly the class: a qualifier the pattern does not read whole (`Outer<int>::`,
     `decltype(h)::`, `M(x)::`) or one that names another class, written before `::member` or as the type of the
     variable the member is read on, or one a macro stands before (`decltype(h) SEP C`). Such a name ties nothing,
-    so the old rule's refusal stands. And every `#define` of a listed class's short name, anywhere."""
+    so the old rule's refusal stands."""
     tree = tree or Hierarchy(root)
     table, out = index(rows), []
     for rel, text in _sources(rows, root):
         code = strip(text.replace("\r\n", "\n"))
         scopes, usings, macros = None, None, None
-        # no file may make a listed class's short name a macro: every spelling of it would then be something else
-        names = {short(q) for q in table}
-        for m in _DEFINE_NAME.finditer(code):
-            if m.group(1) in names:
-                out.append(f"{rel}:{code.count(chr(10), 0, m.start()) + 1}: defines a macro named {m.group(1)}, the "
-                           f"short name of a listed class: no file may redefine it")
         for q, members in sorted(table.items()):
             s = short(q)
             if s not in code or not any(m in code for m in members):
@@ -1316,6 +1331,43 @@ def qualified_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | No
                 out.append(f"{rel}:{code.count(chr(10), 0, o) + 1}: {_WORD.match(code, o).group(0)} is reached "
                            f"through a qualified {s} that is not plainly {q} (a qualifier the pattern does not "
                            f"read whole, or another class): write {q} by its own name or move the use")
+    return out
+
+
+DEFINE_DIRS = SOURCE_DIRS + ("port",)   # where a #define of a listed class's short name is looked for
+BUILD_FLAGS = "tools/buildcfg.py"   # the compiler flags, whose -D names are macros of every source
+
+
+def define_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
+    """Each `#define` (continued lines joined) under DEFINE_DIRS, and each `-D` in BUILD_FLAGS, whose macro name
+    is a listed class's short name: every spelling of the name would then be something else, so no file may."""
+    names = {short((r.get("class") or "").strip()) for r in rows} - {""}
+    if not names:
+        return []
+    probe = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(names))) + r")\b")
+    out = []
+    for d in DEFINE_DIRS:
+        base = root / d
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob("*")):
+            if p.suffix not in SOURCE_SUFFIXES or not p.is_file():
+                continue
+            text = p.read_text(encoding="utf-8", errors="replace")
+            if not probe.search(_SPLICE.sub("", text)):
+                continue
+            for n, line in _logical_lines(strip(text.replace("\r\n", "\n"))):
+                m = _DEFINE_NAME.match(line)
+                if m and m.group(1) in names:
+                    out.append(f"{p.relative_to(root).as_posix()}:{n}: defines a macro named {m.group(1)}, the short "
+                               f"name of a listed class: no file may redefine it")
+    flags = root / BUILD_FLAGS
+    if flags.is_file():
+        for n, line in enumerate(flags.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            for m in re.finditer(r"-D\s*(\w+)", line):
+                if m.group(1) in names:
+                    out.append(f"{BUILD_FLAGS}:{n}: defines a macro named {m.group(1)} for every source (-D), the "
+                               f"short name of a listed class: no flag may redefine it")
     return out
 
 
@@ -1373,4 +1425,5 @@ def problems(rows: list[dict] | None = None, root: Path = ROOT) -> list[str]:
     tree = Hierarchy(root)   # one index of the tree for the three passes that read it
     return (row_problems(rows) + source_problems(rows, root) + tree_problems(rows, root, tree)
             + uses_problems(rows, root, tree) + override_problems(rows, root, tree)
-            + undecided_problems(rows, root, tree) + qualified_problems(rows, root, tree))
+            + undecided_problems(rows, root, tree) + qualified_problems(rows, root, tree)
+            + define_problems(rows, root))
