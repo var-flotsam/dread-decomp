@@ -2,7 +2,7 @@
 // component at +0x278, sends the singleton's part at +0x1d78 to the owner's animation (+0x220) with mode 2
 // and sets its id 0x80, notifies the current camera controller, and passes every object of two lists to
 // fn_7100606964 and fn_7100604cc0. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/RefCounted.h"
 #include "game/CAnimationComponent.h"
 #include "game/CKraidAcidBlobsMovementComponent.h"

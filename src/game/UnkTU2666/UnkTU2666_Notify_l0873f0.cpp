@@ -3,8 +3,8 @@
 // placeholders.
 #include <algorithm>
 
-#include "../../../src/game_s7/PropertyBagS7.h"
-#include "../../../src/game_s7/UnkIter.h"
+#include "../../game_s7/PropertyBagS7.h"
+#include "../../game_s7/UnkIter.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

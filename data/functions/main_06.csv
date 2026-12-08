@@ -1,7 +1,7 @@
 address,size,name,name_source,subsystem,status
 0x7100600194,332,fn_7100600194,unknown,game/ai?,O
 0x71006002e0,500,fn_71006002e0,unknown,game/ai?,U
-0x71006004d4,608,fn_71006004d4,unknown,game/ai?,U
+0x71006004d4,608,fn_71006004d4,unknown,game/ai?,O
 0x7100600734,312,CKraidAIComponent_ComputeBoxFromAreaCorners,inferred,game/ai?,O
 0x710060086c,632,CKraidAIComponent_UpdateBellyUncoverAndRelaxAction,inferred,game/ai?,O
 0x7100600ae4,164,CKraidAIComponent_GetBoxAroundTargetOrBase,inferred,game/ai?,O

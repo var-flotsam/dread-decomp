@@ -1,7 +1,7 @@
 address,size,name,name_source,subsystem,status
 0x7100e0005c,240,fn_7100e0005c,unknown,unknown,O
-0x7100e0014c,608,fn_7100e0014c,unknown,unknown,U
-0x7100e003ac,660,fn_7100e003ac,unknown,unknown,U
+0x7100e0014c,608,fn_7100e0014c,unknown,unknown,O
+0x7100e003ac,660,fn_7100e003ac,unknown,unknown,O
 0x7100e00640,704,fn_7100e00640,unknown,unknown,U
 0x7100e00900,336,fn_7100e00900,unknown,unknown,O
 0x7100e00a50,248,fn_7100e00a50,unknown,unknown,O
