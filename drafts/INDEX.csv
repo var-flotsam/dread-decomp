@@ -909,6 +909,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100540430,992,drafts/game/UnkTU811/fn_7100540430.cpp,operations,4.4,235,lean-fam0a,opcodes 92% in order but low score from shifts: original keeps three base pointers (+0x14780; +0x14980; +0x14a
 0x71005421d8,1968,drafts/game/UnkTU811/fn_71005421d8.cpp,calls,2.2,481,sib-cloud-1,51 calls vs 50 (one extra inlined timeline-mask guard copy or similar); part-base register use differs; budget
 0x7100543148,828,drafts/game/UnkTU811/fn_7100543148.cpp,operations,24.2,156,lean-r2kh,original keeps index constants 2 and 3 in x24/x25 across the colour calls (extra saved reg shifts frame); inde
+0x7100543484,612,drafts/game/UnkTU811/UnkTU811_LookAt_l543484.cpp,match,100.0,0,lean-z,byte match held: 5 unchecked relocations to the GameManagerIdTable() inline helper's static and guard (reloc ceiling not raised)
 0x7100543888,680,drafts/game/UnkTU811/fn_7100543888.cpp,operations,50.0,83,lean-r2kh,block layout of the pulse clamp and the [0;1] lerp clamp; off path (phase reset) placement
 0x7100543cd0,1224,drafts/game/UnkTU811/fn_7100543cd0.cpp,registers or order,97.1,9,lean-r2kh,s9/s10 swapped for the two sums; one stp/mov order in the spreads push
 0x7100544a34,1412,drafts/game/UnkTU811/fn_7100544a34.cpp,calls,47.9,182,lean-r2k,empty CStrId: original stores nullptr; ensures the pool; then sets the empty id with no if(!data) recheck (no
