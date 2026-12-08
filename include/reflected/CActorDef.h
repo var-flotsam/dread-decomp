@@ -27,12 +27,9 @@ public:
     ~CActorDef() override;
     bool pooled;  // 0x60: whether the actors of this definition come from a pool made in advance (the name is inferred)
     s32 pool_size;  // 0x64: how many actors the definition's pool holds (the name is inferred)
-    // Documented unknown: read from the file and read nowhere a whole-binary search found (data/documented_unknowns.csv)
-    bool field_0x68;  // 0x68
-    // Documented unknown: puts the definition's actors in the game manager's second actor map, outside the editor (data/documented_unknowns.csv)
-    bool field_0x69;  // 0x69
-    // Documented unknown: puts the definition's actors in the game manager's second actor map, in the editor (data/documented_unknowns.csv)
-    bool field_0x6a;  // 0x6a
+    bool field_0x68;  // 0x68: a flag of the definition's file that nothing reads
+    bool field_0x69;  // 0x69: puts the definition's actors in the game manager's second actor map, outside the editor
+    bool field_0x6a;  // 0x6a: puts the definition's actors in the game manager's second actor map, in the editor
     base::global::CRntVector<base::global::CStrId> sub_actors;  // 0x70: the names of the other actor definitions this one uses, loaded with it (the name is mercury-engine-data-structures')
     base::global::CStrId name;  // 0x98: the definition's name (the name is inferred)
     base::global::CRntVector<CActorComponentDef*> components;  // 0xa0: the definition's component definitions, in priority order (the name is mercury-engine-data-structures')
@@ -43,6 +40,9 @@ static_assert(sizeof(CActorDef) == 0xd0, "CActorDef size");
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CActorDef, pooled) == 0x60, "CActorDef::pooled");
 static_assert(offsetof(CActorDef, pool_size) == 0x64, "CActorDef::pool_size");
+static_assert(offsetof(CActorDef, field_0x68) == 0x68, "CActorDef::field_0x68");
+static_assert(offsetof(CActorDef, field_0x69) == 0x69, "CActorDef::field_0x69");
+static_assert(offsetof(CActorDef, field_0x6a) == 0x6a, "CActorDef::field_0x6a");
 static_assert(offsetof(CActorDef, sub_actors) == 0x70, "CActorDef::sub_actors");
 static_assert(offsetof(CActorDef, name) == 0x98, "CActorDef::name");
 static_assert(offsetof(CActorDef, components) == 0xa0, "CActorDef::components");
