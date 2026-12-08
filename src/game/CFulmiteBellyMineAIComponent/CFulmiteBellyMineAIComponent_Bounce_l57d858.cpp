@@ -5,6 +5,7 @@
 
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "game/CFulmiteBellyMineAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
@@ -12,9 +13,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkBellyMineAI_A3_b64;
-void fn_710057ec5c(UnkBellyMineAI_A3_b64* self, u64 hash);
 
 struct UnkBellyMineOwner_l57d858 {
     u8 pad_0x0[0x1d8];
@@ -81,7 +79,10 @@ void fn_710057d858(UnkBellyMineAI_l57d858* self) {
     CVector2D origin;
     {
         UnkActor* actor = self->actor;
-        CVector3D pos = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
+        f32 x = actor->field_0x44;
+        f32 y = actor->field_0x54;
+        f32 z = actor->field_0x64;
+        CVector3D pos = {x, y, z};
         fn_710007b430(&origin, &pos);
     }
     bounce.origin.x = origin.x;

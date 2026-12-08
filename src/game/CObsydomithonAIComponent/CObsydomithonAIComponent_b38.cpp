@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CObsydomithonAIComponent.h"
 #include "types.h"
 #include "game/UnkBehaviorTree.h"
 
@@ -19,7 +20,6 @@ struct UnkObsydomithonObject {
 
 struct UnkComponent;
 void fn_71006286c0(void* entry, u64 source);
-extern f32 g_unk_71726f9404;
 
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 u32 CObsydomithonAIComponent_InitAttackFromCharClassDef(char* self, void* arg) {

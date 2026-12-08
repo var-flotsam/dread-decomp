@@ -4,9 +4,10 @@
 #include "base/UnkResPathVec.h"
 
 using base::global::CFilePathStrId;
+using base::global::CRntVector;
 using base::global::StringPool;
 
-void fn_7100018450(UnkResPathVec* self, u32 capacity) {
+void fn_7100018450(CRntVector<CFilePathStrId>* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* ids = static_cast<CFilePathStrId*>(
             self->allocator->Allocate((u64)capacity * sizeof(CFilePathStrId), 8, self->flags));
