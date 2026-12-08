@@ -21,3 +21,13 @@ extern UnkPropertyEx<> g_unk_71727639d0;
 extern void* g_unk_7101a9c888[];  // The vtable of a second class with the pointer and a string id.
 void fn_7100b47fb0(UnkIdsArraysRecord* self);
 void fn_7100b3feb8(UnkMapTimersController_b43a3* self, s32 mode, u32 flags);
+// The marker kinds' names, one per kind.
+extern base::global::StrIdBase g_unk_7172763cc8;
+extern base::global::StrIdBase g_unk_7172763cd0;
+extern base::global::StrIdBase g_unk_7172763cd8;
+extern base::global::StrIdBase g_unk_7172763ce0;
+extern base::global::StrIdBase g_unk_7172763ce8;
+extern base::global::StrIdBase g_unk_7172763cf0;
+extern base::global::StrIdBase g_unk_7172763cf8;
+extern base::global::StrIdBase g_unk_7172763d00;
+extern base::global::StrIdBase g_unk_7172763d08;

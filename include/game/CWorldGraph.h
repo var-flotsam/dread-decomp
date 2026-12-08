@@ -7,3 +7,6 @@
 
 struct UnkWorldGraphArray;
 void* fn_7100acc418(UnkWorldGraphArray* array, u32 index);
+
+struct UnkWorldGraphEntries_b47a3;
+s32 CWorldGraph_FindNodeIndexById(UnkWorldGraphEntries_b47a3* self, const u64* key);

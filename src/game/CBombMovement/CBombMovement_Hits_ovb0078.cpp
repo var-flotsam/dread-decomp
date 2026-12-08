@@ -80,7 +80,10 @@ void CBombMovement_ComputePositionNearActor(UnkBombMovement_ovb0078* self, UnkBo
 }
 
 struct UnkListedItem;
-void fn_7100558ed8(void* entity, void* movement);
+// Records a sighting of the target (src/game/UnkTU811/UnkTU811_Track_l558ed8.cpp).
+struct UnkEmmyAI_l558ed8;
+struct UnkTarget_l558ed8;
+void fn_7100558ed8(UnkEmmyAI_l558ed8* self, UnkTarget_l558ed8* target);
 extern u64 g_unk_710164b688;
 
 using base::math::CVector3D;
@@ -111,7 +114,7 @@ void fn_7100aaa6d0(UnkBombMovementState_ovb0078* self) {
     for (; it != end; ++it) {
         auto* item = reinterpret_cast<UnkBombListedItem_ovb0078*>(*it);
         if (item && item->entity)
-            fn_7100558ed8(item->entity, self);
+            fn_7100558ed8(static_cast<UnkEmmyAI_l558ed8*>(item->entity), reinterpret_cast<UnkTarget_l558ed8*>(self));
     }
     UnkGameManager* manager = g_unk_7101d47310;
     UnkActor* owner = self->owner;
