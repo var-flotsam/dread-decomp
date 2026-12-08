@@ -729,6 +729,7 @@ address,digest,verdict,rules,detail
 0x7100dde3e4,a2:2ae8ff4dd4504724537df0d6f32a7e53,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100de03e4,a2:08ceddb764a4bf0d06b3b7b495fa1f40,behaves,12,8 of 9 mutants rejected; similarity 8.1%; operations; mutants 64 made; 9 tried; 8 rejected; 1 unjudged; 0 same
 0x7100deba8c,a2:1e5e7af2f88d4ed417397fe4893d4a77,inconclusive,11,only 98% of the original's instructions ran on inputs that were compared
+0x7100dec088,a2:955041474f5ed5fd75f58394ea7e105d,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100df026c,a2:9852c1a1cce7baf04f3feb133270f69f,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100df4610,a2:f532e0a9bb53b9a3150416fc4558ab56,inconclusive,11,only 95% of the original's instructions ran on inputs that were compared
 0x7100dfc638,a2:e2754dd4ed3de8508ed2b133158bcc04,inconclusive,11,only 88% of the original's instructions ran on inputs that were compared

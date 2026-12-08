@@ -2,6 +2,7 @@
 // that list and re-initialises the entries whose flag at +0x1b2 is clear.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -63,13 +64,16 @@ struct UnkOwner_ldec088 {
 };
 static_assert(__builtin_offsetof(UnkOwner_ldec088, entities) == 0x2690, "UnkOwner_ldec088 layout");
 
-void fn_7100de9f78(UnkOwner_ldec088* self, UnkEntity_ldec088* entity);
+void fn_7100de9f78(UnkGameManager* self, UnkEntity_ldec088* entity);
 
-void fn_7100dec088(UnkOwner_ldec088* self) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7100dec088(UnkGameManager* manager) {
+    // The manager as far as this function reads it.
+    UnkOwner_ldec088* self = reinterpret_cast<UnkOwner_ldec088*>(manager);
     UnkEntityList_ldec088 pending;
     for (UnkEntityList_ldec088::Node* n = self->entities.head; n; n = n->next) {
         UnkEntity_ldec088* entity = n->value;
-        fn_7100de9f78(self, entity);
+        fn_7100de9f78(manager, entity);
         if (!entity->field_0x1b2)
             pending.PushBack(entity);
     }

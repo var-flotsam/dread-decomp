@@ -104,6 +104,9 @@ bool fn_7100de9460(char* self, const base::UnkStrIdMember* key);
 // Shuts the game manager's session down. Every caller passes a second argument (false in the two
 // matched ones); the body never reads it.
 void fn_7100e01164(UnkGameManager* self, bool flag);
+// Runs fn_7100de9f78 on every entity of the list at +0x2690, empties it and re-initialises the ones not
+// flagged at +0x1b2.
+void fn_7100dec088(UnkGameManager* self);
 void fn_7100e02984(UnkGameManager* manager);
 extern UnkResourceCache_ca4ec* g_unk_71727bed88;
 void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
