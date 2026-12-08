@@ -4,12 +4,13 @@
 // (fn_71010c4250). Names and layouts are placeholders.
 #include <stdio.h>
 
-#include "../../../src/game_s7/UnkPropS7.h"
+#include "../../game_s7/UnkPropS7.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkHashStream.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/CModelUpdaterComponent.h"
 #include "game/CSceneComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkSphere.h"
@@ -57,7 +58,10 @@ static inline void ShowPart(UnkModelUpdater_l171fcc* self, const char* name, boo
         fn_7100199420(self->model->slots->parts, &hash, show);
 }
 
-u32 fn_7101171fcc(UnkModelUpdater_l171fcc* self, UnkProp* p) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+u32 fn_7101171fcc(UnkModelUpdater_ovb0032* updater, UnkProp* p) {
+    // This handler's view of the updater.
+    UnkModelUpdater_l171fcc* self = reinterpret_cast<UnkModelUpdater_l171fcc*>(updater);
     if (Is(p, Key(0x2018))) {
         s32 layer = -1;
         CRntFile_Read(reinterpret_cast<CRntFile*>(p->stream), &layer, 4, 1);
