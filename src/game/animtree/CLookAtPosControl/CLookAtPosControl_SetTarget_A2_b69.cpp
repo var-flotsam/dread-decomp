@@ -1,6 +1,7 @@
 // animtree::CLookAtPosControl: set the look-at target (position plus the control's offset) and the blend
 // time (the default at +0x90 when none is given); when fn_71002d603c refuses, the target becomes current.
 #include "base/math/CVectorOps.h"
+#include "game/animtree/CAnimTreeControl.h"
 #include "game/animtree/CLookAtPosControl.h"
 #include "types.h"
 
@@ -16,8 +17,6 @@ struct UnkLookAtPosControl_b69 {
     f32 default_time;  // +0x90
     f32 time;          // +0x94
 };
-
-bool fn_71002d603c(UnkLookAtPosControl_b69* self);
 
 void CLookAtPosControl_SetTargetPos(UnkLookAtPosControl_b69* self, const CVector3D& pos, f32 time) {
     self->target = pos + self->offset;

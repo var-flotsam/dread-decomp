@@ -3,7 +3,7 @@
 // whose path ends in ".bmslink" in the resource registry. Whether the file parsed. Names and layouts
 // are placeholders.
 #include "base/UnkAssetResRef.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkFileReader.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkNamedRegistry.h"
@@ -37,7 +37,7 @@ extern UnkParseCallbacks g_unk_71726a2a30 __attribute__((visibility("hidden")));
 // A link: its file path and the resource it resolves to.
 struct UnkSmartLink_l265e24 {
     CFilePathStrId path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 };
 
 struct UnkSmartLinkGroup_l265e24 {
@@ -110,12 +110,12 @@ bool CDynamicSmartLinkGroup_LoadFromFileAndResolveLinks(UnkSmartLinkGroup_l265e2
                 UnkRegistry_7100d92158* registry = g_unk_7101d4bbc0;
                 UnkSmartLinkIds_l265e24 ids{reinterpret_cast<const CStrId&>(g_unk_71727b98b0), l->path};
                 UnkAssetResRef found =
-                    MakeResourceFromRegistryFactory(registry, reinterpret_cast<const UnkStrIdPathPair*>(&ids), true, nullptr);
-                UnkCountedResource* res = found.ptr;
+                    MakeResourceFromRegistryFactory(registry, reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
+                base::core::CAsset* res = found.ptr;
                 if (l->resource != res) {
                     if (res)
                         ++res->ref_count;
-                    if (UnkCountedResource* old = l->resource) {
+                    if (base::core::CAsset* old = l->resource) {
                         if (--old->ref_count == 0)
                             fn_710001737c(old);
                     }

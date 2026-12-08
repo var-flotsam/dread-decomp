@@ -213,7 +213,7 @@ struct UnkNodeEntry_b0181 {
     }
 };
 
-void fn_7100b74b9c(UnkRenderPool* pool, void* name, UnkSceneNode** out, const CStrId* id);
+UnkSceneNode* fn_7100b74b9c(UnkRenderPool* pool, void* name, UnkSceneNode** out, const CStrId* id);
 
 // Appends an entry whose node the render pool creates for the owner, and returns it.
 UnkNodeEntry_b0181* fn_7101068980(base::global::CRntVector<UnkNodeEntry_b0181>* self, UnkSceneObject_b0181* owner,

@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/CSluggerSpitAttack.h"
 #include "game/UnkAttack.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
@@ -109,7 +110,6 @@ struct UnkSluggerSpitAttack_b46a2;
 struct UnkSluggerSpitAttackReset;
 void fn_71006c4214();
 void fn_71006c0930(UnkSluggerSpitAttackReset* self);
-void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, base::math::Vector3* angles);
 
 void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));

@@ -6,9 +6,11 @@
 #include "game/UnkTUInit.h"
 #include "base/reflection/TypeConverter.h"
 #include "base/global/CStrId.h"
+#include "base/global/CFilePathStrId.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 
+struct UnkPathId_ovb0109;
 struct UnkIdRecord60;
 struct UnkLightsElem_b42a3;
 struct UnkReflType;
@@ -52,3 +54,4 @@ void fn_7100d99934(UnkReflType* self, const base::global::CStrId& name, UnkReflT
 void fn_7100d9b18c(UnkIdRecord60* self, UnkIdRecord60* other);
 void fn_7100d9bffc(UnkLightsElem_b42a3* self, const UnkLightsElem_b42a3* other);
 void fn_7100d9b128(UnkLightsElem_b42a3* self);
+base::global::CFilePathStrId fn_7100d9b3e0(const UnkPathId_ovb0109& path);

@@ -6,7 +6,7 @@
 // Names and layouts are placeholders.
 #include <nn/os.h>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/math/Matrix44.h"
 #include "base/UnkParallelFind.h"
@@ -1024,7 +1024,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
 #include "base/UnkResKey.h"
 
 // The resource if it is a render resource (msapi::res::CRenderRes), else null.
-static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
+static inline base::core::CAsset* AsRenderRes(base::core::CAsset* res) {
     if (!res)
         return nullptr;
     const base::reflection::ReflectedObject* obj = reinterpret_cast<const base::reflection::ReflectedObject*>(res);
@@ -1038,7 +1038,7 @@ struct UnkGfxQ2_b0154;
 void fn_71001c9550(UnkGfxQ2_b0154* self, bool full);
 
 // Registers a texture under a name (a render resource only, else none).
-static inline void RegisterTexture(UnkGraphicsSystem* self, const char* name, UnkCountedResource* texture) {
+static inline void RegisterTexture(UnkGraphicsSystem* self, const char* name, base::core::CAsset* texture) {
     base::global::CStrId id(name, true);
     fn_71001cae0c(self, &id, AsRenderRes(texture), nullptr);
 }
@@ -1064,7 +1064,7 @@ struct UnkGfxDeviceConfig {
     bool field_0x19;
 };
 
-void* fn_71001cb410(UnkGfxSceneRegistry* manager, UnkCountedResource* model, u32 a);
+void* fn_71001cb410(UnkGfxSceneRegistry* manager, base::core::CAsset* model, u32 a);
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
 

@@ -7,6 +7,7 @@
 
 #include "reflected/CGameObject.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/UnkGameBlackboard.h"
 #include "types.h"
 
 class CReserveTankInfo : public CGameObject {
@@ -29,6 +30,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CReserveTankInfo() override;
-    u8 pad_0x10[0x20];
+    CGameBBPropID active_flag_id;  // 0x10: the blackboard id of the tank's "..._ACTIVE" flag, whether the reserve tank is active (the name is inferred, from the property names)
+    CGameBBPropID full_flag_id;  // 0x20: the blackboard id of the tank's "..._FULL" flag, whether the reserve tank is full (the name is inferred, from the property names)
 };
 static_assert(sizeof(CReserveTankInfo) == 0x30, "CReserveTankInfo size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CReserveTankInfo, active_flag_id) == 0x10, "CReserveTankInfo::active_flag_id");
+static_assert(offsetof(CReserveTankInfo, full_flag_id) == 0x20, "CReserveTankInfo::full_flag_id");
+#pragma GCC diagnostic pop

@@ -591,7 +591,7 @@ address,size,name,name_source,subsystem,status
 0x71012128d8,24,fn_71012128d8,unknown,unknown,O
 0x71012128f0,256,fn_71012128f0,unknown,unknown,O
 0x71012129f0,264,fn_71012129f0,unknown,unknown,U
-0x7101212af8,240,fn_7101212af8,unknown,unknown,U
+0x7101212af8,240,fn_7101212af8,unknown,unknown,O
 0x7101212be8,64,fn_7101212be8,unknown,unknown,O
 0x7101212c28,352,fn_7101212c28,unknown,unknown,O
 0x7101212d88,16,fn_7101212d88,unknown,unknown,O

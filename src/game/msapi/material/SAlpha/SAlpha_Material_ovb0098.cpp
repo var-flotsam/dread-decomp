@@ -6,7 +6,7 @@
 #include "base/UnkNoArg.h"
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
@@ -56,19 +56,19 @@ struct UnkMatPolyPass_ovb0098 : UnkMatPolyElem_ovb0098 {
     u8 pad_0x8[0x58];
 };
 
-// A counted reference to a resource (base/UnkCountedResource.h): copies start out empty and then
+// A counted reference to a resource (base/core/CAsset.h): copies start out empty and then
 // take the other's resource.
 struct UnkCountedPtr_ovb0098 {
-    UnkCountedResource* ptr = nullptr;
+    base::core::CAsset* ptr = nullptr;
 
     UnkCountedPtr_ovb0098() = default;
     UnkCountedPtr_ovb0098(const UnkCountedPtr_ovb0098& other) { *this = other; }
     UnkCountedPtr_ovb0098& operator=(const UnkCountedPtr_ovb0098& other) {
-        UnkCountedResource* r = other.ptr;
+        base::core::CAsset* r = other.ptr;
         if (ptr != r) {
             if (r)
                 ++r->ref_count;
-            if (UnkCountedResource* old = ptr) {
+            if (base::core::CAsset* old = ptr) {
                 if (--old->ref_count == 0)
                     fn_710001737c(old);
             }
@@ -79,8 +79,8 @@ struct UnkCountedPtr_ovb0098 {
 };
 
 // Drops the reference in `slot` and clears it.
-static inline void Release(UnkCountedResource*& slot) {
-    if (UnkCountedResource* r = slot) {
+static inline void Release(base::core::CAsset*& slot) {
+    if (base::core::CAsset* r = slot) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
         slot = nullptr;
@@ -139,7 +139,7 @@ static_assert(sizeof(UnkMatStage_ovb0098) == 0x88, "UnkMatStage_ovb0098 placehol
 
 void fn_71001a8f48(UnkMatStage_ovb0098* self) {
     self->vtable = unk_7101a1e328 + 0x10;
-    if (UnkCountedResource* r = self->resource.ptr) {
+    if (base::core::CAsset* r = self->resource.ptr) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }
@@ -221,12 +221,12 @@ void fn_7100169f34(UnkRegistry_710014c790* registry, base::UnkStrIdMember* key);
 // a second resource at 0x388, a registration (handle and key) at 0x390 and the ids at 0x3a8.
 struct UnkMaterialReset_ovb0098 {
     void* vtable;
-    UnkCountedResource* resource;  // 0x8
+    base::core::CAsset* resource;  // 0x8
     u8 pad_0x10[0x320];
     base::global::CRntVector<UnkMatPolyValue_ovb0098> values;  // 0x330
     base::global::CRntVector<UnkMatPolyPass_ovb0098> passes;   // 0x358
-    UnkCountedResource* field_0x380;
-    UnkCountedResource* field_0x388;
+    base::core::CAsset* field_0x380;
+    base::core::CAsset* field_0x388;
     void* handle;              // 0x390
     base::UnkStrIdMember key;  // 0x398
     u8 pad_0x3a0[0x8];

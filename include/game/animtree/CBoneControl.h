@@ -8,3 +8,4 @@
 struct UnkWaterEntry_b57;
 struct UnkWaterLevel_b57;
 UnkWaterLevel_b57 fn_71002e2958(UnkWaterEntry_b57* entry);
+char* fn_71002e28d0(char* p0, char* p1);

@@ -3,7 +3,7 @@
 // g_unk_71727b9930) into it; returns the list's last node. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkLinkedList.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CFilePathStrId.h"
@@ -18,15 +18,15 @@ using base::global::CStrId;
 
 // A counted reference to a resource, as the registry returns it (in memory).
 struct UnkAssetResRef {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkAssetResRef() : ptr(nullptr) {}
     UnkAssetResRef& operator=(const UnkAssetResRef& other) {
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -60,7 +60,7 @@ struct UnkLinkIds_lec0ec4 {
     UnkLinkIds_lec0ec4(const CStrId& category, const UnkTextPath_lec0ec4& path) : category(category), path(path.id) {}
 
     // The registry reads the pair as its id and path pair.
-    const UnkStrIdPathPair* AsPair() const { return reinterpret_cast<const UnkStrIdPathPair*>(this); }
+    const base::core::AssetID* AsPair() const { return reinterpret_cast<const base::core::AssetID*>(this); }
 };
 
 struct UnkLinkNode_lec0ec4 {

@@ -5,11 +5,11 @@
 #include "base/global/CStrId.h"
 #include "game/CAudioComponent.h"
 #include "game/UnkComponent.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU50.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -20,7 +20,7 @@ void fn_710071f878(UnkAudioSound_ovb0015* self);
 
 // As src/game/CAudioComponent/CAudioComponent_Stop_b65a4.cpp has them.
 // The object a handle names while it is still the one the handle was made for.
-static inline UnkSound* Resolve_l718dec(const UnkSoundHandle* handle) {
+static inline UnkSound* Resolve_l718dec(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -47,8 +47,8 @@ struct UnkAudioPathId_l718dec {
 // A sound slot (0xd0 bytes): the playing sound and its rumble.
 struct UnkAudioSlot_l718dec {
     u8 pad_0x0[0x78];
-    UnkSoundHandle sound;   // 0x78
-    UnkSoundHandle rumble;  // 0x88
+    base::snd::SoundHandle sound;   // 0x78
+    base::snd::SoundHandle rumble;  // 0x88
     u8 pad_0x98[0x38];
 };
 static_assert(sizeof(UnkAudioSlot_l718dec) == 0xd0, "layout");

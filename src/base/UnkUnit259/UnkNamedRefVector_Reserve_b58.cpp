@@ -3,7 +3,7 @@
 // UnkCountedRefVector_Reserve_b53.cpp) with a string id in front of the reference. Two copies:
 // fn_71001d7b64 (unit 259) over the string pool and fn_71002682e8 (unit 351,
 // navmesh::CDynamicSmartLinkGroup) over the file-path pool. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -39,22 +39,22 @@ struct UnkMovedId_b58 {
 
 // As UnkCountedRef_b53.
 struct UnkCountedRef_b58 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkCountedRef_b58(UnkCountedRef_b58&& other) {
         ptr = nullptr;
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
         }
     }
     ~UnkCountedRef_b58() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }

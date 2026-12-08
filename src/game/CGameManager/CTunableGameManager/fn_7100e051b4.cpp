@@ -2,7 +2,7 @@
 // runtime asset of the given name into it, under the "actordef" category; a class that loads goes into
 // the factory's cache by its path. Names and layouts are placeholders.
 #include "base/UnkCache.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkResKey.h"
 #include "base/UnkTunableLine.h"
 #include "base/global/CFilePathStrId.h"
@@ -99,7 +99,7 @@ UnkSpawnDefRef_b52 fn_7100e051b4(UnkActorDefFactory* factory, const CStrId* name
     if (object) {
         object->vf_0x18();
         ++object->ref_count;
-        ref.ptr = reinterpret_cast<UnkCountedResource*>(object);
+        ref.ptr = reinterpret_cast<base::core::CAsset*>(object);
     } else {
         ref.ptr = nullptr;
     }
@@ -110,7 +110,7 @@ UnkSpawnDefRef_b52 fn_7100e051b4(UnkActorDefFactory* factory, const CStrId* name
                                    .Str())
             .Path());
     UnkNamedRequest_le051b4 request(*name);
-    UnkCountedResource* resource = ref.ptr;
+    base::core::CAsset* resource = ref.ptr;
     if (fn_71000171a0(resource, reinterpret_cast<const char*>(&key),
                       reinterpret_cast<base::UnkLoadRequest*>(&request)))
         fn_7101193cb4(reinterpret_cast<UnkCache_71011934b0*>(factory),

@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
+#include "game/CSluggerSpitAttack.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -70,7 +71,6 @@ static_assert(__builtin_offsetof(UnkSluggerSpitAttack_l6c3628, field_0xe0) == 0x
 
 struct UnkActor;
 struct UnkSluggerSpitAttack_b46a2;
-void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, base::math::Vector3* angles);
 base::math::Vector3 fn_71006c12e8(UnkSluggerSpitAttack_l6c3628* self, const base::math::Vector3& angles);
 void fn_71006c20cc(UnkSluggerSpitAttack_l6c3628* self, const base::math::Vector3& angles, base::math::Vector3* direction, f32* target_angle,
                    f32* a, f32* b);

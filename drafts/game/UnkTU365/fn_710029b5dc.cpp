@@ -3,7 +3,7 @@
 // components name. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -23,14 +23,14 @@ using namespace base::global;
 // A counted reference to a resource whose destructor reads the pointer once (as in
 // src/game/CSpawnPointComponent/CSpawnPointComponent_b52.cpp).
 struct UnkSpawnDefRef_b52 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkSpawnDefRef_b52& operator=(const UnkSpawnDefRef_b52& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -38,7 +38,7 @@ struct UnkSpawnDefRef_b52 {
         return *this;
     }
     ~UnkSpawnDefRef_b52() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }
@@ -74,26 +74,26 @@ struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
     }
 };
 
-// A counted reference to a resource (base/UnkCountedResource.h); moves copy it.
+// A counted reference to a resource (base/core/CAsset.h); moves copy it.
 struct UnkSmartLinkRef_ovb0128 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkSmartLinkRef_ovb0128() : ptr(nullptr) {}
     UnkSmartLinkRef_ovb0128(const UnkSmartLinkRef_ovb0128& other) : ptr(nullptr) {
-        if (UnkCountedResource* p = other.ptr)
+        if (base::core::CAsset* p = other.ptr)
             Assign(p);
     }
     ~UnkSmartLinkRef_ovb0128() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }
     }
 
     // Takes a reference to p (not null), dropping the held one.
-    void Assign(UnkCountedResource* p) {
+    void Assign(base::core::CAsset* p) {
         ++p->ref_count;
-        if (UnkCountedResource* old = ptr) {
+        if (base::core::CAsset* old = ptr) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
         }
@@ -167,7 +167,7 @@ struct UnkNavActorList_l29b5dc {
 UnkNavActorList_l29b5dc* fn_71011267fc();
 
 // An actor definition (a counted resource) and the type it defines.
-struct UnkNavActorDef_l29b5dc : UnkCountedResource {
+struct UnkNavActorDef_l29b5dc : base::core::CAsset {
     u8 pad_0x58[0x98 - 0x58];
     CStrId type;  // 0x98
 };
@@ -297,7 +297,7 @@ static inline bool IsA(const base::reflection::ReflectedObject* object) {
     return fn_710009d50c(object->refl_GetDynamicClass(), GetClass());
 }
 
-static inline bool Contains(const UnkNavActorDefList_l29b5dc& defs, const UnkCountedResource* def) {
+static inline bool Contains(const UnkNavActorDefList_l29b5dc& defs, const base::core::CAsset* def) {
     for (u32 i = 0; i < defs.count; ++i)
         if (defs.data[i].ptr == def)
             return true;

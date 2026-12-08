@@ -4,7 +4,7 @@
 // state 2 a pair of pointers) and, when the value at +8 is set, takes state 2 with the holder and
 // that value. The reset is that of src/base/animation/CBlendSpaceResource/fn_710000c2c0.cpp. Names and
 // layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "types.h"
@@ -13,10 +13,10 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 struct UnkCountedPtr_b42a1 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkCountedPtr_b42a1() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }

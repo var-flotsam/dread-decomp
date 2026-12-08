@@ -2,7 +2,7 @@
 // model map (entries of 0x20 at +0x1e8, keys at +0x1f0) already has one: loads the model resource at the
 // path, builds the entry (fn_7100938ba0), creates the render model on layer 0 and appends the entry under
 // the name. Always returns true. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkPooledStrId.h"
 #include "base/UnkResKey.h"
 #include "base/UnkStrIdPathPair.h"
@@ -25,7 +25,7 @@ using base::global::CStrId;
 using UnkModelMap_b0119 = base::global::CRntSmallDictionary<base::UnkPooledString, UnkModelValue_b0119>;
 void fn_7100939678(UnkModelMap_b0119* self, u32 capacity);
 void fn_7100938ba0(UnkModelValue_b0119* self, const CStrId* name, const CFilePathStrId* path,
-                   UnkCountedResource* resource);
+                   base::core::CAsset* resource);
 
 // A map entry, built in place by fn_7100938ba0: the resource reference and the render model made for it.
 struct UnkModelEntry_l93852c {

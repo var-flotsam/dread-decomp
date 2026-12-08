@@ -2,7 +2,6 @@
 // tears its members down in reverse order (the set at +0x110, the two owned objects, the records, the
 // string ids, the id table and the resource) and runs the asset's destructor. Names and layouts are
 // placeholders.
-#include "base/UnkCountedResource.h"
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/core/CAsset.h"
@@ -110,7 +109,7 @@ struct UnkPlaythrough_l2ebc18 {
     StringPoolEntry* field_0x58;        // CStrId
     StringPoolEntry* field_0x60;        // CStrId
     StringPoolEntry* field_0x68;        // CFilePathStrId
-    UnkCountedResource* resource;     // 0x70
+    base::core::CAsset* resource;     // 0x70
     UnkIdTable_l2ebc18 table;         // 0x78
     u8 pad_0xa0[0x8];
     StringPoolEntry* field_0xa8;        // CStrId
@@ -132,7 +131,7 @@ void fn_71002ebc18(UnkPlaythrough_l2ebc18* self) {
     ReleaseId(&self->field_0xa8, &g_string_pool);
     self->table.Destroy();
     fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(&self->field_0x60));
-    if (UnkCountedResource* p = self->resource)
+    if (base::core::CAsset* p = self->resource)
         if (--p->ref_count == 0)
             fn_710001737c(p);
     ReleaseId(&self->field_0x68, &g_file_path_pool);

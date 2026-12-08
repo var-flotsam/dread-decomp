@@ -8,7 +8,7 @@
 #include "game/CComponent.h"
 #include "game/CPositionalSoundComponent.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -26,7 +26,7 @@ struct UnkPositionalSound_l14b5ec {
     void* field_0x70;
     void* field_0x78;
     void* field_0x80;
-    UnkSoundHandle handles[2];  // 0x88
+    base::snd::SoundHandle handles[2];  // 0x88
     bool bLoop;
     bool field_0xa9;
     u8 unk_0xaa[6];

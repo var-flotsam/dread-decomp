@@ -1,6 +1,6 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): finds the entry with an index in the
 // group of a kind, clears its resource and path, and sets its value. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -29,7 +29,7 @@ struct UnkSlotEntry_l1a8d38 {
     u32 field_0x6c;
     u32 field_0x70;
     u64 field_0x78;
-    UnkCountedResource* resource;  // 0x80
+    base::core::CAsset* resource;  // 0x80
 
     void Clear() {
         if (resource) {

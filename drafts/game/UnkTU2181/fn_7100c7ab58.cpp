@@ -3,7 +3,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/curves/CCurveResource.h"
@@ -35,7 +35,7 @@ struct UnkId_lc7ab58 {
 
 // The resource found for a path, released when it goes out of scope.
 struct UnkAssetResRef {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
     ~UnkAssetResRef() {
         if (ptr && --ptr->ref_count == 0)
             fn_710001737c(ptr);
@@ -58,7 +58,7 @@ struct UnkRecord_lc7ab58 {
     u32 field_0x4;
     CRntVector<UnkId_lc7ab58> field_0x8;
     CRntVector<UnkId_lc7ab58> field_0x30;
-    UnkCountedResource* curve;  // 0x58
+    base::core::CAsset* curve;  // 0x58
 };
 static_assert(__builtin_offsetof(UnkRecord_lc7ab58, curve) == 0x58, "layout");
 
@@ -96,21 +96,21 @@ void fn_7100c7ab58(UnkRecord_lc7ab58* self, CRntFile* file) {
     UnkRegistry_7100d92158* registry = g_unk_7101d4bbc0;
     UnkResourceIds_lc7ab58 ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4f338), path};
     UnkAssetResRef found =
-        MakeResourceFromRegistryFactory(registry, reinterpret_cast<const UnkStrIdPathPair*>(&ids), true, nullptr);
+        MakeResourceFromRegistryFactory(registry, reinterpret_cast<const base::core::AssetID*>(&ids), true, nullptr);
     // The resource, kept (counted) only when it is a curve.
     UnkAssetResRef kept{nullptr};
-    if (UnkCountedResource* r = found.ptr) {
+    if (base::core::CAsset* r = found.ptr) {
         auto* obj = reinterpret_cast<UnkReflResource_lc7ab58*>(r);
         if (fn_710009d50c(obj->vf_0x0(), reinterpret_cast<const CType*>(fn_7100029a50()))) {
             ++r->ref_count;
             kept.ptr = r;
         }
     }
-    UnkCountedResource* res = kept.ptr;
+    base::core::CAsset* res = kept.ptr;
     if (self->curve != res) {
         if (res)
             ++res->ref_count;
-        if (UnkCountedResource* old = self->curve) {
+        if (base::core::CAsset* old = self->curve) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
         }

@@ -109,7 +109,7 @@ void fn_7100e10aac(UnkLoadingScreen* self) {
 }
 
 // Creating a scene object and keeping it in a set (fn_7100e13928).
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 
 using base::global::CStrId;
@@ -119,11 +119,11 @@ using base::global::CStrId;
 struct UnkSceneObj_71010e2278;
 struct UnkCullView;
 // A counted reference's assignment (the old object is reloaded after the new one's increment).
-static inline void AssignCounted(UnkCountedResource*& self, UnkCountedResource* other) {
+static inline void AssignCounted(base::core::CAsset*& self, base::core::CAsset* other) {
     if (self != other) {
         if (other)
             ++other->ref_count;
-        if (UnkCountedResource* old = self) {
+        if (base::core::CAsset* old = self) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
         }
@@ -154,9 +154,9 @@ struct UnkSceneObjPart {
     virtual void vf_0x90();  // the model changed
 
     u8 pad_0x8[0x70];
-    UnkCountedResource* model;  // +0x78
+    base::core::CAsset* model;  // +0x78
 
-    void SetModel(UnkCountedResource* m) {
+    void SetModel(base::core::CAsset* m) {
         AssignCounted(model, m);
         vf_0x90();
     }
@@ -165,7 +165,7 @@ static_assert(sizeof(UnkSceneObjPart) == 0x80, "UnkSceneObjPart placeholder layo
 struct UnkCreatedSceneObj {
     u8 pad_0x0[0x8];
     u8 key[0x8];  // +0x8: what the set keys
-    UnkCountedResource* field_0x10;
+    base::core::CAsset* field_0x10;
     u8 pad_0x18[0x8];
     UnkSceneObjPart part;  // +0x20
     u8 pad_0xa0[0x88];
@@ -183,7 +183,7 @@ using UnkSceneObjSet = base::global::CRntDictionary<void*, UnkCreatedSceneObj*>;
 // NON_MATCHING(functional): Control flow differ from the original (ours returns nothing, as the only declaration, src/game/CCameraComponent/fn_71010e2278.cpp's, has it, so the object's key is not kept for x0 and the registers around it differ; the original returns the key, which none of its four callers reads; returning the key as a void* makes the function byte-identical); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100e13928(void* set_, void* model_, UnkSceneObj_71010e2278** out, const CStrId* name) {
     auto* set = static_cast<UnkSceneObjSet*>(set_);
-    auto* model = static_cast<UnkCountedResource*>(model_);
+    auto* model = static_cast<base::core::CAsset*>(model_);
     auto* obj = static_cast<UnkCreatedSceneObj*>(AllocateObject(0x210, 0x38));
     fn_710014520c(obj, name);
     if (obj) {

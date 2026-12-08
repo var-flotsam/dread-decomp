@@ -1,7 +1,7 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): warns that a blockable attack is coming: plays the effect
 // the owner's CCharClassTryToLaunchBlockableAttackWarningTrack names (or "blockableattackwarning") and the
 // blockable-attack audio preset. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
@@ -10,7 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFXComponent.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "reflected/CCharClassTryToLaunchBlockableAttackWarningTrack.h"
 #include "types.h"
 
@@ -20,7 +20,7 @@ using base::global::CStrId;
 
 struct UnkWorld;
 struct UnkEntityWithSound;
-UnkSoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b, bool c);
+base::snd::SoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b, bool c);
 
 struct UnkAIOwner_l100544 {
     u8 pad_0x0[0x220];
@@ -48,7 +48,7 @@ struct UnkAI_l100544 {
 struct UnkPresetSound_l100544 {
     CStrId type;
     CFilePathStrId path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkPresetSound_l100544() : type(g_empty_str_id), path(g_empty_file_path_id), resource(nullptr) {}
 

@@ -1,7 +1,7 @@
 // UnkTU2704 (CSpawnPointComponent's unit): the spawn point component's destructor. It drops the two
 // colliders and what their shapes are tracked as, then destroys the members last first and ends with the
 // base component's destructor.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU2704.h"
@@ -38,7 +38,7 @@ void fn_7101125c90(char* p) {
     self->sStartAnimation.~CStrId();
     self->field_0x60.~CGameLink();
     self->field_0x58.~CStrId();
-    if (UnkCountedResource* resource = self->field_0x50) {
+    if (base::core::CAsset* resource = self->field_0x50) {
         if (--resource->ref_count == 0)
             fn_710001737c(resource);
     }

@@ -5,15 +5,15 @@
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "game/CFXComponent.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTimelineCalls.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
-inline UnkSound* UnkSoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
+inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
 
 extern const u64 g_unk_710164aca0;  // reached through the GOT
 extern const u64 g_unk_710164aca8;  // reached through the GOT
@@ -39,8 +39,8 @@ struct UnkHyperBeamGun_l844408 {
     u32 fire_state;  // 0x18a0
     u32 field_0x18a4;
     u8 pad_0x18a8[0x10];
-    UnkSoundHandle sound_a;  // 0x18b8
-    UnkSoundHandle sound_b;  // 0x18c8
+    base::snd::SoundHandle sound_a;  // 0x18b8
+    base::snd::SoundHandle sound_b;  // 0x18c8
     u8 pad_0x18d8[0x20];
     struct Flags {
         bool can_charge;  // 0x18f8
@@ -63,7 +63,7 @@ static_assert(__builtin_offsetof(UnkHyperBeamGun_l844408, glow) == 0x1914, "layo
 static const u64 kGlowPart = 0x805489787ebd4a19;
 static const u64 kIdleTrack = 0xf4061ff25a2163d6;
 
-static inline void StopSound(UnkHyperBeamGun_l844408* self, UnkSoundHandle* sound) {
+static inline void StopSound(UnkHyperBeamGun_l844408* self, base::snd::SoundHandle* sound) {
     if (sound->Get())
         fn_7100d7c510(reinterpret_cast<UnkShipRechargeEntity_b49a4*>(self->owner), sound, 0.0f, 0.0f);
 }

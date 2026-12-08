@@ -161,7 +161,8 @@ public:
     f32 fStallDetectionBigRadius;  // 0x1e4
     f32 fStallDetectionTimeOnBigRadius;  // 0x1e8
     f32 fStallDetectionTimeOnSmallRadius;  // 0x1ec
-    u8 pad_0x1f0[0x4];
+    // Documented unknown: no function reads or writes it on its own (data/documented_unknowns.csv)
+    u32 field_0x1f0;  // 0x1f0
     bool bSetStopAndSearchAnimInLastPerception;  // 0x1f4
     f32 fTimeOutOfCameraToEndChase;  // 0x1f8
     bool bVisionConeThroughScenario;  // 0x1fc

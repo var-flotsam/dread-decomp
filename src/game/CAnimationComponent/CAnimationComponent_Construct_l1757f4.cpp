@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkInitRecord_0x5c.h"
 #include "base/global/CRntVector.h"

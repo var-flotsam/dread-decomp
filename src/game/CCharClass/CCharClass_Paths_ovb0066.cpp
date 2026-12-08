@@ -2,7 +2,7 @@
 // of a class above the base at fn_7100254d6c (destructor fn_7100254e84, reset fn_7100255158). It
 // holds a table of counted resources and string ids at +0xd0 (cleared by fn_71011ac8e8), a counted
 // resource at +0xf8 and a list of file-path ids at +0x100. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
@@ -33,13 +33,13 @@ struct UnkPathNode_ovb0066 {
 struct UnkCharClass_ovb0066 {
     void** vtable;
     u8 base[0xc8];
-    UnkCountedResource** refs;  // 0xd0
+    base::core::CAsset** refs;  // 0xd0
     void* ids;                  // 0xd8
     u64 count;                  // 0xe0
     u32 field_0xe8;
     u32 field_0xec;
     base::IAllocator* table_allocator;  // 0xf0
-    UnkCountedResource* counted;          // 0xf8
+    base::core::CAsset* counted;          // 0xf8
     base::UnkVtableList<UnkPathNode_ovb0066> paths;            // 0x100
     u32 field_0x130;
     f32 field_0x134;
@@ -99,7 +99,7 @@ void fn_71011abec4(UnkCharClass_ovb0066* self) {
     self->vtable = g_unk_7101cb57b8 + 2;
     self->paths.vtable = g_unk_7101a1b030 + 2;
     self->paths.ClearDestroying();
-    if (UnkCountedResource* counted = self->counted) {
+    if (base::core::CAsset* counted = self->counted) {
         if (--counted->ref_count == 0)
             fn_710001737c(counted);
     }

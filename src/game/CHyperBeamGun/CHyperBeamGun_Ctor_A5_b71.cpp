@@ -7,7 +7,7 @@
 #include "base/color/CColor4F.h"
 #include "base/core/CBaseObject.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 struct UnkNode;
@@ -15,7 +15,7 @@ struct UnkWaveBeamGun_A5_b71;
 void fn_7100867aa0(UnkWaveBeamGun_A5_b71* self);
 extern void* g_unk_7101a77de8[];
 
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 
 struct UnkHyperRef_A5_b71 {
     void* ref;
@@ -34,9 +34,9 @@ struct UnkHyperBeamGunCtor_A5_b71 {
     u64 field_0x1898;
     u32 field_0x18a0;
     u8 pad_0x18a4[0x4];
-    UnkSoundHandle sound_a;  // 0x18a8
-    UnkSoundHandle sound_b;  // 0x18b8
-    UnkSoundHandle sound_c;  // 0x18c8
+    base::snd::SoundHandle sound_a;  // 0x18a8
+    base::snd::SoundHandle sound_b;  // 0x18b8
+    base::snd::SoundHandle sound_c;  // 0x18c8
     UnkHyperRef_A5_b71 ref_a;  // 0x18d8
     UnkHyperRef_A5_b71 ref_b;  // 0x18e8
     u16 field_0x18f8;

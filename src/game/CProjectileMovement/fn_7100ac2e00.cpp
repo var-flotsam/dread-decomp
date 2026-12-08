@@ -1,6 +1,6 @@
 // Destructor body of the component built by fn_7100ac2c5c: drops the bound callback, then
 // releases the member ids and reference-counted objects and runs the base destructor.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -36,7 +36,7 @@ struct UnkComponent_0x5b8_ac2e00 {
     u8 unk_0x538[0x48];
     StringPoolEntry* field_0x580;  // CStrId
     StringPoolEntry* field_0x588;  // CFilePathStrId
-    UnkCountedResource* field_0x590;
+    base::core::CAsset* field_0x590;
     StringPoolEntry* field_0x598;  // CStrId
     void* field_0x5a0;
     void* field_0x5a8;
@@ -74,7 +74,7 @@ void fn_7100ac2e00(UnkComponent_0x5b8_ac2e00* self) {
     self->field_0x5a8 = nullptr;
     ReleaseId(&self->field_0x598, &g_string_pool);
     fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(&self->field_0x580));
-    if (UnkCountedResource* p = self->field_0x590)
+    if (base::core::CAsset* p = self->field_0x590)
         if (--p->ref_count == 0)
             fn_710001737c(p);
     ReleaseId(&self->field_0x588, &g_file_path_pool);

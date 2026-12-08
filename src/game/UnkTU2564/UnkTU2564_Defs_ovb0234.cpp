@@ -9,7 +9,7 @@
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -498,7 +498,7 @@ void fn_7100025398(void* self);  // the base's constructor
 struct UnkIdPathResource_b0234 {
     CStrId id;
     CFilePathStrId path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkIdPathResource_b0234() : id(base::global::CStrId::Empty()), path(g_empty_file_path_id), resource(nullptr) {}
 };

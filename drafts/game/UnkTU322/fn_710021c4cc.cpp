@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -41,7 +41,7 @@ struct UnkTextureHolder_l21c4cc {
 static_assert(__builtin_offsetof(UnkTextureHolder_l21c4cc, field_0x40) == 0x40, "layout");
 
 // The resource if it is a render resource (msapi::res::CRenderRes), else null.
-static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
+static inline base::core::CAsset* AsRenderRes(base::core::CAsset* res) {
     if (!res)
         return nullptr;
     const base::reflection::ReflectedObject* obj = reinterpret_cast<const base::reflection::ReflectedObject*>(res);
@@ -62,7 +62,7 @@ void fn_710021c4cc(UnkTextureHolder_l21c4cc* self) {
     UnkResKey key = TextureKey("gui/textures/white.bctex");
     UnkResRef loaded = fn_71000ead80(g_unk_7101d472f8, &key, 8, nullptr);
     UnkResRef texture;
-    if (UnkCountedResource* res = AsRenderRes(loaded.ptr)) {
+    if (base::core::CAsset* res = AsRenderRes(loaded.ptr)) {
         ++res->ref_count;
         texture.ptr = res;
     }

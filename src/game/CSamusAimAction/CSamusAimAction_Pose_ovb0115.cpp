@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU19.h"
 #include "types.h"
 
 struct UnkAimBlendSpace_ovb0115 {
@@ -25,9 +26,6 @@ struct UnkSamusAimAction_ovb0115 {
     u8 pad_0xb8[0x8];
     UnkAimBlendSpace_ovb0115* blend;  // 0xc0
 };
-
-void fn_71000121b0(UnkAimBlendSpace_ovb0115* blend, void* a, const base::math::Matrix44* m, void* b, void* c, void* d,
-                   bool flag);
 
 bool fn_7100c9adbc(UnkSamusAimAction_ovb0115* self, void* a, void* b, void* c, void* d, bool flag) {
     u64 hash = self->anim->type->hash;

@@ -4,7 +4,7 @@
 // as the hand-written sources know it: the group keeps an array of them at +0x48 (new[] with the count in
 // front). Its constructor (fn_7100c9db18) and destructor (fn_7100c9dd20) are out of line. Names and layouts
 // are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkStaticStrId.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
@@ -24,13 +24,13 @@ extern UnkStaticIdPath g_unk_7172795f50[3] __attribute__((visibility("hidden")))
 struct UnkBreakableTileSlot {
     base::global::CStrId id;
     base::global::CFilePathStrId path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
 
     UnkBreakableTileSlot() : id(base::global::CStrId::Empty()), path(g_empty_file_path_id), resource(nullptr) {}
     // Releases the ids and the resource (fn_7100027044), then drops the slot's own reference.
     __attribute__((always_inline)) ~UnkBreakableTileSlot() {
         fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(this));
-        if (UnkCountedResource* r = resource)
+        if (base::core::CAsset* r = resource)
             if (--r->ref_count == 0)
                 fn_710001737c(r);
     }

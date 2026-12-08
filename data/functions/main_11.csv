@@ -1275,7 +1275,7 @@ address,size,name,name_source,subsystem,status
 0x710115596c,264,fn_710115596c,unknown,game/components?,U
 0x7101155a74,720,fn_7101155a74,unknown,game/components?,U
 0x7101155d44,156,fn_7101155d44,unknown,game/components?,O
-0x7101155de0,436,fn_7101155de0,unknown,game/components?,U
+0x7101155de0,436,fn_7101155de0,unknown,game/components?,O
 0x7101155f94,196,fn_7101155f94,unknown,game/components?,O
 0x7101156058,152,fn_7101156058,unknown,game/components?,O
 0x71011560f0,328,fn_71011560f0,unknown,game/components?,O
@@ -1724,7 +1724,7 @@ address,size,name,name_source,subsystem,status
 0x7101173c60,380,CModelUpdaterComponent_QueueProceduralNodeMove,inferred,game/components?,O
 0x7101173ddc,280,fn_7101173ddc,unknown,game/components?,O
 0x7101173ef4,724,fn_7101173ef4,unknown,game/components?,U
-0x71011741c8,332,fn_71011741c8,unknown,game/components?,U
+0x71011741c8,332,fn_71011741c8,unknown,game/components?,O
 0x7101174314,168,CModelUpdaterComponent_ReleaseModelAndApplyPath,inferred,game/components?,O
 0x71011743bc,92,CModelUpdaterComponent_ModelHasPartWithId,inferred,game/components?,O
 0x7101174418,28,CModelUpdaterComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -1989,7 +1989,7 @@ address,size,name,name_source,subsystem,status
 0x71011849c8,724,fn_71011849c8,unknown,game?,O
 0x7101184c9c,2484,fn_7101184c9c,unknown,game?,U
 0x7101185650,208,fn_7101185650,unknown,game?,O
-0x7101185720,392,fn_7101185720,unknown,game?,U
+0x7101185720,392,fn_7101185720,unknown,game?,O
 0x71011858a8,60,fn_71011858a8,unknown,game?,O
 0x71011858e4,32,fn_71011858e4,unknown,game?,O
 0x7101185904,880,fn_7101185904,unknown,game?,U
@@ -2305,7 +2305,7 @@ address,size,name,name_source,subsystem,status
 0x71011a2e1c,56,fn_71011a2e1c,unknown,game/world?,O
 0x71011a2e54,360,CScenario_FindNearestNonDebugActorToPoint,inferred,game/world?,O
 0x71011a2fbc,20,fn_71011a2fbc,unknown,game/world?,O
-0x71011a2fd0,592,fn_71011a2fd0,unknown,game/world?,U
+0x71011a2fd0,592,fn_71011a2fd0,unknown,game/world?,O
 0x71011a3220,20,fn_71011a3220,unknown,game/world?,O
 0x71011a3234,164,fn_71011a3234,unknown,game/world?,O
 0x71011a32d8,668,fn_71011a32d8,unknown,game/world?,U
@@ -2585,9 +2585,9 @@ address,size,name,name_source,subsystem,status
 0x71011b80b8,84,fn_71011b80b8,unknown,unknown,O
 0x71011b810c,84,fn_71011b810c,unknown,gui?,O
 0x71011b8160,84,fn_71011b8160,unknown,gui?,O
-0x71011b81b4,400,fn_71011b81b4,unknown,script/bindings?,U
+0x71011b81b4,400,fn_71011b81b4,unknown,script/bindings?,O
 0x71011b8344,300,fn_71011b8344,unknown,gui?,O
-0x71011b8470,396,fn_71011b8470,unknown,gui?,U
+0x71011b8470,396,fn_71011b8470,unknown,gui?,m
 0x71011b85fc,296,fn_71011b85fc,unknown,unknown,O
 0x71011b8724,108,fn_71011b8724,unknown,gui?,O
 0x71011b8790,156,fn_71011b8790,unknown,gui?,O
@@ -2715,7 +2715,7 @@ address,size,name,name_source,subsystem,status
 0x71011bd218,32,fn_71011bd218,unknown,gui?,O
 0x71011bd238,72,fn_71011bd238,unknown,gui?,O
 0x71011bd280,312,fn_71011bd280,unknown,gui?,O
-0x71011bd3b8,328,fn_71011bd3b8,unknown,gui?,U
+0x71011bd3b8,328,fn_71011bd3b8,unknown,gui?,O
 0x71011bd500,696,fn_71011bd500,unknown,gui?,U
 0x71011bd7b8,320,fn_71011bd7b8,unknown,gui?,O
 0x71011bd900,760,fn_71011bd900,unknown,gui?,O
@@ -3176,7 +3176,7 @@ address,size,name,name_source,subsystem,status
 0x71011d3954,76,fn_71011d3954,unknown,engine/reflection?,O
 0x71011d39a0,156,fn_71011d39a0,unknown,unknown,O
 0x71011d3a3c,76,fn_71011d3a3c,unknown,engine/reflection?,O
-0x71011d3a88,236,fn_71011d3a88,unknown,unknown,U
+0x71011d3a88,236,fn_71011d3a88,unknown,unknown,O
 0x71011d3b74,76,fn_71011d3b74,unknown,engine/reflection?,O
 0x71011d3bc0,68,fn_71011d3bc0,unknown,unknown,O
 0x71011d3c04,76,fn_71011d3c04,unknown,engine/reflection?,O

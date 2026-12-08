@@ -5,7 +5,7 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/animation/CBlendSpaceResource.h"
@@ -52,7 +52,7 @@ UnkEnumType* fn_71002ea9dc();
 
 struct UnkRcBinding_b0163 {
     UnkEnumType* type;
-    UnkCountedResource** ref;
+    base::core::CAsset** ref;
 };
 
 s32 fn_7101095cf0(lua_State* L) {
@@ -97,7 +97,7 @@ s32 fn_7101095cf0(lua_State* L) {
 
 namespace lua_bind {
 s32 RetrievePlaythrough(lua_State* L) {
-    UnkCountedResource* held = nullptr;
+    base::core::CAsset* held = nullptr;
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
         const char* text = name;
@@ -117,7 +117,7 @@ s32 RetrievePlaythrough(lua_State* L) {
         UnkResourceManager* manager = g_unk_71726ae8a8;
         UnkPathIdsFromText ids(*str);
         new (&slot.handle) UnkResourceHandle(fn_71002f7048(manager, ids.ids));
-        UnkCountedResource* picked = slot.handle.ptr;
+        base::core::CAsset* picked = slot.handle.ptr;
         if (picked) {
             if (!fn_710009d50c(reinterpret_cast<ReflectedObject*>(picked)->refl_GetDynamicClass(), fn_71002e970c()))
                 picked = nullptr;

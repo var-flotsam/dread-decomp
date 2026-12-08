@@ -1,20 +1,20 @@
 // From unit 229 of tools/tu_map.py (0x71001a12f4-0x71001a9f3c, hint msapi::material): takes a counted
-// reference (base/UnkCountedResource.h) to a resource at +0x8, then reads it through an in-memory
+// reference (base/core/CAsset.h) to a resource at +0x8, then reads it through an in-memory
 // file (base/global/CRntFile.h) over the resource's data at +0x58 (flags 0x16), with fn_71001a6644.
 // Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkHashStream.h"
 #include "base/global/CRntFile.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
-struct UnkUnit229Resource : UnkCountedResource {
+struct UnkUnit229Resource : base::core::CAsset {
     void* data;  // 0x58
 };
 
 struct UnkUnit229Object {
     void* vtable;
-    UnkCountedResource* resource;  // 0x8
+    base::core::CAsset* resource;  // 0x8
 };
 
 void fn_71001a6644(UnkUnit229Object* self, base::global::CRntFile* file);
@@ -23,7 +23,7 @@ void fn_71001a65b8(UnkUnit229Object* self, UnkUnit229Resource* resource) {
     if (self->resource != resource) {
         if (resource)
             ++resource->ref_count;
-        UnkCountedResource* old = self->resource;
+        base::core::CAsset* old = self->resource;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         self->resource = resource;

@@ -1,16 +1,16 @@
 // Unit 259: removes the resource record a string id names from an owner's id-keyed record array,
 // dropping its resource reference first. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkResRecord_l1d50f8 {
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
     u64 field_0x8;
 
     void Clear() {
-        if (UnkCountedResource* p = resource) {
+        if (base::core::CAsset* p = resource) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
             resource = nullptr;

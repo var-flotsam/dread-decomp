@@ -2,7 +2,7 @@
 // objects of its four pointer arrays (giving the decal resources back to their manager) and frees the
 // arrays, releases the counted resources, then destroys the holder at +0x210 and the resource vector
 // and runs the base destructor. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU216.h"
@@ -22,10 +22,10 @@ struct UnkPart_l192b50 {
 
 // A counted reference to a resource, released when the last one goes.
 struct UnkResourceRef_l192b50 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkResourceRef_l192b50() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }

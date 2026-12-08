@@ -5,7 +5,7 @@
 #include <functional>
 #include <memory>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -31,7 +31,7 @@ void fn_7100008ea4(UnkSharedFnPtr<UnkSharedFnPointee2>* self,
                    std::unique_ptr<UnkSharedFnPointee2, std::function<void(UnkSharedFnPointee2*)>>* r);
 
 struct UnkAssetResRef {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
     ~UnkAssetResRef() {
         if (ptr && --ptr->ref_count == 0)
             fn_710001737c(ptr);
@@ -61,7 +61,7 @@ struct UnkMadeShared_lc965a0 {
 
 struct UnkActionSource_lc965a0 {
     u8 pad_0x0[0x50];
-    UnkCountedResource* asset;  // 0x50
+    base::core::CAsset* asset;  // 0x50
 };
 
 struct UnkActionTarget_lc965a0 {
@@ -84,13 +84,13 @@ struct UnkActionInstance_lc965a0 {
 
 void fn_710070da30(UnkActionTarget_lc965a0* target, UnkActionInstance_lc965a0** instance);
 
-static inline bool IsAsset(UnkCountedResource* res) {
+static inline bool IsAsset(base::core::CAsset* res) {
     auto* obj = reinterpret_cast<ReflectedObject*>(res);
     return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100016894());
 }
 
 // A counted reference to the resource when it is an asset, else null.
-static inline UnkAssetResRef AsAsset(UnkCountedResource* res) {
+static inline UnkAssetResRef AsAsset(base::core::CAsset* res) {
     UnkAssetResRef ref{nullptr};
     if (res && IsAsset(res)) {
         ++res->ref_count;

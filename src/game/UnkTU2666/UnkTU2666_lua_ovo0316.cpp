@@ -31,7 +31,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkGameManager.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -46,7 +46,7 @@ struct UnkNamedKey_b0163 {
     u64 hash;  // 0x30
 };
 struct UnkWeakTarget;
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 struct UnkEntitySoundComponent;
 struct UnkInterp_7100105d34;
 
@@ -88,7 +88,7 @@ static inline s32 SetEntitySound_b0163(lua_State* L) {
     if (!entity)
         return 0;
     UnkEntitySoundComponent* component = entity->field_0x2b8;
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     new (&slot.path) CFilePathStrId(sound_name, true);
     handle = CAudioComponent_FindSoundHandleByPath(component, &slot.path);
     slot.path.~CFilePathStrId();

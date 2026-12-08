@@ -18,7 +18,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU50.h"
 #include "game/UnkTimelineCalls.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "reflected/CCharClassMaintainSPRTrack.h"
 #include "types.h"
 
@@ -26,7 +26,7 @@ using base::global::CFilePathStrId;
 using base::math::CVector3D;
 
 struct UnkShotManager_b0011;
-UnkSoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant);
+base::snd::SoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant);
 bool fn_7100dadf20(UnkEmmyRegistry_b55* registry);
 struct UnkSmAbility_A2_b63;
 void fn_71002f8de4(UnkSmAbility_A2_b63* self, f32 dt);
@@ -224,7 +224,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
         void* playing = self->sound.Get();
         if (self->charge > 0.0f) {
         if (!playing) {
-            UnkSoundHandle sound = fn_7100ed6a10(Sounds(), 0xb, 0);
+            base::snd::SoundHandle sound = fn_7100ed6a10(Sounds(), 0xb, 0);
             self->sound.slot = reinterpret_cast<UnkSlotHandle_l3041c0::Slot*>(sound.ref);
             self->sound.id = sound.serial;
         }

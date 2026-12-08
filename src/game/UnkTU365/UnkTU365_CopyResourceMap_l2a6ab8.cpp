@@ -2,7 +2,7 @@
 // Names are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCountedRef_l2a6d38.h"
@@ -25,10 +25,10 @@ void fn_71002a6ab8(UnkCountedRefArrays_l2a6d38* self, const UnkCountedRefArrays_
         UnkCountedRef_l2a6d38* dst = self->values;
         const UnkCountedRef_l2a6d38* src = other->values;
         dst[i].ptr = nullptr;
-        UnkCountedResource* res = src[i].ptr;
+        base::core::CAsset* res = src[i].ptr;
         if (res) {
             ++res->ref_count;
-            UnkCountedResource* old = dst[i].ptr;
+            base::core::CAsset* old = dst[i].ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             dst[i].ptr = res;

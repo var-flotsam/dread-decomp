@@ -3,7 +3,7 @@
 // fn_710000efe0) is assigned (or moved, fn_710000e1b8) member by member: a word, a file-path id and a counted resource
 // reference (the members of src/base/animation/CBlendSpaceResource/CBlendSpaceResource_Assign.cpp).
 // Names are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
@@ -48,14 +48,14 @@ struct UnkBlendPathId_b49a1 {
 
 // A counted reference whose assignment reads the source pointer first.
 struct UnkBlendRef_b49a1 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkBlendRef_b49a1& operator=(const UnkBlendRef_b49a1& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;

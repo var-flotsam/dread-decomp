@@ -1604,7 +1604,7 @@ address,size,name,name_source,subsystem,status
 0x71000700b4,168,fn_71000700b4,unknown,unknown,O
 0x710007015c,168,fn_710007015c,unknown,unknown,O
 0x7100070204,160,fn_7100070204,unknown,unknown,U
-0x71000702a4,160,fn_71000702a4,unknown,unknown,U
+0x71000702a4,160,fn_71000702a4,unknown,unknown,O
 0x7100070344,188,fn_7100070344,unknown,unknown,O
 0x7100070400,156,fn_7100070400,unknown,unknown,U
 0x710007049c,172,fn_710007049c,unknown,unknown,O
@@ -2527,7 +2527,7 @@ address,size,name,name_source,subsystem,status
 0x7100095ff4,264,fn_7100095ff4,unknown,engine/reflection?,O
 0x71000960fc,4,fn_71000960fc,unknown,engine/reflection?,O
 0x7100096100,244,base::reflection::CClass::refl_GetClass,reflection,engine/reflection,O
-0x71000961f4,476,fn_71000961f4,unknown,engine/reflection?,U
+0x71000961f4,476,fn_71000961f4,unknown,engine/reflection?,O
 0x71000963d0,340,base::reflection::CClass::refl_InitClass,reflection,engine/reflection,O
 0x7100096524,224,AddReflectedField,inferred,engine/reflection?,O
 0x7100096604,452,fn_7100096604,unknown,engine/reflection?,O
@@ -5816,7 +5816,7 @@ address,size,name,name_source,subsystem,status
 0x71000fd9f8,292,fn_71000fd9f8,unknown,engine/base?,U
 0x71000fdb1c,1212,fn_71000fdb1c,unknown,engine/base?,U
 0x71000fdfd8,260,fn_71000fdfd8,unknown,engine/base?,U
-0x71000fe0dc,284,fn_71000fe0dc,unknown,engine/base?,U
+0x71000fe0dc,284,fn_71000fe0dc,unknown,engine/base?,m
 0x71000fe1f8,256,fn_71000fe1f8,unknown,engine/base?,m
 0x71000fe2f8,288,fn_71000fe2f8,unknown,engine/base?,U
 0x71000fe418,340,fn_71000fe418,unknown,engine/base?,O
