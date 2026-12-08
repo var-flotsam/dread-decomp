@@ -1,6 +1,6 @@
 // Unit 25: resolves an AssetID through an asset path table (base/core/AssetPathTable.h): the
 // AssetID the type's record gives the path without a search; when both ids come back empty, the one
-// the search returns instead.
+// the search returns instead, searching from `base_path`'s folder too.
 
 #include "base/core/AssetID.h"
 #include "base/core/AssetPathTable.h"
@@ -8,16 +8,15 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+using base::core::AssetID;
 using base::core::AssetPathTable;
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPool;
 using base::global::StringPoolEntry;
 
-using UnkResult = base::core::AssetID;
-
-UnkResult fn_710001af30(AssetPathTable* table, const UnkResult* key);
-UnkResult fn_710001b12c(AssetPathTable* table, const UnkResult* key, u64 arg);
+AssetID fn_710001af30(AssetPathTable* table, const AssetID* key);
+AssetID fn_710001b12c(AssetPathTable* table, const AssetID* key, const CFilePathStrId* base_path);
 
 // Releases `old`, the id `dst` holds (left empty), then takes `src`'s; `src` is left empty.
 inline void TakeName(CStrId& dst, StringPoolEntry* old, CStrId& src) {
@@ -46,15 +45,15 @@ inline void TakePath(CFilePathStrId& dst, StringPoolEntry* old, CFilePathStrId& 
     src.data = &pool->empty;
 }
 
-UnkResult fn_710001b870(AssetPathTable* table, const UnkResult* key, u64 arg) {
-    UnkResult result = fn_710001af30(table, key);
+AssetID fn_710001b870(AssetPathTable* table, const AssetID* key, const CFilePathStrId* base_path) {
+    AssetID result = fn_710001af30(table, key);
     StringPoolEntry* name = result.id.data;
     if (name != &g_string_pool->empty)
         return result;
     StringPoolEntry* path = result.path.data;
     if (path != &g_file_path_pool->empty)
         return result;
-    UnkResult fallback = fn_710001b12c(table, key, arg);
+    AssetID fallback = fn_710001b12c(table, key, base_path);
     TakeName(result.id, name, fallback.id);
     TakePath(result.path, path, fallback.path);
     return result;

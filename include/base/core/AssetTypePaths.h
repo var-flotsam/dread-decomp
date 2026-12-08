@@ -26,9 +26,9 @@ struct AssetTypePaths {
     // The AssetID a file name resolves to without a search: fn_710001af30 returns the value under the file
     // path, and fn_710001b870 keeps it when it is set.
     base::global::CRntSmallDictionary<base::global::CFilePathStrId, AssetID> path_overrides;
-    // Documented unknown: a second dictionary of file paths to AssetIDs, built, copied, assigned and
-    // destroyed with path_overrides; nothing in the binary adds to it or reads it
-    // (data/documented_unknowns.csv).
+    // Documented unknown: a second dictionary of file paths to AssetIDs, built empty, and otherwise only
+    // copied, moved (fn_7100017948, fn_710001871c), assigned and destroyed with the record; nothing in the
+    // binary adds to it or reads it (data/documented_unknowns.csv).
     base::global::CRntSmallDictionary<base::global::CFilePathStrId, AssetID> field_0x28;
     // The folders searched in order for a file name (fn_710001b12c), appended to by fn_710001acf8.
     base::global::CRntVector<base::global::CFilePathStrId> search_paths;  // 0x50
