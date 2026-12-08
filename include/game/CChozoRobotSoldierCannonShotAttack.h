@@ -5,6 +5,10 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+namespace base::math {
+struct Matrix44;
+}
+
 struct UnkAimSamples_b8fb48;
 struct UnkCannonShot_l464fc4;
 
@@ -14,3 +18,5 @@ void fn_7100467cc4(UnkAimSamples_b8fb48* self, s32 capacity);
 extern UnkAimSamples_b8fb48 g_unk_71726cb9c8;
 extern bool g_unk_71726cb9c0;
 f32 fn_710046534c(UnkCannonShot_l464fc4* self);
+// The aim sample for an angle in degrees, turned and moved into frame.
+base::math::Matrix44 fn_71004674d8(void* self, const base::math::Matrix44& frame, f32 angle);
