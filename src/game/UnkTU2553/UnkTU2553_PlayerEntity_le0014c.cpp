@@ -22,14 +22,10 @@ using base::global::CStrId;
 
 struct UnkActorParts_b52;
 
-// The creation flags fn_7101193f88 takes.
+// The creation flags fn_7101193f88 (game/UnkTU2729.h) takes.
 struct alignas(8) UnkSpawnFlags_le0014c {
     u32 bits;
 };
-
-// Creates an entity named `name` from the character class `char_class`.
-void* fn_7101193f88(UnkActorDefFactory* factory, const CRntString* name, void* char_class,
-                    const UnkSpawnFlags_le0014c& flags, void* extra);
 
 // The entity created: its flags and a byte set before it is placed.
 struct UnkMainEntity_le0014c {
