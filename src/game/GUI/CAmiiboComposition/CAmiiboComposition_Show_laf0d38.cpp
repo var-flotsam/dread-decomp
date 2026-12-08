@@ -10,6 +10,7 @@
 #include "game/UnkAmiiboCallback_laf0d38.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU0.h"
@@ -105,7 +106,7 @@ void fn_7100af0d38(UnkAmiiboComposition_laf0d38* self) {
     self->field_0x230 = false;
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x820;
-    if (fn_71010474f4(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0xb4],
+    if (fn_71010474f4(blackboard, GameManagerIdTable().field_0x5a0,
                       DefId_laf0d38(g_unk_717275b0c8).id)) {
         if (Messages()->field_0x2f8 != 0)
             return;
@@ -114,7 +115,7 @@ void fn_7100af0d38(UnkAmiiboComposition_laf0d38* self) {
         self->child->PlayAnimation("Rotate", false);
         return;
     }
-    const CStrId& section = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0xb4];
+    const CStrId& section = GameManagerIdTable().field_0x5a0;
     const CGameBBPropID& name = DefId_laf0d38(g_unk_717275b0c8);
     bool seen = true;
     SetFlag_laf0d38(blackboard, section, name, &seen);

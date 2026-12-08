@@ -7,6 +7,7 @@
 #include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU39.h"
@@ -52,16 +53,16 @@ void fn_7100e00cc0(UnkGameManager* manager, bool on) {
         return;
     bool finished = false;
     CBlackboard* blackboard = &self->blackboard;
-    ReadFlag_le00cc0(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+    ReadFlag_le00cc0(blackboard, GameManagerIdTable().field_0x1148,
                      g_unk_7172759278, &finished);
     if (finished)
         return;
     self->cooldown = on;
     fn_71000303c0(&self->cooldown_watchers, &self->cooldown);
-    SetFlag_le00cc0(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+    SetFlag_le00cc0(blackboard, GameManagerIdTable().field_0x1148,
                     DefId_le00cc0(g_unk_7172759238), &self->cooldown);
     if (!on) {
-        const CStrId& section = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229];
+        const CStrId& section = GameManagerIdTable().field_0x1148;
         const CGameBBPropID& name = DefId_le00cc0(g_unk_7172759278);
         bool done = true;
         SetFlag_le00cc0(blackboard, section, name, &done);

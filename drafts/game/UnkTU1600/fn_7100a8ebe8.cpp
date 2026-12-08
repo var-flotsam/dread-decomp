@@ -76,7 +76,7 @@ struct UnkTeleporterShow_la8ebe8 {
 
 static inline u64 PartHash_la8ebe8(u64 offset) {
     return (*reinterpret_cast<UnkTeleporterShowId_la8ebe8**>(
-                reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + offset))
+                reinterpret_cast<char*>(&GameManagerIdTable()) + offset))
         ->hash;
 }
 

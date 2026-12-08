@@ -6,6 +6,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -27,7 +28,7 @@ struct UnkEmmyAI_l551b18 {
 
 u32 fn_7100551b18(UnkEmmyAI_l551b18* self, const CStrId& id) {
     bool* flags = &self->checkReleaseTrack;
-    if (id == base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x318]) {
+    if (id == GameManagerIdTable().field_0x18c0) {
         UnkEmmyOwner_l551b18* owner = self->owner;
         if (flags[0]) {
             UnkAnimationComponent* anim = owner->field_0x220;
@@ -45,7 +46,7 @@ u32 fn_7100551b18(UnkEmmyAI_l551b18* self, const CStrId& id) {
         }
         return result;
     }
-    if (id == base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x12e]) {
+    if (id == GameManagerIdTable().field_0x970) {
         bool checkOther = flags[1];
         if (!checkOther)
             return 0;

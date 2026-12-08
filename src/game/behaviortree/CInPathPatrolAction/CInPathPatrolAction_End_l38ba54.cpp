@@ -3,6 +3,7 @@
 // owner's blackboard flag is set, clears it; then drops the weak handle at +0xc0. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/UnkBehaviorTree.h"
@@ -82,9 +83,9 @@ void fn_710038ba54(UnkInPathPatrol_l38ba54* self) {
     if (owner) {
         CBlackboard* blackboard = &owner->blackboard;
         if (ReadFlag_l38ba54(blackboard, g_unk_71726b7cb8,
-                             base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x11e], &set) &&
+                             GameManagerIdTable().field_0x8f0, &set) &&
             set) {
-            const CStrId& name = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x11e];
+            const CStrId& name = GameManagerIdTable().field_0x8f0;
             bool off = false;
             SetFlag_l38ba54(blackboard, g_unk_71726b7cb8, name, &off);
         }

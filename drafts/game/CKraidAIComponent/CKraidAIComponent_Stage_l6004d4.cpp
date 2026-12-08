@@ -61,9 +61,7 @@ bool fn_71006004d4(void* component) {
         owner = self->owner;
     }
     if (UnkShakernautCtrl_b53* animation = owner->animation) {
-        u64 hash = (*reinterpret_cast<UnkKraidPart_l6004d4**>(
-                        reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x1d78))
-                       ->hash;
+        u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 2;
         base::reflection::UnkReflTypeIdArg mask;

@@ -9,8 +9,8 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkBeamAnimation_ovb0138.h"
-#include "game/UnkBeamIdHolder_ovb0138.h"
 #include "game/UnkBeamVec_ovb0138.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSpreadEntry_ovb0262g.h"
 #include "game/UnkTU437.h"
 #include "types.h"
@@ -111,8 +111,7 @@ bool CSPBGun_FireShotSpread(UnkSPBGun_l85db1c* self, UnkSPBShot_l85db1c* shot) {
         pos.y = y;
         pos.z = z;
         if (void* target = owner->field_0x228) {
-            u64 id = (*reinterpret_cast<UnkBeamIdHolder_ovb0138**>(
-                          reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0xd58))->id;
+            u64 id = GameManagerIdTable().field_0xd58.data->Key();
             fn_710117364c(target, &id, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
         }
         UnkBeamVec_ovb0138 dir;

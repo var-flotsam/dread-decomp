@@ -1,5 +1,5 @@
 // CRobotAIComponent's unit (tools/tu_map.py), fn_7100661eb8: stores `false` under the name at +0x8e0 of the
-// reflection singleton in the blackboard section g_unk_71726b7cb8 of the object at +0x240 of the owner
+// game manager's id table in the blackboard section g_unk_71726b7cb8 of the object at +0x240 of the owner
 // (+0x30), unless its blackboard (+0x1260) is locked (the setter as in
 // src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -36,8 +37,7 @@ void fn_7100661eb8(UnkRobotAI_A3_b75* self) {
     if (!o)
         return;
     CBlackboard* blackboard = &o->blackboard;
-    UnkPropertyName* name = reinterpret_cast<UnkPropertyName*>(
-        reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x8e0);
+    UnkPropertyName* name = &reinterpret_cast<UnkPropertyName&>(GameManagerIdTable().field_0x8e0);
     bool value = false;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {

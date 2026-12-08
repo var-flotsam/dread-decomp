@@ -1,18 +1,13 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): moves the owner (+0x30) to the hit's position (the
 // translation column of the transform of +0x18 of the object at +0x530), or to the point the grappled owner's
-// component at +0x228 gives for the singleton's id at +0xd58 (fn_710117364c), and marks its transform dirty
-// (+0x3b0). Names and layouts are placeholders.
-#include "base/reflection/UnkReflStatics.h"
+// component at +0x228 gives for the key of the id table's string id at +0xd58 (fn_710117364c), and marks its
+// transform dirty (+0x3b0). Names and layouts are placeholders.
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGrappleVec3_ovb0047.h"
 #include "types.h"
 
 struct UnkGrappleAnswer_b50;
-
-struct UnkGrappleIdHolder_ovb0047 {
-    u8 pad_0x0[0x30];
-    u64 id;
-};
 
 struct UnkGrappleXform_ovb0047 {
     u8 pad_0x0[0x38];
@@ -62,8 +57,7 @@ struct UnkGrappleBeamPos_ovb0047 {
 void fn_71008191e4(UnkGrappleBeamPos_ovb0047* self) {
     UnkGrappleVec3_ovb0047 pos = self->hit->xform->Position();
     if (void* target = self->link->owner->field_0x228) {
-        u64 id = (*reinterpret_cast<UnkGrappleIdHolder_ovb0047**>(
-                      reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0xd58))->id;
+        u64 id = GameManagerIdTable().field_0xd58.data->Key();
         fn_710117364c(target, &id, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
     }
     self->actor->SetPosition(pos);

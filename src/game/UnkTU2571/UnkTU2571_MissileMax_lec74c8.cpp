@@ -6,6 +6,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
@@ -14,9 +15,6 @@
 
 using base::global::CStrId;
 
-static inline const CStrId& Section_lec74c8(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
 
 static inline const CGameBBPropID& DefId_lec74c8(UnkPropertyEx<>& def) {
     CGameBBPropID& qid = ItemQualifiedId(def);
@@ -44,15 +42,15 @@ static inline void ReadFlag_lec74c8(CBlackboard* blackboard, const CStrId& secti
 u32 fn_7100ec74c8(u8* self) {
     CBlackboard* game = &g_unk_7101d47310->field_0x968;
     f32 tanks = 0.0f;
-    ReadNumber_lec74c8(game, Section_lec74c8(0x37b), g_unk_717275a358, &tanks);
+    ReadNumber_lec74c8(game, GameManagerIdTable().field_0x1bd8, g_unk_717275a358, &tanks);
     f32 plus_tanks = 0.0f;
-    ReadNumber_lec74c8(game, Section_lec74c8(0x37b), g_unk_717275a398, &plus_tanks);
+    ReadNumber_lec74c8(game, GameManagerIdTable().field_0x1bd8, g_unk_717275a398, &plus_tanks);
     f32 total = tanks * 2.0f + plus_tanks * 10.0f;
     CBlackboard* archive = &g_unk_7101d47310->field_0x820;
     u32 count = total;
 
     bool upgraded = false;
-    ReadFlag_lec74c8(archive, Section_lec74c8(0xb4), g_unk_717275b148, &upgraded);
+    ReadFlag_lec74c8(archive, GameManagerIdTable().field_0x5a0, g_unk_717275b148, &upgraded);
     if (upgraded)
         count += 10;
     return (fn_7100dffc58(g_unk_7101d47310) == 3 ? 30 : 15) + count;

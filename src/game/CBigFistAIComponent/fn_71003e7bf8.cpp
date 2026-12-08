@@ -7,6 +7,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTUProperty.h"
@@ -34,7 +35,7 @@ void fn_71003e7bf8(UnkOwner_3e7bf8* self, UnkOther* other) {
         } else {
             bool flag = false;
             CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
-            const CStrId& id = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x22a];
+            const CStrId& id = GameManagerIdTable().field_0x1150;
             CGameBBPropID& qid = ItemQualifiedId(g_unk_7172759178);
             if (qid.id.data == &g_string_pool->empty)
                 fn_7100ae9a10(&qid, ItemSource(g_unk_7172759178), base::global::CStrId::Empty());

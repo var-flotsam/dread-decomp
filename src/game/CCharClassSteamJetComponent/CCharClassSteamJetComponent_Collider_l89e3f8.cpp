@@ -4,9 +4,9 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
-#include "base/reflection/UnkReflStatics.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -71,10 +71,6 @@ struct UnkSteamJetComponent_l89e3f8 {
 static_assert(__builtin_offsetof(UnkSteamJetComponent_l89e3f8, no_collider) == 0xc08,
               "UnkSteamJetComponent_l89e3f8 layout");
 
-static inline const CStrId* SingletonId(u32 offset) {
-    return reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + offset);
-}
-
 static inline UnkSteamJetShape_l89e3f8* Box(UnkSteamJetShape_l89e3f8* shape) {
     return shape->vf_0x18() == 4 ? shape : nullptr;
 }
@@ -113,9 +109,9 @@ void fn_710089e3f8(UnkSteamJetComponent_l89e3f8* self) {
     UnkCollisionContainer* collision = self->owner->collision;
     if (!collision)
         return;
-    const CStrId* name = SingletonId(0xb40);
-    const CStrId* group = SingletonId(0xb40);
-    const CStrId* type = SingletonId(0x628);
+    const CStrId* name = &GameManagerIdTable().field_0xb40;
+    const CStrId* group = &GameManagerIdTable().field_0xb40;
+    const CStrId* type = &GameManagerIdTable().field_0x628;
     UnkSteamJetCreateCollider_l89e3f8 create =
         (*reinterpret_cast<UnkSteamJetCreateCollider_l89e3f8**>(collision))[0x168 / 8];
     UnkCollisionObject* object = create(collision, name, group, &base::global::CStrId::Empty(), type, 8, 0, 1, nullptr, -1,

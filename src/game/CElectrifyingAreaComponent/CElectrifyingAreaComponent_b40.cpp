@@ -1,8 +1,8 @@
 // CElectrifyingAreaComponent unit (tools/tu_map.py unit 1236): fn_71007d2b3c tells whether the owner's
-// collision container (+0x2a0) has the object named by the id at +0xec8 of the reflection singleton,
+// collision container (+0x2a0) has the object named by the id at +0xec8 of the game manager's id table,
 // and that object's flag at +0x6a is set. Names and layouts are placeholders.
-#include "base/reflection/UnkReflStatics.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 struct UnkOwner_ea {
@@ -16,8 +16,7 @@ struct UnkElectrifyingArea_ea {
 };
 
 static inline const base::global::CStrId& Name_ea() {
-    return *reinterpret_cast<const base::global::CStrId*>(
-        reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + 0xec8);
+    return GameManagerIdTable().field_0xec8;
 }
 
 bool fn_71007d2b3c(UnkElectrifyingArea_ea* self) {

@@ -9,6 +9,7 @@
 #include "game/CCameraComponent.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -37,10 +38,6 @@ struct UnkCameraToRailAction_b53 {
     bool enable;   // 0x10
 };
 
-static inline char* IdTable() {
-    return reinterpret_cast<char*>(&base::reflection::refl_GetSingleton());
-}
-
 void CCameraToRailLogicAction_SwitchCameraToOrFromRail(UnkCameraToRailAction_b53* self) {
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
     bool enable = self->enable;
@@ -48,18 +45,18 @@ void CCameraToRailLogicAction_SwitchCameraToOrFromRail(UnkCameraToRailAction_b53
     if (enable) {
         if (!holder)
             return;
-        auto* ctrl = reinterpret_cast<UnkRailCameraCtrl_b53*>(fn_71010e389c(holder, IdTable() + 0x1d30));
+        auto* ctrl = reinterpret_cast<UnkRailCameraCtrl_b53*>(fn_71010e389c(holder, &GameManagerIdTable().field_0x1d30));
         if (ctrl && ctrl->vf_0x0() == fn_71009d6164()) {
             char* rail = reinterpret_cast<char*>(
                 base::reflection::refl_FindTyped<UnkRefl_fn_7100a4df20>(self->entity));
             if (rail)
                 ctrl->field_0x2a0 = rail + 0x30;
         }
-        fn_71010e4168(holder, reinterpret_cast<const CStrId*>(IdTable() + 0x1d30), false);
+        fn_71010e4168(holder, &GameManagerIdTable().field_0x1d30, false);
     } else {
         if (!holder)
             return;
         fn_7100a4dffc(holder);
-        fn_71010e4168(holder, reinterpret_cast<const CStrId*>(IdTable() + 0x17e0), false);
+        fn_71010e4168(holder, &GameManagerIdTable().field_0x17e0, false);
     }
 }

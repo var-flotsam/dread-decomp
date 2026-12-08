@@ -102,7 +102,7 @@ void fn_710118cdfc(UnkIngameMenu_l18cdfc* self) {
     bool overrides = true;
     PropertyBag results;
     if (CallScriptFunctionByName(&results, "CurrentScenario.GetOnDeathOverrides", g_empty_text)) {
-        PropertyRecord* it = FindRecord_l18cdfc(results, BagKey(0x1218));
+        PropertyRecord* it = FindRecord_l18cdfc(results, GameManagerIdTable().field_0x1218);
         if (it != &results.records.data[results.records.count] && it->kind == 'b') {
             CRntFile_Seek(&results.stream, it->position, 0);
             fn_710007c70c(&results.stream, &overrides, 1);
@@ -112,7 +112,7 @@ void fn_710118cdfc(UnkIngameMenu_l18cdfc* self) {
     UnkGameManagerView_l18cdfc* manager = reinterpret_cast<UnkGameManagerView_l18cdfc*>(g_unk_7101d47310);
     UnkPlayer_l18cdfc* player = reinterpret_cast<UnkPlayer_l18cdfc*>(manager->player->target);
     void* animation = player->animation;
-    u64 hash = BagKey(0x1d78).data->Key();
+    u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 2;
     base::reflection::UnkReflTypeIdArg type;

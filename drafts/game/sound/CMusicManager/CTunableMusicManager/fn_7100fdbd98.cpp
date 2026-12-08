@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/sound/CMusicManager.h"
@@ -174,7 +175,7 @@ void fn_7100fdbd98(UnkMusicManagerDefs_dbd98* self, const void* unused, s32 kind
     CStrId area_name = manager->field_0x2230;
     UnkMusicAreaNode_dbd98* area = scenario->areas.Find(area_name);
     if (!area)
-        area = scenario->areas.Find(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x1b1]);
+        area = scenario->areas.Find(GameManagerIdTable().field_0xd88);
     if (!area)
         return;
     UnkMusicKindNode_dbd98* defs = area->value.kinds.Find(CStrId(KindName(kind), true));

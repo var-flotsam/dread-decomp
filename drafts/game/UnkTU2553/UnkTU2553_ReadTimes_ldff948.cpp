@@ -2,6 +2,7 @@
 // has the game section, reads three time values from it. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
@@ -45,20 +46,20 @@ void fn_7100dff948(void* manager, u32 index) {
     auto* self = static_cast<UnkTimesManager_ldff948*>(manager);
     CBlackboard* blackboard = &self->slots[index].blackboard;
     fn_7100ae8bfc(&g_unk_71727bebe8, blackboard);
-    const CStrId& section = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229];
+    const CStrId& section = GameManagerIdTable().field_0x1148;
     if (!fn_7101047208(blackboard, section))
         return;
 
     f32 first = 0.0f;
-    ReadFloat_ldff948(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+    ReadFloat_ldff948(blackboard, GameManagerIdTable().field_0x1148,
                       g_unk_7172758cf0, &first);
     self->field_0x730 = first;
 
     f32 elapsed = 0.0f;
-    ReadFloat_ldff948(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+    ReadFloat_ldff948(blackboard, GameManagerIdTable().field_0x1148,
                       g_unk_7172758d30, &elapsed);
     f32 extra = 0.0f;
-    ReadFloat_ldff948(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+    ReadFloat_ldff948(blackboard, GameManagerIdTable().field_0x1148,
                       g_unk_7172758d70, &extra);
 
     f32 pending = self->field_0x73c;

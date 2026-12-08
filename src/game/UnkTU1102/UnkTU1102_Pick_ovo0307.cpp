@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CGunComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSlots.h"
 #include "types.h"
 #include "game/UnkXParasiteAI.h"
@@ -26,7 +27,7 @@ struct UnkXParasitePlayerLink_ovo0307 {
 };
 
 static inline const u64* ItemId() {
-    return reinterpret_cast<const u64*>(reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + 0x4c8);
+    return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x4c8);
 }
 
 u32 XParasiteAI_PickWeightedChoice(UnkXParasiteAI* self) {

@@ -10,6 +10,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkLifeChange_ovb0000.h"
 #include "game/UnkModeFlags.h"
@@ -71,7 +72,7 @@ struct UnkItemHandle_l165180 {
 };
 
 static inline const CStrId& Section() {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0xb4];
+    return GameManagerIdTable().field_0x5a0;
 }
 
 static inline const CGameBBPropID& DefId(UnkPropertyEx<>& def) {

@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/CModelUpdaterComponent.h"
@@ -56,7 +57,7 @@ struct UnkGrabComponent_l13cb74 {
 static_assert(__builtin_offsetof(UnkGrabComponent_l13cb74, action) == 0x110, "layout");
 
 static inline u64 GrabBoneKey() {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x1a7].data->Key();
+    return GameManagerIdTable().field_0xd38.data->Key();
 }
 
 // Typed as game/CGrabComponent.h declares it for the teleporters' callers.

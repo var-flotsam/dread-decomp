@@ -5,6 +5,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2571.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
@@ -52,7 +53,7 @@ static inline void StoreCount(UnkGameManager* manager, CBlackboard* blackboard, 
     UnkTypedValue v;
     UnkNameHandle_ec6714 handle(name);
     value = self->counts[index];
-    const CStrId& section = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229];
+    const CStrId& section = GameManagerIdTable().field_0x1148;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!manager->field_0x968.field_0xe8) {
             v.type = base::reflection::ValueType<s32>();

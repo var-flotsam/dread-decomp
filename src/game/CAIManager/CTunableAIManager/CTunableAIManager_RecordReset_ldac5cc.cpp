@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -26,21 +27,19 @@ struct UnkAIRecord_dac5cc {
 };
 static_assert(__builtin_offsetof(UnkAIRecord_dac5cc, field_0x138) == 0x138, "layout");
 
-static inline char* IdTable() {
-    return reinterpret_cast<char*>(&base::reflection::refl_GetSingleton());
-}
-
-// The holder's controller for `key` when it is of the class `get_class` returns.
-static inline UnkWeakTarget* CameraCtrl(void* holder, u32 key, const CClass* (*get_class)()) {
-    UnkCameraCtrl* ctrl = fn_71010e389c(holder, IdTable() + key);
+// The holder's controller for the id table's `key` when it is of the class `get_class` returns.
+static inline UnkWeakTarget* CameraCtrl(void* holder, base::global::CStrId UnkGameManagerIdTable::*key,
+                                        const CClass* (*get_class)()) {
+    UnkCameraCtrl* ctrl = fn_71010e389c(holder, &(GameManagerIdTable().*key));
     auto* object = reinterpret_cast<base::reflection::ReflectedObject*>(ctrl);
     return object->refl_GetDynamicClass() == get_class() ? reinterpret_cast<UnkWeakTarget*>(ctrl) : nullptr;
 }
 
 void fn_7100dac5cc(UnkAIRecord_dac5cc* self) {
     void* holder = fn_7100defcec(g_unk_7101d47310);
-    AssignRef(&self->autofocus_ctrl, GetWeakHandle(CameraCtrl(holder, 0x868, fn_7100720464)));
-    AssignRef(&self->metroid_ctrl, GetWeakHandle(CameraCtrl(holder, 0x17e0, fn_7100932fa4)));
+    AssignRef(&self->autofocus_ctrl, GetWeakHandle(CameraCtrl(holder, &UnkGameManagerIdTable::field_0x868, fn_7100720464)));
+    AssignRef(&self->metroid_ctrl,
+              GetWeakHandle(CameraCtrl(holder, &UnkGameManagerIdTable::field_0x17e0, fn_7100932fa4)));
     ResetRef(&self->field_0x118);
     self->field_0x120 = 0;
     self->field_0x124 = false;

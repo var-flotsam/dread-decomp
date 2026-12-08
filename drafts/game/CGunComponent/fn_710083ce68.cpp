@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CGrabComponent.h"
 #include "game/CGrappleBeamGun.h"
@@ -94,7 +95,7 @@ static_assert(__builtin_offsetof(UnkGunComponent_l83ce68, field_0x17c) == 0x17c,
 
 // The grapple beam's name.
 static inline const CStrId& GrappleId_l83ce68() {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x248];
+    return GameManagerIdTable().field_0x1240;
 }
 
 // Makes the grapple beam the alternative weapon.

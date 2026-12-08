@@ -101,7 +101,7 @@ bool fn_71010e6680(UnkAutofocusDef_l722ab8* def, const CVector3D* pos, const CVe
 UnkAutofocusSlide_l722ab8* fn_71010ee8bc(UnkAutofocusCtrl_l722ab8* self, f32 dt);
 
 static inline char* IdTable() {
-    return reinterpret_cast<char*>(&base::reflection::refl_GetSingleton());
+    return reinterpret_cast<char*>(&GameManagerIdTable());
 }
 
 inline f32 Blend(f32 from, f32 to, f32 t) {

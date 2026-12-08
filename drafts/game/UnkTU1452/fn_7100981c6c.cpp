@@ -120,7 +120,7 @@ struct UnkAnimOwner_l981c6c {
 };
 
 static inline u64 PartHash_l981c6c(u64 offset) {
-    return (*reinterpret_cast<UnkPartId_l981c6c**>(reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) +
+    return (*reinterpret_cast<UnkPartId_l981c6c**>(reinterpret_cast<char*>(&GameManagerIdTable()) +
                                                     offset))
         ->hash;
 }

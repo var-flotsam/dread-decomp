@@ -50,7 +50,7 @@ struct UnkPartId_l990b64 {
 };
 
 static inline u64 PartHash_l990b64(u64 offset) {
-    return (*reinterpret_cast<UnkPartId_l990b64**>(reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) +
+    return (*reinterpret_cast<UnkPartId_l990b64**>(reinterpret_cast<char*>(&GameManagerIdTable()) +
                                                     offset))
         ->hash;
 }

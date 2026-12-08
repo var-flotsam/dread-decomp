@@ -1,10 +1,11 @@
-// CAIComponent unit (tools/tu_map.py unit 2702): clears four flags, named by ids of the reflection id
+// CAIComponent unit (tools/tu_map.py unit 2702): clears four flags, named by ids of the game manager's id
 // table, in the blackboard section g_unk_71726b7cb8 of the blackboard at +0x1260, unless the blackboard
 // is locked. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
@@ -31,15 +32,11 @@ static inline void SetFlag_l0f9fe4(CBlackboard* blackboard, const CStrId& sectio
     }
 }
 
-static inline const CStrId& Id_l0f9fe4(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
-
 void fn_71010f9fe4(void* owner) {
     auto* self = reinterpret_cast<UnkBlackboardOwner_l0f9fe4*>(owner);
     CBlackboard* blackboard = &self->blackboard;
-    SetFlag_l0f9fe4(blackboard, g_unk_71726b7cb8, Id_l0f9fe4(0x11c), false);
-    SetFlag_l0f9fe4(blackboard, g_unk_71726b7cb8, Id_l0f9fe4(0x117), false);
-    SetFlag_l0f9fe4(blackboard, g_unk_71726b7cb8, Id_l0f9fe4(0x11d), false);
-    SetFlag_l0f9fe4(blackboard, g_unk_71726b7cb8, Id_l0f9fe4(0x11e), false);
+    SetFlag_l0f9fe4(blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8e0, false);
+    SetFlag_l0f9fe4(blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8b8, false);
+    SetFlag_l0f9fe4(blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8e8, false);
+    SetFlag_l0f9fe4(blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8f0, false);
 }

@@ -18,7 +18,7 @@ struct UnkGrappleComponent_l82a500 {
 struct UnkMovableGrapplePoint_A5_b70;
 
 static inline void** SingletonPart_l82a500(u32 offset) {
-    return reinterpret_cast<void**>(reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + offset);
+    return reinterpret_cast<void**>(reinterpret_cast<char*>(&GameManagerIdTable()) + offset);
 }
 
 void** fn_710082a500(UnkMovableGrapplePoint_A5_b70* component, f32 x) {

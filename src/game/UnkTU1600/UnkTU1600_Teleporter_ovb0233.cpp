@@ -15,6 +15,7 @@
 #include "game/UnkFxId_b0233.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkMatrix4_b0233.h"
 #include "game/UnkTU1600.h"
@@ -207,7 +208,7 @@ bool fn_7100a8e9b4(UnkTeleporterHandles_b0233* self, UnkTeleporterObject_b0233* 
     self->vtable->vf_0x2a0(self);
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;
-    const CStrId& id = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x22a];
+    const CStrId& id = GameManagerIdTable().field_0x1150;
     CGameBBPropID& qid = ItemQualifiedId(g_unk_7172759438);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172759438), base::global::CStrId::Empty());

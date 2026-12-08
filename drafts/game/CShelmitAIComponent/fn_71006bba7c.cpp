@@ -42,7 +42,7 @@ static inline base::math::Vector3 Position(UnkActor* actor, base::math::Matrix44
     base::math::Vector3 pos = Xform(actor)->GetTranslation();
     base::math::CopyMatrix(&m, g_unk_7101a1a680);
     if (UnkEntity* entity = static_cast<UnkEntity*>(actor->field_0x228)) {
-        u64 key = BagKey(0xd58).data->Key();
+        u64 key = GameManagerIdTable().field_0xd58.data->Key();
         if (fn_71011735e8(entity, &key, &m, 0))
             pos = base::math::Vector3(m.m[3], m.m[7], m.m[11]);
     }

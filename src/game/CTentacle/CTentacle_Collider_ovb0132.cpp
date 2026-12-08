@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameManagerIdTable.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
@@ -107,8 +108,7 @@ UnkCollisionObject* fn_7100709c8c(UnkTentacleCollider_ovb0132* self, UnkTentacle
     UnkCollisionObject* collider;
     {
         UnkTentacleEmptyId_ovb0132 none;
-        const CStrId* type = reinterpret_cast<const CStrId*>(
-            reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0x1f98);
+        const CStrId* type = &GameManagerIdTable().field_0x1f98;  // "POLYCOLLECTION2D"
         UnkTentacleCreateCollider_ovb0132 create =
             (*reinterpret_cast<UnkTentacleCreateCollider_ovb0132**>(collision))[0x168 / 8];
         collider = create(collision, &self->name, group, reinterpret_cast<const CStrId*>(&none), type, flags, 0, 1, nullptr, -1, nullptr, -1,

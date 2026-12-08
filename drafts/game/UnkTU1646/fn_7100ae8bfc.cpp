@@ -2,6 +2,7 @@
 // turn from the stored version, then stores the version reached. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
@@ -79,7 +80,7 @@ static inline void SetInt_lae8bfc(CBlackboard* blackboard, const CStrId& section
 
 bool fn_7100ae8bfc(UnkUpgrader_lae8bfc* self, CBlackboard* blackboard) {
     s32 version = 0;
-    ReadInt_lae8bfc(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229], g_unk_7172758b70,
+    ReadInt_lae8bfc(blackboard, GameManagerIdTable().field_0x1148, g_unk_7172758b70,
                     &version);
 
     const s32 latest = g_unk_710164b8b4;
@@ -91,7 +92,7 @@ bool fn_7100ae8bfc(UnkUpgrader_lae8bfc* self, CBlackboard* blackboard) {
     }
 
     s32 reached = ok ? latest : step - 1;
-    SetInt_lae8bfc(blackboard, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+    SetInt_lae8bfc(blackboard, GameManagerIdTable().field_0x1148,
                    DefId_lae8bfc(g_unk_7172758b70), &reached);
     return ok;
 }

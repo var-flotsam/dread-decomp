@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CBlackboard.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameBlackboard.h"
@@ -61,7 +62,7 @@ struct UnkText_lb400cc {
 };
 
 static inline const CStrId& Section_lb400cc() {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x22a];
+    return GameManagerIdTable().field_0x1150;
 }
 
 // Reads the flag `def` names in the blackboard section `section` into `out`, when the section exists.

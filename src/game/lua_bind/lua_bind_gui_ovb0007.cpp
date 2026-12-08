@@ -445,14 +445,14 @@ int WriteEmmyDeathToBlackboard(lua_State* L) {
     s32 count = 0;
     CBlackboard* data = &reinterpret_cast<UnkGameManagerData_b0007*>(g_unk_7101d47310)->blackboard;
     {
-        const CStrId& section = BagKey(0x1150);
+        const CStrId& section = GameManagerIdTable().field_0x1150;
         CGameBBPropID& name = Qid(g_unk_71727593f8);
         if (CBlackboard::CSection* s = fn_7101047270(data, section))
             fn_7100395a30(s, &name, &count);
     }
     ++count;
     {
-        const CStrId& section = BagKey(0x1150);
+        const CStrId& section = GameManagerIdTable().field_0x1150;
         CGameBBPropID& name = Qid(g_unk_71727593f8);
         SetSectionInt(data, section, name, &count);
     }

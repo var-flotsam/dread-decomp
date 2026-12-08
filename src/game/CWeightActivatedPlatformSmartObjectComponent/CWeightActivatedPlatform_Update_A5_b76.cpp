@@ -25,6 +25,7 @@
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU253.h"
@@ -100,16 +101,6 @@ struct UnkPlatformUpdate_A5_b76 {
 };
 static_assert(__builtin_offsetof(UnkPlatformUpdate_A5_b76, track) == 0x5a0, "layout");
 
-struct UnkSingletonKey_A5_b76 {
-    u8 pad_0x0[0x30];
-    u64 hash;
-};
-
-static inline UnkSingletonKey_A5_b76* SingletonKey_A5_b76(u32 offset) {
-    return *reinterpret_cast<UnkSingletonKey_A5_b76**>(
-        reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + offset);
-}
-
 static inline bool PlayerHolds_A5_b76() {
     auto* player = reinterpret_cast<UnkPlatformPlayer_A5_b76*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->abilities)
@@ -131,7 +122,7 @@ void fn_7100a0bee0(UnkPlatformUpdate_A5_b76* self, f32 dt) {
     if (!fn_7100a04768(reinterpret_cast<UnkPlatformSm_A5_b72*>(self)) || PlayerHolds_A5_b76()) {
         self->timer = 0.0f;
         UnkAnimationComponent* animation = self->entity->animation;
-        if (fn_710117ae38(animation, SingletonKey_A5_b76(0x1db8)->hash, false)) {
+        if (fn_710117ae38(animation, GameManagerIdTable().field_0x1db8.data->Key(), false)) {
             f32 done = fn_7101177ea0(animation, self->track);
             s32 total = fn_7101177da8(animation, self->track);
             f32 progress = done / (f32)total;
@@ -140,7 +131,7 @@ void fn_7100a0bee0(UnkPlatformUpdate_A5_b76* self, f32 dt) {
             base::color::CColor4F color = LerpColor4FClampedNonNegative(progress * progress, self->from, self->to);
             fn_71001c2764(owner->slots, slot, 1, reinterpret_cast<const base::math::CVector4D*>(&color), 1, true);
             fn_7100a09bf8(self, false, progress);
-        } else if (fn_710117ae38(animation, SingletonKey_A5_b76(0x1dc0)->hash, false)) {
+        } else if (fn_710117ae38(animation, GameManagerIdTable().field_0x1dc0.data->Key(), false)) {
             CWeightActivatedPlatformSmartObjectComponent_RequestState5AndClearFinished(reinterpret_cast<UnkWeightPlatform_b49a4*>(self));
         }
         return;
@@ -160,7 +151,7 @@ void fn_7100a0b480(UnkPlatformUpdate_A5_b76* self) {
         RequestState_A5_b73<7, 6>(&self->machine, 4);
     } else {
         UnkAnimationComponent* animation = self->entity->animation;
-        if (fn_710117ae38(animation, SingletonKey_A5_b76(0x1c80)->hash, false)) {
+        if (fn_710117ae38(animation, GameManagerIdTable().field_0x1c80.data->Key(), false)) {
             if (player && player->tilt) {
                 f32 tilt = player->tilt->value;
                 if (!(tilt + 0.001f >= 0.0f) || !(tilt - 0.001f <= 0.0f))
@@ -168,7 +159,7 @@ void fn_7100a0b480(UnkPlatformUpdate_A5_b76* self) {
             }
             if (fn_7100a0ad9c(self))
                 RequestState_A5_b73<7, 6>(&self->machine, 3);
-        } else if (fn_710117ae38(animation, SingletonKey_A5_b76(0x1c78)->hash, false)) {
+        } else if (fn_710117ae38(animation, GameManagerIdTable().field_0x1c78.data->Key(), false)) {
             f32 done = fn_7101177ea0(animation, self->track);
             s32 total = fn_7101177da8(animation, self->track);
             f32 progress = done / (f32)total;

@@ -5,6 +5,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2571.h"
 #include "types.h"
 
@@ -46,7 +47,7 @@ struct UnkCounters_ec6c58 {
 };
 
 static inline const CStrId& Section() {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229];
+    return GameManagerIdTable().field_0x1148;
 }
 
 // Whether the blackboard holds a value under `name`.

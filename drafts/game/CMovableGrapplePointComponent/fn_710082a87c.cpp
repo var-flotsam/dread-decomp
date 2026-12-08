@@ -145,7 +145,7 @@ static inline void StartEffect_l82a87c(void* component, UnkFxObject_ovb0041* eff
 
 static inline u64 PartHash_l82a87c(u64 offset) {
     return (*reinterpret_cast<UnkPullNameHolder_l82a87c**>(
-                reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + offset))
+                reinterpret_cast<char*>(&GameManagerIdTable()) + offset))
         ->hash;
 }
 

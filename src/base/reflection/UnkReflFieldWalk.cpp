@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkReflFieldObject.h"
 #include "game/UnkReflValueArg.h"
 #include "game/UnkTU85.h"
@@ -94,8 +95,8 @@ bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
     if (!self->field_0x28 && self->offset == 0xFFFFFFFF &&
         !(self->accessor && self->accessor->HasValue()))
         return false;
-    const u64& key = *reinterpret_cast<const u64*>(
-        reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + 0xda8);
+    // The attribute keys are string ids' entries, compared as words.
+    const u64& key = reinterpret_cast<const u64&>(GameManagerIdTable().field_0xda8);
     UnkReflValue* it = self->FindAttr(key);
     UnkReflValue attr;
     if (it == self->AttrEnd()) {

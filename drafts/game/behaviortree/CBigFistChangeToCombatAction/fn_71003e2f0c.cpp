@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
@@ -109,7 +110,7 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
     }
 
     ReflectedObject* ai = self->ai;
-    u64 kind = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x10c0 / 8].data->Key();
+    u64 kind = GameManagerIdTable().field_0x10c0.data->Key();
     u32 flags = 0;
     if (!fn_7101110964(ai, &anim, &kind, &flags, -1.0f, 0.0f))
         return 6;

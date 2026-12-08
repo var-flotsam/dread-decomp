@@ -17,6 +17,7 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU0.h"
@@ -80,7 +81,7 @@ static inline UnkLanguage* Language_ldfb330() {
 
 CRntString fn_7100dfb330(UnkGameManager* self) {
     f32 play_time = 0.0f;
-    ReadFloat_ldfb330(&self->field_0x968, base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229],
+    ReadFloat_ldfb330(&self->field_0x968, GameManagerIdTable().field_0x1148,
                       g_unk_7172758cf0, &play_time);
 
     f32 progress = 0.0f;

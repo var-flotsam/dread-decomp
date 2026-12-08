@@ -96,7 +96,7 @@ void fn_710042bb44(UnkLaserAttack_l4469b4* self, f32 dt);
 void fn_7100426de4(UnkLaserAttack_l4469b4* self, u32 a, f32 b, f32 c, f32 d);
 
 static inline const u64* PowerBombId() {
-    return reinterpret_cast<const u64*>(reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + 0x4c8);
+    return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x4c8);
 }
 
 static inline bool PowerBombCharged() {

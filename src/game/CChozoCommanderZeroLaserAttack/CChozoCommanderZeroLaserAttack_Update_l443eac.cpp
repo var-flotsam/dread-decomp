@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU1730.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
@@ -69,7 +70,7 @@ void fn_710044450c(UnkZeroLaserAttack_l443eac* self);
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726c8ad0;
 
 static inline const u64* PowerBombId() {
-    return reinterpret_cast<const u64*>(reinterpret_cast<const char*>(&base::reflection::refl_GetSingleton()) + 0x4c8);
+    return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x4c8);
 }
 
 static inline bool PowerBombActive() {

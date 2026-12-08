@@ -6,6 +6,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
@@ -76,7 +77,7 @@ struct UnkGrabLimits_l13d4f4 {
 };
 
 static inline u64 GrabBoneKey() {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x1a7].data->Key();
+    return GameManagerIdTable().field_0xd38.data->Key();
 }
 
 // The boss character class of the actor's AI, or null when its AI is not a boss's.

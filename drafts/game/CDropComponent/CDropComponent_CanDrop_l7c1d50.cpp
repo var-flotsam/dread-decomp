@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CBlackboard.h"
 #include "game/CDropComponent.h"
 #include "game/UnkGameBlackboard.h"
@@ -52,7 +53,7 @@ bool fn_71007c1d50(UnkDrop_71007c1d50* self) {
         return false;
     if (self->field_0x170->field_0x68) {
         CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
-        const CStrId& id = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x22a];
+        const CStrId& id = GameManagerIdTable().field_0x1150;
         CGameBBPropID& qid = ItemQualifiedId(g_unk_7172759178);
         if (qid.id.data == &g_string_pool->empty)
             fn_7100ae9a10(&qid, ItemSource(g_unk_7172759178), base::global::CStrId::Empty());

@@ -4,6 +4,7 @@
 // placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
@@ -95,7 +96,7 @@ u32 fn_710038ce9c(UnkInPathPatrol_l38ce9c* self) {
     if (self->has_anim && self->timer > 0.0f) {
         self->timer = -1.0f;
         fn_7101110964(self->ai, &self->next_anim,
-                      Ptr(UnkAnimKey_l38ce9c(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x218])),
+                      Ptr(UnkAnimKey_l38ce9c(GameManagerIdTable().field_0x10c0)),
                       Ptr(UnkAnimFlags_l38ce9c(0)), -1.0f, 0.0f);
     }
     if (UnkInPathPatrolOwner_l38ce9c* owner = self->owner) {
@@ -122,9 +123,9 @@ u32 fn_710038ce9c(UnkInPathPatrol_l38ce9c* self) {
     if (UnkInPathPatrolAI_l38ce9c* ai = self->ai) {
         CBlackboard* blackboard = &ai->blackboard;
         if (ReadFlag_l38ce9c(blackboard, g_unk_71726b7cb8,
-                             base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x11e], &set) &&
+                             GameManagerIdTable().field_0x8f0, &set) &&
             set) {
-            const CStrId& name = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x11e];
+            const CStrId& name = GameManagerIdTable().field_0x8f0;
             bool off = false;
             SetFlag_l38ce9c(blackboard, g_unk_71726b7cb8, name, &off);
         }

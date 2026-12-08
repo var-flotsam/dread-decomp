@@ -89,9 +89,9 @@ void fn_7100b90740(UnkAimAngToFrameAction_lb90740* self, UnkAimFrames_lb90740* o
         CRntFile_Seek(&props.stream, value->offset, 0);
         fn_710007c70c(&props.stream, &recoil, 1);
     }
-    out->entry = self->frames->Get(BagKey(0xd88));
+    out->entry = self->frames->Get(GameManagerIdTable().field_0xd88);
     if (recoil && self->frames->count != 0) {
-        if (UnkFrameEntry_lb90740* entry = self->frames->Get(BagKey(0x1d48)))
+        if (UnkFrameEntry_lb90740* entry = self->frames->Get(GameManagerIdTable().field_0x1d48))
             out->entry = entry;
     }
 }

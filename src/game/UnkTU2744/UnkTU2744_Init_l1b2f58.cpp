@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CInputComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkSoundHolder.h"
@@ -81,7 +82,7 @@ static inline UnkScriptManager_ovb0085* ScriptManager() {
 
 void fn_71011b2f58(UnkGuiRoot* root_object) {
     UnkGuiManager_l1b2f58* self = reinterpret_cast<UnkGuiManager_l1b2f58*>(root_object);
-    const CStrId& root_name = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x3c1];
+    const CStrId& root_name = GameManagerIdTable().field_0x1e08;
     UnkGuiDisplayObject* root = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x230, 0xc));
     fn_71011d8d24(root);
     if (root)
@@ -117,7 +118,7 @@ void fn_71011b2f58(UnkGuiRoot* root_object) {
     }
     fn_71011f5f54(reinterpret_cast<UnkUnit2754Item*>(slot), true);
     {
-        const CStrId& name = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x456];
+        const CStrId& name = GameManagerIdTable().field_0x22b0;
         slot = fn_71011ba0c8(&self->layers, &name);
         fn_71011f5b9c(reinterpret_cast<UnkScreenLayer_b0232*>(slot), name, 1);
     }

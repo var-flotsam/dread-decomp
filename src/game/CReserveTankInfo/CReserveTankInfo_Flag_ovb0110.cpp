@@ -12,6 +12,7 @@
 #include "game/CReserveTankInfo.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -71,7 +72,7 @@ void fn_7100f10b00(UnkReserveTankFlag_ov110* self, bool value) {
     UnkTypedValue typed;
     bool v = value;
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
-    const CStrId& id = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229];
+    const CStrId& id = GameManagerIdTable().field_0x1148;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, id)) {
         if (!blackboard->field_0xe8) {
             UnkPropertyName* name = &self->name;

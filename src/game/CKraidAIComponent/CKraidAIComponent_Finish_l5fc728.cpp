@@ -1,6 +1,6 @@
 // The CKraidAIComponent unit. fn_71005fc728 runs the base step (fn_71010ff2b8), unlinks the listener at
 // +0x14e08 from the target of the weak handle at +0x14e20 and drops the handle, sends the game manager's
-// second loaded object the id hash of the singleton's part at +0x1d78 with mode 1, re-enables the player's
+// second loaded object the key of the id table's string id at +0x1d78 with mode 1, re-enables the player's
 // input and unregisters the component (fn_7101199818). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -8,6 +8,7 @@
 #include "game/CKraidAIComponent.h"
 #include "game/UnkFlagListS7.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
@@ -19,11 +20,6 @@ struct UnkPlayer;
 struct UnkInputComponent;
 
 using unk_flag_list::UnkFlagListKey;
-
-struct UnkKraidFinishId_l5fc728 {
-    u8 pad_0x0[0x30];
-    u64 hash;
-};
 
 struct UnkKraidFinishScene_l5fc728 {
     u8 pad_0x0[0x220];
@@ -51,12 +47,6 @@ struct UnkKraidAI_l5fc728 {
     WeakHandle* field_0x14e20;
 };
 
-static inline u64 PartHash_l5fc728(u64 offset) {
-    return (*reinterpret_cast<UnkKraidFinishId_l5fc728**>(
-                reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + offset))
-        ->hash;
-}
-
 // Sends a request under the two ids with the given mode (as UnkSpitSend does with mode 0).
 inline void SendWithMode_l5fc728(void* target, u64 hash, u64 kind, u32 m) {
     base::reflection::UnkReflTypeIdArg mode;
@@ -75,7 +65,7 @@ void fn_71005fc728(UnkKraidAI_l5fc728* self) {
     }
     UnkKraidFinishManager_l5fc728* manager = reinterpret_cast<UnkKraidFinishManager_l5fc728*>(g_unk_7101d47310);
     if (void* target = manager->field_0x29a0->target->field_0x220)
-        SendWithMode_l5fc728(target, PartHash_l5fc728(0x1d78), 0xf4061ff25a2163d6, 1);
+        SendWithMode_l5fc728(target, GameManagerIdTable().field_0x1d78.data->Key(), 0xf4061ff25a2163d6, 1);
     UnkKraidFinishPlayer_l5fc728* player =
         reinterpret_cast<UnkKraidFinishPlayer_l5fc728*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->input)
