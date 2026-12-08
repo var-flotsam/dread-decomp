@@ -183,6 +183,88 @@ def verify(uses: list[Use], recorded: dict[str, int], region, named: set[int] | 
     return {s: a for s, a in recordable.items() if s not in unverified}, recordable, problems
 
 
+# Statics of a function that is not inline ("owned"): local to the object of the function that owns them.
+#
+# Such a static (`_ZZ<encoding>E<name>`, its guard `_ZGVZ<encoding>E<name>`) is local to its function's object, so
+# only functions of that object reference it: the function itself (F, `_Z<encoding>`), and functions into which F
+# was inlined or whose call to F the compiler folded into F's result (a class's refl_GetDynamicClass returning its
+# getter's descriptor). When F maps to an original address and matches byte for byte with no wrong relocation, the
+# address F's own code encodes for the static in the original is the static's address (owned). Every other
+# reference to it in a matching function of the object is compared with that address: equal, it is a candidate;
+# different, it is a mismatch (check.py prints a RELOC line, kind `static`). The candidates, F's own references
+# with them, are verified across the tree as the inline statics are (verify_owned: writable data, no other symbol
+# or named global at the address, at least two functions, the guard after its variable); data/inline_statics.csv
+# records none of them, since F's matched code is the record. Not derivable, and left unresolved as before: no
+# function of the object, or more than one, is F; F is not mapped, does not match, or has a wrong relocation; F
+# does not reference the static; F's own references disagree.
+NO_OWNER, OWNER_UNMATCHED, OWNER_SILENT, OWNER_DISAGREES = ("no owner", "owner not matched",
+                                                            "owner does not name it", "owner's references disagree")
+
+
+def owner_symbol(static: str, functions) -> str | None:
+    """The one function among `functions` (mangled symbols of one object) whose static or guard `static` is:
+    `_ZZ<encoding>E...` and `_ZGVZ<encoding>E...` belong to `_Z<encoding>`. None when none or several are."""
+    for prefix in ("_ZGVZ", "_ZZ"):
+        if static.startswith(prefix):
+            rest = static[len(prefix):]
+            found = {f for f in functions if f.startswith("_Z") and rest.startswith(f[2:] + "E")}
+            return found.pop() if len(found) == 1 else None
+    return None
+
+
+@dataclass(frozen=True)
+class Site:
+    """One reference to an owned static: the referencing function's symbol, the reference's offset in it, the
+    static's symbol, how (`got`, `address`) and the address the original's instruction encodes for it."""
+    function: str
+    offset: int
+    symbol: str
+    use: str
+    address: int
+
+
+def owned(sites: list[Site], functions, matched: set[str]) -> tuple[dict[str, tuple[str, int]], list[Problem]]:
+    """(static -> (its function's symbol, the address that function encodes for it), problems) for the statics
+    `sites` (the references of the matching functions of one object) name. `functions` are every function symbol
+    the object defines, `matched` those that map to an original address and match with no wrong relocation. A
+    static with a problem (NO_OWNER, OWNER_UNMATCHED, OWNER_SILENT, OWNER_DISAGREES) has no derived address."""
+    out: dict[str, tuple[str, int]] = {}
+    problems: list[Problem] = []
+    for symbol in sorted({s.symbol for s in sites}):
+        owner = owner_symbol(symbol, functions)
+        if owner is None:
+            problems.append(Problem(symbol, NO_OWNER, "no one function of the object is the static's function"))
+            continue
+        if owner not in matched:
+            problems.append(Problem(symbol, OWNER_UNMATCHED, f"{owner} is not mapped or does not match"))
+            continue
+        addresses = sorted({s.address for s in sites if s.symbol == symbol and s.function == owner})
+        if not addresses:
+            problems.append(Problem(symbol, OWNER_SILENT, f"{owner} names no address for it"))
+        elif len(addresses) > 1:
+            problems.append(Problem(symbol, OWNER_DISAGREES, f"{owner} names " + ", ".join(f"{a:#x}" for a in addresses)))
+        else:
+            out[symbol] = (owner, addresses[0])
+    return out, problems
+
+
+def owned_key(symbol: str, owner_address: int) -> str:
+    """The name an owned static is verified under across the tree: its symbol is local to one object, so another
+    object can have the same one (an anonymous namespace's); its function's address tells them apart."""
+    return f"{symbol}@{owner_address:#x}"
+
+
+def verify_owned(uses: list[Use], region, named: set[int] | frozenset[int] = frozenset(),
+                 others: list[Use] = ()) -> tuple[dict[str, int], list[Problem]]:
+    """(verified key -> address, problems) for the owned statics' candidate references `uses` (Use.symbol is
+    owned_key's): verify's conditions 2 to 5, with `others` (the inline statics' references) counted as other
+    symbols at their addresses. Condition 1 holds by construction (owned leaves only the references that agree
+    with the owner's), and nothing is recorded, so none of these problems fails the run."""
+    keys = {u.symbol for u in uses}
+    ok, _recordable, problems = verify([*uses, *others], {}, region, named, update=True)
+    return {s: a for s, a in ok.items() if s in keys}, [p for p in problems if p.symbol in keys]
+
+
 def recorded_after(recordable: dict[str, int], named: set[str], recorded: dict[str, int]) -> dict[str, int]:
     """What `check.py --update` writes: every row of a symbol still named, unchanged (verify reports a row a use
     contradicts as a disagreement and it stays, so a wrong new use cannot be fixed by rewriting its row), and the

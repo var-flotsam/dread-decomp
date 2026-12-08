@@ -1,6 +1,7 @@
 """The two kinds of relocation check.py verifies without a name for the target (docs/reference.md, "Decisions made",
 2026-12-04): a function's own switch jump table (asmdiff.jump_table, asmdiff.compare_jump_table) and the guard
-variables and statics of inline functions (asmdiff.inline_static, tools/dread/inline_statics.py).
+variables and statics of inline functions (asmdiff.inline_static, tools/dread/inline_statics.py), and the statics
+of a matched function of the same object (asmdiff.local_static, inline_statics.owned, check.owned_statics).
 
 The jump-table cases compile a small switch with the project compiler and use the object's own code and table as
 the "original", placed at made-up addresses, so no game data is involved; they are skipped without the compiler.
@@ -380,6 +381,109 @@ class CheckCounts(unittest.TestCase):
         self.assertEqual(failures, 0)
         self.assertIn("STATIC-UNVERIFIED  Helper()::s  single user", out)
         self.assertIn("not verified: single user 2 references to 2 objects", out)
+
+
+# A made-up function A::Get() with a local static and its guard, and two functions of its object that reference
+# the static: A::Dynamic() (the call to Get folded into Get's result) and A::Other().
+GET, DYNAMIC, OTHER_FN = "_ZN1A3GetEv", "_ZNK1A7DynamicEv", "_ZN1A5OtherEv"
+OWNED_VAR, OWNED_GUARD = "_ZZN1A3GetEvE1s", "_ZGVZN1A3GetEvE1s"
+GET_AT, DYNAMIC_AT, OTHER_AT = 0x7100003000, 0x7100003100, 0x7100003200
+
+
+@unittest.skipIf(check is None, "pyelftools not installed")
+class OwnedStatics(unittest.TestCase):
+    def test_local_statics_are_collected_with_their_offsets(self):
+        relocs ={0: asmdiff.ObjReloc(asmdiff.GOT_PAGE, OWNED_VAR, 0, bind="local"),
+                  4: asmdiff.ObjReloc(asmdiff.GOT_LO12, OWNED_VAR, 0, bind="local"),
+                  8: asmdiff.ObjReloc(asmdiff.GOT_PAGE, OWNED_GUARD, 0),
+                  12: asmdiff.ObjReloc(asmdiff.GOT_LO12, OWNED_GUARD, 0)}
+        res = asmdiff.FunctionResult(DYNAMIC, 0x7100001000, 20, 20, relocs=relocs)
+        rep = asmdiff.check_relocs(res, GotOriginal((BSS + 0x10, BSS + 0x18)), lambda sym: None)
+        self.assertEqual(rep.owned, [(0, OWNED_VAR, "got", BSS + 0x10), (8, OWNED_GUARD, "got", BSS + 0x18)])
+        self.assertEqual((rep.unchecked["unresolved"], rep.statics), (2, []))
+
+    def test_owner_symbol(self):
+        functions = {GET, DYNAMIC, "_ZN1A3GetEi"}
+        self.assertEqual(inline_statics.owner_symbol(OWNED_VAR, functions), GET)
+        self.assertEqual(inline_statics.owner_symbol(OWNED_GUARD, functions), GET)
+        self.assertIsNone(inline_statics.owner_symbol(OWNED_VAR, {DYNAMIC}))
+
+    @staticmethod
+    def object(dynamic_at: int, matched: bool = True):
+        """diffs and reports of one object: Get references its static at BSS (twice) and its guard at BSS + 8;
+        Dynamic references the static at `dynamic_at`; Other matches and references nothing. With `matched`
+        False, Get carries a wrong relocation of its own."""
+        def result(symbol, address, refs):
+            relocs = {off: asmdiff.ObjReloc(275, sym, 0) for off, sym, _use, _w in refs}
+            res = asmdiff.FunctionResult(symbol, address, 32, 32, relocs=relocs)
+            rep = asmdiff.RelocReport(unchecked=Counter({"unresolved": len(refs)}) if refs else Counter(),
+                                      unresolved=[(sym, use) for _off, sym, use, _w in refs], owned=list(refs))
+            return res, rep
+        get = result(GET, GET_AT, [(0, OWNED_GUARD, "address", BSS + 8), (8, OWNED_VAR, "address", BSS),
+                                   (16, OWNED_VAR, "address", BSS)])
+        if not matched:
+            get[1].mismatches.append(asmdiff.RelocMismatch(24, "call26", "_Z1fv", 0, 0x7100000010, 0x7100000020))
+        dynamic = result(DYNAMIC, DYNAMIC_AT, [(4, OWNED_VAR, "address", dynamic_at)])
+        other = result(OTHER_FN, OTHER_AT, [])
+        diffs = [get[0], dynamic[0], other[0]]
+        return diffs, {0: get[1], 1: dynamic[1], 2: other[1]}
+
+    def entries(self, diffs, reports, owned):
+        return [{"address": res.address, "matching": True, "checked": dict(reports[i].checked),
+                 "unchecked": dict(reports[i].unchecked),
+                 "unresolved": [[use, sym] for sym, use in reports[i].unresolved],
+                 "owned": owned.get(i, [])} for i, res in enumerate(diffs)]
+
+    def test_a_reference_agreeing_with_its_function_is_verified(self):
+        diffs, reports = self.object(BSS)
+        owned = check.owned_statics(diffs, reports, {d.symbol for d in diffs}, {})
+        key = inline_statics.owned_key(OWNED_VAR, GET_AT)
+        self.assertEqual(owned[1], [[key, "address", BSS, OWNED_VAR]])
+        self.assertEqual(sum(len(r.mismatches) for r in reports.values()), 0)
+        entries = self.entries(diffs, reports, owned)
+        found = check.owned_uses(entries)
+        ok, problems = inline_statics.verify_owned(found, region)
+        # The static: Get's two references and Dynamic's agree. The guard: Get alone names it.
+        self.assertEqual(ok, {key: BSS})
+        self.assertEqual(reasons(problems), [(inline_statics.owned_key(OWNED_GUARD, GET_AT), inline_statics.SINGLE)])
+        checked, unchecked, unresolved = check.with_statics(entries[1], {}, ok)
+        self.assertEqual((checked, unchecked, unresolved), (Counter({"static": 1}), Counter(), []))
+        checked, unchecked, unresolved = check.with_statics(entries[0], {}, ok)
+        self.assertEqual((checked, unchecked), (Counter({"static": 2}), Counter({"unresolved": 1})))
+        self.assertEqual(unresolved, [["address", OWNED_GUARD]])
+        # Another symbol referenced at the same address leaves it unchecked.
+        _, problems = inline_statics.verify_owned(found, region, others=[inline_statics.Use(F1, VAR, "got", BSS)])
+        self.assertIn((key, inline_statics.SHARED), reasons(problems))
+
+    def test_a_reference_disagreeing_with_its_function_is_a_mismatch(self):
+        diffs, reports = self.object(BSS + 0x40)
+        owned = check.owned_statics(diffs, reports, {d.symbol for d in diffs}, {})
+        self.assertNotIn(1, owned)
+        rep = reports[1]
+        self.assertEqual((rep.unresolved, rep.unchecked["unresolved"]), ([], 0))
+        m, = rep.mismatches
+        self.assertEqual((m.offset, m.kind, m.symbol, m.expected, m.actual), (4, "static", OWNED_VAR, BSS, BSS + 0x40))
+        line = check.reloc_line(f"{DYNAMIC_AT:#x}", m, {}, check.ROOT / "src" / "made_up.cpp")
+        self.assertTrue(line.startswith(f"RELOC  {DYNAMIC_AT:#x}  {OWNED_VAR}: its function {GET} encodes "
+                                        f"{BSS:#x}; this reference  at {BSS + 0x40:#x}  +0x4  static"), line)
+
+    def test_an_underivable_address_stays_unchecked(self):
+        diffs, reports = self.object(BSS, matched=False)   # Get has a wrong relocation of its own
+        self.assertEqual(check.owned_statics(diffs, reports, {d.symbol for d in diffs}, {}), {})
+        self.assertEqual((reports[1].unresolved, reports[1].mismatches), ([(OWNED_VAR, "address")], []))
+        # Get not in the object (or not mapped to an address): no owner.
+        diffs, reports = self.object(BSS + 0x40)
+        reports = {0: reports[1], 1: reports[2]}
+        self.assertEqual(check.owned_statics(diffs[1:], reports, {DYNAMIC, OTHER_FN}, {}), {})
+        self.assertEqual((reports[0].unresolved, reports[0].mismatches), ([(OWNED_VAR, "address")], []))
+        _, problems = inline_statics.owned([inline_statics.Site(DYNAMIC, 4, OWNED_VAR, "address", BSS)],
+                                           {DYNAMIC}, {DYNAMIC})
+        self.assertEqual([(p.symbol, p.reason) for p in problems], [(OWNED_VAR, inline_statics.NO_OWNER)])
+        # Get's own references disagree.
+        sites = [inline_statics.Site(GET, 0, OWNED_VAR, "address", BSS),
+                 inline_statics.Site(GET, 8, OWNED_VAR, "address", BSS + 8)]
+        derived, problems = inline_statics.owned(sites, {GET}, {GET})
+        self.assertEqual((derived, [p.reason for p in problems]), ({}, [inline_statics.OWNER_DISAGREES]))
 
 
 if __name__ == "__main__":
