@@ -85,12 +85,15 @@ bool fn_71002803a4(UnkNavCircleQuery_l27b144* query, const UnkNavTreeNode_l27b14
         UnkNavMeshSidePair pair = fn_71002afe60(cell, &side);
         UnkNavVertex_l27b144 point = query->mesh->vertices[pair.a];
         if (query->flag) {
+            // goto: a corner outside sends every-corner mode to the side test; the original jumps there too
             if (!fn_710010f838(&query->circle, reinterpret_cast<const UnkCapsule2D*>(&point), kTolerance))
                 goto check_sides;
         } else if (fn_710010f838(&query->circle, reinterpret_cast<const UnkCapsule2D*>(&point), kTolerance)) {
+            // goto: one Add for every accepting path, as in the original
             goto add;
         }
     }
+    // goto: the original jumps over the shared Add to the side test
     if (!all_corners)
         goto check_sides;
 
@@ -110,6 +113,7 @@ check_sides:
         f32 distance = fn_71001262e0(reinterpret_cast<const UnkSegment2D_71001262e0*>(&seg),
                                      reinterpret_cast<const base::math::CVector2D*>(&query->circle), nullptr,
                                      nullptr);
+        // goto: back to the one shared Add, as in the original
         if (distance <= kTolerance * kTolerance)
             goto add;
         UnkNavVertex_l27b144 normal = fn_7100126298(&seg);
@@ -120,6 +124,7 @@ check_sides:
         f32 dx = centerX - startX;
         f32 normalX = normal.x;
         f32 normalY = normal.y;
+        // goto: back to the one shared Add, as in the original
         if (dy * normalY + dx * normalX >= 0.0f)
             goto add;
     }

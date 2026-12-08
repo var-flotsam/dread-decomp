@@ -33,6 +33,14 @@ struct UnkAutsniperShootAttack_l3d66f4 {
 };
 static_assert(__builtin_offsetof(UnkAutsniperShootAttack_l3d66f4, yaw) == 0xb0, "layout");
 
+// The CAutsniperAIComponent fields this function sets.
+struct UnkAutsniperAI_l3d66f4 {
+    u8 pad_0x0[0x179d];
+    u8 field_0x179d;
+    u8 pad_0x179e[0x27248 - 0x179e];
+    u8 field_0x27248;
+};
+
 static inline bool CallVf448_l3d66f4(ReflectedObject* ai, void* out) {
     using Fn = bool (*)(ReflectedObject*, u32, const base::math::CVector2D*, const base::math::CVector2D*, u32, u32,
                         void*, void*);
@@ -45,16 +53,18 @@ void fn_71003d66f4(UnkAutsniperShootAttack_l3d66f4* self) {
     f32 yaw = self->yaw;
     bool belowMax = !(yaw > 1.83f);
     UnkAutsniperVec3_l3d66f4 aim;
-    s32 pitchNearYaw =yaw - 0.01f <= pitch && 0.01f + yaw >= pitch;
+    s32 pitchNearYaw = yaw - 0.01f <= pitch && 0.01f + yaw >= pitch;
     if (!(yaw < -2.36f) && belowMax && pitchNearYaw && CallVf448_l3d66f4(self->owner->ai, self->field_0x58)) {
         if (fn_7100d7bea0(reinterpret_cast<UnkActor*>(self->owner), 1)) {
             if (self->state == 3)
                 return;
             self->state = 3;
             ReflectedObject* ai = self->owner->ai;
-            u8* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0()) ? reinterpret_cast<u8*>(ai) : nullptr;
-            found[0x27248] = 1;
-            reinterpret_cast<u8*>(self->owner->ai)[0x179d] = 1;
+            UnkAutsniperAI_l3d66f4* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())
+                                                ? reinterpret_cast<UnkAutsniperAI_l3d66f4*>(ai)
+                                                : nullptr;
+            found->field_0x27248 = 1;
+            reinterpret_cast<UnkAutsniperAI_l3d66f4*>(self->owner->ai)->field_0x179d = 1;
             return;
         }
         if (self->mode == 1 && !(self->state - 4 < 3)) {
