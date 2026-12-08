@@ -1,6 +1,7 @@
 // UnkTU2730 unit: gives every sound object in the volume list back the volumes it had when it was first set
 // (audio component, positional sound or sound controller), then empties the list.
 // Names and layouts are placeholders.
+#include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/snd/SoundHandle.h"
@@ -8,34 +9,25 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkCounted_b0188 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    union {
-        s32 ref_count;  // 0x8
-    };
-};
-
 struct UnkRefElem_b0188 {
-    UnkCounted_b0188* ref;
+    base::RefCounted* ref;
     u64 fields[6];
 
     UnkRefElem_b0188() : ref(nullptr) {}
     UnkRefElem_b0188(UnkRefElem_b0188&& o) : ref(nullptr) {
-        if (UnkCounted_b0188* p = o.ref) {
+        if (base::RefCounted* p = o.ref) {
             ++p->ref_count;
-            if (UnkCounted_b0188* old = ref)
+            if (base::RefCounted* old = ref)
                 if (--old->ref_count == 0)
-                    old->vf_0x10();
+                    old->Delete();
             ref = p;
         }
         __builtin_memcpy(fields, o.fields, sizeof(fields));
     }
     ~UnkRefElem_b0188() {
-        if (UnkCounted_b0188* p = ref)
+        if (base::RefCounted* p = ref)
             if (--p->ref_count == 0)
-                p->vf_0x10();
+                p->Delete();
     }
 };
 
