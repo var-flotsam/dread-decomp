@@ -8,6 +8,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkTU1176.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
@@ -15,8 +16,6 @@
 
 struct UnkInventory;
 struct UnkEnergyWaveFxComp_b49;
-extern char g_unk_710164aa98[];
-extern char g_unk_710164aaa0[];
 
 struct UnkDrainNotify_l7738c8;
 void fn_710034ff84(UnkDrainNotify_l7738c8* self, s32 state);

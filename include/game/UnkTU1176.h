@@ -33,5 +33,7 @@ UnkNamedEntry_7100772cb0* fn_7100772cb0(UnkNamedList_7100772cb0* self, const bas
 void fn_7100775610(UnkCentralUnit* unit, bool on, const base::global::CStrId* id);
 void fn_710077a700(base::global::CRntVector<UnkEntry_cu>* self, const UnkEntry_cu* value);
 extern const u64 g_unk_710164aa90;
+extern char g_unk_710164aa98[];
+extern char g_unk_710164aaa0[];
 void fn_7100778228(UnkPair_7100778228* self);
 void fn_71007717c0(UnkCentralUnit_b49* self);
