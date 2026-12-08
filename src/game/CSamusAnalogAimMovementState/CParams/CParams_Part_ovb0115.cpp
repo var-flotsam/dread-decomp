@@ -16,13 +16,11 @@ struct UnkAimParams_ovb0115 {
     UnkAimParamsOwner_ovb0115* owner;
 };
 
-static inline const CStrId& TableId_ovb0115(CStrId UnkGameManagerIdTable::*slot) {
-    return GameManagerIdTable().*slot;
-}
+static inline const CStrId& FlagSetId_ovb0115() { return GameManagerIdTable().field_0xcb0; }
+static inline const CStrId& FlagClearId_ovb0115() { return GameManagerIdTable().field_0xfd8; }
 
 bool fn_710098f8a0(UnkAimParams_ovb0115* self, void** out) {
-    const CStrId& id = self->owner->field_0x3a8 ? TableId_ovb0115(&UnkGameManagerIdTable::field_0xcb0)
-                                                : TableId_ovb0115(&UnkGameManagerIdTable::field_0xfd8);
+    const CStrId& id = self->owner->field_0x3a8 ? FlagSetId_ovb0115() : FlagClearId_ovb0115();
     // The caller's word takes the key.
     *out = reinterpret_cast<void*>(id.data->Key());
     return true;

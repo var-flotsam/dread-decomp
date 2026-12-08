@@ -12,12 +12,11 @@ struct UnkAutclastOwner_ovb0103 {
     void* ai;  // 0x218
 };
 
-static inline const CStrId* TableId_ovb0103(CStrId UnkGameManagerIdTable::*slot) {
-    return &(GameManagerIdTable().*slot);
-}
+static inline const CStrId* StateFourId_ovb0103() { return &GameManagerIdTable().field_0x23b0; }
+static inline const CStrId* OtherStateId_ovb0103() { return &GameManagerIdTable().field_0x23a8; }
 
 const CStrId* fn_71003ba3f4(void* self, UnkAutclastOwner_ovb0103* owner) {
     if (fn_71010cc3a4(owner->ai) == 4)
-        return TableId_ovb0103(&UnkGameManagerIdTable::field_0x23b0);
-    return TableId_ovb0103(&UnkGameManagerIdTable::field_0x23a8);
+        return StateFourId_ovb0103();
+    return OtherStateId_ovb0103();
 }

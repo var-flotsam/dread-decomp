@@ -227,7 +227,7 @@ struct UnkGameManagerIdTable {
     u8 pad_0x15a8[0x1640 - 0x15a8];
     base::global::CStrId field_0x1640;
     u8 pad_0x1648[0x1650 - 0x1648];
-    base::global::CStrId field_0x1650;
+    base::global::CStrId field_0x1650;  // "damage"
     base::global::CStrId field_0x1658;
     u8 pad_0x1660[0x1668 - 0x1660];
     base::global::CStrId field_0x1668;

@@ -59,14 +59,13 @@ void fn_71009298c4(UnkMelee_ovb0041* self) {
     }
 }
 
-static inline const base::global::CStrId* TableId(base::global::CStrId UnkGameManagerIdTable::*slot) {
-    return &(GameManagerIdTable().*slot);
-}
+static inline const base::global::CStrId* SecondId_ovb0041() { return &GameManagerIdTable().field_0x1788; }
+static inline const base::global::CStrId* FirstId_ovb0041() { return &GameManagerIdTable().field_0x1778; }
 
 const base::global::CStrId* fn_710092dfd4(bool second) {
     if (second)
-        return TableId(&UnkGameManagerIdTable::field_0x1788);
-    return TableId(&UnkGameManagerIdTable::field_0x1778);
+        return SecondId_ovb0041();
+    return FirstId_ovb0041();
 }
 
 using base::global::CStrId;
