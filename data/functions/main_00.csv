@@ -5779,7 +5779,7 @@ address,size,name,name_source,subsystem,status
 0x71000faac4,296,fn_71000faac4,unknown,unknown,O
 0x71000fabec,1108,fn_71000fabec,unknown,unknown,U
 0x71000fb040,1344,fn_71000fb040,unknown,unknown,U
-0x71000fb580,1140,fn_71000fb580,unknown,unknown,U
+0x71000fb580,1140,fn_71000fb580,unknown,unknown,O
 0x71000fb9f4,260,fn_71000fb9f4,unknown,unknown,O
 0x71000fbaf8,232,CSoundSystemATK_PushCommandToSecondQueue,inferred,unknown,O
 0x71000fbbe0,88,fn_71000fbbe0,unknown,engine/base?,O

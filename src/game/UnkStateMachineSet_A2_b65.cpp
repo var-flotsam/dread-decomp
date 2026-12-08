@@ -255,7 +255,6 @@ struct UnkCls_710117af10;
 extern UnkCls_710117af10* g_unk_71726c7df8 __attribute__((visibility("hidden")));
 struct UnkCommanderAttack_A2_b65;
 void fn_710042692c(UnkCommanderAttack_A2_b65*);
-void fn_7100dfef0c(UnkGameManager*);
 
 struct UnkKiGrabTarget_A2_b65 {
     virtual void vf_0x0();
