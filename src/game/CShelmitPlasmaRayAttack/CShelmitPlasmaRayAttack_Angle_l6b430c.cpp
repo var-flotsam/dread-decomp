@@ -8,7 +8,6 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
-#include "base/math/CVectorOps.h"
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU56.h"
@@ -73,6 +72,16 @@ inline void ReadNumber_l6b430c(PropertyBag& bag, const CStrId& key, f32* out) {
 inline CVector3D Pos_l6b430c(const UnkActor* actor) {
     CVector3D pos = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
     return pos;
+}
+
+inline CVector3D operator-(const CVector3D& a, const CVector3D& b) {
+    CVector3D r = {a.x - b.x, a.y - b.y, a.z - b.z};
+    return r;
+}
+
+inline CVector3D operator*(const CVector3D& v, f32 s) {
+    CVector3D r = {v.x * s, v.y * s, v.z * s};
+    return r;
 }
 
 void fn_71006b430c(UnkPlasmaRayAttack_ovb0126* attack) {
