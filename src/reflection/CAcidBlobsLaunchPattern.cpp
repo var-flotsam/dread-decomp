@@ -3,11 +3,12 @@
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (3 types):
 // a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
-// header under include/reflected/, its functions static members of it; each other class has its functions in a
-// namespace of its name (base/reflection/ReflectedClass.h). Either way a class has its getter
-// (T::refl_GetClass) and descriptor constructor, the functions the descriptor points to (those of a known
-// uniform shape defined, the others declared) and the attribute/member-field functions, defined when
-// tools/refl_attrs.py reconstructs them byte-identically.
+// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
+// ReflectedObject's); each other class has its functions in a namespace of its name
+// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
+// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
+// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
+// byte-identically.
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedFields.h"

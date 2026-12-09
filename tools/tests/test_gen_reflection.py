@@ -656,6 +656,8 @@ class FormHeader(unittest.TestCase):
         self.assertEqual(new.split(chr(10))[2:2 + len(gr.DECLARED_HEADER)], gr.DECLARED_HEADER)
         self.assertNotIn("namespace of its name", new)
         self.assertIn("static members", new)
+        # refl_GetDynamicClass, which every declared source defines, is virtual, and the comment says so
+        self.assertIn("refl_GetDynamicClass, where the source defines it, is a\n// virtual member", new)
 
     def test_namespace_files_keep_the_namespace_comment(self):
         for use in ("DREAD_REFLECTED_CLASS(CA, CB);", "DREAD_REFLECTED_ROOT_CLASS(CA);",
@@ -668,7 +670,7 @@ class FormHeader(unittest.TestCase):
         text = self.file("DREAD_REFLECTED_DECLARED_CLASS(CA, CB);", "DREAD_REFLECTED_CLASS(CC, CB);")
         new = gr.with_form_header(text)
         self.assertEqual(new.split(chr(10))[2:2 + len(gr.MIXED_HEADER)], gr.MIXED_HEADER)
-        self.assertIn("static members", new)
+        self.assertIn("(static, but for a virtual refl_GetDynamicClass", new)
         self.assertIn("namespace of its name", new)
 
     def test_other_headers_are_left_alone(self):
