@@ -11,26 +11,31 @@
 
 namespace base::global::timeline {
 
-// Its constructors are not constexpr: the engine's own statics of it are guarded (NoLayers, AllLayers).
 struct TLayers {
-    u32 bits;
-    TLayers() : bits(0) {}
-    explicit TLayers(u32 bits) : bits(bits) {}
+    u32 bits = 0;
     bool operator==(const TLayers& other) const { return bits == other.bits; }
 };
 
+// A set holding `bits`. Not constexpr: the engine's own statics of the type are initialised at run time, so guarded
+// (NoLayers, AllLayers).
+inline TLayers MakeLayers(u32 bits) {
+    TLayers layers;
+    layers.bits = bits;
+    return layers;
+}
+
 // The empty set and the set of all eight layers (ELayer has eight values, so the low byte of the empty set's bits,
-// inverted), one guarded function-local static each. They are the reflected default values of
-// CCharClassTimelineComponent's and CCharClassGrabComponent's TLayers fields (refl_GetEnumZero and refl_GetEnumNot8
-// in base/reflection/ReflectedAttributes.h), and animation requests (CAnimationComponent_SendActionToTrack) take
-// AllLayers() as their layer mask.
+// inverted), one guarded function-local static each. The type comes from reflection: these are the two reflected
+// TLayers defaults, of CCharClassTimelineComponent's and CCharClassGrabComponent's fields (refl_GetEnumZero and
+// refl_GetEnumNot8 in base/reflection/ReflectedAttributes.h). The names NoLayers and AllLayers (and MakeLayers) are
+// inferred. Animation requests (CAnimationComponent_SendActionToTrack) take AllLayers() as their layer mask.
 inline const TLayers& NoLayers() {
-    static TLayers s_none asm("g_unk_7101d57cc8");
+    static TLayers s_none asm("g_unk_7101d57cc8") = MakeLayers(0);
     return s_none;
 }
 
 inline const TLayers& AllLayers() {
-    static TLayers s_all asm("g_unk_7101d57cb8") = TLayers(u8(~NoLayers().bits));
+    static TLayers s_all asm("g_unk_7101d57cb8") = MakeLayers(u8(~NoLayers().bits));
     return s_all;
 }
 

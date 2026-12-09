@@ -43,6 +43,24 @@ inline void PlayAt_lac6540(UnkDropTarget* manager, void* record, const base::mat
     fn_7101024b28(manager, record, const_cast<base::math::Vector3*>(&pos), nullptr, 0);
 }
 
+// The audio component's "every group" mask, the same pair of guarded statics as fn_7100ac6704's (zero, then its low
+// byte inverted; the original's sit near 0x7108b6ab50), not base::global::timeline::AllLayers().
+struct UnkAudioGroups_lac6540 {
+    u32 value;
+    UnkAudioGroups_lac6540() { value = 0; }
+    explicit UnkAudioGroups_lac6540(u32 v) { value = v; }
+};
+
+inline const UnkAudioGroups_lac6540& NoAudioGroups_lac6540() {
+    static UnkAudioGroups_lac6540 s_value;
+    return s_value;
+}
+
+inline const UnkAudioGroups_lac6540& AllAudioGroups_lac6540() {
+    static UnkAudioGroups_lac6540 s_value(u8(~NoAudioGroups_lac6540().value));
+    return s_value;
+}
+
 void fn_7100ac6540(UnkProjectileSound_lac6540* self, const base::math::Vector3* at, u32 id, s32 level) {
     if (self->playing)
         return;
@@ -53,7 +71,7 @@ void fn_7100ac6540(UnkProjectileSound_lac6540* self, const base::math::Vector3* 
     if (!(speed_sq + 0.001f >= 0.0f && speed_sq - 0.001f <= 0.0f))
         PlayAt_lac6540(g_unk_7101d47318, self->record, at ? *at : self->owner->Position());
     if (UnkAudioComponent_ovb0015* audio = self->owner->audio) {
-        u32 groups = base::global::timeline::AllLayers().bits;
+        u32 groups = AllAudioGroups_lac6540().value;
         fn_710071f634(audio, &groups, level, 0.2f);
     }
 }
