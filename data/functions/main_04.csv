@@ -3481,7 +3481,7 @@ address,size,name,name_source,subsystem,status
 0x710049ad04,372,fn_710049ad04,unknown,game/ai?,O
 0x710049ae78,16,fn_710049ae78,unknown,game/ai?,O
 0x710049ae88,448,fn_710049ae88,unknown,game/ai?,O
-0x710049b048,692,fn_710049b048,unknown,game/ai?,U
+0x710049b048,692,fn_710049b048,unknown,game/ai?,O
 0x710049b2fc,100,CChozoWarriorAIComponent_GetOffsetPathEndX,inferred,game/ai?,O
 0x710049b360,100,CChozoWarriorAIComponent_GetOffsetPathStartX,inferred,game/ai?,O
 0x710049b3c4,8,fn_710049b3c4,unknown,game/ai?,O
