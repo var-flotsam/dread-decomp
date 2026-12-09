@@ -5705,7 +5705,7 @@ address,size,name,name_source,subsystem,status
 0x7100dfef0c,668,fn_7100dfef0c,unknown,unknown,O
 0x7100dff1a8,1940,fn_7100dff1a8,unknown,script/bindings?,U
 0x7100dff93c,12,fn_7100dff93c,unknown,unknown,O
-0x7100dff948,756,fn_7100dff948,unknown,unknown,U
+0x7100dff948,756,fn_7100dff948,unknown,unknown,O
 0x7100dffc3c,8,fn_7100dffc3c,unknown,script/bindings?,O
 0x7100dffc44,20,fn_7100dffc44,unknown,unknown,O
 0x7100dffc58,240,fn_7100dffc58,unknown,unknown,O

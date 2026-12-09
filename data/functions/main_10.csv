@@ -3021,7 +3021,7 @@ address,size,name,name_source,subsystem,status
 0x7101086cb0,312,lua_bind::SetCameraCtrlValues,string,script/bindings,O
 0x7101086df0,260,lua_bind::SetCameraCtrlValue,string,script/bindings,O
 0x7101086f00,1260,lua_bind::GetCameraCtrlValue,string,script/bindings,O
-0x71010873f0,548,lua_bind::PlayCameraAnimation,string,script/bindings,U
+0x71010873f0,548,lua_bind::PlayCameraAnimation,string,script/bindings,O
 0x7101087620,44,lua_bind::StopCameraAnimation,string,script/bindings,O
 0x7101087650,700,lua_bind::PlayRelativeCameraAnimation,string,script/bindings,U
 0x7101087910,104,lua_bind::LockAttacks,string,script/bindings,O
