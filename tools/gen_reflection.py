@@ -202,21 +202,23 @@ READABLE_HEADER = [
     "// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.",
 ]
 # The same comment for a file whose classes are all declared (a header under include/reflected/; the functions
-# are static members of the class), and for one that has both forms (with_form_header, the final pass).
+# are members of the class, static but for the virtual refl_GetDynamicClass), and for one that has both forms
+# (with_form_header, the final pass).
 DECLARED_HEADER = [
-    "// each class is declared in a header under include/reflected/ and its functions are static members of it",
-    "// (base/reflection/ReflectedClass.h): its getter (T::refl_GetClass) and descriptor constructor",
-    "// (CClass::CClass<T::refl_Description>), the functions the descriptor points to (those of a known uniform",
-    "// shape defined, the others declared) and the attribute/member-field functions, defined when",
-    "// tools/refl_attrs.py reconstructs them byte-identically.",
+    "// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter",
+    "// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the",
+    "// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs",
+    "// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a",
+    "// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).",
 ]
 MIXED_HEADER = [
     "// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a",
-    "// header under include/reflected/, its functions static members of it; each other class has its functions in a",
-    "// namespace of its name (base/reflection/ReflectedClass.h). Either way a class has its getter",
-    "// (T::refl_GetClass) and descriptor constructor, the functions the descriptor points to (those of a known",
-    "// uniform shape defined, the others declared) and the attribute/member-field functions, defined when",
-    "// tools/refl_attrs.py reconstructs them byte-identically.",
+    "// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,",
+    "// ReflectedObject's); each other class has its functions in a namespace of its name",
+    "// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor",
+    "// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others",
+    "// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them",
+    "// byte-identically.",
 ]
 DECLARED_USE_RE = re.compile(r"^DREAD_REFLECTED_DECLARED_(?:ROOT_)?CLASS\(", re.M)
 NAMESPACE_USE_RE = re.compile(r"^DREAD_REFLECTED_(?:ROOT_)?CLASS(?:_INLINE_NAME|_WITH_DECLARED_PARENT)?\(", re.M)

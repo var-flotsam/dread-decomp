@@ -3,8 +3,9 @@
 // How a reflected class is described in src/reflection/ (tools/gen_reflection.py writes these).
 //
 // A generated source has its classes in one of three forms: all declared (each class is declared in a
-// header under include/reflected/ and its reflection functions are its static members, see
-// DREAD_REFLECTED_DECLARED_CLASS below), all in the namespace form, or both. In the namespace form the
+// header under include/reflected/ and its reflection functions are its members, static but for the
+// virtual refl_GetDynamicClass; see DREAD_REFLECTED_DECLARED_CLASS below), all in the namespace form, or
+// both. In the namespace form the
 // class isn't declared to the source, so its reflection functions live in a namespace with the class's
 // own name: `namespace CActor { const CClass* refl_GetClass(); }`. A namespace and a class mangle the
 // same way, so these are the symbols the class's own static members would be, and the names
@@ -143,8 +144,9 @@ inline void DestroyDestructorFirst(void* obj) {
                                               base::reflection::ClassSetupFn, __VA_ARGS__::refl_Description*)
 
 // A class declared to its reflection source (a header tools/gen_classes.py writes under include/reflected/):
-// its reflection functions are its own static members, which the class declares (those it has, and its
-// `struct refl_Description`), and its source defines them out of the class (`void CCameraFX::refl_AddFields(
+// its reflection functions are its own members, which the class declares (those it has, and its
+// `struct refl_Description`), all static but refl_GetDynamicClass, a virtual member (ReflectedObject's) where
+// the class has its own; its source defines them out of the class (`void CCameraFX::refl_AddFields(
 // CClass* cls) { ... }`). The symbols are the namespace form's: a namespace and a class mangle the same way.
 // A field's offset is offsetof(T, member). T has a virtual table and so no standard layout, where offsetof is
 // conditionally supported; Clang and GCC give the Itanium layout's offset, as the reflection itself records.

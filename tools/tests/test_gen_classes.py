@@ -191,6 +191,18 @@ class ExtraTables(unittest.TestCase):
         self.assertIn(f"\n{declaration}\n", text)
         self.assertLess(text.index(declaration), text.index("namespace base::core {"))
 
+    def test_opening_comment_names_pad_arrays_only_when_the_class_has_one(self):
+        mention = "the pad_ arrays are members nothing describes yet"
+        padded = {"CLeaf": [(0x1c, "bOn", "bool")]}  # 0x1d..0x28 is a gap
+        self.assertTrue(gc.has_padding(gc.class_lines("CLeaf", TYPES, padded)[0]))
+        self.assertIn(mention, gc.header("CLeaf", TYPES, padded))
+        self.assertFalse(gc.has_padding(gc.class_lines("CLeaf", TYPES, FIELDS)[0]))
+        text = gc.header("CLeaf", TYPES, FIELDS)
+        self.assertNotIn("pad_", text)
+        self.assertIn("regenerate rather than edit. The class's members\n// at their offsets.\n", text)
+        self.assertTrue(gc.has_padding(["    alignas(4) u8 pad_0x14[0xc];"]))
+        self.assertFalse(gc.has_padding(["    u8 pad_0x14[0xc];  // a comment", "    // u8 pad_0x14[0xc];"]))
+
     def test_init_row_and_overlaps(self):
         extra = gc.Extra(members={"CLeaf": [member("CLeaf", "0x1c", "bool", "bOn", init="true")]})
         self.assertIn("    bool bOn = true;  // 0x1c", gc.class_lines("CLeaf", TYPES, FIELDS, extra)[0])
