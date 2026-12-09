@@ -61,7 +61,7 @@ tools/gen_class_getters.py, tools/port_sweep.py   class-getter header generator;
 port/                            the PC port layer: CMake project, runtime stubs (M0; see docs/PORT_PLAN.md)
 lib/lua/, lib/dlmalloc/, lib/libcxx/   vendored upstream code with READMEs; lib/nnsdk, lib/musl submodules
 data/                            functions/ CSVs, reflection_types.csv, reflection_fields.csv, tu_map.csv, tu_status.csv, data_map.csv, library_symbols.csv, hashes, pins
-docs/                            this page, PORT_PLAN.md, JOURNAL.md (older parts: JOURNAL_through_2026-11-22.md, JOURNAL_through_2026-11-24.md, JOURNAL_through_2026-12-02.md, JOURNAL_through_2026-12-04.md), recon.md, compiler.md, references.md, maintaining.md
+docs/                            this page, PORT_PLAN.md, JOURNAL.md (older parts: JOURNAL_through_2026-11-22.md, JOURNAL_through_2026-11-24.md, JOURNAL_through_2026-12-02.md, JOURNAL_through_2026-12-04.md, JOURNAL_through_2026-12-07.md), recon.md, compiler.md, references.md, maintaining.md
 ```
 
 ## Rebuilding everything from scratch (Windows)

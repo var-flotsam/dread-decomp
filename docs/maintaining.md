@@ -118,7 +118,18 @@ in the journal's index, then refreshes `docs/HANDOFF.md`
 `data/tu_status.csv` (`tools/tu_status.py --write`; `--check` says whether it is behind).
 `tools/refresh.py` runs those four in that order, stops at the first that fails and prints the files each one
 changed; `tools/refresh.py --check` changes nothing and says which of them are behind. The journal's index is
-still added to by hand after it. Each pull request's
+still added to by hand after it.
+
+**Rolling the journal over.** A tracked file may not pass 1 MB (the pre-commit hook rejects it), so when
+`docs/JOURNAL.md` would pass about 950 KB with the round's entries, roll it over first, in the same pull
+request: move the oldest whole days of the session log (newest-first order, cut at an entry boundary, never
+inside an entry) unchanged to a new `docs/JOURNAL_through_<last moved date>.md`, whose header is that of the
+last such file (what it holds, the older files, `JOURNAL.md` for newer ones); then update the "files"
+paragraph at the top of `JOURNAL.md` (count, a record of the move with its date, "entries from <date> on")
+and the two file lists, in `docs/HANDOFF.md` and `docs/reference.md`. Keep the findings index in
+`JOURNAL.md`. Check that the kept part plus the moved part equals the old entry text byte for byte, and stop
+if the moved block alone would pass about 900 KB. The first four rollovers (2026-11-28, 12-01, 12-05, 12-08)
+and this one (2026-12-09) were done that way. Each pull request's
 `policy` job writes the same card to its job summary, with what the change does to the whole binary, and
 under it the translation units by state with the units the change moves.
 To refresh the private dashboard as well: `tools/dashboard_export.py --now`, then upload `build/dashboard/` (three CSVs).
