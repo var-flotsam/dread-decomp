@@ -5,3 +5,10 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern void* g_unk_7101a35d30[];
+
+// The attack's own steps (layout: game/CChozoCommanderKiStrikeAttackLayout.h).
+struct CChozoCommanderKiStrikeAttack;
+void fn_7100435da8(CChozoCommanderKiStrikeAttack* self);  // the update while charging
+void fn_7100436004(CChozoCommanderKiStrikeAttack* self);  // places the target on the owner's grab bone
+void fn_7100436284(CChozoCommanderKiStrikeAttack* self);  // starts the strike
+f32 fn_71004367c0(CChozoCommanderKiStrikeAttack* self);   // the height gap between the grab bone and the commander

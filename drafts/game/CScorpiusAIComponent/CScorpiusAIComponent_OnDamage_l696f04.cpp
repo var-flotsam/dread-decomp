@@ -10,6 +10,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassLifeComponent.h"
 #include "game/CCharClassScorpiusAIComponent.h"
+#include "game/CScorpiusAIComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CDamageSourceFactor.h"
 #include "game/CGrabComponent.h"
@@ -142,8 +143,6 @@ static_assert(__builtin_offsetof(UnkScorpiusAI_l696f04, mask_attack) == 0x14b58,
 static_assert(__builtin_offsetof(UnkScorpiusAI_l696f04, health) == 0x14cbc, "layout");
 static_assert(__builtin_offsetof(UnkScorpiusAI_l696f04, phase) == 0x14d88, "layout");
 
-void fn_71006935a4(UnkScorpiusAI_l696f04* self, bool a, bool b);
-
 static inline bool IsMask(const CStrId* name) { return name->data->Key() == kMaskHash; }
 
 u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) {
@@ -199,7 +198,7 @@ u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) 
                                 }
                             }
                             if (start && (self->field_0x14cfa || &self->mask_attack != owner->attacks->current))
-                                fn_71006935a4(self, true, true);
+                                fn_71006935a4(reinterpret_cast<CScorpiusAIComponent*>(self), true, true);
                         }
                     }
                 }

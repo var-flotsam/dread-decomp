@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
+#include "game/CChozoCommanderKiStrikeAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkAIReach.h"
@@ -137,8 +138,6 @@ struct UnkKiStrikeTarget_l43559c {
 };
 
 void fn_710042bb44(UnkKiStrike_l43559c* self, f32 dt);
-void fn_7100436004(UnkKiStrike_l43559c* self);
-void fn_7100435da8(UnkKiStrike_l43559c* self);
 
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726c7f78;
 __attribute__((visibility("hidden"))) extern CVector3D g_unk_71016494f8;
@@ -225,7 +224,7 @@ start:
             }
         }
         if (strike) {
-            fn_7100435da8(self);
+            fn_7100435da8(reinterpret_cast<CChozoCommanderKiStrikeAttack*>(self));
         } else if (launch) {
             self->phase = 5;
             void* anim = self->owner->field_0x220;
@@ -279,7 +278,7 @@ start:
     }
     case 1:
     case 2:
-        fn_7100436004(self);
+        fn_7100436004(reinterpret_cast<CChozoCommanderKiStrikeAttack*>(self));
         break;
     default:
         break;
