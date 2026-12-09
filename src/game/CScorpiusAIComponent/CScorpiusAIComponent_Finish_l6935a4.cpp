@@ -1,8 +1,10 @@
-// CScorpiusAIComponent's unit: finishes a phase of the boss. Sets a flag, tells the target's state machine,
+// CScorpiusAIComponent's unit: enters a stage of the boss. Sets a flag, tells the target's state machine,
 // resets the audio component mask, restores the music and registers the owner once. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "game/CAudioComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/CScorpiusAIComponent.h"
+#include "game/CScorpiusAIComponentLayout.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU2553.h"
@@ -17,15 +19,15 @@ extern const u64 g_unk_710164a5f0;
 extern const u64 g_unk_710164a5f8;
 extern const u64 g_unk_710164a600;
 
-// A bounded list of keys: a count followed by up to 0x20 entries.
+// A bounded list of collision containers: a count followed by up to 0x20 entries.
 struct UnkScorpiusKeyList_l6935a4 {
     u32 count;
-    u64 keys[0x20];
+    UnkCollisionContainer* entries[0x20];
 
-    void Add(u64 key) {
+    void Add(UnkCollisionContainer* entry) {
         u32 n = count;
         if (n != 0x20) {
-            keys[n] = key;
+            entries[n] = entry;
             count = n + 1;
         }
     }
@@ -55,7 +57,7 @@ struct UnkScorpiusOwner_l6935a4 {
     u8 pad_0x0[0x228];
     UnkScorpiusLink_l6935a4* link;  // 0x228
     u8 pad_0x230[0x70];
-    u64 key;  // 0x2a0
+    UnkCollisionContainer* collision;  // 0x2a0: the collision container (UnkActor::field_0x2a0)
     u8 pad_0x2a8[0x8];
     UnkScorpiusRegistry_l6935a4* registry;  // 0x2b0
     void* audio;  // 0x2b8
@@ -65,16 +67,10 @@ struct UnkScorpiusOwner_l6935a4 {
 static_assert(__builtin_offsetof(UnkScorpiusOwner_l6935a4, timeline) == 0x2e8, "layout");
 static_assert(__builtin_offsetof(UnkScorpiusOwner_l6935a4, audio) == 0x2b8, "layout");
 
-struct UnkScorpiusAI_l6935a4 {
-    u8 pad_0x0[0x30];
-    UnkScorpiusOwner_l6935a4* owner;  // 0x30
-    u8 pad_0x38[0x14c28 - 0x38];
-    bool started;  // 0x14c28
-    bool finished;  // 0x14c29
-    u8 pad_0x14c2a[0x14d80 - 0x14c2a];
-    bool field_0x14d80;  // 0x14d80
-};
-static_assert(__builtin_offsetof(UnkScorpiusAI_l6935a4, field_0x14d80) == 0x14d80, "layout");
+// The owner as this function reads it.
+inline UnkScorpiusOwner_l6935a4* Owner(CScorpiusAIComponent* self) {
+    return reinterpret_cast<UnkScorpiusOwner_l6935a4*>(self->entity);
+}
 
 inline void SetMask(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg mask;
@@ -91,20 +87,20 @@ inline UnkMgr_0xf18* MusicManager() {
     return g_unk_71726bc560;
 }
 
-void fn_71006935a4(UnkScorpiusAI_l6935a4* self, bool first, bool second) {
+void fn_71006935a4(CScorpiusAIComponent* self, bool start, bool alternate) {
     u64 off;
     alignas(8) u32 maskA;
     alignas(8) u32 maskB;
-    if (first) {
+    if (start) {
         self->started = true;
-        if (UnkScorpiusTarget_l6935a4* target = self->owner->link->target) {
+        if (UnkScorpiusTarget_l6935a4* target = Owner(self)->link->target) {
             u64 on = 0x771d79f0dfb117cfull;
             off = 0xbdf1cd4cf595f96bull;
             fn_7100199420(target->inner->machine, &on, true);
             fn_7100199420(target->inner->machine, &off, false);
         }
     }
-    if (void* audio = self->owner->audio) {
+    if (void* audio = Owner(self)->audio) {
         maskA = 1;
         fn_710071a398(audio, &maskA, 0.0f, 0.0f);
         maskB = 0x40;
@@ -114,10 +110,10 @@ void fn_71006935a4(UnkScorpiusAI_l6935a4* self, bool first, bool second) {
         fn_7100fdcf2c(MusicManager(), 0, true, 0.2f);
         fn_7100fdcf2c(MusicManager(), 1, false, 0.2f);
     }
-    if (!self->finished) {
-        self->finished = true;
-        if (UnkTimelineComponent* timeline = self->owner->timeline) {
-            if (second) {
+    if (!self->entered_once) {
+        self->entered_once = true;
+        if (UnkTimelineComponent* timeline = Owner(self)->timeline) {
+            if (alternate) {
                 SetMask(timeline, &g_unk_710164a5e8);
                 SetMask(timeline, &g_unk_710164a5f0);
             } else {
@@ -127,9 +123,9 @@ void fn_71006935a4(UnkScorpiusAI_l6935a4* self, bool first, bool second) {
         }
         if (UnkOwner* player = fn_7100defcd4(g_unk_7101d47310)) {
             if (UnkScorpiusRegistry_l6935a4* registry = reinterpret_cast<UnkScorpiusOwner_l6935a4*>(player)->registry)
-                registry->list.Add(self->owner->key);
+                registry->list.Add(Owner(self)->collision);
         }
     }
-    if (self->owner->link && self->owner->link->target)
-        self->owner->link->target->inner->field_0x35c = false;
+    if (Owner(self)->link && Owner(self)->link->target)
+        Owner(self)->link->target->inner->field_0x35c = false;
 }
