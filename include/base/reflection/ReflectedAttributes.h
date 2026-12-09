@@ -123,8 +123,8 @@ inline const base::global::CRntString& refl_GlobalRntString() {
 
 namespace base::reflection {
 
-// The same for an id in a string-id table (UnkStrIdTable): the count is incremented through a
-// may_alias pointer, so the id is reloaded after it, as in the original.
+// The same for an id in the game manager's id table (game/UnkGameManagerIdTable.h): the count is
+// incremented through a may_alias pointer, so the id is reloaded after it, as in the original.
 inline const base::global::CRntString& refl_RntStringOf(const base::global::CStrId& id) {
     typedef u32 __attribute__((may_alias)) a_u32;
     ++*reinterpret_cast<a_u32*>(reinterpret_cast<u8*>(id.data) + 0x44);
@@ -180,23 +180,6 @@ struct UnkReflStringList {
 }  // namespace base::reflection
 
 namespace base::reflection {
-
-// A table of string ids built once on first use by a weak function-local static (guard and
-// object reached through the GOT; destroyed through __cxa_atexit). Default values copy one of
-// its ids. CTOR is its constructor's address and names the table; the size is a placeholder.
-template <u64 CTOR>
-struct UnkStrIdTable {
-    base::global::CStrId ids[0x400];
-
-    UnkStrIdTable();  // fn_<CTOR>
-    ~UnkStrIdTable();
-};
-
-template <u64 CTOR>
-UnkStrIdTable<CTOR>& refl_GetStrIdTable() {
-    static UnkStrIdTable<CTOR> s_table;
-    return s_table;
-}
 
 // Enum default values kept in weak function-local statics, shared program-wide (one per
 // ADDR, the static's address): zero, set by a dynamic initialiser (a non-constexpr call), and

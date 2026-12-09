@@ -66,10 +66,11 @@ more files that saw the same table under a struct name of their own (`UnkIdTable
 constructor named in a comment and not by a label, were folded in the same day. The byte reads of
 `src/game_s7/UnkPropS7.h` were folded first; the last separate views, `UnkReflSingleton` in
 `base/reflection/UnkReflStatics.h` and `BagKey` in `src/game_s7/PropertyBagS7.h`, on 2026-12-08: hand-written
-code reads named members of `GameManagerIdTable()`. What is left is
+code reads named members of `GameManagerIdTable()`. The generators followed the same day: `src/reflection`
+reads the table's members (`tools/refl_attrs.py`, which replaced `refl_GetStrIdTable`) and `src/lifted` calls
+`GameManagerIdTable()` itself (`tools/gen_lift.py`, which replaced `lift_guard::GetSingleton`). What is left is
 `refl_GetSingletonPart` in `base/reflection/UnkReflStatics.h`, which the generated reflection statics use: it
-adds a per-class offset to `&GameManagerIdTable()`, and the generated `src/reflection` still indexes the table
-through `refl_GetStrIdTable`.
+adds a per-class offset to `&GameManagerIdTable()`.
 
 ## Shared functions the mechanical header migration could not move
 

@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "reflected/CCharClassWeightActivatedPlatformSmartObjectComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -20,7 +21,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassWeightActivatedPlatformSmartObjectComponent::refl_AddAttributes(CClass*) {}
 void CCharClassWeightActivatedPlatformSmartObjectComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sActionLayer", offsetof(CCharClassWeightActivatedPlatformSmartObjectComponent, sActionLayer), (DefaultValue, CStrId(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[536])), (Description, "Animation layer"));
+    DREAD_REFLECTED_FIELD(CStrId, "sActionLayer", offsetof(CCharClassWeightActivatedPlatformSmartObjectComponent, sActionLayer), (DefaultValue, CStrId(GameManagerIdTable().field_0x10c0)), (Description, "Animation layer"));
 }
 bool CCharClassWeightActivatedPlatformSmartObjectComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassWeightActivatedPlatformSmartObjectComponent::refl_Hash() { return -1; }

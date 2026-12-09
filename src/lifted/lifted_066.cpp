@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -1727,26 +1722,26 @@ char* fn_7100668fb4(char* p0) {
     X0 = (u64)(callee::fn_71006722ac(((char*)X0)));
     X8 = (u64)(0x48b4);
     X8 = (u64)(0x148b4);
-    *(a_u32*)((char*)(((char*)X19)) + (u64)(u64)(((u32)X8))) = (u32)(u64)(0);
+    *(u32*)((char*)(((char*)X19)) + (u64)(u64)(((u32)X8))) = (u32)(u64)(0);
     X8 = (u64)(0x48b0);
     X8 = (u64)(0x148b0);
-    X8 = (u64)((u32)*(a_u32*)((char*)(((char*)X19)) + (u64)(u64)(((u32)X8))));
+    X8 = (u64)((u32)*(u32*)((char*)(((char*)X19)) + (u64)(u64)(((u32)X8))));
     if (!((u32)(u64)((u32)X8) != 0)) goto L_710066902c;
     X9 = (u64)(0x48a8);
     X9 = (u64)(0x148a8);
     X9 = (u64)((((char*)X19)) + ((u32)X9));
-    X10 = (u64)((u64)*(a_u64*)((char*)(((char*)X9)) + 0));
-    X11 = (u64)((u32)*(a_u32*)((char*)(X10) + 1600));
+    X10 = (u64)((u64)*(u64*)((char*)(((char*)X9)) + 0));
+    X11 = (u64)((u32)*(u32*)((char*)(X10) + 1600));
     if (!((u32)(u64)((u32)X11) != 0)) goto L_710066902c;
     X11 = (u64)(0);
     X12 = (u64)(0);
 L_7100669004:;
-    X13 = (u64)((u64)*(a_u64*)((char*)(X10) + 1592));
-    X13 = (u64)((u32)*(a_u32*)((char*)(X13) + (u64)(u64)(X11)));
+    X13 = (u64)((u64)*(u64*)((char*)(X10) + 1592));
+    X13 = (u64)((u32)*(u32*)((char*)(X13) + (u64)(u64)(X11)));
     if (!((u32)(u64)((u32)X13) != (u32)((u32)X8))) goto L_710066902c;
     X12 = (u64)((u64)(u64)(X12) + (u64)(1));
-    *(a_u32*)((char*)(((char*)X9)) + 12) = (u32)(u64)((u32)X12);
-    X13 = (u64)((u32)*(a_u32*)((char*)(X10) + 1600));
+    *(u32*)((char*)(((char*)X9)) + 12) = (u32)(u64)((u32)X12);
+    X13 = (u64)((u32)*(u32*)((char*)(X10) + 1600));
     X11 = (u64)((u64)(u64)(X11) + (u64)(16));
     if (!((u64)(u64)(X12) >= (u64)(((u32)X13)))) goto L_7100669004;
 L_710066902c:;
@@ -1770,26 +1765,26 @@ char* fn_710066903c(char* p0, char* p1) {
     X0 = (u64)(callee::fn_710110e82c(((char*)X0), ((char*)X1)));
     X8 = (u64)(0x48b4);
     X8 = (u64)(0x148b4);
-    *(a_u32*)((char*)(((char*)X19)) + (u64)(u64)(((u32)X8))) = (u32)(u64)(0);
+    *(u32*)((char*)(((char*)X19)) + (u64)(u64)(((u32)X8))) = (u32)(u64)(0);
     X8 = (u64)(0x48b0);
     X8 = (u64)(0x148b0);
-    X8 = (u64)((u32)*(a_u32*)((char*)(((char*)X19)) + (u64)(u64)(((u32)X8))));
+    X8 = (u64)((u32)*(u32*)((char*)(((char*)X19)) + (u64)(u64)(((u32)X8))));
     if (!((u32)(u64)((u32)X8) != 0)) goto L_71006690b4;
     X9 = (u64)(0x48a8);
     X9 = (u64)(0x148a8);
     X9 = (u64)((((char*)X19)) + ((u32)X9));
-    X10 = (u64)((u64)*(a_u64*)((char*)(((char*)X9)) + 0));
-    X11 = (u64)((u32)*(a_u32*)((char*)(X10) + 1600));
+    X10 = (u64)((u64)*(u64*)((char*)(((char*)X9)) + 0));
+    X11 = (u64)((u32)*(u32*)((char*)(X10) + 1600));
     if (!((u32)(u64)((u32)X11) != 0)) goto L_71006690b4;
     X11 = (u64)(0);
     X12 = (u64)(0);
 L_710066908c:;
-    X13 = (u64)((u64)*(a_u64*)((char*)(X10) + 1592));
-    X13 = (u64)((u32)*(a_u32*)((char*)(X13) + (u64)(u64)(X11)));
+    X13 = (u64)((u64)*(u64*)((char*)(X10) + 1592));
+    X13 = (u64)((u32)*(u32*)((char*)(X13) + (u64)(u64)(X11)));
     if (!((u32)(u64)((u32)X13) != (u32)((u32)X8))) goto L_71006690b4;
     X12 = (u64)((u64)(u64)(X12) + (u64)(1));
-    *(a_u32*)((char*)(((char*)X9)) + 12) = (u32)(u64)((u32)X12);
-    X13 = (u64)((u32)*(a_u32*)((char*)(X10) + 1600));
+    *(u32*)((char*)(((char*)X9)) + 12) = (u32)(u64)((u32)X12);
+    X13 = (u64)((u32)*(u32*)((char*)(X10) + 1600));
     X11 = (u64)((u64)(u64)(X11) + (u64)(16));
     if (!((u64)(u64)(X12) >= (u64)(((u32)X13)))) goto L_710066908c;
 L_71006690b4:;

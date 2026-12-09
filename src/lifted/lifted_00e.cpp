@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -1210,55 +1205,55 @@ namespace callee { char* fn_710002002c(u64, char*); }
 namespace callee { char* fn_71000ec708(char*, u32); }
 namespace callee { char* fn_71000ec89c(u64, char*); }
 char* fn_71000ea29c(char* p0, char* p1) {
-    u32 r0_8 = (u32)*(a_u32*)((char*)(p0) + 256);
+    u32 r0_8 = (u32)*(u32*)((char*)(p0) + 256);
     char* r1_19 = p1;
     char* r2_20 = p0;
-    u32 r3_9 = (u32)*(a_u32*)((char*)(p0) + 260);
-    u64 r4_21 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u32 r3_9 = (u32)*(u32*)((char*)(p0) + 260);
+    u64 r4_21 = (u64)*(u64*)((char*)(p1) + 0);
     char* m0 = p0;
     u32 m1 = r0_8;
     if ((u32)(u64)(r0_8) == (u32)(r3_9)) {
-        u32 r6_9 = (u32)*(a_u32*)((char*)(r2_20) + 264);
+        u32 r6_9 = (u32)*(u32*)((char*)(r2_20) + 264);
         char* r7_0 = (r2_20) + 240;
         u32 r8_1 = (u32)(u64)(r6_9) + (u32)(r0_8);
         char* r9_0 = callee::fn_71000ec708(r7_0, r8_1);
-        u32 r10_8 = (u32)*(a_u32*)((char*)(r2_20) + 256);
+        u32 r10_8 = (u32)*(u32*)((char*)(r2_20) + 256);
         m0 = r9_0;
         m1 = r10_8;
     }
-    u64 r16_10 = (u64)*(a_u64*)((char*)(r2_20) + 248);
-    u64 r17_9 = (u64)*(a_u64*)((char*)(r4_21) + 0);
-    *(a_u64*)((char*)(r16_10) + (u64)((u64)(u32)(u64)(m1) << 3)) = (u64)(u64)(r17_9);
+    u64 r16_10 = (u64)*(u64*)((char*)(r2_20) + 248);
+    u64 r17_9 = (u64)*(u64*)((char*)(r4_21) + 0);
+    *(u64*)((char*)(r16_10) + (u64)((u64)(u32)(u64)(m1) << 3)) = (u64)(u64)(r17_9);
     char* r19_8 = (char*)g_unk_7101d47108;
-    u64 r20_8 = (u64)*(a_u64*)((char*)(r19_8) + 0);
+    u64 r20_8 = (u64)*(u64*)((char*)(r19_8) + 0);
     u64 r21_8 = (u64)(u64)(r20_8) + (u64)(16);
     if ((u64)(u64)(r21_8) != (u64)(r17_9)) {
-        u32 r23_8 = (u32)*(a_u32*)((char*)(r17_9) + 8);
+        u32 r23_8 = (u32)*(u32*)((char*)(r17_9) + 8);
         u32 r24_8 = (u32)(u64)(r23_8) + (u32)(1);
-        *(a_u32*)((char*)(r17_9) + 8) = (u32)(u64)(r24_8);
+        *(u32*)((char*)(r17_9) + 8) = (u32)(u64)(r24_8);
     }
-    u64 r27_8 = (u64)*(a_u64*)((char*)(r2_20) + 240);
+    u64 r27_8 = (u64)*(u64*)((char*)(r2_20) + 240);
     u32 r28_10 = 0x90;
     char* r29_1 = r1_19;
-    u32 r30_9 = (u32)*(a_u32*)((char*)(r2_20) + 256);
+    u32 r30_9 = (u32)*(u32*)((char*)(r2_20) + 256);
     u64 r31_0 = (u64)(u64)(r27_8) + (u64)(u64)(r30_9) * (u64)(u64)(r28_10);
     char* r32_0 = callee::fn_71000ec89c(r31_0, r29_1);
-    u32 r33_8 = (u32)*(a_u32*)((char*)(r2_20) + 256);
+    u32 r33_8 = (u32)*(u32*)((char*)(r2_20) + 256);
     u32 r34_8 = (u32)(u64)(r33_8) + (u32)(1);
-    *(a_u32*)((char*)(r2_20) + 256) = (u32)(u64)(r34_8);
+    *(u32*)((char*)(r2_20) + 256) = (u32)(u64)(r34_8);
     char* r36_2 = r1_19;
     char* r37_2 = (char*)(r36_2) + 96;
-    u64 r38_1 = (u64)*(a_u64*)((char*)(r36_2) + 0);
+    u64 r38_1 = (u64)*(u64*)((char*)(r36_2) + 0);
     char* r39_20 = (r2_20) + 280;
     char* r40_0 = r39_20;
     char* r41_0 = callee::fn_710001acf8(r40_0, r38_1, r37_2);
     char* r42_2 = r1_19;
     char* r43_2 = (char*)(r42_2) + 136;
-    u64 r44_1 = (u64)*(a_u64*)((char*)(r42_2) + 0);
+    u64 r44_1 = (u64)*(u64*)((char*)(r42_2) + 0);
     char* r45_0 = r39_20;
     char* r46_0 = callee::fn_710001ae44(r45_0, r44_1, r43_2);
     char* r47_8 = (char*)g_unk_7101d4bbc0;
-    u64 r48_0 = (u64)*(a_u64*)((char*)(r47_8) + 0);
+    u64 r48_0 = (u64)*(u64*)((char*)(r47_8) + 0);
     char* r49_1 = r1_19;
     return callee::fn_710002002c(r48_0, r49_1);
 }

@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/PropertyBag.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU1722.h"
@@ -29,10 +30,6 @@ static inline const UnkLabelSource* FindLabelSource(UnkGuiRoot* root, const CStr
     return CGUIManager_FindInEntryListByKey(root, &key);
 }
 
-static inline const CStrId& TableId(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
-
 int fn_7101099620(lua_State* L) {
     const char* source_name = g_empty_text;
     const char* item_name = g_empty_text;
@@ -46,7 +43,7 @@ int fn_7101099620(lua_State* L) {
         return 0;
     UnkLabelVec2 size = fn_7100b82b18(source, item->frame);
     PropertyBag bag;
-    fn_710033187c(&bag, TableId(0x3e4), size.x);
-    fn_710033187c(&bag, TableId(0x3e5), size.y);
+    fn_710033187c(&bag, GameManagerIdTable().field_0x1f20, size.x);
+    fn_710033187c(&bag, GameManagerIdTable().field_0x1f28, size.y);
     return fn_71010c0b40(L, "t", &bag);
 }

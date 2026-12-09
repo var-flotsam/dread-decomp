@@ -2,6 +2,7 @@
 // Small functions lifted from their instructions, byte-identical to the original.
 // Each function follows its own declarations, so dropping one leaves the rest unchanged.
 #include "types.h"
+#include "game/UnkGameManagerIdTable.h"
 #define HIDDEN __attribute__((visibility("hidden")))
 // Bit casts between float and integer registers (fmov).
 inline f32 lift_f32(u32 v) { f32 f; __builtin_memcpy(&f, &v, 4); return f; }
@@ -21,11 +22,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -253,26 +249,24 @@ char* fn_7100545b90(char* p0) {
 }
 
 extern char g_unk_7101d552d0[];
-extern char g_unk_7101d57848[];
 namespace callee { char* fn_710051d464(char*, char*, char*); }
 namespace callee { char* fn_7101047270(char*, char*); }
 namespace h { extern HIDDEN char g_unk_71726e20a8[]; }
 char* fn_7100545bc0(char* p0, char* p1) {
     u32 r0_8 = 0x1260;
     char* r1_0 = (p0) + r0_8;
-    char* r2_8 = (char*)g_unk_7101d57848;
-    (void)lift_guard::GetSingleton();
-    char* r4_19 = p1;
-    char* r5_8 = (char*)g_unk_7101d552d0;
-    u32 r6_9 = 0x1b58;
-    char* r7_1 = (r5_8) + r6_9;
-    char* r8_0 = callee::fn_7101047270(r1_0, r7_1);
-    if ((u64)(u64)(r8_0) != 0) {
-        char* r10_2 = r4_19;
-        char* r11_1 = (char*)h::g_unk_71726e20a8;
-        return callee::fn_710051d464(r8_0, r11_1, r10_2);
+    (void)GameManagerIdTable();
+    char* r3_19 = p1;
+    char* r4_8 = (char*)g_unk_7101d552d0;
+    u32 r5_9 = 0x1b58;
+    char* r6_1 = (r4_8) + r5_9;
+    char* r7_0 = callee::fn_7101047270(r1_0, r6_1);
+    if ((u64)(u64)(r7_0) != 0) {
+        char* r9_2 = r3_19;
+        char* r10_1 = (char*)h::g_unk_71726e20a8;
+        return callee::fn_710051d464(r7_0, r10_1, r9_2);
     }
-    return r8_0;
+    return r7_0;
 }
 
 void fn_7100546654(char* p0) {

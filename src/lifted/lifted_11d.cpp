@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -1609,33 +1604,33 @@ char* fn_71011d9bf0(char* p0, char* p1) {
     u64 X9;
     u64 X19;
     u64 X20;
-    X8 = (u64)((u64)*(a_u64*)((char*)(((char*)X0)) + 304));
+    X8 = (u64)((u64)*(u64*)((char*)(((char*)X0)) + 304));
     X19 = (u64)(((char*)X1));
     X20 = (u64)(((char*)X0));
-    X9 = (u64)((u32)*(a_u32*)((char*)(X8) + 68));
+    X9 = (u64)((u32)*(u32*)((char*)(X8) + 68));
     X9 = (u64)((u32)(u64)((u32)X9) + (u32)(1));
-    *(a_u32*)((char*)(X8) + 68) = (u32)(u64)((u32)X9);
-    X8 = (u64)((u64)*(a_u64*)((char*)(((char*)X0)) + 304));
+    *(u32*)((char*)(X8) + 68) = (u32)(u64)((u32)X9);
+    X8 = (u64)((u64)*(u64*)((char*)(((char*)X0)) + 304));
     X0 = (u64)((stk + 0x0));
-    X8 = (u64)((u64)*(a_u64*)((char*)(X8) + 16));
+    X8 = (u64)((u64)*(u64*)((char*)(X8) + 16));
     X9 = (u64)((char*)"");
     X1 = (u64)(((u64)(u64)(X8) == (u64)(0)) ? (u64)(u64)(((char*)X9)) : (u64)((u64)(u64)(X8)));
     X0 = (u64)(callee::fn_710007e704(((char*)X0), X1));
     X1 = (u64)((stk + 0x0));
     X0 = (u64)(((char*)X19));
     X0 = (u64)(callee::fn_7100b774e4(((char*)X0), ((char*)X1)));
-    *(a_u64*)((char*)(((char*)X20)) + 40) = (u64)(u64)(((char*)X0));
+    *(u64*)((char*)(((char*)X20)) + 40) = (u64)(u64)(((char*)X0));
     X0 = (u64)((stk + 0x0));
     X0 = (u64)(callee::fn_710007ecd4(((char*)X0)));
-    X20 = (u64)((u64)*(a_u64*)((char*)(((char*)X20)) + 464));
+    X20 = (u64)((u64)*(u64*)((char*)(((char*)X20)) + 464));
     if (!((u64)(u64)(X20) != 0)) goto L_71011d9c74;
 L_71011d9c58:;
-    X0 = (u64)((u64)*(a_u64*)((char*)(X20) + 0));
+    X0 = (u64)((u64)*(u64*)((char*)(X20) + 0));
     X1 = (u64)(((char*)X19));
-    X8 = (u64)((u64)*(a_u64*)((char*)(X0) + 0));
-    X8 = (u64)((u64)*(a_u64*)((char*)(X8) + 464));
+    X8 = (u64)((u64)*(u64*)((char*)(X0) + 0));
+    X8 = (u64)((u64)*(u64*)((char*)(X8) + 464));
     X0 = (u64)(((char* (*)(u64, char*))(X8))(X0, ((char*)X1)));
-    X20 = (u64)((u64)*(a_u64*)((char*)(X20) + 8));
+    X20 = (u64)((u64)*(u64*)((char*)(X20) + 8));
     if (!((u64)(u64)(X20) == 0)) goto L_71011d9c58;
 L_71011d9c74:;
     return ((char*)X0);

@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "reflected/CCharClassUsableComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -31,13 +32,13 @@ void CCharClassUsableComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sUseAction", offsetof(CCharClassUsableComponent, sUseAction), (DefaultValue, ""), (Description, "Interaction use animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUseLevelChangeAction", offsetof(CCharClassUsableComponent, sUseLevelChangeAction), (DefaultValue, ""), (Description, "Interaction level change use animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUseEndAction", offsetof(CCharClassUsableComponent, sUseEndAction), (DefaultValue, ""), (Description, "End interaction animation"));
-    DREAD_REFLECTED_FIELD(CStrId, "sUseIdleAction", offsetof(CCharClassUsableComponent, sUseIdleAction), (DefaultValue, base::global::CRntString(base::reflection::refl_RntStringOf(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[1181]))), (Description, "Idle animation"));
+    DREAD_REFLECTED_FIELD(CStrId, "sUseIdleAction", offsetof(CCharClassUsableComponent, sUseIdleAction), (DefaultValue, base::global::CRntString(base::reflection::refl_RntStringOf(GameManagerIdTable().field_0x24e8))), (Description, "Idle animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUsablePrepareToUseAction", offsetof(CCharClassUsableComponent, sUsablePrepareToUseAction), (DefaultValue, ""), (Description, "Usable Prepare To Use animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUsableInitAction", offsetof(CCharClassUsableComponent, sUsableInitAction), (DefaultValue, ""), (Description, "Begin usable animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUsableAction", offsetof(CCharClassUsableComponent, sUsableAction), (DefaultValue, ""), (Description, "Usable animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUsableLevelChangeAction", offsetof(CCharClassUsableComponent, sUsableLevelChangeAction), (DefaultValue, ""), (Description, "Usable level change animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUsableEndAction", offsetof(CCharClassUsableComponent, sUsableEndAction), (DefaultValue, ""), (Description, "End usable animation"));
-    DREAD_REFLECTED_FIELD(CStrId, "sUsableIdleAction", offsetof(CCharClassUsableComponent, sUsableIdleAction), (DefaultValue, base::global::CRntString(base::reflection::refl_RntStringOf(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[1181]))), (Description, "Idle animation"));
+    DREAD_REFLECTED_FIELD(CStrId, "sUsableIdleAction", offsetof(CCharClassUsableComponent, sUsableIdleAction), (DefaultValue, base::global::CRntString(base::reflection::refl_RntStringOf(GameManagerIdTable().field_0x24e8))), (Description, "Idle animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUseDiscoverRightAction", offsetof(CCharClassUsableComponent, sUseDiscoverRightAction), (DefaultValue, ""), (Description, "Discover right animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUseDiscoverLeftAction", offsetof(CCharClassUsableComponent, sUseDiscoverLeftAction), (DefaultValue, ""), (Description, "Discover left animation"));
     DREAD_REFLECTED_FIELD(CStrId, "sUsableDiscoverAction", offsetof(CCharClassUsableComponent, sUsableDiscoverAction), (DefaultValue, ""), (Description, "Discover usable animation"));

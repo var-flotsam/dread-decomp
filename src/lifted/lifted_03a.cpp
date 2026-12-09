@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -905,24 +900,24 @@ UnkResult fn_71003a3d38(char* p0) {
     char* r9_8 = (r6_8) + 16;
     char* r10_1 = (char*)"";
     char* r11_0 = (stk + 0x0);
-    *(a_u64*)(stk + 0x30) = (u64)(u64)(r9_8);
-    *(a_u64*)(stk + 0xb8) = (u64)(u64)(0);
-    *(a_u32*)(stk + 0xc0) = (u32)(u64)(0);
+    *(u64*)(stk + 0x30) = (u64)(u64)(r9_8);
+    *(u64*)(stk + 0xb8) = (u64)(u64)(0);
+    *(u32*)(stk + 0xc0) = (u32)(u64)(0);
     char* r13_0 = callee::fn_710007e77c(r11_0, r10_1);
     char* r14_21 = r2_20;
     char* r15_21 = (char*)(r14_21) + 56;
-    u64 r16_8 = (u64)*(a_u64*)((char*)(r14_21) + 56);
+    u64 r16_8 = (u64)*(u64*)((char*)(r14_21) + 56);
     char* m1 = r13_0;
     if ((u64)(u64)(r16_8) != 0) {
-        u8 r18_8 = (u8)*(a_u8*)((char*)(r16_8) + 0);
+        u8 r18_8 = (u8)*(u8*)((char*)(r16_8) + 0);
         char* m0 = r13_0;
         if ((u32)(u64)((u32)(u64)(r18_8)) != 0) {
-            u64 r20_8 = (u64)*(a_u64*)((char*)(r2_20) + 104);
+            u64 r20_8 = (u64)*(u64*)((char*)(r2_20) + 104);
             char* r21_0 = (stk + 0x0);
-            u32 r22_9 = (u32)*(a_u32*)((char*)(r20_8) + 68);
+            u32 r22_9 = (u32)*(u32*)((char*)(r20_8) + 68);
             u32 r23_9 = (u32)(u64)(r22_9) + (u32)(1);
-            *(a_u32*)((char*)(r20_8) + 68) = (u32)(u64)(r23_9);
-            u64 r25_8 = (u64)*(a_u64*)((char*)(r2_20) + 104);
+            *(u32*)((char*)(r20_8) + 68) = (u32)(u64)(r23_9);
+            u64 r25_8 = (u64)*(u64*)((char*)(r2_20) + 104);
             u64 r26_1 = (u64)(u64)(r25_8) + (u64)(16);
             char* r27_0 = callee::fn_710007f3b4(r21_0, r26_1);
             char* r28_1 = (char*)" == ";

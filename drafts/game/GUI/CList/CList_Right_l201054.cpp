@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CButton.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkTU1674.h"
@@ -70,11 +71,6 @@ static inline UnkListButton_l201054* AsButton(UnkGuiDisplayObject* item) {
     return nullptr;
 }
 
-// The id table's id at `index`.
-inline const CStrId& TableId(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
-
 // An id's text, counting the read.
 inline const char* Text(const CStrId& id) {
     ++id.data->reads;
@@ -90,9 +86,9 @@ void fn_7101201054(UnkList_l201054* self) {
     UnkListButton_l201054* button = AsButton(self->LinkAt(self->selected)->item);
     if (self->sendsInput) {
         PropertyBag bag;
-        fn_710050e4dc(&bag, TableId(0x3ec), Text(button->name));
+        fn_710050e4dc(&bag, GameManagerIdTable().field_0x1f60, Text(button->name));
         {
-            const CStrId& key = TableId(0xcb);
+            const CStrId& key = GameManagerIdTable().field_0x658;
             base::UnkNamedEntry direction;
             CRntString_ConstructFromCString(&direction, "Right");
             const char* text = reinterpret_cast<base::global::CRntString*>(&direction)->data;

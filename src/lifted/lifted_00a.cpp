@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -838,28 +833,28 @@ u32 fn_71000a305c(char* p0, char* p1) {
 namespace callee { char* fn_7100009658(); }
 u32 fn_71000a30d8(char* p0, char* p1) {
     alignas(16) char stk[0x10];
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u64 r0_8 = (u64)*(u64*)((char*)(p1) + 0);
     char* r1_20 = p1;
     char* r2_19 = p0;
-    u32 r3_9 = (u32)*(a_u32*)((char*)(r0_8) + 68);
+    u32 r3_9 = (u32)*(u32*)((char*)(r0_8) + 68);
     u32 r4_9 = (u32)(u64)(r3_9) + (u32)(1);
-    *(a_u32*)((char*)(r0_8) + 68) = (u32)(u64)(r4_9);
-    u64 r6_8 = (u64)*(a_u64*)((char*)(p1) + 0);
-    u64 r7_8 = (u64)*(a_u64*)((char*)(r6_8) + 16);
+    *(u32*)((char*)(r0_8) + 68) = (u32)(u64)(r4_9);
+    u64 r6_8 = (u64)*(u64*)((char*)(p1) + 0);
+    u64 r7_8 = (u64)*(u64*)((char*)(r6_8) + 16);
     char* r8_9 = (char*)"";
     u64 r9_1 = ((u64)(u64)(r7_8) == (u64)(0)) ? (u64)(u64)(r8_9) : (u64)((u64)(u64)(r7_8));
-    u64 r10_8 = (u64)*(a_u64*)((char*)(p0) + 0);
-    u64 r11_8 = (u64)*(a_u64*)((char*)(r10_8) + 360);
+    u64 r10_8 = (u64)*(u64*)((char*)(p0) + 0);
+    u64 r11_8 = (u64)*(u64*)((char*)(r10_8) + 360);
     char* r12_0 = ((char* (*)(char*, u64))(r11_8))(p0, r9_1);
     if ((u32)(u64)((u32)(u64)(r12_0)) != 0) {
         u32 r14_0 = 0x1;
         return r14_0;
     }
     char* r17_0 = callee::fn_7100009658();
-    *(a_u64*)((stk + 0x0) + 0) = (u64)(u64)(r17_0);
-    *(a_u64*)((stk + 0x0) + 8) = (u64)(u64)(r1_20);
-    u64 r20_8 = (u64)*(a_u64*)((char*)(r2_19) + 0);
-    u64 r21_8 = (u64)*(a_u64*)((char*)(r20_8) + 312);
+    *(u64*)((stk + 0x0) + 0) = (u64)(u64)(r17_0);
+    *(u64*)((stk + 0x0) + 8) = (u64)(u64)(r1_20);
+    u64 r20_8 = (u64)*(u64*)((char*)(r2_19) + 0);
+    u64 r21_8 = (u64)*(u64*)((char*)(r20_8) + 312);
     char* r22_1 = (stk + 0x0);
     char* r23_0 = r2_19;
     char* r24_0 = ((char* (*)(char*, char*))(r21_8))(r23_0, r22_1);
@@ -869,28 +864,28 @@ u32 fn_71000a30d8(char* p0, char* p1) {
 namespace callee { char* fn_710000ad9c(); }
 u32 fn_71000a3168(char* p0, char* p1) {
     alignas(16) char stk[0x10];
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u64 r0_8 = (u64)*(u64*)((char*)(p1) + 0);
     char* r1_20 = p1;
     char* r2_19 = p0;
-    u32 r3_9 = (u32)*(a_u32*)((char*)(r0_8) + 68);
+    u32 r3_9 = (u32)*(u32*)((char*)(r0_8) + 68);
     u32 r4_9 = (u32)(u64)(r3_9) + (u32)(1);
-    *(a_u32*)((char*)(r0_8) + 68) = (u32)(u64)(r4_9);
-    u64 r6_8 = (u64)*(a_u64*)((char*)(p1) + 0);
-    u64 r7_8 = (u64)*(a_u64*)((char*)(r6_8) + 16);
+    *(u32*)((char*)(r0_8) + 68) = (u32)(u64)(r4_9);
+    u64 r6_8 = (u64)*(u64*)((char*)(p1) + 0);
+    u64 r7_8 = (u64)*(u64*)((char*)(r6_8) + 16);
     char* r8_9 = (char*)"";
     u64 r9_1 = ((u64)(u64)(r7_8) == (u64)(0)) ? (u64)(u64)(r8_9) : (u64)((u64)(u64)(r7_8));
-    u64 r10_8 = (u64)*(a_u64*)((char*)(p0) + 0);
-    u64 r11_8 = (u64)*(a_u64*)((char*)(r10_8) + 360);
+    u64 r10_8 = (u64)*(u64*)((char*)(p0) + 0);
+    u64 r11_8 = (u64)*(u64*)((char*)(r10_8) + 360);
     char* r12_0 = ((char* (*)(char*, u64))(r11_8))(p0, r9_1);
     if ((u32)(u64)((u32)(u64)(r12_0)) != 0) {
         u32 r14_0 = 0x1;
         return r14_0;
     }
     char* r17_0 = callee::fn_710000ad9c();
-    *(a_u64*)((stk + 0x0) + 0) = (u64)(u64)(r17_0);
-    *(a_u64*)((stk + 0x0) + 8) = (u64)(u64)(r1_20);
-    u64 r20_8 = (u64)*(a_u64*)((char*)(r2_19) + 0);
-    u64 r21_8 = (u64)*(a_u64*)((char*)(r20_8) + 312);
+    *(u64*)((stk + 0x0) + 0) = (u64)(u64)(r17_0);
+    *(u64*)((stk + 0x0) + 8) = (u64)(u64)(r1_20);
+    u64 r20_8 = (u64)*(u64*)((char*)(r2_19) + 0);
+    u64 r21_8 = (u64)*(u64*)((char*)(r20_8) + 312);
     char* r22_1 = (stk + 0x0);
     char* r23_0 = r2_19;
     char* r24_0 = ((char* (*)(char*, char*))(r21_8))(r23_0, r22_1);
@@ -1459,12 +1454,12 @@ char* fn_71000a89b0(char* p0, char* p1) {
 
 namespace callee { char* fn_710007eaa0(char*, u64); }
 char* fn_71000a89d0(char* p0, char* p1) {
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u64 r0_8 = (u64)*(u64*)((char*)(p1) + 0);
     char* r1_19 = p0;
-    u32 r2_9 = (u32)*(a_u32*)((char*)(r0_8) + 68);
+    u32 r2_9 = (u32)*(u32*)((char*)(r0_8) + 68);
     u32 r3_9 = (u32)(u64)(r2_9) + (u32)(1);
-    *(a_u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
-    u64 r5_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    *(u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
+    u64 r5_8 = (u64)*(u64*)((char*)(p1) + 0);
     u64 r6_1 = (u64)(u64)(r5_8) + (u64)(16);
     char* r7_0 = callee::fn_710007eaa0(p0, r6_1);
     char* r8_0 = r1_19;
@@ -1473,12 +1468,12 @@ char* fn_71000a89d0(char* p0, char* p1) {
 
 namespace callee { char* fn_710007eaa0(char*, u64); }
 char* fn_71000a8a10(char* p0, char* p1) {
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u64 r0_8 = (u64)*(u64*)((char*)(p1) + 0);
     char* r1_19 = p0;
-    u32 r2_9 = (u32)*(a_u32*)((char*)(r0_8) + 68);
+    u32 r2_9 = (u32)*(u32*)((char*)(r0_8) + 68);
     u32 r3_9 = (u32)(u64)(r2_9) + (u32)(1);
-    *(a_u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
-    u64 r5_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    *(u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
+    u64 r5_8 = (u64)*(u64*)((char*)(p1) + 0);
     u64 r6_1 = (u64)(u64)(r5_8) + (u64)(16);
     char* r7_0 = callee::fn_710007eaa0(p0, r6_1);
     char* r8_0 = r1_19;
@@ -1487,12 +1482,12 @@ char* fn_71000a8a10(char* p0, char* p1) {
 
 namespace callee { char* fn_710007eaa0(char*, u64); }
 char* fn_71000a8a50(char* p0, char* p1) {
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u64 r0_8 = (u64)*(u64*)((char*)(p1) + 0);
     char* r1_19 = p0;
-    u32 r2_9 = (u32)*(a_u32*)((char*)(r0_8) + 68);
+    u32 r2_9 = (u32)*(u32*)((char*)(r0_8) + 68);
     u32 r3_9 = (u32)(u64)(r2_9) + (u32)(1);
-    *(a_u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
-    u64 r5_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    *(u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
+    u64 r5_8 = (u64)*(u64*)((char*)(p1) + 0);
     u64 r6_1 = (u64)(u64)(r5_8) + (u64)(16);
     char* r7_0 = callee::fn_710007eaa0(p0, r6_1);
     char* r8_0 = r1_19;
@@ -1501,12 +1496,12 @@ char* fn_71000a8a50(char* p0, char* p1) {
 
 namespace callee { char* fn_710007eaa0(char*, u64); }
 char* fn_71000a8a90(char* p0, char* p1) {
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u64 r0_8 = (u64)*(u64*)((char*)(p1) + 0);
     char* r1_19 = p0;
-    u32 r2_9 = (u32)*(a_u32*)((char*)(r0_8) + 68);
+    u32 r2_9 = (u32)*(u32*)((char*)(r0_8) + 68);
     u32 r3_9 = (u32)(u64)(r2_9) + (u32)(1);
-    *(a_u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
-    u64 r5_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    *(u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
+    u64 r5_8 = (u64)*(u64*)((char*)(p1) + 0);
     u64 r6_1 = (u64)(u64)(r5_8) + (u64)(16);
     char* r7_0 = callee::fn_710007eaa0(p0, r6_1);
     char* r8_0 = r1_19;
@@ -1515,12 +1510,12 @@ char* fn_71000a8a90(char* p0, char* p1) {
 
 namespace callee { char* fn_710007eaa0(char*, u64); }
 char* fn_71000a8ad0(char* p0, char* p1) {
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u64 r0_8 = (u64)*(u64*)((char*)(p1) + 0);
     char* r1_19 = p0;
-    u32 r2_9 = (u32)*(a_u32*)((char*)(r0_8) + 68);
+    u32 r2_9 = (u32)*(u32*)((char*)(r0_8) + 68);
     u32 r3_9 = (u32)(u64)(r2_9) + (u32)(1);
-    *(a_u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
-    u64 r5_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    *(u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
+    u64 r5_8 = (u64)*(u64*)((char*)(p1) + 0);
     u64 r6_1 = (u64)(u64)(r5_8) + (u64)(16);
     char* r7_0 = callee::fn_710007eaa0(p0, r6_1);
     char* r8_0 = r1_19;
@@ -1529,12 +1524,12 @@ char* fn_71000a8ad0(char* p0, char* p1) {
 
 namespace callee { char* fn_710007eaa0(char*, u64); }
 char* fn_71000a8b10(char* p0, char* p1) {
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    u64 r0_8 = (u64)*(u64*)((char*)(p1) + 0);
     char* r1_19 = p0;
-    u32 r2_9 = (u32)*(a_u32*)((char*)(r0_8) + 68);
+    u32 r2_9 = (u32)*(u32*)((char*)(r0_8) + 68);
     u32 r3_9 = (u32)(u64)(r2_9) + (u32)(1);
-    *(a_u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
-    u64 r5_8 = (u64)*(a_u64*)((char*)(p1) + 0);
+    *(u32*)((char*)(r0_8) + 68) = (u32)(u64)(r3_9);
+    u64 r5_8 = (u64)*(u64*)((char*)(p1) + 0);
     u64 r6_1 = (u64)(u64)(r5_8) + (u64)(16);
     char* r7_0 = callee::fn_710007eaa0(p0, r6_1);
     char* r8_0 = r1_19;

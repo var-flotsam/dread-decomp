@@ -21,6 +21,7 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkGameManagerIdTable.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
@@ -103,7 +104,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, float>", "dBlendSpaceVars", 0x28, (Description, "BlendSpace variable values"));
     DREAD_REFLECTED_FIELD(base::global::CName, "sSkelRootNode", 0x50, (DefaultValue, base::global::CName(base::global::PrecomputedHash{}, 0xffffffffffffffffu)), (Description, "Node in the cutscene entity skeleton to be used to match the final position"));
     DREAD_REFLECTED_FIELD(CStrId, "sExitAnim", 0x58, (DefaultValue, CStrId(CStrId::Empty())), (Description, "InGame Entity Exit Action Name"));
-    DREAD_REFLECTED_FIELD(CStrId, "sExitAnimChannel", 0x60, (DefaultValue, CStrId(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[433])), (Description, "InGame Entity Exit Action Channel Name"));
+    DREAD_REFLECTED_FIELD(CStrId, "sExitAnimChannel", 0x60, (DefaultValue, CStrId(GameManagerIdTable().field_0xd88)), (Description, "InGame Entity Exit Action Channel Name"));
     DREAD_REFLECTED_FIELD(f32, "fExitAnimFrame", 0x68, (DefaultValue, 0.0f), (Description, "InGame Entity Exit Action Frame"));
     CVariable* field11 = AddReflectedField(cls, CStrId("dLayersExitAnim", true), &g_unk_7172793748, 0x70, -1, -1);
     field11->attrs.Add<const char*>(base::reflection::attr::Description(), "Other Layers Exit Action Config");
@@ -138,7 +139,7 @@ namespace CCutSceneDef::CAnimationLayerDef {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sExitAnim", 0x0, (DefaultValue, CStrId(CStrId::Empty())), (Description, "InGame Entity Exit Action Name"));
-    DREAD_REFLECTED_FIELD(CStrId, "sExitAnimChannel", 0x8, (DefaultValue, CStrId(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[433])), (Description, "InGame Entity Exit Action Channel Name"));
+    DREAD_REFLECTED_FIELD(CStrId, "sExitAnimChannel", 0x8, (DefaultValue, CStrId(GameManagerIdTable().field_0xd88)), (Description, "InGame Entity Exit Action Channel Name"));
     DREAD_REFLECTED_FIELD(f32, "fExitAnimFrame", 0x10, (DefaultValue, 0.0f), (Description, "InGame Entity Exit Action Frame"));
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }

@@ -2,6 +2,7 @@
 // Small functions lifted from their instructions, byte-identical to the original.
 // Each function follows its own declarations, so dropping one leaves the rest unchanged.
 #include "types.h"
+#include "game/UnkGameManagerIdTable.h"
 #define HIDDEN __attribute__((visibility("hidden")))
 // Bit casts between float and integer registers (fmov).
 inline f32 lift_f32(u32 v) { f32 f; __builtin_memcpy(&f, &v, 4); return f; }
@@ -21,11 +22,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -274,7 +270,6 @@ void fn_7100aa2bcc() {
 
 extern char g_unk_7101d47310[];
 extern char g_unk_7101d552d0[];
-extern char g_unk_7101d57848[];
 namespace bret { bool fn_710009d50c(char*, char*); }
 namespace bret { bool fn_7100845fac(u64); }
 namespace callee { char* fn_710009d50c(char*, char*); }
@@ -298,8 +293,7 @@ void fn_7100aa2bd0() {
     if (!((u64)(u64)(X19) != 0)) goto L_7100aa2c88;
     X0 = (u64)(X19);
     X0 = (u64)(callee::fn_71008407fc(X0));
-    X8 = (u64)((char*)g_unk_7101d57848);
-    (void)lift_guard::GetSingleton();
+    (void)GameManagerIdTable();
 L_7100aa2c10:;
     X8 = (u64)((char*)g_unk_7101d552d0);
     X9 = (u64)((u64)*(u64*)((char*)(((char*)X0)) + 0));

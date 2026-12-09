@@ -62,6 +62,31 @@ LIST_CTOR = 0x7100228CA0       # UnkReflList<CRntString> from an initializer lis
 GUARD_ACQUIRE = 0x7101238DA0   # __cxa_guard_acquire
 GUARD_RELEASE = 0x7101238DB0   # __cxa_guard_release
 ATEXIT = 0x7100000250          # __cxa_atexit
+# The game manager's string-id table, a guarded static built by this constructor (game/UnkGameManagerIdTable.h):
+# default values copy one of its slots, written as the table's member (GameManagerIdTable().field_0x<offset>).
+# Only the files that use it include the header (gen_reflection.with_final_includes).
+ID_TABLE_CTOR = 0x7100031894
+ID_TABLE_INCLUDE = '#include "game/UnkGameManagerIdTable.h"'
+ID_TABLE_HEADER = Path(__file__).resolve().parent.parent / "include" / "game" / "UnkGameManagerIdTable.h"
+_id_table_members: set[int] | None = None
+
+
+def id_table_slot(ctor: int, disp: int) -> str | None:
+    """The id in slot `disp` (a byte offset) of the table `ctor` builds, as a member of GameManagerIdTable();
+    None for another table. A slot the header has no member for stops the run: add the member
+    (base::global::CStrId field_0x<offset>) to UnkGameManagerIdTable."""
+    global _id_table_members
+    if ctor != ID_TABLE_CTOR:
+        return None
+    if _id_table_members is None:
+        text = ID_TABLE_HEADER.read_text(encoding="utf-8")
+        _id_table_members = {int(m, 16) for m in re.findall(r"\bCStrId field_0x([0-9a-f]+);", text)}
+    if disp not in _id_table_members:
+        raise SystemExit(f"refl_attrs: UnkGameManagerIdTable has no member for slot {disp:#x}; add "
+                         f"`base::global::CStrId field_{disp:#x};` to {ID_TABLE_HEADER.name}")
+    return f"GameManagerIdTable().field_{disp:#x}"
+
+
 # Value type getter -> its string-id type with an inline constructor (StrIdInline).
 INLINE_IDS = {0x7100009658: "CStrId", 0x710000AD9C: "base::global::CFilePathStrId"}
 # Virtual calls on a reflected function, as negative call targets: its attributes and a
@@ -399,7 +424,7 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
     # Code after the first return that initialises a guarded static (the string pool an inlined
     # string-id constructor creates on first use) repeats nothing the statements need.
     rets = [k for k, e in enumerate(evs) if e.kind == "ret"]
-    # The objects constructed there: object address -> constructor (UnkStrIdTable).
+    # The objects constructed there: object address -> constructor (the id table, id_table_slot).
     statics: dict[int, int] = {}
     statics_seen = False  # a guarded static is initialised after the first return
     flag_reads: set[int] = set()
@@ -537,10 +562,13 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
                 return None
         elif VALUE_TYPES.get(evs[j].target) == "base::global::CStrId" and len(vals) == 1 \
                 and vals[0][0] == "pfield" and vals[0][2] == 8 and vals[0][1][0] in statics:
-            # A copy of an id in a table built on first use.
+            # A copy of an id in the string-id table built on first use.
             type_name = "base::global::CStrId"
             base, disp = vals[0][1]
-            expr = f"CStrId(base::reflection::refl_GetStrIdTable<{statics[base]:#x}>().ids[{disp // 8}])"
+            slot = id_table_slot(statics[base], disp)
+            if slot is None:
+                return None
+            expr = f"CStrId({slot})"
         else:
             type_name = VALUE_TYPES.get(evs[j].target)
             expr = value_expr(type_name, vals) if type_name else None
@@ -568,11 +596,13 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
             type_name, expr = "base::global::CRntString", "base::global::CRntString(refl_GlobalRntString())"
         elif t == CRNT_COPY and s and s[0] == "gaddr" and isinstance(s[1][0], tuple) and s[1][1] == 0x10 \
                 and s[1][0][0] in statics:
-            # The same from an id in a string-id table built on first use.
+            # The same from an id in the string-id table built on first use.
             base, disp = s[1][0]
+            slot = id_table_slot(statics[base], disp)
+            if slot is None:
+                return None
             type_name = "base::global::CRntString"
-            expr = (f"base::global::CRntString(base::reflection::refl_RntStringOf("
-                    f"base::reflection::refl_GetStrIdTable<{statics[base]:#x}>().ids[{disp // 8}]))")
+            expr = f"base::global::CRntString(base::reflection::refl_RntStringOf({slot}))"
         elif t == CRNT_COPY and s == ("ptr", EMPTY_RNT_STRING):
             type_name, expr = "base::global::CRntString", "base::global::CRntString(base::global::CRntString::Empty())"
         elif t == CRNT_COPY and s and s[0] == "ptr":
@@ -1061,9 +1091,11 @@ def _compile(version: str, candidates: dict[int, tuple[list[str], str]], workdir
                 seen.add(line)
                 decls.append(line)
     # The global tunable manager's helper, which registrations call (base/tunable/CTunableManager.h), and the
-    # string-id constructors defined inline (base/global/StrIdInline.h), which default values build: the
-    # generator includes each only in the files that use it (gen_reflection.with_final_includes).
-    text = PRELUDE + ['#include "base/tunable/CTunableManager.h"', '#include "base/global/StrIdInline.h"'] + decls \
+    # string-id constructors defined inline (base/global/StrIdInline.h), which default values build, and the
+    # game manager's id table, whose slots default values copy: the generator includes each only in the files
+    # that use it (gen_reflection.with_final_includes).
+    text = PRELUDE + ['#include "base/tunable/CTunableManager.h"', '#include "base/global/StrIdInline.h"',
+                      ID_TABLE_INCLUDE] + decls \
         + [s for _, s in candidates.values()]
     src.write_text("\n".join(text) + "\n", encoding="utf-8")
     r = subprocess.run(buildcfg.cxx_command(src, obj), capture_output=True, text=True)
