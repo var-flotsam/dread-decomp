@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -438,16 +433,16 @@ char* fn_7100d6169c(char* p0, char* p1, f32 f0) {
     char* r4_8 = (char*)g_unk_7101aa8a20;
     char* r7_8 = (r4_8) + 16;
     char* a9 = ((char*)(r1_19) + 0);
-    *(a_u64*)((char*)(r2_20) + 0) = (u64)(u64)(r7_8);
-    *(a_u32*)((char*)(r2_20) + 168) = (u32)(u64)(0);
-    *(a_u8*)((char*)(r2_20) + 172) = (u8)(u64)(0);
-    u32 r10_8 = *(a_u32*)(a9 + 0);
-    u32 r11_9 = *(a_u32*)(a9 + 4);
-    u32 r12_10 = (u32)*(a_u32*)((char*)(r1_19) + 8);
-    *(a_u32*)((char*)(r2_20) + 20) = (u32)(u64)(r10_8);
-    *(a_u32*)((char*)(r2_20) + 36) = (u32)(u64)(r11_9);
-    *(a_u32*)((char*)(r2_20) + 52) = (u32)(u64)(r12_10);
-    *(a_f32*)((char*)(r2_20) + 168) = r0_108;
+    *(u64*)((char*)(r2_20) + 0) = (u64)(u64)(r7_8);
+    *(u32*)((char*)(r2_20) + 168) = (u32)(u64)(0);
+    *(u8*)((char*)(r2_20) + 172) = (u8)(u64)(0);
+    u32 r10_8 = *(u32*)(a9 + 0);
+    u32 r11_9 = *(u32*)(a9 + 4);
+    u32 r12_10 = (u32)*(u32*)((char*)(r1_19) + 8);
+    *(u32*)((char*)(r2_20) + 20) = (u32)(u64)(r10_8);
+    *(u32*)((char*)(r2_20) + 36) = (u32)(u64)(r11_9);
+    *(u32*)((char*)(r2_20) + 52) = (u32)(u64)(r12_10);
+    *(f32*)((char*)(r2_20) + 168) = r0_108;
     return r3_0;
 }
 

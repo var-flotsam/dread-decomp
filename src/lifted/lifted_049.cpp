@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -2107,31 +2102,31 @@ void fn_710049ac5c(char* p0, char* p1) {
     u32 r1_8 = 0x14a18;
     char* r2_20 = (p0) + r1_8;
     u32 r3_8 = 0x1;
-    *(a_u8*)((char*)(r2_20) + 0) = (u8)(u64)(r3_8);
+    *(u8*)((char*)(r2_20) + 0) = (u8)(u64)(r3_8);
     char* r5_0 = p1;
     char* r6_0 = callee::fn_7100d78378(r5_0);
     char* r7_19 = r6_0;
-    u64 r8_0 = (u64)*(a_u64*)((char*)(r2_20) + 8);
+    u64 r8_0 = (u64)*(u64*)((char*)(r2_20) + 8);
     if ((u64)(u64)(r8_0) != (u64)(r7_19)) {
         u64 m0 = r8_0;
         if ((u64)(u64)(r7_19) != 0) {
-            u32 r11_8 = (u32)*(a_u32*)((char*)(r7_19) + 8);
+            u32 r11_8 = (u32)*(u32*)((char*)(r7_19) + 8);
             u32 r12_8 = (u32)(u64)(r11_8) + (u32)(1);
-            *(a_u32*)((char*)(r7_19) + 8) = (u32)(u64)(r12_8);
-            u64 r14_0 = (u64)*(a_u64*)((char*)(r2_20) + 8);
+            *(u32*)((char*)(r7_19) + 8) = (u32)(u64)(r12_8);
+            u64 r14_0 = (u64)*(u64*)((char*)(r2_20) + 8);
             m0 = r14_0;
         }
         if ((u64)(u64)(m0) != 0) {
-            u32 r19_8 = (u32)*(a_u32*)((char*)(m0) + 8);
+            u32 r19_8 = (u32)*(u32*)((char*)(m0) + 8);
             u32 r20_8 = (u32)(u64)(r19_8) - (u32)(1);
-            *(a_u32*)((char*)(m0) + 8) = (u32)(u64)(r20_8);
+            *(u32*)((char*)(m0) + 8) = (u32)(u64)(r20_8);
             if ((u32)(u64)(r19_8) == (u32)(1)) {
-                u64 r23_8 = (u64)*(a_u64*)((char*)(m0) + 0);
-                u64 r24_8 = (u64)*(a_u64*)((char*)(r23_8) + 16);
+                u64 r23_8 = (u64)*(u64*)((char*)(m0) + 0);
+                u64 r24_8 = (u64)*(u64*)((char*)(r23_8) + 16);
                 char* r25_0 = ((char* (*)(u64))(r24_8))(m0);
             }
         }
-        *(a_u64*)((char*)(r2_20) + 8) = (u64)(u64)(r7_19);
+        *(u64*)((char*)(r2_20) + 8) = (u64)(u64)(r7_19);
     }
     return;
 }

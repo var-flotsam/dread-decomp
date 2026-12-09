@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -431,23 +426,23 @@ namespace callee { char* fn_71010ed7e8(char*, char*); }
 char* fn_71007e5ee0(char* p0, char* p1) {
     char* r0_19 = p0;
     char* r1_0 = callee::fn_71010ed7e8(p0, p1);
-    u64 r2_8 = (u64)*(a_u64*)((char*)(r0_19) + 184);
+    u64 r2_8 = (u64)*(u64*)((char*)(r0_19) + 184);
     if ((u64)(u64)(r2_8) != 0) {
-        u64 r4_9 = (u64)*(a_u64*)((char*)(r2_8) + 16);
+        u64 r4_9 = (u64)*(u64*)((char*)(r2_8) + 16);
         if ((u64)(u64)(r4_9) != 0) {
-            u32 r6_10 = (u32)*(a_u32*)((char*)(r4_9) + 36);
-            *(a_u32*)((char*)(r0_19) + 104) = (u32)(u64)(r6_10);
-            u32 r8_10 = (u32)*(a_u32*)((char*)(r4_9) + 40);
-            *(a_u32*)((char*)(r0_19) + 108) = (u32)(u64)(r8_10);
-            u32 r10_9 = (u32)*(a_u32*)((char*)(r4_9) + 44);
-            *(a_u32*)((char*)(r0_19) + 112) = (u32)(u64)(r10_9);
-            u64 r12_8 = (u64)*(a_u64*)((char*)(r2_8) + 16);
-            u32 r13_9 = (u32)*(a_u32*)((char*)(r12_8) + 48);
-            *(a_u32*)((char*)(r0_19) + 116) = (u32)(u64)(r13_9);
-            u32 r15_9 = (u32)*(a_u32*)((char*)(r12_8) + 52);
-            *(a_u32*)((char*)(r0_19) + 120) = (u32)(u64)(r15_9);
-            u32 r17_8 = (u32)*(a_u32*)((char*)(r12_8) + 56);
-            *(a_u32*)((char*)(r0_19) + 124) = (u32)(u64)(r17_8);
+            u32 r6_10 = (u32)*(u32*)((char*)(r4_9) + 36);
+            *(u32*)((char*)(r0_19) + 104) = (u32)(u64)(r6_10);
+            u32 r8_10 = (u32)*(u32*)((char*)(r4_9) + 40);
+            *(u32*)((char*)(r0_19) + 108) = (u32)(u64)(r8_10);
+            u32 r10_9 = (u32)*(u32*)((char*)(r4_9) + 44);
+            *(u32*)((char*)(r0_19) + 112) = (u32)(u64)(r10_9);
+            u64 r12_8 = (u64)*(u64*)((char*)(r2_8) + 16);
+            u32 r13_9 = (u32)*(u32*)((char*)(r12_8) + 48);
+            *(u32*)((char*)(r0_19) + 116) = (u32)(u64)(r13_9);
+            u32 r15_9 = (u32)*(u32*)((char*)(r12_8) + 52);
+            *(u32*)((char*)(r0_19) + 120) = (u32)(u64)(r15_9);
+            u32 r17_8 = (u32)*(u32*)((char*)(r12_8) + 56);
+            *(u32*)((char*)(r0_19) + 124) = (u32)(u64)(r17_8);
         }
     }
     return r1_0;

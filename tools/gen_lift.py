@@ -147,7 +147,8 @@ FTOINT = {"fcvtzs": "", "fcvtzu": "", "fcvtms": "__builtin_floor{s}", "fcvtmu": 
 # Inlined helpers built on weak function-local statics, by the GOT slot of their guard: the
 # statement standing for the guard check and its out-of-line initialisation, and the calls
 # right after the check that belong to the helper. Their definitions are in HEADER (namespace
-# lift_guard), written like those in include/ (UnkReflStatics.h, CStrId.h).
+# lift_guard), written like those in include/ (UnkReflStatics.h, CStrId.h), except the game manager's id
+# table, which is the hand-written GameManagerIdTable() itself (ID_TABLE_INCLUDE).
 GUARD_ACQUIRE = 0x7101238da0  # __cxa_guard_acquire
 # Imports (mangled) that return a class object through x8: no facts (abi_facts knows the C
 # library by name only), yet the caller passes the result's address in x8 (71007ab7d8).
@@ -160,10 +161,15 @@ DSO_HANDLE = 0x7101a19000  # __dso_handle (passed to __cxa_atexit): an address, 
 GUARDS = {
     0x7101cba070: ("lift_guard::EnsureStringPool();", [0x710007fdb4]),
     0x7101cba0c0: ("lift_guard::EnsureFilePathPool();", [0x710007fdb4]),
-    0x7101cbbb20: ("(void)lift_guard::GetSingleton();", []),
+    0x7101cbbb20: ("(void)GameManagerIdTable();", []),  # game/UnkGameManagerIdTable.h (ID_TABLE_INCLUDE)
     0x7101cbbcd8: ("(void)lift_guard::TypeId<lift_guard::TypeIdTag>::id();", []),
     0x7101cbbcf8: ("(void)lift_guard::TypeId<lift_guard::TypeIdTag>::id();", []),
 }
+# Guards whose address the lifted code leaves unnamed: the load of the guard's address that only its check
+# reads is not written out (Lifter.step), so no `g_unk_<guard>` stands for it. The id table's guard is the
+# hand-written helper's, which tools/check.py verifies only while no other name of the tree has its address
+# (tools/dread/inline_statics.py).
+UNNAMED_GUARDS = frozenset({0x7101cbbb20})
 
 
 class Unsupported(Exception):
@@ -1584,6 +1590,15 @@ class Lifter:
         s.cmp = None
         s.x8w = False
 
+    def unreadable(self, n: int) -> None:
+        """Register n holds a value the lifted code does not write out (an UNNAMED_GUARDS guard's address): a
+        later read of it gives up (read: "unknown value")."""
+        s = self.s
+        s.vals.pop(n, None)
+        s.pages.pop(n, None)
+        s.consts.pop(n, None)
+        s.poison.add(n)
+
     # -- driver -------------------------------------------------------------------------------
 
     def find_guards(self, ins) -> None:
@@ -1591,17 +1606,19 @@ class Lifter:
         number of helper calls after the check; self.gskip holds the instructions it stands
         for (the tbz, those calls, and the out-of-line initialisation reached from the tbz)."""
         self.guard, self.gskip = {}, set()
+        self.gload: set[int] = set()  # GOT loads of an UNNAMED_GUARDS guard's address that only its check reads
         self.far_copy: dict[int, tuple[str, str]] = {}  # far_convert: a convert into another register
         if "semantic" in self.opts:
             return  # semantic mode lifts the guard itself (ldarb, the out-of-line initialisation)
         at = {x.address: k for k, x in enumerate(ins)}
-        pages, slots = {}, {}
+        pages, slots, loads = {}, {}, {}
         for k, x in enumerate(ins):
             m, o = x.mnemonic, x.operands
             if m == "adrp":
                 pages[o[0].reg] = o[1].imm
             elif m == "ldr" and len(o) == 2 and o[1].type == arm64.ARM64_OP_MEM and o[1].mem.base in pages:
                 slots[o[0].reg] = pages[o[1].mem.base] + o[1].mem.disp
+                loads[o[0].reg] = x.address
             elif m == "ldarb" and slots.get(o[1].mem.base) in GUARDS and k + 1 < len(ins) \
                     and x.address not in self.gskip:
                 stmt, calls = GUARDS[slots[o[1].mem.base]]
@@ -1650,6 +1667,8 @@ class Lifter:
                         raise Unsupported("guard")
                 self.guard[x.address] = (stmt, len(calls))
                 self.gskip |= region | {t.address} | {a.address for a in after}
+                if slots[o[1].mem.base] in UNNAMED_GUARDS:
+                    self.gload.add(loads[o[1].mem.base])
 
     def guard_step(self, x) -> bool:
         """Emits a GUARDS helper at its ldarb; True if x was one or is part of one."""
@@ -2387,6 +2406,11 @@ class Lifter:
                     return True
                 if target is None or rt[0] != "x":
                     return False
+                if x.address in self.gload:
+                    # An UNNAMED_GUARDS guard's address, which only its check (the GUARDS statement) reads:
+                    # not written out; any other read of the register gives up.
+                    self.unreadable(self.key(rt))
+                    return True
                 self.write(rt, self.global_ref(BASE + target, True), "char*")
             else:
                 t = {"x": "u64", "w": "u32", "s": "f32", "d": "f64"}.get(rt[0])
@@ -2826,6 +2850,7 @@ class FlatLifter(Lifter):
         # Byte mode: the same, for pass-through only (args): its locals keep what the registers held
         # before the call, which the original's callee never saw (fn_710085b76c's x1 at a `blr`)
         self.pclob: set[int] = set()
+        self.gone: set[int] = set()  # registers a later read may not take (unreadable)
         self.ret_regs = {8}  # semantic mode: registers holding this function's own result address (x8 at entry)
 
     def store_flags(self) -> None:
@@ -3071,6 +3096,13 @@ class FlatLifter(Lifter):
             return f"X{n}"
         return f"{'S' if t == 'f32' else 'D'}{n - 100}"
 
+    def unreadable(self, n: int) -> None:
+        """Lifter.unreadable: here a later read gives up until the register is written again (read). Not
+        `clob`, which a label clears: the guard's check always ends at one (the out-of-line initialisation
+        branches back), and the register's local would then be read with whatever it held before."""
+        self.s.pages.pop(n, None)
+        self.gone.add(n)
+
     def x8_incoming(self) -> bool:
         return 8 in self.ret_regs and 8 not in self.clob and 8 not in self.s.pages
 
@@ -3083,6 +3115,8 @@ class FlatLifter(Lifter):
             s.x8w = False  # (x8 read before an indirect call: a value, not a result address)
         if n in self.clob:
             raise Unsupported("caller-saved register read after a call")
+        if n in self.gone:
+            raise Unsupported("unknown value")
         if n in s.pages:
             if "semantic" in self.opts and r[0] == "x":
                 return self.global_ref(s.pages[n], False), "char*"  # a bare page: its address
@@ -3156,6 +3190,7 @@ class FlatLifter(Lifter):
             self.keep_compare(n)
         self.clob.discard(n)
         self.pclob.discard(n)
+        self.gone.discard(n)
         if n >= 100:
             self.line(f"{self.storage(n, t)} = {e};")
             if n in getattr(self, "dual", ()) and t in ("f32", "f64"):
@@ -3666,12 +3701,16 @@ def named_value_ops() -> dict:
 
 
 def candidates(orig: asmdiff.Original) -> list[int]:
-    # Functions defined elsewhere in src/ are left alone.
+    # Functions defined elsewhere in src/ are left alone. Besides those the scan finds by name, an O function
+    # src/lifted/ does not define is one: check.py gave it O from an object of src/, so another source defines it
+    # (a generated definition under a name the scan cannot read, KeyElementValue<...>::refl_Hash).
     skip = defined_elsewhere()
+    lifted_now = set(read_out()) if OUT.exists() else set()
     rows = []
     for f in sorted((ROOT / "data" / "functions").glob("main_*.csv")):
         with f.open(newline="", encoding="utf-8") as fh:
-            rows += [int(r["address"], 16) for r in csv.DictReader(fh) if r["status"] in ("U", "O")]
+            rows += [int(r["address"], 16) for r in csv.DictReader(fh)
+                     if r["status"] == "U" or (r["status"] == "O" and int(r["address"], 16) in lifted_now)]
     return [a for a in rows if a not in skip and orig.sizes.get(a, MAX_SIZE + 1) <= MAX_SIZE]
 
 
@@ -3694,11 +3733,6 @@ HEADER = ['#include "types.h"', '#define HIDDEN __attribute__((visibility("hidde
           "};",
           "inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }",
           "inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }",
-          "struct Singleton {",
-          '    Singleton() asm("fn_7100031894");',
-          '    ~Singleton() asm("fn_71000407f0");',
-          "};",
-          "inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }",
           "struct ZeroWord { u32 value; ZeroWord() : value(0) {} };",
           "template <class T> struct TypeId {",
           "    static ZeroWord& base() { static ZeroWord s_base; return s_base; }",
@@ -3712,6 +3746,22 @@ HEADER = ['#include "types.h"', '#define HIDDEN __attribute__((visibility("hidde
           "// a store of another type could have changed.",
           *[f"typedef {t} __attribute__((may_alias)) a_{t};"
             for t in ("u8", "u16", "u32", "u64", "s8", "s16", "s32", "f32", "f64")], ""]
+# The game manager's id table (GUARDS): the hand-written GameManagerIdTable(), whose static and guard are the
+# original's. Only the files whose functions read it include the header, after types.h: in every file it would
+# clash with lifted declarations of globals the header declares with their types (build_all).
+ID_TABLE_INCLUDE = '#include "game/UnkGameManagerIdTable.h"'
+_ID_TABLE_USE = re.compile(r"^(?![ \t]*//).*\bGameManagerIdTable\(\)", re.M)  # (a comment line is no use)
+
+
+def uses_id_table(text: str) -> bool:
+    return bool(_ID_TABLE_USE.search(text))
+
+
+def head_lines(definitions) -> list[str]:
+    """HEADER for a file holding `definitions`, with the id table's header when one of them reads it."""
+    if any(uses_id_table(d) for d in definitions):
+        return [HEADER[0], ID_TABLE_INCLUDE, *HEADER[1:]]
+    return list(HEADER)
 
 
 # Placement new without <new>, for a callee's x8 result built where x8 points (Lifter.sret_call). A
@@ -3857,15 +3907,19 @@ def build_all(orig: asmdiff.Original, lifted: list[dict[int, tuple[str, set[str]
     adds the addresses of attempts that were byte-identical but named a wrong target. With `which`,
     records the index of the attempt chosen for each address."""
     work.mkdir(parents=True, exist_ok=True)
+    # The functions that read the game manager's id table are built in TUs of their own, the only ones that
+    # include its header (head_lines): elsewhere it would clash with lifted declarations of the same globals.
+    groups = [[sorted(a for a in lifted[k] if uses_id_table(lifted[k][a][0])),
+               sorted(a for a in lifted[k] if not uses_id_table(lifted[k][a][0]))] for k in range(len(lifted))]
 
-    def build(job: tuple[int, int]) -> tuple[set[int], set[int], dict[int, float], set[int]]:
-        k, part = job
-        addrs = sorted(lifted[k])[part * SCRATCH_CHUNK:(part + 1) * SCRATCH_CHUNK]
+    def build(job: tuple[int, int, int]) -> tuple[set[int], set[int], dict[int, float], set[int]]:
+        k, g, part = job
+        addrs = groups[k][g][part * SCRATCH_CHUNK:(part + 1) * SCRATCH_CHUNK]
         defs = {a: lifted[k][a] for a in addrs}
-        src, obj = work / f"variant_{k}_{part}.cpp", work / f"variant_{k}_{part}.o"
+        src, obj = work / f"variant_{k}_{g}_{part}.cpp", work / f"variant_{k}_{g}_{part}.o"
         for _ in range(5):
             decls = sorted({d for _, ds in defs.values() for d in ds})
-            lines = HEADER + decls
+            lines = head_lines(d for d, _ in defs.values()) + decls
             owner = {}  # line number of each definition's first line -> address
             for a in sorted(defs):
                 owner[len(lines) + 1] = a
@@ -3890,13 +3944,13 @@ def build_all(orig: asmdiff.Original, lifted: list[dict[int, tuple[str, set[str]
             defs = {a: d for a, d in defs.items() if a not in bad}
         raise SystemExit(f"variant {k} still fails to compile")
 
-    jobs = [(k, part) for k in range(len(lifted))
-            for part in range((len(lifted[k]) + SCRATCH_CHUNK - 1) // SCRATCH_CHUNK)]
+    jobs = [(k, g, part) for k in range(len(lifted)) for g in range(2)
+            for part in range((len(groups[k][g]) + SCRATCH_CHUNK - 1) // SCRATCH_CHUNK)]
     with ThreadPoolExecutor() as pool:
         results = list(pool.map(build, jobs))
     chosen: dict[int, tuple[str, set[str]]] = {}
     for k in range(len(lifted)):  # variant order decides
-        for (kk, _), (ok, _, scores, bad) in zip(jobs, results):
+        for (kk, _, _), (ok, _, scores, bad) in zip(jobs, results):
             if kk == k:
                 for a in sorted(ok):
                     if a not in chosen and which is not None:
@@ -3970,7 +4024,7 @@ def write_best(orig: asmdiff.Original, addrs: list[int]) -> None:
         sc, definition, decls = best[a]
         (BEST / f"fn_{a:x}.cpp").write_text("\n".join(
             [f"// Closest lifted attempt ({sc:.1%} of instructions matching); tools/gen_lift.py --best."]
-            + HEADER + sorted(decls) + [definition, ""]), encoding="utf-8", newline="\n")
+            + head_lines([definition]) + sorted(decls) + [definition, ""]), encoding="utf-8", newline="\n")
         print(f"{a:x}: {sc:6.1%}  {(BEST / f'fn_{a:x}.cpp').relative_to(ROOT).as_posix()}")
 
 
@@ -4063,7 +4117,7 @@ def write_out(blocks: dict[int, str]) -> None:
         files.setdefault((a - BASE) >> RANGE_BITS, []).append(a)
     for k, addrs in files.items():
         parts = ["\n".join(ln for ln in blocks[a].split("\n") if ln != LIFT_AT) for a in addrs]
-        head = HEADER + ([LIFT_AT, ""] if any("lift_at_t{}" in p for p in parts) else [])
+        head = head_lines(parts) + ([LIFT_AT, ""] if any("lift_at_t{}" in p for p in parts) else [])
         (OUT / f"lifted_{k:03x}.cpp").write_text(
             "\n".join(NOTE + head + [p + "\n" for p in parts]), encoding="utf-8", newline="\n")
 

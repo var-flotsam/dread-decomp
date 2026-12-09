@@ -736,7 +736,8 @@ def main() -> int:
         part = own[k:k + CHUNK]
         decls = sorted(set().union(*[d for _, d in part]))  # an inline static's getter is defined once
         (OUT / f"own_{k // CHUNK:02d}.cpp").write_text(
-            "\n".join(note + gl.HEADER + decls + [""] + [src + "\n" for src, _ in part]), encoding="utf-8", newline="\n")
+            "\n".join(note + gl.head_lines(src for src, _ in part) + decls + [""] + [src + "\n" for src, _ in part]),
+            encoding="utf-8", newline="\n")
     print(f"own statics: {len(own)} of {n} byte-identical ({size} bytes)")
     return 0
 

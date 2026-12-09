@@ -165,6 +165,30 @@ class Helpers(unittest.TestCase):
                 self.assertIn("fn_7100000010", text)
 
 
+class IdTable(unittest.TestCase):
+    """Default values that copy a slot of the game manager's id table: written as its member, and the header
+    included only where one is read."""
+
+    def test_slot_is_a_member(self):
+        self.assertEqual(refl_attrs.id_table_slot(refl_attrs.ID_TABLE_CTOR, 0xd88),
+                         "GameManagerIdTable().field_0xd88")
+
+    def test_other_table_is_not_written(self):
+        self.assertIsNone(refl_attrs.id_table_slot(refl_attrs.ID_TABLE_CTOR + 4, 0xd88))
+
+    def test_slot_without_member_stops(self):
+        with self.assertRaises(SystemExit):
+            refl_attrs.id_table_slot(refl_attrs.ID_TABLE_CTOR, 0x8)
+
+    def test_include_only_when_read(self):
+        head = '#include "base/reflection/ReflectedAttributes.h"\n'
+        use = head + "    x(CStrId(GameManagerIdTable().field_0xd88));\n"
+        self.assertIn(refl_attrs.ID_TABLE_INCLUDE, gr.with_final_includes(use).split("\n"))
+        self.assertEqual(gr.with_final_includes(head), head)
+        self.assertEqual(gr.with_final_includes(head + "// GameManagerIdTable() in a comment\n"),
+                         head + "// GameManagerIdTable() in a comment\n")
+
+
 class ReadableForm(unittest.TestCase):
     """base/reflection/ReflectedClass.h: a class's functions in a namespace of its name, under role names."""
 

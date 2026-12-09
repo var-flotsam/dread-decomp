@@ -1309,9 +1309,19 @@ def with_strid_inline_include(text: str) -> str:
     return with_include(text, STRID_INLINE_INCLUDE) if _STRID_INLINE_USE.search(text) else text
 
 
+_ID_TABLE_USE = re.compile(r"^(?![ \t]*//).*\bGameManagerIdTable\(\)", re.M)
+
+
+def with_id_table_include(text: str) -> str:
+    """`text` with game/UnkGameManagerIdTable.h when it reads the game manager's id table (a default value that
+    copies one of its ids, refl_attrs.id_table_slot)."""
+    return with_include(text, refl_attrs.ID_TABLE_INCLUDE) if _ID_TABLE_USE.search(text) else text
+
+
 def with_final_includes(text: str) -> str:
-    """`text` with the headers the final pass adds by what it uses: the tunable manager's and StrIdInline.h."""
-    return with_strid_inline_include(with_registry_include(text))
+    """`text` with the headers the final pass adds by what it uses: the tunable manager's, StrIdInline.h and the
+    game manager's id table."""
+    return with_id_table_include(with_strid_inline_include(with_registry_include(text)))
 
 
 # The declared-class form of a class block, as text (tools/dread/declared_class.py; tools/gen_classes.py

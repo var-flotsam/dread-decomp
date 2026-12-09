@@ -13,6 +13,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "reflected/CCharClassComponent.h"
 #include "types.h"
 
@@ -58,10 +59,6 @@ struct UnkModelUpdater_l1715d0 {
     UnkCharClassComponent_l1715d0* component;  // 0x10
 };
 
-static inline const CStrId& Id_l1715d0(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
-
 static inline UnkBagValue_l1715d0* Values_l1715d0(PropertyBag* bag) {
     return reinterpret_cast<UnkBagValue_l1715d0*>(bag->records.data);
 }
@@ -100,14 +97,14 @@ bool fn_71011715d0(UnkModelUpdater_l1715d0* self) {
     s32 count = component->count;
     for (s32 i = 0; i < count; ++i) {
         UnkModelEntry_l1715d0& entry = component->entries[i];
-        if (!(entry.kind == Id_l1715d0(0x2cd)))
+        if (!(entry.kind == GameManagerIdTable().field_0x1668))
             continue;
         UnkModelString_l1715d0 path;
         UnkModelString_l1715d0 extra;
         PropertyBag* values = entry.values;
-        ReadString_l1715d0(values, Id_l1715d0(0x36c), path);
-        if (HasValue_l1715d0(values, Id_l1715d0(0x36d)))
-            ReadString_l1715d0(values, Id_l1715d0(0x36d), extra);
+        ReadString_l1715d0(values, GameManagerIdTable().field_0x1b60, path);
+        if (HasValue_l1715d0(values, GameManagerIdTable().field_0x1b68))
+            ReadString_l1715d0(values, GameManagerIdTable().field_0x1b68, extra);
         loaded = fn_7101171a08(reinterpret_cast<UnkModelUpdater_ovb0032*>(self), path.Str(), extra.Str()) & 1;
     }
     return loaded;

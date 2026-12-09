@@ -12,6 +12,7 @@
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
@@ -46,10 +47,6 @@ struct UnkInFuryAction_l389ccc {
 static_assert(__builtin_offsetof(UnkInFuryAction_l389ccc, field_0xa8) == 0xa8, "layout");
 
 static const u64 kTrackKind_l389ccc = 0xf4061ff25a2163d6;
-
-static inline const CStrId& Id_l389ccc(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
 
 // Stores `value` under `name` in the blackboard section `section` names, unless the blackboard is locked.
 static inline void SetFlag_l389ccc(CBlackboard* blackboard, const CStrId& section, const CStrId& name,
@@ -96,11 +93,11 @@ s32 fn_7100389ccc(UnkInFuryAction_l389ccc* self) {
     bool value = false;
     if (UnkInFuryOwner_l389ccc* owner = self->owner) {
         CBlackboard* blackboard = &owner->blackboard;
-        const CStrId& name = Id_l389ccc(0x11e);
+        const CStrId& name = GameManagerIdTable().field_0x8f0;
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, g_unk_71726b7cb8)) {
             bool found = fn_710006d11c(section, &name, &value);
             if (value && found)
-                SetFlag_l389ccc(blackboard, g_unk_71726b7cb8, Id_l389ccc(0x11e), false);
+                SetFlag_l389ccc(blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8f0, false);
         }
     }
     return 7;

@@ -6,6 +6,7 @@
 #include "base/global/StrIdInline.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,8 +32,14 @@ struct UnkSideAI_l109858 {
 };
 static_assert(__builtin_offsetof(UnkSideAI_l109858, data) == 0x1610, "layout");
 
-static inline const CStrId& Id_l109858(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
+// One accessor per id: with the member access written out in both arms of the choice below, clang merges
+// the two inlined guard checks into one (journal, #1146). SideId_0x... are steering names: replace them
+// (a real name for each id, or a better form) before promotion.
+static inline const CStrId& SideId_0x15f0() {
+    return GameManagerIdTable().field_0x15f0;
+}
+static inline const CStrId& SideId_0x1df0() {
+    return GameManagerIdTable().field_0x1df0;
 }
 
 CStrId fn_7101109858(UnkSideAI_l109858* self, const f32* dir) {
@@ -45,11 +52,11 @@ CStrId fn_7101109858(UnkSideAI_l109858* self, const f32* dir) {
         f32 along = ax * dir[1];
         f32 cross = along - across;
         if (!(cross >= 0.0f))
-            side = Id_l109858(0x2be);
+            side = SideId_0x15f0();
         else
-            side = Id_l109858(0x3be);
+            side = SideId_0x1df0();
     } else {
-        side = !(dir[0] <= 0.0f) ? Id_l109858(0x2be) : Id_l109858(0x3be);
+        side = !(dir[0] <= 0.0f) ? SideId_0x15f0() : SideId_0x1df0();
     }
     return side;
 }

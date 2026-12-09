@@ -2,6 +2,7 @@
 // Small functions lifted from their instructions, byte-identical to the original.
 // Each function follows its own declarations, so dropping one leaves the rest unchanged.
 #include "types.h"
+#include "game/UnkGameManagerIdTable.h"
 #define HIDDEN __attribute__((visibility("hidden")))
 // Bit casts between float and integer registers (fmov).
 inline f32 lift_f32(u32 v) { f32 f; __builtin_memcpy(&f, &v, 4); return f; }
@@ -21,11 +22,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -389,23 +385,21 @@ void fn_71010e5344(char* p0, char* p1) {
 }
 
 extern char g_unk_7101d552d0[];
-extern char g_unk_7101d57848[];
 bool fn_71010e5cfc(char* p0) {
     u64 r0_8 = (u64)*(u64*)((char*)(p0) + 96);
     if ((u64)(u64)(r0_8) != 0) {
         u64 r2_19 = (u64)*(u64*)((char*)(r0_8) + 0);
         if ((u64)(u64)(r2_19) != 0) {
-            char* r4_8 = (char*)g_unk_7101d57848;
-            (void)lift_guard::GetSingleton();
-            u64 r6_8 = (u64)*(u64*)((char*)(r2_19) + 32);
-            char* r7_9 = (char*)g_unk_7101d552d0;
-            u64 r8_9 = (u64)*(u64*)((char*)(r7_9) + 1992);
-            bool r9_0 = (u64)(u64)(r6_8) == (u64)(r8_9);
-            return r9_0;
+            (void)GameManagerIdTable();
+            u64 r5_8 = (u64)*(u64*)((char*)(r2_19) + 32);
+            char* r6_9 = (char*)g_unk_7101d552d0;
+            u64 r7_9 = (u64)*(u64*)((char*)(r6_9) + 1992);
+            bool r8_0 = (u64)(u64)(r5_8) == (u64)(r7_9);
+            return r8_0;
         }
     }
-    u32 r13_0 = (u32)(u64)(0);
-    return (bool)(u64)(r13_0);
+    u32 r12_0 = (u32)(u64)(0);
+    return (bool)(u64)(r12_0);
 }
 
 char* fn_71010e6af4(char* p0, char* p1) {
@@ -716,13 +710,13 @@ u32 fn_71010ed948(char* p0, char* p1, u32 p2) {
 }
 
 char* fn_71010ede94(char* p0) {
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p0) + 176);
-    u64 r1_9 = (u64)*(a_u64*)((char*)(r0_8) + 16);
-    u32 r2_9 = (u32)*(a_u32*)((char*)(r1_9) + 228);
-    *(a_u32*)((char*)(p0) + 140) = (u32)(u64)(r2_9);
-    u64 r4_8 = (u64)*(a_u64*)((char*)(r0_8) + 16);
-    u32 r5_8 = (u32)*(a_u32*)((char*)(r4_8) + 232);
-    *(a_u32*)((char*)(p0) + 144) = (u32)(u64)(r5_8);
+    u64 r0_8 = (u64)*(u64*)((char*)(p0) + 176);
+    u64 r1_9 = (u64)*(u64*)((char*)(r0_8) + 16);
+    u32 r2_9 = (u32)*(u32*)((char*)(r1_9) + 228);
+    *(u32*)((char*)(p0) + 140) = (u32)(u64)(r2_9);
+    u64 r4_8 = (u64)*(u64*)((char*)(r0_8) + 16);
+    u32 r5_8 = (u32)*(u32*)((char*)(r4_8) + 232);
+    *(u32*)((char*)(p0) + 144) = (u32)(u64)(r5_8);
     return p0;
 }
 
@@ -751,42 +745,42 @@ char* fn_71010edff0(char* p0, f32 f0) {
 namespace sret { UnkResult fn_7100206154(u64); }
 void fn_71010ee048(char* p0) {
     alignas(16) char stk[0x10];
-    u64 r0_8 = (u64)*(a_u64*)((char*)(p0) + 24);
+    u64 r0_8 = (u64)*(u64*)((char*)(p0) + 24);
     if ((u64)(u64)(r0_8) != 0) {
         char* r2_19 = p0;
         u64 r3_0 = (u64)(u64)(r0_8) + (u64)(32);
         char* r4_8 = (stk + 0x0);
         new ((void*)(r4_8), lift_at_t{}) UnkResult(sret::fn_7100206154(r3_0));
-        u32 r6_8 = (u32)*(a_u32*)(stk + 0x0);
-        *(a_u32*)((char*)(r2_19) + 56) = (u32)(u64)(r6_8);
-        u32 r8_8 = (u32)*(a_u32*)(stk + 0x4);
-        *(a_u32*)((char*)(r2_19) + 60) = (u32)(u64)(r8_8);
-        u32 r10_8 = (u32)*(a_u32*)(stk + 0x8);
-        *(a_u32*)((char*)(r2_19) + 64) = (u32)(u64)(r10_8);
-        u64 r12_8 = (u64)*(a_u64*)((char*)(r2_19) + 24);
-        u64 r13_9 = (u64)*(a_u64*)((char*)(r12_8) + 304);
-        u32 r14_10 = (u32)*(a_u32*)((char*)(r13_9) + 180);
-        *(a_u32*)((char*)(r2_19) + 68) = (u32)(u64)(r14_10);
-        u32 r16_10 = (u32)*(a_u32*)((char*)(r13_9) + 184);
-        *(a_u32*)((char*)(r2_19) + 72) = (u32)(u64)(r16_10);
-        u32 r18_9 = (u32)*(a_u32*)((char*)(r13_9) + 188);
-        *(a_u32*)((char*)(r2_19) + 76) = (u32)(u64)(r18_9);
-        u64 r20_9 = (u64)*(a_u64*)((char*)(r12_8) + 304);
-        u32 r21_10 = (u32)*(a_u32*)((char*)(r20_9) + 284);
-        *(a_u32*)((char*)(r2_19) + 80) = (u32)(u64)(r21_10);
-        u32 r23_10 = (u32)*(a_u32*)((char*)(r20_9) + 288);
-        *(a_u32*)((char*)(r2_19) + 84) = (u32)(u64)(r23_10);
-        u32 r25_9 = (u32)*(a_u32*)((char*)(r20_9) + 292);
-        *(a_u32*)((char*)(r2_19) + 88) = (u32)(u64)(r25_9);
-        u64 r27_9 = (u64)*(a_u64*)((char*)(r12_8) + 304);
-        u32 r28_9 = (u32)*(a_u32*)((char*)(r27_9) + 128);
-        *(a_u32*)((char*)(r2_19) + 92) = (u32)(u64)(r28_9);
-        u64 r30_9 = (u64)*(a_u64*)((char*)(r12_8) + 304);
-        u32 r31_9 = (u32)*(a_u32*)((char*)(r30_9) + 144);
-        *(a_u32*)((char*)(r2_19) + 96) = (u32)(u64)(r31_9);
-        u64 r33_8 = (u64)*(a_u64*)((char*)(r12_8) + 304);
-        u32 r34_8 = (u32)*(a_u32*)((char*)(r33_8) + 116);
-        *(a_u32*)((char*)(r2_19) + 100) = (u32)(u64)(r34_8);
+        u32 r6_8 = (u32)*(u32*)(stk + 0x0);
+        *(u32*)((char*)(r2_19) + 56) = (u32)(u64)(r6_8);
+        u32 r8_8 = (u32)*(u32*)(stk + 0x4);
+        *(u32*)((char*)(r2_19) + 60) = (u32)(u64)(r8_8);
+        u32 r10_8 = (u32)*(u32*)(stk + 0x8);
+        *(u32*)((char*)(r2_19) + 64) = (u32)(u64)(r10_8);
+        u64 r12_8 = (u64)*(u64*)((char*)(r2_19) + 24);
+        u64 r13_9 = (u64)*(u64*)((char*)(r12_8) + 304);
+        u32 r14_10 = (u32)*(u32*)((char*)(r13_9) + 180);
+        *(u32*)((char*)(r2_19) + 68) = (u32)(u64)(r14_10);
+        u32 r16_10 = (u32)*(u32*)((char*)(r13_9) + 184);
+        *(u32*)((char*)(r2_19) + 72) = (u32)(u64)(r16_10);
+        u32 r18_9 = (u32)*(u32*)((char*)(r13_9) + 188);
+        *(u32*)((char*)(r2_19) + 76) = (u32)(u64)(r18_9);
+        u64 r20_9 = (u64)*(u64*)((char*)(r12_8) + 304);
+        u32 r21_10 = (u32)*(u32*)((char*)(r20_9) + 284);
+        *(u32*)((char*)(r2_19) + 80) = (u32)(u64)(r21_10);
+        u32 r23_10 = (u32)*(u32*)((char*)(r20_9) + 288);
+        *(u32*)((char*)(r2_19) + 84) = (u32)(u64)(r23_10);
+        u32 r25_9 = (u32)*(u32*)((char*)(r20_9) + 292);
+        *(u32*)((char*)(r2_19) + 88) = (u32)(u64)(r25_9);
+        u64 r27_9 = (u64)*(u64*)((char*)(r12_8) + 304);
+        u32 r28_9 = (u32)*(u32*)((char*)(r27_9) + 128);
+        *(u32*)((char*)(r2_19) + 92) = (u32)(u64)(r28_9);
+        u64 r30_9 = (u64)*(u64*)((char*)(r12_8) + 304);
+        u32 r31_9 = (u32)*(u32*)((char*)(r30_9) + 144);
+        *(u32*)((char*)(r2_19) + 96) = (u32)(u64)(r31_9);
+        u64 r33_8 = (u64)*(u64*)((char*)(r12_8) + 304);
+        u32 r34_8 = (u32)*(u32*)((char*)(r33_8) + 116);
+        *(u32*)((char*)(r2_19) + 100) = (u32)(u64)(r34_8);
     }
     return;
 }

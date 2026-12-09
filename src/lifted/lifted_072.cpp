@@ -2,6 +2,7 @@
 // Small functions lifted from their instructions, byte-identical to the original.
 // Each function follows its own declarations, so dropping one leaves the rest unchanged.
 #include "types.h"
+#include "game/UnkGameManagerIdTable.h"
 #define HIDDEN __attribute__((visibility("hidden")))
 // Bit casts between float and integer registers (fmov).
 inline f32 lift_f32(u32 v) { f32 f; __builtin_memcpy(&f, &v, 4); return f; }
@@ -21,11 +22,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -584,7 +580,6 @@ u32 fn_7100726580(char* p0, char* p1) {
 extern char g_unk_7101d47108[];
 extern char g_unk_7101d471f8[];
 extern char g_unk_7101d552d0[];
-extern char g_unk_7101d57848[];
 void fn_710072676c(char* p0) {
     *(u64*)((char*)(p0) + 0) = (u64)(u64)(0);
     char* r1_20 = (char*)g_unk_7101d47108;
@@ -599,32 +594,31 @@ void fn_710072676c(char* p0) {
     }
     u64 r11_8 = (u64)(u64)(m0) + (u64)(16);
     *(u64*)((char*)(r3_19) + 0) = (u64)(u64)(r11_8);
-    char* r13_8 = (char*)g_unk_7101d57848;
-    (void)lift_guard::GetSingleton();
-    char* r15_9 = (char*)g_unk_7101d552d0;
-    u64 r16_10 = (u64)*(u64*)((char*)(r15_9) + 6560);
-    *(u64*)((char*)(r3_19) + 8) = (u64)(u64)(r16_10);
-    u64 r18_11 = (u64)*(u64*)((char*)(r1_20) + 0);
-    u64 r19_11 = (u64)(u64)(r18_11) + (u64)(16);
-    if ((u64)(u64)(r19_11) != (u64)(r16_10)) {
-        u32 r21_11 = (u32)*(u32*)((char*)(r16_10) + 8);
-        u32 r22_11 = (u32)(u64)(r21_11) + (u32)(1);
-        *(u32*)((char*)(r16_10) + 8) = (u32)(u64)(r22_11);
+    (void)GameManagerIdTable();
+    char* r14_9 = (char*)g_unk_7101d552d0;
+    u64 r15_10 = (u64)*(u64*)((char*)(r14_9) + 6560);
+    *(u64*)((char*)(r3_19) + 8) = (u64)(u64)(r15_10);
+    u64 r17_11 = (u64)*(u64*)((char*)(r1_20) + 0);
+    u64 r18_11 = (u64)(u64)(r17_11) + (u64)(16);
+    if ((u64)(u64)(r18_11) != (u64)(r15_10)) {
+        u32 r20_11 = (u32)*(u32*)((char*)(r15_10) + 8);
+        u32 r21_11 = (u32)(u64)(r20_11) + (u32)(1);
+        *(u32*)((char*)(r15_10) + 8) = (u32)(u64)(r21_11);
     }
-    (void)lift_guard::GetSingleton();
-    u64 r26_8 = (u64)*(u64*)((char*)(r15_9) + 3392);
-    *(u64*)((char*)(r3_19) + 16) = (u64)(u64)(r26_8);
-    u64 r28_9 = (u64)*(u64*)((char*)(r1_20) + 0);
-    u64 r29_9 = (u64)(u64)(r28_9) + (u64)(16);
-    if ((u64)(u64)(r29_9) != (u64)(r26_8)) {
-        u32 r31_9 = (u32)*(u32*)((char*)(r26_8) + 8);
-        u32 r32_9 = (u32)(u64)(r31_9) + (u32)(1);
-        *(u32*)((char*)(r26_8) + 8) = (u32)(u64)(r32_9);
+    (void)GameManagerIdTable();
+    u64 r25_8 = (u64)*(u64*)((char*)(r14_9) + 3392);
+    *(u64*)((char*)(r3_19) + 16) = (u64)(u64)(r25_8);
+    u64 r27_9 = (u64)*(u64*)((char*)(r1_20) + 0);
+    u64 r28_9 = (u64)(u64)(r27_9) + (u64)(16);
+    if ((u64)(u64)(r28_9) != (u64)(r25_8)) {
+        u32 r30_9 = (u32)*(u32*)((char*)(r25_8) + 8);
+        u32 r31_9 = (u32)(u64)(r30_9) + (u32)(1);
+        *(u32*)((char*)(r25_8) + 8) = (u32)(u64)(r31_9);
     }
-    u32 r35_8 = 0x1;
-    *(u16*)((char*)(r3_19) + 24) = (u16)(u64)(r35_8);
-    u64 r37_8 = 0x8000000000;
-    *(u64*)((char*)(r3_19) + 28) = (u64)(u64)(r37_8);
+    u32 r34_8 = 0x1;
+    *(u16*)((char*)(r3_19) + 24) = (u16)(u64)(r34_8);
+    u64 r36_8 = 0x8000000000;
+    *(u64*)((char*)(r3_19) + 28) = (u64)(u64)(r36_8);
     *(u64*)((char*)(r3_19) + 40) = (u64)(u64)(0);
     return;
 }

@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -2300,32 +2295,32 @@ void fn_710010d68c(char* p0, char* p1, char* p2) {
     char* t1;
     char* t2;
     char* t3;
-    X8 = (u64)((u64)*(a_u64*)((char*)(((char*)X1)) + 0));
-    X9 = (u64)((u64)*(a_u64*)((char*)(((char*)X2)) + 0));
+    X8 = (u64)((u64)*(u64*)((char*)(((char*)X1)) + 0));
+    X9 = (u64)((u64)*(u64*)((char*)(((char*)X2)) + 0));
     if (!((u64)(u64)(X8) != (u64)(X9))) goto L_710010d6e4;
     t0 = ((char*)(((char*)X0)) + 0);
-    S0 = *(a_f32*)(t0 + 0);
-    S1 = *(a_f32*)(t0 + 4);
+    S0 = *(f32*)(t0 + 0);
+    S1 = *(f32*)(t0 + 4);
     t1 = ((char*)(((char*)X0)) + 8);
-    S2 = *(a_f32*)(t1 + 0);
-    S3 = *(a_f32*)(t1 + 4);
+    S2 = *(f32*)(t1 + 0);
+    S3 = *(f32*)(t1 + 4);
 L_710010d6a4:;
     t2 = ((char*)(X8) + 0);
-    S4 = *(a_f32*)(t2 + 0);
-    S5 = *(a_f32*)(t2 + 4);
+    S4 = *(f32*)(t2 + 0);
+    S5 = *(f32*)(t2 + 4);
     S0 = ((f32)(S0) < (f32)(S4)) ? S0 : S4;
     S1 = ((f32)(S1) < (f32)(S5)) ? S1 : S5;
-    *(a_f32*)(((char*)(((char*)X0)) + 0) + 0) = S0;
-    *(a_f32*)(((char*)(((char*)X0)) + 0) + 4) = S1;
+    *(f32*)(((char*)(((char*)X0)) + 0) + 0) = S0;
+    *(f32*)(((char*)(((char*)X0)) + 0) + 4) = S1;
     t3 = ((char*)(X8) + 8);
-    S4 = *(a_f32*)(t3 + 0);
-    S5 = *(a_f32*)(t3 + 4);
+    S4 = *(f32*)(t3 + 0);
+    S5 = *(f32*)(t3 + 4);
     X8 = (u64)((u64)(u64)(X8) + (u64)(20));
     S2 = ((f32)(S2) > (f32)(S4)) ? S2 : S4;
     S3 = ((f32)(S3) > (f32)(S5)) ? S3 : S5;
-    *(a_f32*)(((char*)(((char*)X0)) + 8) + 0) = S2;
-    *(a_f32*)(((char*)(((char*)X0)) + 8) + 4) = S3;
-    X9 = (u64)((u64)*(a_u64*)((char*)(((char*)X2)) + 0));
+    *(f32*)(((char*)(((char*)X0)) + 8) + 0) = S2;
+    *(f32*)(((char*)(((char*)X0)) + 8) + 4) = S3;
+    X9 = (u64)((u64)*(u64*)((char*)(((char*)X2)) + 0));
     if (!((u64)(u64)(X8) == (u64)(X9))) goto L_710010d6a4;
 L_710010d6e4:;
     return;

@@ -224,7 +224,9 @@ struct UnkGameManagerIdTable {
     base::global::CStrId field_0x1588;
     u8 pad_0x1590[0x15a0 - 0x1590];
     base::global::CStrId field_0x15a0;
-    u8 pad_0x15a8[0x1640 - 0x15a8];
+    u8 pad_0x15a8[0x15f0 - 0x15a8];
+    base::global::CStrId field_0x15f0;
+    u8 pad_0x15f8[0x1640 - 0x15f8];
     base::global::CStrId field_0x1640;
     u8 pad_0x1648[0x1650 - 0x1648];
     base::global::CStrId field_0x1650;  // "damage"
@@ -301,7 +303,9 @@ struct UnkGameManagerIdTable {
     base::global::CStrId field_0x1b40;
     u8 pad_0x1b48[0x1b58 - 0x1b48];
     base::global::CStrId field_0x1b58;
-    u8 pad_0x1b60[0x1bd0 - 0x1b60];
+    base::global::CStrId field_0x1b60;
+    base::global::CStrId field_0x1b68;
+    u8 pad_0x1b70[0x1bd0 - 0x1b70];
     base::global::CStrId field_0x1bd0;
     base::global::CStrId field_0x1bd8;
     base::global::CStrId field_0x1be0;
@@ -344,7 +348,9 @@ struct UnkGameManagerIdTable {
     base::global::CStrId field_0x1dd0;
     base::global::CStrId field_0x1dd8;
     base::global::CStrId field_0x1de0;
-    u8 pad_0x1de8[0x1e08 - 0x1de8];
+    u8 pad_0x1de8[0x1df0 - 0x1de8];
+    base::global::CStrId field_0x1df0;
+    u8 pad_0x1df8[0x1e08 - 0x1df8];
     base::global::CStrId field_0x1e08;
     u8 pad_0x1e10[0x1e50 - 0x1e10];
     base::global::CStrId field_0x1e50;
@@ -353,7 +359,10 @@ struct UnkGameManagerIdTable {
     u8 pad_0x1e78[0x1f00 - 0x1e78];
     base::global::CStrId field_0x1f00;
     base::global::CStrId field_0x1f08;
-    u8 pad_0x1f10[0x1f60 - 0x1f10];
+    u8 pad_0x1f10[0x1f20 - 0x1f10];
+    base::global::CStrId field_0x1f20;
+    base::global::CStrId field_0x1f28;
+    u8 pad_0x1f30[0x1f60 - 0x1f30];
     base::global::CStrId field_0x1f60;
     u8 pad_0x1f68[0x1f88 - 0x1f68];
     base::global::CStrId field_0x1f88;
@@ -418,7 +427,8 @@ struct UnkGameManagerIdTable {
     base::global::CStrId field_0x2458;
     u8 pad_0x2460[0x24b0 - 0x2460];
     base::global::CStrId field_0x24b0;
-    u8 pad_0x24b8[0x24f0 - 0x24b8];
+    u8 pad_0x24b8[0x24e8 - 0x24b8];
+    base::global::CStrId field_0x24e8;
     base::global::CStrId field_0x24f0;
     u8 pad_0x24f8[0x2568 - 0x24f8];
     base::global::CStrId field_0x2568;

@@ -368,7 +368,7 @@ def compile_attempts(lifted: list[dict], work: Path) -> list[tuple[Path | None, 
         src, obj = work / f"attempt_{k}.cpp", work / f"attempt_{k}.o"
         for _ in range(6):
             decls = sorted({d for _, ds in defs.values() for d in ds})
-            lines = gen_lift.HEADER + decls
+            lines = gen_lift.head_lines(d for d, _ in defs.values()) + decls
             owner = {}
             for a in sorted(defs):
                 owner[len(lines) + 1] = a
@@ -1095,7 +1095,7 @@ def write_host(out: Path, accepted: dict[int, tuple[str, set[str]]], info: dict[
         src = src_dir / f"fn_{a:x}.cpp"
         first, _, body = definition.partition("\n")
         traced = f"{first}\n    DREAD_PORT_LIFTED({a:#x});\n{body}"  # oracle (c): which lifts a boot runs
-        src.write_text("\n".join(head + gen_lift.HEADER + TRACE_HOOK + sorted(decls) + [traced, ""]),
+        src.write_text("\n".join(head + gen_lift.head_lines([definition]) + TRACE_HOOK + sorted(decls) + [traced, ""]),
                        encoding="utf-8", newline="\n")
         r = subprocess.run([cxx, *flags, str(src), "-o", str(obj_dir / f"fn_{a:x}.o")], capture_output=True,
                            text=True, encoding="utf-8", errors="replace")

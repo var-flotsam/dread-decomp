@@ -21,11 +21,6 @@ struct StringPoolHolder {
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
 inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
-struct Singleton {
-    Singleton() asm("fn_7100031894");
-    ~Singleton() asm("fn_71000407f0");
-};
-inline Singleton& GetSingleton() { static Singleton s_singleton; return s_singleton; }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -203,13 +198,13 @@ char* fn_7100202b6c(char* p0, char* p1) {
     u64 X22;
     char* t0;
     t0 = ((char*)(((char*)X0)) + 176);
-    X8 = (u64)(*(a_u32*)(t0 + 0));
-    X9 = (u64)(*(a_u32*)(t0 + 4));
+    X8 = (u64)(*(u32*)(t0 + 0));
+    X9 = (u64)(*(u32*)(t0 + 4));
     X19 = (u64)(((char*)X1));
     X20 = (u64)(((char*)X0));
     X22 = (u64)((u32)(u64)((u32)X9));
     if (!((u32)(u64)((u32)X9) <= (u32)((u32)X8))) goto L_7100202ba8;
-    X10 = (u64)((u32)*(a_u32*)((char*)(((char*)X20)) + 184));
+    X10 = (u64)((u32)*(u32*)((char*)(((char*)X20)) + 184));
     if (!((u32)(u64)((u32)X10) != 0)) goto L_7100202ba8;
     X11 = (u64)((u32)(u64)((u32)X8) / (u32)(u64)((u32)X10));
     X11 = (u64)((u32)(u64)((u32)X11) + (u32)(1));
@@ -217,41 +212,41 @@ char* fn_7100202b6c(char* p0, char* p1) {
 L_7100202ba8:;
     if (!((s32)(u64)((u32)X8) < (s32)((u32)X22))) goto L_7100202c18;
     if (!((u32)(u64)((u32)X9) < (u32)((u32)X22))) goto L_7100202c1c;
-    X0 = (u64)((u64)*(a_u64*)((char*)(((char*)X20)) + 200));
+    X0 = (u64)((u64)*(u64*)((char*)(((char*)X20)) + 200));
     X8 = (u64)((u32)(u64)((u32)X22));
     X1 = (u64)((u64)((u64)(u64)(((u32)X8)) << 3));
-    X8 = (u64)((u64)*(a_u64*)((char*)(X0) + 0));
-    X3 = (u64)((u32)*(a_u32*)((char*)(((char*)X20)) + 192));
-    X8 = (u64)((u64)*(a_u64*)((char*)(X8) + 64));
+    X8 = (u64)((u64)*(u64*)((char*)(X0) + 0));
+    X3 = (u64)((u32)*(u32*)((char*)(((char*)X20)) + 192));
+    X8 = (u64)((u64)*(u64*)((char*)(X8) + 64));
     X2 = (u64)(0x8);
     X0 = (u64)(((char* (*)(u64, u64, u32, u32))(X8))(X0, X1, ((u32)X2), ((u32)X3)));
-    X1 = (u64)((u64)*(a_u64*)((char*)(((char*)X20)) + 168));
+    X1 = (u64)((u64)*(u64*)((char*)(((char*)X20)) + 168));
     X21 = (u64)(((char*)X0));
     if (!((u64)(u64)(X1) != 0)) goto L_7100202c08;
-    X8 = (u64)((u32)*(a_u32*)((char*)(((char*)X20)) + 176));
+    X8 = (u64)((u32)*(u32*)((char*)(((char*)X20)) + 176));
     X2 = (u64)((u64)((u64)(u64)(((u32)X8)) << 3));
     X0 = (u64)(((char*)X21));
     X0 = (u64)(callee::fn_7101238e00(((char*)X0), X1, X2));
-    X0 = (u64)((u64)*(a_u64*)((char*)(((char*)X20)) + 200));
-    X8 = (u64)((u64)*(a_u64*)((char*)(X0) + 0));
-    X1 = (u64)((u64)*(a_u64*)((char*)(((char*)X20)) + 168));
-    X8 = (u64)((u64)*(a_u64*)((char*)(X8) + 72));
+    X0 = (u64)((u64)*(u64*)((char*)(((char*)X20)) + 200));
+    X8 = (u64)((u64)*(u64*)((char*)(X0) + 0));
+    X1 = (u64)((u64)*(u64*)((char*)(((char*)X20)) + 168));
+    X8 = (u64)((u64)*(u64*)((char*)(X8) + 72));
     X0 = (u64)(((char* (*)(u64, u64))(X8))(X0, X1));
 L_7100202c08:;
-    X8 = (u64)((u32)*(a_u32*)((char*)(((char*)X20)) + 176));
-    *(a_u64*)((char*)(((char*)X20)) + 168) = (u64)(u64)(((char*)X21));
-    *(a_u32*)((char*)(((char*)X20)) + 180) = (u32)(u64)((u32)X22);
+    X8 = (u64)((u32)*(u32*)((char*)(((char*)X20)) + 176));
+    *(u64*)((char*)(((char*)X20)) + 168) = (u64)(u64)(((char*)X21));
+    *(u32*)((char*)(((char*)X20)) + 180) = (u32)(u64)((u32)X22);
     goto L_7100202c20;
 L_7100202c18:;
     goto L_7100202c18;
 L_7100202c1c:;
-    X21 = (u64)((u64)*(a_u64*)((char*)(((char*)X20)) + 168));
+    X21 = (u64)((u64)*(u64*)((char*)(((char*)X20)) + 168));
 L_7100202c20:;
-    *(a_u64*)((char*)(X21) + (u64)((u64)(u32)(u64)((u32)X8) << 3)) = (u64)(u64)(((char*)X19));
-    X8 = (u64)((u32)*(a_u32*)((char*)(((char*)X20)) + 176));
-    X0 = (u64)((u64)*(a_u64*)((char*)(((char*)X20)) + 160));
+    *(u64*)((char*)(X21) + (u64)((u64)(u32)(u64)((u32)X8) << 3)) = (u64)(u64)(((char*)X19));
+    X8 = (u64)((u32)*(u32*)((char*)(((char*)X20)) + 176));
+    X0 = (u64)((u64)*(u64*)((char*)(((char*)X20)) + 160));
     X8 = (u64)((u32)(u64)((u32)X8) + (u32)(1));
-    *(a_u32*)((char*)(((char*)X20)) + 176) = (u32)(u64)((u32)X8);
+    *(u32*)((char*)(((char*)X20)) + 176) = (u32)(u64)((u32)X8);
     if (!((u64)(u64)(X0) != 0)) goto L_7100202c4c;
     X1 = (u64)(((char*)X19));
     return callee::fn_71001ee924(X0, ((char*)X1));
@@ -2442,15 +2437,15 @@ L_710020c71c:;
 namespace callee { char* fn_710019f4c4(u64, f64); }
 char* fn_710020c740(char* p0, f64 f0) {
     u32 r0_8 = 0x1;
-    *(a_u8*)((char*)(p0) + 250) = (u8)(u64)(r0_8);
-    u64 r2_8 = (u64)*(a_u64*)((char*)(p0) + 264);
-    *(a_u32*)((char*)(r2_8) + 140) = (u32)(u64)(0);
-    u64 r4_19 = (u64)*(a_u64*)((char*)(p0) + 264);
-    u64 r5_0 = (u64)*(a_u64*)((char*)(r4_19) + 120);
+    *(u8*)((char*)(p0) + 250) = (u8)(u64)(r0_8);
+    u64 r2_8 = (u64)*(u64*)((char*)(p0) + 264);
+    *(u32*)((char*)(r2_8) + 140) = (u32)(u64)(0);
+    u64 r4_19 = (u64)*(u64*)((char*)(p0) + 264);
+    u64 r5_0 = (u64)*(u64*)((char*)(r4_19) + 120);
     char* r6_0 = callee::fn_710019f4c4(r5_0, f0);
-    u64 r7_8 = (u64)*(a_u64*)((char*)(r4_19) + 120);
-    u32 r8_8 = (u32)*(a_u32*)((char*)(r7_8) + 224);
-    *(a_u32*)((char*)(r4_19) + 136) = (u32)(u64)(r8_8);
+    u64 r7_8 = (u64)*(u64*)((char*)(r4_19) + 120);
+    u32 r8_8 = (u32)*(u32*)((char*)(r7_8) + 224);
+    *(u32*)((char*)(r4_19) + 136) = (u32)(u64)(r8_8);
     return r6_0;
 }
 

@@ -9,6 +9,7 @@
 #include "game/CBlackboard.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTUProperty.h"
@@ -208,10 +209,6 @@ static inline void SetFlag(CBlackboard* blackboard, const CStrId& section, const
     }
 }
 
-static inline const CStrId& Id(u32 index) {
-    return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
-}
-
 void fn_7101103aa8(UnkEmmyCaveAIStart_b49* object, f32 dt) {
     UnkAI_l103aa8* self = reinterpret_cast<UnkAI_l103aa8*>(object);
     if (!fn_710024fbc8(self) || !self->tunable)
@@ -337,9 +334,9 @@ void fn_7101103aa8(UnkEmmyCaveAIStart_b49* object, f32 dt) {
             self->vf_0x708(dt);
     }
 
-    SetFlag(&self->blackboard, g_unk_71726b7cb8, Id(0x11c), false);
-    SetFlag(&self->blackboard, g_unk_71726b7cb8, Id(0x117), false);
-    SetFlag(&self->blackboard, g_unk_71726b7cb8, Id(0x11d), false);
+    SetFlag(&self->blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8e0, false);
+    SetFlag(&self->blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8b8, false);
+    SetFlag(&self->blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8e8, false);
     self->field_0x178c = false;
     fn_71011048c0(reinterpret_cast<UnkAIC_b0144*>(self));
     self->vf_0x308();

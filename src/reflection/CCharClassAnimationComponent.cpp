@@ -15,6 +15,7 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "reflected/CCharClassAnimationComponent.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
@@ -30,7 +31,7 @@ void CCharClassAnimationComponent::refl_AddFields(CClass* cls) {
         fn_710071108c(fn, "_bOverrideDisableInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOverrideDisableInEditor", (DefaultValue, true));
     DREAD_REFLECTED_FIELD(CStrId, "sInitialAction", offsetof(CCharClassAnimationComponent, sInitialAction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Initial Action"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDefaultLoop", offsetof(CCharClassAnimationComponent, sDefaultLoop), (DefaultValue, CStrId(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[943])), (Description, "Default Loop"));
+    DREAD_REFLECTED_FIELD(CStrId, "sDefaultLoop", offsetof(CCharClassAnimationComponent, sDefaultLoop), (DefaultValue, CStrId(GameManagerIdTable().field_0x1d78)), (Description, "Default Loop"));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimTree", offsetof(CCharClassAnimationComponent, sAnimTree), (DefaultValue, CStrId(CStrId::Empty())), (Description, "AnimTree File"));
     DREAD_REFLECTED_FIELD_OF("CAnimationPrefix::SPrefix::Enum", "sInitialPrefix", offsetof(CCharClassAnimationComponent, sInitialPrefix), (DefaultValue, 0), (Description, "Initial Prefix"));
     DREAD_REFLECTED_FIELD(s32, "iDebugLine", offsetof(CCharClassAnimationComponent, iDebugLine), (DefaultValue, 0));
