@@ -2850,6 +2850,7 @@ class FlatLifter(Lifter):
         # Byte mode: the same, for pass-through only (args): its locals keep what the registers held
         # before the call, which the original's callee never saw (fn_710085b76c's x1 at a `blr`)
         self.pclob: set[int] = set()
+        self.gone: set[int] = set()  # registers a later read may not take (unreadable)
         self.ret_regs = {8}  # semantic mode: registers holding this function's own result address (x8 at entry)
 
     def store_flags(self) -> None:
@@ -3096,9 +3097,11 @@ class FlatLifter(Lifter):
         return f"{'S' if t == 'f32' else 'D'}{n - 100}"
 
     def unreadable(self, n: int) -> None:
-        """Lifter.unreadable: here a later read gives up as one of a register a call left does (read)."""
+        """Lifter.unreadable: here a later read gives up until the register is written again (read). Not
+        `clob`, which a label clears: the guard's check always ends at one (the out-of-line initialisation
+        branches back), and the register's local would then be read with whatever it held before."""
         self.s.pages.pop(n, None)
-        self.clob.add(n)
+        self.gone.add(n)
 
     def x8_incoming(self) -> bool:
         return 8 in self.ret_regs and 8 not in self.clob and 8 not in self.s.pages
@@ -3112,6 +3115,8 @@ class FlatLifter(Lifter):
             s.x8w = False  # (x8 read before an indirect call: a value, not a result address)
         if n in self.clob:
             raise Unsupported("caller-saved register read after a call")
+        if n in self.gone:
+            raise Unsupported("unknown value")
         if n in s.pages:
             if "semantic" in self.opts and r[0] == "x":
                 return self.global_ref(s.pages[n], False), "char*"  # a bare page: its address
@@ -3185,6 +3190,7 @@ class FlatLifter(Lifter):
             self.keep_compare(n)
         self.clob.discard(n)
         self.pclob.discard(n)
+        self.gone.discard(n)
         if n >= 100:
             self.line(f"{self.storage(n, t)} = {e};")
             if n in getattr(self, "dual", ()) and t in ("f32", "f64"):
@@ -3744,7 +3750,7 @@ HEADER = ['#include "types.h"', '#define HIDDEN __attribute__((visibility("hidde
 # original's. Only the files whose functions read it include the header, after types.h: in every file it would
 # clash with lifted declarations of globals the header declares with their types (build_all).
 ID_TABLE_INCLUDE = '#include "game/UnkGameManagerIdTable.h"'
-_ID_TABLE_USE = re.compile(r"\bGameManagerIdTable\(\)")
+_ID_TABLE_USE = re.compile(r"^(?![ \t]*//).*\bGameManagerIdTable\(\)", re.M)  # (a comment line is no use)
 
 
 def uses_id_table(text: str) -> bool:

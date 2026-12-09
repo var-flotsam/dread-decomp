@@ -33,7 +33,8 @@ struct UnkSideAI_l109858 {
 static_assert(__builtin_offsetof(UnkSideAI_l109858, data) == 0x1610, "layout");
 
 // One accessor per id: with the member access written out in both arms of the choice below, clang merges
-// the two inlined guard checks into one (journal, #1146).
+// the two inlined guard checks into one (journal, #1146). SideId_0x... are steering names: replace them
+// (a real name for each id, or a better form) before promotion.
 static inline const CStrId& SideId_0x15f0() {
     return GameManagerIdTable().field_0x15f0;
 }
