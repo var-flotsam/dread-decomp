@@ -34,6 +34,6 @@ void fn_71004e7b2c(UnkDredhedAI_b60a2* self) {
     if (fn_7100a2be94(timeline, &g_unk_7101649c98))
         fn_7100a2b7b8(timeline, &g_unk_7101649c98);
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &g_unk_7101649c88, &mask.id, false, -1.0f);
 }

@@ -45,21 +45,21 @@ void fn_71005474f4(UnkEmmySearchAI_b59a3* self, bool force) {
 first:
     target = self->owner->field_0x220;
     mode1.id = 0;
-    mask1.id = UnkAll_SpitSend().value;
+    mask1.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xf79899dcc9c61893, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask1);
     return;
 second:
     target = self->owner->field_0x220;
     mode2.id = 0;
-    mask2.id = UnkAll_SpitSend().value;
+    mask2.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0x390c7a63da50b2ac, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask2);
     return;
 third:
     target = self->owner->field_0x220;
     mode3.id = 0;
-    mask3.id = UnkAll_SpitSend().value;
+    mask3.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0x64e3f7fcfd88e5c0, 0xf4061ff25a2163d6, &mode3, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask3);
 }

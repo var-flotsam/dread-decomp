@@ -82,7 +82,7 @@ static inline UnkLavaDropsAttack_l4d0cf4* LavaDrops(UnkPhaseData_l4d0cf4* data) 
 inline void SendMode1(void* target, u64 hash, u64 kind, base::reflection::UnkReflTypeIdArg& mode,
                       base::reflection::UnkReflTypeIdArg& mask) {
     mode.id = 1;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 

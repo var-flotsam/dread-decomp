@@ -53,7 +53,7 @@ void fn_7100ac6540(UnkProjectileSound_lac6540* self, const base::math::Vector3* 
     if (!(speed_sq + 0.001f >= 0.0f && speed_sq - 0.001f <= 0.0f))
         PlayAt_lac6540(g_unk_7101d47318, self->record, at ? *at : self->owner->Position());
     if (UnkAudioComponent_ovb0015* audio = self->owner->audio) {
-        u32 groups = UnkAll_SpitSend().value;
+        u32 groups = base::global::timeline::AllLayers().bits;
         fn_710071f634(audio, &groups, level, 0.2f);
     }
 }

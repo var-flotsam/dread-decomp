@@ -17,7 +17,7 @@ static inline bool SendOnImpact_b59a4(UnkAcidBall_b59a4* self) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
         base::global::CName name("onimpact");
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &name.hash, &mask.id, false, -1.0f);
     }
     return true;

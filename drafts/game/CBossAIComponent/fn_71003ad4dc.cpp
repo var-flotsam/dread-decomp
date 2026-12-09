@@ -60,7 +60,7 @@ inline bool Send_l3ad4dc(void* target, u64 hash, UnkBossSendParams_l3ad4dc param
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &params, &g_anim_time_ref_start, &mask);
 }
 

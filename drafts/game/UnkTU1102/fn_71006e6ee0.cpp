@@ -238,7 +238,7 @@ void fn_71006e6ee0(UnkXParasiteAI* self) {
             f32 frame = frames ? (f32)((rand() & 0x7fff) % frames) : 0.0f;
             UnkXParasiteAnimStart_l6e6ee0 start(frame);
             UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, reinterpret_cast<UnkReflTypeIdArg*>(&mode),
                           &g_action_blend_time_default, &start, &mask);
         }

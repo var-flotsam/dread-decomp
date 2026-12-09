@@ -66,7 +66,7 @@ void fn_71007738c8() {
         start.unit = kAnimTimeFrames;
         start.value = 2.0f;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0xa218d351a57ec697, 0x5d523009b8f43e5f, &value, &g_action_blend_time_default, &start, &mask);
     }
     static_cast<UnkDrainAbility_l7738c8*>(fn_7100df5460(g_unk_7101d47310))->vf_0xa0(true);

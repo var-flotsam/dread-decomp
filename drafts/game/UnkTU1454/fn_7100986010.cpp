@@ -45,7 +45,7 @@ struct UnkTurnTrackParams_l986010 {
     UnkTurnTrackParams_l986010()
         : UnkTurnTrackParams_l986010(reinterpret_cast<const UnkTurnTrack_l986010&>(g_action_blend_time_default),
                                      reinterpret_cast<const UnkTurnBlend_l986010&>(g_anim_time_ref_start),
-                                     base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
+                                     base::global::timeline::AllLayers().bits) {}
 };
 
 typedef u64 UnkU64Align4_l986010 __attribute__((aligned(4)));

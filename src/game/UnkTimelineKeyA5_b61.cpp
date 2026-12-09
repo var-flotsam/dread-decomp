@@ -23,7 +23,7 @@ struct UnkTimelineUserA5_b61 {
 
 static inline void SetAll_A5_b61(UnkTimelineComponent* timeline, const u64* key) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
 }
 

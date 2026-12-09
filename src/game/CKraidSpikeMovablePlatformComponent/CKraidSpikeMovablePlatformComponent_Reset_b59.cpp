@@ -36,7 +36,7 @@ void CKraidSpikeMovablePlatformComponent_ResetStateAndRecordOwnerPosition(UnkSpi
     if (timeline && fn_7100a2c13c(timeline, key)) {
         auto* t = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(t, key, &mask.id, false, -1.0f);
     }
 }

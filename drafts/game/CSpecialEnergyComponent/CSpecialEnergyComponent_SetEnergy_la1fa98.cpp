@@ -144,7 +144,7 @@ void fn_7100a1fa98(UnkLifeComponent* life, bool notify, bool effects, f32 value)
             if (!IsPlaying_la1fa98(timeline, 0x7063960bf5e7f4bc) && fn_7100deac84(g_unk_7101d47310) &&
                 fn_7100deac84(g_unk_7101d47310)->field_0x2d0 &&
                 reinterpret_cast<UnkHud_la1fa98*>(fn_7100deac84(g_unk_7101d47310)->field_0x2d0)->field_0x234) {
-                u32 mask = UnkAll_SpitSend().value;
+                u32 mask = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_710164b508, &mask, false, -1.0f);
             }
         }

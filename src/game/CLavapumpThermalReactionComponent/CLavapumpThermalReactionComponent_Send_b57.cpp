@@ -40,7 +40,7 @@ void fn_7100a29890(UnkLavapumpSend_b57* self) {
         if (void* target = self->owner->field_0x220) {
             u32 mode = 0;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, 0x1432c55a4f99ab04, 0xf4061ff25a2163d6,
                           reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode), &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);

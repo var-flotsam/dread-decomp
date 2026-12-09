@@ -22,7 +22,7 @@ static inline void SetAll_b59a4(void* p, UnkShelmitKey_b59a4* key) {
     if (self->owner) {
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(key), &mask.id, false, -1.0f);
         }
     }

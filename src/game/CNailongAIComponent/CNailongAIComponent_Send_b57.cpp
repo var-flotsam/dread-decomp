@@ -29,7 +29,7 @@ void fn_7100621174(UnkNailongAI_b57a4* self, void* arg) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xa8067db9aac6a143, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }
 }

@@ -346,7 +346,7 @@ void fn_710110e3dc(UnkStartSelf_i* self) {
     owner->vf_0xd0(&pos, true);
     if (void* target = self->owner->field_0x220) {
         value.id = 2;
-        arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        arg.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0x3951592af38cb532, 0xf4061ff25a2163d6, &value, &g_action_blend_time_zero,
                       &g_anim_time_ref_start, &arg);
         fn_7101176a88(reinterpret_cast<UnkActorTarget*>(target), 1);

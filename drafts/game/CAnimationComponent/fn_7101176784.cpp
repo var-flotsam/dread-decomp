@@ -222,7 +222,7 @@ void fn_7101176784(UnkAnimComponent_l176784* self) {
     UnkAnimSourceHolder_l176784* holder = self->owner->field_0x398;
     if (holder && holder->source && holder->source->name.data != &g_string_pool->empty) {
         u64 id = holder->source->name.data->Key();
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         self->Send(id, kMainTrack_l176784, 1, g_action_blend_time_zero, g_anim_time_ref_start, mask);
         self->Reset();
         UnkAnimEffectHolder_l176784* effects = self->owner->effects;

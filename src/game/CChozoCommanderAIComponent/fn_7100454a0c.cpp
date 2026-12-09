@@ -68,7 +68,7 @@ void fn_7100454a0c(UnkAI_7100454a0c* self, bool value) {
     fn_7100199420(node->field_0x138->field_0x78, &g_unk_71016496f8, value);
     const u64* key = value ? &g_unk_7101649700 : &g_unk_7101649708;
     UnkReflTypeIdArg arg;
-    arg.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    arg.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, key, &arg.id, false, -1.0f);
     self->field_0x15cfc = value;
     self->field_0x15d00 = 0.0f;

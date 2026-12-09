@@ -24,7 +24,7 @@ bool fn_710085e7e8(UnkSPBGun_b54* self) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, 0x3b394ca36bf0c209, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                          &g_anim_time_ref_start, &mask);
 }

@@ -100,7 +100,7 @@ void fn_71010f9a58(UnkDisableAI_l0f9a58* self) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         u64 id = base::global::CName("ondisabled").hash;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     }
 

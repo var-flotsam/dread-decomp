@@ -69,7 +69,7 @@ void fn_7100a0b154(UnkWap_la0b154* self) {
         if (fn_710117ae38(animation, GameManagerIdTable().field_0x1db8.data->Key(), false))
             start = &g_anim_time_ref_to_end_fraction;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_action_blend_time_default, start, &mask);
 
         if (UnkWapLink_la0b154* link = self->link) {

@@ -15,7 +15,7 @@
 // mask.
 static inline ActionInsertRequest DefaultRequest_ovb0082() {
     ActionInsertRequest params(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+                               base::global::timeline::AllLayers().bits);
     params.insertFlags.bits = 1;
     return params;
 }

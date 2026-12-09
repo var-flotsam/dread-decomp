@@ -32,7 +32,7 @@ void fn_71003d82c4(UnkAttackBase* self) {
         fn_7100a2b7b8(timeline, reinterpret_cast<const u64*>(&g_unk_71016492c0));
         fn_7100a2b7b8(timeline, reinterpret_cast<const u64*>(&g_unk_71016492d0));
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016492e8), &mask.id, false, -1.0f);
     }
     auto* ai = static_cast<UnkAutsniperAIView_b61a2*>(self->field_0x8->field_0x240);

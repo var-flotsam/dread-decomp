@@ -180,7 +180,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
             UnkTimelineComponent* timeline = self->Owner()->timeline;
             if (timeline && IsAboutZero(self->charge, 0.001f)) {
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_7101648d48, &mask.id, false, -1.0f);
             }
             self->charge += dt / reinterpret_cast<UnkSprTunable_l3041c0*>(&g_unk_71726af060)->chargeTime;
@@ -188,7 +188,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
                 self->charge = 1.0f;
                 if (timeline) {
                     base::reflection::UnkReflTypeIdArg mask;
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &g_unk_7101648d50, &mask.id, false, -1.0f);
                 }
                 fn_7100ed6a10(Sounds(), 0xb, 1);

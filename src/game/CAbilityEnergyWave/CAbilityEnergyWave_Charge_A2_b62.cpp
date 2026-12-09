@@ -28,7 +28,7 @@ void fn_71002fe318(CAbilityComponent* self) {
     if (self->timer >= reinterpret_cast<UnkTunableView_b60a2*>(&g_unk_71726af8b0)->field_0x54) {
         auto* timeline = static_cast<UnkTimelineComponent*>(self->Owner<UnkActor>()->field_0x2e8);
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101648cf8), &mask.id, false, -1.0f);
     }
     self->timer = 0.0f;

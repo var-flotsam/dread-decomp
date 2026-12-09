@@ -3,6 +3,7 @@
 // two copies of its copy constructor (fn_7100c97ae4, fn_7100c97bb4) and the setter of its time
 // (fn_7100c967c8), which snaps to the end, wraps past it and converts to frames (fn_7100b8aff0).
 // Names and layouts are placeholders.
+#include "base/global/timeline/TLayers.h"
 #include "game/CActionInstance.h"
 #include "game/UnkTU1728.h"
 #include "types.h"
@@ -110,22 +111,6 @@ void fn_7100c967c8(UnkActionInstance_ovb0073* self, f32 t) {
 
 void fn_71000684e4(UnkActionTrack_ovb0073* track);  // a track's constructor
 
-// A mask with no bits and one with the low eight, each a guarded static.
-struct UnkActionMask_ovb0073 {
-    u32 bits;
-    UnkActionMask_ovb0073(u32 value) : bits(value) {}
-};
-
-inline const UnkActionMask_ovb0073& NoActionMask_ovb0073() {
-    static UnkActionMask_ovb0073 s_mask(0);
-    return s_mask;
-}
-
-inline const UnkActionMask_ovb0073& AllActionMask_ovb0073() {
-    static UnkActionMask_ovb0073 s_mask(static_cast<u8>(~static_cast<u8>(NoActionMask_ovb0073().bits)));
-    return s_mask;
-}
-
 void fn_7100c95da8(UnkActionInstance_ovb0073* self) {
     self->refs = 0;
     self->vtable = g_unk_7101aa50e0 + 0x10;
@@ -138,7 +123,7 @@ void fn_7100c95da8(UnkActionInstance_ovb0073* self) {
     self->time = 0.0f;
     self->wrapped = 0.0f;
     self->field_0x6c = 0.0f;
-    self->mask = AllActionMask_ovb0073().bits;
+    self->mask = base::global::timeline::AllLayers().bits;
     self->field_0x74 = true;
     self->field_0x75 = true;
     self->field_0x76 = true;

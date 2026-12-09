@@ -61,7 +61,7 @@ s32 fn_7100371808(UnkSetEndAnimAction_l371808* self) {
             const void* desc = self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_player_fraction)
                                                       : static_cast<const void*>(&g_anim_time_ref_start);
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             self->started = CAnimationComponent_SendActionToTrack(animation, hash, track, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
                                           &g_action_blend_time_default, desc, &mask) ||
                             fn_710117ae38(animation, hash, false);

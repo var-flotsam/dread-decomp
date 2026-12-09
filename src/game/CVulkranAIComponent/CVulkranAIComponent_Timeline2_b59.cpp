@@ -35,11 +35,11 @@ static inline void SetAll2_b59a4(UnkVulkranTimeline2_b59a4* self) {
         return;
     base::reflection::UnkReflTypeIdArg mask;
     u64 id = First(self->field_0x146c8);
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     if (self->field_0x146c8->field_0x6e0 == 0) {
         id = Second(self->field_0x146c8);
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     }
 }

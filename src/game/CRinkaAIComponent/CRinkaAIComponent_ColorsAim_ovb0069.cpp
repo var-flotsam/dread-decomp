@@ -143,7 +143,7 @@ void fn_710065e31c(UnkRinkaAimAI_ovb0069* self) {
     *reinterpret_cast<u8*>(&o->aimed) = 1;
     auto* owner2 = reinterpret_cast<UnkRinkaOwner_ovb0069*>(self->owner);
     if (UnkTimelineComponent* timeline = owner2->timeline) {
-        u32 id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        u32 id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164a4a0, &id, false, -1.0f);
     }
 }

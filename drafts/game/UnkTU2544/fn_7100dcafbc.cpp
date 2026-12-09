@@ -460,21 +460,6 @@ struct UnkRushPlayer_b0195 {
     UnkRushPlayerStats_b0195* field_0x1b8;
 };
 
-struct UnkRushStaticZero_b0195 {
-    u32 value;
-    UnkRushStaticZero_b0195() : value(0) {}
-};
-
-inline const UnkRushStaticZero_b0195& UnkRushStaticZero() {
-    static UnkRushStaticZero_b0195 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkRushDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkRushStaticZero().value & 0xff;
-    return s_mask;
-}
-
 struct UnkOwner;
 UnkOwner* fn_7100defcd4(UnkGameManager*);
 extern u64 g_unk_710164bcb0;

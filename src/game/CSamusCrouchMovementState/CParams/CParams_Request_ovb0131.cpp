@@ -17,7 +17,7 @@ struct UnkAirRequest_B71a6;
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_ovb0131() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+                               base::global::timeline::AllLayers().bits);
 }
 
 struct UnkCrouchParamsVtable_ovb0131 {

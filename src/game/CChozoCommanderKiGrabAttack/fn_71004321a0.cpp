@@ -35,12 +35,12 @@ bool fn_71004321a0(UnkKiGrabAttack* self, s32 kind, f32 value) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 10;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     if (!CAnimationComponent_SendActionToTrack(owner_target, owner_hash, track, &mode, &g_action_blend_time_zero, &param, &mask))
         return false;
     base::reflection::UnkReflTypeIdArg mode2;
     mode2.id = 10;
     base::reflection::UnkReflTypeIdArg mask2;
-    mask2.id = UnkAll_SpitSend().value;
+    mask2.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(player_target, player_hash, track, &mode2, &g_action_blend_time_zero, &param, &mask2);
 }

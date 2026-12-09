@@ -55,14 +55,14 @@ bool fn_71004fc9c4(UnkEmmyProtoAI_l4fc9c4* self) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
         UnkTrackStart_l4fc9c4 from(start);
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(character, hash, kTrackKind, &mode, &g_action_blend_time_default, &from, &mask);
     } else {
         u64 hash = base::global::CName("ncu_chasenear-scratchloop_end_turn").hash;
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
         UnkTrackStart_l4fc9c4 from(start);
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(character, hash, kTrackKind, &mode, &g_action_blend_time_default, &from, &mask);
     }
     return true;

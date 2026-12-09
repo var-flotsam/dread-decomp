@@ -87,7 +87,7 @@ void fn_71004f7570(UnkEmmyLabAI_l4f7570* self, bool on) {
     base::reflection::UnkReflTypeIdArg value;
     // Sets the timeline value of `id` to the all-bits mask.
     auto playTimeline = [&](const u64* id) {
-        value.id = UnkAll_SpitSend().value;
+        value.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);
     };
     auto setOutOfRange = [&](bool out) {

@@ -68,7 +68,7 @@ static inline void Play(UnkSamusMovement_l9eaa88* self, const CStrId& action, ba
         void* animation = self->actor->animation;
         u64 key = action.data->Key();
         mode->id = 0;
-        mask->id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        mask->id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_zero, &g_anim_time_ref_start, mask);
     }
 }

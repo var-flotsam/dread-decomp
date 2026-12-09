@@ -39,7 +39,7 @@ start:
     const u64 track = 0xf27c02c5ee576047;
     if (void* cls = self->owner->field_0x220) {
         mode1.id = 0;
-        mask1.id = UnkAll_SpitSend().value;
+        mask1.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, track, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);
     }
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
@@ -47,7 +47,7 @@ start:
         return;
     if (void* cls = player->field_0x220) {
         mode2.id = 0;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, track, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
     }
     if (UnkKraidPlayerPart_b61* part = static_cast<UnkKraidPlayerPart_b61*>(player->field_0x208))

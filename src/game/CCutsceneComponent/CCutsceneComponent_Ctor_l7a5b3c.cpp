@@ -82,7 +82,7 @@ void fn_71007a5b3c(UnkCutsceneComponent_l7a5b3c* self) {
     self->sub.field_0x98 = 0;
     self->sub.field_0xa0 = 0;
     self->sub.field_0xa8 = 0;
-    self->mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+    self->mask = base::global::timeline::AllLayers().bits;
     self->field_0x20c = 0;
     self->field_0x20d = 0;
     self->field_0x20e = 1;

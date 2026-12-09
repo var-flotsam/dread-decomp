@@ -3,6 +3,7 @@
 // and the movement's side, and asks the actor's +0x298 to face away. Names and layouts are placeholders.
 #include <functional>
 
+#include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
@@ -87,19 +88,9 @@ struct UnkScourgeFace_l69bfe8 {
     }
 };
 
-inline const base::reflection::UnkReflZeroWord& ScourgeMaskZero_l69bfe8() {
-    static base::reflection::UnkReflZeroWord s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 ScourgeDefaultMask_l69bfe8() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~ScourgeMaskZero_l69bfe8().value & 0xff;
-    return s_mask;
-}
-
 inline bool PlayTrack_l69bfe8(void* animation, u64 track, UnkReflTypeIdArg* mode, UnkReflTypeIdArg* mask) {
     mode->id = 0;
-    mask->id = ScourgeDefaultMask_l69bfe8();
+    mask->id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, mode, &g_action_blend_time_default,
                                                  &g_anim_time_ref_start, mask);
 }

@@ -75,7 +75,7 @@ static_assert(__builtin_offsetof(UnkChozoCommanderAI_l454b90, field_0x15eb8) == 
 static inline bool SendTrack(void* target, u64 hash, base::reflection::UnkReflTypeIdArg& mode,
                              base::reflection::UnkReflTypeIdArg& mask) {
     mode.id = 2;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 

@@ -225,7 +225,7 @@ struct UnkShinesparkParams_l32b448 {
         kind = 0;
         value = 10.0f;
         field_0x2c = 0;
-        mask = UnkAll_SpitSend().value;
+        mask = base::global::timeline::AllLayers().bits;
         field_0x38 = 3;
         field_0x3c = 0;
         field_0x44 = 0;

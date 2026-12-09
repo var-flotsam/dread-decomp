@@ -67,6 +67,6 @@ bool fn_7100488d30(UnkEventSender* self, s32 kind, f32 value) {
     UnkEventValue v = {0, value != -1.0f ? value : 0.0f};
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg arg;
-    arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    arg.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &v, &arg);
 }

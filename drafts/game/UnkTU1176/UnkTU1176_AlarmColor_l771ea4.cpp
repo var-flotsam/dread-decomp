@@ -102,7 +102,7 @@ inline f32 Clamp(f32 v, f32 lo, f32 hi) {
 // Starts the timeline `id` with every flag set.
 inline void StartTimeline(UnkEvacTimeline_b61* timeline, const u64& id) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(reinterpret_cast<UnkTimelineComponent*>(timeline), &id, &mask.id, false, -1.0f);
 }
 

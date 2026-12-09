@@ -47,7 +47,7 @@ void CScorpiusPoisonousSpitMovementComponent_Update(UnkSpitMovement_b59a4* self,
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             self->field_0x5d9 = true;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a610), &mask.id, false, -1.0f);
         }
     }

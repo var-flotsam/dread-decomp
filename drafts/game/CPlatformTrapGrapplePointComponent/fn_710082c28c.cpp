@@ -50,7 +50,7 @@ void fn_710082c28c(UnkTrapGrapple_l82c28c* self, void* arg, s32 state) {
         const UnkTrapBlend_l82c28c* blend = reinterpret_cast<const UnkTrapBlend_l82c28c*>(&g_anim_time_ref_to_end_fraction);
         u64 kind = blend->kind;
         u32 value = blend->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         request.id = 0x6909d27d2c787fba;
         request.desc[0] = desc0;
         request.desc[1] = desc1;

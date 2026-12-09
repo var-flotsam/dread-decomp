@@ -69,7 +69,7 @@ void fn_7100663780(UnkRockDiverAI_l663780* self, UnkRockDiverHit_l663780* hit) {
     base::reflection::UnkReflTypeIdArg mask;
     if (animation && !fn_710117ae38(animation, 0xb7b132b204e40961ull, false)) {
         mode.id = 0;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xb7b132b204e40961ull, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default,
                       &g_anim_time_ref_start, &mask);
     }

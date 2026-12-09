@@ -66,7 +66,7 @@ void fn_71008bdd84(UnkCommanderLife_l8bdd84* self, bool flag) {
         }
         if (player->animation) {
             mode.id = 2;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(player->animation, 0x84c1d4cbec00fcaaull, 0xf4061ff25a2163d6ull, &mode,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         }
@@ -88,12 +88,12 @@ void fn_71008bdd84(UnkCommanderLife_l8bdd84* self, bool flag) {
     if (animation) {
         if (flag) {
             mode_a.id = 2;
-            mask_a.id = UnkAll_SpitSend().value;
+            mask_a.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x6596032ae6e891b5ull, 0xf4061ff25a2163d6ull, &mode_a,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &mask_a);
         } else {
             mode_b.id = 0;
-            mask_b.id = UnkAll_SpitSend().value;
+            mask_b.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x6596032ae6e891b5ull, 0xf4061ff25a2163d6ull, &mode_b,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &mask_b);
         }

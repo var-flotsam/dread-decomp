@@ -35,9 +35,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflTypeId;
 using base::reflection::UnkReflTypeIdArg;
-using base::reflection::UnkReflTypeIdTag;
 
 extern const u64 g_unk_710164b270 __attribute__((visibility("hidden")));
 
@@ -54,7 +52,7 @@ struct UnkMelee_ovb0041 {
 void fn_71009298c4(UnkMelee_ovb0041* self) {
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
         UnkReflTypeIdArg arg;
-        arg.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+        arg.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164b270, &arg.id, false, -1.0f);
     }
 }

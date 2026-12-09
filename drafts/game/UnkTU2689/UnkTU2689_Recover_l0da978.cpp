@@ -131,7 +131,7 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
             UnkTimelineComponent* timeline = self->owner->timeline;
             if (self->field_0x3a8 && timeline) {
                 u64 id = self->anim->inner->id;
-                alignas(8) u32 mask = UnkAll_SpitSend().value;
+                alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &id, &mask, false, -1.0f);
             }
         }
@@ -147,7 +147,7 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
         if (interrupted) {
             self->quiet_time = 0.0f;
             if (UnkTimelineComponent* timeline = self->owner->timeline) {
-                u32 mask = UnkAll_SpitSend().value;
+                u32 mask = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_710164cf18, &mask, false, -1.0f);
             }
         }

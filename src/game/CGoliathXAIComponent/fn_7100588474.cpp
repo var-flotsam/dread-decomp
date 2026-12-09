@@ -71,7 +71,7 @@ void fn_7100588474(UnkGoliathXAI_l588474* self) {
             base::reflection::UnkReflTypeIdArg value;
             value.id = 0x82;
             base::reflection::UnkReflTypeIdArg arg;
-            arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+            arg.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start, &arg);
         }
     }

@@ -133,7 +133,7 @@ void fn_7100628720(UnkObsyAttack_l628720* self) {
     if (found && progress >= 0.0f) {
         mode.id = 2;
         send = {0, progress};
-        mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, found->info->hash ? reinterpret_cast<u64>(found->info->hash) : 0, track, &mode,
                                               &g_action_blend_time_zero, &send, &mask);
     }

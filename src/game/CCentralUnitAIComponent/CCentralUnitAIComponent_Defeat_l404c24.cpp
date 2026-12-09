@@ -184,7 +184,7 @@ send:
                 void* animation = o->animation;
                 u64 action = life->DeathAction(o)->data->Key();
                 mode.id = 0;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, action, 0xcf7107181622cb23, &mode, &g_action_blend_time_default,
                                                       &g_anim_time_ref_start, &mask);
             }

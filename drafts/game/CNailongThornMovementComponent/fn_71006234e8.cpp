@@ -138,7 +138,7 @@ bool fn_71006234e8(UnkThornMovement_l6234e8* self, UnkActor* other, void* a2, vo
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
         base::global::CName name("onimpact");
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &name.hash, &mask.id, false, -1.0f);
     }
     return fn_7100ac4ec0(reinterpret_cast<UnkObj*>(self), other, a2, a3, info, a5);

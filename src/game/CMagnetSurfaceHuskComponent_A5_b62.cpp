@@ -51,7 +51,7 @@ u32 fn_7100925698(UnkMagnetSurfaceHusk_A5_b62* self) {
                 self->field_0x50 = false;
                 fn_7100a2b7b8(timeline, &g_unk_710164b258);
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_710164b260, &mask.id, false, -1.0f);
             }
         }

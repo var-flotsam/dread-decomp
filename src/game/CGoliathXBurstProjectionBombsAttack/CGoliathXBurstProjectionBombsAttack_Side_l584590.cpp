@@ -60,7 +60,7 @@ void fn_7100584590(UnkBombsAttack_l584590* self) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         const u64* id = self->front ? &g_unk_710164a000 : &g_unk_710164a008;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
     }
 }

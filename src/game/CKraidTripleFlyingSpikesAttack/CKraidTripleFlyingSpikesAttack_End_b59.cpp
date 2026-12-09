@@ -40,11 +40,11 @@ void fn_71005f7d60(UnkKraidSpikesAttack_b59a4* self) {
         fn_71005ff8f0(ai);
     self->field_0x30 = 0;
     if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
-        first.id = UnkAll_SpitSend().value;
+        first.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a1e0), &first.id, false, -1.0f);
     }
     if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
-        second.id = UnkAll_SpitSend().value;
+        second.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a1e8), &second.id, false, -1.0f);
     }
 }

@@ -95,7 +95,7 @@ u32 fn_7100471d48(UnkRobotSoldierAI_l471d48* self, UnkRobotSoldierMessage_l471d4
             base::reflection::UnkReflTypeIdArg arg;
             CVector3D angles;
             value.id = 1;
-            arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+            arg.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, 0x9b214780df6c8f00, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &arg);
             UnkRobotSoldierOwner_l471d48* o = self->owner;
@@ -118,7 +118,7 @@ u32 fn_7100471d48(UnkRobotSoldierAI_l471d48* self, UnkRobotSoldierMessage_l471d4
         self->hit = true;
         if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
             base::reflection::UnkReflTypeIdArg arg;
-            arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+            arg.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016497e8), &arg.id, false, -1.0f);
         }
     }

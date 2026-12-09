@@ -1,10 +1,10 @@
 // CHyperBeamBlockLifeComponent's unit (tools/tu_map.py unit 1378): fn_71008df930 starts the block's
 // destruction. When the owner (+0x30) has a timeline (+0x2e8) it is sent the id g_unk_710164b158
-// with the default mask (the guarded statics g_unk_7101d57cb8 and g_unk_7101d57cc8, as in
-// CMagmaKraidPistonPlatformComponent_Link_ovb0126.cpp), and the component's listener (+0x3a0) is
-// moved onto the timeline (fn_7100a2d4d0 detaches it, fn_710082efe8 hands out the timeline's link,
-// fn_7100a2d4c8 attaches it) to call fn_71008dfe04. Then the owner's action switcher
+// with the mask of all timeline layers (base/global/timeline/TLayers.h), and the component's listener
+// (+0x3a0) is moved onto the timeline (fn_7100a2d4d0 detaches it, fn_710082efe8 hands out the timeline's
+// link, fn_7100a2d4c8 attaches it) to call fn_71008dfe04. Then the owner's action switcher
 // (fn_71002b3b84) gets the hash 0xa6a4b8f65b760be7. Returns 0. Names and layouts are placeholders.
+#include "base/global/timeline/TLayers.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
@@ -12,21 +12,6 @@
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkHyperStaticZero_ovb0134 {
-    u32 value;
-    UnkHyperStaticZero_ovb0134() : value(0) {}
-};
-
-inline const UnkHyperStaticZero_ovb0134& UnkHyperStaticZero() {
-    static UnkHyperStaticZero_ovb0134 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkHyperDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkHyperStaticZero().value & 0xff;
-    return s_mask;
-}
 
 extern u64 g_unk_710164b158;  // the timeline id
 
@@ -55,7 +40,7 @@ struct UnkHyperBeamBlockLife_ovb0134 {
 
 u32 fn_71008df930(UnkHyperBeamBlockLife_ovb0134* self) {
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
-        alignas(8) u32 value = UnkHyperDefaultMask();
+        alignas(8) u32 value = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164b158, &value, false, -1.0f);
         UnkHyperListener_ovb0134* listener = &self->listener;
         listener->context = self;

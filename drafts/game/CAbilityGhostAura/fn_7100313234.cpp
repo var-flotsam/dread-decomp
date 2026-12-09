@@ -65,7 +65,7 @@ void fn_7100313234(UnkGhostAura_l313234* self, u32 event) {
         if (fn_7100a2be94(timeline, &g_unk_7101648d88))
             fn_7100a2b7b8(timeline, &g_unk_7101648d88);
         fn_7100a2b7b8(timeline, &g_unk_7101648d90);
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101648d98, &mask.id, false, -1.0f);
     }
 
@@ -126,7 +126,7 @@ void fn_7100313234(UnkGhostAura_l313234* self, u32 event) {
     if (clear_id != kNoId)
         fn_7100a2b7b8(timeline, &clear_id);
     if (set_id != kNoId) {
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &set_id, &mask.id, false, -1.0f);
     }
 }

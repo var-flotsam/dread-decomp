@@ -247,7 +247,7 @@ u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) 
         return result;
     auto play = [timeline](const u64* id) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
     };
     if (IsMask(fn_7100864018(self->owner->collision, event->collider))) {

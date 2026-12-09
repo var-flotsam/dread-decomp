@@ -93,7 +93,7 @@ void fn_7100aa6c2c(UnkWaterPlatform_laa6c2c* self, CBlackboard* blackboard) {
         // The mode is a plain 4-byte value here (the original's slot has the flag above right after it).
         u32 mode = 2;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0x9923746b468b51e5, 0x94b6e812cbf3fb75, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode), &g_action_blend_time_zero, &g_anim_time_ref_start,
                       &mask);
         StartCurve(self, 0.5f);

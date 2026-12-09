@@ -75,12 +75,12 @@ void fn_7100a2cddc(UnkTimelineComponent* self, const UnkTimelineId_ovb0089* a, c
             fn_7100066630(&hash, &joined);
         }
         if (fn_7100a2c13c(self, &hash)) {
-            u32 mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+            u32 mask = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(self, &hash, &mask, unique, delay);
             return;
         }
     }
     u64 key = a->Hash();
-    u32 mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+    u32 mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(self, &key, &mask, unique, delay);
 }

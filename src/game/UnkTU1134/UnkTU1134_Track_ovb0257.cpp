@@ -2,8 +2,10 @@
 // ends a track action: the owner (+0x18) is told, the player at +0x28 is asked to stop and released, the
 // name is reset to the global empty id and the list at +0xb0 is cleared. fn_710070d188 is its
 // constructor: empty links and name, the member at +0x38 and the list at +0xb0 initialised, the start time
-// cleared and the default masks (guarded statics) at +0x16c and +0x170. Names and layouts are placeholders.
+// cleared and the default masks (guarded statics) at +0x16c (all timeline layers) and +0x170. Names and layouts
+// are placeholders.
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "game/CActionInstance.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1134.h"
@@ -140,21 +142,6 @@ void fn_710070d5dc(UnkTU1134_b257a* self) {
     self->field_0x164 = 1.0f;
 }
 
-struct UnkMaskZero8_b257a {
-    u32 value;
-    UnkMaskZero8_b257a() : value(0) {}
-};
-
-inline const UnkMaskZero8_b257a& UnkMaskZero8() {
-    static UnkMaskZero8_b257a s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkMask1_b257a() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = u8(~UnkMaskZero8().value);
-    return s_mask;
-}
-
 struct UnkMaskZero32_b257a {
     u32 value;
     UnkMaskZero32_b257a() : value(0) {}
@@ -185,7 +172,7 @@ __attribute__((flatten)) void fn_710070d188(UnkTU1134_b257a* self) {
     fn_710002f4e4(self->field_0xb0);
     self->field_0x160 = 0.0f;
     self->field_0x164 = 1.0f;
-    self->field_0x16c = UnkMask1_b257a();
+    self->field_0x16c = base::global::timeline::AllLayers().bits;
     self->field_0x170 = UnkMask2_b257a();
     self->field_0x174 = 1;
 }

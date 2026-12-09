@@ -92,7 +92,7 @@ using base::reflection::UnkReflTypeIdArg;
 // Sends a request with mode 0 and the all-bits mask through the caller's slots.
 static inline void Send(void* animation, u64 hash, u64 kind, UnkReflTypeIdArg* mode, UnkReflTypeIdArg* mask) {
     mode->id = 0;
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, kind, mode, &g_action_blend_time_default, &g_anim_time_ref_start, mask);
 }
 

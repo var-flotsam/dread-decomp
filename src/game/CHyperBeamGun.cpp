@@ -27,8 +27,6 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 using base::math::CVector3D;
-using base::reflection::UnkReflTypeId;
-using base::reflection::UnkReflTypeIdTag;
 
 // A handle on a sound: the reference and the serial it was taken with; the sound is gone once the
 // reference's serial differs (or the handle's is -1).
@@ -150,7 +148,7 @@ extern base::global::CFilePathStrId g_unk_71727265a0 __attribute__((visibility("
 // Sets the timeline value `id` (with the type id, after a delay of -1).
 static inline void SendTimelineId(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg arg;
-    arg.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    arg.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &arg.id, false, -1.0f);
 }
 
@@ -176,7 +174,7 @@ void fn_71008449ec(UnkHyperBeamGun* self, bool charged, bool cancelled) {
             !fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0xc5ab5dad085632f3ull, false)) {
             void* target = self->owner->field_0x220;
             value.id = 0;
-            type_id.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+            type_id.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, 0x90b0b24b6a6a9e1dull, 0xf4061ff25a2163d6ull, &value, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &type_id);
         }

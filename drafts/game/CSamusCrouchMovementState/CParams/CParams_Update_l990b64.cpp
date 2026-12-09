@@ -78,7 +78,7 @@ void fn_7100990b64(UnkCrouchParams_l990b64* self) {
         u64 id = PartHash_l990b64(0xcb0);
     ActionBlendTime time = ActionInsertRequest::DefaultTime();
     AnimTimeRef start = ActionInsertRequest::DefaultStart();
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     ActionInsertRequest req(id, time, start, 0, mask);
     fn_71009e8218(reinterpret_cast<UnkMove_b152*>(move), reinterpret_cast<const UnkRequest_7101176ea8*>(&req), true);
     }

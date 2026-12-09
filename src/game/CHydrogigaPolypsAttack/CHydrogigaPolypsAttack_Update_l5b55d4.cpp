@@ -32,7 +32,7 @@ using base::reflection::UnkReflTypeIdArg;
 // Sends `action` on the polyps track with mode 1 and the all-bits mask, through the caller's slots.
 static inline void SendAction(void* animation, u64 action, UnkReflTypeIdArg* mode, UnkReflTypeIdArg* mask) {
     mode->id = 1;
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, 0xf8d7c7585050c061, action, mode, &g_action_blend_time_default,
                                           &g_anim_time_ref_start, mask);
 }

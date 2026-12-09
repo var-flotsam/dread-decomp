@@ -58,12 +58,12 @@ void fn_7100875ed0(UnkSwitcher_l875ed0* self, bool on, bool notify) {
         if (self->owner->field_0x1f0)
             self->owner->animation->field_0x2c8 = 1;
         notify_mode.id = 0;
-        notify_mask.id = UnkAll_SpitSend().value;
+        notify_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(self->owner->animation, action->hash, kind, &notify_mode, &g_action_blend_time_default,
                       &g_anim_time_ref_end, &notify_mask);
     } else {
         mode.id = 0;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(self->owner->animation, action->hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
     }

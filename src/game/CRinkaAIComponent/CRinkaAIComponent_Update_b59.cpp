@@ -28,7 +28,7 @@ void fn_710065e014(UnkRinkaAI_b59a4* self, void* arg) {
         fn_71007c21e8(p, p + 0x40, nullptr);
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a498), &mask.id, false, -1.0f);
     }
 }

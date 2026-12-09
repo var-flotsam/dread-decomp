@@ -105,7 +105,7 @@ void fn_71010665e8(UnkCutsceneEntry_l0665e8* self, UnkCutscenePlayer_l0665e8* pl
         u64 key = self->node->holder->hash;
         void* action = fn_7100b8c61c(player->actions, &key, &g_unk_710164c370);
         alignas(8) u32 flags = 2;
-        alignas(8) u32 mask = UnkAll_SpitSend().value;
+        alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrackByHash(animation, action, -1, 0xf4061ff25a2163d6, flags,
                                                     g_action_blend_time_default, g_anim_time_ref_start, mask);
     }

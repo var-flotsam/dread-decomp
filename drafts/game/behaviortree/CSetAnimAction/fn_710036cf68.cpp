@@ -70,7 +70,7 @@ inline s32 RandomIn_l36cf68(s32 min, s32 max) {
 // Sets the timeline's value for an id to the all-flags mask, now.
 inline void SetAll_l36cf68(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 

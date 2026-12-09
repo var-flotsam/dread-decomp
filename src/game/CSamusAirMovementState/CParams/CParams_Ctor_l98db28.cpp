@@ -23,7 +23,7 @@ static_assert(sizeof(UnkAirMessage_l98db28) == 0x48, "layout");
 void fn_710098db28(UnkAirMessage_l98db28* self) {
     self->vtable = &g_unk_7101a22cb8[2];
     new (&self->request) ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                             UnkAll_SpitSend().value);
+                                             base::global::timeline::AllLayers().bits);
     self->kind = 3;
     self->field_0x3c = 0;
     self->field_0x44 = 0;

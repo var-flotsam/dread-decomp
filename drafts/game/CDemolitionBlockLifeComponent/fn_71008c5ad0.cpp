@@ -342,7 +342,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
             u64 hash = 0xc567047b7a4bf0cf;
             if (fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(hash), nullptr)) {
                 mode.id = 0;
-                mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_end,
                               &mask);
             }

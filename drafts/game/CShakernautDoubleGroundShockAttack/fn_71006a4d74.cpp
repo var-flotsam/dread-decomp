@@ -37,7 +37,7 @@ void fn_71006a4d74(UnkShockAttack_l6a4d74* self, const CStrId* id, bool plain) {
         plain_target = self->target;
         plain_hash = id->data->Key();
         plain_mode.id = 2;
-        plain_mask.id = UnkAll_SpitSend().value;
+        plain_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(plain_target, plain_hash, 0xf4061ff25a2163d6ull, &plain_mode, &g_action_blend_time_default,
                       &g_anim_time_ref_start, &plain_mask);
         break;
@@ -54,7 +54,7 @@ void fn_71006a4d74(UnkShockAttack_l6a4d74* self, const CStrId* id, bool plain) {
         void* target = self->target;
         u64 hash = key;
         mode.id = 2;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
         break;

@@ -75,7 +75,7 @@ void fn_71005fd5cc(UnkKraidMouthAI_b63a4* self, f32 dt) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(cls, 0xdec1d0efc9e2415f, 0x9317bfcf28edee2b, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
         }

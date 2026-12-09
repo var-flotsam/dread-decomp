@@ -1,6 +1,7 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): the charge step of the shot. The charge's progress
 // (timer over duration) grows one effect part and fades another, sets the charge sound's pitch and volume, fires
 // a timeline event past 80% and, once full, enters state 2 and flags the AI. Names and layouts are placeholders.
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFXComponent.h"
@@ -28,21 +29,6 @@ base::snd::SoundHandle fn_7100d7c590(UnkEntityWithSound* self, void* a);
 extern u8 g_unk_71726bf830[] __attribute__((visibility("hidden")));
 // The timeline event sent past 80% of the charge.
 extern const u64 g_unk_71016492a0;
-
-struct UnkSniperStaticZero_l3d6348 {
-    u32 value;
-    UnkSniperStaticZero_l3d6348() : value(0) {}
-};
-
-inline const UnkSniperStaticZero_l3d6348& UnkSniperStaticZero() {
-    static UnkSniperStaticZero_l3d6348 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkSniperDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkSniperStaticZero().value & 0xff;
-    return s_mask;
-}
 
 struct UnkSniperPart_l3d6348 {
     u8 pad_0x0[0xb];
@@ -148,7 +134,7 @@ void fn_71003d6348(UnkSniperShootAttack_l3d6348* self, f32 dt) {
     self->timer += dt;
     f32 now = self->timer / self->params->duration;
     if (progress < 0.8f && now > 0.8f) {
-        u32 mask = UnkSniperDefaultMask();
+        u32 mask = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_71016492a0, &mask, false, -1.0f);
     }
     if (self->timer >= self->params->duration) {

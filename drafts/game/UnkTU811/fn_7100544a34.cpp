@@ -111,7 +111,7 @@ static inline void SetChaseLayers(UnkEmmyAI_l544a34* self, const CStrId& current
         if (UnkTimelineComponent* timeline = self->entity->timeline) {
             u64 id = 0xe2bddc93bcc7c84aull;
             if (fn_7100a2c13c(timeline, &id)) {
-                u32 mask = UnkAll_SpitSend().value;
+                u32 mask = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(self->entity->timeline, &id, &mask, false, -1.0f);
             }
         }

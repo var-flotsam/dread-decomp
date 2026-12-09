@@ -42,14 +42,14 @@ armed:
         const u64* key = reinterpret_cast<const u64*>(&g_unk_710164a2d0);
         if (timeline && fn_7100a2c13c(timeline, key)) {
             auto* t = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
-            mask_default.id = UnkAll_SpitSend().value;
+            mask_default.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(t, key, &mask_default.id, false, -1.0f);
         }
     } else {
         const u64* key = reinterpret_cast<const u64*>(&g_unk_710164a2d8);
         if (timeline && fn_7100a2c13c(timeline, key)) {
             auto* t = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
-            mask_own.id = UnkAll_SpitSend().value;
+            mask_own.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(t, key, &mask_own.id, false, -1.0f);
         }
     }

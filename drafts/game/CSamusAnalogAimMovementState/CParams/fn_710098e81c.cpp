@@ -35,7 +35,7 @@ struct UnkMoveTransition_ovb0004 {
     UnkMoveTransition_ovb0004()
         : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
                                     g_anim_time_ref_start,
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
 
@@ -81,7 +81,7 @@ struct UnkTrackParams_ovb0021 {
     __attribute__((always_inline)) UnkTrackParams_ovb0021()
         : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_action_blend_time_default),
                                  reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_anim_time_ref_start),
-                                 base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
+                                 base::global::timeline::AllLayers().bits) {}
 };
 
 struct UnkTrackMovement_ovb0021;

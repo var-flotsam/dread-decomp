@@ -44,6 +44,6 @@ void CCharClassPlayPlayerTimelineEvent_PlayTimelineOnPlayer(UnkPlayPlayerTimelin
     }
     base::reflection::UnkReflTypeIdArg mask;
     u64 key = self->timeline->Key();
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
 }

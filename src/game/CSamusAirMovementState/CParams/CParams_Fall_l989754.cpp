@@ -56,7 +56,7 @@ void fn_7100989754(UnkAirState_l989754* self) {
     UnkAnimationComponent* animation = self->owner->animation;
 
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
 
     UnkTrackQuery query;
     if (!IsNearZero(self->params->speed_x))

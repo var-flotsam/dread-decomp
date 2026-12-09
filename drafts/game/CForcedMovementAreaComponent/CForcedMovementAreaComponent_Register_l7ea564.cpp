@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "game/CAutoolAIComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkTimelineCalls.h"
@@ -25,30 +26,6 @@ struct UnkFmaActor_a564;
 void fn_71007eaa40(UnkFmaSelf_a564* self, UnkFmaActor_a564* actor);
 
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164ab60;
-
-// The all-bits mask of the request, built once behind two guards (its flag value, then the mask).
-extern u32 g_unk_7101d57cb8;
-extern u64 g_unk_7101d57cc0;
-extern u8 g_unk_7101d57cc8;
-extern u64 g_unk_7101d57cd0;
-extern "C" int __cxa_guard_acquire(u64*);
-extern "C" void __cxa_guard_release(u64*);
-
-static inline u32 RequestMask() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cc0), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_7101d57cc0)) {
-            if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cd0), __ATOMIC_ACQUIRE) & 1), 0)) {
-                if (__cxa_guard_acquire(&g_unk_7101d57cd0)) {
-                    *reinterpret_cast<u32*>(&g_unk_7101d57cc8) = 0;
-                    __cxa_guard_release(&g_unk_7101d57cd0);
-                }
-            }
-            g_unk_7101d57cb8 = (u8)~g_unk_7101d57cc8;
-            __cxa_guard_release(&g_unk_7101d57cc0);
-        }
-    }
-    return g_unk_7101d57cb8;
-}
 
 using UnkHandleVec_a564 = base::global::CRntVector<WeakHandle*>;
 
@@ -182,7 +159,7 @@ void fn_71007ea564(UnkFmaSelf_a564* self, UnkWeakTarget* object, UnkFmaActor_a56
         UnkHandleVec_a564* end = &table.records[n];
         record = n ? end - 1 : end;
         if (auto* timeline = reinterpret_cast<UnkTimelineComponent*>(fn_71003c6c3c(self->owner))) {
-            u32 mask = RequestMask();
+            u32 mask = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_710164ab60, &mask, false, -1.0f);
         }
     }

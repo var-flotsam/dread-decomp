@@ -49,7 +49,7 @@ void fn_7100466fd8(UnkCannonShotAttack_l466fd8* self) {
     void* restart = self->owner->field_0x220;
     base::reflection::UnkReflTypeIdArg mode, mask, mode2;
     mode.id = 2;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(restart, 0x285ddb446d6f5b9a, track, &mode, &g_action_blend_time_zero,
                                           &g_anim_time_ref_start, &mask);
     UnkTrackAction* action = fn_710070d500(CAnimationComponent_FindTrackByNameHash(self->owner->field_0x220, track));
@@ -64,6 +64,6 @@ void fn_7100466fd8(UnkCannonShotAttack_l466fd8* self) {
     mode2.id = 2;
     AnimTimeRef at = {kAnimTimeAbsolute, kAnimTimeFrames, time};
     base::reflection::UnkReflTypeIdArg mask2;
-    mask2.id = UnkAll_SpitSend().value;
+    mask2.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, track, &mode2, &g_action_blend_time_zero, &at, &mask2);
 }

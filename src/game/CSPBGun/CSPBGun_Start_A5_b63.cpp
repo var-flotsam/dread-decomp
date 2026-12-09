@@ -56,7 +56,7 @@ bool fn_710085e504(UnkSPBGun_A5_b63* self) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         u64 key = 0xef56c664609e1641ull;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
     }
     self->field_0x18e8 = !fn_710085e7e8(self);

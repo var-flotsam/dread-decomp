@@ -109,7 +109,7 @@ static inline bool InitAcidball(UnkSlugger_l6c5dfc* self) {
     {
         mode.id = 2;
         UnkSlugBits desc(value);
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         if (CAnimationComponent_SendActionToTrack(animation, notification, track, &mode, &g_action_blend_time_zero, &desc,
                                                   &mask)) {
             UnkTrackAction* action = fn_710070d500(CAnimationComponent_FindTrackByNameHash(animation, track));
@@ -127,7 +127,7 @@ static inline bool InitAcidball(UnkSlugger_l6c5dfc* self) {
         u64 hash = slot->ref->hash;
         mode2.id = 2;
         UnkSlugFloat desc(progress);
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, track, &mode2, &g_action_blend_time_zero, &desc, &mask2);
     }
     if (!aimed)

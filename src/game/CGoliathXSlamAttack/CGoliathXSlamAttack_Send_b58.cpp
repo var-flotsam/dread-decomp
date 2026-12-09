@@ -66,7 +66,7 @@ void fn_7100586a30(UnkGoliathXSlamAttack_b58a3* self) {
         base::reflection::UnkReflTypeIdArg mask;
         u64 hash = Hash_b58a3(id);
         mode = 1;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
                       &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }
@@ -78,7 +78,7 @@ send_given:
     {
         u64 hash2 = Hash_b58a3(*self->field_0x70->vf_0x18(self->owner));
         mode2.id = 1;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash2, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
     }
 }

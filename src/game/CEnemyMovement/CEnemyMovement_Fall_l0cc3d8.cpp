@@ -96,7 +96,7 @@ void fn_71010cc3d8(UnkEnemyMovement_l0cc3d8* self) {
         return;
 
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
     request.action = GameManagerIdTable().field_0xfd0.data->Key();
     request.insertFlags.bits |= 1;
 

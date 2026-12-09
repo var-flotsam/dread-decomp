@@ -111,13 +111,13 @@ void fn_7100a2c798(UnkTimelineComp_la2c798* self, UnkTimelineMessage_la2c798* ms
         id = named->id;
         if (id != (u64)-1) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
         }
         break;
     case 1:
         base::reflection::UnkReflTypeIdArg value;
-        value.id = UnkAll_SpitSend().value;
+        value.id = base::global::timeline::AllLayers().bits;
         fn_7100a2b9a8(reinterpret_cast<UnkTimelineRandom_ovb0089*>(self), &value.id);
         break;
     case 2:

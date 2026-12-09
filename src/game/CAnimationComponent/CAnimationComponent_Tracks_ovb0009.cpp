@@ -126,7 +126,7 @@ struct UnkAnimRequest {
 
     UnkAnimRequest()
         : action(nullptr), flags(0), time(DefaultTime()), start(DefaultStart()), idx(-1),
-          mask(UnkAll_SpitSend().value) {}
+          mask(base::global::timeline::AllLayers().bits) {}
 };
 
 bool CanAnimationTrackAcceptRequest(UnkTrack* track, UnkAnimRequest* request);
@@ -230,7 +230,7 @@ s32 CAnimationComponent_ScriptSendNamedActionToMainTrack(UnkAnimationComponent* 
     u32 mode = flag;
     u64 id;
     fn_710006663c(&id, name);
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     SendAction(self, id, kMainTrack, mode, g_action_blend_time_default, DefaultStart(), mask);
     return 0;
 }
@@ -244,7 +244,7 @@ void CAnimationComponent_ResendActionsToAllTracks(UnkAnimationComponent* self, b
         void* r = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(self), reinterpret_cast<void*>(TrackName(track)));
         fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, track, 0x21,
                       ActionBlendTime{kNoBoneMask, Seconds(time)}, sync ? SyncStart() : DefaultStart(),
-                      UnkAll_SpitSend().value);
+                      base::global::timeline::AllLayers().bits);
     }
 }
 
@@ -258,7 +258,7 @@ void fn_7101178b00(UnkAnimationComponent* self, bool sync, f32 time) {
             continue;
         fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, track, 0x21,
                       ActionBlendTime{kNoBoneMask, Seconds(time)}, sync ? SyncStart() : DefaultStart(),
-                      UnkAll_SpitSend().value);
+                      base::global::timeline::AllLayers().bits);
     }
 }
 

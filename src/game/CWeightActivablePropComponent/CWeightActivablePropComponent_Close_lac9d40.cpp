@@ -66,16 +66,16 @@ start:
         return;
     if (fn_710024fb2c(reinterpret_cast<UnkActivatable_b48*>(self))) {
         active_mode.id = 1;
-        active_mask.id = UnkAll_SpitSend().value;
+        active_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, id, kind, &active_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &active_mask);
     } else if (action->state == 2) {
         id = action->next;
         next_mode.id = 1;
-        next_mask.id = UnkAll_SpitSend().value;
+        next_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, id, kind, &next_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &next_mask);
     } else {
         idle_mode.id = 1;
-        idle_mask.id = UnkAll_SpitSend().value;
+        idle_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, id, kind, &idle_mode, &g_action_blend_time_default, &g_anim_time_ref_end, &idle_mask);
     }
 }

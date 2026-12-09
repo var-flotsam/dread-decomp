@@ -91,7 +91,7 @@ u32 CPowerUpLifeComponent_OpenAndReleaseLinkedEntity(UnkPowerUpLife_A5_b63* self
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
         u64 key = StringCrc64("onimpact", 8);
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
     } else {
         fn_7100d7b054(self->owner, 0.06f);

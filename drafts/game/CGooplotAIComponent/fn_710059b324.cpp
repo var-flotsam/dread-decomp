@@ -130,12 +130,12 @@ void fn_710059b324(UnkGooplotAI_l59b324* self) {
         if (!finished) {
             if (self->field_0x14870) {
                 mode_a.id = 0;
-                mask_a.id = UnkAll_SpitSend().value;
+                mask_a.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, 0xf01ae707797ad5a8ull, 0xf4061ff25a2163d6ull, &mode_a,
                                                       &g_action_blend_time_default, &g_anim_time_ref_start, &mask_a);
             } else {
                 mode_b.id = 0;
-                mask_b.id = UnkAll_SpitSend().value;
+                mask_b.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, 0x57283d1470fff249ull, 0xf4061ff25a2163d6ull, &mode_b,
                                                       &g_action_blend_time_default, &g_anim_time_ref_start, &mask_b);
             }

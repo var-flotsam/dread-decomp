@@ -168,7 +168,7 @@ void fn_710045c17c(UnkSentenceSphere_l45c17c* self, f32 dt) {
             self->spawned = true;
             {
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_7101649750, &mask.id, false, -1.0f);
             }
             fn_7100861148(collision);

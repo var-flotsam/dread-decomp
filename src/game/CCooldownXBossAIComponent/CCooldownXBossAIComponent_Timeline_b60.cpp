@@ -26,7 +26,7 @@ void fn_71004d3f44(UnkCooldownXBossTimeline_b60a2* self) {
     auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
     if (timeline && !fn_7100a2be94(timeline, key)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
     }
 }

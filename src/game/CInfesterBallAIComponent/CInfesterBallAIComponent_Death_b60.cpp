@@ -63,7 +63,7 @@ void fn_71005d0530(UnkInfesterBallDeathAI_b60* self) {
     self->dead = true;
     UnkInfesterBallOwner_b60* owner = self->owner;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8)) {
-        mask1.id = UnkAll_SpitSend().value;
+        mask1.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a120), &mask1.id, false, -1.0f);
         owner = self->owner;
     }
@@ -71,7 +71,7 @@ void fn_71005d0530(UnkInfesterBallDeathAI_b60* self) {
         u64 hash = StringCrc64("death", 5);
 
         mode.id = 0;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
         owner = self->owner;
     }

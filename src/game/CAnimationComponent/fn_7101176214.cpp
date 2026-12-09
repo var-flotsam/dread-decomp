@@ -151,11 +151,11 @@ void fn_7101176214(UnkAnimComponent_l176214* self) {
     if (!IsEmpty(char_class->start_action))
         requested = SendAction(self, char_class->start_action.data->Key(), kMainTrack, 1, DefaultTime(),
                                AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, initial_frame},
-                               UnkAll_SpitSend().value);
+                               base::global::timeline::AllLayers().bits);
     else
         requested = SendAction(self, self->action_0x2b8.data->Key(), kMainTrack, 1, DefaultTime(),
                                AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, initial_frame},
-                               UnkAll_SpitSend().value);
+                               base::global::timeline::AllLayers().bits);
     if (requested) {
         if (UnkAnimOwnerPart_l176214* part = self->owner->field_0x218)
             part->field_0x1c09 = false;

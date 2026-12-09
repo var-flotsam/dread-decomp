@@ -128,7 +128,7 @@ bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const u8* request) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 2;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero,
                                               &g_anim_time_ref_start, &mask);
         self->move->vtable[0x380 / 8](self->move);
@@ -172,7 +172,7 @@ bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const u8* request) {
     req.desc_b = b->value;
     req.desc_b_value = b->extra;
     req.mode = 1;
-    req.mask = UnkAll_SpitSend().value;
+    req.mask = base::global::timeline::AllLayers().bits;
     fn_71009e8218(move, &req, false);
     self->move->vtable[0x380 / 8](self->move);
     return true;

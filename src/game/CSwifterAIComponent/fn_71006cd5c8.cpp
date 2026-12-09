@@ -117,7 +117,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
         blend.time.value = 0.6f;
         start.value = delay;
         blend.time.unit = kAnimTimeSeconds;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode, &blend, &start, &mask);
     }
     UnkDirParams_l6cd5c8 params;

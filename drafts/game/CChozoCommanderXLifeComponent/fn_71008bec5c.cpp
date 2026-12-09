@@ -176,7 +176,7 @@ u32 fn_71008bec5c(UnkCommanderLife_l8bec5c* self, UnkEvent_l8bec5c* event) {
         if (player->animation)
             {
                 mode.id = 2;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(player->animation, 0xa2a1952d1a83a040, 0xf4061ff25a2163d6, &mode,
                                                       &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
             }

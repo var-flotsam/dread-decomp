@@ -11,7 +11,7 @@
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_l9968ec() {
     return ActionInsertRequest(-1, ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(), 0,
-                               UnkAll_SpitSend().value);
+                               base::global::timeline::AllLayers().bits);
 }
 
 // A 64-bit word at a 4-byte aligned offset.

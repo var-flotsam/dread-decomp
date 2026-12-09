@@ -107,7 +107,7 @@ static inline void SetPosition_l8a6730(UnkBeamBoxOwner_l8a6730* owner, const Unk
 // Sets an id on a timeline, with every flag.
 static inline void SetId_l8a6730(UnkTimelineComponent* timeline, const u64* id,
                                  base::reflection::UnkReflTypeIdArg& mask) {
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 
@@ -137,7 +137,7 @@ void fn_71008a6730(UnkBeamBox_l8a6730* self) {
         void* holder = owner->field_0x220;
         if (holder && self->track.data != &g_string_pool->empty) {
             mode.id = 0;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(holder, self->track.data->Key(), 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_end, &mask);
         } else {

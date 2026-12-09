@@ -48,7 +48,7 @@ static inline bool Send_b56a3(UnkAnimationComponent* target, u64 hash) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, 0xbb2ee0d16add63b8, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 

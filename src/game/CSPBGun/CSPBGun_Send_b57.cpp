@@ -59,11 +59,11 @@ void fn_710085e918(UnkSPBGun_b57* self) {
     void* target = self->owner->field_0x220;
     if (target && self->vf_0x60()) {
         mode.id = 0;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0x33b8f5dce9971029, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                       &g_anim_time_ref_start, &mask);
         mode2.id = 0x80;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0x94a143a64e136055, 0x5d523009b8f43e5f, &mode2, &g_action_blend_time_default,
                       &g_anim_time_ref_end, &mask2);
     }

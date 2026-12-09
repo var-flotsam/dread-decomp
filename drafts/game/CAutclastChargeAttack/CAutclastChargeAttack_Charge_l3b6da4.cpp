@@ -69,7 +69,7 @@ void fn_71003b6da4(UnkAutclastChargeAttack_l3b6da4* self, s32 side, void* target
     CVector2D point = {self->points[side].x, self->points[side].y};
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->timeline)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649230), &mask.id, false, -1.0f);
     }
 

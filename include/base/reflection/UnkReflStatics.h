@@ -7,6 +7,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/PropertyBlackboardIds.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -143,27 +144,6 @@ bool refl_InitPropertyBlackboardIds(PropertyBlackboardIds* self, const base::glo
     return true;
 }
 
-// A u32 id per type T, set once from another weak static: a zeroed word read back as a byte
-// and inverted. Copies across many TUs share one pair of statics.
-struct UnkReflZeroWord {
-    u32 value;
-    UnkReflZeroWord() : value(0) {}
-};
-
-template <class T>
-struct UnkReflTypeId {
-    static UnkReflZeroWord& base() {
-        static UnkReflZeroWord s_base;
-        return s_base;
-    }
-    static u32& id() {
-        static u32 s_id = (u8)~*reinterpret_cast<u8*>(&base());
-        return s_id;
-    }
-};
-
-struct UnkReflTypeIdTag;
-
 struct UnkReflTypeIdArg {
     u32 id;
     u32 unk_0x4;
@@ -177,25 +157,25 @@ bool CAnimationComponent_SendActionToTrack(void* target, u64 hash, u64 kind, bas
 namespace base::reflection {
 
 // Sends a u32 (or the bits of another 4-byte value) under a hash, with the value's kind hash and
-// two descriptors; the type id goes along. Game code inlines it (tools/gen_statics.py parses the
-// callers).
+// two descriptors; the mask of all timeline layers (base/global/timeline/TLayers.h) goes along. Game
+// code inlines it (tools/gen_statics.py parses the callers).
 inline bool refl_EmitU32(void* target, u64 hash, u64 kind, u32 v, const void* a, const void* b) {
     UnkReflTypeIdArg value;
     value.id = v;
     UnkReflTypeIdArg arg;
-    arg.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    arg.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, kind, &value, a, b, &arg);
 }
 
-// Sends the type id to the object at +0x2e8 of a context (at UnkReflStatic<G>::offset of
-// `self`), under UnkReflStatic<G>::key().
+// Sends the mask of all timeline layers to the object at +0x2e8 of a context (at
+// UnkReflStatic<G>::offset of `self`), under UnkReflStatic<G>::key().
 template <class G>
 void refl_SendTypeId(void* self) {
     char* ctx = *reinterpret_cast<char**>(static_cast<char*>(self) + UnkReflStatic<G>::offset);
     void* target = *reinterpret_cast<void**>(ctx + 0x2e8);
     if (target) {
         UnkReflTypeIdArg arg;
-        arg.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+        arg.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(static_cast<UnkTimelineComponent*>(target), static_cast<const u64*>(UnkReflStatic<G>::key()),
                       &arg.id, false, -1.0f);
     }

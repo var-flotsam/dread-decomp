@@ -35,7 +35,7 @@ void CSetTimelineAction_SetOrClearTimelineOnOwner(UnkSetTimelineAction_b60a2* se
     base::reflection::UnkReflTypeIdArg mask;  // a goto jumps over it: its own slot
     {
         u64 id = self->name.data->Key();
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
         return;
     }

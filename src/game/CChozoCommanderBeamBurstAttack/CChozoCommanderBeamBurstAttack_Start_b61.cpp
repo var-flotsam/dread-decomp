@@ -55,7 +55,7 @@ void CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(UnkBeamBurstAttack_b61a
     if (timeline) {
         base::reflection::UnkReflTypeIdArg mask;
         base::global::CName id("onbeamburststart");
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id.hash, &mask.id, false, -1.0f);
     }
     UnkObject* object = self->owner->field_0x280;

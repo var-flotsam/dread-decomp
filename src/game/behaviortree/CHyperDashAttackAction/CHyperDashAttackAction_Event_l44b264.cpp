@@ -95,7 +95,7 @@ bool fn_710044b264(UnkHyperDashAction_l44b264* self, const UnkDashEvent_l44b264*
                 base::reflection::UnkReflTypeIdArg mode;
                 mode.id = 1;
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(track, 0x32047b5bb229eac5, 0xf4061ff25a2163d6, &mode,
                                                       &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
             }

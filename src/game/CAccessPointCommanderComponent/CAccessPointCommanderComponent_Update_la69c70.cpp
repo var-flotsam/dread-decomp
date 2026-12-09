@@ -95,7 +95,7 @@ typedef u64 UnkU64Align4_la69c70 __attribute__((aligned(4)));
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_la69c70() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               UnkAll_SpitSend().value);
+                               base::global::timeline::AllLayers().bits);
 }
 
 // CSamusMovementState::CParams with the access vtable.
@@ -262,6 +262,6 @@ void fn_7100a69c70(UnkCommanderUsable_la69c70* self, f32 dt) {
     UnkCommanderUser_la69c70* player =
         reinterpret_cast<UnkCommanderUser_la69c70*>(fn_7100dec788(g_unk_7101d47310));
     UnkTimelineComponent* timeline = player->timeline;
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &g_unk_710164b530, &mask, false, -1.0f);
 }

@@ -36,7 +36,7 @@ extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkU
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_laa1b08() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               UnkAll_SpitSend().value);
+                               base::global::timeline::AllLayers().bits);
 }
 
 typedef u64 UnkU64Align4_laa1b08 __attribute__((aligned(4)));

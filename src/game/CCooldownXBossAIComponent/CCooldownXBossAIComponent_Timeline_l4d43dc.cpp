@@ -84,7 +84,7 @@ static_assert(__builtin_offsetof(UnkCooldownXBossAI_l4d43dc, link) == 0x15690, "
 static inline void SetIfKnown(UnkTimelineComponent* timeline, const u64* id) {
     if (timeline && fn_7100a2c13c(timeline, id)) {
         base::reflection::UnkReflTypeIdArg all;
-        all.id = UnkAll_SpitSend().value;
+        all.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &all.id, false, -1.0f);
     }
 }

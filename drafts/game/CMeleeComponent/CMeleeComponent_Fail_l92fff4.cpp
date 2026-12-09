@@ -116,7 +116,7 @@ bool fn_710092fff4(UnkMeleeComponent_l92fff4* self, UnkMeleeActor_l92fff4* other
         fn_710117b08c(animation, &query);
 
         ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                    UnkAll_SpitSend().value);
+                                    base::global::timeline::AllLayers().bits);
         if (UnkMeleeFailTrack_l92fff4* track = reinterpret_cast<UnkMeleeFailTrack_l92fff4*>(query.result)) {
             request.action = track->sAction.data->Key();
             request.start = AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, (f32)track->frame};

@@ -79,6 +79,6 @@ static inline void SendOpened_b58(void* target) {
     params.field_0x8 = 1.0f;
     params.field_0xc = 1;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &params, &g_anim_time_ref_start, &mask);
 }

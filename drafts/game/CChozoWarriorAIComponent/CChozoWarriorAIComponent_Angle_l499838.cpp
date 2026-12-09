@@ -74,7 +74,7 @@ void fn_7100499838(UnkChozoWarriorAI_l499838* self) {
     f32 dist2 = Square(delta.x) + Square(delta.y) + Square(delta.z);
     if (dist2 <= 40000.0f && fn_710117ae38(animation, 0x509577d016e982c2ull, false)) {
         mode.id = 2;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x318c3cc91bcee66full, 0xf4061ff25a2163d6ull, &mode,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }

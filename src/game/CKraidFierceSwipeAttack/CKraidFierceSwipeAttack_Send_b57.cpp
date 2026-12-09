@@ -74,6 +74,6 @@ void fn_71005f42c8(UnkKraidSwipe_b57a4* self, f32 dt) {
     mode.id = 2;
     UnkKraidSwipeArg_b57a4 arg(MakeFloat_b57a4(0.3f));
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xcb39371b86897f5c, 0xf4061ff25a2163d6, &mode, &arg, &g_anim_time_ref_start, &mask);
 }

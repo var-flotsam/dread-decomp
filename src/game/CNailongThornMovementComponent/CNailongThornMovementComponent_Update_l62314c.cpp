@@ -61,7 +61,7 @@ void fn_710062314c(UnkThorn_l62314c* self, f32 dt) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
         base::global::CName name("onimpact");
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &name.hash, &mask.id, false, -1.0f);
     }
 }

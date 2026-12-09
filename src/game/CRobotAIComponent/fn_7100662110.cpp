@@ -82,7 +82,7 @@ void fn_7100662110(UnkRobotAIComponent* self, void* arg) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
         u64 id = self->id_source->vf_0xd8(self->owner);
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     }
 }

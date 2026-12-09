@@ -44,12 +44,12 @@ start:
     if (facing == side) {
         self->anim = 0x1720955b012a5867;
         same_mode.id = 0;
-        same_mask.id = UnkAll_SpitSend().value;
+        same_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, self->anim, kind, &same_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &same_mask);
     } else {
         self->anim = 0x1e4b917f54b4f6f2;
         other_mode.id = 0;
-        other_mask.id = UnkAll_SpitSend().value;
+        other_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, self->anim, kind, &other_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &other_mask);
     }
     return 5;

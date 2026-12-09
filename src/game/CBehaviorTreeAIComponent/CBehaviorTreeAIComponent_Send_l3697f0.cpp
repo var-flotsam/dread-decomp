@@ -98,7 +98,7 @@ void fn_71003697f0(UnkStruct_710036974c* component) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 1;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         goto done;
     }
@@ -110,12 +110,12 @@ void fn_71003697f0(UnkStruct_710036974c* component) {
     u64 hash;
     hash = GameManagerIdTable().field_0xc90.data->Key();
     mode1.id = 1;
-    mask1.id = UnkAll_SpitSend().value;
+    mask1.id = base::global::timeline::AllLayers().bits;
     if (CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start, &mask1))
         goto done;
     hash = GameManagerIdTable().field_0x1d78.data->Key();
     mode2.id = 1;
-    mask2.id = UnkAll_SpitSend().value;
+    mask2.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
 done:
     self->sent = true;

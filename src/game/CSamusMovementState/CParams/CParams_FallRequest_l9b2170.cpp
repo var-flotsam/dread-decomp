@@ -36,7 +36,7 @@ struct UnkMoveRequest_l9b2170 : UnkMoveRequestBase_l9b2170 {
     u32 field_0x44;
 
     UnkMoveRequest_l9b2170(const ActionBlendTime& time, const AnimTimeRef& start)
-        : params(time, start, UnkAll_SpitSend().value) {
+        : params(time, start, base::global::timeline::AllLayers().bits) {
         mode = 3;
         speed = UnkMoveSpeed_l9b2170();
         field_0x44 = 0;

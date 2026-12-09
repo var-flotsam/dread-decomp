@@ -134,7 +134,7 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
         u64 hash = id.raw.data->Key();
         id.Release();
         own_mode.id = 2;
-        own_mask.id = UnkAll_SpitSend().value;
+        own_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &own_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &own_mask);
         break;
     }
@@ -173,7 +173,7 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
             void* animation = self->owner->field_0x220;
             u64 hash = above ? g_unk_71016499b8 : g_unk_71016499c0;
             jump_mode.id = 0;
-            jump_mask.id = UnkAll_SpitSend().value;
+            jump_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &jump_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &jump_mask);
         } else {
             if (void* nav = self->owner->field_0x298) {
@@ -186,7 +186,7 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
             void* animation = self->owner->field_0x220;
             u64 hash = above ? g_unk_71016499c8 : g_unk_71016499d0;
             turn_mode.id = 0;
-            turn_mask.id = UnkAll_SpitSend().value;
+            turn_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &turn_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &turn_mask);
         }
         break;

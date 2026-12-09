@@ -96,7 +96,7 @@ void fn_7100925348(UnkMagnetSurfaceHusk_b48* husk, bool breakable) {
         UnkTimelineComponent* timeline = self->owner->timeline;
         fn_7100a2b7b8(timeline, &g_unk_710164b258);
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164b260, &mask.id, false, -1.0f);
         auto* collider = reinterpret_cast<UnkHuskCollider_SetBreakable*>(fn_71008640a4(
             static_cast<UnkCollisionContainer*>(fn_710043acb4(self->field_0x18)), &g_unk_7172737ef8));

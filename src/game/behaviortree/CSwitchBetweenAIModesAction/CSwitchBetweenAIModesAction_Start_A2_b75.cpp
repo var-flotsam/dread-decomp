@@ -96,7 +96,7 @@ void CSwitchBetweenAIModesAction_Start(UnkSwitchModesAction_A2_b75* self) {
     u64 id;
     if ((timeline != nullptr) & (self->enter.data != &g_string_pool->empty)) {
         id = self->enter.data->Key();
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     }
     if ((timeline != nullptr) & (self->exit.data != &g_string_pool->empty)) {

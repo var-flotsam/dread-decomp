@@ -63,7 +63,7 @@ bool fn_710050a500(UnkGrabAttack_b59a3* self, const UnkGrabId_b59a3* id) {
     base::reflection::UnkReflTypeIdArg mask1;
     u64 hash1 = id->Hash();
     mode1.id = 0;
-    mask1.id = UnkAll_SpitSend().value;
+    mask1.id = base::global::timeline::AllLayers().bits;
     bool sent = CAnimationComponent_SendActionToTrack(target, hash1, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,
                               &mask1);
     auto* ai = static_cast<UnkGrabAI_b59a3*>(self->owner->field_0x240);
@@ -84,14 +84,14 @@ bool fn_710050a500(UnkGrabAttack_b59a3* self, const UnkGrabId_b59a3* id) {
     {
         u64 hash2 = hash;
         mode2.id = 0;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash2, 0x7c5476647f60cdaa, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
     }
     goto player;
 plain : {
     u64 hash3 = id->Hash();
     mode3.id = 0;
-    mask3.id = UnkAll_SpitSend().value;
+    mask3.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash3, 0x7c5476647f60cdaa, &mode3, &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
 }
 player:
@@ -100,7 +100,7 @@ player:
     {
         u64 hash4 = id->Hash();
         mode4.id = 0;
-        mask4.id = UnkAll_SpitSend().value;
+        mask4.id = base::global::timeline::AllLayers().bits;
         return CAnimationComponent_SendActionToTrack(player, hash4, 0xf4061ff25a2163d6, &mode4, &g_action_blend_time_default, &g_anim_time_ref_start,
                              &mask4);
     }

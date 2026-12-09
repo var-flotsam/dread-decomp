@@ -71,7 +71,7 @@ void fn_71009b0f24(UnkMorphState_l9b0f24* self) {
         const UnkMorphBlend_l9b0f24* blend = reinterpret_cast<const UnkMorphBlend_l9b0f24*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         u32 value = blend->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         UnkMorphRequest_l9b0f24 request;
         request.id = -1;
         request.desc[0] = desc0;

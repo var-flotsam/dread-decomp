@@ -66,7 +66,7 @@ start:
     if (!(self->timer <= 0.0f)) {
         auto* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8);
         if (timeline) {
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649a18), &mask.id, false, -1.0f);
         }
         return true;
@@ -87,7 +87,7 @@ start:
         fn_71011a75f0(instance, reinterpret_cast<UnkCancelOwner_ovb0128*>(self->owner));
     }
     value.id = 1;
-    type.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    type.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(anim, 0x6eb7ed2e6750a7b0, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start, &type);
     return true;
 }

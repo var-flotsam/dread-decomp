@@ -29,31 +29,31 @@ bool fn_71003fdbec(UnkCannonAI_l3fdbec* self) {
     case 0:
         hash = StringCrc64("shot_cave", 9);
         mode_cave.id = 2;
-        mask_cave.id = UnkAll_SpitSend().value;
+        mask_cave.id = base::global::timeline::AllLayers().bits;
         return CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode_cave, &g_action_blend_time_default, &g_anim_time_ref_start,
                              &mask_cave);
     case 1:
         hash = StringCrc64("shot_magma", 10);
         mode_magma.id = 2;
-        mask_magma.id = UnkAll_SpitSend().value;
+        mask_magma.id = base::global::timeline::AllLayers().bits;
         return CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode_magma, &g_action_blend_time_default, &g_anim_time_ref_start,
                              &mask_magma);
     case 2:
         hash = StringCrc64("shot_lab", 8);
         mode_lab.id = 2;
-        mask_lab.id = UnkAll_SpitSend().value;
+        mask_lab.id = base::global::timeline::AllLayers().bits;
         return CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode_lab, &g_action_blend_time_default, &g_anim_time_ref_start,
                              &mask_lab);
     case 3:
         hash = StringCrc64("shot_forest", 11);
         mode_forest.id = 2;
-        mask_forest.id = UnkAll_SpitSend().value;
+        mask_forest.id = base::global::timeline::AllLayers().bits;
         return CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode_forest, &g_action_blend_time_default, &g_anim_time_ref_start,
                              &mask_forest);
     case 4:
         hash = StringCrc64("shot_sanc", 9);
         mode_sanc.id = 2;
-        mask_sanc.id = UnkAll_SpitSend().value;
+        mask_sanc.id = base::global::timeline::AllLayers().bits;
         return CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode_sanc, &g_action_blend_time_default, &g_anim_time_ref_start,
                              &mask_sanc);
     }

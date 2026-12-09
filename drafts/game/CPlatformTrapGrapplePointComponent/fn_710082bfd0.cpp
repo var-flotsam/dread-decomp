@@ -80,7 +80,7 @@ void fn_710082bfd0(UnkTrapGrab_l82bfd0* self, void* arg, bool grabbed) {
             reinterpret_cast<const UnkTrapGrabBlend_l82bfd0*>(&g_anim_time_ref_to_end_fraction);
         u64 kind = blend->kind;
         u32 value = blend->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         request.id = id;
         request.desc[0] = desc0;
         request.desc[1] = desc1;
@@ -93,7 +93,7 @@ void fn_710082bfd0(UnkTrapGrab_l82bfd0* self, void* arg, bool grabbed) {
     } else if (!fn_710117ae38(animation, id, false)) {
         mode.id = 0;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, id, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }
 }

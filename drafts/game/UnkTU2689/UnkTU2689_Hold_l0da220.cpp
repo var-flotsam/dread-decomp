@@ -119,7 +119,7 @@ void fn_71010da220(UnkPlayerMovementD_b0204* movement, f32 a, f32 b, f32 c) {
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
         base::reflection::UnkReflTypeIdArg mask;
         u64 key = self->ids->hold.data->Key();
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
     }
     UnkMoveParams_l0da220& saved = self->saved;

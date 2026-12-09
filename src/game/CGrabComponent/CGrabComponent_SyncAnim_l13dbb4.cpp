@@ -79,7 +79,7 @@ void CGrabComponent_AdvanceGrabAnimations(UnkGrabComponent_l13dbb4* self, UnkGra
                     base::reflection::UnkReflTypeIdArg request;
                     request.id = 2;
                     base::reflection::UnkReflTypeIdArg mask;
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     sync = CAnimationComponent_SendActionToTrack(grabbed_anim, track, kind, &request, &g_action_blend_time_default, &g_anim_time_ref_start,
                                          &mask);
                 }

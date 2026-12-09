@@ -77,7 +77,7 @@ void fn_71010d7d0c(UnkPlayerMovementD_b0204* self, u32 kind) {
     auto playTimeline = [&](const CStrId& id) {
         if (UnkTimelineComponent* timeline = self->owner->timeline) {
             key = id.data->Key();
-            value = UnkAll_SpitSend().value;
+            value = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &key, &value, false, -1.0f);
         }
     };
@@ -89,7 +89,7 @@ void fn_71010d7d0c(UnkPlayerMovementD_b0204* self, u32 kind) {
                           reinterpret_cast<UnkCls_710117af10**>(const_cast<CStrId*>(&s_frozen)), false)) {
             void* animation = self->owner->animation;
             mode.id = 2;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x6a83a50c8f7f1ee6, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
         }

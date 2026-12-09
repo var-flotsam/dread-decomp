@@ -87,7 +87,7 @@ bool fn_7100994150(UnkFloorSlide_l994150* self) {
         const UnkSlideBlend_l994150* blend = reinterpret_cast<const UnkSlideBlend_l994150*>(&g_anim_time_ref_start);
         u64 blendKind = blend->kind;
         u32 blendValue = blend->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
 
         UnkSlideRequest_l994150 request;
         request.id = -1;

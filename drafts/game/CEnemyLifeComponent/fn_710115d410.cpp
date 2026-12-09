@@ -106,12 +106,12 @@ static inline bool HasTimeline(UnkTimelineComponent* timeline, const CStrId& id)
 
 static inline void PlayTimeline(UnkTimelineComponent* timeline, const CStrId& id) {
     u64 key = id.data->Key();
-    u32 value = UnkAll_SpitSend().value;
+    u32 value = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &key, &value, false, -1.0f);
 }
 
 static inline void PlayTimeline(UnkTimelineComponent* timeline, const u64* id) {
-    u32 value = UnkAll_SpitSend().value;
+    u32 value = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &value, false, -1.0f);
 }
 

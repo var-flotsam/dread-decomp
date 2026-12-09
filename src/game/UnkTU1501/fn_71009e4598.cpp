@@ -73,7 +73,7 @@ void fn_71009e4598(UnkSamusMovementUpdate* movement) {
     self->scheduled = false;
 
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
     request.insertFlags.bits |= 1;
 
     if (self->stealth) {

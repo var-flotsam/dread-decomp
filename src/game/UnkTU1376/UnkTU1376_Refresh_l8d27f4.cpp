@@ -105,7 +105,7 @@ void fn_71008d27f4(UnkDoorLife_l8d27f4* self) {
     if (fn_710117ae38(animation, GameManagerIdTable().field_0xb08.data->Key(), false)) {
         u64 restart = GameManagerIdTable().field_0xb10.data->Key();
         restart_mode.id = 0;
-        restart_mask.id = UnkAll_SpitSend().value;
+        restart_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, restart, kind, &restart_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &restart_mask);
         fn_7101177e24(animation, kind);
         fn_710117ab48(animation, false);
@@ -115,7 +115,7 @@ void fn_71008d27f4(UnkDoorLife_l8d27f4* self) {
         auto* track = static_cast<UnkDoorTrack_l8d27f4*>(fn_7101177d2c(animation, kind));
         u64 next = track->next;
         next_mode.id = 0;
-        next_mask.id = UnkAll_SpitSend().value;
+        next_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, next, kind, &next_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &next_mask);
     }
 }

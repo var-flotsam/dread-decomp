@@ -66,7 +66,7 @@ void fn_710058252c(UnkGobblerAI_b60* self, void* arg) {
         return;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(actor->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649fa8), &mask.id, false, -1.0f);
     } else {
         fn_7100232c68(actor);

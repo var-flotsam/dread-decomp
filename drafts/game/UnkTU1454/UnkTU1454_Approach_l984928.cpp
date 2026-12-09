@@ -121,7 +121,7 @@ void fn_7100984928(Unk_l984928* self) {
         base::reflection::UnkReflTypeIdArg reach_mode;
         reach_mode.id = 0;
         base::reflection::UnkReflTypeIdArg reach_mask;
-        reach_mask.id = UnkAll_SpitSend().value;
+        reach_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x21b0cb7fad9ee1b6, 0xf4061ff25a2163d6, &reach_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &reach_mask);
         break;
     case false:
@@ -131,7 +131,7 @@ void fn_7100984928(Unk_l984928* self) {
         base::reflection::UnkReflTypeIdArg near_mode;
         near_mode.id = 0;
         base::reflection::UnkReflTypeIdArg near_mask;
-        near_mask.id = UnkAll_SpitSend().value;
+        near_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &near_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &near_mask);
         break;
     }

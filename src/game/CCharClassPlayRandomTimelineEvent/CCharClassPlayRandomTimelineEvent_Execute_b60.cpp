@@ -79,6 +79,6 @@ void CCharClassPlayRandomTimelineEvent_PlayRandomTimeline(UnkPlayRandomTimelineE
     f32 hi = self->max_delay;
     f32 r = (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
     f32 delay = lo + (hi - lo) * r;
-    mask = UnkAll_SpitSend().value;
+    mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &key, &mask, false, delay);
 }

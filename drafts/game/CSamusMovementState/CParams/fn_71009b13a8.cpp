@@ -87,7 +87,7 @@ bool fn_71009b13a8(UnkTurnState_l9b13a8* self, bool flag) {
         const UnkTurnBlend_l9b13a8* blend = reinterpret_cast<const UnkTurnBlend_l9b13a8*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         u32 value = blend->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         UnkTurnRequest_l9b13a8 request;
         request.id = -1;
         request.desc[0] = desc0;
@@ -114,7 +114,7 @@ bool fn_71009b13a8(UnkTurnState_l9b13a8* self, bool flag) {
         s64 id = self->vf_0x148();
         mode.id = flag ? 2 : 0;
         UnkAnimationComponent* target = self->owner->animation;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         if (!CAnimationComponent_SendActionToTrack(target, id, kTurnKind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask))
             return false;
         self->vf_0x150(&id);

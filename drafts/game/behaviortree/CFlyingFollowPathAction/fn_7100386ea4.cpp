@@ -243,7 +243,7 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
     if (animation && self->track_change) {
         u64 key = self->name->key;
         mode.id = 0;
-        mask.id = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         UnkFlyingTrack_l386ea4* track =
             static_cast<UnkFlyingTrack_l386ea4*>(fn_7101177d2c(animation, 0xf4061ff25a2163d6));

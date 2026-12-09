@@ -67,7 +67,7 @@ void fn_71004cbaa8(UnkWindTunnelFan_b61a2* self) {
     if (timeline && fn_7100a2c13c(timeline, &id)) {
         if (fn_7100a2be94(timeline, &id))
             return;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     } else {
         fn_7100232864(reinterpret_cast<UnkEntityState*>(entity), false);

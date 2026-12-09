@@ -110,7 +110,7 @@ static inline void SendAction(UnkCrouchState_l990088* self, const base::global::
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default,
                                           &g_anim_time_ref_start, &mask);
 }

@@ -47,7 +47,7 @@ static inline void SendParams_b54(void* target, u64 hash, u64 kind, u32 m) {
     params.field_0x8 = 1.0f;
     params.field_0xc = 1;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, kind, &mode, &params, &g_anim_time_ref_start, &mask);
 }
 

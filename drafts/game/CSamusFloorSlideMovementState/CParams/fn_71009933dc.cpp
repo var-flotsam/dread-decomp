@@ -115,7 +115,7 @@ struct UnkMoveTransition_ovb0004 {
     UnkMoveTransition_ovb0004()
         : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
                                     g_anim_time_ref_start,
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
 
@@ -256,7 +256,7 @@ void fn_71009933dc(UnkSlideState_l9933dc* self) {
                 if (self->state == 1) {
                     UnkMoveTransition_ovb0004 request(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
                                                       g_anim_time_ref_from_player_seconds,
-                                                      UnkAll_SpitSend().value);
+                                                      base::global::timeline::AllLayers().bits);
                     request.id = 0x20ee4036297fa79b;
                     request.field_0x24 = 1;
                     UnkTrackQuery track = {fn_7100c57edc(), nullptr, -1.0f};

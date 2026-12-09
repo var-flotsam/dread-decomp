@@ -146,7 +146,7 @@ void fn_710083dd48(UnkGunComponent_ovb0091* gun, void* value) {
 
     UnkAnimRequest_l83dd48 request(-1, reinterpret_cast<const UnkAnimTime_l83dd48&>(g_action_blend_time_default),
                                    reinterpret_cast<const UnkAnimBlend_l83dd48&>(g_anim_time_ref_start), 0,
-                                   UnkAll_SpitSend().value);
+                                   base::global::timeline::AllLayers().bits);
     source->Fill(&request);
     request.flags |= 2;
 

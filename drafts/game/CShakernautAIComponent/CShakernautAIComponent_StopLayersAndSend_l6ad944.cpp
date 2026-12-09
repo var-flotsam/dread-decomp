@@ -68,7 +68,7 @@ void fn_71006ad944(UnkShakernautAI_l6ad944* self) {
     {
         UnkSendProgress_l6ad944 desc = {0, 0};
         mode.id = 2;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(self->owner->animation, name.Str()->key, track, &mode, &g_action_blend_time_zero,
                                               &desc, &mask);
     }
@@ -89,11 +89,11 @@ void fn_71006ad944(UnkShakernautAI_l6ad944* self) {
         u64 hash = handle->name->hash;
         mode2.id = 2;
         UnkSendProgress_l6ad944 desc2 = {0, progress};
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, track, &mode2, &g_action_blend_time_zero, &desc2, &mask2);
     } else {
         mode3.id = 2;
-        mask3.id = UnkAll_SpitSend().value;
+        mask3.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xe2ea001660c8ac66, track, &mode3, &g_action_blend_time_default,
                                               &g_anim_time_ref_start, &mask3);
     }

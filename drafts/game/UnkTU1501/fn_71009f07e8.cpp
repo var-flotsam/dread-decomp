@@ -30,7 +30,7 @@ struct UnkTrackRequest_l9f07e8 {
     UnkTrackRequest_l9f07e8()
         : UnkTrackRequest_l9f07e8(*reinterpret_cast<const UnkDesc16_l9f07e8*>(&g_action_blend_time_default),
                                   g_anim_time_ref_start,
-                                  UnkAll_SpitSend().value) {}
+                                  base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkTrackRequest_l9f07e8) == 0x30, "layout");
 

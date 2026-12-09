@@ -191,7 +191,7 @@ void fn_71008d8190(UnkDoorLife_l8d8190* self) {
             const AnimTimeRef* start = &g_anim_time_ref_start;
             if (fn_710117ae38(animation, GameManagerIdTable().field_0xb08.data->Key(), false))
                 start = &g_anim_time_ref_to_end_fraction;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                                   start, &mask);
             fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b0c0, false);

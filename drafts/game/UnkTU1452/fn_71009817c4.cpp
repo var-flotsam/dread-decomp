@@ -177,13 +177,13 @@ void fn_71009817c4(UnkUnit1452_b56* self, bool flag) {
         id = 0x8efe16c30efce215;
         time = reinterpret_cast<const UnkAnimTime_l9817c4&>(g_action_blend_time_default);
         blend = reinterpret_cast<const UnkAnimBlend_l9817c4&>(g_anim_time_ref_start);
-        mask = UnkAll_SpitSend().value;
+        mask = base::global::timeline::AllLayers().bits;
         animation = Animation_l9817c4(self);
     } else {
         id = PartHash_l9817c4(0x1da0);
         time = reinterpret_cast<const UnkAnimTime_l9817c4&>(g_action_blend_time_default);
         blend = reinterpret_cast<const UnkAnimBlend_l9817c4&>(g_anim_time_ref_start);
-        mask = UnkAll_SpitSend().value;
+        mask = base::global::timeline::AllLayers().bits;
         animation = Animation_l9817c4(self);
     }
     UnkAnimRequest_l9817c4 req(id, time, blend, flag ? 0x11u : 0x10u, mask);

@@ -155,7 +155,7 @@ static inline UnkItem_710083e9d4* HyperBeam(UnkStruct_710083e9d4* guns) {
 static inline void Send(void* target, u64 hash, UnkReflTypeIdArg* request, u32 mode, UnkReflTypeIdArg* mask,
                         const void* desc = &g_action_blend_time_default) {
     request->id = mode;
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, request, desc, &g_anim_time_ref_start, mask);
 }
 

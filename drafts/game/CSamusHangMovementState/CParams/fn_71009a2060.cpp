@@ -59,7 +59,7 @@ struct UnkHangRequest_l9a2060 : UnkHangRequestBase_l9a2060 {
     u32 field_0x44;
 
     UnkHangRequest_l9a2060(const UnkHangDesc_l9a2060& d, const UnkHangBlend_l9a2060& b)
-        : params(d, b, UnkAll_SpitSend().value) {
+        : params(d, b, base::global::timeline::AllLayers().bits) {
         mode = 3;
         speed = UnkHangSpeed_l9a2060();
         field_0x44 = 0;

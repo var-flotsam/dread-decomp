@@ -192,7 +192,7 @@ start:
         fn_71006b430c(reinterpret_cast<UnkPlasmaRayAttack_ovb0126*>(self));
         if (shelmit->mode == 1) {
             mode1.id = 1;
-            mask1.id = UnkAll_SpitSend().value;
+            mask1.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(track, 0x058e983ee43b033a, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &mask1);
             self->state = 7;
@@ -227,12 +227,12 @@ start:
             bool sent;
             if (b) {
                 mode2.id = 1;
-                mask2.id = UnkAll_SpitSend().value;
+                mask2.id = base::global::timeline::AllLayers().bits;
                 sent = CAnimationComponent_SendActionToTrack(track, 0xc090e2f0ad5a2b0b, 0xf4061ff25a2163d6, &mode2,
                                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
             } else {
                 mode3.id = 1;
-                mask3.id = UnkAll_SpitSend().value;
+                mask3.id = base::global::timeline::AllLayers().bits;
                 sent = CAnimationComponent_SendActionToTrack(track, 0xa1f5d7a15920f615, 0xf4061ff25a2163d6, &mode3,
                                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
             }
@@ -275,12 +275,12 @@ start:
             }
         } else if (b) {
             mode4.id = 1;
-            mask4.id = UnkAll_SpitSend().value;
+            mask4.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(track, 0x1e8ad946c277aa2d, 0xf4061ff25a2163d6, &mode4, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &mask4);
         } else {
             mode5.id = 1;
-            mask5.id = UnkAll_SpitSend().value;
+            mask5.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(track, 0xdabca2e24e94e2c3, 0xf4061ff25a2163d6, &mode5, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &mask5);
         }

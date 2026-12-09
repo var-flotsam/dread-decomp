@@ -29,7 +29,7 @@ void fn_7100466a1c(UnkCannonShotSend_ovb0111* self) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = m;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xc0f66394be5c6740, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                   &g_anim_time_ref_start, &mask);
     self->field_0x38 = 0;

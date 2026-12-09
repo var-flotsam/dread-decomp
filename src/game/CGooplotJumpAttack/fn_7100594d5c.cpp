@@ -104,7 +104,7 @@ static inline UnkManager_71726af468* Manager() {
 static inline void Send(void* animation, u64 hash, base::reflection::UnkReflTypeIdArg* mode,
                         base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = 0;
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default, &g_anim_time_ref_start, mask);
 }
 
