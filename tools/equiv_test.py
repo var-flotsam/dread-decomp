@@ -268,7 +268,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 12  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
+RULES = 13  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
 #            raise when a rule above, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
@@ -316,6 +316,13 @@ RULES = 12  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            and detail. These change runs only where the original calls the guard runtime or __cxa_atexit, or
 #            makes a load-acquire, so the rows judged under 11 at the other addresses stay current
 #            (data/equivalence_kept.csv, rules_current()); the proofs are untouched.)
+#            (13, 2026-12-09, the second review's R2-1 and R2-21: operand roles from capstone joined with a table by
+#            rule, a disagreement read and written (tools/dread/renaming.py); the callee facts read by union and
+#            written as two sets (tools/abi_facts.py); the proofs compare a call's registers, and take the
+#            function's own, by the facts' upper bound, not their estimate (arg_bound), from the complete table
+#            (Context); the emulator test's input registers follow the bound, and a call where the two runs differ
+#            only in a register of the bound outside the estimate makes the function inconclusive
+#            (pcode_emu.BOUND_ONLY). Every function's facts may change: data/equivalence_kept.csv is emptied.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
@@ -1414,8 +1421,7 @@ def kill_candidates(oracle, a: int, runs: list, values: list[int], focus: dict |
     arguments and words set to one value: a bound and a count that meet."""
     import pcode_emu
     import port_lift
-    f = oracle.af.facts(a)
-    regs = sorted((f.args if f is not None else frozenset(range(8))) - {8})
+    regs, extra = input_registers(oracle.af.facts(a))
     mutable = mutable_words(oracle)
     size = oracle.orig.sizes[a]
     bases = [r for r in runs if not isinstance(r[2], str)]
@@ -1432,7 +1438,8 @@ def kill_candidates(oracle, a: int, runs: list, values: list[int], focus: dict |
     def keys(base):
         return [("r", k) for k in regs] \
             + [("m", w) for w in base.read_words[:KILL_READ] if mutable(w)] \
-            + [("c", n) for n in range(1, min(base.calls, SYS_CALLS) + 1)]
+            + [("c", n) for n in range(1, min(base.calls, SYS_CALLS) + 1)] \
+            + [("r", k) for k in extra]
 
     def value(base, key, v):
         return port_lift.placed(base, key[1], v) if key[0] == "m" else v
@@ -1885,7 +1892,10 @@ class Context:
         # (with the indirect targets: their floor reaches what they return; result_used)
         self.af = abi_facts.AbiFacts(self.orig, self.rows, indirect=indirect_targets(version))
         self.af.version = version
-        self.af.load(port_lift.FACTS)
+        # The complete table, computed once in address order (AbiFacts.complete): facts asked one at a time depend
+        # on the order they are asked in where a call cycle or a deep chain leaves a callee without facts, and so
+        # would the proofs' bound (review of 2026-12-09, R2-21). About two minutes the first time, then cached.
+        self.af.complete(port_lift.FACTS)
         self.import_by_name: dict[str, int] = {}
         for a, r in self.rows.items():
             if r["name"].startswith(callgraph.IMPORT_PREFIX):
@@ -3025,8 +3035,7 @@ def more_inputs(oracle, a: int) -> int:
 
     def done() -> bool:
         return len(state["seen"]) * 4 >= size and not one_way(sorted(own), state["outs"])
-    f = oracle.af.facts(a)
-    regs = sorted((f.args if f is not None else frozenset(range(8))) - {8})
+    regs, extra = input_registers(oracle.af.facts(a))
     mutable = mutable_words(oracle)
     floats = [pcode_emu.f_to(v, 4) for v in SYS_FLOATS]
     # with the constants the function compares with and their neighbours, every index of a jump table, and all
@@ -3060,7 +3069,8 @@ def more_inputs(oracle, a: int) -> int:
             for seed, ovr, base in frontier:
                 keys = [("r", k) for k in regs] \
                     + [("m", w) for w in [w for w in base.read_words if mutable(w)][:words_n]] \
-                    + [("c", n) for n in range(1, min(base.calls, SYS_CALLS) + 1)]
+                    + [("c", n) for n in range(1, min(base.calls, SYS_CALLS) + 1)] \
+                    + [("r", k) for k in extra]
                 # a memory word also takes what the run's other words held: `if (p == g_empty)` compares two
                 # things the function loaded, and only one of them is the input's to choose
                 read = [v for v in dict.fromkeys(port_lift.held(base, w) for w in base.read_words[:SYS_READ])
@@ -3168,7 +3178,7 @@ def more_inputs(oracle, a: int) -> int:
             # too) and the words read before the crash, latest first, as a valid pointer
             if getattr(base, "fault", None) is not None:
                 keys = [("c", n) for n in range(min(base.calls, SYS_CALLS), 0, -1) if ("c", n) not in ovr] \
-                    + [("r", k) for k in regs if k < 8] \
+                    + [("r", k) for k in [*regs, *extra] if k < 8] \
                     + [("m", w) for w in reversed([w for w in base.read_words if mutable(w)]) if ("m", w) not in ovr]
                 for key in keys[:REPAIR_TRIES]:
                     v = port_lift.repair_object(seed, len(ovr))
@@ -3657,8 +3667,8 @@ def hardened_rounds(oracle, a: int) -> int:
     import pcode_emu
     import port_lift
     runs = oracle.originals(a)
-    f = oracle.af.facts(a)
-    regs = sorted((f.args if f is not None else frozenset(range(8))) - {8})
+    regs, extra = input_registers(oracle.af.facts(a))
+    regs = [*regs, *extra]   # (pointers to alias: every register the function may read, the estimate's first)
     mutable = mutable_words(oracle)
     size = oracle.orig.sizes[a]
     added = 0
@@ -4413,6 +4423,24 @@ def ir_text(src: Path) -> str | None:
     return out.read_text(encoding="utf-8", errors="replace")
 
 
+def arg_bound(f) -> frozenset:
+    """The argument registers a proof takes of a function's facts: their upper bound (abi_facts.Facts.bound), since
+    a register left out of a callee's arguments is a register the proof does not compare at the call (review of
+    2026-12-09, R2-21: the estimate, `args`, guesses at an indirect call and a variadic import)."""
+    return getattr(f, "bound", f.args)
+
+
+def input_registers(f) -> tuple[list, list]:
+    """The registers the emulator test sets to chosen values in a function's inputs: (those of its estimate, those
+    of its bound beyond it), x8 aside, x0-x7 when it has no facts. The searches try the estimate's first, as before
+    rules 13, and the bound's last, so a register the function may read is varied too without a budget spent on
+    them first."""
+    if f is None:
+        return list(range(8)), []
+    est = sorted(f.args - {8})
+    return est, sorted(arg_bound(f) - f.args - {8})
+
+
 def prove_renaming(ctx: Context, res, code: bytes, targets, sig) -> tuple[bool, str]:
     """tools/dread/renaming.py's proof for a `registers` pair: every relocation must name the original's target
     with nothing left unchecked (a jump table, a symbol that does not resolve), the result's shape must be known
@@ -4430,7 +4458,7 @@ def prove_renaming(ctx: Context, res, code: bytes, targets, sig) -> tuple[bool, 
     orig = ctx.orig.function(res.address)
     a = res.address
     f = ctx.af.facts(a)
-    results, args = abi_registers(sig, f.args if f is not None else None, result_used(ctx, a),
+    results, args = abi_registers(sig, arg_bound(f) if f is not None else None, result_used(ctx, a),
                                   ctx.af.result_main(a), ctx.af.result_shape(a))
 
     def call_args(off: int):
@@ -4440,7 +4468,7 @@ def prove_renaming(ctx: Context, res, code: bytes, targets, sig) -> tuple[bool, 
         f = ctx.af.facts(asmdiff.branch_target(w, res.address + off))
         if f is None:
             return None
-        return frozenset(("x", k) if k < 100 else ("v", k - 100) for k in f.args if k < 9 or 100 <= k < 108)
+        return frozenset(("x", k) if k < 100 else ("v", k - 100) for k in arg_bound(f) if k < 9 or 100 <= k < 108)
     return renaming.prove(orig, code, set(res.relocs), results, args, call_args, base=res.address)
 
 
@@ -4577,7 +4605,7 @@ def prove_order(ctx: Context, res, code: bytes, targets, sig, obj: Path | None =
     orig = ctx.orig.function(res.address)
     a = res.address
     f = ctx.af.facts(a)
-    results, args = abi_registers(sig, f.args if f is not None else None, result_used(ctx, a),
+    results, args = abi_registers(sig, arg_bound(f) if f is not None else None, result_used(ctx, a),
                                   ctx.af.result_main(a), ctx.af.result_shape(a))
     return symbolic.prove(orig, linked, a, results, args, lambda off: call_reads(ctx, orig, a, off))
 
@@ -4592,7 +4620,7 @@ def call_reads(ctx: Context, orig: bytes, address: int, off: int):
     f = ctx.af.facts(asmdiff.branch_target(w, address + off))
     if f is None:
         return None
-    return frozenset(("x", k) if k < 100 else ("v", k - 100) for k in f.args if k < 9 or 100 <= k < 108)
+    return frozenset(("x", k) if k < 100 else ("v", k - 100) for k in arg_bound(f) if k < 9 or 100 <= k < 108)
 
 
 if __name__ == "__main__":

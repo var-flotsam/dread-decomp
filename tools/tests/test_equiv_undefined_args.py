@@ -14,6 +14,7 @@ Hand-assembled words with P-code written by hand, on tools/pcode_emu.py, as test
 game data.
 """
 
+import types
 import unittest
 
 from tools.tests import _path  # noqa: F401
@@ -56,6 +57,8 @@ def _function(store):
 FROM_SAVE = _function([LDR_X8_SP_16, STR_X8_SP])
 # the same word, stored from the register itself: defined
 FROM_REGISTER = _function([STR_X19_SP])
+# the callee's facts: x0 alone, estimate and bound (abi_facts.Facts)
+X0_ONLY = types.SimpleNamespace(args=frozenset({0}), wide=frozenset({0}), stack_slots=0, fwd=frozenset())
 
 
 @unittest.skipIf(pcode_emu is None or equiv_test is None, "pyelftools or capstone is not installed")
@@ -73,9 +76,20 @@ class UndefinedBytesInACallsStackObject(unittest.TestCase):
         cal.OPS.clear()
         cal.OPS.update(self.ops)
 
-    def compare(self, original, ours):
+    def compare(self, original, ours, known=True):
+        """`known`: the callee's facts say it reads x0 alone (FROM_SAVE leaves x8 set, FROM_REGISTER does not: with
+        no facts, a callee may read x8 too, and the input decides nothing, pcode_emu.BOUND_ONLY)."""
+        def run(words):
+            m = cal.machine(cal._code(words), 0, {})
+            if known:
+                m.facts = lambda target: X0_ONLY
+            m.run(pcode_emu.BASE)
+            return m
         with equiv_test.strict():
-            return pcode_emu.compare(cal.run(original, 0, {}), cal.run(ours, 0, {}), None)
+            return pcode_emu.compare(run(original), run(ours), None)
+
+    def test_a_callee_without_facts_may_read_the_x8_only_one_build_set(self):
+        self.assertIn(pcode_emu.BOUND_ONLY, self.compare(FROM_SAVE, FROM_REGISTER, known=False))
 
     def test_the_original_s_run_marks_the_local_undefined(self):
         m = cal.run(FROM_SAVE, 0, {})

@@ -73,7 +73,7 @@ Downloaded toolchains and sources go to `%LOCALAPPDATA%\dread-decomp\`.
 ```sh
 git config core.hooksPath tools/hooks
 py -3.12 -m venv .venv
-.venv/Scripts/python -m pip install lz4 mercury-engine-data-structures capstone pyelftools
+.venv/Scripts/python -m pip install lz4 mercury-engine-data-structures capstone==5.0.7 pyelftools
 .venv/Scripts/python -m pip install --no-index --find-links "%LOCALAPPDATA%/Programs/ghidra_12.1.4_PUBLIC/Ghidra/Features/PyGhidra/pypkg/dist" pyghidra==3.1.0
 .venv/Scripts/python tools/setup.py --version 2.1.0 --exefs <dump>/exefs --romfs <dump>/romfs
 .venv/Scripts/python tools/verify_dump.py --version 2.1.0
@@ -253,7 +253,8 @@ session and every batch worker. Each rule's reason and the owner's words are her
 
 ### Toolchain (the owner's machine)
 
-Python 3.12 in `.venv` (`lz4`, `mercury-engine-data-structures`, `capstone`, `pyelftools`, and `pyghidra` from
+Python 3.12 in `.venv` (`lz4`, `mercury-engine-data-structures`, `capstone` 5.0.7 (pinned: the proofs refuse
+another version, `tools/dread/capstone_pin.py`), `pyelftools`, and `pyghidra` from
 Ghidra's bundled wheels); JDK 21 (Temurin) with Ghidra 12.1.4 at `%LOCALAPPDATA%\Programs\ghidra_12.1.4_PUBLIC`
 (headless: `support\analyzeHeadless.bat`); CMake 4.4, Ninja 1.13, LLVM/Clang + lld 23.1.3 for inspection; the
 project compiler, upstream Clang 9.0.1, from `tools/fetch_toolchains.py` (`%LOCALAPPDATA%\dread-decomp\toolchains\llvm-9.0.1`;

@@ -821,6 +821,9 @@ class Oracle:
             v, d = one(seed, ovr, mo, 1)
             if v == "fail":
                 return "fail", d, agreed, covered
+            if v == "skip" and d.startswith(pcode_emu.BOUND_ONLY):
+                # (a register the callee may read differs: no input can show the function equivalent, R2-21)
+                return "inconclusive", d, 0, covered
             if v == "skip":
                 why = why or d
                 if mo.cut and len(retry) < RETRY_INPUTS:
@@ -855,6 +858,8 @@ class Oracle:
                 v, d = one(seed, ovr, mo, scale)
                 if v == "fail":
                     return "fail", f"{d} (with {scale}x the limits)", agreed, covered
+                if v == "skip" and d.startswith(pcode_emu.BOUND_ONLY):
+                    return "inconclusive", d, 0, covered
                 if v == "agree":
                     agreed += 1
                     ended += not crashed(mo) or d == "exact"

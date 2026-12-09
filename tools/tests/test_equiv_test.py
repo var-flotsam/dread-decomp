@@ -511,13 +511,12 @@ class Stale(unittest.TestCase):
         self.assertFalse(equiv_test.rules_current({"rules": "11"}, kept))   # (no address: not kept)
         self.assertEqual(equiv_test.read_kept(Path(d) / "missing.csv"), {})
 
-    def test_the_tracked_allowlist_leaves_out_every_function_that_uses_the_guard_runtime(self):
-        # (0x7100001760 calls __cxa_guard_acquire; 0x7100000d40 uses no guard: both had rows under 11 on 2026-12-05)
-        kept = equiv_test.rules_kept()
-        self.assertNotIn(0x7100001760, kept["11"])
-        self.assertIn(0x7100000d40, kept["11"])
-        self.assertFalse(equiv_test.rules_current({"address": "0x7100001760", "rules": "11"}))
-        self.assertTrue(equiv_test.rules_current({"address": "0x7100000d40", "rules": "11"}))
+    def test_the_tracked_allowlist_is_empty_since_rules_13(self):
+        # (12 -> 13 changed every function's facts, R2-1 and R2-21: no row of an older rules number stays current;
+        # 0x7100000d40 was kept under 11 until then)
+        self.assertEqual(equiv_test.rules_kept(), {})
+        self.assertFalse(equiv_test.rules_current({"address": "0x7100000d40", "rules": "11"}))
+        self.assertFalse(equiv_test.rules_current({"address": "0x7100000d40", "rules": "12"}))
 
     def test_a_behaves_row_needs_a_functional_mark_and_current_code(self):
         table = {0x7100000100: self.row(verdict="behaves")}
