@@ -10,9 +10,9 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 8,0x7100001be8,0x7100001fb8,UnkTU8,high,unknown,partial,4,976,3,0,0,0,0,1,0,248,248
 9,0x7100001fb8,0x7100002e74,UnkTU9,high,unknown,partial,12,3716,11,0,0,0,0,1,0,2484,2484
 10,0x7100002e74,0x71000042b4,base::animation::CAnimationBlendSkeletonTransformer,high,engine/base,partial,37,5172,36,0,0,0,0,1,0,4816,4816
-11,0x71000042b4,0x7100005808,base::animation::CAnimationResource,high,unknown,partial,39,5440,38,0,0,1,0,0,0,5344,5344
+11,0x71000042b4,0x7100005808,base::animation::CAnimationResource,high,engine/base,partial,39,5440,38,0,0,1,0,0,0,5344,5344
 12,0x7100005808,0x7100006254,base::animation::CAnimationSkeletonTransformer,high,engine/base,partial,32,2636,31,0,0,0,0,1,0,2428,2428
-13,0x7100006254,0x710000928c,base::animation::CBlendSpace1D,high,unknown,partial,86,12328,79,0,0,0,0,7,0,7520,7520
+13,0x7100006254,0x710000928c,base::animation::CBlendSpace1D,high,engine/base,partial,86,12328,79,0,0,0,0,7,0,7520,7520
 14,0x710000928c,0x7100011758,base::animation::CBlendSpaceResource,high,engine/reflection,partial,251,33940,245,2,1,0,0,4,0,28676,29200
 15,0x7100011760,0x7100011824,UnkTU15,high,unknown,partial,2,196,1,0,0,0,0,1,0,68,68
 16,0x7100011824,0x7100011a60,UnkTU16,high,unknown,matched,16,556,16,0,0,0,0,0,0,556,556
@@ -28,7 +28,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 26,0x710001f9b0,0x710001fa30,UnkTU26,high,unknown,matched,1,128,1,0,0,0,0,0,0,128,128
 27,0x710001fa30,0x71000233dc,UnkTU27,high,unknown,partial,65,14760,64,0,0,0,0,1,0,14568,14568
 28,0x71000233e0,0x7100023460,UnkTU28,high,unknown,matched,1,128,1,0,0,0,0,0,0,128,128
-29,0x7100023460,0x7100024fd4,base::core::CBaseObject,high,engine/reflection,partial,65,7016,63,0,0,0,0,2,0,5156,5156
+29,0x7100023460,0x7100024fd4,base::core::CBaseObject,high,engine/base,partial,65,7016,63,0,0,0,0,2,0,5156,5156
 30,0x7100024fe0,0x7100025060,UnkTU30,high,engine/base,matched,1,128,1,0,0,0,0,0,0,128,128
 31,0x7100025060,0x71000255c4,base::core::CDefinition,high,engine/base,matched,12,1376,12,0,0,0,0,0,1,1376,1376
 32,0x71000255c4,0x7100027774,UnkTU32,high,engine/base,partial,38,8608,34,1,1,0,0,3,0,6744,7236
@@ -353,7 +353,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 351,0x71002647bc,0x71002696e0,navmesh::CDynamicSmartLinkGroup,high,ai/navmesh,matched,148,20256,148,0,0,0,0,0,0,20256,20256
 352,0x71002696e0,0x710026ca80,navmesh::CDynamicSmartLinkRule,high,engine/reflection,matched,136,13208,136,0,0,0,0,0,1,13208,13208
 353,0x710026ca80,0x710026d6d0,navmesh::CDynamicSmartLinkRules,high,ai/navmesh,partial,17,3144,16,0,0,0,0,1,0,2012,2012
-354,0x710026d6d0,0x7100274548,navmesh::CFixedDynamicSmartLinkRule,high,unknown,partial,163,28268,156,0,0,0,0,7,0,17784,17784
+354,0x710026d6d0,0x7100274548,navmesh::CFixedDynamicSmartLinkRule,high,ai/navmesh,partial,163,28268,156,0,0,0,0,7,0,17784,17784
 355,0x7100274548,0x71002810b0,navmesh::CNavMesh,high,ai/navmesh,partial,89,52052,67,6,1,2,0,14,0,21124,21480
 356,0x71002810b0,0x710028659c,UnkTU356,high,ai/navmesh,partial,23,21736,5,1,0,1,0,16,0,1152,1152
 357,0x710028659c,0x71002871cc,UnkTU357,high,unknown,partial,12,3112,10,1,0,1,0,0,0,1780,1780
@@ -424,7 +424,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 422,0x71002e85e0,0x71002e8ad0,animtree::CSamusLegsBoneControl,high,animation,matched,14,1252,14,0,0,0,0,0,0,1252,1252
 423,0x71002e8ad0,0x71002e9670,animtree::CSamusLegsBoneControlDef,high,animation,matched,17,2972,17,0,0,0,0,0,0,2972,2972
 424,0x71002e9670,0x71002eff6c,CPlaythrough,high,engine/reflection,partial,199,26864,197,0,0,0,0,2,0,24832,24832
-425,0x71002eff6c,0x71002f650c,CPlaythroughDef,high,engine/reflection,partial,196,26004,195,0,0,0,0,1,0,25404,25404
+425,0x71002eff6c,0x71002f650c,CPlaythroughDef,high,unknown,partial,196,26004,195,0,0,0,0,1,0,25404,25404
 426,0x71002f650c,0x71002f8194,UnkTU426,high,unknown,partial,35,7300,31,0,0,2,0,2,0,6348,6348
 427,0x71002f8194,0x71002facc0,CAbility,high,game,partial,105,11044,103,0,0,1,0,1,0,9980,9980
 428,0x71002facc0,0x71002fd4b0,CAbilityComponent,high,game/components,partial,15,10212,14,0,0,1,0,0,1,8932,8932
@@ -732,7 +732,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 730,0x7100494980,0x71004951b0,CChozoWarriorGlaiveSpinAttack,high,game/ai,partial,25,2092,24,0,0,0,0,1,0,1724,1724
 731,0x71004951b0,0x7100496620,CChozoWarriorGlaiveWalljumpAttack,high,game/ai,partial,30,5228,29,0,0,0,0,1,0,3776,3776
 732,0x7100496620,0x7100497b38,CCharClassChozoWarriorAIComponent,high,game/characters,matched,34,5400,34,0,0,0,0,0,0,5400,5400
-733,0x7100497b38,0x710049da84,CChozoWarriorAIComponent,high,game/ai,partial,75,24392,61,1,1,1,0,12,0,11064,11824
+733,0x7100497b38,0x710049da84,CChozoWarriorAIComponent,high,game/ai,partial,75,24392,63,1,1,1,0,10,0,12860,13620
 734,0x710049da84,0x710049de60,CCharClassChozoZombieXPoisonClawsAttack,high,game/characters,matched,14,988,14,0,0,0,0,0,0,988,988
 735,0x710049de60,0x710049f650,CChozoZombieXPoisonClawsAttack,high,game/ai,matched,43,6116,43,0,0,0,0,0,0,6116,6116
 736,0x710049f650,0x710049fb60,CCharClassChozoZombieXAIComponent,high,game/characters,matched,15,1284,15,0,0,0,0,0,0,1284,1284
@@ -810,7 +810,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 808,0x710051f250,0x710051f640,CCharClassEmmyAttackComponent,high,game/characters,matched,17,1000,17,0,0,0,0,0,0,1000,1000
 809,0x710051f640,0x71005311c8,CCharClassEmmyMovement,medium,game/characters,matched,187,72576,187,0,0,0,0,0,0,72576,72576
 810,0x71005311c8,0x7100537bf0,CEmmyOverrideDeathPositionDef,high,engine/reflection,matched,59,27164,59,0,0,0,0,0,0,27164,27164
-811,0x7100537bf0,0x710056a378,CEmmyAIComponent,medium,unknown,partial,754,206708,674,8,3,9,0,63,0,101568,102220
+811,0x7100537bf0,0x710056a378,CEmmyAIComponent,medium,unknown,partial,754,206708,675,8,3,9,0,62,0,102180,102832
 812,0x710056a378,0x710056b050,CEmmyAttackComponent,medium,game/components,partial,24,3284,23,0,0,0,0,1,0,2732,2732
 813,0x710056b050,0x7100571348,CEmmyConfiguration,high,game,matched,42,25328,42,0,0,0,0,0,0,25328,25328
 814,0x7100571348,0x7100571b18,CEmmyMovement,high,game,matched,26,1988,26,0,0,0,0,0,0,1988,1988
@@ -821,7 +821,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 819,0x710057513c,0x7100578fac,CEnemyPreset,high,engine/reflection,matched,152,15984,152,0,0,0,0,0,0,15984,15984
 820,0x7100578fac,0x71005793d0,CCharClassFingSwarmControllerComponent,high,game/characters,matched,20,1060,20,0,0,0,0,0,0,1060,1060
 821,0x71005793d0,0x710057a010,CFingSwarmControllerComponent,high,game/components,partial,17,3128,16,0,0,0,0,1,0,1488,1488
-822,0x710057a010,0x710057a4cc,UnkTU822,high,unknown,matched,7,1212,7,0,0,0,0,0,0,1212,1212
+822,0x710057a010,0x710057a4cc,UnkTU822,high,game/ai,matched,7,1212,7,0,0,0,0,0,0,1212,1212
 823,0x710057a4cc,0x710057b950,CCharClassFulmiteBellyMineAIComponent,high,game/characters,matched,15,5244,15,0,0,0,0,0,0,5244,5244
 824,0x710057b950,0x710057bd40,CCharClassFulmiteBellyMineAttackComponent,high,game/characters,matched,17,1000,17,0,0,0,0,0,0,1000,1000
 825,0x710057bd40,0x710057c140,CCharClassFulmiteBellyMineMovementComponent,high,game/characters,matched,16,1012,16,0,0,0,0,0,0,1012,1012
@@ -892,7 +892,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 890,0x71005c9460,0x71005c9980,behaviortree::CIsInHightPositionCondition,high,ai/behaviortree,partial,18,1300,17,0,0,0,0,1,0,1000,1000
 891,0x71005c9980,0x71005ca674,CCharClassInfesterAIComponent,high,game/characters,matched,29,3304,29,0,0,0,0,0,0,3304,3304
 892,0x71005ca674,0x71005cce80,CInfesterAIComponent,high,game/ai,partial,37,10248,34,0,0,0,0,3,0,6568,6568
-893,0x71005cce80,0x71005cd2fc,UnkTU893,high,unknown,matched,7,1140,7,0,0,0,0,0,0,1140,1140
+893,0x71005cce80,0x71005cd2fc,UnkTU893,high,game/ai,matched,7,1140,7,0,0,0,0,0,0,1140,1140
 894,0x71005cd2fc,0x71005ce070,CCharClassInfesterBallAIComponent,high,game/characters,matched,15,3444,15,0,0,0,0,0,0,3444,3444
 895,0x71005ce070,0x71005ce460,CCharClassInfesterBallAttackComponent,high,game/characters,matched,17,1000,17,0,0,0,0,0,0,1000,1000
 896,0x71005ce460,0x71005ce9a0,CCharClassInfesterBallLifeComponent,high,game/characters,matched,19,1344,19,0,0,0,0,0,0,1344,1344
@@ -920,7 +920,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 918,0x71005f6360,0x71005f7a48,CKraidSpinningNailsAttack,high,game/ai,partial,29,5864,26,0,0,0,0,3,0,3256,3256
 919,0x71005f7a48,0x71005f8668,CKraidTripleFlyingSpikesAttack,high,game/ai,matched,24,3104,24,0,0,0,0,0,0,3104,3104
 920,0x71005f8668,0x71005fac70,CCharClassKraidAIComponent,high,game/characters,matched,34,9736,34,0,0,0,0,0,0,9736,9736
-921,0x71005fac70,0x71006023bc,CKraidAIComponent,high,game/ai,partial,77,30532,67,1,1,0,0,9,0,18240,19892
+921,0x71005fac70,0x71006023bc,CKraidAIComponent,high,game/ai,partial,77,30532,68,1,1,0,0,8,0,18848,20500
 922,0x71006023bc,0x7100602880,CCharClassKraidAcidBlobsMovementComponent,high,game/characters,matched,16,1216,16,0,0,0,0,0,0,1216,1216
 923,0x7100602880,0x7100602d40,CCharClassKraidBouncingCreaturesMovementComponent,high,game/characters,matched,16,1216,16,0,0,0,0,0,0,1216,1216
 924,0x7100602d40,0x71006035f0,CCharClassKraidNailMovementComponent,high,game/characters,matched,16,2216,16,0,0,0,0,0,0,2216,2216
@@ -949,7 +949,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 947,0x710062b670,0x710062c518,CCharClassObsydomithonAIComponent,high,game/characters,matched,34,3752,34,0,0,0,0,0,0,3752,3752
 948,0x710062c518,0x7100630144,CObsydomithonAIComponent,high,game/ai,partial,46,15404,40,0,0,0,0,6,0,7200,7200
 949,0x7100630144,0x7100630f68,CCharClassPoisonFlyDiveAttack,high,game/characters,matched,32,3616,32,0,0,0,0,0,0,3616,3616
-950,0x7100630f68,0x7100633be4,CPoisonFlyDiveAttack,high,game/ai,partial,40,11376,34,1,1,0,0,5,0,6676,7088
+950,0x7100630f68,0x7100633be4,CPoisonFlyDiveAttack,high,game/ai,partial,40,11376,35,1,1,0,0,4,0,7100,7512
 951,0x7100633be4,0x7100634b60,behaviortree::CPoisonFlyChasePlayerAction,high,ai/behaviortree,partial,20,3956,19,0,0,0,0,1,0,1888,1888
 952,0x7100634b60,0x7100635910,behaviortree::CPoisonFlyOnSamusDetectedAction,high,ai/behaviortree,partial,20,3504,18,0,0,0,0,2,0,1024,1024
 953,0x7100635910,0x7100635e10,behaviortree::CPoisonFlyRequestAttackOffset,high,ai/behaviortree,matched,20,1268,20,0,0,0,0,0,0,1268,1268
@@ -990,7 +990,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 988,0x7100668b20,0x71006695e0,CRodomithonXAIComponent,high,game/ai,matched,22,2752,22,0,0,0,0,0,0,2752,2752
 989,0x71006695e0,0x710066a088,CCharClassRodotukSuckAttack,high,game/characters,matched,30,2724,30,0,0,0,0,0,0,2724,2724
 990,0x710066a088,0x710066cd70,CRodotukSuckAttack,high,game/ai,partial,37,11492,34,0,0,0,0,3,0,5728,5728
-991,0x710066cd70,0x7100671df4,CCharClassRodotukAIComponent,high,engine/reflection,partial,164,20600,161,0,0,0,0,3,0,19424,19424
+991,0x710066cd70,0x7100671df4,CCharClassRodotukAIComponent,high,game/characters,partial,164,20600,161,0,0,0,0,3,0,19424,19424
 992,0x7100671df4,0x71006727b0,CRodotukAIComponent,high,game/ai,matched,29,2488,29,0,0,0,0,0,0,2488,2488
 993,0x71006727b0,0x7100672b90,CCharClassSabotoruTurnInDoorAttack,high,game/characters,matched,14,988,14,0,0,0,0,0,0,988,988
 994,0x7100672b90,0x71006743b4,CSabotoruTurnInDoorAttack,high,game/ai,partial,43,6168,42,0,0,0,0,1,0,5200,5200
@@ -1037,7 +1037,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1035,0x710069ef40,0x71006a0bb0,CScourgeAIComponent,high,game/ai,partial,37,7268,33,0,0,0,0,4,0,5764,5764
 1036,0x71006a0bb0,0x71006a188c,UnkTU1036,high,unknown,partial,16,3284,13,0,0,0,0,3,0,1024,1024
 1037,0x71006a188c,0x71006a1cc0,CScourgeLifeComponent,high,game/components,matched,14,1072,14,0,0,0,0,0,0,1072,1072
-1038,0x71006a1cc0,0x71006a272c,UnkTU1038,high,unknown,partial,12,2668,11,0,0,0,0,1,0,2152,2152
+1038,0x71006a1cc0,0x71006a272c,UnkTU1038,high,game/ai,partial,12,2668,11,0,0,0,0,1,0,2152,2152
 1039,0x71006a272c,0x71006a2dd0,CCharClassShakernautDoubleGroundShockAttack,high,game/characters,matched,14,1696,14,0,0,0,0,0,0,1696,1696
 1040,0x71006a2dd0,0x71006a3520,CCharClassShakernautPiercingLaserAttack,high,game/characters,matched,14,1864,14,0,0,0,0,0,0,1864,1864
 1041,0x71006a3520,0x71006a632c,CShakernautDoubleGroundShockAttack,high,game/ai,partial,55,11784,52,0,0,1,0,2,0,9048,9048
@@ -1145,7 +1145,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1143,0x7100716370,0x71007163fc,UnkTU1143,high,unknown,matched,1,140,1,0,0,0,0,0,0,140,140
 1144,0x71007163fc,0x71007167f0,CCharClassAreaMusicComponent,high,game/characters,matched,17,1012,17,0,0,0,0,0,0,1012,1012
 1145,0x71007167f0,0x7100716bf0,CCharClassAreaSoundEffectsComponent,high,game/characters,matched,17,1012,17,0,0,0,0,0,0,1012,1012
-1146,0x7100716bf0,0x7100717574,CCharClassProtoEmmyChaseMusicTriggerComponent,high,game/characters,matched,32,2436,32,0,0,0,0,0,0,2436,2436
+1146,0x7100716bf0,0x7100717574,CCharClassProtoEmmyChaseMusicTriggerComponent,high,game/components,matched,32,2436,32,0,0,0,0,0,0,2436,2436
 1147,0x7100717574,0x7100718714,CCharClassSoundTriggerComponent,high,audio,partial,43,4508,42,0,0,0,0,1,0,4172,4172
 1148,0x7100718714,0x710071ff64,CAudioComponent,high,game/components,partial,64,30796,47,0,0,0,0,17,0,8224,8224
 1149,0x710071ff64,0x7100720460,CCharClassAudioComponent,high,game/characters,matched,17,1276,17,0,0,0,0,0,0,1276,1276
@@ -1207,11 +1207,11 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1205,0x71007991c0,0x710079d314,CCharClassCollisionComponent,high,engine/reflection,partial,144,16716,143,0,0,0,0,1,0,16520,16520
 1206,0x710079d320,0x710079d3ac,UnkTU1206,high,unknown,matched,1,140,1,0,0,0,0,0,0,140,140
 1207,0x710079d3ac,0x71007a11ec,CCubeMapComponent,high,game/components,partial,62,15936,58,0,0,0,0,4,0,13840,13840
-1208,0x71007a11ec,0x71007ae904,CCutsceneComponent,high,game/components,partial,263,55064,255,1,1,0,0,7,0,46224,46756
+1208,0x71007a11ec,0x71007ae904,CCutsceneComponent,high,game/components,partial,263,55064,256,1,1,0,0,6,0,47128,47660
 1209,0x71007ae904,0x71007af310,CDamageComponent,high,game/components,matched,25,2572,25,0,0,0,0,0,0,2572,2572
 1210,0x71007af310,0x71007afa60,CDeathCameraCtrl,high,game,matched,16,1860,16,0,0,0,0,0,0,1860,1860
 1211,0x71007afa60,0x71007b1bac,CDemolitionBlockComponent,high,game/components,partial,41,8520,37,0,0,1,0,3,0,5024,5024
-1212,0x71007b1bac,0x71007b4fac,CCharClassEmmyValveComponent,high,unknown,partial,88,13312,87,0,0,0,0,1,0,12584,12584
+1212,0x71007b1bac,0x71007b4fac,CCharClassEmmyValveComponent,high,game/components,partial,88,13312,87,0,0,0,0,1,0,12584,12584
 1213,0x71007b4fac,0x71007b7380,CDoorEmmyFXComponent,high,game/components,partial,49,9160,46,1,1,0,0,2,0,5144,6180
 1214,0x71007b7380,0x71007b78f0,CCharClassSensorDoorComponent,high,game/characters,matched,17,1392,17,0,0,0,0,0,0,1392,1392
 1215,0x71007b78f0,0x71007b9608,CSensorDoorComponent,high,game/components,partial,58,7444,56,0,0,0,0,2,0,6756,6756
@@ -1246,11 +1246,11 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1244,0x71007d6390,0x71007d6c84,CCharClassAimCameraEnabledVisibleOnlyComponent,high,game/components,matched,35,2280,35,0,0,0,0,0,0,2280,2280
 1245,0x71007d6c84,0x71007d78b0,CEmmyWakeUpComponent,high,game/components,matched,27,3108,27,0,0,0,0,0,0,3108,3108
 1246,0x71007d78b0,0x71007db81c,CEvacuationCountDown,medium,game,partial,51,16232,50,0,0,0,0,1,0,15180,15180
-1247,0x71007db81c,0x71007dcff0,CCharClassEventPropComponent,high,unknown,matched,50,6088,50,0,0,0,0,0,0,6088,6088
+1247,0x71007db81c,0x71007dcff0,CCharClassEventPropComponent,high,game/components,matched,50,6088,50,0,0,0,0,0,0,6088,6088
 1248,0x71007dcff0,0x71007dd3f0,CCharClassGooplotCapsuleComponent,high,game/characters,matched,16,1020,16,0,0,0,0,0,0,1020,1020
 1249,0x71007dd3f0,0x71007ddf80,CProfessorDoorComponent,high,game/components,matched,27,2952,27,0,0,0,0,0,0,2952,2952
 1250,0x71007ddf80,0x71007dff10,CQuarentineDoorComponent,high,game/components,partial,62,8080,61,0,0,0,0,1,0,7768,7768
-1251,0x71007dff10,0x71007e5b64,CCharClassEventScenarioComponent,high,unknown,partial,73,23636,65,2,2,0,0,6,0,13956,14984
+1251,0x71007dff10,0x71007e5b64,CCharClassEventScenarioComponent,high,game/components,partial,73,23636,65,2,2,0,0,6,0,13956,14984
 1252,0x71007e5b64,0x71007e6070,CFixedCameraCtrl,high,game,matched,17,1284,17,0,0,0,0,0,0,1284,1284
 1253,0x71007e6070,0x71007e6a08,CFloatingPropActingComponent,high,game/components,matched,25,2448,25,0,0,0,0,0,0,2448,2448
 1254,0x71007e6a08,0x71007e70b0,CFloorShockWaveComponent,high,game/components,matched,22,1700,22,0,0,0,0,0,0,1700,1700
@@ -1273,7 +1273,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1271,0x7100807e90,0x710080ef04,CHecathonPlanktonFXComponent,high,game/components,partial,29,28780,23,0,0,1,0,5,0,3020,3020
 1272,0x710080ef04,0x710080f9e0,CScorpiusFXComponent,high,game/components,partial,25,2772,24,0,0,0,0,1,0,2512,2512
 1273,0x710080f9e0,0x710080fc8c,UnkTU1273,high,game/components,matched,5,672,5,0,0,0,0,0,0,672,672
-1274,0x710080fc90,0x7100815e94,CStandaloneFXComponent,high,unknown,partial,162,25092,159,0,0,0,0,3,0,23880,23880
+1274,0x710080fc90,0x7100815e94,CStandaloneFXComponent,high,game/components,partial,162,25092,159,0,0,0,0,3,0,23880,23880
 1275,0x7100815e94,0x71008163f0,CCharClassGrappleBeamComponent,high,game/characters,matched,16,1364,16,0,0,0,0,0,0,1364,1364
 1276,0x71008163f0,0x7100816e70,CCharClassGrapplePointComponent,high,game/characters,matched,21,2676,21,0,0,0,0,0,0,2676,2676
 1277,0x7100816e70,0x7100821f40,CGrappleBeamComponent,high,game/components,partial,116,45212,98,9,5,0,0,9,0,18644,21016
@@ -1291,7 +1291,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1289,0x7100828c40,0x71008292c0,CCharClassDoorGrapplePointComponent,high,game/characters,matched,17,1652,17,0,0,0,0,0,0,1652,1652
 1290,0x71008292c0,0x7100829b78,CDoorGrapplePointComponent,high,game/components,partial,25,2228,24,0,0,0,0,1,0,1828,1828
 1291,0x7100829b78,0x710082a000,CDummyPullableGrapplePointComponent,high,game/components,matched,19,1160,19,0,0,0,0,0,0,1160,1160
-1292,0x710082a000,0x710082b2bc,CMovableGrapplePointComponent,high,game/components,partial,27,4792,24,0,0,0,0,3,0,2324,2324
+1292,0x710082a000,0x710082b2bc,CMovableGrapplePointComponent,high,game/components,partial,27,4792,25,0,0,0,0,2,0,2696,2696
 1293,0x710082b2bc,0x710082b9a0,CCharClassPlatformTrapGrapplePointComponent,high,game/characters,matched,18,1756,18,0,0,0,0,0,0,1756,1756
 1294,0x710082b9a0,0x710082c6a8,CPlatformTrapGrapplePointComponent,high,game/components,partial,26,3332,24,0,0,0,0,2,0,2080,2080
 1295,0x710082c6a8,0x710082d53c,CPullableGrapplePointComponent,high,game/components,partial,32,3720,31,0,0,0,0,1,0,3268,3268
@@ -1331,7 +1331,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1329,0x7100876670,0x7100876e50,CChainReactionActionSwitcherComponent,high,game/components,matched,22,2004,22,0,0,0,0,0,0,2004,2004
 1330,0x7100876e50,0x71008776e0,CCharClassActionSwitcherComponent,high,game/characters,matched,17,2188,17,0,0,0,0,0,0,2188,2188
 1331,0x71008776e0,0x7100877b90,CActivatableByProjectileComponent,high,game/components,matched,20,1200,20,0,0,0,0,0,0,1200,1200
-1332,0x7100877b90,0x710087902c,CCharClassActivatableComponent,high,unknown,matched,47,5264,47,0,0,0,0,0,0,5264,5264
+1332,0x7100877b90,0x710087902c,CCharClassActivatableComponent,high,game/components,matched,47,5264,47,0,0,0,0,0,0,5264,5264
 1333,0x710087902c,0x710087a44c,CCharClassLavaPumpComponent,high,game/components,matched,54,5152,54,0,0,0,0,0,0,5152,5152
 1334,0x710087a44c,0x710087bbb0,CThermalRoomConnectionFX,high,game,partial,24,5980,22,0,0,0,0,2,0,2544,2544
 1335,0x710087bbb0,0x710087c1c0,CThermalRoomFX,high,game,matched,24,1548,24,0,0,0,0,0,0,1548,1548
@@ -1345,8 +1345,8 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1343,0x7100885ad0,0x7100889444,CMorphBallLauncherComponent,high,game/components,partial,75,14700,70,0,0,1,0,4,0,9748,9748
 1344,0x7100889444,0x710088a0b8,CMorphBallLauncherExitComponent,high,game/components,partial,20,3180,19,0,0,0,0,1,0,2572,2572
 1345,0x710088a0b8,0x710088d2c4,CCharClassMushroomPlatformComponent,high,game/components,partial,87,12804,82,0,0,0,0,5,0,9496,9496
-1346,0x710088d2c4,0x71008969f0,CCharClassShootActivatorComponent,high,unknown,partial,204,38696,200,0,0,0,0,4,0,34992,34992
-1347,0x71008969f0,0x71008988f8,CCharClassShootActivatorHidrogigaComponent,high,unknown,partial,46,7932,43,0,0,0,0,3,0,5068,5068
+1346,0x710088d2c4,0x71008969f0,CCharClassShootActivatorComponent,high,game/components,partial,204,38696,200,0,0,0,0,4,0,34992,34992
+1347,0x71008969f0,0x71008988f8,CCharClassShootActivatorHidrogigaComponent,high,game/components,partial,46,7932,43,0,0,0,0,3,0,5068,5068
 1348,0x71008988f8,0x7100898f00,CSpbSprActivator,high,game,matched,5,1532,5,0,0,0,0,0,0,1532,1532
 1349,0x7100898f00,0x7100898fbc,CSpbSprActivator,high,game,matched,1,188,1,0,0,0,0,0,0,188,188
 1350,0x7100898fbc,0x71008a0268,CCharClassSteamJetComponent,high,game/components,partial,103,29344,95,2,2,0,0,6,0,22456,23356
@@ -1354,7 +1354,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1352,0x71008a0760,0x71008a2d6c,CWaterNozzleComponent,high,game/components,partial,76,9728,73,0,0,0,0,3,0,7332,7332
 1353,0x71008a2d6c,0x71008a3674,CLandmarkComponent,high,game/components,matched,25,2304,25,0,0,0,0,0,0,2304,2304
 1354,0x71008a3674,0x71008a47e0,CBasicLifeComponent,high,game/components,matched,34,4452,34,0,0,0,0,0,0,4452,4452
-1355,0x71008a47e0,0x71008acaa8,CBeamBoxComponent,high,unknown,partial,163,33472,159,0,0,0,0,4,0,25868,25868
+1355,0x71008a47e0,0x71008acaa8,CBeamBoxComponent,high,game/components,partial,163,33472,159,0,0,0,0,4,0,25868,25868
 1356,0x71008acaa8,0x71008ad3d0,CBeamDoorLifeComponent,high,game/components,partial,23,2344,22,0,0,0,0,1,0,1812,1812
 1357,0x71008ad3d0,0x71008ad810,CBossLifeComponent,high,game/components,matched,15,1080,15,0,0,0,0,0,0,1080,1080
 1358,0x71008ad810,0x71008adf30,CCharClassBasicLifeComponent,high,game/characters,matched,18,1816,18,0,0,0,0,0,0,1816,1816
@@ -1383,7 +1383,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1381,0x71008e45cc,0x71008e568c,CPowerUpLifeComponent,high,game/components,matched,23,4280,23,0,0,0,0,0,0,4280,4280
 1382,0x71008e568c,0x71008e63bc,UnkTU1382,high,game/components,partial,15,3376,14,0,0,0,0,1,0,1864,1864
 1383,0x71008e63bc,0x71008e6bcc,UnkTU1383,high,engine/reflection,partial,18,2060,16,0,0,0,0,2,0,1244,1244
-1384,0x71008e6bcc,0x71008e8984,CCharClassLightingComponent,high,game/characters,matched,62,7608,62,0,0,0,0,0,0,7608,7608
+1384,0x71008e6bcc,0x71008e8984,CCharClassLightingComponent,high,game/components,matched,62,7608,62,0,0,0,0,0,0,7608,7608
 1385,0x71008e8984,0x71008e8f5c,UnkTU1385,high,game/components,partial,18,1488,16,0,0,0,0,2,0,672,672
 1386,0x71008e8f5c,0x71008e986c,UnkTU1386,high,game/components,partial,18,2320,15,2,2,0,0,1,0,832,1604
 1387,0x71008e986c,0x71008ea2cc,UnkTU1387,high,game/components,partial,20,2648,17,1,1,0,0,2,0,1172,1272
@@ -1392,13 +1392,13 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1390,0x71008efba0,0x71008f2680,COmniLightComponent,high,game/components,matched,72,10968,72,0,0,0,0,0,0,10968,10968
 1391,0x71008f2680,0x71008f52c0,CSegmentLightComponent,high,game/components,matched,70,11320,70,0,0,0,0,0,0,11320,11320
 1392,0x71008f52c0,0x71008fab30,CSpotLightComponent,high,game/components,partial,100,22636,99,0,0,0,0,1,0,21896,21896
-1393,0x71008fab30,0x71008fdfb8,CCharClassLavaPoolComponent,high,unknown,partial,89,13440,87,0,0,1,0,1,0,12572,12572
-1394,0x71008fdfb8,0x71009058b0,CCharClassLiquidPoolComponent,high,unknown,partial,185,30956,183,0,0,0,0,2,1,29284,29284
+1393,0x71008fab30,0x71008fdfb8,CCharClassLavaPoolComponent,high,game/components,partial,89,13440,87,0,0,1,0,1,0,12572,12572
+1394,0x71008fdfb8,0x71009058b0,CCharClassLiquidPoolComponent,high,engine/reflection,partial,185,30956,183,0,0,0,0,2,1,29284,29284
 1395,0x71009058b0,0x7100906580,CLiquidSimulationComponent,high,game/components,partial,29,3280,25,1,0,0,0,3,0,1700,1700
 1396,0x7100906580,0x710090e3f0,CCharClassWaterPoolComponent,high,unknown,partial,194,32360,187,0,0,0,0,7,0,25456,25456
 1397,0x710090e3f0,0x710090efb0,CSoundListenerComponent,high,audio,matched,23,2996,23,0,0,0,0,0,0,2996,2996
 1398,0x710090efb0,0x710091031c,CLogicActionTriggerComponent,high,game/components,matched,34,4972,34,0,0,0,0,0,0,4972,4972
-1399,0x710091031c,0x7100911764,CLogicCameraComponent,high,engine/reflection,matched,57,5188,57,0,0,0,0,0,0,5188,5188
+1399,0x710091031c,0x7100911764,CLogicCameraComponent,high,game/components,matched,57,5188,57,0,0,0,0,0,0,5188,5188
 1400,0x7100911764,0x71009120e0,CLogicLookAtPlayerComponent,high,game/components,partial,21,2416,20,0,0,0,0,1,0,1404,1404
 1401,0x71009120e0,0x7100912a34,CLogicPathComponent,high,game/components,matched,25,2380,25,0,0,0,0,0,0,2380,2380
 1402,0x7100912a34,0x7100917364,CLogicShapeComponent,high,engine/reflection,matched,165,18724,165,0,0,0,0,0,0,18724,18724
@@ -1453,7 +1453,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1451,0x710097ff8c,0x710098008c,UnkTU1451,high,unknown,matched,6,244,6,0,0,0,0,0,0,244,244
 1452,0x710098008c,0x71009826c4,UnkTU1452,high,unknown,partial,47,9772,42,0,0,0,0,5,0,6500,6500
 1453,0x71009826c4,0x7100982c7c,UnkTU1453,high,engine/reflection,matched,14,1460,14,0,0,0,0,0,0,1460,1460
-1454,0x7100982c7c,0x710098834c,UnkTU1454,high,unknown,partial,84,22212,71,1,1,0,0,12,0,7944,8180
+1454,0x7100982c7c,0x710098834c,UnkTU1454,high,unknown,partial,84,22212,72,1,1,0,0,11,0,8964,9200
 1455,0x710098834c,0x710098e3e0,CSamusAirMovementState::CParams,high,game/player,partial,91,24724,77,2,1,1,0,11,0,10096,10228
 1456,0x710098e3e0,0x710098fd18,CSamusAnalogAimMovementState::CParams,high,game/player,partial,31,6448,25,0,0,0,0,6,0,2424,2424
 1457,0x710098fd18,0x71009912c8,CSamusCrouchMovementState::CParams,high,game/player,partial,30,5544,26,0,0,1,0,3,0,2336,2336
@@ -1536,14 +1536,14 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1534,0x7100a1d704,0x7100a1db40,CSlowNailongSpawnPointComponent,high,game/components,matched,14,1072,14,0,0,0,0,0,0,1072,1072
 1535,0x7100a1db40,0x7100a208b4,CSpecialEnergyComponent,high,game/components,partial,54,11624,51,1,1,0,0,2,0,10416,10672
 1536,0x7100a208b4,0x7100a21900,CSynchronizedBlockCameraCtrl,high,game,partial,28,4164,27,0,0,0,0,1,0,3288,3288
-1537,0x7100a21900,0x7100a24a50,CFreezeRoomComponent,high,unknown,partial,69,12612,67,0,0,0,0,2,0,10272,10272
-1538,0x7100a24a50,0x7100a287fc,CHeatRoomComponent,high,unknown,partial,77,15784,75,0,0,0,0,2,0,13436,13436
+1537,0x7100a21900,0x7100a24a50,CFreezeRoomComponent,high,game/components,partial,69,12612,67,0,0,0,0,2,0,10272,10272
+1538,0x7100a24a50,0x7100a287fc,CHeatRoomComponent,high,game/components,partial,77,15784,75,0,0,0,0,2,0,13436,13436
 1539,0x7100a287fc,0x7100a28ca0,CNoFreezeRoomComponent,high,game/components,matched,14,1184,14,0,0,0,0,0,0,1184,1184
 1540,0x7100a28ca0,0x7100a2960c,CThermalReactionComponent,high,game/components,matched,24,2400,24,0,0,0,0,0,0,2400,2400
 1541,0x7100a2960c,0x7100a29e60,CLavapumpThermalReactionComponent,high,game/components,matched,16,2124,16,0,0,0,0,0,0,2124,2124
 1542,0x7100a29e60,0x7100a2ec48,CTimelineComponent,high,game/components,partial,90,19924,84,2,0,0,0,4,0,16436,16436
 1543,0x7100a2ec48,0x7100a2f520,CCutsceneTriggerComponent,high,game/components,matched,17,2252,17,0,0,0,0,0,0,2252,2252
-1544,0x7100a2f520,0x7100a30cd0,CCharClassSoundProofTriggerComponent,high,unknown,partial,41,6052,39,0,0,0,0,2,0,4168,4168
+1544,0x7100a2f520,0x7100a30cd0,CCharClassSoundProofTriggerComponent,high,audio,partial,41,6052,39,0,0,0,0,2,0,4168,4168
 1545,0x7100a30cd0,0x7100a37014,CAllowCoolShinesparkLogicAction,high,engine/reflection,matched,230,25400,230,0,0,0,0,0,0,25400,25400
 1546,0x7100a37014,0x7100a378a0,CChangeSetupLogicAction,high,game/ai,matched,14,2188,14,0,0,0,0,0,0,2188,2188
 1547,0x7100a378a0,0x7100a3cc30,CChangeStateDoorsLogicAction,high,engine/reflection,partial,153,21392,149,0,0,0,0,4,0,18916,18916
@@ -1559,9 +1559,9 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1557,0x7100a40bd0,0x7100a41b94,CSaveGameLogicAction,high,game/ai,matched,28,4032,28,0,0,0,0,0,0,4032,4032
 1558,0x7100a41b94,0x7100a42230,CSaveGameToSnapshotLogicAction,high,game/ai,matched,15,1684,15,0,0,0,0,0,0,1684,1684
 1559,0x7100a42230,0x7100a42d70,CSaveSnapshotToCheckpointLogicAction,high,game/ai,matched,15,2872,15,0,0,0,0,0,0,2872,2872
-1560,0x7100a42d70,0x7100a45414,CCharClassTunnelTrapMorphballComponent,high,unknown,partial,63,9880,62,0,0,0,0,1,0,9148,9148
+1560,0x7100a42d70,0x7100a45414,CCharClassTunnelTrapMorphballComponent,high,game/components,partial,63,9880,62,0,0,0,0,1,0,9148,9148
 1561,0x7100a45414,0x7100a461c0,CCharClassBaseDamageTriggerComponent,high,game/components,matched,36,3484,36,0,0,0,0,0,1,3484,3484
-1562,0x7100a461c0,0x7100a4983c,CCharClassBaseTriggerComponent,high,unknown,partial,65,13944,59,0,0,1,0,5,0,8324,8324
+1562,0x7100a461c0,0x7100a4983c,CCharClassBaseTriggerComponent,high,game/components,partial,65,13944,59,0,0,1,0,5,0,8324,8324
 1563,0x7100a4983c,0x7100a4b7c4,CCharClassDamageTriggerComponent,high,game/characters,matched,56,8072,56,0,0,0,0,0,0,8072,8072
 1564,0x7100a4b7c4,0x7100a4cec8,CColliderTriggerComponent,high,game/components,partial,30,5892,27,0,0,1,0,2,0,3860,3860
 1565,0x7100a4cec8,0x7100a4d9e4,CEmmyStateOverrideLogicAction,high,game/ai,matched,27,2836,27,0,0,0,0,0,0,2836,2836
@@ -1580,7 +1580,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1578,0x7100a59a00,0x7100a653b8,CTriggerComponent,high,game/components,partial,251,47540,243,0,0,0,0,8,1,42692,42692
 1579,0x7100a653b8,0x7100a6960c,CWaterTriggerChangeComponent,high,game/components,partial,40,16968,36,0,0,0,0,4,0,7820,7820
 1580,0x7100a6960c,0x7100a6b5b4,CAccessPointCommanderComponent,high,game/components,matched,42,8092,42,0,0,0,0,0,0,8092,8092
-1581,0x7100a6b5b4,0x7100a75ee0,CAccessPointComponent,high,unknown,partial,236,43300,227,0,0,0,0,9,0,34808,34808
+1581,0x7100a6b5b4,0x7100a75ee0,CAccessPointComponent,high,game/components,partial,236,43300,227,0,0,0,0,9,0,34808,34808
 1582,0x7100a75ee0,0x7100a76ec0,CCharClassAccessPointComponent,high,game/characters,matched,18,4056,18,0,0,0,0,0,0,4056,4056
 1583,0x7100a76ec0,0x7100a77c60,CAmmoRechargeComponent,high,game/components,matched,28,3480,28,0,0,0,0,0,0,3480,3480
 1584,0x7100a77c60,0x7100a78f98,CCapsuleUsableComponent,high,game/components,partial,26,4912,24,0,0,0,0,2,0,2716,2716
@@ -1693,7 +1693,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1691,0x7100b498fc,0x7100b4ce74,UnkTU1691,high,gui,partial,50,13684,43,0,0,0,0,7,0,3380,3380
 1692,0x7100b4ce74,0x7100b4d0ec,UnkTU1692,high,unknown,partial,5,632,4,1,0,0,0,0,0,316,316
 1693,0x7100b4d0ec,0x7100b4d4a4,UnkTU1693,high,unknown,matched,6,940,6,0,0,0,0,0,0,940,940
-1694,0x7100b4d4a4,0x7100b4f074,UnkTU1694,high,unknown,partial,6,7116,4,1,1,0,0,1,0,748,2752
+1694,0x7100b4d4a4,0x7100b4f074,UnkTU1694,high,gui,partial,6,7116,4,1,1,0,0,1,0,748,2752
 1695,0x7100b4f074,0x7100b4f2cc,UnkTU1695,high,unknown,matched,5,588,5,0,0,0,0,0,0,588,588
 1696,0x7100b4f2cc,0x7100b4fa9c,UnkTU1696,high,gui,partial,5,1992,4,1,0,0,0,0,0,1676,1676
 1697,0x7100b4fa9c,0x7100b4fe5c,UnkTU1697,high,unknown,partial,5,948,4,1,0,0,0,0,0,632,632
@@ -1949,7 +1949,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 1947,0x7100c10ce0,0x7100c11734,CCharClassCommanderWingsTrack,high,game/characters,matched,28,2644,28,0,0,0,0,0,0,2644,2644
 1948,0x7100c11734,0x7100c11c40,CCharClassCombatTrack,high,game/characters,matched,15,1288,15,0,0,0,0,0,0,1288,1288
 1949,0x7100c11c40,0x7100c12150,CCharClassCooldownXBossCanFireTrack,high,game/characters,matched,15,1288,15,0,0,0,0,0,0,1288,1288
-1950,0x7100c12150,0x7100c134c0,CCharClassCooldownXBossDamageShapesTrack,high,game/characters,partial,19,4968,18,0,0,0,0,1,0,4184,4184
+1950,0x7100c12150,0x7100c134c0,CCharClassCooldownXBossDamageShapesTrack,high,game/characters,matched,19,4968,19,0,0,0,0,0,0,4968,4968
 1951,0x7100c134c0,0x7100c13cf0,CCharClassDamageSourcesTrack,high,game/characters,matched,16,2096,16,0,0,0,0,0,0,2096,2096
 1952,0x7100c13cf0,0x7100c14200,CCharClassDashMeleeDamageTrack,high,game/characters,matched,15,1288,15,0,0,0,0,0,0,1288,1288
 1953,0x7100c14200,0x7100c14980,CCharClassDeathAnimTrack,high,game/characters,matched,15,1916,15,0,0,0,0,0,0,1916,1916
@@ -2201,7 +2201,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2199,0x7100c81264,0x7100c8137c,UnkTU2199,high,unknown,matched,3,272,3,0,0,0,0,0,0,272,272
 2200,0x7100c8137c,0x7100c932c4,CCutSceneDef,medium,game/cutscene,partial,422,73536,412,3,3,2,0,5,0,68832,69924
 2201,0x7100c932c4,0x7100c93ff8,UnkTU2201,high,engine/reflection,matched,30,3380,30,0,0,0,0,0,0,3380,3380
-2202,0x7100c93ff8,0x7100c94244,UnkTU2202,high,audio,matched,2,580,2,0,0,0,0,0,0,580,580
+2202,0x7100c93ff8,0x7100c94244,UnkTU2202,high,unknown,matched,2,580,2,0,0,0,0,0,0,580,580
 2203,0x7100c94244,0x7100c948bc,UnkTU2203,high,engine/reflection,matched,14,1652,14,0,0,0,0,0,0,1652,1652
 2204,0x7100c948bc,0x7100c95230,CItemDestructionLogicAction,high,game/ai,matched,16,2408,16,0,0,0,0,0,0,2408,2408
 2205,0x7100c95230,0x7100c95b2c,UnkTU2205,high,unknown,partial,6,2288,3,0,0,0,0,3,0,184,184
@@ -2215,7 +2215,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2213,0x7100c9da0c,0x7100ca3890,CBreakableTileGroup,high,game,partial,79,24196,67,2,0,1,0,9,0,9700,9700
 2214,0x7100ca3890,0x7100ca3be4,UnkTU2214,high,game,matched,12,852,12,0,0,0,0,0,0,852,852
 2215,0x7100ca3be4,0x7100ca6844,CBreakableTileManager::CTunableBreakableTileManager,high,game,matched,23,11348,23,0,0,0,0,0,0,11348,11348
-2216,0x7100ca6844,0x7100cab490,CBTObserverComponent,high,unknown,partial,218,19532,215,1,1,0,0,2,0,18628,18756
+2216,0x7100ca6844,0x7100cab490,CBTObserverComponent,high,game,partial,218,19532,215,1,1,0,0,2,0,18628,18756
 2217,0x7100cab490,0x7100cab9f0,CCharClassAIAttackCheckFinishedEvent,high,game/characters,matched,18,1372,18,0,0,0,0,0,0,1372,1372
 2218,0x7100cab9f0,0x7100cacc50,CCharClassAIAttackEvent,high,game/characters,matched,18,4692,18,0,0,0,0,0,0,4692,4692
 2219,0x7100cacc50,0x7100cad1b0,CCharClassAIAttackNotificationEvent,high,game/characters,matched,18,1372,18,0,0,0,0,0,0,1372,1372
@@ -2539,7 +2539,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2537,0x7100da5fb0,0x7100da603c,UnkTU2537,high,unknown,matched,1,140,1,0,0,0,0,0,0,140,140
 2538,0x7100da603c,0x7100da684c,UnkTU2538,high,unknown,matched,15,2056,15,0,0,0,0,0,0,2056,2056
 2539,0x7100da684c,0x7100da7404,CAIManager::CTunableAIManager,high,engine/reflection,matched,7,2972,7,0,0,0,0,0,0,2972,2972
-2540,0x7100da7404,0x7100daf1cc,CAIManager::CTunableAIManager,high,unknown,partial,108,32188,88,1,1,1,0,18,0,16072,16452
+2540,0x7100da7404,0x7100daf1cc,CAIManager::CTunableAIManager,high,game/ai,partial,108,32188,89,1,1,1,0,17,0,16772,17152
 2541,0x7100daf1cc,0x7100db23bc,UnkTU2541,high,engine/reflection,partial,19,12776,18,0,0,0,0,1,0,4064,4064
 2542,0x7100db23bc,0x7100db37ec,UnkTU2542,high,unknown,partial,25,5164,23,1,0,0,0,1,0,4152,4152
 2543,0x7100db37ec,0x7100db464c,UnkTU2543,high,engine/reflection,partial,15,3676,13,0,0,0,0,2,0,2280,2280
@@ -2552,7 +2552,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2550,0x7100dde0c8,0x7100ddebbc,UnkTU2550,high,unknown,partial,9,2792,6,1,1,0,0,2,0,1072,1564
 2551,0x7100ddebbc,0x7100dded9c,UnkTU2551,high,unknown,matched,8,476,8,0,0,0,0,0,0,476,476
 2552,0x7100dded9c,0x7100de277c,CExplosionGfx,high,game,partial,65,14808,63,0,0,1,0,1,0,12064,12064
-2553,0x7100de277c,0x7100e04d68,CGameManager::CTunableGameManager,medium,unknown,partial,290,140748,245,5,2,1,0,39,0,75124,76188
+2553,0x7100de277c,0x7100e04d68,CGameManager::CTunableGameManager,medium,unknown,partial,290,140748,248,5,2,1,0,36,0,77148,78212
 2554,0x7100e04d68,0x7100e06ce0,CGameManager::CTunableGameManager,high,unknown,matched,86,8040,86,0,0,0,0,0,0,8040,8040
 2555,0x7100e06ce0,0x7100e07b60,UnkTU2555,high,game,matched,25,3712,25,0,0,0,0,0,0,3712,3712
 2556,0x7100e07b60,0x7100e0f028,CLightManager,high,engine/reflection,partial,188,29892,184,0,0,0,0,4,0,27424,27424
@@ -2565,7 +2565,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2563,0x7100e31c18,0x7100e65204,CMinimapData,medium,engine/reflection,partial,1284,210376,1250,16,5,3,0,15,0,173072,175068
 2564,0x7100e65204,0x7100e768b0,CMinimapDef,medium,engine/reflection,partial,293,71332,288,2,2,1,0,2,0,58400,58928
 2565,0x7100e768b0,0x7100e7cdfc,UnkTU2565,high,unknown,partial,150,25924,138,0,0,0,0,12,0,17304,17304
-2566,0x7100e7cdfc,0x7100eb695c,CMinimapManager::CTunableMinimapManager,medium,unknown,partial,848,236376,765,17,9,5,0,61,0,136680,140864
+2566,0x7100e7cdfc,0x7100eb695c,CMinimapManager::CTunableMinimapManager,medium,unknown,partial,848,236376,767,17,9,5,0,59,0,137940,142124
 2567,0x7100eb695c,0x7100ebf278,UnkTU2567,high,engine/reflection,partial,45,35028,32,4,2,1,0,8,0,5524,6336
 2568,0x7100ebf278,0x7100ec32c0,UnkTU2568,high,ai/navmesh,partial,36,16440,28,1,1,0,0,7,0,5492,5776
 2569,0x7100ec32c0,0x7100ec5a2c,UnkTU2569,high,unknown,partial,13,10092,12,0,0,1,0,0,0,6124,6124
@@ -2593,7 +2593,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2591,0x7100f0560c,0x7100f06628,CPickable,high,game,partial,35,4112,33,2,0,0,0,0,0,3668,3668
 2592,0x7100f06628,0x7100f0fdb8,CPlayerInfo,high,game/player,partial,98,38800,86,1,1,0,0,11,0,18272,18844
 2593,0x7100f0fdb8,0x7100f11ce8,CReserveTankInfo,high,game,matched,60,7984,60,0,0,0,0,0,0,7984,7984
-2594,0x7100f11ce8,0x7100f12f8c,UnkTU2594,high,unknown,partial,15,4768,12,0,0,0,0,3,0,1956,1956
+2594,0x7100f11ce8,0x7100f12f8c,UnkTU2594,high,game/ai,partial,15,4768,12,0,0,0,0,3,0,1956,1956
 2595,0x7100f12f8c,0x7100f14b80,UnkTU2595,high,engine/reflection,partial,62,7148,61,0,0,0,0,1,0,6980,6980
 2596,0x7100f14b80,0x7100f17db4,UnkTU2596,high,unknown,partial,34,12784,28,0,0,0,0,6,0,8700,8700
 2597,0x7100f17db4,0x7100f184d0,CStartCentralUnitCombatLogicAction,high,game/ai,matched,14,1816,14,0,0,0,0,0,0,1816,1816
@@ -2623,7 +2623,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2621,0x7100fc3510,0x7100fc71ac,UnkTU2621,high,unknown,partial,24,15512,18,1,1,1,0,4,0,11368,11704
 2622,0x7100fc71ac,0x7100fc7f6c,UnkTU2622,high,unknown,partial,17,3520,16,0,0,0,0,1,0,3124,3124
 2623,0x7100fc7f70,0x7100fc8024,UnkTU2623,high,unknown,matched,1,180,1,0,0,0,0,0,0,180,180
-2624,0x7100fc8024,0x7100fc87ec,UnkTU2624,high,engine/reflection,matched,17,1980,17,0,0,0,0,0,0,1980,1980
+2624,0x7100fc8024,0x7100fc87ec,UnkTU2624,high,unknown,matched,17,1980,17,0,0,0,0,0,0,1980,1980
 2625,0x7100fc87ec,0x7100fcd378,sound::SGUISoundEventsSelector,high,audio,partial,51,19328,41,0,0,1,0,9,0,12900,12900
 2626,0x7100fcd380,0x7100fce7dc,UnkTU2626,high,unknown,partial,16,5208,9,0,0,0,0,7,0,1668,1668
 2627,0x7100fce7dc,0x7100fcebec,UnkTU2627,high,audio,matched,16,1028,16,0,0,0,0,0,0,1028,1028
@@ -2644,7 +2644,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2642,0x7101007bbc,0x7101007cbc,UnkTU2642,high,unknown,matched,7,244,7,0,0,0,0,0,0,244,244
 2643,0x7101007cbc,0x7101007dac,UnkTU2643,high,unknown,matched,7,240,7,0,0,0,0,0,0,240,240
 2644,0x7101007dac,0x710101e754,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride,medium,audio,partial,238,92580,236,1,0,0,0,1,0,88636,88636
-2645,0x710101e754,0x710101facc,UnkTU2645,high,engine/reflection,partial,16,4984,9,0,0,0,0,7,0,888,888
+2645,0x710101e754,0x710101facc,UnkTU2645,high,unknown,partial,16,4984,9,0,0,0,0,7,0,888,888
 2646,0x710101facc,0x710102cba4,sound::CSoundManager,high,engine/reflection,partial,378,53464,368,0,0,0,0,10,0,47060,47060
 2647,0x710102cba4,0x710103d05c,sound::CAudioPreset,medium,audio,partial,382,66732,378,0,0,1,0,3,0,65520,65520
 2648,0x710103d05c,0x7101042cbc,UnkTU2648,high,engine/reflection,partial,172,23636,168,1,1,0,0,3,0,20736,21008
@@ -2665,7 +2665,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2663,0x7101074120,0x71010741ac,UnkTU2663,high,unknown,matched,1,140,1,0,0,0,0,0,0,140,140
 2664,0x71010741b0,0x710107552c,lua_bind,high,script/bindings,matched,17,4904,17,0,0,0,0,0,0,4904,4904
 2665,0x710107552c,0x7101076e18,lua_lib,high,script/bindings,partial,37,6312,36,0,0,0,0,1,0,5364,5364
-2666,0x7101076e20,0x7101097e40,lua_bind,low,script/bindings,partial,635,131360,602,1,1,0,0,32,0,98484,98568
+2666,0x7101076e20,0x7101097e40,lua_bind,low,script/bindings,partial,635,131360,603,1,1,0,0,31,0,99032,99116
 2667,0x7101097e40,0x710109c64c,lua_bind,high,script/bindings,partial,76,17992,70,0,0,1,0,5,0,12104,12104
 2668,0x710109c64c,0x710109d670,UnkTU2668,high,unknown,partial,18,4020,15,1,0,2,0,0,0,3276,3276
 2669,0x710109d670,0x710109e534,UnkTU2669,high,game,matched,18,3768,18,0,0,0,0,0,0,3768,3768
@@ -2676,7 +2676,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2674,0x710109f390,0x710109ff3c,lua_bind,high,script/bindings,partial,10,2948,9,0,0,0,0,1,0,2372,2372
 2675,0x710109ff40,0x71010a087c,lua_bind,high,script/bindings,matched,8,2344,8,0,0,0,0,0,0,2344,2344
 2676,0x71010a0880,0x71010bee20,lua,low,lua,matched,9,1424,9,0,0,0,0,0,368,1424,1424
-2677,0x71010bee20,0x71010c0fec,UnkTU2677,high,script/bindings,partial,21,8544,15,1,0,0,0,5,0,1800,1800
+2677,0x71010bee20,0x71010c0fec,UnkTU2677,high,script/bindings,partial,21,8544,16,1,0,0,0,4,0,2228,2228
 2678,0x71010c0ff0,0x71010c204c,lua_lib,high,script/bindings,matched,20,4064,20,0,0,0,0,0,0,4064,4064
 2679,0x71010c2050,0x71010c2158,UnkTU2679,high,unknown,matched,3,248,3,0,0,0,0,0,0,248,248
 2680,0x71010c2160,0x71010c21ec,UnkTU2680,high,unknown,matched,1,140,1,0,0,0,0,0,0,140,140
@@ -2703,14 +2703,14 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2701,0x71010f3610,0x71010f41a0,CCameraFX_Shake,high,game,matched,23,2948,23,0,0,0,0,0,0,2948,2948
 2702,0x71010f41a0,0x71011173fc,CAIComponent,medium,unknown,partial,458,143944,381,5,2,8,0,64,0,62580,63148
 2703,0x71011173fc,0x7101120afc,CSpawnGroupComponent,high,game/components,partial,103,38652,94,2,0,1,0,6,0,34416,34416
-2704,0x7101120afc,0x71011336b0,CSpawnPointComponent,medium,engine/reflection,partial,409,76712,392,1,1,2,0,14,0,65844,66188
+2704,0x7101120afc,0x71011336b0,CSpawnPointComponent,medium,game/components,partial,409,76712,392,1,1,2,0,14,0,65844,66188
 2705,0x71011336b0,0x7101135a60,CAIAttackComponent,high,game/ai,partial,44,9124,37,0,0,0,0,7,0,4092,4092
 2706,0x7101135a60,0x7101138930,CAttackComponent,high,game/components,partial,51,11984,45,1,0,1,0,4,0,6000,6000
 2707,0x7101138930,0x7101139a5c,CFactionComponent,high,game/components,partial,29,4384,28,0,0,0,0,1,0,3824,3824
 2708,0x7101139a5c,0x710113a330,CScriptComponent,high,game/components,matched,22,2252,22,0,0,0,0,0,0,2252,2252
 2709,0x710113a330,0x710113f978,CGrabComponent,high,game/components,partial,73,22084,63,0,0,2,0,8,0,12384,12384
 2710,0x710113f978,0x7101149edc,CInventoryComponent,high,game/components,partial,66,42328,60,0,0,0,0,6,0,23380,23380
-2711,0x7101149edc,0x710114d604,CPositionalSoundComponent,high,game/components,partial,48,14112,44,1,1,0,0,3,0,11728,11916
+2711,0x7101149edc,0x710114d604,CPositionalSoundComponent,high,game/components,partial,48,14112,45,1,1,0,0,2,0,12336,12524
 2712,0x710114d604,0x7101158410,CFXComponent,high,game/components,partial,115,44544,97,3,0,1,0,14,0,24504,24504
 2713,0x7101158410,0x71011593e0,CCharacterLifeComponent,high,game/characters,partial,24,4032,23,0,0,0,0,1,1,3416,3416
 2714,0x71011593e0,0x710115ddb4,CEnemyLifeComponent,high,game/components,partial,61,18896,56,0,0,0,0,5,0,8408,8408
@@ -2747,12 +2747,12 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2745,0x71011be0d0,0x71011c1728,GUI::CButton,high,gui,partial,52,13908,51,0,0,0,0,1,0,11260,11260
 2746,0x71011c1728,0x71011c198c,UnkTU2746,high,unknown,matched,4,596,4,0,0,0,0,0,0,596,596
 2747,0x71011c198c,0x71011d6a04,GUI::CDisplayObject,medium,gui,partial,476,86136,463,8,0,2,0,3,0,81488,81488
-2748,0x71011d6a04,0x71011dcc4c,GUI::CDisplayObjectContainer,high,engine/reflection,partial,203,25148,197,0,0,5,0,1,0,24088,24088
+2748,0x71011d6a04,0x71011dcc4c,GUI::CDisplayObjectContainer,high,gui,partial,203,25148,197,0,0,5,0,1,0,24088,24088
 2749,0x71011dcc4c,0x71011dccfc,UnkTU2749,high,gui,matched,5,172,5,0,0,0,0,0,0,172,172
 2750,0x71011dccfc,0x71011dce8c,UnkTU2750,high,gui,matched,4,400,4,0,0,0,0,0,0,400,400
 2751,0x71011dce8c,0x71011e8df8,GUI::CHUD,high,unknown,partial,267,48976,249,2,0,2,0,14,1,36504,36504
 2752,0x71011e8df8,0x71011f0810,GUI::CLabel,high,gui,partial,99,31256,96,0,0,1,0,2,0,23800,23800
-2753,0x71011f0810,0x71011f5abc,GUI::CModel3D,high,gui,partial,70,21156,68,1,1,0,0,1,0,19536,20416
+2753,0x71011f0810,0x71011f5abc,GUI::CModel3D,high,gui,done,70,21156,69,1,1,0,0,0,0,20276,21156
 2754,0x71011f5abc,0x71011f6044,UnkTU2754,high,gui,matched,8,1416,8,0,0,0,0,0,0,1416,1416
 2755,0x71011f6044,0x71011f688c,UnkTU2755,high,gui,partial,7,2116,5,0,0,1,0,1,0,1192,1192
 2756,0x71011f688c,0x71011fb0b0,GUI::CSprite,high,gui,partial,59,18460,55,0,0,0,0,4,0,13908,13908
@@ -2771,4 +2771,4 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2769,0x710120391c,0x7101203fe0,CharClassRechargePlayerAmmo,high,unknown,matched,18,1732,18,0,0,0,0,0,0,1732,1732
 2770,0x7101203fe0,0x71012046c0,CharClassRechargePlayerLife,high,unknown,matched,18,1752,18,0,0,0,0,0,0,1752,1752
 2771,0x71012046c0,0x71012063dc,nn::atk,low,middleware/nn-atk,matched,1,84,1,0,0,0,0,0,59,84,84
-2772,0x71012063dc,0x710123ac10,nn::atk,low,middleware/nn-atk,partial,291,41780,245,8,7,8,0,30,1581,24716,26708
+2772,0x71012063dc,0x710123ac10,nn::atk,low,middleware/nn-atk,partial,291,41780,246,8,7,8,0,29,1581,24764,26756
