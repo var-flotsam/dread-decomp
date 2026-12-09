@@ -24,7 +24,10 @@
 name: build
 
 on:
+  # `edited` too: a change of the pull request's base is one, and the runs it starts diff against the new base
+  # (review of 2026-12-08, R2-19). A title or description edit runs the jobs again as well; none is skipped.
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
   workflow_dispatch:
@@ -32,9 +35,11 @@ on:
 permissions:
   contents: read
 
+# An `edited` run waits behind a running one instead of cancelling it (a title or description edit must not throw
+# away a compile); any other newer run cancels the running one, as before.
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event.action != 'edited' }}
 
 jobs:
   docs-only:

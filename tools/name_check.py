@@ -22,6 +22,9 @@ template, a second copy of an inline function) count as one meaning too, and are
 Usage:
   python tools/name_check.py --version 2.1.0            # the report; exit 0
   python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address
+--strict fails on every such name but a static of an inline function referenced from more than one source at
+different addresses, which is reported only (`INLINE-STATIC`); a static whose references all lie in one source,
+a function's own included, fails.
 Reads the objects tools/check.py built (run it first) and the user's own dump.
 """
 
@@ -110,6 +113,20 @@ def inconsistent(uses: dict[tuple[str, str], list[tuple[int, str, int]]],
     return out
 
 
+def sources_of(uses: dict[tuple[str, str], list[tuple[int, str, int]]], symbol: str) -> set[str]:
+    """The sources whose functions reference `symbol` (a file-local symbol counts as its one source each)."""
+    if file_local(symbol):
+        return {"(file-local)"}
+    return {src for (scope, sym), refs in uses.items() if sym == symbol and not scope for _a, src, _f in refs}
+
+
+def failing_and_reported(everything: list[tuple[str, int, list]], uses) -> tuple[list, list]:
+    """inconsistent()'s names split into (those --strict fails on, those it reports only: a static of an inline
+    function referenced at different addresses from more than one source)."""
+    reported = [t for t in everything if is_local(t[0]) and len(sources_of(uses, t[0])) > 1]
+    return [t for t in everything if t not in reported], reported
+
+
 def collect(version: str, only=None):
     """({(scope, symbol): references}, {symbol: demangled name}, code_of) over every object check.py built;
     code_of(address) is the masked code of the original's function at that address, or None. With
@@ -180,8 +197,10 @@ def main() -> int:
     copies = len(inconsistent(uses)) - len(everything)
     # A static of an inline function defined in several files with different statics: reported, not yet failed
     # (added 2026-12-01 with one known case; --strict fails on it once that case is resolved and this split goes).
-    inline = [t for t in everything if is_local(t[0])]
-    found = [t for t in everything if not is_local(t[0])]
+    # A static whose references all lie in one source (a function's own static, or a file-local one) at two
+    # addresses fails like any other name: the source merged two of the original's objects into one (review of
+    # 2026-12-08, R2-15; check.py fails the function's own case too).
+    found, inline = failing_and_reported(everything, uses)
     print(f"name_check: {sum(len(v) for v in uses.values())} references under {len(uses)} names that check.py cannot "
           f"resolve; {len(found)} names point to more than one address ({sum(len(s) for _n, _a, s in found)} "
           f"references off the usual one); {copies} more point to several copies of the same code; "

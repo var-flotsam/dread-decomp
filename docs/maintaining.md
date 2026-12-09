@@ -60,7 +60,7 @@ gh api repos/var-flotsam/dread-decomp/rulesets --method POST --input .github/rul
 | Restrict deletions | `main` can't be deleted |
 | Block force pushes | History on `main` can't be rewritten |
 | Require a pull request | No direct pushes; no approving review required (every PR is opened under the maintainer's account, so a code-owner approval could never be given); all review threads resolved; merge commits only |
-| Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline, and reports as passing when `SELF_HOSTED_CHECK` is unset) must pass |
+| Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline, and reports as passing when `SELF_HOSTED_CHECK` is unset) must pass, and the branch must be up to date with `main` (`strict_required_status_checks_policy`; the live ruleset has it, and the tracked file was made to say exactly what the live one says on 2026-12-09: the live ruleset is the authority) |
 | Bypass | Repository admins, **through a pull request only**: the maintainer can merge their own PR without a second reviewer, but still can't push to `main` directly. The bypass also skips the required checks, so sessions never ask for it (`gh pr merge --admin`; `CLAUDE.md`, "Pushing and merging"): with the last-push approval off (2026-11-11) a green pull request merges without it. **It is also used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merges a pull request that is behind `main`, and GitHub records the push as a bypass of the strict rule; 40 of the 88 most recent rule evaluations on `main` were such bypasses, #782 and #800 among them, which merged into a tree that did not build. While the bypass actor stays in the ruleset, merge only when `gh pr view <n> --json mergeStateStatus` says `CLEAN` (up to date and green), with `--match-head-commit <sha>` |
 
 When there are other maintainers, require one approving code-owner review again and remove the bypass, so
@@ -252,7 +252,15 @@ merging `main` into a branch. `workflow_dispatch` lets you start a run by hand
 from the Actions tab.
 
 For a stacked PR (based on another PR's branch), change its base to `main` *before* merging and
-deleting the lower branch; otherwise GitHub closes it.
+deleting the lower branch; otherwise GitHub closes it. After changing a base, wait for the new runs of
+`policy`, `compile` and `check` (a base change is an `edited` event, which all three workflows run on since
+2026-12-09) and merge only when they are green: the earlier runs checked the branch against the old base.
+An `edited` run (a base, title or description change) waits behind a running `compile` or `check` instead of
+cancelling it.
+
+A push run of `check` on `main` decides from the tree, not from the push: it runs unless a check with exactly
+that tree's inputs already passed, and it is never cancelled by a later push (a newer one waits). A merge that
+lands while the previous push run is still going is therefore checked by the next run that finishes.
 
 ## The nightly re-judge
 

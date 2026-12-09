@@ -56,9 +56,12 @@
 #     already passed, on this pull request or on main: a branch that merges main again after main changed
 #     only other files does not wait for the runner a second time (the `record` job keeps those hashes in
 #     the Actions cache, as empty markers; nothing from the runner is uploaded).
-#   - push to main: the same filter over the pushed range (before..after), since a merge whose pull
-#     request changed no input was already shown not to matter. A push that git cannot diff (a new
-#     branch, a force push whose old commit is gone) runs the check.
+#   - push to main: decided from the tree, not the push (review of 2026-12-08, R2-20): the check runs unless
+#     a check with exactly this tree's inputs already passed (the `record` cache entry, as above). A run that
+#     was cancelled or failed leaves no record, so the next push run checks a tree that contains its merge,
+#     whatever that push changed. The two optional steps (result-used facts, the function list's
+#     regeneration) are still decided by the pushed range (before..after); the nightly run always runs both.
+#     A push that git cannot diff (a new branch, a force push whose old commit is gone) runs all of it.
 #   - workflow_dispatch: always, with check.py's caches (build/check/2.1.0).
 #   - nightly (schedule): always, with --no-cache, so every object is rebuilt and rediffed and a
 #     cache fault cannot hide for more than a day. It also refreshes build/check for boot-nightly.yml.
@@ -98,7 +101,10 @@
 name: check (self-hosted)
 
 on:
+  # `edited` too: a change of the pull request's base is one, and the runs it starts diff against the new base
+  # (review of 2026-12-08, R2-19). A title or description edit runs the jobs again as well; none is skipped.
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
   workflow_dispatch:
@@ -113,9 +119,12 @@ on:
 permissions:
   contents: read
 
+# A newer run of a pull request cancels its running one, except an `edited` run, which waits behind it (a title or
+# description edit must not throw away a check). A push or scheduled run is never cancelled: it finishes, and a
+# newer one waits (GitHub keeps one waiting run per group, the newest; review of 2026-12-08, R2-20).
 concurrency:
   group: check-local-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action != 'edited' }}
 
 env:
   # Changed paths (git diff --no-renames --name-only) that make a pull request run the check: everything
@@ -181,6 +190,9 @@ jobs:
           git diff --no-renames --name-only "$range" > "$RUNNER_TEMP/changed.txt"
           echo "$(wc -l < "$RUNNER_TEMP/changed.txt") files changed; the ones the check depends on:"
           if grep -E "$DECOMP_PATHS" "$RUNNER_TEMP/changed.txt"; then
+            echo "paths=true" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = push ]; then
+            echo "(none in this push; a push decides from the tree: the check runs unless these inputs already passed)"
             echo "paths=true" >> "$GITHUB_OUTPUT"
           else
             echo "(none: the check is skipped, which counts as passing)"
@@ -248,7 +260,8 @@ jobs:
     # Skipped (reported as passing) unless the repository variable is set and the code under test is this
     # repository's own: an honest fork's pull request skips the self-hosted runner. A fork can edit this
     # condition, so the boundary is the fork approval setting, not this line (see the header).
-    # A pull request or a push also skips it when it changes nothing in DECOMP_PATHS; on any other outcome
+    # A pull request also skips it when it changes nothing in DECOMP_PATHS, and a pull request or a push when a
+    # check with the same inputs already passed (`changes`, the header); on any other outcome
     # of `changes` (failed, or skipped on schedule/dispatch) the check runs.
     if: >-
       !cancelled() && vars.SELF_HOSTED_CHECK == 'true' &&
@@ -325,14 +338,22 @@ jobs:
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           & $py tools/name_check.py --version 2.1.0 --strict
           exit $LASTEXITCODE
-      - name: Committed statuses match (data/functions)
+      # What check.py --update wrote above must be what the branch commits: the statuses, the recorded statics, and
+      # the relocation ceilings (--update lowers a ceiling that stands above its count, so slack fails here too;
+      # review of 2026-12-08, R2-3). tools/tests/test_workflow_triggers.py fails when one of the three paths is missing.
+      - name: Committed derived files match (data/functions, data/inline_statics.csv, data/reloc_ceiling.csv)
         shell: powershell
         run: |
-          git diff --stat --exit-code -- data/functions
-          if ($LASTEXITCODE -ne 0) {
-            Write-Output "::error::data/functions/ differs from what check.py --update derives; run it locally and commit the CSVs"
-            exit 1
+          $differ = @()
+          foreach ($path in @('data/functions', 'data/inline_statics.csv', 'data/reloc_ceiling.csv')) {
+            git diff --stat --exit-code -- $path
+            if ($LASTEXITCODE -ne 0) {
+              Write-Output "::error::$path differs from what check.py --update derives; run python tools/check.py --version 2.1.0 --update locally and commit $path"
+              $differ += $path
+            }
           }
+          if ($differ.Count -ne 0) { exit 1 }
+          exit 0
       # ret_used asked one function at a time agrees with a whole-graph fixed point (tools/abi_facts.py
       # --check-result-used; review of 2026-12-01, follow-up (e)): a function answered "result unused" whose result a
       # caller reads would let equiv_test.py prove a pair that differs in it. Reads the dump and build\ghidra_export
