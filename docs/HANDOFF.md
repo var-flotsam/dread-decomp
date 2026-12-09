@@ -20,9 +20,11 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   2026-12-01 (#822): decisions, the order of work, and the open items. It holds the detail this page leaves
   out; read it before starting anything on proofs, relocations or drafts. **Needs the owner** (three
   questions, not answered yet): whether the documented-unknown tier reaches the strict and loose name figures,
-  the coordinator's reading so far (item (al)); ceilings for a function's own local statics, 0x710049a664 (14
-  unchecked) and 0x71005c3160 (4) (items (p), (ad)); whether `equiv_test.py` may ignore x0 of a void function
-  (item (s); the coordinator recommends no); the coordinator's calls of 2026-12-06, to confirm (item (al)). For
+  the coordinator's reading so far (item (al)); whether `equiv_test.py` may ignore x0 of a void function
+  (item (s); the coordinator recommends no); the coordinator's calls of 2026-12-06, to confirm (item (al)).
+  Decided 2026-12-08: a function's own local static and its guard, and its own switch value lookup table, are
+  standing ceiling classes the coordinator may raise on per-site checks (`docs/reference.md`, "Decisions made"),
+  which covers 0x710049a664 (14 unchecked) and 0x71005c3160 (4) (items (p), (ad)). For
   notice: what is left of `flatten` (item (v)); 0x7100d54d78 (item (w)); `NoContact()` in four files (item
   (x)); #922's shared-address list (item (p)). **Workers:** no helper scripts under `build/` (a junction to the
   main checkout's; item (ab)). The queue, nearest first: the generated sources' opening comment and the comment above
@@ -42,8 +44,8 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   permuter's write-back fix (item (t)); the seven minors failing on a value (item (q)); the id-table slots
   (item (r)); the twin re-harvest's remainder (item (n)). The lean line is parked below `lined` 0.4871 for 1
   to 4 KB functions and large functions are parked as model work (`docs/reference.md`, "Decisions made").
-- **Owner decisions pending (this round):** (a) the held byte matches on a function's own local statics, on the
-  string-id table helper with a destructor, and on template-instance calls; (b) #1108, the prover's back-edge
+- **Owner decisions pending (this round):** (a) the held byte matches on the string-id table helper with a
+  destructor and on template-instance calls (a function's own local statics were approved on 2026-12-08); (b) #1108, the prover's back-edge
   register-permutation rule, which proves no function today (the coordinator recommends not merging it).
   **Candidate jobs:** the `.bss` order of guard statics, per unit; unifying the `CAsset` record layouts deferred in
   #1110; promoting the two unit-210 particle builders that already prove (0x7100171420, 0x71001784c8).
@@ -78,7 +80,7 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 | Generators | **In maintenance.** `src/lifted/` 46,443 functions; the lifter's byte mode is at its limit. Output counts once its family passes a sampled read; the reflection family has 14 reads in `data/family_reads.csv`; the latest (2026-12-07, `reflection-declared`, #1059, seed 2026120701, generator commit 242fd480a393, the sixth) **passed, 20 of 20** on 9,285 functions, after the fifth (#1044, 20 of 20) and a fail (#1036, 18 of 20). Other readings it gives: 0 of 20 if the generated files' opening comment and the comment above `DREAD_REFL_GETTER_BODY_` count (the fix in `tools/gen_reflection.py` is in progress and makes the pass stale); 19 of 20 if a placeholder anywhere in the source file counts; 2 of 20 if `StringPoolStorage`'s aligned storage counts. None of its 20 functions entered the family through #1053's new lookup (about 121 of 9,285 moved), so a targeted read is open. Sub-families (`tools/refl_families.py --version 2.1.0`, 26,216 functions): declared 9,285, open 7,748, functions 135, undeclared 5,052, other 3,996. No other sub-family or family has been read. The next placeholders: `followups.md`, items (ac), (bm) |
 | Hand matching | **In progress.** Declarations and type names: `tools/decl_check.py`, `tools/struct_check.py` |
 | Drafts | **2,103 drafts** (`drafts/INDEX.csv`, counted by script on 2026-12-06 after #1028, unchanged since #1021; `drafts.py build-check` 2,065 of 2,104 build after #1009, item (aq)); 9 graded `match` and held, among them 0x71005c3160 and 0x71005f5c3c (#957; item (ad)). 0x710049a664 stays a held byte match for the owner (its index note still says 16 unchecked relocations; 14 since #940). What still holds the held drafts: #917's "Still held" and `followups.md`, items (b) and (l) |
-| Proofs | Renaming walk and symbolic proof, both by default; seven adversarial review rounds, both proofs held in round 7; the one proof/emulator contradiction was the emulator's (#858). V3 (nightly re-judging, digest a2) is merged (#889) and kept off by the owner (2026-12-03). `equiv_test.py` releases each function's runs once its verdict is recorded (#904) and has per-function limits (#912: `--max-memory-mb`, `--max-seconds-per-function`; a limit verdict is never written); its peak per function is not reduced yet. It models the guard runtime and gives each guard both states (#930, rules 12 for the guarded rows only; `data/equivalence_kept.csv` is the fail-closed list of rules-11 rows that stay current). Open: three proved rows (0x710014d9e8, 0x710021f168, 0x7100eeb498) stop on the cross-check's bound; for 0x710014d9e8 the memory growth is not live Python objects and its cause is not found |
+| Proofs | Renaming walk and symbolic proof, both by default; seven adversarial review rounds, both proofs held in round 7; the one proof/emulator contradiction was the emulator's (#858). V3 (nightly re-judging, digest a2) is merged (#889) and kept off by the owner (2026-12-03). `equiv_test.py` releases each function's runs once its verdict is recorded (#904) and has per-function limits (#912: `--max-memory-mb`, `--max-seconds-per-function`; a limit verdict is never written); its peak per function is not reduced yet. It models the guard runtime and gives each guard both states (#930, rules 12 for the guarded rows only; `data/equivalence_kept.csv` is the fail-closed list of rules-11 rows that stay current). Open: 14 proved rows stop on the cross-check's bound (0x710014d9e8 on memory, 13 on time; counted 2026-12-09); for 0x710014d9e8 the memory growth is not live Python objects and its cause is not found |
 | Port: on hold until 95% of the code matches | **On hold** (#565). `docs/PORT_PLAN.md`, `port/README.md` |
 | Lifted code still in the port (scaffolding; must shrink to zero) | **13,643 semantic lifts, 7.39 MB** linked whole-binary (`build/port/lifted_all14/manifest.json`, lifter round 10, #310). Shrinks only by matching |
 | Port, Linux executable | **Boots into gameplay** (journal, 2026-11-09; not rerun since) |

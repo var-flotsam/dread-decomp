@@ -33,6 +33,21 @@ class Inconsistent(unittest.TestCase):
                 ("src/b.cpp", "_ZZ1fvE1s"): [(0x7101d00040, "src/b.cpp", 0x7100003000)]}
         self.assertEqual(name_check.inconsistent(uses), [])
 
+    def test_a_static_at_two_addresses_in_one_source_fails(self):
+        # Review of 2026-12-08, R2-15: a function's own static (external linkage, so compared across sources) whose
+        # references all lie in one source fails; an inline function's static that differs between sources is
+        # reported only; a file-local static fails.
+        uses = {("", "_ZZ1fvE1s"): [(0x7101d00000, "src/a.cpp", 0x7100002000),
+                                    (0x7101d00040, "src/a.cpp", 0x7100002000)],
+                ("", "_ZZ1gvE1s"): [(0x7101d00100, "src/a.cpp", 0x7100003000),
+                                    (0x7101d00140, "src/b.cpp", 0x7100004000)],
+                ("src/c.cpp", "_ZZL1hvE1s"): [(0x7101d00200, "src/c.cpp", 0x7100005000),
+                                              (0x7101d00240, "src/c.cpp", 0x7100005000)],
+                ("", "_ZTV1B"): [(0x7101e00000, "src/a.cpp", 1), (0x7101e00040, "src/b.cpp", 2)]}
+        failing, reported = name_check.failing_and_reported(name_check.inconsistent(uses), uses)
+        self.assertEqual(sorted(s for s, _a, _r in failing), ["_ZTV1B", "_ZZ1fvE1s", "_ZZL1hvE1s"])
+        self.assertEqual([s for s, _a, _r in reported], ["_ZZ1gvE1s"])
+
     def test_a_thunk_counts_as_its_target(self):
         words = {0x7100001000: 0x14000004, 0x7100001010: 0xD65F03C0, 0x7100002000: 0x17FFFC00}
         sizes = {0x7100001000: 4, 0x7100001010: 4, 0x7100002000: 12}

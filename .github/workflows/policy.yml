@@ -4,7 +4,10 @@
 name: checks
 
 on:
+  # `edited` too: a change of the pull request's base is one, and the run it starts checks against the new base
+  # (review of 2026-12-08, R2-19). A title or description edit runs it again as well.
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
 

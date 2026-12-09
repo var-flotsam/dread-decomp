@@ -515,6 +515,30 @@ class OwnedStatics(unittest.TestCase):
         derived, problems = inline_statics.owned(sites, {GET}, {GET})
         self.assertEqual((derived, [p.reason for p in problems]), ({}, [inline_statics.OWNER_DISAGREES]))
 
+    def test_an_owner_naming_its_static_at_two_addresses_is_a_mismatch(self):
+        # Review of 2026-12-08, R2-15: one static in the source where the original has two objects.
+        diffs, reports = self.functions([
+            owned_function(GET, GET_AT, [(0, OWNED_GUARD, "address", BSS + 0x20), (8, OWNED_VAR, "address", BSS),
+                                         (16, OWNED_VAR, "address", BSS + 0x10)]),
+            owned_function(DYNAMIC, DYNAMIC_AT, [(4, OWNED_VAR, "address", BSS)])])
+        split: dict = {}
+        owned = check.owned_statics(diffs, reports, {d.symbol for d in diffs}, {}, split)
+        named = f"{BSS:#x}, {BSS + 0x10:#x}"
+        self.assertEqual(split, {0: [[OWNED_VAR, named]]})
+        got = [(m.offset, m.kind, m.symbol, m.expected, m.actual) for m in reports[0].mismatches]
+        self.assertEqual(got, [(8, "static", OWNED_VAR, BSS + 0x10, BSS), (16, "static", OWNED_VAR, BSS, BSS + 0x10)])
+        self.assertEqual(reports[0].unresolved, [(OWNED_GUARD, "address")])   # Get is no owner of its guard now
+        self.assertEqual(owned, {})
+        # Dynamic's reference has nothing to be compared with, and stays unresolved.
+        self.assertEqual((reports[1].unresolved, reports[1].mismatches), ([(OWNED_VAR, "address")], []))
+        line = check.reloc_line(f"{GET_AT:#x}", reports[0].mismatches[0], {}, check.ROOT / "src" / "made_up.cpp")
+        self.assertIn(f"its own function names {named}; this reference  at {BSS:#x}  +0x8  static", line)
+        # Without `split` the mismatches are made all the same.
+        diffs, reports = self.functions([owned_function(GET, GET_AT, [(8, OWNED_VAR, "address", BSS),
+                                                                      (16, OWNED_VAR, "address", BSS + 0x10)])])
+        check.owned_statics(diffs, reports, {GET}, {})
+        self.assertEqual(len(reports[0].mismatches), 2)
+
     def test_an_owner_that_does_not_name_its_static_derives_nothing(self):
         derived, problems = inline_statics.owned([inline_statics.Site(DYNAMIC, 4, OWNED_VAR, "address", BSS)],
                                                  {GET, DYNAMIC}, {GET, DYNAMIC})

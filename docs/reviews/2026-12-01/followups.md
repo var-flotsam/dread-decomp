@@ -138,7 +138,7 @@ their files still existing.
 | #822, the review's draft pull request | Closed unmerged (owner, 2026-12-02); the branch `claude/independent-review-2026-12-01` is kept for reference to the points still to change |
 | Emulator-test class G, narrow version | Approved (owner, 2026-12-02): `strcmp`, `strlen` and `memcmp` write nothing; `memcpy`, `memmove` and `memset` write only their destination. The rest of class G and classes B and J stay strict. Done in #888 (RULES 11; no new pass, two `behaves` rows became inconclusive) |
 | P1 | Stays on hold with the port (owner, 2026-12-02) |
-| The cross-check of a proved function is bounded | The coordinator's call, 2026-12-03, not the owner's: when the emulator cross-check of a function whose proof succeeds reaches its memory or time bound, the row stays `proved` on its proof with a note (#886; it applies to 0x710014d9e8). For the owner to confirm. Open: three proved rows (0x710014d9e8, 0x710021f168, 0x7100eeb498) stop on the cross-check's bound; for 0x710014d9e8 the memory growth is not live Python objects and its cause is not found (#888) |
+| The cross-check of a proved function is bounded | The coordinator's call, 2026-12-03, not the owner's: when the emulator cross-check of a function whose proof succeeds reaches its memory or time bound, the row stays `proved` on its proof with a note (#886; it applies to 0x710014d9e8). For the owner to confirm. Open: 14 proved rows stop on the cross-check's bound (counted in `data/equivalence.csv` on 2026-12-09: "cross-check not completed" in the detail; 0x710014d9e8 on memory, the other 13 on time, among them 0x710021f168 and 0x7100eeb498); for 0x710014d9e8 the memory growth is not live Python objects and its cause is not found (#888) |
 | The nightly re-judge: its rule and its limits | The coordinator's choices in #889, 2026-12-03, not the owner's, kept as `docs/reference.md`, "Decisions made" has them (not repeated here): a worse fresh verdict fails the job; a `tested` or `behaves` row that comes back inconclusive, or has no verdict, is judged once more with twice the budget; a `proved` row has no allowance; a pull request's run judges at most a fixed sample of 40 changed claim rows, the nightly the rest. Switching it on (the variable `SELF_HOSTED_EQUIV`) is the owner's call: on 2026-12-03 the owner kept it off |
 | The lean small-function line | Stopped at its stop line (owner, 2026-12-03; #897): effort goes to the existing drafts and the generated reflection families |
 | The fall in "clean in form" on 2026-12-01 (22.63% to 18.18%) | Expected (owner, 2026-12-03: it "is expected based on tooling and definition changes") |
@@ -174,7 +174,9 @@ their files still existing.
 - **Needs the owner (as of 2026-12-06, after #1043):** whether the documented-unknown tier reaches the name
   figures, and the coordinator's calls of 2026-12-06 (both item (al)); #956 is merged (item (aa)); ceilings for a function's own local statics: 0x710049a664 (14 unchecked
   relocations since #940: 9 to its own local statics and their guards, outside the standing class, and 5 to an
-  inline helper's guard; item (p)) and 0x71005c3160 (4, its own static and guard; item (ad)); whether
+  inline helper's guard; item (p)) and 0x71005c3160 (4, its own static and guard; item (ad)) (decided by the
+  owner on 2026-12-08: a function's own local static and guard is a standing ceiling class; `docs/reference.md`,
+  "Decisions made", "Relocation ceilings: two more standing classes"); whether
   `equiv_test.py` may ignore the return register of a function declared void (item (s); the coordinator
   recommends no). Also for the owner's notice: what is left of `flatten` (item (v)); 0x7100d54d78, a proved
   minor held by a file-local class's vtable (item (w)); the inline `NoContact()` in four files (item (x));
