@@ -175,10 +175,12 @@ void fn_710069554c(UnkScorpiusAI_l69554c* self, f32 dt) {
         fn_7100692c8c(self, 0, true);
         break;
     case 1:
+        // This file keeps its own view of the component until it moves onto the shared layout.
         fn_71006935a4(reinterpret_cast<CScorpiusAIComponent*>(self), false, true);
         break;
     case 0:
         if (self->field_0x14c28)
+            // As above: this file's own view of the component.
             fn_71006935a4(reinterpret_cast<CScorpiusAIComponent*>(self), false, true);
         else
             fn_7100692c8c(self, 0, true);

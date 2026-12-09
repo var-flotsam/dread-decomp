@@ -224,6 +224,7 @@ start:
             }
         }
         if (strike) {
+            // This file keeps its own view of the attack until it moves onto the shared layout.
             fn_7100435da8(reinterpret_cast<CChozoCommanderKiStrikeAttack*>(self));
         } else if (launch) {
             self->phase = 5;
@@ -278,6 +279,7 @@ start:
     }
     case 1:
     case 2:
+        // This file keeps its own view of the attack until it moves onto the shared layout.
         fn_7100436004(reinterpret_cast<CChozoCommanderKiStrikeAttack*>(self));
         break;
     default:

@@ -198,6 +198,7 @@ u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) 
                                 }
                             }
                             if (start && (self->field_0x14cfa || &self->mask_attack != owner->attacks->current))
+                                // This file keeps its own view of the component until it moves onto the shared layout.
                                 fn_71006935a4(reinterpret_cast<CScorpiusAIComponent*>(self), true, true);
                         }
                     }

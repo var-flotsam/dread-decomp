@@ -144,6 +144,7 @@ void fn_7100693150(UnkScorpiusAI_l693150* self, const UnkScorpiusEvent_l693150* 
         if (UnkAmiiboMessages_laf0d38* messages = CutsceneMessages())
             fn_7100b5fd9c(messages, CStrId("#CUT_SCORPIUS_STAGE_2", true),
                           UnkAmiiboCallback_laf0d38(AsCallbackObject(self), fn_71006986f8), true, false);
+        // This file keeps its own view of the component until it moves onto the shared layout.
         fn_71006935a4(reinterpret_cast<CScorpiusAIComponent*>(self), true, false);
     } else if (event->id == g_unk_7172703f00.data) {
         Listen(&self->stage3_listener);

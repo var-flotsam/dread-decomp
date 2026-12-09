@@ -55,7 +55,7 @@ void fn_7100697ce0(CScorpiusAIComponent* self, UnkScorpiusState* state) {
         self->blend = blend <= 0.0f ? 0.0f : blend;
         self->attack_count++;
     } else if (state != &self->turn_state && self->phase == 2) {
-        f32 distance = reinterpret_cast<UnkScorpiusMovement_l697ce0*>(self->owner->field_0x1b8)->distance;
+        f32 distance = reinterpret_cast<UnkScorpiusMovement_l697ce0*>(self->entity->field_0x1b8)->distance;
         bool attack = false;
         if (self->attack_count == 1) {
             if (self->field_0x14cc8 > 250.0f)
@@ -75,9 +75,9 @@ void fn_7100697ce0(CScorpiusAIComponent* self, UnkScorpiusState* state) {
     }
 
     if (state == &self->turn_state) {
-        UnkActor* target = fn_7100d7c990(self->owner);
-        UnkVec3_l697ce0 to_target = Position(target) - Position(self->owner);
-        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
+        UnkActor* target = fn_7100d7c990(self->entity);
+        UnkVec3_l697ce0 to_target = Position(target) - Position(self->entity);
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->entity->field_0x38));
         UnkVec3_l697ce0 forward(m.m[2], m.m[6], m.m[10]);
         if (Dot(to_target, forward) < 0.0f)
             self->field_0x14cd4 = 0;

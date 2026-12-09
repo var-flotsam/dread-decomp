@@ -1,9 +1,13 @@
 #pragma once
 
 // CScorpiusAIComponent's layout (tools/tu_map.py unit 1027), as far as the sources that include this know it:
-// the owner, the stage, the two states fn_7100697ce0 compares against and the flags and counters of the
+// the entity, the stage, the two states fn_7100697ce0 compares against and the flags and counters of the
 // fight (the unit header game/CScorpiusAIComponent.h stays declarations only). Names and layouts are
 // placeholders.
+// Reflection gives its bases as CBossAIComponent, CBehaviorTreeAIComponent, CAIComponent, CComponent and
+// CActorComponent; none has a layout to derive from yet, so the struct stands alone. +0x30 is CComponent's
+// reflected `entity` (include/reflected/CComponent.h), viewed here as UnkActor* as the hand-written
+// sources read an actor.
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -14,7 +18,7 @@ struct UnkScorpiusState {
 
 struct CScorpiusAIComponent {
     u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
+    UnkActor* entity;  // 0x30
     u8 pad_0x38[0x1108];
     s32 phase;  // 0x1140
     u8 pad_0x1144[0x1391c];
@@ -22,7 +26,7 @@ struct CScorpiusAIComponent {
     UnkScorpiusState turn_state;   // 0x14ab8
     u8 pad_0x14b10[0x118];
     bool started;   // 0x14c28: set when a stage is entered with its first flag (fn_71006935a4)
-    bool finished;  // 0x14c29: set once, the first time a stage is entered
+    bool entered_once;  // 0x14c29: set once, the first time a stage is entered
     u8 pad_0x14c2a[2];
     f32 blend;  // 0x14c2c
     s32 mode;   // 0x14c30
