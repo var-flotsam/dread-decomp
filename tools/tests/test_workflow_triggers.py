@@ -1,8 +1,8 @@
 """The workflows' triggers, concurrency and derived-file comparison (review of 2026-12-08, R2-3, R2-11, R2-19, R2-20).
 
 - R2-19: a change of a pull request's base is an `edited` event, which `pull_request` does not run on by default, so
-  every workflow lists it; and an `edited` run (a title or description edit too) must not cancel a running check
-  or compile, only wait behind it.
+  every workflow lists it; a base change cancels a running check or compile on the old base, while a title or
+  description edit (also `edited`) must not, only wait behind it.
 - R2-20: a push run of the self-hosted check decides from the tree, not from the pushed range (the filter sets
   `paths=true` for a push, so the recorded-pass lookup decides), and a push run is never cancelled.
 - R2-3: after `check.py --update` the self-hosted job compares every file it derives with the committed one.
@@ -114,15 +114,16 @@ class Triggers(unittest.TestCase):
         self.assertIsNone(pull_request_types("on:\n  pull_request:\n  push:\n    branches: [main]\n"))
         self.assertEqual(cancel_in_progress(src), "${{ x }}")
 
-    def test_an_edited_run_never_cancels(self):
-        for name in ("check-local.yml", "build.yml"):
-            value = cancel_in_progress(text(name))
-            self.assertRegex(value, r"^\$\{\{ .* \}\}$", name)
-            self.assertIn("github.event.action != 'edited'", value, name)
+    EDITED = "github.event.action != 'edited' || github.event.changes.base != null"
+
+    def test_only_a_base_change_among_edits_cancels(self):
+        # A title or description edit waits behind a running run; a base change (`changes.base` in the event's
+        # payload) cancels the run on the old base.
+        self.assertEqual(cancel_in_progress(text("build.yml")), "${{ " + self.EDITED + " }}")
 
     def test_a_push_check_is_never_cancelled(self):
-        value = cancel_in_progress(text("check-local.yml"))
-        self.assertIn("github.event_name == 'pull_request' && ", value)
+        self.assertEqual(cancel_in_progress(text("check-local.yml")),
+                         "${{ github.event_name == 'pull_request' && (" + self.EDITED + ") }}")
 
 
 class DerivedFiles(unittest.TestCase):

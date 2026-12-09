@@ -35,11 +35,11 @@ on:
 permissions:
   contents: read
 
-# An `edited` run waits behind a running one instead of cancelling it (a title or description edit must not throw
-# away a compile); any other newer run cancels the running one, as before.
+# A title or description edit (`edited` with no base in `changes`) waits behind a running run instead of cancelling
+# it; a base change cancels the run on the old base, and any other newer run cancels the running one, as before.
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: ${{ github.event.action != 'edited' }}
+  cancel-in-progress: ${{ github.event.action != 'edited' || github.event.changes.base != null }}
 
 jobs:
   docs-only:

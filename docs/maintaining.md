@@ -255,8 +255,8 @@ For a stacked PR (based on another PR's branch), change its base to `main` *befo
 deleting the lower branch; otherwise GitHub closes it. After changing a base, wait for the new runs of
 `policy`, `compile` and `check` (a base change is an `edited` event, which all three workflows run on since
 2026-12-09) and merge only when they are green: the earlier runs checked the branch against the old base.
-An `edited` run (a base, title or description change) waits behind a running `compile` or `check` instead of
-cancelling it.
+A base change cancels a running `compile` or `check` of the old base; a title or description edit (also an
+`edited` event, but with no base in the event's `changes`) waits behind a running one instead of cancelling it.
 
 A push run of `check` on `main` decides from the tree, not from the push: it runs unless a check with exactly
 that tree's inputs already passed, and it is never cancelled by a later push (a newer one waits). A merge that

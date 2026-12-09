@@ -119,12 +119,13 @@ on:
 permissions:
   contents: read
 
-# A newer run of a pull request cancels its running one, except an `edited` run, which waits behind it (a title or
-# description edit must not throw away a check). A push or scheduled run is never cancelled: it finishes, and a
-# newer one waits (GitHub keeps one waiting run per group, the newest; review of 2026-12-08, R2-20).
+# A newer run of a pull request cancels its running one, except a title or description edit (`edited` with no base
+# in `changes`), which waits behind it; a base change cancels the run on the old base. A push or scheduled run is
+# never cancelled: it finishes, and a newer one waits (GitHub keeps one waiting run per group, the newest; review
+# of 2026-12-08, R2-19 and R2-20).
 concurrency:
   group: check-local-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action != 'edited' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base != null) }}
 
 env:
   # Changed paths (git diff --no-renames --name-only) that make a pull request run the check: everything
