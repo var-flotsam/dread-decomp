@@ -2508,7 +2508,7 @@ address,size,name,name_source,subsystem,status
 0x71009842e4,640,fn_71009842e4,unknown,game/player?,U
 0x7100984564,504,fn_7100984564,unknown,unknown,O
 0x710098475c,460,fn_710098475c,unknown,unknown,O
-0x7100984928,1020,fn_7100984928,unknown,game/components?,U
+0x7100984928,1020,fn_7100984928,unknown,game/components?,O
 0x7100984d24,304,fn_7100984d24,unknown,engine/reflection?,O
 0x7100984e54,1340,fn_7100984e54,unknown,unknown,U
 0x7100985390,508,fn_7100985390,unknown,unknown,U
