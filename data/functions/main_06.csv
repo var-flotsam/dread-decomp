@@ -3803,7 +3803,7 @@ address,size,name,name_source,subsystem,status
 0x7100692c8c,1000,fn_7100692c8c,unknown,game/ai?,U
 0x7100693074,220,fn_7100693074,unknown,game/ai?,U
 0x7100693150,1108,fn_7100693150,unknown,game/ai?,O
-0x71006935a4,1176,fn_71006935a4,unknown,game/ai?,U
+0x71006935a4,1176,fn_71006935a4,unknown,game/ai?,O
 0x7100693a3c,1616,fn_7100693a3c,unknown,game/ai?,U
 0x710069408c,16,fn_710069408c,unknown,game/ai?,O
 0x710069409c,788,fn_710069409c,unknown,game/ai?,U

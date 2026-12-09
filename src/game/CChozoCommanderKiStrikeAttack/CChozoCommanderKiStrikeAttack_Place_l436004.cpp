@@ -6,6 +6,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/CAnimationComponent.h"
+#include "game/CChozoCommanderKiStrikeAttack.h"
+#include "game/CChozoCommanderKiStrikeAttackLayout.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -50,22 +52,17 @@ struct UnkKiStrikeTarget_l436004 {
 static_assert(__builtin_offsetof(UnkKiStrikeTarget_l436004, transform.flags) == 0x90, "layout");
 static_assert(__builtin_offsetof(UnkKiStrikeTarget_l436004, turned) == 0x3c0, "layout");
 
-struct UnkKiStrike_l436004 {
-    void** vtable;
-    UnkActor* owner;  // 0x8
-};
-
-inline UnkKiStrikeTarget_l436004* TargetOf_l436004(UnkKiStrike_l436004* self) {
-    return reinterpret_cast<UnkKiStrikeTarget_l436004*>(fn_7100d7c990(self->owner));
+inline UnkKiStrikeTarget_l436004* TargetOf_l436004(CChozoCommanderKiStrikeAttack* self) {
+    return reinterpret_cast<UnkKiStrikeTarget_l436004*>(fn_7100d7c990(OwnerActor(self)));
 }
 
-inline const base::math::Matrix44& OwnerMatrix_l436004(UnkKiStrike_l436004* self) {
-    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
+inline const base::math::Matrix44& OwnerMatrix_l436004(CChozoCommanderKiStrikeAttack* self) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(OwnerActor(self)->field_0x38));
 }
 
-void fn_7100436004(UnkKiStrike_l436004* self) {
+void fn_7100436004(CChozoCommanderKiStrikeAttack* self) {
     const u64 kRootTrack = 0xf4061ff25a2163d6ull;
-    UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
+    UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(OwnerActor(self)->field_0x220);
 
     base::math::Matrix44 bone = {};
     bone.m[15] = 1.0f;

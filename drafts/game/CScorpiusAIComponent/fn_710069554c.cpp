@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAttackComponent.h"
 #include "game/CCharClassScorpiusAIComponent.h"
+#include "game/CScorpiusAIComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -103,7 +104,6 @@ struct UnkScorpiusAI_b59a4;
 void fn_7100695f64(UnkScorpiusAI_b59a4* self);
 void fn_7100695900(UnkScorpiusAI_l69554c* self);
 void fn_7100695d78(UnkScorpiusAI_l69554c* self, f32 dt);
-void fn_71006935a4(UnkScorpiusAI_l69554c* self, s32 value, bool flag);
 void fn_7100692c8c(UnkScorpiusAI_l69554c* self, s32 value, bool flag);
 bool fn_7100696088(UnkScorpiusAI_l69554c* self);
 extern base::global::CStrId g_unk_71727041f0 __attribute__((visibility("hidden")));
@@ -175,11 +175,13 @@ void fn_710069554c(UnkScorpiusAI_l69554c* self, f32 dt) {
         fn_7100692c8c(self, 0, true);
         break;
     case 1:
-        fn_71006935a4(self, 0, true);
+        // This file keeps its own view of the component until it moves onto the shared layout.
+        fn_71006935a4(reinterpret_cast<CScorpiusAIComponent*>(self), false, true);
         break;
     case 0:
         if (self->field_0x14c28)
-            fn_71006935a4(self, 0, true);
+            // As above: this file's own view of the component.
+            fn_71006935a4(reinterpret_cast<CScorpiusAIComponent*>(self), false, true);
         else
             fn_7100692c8c(self, 0, true);
         break;
