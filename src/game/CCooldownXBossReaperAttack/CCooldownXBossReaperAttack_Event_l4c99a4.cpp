@@ -69,18 +69,18 @@ start:
             void* cls = self->owner->field_0x220;
             if (ai->field_0x1140 == 0) {
                 idle_mode.id = 0;
-                idle_mask.id = UnkAll_SpitSend().value;
+                idle_mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(cls, 0x2660ef84adb182ac, 0xf4061ff25a2163d6, &idle_mode, &g_action_blend_time_default,
                               &g_anim_time_ref_start, &idle_mask);
             } else if (fn_71004d4d98(ai)) {
                 ready_mode.id = 0;
-                ready_mask.id = UnkAll_SpitSend().value;
+                ready_mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(cls, 0x5e9ac815c6e36df2, 0xf4061ff25a2163d6, &ready_mode, &g_action_blend_time_default,
                               &g_anim_time_ref_start, &ready_mask);
                 fn_71004d1f38(ai);
             } else {
                 wait_mode.id = 0;
-                wait_mask.id = UnkAll_SpitSend().value;
+                wait_mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(cls, 0x58dd22244357edc7, 0xf4061ff25a2163d6, &wait_mode, &g_action_blend_time_default,
                               &g_anim_time_ref_start, &wait_mask);
             }

@@ -208,7 +208,7 @@ void fn_71006d0244(UnkTakumakuDash_ovb0135* self, const UnkTakumakuId_ovb0135* i
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     if (!CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask))
         return;
     const base::reflection::CClass* turn_track = fn_7100d2b3a8();

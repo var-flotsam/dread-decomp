@@ -1,5 +1,6 @@
-// Sets up an actor's components (two of them through a mask of all flags), then hands a list of
+// Sets up an actor's components (two of them through the mask of all timeline layers), then hands a list of
 // nineteen flag values to fn_71008724f8 under a fixed key. Layouts are placeholders.
+#include "base/global/timeline/TLayers.h"
 #include "game/CKraidAIComponent.h"
 #include "game/UnkFlagListS7.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -8,28 +9,6 @@
 
 using unk_flag_list::UnkFlagList;
 using unk_flag_list::UnkFlagListKey;
-
-// A small flag value whose constructors are not constexpr, so its statics are guarded (as in
-// src/game/CAttack/fn_71003609b8.cpp).
-struct UnkFlags_7100600c98 {
-    u32 value;
-    UnkFlags_7100600c98() { value = 0; }
-};
-
-struct UnkMask_7100600c98 {
-    u32 value;
-    explicit UnkMask_7100600c98(const UnkFlags_7100600c98& f) { value = (u8)~f.value; }
-};
-
-inline const UnkFlags_7100600c98& UnkNone_7100600c98() {
-    static UnkFlags_7100600c98 s_value;
-    return s_value;
-}
-
-inline const UnkMask_7100600c98& UnkAll_7100600c98() {
-    static UnkMask_7100600c98 s_value(UnkNone_7100600c98());
-    return s_value;
-}
 
 struct UnkS16_7100600c98;
 struct UnkS12_7100600c98;
@@ -48,13 +27,13 @@ void fn_7100600c98(UnkStruct_7100600c98* self) {
     base::reflection::UnkReflTypeIdArg all;
     if (void* p = self->actor->field_0x220) {
         none.id = 0;
-        all.id = UnkAll_7100600c98().value;
+        all.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(p, 0x039363ae10389fa6ull, 0xf4061ff25a2163d6ull, &none, &g_unk_7101cd0898_target,
                       &g_unk_7101cd08a0_target, &all);
     }
     if (auto* q = static_cast<UnkTimelineComponent*>(self->actor->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg all;
-        all.id = UnkAll_7100600c98().value;
+        all.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(q, reinterpret_cast<const u64*>(&g_unk_7101ce6100_target), &all.id, false, -1.0f);
     }
     if (void* target = fn_7100d7c990(self->actor)->field_0x1d8) {

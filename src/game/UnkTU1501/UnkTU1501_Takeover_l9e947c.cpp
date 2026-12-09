@@ -27,7 +27,7 @@ struct UnkAirRequest_B71a6;
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_l9e947c() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               UnkAll_SpitSend().value);
+                               base::global::timeline::AllLayers().bits);
 }
 
 typedef u64 UnkU64Align4_l9e947c __attribute__((aligned(4)));

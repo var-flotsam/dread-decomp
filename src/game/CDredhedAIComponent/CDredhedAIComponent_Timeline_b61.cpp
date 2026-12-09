@@ -39,11 +39,11 @@ void fn_71004e7660(UnkDredhedAI_b61a2* self, bool on) {
     base::reflection::UnkReflTypeIdArg on_mask;
 start:
     if (on) {
-        on_mask.id = UnkAll_SpitSend().value;
+        on_mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649c90, &on_mask.id, false, -1.0f);
         return;
     }
     base::reflection::UnkReflTypeIdArg off_mask;
-    off_mask.id = UnkAll_SpitSend().value;
+    off_mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &g_unk_7101649c98, &off_mask.id, false, -1.0f);
 }

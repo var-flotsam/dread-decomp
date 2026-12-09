@@ -96,7 +96,7 @@ u32 fn_71008a3c48(UnkBasicLife_ovb0265* self, UnkLifeHit_ovb0265* hit) {
     if (result != 1)
         return result;
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
-        alignas(8) u32 mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+        alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164af70, &mask, false, -1.0f);
     }
     return 1;

@@ -114,13 +114,13 @@ u32 fn_71004eebd0(UnkDropterAI_l4eebd0* self, UnkDropterMsg_l4eebd0* msg) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 2;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0xe2ea001660c8ac66ull, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
         }
         if (UnkTimelineComponent* timeline = self->owner->timeline) {
             base::reflection::UnkReflTypeIdArg all;
-            all.id = UnkAll_SpitSend().value;
+            all.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649ce0), &all.id, false, -1.0f);
         }
     }

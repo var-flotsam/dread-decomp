@@ -25,7 +25,7 @@ struct UnkTimelineState_b60 {
 // Sets `id` to the all-flags mask now.
 static inline void SetAll_b60(UnkTimelineComponent* self, const u64& id) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(self, &id, &mask.id, false, -1.0f);
 }
 

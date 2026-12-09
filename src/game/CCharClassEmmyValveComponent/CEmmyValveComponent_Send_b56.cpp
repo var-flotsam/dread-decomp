@@ -51,7 +51,7 @@ static inline __attribute__((always_inline)) void SendAndNotify_b56(UnkEmmyValve
         if (fn_710117ae38(target, h3, false))
             start = &g_anim_time_ref_to_end_fraction;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, h1, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, start, &mask);
     }
     if (UnkCollisionContainer* collision = self->owner->collision) {

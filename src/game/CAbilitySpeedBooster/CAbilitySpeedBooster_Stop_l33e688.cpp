@@ -73,7 +73,7 @@ struct UnkSpeedBooster_l33e688 {
 static_assert(__builtin_offsetof(UnkSpeedBooster_l33e688, field_0x3b8) == 0x3b8, "layout");
 
 inline void SetMask(UnkTimelineComponent* timeline, const u64& id) {
-    alignas(8) u32 mask = UnkAll_SpitSend().value;
+    alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &id, &mask, false, -1.0f);
 }
 

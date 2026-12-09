@@ -89,7 +89,7 @@ void fn_710060b9b8(UnkNailongThornsAttack_l60b9b8* self) {
     void* cls = self->owner->field_0x220;
     if (fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d2b3a8())) {
         turn_mode.id = 10;
-        turn_mask.id = UnkAll_SpitSend().value;
+        turn_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, 0xb3feb6d516806342, 0xf4061ff25a2163d6, &turn_mode, &g_action_blend_time_default,
                       &g_anim_time_ref_start, &turn_mask);
         void* target = self->owner->field_0x298;
@@ -108,7 +108,7 @@ void fn_710060b9b8(UnkNailongThornsAttack_l60b9b8* self) {
         fn_71006f4b0c(target, &params, 1);
     } else {
         mode.id = 2;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, 0xcb24643fce5b5852, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
     }

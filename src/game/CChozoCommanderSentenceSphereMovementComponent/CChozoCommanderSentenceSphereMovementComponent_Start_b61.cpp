@@ -63,7 +63,7 @@ void fn_710045b780(UnkSentenceSphere_b61a2* self) {
     self->field_0x5e8 = false;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649730), &mask.id, false, -1.0f);
     }
     fn_7100de9540(g_unk_7101d47310, &g_unk_71726ca0e8, reinterpret_cast<UnkWeakTarget*>(self));

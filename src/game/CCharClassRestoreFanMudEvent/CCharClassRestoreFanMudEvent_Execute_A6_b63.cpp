@@ -23,7 +23,7 @@ void CCharClassRestoreFanMudEvent_SetRestoreOnFanCooldownTimeline(void* self) {
         return;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(reinterpret_cast<UnkActor*>(entity)->field_0x2e8)) {
         key = base::global::CName("restore").hash;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
     }
 }

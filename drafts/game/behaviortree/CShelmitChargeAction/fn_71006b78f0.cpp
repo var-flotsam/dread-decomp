@@ -104,7 +104,7 @@ bool fn_71006b78f0(UnkShelmitChargeAction_l6b78f0* self, UnkShelmitChargeEvent_l
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             if (CAnimationComponent_SendActionToTrack(target, 0xce6cb58bea34b4f7, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                               &g_anim_time_ref_start, &mask)) {
                 self->stage = 3;

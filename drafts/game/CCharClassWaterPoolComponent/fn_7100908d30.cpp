@@ -120,7 +120,7 @@ void fn_7100908d30(UnkWaterPool_l908d30* self, CBlackboard* blackboard) {
                 base::reflection::UnkReflTypeIdArg mode;
                 mode.id = 0;
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
             }
             fn_7101178010(animation, 0xf4061ff25a2163d6, false, (f32)fn_7101177da8(animation, 0xf4061ff25a2163d6));

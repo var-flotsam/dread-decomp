@@ -87,7 +87,7 @@ bool fn_71005fc978(UnkKraidAI_l5fc978* self, UnkKraidEvent_l5fc978* event) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 1;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(tree, 0x05f77053e2c8495c, 0xb2a7539239c3aad5, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
     } else if (event->kind == 1) {

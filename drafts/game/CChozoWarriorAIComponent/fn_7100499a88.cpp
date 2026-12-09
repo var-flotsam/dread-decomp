@@ -148,7 +148,7 @@ u32 fn_7100499a88(UnkChozoWarriorAI_l499a88* self, UnkChozoWarriorDamage_l499a88
         auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
         if (timeline) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016499e8), &mask.id, false, -1.0f);
             self->wait = 2.5f;
             return 0;

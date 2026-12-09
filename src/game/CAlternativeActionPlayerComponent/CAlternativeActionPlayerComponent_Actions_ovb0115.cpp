@@ -149,7 +149,7 @@ struct UnkAltActionAbort_ovb0115 {
 // Asks the owner's CCharClassTweakAbortAlternativeActionTrack for an animation request and plays it.
 void fn_7100711c88(UnkAltActionAbort_ovb0115* self) {
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
     UnkTrackQuery query = {fn_7100c5561c(), nullptr, -1.0f};
     if (!fn_710117b08c(self->owner->animation, &query))
         return;
@@ -208,7 +208,7 @@ __attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const
                    AnimTimeRef start) {
     u64 id = name.data->Key();
     u32 f = flags.value;
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     self->action = id;
     self->time = time;
     self->start = start;

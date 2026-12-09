@@ -39,7 +39,7 @@ struct UnkMoveTransition_l97f71c {
     UnkMoveTransition_l97f71c()
         : UnkMoveTransition_l97f71c(*reinterpret_cast<const UnkDesc16_l97f71c*>(&g_action_blend_time_default),
                                     g_anim_time_ref_start,
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkMoveTransition_l97f71c) == 0x30, "layout");
 

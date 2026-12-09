@@ -81,7 +81,7 @@ s32 fn_7100389ccc(UnkInFuryAction_l389ccc* self) {
     }
     if (track != (u64)-1 && animation && self->field_0xa8 && !self->field_0xa0) {
         mode.id = 0;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         if (CAnimationComponent_SendActionToTrack(animation, track, kTrackKind_l389ccc, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask))
             self->field_0xa0 = true;
     }

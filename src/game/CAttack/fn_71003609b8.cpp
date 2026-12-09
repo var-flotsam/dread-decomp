@@ -1,6 +1,7 @@
 // When the owning actor's AI component (a CCharClassAIComponent) has a flag set, hands the
 // actor to a lazily created manager; then pokes two other actor components.
 #include "base/global/CRntVector.h"
+#include "base/global/timeline/TLayers.h"
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTimelineComponent.h"
@@ -63,27 +64,6 @@ static inline UnkManager_71726af468* GetManager() {
     return g_unk_71726af468;
 }
 
-// A small flag value whose constructors are not constexpr, so its statics are guarded.
-struct UnkFlags_71003609b8 {
-    u32 value;
-    UnkFlags_71003609b8() { value = 0; }
-};
-
-struct UnkMask_71003609b8 {
-    u32 value;
-    explicit UnkMask_71003609b8(const UnkFlags_71003609b8& f) { value = (u8)~f.value; }
-};
-
-inline const UnkFlags_71003609b8& UnkNone_71003609b8() {
-    static UnkFlags_71003609b8 s_value;
-    return s_value;
-}
-
-inline const UnkMask_71003609b8& UnkAll_71003609b8() {
-    static UnkMask_71003609b8 s_value(UnkNone_71003609b8());
-    return s_value;
-}
-
 void fn_71003609b8(UnkAttackBase* self) {
     UnkStruct_71003609b8_Ai* ai = nullptr;
     if (auto* h = static_cast<UnkStruct_71003609b8_Holder*>(self->field_0x8->field_0x240)) {
@@ -101,7 +81,7 @@ void fn_71003609b8(UnkAttackBase* self) {
         const u64* key = reinterpret_cast<const u64*>(self->field_0x18);
         if (fn_7100a2c13c(q, key)) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_71003609b8().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(q, key, &mask.id, false, -1.0f);
         }
     }

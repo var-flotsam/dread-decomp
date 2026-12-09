@@ -80,7 +80,7 @@ static inline bool Send(UnkAnimationComponent* animation, u64 hash, u64 kind, u3
     UnkSendRange_l110964 range(a);
     UnkSendValue_l110964 desc(b);
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(animation, hash, kind, &sendMode, &range, &desc, &mask);
 }
 

@@ -43,7 +43,7 @@ static inline const CGameBBPropID& GetQualifiedId_l9e1fd4(UnkPropertyEx<>& item)
 
 static inline ActionInsertRequest DefaultRequest_l9e1fd4() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               UnkAll_SpitSend().value);
+                               base::global::timeline::AllLayers().bits);
 }
 
 typedef u64 UnkU64Align4_l9e1fd4 __attribute__((aligned(4)));

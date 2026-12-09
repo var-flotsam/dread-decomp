@@ -82,11 +82,11 @@ void fn_71004ec714(UnkDropterSelf_l4ec714* self, u32 state) {
         base::reflection::UnkReflTypeIdArg mask;
         void* animation = self->owner->animation;
         mode.id = 2;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xedd258757f06a48dull, 0xf4061ff25a2163d6ull,
                                               &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         UnkTimelineComponent* timeline = self->owner->timeline;
-        tmask.id = UnkAll_SpitSend().value;
+        tmask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649cc8, &tmask.id, false, -1.0f);
         fn_710114fe8c(self->owner->effects, 0x1865cf2096e1d55dull, 1, 0);
         break;
@@ -103,7 +103,7 @@ void fn_71004ec714(UnkDropterSelf_l4ec714* self, u32 state) {
         block->value = block->config->stateValue3;
         UnkTimelineComponent* timeline = self->owner->timeline;
         base::reflection::UnkReflTypeIdArg tmask;
-        tmask.id = UnkAll_SpitSend().value;
+        tmask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649cd0, &tmask.id, false, -1.0f);
         fn_7100a2b7b8(timeline, &g_unk_7101649cc8);
         if (UnkFlagTarget* target = self->owner->flagTarget) {

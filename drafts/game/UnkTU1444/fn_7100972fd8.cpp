@@ -116,7 +116,7 @@ bool fn_7100972fd8(UnkUnit1444_l972fd8* self, const CStrId& name, bool flag) {
         if (flag) {
             if (alternate && first) {
                 mode1.id = mode;
-                mask1.id = UnkAll_SpitSend().value;
+                mask1.id = base::global::timeline::AllLayers().bits;
                 bool played = fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0x4f403ef0516a1314,
                                             kTrack_l972fd8, mode1.id, g_action_blend_time_zero,
                                             g_anim_time_ref_start, mask1.id);
@@ -125,7 +125,7 @@ bool fn_7100972fd8(UnkUnit1444_l972fd8* self, const CStrId& name, bool flag) {
             }
             if (second) {
                 mode2.id = mode;
-                mask2.id = UnkAll_SpitSend().value;
+                mask2.id = base::global::timeline::AllLayers().bits;
                 return fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0x812f56e120664fcf,
                                      kTrack_l972fd8, mode2.id, g_action_blend_time_zero,
                                      g_anim_time_ref_start, mask2.id);
@@ -133,7 +133,7 @@ bool fn_7100972fd8(UnkUnit1444_l972fd8* self, const CStrId& name, bool flag) {
         }
         if (alternate && third) {
             mode3.id = mode;
-            mask3.id = UnkAll_SpitSend().value;
+            mask3.id = base::global::timeline::AllLayers().bits;
             bool played = fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0xf3f8923042110a1e,
                                         kTrack_l972fd8, mode3.id, g_action_blend_time_default,
                                         g_anim_time_ref_start, mask3.id);
@@ -141,7 +141,7 @@ bool fn_7100972fd8(UnkUnit1444_l972fd8* self, const CStrId& name, bool flag) {
             return played;
         }
         mode4.id = mode;
-        mask4.id = UnkAll_SpitSend().value;
+        mask4.id = base::global::timeline::AllLayers().bits;
         return CAnimationComponent_SendActionToTrack(animation, id.data->Key(), kTrack_l972fd8, &mode4, &g_action_blend_time_default,
                                                      &g_anim_time_ref_start, &mask4);
     }

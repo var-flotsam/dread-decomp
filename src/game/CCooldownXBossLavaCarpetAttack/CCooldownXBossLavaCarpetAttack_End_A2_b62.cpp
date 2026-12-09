@@ -99,7 +99,7 @@ void fn_71004c4fac(UnkLavaCarpet_b62a2* self) {
                 u64 id = 0x20b5d12f42ca490aull;
                 auto* timeline = static_cast<UnkTimelineComponent*>(entity->field_0x2e8);
                 if (timeline && fn_7100a2c13c(timeline, &id)) {
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
                 }
             }

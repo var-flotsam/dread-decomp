@@ -173,7 +173,7 @@ void fn_7101108280(UnkLeapAI_l108280* self, UnkLeapActor_l108280* target) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 1;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     if (CAnimationComponent_SendActionToTrack(actions, name.Str()->key, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask))
         return;
@@ -181,7 +181,7 @@ void fn_7101108280(UnkLeapAI_l108280* self, UnkLeapActor_l108280* target) {
     base::reflection::UnkReflTypeIdArg plainMode;
     plainMode.id = 1;
     base::reflection::UnkReflTypeIdArg plainMask;
-    plainMask.id = UnkAll_SpitSend().value;
+    plainMask.id = base::global::timeline::AllLayers().bits;
     if (!CAnimationComponent_SendActionToTrack(actions, plain, 0xf4061ff25a2163d6, &plainMode, &g_action_blend_time_default, &g_anim_time_ref_start,
                        &plainMask))
         return;

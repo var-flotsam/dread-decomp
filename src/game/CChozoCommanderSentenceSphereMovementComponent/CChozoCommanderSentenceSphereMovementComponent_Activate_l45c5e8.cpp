@@ -60,7 +60,7 @@ void fn_710045c5e8(UnkSentenceSphereMovement_b46a1* self, u32 hit) {
         id = 0x7440ac9d27fea02aull;
         path = g_unk_71726ca108;
     }
-    all.id = UnkAll_SpitSend().value;
+    all.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &id, &all.id, false, -1.0f);
     fn_7100861148(collision);
 

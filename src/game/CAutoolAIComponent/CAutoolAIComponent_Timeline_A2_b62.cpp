@@ -40,6 +40,6 @@ void fn_71003c4e64(UnkAutoolAI_b62a2* self, s32 kind) {
     }
     if (key.hash == static_cast<u64>(-1) || fn_7100a2be94(timeline, &key.hash))
         return;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &key.hash, &mask.id, false, -1.0f);
 }

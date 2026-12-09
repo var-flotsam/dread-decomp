@@ -90,6 +90,6 @@ void fn_71009a2758(UnkHangShotParams_l9a2758* self, UnkHangShotEvent_l9a2758* ev
     u64 hash = id->data->Key();
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }

@@ -37,7 +37,7 @@ bool fn_7100c45dc8(UnkPlayTimelineTrack_ovb0089* track, UnkTimelineOwnerActor_ov
 
 static inline void Play(UnkTimelinePlayer_ovb0089* self, u64* key, u32* mask, u64 id) {
     *key = id;
-    *mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+    *mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(reinterpret_cast<UnkTimelineComponent*>(self), key, mask, false, -1.0f);
 }
 

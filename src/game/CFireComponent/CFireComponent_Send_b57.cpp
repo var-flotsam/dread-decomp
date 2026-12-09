@@ -69,7 +69,7 @@ bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, void
             else
                 start = &g_anim_time_ref_start;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, start, &mask);
         }
     }

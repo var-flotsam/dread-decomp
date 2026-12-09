@@ -134,7 +134,7 @@ static void Fill(UnkGloveRequest_l9a9784* out, u64 key, u64 sub_id, u64 blend_wo
     const UnkGlovePair_l9a9784* desc = reinterpret_cast<const UnkGlovePair_l9a9784*>(&g_anim_time_ref_start);
     u32 blend_value = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(desc) + 8);
     u64 blend_kind = desc->first;
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     out->blend_value = blend_value;
     out->flags = 9;
     out->key = key;

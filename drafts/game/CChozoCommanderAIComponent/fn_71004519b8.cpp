@@ -138,7 +138,7 @@ static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
 static inline void Send(void* target, u64 hash, base::reflection::UnkReflTypeIdArg* mode,
                         base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = 0;
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default, &g_anim_time_ref_start, mask);
 }
 
@@ -187,7 +187,7 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
                     self->field_0x15ef8 = hit->field_0x7c;
                     self->field_0x15efc = hit->field_0x80;
                     UnkTimelineComponent* t = self->owner->timeline;
-                    u32 mask = UnkAll_SpitSend().value;
+                    u32 mask = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(t, &id, &mask, false, -1.0f);
                 }
                 return 1;
@@ -232,7 +232,7 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
 
     if (hit->flags & 0x20) {
         if (UnkTimelineComponent* timeline = self->owner->timeline) {
-            u32 mask = UnkAll_SpitSend().value;
+            u32 mask = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_71016496f0, &mask, false, -1.0f);
             self->field_0x15d14 = 2.5f;
         }

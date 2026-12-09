@@ -41,7 +41,7 @@ void fn_710085a2f4(UnkSamusGun_b58* self, bool secondary) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0x80;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0x5d523009b8f43e5f, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
         u64 key = secondary ? base::global::CName("onsecondaryweaponselected").hash

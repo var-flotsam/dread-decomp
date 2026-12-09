@@ -59,7 +59,7 @@ struct UnkMoveTransition_laa030c {
     UnkMoveTransition_laa030c()
         : UnkMoveTransition_laa030c(*reinterpret_cast<const UnkDesc16_laa030c*>(&g_action_blend_time_default),
                                     *reinterpret_cast<const UnkTrackBlend_laa030c*>(&g_anim_time_ref_start),
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkMoveTransition_laa030c) == 0x30, "layout");
 

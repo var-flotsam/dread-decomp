@@ -89,7 +89,7 @@ void fn_7100929558(UnkMeleeUpdate_l929558* self, f32 dt) {
                 base::reflection::UnkReflTypeIdArg mode;
                 mode.id = ignore_priority;
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, id, kTrackKey, &mode, &g_action_blend_time_default,
                                                       &g_anim_time_ref_start, &mask);
                 goto reset;

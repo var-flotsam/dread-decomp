@@ -111,7 +111,7 @@ void fn_71010d9a1c(UnkSamusMovement_e9390* movement, UnkSamusMovementOwner_e9390
             if (!done) {
                 if (fn_7100a2d4d8(reinterpret_cast<UnkTimelineOwner*>(fromTimeline), id) <= g_unk_7101cb0c90) {
                     base::reflection::UnkReflTypeIdArg value;
-                    value.id = UnkAll_SpitSend().value;
+                    value.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(toTimeline, id, &value.id, false, -1.0f);
                     done = true;
                 }

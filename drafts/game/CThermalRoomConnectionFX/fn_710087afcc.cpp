@@ -80,7 +80,7 @@ static inline bool IsActive(UnkThermalLinkInfo* info) {
 
 inline void PlayTimeline(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg value;
-    value.id = UnkAll_SpitSend().value;
+    value.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);
 }
 

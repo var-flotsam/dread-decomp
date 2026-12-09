@@ -140,7 +140,7 @@ void fn_71010f97ec(UnkAIComponent_l0f97ec* self) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->actor->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
         u64 key = base::global::CName("onenabled").hash;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
     }
 }

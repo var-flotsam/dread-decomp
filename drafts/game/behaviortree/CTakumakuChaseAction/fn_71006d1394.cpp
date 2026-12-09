@@ -4,6 +4,7 @@
 // layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -36,23 +37,6 @@ __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164a7c4;
 
 extern void* g_unk_7101a25b38[];
 extern void* g_unk_7101a25b60[];
-
-// A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkGrabClassStaticZero_ovb0120 {
-    u32 value;
-    UnkGrabClassStaticZero_ovb0120() : value(0) {}
-};
-
-inline const UnkGrabClassStaticZero_ovb0120& UnkGrabClassStaticZero() {
-    static UnkGrabClassStaticZero_ovb0120 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-// The complement of that zero's low eight bits.
-inline u32 UnkGrabClassDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkGrabClassStaticZero().value & 0xff;
-    return s_mask;
-}
 
 struct UnkPathPoint_l6d1394 {
     CVector2D pos;
@@ -326,7 +310,7 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
         UnkReflTypeIdArg mode;
         mode.id = 0;
         UnkReflTypeIdArg mask;
-        mask.id = UnkGrabClassDefaultMask();
+        mask.id = base::global::timeline::AllLayers().bits;
         if (CAnimationComponent_SendActionToTrack(animation, turn.data->Key(), 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask)) {
             if (self->turns > 0 && --self->turns == 0)

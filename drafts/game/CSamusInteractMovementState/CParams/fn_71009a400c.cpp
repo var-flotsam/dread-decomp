@@ -32,7 +32,7 @@ struct UnkMoveTransition_l9a400c {
     explicit UnkMoveTransition_l9a400c(s64 i = -1)
         : UnkMoveTransition_l9a400c(i, *reinterpret_cast<const UnkDesc16_l9a400c*>(&g_action_blend_time_default),
                                     *reinterpret_cast<const UnkTrackBlend_l9a400c*>(&g_anim_time_ref_start),
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkMoveTransition_l9a400c) == 0x30, "layout");
 

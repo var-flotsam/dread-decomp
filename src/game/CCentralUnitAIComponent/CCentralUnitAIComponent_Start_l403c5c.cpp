@@ -52,13 +52,13 @@ void fn_7100403c5c(UnkSelf_l403c5c* self) {
             UnkAnimationComponent* animation = self->owner->animation;
             u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
             first_mode.id = 2;
-            first_mask.id = UnkAll_SpitSend().value;
+            first_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &first_mode,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &first_mask);
         }
         UnkAnimationComponent* animation = self->owner->animation;
         second_mode.id = 0;
-        second_mask.id = UnkAll_SpitSend().value;
+        second_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xf3925904d50f96b3, 0xcf7107181622cb23, &second_mode,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &second_mask);
     }

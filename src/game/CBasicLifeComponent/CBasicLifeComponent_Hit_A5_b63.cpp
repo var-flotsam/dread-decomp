@@ -53,7 +53,7 @@ static inline void SetAll_A5_b63(UnkTimelineComponent* timeline, const u64* key)
     goto start;  // the mask gets no lifetime markers and keeps its own slot
     base::reflection::UnkReflTypeIdArg mask;
 start:
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
 }
 
@@ -65,7 +65,7 @@ void fn_71008a3e64(UnkLife_A5_b63* self, UnkLifeArg_A5_b63* arg, UnkHitInfo_A5_b
         goto first;  // no lifetime markers either
         base::reflection::UnkReflTypeIdArg mask;
     first:
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164af78, &mask.id, false, -1.0f);
     }
     if ((info->flags >> 6 & 1) && info->link) {

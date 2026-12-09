@@ -27,13 +27,13 @@ void fn_71006e0acc(UnkWarLotusTimeline_b60a4* self) {
     } v;
     v.hash = 0xfa26b9beb0699ae3ULL;
     if (!fn_7100a2be94(timeline, &v.hash)) {
-        v.mask.id = UnkAll_SpitSend().value;
+        v.mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a818), &v.mask.id, false, -1.0f);
     } else {
         v.hash = 0xd1e64d791178b452ULL;
         if (fn_7100a2be94(timeline, &v.hash))
             return;
-        v.mask.id = UnkAll_SpitSend().value;
+        v.mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a820), &v.mask.id, false, -1.0f);
     }
 }

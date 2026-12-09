@@ -90,7 +90,7 @@ void fn_7100502a30(UnkEmmyWaveMovement_l502a30* self) {
         base::math::Vector3 position2, rotation2, scale2;
         if (kind == 1) {
             base::reflection::UnkReflTypeIdArg all;
-            all.id = UnkAll_SpitSend().value;
+            all.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_7101649d30, &all.id, false, -1.0f);
             if (self->owner->field_0x280) {
                 UnkModelManager* manager = ModelManager_l502a30();
@@ -102,7 +102,7 @@ void fn_7100502a30(UnkEmmyWaveMovement_l502a30* self) {
             }
         } else if (kind == 2) {
             base::reflection::UnkReflTypeIdArg all;
-            all.id = UnkAll_SpitSend().value;
+            all.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_7101649d38, &all.id, false, -1.0f);
             if (self->owner->field_0x280) {
                 UnkModelManager* manager = ModelManager_l502a30();

@@ -192,7 +192,7 @@ void fn_71003f67b0(UnkCaterzillaAI_l3f67b0* self) {
     if (!state->field_0x20) {
         if (void* animation = self->owner->animation) {
             mode.id = 0;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x64692faf0bfdfd6dull, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
             fn_71003f6d90(self);

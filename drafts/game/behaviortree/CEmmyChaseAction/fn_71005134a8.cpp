@@ -86,7 +86,7 @@ void fn_71005134a8(UnkChaseAction_l5134a8* self) {
     const UnkChaseBlend_l5134a8* blend = reinterpret_cast<const UnkChaseBlend_l5134a8*>(&g_anim_time_ref_start);
     u64 kind = blend->kind;
     u32 value = blend->value;
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     request.id = -1;
     request.desc[0] = desc0;
     request.desc[1] = desc1;

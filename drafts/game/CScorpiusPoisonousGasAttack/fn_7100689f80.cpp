@@ -107,7 +107,7 @@ void fn_7100689f80(UnkPoisonGasAttack_l689f80* self, f32 dt) {
             value.time = 0.12f;
             value.count = 1;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &value, &g_anim_time_ref_start, &mask);
         }
     } else if (self->state == 1) {

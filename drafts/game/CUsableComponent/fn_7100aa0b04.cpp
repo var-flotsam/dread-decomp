@@ -133,7 +133,7 @@ bool fn_7100aa0b04(UnkUsableStart_laa0b04* self, const CStrId* user_anim_ptr, co
                     ? &g_action_blend_time_zero
                     : &g_action_blend_time_default;
             u64 variant = *c;
-            user_mask.id = UnkAll_SpitSend().value;
+            user_mask.id = base::global::timeline::AllLayers().bits;
             fn_7101177258(animation, reinterpret_cast<void*>(key), variant, 0xf4061ff25a2163d6, user_mode.id,
                           *desc, g_anim_time_ref_start, user_mask.id);
         }
@@ -144,7 +144,7 @@ bool fn_7100aa0b04(UnkUsableStart_laa0b04* self, const CStrId* user_anim_ptr, co
         if (anim.data != &g_string_pool->empty) {
             own_mode.id = fn_710117ae38(animation, anim.data->Key(), false) ? 0 : 2;
             u64 key = anim.data->Key();
-            own_mask.id = UnkAll_SpitSend().value;
+            own_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, &own_mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &own_mask);
         }

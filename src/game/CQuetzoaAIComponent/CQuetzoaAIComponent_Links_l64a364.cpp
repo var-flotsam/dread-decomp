@@ -73,7 +73,7 @@ void fn_710064a364(UnkQuetzoaAI_l64a364* self) {
     }
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a3c8), &mask.id, false, -1.0f);
     }
 }

@@ -107,7 +107,7 @@ static inline UnkGunWeapon_l83e4fc* FindWeapon(base::global::CRntVector<UnkGunWe
 
 // Gives the timeline the key `id` with every flag set.
 inline void SetKey(UnkTimelineComponent* timeline, const u64* id, base::reflection::UnkReflTypeIdArg& mask) {
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 

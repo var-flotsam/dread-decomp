@@ -95,7 +95,7 @@ bool fn_710042e8bc(UnkKiCounterAttack_l42e8bc* self) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             bool sent = CAnimationComponent_SendActionToTrack(target, 0xe2995227e4e9a126, 0xf4061ff25a2163d6, &mode,
                                                               &g_action_blend_time_default, &g_anim_time_ref_start,
                                                               &mask);

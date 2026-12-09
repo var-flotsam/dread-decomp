@@ -36,7 +36,7 @@ void fn_7100696b48(UnkScorpiusAI_b59a4* self) {
     self->field_0x14cd4 = 0;
     auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a560), &mask.id, false, -1.0f);
 }
 
@@ -44,7 +44,7 @@ void fn_7100695f64(UnkScorpiusAI_b59a4* self) {
     fn_710069409c(self, &g_unk_71727041f8, false, -1.0f, -1.0f);
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a568), &mask.id, false, -1.0f);
     }
     self->vtable->vf_0x518(self);

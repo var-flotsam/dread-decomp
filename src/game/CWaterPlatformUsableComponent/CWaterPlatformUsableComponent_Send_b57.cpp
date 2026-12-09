@@ -45,7 +45,7 @@ void fn_7100aa6898(UnkWaterPlatformSend_b57* self) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0x6a17390fc912b900, 0x94b6e812cbf3fb75, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
     }

@@ -71,7 +71,7 @@ static inline void MarkTimeline_l7e7e2c(void* part) {
     auto* timeline = reinterpret_cast<UnkTimelineComponent*>(fn_71003c6c3c(static_cast<UnkEvacPart_b61*>(part)));
     if (timeline) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164ab58, &mask.id, false, -1.0f);
     }
 }

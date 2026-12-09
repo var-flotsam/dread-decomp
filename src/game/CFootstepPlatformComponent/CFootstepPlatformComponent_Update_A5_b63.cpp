@@ -74,7 +74,7 @@ void fn_71007e7c08(UnkFootstepPlatform_A5_b63* self) {
             reinterpret_cast<UnkTimelineComponent*>(fn_71003c6c3c(reinterpret_cast<UnkEvacPart_b61*>(self->owner)));
         if (timeline) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_710164ab58, &mask.id, false, -1.0f);
         }
     }

@@ -150,7 +150,7 @@ void fn_7100981c6c(UnkUnit1452_b56* self, bool flag) {
         u64 id = PartHash_l981c6c(0x1258);
         UnkAnimTime_l981c6c time = reinterpret_cast<const UnkAnimTime_l981c6c&>(g_action_blend_time_default);
         UnkAnimBlend_l981c6c blend = reinterpret_cast<const UnkAnimBlend_l981c6c&>(g_anim_time_ref_start);
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         UnkAnimRequest_l981c6c request(id, time, blend, 0, mask);
         UnkTrackQuery query = {fn_7100c596dc(), nullptr, -1.0f};
         if (fn_710117b08c(Animation_l981c6c(self), &query)) {

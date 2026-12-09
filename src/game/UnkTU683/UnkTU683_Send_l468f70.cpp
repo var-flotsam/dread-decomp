@@ -52,7 +52,7 @@ void fn_7100468f70(UnkDashSlashSend_l468f70* self) {
         params.ptr = nullptr;
         params.value = 4.0f;
         base::reflection::UnkReflTypeIdArg near_arg;
-        near_arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        near_arg.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, &near_value, &g_action_blend_time_default, &params, &near_arg);
         break;
     default:
@@ -61,7 +61,7 @@ void fn_7100468f70(UnkDashSlashSend_l468f70* self) {
         params.ptr = nullptr;
         params.value = 4.0f;
         base::reflection::UnkReflTypeIdArg far_arg;
-        far_arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        far_arg.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0xd25de804095aad99ull, 0xf4061ff25a2163d6ull, &far_value, &g_action_blend_time_default,
                       &params, &far_arg);
         break;

@@ -117,7 +117,7 @@ void fn_71006e8bd4(UnkXParasiteAI* self) {
         base::reflection::UnkReflTypeIdArg request;
         request.id = 0;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x2f08979f49e7fa95, 0xf4061ff25a2163d6, &request,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }

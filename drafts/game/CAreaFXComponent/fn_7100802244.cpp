@@ -63,7 +63,7 @@ void fn_7100802244(UnkAreaFX_l802244* self) {
         const UnkDescWords_l802244* desc = reinterpret_cast<const UnkDescWords_l802244*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         UnkPlayRequest_l802244 request;
         request.key = self->animation.data->Key();
         request.desc[0] = desc0;

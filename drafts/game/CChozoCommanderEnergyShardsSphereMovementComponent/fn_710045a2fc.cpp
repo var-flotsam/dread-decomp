@@ -107,7 +107,7 @@ inline WeakHandle* HandleOf(UnkWeakTarget* target) {
 void fn_710045a2fc(UnkSphereMovement_l45a2fc* self) {
     if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649728, &mask.id, false, -1.0f);
     }
 

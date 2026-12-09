@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -26,21 +27,6 @@ void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
 base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle);
 
 extern u64 g_unk_7101649bd8;  // the timeline id of the missile volley
-
-struct UnkCoreXStaticZero_l4da0a0 {
-    u32 value;
-    UnkCoreXStaticZero_l4da0a0() : value(0) {}
-};
-
-inline const UnkCoreXStaticZero_l4da0a0& UnkCoreXStaticZero() {
-    static UnkCoreXStaticZero_l4da0a0 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkCoreXDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkCoreXStaticZero().value & 0xff;
-    return s_mask;
-}
 
 // A component slot: the reflected component at +0x10.
 struct UnkCoreXSlot_l4da0a0 {
@@ -206,7 +192,7 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
                 }
             }
             if (!found) {
-                alignas(8) u32 mask = UnkCoreXDefaultMask();
+                alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_7101649bd8, &mask, false, -1.0f);
                 s->state = 2;
             }

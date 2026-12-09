@@ -154,7 +154,7 @@ void fn_71008d1e1c(UnkDoorLife_l8d1e1c* self, CBlackboard* blackboard) {
                     base::reflection::UnkReflTypeIdArg mask_arg;
                     u64 track = reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x1b20)[3].data->Key();
                     mode.id = 0;
-                    mask_arg.id = UnkAll_SpitSend().value;
+                    mask_arg.id = base::global::timeline::AllLayers().bits;
                     CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode,
                                                           &g_action_blend_time_default, &g_anim_time_ref_start, &mask_arg);
                 }

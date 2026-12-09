@@ -20,7 +20,7 @@ void fn_710067c478(UnkSclawkAIComponent* self, u32 state) {
         base::reflection::UnkReflTypeIdArg mask3;
     case 0: {
         mode0.id = 1;
-        mask0.id = UnkAll_SpitSend().value;
+        mask0.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x6596032ae6e891b5, 0xf4061ff25a2163d6, &mode0, &g_action_blend_time_default,
                       &g_anim_time_ref_start, &mask0);
         f32 min = self->tunables->wait_min;
@@ -31,7 +31,7 @@ void fn_710067c478(UnkSclawkAIComponent* self, u32 state) {
     }
     case 2: {
         mode2.id = 0;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xd03b8b54ea583cb9, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default,
                       &g_anim_time_ref_start, &mask2);
         if (self->field_0x146ec)
@@ -52,7 +52,7 @@ void fn_710067c478(UnkSclawkAIComponent* self, u32 state) {
             self->part_shown = false;
         }
         mode3.id = 0;
-        mask3.id = UnkAll_SpitSend().value;
+        mask3.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x1cdf12aa84de383c, 0xf4061ff25a2163d6, &mode3, &g_action_blend_time_default,
                       &g_anim_time_ref_start, &mask3);
         break;

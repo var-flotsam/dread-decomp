@@ -78,7 +78,7 @@ struct UnkMoveTransition_l167348 {
     UnkMoveTransition_l167348()
         : UnkMoveTransition_l167348(*reinterpret_cast<const UnkDesc16_l167348*>(&g_action_blend_time_default),
                                     *reinterpret_cast<const UnkTrackBlend_l167348*>(&g_anim_time_ref_start),
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkMoveTransition_l167348) == 0x30, "layout");
 

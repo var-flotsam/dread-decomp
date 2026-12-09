@@ -125,7 +125,7 @@ void fn_71007fa75c(UnkFrozenComponent_l7fa75c* self) {
             reinterpret_cast<const UnkUnfreezeBlend_l7fa75c*>(&g_anim_time_ref_start);
         u64 kind = blend_desc->kind;
         u32 value = blend_desc->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         request.id = -1;
         request.desc[0] = desc0;
         request.desc[1] = desc1;

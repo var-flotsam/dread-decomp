@@ -146,7 +146,7 @@ void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {
             base::reflection::UnkReflTypeIdArg value;
             value.id = 2;
             base::reflection::UnkReflTypeIdArg type;
-            type.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+            type.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(anim, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, &value,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &type);
         }

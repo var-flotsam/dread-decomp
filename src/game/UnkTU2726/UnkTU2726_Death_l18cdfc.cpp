@@ -116,7 +116,7 @@ void fn_710118cdfc(UnkIngameMenu_l18cdfc* self) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 2;
     base::reflection::UnkReflTypeIdArg type;
-    type.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    type.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &g_anim_time_ref_start, &type);
     u64 death = StringCrc64("death", 5);
     fn_7100d7c94c(reinterpret_cast<UnkActor*>(player), &death);

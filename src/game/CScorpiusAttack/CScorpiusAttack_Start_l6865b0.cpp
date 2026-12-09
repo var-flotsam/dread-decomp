@@ -85,13 +85,13 @@ send:
         u64 hash = tail;
         modeTail.id = 0;
         UnkScorpiusArg_l6865b0 arg(MakeFloat_l6865b0(self->config->field_0xf0));
-        maskTail.id = UnkAll_SpitSend().value;
+        maskTail.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, kScorpiusKind, &modeTail, &arg, &g_anim_time_ref_start, &maskTail);
     } else {
         u64 hash = id->data->Key();
         mode.id = 0;
         UnkScorpiusArg_l6865b0 arg(MakeFloat_l6865b0(self->config->field_0xf0));
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, kScorpiusKind, &mode, &arg, &g_anim_time_ref_start, &mask);
     }
 }

@@ -67,7 +67,7 @@ void fn_71004ee434(UnkDropterAI_ovb0131* self, void* arg) {
         fn_710114fe8c(self->owner->effects, 0xb1fd954dc1d337abull, 0, 0);
         UnkTimelineComponent* timeline = self->owner->timeline;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649cd8), &mask.id, false, -1.0f);
     }
     block->started = 1;

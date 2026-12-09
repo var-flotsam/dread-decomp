@@ -49,7 +49,7 @@ void fn_7100328f58(UnkAbilityShinespark_l328f58* self) {
             UnkAnimationComponent* animation = owner->animation;
             if (!fn_71010d1598(owner->movement) && fn_710117ae38(animation, 0xccbcbb5050c1a714ull, false)) {
                 ActionInsertRequest req(0x50fff64f73b7f4d6ull, ActionInsertRequest::DefaultTime(), g_anim_time_ref_from_player_fraction, 0,
-                                        UnkAll_SpitSend().value);
+                                        base::global::timeline::AllLayers().bits);
                 CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                               reinterpret_cast<const UnkRequest_7101176ea8*>(&req), 0xf4061ff25a2163d6ull);
             }

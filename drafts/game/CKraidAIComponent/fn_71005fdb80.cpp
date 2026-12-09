@@ -205,13 +205,13 @@ inline void SendWithMode_l5fdb80(void* target, u64 hash, u64 kind, u32 m) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = m;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 
 // Sets `id` on a timeline to the all-flags mask.
 inline void SetTimeline_l5fdb80(void* timeline, const u64* id) {
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(static_cast<UnkTimelineComponent*>(timeline), id, &mask, false, -1.0f);
 }
 

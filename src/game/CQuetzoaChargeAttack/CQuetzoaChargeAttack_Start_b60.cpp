@@ -54,7 +54,7 @@ void fn_7100644780(UnkQuetzoaChargeAttack_b60a4* self) {
     UnkParams params;
 start:
     mode.id = 0;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(anim, 0x350329412d24f034, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask);
     params.field_0x1c = 0;
@@ -77,7 +77,7 @@ start:
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710063efe4())) {
         fn_71006407e0(ai, true);
         if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
-            timeline_mask.id = UnkAll_SpitSend().value;
+            timeline_mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a3a8), &timeline_mask.id, false, -1.0f);
         }
     }

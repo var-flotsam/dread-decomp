@@ -37,7 +37,7 @@ struct UnkGroundTrackParams_l99 {
     UnkGroundTrackParams_l99()
         : UnkGroundTrackParams_l99(reinterpret_cast<const UnkGroundTrackTime_l99&>(g_action_blend_time_default),
                                    reinterpret_cast<const UnkGroundTrackBlend_l99&>(g_anim_time_ref_start),
-                                   base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
+                                   base::global::timeline::AllLayers().bits) {}
 };
 
 // The record a track query resolves; slot 0x18 fills in track params.

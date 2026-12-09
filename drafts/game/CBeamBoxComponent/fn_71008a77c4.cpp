@@ -7,6 +7,7 @@
 
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
@@ -77,23 +78,8 @@ extern u64 g_unk_710164af88;
 extern u64 g_unk_710164af90;
 extern u64 g_unk_710164af98;
 
-struct UnkBeamStaticZero_l8a77c4 {
-    u32 value;
-    UnkBeamStaticZero_l8a77c4() : value(0) {}
-};
-
-inline const UnkBeamStaticZero_l8a77c4& UnkBeamStaticZero() {
-    static UnkBeamStaticZero_l8a77c4 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkBeamDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkBeamStaticZero().value & 0xff;
-    return s_mask;
-}
-
 static inline void PlayEffect(UnkTimelineComponent* timeline, const u64* id) {
-    alignas(8) u32 mask = UnkBeamDefaultMask();
+    alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask, false, -1.0f);
 }
 

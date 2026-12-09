@@ -27,11 +27,11 @@ void fn_7100471554(UnkRobotSoldierAI_b61a2* self, bool also) {
     self->field_0x14b1c = -1.0f;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649808), &mask.id, false, -1.0f);
         if (also) {
             base::reflection::UnkReflTypeIdArg mask2;
-            mask2.id = UnkAll_SpitSend().value;
+            mask2.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649810), &mask2.id, false, -1.0f);
         }
     }
@@ -45,7 +45,7 @@ void fn_710047363c(UnkRobotSoldierAI_b61a2* self) {
         self->field_0x14b1c = 0.0f;
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016497f8), &mask.id, false, -1.0f);
         }
     }

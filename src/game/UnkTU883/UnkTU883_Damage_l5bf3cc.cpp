@@ -75,7 +75,7 @@ static inline void ScaleDamage(UnkHydrogigaHit_l5bf3cc* hit, u8* table) {
 // Plays the timeline event id on every channel.
 static inline void PlayEvent(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 

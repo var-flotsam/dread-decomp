@@ -38,7 +38,7 @@ struct UnkMoveTransition_l98a660 {
     UnkMoveTransition_l98a660()
         : UnkMoveTransition_l98a660(*reinterpret_cast<const UnkDesc16_l98a660*>(&g_action_blend_time_default),
                                     g_anim_time_ref_start,
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkMoveTransition_l98a660) == 0x30, "layout");
 

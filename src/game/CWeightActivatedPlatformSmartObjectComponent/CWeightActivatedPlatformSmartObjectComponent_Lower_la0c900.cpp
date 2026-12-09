@@ -68,7 +68,7 @@ void fn_7100a0c900(UnkWap_la0c900* self) {
     mode.id = 0x82;
     CVector4D colour;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_action_blend_time_zero, &g_anim_time_ref_start, &mask);
 
     UnkWapSlotsOwner_la0c900* slotsOwner = self->owner->slots->owner;

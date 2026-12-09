@@ -98,7 +98,7 @@ void fn_71008d6f48(UnkDoorLife_l8d6f48* self) {
         if (!owner->field_0x1b4 || (owner->field_0x1b0 && !owner->field_0x1a8)) {
             if (!IsPlaying(animation, GameManagerIdTable().field_0xb10)) {
                 shutMode.id = 0;
-                shutMask.id = UnkAll_SpitSend().value;
+                shutMask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb10.data->Key(),
                                                       0xf4061ff25a2163d6, &shutMode, &g_action_blend_time_default,
                                                       &g_anim_time_ref_start, &shutMask);
@@ -108,13 +108,13 @@ void fn_71008d6f48(UnkDoorLife_l8d6f48* self) {
             if (reinterpret_cast<UnkGameManagerFlag_l8d6f48*>(g_unk_7101d47310)->field_0x2441 &&
                 self->cue->field_0x12d) {
                 altMode.id = 0;
-                altMask.id = UnkAll_SpitSend().value;
+                altMask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb10.data->Key(),
                                                       0xf4061ff25a2163d6, &altMode, &g_action_blend_time_default,
                                                       &g_anim_time_ref_start, &altMask);
             } else {
                 openMode.id = 0;
-                openMask.id = UnkAll_SpitSend().value;
+                openMask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb08.data->Key(),
                                                       0xf4061ff25a2163d6, &openMode, &g_action_blend_time_default,
                                                       &g_anim_time_ref_start, &openMask);

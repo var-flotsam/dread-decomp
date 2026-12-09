@@ -60,11 +60,11 @@ start:
         return true;
     if (--self->hits != 0) {
         mode1.id = 2;
-        mask1.id = UnkAll_SpitSend().value;
+        mask1.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, track, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);
     } else {
         mode2.id = 1;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, 0xb60395f638ac5184, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask2);
     }

@@ -84,7 +84,7 @@ bool fn_710069bc90(UnkScourgeSlash_l69bc90* self, UnkScourgeEvent_l69bc90* event
             UnkStruct_7101176ea8* animation = self->owner->animation;
             if (animation) {
                 ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                            UnkAll_SpitSend().value);
+                                            base::global::timeline::AllLayers().bits);
                 request.action = SlashActionFor(id);
                 CAnimationComponent_SendActionRequestRecordToTrack(
                     animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);

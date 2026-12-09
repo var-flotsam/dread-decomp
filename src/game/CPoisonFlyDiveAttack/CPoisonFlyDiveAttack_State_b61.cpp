@@ -63,7 +63,7 @@ start:
     case 2: {
         u64 hash = g_unk_71726f98b0->hash;
         mode1.id = 0;
-        mask1.id = UnkAll_SpitSend().value;
+        mask1.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);
         break;
     }
@@ -90,7 +90,7 @@ start:
         break;
     case 6: {
         mode2.id = 0;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(cls, 0x57283d1470fff249, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask2);
         break;

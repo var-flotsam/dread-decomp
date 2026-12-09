@@ -57,7 +57,7 @@ void fn_7100887074(UnkMorphBallLauncher_l887074* self, s32 kind) {
     base::reflection::UnkReflTypeIdArg mode, mask, mode2, mask2;
     void* animation = self->owner->animation;
     mode.id = 0;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, 0x6909d27d2c787fba, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask);
 
@@ -67,7 +67,7 @@ void fn_7100887074(UnkMorphBallLauncher_l887074* self, s32 kind) {
             const u64 kind2 = 0x71b15e29dc542a11;
             void* animation2 = self->owner->animation;
             mode2.id = 0;
-            mask2.id = UnkAll_SpitSend().value;
+            mask2.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation2, 0x190088acaa81dde2, kind2, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start,
                           &mask2);
             UnkMblTrack_l887074* track =

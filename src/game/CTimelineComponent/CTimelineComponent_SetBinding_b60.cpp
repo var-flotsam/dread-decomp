@@ -38,6 +38,6 @@ void fn_7100a2da0c(UnkTimelineBindingOwner_b60* owner, UnkValue_b60* const* valu
     f32 delay = *reinterpret_cast<const f32*>(ValueData_b60(&args[1]));
     bool unique = *reinterpret_cast<const bool*>(ValueData_b60(&args[2]));
     alignas(8) u32 mask;
-    mask = UnkAll_SpitSend().value;
+    mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask, unique, delay);
 }

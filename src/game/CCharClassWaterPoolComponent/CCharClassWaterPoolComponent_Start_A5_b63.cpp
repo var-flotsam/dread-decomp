@@ -66,7 +66,7 @@ void fn_7100909f84(UnkWaterPool_A5_b63* self, bool second) {
             goto start;  // the mask gets no lifetime markers and keeps its own slot
             base::reflection::UnkReflTypeIdArg mask;
         start:
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
         }
     }

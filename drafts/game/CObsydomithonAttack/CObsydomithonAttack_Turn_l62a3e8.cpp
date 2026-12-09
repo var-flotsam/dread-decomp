@@ -107,7 +107,7 @@ void fn_710062a3e8(UnkObsydomithonAttack_l62a3e8* self, bool flag) {
     UnkVec3_l62a3e8 to = Pos(target) - from;
 
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
     f32 dot = to.x * facing.x + to.y * facing.y + to.z * facing.z;
     const CStrId& id = dot < -0.001f ? g_unk_71726f8e20 : g_unk_71726f8e18;
     request.action = id.data->Key();

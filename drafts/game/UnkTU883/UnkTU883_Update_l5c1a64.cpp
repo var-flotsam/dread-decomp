@@ -152,7 +152,7 @@ void fn_71005c1a64(UnkUpdAI_l5c1a64* self) {
         if (self->pending) {
             self->pending = false;
             if (UnkTimelineComponent* timeline = self->owner->timeline) {
-                u32 mask = UnkAll_SpitSend().value;
+                u32 mask = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_710164a0d8, &mask, false, -1.0f);
             }
         }
@@ -165,12 +165,12 @@ void fn_71005c1a64(UnkUpdAI_l5c1a64* self) {
                 base::reflection::UnkReflTypeIdArg mode;
                 mode.id = 0;
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkNone_SpitSend().value;
+                mask.id = base::global::timeline::NoLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, kind, track, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
                 base::reflection::UnkReflTypeIdArg mode2;
                 mode2.id = 0;
                 base::reflection::UnkReflTypeIdArg mask2;
-                mask2.id = UnkNone_SpitSend().value;
+                mask2.id = base::global::timeline::NoLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, kind, name_hash, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
             }
         }

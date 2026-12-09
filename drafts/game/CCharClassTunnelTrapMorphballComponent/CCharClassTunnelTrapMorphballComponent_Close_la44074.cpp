@@ -87,7 +87,7 @@ void fn_7100a44074(UnkTunnelTrapMorphball* trap) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, 0x6909d27d2c787fba, 0xf4061ff25a2163d6, &mode,
                                           &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     fn_71009c0f1c(target, 0x13ae275a1bcd6558);

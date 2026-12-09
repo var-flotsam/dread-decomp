@@ -45,7 +45,7 @@ struct UnkGroundRequest_l99db00 : UnkGroundRequestBase_l99db00 {
     u32 field_0x44;
 
     UnkGroundRequest_l99db00(const ActionBlendTime& time, const AnimTimeRef& start)
-        : params(time, start, UnkAll_SpitSend().value) {
+        : params(time, start, base::global::timeline::AllLayers().bits) {
         mode = 3;
         speed = UnkGroundSpeed_l99db00();
         field_0x44 = 0;

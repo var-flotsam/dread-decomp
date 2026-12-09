@@ -59,7 +59,7 @@ void fn_71010d80e8(UnkPlayerMovementD_b0204* movement, u32 kind) {
     base::reflection::UnkReflTypeIdArg mask;
     // Sets the timeline value of `id` to the all-bits mask.
     auto playTimeline = [&](UnkTimelineComponent* timeline, const u64* id) {
-        value.id = UnkAll_SpitSend().value;
+        value.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);
     };
     if (self->owner->life->state == 2) {
@@ -72,7 +72,7 @@ void fn_71010d80e8(UnkPlayerMovementD_b0204* movement, u32 kind) {
             playTimeline(timeline, &g_unk_710164cf10);
         if (void* animation = self->owner->animation) {
             mode.id = 2;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0xde253bad2ff7f4ae, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
         }

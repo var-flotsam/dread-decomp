@@ -691,7 +691,7 @@ void fn_710077045c() {
         start.unit = kAnimTimeFrames;
         start.value = 2.0f;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0xa218d351a57ec697, 0x5d523009b8f43e5f, &value, &g_action_blend_time_default, &start, &mask);
     }
 }
@@ -733,7 +733,7 @@ void fn_71007727f0(UnkCentralUnit* unit) {
         start.unit = kAnimTimeFrames;
         start.value = 2.0f;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0xbe3a59363755d886, 0x5d523009b8f43e5f, &value, &g_action_blend_time_zero, &start, &mask);
     }
 }

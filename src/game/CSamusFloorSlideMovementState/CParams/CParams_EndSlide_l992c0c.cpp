@@ -90,7 +90,7 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
         const UnkSlideBlend_l992c0c* blend = reinterpret_cast<const UnkSlideBlend_l992c0c*>(&g_anim_time_ref_start);
         u64 blendKind = blend->kind;
         u32 blendValue = blend->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         request.id = 0x770c958aac787788;
         request.desc[0] = desc0;
         request.desc[1] = desc1;
@@ -115,7 +115,7 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
         const UnkSlideBlend_l992c0c* blend = reinterpret_cast<const UnkSlideBlend_l992c0c*>(&g_anim_time_ref_start);
         u64 blendKind = blend->kind;
         u32 blendValue = blend->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         request.id = -1;
         request.desc[0] = desc0;
         request.desc[1] = desc1;
@@ -142,7 +142,7 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
             fn_71003529d4(holder, aim->field_0x98);
             void* animation = self->owner->animation;
             aimMode = 0;
-            aimMask.id = UnkAll_SpitSend().value;
+            aimMask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x7e576358670149f6, 0xf4061ff25a2163d6,
                                                   reinterpret_cast<UnkReflTypeIdArg*>(&aimMode),
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &aimMask);
@@ -154,13 +154,13 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
             void* animation = self->owner->animation;
             if (grounded) {
                 groundMode.id = 0;
-                groundMask.id = UnkAll_SpitSend().value;
+                groundMask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, 0x025361d106e274d3, 0xf4061ff25a2163d6,
                                                       &groundMode, &g_action_blend_time_default, &g_anim_time_ref_start,
                                                       &groundMask);
             } else {
                 airMode.id = 0;
-                airMask.id = UnkAll_SpitSend().value;
+                airMask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, 0x426338fc090b4c5d, 0xf4061ff25a2163d6, &airMode,
                                                       &g_action_blend_time_default, &g_anim_time_ref_start, &airMask);
             }

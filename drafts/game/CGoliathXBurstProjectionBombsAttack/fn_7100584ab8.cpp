@@ -5,6 +5,7 @@
 #include <new>
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
@@ -134,21 +135,6 @@ struct UnkGoliathXAI_l584ab8 {
     UnkGoliathArea_l584ab8 area;  // 0x14c70
 };
 
-struct UnkBombStaticZero_l584ab8 {
-    u32 value;
-    UnkBombStaticZero_l584ab8() : value(0) {}
-};
-
-inline const UnkBombStaticZero_l584ab8& UnkBombStaticZero() {
-    static UnkBombStaticZero_l584ab8 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkBombDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkBombStaticZero().value & 0xff;
-    return s_mask;
-}
-
 // The address of a temporary, for the callees that take their matrix by pointer.
 template <class T>
 static inline const T* AddressOf(const T& value) {
@@ -235,7 +221,7 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
             UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
             if (timeline) {
                 const u64* id = self->single ? &g_unk_7101649ff0 : &g_unk_7101649ff8;
-                u32 mask = UnkBombDefaultMask();
+                u32 mask = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, id, &mask, false, -1.0f);
             }
         }
@@ -243,7 +229,7 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
     }
 
     if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
-        u32 mask = UnkBombDefaultMask();
+        u32 mask = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649fd0, &mask, false, -1.0f);
     }
 

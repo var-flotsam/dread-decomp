@@ -110,7 +110,7 @@ static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cfa94, ball) == 0x146d0, "l
 
 // Sets the burst id on the owner's timeline to the all-flags mask.
 inline void SetBurstTrack_l5cfa94(UnkTimelineComponent* timeline) {
-    u32 mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+    u32 mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a120), &mask, false, -1.0f);
 }
 

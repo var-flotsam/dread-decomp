@@ -35,7 +35,7 @@ u32 fn_71006b1fbc(UnkShakernautAI_b59a4* self, UnkShakernautMsg_b59a4* msg) {
             auto* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
             if (!anim || !fn_710117ae38(anim, 0x6fbe6074ed7fc71d, false)) {
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a6b0), &mask.id, false, -1.0f);
             }
         }

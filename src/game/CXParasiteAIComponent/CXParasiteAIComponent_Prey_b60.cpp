@@ -40,11 +40,11 @@ start:
     if (auto* sink = static_cast<UnkXParasitePreySink_b60a4*>(self->owner->field_0x220)) {
         u64 hash = sink->field_0x2b8->hash;
         mode.id = 2;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(sink, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
-        timeline_mask.id = UnkAll_SpitSend().value;
+        timeline_mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a840), &timeline_mask.id, false, -1.0f);
     }
     UnkActor* target = Prey(self);

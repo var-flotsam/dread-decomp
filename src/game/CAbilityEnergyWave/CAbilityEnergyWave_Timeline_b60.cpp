@@ -13,6 +13,6 @@ extern UnkEnergyWaveKey_b60a2 g_unk_7101648cf8;  // reached through the GOT
 void fn_7100302180(CAbilityComponent* self) {
     auto* timeline = static_cast<UnkTimelineComponent*>(self->Owner<UnkActor>()->field_0x2e8);
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101648cf8), &mask.id, false, -1.0f);
 }

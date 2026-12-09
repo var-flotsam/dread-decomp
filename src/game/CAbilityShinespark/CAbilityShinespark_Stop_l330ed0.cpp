@@ -56,7 +56,7 @@ struct UnkAbilityShinespark_l330ed0 {
 static_assert(__builtin_offsetof(UnkAbilityShinespark_l330ed0, sub) == 0x6b0, "layout");
 
 inline void SetMask(UnkTimelineComponent* timeline, const u64* id, base::reflection::UnkReflTypeIdArg& mask) {
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 

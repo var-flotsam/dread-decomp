@@ -20,8 +20,6 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::reflection::UnkReflTypeId;
-using base::reflection::UnkReflTypeIdTag;
 
 using UnkPathMember_l843a50 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
@@ -168,13 +166,13 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71727265b8;
 static inline void SendMode(void* target, u64 hash, base::reflection::UnkReflTypeIdArg* mode, u32 value,
                             const AnimTimeRef* desc, base::reflection::UnkReflTypeIdArg* type_id) {
     mode->id = value;
-    type_id->id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    type_id->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default, desc, type_id);
 }
 
 static inline void SendTimelineId(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg arg;
-    arg.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    arg.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &arg.id, false, -1.0f);
 }
 

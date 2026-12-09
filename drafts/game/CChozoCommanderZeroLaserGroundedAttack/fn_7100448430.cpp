@@ -100,7 +100,7 @@ bool fn_7100448430(UnkZeroLaserAttack_l448430* self, UnkEvent_l448430* event) {
         base::reflection::UnkReflTypeIdArg mode3;
         base::reflection::UnkReflTypeIdArg mask3;
         mode3.id = 1;
-        mask3.id = UnkAll_SpitSend().value;
+        mask3.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xf261f65c993c5792ull, 0xf4061ff25a2163d6ull, &mode3,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
         break;
@@ -133,7 +133,7 @@ bool fn_7100448430(UnkZeroLaserAttack_l448430* self, UnkEvent_l448430* event) {
         base::reflection::UnkReflTypeIdArg mode2;
         base::reflection::UnkReflTypeIdArg mask2;
         mode2.id = 1;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x8a3a9268c0636610ull, 0xf4061ff25a2163d6ull, &mode2,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
         break;
@@ -143,7 +143,7 @@ bool fn_7100448430(UnkZeroLaserAttack_l448430* self, UnkEvent_l448430* event) {
         base::reflection::UnkReflTypeIdArg mode1;
         base::reflection::UnkReflTypeIdArg mask1;
         mode1.id = 1;
-        mask1.id = UnkAll_SpitSend().value;
+        mask1.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x5ffbe1b5c2fa0c1cull, 0xf4061ff25a2163d6ull, &mode1,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);
         break;

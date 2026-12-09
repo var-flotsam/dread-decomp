@@ -134,7 +134,7 @@ u32 fn_710036b830(UnkSwitchModes_l36b830* self) {
             return self->result;
         base::reflection::UnkReflTypeIdArg mode, mask;
         mode.id = 0;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         if (!CAnimationComponent_SendActionToTrack(self->anim, self->track_id.data->Key(), 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                            &g_anim_time_ref_start, &mask))
             return self->result;

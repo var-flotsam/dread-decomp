@@ -1,4 +1,5 @@
 #include "../../game_s2/UnkSpitSend.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
@@ -6,22 +7,6 @@
 #include "types.h"
 
 void fn_7100919a04();
-
-
-struct UnkKraidStaticZero_ovb0126 {
-    u32 value;
-    UnkKraidStaticZero_ovb0126() : value(0) {}
-};
-
-inline const UnkKraidStaticZero_ovb0126& UnkKraidStaticZero() {
-    static UnkKraidStaticZero_ovb0126 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkKraidDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkKraidStaticZero().value & 0xff;
-    return s_mask;
-}
 
 struct UnkKraidLink_ovb0126 {
     void** vtable;
@@ -50,7 +35,7 @@ static inline __attribute__((always_inline)) void SendAndLink(UnkKraidLinked_ovb
         UnkReflTypeIdArg value;
         value.id = 0;
         UnkReflTypeIdArg arg;
-        arg.id = UnkKraidDefaultMask();
+        arg.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(actions, hash, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start, &arg);
     }
     UnkWeakTarget* track = self->owner->field_0x220;

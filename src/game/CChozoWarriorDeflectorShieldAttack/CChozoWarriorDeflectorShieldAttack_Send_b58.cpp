@@ -52,7 +52,7 @@ void fn_7100494210(UnkDeflector_b58* self, f32 dt) {
     }
     u32 mode = 2;
     base::reflection::UnkReflTypeIdArg arg;
-    arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    arg.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0x04dc4c0c7b23af17, 0xf4061ff25a2163d6, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
                   &g_action_blend_time_default, &g_anim_time_ref_start, &arg);
     self->field_0x48 = true;

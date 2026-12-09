@@ -88,7 +88,7 @@ void CCharClassPlayTimelineEventByPlayerSuit_PlayTimelineOfBestOwnedSuit(UnkPlay
     if (target->track && fn_710070d500(target->track)) {
         value = &reinterpret_cast<UnkTrackActionValue_b60d*>(fn_710070d500(target->track))->value;
     } else {
-        value = &UnkAll_SpitSend().value;
+        value = &base::global::timeline::AllLayers().bits;
         asm("" : "+r"(value));  // the original takes the static's address after its guard
     }
     base::reflection::UnkReflTypeIdArg mask;

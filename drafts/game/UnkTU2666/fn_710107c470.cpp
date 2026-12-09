@@ -40,7 +40,7 @@ struct UnkTrackParams_l07c470 {
     UnkTrackParams_l07c470()
         : UnkTrackParams_l07c470(reinterpret_cast<const UnkTrackTime_l07c470&>(g_action_blend_time_default),
                                  reinterpret_cast<const UnkTrackBlend_l07c470&>(g_anim_time_ref_start),
-                                 base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
+                                 base::global::timeline::AllLayers().bits) {}
 };
 
 // The reflected object under the params: its vtable is set before the members are built.

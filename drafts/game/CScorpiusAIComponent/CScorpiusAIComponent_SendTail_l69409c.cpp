@@ -76,7 +76,7 @@ static inline bool Send(void* target, u64 hash, u64 kind, base::reflection::UnkR
                         base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = modeId;
     UnkSendRange_l69409c range(MakeSendFloat_l69409c(a));
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, kind, mode, &range, desc, mask);
 }
 

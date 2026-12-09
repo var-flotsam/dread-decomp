@@ -67,7 +67,7 @@ bool fn_71006cfab0(UnkTakumakuBeginAttack_l6cfab0* self) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 2;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             if (CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                                       &g_anim_time_ref_from_player_frames, &mask)) {
                 self->started = true;

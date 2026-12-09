@@ -8,6 +8,7 @@
 
 #include "base/UnkBlockArrayPool.h"
 #include "base/global/CRntVector.h"
+#include "base/global/timeline/TLayers.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1730.h"
 #include "game/operator_new.h"
@@ -49,21 +50,6 @@ struct UnkFlags_7101176ea8 {
     }
 };
 
-struct UnkTimelineZero_la2c200 {
-    u32 value;
-    UnkTimelineZero_la2c200() : value(0) {}
-};
-
-inline const UnkTimelineZero_la2c200& UnkTimelineNoMask() {
-    static UnkTimelineZero_la2c200 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkTimelineAllMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkTimelineNoMask().value & 0xff;
-    return s_mask;
-}
-
 // What fn_710070dffc is given: the action, its mode, a blend time, a start, a variant index and a mask.
 struct UnkAnimRequest {
     void* action;
@@ -75,10 +61,10 @@ struct UnkAnimRequest {
 
     UnkAnimRequest()
         : action(nullptr), flags(0), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          mask(UnkTimelineAllMask()) {}
+          mask(base::global::timeline::AllLayers().bits) {}
     UnkAnimRequest(void* a, UnkFlags_7101176ea8 f)
         : action(a), flags(f), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          mask(UnkTimelineAllMask()) {}
+          mask(base::global::timeline::AllLayers().bits) {}
 };
 
 bool fn_710070dffc(UnkTrack* track, UnkAnimRequest* request);

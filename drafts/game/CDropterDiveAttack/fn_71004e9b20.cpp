@@ -80,7 +80,7 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
         UnkReflTypeIdArg mask0, mode1, mask1, mode2b, mask2b, mode2a, mask2a, mode3, mask3;
     case 0:
         mode0.id = 0;
-        mask0.id = UnkAll_SpitSend().value;
+        mask0.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xa4dcb5d1eacce1d8, 0xf4061ff25a2163d6, &mode0,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask0);
         return;
@@ -90,7 +90,7 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
         SetupParams(params);
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);
         mode1.id = 0;
-        mask1.id = UnkAll_SpitSend().value;
+        mask1.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xe2fc8e7f4b5bcc27, 0xf4061ff25a2163d6, &mode1,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);
         self->field_0x34 = self->owner->field_0x44;
@@ -100,12 +100,12 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
     case 2:
         if (!self->flag) {
             mode2a.id = 0;
-            mask2a.id = UnkAll_SpitSend().value;
+            mask2a.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x786c27607cd83bc5, 0xf4061ff25a2163d6, &mode2a,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &mask2a);
         } else {
             mode2b.id = 0;
-            mask2b.id = UnkAll_SpitSend().value;
+            mask2b.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x57283d1470fff249, 0xf4061ff25a2163d6, &mode2b,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &mask2b);
         }
@@ -122,7 +122,7 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
         return;
     case 3:
         mode3.id = 2;
-        mask3.id = UnkAll_SpitSend().value;
+        mask3.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, &mode3,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
         return;

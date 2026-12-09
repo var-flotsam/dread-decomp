@@ -111,12 +111,12 @@ void fn_71009d8bcc(void* object) {
             fn_71003c6c3c(reinterpret_cast<UnkEvacPart_b61*>(self->owner)))) {
         {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_710164b458, &mask.id, false, -1.0f);
         }
         {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_710164b460, &mask.id, false, -1.0f);
         }
     }

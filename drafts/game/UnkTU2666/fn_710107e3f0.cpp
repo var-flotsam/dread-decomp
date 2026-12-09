@@ -3,6 +3,7 @@
 // turns it the same way and tells its movement and animation. Returns 1 when there is no such
 // entity. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/AnimTime.h"
@@ -42,21 +43,6 @@ base::math::Vector3 fn_71008a3314(UnkLuaNode_b0160* node);
 void fn_7100e01fc8(void*);
 
 extern ActionBlendTime g_action_blend_time_zero;  // reached through the GOT
-
-struct UnkTeleportZero_l07e3f0 {
-    u32 value;
-    UnkTeleportZero_l07e3f0() : value(0) {}
-};
-
-inline const UnkTeleportZero_l07e3f0& UnkTeleportZero() {
-    static UnkTeleportZero_l07e3f0 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkTeleportDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkTeleportZero().value & 0xff;
-    return s_mask;
-}
 
 // What fn_7100774014 gives for a target: whether it stands on ground (+0x79).
 struct UnkTeleportFooting_l07e3f0 {
@@ -251,7 +237,7 @@ int fn_710107e3f0(lua_State* L) {
     if (UnkTeleportAnimation_l07e3f0* animation = entity->animation) {
         u64 hash = animation->desc->hash;
         mode.id = 1;
-        mask.id = UnkTeleportDefaultMask();
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &g_anim_time_ref_start, &mask);
     }
     return 0;

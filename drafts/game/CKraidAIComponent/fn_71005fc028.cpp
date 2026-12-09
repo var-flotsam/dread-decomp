@@ -292,7 +292,7 @@ void fn_71005fc028(UnkKraidAI_l5fc028* self) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 2;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(tree, 0xdec1d0efc9e2415f, 0x9317bfcf28edee2b, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
     }

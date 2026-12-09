@@ -25,7 +25,7 @@ struct UnkFloatingProp_ovb0131 {
 
 void CFloatingPropActingComponent_PlayAnimation(UnkFloatingProp_ovb0131* self) {
     ActionInsertRequest req(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                            UnkAll_SpitSend().value);
+                            base::global::timeline::AllLayers().bits);
     req.action = 0xebbf0dc6e95286deull;
     // A random start: an absolute fraction in [0, 1].
     f32 start = (f32)((rand() & 0x7fff) * (1.0 / 32767.0));

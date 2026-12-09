@@ -58,7 +58,7 @@ bool fn_7101158d78(UnkCharacterLifeComponent* self, f32 fraction, bool flag) {
         if (UnkLifeTrack_l158d78* track = self->owner->track) {
             u64 hash = track->field_0x2b8->hash;
             mode.id = 1;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(track, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         }
     }

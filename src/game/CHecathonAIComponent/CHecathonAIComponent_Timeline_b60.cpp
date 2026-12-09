@@ -46,7 +46,7 @@ void fn_71005ab080(UnkHecathonAI_b60* self, bool) {
         self->active = false;
         fn_7100a2b7b8(timeline, reinterpret_cast<const u64*>(&g_unk_710164a0a0));
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a0a8), &mask.id, false, -1.0f);
     }
 }
@@ -56,7 +56,7 @@ void fn_71005ab414(UnkHecathonAI_b60* self, bool) {
     if (timeline && !self->active) {
         self->active = true;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a0a0), &mask.id, false, -1.0f);
     }
 }

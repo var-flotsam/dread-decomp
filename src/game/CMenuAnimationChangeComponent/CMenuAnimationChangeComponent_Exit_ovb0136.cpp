@@ -47,6 +47,6 @@ void fn_7100932c04(UnkMenuAnimationChange_ovb0136* self) {
 send:
     u64 hash = g_unk_7101647ce8[rand() % 4];
     value.id = 2;
-    arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    arg.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start, &arg);
 }

@@ -21,7 +21,7 @@ void fn_71003d7b78(UnkAutsniperTimeline_b60a2* self) {
     if (timeline) {
         fn_7100a2b7b8(timeline, reinterpret_cast<const u64*>(&g_unk_71016492d8));
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016492e0), &mask.id, false, -1.0f);
     }
 }
@@ -46,7 +46,7 @@ static inline void Swap_b60a2(UnkAutsniperTimeline_b60a2* self, u64 has, u64 has
     }
     fn_7100a2b7b8(timeline, reinterpret_cast<const u64*>(from));
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(to), &mask.id, false, -1.0f);
 }
 

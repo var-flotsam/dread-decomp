@@ -77,7 +77,7 @@ void fn_71010d9f88(UnkPlayerMovementD_b0204* movement) {
     base::reflection::UnkReflTypeIdArg mask;
     base::reflection::UnkReflTypeIdArg mask2;
     auto playTimeline = [](UnkTimelineComponent* timeline, const u64* id, base::reflection::UnkReflTypeIdArg& value) {
-        value.id = UnkAll_SpitSend().value;
+        value.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);
     };
     if (self->owner->timeline) {

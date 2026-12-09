@@ -41,6 +41,6 @@ void fn_7100697f44(UnkScorpiusAI_b56a3* self, f32 value) {
     mode.id = 1;
     UnkScorpiusArg_b56a3 arg(MakeFloat_b56a3(value));
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xea4b14555468f96a, 0x722b01c64fe0ffe0, &mode, &arg, &g_anim_time_ref_start, &mask);
 }

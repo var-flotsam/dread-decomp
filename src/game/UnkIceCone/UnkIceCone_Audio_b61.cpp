@@ -18,12 +18,12 @@ bool fn_71004f3614(UnkIceCone_b61a2* self, bool on) {
         if (on) {
             base::reflection::UnkReflTypeIdArg mask;
             base::global::CName id("ice_cone_audioloop");
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &id.hash, &mask.id, false, -1.0f);
         } else {
             base::reflection::UnkReflTypeIdArg mask;
             base::global::CName id("ice_cone_audiostop");
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &id.hash, &mask.id, false, -1.0f);
         }
     }

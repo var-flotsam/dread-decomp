@@ -214,7 +214,7 @@ void fn_710032fb58(UnkShinespark_l32fb58* self) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(actor->animation, action, kind, &mode, &g_action_blend_time_default,
                                               &g_anim_time_ref_start, &mask);
     } else {
@@ -222,7 +222,7 @@ void fn_710032fb58(UnkShinespark_l32fb58* self) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(self->link->actor->animation, action, kind, &mode,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }

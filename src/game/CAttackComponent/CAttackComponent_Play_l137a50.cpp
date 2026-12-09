@@ -114,7 +114,7 @@ bool fn_7101137a50(UnkAttackComponent_l137a50* self, const CStrId* id, bool mode
     length.offset = 0;
     length.frames = frames;
     UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     bool played = CAnimationComponent_SendActionToTrack(animation, action, 0xf4061ff25a2163d6, &value, &timing, &length, &mask);
     if (played) {
         self->played = true;

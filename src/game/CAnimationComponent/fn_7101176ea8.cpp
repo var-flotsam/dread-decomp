@@ -1,4 +1,5 @@
-// Forwards a request record (unless its id is -1) with the entry found by key and the default all-bits mask.
+// Forwards a request record (unless its id is -1) with the entry found by key and the mask of all timeline layers.
+#include "base/global/timeline/TLayers.h"
 #include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "types.h"
@@ -28,22 +29,6 @@ struct UnkStruct_7101176ea8 {
     UnkMap_7101176ea8* field_0x40;
 };
 
-struct UnkMaskBase_7101176ea8 {
-    u8 value;
-    u8 unk_0x1[3];
-    UnkMaskBase_7101176ea8() : value(0), unk_0x1{} {}
-};
-
-inline const UnkMaskBase_7101176ea8& NoBits_7101176ea8() {
-    static UnkMaskBase_7101176ea8 s_none;
-    return s_none;
-}
-
-inline UnkFlags_7101176ea8 AllBits_7101176ea8() {
-    static UnkFlags_7101176ea8 s_all = static_cast<u8>(~static_cast<u8>(NoBits_7101176ea8().value));
-    return s_all;
-}
-
 struct UnkRequest_7101176ea8 {
     void* id;
     ActionBlendTime time;
@@ -64,5 +49,5 @@ static inline bool Send_7101176ea8(UnkStruct_7101176ea8* self, void* id, u64 key
 bool CAnimationComponent_SendActionRequestRecordToTrack(UnkStruct_7101176ea8* self, const UnkRequest_7101176ea8* req, u64 key) {
     if (req->id == reinterpret_cast<void*>(-1))
         return false;
-    return Send_7101176ea8(self, req->id, key, req->flags, req->time, req->start, AllBits_7101176ea8());
+    return Send_7101176ea8(self, req->id, key, req->flags, req->time, req->start, base::global::timeline::AllLayers().bits);
 }
