@@ -219,9 +219,7 @@ static inline f32 MotionZ(UnkTimeline* timeline) {
 }
 
 void fn_710045332c(UnkCommanderAI_l45332c* self) {
-    using base::reflection::UnkReflTypeId;
     using base::reflection::UnkReflTypeIdArg;
-    using base::reflection::UnkReflTypeIdTag;
     UnkReflTypeIdArg success_mode;
     UnkReflTypeIdArg success_id;
     UnkReflTypeIdArg fall_mode;
@@ -253,7 +251,7 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
                 desc.field_0x0 = 0.0f;
                 desc.field_0x4 = 0.0f;
                 desc.field_0x8 = 4.0f;
-                fall_id.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+                fall_id.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, hash, kKindU32, &fall_mode, &g_action_blend_time_default, &desc, &fall_id);
                 void* holder = fn_7100defcec(g_unk_7101d47310);
                 if (holder) {
@@ -284,7 +282,7 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
             } else {
                 u64 hash = StringCrc64("meleesuccess_commander", 22);
                 success_mode.id = 1;
-                success_id.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+                success_id.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, hash, kKindU32, &success_mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                               &success_id);
             }

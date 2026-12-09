@@ -82,7 +82,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
                     UnkRecoilParams_l846ec0 params;
                     params.ptr = nullptr;
                     params.value = 1.0f;
-                    recoil_mask.id = UnkAll_SpitSend().value;
+                    recoil_mask.id = base::global::timeline::AllLayers().bits;
                     CAnimationComponent_SendActionToTrack(animation, id, kEmptyKey_l846ec0, &recoil_mode, &g_action_blend_time_default, &params,
                                   &recoil_mask);
                 }
@@ -102,7 +102,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
                     reinterpret_cast<const UnkRecoilBlend_l846ec0*>(&g_anim_time_ref_start);
                 u64 kind = blend_desc->kind;
                 u32 value = blend_desc->value;
-                u32 all = UnkAll_SpitSend().value;
+                u32 all = base::global::timeline::AllLayers().bits;
                 request.id = -1;
                 request.desc[0] = desc0;
                 request.desc[1] = desc1;
@@ -118,7 +118,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
                 params.ptr = nullptr;
                 params.value = 2.0f;
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, request.id, kEmptyKey_l846ec0, &mode, &g_action_blend_time_default, &params, &mask);
                 self->recoil_id = request.id;
             }

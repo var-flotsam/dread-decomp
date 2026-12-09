@@ -37,7 +37,7 @@ void fn_71005d0884(UnkInfesterBallAI_b60* self, UnkInfesterBallArg_b60* arg) {
         self->field_0x1470e = true;
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a120), &mask.id, false, -1.0f);
         }
         return;

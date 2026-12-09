@@ -172,7 +172,7 @@ static_assert(__builtin_offsetof(UnkCooldownXStartAI_l4d1548, field_0x15836) == 
 // Starts a timeline on `timeline` with every flag.
 static inline void PlayTimeline(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 

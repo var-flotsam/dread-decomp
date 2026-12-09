@@ -5,6 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"
@@ -448,21 +449,6 @@ struct UnkRushPlayer_b0195 {
     UnkRushPlayerStats_b0195* field_0x1b8;
 };
 
-struct UnkRushStaticZero_b0195 {
-    u32 value;
-    UnkRushStaticZero_b0195() : value(0) {}
-};
-
-inline const UnkRushStaticZero_b0195& UnkRushStaticZero() {
-    static UnkRushStaticZero_b0195 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkRushDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkRushStaticZero().value & 0xff;
-    return s_mask;
-}
-
 struct UnkOwner;
 UnkOwner* fn_7100defcd4(UnkGameManager*);
 extern u64 g_unk_710164bcb0;
@@ -493,7 +479,7 @@ void fn_7100dcbd88(UnkRush_b0195* self) {
     if (level == 10) {
         if (UnkActor* owner = reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310))) {
             if (auto* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8)) {
-                alignas(8) u32 mask = UnkRushDefaultMask();
+                alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_710164bcb0, &mask, false, -1.0f);
             }
         }

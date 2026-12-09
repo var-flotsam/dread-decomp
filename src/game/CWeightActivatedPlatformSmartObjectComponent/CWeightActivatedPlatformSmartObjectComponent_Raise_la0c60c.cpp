@@ -75,7 +75,7 @@ void fn_7100a0c60c(UnkWap_la0c60c* self) {
     mode.id = 2;
     CVector4D colour;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 
     if (UnkWapLink_la0c60c* link = self->link) {

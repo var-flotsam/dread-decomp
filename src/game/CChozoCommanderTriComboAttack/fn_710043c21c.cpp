@@ -90,12 +90,12 @@ start:
             u64 id = !(target->field_0x44 >= self->owner->field_0x44) ? 0xd386589a7392c424 : 0xb347df0dbeaadadd;
             mode1.id = 1;
             time = {0, 0, fn_7101177ea0(animation, track)};
-            mask1.id = UnkAll_SpitSend().value;
+            mask1.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, id, track, &mode1, &g_action_blend_time_default, &time, &mask1);
         }
     } else {
         mode2.id = 1;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xf2de7855ef1809d2, track, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
     }
     CStrId current = *fn_7101177ae8(animation, track);

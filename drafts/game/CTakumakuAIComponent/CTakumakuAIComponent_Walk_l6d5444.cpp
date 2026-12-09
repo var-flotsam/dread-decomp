@@ -76,7 +76,7 @@ void fn_71006d5444(UnkTakumakuAI_l6d5444* self, f32 dt) {
     u64 hash = base::global::CName("walk").hash;
     mode.id = 1;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     if (CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                               &g_anim_time_ref_start, &mask))
         fn_710117662c(reinterpret_cast<UnkActorTarget*>(animation), 0xc, 0, true, false, -1.0f);

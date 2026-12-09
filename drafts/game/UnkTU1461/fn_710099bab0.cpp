@@ -132,7 +132,7 @@ static inline bool IsAimingBack(UnkGrappleState_l99bab0* self) {
 }
 
 UnkGrappleActionRequest_l99bab0 fn_710099bab0(UnkGrappleState_l99bab0* self) {
-    UnkGrappleActionRequest_l99bab0 request(-1, DefaultTime(), DefaultBlend(), 0x91, UnkAll_SpitSend().value);
+    UnkGrappleActionRequest_l99bab0 request(-1, DefaultTime(), DefaultBlend(), 0x91, base::global::timeline::AllLayers().bits);
     UnkGrappleAnimActor_l99bab0* actor = self->movement->actor;
     UnkTrackQuery query;
     query.cls = fn_7100c59c3c();

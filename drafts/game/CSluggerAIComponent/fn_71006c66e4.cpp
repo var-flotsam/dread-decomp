@@ -151,7 +151,7 @@ void fn_71006c66e4(UnkSluggerAI_l6c66e4* self, UnkActor* actor) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     bool sent = CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default,
                               &g_anim_time_ref_start, &mask);
     if (!(ahead < -0.001f) || !sent)

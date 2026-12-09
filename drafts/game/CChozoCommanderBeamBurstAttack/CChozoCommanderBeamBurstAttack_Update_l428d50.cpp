@@ -143,7 +143,7 @@ inline UnkBurstCollision_l428d50* HitCollision(const UnkBurstHit_l428d50& hit) {
 // Tells the timeline the event `key` happened, with every bit of the mask set.
 inline void Notify(UnkTimelineComponent* timeline, const u64* key) {
     UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
 }
 
@@ -171,7 +171,7 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
             UnkReflTypeIdArg mode;
             mode.id = 0;
             UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0xba65be312e2807a6, 0xf4061ff25a2163d6, &mode,
                                                   &g_action_blend_time_default, &g_anim_time_ref_from_player_frames,
                                                   &mask);
@@ -236,7 +236,7 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
             void* animation = self->owner->field_0x220;
             fired_mode.id = 2;
             UnkBurstFiredArg_l428d50 arg(self->fired_value);
-            fired_mask.id = UnkAll_SpitSend().value;
+            fired_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0xf08bac6b45a8080e, 0xf4061ff25a2163d6, &fired_mode,
                                                   &g_action_blend_time_default, &arg, &fired_mask);
             self->fired = false;

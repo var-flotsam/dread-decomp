@@ -50,19 +50,19 @@ void fn_71005c1ec0(UnkHydrogigaAI2_b59a3* self) {
     base::reflection::UnkReflTypeIdArg mode4;
     base::reflection::UnkReflTypeIdArg mask4;
     mode1.id = 1;
-    mask1.id = UnkNone_SpitSend().value;
+    mask1.id = base::global::timeline::NoLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xff53965cbab52d86, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask1);
     mode2.id = 1;
-    mask2.id = UnkNone_SpitSend().value;
+    mask2.id = base::global::timeline::NoLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xff53965cbab52d86, 0xbd794f4bf6d1d598, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask2);
     mode3.id = 1;
-    mask3.id = UnkNone_SpitSend().value;
+    mask3.id = base::global::timeline::NoLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xff53965cbab52d86, 0x853f6fad912026e1, &mode3, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask3);
     mode4.id = 1;
-    mask4.id = UnkAll_SpitSend().value;
+    mask4.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xff53965cbab52d86, 0x2b145cf4efb3d2c6, &mode4, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask4);
 collider:

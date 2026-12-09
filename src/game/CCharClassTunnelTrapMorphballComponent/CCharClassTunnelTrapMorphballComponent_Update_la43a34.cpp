@@ -80,11 +80,11 @@ start:
         u64 id = 0xe43bbd07b9e307b9;
         if (fn_7101176e78(animation, reinterpret_cast<void*>(id), nullptr)) {
             play_mode.id = 0;
-            play_mask.id = UnkAll_SpitSend().value;
+            play_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, id, kind, &play_mode, &g_action_blend_time_zero, &g_anim_time_ref_start, &play_mask);
         } else {
             open_mode.id = 0;
-            open_mask.id = UnkAll_SpitSend().value;
+            open_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x6a17390fc912b900, kind, &open_mode, &g_action_blend_time_zero, &g_anim_time_ref_end,
                           &open_mask);
         }
@@ -92,7 +92,7 @@ start:
         fn_71009c0974(target, true);
     } else {
         close_mode.id = 0;
-        close_mask.id = UnkAll_SpitSend().value;
+        close_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x6909d27d2c787fba, kind, &close_mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &close_mask);
         if (UnkCollisionContainer* collisions = self->owner->collisions) {

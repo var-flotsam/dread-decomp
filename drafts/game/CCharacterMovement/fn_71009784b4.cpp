@@ -74,7 +74,7 @@ UnkFallEndRequest_l9784b4 fn_71009784b4(UnkCharacterMovement_l9784b4* self) {
     const UnkFallEndBlend_l9784b4* blend = reinterpret_cast<const UnkFallEndBlend_l9784b4*>(&g_anim_time_ref_start);
     u64 kind = blend->kind;
     u32 value = blend->value;
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     request.id = -1;
     request.desc[0] = desc0;
     request.desc[1] = desc1;

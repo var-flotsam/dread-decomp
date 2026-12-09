@@ -60,11 +60,11 @@ void fn_71002fa078(UnkAbility_b62a2* self, bool on) {
                 }
                 if (on) {
                     u64 key = self->vtbl->vf_0xe0(self);
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
                 } else {
                     u64 key = self->vtbl->vf_0xe8(self);
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
                 }
             }
@@ -111,7 +111,7 @@ void fn_71002f9bb4(UnkAbility2_b62a2* self, s32 /*kind*/) {
         id = self->vtbl->vf_0xe0(self);
         fn_7100a2b7b8(timeline, &id);
         id = self->vtbl->vf_0xe8(self);
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     }
     s32 state = self->field_0xb4;
@@ -125,6 +125,6 @@ void fn_71002f9bb4(UnkAbility2_b62a2* self, s32 /*kind*/) {
     id = self->vtbl->vf_0xd8(self);
     fn_7100a2b7b8(timeline, &id);
     id = self->vtbl->vf_0xe8(self);
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
 }

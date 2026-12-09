@@ -23,7 +23,7 @@ __attribute__((always_inline)) static inline void SetImpact_b62a2(UnkCannonBeam_
                                                                   UnkTimelineComponent* timeline, const char* name) {
     base::reflection::UnkReflTypeIdArg mask;
     base::global::CName id(name);
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &id.hash, &mask.id, false, -1.0f);
     self->field_0x524 = true;
 }

@@ -50,7 +50,7 @@ struct UnkMoveTransition_ovb0004 {
     UnkMoveTransition_ovb0004()
         : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
                                     g_anim_time_ref_start,
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
 

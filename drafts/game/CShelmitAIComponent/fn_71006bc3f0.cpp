@@ -128,7 +128,7 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
                 base::reflection::UnkReflTypeIdArg mode;
                 mode.id = 2;
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, hash, kAbortTrack, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                               &mask);
             }

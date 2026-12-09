@@ -66,7 +66,7 @@ s32 fn_71004005d0(UnkCannonBeamMovement_l4005d0* self, UnkCannonHitActor_l4005d0
             u64 event;
             if (ImpactEvent(self->area, &event)) {
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &event, &mask.id, false, -1.0f);
             }
         }

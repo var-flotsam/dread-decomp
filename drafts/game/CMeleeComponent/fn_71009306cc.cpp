@@ -99,7 +99,7 @@ bool fn_71009306cc(UnkMeleeFailComponent_l9306cc* self, UnkMeleeFailOther_l9306c
         const UnkMeleeFailBlend_l9306cc* blend = reinterpret_cast<const UnkMeleeFailBlend_l9306cc*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         f32 value = blend->value;
-        u32 mask = UnkAll_SpitSend().value;
+        u32 mask = base::global::timeline::AllLayers().bits;
         request.id = -1;
         request.desc[0] = desc0;
         request.desc[1] = desc1;

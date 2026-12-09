@@ -1,17 +1,14 @@
 // Unit 42 of tools/tu_map.py: the constructor of the filtered walk (UnkTU42_Iter_ovb0274.cpp):
 // everything cleared except the two default masks, each the complement of a guarded zero
-// (two guarded statics apiece), and the active flag set. Names and layouts are placeholders.
+// (two guarded statics apiece; the second is all timeline layers), and the active flag set. Names and
+// layouts are placeholders.
+#include "base/global/timeline/TLayers.h"
 #include "types.h"
 
 // A zero whose constructor isn't constexpr, so the static is guarded.
 struct UnkWalkStaticZeroA_ovb0274 {
     u32 value;
     UnkWalkStaticZeroA_ovb0274() : value(0) {}
-};
-
-struct UnkWalkStaticZeroB_ovb0274 {
-    u32 value;
-    UnkWalkStaticZeroB_ovb0274() : value(0) {}
 };
 
 inline const UnkWalkStaticZeroA_ovb0274& UnkWalkZeroA() {
@@ -21,16 +18,6 @@ inline const UnkWalkStaticZeroA_ovb0274& UnkWalkZeroA() {
 
 inline u32 UnkWalkFilterMask() {
     static u32 s_mask asm("g_unk_7101d57cd8") = ~UnkWalkZeroA().value & 0x3f;
-    return s_mask;
-}
-
-inline const UnkWalkStaticZeroB_ovb0274& UnkWalkZeroB() {
-    static UnkWalkStaticZeroB_ovb0274 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkWalkKindMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkWalkZeroB().value & 0xff;
     return s_mask;
 }
 
@@ -50,6 +37,6 @@ void fn_71000684e4(UnkWalkInit_ovb0274* self) {
     self->field_0x0 = 0;
     self->field_0x8 = 0;
     self->filter = UnkWalkFilterMask();
-    self->mask = UnkWalkKindMask();
+    self->mask = base::global::timeline::AllLayers().bits;
     self->active = true;
 }

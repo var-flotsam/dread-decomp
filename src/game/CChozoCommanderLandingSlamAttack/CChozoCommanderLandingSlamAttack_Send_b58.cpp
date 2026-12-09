@@ -67,7 +67,7 @@ void CChozoCommanderLandingSlamAttack_EnterStage1(UnkLandingSlam_b58* self) {
     fn_71006f4b0c(self->owner->field_0x298, &params, 1);
     void* target = self->owner->field_0x220;
     value.id = 0;
-    arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    arg.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xc0e10244d20037b9, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &arg);
     self->stage = 1;

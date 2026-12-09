@@ -51,7 +51,7 @@ void fn_7100452268(UnkChozoCommander_l452268* self) {
     if (void* animation = self->owner->animation) {
         u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
         mode.id = 2;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero,
                                               &g_anim_time_ref_start, &mask);
     }
@@ -63,7 +63,7 @@ void fn_7100452268(UnkChozoCommander_l452268* self) {
         void* animation = self->owner->animation;
         u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
         playerMode.id = 2;
-        playerMask.id = UnkAll_SpitSend().value;
+        playerMask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &playerMode,
                                               &g_action_blend_time_zero, &g_anim_time_ref_start, &playerMask);
     }

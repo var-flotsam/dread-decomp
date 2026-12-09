@@ -44,8 +44,14 @@ struct UnkHangTrack_l9a0c80 {
     virtual void vf_0x18(ActionInsertRequest* request);
 };
 
-inline const UnkFlags_SpitSend& UnkNone_l9a0c80() {
-    static UnkFlags_SpitSend s_value;
+// A small flag value whose constructors are not constexpr, so its static is guarded.
+struct UnkFlags_l9a0c80 {
+    u32 value;
+    UnkFlags_l9a0c80() { value = 0; }
+};
+
+inline const UnkFlags_l9a0c80& UnkNone_l9a0c80() {
+    static UnkFlags_l9a0c80 s_value;
     return s_value;
 }
 
@@ -72,7 +78,7 @@ void fn_71009a0c80(UnkHangParams_l9a0c80* self) {
 
     u32 flags = UnkNone_l9a0c80().value;
     AnimTimeRef start = ActionInsertRequest::DefaultStart();
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     ActionInsertRequest request(0x0addd0f24aa5f054, ActionBlendTime{kNoBoneMask, {0.12f, kAnimTimeSeconds}}, start,
                                 flags, mask);
 

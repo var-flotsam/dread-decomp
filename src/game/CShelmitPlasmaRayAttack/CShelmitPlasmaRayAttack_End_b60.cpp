@@ -97,7 +97,7 @@ void CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(UnkPlasmaRayAttac
         return;
     if (timeline && !fn_7100a2cfe8(timeline, reinterpret_cast<const u64*>(&g_unk_710164a700))) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a700), &mask.id, false, -1.0f);
     }
     if (self->field_0x58 && Active_b60a4(self->field_0x58))

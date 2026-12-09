@@ -72,9 +72,7 @@ static inline bool AutofocusFree(UnkInventory* inventory) {
 }
 
 void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
-    using base::reflection::UnkReflTypeId;
     using base::reflection::UnkReflTypeIdArg;
-    using base::reflection::UnkReflTypeIdTag;
     bool arg = true;
     fn_71000303c0(&self->field_0x198, &arg);
     ReflectedObject* animation = self->owner->animation;
@@ -90,7 +88,7 @@ void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
         UnkReflTypeIdArg focus_value, focus_type;
         hash = fn_710085a1e8(self);
         focus_value.id = 0x80;
-        focus_type.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+        focus_type.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, &focus_value, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &focus_type);
     }
@@ -101,7 +99,7 @@ void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
 aim:
     hash = CSamusGunComponent_GetPrimaryWeaponKey(self);
     aim_value.id = 0x80;
-    aim_type.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    aim_type.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, &aim_value, &g_action_blend_time_default, &g_anim_time_ref_end,
                   &aim_type);
     return;
@@ -109,7 +107,7 @@ idle:
     self->field_0x384 = 0.25f;
     hash = fn_710085a1e8(self);
     idle_value.id = 0x80;
-    idle_type.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    idle_type.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, &idle_value, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &idle_type);
 }

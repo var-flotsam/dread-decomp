@@ -89,7 +89,7 @@ static inline bool SendDodge(void* animation, u64 hash, base::reflection::UnkRef
                              base::reflection::UnkReflTypeIdArg& mask) {
     mode.id = 0;
     UnkDodgeBlend_l64b3f4 blend;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &blend, &g_anim_time_ref_start, &mask);
 }
 

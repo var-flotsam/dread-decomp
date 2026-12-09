@@ -1,7 +1,8 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): the node's end. Clears the dash's
 // blackboard record and the commander's flag; a dash that was under way resets the owner's effect sink
 // and drops the weak handle at +0xa0, and unless the node ended with status 5 the owner's timeline gets
-// its id with an all-bits mask. Names and layouts are placeholders.
+// its id with the mask of all timeline layers. Names and layouts are placeholders.
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -23,27 +24,6 @@ struct UnkEffectSink;
 
 // The blackboard record the dash sets.
 extern const u64 g_unk_71016496a8;  // a timeline id, reached through the GOT
-
-// A small flag value whose constructors are not constexpr, so its statics are guarded.
-struct UnkFlags_l44a540 {
-    u32 value;
-    UnkFlags_l44a540() { value = 0; }
-};
-
-struct UnkMask_l44a540 {
-    u32 value;
-    explicit UnkMask_l44a540(const UnkFlags_l44a540& f) { value = (u8)~f.value; }
-};
-
-inline const UnkFlags_l44a540& UnkNone_l44a540() {
-    static UnkFlags_l44a540 s_value;
-    return s_value;
-}
-
-inline const UnkMask_l44a540& UnkAll_l44a540() {
-    static UnkMask_l44a540 s_value(UnkNone_l44a540());
-    return s_value;
-}
 
 // The block sent to the effect sink (vtable g_unk_7101a24db8).
 struct UnkSinkParams_l44a540 {
@@ -140,7 +120,7 @@ void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
     if (UnkTimelineComponent* timeline = self->actor->timeline) {
         if (!fn_7100a2be94(timeline, &g_unk_71016496a8)) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_l44a540().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_71016496a8, &mask.id, false, -1.0f);
         }
     }

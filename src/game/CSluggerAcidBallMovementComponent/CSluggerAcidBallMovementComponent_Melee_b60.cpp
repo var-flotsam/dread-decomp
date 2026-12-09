@@ -47,7 +47,7 @@ void fn_71006c7d1c(UnkSluggerBallMelee_b60a4* self, UnkSluggerBallMeleeInfo_b60a
         return;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a780), &mask.id, false, -1.0f);
     }
 }

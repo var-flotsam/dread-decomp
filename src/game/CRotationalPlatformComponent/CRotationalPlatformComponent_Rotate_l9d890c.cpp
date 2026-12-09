@@ -72,7 +72,7 @@ void CRotationalPlatformComponent_UpdateRotation(UnkRotationalPlatform_l9d890c* 
         if (auto* timeline = reinterpret_cast<UnkTimelineComponent*>(
                 fn_71003c6c3c(reinterpret_cast<UnkEvacPart_b61*>(self->owner)))) {
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_710164b450, &mask.id, false, -1.0f);
         }
         self->reached = true;

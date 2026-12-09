@@ -30,7 +30,7 @@ using base::reflection::UnkReflValue;
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_ovb0280() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+                               base::global::timeline::AllLayers().bits);
 }
 
 struct UnkStandParamsVtable_ovb0280 {

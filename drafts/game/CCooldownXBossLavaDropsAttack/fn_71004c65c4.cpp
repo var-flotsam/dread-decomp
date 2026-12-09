@@ -145,7 +145,7 @@ static_assert(__builtin_offsetof(UnkLavaDropsAttack_l4c65c4, handle) == 0x340, "
 static inline void SendTrack(void* anim, u64 kind, u32 flag, UnkReflTypeIdArg& mode, UnkReflTypeIdArg& mask) {
     mode.id = 0;
     const u64& hash = flag == 0 ? g_unk_7101649ad0 : g_unk_7101649ad8;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(anim, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 

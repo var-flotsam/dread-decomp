@@ -59,18 +59,18 @@ send:
     base::reflection::UnkReflTypeIdArg mode2;
     base::reflection::UnkReflTypeIdArg mask2;
     mode1.id = 1;
-    mask1.id = UnkAll_SpitSend().value;
+    mask1.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0x3bef2eb1f76bd18c, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask1);
     mode2.id = 1;
-    mask2.id = UnkNone_SpitSend().value;
+    mask2.id = base::global::timeline::NoLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0x3bef2eb1f76bd18c, 0xbd794f4bf6d1d598, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask2);
     self->field_0x149c4 = 0;
 timeline:
     if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a0e0), &mask.id, false, -1.0f);
     }
 }

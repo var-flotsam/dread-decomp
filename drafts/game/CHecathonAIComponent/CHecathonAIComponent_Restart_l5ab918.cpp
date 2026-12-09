@@ -41,7 +41,7 @@ void fn_71005ab918(UnkHecathonAI_b60* self) {
             if (!self->field_0x147d3) {
                 self->field_0x147d3 = true;
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a0b8), &mask.id, false,
                               -1.0f);
             }

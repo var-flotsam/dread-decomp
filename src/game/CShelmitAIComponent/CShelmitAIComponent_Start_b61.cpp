@@ -42,7 +42,7 @@ void fn_71006baf90(UnkShelmitAI_b38* ai) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 1;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     if (!CAnimationComponent_SendActionToTrack(cls, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask))
         return;
     fn_71006bd4f0(reinterpret_cast<u8*>(GetManager_b61()) + 0x3f0, self->owner);

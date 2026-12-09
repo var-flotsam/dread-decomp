@@ -85,7 +85,7 @@ static_assert(__builtin_offsetof(UnkState_l97176c, state) == 0x1d8, "UnkState_l9
 inline void SendHash_l97176c(void* target, u64 hash, base::reflection::UnkReflTypeIdArg* mask) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, mask);
 }
 

@@ -2,6 +2,7 @@
 // floor tunnel, a hit is refused (6) when the owner's collision is among what the target's shape touches; so is
 // one the AttackFail track or the attack itself turns away. A landed hit (1) is passed on to the attack, the AI
 // and the weapon movement, plays the hit timeline and lets a projectile react. Names and layouts are placeholders.
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -66,22 +67,6 @@ struct __attribute__((packed)) UnkHitList {
     UnkHitRecord* begin() { return items(); }
     UnkHitRecord* end() { return reinterpret_cast<UnkHitRecord*>(storage + count * sizeof(UnkHitRecord)); }
 };
-
-// The default timeline mask: a guarded static built from another (zero) one.
-struct UnkHitStaticZero_l134f04 {
-    u32 value;
-    UnkHitStaticZero_l134f04() : value(0) {}
-};
-
-inline const UnkHitStaticZero_l134f04& UnkHitStaticZero() {
-    static UnkHitStaticZero_l134f04 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkHitDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkHitStaticZero().value & 0xff;
-    return s_mask;
-}
 
 __attribute__((visibility("hidden"))) extern u64 g_unk_710164cfe0;  // the hit timeline id
 
@@ -257,7 +242,7 @@ s32 fn_7101134f04(UnkAIAttackComponent_l134f04* self, UnkHitTarget_l134f04* targ
     if (told_weapon)
         weapon->Call(0x288, target, hit);
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
-        alignas(8) u32 value = UnkHitDefaultMask();
+        alignas(8) u32 value = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164cfe0, &value, false, -1.0f);
     }
     if (UnkHitMovement_l134f04* projectile = self->owner->movement) {

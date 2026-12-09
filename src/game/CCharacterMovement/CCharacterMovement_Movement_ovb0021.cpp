@@ -324,7 +324,7 @@ void fn_71009765d8(UnkHeldMovement_ovb0021* self) {
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_ovb0021() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+                               base::global::timeline::AllLayers().bits);
 }
 
 // The track record a query resolves, as these functions use it.

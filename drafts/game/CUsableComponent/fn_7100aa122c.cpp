@@ -60,7 +60,7 @@ struct UnkMoveTransition_laa122c {
     UnkMoveTransition_laa122c()
         : UnkMoveTransition_laa122c(*reinterpret_cast<const UnkDesc16_laa122c*>(&g_action_blend_time_default),
                                     *reinterpret_cast<const UnkTrackBlend_laa122c*>(&g_anim_time_ref_start),
-                                    UnkAll_SpitSend().value) {}
+                                    base::global::timeline::AllLayers().bits) {}
 };
 
 typedef u64 UnkU64Align4_laa122c __attribute__((aligned(4)));

@@ -42,7 +42,7 @@ void fn_71004994f4(UnkWarriorTurn_b58* self) {
         fn_7100498db8(reinterpret_cast<UnkSelf*>(self));
         u64 hash = self->field_0x14b40;
         value.id = 9;
-        arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        arg.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start, &arg);
         UnkWarriorTurnOwner_b58* o = self->owner;
         const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));

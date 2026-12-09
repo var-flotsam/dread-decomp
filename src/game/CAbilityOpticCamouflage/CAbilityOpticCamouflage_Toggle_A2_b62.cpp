@@ -58,11 +58,11 @@ void fn_7100323b60(UnkAbility_b62a2o* self, bool on) {
                 }
                 if (on) {
                     u64 key = self->vtbl->vf_0xe0(self);
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
                 } else {
                     u64 key = self->vtbl->vf_0xe8(self);
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &key, &mask.id, false, -1.0f);
                 }
             }

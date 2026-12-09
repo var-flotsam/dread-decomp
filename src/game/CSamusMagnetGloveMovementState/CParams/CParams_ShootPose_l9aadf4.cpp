@@ -47,8 +47,14 @@ struct UnkMagnetTrack_l9aadf4 {
     virtual void vf_0x18(ActionInsertRequest* request);
 };
 
-inline const UnkFlags_SpitSend& UnkNone_l9aadf4() {
-    static UnkFlags_SpitSend s_value;
+// A small flag value whose constructors are not constexpr, so its static is guarded.
+struct UnkFlags_l9aadf4 {
+    u32 value;
+    UnkFlags_l9aadf4() { value = 0; }
+};
+
+inline const UnkFlags_l9aadf4& UnkNone_l9aadf4() {
+    static UnkFlags_l9aadf4 s_value;
     return s_value;
 }
 
@@ -76,7 +82,7 @@ void fn_71009aadf4(UnkMagnetParams_l9aadf4* self) {
     // A time of 0.12 seconds.
     u32 flags = UnkNone_l9aadf4().value;
     ActionInsertRequest request(ActionBlendTime{kNoBoneMask, {0.12f, kAnimTimeSeconds}}, ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
     request.insertFlags.bits = flags;
 
     UnkTrackQuery query = {fn_7100c5bb9c(), nullptr, -1.0f};

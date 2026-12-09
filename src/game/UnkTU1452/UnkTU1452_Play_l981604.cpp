@@ -20,7 +20,7 @@ void fn_7100981604(UnkUnit1452_b56* self, bool flag) {
     u64 id = GameManagerIdTable().field_0x12a0.data->Key();
     ActionBlendTime time = ActionInsertRequest::DefaultTime();
     AnimTimeRef start = ActionInsertRequest::DefaultStart();
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     UnkStruct_7101176ea8* animation = reinterpret_cast<UnkAnimOwner_l981604*>(fn_710097f1b8(self))->animation;
     ActionInsertRequest req(id, time, start, flag ? 0x11u : 0x10u, mask);
     CAnimationComponent_SendActionRequestRecordToTrack(animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&req), 0xf4061ff25a2163d6);

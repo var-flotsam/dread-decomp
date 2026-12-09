@@ -41,7 +41,7 @@ void fn_71004cc644(UnkWindTunnel_b59* self) {
     if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
         if (fn_7100a2c13c(timeline, &g_unk_7101649b38)) {
             base::reflection::UnkReflTypeIdArg all;
-            all.id = UnkAll_SpitSend().value;
+            all.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_7101649b38, &all.id, false, -1.0f);
         }
     }
@@ -62,6 +62,6 @@ void fn_71004cc644(UnkWindTunnel_b59* self) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(anim, 0x17b48319c6b12217, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }

@@ -59,7 +59,7 @@ bool fn_710043c634(UnkTriComboSelf_l43c634* self, UnkTriComboEvent_l43c634* even
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(anim, 0x310a576b96c2109fULL, 0xf4061ff25a2163d6ULL, &mode,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
             if (self->field_0x5c == -1.0f) {

@@ -152,7 +152,7 @@ void fn_71008c9b8c(UnkDoorLife_l8c9b8c* self) {
             if (void* animation = self->owner->animation) {
                 u64 hash = GameManagerIdTable().field_0xb10.data->Key();
                 mode.id = 0;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                                       &g_anim_time_ref_start, &mask);
             }

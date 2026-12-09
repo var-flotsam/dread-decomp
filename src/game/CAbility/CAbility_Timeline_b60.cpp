@@ -69,7 +69,7 @@ void fn_71002f9de8(UnkAbility_b60a2* self, void*) {
     u64 id = self->vtbl->vf_0xe8(self);
     fn_7100a2b7b8(timeline, &id);
     id = self->vtbl->vf_0xd8(self);
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
 }
 
@@ -83,7 +83,7 @@ void fn_71002f9f18(UnkAbility_b60a2* self, s32 kind) {
             if (auto* timeline = static_cast<UnkTimelineComponent*>(player->field_0x2e8)) {
                 base::reflection::UnkReflTypeIdArg mask;
                 u64 id = self->vtbl->vf_0xd0(self);
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
             }
         }

@@ -107,7 +107,7 @@ void fn_71003b6338(UnkAutclastChargeAttack_l3b6338* self, f32 dt) {
                 base::reflection::UnkReflTypeIdArg mode;
                 mode.id = 0;
                 base::reflection::UnkReflTypeIdArg mask;
-                mask.id = UnkAll_SpitSend().value;
+                mask.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(target, 0x8bf36dbfdbc8ee68, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                               &g_anim_time_ref_start, &mask);
                 self->state = 0;

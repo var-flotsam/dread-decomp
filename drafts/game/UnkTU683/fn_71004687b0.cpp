@@ -74,7 +74,7 @@ inline bool Send_l4687b0(void* target) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, 0xfb7d4bc21bc9379a, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                          &g_anim_time_ref_start, &mask);
 }

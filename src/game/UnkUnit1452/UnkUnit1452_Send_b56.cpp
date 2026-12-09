@@ -44,7 +44,7 @@ struct UnkSendMode_b56 {
 
 static inline void SendParams_b56(void* target, u64 hash, UnkSendMode_b56 mode, UnkSendParams_b56 params,
                                   base::reflection::UnkReflTypeIdArg* mask) {
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
                   &params, &g_anim_time_ref_start, mask);
 }

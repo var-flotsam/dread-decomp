@@ -75,7 +75,7 @@ static_assert(__builtin_offsetof(UnkBeamStopGun_l8458f8, field_0x1902) == 0x1902
 // Sets the timeline value `id` to all flags (after a delay of -1).
 static inline void SetAll(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 
@@ -93,7 +93,7 @@ static inline void SetUnlessSet(UnkTimelineComponent* timeline, const u64* id) {
 static inline void SendStop(void* animation, u64 hash, base::reflection::UnkReflTypeIdArg* mode,
                             base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = 0;
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default,
                                           &g_anim_time_ref_start, mask);
 }

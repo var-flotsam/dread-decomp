@@ -130,7 +130,7 @@ void fn_71009ec09c(UnkShotMovement_l9ec09c* self, UnkShotArgs_l9ec09c* args) {
     const UnkShotBlend_l9ec09c* blend = reinterpret_cast<const UnkShotBlend_l9ec09c*>(&g_anim_time_ref_start);
     u64 kind = blend->kind;
     u32 value = *reinterpret_cast<const u32*>(&blend->value);
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     UnkShotRequest_l9ec09c request;
     request.id = -1;
     request.desc[0] = desc0;
@@ -152,16 +152,16 @@ void fn_71009ec09c(UnkShotMovement_l9ec09c* self, UnkShotArgs_l9ec09c* args) {
         UnkTrackQuery stealth = {fn_7100d33d28(), nullptr, -1.0f};
         fn_710117b08c(animation, &stealth);
         if (stealth.result && static_cast<UnkTrackRecord*>(stealth.result)->sAction.data != &g_string_pool->empty) {
-            Send_l9ec09c(animation, static_cast<UnkTrackRecord*>(stealth.result)->sAction.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(UnkAll_SpitSend().value));
+            Send_l9ec09c(animation, static_cast<UnkTrackRecord*>(stealth.result)->sAction.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(base::global::timeline::AllLayers().bits));
             return;
         }
-        Send_l9ec09c(animation, GameManagerIdTable().field_0x1da8.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(UnkAll_SpitSend().value));
+        Send_l9ec09c(animation, GameManagerIdTable().field_0x1da8.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(base::global::timeline::AllLayers().bits));
         return;
     }
     UnkAnimationComponent* current = self->owner->animation;
     if (current && fn_710117b348(current, fn_7100cf3a18())) {
-        Send_l9ec09c(animation, GameManagerIdTable().field_0xcc8.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(UnkAll_SpitSend().value));
+        Send_l9ec09c(animation, GameManagerIdTable().field_0xcc8.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(base::global::timeline::AllLayers().bits));
         return;
     }
-    Send_l9ec09c(animation, GameManagerIdTable().field_0x1da8.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(UnkAll_SpitSend().value));
+    Send_l9ec09c(animation, GameManagerIdTable().field_0x1da8.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(base::global::timeline::AllLayers().bits));
 }

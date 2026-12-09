@@ -82,7 +82,7 @@ void CFrozenComponent_PlayFreezeInitAction(UnkFrozenComponent* component, f32 ti
     }
 
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
 
     UnkTrackQuery query = {fn_7100c58af8(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);

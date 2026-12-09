@@ -138,7 +138,7 @@ void fn_71004c3664(UnkCarpetStart_b62a2* self) {
                 u64 id = 0xe582b5412ec250e3ull;
                 auto* timeline = static_cast<UnkTimelineComponent*>(entity->field_0x2e8);
                 if (timeline && fn_7100a2c13c(timeline, &id)) {
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
                 }
             }

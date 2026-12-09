@@ -35,7 +35,7 @@ void fn_71005590fc(UnkEmmyAI2_b57a3* self) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, 0xe27a4a9050c8ea64, 0x7c5476647f60cdaa, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
         }

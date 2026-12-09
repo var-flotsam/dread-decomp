@@ -49,7 +49,7 @@ inline void Request_l9b4688(UnkMove_b152* movement, const base::global::CStrId& 
     u64 blend_kind = blend->kind;
     u32 blend_value = blend->value;
     u64 key = slot->data->Key();
-    u32 mask = UnkAll_SpitSend().value;
+    u32 mask = base::global::timeline::AllLayers().bits;
     request.id = key;
     request.desc[0] = desc0;
     request.desc[1] = desc1;

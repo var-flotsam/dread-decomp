@@ -111,7 +111,7 @@ void fn_71009b170c(UnkTurnState_l9b170c* self) {
     if (!query.result)
         return;
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
     reinterpret_cast<UnkTurnTrack_l9b170c*>(query.result)->vf_0x18(&request);
     if (request.action == -1)
         return;

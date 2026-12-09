@@ -88,7 +88,7 @@ static inline void SetTunable(UnkScorpiusObject_l6920f8* obj, u64 key, f32* in) 
 // Sets the timeline id to the all-flags mask.
 static inline void SetTimelineMask(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 

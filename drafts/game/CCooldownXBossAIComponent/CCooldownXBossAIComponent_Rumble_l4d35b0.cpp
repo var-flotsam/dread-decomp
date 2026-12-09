@@ -97,13 +97,13 @@ void fn_71004d35b0(UnkCooldownXBossAI_l4d35b0* self, void* target, u32 skip) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x3d73722bcf353a54, 0xf4061ff25a2163d6, &mode,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }
     if (UnkTimelineComponent* timeline = entity->timeline) {
         base::reflection::UnkReflTypeIdArg all;
-        all.id = UnkAll_SpitSend().value;
+        all.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649b60, &all.id, false, -1.0f);
     }
 }

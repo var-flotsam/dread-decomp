@@ -66,7 +66,7 @@ void CMissileBaseGun_SignalUnchargedOrMissileEmpty(UnkMissileBaseGun_A5_b62* sel
             if (part && part->field_0x194 && !(state->field_0x3d8 >= 1.0f)) {
                 if (UnkTimelineComponent* timeline = self->owner->timeline) {
                     base::reflection::UnkReflTypeIdArg mask;
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &g_unk_710164ad18, &mask.id, false, -1.0f);
                 }
             }

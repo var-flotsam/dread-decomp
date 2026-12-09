@@ -38,7 +38,7 @@ struct UnkInvertRequest_l35343c {
         const UnkInvertBlend_l35343c* blend = reinterpret_cast<const UnkInvertBlend_l35343c*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         u32 value = *reinterpret_cast<const u32*>(&blend->value);
-        u32 all = UnkAll_SpitSend().value;
+        u32 all = base::global::timeline::AllLayers().bits;
         id = -1;
         desc[0] = desc0;
         desc[1] = desc1;

@@ -140,7 +140,7 @@ struct UnkEmmyKey_b60;
 
 // The timeline key's mask is the all-flags default.
 static inline void SetKey(void* timeline, const UnkEmmyKey_b60* key) {
-    alignas(8) u32 mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+    alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(static_cast<UnkTimelineComponent*>(timeline), reinterpret_cast<const u64*>(key), &mask, false, -1.0f);
 }
 

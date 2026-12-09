@@ -112,7 +112,7 @@ start:
             if (!(self->timer >= self->field_0x50->field_0xfc))
                 break;
             mode0.id = 1;
-            mask0.id = UnkAll_SpitSend().value;
+            mask0.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(anim, 0xf31f11c0a5e169be, 0xf4061ff25a2163d6, &mode0, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &mask0);
             self->stage = 2;
@@ -136,7 +136,7 @@ start:
                         f32 x = self->owner->field_0x44;
                         if (facing >= 0.0f ? x > edge : x < edge) {
             mode2.id = 1;
-                            mask2.id = UnkAll_SpitSend().value;
+                            mask2.id = base::global::timeline::AllLayers().bits;
                             CAnimationComponent_SendActionToTrack(anim, 0xabe9306520d0ff6d, 0xf4061ff25a2163d6, &mode2,
                                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
                             self->stage = 3;
@@ -152,7 +152,7 @@ start:
             if (remaining <= 10.0f) {
                 remaining = 3.4028235e38f;
             mode4b.id = 1;
-                mask4b.id = UnkAll_SpitSend().value;
+                mask4b.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(anim, 0xa6ff23059a36aeca, 0xf4061ff25a2163d6, &mode4b,
                                                       &g_action_blend_time_default, &g_anim_time_ref_start, &mask4b);
                 self->stage = 5;
@@ -180,12 +180,12 @@ start:
                         fn_71006f4b0c(nav, &query, 1);
                     }
             mode4a.id = 1;
-                    mask4a.id = UnkAll_SpitSend().value;
+                    mask4a.id = base::global::timeline::AllLayers().bits;
                     CAnimationComponent_SendActionToTrack(anim, 0xd27fd22c5ef48669, 0xf4061ff25a2163d6, &mode4a,
                                                           &g_action_blend_time_default, &g_anim_time_ref_start, &mask4a);
                 } else {
             modeLand.id = 1;
-                    maskLand.id = UnkAll_SpitSend().value;
+                    maskLand.id = base::global::timeline::AllLayers().bits;
                     CAnimationComponent_SendActionToTrack(anim, 0x5c5eb59ac66e2b8d, 0xf4061ff25a2163d6, &modeLand,
                                                           &g_action_blend_time_default, &g_anim_time_ref_start, &maskLand);
                 }

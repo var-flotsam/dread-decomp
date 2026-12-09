@@ -86,7 +86,7 @@ struct UnkObsydomithonMessage_b60a4 {
 
 static inline void SetAll_b60a4(UnkTimelineComponent* timeline, UnkObsydomithonKey_b60a4* key,
                                 base::reflection::UnkReflTypeIdArg& mask) {
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(key), &mask.id, false, -1.0f);
 }
 

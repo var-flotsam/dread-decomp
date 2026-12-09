@@ -1,12 +1,13 @@
 // CCharClassGrabComponent's unit (tools/tu_map.py unit 1190): the constructor (fn_71007905b8): the base
 // constructor fn_71011acd10, the two vtables (at 0 and +0x58), a cleared block with the default allocator
-// and flags 0x13, an empty string id at +0x88, the default mask (the complement of a guarded zero's low
-// byte, both guarded statics) at +0x90 and 0x10cc at +0x18. Names and layouts are placeholders.
+// and flags 0x13, an empty string id at +0x88, all timeline layers (base/global/timeline/TLayers.h, the
+// reflected default of oAnimationLayers) at +0x90 and 0x10cc at +0x18. Names and layouts are placeholders.
 #include <new>
 
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassGrabComponent.h"
 #include "types.h"
@@ -14,23 +15,6 @@
 using base::global::CStrId;
 
 struct UnkStruct_71008bca30;
-
-// A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkGrabClassStaticZero_ovb0120 {
-    u32 value;
-    UnkGrabClassStaticZero_ovb0120() : value(0) {}
-};
-
-inline const UnkGrabClassStaticZero_ovb0120& UnkGrabClassStaticZero() {
-    static UnkGrabClassStaticZero_ovb0120 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-// The complement of that zero's low eight bits.
-inline u32 UnkGrabClassDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkGrabClassStaticZero().value & 0xff;
-    return s_mask;
-}
 
 struct UnkCharClassGrab_ovb0120 {
     void** vtable;
@@ -59,6 +43,6 @@ void fn_71007905b8(UnkCharClassGrab_ovb0120* self) {
     self->allocator = GetDefaultAllocator();
     self->field_0x80 = 0x13;
     new (&self->sFireCameraFXPreset) CStrId(g_empty_text, true);
-    self->field_0x90 = UnkGrabClassDefaultMask();
+    self->field_0x90 = base::global::timeline::AllLayers().bits;
     self->field_0x18 = 0x10cc;
 }

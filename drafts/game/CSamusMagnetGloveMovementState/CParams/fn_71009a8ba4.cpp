@@ -54,7 +54,7 @@ struct UnkMagnetParams_l9a8ba4 {
           time(g_action_blend_time_default),
           start(g_anim_time_ref_start),
           flags(0),
-          mask(base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
+          mask(base::global::timeline::AllLayers().bits) {}
 };
 
 // The hang request: base part (vtable g_unk_7101a22cb8) then the derived part (vtable g_unk_7101a22c88).

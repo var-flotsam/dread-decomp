@@ -62,7 +62,7 @@ struct UnkBounceContact_l605790 {
 };
 
 static inline void PlayTimeline(UnkTimelineComponent* timeline, const u64* id) {
-    u32 value = UnkAll_SpitSend().value;
+    u32 value = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &value, false, -1.0f);
 }
 

@@ -243,7 +243,7 @@ start:
         const AnimTimeRef* start = &g_anim_time_ref_start;
         if (fn_710117ae38(target, 0x6a17390fc912b900, false))
             start = &g_anim_time_ref_to_end_fraction;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0xa0e33be014f44bd7, 0xf4061ff25a2163d6, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode), &g_action_blend_time_default, start, &mask);
     }
     if (UnkCollisionContainer* collision = self->owner->collision) {

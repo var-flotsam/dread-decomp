@@ -39,6 +39,25 @@ inline void PlayAt_lac6704(UnkDropTarget* manager, void* record, const base::mat
     fn_7101024b28(manager, record, const_cast<base::math::Vector3*>(&pos), nullptr, 0);
 }
 
+// The audio component's "every group" mask: a pair of guarded statics shaped like the timeline layers' (zero, then
+// its low byte inverted) but a different object (the original's sit near 0x7108b6ab50, not
+// base::global::timeline::AllLayers()).
+struct UnkAudioGroups_lac6704 {
+    u32 value;
+    UnkAudioGroups_lac6704() { value = 0; }
+    explicit UnkAudioGroups_lac6704(u32 v) { value = v; }
+};
+
+inline const UnkAudioGroups_lac6704& NoAudioGroups_lac6704() {
+    static UnkAudioGroups_lac6704 s_value;
+    return s_value;
+}
+
+inline const UnkAudioGroups_lac6704& AllAudioGroups_lac6704() {
+    static UnkAudioGroups_lac6704 s_value(u8(~NoAudioGroups_lac6704().value));
+    return s_value;
+}
+
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100ac6704(UnkProjectileSound_lac6704* self, const base::math::Vector3* at) {
     if (!self->playing)
@@ -47,7 +66,7 @@ void fn_7100ac6704(UnkProjectileSound_lac6704* self, const base::math::Vector3* 
     self->field_0x57c = 0;
     PlayAt_lac6704(g_unk_7101d47318, self->record, at ? *at : self->owner->Position());
     if (UnkAudioComponent_ovb0015* audio = self->owner->audio) {
-        u32 groups = UnkAll_SpitSend().value;
+        u32 groups = AllAudioGroups_lac6704().value;
         fn_710071f634(audio, &groups, 0, 0.2f);
     }
 }

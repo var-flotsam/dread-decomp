@@ -13,6 +13,6 @@ void fn_7100a2c020(UnkTimelineCurrent_b60* self) {
     if (self->id == static_cast<u64>(-1))
         return;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(reinterpret_cast<UnkTimelineComponent*>(self), &self->id, &mask.id, false, -1.0f);
 }

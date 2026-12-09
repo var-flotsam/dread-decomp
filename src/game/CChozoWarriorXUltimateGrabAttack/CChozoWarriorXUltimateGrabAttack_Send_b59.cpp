@@ -64,7 +64,7 @@ send:
     mode.id = 0;
     param.value = value != -1.0f ? value : 0.0f;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &param,
                          &mask);
 }

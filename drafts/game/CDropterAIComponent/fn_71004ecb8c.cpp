@@ -195,12 +195,12 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
             block->dying_hit = false;
             block->timer = block->tunables->wait_time;
             hit_mode.id = 2;
-            hit_mask.id = UnkAll_SpitSend().value;
+            hit_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0xedd258757f06a48dull, 0xf4061ff25a2163d6ull, &hit_mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &hit_mask);
             UnkTimelineComponent* timeline = self->owner->timeline;
             base::reflection::UnkReflTypeIdArg value;
-            value.id = UnkAll_SpitSend().value;
+            value.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_7101649cc8, &value.id, false, -1.0f);
             fn_710114fe8c(self->owner->effects, kDropEffect, 1, 0);
             return;
@@ -269,7 +269,7 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
         if (block->timer < 0.0f) {
             UnkAnimationComponent* animation = self->owner->animation;
             end_mode.id = 2;
-            end_mask.id = UnkAll_SpitSend().value;
+            end_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x9333bd6838920193ull, 0xf4061ff25a2163d6ull, &end_mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &end_mask);
             Release(block->effect_a);

@@ -102,7 +102,7 @@ bool fn_7100585c98(UnkGoliathXBombsAttack2_b57a3* self, UnkGoliathXBombsEvent_b5
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, 0x46463586a994ec9b, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
             return true;

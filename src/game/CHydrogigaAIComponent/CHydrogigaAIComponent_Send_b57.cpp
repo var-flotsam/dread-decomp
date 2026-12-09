@@ -53,7 +53,7 @@ bool fn_71005c3ac0(UnkHydrogigaAIEv_b57a3* self, UnkHydrogigaEvent_b57a3* event)
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 1;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0x252f517d6a8cfb08, 0x2b145cf4efb3d2c6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask);
     WeakHandle** slot = &self->field_0x15058;

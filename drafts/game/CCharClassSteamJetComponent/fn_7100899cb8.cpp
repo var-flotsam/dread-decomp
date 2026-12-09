@@ -154,7 +154,7 @@ void fn_7100899cb8(UnkSteamJet_l899cb8* self, CBlackboard* blackboard) {
             if (UnkSteamJetAnimation_l899cb8* animation = self->jet.Target()->actor->animation) {
                 animation->field_0x2c8 = 1;
                 mode.id = 0;
-                type_id.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+                type_id.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, 0xf4f16aa254fe9ff2, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                               &g_anim_time_ref_end, &type_id);
             }

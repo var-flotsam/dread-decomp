@@ -51,7 +51,7 @@ void CActionSwitcherOnPullGrapplePointComponent_PlayPullOrDetachAction(UnkPull_b
         u64 hash_b;
         hash_b = self->field_0x90->holder->hash;
         mode_b.id = 0;
-        mask_b.id = UnkAll_SpitSend().value;
+        mask_b.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash_b, 0xf4061ff25a2163d6ull, &mode_b, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask_b);
         break;
@@ -61,7 +61,7 @@ void CActionSwitcherOnPullGrapplePointComponent_PlayPullOrDetachAction(UnkPull_b
         u64 hash_a;
         hash_a = self->field_0xa0->hash;
         mode_a.id = 0;
-        mask_a.id = UnkAll_SpitSend().value;
+        mask_a.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash_a, 0xf4061ff25a2163d6ull, &mode_a, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask_a);
         self->done = true;

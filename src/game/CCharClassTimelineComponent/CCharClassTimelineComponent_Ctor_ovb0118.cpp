@@ -28,5 +28,5 @@ void fn_7100797234(UnkCharClassTimeline_ovb0118* self) {
         base::global::EnsureStringPool();
     self->id.data = &g_string_pool->empty;
     self->field_0x68 = 0;
-    self->field_0x70 = base::reflection::refl_GetEnumZero<0x7101d57cc8>();
+    self->field_0x70 = base::global::timeline::NoLayers().bits;
 }

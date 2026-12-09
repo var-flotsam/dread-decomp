@@ -83,7 +83,7 @@ void fn_710055b1e8(UnkEmmyRelaxAI_b59* self) {
         UnkActorTarget* target = self->owner->field_0x220;
         u64 hash = StringCrc64("relax", 5);
         mode.id = 2;
-        mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &g_anim_time_ref_start, &mask);
         fn_7101176a88(self->owner->field_0x220, 1);
     }

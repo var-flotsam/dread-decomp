@@ -120,7 +120,7 @@ void fn_7100953638(UnkWeightPlatform_l953638* self, f32 dt) {
     u64 hash = self->def->id.data->Key();
     u32 mode = 0;  // only the first word of the mode argument is read
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     if (!CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull,
                                                reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
                                                &g_action_blend_time_default, &g_anim_time_ref_start, &mask))

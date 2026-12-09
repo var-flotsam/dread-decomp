@@ -63,15 +63,15 @@ void fn_7100a2b110(UnkTimelineUpdate_la2b110* self, f32 dt) {
         fn_7100a2b7b8(timeline, &id);
     self->pending_remove.count = 0;
     for (UnkPendingAdd& add : self->pending_add) {
-        add_mask.id = UnkAll_SpitSend().value;
+        add_mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &add.key, &add_mask.id, false, -1.0f);
     }
     self->pending_add.count = 0;
     if (self->timer > 0.0f) {
         self->timer -= dt;
         if (self->timer <= 0.0f) {
-            event_mask.id = UnkAll_SpitSend().value;
-            if (self->def->mask != UnkNone_SpitSend().value) {
+            event_mask.id = base::global::timeline::AllLayers().bits;
+            if (self->def->mask != base::global::timeline::NoLayers().bits) {
                 event_mask.id = 1;
                 if (fn_7100d7bea0(self->owner, 1))
                     event_mask.id = self->def->mask | 1;

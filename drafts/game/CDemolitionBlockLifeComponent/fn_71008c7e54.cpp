@@ -229,7 +229,7 @@ void fn_71008c7e54(UnkDemolitionLife_l8c7e54* self, s32 state, void* info) {
         bool has_animation = animation && fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(animation),
                                                           const_cast<u64*>(id_a), nullptr);
         if (has_timeline) {
-            u32 type_id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+            u32 type_id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(static_cast<UnkTimelineComponent*>(timeline), id_b, &type_id, false, -1.0f);
             *reinterpret_cast<void**>(&self->timeline_listener[8]) = self;
             *reinterpret_cast<void**>(&self->timeline_listener[16]) = reinterpret_cast<void*>(fn_71008c9050);
@@ -248,7 +248,7 @@ void fn_71008c7e54(UnkDemolitionLife_l8c7e54* self, s32 state, void* info) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg arg;
-            arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+            arg.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, *id_a, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &arg);
         }

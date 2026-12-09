@@ -74,7 +74,7 @@ void fn_7100aca09c(UnkWeightProp_aca09c* self) {
     const u64 kind = 0xf4061ff25a2163d6;
     if (!fn_710024fb2c(reinterpret_cast<UnkActivatable_b48*>(self))) {
         idle_mode.id = 1;
-        idle_mask.id = UnkAll_SpitSend().value;
+        idle_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, kind, &idle_mode, &g_action_blend_time_default, &g_anim_time_ref_end, &idle_mask);
         return;
     }
@@ -91,6 +91,6 @@ void fn_7100aca09c(UnkWeightProp_aca09c* self) {
         fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
     }
     open_mode.id = 1;
-    open_mask.id = UnkAll_SpitSend().value;
+    open_mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, kind, &open_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &open_mask);
 }

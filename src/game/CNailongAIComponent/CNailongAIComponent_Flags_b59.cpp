@@ -49,7 +49,7 @@ static inline void SetFlags_b59a4(UnkNailongAI_b59a4* self) {
     const u64* key = reinterpret_cast<const u64*>(Key);
     UnkTimelineComponent* timeline = self->owner->field_0x2e8;
     if (timeline && fn_7100a2c13c(timeline, key)) {
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
     }
 }

@@ -87,7 +87,7 @@ void fn_71007e35fc(UnkScenarioTimers_l7e35fc* self, f32 dt) {
         f32 from = action->start;
         AnimTimeRef start = {kAnimTimeAbsolute, kAnimTimeFrames, from};
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, id, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &start,
                                               &mask);
         u32 value = action->value;

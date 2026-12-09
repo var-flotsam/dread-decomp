@@ -43,7 +43,7 @@ void fn_71006ea3fc(UnkXParasiteAI* self, bool value) {
         fn_7100a2b7b8(timeline, &g_unk_710164a838);
     if (!flag && !known) {
         base::reflection::UnkReflTypeIdArg arg;
-        arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        arg.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164a838, &arg.id, false, -1.0f);
     }
 }

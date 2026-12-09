@@ -1,4 +1,5 @@
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "game/CActionInstance.h"
 #include "game/UnkMotionRule.h"
 #include "types.h"
@@ -142,21 +143,6 @@ void fn_710070d5dc(UnkTU1134_b257a* self) {
 
 extern void* g_unk_7101a6c048[];
 
-struct UnkMaskZero8_b257a {
-    u32 value;
-    UnkMaskZero8_b257a() : value(0) {}
-};
-
-inline const UnkMaskZero8_b257a& UnkMaskZero8() {
-    static UnkMaskZero8_b257a s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkMask1_b257a() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = u8(~UnkMaskZero8().value);
-    return s_mask;
-}
-
 struct UnkMaskZero32_b257a {
     u32 value;
     UnkMaskZero32_b257a() : value(0) {}
@@ -187,7 +173,7 @@ __attribute__((flatten)) void fn_710070d188(UnkTU1134_b257a* self) {
     fn_710002f4e4(self->field_0xb0);
     self->field_0x160 = 0.0f;
     self->field_0x164 = 1.0f;
-    self->field_0x16c = UnkMask1_b257a();
+    self->field_0x16c = base::global::timeline::AllLayers().bits;
     self->field_0x170 = UnkMask2_b257a();
     self->field_0x174 = 1;
 }

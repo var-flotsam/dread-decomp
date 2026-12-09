@@ -192,7 +192,7 @@ start:
     if (ai && animation) {
         if (UnkTimelineComponent* timeline = self->owner->timeline) {
             {
-                u32 all = UnkAll_SpitSend().value;
+                u32 all = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_7101649fc0, &all, false, -1.0f);
             }
             f32 middle = ai->range_min + (ai->range_max - ai->range_min) * 0.5f;
@@ -251,19 +251,19 @@ start:
                     if (side == (f32)Sign(m.m[2])) {
                         u64 hash = reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55b8)->hash;
                         far_mode.id = 1;
-                        far_mask.id = UnkAll_SpitSend().value;
+                        far_mask.id = base::global::timeline::AllLayers().bits;
                         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &far_mode,
                                                               &g_action_blend_time_default, &g_anim_time_ref_start, &far_mask);
                     } else {
                         u64 hash = reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55c0)->hash;
                         back_mode.id = 1;
-                        back_mask.id = UnkAll_SpitSend().value;
+                        back_mask.id = base::global::timeline::AllLayers().bits;
                         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &back_mode,
                                                               &g_action_blend_time_default, &g_anim_time_ref_start, &back_mask);
                     }
                 } else {
                     near_mode.id = 1;
-                    near_mask.id = UnkAll_SpitSend().value;
+                    near_mask.id = base::global::timeline::AllLayers().bits;
                     CAnimationComponent_SendActionToTrack(animation, 0x800830e9bd22c437, 0xf4061ff25a2163d6, &near_mode,
                                                           &g_action_blend_time_default, &g_anim_time_ref_start, &near_mask);
                 }

@@ -51,7 +51,7 @@ static inline UnkActorSlots_l42f13c* Slots_l42f13c(UnkActor* actor) {
 static inline bool Send_l42f13c(void* cls, u64 hash, base::reflection::UnkReflTypeIdArg& mode,
                                 base::reflection::UnkReflTypeIdArg& mask) {
     mode.id = 0;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 

@@ -38,7 +38,7 @@ void fn_71004c8330(UnkLavaDrops_ovb0111* self) {
     self->field_0x2ec = 0;
     UnkTimelineComponent* timeline = self->owner->field_0x2e8;
     base::reflection::UnkReflTypeIdArg all;
-    all.id = UnkAll_SpitSend().value;
+    all.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &g_unk_7101649b18, &all.id, false, -1.0f);
 }
 
@@ -85,7 +85,7 @@ void fn_71004c7d10(UnkLavaDropsFx_ovb0111* self) {
     self->field_0x2e0 = 0;
     UnkTimelineComponent* timeline = self->owner->field_0x2e8;
     base::reflection::UnkReflTypeIdArg all;
-    all.id = UnkAll_SpitSend().value;
+    all.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &g_unk_7101649b08, &all.id, false, -1.0f);
     UnkModelManager* manager = ModelManager();
     base::math::Vector3 position = self->field_0x2f0;

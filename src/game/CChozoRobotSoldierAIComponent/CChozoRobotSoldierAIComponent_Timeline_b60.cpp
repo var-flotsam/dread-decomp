@@ -20,7 +20,7 @@ void fn_7100472fd4(UnkRobotSoldierTimeline_b60a2* self) {
     self->field_0x14b79 = true;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016497f0), &mask.id, false, -1.0f);
     }
 }
@@ -42,7 +42,7 @@ void fn_71004738e4(UnkRobotSoldierOnce_b60a2* self) {
     self->field_0x14b20 = true;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649818), &mask.id, false, -1.0f);
     }
 }

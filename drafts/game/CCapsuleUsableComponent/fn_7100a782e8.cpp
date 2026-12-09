@@ -116,7 +116,7 @@ bool fn_7100a782e8(UnkCapsuleUsableComponent_la782e8* self, UnkWeakTarget* user,
         void* track_a = self->list_a.Owner()->actor->field_0x220;
         u64 hash_a = self->def->anim_a.data->Key();
         mode_a.id = 0;
-        mask_a.id = UnkAll_SpitSend().value;
+        mask_a.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(track_a, hash_a, 0xf4061ff25a2163d6, &mode_a, &g_action_blend_time_default, &g_anim_time_ref_start, &mask_a);
 
         UnkCapsuleLink_la782e8* link = &self->link;
@@ -136,7 +136,7 @@ bool fn_7100a782e8(UnkCapsuleUsableComponent_la782e8* self, UnkWeakTarget* user,
         if (void* other = Track_la782e8(&self->list_b)) {
             u64 hash = self->def->anim_b.data->Key();
             mode_b.id = 2;
-            mask_b.id = UnkAll_SpitSend().value;
+            mask_b.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(other, hash, 0xf4061ff25a2163d6, &mode_b, &g_action_blend_time_default, &g_anim_time_ref_start, &mask_b);
         }
     } else {

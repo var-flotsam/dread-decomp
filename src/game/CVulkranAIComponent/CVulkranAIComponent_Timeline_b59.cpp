@@ -24,7 +24,7 @@ static inline void SetAll_b59a4(UnkVulkranTimeline_b59a4* self) {
     if (timeline && (holder = self->field_0x146c8)) {
         base::reflection::UnkReflTypeIdArg mask;
         u64 id = Id(holder);
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     }
 }

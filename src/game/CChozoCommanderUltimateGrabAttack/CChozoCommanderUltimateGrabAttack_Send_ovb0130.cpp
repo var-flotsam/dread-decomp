@@ -53,7 +53,7 @@ bool fn_7100440140(UnkUltimateGrab_ovb0130* self, s32 kind, f32 value) {
     }
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &param, &mask);
 }
 
@@ -83,7 +83,7 @@ bool fn_710043ffa4(UnkUltimateGrab_ovb0130* self, s32 kind, f32 value) {
     }
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &param, &mask);
 }
 

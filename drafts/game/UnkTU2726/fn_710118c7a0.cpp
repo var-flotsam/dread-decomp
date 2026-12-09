@@ -27,9 +27,7 @@ using base::color::CColor4F;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::math::UnkVector4D;
-using base::reflection::UnkReflTypeId;
 using base::reflection::UnkReflTypeIdArg;
-using base::reflection::UnkReflTypeIdTag;
 
 struct UnkEnvironmentFade;
 struct UnkTimelineComponentFull_ovb0089;
@@ -144,7 +142,7 @@ void fn_710118c7a0(UnkIngameMenu_l18c7a0* self) {
     UnkReflTypeIdArg first_mode;
     first_mode.id = 1;
     UnkReflTypeIdArg first_type;
-    first_type.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    first_type.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(first_animation, first_key, 0xf4061ff25a2163d6, &first_mode, &g_action_blend_time_zero,
                   &g_anim_time_ref_start, &first_type);
     void* second_animation = second->animation;
@@ -153,7 +151,7 @@ void fn_710118c7a0(UnkIngameMenu_l18c7a0* self) {
     UnkReflTypeIdArg second_mode;
     second_mode.id = 1;
     UnkReflTypeIdArg second_type;
-    second_type.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
+    second_type.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(second_animation, second_key, 0xf4061ff25a2163d6, &second_mode, &g_action_blend_time_zero,
                   &g_anim_time_ref_start, &second_type);
 

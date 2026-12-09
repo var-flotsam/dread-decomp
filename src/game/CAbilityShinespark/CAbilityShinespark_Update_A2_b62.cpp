@@ -59,7 +59,7 @@ start:
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->link->actor->field_0x2e8)) {
             fn_7100a2b7b8(timeline, &g_unk_7101648e88);
             fn_7100a2b7b8(timeline, &g_unk_7101648ea8);
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_7101648f30, &mask.id, false, -1.0f);
         }
     }
@@ -73,7 +73,7 @@ start:
         void* target = actor->field_0x220;
         u64 id = reinterpret_cast<UnkIdHolder_b62a2*>(GameManagerIdTable().field_0x1d78.data)->id;
         send_mode.id = 0;
-        send_mask.id = UnkAll_SpitSend().value;
+        send_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, id, 0xf4061ff25a2163d6, &send_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &send_mask);
     }
 }

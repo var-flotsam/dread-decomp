@@ -128,7 +128,7 @@ static inline f32 Sign(f32 x) {
 static inline void SendMode(void* target, u64 hash, u64 kind, u32 modeValue, base::reflection::UnkReflTypeIdArg& mode,
                             base::reflection::UnkReflTypeIdArg& mask) {
     mode.id = modeValue;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 

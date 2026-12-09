@@ -111,7 +111,7 @@ using base::reflection::UnkReflTypeIdArg;
 inline void SendMeleeAction(void* animation, u64 key, const AnimTimeRef* blend, UnkReflTypeIdArg* mode,
                                    UnkReflTypeIdArg* mask) {
     mode->id = 1;
-    mask->id = UnkAll_SpitSend().value;
+    mask->id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, mode, &g_action_blend_time_default, blend, mask);
 }
 

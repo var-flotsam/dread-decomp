@@ -36,7 +36,7 @@ struct UnkCooldownAttack_ovb0118 {
 static inline void SetTrack(UnkTimelineComponent* timeline, u64 track) {
     alignas(8) u32 mask;
     u64 id = track;
-    mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+    mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &id, &mask, false, -1.0f);
 }
 

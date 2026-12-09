@@ -31,7 +31,7 @@ struct UnkRequest_l329f74 : UnkReqBase_l329f74 {
     u32 field_0x44;
 
     UnkRequest_l329f74(const ActionBlendTime& time, const AnimTimeRef& start, void* state_vtable)
-        : params(time, start, UnkAll_SpitSend().value) {
+        : params(time, start, base::global::timeline::AllLayers().bits) {
         mode = 3;
         speed = UnkReqSpeed_l329f74();
         field_0x44 = 0;

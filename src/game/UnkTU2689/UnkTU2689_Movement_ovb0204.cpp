@@ -6,6 +6,7 @@
 // string id to the movement (fn_71010dd0d4). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -275,21 +276,6 @@ bool fn_71010dc968(UnkPlayerMovementD_b0204* self, UnkRequest_b0204* req) {
     return false;
 }
 
-struct UnkMoveStaticZero_b0204 {
-    u32 value;
-    UnkMoveStaticZero_b0204() : value(0) {}
-};
-
-inline const UnkMoveStaticZero_b0204& UnkMoveStaticZero() {
-    static UnkMoveStaticZero_b0204 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkMoveDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkMoveStaticZero().value & 0xff;
-    return s_mask;
-}
-
 extern u64 g_unk_710164cf08;
 
 struct UnkMoveOwner_b0204 {
@@ -320,7 +306,7 @@ void fn_71010da7e8(UnkMoveHold_b0204* self, f32 dt) {
         if (self->field_0x3a8) {
             if (self->field_0x18a8 == 0.0f) {
                 if (UnkTimelineComponent* timeline = self->owner->timeline) {
-                    alignas(8) u32 value = UnkMoveDefaultMask();
+                    alignas(8) u32 value = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &g_unk_710164cf08, &value, false, -1.0f);
                 }
             }

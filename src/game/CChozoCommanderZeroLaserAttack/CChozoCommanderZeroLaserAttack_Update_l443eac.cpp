@@ -115,7 +115,7 @@ void fn_7100443eac(UnkZeroLaserAttack_l443eac* self, f32 dt) {
             self->state = 2;
             fn_7100426b54(self, 0x705923660309e254ull, false);
             fire_mode.id = 1;
-            fire_mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+            fire_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x58f1b9e563ecb0d4ull, 0xf4061ff25a2163d6ull, &fire_mode,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &fire_mask);
             self->timer = 0.0f;
@@ -128,7 +128,7 @@ void fn_7100443eac(UnkZeroLaserAttack_l443eac* self, f32 dt) {
         if (!(self->timer >= self->tunable->field_0x104))
             break;
         done_mode.id = 1;
-        done_mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        done_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xb2b8083b594484caull, 0xf4061ff25a2163d6ull, &done_mode,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &done_mask);
         UnkCollisionContainer* collision = self->field_0x8->field_0x2a0;

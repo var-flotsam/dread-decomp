@@ -1,25 +1,10 @@
+#include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::reflection::UnkReflTypeIdArg;
-
-struct UnkReflZeroWord_bf20 {
-    u32 value;
-    UnkReflZeroWord_bf20() : value(0) {}
-};
-
-inline const UnkReflZeroWord_bf20& UnkMaskZero() {
-    static UnkReflZeroWord_bf20 s_value asm("g_unk_7101d57cc8");
-    return s_value;
-}
-
-inline u32 UnkDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d57cb8") = ~UnkMaskZero().value & 0xff;
-    return s_mask;
-}
-
 
 struct UnkHolder_bf20 {
     u8 pad_0x0[0x30];
@@ -75,6 +60,6 @@ bool fn_710099bf20(UnkGrappleState_bf20* self, UnkHolderRef_bf20* ref, bool flag
     void* props = self->node->props;
     u64 hash = ref->holder->hash;
     value.id = 9;
-    arg.id = UnkDefaultMask();
+    arg.id = base::global::timeline::AllLayers().bits;
     return CAnimationComponent_SendActionToTrack(props, hash, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start, &arg);
 }

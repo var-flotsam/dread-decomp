@@ -68,7 +68,7 @@ void fn_710062e6c4(UnkObsydomithonAI_b0129a* self, UnkActor* actor, UnkObsydomit
     const CStrId* id = hit->object ? fn_7100864018(collision, hit->object) : &base::global::CStrId::Empty();
     if (id->data == g_unk_71726f9438.data)
         return;
-    alignas(8) u32 mask = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+    alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, &g_unk_710164a338, &mask, false, -1.0f);
 }
 
@@ -228,7 +228,7 @@ bool fn_710062f490(UnkObsydomithonAI_b0129c* self, UnkTrackEvent_b0129c* event) 
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 2;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x9acfaf2b2d6d677f, 0xfc45ff84f571ba40, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
         }

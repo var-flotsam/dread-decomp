@@ -70,7 +70,7 @@ u32 fn_71006b7508(UnkShelmitChargeAction_l6b7508* self, f32 dt) {
             return 2;
         mode.id = 0;
         u64 track;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         track = 0x884c8e254ba39908;
         if (CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                           &mask) ||
@@ -87,7 +87,7 @@ u32 fn_71006b7508(UnkShelmitChargeAction_l6b7508* self, f32 dt) {
             if (self->timer < 0.001f) {
                 self->timer = -1.0f;
                 mode2.id = 0;
-                mask2.id = UnkAll_SpitSend().value;
+                mask2.id = base::global::timeline::AllLayers().bits;
                 if (CAnimationComponent_SendActionToTrack(animation, 0x6836cdff1d937e28, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default,
                                   &g_anim_time_ref_start, &mask2))
                     self->stage = 4;

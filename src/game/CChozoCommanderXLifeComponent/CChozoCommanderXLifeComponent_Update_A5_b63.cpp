@@ -60,7 +60,7 @@ void fn_71008be25c(UnkCommanderLife_A5_b63* self, f32 dt) {
     if (!self->active && self->wanted) {
         UnkTimelineComponent* timeline = self->owner->timeline;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164aff8, &mask.id, false, -1.0f);
     } else if (self->active && !self->wanted) {
         fn_7100a2b7b8(self->owner->timeline, &g_unk_710164aff8);

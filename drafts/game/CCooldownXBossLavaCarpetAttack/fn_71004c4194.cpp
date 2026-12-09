@@ -121,12 +121,12 @@ void fn_71004c4194(UnkCarpetSelf_l4c4194* self) {
             if (self->phase == 4) {
                 u64 hash = self->flip ? g_unk_7101649ab0 : g_unk_7101649aa8;
                 modeA.id = 0;
-                maskA.id = UnkAll_SpitSend().value;
+                maskA.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, hash, kind, &modeA, &g_action_blend_time_default, &g_anim_time_ref_start, &maskA);
             } else {
                 u64 hash = self->flip ? g_unk_7101649a78 : g_unk_7101649a80;
                 modeB.id = 0;
-                maskB.id = UnkAll_SpitSend().value;
+                maskB.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, hash, kind, &modeB, &g_action_blend_time_default, &g_anim_time_ref_start, &maskB);
             }
             self->field_0x784 = true;
@@ -149,7 +149,7 @@ void fn_71004c4194(UnkCarpetSelf_l4c4194* self) {
         u64 hash = self->flip ? g_unk_7101649aa0 : g_unk_7101649a98;
         timing.value = self->field_0x77c;
         timing.zero = 0;
-        mask2.id = UnkAll_SpitSend().value;
+        mask2.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode2, &g_action_blend_time_default, &timing, &mask2);
         return;
     }
@@ -164,7 +164,7 @@ void fn_71004c4194(UnkCarpetSelf_l4c4194* self) {
         u64 hash = self->flip ? g_unk_7101649aa0 : g_unk_7101649a98;
         timing.value = self->field_0x77c;
         timing.zero = 0;
-        mask3.id = UnkAll_SpitSend().value;
+        mask3.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode3, &g_action_blend_time_default, &timing, &mask3);
         return;
     }
@@ -176,7 +176,7 @@ void fn_71004c4194(UnkCarpetSelf_l4c4194* self) {
         fn_710033187c(reinterpret_cast<PropertyBag*>(anim->field_0x80), g_unk_71726d7b60, 0.0f);
         mode4.id = 0;
         u64 hash = self->flip ? g_unk_7101649ab0 : g_unk_7101649aa8;
-        mask4.id = UnkAll_SpitSend().value;
+        mask4.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode4, &g_action_blend_time_default, &g_anim_time_ref_start, &mask4);
         return;
     }
@@ -184,7 +184,7 @@ void fn_71004c4194(UnkCarpetSelf_l4c4194* self) {
         self->vf_0xf0();
         mode5.id = 0;
         u64 hash = self->flip ? g_unk_7101649ac0 : g_unk_7101649ab8;
-        mask5.id = UnkAll_SpitSend().value;
+        mask5.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode5, &g_action_blend_time_default, &g_anim_time_ref_start, &mask5);
         return;
     }

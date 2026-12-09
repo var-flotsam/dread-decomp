@@ -116,14 +116,14 @@ void fn_710117a620(UnkAnimComponent_l17a620* self, UnkPairOwner* source, UnkActi
         auto* char_class = static_cast<UnkCharClass_l17a620*>(self->owner->field_0x220);
         void* action = fn_7101176d34(target, char_class->actions->name);
         fn_7101177044(target, action, -1, started->track, UnkFlags_7101176ea8(0x201), ActionTime(started),
-                      DefaultStart(), UnkFlags_7101176ea8(UnkAll_SpitSend().value));
+                      DefaultStart(), UnkFlags_7101176ea8(base::global::timeline::AllLayers().bits));
         break;
     }
     case 2: {
         u32 mode = (Info(playing)->flags & 4) ? 0x381 : 0x301;
         void* action = fn_7101176d34(target, Info(playing)->name);
         fn_7101177044(target, action, -1, started->track, UnkFlags_7101176ea8(mode), ActionTime(started),
-                      DefaultStart(), UnkFlags_7101176ea8(UnkAll_SpitSend().value));
+                      DefaultStart(), UnkFlags_7101176ea8(base::global::timeline::AllLayers().bits));
         break;
     }
     }

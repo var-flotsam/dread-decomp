@@ -22,7 +22,7 @@ struct UnkPlay_l94fb00 {
 
 void fn_710094fb00(UnkPlay_l94fb00* self) {
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                UnkAll_SpitSend().value);
+                                base::global::timeline::AllLayers().bits);
     request.action = GameManagerIdTable().field_0x1d78.data->Key();
     request.time = g_action_blend_time_zero;
     request.insertFlags.bits |= 2;

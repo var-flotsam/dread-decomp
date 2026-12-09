@@ -78,7 +78,7 @@ static_assert(__builtin_offsetof(UnkScorpiusAI_l6935a4, field_0x14d80) == 0x14d8
 
 inline void SetMask(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 

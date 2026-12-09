@@ -33,7 +33,7 @@ bool fn_71004795cc(UnkSoldierBeam_b60a2* self, u64 a, u64 b, u64 c, u64 d) {
         u64 off = 0x2b5ea1fd8a588e4aull;
         u64 on = 0xd3ff1fc021c49baaull;
         const u64* key = self->field_0x5d8 ? &on : &off;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
     }
     return true;
@@ -51,7 +51,7 @@ bool CChozoRobotSoldierBeamMovementComponent_TriggerImpact(UnkSoldierBeam_b60a2*
         u64 off = 0x2b5ea1fd8a588e4aull;
         u64 on = 0xd3ff1fc021c49baaull;
         const u64* key = self->field_0x5d8 ? &on : &off;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
     }
     return true;

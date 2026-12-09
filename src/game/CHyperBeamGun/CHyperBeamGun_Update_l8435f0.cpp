@@ -161,7 +161,7 @@ void fn_71008435f0(UnkHyperBeamGun_l8435f0* self, f32 dt) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0;
             base::reflection::UnkReflTypeIdArg mask;
-            mask.id = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x33963557fd146e7a, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
         }

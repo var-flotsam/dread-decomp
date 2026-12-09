@@ -55,7 +55,7 @@ void fn_7100835f94(UnkGunToggle_A5_b64* self, UnkGunToggleArg_A5_b64* arg) {
         if (!fn_7100a2c13c(timeline, &self->key))
             return;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &self->key, &mask.id, false, -1.0f);
     } else {
         void* timeline = self->owner->field_0x2e8;

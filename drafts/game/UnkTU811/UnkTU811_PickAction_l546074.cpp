@@ -178,7 +178,7 @@ bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c*
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+        mask.id = base::global::timeline::AllLayers().bits;
         if (CAnimationComponent_SendActionToTrack(animation, next, kMainTrack, &mode, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &mask)) {
             search.playing = true;

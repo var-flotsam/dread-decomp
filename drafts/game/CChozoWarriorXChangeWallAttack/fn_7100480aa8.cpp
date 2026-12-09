@@ -111,7 +111,7 @@ start:
                     u64 hash = id.raw.data->Key();
                     id.Release();
                     mode.id = 2;
-                    mask.id = UnkAll_SpitSend().value;
+                    mask.id = base::global::timeline::AllLayers().bits;
                     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                                           &g_anim_time_ref_start, &mask);
                     if (WeakHandle* handle = self->field_0x60) {
@@ -145,7 +145,7 @@ start:
                         base::reflection::UnkReflTypeIdArg end_mode;
                         end_mode.id = 2;
                         base::reflection::UnkReflTypeIdArg end_mask;
-                        end_mask.id = UnkAll_SpitSend().value;
+                        end_mask.id = base::global::timeline::AllLayers().bits;
                         CAnimationComponent_SendActionToTrack(target, 0x5608a6bc2d9bf7b1, 0xf4061ff25a2163d6, &end_mode,
                                                               &g_action_blend_time_default, &g_anim_time_ref_start, &end_mask);
                         return false;

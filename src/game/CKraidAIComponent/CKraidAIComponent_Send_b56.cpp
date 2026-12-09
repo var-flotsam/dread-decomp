@@ -30,7 +30,7 @@ void CKraidAIComponent_CloseMouth(UnkKraidAI_b56a3* self) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 1;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0x9317bfcf28edee2b, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 
@@ -61,7 +61,7 @@ void fn_71005fe88c(UnkKraidAITimer_b56a3* self) {
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 1;
         base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
+        mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0x9317bfcf28edee2b, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }
     f32 t = self->field_0x14a30->field_0x528;

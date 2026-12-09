@@ -111,7 +111,7 @@ void fn_7100a787cc(UnkCapsule_la787cc* self) {
     }
     u64 hash = self->config->field_0x1d8->hash;
     mode.id = 0;
-    mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     self->listener.owner = self;
     self->listener.callback = fn_7100a78e44;
@@ -139,6 +139,6 @@ void fn_7100a787cc(UnkCapsule_la787cc* self) {
         return;
     u64 hash2 = self->config->field_0x1e8->hash;
     mode2.id = 2;
-    mask2.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+    mask2.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target2, hash2, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
 }

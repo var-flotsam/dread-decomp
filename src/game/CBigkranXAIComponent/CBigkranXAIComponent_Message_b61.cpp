@@ -71,12 +71,12 @@ u32 fn_71003f4d28(UnkBigkranXAI_b61a2* self, UnkBigkranXMessage_b61a2* msg) {
     base::reflection::UnkReflTypeIdArg kind_mask;
 start:
     if (fn_7101178e6c(object, 0xb)) {
-        kind_mask.id = UnkAll_SpitSend().value;
+        kind_mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649398), &kind_mask.id, false, -1.0f);
         return result;
     }
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016493a0), &mask.id, false, -1.0f);
     return result;
 }

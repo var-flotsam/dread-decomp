@@ -90,7 +90,7 @@ void fn_7100844408(UnkHyperBeamGun_l8435f0* gun) {
     base::reflection::UnkReflTypeIdArg value;
     // Sets the timeline value of `id` to the all-bits mask.
     auto resetTimeline = [&](UnkTimelineComponent* timeline, const u64* id) {
-        value.id = UnkAll_SpitSend().value;
+        value.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);
     };
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
@@ -105,7 +105,7 @@ void fn_7100844408(UnkHyperBeamGun_l8435f0* gun) {
             base::reflection::UnkReflTypeIdArg mode1, mask1, mode2, mask2, mode3, mask3;
         case 1:
             mode1.id = 0x200;
-            mask1.id = UnkAll_SpitSend().value;
+            mask1.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x2b58fe4f8b7b9dfd, kIdleTrack, &mode1, &g_action_blend_time_default,
                                                   &g_anim_time_ref_to_end_fraction, &mask1);
             break;
@@ -113,12 +113,12 @@ void fn_7100844408(UnkHyperBeamGun_l8435f0* gun) {
             if (fn_710117ae38(animation, 0x33963557fd146e7a, false) ||
                 fn_710117ae38(animation, 0xc5ab5dad085632f3, false)) {
                 mode2.id = 0;
-                mask2.id = UnkAll_SpitSend().value;
+                mask2.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, 0xe0a181c51453ea91, kIdleTrack, &mode2,
                                                       &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
             } else {
                 mode3.id = 0;
-                mask3.id = UnkAll_SpitSend().value;
+                mask3.id = base::global::timeline::AllLayers().bits;
                 CAnimationComponent_SendActionToTrack(animation, 0x2b58fe4f8b7b9dfd, kIdleTrack, &mode3,
                                                       &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
             }

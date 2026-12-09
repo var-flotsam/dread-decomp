@@ -100,11 +100,11 @@ void fn_71005c14cc(UnkHydrogigaAI_l5c14cc* self) {
     base::reflection::UnkReflTypeIdArg mask2;
     {
         mode1.id = 0;
-        mask1.id = base::reflection::refl_GetEnumZero<0x7101d57cc8>();
+        mask1.id = base::global::timeline::NoLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0x455ffe40f48e5f6d, 0x853f6fad912026e1, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,
                                               &mask1);
         mode2.id = 0;
-        mask2.id = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
+        mask2.id = base::global::timeline::AllLayers().bits;
         if (CAnimationComponent_SendActionToTrack(target, 0x455ffe40f48e5f6d, 0x2b145cf4efb3d2c6, &mode2, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &mask2)) {
             self->listener.owner = self;

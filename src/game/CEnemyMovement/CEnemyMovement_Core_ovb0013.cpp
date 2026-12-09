@@ -856,7 +856,7 @@ bool fn_71010c9338(UnkEnemyMovement_q* self, UnkMessage_q* message) {
     s32 mode = self->mode;
     // No action, the default time and start, no insert flags and the all-flags mask.
     ActionInsertRequest req(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                            UnkAll_SpitSend().value);
+                            base::global::timeline::AllLayers().bits);
     actions->vf_0x60(&mode, &req, false);
     req.insertFlags.bits |= 0x100;
     if (mode == 2) {

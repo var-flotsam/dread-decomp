@@ -29,7 +29,7 @@ void CChozoRobotSoldierUppercutAttack_SendAttackUppercutInit(UnkCrsSend_b57* sel
         params.ptr = nullptr;
         params.value = 12.0f;
         base::reflection::UnkReflTypeIdArg arg;
-        arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
+        arg.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, 0x76e5ef8727346470, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &params, &arg);
     }
 }

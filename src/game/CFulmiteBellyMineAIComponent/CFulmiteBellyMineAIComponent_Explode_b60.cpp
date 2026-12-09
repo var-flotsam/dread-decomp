@@ -45,7 +45,7 @@ struct UnkBellyMineAI_b60 {
 // above the parameter block in the frame, as in the original.
 static inline void SetAll_b60(UnkTimelineComponent* timeline, UnkBellyMineKey_b60* key) {
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
+    mask.id = base::global::timeline::AllLayers().bits;
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(key), &mask.id, false, -1.0f);
 }
 

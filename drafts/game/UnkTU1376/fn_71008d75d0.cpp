@@ -107,7 +107,7 @@ void fn_71008d75d0(UnkDoorLife_l8d75d0* self) {
             !fn_710117ae38(animation, GameManagerIdTable().field_0xb10.data->Key(), false)) {
             u64 track = GameManagerIdTable().field_0xb08.data->Key();
             mode.id = 0;
-            mask.id = UnkAll_SpitSend().value;
+            mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &mask);
             fn_71008d07f8(reinterpret_cast<UnkDoorLife_l8d0250*>(self));
