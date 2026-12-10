@@ -759,6 +759,16 @@ python tools/gen_commands.py            # rewrite docs/commands.md
 python tools/gen_commands.py --check    # exit 1 if docs/commands.md is out of date (CI)
 ```
 
+### `tools/doc_sizes.py`
+
+Sizes of the documents a session reads before its first command, and the handoff's limit.
+
+```sh
+python tools/doc_sizes.py
+python tools/doc_sizes.py --summary FILE
+python tools/doc_sizes.py --check
+```
+
 ## Refactoring (header migrations, file moves)
 
 ### `tools/decl_plan.py`
