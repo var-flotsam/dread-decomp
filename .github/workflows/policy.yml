@@ -116,6 +116,11 @@ jobs:
         run: python tools/gen_commands.py --check
       - name: Reflected class headers current (include/reflected/)
         run: python tools/gen_classes.py --check
+      # The documents a session reads before its first command (CLAUDE.md, the handoff, the follow-ups index), with
+      # their sizes in the job summary, and the handoff's limit of about 100 lines (#1187; tools/doc_sizes.py). Over
+      # its limit, the handoff fails the job: its detail goes to the journal or a follow-ups item.
+      - name: Document sizes (job summary; the handoff's limit)
+        run: python tools/doc_sizes.py --check --summary "$GITHUB_STEP_SUMMARY"
       # The README's status card (tools/status_card.py) for this commit, in the job summary; on a pull
       # request with what the change does to the whole binary. Tracked files only, never fails the job.
       - name: Status card (job summary)
