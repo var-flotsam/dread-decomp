@@ -1,5 +1,6 @@
 // Unit 1118: runs and clears a pending callback, then resets an embedded state block by assigning a
-// freshly constructed one over it. Names and layouts are placeholders.
+// freshly constructed one over it. Names and layouts are placeholders. Out of src/ since its verdict under
+// rules 14 is no longer `behaves` (R2-17: the body calls Run, a helper of its own file).
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1118.h"
 #include "game/UnkTU83.h"

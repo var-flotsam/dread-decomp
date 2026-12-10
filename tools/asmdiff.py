@@ -198,6 +198,11 @@ class ObjFunction:
     relocs: dict[int, ObjReloc]  # offset within the function -> relocation
     rodata: tuple[ObjData, ...] = ()  # the read-only data it refers to, in a fixed order (read_object)
     section: str = ""  # the name of the section holding its code (.text.<symbol> with -ffunction-sections)
+    # The function-local statics and guards (`_ZZ...`, `_ZGV...`) our object defines that its relocations name, each
+    # once, in the order of the first relocation naming it: ((symbol, ObjStatic), ...). tools/equiv_test.py's digest
+    # takes their initial bytes in (format "a3", review of 2026-12-08, R2-16), so a changed initial value makes a
+    # verdict stale.
+    statics: tuple = ()
 
 
 @dataclass
@@ -540,6 +545,25 @@ def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None) -> li
                          if lo <= o < hi and read_only(at[0])]
             return tuple(found)
 
+        own: dict[str, ObjStatic] = {}
+        for sym in syms:
+            shndx = sym["st_shndx"]
+            if (sym["st_info"]["type"] != "STT_OBJECT" or not isinstance(shndx, int)
+                    or not sym.name.startswith(("_ZZ", "_ZGV"))):
+                continue
+            sec = elf.get_section(shndx)
+            start, size = sym["st_value"], sym["st_size"]
+            kind = section_kind(sec)
+            if sec["sh_type"] == "SHT_NOBITS":
+                data = bytes(size)
+            else:
+                if shndx not in blobs:
+                    blobs[shndx] = sec.data()
+                data = blobs[shndx][start:start + size]
+            rel = {o - start: r for o, r in relocs_by_section.get(shndx, {}).items() if start <= o < start + size}
+            own[sym.name] = ObjStatic(kind, data, rel)
+        if statics is not None:
+            statics.update(own)
         for sym in syms:
             if sym["st_info"]["type"] != "STT_FUNC" or sym["st_shndx"] in ("SHN_UNDEF", "SHN_ABS"):
                 continue
@@ -548,24 +572,9 @@ def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None) -> li
             code = sec.data()[start:start + size]
             rel = {o - start: r for o, r in relocs_by_section.get(sym["st_shndx"], {}).items()
                    if start <= o < start + size}
-            out.append(ObjFunction(sym.name, code, rel, rodata_of(sym["st_shndx"], start, size), sec.name))
-        if statics is not None:
-            for sym in syms:
-                shndx = sym["st_shndx"]
-                if (sym["st_info"]["type"] != "STT_OBJECT" or not isinstance(shndx, int)
-                        or not sym.name.startswith(("_ZZ", "_ZGV"))):
-                    continue
-                sec = elf.get_section(shndx)
-                start, size = sym["st_value"], sym["st_size"]
-                kind = section_kind(sec)
-                if sec["sh_type"] == "SHT_NOBITS":
-                    data = bytes(size)
-                else:
-                    if shndx not in blobs:
-                        blobs[shndx] = sec.data()
-                    data = blobs[shndx][start:start + size]
-                rel = {o - start: r for o, r in relocs_by_section.get(shndx, {}).items() if start <= o < start + size}
-                statics[sym.name] = ObjStatic(kind, data, rel)
+            named = dict.fromkeys(r.symbol for _, r in sorted(rel.items()) if not r.section and r.symbol in own)
+            out.append(ObjFunction(sym.name, code, rel, rodata_of(sym["st_shndx"], start, size), sec.name,
+                                   tuple((s, own[s]) for s in named)))
     return out
 
 

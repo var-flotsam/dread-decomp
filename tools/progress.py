@@ -114,6 +114,7 @@ def load() -> list[dict]:
 VERIFIED: frozenset[int] = frozenset()  # addresses with a `proved` row in data/equivalence.csv (main sets it)
 TESTED: frozenset[int] = frozenset()  # addresses with a `tested` row (main sets it)
 FUNCTIONAL: frozenset[int] = frozenset()  # addresses with a `behaves` row (main sets it)
+CROSSCHECK_APART: dict[str, frozenset[int]] = {}  # equiv_test.crosscheck_apart() (main sets it)
 
 
 def verified_addresses() -> frozenset[int]:
@@ -153,7 +154,13 @@ def tally(rows: list[dict], verified: frozenset[int] | None = None, tested: froz
                 got["bytes"] += int(r["size"])
     total_f = sum(v["functions"] for v in t.values())
     total_b = sum(v["bytes"] for v in t.values())
+    # the verified functions whose proof's emulator cross-check did not complete (or is unrecorded): they count,
+    # and are listed apart (owner, 2026-12-09, R2-18)
+    apart = {why: sorted(r["address"] for r in rows if r["status"] == "m" and int(r["address"], 16) in among
+                         and int(r["address"], 16) in verified)
+             for why, among in CROSSCHECK_APART.items()}
     return {"by_status": t, "functions": total_f, "bytes": total_b, "verified": ver, "tested": tes,
+            "verified_apart": apart,
             "matching_bytes_pct": 100 * t["O"]["bytes"] / total_b if total_b else 0.0,
             "done_bytes_pct": 100 * (t["O"]["bytes"] + ver["bytes"]) / total_b if total_b else 0.0,
             "usable_bytes_pct": 100 * (t["O"]["bytes"] + t["m"]["bytes"]) / total_b if total_b else 0.0}
@@ -166,6 +173,10 @@ def print_status(overall: dict) -> None:
     print(f"done (O, or m proved equivalent by tools/equiv_test.py): {overall['done_bytes_pct']:.4f}% of code; "
           f"{overall['verified']['functions']} of the {overall['by_status']['m']['functions']} m functions are "
           f"verified ({overall['verified']['bytes']:,} bytes)")
+    for why, among in sorted(overall.get("verified_apart", {}).items()):
+        if among:
+            print(f"  of them, listed apart (owner, 2026-12-09: they count), cross-check {why}: {len(among)} "
+                  f"({', '.join(among)})")
     tes = overall.get("tested", {"functions": 0, "bytes": 0})
     print(f"tested (m that only the emulator test passed, tier 3, not done): {tes['functions']} functions "
           f"({tes['bytes']:,} bytes)")
@@ -1096,7 +1107,9 @@ def update_handoff(path: Path, overall: dict, boot: dict | None, quality_text: s
         tes = overall.get("tested", {"functions": 0, "bytes": 0})
         lines += ["", f"Done, whole binary (`O`, or `m` that `tools/equiv_test.py` proved equivalent): "
                       f"**{overall['done_bytes_pct']:.2f}%**; {v['functions']:,} of the "
-                      f"{overall['by_status']['m']['functions']:,} `m` functions are verified ({v['bytes']:,} bytes); "
+                      f"{overall['by_status']['m']['functions']:,} `m` functions are verified ({v['bytes']:,} bytes"
+                      + "".join(f"; {len(a)} of them with a cross-check {why}, listed apart"
+                                for why, a in sorted(overall.get("verified_apart", {}).items()) if a) + "); "
                       f"{tes['functions']:,} more are tested only (the emulator test alone, tier 3, not done; "
                       f"{tes['bytes']:,} bytes)."]
     quality_text = quality_text or next((ln for ln in old.splitlines() if ln.startswith("Completeness, whole binary")), None)
@@ -1134,10 +1147,12 @@ def main() -> int:
     if args.handoff and args.slice_from:
         ap.error("--handoff takes the boot slice or none, not --slice-from")
 
-    global VERIFIED, FUNCTIONAL, TESTED
+    global VERIFIED, FUNCTIONAL, TESTED, CROSSCHECK_APART
     VERIFIED = verified_addresses()
     TESTED = tested_addresses()
     FUNCTIONAL = functional_addresses()
+    import equiv_test
+    CROSSCHECK_APART = equiv_test.crosscheck_apart()
     rows = load()
     library = [r for r in rows if r["status"] == "L"]
     game = [r for r in rows if r["status"] != "L"]

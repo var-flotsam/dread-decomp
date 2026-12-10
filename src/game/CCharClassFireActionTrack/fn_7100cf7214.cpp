@@ -328,13 +328,7 @@ void fn_7100c44cb4(UnkRootIdFlag<g_unk_7101aa41a8>* self) {
     new (self) UnkRootIdFlag<g_unk_7101aa41a8>(&g_unk_717278a718);
 }
 
-extern UnkClass g_unk_71727abcd8 __attribute__((visibility("hidden")));
-
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100c45f60: the post-increment goes to the second id, not the fourth); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100d1b8c4(UnkRootFourIds* self) {
-    fn_7100d1b068();
-    new (self) UnkRootFourIds(&g_unk_71727abcd8);
-}
+// fn_7100d1b8c4, the default constructor of UnkRootFourIds, is in drafts/ since its verdict under rules 14.
 
 // More root classes: an empty string id and two cleared flags; two empty ids, two set flags and
 // an empty id; and two pairs of an empty id and an empty array (flags 5).

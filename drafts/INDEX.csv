@@ -83,6 +83,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710007839c,1176,drafts/game/UnkTU54/fn_710007839c.cpp,operations,2.4,283,v2b-rejudge,declared void where the original's callers read a result; so the result goes uncompared (equiv_test rules 4: inconclusive; was behaves)
 0x7100078834,752,drafts/game/UnkTU54/fn_7100078834.cpp,operations,0.5,178,lean-oc1,frame: original saves x26/x27 and keeps scale and 1.0 in w24-w27; vector locals sit below the four matrix slot
 0x7100078b24,376,drafts/game/UnkTU54/UnkTU54_Compose_l078b24.cpp,registers or order,75.5,23,lean-e,fmul/fadd register order in the inlined quaternion-to-rotation block
+0x71000791a8,536,drafts/game/UnkTU54/fn_71000791a8.cpp,operations,59.3,54,review2-step4-r14,rules 14: inconclusive; 2 mutants rejected (at least 4); calls Translation of its own file
 0x71000797b4,592,drafts/game/UnkTU54/fn_71000797b4.cpp,operations,46.3,79,lean-oc1,one extra instruction after the second sqrtf; float registers; return type base::math::Matrix44 vs caller decl UnkMatri
 0x7100079de0,136,drafts/game/UnkTU54/fn_7100079de0.cpp,operations,2.9,32,v6-gate,back from src/ (V6; equiv_test RULES 10): verdict fail: its result differs from the original's on tested inputs (the fourth float; w in s3); not to be promoted unchanged
 0x710007a450,460,drafts/game/UnkTU54/fn_710007a450.cpp,operations,37.4,71,lean-callee1,x20/x21 swapped for the two pointers; all-angles branch one instruction short; 39.1 only with a negated-sum st
@@ -709,6 +710,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71003f67b0,1220,drafts/game/CCaterzillaAIComponent/fn_71003f67b0.cpp,build fails,,,sib-cloud-1,"10 insns differ; likely register/ordering of a few stores | B3 (2026-12-01): still does not build: it reads field_0x2c of UnkStruct_71007142e8, which the shared declaration does not have"
 0x71003f78cc,1460,drafts/game/CCaterzillaAIComponent/fn_71003f78cc.cpp,control flow,0.8,357,lean-fam0a,code lines up but the stack differs (frame 0x110 vs 0xe0; x28 saved; links copy and link swapped slots); fn_71
 0x71003f8d6c,1344,drafts/game/UnkTU604/fn_71003f8d6c.cpp,control flow,22.4,259,pilot14s,control flow: one extra jump; opcodes 94% in order but registers/ordering shift early
+0x71003fa71c,736,drafts/game/UnkTU604/fn_71003fa71c.cpp,calls,15.3,146,review2-step4-r14,rules 14: inconclusive; 3 mutants rejected (at least 4); calls SetOthersFlag of its own file
 0x71003fbaac,740,drafts/game/CCentralUnitCannonAIComponent/fn_71003fbaac.cpp,operations,22.2,142,lean-r2kd,delegate stores need a by-value MakeDelegate (gives the two base registers); the state list array base (self+0
 0x71003fbf60,328,drafts/game/CCentralUnitCannonAIComponent/fn_71003fbf60.cpp,operations,34.1,52,lean-fam0a,state array base rebased on the machine pointer (+0x24) where the original rebuilds self+0x1499c; 2 insns shor
 0x71003fc1e4,304,drafts/game/CCentralUnitCannonAIComponent/CCentralUnitCannonAIComponent_RequestState6_l3fc1e4.cpp,control flow,18.3,61,lean-nt400,block layout: original puts early-return paths after the main path and has a different pending-reset tail; ALI
@@ -742,6 +744,8 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71004351c0,488,drafts/game/CChozoCommanderKiStrikeAttack/fn_71004351c0.cpp,calls,27.9,82,lean-sib2,original keeps the commander AI in two registers (x20 for the distance calls; x23 for the +0x15d08 state) with
 0x710043559c,2060,drafts/game/CChozoCommanderKiStrikeAttack/fn_710043559c.cpp,control flow,26.2,376,sib-cloud-a,control flow 86% opcode order; effect-sink params land at sp+8 not sp+0 (stack slot sharing); flag/ready regis
 0x7100436c80,376,drafts/game/CChozoCommanderKiStrikeAttack/fn_7100436c80.cpp,operations,35.1,61,lean-sib2,y must be held as an integer (x21) across both calls and the spot base kept as one pointer (+0x15d1c); a UnkVe
+0x7100437038,132,drafts/game/CChozoCommanderKiStrikeAttack/fn_7100437038.cpp,operations,93.9,2,review2-step4-r14,rules 14: inconclusive; 3 mutants rejected (at least 4); calls Assign of its own file
+0x71004370bc,132,drafts/game/CChozoCommanderKiStrikeAttack/fn_71004370bc.cpp,operations,93.9,2,review2-step4-r14,rules 14: inconclusive; 3 mutants rejected (at least 4); calls Assign of its own file
 0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/fn_7100438a44.cpp,conditions,23.1,40,lean,
 0x710043bdd4,688,drafts/game/CChozoCommanderTriComboAttack/fn_710043bdd4.cpp,registers or order,97.1,5,lean-r2ki,float register choice in the reach offset (s3 vs s0); five instructions
 0x710043de14,976,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043de14.cpp,operations,7.8,206,lean-r2ke,property list at +0x88: original stores count and INT_MAX capacity separately (capacity via list pointer); sto
@@ -1279,6 +1283,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71006fceb4,2136,drafts/game/UnkTU1118/fn_71006fceb4.cpp,calls,0.4,504,sib-cloud-a,block layout differs from the start (extra d10 spill; frame 0xc0 vs 0xb0; 33 vs 32 calls; branch order); ALIAS
 0x71006fd70c,828,drafts/game/UnkTU1118/fn_71006fd70c.cpp,calls,12.2,177,lean-r2ki,stack slot layout of the xy temporaries and the loop's peeled first iteration; logic and callees line up
 0x71006fda48,348,drafts/game/UnkTU1118/fn_71006fda48.cpp,conditions,93.1,6,overnight,behaves (functional); held: src/ defines 3 other functions of this file already: fn_71006fc4fc (0x71006fc4fc); fn_71006fce60 (0x71006fce60); fn_71006fe894 (0x71006fe894)
+0x71006fdba4,504,drafts/game/UnkTU1118/fn_71006fdba4.cpp,operations,31.7,84,review2-step4-r14,rules 14: inconclusive; 3 mutants rejected (at least 4); calls Run of its own file
 0x71006fe430,1124,drafts/game/UnkTU1118/fn_71006fe430.cpp,conditions,22.4,218,lean-r2ke,same size; block order in the wrap/bounce tail and list/index registers (x21/w20 vs x20/w21) differ
 0x71006ff05c,724,drafts/game/UnkTU1118/fn_71006ff05c.cpp,control flow,0.5,180,lean-r2ki,frame 0xa0 with extra d10 vs 0x90; list-null block placed late; rest of diff not shown
 0x71007003b4,480,drafts/game/UnkTU1119/UnkTU1119_Steer_l7003b4.cpp,control flow,2.2,117,lean-nt1k-b,one extra branch and jump (9 vs 8): override block pointer (+0x12d0c) not kept in a register; x22/x21 hoist di
@@ -2068,6 +2073,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100cd5904,764,drafts/game/CCharClassSetMaterialPropertyTransitionEvent/CCharClassSetMaterialPropertyTransitionEvent_Apply_lcd5904.cpp,registers or order,95.8,8,lean-m,fmul operand order of r*k; alpha fcsel scheduled before the first stp; and the load order of the fn_71001c287c
 0x7100cdc2f0,1568,drafts/game/CCharClassSoundBaseEvent/fn_7100cdc2f0.cpp,control flow,16.8,323,lean-r2ki,same shape; the path-pick chain's result coalesces into another register and the original duplicates the join
 0x7100cdc910,908,drafts/game/CCharClassSoundBaseEvent/fn_7100cdc910.cpp,operations,96.5,8,lean-r2ki,only the static desc's offset from its guard differs (orig guard 0x78 below the desc: another 0x70-byte static
+0x7100d1b8c4,144,drafts/game/CCharClassModifyBumpedActionTrack/fn_7100d1b8c4.cpp,operations,91.7,3,review2-step4-r14,rules 14: inconclusive; 2 mutants rejected (at least 4); calls the class's constructor of its own file
 0x7100d36b5c,468,drafts/game/logic/collision/CCollider/fn_7100d36b5c.cpp,registers or order,88.9,13,lean-sib2,w10/w11 swapped for bounds min.y/max.y
 0x7100d437dc,280,drafts/game/logic/collision/CCollider/fn_7100d437dc.cpp,operations,52.9,33,lean-b4,index and offset register use in the shifting loop; original addresses next element via offset i*0x28+0x48 and
 0x7100d47038,1020,drafts/game/UnkTU2506/UnkTU2506_Unlink_ld47038.cpp,control flow,15.7,210,lean-n,control flow: jumps 14 vs 12; target spilled instead of array/handle; opcodes 80% in order

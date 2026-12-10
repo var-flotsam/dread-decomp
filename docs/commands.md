@@ -600,7 +600,9 @@ Judge the committed verdicts of data/equivalence.csv again and compare (the revi
 ```sh
 python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out build/equiv-ci/rows.txt
 python tools/equiv_audit.py compare --json build/v3/rj_1.json --shard 1/4    # a dry --rejudge --shard 1/4 run
-python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-nightly    # every claim (nightly)
+python tools/equiv_audit.py changed --base B.csv --head data/equivalence.csv --tools-changed --seed SHA --out R.txt
+python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
+python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
 python tools/equiv_audit.py run --version 2.1.0 --only @build/equiv-ci/rows.txt --work build/equiv-ci   # a PR's
 ```
 

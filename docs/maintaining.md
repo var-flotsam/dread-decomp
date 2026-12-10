@@ -264,17 +264,23 @@ lands while the previous push run is still going is therefore checked by the nex
 
 ## The nightly re-judge
 
-Since 2026-12-03 (review item V3) the verdicts of `data/equivalence.csv` are judged again, not taken on trust.
+Since 2026-12-03 (review item V3) the verdicts of `data/equivalence.csv` can be judged again, not taken on trust.
 `tools/equiv_audit.py` runs `tools/equiv_test.py --rejudge` as a dry run (nothing is written) and compares each
-fresh verdict with the committed one:
+fresh verdict with the committed one. Since 2026-12-10 (the second review's R2-4) it has two halves, each switched
+on by its own repository variable, and a full pass by hand:
 
-- **Nightly** (`check-local.yml`, job `rejudge`, after the 02:17 UTC check; by hand: run the workflow with
-  `rejudge` ticked): every `proved`, `tested` and `behaves` row, in four sequential parts, one `equiv_test.py`
-  process at a time (a single function can take 12 GB). About 2.5 hours; the job's timeout is 330 minutes.
-- **On a pull request** (the check job's last step but one): the claim rows the pull request adds or changes
-  against its merge base. More than 40 (a change of `RULES` or of the digest's format changes every row): a fixed
-  sample of 40, chosen by the sha256 of the address and said in the log; the nightly covers the rest. A pull
-  request that changes the proofs or the emulator test without changing a row is left to the nightly.
+- **On a pull request** (`SELF_HOSTED_EQUIV_PR` = `true`; the check job's last step but one): the claim rows the
+  pull request adds or changes against its merge base. More than 40 (a change of `RULES` or of the digest's format
+  changes every row): a fixed sample of 40, chosen by the sha256 of the address and said in the log. When it also
+  changes a proof tool (`EQUIV_TOOLS` in the workflow: `equiv_test.py`, `abi_facts.py`, `pcode_emu.py`,
+  `renaming.py`, `symbolic.py` and the modules that feed them), 12 more of the claim rows it did not change, a
+  sample seeded by its head commit, so each push tries other rows. Never the whole table: a full pass takes hours.
+- **Nightly** (`SELF_HOSTED_EQUIV_NIGHTLY` = `true`; job `rejudge`, after the 02:17 UTC check): one part in seven of
+  the claim rows, by the sha256 of the address and the day (`equiv_audit.py run --rotate 7`), so every row is
+  judged once a week. The owner kept this half off on 2026-12-09.
+- **By hand** (run the workflow with `rejudge` ticked, whatever the variables say): every `proved`, `tested` and
+  `behaves` row, in four sequential parts, one `equiv_test.py` process at a time (a single function can take
+  12 GB). About 8 hours on 2026-12-09; the job's timeout is 600 minutes.
 
 **The rule.** proved > tested = behaves > inconclusive > fail (a `contradiction` or `not registers` ranks with
 fail). A fresh verdict worse than the committed one is a `DISAGREES` line and fails the job; a better one is listed
@@ -297,21 +303,28 @@ the emulator test that should have raised `RULES`: raise it and judge every row 
 `not reproduced` row that keeps failing on budget alone can be judged with a larger `--budget` by hand; if it needs
 one every night, say so in the pull request that records it.
 
-**The digest** (`equiv_test.digest`, format "a2" since 2026-12-03) covers the function's bytes, what its
-relocations name, strings and constant-pool entries by content, and every other read-only range of our object it
-refers to (jump tables, lookup tables, constant objects, tables of pointers; `asmdiff.read_object`). A change of
+**The digest** (`equiv_test.digest`, format "a3" since 2026-12-10) covers the function's bytes, what its
+relocations name, strings and constant-pool entries by content, every other read-only range of our object it
+refers to (jump tables, lookup tables, constant objects, tables of pointers; `asmdiff.read_object`), and the
+initial bytes of each function-local static and guard of ours it names ("a3", the second review's R2-16). A change of
 the digest's format raises `DIGEST`, not `RULES`: `python tools/equiv_test.py --version 2.1.0 --restamp` lists the
 rows whose old digest is of the code there is now and those it refuses; `--restamp --write` rewrites the former and
 leaves the latter.
 
-**Setup** (once per runner checkout; both places are inert until the repository variable `SELF_HOSTED_EQUIV` is
-`true`): copy the P-code oracle's caches, `build\port\abi_facts_v<N>.pickle` (N is `tools/abi_facts.py`'s
+**Setup** (once per runner checkout, before either variable is set; each half is inert until its variable,
+`SELF_HOSTED_EQUIV_PR` or `SELF_HOSTED_EQUIV_NIGHTLY`, is `true`): copy the P-code oracle's caches, `build\port\abi_facts_v<N>.pickle` (N is `tools/abi_facts.py`'s
 `CACHE_VERSION`) and `build\port\pcode_cache.pickle`, from this clone into the runner's checkout
 (`_work\dread-decomp\dread-decomp\build\port\`; copies, not junctions, since a run adds words to the P-code cache;
 copy the facts again when `CACHE_VERSION` is raised). Ghidra
 must be installed for words the cache lacks (`tools/ghidra/pcode.py`). `equiv_audit.py` names any missing input
-and fails before it judges anything. Then set the variable, run the workflow by hand with `rejudge` ticked once,
-and watch it finish.
+and fails before it judges anything. Then set the variable for the half wanted (Settings > Secrets and variables >
+Actions > Variables) and watch the next pull request's check finish (or, for the nightly half, the next night's).
+
+**After a rise of `RULES`.** When only some functions' runs change, `python tools/equiv_test.py --version 2.1.0
+--carry --write` writes `data/equivalence_kept.csv`: the rows under the previous rules that the rise cannot change
+(`carried()`), so only the others need judging again (`--rejudge --only ... --json X.json`, then `--write-from
+X.json`). `--write-from` and `--resume` take only entries of today's rules, with a `proved` entry's proof and
+cross-check outcome, and never the output of `--prove-only` (`evidence_ok()`).
 
 ## The weekly sampled read
 

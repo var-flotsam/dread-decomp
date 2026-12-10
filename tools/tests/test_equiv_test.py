@@ -344,8 +344,10 @@ class Table(unittest.TestCase):
             path = Path(tmp) / "equivalence.csv"
             self.assertEqual(equiv_test.read_table(path), {})
             rows = {0x7100000200: {"address": "0x7100000200", "digest": "bb", "verdict": "fail", "rules": "1",
-                                   "detail": "input 2: another value passed to fn_7100000300"},
-                    0x7100000100: {"address": "0x7100000100", "digest": "aa", "verdict": "proved", "rules": "1", "detail": ""}}
+                                   "detail": "input 2: another value passed to fn_7100000300", "proof": "",
+                                   "crosscheck": ""},
+                    0x7100000100: {"address": "0x7100000100", "digest": "aa", "verdict": "proved", "rules": "1",
+                                   "detail": "", "proof": "walk", "crosscheck": "pass"}}
             equiv_test.write_table(rows, path)
             lines = path.read_text(encoding="utf-8").splitlines()
             self.assertEqual(lines[0], ",".join(equiv_test.FIELDS))
@@ -511,10 +513,16 @@ class Stale(unittest.TestCase):
         self.assertFalse(equiv_test.rules_current({"rules": "11"}, kept))   # (no address: not kept)
         self.assertEqual(equiv_test.read_kept(Path(d) / "missing.csv"), {})
 
-    def test_the_tracked_allowlist_is_empty_since_rules_13(self):
+    def test_the_tracked_allowlist_holds_only_rows_of_the_previous_rules(self):
         # (12 -> 13 changed every function's facts, R2-1 and R2-21: no row of an older rules number stays current;
-        # 0x7100000d40 was kept under 11 until then)
-        self.assertEqual(equiv_test.rules_kept(), {})
+        # 0x7100000d40 was kept under 11 until then. 13 -> 14 (R2-16, R2-17) carried the rows it cannot change,
+        # written by --carry --write: never one that rested on the small-body exception)
+        kept = equiv_test.rules_kept()
+        self.assertLessEqual(set(kept), {str(equiv_test.RULES - 1)})
+        table = equiv_test.read_table()
+        for a in kept.get(str(equiv_test.RULES - 1), ()):
+            self.assertIn(a, table)
+            self.assertTrue(equiv_test.carried(table[a], None), f"{a:#x}")
         self.assertFalse(equiv_test.rules_current({"address": "0x7100000d40", "rules": "11"}))
         self.assertFalse(equiv_test.rules_current({"address": "0x7100000d40", "rules": "12"}))
 
@@ -636,7 +644,7 @@ class Settle(unittest.TestCase):
                     for a, v in ((0x7100000100, "pass"), (0x7100000200, "inconclusive"), (0x7100000300, "pass"))}
             equiv_test.write_table(rows, path)
             out = [{"file": "src/a.cpp", "address": "0x7100000100", "digest": "dd", "verdict": "proved",
-                    "detail": "walk: ..."},
+                    "detail": "walk: ...", "rules": equiv_test.RULES, "proof": "walk", "crosscheck": "pass"},
                    {"file": "src/a.cpp", "address": "0x7100000300", "digest": "ee", "verdict": "not registers",
                     "detail": "the difference is calls: not judged"}]
             equiv_test.record(out, path, drop=equiv_test.read_table(path))
@@ -1288,7 +1296,7 @@ class Resume(unittest.TestCase):
 
     def test_resumed_needs_same_code_and_rules(self):
         equiv_test.DONE.clear()
-        equiv_test.DONE[0x10] = {"address": "0x10", "digest": "a1:x", "verdict": "behaves"}
+        equiv_test.DONE[0x10] = {"address": "0x10", "digest": "a1:x", "verdict": "behaves", "rules": equiv_test.RULES}
         equiv_test.DONE[0x20] = {"address": "0x20", "digest": "a1:x", "verdict": "fail",
                                  "rules": equiv_test.RULES - 1}
         self.assertEqual(equiv_test.resumed(0x10, "a1:x")["verdict"], "behaves")
@@ -1407,7 +1415,8 @@ class Limits(unittest.TestCase):
     def test_a_limit_verdict_is_not_written_and_leaves_the_row_it_had(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "equivalence.csv"
-            old = {"address": "0x7100000100", "digest": "aa", "verdict": "behaves", "rules": "11", "detail": "x"}
+            old = {"address": "0x7100000100", "digest": "aa", "verdict": "behaves", "rules": "11", "detail": "x",
+                   "proof": "", "crosscheck": ""}
             equiv_test.write_table({0x7100000100: old}, path)
             out = [equiv_test.limit_verdict({"file": "src/a.cpp", "address": "0x7100000100", "digest": "bb"},
                                             "time", "past 1200 s"),

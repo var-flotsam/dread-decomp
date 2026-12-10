@@ -3,8 +3,14 @@
 
 A `proved`, `tested` or `behaves` row is a claim tools/check.py takes on trust: it checks only the row's rules and
 digest. This tool has tools/equiv_test.py judge the rows again (--rejudge, a dry run: nothing is written) and
-compares each fresh verdict with the committed one. The self-hosted check runs it every night on every claim, and
-on a pull request on the claims the pull request adds or changes (.github/workflows/check-local.yml).
+compares each fresh verdict with the committed one. The self-hosted check (.github/workflows/check-local.yml) runs
+it in two halves, each switched on by its own repository variable (the second review's R2-4, 2026-12-10):
+  - a pull request (SELF_HOSTED_EQUIV_PR): the claims it adds or changes, at most CAP; and when it changes a proof
+    tool, SAMPLE more of the claims it did not change, by a seed (its head commit), so that a tool change is tried
+    on rows it did not touch without judging the whole table inside a pull request's check;
+  - nightly (SELF_HOSTED_EQUIV_NIGHTLY): one part in ROTATION of the claims, by the sha256 of the address and the
+    day (rotation()), so every row is judged once a week at a seventh of a full pass's cost.
+A full pass is by hand: workflow_dispatch with `rejudge` ticked.
 
 The order of verdicts: proved > tested = behaves > inconclusive > fail (`contradiction`, `not registers` and any
 other word rank with fail). `proved` with "cross-check not completed" in its detail is `proved`: the proof is what
@@ -24,7 +30,8 @@ What reaches the log: addresses, source paths, verdict words and counts. equiv_t
 details may quote values the emulator saw, goes to files under --work (build/, never uploaded).
 
   changed    the claim rows a pull request adds or changes (BASE and HEAD tables), at most --cap of them: past the
-             cap, a deterministic sample (ordered by the sha256 of the address), the rest left to the nightly
+             cap, a deterministic sample (ordered by the sha256 of the address); with --tools-changed, --sample more
+             of the unchanged claims, seeded by --seed
   compare    fresh verdicts (equiv_test.py --json files or their .jsonl companions) against the table
   run        pass 1 (sequential --shard parts, one equiv_test.py process at a time), compare, pass 2 with twice the
              budget for the rows not reproduced, the final comparison; exit 1 on a disagreement
@@ -32,7 +39,9 @@ details may quote values the emulator saw, goes to files under --work (build/, n
 Usage:
   python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out build/equiv-ci/rows.txt
   python tools/equiv_audit.py compare --json build/v3/rj_1.json --shard 1/4    # a dry --rejudge --shard 1/4 run
-  python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-nightly    # every claim (nightly)
+  python tools/equiv_audit.py changed --base B.csv --head data/equivalence.csv --tools-changed --seed SHA --out R.txt
+  python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
+  python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
   python tools/equiv_audit.py run --version 2.1.0 --only @build/equiv-ci/rows.txt --work build/equiv-ci   # a PR's
 """
 
@@ -51,7 +60,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "data" / "equivalence.csv"
 CLAIMS = ("proved", "tested", "behaves")
 RANK = {"proved": 3, "tested": 2, "behaves": 2, "inconclusive": 1, "fail": 0}
-CAP = 40              # the rows a pull request's run judges at most
+CAP = 40              # the rows a pull request's run judges at most, of those it adds or changes
+SAMPLE = 12           # unchanged rows a pull request that changes a proof tool judges as well (unchanged_sample())
 BUDGET = 60.0         # equiv_test.py's default --budget, seconds per function
 
 
@@ -158,6 +168,37 @@ def changed(base: dict[int, dict], head: dict[int, dict], cap: int = CAP) -> tup
     return sorted(sample), len(rows)
 
 
+def unchanged_sample(head: dict[int, dict], base: dict[int, dict], n: int, seed: str) -> list[int]:
+    """`n` claim rows of `head` that `base` holds alike, chosen by the sha256 of the seed and the address: for a pull
+    request that changes a proof tool, which may change any row's verdict without changing the row, a bounded sample
+    of the rows it did not change, beside those it did (2026-12-10, the second review's R2-4: never the whole table
+    inside a pull request's check). The seed is the pull request's head commit, so each push samples anew."""
+    rows = [a for a, r in head.items() if r["verdict"] in CLAIMS and base.get(a) == r]
+    return sorted(sorted(rows, key=lambda a: hashlib.sha256(f"{seed}:{a:#x}".encode()).hexdigest())[:n])
+
+
+ROTATION = 7   # the nightly half judges one part in ROTATION of the claims (a night's part; every row once a week)
+
+
+def rotation_part(address: int, parts: int = ROTATION) -> int:
+    """The part (0 .. parts-1) of the nightly rotation a row belongs to, by the sha256 of its address: fixed, so
+    every row is judged once in `parts` nights."""
+    return int(hashlib.sha256(f"{address:#x}".encode()).hexdigest(), 16) % parts
+
+
+def todays_part(parts: int = ROTATION, day: int | None = None) -> int:
+    """The part of the rotation the night of `day` (a proleptic Gregorian ordinal, UTC; today's by default) judges."""
+    import datetime
+    if day is None:
+        day = datetime.datetime.now(datetime.timezone.utc).date().toordinal()
+    return day % parts
+
+
+def rotation(table: dict[int, dict], part: int, parts: int = ROTATION) -> set[int]:
+    """The claim rows of `table` in the rotation's part `part`."""
+    return {a for a, r in table.items() if r["verdict"] in CLAIMS and rotation_part(a, parts) == part}
+
+
 def write_addresses(path: Path, addresses: list[int]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(f"{a:#x}\n" for a in addresses), encoding="utf-8")
@@ -259,6 +300,11 @@ def main() -> int:
     c.add_argument("--head", type=Path, default=TABLE)
     c.add_argument("--cap", type=int, default=CAP)
     c.add_argument("--out", type=Path, help="write the addresses here, one per line")
+    c.add_argument("--tools-changed", action="store_true",
+                   help="the pull request changes a proof tool: add a sample of the claim rows it did not change "
+                        "(--sample, seeded by --seed)")
+    c.add_argument("--sample", type=int, default=SAMPLE, help=f"rows of that sample (default {SAMPLE})")
+    c.add_argument("--seed", default="", help="the sample's seed (the pull request's head commit)")
     m = sub.add_parser("compare", help="fresh verdicts against the table")
     m.add_argument("--json", type=Path, nargs="+", required=True, help="equiv_test.py --json files (or .jsonl)")
     m.add_argument("--table", type=Path, default=TABLE)
@@ -270,17 +316,27 @@ def main() -> int:
     r.add_argument("--version", required=True)
     r.add_argument("--table", type=Path, default=TABLE)
     r.add_argument("--only", nargs="+", metavar="ADDR", help="these rows only (0x... or @FILE); default every claim")
+    r.add_argument("--rotate", type=int, metavar="N",
+                   help="only tonight's part of N (rotation_part(): every row once in N nights; the nightly half "
+                        "uses 7)")
+    r.add_argument("--day", type=int, help=argparse.SUPPRESS)   # (a test's: the day --rotate takes, as an ordinal)
     r.add_argument("--shards", type=int, default=1, help="pass 1 in this many sequential parts (memory)")
     r.add_argument("--work", type=Path, default=ROOT / "build" / "equiv-audit")
     r.add_argument("--budget", type=float, default=BUDGET)
     args = ap.parse_args()
     if args.cmd == "changed":
-        rows, n = changed(read_table(args.base), read_table(args.head), args.cap)
+        base, head = read_table(args.base), read_table(args.head)
+        rows, n = changed(base, head, args.cap)
         if n > len(rows):
-            print(f"equiv_audit: {n} claim rows added or changed; judging a sample of {len(rows)} (the nightly "
-                  f"re-judge covers every row)")
+            print(f"equiv_audit: {n} claim rows added or changed; judging a sample of {len(rows)}")
         else:
             print(f"equiv_audit: {n} claim rows added or changed")
+        if args.tools_changed:
+            if not args.seed:
+                ap.error("--tools-changed needs --seed")
+            more = unchanged_sample(head, base, args.sample, args.seed)
+            print(f"equiv_audit: a proof tool changed: {len(more)} unchanged claim rows sampled as well")
+            rows = sorted(set(rows) | set(more))
         if args.out:
             write_addresses(args.out, rows)
         print(" ".join(f"{a:#x}" for a in rows))
@@ -292,6 +348,12 @@ def main() -> int:
     if args.shards < 1:
         ap.error("--shards: at least 1")
     only = read_addresses(args.only) if args.only else None
+    if args.rotate is not None:
+        if args.rotate < 1 or args.only:
+            ap.error("--rotate N: N at least 1, and not with --only")
+        part = todays_part(args.rotate, args.day)
+        only = rotation(read_table(args.table), part, args.rotate)
+        print(f"equiv_audit: part {part + 1} of {args.rotate} of the rotation: {len(only)} claims")
     return 1 if run(args.version, args.table, only, args.shards, args.work.resolve(), args.budget) else 0
 
 
