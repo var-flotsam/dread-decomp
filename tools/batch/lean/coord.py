@@ -47,10 +47,17 @@ one function per worker cost about 736,000 tokens a match in the pilot of 2026-1
 
 Model and budget per job (prepare.py --model/--budget replaces the first three with one job per function):
   small (<= 600 B), first pass        sonnet, 2 attempts
-  large (> 600 B),  first pass        opus,   3 attempts
-  a sonnet non-match with best >= 75  one opus retry from its draft, 2 attempts
+  large (> 600 B),  first pass        sonnet, 3 attempts
+  a sonnet non-match that came close one opus retry from its draft, 2 attempts; close is a best of at least
+                                      `retry_at` (config.json, prepare.py --retry-at; 75 by default), a prior
+                                      run's function included. The best is the kit's own count, the highest
+                                      of try.py's graded runs (`graded`), not the worker's reported `best`;
+                                      a job try.py counted nothing for gets no retry
   a registers-only result             no further model attempt: the permuter and the machine test take it
                                       from there (CLAUDE.md, "Completion", tier 2)
+The cheaper model goes first and the stronger one only on an answer that came close (#1184): until then a large
+function's first pass was Opus, and most runs since 2026-12-07 were one Opus job per function (--model opus),
+so Opus paid for every function that came nowhere near.
 
 The budget is a cap, not advice: wave writes it into the job's queue entry, and try.py counts the graded runs
 against it, shows the worker how many are left after each one and stops grading when they are spent. record
@@ -80,7 +87,7 @@ ROOT = KIT.parents[2]
 OUT = ROOT / "build" / "lean"
 Q = OUT / "queue.json"
 PY = sys.executable
-RETRY_AT = 75
+RETRY_AT = 75           # a sonnet best at least this gets one opus retry (config.json `retry_at` overrides)
 MAX_REQUEUES = 1         # recover: times a job its worker never graded goes back in the queue
 VERSION = "2.1.0"
 STOP_USD_PER_KB = 5.00   # the default line, API-equivalent dollars per matched KB (module docstring)
@@ -109,16 +116,23 @@ def plan(e, cfg=None):
     if cfg.get("model"):  # one model, one job per function (prepare.py --model)
         return None if e["attempts"] else (cfg["model"], cfg.get("budget", 3))
     if not e["attempts"]:
-        if e["prior"]:
-            return "sonnet", 2
-        return ("sonnet", 2) if e["tier"] == "small" else ("opus", 3)
+        return ("sonnet", 2) if e["prior"] or e["tier"] == "small" else ("sonnet", 3)
     last = e["attempts"][-1]
     if last["outcome"] in STATUS:
         return None
-    if (len(e["attempts"]) == 1 and last["model"] == "sonnet" and not e["prior"]
-            and (last.get("best") or 0) >= RETRY_AT):
+    best = counted_best(last)
+    if (len(e["attempts"]) == 1 and last["model"] == "sonnet" and best is not None
+            and best >= float(cfg.get("retry_at", RETRY_AT))):
         return "opus", 2
     return None
+
+
+def counted_best(job):
+    """The best score of a closed job as the kit counted it: the highest of try.py's graded runs (`graded`, folded
+    in by fold()), or None when try.py counted none. The worker's own `best` is not read: the retry is bought on
+    the kit's figure, never on the worker's word."""
+    scores = job.get("graded") or []
+    return max(float(s) for s in scores) if scores else None
 
 
 def ordinal(n):
@@ -205,6 +219,8 @@ def fold(e, r, state=None):
         r["graded"] = [g["score"] for g in state["graded"]]
         r["matched_on"] = next((i for i, g in enumerate(state["graded"], 1) if g["match"]), None)
         r["budget"] = state["budget"]
+        if state.get("ended_early"):
+            r["ended_early"] = state["ended_early"]   # try.py's early stop (config.json `early_stop`)
     e["attempts"].append(r)
     e["status"] = "queued" if plan(e) else STATUS.get(r.get("outcome"), "failed")
 
@@ -602,6 +618,10 @@ def attempt_stats(q):
     out = {"matched_on_attempt": shown,
            "graded_attempts": sum(len(a["graded"]) for a in jobs),
            "references": {f"{k}/{s}": c for (k, s), c in sorted(refs.items())}}
+    early = [a for a in jobs if a.get("ended_early")]
+    if early:   # jobs try.py ended under the run's early-stop line, and the attempts their budgets had left
+        out["ended_early"] = {"jobs": len(early),
+                              "attempts_not_spent": sum(max(0, a.get("budget", 0) - len(a["graded"])) for a in early)}
     # a text the worker left ungraded once its budget was spent, which filing graded as a match: on its own line,
     # never inside the counts above (it is a draft until drafts.py promote lands it)
     late = [f"0x{e['addr']}" for e in q if usage.status_of(e) == "matched" and e["status"] != "matched"]
