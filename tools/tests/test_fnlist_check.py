@@ -90,11 +90,27 @@ class AgainstBase(unittest.TestCase):
         self.assertEqual((len(ok), bad), (1, []))
 
     def test_generator_inputs(self):
-        for p in ("tools/gen_functions_csv.py", "data/library_symbols.csv", "tools/recon/eh_frame.py",
-                  "tools/ghidra/analyze.py", "tools/dread/library.py"):
-            self.assertTrue(fc.GENERATOR_INPUTS.search(p), p)
-        for p in ("data/functions/main_00.csv", "tools/check.py", "data/names.csv", "src/foo.cpp"):
-            self.assertFalse(fc.GENERATOR_INPUTS.search(p), p)
+        # exact paths (the set itself is derived in tools/tests/test_decomp_paths.py); export scripts that write
+        # untracked files under build/ waive nothing
+        for p in ("tools/gen_functions_csv.py", "data/library_symbols.csv", "tools/dread/library.py",
+                  "data/names.csv", "tools/recon/reflection.py"):
+            self.assertEqual(fc.generator_inputs([p]), [p])
+        for p in ("data/functions/main_00.csv", "tools/check.py", "src/foo.cpp", "tools/recon/eh_frame.py",
+                  "tools/ghidra/analyze.py", "tools/dread/library.py.orig", "tools/dread/other.py"):
+            self.assertEqual(fc.generator_inputs([p]), [], p)
+
+    def test_a_generator_change_waives_nothing_without_a_regeneration(self):
+        ok, bad = fc.judge([(B + 0x30, "removed")], ["data/library_symbols.csv"], set(), set(), regenerated=False)
+        self.assertEqual((ok, len(bad)), ([], 1))
+        # an allowance row still allows its address
+        ok, bad = fc.judge([(B + 0x30, "removed")], ["data/library_symbols.csv"], set(), {B + 0x30}, regenerated=False)
+        self.assertEqual((len(ok), bad), (1, []))
+
+    def test_only_the_six_status_letters(self):
+        t = table(row(B + 0x30, 4, "X"), row(B + 0x40, 4, "o"), row(B + 0x50, 4, "O "), row(B + 0x60, 4, "W"))
+        got = fc.table_problems(t)
+        self.assertEqual(len(got), 3, got)
+        self.assertTrue(all("not one of O m M W U L" in g for g in got))
 
 
 class AgainstModule(unittest.TestCase):

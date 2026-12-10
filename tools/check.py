@@ -68,11 +68,16 @@ run (tag_conflicts; the identification samples are left out, as for DUPLICATE). 
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).
-The unchecked count is a ratchet (data/reloc_ceiling.csv, tools/dread/reloc_ceiling.py): per hand-written
-function and kind, and for all generated sources together per kind, it may not rise above its ceiling. A rise
-prints `UNCHECKED  <addr>  <name>  <kind> <n> > ceiling <c>: <use> <target>, ...` and fails the run: give each
-target a name that resolves to its address. --update lowers a ceiling when its count falls and never raises one;
---raise-reloc-ceiling <addr> does, for a target that cannot carry an address, with the reason in review.
+The unchecked count is a ratchet (data/reloc_ceiling.csv, tools/dread/reloc_ceiling.py): per function and kind,
+a generated function's under its own `generated:<addr>` row, it may not rise above its ceiling. A rise prints
+`UNCHECKED  <addr>  <name>  <kind> <n> > ceiling <c>: <use> <target>, ...` and fails the run: give each target a
+name that resolves to its address. --update lowers a ceiling when its count falls and never raises one.
+--raise-reloc-ceiling <addr> --reloc-class <class>[,...] --raise-why <text> does (the coordinator, never a worker;
+owner, 2026-12-04 and 2026-12-08), only when every unchecked reference of the function falls in a class
+data/reloc_classes.csv approves and --reloc-class names, and every per-site check it can make passes
+(reloc_ceiling.classify): otherwise it prints `REFUSED  <addr>  <name>: <why>`, raises nothing for that function,
+and fails the run. A raised row records the classes, who (git's user.name), the date and the why in its `reason`
+column; tools/ceiling_check.py prints every raise in the policy job.
 Each mismatch prints one
 line, `RELOC  <addr>  <symbol> -> original <target>  +<offset>  <kind>  <source>`, and
 the function is demoted from O to W (m/M when annotated), so a RELOC line on a
@@ -130,6 +135,8 @@ Usage:
   python tools/check.py --version 2.1.0            # report; exit 1 if an O function regressed or a function is defined in two files
   python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/, lower data/reloc_ceiling.csv,
                                                    # record data/inline_statics.csv
+  python tools/check.py --version 2.1.0 --update --raise-reloc-ceiling 0x71... --reloc-class own-static --raise-why "..."
+                                                   # the coordinator only: raise one function's ceiling, by class
   python tools/check.py --version 2.1.0 --no-reloc # bytes only, as before the relocation check
   python tools/check.py --version 2.1.0 --no-cache # rebuild and rediff every source
   python tools/check.py --compile-only             # compile every source, no dump needed (hosted CI)
@@ -170,7 +177,7 @@ DEFINITION = re.compile(r"^[A-Za-z_][\w:<>,\*& ]*?\b([A-Za-z_][\w:]*)\s*\(")
 # were corrected. Name a directory here only as a temporary measure while a generator is fixed.
 REPORT_ONLY: tuple[str, ...] = ()
 # Bump when the layout of <obj>.inputs.json or <obj>.diff.json changes.
-CACHE_VERSION = 1   # (a change to this file invalidates every <obj>.diff.json already: diff_inputs)
+CACHE_VERSION = 2   # (a change to this file invalidates every <obj>.diff.json already: diff_inputs)
 DIFF_CHUNK = 256  # objects diffed per llvm-cxxfilt call
 
 
@@ -744,6 +751,11 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
             e["unresolved"] = [[use, strip_params(full_names.get(sym, sym))] for sym, use in rep.unresolved]
             # The unresolved references to guards and inline-function statics, verified across the tree in run().
             e["statics"] = [[sym, use, where, strip_params(full_names.get(sym, sym))] for sym, use, where in rep.statics]
+            # What a raise of its ceiling sorts (reloc_ceiling.classify): its unchecked section references, each
+            # marked when it is the function's own read-only section, and whether it registers a destructor.
+            own_rodata = ".rodata." + res.section[len(".text."):] if res.section.startswith(".text.") else None
+            e["sections"] = [[sym, kind, sym == own_rodata] for sym, kind in rep.sections]
+            e["atexit"] = any(r.symbol == "__cxa_atexit" for r in res.relocs.values())
             e["mismatches"] = [dataclasses.asdict(m) for m in rep.mismatches]
             e["reloc_lines"] = [reloc_line(f"{res.address:#x}", m, full_names, src) for m in rep.mismatches]
         out.append(e)
@@ -950,25 +962,45 @@ def stale_notes(statuses: dict[str, str], marked: dict[str, tuple[str, str]]) ->
 
 
 def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], results: dict[str, tuple],
-                      args: argparse.Namespace, failed: bool) -> list[tuple[str, str, int, int]]:
+                      args: argparse.Namespace, failed: bool,
+                      classes_of: dict[str, tuple[Counter, list[str]]] | None = None) -> list[tuple[str, str, int, int]]:
     """Compare the unchecked relocations with data/reloc_ceiling.csv (tools/dread/reloc_ceiling.py): print the
-    counts, one `UNCHECKED` line per scope and kind above its ceiling, and with --update write the lowered ceiling
-    (raised only for --raise-reloc-ceiling's scopes). Returns the rises that fail the run."""
-    committed = reloc_ceiling.read()
+    counts, one `UNCHECKED` line per scope and kind above its ceiling, and with --update write the lowered ceiling,
+    raised only for the --raise-reloc-ceiling scopes whose references all fall in approved classes that
+    --reloc-class names and pass their per-site checks (`classes_of`, scope -> (class -> count, problems):
+    reloc_ceiling.classify); a scope that does not prints `REFUSED` and keeps its rise. Each raised row records its
+    reason. Returns the rises that fail the run."""
+    rows = reloc_ceiling.read_rows()
+    committed = {k: n for k, (n, _r) in rows.items()}
+    reasons = {k: r for k, (_n, r) in rows.items() if r}
     current = dict(unchecked)
-    raise_scopes = set(args.raise_reloc_ceiling or ())
+    classes_of = classes_of or {}
+    raise_scopes, refused = raise_allowed(current, committed, classes_of, args)
+    for scope, why in refused:
+        print(f"REFUSED  {scope}  {results.get(scope_address(scope), (None, '?'))[1]}: its ceiling is not raised: "
+              + "; ".join(why))
     ceiling = committed
     if args.update and not failed:
         ceiling = reloc_ceiling.lowered(current, committed, raise_scopes)
-        if ceiling != committed:
-            reloc_ceiling.write(ceiling)
+        reasons = {k: r for k, r in reasons.items() if k in ceiling}
+        for key, n in ceiling.items():
+            scope = key[0]
+            # raised: lowered() raises only raise_scopes (a split of the pooled row only moves its counts)
+            if n > committed.get(key, 0) and (scope in raise_scopes or scope == reloc_ceiling.GENERATED):
+                found = (sum((classes_of.get(s, (Counter(),))[0] for s, _k in current
+                              if reloc_ceiling.is_generated(s) and s in raise_scopes), Counter())
+                         if scope == reloc_ceiling.GENERATED else classes_of.get(scope, (Counter(),))[0])
+                reasons[key] = reloc_ceiling.raise_reason(found, raised_by(args), time.strftime("%Y-%m-%d"),
+                                                          getattr(args, "raise_why", None) or "")
+        if ceiling != committed or reasons != {k: r for k, (_n, r) in rows.items() if r}:
+            reloc_ceiling.write(ceiling, reasons=reasons)
     elif args.update:
         print("unchecked relocations: a source failed to compile, so data/reloc_ceiling.csv is left as it was")
 
     def total(counts: dict, generated: bool) -> Counter:
         c = Counter()
         for (scope, kind), n in counts.items():
-            if (scope == reloc_ceiling.GENERATED) == generated:
+            if reloc_ceiling.is_generated(scope) == generated:
                 c[kind] += n
         return c
 
@@ -980,9 +1012,10 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
           f"generated {sum(total(ceiling, True).values())}")
     rises = reloc_ceiling.rises(current, ceiling)
     for scope, kind, n, limit in rises:
-        if scope == reloc_ceiling.GENERATED:
-            print(f"UNCHECKED  generated  {kind} {n} > ceiling {limit}: a generator now emits references check.py "
-                  "cannot compare (fix the generator)")
+        if reloc_ceiling.is_generated(scope):
+            name = "" if scope == reloc_ceiling.GENERATED else f"  {results.get(scope_address(scope), (None, '?'))[1]}"
+            print(f"UNCHECKED  {scope}{name}  {kind} {n} > ceiling {limit}: a generator now emits references "
+                  "check.py cannot compare (fix the generator)")
             continue
         what = ""
         if kind == "unresolved":
@@ -995,11 +1028,21 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
               "name that resolves to its address: fn_<addr>/g_unk_<addr>, a function name unique in data/functions/ "
               "(tools/rename.py), a global in data/global_names.csv (tools/rename_global.py), or a declaration "
               "under include/ that names its address. A target that cannot carry an address and that check.py does "
-              "not verify itself (a function's own local static and its guard; an inline function's static whose "
-              "address could not be verified, see the STATIC lines) is allowed only by raising that one function's "
-              "ceiling, with the reason in the pull request:")
-        for scope in sorted({s for s, _k, _n, _c in rises if s != reloc_ceiling.GENERATED}, key=lambda s: int(s, 16)):
-            print(f"  python tools/check.py --version {args.version} --update --raise-reloc-ceiling {scope}")
+              "not verify itself is allowed only by the coordinator raising that one function's ceiling, and only "
+              "for the classes data/reloc_classes.csv approves (the owner's standing approvals of 2026-12-04 and "
+              "2026-12-08), with each reference's evidence in the pull request. The classes of each function's "
+              "unchecked references, and the command when every class is approved:")
+        table = reloc_ceiling.read_classes()
+        for scope in sorted({s for s, _k, _n, _c in rises if not reloc_ceiling.is_generated(s)},
+                            key=lambda s: int(s, 16)):
+            found, problems = classes_of.get(scope, (Counter(), []))
+            listed = ", ".join(f"{c} {n}" for c, n in sorted(found.items())) or "not sorted"
+            why = reloc_ceiling.refusals(found, problems, set(found), table)
+            if why or not found:
+                print(f"  {scope}: {listed}; not allowed: " + ("; ".join(why) or "no classes known"))
+            else:
+                print(f"  {scope}: {listed}: python tools/check.py --version {args.version} --update "
+                      f"--raise-reloc-ceiling {scope} --reloc-class {','.join(sorted(found))} --raise-why \"<why>\"")
     lower = reloc_ceiling.falls(current, ceiling)
     if lower:
         print(f"{len(lower)} ceilings of data/reloc_ceiling.csv are above their counts: `check.py --update` lowers "
@@ -1007,6 +1050,55 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
     elif args.update and ceiling != committed:
         print("data/reloc_ceiling.csv written")
     return rises
+
+
+def scope_address(scope: str) -> str:
+    """The function address of a ceiling scope (`0x71...` or `generated:0x71...`), the key of run()'s results."""
+    return scope[len(reloc_ceiling.GENERATED_PREFIX):] if scope.startswith(reloc_ceiling.GENERATED_PREFIX) else scope
+
+
+def raised_by(args: argparse.Namespace) -> str:
+    """Who raises a ceiling: --raised-by, else git's user.name in this checkout."""
+    given = (getattr(args, "raised_by", None) or "").strip()
+    if given:
+        return given
+    try:
+        return subprocess.run(["git", "config", "user.name"], cwd=ROOT, capture_output=True, text=True,
+                              check=False).stdout.strip() or "unknown"
+    except OSError:
+        return "unknown"
+
+
+def raise_allowed(current: dict, committed: dict, classes_of: dict[str, tuple[Counter, list[str]]],
+                  args: argparse.Namespace) -> tuple[set[str], list[tuple[str, list[str]]]]:
+    """(scopes whose ceiling --raise-reloc-ceiling may raise, [(scope, why refused)]). The scopes asked for (`all`:
+    every scope; `generated`: every generated function's) that have a count above their ceiling are each sorted
+    (classes_of) and judged (reloc_ceiling.refusals) against data/reloc_classes.csv and --reloc-class. While the
+    file pools generated sources, the pool is raised only when no generated scope is refused."""
+    asked = set(getattr(args, "raise_reloc_ceiling", None) or ())
+    if not asked:
+        return set(), []
+    rising = {s for s, _k, _n, _c in reloc_ceiling.rises(current, committed)}
+    if reloc_ceiling.GENERATED in rising:   # the pooled row rose: its functions are judged one by one
+        rising |= {s for s, _k in current if reloc_ceiling.is_generated(s)}
+    targets = {s for s in rising if s != reloc_ceiling.GENERATED and (
+        "all" in asked or s in asked or (reloc_ceiling.GENERATED in asked and reloc_ceiling.is_generated(s)))}
+    table = reloc_ceiling.read_classes()
+    named = set(getattr(args, "reloc_class", None) or ())
+    allowed, refused = set(), []
+    for scope in sorted(targets):
+        found, problems = classes_of.get(scope, (Counter(), []))
+        why = reloc_ceiling.refusals(found, problems, named, table)
+        if not found:
+            why = why or ["its references were not sorted (no matching definition in this run)"]
+        if why:
+            refused.append((scope, why))
+        else:
+            allowed.add(scope)
+    if any(s == reloc_ceiling.GENERATED for s, _k in committed) and any(
+            reloc_ceiling.is_generated(s) for s, _w in refused):
+        allowed = {s for s in allowed if not reloc_ceiling.is_generated(s)}
+    return allowed, refused
 
 
 def static_uses(entries) -> list[inline_statics.Use]:
@@ -1100,16 +1192,28 @@ def report_owned(problems: list[inline_statics.Problem], verified: dict[str, int
 
 
 def raise_scopes(text: str) -> list[str]:
-    """--raise-reloc-ceiling's value: comma-separated function addresses, `generated` or `all`."""
+    """--raise-reloc-ceiling's value: comma-separated function addresses (`generated:<addr>` for a generated
+    function's), `generated` (every generated function's) or `all`."""
     out = []
     for s in filter(None, (s.strip() for s in text.split(","))):
         if s in ("all", reloc_ceiling.GENERATED):
             out.append(s)
             continue
+        prefix = reloc_ceiling.GENERATED_PREFIX if s.startswith(reloc_ceiling.GENERATED_PREFIX) else ""
         try:
-            out.append(f"{int(s, 16):#x}")
+            out.append(f"{prefix}{int(s[len(prefix):], 16):#x}")
         except ValueError:
-            raise argparse.ArgumentTypeError(f"{s!r} is not a function address, `generated` or `all`")
+            raise argparse.ArgumentTypeError(f"{s!r} is not a function address, `generated:<addr>`, `generated` "
+                                             "or `all`")
+    return out
+
+
+def reloc_classes_arg(text: str) -> list[str]:
+    """--reloc-class's value: comma-separated classes of tools/dread/reloc_ceiling.py."""
+    out = [c.strip() for c in text.split(",") if c.strip()]
+    bad = [c for c in out if c not in reloc_ceiling.CLASSES]
+    if bad:
+        raise argparse.ArgumentTypeError(f"{', '.join(bad)}: not a class ({', '.join(reloc_ceiling.CLASSES)})")
     return out
 
 
@@ -1126,14 +1230,26 @@ def main() -> int:
     ap.add_argument("--wait", type=float, default=30, metavar="MINUTES",
                     help="how long to wait for another run that holds build/check/<version>/ (default 30)")
     ap.add_argument("--raise-reloc-ceiling", type=raise_scopes, metavar="SCOPE[,SCOPE...]",
-                    help="with --update: set these scopes' rows of data/reloc_ceiling.csv to their counts even when "
-                         "that raises them (function addresses, `generated`, or `all`); only for a target that "
-                         "cannot carry an address, with the reason in the pull request")
+                    help="with --update, --reloc-class and --raise-why (the coordinator only): set these scopes' rows "
+                         "of data/reloc_ceiling.csv to their counts even when that raises them (function addresses, "
+                         "`generated:<addr>`, `generated`, or `all`), each only when every unchecked reference falls "
+                         "in a class data/reloc_classes.csv approves and --reloc-class names")
+    ap.add_argument("--reloc-class", type=reloc_classes_arg, metavar="CLASS[,CLASS...]",
+                    help="with --raise-reloc-ceiling: the classes of the references the raise allows "
+                         f"({', '.join(reloc_ceiling.CLASSES)}; tools/dread/reloc_ceiling.py)")
+    ap.add_argument("--raise-why", metavar="TEXT",
+                    help="with --raise-reloc-ceiling: why, written into each raised row's reason (the pull request, "
+                         "the evidence)")
+    ap.add_argument("--raised-by", metavar="NAME", help="with --raise-reloc-ceiling: who (default: git's user.name)")
     args = ap.parse_args()
     if not args.compile_only and not args.version:
         ap.error("--version is required unless --compile-only")
     if args.raise_reloc_ceiling and not args.update:
         ap.error("--raise-reloc-ceiling needs --update")
+    if args.raise_reloc_ceiling and not (args.reloc_class and (args.raise_why or "").strip()):
+        ap.error("--raise-reloc-ceiling needs --reloc-class (the classes it allows) and --raise-why (the reason)")
+    if (args.reloc_class or args.raise_why or args.raised_by) and not args.raise_reloc_ceiling:
+        ap.error("--reloc-class, --raise-why and --raised-by go with --raise-reloc-ceiling")
     try:
         with runlock.RunLock(cache_dir(args.version or "compile-only"), "check.py", wait=max(0.0, args.wait) * 60,
                              worktree=ROOT):
@@ -1189,6 +1305,9 @@ def run(args: argparse.Namespace) -> int:
         statics_uses, statics_recorded, original.region, named, update=args.update and not failed)
     # The statics of matched functions, checked against what their function encodes (inline_statics.owned).
     owned_ok, owned_problems = inline_statics.verify_owned(owned_found, original.region, named, statics_uses)
+    static_reason = {p.symbol: p.reason for p in statics_problems}   # why each unverified one is (classify)
+    owned_reason = {p.symbol: p.reason for p in owned_problems}
+    classes_of: dict[str, tuple[Counter, list[str]]] = {}   # scope -> (class -> count, per-site problems)
     where: dict[str, list[tuple[Path, str]]] = {}  # address -> (object, symbol) of every definition
     note_of: dict[str, str] = {}  # address of a NON_MATCHING(minor) function -> its note
     functional: set[str] = set()  # addresses of NON_MATCHING(functional) functions
@@ -1212,6 +1331,16 @@ def run(args: argparse.Namespace) -> int:
                     unchecked[(scope, kind)] += n
                 if not generated and unresolved_e:
                     unresolved_of.setdefault(scope, []).extend(f"{use} {name}" for use, name in unresolved_e)
+                if unchecked_e:   # what a raise of this scope's ceiling would allow (reloc_ceiling.classify)
+                    found, problems = reloc_ceiling.classify(
+                        unchecked_e, unresolved_e,
+                        [(s, u, n, static_reason.get(s, "")) for s, u, _w, n in e.get("statics", [])
+                         if s not in statics_ok],
+                        [(k, u, n, owned_reason.get(k, "")) for k, u, _w, n in e.get("owned", []) if k not in owned_ok],
+                        {k for k, *_ in e.get("owned", [])}, e.get("sections", []), e.get("atexit", False))
+                    mine = classes_of.setdefault(scope, (Counter(), []))
+                    mine[0].update(found)
+                    mine[1].extend(problems)
                 if e["mismatches"]:
                     if report_only:
                         report_only_addrs.add(addr)
@@ -1276,7 +1405,7 @@ def run(args: argparse.Namespace) -> int:
             print(f"STATIC  {addr}  {name}: its own function names it at {named}; the original has one object "
                   "at each, so the source needs two")
         static_failures += len(split_statics)
-    rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed)
+    rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed, classes_of)
     # Parallel workstreams can each define the same function (e.g. a clone and a lifted copy).
     # The Phase 3 identification samples overlap other sources by design and are not counted.
     samples = [ROOT / "src" / d for d in ("compiler_id", "flag_id", "atk_id")]

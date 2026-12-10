@@ -77,12 +77,29 @@ jobs:
       # The function list is the denominator of every progress figure (review of 2026-12-01, V5): against the base,
       # no row may appear, disappear, change size or move into or out of L unless this pull request also changes the
       # list's generator or its tracked inputs (the self-hosted check then regenerates the list), or adds a row per
-      # address to data/function_list_changes.csv. Also the table on its own: order, overlap, file, the L rule.
+      # address to data/function_list_changes.csv. Also the table on its own: order, overlap, file, the L rule, the
+      # six status letters. The generator-input waiver holds only where the self-hosted check runs, a pull request
+      # from this repository (`--regenerated`); a fork's is compared by the maintainer locally (review R2-5).
       - name: Function list (vs base branch)
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: python tools/fnlist_check.py --base "origin/$BASE_REF"
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [ "$SAME_REPO" = true ]; then regen="--regenerated"; else regen=""; fi
+          python tools/fnlist_check.py --base "origin/$BASE_REF" $regen
+      # The ceiling on unchecked relocations (data/reloc_ceiling.csv; the second review's R2-2): every row the pull
+      # request adds or raises against the merge base is printed with its reason; one with no reason, or with a class
+      # the merge base's data/reloc_classes.csv does not approve, fails (tools/ceiling_check.py).
+      - name: Relocation ceiling (vs base branch)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python tools/ceiling_check.py --base "origin/$BASE_REF"
+      # The sampled reads of generated families (data/family_reads.csv; owner, 2026-12-09, R2-6): verdicts,
+      # counts that agree with them, one pending draw per family, no seed drawn twice (tools/family_read.py).
+      - name: Family reads
+        run: python tools/family_read.py check
       # The name map (data/names.csv, tools/rename.py): valid rows, carried by data/functions/, and no
       # hand-written code still using a renamed function's fn_<addr> placeholder.
       - name: Name map

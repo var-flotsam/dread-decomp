@@ -884,10 +884,12 @@ class Counted(unittest.TestCase):
             progress.print_names(n, q, {"bytes": 800, "functions": 100})
         text = out.getvalue()
         self.assertIn("sub-family `reflection-declared` (class declared to its source, no function registration, no "
-                      "placeholder in reach; matching): read and passed (2026-11-29, a sample of 20), counted | 4 | "
+                      "placeholder in reach; matching): read and passed (1 read, last 2026-11-29: 0 of 20 failed; "
+                      "one-sided 95% upper bound (Clopper-Pearson) 13.9%, passing at most 15%), counted | 4 | "
                       "0.00 MB | 4.00% |", text)
         self.assertIn("sub-family `reflection-open`", text)
-        self.assertIn("read and failed (2026-11-29, a sample of 20), not counted | 13 |", text)
+        self.assertIn("read and failed (1 read, last 2026-11-29: an unrecorded number of 20 failed; one-sided 95% "
+                      "upper bound (Clopper-Pearson) 100.0%, passing at most 15%), not counted | 13 |", text)
         self.assertIn("matching): not read, not counted | 3 |", text)
         self.assertNotIn("Generated `src/reflection/`, clean, not yet read", text)
         self.assertNotIn("Generated, read and failed: `reflection", text)   # each is in its sub-family's row

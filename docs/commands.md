@@ -377,6 +377,7 @@ Build every source in src/ with the project toolchain and check it against the o
 ```sh
 python tools/check.py --version 2.1.0            # report; exit 1 if an O function regressed or a function is defined in two files
 python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/, lower data/reloc_ceiling.csv,
+python tools/check.py --version 2.1.0 --update --raise-reloc-ceiling 0x71... --reloc-class own-static --raise-why "..."
 python tools/check.py --version 2.1.0 --no-reloc # bytes only, as before the relocation check
 python tools/check.py --version 2.1.0 --no-cache # rebuild and rediff every source
 python tools/check.py --compile-only             # compile every source, no dump needed (hosted CI)
@@ -465,9 +466,19 @@ python tools/lost_matches.py --base REF --head REF            # two commits, e.g
 Check the function list (data/functions/main_XX.csv), the denominator of every progress figure.
 
 ```sh
-python tools/fnlist_check.py --base origin/main               # working tree vs the base (CI, policy job)
+python tools/fnlist_check.py --base origin/main               # working tree vs the merge base
+python tools/fnlist_check.py --base origin/main --regenerated # the policy job, for this repository's PRs
 python tools/fnlist_check.py --base REF --head REF            # two commits
 python tools/fnlist_check.py --version 2.1.0 [--derived]      # against the dump (CI, self-hosted check job)
+```
+
+### `tools/ceiling_check.py`
+
+Compare data/reloc_ceiling.csv with the merge base: every raised or added row printed, with its reason.
+
+```sh
+python tools/ceiling_check.py --base origin/main      # the working tree against the merge base
+python tools/ceiling_check.py --base REF --head REF   # two commits
 ```
 
 ### `tools/name_check.py`
@@ -678,6 +689,17 @@ python tools/refl_families.py [--version 2.1.0]                      # the sub-f
 python tools/refl_families.py --census                               # placeholders in reach, by how far
 python tools/refl_families.py --why <file.cpp> <function name>       # one function's sub-family and why
 python tools/refl_families.py --sample reflection-declared --seed N [--count 20]   # a read's sample
+```
+
+### `tools/family_read.py`
+
+Draw, record and check the sampled reads of generated families (data/family_reads.csv).
+
+```sh
+python tools/family_read.py draw reflection-declared [--count 20] [--version 2.1.0] [--json PATH]
+python tools/family_read.py record reflection-declared --failed 0 --reader "independent subagent" --notes "..."
+python tools/family_read.py check
+python tools/family_read.py status
 ```
 
 ### `tools/dashboard_export.py`

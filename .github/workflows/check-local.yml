@@ -139,7 +139,7 @@ env:
   # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
   # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_functions_csv|fnlist_check)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_functions_csv|fnlist_check)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
   # Changed paths that also run the result-used check (tools/abi_facts.py --check-result-used, about six minutes):
   # the modules its analysis runs. Its answer depends only on the original, the Ghidra export and these tools, never on
   # src/, so a pull request that matches functions does not pay for it. data/functions/ is left out on purpose (every
@@ -149,18 +149,21 @@ env:
   ABI_PATHS: >-
     ^tools/(abi_facts|asmdiff|callgraph|equiv_test|vtables|hostenv|nso|nso2elf)\.py$|^tools/recon/image\.py$|^tools/dread/(__init__|capstone_pin|functions|global_names|names|paths|renaming|runlock)\.py$|^\.github/workflows/check-local\.yml$
   # Changed paths that also regenerate the function list and compare it (tools/fnlist_check.py --derived, about two
-  # minutes): the generator, the modules it loads, and the tracked files that decide a row's address, size or L flag.
-  # data/functions/ is left out on purpose, as for ABI_PATHS: every check run checks it against the dump in seconds
-  # (tools/fnlist_check.py --version), and the nightly run, which always regenerates, catches the rest.
-  # tools/tests/test_decomp_paths.py fails when a module either mode loads at load time is missing here or from
-  # DECOMP_PATHS. One line, as above.
+  # minutes): exactly the generator's inputs (tools/fnlist_check.py's GENERATOR_INPUTS: the generator, the modules it
+  # loads, the data files they name), the modules the check loads, data/function_list_changes.csv and this file. The
+  # hosted function-list check waives a denominator change for a change to a generator input because this step then
+  # regenerates the list, so the two lists are one (review R2-5): tools/tests/test_decomp_paths.py fails when the
+  # tracked files this matches differ from that set, or when one is missing from DECOMP_PATHS. data/functions/ is
+  # left out on purpose, as for ABI_PATHS: every check run checks it against the dump in seconds
+  # (tools/fnlist_check.py --version), and the nightly run, which always regenerates, catches the rest. One line,
+  # as above.
   # Changed paths that make a pull request's verdict re-judge also take a sample of the claim rows it did not change
   # (see the header): the proofs, the emulator test and what feeds them. tools/tests/test_workflow_triggers.py
   # fails when one of the proof modules is missing. One line, as above.
   EQUIV_TOOLS: >-
     ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names)\.py$|^data/equivalence_kept\.csv$
   FNLIST_PATHS: >-
-    ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/|^data/(library_symbols|function_list_changes)\.csv$|^\.github/workflows/check-local\.yml$
+    ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/(__init__|functions|library|names|paths)\.py$|^data/(library_symbols|function_list_changes|names|tu_map)\.csv$|^\.github/workflows/check-local\.yml$
 
 jobs:
   changes:

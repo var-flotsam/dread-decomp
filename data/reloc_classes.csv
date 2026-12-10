@@ -1,0 +1,8 @@
+class,approved,decided,what
+inline-static,yes,2026-12-04,"a guard or function-local static of an inline helper whose address check.py could not verify (shared, a named global's, one user); refused where it is not in writable data or a guard is not after its variable"
+own-table,yes,2026-12-04 2026-12-08,"the function's own switch jump table check.py does not decode (2026-12-04), or its own switch value lookup table (2026-12-08), in its own read-only section; the original's table compared by hand: the same bytes over the whole table, every entry inside the function, no other function reaching it"
+own-static,yes,2026-12-08,"the function's own local static or its guard at the address its own matched code encodes; refused where the address is shared, a named global's or not in writable data, or a guard is named without its static"
+inline-static-dtor,no,2026-12-08,"an inline helper's static in a function that registers a destructor (calls __cxa_atexit), as the string-id table helper's static: kept for the owner on 2026-12-08"
+template-call,no,2026-12-08,"a call to a template instance that resolves to no address: kept for the owner on 2026-12-08"
+destructor,no,,"a destructor that resolves to no address"
+other,no,,"anything else: a callee, global or vtable that resolves to no address, a section reference outside the function's own read-only data, an unpaired GOT reference, a conditional branch"
