@@ -58,7 +58,8 @@ class TableLock(unittest.TestCase):
         def spy(rows, path=equiv_test.TABLE):
             seen.append(self.lockfile().exists())
             real(rows, path)
-        out = [{"file": "src/x.cpp", "address": "0x7100000200", "digest": "e", "verdict": "proved", "detail": ""}]
+        out = [{"file": "src/x.cpp", "address": "0x7100000200", "digest": "e", "verdict": "proved", "detail": "",
+                "rules": equiv_test.RULES, "proof": "walk", "crosscheck": "pass"}]
         with mock.patch.object(equiv_test, "write_table", spy):
             equiv_test.record(out, self.table)
         self.assertEqual(seen, [True])

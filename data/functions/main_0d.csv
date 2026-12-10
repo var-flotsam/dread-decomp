@@ -1169,7 +1169,7 @@ address,size,name,name_source,subsystem,status
 0x7100d1b894,12,CCharClassModifyBumpedActionTrack::refl_Equals,reflection,game/characters,O
 0x7100d1b8a0,8,CCharClassModifyBumpedActionTrack::refl_Hash,reflection,game/characters,O
 0x7100d1b8a8,28,CCharClassModifyBumpedActionTrack::refl_TypeOf,reflection,game/characters,O
-0x7100d1b8c4,144,CCharClassModifyBumpedActionTrack::refl_Construct,reflection,game/characters,M
+0x7100d1b8c4,144,CCharClassModifyBumpedActionTrack::refl_Construct,reflection,game/characters,U
 0x7100d1b954,172,CCharClassModifyBumpedActionTrack::refl_CopyConstruct,reflection,game/characters,O
 0x7100d1ba00,172,CCharClassModifyBumpedActionTrack::refl_MoveConstruct,reflection,game/characters,O
 0x7100d1baac,12,CCharClassModifyBumpedActionTrack::refl_Destroy,reflection,game/characters,O

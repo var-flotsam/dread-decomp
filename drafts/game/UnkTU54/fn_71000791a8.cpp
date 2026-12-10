@@ -1,5 +1,6 @@
 // Unit 54: the matrix of a transform from its translation, rotation angles and scale (translation
-// times rotation times scale). Names and layouts are placeholders.
+// times rotation times scale). Names and layouts are placeholders. Out of src/ since its verdict under rules 14
+// is no longer `behaves` (R2-17: the body calls Translation and others, helpers of its own file).
 #include <math.h>
 
 #include "base/math/Matrix44.h"

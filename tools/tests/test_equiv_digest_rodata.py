@@ -151,7 +151,7 @@ class RodataDigest(unittest.TestCase):
     def test_the_new_format_has_its_own_prefix(self):
         f = self.lookup(bytes(8))
         self.assertTrue(equiv_test.digest_of(f).startswith(equiv_test.DIGEST + ":"))
-        self.assertEqual(equiv_test.DIGEST, "a2")
+        self.assertEqual(equiv_test.DIGEST, "a3")
         self.assertEqual(equiv_test.digests_of(f), (equiv_test.digest_of(f),))   # only today's format is current
         # with no read-only data the new digest still differs from the old one (another prefix)
         self.assertNotEqual(equiv_test.digest(CODE), equiv_test.code_identity(CODE))

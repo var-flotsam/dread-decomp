@@ -24,9 +24,10 @@ finds a difference. Should the test say `fail` for a proved pair, that is a cont
 nothing is recorded for the function, its row (if any) is removed, the run prints it and exits 1. The
 cross-check is bounded (cross_check(), since RULES 10): past --cross-check-memory GB (default 12) or
 CROSS_CHECK_SLACK times the function's budget, it is stopped and the verdict stays `proved`, its detail saying
-"cross-check not completed (memory limit ...)" or "(time limit ...)". Only a proof grants the tier, so a check
-that could not finish neither grants nor takes it away; one that finishes and finds a difference is still a
-contradiction. A
+"cross-check not completed (memory limit ...)" or "(time limit ...)", and its `crosscheck` column "not completed".
+Only a proof grants the tier, so a check that could not finish neither grants nor takes it away (owner,
+2026-12-09: such a row stands, and tools/progress.py lists it apart); one that finishes and finds a difference is
+still a contradiction. A
 `registers` or `order` pair no proof proves is only TESTED: a pass of the emulator test is `tested`, tier 3 with a
 figure of its own (tools/progress.py), not done. --prove-only runs the two proofs alone and writes nothing (a dry
 run); --symbolic is accepted and does nothing (the proofs run by default since 2026-12-01).
@@ -157,7 +158,8 @@ rejected (a run differed, or a targeted input told it apart) is evidence. One th
 function's own digest, could not be judged (`inconclusive`) or is shown equivalent counts for nothing, and a
 `behaves` needs at least MIN_REJECTED rejected and none surviving (or, for a body too small to make that many
 that build to other code, every one of them rejected and at least MIN_REJECTED_SMALL: Gate.small_body(), said in
-the detail); no body found (in the source; for a template's member, the include/ header that defines it; for an
+the detail; since RULES 14, owner 2026-12-09, only for a function whose file the tool can show holds no other
+code, own_file_helpers(), a structural fail-closed rule, since the gate mutates the body and not such code); no body found (in the source; for a template's member, the include/ header that defines it; for an
 alias of a library template's instance, the libc++ header that defines the template), no mutant made, or too
 few rejected leaves it `inconclusive` and says which. The mutants are taken in mutants()' fixed order, each
 judged with the function's own budget, until MUTANTS are rejected or MUTANT_TRIES built to other code have been
@@ -234,17 +236,27 @@ Usage:
   ... --max-seconds-per-function S --max-memory-mb MB  # judged in a worker process (supervise()): a function past
                        # either is `inconclusive` ("limit: time" or "limit: memory"), never written to the table nor
                        # taken by --resume, and the run goes on with the next one. Default: no limits
+  ... --evidence-from JSON  # fill the proof and crosscheck columns of older proved rows from the run that judged them
+  ... --carry          # after a rise of RULES: which rows under the previous rules stay current (--write: the allowlist)
 data/equivalence.csv has one row per judged function of src/: address, the digest of the code that was judged
 (sha256 of our function's bytes in the object, of what its relocations name, a function data/names.csv
-names spelled as its fn_<addr> placeholder so that a rename leaves the row current, and since 2026-12-03 of the
-read-only data of our object it refers to: digest()), the verdict and the rules' version. A row whose digest is
-not the function's code any more says nothing: `current()` is how a reader of the table tells. A run that rewrites
-the table (--write, --write-from, --prune --write, --restamp --write) holds data/equivalence.csv.lock while it reads,
-changes and writes it (table_lock()); a second writer waits up to 10 minutes, saying who holds it, then exits 3.
+names spelled as its fn_<addr> placeholder so that a rename leaves the row current, since 2026-12-03 of the
+read-only data of our object it refers to, and since 2026-12-10 of the initial bytes of the function-local statics
+it names: digest()), the verdict, the rules' version, the detail shortened, and for a `proved` row which proof holds
+and how its emulator cross-check ended (`proof`, `crosscheck`; R2-18). A row whose digest is not the function's
+code any more says nothing: `current()` is how a reader of the table tells. A run that rewrites the table (--write,
+--write-from, --prune --write, --restamp --write) holds data/equivalence.csv.lock while it reads, changes and writes
+it (table_lock()); a second writer waits up to 10 minutes, saying who holds it, then exits 3. Every entry written
+must carry today's rules number, a `proved` one its proof and its cross-check's outcome, and the output of
+--prove-only is never written (evidence_ok(): --write-from and --resume take nothing else).
 
-The committed verdicts are judged again, not taken on trust (since 2026-12-03, the review's V3): every night the
-self-hosted check re-judges every `proved`, `tested` and `behaves` row, and a pull request's run the rows it adds
-or changes (tools/equiv_audit.py, which also says when a fresh verdict counts as a disagreement).
+Since 2026-12-10 (RULES 14, the second review's R2-16) a function-local static of ours that the emulator test places
+at the original's object must start with the original's value (static_verdict(), before either proof): the test
+itself reads the original's bytes there and never ours.
+
+The committed verdicts can be judged again (tools/equiv_audit.py, which also says when a fresh verdict counts as a
+disagreement): a pull request's rows it adds or changes, and a seventh of the table each night, each half switched
+on by its own repository variable (.github/workflows/check-local.yml).
 """
 
 from __future__ import annotations
@@ -267,8 +279,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
-FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 13  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
+FIELDS = ["address", "digest", "verdict", "rules", "detail", "proof", "crosscheck"]
+# `proof` and `crosscheck` (2026-12-10, the second review's R2-18): for a `proved` row, which proof holds ("walk" or
+# "symbolic") and how the emulator cross-check ended: "pass", "inconclusive", or "not completed (<why>)" at its
+# bound (owner, 2026-12-09: such a row stands, and is listed apart). record() writes them from the fields settled()
+# returns, never from the detail, which data/equivalence.csv keeps shortened. Empty for any other verdict.
+RULES = 14  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
 #            raise when a rule above, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
@@ -323,12 +339,19 @@ RULES = 13  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            (Context); the emulator test's input registers follow the bound, and a call where the two runs differ
 #            only in a register of the bound outside the estimate makes the function inconclusive
 #            (pcode_emu.BOUND_ONLY). Every function's facts may change: data/equivalence_kept.csv is emptied.)
+#            (14, 2026-12-10, the second review's R2-16 and R2-17: a function-local static of ours placed at the
+#            original's object must start with the original's value, before either proof or the emulator runs
+#            (static_verdict(): `fail`, or `inconclusive` when it cannot be compared); and the small-body exception
+#            of the mutation gate needs a function whose file the tool can show holds no other code it may run
+#            (Gate.small_body(), own_file_helpers(), owner 2026-12-09). Only the rows of functions with such a static that differs, and the `behaves` rows
+#            on the small-body exception, can change: the others are carried (carried(), written by --carry).)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
 # tool, say) is stale. 11 -> 12: every row under 11 in data/equivalence.csv on 2026-12-05 whose original calls none
 # of __cxa_guard_acquire, __cxa_guard_release, __cxa_guard_abort and __cxa_atexit and makes no load-acquire (852 of
-# 948). Addresses only, the binary's metadata; a raise that changes every function's runs empties the file.
+# 948). Addresses only, the binary's metadata; a raise that changes every function's runs empties the file. Since
+# 13 -> 14 the file is written by `--carry --write` (carried()), never by hand, and holds only addresses with a row.
 KEPT_TABLE = ROOT / "data" / "equivalence_kept.csv"
 _kept: dict[str, frozenset[int]] | None = None
 
@@ -370,10 +393,11 @@ MIN_COMPARED = 4         # inputs whose comparison reached a verdict, at least, 
 
 # --- the parts that need no game data (tools/tests/test_equiv_test.py) -------------------------------
 
-DIGEST = "a2"  # the digest's format, its prefix: "a1" records the address a relocation's symbol stands for;
-#                "a2" (2026-12-03) adds the read-only data the function refers to (digest()). A row of an older
-#                format (an "a1" one, or a legacy one with no prefix) is not current; `--restamp` rewrites it as
-#                "a2" when its old digest still matches the code, and leaves it (stale) otherwise. A change of
+DIGEST = "a3"  # the digest's format, its prefix: "a1" records the address a relocation's symbol stands for;
+#                "a2" (2026-12-03) adds the read-only data the function refers to (digest()); "a3" (2026-12-10, the
+#                second review's R2-16) adds the initial bytes of the function-local statics it names. A row of an
+#                older format ("a2", "a1", or a legacy one with no prefix) is not current; `--restamp` rewrites it
+#                as "a3" when its old digest still matches the code, and leaves it (stale) otherwise. A change of
 #                format alone raises DIGEST, not RULES: no verdict changes with it.
 OWN_ADDRESS = re.compile(r"(?:fn|g_unk|unk)_([0-9a-f]{10})")
 
@@ -423,16 +447,20 @@ def _update(h, prefix: str, relocs, by_address: bool) -> None:
         h.update(f"|{prefix}{off}:{r.type}:{what}".encode())
 
 
-def _hash(code: bytes, relocs, by_address: bool, rodata=None) -> str:
+def _hash(code: bytes, relocs, by_address: bool, rodata=None, statics=None) -> str:
     h = hashlib.sha256(code)
     _update(h, "", relocs, by_address)
     for i, d in enumerate(rodata or ()):
         h.update(f"|ro{i}<{','.join(map(str, d.via))}>:{d.data.hex()}".encode())
         _update(h, f"ro{i}.", d.relocs, by_address)
+    # (by position, not by symbol: a static's mangled name holds its function's, which a rename changes; "a3")
+    for i, (_, s) in enumerate(statics or ()):
+        h.update(f"|st{i}:{s.kind}:{len(s.data)}:{s.data.hex()}".encode())
+        _update(h, f"st{i}.", s.relocs, by_address)
     return h.hexdigest()[:32]
 
 
-def digest(code: bytes, relocs=None, rodata=None) -> str:
+def digest(code: bytes, relocs=None, rodata=None, statics=None) -> str:
     """The identity of a judged function: its bytes in the object, what its relocations name and the read-only
     data it refers to. The bytes alone are not enough: the relocated fields are still zero there, so the same
     bytes can call another function or read another global. `relocs` maps an offset to an object with type,
@@ -444,14 +472,23 @@ def digest(code: bytes, relocs=None, rodata=None) -> str:
     spelled. `rodata` (asmdiff.ObjData, since "a2", 2026-12-03, the review's V3) is every other read-only range
     of our object the function's relocations point into, and those their relocations point into: a jump table,
     a lookup table, a constant object or a table of pointers, by its bytes and its relocations (named as above)
-    and by how the function reaches it; how far a range reaches is asmdiff.read_object's extent(). Writable data
+    and by how the function reaches it; how far a range reaches is asmdiff.read_object's extent(). `statics`
+    (asmdiff.ObjFunction.statics, since "a3", 2026-12-10, the review's R2-16) is every function-local static and
+    guard of our object the function's relocations name, in the order they are first named: its kind of memory,
+    its size, its initial bytes and its relocations, so that a changed initial value makes a row stale (the
+    emulator test places such a static at the original's address and never loads our bytes). Other writable data
     and data outside our object (the original's, at its address) are not in it."""
-    return f"{DIGEST}:{_hash(code, relocs, True, rodata)}"
+    return f"{DIGEST}:{_hash(code, relocs, True, rodata, statics)}"
 
 
 def digest_of(f) -> str:
     """digest() of a function of an object (asmdiff.ObjFunction)."""
-    return digest(f.code, f.relocs, getattr(f, "rodata", ()))
+    return digest(f.code, f.relocs, getattr(f, "rodata", ()), getattr(f, "statics", ()))
+
+
+def digest_a2(f) -> str:
+    """The "a2" digest of a function of an object (no statics). Read only by --restamp."""
+    return f"a2:{_hash(f.code, f.relocs, True, getattr(f, 'rodata', ()))}"
 
 
 def code_identity(code: bytes, relocs=None) -> str:
@@ -466,15 +503,15 @@ def legacy_digest(code: bytes, relocs=None) -> str:
     return _hash(code, relocs, False)
 
 
-def digests(code: bytes, relocs=None, rodata=None) -> tuple[str, ...]:
-    """The digests current() accepts for this code: today's format only. A row of an older format ("a1", or the
-    legacy one) is not current: --restamp rewrites it when its old digest still matches the code."""
-    return (digest(code, relocs, rodata),)
+def digests(code: bytes, relocs=None, rodata=None, statics=None) -> tuple[str, ...]:
+    """The digests current() accepts for this code: today's format only. A row of an older format ("a2", "a1", or
+    the legacy one) is not current: --restamp rewrites it when its old digest still matches the code."""
+    return (digest(code, relocs, rodata, statics),)
 
 
 def digests_of(f) -> tuple[str, ...]:
     """digests() of a function of an object (asmdiff.ObjFunction)."""
-    return digests(f.code, f.relocs, getattr(f, "rodata", ()))
+    return digests(f.code, f.relocs, getattr(f, "rodata", ()), getattr(f, "statics", ()))
 
 
 def with_headers(text: str) -> str:
@@ -1009,11 +1046,15 @@ class Gate:
     survivor: str | None = None   # the first mutant that passed and nothing told apart
     why_unjudged: list[str] = dataclasses.field(default_factory=list)   # the test's reasons, the first 3 distinct
     exhausted: bool = False   # every mutant made was built (and each one of other code judged) before it stopped
+    # why the function may run code of its own file (own_file_helpers(), fail-closed): a body whose file has any
+    # gets no small-body exception (owner, 2026-12-09, R2-17)
+    own_helpers: list[str] = dataclasses.field(default_factory=list)
 
     def summary(self) -> str:
         return (f"mutants {self.made} made, {self.tried} tried, {self.rejected} rejected, {self.unjudged} unjudged, "
                 f"{self.same_code} same code, {self.no_build} no build, {self.equivalent} equivalent"
                 + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else "")
+                + (f" (its own file has {'; '.join(self.own_helpers[:3])})" if self.own_helpers else "")
                 + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else ""))
 
     def refusal(self) -> str | None:
@@ -1027,15 +1068,212 @@ class Gate:
             return f"{self.survivor}: the inputs cannot tell such a change apart"
         if self.rejected < MIN_REJECTED and not self.small_body():
             return f"only {self.rejected} mutants rejected (at least {MIN_REJECTED}): too few to show the test " \
-                   "sees such changes"
+                   "sees such changes" + (f"; no small-body exception, as its own file has {self.own_helpers[0]}"
+                                          if self.own_helpers else "")
         return None
 
     def small_body(self) -> bool:
         """The one exception to MIN_REJECTED: a body so small that fewer than MIN_REJECTED of its mutants build to
         other code, every one was built and judged, every one judged was rejected, and at least
-        MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED)."""
+        MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED), and whose file the tool can show
+        holds no code it may run but its own (own_file_helpers(): no other function body, macro, include of a non-header,
+        class with a member function, lambda or unrecognised file-scope form; owner, 2026-12-09, the second
+        review's R2-17: such code holds logic the gate does not mutate, so the full requirement stands)."""
         return self.exhausted and self.tried < MIN_REJECTED and self.rejected == self.tried \
-            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor
+            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers
+
+
+_PP_LINE = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", re.M)   # a preprocessor line, with its continuations
+_PP_DEFINE = re.compile(r"#[ \t]*define[ \t]+(\w+)(\()?(.*)", re.S)
+# Parts of a declaration that hold parentheses or brackets but run nothing: an attribute, alignment or decltype.
+_DECL_NOISE = re.compile(r"\b(?:__attribute__|alignas|decltype|__declspec)\s*\(|\[\[")
+_DECL_QUALIFIERS = frozenset({"const", "volatile", "noexcept", "override", "final", "throw", "mutable"})
+
+
+def _balanced_end(text: str, i: int, open_: str, close: str) -> int:
+    """The index just past the `close` that balances the `open_` at text[i] (len(text) when there is none)."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == open_:
+            depth += 1
+        elif text[j] == close:
+            depth -= 1
+            if not depth:
+                return j + 1
+    return len(text)
+
+
+def _strip_decl_noise(s: str) -> str:
+    """`s` with each attribute, alignas, decltype and `<...>` group replaced by a space (a declaration's part)."""
+    while (m := _DECL_NOISE.search(s)):
+        end = _balanced_end(s, m.start(), "[", "]") if m.group() == "[[" else _balanced_end(s, m.end() - 1, "(", ")")
+        s = s[:m.start()] + " " + s[end:]
+    while (i := s.find("<")) >= 0:
+        s = s[:i] + " " + s[_balanced_end(s, i, "<", ">"):]
+    return s
+
+
+_DECL_TOKEN = re.compile(r"\s*(?:(?P<word>[A-Za-z_]\w*)|(?P<group>\()|(?P<arr>\[)|(?P<punct>::|->|&&|[*&,~])|(?P<other>\S))")
+
+
+def _declaration_shape(s: str, function: bool) -> bool:
+    """Whether `s`, the declarator part of a file-scope declaration (before any `=`, with comments and literals
+    blanked), is one the tool recognises: a type and a name (`int x`, `int kT[4]`, `S Make(int* q)`,
+    `int (*const H)(int)`), parentheses only where a declarator has them, and after the first parenthesised group
+    only another group, an array bound, a qualifier (const, noexcept...) or a trailing return type. With `function`
+    it must be a function's head (a name followed by its parameters). Anything else, an identifier followed by `(`
+    and then by another name (`DEFINE_HELPER(H) int x`, `DECL(S) S Make()`), a lone name, is not recognised."""
+    s = _strip_decl_noise(s)
+    for kw in ("template", "extern", "static", "inline", "constexpr", "virtual", "explicit", "friend"):
+        s = re.sub(rf"\b{kw}\b", " ", s)
+    names, groups, after_group, trailing = 0, 0, False, False
+    i = 0
+    while i < len(s):
+        m = _DECL_TOKEN.match(s, i)
+        if not m or not m.group().strip():
+            break
+        i = m.end()
+        if m.group("word"):
+            if trailing:
+                continue
+            if after_group:
+                if m.group("word") in _DECL_QUALIFIERS:
+                    continue
+                return False                        # a name after `(...)`: not a declarator
+            names += 1
+        elif m.group("group"):
+            if not names:
+                return False                        # `(` with no type before it
+            if not after_group and s[m.end():].lstrip()[:1] in ("*", "&"):
+                names += 1                          # a declarator in parentheses: `int (*const H)(int)`
+            i = _balanced_end(s, m.start("group"), "(", ")")
+            groups += 1
+            after_group = True
+        elif m.group("arr"):
+            i = _balanced_end(s, m.start("arr"), "[", "]")
+        elif m.group("punct") == "->":
+            if not after_group:
+                return False
+            trailing = True
+        elif m.group("punct") == "," and after_group:
+            return False                            # `f(x), g` and the like: not recognised
+        elif m.group("punct") == "~":
+            return False
+        elif m.group("other"):
+            return False
+    return names >= 2 and (groups >= 1 or not function)
+
+
+def own_file_helpers(text: str, span: tuple[int, int]) -> list[str]:
+    """Why the function whose body is `span` of `text` (the file that holds it, mutated_body()) may run code of its
+    own file; empty only when the tool can show it cannot (owner, 2026-12-09, R2-17: a small body that runs code
+    of its own file gets no small-body exception, since the gate mutates the body and not that code). A structural
+    rule, not a search for names (the review of #1163, 2026-12-10): with comments and literals blanked and
+    preprocessor conditionals ignored (both branches are read), the exception is granted only when the file holds
+    (a) no function body but this function's own: every `{` block is a namespace or `extern "C"` block, a class,
+    struct, union or enum body, or the initializer of a data definition (`... = {`), or it counts;
+    (b) no `#define` of any kind (the third review of #1163: an object-like one may hold code too, `#define SCALE
+    a*3+1`);
+    (c) no class, struct or union with a member function or special member written in it (any parenthesis or
+    `~` in its body, or an `operator`, counts);
+    (d) no lambda outside this function (a `[` that is not a subscript, an array bound or an attribute);
+    (e) no file-scope declaration the tool cannot recognise as one (_declaration_shape(): an identifier followed by
+    `(` and then a name is a macro invocation, and so is a lone name), this function's own head included;
+    (f) no `#include` but of a header: `<...>`, or `"..."` ending `.h` or `.hpp` (an `.inc` or `.cpp` may bring
+    bodies; an include through a macro is not recognised).
+    Data definitions (tables, constants, plain structs, aliases, declarations) withhold nothing. Anything
+    unrecognised withholds; it may withhold the exception from a body that deserves it, never the reverse. Code in
+    an included header is not looked at (a follow-up)."""
+    clean = _SKIP.sub(lambda m: " " * len(m.group()), text)
+    out: list[str] = []
+
+    def line(i: int) -> int:
+        return clean.count("\n", 0, len(clean) - len(clean[i:].lstrip())) + 1
+
+    for m in _PP_LINE.finditer(clean):
+        d = _PP_DEFINE.match(m.group().strip())
+        if d:
+            out.append(f"the macro {d.group(1)} (line {line(m.start())})")              # (b)
+        elif re.match(r"\s*#\s*include\b", m.group()):
+            inc = re.match(r'\s*#\s*include\s*(<[^>\n]*>|"[^"\n]*")\s*$', text[m.start():m.end()])
+            if not inc or (inc.group(1)[0] == '"' and not re.search(r"\.(?:h|hpp)\"$", inc.group(1))):
+                out.append(f"an include of a file that is not a header (line {line(m.start())})")  # (f)
+        clean = clean[:m.start()] + re.sub(r"[^\n]", " ", m.group()) + clean[m.end():]
+    head_start = max(clean.rfind(c, 0, span[0] - 1) for c in ";{}") + 1
+    if not _declaration_shape(clean[head_start:span[0] - 1], function=True):
+        out.append(f"a form before the function's own head (line {line(head_start)})")      # (e)
+    rest = clean[:head_start] + re.sub(r"[^\n]", " ", clean[head_start:span[1] + 1]) + clean[span[1] + 1:]
+
+    for m in re.finditer(r"\[", rest):                                                  # (d)
+        if rest[m.start() + 1:m.start() + 2] == "[" or rest[m.start() - 1:m.start()] == "[":
+            continue
+        before = rest[:m.start()].rstrip()
+        if before and (before[-1].isalnum() or before[-1] in "_)]"):
+            continue
+        out.append(f"a lambda (line {line(m.start())})")
+        break
+
+    def statement(s: str, at: int) -> None:
+        """A brace-less file-scope declaration ending in `;` (or the file)."""
+        if not s.strip():
+            return
+        if re.match(r"\s*(?:using|typedef|static_assert|namespace)\b", s):
+            return
+        if re.match(r"\s*(?:template\s*<[^;]*>\s*)?(?:struct|class|union|enum)\b[^(]*$", s):
+            return                                                                       # a forward declaration
+        decl = s
+        depth = 0
+        for k, c in enumerate(s):
+            depth += {"(": 1, ")": -1, "[": 1, "]": -1, "<": 1, ">": -1}.get(c, 0)
+            if c == "=" and depth <= 0:
+                decl = s[:k]
+                break
+        if re.search(r"\boperator\b", decl) or not _declaration_shape(decl, function=False):
+            out.append(f"an unrecognised file-scope form (line {line(at)})")             # (e)
+
+    def scope(i: int, end: int) -> None:
+        """Read the file-scope text rest[i:end]: namespace and extern "C" blocks are read as file scope."""
+        start = i
+        continuing = False          # after a class or initializer block, until the `;` that ends the declaration
+        while i < end:
+            c = rest[i]
+            if c == ";":
+                if not continuing:
+                    statement(rest[start:i], start)
+                continuing, start = False, i + 1
+            elif c == "}":
+                out.append(f"an unbalanced brace (line {line(i)})")
+                start = i + 1
+            elif c == "{":
+                close = _balanced_end(rest, i, "{", "}")
+                head = rest[start:i]
+                h = _strip_decl_noise(head)
+                if continuing:
+                    out.append(f"a block after a declaration (line {line(i)})")
+                elif re.fullmatch(r"\s*(?:inline\s+)?namespace(?:\s+[\w:]+)?\s*", h) or \
+                        re.fullmatch(r"\s*extern\s*", h):
+                    scope(i + 1, close - 1)
+                elif (k := re.fullmatch(r"\s*(?:typedef\s+)?(?:template\s*)?(struct|class|union|enum)\b"
+                                        r"(?:\s+(?:class|struct))?(?:\s+\w+)?(?:\s+final)?\s*(?::[^(]*)?", h)):
+                    body = rest[i + 1:close - 1]
+                    if k.group(1) != "enum" and re.search(r"[(~]|\boperator\b", body):
+                        out.append(f"a {k.group(1)} with a member function (line {line(i)})")   # (c)
+                    elif k.group(1) == "enum" and "(" in body:
+                        out.append(f"an unrecognised enum (line {line(i)})")
+                    continuing = True
+                elif re.search(r"=\s*$", head) and not re.search(r"\boperator\b", head) and \
+                        _declaration_shape(head[:head.rindex("=")], function=False):
+                    continuing = True                     # the initializer of a data definition
+                else:
+                    out.append(f"a function body (line {line(i)})")                     # (a)
+                i = start = close
+                continue
+            i += 1
+        if not continuing:
+            statement(rest[start:end], start)
+
+    scope(0, len(rest))
+    return out
 
 
 def alias_target(text: str, a: int) -> str | None:
@@ -1174,6 +1412,7 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
     if at is None:
         return gate
     gate.where = where_label(at)
+    gate.own_helpers = own_file_helpers(base, span)
     texts = mutants(base, span)
     gate.made = len(texts)
     (WORK / "mutants").mkdir(parents=True, exist_ok=True)
@@ -1654,22 +1893,65 @@ def addresses_with(verdict: str, table: dict[int, dict] | None = None) -> frozen
     return frozenset(a for a, r in table.items() if r["verdict"] == verdict and rules_current(r))
 
 
+def crosscheck_apart(table: dict[int, dict] | None = None) -> dict[str, frozenset[int]]:
+    """The `proved` rows under today's rules (addresses_with()) whose cross-check did not end in a pass or an
+    inconclusive run, listed apart in reports (owner, 2026-12-09, R2-18: they count): {"not completed": stopped at
+    its bound, "unrecorded": judged before the column existed and not filled by --evidence-from}."""
+    table = read_table() if table is None else table
+    proved = addresses_with(PROVED, table)
+    return {NOT_COMPLETED: frozenset(a for a in proved if table[a].get("crosscheck", "").startswith(NOT_COMPLETED)),
+            "unrecorded": frozenset(a for a in proved if not table[a].get("crosscheck"))}
+
+
 def settle(kind: str, proof: str | None, v: str, d: str) -> tuple[str, str]:
     """The verdict to record for a pair whose difference is `kind`, given the proof that holds for it (None, "walk"
     or "symbolic") and the emulator test's (verdict, detail). A proof makes it `proved` unless the test found a
     difference, which is a contradiction ("contradiction", never recorded); without one a pass of the same
     instructions is only `tested`, and a pass of another kind of difference is `behaves` (the caller then runs
     the mutation check). Anything else is the test's own verdict."""
+    return settled(kind, proof, v, d)[:2]
+
+
+CROSSCHECKS = ("pass", "inconclusive")   # how a cross-check that finished may end with the proof standing
+NOT_COMPLETED = "not completed"          # a cross-check stopped at its bound: "not completed (<why>)"
+
+
+def settled(kind: str, proof: str | None, v: str, d: str) -> tuple[str, str, str]:
+    """settle()'s (verdict, detail) and the cross-check's outcome for the `crosscheck` column: the emulator test's
+    verdict when a proof holds and the verdict is `proved`, else ""."""
     import asmdiff
     if proof is not None:
         if v == "fail":
-            return "contradiction", f"{proof} proof holds, but the emulator test says: {d}"
-        return PROVED, f"{proof}: {PROOFS[proof]}; emulator test: {v}" + (f" ({d})" if d and v != "pass" else "")
+            return "contradiction", f"{proof} proof holds, but the emulator test says: {d}", ""
+        return PROVED, f"{proof}: {PROOFS[proof]}; emulator test: {v}" + (f" ({d})" if d and v != "pass" else ""), \
+            v if v in CROSSCHECKS else "inconclusive"
     if v != "pass":
-        return v, d
+        return v, d, ""
     if asmdiff.same_instructions(kind):
-        return TESTED, d
-    return BEHAVES, d
+        return TESTED, d, ""
+    return BEHAVES, d, ""
+
+
+def evidence_ok(o: dict) -> str | None:
+    """Why a verdict entry may not be recorded in data/equivalence.csv (record(), --write-from, --resume), or None.
+    It fails closed (2026-12-10, the second review's R2-18): an entry must carry the rules number it was judged
+    under, and that number must be today's; the output of --prove-only (no emulator ran) is never recorded; and a
+    `proved` entry must name its proof and how its cross-check ended, and any other entry must name neither (the
+    third review of #1163: the two columns mean something on a `proved` row only). Its detail is not read for any
+    of this."""
+    if o.get("prove_only"):
+        return "the output of --prove-only (a dry run: no emulator cross-check ran)"
+    if str(o.get("rules", "")) != str(RULES):
+        return f"judged under rules {o.get('rules') or '(none recorded)'}, not today's {RULES}"
+    if o.get("verdict") != PROVED and (o.get("proof") or o.get("crosscheck")):
+        return f"a `{o.get('verdict')}` verdict with a proof or cross-check (those columns are a `proved` row's only)"
+    if o.get("verdict") == PROVED:
+        if o.get("proof") not in PROOFS:
+            return "a `proved` verdict that names no proof"
+        c = str(o.get("crosscheck", ""))
+        if c not in CROSSCHECKS and not c.startswith(f"{NOT_COMPLETED} ("):
+            return "a `proved` verdict without its cross-check's outcome"
+    return None
 
 
 # The cross-check of a proved function, bounded. Measured 2026-12-03: 0x710014d9e8's cross-check under RULES 10
@@ -1853,11 +2135,83 @@ def cross_check(kind: str, proof: str, call, memory: float = CROSS_CHECK_MEMORY,
     """settle() for a proved pair whose emulator test is `call` (returning judge()'s (verdict, detail)), run
     bounded(): a test that finishes is settled as always (a difference is a contradiction); one stopped at the
     bound leaves the proof's verdict, saying so."""
+    return cross_checked(kind, proof, call, memory, seconds, **kw)[:2]
+
+
+def cross_checked(kind: str, proof: str, call, memory: float = CROSS_CHECK_MEMORY,
+                  seconds: float = 60.0 * CROSS_CHECK_SLACK, **kw) -> tuple[str, str, str]:
+    """cross_check()'s (verdict, detail) and the cross-check's outcome for the `crosscheck` column (settled())."""
     got, why = bounded(call, memory, seconds, **kw)
     if got is None:
         # (the note first: data/equivalence.csv keeps a detail's first 110 characters, short())
-        return PROVED, f"{proof}: cross-check not completed ({why}); {PROOFS[proof]}"
-    return settle(kind, proof, *got)
+        return PROVED, f"{proof}: cross-check not completed ({why}); {PROOFS[proof]}", \
+            f"{NOT_COMPLETED} ({short(why, 60)})"
+    return settled(kind, proof, *got)
+
+
+def evidence_of(detail: str) -> tuple[str, str] | None:
+    """(proof, crosscheck) from the full detail of a `proved` verdict as settled() and cross_checked() write it, or
+    None when it is not one. Read only by --evidence-from, for rows judged before the two columns existed (never
+    from the table's shortened detail)."""
+    m = re.match(r"(walk|symbolic): ", detail)
+    if not m:
+        return None
+    proof = m.group(1)
+    stopped = re.search(r"cross-check not completed \((.*)\); " + re.escape(PROOFS[proof]), detail)
+    if stopped:
+        return proof, f"{NOT_COMPLETED} ({short(stopped.group(1), 60)})"
+    ended = re.search(re.escape(PROOFS[proof]) + r"; emulator test: (\w+)", detail)
+    if ended and ended.group(1) in CROSSCHECKS:
+        return proof, ended.group(1)
+    return None
+
+
+def evidence_plan(table: dict[int, dict], entries: list[dict]) -> dict[int, tuple[str, str]]:
+    """--evidence-from's decision: {address: (proof, crosscheck)} for the `proved` rows of `table` without them,
+    each from the verdict entry (equiv_test.py --json) that is exactly that row: the same address, digest and
+    verdict, its detail shortened is the row's detail, and it names the row's rules number (an entry without one is
+    refused). A row no entry is exactly stays as it is; nothing about a verdict changes. (The one fill made, on
+    2026-12-10, read a rules-13 run's file whose entries named no rules, matched on the other four; nothing ties an
+    entry to a real run: only the re-judge catches a forged one.)"""
+    by: dict[int, list[dict]] = collections.defaultdict(list)
+    for o in entries:
+        if isinstance(o, dict) and o.get("address"):
+            by[int(o["address"], 16)].append(o)
+    out = {}
+    for a, row in sorted(table.items()):
+        if row["verdict"] != PROVED or row.get("proof") or row.get("crosscheck"):
+            continue
+        for o in by.get(a, ()):
+            if o.get("verdict") == PROVED and o.get("digest") == row["digest"] \
+                    and short(o.get("detail", "")) == row["detail"] \
+                    and str(o.get("rules", "")) == row["rules"] and not o.get("prove_only"):
+                got = evidence_of(o["detail"])
+                if got is not None:
+                    out[a] = got
+                    break
+    return out
+
+
+def evidence_from(paths: list[Path], write: bool, path: Path = TABLE) -> int:
+    """--evidence-from: fill the `proof` and `crosscheck` columns of `proved` rows judged before they existed, from
+    the --json files of the run that judged them (evidence_plan()). Judges nothing; dry unless `write`."""
+    entries = [o for p in paths for o in json.loads(p.read_text(encoding="utf-8"))]
+    with table_lock(path) if write else contextlib.nullcontext():
+        table = read_table(path)
+        plan = evidence_plan(table, entries)
+        open_rows = [a for a, r in table.items() if r["verdict"] == PROVED and not r.get("crosscheck")]
+        counts = collections.Counter(NOT_COMPLETED if c.startswith(NOT_COMPLETED) else c for _, c in plan.values())
+        print(f"equiv_test --evidence-from: {len(plan)} of the {len(open_rows)} proved rows without a recorded "
+              f"cross-check {'filled' if write else 'would be filled'} ("
+              + ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) + ")"
+              + ("" if write else "; dry run (--write applies it)"))
+        for a in sorted(set(open_rows) - set(plan)):
+            print(f"left: {a:#x} (no entry is exactly this row)")
+        if write and plan:
+            for a, (proof, crosscheck) in plan.items():
+                table[a]["proof"], table[a]["crosscheck"] = proof, crosscheck
+            write_table(table, path)
+    return 0
 
 
 def short(detail: str, limit: int = 110) -> str:
@@ -2286,6 +2640,41 @@ def local_statics(ctx: Context, obj: Path, addr: int, demangled: dict[str, str],
                              ctx.import_by_name.get("__cxa_guard_release"), lambda k: k in acquired))
     return pair_statics(object_targets(mine.relocs), theirs, address, lambda t: lo <= t < hi,
                         lambda t: t in ctx.orig.sizes, regions)
+
+
+STATIC_UNCOMPARED = ("a field at", "whose address nothing gives", "outside the image")   # compare_static's
+# reasons that say the comparison could not be made, not that the values differ
+
+
+def static_verdict(ctx: Context, obj: Path, addr: int, f) -> tuple[str, str] | None:
+    """(verdict, detail) when a function-local static or guard of ours that the function at `addr` names
+    (asmdiff.ObjFunction `f`'s statics) and that local_statics() places at the original's object does not start
+    with the original's value (asmdiff.compare_static, the comparison check.py makes for a matching function):
+    `fail` when the kind of memory, the bytes or a relocated field's target differ, `inconclusive` when the
+    comparison cannot be made; None when every placed one agrees (2026-12-10, the second review's R2-16). The
+    emulator test places such a static at the original's address, so both runs read the original's bytes and
+    ours are never loaded: without this, `static u32 s = 7` passed for the original's `= 5`. A static not placed
+    is left to judge(), which finds it unresolved. Not made for a mutant (survivor() judges with judge() alone), so
+    the mutation gate counts what it counted before."""
+    import asmdiff
+    demangled, _, named, placed = object_names(ctx, obj, addr)
+
+    def resolve(sym: str):
+        hit = named(demangled.get(sym, sym))
+        return hit if hit is not None else placed.get(sym)
+    for sym, static in f.statics:
+        where = placed.get(sym)
+        if where is None:
+            continue
+        why = asmdiff.compare_static(static, ctx.orig, where, resolve)
+        if why is None:
+            continue
+        name = asmdiff.strip_params(demangled.get(sym, sym))
+        why = re.sub(r": ours [0-9a-f]*, the original's [0-9a-f]*", "", why)   # (no bytes of the original's in a row)
+        if any(w in why for w in STATIC_UNCOMPARED):
+            return "inconclusive", f"the initial value of static {name} cannot be compared with the original's: {why}"
+        return "fail", f"static {name} does not start with the original's value: {why}"
+    return None
 
 
 def prepare(oracle) -> None:
@@ -3777,9 +4166,11 @@ def read_resume(paths: list[Path], limits: bool = False) -> dict[int, dict]:
 
 
 def resumed(address: int, digest_now: str) -> dict | None:
-    """The verdict --resume holds for this function, if it was reached on the code it has now."""
+    """The verdict --resume holds for this function, if it was reached on the code it has now, under today's rules,
+    and is one record() would take (evidence_ok(): a --prove-only line, or a `proved` one without its cross-check's
+    outcome, is judged again)."""
     o = DONE.get(address)
-    return o if o is not None and o["digest"] == digest_now and o.get("rules", RULES) == RULES else None
+    return o if o is not None and o["digest"] == digest_now and evidence_ok(o) is None else None
 
 
 def progress_path(json_path: Path | None) -> Path | None:
@@ -3811,8 +4202,9 @@ def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
 
 def restamp_plan(table: dict[int, dict], found: dict[int, list]) -> tuple[dict[int, str], list[int], list[tuple[int, str]]]:
     """--restamp's decision, from `found` (address -> the functions of objects that define it, asmdiff.ObjFunction):
-    ({address: new digest} for the rows whose digest is an older format's digest of that code (code_identity(), "a1",
-    or legacy_digest()), [the rows already in today's format of that code], [(address, why)] for the rows refused:
+    ({address: new digest} for the rows whose digest is an older format's digest of that code (digest_a2(),
+    code_identity(), "a1", or legacy_digest()), [the rows already in today's format of that code], [(address, why)]
+    for the rows refused:
     a digest that is no digest of the code src/ compiles to now (the row was stale before), no function of src/ at
     the address, or two definitions that disagree). Nothing is judged; a refused row is left as it is."""
     new, same, refused = {}, [], []
@@ -3825,7 +4217,8 @@ def restamp_plan(table: dict[int, dict], found: dict[int, list]) -> tuple[dict[i
         if any(digest_of(f) == d for f in fs):
             same.append(a)
             continue
-        hits = {digest_of(f) for f in fs if d in (code_identity(f.code, f.relocs), legacy_digest(f.code, f.relocs))}
+        hits = {digest_of(f) for f in fs
+                if d in (digest_a2(f), code_identity(f.code, f.relocs), legacy_digest(f.code, f.relocs))}
         if len(hits) == 1:
             new[a] = hits.pop()
         elif hits:
@@ -3833,6 +4226,100 @@ def restamp_plan(table: dict[int, dict], found: dict[int, list]) -> tuple[dict[i
         else:
             refused.append((a, "its digest is not one of the code src/ compiles to now, in any format (stale)"))
     return new, same, refused
+
+
+def table_functions(orig, table: dict[int, dict], who: str) -> dict[int, list]:
+    """{address: [(object, asmdiff.ObjFunction)]} for the rows of `table`: every file of src/ with a NON_MATCHING
+    mark compiled (under --work; a row of a function marked major, an `inconclusive` row left after a mark moved
+    back, is found too) and its functions placed by check.py's own comparison with the original `orig`."""
+    import asmdiff
+    import check
+    r = subprocess.run(["git", "grep", "-l", "-F", "NON_MATCHING(", "--", "src"], cwd=ROOT, capture_output=True,
+                       text=True)
+    files = [ROOT / f for f in r.stdout.split() if f.endswith(".cpp")]
+    rows, _ = check.load_csv()
+    by_name = check.csv_by_name(rows)
+    found: dict[int, list] = collections.defaultdict(list)
+    for src, obj, err in compile_all(files):
+        if err:
+            print(f"{who}: {src.relative_to(ROOT).as_posix()} does not compile: {err}")
+            continue
+        funcs = asmdiff.read_object(obj)
+        by_symbol = {f.symbol: f for f in funcs}
+        results = check.diff_with_targets(funcs, orig, by_name, source=src.relative_to(ROOT).as_posix())[0]
+        for res in results:
+            if res.address in table and res.symbol in by_symbol:
+                found[res.address].append((obj, by_symbol[res.symbol]))
+    return found
+
+
+# --- a rise of RULES that changes only some functions' runs (data/equivalence_kept.csv) ----------------------
+SMALL_BODY = re.compile(r"(?:^|; )(\d+) of \d+ mutants rejected")   # (after a "rules D relaxed; " note, too)
+
+
+# The one rise carried() was written and reviewed for. A later rise of RULES must write its own predicate (what
+# its new rules can change, and so which rows it may carry), have it reviewed, and set these anew: --carry refuses
+# to run under any other RULES, and carried() keeps no row of any other rules number.
+CARRY_FROM, CARRY_TO = 13, 14
+STATICS_AGREE = "agree"   # carried()'s `statics`: every function at the address found and static_verdict() said None
+
+
+def carried(row: dict, statics: str | None) -> bool:
+    """Whether a row judged under rules CARRY_FROM stays current under CARRY_TO (2026-12-10, the second review's
+    R2-16 and R2-17): its verdict could not change under the new rules. Fail-closed: only a row of rules CARRY_FROM,
+    only when `statics` is STATICS_AGREE (the caller found the function and static_verdict() refused none of the
+    function-local statics it names; None, not checked, or a reason refuses), and not when it is a `behaves` verdict
+    that rested on the small-body exception (fewer than MIN_REJECTED mutants rejected), which now also needs a
+    function that uses nothing of its own file. No other rule changed from 13 to 14, so every other row's run is
+    the same."""
+    if row.get("rules") != str(CARRY_FROM) or statics != STATICS_AGREE:
+        return False
+    if row["verdict"] == BEHAVES:
+        m = SMALL_BODY.search(row["detail"])
+        if m is None or int(m.group(1)) < MIN_REJECTED or "a small body" in row["detail"]:
+            return False
+    return True
+
+
+def carry(version: str, write: bool, path: Path = TABLE, kept_path: Path = KEPT_TABLE) -> int:
+    """--carry: after a rise of RULES that changes only some functions' runs, write data/equivalence_kept.csv: the
+    rows judged under CARRY_FROM that carried() keeps current, by address; refused (exit 2) unless RULES is
+    CARRY_TO. Judges nothing (the statics' comparison
+    is static_verdict(), on the code src/ compiles to now; a row whose code changed since is stale by its digest
+    anyway). Every other row is stale until judged again (--rejudge --only, then --write-from). Dry unless `write`;
+    the file it writes holds only addresses that have a row."""
+    if RULES != CARRY_TO:
+        print(f"equiv_test --carry: refused: carried() was written for the rise from rules {CARRY_FROM} to "
+              f"{CARRY_TO}, and RULES is {RULES}. A new rise must write its own predicate (what its rules can change) "
+              "and have it reviewed before any row is carried; set CARRY_FROM and CARRY_TO with it.")
+        return 2
+    table = read_table(path)
+    prev = str(CARRY_FROM)
+    under = {a: r for a, r in table.items() if r["rules"] == prev}
+    ctx = Context(version)
+    found = table_functions(ctx.orig, under, "carry")
+    keep, touched, with_statics = [], [], 0
+    for a in sorted(under):
+        statics = STATICS_AGREE if found.get(a) else "no function of src/ found at it to check its statics"
+        for obj, f in found.get(a, ()):
+            with_statics += bool(f.statics)
+            if f.statics and (got := static_verdict(ctx, obj, a, f)) is not None:
+                statics = got[1]
+                break
+        if carried(under[a], statics):
+            keep.append(a)
+        else:
+            touched.append(a)
+            print(f"not carried: {a:#x} ({under[a]['verdict']}): "
+                  + (short(statics, 100) if statics != STATICS_AGREE
+                     else "a `behaves` verdict on the small-body exception"))
+    print(f"equiv_test --carry: of {len(under)} rows under rules {prev} ({with_statics} of whose functions name a "
+          f"function-local static of ours), {len(keep)} carried to rules {RULES}, {len(touched)} to judge again" +("" if write else "; dry run (--write writes " +
+                                               kept_path.relative_to(ROOT).as_posix() + ")"))
+    if write:
+        with kept_path.open("w", newline="", encoding="utf-8") as fh:
+            fh.write("rules,address\n" + "".join(f"{prev},{a:#x}\n" for a in keep))
+    return 0
 
 
 def restamp(version: str, write: bool, path: Path = TABLE) -> int:
@@ -3843,33 +4330,15 @@ def restamp(version: str, write: bool, path: Path = TABLE) -> int:
     --work) and needs the game files to tell which function is at which address.
     Dry unless `write`; exit 1 when a row was refused."""
     import asmdiff
-    import check
     table = read_table(path)
-    # (every non-matching file: a row of a function marked major, an `inconclusive` row left after a mark moved
-    # back, is restamped too when its old digest holds)
-    r = subprocess.run(["git", "grep", "-l", "-F", "NON_MATCHING(", "--", "src"], cwd=ROOT, capture_output=True,
-                       text=True)
-    files = [ROOT / f for f in r.stdout.split() if f.endswith(".cpp")]
-    orig = asmdiff.Original(version)
-    rows, _ = check.load_csv()
-    by_name = check.csv_by_name(rows)
-    found: dict[int, list] = collections.defaultdict(list)
-    for src, obj, err in compile_all(files):
-        if err:
-            print(f"restamp: {src.relative_to(ROOT).as_posix()} does not compile: {err}")
-            continue
-        funcs = asmdiff.read_object(obj)
-        by_symbol = {f.symbol: f for f in funcs}
-        results = check.diff_with_targets(funcs, orig, by_name, source=src.relative_to(ROOT).as_posix())[0]
-        for res in results:
-            if res.address in table and res.symbol in by_symbol:
-                found[res.address].append(by_symbol[res.symbol])
+    found = {a: [f for _, f in fs] for a, fs in table_functions(asmdiff.Original(version), table, "restamp").items()}
     new, same, refused = restamp_plan(table, found)
     for a, why in refused:
         print(f"REFUSED  {a:#x}  ({table[a]['verdict']}): {why}")
-    with_data = sum(1 for a in new if any(getattr(f, "rodata", ()) for f in found[a]))
+    with_statics = sum(1 for a in new if any(getattr(f, "statics", ()) for f in found[a]))
     print(f"restamp: {len(new)} rows {'rewritten' if write else 'would be rewritten'} as {DIGEST} "
-          f"({with_data} of them refer to read-only data the old digest left out), {len(same)} already {DIGEST}, "
+          f"({with_statics} of them name a function-local static, whose initial bytes the {DIGEST} digest adds), "
+          f"{len(same)} already {DIGEST}, "
           f"{len(refused)} refused (left as they are){'' if write else '; dry run (--write applies it)'}")
     if write and new:
         # (the code was compiled with the table unlocked: under the lock, read it again and stamp only the rows that
@@ -4082,7 +4551,15 @@ def main() -> int:
                          "default")
     ap.add_argument("--prove-only", action="store_true",
                     help="a dry run: the renaming walk and the symbolic proof only, no emulator; verdicts `proved` or "
-                         "`not proved`, never written")
+                         "`not proved`, never written (marked so: --write-from and --resume refuse it)")
+    ap.add_argument("--evidence-from", type=Path, nargs="+", metavar="JSON",
+                    help="judge nothing: fill the proof and crosscheck columns of `proved` rows judged before they "
+                         "existed, from the --json files of the run that judged them (only a row an entry is exactly: "
+                         "address, digest, verdict and detail); with --write, apply it")
+    ap.add_argument("--carry", action="store_true",
+                    help="judge nothing: after a rise of RULES that changes only some functions' runs, list the rows "
+                         "under the previous rules it leaves current (carried()); with --write, write them to "
+                         "data/equivalence_kept.csv. Needs the game files")
     args = ap.parse_args()
     if args.prove_only and args.write:
         ap.error("--prove-only writes nothing and decides nothing: not with --write")
@@ -4105,6 +4582,13 @@ def main() -> int:
         DONE.update(read_resume([Path(worker.progress)], limits=True))
         args.write, args.json = False, None
         args.max_seconds_per_function = args.max_memory_mb = None
+    if args.evidence_from or args.carry:
+        if args.evidence_from and args.carry or args.rejudge or args.restamp or args.write_from or args.json \
+                or args.prune:
+            ap.error("--evidence-from and --carry judge nothing: one at a time, with nothing but --write")
+        if args.work:
+            globals()["WORK"] = args.work.resolve()
+        return evidence_from(args.evidence_from, args.write) if args.evidence_from else carry(args.version, args.write)
     if args.prune:
         if args.rejudge or args.restamp or args.write_from or args.json:
             ap.error("--prune judges and rewrites nothing else: not with --rejudge, --restamp, --write-from or --json")
@@ -4208,6 +4692,14 @@ def main() -> int:
             if (done := resumed(res.address, row["digest"])) is not None:
                 out.append(done)
                 continue
+            # A function-local static of ours placed at the original's object: its initial bytes before anything
+            # else (static_verdict(); neither proof nor the emulator, which reads the original's bytes there,
+            # sees them)
+            if by_symbol[res.symbol].statics:
+                got = static_verdict(ctx, obj, res.address, by_symbol[res.symbol])
+                if got is not None:
+                    out.append({**row, "verdict": got[0], "detail": got[1]})
+                    continue
             proof = None
             if kind == "registers":   # the walk first, then the symbolic proof (the module's docstring)
                 proved, why = prove_renaming(ctx, res, codes[res.symbol], targets, sig)
@@ -4221,11 +4713,12 @@ def main() -> int:
                     proof = "symbolic"
                 else:
                     row["_unproved_symbolic"] = why
-            if args.prove_only:
+            if args.prove_only:   # (marked: record() refuses it, so a dry run's output never becomes a row)
                 if proof is not None:
-                    out.append({**row, "verdict": PROVED, "detail": f"{proof}: {PROOFS[proof]}"})
+                    out.append({**row, "verdict": PROVED, "detail": f"{proof}: {PROOFS[proof]}", "prove_only": True,
+                                "proof": proof, "crosscheck": "none"})
                 elif asmdiff.same_instructions(kind):
-                    out.append({**row, "verdict": "not proved", "detail": "; ".join(
+                    out.append({**row, "verdict": "not proved", "prove_only": True, "detail": "; ".join(
                         f"{k}: {row[w]}" for k, w in (("walk", "_unproved"), ("symbolic", "_unproved_symbolic"))
                         if row.get(w))})
                 continue
@@ -4265,14 +4758,16 @@ def main() -> int:
             append_verdict(starts, {**row, "proof": row["_proof"]})   # (a supervised worker: what a limit stops)
             pcode_emu.RELAXED.clear()
             if row["_proof"]:   # (the cross-check, bounded: cross_check())
-                v, d = cross_check(row["kind"], row["_proof"],
-                                   lambda: judge(ctx, oracle, obj, a, text, args.budget),
-                                   args.cross_check_memory, args.budget * CROSS_CHECK_SLACK)
-                if "cross-check not completed" in d.split(";", 1)[0]:
+                v, d, crosscheck = cross_checked(row["kind"], row["_proof"],
+                                                 lambda: judge(ctx, oracle, obj, a, text, args.budget),
+                                                 args.cross_check_memory, args.budget * CROSS_CHECK_SLACK)
+                if crosscheck.startswith(NOT_COMPLETED):
                     oracle.orig_runs.pop(a, None)   # (what the stopped runs held)
                     print(f"  {a:#x}: {d.split(';', 1)[0]}", flush=True)
             else:
-                v, d = settle(row["kind"], row["_proof"], *judge(ctx, oracle, obj, a, text, args.budget))
+                v, d, crosscheck = settled(row["kind"], row["_proof"],
+                                           *judge(ctx, oracle, obj, a, text, args.budget))
+            row["proof"], row["crosscheck"] = (row["_proof"], crosscheck) if v == PROVED else ("", "")
             relaxed = set(pcode_emu.RELAXED)   # (rules D and H: what the function's own comparisons needed)
             if v == "contradiction":
                 print(f"CONTRADICTION  {a:#x}  {row['file']}: {d}", flush=True)
@@ -4317,6 +4812,10 @@ def main() -> int:
                 release(oracle, a)
             if n % 25 == 0:
                 print(f"  {n} of {len(jobs)} ({time.time() - t:.0f} s)", flush=True)
+    for o in out:   # (the rules each verdict was judged under: record() takes only today's; a resumed one keeps its own)
+        o.setdefault("rules", RULES)
+        if args.prove_only:
+            o["prove_only"] = True
     if worker is not None:   # (the supervisor reports and records them: finish())
         Path(worker.out).write_text(json.dumps(out), encoding="utf-8")
         return 0
@@ -4385,8 +4884,14 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     # (a function stopped at a limit, limit_verdict(): nothing is recorded for it, and the row it had stays as it
     # was, --rejudge's included: the limit is the machine's, not a verdict on the function)
     limited = {int(o["address"], 16) for o in out if o["address"] and o.get("limit")}
+    refused = 0
     for o in out:
         if o["file"].startswith("src/") and o["address"] and o["verdict"] in RECORDED and not o.get("limit"):
+            why = evidence_ok(o)
+            if why is not None:   # (fails closed: nothing is written for it; see evidence_ok())
+                print(f"not recorded: {o['address']} ({o['verdict']}): {why}")
+                refused += 1
+                continue
             kept.add(int(o["address"], 16))
     if drop is not None:
         gone = sorted(a for a in drop if a not in kept and a not in limited and a in table)
@@ -4395,13 +4900,16 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
             del table[a]
     for o in out:
         if int(o["address"] or "0", 16) in kept:
+            proved = o["verdict"] == PROVED
             table[int(o["address"], 16)] = {"address": o["address"], "digest": o["digest"], "verdict": o["verdict"],
-                                             "rules": str(RULES), "detail": short(o["detail"])}
+                                             "rules": str(RULES), "detail": short(o["detail"]),
+                                             "proof": o["proof"] if proved else "",
+                                             "crosscheck": short(o["crosscheck"]) if proved else ""}
             n += 1
     write_table(table, path)
     print(f"{n} rows written to {path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path} "
-          f"({len(table)} in all)")
-    return 0
+          f"({len(table)} in all)" + (f"; {refused} not recorded (see above)" if refused else ""))
+    return 1 if refused else 0
 
 
 TARGETS: set[int] | None = None   # --rejudge: the only addresses judged

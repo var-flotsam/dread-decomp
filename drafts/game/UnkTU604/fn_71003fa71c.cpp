@@ -1,6 +1,7 @@
 // Unit 604 of tools/tu_map.py (no name hint): finds the group whose key is the actor's AI group
 // (fn_71011277a4) and sets the flag at +0x1471c of every other member's data (fn_71003f92ac). The lists are
-// those of UnkTU604_Lists_ovb0256.cpp. Names and layouts are placeholders.
+// those of UnkTU604_Lists_ovb0256.cpp. Names and layouts are placeholders. Out of src/ since its verdict under
+// rules 14 is no longer `behaves` (R2-17: the body calls SetOthersFlag, a helper of its own file).
 #include "game/UnkListEntry_b256.h"
 #include "game/UnkListGroup_b256.h"
 #include "game/UnkListGroups_b256.h"

@@ -598,10 +598,13 @@ python tools/equiv_test.py --version 2.1.0 --survivors OLD.json # what an earlie
 Judge the committed verdicts of data/equivalence.csv again and compare (the review of 2026-12-01, V3).
 
 ```sh
-python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out build/equiv-ci/rows.txt
+python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out R.txt --formats-out F.txt
 python tools/equiv_audit.py compare --json build/v3/rj_1.json --shard 1/4    # a dry --rejudge --shard 1/4 run
-python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-nightly    # every claim (nightly)
-python tools/equiv_audit.py run --version 2.1.0 --only @build/equiv-ci/rows.txt --work build/equiv-ci   # a PR's
+python tools/equiv_audit.py changed --base B.csv --out R.txt --tools-changed --seed SHA:N --sample-out S.txt
+python tools/equiv_audit.py pr-rows --version 2.1.0 --rows R.txt --formats F.txt --sample S.txt --out J.txt
+python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --budget 40 --limit 240 --work build/equiv-ci
+python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
+python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
 ```
 
 ### `tools/ref_check.py`
