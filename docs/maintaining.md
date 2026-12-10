@@ -189,12 +189,21 @@ placeholders past the module's end), the rows the generator classes as PLT stubs
 `linker` rows, and the bytes no row covers are padding, the module header or the PLT's header. It takes about a
 second and runs on every check. With `--derived` it also regenerates the list into `build\fnlist` and fails a row
 whose presence, size or `L` flag differs (about two minutes; names and subsystems are counted, not failed); that
-runs when the changed paths match `FNLIST_PATHS` (the generator, the modules it loads, `data/library_symbols.csv`,
-`data/function_list_changes.csv`) and on every nightly and manual run. Its hosted half is the `policy` job's
-`fnlist_check.py --base`: a pull request may add, remove or resize a row, or move one into or out of `L`, only
-together with a change to the generator or its tracked inputs, or with a row per address that it adds to
-`data/function_list_changes.csv` (`address,change,reason`; for a change no tracked file records, such as a new
-Ghidra export).
+runs when the changed paths match `FNLIST_PATHS` (exactly the generator's inputs, `GENERATOR_INPUTS` in
+`tools/fnlist_check.py`: the generator, the modules it loads and the data files they name; the check's own modules,
+`data/function_list_changes.csv` and the workflow) and on every nightly and manual run. Its hosted half is the
+`policy` job's `fnlist_check.py --base`, against the merge base: a pull request may add, remove or resize a row, or
+move one into or out of `L`, only together with a change to a generator input when the self-hosted job regenerates
+the list for it (`--regenerated`, which the job passes for a pull request from this repository only; since
+2026-12-10, the second review's R2-5), or with a row per address that it adds to `data/function_list_changes.csv`
+(`address,change,reason`; for a change no tracked file records, such as a new Ghidra export: the Ghidra scripts and
+the recon scripts the generator does not load write untracked files, so a change to one waives nothing, while
+`tools/recon/image.py` and `tools/recon/reflection.py`, which it loads, are generator inputs). With `--regenerated`, a
+change to any generator input (now including `data/names.csv` and `data/tu_map.csv`) waives every address, size and
+`L` change in the list; what backs it is the self-hosted job's regeneration, which fails a row that differs. A fork's pull request that changes the list is
+compared by hand: `python tools/fnlist_check.py --version 2.1.0 --derived` on its branch. `test_decomp_paths.py`
+fails when `GENERATOR_INPUTS` or `FNLIST_PATHS` differs from the generator's derived inputs, so the two lists stay
+one. A status letter other than the six fails too.
 The hosted `compile` job (`build.yml`) is skipped the same way, but only on pull requests that change
 nothing outside `docs/` and Markdown files (its `docs-only` job decides).
 

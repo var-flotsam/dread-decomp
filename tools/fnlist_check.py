@@ -12,13 +12,21 @@ The table itself (every mode; no game data):
   - a row is L exactly when tools/dread/library.py says its subsystem and name source are library code, the rule
     tools/gen_functions_csv.py writes it by.
 
---base REF (hosted, on every pull request; no game data): compared with REF, the set of (address, size) is the
-same and no row moved into or out of L. Such a change is legal only
-  - together with a change to the generator or what it reads that is tracked (GENERATOR_INPUTS: the generator, its
-    library rules, data/library_symbols.csv from tools/sigmatch.py, the recon and Ghidra export scripts); the
-    self-hosted check then regenerates the list and fails a row the generator does not write (--derived); or
+--base REF (hosted, on every pull request; no game data): compared with the merge base of REF and the head (not
+REF's tip, which may hold rows the change never saw), the set of (address, size) is the same and no row moved into
+or out of L. Such a change is legal only
+  - together with a change to a file the generator reads (GENERATOR_INPUTS: the generator, the tools/ modules it
+    loads and the data files those name), and only when the self-hosted check regenerates the list for this pull
+    request and fails a row the generator does not write (--derived). That job runs for a pull request from this
+    repository only, so the waiver needs --regenerated, which the policy job passes for such a pull request alone;
+    a fork's fails here, and the maintainer runs `--version VER --derived` locally (review of 2026-12-08, R2-5).
+    GENERATOR_INPUTS is a list of exact paths: tools/tests/test_decomp_paths.py derives the generator's load-time
+    import closure and the data files it names, and fails when this list, or the self-hosted job's FNLIST_PATHS,
+    differs from that; or
   - with a row of data/function_list_changes.csv (address,change,reason) that the same change adds, one per
-    address, so it shows in the diff for review (a re-export of Ghidra's analysis, which no tracked file records).
+    address, so it shows in the diff for review (a re-export of Ghidra's analysis, which no tracked file records:
+    the recon and Ghidra export scripts write untracked files under build/, so a change to one waives nothing).
+Every status must be one of the six letters (STATUSES), exactly.
 In 654 commits that changed data/functions/ before this check (2026-10-15 to 2026-12-02), no address or size
 changed after the list was first written and no row came or went; every move into or out of L came with a change
 to tools/gen_functions_csv.py or data/library_symbols.csv.
@@ -35,7 +43,8 @@ to tools/gen_functions_csv.py or data/library_symbols.csv.
 compares: a row present on one side only, a different size or a different L flag fails; differences in names,
 name sources or subsystems are counted on one line and do not fail.
 
-Usage: python tools/fnlist_check.py --base origin/main               # working tree vs the base (CI, policy job)
+Usage: python tools/fnlist_check.py --base origin/main               # working tree vs the merge base
+       python tools/fnlist_check.py --base origin/main --regenerated # the policy job, for this repository's PRs
        python tools/fnlist_check.py --base REF --head REF            # two commits
        python tools/fnlist_check.py --version 2.1.0 [--derived]      # against the dump (CI, self-hosted check job)
 """
@@ -45,7 +54,6 @@ from __future__ import annotations
 import argparse
 import csv
 import io
-import re
 import subprocess
 import sys
 import time
@@ -60,10 +68,16 @@ from dread.library import PADDING_WORDS, is_library, is_plt_stub  # noqa: E402
 
 BASE = 0x7100000000
 ALLOWANCES = "data/function_list_changes.csv"
-# Tracked files that change what tools/gen_functions_csv.py writes into the address, size or L columns. A pull
-# request that changes one of them may change those columns; the self-hosted check regenerates the list for it.
-GENERATOR_INPUTS = re.compile(
-    r"^tools/gen_functions_csv\.py$|^tools/dread/library\.py$|^data/library_symbols\.csv$|^tools/recon/|^tools/ghidra/")
+# Tracked files that change what tools/gen_functions_csv.py writes: the generator, the tools/ modules it loads (its
+# load-time import closure) and the data files those name, data/functions/ itself excepted. A pull request that
+# changes one of them may change the address, size and L columns when the self-hosted check regenerates the list for
+# it (--regenerated). Exact paths: tools/tests/test_decomp_paths.py derives the set and fails when this one differs.
+GENERATOR_INPUTS = (
+    "data/library_symbols.csv", "data/names.csv", "data/tu_map.csv",
+    "tools/dread/__init__.py", "tools/dread/library.py", "tools/dread/names.py", "tools/dread/paths.py",
+    "tools/gen_functions_csv.py", "tools/hostenv.py", "tools/nso.py", "tools/nso2elf.py",
+    "tools/recon/image.py", "tools/recon/reflection.py")
+STATUSES = ("O", "m", "M", "W", "U", "L")   # tools/check.py writes O m M W and U, gen_functions_csv.py U and L
 PLT0_FIRST = 0xA9BF7BF0  # stp x16, x30, [sp, #-16]!
 MOD0_WORDS = 7           # the MOD0 block: magic and six offsets
 
@@ -106,9 +120,19 @@ def allowances_at(ref: str | None) -> set[int]:
     return {int(r["address"], 16) for r in csv.DictReader(io.StringIO(text)) if r.get("address", "").strip()}
 
 
+def merge_base(base: str, head: str | None) -> str:
+    """The commit the change branched from: the merge base of `base` and `head` (HEAD when None)."""
+    return _git("merge-base", base, head or "HEAD").strip()
+
+
 def changed_files(base: str, head: str | None) -> list[str]:
-    """Paths the change touches: `head` (the working tree when None) against `base`."""
+    """Paths the change touches: `head` (the working tree when None) against `base` (a merge base: merge_base)."""
     return _git("diff", "--no-renames", "--name-only", base, *([head] if head else [])).split()
+
+
+def generator_inputs(paths: list[str]) -> list[str]:
+    """The paths among `paths` that are GENERATOR_INPUTS, exactly."""
+    return [p for p in paths if p in GENERATOR_INPUTS]
 
 
 # ---- the table on its own (no game data) -----------------------------------------------------------------------
@@ -129,6 +153,8 @@ def table_problems(files: dict[str, list[dict]]) -> list[str]:
                 out.append(f"{name}: unreadable row {r['address']},{r['size']}")
                 continue
             where = f"{a:#x} ({r['name']})"
+            if r["status"] not in STATUSES:
+                out.append(f"{where}: status {r['status']!r}, not one of {' '.join(STATUSES)}")
             if name != f"main_{(a - BASE) >> 20:02x}.csv":
                 out.append(f"{where}: in {name}, belongs in main_{(a - BASE) >> 20:02x}.csv")
             if s <= 0:
@@ -172,10 +198,11 @@ def denominator_changes(base: Rows, head: Rows) -> list[tuple[int, str]]:
 
 
 def judge(found: list[tuple[int, str]], generator: list[str], base_allowed: set[int],
-          head_allowed: set[int]) -> tuple[list, list]:
-    """(allowed, refused): everything is allowed when the change touches a generator input; otherwise a change
-    is allowed only by a data/function_list_changes.csv row this change adds for its address."""
-    if generator:
+          head_allowed: set[int], regenerated: bool = True) -> tuple[list, list]:
+    """(allowed, refused): everything is allowed when the change touches a generator input and the self-hosted
+    check regenerates the list for it (`regenerated`); otherwise a change is allowed only by a
+    data/function_list_changes.csv row this change adds for its address."""
+    if generator and regenerated:
         return found, []
     added = head_allowed - base_allowed
     return [f for f in found if f[0] in added], [f for f in found if f[0] not in added]
@@ -270,21 +297,29 @@ def report(title: str, problems: list[str], shown: int = 50) -> None:
         print(f"{title}: ... and {len(problems) - shown} more")
 
 
-def check_base(base: str, head: str | None) -> int:
+def check_base(base: str, head: str | None, regenerated: bool = False) -> int:
     head_files = files_at(head)
     problems = table_problems(head_files)
     report("TABLE", problems)
-    b, h = by_address(files_at(base)), by_address(head_files)
-    generator = [p for p in changed_files(base, head) if GENERATOR_INPUTS.search(p)]
-    ok, bad = judge(denominator_changes(b, h), generator, allowances_at(base), allowances_at(head))
-    why = f"the change also changes {', '.join(generator)}" if generator else f"listed in {ALLOWANCES} by this change"
+    fork = merge_base(base, head)
+    b, h = by_address(files_at(fork)), by_address(head_files)
+    generator = generator_inputs(changed_files(fork, head))
+    found = denominator_changes(b, h)
+    ok, bad = judge(found, generator, allowances_at(fork), allowances_at(head), regenerated)
+    why = f"the change also changes {', '.join(generator)}" if generator and regenerated \
+        else f"listed in {ALLOWANCES} by this change"
     for a, what in ok:
         print(f"allowed: {a:#x} {what} ({why})")
     for a, what in bad:
         print(f"DENOMINATOR: {a:#x} {what}")
     (bn, bb), (hn, hb) = counted(b), counted(h)
-    print(f"counted (not L): {bn:,} functions, {bb:,} bytes on {base}; {hn:,} functions, {hb:,} bytes here")
-    if bad:
+    print(f"counted (not L): {bn:,} functions, {bb:,} bytes at the merge base {fork[:12]} with {base}; "
+          f"{hn:,} functions, {hb:,} bytes here")
+    if bad and generator and not regenerated:
+        print(f"\nThe change also changes {', '.join(generator)}, but nothing regenerates the list for it here "
+              "(no --regenerated: the self-hosted check runs for this repository's pull requests only), so that "
+              "waives nothing. Regenerate and compare locally: python tools/fnlist_check.py --version <ver> --derived")
+    elif bad:
         print(f"\n{len(bad)} change(s) to the function list's addresses, sizes or L flags with no change to its "
               f"generator. The list is generated (tools/gen_functions_csv.py); if the change is intended, make it "
               f"there, or add a row per address to {ALLOWANCES} (address,change,reason) in this change.")
@@ -341,6 +376,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--head", help="with --base: a commit to check instead of the working tree")
     ap.add_argument("--version", help="check against the dump of this version (orig/, build/recon, build/ghidra_export)")
     ap.add_argument("--derived", action="store_true", help="with --version: also regenerate the list and compare")
+    ap.add_argument("--regenerated", action="store_true",
+                    help="with --base: the self-hosted check regenerates the list for this change, so a change to a "
+                         "generator input may waive denominator changes (the policy job, this repository's PRs)")
     args = ap.parse_args(argv)
     if bool(args.base) == bool(args.version):
         ap.error("give --base or --version")
@@ -348,8 +386,10 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--head goes with --base")
     if args.derived and not args.version:
         ap.error("--derived goes with --version")
+    if args.regenerated and not args.base:
+        ap.error("--regenerated goes with --base")
     if args.base:
-        return check_base(args.base, args.head)
+        return check_base(args.base, args.head, args.regenerated)
     sys.path.insert(0, str(ROOT / "tools" / "recon"))
     return check_game(args.version, args.derived)
 

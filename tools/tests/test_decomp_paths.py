@@ -10,6 +10,7 @@ the modules it and the generator load and the tracked files that decide a row's 
 
 import ast
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -135,6 +136,16 @@ def data_files(path: Path) -> set[str]:
     return found
 
 
+def generator_inputs() -> set[str]:
+    """The function list generator's inputs: tools/gen_functions_csv.py, the tools/ modules it loads (load time), and
+    the data/ files they name, data/functions/ (its output) excepted."""
+    mods = closure(TOOLS / "gen_functions_csv.py", at_load=True)
+    paths = {p.relative_to(ROOT).as_posix() for p in mods}
+    for p in mods:
+        paths |= {d for d in data_files(p) if not d.startswith("data/functions/")}
+    return paths
+
+
 def check_inputs() -> set[str]:
     """check.py, the tools/ modules it imports transitively, and the data/ files they name."""
     mods = closure(TOOLS / "check.py")
@@ -187,16 +198,43 @@ class DecompPaths(unittest.TestCase):
     def test_function_list_inputs_are_in_fnlist_paths(self):
         # What tools/fnlist_check.py and the generator it runs load, and the tracked files the generator's address,
         # size and L columns depend on, must regenerate the list when they change; the check job must run for them.
+        # One list (review of 2026-12-08, R2-5): the hosted check waives a denominator change for a change to a
+        # generator input (fnlist_check.GENERATOR_INPUTS) because the self-hosted job regenerates the list then, so
+        # GENERATOR_INPUTS is exactly the generator's load-time closure and the data files it names, and the
+        # tracked files FNLIST_PATHS matches are exactly those, the check's own modules, its allowance file and the
+        # workflow: neither list may cover a file the other does not.
+        import fnlist_check
         text = WORKFLOW.read_text(encoding="utf-8")
         fnlist, decomp = re.compile(decomp_paths(text, "FNLIST_PATHS")), re.compile(decomp_paths(text))
-        paths = {p.relative_to(ROOT).as_posix()
-                 for p in closure(TOOLS / "fnlist_check.py", TOOLS / "gen_functions_csv.py", at_load=True)}
-        paths |= {".github/workflows/check-local.yml", "data/library_symbols.csv", "data/function_list_changes.csv"}
-        self.assertIn("tools/dread/library.py", paths)
+        generator = generator_inputs()
+        self.assertIn("tools/dread/library.py", generator)
+        self.assertEqual(sorted(fnlist_check.GENERATOR_INPUTS), sorted(generator),
+                         "tools/fnlist_check.py's GENERATOR_INPUTS must be the generator's inputs, exactly")
+        checker = {p.relative_to(ROOT).as_posix() for p in closure(TOOLS / "fnlist_check.py", at_load=True)}
+        paths = generator | checker | {".github/workflows/check-local.yml", "data/function_list_changes.csv"}
         self.assertEqual(sorted(p for p in paths if not fnlist.search(p)), [],
                          "add these to FNLIST_PATHS in .github/workflows/check-local.yml")
         self.assertEqual(sorted(p for p in paths if not decomp.search(p)), [],
                          "add these to DECOMP_PATHS in .github/workflows/check-local.yml")
+        tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        if tracked:
+            self.assertEqual(sorted(p for p in tracked if fnlist.search(p) and p not in paths), [],
+                             "FNLIST_PATHS matches files that are not the generator's inputs or the check's: narrow "
+                             "it in .github/workflows/check-local.yml")
+
+    def test_a_generator_input_waives_only_with_a_regeneration(self):
+        # The reviewer's change: 500 rows from U to L and one comment line in a Ghidra export script. The script is
+        # not a generator input (it writes untracked files), so nothing is waived; a generator input waives only
+        # where the self-hosted check regenerates the list.
+        import fnlist_check as fc
+        found = [(0x7100000000 + 16 * i, "status U -> L") for i in range(500)]
+        self.assertEqual(fc.generator_inputs(["tools/ghidra/export.py", "data/functions/main_00.csv"]), [])
+        ok, bad = fc.judge(found, fc.generator_inputs(["tools/ghidra/export.py"]), set(), set(), regenerated=True)
+        self.assertEqual((len(ok), len(bad)), (0, 500))
+        gen = fc.generator_inputs(["tools/gen_functions_csv.py"])
+        self.assertEqual(gen, ["tools/gen_functions_csv.py"])
+        self.assertEqual(len(fc.judge(found, gen, set(), set(), regenerated=False)[1]), 500)
+        self.assertEqual(len(fc.judge(found, gen, set(), set(), regenerated=True)[0]), 500)
 
     def test_path_filter_diffs_without_rename_detection(self):
         # A file moved out of a watched path (src/ to drafts/) must show its old path too.

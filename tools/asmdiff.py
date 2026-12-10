@@ -266,6 +266,10 @@ class RelocReport:
     # (slot, what the original's cell holds: an address or an import's name) of each GOT reference read through a
     # cell inside the GOT, for tools/name_check.py --strict (one target, one slot)
     got_slots: list[tuple[int, int | str]] = field(default_factory=list)
+    # (section symbol, kind) of each section-relative reference counted as unchecked `section` or `string`, so that
+    # check.py can tell the function's own .rodata (a jump or lookup table) from other data when it sorts what a
+    # raised relocation ceiling allows (tools/dread/reloc_ceiling.py, classify)
+    sections: list[tuple[str, str]] = field(default_factory=list)
 
     def merge(self, other: RelocReport) -> None:
         self.checked.update(other.checked)
@@ -275,6 +279,7 @@ class RelocReport:
         self.statics.extend(other.statics)
         self.owned.extend(other.owned)
         self.got_slots.extend(other.got_slots)
+        self.sections.extend(other.sections)
 
 
 class Original:
@@ -1104,6 +1109,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             read = getattr(original, "data_at", None)
             if r.data is None or read is None or r.type not in ADRP_TYPES or off not in partner:
                 rep.unchecked[kind] += 1
+                rep.sections.append((r.symbol, kind))
                 continue
             # The content of a string literal or constant-pool entry: the bytes at the address the
             # original's ADRP + lo12 pair encodes must be the ones our object points at.
