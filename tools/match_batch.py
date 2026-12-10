@@ -1929,10 +1929,11 @@ def _harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
     drafts._state["compile_timeout"] = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
     requests = {r["custom_id"]: r for r in nb.read_jsonl(d / "requests.jsonl")}
     rows, jobs, bases, knowns = [], [], {}, {}
-    ledger = WriteLedger(d / WRITTEN, dry_run=args.dry_run)
     if not args.dry_run:
-        remove_leftovers([d / "harvest.json"] + [ROOT / m[k] for m in info["items"] for k in ("path", "own")
-                                                 if m.get(k)])
+        # the ledger's own rewrite of a torn last line (WriteLedger) writes through write_atomic too
+        remove_leftovers([d / "harvest.json", d / WRITTEN] + [ROOT / m[k] for m in info["items"]
+                                                              for k in ("path", "own") if m.get(k)])
+    ledger = WriteLedger(d / WRITTEN, dry_run=args.dry_run)
     # what an earlier harvest of the run wrote (custom_id -> (kept, file, grade)), and what stops a function
     settled: dict[str, tuple[str, str, str]] = {}
     stopped: dict[str, str] = {}

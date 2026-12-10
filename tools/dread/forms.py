@@ -31,7 +31,14 @@ spacing, a named constant, the constant first, a lambda, an integer type in plac
 library type or a macro of the project's headers does not hide them. Since the review of #1177: universal character
 names in identifiers, a typed local or alias made from a pointer cast and then indexed or stepped by a constant, a
 pointer or array alias, an array view (`T(*)[N]`, `T(&)[N]`), `std::next` on a cast, and a cast type written with
-decltype, typeof or a pointer trait. What text cannot show (an address worked out in
+decltype, typeof or a pointer trait. Since the second review of #1177: the typed-local tracking counts a local made
+from a cast of an object (`this`, `self`, a pointer to a class), not of a `void*`, an allocator's result or a
+pointer member (VIEWED_MEMORY: memory the function was handed, viewed as its element type), and counts `p[k]` and
+`p++` on it besides a constant step; a cast chosen by a conditional initialiser; `(&r)[4]` and a local made from a
+member's address and stepped; a pointer to member made from a cast; `std::array` and `std::span` over a cast; a cast
+passed to a function of the text that steps its parameter, or a call of one that returns a cast, then stepped; and
+an object read as another class through a C-style cast or a reinterpret_cast followed by `->` or `.`
+(MEMBER_THROUGH_CAST; a static_cast is a checked downcast and is not counted). What text cannot show (an address worked out in
 a narrow integer, a cast inside a function the candidate calls) needs the compiler (the plan's step 2, not built).
 """
 
@@ -57,9 +64,12 @@ BYTE_LOCAL = re.compile(rf"\b{BYTE_TYPE}\s*\*\s*(?:const\s+)?([A-Za-z_]\w*)\s*="
 
 def byte_local_offsets(code: str) -> int:
     """Uses of a byte-pointer local with a constant offset: `u8* b = (u8*)p; *(u32*)(b + 0x10)` or `b[0x10]`,
-    an offset cast in two steps."""
+    an offset cast in two steps. A local made only from casts of a `void*`, an allocator's result or a pointer
+    member is a view of memory the function was handed (`const u8* b = static_cast<const u8*>(data); b[1]`), not
+    counted."""
     n = 0
-    for name in set(BYTE_LOCAL.findall(code)):
+    viewed = _viewing_locals(code)
+    for name in set(BYTE_LOCAL.findall(code)) - viewed:
         n += len(re.findall(rf"(?<![\w.>]){re.escape(name)}\s*(?:[+-]\s*{NUMBER}\b|\[\s*{NUMBER}\s*\])", code))
     return n
 
@@ -341,11 +351,20 @@ POINTER_TRAITS = {"add_pointer_t", "add_pointer", "add_lvalue_reference_t", "add
 # Iterator steps that are pointer arithmetic on a pointer argument.
 STEP_CALLS = {"next", "prev", "advance"}
 
+# Calls whose result is fresh memory: a cast of it views that memory, not an object.
+ALLOCATORS = {"malloc", "calloc", "realloc", "alloca", "__builtin_alloca", "aligned_alloc", "new"}
+# Type words that are not a class: a cast to a pointer to one of them is not a cast to another class.
+BUILTIN_TYPES = {"void", "bool", "char", "short", "int", "long", "float", "double", "signed", "unsigned", "auto",
+                 "wchar_t", "char16_t", "char32_t", "u16", "u32", "s16", "s32", "f32", "f64", "f16", "uint16_t",
+                 "int16_t", "uint32_t", "int32_t", "const", "volatile", "std"} | BYTE_WORDS | INTEGER_TYPES
+MEMBER_THROUGH_CAST = "a member reached through a cast of the object to another class"
+ADDRESS_OFFSET = "an offset from an object's address, in any spelling"
+
 TOKEN_KINDS = ("a compiler builtin", "an attribute, alignment or no-alias mark", "an atomic or volatile access "
                "through the library", "a conversion between a pointer and an integer", "an address written as a "
                "number", "an offset through a byte pointer, in any spelling", "arithmetic on a cast pointer",
                "an offset of a named member", "a call of an offset helper", "a macro that expands to a steering form",
-               "a cast to a type written with decltype, typeof or a type trait")
+               "a cast to a type written with decltype, typeof or a type trait", MEMBER_THROUGH_CAST, ADDRESS_OFFSET)
 NAME = re.compile(r"[A-Za-z_]\w*")
 
 
@@ -571,9 +590,99 @@ def _constant(tok: str) -> bool:
                              r"[A-Z][A-Z0-9_]+", tok))
 
 
+def _declarations(toks: list[str]) -> tuple[set[str], dict[str, str]]:
+    """The names a text declares as `void*` (parameters and locals), and the names it declares as a pointer to a
+    class with that class's name (`UnkFoo* self` -> {"self": "UnkFoo"})."""
+    voids, classes = set(), {}
+    for i, t in enumerate(toks):
+        if not NAME.fullmatch(t) or toks[i + 1:i + 2] not in ([","], [")"], ["="], [";"]) or toks[i - 1:i] != ["*"]:
+            continue
+        j = i - 1
+        while j >= 0 and (toks[j] in ("*", "&", "const", "volatile", "::") or NAME.fullmatch(toks[j])):
+            j -= 1
+        words = [w for w in toks[j + 1:i] if w not in ("*", "&", "const", "volatile", "::", "std")]
+        if words == ["void"]:
+            voids.add(t)
+        elif len(words) == 1 and words[0] not in BUILTIN_TYPES and words[0] not in EXPRESSION_WORDS:
+            classes[t] = words[0]
+    return voids, classes
+
+
+def _core(operand: list[str]) -> list[str]:
+    """An operand without the parentheses around it and a leading `*`."""
+    while len(operand) >= 2 and operand[0] == "(" and _close(operand, 0) == len(operand) - 1:
+        operand = operand[1:-1]
+    while operand[:1] == ["*"]:
+        operand = operand[1:]
+    while len(operand) >= 2 and operand[0] == "(" and _close(operand, 0) == len(operand) - 1:
+        operand = operand[1:-1]
+    return operand
+
+
+def _operand_kind(operand: list[str], voids: set[str], classes: dict[str, str]) -> str:
+    """What a cast converts: "object" (`this`, `self`, a pointer to a class), "void" (a name declared `void*`),
+    "alloc" (an allocator's result), "member" (a member's value, which is itself a pointer), or "other". A cast to
+    `void*` on the way is looked through: `(T*)(void*)self` converts the object."""
+    core = _core(operand)
+    if not core:
+        return "other"
+    first = [c for c in _casts(core) if c[0] == 0]
+    if first and [w for w in first[0][2] if w not in ("const", "volatile")] == ["void", "*"]:
+        _, _, _, op = first[0]
+        return _operand_kind(core[op:_cast_end(core, 0, op)], voids, classes)
+    if len(core) == 1 and core[0] in voids:
+        return "void"                              # before `self`: a `void* self` is handed memory
+    if core in (["this"], ["self"]) or (len(core) == 1 and core[0] in classes):
+        return "object"
+    if core[0] in ALLOCATORS or core[:2] == ["operator", "new"] or (
+            NAME.fullmatch(core[0]) and re.search("alloc", core[0], re.I) and core[1:2] == ["("]):
+        return "alloc"
+    if len(core) >= 3 and len(core) % 2 == 1 and NAME.fullmatch(core[0]) and \
+            all(core[k] in (".", "->") and NAME.fullmatch(core[k + 1]) for k in range(1, len(core), 2)):
+        return "member"
+    return "other"
+
+
+def _after_groups(toks: list[str], start: int, end: int) -> str:
+    """The token after the expression toks[start:end], looking outside any grouping parentheses around it."""
+    while True:
+        nxt = toks[end] if end < len(toks) else ""
+        prev = toks[start - 1] if start > 0 else ""
+        if nxt == ")" and prev == "(" and not (start > 1 and re.fullmatch(r"[A-Za-z_]\w*|\)|\]|>", toks[start - 2])
+                                               and toks[start - 2] not in EXPRESSION_WORDS):
+            start, end = start - 1, end + 1
+            continue
+        return nxt
+
+
+def _initialiser_start(toks: list[str], start: int) -> int:
+    """For a cast inside a conditional initialiser (`T* p = c ? (T*)x : nullptr`), the index of the token after
+    the `=`; else start."""
+    depth, j, ternary = 0, start - 1, False
+    while j >= 0:
+        t = toks[j]
+        if t in (")", "]"):
+            depth += 1
+        elif t in ("(", "["):
+            if depth == 0:
+                return start
+            depth -= 1
+        elif depth == 0:
+            if t in (";", "{", "}", ","):
+                return start
+            if t == "?":
+                ternary = True
+            elif t == "=" and ternary:
+                return j + 1
+        j -= 1
+    return start
+
+
 def _assigned_name(toks: list[str], start: int) -> str | None:
     """The variable a cast at toks[start] initialises or is assigned to (`T* p = (T*)x`, `auto p = ...`,
-    `T (&a)[8] = *reinterpret_cast<...>(x)`), or None (a member, a comparison, anything else)."""
+    `T (&a)[8] = *reinterpret_cast<...>(x)`, `T* p = c ? (T*)x : y`), or None (a member, a comparison, anything
+    else)."""
+    start = _initialiser_start(toks, start)
     k = start - 1
     if toks[k:k + 1] == ["*"]:
         k -= 1                                     # `= *cast`: a reference bound to the object
@@ -613,6 +722,11 @@ def token_forms(code: str, macros: dict[str, str] | None = None, helpers: set[st
     byte_names = set()
     pointer_aliases, array_aliases = _aliases(toks)
     casts = _casts(toks, pointer_aliases)
+    voids, classes = _declarations(toks)
+    kinds = {start: _operand_kind(toks[op:_cast_end(toks, start, op)], voids, classes) for start, _, _, op in casts}
+    steppers, returners = _own_functions(toks)
+    own_types = {toks[k + 1] for k, w in enumerate(toks[:-2]) if w in ("struct", "class", "union")
+                 and NAME.fullmatch(toks[k + 1]) and toks[k + 2] in ("{", ":", "final")}
     for i, t in enumerate(toks):
         nxt = toks[i + 1] if i + 1 < len(toks) else ""
         prev = toks[i - 1] if i > 0 else ""
@@ -650,19 +764,61 @@ def token_forms(code: str, macros: dict[str, str] | None = None, helpers: set[st
         # a byte pointer made from a cast: `u8* b = (u8*)self;`, `auto* b = reinterpret_cast<char*>(p);`
         if t == "*" and re.fullmatch(r"[A-Za-z_]\w*", nxt) and toks[i + 2:i + 3] == ["="] \
                 and (prev in BYTE_WORDS or prev == "auto") and toks[i + 3:i + 4] in (["("], ["reinterpret_cast"],
-                                                                                   ["static_cast"]):
+                                                                                   ["static_cast"]) \
+                and kinds.get(i + 3) not in VIEWED_MEMORY:
             byte_names.add(nxt)
+        # a cast passed to a function the text defines that steps its parameter (`Get((u32*)self)` where `Get`
+        # returns `p[4]`), or a call of one that returns a pointer cast, then stepped (`As<u32>(self)[4]`)
+        if (t in steppers or t in returners) and nxt in ("(", "<") and not _defines(toks, i) \
+                and toks[i - 1:i] not in (["."], ["->"]):
+            k = _type_end(toks, i + 1) if nxt == "<" else i + 1
+            if toks[k:k + 1] == ["("]:
+                close = _close(toks, k)
+                args = toks[k + 1:close]
+                if (t in returners and _after_groups(toks, i, close + 1) in ("[", "+", "-")) or (
+                        t in steppers and any(c[2] and c[2][-1] in ("*", "&") and c[2][0] != "void"
+                                              and _operand_kind(args[c[3]:_cast_end(args, c[0], c[3])], voids,
+                                                                classes) not in VIEWED_MEMORY
+                                              for c in _casts(args, pointer_aliases) if not _in_call(args, c[0]))):
+                    n["a call of an offset helper"] += 1
+        # `(&r)[4]`, `(&self->a) + 2`: an address stepped by a constant
+        if t == "(" and nxt == "&" and not (prev and re.fullmatch(r"[A-Za-z_]\w*|\)|\]|>", prev)
+                                            and prev not in EXPRESSION_WORDS):
+            k = _member_chain_end(toks, i + 2)
+            if k > i + 2 and toks[k:k + 1] == [")"] and _constant_step(toks, k) in ("index", "step"):
+                n[ADDRESS_OFFSET] += 1
+        # std::span over a cast: `std::span<u32>((u32*)self, 6)[4]`
+        if t == "span" and nxt in ("<", "(", "{"):
+            k = _type_end(toks, i + 1) if nxt == "<" else i + 1
+            if toks[k:k + 1] in (["("], ["{"]):
+                args = toks[k + 1:_close(toks, k, toks[k], ")" if toks[k] == "(" else "}")]
+                if any(c[2] and c[2][-1] == "*" and c[2][0] != "void"
+                       and _operand_kind(args[c[3]:_cast_end(args, c[0], c[3])], voids, classes)
+                       not in VIEWED_MEMORY for c in _casts(args, pointer_aliases)):
+                    n["arithmetic on a cast pointer"] += 1
     for i, t in enumerate(toks):
         if t in byte_names and toks[i + 1:i + 2] in (["+"], ["-"], ["["]) and toks[i - 1:i] != ["*"]:
             n["an offset through a byte pointer, in any spelling"] += 1
     typed_names = set()   # locals and aliases made from a pointer cast: `auto p = reinterpret_cast<u32*>(self)`
+    address_names = set()   # locals made from a member's address: `u32* p = &self->a`
+    for i, t in enumerate(toks):
+        if t == "=" and toks[i + 1:i + 2] == ["&"] and i > 0 and NAME.fullmatch(toks[i - 1]) \
+                and toks[i - 2:i - 1] in (["*"], ["&"]):
+            k = _member_chain_end(toks, i + 2)
+            if k > i + 2 and toks[k:k + 1] in ([";"], [","]):
+                address_names.add(toks[i - 1])
     for start, _, ty, op in casts:
         end = _cast_end(toks, start, op)
         operand = toks[op:end]
+        kind = kinds[start]
         if set(ty) & TYPEOF_WORDS or set(ty) & POINTER_TRAITS:
             n["a cast to a type written with decltype, typeof or a type trait"] += 1
             continue
-        view = _array_view(ty) or (len(ty) == 2 and ty[0] in array_aliases and ty[1] in ("*", "&"))
+        if any(ty[k] == "::" and ty[k + 1] == "*" for k in range(len(ty) - 1)):
+            n[ADDRESS_OFFSET] += 1   # a pointer to member made from a cast: `reinterpret_cast<u32 T::*>(8)`
+            continue
+        view = _array_view(ty) or (len(ty) == 2 and ty[0] in array_aliases and ty[1] in ("*", "&")) \
+            or ("array" in ty and ty[-1] in ("*", "&"))
         if view:
             n["arithmetic on a cast pointer"] += 1   # an array laid over an object: its index is an offset
             continue
@@ -670,10 +826,19 @@ def token_forms(code: str, macros: dict[str, str] | None = None, helpers: set[st
             continue   # a function pointer type: RETYPED_CALL and TABLE_CALL read those
         pointer = ty[-1] == "*" or ty[-1] in pointer_aliases
         reference = ty[-1] == "&"
-        if pointer and ty[0] != "void":
+        if pointer and ty[0] != "void" and kind not in VIEWED_MEMORY:
             name = _assigned_name(toks, start)
             if name:
                 typed_names.add(name)
+        # ((UnkBar*)self)->x, reinterpret_cast<UnkBar*>(this)->x: the object read as another class (a static_cast
+        # is the language's checked conversion, a downcast, and is not counted; nor is a view struct the text itself
+        # defines, which the first-draft screen's view rules govern: placeholder names, no second view of a class)
+        words = [w for w in ty if w not in ("const", "volatile", "::", "std", "*", "&")]
+        if (pointer or reference) and toks[start] != "static_cast" and kind == "object" and len(words) == 1 \
+                and words[0] not in BUILTIN_TYPES and words[0] not in pointer_aliases and words[0] not in own_types \
+                and words[0] != classes.get(_core(operand)[0] if _core(operand) else "", "") \
+                and _after_groups(toks, start, end) == ("->" if pointer else "."):
+            n[MEMBER_THROUGH_CAST] += 1
         if not pointer and not reference and (toks[start] == "reinterpret_cast" or set(ty) & ADDRESS_TYPES):
             n["a conversion between a pointer and an integer"] += 1   # only a pointer converts so
         if pointer and 1 <= len(operand) <= 3 and re.fullmatch(r"0[xX][0-9a-fA-F]+[uUlL]*|[1-9]\d*[uUlL]*",
@@ -687,17 +852,93 @@ def token_forms(code: str, macros: dict[str, str] | None = None, helpers: set[st
                 n["an offset through a byte pointer, in any spelling"] += 1
         elif pointer and ty[0] != "void" and _stepped(toks, start, end):
             n["arithmetic on a cast pointer"] += 1
-    # a typed local made from a cast, then indexed or stepped by a constant: `p[4]`, `*(p + 4)`, `p += 4`,
-    # `std::next(p, 4)` (a loop's `p[i]` is not counted)
+    # a typed local made from a cast of an object (not of a `void*`, an allocator's result or a pointer member),
+    # then indexed or stepped: `p[4]`, `p[k]`, `*(p + 4)`, `p += 4`, `p++`, `std::next(p, 4)`; a local made from a
+    # member's address, then indexed or stepped by a constant: `u32* p = &self->a; p[2]`
     for i, t in enumerate(toks):
-        if t not in typed_names or toks[i - 1:i] in (["."], ["->"]):
+        if t not in typed_names and t not in address_names or toks[i - 1:i] in (["."], ["->"]):
             continue
         if i > 0 and NAME.fullmatch(toks[i - 1]) and toks[i - 1] not in EXPRESSION_WORDS:
             continue                                   # a declaration of another variable of the name
         step = _constant_step(toks, i)
-        if step and (t not in byte_names or step == "call"):   # a byte pointer's index is counted above
-            n["arithmetic on a cast pointer"] += 1
+        if t in typed_names:
+            if not step and (toks[i + 1:i + 3] in (["+", "+"], ["-", "-"])     # TOKEN reads `++` as two `+`
+                             or toks[max(0, i - 2):i] in (["+", "+"], ["-", "-"])
+                             or (toks[i + 1:i + 2] == ["["] and toks[i + 2:i + 4] != ["0", "]"])):
+                step = "variable"
+            if step and (t not in byte_names or step == "call"):   # a byte pointer's index is counted above
+                n["arithmetic on a cast pointer"] += 1
+        elif step:
+            n[ADDRESS_OFFSET] += 1
     return n
+
+
+VIEWED_MEMORY = ("void", "alloc", "member")   # a cast of these views memory the text was handed (narrow tracking)
+
+
+def _viewing_locals(code: str) -> set[str]:
+    """The names a text sets only from casts of a `void*`, an allocator's result or a pointer member."""
+    toks = tokens(code)
+    voids, classes = _declarations(toks)
+    seen: dict[str, set[str]] = {}
+    for i, t in enumerate(toks):
+        if t == "=" and i > 0 and NAME.fullmatch(toks[i - 1]) and toks[i - 2:i - 1] not in (["."], ["->"]):
+            rest = toks[i + 1:]
+            first = [c for c in _casts(rest) if c[0] == 0]
+            kind = _operand_kind(rest[first[0][3]:_cast_end(rest, 0, first[0][3])], voids, classes) if first \
+                else "other"
+            seen.setdefault(toks[i - 1], set()).add(kind)
+    return {name for name, ks in seen.items() if ks <= set(VIEWED_MEMORY)}
+
+
+def _member_chain_end(toks: list[str], i: int) -> int:
+    """From toks[i], a name reached through `.` and `->` (`r`, `self->a`, `obj.base.x`): the index after it, or i
+    when there is none or it ends in a call or an index (an element's address is the element's own)."""
+    if i >= len(toks) or not NAME.fullmatch(toks[i]) or toks[i] in EXPRESSION_WORDS:
+        return i
+    j = i + 1
+    while j + 1 < len(toks) and toks[j] in (".", "->") and NAME.fullmatch(toks[j + 1]):
+        j += 2
+    return i if toks[j:j + 1] in (["("], ["["]) else j
+
+
+def _defines(toks: list[str], i: int) -> bool:
+    """Whether the name at toks[i] is a function's definition or declaration, not a call: its parameter list is
+    followed by `{`, `;` after `const`/`noexcept`, or the name follows a type."""
+    k = _type_end(toks, i + 1) if toks[i + 1:i + 2] == ["<"] else i + 1
+    if toks[k:k + 1] != ["("]:
+        return False
+    j = _close(toks, k) + 1
+    while j < len(toks) and toks[j] in ("const", "noexcept", "override"):
+        j += 1
+    return toks[j:j + 1] == ["{"]
+
+
+def _own_functions(toks: list[str]) -> tuple[set[str], set[str]]:
+    """The functions a text defines that step a pointer parameter by a constant (`u32 Get(u32* p) { return p[4];
+    }`: a cast passed to one is an offset taken in another place), and those that return a pointer cast (`T*
+    As(void* p) { return (T*)p; }`: a call of one is a cast in another place)."""
+    steppers, returners = set(), set()
+    for i, t in enumerate(toks):
+        if not NAME.fullmatch(t) or t in EXPRESSION_WORDS or t in ("if", "while", "for", "switch", "catch") \
+                or not _defines(toks, i) or toks[i - 1:i] in (["."], ["->"]):
+            continue
+        k = _type_end(toks, i + 1) if toks[i + 1:i + 2] == ["<"] else i + 1
+        close = _close(toks, k)
+        params = toks[k + 1:close]
+        pointers = {params[m] for m in range(1, len(params)) if NAME.fullmatch(params[m])
+                    and params[m - 1] == "*" and params[m + 1:m + 2] in ([","], [")"], [])}
+        j = close + 1
+        while toks[j] != "{":
+            j += 1
+        body = toks[j:_close(toks, j, "{", "}") + 1]
+        for c in _casts(body):
+            if c[0] > 0 and body[c[0] - 1] == "return" and c[2] and c[2][-1] in ("*", "&") and c[2][0] != "void":
+                returners.add(t)
+        if any(w in pointers and body[m - 1] not in (".", "->") and _constant_step(body, m) in ("index", "step")
+               for m, w in enumerate(body)):
+            steppers.add(t)
+    return steppers, returners
 
 
 def _constant_step(toks: list[str], i: int) -> str:

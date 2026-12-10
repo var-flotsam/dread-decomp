@@ -76,39 +76,68 @@ rules in `.claude/settings.json` (for the Bash and PowerShell tools) match the d
 command, not in one word order: `gh ... --admin`, `git ... --no-verify`, `git commit -n`, and `git push` with
 `--force`, `-f`, `--mirror`, a `+refspec`, a `:main` destination or the `archive` remote
 (`--force-with-lease` to a `claude/*` branch still works). A PreToolUse hook, `tools/hooks/bash_guard.py`,
-parses the command into the simple commands it runs (lists and pipes, subshells, braces, `if`, loops, `case`,
-function bodies, `!`, line continuations, `$(...)`, `bash -c` in any flag cluster, `pwsh -Command`, `eval`,
-combined short flags such as `-anm`, any prefix git accepts of a long option such as `--mirr` or `--no-veri`,
-and `git -c core.hooksPath=`) and refuses the same things, plus `git reset --hard`, `git clean`,
-`gh repo delete` in any word order and `git send-pack` with `--force`, `--mirror`, a `+refspec` or `main`; it
-asks, rather than refuses, before a push of anything but a `claude/*` branch to `origin`. For bash it reads
-quotes, comments, substitutions and here-documents as bash does: a here-document body is skipped only when its
-`<<` is an unquoted operator and its delimiter line is found. A variable the same line sets to a literal word
-(`N=5; gh pr view $N`) is replaced by its value. What it cannot read it asks about rather than lets through:
+reads each command line with two readers and returns the stricter decision (deny over ask over nothing). The
+first is main's reader as it stood before the second review of #1177 (`tools/hooks/bash_guard_legacy.py`, kept
+unchanged): a floor, so nothing it refused or asked about is let through. The second only adds strictness.
+It refuses `gh ... --admin`, `gh repo delete`, `git commit --no-verify`/`-n` (also in a cluster such as
+`-anm`), `--no-verify` on any git subcommand, `git -c core.hooksPath=` (also `--config-env`, or `GIT_CONFIG_*`
+variables naming it), `git push` with `--force`, `-f`, `--mirror`, a `+refspec`, `main` as the destination
+(also `:main`, `HEAD` on main, `--delete main`) or the archive or MPT-Decomp repository, `git send-pack` with
+`--force`, `--mirror`, a `+refspec` or `main`, and `git reset --hard` and `git clean`, in any word order and by
+any prefix git accepts of a long option (`--mirr`, `--no-veri`, `--har`; `--f` and `--force-` too). It asks
+about:
 
-- a pipe, here-document or here-string into a shell or interpreter; inline interpreter code (`python -c`); an
-  encoded PowerShell command;
-- a script run with `.` or `source`; `eval` or `Invoke-Expression` of anything but literal text; PowerShell's
-  `& (...)` and `. (...)`; `env -S`; a command run through a tracer or other wrapper whose options the hook does
-  not read (`strace`, `gdb`, `watch`, `flock`, `su` and the like);
-- a command word that is a variable the line does not set; a git or gh argument that is one where a flag could
-  be (except in gh's read-only `pr view/checks/diff/list/status`, `run view/list/watch`, `issue view/list`);
-- git configuration on the command line (`-c`, `--config-env`, any key) or in the environment
-  (`GIT_CONFIG_*`, `GIT_SSH*`, `GIT_EXEC_PATH`; with `core.hooksPath` it refuses); `git config` setting an
-  alias, a remote, a push or url setting, an include, a credential helper, or a core hook, ssh or fsmonitor
-  setting (`git config core.hooksPath tools/hooks` excepted); `git send-pack` otherwise;
-- `gh api` with a method other than GET (`-X`, `--method`, or fields or `--input`, which imply POST), except a
-  GraphQL query that is not a mutation;
-- a redirection into a path of the repository that git does not ignore, and more than 8 redirections on a line;
-- a line that names a refused command more often than the parse found it, the text of a commit or tag message
-  and of a pull request's title or body not counted;
-- a line not read within 5 seconds, and hook input not in the expected form.
+- a push of anything but a `claude/*` branch to `origin`; `--all`, `--tags`, `--branches`, `--prune`, a
+  wildcard refspec, `--receive-pack`, `--exec` or `--repo` on a push; `git send-pack` otherwise;
+  `git remote set-url`, `add` or `rename`; `git update-ref`; `git branch` deleting, moving or forcing `main`;
+- `git config` with two or more words that are not options, with `--add`, `--replace-all`, `--unset*`,
+  `--edit`, `--file`, `--global`, `--system` (or `-e`, `-f`), or naming an `alias.`, `remote.`, `url.`,
+  `core.`, `include`, `push.` or `credential.` key anywhere, also when only reading it (so
+  `git config core.hooksPath tools/hooks` asks); git configuration on the command line (`-c`, `--config-env`,
+  `--exec-path`) or in the environment (`GIT_CONFIG*`, `GIT_SSH*`, `GIT_EXEC_PATH`); 200 or more git options
+  before the subcommand;
+- `gh api` with `-X`/`--method` other than GET, any `-f`, `-F`, `--field`, `--raw-field` or `--input`, or
+  `graphql` at all (flag clusters such as `-iXDELETE` are read letter by letter);
+- a variable, parameter expansion, substitution, glob or brace expansion as the command word, anywhere in a git
+  argument list, in a gh argument list (except gh's read-only `pr view/checks/diff/list/status`,
+  `run view/list/watch`, `issue view/list`), in a wrapper's words (`timeout`, `env`, `sudo` and the like), in
+  `find`'s arguments, or where a shell or an interpreter reads its options (`bash "$S"`). No variable is
+  expanded, not even one the same line sets;
+- what it does not read: a backtick, `$( )`, `<( )`, `>( )`, `$'...'`, `find -exec` (`-execdir`, `-ok`,
+  `fd -x`), `xargs`, `awk`, inline code (`python -c`, `node -e`, `perl -e`, `bash -c`, `pwsh -Command`, an
+  encoded command, `cmd /c` unless its command line is a plain one), a shell or interpreter reading code from
+  standard input (a pipe or here-document into it), `eval`, `source`, `.`, PowerShell's `$( )`, `@( )`,
+  `Invoke-Expression`, `Start-Process`, `Invoke-Command` and `&` of an expression or a script block, `env -S`,
+  and an unclosed quote. On such a line the raw text decides as main's reader did on text it could not
+  tokenize: a denied phrase there refuses, anything else asks;
+- a command run through a wrapper whose options it does not read (`strace`, `gdb`, `watch`, `flock`, `su` and
+  the like);
+- a line whose raw text names a refused phrase more often than the parse found it in real git and gh commands
+  (`git push`, `git commit`, `git reset`, `git clean`, `git config`, `git remote`, `git send-pack`,
+  `gh pr merge`, `gh repo delete`, `gh api`, and the words `--admin`, `--no-verify` and its prefixes,
+  `hooksPath`). Nothing is subtracted: a commit message or a pull request body naming one is asked about;
+- a redirection into a path of the repository that git does not ignore, into a variable, and more than 8
+  redirections on a line;
+- a line not read within 5 seconds (refused instead when its raw text names a denied phrase: that scan runs
+  before the reader starts), an error in the reader, and hook input not in the expected form.
+
+How it reads: a lexer reads quotes, escapes, `$name`, `${...}`, `$((...))`, comments, here-documents and
+redirections as bash does (PowerShell's quotes, here-strings, backtick escapes and `--%` for PowerShell),
+splits simple commands at every operator, grouping and reserved word (braces, `if`, loops, `case`, `select`,
+function bodies, `!`, `coproc`), and marks each word dynamic or not. A digit word is a file descriptor only
+when it touches its operator (`2>`, not `2 >`). Nothing it sets aside is dropped: each line of a here-document
+body, each comment and the inside of `(( ))` are also read as command lines. The raw text it counts and scans
+has only quote characters and backslashes removed, and is read both with line continuations joined and as it
+stands. The hook has no opinion on a line only when main's reader has none, the whole line was read with
+nothing it does not read, no check asked or refused, and the raw phrase count agrees with the parse.
 
 Out of scope: what a script file runs (`bash x.sh`, `python x.py`), an alias or function defined in an earlier
-command or in git's configuration files, a variable set in an earlier command, and words a program builds at
-run time. `tools/tests/test_bash_guard.py` holds the commands each must refuse, ask about and let through. Both
-are a convenience against mistakes, not a security boundary. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
-either takes effect only once the main checkout is fast-forwarded; if the script is missing there, the hook
+command or in git's configuration files, a variable set in an earlier command, a program that runs a command
+named in its own option (`tar --to-command`, `rsync -e`) when the text names no refused phrase, and words a
+program builds at run time. `tools/tests/test_bash_guard.py` holds the commands each must refuse, ask about and
+let through, and checks that no decision is weaker than main's reader. Both are a convenience against mistakes,
+not a security boundary. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
+either takes effect only once the main checkout is fast-forwarded; if either script is missing there, the hook
 lets every command through.
 
 ## Merging a pull request

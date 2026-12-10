@@ -317,6 +317,15 @@ class Harvest(unittest.TestCase):
         self.assertTrue(unrelated.exists())
         self.assertIn("removed .CUnit.cpp.4242.harvest.tmp", self.out.getvalue())
 
+    def test_leftover_of_the_ledgers_own_rewrite_is_removed(self):
+        """A harvest stopped while rewriting a torn ledger leaves write_atomic's temporary beside written.jsonl."""
+        self.assertEqual(self.harvest(), 0)
+        tmp = self.d / f".{mb.WRITTEN}.4242.harvest.tmp"
+        tmp.write_text("half a ledger", encoding="utf-8")
+        self.assertEqual(self.harvest(), 0)
+        self.assertFalse(tmp.exists())
+        self.assertIn(f"removed .{mb.WRITTEN}.4242.harvest.tmp", self.out.getvalue())
+
     def test_unit_file_changed_during_the_write_is_read_again(self):
         calls = []
 

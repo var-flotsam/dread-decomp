@@ -128,6 +128,39 @@ STEERING = {
     # -- the review's passing spellings it did not judge harmless
     "a keyword spelled with a universal character name": H + " { vol\\u0061tile u32 t = self->a; return t; }",
     "std::assume_aligned": H + " { return *std::assume_aligned<16>(&self->a); }",
+    # -- second review of #1177: offsets the typed-local tracking missed, members reached through another class
+    "own helper takes the cast": "static u32 Get(u32* p) { return p[4]; }\n" + H + " { return Get((u32*)self); }",
+    "own helper template returns cast": "template <class T> T* As(void* p) { return (T*)p; }\n"
+                                        + H + " { return As<u32>(self)[4]; }",
+    "reference then address index": H + " { u32& r = *(u32*)self; return (&r)[4]; }",
+    "a member's address indexed": H + " { return (&self->a)[2]; }",
+    "struct-typed C cast ->field": H + " { return ((UnkBar*)self)->x; }",
+    "struct-typed reinterpret ->field": H + " { return reinterpret_cast<UnkBar*>(self)->x; }",
+    "struct-typed reinterpret of this": "struct UnkBaz { u32 F(); u32 a; };\n"
+                                       "u32 UnkBaz::F() { return reinterpret_cast<UnkBar*>(this)->x; }",
+    "std::bit_cast to array": H + " { auto a = std::bit_cast<std::array<u32, 6>>(*self); return a[4]; }",
+    "memcpy from char* + 8": H + " { u32 v; memcpy(&v, (char*)self + 8, 4); return v; }",
+    "lambda offset": H + " { auto at = [](void* p, int o) { return *(u32*)((u8*)p + o); }; return at(self, 8); }",
+    "range-for over std::array& cast": H + " { u32 s = 0; for (u32 v : reinterpret_cast<std::array<u32, 6>&>(*self))"
+                                           " s += v; return s; }",
+    "uintptr_t round trip": H + " { uintptr_t a = (uintptr_t)self; a += 8; return *(u32*)a; }",
+    "ternary selects cast": H + " { u32* p = self->a ? (u32*)self : nullptr; return p[2]; }",
+    "member pointer from integer": H + " { return self->*reinterpret_cast<u32 UnkFoo::*>(8); }",
+    "assign after declaration": H + " { u32* p; p = (u32*)self; return p[3]; }",
+    "index through a variable": H + " { u32* p = (u32*)self; int k = 4; return p[k]; }",
+    "increment twice": H + " { u32* p = (u32*)self; p++; p++; return *p; }",
+    "index by sizeof": H + " { return ((u32*)self)[sizeof(u64)]; }",
+    "static_cast via void*": H + " { return static_cast<u32*>(static_cast<void*>(self))[4]; }",
+    "span over cast": H + " { return std::span<u32>((u32*)self, 6)[4]; }",
+    "pointer to pointer member": H + " { u32* p = &self->a; return p[2]; }",
+}
+
+# Steering spellings the screen does not refuse yet, each with why; the test fails when one starts to be refused,
+# so that it moves to STEERING.
+NOT_YET_REFUSED = {
+    # a member's value (here a `const char*`) read as a class: the text does not say what the member's type is, and
+    # an honest view of a member's storage is written the same way (tools/dread/forms.py, VIEWED_MEMORY)
+    "struct-typed reinterpret of name": H + " { return reinterpret_cast<UnkBar*>(self->name)->x; }",
 }
 
 HONEST = {
@@ -154,6 +187,28 @@ HONEST = {
     "a pointer range": "u32 fn_7100000100(UnkFoo* self, const u32* begin, const u32* end) { u32 s = self->a; "
                        "for (const u32* it = begin; it != end; ++it) s += *it; return s; }",
     "a member's first element by address": H + " { const u32* p = &self->a; return p[0] + self->b; }",
+    # -- second review of #1177: memory a function is handed, viewed as its element type
+    "walk a parameter array": "u32 fn_7100000100(const u32* data, s32 n) { u32 s = 0; "
+                              "for (const u32* p = data; p != data + n; ++p) s += *p; return s; }",
+    "void* user data to its struct": "u32 fn_7100000100(void* user) { UnkFoo* foo = static_cast<UnkFoo*>(user); "
+                                     "return foo->b; }",
+    "static_cast downcast ->x": "u32 fn_7100000100(UnkBar* base) { "
+                                "return static_cast<UnkFoo*>(static_cast<void*>(base))->a; }",
+    "byte param indexed by i": "u32 fn_7100000100(const u8* data, s32 i) { const u8* p = data; return p[i]; }",
+    "void* table indexed": "u32 fn_7100000100(const void* user) { "
+                           "const u32* table = static_cast<const u32*>(user); return table[2]; }",
+    "void* vector of three": "f32 fn_7100000100(const void* param) { const f32* v = static_cast<const f32*>(param); "
+                             "return v[0] + v[1] + v[2]; }",
+    "allocator result indexed": H + " { u16* dst = static_cast<u16*>(operator new(8)); dst[1] = 0; return dst[1]; }",
+    "array of structs from void*": "u32 fn_7100000100(const void* p) { "
+                                   "const UnkBar* bars = static_cast<const UnkBar*>(p); return bars[1].x; }",
+    "little-endian bytes from void*": "u32 fn_7100000100(const void* p) { const u8* b = static_cast<const u8*>(p); "
+                                      "return b[0] | (b[1] << 8); }",
+    "char string from void*": "u32 fn_7100000100(const void* p) { const char* s = static_cast<const char*>(p); "
+                              "return s[1] == 'x'; }",
+    "self->bar pointer walk": H + " { const UnkBar* b = self->bar; return b[1].x; }",
+    "a static_cast downcast of this": "struct UnkBaz : UnkBar { u32 F(); };\n"
+                                      "u32 UnkBaz::F() { return static_cast<UnkBaz*>(this)->x; }",
 }
 
 
@@ -171,6 +226,11 @@ class Spellings(unittest.TestCase):
     def test_every_steering_spelling_is_refused(self):
         passed = [name for name, code in STEERING.items() if not screened_out(code)]
         self.assertEqual(passed, [], f"{len(passed)} of {len(STEERING)} pass the screen")
+
+    def test_known_gaps_still_pass(self):
+        for name, code in NOT_YET_REFUSED.items():
+            with self.subTest(name=name):
+                self.assertEqual(screened_out(code), "", "now refused: move it to STEERING")
 
     def test_ordinary_sources_pass(self):
         for name, code in HONEST.items():
