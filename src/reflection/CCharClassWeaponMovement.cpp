@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -40,15 +41,15 @@ void CCharClassWeaponMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_sDamageSource_SetterFunction")
         fn_7100ab35a8(fn, "_m_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "sDamageSource");
-    DREAD_REFLECTED_FIELD_OF("EDamageType", "eDamageType", offsetof(CCharClassWeaponMovement, eDamageType), (DefaultValue, 0), (Description, base::global::CRntString("")));
-    DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", offsetof(CCharClassWeaponMovement, eDamageStrength), (DefaultValue, 0), (Description, base::global::CRntString("")));
+    DREAD_REFLECTED_FIELD_OF("EDamageType", "eDamageType", offsetof(CCharClassWeaponMovement, eDamageType), (DefaultValue, EDamageType::UNKNOWN), (Description, base::global::CRntString("")));
+    DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", offsetof(CCharClassWeaponMovement, eDamageStrength), (DefaultValue, EDamageStrength::DEFAULT), (Description, base::global::CRntString("")));
     DREAD_REFLECTED_FIELD(f32, "fSpeed", offsetof(CCharClassWeaponMovement, fSpeed), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FUNCTION_OF("_sCollisionMask_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100ab3bb4);
     DREAD_REFLECTED_FUNCTION("_sCollisionMask_SetterFunction")
         fn_7100ab3724(fn, "_sCollisionMask_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollisionMask", (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bWantsProcessBreakableTileHit", offsetof(CCharClassWeaponMovement, bWantsProcessBreakableTileHit), (DefaultValue, true));
-    DREAD_REFLECTED_FIELD_OF("EForcedDamageMode", "eForcedDamageMode", offsetof(CCharClassWeaponMovement, eForcedDamageMode), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("EForcedDamageMode", "eForcedDamageMode", offsetof(CCharClassWeaponMovement, eForcedDamageMode), (DefaultValue, EForcedDamageMode::NOT_FORCED));
     DREAD_REFLECTED_FIELD(bool, "bSetHitPosOnCollisionProcessed", offsetof(CCharClassWeaponMovement, bSetHitPosOnCollisionProcessed), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bAllowMultipleHitsToSameEntity", offsetof(CCharClassWeaponMovement, bAllowMultipleHitsToSameEntity), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bIgnoreSamusCannonImpactDuringMelee", offsetof(CCharClassWeaponMovement, bIgnoreSamusCannonImpactDuringMelee), (DefaultValue, true));

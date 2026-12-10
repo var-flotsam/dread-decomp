@@ -203,6 +203,34 @@ class ExtraTables(unittest.TestCase):
         self.assertTrue(gc.has_padding(["    alignas(4) u8 pad_0x14[0xc];"]))
         self.assertFalse(gc.has_padding(["    u8 pad_0x14[0xc];  // a comment", "    // u8 pad_0x14[0xc];"]))
 
+    def test_opening_comment_names_members_only_when_the_class_has_some(self):
+        types = {**TYPES, "CBare": {"type": "CBare", "kind": "class", "parent": "CMid", "size": "0x20"}}
+        bare = gc.header("CBare", types, FIELDS)
+        self.assertNotIn("at their offsets", bare)
+        self.assertIn("// data/class_members.csv and data/class_methods.csv; regenerate rather than edit.\n#", bare)
+        self.assertIn("The class's members\n// at their offsets.", gc.header("CLeaf", TYPES, FIELDS))
+
+    def test_descriptor_line_says_its_traits_are_in_the_source(self):
+        lines = gc.class_lines("CLeaf", TYPES, FIELDS)[0]
+        self.assertNotIn("its descriptor's traits", " ".join(lines))
+        self.assertIn("    // The reflection functions it has (src/reflection/) and its descriptor, whose traits are "
+                      "defined there.", lines)
+
+    def test_a_namespace_standing_for_an_undeclared_class_says_so(self):
+        types = {**TYPES, "CHost::CTunable": {"type": "CHost::CTunable", "kind": "class", "parent": "CMid",
+                                              "size": "0x20"},
+                 "game::CHost::CInner": {"type": "game::CHost::CInner", "kind": "class", "parent": "CMid",
+                                         "size": "0x20"}}
+        lines = gc.class_lines("CHost::CTunable", types, FIELDS)[0]
+        self.assertEqual(lines[:2], [f"// CHost {gc.CLASS_NAMESPACE_NOTE}", "namespace CHost {"])
+        self.assertEqual(gc.class_lines("game::CHost::CInner", types, FIELDS)[0][:2],
+                         [f"// CHost {gc.CLASS_NAMESPACE_NOTE}", "namespace game::CHost {"])
+        # a namespace's own name (lower case, or GUI) and a declared host (class X::Y, no namespace) have no note
+        self.assertEqual(gc.class_lines("base::core::CRoot", TYPES, FIELDS)[0][0], "namespace base::core {")
+        self.assertFalse(gc.CLASS_NAME.fullmatch("GUI"))
+        nested = {**TYPES, "CMid::CPart": {"type": "CMid::CPart", "kind": "class", "parent": "CMid", "size": "0x20"}}
+        self.assertTrue(gc.class_lines("CMid::CPart", nested, FIELDS)[0][0].startswith("class CMid::CPart"))
+
     def test_init_row_and_overlaps(self):
         extra = gc.Extra(members={"CLeaf": [member("CLeaf", "0x1c", "bool", "bOn", init="true")]})
         self.assertIn("    bool bOn = true;  // 0x1c", gc.class_lines("CLeaf", TYPES, FIELDS, extra)[0])

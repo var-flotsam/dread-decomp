@@ -128,10 +128,10 @@ struct TypeConstant {
 };
 
 // Adds one attribute of a field. In a field typed by a type object (TYPED), an integer value is a
-// value of that type, added under it.
+// value of that type, added under it; so is an enumerator of the field's enum (four bytes, as the integer).
 template <class T, bool TYPED>
 inline void AddAttribute(Attributes& attrs, const CType* field_type, const AttributeKey& key, const T& value) {
-    if constexpr (TYPED && std::is_same_v<T, s32>)
+    if constexpr (TYPED && (std::is_same_v<T, s32> || std::is_enum_v<T>))
         attrs.Add<T>(key, field_type, value);
     else
         attrs.Add<T>(key, value);

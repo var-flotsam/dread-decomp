@@ -189,6 +189,21 @@ class Parse(unittest.TestCase):
         self.assertIn(f"extern base::reflection::CType g_unk_{desc:x};", decls)
         self.assertIn(f"Add<u8>(fn_{KEY:x}(), &g_unk_{desc:x}, -2);", src)
 
+    def test_enum_kept_in_a_guarded_static(self):
+        desc, none, all_ = 0x7101600000, 0x7101d57cc8, 0x7101d57cb8
+
+        def evs(held, src=None):
+            tail = [Event("ret"), bl(ra.GUARD_ACQUIRE)] + ([val("flagtest", src, 1)] if src else [])
+            return [bl(ra.GET_ATTRS), bl(KEY), val("global", held, 4), val("reftype", desc, 8), bl(ra.ADD_ATTR), *tail]
+        # the timeline layer sets by the functions that hold them (KNOWN_ENUM_STATICS)
+        self.assertIn("s32(base::global::timeline::NoLayers().bits));", run_parse(evs(none))[1])
+        self.assertIn("s32(base::global::timeline::AllLayers().bits));", run_parse(evs(all_, none))[1])
+        # any other static through the templates
+        other = 0x7101d50000
+        self.assertIn(f"s32(base::reflection::refl_GetEnumZero<{other:#x}>()));", run_parse(evs(other))[1])
+        self.assertIn(f"s32(base::reflection::refl_GetEnumNot8<{other:#x}, {none:#x}>()));",
+                      run_parse(evs(other, none))[1])
+
     def test_tunable_registration(self):
         slot, obj, reg = 0x7101700000, 0x7101710000, 0x7100DDDD00
         evs = [bl(ra.ALLOC, **{"0": ("imm", 0x40), "1": ("imm", 8), "19": ("global", slot)}),

@@ -658,6 +658,9 @@ class FormHeader(unittest.TestCase):
         self.assertIn("static members", new)
         # refl_GetDynamicClass, which every declared source defines, is virtual, and the comment says so
         self.assertIn("refl_GetDynamicClass, where the source defines it, is a\n// virtual member", new)
+        # the slot it fills, not a base class the declared classes do not have
+        self.assertIn("the class getter in slot 0 of the virtual table its root class declares", new)
+        self.assertNotIn("ReflectedObject", new)
 
     def test_namespace_files_keep_the_namespace_comment(self):
         for use in ("DREAD_REFLECTED_CLASS(CA, CB);", "DREAD_REFLECTED_ROOT_CLASS(CA);",
@@ -672,6 +675,7 @@ class FormHeader(unittest.TestCase):
         self.assertEqual(new.split(chr(10))[2:2 + len(gr.MIXED_HEADER)], gr.MIXED_HEADER)
         self.assertIn("(static, but for a virtual refl_GetDynamicClass", new)
         self.assertIn("namespace of its name", new)
+        self.assertNotIn("ReflectedObject", new)
 
     def test_other_headers_are_left_alone(self):
         text = "// Generated\n// something else\nDREAD_REFLECTED_DECLARED_CLASS(CA, CB);"
@@ -680,6 +684,57 @@ class FormHeader(unittest.TestCase):
     def test_idempotent(self):
         text = gr.with_form_header(self.file("DREAD_REFLECTED_DECLARED_CLASS(CA, CB);"))
         self.assertEqual(gr.with_form_header(text), text)
+
+
+class EnumeratorDefaults(unittest.TestCase):
+    """An enum field's default value is written as its enumerator where exactly one has that value."""
+
+    ENUMS = {("CA", "eMode"): ("EMode", {0: "Off", 1: "On", 0x7FFFFFFF: "Invalid"}),
+             ("CA", "eKind"): ("CA::EKind", {0: "None"})}
+
+    @staticmethod
+    def line(enum, member, value, cls="CA"):
+        return (f'    DREAD_REFLECTED_FIELD_OF("{enum}", "{member}", offsetof({cls}, {member}), (DefaultValue, {value}), '
+                f'(Description, "x"));')
+
+    def test_the_enumerator_of_that_value(self):
+        new = gr.with_enumerator_defaults(self.line("EMode", "eMode", 2147483647), self.ENUMS)
+        self.assertEqual(new, self.line("EMode", "eMode", "EMode::Invalid"))
+        self.assertEqual(gr.with_enumerator_defaults(self.line("CA::EKind", "eKind", 0), self.ENUMS),
+                         self.line("CA::EKind", "eKind", "CA::EKind::None"))
+
+    def test_otherwise_the_number_stays(self):
+        for text in (self.line("EMode", "eMode", 5),              # no enumerator has the value
+                     self.line("EMode", "eOther", 1),             # a member with no visible enumerators
+                     self.line("EMode", "eMode", 1, cls="CB"),    # another class's member
+                     self.line("EOther", "eMode", 1)):            # a type the member does not have
+            self.assertEqual(gr.with_enumerator_defaults(text, self.ENUMS), text)
+        other_key = '    DREAD_REFLECTED_FIELD_OF("EMode", "eMode", offsetof(CA, eMode), (MinValue, 1));'
+        self.assertEqual(gr.with_enumerator_defaults(other_key, self.ENUMS), other_key)
+
+    def test_a_class_in_a_namespace_named_in_its_own_function(self):
+        enums = {("ns::CA", "eMode"): ("EMode", {1: "On"})}
+        line = self.line("EMode", "eMode", 1)
+        head = "void ns::CA::refl_AddFields(CClass* cls) {\n"
+        self.assertEqual(gr.with_enumerator_defaults(head + line + "\n}", enums),
+                         head + self.line("EMode", "eMode", "EMode::On") + "\n}")
+        self.assertEqual(gr.with_enumerator_defaults(line, enums), line)  # outside any refl_AddFields
+        other = "void ns::CB::refl_AddFields(CClass* cls) {\n" + line + "\n}"
+        self.assertEqual(gr.with_enumerator_defaults(other, enums), other)  # another class's function
+
+    def test_negative_values_are_their_32_bits(self):
+        enums = {("CA", "eMode"): ("EMode", {0xFFFFFFFF: "Invalid"})}
+        self.assertEqual(gr.with_enumerator_defaults(self.line("EMode", "eMode", -1), enums),
+                         self.line("EMode", "eMode", "EMode::Invalid"))
+
+    def test_a_shared_value_has_no_enumerator(self):
+        values = {"EMode": [("A", 0), ("B", 0), ("C", 1)]}
+        with mock.patch("gen_classes.enum_values", return_value=values), \
+                mock.patch("gen_classes.tables", return_value=({}, {"CA": [(0x10, "eMode", "EMode")]})), \
+                mock.patch.object(gr, "declared_chains", return_value=({"CA": "reflected/CA.h"}, {})), \
+                mock.patch("gen_classes.declared_nested", return_value={}), \
+                mock.patch("gen_classes.top_level_enums", return_value={"EMode": "s32"}):
+            self.assertEqual(gr.enumerator_defaults(), {("CA", "eMode"): ("EMode", {1: "C"})})
 
 
 class StrIdInlineInclude(unittest.TestCase):

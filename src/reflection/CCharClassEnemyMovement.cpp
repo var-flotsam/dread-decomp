@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -146,8 +147,8 @@ void CCharClassEnemyMovement::refl_AddFields(CClass* cls) {
         fn_710095f1d4(fn, "_m_bCanFall_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCanFall", (DefaultValue, true), (Description, "Can fall? (set fall animation is IsOnAir change)"));
     DREAD_REFLECTED_FIELD(bool, "bShouldMakeExtraMove", offsetof(CCharClassEnemyMovement, bShouldMakeExtraMove), (DefaultValue, false), (Description, "Should make an extra movement tick after collision?"));
-    DREAD_REFLECTED_FIELD_OF("EAIAnimationStates", "eInitialState", offsetof(CCharClassEnemyMovement, eInitialState), (DefaultValue, 1), (Description, "Walking or Flying"));
-    DREAD_REFLECTED_FIELD_OF("CCharClassEnemyMovement::ETurn180Mode", "eTurn180Mode", offsetof(CCharClassEnemyMovement, eTurn180Mode), (DefaultValue, 1), (Description, "AxisX, AxisY or Dot"));
+    DREAD_REFLECTED_FIELD_OF("EAIAnimationStates", "eInitialState", offsetof(CCharClassEnemyMovement, eInitialState), (DefaultValue, EAIAnimationStates::Idle), (Description, "Walking or Flying"));
+    DREAD_REFLECTED_FIELD_OF("CCharClassEnemyMovement::ETurn180Mode", "eTurn180Mode", offsetof(CCharClassEnemyMovement, eTurn180Mode), (DefaultValue, CCharClassEnemyMovement::ETurn180Mode::AxisY), (Description, "AxisX, AxisY or Dot"));
     DREAD_REFLECTED_FUNCTION_OF("_m_sIdleAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009651b4);
     DREAD_REFLECTED_FUNCTION("_m_sIdleAnim_SetterFunction")
         fn_710095f350(fn, "_m_sIdleAnim_SetterFunction");
@@ -256,8 +257,8 @@ void CCharClassEnemyMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_sSideWalkInitAnim_SetterFunction")
         fn_71009619e8(fn, "_m_sSideWalkInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSideWalkInitAnim", (DefaultValue, CStrId("walkinit", true)), (Description, "Side walk init animation"));
-    DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideLeftTag", offsetof(CCharClassEnemyMovement, eSideLeftTag), (DefaultValue, 2), (Description, "Side left prefix (left,right,water,charge...)"));
-    DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideRightTag", offsetof(CCharClassEnemyMovement, eSideRightTag), (DefaultValue, 3), (Description, "Side right prefix (left,right,water,charge...)"));
+    DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideLeftTag", offsetof(CCharClassEnemyMovement, eSideLeftTag), (DefaultValue, EAnimationTag::left), (Description, "Side left prefix (left,right,water,charge...)"));
+    DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideRightTag", offsetof(CCharClassEnemyMovement, eSideRightTag), (DefaultValue, EAnimationTag::right), (Description, "Side right prefix (left,right,water,charge...)"));
     DREAD_REFLECTED_FUNCTION_OF("_m_iNumScenarioCollisionSteps_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100966c1c);
     DREAD_REFLECTED_FUNCTION("_m_iNumScenarioCollisionSteps_SetterFunction")
         fn_7100961b64(fn, "_m_iNumScenarioCollisionSteps_SetterFunction");
