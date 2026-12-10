@@ -436,6 +436,94 @@ class ScopedMember(TreeCase):
         self.only_marked_renamed("Update", "Refresh")
 
 
+# Review finding R2-8 (second review): a file-local function of the renamed name in a file that does not declare the
+# renamed function is another function. Four fixtures, each beside the function's own file (REVERT_SRC): a static
+# function, one in an anonymous namespace, a static one declared before it is defined, and a static one in the
+# function's own namespace called with the namespace's qualifier.
+LOCAL_STATIC = '''static bool ProjectToScreen(void* self) { return self == nullptr; }
+bool Helper(void* p) { return ProjectToScreen(p); }
+'''
+LOCAL_ANON = '''namespace {
+bool ProjectToScreen(int x) { return x > 0; }
+}  // namespace
+bool Helper2(int x) { return ProjectToScreen(x); }
+'''
+LOCAL_FORWARD = '''static bool ProjectToScreen(const char* s);
+bool Helper3(const char* s) { return ProjectToScreen(s); }
+static bool ProjectToScreen(const char* s) { return s != nullptr; }
+'''
+NS_FN_H = '''namespace game {
+bool Project/*fn*/(void* self);
+}
+'''
+NS_FN_SRC = '''#include "project.h"
+namespace game {
+bool Project/*fn*/(void* self) { return self != nullptr; }
+}
+'''
+NS_LOCAL = '''namespace game {
+static bool Project(float f) { return f > 0; }
+}
+bool Helper4() { return game::Project(1.0f); }
+'''
+
+
+class FileLocal(TreeCase):
+    FILES = {"src/a.cpp": REVERT_SRC, "src/static.cpp": LOCAL_STATIC, "src/anon.cpp": LOCAL_ANON,
+             "src/forward.cpp": LOCAL_FORWARD}
+    OLD, NEW = "ProjectToScreen", "fn_7100219588"
+    LOCAL = ("src/static.cpp", "src/anon.cpp", "src/forward.cpp")
+
+    def test_text_rule_keeps_each_file_local_function(self):
+        kind = rename.scope_kind(self.FILES, "")
+        uses = {p: rename.classify(t, p, "ProjectToScreen", "", kind) for p, t in self.FILES.items()}
+        for p in self.LOCAL:
+            self.assertTrue(any(u.internal for u in uses[p]), p)
+        self.assertFalse(any(u.internal for u in uses["src/a.cpp"]))
+        self.assertTrue(rename.keep_file_local(uses, log=lambda *_: None))
+        for p in self.LOCAL:
+            self.assertEqual({u.verdict for u in uses[p]}, {rename.OTHER}, p)
+        self.assertEqual([u.verdict for u in uses["src/a.cpp"]].count(rename.OTHER), 0)
+
+    def test_revert_without_the_compiler_keeps_them(self):
+        code, out, err = self.run_revert(0x7100219588, use_compiler=False, by_hand=True)
+        self.assertEqual(code, 0, err + out)
+        self.assertIn("UNDECIDED src/a.cpp:4:12", out)   # the function's own unqualified call: the person's
+        for p in self.LOCAL:
+            self.assertEqual(self.text(p), self.FILES[p], p)
+
+    def test_revert_with_the_compiler_keeps_them(self):
+        code, out, err = self.run_revert(0x7100219588)
+        self.assertEqual(code, 0, err + out)
+        self.only_marked_renamed("ProjectToScreen", "fn_7100219588")
+        self.assertIn("a file-local function of this name", out)
+
+    def test_two_file_local_functions_and_no_external_one_stop(self):
+        uses = {p: rename.classify(self.FILES[p], p, "ProjectToScreen", "", "namespace") for p in self.LOCAL}
+        logged = []
+        self.assertFalse(rename.keep_file_local(uses, log=logged.append))
+        self.assertIn("the text cannot tell", logged[0])
+        one = {"src/static.cpp": uses["src/static.cpp"]}
+        self.assertTrue(rename.keep_file_local(one, log=logged.append))   # the function is that file's own
+        self.assertIn(rename.OWN, {u.verdict for u in one["src/static.cpp"]})
+
+
+class FileLocalInNamespace(TreeCase):
+    FILES = {"include/project.h": NS_FN_H, "src/project.cpp": NS_FN_SRC, "src/local.cpp": NS_LOCAL}
+    OLD, NEW = "Project", "fn_7100000200"
+
+    def setUp(self):
+        super().setUp()
+        self.frows["main_02.csv"][1]["name"] = "game::Project"
+        names.write([row(address="0x7100000200", name="game::Project")], self.map)
+
+    def test_qualified_call_of_the_local_function_is_kept(self):
+        code, out, err = self.run_revert(0x7100000200, use_compiler=False)
+        self.assertEqual(code, 0, err + out)
+        self.only_marked_renamed("Project", "fn_7100000200")
+        self.assertEqual(self.text("src/local.cpp"), NS_LOCAL)
+
+
 class Objects(unittest.TestCase):
     """rename.object_differences: the function's own symbol may differ, nothing else."""
 
@@ -454,6 +542,26 @@ class Objects(unittest.TestCase):
         # The struct Name's constructor renamed too: the collateral T1 describes.
         after = {"src/a.cpp": self.record("_ZN4base10reflection4attr13fn_710008f920Ev", "_ZN13fn_710008f920C2EOS_")}
         self.assertEqual(len(rename.object_differences(before, after, rows, [])), 1)
+
+    def test_a_local_symbol_may_not_change_its_name(self):
+        """R2-8: a static function of the same name keeps a local symbol; the normalised comparison would spell both
+        names as the placeholder, so the binding is compared first."""
+        rows = [{"address": "0x7100219588", "name": "ProjectToScreen"}]
+        after_rows = [{"address": "0x7100219588", "name": "Project"}]
+
+        def rec(local, own="_Z15ProjectToScreenPv"):
+            r = self.record(own)
+            r["symbols"].append([local, f".text.{local}", 0, 4, 2, 0, 0])
+            # a mapping symbol in the renamed function's own section
+            r["symbols"].append(["$x", f".text.{own}", 0, 0, 0, 0, 0])
+            return r
+        before = {"src/s.cpp": rec("_ZL15ProjectToScreenPv")}
+        same = rec("_ZL15ProjectToScreenPv", "_Z7ProjectPv")
+        self.assertEqual(rename.object_differences(before, {"src/s.cpp": same}, rows, after_rows), [])
+        renamed = rec("_ZL7ProjectPv", "_Z7ProjectPv")
+        diff = rename.object_differences(before, {"src/s.cpp": renamed}, rows, after_rows)
+        self.assertEqual(len(diff), 1)
+        self.assertIn("a local symbol changed its name", diff[0])
 
 
 class Tree(unittest.TestCase):

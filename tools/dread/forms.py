@@ -24,6 +24,12 @@ offset_forms is in neither list.
 
 Each function takes code with comments and strings masked out (tools/fakematch.py strip_comments,
 tools/name_batch.py mask).
+
+The token forms (TOKEN_KINDS, token_forms; review finding R2-9, 2026-12-10) are the screen's alone, not the metric's:
+steering spellings read on tokens after preprocessed() (trigraphs, continuations, comments, digraphs), so that
+spacing, a named constant, the constant first, a lambda, an integer type in place of a byte pointer, a builtin, a
+library type or a macro of the project's headers does not hide them. What text cannot show (an address worked out in
+a narrow integer, a cast inside a function the candidate calls) needs the compiler (the plan's step 2, not built).
 """
 
 from __future__ import annotations
@@ -263,6 +269,338 @@ def joined(code: str) -> str:
     """`code` with its line continuations (a backslash ending a line) joined, as the compiler joins them before it
     reads a directive."""
     return re.sub(r"\\[ \t]*\r?\n", "", code)
+
+
+TRIGRAPHS = {"??=": "#", "??/": "\\", "??'": "^", "??(": "[", "??)": "]", "??!": "|", "??<": "{", "??>": "}",
+             "??-": "~"}
+
+
+def preprocessed(text: str, strip_comments) -> str:
+    """The text as the compiler's first phases leave it, for the token forms below: trigraphs replaced, line
+    continuations joined, comments and string contents blanked (`strip_comments`, tools/fakematch.py's), and the
+    digraphs spelled as the tokens they are (`<:` is `[`, `%>` is `}`; `<::` not followed by `:` or `>` is `<` and
+    `::`). The counts of DIGRAPH and the like are taken on the text as written; this is for the rest."""
+    for tri, rep in TRIGRAPHS.items():
+        text = text.replace(tri, rep)
+    code = strip_comments(joined(text))
+    code = re.sub(r"%:%:", "##", code)
+    code = re.sub(r"<:(?!:[^:>])", "[", code)
+    return code.replace(":>", "]").replace("<%", "{").replace("%>", "}").replace("%:", "#")
+
+
+TOKEN = re.compile(r"[A-Za-z_]\w*|0[xX][0-9a-fA-F]+[uUlL]*|\d[\w.]*|::|->|&&|\|\||<<|>>|\S")
+
+# Builtins that are plain library functions under another name (the tree's own uses: math, strings, operator
+# new and delete, the floating-point comparisons). Every other __builtin_ is a hint or an effect no source line
+# of the game would write by hand (expect, assume, unreachable, prefetch, launder, bit_cast, offsetof, the
+# target intrinsics): one of TOKEN_KINDS. __builtin_memcpy/memset/memmove are "an untyped store".
+_MATH = r"(?:fabs|sqrt|floor|ceil|fmax|fmin|round|trunc|sin|cos|tan|asin|acos|atan2?|exp2?|log(?:2|10)?|pow|fmod|" \
+        r"copysign|nan|huge_val|inf|lround|lrint|rint|nearbyint|hypot|cbrt|remainder)[fl]?"
+HONEST_BUILTIN = re.compile(rf"__builtin_(?:{_MATH}|strlen|strcmp|strncmp|strcpy|strncpy|strchr|strstr|memcmp|"
+                            r"operator_new|operator_delete|isnan|isinf|isfinite|isnormal|isunordered|isless|"
+                            r"islessequal|isgreater|isgreaterequal|islessgreater|signbit[fl]?|abs|labs|llabs|"
+                            r"va_start|va_end|va_arg|va_copy|va_list|mem(?:cpy|set|move))$")
+# Words that reach `volatile` or an atomic access through the library or another keyword.
+LIBRARY_ATOMIC = {"_Atomic", "atomic_thread_fence", "atomic_signal_fence", "atomic_ref", "atomic_flag",
+                  "atomic_load", "atomic_store", "atomic_exchange", "atomic_load_explicit", "atomic_store_explicit",
+                  "atomic_fetch_add", "atomic_fetch_sub", "atomic_fetch_and", "atomic_fetch_or",
+                  "atomic_compare_exchange_weak", "atomic_compare_exchange_strong", "kill_dependency",
+                  "memory_order", "memory_order_relaxed", "memory_order_consume", "memory_order_acquire",
+                  "memory_order_release", "memory_order_acq_rel", "memory_order_seq_cst", "add_volatile",
+                  "add_volatile_t", "add_cv", "add_cv_t", "launder"}
+# Spellings of an attribute, an alignment, a no-alias mark or an inlining hint that are not `__attribute__`.
+MARK_WORDS = {"alignas", "_Alignas", "__restrict", "__restrict__", "__unaligned", "__forceinline", "__noinline__",
+              "__always_inline__", "_Noreturn", "__extension__", "__label__", "register"}
+INTEGER_TYPES = {"uintptr_t", "intptr_t", "uptr", "sptr", "iptr", "ptrdiff_t", "u64", "s64", "uint64_t", "int64_t",
+                 "size_t", "ssize_t", "long", "unsigned", "usize", "isize", "u32", "s32", "uint32_t", "int32_t", "int",
+                 "uintmax_t", "intmax_t", "ulong"}
+# An integer type a pointer is converted to only to do arithmetic on its address.
+ADDRESS_TYPES = {"uintptr_t", "intptr_t", "uptr", "sptr", "iptr", "ptrdiff_t"}
+# Integer types wide enough to hold an address (a variable of one cast to a pointer is an address worked out).
+WIDE_TYPES = ADDRESS_TYPES | {"u64", "s64", "uint64_t", "int64_t", "size_t", "ssize_t", "long", "usize", "isize",
+                              "uintmax_t", "intmax_t", "ulong"}
+BYTE_WORDS = {"u8", "s8", "char", "uint8_t", "int8_t", "byte"}
+
+TOKEN_KINDS = ("a compiler builtin", "an attribute, alignment or no-alias mark", "an atomic or volatile access "
+               "through the library", "a conversion between a pointer and an integer", "an address written as a "
+               "number", "an offset through a byte pointer, in any spelling", "arithmetic on a cast pointer",
+               "an offset of a named member", "a call of an offset helper", "a macro that expands to a steering form")
+
+
+def tokens(code: str) -> list[str]:
+    return TOKEN.findall(code)
+
+
+def _close(toks: list[str], i: int, open_: str = "(", close: str = ")") -> int:
+    """The index of the token closing the bracket at toks[i] (len(toks) when it is not closed)."""
+    depth = 0
+    for j in range(i, len(toks)):
+        if toks[j] == open_:
+            depth += 1
+        elif toks[j] == close:
+            depth -= 1
+            if depth == 0:
+                return j
+    return len(toks)
+
+
+def _open(toks: list[str], i: int) -> int:
+    """The index of the `(` matching the `)` at toks[i] (-1 when there is none)."""
+    depth = 0
+    for j in range(i, -1, -1):
+        if toks[j] == ")":
+            depth += 1
+        elif toks[j] == "(":
+            depth -= 1
+            if depth == 0:
+                return j
+    return -1
+
+
+def _type_end(toks: list[str], i: int) -> int:
+    """From toks[i], a type written in a cast: its words, `::`, template arguments, `*` and `&`. The index after
+    it, or i when there is none."""
+    j = i
+    while j < len(toks):
+        t = toks[j]
+        if re.fullmatch(r"[A-Za-z_]\w*", t) or t in ("::", "*", "&", "&&"):
+            j += 1
+        elif t == "<":
+            depth = 0
+            while j < len(toks):
+                depth += {"<": 1, ">": -1}.get(toks[j], 0)
+                j += 1
+                if depth == 0:
+                    break
+        else:
+            break
+    return j
+
+
+def _casts(toks: list[str]) -> list[tuple[int, int, list[str], int]]:
+    """Each cast: (first token, last token of the cast's head, the type's tokens, where its operand starts).
+    C-style `(T*)x` (a type with a `*` or `&`, or one of INTEGER_TYPES), `reinterpret_cast<T>(x)` and
+    `static_cast<T>(x)`; `T(x)` for the ADDRESS_TYPES."""
+    out = []
+    for i, t in enumerate(toks):
+        if t in ("reinterpret_cast", "static_cast") and i + 1 < len(toks) and toks[i + 1] == "<":
+            end = _type_end(toks, i + 1) - 1          # the closing `>`
+            if end < len(toks) and toks[end] == ">" and end + 1 < len(toks) and toks[end + 1] == "(":
+                out.append((i, end, toks[i + 2:end], end + 1))
+        elif t == "(":
+            end = _type_end(toks, i + 1)
+            ty = toks[i + 1:end]
+            # a type with `*` or `&`, or an integer type, followed by an operand; not a parameter list (a name
+            # or `)` before the parenthesis, other than a keyword that starts an expression)
+            if end < len(toks) and toks[end] == ")" and ty and ty[0] not in ("return", "sizeof", "case") \
+                    and (ty[-1] in ("*", "&") or (len(ty) <= 3 and ty[-1] in INTEGER_TYPES)) \
+                    and end + 1 < len(toks) and re.fullmatch(r"[A-Za-z_]\w*|[(&*~!-]|0[xX]\w+|\d\w*|::",
+                                                             toks[end + 1]) \
+                    and not (i > 0 and re.fullmatch(r"[A-Za-z_]\w*|\)|\]|>", toks[i - 1])
+                             and toks[i - 1] not in ("return", "case", "else", "do", "co_return", "throw")):
+                out.append((i, end, ty, end + 1))
+        elif t in ADDRESS_TYPES and i + 1 < len(toks) and toks[i + 1] == "(":
+            out.append((i, i, [t], i + 1))   # uintptr_t(p): a functional cast
+    return out
+
+
+def _operand_end(toks: list[str], i: int) -> int:
+    """The index after the unary expression starting at toks[i]: prefix operators, a cast, a parenthesized group or
+    a name, then its postfix operators (calls, indexes, members)."""
+    while i < len(toks) and toks[i] in ("*", "&", "-", "+", "!", "~"):
+        i += 1
+    if i >= len(toks):
+        return i
+    if toks[i] == "(":
+        j = _close(toks, i) + 1
+        inner = [c for c in _casts(toks[i:j]) if c[0] == 0]
+        if inner:                                   # (T*)x: the cast's own operand follows
+            return _operand_end(toks, j)
+    elif toks[i] in ("reinterpret_cast", "static_cast", "const_cast") and i + 1 < len(toks) and toks[i + 1] == "<":
+        j = _type_end(toks, i + 1)
+        j = _close(toks, j) + 1 if j < len(toks) and toks[j] == "(" else j
+    else:
+        j = i + 1
+        while j < len(toks) and toks[j] == "::" and j + 1 < len(toks):
+            j += 2
+    while j < len(toks):
+        if toks[j] == "(":
+            j = _close(toks, j) + 1
+        elif toks[j] == "[":
+            j = _close(toks, j, "[", "]") + 1
+        elif toks[j] in (".", "->") and j + 1 < len(toks):
+            j += 2
+        else:
+            break
+    return j
+
+
+EXPRESSION_WORDS = {"return", "case", "else", "do", "co_return", "throw", "sizeof", "and", "or", "not"}
+
+
+def _stepped(toks: list[str], start: int, end: int) -> bool:
+    """Whether the expression toks[start:end] (a cast and its operand) is indexed, or has a number or a name added
+    to or taken from it, on either side, through any grouping parentheses around it."""
+    while True:
+        nxt = toks[end] if end < len(toks) else ""
+        prev = toks[start - 1] if start > 0 else ""
+        if nxt in ("[", "+", "-", "+=", "-="):
+            return True
+        if prev in ("+", "-") and start > 1 and re.fullmatch(r"[\w)\]]+", toks[start - 2]):
+            return True
+        if nxt == ")" and prev == "(" and not (start > 1 and re.fullmatch(r"[A-Za-z_]\w*|\)|\]|>", toks[start - 2])
+                                               and toks[start - 2] not in EXPRESSION_WORDS):
+            start, end = start - 1, end + 1           # grouping parentheses: look outside them
+            continue
+        return False
+
+
+def _is_byte(ty: list[str]) -> bool:
+    words = [t for t in ty if t not in ("const", "volatile", "std", "::", "signed", "unsigned", "*", "&")]
+    return len(words) == 1 and words[0] in BYTE_WORDS and ty[-1] in ("*", "&")
+
+
+def _without_static_asserts(toks: list[str]) -> list[str]:
+    """The tokens with each `static_assert(...)` left out: a layout check (`__builtin_offsetof(T, m) == 0x18`)
+    states a member's offset, it does not reach memory by one."""
+    out, i = [], 0
+    while i < len(toks):
+        if toks[i] == "static_assert" and i + 1 < len(toks) and toks[i + 1] == "(":
+            i = _close(toks, i + 1) + 1
+            continue
+        out.append(toks[i])
+        i += 1
+    return out
+
+
+def _in_call(toks: list[str], k: int) -> bool:
+    """Whether toks[k] is inside the arguments of a call (or a subscript) opened before it in `toks`."""
+    stack = []
+    for j in range(k):
+        if toks[j] in ("(", "["):
+            stack.append(toks[j] == "[" or (j > 0 and bool(re.fullmatch(r"[A-Za-z_]\w*|>", toks[j - 1]))
+                                             and toks[j - 1] not in EXPRESSION_WORDS))
+        elif toks[j] in (")", "]") and stack:
+            stack.pop()
+    return any(stack)
+
+
+def _top_level_casts(operand: list[str]) -> list[tuple[int, int, list[str], int]]:
+    """The casts of an operand that are not inside a call's arguments (`f((u64)n * 4)` converts no address)."""
+    return [c for c in _casts(operand) if not _in_call(operand, c[0])]
+
+
+def token_forms(code: str, macros: dict[str, str] | None = None, helpers: set[str] | frozenset = frozenset()) \
+        -> dict[str, int]:
+    """How many of each TOKEN_KINDS form a preprocessed text (preprocessed()) has: spellings found on tokens, not on
+    the text, so that spacing, a named constant, the constant first, a helper, a lambda or an alias of `std::` does
+    not hide them. `macros` maps a macro name of the project's headers to the steering kind its expansion has
+    (steering_macros); `helpers` names the offset helpers the file or its headers define (offset_helpers)."""
+    toks = _without_static_asserts(tokens(code))
+    n = dict.fromkeys(TOKEN_KINDS, 0)
+    wide_names = set()   # names declared with a pointer-sized integer type: `u64 a = ...`, `uintptr_t base`
+    byte_names = set()
+    for i, t in enumerate(toks):
+        nxt = toks[i + 1] if i + 1 < len(toks) else ""
+        prev = toks[i - 1] if i > 0 else ""
+        if (t.startswith("__builtin_") and not HONEST_BUILTIN.match(t)) or t.startswith(("__c11_", "__arm_")):
+            n["a compiler builtin"] += 1
+        if (t == "[" and nxt == "[") or t in MARK_WORDS:
+            n["an attribute, alignment or no-alias mark"] += 1
+        if t in LIBRARY_ATOMIC or (t == "atomic" and (nxt == "<" or prev == "::")):
+            n["an atomic or volatile access through the library"] += 1
+        if t == "bit_cast":
+            n["a conversion between a pointer and an integer"] += 1
+        if t in ("offsetof", "__builtin_offsetof"):
+            n["an offset of a named member"] += 1
+        if t in helpers and nxt in ("(", "<"):
+            n["a call of an offset helper"] += 1
+        if macros and t in macros:
+            n["a macro that expands to a steering form"] += 1
+        if t in WIDE_TYPES and re.fullmatch(r"[A-Za-z_]\w*", nxt) and nxt not in INTEGER_TYPES:
+            wide_names.add(nxt)
+        # a byte pointer made from a cast: `u8* b = (u8*)self;`, `auto* b = reinterpret_cast<char*>(p);`
+        if t == "*" and re.fullmatch(r"[A-Za-z_]\w*", nxt) and toks[i + 2:i + 3] == ["="] \
+                and (prev in BYTE_WORDS or prev == "auto") and toks[i + 3:i + 4] in (["("], ["reinterpret_cast"],
+                                                                                   ["static_cast"]):
+            byte_names.add(nxt)
+    for i, t in enumerate(toks):
+        if t in byte_names and toks[i + 1:i + 2] in (["+"], ["-"], ["["]) and toks[i - 1:i] != ["*"]:
+            n["an offset through a byte pointer, in any spelling"] += 1
+    for start, _, ty, op in _casts(toks):
+        end = _operand_end(toks, op)
+        operand = toks[op:end]
+        if "(" in ty:
+            continue   # a function pointer type: RETYPED_CALL and TABLE_CALL read those
+        pointer = ty[-1] == "*"
+        reference = ty[-1] == "&"
+        if not pointer and not reference and (toks[start] == "reinterpret_cast" or set(ty) & ADDRESS_TYPES):
+            n["a conversion between a pointer and an integer"] += 1   # only a pointer converts so
+        if pointer and 1 <= len(operand) <= 3 and re.fullmatch(r"0[xX][0-9a-fA-F]+[uUlL]*|[1-9]\d*[uUlL]*",
+                                                                 operand[-1]):
+            n["an address written as a number"] += 1
+        if pointer and ({w for k, w in enumerate(operand) if w in wide_names and not _in_call(operand, k)}
+                        or any(c[2][-1] not in ("*", "&") and "(" not in c[2] for c in _top_level_casts(operand))):
+            n["a conversion between a pointer and an integer"] += 1   # an address worked out as an integer
+        if _is_byte(ty):
+            if _stepped(toks, start, end) or (reference and toks[start - 1:start] == ["&"]):
+                n["an offset through a byte pointer, in any spelling"] += 1
+        elif pointer and ty[0] != "void" and _stepped(toks, start, end):
+            n["arithmetic on a cast pointer"] += 1
+    return n
+
+
+DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(\([^)]*\))?[ \t]*(.*)$", re.M)
+
+
+def steering_macros(texts, strip_comments, steering: re.Pattern) -> dict[str, str]:
+    """name -> why, for every macro the texts (#define lines; continuations joined) define whose expansion has a
+    steering form: a match of `steering` (the screen's keyword patterns), a TOKEN_KINDS form, or another such
+    macro. A candidate that writes the macro's name writes the form."""
+    bodies = {}
+    for text in texts:
+        for m in DEFINE.finditer(strip_comments(joined(text))):
+            bodies[m.group(1)] = m.group(3)
+    found: dict[str, str] = {}
+    for name, body in bodies.items():
+        if steering.search(body):
+            found[name] = "a steering keyword"
+        elif any(token_forms(body).values()):
+            found[name] = next(k for k, v in token_forms(body).items() if v)
+    changed = True
+    while changed:
+        changed = False
+        for name, body in bodies.items():
+            if name not in found and any(t in found for t in tokens(body)):
+                found[name] = "another such macro"
+                changed = True
+    return found
+
+
+_FUNCTION_HEAD = re.compile(r"\b([A-Za-z_]\w*)\s*(?:<[^<>;{}]*>)?\s*\(([^;{}()]*)\)\s*(?:const\s*)?\{")
+
+
+def offset_helpers(code: str) -> set[str]:
+    """Names of the functions (and lambdas assigned to a name) a preprocessed text defines whose body adds a
+    parameter to, or indexes by a parameter, a pointer cast to bytes or to another type: `At<T>(self, 0x40)`."""
+    out = set()
+    for m in _FUNCTION_HEAD.finditer(code):
+        params = set(re.findall(r"([A-Za-z_]\w*)\s*(?:=[^,]*)?(?=,|$)", m.group(2)))
+        if not params or m.group(1) in ("if", "while", "for", "switch", "catch", "return", "sizeof", "decltype"):
+            continue
+        depth = 0
+        start = j = m.end() - 1
+        while j < len(code):
+            depth += {"{": 1, "}": -1}.get(code[j], 0)
+            j += 1
+            if depth == 0:
+                break
+        bt = tokens(code[start:j])
+        for s, _, ty, op in _casts(bt):
+            end = _operand_end(bt, op)
+            if ty[-1] in ("*", "&") and _stepped(bt, s, end) and set(bt[max(0, s - 3):end + 4]) & params:
+                out.add(m.group(1))
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------- stores

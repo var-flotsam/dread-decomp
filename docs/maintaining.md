@@ -76,11 +76,17 @@ rules in `.claude/settings.json` (for the Bash and PowerShell tools) match the d
 command, not in one word order: `gh ... --admin`, `git ... --no-verify`, `git commit -n`, and `git push` with
 `--force`, `-f`, `--mirror`, a `+refspec`, a `:main` destination or the `archive` remote
 (`--force-with-lease` to a `claude/*` branch still works). A PreToolUse hook, `tools/hooks/bash_guard.py`,
-reads the whole command (compound commands, subshells, `bash -c`, combined short flags such as `-anm`, and
-`git -c core.hooksPath=`) and refuses the same things; it asks, rather than refuses, before a push of anything
-but a `claude/*` branch to `origin`. `tools/tests/test_bash_guard.py` holds the commands each must refuse and
-let through. Both are a convenience against mistakes, not a security boundary: a command written as a script
-or an alias passes them. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
+parses the command into the simple commands it runs (lists and pipes, subshells, braces, `if`, loops, `case`,
+function bodies, `!`, line continuations, `$(...)`, `bash -c` in any flag cluster, `pwsh -Command`, `eval`,
+combined short flags such as `-anm`, and `git -c core.hooksPath=`) and refuses the same things, plus
+`git reset --hard`, `git clean` and `gh repo delete` in any word order; it asks, rather than refuses, before a
+push of anything but a `claude/*` branch to `origin`. What it cannot read it asks about rather than lets
+through: a pipe, here-document or here-string into a shell or interpreter, inline interpreter code
+(`python -c`), a command word or a git or gh argument that is a variable, a redirection into a path of the
+repository that git does not ignore, and a line that names a refused command more often than the parse found
+it. `tools/tests/test_bash_guard.py` holds the commands each must refuse, ask about and let through. Both are a
+convenience against mistakes, not a security boundary: a script, an alias, or code that builds a command's
+words at run time passes them. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
 either takes effect only once the main checkout is fast-forwarded; if the script is missing there, the hook
 lets every command through.
 

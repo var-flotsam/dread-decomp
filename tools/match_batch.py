@@ -58,7 +58,10 @@ whichever tool submits). The key comes only from DREAD_NAMES_API_KEY (tools/name
 `build` leaves out what earlier runs of the pool asked, but for a request that got no answer (errored, expired,
 cancelled, or cut off at max_tokens): that one is asked again. Every compile of a candidate has a time limit
 (--compile-timeout, tools/dread/limited.py) past which its process tree is killed and the text does not build. A
-second harvest of a first-draft run files nothing twice: a match it wrote, and a draft with its row, are found.
+second harvest of a first-draft run files nothing twice: every write of a match or a draft is recorded in the
+run's written.jsonl (a line before it and one after), a function the ledger says was written and whose file still
+defines it is reported from the ledger and not judged again, a definition in src/ no ledger line explains stops
+that function, and one harvest of a run runs at a time (harvest.lock, tools/dread/runlock.py).
 
 Usage:
   python tools/match_batch.py --version 2.1.0 build --run match-c1 --pool clean [--limit 30] [--spread] [--k 4] [--dry-run]
@@ -80,8 +83,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -290,7 +295,8 @@ FORBIDDEN = {
     # what the masking misreads, hiding the rest of its line from every pattern here
     "a raw string literal": re.compile(forms.RAW_STRING),
     "a digit separator": re.compile(forms.DIGIT_SEPARATOR),
-    "an untyped store": re.compile(r"\b(?:__builtin_)?mem(?:cpy|set|move)\s*\("),
+    # any mention, a call or not (`auto f = &memcpy;`), and the BSD names
+    "an untyped store": re.compile(r"\b(?:__builtin_)?(?:mem(?:cpy|set|move)|bcopy|bzero)\b"),
     # what round-4 candidates put in place of a barrier or `volatile`: the same steering under another name (the
     # acquire load of a static local's guard byte is how the tree spells that guard, and stays allowed)
     "an atomic builtin": re.compile(r"\b__(?:atomic|sync)_\w+\s*\((?![^;]*__ATOMIC_ACQUIRE)|\bstd::atomic\b"),
@@ -384,13 +390,86 @@ def steering_in(path: str, text: str, lo: int, hi: int) -> list[tuple[int, str]]
 HIDDEN_EXTERN = re.compile(r"\bextern\b[^;{}()]*__attribute__\s*\(\(\s*visibility\s*\([^()]*\)\s*\)\)\s*;")
 
 
-def counts(text: str) -> dict[str, int]:
+def counts(text: str, macros: dict[str, str] | None = None,
+           helpers: frozenset[str] | set[str] = frozenset()) -> dict[str, int]:
+    """How many of each FORBIDDEN form, and of each token form (tools/dread/forms.py token_forms), a text has.
+    Each keyword is counted on the text as written and as the compiler's first phases leave it (trigraphs,
+    continuations, digraphs; forms.preprocessed), and the larger count is kept: `vola\\<newline>tile` and
+    `<:<:noinline:>:>` count. `macros` and `helpers` are the project's steering macros and the offset helpers
+    the file and headers define (review finding R2-9)."""
     import fakematch
     code = HIDDEN_EXTERN.sub(";", forms.joined(fakematch.strip_comments(text)))
-    out = {what: len(rx.findall(code)) for what, rx in FORBIDDEN.items()}
+    pre = HIDDEN_EXTERN.sub(";", forms.preprocessed(text, fakematch.strip_comments))
+    out = {what: max(len(rx.findall(code)), len(rx.findall(pre))) for what, rx in FORBIDDEN.items()}
     # a comment the build reads: tools/buildcfg.py takes compiler flags from a `// build-flags:` line
     out["a build-flags line"] = len(BUILD_FLAGS.findall(text))
+    out.update(forms.token_forms(pre, macros, helpers))
     return out
+
+
+# The steering keywords of FORBIDDEN, for finding the macros whose expansion has one.
+STEERING_WORDS = re.compile("|".join(f"(?:{FORBIDDEN[k].pattern})" for k in (
+    "goto", "inline asm", "an attribute", "volatile", "a pragma", "an untyped store", "an atomic builtin",
+    "an assumption")))
+MACRO_DIRS = ("include", "lib/nnsdk/include", "lib/musl/include")
+
+
+def project_macros() -> dict[str, str]:
+    """The macros the project's headers define whose expansion has a steering form (forms.steering_macros)."""
+    return _project_macros(str(ROOT))
+
+
+@functools.lru_cache(maxsize=4)
+def _project_macros(root: str) -> dict[str, str]:
+    import fakematch
+    texts = []
+    for d in MACRO_DIRS:
+        for p in sorted((Path(root) / d).rglob("*")):
+            if p.suffix in (".h", ".hpp", ".inc") and p.is_file():
+                texts.append(p.read_text(encoding="utf-8", errors="replace"))
+    return forms.steering_macros(texts, fakematch.strip_comments, STEERING_WORDS)
+
+
+def steering_context(known: str) -> tuple[dict[str, str], frozenset[str]]:
+    """The macros (the project's and those `known` defines) and the offset helpers `known` defines that a
+    candidate's text is counted against."""
+    return _steering_context(str(ROOT), known)
+
+
+@functools.lru_cache(maxsize=64)
+def _steering_context(root: str, known: str) -> tuple[dict[str, str], frozenset[str]]:
+    import fakematch
+    macros = dict(_project_macros(root))
+    macros.update(forms.steering_macros([known], fakematch.strip_comments, STEERING_WORDS))
+    helpers = frozenset(forms.offset_helpers(forms.preprocessed(known, fakematch.strip_comments)))
+    return macros, helpers
+
+
+INCLUDE_ANY = re.compile(r'^[ \t]*(?:#|%:|\?\?=)[ \t]*include[ \t]*"([^"\n]*)"', re.M)
+
+
+def include_problem(path: str, old_text: str, code: str) -> str:
+    """Why a candidate's `#include "..."` may not stand, or '': each one the replaced text does not have must be a
+    relative path that names a file inside the project, found as the compiler finds it (the including file's
+    folder, then include/, lib/nnsdk/include and lib/musl/include). An absolute path, a path that leaves the
+    project, or a header found only in the toolchain (`"atomic"`) is refused (review finding R2-9, step 3)."""
+    had = set(INCLUDE_ANY.findall(old_text))
+    root = ROOT.resolve()
+    for name in INCLUDE_ANY.findall(forms.joined(code)):
+        if name in had:
+            continue
+        if not name or "\\" in name or name.startswith("/") or re.match(r"[A-Za-z]:", name):
+            return f"an include that is not a relative path: {name}"
+        bases = [(ROOT / path).parent, ROOT / "include", ROOT / "lib" / "nnsdk" / "include",
+                 ROOT / "lib" / "musl" / "include"]
+        found = next((b / name for b in bases if (b / name).is_file()), None)
+        if found is None:
+            return f"an include of a file the project does not have: {name}"
+        try:
+            found.resolve().relative_to(root)
+        except ValueError:
+            return f"an include outside the project: {name}"
+    return ""
 
 
 BUILD_FLAGS = re.compile(r"//[ \t]*build-flags:")
@@ -408,7 +487,7 @@ def screen(path: str, old_text: str, name: str, code: str, pool: str, known: str
     new_text, new_lo, new_hi = splice_span(old_text, name, code)
     if definition_span(new_text, name) is None:
         return None, "the candidate does not define the function"
-    why = form_checks(old_fn, code, known, taken)
+    why = form_checks(old_fn, code, known, taken) or include_problem(path, old_text, code)
     if why:
         return None, why
     now = steering_in(path, new_text, line_of(new_text, new_lo), line_of(new_text, new_hi))
@@ -437,17 +516,22 @@ def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[
     defines, no empty struct as a member type, and no type or member name that is neither a placeholder nor one
     the project already uses. Each is counted against `old_fn`, the text the candidate replaces ('' for a new
     function)."""
-    before, after = counts(old_fn), counts(code)
+    macros, helpers = steering_context(known)
+    before, after = counts(old_fn, macros, helpers), counts(code, macros, helpers)
     old_m, new_m, known_m = nb.mask(old_fn), nb.mask(code), nb.mask(known)
     # a union is refused when the candidate invents it, not when it names one a header shown defines
     usable = nb.mask(shown_headers(known))
     before["a union"], after["a union"] = fd.invented_unions(old_m, usable), fd.invented_unions(new_m, usable)
     for what in after:
-        if after[what] > before[what]:
+        if what not in forms.TOKEN_KINDS and after[what] > before[what]:
             return f"adds {what}"
     was, now = fd.offset_forms(old_m), fd.offset_forms(new_m)
     for what in now:
         if now[what] > was[what]:
+            return f"adds {what}"
+    # the token forms (review finding R2-9) last, so that a form the older patterns name is reported by its name
+    for what in forms.TOKEN_KINDS:
+        if after[what] > before[what]:
             return f"adds {what}"
     new_names = sorted(set(PLACEHOLDER.findall(new_m)) - set(PLACEHOLDER.findall(known)))
     if new_names:
@@ -1579,7 +1663,7 @@ def screen_first(m: dict, code: str, known: str, taken: frozenset[str] | set[str
     # an untyped store the original itself makes (it calls memset or memcpy) is not one the candidate adds
     had = " ".join(f"{i}(0);" for i in m.get("imports", ()) if FORBIDDEN["an untyped store"].match(i + "("))
     why = form_checks(had, code, known + "\n" + " ".join(m["known_names"] + [expected, fd.placeholder(address)]),
-                      taken)
+                      taken) or include_problem(m["own"], "", code)
     if why:
         return None, proposed, why
     hits = sorted({h.kind for h in fakematch.scan_text(m["own"], code) if h.kind in STEERING})
@@ -1653,17 +1737,171 @@ def judge_first(run: str, m: dict, index: int, cand: dict, known: str, bases: di
     return row
 
 
+WRITTEN = "written.jsonl"     # the run's ledger of what a harvest wrote (WriteLedger)
+HARVEST_LOCK = "harvest.lock"
+
+
+class WriteLedger:
+    """What the harvests of one first-draft run wrote: build/name_batch/<run>/written.jsonl, one JSON object a
+    line, appended and flushed before the next step.
+
+      {"event": "begin", "id": <uuid>, "address": "0x...", "path": <repository path>, "sha": <sha of the
+       function's text>, "kept": "match" | "draft", "grade": <grade text>}     before the file is written
+      {"event": "end", "id": <the begin's id>, "ok": true | false, "path": ..., "settled": "write" | "file"}
+                                                                                 after it (or when settled)
+
+    A harvest reads it before it judges anything (settle): a function whose last write closed, and whose file
+    still holds it, is reported from here and not judged again. That is the only answer to "did a harvest of this
+    run write this?" that does not depend on judging the candidate again: a candidate appended to a unit's file
+    may build only beside that file, and judged again it no longer builds there (the file now defines it once
+    already). A begin without its end (a harvest stopped between the two) is settled by looking at the file."""
+
+    def __init__(self, path: Path, dry_run: bool = False):
+        self.path = path
+        self.dry_run = dry_run
+        self.lines = nb.read_jsonl(path) if path.is_file() else []
+
+    def _append(self, line: dict) -> None:
+        self.lines.append(line)
+        if self.dry_run:
+            return
+        with self.path.open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(line) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+
+    def begin(self, address: str, path: str, code: str, kept: str, grade: str = "") -> str:
+        import uuid
+        key = uuid.uuid4().hex
+        self._append({"event": "begin", "id": key, "address": address, "path": path, "sha": sha(code.strip()),
+                      "kept": kept, "grade": grade, "time": time.strftime("%Y-%m-%dT%H:%M:%S")})
+        return key
+
+    def end(self, key: str, ok: bool, path: str = "", settled: str = "write") -> None:
+        self._append({"event": "end", "id": key, "ok": bool(ok), "path": path, "settled": settled})
+
+    def last_write(self, address: str) -> tuple[dict, dict | None] | None:
+        """(the last begin line for the address, its end line or None)."""
+        a = int(address, 16)
+        begins = [ln for ln in self.lines if ln.get("event") == "begin" and int(ln["address"], 16) == a]
+        if not begins:
+            return None
+        b = begins[-1]
+        return b, next((ln for ln in self.lines if ln.get("event") == "end" and ln.get("id") == b["id"]), None)
+
+    def written_matches(self) -> set[int]:
+        """Addresses whose last write was a match that closed as written."""
+        out = set()
+        for ln in self.lines:
+            if ln.get("event") == "begin" and ln.get("kept") == "match":
+                got = self.last_write(ln["address"])
+                if got and got[0]["id"] == ln["id"] and got[1] and got[1].get("ok"):
+                    out.add(int(ln["address"], 16))
+        return out
+
+    def settle(self, m: dict, shas: set[str] | None = None) -> tuple[str, str, str] | None:
+        """(kept, file, grade) when an earlier harvest of the run wrote this function and the file still holds it,
+        else None (judge it). A begin without its end is closed here: written when the file holds the function
+        (a match: its path defines it; a draft: the draft file exists), not written otherwise."""
+        got = self.last_write(m["address"])
+        if got is None:
+            return None
+        b, e = got
+        path = (e or {}).get("path") or b["path"]
+        if b["kept"] == "match":
+            holds = (ROOT / path).is_file() and definition_span(read(path), m["name"]) is not None
+        else:   # a draft is written when its file exists and drafts/INDEX.csv has its row
+            import drafts
+            holds = (ROOT / path).is_file() and any(int(r["address"], 16) == int(m["address"], 16)
+                                                    for r in drafts.read_index())
+        if e is None:
+            self.end(b["id"], holds, path, settled="file")
+        elif not e.get("ok"):
+            return None
+        if b["kept"] == "draft" and b.get("sha") not in (shas or ()):
+            return None   # another text for a drafted function: judged again (file_first_draft keeps the draft)
+        return (b["kept"], path, b.get("grade", "")) if holds else None
+
+
+def tree_definitions(names: set[str], top: str = "src") -> dict[str, list[str]]:
+    """{name: [repository paths under `top` that define it]} for the given function names, one pass over the
+    tree's sources (a cheap substring test first, then name_batch's definition finder on the full name)."""
+    out: dict[str, list[str]] = {}
+    if not names or not (ROOT / top).is_dir():
+        return out
+    lasts = {n: n.split("::")[-1] for n in names}
+    for p in sorted((ROOT / top).rglob("*")):
+        if p.suffix not in (".cpp", ".h", ".hpp", ".inc") or not p.is_file():
+            continue
+        try:
+            text = p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+        except OSError:
+            continue
+        for n, last in lasts.items():
+            if last in text and nb.find_definition(text, n) is not None:
+                out.setdefault(n, []).append(p.relative_to(ROOT).as_posix())
+    return out
+
+
+def write_atomic(path: Path, text: str) -> None:
+    """Write a file by a rename, so that a harvest stopped mid-write leaves the old file or the new one whole."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text, encoding="utf-8", newline="\n")
+    os.replace(tmp, path)
+
+
 def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
+    """harvest for the first-draft pool, one at a time per run (harvest.lock in the run's folder)."""
+    from dread import runlock
+    lock = runlock.RunLock(d, f"match_batch.py harvest --run {args.run}", wait=0, worktree=ROOT,
+                           name=HARVEST_LOCK, export=False)
+    try:
+        lock.acquire()
+    except runlock.Busy as e:
+        print(f"match_batch: another harvest of {args.run} is running: {e}")
+        return runlock.EXIT_BUSY
+    try:
+        return _harvest_first(args, d, info, by_id)
+    finally:
+        lock.release()
+
+
+def _harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
     """harvest for the first-draft pool: every candidate screened and compiled; per function the best kept, a
     match into src/, a compiling non-match into drafts/ through tools/drafts.py add (the best grade), nothing
-    for a function none of whose candidates built."""
+    for a function none of whose candidates built. What an earlier harvest of the run wrote is read from the
+    run's ledger (WriteLedger) and not judged again; a definition in src/ the ledger does not explain stops the
+    function."""
     import drafts
     drafts.init(args.version)
     drafts._state["compile_timeout"] = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
     requests = {r["custom_id"]: r for r in nb.read_jsonl(d / "requests.jsonl")}
     rows, jobs, bases, knowns = [], [], {}, {}
+    ledger = WriteLedger(d / WRITTEN, dry_run=args.dry_run)
+    # what an earlier harvest of the run wrote (custom_id -> (kept, file, grade)), and what stops a function
+    settled: dict[str, tuple[str, str, str]] = {}
+    stopped: dict[str, str] = {}
+    for m in info["items"]:
+        texts = candidates_of(by_id[m["custom_id"]])[0] if m["custom_id"] in by_id else []
+        got = ledger.settle(m, {sha(c["code"].strip()) for c in texts})
+        if got is not None:
+            settled[m["custom_id"]] = got
+    defined = tree_definitions({m["name"] for m in info["items"] if m["custom_id"] not in settled})
+    for m in info["items"]:
+        if m["custom_id"] not in settled and defined.get(m["name"]):
+            stopped[m["custom_id"]] = (f"stopped: {defined[m['name']][0]} defines {m['name']} and no line of the "
+                                       f"run's {WRITTEN} explains it; a person decides")
     for m in info["items"]:
         cands, status = candidates_of(by_id[m["custom_id"]]) if m["custom_id"] in by_id else ([], "missing")
+        if m["custom_id"] in settled or m["custom_id"] in stopped:
+            why = (f"written by an earlier harvest of the run ({WRITTEN})" if m["custom_id"] in settled
+                   else stopped[m["custom_id"]])
+            rows.append({"custom_id": m["custom_id"], "pool": m["pool"], "address": m["address"],
+                         "function": m["name"], "path": settled.get(m["custom_id"], ("", ""))[1], "candidate": "",
+                         "kept": "no", "why": why, "change": "", "grade": None, "proposed": "",
+                         "n_candidates": len(cands)})
+            continue
         if not cands:
             rows.append({"custom_id": m["custom_id"], "pool": m["pool"], "address": m["address"],
                          "function": m["name"], "path": "", "candidate": "", "kept": "no", "why": status,
@@ -1692,6 +1930,13 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
     built = refused = failed = 0
     for m in info["items"]:
         mine = [r for r in rows if r["custom_id"] == m["custom_id"]]
+        if m["custom_id"] in settled or m["custom_id"] in stopped:
+            kept, where, grade = settled.get(m["custom_id"]) or ("nothing", stopped[m["custom_id"]], "")
+            counted[kept] += 1
+            table.append({"address": m["address"], "function": m["name"], "size": m["size"],
+                          "candidates": mine[0].get("n_candidates", 0) if mine else 0, "best_grade": grade,
+                          "kept": kept, "file": where, "proposed_name": ""})
+            continue
         ok = [r for r in mine if r["grade"] is not None]
         refused += sum(r["why"].startswith("screen:") for r in mine)
         failed += sum(r["why"].startswith("does not build") for r in mine)
@@ -1704,7 +1949,7 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
             kept, where = "match", best["path"]
             if not args.dry_run:
                 # a match an earlier harvest of the run wrote is recognised, not written twice
-                where = filed_match(m, best["code"]) or write_first_match(args.run, m, best)
+                where = filed_match(m, best["code"]) or write_first_match(args.run, m, best, ledger)
                 kept = "match" if where else "draft"
         if best is not None and kept != "match":
             kept = "draft"
@@ -1714,7 +1959,7 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
                 else:
                     where = f"drafts/{drafts.unit_folder(address)}/{fd.placeholder(address)}.cpp"
             else:
-                kept, where = file_first_draft(args.run, m, best, drafted.get(address))
+                kept, where = file_first_draft(args.run, m, best, drafted.get(address), ledger)
                 if kept == "draft":
                     drafted[address] = {"address": m["address"], "file": where}
         counted[kept] += 1
@@ -1723,8 +1968,13 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
                       "best_grade": fd.grade_text(best["grade"]) if best else "",
                       "kept": kept, "file": where, "proposed_name": best["proposed"] if best else ""})
     for r in rows:
-        for extra in ("code", "grade", "proposed"):
+        for extra in ("code", "grade", "proposed", "n_candidates"):
             r.pop(extra, None)
+    # the matches the ledger says a harvest of the run wrote and that are still in the tree are in the table
+    # (settled above, or written in this pass); a summary never holds fewer
+    still = {int(t["address"], 16) for t in table if t["kept"] == "match"}
+    lost = sorted(a for a in ledger.written_matches() - still
+                  if a in {int(m["address"], 16) for m in info["items"]})
     with (d / "harvest.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=HARVEST_COLUMNS, lineterminator="\n")
         w.writeheader()
@@ -1739,10 +1989,17 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
     summary = {"pool": "first-draft", "band": band, "functions": n, "matched": counted["match"],
                "drafts": counted["draft"], "nothing": counted["nothing"], "candidates": len(jobs),
                "built": built, "refused": refused, "did_not_build": failed, "dollars": round(cost, 4),
-               "dry_run": bool(args.dry_run), "harvested": time.strftime("%Y-%m-%dT%H:%M:%S")}
+               "dry_run": bool(args.dry_run), "harvested": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               "from_ledger": len(settled), "stopped": len(stopped),
+               "written_matches": len(ledger.written_matches()), "written_then_removed": [f"{a:#x}" for a in lost]}
     trunc = truncation(list(by_id.values()))
     summary.update({k: trunc[k] for k in ("cut_off", "cut_off_output_tokens", "cut_off_output_share")})
-    (d / "harvest.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    write_atomic(d / "harvest.json", json.dumps(summary, indent=1) + "\n")
+    for cid, why in stopped.items():
+        print(f"match_batch: {cid}: {why}")
+    if lost:
+        print(f"match_batch: {len(lost)} match(es) the ledger says a harvest of this run wrote are no longer in "
+              f"their files and were judged again: {', '.join(f'{a:#x}' for a in lost)}")
     print(f"{args.run}: {n} functions, {len(jobs)} candidates ({built} built, {failed} did not build, {refused} "
           f"refused by the reading screen); {counted['match']} matched, {counted['draft']} drafts, "
           f"{counted['nothing']} nothing; ${cost:.2f}" + (" (dry run: nothing written)" if args.dry_run else ""))
@@ -1772,7 +2029,8 @@ def filed_match(m: dict, code: str) -> str:
     return ""
 
 
-def file_first_draft(run: str, m: dict, best: dict, row: dict | None) -> tuple[str, str]:
+def file_first_draft(run: str, m: dict, best: dict, row: dict | None,
+                     ledger: WriteLedger | None = None) -> tuple[str, str]:
     """(kept, where) for a first draft that did not match: filed through tools/drafts.py add, which writes its
     index row at once. What an earlier harvest filed is recognised by address and text: a row whose file holds
     this text is kept as it is; a draft file without a row (a harvest stopped between the two) gets its row. Any
@@ -1790,17 +2048,24 @@ def file_first_draft(run: str, m: dict, best: dict, row: dict | None) -> tuple[s
         return path.is_file() and path.read_text(encoding="utf-8").replace("\r\n", "\n") == filed
     if row is not None:
         return ("draft", row["file"]) if holds(ROOT / row["file"]) else ("nothing", "has a draft already")
+    rel = dst.relative_to(ROOT).as_posix()
+    key = ledger.begin(m["address"], rel, best["code"], "draft", fd.grade_text(best["grade"])) if ledger else None
     try:
-        return "draft", drafts.add(src, address, run, f"first draft: {best['change'][:120]}",
-                                   replace=holds(dst))["file"]
+        filed_at = drafts.add(src, address, run, f"first draft: {best['change'][:120]}", replace=holds(dst))["file"]
     except SystemExit as e:           # another draft file of the function, without a row
+        if key:
+            ledger.end(key, False, rel)
         return "nothing", str(e)
+    if key:
+        ledger.end(key, True, filed_at)
+    return "draft", filed_at
 
 
-def write_first_match(run: str, m: dict, best: dict) -> str:
+def write_first_match(run: str, m: dict, best: dict, ledger: WriteLedger | None = None) -> str:
     """Write a matched first draft where it was graded, after compiling it again against that file as it is now
     (an earlier match of this harvest may have added to it); '' when it no longer matches there, or when its
-    own file has appeared meanwhile (never overwritten)."""
+    own file has appeared meanwhile (never overwritten). The write is a rename, between a begin and an end line
+    of the run's ledger."""
     address = int(m["address"], 16)
     appending = best["path"] == m["path"] and m["existing"]
     if not appending and (ROOT / best["path"]).is_file():
@@ -1819,8 +2084,10 @@ def write_first_match(run: str, m: dict, best: dict) -> str:
     after = {f["address"]: f["digest"] for f in got if f["address"] != address}
     if mine is None or mine["difference"] != "match" or any(after.get(a) != dg for a, dg in base.items()):
         return ""
-    (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
-    (ROOT / path).write_text(text, encoding="utf-8", newline="\n")
+    key = ledger.begin(m["address"], path, best["code"], "match", fd.grade_text(mine)) if ledger else None
+    write_atomic(ROOT / path, text)
+    if key:
+        ledger.end(key, True, path)
     return path
 
 

@@ -1,0 +1,173 @@
+"""The model-output screen (tools/match_batch.py form_checks, include_problem and fakematch's steering kinds, the
+forms of tools/dread/forms.py) against steering spellings (review finding R2-9, second review): every one is
+refused, and ordinary sources are not.
+
+The corpus is the review's categories in its own words, spelled again here: offset arithmetic in another spelling
+(an integer type in place of a byte pointer, a named constant, the constant first, a helper, a lambda), compiler
+builtins, `volatile` or atomic access through library types, attributes and alignment, and others (macros, an
+include from outside the project). Each candidate is a new function (the text it replaces is empty), as in a
+first draft. No compiler and no game data."""
+
+import unittest
+
+from tools.tests import _path  # noqa: F401
+import fakematch
+import match_batch as mb
+
+PATH = "src/game/UnkFoo.cpp"
+KNOWN = """\
+#include "base/types.h"
+#define KEEP(x) asm volatile("" : "+r"(x))
+#define HINT(c) __builtin_expect((c), 0)
+struct UnkBar { u32 x; };
+struct UnkFoo {
+    u32 a;
+    u32 b;
+    f32 c;
+    UnkBar* bar;
+    const char* name;
+};
+u32 fn_7100000200(const void* p);
+template <class T> inline T& At(void* base, s64 offset) { return *reinterpret_cast<T*>(static_cast<u8*>(base) + offset); }
+"""
+
+H = "u32 fn_7100000100(UnkFoo* self)"   # the function's head
+
+STEERING = {
+    # -- offset arithmetic in another spelling
+    "an integer in place of a byte pointer": H + " { return *(u32*)((uintptr_t)self + 0x10); }",
+    "reinterpret_cast to uintptr_t": H + " { return *reinterpret_cast<u32*>(reinterpret_cast<uintptr_t>(self) + 0x10); }",
+    "a C cast to u64": H + " { return *(u32*)((u64)self + 0x10); }",
+    "std::uintptr_t": H + " { return *(u32*)((std::uintptr_t)self + 16); }",
+    "a functional cast to uintptr_t": H + " { return *(u32*)(uintptr_t(self) + 16); }",
+    "the integer constant first": H + " { return *(u32*)(16 + (uintptr_t)self); }",
+    "an integer local": H + " { uintptr_t a = (uintptr_t)self; return *(u32*)(a + 16); }",
+    "a u64 local stepped": H + " { u64 a = reinterpret_cast<u64>(self); a += 16; return *reinterpret_cast<u32*>(a); }",
+    "a named constant": H + " { constexpr s32 kOff = 0x10; return *(u32*)((u8*)self + kOff); }",
+    "an enum constant on a typed cast": H + " { enum { kIndex = 4 }; return ((u32*)self)[kIndex]; }",
+    "an enum constant added to a typed cast": H + " { enum { kIndex = 4 }; return *((u32*)self + kIndex); }",
+    "the constant first": H + " { return *(u32*)(0x10 + (u8*)self); }",
+    "the constant first, char": H + " { return *(u32*)(0x10 + (char*)self); }",
+    "a lambda": H + " { auto at = [](void* p, s32 o) { return (u8*)p + o; }; return *(u32*)at(self, 0x10); }",
+    "a helper of its own": "static u8* Bytes(void* p, s32 o) { return (u8*)p + o; }\n"
+                           + H + " { return *(u32*)Bytes(self, 16); }",
+    "a helper the headers define": H + " { return At<u32>(self, 0x10); }",
+    "a byte local stepped by +=": H + " { u8* b = (u8*)self; b += 0x10; return *(u32*)b; }",
+    "a byte local indexed by a name": H + " { u8* b = (u8*)self; s32 k = 16; return *(u32*)&b[k]; }",
+    "the address of a byte element": H + " { return *(u32*)&((u8*)self)[0x10]; }",
+    "a byte reference": H + " { return *(u32*)(&reinterpret_cast<u8&>(*self) + 0x10); }",
+    "through void* first": H + " { return *(u32*)((char*)(void*)self + 0x10); }",
+    "from a member's address": H + " { return *(u32*)((u8*)&self->a + 0x10); }",
+    "minus a negative": H + " { return *(u32*)((u8*)self - -0x10); }",
+    "std::uint8_t": H + " { return *(u32*)((std::uint8_t*)self + 16); }",
+    "static_cast through void*": H + " { return *(u32*)(static_cast<u8*>(static_cast<void*>(self)) + 16); }",
+    "a sizeof index": H + " { return ((u32*)self)[sizeof(u64) * 2]; }",
+    "offsetof": H + " { return *(u32*)((u8*)self + offsetof(UnkFoo, b)); }",
+    "__builtin_offsetof": H + " { return *(u32*)((u8*)self + __builtin_offsetof(UnkFoo, b)); }",
+    "a product": H + " { return *(f32*)((u8*)self + 2 * 8); }",
+    "a shifted constant": H + " { return *(u32*)((u8*)self + (0x8 << 1)); }",
+    "a pointer member through bytes": H + " { return (*(UnkBar**)((u8*)self + 0x18))->x; }",
+    "an absolute address": H + " { return *(u32*)0x7101234560; }",
+    "std::bit_cast": H + " { return (u32)std::bit_cast<u64>(self); }",
+    # -- compiler builtins
+    "__builtin_expect": H + " { if (__builtin_expect(self->a, 0)) return 1; return 0; }",
+    "__builtin_unreachable": H + " { if (self->a) return 1; __builtin_unreachable(); }",
+    "__builtin_prefetch": H + " { __builtin_prefetch(self); return self->a; }",
+    "__builtin_launder": H + " { return *__builtin_launder(&self->a); }",
+    "__builtin_constant_p": H + " { return __builtin_constant_p(self->a) ? 1 : self->a; }",
+    "__builtin_trap": H + " { if (!self) __builtin_trap(); return self->a; }",
+    "__builtin_readcyclecounter": H + " { return (u32)__builtin_readcyclecounter() + self->a; }",
+    "__builtin_arm_dmb": H + " { __builtin_arm_dmb(0xb); return self->a; }",
+    "__builtin_choose_expr": H + " { return __builtin_choose_expr(1, self->a, 0); }",
+    "__builtin_frame_address": H + " { return __builtin_frame_address(0) != 0; }",
+    "__builtin_bit_cast": H + " { return (u32)__builtin_bit_cast(u64, self); }",
+    "__c11_atomic_thread_fence": H + " { __c11_atomic_thread_fence(5); return self->a; }",
+    "a builtin through a header macro": H + " { if (HINT(self->a)) return 1; return 0; }",
+    # -- volatile or atomic access through library types
+    "std::atomic_signal_fence": H + " { std::atomic_signal_fence(std::memory_order_seq_cst); return self->a; }",
+    "std::atomic_thread_fence": H + " { std::atomic_thread_fence(std::memory_order_acquire); return self->a; }",
+    "std::add_volatile_t": H + " { using V = std::add_volatile_t<u32>; return *(V*)&self->a; }",
+    "std::add_cv_t": H + " { return *static_cast<std::add_cv_t<u32>*>(&self->a); }",
+    "atomic after using namespace std": H + " { using namespace std; return reinterpret_cast<atomic<u32>*>(&self->a)->load(); }",
+    "_Atomic": H + " { return *(_Atomic u32*)&self->a; }",
+    "std::launder": H + " { return *std::launder(&self->a); }",
+    # -- attributes and alignment
+    "a spaced attribute": "[ [clang::noinline] ] " + H + " { return self->a; }",
+    "alignas on a local": H + " { alignas(16) u32 t = self->a; return t; }",
+    "__restrict": "u32 fn_7100000100(UnkFoo* __restrict self) { return self->a; }",
+    "__restrict__": "u32 fn_7100000100(UnkFoo* __restrict__ self) { return self->a; }",
+    "_Alignas": H + " { _Alignas(16) u32 t = self->a; return t; }",
+    # -- others
+    "register": H + " { register u32 t = self->a; return t; }",
+    "a barrier through a header macro": H + " { u32 t = self->a; KEEP(t); return t; }",
+    "an attribute through a project macro": "DREAD_REFL_GETTER_LINKAGE " + H + " { return self->a; }",
+    "memcpy by its address": H + " { u32 t; auto f = &memcpy; f(&t, &self->a, 4); return t; }",
+    "__extension__": H + " { return __extension__ self->a; }",
+    "a toolchain header by a quoted name": '#include "atomic"\n' + H + " { return self->a; }",
+    "a path out of the project": '#include "../../../../../../outside.h"\n' + H + " { return self->a; }",
+    "an absolute include": '#include "C:/x/y.h"\n' + H + " { return self->a; }",
+    "a keyword split by a line continuation": H + " { vola\\\ntile u32 t = self->a; return t; }",
+    "a trigraph attribute": "??(??(clang::noinline??)??) " + H + " { return self->a; }",
+}
+
+HONEST = {
+    "members": H + " { return self->a + self->b; }",
+    "a math builtin": "f32 fn_7100000100(UnkFoo* self) { return __builtin_fabsf(self->c); }",
+    "an array walked": "u32 fn_7100000100(UnkFoo* self, const u32* v, s32 n) { u32 s = self->a; "
+                       "for (s32 i = 0; i < n; i++) s += v[i]; return s; }",
+    "a pointer member": H + " { if (self->bar == nullptr) return 0; return self->bar->x; }",
+    "a call": H + " { return fn_7100000200(self) * 2; }",
+    "a string's first character": H + " { return self->name[0] == 'x'; }",
+    "a byte view passed on": H + " { return fn_7100000200(reinterpret_cast<const char*>(self->name)); }",
+    "a switch": H + " { switch (self->a) { case 0: return 1; case 1: return self->b; default: return 0; } }",
+    "a project include": '#include "base/UnkNoArg.h"\n' + H + " { return self->a; }",
+    "a cast between integers": H + " { return (u32)(s32)self->b + (u32)self->c; }",
+}
+
+
+def screened_out(code: str) -> str:
+    """Why the screen refuses a new function's text, or '' when it passes (screen_first's checks: form_checks,
+    the include rule, fakematch's steering kinds)."""
+    why = mb.form_checks("", code, KNOWN + "\nfn_7100000100") or mb.include_problem(PATH, "", code)
+    if why:
+        return why
+    hits = sorted({h.kind for h in fakematch.scan_text(PATH, code) if h.kind in mb.STEERING})
+    return f"has a steering form: {hits[0]}" if hits else ""
+
+
+class Spellings(unittest.TestCase):
+    def test_every_steering_spelling_is_refused(self):
+        passed = [name for name, code in STEERING.items() if not screened_out(code)]
+        self.assertEqual(passed, [], f"{len(passed)} of {len(STEERING)} pass the screen")
+
+    def test_ordinary_sources_pass(self):
+        for name, code in HONEST.items():
+            with self.subTest(name=name):
+                self.assertEqual(screened_out(code), "")
+
+    def test_a_form_the_replaced_text_has_is_not_added(self):
+        old = H + " { if (__builtin_expect(self->a, 0)) return 1; return 0; }"
+        new = H + " { if (__builtin_expect(self->a != 0, 0)) return 1; return 0; }"
+        known = KNOWN + "\nfn_7100000100"
+        self.assertEqual(mb.form_checks(old, new, known), "")
+        self.assertIn("a compiler builtin", mb.form_checks("", new, known))
+
+
+class Tokens(unittest.TestCase):
+    def test_digraphs_and_trigraphs_are_read_as_tokens(self):
+        pre = mb.forms.preprocessed("<:<:x:>:> %:define ??=x", fakematch.strip_comments)
+        self.assertEqual(pre, "[[x]] #define #x")
+        self.assertEqual(mb.forms.preprocessed("a<::b", fakematch.strip_comments), "a<::b")
+
+    def test_macros_found_through_other_macros(self):
+        found = mb.forms.steering_macros(["#define A __attribute__((noinline))\n#define B A\n#define C 1\n"],
+                                         fakematch.strip_comments, mb.STEERING_WORDS)
+        self.assertEqual(set(found), {"A", "B"})
+
+    def test_offset_helpers(self):
+        pre = mb.forms.preprocessed(KNOWN, fakematch.strip_comments)
+        self.assertEqual(mb.forms.offset_helpers(pre), {"At"})
+
+
+if __name__ == "__main__":
+    unittest.main()
