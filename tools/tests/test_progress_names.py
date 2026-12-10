@@ -196,6 +196,39 @@ class FamilyReads(unittest.TestCase):
         self.assertIn("data/class_members.csv", progress.release_paths({"family": "reflection-declared",
                                                                          "scope": "src/reflection/*.cpp"}))
 
+    def test_the_release_includes_the_modules_the_reflection_generators_import(self):
+        # every module of tools/ (or tools/recon/, tools/dread/) that gen_reflection.py or gen_classes.py imports,
+        # at the top or inside a function, shapes their output, so it is part of the release
+        # (GENERATOR_IMPORTS), with the data files those modules name
+        import ast
+        import sys
+        sys.path.insert(0, str(progress.ROOT / "tools" / "tests"))
+        from test_decomp_paths import data_files
+        tools = progress.ROOT / "tools"
+        listed = set(progress.GENERATORS["reflection"]) | set(progress.GENERATOR_IMPORTS["reflection"])
+        modules = set()
+        for gen in ("gen_reflection.py", "gen_classes.py"):
+            for node in ast.walk(ast.parse((tools / gen).read_text(encoding="utf-8"))):
+                names = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                         else [node.module] if isinstance(node, ast.ImportFrom) and node.module and not node.level
+                         else [])
+                for name in names:
+                    rel = name.replace(".", "/") + ".py"
+                    found = [f"tools/{d}{rel}" for d in ("", "recon/") if (tools / d / rel).is_file()]
+                    if found:
+                        self.assertIn(found[0], listed, f"{gen} imports {name}")
+                        modules.add(found[0])
+        self.assertIn("tools/refl_attrs.py", modules)
+        named = {f for m in modules for f in data_files(progress.ROOT / m)
+                 if not f.startswith("data/functions/") and f != "data/family_reads.csv"}
+        self.assertEqual(sorted(named - listed - set(progress.GENERATOR_DATA["reflection"])), [])
+        for f in progress.GENERATOR_IMPORTS["reflection"]:
+            self.assertTrue((progress.ROOT / f).is_file(), f)
+        # the release a row is about lists them; a seed drawn before they joined is derived without them
+        row = {"family": "reflection-declared", "scope": "src/reflection/*.cpp"}
+        self.assertIn("tools/refl_attrs.py", progress.release_paths(row))
+        self.assertNotIn("tools/refl_attrs.py", progress.release_paths(row, imports=False))
+
     def test_a_failed_read_of_the_release_fails_the_family(self):
         # counted rows with their counts: lifted's 1 failed of 80 bounds the share at 5.8%, under the threshold, and
         # still fails, because one of its reads failed (never looser than the latest read alone); the others' two

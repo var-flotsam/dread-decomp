@@ -228,6 +228,12 @@ class ExtraTables(unittest.TestCase):
         # a namespace's own name (lower case, or GUI) and a declared host (class X::Y, no namespace) have no note
         self.assertEqual(gc.class_lines("base::core::CRoot", TYPES, FIELDS)[0][0], "namespace base::core {")
         self.assertFalse(gc.CLASS_NAME.fullmatch("GUI"))
+        # an enum header's namespace, by the same rule
+        values = {"behaviortree::SStatus::Enum": [("None", 0)], "base::EMode": [("Off", 0)], "EFree": [("A", 0)]}
+        text = gc.enum_header("behaviortree::SStatus::Enum", "u32", values)
+        self.assertIn(f"\n// SStatus {gc.CLASS_NAMESPACE_NOTE}\nnamespace behaviortree::SStatus {{\n", text)
+        self.assertNotIn(gc.CLASS_NAMESPACE_NOTE, gc.enum_header("base::EMode", "u32", values))
+        self.assertNotIn(gc.CLASS_NAMESPACE_NOTE, gc.enum_header("EFree", "u32", values))
         nested = {**TYPES, "CMid::CPart": {"type": "CMid::CPart", "kind": "class", "parent": "CMid", "size": "0x20"}}
         self.assertTrue(gc.class_lines("CMid::CPart", nested, FIELDS)[0][0].startswith("class CMid::CPart"))
 
