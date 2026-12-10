@@ -159,7 +159,9 @@ class Screen(unittest.TestCase):
         view = ("struct UnkFooView_7100000100 {\n    u8 pad_0x0[0x4];\n    int field_0x4;  // 0x4\n};\n\n"
                 "int fn_7100000100(void* self) {\n"
                 "    return reinterpret_cast<UnkFooView_7100000100*>(self)->field_0x4;\n}")
-        self.assertEqual(self.screen(view)[1], "")
+        # the view passes the form checks (they run first); retyping `UnkFoo* self` as `void*` to view it does not
+        # (S2 of the third review of #1177: the object laundered through a changed signature)
+        self.assertIn("signature changed", self.screen(view)[1])
         text, why = mb.screen("src/game/CFoo/CFoo.cpp", FILE, "fn_7100000100", view, "clean", FILE,
                               {"UnkFooView_7100000100"})
         self.assertIsNone(text)

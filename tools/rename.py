@@ -211,6 +211,7 @@ class Use:
     why: str
     fixed: bool = False  # a declaration or definition in the function's own scope: the compiler cannot overturn it
     flips: int = 0
+    internal: bool = False  # declares a function with internal linkage (`static`, or in an anonymous namespace)
 
 
 def comparable(text: str) -> str:
@@ -313,8 +314,82 @@ def classify(text: str, path: str, ident: str, scope: str, kind: str, entity: st
         fixed = why.startswith(("the declaration", "the definition"))
         if shadowed and verdict == UNSURE and qual_start == start:
             why += "; the file also declares something else of this name"
-        out.append(Use(path, start, qual_start, verdict, why, fixed))
+        internal = entity == FUNCTION and verdict == OWN and fixed and internal_linkage(s, fs, qual_start)
+        out.append(Use(path, start, qual_start, verdict, why, fixed, internal=internal))
     return out
+
+
+def internal_linkage(s: str, fs: list, qual_start: int) -> bool:
+    """Whether the function declared at `qual_start` (blanked text) has internal linkage: it is inside an anonymous
+    namespace, or its declaration says `static` outside any class (a `static` member is not file-local)."""
+    open_ = [(kind, name) for o, c, kind, name, _ in fs if o < qual_start < c]
+    if any(kind == "ns" and name == "(anonymous)" for kind, name in open_):
+        return True
+    if any(kind == "struct" for kind, _ in open_):
+        return False
+    head_start = max(s.rfind(c, 0, qual_start) for c in ";{}") + 1
+    return bool(re.search(r"\bstatic\b", s[head_start:qual_start]))
+
+
+INCLUDE_LINE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', re.M)
+
+
+def _included(text: str, paths) -> set[str]:
+    """The files among `paths` that `text` includes directly (`#include "x/y.h"` names a path ending in x/y.h)."""
+    out = set()
+    for inc in INCLUDE_LINE.findall(text):
+        inc = inc.replace("\\", "/").lstrip("./")
+        out |= {p for p in paths if p.replace("\\", "/") == inc or p.replace("\\", "/").endswith("/" + inc)}
+    return out
+
+
+def keep_file_local(uses: dict[str, list[Use]], log=print, use_compiler: bool = True,
+                    texts: dict[str, str] | None = None) -> bool:
+    """Review finding R2-8: a `static` or anonymous-namespace function of the renamed name, in a file that does not
+    declare the renamed function, is another function, and is kept with every unqualified use in that file. The
+    object comparison cannot see it (a function with internal linkage changes no external symbol, and at -O2 often
+    leaves none), so the text decides here. When the function itself has internal linkage (no declaration of it
+    anywhere is external), it is the file-local function of the one file that defines one; in two or more files
+    the text cannot tell which, and False is returned (nothing may be written).
+
+    A file sees a file-local function when it defines one or includes (directly, `texts` given) a header that
+    does, and sees the function when it declares it or includes a header that does. A file that sees only the
+    file-local one keeps every use. One that sees both and calls the name is the compiler's to settle (overload
+    resolution); without the compiler (review of #1177) the text cannot tell which each call finds, and False is
+    returned."""
+    external = {p for p, us in uses.items() if any(u.verdict == OWN and u.fixed and not u.internal for u in us)}
+    local = {p for p, us in uses.items() if any(u.internal for u in us)}
+    if not external:
+        if len(local) > 1:
+            log(f"rename: a file-local function of this name is defined in {len(local)} files "
+                f"({', '.join(sorted(local)[:5])}) and none declares it with external linkage: which one is the "
+                "function, the text cannot tell; rename by hand")
+            return False
+        return True
+    includes = {p: _included(t, uses) for p, t in (texts or {}).items() if p in uses}
+    sees_local = local | {p for p in uses if includes.get(p, set()) & local}
+    sees_external = external | {p for p in uses if includes.get(p, set()) & external}
+    if not use_compiler:
+        both = sorted(p for p in sees_local & sees_external
+                      if any(not u.internal and not u.fixed and u.verdict in (OWN, UNSURE) for u in uses[p]))
+        if both:
+            log(f"rename: {', '.join(both[:5])} sees both a file-local function of this name and the function, and "
+                "calls the name: which one each call finds, the text cannot tell; rename with the compiler or by hand")
+            return False
+    for p in sorted(sees_local - sees_external):
+        for u in uses[p]:
+            if u.internal:
+                u.verdict, u.why, u.fixed = OTHER, "a file-local function of this name (static or in an anonymous " \
+                                                   "namespace) in a file that does not declare the function", False
+            elif u.verdict in (UNSURE, OWN):   # a use, qualified or not: the file-local function is what it finds
+                u.verdict, u.why = OTHER, (f"{u.why}; the file defines (or includes) a file-local function of this "
+                                           "name and does not declare the function")
+    for p in sorted(local & sees_external):
+        for u in uses[p]:
+            if u.internal:
+                u.verdict, u.why, u.fixed = OTHER, "a file-local function of this name (static or in an anonymous " \
+                                                   "namespace), an overload beside the function", False
+    return True
 
 
 def classify_one(s: str, fs: list, o: int, ident: str, target: list[str], kind: str,
@@ -610,11 +685,47 @@ def object_differences(before: dict[str, dict], after: dict[str, dict], before_r
     import objsame
     out = []
     for p in sorted(before):
-        a = objsame.normalised(before[p], symbol_renamer(before_rows, entity))
-        b = objsame.normalised(after[p], symbol_renamer(after_rows, entity))
+        # Symbols with their binding (review finding R2-8): only the renamed entity's own global symbol may change
+        # its name. A local symbol (a `static` or anonymous-namespace function or variable) whose name changed is
+        # another entity renamed with it, which the normalised comparison below would accept.
+        old_spell, new_spell = symbol_renamer(before_rows, entity), symbol_renamer(after_rows, entity)
+        was = local_symbols(before[p], lambda s: new_spell(old_spell(s)))
+        now = local_symbols(after[p], lambda s: new_spell(old_spell(s)))
+        if was != now:
+            gone, new = sorted(n for n, _ in was - now), sorted(n for n, _ in now - was)
+            out.append(f"{p}: a local symbol changed its name ({', '.join(gone[:3]) or '-'} -> "
+                       f"{', '.join(new[:3]) or '-'}): only the {entity}'s own global symbol may change")
+            continue
+        # A local symbol is never the renamed entity's (see above), so it is not respelled: a kept static of the
+        # same name stays itself on both sides.
+        keep = {n for n, _ in was}
+        a = objsame.normalised(before[p], globals_only(symbol_renamer(before_rows, entity), keep))
+        b = objsame.normalised(after[p], globals_only(symbol_renamer(after_rows, entity), keep))
         if a != b:
             out.append(f"{p}: {'; '.join(objsame.differences(a, b)) or 'objects differ'}")
     return out
+
+
+STB_LOCAL = 0
+
+
+def globals_only(spell, local_names: set[str]):
+    """`spell` for every name but a local symbol's (a symbol, a relocation's target or a section named after one)."""
+    import objsame
+
+    def out(s: str) -> str:
+        bare = s[len("section "):] if s.startswith("section ") else s
+        m = objsame.mangled_part(bare)
+        return s if bare in local_names or (m and m[1] in local_names) else spell(s)
+    return out
+
+
+def local_symbols(rec: dict, spell_section) -> set[tuple]:
+    """(name as compiled, section) of an object record's defined symbols with local binding. The section's name is
+    normalised (`spell_section`): a mapping symbol in the renamed function's own section stays the same symbol."""
+    if "error" in rec:
+        return set()
+    return {(s[0], spell_section(s[1])) for s in rec.get("symbols", []) if len(s) > 5 and s[5] == STB_LOCAL}
 
 
 def compile_set(texts: dict[str, str], uses: dict[str, list[Use]]) -> tuple[list[str], dict[str, list[str]]]:
@@ -713,6 +824,8 @@ def scoped_rewrite(texts: dict[str, str], old_full: str, new_full: str, address:
     kind = scope_kind(texts, scope)
     uses = {p: us for p, t in texts.items() if word(old).search(t)
             for us in [classify(t, p, old, scope, kind, entity)] if us}
+    if entity == FUNCTION and not keep_file_local(uses, log, use_compiler, texts):
+        return None, 0
     reached, clean, unplaced = set(), [], []
     if use_compiler:
         if not compiler_ready():
