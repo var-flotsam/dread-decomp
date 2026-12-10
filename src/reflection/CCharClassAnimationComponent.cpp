@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -33,7 +34,7 @@ void CCharClassAnimationComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sInitialAction", offsetof(CCharClassAnimationComponent, sInitialAction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Initial Action"));
     DREAD_REFLECTED_FIELD(CStrId, "sDefaultLoop", offsetof(CCharClassAnimationComponent, sDefaultLoop), (DefaultValue, CStrId(GameManagerIdTable().field_0x1d78)), (Description, "Default Loop"));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimTree", offsetof(CCharClassAnimationComponent, sAnimTree), (DefaultValue, CStrId(CStrId::Empty())), (Description, "AnimTree File"));
-    DREAD_REFLECTED_FIELD_OF("CAnimationPrefix::SPrefix::Enum", "sInitialPrefix", offsetof(CCharClassAnimationComponent, sInitialPrefix), (DefaultValue, 0), (Description, "Initial Prefix"));
+    DREAD_REFLECTED_FIELD_OF("CAnimationPrefix::SPrefix::Enum", "sInitialPrefix", offsetof(CCharClassAnimationComponent, sInitialPrefix), (DefaultValue, CAnimationPrefix::SPrefix::Enum::None), (Description, "Initial Prefix"));
     DREAD_REFLECTED_FIELD(s32, "iDebugLine", offsetof(CCharClassAnimationComponent, iDebugLine), (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(f32, "fInitialFrame", offsetof(CCharClassAnimationComponent, fInitialFrame), (DefaultValue, 0.0f));
 }

@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -25,7 +26,7 @@ template <> base::reflection::CType base::reflection::TypeObject<base::global::C
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CElectricGeneratorComponent::refl_AddAttributes(CClass*) {}
 void CElectricGeneratorComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CElectricGeneratorComponent::EBlackOutZone", "eBlackOutZone", offsetof(CElectricGeneratorComponent, eBlackOutZone), (DefaultValue, 2));
+    DREAD_REFLECTED_FIELD_OF("CElectricGeneratorComponent::EBlackOutZone", "eBlackOutZone", offsetof(CElectricGeneratorComponent, eBlackOutZone), (DefaultValue, CElectricGeneratorComponent::EBlackOutZone::Unknown));
     DREAD_REFLECTED_FIELD(CStrId, "sOnEnterUseLuaCallback", offsetof(CElectricGeneratorComponent, sOnEnterUseLuaCallback), (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field2 = AddReflectedField(cls, CStrId("vAffectedSubAreas", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x540, -1, -1);
 }

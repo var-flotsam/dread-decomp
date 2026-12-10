@@ -7,6 +7,7 @@
 // not given its values.
 #include "types.h"
 
+// SCompareOperator is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace behaviortree::SCompareOperator {
 enum class Enum : u32 {
     None = 0,

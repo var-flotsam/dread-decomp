@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -22,7 +23,7 @@ using base::reflection::ClassDescription;
 void CCharClassNavMeshItemComponent::refl_AddAttributes(CClass*) {}
 void CCharClassNavMeshItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sInitialStage", offsetof(CCharClassNavMeshItemComponent, sInitialStage), (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("ENavMeshItemType", "eType", offsetof(CCharClassNavMeshItemComponent, eType), (DefaultValue, 0), (Description, "Type (Static, Dynamic or Destructible)"));
+    DREAD_REFLECTED_FIELD_OF("ENavMeshItemType", "eType", offsetof(CCharClassNavMeshItemComponent, eType), (DefaultValue, ENavMeshItemType::Static), (Description, "Type (Static, Dynamic or Destructible)"));
     DREAD_REFLECTED_FIELD(bool, "bConnectSubareas", offsetof(CCharClassNavMeshItemComponent, bConnectSubareas), (DefaultValue, false), (Description, "Connect subareas?"));
 }
 bool CCharClassNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }

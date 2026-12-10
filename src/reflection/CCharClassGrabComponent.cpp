@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -25,7 +26,7 @@ void CCharClassGrabComponent::refl_AddAttributes(CClass*) {}
 void CCharClassGrabComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sFireCameraFXPreset", offsetof(CCharClassGrabComponent, sFireCameraFXPreset), (DefaultValue, ""), (Description, "Fire Camera FX Preset"));
     CVariable* field1 = AddReflectedField(cls, CStrId("oAnimationLayers", true), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, 0x90, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, s32(base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()));
+    field1->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, s32(base::global::timeline::AllLayers().bits));
 }
 bool CCharClassGrabComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassGrabComponent::refl_Hash() { return -1; }

@@ -54,7 +54,8 @@ struct ClassDescription {
     static constexpr void (*move_construct)(void* dst, const void* src) = nullptr;
     // Destroys a value in place (CType+0x40).
     static constexpr void (*destroy)(void* obj) = nullptr;
-    // Copy- and move-assigns a value; null when the class can't be assigned (CType+0x48, +0x50).
+    // Copy- and move-assign a value and return the destination (CType+0x48, +0x50). Each slot is null when the
+    // description names no function; many classes name one that assigns nothing and returns nullptr.
     static constexpr void* (*copy_assign)(void* dst, const void* src) = nullptr;
     static constexpr void* (*move_assign)(void* dst, const void* src) = nullptr;
 };
@@ -145,8 +146,9 @@ inline void DestroyDestructorFirst(void* obj) {
 
 // A class declared to its reflection source (a header tools/gen_classes.py writes under include/reflected/):
 // its reflection functions are its own members, which the class declares (those it has, and its
-// `struct refl_Description`), all static but refl_GetDynamicClass, a virtual member (ReflectedObject's) where
-// the class has its own; its source defines them out of the class (`void CCameraFX::refl_AddFields(
+// `struct refl_Description`), all static but refl_GetDynamicClass, a virtual member (the class getter in slot 0
+// of the virtual table its root class declares) where the class has its own; its source defines them out of the
+// class (`void CCameraFX::refl_AddFields(
 // CClass* cls) { ... }`). The symbols are the namespace form's: a namespace and a class mangle the same way.
 // A field's offset is offsetof(T, member). T has a virtual table and so no standard layout, where offsetof is
 // conditionally supported; Clang and GCC give the Itanium layout's offset, as the reflection itself records.

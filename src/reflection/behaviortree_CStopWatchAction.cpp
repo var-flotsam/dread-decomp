@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -27,7 +28,7 @@ void behaviortree::CStopWatchAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sMinTime", offsetof(CStopWatchAction, sMinTime), (DefaultValue, ""), (Description, "Min time to wait (property)"));
     DREAD_REFLECTED_FIELD(CStrId, "sMaxTime", offsetof(CStopWatchAction, sMaxTime), (DefaultValue, ""), (Description, "Max time to wait (property)"));
     DREAD_REFLECTED_FIELD(bool, "bResetElapsedTimeOnSuccess", offsetof(CStopWatchAction, bResetElapsedTimeOnSuccess), (DefaultValue, true), (Description, "Reset elapsed time on success"));
-    DREAD_REFLECTED_FIELD_OF("behaviortree::SStatus::Enum", "eReturnStatusFailed", offsetof(CStopWatchAction, eReturnStatusFailed), (DefaultValue, 2), (Description, "Status to return on condition true"));
+    DREAD_REFLECTED_FIELD_OF("behaviortree::SStatus::Enum", "eReturnStatusFailed", offsetof(CStopWatchAction, eReturnStatusFailed), (DefaultValue, behaviortree::SStatus::Enum::Running), (Description, "Status to return on condition true"));
 }
 bool behaviortree::CStopWatchAction::refl_Equals(const void*, const void*) { return false; }
 s32 behaviortree::CStopWatchAction::refl_Hash() { return -1; }

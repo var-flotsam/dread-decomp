@@ -7,6 +7,7 @@
 // values.
 #include "types.h"
 
+// SLinkType is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace SLinkType {
 enum class ELinkType : u32 {
     ACTOR = 0,
