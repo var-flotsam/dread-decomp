@@ -4,6 +4,8 @@ the file checks itself: derived seeds recomputed, dates in order, the standard s
 second review's R2-6). A made-up file, git and sampler; no game data."""
 import contextlib
 import io
+import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -17,6 +19,23 @@ import progress
 FAM = "reflection-declared"
 HEADER = ",".join(progress.FAMILY_COLUMNS)
 BASE = "b" * 40
+
+# The one problem `check` reports only for want of history: a drawn row's generator_commit is older than a shallow
+# clone's tip. The hosted `compile` and `tool tests (Windows)` jobs check out shallow; the gate itself is the `policy`
+# job's `family_read.py check`, whose checkout has the whole history (fetch-depth: 0), where nothing is tolerated.
+NEEDS_HISTORY = re.compile(r"git cannot name its generator_commit '[0-9a-f]+' \(a full clone is needed to check the "
+                           r"seed\)$")
+
+
+def is_shallow(root: Path = progress.REPO) -> bool:
+    """Whether the clone at `root` is shallow (git rev-parse --is-shallow-repository)."""
+    code, out = progress._git("rev-parse", "--is-shallow-repository", root=root)
+    return code == 0 and out.strip() == "true"
+
+
+def without_history_problems(problems: list[str], shallow: bool) -> list[str]:
+    """The problems a test asserts absent: all of them in a full clone; in a shallow one, all but NEEDS_HISTORY."""
+    return [p for p in problems if not (shallow and NEEDS_HISTORY.search(p))]
 
 
 class FakeGit:
@@ -146,7 +165,9 @@ class Check(unittest.TestCase):
             return fr.problems(p, git=FakeGit(), legacy=legacy)
 
     def test_the_tracked_file(self):
-        self.assertEqual(fr.problems(progress.FAMILY_READS), [])
+        # in a full clone, no problem at all; in a shallow one (two hosted jobs), every problem but a drawn row's
+        # generator_commit that the clone has no history for (the policy job's full clone checks that seed)
+        self.assertEqual(without_history_problems(fr.problems(progress.FAMILY_READS), is_shallow()), [])
         # the boundary: the first LEGACY_ROWS rows are the ones written by hand before the tool (to 2026-12-09)
         rows = progress.read_family_reads()
         self.assertGreaterEqual(len(rows), fr.LEGACY_ROWS)
@@ -189,6 +210,51 @@ class Check(unittest.TestCase):
         self.assertIn("cannot name its seed_from", self.check(legacy, drawn.replace(BASE, "c" * 40), legacy=1)[0])
         # its position counts: the same row with no earlier row of the family is another seed
         self.assertIn("not the one derived", self.check(drawn, legacy=0)[0])
+
+
+class ShallowClone(unittest.TestCase):
+    """A synthetic repository and a shallow clone of it: a drawn row whose generator_commit the clone lacks is the
+    only problem tolerated there, and only there; the check itself stays as strict in both."""
+
+    def git(self, cwd: Path, *args: str) -> str:
+        return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+    def test_only_the_history_problem_is_tolerated_and_only_when_shallow(self):
+        with tempfile.TemporaryDirectory() as d:
+            full, shallow = Path(d) / "full", Path(d) / "shallow"
+            full.mkdir()
+            self.git(full, "init", "-q")
+            for i in (1, 2):
+                (full / "f.txt").write_text(str(i), encoding="utf-8")
+                self.git(full, "add", "f.txt")
+                self.git(full, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", str(i))
+            old = self.git(full, "rev-parse", "HEAD~1")
+            self.git(Path(d), "clone", "-q", "--depth", "1", full.resolve().as_uri(), "shallow")
+            self.assertEqual((is_shallow(full), is_shallow(shallow)), (False, True))
+
+            def problems(root: Path, seed: str | None = None, verdict: str = "pass") -> list[str]:
+                git = lambda *a: progress._git(*a, root=root)  # noqa: E731
+                if seed is None:
+                    release = fr.release_id(old, progress.release_paths({"family": FAM, "scope": fr.SCOPE}), git)
+                    seed = str(fr.derive_seed(FAM, release, old, 0))
+                p = root / "family_reads.csv"
+                p.write_text(f"{HEADER}\n{FAM},{fr.SCOPE},{old[:12]},2026-12-10,20,{verdict},r,n,"
+                             f"{0 if verdict == 'pass' else ''},{seed},{old}\n", encoding="utf-8")
+                return fr.problems(p, git=git, legacy=0)
+
+            # the full clone: the row's seed checks, nothing to tolerate; a wrong seed fails
+            self.assertEqual(problems(full), [])
+            self.assertIn("not the one derived", problems(full, seed="12345")[0])
+            # the shallow clone: the check reports the missing history (it is not silent), and the test tolerates it
+            got = problems(shallow, seed="12345")
+            self.assertEqual(len(got), 1)
+            self.assertRegex(got[0], NEEDS_HISTORY)
+            self.assertEqual(without_history_problems(got, True), [])
+            self.assertEqual(without_history_problems(got, False), got)   # never in a full clone
+            # any other problem still shows in the shallow clone
+            got = problems(shallow, seed="12345", verdict="maybe")
+            self.assertEqual(len(without_history_problems(got, True)), 1)
+            self.assertIn("not one of", without_history_problems(got, True)[0])
 
 
 class HandSeed(unittest.TestCase):
