@@ -27,3 +27,20 @@ data/nvn_procs.csv linguist-generated=true
 # stopping on a conflict (check the order of the two entries afterwards). GitHub's own conflict
 # check may still report the conflict; merging main into the branch locally then resolves it.
 docs/JOURNAL.md merge=union
+
+# Keyed tables: two branches that each add or change rows touch neighbouring lines, and git's line merge
+# stops on a conflict although no row changed on both sides. tools/table_merge.py merges these by the
+# row's key; it conflicts only on a row both sides changed differently. The command lives in each clone's
+# config (tools/table_merge.py's docstring; `python tools/table_merge.py --check`). A clone without it, and
+# GitHub's own conflict check, merge these files by line as before.
+drafts/INDEX.csv merge=table
+data/functions/main_*.csv linguist-generated=true merge=table
+data/equivalence.csv merge=table
+data/equivalence_kept.csv merge=table
+data/names.csv merge=table
+data/global_names.csv merge=table
+data/inline_statics.csv merge=table
+data/class_members.csv merge=table
+data/class_member_types.csv merge=table
+data/documented_unknowns.csv merge=table
+data/reloc_ceiling.csv merge=table
