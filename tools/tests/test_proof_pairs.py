@@ -67,6 +67,17 @@ def b(target: int):
     return lambda at: 0x14000000 | (((target - at) >> 2) & 0x3FFFFFF)
 
 
+def bl(target: int):
+    return lambda at: 0x94000000 | (((target - at) >> 2) & 0x3FFFFFF)
+
+
+def b_cond(cond: int, target: int):
+    return lambda at: 0x54000000 | (((target - at) >> 2) & 0x7FFFF) << 5 | cond
+
+
+HI, HS, NE = 8, 2, 1
+
+
 def code(at: int, words) -> bytes:
     return b"".join(struct.pack("<I", w(at + 4 * i) if callable(w) else w) for i, w in enumerate(words))
 
@@ -291,6 +302,22 @@ class CalleeFacts(unittest.TestCase):
         self.assertFalse(f.args & {1, 2, 100})
         self.assertLessEqual({1, 2, 3, 4, 5, 6, 7, 100, 107}, f.bound)
 
+    def test_a_system_call_bounds_every_register(self):
+        f = self.callee(0xD4000001)    # svc #0
+        self.assertEqual(f.bound, abi_facts.ARGS)
+
+    def test_the_bound_of_a_call_cycle(self):
+        # CALLEE reads x1 then calls SECOND, which calls CALLEE again. The call that closes the cycle finds its
+        # callee still being computed, without facts (AbiFacts.facts), and the bound takes such a callee to read
+        # every argument register: each bound holds every register not written first, the other's reads among
+        # them, and the estimate stays smaller
+        _, af = facts([RET], {CALLEE: [mov(0, 1), bl(SECOND), RET], SECOND: [mov(0, 2), bl(CALLEE), RET]})
+        for a in (CALLEE, SECOND):
+            with self.subTest(hex(a)):
+                f = af.facts(a)
+                self.assertEqual(f.bound - {8}, abi_facts.ARGS - {0, 8})
+                self.assertLess(f.args, f.bound)
+
     def test_variadic_and_by_value_imports_bound_every_register(self):
         _, af = facts([RET], imports={IMPORT: "snprintf"})
         f = af.facts(IMPORT)
@@ -311,6 +338,59 @@ class CalleeFacts(unittest.TestCase):
         self.assertTrue(abi_facts.by_value("std::__1::function<void (int*)>"))
         self.assertFalse(abi_facts.by_value("void (*)(void*)"))
         self.assertFalse(abi_facts.by_value("nn::util::Float3 const&"))
+
+
+@unittest.skipIf(abi_facts is None, "capstone is not installed")
+class JumpTables(unittest.TestCase):
+    """abi_facts.table_targets: a switch's cases enter the bound's liveness only when its table is read in full,
+    its entry count from the bounds check of the load's index in the br's own block; otherwise the br is an
+    indirect call (review of #1158, 2026-12-10)."""
+
+    CMP_W0_2, CMP_W0_3, CMP_W1_2 = 0x7100081F, 0x71000C1F, 0x7100083F
+
+    def switch(self, check, branch=HI, extra=()):
+        """A function at the image's BASE + 0x10000: `check; b.<branch> end; extra; adrp x9, table; add x9, x9, #0;
+        adr x10, cases; ldrb w11, [x9, x0]; add x10, x10, x11, lsl #2; br x10`, then four cases that read x1 to x4
+        (the table, three entries 0, 2, 4, reaches the first three), then `end: ret`."""
+        import asmdiff
+        f = asmdiff.BASE + 0x10000
+        head = len(extra) + 2
+        adr_at, cases = f + 4 * (head + 2), f + 4 * (head + 6)
+        off = cases - adr_at
+        words = [check, b_cond(branch, cases + 32), *extra, 0xB0000009, 0x91000129,
+                 0x10000000 | (off & 3) << 29 | (off >> 2) << 5 | 10, 0x3860692B, 0x8B0B094A, 0xD61F0140,
+                 mov(0, 1), RET, mov(0, 2), RET, mov(0, 3), RET, mov(0, 4), RET, RET]
+        orig = FakeOriginal({f: code(f, words)}, {})
+        orig.img = types.SimpleNamespace(data=bytes(0x11000) + bytes([0, 2, 4]))
+        af = abi_facts.AbiFacts(orig, rows={}, graph=types.SimpleNamespace(callers={}))
+        ins = af.decode(f)
+        return af.table_targets(ins, head + 5, strict=True), af.facts(f)
+
+    def test_a_table_read_in_full(self):
+        targets, f = self.switch(self.CMP_W0_2, HI)
+        self.assertEqual(len(targets), 3)
+        self.assertLessEqual({0, 1, 2, 3}, f.bound)
+        self.assertFalse(f.bound & {4, 5, 100})    # (the fourth case is no entry; nothing else is read)
+        # (b.hs: n entries. The bound holds the estimate too, whose count rule, kept for tools/gen_lift.py, is n + 1
+        # whatever the branch: only the strict count is checked here)
+        targets, _ = self.switch(self.CMP_W0_3, HS)
+        self.assertEqual(len(targets), 3)
+
+    def test_a_compare_of_another_register_is_refused(self):
+        targets, f = self.switch(self.CMP_W1_2)
+        self.assertIsNone(targets)
+        self.assertLessEqual({4, 5, 6, 7, 100}, f.bound)
+
+    def test_a_compare_without_a_bounds_branch_after_it_is_refused(self):
+        targets, f = self.switch(self.CMP_W0_2, NE)
+        self.assertIsNone(targets)
+        self.assertLessEqual({4, 5, 6, 7, 100}, f.bound)
+
+    def test_a_compare_in_an_earlier_block_is_refused(self):
+        # (cbz x6 to the next instruction starts a block between the check and the table)
+        targets, f = self.switch(self.CMP_W0_2, extra=(cbz(6, 4),))
+        self.assertIsNone(targets)
+        self.assertLessEqual({4, 5, 7, 100}, f.bound)
 
 
 @unittest.skipIf(abi_facts is None, "capstone is not installed")

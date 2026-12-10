@@ -9,7 +9,9 @@ encoding space against committed expectation files (tools/tests/data/roles_sweep
 Another version may correct these forms and get others wrong, so both modules refuse to work under it (require()).
 To adopt one: install it, regenerate the expectation files with DREAD_CAPSTONE_UNPINNED=1 (the module docstring of
 tools/tests/test_roles_sweep.py says how), read every pattern that changed, then raise PINNED in the same pull
-request. The variable is for that regeneration only: the proofs' verdicts under an unread version are not proofs.
+request. The variable is for that regeneration only: the proofs' verdicts under an unread version are not proofs, so
+it counts only in a process that called for_sweep() first, which the sweep's --write path alone does; anywhere else
+the version is refused whatever the variable says.
 """
 
 from __future__ import annotations
@@ -18,16 +20,25 @@ import os
 
 PINNED = "5.0.7"
 _ok = False
+_sweep = False
+
+
+def for_sweep() -> None:
+    """Let DREAD_CAPSTONE_UNPINNED=1 admit another version in this process: tools/tests/test_roles_sweep.py --write
+    only, which writes the expectation files and records no verdict."""
+    global _sweep
+    _sweep = True
 
 
 def require() -> None:
-    """Raise RuntimeError unless the installed capstone is PINNED (or DREAD_CAPSTONE_UNPINNED=1 is set)."""
+    """Raise RuntimeError unless the installed capstone is PINNED (or, after for_sweep(), DREAD_CAPSTONE_UNPINNED=1
+    is set)."""
     global _ok
     if _ok:
         return
     import capstone
     have = getattr(capstone, "__version__", "unknown")
-    if have != PINNED and os.environ.get("DREAD_CAPSTONE_UNPINNED") != "1":
+    if have != PINNED and not (_sweep and os.environ.get("DREAD_CAPSTONE_UNPINNED") == "1"):
         raise RuntimeError(
             f"capstone {have} is installed; the operand roles of tools/dread/renaming.py and tools/abi_facts.py "
             f"were checked against capstone {PINNED} only (tools/dread/capstone_pin.py). Install it with "

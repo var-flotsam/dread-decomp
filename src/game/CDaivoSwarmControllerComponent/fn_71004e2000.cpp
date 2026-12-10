@@ -52,7 +52,7 @@ struct UnkDaivoSwarm_l4e2000 {
 };
 
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py (the symbolic proof finds the original's v2 holding, at a join, a value no register of ours holds there); passes its emulator test.
 void fn_71004e2000(UnkDaivoSwarm_l4e2000* self) {
     UnkSwarmTarget_l4e2000* target = reinterpret_cast<UnkSwarmTarget_l4e2000*>(
         fn_7100739c64(reinterpret_cast<UnkSwarmUpdate_b65a4*>(self)));

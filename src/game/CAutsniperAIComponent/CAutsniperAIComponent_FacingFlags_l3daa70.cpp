@@ -22,7 +22,7 @@ struct UnkAutsniperAI_l3daa70 {
     UnkAutsniperOwner_l3daa70* owner;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x7101173914 the two builds may differ in v3, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_71003daa70(UnkAutsniperAI_l3daa70* self, bool restart) {
     char* target = self->owner->field_0x228;
     if (!target)

@@ -17,7 +17,8 @@ and each pattern to the set of answers its words got:
 
 A slice is every value of bits 31-21 and 15-10, with bits 20-16 (a third register, an element's imm5, an opcode)
 taken from a short list and bits 9-0 (the first two registers) fixed: SLICES. The hosted run checks slice 1 (about
-260,000 words, under a minute); DREAD_ROLES_SWEEP=all checks all three (the nightly's, by hand otherwise).
+260,000 words, under a minute); DREAD_ROLES_SWEEP=all checks all three, which the hosted build job sets on a push to
+main and a manual run (.github/workflows/build.yml), and anyone may set by hand.
 
 A difference is a change of capstone (the version is pinned, tools/dread/capstone_pin.py) or of the roles' code: read
 every pattern that changed, then regenerate the files:
@@ -42,6 +43,9 @@ try:
     import capstone
     from capstone import arm64_const as c
 
+    from dread import capstone_pin
+    if __name__ == "__main__" and "--write" in sys.argv:
+        capstone_pin.for_sweep()    # (DREAD_CAPSTONE_UNPINNED=1 counts here only: --write records no verdict)
     import abi_facts
     from dread import renaming
 except ImportError:  # capstone missing
@@ -163,6 +167,37 @@ def differences(n: int) -> list[str]:
     out = [f"{k}: expected {sorted(want.get(k, ()))}, got {sorted(got.get(k, ()))}"
            for k in sorted(set(want) | set(got)) if want.get(k) != got.get(k)]
     return out
+
+
+@unittest.skipIf(capstone is None, "capstone is not installed")
+class Pin(unittest.TestCase):
+    """capstone_pin.require: another version is refused, DREAD_CAPSTONE_UNPINNED=1 notwithstanding, except in a
+    process that called for_sweep() (the sweep's --write path)."""
+
+    def setUp(self):
+        self.saved = (capstone.__version__, capstone_pin._ok, capstone_pin._sweep,
+                      os.environ.get("DREAD_CAPSTONE_UNPINNED"))
+        capstone.__version__, capstone_pin._ok, capstone_pin._sweep = "0.0.1", False, False
+        os.environ["DREAD_CAPSTONE_UNPINNED"] = "1"
+
+    def tearDown(self):
+        capstone.__version__, capstone_pin._ok, capstone_pin._sweep, env = self.saved
+        if env is None:
+            os.environ.pop("DREAD_CAPSTONE_UNPINNED", None)
+        else:
+            os.environ["DREAD_CAPSTONE_UNPINNED"] = env
+
+    def test_the_variable_alone_does_not_admit_another_version(self):
+        with self.assertRaisesRegex(RuntimeError, "capstone 0.0.1 is installed"):
+            capstone_pin.require()
+
+    def test_the_sweep_s_write_path_admits_it_with_the_variable(self):
+        capstone_pin.for_sweep()
+        capstone_pin.require()
+        capstone_pin._ok = False
+        del os.environ["DREAD_CAPSTONE_UNPINNED"]
+        with self.assertRaises(RuntimeError):
+            capstone_pin.require()
 
 
 @unittest.skipIf(capstone is None, "capstone is not installed")

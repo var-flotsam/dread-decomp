@@ -88,6 +88,19 @@ class UndefinedBytesInACallsStackObject(unittest.TestCase):
         with equiv_test.strict():
             return pcode_emu.compare(run(original), run(ours), None)
 
+    def test_a_call_records_the_registers_only_the_bound_holds(self):
+        # (a known callee whose estimate is x0 and whose bound is x0 and x8: Machine.call compares x0 and records x8,
+        # which FROM_SAVE leaves set, for compare's BOUND_ONLY; with the bound equal to the estimate it records none)
+        def bound_only(bound):
+            m = cal.machine(cal._code(FROM_SAVE), 0, {})
+            m.facts = lambda target: types.SimpleNamespace(args=frozenset({0}), bound=frozenset(bound),
+                                                           wide=frozenset({0}), stack_slots=0, fwd=frozenset())
+            with equiv_test.strict():
+                m.run(pcode_emu.BASE)
+            return [8 in regs for regs in m.bound_only.values()]
+        self.assertEqual(bound_only({0, 8}), [True])
+        self.assertEqual(bound_only({0}), [False])
+
     def test_a_callee_without_facts_may_read_the_x8_only_one_build_set(self):
         self.assertIn(pcode_emu.BOUND_ONLY, self.compare(FROM_SAVE, FROM_REGISTER, known=False))
 

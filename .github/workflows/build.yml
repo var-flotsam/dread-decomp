@@ -100,6 +100,10 @@ jobs:
           python tools/fetch_sources.py libcxx-9.0.1.src
           git diff --exit-code -- data/toolchains.json data/sources.json   # pins must already match
       - name: Tool tests (tools/tests, with the project compiler)
+        # (all three slices of the operand-roles sweep on a push to main or a manual run, about 30 s more; a pull
+        # request checks slice 1: tools/tests/test_roles_sweep.py)
+        env:
+          DREAD_ROLES_SWEEP: ${{ github.event_name != 'pull_request' && 'all' || '' }}
         run: python -m unittest discover -s tools/tests -t . -v
       - name: No unset reads (tools/fakematch.py --unset --strict)
         run: python tools/fakematch.py --unset --strict

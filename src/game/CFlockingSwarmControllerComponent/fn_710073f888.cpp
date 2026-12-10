@@ -163,7 +163,7 @@ static inline bool NotNearZero(f32 v) {
     return !(v + 0.1f >= 0.0f) || !(v - 0.1f <= 0.0f);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py, whose emulator test ran only 26% of the original's instructions on the inputs it compared (inconclusive).
 void fn_710073f888(UnkFlockingSwarmController* controller) {
     // This function's view of the controller.
     UnkFlockingSwarm_l73f888* self = reinterpret_cast<UnkFlockingSwarm_l73f888*>(controller);

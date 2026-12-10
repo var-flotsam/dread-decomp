@@ -101,7 +101,7 @@ static inline f32 Length(const UnkVec3_l6fe9d4& v) {
     return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71002adc8c the two builds may differ in v2, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_71006fe9d4(UnkAIState_l6fe9d4* self, const UnkVec3_l6fe9d4* direction) {
     if (self->field_0x19e && self->field_0x19d)
         return;

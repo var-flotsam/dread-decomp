@@ -73,7 +73,7 @@ static inline const CStrId& ItemId(UnkPropertyEx<>& item) {
     return qid.id;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71000803a4 the two builds may differ in v2, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_7100e3c6a0(UnkMinimapSource_e3c6a0* self, UnkMinimapMarker_e3c6a0* marker) {
     UnkMinimapOwner_e3c6a0* owner = self->owner;
     u32 a = owner->field_0x44;

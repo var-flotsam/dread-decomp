@@ -84,7 +84,7 @@ static inline void Place(UnkGuiDisplayObject* object, const CVector2D& position,
     fn_71011cde64(object, &position, h_mode, v_mode);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71011cdc30 the two builds may differ in v5, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_71012004ac(UnkList_ovb0059* self_) {
     auto* self = reinterpret_cast<UnkListLayout_l2004ac*>(self_);
     if (!self->field_0x261)

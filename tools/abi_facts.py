@@ -85,7 +85,7 @@ capstone_pin.require()   # (the reads and writes below were checked against one 
 MAX_SIZE = 65536
 # result_shape's and result_main's analysis (their cache is kept apart: a change does not cost the table)
 SHAPE_VERSION = 5   # (5: a write hides a caller's register only where capstone and the rule agree, R2-1)
-CACHE_VERSION = 18  # bump when the analysis changes (AbiFacts.load ignores other versions)
+CACHE_VERSION = 19  # bump when the analysis changes (AbiFacts.load ignores other versions)
 #                     (18, R2-1 and R2-21: reads by union, two sets of writes, the bound; 17 was a trial's)
 MAX_DEPTH = 48  # callee recursion; deeper chains count as unknown
 INT_ARGS = frozenset(range(9))  # x0-x7 and x8
@@ -108,6 +108,9 @@ VARIADIC = frozenset({"snprintf", "sprintf"})  # CLIB entries that take more aft
 CS = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 CS.detail = True
 BRANCHES = ("b", "cbz", "cbnz", "tbz", "tbnz")
+# operations of one register and immediates whose result is a function of that register's value alone (the switch
+# index's value numbering, AbiFacts.checked)
+PURE_IMM = ("and", "ubfx", "sbfx", "lsr", "lsl", "asr", "add", "sub", "eor", "orr")
 # Corrections to capstone's register access (Insn.of).
 FLAGS_ONLY = frozenset({"cmp", "cmn", "tst"})
 # Vector-register forms that move one float (Clang 9 copies an FPR as `mov v0.16b, v8.16b`): not
@@ -573,28 +576,119 @@ class AbiFacts:
             return sorted({at[t] for t in targets})
         return [at[t] for t in sorted(starts) if t > ins[i].address and t in at]
 
-    def table_targets(self, ins: list, i: int) -> list[int] | None:
+    @staticmethod
+    def index_copy(y) -> bool:
+        """Whether y copies a switch index unchanged into its first register: `mov`, or a zero extension of the
+        32-bit value the check compared (`and #0xffffffff`, `uxtw`, `ubfx #0, #32`)."""
+        return (y.mnemonic == "mov" and not y.imms) or (y.mnemonic == "and" and y.imms == (0xFFFFFFFF,)) \
+            or y.mnemonic == "uxtw" or (y.mnemonic == "ubfx" and y.imms == (0, 32))
+
+    @staticmethod
+    def bounds_branch(ins: list, k: int, i: int) -> str | None:
+        """The bounds branch of the check at ins[k]: the first branch after it, `b.hi` or `b.hs`, with nothing
+        between that sets the flags or branches (a store may come between). None otherwise."""
+        for y in ins[k + 1:i]:
+            if y.mnemonic in ("b.hi", "b.hs"):
+                return y.mnemonic
+            if "nzcv" in y.may_defs or AbiFacts.ends_block(y):
+                return None
+        return None
+
+    def checked(self, ins: list, i: int, k: int, k_load: int) -> int | None:
+        """The entry count of the switch br at ins[i] from its bounds check `cmp <r>, #<n>` at ins[k], or None
+        when the check does not bound the index the table load at ins[k_load] reads: the first branch after the
+        check must be `b.hi` (n + 1 entries) or `b.hs` (n) with no flag write between (bounds_branch); from the
+        start of the check's block to the br the code must be straight (no branch target but that start, no branch
+        but the bounds branch), and the load's index must hold the value the check compared, by value numbering
+        over that stretch (a copy or zero extension keeps a value, index_copy; the same operation on the same value
+        with an immediate gives the same value; anything else written is a new value). A count from another
+        compare reads part of the table and leaves cases out of the bound's liveness (review of #1158, 2026-12-10:
+        two such tables in 2.1.0); a None makes the br an indirect call there."""
+        after = self.bounds_branch(ins, k, i)
+        if after is None:
+            return None
+        lo = ins[0].address
+        hi = lo + 4 * len(ins)
+        targets = {t for x in ins if x.mnemonic in BRANCHES or x.mnemonic.startswith("b.") for t in x.imms
+                   if lo <= t < hi}
+        s = k
+        while s > 0 and ins[s].address not in targets and not self.ends_block(ins[s - 1]):
+            s -= 1
+        branched = False
+        for y in ins[k + 1:i]:
+            if y.address in targets:
+                return None
+            if self.ends_block(y):
+                if branched or y.mnemonic != after:
+                    return None
+                branched = True
+        load = ins[k_load]
+        index = set(load.uses - {load.mem[0]})
+        if len(index) != 1:
+            return None
+        vals: dict = {}
+
+        def val(r):
+            return vals.get(r, ("entry", r))
+        compared = None
+        for j in range(s, k_load):
+            y = ins[j]
+            if j == k:
+                compared = val(y.reg_ops[0])
+            dests = {r for r in y.may_defs if r != "nzcv"}
+            if not dests or y.mnemonic in FLAGS_ONLY:    # (a compare writes the flags alone: Insn.of)
+                continue
+            if len(y.reg_ops) == 2 and dests == {y.reg_ops[0]} and self.index_copy(y):
+                vals[y.reg_ops[0]] = val(y.reg_ops[1])
+            elif len(y.reg_ops) == 2 and dests == {y.reg_ops[0]} and y.imms and y.mnemonic in PURE_IMM:
+                vals[y.reg_ops[0]] = (y.mnemonic, val(y.reg_ops[1]), y.imms)
+            else:
+                for r in dests:
+                    vals[r] = ("def", y.address, r)
+        if compared is None or val(next(iter(index))) != compared:
+            return None
+        return ins[k].imms[0] + (1 if after == "b.hi" else 0)
+
+    @staticmethod
+    def ends_block(y) -> bool:
+        """Whether control may leave the straight line after y (a branch, a call or a return)."""
+        return y.mnemonic in BRANCHES or y.mnemonic.startswith("b.") or y.mnemonic in ("bl", "blr", "br", "ret")
+
+    def table_targets(self, ins: list, i: int, strict: bool | None = None) -> list[int] | None:
         """The targets of Clang's compressed jump table dispatched by the br at ins[i]:
         `cmp w<i>, #<n>; b.hi ...; adrp x<t>, ...; add x<t>, x<t>, #...; adr x<c>, <base>;
         ldrb/ldrh w<e>, [x<t>, x<i>...]; add x<c>, x<c>, x<e>, lsl #2; br x<c>` (n + 1 entries of 1
-        or 2 bytes, each a word offset from <base>). None for another shape or without the image."""
+        or 2 bytes, each a word offset from <base>). None for another shape or without the image.
+
+        `strict` (default: for the bound, Facts.upper) takes the entry count from the bounds check only (checked()).
+        Otherwise the count is the first `cmp` with an immediate before the table's address, as the estimate has
+        always taken it; tools/gen_lift.py's facts stay as they were."""
         data = getattr(getattr(self.orig, "img", None), "data", None)
         if data is None:
             return None
-        window = ins[max(i - 16, 0):i]
         c = ins[i].reg0
         base = load = table = count = None
+        k_load = k_cmp = None
+        window = ins[max(i - 16, 0):i]
+        first = max(i - 16, 0)
         for k in range(len(window) - 1, -1, -1):
             y = window[k]
             if base is None and y.mnemonic == "adr" and y.reg_ops[:1] == (c,) and y.imms:
                 base = y.imms[0]
             elif load is None and y.mnemonic in ("ldrb", "ldrh") and y.mem:
-                load = (y.mem[0], 1 if y.mnemonic == "ldrb" else 2)
-            elif load and table is None and y.mnemonic == "add" and y.reg_ops[:1] == (load[0],) and y.imms                     and k and window[k - 1].mnemonic == "adrp" and window[k - 1].reg_ops[:1] == (load[0],):
+                load, k_load = (y.mem[0], 1 if y.mnemonic == "ldrb" else 2), first + k
+            elif load and table is None and y.mnemonic == "add" and y.reg_ops[:1] == (load[0],) and y.imms \
+                    and k and window[k - 1].mnemonic == "adrp" and window[k - 1].reg_ops[:1] == (load[0],):
                 table = window[k - 1].imms[0] + y.imms[0]
             elif table is not None and count is None and y.mnemonic == "cmp" and y.imms:
-                count = y.imms[0] + 1
-        if None in (base, load, table, count) or count > 4096:
+                count, k_cmp = y.imms[0] + 1, first + k
+        if None in (base, load, table, count):
+            return None
+        if self._upper if strict is None else strict:
+            count = self.checked(ins, i, k_cmp, k_load)
+            if count is None:
+                return None
+        if not 0 < count <= 4096:
             return None
         import asmdiff
         off = table - asmdiff.BASE
