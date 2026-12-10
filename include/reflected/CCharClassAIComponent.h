@@ -21,6 +21,8 @@
 #include "reflected/EXpawnAngPolicy.h"
 #include "types.h"
 
+namespace navmesh { class CDynamicSmartLinkGroup; }
+
 class CCharClassAIComponent : public CCharClassComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -117,9 +119,9 @@ public:
     f32 fReachableSegmentCutDistance = -1.0f;  // 0x1bc
     u32 path_distance_mode = 0;  // 0x1c0: how the reachability check measures the target's distance from the AI's path: 0 to the segment, 1 vertically only (the name is inferred)
     base::global::CStrId sNavMeshSmartLinksGroup;  // 0x1c8
-    void* dynamic_smart_link_rules = nullptr;  // 0x1d0: the dynamic smart-link rules loaded for sDynamicSmartLinkRulesFile (the name is inferred; the pointee's type is not known yet)
+    navmesh::CDynamicSmartLinkGroup* dynamic_smart_link_rules = nullptr;  // 0x1d0: the dynamic smart-link rules loaded for sDynamicSmartLinkRulesFile, a smart-link group (the name is inferred)
     base::global::CStrId sDynamicSmartLinkRulesFile;  // 0x1d8
-    void* dynamic_navigation_rules = nullptr;  // 0x1e0: the dynamic navigation rules loaded for sDynamicNavigationRulesFile (the name is inferred; the pointee's type is not known yet)
+    navmesh::CDynamicSmartLinkGroup* dynamic_navigation_rules = nullptr;  // 0x1e0: the dynamic navigation rules loaded for sDynamicNavigationRulesFile, a smart-link group (the name is inferred)
     base::global::CStrId sDynamicNavigationRulesFile;  // 0x1e8
     base::global::CStrId sNavMeshNavigationModes;  // 0x1f0: the reflected property sNavMeshNavigationModes's storage (the name is the property's)
     u32 navigation_modes = 0;  // 0x1f8: the navigation modes sNavMeshNavigationModes names, as bits (the name is inferred)

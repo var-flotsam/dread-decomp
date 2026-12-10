@@ -54,7 +54,7 @@ public:
     // Documented unknown: set true by the constructor and nothing found reads it (data/documented_unknowns.csv)
     bool field_0x288 = true;  // 0x288
     f32 background_alpha = 0;  // 0x28c: the background's alpha, kept while a focus tint replaces its colour (the name is inferred)
-    void* activated_callback_context = nullptr;  // 0x290: what activated_callback is called with (the name is inferred)
+    void* activated_callback_context = nullptr;  // 0x290: Untyped by design: the context activated_callback is called with, whatever the code that set the callback chose (the name is inferred)
     GUI::ButtonActivatedCallback activated_callback = nullptr;  // 0x298: the function called when the button is activated (the name is inferred)
     bool locked = false;  // 0x2a0: the button refuses to be accepted (the name is inferred; CDifficultyButton's matched focus calls it locked)
 };

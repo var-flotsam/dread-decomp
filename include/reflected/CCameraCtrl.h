@@ -29,7 +29,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraCtrl() override;
     bool bEnabled;  // 0x10
-    void* field_0x18;  // 0x18: the object the controller was possessed with; its class is not established (no RTTI, reflection or declaration ties one to it)
+    void* field_0x18;  // 0x18: Pointee's class not known yet: the object the controller was possessed with (no RTTI, reflection or declaration ties a class to it)
     base::global::CStrId name;  // 0x20: the controller's name, its key in its camera component's list (the name is inferred)
     s32 field_0x28 = 0;  // 0x28: a value each subclass sets; no reader read yet
     f32 elapsed_time = 0.0f;  // 0x2c: the time since the controller was possessed or last reset (the name is inferred)

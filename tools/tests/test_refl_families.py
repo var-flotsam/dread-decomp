@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 import progress
@@ -304,8 +305,13 @@ class Classify(unittest.TestCase):
             src = tree(Path(d))
             headers = rf.Headers(Path(d))
             got = {n: rf.classify(SOURCE, n, src, headers)[0] for n in NAMES}
+            # CPointing, declared with nothing in reach, given a member whose pointee's class is not known yet
+            with mock.patch.object(rf, "class_data", lambda: ({}, {"CPointing": ["target"]})):
+                pointing = rf.classify(SOURCE, "CPointing::refl_Hash", src, headers)
         self.assertEqual(got, NAMES)
-        self.assertEqual(set(NAMES.values()), set(rf.SUBFAMILIES))
+        self.assertEqual(pointing, ("reflection-untyped-pointee",
+                                    ["CPointing::target: the pointee's class is not known yet"]))
+        self.assertEqual(set(NAMES.values()) | {pointing[0]}, set(rf.SUBFAMILIES))
 
     def test_why_names_the_placeholder_and_what_led_to_it(self):
         with tempfile.TemporaryDirectory() as d:
@@ -660,6 +666,68 @@ struct CCounted { static void refl_A(); };
         self.assertEqual(rf.member_of(decls["Two"][0][2]), "S")   # an unscoped enumerator is its class's
 
 
+class UntypedPointee(unittest.TestCase):
+    """reflection-untyped-pointee: a class in the function's class reach holds a pointer whose pointee's class is
+    not known yet, read from the rows tools/gen_classes.py writes the headers from."""
+
+    ROWS = [
+        {"class": "game::CHolder", "offset": "0x10", "type": "void*", "name": "thing", "init": "", "source": "s",
+         "note": "Pointee's class not known yet: something"},
+        {"class": "game::CHost", "offset": "0x18", "type": "base::FixedVector<void*, 3>", "name": "things",
+         "init": "", "source": "s", "note": "pointee's class not known yet: some things"},
+        {"class": "game::CErased", "offset": "0x10", "type": "void*", "name": "context", "init": "", "source": "s",
+         "note": "Untyped by design: a callback's context"},
+    ]
+    PARENTS = {"game::CHolder": "base::CRoot", "game::CDerived": "game::CHolder", "game::CHost": "base::CRoot",
+               "game::CHost::CTunableHost": "base::CTunable", "game::CErased": "base::CRoot", "base::CRoot": "",
+               "base::CTunable": "", "game::CPlainNested": ""}
+
+    def data(self):
+        import gen_classes
+        return self.PARENTS, gen_classes.untyped_pointees(gen_classes.extra_from_rows(self.ROWS, []))
+
+    def held(self, cls):
+        with mock.patch.object(rf, "class_data", self.data):
+            return rf.untyped_in_reach(cls)
+
+    def test_the_generator_s_rows_give_the_unknown_kind_only(self):
+        self.assertEqual(self.data()[1], {"game::CHolder": ["thing"], "game::CHost": ["things"]})
+
+    def test_a_class_with_one_its_derived_class_and_a_nested_tunable_whose_host_has_one(self):
+        self.assertEqual(self.held("game::CHolder"), ["game::CHolder::thing"])
+        self.assertEqual(self.held("game::CDerived"), ["game::CHolder::thing"])          # through its base
+        self.assertEqual(self.held("game::CHost::CTunableHost"), ["game::CHost::things"])  # through its host
+        self.assertEqual(rf.class_reach("game::CHost::CTunableHost", self.PARENTS),
+                         ["game::CHost::CTunableHost", "base::CTunable", "game::CHost", "base::CRoot"])
+
+    def test_an_erasure_by_design_stays_declared(self):
+        self.assertEqual(self.held("game::CErased"), [])
+        self.assertEqual(self.held("game::CPlainNested"), [])   # `game` is a namespace, not a class
+
+    def test_classify_and_why(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = tree(Path(d))
+            headers = rf.Headers(Path(d))
+            with mock.patch.object(rf, "class_data", lambda: ({"CGood": "CPlain"}, {"CPlain": ["target"]})):
+                derived = rf.classify(SOURCE, "CGood::refl_Equals", src, headers)
+                still_open = rf.classify(SOURCE, "CGood::refl_Raw", src, headers)[0]
+            with mock.patch.object(rf, "class_data", lambda: ({"CGood": "CPlain"}, {})):
+                plain = rf.classify(SOURCE, "CGood::refl_Equals", src, headers)
+        self.assertEqual(derived, ("reflection-untyped-pointee",
+                                   ["CPlain::target: the pointee's class is not known yet"]))
+        self.assertEqual(still_open, "reflection-open")   # a placeholder decides first
+        self.assertEqual(plain, ("reflection-declared", []))
+
+    def test_an_untyped_member_must_say_its_kind(self):
+        import gen_classes
+        bad = [{**self.ROWS[0], "note": "something"}]
+        with self.assertRaises(gen_classes.LayoutError):
+            gen_classes.extra_from_rows(bad, [])
+        wrong = [{**self.ROWS[0], "type": "u8*"}]
+        with self.assertRaises(gen_classes.LayoutError):
+            gen_classes.extra_from_rows(wrong, [])
+
+
 class DocumentedUnknown(unittest.TestCase):
     """A member data/documented_unknowns.csv lists for its class does not open a function (owner, 2026-12-05); the
     same name on another class still does. The table is made up here."""
@@ -836,8 +904,8 @@ class Counted(unittest.TestCase):
         subs = n["subfamilies"]["reflection"]
         self.assertEqual(list(subs), list(rf.SUBFAMILIES))
         self.assertEqual({s: v["functions"] for s, v in subs.items()},
-                         {"reflection-declared": 4, "reflection-open": 13, "reflection-functions": 1,
-                          "reflection-undeclared": 2, "reflection-other": 3})
+                         {"reflection-declared": 4, "reflection-open": 13, "reflection-untyped-pointee": 0,
+                          "reflection-functions": 1, "reflection-undeclared": 2, "reflection-other": 3})
         self.assertEqual(sum(v["functions"] for v in subs.values()), n["generated"]["reflection"]["matching"]["functions"])
         self.assertEqual({v["state"] for v in subs.values()}, {"not read"})
         self.assertEqual(n["read_passed"]["functions"], 0)
