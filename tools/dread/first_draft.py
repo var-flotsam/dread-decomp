@@ -403,6 +403,26 @@ def declared_types(code: str, name: str) -> set[str]:
     return out - TYPE_WORDS
 
 
+VOID_STEP = (r"(?:\(\s*(?:const\s+)?void\s*\*\s*(?:const\s*)?\)\s*"
+             r"|(?:static|reinterpret)_cast\s*<\s*(?:const\s+)?void\s*\*\s*(?:const\s*)?>\s*\(\s*)")
+
+
+def carried_types(code: str, name: str, depth: int = 0) -> set[str]:
+    """The types of the object a `void*` named `name` is set from (`void* v = self;`, `v = (void*)p;`), followed
+    through other such pointers: a cast of `v` is a cast of that object."""
+    if depth > 4:
+        return set()
+    out = set()
+    for m in re.finditer(rf"(?<![\w.>])\b{re.escape(name)}\s*=\s*(?:{VOID_STEP})*\(?\s*(?!(?:const|void)\b)"
+                         rf"([A-Za-z_]\w*)\s*\)*\s*[;,]",
+                         code):
+        source = m.group(1)
+        if source == name:
+            continue
+        out |= declared_types(code, source) | carried_types(code, source, depth + 1)
+    return out if re.search(rf"\bvoid\s*\*\s*(?:const\s+)?{re.escape(name)}\b", code) else set()
+
+
 def second_views(code: str, known: str) -> list[str]:
     """`View (of Real)` for each cast to a struct the candidate defines (or to a template of it) of a pointer
     whose own type is, or is a template of, a struct the file or the headers define whole: a second view of an
@@ -419,9 +439,10 @@ def second_views(code: str, known: str) -> list[str]:
         target = (rf"(?:const\s+)?(?:[A-Za-z_][\w:]*\s*<[^;(){{}}]*?\b{view}\b[^;(){{}}]*?>|{view})"
                   rf"\s*(?:const\s*)?[*&]+")
         rx = re.compile(rf"(?:\(\s*{target}\s*\)\s*\(?\s*|(?:reinterpret|static)_cast\s*<\s*{target}\s*>\s*\(\s*)"
-                        rf"(&?)\s*([A-Za-z_]\w*)((?:\s*(?:->|\.)\s*\w+)*)")
+                        rf"(?:{VOID_STEP}\(?\s*)*(&?)\s*(?!(?:const|void)\b)([A-Za-z_]\w*)((?:\s*(?:->|\.)\s*\w+)*)")
         for m in rx.finditer(code):
-            types = declared_types(code, m.group(2)) - {view}
+            # through `void*` on the way, or a void* local set from the object (third review of #1177, S3)
+            types = (declared_types(code, m.group(2)) | carried_types(code, m.group(2))) - {view}
             if m.group(3):
                 if m.group(1):
                     out += [f"{view} (of a member of {real})" for real in types & whole]

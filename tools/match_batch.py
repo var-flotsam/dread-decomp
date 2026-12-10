@@ -193,7 +193,8 @@ Readable source (the project's rules):
 
 What you return, as JSON: `candidates`, a list of objects with
 - `code`: the full replacement text of the function's definition, from its return type to its closing brace,
-  with the same name and parameters unless a parameter's type is itself your hypothesis. It replaces the
+  with the same name and the same parameter types (a parameter's name may change; where the body needs another
+  type for a parameter, convert inside the body: a text that changes a parameter's type is refused). It replaces the
   definition in the file shown; nothing else in the file and no header can change. Helper functions or small
   types the rewrite needs go in the same text directly before the definition (a `static inline` helper named for
   what it does, a struct with real member names where you know them). Use only declarations visible in the file
@@ -475,6 +476,55 @@ def include_problem(path: str, old_text: str, code: str) -> str:
     return ""
 
 
+def parameter_types(text: str, name: str) -> str | None:
+    """The parameter types of the first declaration or definition of `name` in `text` (names, storage words and
+    spacing aside: signature_key), or None when the text has none."""
+    short = name.split("::")[-1]
+    masked = nb.mask(text)
+    for m in re.finditer(rf"(?<![\w.>])(?:[A-Za-z_]\w*::)*{re.escape(short)}\s*\(", masked):
+        depth, close = 1, m.end()
+        while close < len(masked) and depth:
+            depth += {"(": 1, ")": -1}.get(masked[close], 0)
+            close += 1
+        start = max(masked.rfind(c, 0, m.start()) for c in "\n;{}:") + 1
+        while masked[start - 2:start] == "::":                 # a qualified name's `::` is not a boundary
+            start = max(masked.rfind(c, 0, start - 2) for c in "\n;{}") + 1
+        head = re.sub(r"^\s*(?:public|protected|private)\s*:", "", masked[start:close]).strip()
+        after = re.sub(r"^(?:\s*\b(?:const|noexcept|override|final)\b)*\s*", "", masked[close:close + 60])
+        if not re.match(r"^[\w:<>,*&\s]+\b(?:[A-Za-z_]\w*::)*" + re.escape(short) + r"\s*\(", head) \
+                or head.startswith(("return", short)) or after[:1] not in ("{", ";"):
+            continue                                       # a call, not a declaration or a definition
+        key = fd.signature_key(head, short)
+        return key[key.find("("):] if "(" in key else None
+    return None
+
+
+def signature_changed(before: str, code: str, name: str) -> str:
+    """Why a candidate may not stand, or '': its definition's parameter types must be those of `before` (the text
+    it replaces, or a declaration shown) when that has the function (third review of #1177, S2). A parameter's
+    type is the function's interface, which the callers compile against; a candidate converts inside the body."""
+    was, now = parameter_types(before, name), parameter_types(code, name)
+    if was is None or now is None or was == now:
+        return ""
+    return f"the signature changed: parameters {was} became {now}"
+
+
+def declared_signature_changed(known: str, code: str, name: str) -> str:
+    """signature_changed for a first draft: against the declarations of the function the request showed (`;`
+    after the parameter list), any of them when they disagree (DECLARED_APART); '' when none is shown."""
+    short = name.split("::")[-1]
+    masked = nb.mask(known)
+    found = []
+    for line in re.findall(rf"^[^\n;{{}}]*\b{re.escape(short)}\s*\([^;{{}}]*\)[^;{{}}()]*;", masked, re.M):
+        types = parameter_types(line, name)
+        if types is not None:
+            found.append(types)
+    now = parameter_types(code, name)
+    if not found or now is None or now in found:
+        return ""
+    return f"the signature changed: parameters {found[0]} became {now}"
+
+
 BUILD_FLAGS = re.compile(r"//[ \t]*build-flags:")
 
 
@@ -490,7 +540,8 @@ def screen(path: str, old_text: str, name: str, code: str, pool: str, known: str
     new_text, new_lo, new_hi = splice_span(old_text, name, code)
     if definition_span(new_text, name) is None:
         return None, "the candidate does not define the function"
-    why = form_checks(old_fn, code, known, taken) or include_problem(path, old_text, code)
+    why = form_checks(old_fn, code, known, taken) or signature_changed(old_fn, code, name) \
+        or include_problem(path, old_text, code)
     if why:
         return None, why
     now = steering_in(path, new_text, line_of(new_text, new_lo), line_of(new_text, new_hi))
@@ -1666,7 +1717,8 @@ def screen_first(m: dict, code: str, known: str, taken: frozenset[str] | set[str
     # an untyped store the original itself makes (it calls memset or memcpy) is not one the candidate adds
     had = " ".join(f"{i}(0);" for i in m.get("imports", ()) if FORBIDDEN["an untyped store"].match(i + "("))
     why = form_checks(had, code, known + "\n" + " ".join(m["known_names"] + [expected, fd.placeholder(address)]),
-                      taken) or include_problem(m["own"], "", code)
+                      taken) or declared_signature_changed(known, code, expected) \
+        or include_problem(m["own"], "", code)
     if why:
         return None, proposed, why
     hits = sorted({h.kind for h in fakematch.scan_text(m["own"], code) if h.kind in STEERING})

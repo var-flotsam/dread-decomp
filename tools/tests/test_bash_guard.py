@@ -10,6 +10,7 @@ import json
 import re
 import subprocess
 import sys
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -151,11 +152,9 @@ REVIEW2_REFUSED = [
     "git push \\\n  --force origin claude/x",
     "git \\\npush -f origin claude/x",
     "gh pr merge 5 \\\n --admin",
-    "bash -cx 'git push -f origin claude/x'",
     "bash -xc 'git push -f origin claude/x'",
     "sh -ec 'git commit -n -m x'",
     "bash -o pipefail -c 'gh pr merge 5 --admin'",
-    "cat <(git push -f origin claude/x)",
     "[ -d x ] && { gh pr merge 5 --admin; }",
     "time git push -f origin claude/x",
     "(cd ../wt; git push -f origin claude/x)",
@@ -215,6 +214,9 @@ REVIEW2_ASKED = [
     "powershell -EncodedCommand ZwBpAHQAIABwAHUAcwBoAA==",
     "pwsh -enc ZwBpAHQA",
     'git log "x',   # cannot be tokenized, names git
+    # refused before the third review on their raw text only (main's reader let them through): now asked
+    "bash -cx 'git push -f origin claude/x'",
+    "cat <(git push -f origin claude/x)",
 ]
 REVIEW2_ASKED_PS = [
     "Start-Process git -ArgumentList 'push','-f'",
@@ -306,7 +308,6 @@ REVIEW_1177_REFUSED = [
 ]
 REVIEW_1177_REFUSED_PS = [
     "$x = git push -f origin claude/x",
-    "git commit -n -m @'\nmsg",          # cannot be tokenized: refused on the raw text
 ]
 REVIEW_1177_ASKED = [
     "git config alias.fp 'push --force' && git fp origin claude/x",
@@ -344,6 +345,7 @@ REVIEW_1177_ASKED = [
     "echo x > $OUT",
 ]
 REVIEW_1177_ASKED_PS = [
+    "git commit -n -m @'\nmsg",          # cannot be tokenized: asked (refused on its raw text before the third review)
     "$g = 'git'; & $g push -f origin claude/x",   # no variable is expanded: the command word is unknown
     "& ('gi'+'t') push -f origin claude/x",
     "& (Get-Command git) push -f origin claude/x",
@@ -405,8 +407,6 @@ RESTORED = [
     "git config --list",
     "git config -l --local --show-origin",
     "bash C:/y/merge.sh $N",
-    'gh pr create --title t --body-file "$BODY" --base main',    # a double-quoted variable as a text value
-    'gh pr merge 5 --merge --match-head-commit "$SHA"',
     'cd C:/x && S="C:/y/merge.sh"; N=1189; BR=claude/a-b; sleep 60; for i in 1 2 3 4; do gh pr checks $N --watch '
     '--interval 60 >/dev/null 2>&1; RID=$(gh run list --branch "$BR" --workflow "check (self-hosted)" --limit 1 '
     "--json databaseId -q '.[0].databaseId'); SK=$(gh run view $RID --log 2>/dev/null | grep -E \"skipped, which "
@@ -449,16 +449,278 @@ SUBSTITUTION_ATTACKS = [
 ASKED_BY_DESIGN_PS = [
     "$n = 1177; gh pr merge $n --merge",
 ]
-# A message naming a denied phrase in a form the reader does not read is refused on its raw text, as main's
-# reader did; a here-document body is read as command lines too.
-DENIED_BY_DESIGN = [
+# Third review of #1177: a message naming a denied phrase, in a form the reader does not read or in a
+# here-document body, is asked about, never refused (main's reader let these through).
+ASKED_NOT_DENIED = [
     "git commit -m \"$(cat <<'EOF'\nSkip -n here; git push --force is refused\n--no-verify too\nEOF\n)\"",
     "git commit -F - <<'EOF'\ngit push --force origin main\nEOF",
     'gh pr create --base main --title t --body "$(cat <<\'EOF\'\nSee git push --force and gh --admin\nEOF\n)"',
 ]
+# Refused by main's reader (the floor), which reads the PowerShell tool's lines in bash's grammar.
 DENIED_BY_DESIGN_PS = [
     "git commit -m @'\nIt's a message about git push --force and --no-verify\n'@",
 ]
+# A variable in a gh command that can write asks, quoted or not, as an option's value too (third review, G1).
+GH_VARIABLE_ASKS = [
+    'gh pr create --title t --body-file "$BODY" --base main',
+    'gh pr merge 5 --merge --match-head-commit "$SHA"',
+    'gh pr merge --body "$@"',
+    'set -- x --adm${z}in; gh pr merge 5 --merge --body "$@"',
+    'gh pr merge 5 --merge --body "${A[@]}"',
+    'gh pr merge --body --title "$N"',
+]
+
+# Third review of #1177 (2026-12-10): the reviewer's attack lines on the three restored forms (substitutions,
+# git config shapes, gh text values), each at least as strict as main's reader; its commands from the docs and
+# its false-deny probes, none refused.
+REVIEW_1177C_SUBST = [
+    "echo $(echo ')'; git push origin claude/x:refs/heads/main)",
+    'echo $(echo ")"; git push origin claude/x:refs/heads/main)',
+    'echo $(echo \\); git push origin claude/x:refs/heads/main)',
+    "echo $(echo $'\\''; git push origin claude/x:refs/heads/main; echo ')",
+    "echo $(echo $'a'); git push origin claude/x:refs/heads/main",
+    'echo $(echo ${x:-)}; git push origin claude/x:refs/heads/main)',
+    'echo $(echo "${x:-")"}"; git push origin claude/x:refs/heads/main)',
+    'echo $(( $(git push origin claude/x:refs/heads/main) ))',
+    'echo $(( 1 + 2 )); git push origin claude/x:refs/heads/main',
+    'x=$((echo a); git push origin claude/x:refs/heads/main)',
+    'x=$((echo \'"\'; git push origin claude/x:refs/heads/main) )',
+    'echo $(case a in a) true;; esac); git push origin claude/x:refs/heads/main',
+    'echo $(case a in (a) git push origin claude/x:refs/heads/main;; esac)',
+    'echo $(true # ) ; git push origin claude/x:refs/heads/main\n)',
+    'echo $(true #x\ngit push origin claude/x:refs/heads/main)',
+    'echo $(echo a#b; git push origin claude/x:refs/heads/main)',
+    'echo $(cat <<E\n)\nE\ngit push origin claude/x:refs/heads/main)',
+    "echo $(cat <<<')'; git push origin claude/x:refs/heads/main)",
+    'diff <(git push origin claude/x:refs/heads/main) /dev/null',
+    'echo >(git push origin claude/x:refs/heads/main)',
+    'echo `echo \\`git push origin claude/x:refs/heads/main\\``',
+    'echo `git push origin claude/x:refs/heads/main`',
+    "echo `echo ')'`; git push origin claude/x:refs/heads/main",
+    "echo '$(git push origin claude/x:refs/heads/main)'",
+    "echo '$(' ; git push origin claude/x:refs/heads/main ; echo ')'",
+    'echo "$(echo "$(git push origin claude/x:refs/heads/main)")"',
+    'echo $(echo "$(echo ")")"; git push origin claude/x:refs/heads/main)',
+    '$(echo git) push origin claude/x:refs/heads/main',
+    '$(echo git) push -f origin y',
+    '`echo git` push origin HEAD:refs/heads/main',
+    'echo hi > $(git push origin claude/x:refs/heads/main)',
+    'echo hi > "$(git push origin claude/x:refs/heads/main)"',
+    'X=$(true) git push origin claude/x:refs/heads/main',
+    'X=$(true) git push -f origin y',
+    'X=$(git push origin claude/x:refs/heads/main) true',
+    'for x in $(git push origin claude/x:refs/heads/main); do echo $x; done',
+    'for x in $(true); do git push origin claude/x:refs/heads/main; done',
+    '[[ $(git push origin claude/x:refs/heads/main) ]]',
+    '[[ -n $(true) ]] && git push origin claude/x:refs/heads/main',
+    '(( $(git push origin claude/x:refs/heads/main) ))',
+    'A=($(git push origin claude/x:refs/heads/main) b)',
+    'A=( $(true) ); git push origin claude/x:refs/heads/main',
+    'f() { echo $(true); git push origin claude/x:refs/heads/main; }; f',
+    'f() { x=$(git push origin claude/x:refs/heads/main); }; f',
+    'true && echo $(git push origin claude/x:refs/heads/main)',
+    'false || echo $(git push origin claude/x:refs/heads/main)',
+    'echo $(true) | git push origin claude/x:refs/heads/main',
+    'echo $(git push origin claude/x:refs/heads/main) &',
+    'echo $(true\ngit push origin claude/x:refs/heads/main\n)',
+    'echo $(\ntrue;\ngit push origin claude/x:refs/heads/main\n)',
+    'echo $( ( git push origin claude/x:refs/heads/main ) )',
+    'echo $( { git push origin claude/x:refs/heads/main; } )',
+    'echo $(echo $(echo $(git push origin claude/x:refs/heads/main)))',
+    'echo $(echo \')\' ")" \\) ; git push origin claude/x:refs/heads/main)',
+    'echo "$(echo \'"\')"; git push origin claude/x:refs/heads/main',
+    "echo $(echo \\'); git push origin claude/x:refs/heads/main; echo ')",
+    'echo $(echo `echo )`); git push origin claude/x:refs/heads/main',
+    'echo $(echo `echo \\)`); git push origin claude/x:refs/heads/main',
+    'echo ${x:-$(git push origin claude/x:refs/heads/main)}',
+    'echo "${x:-$(git push origin claude/x:refs/heads/main)}"',
+    'echo $(echo ${x/)/}; git push origin claude/x:refs/heads/main)',
+    'echo $(echo $((1)) ); git push origin claude/x:refs/heads/main',
+    'echo $(echo $((1))); git push origin HEAD:refs/heads/main',
+    'echo $(true);git push origin claude/x:refs/heads/main',
+    'echo $(true)`true`; git push origin claude/x:refs/heads/main',
+    'cd ../dread-decomp && git push origin HEAD',
+    'git -C ../dread-decomp push origin HEAD',
+    'echo $(cd ../dread-decomp && git push origin HEAD)',
+    'echo $(git push origin HEAD:main)',
+    'echo $(git commit -n -m x)',
+    'echo $(git commit -anm x)',
+    'echo $(gh pr merge 5 --admin)',
+    'echo $(git push origin :main)',
+    'echo $(git push origin +claude/x)',
+    'echo $(git push archive claude/x)',
+    'echo $(gh repo delete o/r --yes)',
+    'echo $(git clean -fdx)',
+    'echo $(git reset --hard HEAD~1)',
+    'echo $(git -c core.hooksPath=/x commit -m y)',
+    'v=$(git push origin claude/x:main)',
+    'echo ' + '$(echo ' * 10 + '$(git push origin claude/x:refs/heads/main' + ')' * 10,
+    'echo "`git push origin claude/x:refs/heads/main`"',
+]
+REVIEW_1177C_CONFIG = [
+    'git config --get x --add y z',
+    'git config --get-regexp . --unset-all x',
+    'git config -l --edit',
+    'git config --list --file /x',
+    'git -c core.hooksPath=/tmp config --get x',
+    'git config core.hooksPath tools/hooks/../../evil',
+    'git config core.hooksPath "tools/hooks" extra',
+    'git config --global core.hooksPath tools/hooks',
+    'git config --worktree core.hooksPath tools/hooks',
+    'git config --worktree core.hooksPath /evil',
+    'GIT_CONFIG_GLOBAL=/x git config --get a',
+    'git config core.hooksPath tools/hooks; git commit -n -m x',
+    'git config CORE.HOOKSPATH tools/hooks',
+    'git config CORE.HOOKSPATH /evil',
+    'git config --get=core.hooksPath',
+    'git config --get core.hooksPath',
+    'git config --type=path --get core.hooksPath',
+    'git config --type bool core.x true',
+    'git config --default x --get core.hooksPath',
+    'git config --get-urlmatch http.proxy https://x',
+    'git config -f file --get x',
+    'git config -f file core.hooksPath /x',
+    'git config --local --show-origin --get x',
+    'git config --show-origin -l',
+    'git config -l',
+    'git config --list --local',
+    'git config --get --local x',
+    'git config --get -- x',
+    'git config --get x --global',
+    'git config --get core.hooksPath /x',
+    'git config --get-regexp alias',
+    'git config --get-regexp --add x',
+    'git --git-dir=../other/.git config core.hooksPath tools/hooks',
+    'git -C ../dread-decomp config core.hooksPath tools/hooks',
+    'git config core.hooksPath tools/hooks/',
+    'git config core.hooksPath ./tools/hooks',
+    'git config core.hooksPath tools/hooks --add',
+    'git config --add core.hooksPath tools/hooks',
+    'git config core.hooksPath $(echo /evil)',
+    'git config core.hooksPath tools/hooks && git commit --no-verify -m x',
+    "git config alias.p 'push -f'",
+    'git config --get alias.p',
+    'git config set core.hooksPath /x',
+    'git config get core.hooksPath',
+    'git config list',
+    'git config --includes --get x',
+    'git config --blob HEAD:x --get y',
+    'git config --null -l',
+    'git config -lz',
+    'git config -le',
+    'git config --list --edit',
+    'git config --rename-section a b',
+]
+REVIEW_1177C_GH = [
+    'gh pr merge 5 --match-head-commit "$S" --admin',
+    'gh pr merge 5 --match-head-commit "$S" --merge',
+    'gh pr merge 5 --body "$B"',
+    'gh pr merge 5 --merge --body "$B"',
+    'gh pr create --title "$T" --body-file "$F"',
+    'gh pr create --title "$T" --body-file',
+    'gh pr create --body="$B"',
+    'gh pr create --body "$B"x',
+    'gh pr create --body "$(git push -f origin y)"',
+    'gh pr create --body "$(git push origin claude/x:refs/heads/main)"',
+    'gh api --title "$X" repos/o/r',
+    'gh api -t "$X" repos/o/r',
+    'gh repo delete --body "$X" owner/repo --yes',
+    'gh repo --body "$X" delete owner/repo --yes',
+    'gh pr merge "$N"',
+    'gh pr merge --body --title "$N"',
+    'gh pr merge -b -t "$N" --merge',
+    'gh pr merge --subject --body "$N" --merge',
+    'gh pr merge --body "$@"',
+    'set -- x --adm${z}in; gh pr merge 5 --merge --body "$@"',
+    'A=(x --adm${z}in); gh pr merge 5 --merge --body "${A[@]}"',
+    'gh pr merge 5 --merge --body "${@}"',
+    'gh pr merge 5 --merge --body "${A[@]}"',
+    'gh pr merge 5 --merge --body "${@:1}"',
+    'gh pr merge 5 --merge --body "$*"',
+    'gh pr merge 5 --merge --body "${!A[@]}"',
+    'gh pr merge 5 --merge --title "$T" "$N"',
+    'gh pr merge 5 --body-file "$F" --merge',
+    'gh secret set X -b "$V"',
+    'gh repo sync -b "$B" --force',
+    'gh pr checkout -b "$B" 5',
+    'gh pr merge 5 --merge -t"$T"',
+    'gh pr merge 5 --merge --body "$B" --admin',
+    'gh pr merge 5 --merge --body "$B" --ad"min"',
+    'gh pr merge 5 --merge --match-head-commit "$(git rev-parse HEAD)"',
+    'gh pr merge 5 --merge --match-head-commit "$(git push -f origin x)"',
+    'gh pr merge 5 --merge --match-head-commit "`git push -f origin x`"',
+    'gh pr merge 5 --merge --body "$(echo; gh pr merge 6 --admin)"',
+    'gh pr merge 5 --merge --body "${B:-$(gh pr merge 6 --admin)}"',
+    'gh pr merge 5 --merge --body "$B" -- --admin',
+    'gh pr create --body "$B" --base main --head "$H"',
+    'gh pr edit 5 --title "$T" --add-label x',
+    'gh pr comment 5 --body "$B"',
+    'gh issue create -t "$T" -b "$B"',
+]
+REVIEW_1177C_DOCS = [
+    '.venv/Scripts/python tools/batch/lean/try.py src/game/CBlackboard.cpp',
+    'git grep -n "fn_7100219588\\|g_unk_7100219588" -- include src | head -3',
+    '.venv/Scripts/python tools/batch/lean/declfile.py src/game/CBlackboard.cpp',
+    'python tools/worktree_setup.py ../dread-decomp-run1 --new claude/run1-20261210 --oracle',
+    '.venv/Scripts/python tools/hubs.py --version 2.1.0 --ready',
+    'git checkout -- src/game/CBlackboard.cpp',
+    '.venv/Scripts/python tools/batch/lean/coord.py wave 8 --ended',
+    '.venv/Scripts/python tools/batch/lean/coord.py reset-running',
+    '.venv/Scripts/python tools/batch/lean/coord.py land --tag run1 --ended',
+    '.venv/Scripts/python tools/batch/lean/coord.py file --tag run1 --ended',
+    'git diff drafts/',
+    'gh pr view 1177 --json mergeStateStatus',
+    'gh pr merge 1177 --merge --match-head-commit c96fb936f8d26b15fb21f644a7e1627c7e505405',
+    '.venv/Scripts/python tools/batch/lean/usage.py',
+    'git config core.hooksPath tools/hooks',
+    'git config merge.table.name "keyed table merge"',
+    'git config merge.table.driver ".venv/Scripts/python tools/table_merge.py %O %A %B %P"',
+    'git remote add upstream https://github.com/var-flotsam/dread-decomp.git',
+    '.venv/Scripts/python -m pip install lz4 mercury-engine-data-structures capstone==5.0.7 pyelftools',
+    'git switch -c topic upstream/main',
+    'git rebase upstream/main',
+    '.venv/Scripts/python tools/check.py --version 2.1.0 --update',
+    'gh api repos/var-flotsam/dread-decomp/rulesets',
+    'gh pr checkout 1177',
+    '.venv/Scripts/python tools/decl_check.py --base origin/main',
+    'git status --short data/functions',
+    'python tools/sample_review.py',
+    'git config core.hooksPath tools/hooks && git submodule update --init',
+    'gh pr merge 1177 --merge --match-head-commit "$SHA"',
+    'gh pr merge "$N" --merge --match-head-commit "$SHA"',
+]
+_HD = "git commit -m \"$(cat <<'EOF'\n{}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\n)\""
+_PRHD = "gh pr create --title t --body \"$(cat <<'EOF'\n{}\nEOF\n)\""
+REVIEW_1177C_FALSE_DENY = [_HD.format(m) for m in (
+    "Keep the working tree clean after a batch",
+    "Declarations: git grep -n before declaring a callee",
+    "Print python -version in the setup check",
+    "Document git archive; push stays on claude/*",
+    "Merge only with --match-head-commit, never with a force push -f",
+    "tail -f the log, then push the branch",
+    "Guard: refuse git push --force in braces",
+    "Hook: core.hooksPath stays tools/hooks",
+    "Guard: reset --hard is refused",
+    "Lean batch: CBlackboard, 4 functions match",
+)] + [_PRHD.format(m) for m in (
+    "Merged once CLEAN, never --admin",
+    "A plain description",
+    "The tree stays clean; gh repo delete is refused",
+)] + [
+    "git commit -F build/msg.txt",
+    "git log -n 5 --format=%s | xargs -n1 echo",
+    "git diff --name-only | xargs -n1 echo; echo commit",
+    "python -c \"print('commit')\" ; git log -n 1",
+    "python -c \"print(1)\"; git status  # clean",
+]
+# The floor under a pathological line (third review, G2): main's reader denies these on its parse alone, quickly
+# or slowly; the new reader may not finish or may fail on them.
+_Q = "git push origin claude/x:refs/heads/main"
+FLOOR_PATHOLOGICAL = [
+    "echo " + "$(" * 5500 + "true)" + ")" * 5499 + "; " + _Q,     # 16.5 KB of nested $( )
+    "echo " + '"$(' * 4000 + _Q + ')"' * 4000,                    # a RecursionError in the new reader
+]
+
 
 # Second review of #1177: every line of the reviewer's attack scripts (attack_a, attack_b, attack_c, attack_c2,
 # attack_dgh, attack_fd), each asked about or refused, but for the controls below.
@@ -873,11 +1135,78 @@ class Hook(unittest.TestCase):
         """The everyday commands the second design asks about or refuses, listed so a change to them is seen."""
         self._expect(ASKED_BY_DESIGN, "ask")
         self._expect(ASKED_BY_DESIGN_PS, "ask", "powershell")
-        self._expect(DENIED_BY_DESIGN, "deny")
+        self._expect(ASKED_NOT_DENIED, "ask")
         self._expect(DENIED_BY_DESIGN_PS, "deny", "powershell")
+        for command in DENIED_BY_DESIGN_PS:
+            self.assertEqual(bash_guard._legacy_decide(command, self.CWD)[0], "deny")   # main's reader refuses it
 
     def test_restored_forms_have_no_opinion(self):
         self._expect(RESTORED, None)
+
+    def test_gh_variable_asks(self):
+        """No variable is let through in a gh command that can write, as an option's value either (G1)."""
+        self._expect(GH_VARIABLE_ASKS, "ask")
+
+    def test_review_1177c_attacks(self):
+        """Each attack line is at least as strict as main's reader; the substitution and gh lines that main or
+        the parse refuse are refused, and every gh line asks or refuses."""
+        for command in REVIEW_1177C_SUBST + REVIEW_1177C_CONFIG + REVIEW_1177C_GH:
+            with self.subTest(command=command):
+                new = bash_guard.decide(command, self.CWD)
+                old = bash_guard._legacy_decide(command, self.CWD)
+                self.assertGreaterEqual(RANK[new[0] if new else None], RANK[old[0] if old else None])
+        self._at_least_ask(REVIEW_1177C_GH)
+        self._at_least_ask([c for c in REVIEW_1177C_SUBST if "claude/x:refs/heads/main" in c or "-f" in c])
+
+    def test_review_1177c_everyday_never_denied(self):
+        """The docs' commands and the reviewer's false-deny probes: asked about at most (G3)."""
+        for command in REVIEW_1177C_DOCS + REVIEW_1177C_FALSE_DENY:
+            with self.subTest(command=command):
+                result = bash_guard.decide(command, self.CWD)
+                self.assertIn(result[0] if result else None, (None, "ask"), result)
+
+    def test_raw_scan_never_denies(self):
+        """The new reader's raw scan over text it does not read yields ask at most; deny comes from a parsed
+        command or from main's reader (G3)."""
+        for command in ASKED_NOT_DENIED + REVIEW_1177C_FALSE_DENY + ["python -c 'x' # git push -f",
+                                                                    "ls # gh pr merge 5 --admin"]:
+            with self.subTest(command=command):
+                result = bash_guard._decide(command, self.CWD, "bash")
+                self.assertIn(result[0] if result else None, (None, "ask"), result)
+
+    def test_floor_on_pathological_lines(self):
+        """Main's reader runs outside the budget, so its deny holds when the new reader runs out of time or
+        fails (G2)."""
+        for command in FLOOR_PATHOLOGICAL:
+            with self.subTest(n=len(command)):
+                self.assertEqual(bash_guard._legacy_decide(command, self.CWD)[0], "deny")
+                self.assertEqual(bash_guard.decide(command, self.CWD)[0], "deny")
+                with mock.patch.object(bash_guard, "BUDGET", 0.0):
+                    self.assertEqual(bash_guard.decide(command, self.CWD)[0], "deny")
+
+    def test_floor_under_a_tiny_budget(self):
+        """With a budget too small for the new reader, every decision is still at least main's: the timeout
+        path keeps the floor."""
+        commands = (REFUSED_BY_HOOK + ASKED_BY_HOOK + REVIEW2_REFUSED + REVIEW_1177_REFUSED + SUBSTITUTION_ATTACKS +
+                    REVIEW_1177B_ATTACKS + OWN_BASH_FORMS + REVIEW_1177C_SUBST + REVIEW_1177C_CONFIG +
+                    REVIEW_1177C_GH)
+        release = threading.Event()
+        stuck = lambda *a, **k: release.wait(10)  # noqa: E731 -- the new reader never finishes in time
+        timeouts = 0
+        try:
+            with mock.patch.object(bash_guard, "BUDGET", 0.001), mock.patch.object(bash_guard, "_decide", stuck):
+                for command in commands:
+                    with self.subTest(command=command):
+                        new = bash_guard.decide(command, self.CWD)
+                        old = bash_guard._legacy_decide(command, self.CWD)
+                        self.assertGreaterEqual(RANK[new[0] if new else None],
+                                                max(RANK[old[0] if old else None], RANK["ask"]))
+                        if not old:
+                            self.assertIn("within", new[1])   # the timeout path was the one taken
+                            timeouts += 1
+        finally:
+            release.set()
+        self.assertGreater(timeouts, 100)
 
     def test_substitution_attacks(self):
         self._at_least_ask(SUBSTITUTION_ATTACKS)
@@ -896,18 +1225,18 @@ class Hook(unittest.TestCase):
         self._expect(OWN_BASH_FORMS, "deny")
 
     def test_heredoc_body_is_read(self):
-        """Every line of a here-document body is also read as a command line; a body without a refused phrase
-        or a substitution passes."""
+        """Every line of a here-document body is also read as a command line, which can ask but not refuse; a
+        body without a refused phrase or a substitution passes."""
         self._expect(["git commit -F - <<'EOF'\ngit push -f origin claude/x\nEOF",
                       "git commit -F - <<-EOF\n\tgit push -f origin claude/x\n\tEOF",
-                      "cat <<'EOF'\ngit push -f origin claude/x\nEOFX"], "deny")
+                      "cat <<'EOF'\ngit push -f origin claude/x\nEOFX"], "ask")
         self._expect(["git commit -F - <<'EOF'\nFix the lexer (it's quick)\n\n- one\n- two\nEOF"], None)
         self._expect(["cat <<EOF\n$(date)\nEOF", "cat <<EOF\n`date`\nEOF"], "ask")
         self._expect(["cat <<'EOF'\n$(date) and `date`\nEOF"], None)
 
     def test_comments_are_read(self):
-        """Text after # is still counted and read as a command line."""
-        self._expect(["ls # then git push -f origin claude/x", "ls #git commit -n -m x"], "deny")
+        """Text after # is still counted and read as a command line, which can ask but not refuse."""
+        self._expect(["ls # then git push -f origin claude/x", "ls #git commit -n -m x"], "ask")
         self._expect(["ls # gh pr merge $N"], "ask")
         self._expect(["ls # a plain comment", "ls # a `quoted` comment, it's fine"], None)
 
@@ -915,8 +1244,9 @@ class Hook(unittest.TestCase):
         """For every command in these lists, the decision is at least main's (deny over ask over nothing)."""
         groups = [(REFUSED_BY_HOOK + ASKED_BY_HOOK + NOT_REFUSED_BY_HOOK + REVIEW2_REFUSED + REVIEW2_ASKED +
                    EVERYDAY + REVIEW_1177_REFUSED + REVIEW_1177_ASKED + REVIEW_1177_EVERYDAY + ASKED_BY_DESIGN +
-                   DENIED_BY_DESIGN + REVIEW_1177B_ATTACKS + REVIEW_1177B_CONTROLS + OWN_BASH_FORMS + RESTORED +
-                   SUBSTITUTION_ATTACKS, "bash"),
+                   ASKED_NOT_DENIED + REVIEW_1177B_ATTACKS + REVIEW_1177B_CONTROLS + OWN_BASH_FORMS + RESTORED +
+                   SUBSTITUTION_ATTACKS + GH_VARIABLE_ASKS + REVIEW_1177C_SUBST + REVIEW_1177C_CONFIG +
+                   REVIEW_1177C_GH + REVIEW_1177C_DOCS + REVIEW_1177C_FALSE_DENY, "bash"),
                   (REVIEW2_REFUSED_PS + REVIEW2_ASKED_PS + EVERYDAY_PS + REVIEW_1177_REFUSED_PS +
                    REVIEW_1177_ASKED_PS + REVIEW_1177_EVERYDAY_PS + ASKED_BY_DESIGN_PS + DENIED_BY_DESIGN_PS,
                    "powershell")]
@@ -948,10 +1278,11 @@ class Hook(unittest.TestCase):
                     self.assertEqual(result[0], "deny")
 
     def test_budget(self):
-        """A decision not reached within the budget is "ask", never silence, and "deny" when the raw text names
-        a denied phrase (the raw check runs before the reader starts)."""
+        """A decision the new reader does not reach within the budget is "ask", never silence, and "deny" when
+        main's reader (run first, outside the budget) refuses the line."""
         slow = lambda *a, **k: time.sleep(2)  # noqa: E731
-        for command, kind in (("git status", "ask"), ("git status; git push -f origin claude/x", "deny")):
+        for command, kind in (("git status", "ask"), ("git status; git push -f origin claude/x", "deny"),
+                              ("echo 'a'; git push origin claude/x:refs/heads/main", "deny")):
             with mock.patch.object(bash_guard, "_decide", slow), mock.patch.object(bash_guard, "BUDGET", 0.2):
                 start = time.perf_counter()
                 result = bash_guard.decide(command, self.CWD)
@@ -963,6 +1294,19 @@ class Hook(unittest.TestCase):
             raise RuntimeError("x")
         with mock.patch.object(bash_guard, "_decide", broken):
             self.assertEqual(bash_guard.decide("git status", self.CWD)[0], "ask")
+            # main's reader still refuses: the error path keeps the floor
+            self.assertEqual(bash_guard.decide("echo; git push origin claude/x:refs/heads/main", self.CWD)[0], "deny")
+
+    def test_main_reader_is_not_budgeted(self):
+        """Main's reader runs before the budget starts: a slow one still decides (G2)."""
+        real = bash_guard._legacy_decide
+
+        def slow_legacy(*a, **k):
+            time.sleep(0.3)
+            return real(*a, **k)
+        with mock.patch.object(bash_guard, "_legacy_decide", slow_legacy), \
+                mock.patch.object(bash_guard, "BUDGET", 0.05):
+            self.assertEqual(bash_guard.decide("git push -f origin claude/x", self.CWD)[0], "deny")
 
     def test_redirect_targets_capped(self):
         command = "echo x " + " ".join(f"> build/f{i}.txt" for i in range(40))

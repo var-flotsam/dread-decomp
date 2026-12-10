@@ -8,9 +8,15 @@ unexpected place or form slips past them. This hook reads the command line and d
 Two readers, the stricter wins (review of #1177, 2026-12-10). The first is main's reader as it stood before
 this design (`bash_guard_legacy.py`, kept unchanged); its decision is a floor. The second, below, only adds:
 for every input the hook returns the stricter of the two (deny over ask over nothing), so no command the old
-reader refused or asked about is let through.
+reader refused or asked about is let through. Main's reader runs first, unbudgeted as on main, and the stricter
+of the two is returned on every path, the new reader's timeout and errors included.
 
-The second reader refuses:
+Who may refuse (third review of #1177): a line is refused only when main's reader refuses it or when the second
+reader parsed, as a command the shell runs (on the line or inside a command substitution), a command it
+refuses. Text the second reader does not run as a command (a here-document body, a comment, quoted text, a
+form it does not read, a line it did not finish) makes it ask at most.
+
+The second reader refuses, as parsed commands:
 
   deny  gh ... --admin; gh repo delete
   deny  git commit --no-verify / -n (also in -an, -nm); git <any subcommand> --no-verify
@@ -31,16 +37,16 @@ It asks about:
     update-ref; git branch deleting, moving or forcing main;
   - git config with two or more words that are not options, with --add, --replace-all, --unset*, --edit,
     --file, --global or --system (or -e, -f), or naming an alias., remote., url., core., include, push. or
-    credential. key anywhere; but not `git config core.hooksPath tools/hooks` (that value only) or the pure
-    reads `--get <key>`, `--get-regexp <pattern>`, `--list`/`-l` (with optional --local, --show-origin);
+    credential. key in any other shape than these, which have no opinion whatever the key:
+    `git config core.hooksPath tools/hooks` (that value only) and the pure reads `--get <key>`,
+    `--get-regexp <pattern>`, `--list`/`-l` (with optional --local, --show-origin);
   - git configuration on the command line (`-c`, `--config-env`, `--exec-path`) or through GIT_CONFIG*,
     GIT_SSH* or GIT_EXEC_PATH variables; 200 or more git options before the subcommand;
   - gh api with -X/--method other than GET, any -f/-F/--field/--raw-field/--input, or `graphql` (pflag
     clusters such as `-iXDELETE` are read letter by letter);
   - a variable, parameter expansion, substitution, glob or brace expansion: as the command word, anywhere in
     a git argument list, in a gh argument list (except gh's read-only commands: pr view/checks/diff/list/status,
-    run view/list/watch, issue view/list, and a double-quoted one as the value of a text option such as
-    `--body-file "$BODY"`), in the words a wrapper (`timeout`, `env`, `sudo`, ...) reads, in
+    run view/list/watch, issue view/list), in the words a wrapper (`timeout`, `env`, `sudo`, ...) reads, in
     `find`'s arguments, or where a shell or an interpreter reads its options;
   - what it cannot read: a comment, a here-document or a `case` inside a command substitution, an escape inside
     a backtick substitution, an unclosed one, `<( )` or `>( )`, `$'...'`, `find -exec` (and -execdir, -ok,
@@ -54,12 +60,12 @@ It asks about:
   - a redirection into a path inside the repository that git does not ignore, into a path that is a variable,
     and more than 8 redirections on one line;
   - a line it has not finished reading within 5 seconds, an error in the reader, and input that is not in the
-    expected form.
+    expected form;
+  - a command read from a here-document body or a comment that would be refused as a real command.
 
-What it cannot read: the raw text (quote characters and backslashes removed, read both with line continuations
-joined and as it stands) is scanned for the denied phrases as main's reader did on text it could not tokenize
-(`check_raw`): a hit denies, anything else asks. The same scan runs before the reader starts, so a line the
-reader does not finish in time is still refused when its text names a denied phrase.
+What it cannot read asks; the raw text (quote characters and backslashes removed, read both with line
+continuations joined and as it stands) is scanned for the denied phrases (`check_raw`) only to say why, and
+that scan yields ask, never deny (`raw_ask`). Main's reader may still refuse such a line on its own.
 
 The raw phrase count. The refused phrases are `git push`, `git commit`, `git reset`, `git clean`, `git config`,
 `git remote`, `git send-pack`, `gh pr merge`, `gh repo delete`, `gh api`, and the words `--admin`,
@@ -74,7 +80,7 @@ PowerShell), splits simple commands at every operator, grouping and reserved wor
 text and whether it is dynamic (a variable or other expansion, a glob or a brace expansion). A digit word is a
 file descriptor only when it touches the redirection operator (`2>`). Nothing the lexer sets aside is dropped:
 each line of a here-document body, each comment and the inside of `(( ))` are also read as command lines (best
-effort: a line that does not tokenize there is left to the raw phrase count). A command substitution (`$( )` or
+effort: a line that does not tokenize there is left to the raw phrase count); a refusal there is an ask. A command substitution (`$( )` or
 backticks, also inside double quotes and nested) is read strictly: its body is read as a command list and every
 command in it is judged as a top-level one, so a refusal or an ask inside decides for the whole line; the word
 that holds it is dynamic and follows the rules above for where it stands (fine as an assignment's value or an
@@ -192,8 +198,6 @@ CONFIG_WRITE_WORDS = {"set", "unset", "edit", "rename-section", "remove-section"
 GIT_ENV = re.compile(r"^(?:\$env:)?GIT_(?:CONFIG\w*|SSH\w*|EXEC_PATH)\b", re.I)
 GIT_REFUSED = ("push", "commit", "reset", "clean", "config", "remote", "send-pack")
 
-# gh flags whose value is text or a file of text, never a place: a double-quoted variable may be their value.
-GH_TEXT_VALUE = {"--body", "-b", "--title", "-t", "--body-file", "--subject", "--match-head-commit"}
 # gh flags that take the next word as their value.
 GH_WITH_VALUE = {"--body", "-b", "--title", "-t", "--body-file", "-F", "--base", "-B", "--head", "-H", "--repo",
                  "-R", "--jq", "-q", "--json", "--match-head-commit", "--subject", "--label", "-l", "--assignee",
@@ -262,12 +266,10 @@ class Unreadable(Exception):
 class Word:
     """One shell word: its text after quote removal (an expansion keeps its source text) and whether the shell
     could make it something else (a variable or other expansion, a glob, a brace expansion)."""
-    __slots__ = ("text", "dynamic", "split")
+    __slots__ = ("text", "dynamic")
 
-    def __init__(self, text, dynamic=False, split=None):
-        # split: the shell could make it more than one word (an expansion outside double quotes, a glob, a brace
-        # expansion); unknown means as dynamic as it is
-        self.text, self.dynamic, self.split = text, dynamic, dynamic if split is None else split
+    def __init__(self, text, dynamic=False):
+        self.text, self.dynamic = text, dynamic
 
     def __repr__(self):
         return f"Word({self.text!r}{', dynamic' if self.dynamic else ''})"
@@ -478,7 +480,7 @@ def _word_bash(text, i, literal, extra):
     """Reads one bash word at i. Returns (Word, next index, whether it is a bare number)."""
     n = len(text)
     # `shape` is the word with each quoted run and expansion as "x": globs and braces count only unquoted.
-    buf, dyn, quoted, shape, split = [], False, False, [], False
+    buf, dyn, quoted, shape = [], False, False, []
     while i < n:
         c = text[i]
         if c in _BASH_BREAK:
@@ -514,7 +516,7 @@ def _word_bash(text, i, literal, extra):
                 i, source = _substitution(text, i, extra)
                 buf.append(source)
                 shape.append("x")
-                dyn = split = True
+                dyn = True
                 continue
             buf.append(c)
             shape.append("x")
@@ -525,15 +527,14 @@ def _word_bash(text, i, literal, extra):
             buf.append(piece)
             shape.append("x")
             dyn |= d
-            split |= d                                    # unquoted: the shell splits it into words
             continue
         buf.append(c)
         shape.append(c)
         i += 1
     uq = "".join(shape)
     if "*" in uq or "?" in uq or ("[" in uq and "]" in uq[uq.index("["):]) or _brace_expansion(uq):
-        dyn = split = True
-    word = Word("".join(buf), dyn, split)
+        dyn = True
+    word = Word("".join(buf), dyn)
     return word, i, (not quoted and not dyn and word.text.isdigit())
 
 
@@ -1321,10 +1322,6 @@ def check_gh(cmd):
     read_only = tuple(names) in GH_READ_ONLY and not any(dyn[k + 1] for k, _ in words[:2])
     if not read_only:
         for k, a in enumerate(args, 1):
-            # a double-quoted expansion as the value of a text option (`--body-file "$BODY"`): one word, which
-            # gh's flag library takes as the value whatever it holds, so it cannot be a flag or a command word
-            if dyn[k] and not cmd.words[k].split and k > 1 and texts[k - 1] in GH_TEXT_VALUE:
-                continue
             if dyn[k]:
                 return _decision(ASK, f"gh with '{a}': a variable or other expansion in a gh command that can "
                                       "write (only pr view/checks/diff/list/status, run view/list/watch and issue "
@@ -1565,14 +1562,17 @@ def lex(text, shell, literal=False):
 
 
 def read(text, shell):
-    """Reads a line: (commands, redirection targets). Raises Unreadable or ValueError."""
+    """Reads a line: (commands, redirection targets, the set of indices into commands that are real commands).
+    A command of the line or of a command substitution in it is real; one read from a line set aside (a
+    here-document body, a comment, the inside of `(( ))`) is text the shell does not run as that command, and
+    can only ask. Raises Unreadable or ValueError."""
     top = lex(text, shell)
-    commands, unreadable = [], []
-    pending = [(words, called) for words, called in top.commands]
-    extra = list(top.extra)
+    commands, unreadable, real = [], [], set()
+    pending = [(words, called, True) for words, called in top.commands]
+    extra = [(line, literal, literal is None) for line, literal in top.extra]
     k = 0
     while k < len(extra):                                 # lines set aside, read best effort as command lines
-        line, literal = extra[k]
+        line, literal, runs = extra[k]
         k += 1
         if literal is None:
             sub = lex(line, shell)                        # a command substitution's body: read strictly
@@ -1581,30 +1581,49 @@ def read(text, shell):
                 sub = lex(line, shell, literal)
             except ValueError:
                 continue                                  # left to the raw phrase count
-        pending += sub.commands
-        extra += sub.extra
-    for words, called in pending:
+        pending += [(words, called, runs) for words, called in sub.commands]
+        extra += [(x, lit, runs and lit is None) for x, lit in sub.extra]
+    for words, called, runs in pending:
         cmd = command_of(words, called, shell)
         if cmd is None:
             continue
         if cmd.unreadable:
             unreadable.append(cmd.unreadable)
+        if runs:
+            real.add(len(commands))
         commands.append(cmd)
     if unreadable:
         raise Unreadable(unreadable[0])
-    return commands, top.targets
+    return commands, top.targets, real
+
+
+def _at_most_ask(decision, where):
+    """A decision on text the shell does not run as a command (finding G3 of the third review): a deny becomes an
+    ask. Only a command the reader parsed as a real command, or main's reader, may deny."""
+    if decision and decision[0] == DENY:
+        return _decision(ASK, f"{where}: {decision[1]}")
+    return decision
+
+
+def raw_ask(command):
+    """The denied phrases on the raw text, as an ask: for what the reader does not read."""
+    return _at_most_ask(check_raw(command), "the raw text, which the hook does not read, names a denied phrase")
 
 
 def _decide(command, cwd, shell):
     try:
-        commands, targets = read(command, shell)
+        commands, targets, real = read(command, shell)
     except Unreadable as e:
-        return _worst([check_raw(command), _decision(ASK, f"the hook does not read this form: {e}.")])
+        return _worst([raw_ask(command), _decision(ASK, f"the hook does not read this form: {e}.")])
     except ValueError as e:
-        return _worst([check_raw(command), _decision(ASK, f"the command cannot be tokenized ({e}).")])
-    decisions = [check_command(cmd, cwd) for cmd in commands]
-    decisions += [_decision(DENY, a[6:] + ".") if a.startswith("deny: ") else _decision(ASK, a + ".")
-                  for cmd in commands for a in cmd.asks]
+        return _worst([raw_ask(command), _decision(ASK, f"the command cannot be tokenized ({e}).")])
+    unrun = "in text the shell does not run as this command (a here-document body, a comment)"
+    decisions = []
+    for k, cmd in enumerate(commands):
+        mine = [check_command(cmd, cwd)]
+        mine += [_decision(DENY, a[6:] + ".") if a.startswith("deny: ") else _decision(ASK, a + ".")
+                 for a in cmd.asks]
+        decisions += mine if k in real else [_at_most_ask(d, unrun) for d in mine]
     named, found = raw_counts(command), parsed_counts(commands)
     unread = [f"{p} {n} time(s), the parse found {found.get(p, 0)}" for p, n in named.items() if n > found.get(p, 0)]
     if unread:
@@ -1626,16 +1645,16 @@ def _decide(command, cwd, shell):
 
 def decide(command, cwd=None, shell="bash"):
     """The decision for one command line: None (no opinion) or (kind, reason), kind "deny" or "ask". It is the
-    stricter of main's reader (the floor) and this one. A decision not reached within BUDGET seconds is the raw
-    check's deny, or ask; never silence."""
+    stricter of main's reader (the floor) and this one, on every path. Main's reader runs first, here and with no
+    time limit, as it ran on main; only the new reader has BUDGET seconds, and past them, or when it fails, the
+    decision is main's or ask, whichever is stricter; never silence."""
     if not isinstance(command, str) or not command.strip():
         return None
-    raw = check_raw(command)                              # before the budget: a denied phrase still denies
+    legacy = _legacy_decide(command, cwd)                 # the floor, outside the budget
     box = {}
 
     def run():
         try:
-            box["legacy"] = _legacy_decide(command, cwd)
             box["new"] = _decide(command, cwd, shell)
         except BaseException as e:  # noqa: BLE001 -- handed to the caller
             box["error"] = e
@@ -1643,11 +1662,11 @@ def decide(command, cwd=None, shell="bash"):
     worker.start()
     worker.join(BUDGET)
     if worker.is_alive():
-        return _worst([raw, _decision(ASK, f"the hook did not finish reading the command within {BUDGET:g} s.")])
+        return _worst([legacy, _decision(ASK, f"the hook did not finish reading the command within {BUDGET:g} s.")])
     if "error" in box:
-        return _worst([raw, box.get("legacy"),
-                       _decision(ASK, f"the hook failed reading the command ({type(box['error']).__name__}).")])
-    return _worst([box["legacy"], box["new"]])
+        return _worst([legacy, _decision(ASK, f"the hook failed reading the command "
+                                              f"({type(box['error']).__name__}).")])
+    return _worst([legacy, box["new"]])
 
 
 def hook_output(payload):
@@ -1687,7 +1706,8 @@ def main():
         command = tool_input.get("command") if isinstance(tool_input, dict) else None
         if payload.get("tool_name") not in ("Bash", "PowerShell"):
             return 0
-        result = _worst([check_raw(command), _decision(ASK, "the hook failed")])
+        legacy = _legacy_decide(command) if isinstance(command, str) and command.strip() else None
+        result = _worst([legacy, _decision(ASK, "the hook failed")])
         out = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": result[0],
                                       "permissionDecisionReason": f"bash_guard: {result[1]} (hook error: {e})"}}
     if out is not None:

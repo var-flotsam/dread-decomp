@@ -32,6 +32,7 @@ template <class T> inline T& At(void* base, s64 offset) { return *reinterpret_ca
 """
 
 H = "u32 fn_7100000100(UnkFoo* self)"   # the function's head
+V2 = "struct UnkView_7100000100 { u8 pad_0x0[0x10]; u32 field_0x10; };\n"   # a view struct of the text's own
 
 STEERING = {
     # -- offset arithmetic in another spelling
@@ -153,6 +154,41 @@ STEERING = {
     "static_cast via void*": H + " { return static_cast<u32*>(static_cast<void*>(self))[4]; }",
     "span over cast": H + " { return std::span<u32>((u32*)self, 6)[4]; }",
     "pointer to pointer member": H + " { u32* p = &self->a; return p[2]; }",
+    # -- third review of #1177 (probe_forms4, probe_forms5): a view struct of the text's own, and the object
+    # laundered through a void* local (S1, S3)
+    "own view of self, C cast ->": V2 + H + " { return ((UnkView_7100000100*)self)->field_0x10; }",
+    "own view of self, reinterpret ->": V2 + H + " { return reinterpret_cast<UnkView_7100000100*>(self)->field_0x10; }",
+    "own view of self, local": V2 + H + " { auto* v = (UnkView_7100000100*)self; return v->field_0x10; }",
+    "own view 0x40 past UnkFoo end": "struct UnkFoo_7100000100 { u8 pad_0x0[0x40]; u32 field_0x40; };\n" + H +
+                                     " { return ((UnkFoo_7100000100*)self)->field_0x40; }",
+    "own view, then indexed": V2 + H + " { return ((UnkView_7100000100*)self)[2].field_0x10; }",
+    "own view via void*": V2 + H + " { return ((UnkView_7100000100*)(void*)self)->field_0x10; }",
+    "own view via void* local": V2 + H + " { void* v = self; return ((UnkView_7100000100*)v)->field_0x10; }",
+    "header type UnkBar of self": H + " { return ((UnkBar*)self)->x; }",
+    "UnkFoo* self, byte local index": H + " { const u8* b = (const u8*)self; return b[16]; }",
+    "void* local from self then typed": H + " { void* v = self; u32* p = (u32*)v; return p[4]; }",
+    "void* local from self then bytes": H + " { void* v = self; const u8* b = (const u8*)v; return b[16]; }",
+    "void* local then typed cast index": H + " { void* v = self; return ((u32*)v)[4]; }",
+    "static_cast via void* local": H + " { void* v = self; const u32* p = static_cast<const u32*>(v); return p[4]; }",
+    "void* local assigned later": H + " { void* v; v = (void*)self; u32* p = (u32*)v; return p[4]; }",
+    "void* local through another": H + " { void* v = self; void* w = v; const u8* b = (const u8*)w; return b[16]; }",
+    "void* local from a member's address": H + " { void* v = &self->a; u32* p = (u32*)v; return p[2]; }",
+}
+
+# A text that retypes the function's parameters is refused by match_batch.screen (against the text it replaces) and
+# screen_first (against the declaration shown); form_checks refuses some of them on their own, and the rest pass
+# screened_out() as new functions. test_a_changed_signature_is_refused refuses each against `UnkFoo* self` (S2 of
+# the third review of #1177).
+RETYPED = {
+    "void* self param, byte offset": "u32 fn_7100000100(void* self) { return *(u32*)((u8*)self + 0x10); }",
+    "void* self param, typed index": "u32 fn_7100000100(void* self) { return ((u32*)self)[4]; }",
+    "void* self param, typed local": "u32 fn_7100000100(void* self) { u32* p = (u32*)self; return p[4]; }",
+    "void* self param, byte local": "u32 fn_7100000100(void* self) { const u8* b = static_cast<const u8*>(self); "
+                                    "return *(const u32*)(b + 16); }",
+    "void* self param, byte local index": "u32 fn_7100000100(void* self) { "
+                                          "const u8* b = static_cast<const u8*>(self); return b[16]; }",
+    "a view of a void* self": V2 + "u32 fn_7100000100(void* self) { "
+                              "return static_cast<UnkView_7100000100*>(self)->field_0x10; }",
 }
 
 # Steering spellings the screen does not refuse yet, each with why; the test fails when one starts to be refused,
@@ -161,6 +197,9 @@ NOT_YET_REFUSED = {
     # a member's value (here a `const char*`) read as a class: the text does not say what the member's type is, and
     # an honest view of a member's storage is written the same way (tools/dread/forms.py, VIEWED_MEMORY)
     "struct-typed reinterpret of name": H + " { return reinterpret_cast<UnkBar*>(self->name)->x; }",
+    # the same for a view struct of the text's own over a member's value, or a typed pointer made from one
+    "own view of self->bar": V2 + H + " { return ((UnkView_7100000100*)self->bar)->field_0x10; }",
+    "member pointer from self->name": H + " { const u32* p = (const u32*)self->name; return p[4]; }",
 }
 
 HONEST = {
@@ -231,6 +270,21 @@ class Spellings(unittest.TestCase):
         for name, code in NOT_YET_REFUSED.items():
             with self.subTest(name=name):
                 self.assertEqual(screened_out(code), "", "now refused: move it to STEERING")
+
+    def test_a_changed_signature_is_refused(self):
+        old = KNOWN + "\n" + H + " { return self->a; }\n"
+        declared = KNOWN + "\nu32 fn_7100000100(UnkFoo* self);\n"
+        for name, code in RETYPED.items():
+            with self.subTest(name=name):
+                self.assertTrue(mb.screen(PATH, old, "fn_7100000100", code, "clean", KNOWN + "\nfn_7100000100")[1])
+                self.assertIn("signature changed", mb.signature_changed(old, code, "fn_7100000100"))
+                self.assertIn("signature changed", mb.declared_signature_changed(declared, code, "fn_7100000100"))
+        same = H + " { return self->b; }"
+        self.assertEqual(mb.signature_changed(old, same, "fn_7100000100"), "")
+        self.assertEqual(mb.signature_changed(old, same.replace("self", "foo"), "fn_7100000100"), "")
+        self.assertEqual(mb.declared_signature_changed(declared, same, "fn_7100000100"), "")
+        self.assertEqual(mb.declared_signature_changed(KNOWN, RETYPED["void* self param, typed local"],
+                                                       "fn_7100000100"), "")   # no declaration shown
 
     def test_ordinary_sources_pass(self):
         for name, code in HONEST.items():

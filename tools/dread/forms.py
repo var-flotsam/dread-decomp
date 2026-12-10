@@ -605,7 +605,55 @@ def _declarations(toks: list[str]) -> tuple[set[str], dict[str, str]]:
             voids.add(t)
         elif len(words) == 1 and words[0] not in BUILTIN_TYPES and words[0] not in EXPRESSION_WORDS:
             classes[t] = words[0]
+    # A pointer set from the object carries the object (third review of #1177, S1): `void* v = self;` (or
+    # `v = (void*)this;`, `void* v = &self->a;`) makes `(u32*)v` a cast of the object, not of handed memory. A
+    # `void*` stays handed memory only as a parameter (the signature is the original's: match_batch refuses a
+    # changed one) or when set from a call, a member or another such pointer.
+    changed = True
+    while changed:
+        changed = False
+        for name, source in _pointer_settings(toks):
+            if name in classes or name not in voids and not _is_pointer_name(toks, name):
+                continue
+            core = _core(source)
+            if core[:1] == ["&"]:
+                core = core[1:]
+                k = _member_chain_end(core, 0)
+                core = core[:1] if k == len(core) and k > 1 else core
+            if _operand_kind(core, voids - {name}, classes) == "object":
+                classes[name] = classes.get(core[0], "") if core else ""
+                voids.discard(name)
+                changed = True
     return voids, classes
+
+
+def _pointer_settings(toks: list[str]) -> list[tuple[str, list[str]]]:
+    """(name, the tokens it is set from) for each `name = value` (a declaration's initialiser or an assignment)
+    whose value ends at the `;` or `,` of its statement."""
+    out = []
+    for i, t in enumerate(toks):
+        if t != "=" or i == 0 or not NAME.fullmatch(toks[i - 1]) or toks[i - 2:i - 1] in (["."], ["->"]):
+            continue
+        depth, j = 0, i + 1
+        while j < len(toks):
+            if toks[j] in ("(", "[", "{"):
+                depth += 1
+            elif toks[j] in (")", "]", "}"):
+                if depth == 0:
+                    break
+                depth -= 1
+            elif toks[j] in (";", ",") and depth == 0:
+                break
+            j += 1
+        if j > i + 1:
+            out.append((toks[i - 1], toks[i + 1:j]))
+    return out
+
+
+def _is_pointer_name(toks: list[str], name: str) -> bool:
+    """Whether the text declares `name` as a pointer (`T* name`, `auto* name`, `auto name = ...` of a pointer is
+    not told apart and does not count)."""
+    return any(t == name and toks[i - 1:i] == ["*"] for i, t in enumerate(toks) if i > 0)
 
 
 def _core(operand: list[str]) -> list[str]:
