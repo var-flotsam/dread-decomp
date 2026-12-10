@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -26,7 +27,7 @@ void CCharClassSetCameraNearEvent::refl_AddAttributes(CClass* cls) {
 void CCharClassSetCameraNearEvent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fValue", offsetof(CCharClassSetCameraNearEvent, fValue), (DefaultValue, 100.0f));
     DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(CCharClassSetCameraNearEvent, sId), (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("CCharClassSetCameraNearEvent::EDir", "eDir", offsetof(CCharClassSetCameraNearEvent, eDir), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CCharClassSetCameraNearEvent::EDir", "eDir", offsetof(CCharClassSetCameraNearEvent, eDir), (DefaultValue, CCharClassSetCameraNearEvent::EDir::Any));
 }
 bool CCharClassSetCameraNearEvent::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassSetCameraNearEvent::refl_Hash() { return -1; }

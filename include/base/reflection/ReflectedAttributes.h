@@ -19,7 +19,7 @@
 #include "base/global/CName.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/TLayers.h"
+#include "base/global/timeline/TLayers.h"  // NoLayers() and AllLayers(), the defaults of reflected TLayers fields
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/CClass.h"
@@ -199,18 +199,6 @@ template <u64 ADDR, u64 SRC>
 const u32& refl_GetEnumNot8() {
     static u32 s_value = u8(~refl_GetEnumZero<SRC>());
     return s_value;
-}
-
-// The pair at 0x7101d57cb8 and 0x7101d57cc8 is the empty and the full set of timeline layers, the defaults of the
-// reflected TLayers fields: these are the statics of NoLayers() and AllLayers() (base/global/timeline/TLayers.h).
-template <>
-inline const u32& refl_GetEnumZero<0x7101d57cc8>() {
-    return base::global::timeline::NoLayers().bits;
-}
-
-template <>
-inline const u32& refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>() {
-    return base::global::timeline::AllLayers().bits;
 }
 
 }  // namespace base::reflection

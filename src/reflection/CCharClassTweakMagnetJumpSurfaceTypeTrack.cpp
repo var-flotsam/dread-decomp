@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -24,7 +25,7 @@ void CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_AddAttributes(CClass* cls) 
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::TrackGroup(), "Tweak");
 }
 void CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CSamusMagnetGloveMovementState::ESurfaceType", "eSurfaceType", offsetof(CCharClassTweakMagnetJumpSurfaceTypeTrack, eSurfaceType), (DefaultValue, 2147483647));
+    DREAD_REFLECTED_FIELD_OF("CSamusMagnetGloveMovementState::ESurfaceType", "eSurfaceType", offsetof(CCharClassTweakMagnetJumpSurfaceTypeTrack, eSurfaceType), (DefaultValue, CSamusMagnetGloveMovementState::ESurfaceType::Invalid));
 }
 bool CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_Hash() { return -1; }

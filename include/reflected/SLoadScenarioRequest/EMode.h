@@ -7,6 +7,7 @@
 // given its values.
 #include "types.h"
 
+// SLoadScenarioRequest is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace SLoadScenarioRequest {
 enum class EMode : s32 {
     Game = 0,

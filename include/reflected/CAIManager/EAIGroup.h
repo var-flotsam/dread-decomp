@@ -7,6 +7,7 @@
 // values.
 #include "types.h"
 
+// CAIManager is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace CAIManager {
 enum class EAIGroup : s32 {
     Emmy = 0,

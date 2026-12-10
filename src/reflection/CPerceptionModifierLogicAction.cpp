@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -27,10 +28,10 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPerceptionModifierLogicAction::refl_AddAttributes(CClass*) {}
 void CPerceptionModifierLogicAction::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CPerceptionModifierLogicAction::EMode", "eMode", offsetof(CPerceptionModifierLogicAction, eMode), (DefaultValue, 2147483647));
+    DREAD_REFLECTED_FIELD_OF("CPerceptionModifierLogicAction::EMode", "eMode", offsetof(CPerceptionModifierLogicAction, eMode), (DefaultValue, CPerceptionModifierLogicAction::EMode::Invalid));
     CVariable* field1 = AddReflectedField(cls, CStrId("wpPerceivedPosition", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x18, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
-    DREAD_REFLECTED_FIELD_OF("CAIManager::EAIGroup", "eGroup", offsetof(CPerceptionModifierLogicAction, eGroup), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CAIManager::EAIGroup", "eGroup", offsetof(CPerceptionModifierLogicAction, eGroup), (DefaultValue, CAIManager::EAIGroup::Emmy));
 }
 bool CPerceptionModifierLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CPerceptionModifierLogicAction::refl_Hash() { return -1; }

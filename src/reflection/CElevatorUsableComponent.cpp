@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -21,8 +22,8 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CElevatorUsableComponent::refl_AddAttributes(CClass*) {}
 void CElevatorUsableComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("EElevatorDirection", "eDirection", offsetof(CElevatorUsableComponent, eDirection), (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD_OF("ELoadingScreen", "eLoadingScreen", offsetof(CElevatorUsableComponent, eLoadingScreen), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("EElevatorDirection", "eDirection", offsetof(CElevatorUsableComponent, eDirection), (DefaultValue, EElevatorDirection::UP));
+    DREAD_REFLECTED_FIELD_OF("ELoadingScreen", "eLoadingScreen", offsetof(CElevatorUsableComponent, eLoadingScreen), (DefaultValue, ELoadingScreen::E_LOADINGSCREEN_GUI_2D));
     DREAD_REFLECTED_FIELD(CStrId, "sLevelName", offsetof(CElevatorUsableComponent, sLevelName), (DefaultValue, CStrId("c10_samus", true)));
     DREAD_REFLECTED_FIELD(CStrId, "sScenarioName", offsetof(CElevatorUsableComponent, sScenarioName), (DefaultValue, CStrId("", true)));
     DREAD_REFLECTED_FIELD(CStrId, "sTargetSpawnPoint", offsetof(CElevatorUsableComponent, sTargetSpawnPoint), (DefaultValue, CStrId("", true)));

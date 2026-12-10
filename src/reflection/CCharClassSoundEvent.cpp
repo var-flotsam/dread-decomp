@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -45,7 +46,7 @@ void CCharClassSoundEvent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bStopOnEntityDead", offsetof(CCharClassSoundEvent, bStopOnEntityDead), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(CStrId, "sSoundGroupId", offsetof(CCharClassSoundEvent, sSoundGroupId), (DefaultValue, CStrId("DEFAULT", true)));
     DREAD_REFLECTED_FIELD(CStrId, "sType", offsetof(CCharClassSoundEvent, sType), (DefaultValue, CStrId("N", true)));
-    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eSoundType", offsetof(CCharClassSoundEvent, eSoundType), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eSoundType", offsetof(CCharClassSoundEvent, eSoundType), (DefaultValue, base::snd::ESndType::SFX));
     DREAD_REFLECTED_FIELD(bool, "bRumbleSync", offsetof(CCharClassSoundEvent, bRumbleSync), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fRumbleGainOverride", offsetof(CCharClassSoundEvent, fRumbleGainOverride), (DefaultValue, -1.0f));
 }

@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -27,7 +28,7 @@ void CCharClassPlayVibrationEvent::refl_AddAttributes(CClass* cls) {
 void CCharClassPlayVibrationEvent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sPath", offsetof(CCharClassPlayVibrationEvent, sPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_7101d676d8[6])));
     DREAD_REFLECTED_FIELD(CStrId, "sNode", offsetof(CCharClassPlayVibrationEvent, sNode), (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("base::input::ERumbleType", "eType", offsetof(CCharClassPlayVibrationEvent, eType), (DefaultValue, 2147483647));
+    DREAD_REFLECTED_FIELD_OF("base::input::ERumbleType", "eType", offsetof(CCharClassPlayVibrationEvent, eType), (DefaultValue, base::input::ERumbleType::Invalid));
     DREAD_REFLECTED_FIELD(f32, "fAttMaxRange", offsetof(CCharClassPlayVibrationEvent, fAttMaxRange), (DefaultValue, 2000.0f));
     DREAD_REFLECTED_FIELD(f32, "fAttMinRange", offsetof(CCharClassPlayVibrationEvent, fAttMinRange), (DefaultValue, 500.0f));
     DREAD_REFLECTED_FIELD(f32, "fGain", offsetof(CCharClassPlayVibrationEvent, fGain), (DefaultValue, 1.0f));

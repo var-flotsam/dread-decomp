@@ -91,7 +91,7 @@ class Draw(unittest.TestCase):
         release = fr.release_id("c0ffee000000", progress.release_paths(r), FakeGit())
         self.assertEqual(r["seed"], str(fr.derive_seed(FAM, release, BASE, 0)))
         self.assertIn(f"random.Random({r['seed']}).sample over the 500 functions", r["notes"])
-        self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0), [])
+        self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0), [])
         # a pending draw counts for nothing
         self.assertEqual(progress.family_states(rows, state=CURRENT), {})
 
@@ -114,7 +114,7 @@ class Draw(unittest.TestCase):
         second, _ = self.draw()   # recorded and passed: another read of the same release may be drawn
         self.assertNotEqual(first["seed"], second["seed"])   # one more earlier row of the family
         self.assertEqual([r["verdict"] for r in progress.read_family_reads(self.path)], ["pass", "pending"])
-        self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0), [])
+        self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0), [])
 
     def test_no_re_read_after_a_failed_read_of_the_release(self):
         first, _ = self.draw()
@@ -134,7 +134,7 @@ class Draw(unittest.TestCase):
             self.draw(count=10)
         row, _ = self.draw(count=10, size_why="a second look at the ten that failed last time")
         self.assertIn("sample size 10 because a second look", row["notes"])
-        self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0), [])
+        self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0), [])
 
     def test_only_the_rule_s_sub_families(self):
         with self.assertRaisesRegex(SystemExit, "not a family"):
@@ -162,7 +162,7 @@ class Check(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "family_reads.csv"
             p.write_text(HEADER + "\n" + "".join(r + "\n" for r in rows), encoding="utf-8")
-            return fr.problems(p, git=FakeGit(), legacy=legacy)
+            return fr.problems(p, git=FakeGit(), legacy=legacy, imports_from=0)
 
     def test_the_tracked_file(self):
         # in a full clone, no problem at all; in a shallow one (two hosted jobs), every problem but a drawn row's
@@ -240,7 +240,7 @@ class ShallowClone(unittest.TestCase):
                 p = root / "family_reads.csv"
                 p.write_text(f"{HEADER}\n{FAM},{fr.SCOPE},{old[:12]},2026-12-10,20,{verdict},r,n,"
                              f"{0 if verdict == 'pass' else ''},{seed},{old}\n", encoding="utf-8")
-                return fr.problems(p, git=git, legacy=0)
+                return fr.problems(p, git=git, legacy=0, imports_from=0)
 
             # the full clone: the row's seed checks, nothing to tolerate; a wrong seed fails
             self.assertEqual(problems(full), [])

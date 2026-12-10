@@ -209,12 +209,14 @@ DECLARED_HEADER = [
     "// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the",
     "// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs",
     "// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a",
-    "// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).",
+    "// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor",
+    "// constructor is CClass's (CClass::CClass<T::refl_Description>).",
 ]
 MIXED_HEADER = [
     "// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a",
     "// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,",
-    "// ReflectedObject's); each other class has its functions in a namespace of its name",
+    "// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions",
+    "// in a namespace of its name",
     "// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor",
     "// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others",
     "// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them",
@@ -1378,6 +1380,63 @@ def with_dynamic_class_overrides(text: str, dynamic: set[str] | frozenset) -> st
     return DECLARED_GETTER_RE.sub(one, text)
 
 
+# A field of a declared class typed by a type object, with its default value as an integer (refl_attrs.py,
+# readable_fields): `DREAD_REFLECTED_FIELD_OF("E", "name", offsetof(T, name), ..., (DefaultValue, 3), ...);`.
+ENUM_DEFAULT_RE = re.compile(r'^(    DREAD_REFLECTED_FIELD_OF\("([\w:]+)", "\w+", offsetof\(([\w:]+), (\w+)\).*?'
+                             r'\(DefaultValue, )(-?\d+)(\))', re.M)
+ADD_FIELDS_DEF_RE = re.compile(r"^void ([\w:]+)::refl_AddFields\(CClass\* cls\) \{$", re.M)  # a declared class's
+
+
+def with_enumerator_defaults(text: str, enums: dict[tuple[str, str], tuple[str, dict[int, str]]]) -> str:
+    """`text` with the default value of each field of a declared class that is of a reflected enum, written as the
+    enumerator of that value: `enums` is {(class, member): (enum, {value: enumerator})} (enumerator_defaults) for
+    the members whose class header makes the enum's enumerators visible. A value no enumerator has, or two have,
+    stays a number. The value is the same integer either way (base/reflection/ReflectedFields.h, AddAttribute). A
+    class in a namespace is named in its own refl_AddFields by its last part: the name stands for the class whose
+    refl_AddFields the line is in when that class's name ends with it."""
+    def one(m: re.Match) -> str:
+        key = (m.group(3), m.group(4))
+        owner = None
+        for owner in ADD_FIELDS_DEF_RE.finditer(text, 0, m.start()):
+            pass
+        if key not in enums and owner and owner.group(1).endswith(f"::{key[0]}"):
+            key = (owner.group(1), key[1])
+        enum, names = enums.get(key, ("", {}))
+        name = names.get(int(m.group(5)) & 0xFFFFFFFF) if enum == m.group(2) else None
+        return f"{m.group(1)}{enum}::{name}{m.group(6)}" if name else m.group(0)
+    return ENUM_DEFAULT_RE.sub(one, text)
+
+
+def enumerator_defaults() -> dict[tuple[str, str], tuple[str, dict[int, str]]]:
+    """{(class, member): (enum, {value: enumerator})} for each reflected member of a declared class (tools/gen_classes.py's
+    headers) whose type is a reflected enum that its class's header declares with its enumerators, in a header of
+    the enum's own that it includes (an enum at namespace scope) or in its own body (an enum nested in it); a value
+    two enumerators share is left out."""
+    import gen_classes
+
+    _, fields = gen_classes.tables()
+    headers, _ = declared_chains()
+    nested = gen_classes.declared_nested(with_values=True)
+    top = gen_classes.top_level_enums()
+    values = gen_classes.enum_values()
+    out: dict[tuple[str, str], tuple[str, dict[int, str]]] = {}
+    for cls in headers:
+        for _, member, typ in fields.get(cls, []):
+            scope, _, leaf = typ.rpartition("::")
+            spelled = gen_classes.member_type(typ, cls)
+            if typ in top:
+                visible = spelled is not None and spelled[3] == gen_classes.include_of(typ)
+            else:
+                visible = spelled is not None and scope == cls and leaf in nested.get(cls, ())
+            if not visible or typ not in values:
+                continue
+            seen: dict[int, list[str]] = {}
+            for n, v in values[typ]:
+                seen.setdefault(v, []).append(n)
+            out[(cls, member)] = (typ, {v: ns[0] for v, ns in seen.items() if len(ns) == 1})
+    return out
+
+
 def dynamic_classes() -> frozenset[str]:
     """The classes data/functions/ names a refl_GetDynamicClass for, but those whose one a hand-written source
     defines (by its address)."""
@@ -2133,11 +2192,13 @@ def main() -> int:
     # Classes tools/gen_classes.py declares: their blocks as the class's members.
     declared = declared_classes()
     dynamic = dynamic_classes()
+    enum_defaults = enumerator_defaults()
     for f in sorted(OUT.glob("*.cpp")):
         old = f.read_text(encoding="utf-8")
         new = with_final_includes(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys)),
                                                         set(declared[0])))
         new = with_dynamic_class_overrides(with_declared_classes(new, *declared), dynamic)
+        new = with_enumerator_defaults(new, enum_defaults)
         new = with_form_header(without_unused_declared_usings(new))
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))

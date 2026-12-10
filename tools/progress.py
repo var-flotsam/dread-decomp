@@ -53,7 +53,8 @@ unknown tier"), a member data/documented_unknowns.csv lists where the text ties 
 Per generated directory, the matching functions whose file has no
 placeholder ("clean, not yet read"), and those of them a family's passing sampled read covers ("read and passed").
 A family's reads are counted all together per generator release (owner, 2026-12-09, the second review's R2-6): a
-release is the content of the family's generator (GENERATORS) and of the data it reads (GENERATOR_DATA), so a read
+release is the content of the family's generator (GENERATORS), of the data it reads (GENERATOR_DATA) and of the
+modules it imports (GENERATOR_IMPORTS), so a read
 belongs to the current release while none of those files differs between the row's `generator_commit` and HEAD.
 The reads of the current release are pooled, the functions sampled and failed summed, up to and including the first
 read that failed (a read with a failing function: after it no re-read of the same release counts, so a read cannot
@@ -711,6 +712,16 @@ GENERATOR_DATA = {"reflection": ["data/reflection_types.csv", "data/reflection_f
                                  "data/documented_unknowns.csv"],
                   "reflection_types": ["data/reflection_enum_values.csv"],
                   "reflection_statics": [], "clones": [], "tables": [], "lifted": []}
+# The modules of tools/ (tools/recon/, tools/dread/) a directory's generators import, at the top or inside a function,
+# and the data files those modules name: they shape the output too, so they are part of the release (since
+# 2026-12-10; tools/family_read.py derives the seeds of rows drawn before then without them, IMPORTS_FROM_ROW).
+# Listed for the reflection generators, gen_reflection.py and gen_classes.py (tools/tests/test_progress_names.py
+# checks that every module they import is here, and every data file those modules name); the modules those modules
+# import in turn, and the other directories' generators' imports, are not.
+GENERATOR_IMPORTS = {"reflection": ["tools/refl_attrs.py", "tools/asmdiff.py", "tools/buildcfg.py", "tools/sigmatch.py",
+                                    "tools/recon/image.py", "tools/gen_types.py", "tools/gen_fields.py",
+                                    "tools/gen_lift.py", "tools/struct_check.py", "tools/dread/declared_class.py",
+                                    "data/got_bounds.csv", "data/library_symbols.csv"]}
 # The generated directories read as sub-families (owner, 2026-11-29; docs/reference.md, "Decisions made"), and
 # the module whose `classify` puts each function in one of its SUBFAMILIES by a rule on the generated text. A
 # read of such a directory counts only as a row whose `family` is a sub-family; a row about the whole directory
@@ -754,10 +765,11 @@ def _git(*args: str, root: Path = REPO) -> tuple[int, str]:
     return r.returncode, r.stdout.strip()
 
 
-def release_paths(row: dict) -> list[str]:
-    """The files a family's release is made of: its directory's GENERATORS and GENERATOR_DATA (none when unknown)."""
+def release_paths(row: dict, imports: bool = True) -> list[str]:
+    """The files a family's release is made of: its directory's GENERATORS, GENERATOR_DATA and, with `imports`,
+    GENERATOR_IMPORTS (none when unknown)."""
     d = family_dir(row) or ""
-    return [*GENERATORS.get(d, []), *GENERATOR_DATA.get(d, [])]
+    return [*GENERATORS.get(d, []), *GENERATOR_DATA.get(d, []), *(GENERATOR_IMPORTS.get(d, []) if imports else [])]
 
 
 def generator_state(row: dict, git=None) -> tuple[str, str]:

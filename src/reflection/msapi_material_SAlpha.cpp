@@ -2,7 +2,8 @@
 // Reflection descriptors for one original translation unit (10 types):
 // a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
 // header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// ReflectedObject's); each other class has its functions in a namespace of its name
+// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
+// in a namespace of its name
 // (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
 // constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
 // declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
@@ -41,7 +42,7 @@ void msapi::material::SAlpha::refl_AddAttributes(CClass* cls) {
 }
 void msapi::material::SAlpha::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(SAlpha, bEnabled), (DefaultValue, false), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eFunction", offsetof(SAlpha, eFunction), (DefaultValue, 6), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eFunction", offsetof(SAlpha, eFunction), (DefaultValue, msapi::api::types::cmpMode::ECmpMode::E_CMPMODE_GREATER), (Persistence, 1));
     DREAD_REFLECTED_FIELD(f32, "fRef", offsetof(SAlpha, fRef), (DefaultValue, 0.5f), (Persistence, 1));
 }
 bool msapi::material::SAlpha::refl_Equals(const void*, const void*) { return false; }
@@ -76,9 +77,9 @@ void msapi::material::SBlend::refl_AddAttributes(CClass* cls) {
 }
 void msapi::material::SBlend::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(SBlend, bEnabled), (DefaultValue, false), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendOp::EBlendOp", "eOp", offsetof(SBlend, eOp), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendFactor::EBlendFactor", "eSrc", offsetof(SBlend, eSrc), (DefaultValue, 1), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendFactor::EBlendFactor", "eDst", offsetof(SBlend, eDst), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendOp::EBlendOp", "eOp", offsetof(SBlend, eOp), (DefaultValue, msapi::api::types::blendOp::EBlendOp::E_BLENDOP_ADD), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendFactor::EBlendFactor", "eSrc", offsetof(SBlend, eSrc), (DefaultValue, msapi::api::types::blendFactor::EBlendFactor::E_BLENDFACTOR_ONE), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendFactor::EBlendFactor", "eDst", offsetof(SBlend, eDst), (DefaultValue, msapi::api::types::blendFactor::EBlendFactor::E_BLENDFACTOR_ZERO), (Persistence, 1));
 }
 bool msapi::material::SBlend::refl_Equals(const void*, const void*) { return false; }
 s32 msapi::material::SBlend::refl_Hash() { return -1; }
@@ -111,7 +112,7 @@ void msapi::material::SCull::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Backface Culling");
 }
 void msapi::material::SCull::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cullMode::ECullMode", "eMode", offsetof(SCull, eMode), (DefaultValue, 2), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cullMode::ECullMode", "eMode", offsetof(SCull, eMode), (DefaultValue, msapi::api::types::cullMode::ECullMode::E_CULLMODE_CW), (Persistence, 1));
 }
 bool msapi::material::SCull::refl_Equals(const void*, const void*) { return false; }
 s32 msapi::material::SCull::refl_Hash() { return -1; }
@@ -147,11 +148,11 @@ void msapi::material::SStencil::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(SStencil, bEnabled), (DefaultValue, false), (Persistence, 1));
     DREAD_REFLECTED_FIELD(u32, "uMask", offsetof(SStencil, uMask), (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
     DREAD_REFLECTED_FIELD(u32, "uRef", offsetof(SStencil, uRef), (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilFail", offsetof(SStencil, eStencilFail), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilPass", offsetof(SStencil, eStencilPass), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilDepthFail", offsetof(SStencil, eStencilDepthFail), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilDepthPass", offsetof(SStencil, eStencilDepthPass), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eStencilCmpMode", offsetof(SStencil, eStencilCmpMode), (DefaultValue, 4), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilFail", offsetof(SStencil, eStencilFail), (DefaultValue, msapi::api::types::stencilOp::EStencilOp::E_STENCILOP_KEEP), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilPass", offsetof(SStencil, eStencilPass), (DefaultValue, msapi::api::types::stencilOp::EStencilOp::E_STENCILOP_KEEP), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilDepthFail", offsetof(SStencil, eStencilDepthFail), (DefaultValue, msapi::api::types::stencilOp::EStencilOp::E_STENCILOP_KEEP), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilDepthPass", offsetof(SStencil, eStencilDepthPass), (DefaultValue, msapi::api::types::stencilOp::EStencilOp::E_STENCILOP_KEEP), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eStencilCmpMode", offsetof(SStencil, eStencilCmpMode), (DefaultValue, msapi::api::types::cmpMode::ECmpMode::E_CMPMODE_LESS), (Persistence, 1));
 }
 bool msapi::material::SStencil::refl_Equals(const void*, const void*) { return false; }
 s32 msapi::material::SStencil::refl_Hash() { return -1; }
@@ -186,7 +187,7 @@ void msapi::material::SDepth::refl_AddAttributes(CClass* cls) {
 void msapi::material::SDepth::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bTest", offsetof(SDepth, bTest), (DefaultValue, true), (Persistence, 1));
     DREAD_REFLECTED_FIELD(bool, "bWrite", offsetof(SDepth, bWrite), (DefaultValue, true), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eTestMode", offsetof(SDepth, eTestMode), (DefaultValue, 4), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eTestMode", offsetof(SDepth, eTestMode), (DefaultValue, msapi::api::types::cmpMode::ECmpMode::E_CMPMODE_LESS), (Persistence, 1));
     DREAD_REFLECTED_FIELD(bool, "bZPrepass", offsetof(SDepth, bZPrepass), (DefaultValue, true), (Persistence, 1));
 }
 bool msapi::material::SDepth::refl_Equals(const void*, const void*) { return false; }
@@ -220,7 +221,7 @@ void msapi::material::SFill::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Fill Mode");
 }
 void msapi::material::SFill::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::fillMode::EFillMode", "eFillMode", offsetof(SFill, eFillMode), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::fillMode::EFillMode", "eFillMode", offsetof(SFill, eFillMode), (DefaultValue, msapi::api::types::fillMode::EFillMode::E_FILLMODE_SOLID), (Persistence, 1));
 }
 bool msapi::material::SFill::refl_Equals(const void*, const void*) { return false; }
 s32 msapi::material::SFill::refl_Hash() { return -1; }
@@ -289,7 +290,7 @@ void msapi::material::SStage::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Surface Material Stage");
 }
 void msapi::material::SStage::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eType", offsetof(SStage, eType), (DefaultValue, 2147483647), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eType", offsetof(SStage, eType), (DefaultValue, msapi::api::shdr::EShaderType::Invalid), (Persistence, 1));
 }
 bool msapi::material::SStage::refl_Equals(const void*, const void*) { return false; }
 s32 msapi::material::SStage::refl_Hash() { return -1; }
@@ -327,12 +328,12 @@ void msapi::material::STexture::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sType", offsetof(STexture, sType), (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
     DREAD_REFLECTED_FIELD(s32, "iSlot", offsetof(STexture, iSlot), (DefaultValue, -1), (Persistence, 1));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAddress", offsetof(STexture, sAddress), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMinFilter", offsetof(STexture, eMinFilter), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMagFilter", offsetof(STexture, eMagFilter), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMipFilter", offsetof(STexture, eMipFilter), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eCompMode", offsetof(STexture, eCompMode), (DefaultValue, 1), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureAddress::ETextureAddress", "eWrapModeU", offsetof(STexture, eWrapModeU), (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureAddress::ETextureAddress", "eWrapModeV", offsetof(STexture, eWrapModeV), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMinFilter", offsetof(STexture, eMinFilter), (DefaultValue, msapi::api::types::textureFilter::ETextureFilter::E_TEXTUREFILTER_NONE), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMagFilter", offsetof(STexture, eMagFilter), (DefaultValue, msapi::api::types::textureFilter::ETextureFilter::E_TEXTUREFILTER_NONE), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMipFilter", offsetof(STexture, eMipFilter), (DefaultValue, msapi::api::types::textureFilter::ETextureFilter::E_TEXTUREFILTER_NONE), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eCompMode", offsetof(STexture, eCompMode), (DefaultValue, msapi::api::types::cmpMode::ECmpMode::E_CMPMODE_NEVER), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureAddress::ETextureAddress", "eWrapModeU", offsetof(STexture, eWrapModeU), (DefaultValue, msapi::api::types::textureAddress::ETextureAddress::E_TEXTUREADDRESS_EDGE), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureAddress::ETextureAddress", "eWrapModeV", offsetof(STexture, eWrapModeV), (DefaultValue, msapi::api::types::textureAddress::ETextureAddress::E_TEXTUREADDRESS_EDGE), (Persistence, 1));
     DREAD_REFLECTED_FIELD(u32, "uBorderColor", offsetof(STexture, uBorderColor), (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
     DREAD_REFLECTED_FIELD(f32, "fMinLod", offsetof(STexture, fMinLod), (DefaultValue, 0.0f), (Persistence, 1));
     DREAD_REFLECTED_FIELD(f32, "fLodBias", offsetof(STexture, fLodBias), (DefaultValue, 0.0f), (Persistence, 1));
@@ -373,7 +374,7 @@ void msapi::material::CMaterial::refl_AddAttributes(CClass* cls) {
 }
 void msapi::material::CMaterial::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(CMaterial, sId), (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::material::ETranslucencyType", "eType", offsetof(CMaterial, eType), (DefaultValue, 1), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::material::ETranslucencyType", "eType", offsetof(CMaterial, eType), (DefaultValue, msapi::material::ETranslucencyType::E_TRANSLUCENCY_OPAQUE), (Persistence, 1));
     DREAD_REFLECTED_FIELD(u32, "uRenderLayer", offsetof(CMaterial, uRenderLayer), (DefaultValue, 31), (Persistence, 1));
     DREAD_REFLECTED_FIELD(CStrId, "sProgramName", offsetof(CMaterial, sProgramName), (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
 }

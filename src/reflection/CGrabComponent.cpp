@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -26,7 +27,7 @@ void CGrabComponent::refl_AddAttributes(CClass*) {}
 void CGrabComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bIsInGrab_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710113f59c);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsInGrab", (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD_OF("CGrabComponent::ELinkMode", "eLinkModeAsGrabber", offsetof(CGrabComponent, eLinkModeAsGrabber), (DefaultValue, 1), (Description, "Link Node as Grabbed (DC_Grab, Usable)"));
+    DREAD_REFLECTED_FIELD_OF("CGrabComponent::ELinkMode", "eLinkModeAsGrabber", offsetof(CGrabComponent, eLinkModeAsGrabber), (DefaultValue, CGrabComponent::ELinkMode::RootToDC_Grab), (Description, "Link Node as Grabbed (DC_Grab, Usable)"));
 }
 bool CGrabComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CGrabComponent::refl_Hash() { return -1; }

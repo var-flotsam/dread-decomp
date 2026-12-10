@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -23,8 +24,8 @@ void CCharClassBoneToConstantComponent::refl_AddAttributes(CClass*) {}
 void CCharClassBoneToConstantComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CName, "sNode", offsetof(CCharClassBoneToConstantComponent, sNode), (DefaultValue, base::global::CName("")));
     DREAD_REFLECTED_FIELD(base::global::CName, "sMaterialName", offsetof(CCharClassBoneToConstantComponent, sMaterialName), (DefaultValue, base::global::CName("")));
-    DREAD_REFLECTED_FIELD_OF("engine::utils::EMaterialConstantColor", "ePropertyName", offsetof(CCharClassBoneToConstantComponent, ePropertyName), (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eStage", offsetof(CCharClassBoneToConstantComponent, eStage), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("engine::utils::EMaterialConstantColor", "ePropertyName", offsetof(CCharClassBoneToConstantComponent, ePropertyName), (DefaultValue, engine::utils::EMaterialConstantColor::MATERIAL_CONSTANT_COLOR_0));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eStage", offsetof(CCharClassBoneToConstantComponent, eStage), (DefaultValue, msapi::api::shdr::EShaderType::E_VERTEX));
 }
 bool CCharClassBoneToConstantComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassBoneToConstantComponent::refl_Hash() { return -1; }

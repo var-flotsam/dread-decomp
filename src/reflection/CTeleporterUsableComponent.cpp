@@ -4,7 +4,8 @@
 // (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
 // others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
-// virtual member (ReflectedObject's). Its descriptor constructor is CClass's (CClass::CClass<T::refl_Description>).
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -27,11 +28,11 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CTeleporterUsableComponent::refl_AddAttributes(CClass*) {}
 void CTeleporterUsableComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("ELoadingScreen", "eLoadingScreen", offsetof(CTeleporterUsableComponent, eLoadingScreen), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("ELoadingScreen", "eLoadingScreen", offsetof(CTeleporterUsableComponent, eLoadingScreen), (DefaultValue, ELoadingScreen::E_LOADINGSCREEN_GUI_2D));
     DREAD_REFLECTED_FIELD(CStrId, "sLevelName", offsetof(CTeleporterUsableComponent, sLevelName), (DefaultValue, CStrId("c10_samus", true)));
     DREAD_REFLECTED_FIELD(CStrId, "sScenarioName", offsetof(CTeleporterUsableComponent, sScenarioName), (DefaultValue, CStrId("", true)));
     DREAD_REFLECTED_FIELD(CStrId, "sTargetSpawnPoint", offsetof(CTeleporterUsableComponent, sTargetSpawnPoint), (DefaultValue, CStrId("", true)));
-    DREAD_REFLECTED_FIELD_OF("ETeleporterColorSphere", "eTeleporterColorSphere", offsetof(CTeleporterUsableComponent, eTeleporterColorSphere), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("ETeleporterColorSphere", "eTeleporterColorSphere", offsetof(CTeleporterUsableComponent, eTeleporterColorSphere), (DefaultValue, ETeleporterColorSphere::BLUE));
     CVariable* field5 = AddReflectedField(cls, CStrId("wpFrozenPlatform", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x590, -1, -1);
     field5->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
