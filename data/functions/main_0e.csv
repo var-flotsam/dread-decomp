@@ -371,7 +371,7 @@ address,size,name,name_source,subsystem,status
 0x7100e10d80,9400,fn_7100e10d80,unknown,engine/reflection?,U
 0x7100e13238,616,fn_7100e13238,unknown,engine/reflection?,O
 0x7100e134a0,4,fn_7100e134a0,unknown,engine/reflection?,O
-0x7100e134a4,660,fn_7100e134a4,unknown,engine/reflection?,M
+0x7100e134a4,660,fn_7100e134a4,unknown,engine/reflection?,U
 0x7100e13738,76,fn_7100e13738,unknown,engine/reflection?,O
 0x7100e13784,28,fn_7100e13784,unknown,engine/reflection?,O
 0x7100e137a0,204,fn_7100e137a0,unknown,engine/reflection?,O

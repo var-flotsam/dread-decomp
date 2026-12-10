@@ -1894,7 +1894,7 @@ address,size,name,name_source,subsystem,status
 0x7100767950,124,fn_7100767950,unknown,game?,O
 0x71007679cc,132,fn_71007679cc,unknown,game?,O
 0x7100767a50,336,fn_7100767a50,unknown,game?,O
-0x7100767ba0,968,fn_7100767ba0,unknown,game?,M
+0x7100767ba0,968,fn_7100767ba0,unknown,game?,U
 0x7100767f68,8,fn_7100767f68,unknown,game?,O
 0x7100767f70,28,CCameraFX_OscillationShake::refl_GetDynamicClass,reflection,game,O
 0x7100767f8c,8,CCameraFX_OscillationShake::refl_Equals,reflection,game,O

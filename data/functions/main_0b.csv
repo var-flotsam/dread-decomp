@@ -1496,7 +1496,7 @@ address,size,name,name_source,subsystem,status
 0x7100b414f8,1044,fn_7100b414f8,unknown,gui?,M
 0x7100b4190c,1360,fn_7100b4190c,unknown,gui?,O
 0x7100b41e5c,40,fn_7100b41e5c,unknown,gui?,O
-0x7100b41e84,296,fn_7100b41e84,unknown,unknown,M
+0x7100b41e84,296,fn_7100b41e84,unknown,unknown,U
 0x7100b41fac,60,fn_7100b41fac,unknown,gui?,O
 0x7100b41fe8,208,fn_7100b41fe8,unknown,game/components?,O
 0x7100b420b8,144,fn_7100b420b8,unknown,gui?,O

@@ -3504,7 +3504,7 @@ address,size,name,name_source,subsystem,status
 0x7100d7b394,212,fn_7100d7b394,unknown,unknown,O
 0x7100d7b468,164,fn_7100d7b468,unknown,unknown,O
 0x7100d7b50c,52,fn_7100d7b50c,unknown,unknown,O
-0x7100d7b540,616,fn_7100d7b540,unknown,unknown,M
+0x7100d7b540,616,fn_7100d7b540,unknown,unknown,U
 0x7100d7b7a8,52,fn_7100d7b7a8,unknown,unknown,O
 0x7100d7b7dc,104,fn_7100d7b7dc,unknown,unknown,O
 0x7100d7b844,156,fn_7100d7b844,unknown,game/ai?,O
