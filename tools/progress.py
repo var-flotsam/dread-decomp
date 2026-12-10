@@ -58,8 +58,10 @@ belongs to the current release while none of those files differs between the row
 The reads of the current release are pooled, the functions sampled and failed summed, up to and including the first
 read that failed (a read with a failing function: after it no re-read of the same release counts, so a read cannot
 be repeated until a sample passes); a `pending` row (a draw not yet recorded: tools/family_read.py) counts for
-nothing. The family passes when the one-sided 95% upper bound on its failing share (Clopper-Pearson, upper_bound) is
-at most READ_THRESHOLD; a read whose failures are not recorded bounds nothing (1). A family with no read of the
+nothing. The family passes when no counted read of the release failed (a failed read fails the family until the
+generator or its data changes: never looser than the latest read alone) and the one-sided 95% upper bound on its
+failing share (Clopper-Pearson, upper_bound) is at most READ_THRESHOLD; a read whose failures are not recorded
+bounds nothing (1). A family with no read of the
 current release keeps its latest read's state: failed, or a pass that does not count ("generator or its data
 changed since", or "not checked" when this clone cannot tell). `scope` is a path glob relative to the repository or
 a list file of globs and addresses, the latest counted read's. A failing family has a row of its own ("generated,
@@ -506,12 +508,11 @@ FAMILY_READS = ROOT / "data" / "family_reads.csv"
 # `failed`: the functions of the sample that failed the read (verdict `pass` exactly when 0); `seed`: the seed the
 # sample was drawn with, once (tools/family_read.py draw); verdict `pending` for a draw not recorded yet.
 FAMILY_COLUMNS = ["family", "scope", "generator_commit", "date", "sample_size", "verdict", "reader", "notes", "failed",
-                  "seed"]
-# A family's pooled reads pass when the one-sided upper bound on its failing share, at READ_CONFIDENCE, is at most
-# READ_THRESHOLD. The owner's decision of 2026-12-09 (R2-6) names no threshold; 15% is the least of 5%, 10% and 15%
-# that leaves every family's recorded state as it was when pooling came in (2026-12-10: reflection-declared's one read
-# of its current release, 0 failed of 20, bounds the share at 13.9%), and is the owner's to change.
-READ_THRESHOLD = 0.15
+                  "seed", "seed_from"]
+# A family's pooled reads pass when none failed and the one-sided upper bound on its failing share, at
+# READ_CONFIDENCE, is at most READ_THRESHOLD (passes). The owner set it at 10% (2026-12-10, R2-6): with no failure
+# that needs 29 functions sampled (0 of 28 bounds the share at 10.1%, 0 of 29 at 9.8%), so two clean reads of 20.
+READ_THRESHOLD = 0.10
 READ_CONFIDENCE = 0.95
 
 
@@ -842,10 +843,19 @@ def pooled(rows: list[dict]) -> dict:
             "bound": upper_bound(failed, sampled)}
 
 
+def passes(pool: dict) -> bool:
+    """Whether a release's pooled reads (pooled) pass: no counted read failed (a failed read fails the family until
+    the generator or its data changes, so pooling is never looser than the latest read alone), and the upper bound
+    on the failing share is at most READ_THRESHOLD."""
+    return (bool(pool["counted"]) and all(verdict(r) == "pass" for r in pool["counted"])
+            and pool["bound"] <= READ_THRESHOLD)
+
+
 def family_states(reads: list[dict], root: Path = ROOT, state=None) -> dict[str, dict]:
     """Per family, what its reads mean now: {family: {"row", "state", "detail", "globs", "addrs", "date", "sampled",
     "failed", "bound", "reads", "uncounted"}}. The reads of the current release (`state`, generator_state, says
-    "current") are pooled (pooled): state "passed" when the bound is at most READ_THRESHOLD, else "failed"; "row"
+    "current") are pooled (pooled): state "passed" when none of them failed and the bound is at most
+    READ_THRESHOLD (passes), else "failed"; "row"
     is the latest counted read. A family with no counted read of the current release keeps its latest recorded
     read: "failed" when that failed, else "changed" or "unchecked" (a pass that does not count). A scope is a path
     glob relative to the repository, or the path of a list file (`.txt`, `.csv`, `.lst`) with one glob or function
@@ -865,7 +875,7 @@ def family_states(reads: list[dict], root: Path = ROOT, state=None) -> dict[str,
         pool = pooled(current)
         if pool["counted"]:
             r = pool["counted"][-1]
-            st = "passed" if pool["bound"] <= READ_THRESHOLD else "failed"
+            st = "passed" if passes(pool) else "failed"
             detail = ""
         else:
             r = recorded[-1]
@@ -1057,6 +1067,8 @@ def read_state(v: dict) -> str:
         return "not read, not counted"
     if st == "passed":
         return f"read and passed ({pool_text(v)}), counted"
+    if st == "failed" and v.get("failed") == 0:   # every read passed; too few functions sampled for the bound
+        return f"read, none failed, too few sampled ({pool_text(v)}), not counted"
     if st == "failed":
         return f"read and failed ({pool_text(v)}), not counted"
     return f"read and passed ({v['date']}), not counted: {v['detail']}"

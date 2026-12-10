@@ -9,13 +9,17 @@ that skips the self-hosted check too:
 
   - every row added, or raised above its count at the merge base, is printed: scope, kind, old and new count, and
     its reason;
-  - such a row fails when it has no reason, when its reason names no classes, or when it names a class the merge
-    base's data/reloc_classes.csv does not approve (so a pull request cannot approve its own class: a change to the
-    classes table is printed, and counts from the next pull request on);
+  - such a row fails when it has no reason, when its reason names no classes or has an item that cannot be read,
+    when it names a class the merge base's data/reloc_classes.csv does not approve (so a pull request cannot approve
+    its own class: a change to the classes table is printed, and counts from the next pull request on), or when it
+    names own-table with no `own-table compared:` evidence;
   - lowered and dropped rows pass and are counted on one line;
   - the pooled `generated` row of the older form may be replaced by per-function `generated:<addr>` rows once, when
     each kind's per-function rows sum to no more than the pooled row (one line); a per-function row that rises
-    after that fails like any other.
+    after that fails like any other, and a pooled row where the merge base has none fails.
+
+This sees text only: whether a reason's classes are the function's references is what the self-hosted check.py
+verifies (its CEILING-REASON lines), and a fork's pull request skips that job, so there this is all that runs.
 
 Usage: python tools/ceiling_check.py --base origin/main      # the working tree against the merge base
        python tools/ceiling_check.py --base REF --head REF   # two commits
@@ -81,15 +85,23 @@ def compare(base: dict, head: dict, classes: dict[str, dict]) -> tuple[list[str]
             continue
         what = f"{scope} {kind} {old} -> {n}: {reason or '(no reason)'}"
         lines.append(f"raised: {what}")
-        named = rc.reason_classes(reason)
+        if scope == rc.GENERATED and not any(s == rc.GENERATED for s, _k in base):
+            failures.append(f"{scope} {kind}: a pooled generated row, which the merge base does not have (generated "
+                            "functions have a row each: generated:<addr>)")
+            continue
+        named, unread = rc.parse_reason(reason)
         if not reason:
             failures.append(f"{scope} {kind}: raised with no reason (check.py --raise-reloc-ceiling writes one)")
-        elif named is None:
+        elif named is None or not named:
             failures.append(f"{scope} {kind}: the reason names no classes (`classes: <class> <n>, ...;`)")
         else:
-            bad = [c for c in named if not classes.get(c, {}).get("approved")]
+            failures.extend(f"{scope} {kind}: {u}" for u in unread)
+            bad = [c for c in sorted(named) if not classes.get(c, {}).get("approved")]
             if bad:
                 failures.append(f"{scope} {kind}: class {', '.join(bad)} is not approved in the merge base's {CLASSES}")
+            for c in sorted(named):
+                if c in rc.COMPARED and f"{rc.COMPARED[c]}:" not in reason:
+                    failures.append(f"{scope} {kind}: class {c} with no `{rc.COMPARED[c]}: <evidence>` part")
     lowered += sum(1 for key in base if key not in head and not (split and key[0] == rc.GENERATED))
     return lines, failures, lowered
 
@@ -108,8 +120,8 @@ def main(argv: list[str] | None = None) -> int:
     base_classes, head_classes = text_at(fork, CLASSES), text_at(args.head, CLASSES)
     classes = rc.parse_classes(base_classes) if base_classes else {}
     if head_classes != base_classes:
-        print(f"note: this change changes {CLASSES}; raises here are judged by the merge base's table "
-              f"({'none' if not base_classes else len(classes)} classes): "
+        print(f"note: this change changes {CLASSES}; raises here are judged by the merge base's table ("
+              + (f"{len(classes)} classes" if base_classes else "it has none, so no class is approved") + "); here: "
               + ", ".join(f"{c} {'approved' if v['approved'] else 'not approved'}"
                           for c, v in sorted(rc.parse_classes(head_classes or "class,approved,decided,what\n").items())))
     lines, failures, lowered = compare(base, head, classes)
@@ -121,8 +133,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"CEILING  {f}")
     if failures:
         print(f"{len(failures)} problem(s): a raise needs `check.py --update --raise-reloc-ceiling <addr> --reloc-class "
-              f"<class> --raise-why <text>` by the coordinator, for classes {CLASSES} approves (docs/reference.md, "
-              "\"Decisions made\", relocation ceilings)")
+              f"<class> --raise-why <text>` (and --own-table-compared <evidence> for own-table) by the coordinator, for "
+              f"classes {CLASSES} approves (docs/reference.md, \"Decisions made\", relocation ceilings)")
         return 1
     return 0
 

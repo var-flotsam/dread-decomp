@@ -160,12 +160,50 @@ class Classify(unittest.TestCase):
         # the owner's standing approvals of 2026-12-04 and 2026-12-08, and nothing else
         self.assertEqual(approved, {"inline-static", "own-static", "own-table"})
 
+    def test_own_table_needs_the_coordinator_s_evidence(self):
+        t = Counter({"own-table": 1})
+        why = reloc_ceiling.refusals(t, [], {"own-table"}, CLASSES)
+        self.assertEqual(len(why), 1)
+        self.assertIn("check.py cannot compare", why[0])
+        self.assertIn("every entry's target is the original's", why[0])
+        self.assertIn("no other function of the original reaches it", why[0])   # the lookup table's conditions
+        self.assertEqual(reloc_ceiling.refusals(t, [], {"own-table"}, CLASSES, {"own-table": "8 targets compared"}),
+                         [])
+
     def test_reason_round_trip(self):
-        r = reloc_ceiling.raise_reason(Counter({"own-table": 1, "own-static": 2}), "someone", "2026-12-10", "#1 evidence")
-        self.assertEqual(r, "classes: own-static 2, own-table 1 (compared with the original's by hand, not by "
-                            "check.py); by: someone; on: 2026-12-10; why: #1 evidence")
+        r = reloc_ceiling.raise_reason(Counter({"own-table": 1, "own-static": 2}), "someone", "2026-12-10",
+                                       "#1 evidence", {"own-table": "8 targets compared by address"})
+        self.assertEqual(r, "classes: own-static 2, own-table 1; own-table compared: 8 targets compared by address; "
+                            "by: someone; on: 2026-12-10; why: #1 evidence")
+        self.assertEqual(reloc_ceiling.parse_reason(r), (Counter({"own-static": 2, "own-table": 1}), []))
         self.assertEqual(reloc_ceiling.reason_classes(r), ["own-static", "own-table"])
         self.assertIsNone(reloc_ceiling.reason_classes("raised in #1125"))
+        self.assertEqual(reloc_ceiling.with_classes(r, Counter({"own-static": 1, "own-table": 1})),
+                         r.replace("own-static 2", "own-static 1"))
+
+    def test_an_unreadable_item_is_never_ignored(self):
+        for reason, why in (("classes: own-static 2, own-static-ish; by: a", "cannot read 'own-static-ish'"),
+                            ("classes: own-static 2 (by hand); by: a", "cannot read"),
+                            ("classes: own-stat 2; by: a", "'own-stat' is not a class"),
+                            ("classes: own-static 1, own-static 1; by: a", "named twice"),
+                            ("classes: own-static 0; by: a", "cannot read")):
+            _found, problems = reloc_ceiling.parse_reason(reason)
+            self.assertTrue(any(why in p for p in problems), (reason, problems))
+            self.assertIsNone(reloc_ceiling.reason_classes(reason))
+
+    def test_reason_problems(self):
+        r = "classes: own-static 2; by: a; on: b; why: c"
+        self.assertEqual(reloc_ceiling.reason_problems(r, Counter({"own-static": 2}), CLASSES), [])
+        self.assertIn("the references are now own-static 3",
+                      reloc_ceiling.reason_problems(r, Counter({"own-static": 3}), CLASSES)[0])
+        self.assertIn("now own-static 2, template-call 1",
+                      reloc_ceiling.reason_problems(r, Counter({"own-static": 2, "template-call": 1}), CLASSES)[0])
+        self.assertIn("not approved", reloc_ceiling.reason_problems(
+            "classes: other 1; by: a; on: b; why: c", Counter({"other": 1}), CLASSES)[0])
+        self.assertIn("own-table compared", reloc_ceiling.reason_problems(
+            "classes: own-table 1; by: a; on: b; why: c", Counter({"own-table": 1}), CLASSES)[0])
+        self.assertIn("names no classes", reloc_ceiling.reason_problems("raised in #1", Counter(), CLASSES)[0])
+        self.assertEqual(reloc_ceiling.reason_problems("", Counter({"other": 4}), CLASSES), [])   # no reason: older
 
 
 class CeilingCheck(unittest.TestCase):
@@ -190,9 +228,25 @@ class CeilingCheck(unittest.TestCase):
         self.assertIn("raised: 0x7100001000 unresolved 0 -> 2: classes: own-static 2", lines[0])
         # a pull request cannot approve its own class: with no classes table at the base, nothing is approved
         self.assertIn("not approved", ceiling_check.compare(base, good, {})[1][0])
-        # a reason with no classes fails
+        # a reason with no classes fails, and so does one with an item it cannot read
         self.assertIn("names no classes", ceiling_check.compare(base, self.rows(
             f"{FN},unresolved,2,raised in a pull request\n"), CLASSES)[1][0])
+        self.assertIn("cannot read", ceiling_check.compare(base, self.rows(
+            f"{FN},unresolved,2,\"classes: own-static 2, a jump table; by: a; on: b; why: c\"\n"), CLASSES)[1][0])
+        # own-table needs its evidence
+        self.assertIn("own-table compared", ceiling_check.compare(base, self.rows(
+            f"{FN},section,1,\"classes: own-table 1; by: a; on: b; why: c\"\n"), CLASSES)[1][0])
+        self.assertEqual(ceiling_check.compare(base, self.rows(
+            f"{FN},section,1,\"classes: own-table 1; own-table compared: 4 targets; by: a; on: b; why: c\"\n"),
+            CLASSES)[1], [])
+
+    def test_a_pooled_row_the_base_does_not_have_fails(self):
+        base = self.rows(f"{G1},unresolved,6,\n")
+        fails = ceiling_check.compare(base, self.rows(
+            f"{G1},unresolved,6,\ngenerated,unresolved,3,\"classes: own-static 3; by: a; on: b; why: c\"\n"),
+            CLASSES)[1]
+        self.assertEqual(len(fails), 1)
+        self.assertIn("a pooled generated row, which the merge base does not have", fails[0])
 
     def test_lowered_rows_pass_in_silence(self):
         base = self.rows(f"{FN},unresolved,3,\n0x7100002000,section,1,\n")
@@ -242,19 +296,20 @@ class MadeUpCallee(unittest.TestCase):
         self.assertEqual((dict(rep.unchecked), rep.unresolved), ({"unresolved": 1}, [("_Z9MadeUpFnv", "call")]))
 
     def run_ratchet(self, ceiling: dict, update: bool, raise_scopes=None, classes=None, named=None,
-                    found: Counter | None = None, problems=None):
+                    found: Counter | None = None, problems=None, reasons=None, compared=None):
         rep = self.report()
         unchecked = Counter({(FN, k): n for k, n in rep.unchecked.items()})
         unresolved_of = {FN: [f"{use} MadeUpFn" for _, use in rep.unresolved]}
         args = argparse.Namespace(update=update, raise_reloc_ceiling=raise_scopes, version="2.1.0",
-                                  reloc_class=named, raise_why="#1 evidence", raised_by="coordinator")
+                                  reloc_class=named, raise_why="#1 evidence", raised_by="coordinator",
+                                  own_table_compared=compared)
         classes_of = {FN: (found if found is not None else Counter({"other": 1}), problems or [])}
         out = io.StringIO()
         with tempfile.TemporaryDirectory() as d:
             path, table = Path(d) / "reloc_ceiling.csv", Path(d) / "reloc_classes.csv"
-            reloc_ceiling.write(ceiling, path)
+            reloc_ceiling.write(ceiling, path, reasons=reasons)
             table.write_text(classes or ("class,approved,decided,what\nown-static,yes,2026-12-08,b\n"
-                                         "other,no,,g\n"), encoding="utf-8")
+                                         "own-table,yes,2026-12-04,c\nother,no,,g\n"), encoding="utf-8")
             with mock.patch.object(reloc_ceiling, "PATH", path), \
                     mock.patch.object(reloc_ceiling, "CLASSES_PATH", table), contextlib.redirect_stdout(out):
                 rises = check.unchecked_ratchet(unchecked, unresolved_of, {FN: ("O", "fn_7100001000", 1.0)}, args,
@@ -304,6 +359,54 @@ class MadeUpCallee(unittest.TestCase):
             self.assertEqual((rises, written), ([(FN, "unresolved", 1, 0)], {}), why)
             self.assertIn("REFUSED  0x7100001000  fn_7100001000: its ceiling is not raised: ", out)
             self.assertIn(why, out)
+
+    def test_own_table_is_refused_without_evidence_and_records_it(self):
+        own = Counter({"own-table": 1})
+        # the listing prints the manual conditions, not a ready-made command
+        _r, out, _w, _ = self.run_ratchet({}, update=False, found=own)
+        self.assertIn("  0x7100001000: own-table 1; not allowed: ", out)
+        self.assertIn("every entry's target is the original's", out)
+        self.assertNotIn("--raise-reloc-ceiling 0x7100001000", out)
+        rises, out, written, _ = self.run_ratchet({}, update=True, raise_scopes=[FN], named=["own-table"], found=own)
+        self.assertEqual((rises, written), ([(FN, "unresolved", 1, 0)], {}))
+        self.assertIn("REFUSED", out)
+        rises, out, written, rows = self.run_ratchet({}, update=True, raise_scopes=[FN], named=["own-table"],
+                                                     found=own, compared="the 6 targets match the original's")
+        self.assertEqual((rises, written), ([], {(FN, "unresolved"): 1}))
+        self.assertIn("own-table compared: the 6 targets match the original's; by: coordinator",
+                      rows[(FN, "unresolved")][1])
+
+    def test_a_committed_reason_must_match_the_references_now(self):
+        ok = {(FN, "unresolved"): "classes: own-static 1; by: a; on: b; why: c"}
+        rises, out, _w, _ = self.run_ratchet({(FN, "unresolved"): 1}, update=False, found=Counter({"own-static": 1}),
+                                             reasons=ok)
+        self.assertEqual(rises, [])
+        self.assertNotIn("CEILING-REASON", out)
+        # the references are now of another class: fails, update or not
+        for update in (False, True):
+            rises, out, _w, rows = self.run_ratchet({(FN, "unresolved"): 1}, update=update,
+                                                    found=Counter({"template-call": 1}), reasons=ok)
+            self.assertEqual(rises, [(FN, "reason of unresolved", 0, 0)])
+            self.assertIn("CEILING-REASON  0x7100001000  unresolved: the reason says own-static 1; the references "
+                          "are now template-call 1", out)
+        # an unapproved class or an item it cannot read fails
+        for reason, why in (("classes: other 1; by: a; on: b; why: c", "not approved"),
+                            ("classes: own-static 1, by hand; by: a", "cannot read")):
+            rises, out, _w, _ = self.run_ratchet({(FN, "unresolved"): 1}, update=False, found=Counter({"other": 1}),
+                                                 reasons={(FN, "unresolved"): reason})
+            self.assertEqual(len(rises), 1, reason)
+            self.assertIn(why, out)
+
+    def test_a_fall_rewrites_the_classes_under_update(self):
+        reasons = {(FN, "unresolved"): "classes: own-static 3; by: a; on: b; why: c"}
+        rises, out, written, rows = self.run_ratchet({(FN, "unresolved"): 3}, update=True,
+                                                     found=Counter({"own-static": 1}), reasons=reasons)
+        self.assertEqual(rises, [])
+        self.assertEqual(rows[(FN, "unresolved")], (1, "classes: own-static 1; by: a; on: b; why: c"))
+        # without --update the stale reason fails (the self-hosted check also fails the stale file)
+        rises, out, _w, _ = self.run_ratchet({(FN, "unresolved"): 3}, update=False,
+                                             found=Counter({"own-static": 1}), reasons=reasons)
+        self.assertEqual(rises, [(FN, "reason of unresolved", 0, 0)])
 
     def test_the_split_of_the_pool_writes_no_reasons(self):
         unchecked = Counter({(G1, "unresolved"): 6, (G2, "unresolved"): 4})

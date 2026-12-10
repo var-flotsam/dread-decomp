@@ -696,7 +696,7 @@ python tools/refl_families.py --sample reflection-declared --seed N [--count 20]
 Draw, record and check the sampled reads of generated families (data/family_reads.csv).
 
 ```sh
-python tools/family_read.py draw reflection-declared [--count 20] [--version 2.1.0] [--json PATH]
+python tools/family_read.py draw reflection-declared [--count 20 | --count N --size-why "..."] [--json PATH]
 python tools/family_read.py record reflection-declared --failed 0 --reader "independent subagent" --notes "..."
 python tools/family_read.py check
 python tools/family_read.py status

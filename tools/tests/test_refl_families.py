@@ -844,7 +844,8 @@ class Counted(unittest.TestCase):
         self.assertEqual(n["generated"]["reflection"]["clean"]["functions"], 0)
 
     def test_a_sub_family_s_passing_read_counts_its_functions_only(self):
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,20,pass,reader,"])
+        # one read of 40 with none failed bounds the share at 7.2%, under the owner's 10%
+        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,"])
         self.assertEqual(n["read_passed"], {"functions": 4, "bytes": 32})
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "passed")
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-open"]["state"], "not read")
@@ -859,7 +860,7 @@ class Counted(unittest.TestCase):
             self.assertEqual(n["read_failed"], {})
             self.assertEqual(n["read_stale"], {})
         # and it does not take a later sub-family read's place, nor the other way round
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,20,pass,reader,",
+        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,",
                          "reflection,src/reflection/*.cpp,abc,2026-11-30,20,fail,reader,"])
         self.assertEqual(n["read_passed"]["functions"], 4)
 
@@ -869,13 +870,13 @@ class Counted(unittest.TestCase):
         self.assertEqual(n["read_passed"]["functions"], 0)
         self.assertEqual(n["read_failed"]["reflection-declared"]["functions"], 4)
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "failed")
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,20,pass,reader,"], CHANGED)
+        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,"], CHANGED)
         self.assertEqual(n["read_passed"]["functions"], 0)
         self.assertEqual(n["read_stale"]["reflection-declared"]["functions"], 4)
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "changed")
 
     def test_the_table_has_a_row_per_sub_family_with_its_read(self):
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,20,pass,reader,",
+        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,",
                          "reflection-open,src/reflection/*.cpp,abc,2026-11-29,20,fail,reader,",
                          "reflection,src/reflection/*.cpp,abc,2026-11-24,20,fail,reader,"])
         q = {k: {"functions": 0, "bytes": 0} for k in progress.QUALITIES}
@@ -884,12 +885,12 @@ class Counted(unittest.TestCase):
             progress.print_names(n, q, {"bytes": 800, "functions": 100})
         text = out.getvalue()
         self.assertIn("sub-family `reflection-declared` (class declared to its source, no function registration, no "
-                      "placeholder in reach; matching): read and passed (1 read, last 2026-11-29: 0 of 20 failed; "
-                      "one-sided 95% upper bound (Clopper-Pearson) 13.9%, passing at most 15%), counted | 4 | "
+                      "placeholder in reach; matching): read and passed (1 read, last 2026-11-29: 0 of 40 failed; "
+                      "one-sided 95% upper bound (Clopper-Pearson) 7.2%, passing at most 10%), counted | 4 | "
                       "0.00 MB | 4.00% |", text)
         self.assertIn("sub-family `reflection-open`", text)
         self.assertIn("read and failed (1 read, last 2026-11-29: an unrecorded number of 20 failed; one-sided 95% "
-                      "upper bound (Clopper-Pearson) 100.0%, passing at most 15%), not counted | 13 |", text)
+                      "upper bound (Clopper-Pearson) 100.0%, passing at most 10%), not counted | 13 |", text)
         self.assertIn("matching): not read, not counted | 3 |", text)
         self.assertNotIn("Generated `src/reflection/`, clean, not yet read", text)
         self.assertNotIn("Generated, read and failed: `reflection", text)   # each is in its sub-family's row

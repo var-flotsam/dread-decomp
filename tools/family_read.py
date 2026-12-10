@@ -8,23 +8,35 @@ family are counted all together per generator release, with an upper bound on th
 generator or its data changes; and each read's seed is drawn once, so a read cannot be repeated until it passes.
 Before this tool the rows were added by hand, seed and all. Now:
 
-  draw FAMILY     draws a seed (from the operating system, once), samples the family with it as
+  draw FAMILY     derives the seed from committed state (derive_seed: the first 8 bytes of the SHA-256 of the
+                  family, the release (the blobs of its generator and data files at HEAD), the commit origin/main
+                  names at the draw, and the number of earlier rows of the family), samples the family with it as
                   `tools/refl_families.py --sample FAMILY --seed SEED` does, prints the sample, and appends a row
-                  with verdict `pending` (the release's commit, the date, the sample size, the seed). It refuses
-                  when the generator's or its data's files differ from HEAD (the release would not be the one
-                  recorded), when a draw of the same family and release is still pending (record it first), and
-                  when a read of the same release has failed (no re-read counts: change the generator or its data).
+                  with verdict `pending` (the release's commit, the date, the sample size, the seed and in
+                  `seed_from` the origin/main commit). Discarding the working tree and drawing again gives the
+                  same seed. It refuses when the generator's or its data's files differ from HEAD (the release
+                  would not be the one recorded), when a draw of the same family and release is still pending
+                  (record it first), when a read of the same release has failed (no re-read counts: change the
+                  generator or its data), and a sample size other than STANDARD_SIZE without --size-why.
   record FAMILY   fills the pending row in: the functions that failed (`--failed N`: verdict `pass` exactly when 0),
                   the reader and a note. The only way a pending row becomes a read.
-  check           the file on its own: the columns, verdicts pass/fail/pending, a `failed` count no larger than the
-                  sample and agreeing with the verdict, a pending row with a seed and no count, at most one pending
-                  row per family, no seed used twice by one family (policy job; no game data).
+  check           the file: the columns, verdicts pass/fail/pending, a `failed` count no larger than the sample and
+                  agreeing with the verdict, a pending row with a seed and no count, at most one pending row per
+                  family, no seed used twice by one family, dates that never decrease in file order, a sample size of
+                  STANDARD_SIZE unless the notes say why (`sample size N because ...`), and for every row after the
+                  first LEGACY_ROWS (the rows written by hand before this tool) a seed that derive_seed gives again
+                  from its row (policy job, which has the whole history; no game data).
   status          each family's pooled reads of the current release, its bound and state (no game data).
+
+What this enforces and what it does not: a seed cannot be re-drawn for the same family, release, origin/main commit
+and position in the file, and `check` fails a row whose seed is not the derived one. A session can still choose the
+commit it draws on (draw again after origin/main moves, or after another row is added), and committing the pending row
+before the sample is read is the convention, not enforced: a draw discarded before it is committed leaves no trace.
 
 The sub-families of src/reflection/ (tools/refl_families.py) are the families this draws for; a family read whole
 has no sampler here.
 
-Usage: python tools/family_read.py draw reflection-declared [--count 20] [--version 2.1.0] [--json PATH]
+Usage: python tools/family_read.py draw reflection-declared [--count 20 | --count N --size-why "..."] [--json PATH]
        python tools/family_read.py record reflection-declared --failed 0 --reader "independent subagent" --notes "..."
        python tools/family_read.py check
        python tools/family_read.py status
@@ -35,9 +47,10 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime
+import hashlib
 import io
 import json
-import secrets
+import re
 import sys
 from pathlib import Path
 
@@ -48,6 +61,52 @@ import progress  # noqa: E402
 
 SCOPE = "src/reflection/*.cpp"   # the scope of a sub-family's row (the rule, not the glob, decides membership)
 VERDICTS = ("pass", "fail", "pending")
+STANDARD_SIZE = 20   # CLAUDE.md: 20 random functions a read
+# The boundary of the derived seeds, explicit: the first LEGACY_ROWS rows of data/family_reads.csv were written by hand
+# before tools/family_read.py (2026-11-23 to 2026-12-09); their seeds are what each reader recorded and `check`
+# does not recompute them. Every row after them was drawn by `draw` and must carry the seed derive_seed gives.
+LEGACY_ROWS = 18
+SIZE_WHY = re.compile(r"sample size (\d+) because \S")
+
+
+def release_id(commit: str, paths: list[str], git) -> str | None:
+    """The release a read is about, as text: each release path and its blob at `commit` (`missing` when the path is
+    not there). None when git cannot name the commit."""
+    out = []
+    for p in paths:
+        code, blob = git("rev-parse", f"{commit}:{p}")
+        if code != 0:
+            code2, _ = git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
+            if code2 != 0:
+                return None
+            blob = "missing"
+        out.append(f"{p}:{blob.strip()}")
+    return "\n".join(out)
+
+
+def derive_seed(family: str, release: str, base: str, prior: int) -> int:
+    """The seed of a draw: the first 8 bytes (big-endian) of the SHA-256 of the family, the release (release_id),
+    the origin/main commit at the draw and the number of earlier rows of the family in the file."""
+    text = f"{family}\n{release}\n{base}\n{prior}"
+    return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "big")
+
+
+def seed_problem(r: dict, prior: int, git) -> str | None:
+    """Why a drawn row's seed is not the derived one (None when it is)."""
+    base = (r.get("seed_from") or "").strip()
+    commit = (r.get("generator_commit") or "").strip()
+    if not base:
+        return "no seed_from: a row after the hand-written ones is drawn by tools/family_read.py draw"
+    release = release_id(commit, progress.release_paths(r), git)
+    if release is None:
+        return f"git cannot name its generator_commit {commit!r} (a full clone is needed to check the seed)"
+    code, full = git("rev-parse", "--verify", "--quiet", f"{base}^{{commit}}")
+    if code != 0:
+        return f"git cannot name its seed_from {base!r}"
+    want = derive_seed(r["family"].strip(), release, full.strip(), prior)
+    if (r.get("seed") or "").strip() != str(want):
+        return f"seed {r.get('seed')!r} is not the one derived from its row ({want}): a seed is drawn once, by draw"
+    return None
 
 
 def parse(line: str) -> dict:
@@ -67,17 +126,35 @@ def lines_of(path: Path) -> list[str]:
     return path.read_text(encoding="utf-8").splitlines()
 
 
-def problems(path: Path) -> list[str]:
-    """What is wrong with the file on its own (the `check` command)."""
+def problems(path: Path, git=None, legacy: int = LEGACY_ROWS) -> list[str]:
+    """What is wrong with the file (the `check` command); `git` stands in for progress._git in tests."""
+    git = git or progress._git
     lines = lines_of(path)
     if not lines or lines[0] != ",".join(progress.FAMILY_COLUMNS):
         return [f"{path.name}: the header is not {','.join(progress.FAMILY_COLUMNS)}"]
-    out, pending, seeds = [], {}, {}
+    out, pending, seeds, prior, last_date, index = [], {}, {}, {}, "", 0
     for n, line in enumerate(lines[1:], 2):
         if not line.strip():
             continue
         r = parse(line)
+        index += 1
         where = f"{path.name}:{n} ({r['family']}, {r['date']})"
+        before = prior.get(r["family"].strip(), 0)
+        prior[r["family"].strip()] = before + 1
+        date = r["date"].strip()
+        if date < last_date:
+            out.append(f"{where}: its date is earlier than the row above's {last_date} (rows are appended in order)")
+        last_date = max(last_date, date)
+        size_text = r["sample_size"].strip()
+        if size_text.isdigit() and int(size_text) != STANDARD_SIZE:
+            why = SIZE_WHY.search(r["notes"] or "")
+            if not why or why.group(1) != size_text:
+                out.append(f"{where}: a sample of {size_text}, not {STANDARD_SIZE}, and the notes do not say why "
+                           f"(`sample size {size_text} because ...`)")
+        if index > legacy:
+            why = seed_problem(r, before, git)
+            if why:
+                out.append(f"{where}: {why}")
         v = progress.verdict(r)
         size = r["sample_size"].strip()
         failed = r["failed"].strip()
@@ -132,14 +209,16 @@ def sample(family: str, seed: int, count: int, version: str) -> tuple[list[tuple
 
 
 def draw(family: str, path: Path, count: int, version: str, git=None, state=None, sampler=sample,
-         today: str | None = None, seed: int | None = None) -> tuple[dict, list]:
+         today: str | None = None, size_why: str = "", base_ref: str = "origin/main") -> tuple[dict, list]:
     """Append a pending row for a new read of `family` and return (row, sample); SystemExit with the reason when
-    a draw is refused (the module docstring). `git`, `state`, `sampler`, `today` and `seed` stand in for the real
-    ones in tests."""
+    a draw is refused (the module docstring). `git`, `state`, `sampler` and `today` stand in for the real ones in
+    tests. The seed is derive_seed's, never given."""
     git = git or progress._git
     state = state or (lambda r: progress.generator_state(r, git=git))
     if family not in subfamilies():
         raise SystemExit(f"{family} is not a family this tool draws for: {', '.join(sorted(subfamilies()))}")
+    if count != STANDARD_SIZE and not size_why.strip():
+        raise SystemExit(f"a sample of {count}, not {STANDARD_SIZE}, needs --size-why (written into the notes)")
     template = {"family": family, "scope": SCOPE}
     paths = progress.release_paths(template)
     code, _ = git("diff", "--quiet", "HEAD", "--", *paths)
@@ -159,15 +238,24 @@ def draw(family: str, path: Path, count: int, version: str, git=None, state=None
     if any(progress.verdict(r) == "fail" for r in pool["counted"]):
         raise SystemExit(f"a read of {family} for this release failed: no re-read counts until the generator or its "
                          f"data changes (owner, 2026-12-09); files: {', '.join(paths)}")
-    seed = seed if seed is not None else secrets.randbelow(10 ** 10)
+    code, base = git("rev-parse", "--verify", "--quiet", f"{base_ref}^{{commit}}")
+    if code != 0 or not base.strip():
+        raise SystemExit(f"git could not name {base_ref}: fetch it first (the seed is derived from it)")
+    release = release_id(head, paths, git)
+    if release is None:
+        raise SystemExit("git could not name HEAD's release files")
+    seed = derive_seed(family, release, base.strip(), sum(1 for r in rows if r["family"].strip() == family))
     picked, population = sampler(family, seed, count, version)
     if not picked:
         raise SystemExit(f"{family} has no functions in check.py's cache for {version}: run check.py first")
+    notes = (f"drawn by tools/family_read.py: random.Random({seed}).sample over the {population} functions "
+             f"tools/refl_families.py puts in {family}, sorted by address")
+    if len(picked) != STANDARD_SIZE:
+        notes += f"; sample size {len(picked)} because " + (
+            size_why.strip() if count != STANDARD_SIZE else f"the family has only {population} functions")
     row = {"family": family, "scope": SCOPE, "generator_commit": head, "date": today or datetime.date.today().isoformat(),
-           "sample_size": str(len(picked)), "verdict": "pending", "reader": "",
-           "notes": f"drawn by tools/family_read.py: random.Random({seed}).sample over the {population} functions "
-                    f"tools/refl_families.py puts in {family}, sorted by address",
-           "failed": "", "seed": str(seed)}
+           "sample_size": str(len(picked)), "verdict": "pending", "reader": "", "notes": notes,
+           "failed": "", "seed": str(seed), "seed_from": base.strip()}
     text = path.read_text(encoding="utf-8")
     path.write_text(text + ("" if text.endswith("\n") else "\n") + serialize(row) + "\n", encoding="utf-8")
     return row, picked
@@ -199,7 +287,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="command", required=True)
     d = sub.add_parser("draw", help="draw a seed once, print the sample, append a pending row")
     d.add_argument("family")
-    d.add_argument("--count", type=int, default=20)
+    d.add_argument("--count", type=int, default=STANDARD_SIZE)
+    d.add_argument("--size-why", default="", help=f"why a sample of other than {STANDARD_SIZE} (into the notes)")
     d.add_argument("--version", default="2.1.0")
     d.add_argument("--json", type=Path, help="also write the sample here")
     r = sub.add_parser("record", help="fill in the pending row of a family")
@@ -227,9 +316,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"history (a directory read as sub-families): {', '.join(history)}")
         return 0
     if args.command == "draw":
-        row, picked = draw(args.family, path, args.count, args.version)
-        print(f"drew seed {row['seed']} for {args.family} at {row['generator_commit']}: {len(picked)} functions "
-              f"({row['notes']}); recorded as pending in {path.relative_to(ROOT).as_posix()}")
+        row, picked = draw(args.family, path, args.count, args.version, size_why=args.size_why)
+        print(f"drew seed {row['seed']} for {args.family} at {row['generator_commit']} (derived with origin/main at "
+              f"{row['seed_from'][:12]}): {len(picked)} functions "
+              f"({row['notes']}); recorded as pending in {path.relative_to(ROOT).as_posix()}: commit that row before "
+              "the sample is read")
         for f, a, n in picked:
             print(f"{f}\t{a:#x}\t{n}")
         if args.json:

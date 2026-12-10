@@ -75,9 +75,13 @@ name that resolves to its address. --update lowers a ceiling when its count fall
 --raise-reloc-ceiling <addr> --reloc-class <class>[,...] --raise-why <text> does (the coordinator, never a worker;
 owner, 2026-12-04 and 2026-12-08), only when every unchecked reference of the function falls in a class
 data/reloc_classes.csv approves and --reloc-class names, and every per-site check it can make passes
-(reloc_ceiling.classify): otherwise it prints `REFUSED  <addr>  <name>: <why>`, raises nothing for that function,
-and fails the run. A raised row records the classes, who (git's user.name), the date and the why in its `reason`
-column; tools/ceiling_check.py prints every raise in the policy job.
+(reloc_ceiling.classify); an own-table reference also needs --own-table-compared <evidence> (check.py cannot compare
+a table with the original's): otherwise it prints `REFUSED  <addr>  <name>: <why>`, raises nothing for that function,
+and fails the run. A raised row records the classes, any evidence, who (git's user.name), the date and the why in
+its `reason` column. Every run then checks each row's reason against what classify finds for the function now:
+`CEILING-REASON  <scope>  <kind>: <why>` fails a reason with an item it cannot read, an unapproved class, or other
+classes or counts (--update rewrites the classes of a row whose references only fell). tools/ceiling_check.py prints
+every raise in the policy job.
 Each mismatch prints one
 line, `RELOC  <addr>  <symbol> -> original <target>  +<offset>  <kind>  <source>`, and
 the function is demoted from O to W (m/M when annotated), so a RELOC line on a
@@ -991,11 +995,33 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
                               if reloc_ceiling.is_generated(s) and s in raise_scopes), Counter())
                          if scope == reloc_ceiling.GENERATED else classes_of.get(scope, (Counter(),))[0])
                 reasons[key] = reloc_ceiling.raise_reason(found, raised_by(args), time.strftime("%Y-%m-%d"),
-                                                          getattr(args, "raise_why", None) or "")
+                                                          getattr(args, "raise_why", None) or "", compared_of(args))
+        # a row whose references fell keeps its reason with the classes it has left (never one it gains)
+        for key, reason in list(reasons.items()):
+            named, _p = reloc_ceiling.parse_reason(reason)
+            if key[0] in classes_of and named is not None:
+                found = classes_of[key[0]][0]
+                if +found != named and all(n <= named.get(c, 0) for c, n in found.items()) and +found:
+                    reasons[key] = reloc_ceiling.with_classes(reason, found)
         if ceiling != committed or reasons != {k: r for k, (_n, r) in rows.items() if r}:
             reloc_ceiling.write(ceiling, reasons=reasons)
     elif args.update:
         print("unchecked relocations: a source failed to compile, so data/reloc_ceiling.csv is left as it was")
+    # every row's reason against what the references are now (classify) and data/reloc_classes.csv
+    reason_failures = []
+    if not failed:
+        table = reloc_ceiling.read_classes()
+        for key in sorted(ceiling, key=reloc_ceiling._order):
+            reason = reasons.get(key, "")
+            if not reason or key[0] not in classes_of:
+                continue
+            for why in reloc_ceiling.reason_problems(reason, classes_of[key[0]][0], table):
+                print(f"CEILING-REASON  {key[0]}  {key[1]}: {why}")
+                reason_failures.append((key[0], f"reason of {key[1]}", 0, 0))
+        if reason_failures:
+            print(f"{len(reason_failures)} reason(s) of data/reloc_ceiling.csv do not hold: a raised row's classes "
+                  "must be what check.py finds for the function now, each approved; raise it again "
+                  "(--raise-reloc-ceiling) or give its targets names")
 
     def total(counts: dict, generated: bool) -> Counter:
         c = Counter()
@@ -1031,7 +1057,8 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
               "not verify itself is allowed only by the coordinator raising that one function's ceiling, and only "
               "for the classes data/reloc_classes.csv approves (the owner's standing approvals of 2026-12-04 and "
               "2026-12-08), with each reference's evidence in the pull request. The classes of each function's "
-              "unchecked references, and the command when every class is approved:")
+              "unchecked references, what a person must compare for a class check.py cannot, and the command only "
+              "when every class is approved and checked by check.py:")
         table = reloc_ceiling.read_classes()
         for scope in sorted({s for s, _k, _n, _c in rises if not reloc_ceiling.is_generated(s)},
                             key=lambda s: int(s, 16)):
@@ -1049,7 +1076,7 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
               "them; commit the file")
     elif args.update and ceiling != committed:
         print("data/reloc_ceiling.csv written")
-    return rises
+    return rises + reason_failures
 
 
 def scope_address(scope: str) -> str:
@@ -1067,6 +1094,12 @@ def raised_by(args: argparse.Namespace) -> str:
                               check=False).stdout.strip() or "unknown"
     except OSError:
         return "unknown"
+
+
+def compared_of(args: argparse.Namespace) -> dict[str, str]:
+    """The coordinator's evidence for the classes check.py cannot compare (reloc_ceiling.COMPARED): class -> text."""
+    text = (getattr(args, "own_table_compared", None) or "").strip()
+    return {reloc_ceiling.OWN_TABLE: text} if text else {}
 
 
 def raise_allowed(current: dict, committed: dict, classes_of: dict[str, tuple[Counter, list[str]]],
@@ -1088,7 +1121,7 @@ def raise_allowed(current: dict, committed: dict, classes_of: dict[str, tuple[Co
     allowed, refused = set(), []
     for scope in sorted(targets):
         found, problems = classes_of.get(scope, (Counter(), []))
-        why = reloc_ceiling.refusals(found, problems, named, table)
+        why = reloc_ceiling.refusals(found, problems, named, table, compared_of(args))
         if not found:
             why = why or ["its references were not sorted (no matching definition in this run)"]
         if why:
@@ -1241,6 +1274,10 @@ def main() -> int:
                     help="with --raise-reloc-ceiling: why, written into each raised row's reason (the pull request, "
                          "the evidence)")
     ap.add_argument("--raised-by", metavar="NAME", help="with --raise-reloc-ceiling: who (default: git's user.name)")
+    ap.add_argument("--own-table-compared", metavar="EVIDENCE",
+                    help="with --raise-reloc-ceiling and --reloc-class own-table: what the coordinator compared (each "
+                         "jump table target against the original's), written into the reason; an own-table raise is "
+                         "refused without it")
     args = ap.parse_args()
     if not args.compile_only and not args.version:
         ap.error("--version is required unless --compile-only")
@@ -1248,8 +1285,10 @@ def main() -> int:
         ap.error("--raise-reloc-ceiling needs --update")
     if args.raise_reloc_ceiling and not (args.reloc_class and (args.raise_why or "").strip()):
         ap.error("--raise-reloc-ceiling needs --reloc-class (the classes it allows) and --raise-why (the reason)")
-    if (args.reloc_class or args.raise_why or args.raised_by) and not args.raise_reloc_ceiling:
-        ap.error("--reloc-class, --raise-why and --raised-by go with --raise-reloc-ceiling")
+    if (args.reloc_class or args.raise_why or args.raised_by or args.own_table_compared) and not args.raise_reloc_ceiling:
+        ap.error("--reloc-class, --raise-why, --raised-by and --own-table-compared go with --raise-reloc-ceiling")
+    if ";" in (args.own_table_compared or "") or ";" in (args.raised_by or ""):
+        ap.error("--own-table-compared and --raised-by may not contain `;` (it separates the reason's parts)")
     try:
         with runlock.RunLock(cache_dir(args.version or "compile-only"), "check.py", wait=max(0.0, args.wait) * 60,
                              worktree=ROOT):

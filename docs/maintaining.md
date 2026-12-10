@@ -196,8 +196,11 @@ runs when the changed paths match `FNLIST_PATHS` (exactly the generator's inputs
 move one into or out of `L`, only together with a change to a generator input when the self-hosted job regenerates
 the list for it (`--regenerated`, which the job passes for a pull request from this repository only; since
 2026-12-10, the second review's R2-5), or with a row per address that it adds to `data/function_list_changes.csv`
-(`address,change,reason`; for a change no tracked file records, such as a new Ghidra export: the recon and Ghidra
-scripts write untracked files, so a change to one waives nothing). A fork's pull request that changes the list is
+(`address,change,reason`; for a change no tracked file records, such as a new Ghidra export: the Ghidra scripts and
+the recon scripts the generator does not load write untracked files, so a change to one waives nothing, while
+`tools/recon/image.py` and `tools/recon/reflection.py`, which it loads, are generator inputs). With `--regenerated`, a
+change to any generator input (now including `data/names.csv` and `data/tu_map.csv`) waives every address, size and
+`L` change in the list; what backs it is the self-hosted job's regeneration, which fails a row that differs. A fork's pull request that changes the list is
 compared by hand: `python tools/fnlist_check.py --version 2.1.0 --derived` on its branch. `test_decomp_paths.py`
 fails when `GENERATOR_INPUTS` or `FNLIST_PATHS` differs from the generator's derived inputs, so the two lists stay
 one. A status letter other than the six fails too.

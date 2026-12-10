@@ -24,9 +24,12 @@ rows that fall to 0. It never raises one: `--update --raise-reloc-ceiling <scope
 --raise-why <text>` does, for the scopes named, and only when every unchecked reference of the scope falls in a
 class data/reloc_classes.csv approves (the owner's standing approvals, docs/reference.md, "Decisions made",
 2026-12-04 and 2026-12-08), each named in --reloc-class, and each passes the per-site checks check.py can make
-(classify). It writes the reason on each raised row. tools/ceiling_check.py compares the file with the merge base
-in the hosted policy job: every added or raised row is printed with its old and new count and its reason, and one
-with no reason, or with a class the base's data/reloc_classes.csv does not approve, fails.
+(classify); an own-table reference also needs the coordinator's evidence (--own-table-compared). It writes the
+reason on each raised row, and every check.py run fails a row whose reason does not hold now (reason_problems: an
+unreadable item, an unapproved class, other classes or counts than classify finds). tools/ceiling_check.py compares
+the file with the merge base in the hosted policy job: every added or raised row is printed with its old and new
+count and its reason, and one with no reason, or with a class the base's data/reloc_classes.csv does not approve,
+fails.
 
 The classes (classify; their approval is data/reloc_classes.csv's):
   inline-static       a guard or function-local static of an inline helper whose address check.py could not verify
@@ -38,8 +41,11 @@ The classes (classify; their approval is data/reloc_classes.csv's):
                       code encodes, unverified for having one user. Refused per site: the address is shared, a
                       named global's or not in writable data; a guard without its static.
   own-table           a reference into the function's own read-only section (.rodata.<function>): a switch's jump
-                      table check.py does not decode, or a value lookup table. Its conditions (the original's table
-                      agrees, no other function reaches it) are compared by hand, and the reason says so.
+                      table check.py does not decode. check.py cannot compare it with the original's, so a raise is
+                      refused unless the coordinator gives what was compared (--own-table-compared), which the
+                      reason records. A switch value lookup table is a plain .rodata section (`switch.table.*`), not
+                      the function's own, and falls in `other` today: the owner approved it (2026-12-08, on three
+                      conditions) but the tool refuses it until it can recognise and compare one (a follow-up).
   template-call       a call to a template instance that resolves to no address.
   destructor          a destructor that resolves to no address.
   other               anything else.
@@ -72,7 +78,18 @@ CLASSES = (INLINE_STATIC, INLINE_STATIC_DTOR, OWN_STATIC, OWN_TABLE, TEMPLATE_CA
 # a condition the approval does not ask: a shared address, a named global's, a single user)
 REFUSED_INLINE = ("not writable data", "guard order", "disagrees", "not recorded")
 REFUSED_OWN = ("shared address", "named global", "not writable data")
-BY_HAND = {OWN_TABLE: "compared with the original's by hand, not by check.py"}
+# Classes whose conditions check.py cannot check: a raise allowing one needs the coordinator's evidence that they
+# hold (check.py --own-table-compared), recorded in the reason. own-table: the function's own read-only section, a
+# jump table whose targets were compared with the original's (switch value lookup tables are plain .rodata
+# `switch.table.*` sections, which classify puts in `other` today: the tool does not recognise them yet).
+COMPARED = {OWN_TABLE: "own-table compared"}
+MANUAL_CONDITIONS = {OWN_TABLE: "the coordinator compares the table with the original's: for a jump table, every "
+                                "entry's target is the original's (by address) and the table is the function's own; "
+                                "for a switch value lookup table (owner, 2026-12-08), it is the compiler's private "
+                                "table for that function, the original's bytes at the address the function encodes "
+                                "equal ours over the whole table, and no other function of the original reaches it "
+                                "(the tool puts such a table in `other` today and refuses it); then raise with "
+                                "--own-table-compared \"<what was compared>\""}
 
 
 def is_generated(scope: str) -> bool:
@@ -248,33 +265,87 @@ def classify(unchecked: dict[str, int], unresolved: list, statics: list, owned: 
     return classes, problems
 
 
-def refusals(classes: Counter, problems: list[str], named: set[str], table: dict[str, dict]) -> list[str]:
+def refusals(classes: Counter, problems: list[str], named: set[str], table: dict[str, dict],
+             compared: dict[str, str] | None = None) -> list[str]:
     """Why a raise of a function with these classes is refused: a class not approved in `table`
-    (data/reloc_classes.csv), a class not named in --reloc-class, a per-site problem. Empty: allowed."""
+    (data/reloc_classes.csv), a class not named in --reloc-class, a class whose conditions are compared by hand
+    (COMPARED) with no evidence in `compared` (class -> text), a per-site problem. Empty: allowed."""
     out = []
+    compared = compared or {}
     for c, n in sorted(classes.items()):
         if not table.get(c, {}).get("approved"):
             out.append(f"{n} reference(s) of class {c}, which data/reloc_classes.csv does not approve "
                        f"({table.get(c, {}).get('what') or 'no row'}): the owner's to decide")
         elif c not in named:
             out.append(f"{n} reference(s) of class {c}, not named in --reloc-class")
+        elif c in COMPARED and not (compared.get(c) or "").strip():
+            out.append(f"{n} reference(s) of class {c}, which check.py cannot compare: {MANUAL_CONDITIONS[c]}")
     return out + problems
 
 
-def raise_reason(classes: Counter, by: str, on: str, why: str) -> str:
-    """The reason column of a raised row: `classes: a 3, b 1; by: NAME; on: DATE; why: TEXT`, with a note for a
-    class whose conditions are compared by hand."""
-    parts = ", ".join(f"{c} {n}" + (f" ({BY_HAND[c]})" if c in BY_HAND else "") for c, n in sorted(classes.items()))
-    return f"classes: {parts}; by: {by}; on: {on}; why: {why}"
+def raise_reason(classes: Counter, by: str, on: str, why: str, compared: dict[str, str] | None = None) -> str:
+    """The reason column of a raised row: `classes: a 3, b 1; [own-table compared: EVIDENCE; ]by: NAME; on: DATE;
+    why: TEXT`, the evidence the coordinator gave for a class check.py cannot compare (COMPARED)."""
+    parts = ", ".join(f"{c} {n}" for c, n in sorted(classes.items()))
+    evidence = "".join(f"{COMPARED[c]}: {(compared or {})[c].strip()}; " for c in sorted(classes)
+                       if c in COMPARED and (compared or {}).get(c, "").strip())
+    return f"classes: {parts}; {evidence}by: {by}; on: {on}; why: {why}"
 
 
-_CLASS_ITEM = re.compile(r"([a-z-]+) (\d+)")
+_CLASS_ITEM = re.compile(r"([a-z-]+) ([1-9]\d*)")
+
+
+def parse_reason(reason: str) -> tuple[Counter | None, list[str]]:
+    """(class -> count, problems) of a reason in raise_reason's form; (None, []) when it has no `classes:` part.
+    Every item of the classes part must read `<class> <n>` with a known class, each class once, or it is a problem
+    (an item the parser cannot read is never ignored)."""
+    m = re.match(r"\s*classes:([^;]*);", reason or "")
+    if not m:
+        return None, []
+    found, problems = Counter(), []
+    for item in m.group(1).split(","):
+        item = item.strip()
+        im = _CLASS_ITEM.fullmatch(item)
+        if not im:
+            problems.append(f"cannot read {item!r} (each item is `<class> <count>`)")
+        elif im.group(1) not in CLASSES:
+            problems.append(f"{im.group(1)!r} is not a class ({', '.join(CLASSES)})")
+        elif im.group(1) in found:
+            problems.append(f"class {im.group(1)} named twice")
+        else:
+            found[im.group(1)] = int(im.group(2))
+    return found, problems
 
 
 def reason_classes(reason: str) -> list[str] | None:
-    """The classes a reason names (raise_reason's form), or None when it has no `classes:` part."""
-    m = re.match(r"\s*classes:\s*([^;]*);", reason or "")
-    if not m:
-        return None
-    found = [c for c, _n in _CLASS_ITEM.findall(re.sub(r"\([^)]*\)", "", m.group(1)))]
-    return found or None
+    """The classes a reason names, or None when it has no `classes:` part or an item cannot be read (parse_reason)."""
+    found, problems = parse_reason(reason)
+    return None if found is None or problems or not found else sorted(found)
+
+
+def reason_problems(reason: str, found: Counter, table: dict[str, dict]) -> list[str]:
+    """Why a committed row's reason does not hold now (check.py): an item it cannot read, a class `table` does not
+    approve, a class compared by hand with no evidence recorded, or classes and counts other than `found`, what
+    classify finds for the scope now. A row with no reason passes here (an older row, raised before reasons)."""
+    if not (reason or "").strip():
+        return []
+    named, out = parse_reason(reason)
+    if named is None:
+        return ["the reason names no classes (`classes: <class> <n>, ...;`)"]
+    out = list(out)
+    for c in sorted(named):
+        if c in CLASSES and not table.get(c, {}).get("approved"):
+            out.append(f"class {c} is not approved in data/reloc_classes.csv")
+        if c in COMPARED and f"{COMPARED[c]}:" not in reason:
+            out.append(f"class {c} with no `{COMPARED[c]}: <evidence>` part")
+    if not out and named != +found:
+        have = ", ".join(f"{c} {n}" for c, n in sorted((+found).items())) or "none"
+        out.append(f"the reason says {', '.join(f'{c} {n}' for c, n in sorted(named.items()))}; the references "
+                   f"are now {have}")
+    return out
+
+
+def with_classes(reason: str, found: Counter) -> str:
+    """The reason with its classes part rewritten to `found` (by, date, evidence and why kept)."""
+    parts = ", ".join(f"{c} {n}" for c, n in sorted((+found).items()))
+    return re.sub(r"^\s*classes:[^;]*;", f"classes: {parts};", reason, count=1)

@@ -888,6 +888,13 @@ def classified(version: str, depth: int = DEPTH):
         yield src, a, name, fam, why, sorted({d for _, d, _ in documented})
 
 
+# Printed by --sample: a seed given by hand reproduces a sample, it does not make one that counts (owner,
+# 2026-12-09: each read's seed is drawn once, by tools/family_read.py draw).
+HAND_SEED_WARNING = ("warning: --seed {seed} is a seed given by hand; this sample is not a recorded read. A read of "
+                     "{family} that counts is drawn by `python tools/family_read.py draw {family}`, which derives its "
+                     "seed and records it once in data/family_reads.csv")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--version", default="2.1.0")
@@ -916,6 +923,7 @@ def main() -> int:
     if args.sample:
         if args.seed is None:
             ap.error("--sample needs --seed")
+        print(HAND_SEED_WARNING.format(seed=args.seed, family=args.sample), file=sys.stderr)
         pool = [r for r in rows if r[3] == args.sample]
         picked = random.Random(args.seed).sample(pool, min(args.count, len(pool)))
         print(f"{len(picked)} of the {len(pool):,} functions of {args.sample}, random.Random({args.seed}).sample over "
