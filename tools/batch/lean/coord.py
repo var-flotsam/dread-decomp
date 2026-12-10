@@ -79,13 +79,10 @@ nine runs with matches whose transcripts were read on 2026-12-01, it makes the s
 tokens a match the briefs used until then on seven, and the other two sat within 6% of a line;
 tools/batch/README.md). Over it, wave
 says so and hands out nothing; going on is the owner's call (--past-stop-line). Without transcripts to read
-it warns and goes on. A halt at the line and a wave given --past-stop-line are counted in build/lean/stop_line.json,
-which the pull request body (finish.py) reports.
-
-The last mile (prepare.py --from-src): record keeps the hash of each target file as its worker hands it back
-(`handback_sha`); finish.py puts the committed text back only over that exact text.
+it warns and goes on. Every wave is counted in build/lean/stop_line.json for the run (config.json `started`): the
+waves, those that halted at the line, and those that went on past it with --past-stop-line when the line would
+have halted them. The pull request body (finish.py) reports it.
 """
-import hashlib
 import json
 import subprocess
 import sys
@@ -237,9 +234,6 @@ def fold(e, r, state=None):
             r["ended_early"] = state["ended_early"]   # try.py's early stop (config.json `early_stop`)
     e["attempts"].append(r)
     e["status"] = "queued" if plan(e) else STATUS.get(r.get("outcome"), "failed")
-    if e.get("in_src") and e.get("file"):   # the last mile: the text the worker handed back (finish.py restores
-        p = ROOT / e["file"]                # the committed text only over this exact text)
-        e["handback_sha"] = hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
 
 
 def recovered(e, state):
@@ -362,19 +356,26 @@ def stop_line(q, cfg=None, jobs=None):
             + "".join(f"\n  {x}" for x in usage.beside_the_line(s)))
 
 
-def note_stop_line(halt, out=None):
-    """Record in build/lean/stop_line.json that a wave halted at the stop line (`halt`: its STOP LINE line) or, with
-    halt None, that a wave was given --past-stop-line: counts and the last halt, for finish.py's body."""
+def note_stop_line(run, halt, past, out=None):
+    """Record one wave in build/lean/stop_line.json, for finish.py's body: the run (config.json `started`; a record
+    of another run is started over), the waves, those that halted at the stop line (`halt`: its STOP LINE line, the
+    last kept) and those that went on past it with --past-stop-line (only when the line would have halted them)."""
     path = (out or OUT) / "stop_line.json"
     try:
         rec = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         rec = {}
+    if not isinstance(rec, dict) or rec.get("run") != run:
+        rec = {"run": run}
+    rec["waves"] = rec.get("waves", 0) + 1
+    rec.setdefault("halted", 0)
+    rec.setdefault("past_stop_line", 0)
+    if halt and past:
+        rec["past_stop_line"] += 1
+    elif halt:
+        rec["halted"] += 1
     if halt:
-        rec["halted"] = rec.get("halted", 0) + 1
         rec["last_halt"] = halt
-    else:
-        rec["past_stop_line"] = rec.get("past_stop_line", 0) + 1
     path.write_text(json.dumps(rec), encoding="utf-8")
 
 
@@ -710,10 +711,9 @@ def main():
     if cmd == "wave":
         per = int(sys.argv[sys.argv.index("--per-worker") + 1]) if "--per-worker" in sys.argv else None
         past = "--past-stop-line" in sys.argv
-        stop = None if past else stop_line(q)
-        if stop or past:   # finish.py's pull request body reports both
-            note_stop_line(stop.splitlines()[0] if stop else None)
-        if stop:
+        stop = stop_line(q)   # also under --past-stop-line, so the record says whether that wave went past it
+        note_stop_line(CFG.get("started"), stop.splitlines()[0] if stop else None, past)
+        if stop and not past:
             print(stop)
             return 3
         jobs = wave(q, int(sys.argv[2]), per)

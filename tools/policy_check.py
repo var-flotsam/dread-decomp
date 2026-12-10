@@ -31,6 +31,8 @@ Usage:
   python tools/policy_check.py --base <ref>    # files changed since <ref> (CI on pull requests)
   python tools/policy_check.py --commits <base>..<head>  # every blob those commits add
   python tools/policy_check.py --push <remote> < refs    # git's pre-push input: every blob the push adds
+  python tools/policy_check.py --tree <tree> [--against <ref>]  # a tree's files changed since the merge base
+                                               # (coord.py finish: the commit step 12 would make, untracked files too)
 Exit status 1 if anything is rejected. Standard library only, so CI needs no game data.
 """
 
@@ -115,10 +117,10 @@ def verifier_reasons(messages: list[str]) -> tuple[list[str], int]:
     return [r for r in found if r], sum(1 for r in found if not r)
 
 
-def verifier_split(base: str) -> int:
-    """The verifier/content rule for --base: the number of problems (0 when the change is apart, or exempted by a
-    Verifier-Change trailer, which is then printed for the reviewer)."""
-    changed = changed_since(base)
+def verifier_split(base: str, changed: list[str] | None = None) -> int:
+    """The verifier/content rule for --base (and --tree, with its own `changed`): the number of problems (0 when the
+    change is apart, or exempted by a Verifier-Change trailer, which is then printed for the reviewer)."""
+    changed = changed_since(base) if changed is None else changed
     lines = verifiers.mixed(changed, verifiers.files(ROOT))
     if not lines:
         return 0
@@ -257,13 +259,40 @@ def check_blobs(cwd: Path, include: list[str], exclude: list[str], all_remotes: 
     return 1 if bad else 0
 
 
+def check_tree(cwd: Path, tree: str, against: str) -> int:
+    """--tree: the files of `tree` (a tree or commit, e.g. what `git write-tree` gives for a commit not made yet)
+    added or changed since the merge base of `against` and HEAD, read from the tree, not the worktree: the path,
+    size and content rules, and the verifier/content rule on every path the tree changes."""
+    since = _git(cwd, "merge-base", against, "HEAD").decode().strip()
+    names = [p for p in _git(cwd, "diff", "--name-only", "--no-renames", "-z", since, tree).decode("utf-8").split("\0")
+             if p]
+    kept = set(_git(cwd, "diff", "--name-only", "--no-renames", "--diff-filter=ACMRT", "-z", since, tree)
+               .decode("utf-8").split("\0"))
+    listed = {}
+    for entry in _git(cwd, "ls-tree", "-r", "-z", tree).decode("utf-8").split("\0"):
+        meta, _, path = entry.partition("\t")
+        if path and path in kept and meta.split()[1] == "blob":
+            listed[path] = meta.split()[2]
+    blobs = [(sha, path) for path, sha in listed.items()]
+    bad = blob_problems(cwd, blobs)
+    for path, sha, p in bad:
+        print(f"policy: {path} (blob {sha[:12]}): {p}")
+    split = verifier_split(against, names)
+    print(f"policy: {len(blobs)} files of tree {tree[:12]} changed since {against} checked, {len(bad) + split} problems")
+    return 1 if bad or split else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--base", help="check only files changed since this ref")
     mode.add_argument("--commits", metavar="BASE..HEAD", help="check every blob these commits add")
     mode.add_argument("--push", metavar="REMOTE", help="read git's pre-push input on stdin; check every blob it adds")
+    mode.add_argument("--tree", metavar="TREE", help="check the files TREE adds or changes against --against")
+    ap.add_argument("--against", default="origin/main", help="with --tree: the base branch (default origin/main)")
     args = ap.parse_args()
+    if args.tree:
+        return check_tree(Path.cwd(), args.tree, args.against)
     if args.commits:
         base, sep, head = args.commits.partition("..")
         if not sep or not base or not head:

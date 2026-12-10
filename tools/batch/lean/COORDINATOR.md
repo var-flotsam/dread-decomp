@@ -68,9 +68,12 @@ worktree. `PY` below is `.venv/Scripts/python`.
      already in src/"). After the workers: step 5 as written (it stages the matches); then `git checkout --
      <each of the run's target files that did not match>` puts the index's text back in them, which is the
      committed text when nothing of the file is staged (`finish` does this at most once a run, after land and never
-     once step 9 has started, and only over a file under `src/` that holds exactly the text its worker handed back,
-     which `coord.py record` hashes; a target with a staged text, a later edit or no such record stops it, named,
-     for you to restore by hand; prepare.py refuses a target with uncommitted changes); step 6
+     once step 9 has started, and only over a file under `src/` that holds exactly the text try.py last graded for
+     the function's last job, whose hash try.py keeps in `build/lean/attempts/<addr>.json`; a target with a staged
+     text, a later edit or no such record stops it, named, for you to restore by hand; the once-a-run mark is kept
+     in `build/lean/last_mile.json` and in `queue.json`, so deleting either does not repeat it, but it is keyed by
+     `config.json`'s `started`: editing that by hand is out of scope and would allow a second restore; prepare.py
+     refuses a target with uncommitted changes); step 6
      files none of them; steps 7 and 8 apply only to a `registers` or `order` result
      (`build/lean/drafts/<addr>.cpp`) you choose to put in place of its functional text; at step 11, after
      `check.py --update`, `PY tools/equiv_test.py --version 2.1.0 --prune --write` takes out the matches'
@@ -129,13 +132,17 @@ unless you say so with `--all-workers-back`:
 decision, or whose evidence it cannot read (a non-zero exit, a tool summary line it does not find, a failing git
 command, a step past its time: 60 minutes, the gates 150), and prints that step's log path and the first error
 lines: do what that step below says, then run it again; it starts at the step it stopped at
-(`build/lean/finish.json`). Each passed step records the tree by content (the tree id of the working tree as
-`git add -A` would commit it, built in a temporary index so the real one is never touched, with the submodules,
-`--base` and what it names); when the record no longer holds, the run goes again from step 5 when the tag, the
+(`build/lean/finish.json`; a record that lists passes without a tree is ignored, and the run starts at step 5).
+Each passed step records the tree by content (the tree id of the working tree as `git add -A` would commit it,
+built in a temporary index, with the submodules, `--base` and what it names; finish's git commands run with
+`GIT_OPTIONAL_LOCKS=0`, so the real index is written only by the last mile's `git checkout` at step 5, never by
+a read); when the record no longer holds, the run goes again from step 5 when the tag, the
 branch, `build/lean/config.json` or `queue.json` as step 6 left it changed (land and file are safe to run again),
 from step 9 when anything under `src/`, `include/`, `tools/` or `lib/`, the `--base` name or the merge base
 changed, from step 10 when the commit `--base` names moved, and from step 11 on any other change, and says so. A
-step that sees the tree change while it runs stops: run it again. `--from N` starts at step N only when every step
+step that sees the tree change while it runs stops, naming the paths: run it again (step 10 allows the files
+`hub_migrate.py` reports writing, step 11 what `check.py --update` and the prune write: `data/functions/`,
+`data/inline_statics.csv`, `data/reloc_ceiling.csv`, `data/equivalence.csv`). `--from N` starts at step N only when every step
 before it passed on the tree as it is (`--from 5` starts over). A stop that lists findings to judge, from a tool
 that ran to its summary (forms `fakematch.py --list` shows at step 9, files `hub_migrate.py` leaves at step 10),
 goes on with `--accept 9` or `--accept 10` when you judge every one fine as it is (a form the original needs, a
@@ -143,12 +150,14 @@ file left on purpose), on the tree as it was at the stop; the stop offers it onl
 findings for you to say why each stays. No other stop can be accepted: a failed or unread tool, a timeout, an
 unset read, a CI gate. Read a step's log only when it stopped there. When step 11 passes, it writes the pull
 request's description, `build/lean/pr_body.md`, from `usage.py` and `coord.py stats` (step 13's figures, what
-`wave` recorded of the stop line in `build/lean/stop_line.json`, and whether the run ended past it) and what it
-recorded of the steps. Run again while the record still holds (the step-12 commit of the same tree included), it
-runs nothing and writes the body again, as `coord.py body --tag <run>` does. One `finish` at a time per
-`build/lean` (`build/lean/finish.lock`; a dead holder's lock is taken over), and none while a file it runs or
-relies on (the kit, `tools/drafts.py`, `tools/dread/` and every tool a step runs) differs from HEAD's committed
-text. Each step below says what it runs and, where it stops, what to do.
+`wave` recorded of the stop line for this run in `build/lean/stop_line.json`, or that it is not known when there
+is no record of this run, and whether the run ended past it) and what it recorded of the steps. Run again while
+the record still holds, it runs nothing and writes the body again, as `coord.py body --tag <run>` does: so after
+the step-12 commit of that same tree it runs no gate again (a commit that adds a file and a later one that takes
+it out leave the tree as it was, and are seen only by CI's `policy_check.py --commits`). One `finish` at a time
+per `build/lean` (`build/lean/finish.lock`; a dead holder's lock is taken over), and none while anything under
+`tools/`, tracked or untracked, differs from HEAD's committed text, or while a merge, rebase, cherry-pick or
+revert is in progress. Each step below says what it runs and, where it stops, what to do.
 
 5. **Matches.** `PY tools/batch/lean/coord.py land --tag <run> --ended` (once every worker is back: step 4) grades each again, checks its declarations against the
    tree and stages it (or refuses, staging nothing, when a verifier file changed: step 2). Fix what it lists (include the header, or copy the listed signature); a match you
@@ -210,9 +219,11 @@ text. Each step below says what it runs and, where it stops, what to do.
     copied into unit headers. This step is not only mechanical: expect files to edit by hand (`LEFT` lines),
     and send back to `drafts/` a file whose copied symbol cannot be planned, with the reason as its note.
 11. **The gates**, all of them, on the finished tree: `PY tools/check.py --version 2.1.0 --update` (no
-    `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line), then every gate CI's build and
-    policy jobs run that runs here (`finish.py`'s `gates()`; a tool test fails when a workflow gains a gate it
-    lacks): `PY tools/policy_check.py`, with `--base origin/main` (it also fails a branch that changes a verifier
+    `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line), then every gate CI's build, policy
+    and check-local jobs run that runs here (`finish.py`'s `gates()`; a tool test fails when a workflow gains a
+    gate it lacks, unless its list of exclusions says why): `PY tools/policy_check.py --tree <the tree step 12
+    would commit> --against origin/main` (what the commit will hold, untracked and modified files included, read
+    from the tree), `PY tools/policy_check.py`, with `--base origin/main` (it also fails a branch that changes a verifier
     file together with `src/` or `drafts/`; a run's pull request never needs its `Verifier-Change:` trailer) and
     with `--commits origin/main..HEAD`, `PY tools/decl_check.py --strict --base origin/main` (PASS; compare with
     `decl_before.txt`), `PY tools/struct_check.py --base origin/main` (PASS: no type name gained a second,
@@ -221,8 +232,13 @@ text. Each step below says what it runs and, where it stops, what to do.
     origin/main`, `PY tools/ceiling_check.py --base origin/main`, `PY tools/family_read.py check`, `PY
     tools/rename.py --check`, `PY tools/rename_global.py --check`, `PY tools/documented_unknowns.py --check`, `PY
     tools/gen_commands.py --check`, `PY tools/gen_classes.py --check`, `PY tools/doc_sizes.py --check`, `PY
-    tools/name_check.py --version 2.1.0 --strict`, `PY tools/port_sweep.py --version 2.1.0 --jobs 8`, the tool
-    tests. A `REFS` line on a registers-only function is a wrong callee or global: fix it or send the file back.
+    tools/name_check.py --version 2.1.0 --strict`, `PY tools/port_sweep.py --version 2.1.0 --jobs 8` (no file
+    failed), `PY tools/fnlist_check.py --version 2.1.0`, `PY tools/gen_vtable_classes.py --version 2.1.0
+    --check`, `PY tools/abi_facts.py --version 2.1.0 --check-result-used` (about six minutes), the claim rows of
+    `data/equivalence.csv` the branch adds or changes (`PY tools/equiv_audit.py changed` against the merge base,
+    format-only rows counted) against the cap CI judges in a pull request (`equiv_audit.py`'s `CAP`): over it,
+    split the pull request; and the tool tests. A `REFS` line on a registers-only function is a wrong callee or
+    global: fix it or send the file back.
     A check.py that runs past the step's time may leave `data/functions/` half-written: `git checkout --
     data/functions` by hand.
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch

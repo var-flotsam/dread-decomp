@@ -12,7 +12,9 @@ with an ATTEMPT line: how many are graded, the best score, how many are left. Wh
 does not build any more (BUDGET SPENT, exit status 3). What does not count: a build failure (as many as the
 budget are free, then each one counts), and CONFIRM runs after a match (declfile.py's fixes are graded again).
 Outside a running job (coord.py land, a hand run) nothing is counted. The count also keeps the file last
-graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it.
+graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it. With it the
+sha256 of that file's bytes as try.py last read them (`last_sha`, a text already graded included): finish.py puts
+the committed text back in a last-mile target only when the file still holds exactly that text.
 
 The early stop (#1184). A run may set a line in config.json (`early_stop`: {"after": N, "under": S}, from
 prepare.py --early-stop-after/--early-stop-under): once a job has N graded attempts without a match and its best
@@ -237,6 +239,16 @@ def count(state, lines, returncode):
     return f"ATTEMPT {n} of {budget} graded (best {best(state):.1f}%). {budget - n} left."
 
 
+def note_text(state, src):
+    """The file this job graded last (what coord.py rebuilds a result from when a worker writes none) and the sha256
+    of its bytes then (`last_sha`: finish.py puts the committed text back in a last-mile target only over it)."""
+    state["file"] = repo_path(src)
+    try:
+        state["last_sha"] = hashlib.sha256(Path(src).read_bytes()).hexdigest()
+    except OSError:
+        state["last_sha"] = None
+
+
 def main():
     args = [x for x in sys.argv[1:] if x != "--full"]
     full = "--full" in sys.argv
@@ -258,6 +270,9 @@ def main():
         seen, seen_path = load_seen(entry["addr"], config().get("started"))
         prev = seen["texts"].get(key) if key else None
         if prev:
+            note_text(state, src)
+            state_path.parent.mkdir(parents=True, exist_ok=True)
+            state_path.write_text(json.dumps(state), encoding="utf-8")
             print(already_line(prev))
             print(prev["output"])
             return prev["returncode"]
@@ -271,7 +286,7 @@ def main():
     output = shown(lines, p.returncode, full)
     if entry:
         deadline = count(state, lines, p.returncode)
-        state["file"] = repo_path(src)   # what coord.py rebuilds a result from when a worker writes none
+        note_text(state, src)
         state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(json.dumps(state), encoding="utf-8")
         if key:
