@@ -144,6 +144,26 @@ main checkout has it. On 2026-12-01 the main checkout was 1,864 commits behind, 
 no minimum size: the checks and the merge take minutes (2026-11-14 audit; the old "about 30 functions" floor
 did not match practice).
 
+## Claude Code automations
+
+Tracked under `.claude/` (since 2026-12-10), beside the `lean-worker` agent, the earlier skills and the `bash_guard.py`
+hook above:
+
+- `.claude/agents/adversarial-reviewer.md`: a read-only, independent reviewer of one pull request (Opus), on a
+  `git archive` copy in a scratch folder; reports a verdict and numbered findings, fixes nothing.
+- `.claude/agents/family-reader.md`: the sampled read of a generated family with `tools/family_read.py` (Sonnet):
+  draws once, commits the pending row before reading, records, opens the pull request, never merges.
+- `.claude/skills/dread-worker-setup/`: the standing rules a worker job otherwise repeats (worktree, junctions,
+  editing, `check.py`'s lock, the gates, the pull request); loaded by Claude only.
+- `.claude/skills/dread-merge/`: `/dread-merge <n> [allowskip]`, this page's merge procedure as `merge.sh`,
+  deciding with `origin/main`'s copy of `tools/merge_ready.py` (so usable once this has merged); run by the
+  operator only.
+- A PostToolUse hook on Write and Edit (`tools/hooks/home_path_hook.py`): warns the model when an edited file
+  that git does not ignore holds a home path `tools/policy_check.py` rejects; never blocks.
+
+Desktop worktree sessions load `.claude/` from the main checkout, so none of these takes effect until the main
+checkout is fast-forwarded after the merge (above).
+
 ## The self-hosted check job
 
 `.github/workflows/check-local.yml` runs `tools/check.py --update` on a runner you host on the PC
