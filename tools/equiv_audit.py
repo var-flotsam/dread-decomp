@@ -191,6 +191,8 @@ def format_only(b: dict | None, h: dict) -> bool:
     of the code the head digest is of; until then (and when that fails) it is judged like a changed row."""
     if b is None or b.get("verdict") != h.get("verdict"):
         return False
+    if h.get("verdict") != "proved" and any(h.get(k, "") for k in EVIDENCE):
+        return False      # (the columns mean something on a `proved` row only: the third review of #1163)
     if any(b.get(k, "") != h.get(k, "") for k in set(b) | set(h) if k not in FORMAT_ONLY):
         return False
     if any(b.get(k, "") for k in EVIDENCE) and any(b.get(k, "") != h.get(k, "") for k in EVIDENCE):

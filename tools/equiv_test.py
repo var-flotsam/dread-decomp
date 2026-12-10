@@ -1076,7 +1076,7 @@ class Gate:
         """The one exception to MIN_REJECTED: a body so small that fewer than MIN_REJECTED of its mutants build to
         other code, every one was built and judged, every one judged was rejected, and at least
         MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED), and whose file the tool can show
-        holds no code it may run but its own (own_file_helpers(): no other function body, code-bearing macro,
+        holds no code it may run but its own (own_file_helpers(): no other function body, macro, include of a non-header,
         class with a member function, lambda or unrecognised file-scope form; owner, 2026-12-09, the second
         review's R2-17: such code holds logic the gate does not mutate, so the full requirement stands)."""
         return self.exhausted and self.tried < MIN_REJECTED and self.rejected == self.tried \
@@ -1172,12 +1172,15 @@ def own_file_helpers(text: str, span: tuple[int, int]) -> list[str]:
     preprocessor conditionals ignored (both branches are read), the exception is granted only when the file holds
     (a) no function body but this function's own: every `{` block is a namespace or `extern "C"` block, a class,
     struct, union or enum body, or the initializer of a data definition (`... = {`), or it counts;
-    (b) no `#define` that takes arguments or whose body has a brace or a parenthesis;
+    (b) no `#define` of any kind (the third review of #1163: an object-like one may hold code too, `#define SCALE
+    a*3+1`);
     (c) no class, struct or union with a member function or special member written in it (any parenthesis or
     `~` in its body, or an `operator`, counts);
     (d) no lambda outside this function (a `[` that is not a subscript, an array bound or an attribute);
     (e) no file-scope declaration the tool cannot recognise as one (_declaration_shape(): an identifier followed by
-    `(` and then a name is a macro invocation, and so is a lone name), this function's own head included.
+    `(` and then a name is a macro invocation, and so is a lone name), this function's own head included;
+    (f) no `#include` but of a header: `<...>`, or `"..."` ending `.h` or `.hpp` (an `.inc` or `.cpp` may bring
+    bodies; an include through a macro is not recognised).
     Data definitions (tables, constants, plain structs, aliases, declarations) withhold nothing. Anything
     unrecognised withholds; it may withhold the exception from a body that deserves it, never the reverse. Code in
     an included header is not looked at (a follow-up)."""
@@ -1189,8 +1192,12 @@ def own_file_helpers(text: str, span: tuple[int, int]) -> list[str]:
 
     for m in _PP_LINE.finditer(clean):
         d = _PP_DEFINE.match(m.group().strip())
-        if d and (d.group(2) or re.search(r"[{(]", d.group(3))):
+        if d:
             out.append(f"the macro {d.group(1)} (line {line(m.start())})")              # (b)
+        elif re.match(r"\s*#\s*include\b", m.group()):
+            inc = re.match(r'\s*#\s*include\s*(<[^>\n]*>|"[^"\n]*")\s*$', text[m.start():m.end()])
+            if not inc or (inc.group(1)[0] == '"' and not re.search(r"\.(?:h|hpp)\"$", inc.group(1))):
+                out.append(f"an include of a file that is not a header (line {line(m.start())})")  # (f)
         clean = clean[:m.start()] + re.sub(r"[^\n]", " ", m.group()) + clean[m.end():]
     head_start = max(clean.rfind(c, 0, span[0] - 1) for c in ";{}") + 1
     if not _declaration_shape(clean[head_start:span[0] - 1], function=True):
@@ -1929,11 +1936,15 @@ def evidence_ok(o: dict) -> str | None:
     """Why a verdict entry may not be recorded in data/equivalence.csv (record(), --write-from, --resume), or None.
     It fails closed (2026-12-10, the second review's R2-18): an entry must carry the rules number it was judged
     under, and that number must be today's; the output of --prove-only (no emulator ran) is never recorded; and a
-    `proved` entry must name its proof and how its cross-check ended. Its detail is not read for any of this."""
+    `proved` entry must name its proof and how its cross-check ended, and any other entry must name neither (the
+    third review of #1163: the two columns mean something on a `proved` row only). Its detail is not read for any
+    of this."""
     if o.get("prove_only"):
         return "the output of --prove-only (a dry run: no emulator cross-check ran)"
     if str(o.get("rules", "")) != str(RULES):
         return f"judged under rules {o.get('rules') or '(none recorded)'}, not today's {RULES}"
+    if o.get("verdict") != PROVED and (o.get("proof") or o.get("crosscheck")):
+        return f"a `{o.get('verdict')}` verdict with a proof or cross-check (those columns are a `proved` row's only)"
     if o.get("verdict") == PROVED:
         if o.get("proof") not in PROOFS:
             return "a `proved` verdict that names no proof"

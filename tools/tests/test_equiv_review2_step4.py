@@ -70,12 +70,24 @@ class Evidence(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch("builtins.print"):
             path = Path(tmp) / "equivalence.csv"
             out = [entry("proved", proof="symbolic", crosscheck="not completed (memory)"),
-                   entry("behaves", address="0x7100000200", proof="walk", crosscheck="pass")]
-            self.assertEqual(equiv_test.record(out, path), 0)
+                   entry("behaves", address="0x7100000200", proof="", crosscheck=""),
+                   entry("behaves", address="0x7100000300", proof="walk", crosscheck="pass")]
+            self.assertEqual(equiv_test.record(out, path), 1)          # (the third: refused)
             table = equiv_test.read_table(path)
             self.assertEqual((table[0x7100000100]["proof"], table[0x7100000100]["crosscheck"]),
                              ("symbolic", "not completed (memory)"))
             self.assertEqual((table[0x7100000200]["proof"], table[0x7100000200]["crosscheck"]), ("", ""))
+            self.assertNotIn(0x7100000300, table)
+
+    def test_a_verdict_other_than_proved_with_evidence_is_refused(self):
+        for v in ("behaves", "tested", "inconclusive", "fail"):
+            self.assertIn("a `proved` row's only", equiv_test.evidence_ok(entry(v, proof="walk")), v)
+            self.assertIsNotNone(equiv_test.evidence_ok(entry(v, crosscheck="pass")), v)
+            self.assertIsNone(equiv_test.evidence_ok(entry(v, proof="", crosscheck="")), v)
+        b = dict(claim(1, verdict="behaves", digest="a2:x"), proof="", crosscheck="")
+        self.assertTrue(equiv_audit.format_only(b, dict(b, digest="a3:y")))
+        self.assertFalse(equiv_audit.format_only(b, dict(b, digest="a3:y", proof="walk")))
+        self.assertFalse(equiv_audit.format_only(b, dict(b, digest="a3:y", crosscheck="pass")))
 
     def test_evidence_of_reads_a_full_detail_only(self):
         walk = equiv_test.PROOFS["walk"]
@@ -170,7 +182,10 @@ class SmallBody(unittest.TestCase):
         "declarations only": ("#include \"a.h\"\nstruct Fwd;\nvoid Other(int*);\n// Helper(p) { }\n"
                               "extern \"C\" int Ext(int);\n",
                               "void fn_7100000100(int* p, Fwd* f) {\n    Other(p);\n    *p = 1 + *p;\n}"),
-        "tables and constants": ("#define COUNT 4\nnamespace {\nconst int kT[COUNT] = {1, 2, 3, 4};\n"
+        "header includes and data": ("#include \"types.h\"\n#include \"game/CActor.hpp\"\n#include <cstring>\n"
+                                     "static const unsigned char kBytes[] = {1, 2, 3};\n",
+                                     "int fn_7100000100(int a) { return kBytes[a % 3]; }"),
+        "tables and constants": ("namespace {\nconst int kT[4] = {1, 2, 3, 4};\n"
                                  "struct Pair { int a; int b; };\nconstexpr Pair kP[] = {{1, 2}, {3, 4}};\n}\n"
                                  "static int (*const kFn)(int) = &Ext;\n",
                                  "int fn_7100000100(int a) { return kT[a & 3] + kP[a & 1].b; }"),
@@ -213,6 +228,13 @@ class SmallBody(unittest.TestCase):
                             "int fn_7100000100(int a){ return H(a); }"),
         "member initializer": ("struct S { int a = Init(); static int Init(); };\nint S::Init(){ return 3; }\n",
                                "void fn_7100000100(void* p){ new (p) S(); }"),
+        "object-like macro with code (SCALE)": ("#define SCALE a*3+1\n", "int fn_7100000100(int a){ return SCALE; }"),
+        "object-like macro calling (CALLH)": ("#include \"h.h\"\n#define CALLH H(3)\n",
+                                              "int fn_7100000100(int a){ return CALLH + a; }"),
+        "constant macro": ("#define COUNT 4\n", "int fn_7100000100(int a){ return a * COUNT; }"),
+        "an .inc include": ("#include \"helpers.inc\"\n", "int fn_7100000100(int a){ return H(a); }"),
+        "a .cpp include": ("#include \"other.cpp\"\n", "int fn_7100000100(int a){ return H(a); }"),
+        "an include through a macro": ("#define F \"x.h\"\n#include F\n", "int fn_7100000100(int a){ return a; }"),
         "inside a conditional": ("#if 0\nstatic inline int H(int x){ return x; }\n#endif\n",
                                  "int fn_7100000100(int a){ return a; }"),
         "plain": ("static inline int H(int x){ return x*3+1; }\n", "int fn_7100000100(int a){ return H(a); }"),
