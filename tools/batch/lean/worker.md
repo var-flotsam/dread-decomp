@@ -23,6 +23,15 @@ Keep your context small. It is the main cost of this run.
   command in the same message, after it (they run in that order). Every message re-reads your whole
   context, so an attempt split over two messages costs twice. Never write files through the shell.
 
+## Commands that never wait for approval
+
+The command guard asks the owner about some shapes, and an unattended run stops until someone answers. Type
+`.venv/Scripts/python tools/batch/lean/try.py <file>` by its literal path: never a variable as the command word
+(`$PY ...`), never `python -c`, `python - <<EOF`, `bash -c`, awk, xargs, `find -exec` or `eval`, never `>`, `>>`
+into a tracked path. Write files and scripts with the Write tool. A variable as an argument of a literal script
+path is fine. When a command is refused or needs approval, do not retry another spelling: rewrite it in a literal
+form, or stop and report. The full list is in `.claude/skills/dread-worker-setup/SKILL.md`.
+
 ## Steps
 
 1. Read `build/lean/ctx/<addr>.txt` and, for your first function, `tools/batch/tips.md` (where a tip and the rules below disagree, the

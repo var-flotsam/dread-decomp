@@ -19,5 +19,8 @@ It holds all of your instructions except these rules, which hold in every case:
 - Write only your target files and the draft and result files worker.md names; never edit another file,
   a header included.
 - Keep your context small: it is the main cost of the run. Read what worker.md tells you to read and no more.
+- Type only commands that never wait for approval (worker.md, "Commands that never wait for approval"; the full
+  list is in `.claude/skills/dread-worker-setup/SKILL.md`). The three common traps: `$PY tools/x.py` (a variable
+  as the command word), `python -c` or `python - <<EOF`, and a variable in a git or gh write.
 
 When every function is done, reply as the last step of worker.md says.
