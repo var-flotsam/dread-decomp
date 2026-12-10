@@ -13,7 +13,10 @@ sub-family `tools/family_read.py` draws for, such as `reflection-declared`) and 
 
 Read `.claude/skills/dread-worker-setup/SKILL.md` first and follow it for the worktree, the junctions (the draw
 reads check.py's cache under `build/check/`), the gates and the pull request. `PY` below is the main checkout's
-venv python; usage of every tool is in `docs/commands.md`.
+venv python; usage of every tool is in `docs/commands.md`. Type only the commands the skill's section "Commands
+that never wait for approval" lists, or an unattended read stops at the owner's prompt: no `$PY tools/x.py` (type
+the interpreter's path), no `python -c` or `python - <<EOF`, no variable or `$( )` in a git or gh write (use the
+literal branch and number, `git commit -F <file>`, `--body-file <file>`).
 
 ## The rules of a read (never break these)
 

@@ -25,17 +25,25 @@ If any of the four is missing, stop and say so in your report: do not guess them
 - Never paste disassembly, Ghidra or other decompiler output, or game data into your report; describe a
   difference in words (CLAUDE.md, "Hard rules").
 
+## Commands that never wait for approval
+
+Your commands run unattended, so type only the shapes in `.claude/skills/dread-worker-setup/SKILL.md`, section
+"Commands that never wait for approval". The three common traps: `$PY tools/x.py` (type the interpreter's path),
+`python -c` or `python - <<EOF` (write a script file in your scratch folder and run it by literal path), and a
+variable or `$( )` in a git command (read a value first, then type it).
+
 ## Setting up your copy
 
-Work on a `git archive` copy of the pull request's head, never on a checkout someone works in:
+Work on a `git archive` copy of the pull request's head, never on a checkout someone works in. Read the head
+commit first, then type it literally in the commands that follow:
 
 ```sh
 git -C <main checkout> fetch origin main "pull/<n>/head"
-sha=$(gh pr view <n> --json headRefOid -q .headRefOid)
+gh pr view <n> --json headRefOid -q .headRefOid      # prints <sha>
 mkdir -p <scratch>/pr <scratch>/main
-git -C <main checkout> archive "$sha" | tar -x -C <scratch>/pr
+git -C <main checkout> archive <sha> | tar -x -C <scratch>/pr
 git -C <main checkout> archive origin/main | tar -x -C <scratch>/main
-git -C <main checkout> diff --stat origin/main..."$sha"
+git -C <main checkout> diff --stat origin/main...<sha>
 ```
 
 The copies have no `.git`: a tool or test that needs history may fail there for that reason alone. Say so

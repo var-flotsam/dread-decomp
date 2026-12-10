@@ -6,7 +6,9 @@ go-ahead of its own since 2026-11-14; anything outside that shape is still the o
 throughout. Your own context is a cost too: don't read files you don't need, don't echo outputs back.
 
 The kit runs in place from `tools/batch/lean/`; everything it writes is under `build/lean/` of the run's
-worktree. `PY` below is `.venv/Scripts/python`.
+worktree. `PY` below stands for `.venv/Scripts/python`; type that path in each command, never a `PY=` variable
+(the guard asks about a variable as the command word, and an unattended run stops there: `.claude/skills/
+dread-worker-setup/SKILL.md`, "Commands that never wait for approval").
 
 ## Setup (once; stop and report if a step fails)
 
