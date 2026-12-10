@@ -24,7 +24,9 @@ Usage:
   python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address
 --strict fails on every such name but a static of an inline function referenced from more than one source at
 different addresses, which is reported only (`INLINE-STATIC`); a static whose references all lie in one source,
-a function's own included, fails.
+a function's own included, fails. The targets that matching functions reach through more than one GOT cell are
+listed (`GOT-SLOTS`, slot_conflicts) and do not fail: the original has five such targets in 2.1.0, each cell inside
+its GOT (two symbols at one address, each with its slot); check.py holds every cell to the GOT's bounds.
 Reads the objects tools/check.py built (run it first) and the user's own dump.
 """
 
@@ -127,11 +129,21 @@ def failing_and_reported(everything: list[tuple[str, int, list]], uses) -> tuple
     return [t for t in everything if t not in reported], reported
 
 
-def collect(version: str, only=None):
+def slot_conflicts(slots: dict) -> list[tuple[object, list[int]]]:
+    """[(what a GOT cell holds, the cells)] for each target matched code reaches through more than one GOT cell
+    (`slots`: target -> set of cell addresses, collect's `slots`). A linker gives a symbol one slot, but two
+    symbols at one address get one each, so this is a list to read, not a failure (review of 2026-12-08, R2-14;
+    check.py holds each cell to the GOT's bounds, asmdiff.Original.got_bounds)."""
+    return sorted(((t, sorted(cells)) for t, cells in slots.items() if len(cells) > 1), key=lambda x: str(x[0]))
+
+
+def collect(version: str, only=None, slots: dict | None = None):
     """({(scope, symbol): references}, {symbol: demangled name}, code_of) over every object check.py built;
     code_of(address) is the masked code of the original's function at that address, or None. With
     `only(demangled name) -> bool`, the references to the names it accepts are collected instead, whether
-    check.py resolves them or not (tools/gen_vtable_addresses.py derives what check.py resolves them to)."""
+    check.py resolves them or not (tools/gen_vtable_addresses.py derives what check.py resolves them to).
+    `slots`, when given, gets every GOT cell the matching functions read, under what the cell holds
+    (slot_conflicts)."""
     import asmdiff
     import check
 
@@ -174,7 +186,11 @@ def collect(version: str, only=None):
         for res in diffs:
             if not res.bytes_match:
                 continue
-            for m in asmdiff.check_relocs(res, original, resolve).mismatches:
+            rep = asmdiff.check_relocs(res, original, resolve)
+            if slots is not None:
+                for cell, target in rep.got_slots:
+                    slots.setdefault(target, set()).add(cell)
+            for m in rep.mismatches:
                 if m.symbol in unresolved and m.kind in WHOLE and m.actual is not None and m.expected is not None:
                     target = m.actual - (m.expected - SENTINEL)
                     if m.kind in ("call26", "jump26"):
@@ -192,7 +208,14 @@ def main() -> int:
     ap.add_argument("--version", required=True)
     ap.add_argument("--strict", action="store_true", help="exit 1 when a name points to more than one address")
     args = ap.parse_args()
-    uses, names, code_of = collect(args.version)
+    slots: dict = {}
+    uses, names, code_of = collect(args.version, slots=slots)
+    doubled = slot_conflicts(slots)
+    print(f"name_check: {sum(len(c) for c in slots.values())} GOT cells read by matching functions for "
+          f"{len(slots)} targets; {len(doubled)} targets read through more than one cell")
+    for target, cells in doubled:
+        shown = f"0x{target:x}" if isinstance(target, int) else target
+        print(f"GOT-SLOTS  {shown}  " + "  ".join(f"0x{c:x}" for c in cells))
     everything = inconsistent(uses, code_of)
     copies = len(inconsistent(uses)) - len(everything)
     # A static of an inline function defined in several files with different statics: reported, not yet failed
@@ -216,6 +239,9 @@ def main() -> int:
     if found and args.strict:
         print("FAIL name_check: give each of these one meaning: correct the reference, or rename what is another thing")
         return 1
+    # Reported, not failed: the original itself has two GOT cells for one target in five places in 2.1.0 (two
+    # symbols the linker put at one address each have their slot), so a second cell is not by itself a pointer
+    # variable; check.py holds every cell read as a slot to the GOT's bounds, which is what refuses that.
     return 0
 
 

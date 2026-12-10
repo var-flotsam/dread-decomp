@@ -14,12 +14,16 @@ target the original instruction encodes:
   CALL26/JUMP26          the BL/B offset; a PLT stub is followed to the import it names
   ADRP + ADD/LDST lo12   the absolute address (pairs on the same symbol+addend; an
                          unpaired half checks only its page or its low 12 bits)
-  ADR_GOT_PAGE + LD64_GOT_LO12_NC   the slot's RELATIVE relocation (or the import's name)
+  ADR_GOT_PAGE + LD64_GOT_LO12_NC   the slot's RELATIVE relocation (or the import's name); the slot must lie in
+                         the original's .got (Original.got_bounds), and a plain ADRP + lo12 address must not
+                         (kind `got-direct`)
+An object our object defines (ObjReloc.home) must lie in the same kind of memory in the original (REGIONS).
 Contents are checked for the two kinds of data a function reaches by a section-relative
 ADRP + lo12 pair: a string literal (`.rodata.str*` with one-byte characters) and a constant-pool
 entry (`.rodata.cst*`: floating-point constants, vector constants, the lookup table a switch
 compiles to). The bytes in our object must equal the bytes at the address the original's
-instructions encode, the string's terminator included, so a longer original string differs too.
+instructions encode, the string's terminator included, so a longer original string differs too, and those bytes
+must lie in its read-only data (a writable array with the same bytes is another object).
 A switch's jump table in the function's own `.rodata.<symbol>` section is checked the same way
 (jump_table, compare_jump_table): the dispatch after its adrp + add is decoded (an ldrb/ldrh of the
 entry, an adr anchor, an add scaling it by 4, a br), and the original's table, in its read-only data,
@@ -88,9 +92,17 @@ def symbol_address(symbol: str) -> int | None:
     (`Unk_fn_<addr>()`). An unmangled (extern "C") symbol counts only when it is exactly fn_<addr>. The
     identifier's length prefix decides where it starts and ends, so a name next to it (`UnkStruct_0x18` then
     `fn_<addr>`, mangled `14UnkStruct_0x1813fn_<addr>`) is apart."""
+    hit = symbol_match(symbol)
+    return None if hit is None else hit[0]
+
+
+def symbol_match(symbol: str) -> tuple[int, bool] | None:
+    """(address, tagged) of symbol_address: `tagged` is True when the address comes from a tag identifier
+    (`<Tag>_fn_<addr>`) rather than from an identifier that is exactly fn_<addr> (tools/check.py holds the tree-wide
+    rule for tags, tag_conflicts: one tag, one function)."""
     if not symbol.startswith("_Z"):
         m = NAME_RE.fullmatch(symbol)
-        return int(m.group(1), 16) if m else None
+        return (int(m.group(1), 16), False) if m else None
     for m in NAME_RE.finditer(symbol):
         end, s = m.end(), m.start()
         while s > 2:
@@ -102,7 +114,7 @@ def symbol_address(symbol: str) -> int | None:
                     j -= 1
                     if int(symbol[j:s]) == end - s:
                         if exact or j > 2:
-                            return int(m.group(1), 16)
+                            return int(m.group(1), 16), not exact
                         break
             if not (symbol[s - 1].isalnum() or symbol[s - 1] == "_"):
                 break
@@ -161,6 +173,10 @@ class ObjReloc:
     # The binding of a named symbol in our object: "local", "global", "weak", or "undefined" when the object
     # only refers to it; "" for a section-relative reference (and in hand-made test relocations).
     bind: str = ""
+    # The kind of memory the target lies in when our object defines it (section_kind): "rodata", "relro", "data",
+    # "bss" or "text"; "" when the object only refers to it (and in hand-made test relocations). check_relocs holds
+    # the original's target to the same kind (review of 2026-12-08, R2-14).
+    home: str = ""
 
 
 @dataclass(frozen=True)
@@ -241,6 +257,9 @@ class RelocReport:
     # that belongs to our object alone (local_static): still counted as unresolved here; check.py compares it with
     # the address the static's own function encodes, when that function matches (tools/dread/inline_statics.py)
     owned: list[tuple[int, str, str, int]] = field(default_factory=list)
+    # (slot, what the original's cell holds: an address or an import's name) of each GOT reference read through a
+    # cell inside the GOT, for tools/name_check.py --strict (one target, one slot)
+    got_slots: list[tuple[int, int | str]] = field(default_factory=list)
 
     def merge(self, other: RelocReport) -> None:
         self.checked.update(other.checked)
@@ -249,6 +268,7 @@ class RelocReport:
         self.unresolved.extend(other.unresolved)
         self.statics.extend(other.statics)
         self.owned.extend(other.owned)
+        self.got_slots.extend(other.got_slots)
 
 
 class Original:
@@ -282,8 +302,44 @@ class Original:
         off = address - BASE
         return next((name for name, lo, hi in parts if lo <= off and off + size <= hi), None)
 
+    def got_bounds(self) -> tuple[int, int]:
+        """[start, end) of the module's .got, as data/got_bounds.csv records it for this version and module.
+
+        The dynamic section gives where it starts and a run of relocated 8-byte cells from there (got_range_of: .got
+        follows .got.plt); the run goes on into the writable data after it. `end` is one cell past the last cell of
+        that run the module's code loads as a slot (`adrp` + 64-bit `ldr`), derived once from the dump and recorded;
+        every cell before it is loaded so, none after it (2.1.0: 68,946 slots, then 2,760 cells of data no code
+        loads). A record whose start or run differs from the dynamic section's, or none, stops the run: a GOT
+        reference could not be held to the GOT (review of 2026-12-08, R2-14)."""
+        if not hasattr(self, "_got"):
+            derived = got_range_of(self.img)
+            recorded = read_got_bounds().get((self.version, self.module))
+            if recorded is None:
+                raise SystemExit(f"data/got_bounds.csv has no row for {self.version} {self.module}: the dynamic section "
+                                 f"gives {derived[0]:#x}-{derived[1]:#x}; record the start, the end of the cells the "
+                                 "code loads as slots, and the run's end")
+            start, end, run_end = recorded
+            if (start, run_end) != derived or not start < end <= run_end:
+                raise SystemExit(f"data/got_bounds.csv records {start:#x}-{end:#x} (run to {run_end:#x}) for "
+                                 f"{self.version} {self.module}; the dynamic section gives {derived[0]:#x}-{derived[1]:#x}")
+            self._got = (start, end)
+        return self._got
+
+    def in_got(self, address: int) -> bool:
+        lo, hi = self.got_bounds()
+        return lo <= address < hi
+
+    def got_cell(self, slot: int) -> tuple[int | None, str | None]:
+        """got_slot(slot) for a cell inside the module's .got (got_bounds), (None, None) for any other address: what
+        check_relocs reads a GOT reference through. A pointer variable elsewhere holds the same address as a slot,
+        and only where the cell lies tells them apart (review of 2026-12-08, R2-14)."""
+        if not self.in_got(slot):
+            return None, None
+        return self.got_slot(slot)
+
     def got_slot(self, slot: int) -> tuple[int | None, str | None]:
-        """(target address, import name) of the GOT slot at absolute address `slot`.
+        """(target address, import name) of the relocated 8-byte cell at absolute address `slot`, wherever it lies
+        (a GOT slot, a vtable's entry, a pointer variable; got_cell answers for the GOT alone).
 
         A RELATIVE relocation gives the address; GLOB_DAT/JUMP_SLOT/ABS64 give the symbol's
         name and, when the module defines it, its address too. (None, None) for an unknown slot.
@@ -312,6 +368,31 @@ class Original:
         return name
 
 
+GOT_BOUNDS = ROOT / "data" / "got_bounds.csv"
+
+
+def read_got_bounds() -> dict[tuple[str, str], tuple[int, int, int]]:
+    """data/got_bounds.csv: (version, module) -> (start, end, run_end) of the module's .got (Original.got_bounds;
+    addresses only)."""
+    import csv
+    out = {}
+    if GOT_BOUNDS.is_file():
+        with GOT_BOUNDS.open(encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                out[(row["version"], row["module"])] = tuple(int(row[k], 16) for k in ("start", "end", "run_end"))
+    return out
+
+
+def got_range_of(img) -> tuple[int, int]:
+    """[start, end) of a module's .got from its dynamic section: it follows .got.plt (DT_PLTGOT; three reserved
+    cells and one per PLT relocation, DT_PLTRELSZ / 24) and is a run of relocated 8-byte cells."""
+    start = img.mod.dyn[3] + 8 * (3 + img.mod.dyn[2] // 24)
+    end = start
+    while end in img.relocs:
+        end += 8
+    return BASE + start, BASE + end
+
+
 def _sext(value: int, bits: int) -> int:
     return value - (1 << bits) if value & (1 << (bits - 1)) else value
 
@@ -332,8 +413,9 @@ def lo12_field(insn: int, rtype: int) -> int:
     return ((insn >> 10) & 0xFFF) << LO12_SCALE.get(rtype, 3)
 
 
-def read_object(path: Path) -> list[ObjFunction]:
-    """Every defined function in an ELF object, with its code and relocations."""
+def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None) -> list[ObjFunction]:
+    """Every defined function in an ELF object, with its code and relocations. With `statics` (a dict), also every
+    function-local static and guard the object defines (`_ZZ...`, `_ZGV...`), by symbol (ObjStatic)."""
     out = []
     with path.open("rb") as f:
         elf = ELFFile(f)
@@ -372,16 +454,18 @@ def read_object(path: Path) -> list[ObjFunction]:
         def describe(r) -> ObjReloc:
             s = syms[r["r_info_sym"]]
             addend = r["r_addend"]
-            if s["st_info"]["type"] != "STT_SECTION":
-                bind = ("undefined" if s["st_shndx"] == "SHN_UNDEF" else
-                        {"STB_LOCAL": "local", "STB_GLOBAL": "global", "STB_WEAK": "weak"}.get(s["st_info"]["bind"], ""))
-                return ObjReloc(r["r_info_type"], s.name, addend, bind=bind)
             shndx = s["st_shndx"]
+            home = section_kind(elf.get_section(shndx)) if isinstance(shndx, int) and 0 < shndx < elf.num_sections() \
+                else ""
+            if s["st_info"]["type"] != "STT_SECTION":
+                bind = ("undefined" if shndx == "SHN_UNDEF" else
+                        {"STB_LOCAL": "local", "STB_GLOBAL": "global", "STB_WEAK": "weak"}.get(s["st_info"]["bind"], ""))
+                return ObjReloc(r["r_info_type"], s.name, addend, bind=bind, home=home)
             for value, size, name in reversed(in_section.get(shndx, [])):
                 if value <= addend < value + max(size, 1):
-                    return ObjReloc(r["r_info_type"], name, addend - value)
+                    return ObjReloc(r["r_info_type"], name, addend - value, home=home)
             return ObjReloc(r["r_info_type"], elf.get_section(shndx).name, addend, section=True,
-                            data=pointed_at(shndx, addend))
+                            data=pointed_at(shndx, addend), home=home)
 
         def placed(r) -> tuple[int, int] | None:
             """(section index, offset) a relocation points at in this object, None for an undefined symbol."""
@@ -464,7 +548,89 @@ def read_object(path: Path) -> list[ObjFunction]:
             rel = {o - start: r for o, r in relocs_by_section.get(sym["st_shndx"], {}).items()
                    if start <= o < start + size}
             out.append(ObjFunction(sym.name, code, rel, rodata_of(sym["st_shndx"], start, size), sec.name))
+        if statics is not None:
+            for sym in syms:
+                shndx = sym["st_shndx"]
+                if (sym["st_info"]["type"] != "STT_OBJECT" or not isinstance(shndx, int)
+                        or not sym.name.startswith(("_ZZ", "_ZGV"))):
+                    continue
+                sec = elf.get_section(shndx)
+                start, size = sym["st_value"], sym["st_size"]
+                kind = section_kind(sec)
+                if sec["sh_type"] == "SHT_NOBITS":
+                    data = bytes(size)
+                else:
+                    if shndx not in blobs:
+                        blobs[shndx] = sec.data()
+                    data = blobs[shndx][start:start + size]
+                rel = {o - start: r for o, r in relocs_by_section.get(shndx, {}).items() if start <= o < start + size}
+                statics[sym.name] = ObjStatic(kind, data, rel)
     return out
+
+
+@dataclass(frozen=True)
+class ObjStatic:
+    """A function-local static or guard our object defines (read_object's `statics`): the kind of memory it is in
+    (section_kind), its initial bytes (zeros for .bss) and the relocations that fill fields of it (offset in it ->
+    relocation). check.py compares it with the original's object at the address the functions encode (R2-16)."""
+    kind: str
+    data: bytes
+    relocs: dict[int, ObjReloc]
+
+
+def section_kind(sec) -> str:
+    """The kind of memory an object's section is, as Original.region names the original's: "text" (code), "rodata"
+    (read-only data, strings and constants), "relro" (.data.rel.ro*: read-only once the loader has relocated it),
+    "data" (other writable data) or "bss" (zero-filled); "" for a section the program does not load."""
+    flags = sec["sh_flags"]
+    if not flags & SH_FLAGS.SHF_ALLOC:
+        return ""
+    if flags & SH_FLAGS.SHF_EXECINSTR:
+        return "text"
+    if not flags & SH_FLAGS.SHF_WRITE:
+        return "rodata"
+    if sec.name.startswith(".data.rel.ro"):
+        return "relro"
+    return "bss" if sec["sh_type"] == "SHT_NOBITS" else "data"
+
+
+# Which of the original's parts (Original.region) may hold an object of ours of each kind (section_kind): read-only
+# data with read-only data; a relocated read-only table in either, since the module places .data.rel.ro by its own
+# layout; writable data with writable data; zero-filled with zero-filled.
+REGIONS = {"rodata": ("rodata",), "relro": ("rodata", "data"), "data": ("data",), "bss": ("bss",), "text": ("text",)}
+
+
+def compare_static(static: ObjStatic, original: "Original", address: int, resolve) -> str | None:
+    """None when the original's object at `address` agrees with our static: it lies in the same kind of memory
+    (REGIONS), its bytes are ours outside relocated fields, and each relocated field of ours names, through
+    resolve(symbol), the address the original's cell holds (by the module's own relocation of that cell). Otherwise
+    why not, in words (review of 2026-12-08, R2-16). A field whose symbol does not resolve is a difference too: its
+    initial value cannot be shown to be the original's."""
+    size = max(len(static.data), 1)
+    region = original.region(address, size)
+    if region not in REGIONS.get(static.kind, ()):
+        return f"ours is in {static.kind or 'unloaded memory'}, the original's in {region or 'no one part of the module'}"
+    theirs = bytes(size) if region == "bss" else original.data_at(address, size)
+    if theirs is None:
+        return "the original's bytes are outside the image"
+    covered: set[int] = set()
+    for off, r in sorted(static.relocs.items()):
+        width = 8 if r.type in (257, 1027) else 4 if r.type in (258, 261) else 0   # ABS64/RELATIVE, ABS32/PREL32
+        if width != 8:
+            return f"a field at +{off:#x} is filled by a relocation of type {r.type}, which this does not compare"
+        covered.update(range(off, off + 8))
+        target = None if r.section else resolve(r.symbol)
+        cell = original.got_slot(address + off)
+        if target is None:
+            return f"the field at +{off:#x} names {r.symbol}, whose address nothing gives"
+        if cell[0] != target + r.addend:
+            got = "nothing" if cell[0] is None else f"{cell[0]:#x}"
+            return f"the field at +{off:#x} names {target + r.addend:#x}, the original's holds {got}"
+    for i in range(len(static.data)):
+        if i not in covered and static.data[i] != theirs[i]:
+            return (f"the initial bytes differ at +{i:#x}: ours {static.data[i:i + 8].hex()}, "
+                    f"the original's {theirs[i:i + 8].hex()}")
+    return None
 
 
 def object_functions(path: Path) -> list[tuple[str, bytes, dict[int, int]]]:
@@ -844,10 +1010,34 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
         else:
             rep.mismatches.append(RelocMismatch(off, kind, r.symbol, r.addend, expected, actual, name))
 
+    in_got = getattr(original, "in_got", None)    # (hand-made test originals may have no GOT bounds)
+    region = getattr(original, "region", None)
+    got_cell = getattr(original, "got_cell", None) or getattr(original, "got_slot", None)
+
+    def misplaced(r: ObjReloc, address: int) -> str | None:
+        """Why the original's object at `address` cannot be the one our object defines for `r` (a different kind
+        of memory: REGIONS), or None; None too when our object does not define it or the original has no regions."""
+        if not r.home or region is None:
+            return None
+        part = region(address - r.addend)
+        if part in REGIONS.get(r.home, ()):
+            return None
+        return f"{r.symbol}: ours is in {r.home}, the original's in {part or 'no one part of the module'}"
+
+    def address_of(off: int) -> int:
+        """The absolute address the original's ADRP at `off` and its lo12 partner encode."""
+        return adrp_target(insn(off), res.address + off) + lo12_field(insn(partner[off]), res.relocs[partner[off]].type)
+
     for off, r in items:
         if off in paired and off not in partner:
             continue  # the lo12 half: handled with its page relocation
         pc = res.address + off
+        # A plain address (not a GOT load) that lands in the original's GOT names a slot as if it were the object:
+        # the mirror of a GOT reference held to the GOT (review of 2026-12-08, R2-14).
+        if r.type in ADRP_TYPES and off in partner and in_got is not None and in_got(address_of(off)):
+            rep.mismatches.append(RelocMismatch(off, "got-direct", r.symbol, r.addend, None, address_of(off),
+                                                detail=f"{r.symbol}: a plain address into the original's GOT"))
+            continue
         if r.section and r.data is None and off in partner and hasattr(original, "region") \
                 and hasattr(original, "data_at"):
             table = jump_table(res, orig, off, partner[off])
@@ -869,7 +1059,13 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             where = adrp_target(insn(off), pc) + lo12_field(insn(partner[off]), res.relocs[partner[off]].type)
             theirs = read(where, len(r.data))
             kind = "string" if kind == "string" else "const"
-            if theirs == r.data:
+            # The same bytes in writable data are another object: the program may change them (R2-14).
+            part = region(where, len(r.data)) if region is not None else "rodata"
+            if theirs == r.data and part != "rodata":
+                rep.mismatches.append(RelocMismatch(off, kind, r.symbol, r.addend, None, where,
+                                                    detail=f"{_excerpt(r.data, kind)}: ours is read-only data, the "
+                                                           f"original's is in {part or 'no one part of the module'}"))
+            elif theirs == r.data:
                 rep.checked[kind] += 1
             else:
                 detail = f"{_excerpt(r.data, kind)} -> original {_excerpt(theirs, kind)}"
@@ -900,8 +1096,17 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                 rep.unchecked["got-unpaired"] += 1
                 continue
             slot = adrp_target(insn(off), pc) + lo12_field(insn(partner[off]), GOT_LO12)
-            actual, name = original.got_slot(slot)
-            if expected is not None:
+            if in_got is not None and not in_got(slot):
+                rep.mismatches.append(RelocMismatch(off, "got", r.symbol, r.addend, expected, slot,
+                                                    detail=f"{r.symbol}: the original's cell is not in its GOT"))
+                continue
+            actual, name = got_cell(slot)
+            if actual is not None or name is not None:
+                rep.got_slots.append((slot, actual if actual is not None else name))
+            if expected is not None and actual == expected and misplaced(r, actual):
+                rep.mismatches.append(RelocMismatch(off, "got", r.symbol, r.addend, expected, actual,
+                                                    detail=misplaced(r, actual)))
+            elif expected is not None:
                 record("got", r, off, expected, actual, name)
             elif name is not None:
                 record("got-import", r, off, None, actual, name, ok=name == r.symbol)
@@ -929,7 +1134,12 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             page = adrp_target(insn(off), pc)
             if off in partner:
                 r2 = res.relocs[partner[off]]
-                record("adrp+lo12", r, off, expected, page + lo12_field(insn(partner[off]), r2.type))
+                actual = page + lo12_field(insn(partner[off]), r2.type)
+                if actual == expected and misplaced(r, actual):
+                    rep.mismatches.append(RelocMismatch(off, "adrp+lo12", r.symbol, r.addend, expected, actual,
+                                                        detail=misplaced(r, actual)))
+                else:
+                    record("adrp+lo12", r, off, expected, actual)
             else:
                 record("adrp", r, off, expected & ~0xFFF, page)
         else:  # an lo12 without its page load (the page was hoisted for another addend)
