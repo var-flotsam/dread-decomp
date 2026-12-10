@@ -642,6 +642,8 @@ class Machine:
     res_read: set | None = None  # (__init__; a Machine built bare, as the tests do, tracks nothing)
     res_written: set = frozenset()
     res_sret = False  # the last call returned through x8
+    # event index of each call -> the argument registers its callee may read beyond those compared (call, BOUND_ONLY)
+    bound_only: dict | None = None
     # The function under test's own abi_facts (port_lift.machine, the original's run): an indirect
     # call with x8 still as it came in is passed x8 when the function's callers set it (Facts.fwd).
     own_facts = None
@@ -1371,6 +1373,16 @@ class Machine:
                     and 100 + j in self.own_facts.args \
                     and self.reg(Q0 + QSTRIDE * (k - 100), 8) == self.entry_v.get(j)
             sel.append((k, 32 if narrow or (f is not None and (k < 9 or 100 <= k < 108) and k not in f.wide) else 64))
+        # The registers the callee may read beyond those selected (BOUND_ONLY): its facts' upper bound outside their
+        # estimate, every other argument register for a callee without facts. Not compared: a difference there makes
+        # the input decide nothing, and the function inconclusive (compare, port_lift's check).
+        chosen = {k for k, _ in sel}
+        if self.bound_only is None:
+            self.bound_only = {}
+        self.bound_only[len(getattr(self, "events", ()))] = tuple(   # (the call's event, recorded next)
+            k for k in list(range(9)) + list(range(100, 108))
+            if k not in chosen and self.state.get(k, "junk") != "junk" and k != self.target_reg
+            and (params is None or k in params) and (f is None or k in getattr(f, "bound", f.args)))
         # Arguments beyond the eight registers: the callee's stack slots at [sp + 8i] (key 200 + i),
         # 32 bits each (a 32-bit argument leaves the upper half of its slot unspecified).
         sp = self.reg(SP, 8)
@@ -2596,6 +2608,11 @@ class Verdict:
     covered: set = field(default_factory=set)
 
 
+# The reason compare() gives (after "skip: ") for a call where the runs differ only in a register the callee may
+# read outside its facts' estimate (Machine.bound_only): port_lift's check makes the function inconclusive on it.
+BOUND_ONLY = "a register only the bound holds"
+
+
 def compare(a: Machine, b: Machine, ret: str | None) -> str:
     """'' when two runs agree, 'skip: <why>' when the input decides nothing (the original faulted
     and the lift did not fault there; a run was cut off and nothing that was recorded differs),
@@ -2686,6 +2703,25 @@ def _compare(a: Machine, b: Machine, ret: str | None) -> str:
                 return False
         return True
 
+    # A call where the two runs agree on every register compared but differ in one the callee may read beyond them
+    # (Machine.bound_only: its facts' upper bound outside their estimate, review of 2026-12-09, R2-21): whether the
+    # callee reads it is not known, so the input decides nothing, when everything before it agrees (an earlier
+    # difference is reported below as before). port_lift's check makes the function inconclusive on it.
+    bound_at = getattr(a, "bound_only", None) or {}
+    for j in sorted(bound_at):
+        if j >= min(len(ea), len(eb)) or (jl is not None and j >= jl):
+            break
+        va, vb = ea[j][0], eb[j][0]
+        if va == vb or not same_call(va, vb):
+            continue
+        da, db = dict(va[3]), dict(vb[3])
+        differ = [k for k in bound_at[j] if not same_arg(da.get(k), db.get(k), frame)]
+        if not differ:
+            continue
+        if all((ea[i][0] == eb[i][0] or same_call(ea[i][0], eb[i][0])) and ea[i][1] == eb[i][1] for i in range(j)):
+            return f"skip: {BOUND_ONLY}: call {j} to {fmt(va[1])}: argument register {regname(differ[0])} " \
+                   f"({arg_text(da.get(differ[0]))} vs {arg_text(db.get(differ[0]))}), which the callee may read"
+        break
     # Both crashed after the same calls and writes (71004720d8: a register its callee is not passed
     # differs): no crash only the original had. The crash itself must be the same too: the same
     # access (load or store, its size) at the same address, after the same writes since the last

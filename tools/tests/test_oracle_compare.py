@@ -19,6 +19,7 @@ def machine() -> pcode_emu.Machine:
     m.target_reg = None
     m._loaded, m._all_loads = None, set()  # (no call event yet: load)
     m.entry_regs, m.save_slots, m.save_src = {}, {}, {}
+    m.events = []  # (call records the registers beyond its selection by the next event's index: bound_only)
     return m
 
 

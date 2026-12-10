@@ -214,7 +214,7 @@ static inline bool Differs(f32 a, f32 b) {
     return a - 0.001f > b || a + 0.001f < b;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x710119438c the two builds may differ in v3, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
     ReflectedObject* ai_object = self->owner->ai;
     UnkThornAI_l60ce44* ai = fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_710061f464())

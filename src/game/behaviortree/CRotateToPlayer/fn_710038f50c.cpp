@@ -73,7 +73,7 @@ struct UnkRotateToPlayer_l38f50c {
     bool horizontal;  // 0x34
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71006f4b0c the two builds may differ in v3, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 s32 fn_710038f50c(UnkRotateToPlayer_l38f50c* self) {
     UnkActor* player = fn_7100d7c990(self->actor);
     UnkActor* actor = self->actor;

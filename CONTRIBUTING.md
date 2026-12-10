@@ -105,7 +105,7 @@ reading code). Exact versions and the install commands are in `CLAUDE.md` and
 
 ```sh
 python -m venv .venv
-.venv/Scripts/python -m pip install lz4 mercury-engine-data-structures capstone pyelftools   # Windows path; bin/ elsewhere
+.venv/Scripts/python -m pip install lz4 mercury-engine-data-structures capstone==5.0.7 pyelftools   # Windows path; bin/ elsewhere
 .venv/Scripts/python tools/fetch_toolchains.py
 .venv/Scripts/python tools/fetch_sources.py
 ```

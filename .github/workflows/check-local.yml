@@ -142,7 +142,7 @@ env:
   # runs the step, catches that. tools/tests/test_decomp_paths.py fails when a module the check imports at load time
   # is missing here or from DECOMP_PATHS. One line, as above.
   ABI_PATHS: >-
-    ^tools/(abi_facts|asmdiff|callgraph|equiv_test|vtables|hostenv|nso|nso2elf)\.py$|^tools/recon/image\.py$|^tools/dread/(__init__|functions|global_names|names|paths|runlock)\.py$|^\.github/workflows/check-local\.yml$
+    ^tools/(abi_facts|asmdiff|callgraph|equiv_test|vtables|hostenv|nso|nso2elf)\.py$|^tools/recon/image\.py$|^tools/dread/(__init__|capstone_pin|functions|global_names|names|paths|renaming|runlock)\.py$|^\.github/workflows/check-local\.yml$
   # Changed paths that also regenerate the function list and compare it (tools/fnlist_check.py --derived, about two
   # minutes): the generator, the modules it loads, and the tracked files that decide a row's address, size or L flag.
   # data/functions/ is left out on purpose, as for ABI_PATHS: every check run checks it against the dump in seconds

@@ -389,7 +389,7 @@ address,size,name,name_source,subsystem,status
 0x710111a708,608,fn_710111a708,unknown,game/components?,U
 0x710111a968,592,fn_710111a968,unknown,game/components?,U
 0x710111abb8,428,fn_710111abb8,unknown,game/components?,O
-0x710111ad64,340,fn_710111ad64,unknown,game/components?,M
+0x710111ad64,340,fn_710111ad64,unknown,game/components?,U
 0x710111aeb8,392,fn_710111aeb8,unknown,game/components?,O
 0x710111b040,248,fn_710111b040,unknown,game/components?,U
 0x710111b138,248,fn_710111b138,unknown,game/components?,U

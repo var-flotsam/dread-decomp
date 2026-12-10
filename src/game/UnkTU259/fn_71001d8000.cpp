@@ -46,7 +46,7 @@ struct UnkEffectState_l1d8000 {
 extern HIDDEN UnkEffectState_l1d8000 g_unk_7101a1e84c;
 extern HIDDEN const UnkEffectParams_l1d8000 g_unk_7101648b48;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x7100076020 the two builds may differ in v3, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_71001d8000(f32 dt) {
     UnkEffectTimers_l1d8000& s = g_unk_716e595f88;
     UnkEffectState_l1d8000& e = g_unk_7101a1e84c;

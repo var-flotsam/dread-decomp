@@ -120,7 +120,7 @@ static inline bool HasCollision(const UnkActor& actor) {
     return actor.field_0x240 && actor.field_0x2a0;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at a call to 0x71000839a0 the two builds may differ in v0, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 bool fn_71007e3f6c(UnkScenarioComponent_l7e3f6c* self) {
     if (!self->check_actors)
         return false;

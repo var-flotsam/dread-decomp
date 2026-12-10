@@ -12,8 +12,19 @@ know which registers of a call to compare. This module computes, per function:
             A direct call reads its callee's `args` (recursively, memoized); an indirect call
             (blr/br) reads its target register, x0, the argument registers written earlier in
             the same block (the lifter's own rule for indirect calls) and `fwd`; every call
-            clobbers x0-x18 and v0-v7/v16-v31.
-  fwd       argument registers the function's direct callers set for it (written in the block
+            clobbers x0-x18 and v0-v7/v16-v31. An estimate: the lifter needs what the callee really takes.
+  upper     an upper bound of `args`, for the proofs (tools/equiv_test.py) and the emulator test, which must
+            not skip a register the function may read (review of 2026-12-09, R2-21; Facts.bound). The same
+            liveness once more, with nothing guessed: an indirect call, a `br` whose jump table is not
+            found and read, a callee without facts and a system call read every argument register; a direct
+            call reads its callee's bound; a variadic import, and an import taking a class by value (other
+            than the one-word classes of ONE_WORD), reads every argument register, and an import of a
+            scoped name its possible `this` and x8 as well.
+  reads, writes  each instruction's from capstone's access lists and tools/dread/renaming.py's roles by
+            rule (review of 2026-12-08, R2-1): a register is read when either says so; it is surely
+            written (Insn.defs: a write that hides an earlier value) only when both do, and possibly
+            written (Insn.may_defs: a write that sets a register for a later call) when either does.
+  fwd      argument registers the function's direct callers set for it (written in the block
             before the call and not read again before it; vector copies through q/v registers
             do not count): what an indirect call, whose callee nothing names, may be passed on.
             A wrapper `this->vf(0.0f)` reached as fn(this, 0.0f) reads s0 that way. x8 counts only
@@ -67,11 +78,15 @@ from capstone import arm64
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
 import callgraph  # noqa: E402
+from dread import capstone_pin  # noqa: E402
+
+capstone_pin.require()   # (the reads and writes below were checked against one capstone version only)
 
 MAX_SIZE = 65536
 # result_shape's and result_main's analysis (their cache is kept apart: a change does not cost the table)
-SHAPE_VERSION = 4
-CACHE_VERSION = 16  # bump when the analysis changes (AbiFacts.load ignores other versions)
+SHAPE_VERSION = 5   # (5: a write hides a caller's register only where capstone and the rule agree, R2-1)
+CACHE_VERSION = 19  # bump when the analysis changes (AbiFacts.load ignores other versions)
+#                     (18, R2-1 and R2-21: reads by union, two sets of writes, the bound; 17 was a trial's)
 MAX_DEPTH = 48  # callee recursion; deeper chains count as unknown
 INT_ARGS = frozenset(range(9))  # x0-x7 and x8
 FLOAT_ARGS = frozenset(range(100, 108))
@@ -88,10 +103,14 @@ CLIB = {"memcpy": (3, 0), "memmove": (3, 0), "memset": (3, 0), "memcmp": (3, 0),
         "asinf": (0, 1), "atanf": (0, 1), "vsnprintf": (4, 0), "snprintf": (3, 0), "sprintf": (2, 0),
         "__cxa_guard_acquire": (1, 0), "__cxa_guard_release": (1, 0), "__cxa_guard_abort": (1, 0),
         "__cxa_atexit": (3, 0), "__cxa_pure_virtual": (0, 0)}
+VARIADIC = frozenset({"snprintf", "sprintf"})  # CLIB entries that take more after their named parameters
 
 CS = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 CS.detail = True
 BRANCHES = ("b", "cbz", "cbnz", "tbz", "tbnz")
+# operations of one register and immediates whose result is a function of that register's value alone (the switch
+# index's value numbering, AbiFacts.checked)
+PURE_IMM = ("and", "ubfx", "sbfx", "lsr", "lsl", "asr", "add", "sub", "eor", "orr")
 # Corrections to capstone's register access (Insn.of).
 FLAGS_ONLY = frozenset({"cmp", "cmn", "tst"})
 # Vector-register forms that move one float (Clang 9 copies an FPR as `mov v0.16b, v8.16b`): not
@@ -109,6 +128,14 @@ class Facts:
     fwd: frozenset = frozenset()   # argument registers the callers set, for an indirect call
     stack_slots: int = 0           # 8-byte slots of the caller's frame read (stack arguments)
     open: bool = False             # an indirect call and no direct caller (module docstring)
+    # An upper bound of `args`, for a proof: what the function may read when every call nothing names (an
+    # indirect call, a callee without facts, a variadic import) is passed every argument register. None: `args`
+    # itself (an import with a fixed signature).
+    upper: frozenset | None = None
+
+    @property
+    def bound(self) -> frozenset:
+        return self.args if self.upper is None else self.upper
 
     @property
     def ints(self) -> int:
@@ -194,8 +221,10 @@ def signature_facts(demangled: str) -> Facts | None:
     scope = name.rsplit("::", 1)[0].rsplit("::", 1)[-1] if "::" in name else ""
     if scope[:1].isupper():
         ints, wide = 1, {0}  # (this: a member of a class, CamelCase in the SDK as in the game)
+    unknown = False   # (a parameter whose registers the name does not tell: Facts.upper is every one)
     for p in params:
         if p == "...":
+            unknown = True
             continue
         if p in FLOAT_PARAMS:
             if p == "double":
@@ -204,11 +233,42 @@ def signature_facts(demangled: str) -> Facts | None:
         else:
             if p not in NARROW_PARAMS:
                 wide.add(ints)
+                unknown = unknown or by_value(p)
             ints += 1
     stack = ints > 8 or floats > 8
     ints, floats = min(ints, 8), min(floats, 8)
-    return Facts(frozenset(range(ints)) | frozenset(range(100, 100 + floats)), stack,
-                 frozenset(k for k in wide if k < 8 or 100 <= k < 108))
+    args = frozenset(range(ints)) | frozenset(range(100, 100 + floats))
+    # The bound (Facts.upper): every argument register for a variadic import or a class by value (two registers,
+    # or an aggregate of floats); else the registers above, a `this` a lowercase class scope hides
+    # (std::__1::basic_string<...>::append) and x8, where a result the name does not show is built.
+    upper = ARGS if unknown else args | ({min(ints, 7)} if scope and not scope[:1].isupper() else set()) | {8}
+    return Facts(args, stack, frozenset(k for k in wide if k < 8 or 100 <= k < 108), upper=upper)
+
+
+# Integer types by value that take one x register (beside NARROW_PARAMS), and the SDK's one-word classes
+# (signature_facts' docstring): a parameter of another named type by value is a class or an enumeration,
+# which the name does not tell apart, and a class may take two registers or float registers (by_value).
+WORD_PARAMS = frozenset({"long", "unsigned long", "long long", "unsigned long long", "char8_t", "decltype(nullptr)",
+                         "std::nullptr_t"})
+ONE_WORD = frozenset({"nn::os::Tick", "nn::TimeSpan", "nn::fs::FileHandle"})
+
+
+def by_value(param: str) -> bool:
+    """Whether a demangled parameter type that is not a float or NARROW_PARAMS may be a class by value: not a
+    pointer, reference or function pointer (at the top level, outside template arguments), not a WORD_PARAMS
+    integer, not ONE_WORD."""
+    top, depth = [], 0
+    for c in param:
+        if c == "<":
+            depth += 1
+        elif c == ">":
+            depth -= 1
+        elif depth == 0:
+            top.append(c)
+    t = "".join(top).strip()
+    if "*" in t or "&" in t:
+        return False
+    return param not in WORD_PARAMS and param not in ONE_WORD
 
 
 _KEYS: dict[int, object] = {}
@@ -237,6 +297,37 @@ def _reg_key(cs_reg: int):
     return None
 
 
+# Reads capstone's access lists miss (review of 2026-12-08, R2-1 (c)): a register a callee reads only through one
+# of these would be left out of its arguments. For an instruction the proofs' tables know, the reads follow from
+# its kind and each operand's position (tools/dread/renaming.py, rule_roles); for these families outside the
+# tables, every register named after the first is read, and the first too where the instruction keeps part of it.
+NARROW_HIGH = frozenset("xtn2 sqxtn2 uqxtn2 sqxtun2 fcvtn2 fcvtxn2 shrn2 rshrn2 sqshrn2 uqshrn2 sqrshrn2 uqrshrn2 "
+                        "sqshrun2 sqrshrun2 addhn2 raddhn2 subhn2 rsubhn2".split())
+
+
+def rule_reads(x) -> list:
+    """The capstone registers `x` reads by rule (beside what capstone reports); empty when no rule covers it."""
+    from dread import renaming
+    roles = renaming.rule_roles(CS, x)
+    if roles is not None:
+        return [x.operands[k].reg for k, role in roles.items() if role != "def"]
+    ops = [op for op in x.operands if op.type == arm64.ARM64_OP_REG]
+    if x.mnemonic in NARROW_HIGH or x.mnemonic in renaming.READS_DEST:
+        return [op.reg for op in ops]
+    if x.mnemonic == "tbl":
+        return [op.reg for op in ops[1:]]
+    return [op.reg for op in ops if op.access == 0]   # capstone says nothing about the operand: count it as read
+
+
+def rule_writes(x) -> list | None:
+    """The register operands `x` writes by rule; None when no rule covers the instruction."""
+    from dread import renaming
+    roles = renaming.rule_roles(CS, x)
+    if roles is None:
+        return None
+    return [x.operands[k].reg for k, role in roles.items() if role != "use"]
+
+
 @dataclass(frozen=True)
 class Insn:
     """What liveness needs of one instruction."""
@@ -251,6 +342,11 @@ class Insn:
     xreads: frozenset    # registers read in their 64-bit form or wider: x<n>, and d/q/v<n> (Facts.wide)
     vec: bool            # a q register, or a v register outside SCALAR_COPIES: a vector copy, not a float argument
     vcopy: bool = False  # a whole-register copy `mov v<d>.16b, v<s>.16b` or `fmov d<d>, d<s>` (Facts.wide)
+    # `uses` are the registers either source reports read. `defs` are those surely written (capstone and the rule
+    # agree): a write that hides an earlier value (liveness, result_shape's and result_main's scans). `may_defs`
+    # are those either source reports: a write that sets a register for a later call (evidence, call_uses, held)
+    # or may change one (untouched). One set cannot be careful for both uses (review of 2026-12-08, R2-1).
+    may_defs: frozenset = frozenset()
 
     @staticmethod
     def of(x) -> "Insn":
@@ -266,6 +362,14 @@ class Insn:
         elif x.mnemonic in NO_DEST_READ and ops and "[" not in x.op_str.split(",", 1)[0]:  # (not a lane write)
             sources = {op.reg for op in ops[1:]}
             r = [q for q in r if q != ops[0].reg or q in sources]
+        r = list(r) + rule_reads(x)     # (a read either source reports is a read: an argument too many only costs proofs)
+        named, by_rule = {op.reg for op in ops}, rule_writes(x)
+        if by_rule is None:   # (no rule: capstone alone says what is surely written; the first register named, the
+            #                    destination's place, and any it reports no access for may be)
+            may = list(w) + [op.reg for k, op in enumerate(ops) if k == 0 or op.access == 0]
+        else:
+            may = list(w) + by_rule
+            w = [q for q in w if q not in named or q in by_rule]
         regs = tuple(reg_key(op.reg) for op in ops)
         mem = [op for op in x.operands if op.type == arm64.ARM64_OP_MEM]
         # (immediates with their lsl shift: `sub sp, sp, #1, lsl #12` moves sp by 4 KiB)
@@ -280,7 +384,8 @@ class Insn:
                         x.mnemonic not in SCALAR_COPIES and any(CS.reg_name(op.reg)[0] == "v" for op in ops)),
                     x.mnemonic in ("mov", "fmov") and len(ops) == 2 and "[" not in x.op_str
                     and all(isinstance(k, int) and k >= 100 for k in regs)
-                    and len({CS.reg_name(op.reg)[0] for op in ops}) == 1 and CS.reg_name(ops[0].reg)[0] in "vd")
+                    and len({CS.reg_name(op.reg)[0] for op in ops}) == 1 and CS.reg_name(ops[0].reg)[0] in "vd",
+                    frozenset(k for k in map(reg_key, may) if k is not None))
 
 
 def _most(a: bool | None, b: bool | None) -> bool | None:
@@ -309,6 +414,7 @@ class AbiFacts:
         self._evidence: dict[int, frozenset] = {}  # evidence, for result_main's next calls
         self._fwd: dict[int, frozenset] = {}
         self._wide = False  # liveness over 64-bit reads only (Facts.wide)
+        self._upper = False  # liveness with every unnamed call passed every argument register (Facts.upper)
 
     def load(self, path: Path) -> None:
         """The complete table an earlier run computed (complete()); a partial one is ignored."""
@@ -402,7 +508,7 @@ class AbiFacts:
         if name is not None:
             c = CLIB.get(name)
             f = Facts(frozenset(range(c[0])) | frozenset(range(100, 100 + c[1])), False,
-                      frozenset(range(c[0]))) if c else self.import_facts(addr)
+                      frozenset(range(c[0])), upper=ARGS if name in VARIADIC else None) if c else self.import_facts(addr)
             self._facts[addr] = f
             return f
         if addr in self._busy or depth > MAX_DEPTH:
@@ -412,9 +518,9 @@ class AbiFacts:
             self._facts[addr] = None
             return None
         self._busy.add(addr)
-        outer = self._wide
+        outer, outer_upper = self._wide, self._upper
         try:
-            self._wide = False
+            self._wide = self._upper = False
             live_in, _ = self.liveness(addr, ins, depth)
             args = frozenset(k for k in live_in[0] if k in ARGS)
             # The same backward pass over 64-bit reads only (x<n>, a callee's wide arguments):
@@ -422,10 +528,15 @@ class AbiFacts:
             self._wide = True
             live_wide, _ = self.liveness(addr, ins, depth)
             slots = self.stack_slots(ins)
+            # Once more for the upper bound: an indirect call, and a call whose callee has no facts, read every
+            # argument register; a direct call reads its callee's bound.
+            self._wide, self._upper = False, True
+            live_most, _ = self.liveness(addr, ins, depth)
             f = Facts(args, slots > 0, frozenset(k for k in args if (k < 9 or 100 <= k < 108) and k in live_wide[0]),
-                      self.fwd_of(addr, ins), slots, self.is_open(addr, ins))
+                      self.fwd_of(addr, ins), slots, self.is_open(addr, ins),
+                      args | frozenset(k for k in live_most[0] if k in ARGS))
         finally:
-            self._wide = outer
+            self._wide, self._upper = outer, outer_upper
             self._busy.discard(addr)
         self._facts[addr] = f
         return f
@@ -447,6 +558,15 @@ class AbiFacts:
         """Whether the br at ins[i] dispatches a switch (Clang's `adr` shortly before), not a call."""
         return any(y.mnemonic == "adr" for y in ins[max(i - 10, 0):i])
 
+    def switch(self, ins: list, i: int, at: dict[int, int]) -> bool:
+        """Whether liveness takes the br at ins[i] for a switch: by jump_table's guess for the estimate; for the
+        bound (Facts.upper) only when its table is found and read and every target is in the function, else it is
+        an indirect call (review of 2026-12-09, R2-21, step 5)."""
+        if not self._upper:
+            return self.jump_table(ins, i)
+        targets = self.table_targets(ins, i)
+        return targets is not None and all(t in at for t in targets)
+
     def cases(self, ins: list, i: int, starts: set[int], at: dict[int, int]) -> list[int]:
         """The successors of the switch br at ins[i]: the targets its jump table holds, or, when the
         table is not found, every block after it (its cases and what follows them; more than the
@@ -456,28 +576,119 @@ class AbiFacts:
             return sorted({at[t] for t in targets})
         return [at[t] for t in sorted(starts) if t > ins[i].address and t in at]
 
-    def table_targets(self, ins: list, i: int) -> list[int] | None:
+    @staticmethod
+    def index_copy(y) -> bool:
+        """Whether y copies a switch index unchanged into its first register: `mov`, or a zero extension of the
+        32-bit value the check compared (`and #0xffffffff`, `uxtw`, `ubfx #0, #32`)."""
+        return (y.mnemonic == "mov" and not y.imms) or (y.mnemonic == "and" and y.imms == (0xFFFFFFFF,)) \
+            or y.mnemonic == "uxtw" or (y.mnemonic == "ubfx" and y.imms == (0, 32))
+
+    @staticmethod
+    def bounds_branch(ins: list, k: int, i: int) -> str | None:
+        """The bounds branch of the check at ins[k]: the first branch after it, `b.hi` or `b.hs`, with nothing
+        between that sets the flags or branches (a store may come between). None otherwise."""
+        for y in ins[k + 1:i]:
+            if y.mnemonic in ("b.hi", "b.hs"):
+                return y.mnemonic
+            if "nzcv" in y.may_defs or AbiFacts.ends_block(y):
+                return None
+        return None
+
+    def checked(self, ins: list, i: int, k: int, k_load: int) -> int | None:
+        """The entry count of the switch br at ins[i] from its bounds check `cmp <r>, #<n>` at ins[k], or None
+        when the check does not bound the index the table load at ins[k_load] reads: the first branch after the
+        check must be `b.hi` (n + 1 entries) or `b.hs` (n) with no flag write between (bounds_branch); from the
+        start of the check's block to the br the code must be straight (no branch target but that start, no branch
+        but the bounds branch), and the load's index must hold the value the check compared, by value numbering
+        over that stretch (a copy or zero extension keeps a value, index_copy; the same operation on the same value
+        with an immediate gives the same value; anything else written is a new value). A count from another
+        compare reads part of the table and leaves cases out of the bound's liveness (review of #1158, 2026-12-10:
+        two such tables in 2.1.0); a None makes the br an indirect call there."""
+        after = self.bounds_branch(ins, k, i)
+        if after is None:
+            return None
+        lo = ins[0].address
+        hi = lo + 4 * len(ins)
+        targets = {t for x in ins if x.mnemonic in BRANCHES or x.mnemonic.startswith("b.") for t in x.imms
+                   if lo <= t < hi}
+        s = k
+        while s > 0 and ins[s].address not in targets and not self.ends_block(ins[s - 1]):
+            s -= 1
+        branched = False
+        for y in ins[k + 1:i]:
+            if y.address in targets:
+                return None
+            if self.ends_block(y):
+                if branched or y.mnemonic != after:
+                    return None
+                branched = True
+        load = ins[k_load]
+        index = set(load.uses - {load.mem[0]})
+        if len(index) != 1:
+            return None
+        vals: dict = {}
+
+        def val(r):
+            return vals.get(r, ("entry", r))
+        compared = None
+        for j in range(s, k_load):
+            y = ins[j]
+            if j == k:
+                compared = val(y.reg_ops[0])
+            dests = {r for r in y.may_defs if r != "nzcv"}
+            if not dests or y.mnemonic in FLAGS_ONLY:    # (a compare writes the flags alone: Insn.of)
+                continue
+            if len(y.reg_ops) == 2 and dests == {y.reg_ops[0]} and self.index_copy(y):
+                vals[y.reg_ops[0]] = val(y.reg_ops[1])
+            elif len(y.reg_ops) == 2 and dests == {y.reg_ops[0]} and y.imms and y.mnemonic in PURE_IMM:
+                vals[y.reg_ops[0]] = (y.mnemonic, val(y.reg_ops[1]), y.imms)
+            else:
+                for r in dests:
+                    vals[r] = ("def", y.address, r)
+        if compared is None or val(next(iter(index))) != compared:
+            return None
+        return ins[k].imms[0] + (1 if after == "b.hi" else 0)
+
+    @staticmethod
+    def ends_block(y) -> bool:
+        """Whether control may leave the straight line after y (a branch, a call or a return)."""
+        return y.mnemonic in BRANCHES or y.mnemonic.startswith("b.") or y.mnemonic in ("bl", "blr", "br", "ret")
+
+    def table_targets(self, ins: list, i: int, strict: bool | None = None) -> list[int] | None:
         """The targets of Clang's compressed jump table dispatched by the br at ins[i]:
         `cmp w<i>, #<n>; b.hi ...; adrp x<t>, ...; add x<t>, x<t>, #...; adr x<c>, <base>;
         ldrb/ldrh w<e>, [x<t>, x<i>...]; add x<c>, x<c>, x<e>, lsl #2; br x<c>` (n + 1 entries of 1
-        or 2 bytes, each a word offset from <base>). None for another shape or without the image."""
+        or 2 bytes, each a word offset from <base>). None for another shape or without the image.
+
+        `strict` (default: for the bound, Facts.upper) takes the entry count from the bounds check only (checked()).
+        Otherwise the count is the first `cmp` with an immediate before the table's address, as the estimate has
+        always taken it; tools/gen_lift.py's facts stay as they were."""
         data = getattr(getattr(self.orig, "img", None), "data", None)
         if data is None:
             return None
-        window = ins[max(i - 16, 0):i]
         c = ins[i].reg0
         base = load = table = count = None
+        k_load = k_cmp = None
+        window = ins[max(i - 16, 0):i]
+        first = max(i - 16, 0)
         for k in range(len(window) - 1, -1, -1):
             y = window[k]
             if base is None and y.mnemonic == "adr" and y.reg_ops[:1] == (c,) and y.imms:
                 base = y.imms[0]
             elif load is None and y.mnemonic in ("ldrb", "ldrh") and y.mem:
-                load = (y.mem[0], 1 if y.mnemonic == "ldrb" else 2)
-            elif load and table is None and y.mnemonic == "add" and y.reg_ops[:1] == (load[0],) and y.imms                     and k and window[k - 1].mnemonic == "adrp" and window[k - 1].reg_ops[:1] == (load[0],):
+                load, k_load = (y.mem[0], 1 if y.mnemonic == "ldrb" else 2), first + k
+            elif load and table is None and y.mnemonic == "add" and y.reg_ops[:1] == (load[0],) and y.imms \
+                    and k and window[k - 1].mnemonic == "adrp" and window[k - 1].reg_ops[:1] == (load[0],):
                 table = window[k - 1].imms[0] + y.imms[0]
             elif table is not None and count is None and y.mnemonic == "cmp" and y.imms:
-                count = y.imms[0] + 1
-        if None in (base, load, table, count) or count > 4096:
+                count, k_cmp = y.imms[0] + 1, first + k
+        if None in (base, load, table, count):
+            return None
+        if self._upper if strict is None else strict:
+            count = self.checked(ins, i, k_cmp, k_load)
+            if count is None:
+                return None
+        if not 0 < count <= 4096:
             return None
         import asmdiff
         off = table - asmdiff.BASE
@@ -529,8 +740,8 @@ class AbiFacts:
                     if y.mnemonic in ("bl", "blr"):
                         break
                     if not y.vec:
-                        ev |= (y.defs & ARGS) - later - {8}
-                        if x.mnemonic == "bl" and 8 in y.defs and 8 not in later and self.frame_address(y):
+                        ev |= (y.may_defs & ARGS) - later - {8}
+                        if x.mnemonic == "bl" and 8 in y.may_defs and 8 not in later and self.frame_address(y):
                             ev.add(8)  # x8 at a slot of the caller's frame: the result built there
                     later |= y.uses
 
@@ -549,14 +760,16 @@ class AbiFacts:
         if target is not None:
             f = self.facts(target, depth + 1)
             if f is not None:
-                return set(f.wide if self._wide else f.args)
+                return set(f.wide if self._wide else f.bound if self._upper else f.args)
+        if self._upper:
+            return set(ARGS) | ({reg} if reg is not None else set())
         uses = {0}
         if reg is not None:
             uses.add(reg)
         for x in reversed(block[:k]):
             if x.mnemonic in ("bl", "blr"):
                 break
-            uses |= x.defs & ARGS
+            uses |= x.may_defs & ARGS
         return uses
 
     def liveness(self, addr: int, ins: list, depth: int, ret_uses: frozenset = frozenset()):
@@ -572,6 +785,8 @@ class AbiFacts:
         fwd = self.fwd_of(addr, ins)  # what an indirect call is passed on (Facts.fwd)
         if self.is_open(addr, ins):
             fwd = fwd | frozenset(range(8))  # (Facts.open: every integer argument register)
+        if self._upper:
+            fwd = ARGS
         # Blocks for the indirect-call rule: a block starts at a branch target or after a branch.
         starts = self.block_starts(addr, ins)
         block_of: list[tuple[int, int]] = []
@@ -601,7 +816,7 @@ class AbiFacts:
                 reg = x.reg0
                 u = self.call_uses(None, block, len(block) - 1, depth, reg) | fwd
                 d = set(CLOBBER) | {30}
-            elif m == "br" and self.jump_table(ins, i):
+            elif m == "br" and self.switch(ins, i, at):
                 u, d, fall = {x.reg0}, set(), self.cases(ins, i, starts, at)
             elif m == "br":
                 reg = x.reg0
@@ -620,6 +835,8 @@ class AbiFacts:
                         fall = fall + [at[t]]
                 else:  # a conditional tail call
                     u |= self.call_uses(t, block, len(block) - 1, depth) | set(ret_uses)
+            elif self._upper and m in ("svc", "hvc", "smc"):
+                u |= ARGS  # (the bound: a system call's arguments are the argument registers)
             if m == "movk":
                 u |= d  # keeps the other halves
             uses[i], defs[i], succ[i] = u, d, fall
@@ -694,7 +911,7 @@ class AbiFacts:
             if x.mnemonic in ("bl", "blr"):
                 out = (s - CLOBBER) | RESULTS
             else:
-                out = s | (x.defs & regs)
+                out = s | (x.may_defs & regs)
             for j in succ[i]:
                 new = out if live_in[j] is None else live_in[j] | out
                 if new != live_in[j]:
@@ -716,7 +933,8 @@ class AbiFacts:
         while work:
             i = work.pop()
             x, s = ins[i], live_in[i]
-            out = s - CLOBBER if x.mnemonic in ("bl", "blr") else s - x.defs
+            # (a register either source may write no longer surely holds the entry's value: may_defs, R2-1)
+            out = s - CLOBBER if x.mnemonic in ("bl", "blr") else s - x.may_defs
             for j in succ[i]:
                 new = out if live_in[j] is None else live_in[j] & out
                 if new != live_in[j]:

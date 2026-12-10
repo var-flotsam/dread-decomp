@@ -97,7 +97,7 @@ inline void AddPush(UnkCoreXMovement_l4da7dc* movement, const base::math::Vector
     Push(movement, &total);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71007c3a38 the two builds may differ in v1, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
     if (u32 r = fn_71003adaf8(reinterpret_cast<UnkQuetzoaXAI_b58*>(self),
                               reinterpret_cast<UnkQuetzoaXMessage_b58*>(hit)))

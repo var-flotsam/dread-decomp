@@ -29,9 +29,14 @@ original, b in ours), and needs no emulator, no inputs and no game data:
 
 What a pass assumes, beyond the two versions placed at the same address with relocations naming the same targets
 (the caller checks those: tools/asmdiff.py check_relocs):
-  - capstone's decoding is right: which operands an instruction reads and writes (with corrections here for the
-    compare aliases, read-modify-write instructions, vector orr/bic with an immediate, vector lanes and atomics,
-    all of which count as a read; tools/tests/test_renaming.py's ROLES checks about 110 forms);
+  - capstone's decoding is right: which instruction a word is and its operands. Which operands it reads and
+    writes is taken from two sources joined (review of 2026-12-08, R2-1): capstone's access table (with corrections
+    here for the compare aliases, read-modify-write instructions, vector orr/bic with an immediate, vector lanes
+    and atomics, all of which count as a read) and a table of roles by rule (rule_roles). Where they agree that is
+    the role; where they disagree the operand is read and written, except in the reviewed forms where capstone
+    5.0.7 is known wrong (_capstone_wrong), where the rule stands. tools/tests/test_renaming.py's ROLES checks
+    about 110 forms, tools/tests/test_roles_sweep.py every word of slices of the encoding space against a
+    committed expectation, and the module refuses another capstone version (tools/dread/capstone_pin.py);
   - callees follow AAPCS64: they read only the argument registers, sp and memory; they preserve x19-x29, sp and
     d8-d15; their results depend only on what they read; a callee-saved register's value is no input to them;
     they do not walk the frame-pointer chain into this frame, and read above their sp only the stack arguments
@@ -69,7 +74,9 @@ from __future__ import annotations
 
 import re
 
-ARGS = [("x", n) for n in range(9)] + [("v", n) for n in range(8)]
+from dread import capstone_pin
+
+ARGS =[("x", n) for n in range(9)] + [("v", n) for n in range(8)]
 RESULTS_ALL = [("x", 0), ("x", 1)] + [("v", n) for n in range(4)]
 CALLEE_SAVED = [("x", n) for n in range(19, 29)] + [("v", n) for n in range(8, 16)]
 PRESERVED = frozenset(CALLEE_SAVED + [("x", 29), ("x", 18), ("sp",)])
@@ -170,6 +177,7 @@ def _abstract(op_str: str) -> str:
 
 def _decode(code: bytes):
     import capstone
+    capstone_pin.require()   # (the roles below were checked against one capstone version only)
     cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
     cs.detail = True
     out = []
@@ -413,6 +421,52 @@ def _size_of(mnemonic: str, reg: str) -> int:
     return {"x": 8, "d": 8, "w": 4, "s": 4, "h": 2, "b": 1, "q": 16}.get(reg[:1], 16)
 
 
+def rule_roles(cs, insn):
+    """The role of each register operand ("use", "def" or "usedef", by operand index) from the instruction's kind
+    and the operand's position, as the A64 instruction set gives them; None for an instruction no rule covers.
+    A second source beside capstone's access table, which is wrong for some forms (review of 2026-12-08, R2-1).
+    It covers what the proofs' tables hold (COMPARES, the branches that read a register, atomics, exclusives,
+    STORES, LOADS, PURE) and the element moves `smov`, `umov` and `mrs`; tools/abi_facts.py reads it too."""
+    from capstone import arm64_const as c
+    capstone_pin.require()
+    m, ops = insn.mnemonic, insn.operands
+    regs = [k for k, o in enumerate(ops) if o.type == c.ARM64_OP_REG]
+    first_mem = next((k for k, o in enumerate(ops) if o.type == c.ARM64_OP_MEM), None)
+    if m in COMPARES or m in ("cbz", "cbnz", "tbz", "tbnz", "br", "blr", "ret"):
+        return {k: "use" for k in regs}
+    if ATOMIC.match(m):
+        return {k: "usedef" for k in regs}
+    if m.startswith(("stxr", "stxp", "stlxr", "stlxp")):     # the status register is written, the rest read
+        return {k: ("def" if n == 0 else "use") for n, k in enumerate(regs)}
+    if m in STORES or m in RELEASES:
+        return {k: "use" for k in regs}
+    if m in LOADS or m in ACQUIRES or m.startswith(("ldxr", "ldxp", "ldaxr", "ldaxp")):
+        if first_mem is None:
+            return None
+        lane = any(ops[k].vector_index != -1 for k in regs if k < first_mem)   # (a lane load keeps the other lanes)
+        return {k: (("usedef" if lane else "def") if k < first_mem else "use") for k in regs}
+    if m in PURE or m in ("mrs", "smov", "umov"):   # (smov, umov: capstone reports no access at all for some forms)
+        dest = ops[0] if regs and regs[0] == 0 else None
+        reads_dest = dest is not None and (
+            m in READS_DEST or dest.vector_index != -1
+            or (m in READS_DEST_IMM and any(o.type == c.ARM64_OP_IMM for o in ops)
+                and cs.reg_name(dest.reg)[:1] in "vqdsbh"))
+        return {k: (("usedef" if reads_dest else "def") if k == 0 else "use") for k in regs}
+    return None
+
+
+def _capstone_wrong(insn, name: str, seen_mem: bool, want: str, got: str) -> bool:
+    """The forms where capstone 5.0.7's access is known wrong and the rule stands alone (each one read against the
+    instruction set): the 32-bit `adds` with an immediate, whose destination it marks read; a structure load's
+    list register, which it marks read (R2-1 (a) and (b))."""
+    from capstone import arm64_const as c
+    if got != "use" or want == "use":
+        return False
+    if insn.mnemonic == "adds" and name[:1] == "w" and any(o.type == c.ARM64_OP_IMM for o in insn.operands):
+        return True
+    return insn.mnemonic in ("ld1", "ld2", "ld3", "ld4", "ld1r", "ld2r", "ld3r", "ld4r") and not seen_mem
+
+
 class _Insn:
     """One instruction of each version, checked to be the same apart from registers, with the register pairs it
     reads and writes."""
@@ -439,6 +493,7 @@ class _Insn:
         self.post = None        # a post-index write-back's amount
         self.post_reg = False   # a post-index write-back by a register (`ld1 {v0.16b}, [x0], x2`): no constant
         self.regs_a: list[str] = []
+        self.roles: list = []   # (operand index, role) of each renameable register operand (tools/tests/test_roles_sweep.py)
         compare = a.mnemonic in COMPARES
         rmw_all = bool(ATOMIC.match(a.mnemonic))
         reads_dest = a.mnemonic in READS_DEST or (
@@ -448,6 +503,7 @@ class _Insn:
         #                              (or the frame pointer) copied, added to or stored as a value
         explicit_a, explicit_b = set(), set()
         seen_mem = False
+        rule = rule_roles(cs, a)
         for k, (x, y) in enumerate(zip(a.operands, b.operands)):
             if x.type != y.type or x.shift.type != y.shift.type or x.shift.value != y.shift.value \
                     or x.ext != y.ext or x.vas != y.vas or x.vector_index != y.vector_index:
@@ -476,6 +532,12 @@ class _Insn:
                     role = "use"
                 else:
                     role = "def"
+                want = rule.get(k) if rule is not None else None
+                if want is not None and want != role:
+                    # Two sources disagree. Where capstone is known wrong the rule stands; anywhere else neither is
+                    # trusted alone: the register is read and written (a use that is not one only costs proofs).
+                    role = want if _capstone_wrong(a, na, seen_mem, want, role) else "usedef"
+                self.roles.append((k, role))
                 if role in ("use", "usedef") and ra in (("sp",), ("x", 29)):
                     self.frame_src.add(ra)
                 if role in ("use", "usedef"):
