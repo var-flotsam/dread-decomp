@@ -94,7 +94,9 @@ class Evidence(unittest.TestCase):
                "detail": equiv_test.short(detail), "proof": "", "crosscheck": ""}
         good = {"address": "0x10", "digest": "a2:x", "verdict": "proved", "detail": detail, "rules": 13}
         self.assertEqual(equiv_test.evidence_plan({0x10: row}, [good]), {0x10: ("walk", "pass")})
-        for bad in (dict(good, digest="a2:y"), dict(good, rules=12), dict(good, prove_only=True),
+        no_rules = dict(good)
+        del no_rules["rules"]
+        for bad in (no_rules, dict(good, digest="a2:y"), dict(good, rules=12), dict(good, prove_only=True),
                     dict(good, verdict="tested"), dict(good, detail="symbolic: other")):
             self.assertEqual(equiv_test.evidence_plan({0x10: row}, [bad]), {}, bad)
         filled = dict(row, proof="walk", crosscheck="inconclusive")
@@ -135,7 +137,7 @@ class SmallBody(unittest.TestCase):
         for n in (2, 3):
             g = gate(n, ["Assign"])
             self.assertFalse(g.small_body())
-            self.assertIn("no small-body exception, as it calls Assign", g.refusal())
+            self.assertIn("no small-body exception, as it uses Assign", g.refusal())
         self.assertIsNone(gate(equiv_test.MIN_REJECTED, ["Assign"]).refusal())   # (the full count still suffices)
 
     def test_the_exception_is_no_wider_than_before(self):
@@ -162,32 +164,97 @@ class SmallBody(unittest.TestCase):
                 "    if (s) fn_7100000100(s, o);\n"
                 "}\n")
         got = equiv_test.own_file_helpers(text, self.span(text, "fn_7100000100"))
-        self.assertEqual(got, ["Assign", "Set"])   # not a declaration only, a comment, a literal or itself
+        self.assertEqual(got, ["R", "Assign", "Set"])   # not a declaration only, a comment, a literal or itself
 
     def test_a_body_with_no_helper_of_its_file(self):
-        text = "void Other(int*);\nvoid fn_7100000100(int* p) {\n    Other(p);\n    *p = 1;\n}\n"
+        text = ("#include \"a.h\"\nstruct Fwd;\nvoid Other(int*);\n// Helper(p) { }\n"
+                "void fn_7100000100(int* p, Fwd* f) {\n    Other(p);\n    *p = 1 + *p;\n}\n")
         self.assertEqual(equiv_test.own_file_helpers(text, self.span(text, "fn_7100000100")), [])
         self.assertFalse(equiv_test.defined_in(text, "Other"))
         self.assertTrue(equiv_test.defined_in(text, "fn_7100000100"))
+
+    # The review of #1163's probe: each of these runs code of its own file and must not get the exception.
+    MISSES = {
+        "plain": ("static inline int H(int x){ return x*3+1; }\n", "int fn_7100000100(int a){ return H(a); }"),
+        "template call": ("template <class T> static inline T H(T x){ return x*3+1; }\n",
+                          "int fn_7100000100(int a){ return H<int>(a); }"),
+        "template specialised": ("template <int N> void SetX(int* p);\ntemplate <> void SetX<0>(int* p) { *p = 3; }\n",
+                                 "void fn_7100000100(int* p){ SetX<0>(p); }"),
+        "attribute before": ("static __attribute__((always_inline)) int H(int x){ return x*3; }\n",
+                             "int fn_7100000100(int a){ return H(a); }"),
+        "operator=": ("struct R { int a,b; R& operator=(const R& o){ if(this!=&o){a=o.b;b=o.a;} return *this; } };\n",
+                      "void fn_7100000100(R* s, const R* o){ *s = *o; }"),
+        "operator+": ("struct V { int x; };\nstatic inline V operator+(V a, V b){ V r; r.x=a.x*2+b.x; return r; }\n",
+                      "V fn_7100000100(V a, V b){ return a + b; }"),
+        "default ctor no parens": ("struct S { int a; S(){ a = 7; } };\n", "void fn_7100000100(S* s){ new (s) S; }"),
+        "brace ctor": ("struct S { int a; S(int x){ a = x*3; } };\n", "S fn_7100000100(int x){ return S{x}; }"),
+        "member call": ("struct S { int a; int Get() const { return a*3; } };\n",
+                        "int fn_7100000100(const S* s){ return s->Get(); }"),
+        "macro": ("#define H(x) ((x)*3+1)\n", "int fn_7100000100(int a){ return H(a); }"),
+        "object macro": ("#define K (3)\n", "int fn_7100000100(int a){ return a * K; }"),
+        "file lambda": ("static auto H = [](int x) { return x*3+1; };\n", "int fn_7100000100(int a){ return H(a); }"),
+        "destructor": ("struct S { int* p; ~S(){ *p = 3; } };\n", "void fn_7100000100(int* q){ S s{q}; }"),
+        "out-of-line member": ("struct S { int a; int Get() const; };\nint S::Get() const { return a*3; }\n",
+                               "int fn_7100000100(const S* s){ return s->Get(); }"),
+        "conversion op": ("struct S { int a; operator int() const { return a*3; } };\n",
+                          "int fn_7100000100(const S* s){ return *s; }"),
+        "template class member": ("template<class T> struct S { T a; T Get() const { return a*3; } };\n",
+                                  "int fn_7100000100(const S<int>* s){ return s->Get(); }"),
+        "alias": ("struct S { int a; };\nusing T = S;\n", "int fn_7100000100(const T* s){ return s->a; }"),
+        "after the body": ("struct S;\nint Get(const S* s);\n",
+                           "int fn_7100000100(const S* s){ return Get(s); }\nint Get(const S* s) { return 3; }"),
+    }
+
+    def test_every_form_of_using_code_of_its_file_withholds_the_exception(self):
+        for k, (pre, fn) in self.MISSES.items():
+            text = pre + fn + "\n"
+            i = text.index("{", len(pre)) + 1
+            depth, j = 1, i
+            while depth:
+                depth += {"{": 1, "}": -1}.get(text[j], 0)
+                j += 1
+            self.assertTrue(equiv_test.own_file_helpers(text, (i, j - 1)), k)
+
+    def test_the_form_of_the_two_rows_kept_before_the_review_is_caught(self):
+        # (src/game/GUI/CDisplayObject.cpp's form: a template specialised in the file, called with its argument)
+        text = ("template <int N> static void SetX(float* p, float v);\n"
+                "template <> void SetX<0>(float* p, float v) { p[0] = v; }\n"
+                "void fn_71011cc65c(float* p, float v) { SetX<0>(p, v); }\n")
+        self.assertEqual(equiv_test.own_file_helpers(text, self.span(text, "fn_71011cc65c")), ["SetX"])
 
 
 class Carry(unittest.TestCase):
     """--carry keeps only rows whose verdict rules 14 cannot change."""
 
     def row(self, verdict, detail):
-        return {"address": "0x10", "digest": "a3:x", "verdict": verdict, "rules": str(RULES - 1), "detail": detail}
+        return {"address": "0x10", "digest": "a3:x", "verdict": verdict, "rules": str(equiv_test.CARRY_FROM),
+                "detail": detail}
+
+    AGREE = equiv_test.STATICS_AGREE
 
     def test_what_is_carried(self):
-        self.assertTrue(equiv_test.carried(self.row("proved", "walk: ..."), None))
-        self.assertTrue(equiv_test.carried(self.row("tested", "8 inputs"), None))
-        self.assertTrue(equiv_test.carried(self.row("behaves", "5 of 5 mutants rejected; similarity 40%"), None))
-        self.assertTrue(equiv_test.carried(self.row("behaves", "rules D relaxed; 4 of 6 mutants rejected"), None))
+        self.assertEqual((equiv_test.CARRY_FROM, equiv_test.CARRY_TO), (13, 14))
+        self.assertTrue(equiv_test.carried(self.row("proved", "walk: ..."), self.AGREE))
+        self.assertTrue(equiv_test.carried(self.row("tested", "8 inputs"), self.AGREE))
+        self.assertTrue(equiv_test.carried(self.row("behaves", "5 of 5 mutants rejected; similarity 40%"), self.AGREE))
+        self.assertTrue(equiv_test.carried(self.row("behaves", "rules D relaxed; 4 of 6 mutants rejected"), self.AGREE))
 
     def test_what_is_not(self):
         self.assertFalse(equiv_test.carried(self.row("proved", "walk: ..."), "static s does not start with ..."))
-        self.assertFalse(equiv_test.carried(self.row("behaves", "2 of 2 mutants rejected (a small body: ...)"), None))
-        self.assertFalse(equiv_test.carried(self.row("behaves", "rules D relaxed; 3 of 3 mutants rejected"), None))
-        self.assertFalse(equiv_test.carried(self.row("behaves", "no count"), None))
+        self.assertFalse(equiv_test.carried(self.row("proved", "walk: ..."), None))   # (statics not checked)
+        self.assertFalse(equiv_test.carried(self.row("behaves", "2 of 2 mutants rejected (a small body: ...)"),
+                                            self.AGREE))
+        self.assertFalse(equiv_test.carried(self.row("behaves", "rules D relaxed; 3 of 3 mutants rejected"),
+                                            self.AGREE))
+        self.assertFalse(equiv_test.carried(self.row("behaves", "no count"), self.AGREE))
+        for rules in ("12", "14", "15"):
+            self.assertFalse(equiv_test.carried(dict(self.row("proved", "walk: ..."), rules=rules), self.AGREE))
+
+    def test_carry_refuses_any_other_rise(self):
+        with mock.patch.object(equiv_test, "RULES", equiv_test.CARRY_TO + 1), mock.patch("builtins.print") as out, \
+                mock.patch.object(equiv_test, "read_table", side_effect=AssertionError("read")):
+            self.assertEqual(equiv_test.carry("2.1.0", True), 2)
+        self.assertIn("must write its own predicate", out.call_args[0][0])
 
 
 class Statics(unittest.TestCase):
@@ -309,6 +376,107 @@ class Halves(unittest.TestCase):
         self.assertIn("--rotate 7", text)
         nightly = text.index("vars.SELF_HOSTED_EQUIV_NIGHTLY == 'true'")
         self.assertIn("github.event_name == 'schedule'", text[nightly - 80:nightly])
+        self.assertIn("--seed $base:$PR_NUMBER", text)                      # (not the head commit)
+        self.assertIn("pr-rows", text)
+        self.assertIn(f"--budget {equiv_audit.PR_BUDGET:g} --limit {equiv_audit.PR_LIMIT:g}", text)
+        self.assertIn("if ($env:CHANGES -ne 'success')", text)              # (unknown rows fail, not skip)
+        step = text.index("- name: Verdicts this pull request adds or changes")
+        self.assertNotIn("equiv_rows != ''", text[step:step + 300])         # (runs with no changed row too)
+
+    def test_the_worst_case_fits_the_step_s_timeout(self):
+        text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
+            encoding="utf-8")
+        step = text[text.index("- name: Verdicts this pull request adds or changes"):]
+        minutes = int(step.split("timeout-minutes:", 1)[1].split()[0])
+        rows = equiv_audit.CAP + equiv_audit.SAMPLE
+        worst = rows * (equiv_audit.PR_LIMIT + 2 * equiv_audit.PR_LIMIT) / 60
+        self.assertLessEqual(worst + 10, minutes)                           # (10: pr-rows' build)
+        self.assertLess(5 * equiv_audit.PR_BUDGET, equiv_audit.PR_LIMIT)    # (the cross-check stops first)
+
+
+class PullRequestRows(unittest.TestCase):
+    """R2-4, fail-closed (the review of #1163): past the cap the pull-request half fails; a row counts as unchanged
+    only when its change is format-only and the restamp is verified on the code."""
+
+    def test_format_only(self):
+        b = dict(claim(1, digest="a2:x"), proof="", crosscheck="")
+        self.assertTrue(equiv_audit.format_only(b, dict(b, digest="a3:y", proof="walk", crosscheck="pass")))
+        self.assertTrue(equiv_audit.format_only(b, dict(b, proof="walk", crosscheck="pass")))
+        self.assertFalse(equiv_audit.format_only(b, dict(b, digest="a2:z")))          # (same format: new code)
+        self.assertFalse(equiv_audit.format_only(b, dict(b, digest="a3:y", detail="other")))
+        self.assertFalse(equiv_audit.format_only(b, dict(b, digest="a3:y", rules="13")))
+        self.assertFalse(equiv_audit.format_only(b, dict(b, digest="a3:y", verdict="tested")))
+        self.assertFalse(equiv_audit.format_only(None, b))
+        base = {1: b, 2: dict(claim(2), proof="", crosscheck="")}
+        head = {1: dict(b, digest="a3:y"), 2: dict(base[2], detail="new")}
+        self.assertEqual(equiv_audit.changed(base, head), ([2], [1]))
+
+    def pr_rows(self, changed, formats=None, verified=(), accepted=False, sample=()):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            table = t / "eq.csv"
+            equiv_test.write_table({a: claim(a) for a in range(1, 100)}, table)
+            equiv_audit.write_addresses(t / "rows.txt", changed)
+            (t / "formats.txt").write_text("".join(f"{a:#x} a2:old\n" for a in formats or ()), encoding="utf-8")
+            equiv_audit.write_addresses(t / "sample.txt", list(sample))
+            argv = ["equiv_audit.py", "pr-rows", "--version", "2.1.0", "--table", str(table), "--rows",
+                    str(t / "rows.txt"), "--formats", str(t / "formats.txt"), "--sample", str(t / "sample.txt"),
+                    "--out", str(t / "out.txt")] + (["--over-cap-accepted"] if accepted else [])
+            with mock.patch("sys.argv", argv), mock.patch("builtins.print") as out, \
+                    mock.patch.object(equiv_audit, "restamp_verified", lambda v, pairs, head: set(verified)):
+                rc = equiv_audit.main()
+            got = sorted(equiv_audit.read_addresses([f"@{t / 'out.txt'}"])) if (t / "out.txt").is_file() else None
+        return rc, got, " ".join(str(c[0][0]) for c in out.call_args_list if c[0])
+
+    def test_at_the_cap_every_row_is_judged(self):
+        rc, got, _ = self.pr_rows(list(range(1, 13)), sample=[50])
+        self.assertEqual((rc, got), (0, list(range(1, 13)) + [50]))
+
+    def test_past_the_cap_it_fails_and_samples_nothing(self):
+        rc, got, said = self.pr_rows(list(range(1, 14)))
+        self.assertEqual((rc, got), (1, None))
+        self.assertIn("a full re-judge is required", said)
+        self.assertIn(equiv_audit.OVER_CAP_LABEL, said)
+
+    def test_with_the_label_past_the_cap_a_fixed_sample_is_still_judged(self):
+        rc, got, _ = self.pr_rows(list(range(1, 30)), accepted=True)
+        self.assertEqual((rc, len(got)), (0, equiv_audit.CAP))
+
+    def test_an_unverified_restamp_counts_as_changed(self):
+        rc, got, _ = self.pr_rows([1, 2], formats=list(range(10, 30)), verified=range(10, 30))
+        self.assertEqual((rc, got), (0, [1, 2]))
+        rc, got, _ = self.pr_rows([1, 2], formats=list(range(10, 30)), verified=range(10, 25))
+        self.assertEqual((rc, got), (0, [1, 2, 25, 26, 27, 28, 29]))
+        rc, _, _ = self.pr_rows([1, 2], formats=list(range(10, 30)), verified=())
+        self.assertEqual(rc, 1)
+
+    def test_restamp_verified_takes_only_an_older_format_of_today_s_code(self):
+        f = SimpleNamespace(code=CODE, relocs={}, rodata=(), statics=())
+        head = {1: claim(1, digest=equiv_test.digest_of(f)), 2: claim(2, digest=equiv_test.digest_of(f)),
+                3: claim(3, digest="a3:forged")}
+        pairs = {1: equiv_test.digest_a2(f), 2: "a2:" + "0" * 32, 3: equiv_test.digest_a2(f)}
+        with mock.patch.object(equiv_test, "table_functions", lambda orig, rows, who: {a: [(None, f)] for a in rows}), \
+                mock.patch.object(asmdiff, "Original", lambda v: None):
+            self.assertEqual(equiv_audit.restamp_verified("2.1.0", pairs, head), {1})
+
+    def test_a_function_stopped_at_the_limit_is_not_reproduced(self):
+        table = {1: claim(1, "proved")}
+        fresh = {1: {"address": "0x1", "verdict": "inconclusive", "limit": "time", "digest": "a3:x"}}
+        self.assertEqual(equiv_audit.compare(table, fresh, [1])[0].outcome, "not reproduced")
+        self.assertEqual(equiv_audit.compare(table, fresh, [1], final=True)[0].outcome, "DISAGREES")
+
+    def test_the_limit_reaches_equiv_test_and_doubles_in_pass_2(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as tmp:
+            table = Path(tmp) / "eq.csv"
+            equiv_test.write_table({0x10: claim(0x10, "behaves")}, table)
+
+            def rejudge(version, only, work, json_path, budget, shard, python=None, limit=None):
+                calls.append((budget, limit))
+            with mock.patch.object(equiv_audit, "rejudge", rejudge), mock.patch("builtins.print"), \
+                    mock.patch.object(equiv_audit, "missing_inputs", lambda version: []):
+                equiv_audit.run("2.1.0", table, None, 1, Path(tmp) / "w", 40.0, 240.0)
+        self.assertEqual(calls, [(40.0, 240.0), (80.0, 480.0)])
 
 
 if __name__ == "__main__":

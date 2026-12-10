@@ -2711,6 +2711,8 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71011b77e8,516,drafts/game/UnkTU2744/fn_71011b77e8.cpp,control flow,12.1,113,lean-p1,block layout (search loop unswitched on null key; tail pop out of line); node handle not reloaded after unlink
 0x71011b7a80,424,drafts/game/UnkTU2744/UnkTU2744_Drag_l1b7a80.cpp,operations,19.6,85,lean-f,stack slot layout: position/event/cf12c-result slots ordered differently (position should be at sp; result at
 0x71011b7c28,588,drafts/game/UnkTU2744/UnkTU2744_Drag_l1b7c28.cpp,operations,85.8,20,lean-h,anchor x/y read with ldr/ldr around the offset_y store (aliasing): read both into locals first; plus fmul regi
+0x71011cc65c,236,drafts/game/UnkTU2747/fn_71011cc65c.cpp,control flow,36.5,36,review2-step4-r14,rules 14: inconclusive; 2 mutants rejected (at least 4); uses SetX of its own file
+0x71011cca3c,236,drafts/game/UnkTU2747/fn_71011cca3c.cpp,control flow,36.5,36,review2-step4-r14,rules 14: inconclusive; 2 mutants rejected (at least 4); uses SetY of its own file
 0x71011ced1c,208,drafts/game/UnkTU2747/UnkTU2747_SetParams_l1ced1c.cpp,registers or order,86.5,7,lean-nt400-b,register allocation of x20/x21 and w1 copy order only
 0x71011cfe4c,272,drafts/game/UnkTU2747/UnkTU2747_HitTest_l1cfe4c.cpp,control flow,44.1,37,lean-f,add x0;#0x38 not hoisted above cbz; rect test compare/branch order and fcmp operands differ; stack slots now r
 0x71011d8e90,280,drafts/game/GUI/CDisplayObjectContainer/fn_71011d8e90.cpp,operations,7.1,64,lean-oc1,one extra add x0+0x1c0 for the clearing store and vtable store order in the head; rest lines up

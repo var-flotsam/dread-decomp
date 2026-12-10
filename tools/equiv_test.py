@@ -158,8 +158,8 @@ rejected (a run differed, or a targeted input told it apart) is evidence. One th
 function's own digest, could not be judged (`inconclusive`) or is shown equivalent counts for nothing, and a
 `behaves` needs at least MIN_REJECTED rejected and none surviving (or, for a body too small to make that many
 that build to other code, every one of them rejected and at least MIN_REJECTED_SMALL: Gate.small_body(), said in
-the detail; since RULES 14, owner 2026-12-09, only for a body that calls no function its own file defines,
-own_file_helpers(), since the gate mutates the body and not such a helper); no body found (in the source; for a template's member, the include/ header that defines it; for an
+the detail; since RULES 14, owner 2026-12-09, only for a function the tool can show uses nothing its own file
+defines, own_file_helpers(), fail-closed, since the gate mutates the body and not such code); no body found (in the source; for a template's member, the include/ header that defines it; for an
 alias of a library template's instance, the libc++ header that defines the template), no mutant made, or too
 few rejected leaves it `inconclusive` and says which. The mutants are taken in mutants()' fixed order, each
 judged with the function's own budget, until MUTANTS are rejected or MUTANT_TRIES built to other code have been
@@ -342,8 +342,8 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            (14, 2026-12-10, the second review's R2-16 and R2-17: a function-local static of ours placed at the
 #            original's object must start with the original's value, before either proof or the emulator runs
 #            (static_verdict(): `fail`, or `inconclusive` when it cannot be compared); and the small-body exception
-#            of the mutation gate needs a body that calls no function defined in its own file (Gate.small_body(),
-#            owner 2026-12-09). Only the rows of functions with such a static that differs, and the `behaves` rows
+#            of the mutation gate needs a function the tool can show uses nothing defined in its own file
+#            (Gate.small_body(), own_file_helpers(), owner 2026-12-09). Only the rows of functions with such a static that differs, and the `behaves` rows
 #            on the small-body exception, can change: the others are carried (carried(), written by --carry).)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
@@ -1046,7 +1046,7 @@ class Gate:
     survivor: str | None = None   # the first mutant that passed and nothing told apart
     why_unjudged: list[str] = dataclasses.field(default_factory=list)   # the test's reasons, the first 3 distinct
     exhausted: bool = False   # every mutant made was built (and each one of other code judged) before it stopped
-    # the functions the body calls that its own file defines (own_file_helpers()): a body that calls one gets no
+    # what the function may run of its own file (own_file_helpers(), fail-closed): a body that uses any gets no
     # small-body exception (owner, 2026-12-09, R2-17)
     own_helpers: list[str] = dataclasses.field(default_factory=list)
 
@@ -1054,7 +1054,7 @@ class Gate:
         return (f"mutants {self.made} made, {self.tried} tried, {self.rejected} rejected, {self.unjudged} unjudged, "
                 f"{self.same_code} same code, {self.no_build} no build, {self.equivalent} equivalent"
                 + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else "")
-                + (f" (calls {', '.join(self.own_helpers[:3])} of its own file)" if self.own_helpers else "")
+                + (f" (uses {', '.join(self.own_helpers[:3])} of its own file)" if self.own_helpers else "")
                 + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else ""))
 
     def refusal(self) -> str | None:
@@ -1068,31 +1068,32 @@ class Gate:
             return f"{self.survivor}: the inputs cannot tell such a change apart"
         if self.rejected < MIN_REJECTED and not self.small_body():
             return f"only {self.rejected} mutants rejected (at least {MIN_REJECTED}): too few to show the test " \
-                   "sees such changes" + (f"; no small-body exception, as it calls {self.own_helpers[0]}, defined in "
+                   "sees such changes" + (f"; no small-body exception, as it uses {self.own_helpers[0]}, defined in "
                                           "its own file" if self.own_helpers else "")
         return None
 
     def small_body(self) -> bool:
         """The one exception to MIN_REJECTED: a body so small that fewer than MIN_REJECTED of its mutants build to
         other code, every one was built and judged, every one judged was rejected, and at least
-        MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED), and that calls no function
-        defined in its own file (owner, 2026-12-09, the second review's R2-17: such a helper holds the logic, which
-        the gate does not mutate, so the full requirement stands)."""
+        MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED), and that the tool can show uses
+        nothing defined in its own file (own_file_helpers(); owner, 2026-12-09, the second review's R2-17: such code
+        holds logic the gate does not mutate, so the full requirement stands)."""
         return self.exhausted and self.tried < MIN_REJECTED and self.rejected == self.tried \
             and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers
 
 
 def defined_in(text: str, name: str, skip: tuple[int, int] | None = None) -> bool:
-    """Whether `text` holds a definition (a body in braces) of a function whose unqualified name is `name`, other
-    than the one whose body is `skip`. body_span()'s textual rule, also after a `{`, `}` or `;` on the same line (a
-    member defined on its class's line), so that it errs towards finding one."""
-    for m in re.finditer(rf"(?:^|[{{}};])[^;{{}}()=#\n]*?\b(?:\w+::)*{re.escape(name)}\s*\(", text, re.M):
+    """Whether `text` may hold a definition (a body in braces) of a function whose unqualified name is `name`, other
+    than the one whose body is `skip`: anywhere `name`, perhaps with template arguments, is followed by a balanced
+    `(...)` and then a `{` with no `;` or `}` between. It errs towards finding one (`if (name(x)) {` counts too);
+    own_file_helpers() relies on that."""
+    for m in re.finditer(rf"\b{re.escape(name)}\s*(?:<[^;{{}}]*?>\s*)?\(", text):
         depth, i = 1, m.end()
         while depth and i < len(text):
             depth += {"(": 1, ")": -1}.get(text[i], 0)
             i += 1
         j = text.find("{", i)
-        if j < 0 or ";" in text[i:j]:
+        if j < 0 or ";" in text[i:j] or "}" in text[i:j]:
             continue
         if skip is not None and j + 1 == skip[0]:
             continue
@@ -1100,19 +1101,47 @@ def defined_in(text: str, name: str, skip: tuple[int, int] | None = None) -> boo
     return False
 
 
+# Names a file defines other than as a function with a body (own_file_helpers()): a macro, a class, struct, union or
+# enum with a body (its constructors, destructor, members and conversions may run where it is only named), a
+# type alias, and a variable initialised with a lambda.
+_FILE_DEFINES = (re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)", re.M),
+                 re.compile(r"\b(?:struct|class|union|enum(?:[ \t]+(?:class|struct))?)\s+"
+                            r"(?:(?:\[\[[^\]]*\]\]|__attribute__\s*\(\(.*?\)\)|alignas\s*\([^)]*\))\s*)*"
+                            r"(\w+)\s*(?:final\s*)?(?:<[^;{}]*>\s*)?[:{]", re.S),
+                 re.compile(r"\busing\s+(\w+)\s*="),
+                 re.compile(r"\btypedef\b[^;{}]*?\b(\w+)\s*(?:\[[^\]]*\]\s*)?;"),
+                 re.compile(r"\b(\w+)\s*(?:=|\{|\()\s*\[[^\]]*\]\s*[({]"))
+_WORD = re.compile(r"\b[A-Za-z_]\w*\b")
+
+
 def own_file_helpers(text: str, span: tuple[int, int]) -> list[str]:
-    """The functions the body at `span` of `text` (the file that holds it, mutated_body()) calls by name and that
-    the same file defines, in the order first called (owner, 2026-12-09, R2-17: a small body that calls one gets
-    no small-body exception). Textual, with comments and literals left out: a call is a name followed by `(`, also
-    after `::`, `.` or `->`. It errs only towards finding a helper, which only withholds the exception."""
-    body = _SKIP.sub(lambda m: " " * len(m.group()), text[span[0]:span[1]])
+    """What the function whose body is `span` of `text` (the file that holds it, mutated_body()) may run of its own
+    file, in order of first use; empty only when the tool can show it uses nothing defined there (owner, 2026-12-09,
+    R2-17: a small body that runs code of its own file gets no small-body exception, since the gate mutates the body
+    and not that code). Fail-closed by construction, after comments and literals are blanked: the function's text
+    is its declarator (back to the previous `;`, `{` or `}`) and its body; any word of it that the file defines as a
+    function with a body (defined_in(), whatever the call's form: `H(x)`, `H<0>(x)`, `s->H()`), as a macro, a class,
+    struct, union or enum (a constructor, destructor or conversion may run where the type is only named, also in
+    the declarator: `new (s) S;`, `S{x}`, `S s{q};`, a parameter of it), a type alias or a lambda variable counts;
+    and when the file defines any `operator` (`*s = *o`, `a + b`, a conversion), "operator" counts whatever the
+    body says. It may withhold the exception from a body that deserves it; it never grants it to one that uses
+    code of its file. A definition in an included header is not looked at (a follow-up)."""
+    clean = _SKIP.sub(lambda m: " " * len(m.group()), text)
+    start = max(clean.rfind(c, 0, span[0] - 1) for c in ";{}") + 1
+    for m in re.finditer(r"^[ \t]*#.*$", clean[:span[0]], re.M):   # (not into a preprocessor line before it)
+        start = max(start, m.end())
+    own = clean[start:span[1]]
+    elsewhere = clean[:start] + " " * (span[1] - start) + clean[span[1]:]
+    defined = {m.group(1) for p in _FILE_DEFINES for m in p.finditer(elsewhere)}
     out: list[str] = []
-    for m in re.finditer(r"\b([A-Za-z_]\w*)\s*\(", body):
-        name = m.group(1)
-        if name in _NOT_CALLS or name in out:
+    for m in _WORD.finditer(own):
+        w = m.group()
+        if w in out or w in _NOT_CALLS:
             continue
-        if defined_in(text, name, span):
-            out.append(name)
+        if w in defined or defined_in(clean, w, span):
+            out.append(w)
+    if re.search(r"\boperator\b", elsewhere) and "operator" not in out:
+        out.append("operator")
     return out
 
 
@@ -2005,8 +2034,10 @@ def evidence_of(detail: str) -> tuple[str, str] | None:
 def evidence_plan(table: dict[int, dict], entries: list[dict]) -> dict[int, tuple[str, str]]:
     """--evidence-from's decision: {address: (proof, crosscheck)} for the `proved` rows of `table` without them,
     each from the verdict entry (equiv_test.py --json) that is exactly that row: the same address, digest and
-    verdict, its detail shortened is the row's detail, and it names no other rules number than the row's. A row
-    no entry is exactly stays as it is; nothing about a verdict changes."""
+    verdict, its detail shortened is the row's detail, and it names the row's rules number (an entry without one is
+    refused). A row no entry is exactly stays as it is; nothing about a verdict changes. (The one fill made, on
+    2026-12-10, read a rules-13 run's file whose entries named no rules, matched on the other four; nothing ties an
+    entry to a real run: only the re-judge catches a forged one.)"""
     by: dict[int, list[dict]] = collections.defaultdict(list)
     for o in entries:
         if isinstance(o, dict) and o.get("address"):
@@ -2018,7 +2049,7 @@ def evidence_plan(table: dict[int, dict], entries: list[dict]) -> dict[int, tupl
         for o in by.get(a, ()):
             if o.get("verdict") == PROVED and o.get("digest") == row["digest"] \
                     and short(o.get("detail", "")) == row["detail"] \
-                    and str(o.get("rules", row["rules"])) == row["rules"] and not o.get("prove_only"):
+                    and str(o.get("rules", "")) == row["rules"] and not o.get("prove_only"):
                 got = evidence_of(o["detail"])
                 if got is not None:
                     out[a] = got
@@ -4091,13 +4122,22 @@ def table_functions(orig, table: dict[int, dict], who: str) -> dict[int, list]:
 SMALL_BODY = re.compile(r"(?:^|; )(\d+) of \d+ mutants rejected")   # (after a "rules D relaxed; " note, too)
 
 
-def carried(row: dict, static_problem: str | None) -> bool:
-    """Whether a row judged under RULES - 1 stays current under RULES (the raise to 14, 2026-12-10, the second
-    review's R2-16 and R2-17): its verdict could not change under the new rules. Not when its function names a
-    function-local static that static_verdict() refuses (`static_problem`), and not when it is a `behaves` verdict
-    that rested on the small-body exception (fewer than MIN_REJECTED mutants rejected), which now also needs a body
-    that calls no function of its own file. Every other rule is unchanged, so every other row's run is the same."""
-    if static_problem is not None:
+# The one rise carried() was written and reviewed for. A later rise of RULES must write its own predicate (what
+# its new rules can change, and so which rows it may carry), have it reviewed, and set these anew: --carry refuses
+# to run under any other RULES, and carried() keeps no row of any other rules number.
+CARRY_FROM, CARRY_TO = 13, 14
+STATICS_AGREE = "agree"   # carried()'s `statics`: every function at the address found and static_verdict() said None
+
+
+def carried(row: dict, statics: str | None) -> bool:
+    """Whether a row judged under rules CARRY_FROM stays current under CARRY_TO (2026-12-10, the second review's
+    R2-16 and R2-17): its verdict could not change under the new rules. Fail-closed: only a row of rules CARRY_FROM,
+    only when `statics` is STATICS_AGREE (the caller found the function and static_verdict() refused none of the
+    function-local statics it names; None, not checked, or a reason refuses), and not when it is a `behaves` verdict
+    that rested on the small-body exception (fewer than MIN_REJECTED mutants rejected), which now also needs a
+    function that uses nothing of its own file. No other rule changed from 13 to 14, so every other row's run is
+    the same."""
+    if row.get("rules") != str(CARRY_FROM) or statics != STATICS_AGREE:
         return False
     if row["verdict"] == BEHAVES:
         m = SMALL_BODY.search(row["detail"])
@@ -4108,29 +4148,36 @@ def carried(row: dict, static_problem: str | None) -> bool:
 
 def carry(version: str, write: bool, path: Path = TABLE, kept_path: Path = KEPT_TABLE) -> int:
     """--carry: after a rise of RULES that changes only some functions' runs, write data/equivalence_kept.csv: the
-    rows judged under RULES - 1 that carried() keeps current, by address. Judges nothing (the statics' comparison
+    rows judged under CARRY_FROM that carried() keeps current, by address; refused (exit 2) unless RULES is
+    CARRY_TO. Judges nothing (the statics' comparison
     is static_verdict(), on the code src/ compiles to now; a row whose code changed since is stale by its digest
     anyway). Every other row is stale until judged again (--rejudge --only, then --write-from). Dry unless `write`;
     the file it writes holds only addresses that have a row."""
+    if RULES != CARRY_TO:
+        print(f"equiv_test --carry: refused: carried() was written for the rise from rules {CARRY_FROM} to "
+              f"{CARRY_TO}, and RULES is {RULES}. A new rise must write its own predicate (what its rules can change) "
+              "and have it reviewed before any row is carried; set CARRY_FROM and CARRY_TO with it.")
+        return 2
     table = read_table(path)
-    prev = str(RULES - 1)
+    prev = str(CARRY_FROM)
     under = {a: r for a, r in table.items() if r["rules"] == prev}
     ctx = Context(version)
     found = table_functions(ctx.orig, under, "carry")
     keep, touched, with_statics = [], [], 0
     for a in sorted(under):
-        problem = None
+        statics = STATICS_AGREE if found.get(a) else "no function of src/ found at it to check its statics"
         for obj, f in found.get(a, ()):
             with_statics += bool(f.statics)
             if f.statics and (got := static_verdict(ctx, obj, a, f)) is not None:
-                problem = got[1]
+                statics = got[1]
                 break
-        if carried(under[a], problem):
+        if carried(under[a], statics):
             keep.append(a)
         else:
             touched.append(a)
             print(f"not carried: {a:#x} ({under[a]['verdict']}): "
-                  + (short(problem, 100) if problem else "a `behaves` verdict on the small-body exception"))
+                  + (short(statics, 100) if statics != STATICS_AGREE
+                     else "a `behaves` verdict on the small-body exception"))
     print(f"equiv_test --carry: of {len(under)} rows under rules {prev} ({with_statics} of whose functions name a "
           f"function-local static of ours), {len(keep)} carried to rules {RULES}, {len(touched)} to judge again" +("" if write else "; dry run (--write writes " +
                                                kept_path.relative_to(ROOT).as_posix() + ")"))

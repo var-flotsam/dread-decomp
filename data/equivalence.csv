@@ -679,8 +679,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71011b7fc8,a3:870cfedad1877e58e1d6de99ffb4fd06,proved,13,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x71011b8470,a3:271ed7e306b5f23b75c15791d361c6cc,proved,13,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x71011b9a1c,a3:f7351faca692fa35bd83af105ed64792,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
-0x71011cc65c,a3:32134e13aee7cd9541ea7a88daae7ab2,behaves,14,2 of 2 mutants rejected (a small body: every mutant that builds to other code rejected); similarity 36.5%; con,,
-0x71011cca3c,a3:924877d133d657e6fa2aa472d8d8cb21,behaves,14,2 of 2 mutants rejected (a small body: every mutant that builds to other code rejected); similarity 36.5%; con,,
 0x71011d93e4,a3:255aaa2a986cf9bd5b422412a2838cd3,behaves,13,8 of 8 mutants rejected; similarity 91.7%; control; mutants 20 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
 0x71011d94d4,a3:4c777b33516f7a6b11eb754a9fab10c5,behaves,13,8 of 10 mutants rejected; similarity 76.9%; conditions; mutants 12 made; 10 tried; 8 rejected; 2 unjudged; 0 s,,
 0x71011d968c,a3:5ba9438e5ca5aae4c8ad4ac802ad687b,behaves,13,8 of 8 mutants rejected; similarity 15.9%; control; mutants 20 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,

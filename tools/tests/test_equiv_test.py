@@ -518,11 +518,14 @@ class Stale(unittest.TestCase):
         # 0x7100000d40 was kept under 11 until then. 13 -> 14 (R2-16, R2-17) carried the rows it cannot change,
         # written by --carry --write: never one that rested on the small-body exception)
         kept = equiv_test.rules_kept()
-        self.assertLessEqual(set(kept), {str(equiv_test.RULES - 1)})
+        self.assertEqual(equiv_test.RULES, equiv_test.CARRY_TO)
+        self.assertLessEqual(set(kept), {str(equiv_test.CARRY_FROM)})
         table = equiv_test.read_table()
-        for a in kept.get(str(equiv_test.RULES - 1), ()):
+        for a in kept.get(str(equiv_test.CARRY_FROM), ()):
             self.assertIn(a, table)
-            self.assertTrue(equiv_test.carried(table[a], None), f"{a:#x}")
+            # (the statics half of carried() needs the dump and a build, which a tool test has not: --carry checked
+            # it when it wrote the file. This checks the rest of the predicate on every kept row, as if they agreed)
+            self.assertTrue(equiv_test.carried(table[a], equiv_test.STATICS_AGREE), f"{a:#x}")
         self.assertFalse(equiv_test.rules_current({"address": "0x7100000d40", "rules": "11"}))
         self.assertFalse(equiv_test.rules_current({"address": "0x7100000d40", "rules": "12"}))
 

@@ -270,11 +270,24 @@ fresh verdict with the committed one. Since 2026-12-10 (the second review's R2-4
 on by its own repository variable, and a full pass by hand:
 
 - **On a pull request** (`SELF_HOSTED_EQUIV_PR` = `true`; the check job's last step but one): the claim rows the
-  pull request adds or changes against its merge base. More than 40 (a change of `RULES` or of the digest's format
-  changes every row): a fixed sample of 40, chosen by the sha256 of the address and said in the log. When it also
-  changes a proof tool (`EQUIV_TOOLS` in the workflow: `equiv_test.py`, `abi_facts.py`, `pcode_emu.py`,
-  `renaming.py`, `symbolic.py` and the modules that feed them), 12 more of the claim rows it did not change, a
-  sample seeded by its head commit, so each push tries other rows. Never the whole table: a full pass takes hours.
+  pull request adds or changes against its merge base (`equiv_audit.py changed`, then `pr-rows`). A row whose
+  verdict, rules and detail are unchanged and whose digest format or `proof`/`crosscheck` columns alone changed is
+  not counted when `pr-rows` verifies, on the code `src/` compiles to, that its old digest is an older format's
+  digest of that code and its new digest today's (`restamp_verified()`); otherwise it counts as changed. When it
+  also changes a proof tool (`EQUIV_TOOLS` in the workflow: `equiv_test.py`, `abi_facts.py`, `pcode_emu.py`,
+  `renaming.py`, `symbolic.py` and the modules that feed them), 4 more of the claim rows it did not change, a
+  sample seeded by its merge base and number (pushing more commits does not draw it anew). Each function is
+  stopped at 240 seconds (480 in pass 2), with `--budget 40`, so the worst case, 16 rows, fits the step's 210
+  minutes. Never the whole table: a full pass takes hours.
+- **Past the cap** (more than 12 changed rows, as after a change of `RULES` or a new digest format that cannot be
+  verified), the step fails: it does not sample. The way through: run the workflow by hand on the pull request's
+  branch with `rejudge` ticked (below). The pull request must carry the rows as that run left them: the run judges
+  the committed rows and passes only if each fresh verdict is at least as good. A maintainer reads that run (its
+  `DISAGREES` and `not reproduced` lines, and that it ran on the pull request's head commit), then adds the label
+  `equiv-full-rejudge-read` to the pull request and edits its description (an `edited` event runs the check again
+  with the label; re-running a job alone does not see a new label). With the label the step still judges a fixed
+  sample of 12 of the changed rows, and merging is the maintainer's call after reading the dispatch run. A push
+  after the dispatch run needs another one.
 - **Nightly** (`SELF_HOSTED_EQUIV_NIGHTLY` = `true`; job `rejudge`, after the 02:17 UTC check): one part in seven of
   the claim rows, by the sha256 of the address and the day (`equiv_audit.py run --rotate 7`), so every row is
   judged once a week. The owner kept this half off on 2026-12-09.
@@ -322,7 +335,9 @@ Actions > Variables) and watch the next pull request's check finish (or, for the
 
 **After a rise of `RULES`.** When only some functions' runs change, `python tools/equiv_test.py --version 2.1.0
 --carry --write` writes `data/equivalence_kept.csv`: the rows under the previous rules that the rise cannot change
-(`carried()`), so only the others need judging again (`--rejudge --only ... --json X.json`, then `--write-from
+(`carried()`), so only the others need judging again. `carried()` encodes one rise only, 13 to 14
+(`CARRY_FROM`, `CARRY_TO`): `--carry` refuses any other, so a new rise writes its own predicate, has it reviewed
+and sets the two anew, or judges every row again (`--rejudge --only ... --json X.json`, then `--write-from
 X.json`). `--write-from` and `--resume` take only entries of today's rules, with a `proved` entry's proof and
 cross-check outcome, and never the output of `--prove-only` (`evidence_ok()`).
 

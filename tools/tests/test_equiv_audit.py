@@ -103,14 +103,14 @@ class Changed(unittest.TestCase):
     def test_added_and_changed_claims_only(self):
         base = {1: row(1, "proved"), 2: row(2, "tested"), 3: row(3, "proved")}
         head = {1: row(1, "proved"), 2: row(2, "tested", "a2:new"), 3: row(3, "inconclusive"), 4: row(4, "behaves")}
-        self.assertEqual(equiv_audit.changed(base, head), ([2, 4], 2))
+        self.assertEqual(equiv_audit.changed(base, head), ([2, 4], []))
 
-    def test_past_the_cap_a_fixed_sample(self):
+    def test_changed_is_not_capped(self):
         head = {a: row(a, "proved") for a in range(0x7100000000, 0x7100000000 + 100 * 16, 16)}
-        rows, n = equiv_audit.changed({}, head, cap=40)
-        self.assertEqual((len(rows), n), (40, 100))
-        self.assertEqual(rows, sorted(rows))
-        self.assertEqual(equiv_audit.changed({}, dict(reversed(list(head.items()))), cap=40)[0], rows)  # same sample
+        self.assertEqual(len(equiv_audit.changed({}, head)[0]), 100)
+        sample = equiv_audit.over_cap_sample(sorted(head), 12)
+        self.assertEqual(len(sample), 12)
+        self.assertEqual(equiv_audit.over_cap_sample(sorted(head, reverse=True), 12), sample)
 
     def test_a_missing_base_table_is_empty(self):
         self.assertEqual(equiv_audit.read_table(Path("does/not/exist.csv")), {})

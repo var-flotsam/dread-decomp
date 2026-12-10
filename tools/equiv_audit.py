@@ -5,9 +5,13 @@ A `proved`, `tested` or `behaves` row is a claim tools/check.py takes on trust: 
 digest. This tool has tools/equiv_test.py judge the rows again (--rejudge, a dry run: nothing is written) and
 compares each fresh verdict with the committed one. The self-hosted check (.github/workflows/check-local.yml) runs
 it in two halves, each switched on by its own repository variable (the second review's R2-4, 2026-12-10):
-  - a pull request (SELF_HOSTED_EQUIV_PR): the claims it adds or changes, at most CAP; and when it changes a proof
-    tool, SAMPLE more of the claims it did not change, by a seed (its head commit), so that a tool change is tried
-    on rows it did not touch without judging the whole table inside a pull request's check;
+  - a pull request (SELF_HOSTED_EQUIV_PR): the claims it adds or changes, and when it changes a proof tool, SAMPLE
+    more of the claims it did not change, by a seed (its merge base and number), so that a tool change is tried on
+    rows it did not touch without judging the whole table inside a pull request's check. Past CAP changed rows it
+    fails closed (pr-rows): a full re-judge by hand is required, and a maintainer who has read it labels the pull
+    request OVER_CAP_LABEL. A row whose digest format or evidence columns alone changed counts as changed unless
+    pr-rows verifies on the code that the old digest is an older format's digest of it (restamp_verified());
+    each function is stopped at PR_LIMIT seconds (--limit), so the worst case fits the job (CAP's comment);
   - nightly (SELF_HOSTED_EQUIV_NIGHTLY): one part in ROTATION of the claims, by the sha256 of the address and the
     day (rotation()), so every row is judged once a week at a seventh of a full pass's cost.
 A full pass is by hand: workflow_dispatch with `rejudge` ticked.
@@ -29,20 +33,22 @@ tools/check.py's business.
 What reaches the log: addresses, source paths, verdict words and counts. equiv_test.py's own output, whose
 details may quote values the emulator saw, goes to files under --work (build/, never uploaded).
 
-  changed    the claim rows a pull request adds or changes (BASE and HEAD tables), at most --cap of them: past the
-             cap, a deterministic sample (ordered by the sha256 of the address); with --tools-changed, --sample more
-             of the unchanged claims, seeded by --seed
+  changed    the claim rows a pull request adds or changes (BASE and HEAD tables), the format-only ones apart; with
+             --tools-changed, --sample of the unchanged claims, seeded by --seed (no game files)
+  pr-rows    the rows a pull request's check judges: the changed ones and the format-only ones not verified,
+             exit 1 past --cap (unless --over-cap-accepted), and the sample (builds src/)
   compare    fresh verdicts (equiv_test.py --json files or their .jsonl companions) against the table
   run        pass 1 (sequential --shard parts, one equiv_test.py process at a time), compare, pass 2 with twice the
              budget for the rows not reproduced, the final comparison; exit 1 on a disagreement
 
 Usage:
-  python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out build/equiv-ci/rows.txt
+  python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out R.txt --formats-out F.txt
   python tools/equiv_audit.py compare --json build/v3/rj_1.json --shard 1/4    # a dry --rejudge --shard 1/4 run
-  python tools/equiv_audit.py changed --base B.csv --head data/equivalence.csv --tools-changed --seed SHA --out R.txt
+  python tools/equiv_audit.py changed --base B.csv --out R.txt --tools-changed --seed SHA:N --sample-out S.txt
+  python tools/equiv_audit.py pr-rows --version 2.1.0 --rows R.txt --formats F.txt --sample S.txt --out J.txt
+  python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --budget 40 --limit 240 --work build/equiv-ci
   python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
   python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
-  python tools/equiv_audit.py run --version 2.1.0 --only @build/equiv-ci/rows.txt --work build/equiv-ci   # a PR's
 """
 
 from __future__ import annotations
@@ -60,9 +66,15 @@ ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "data" / "equivalence.csv"
 CLAIMS = ("proved", "tested", "behaves")
 RANK = {"proved": 3, "tested": 2, "behaves": 2, "inconclusive": 1, "fail": 0}
-CAP = 40              # the rows a pull request's run judges at most, of those it adds or changes
-SAMPLE = 12           # unchanged rows a pull request that changes a proof tool judges as well (unchanged_sample())
+# The pull-request half's bounds (the second review's R2-4 and the review of #1163). Its worst case must fit in the
+# check job: CAP + SAMPLE = 16 rows, each stopped at PR_LIMIT seconds in pass 1 (--budget PR_BUDGET, whose
+# cross-check stops at 5 x the budget, 200 s, before the limit) and at twice that in pass 2: 16 x (240 + 480) s =
+# 11,520 s = 192 minutes, the step's timeout in check-local.yml with the restamp check's build before it.
+CAP = 12              # the claim rows a pull request may add or change and be judged in its check; past it, it fails
+SAMPLE = 4            # unchanged rows a pull request that changes a proof tool judges as well (unchanged_sample())
 BUDGET = 60.0         # equiv_test.py's default --budget, seconds per function
+PR_BUDGET = 40.0      # the pull-request half's --budget
+PR_LIMIT = 240.0      # the pull-request half's --limit (equiv_test.py --max-seconds-per-function), pass 1
 
 
 def rank(verdict: str) -> int:
@@ -131,6 +143,8 @@ def compare(table: dict[int, dict], fresh: dict[int, dict], addresses: list[int]
         if committed not in CLAIMS:
             continue
         o = fresh.get(a)
+        if o and o.get("limit"):   # (stopped at --limit: no verdict on the function, as a stopped process)
+            o = None
         v = o["verdict"] if o else None
         if v is None or (committed in ("tested", "behaves") and v == "inconclusive"):
             outcome = "not reproduced"
@@ -160,19 +174,67 @@ def report(findings: list[Finding], title: str) -> int:
     return counts["DISAGREES"]
 
 
-def changed(base: dict[int, dict], head: dict[int, dict], cap: int = CAP) -> tuple[list[int], int]:
-    """(the claim rows of `head` that `base` lacks or holds otherwise, at most `cap` of them, how many there were).
-    Past the cap, the first `cap` by the sha256 of the address: the same sample on every run."""
+FORMAT_ONLY = ("digest", "proof", "crosscheck")   # the columns a format-only change of a row may touch
+
+
+def format_only(b: dict | None, h: dict) -> bool:
+    """Whether row `h` differs from its base `b` only in the format of its digest (another "aN:" prefix) and in the
+    evidence columns `proof` and `crosscheck` (filled since 2026-12-10): verdict, rules, detail and every other
+    column alike. Such a row is not counted as changed for the cap only once `restamped` has verified, on the code
+    src/ compiles to, that the base digest is an older format's digest of the code the head digest is of; until
+    then (and when that fails) it is judged like a changed row."""
+    if b is None or b.get("verdict") != h.get("verdict"):
+        return False
+    if any(b.get(k, "") != h.get(k, "") for k in set(b) | set(h) if k not in FORMAT_ONLY):
+        return False
+    bd, hd = b.get("digest", ""), h.get("digest", "")
+    return bd == hd or bd.split(":", 1)[0] != hd.split(":", 1)[0]
+
+
+def changed(base: dict[int, dict], head: dict[int, dict]) -> tuple[list[int], list[int]]:
+    """(the claim rows of `head` that `base` lacks or holds otherwise, those of them whose change is format_only()),
+    each sorted and apart. Neither is capped here: past the cap the pull-request half fails (main())."""
     rows = [a for a, r in head.items() if r["verdict"] in CLAIMS and base.get(a) != r]
-    sample = sorted(rows, key=lambda a: hashlib.sha256(f"{a:#x}".encode()).hexdigest())[:cap]
-    return sorted(sample), len(rows)
+    formats = [a for a in rows if format_only(base.get(a), head[a])]
+    return sorted(set(rows) - set(formats)), sorted(formats)
+
+
+def over_cap_sample(rows: list[int], cap: int = CAP) -> list[int]:
+    """`cap` of `rows` by the sha256 of the address: what a pull request past the cap whose full re-judge a
+    maintainer has read (the label OVER_CAP_LABEL) still judges in its own check."""
+    return sorted(sorted(rows, key=lambda a: hashlib.sha256(f"{a:#x}".encode()).hexdigest())[:cap])
+
+
+OVER_CAP_LABEL = "equiv-full-rejudge-read"   # docs/maintaining.md, "The nightly re-judge": past the cap
+
+
+def over_cap_message(n: int, cap: int = CAP) -> str:
+    return (f"equiv_audit: {n} claim rows added or changed, more than the {cap} a pull request's check judges: a full "
+            f"re-judge is required. Run the workflow by hand on this branch with `rejudge` ticked; when it passes, "
+            f"a maintainer who has read that run adds the label {OVER_CAP_LABEL} and runs this check again "
+            "(docs/maintaining.md, \"The nightly re-judge\").")
+
+
+def restamp_verified(version: str, pairs: dict[int, str], head: dict[int, dict]) -> set[int]:
+    """Of `pairs` (address -> its base digest), those whose base digest equiv_test.restamp_plan() finds to be an
+    older format's digest of the code src/ compiles to now, and whose head digest is today's digest of that same
+    code (or the two digests are equal and current). Compiles every file of src/ with a NON_MATCHING mark."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import asmdiff
+    import equiv_test
+    rows = {a: dict(head[a], digest=d) for a, d in pairs.items() if a in head}
+    found = {a: [f for _, f in fs] for a, fs in
+             equiv_test.table_functions(asmdiff.Original(version), rows, "restamped").items()}
+    new, same, _ = equiv_test.restamp_plan(rows, found)
+    return {a for a in rows if new.get(a) == head[a]["digest"] or (a in same and pairs[a] == head[a]["digest"])}
 
 
 def unchanged_sample(head: dict[int, dict], base: dict[int, dict], n: int, seed: str) -> list[int]:
     """`n` claim rows of `head` that `base` holds alike, chosen by the sha256 of the seed and the address: for a pull
     request that changes a proof tool, which may change any row's verdict without changing the row, a bounded sample
     of the rows it did not change, beside those it did (2026-12-10, the second review's R2-4: never the whole table
-    inside a pull request's check). The seed is the pull request's head commit, so each push samples anew."""
+    inside a pull request's check). The seed is the pull request's merge base and number, so a push of more
+    commits does not draw it anew."""
     rows = [a for a, r in head.items() if r["verdict"] in CLAIMS and base.get(a) == r]
     return sorted(sorted(rows, key=lambda a: hashlib.sha256(f"{seed}:{a:#x}".encode()).hexdigest())[:n])
 
@@ -214,11 +276,14 @@ def read_addresses(args: list[str]) -> set[int]:
 
 
 def rejudge(version: str, only: Path, work: Path, json_path: Path, budget: float, shard: tuple[int, int] | None,
-            python: str = sys.executable) -> None:
-    """One dry equiv_test.py --rejudge process (waited for: one at a time); its output to a log under `work`."""
+            python: str = sys.executable, limit: float | None = None) -> None:
+    """One dry equiv_test.py --rejudge process (waited for: one at a time); its output to a log under `work`.
+    `limit`: each function stopped after that many seconds (--max-seconds-per-function; no verdict for it)."""
     work.mkdir(parents=True, exist_ok=True)
     cmd = [python, str(ROOT / "tools" / "equiv_test.py"), "--version", version, "--rejudge", "--only", f"@{only}",
            "--work", str(work), "--json", str(json_path), "--budget", f"{budget:g}"]
+    if limit:
+        cmd += ["--max-seconds-per-function", f"{limit:g}"]
     if shard:
         cmd += ["--shard", f"{shard[0]}/{shard[1]}"]
     log = json_path.with_suffix(".log")
@@ -254,9 +319,12 @@ def missing_inputs(version: str) -> list[str]:
     return missing
 
 
-def run(version: str, table_path: Path, only: set[int] | None, shards: int, work: Path, budget: float) -> int:
-    """`run`: pass 1 in `shards` sequential parts, the comparison, pass 2 (twice the budget) for the rows not
-    reproduced, the final comparison. The number of disagreements (a missing input counts as one)."""
+def run(version: str, table_path: Path, only: set[int] | None, shards: int, work: Path, budget: float,
+        limit: float | None = None) -> int:
+    """`run`: pass 1 in `shards` sequential parts, the comparison, pass 2 (twice the budget, and twice `limit`) for
+    the rows not reproduced, the final comparison. The number of disagreements (a missing input counts as one).
+    `limit`: seconds per function before it is stopped with no verdict (not reproduced), pass 1."""
+    extra = (lambda k: {"limit": k * limit}) if limit else (lambda k: {})
     table = read_table(table_path)
     claims = targets(table, only)
     if not claims:
@@ -273,7 +341,7 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     paths = []
     for k in range(1, shards + 1):
         path = work / f"pass1_{k}.json"
-        rejudge(version, listed, work / f"pass1_{k}", path, budget, (k, shards) if shards > 1 else None)
+        rejudge(version, listed, work / f"pass1_{k}", path, budget, (k, shards) if shards > 1 else None, **extra(1))
         paths.append(path)
         print(f"  part {k} of {shards}: {len(read_fresh([path]))} verdicts", flush=True)
     fresh = read_fresh(paths)
@@ -286,7 +354,7 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     write_addresses(retry, again)
     print(f"equiv_audit: pass 2, {len(again)} rows not reproduced, --budget {2 * budget:g}", flush=True)
     path = work / "pass2.json"
-    rejudge(version, retry, work / "pass2", path, 2 * budget, None)
+    rejudge(version, retry, work / "pass2", path, 2 * budget, None, **extra(2))
     fresh.update(read_fresh([path]))
     final = compare(table, fresh, again, final=True)
     return bad + report(final, "pass 2")
@@ -295,16 +363,29 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    c = sub.add_parser("changed", help="the claim rows HEAD adds or changes against BASE, capped")
+    c = sub.add_parser("changed", help="the claim rows HEAD adds or changes against BASE (no game files)")
     c.add_argument("--base", type=Path, required=True, help="the base branch's table (absent: empty)")
     c.add_argument("--head", type=Path, default=TABLE)
-    c.add_argument("--cap", type=int, default=CAP)
-    c.add_argument("--out", type=Path, help="write the addresses here, one per line")
+    c.add_argument("--out", type=Path, help="write the changed rows here, one per line (format-only ones apart)")
+    c.add_argument("--formats-out", type=Path,
+                   help="write the format-only changes here, `ADDRESS BASE_DIGEST` a line (pr-rows verifies them)")
+    c.add_argument("--sample-out", type=Path, help="write the unchanged sample here (--tools-changed)")
     c.add_argument("--tools-changed", action="store_true",
-                   help="the pull request changes a proof tool: add a sample of the claim rows it did not change "
+                   help="the pull request changes a proof tool: a sample of the claim rows it did not change too "
                         "(--sample, seeded by --seed)")
     c.add_argument("--sample", type=int, default=SAMPLE, help=f"rows of that sample (default {SAMPLE})")
-    c.add_argument("--seed", default="", help="the sample's seed (the pull request's head commit)")
+    c.add_argument("--seed", default="", help="the sample's seed (the pull request's merge base and number)")
+    p = sub.add_parser("pr-rows", help="the rows a pull request's check judges, or exit 1 past the cap (builds src/)")
+    p.add_argument("--version", required=True)
+    p.add_argument("--table", type=Path, default=TABLE)
+    p.add_argument("--rows", type=Path, required=True, help="`changed --out`")
+    p.add_argument("--formats", type=Path, help="`changed --formats-out`: verified by restamp_verified()")
+    p.add_argument("--sample", type=Path, help="`changed --sample-out`")
+    p.add_argument("--cap", type=int, default=CAP)
+    p.add_argument("--over-cap-accepted", action="store_true",
+                   help=f"the pull request has the label {OVER_CAP_LABEL}: past the cap, judge a fixed sample of "
+                        "--cap rows instead of failing")
+    p.add_argument("--out", type=Path, required=True, help="the rows to judge, one per line")
     m = sub.add_parser("compare", help="fresh verdicts against the table")
     m.add_argument("--json", type=Path, nargs="+", required=True, help="equiv_test.py --json files (or .jsonl)")
     m.add_argument("--table", type=Path, default=TABLE)
@@ -323,23 +404,52 @@ def main() -> int:
     r.add_argument("--shards", type=int, default=1, help="pass 1 in this many sequential parts (memory)")
     r.add_argument("--work", type=Path, default=ROOT / "build" / "equiv-audit")
     r.add_argument("--budget", type=float, default=BUDGET)
+    r.add_argument("--limit", type=float, help="seconds per function in pass 1 (twice in pass 2), then no verdict")
     args = ap.parse_args()
     if args.cmd == "changed":
         base, head = read_table(args.base), read_table(args.head)
-        rows, n = changed(base, head, args.cap)
-        if n > len(rows):
-            print(f"equiv_audit: {n} claim rows added or changed; judging a sample of {len(rows)}")
-        else:
-            print(f"equiv_audit: {n} claim rows added or changed")
-        if args.tools_changed:
-            if not args.seed:
-                ap.error("--tools-changed needs --seed")
-            more = unchanged_sample(head, base, args.sample, args.seed)
+        if args.tools_changed and not args.seed:
+            ap.error("--tools-changed needs --seed")
+        rows, formats = changed(base, head)
+        print(f"equiv_audit: {len(rows)} claim rows added or changed, and {len(formats)} whose digest format or "
+              "evidence columns alone changed (counted as changed unless pr-rows verifies the restamp)")
+        more = unchanged_sample(head, base, args.sample, args.seed) if args.tools_changed else []
+        if more:
             print(f"equiv_audit: a proof tool changed: {len(more)} unchanged claim rows sampled as well")
-            rows = sorted(set(rows) | set(more))
         if args.out:
             write_addresses(args.out, rows)
-        print(" ".join(f"{a:#x}" for a in rows))
+        if args.formats_out:
+            args.formats_out.parent.mkdir(parents=True, exist_ok=True)
+            args.formats_out.write_text("".join(f"{a:#x} {base[a]['digest']}\n" for a in formats), encoding="utf-8")
+        if args.sample_out:
+            write_addresses(args.sample_out, more)
+        print(" ".join(f"{a:#x}" for a in rows + more))
+        return 0
+    if args.cmd == "pr-rows":
+        head = read_table(args.table)
+        rows = set(read_addresses([f"@{args.rows}"])) if args.rows.is_file() else set()
+        pairs = {}
+        if args.formats and args.formats.is_file():
+            for line in args.formats.read_text(encoding="utf-8").splitlines():
+                if line.split():
+                    a, d = line.split()
+                    pairs[int(a, 16)] = d
+        verified = restamp_verified(args.version, pairs, head) if pairs else set()
+        unverified = set(pairs) - verified
+        print(f"equiv_audit: {len(verified)} of {len(pairs)} format-only rows verified as a restamp of today's code; "
+              f"{len(unverified)} counted as changed")
+        rows |= unverified
+        if len(rows) > args.cap:
+            if not args.over_cap_accepted:
+                print(over_cap_message(len(rows), args.cap))
+                return 1
+            print(f"equiv_audit: {len(rows)} claim rows changed, past the cap of {args.cap}; the label "
+                  f"{OVER_CAP_LABEL} says a maintainer read a full re-judge of them: judging a fixed sample of "
+                  f"{args.cap} here")
+            rows = set(over_cap_sample(sorted(rows), args.cap))
+        sample = read_addresses([f"@{args.sample}"]) if args.sample and args.sample.is_file() else set()
+        write_addresses(args.out, sorted(rows | sample))
+        print(f"equiv_audit: {len(rows | sample)} rows to judge")
         return 0
     if args.cmd == "compare":
         table = read_table(args.table)
@@ -354,7 +464,7 @@ def main() -> int:
         part = todays_part(args.rotate, args.day)
         only = rotation(read_table(args.table), part, args.rotate)
         print(f"equiv_audit: part {part + 1} of {args.rotate} of the rotation: {len(only)} claims")
-    return 1 if run(args.version, args.table, only, args.shards, args.work.resolve(), args.budget) else 0
+    return 1 if run(args.version, args.table, only, args.shards, args.work.resolve(), args.budget, args.limit) else 0
 
 
 if __name__ == "__main__":

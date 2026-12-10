@@ -80,10 +80,12 @@
 # emulator, and a stopped cross-check stays `proved`, so a `proved` row that comes back as anything else lost its
 # proof.
 #   - a pull request, when SELF_HOSTED_EQUIV_PR is 'true': the `changes` job lists the claim rows the pull request
-#     adds or changes (against the merge base; tools/equiv_audit.py changed), at most 40 (a change of RULES or of
-#     the digest's format changes every row: a fixed sample of 40, said in the log); when it also changes a proof
-#     tool (EQUIV_TOOLS below), 12 more of the claim rows it did not change, a sample seeded by its head commit,
-#     never the whole table (a full pass takes hours). The check job's last step but one judges them again.
+#     adds or changes (against the merge base; tools/equiv_audit.py changed); a row whose digest format or evidence
+#     columns alone changed counts only if the check job cannot verify its restamp on the code. More than 12 fails
+#     closed: a full re-judge by hand is required (docs/maintaining.md, "The nightly re-judge"). When it also changes
+#     a proof tool (EQUIV_TOOLS below), 4 more of the claim rows it did not change, a sample seeded by the merge
+#     base and the pull request's number, never the whole table (a full pass takes hours). The check job's last
+#     step but one judges them again, each function stopped at a time limit so the worst case fits the job.
 #   - nightly, when SELF_HOSTED_EQUIV_NIGHTLY is 'true': the `rejudge` job, after the check, judges one part in
 #     seven of the claims (by the sha256 of the address and the day: every row once a week; one equiv_test.py
 #     process at a time, since a single function can take 12 GB).
@@ -113,7 +115,7 @@ on:
   workflow_dispatch:
     inputs:
       rejudge:
-        description: "Also judge every committed verdict again (the rejudge job, about 2.5 hours)"
+        description: "Also judge every committed verdict again (the rejudge job, about 8 hours)"
         type: boolean
         default: false
   schedule:
@@ -171,6 +173,9 @@ jobs:
       fnlist: ${{ steps.diff.outputs.fnlist }}
       inputs: ${{ steps.inputs.outputs.hash }}
       equiv_rows: ${{ steps.equiv.outputs.rows }}
+      equiv_formats: ${{ steps.equiv.outputs.formats }}
+      equiv_sample: ${{ steps.equiv.outputs.sample }}
+      equiv_accepted: ${{ steps.equiv.outputs.accepted }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
@@ -222,25 +227,35 @@ jobs:
             echo "fnlist=false" >> "$GITHUB_OUTPUT"
           fi
       # The claim rows (proved, tested, behaves) of data/equivalence.csv the pull request adds or changes, against
-      # the merge base as the diff above: the check job judges them again (see the header). At most 40, a fixed
-      # sample past that; the line before the list says how many there were. When the pull request changes a proof
-      # tool (EQUIV_TOOLS), 12 of the claim rows it did not change as well, seeded by its head commit. Python's
-      # standard library only.
+      # the merge base as the diff above, uncapped (the check job fails past the cap: tools/equiv_audit.py pr-rows);
+      # apart, the rows whose digest format or evidence columns alone changed, with their base digests (the check
+      # job verifies each restamp on the code, or counts the row as changed). When the pull request changes a proof
+      # tool (EQUIV_TOOLS), 4 of the claim rows it did not change as well, seeded by the merge base and the pull
+      # request's number, so that pushing more commits does not draw them anew. `accepted`: the pull request has
+      # the label equiv-full-rejudge-read (a maintainer read a full re-judge by hand; docs/maintaining.md). Python's
+      # standard library only; nothing here fails the job.
       - id: equiv
         if: github.event_name == 'pull_request'
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          ACCEPTED: ${{ contains(github.event.pull_request.labels.*.name, 'equiv-full-rejudge-read') }}
         run: |
           base=$(git merge-base "$PR_BASE" "$PR_HEAD")
           git show "$base:data/equivalence.csv" > "$RUNNER_TEMP/eq_base.csv" 2>/dev/null || : > "$RUNNER_TEMP/eq_base.csv"
           git show "$PR_HEAD:data/equivalence.csv" > "$RUNNER_TEMP/eq_head.csv" 2>/dev/null || : > "$RUNNER_TEMP/eq_head.csv"
           tools=""
           if grep -E "$EQUIV_TOOLS" "$RUNNER_TEMP/changed.txt"; then
-            tools="--tools-changed --seed $PR_HEAD"
+            tools="--tools-changed --seed $base:$PR_NUMBER"
           fi
-          python3 tools/equiv_audit.py changed --base "$RUNNER_TEMP/eq_base.csv" --head "$RUNNER_TEMP/eq_head.csv" --out "$RUNNER_TEMP/eq_rows.txt" $tools
+          python3 tools/equiv_audit.py changed --base "$RUNNER_TEMP/eq_base.csv" --head "$RUNNER_TEMP/eq_head.csv" \
+            --out "$RUNNER_TEMP/eq_rows.txt" --formats-out "$RUNNER_TEMP/eq_formats.txt" \
+            --sample-out "$RUNNER_TEMP/eq_sample.txt" $tools
           echo "rows=$(tr '\n' ' ' < "$RUNNER_TEMP/eq_rows.txt" | sed 's/ *$//')" >> "$GITHUB_OUTPUT"
+          echo "formats=$(tr ' \n' '= ' < "$RUNNER_TEMP/eq_formats.txt" | sed 's/ *$//')" >> "$GITHUB_OUTPUT"
+          echo "sample=$(tr '\n' ' ' < "$RUNNER_TEMP/eq_sample.txt" | sed 's/ *$//')" >> "$GITHUB_OUTPUT"
+          echo "accepted=$ACCEPTED" >> "$GITHUB_OUTPUT"
       # Every input of the check at the commit under test (for a pull request, its merge with the base),
       # as one hash: the blob or submodule commit of each tracked path in DECOMP_PATHS. A run that passed
       # records it (the `record` job below), so a branch that merges main again without a change to any
@@ -283,8 +298,8 @@ jobs:
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
       (needs.changes.result != 'success' || needs.changes.outputs.decomp == 'true')
     runs-on: self-hosted
-    # (the check itself takes minutes; the verdicts step below up to an hour or so for its 40 rows)
-    timeout-minutes: 180
+    # (the check itself takes minutes to an hour or so; the verdicts step below up to its own 210, its worst case)
+    timeout-minutes: 390
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
@@ -411,21 +426,44 @@ jobs:
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           & $py tools/gen_vtable_classes.py --version 2.1.0 --check
           exit $LASTEXITCODE
-      # The claim rows of data/equivalence.csv this pull request adds or changes, judged again (tools/equiv_audit.py
-      # run; see the header), and a sample of 12 it did not change when it changes a proof tool: a fresh verdict worse
-      # than the committed one fails the check. At most 52 rows (the `changes` job's list), so an hour or so at most;
-      # equiv_test.py's own output stays in build\equiv-ci. The pull-request half: SELF_HOSTED_EQUIV_PR.
+      # The pull-request half (SELF_HOSTED_EQUIV_PR; see the header). tools/equiv_audit.py pr-rows takes the claim
+      # rows this pull request adds or changes and those whose digest format or evidence columns alone changed but
+      # whose restamp it cannot verify on the code; more than 12 of them fails the step: a full re-judge by hand is
+      # required, after which a maintainer labels the pull request equiv-full-rejudge-read (docs/maintaining.md,
+      # "The nightly re-judge"). Then `run` judges them, and the 4 unchanged rows sampled when a proof tool changed;
+      # a fresh verdict worse than the committed one fails the check. The worst case, which must fit the step's
+      # timeout: 16 rows, each stopped at 240 s in pass 1 (--budget 40: the cross-check stops at 200 s, before) and
+      # 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the marked sources (about 10 minutes).
+      # A `changes` job that did not succeed fails the step (the rows are unknown). equiv_test.py's own output stays
+      # in build\equiv-ci.
       - name: Verdicts this pull request adds or changes (tools/equiv_audit.py)
-        if: github.event_name == 'pull_request' && needs.changes.outputs.equiv_rows != '' && vars.SELF_HOSTED_EQUIV_PR == 'true'
+        if: github.event_name == 'pull_request' && vars.SELF_HOSTED_EQUIV_PR == 'true'
+        timeout-minutes: 210
         shell: powershell
         env:
+          CHANGES: ${{ needs.changes.result }}
           ROWS: ${{ needs.changes.outputs.equiv_rows }}
+          FORMATS: ${{ needs.changes.outputs.equiv_formats }}
+          SAMPLE: ${{ needs.changes.outputs.equiv_sample }}
+          ACCEPTED: ${{ needs.changes.outputs.equiv_accepted }}
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
+          if ($env:CHANGES -ne 'success') {
+            Write-Output "::error::the changes job did not succeed ($env:CHANGES), so the verdict rows to judge are unknown"
+            exit 1
+          }
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           New-Item -ItemType Directory -Force 'build\equiv-ci' | Out-Null
-          $env:ROWS -split ' ' | Where-Object { $_ } | Set-Content -Encoding ascii 'build\equiv-ci\rows.txt'
-          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --work 'build\equiv-ci'
+          $env:ROWS -split ' ' | Where-Object { $_ } | Set-Content -Encoding ascii 'build\equiv-ci\changed.txt'
+          $env:FORMATS -split ' ' | Where-Object { $_ } | ForEach-Object { $_ -replace '=', ' ' } | Set-Content -Encoding ascii 'build\equiv-ci\formats.txt'
+          $env:SAMPLE -split ' ' | Where-Object { $_ } | Set-Content -Encoding ascii 'build\equiv-ci\sample.txt'
+          $accept = if ($env:ACCEPTED -eq 'true') { @('--over-cap-accepted') } else { @() }
+          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' @accept
+          if ($LASTEXITCODE -ne 0) {
+            Write-Output "::error::more verdict rows changed than a pull request's check judges: a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
+            exit 1
+          }
+          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --budget 40 --limit 240 --work 'build\equiv-ci'
           exit $LASTEXITCODE
       # Counts only (no code): the day's matched and finished shares, computed from the cache the check just
       # wrote, so the daily record (tools/daily.py) has a fresh "finished" figure without a commit to main.
