@@ -350,18 +350,20 @@ class JumpTables(unittest.TestCase):
     MOV_W0_W0, MOV_W8_W0, UXTW_X0_W0 = 0x2A0003E0, 0x2A0003E8, 0xD3407C00   # (uxtw is ubfx x0, x0, #0, #32)
     ZEXT = (MOV_W0_W0,)   # x0 arrives with its upper half unknown: the check bounds x0 once a 32-bit write zeroes it
 
-    def switch(self, check, branch=HI, extra=(), pre=ZEXT, anchor=None, entries=(0, 2, 4), tail=()):
+    LDRB_X0, LDRB_W0_SXTW = 0x3860692B, 0x3860C92B   # ldrb w11, [x9, x0] / ldrb w11, [x9, w0, sxtw]
+
+    def switch(self, check, branch=HI, extra=(), pre=ZEXT, anchor=None, entries=(0, 2, 4), tail=(), load=LDRB_X0):
         """A function at the image's BASE + 0x10000: `pre; check; b.<branch> end; extra; adrp x9, table;
-        add x9, x9, #0; adr x10, cases; ldrb w11, [x9, x0]; add x10, x10, x11, lsl #2; br x10`, then four cases that
-        read x1 to x4 (the table, three entries 0, 2, 4, reaches the first three), then `end: ret`, then `tail`.
-        `anchor`: the adr's target as an offset from the function's start instead of the first case."""
+        add x9, x9, #0; adr x10, cases; <load: ldrb w11, [x9, x0]>; add x10, x10, x11, lsl #2; br x10`, then four
+        cases that read x1 to x4 (the table, three entries 0, 2, 4, reaches the first three), then `end: ret`, then
+        `tail`. `anchor`: the adr's target as an offset from the function's start instead of the first case."""
         import asmdiff
         f = asmdiff.BASE + 0x10000
         head = len(pre) + len(extra) + 2
         adr_at, cases = f + 4 * (head + 2), f + 4 * (head + 6)
         off = (cases if anchor is None else f + anchor) - adr_at
         words = [*pre, check, b_cond(branch, cases + 32), *extra, 0xB0000009, 0x91000129,
-                 0x10000000 | (off & 3) << 29 | ((off >> 2) & 0x7FFFF) << 5 | 10, 0x3860692B, 0x8B0B094A, 0xD61F0140,
+                 0x10000000 | (off & 3) << 29 | ((off >> 2) & 0x7FFFF) << 5 | 10, load, 0x8B0B094A, 0xD61F0140,
                  mov(0, 1), RET, mov(0, 2), RET, mov(0, 3), RET, mov(0, 4), RET, RET, *tail]
         orig = FakeOriginal({f: code(f, words)}, {})
         orig.img = types.SimpleNamespace(data=bytes(0x11000) + bytes(entries))
@@ -404,6 +406,25 @@ class JumpTables(unittest.TestCase):
         self.assertIsNone(targets)
         self.assertLessEqual({4, 5, 6, 7, 100}, f.bound)
         targets, _ = self.switch(self.CMP_W0_2, anchor=0, entries=(9, 11, 13))   # (the control: cases only)
+        self.assertEqual(len(targets), 3)
+
+    def test_a_sign_extended_index_is_refused(self):
+        # ldrb w11, [x9, w0, sxtw]: the check bounds the unsigned value, the load reads it sign-extended
+        targets, f = self.switch(self.CMP_W0_2, load=self.LDRB_W0_SXTW)
+        self.assertIsNone(targets)
+        self.assertLessEqual({4, 5, 6, 7, 100}, f.bound)
+
+    def test_another_table_whose_count_is_not_its_checks_refuses(self):
+        # A second dispatch that parses and has a straight bounds check, but loads x2 where it compared w1: its
+        # targets are not known (checked gives no count), so no table of the function is trusted
+        import asmdiff
+        f = asmdiff.BASE + 0x10000
+        second = (self.CMP_W1_2, b_cond(HI, f), 0xB0000009, 0x91000129, 0x1000000A, 0x3862692B, 0x8B0B094A,
+                  0xD61F0140)
+        targets, _ = self.switch(self.CMP_W0_2, tail=second)
+        self.assertIsNone(targets)
+        # (the control: the same function without the second dispatch)
+        targets, _ = self.switch(self.CMP_W0_2)
         self.assertEqual(len(targets), 3)
 
     def test_another_table_with_unknown_targets_refuses(self):

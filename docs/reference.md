@@ -325,11 +325,14 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   (`STATIC <addr> <name>`, the second review's R2-15). Neither check covers a jump table whose address is computed away from its
   dispatch (hoisted out of a loop: following the register across branches is not attempted). What "checked"
   proves since the second review's step 3 (R2-14, R2-16): a GOT reference is read through a cell inside the
-  original's `.got` only (`data/got_bounds.csv`), and a plain address into the GOT is a `RELOC ... got-direct`
-  line; a string literal or constant must lie in the original's read-only data, and an object our object
-  defines in the same kind of memory as the original's (`asmdiff.REGIONS`); the initial value of a static or
-  guard our object defines is compared with the original's at the address the functions encode (`RELOC ...
-  static-value`); and an address a tag (`<Tag>_fn_<addr>`) gives to two functions fails the run (`TAG`).
+  original's `.got` only (`data/got_bounds.csv`), and a plain reference to an address in the GOT, paired or
+  not, is a `RELOC ... got-direct` line; a string literal or constant must lie in the original's read-only
+  segment, and an object our object defines in the same part as the original's (`asmdiff.REGIONS`: the
+  segment map tells only the read-only segment from the writable one, whose initialized part holds
+  `.data.rel.ro`, `.got`, `.init_array` and `.data` alike, and its zero-filled rest); the initial value of a
+  static or guard our object defines is compared with the original's at the address the functions encode, over
+  our static's length (`RELOC ... static-value`); and an address a tag (`<Tag>_fn_<addr>`, or an identifier
+  `fn_<addr>` that is not the function's own last name) gives to two functions fails the run (`TAG`).
   Still not checked,
   29,426 relocations on 2026-12-09 (the sum of `data/reloc_ceiling.csv`: 4,494 hand-written, 24,932 generated;
   39,628 after #942, 40,236 on 2026-12-05, 58,565 on 2026-12-01): other unresolved symbols (local statics and

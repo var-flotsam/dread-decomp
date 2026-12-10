@@ -15,15 +15,16 @@ target the original instruction encodes:
   ADRP + ADD/LDST lo12   the absolute address (pairs on the same symbol+addend; an
                          unpaired half checks only its page or its low 12 bits)
   ADR_GOT_PAGE + LD64_GOT_LO12_NC   the slot's RELATIVE relocation (or the import's name); the slot must lie in
-                         the original's .got (Original.got_bounds), and a plain ADRP + lo12 address must not
-                         (kind `got-direct`)
-An object our object defines (ObjReloc.home) must lie in the same kind of memory in the original (REGIONS).
+                         the original's .got (Original.got_bounds), and a plain ADRP / lo12 address, paired
+                         or not, must not (kind `got-direct`)
+An object our object defines (ObjReloc.home) must lie in the same part of the original (REGIONS: the read-only
+segment, the writable segment's initialized part, or its zero-filled rest).
 Contents are checked for the two kinds of data a function reaches by a section-relative
 ADRP + lo12 pair: a string literal (`.rodata.str*` with one-byte characters) and a constant-pool
 entry (`.rodata.cst*`: floating-point constants, vector constants, the lookup table a switch
 compiles to). The bytes in our object must equal the bytes at the address the original's
 instructions encode, the string's terminator included, so a longer original string differs too, and those bytes
-must lie in its read-only data (a writable array with the same bytes is another object).
+must lie in its read-only segment (the same bytes in the writable segment are another object).
 A switch's jump table in the function's own `.rodata.<symbol>` section is checked the same way
 (jump_table, compare_jump_table): the dispatch after its adrp + add is decoded (an ldrb/ldrh of the
 entry, an adr anchor, an add scaling it by 4, a br), and the original's table, in its read-only data,
@@ -579,9 +580,9 @@ class ObjStatic:
 
 
 def section_kind(sec) -> str:
-    """The kind of memory an object's section is, as Original.region names the original's: "text" (code), "rodata"
-    (read-only data, strings and constants), "relro" (.data.rel.ro*: read-only once the loader has relocated it),
-    "data" (other writable data) or "bss" (zero-filled); "" for a section the program does not load."""
+    """The kind of memory an object's section is, for comparison with the part Original.region names: "text" (code),
+    "rodata" (read-only data without relocations: strings, constants), "relro" (.data.rel.ro*), "data" (other
+    initialized data the program may write) or "bss" (zero-filled); "" for a section the program does not load."""
     flags = sec["sh_flags"]
     if not flags & SH_FLAGS.SHF_ALLOC:
         return ""
@@ -594,10 +595,12 @@ def section_kind(sec) -> str:
     return "bss" if sec["sh_type"] == "SHT_NOBITS" else "data"
 
 
-# Which of the original's parts (Original.region) may hold an object of ours of each kind (section_kind): read-only
-# data with read-only data; a relocated read-only table in either, since the module places .data.rel.ro by its own
-# layout; writable data with writable data; zero-filled with zero-filled.
-REGIONS = {"rodata": ("rodata",), "relro": ("rodata", "data"), "data": ("data",), "bss": ("bss",), "text": ("text",)}
+# Which of the original's parts (Original.region) may hold an object of ours of each kind (section_kind). The module's
+# segment map tells only its read-only segment ("rodata", which holds no relocation at all) from its writable
+# segment, whose initialized part ("data") holds .data.rel.ro, .got, .init_array and .data alike, and whose rest is
+# zero-filled ("bss"). So: read-only data with the read-only segment; .data.rel.ro (it is relocated) and other
+# initialized data with the writable segment's initialized part; zero-filled with its zero-filled rest.
+REGIONS = {"rodata": ("rodata",), "relro": ("data",), "data": ("data",), "bss": ("bss",), "text": ("text",)}
 
 
 def compare_static(static: ObjStatic, original: "Original", address: int, resolve) -> str | None:
@@ -653,6 +656,45 @@ def strip_params(demangled: str) -> str:
         if depth == 0:
             return name[:i]
     return demangled
+
+
+def own_last_name(demangled: str) -> str:
+    """A function's own last name from its demangled name: its parameters dropped (strip_params), then what follows
+    the last `::` outside template arguments, parameter lists and lambda braces ('a::fn_X(int)' -> 'fn_X';
+    'fn_X()::{lambda()#1}::operator()()' -> 'operator()'; 'fn_X::foo()' -> 'foo')."""
+    name = strip_params(demangled)
+    depth = 0
+    for i in range(len(name) - 1, 0, -1):
+        c = name[i]
+        depth += 1 if c in ">)}" else -1 if c in "<({" else 0
+        if depth == 0 and name[i - 1:i + 1] == "::":
+            return name[i + 1:]
+    return name
+
+
+def tagged_by_name(symbol: str, demangled: str, reference: bool = False) -> tuple[int, bool] | None:
+    """symbol_match, with `tagged` also True when the address comes from an identifier that is exactly fn_<addr>
+    but is not the function's own last name (own_last_name): a scope (`fn_<addr>::foo()`), or a lambda or local
+    class inside fn_<addr>. Only a function whose own last name is fn_<addr> reaches its address untagged (the
+    tree-wide rule, tools/check.py tag_conflicts).
+
+    `reference`: the symbol is only named by a relocation. Then an fn_<addr> that is a template argument's value
+    (`UnkMapIter<120u, &fn_<addr>(void*)>::Advance()`, a pointer to that function) is no tag: nothing resolves a
+    reference through it (check.py's resolver maps a referenced symbol by its name, never by symbol_match), and the
+    function it names is fn_<addr> itself. A definition of such a symbol is still counted, since diff_functions
+    maps it to that address."""
+    hit = symbol_match(symbol)
+    if hit is None or hit[1]:
+        return hit
+    name = f"fn_{hit[0]:010x}"
+    if own_last_name(demangled).lower() == name:
+        return hit[0], False
+    if reference:
+        at = demangled.lower().find(name)
+        depth = sum(1 if c == "<" else -1 if c == ">" else 0 for c in demangled[:max(at, 0)])
+        if at >= 0 and depth > 0:
+            return None
+    return hit[0], True
 
 
 _CXXFILT: str | None = None
@@ -1130,6 +1172,11 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                     rep.statics.append((r.symbol, "address", where - r.addend))
                 else:
                     rep.owned.append((off, r.symbol, "address", where - r.addend))
+        elif (r.type in ADRP_TYPES or r.type in LO12_SCALE) and in_got is not None and in_got(expected):
+            # a plain reference, paired or not, to an address of ours inside the original's GOT (the mirror above,
+            # when only a page or only the low bits are encoded here)
+            rep.mismatches.append(RelocMismatch(off, "got-direct", r.symbol, r.addend, expected, expected,
+                                                detail=f"{r.symbol}: a plain address into the original's GOT"))
         elif r.type in ADRP_TYPES:
             page = adrp_target(insn(off), pc)
             if off in partner:

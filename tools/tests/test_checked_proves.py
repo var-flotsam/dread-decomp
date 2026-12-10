@@ -105,6 +105,15 @@ class GotReferences(unittest.TestCase):
         rep = report(Original([ADRP_X8, ADD_X8_8, RET], got=(PAGE + 0x1000, PAGE + 0x1100)), relocs)
         self.assertEqual((rep.checked["adrp+lo12"], rep.mismatches), (1, []))
 
+    def test_an_unpaired_half_into_the_got_is_a_mismatch(self):
+        # only the page (the low bits were folded into a later load), or only the low bits (the page was hoisted)
+        for relocs in ({0: asmdiff.ObjReloc(275, "g_unk_7101000008", 0)},
+                       {4: asmdiff.ObjReloc(277, "g_unk_7101000008", 0)}):
+            self.assertEqual(kinds(report(Original([ADRP_X8, ADD_X8_8, RET]), relocs)), ["got-direct"])
+        rep = report(Original([ADRP_X8, ADD_X8_8, RET], got=(PAGE + 0x1000, PAGE + 0x1100)),
+                     {0: asmdiff.ObjReloc(275, "g_unk_7101000008", 0)})
+        self.assertEqual((rep.checked["adrp"], rep.mismatches), (1, []))   # (the control, outside the GOT)
+
     def test_one_target_one_slot(self):
         self.assertEqual(name_check.slot_conflicts({TARGET: {PAGE + 8}, "import": {PAGE + 16}}), [])
         self.assertEqual(name_check.slot_conflicts({TARGET: {PAGE + 8, PAGE + 0x2000}}),
@@ -156,6 +165,15 @@ class Regions(unittest.TestCase):
         self.assertEqual(report(original, relocs("bss")).checked["adrp+lo12"], 1)
         self.assertEqual(report(original, relocs("")).checked["adrp+lo12"], 1)   # (one we only refer to)
 
+    def test_a_relocated_read_only_table_lies_in_the_writable_segment(self):
+        # .data.rel.ro is relocated; the original's read-only segment holds no relocation at all
+        def relocs(home):
+            return {0: asmdiff.ObjReloc(275, "g_unk_7101000008", 0, home=home),
+                    4: asmdiff.ObjReloc(277, "g_unk_7101000008", 0, home=home)}
+        for part, ok in (("data", True), ("rodata", False)):
+            original = Original([ADRP_X8, ADD_X8_8, RET], parts=[(PAGE, PAGE + 0x100, part)], got=(0, 0))
+            self.assertEqual(kinds(report(original, relocs("relro"))), [] if ok else ["adrp+lo12"])
+
 
 @unittest.skipIf(asmdiff is None, "pyelftools not installed")
 class StaticValues(unittest.TestCase):
@@ -196,13 +214,15 @@ class StaticValues(unittest.TestCase):
             return {0: asmdiff.RelocReport(checked=Counter(), unchecked=Counter(unresolved=1),
                                            unresolved=[(var, "address")], owned=[(0, var, "address", self.AT)])}
         bad = reports()
-        check.static_values(diffs, bad, {var: asmdiff.ObjStatic("data", struct.pack("<I", 7), {})}, self.original(),
-                            lambda s: None, {})
+        counts = check.static_values(diffs, bad, {var: asmdiff.ObjStatic("data", struct.pack("<I", 7), {})},
+                                     self.original(), lambda s: None, {})
+        self.assertEqual(counts, {0: [1, 1]})   # (one compared, one differed: check.py's summary line)
         self.assertEqual([m.kind for m in bad[0].mismatches], ["static-value"])
         self.assertEqual((bad[0].unresolved, bad[0].unchecked["unresolved"]), ([], 0))
         good = reports()
-        check.static_values(diffs, good, {var: asmdiff.ObjStatic("data", struct.pack("<I", 5), {})}, self.original(),
-                            lambda s: None, {})
+        counts = check.static_values(diffs, good, {var: asmdiff.ObjStatic("data", struct.pack("<I", 5), {})},
+                                     self.original(), lambda s: None, {})
+        self.assertEqual(counts, {0: [1, 0]})
         self.assertEqual(good[0].mismatches, [])
 
 
@@ -217,6 +237,26 @@ class Tags(unittest.TestCase):
         self.assertEqual(asmdiff.symbol_match("_Z13fn_7100001000v"), (FN, False))
         self.assertEqual(asmdiff.symbol_match("_ZN17Unk_fn_7100001000C1Ev"), (FN, True))
         self.assertEqual(asmdiff.symbol_match("_ZN17Unk_fn_71000010003fooEv"), (FN, True))
+
+    def test_an_exact_fn_name_that_is_not_the_own_last_name_is_a_tag(self):
+        # a scope fn_X::foo(), a lambda inside fn_X: the identifier is exactly fn_<addr>, the function is another
+        self.assertEqual(asmdiff.tagged_by_name("_ZN13fn_71000010003fooEv", "fn_7100001000::foo()"), (FN, True))
+        self.assertEqual(asmdiff.tagged_by_name(
+            "_ZZ13fn_7100001000vENK3$_0clEv", "fn_7100001000()::$_0::operator()() const"), (FN, True))
+        self.assertEqual(asmdiff.tagged_by_name("_Z13fn_7100001000Pc", "fn_7100001000(char*)"), (FN, False))
+        self.assertEqual(asmdiff.tagged_by_name("_ZN6callee13fn_7100001000Ev", "callee::fn_7100001000()"),
+                         (FN, False))
+        self.assertEqual(asmdiff.tagged_by_name("fn_7100001000", "fn_7100001000"), (FN, False))
+        # a pointer to fn_X as a template argument: a definition of it maps to X (diff_functions), so it is a tag;
+        # a reference to it resolves by its own name, never to X, so it is none
+        tmpl = "Iter<&fn_7100001000(void*)>::Advance()"
+        self.assertEqual(asmdiff.tagged_by_name("_ZN4IterIXadL_Z13fn_7100001000PvEEE7AdvanceEv", tmpl), (FN, True))
+        self.assertIsNone(asmdiff.tagged_by_name("_ZN4IterIXadL_Z13fn_7100001000PvEEE7AdvanceEv", tmpl,
+                                                 reference=True))
+        self.assertIsNone(asmdiff.target_resolver({"s": tmpl}, {})("s"))
+        res = asmdiff.FunctionResult("_ZN13fn_71000010003fooEv", FN, 4, 4)
+        self.assertEqual(check.tag_names(res, {"_ZN13fn_71000010003fooEv": "fn_7100001000::foo()"}),
+                         ("fn_7100001000::foo()", []))
 
     def test_a_second_member_of_a_class_named_for_its_constructor_fails(self):
         ctor = {"address": FN, "name": "Unk_fn_7100001000::Unk_fn_7100001000", "tag": "Unk_fn_7100001000::Unk_fn_7100001000()"}

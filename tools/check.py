@@ -34,12 +34,13 @@ the address plus the addend must equal what the original encodes
 (BL/B offset, ADRP+lo12 address, or the GOT slot's RELATIVE relocation). Imports are
 compared by name through the original's PLT stub or GOT slot. A GOT reference is read through a cell inside the
 original's .got only (data/got_bounds.csv, asmdiff.Original.got_bounds): a pointer variable elsewhere that holds the
-same address is a RELOC line, and so is a plain address (adrp + add or a load) into the GOT (kind `got-direct`;
-tools/name_check.py --strict adds one target, one slot). An object our object defines that a reference resolves to
-must lie in the same kind of memory in the original (asmdiff.REGIONS: read-only, writable or zero-filled data).
-The content of a string literal and of a constant-pool entry (a floating-point or vector constant, a switch's
-lookup table) must equal the original's at the address its instructions encode, in its read-only data (the same
-bytes in a writable array are another object), and so must a
+same address is a RELOC line, and so is a plain reference (adrp + add or a load, paired or not) to an address in
+the GOT (kind `got-direct`; tools/name_check.py lists targets read through two cells, GOT-SLOTS). An object our object defines that a reference resolves to
+must lie in the same part of the original (asmdiff.REGIONS): the segment map tells only the read-only segment from
+the writable one (whose initialized part holds .data.rel.ro, .got, .init_array and .data alike) and its zero-filled
+rest. The content of a string literal and of a constant-pool entry (a floating-point or vector constant, a switch's
+lookup table) must equal the original's at the address its instructions encode, in its read-only segment (the same
+bytes in the writable segment are another object), and so must a
 switch's jump table in the function's own read-only section, with every entry inside the function
 (kind `jumptable`; asmdiff.jump_table). A reference to a guard variable or a function-local static of an
 inline function (weak in every unit that inlines it, so no name can carry its address) is verified across
@@ -590,15 +591,17 @@ def reloc_line(addr: str, m: asmdiff.RelocMismatch, full_names: dict[str, str], 
 
 def static_values(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdiff.RelocReport],
                   statics: dict[str, asmdiff.ObjStatic], original: asmdiff.Original, resolve,
-                  full_names: dict[str, str]) -> None:
+                  full_names: dict[str, str]) -> dict[int, list[int]]:
     """Compare the initial value of each function-local static and guard our object defines (`statics`,
     asmdiff.read_object) with the original's object at the address a matching function encodes for it (its
     references in RelocReport.statics and .owned; tools/dread/inline_statics.py verifies that address across
-    functions): the same kind of memory, the same bytes, each relocated field naming the same target
-    (asmdiff.compare_static). A difference becomes a mismatch of kind `static-value` in the function's report, no
-    longer unresolved, so the function is not `O` (review of 2026-12-08, R2-16: a static placed at the original's
-    address was compared by address only, so `static u32 s = 7` stood for the original's `= 5`). A reference that
-    is a mismatch already is left as it is."""
+    functions): the same part of the module, the same bytes over our static's length (not the original object's
+    size, which the binary does not record), each relocated field naming the same target (asmdiff.compare_static).
+    A difference becomes a mismatch of kind `static-value` in the function's report, no longer unresolved, so the
+    function is not `O` (review of 2026-12-08, R2-16: a static placed at the original's address was compared by
+    address only, so `static u32 s = 7` stood for the original's `= 5`). A reference that is a mismatch already is
+    left as it is. Returns, per function index, [statics compared, statics that differed] for check.py's summary."""
+    counts: dict[int, list[int]] = {}
     for i, rep in reports.items():
         relocs = diffs[i].relocs
         taken = {m.offset for m in rep.mismatches}
@@ -613,8 +616,11 @@ def static_values(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdif
                 continue
             seen.add((sym, where))
             why = asmdiff.compare_static(statics[sym], original, where, resolve)
+            tally = counts.setdefault(i, [0, 0])
+            tally[0] += 1
             if why is None:
                 continue
+            tally[1] += 1
             if (sym, use) in rep.unresolved:
                 rep.unresolved.remove((sym, use))
                 rep.unchecked["unresolved"] -= 1
@@ -622,20 +628,24 @@ def static_values(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdif
             rep.mismatches.append(asmdiff.RelocMismatch(
                 off, "static-value", sym, relocs[off].addend, None, where,
                 detail=f"{strip_params(full_names.get(sym, sym))}: {why}"))
+    return counts
 
 
 def tag_names(res: asmdiff.FunctionResult, full_names: dict[str, str]) -> tuple[str | None, list[list]]:
     """(the function's full demangled name when its address comes from a tag, else None; [[full demangled name,
-    address]] of each symbol its relocations name that reaches an address through a tag) for tag_conflicts. A
-    function-local static, a guard and a class's tables (`_ZZ`, `_ZGV`, `_ZT`) are objects, not functions, and are
-    left out."""
-    hit = asmdiff.symbol_match(res.symbol)
+    address]] of each symbol its relocations name that reaches an address through a tag) for tag_conflicts. A tag
+    here is also an identifier exactly fn_<addr> that is not the function's own last name (asmdiff.tagged_by_name).
+    Left out of the references: a function-local static and a guard (`_ZZ`, `_ZGV`: objects), and every `_ZT`
+    symbol, which is a class's tables (vtable, VTT, typeinfo and its name: objects) or a thunk (`_ZTh`, `_ZTv`,
+    `_ZTc`: a function, whose mangled name holds the name of the function it adjusts for, so a tag in it names
+    that function, not the thunk)."""
+    hit = asmdiff.tagged_by_name(res.symbol, full_names.get(res.symbol, res.symbol))
     own = full_names.get(res.symbol, res.symbol) if hit is not None and hit[1] else None
     refs = []
     for sym in sorted({r.symbol for r in res.relocs.values() if not r.section}):
         if sym.startswith(("_ZZ", "_ZGV", "_ZT")):
             continue
-        m = asmdiff.symbol_match(sym)
+        m = asmdiff.tagged_by_name(sym, full_names.get(sym, sym), reference=True)
         if m is not None and m[1]:
             refs.append([full_names.get(sym, sym), m[0]])
     return own, refs
@@ -714,13 +724,13 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
             reports[i] = rep
     split: dict[int, list[list]] = {}
     owned = owned_statics(diffs, reports, defined, full_names, split)
-    if statics:
-        static_values(diffs, reports, statics, original, targets, full_names)
+    values = static_values(diffs, reports, statics, original, targets, full_names) if statics else {}
     out = []
     for i, res in enumerate(diffs):
         tag, tag_refs = tag_names(res, full_names)
         e = {"symbol": res.symbol, "name": names.get(res.symbol, res.symbol), "address": res.address,
              "full": full_names.get(res.symbol, res.symbol), "tag": tag, "tag_refs": tag_refs,
+             "static_values": values.get(i, [0, 0]),
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
              "unresolved": [], "statics": [], "owned": [], "split": [], "mismatches": [], "reloc_lines": []}
         if i in reports:
@@ -1251,6 +1261,9 @@ def run(args: argparse.Namespace) -> int:
               f"{len(report.mismatches)} mismatched in {len(reloc_lines)} functions"
               f" ({len(report_only_addrs - demoted)} in generated or sample files, reported only), "
               f"{sum(report.unchecked.values())} unchecked ({kinds(report.unchecked)})")
+        compared = [e.get("static_values", [0, 0]) for src, _ in pairs for e in entries[src]]
+        print(f"static values: {sum(c for c, _ in compared)} initial values of statics and guards compared with the "
+              f"original's, {sum(d for _, d in compared)} differed (static_values)")
     static_failures = 0 if args.no_reloc else report_statics(
         statics_problems, statics_ok, statics_recordable, statics_uses, statics_recorded,
         [e for src, _ in pairs for e in entries[src]], args, failed)
