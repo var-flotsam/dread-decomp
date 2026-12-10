@@ -72,6 +72,8 @@ Downloaded toolchains and sources go to `%LOCALAPPDATA%\dread-decomp\`.
 
 ```sh
 git config core.hooksPath tools/hooks
+git config merge.table.name "keyed table merge"
+git config merge.table.driver "<main checkout>/.venv/Scripts/python.exe tools/table_merge.py %O %A %B %P"   # row-by-row merge of drafts/INDEX.csv and the data tables; an absolute path with forward slashes, since worktrees have no .venv
 py -3.12 -m venv .venv
 .venv/Scripts/python -m pip install lz4 mercury-engine-data-structures capstone==5.0.7 pyelftools
 .venv/Scripts/python -m pip install --no-index --find-links "%LOCALAPPDATA%/Programs/ghidra_12.1.4_PUBLIC/Ghidra/Features/PyGhidra/pypkg/dist" pyghidra==3.1.0
