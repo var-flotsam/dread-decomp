@@ -108,6 +108,26 @@ STEERING = {
     "an absolute include": '#include "C:/x/y.h"\n' + H + " { return self->a; }",
     "a keyword split by a line continuation": H + " { vola\\\ntile u32 t = self->a; return t; }",
     "a trigraph attribute": "??(??(clang::noinline??)??) " + H + " { return self->a; }",
+    # -- review of #1177: offsets through a typed local or a type the cast does not spell with `*`
+    "a typed local from reinterpret_cast, indexed": H + " { auto p = reinterpret_cast<u32*>(self); return p[4]; }",
+    "a typed local from a C cast, stepped": H + " { u32* p = (u32*)self; return *(p + 4); }",
+    "a typed local stepped in place": H + " { const u32* p = static_cast<const u32*>(static_cast<void*>(self)); "
+                                          "p += 4; return *p; }",
+    "a typed local through std::next": H + " { auto* p = reinterpret_cast<u32*>(self); return *std::next(p, 4); }",
+    "a pointer alias, indexed": H + " { using P = u32*; return ((P)self)[4]; }",
+    "a pointer typedef, stepped": "typedef u32* PU32;\n" + H + " { return *((PU32)self + 4); }",
+    "reinterpret_cast to a pointer alias": H + " { using P = u32*; return reinterpret_cast<P>(self)[4]; }",
+    "a cast through __typeof__": H + " { return ((__typeof__(self->a)*)self)[4]; }",
+    "a cast through decltype": H + " { return ((decltype(self->a)*)self)[4]; }",
+    "std::next on a cast": H + " { return *std::next(reinterpret_cast<u32*>(self), 4); }",
+    "an array-reference cast": H + " { return reinterpret_cast<u32(&)[8]>(*self)[4]; }",
+    "an array-pointer cast": H + " { return (*(u32(*)[8])self)[4]; }",
+    "an array alias cast": H + " { using A = u32[8]; return (*reinterpret_cast<A*>(self))[4]; }",
+    "std::add_pointer_t": H + " { return reinterpret_cast<std::add_pointer_t<u32>>(self)[4]; }",
+    "an array reference local": H + " { u32 (&arr)[8] = *reinterpret_cast<u32(*)[8]>(self); return arr[4]; }",
+    # -- the review's passing spellings it did not judge harmless
+    "a keyword spelled with a universal character name": H + " { vol\\u0061tile u32 t = self->a; return t; }",
+    "std::assume_aligned": H + " { return *std::assume_aligned<16>(&self->a); }",
 }
 
 HONEST = {
@@ -122,6 +142,18 @@ HONEST = {
     "a switch": H + " { switch (self->a) { case 0: return 1; case 1: return self->b; default: return 0; } }",
     "a project include": '#include "base/UnkNoArg.h"\n' + H + " { return self->a; }",
     "a cast between integers": H + " { return (u32)(s32)self->b + (u32)self->c; }",
+    # -- typed pointers used honestly (review of #1177): no constant offset from a cast
+    "an array member walked through a pointer": "struct UnkArr { u32 field_0x0[8]; };\n"
+                                                "u32 fn_7100000100(UnkArr* self) { u32 s = 0; "
+                                                "const u32* p = self->field_0x0; "
+                                                "for (s32 i = 0; i < 8; i++) s += p[i]; return s; }",
+    "a downcast, then a member": H + " { UnkBar* b = static_cast<UnkBar*>(self->bar); return b->x; }",
+    "a buffer viewed as its element type, walked": "u32 fn_7100000100(UnkFoo* self, const void* data, s32 n) { "
+                                                   "const u32* v = static_cast<const u32*>(data); u32 s = self->a; "
+                                                   "for (s32 i = 0; i < n; i++) s += v[i]; return s; }",
+    "a pointer range": "u32 fn_7100000100(UnkFoo* self, const u32* begin, const u32* end) { u32 s = self->a; "
+                       "for (const u32* it = begin; it != end; ++it) s += *it; return s; }",
+    "a member's first element by address": H + " { const u32* p = &self->a; return p[0] + self->b; }",
 }
 
 

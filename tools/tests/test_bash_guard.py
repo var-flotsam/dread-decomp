@@ -10,8 +10,10 @@ import json
 import re
 import subprocess
 import sys
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 
@@ -270,6 +272,114 @@ EVERYDAY_PS = [
     "git fetch origin; if ($?) { git push -u origin claude/x }",
 ]
 
+# Review of #1177 (2026-12-10): the spellings its probe found let through, each refused.
+REVIEW_1177_REFUSED = [
+    # git takes any unambiguous prefix of a long option
+    "git push --mirr origin",
+    "git push --mirro origin",
+    "git push --m origin",
+    "git push --forc origin claude/x",
+    "git push origin claude/x --no-veri",
+    "git fetch --no-veri origin",
+    "git merge --no-v origin/x",
+    "git commit --no-v -m x",
+    "git reset --ha HEAD",
+    "git push --repo=archive claude/x",
+    "git push --rep archive claude/x",
+    # a here-document operator only when bash reads one
+    'echo "<<EOF"\ngit push -f origin claude/x',
+    "echo x # <<EOF\ngit push -f origin claude/x",
+    "cat <<EOF\"X\"\nhi\nEOFX\ngit push -f origin claude/x\nEOF",
+    "cat <<'EOF' # x\nhi\nEOF\ngit push -f origin claude/x",
+    # configuration routes
+    "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/x git commit -m x",
+    "git send-pack --force origin claude/x:main",
+    "git send-pack origin +claude/x",
+    "git send-pack --mirr origin",
+    # wrappers
+    "winpty g''it push -f origin claude/x",
+    "busybox git push -f origin claude/x",
+    "timeout -s KILL 10 git push -f origin claude/x",
+    "timeout --signal=KILL 10 git push -f origin claude/x",
+    "nice -n 5 git push -f origin claude/x",
+    "sudo -u me git commit -n -m x",
+    "cmd //c \"git push -f origin claude/x\"",
+    # a substitution in a message is still read as commands
+    'git commit -m "$(git push -f origin claude/x)"',
+    'gh pr create --title t --body "$(gh pr merge 5 --admin)"',
+]
+REVIEW_1177_REFUSED_PS = [
+    "$g = 'git'; & $g push -f origin claude/x",
+    "$x = git push -f origin claude/x",
+    "git commit -n -m @'\nmsg",          # cannot be tokenized: refused on the raw text
+]
+REVIEW_1177_ASKED = [
+    "git config alias.fp 'push --force' && git fp origin claude/x",
+    "git config --global remote.origin.push +HEAD:refs/heads/main",
+    "git -c remote.origin.mirror=true push origin",
+    "git -c remote.origin.push=+HEAD:refs/heads/main push origin",
+    "git -c alias.fp='push --force' fp origin claude/x",
+    "git -c color.ui=never status",
+    "git --config-env=alias.x=X x",
+    "GIT_SSH_COMMAND=x git push origin claude/x",
+    "export GIT_CONFIG_PARAMETERS=x; git push origin claude/x",
+    "GIT_EXEC_PATH=/tmp git status",
+    "git send-pack origin claude/x",
+    "strace -f g\\it push -f origin claude/x",
+    "gdb --args git push origin claude/x",
+    ". /tmp/x.sh",
+    "source /tmp/x.sh",
+    "env -S 'git push -f origin claude/x'",
+    "gh api -X DELETE repos/var-flotsam/dread-decomp",
+    "gh api -X PUT repos/var-flotsam/dread-decomp/pulls/5/merge",
+    "gh api --method=PATCH repos/x/y",
+    "gh api -XPOST repos/x/y/issues",
+    "gh api repos/x/y/issues -f title=t",
+    "gh api repos/x/y/issues --input body.json",
+    "gh api graphql -f query='mutation { x }'",
+    "gh api graphql -F query=@q.graphql",
+    "gh api repos/$R/pulls",
+    # variables: still asked where the line does not set them to a literal word
+    "gh pr merge $N --merge",
+    "N=5 gh pr merge $N --merge",                # a prefix assignment applies after the expansion
+    "N=$(gh pr list -q .x); gh pr merge $N",
+    'F="5 --admin"; gh pr merge $F',              # a value with a space splits into words
+    "$PY tools/x.py",
+    "git push origin $BRANCH",
+    "echo x > $OUT",
+]
+REVIEW_1177_ASKED_PS = [
+    "& ('gi'+'t') push -f origin claude/x",
+    "& (Get-Command git) push -f origin claude/x",
+    ". (Get-Command x) y",
+    "Invoke-Expression ('gi'+'t push -f')",
+    "$c='gi'+'t push -f'; iex $c",
+    ". .\\x.ps1",
+]
+# Everyday commands the review found newly asked (10 of its 51), let through again.
+REVIEW_1177_EVERYDAY = [
+    "N=1177; gh pr checks $N --watch --interval 30 && gh pr view $N --json mergeStateStatus",
+    "gh pr checks $N --watch --interval 30; out=$(bash merge.sh $N); gh pr view $N --json state",
+    "for n in 1170 1171; do gh pr view $n --json state,mergeStateStatus; done",
+    "gh pr view $(gh pr list --head claude/x --json number -q '.[0].number') --json state",
+    "gh run view $RUN --log-failed",
+    "N=1177; gh pr merge $N --merge --match-head-commit $(git rev-parse HEAD)",
+    "BRANCH=claude/lean-x-20261210; git push -u origin $BRANCH",
+    "git commit -m \"Document that git push needs the owner's OK for other branches\"",
+    "git tag -m 'git reset --hard is refused' v1",
+    'gh pr create --title "git push --force is refused" --body "and gh repo delete" --base main',
+    "gh api repos/var-flotsam/dread-decomp/pulls/5",
+    "gh api -X GET repos/x/y/pulls -f state=open",
+    "gh api graphql -f query='query { viewer { login } }'",
+    "git config core.hooksPath tools/hooks",
+    "git config --get remote.origin.url",
+    "cmd //c mklink /J orig ..\\\\dread-decomp\\\\orig",
+]
+REVIEW_1177_EVERYDAY_PS = [
+    "$n = 1177; gh pr view $n --json state",
+    "$n = 1177; gh pr merge $n --merge",
+]
+
 
 # ---- a matcher for the documented rule semantics ---------------------------------------------------
 
@@ -441,6 +551,66 @@ class Hook(unittest.TestCase):
                                          "tool_input": {"command": "git commit -anm x"}})
         run = subprocess.run([sys.executable, str(script)], input=payload.encode("utf-8"), capture_output=True)
         self.assertEqual(json.loads(run.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+    def test_review_1177_refused(self):
+        self._expect(REVIEW_1177_REFUSED, "deny")
+        self._expect(REVIEW_1177_REFUSED_PS, "deny", "powershell")
+
+    def test_review_1177_asked(self):
+        self._expect(REVIEW_1177_ASKED, "ask")
+        self._expect(REVIEW_1177_ASKED_PS, "ask", "powershell")
+
+    def test_review_1177_everyday(self):
+        self._expect(REVIEW_1177_EVERYDAY, None)
+        self._expect(REVIEW_1177_EVERYDAY_PS, None, "powershell")
+
+    def test_heredoc_body_is_data(self):
+        """A body bash reads as data is not read as commands; one it does not end is."""
+        self._expect(["git commit -F - <<'EOF'\ngit push -f origin claude/x\nEOF",
+                      "git commit -F - <<-EOF\n\tgit push -f origin claude/x\n\tEOF"], None)
+        self._expect(["cat <<'EOF'\ngit push -f origin claude/x\nEOFX"], "deny")
+
+    def test_long_git_leads_are_quick(self):
+        """Many git options before the subcommand decide in well under the hook's limit (the earlier phrase
+        regex took seconds for two dozen)."""
+        for lead in ("-c x ", "-C x ", "-c -c "):
+            for tail in ("status", "push -f origin claude/x"):
+                command = "git " + lead * 200 + tail
+                start = time.perf_counter()
+                result = bash_guard.decide(command, self.CWD)
+                self.assertLess(time.perf_counter() - start, 0.5, command[:40])
+                self.assertIsNotNone(result)
+                if tail.startswith("push"):
+                    self.assertEqual(result[0], "deny")
+
+    def test_budget(self):
+        """A decision not reached within the budget is "ask", never silence."""
+        slow = lambda *a, **k: time.sleep(2)  # noqa: E731
+        with mock.patch.object(bash_guard, "_decide", slow), mock.patch.object(bash_guard, "BUDGET", 0.2):
+            start = time.perf_counter()
+            result = bash_guard.decide("git status", self.CWD)
+        self.assertLess(time.perf_counter() - start, 1.5)
+        self.assertEqual(result[0], "ask")
+
+    def test_redirect_targets_capped(self):
+        command = "echo x " + " ".join(f"> build/f{i}.txt" for i in range(40))
+        with mock.patch.object(bash_guard, "tracked_target", side_effect=AssertionError("looked up")):
+            result = bash_guard.decide(command, str(ROOT))
+        self.assertEqual(result[0], "ask")
+        self.assertIn("redirections", result[1])
+
+    def test_odd_input(self):
+        """Input not in the expected form never crashes the hook and never decides less than "ask"."""
+        cases = [({"tool_name": "Bash", "tool_input": "git status"}, "ask"),
+                 ({"tool_name": "Bash", "tool_input": "git push -f origin claude/x"}, "deny"),
+                 ({"tool_name": "Bash", "tool_input": {"command": ["git", "push"]}}, "ask"),
+                 ({"tool_name": "Bash", "cwd": 5, "tool_input": {"command": "git status"}}, "ask"),
+                 ({"tool_name": "Bash", "cwd": 5, "tool_input": {"command": "git push -f origin claude/x"}}, "deny"),
+                 ({"tool_name": "PowerShell", "cwd": ["x"], "tool_input": {"command": "gh pr merge 5 --admin"}}, "deny")]
+        for payload, kind in cases:
+            with self.subTest(payload=payload):
+                out = bash_guard.hook_output(payload)
+                self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], kind)
 
     def test_settings_hook_points_at_script(self):
         entries = SETTINGS["hooks"]["PreToolUse"]

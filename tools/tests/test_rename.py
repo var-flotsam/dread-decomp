@@ -524,6 +524,41 @@ class FileLocalInNamespace(TreeCase):
         self.assertEqual(self.text("src/local.cpp"), NS_LOCAL)
 
 
+class FileLocalBesideTheFunction(unittest.TestCase):
+    """Review of #1177: a file that sees both a file-local function of the name and the function, and calls the
+    name, is overload resolution's to settle; the text rule alone (--no-compile) stops. A file that only includes a
+    header's file-local function keeps its uses."""
+    H = "namespace game {\nbool Project(int x);\n}\n"
+    DEF = '#include "p.h"\nnamespace game {\nbool Project(int x) { return x > 0; }\n}\n'
+    OVER = ('#include "p.h"\nnamespace game {\nstatic bool Project(float f) { return f > 0; }\n}\n'
+            "bool Use1() { return game::Project(3); }\nbool Use2() { return game::Project(1.0f); }\n")
+    H2 = "namespace game {\nstatic inline bool Project(float f) { return f > 1; }\n}\n"
+    INC = '#include "q.h"\nbool Use3() { return game::Project(2.0f); }\n'
+
+    @staticmethod
+    def uses(files):
+        kind = rename.scope_kind(files, "game")
+        found = {p: rename.classify(t, p, "Project", "game", kind) for p, t in files.items()}
+        return {p: u for p, u in found.items() if u}
+
+    def test_both_seen_stops_without_the_compiler(self):
+        files = {"include/p.h": self.H, "src/p.cpp": self.DEF, "src/over.cpp": self.OVER}
+        logged = []
+        self.assertFalse(rename.keep_file_local(self.uses(files), logged.append, use_compiler=False, texts=files))
+        self.assertIn("src/over.cpp", logged[0])
+        uses = self.uses(files)
+        self.assertTrue(rename.keep_file_local(uses, logged.append, use_compiler=True, texts=files))
+        calls = [u for u in uses["src/over.cpp"] if not u.internal]
+        self.assertTrue(calls and all(u.verdict != rename.OTHER for u in calls))   # left to the compiler
+
+    def test_a_header_local_function_is_kept_in_its_includer(self):
+        files = {"include/p.h": self.H, "src/p.cpp": self.DEF, "include/q.h": self.H2, "src/inc.cpp": self.INC}
+        uses = self.uses(files)
+        self.assertTrue(rename.keep_file_local(uses, lambda *_: None, use_compiler=False, texts=files))
+        self.assertEqual({u.verdict for u in uses["src/inc.cpp"]}, {rename.OTHER})
+        self.assertEqual({u.verdict for u in uses["src/p.cpp"]}, {rename.OWN})
+
+
 class Objects(unittest.TestCase):
     """rename.object_differences: the function's own symbol may differ, nothing else."""
 

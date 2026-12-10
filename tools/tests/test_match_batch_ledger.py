@@ -207,8 +207,25 @@ class Harvest(unittest.TestCase):
                                   ("end", True, "write")])
 
     # 3. a definition in the tree that no ledger line explains
-    def test_definition_no_ledger_explains_stops_the_function(self):
+    def test_match_written_before_the_ledger_is_counted(self):
+        """The run's own candidate where a harvest writes one (the plan's point 4): a harvest before the ledger
+        wrote it. Counted, not written again, and given a ledger line."""
         (self.root / UNIT).write_text(UNIT_TEXT + "\n" + CAND + "\n", encoding="utf-8")
+        before = (self.root / UNIT).read_text(encoding="utf-8")
+        self.assertEqual(self.harvest(), 0)
+        self.assertEqual((self.root / UNIT).read_text(encoding="utf-8"), before)
+        self.assertEqual(self.definitions(), 1)
+        self.assertEqual((self.table()[0]["kept"], self.table()[0]["file"]), ("match", UNIT))
+        self.assertEqual((self.summary()["matched"], self.summary()["stopped"]), (1, 0))
+        self.assertEqual([(ln["event"], ln.get("settled")) for ln in self.ledger()],
+                         [("begin", None), ("end", "before the ledger")])
+        self.assertEqual(self.harvest(), 0)       # then from the ledger
+        self.assertEqual((self.summary()["matched"], self.summary()["from_ledger"]), (1, 1))
+        self.assertEqual(len(self.ledger()), 2)
+
+    def test_definition_no_ledger_explains_stops_the_function(self):
+        other = "int fn_7100000100(int v) {\n    return v - 1;\n}\n"   # not one of the run's candidates
+        (self.root / UNIT).write_text(UNIT_TEXT + "\n" + other, encoding="utf-8")
         before = (self.root / UNIT).read_text(encoding="utf-8")
         self.assertEqual(self.harvest(), 0)
         self.assertEqual((self.root / UNIT).read_text(encoding="utf-8"), before)
@@ -271,6 +288,51 @@ class Harvest(unittest.TestCase):
         mb.write_atomic(self.root / "src" / "game" / "n.cpp", "x\n")
         self.assertEqual(sorted(p.name for p in (self.root / "src" / "game").iterdir()),
                          ["CUnit.cpp", "n.cpp"])
+
+    # review of #1177: a torn last line, a leftover temporary file, a unit file changed during the write
+    def test_torn_last_line_is_ignored_and_reported(self):
+        self.assertEqual(self.harvest(), 0)
+        text = (self.d / mb.WRITTEN).read_text(encoding="utf-8")
+        cut = text[:text.rindex("\n", 0, len(text) - 1) + 1] + text.splitlines()[-1][:20]   # the end line torn
+        (self.d / mb.WRITTEN).write_text(cut, encoding="utf-8")
+        self.assertEqual(self.harvest(), 0)
+        self.assertIn("cut short", self.out.getvalue())
+        self.assertEqual(self.definitions(), 1)
+        self.assertEqual((self.summary()["matched"], self.summary()["from_ledger"]), (1, 1))
+        events = [(ln["event"], ln.get("settled")) for ln in self.ledger()]   # every line parses again
+        self.assertEqual(events, [("begin", None), ("end", "file")])
+        self.assertTrue((self.d / (mb.WRITTEN + ".torn")).is_file())
+        a_middle_line = "\n".join(text.splitlines()[:1] + ["{not json"] + text.splitlines()[1:]) + "\n"
+        (self.d / mb.WRITTEN).write_text(a_middle_line, encoding="utf-8")
+        with self.assertRaises(ValueError):
+            mb.WriteLedger(self.d / mb.WRITTEN)
+
+    def test_leftover_temporary_is_removed(self):
+        tmp = self.root / "src" / "game" / ".CUnit.cpp.4242.harvest.tmp"
+        tmp.write_text("half a file", encoding="utf-8")
+        unrelated = self.root / "src" / "game" / ".CUnit.cpp.swp"
+        unrelated.write_text("x", encoding="utf-8")
+        self.assertEqual(self.harvest(), 0)
+        self.assertFalse(tmp.exists())
+        self.assertTrue(unrelated.exists())
+        self.assertIn("removed .CUnit.cpp.4242.harvest.tmp", self.out.getvalue())
+
+    def test_unit_file_changed_during_the_write_is_read_again(self):
+        calls = []
+
+        def edit_once(text, path, where, keep=False):
+            if not calls:
+                (self.root / UNIT).write_text(UNIT_TEXT + "// edited meanwhile\n", encoding="utf-8")
+            calls.append(path)
+            return stand_in_compile(text, path, where, keep)
+        with mock.patch.object(mb, "compile_text", side_effect=edit_once):
+            where = mb.write_first_match(self.run, self.m, {"path": UNIT, "code": CAND})
+        self.assertEqual(where, UNIT)
+        now = (self.root / UNIT).read_text(encoding="utf-8")
+        self.assertIn("// edited meanwhile", now)
+        self.assertEqual(self.definitions(), 1)
+        self.assertEqual(len(calls), 2)
+        self.assertIn("changed while", self.out.getvalue())
 
 
 if __name__ == "__main__":

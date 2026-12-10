@@ -331,13 +331,32 @@ def internal_linkage(s: str, fs: list, qual_start: int) -> bool:
     return bool(re.search(r"\bstatic\b", s[head_start:qual_start]))
 
 
-def keep_file_local(uses: dict[str, list[Use]], log=print) -> bool:
+INCLUDE_LINE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', re.M)
+
+
+def _included(text: str, paths) -> set[str]:
+    """The files among `paths` that `text` includes directly (`#include "x/y.h"` names a path ending in x/y.h)."""
+    out = set()
+    for inc in INCLUDE_LINE.findall(text):
+        inc = inc.replace("\\", "/").lstrip("./")
+        out |= {p for p in paths if p.replace("\\", "/") == inc or p.replace("\\", "/").endswith("/" + inc)}
+    return out
+
+
+def keep_file_local(uses: dict[str, list[Use]], log=print, use_compiler: bool = True,
+                    texts: dict[str, str] | None = None) -> bool:
     """Review finding R2-8: a `static` or anonymous-namespace function of the renamed name, in a file that does not
     declare the renamed function, is another function, and is kept with every unqualified use in that file. The
     object comparison cannot see it (a function with internal linkage changes no external symbol, and at -O2 often
     leaves none), so the text decides here. When the function itself has internal linkage (no declaration of it
     anywhere is external), it is the file-local function of the one file that defines one; in two or more files
-    the text cannot tell which, and False is returned (nothing may be written)."""
+    the text cannot tell which, and False is returned (nothing may be written).
+
+    A file sees a file-local function when it defines one or includes (directly, `texts` given) a header that
+    does, and sees the function when it declares it or includes a header that does. A file that sees only the
+    file-local one keeps every use. One that sees both and calls the name is the compiler's to settle (overload
+    resolution); without the compiler (review of #1177) the text cannot tell which each call finds, and False is
+    returned."""
     external = {p for p, us in uses.items() if any(u.verdict == OWN and u.fixed and not u.internal for u in us)}
     local = {p for p, us in uses.items() if any(u.internal for u in us)}
     if not external:
@@ -347,15 +366,25 @@ def keep_file_local(uses: dict[str, list[Use]], log=print) -> bool:
                 "function, the text cannot tell; rename by hand")
             return False
         return True
-    for p in sorted(local - external):
+    includes = {p: _included(t, uses) for p, t in (texts or {}).items() if p in uses}
+    sees_local = local | {p for p in uses if includes.get(p, set()) & local}
+    sees_external = external | {p for p in uses if includes.get(p, set()) & external}
+    if not use_compiler:
+        both = sorted(p for p in sees_local & sees_external
+                      if any(not u.internal and not u.fixed and u.verdict in (OWN, UNSURE) for u in uses[p]))
+        if both:
+            log(f"rename: {', '.join(both[:5])} sees both a file-local function of this name and the function, and "
+                "calls the name: which one each call finds, the text cannot tell; rename with the compiler or by hand")
+            return False
+    for p in sorted(sees_local - sees_external):
         for u in uses[p]:
             if u.internal:
                 u.verdict, u.why, u.fixed = OTHER, "a file-local function of this name (static or in an anonymous " \
                                                    "namespace) in a file that does not declare the function", False
             elif u.verdict in (UNSURE, OWN):   # a use, qualified or not: the file-local function is what it finds
-                u.verdict, u.why = OTHER, (f"{u.why}; the file defines a file-local function of this name and does "
-                                           "not declare the function")
-    for p in sorted(local & external):
+                u.verdict, u.why = OTHER, (f"{u.why}; the file defines (or includes) a file-local function of this "
+                                           "name and does not declare the function")
+    for p in sorted(local & sees_external):
         for u in uses[p]:
             if u.internal:
                 u.verdict, u.why, u.fixed = OTHER, "a file-local function of this name (static or in an anonymous " \
@@ -795,7 +824,7 @@ def scoped_rewrite(texts: dict[str, str], old_full: str, new_full: str, address:
     kind = scope_kind(texts, scope)
     uses = {p: us for p, t in texts.items() if word(old).search(t)
             for us in [classify(t, p, old, scope, kind, entity)] if us}
-    if entity == FUNCTION and not keep_file_local(uses, log):
+    if entity == FUNCTION and not keep_file_local(uses, log, use_compiler, texts):
         return None, 0
     reached, clean, unplaced = set(), [], []
     if use_compiler:

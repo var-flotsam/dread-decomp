@@ -60,8 +60,11 @@ cancelled, or cut off at max_tokens): that one is asked again. Every compile of 
 (--compile-timeout, tools/dread/limited.py) past which its process tree is killed and the text does not build. A
 second harvest of a first-draft run files nothing twice: every write of a match or a draft is recorded in the
 run's written.jsonl (a line before it and one after), a function the ledger says was written and whose file still
-defines it is reported from the ledger and not judged again, a definition in src/ no ledger line explains stops
-that function, and one harvest of a run runs at a time (harvest.lock, tools/dread/runlock.py).
+defines it is reported from the ledger and not judged again, a definition in src/ no ledger line explains is
+counted when it is one of the run's candidates where a harvest writes one (a harvest before the ledger; it gets a
+ledger line) and stops that function otherwise, and one harvest of a run runs at a time (harvest.lock,
+tools/dread/runlock.py). A torn last line of written.jsonl is ignored and reported, the unit's file is hashed again
+just before it is replaced (and read again when it changed), and a temporary file a stopped write left is removed.
 
 Usage:
   python tools/match_batch.py --version 2.1.0 build --run match-c1 --pool clean [--limit 30] [--spread] [--k 4] [--dry-run]
@@ -1756,16 +1759,38 @@ class WriteLedger:
     may build only beside that file, and judged again it no longer builds there (the file now defines it once
     already). A begin without its end (a harvest stopped between the two) is settled by looking at the file."""
 
-    def __init__(self, path: Path, dry_run: bool = False):
+    def __init__(self, path: Path, dry_run: bool = False, log=print):
         self.path = path
         self.dry_run = dry_run
-        self.lines = nb.read_jsonl(path) if path.is_file() else []
+        self.lines, self.torn = [], ""
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        self.unterminated = bool(text) and not text.endswith("\n")
+        raw = [ln for ln in text.split("\n") if ln.strip()]
+        for k, ln in enumerate(raw):
+            try:
+                self.lines.append(json.loads(ln))
+            except ValueError:
+                if k != len(raw) - 1:
+                    raise ValueError(f"{path}: line {k + 1} is not JSON and is not the last line; a person decides")
+                # the last line, cut short by a harvest stopped mid-write: the write it recorded is settled from
+                # the file (a begin cut short: nothing was written after it; an end: its begin is still open)
+                self.torn = ln
+                log(f"match_batch: {path.name}: its last line was cut short and is ignored: {ln[:80]!r}")
+        if self.torn and not dry_run:
+            # kept beside the ledger for a person, and taken out of it so the next line starts a line of its own
+            with path.with_name(path.name + ".torn").open("a", encoding="utf-8", newline="\n") as fh:
+                fh.write(self.torn + "\n")
+            write_atomic(path, "".join(ln + "\n" for ln in raw[:-1]))
+            self.unterminated = False
 
     def _append(self, line: dict) -> None:
         self.lines.append(line)
         if self.dry_run:
             return
         with self.path.open("a", encoding="utf-8", newline="\n") as fh:
+            if self.unterminated:         # a torn last line stays on its own line
+                fh.write("\n")
+                self.unterminated = False
             fh.write(json.dumps(line) + "\n")
             fh.flush()
             os.fsync(fh.fileno())
@@ -1843,12 +1868,38 @@ def tree_definitions(names: set[str], top: str = "src") -> dict[str, list[str]]:
     return out
 
 
+def _tmp_name(path: Path) -> Path:
+    return path.with_name(f".{path.name}.{os.getpid()}.harvest.tmp")
+
+
 def write_atomic(path: Path, text: str) -> None:
-    """Write a file by a rename, so that a harvest stopped mid-write leaves the old file or the new one whole."""
+    """Write a file by a rename, so that a harvest stopped mid-write leaves the old file or the new one whole (and
+    a temporary file, which the next harvest removes: remove_leftovers)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp = _tmp_name(path)
     tmp.write_text(text, encoding="utf-8", newline="\n")
     os.replace(tmp, path)
+
+
+def remove_leftovers(paths, log=print) -> list[Path]:
+    """Removes the temporary files a harvest stopped mid-write left beside `paths` (write_atomic's names only).
+    Run under the run's harvest lock, so no harvest of the run is writing one."""
+    gone = []
+    for p in {Path(p) for p in paths}:
+        if not p.parent.is_dir():
+            continue
+        for tmp in p.parent.glob(f".{p.name}.*.harvest.tmp"):
+            try:
+                tmp.unlink()
+            except OSError:
+                continue
+            gone.append(tmp)
+            log(f"match_batch: removed {tmp.name}, left by a harvest stopped mid-write")
+    return gone
+
+
+def file_sha(path: Path) -> str:
+    return sha(path.read_bytes().decode("utf-8", "replace")) if path.is_file() else ""
 
 
 def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
@@ -1879,6 +1930,9 @@ def _harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
     requests = {r["custom_id"]: r for r in nb.read_jsonl(d / "requests.jsonl")}
     rows, jobs, bases, knowns = [], [], {}, {}
     ledger = WriteLedger(d / WRITTEN, dry_run=args.dry_run)
+    if not args.dry_run:
+        remove_leftovers([d / "harvest.json"] + [ROOT / m[k] for m in info["items"] for k in ("path", "own")
+                                                 if m.get(k)])
     # what an earlier harvest of the run wrote (custom_id -> (kept, file, grade)), and what stops a function
     settled: dict[str, tuple[str, str, str]] = {}
     stopped: dict[str, str] = {}
@@ -1889,9 +1943,21 @@ def _harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
             settled[m["custom_id"]] = got
     defined = tree_definitions({m["name"] for m in info["items"] if m["custom_id"] not in settled})
     for m in info["items"]:
-        if m["custom_id"] not in settled and defined.get(m["name"]):
-            stopped[m["custom_id"]] = (f"stopped: {defined[m['name']][0]} defines {m['name']} and no line of the "
-                                       f"run's {WRITTEN} explains it; a person decides")
+        if m["custom_id"] in settled or not defined.get(m["name"]):
+            continue
+        # a match a harvest wrote before the run had a ledger: one of its candidates, where it would be written
+        texts = candidates_of(by_id[m["custom_id"]])[0] if m["custom_id"] in by_id else []
+        where = next((p for p in (filed_match(m, c["code"]) for c in texts) if p), "")
+        if where:
+            settled[m["custom_id"]] = ("match", where, "")
+            if not args.dry_run:
+                key = ledger.begin(m["address"], where, next(c["code"] for c in texts if filed_match(m, c["code"])),
+                                   "match")
+                ledger.end(key, True, where, settled="before the ledger")
+            continue
+        stopped[m["custom_id"]] = (f"stopped: {defined[m['name']][0]} defines {m['name']} and no line of the "
+                                   f"run's {WRITTEN} explains it, nor is it one of the run's candidates written "
+                                   "where a harvest writes one; a person decides")
     for m in info["items"]:
         cands, status = candidates_of(by_id[m["custom_id"]]) if m["custom_id"] in by_id else ([], "missing")
         if m["custom_id"] in settled or m["custom_id"] in stopped:
@@ -2065,30 +2131,39 @@ def write_first_match(run: str, m: dict, best: dict, ledger: WriteLedger | None 
     """Write a matched first draft where it was graded, after compiling it again against that file as it is now
     (an earlier match of this harvest may have added to it); '' when it no longer matches there, or when its
     own file has appeared meanwhile (never overwritten). The write is a rename, between a begin and an end line
-    of the run's ledger."""
+    of the run's ledger. The unit's file is hashed when its text is read and again just before the replace; when
+    it changed meanwhile, it is read and compiled again (twice at most, then not written)."""
     address = int(m["address"], 16)
     appending = best["path"] == m["path"] and m["existing"]
-    if not appending and (ROOT / best["path"]).is_file():
-        return ""
-    path, text = first_texts({**m, "existing": appending}, best["code"])[0]
-    base = {}
-    if appending:
-        found = compile_source(ROOT / path, path, scratch(run, "write", m["custom_id"], "base.o"))
-        if isinstance(found, str):
+    for _ in range(2):
+        if not appending and (ROOT / best["path"]).is_file():
+            return ""                       # its own file appeared: never overwritten
+        path, text = first_texts({**m, "existing": appending}, best["code"])[0]
+        before = file_sha(ROOT / path)
+        if appending and text != read(path).rstrip("\n") + "\n\n" + best["code"].strip() + "\n":
+            continue                        # changed between the read and the hash
+        base = {}
+        if appending:
+            found = compile_source(ROOT / path, path, scratch(run, "write", m["custom_id"], "base.o"))
+            if isinstance(found, str):
+                return ""
+            base = {f["address"]: f["digest"] for f in found}
+        got = compile_text(text, path, scratch(run, "write", m["custom_id"]))
+        if isinstance(got, str):
             return ""
-        base = {f["address"]: f["digest"] for f in found}
-    got = compile_text(text, path, scratch(run, "write", m["custom_id"]))
-    if isinstance(got, str):
-        return ""
-    mine = next((f for f in got if f["address"] == address), None)
-    after = {f["address"]: f["digest"] for f in got if f["address"] != address}
-    if mine is None or mine["difference"] != "match" or any(after.get(a) != dg for a, dg in base.items()):
-        return ""
-    key = ledger.begin(m["address"], path, best["code"], "match", fd.grade_text(mine)) if ledger else None
-    write_atomic(ROOT / path, text)
-    if key:
-        ledger.end(key, True, path)
-    return path
+        mine = next((f for f in got if f["address"] == address), None)
+        after = {f["address"]: f["digest"] for f in got if f["address"] != address}
+        if mine is None or mine["difference"] != "match" or any(after.get(a) != dg for a, dg in base.items()):
+            return ""
+        if file_sha(ROOT / path) != before:
+            print(f"match_batch: {path} changed while {m['name']} was compiled against it; read again")
+            continue
+        key = ledger.begin(m["address"], path, best["code"], "match", fd.grade_text(mine)) if ledger else None
+        write_atomic(ROOT / path, text)
+        if key:
+            ledger.end(key, True, path)
+        return path
+    return ""
 
 
 # ---------------------------------------------------------------------------------------------------- commands

@@ -78,15 +78,36 @@ command, not in one word order: `gh ... --admin`, `git ... --no-verify`, `git co
 (`--force-with-lease` to a `claude/*` branch still works). A PreToolUse hook, `tools/hooks/bash_guard.py`,
 parses the command into the simple commands it runs (lists and pipes, subshells, braces, `if`, loops, `case`,
 function bodies, `!`, line continuations, `$(...)`, `bash -c` in any flag cluster, `pwsh -Command`, `eval`,
-combined short flags such as `-anm`, and `git -c core.hooksPath=`) and refuses the same things, plus
-`git reset --hard`, `git clean` and `gh repo delete` in any word order; it asks, rather than refuses, before a
-push of anything but a `claude/*` branch to `origin`. What it cannot read it asks about rather than lets
-through: a pipe, here-document or here-string into a shell or interpreter, inline interpreter code
-(`python -c`), a command word or a git or gh argument that is a variable, a redirection into a path of the
-repository that git does not ignore, and a line that names a refused command more often than the parse found
-it. `tools/tests/test_bash_guard.py` holds the commands each must refuse, ask about and let through. Both are a
-convenience against mistakes, not a security boundary: a script, an alias, or code that builds a command's
-words at run time passes them. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
+combined short flags such as `-anm`, any prefix git accepts of a long option such as `--mirr` or `--no-veri`,
+and `git -c core.hooksPath=`) and refuses the same things, plus `git reset --hard`, `git clean`,
+`gh repo delete` in any word order and `git send-pack` with `--force`, `--mirror`, a `+refspec` or `main`; it
+asks, rather than refuses, before a push of anything but a `claude/*` branch to `origin`. For bash it reads
+quotes, comments, substitutions and here-documents as bash does: a here-document body is skipped only when its
+`<<` is an unquoted operator and its delimiter line is found. A variable the same line sets to a literal word
+(`N=5; gh pr view $N`) is replaced by its value. What it cannot read it asks about rather than lets through:
+
+- a pipe, here-document or here-string into a shell or interpreter; inline interpreter code (`python -c`); an
+  encoded PowerShell command;
+- a script run with `.` or `source`; `eval` or `Invoke-Expression` of anything but literal text; PowerShell's
+  `& (...)` and `. (...)`; `env -S`; a command run through a tracer or other wrapper whose options the hook does
+  not read (`strace`, `gdb`, `watch`, `flock`, `su` and the like);
+- a command word that is a variable the line does not set; a git or gh argument that is one where a flag could
+  be (except in gh's read-only `pr view/checks/diff/list/status`, `run view/list/watch`, `issue view/list`);
+- git configuration on the command line (`-c`, `--config-env`, any key) or in the environment
+  (`GIT_CONFIG_*`, `GIT_SSH*`, `GIT_EXEC_PATH`; with `core.hooksPath` it refuses); `git config` setting an
+  alias, a remote, a push or url setting, an include, a credential helper, or a core hook, ssh or fsmonitor
+  setting (`git config core.hooksPath tools/hooks` excepted); `git send-pack` otherwise;
+- `gh api` with a method other than GET (`-X`, `--method`, or fields or `--input`, which imply POST), except a
+  GraphQL query that is not a mutation;
+- a redirection into a path of the repository that git does not ignore, and more than 8 redirections on a line;
+- a line that names a refused command more often than the parse found it, the text of a commit or tag message
+  and of a pull request's title or body not counted;
+- a line not read within 5 seconds, and hook input not in the expected form.
+
+Out of scope: what a script file runs (`bash x.sh`, `python x.py`), an alias or function defined in an earlier
+command or in git's configuration files, a variable set in an earlier command, and words a program builds at
+run time. `tools/tests/test_bash_guard.py` holds the commands each must refuse, ask about and let through. Both
+are a convenience against mistakes, not a security boundary. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
 either takes effect only once the main checkout is fast-forwarded; if the script is missing there, the hook
 lets every command through.
 
