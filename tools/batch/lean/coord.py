@@ -40,11 +40,13 @@
                           rates; the attempt each match came on (try.py's count; "after the budget" for a
                           filed match), which is what the attempt budget is set from
   coord.py reset-running  requeue jobs left "running" by an interrupted wave
-  coord.py finish --tag T [--from N] [--base REF]
-                          COORDINATOR.md's steps 5 to 11 in one command (finish.py): each step's full output to
+  coord.py finish --tag T --all-workers-back [--from N] [--accept N] [--base REF]
+                          COORDINATOR.md's steps 5 to 11 in one command (finish.py), once every worker is back
+                          (--all-workers-back: steps 5 and 6 pass --ended): each step's full output to
                           build/lean/finish/, one line a step on the terminal, a stop at the first step that needs
-                          a decision (run it again after the fix: it starts there), and once step 11 passes the pull
-                          request body, build/lean/pr_body.md, from usage.py and stats
+                          a decision (run it again after the fix: it starts there, or earlier when the tree changed
+                          since a step passed), and once step 11 passes the pull request body,
+                          build/lean/pr_body.md, from usage.py and stats
   coord.py body --tag T [--base REF]
                           write build/lean/pr_body.md again (finish.py)
 
@@ -651,7 +653,7 @@ def main():
         sys.exit("coord.py file --tag <run name>")
     if cmd in ("finish", "body"):   # steps 5 to 11 and the pull request body: finish.py, not a verifier file
         import finish
-        return finish.main(sys.argv[1:], stats_data)
+        return finish.main(sys.argv[1:], stats_data, STOP_USD_PER_KB)
     q = load()
     if cmd in ("record", "wave", "land", "file"):
         n = record(q)
