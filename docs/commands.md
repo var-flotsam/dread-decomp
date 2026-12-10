@@ -750,6 +750,15 @@ python tools/refresh.py            # run the four steps, print what each changed
 python tools/refresh.py --check    # change nothing; list what is behind (exit 1 if anything is)
 ```
 
+### `tools/merge_ready.py`
+
+Decide whether the coordinator may merge a pull request now, from `gh pr view --json` output on stdin.
+
+```sh
+python tools/merge_ready.py [--allow-skip] < pr.json   # pr.json: gh pr view N --json "$(python tools/merge_ready.py --fields)"
+python tools/merge_ready.py --fields                   # the gh fields it reads
+```
+
 ### `tools/gen_commands.py`
 
 Generate docs/commands.md: every tool's one-line purpose and usage lines, from its docstring.
@@ -757,6 +766,16 @@ Generate docs/commands.md: every tool's one-line purpose and usage lines, from i
 ```sh
 python tools/gen_commands.py            # rewrite docs/commands.md
 python tools/gen_commands.py --check    # exit 1 if docs/commands.md is out of date (CI)
+```
+
+### `tools/doc_sizes.py`
+
+Sizes of the documents a session reads before its first command, and the handoff's limit.
+
+```sh
+python tools/doc_sizes.py
+python tools/doc_sizes.py --summary FILE
+python tools/doc_sizes.py --check
 ```
 
 ## Refactoring (header migrations, file moves)
