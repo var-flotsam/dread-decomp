@@ -10,8 +10,9 @@ this design (`bash_guard_legacy.py`, kept unchanged); its decision is a floor. T
 for every input the hook returns the stricter of the two (deny over ask over nothing), so no command the old
 reader refused or asked about is let through. Main's hook runs first on the same input, to its end as on main
 (_legacy_hook: odd input included), and the stricter of the two is returned on every path, the new reader's
-timeout and errors included. The hook process has one deadline, DEADLINE seconds from its start (Claude Code
-allows the hook 20): the new reader gets BUDGET seconds or what is left of them, none when nothing is.
+timeout and errors included. The hook process has one deadline, DEADLINE seconds from its creation (Claude
+Code allows the hook 20): the new reader gets BUDGET seconds or what is left of them, none when nothing is; the
+process ends with os._exit once it has printed its decision, so a reader still running cannot delay it.
 
 Who may refuse (third review of #1177): a line is refused only when main's reader refuses it or when the second
 reader parsed, as a command the shell runs (on the line or inside a command substitution), a command it
@@ -57,7 +58,7 @@ It asks about:
     `>( )`, `$'...'` with a backslash, `find -exec` (and -execdir, -ok,
     `fd -x`), `xargs`, awk, inline code given to an interpreter (`python -c`, `node -e`, `perl -e`, ...) or a
     shell (`bash -c`, `pwsh -Command`, `cmd /c`), a shell or interpreter reading code from standard input
-    (no script, or `-`, `/dev/stdin`, `/dev/fd/0`, `/proc/self/fd/0` as its script),
+    (no script, or `-` or a path under /dev/ or /proc/ as its script, normalised: _device_script),
     `eval`, `source` and `.`, PowerShell's `$( )`, `@( )`, `Invoke-Expression`, `Start-Process`,
     `Invoke-Command` and `&` of an expression or a script block, `env -S`; an unclosed quote;
   - a command run through a wrapper whose options it does not read (`strace`, `watch`, `flock`, ...);
@@ -96,9 +97,10 @@ command in it is judged as a top-level one, so a refusal or an ask inside decide
 that holds it is dynamic and follows the rules above for where it stands (fine as an assignment's value or an
 echo argument, an ask in a git argument list). No variable is expanded.
 
-The allow invariant: the hook has no opinion on a line only when (1) main's reader has none, (2) the whole line
-was read with nothing it cannot read, (3) no check on any command asked or denied, and (4) the raw phrase count
-agrees with the parse. It is a guard against mistakes, not a security boundary. Out of scope: a script file's
+The allow invariant: the hook has no opinion on a line only when (1) main's reader has none, (2) the line and
+every command substitution in it were read with no form the reader cannot read (a set-aside line that does not
+tokenize is skipped and left to the raw phrase count), (3) no check on any command it found asked or denied, (4)
+no redirection target asked, and (5) the raw phrase count agrees with the parse. It is a guard against mistakes, not a security boundary. Out of scope: a script file's
 contents (`bash x.sh`, `python x.py`), an alias or function defined in an earlier command or in git's
 configuration files, a variable set in an earlier command, a program that runs a command named in its own option
 (`tar --to-command`, `rsync -e`) when the text does not name a refused phrase, and words a program builds at run
@@ -117,14 +119,43 @@ import sys
 import threading
 import time
 
-_IMPORTED = time.monotonic()   # the hook process's start, near enough
+_IMPORTED = time.monotonic()   # before main's reader is loaded: the fallback for the process's start
 _START = None                  # where DEADLINE counts from: set by main(), so only the hook process has one
+
+
+def _process_start():
+    """The monotonic time at which this process was created, from the system where that is cheap (Windows'
+    GetProcessTimes, Linux's /proc/self/stat), else the time this module was first read (fifth check of #1177,
+    item 1). Never later than _IMPORTED."""
+    try:
+        if os.name == "nt":
+            import ctypes
+            from ctypes import wintypes
+            k32 = ctypes.windll.kernel32
+            created, ignored, now = wintypes.FILETIME(), wintypes.FILETIME(), wintypes.FILETIME()
+            this = wintypes.HANDLE(-1)                    # GetCurrentProcess()'s pseudo-handle
+            if k32.GetProcessTimes(this, ctypes.byref(created), ctypes.byref(ignored),
+                                   ctypes.byref(ignored), ctypes.byref(ignored)):
+                k32.GetSystemTimeAsFileTime(ctypes.byref(now))
+                ticks = lambda t: (t.dwHighDateTime << 32) | t.dwLowDateTime  # noqa: E731 -- 100 ns units
+                age = (ticks(now) - ticks(created)) / 1e7
+                return min(_IMPORTED, time.monotonic() - age) if 0 <= age < 3600 else _IMPORTED
+        else:
+            with open("/proc/self/stat") as f:
+                started = int(f.read().rsplit(")", 1)[1].split()[19]) / os.sysconf("SC_CLK_TCK")
+            with open("/proc/uptime") as f:
+                age = float(f.read().split()[0]) - started
+            return min(_IMPORTED, time.monotonic() - age) if 0 <= age < 3600 else _IMPORTED
+    except Exception:  # noqa: BLE001 -- the fallback below
+        pass
+    return _IMPORTED
+
 
 DENY = "deny"
 ASK = "ask"
 
 BUDGET = 5.0        # seconds the new reader may take at most; past it the hook asks (or denies, below)
-DEADLINE = 17.0     # seconds from the process's start after which the new reader is not started or is given up
+DEADLINE = 16.0     # seconds from the process's start after which the new reader is not started or is given up
 MAX_NESTING = 64    # parentheses nested inside a command substitution that the reader reads; past it the hook asks
 MAX_TARGETS = 8    # redirection targets looked up in git (about 60 ms each); past it the hook asks
 MAX_GIT_LEAD = 200  # git options before a subcommand that the phrase count reads; past it every phrase counts
@@ -1010,6 +1041,27 @@ def _unwrap(words, shell):
     return words, asks, None
 
 
+def _device_script(path):
+    """Whether a script path may be standard input or another device: `-`, or a path that, normalised (`//`,
+    `/./` and `..` collapsed, leading zeros of a number dropped), is under /dev/ or /proc/: an absolute one, or a
+    relative one whose `..` climb above where it starts (fifth check of #1177, item 2)."""
+    if path in STDIN_SCRIPTS:
+        return True
+    rooted = path[:1] in ("/", "\\")
+    parts = []
+    for part in re.split(r"[\\/]+", path.lower()):
+        if part in ("", "."):
+            continue
+        if part == "..":
+            if parts:
+                parts.pop()
+            else:
+                rooted = True                                 # climbed out of the starting directory
+            continue
+        parts.append((part.lstrip("0") or "0") if part.isdigit() else part)
+    return rooted and bool(parts) and parts[0] in ("dev", "proc")
+
+
 def _code_reader(prog, texts, dyn):
     """Why a shell or an interpreter command runs code the hook does not read (inline, on standard input, or
     after an option that is a variable), or None when it runs a script file."""
@@ -1024,8 +1076,8 @@ def _code_reader(prog, texts, dyn):
             skip = False
             continue
         low = a.lower()
-        if low in STDIN_SCRIPTS and prog not in PS_SHELLS:
-            return f"{prog} {a} reads code from standard input"      # fourth review of #1177, item 6
+        if _device_script(low) and prog not in PS_SHELLS:
+            return f"{prog} {a}: a script under /dev or /proc may be standard input"   # #1177, item 6
         if prog in POSIX_SHELLS:
             if a in ("-s", "-") or (a.startswith("-") and not a.startswith("--") and "c" in a[1:]) \
                     or (a.startswith("+") and "c" in a[1:]):
@@ -1038,7 +1090,7 @@ def _code_reader(prog, texts, dyn):
             return None
         if prog in PS_SHELLS:
             if low in ("-file", "-f"):
-                if k < len(args) and args[k].lower() in STDIN_SCRIPTS:
+                if k < len(args) and _device_script(args[k].lower()):
                     return f"{prog} {a} {args[k]} reads code from standard input"
                 return None
             if low in ("-executionpolicy", "-ep", "-ex", "-workingdirectory", "-wd", "-configurationname",
@@ -1795,7 +1847,7 @@ def hook_output(payload):
 
 def main():
     global _START
-    _START = _IMPORTED                                    # the hook process: one deadline from its start
+    _START = _process_start()                             # the hook process: one deadline from its start
     raw = sys.stdin.buffer.read().decode("utf-8", "replace").lstrip("﻿")  # PowerShell pipes add a BOM
     try:
         payload = json.loads(raw)
@@ -1820,4 +1872,7 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    status = main()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(status)    # a reader thread still running past its time cannot hold the exit (fifth check, item 1)

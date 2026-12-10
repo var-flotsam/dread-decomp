@@ -554,7 +554,13 @@ def handed_parameters(name: str, code: str, original: list[str]) -> frozenset[st
         m = re.search(r"([A-Za-z_]\w*)\s*$", text.split("=")[0])
         if m:
             out.add(m.group(1))
-    return frozenset(out)
+    # a parameter whose address is taken or that is assigned anywhere in the text may come to hold the object, so
+    # it is no longer handed (fifth check of #1177, item 3)
+    body = nb.mask(code)
+    body = body[body.find(head) + len(head):] if head in body else body
+    return frozenset(name for name in out if not re.search(
+        rf"(?<![&\w])&\s*{name}\b|\b{name}\s*(?:[-+*/%&|^]|<<|>>)?=(?!=)|(?:\+\+|--)\s*{name}\b|\b{name}\s*(?:\+\+|--)",
+        body))
 
 
 SIGNATURE_ADVICE = "keep the declared parameters; convert inside the body, or report the declaration as wrong"

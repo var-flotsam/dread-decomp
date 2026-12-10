@@ -329,6 +329,14 @@ REFUSED_AS_ON_MAIN = {
 
 # A void* parameter is handed memory only when a declaration shown (or the replaced text) types it so: the same
 # honest texts, as a first draft with no declaration shown, are refused (fourth review of #1177, items 1 and 2).
+# Honest texts the screen refuses, the cost of counting a handed void* only where nothing can make it the object
+# (fourth review and fifth check of #1177): a lambda over a handed parameter (the lambda's own use is not traced
+# back to the parameter). Listed so a change to them is seen; replaced against `u32 fn_7100000100(const void*)`.
+REFUSED_HONEST_COSTS = {
+    "lambda over a handed parameter": "u32 fn_7100000100(const void* user) { auto at = [user](s32 i) { "
+                                      "return static_cast<const u32*>(user)[i]; }; return at(2); }",
+}
+
 NEEDS_A_DECLARATION = ("a buffer viewed as its element type, walked", "void* table indexed", "void* vector of three",
                        "array of structs from void*")
 
@@ -397,6 +405,20 @@ class Spellings(unittest.TestCase):
         self.assertEqual(mb.handed_parameters("fn_7100000100", code, ["(constvoid*)"]), {"user"})
         self.assertEqual(mb.handed_parameters("fn_7100000100", code, []), frozenset())
         self.assertEqual(mb.handed_parameters("fn_7100000100", code, ["(UnkFoo*)"]), frozenset())
+        # a handed parameter whose address is taken or that is assigned is no longer handed (fifth check, item 3)
+        for body in ("{ void** pp = &user; *pp = nullptr; return static_cast<const u32*>(user)[2]; }",
+                     "{ user = nullptr; return static_cast<const u32*>(user)[2]; }",
+                     "{ user += 0; return static_cast<const u32*>(user)[2]; }"):
+            text = "u32 fn_7100000100(const void* user) " + body
+            self.assertEqual(mb.handed_parameters("fn_7100000100", text, ["(constvoid*)"]), frozenset(), body)
+        self.assertNotEqual(mb.screen(PATH, KNOWN + "\nu32 fn_7100000100(UnkFoo* self, void* data) { return 0; }\n",
+                                      "fn_7100000100", "u32 fn_7100000100(UnkFoo* self, void* data) { "
+                                      "void** pp = &data; *pp = self; u32* w = static_cast<u32*>(data); "
+                                      "return w[4]; }", "clean", KNOWN + "\nfn_7100000100")[1], "")
+        for name, cost in REFUSED_HONEST_COSTS.items():
+            with self.subTest(cost=name):
+                self.assertNotEqual(mb.screen(PATH, KNOWN + "\nu32 fn_7100000100(const void* user) { return 0; }\n",
+                                              "fn_7100000100", cost, "clean", KNOWN + "\nfn_7100000100")[1], "")
         # a helper's void* parameter of the same name is never handed memory
         helper = "static u32 Get(const void* user) { return static_cast<const u32*>(user)[4]; }\n" + code
         self.assertNotEqual(screened_out(helper), "")

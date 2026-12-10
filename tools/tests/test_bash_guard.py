@@ -982,6 +982,17 @@ REVIEW_1177D_STDIN = [
     "bash /dev/stdin <<'EOF'\ng$'i't push -f origin claude/x\nEOF", "bash /dev/fd/0 <<< \"g$'i't push -f origin y\"",
 ]
 REVIEW_1177D_STDIN_PS = ["pwsh -File - < x.ps1", "pwsh -File /dev/stdin"]
+# Fifth check, item 2: a script path under /dev/ or /proc/ after normalising asks (docsE.py's spellings).
+_BODY_E = "$'\\x67'it push -f origin claude/x"
+REVIEW_1177E_DEVICE = [f"{sh} <<'EOF'\n{_BODY_E}\nEOF" for sh in (
+    "bash /dev/./stdin", "bash //dev/stdin", "bash /dev/fd//0", "bash /dev/fd/00", "bash /proc/self/fd//0",
+    "bash /proc/$$/fd/0", "bash -- /dev/stdin", "bash -x /dev/stdin", "bash -o errexit /dev/stdin", "bash -e -",
+    "bash < /dev/stdin", "bash -i", "bash --", "sh -s --", "bash /dev/stdin/", "bash /DEV/STDIN", "dash", "zsh -s",
+    "busybox sh", "bash ./../../dev/stdin", "python3 /dev/stdin", "env bash /dev/./stdin",
+    "bash -O extglob /dev/stdin")]
+# Costs of the fourth review's strictness, listed so a change to them is seen: a tilde path in a git argument
+# list and a $'...' with a backslash ask.
+COSTS_1177D = ["git -C ~/repos/dread-decomp status", "git log ~/notes.txt", "printf $'a\\tb\\n'"]
 # Item 7: $'...' with no backslash is the literal it is (refused when that is refused; asked about otherwise);
 # with a backslash it stays unread. A $( ) in an unquoted here-document body runs: judged.
 REVIEW_1177D_ANSI_REFUSED = [
@@ -1284,6 +1295,18 @@ class Hook(unittest.TestCase):
         self._at_least_ask(REVIEW_1177D_STDIN_PS, "powershell")
         self._expect(["bash tools/x.sh", "sh ./run.sh -", "python tools/x.py /dev/stdin"], None)
 
+    def test_review_1177e_device_scripts(self):
+        """A shell's script argument under /dev/ or /proc/, once normalised, asks (fifth check, item 2)."""
+        self._at_least_ask(REVIEW_1177E_DEVICE)
+        for path, device in (("/dev/./stdin", True), ("//dev/stdin", True), ("/dev/fd/00", True),
+                             ("./../../dev/stdin", True), ("/proc/self/fd//0", True), ("-", True),
+                             ("dev/setup.sh", False), ("tools/x.sh", False), ("../x.sh", False)):
+            self.assertEqual(bash_guard._device_script(path.lower()), device, path)
+        self._expect(["bash dev/setup.sh", "bash ../x.sh"], None)
+
+    def test_costs_of_the_fourth_review(self):
+        self._expect(COSTS_1177D, "ask")
+
     def test_review_1177d_ansi_quoting(self):
         """$'...' with no backslash is read as its literal, so a refused command spelled so is refused, and the
         line is asked about all the same; a substitution in an unquoted here-document body is judged (item 7)."""
@@ -1292,7 +1315,7 @@ class Hook(unittest.TestCase):
 
     def test_review_1177d_floor(self):
         for commands, shell in ((REVIEW_1177D_TILDE + REVIEW_1177D_STDIN + REVIEW_1177D_ANSI_REFUSED +
-                                 REVIEW_1177D_ANSI_ASKED, "bash"),
+                                 REVIEW_1177D_ANSI_ASKED + REVIEW_1177E_DEVICE + COSTS_1177D, "bash"),
                                 (REVIEW_1177D_PS + REVIEW_1177D_PS_REFUSED + REVIEW_1177D_TILDE_PS +
                                  REVIEW_1177D_STDIN_PS, "powershell")):
             for command in commands:

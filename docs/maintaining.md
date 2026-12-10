@@ -81,9 +81,10 @@ first is main's reader as it stood before the second review of #1177 (`tools/hoo
 unchanged): a floor, so nothing it refused or asked about is let through. Main's hook runs first on the same
 input, to its end as on main (odd input such as a cwd that is not a string included); the stricter of the two
 is returned on every path, a timeout or an error in the new reader included. The hook process has one deadline,
-17 seconds from its start, inside the 20 seconds Claude Code allows a hook: the new reader gets 5 seconds or what
-is left of them, and when nothing is left the decision is main's raised to at least ask. A line on which main's
-own reader takes longer than the hook is allowed is cut off as it was on main. The second only adds strictness, and it refuses only a command it parsed as a command the shell runs
+16 seconds from the process's creation, inside the 20 seconds Claude Code allows a hook: the new reader gets 5
+seconds or what is left of them, and when nothing is left the decision is main's raised to at least ask. Once
+it has printed its decision the process ends at once, whatever a reader still running is doing. A line on which
+main's own reader takes longer than the hook is allowed is cut off as it was on main. The second only adds strictness, and it refuses only a command it parsed as a command the shell runs
 (on the line or inside a command substitution); text it does not run as a command (a here-document body, a
 comment, quoted text, a form it does not read) can make it ask, never refuse. So a line is refused when main's
 reader refuses it or when the new reader parsed a refused command in it. The new reader refuses `gh ... --admin`, `gh repo delete`, `git commit --no-verify`/`-n` (also in a cluster such as
@@ -119,8 +120,9 @@ about:
   `$'...'` with a backslash in it, `find -exec` (`-execdir`, `-ok`,
   `fd -x`), `xargs`, `awk`, inline code (`python -c`, `node -e`, `perl -e`, `bash -c`, `pwsh -Command`, an
   encoded command, `cmd /c` unless its command line is a plain one), a shell or interpreter reading code from
-  standard input (a pipe or here-document into it with no script named, or `-`, `/dev/stdin`, `/dev/fd/0` or
-  `/proc/self/fd/0` as its script), `eval`, `source`, `.`, PowerShell's `$( )`, `@( )`,
+  standard input (a pipe or here-document into it with no script named, or `-` or a path under `/dev/` or
+  `/proc/` as its script, after `//`, `/./`, `..` and an fd number's leading zeros are normalised, as in
+  `bash //dev/./fd/00`), `eval`, `source`, `.`, PowerShell's `$( )`, `@( )`,
   `Invoke-Expression`, `Start-Process`, `Invoke-Command` and `&` of an expression or a script block, `env -S`,
   and an unclosed quote. Such a line asks (main's reader may still refuse it);
 - a command run through a wrapper whose options it does not read (`strace`, `gdb`, `watch`, `flock`, `su` and
@@ -150,8 +152,10 @@ PowerShell argument in parentheses are read strictly: every command in them is j
 and the word holding it is dynamic, which is fine as an assignment's value or an `echo` argument and asks in a
 git argument list. The raw text it counts and scans
 has only quote characters and backslashes removed, and is read both with line continuations joined and as it
-stands. The hook has no opinion on a line only when main's reader has none, the whole line was read with
-nothing it does not read, no check asked or refused, and the raw phrase count agrees with the parse.
+stands. The hook has no opinion on a line only when main's reader has none, the line and every command
+substitution in it were read with no form the reader does not read (a line of a here-document body, a comment
+or `(( ))` that does not tokenize is skipped and left to the raw phrase count), no check on any command it
+found asked or refused, no redirection target asked, and the raw phrase count agrees with the parse.
 
 Out of scope: what a script file runs (`bash x.sh`, `python x.py`), an alias or function defined in an earlier
 command or in git's configuration files, a variable set in an earlier command, a program that runs a command
