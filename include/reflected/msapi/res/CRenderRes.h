@@ -23,9 +23,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRenderRes() override;
-    void* object;  // 0x70: the object the resource's file is built into, of the class object_kind names; void* because the nine kinds share no base (the name is inferred)
+    void* object;  // 0x70: Untyped by design: the object the resource's file is built into, of the class object_kind names; the nine kinds share no base (the name is inferred)
     s32 object_kind;  // 0x78: which kind of object `object` is, from the file's magic (the name is inferred)
-    void* unpacked;  // 0x80: the texture file's contents unpacked from gzip, while the load builds the texture from them (the name is inferred)
+    u8* unpacked;  // 0x80: the texture file's contents unpacked from gzip, while the load builds the texture from them (the name is inferred)
     u64 unpacked_size;  // 0x88: the size in bytes of `unpacked` (the name is inferred)
 };
 }  // namespace msapi::res
