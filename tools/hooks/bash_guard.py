@@ -31,7 +31,8 @@ It asks about:
     update-ref; git branch deleting, moving or forcing main;
   - git config with two or more words that are not options, with --add, --replace-all, --unset*, --edit,
     --file, --global or --system (or -e, -f), or naming an alias., remote., url., core., include, push. or
-    credential. key anywhere (also when reading it);
+    credential. key anywhere; but not `git config core.hooksPath tools/hooks` (that value only) or the pure
+    reads `--get <key>`, `--get-regexp <pattern>`, `--list`/`-l` (with optional --local, --show-origin);
   - git configuration on the command line (`-c`, `--config-env`, `--exec-path`) or through GIT_CONFIG*,
     GIT_SSH* or GIT_EXEC_PATH variables; 200 or more git options before the subcommand;
   - gh api with -X/--method other than GET, any -f/-F/--field/--raw-field/--input, or `graphql` (pflag
@@ -40,7 +41,8 @@ It asks about:
     a git argument list, in a gh argument list (except gh's read-only commands: pr view/checks/diff/list/status,
     run view/list/watch, issue view/list), in the words a wrapper (`timeout`, `env`, `sudo`, ...) reads, in
     `find`'s arguments, or where a shell or an interpreter reads its options;
-  - what it cannot read: a backtick, `$( )`, `<( )` or `>( )`, `$'...'`, `find -exec` (and -execdir, -ok,
+  - what it cannot read: a comment, a here-document or a `case` inside a command substitution, an escape inside
+    a backtick substitution, an unclosed one, `<( )` or `>( )`, `$'...'`, `find -exec` (and -execdir, -ok,
     `fd -x`), `xargs`, awk, inline code given to an interpreter (`python -c`, `node -e`, `perl -e`, ...) or a
     shell (`bash -c`, `pwsh -Command`, `cmd /c`), a shell or interpreter reading code from standard input,
     `eval`, `source` and `.`, PowerShell's `$( )`, `@( )`, `Invoke-Expression`, `Start-Process`,
@@ -71,7 +73,11 @@ PowerShell), splits simple commands at every operator, grouping and reserved wor
 text and whether it is dynamic (a variable or other expansion, a glob or a brace expansion). A digit word is a
 file descriptor only when it touches the redirection operator (`2>`). Nothing the lexer sets aside is dropped:
 each line of a here-document body, each comment and the inside of `(( ))` are also read as command lines (best
-effort: a line that does not tokenize there is left to the raw phrase count). No variable is expanded.
+effort: a line that does not tokenize there is left to the raw phrase count). A command substitution (`$( )` or
+backticks, also inside double quotes and nested) is read strictly: its body is read as a command list and every
+command in it is judged as a top-level one, so a refusal or an ask inside decides for the whole line; the word
+that holds it is dynamic and follows the rules above for where it stands (fine as an assignment's value or an
+echo argument, an ask in a git argument list). No variable is expanded.
 
 The allow invariant: the hook has no opinion on a line only when (1) main's reader has none, (2) the whole line
 was read with nothing it cannot read, (3) no check on any command asked or denied, and (4) the raw phrase count
@@ -185,6 +191,8 @@ CONFIG_WRITE_WORDS = {"set", "unset", "edit", "rename-section", "remove-section"
 GIT_ENV = re.compile(r"^(?:\$env:)?GIT_(?:CONFIG\w*|SSH\w*|EXEC_PATH)\b", re.I)
 GIT_REFUSED = ("push", "commit", "reset", "clean", "config", "remote", "send-pack")
 
+# gh flags whose value is text or a file of text, never a place: a double-quoted variable may be their value.
+GH_TEXT_VALUE = {"--body", "-b", "--title", "-t", "--body-file", "--subject", "--match-head-commit"}
 # gh flags that take the next word as their value.
 GH_WITH_VALUE = {"--body", "-b", "--title", "-t", "--body-file", "-F", "--base", "-B", "--head", "-H", "--repo",
                  "-R", "--jq", "-q", "--json", "--match-head-commit", "--subject", "--label", "-l", "--assignee",
@@ -253,10 +261,12 @@ class Unreadable(Exception):
 class Word:
     """One shell word: its text after quote removal (an expansion keeps its source text) and whether the shell
     could make it something else (a variable or other expansion, a glob, a brace expansion)."""
-    __slots__ = ("text", "dynamic")
+    __slots__ = ("text", "dynamic", "split")
 
-    def __init__(self, text, dynamic=False):
-        self.text, self.dynamic = text, dynamic
+    def __init__(self, text, dynamic=False, split=None):
+        # split: the shell could make it more than one word (an expansion outside double quotes, a glob, a brace
+        # expansion); unknown means as dynamic as it is
+        self.text, self.dynamic, self.split = text, dynamic, dynamic if split is None else split
 
     def __repr__(self):
         return f"Word({self.text!r}{', dynamic' if self.dynamic else ''})"
@@ -311,6 +321,96 @@ def _group_end(text, j, opener, closer):
     raise ValueError(f"unclosed {opener}")
 
 
+def _dq_end(text, j):
+    """The index after the `"` closing a double-quoted run whose body starts at j, reading `$( )` and backticks
+    inside it whole; ValueError if none."""
+    n = len(text)
+    while j < n:
+        c = text[j]
+        if c == "\\":
+            j += 2
+        elif c == '"':
+            return j + 1
+        elif text.startswith("$(", j):
+            j = _subst_end(text, j + 2)
+        elif c == "`":
+            j = _bq_end(text, j + 1)
+        else:
+            j += 1
+    raise ValueError('unclosed "')
+
+
+def _bq_end(text, j):
+    """The index after the backtick closing one whose body starts at j; ValueError if none."""
+    n = len(text)
+    while j < n:
+        if text[j] == "\\":
+            j += 2
+        elif text[j] == "`":
+            return j + 1
+        else:
+            j += 1
+    raise ValueError("unclosed `")
+
+
+_CASE_WORD = re.compile(r"(?:^|[\s;&|(])case\s")
+
+
+def _subst_end(text, j):
+    """The index after the `)` closing a `$(` whose body starts at j, read as bash reads it: quotes, escapes,
+    nested substitutions and parentheses. A comment, a here-document or a `case` inside, where a `)` need not close
+    anything, is not read (Unreadable); an unclosed one is a ValueError."""
+    depth, n, start = 1, len(text), j
+    word_start = True
+    while j < n:
+        c = text[j]
+        if c == "\\":
+            j, word_start = j + 2, False
+            continue
+        if c == "'":
+            j, word_start = _skip_quoted(text, j + 1, "'"), False
+            continue
+        if c == '"':
+            j, word_start = _dq_end(text, j + 1), False
+            continue
+        if c == "`":
+            j, word_start = _bq_end(text, j + 1), False
+            continue
+        if c == "#" and word_start:
+            raise Unreadable("a comment inside a command substitution")
+        if text.startswith("<<", j) and not text.startswith("<<<", j):
+            raise Unreadable("a here-document inside a command substitution")
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                if _CASE_WORD.search(text[start:j]):
+                    raise Unreadable("a case statement inside a command substitution")
+                return j + 1
+        word_start = c in " \t\r\n;&|()<>"
+        j += 1
+    raise ValueError("unclosed $(")
+
+
+def _substitution(text, i, extra):
+    """Reads a command substitution at text[i] (`$(` or a backtick): its body is set aside to be read strictly, as
+    command lines of their own (read(): every command in it is judged as a top-level one). Returns (next index,
+    source text)."""
+    if text[i] == "`":
+        end = _bq_end(text, i + 1)
+        body = text[i + 1:end - 1]
+        if "\\" in body:
+            raise Unreadable("an escape inside a backtick substitution")
+        if _subst_end(body + ")", 0) != len(body) + 1:
+            raise Unreadable("a backtick substitution whose parentheses do not balance")
+    else:
+        end = _subst_end(text, i + 2)
+        body = text[i + 2:end - 1]
+    extra.append((body, None))
+    return end, text[i:end]
+
+
 def _dollar(text, i, literal, in_dq, extra):
     """Reads an expansion at text[i] == "$". Returns (next index, dynamic, source text)."""
     nxt = text[i + 1:i + 2]
@@ -328,7 +428,8 @@ def _dollar(text, i, literal, in_dq, extra):
         extra.append((body.rstrip(")"), True))
         return j, True, text[i:j]
     if nxt == "(":
-        raise Unreadable("a $( ) substitution")
+        j, source = _substitution(text, i, extra)
+        return j, True, source
     if nxt == "{":
         j = _group_end(text, i + 2, "{", "}")
         body = text[i:j]
@@ -355,7 +456,10 @@ def _dq_bash(text, i, buf, literal, extra):
             continue
         if c == "`":
             if not literal:
-                raise Unreadable("a backtick substitution")
+                i, source = _substitution(text, i, extra)
+                buf.append(source)
+                dyn = True
+                continue
             buf.append(c)
             i += 1
             continue
@@ -373,7 +477,7 @@ def _word_bash(text, i, literal, extra):
     """Reads one bash word at i. Returns (Word, next index, whether it is a bare number)."""
     n = len(text)
     # `shape` is the word with each quoted run and expansion as "x": globs and braces count only unquoted.
-    buf, dyn, quoted, shape = [], False, False, []
+    buf, dyn, quoted, shape, split = [], False, False, [], False
     while i < n:
         c = text[i]
         if c in _BASH_BREAK:
@@ -406,7 +510,11 @@ def _word_bash(text, i, literal, extra):
             continue
         if c == "`":
             if not literal:
-                raise Unreadable("a backtick substitution")
+                i, source = _substitution(text, i, extra)
+                buf.append(source)
+                shape.append("x")
+                dyn = split = True
+                continue
             buf.append(c)
             shape.append("x")
             i += 1
@@ -416,14 +524,15 @@ def _word_bash(text, i, literal, extra):
             buf.append(piece)
             shape.append("x")
             dyn |= d
+            split |= d                                    # unquoted: the shell splits it into words
             continue
         buf.append(c)
         shape.append(c)
         i += 1
     uq = "".join(shape)
     if "*" in uq or "?" in uq or ("[" in uq and "]" in uq[uq.index("["):]) or _brace_expansion(uq):
-        dyn = True
-    word = Word("".join(buf), dyn)
+        dyn = split = True
+    word = Word("".join(buf), dyn, split)
     return word, i, (not quoted and not dyn and word.text.isdigit())
 
 
@@ -1112,7 +1221,16 @@ def check_send_pack(args):
 
 
 def check_config(args):
-    """git config that writes, or that names a key changing what a later command runs or where it pushes."""
+    """git config that writes, or that names a key changing what a later command runs or where it pushes. Exactly
+    these shapes have no opinion: the documented once-per-clone `git config core.hooksPath tools/hooks` (that
+    value only), and the pure reads `--get <key>`, `--get-regexp <pattern>` and `--list`/`-l`, each with optional
+    `--local` and `--show-origin` and nothing else."""
+    if len(args) == 2 and args[0].lower() == "core.hookspath" and args[1] == "tools/hooks":
+        return None
+    rest = [a for a in args if a not in ("--local", "--show-origin")]
+    if rest in (["--list"], ["-l"]) or (len(rest) == 2 and rest[0] in ("--get", "--get-regexp")
+                                         and not rest[1].startswith("-")):
+        return None
     words = [a for a in args if not a.startswith("-")]
     flags = [a.split("=", 1)[0] for a in args if a.startswith("--")]
     shorts = "".join(a[1:] for a in args if a.startswith("-") and not a.startswith("--"))
@@ -1202,6 +1320,10 @@ def check_gh(cmd):
     read_only = tuple(names) in GH_READ_ONLY and not any(dyn[k + 1] for k, _ in words[:2])
     if not read_only:
         for k, a in enumerate(args, 1):
+            # a double-quoted expansion as the value of a text option (`--body-file "$BODY"`): one word, which
+            # gh's flag library takes as the value whatever it holds, so it cannot be a flag or a command word
+            if dyn[k] and not cmd.words[k].split and k > 1 and texts[k - 1] in GH_TEXT_VALUE:
+                continue
             if dyn[k]:
                 return _decision(ASK, f"gh with '{a}': a variable or other expansion in a gh command that can "
                                       "write (only pr view/checks/diff/list/status, run view/list/watch and issue "
@@ -1451,10 +1573,13 @@ def read(text, shell):
     while k < len(extra):                                 # lines set aside, read best effort as command lines
         line, literal = extra[k]
         k += 1
-        try:
-            sub = lex(line, shell, literal)
-        except ValueError:
-            continue                                      # left to the raw phrase count
+        if literal is None:
+            sub = lex(line, shell)                        # a command substitution's body: read strictly
+        else:
+            try:
+                sub = lex(line, shell, literal)
+            except ValueError:
+                continue                                  # left to the raw phrase count
         pending += sub.commands
         extra += sub.extra
     for words, called in pending:

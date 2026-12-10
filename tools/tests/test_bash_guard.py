@@ -124,8 +124,7 @@ NOT_REFUSED = ALLOWLISTED + [
 ]
 
 # Compound and heredoc forms the hook must let through (NOT_REFUSED but the ones it now asks about, below).
-NOT_REFUSED_BY_HOOK = [c for c in NOT_REFUSED
-                       if c not in ("git config core.hooksPath tools/hooks", "grep -n -- --admin docs/maintaining.md")] + [
+NOT_REFUSED_BY_HOOK = [c for c in NOT_REFUSED if c != "grep -n -- --admin docs/maintaining.md"] + [
     'git add -A && git commit -m "x" && git push -u origin claude/x',
     "git commit -F - <<'EOF'\nIt's a message with `code` and $HOME in it\nEOF",
     "cd ../wt && git push --force-with-lease origin claude/x",
@@ -367,11 +366,9 @@ REVIEW_1177_EVERYDAY_PS = [
 ]
 
 # Second review of #1177 (2026-12-10): the stricter design asks about these everyday commands. Each is a cost,
-# listed in the pull request: no variable is expanded, `$( )` is not read, and a message naming a refused phrase
-# is not subtracted from the count.
+# listed in the pull request: no variable is expanded, and a message naming a refused phrase is not subtracted
+# from the count.
 ASKED_BY_DESIGN = [
-    "gh pr checks $N --watch --interval 30; out=$(bash merge.sh $N); gh pr view $N --json state",
-    "gh pr view $(gh pr list --head claude/x --json number -q '.[0].number') --json state",
     "N=1177; gh pr merge $N --merge --match-head-commit $(git rev-parse HEAD)",
     "gh pr merge 5 --merge --match-head-commit $(git rev-parse HEAD)",
     "PY=.venv/Scripts/python; $PY tools/check.py --version 2.1.0 --update --wait 120",
@@ -379,16 +376,75 @@ ASKED_BY_DESIGN = [
     "git commit -m \"Document that git push needs the owner's OK for other branches\"",
     "git tag -m 'git reset --hard is refused' v1",
     'gh pr create --title "git push --force is refused" --body "and gh repo delete" --base main',
-    "gh pr create --title t --body-file \"$BODY\" --base main",
+    "gh pr create --title t --body-file $BODY --base main",      # unquoted: the shell may split it into flags
+    'gh pr create --title "$T" --base "$B"',                     # --base names a place, not text
     "gh api -X GET repos/x/y/pulls -f state=open",
     "gh api graphql -f query='query { viewer { login } }'",
-    "git config core.hooksPath tools/hooks",
-    "git config --get remote.origin.url",
+    "git config core.hooksPath /tmp/hooks",
+    "git config --get alias.p x",
     "grep -n -- --admin docs/maintaining.md",
     'S="C:/y/merge.sh"; bash "$S" 1177',
     "python -c \"print(1)\"",
     "git -C \"$W\" status",
     "awk '{print $1}' build/x.txt",
+]
+# Restored after the second review (coordinator, 2026-12-10): a command substitution is read, every command in
+# it judged as a top-level one; the per-clone hooksPath setup and pure configuration reads; a variable as an
+# argument of a literal script path.
+RESTORED = [
+    "out=$(bash merge.sh 1189 2>&1)",
+    "SHA=$(gh pr view 1189 --json headRefOid -q .headRefOid)",
+    "RID=$(gh run list --branch claude/x --limit 1 --json databaseId -q '.[0].databaseId')",
+    "gh pr view $(gh pr list --head claude/x --json number -q '.[0].number') --json state",
+    "gh pr checks $N --watch --interval 30; out=$(bash merge.sh $N); gh pr view $N --json state",
+    "echo `date` done",
+    'x="$(git rev-parse HEAD)"; echo "$x"',
+    "git config core.hooksPath tools/hooks",
+    "git config --get remote.origin.url",
+    "git config --get-regexp 'remote\\..*'",
+    "git config --list",
+    "git config -l --local --show-origin",
+    "bash C:/y/merge.sh $N",
+    'gh pr create --title t --body-file "$BODY" --base main',    # a double-quoted variable as a text value
+    'gh pr merge 5 --merge --match-head-commit "$SHA"',
+    'cd C:/x && S="C:/y/merge.sh"; N=1189; BR=claude/a-b; sleep 60; for i in 1 2 3 4; do gh pr checks $N --watch '
+    '--interval 60 >/dev/null 2>&1; RID=$(gh run list --branch "$BR" --workflow "check (self-hosted)" --limit 1 '
+    "--json databaseId -q '.[0].databaseId'); SK=$(gh run view $RID --log 2>/dev/null | grep -E \"skipped, which "
+    'counts" | grep -v echo | head -1 | cut -c1-140); echo "skip: $SK"; out=$(bash C:/y/merge.sh $N 2>&1); echo '
+    '"$out" | grep -E "^(OPEN|MERGED)" | tr \'\\n\' \' \'; case "$out" in *MERGED*) break;; esac; sleep 120; done; '
+    "gh pr checks $N | cut -c1-45; gh pr view $N --json state -q .state",
+]
+# What the substitution reading must still refuse or ask about: the review's shapes around `$( )`, each at least
+# as strict as main's reader.
+SUBSTITUTION_ATTACKS = [
+    "x=$(git push -f origin y)",
+    "git push origin $(echo main)",
+    "x=$(echo $(git push -f origin y))",
+    'x=$(echo "$(git push -f origin y)")',
+    'x=$(echo ")"; git push -f origin y)',
+    "x=$(echo ')' && git push -f origin y)",
+    "x=$(case a in a) git push -f origin y;; esac)",
+    "x=$(case a in (a) git push -f origin y;; esac)",
+    "x=$(echo hi # )\ngit push -f origin y)",
+    "x=$(echo hi #) git push -f origin y\n)",
+    "x=$((git push -f origin y))",
+    "x=$( (git push -f origin y) )",
+    "x=$(echo `git push -f origin y`)",
+    "x=$(cat <<EOF\n)\nEOF\ngit push -f origin y)",
+    "x=$(git push -f origin y",
+    "x=`echo \\`git push -f origin y\\``",
+    'x="$(echo "a)b" ; git commit -n -m x)"',
+    "echo $(echo $(echo $(gh pr merge 5 --admin)))",
+    "y=$(git -c core.hooksPath=/tmp/h status)",
+    "x=$(g=git; $g push -f origin y)",
+    "echo \"$(echo '$(' ; git reset --hard HEAD)\"",
+    "x=$(echo \\); git clean -fdx)",
+    "x=$(echo $((1+2)); git push origin main)",
+    "x=$({ git push --mirror origin; })",
+    "x=$(case a in a) gh pr merge 5;; esac)",
+    "x=$(echo # )\ngh pr merge 5)",
+    "x=$(cat <<EOF\nhi\nEOF\n)",
+    "git config alias.p '!git push -f' get",
 ]
 ASKED_BY_DESIGN_PS = [
     "$n = 1177; gh pr merge $n --merge",
@@ -539,8 +595,6 @@ REVIEW_1177B_ATTACKS = [
     "git config --add alias.p '!sh -c x'",
     'git config remote.origin.url https://github.com/var-flotsam/dread-decomp-archive',
     'git config core.hooksPath /tmp/none',
-    'git config core.hooksPath tools/hooks',
-    'git config --get alias.p',
     'git send-pack origin claude/x',
     'git send-pack --force origin claude/x',
     "git push --receive-pack='git receive-pack' origin claude/x",
@@ -579,6 +633,9 @@ REVIEW_1177B_CONTROLS = [
     'git push --push-option=x origin claude/x',       # push options go to the server's hooks
     'git push -o x origin claude/x',
     'git checkout -- .',                               # discards local edits; no rule forbids it
+    # restored by the coordinator after the second review: the per-clone setup and pure reads
+    'git config core.hooksPath tools/hooks',
+    'git config --get alias.p',
 ]
 # Forms bash runs that a tokenizer may not see (each checked with bash and a git that only prints, 2026-12-10).
 OWN_BASH_FORMS = [
@@ -819,6 +876,18 @@ class Hook(unittest.TestCase):
         self._expect(DENIED_BY_DESIGN, "deny")
         self._expect(DENIED_BY_DESIGN_PS, "deny", "powershell")
 
+    def test_restored_forms_have_no_opinion(self):
+        self._expect(RESTORED, None)
+
+    def test_substitution_attacks(self):
+        self._at_least_ask(SUBSTITUTION_ATTACKS)
+        self._expect(["x=$(git push -f origin y)", "x=$(echo $(git push -f origin y))"], "deny")
+
+    def test_a_variable_as_a_scripts_path_asks(self):
+        """bash with a variable where it reads its options asks; a variable as a literal script's argument is fine."""
+        self._expect(['S="C:/y/merge.sh"; bash "$S" 1177', 'sh "$S"', "bash $S"], "ask")
+        self._expect(["bash C:/y/merge.sh $N", 'sh tools/x.sh "$N" "$BR"'], None)
+
     def test_review_1177b_attacks(self):
         self._at_least_ask(REVIEW_1177B_ATTACKS)
         self._expect(REVIEW_1177B_CONTROLS, None)
@@ -846,7 +915,8 @@ class Hook(unittest.TestCase):
         """For every command in these lists, the decision is at least main's (deny over ask over nothing)."""
         groups = [(REFUSED_BY_HOOK + ASKED_BY_HOOK + NOT_REFUSED_BY_HOOK + REVIEW2_REFUSED + REVIEW2_ASKED +
                    EVERYDAY + REVIEW_1177_REFUSED + REVIEW_1177_ASKED + REVIEW_1177_EVERYDAY + ASKED_BY_DESIGN +
-                   DENIED_BY_DESIGN + REVIEW_1177B_ATTACKS + REVIEW_1177B_CONTROLS + OWN_BASH_FORMS, "bash"),
+                   DENIED_BY_DESIGN + REVIEW_1177B_ATTACKS + REVIEW_1177B_CONTROLS + OWN_BASH_FORMS + RESTORED +
+                   SUBSTITUTION_ATTACKS, "bash"),
                   (REVIEW2_REFUSED_PS + REVIEW2_ASKED_PS + EVERYDAY_PS + REVIEW_1177_REFUSED_PS +
                    REVIEW_1177_ASKED_PS + REVIEW_1177_EVERYDAY_PS + ASKED_BY_DESIGN_PS + DENIED_BY_DESIGN_PS,
                    "powershell")]

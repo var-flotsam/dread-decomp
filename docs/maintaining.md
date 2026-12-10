@@ -92,8 +92,10 @@ about:
   `git remote set-url`, `add` or `rename`; `git update-ref`; `git branch` deleting, moving or forcing `main`;
 - `git config` with two or more words that are not options, with `--add`, `--replace-all`, `--unset*`,
   `--edit`, `--file`, `--global`, `--system` (or `-e`, `-f`), or naming an `alias.`, `remote.`, `url.`,
-  `core.`, `include`, `push.` or `credential.` key anywhere, also when only reading it (so
-  `git config core.hooksPath tools/hooks` asks); git configuration on the command line (`-c`, `--config-env`,
+  `core.`, `include`, `push.` or `credential.` key anywhere. Exactly these shapes have no opinion: the
+  once-per-clone `git config core.hooksPath tools/hooks` (that value only), and the pure reads
+  `git config --get <key>`, `--get-regexp <pattern>` and `--list`/`-l`, with optional `--local` and
+  `--show-origin` and nothing else; git configuration on the command line (`-c`, `--config-env`,
   `--exec-path`) or in the environment (`GIT_CONFIG*`, `GIT_SSH*`, `GIT_EXEC_PATH`); 200 or more git options
   before the subcommand;
 - `gh api` with `-X`/`--method` other than GET, any `-f`, `-F`, `--field`, `--raw-field` or `--input`, or
@@ -103,7 +105,8 @@ about:
   `run view/list/watch`, `issue view/list`), in a wrapper's words (`timeout`, `env`, `sudo` and the like), in
   `find`'s arguments, or where a shell or an interpreter reads its options (`bash "$S"`). No variable is
   expanded, not even one the same line sets;
-- what it does not read: a backtick, `$( )`, `<( )`, `>( )`, `$'...'`, `find -exec` (`-execdir`, `-ok`,
+- what it does not read: a comment, a here-document or a `case` inside a command substitution, an escape inside
+  a backtick substitution, an unclosed one, `<( )`, `>( )`, `$'...'`, `find -exec` (`-execdir`, `-ok`,
   `fd -x`), `xargs`, `awk`, inline code (`python -c`, `node -e`, `perl -e`, `bash -c`, `pwsh -Command`, an
   encoded command, `cmd /c` unless its command line is a plain one), a shell or interpreter reading code from
   standard input (a pipe or here-document into it), `eval`, `source`, `.`, PowerShell's `$( )`, `@( )`,
@@ -126,7 +129,10 @@ redirections as bash does (PowerShell's quotes, here-strings, backtick escapes a
 splits simple commands at every operator, grouping and reserved word (braces, `if`, loops, `case`, `select`,
 function bodies, `!`, `coproc`), and marks each word dynamic or not. A digit word is a file descriptor only
 when it touches its operator (`2>`, not `2 >`). Nothing it sets aside is dropped: each line of a here-document
-body, each comment and the inside of `(( ))` are also read as command lines. The raw text it counts and scans
+body, each comment and the inside of `(( ))` are also read as command lines. A command substitution (`$( )`,
+backticks, nested or inside double quotes) is read strictly: every command in it is judged as a top-level one,
+and the word holding it is dynamic, which is fine as an assignment's value or an `echo` argument and asks in a
+git argument list. The raw text it counts and scans
 has only quote characters and backslashes removed, and is read both with line continuations joined and as it
 stands. The hook has no opinion on a line only when main's reader has none, the whole line was read with
 nothing it does not read, no check asked or refused, and the raw phrase count agrees with the parse.
