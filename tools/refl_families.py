@@ -20,7 +20,16 @@ classes of different shapes and a class's `refl_AddFields` can register function
                          property (DREAD_REFLECTED_FUNCTION..., DREAD_REFLECTED_...PROPERTY, AddReflectedFunction).
   reflection-open        a placeholder is in reach of the function's own text: in the text itself, in what
                          it names, or in what that brings in turn, to any depth (below).
-  reflection-declared    the rest: the class is declared, and nothing in reach is a placeholder.
+  reflection-untyped-pointee
+                         a class in the function's class reach has a member whose pointee's class is not known
+                         yet: a row of data/class_members.csv whose note starts "Pointee's class not known yet"
+                         (tools/gen_classes.py's untyped_pointees(), the rows the generator writes the headers
+                         from). The class reach is the class, the class it derives from and the class it is
+                         nested in, and theirs in turn (class_reach(), by data/reflection_types.csv's parent
+                         column and the class's qualified name). A pointer member is a typed member only when
+                         the binary names its pointee; an erasure by design ("Untyped by design") does not count.
+  reflection-declared    the rest: the class is declared, nothing in reach is a placeholder, and no class in its
+                         class reach holds a pointer whose pointee's class is not known yet.
 
 A function's own text is its definition (`... T::refl_<Role>(...) { ... }`); for the two functions the class
 macro makes (T::refl_GetClass and the descriptor constructor) it is the macro's line and the class's
@@ -99,6 +108,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import fakematch  # noqa: E402
+import gen_classes  # noqa: E402
 import progress  # noqa: E402
 from dread import documented_unknowns as du  # noqa: E402
 
@@ -106,6 +116,8 @@ DIR = "reflection"
 SUBFAMILIES = {
     "reflection-declared": "class declared to its source, no function registration, no placeholder in reach",
     "reflection-open": "class declared, a placeholder in the function's text or in a declaration it uses",
+    "reflection-untyped-pointee": "class declared, no placeholder in reach, but a class in its reach holds a pointer "
+                                  "whose pointee's class is not known yet",
     "reflection-functions": "class declared, registers reflected functions or properties (invokers by address)",
     "reflection-undeclared": "class not declared to its source (namespace form, fields at bare offsets)",
     "reflection-other": "not a described class's function (type getters and descriptors, names by address)",
@@ -837,8 +849,9 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None
              first: bool = False, documented: list | None = None) -> tuple[str, list]:
     """(sub-family, why) of the function `name` (as check.py's cache names it) of the source `src` whose text
     is `raw`. `why` is the placeholders in reach for reflection-open and reflection-declared (empty for the
-    latter; with `first`, those of the nearest step that has any), else a one-line reason. `documented`
-    receives the documented unknowns in reach (reach()'s), for the two sub-families reach decides."""
+    latter; with `first`, those of the nearest step that has any), for reflection-untyped-pointee the members
+    whose pointee's class is not known yet in its class reach, else a one-line reason. `documented` receives the
+    documented unknowns in reach (reach()'s), for the sub-families reach decides."""
     raw, code, macros = headers.source(src, raw)
     who = class_of(name)
     macro = None
@@ -858,7 +871,51 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None
         return "reflection-functions", [m.group(0)]
     found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first, documented,
                   _IDENT.findall(re.sub(r"<.*?>", "", who[0]))[-1])
-    return ("reflection-open" if found else "reflection-declared"), found
+    if found:
+        return "reflection-open", found
+    held = untyped_in_reach(who[0])
+    if held:
+        return "reflection-untyped-pointee", [f"{m}: the pointee's class is not known yet" for m in held]
+    return "reflection-declared", found
+
+
+_CLASS_DATA: list = []   # [(parents, untyped pointees)], loaded once by class_data()
+
+
+def class_data() -> tuple[dict[str, str], dict[str, list[str]]]:
+    """({class: its parent} from data/reflection_types.csv, {class: its members whose pointee's class is not known
+    yet} from data/class_members.csv), as tools/gen_classes.py reads them."""
+    if not _CLASS_DATA:
+        types, _ = gen_classes.tables()
+        _CLASS_DATA.append(({t: r["parent"] for t, r in types.items()}, gen_classes.untyped_pointees()))
+    return _CLASS_DATA[0]
+
+
+def class_reach(cls: str, parents: dict[str, str], known: set[str] | frozenset[str] = frozenset()) -> list[str]:
+    """`cls`, the class it derives from and the class it is nested in (the nearest enclosing name that is a class
+    of `parents` or `known`), and theirs in turn, `cls` first."""
+    classes = set(parents) | set(known)
+    out: list[str] = []
+    todo = [cls]
+    while todo:
+        t = todo.pop(0)
+        if not t or t in out:
+            continue
+        out.append(t)
+        todo.append(parents.get(t, ""))
+        host = t
+        while "::" in host:
+            host = host.rpartition("::")[0]
+            if host in classes:
+                todo.append(host)
+                break
+    return out
+
+
+def untyped_in_reach(cls: str) -> list[str]:
+    """`Class::member` for each member whose pointee's class is not known yet of a class in `cls`'s class reach."""
+    parents, untyped = class_data()
+    return [f"{c}::{m}" for c in class_reach(cls, parents, set(untyped)) for m in untyped.get(c, [])]
 
 
 def functions(version: str):
@@ -947,7 +1004,7 @@ def main() -> int:
     print(f"| all | {len(rows):,} | {total:,} | 100.00% |")
     if args.census:
         headers, texts = Headers(), {}
-        mine = [r for r in rows if r[3] in ("reflection-declared", "reflection-open")]
+        mine = [r for r in rows if r[3] in ("reflection-declared", "reflection-open", "reflection-untyped-pointee")]
         size = sum(sizes.get(r[1], 0) for r in mine)
         print(f"\nOf the {len(mine):,} functions ({size:,} bytes) of a declared class that register nothing, those "
               "with a placeholder (each counted once, under its first: the nearest step, then the token's name, then the "

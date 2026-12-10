@@ -27,7 +27,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CAnimTreeNode() override;
-    void* blend_node;  // 0x28: the engine animation object the node drives; its pointee's type is not known yet (the name is inferred)
+    void* blend_node;  // 0x28: Pointee's class not known yet: the engine animation object the node drives, of a class with no reflection or RTTI (the name is inferred)
     animtree::CAnimTreeNode* parent;  // 0x30: the node whose children this node is among (the name is inferred)
     base::global::CRntVector<animtree::CAnimTreeNode*> children;  // 0x38: the node's children (the name is inferred)
     f32 weight;  // 0x60: the node's own weight, relative to its parent (the name is inferred)

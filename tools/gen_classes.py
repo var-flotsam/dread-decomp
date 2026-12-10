@@ -25,7 +25,9 @@ tables that this merges in (a header is never edited by hand), and a third file 
       A member the reflection does not describe, at its offset: `type` is a spelling (f32, bool,
       base::math::CVector3D, ...) or a reflected type name, `name` its real name or a placeholder
       (`field_0x50`) when none is known (the rules for names are CLAUDE.md's), `note` a comment written
-      after it (above it when it starts "Documented unknown": data/documented_unknowns.csv). A row at a reflected member's offset, with its name, adds only `init`: the member's
+      after it (above it when it starts "Documented unknown": data/documented_unknowns.csv). A member whose
+      type spells void* starts its note "Untyped by design" (an erasure a developer would write) or "Pointee's
+      class not known yet" (tools/refl_families.py reads these; UNTYPED_BY_DESIGN). A row at a reflected member's offset, with its name, adds only `init`: the member's
       default initializer, as the class's constructor sets it. `source` says where the knowledge comes
       from (the matched function that uses it, RTTI, a string).
   data/class_methods.csv  class,kind,declaration,address,definition,source
@@ -180,6 +182,14 @@ KINDS = ("vtable", "ctor", "dtor", "static", "plain")
 # A member row whose note starts with this (any case) is a documented unknown: the note is written as a comment
 # directly above the member (CLAUDE.md, "Names"; tools/dread/documented_unknowns.py's MARK).
 DOCUMENTED_UNKNOWN = "documented unknown"
+# A member whose type spells `void*` (alone or inside a template's arguments) says in its note which of two kinds
+# of untyped pointer it is, by starting the note with one of these (any case): an erasure by design, where a
+# developer would write void* (a callback's context, one of several unrelated kinds chosen by another member), or
+# a pointer whose pointee's class the binary does not name yet. tools/refl_families.py reads the second kind
+# (untyped_pointees()) to keep the functions whose classes hold one out of reflection-declared.
+UNTYPED_BY_DESIGN = "untyped by design"
+POINTEE_UNKNOWN = "pointee's class not known yet"
+VOID_POINTER = re.compile(r"\bvoid\s*\*")
 
 
 class LayoutError(Exception):
@@ -255,6 +265,13 @@ def extra_from_rows(member_rows: list[dict], method_rows: list[dict],
         if key in seen:
             raise LayoutError(f"{r['_where']}: {r['class']} at {r['offset']} already has a row ({seen[key]})")
         seen[key] = r["_where"]
+        kind = untyped_kind(r["note"])
+        if VOID_POINTER.search(r["type"]) and kind is None:
+            raise LayoutError(f"{r['_where']}: {r['class']}::{r['name']} is untyped ({r['type']}): start its note "
+                              f"with {UNTYPED_BY_DESIGN.capitalize()!r} or {POINTEE_UNKNOWN.capitalize()!r}")
+        if kind is not None and not VOID_POINTER.search(r["type"]):
+            raise LayoutError(f"{r['_where']}: {r['class']}::{r['name']}: its note marks an untyped pointer, but its "
+                              f"type {r['type']} is not void*")
         out.members.setdefault(r["class"], []).append(r)
     vtables: dict[str, str] = {}
     for r in table_rows(method_rows, METHOD_COLUMNS, methods_at):
@@ -272,6 +289,24 @@ def extra_from_rows(member_rows: list[dict], method_rows: list[dict],
 
 def extra_tables() -> Extra:
     return extra_from_rows(read_rows(MEMBERS), read_rows(METHODS))
+
+
+def untyped_kind(note: str) -> str | None:
+    """UNTYPED_BY_DESIGN or POINTEE_UNKNOWN when a member's note starts with it (any case), else None."""
+    low = note.strip().lower()
+    return next((k for k in (UNTYPED_BY_DESIGN, POINTEE_UNKNOWN) if low.startswith(k)), None)
+
+
+def untyped_pointees(extra: Extra | None = None) -> dict[str, list[str]]:
+    """{class: the names of its members whose pointee's class is not known yet (POINTEE_UNKNOWN)}, from
+    data/class_members.csv (or `extra`)."""
+    extra = extra_tables() if extra is None else extra
+    out: dict[str, list[str]] = {}
+    for cls, rows in extra.members.items():
+        names = [r["name"] for r in rows if untyped_kind(r["note"]) == POINTEE_UNKNOWN]
+        if names:
+            out[cls] = names
+    return out
 
 
 def member_type(typ: str, owner: str | None = None) -> tuple[str, int, int, str | None] | None:
