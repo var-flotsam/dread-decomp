@@ -158,8 +158,8 @@ rejected (a run differed, or a targeted input told it apart) is evidence. One th
 function's own digest, could not be judged (`inconclusive`) or is shown equivalent counts for nothing, and a
 `behaves` needs at least MIN_REJECTED rejected and none surviving (or, for a body too small to make that many
 that build to other code, every one of them rejected and at least MIN_REJECTED_SMALL: Gate.small_body(), said in
-the detail; since RULES 14, owner 2026-12-09, only for a function the tool can show uses nothing its own file
-defines, own_file_helpers(), fail-closed, since the gate mutates the body and not such code); no body found (in the source; for a template's member, the include/ header that defines it; for an
+the detail; since RULES 14, owner 2026-12-09, only for a function whose file the tool can show holds no other
+code, own_file_helpers(), a structural fail-closed rule, since the gate mutates the body and not such code); no body found (in the source; for a template's member, the include/ header that defines it; for an
 alias of a library template's instance, the libc++ header that defines the template), no mutant made, or too
 few rejected leaves it `inconclusive` and says which. The mutants are taken in mutants()' fixed order, each
 judged with the function's own budget, until MUTANTS are rejected or MUTANT_TRIES built to other code have been
@@ -342,7 +342,7 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            (14, 2026-12-10, the second review's R2-16 and R2-17: a function-local static of ours placed at the
 #            original's object must start with the original's value, before either proof or the emulator runs
 #            (static_verdict(): `fail`, or `inconclusive` when it cannot be compared); and the small-body exception
-#            of the mutation gate needs a function the tool can show uses nothing defined in its own file
+#            of the mutation gate needs a function whose file the tool can show holds no other code it may run
 #            (Gate.small_body(), own_file_helpers(), owner 2026-12-09). Only the rows of functions with such a static that differs, and the `behaves` rows
 #            on the small-body exception, can change: the others are carried (carried(), written by --carry).)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
@@ -1046,15 +1046,15 @@ class Gate:
     survivor: str | None = None   # the first mutant that passed and nothing told apart
     why_unjudged: list[str] = dataclasses.field(default_factory=list)   # the test's reasons, the first 3 distinct
     exhausted: bool = False   # every mutant made was built (and each one of other code judged) before it stopped
-    # what the function may run of its own file (own_file_helpers(), fail-closed): a body that uses any gets no
-    # small-body exception (owner, 2026-12-09, R2-17)
+    # why the function may run code of its own file (own_file_helpers(), fail-closed): a body whose file has any
+    # gets no small-body exception (owner, 2026-12-09, R2-17)
     own_helpers: list[str] = dataclasses.field(default_factory=list)
 
     def summary(self) -> str:
         return (f"mutants {self.made} made, {self.tried} tried, {self.rejected} rejected, {self.unjudged} unjudged, "
                 f"{self.same_code} same code, {self.no_build} no build, {self.equivalent} equivalent"
                 + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else "")
-                + (f" (uses {', '.join(self.own_helpers[:3])} of its own file)" if self.own_helpers else "")
+                + (f" (its own file has {'; '.join(self.own_helpers[:3])})" if self.own_helpers else "")
                 + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else ""))
 
     def refusal(self) -> str | None:
@@ -1068,80 +1068,204 @@ class Gate:
             return f"{self.survivor}: the inputs cannot tell such a change apart"
         if self.rejected < MIN_REJECTED and not self.small_body():
             return f"only {self.rejected} mutants rejected (at least {MIN_REJECTED}): too few to show the test " \
-                   "sees such changes" + (f"; no small-body exception, as it uses {self.own_helpers[0]}, defined in "
-                                          "its own file" if self.own_helpers else "")
+                   "sees such changes" + (f"; no small-body exception, as its own file has {self.own_helpers[0]}"
+                                          if self.own_helpers else "")
         return None
 
     def small_body(self) -> bool:
         """The one exception to MIN_REJECTED: a body so small that fewer than MIN_REJECTED of its mutants build to
         other code, every one was built and judged, every one judged was rejected, and at least
-        MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED), and that the tool can show uses
-        nothing defined in its own file (own_file_helpers(); owner, 2026-12-09, the second review's R2-17: such code
-        holds logic the gate does not mutate, so the full requirement stands)."""
+        MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED), and whose file the tool can show
+        holds no code it may run but its own (own_file_helpers(): no other function body, code-bearing macro,
+        class with a member function, lambda or unrecognised file-scope form; owner, 2026-12-09, the second
+        review's R2-17: such code holds logic the gate does not mutate, so the full requirement stands)."""
         return self.exhausted and self.tried < MIN_REJECTED and self.rejected == self.tried \
             and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers
 
 
-def defined_in(text: str, name: str, skip: tuple[int, int] | None = None) -> bool:
-    """Whether `text` may hold a definition (a body in braces) of a function whose unqualified name is `name`, other
-    than the one whose body is `skip`: anywhere `name`, perhaps with template arguments, is followed by a balanced
-    `(...)` and then a `{` with no `;` or `}` between. It errs towards finding one (`if (name(x)) {` counts too);
-    own_file_helpers() relies on that."""
-    for m in re.finditer(rf"\b{re.escape(name)}\s*(?:<[^;{{}}]*?>\s*)?\(", text):
-        depth, i = 1, m.end()
-        while depth and i < len(text):
-            depth += {"(": 1, ")": -1}.get(text[i], 0)
-            i += 1
-        j = text.find("{", i)
-        if j < 0 or ";" in text[i:j] or "}" in text[i:j]:
-            continue
-        if skip is not None and j + 1 == skip[0]:
-            continue
-        return True
-    return False
+_PP_LINE = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", re.M)   # a preprocessor line, with its continuations
+_PP_DEFINE = re.compile(r"#[ \t]*define[ \t]+(\w+)(\()?(.*)", re.S)
+# Parts of a declaration that hold parentheses or brackets but run nothing: an attribute, alignment or decltype.
+_DECL_NOISE = re.compile(r"\b(?:__attribute__|alignas|decltype|__declspec)\s*\(|\[\[")
+_DECL_QUALIFIERS = frozenset({"const", "volatile", "noexcept", "override", "final", "throw", "mutable"})
 
 
-# Names a file defines other than as a function with a body (own_file_helpers()): a macro, a class, struct, union or
-# enum with a body (its constructors, destructor, members and conversions may run where it is only named), a
-# type alias, and a variable initialised with a lambda.
-_FILE_DEFINES = (re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)", re.M),
-                 re.compile(r"\b(?:struct|class|union|enum(?:[ \t]+(?:class|struct))?)\s+"
-                            r"(?:(?:\[\[[^\]]*\]\]|__attribute__\s*\(\(.*?\)\)|alignas\s*\([^)]*\))\s*)*"
-                            r"(\w+)\s*(?:final\s*)?(?:<[^;{}]*>\s*)?[:{]", re.S),
-                 re.compile(r"\busing\s+(\w+)\s*="),
-                 re.compile(r"\btypedef\b[^;{}]*?\b(\w+)\s*(?:\[[^\]]*\]\s*)?;"),
-                 re.compile(r"\b(\w+)\s*(?:=|\{|\()\s*\[[^\]]*\]\s*[({]"))
-_WORD = re.compile(r"\b[A-Za-z_]\w*\b")
+def _balanced_end(text: str, i: int, open_: str, close: str) -> int:
+    """The index just past the `close` that balances the `open_` at text[i] (len(text) when there is none)."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == open_:
+            depth += 1
+        elif text[j] == close:
+            depth -= 1
+            if not depth:
+                return j + 1
+    return len(text)
+
+
+def _strip_decl_noise(s: str) -> str:
+    """`s` with each attribute, alignas, decltype and `<...>` group replaced by a space (a declaration's part)."""
+    while (m := _DECL_NOISE.search(s)):
+        end = _balanced_end(s, m.start(), "[", "]") if m.group() == "[[" else _balanced_end(s, m.end() - 1, "(", ")")
+        s = s[:m.start()] + " " + s[end:]
+    while (i := s.find("<")) >= 0:
+        s = s[:i] + " " + s[_balanced_end(s, i, "<", ">"):]
+    return s
+
+
+_DECL_TOKEN = re.compile(r"\s*(?:(?P<word>[A-Za-z_]\w*)|(?P<group>\()|(?P<arr>\[)|(?P<punct>::|->|&&|[*&,~])|(?P<other>\S))")
+
+
+def _declaration_shape(s: str, function: bool) -> bool:
+    """Whether `s`, the declarator part of a file-scope declaration (before any `=`, with comments and literals
+    blanked), is one the tool recognises: a type and a name (`int x`, `int kT[4]`, `S Make(int* q)`,
+    `int (*const H)(int)`), parentheses only where a declarator has them, and after the first parenthesised group
+    only another group, an array bound, a qualifier (const, noexcept...) or a trailing return type. With `function`
+    it must be a function's head (a name followed by its parameters). Anything else, an identifier followed by `(`
+    and then by another name (`DEFINE_HELPER(H) int x`, `DECL(S) S Make()`), a lone name, is not recognised."""
+    s = _strip_decl_noise(s)
+    for kw in ("template", "extern", "static", "inline", "constexpr", "virtual", "explicit", "friend"):
+        s = re.sub(rf"\b{kw}\b", " ", s)
+    names, groups, after_group, trailing = 0, 0, False, False
+    i = 0
+    while i < len(s):
+        m = _DECL_TOKEN.match(s, i)
+        if not m or not m.group().strip():
+            break
+        i = m.end()
+        if m.group("word"):
+            if trailing:
+                continue
+            if after_group:
+                if m.group("word") in _DECL_QUALIFIERS:
+                    continue
+                return False                        # a name after `(...)`: not a declarator
+            names += 1
+        elif m.group("group"):
+            if not names:
+                return False                        # `(` with no type before it
+            if not after_group and s[m.end():].lstrip()[:1] in ("*", "&"):
+                names += 1                          # a declarator in parentheses: `int (*const H)(int)`
+            i = _balanced_end(s, m.start("group"), "(", ")")
+            groups += 1
+            after_group = True
+        elif m.group("arr"):
+            i = _balanced_end(s, m.start("arr"), "[", "]")
+        elif m.group("punct") == "->":
+            if not after_group:
+                return False
+            trailing = True
+        elif m.group("punct") == "," and after_group:
+            return False                            # `f(x), g` and the like: not recognised
+        elif m.group("punct") == "~":
+            return False
+        elif m.group("other"):
+            return False
+    return names >= 2 and (groups >= 1 or not function)
 
 
 def own_file_helpers(text: str, span: tuple[int, int]) -> list[str]:
-    """What the function whose body is `span` of `text` (the file that holds it, mutated_body()) may run of its own
-    file, in order of first use; empty only when the tool can show it uses nothing defined there (owner, 2026-12-09,
-    R2-17: a small body that runs code of its own file gets no small-body exception, since the gate mutates the body
-    and not that code). Fail-closed by construction, after comments and literals are blanked: the function's text
-    is its declarator (back to the previous `;`, `{` or `}`) and its body; any word of it that the file defines as a
-    function with a body (defined_in(), whatever the call's form: `H(x)`, `H<0>(x)`, `s->H()`), as a macro, a class,
-    struct, union or enum (a constructor, destructor or conversion may run where the type is only named, also in
-    the declarator: `new (s) S;`, `S{x}`, `S s{q};`, a parameter of it), a type alias or a lambda variable counts;
-    and when the file defines any `operator` (`*s = *o`, `a + b`, a conversion), "operator" counts whatever the
-    body says. It may withhold the exception from a body that deserves it; it never grants it to one that uses
-    code of its file. A definition in an included header is not looked at (a follow-up)."""
+    """Why the function whose body is `span` of `text` (the file that holds it, mutated_body()) may run code of its
+    own file; empty only when the tool can show it cannot (owner, 2026-12-09, R2-17: a small body that runs code
+    of its own file gets no small-body exception, since the gate mutates the body and not that code). A structural
+    rule, not a search for names (the review of #1163, 2026-12-10): with comments and literals blanked and
+    preprocessor conditionals ignored (both branches are read), the exception is granted only when the file holds
+    (a) no function body but this function's own: every `{` block is a namespace or `extern "C"` block, a class,
+    struct, union or enum body, or the initializer of a data definition (`... = {`), or it counts;
+    (b) no `#define` that takes arguments or whose body has a brace or a parenthesis;
+    (c) no class, struct or union with a member function or special member written in it (any parenthesis or
+    `~` in its body, or an `operator`, counts);
+    (d) no lambda outside this function (a `[` that is not a subscript, an array bound or an attribute);
+    (e) no file-scope declaration the tool cannot recognise as one (_declaration_shape(): an identifier followed by
+    `(` and then a name is a macro invocation, and so is a lone name), this function's own head included.
+    Data definitions (tables, constants, plain structs, aliases, declarations) withhold nothing. Anything
+    unrecognised withholds; it may withhold the exception from a body that deserves it, never the reverse. Code in
+    an included header is not looked at (a follow-up)."""
     clean = _SKIP.sub(lambda m: " " * len(m.group()), text)
-    start = max(clean.rfind(c, 0, span[0] - 1) for c in ";{}") + 1
-    for m in re.finditer(r"^[ \t]*#.*$", clean[:span[0]], re.M):   # (not into a preprocessor line before it)
-        start = max(start, m.end())
-    own = clean[start:span[1]]
-    elsewhere = clean[:start] + " " * (span[1] - start) + clean[span[1]:]
-    defined = {m.group(1) for p in _FILE_DEFINES for m in p.finditer(elsewhere)}
     out: list[str] = []
-    for m in _WORD.finditer(own):
-        w = m.group()
-        if w in out or w in _NOT_CALLS:
+
+    def line(i: int) -> int:
+        return clean.count("\n", 0, len(clean) - len(clean[i:].lstrip())) + 1
+
+    for m in _PP_LINE.finditer(clean):
+        d = _PP_DEFINE.match(m.group().strip())
+        if d and (d.group(2) or re.search(r"[{(]", d.group(3))):
+            out.append(f"the macro {d.group(1)} (line {line(m.start())})")              # (b)
+        clean = clean[:m.start()] + re.sub(r"[^\n]", " ", m.group()) + clean[m.end():]
+    head_start = max(clean.rfind(c, 0, span[0] - 1) for c in ";{}") + 1
+    if not _declaration_shape(clean[head_start:span[0] - 1], function=True):
+        out.append(f"a form before the function's own head (line {line(head_start)})")      # (e)
+    rest = clean[:head_start] + re.sub(r"[^\n]", " ", clean[head_start:span[1] + 1]) + clean[span[1] + 1:]
+
+    for m in re.finditer(r"\[", rest):                                                  # (d)
+        if rest[m.start() + 1:m.start() + 2] == "[" or rest[m.start() - 1:m.start()] == "[":
             continue
-        if w in defined or defined_in(clean, w, span):
-            out.append(w)
-    if re.search(r"\boperator\b", elsewhere) and "operator" not in out:
-        out.append("operator")
+        before = rest[:m.start()].rstrip()
+        if before and (before[-1].isalnum() or before[-1] in "_)]"):
+            continue
+        out.append(f"a lambda (line {line(m.start())})")
+        break
+
+    def statement(s: str, at: int) -> None:
+        """A brace-less file-scope declaration ending in `;` (or the file)."""
+        if not s.strip():
+            return
+        if re.match(r"\s*(?:using|typedef|static_assert|namespace)\b", s):
+            return
+        if re.match(r"\s*(?:template\s*<[^;]*>\s*)?(?:struct|class|union|enum)\b[^(]*$", s):
+            return                                                                       # a forward declaration
+        decl = s
+        depth = 0
+        for k, c in enumerate(s):
+            depth += {"(": 1, ")": -1, "[": 1, "]": -1, "<": 1, ">": -1}.get(c, 0)
+            if c == "=" and depth <= 0:
+                decl = s[:k]
+                break
+        if re.search(r"\boperator\b", decl) or not _declaration_shape(decl, function=False):
+            out.append(f"an unrecognised file-scope form (line {line(at)})")             # (e)
+
+    def scope(i: int, end: int) -> None:
+        """Read the file-scope text rest[i:end]: namespace and extern "C" blocks are read as file scope."""
+        start = i
+        continuing = False          # after a class or initializer block, until the `;` that ends the declaration
+        while i < end:
+            c = rest[i]
+            if c == ";":
+                if not continuing:
+                    statement(rest[start:i], start)
+                continuing, start = False, i + 1
+            elif c == "}":
+                out.append(f"an unbalanced brace (line {line(i)})")
+                start = i + 1
+            elif c == "{":
+                close = _balanced_end(rest, i, "{", "}")
+                head = rest[start:i]
+                h = _strip_decl_noise(head)
+                if continuing:
+                    out.append(f"a block after a declaration (line {line(i)})")
+                elif re.fullmatch(r"\s*(?:inline\s+)?namespace(?:\s+[\w:]+)?\s*", h) or \
+                        re.fullmatch(r"\s*extern\s*", h):
+                    scope(i + 1, close - 1)
+                elif (k := re.fullmatch(r"\s*(?:typedef\s+)?(?:template\s*)?(struct|class|union|enum)\b"
+                                        r"(?:\s+(?:class|struct))?(?:\s+\w+)?(?:\s+final)?\s*(?::[^(]*)?", h)):
+                    body = rest[i + 1:close - 1]
+                    if k.group(1) != "enum" and re.search(r"[(~]|\boperator\b", body):
+                        out.append(f"a {k.group(1)} with a member function (line {line(i)})")   # (c)
+                    elif k.group(1) == "enum" and "(" in body:
+                        out.append(f"an unrecognised enum (line {line(i)})")
+                    continuing = True
+                elif re.search(r"=\s*$", head) and not re.search(r"\boperator\b", head) and \
+                        _declaration_shape(head[:head.rindex("=")], function=False):
+                    continuing = True                     # the initializer of a data definition
+                else:
+                    out.append(f"a function body (line {line(i)})")                     # (a)
+                i = start = close
+                continue
+            i += 1
+        if not continuing:
+            statement(rest[start:end], start)
+
+    scope(0, len(rest))
     return out
 
 

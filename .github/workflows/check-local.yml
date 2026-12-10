@@ -298,6 +298,11 @@ jobs:
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
       (needs.changes.result != 'success' || needs.changes.outputs.decomp == 'true')
     runs-on: self-hosted
+    # actions: read, for this job only: the verdicts step below looks up the full re-judge run of the pull request's
+    # head commit (tools/equiv_audit.py over_cap_accepted()) when the pull request is past the cap and labelled.
+    permissions:
+      contents: read
+      actions: read
     # (the check itself takes minutes to an hour or so; the verdicts step below up to its own 210, its worst case)
     timeout-minutes: 390
     steps:
@@ -430,7 +435,10 @@ jobs:
       # rows this pull request adds or changes and those whose digest format or evidence columns alone changed but
       # whose restamp it cannot verify on the code; more than 12 of them fails the step: a full re-judge by hand is
       # required, after which a maintainer labels the pull request equiv-full-rejudge-read (docs/maintaining.md,
-      # "The nightly re-judge"). Then `run` judges them, and the 4 unchanged rows sampled when a proof tool changed;
+      # "The nightly re-judge"). The label counts only with a workflow_dispatch run of this workflow on exactly the
+      # pull request's head commit that succeeded with its `re-judge verdicts` job succeeding (not skipped), which
+      # pr-rows looks up with the gh CLI (GH_TOKEN, actions: read above); a push after the label fails the step
+      # again until a new full re-judge of the new head passes. Then `run` judges them, and the 4 unchanged rows sampled when a proof tool changed;
       # a fresh verdict worse than the committed one fails the check. The worst case, which must fit the step's
       # timeout: 16 rows, each stopped at 240 s in pass 1 (--budget 40: the cross-check stops at 200 s, before) and
       # 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the marked sources (about 10 minutes).
@@ -446,6 +454,9 @@ jobs:
           FORMATS: ${{ needs.changes.outputs.equiv_formats }}
           SAMPLE: ${{ needs.changes.outputs.equiv_sample }}
           ACCEPTED: ${{ needs.changes.outputs.equiv_accepted }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           if ($env:CHANGES -ne 'success') {
@@ -457,8 +468,8 @@ jobs:
           $env:ROWS -split ' ' | Where-Object { $_ } | Set-Content -Encoding ascii 'build\equiv-ci\changed.txt'
           $env:FORMATS -split ' ' | Where-Object { $_ } | ForEach-Object { $_ -replace '=', ' ' } | Set-Content -Encoding ascii 'build\equiv-ci\formats.txt'
           $env:SAMPLE -split ' ' | Where-Object { $_ } | Set-Content -Encoding ascii 'build\equiv-ci\sample.txt'
-          $accept = if ($env:ACCEPTED -eq 'true') { @('--over-cap-accepted') } else { @() }
-          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' @accept
+          $accept = if ($env:ACCEPTED -eq 'true') { @('--over-cap-label') } else { @() }
+          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --head $env:PR_HEAD --repo $env:REPO @accept
           if ($LASTEXITCODE -ne 0) {
             Write-Output "::error::more verdict rows changed than a pull request's check judges: a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
             exit 1

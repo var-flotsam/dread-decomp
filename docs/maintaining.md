@@ -271,8 +271,9 @@ on by its own repository variable, and a full pass by hand:
 
 - **On a pull request** (`SELF_HOSTED_EQUIV_PR` = `true`; the check job's last step but one): the claim rows the
   pull request adds or changes against its merge base (`equiv_audit.py changed`, then `pr-rows`). A row whose
-  verdict, rules and detail are unchanged and whose digest format or `proof`/`crosscheck` columns alone changed is
-  not counted when `pr-rows` verifies, on the code `src/` compiles to, that its old digest is an older format's
+  verdict, rules and detail are unchanged and whose digest format alone changed (its `proof` and `crosscheck`
+  columns may be filled where the old row had both empty, the one-time fill of 2026-12-10; a changed proof or
+  cross-check is a changed row: `format_only()`) is not counted when `pr-rows` verifies, on the code `src/` compiles to, that its old digest is an older format's
   digest of that code and its new digest today's (`restamp_verified()`); otherwise it counts as changed. When it
   also changes a proof tool (`EQUIV_TOOLS` in the workflow: `equiv_test.py`, `abi_facts.py`, `pcode_emu.py`,
   `renaming.py`, `symbolic.py` and the modules that feed them), 4 more of the claim rows it did not change, a
@@ -282,12 +283,19 @@ on by its own repository variable, and a full pass by hand:
 - **Past the cap** (more than 12 changed rows, as after a change of `RULES` or a new digest format that cannot be
   verified), the step fails: it does not sample. The way through: run the workflow by hand on the pull request's
   branch with `rejudge` ticked (below). The pull request must carry the rows as that run left them: the run judges
-  the committed rows and passes only if each fresh verdict is at least as good. A maintainer reads that run (its
-  `DISAGREES` and `not reproduced` lines, and that it ran on the pull request's head commit), then adds the label
-  `equiv-full-rejudge-read` to the pull request and edits its description (an `edited` event runs the check again
-  with the label; re-running a job alone does not see a new label). With the label the step still judges a fixed
-  sample of 12 of the changed rows, and merging is the maintainer's call after reading the dispatch run. A push
-  after the dispatch run needs another one.
+  the committed rows and passes only if each fresh verdict is at least as good. A maintainer reads that run, then
+  adds the label `equiv-full-rejudge-read` to the pull request and edits its description (an `edited` event runs
+  the check again with the label; re-running a job alone does not see a new label).
+  **What the step checks** (`equiv_audit.py`, `over_cap_accepted()`, looked up with the gh CLI under the job's
+  `actions: read`): the label is on the pull request, and a `workflow_dispatch` run of `check-local.yml` on exactly
+  the pull request's head commit concluded `success` with its `re-judge verdicts` job concluded `success` (not
+  skipped, as it is when `rejudge` was not ticked). A push after the label changes the head, so the step fails
+  again until a full re-judge of the new head passes. If the runner cannot reach the gh CLI, nothing is accepted.
+  **What the maintainer must still read** before labelling, since the step cannot: the run's log, that pass 1
+  judged every claim (its claim count is the table's) and that its `DISAGREES` count is 0 and every
+  `not reproduced` row came back in pass 2; and the pull request's diff of `.github/workflows/check-local.yml` and
+  `tools/equiv_audit.py`, because a dispatch run executes the branch's own copies, which could judge less. With the
+  label the step still judges a fixed sample of 12 of the changed rows, and merging is the maintainer's call.
 - **Nightly** (`SELF_HOSTED_EQUIV_NIGHTLY` = `true`; job `rejudge`, after the 02:17 UTC check): one part in seven of
   the claim rows, by the sha256 of the address and the day (`equiv_audit.py run --rotate 7`), so every row is
   judged once a week. The owner kept this half off on 2026-12-09.
@@ -329,7 +337,9 @@ leaves the latter.
 `CACHE_VERSION`) and `build\port\pcode_cache.pickle`, from this clone into the runner's checkout
 (`_work\dread-decomp\dread-decomp\build\port\`; copies, not junctions, since a run adds words to the P-code cache;
 copy the facts again when `CACHE_VERSION` is raised). Ghidra
-must be installed for words the cache lacks (`tools/ghidra/pcode.py`). `equiv_audit.py` names any missing input
+must be installed for words the cache lacks (`tools/ghidra/pcode.py`), and the gh CLI must be on the runner's
+`PATH` for the pull-request half's over-cap lookup (without it a labelled pull request past the cap still fails,
+which is safe). `equiv_audit.py` names any missing input
 and fails before it judges anything. Then set the variable for the half wanted (Settings > Secrets and variables >
 Actions > Variables) and watch the next pull request's check finish (or, for the nightly half, the next night's).
 

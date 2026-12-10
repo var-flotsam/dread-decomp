@@ -9,8 +9,10 @@ it in two halves, each switched on by its own repository variable (the second re
     more of the claims it did not change, by a seed (its merge base and number), so that a tool change is tried on
     rows it did not touch without judging the whole table inside a pull request's check. Past CAP changed rows it
     fails closed (pr-rows): a full re-judge by hand is required, and a maintainer who has read it labels the pull
-    request OVER_CAP_LABEL. A row whose digest format or evidence columns alone changed counts as changed unless
-    pr-rows verifies on the code that the old digest is an older format's digest of it (restamp_verified());
+    request OVER_CAP_LABEL (over_cap_accepted(): only with a successful full re-judge of the pull request's head).
+    A row whose digest format alone changed (format_only(): its empty evidence columns may be filled, once; a
+    changed proof or cross-check is a change) counts as changed unless pr-rows verifies on the code that the old
+    digest is an older format's digest of it (restamp_verified());
     each function is stopped at PR_LIMIT seconds (--limit), so the worst case fits the job (CAP's comment);
   - nightly (SELF_HOSTED_EQUIV_NIGHTLY): one part in ROTATION of the claims, by the sha256 of the address and the
     day (rotation()), so every row is judged once a week at a seventh of a full pass's cost.
@@ -36,7 +38,8 @@ details may quote values the emulator saw, goes to files under --work (build/, n
   changed    the claim rows a pull request adds or changes (BASE and HEAD tables), the format-only ones apart; with
              --tools-changed, --sample of the unchanged claims, seeded by --seed (no game files)
   pr-rows    the rows a pull request's check judges: the changed ones and the format-only ones not verified,
-             exit 1 past --cap (unless --over-cap-accepted), and the sample (builds src/)
+             exit 1 past --cap (unless --over-cap-label and a successful full re-judge of --head, found by the gh
+             CLI in --repo: over_cap_accepted()), and the sample (builds src/)
   compare    fresh verdicts (equiv_test.py --json files or their .jsonl companions) against the table
   run        pass 1 (sequential --shard parts, one equiv_test.py process at a time), compare, pass 2 with twice the
              budget for the rows not reproduced, the final comparison; exit 1 on a disagreement
@@ -57,6 +60,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -175,17 +179,21 @@ def report(findings: list[Finding], title: str) -> int:
 
 
 FORMAT_ONLY = ("digest", "proof", "crosscheck")   # the columns a format-only change of a row may touch
+EVIDENCE = ("proof", "crosscheck")                 # of them, those a format-only change may only fill
 
 
 def format_only(b: dict | None, h: dict) -> bool:
-    """Whether row `h` differs from its base `b` only in the format of its digest (another "aN:" prefix) and in the
-    evidence columns `proof` and `crosscheck` (filled since 2026-12-10): verdict, rules, detail and every other
-    column alike. Such a row is not counted as changed for the cap only once `restamped` has verified, on the code
-    src/ compiles to, that the base digest is an older format's digest of the code the head digest is of; until
-    then (and when that fails) it is judged like a changed row."""
+    """Whether row `h` differs from its base `b` only in the format of its digest (another "aN:" prefix) and, once,
+    in the evidence columns `proof` and `crosscheck`: the one-time fill of 2026-12-10, where the base row has both
+    empty; verdict, rules, detail and every other column alike. A changed proof or cross-check of a row that had
+    either is a changed row (the review of #1163). Such a row is not counted as changed for the cap only once
+    restamp_verified() has verified, on the code src/ compiles to, that the base digest is an older format's digest
+    of the code the head digest is of; until then (and when that fails) it is judged like a changed row."""
     if b is None or b.get("verdict") != h.get("verdict"):
         return False
     if any(b.get(k, "") != h.get(k, "") for k in set(b) | set(h) if k not in FORMAT_ONLY):
+        return False
+    if any(b.get(k, "") for k in EVIDENCE) and any(b.get(k, "") != h.get(k, "") for k in EVIDENCE):
         return False
     bd, hd = b.get("digest", ""), h.get("digest", "")
     return bd == hd or bd.split(":", 1)[0] != hd.split(":", 1)[0]
@@ -206,13 +214,55 @@ def over_cap_sample(rows: list[int], cap: int = CAP) -> list[int]:
 
 
 OVER_CAP_LABEL = "equiv-full-rejudge-read"   # docs/maintaining.md, "The nightly re-judge": past the cap
+WORKFLOW = "check-local.yml"                 # the workflow whose dispatch run with `rejudge` is the full re-judge
+REJUDGE_JOB = "re-judge verdicts"            # its job that judges every claim (the `name:` of `rejudge`)
+
+
+def over_cap_accepted(head: str, labelled: bool, runs: list[dict]) -> tuple[bool, str]:
+    """Whether a pull request past the cap may pass, and why (the review of #1163: the label alone is tied to no
+    commit). Only when the label OVER_CAP_LABEL is on it AND `runs` (dispatch_runs()) holds a workflow_dispatch run
+    of WORKFLOW that concluded `success` on exactly `head`, the pull request's head commit, whose REJUDGE_JOB job
+    concluded `success` (not skipped: a dispatch without `rejudge` ticked skips it). A push after the label changes
+    the head, so the check fails again until a full re-judge of the new head passes. What the run judged is still
+    the maintainer's to read (docs/maintaining.md)."""
+    if not labelled:
+        return False, f"the pull request has no label {OVER_CAP_LABEL}"
+    if not re.fullmatch(r"[0-9a-f]{40}", head or ""):
+        return False, f"no head commit to tie the label to ({head!r})"
+    for r in runs:
+        if r.get("headSha") != head or r.get("event") != "workflow_dispatch" or r.get("conclusion") != "success":
+            continue
+        if any(j.get("name") == REJUDGE_JOB and j.get("conclusion") == "success" for j in r.get("jobs") or ()):
+            return True, f"run {r.get('databaseId')} re-judged every claim on {head[:12]} and passed"
+    return False, (f"no successful workflow_dispatch run of {WORKFLOW} on {head[:12]} whose job {REJUDGE_JOB!r} "
+                   "passed (dispatch it with `rejudge` ticked on this exact commit)")
+
+
+def dispatch_runs(repo: str, head: str) -> list[dict]:
+    """The successful workflow_dispatch runs of WORKFLOW on commit `head` of `repo`, each with its `jobs`, by the gh
+    CLI (GH_TOKEN with actions: read). Any failure gives none, so over_cap_accepted() refuses."""
+    def gh(*args: str) -> object:
+        out = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
+        if out.returncode:
+            raise RuntimeError(out.stderr.strip()[:200])
+        return json.loads(out.stdout or "null")
+    try:
+        runs = gh("run", "list", "--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch",
+                  "--commit", head, "--status", "success", "--limit", "20",
+                  "--json", "databaseId,headSha,event,conclusion") or []
+        for r in runs:
+            r["jobs"] = (gh("run", "view", str(r["databaseId"]), "--repo", repo, "--json", "jobs") or {}).get("jobs", [])
+        return runs
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+        print(f"equiv_audit: the dispatch runs could not be read ({e}): none counted")
+        return []
 
 
 def over_cap_message(n: int, cap: int = CAP) -> str:
     return (f"equiv_audit: {n} claim rows added or changed, more than the {cap} a pull request's check judges: a full "
-            f"re-judge is required. Run the workflow by hand on this branch with `rejudge` ticked; when it passes, "
-            f"a maintainer who has read that run adds the label {OVER_CAP_LABEL} and runs this check again "
-            "(docs/maintaining.md, \"The nightly re-judge\").")
+            f"re-judge is required. Run the workflow ({WORKFLOW}) by hand on this branch's head commit with `rejudge` "
+            f"ticked; when it passes, a maintainer who has read that run adds the label {OVER_CAP_LABEL} and runs this "
+            "check again; a later push needs a new run (docs/maintaining.md, \"The nightly re-judge\").")
 
 
 def restamp_verified(version: str, pairs: dict[int, str], head: dict[int, dict]) -> set[int]:
@@ -382,9 +432,11 @@ def main() -> int:
     p.add_argument("--formats", type=Path, help="`changed --formats-out`: verified by restamp_verified()")
     p.add_argument("--sample", type=Path, help="`changed --sample-out`")
     p.add_argument("--cap", type=int, default=CAP)
-    p.add_argument("--over-cap-accepted", action="store_true",
-                   help=f"the pull request has the label {OVER_CAP_LABEL}: past the cap, judge a fixed sample of "
-                        "--cap rows instead of failing")
+    p.add_argument("--over-cap-label", action="store_true",
+                   help=f"the pull request has the label {OVER_CAP_LABEL}: past the cap, with a successful full "
+                        "re-judge of --head (over_cap_accepted()), judge a fixed sample of --cap rows instead of failing")
+    p.add_argument("--head", default="", help="the pull request's head commit (the full re-judge must be of it)")
+    p.add_argument("--repo", default="", help="OWNER/NAME, where dispatch_runs() looks for that run")
     p.add_argument("--out", type=Path, required=True, help="the rows to judge, one per line")
     m = sub.add_parser("compare", help="fresh verdicts against the table")
     m.add_argument("--json", type=Path, nargs="+", required=True, help="equiv_test.py --json files (or .jsonl)")
@@ -411,8 +463,8 @@ def main() -> int:
         if args.tools_changed and not args.seed:
             ap.error("--tools-changed needs --seed")
         rows, formats = changed(base, head)
-        print(f"equiv_audit: {len(rows)} claim rows added or changed, and {len(formats)} whose digest format or "
-              "evidence columns alone changed (counted as changed unless pr-rows verifies the restamp)")
+        print(f"equiv_audit: {len(rows)} claim rows added or changed, and {len(formats)} whose digest format alone "
+              "changed, empty evidence columns perhaps filled (counted as changed unless pr-rows verifies the restamp)")
         more = unchanged_sample(head, base, args.sample, args.seed) if args.tools_changed else []
         if more:
             print(f"equiv_audit: a proof tool changed: {len(more)} unchanged claim rows sampled as well")
@@ -440,12 +492,14 @@ def main() -> int:
               f"{len(unverified)} counted as changed")
         rows |= unverified
         if len(rows) > args.cap:
-            if not args.over_cap_accepted:
+            runs = dispatch_runs(args.repo, args.head) if args.over_cap_label and args.repo else []
+            ok, why = over_cap_accepted(args.head, args.over_cap_label, runs)
+            if not ok:
                 print(over_cap_message(len(rows), args.cap))
+                print(f"equiv_audit: not accepted: {why}")
                 return 1
             print(f"equiv_audit: {len(rows)} claim rows changed, past the cap of {args.cap}; the label "
-                  f"{OVER_CAP_LABEL} says a maintainer read a full re-judge of them: judging a fixed sample of "
-                  f"{args.cap} here")
+                  f"{OVER_CAP_LABEL} and {why}: judging a fixed sample of {args.cap} here")
             rows = set(over_cap_sample(sorted(rows), args.cap))
         sample = read_addresses([f"@{args.sample}"]) if args.sample and args.sample.is_file() else set()
         write_addresses(args.out, sorted(rows | sample))

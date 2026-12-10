@@ -135,10 +135,10 @@ class SmallBody(unittest.TestCase):
 
     def test_a_small_body_that_calls_a_helper_of_its_file_needs_the_full_count(self):
         for n in (2, 3):
-            g = gate(n, ["Assign"])
+            g = gate(n, ["a function body (line 2)"])
             self.assertFalse(g.small_body())
-            self.assertIn("no small-body exception, as it uses Assign", g.refusal())
-        self.assertIsNone(gate(equiv_test.MIN_REJECTED, ["Assign"]).refusal())   # (the full count still suffices)
+            self.assertIn("no small-body exception, as its own file has a function body (line 2)", g.refusal())
+        self.assertIsNone(gate(equiv_test.MIN_REJECTED, ["a function body (line 2)"]).refusal())   # (full count)
 
     def test_the_exception_is_no_wider_than_before(self):
         self.assertFalse(gate(1).small_body())                                   # below MIN_REJECTED_SMALL
@@ -146,35 +146,75 @@ class SmallBody(unittest.TestCase):
         self.assertFalse(equiv_test.Gate(where="a", made=9, tried=2, rejected=2, exhausted=False).small_body())
 
     def span(self, text, name):
-        start = text.index("{", text.index(f"void {name}(")) + 1
+        start = text.index("{", text.index(f" {name}(")) + 1
         depth, i = 1, start
         while depth:
             depth += {"{": 1, "}": -1}.get(text[i], 0)
             i += 1
         return start, i - 1
 
-    def test_own_file_helpers_finds_a_function_the_file_defines(self):
+    def test_own_file_helpers_says_what_the_file_holds(self):
         text = ("struct R { int a; void Set(int v) { a = v; } };\n"
                 "static inline void Assign(R* s, const R* o) { s->a = o->a; }\n"
+                "#define TWICE(x) ((x) * 2)\n"
                 "void Other(R* s);\n"
                 "void fn_7100000100(R* s, const R* o) {\n"
-                "    Assign(s, o);  // not Fake(s)\n"
-                "    Other(s);\n"
-                "    s->Set(\"Quoted(\"[0]);\n"
-                "    if (s) fn_7100000100(s, o);\n"
+                "    Assign(s, o);\n"
                 "}\n")
         got = equiv_test.own_file_helpers(text, self.span(text, "fn_7100000100"))
-        self.assertEqual(got, ["R", "Assign", "Set"])   # not a declaration only, a comment, a literal or itself
+        self.assertEqual(got, ["the macro TWICE (line 3)", "a struct with a member function (line 1)",
+                               "a function body (line 2)"])
 
-    def test_a_body_with_no_helper_of_its_file(self):
-        text = ("#include \"a.h\"\nstruct Fwd;\nvoid Other(int*);\n// Helper(p) { }\n"
-                "void fn_7100000100(int* p, Fwd* f) {\n    Other(p);\n    *p = 1 + *p;\n}\n")
-        self.assertEqual(equiv_test.own_file_helpers(text, self.span(text, "fn_7100000100")), [])
-        self.assertFalse(equiv_test.defined_in(text, "Other"))
-        self.assertTrue(equiv_test.defined_in(text, "fn_7100000100"))
+    # Files that hold only this function and data: the exception stands.
+    CLEAN = {
+        "declarations only": ("#include \"a.h\"\nstruct Fwd;\nvoid Other(int*);\n// Helper(p) { }\n"
+                              "extern \"C\" int Ext(int);\n",
+                              "void fn_7100000100(int* p, Fwd* f) {\n    Other(p);\n    *p = 1 + *p;\n}"),
+        "tables and constants": ("#define COUNT 4\nnamespace {\nconst int kT[COUNT] = {1, 2, 3, 4};\n"
+                                 "struct Pair { int a; int b; };\nconstexpr Pair kP[] = {{1, 2}, {3, 4}};\n}\n"
+                                 "static int (*const kFn)(int) = &Ext;\n",
+                                 "int fn_7100000100(int a) { return kT[a & 3] + kP[a & 1].b; }"),
+        "plain structs and an alias": ("typedef struct { int a; } A;\nstruct S { int a; A b[2]; };\n"
+                                       "using T = S;\nenum class E : int { X = 1, Y };\n#if 0\nint G(int);\n#endif\n",
+                                       "int fn_7100000100(const T* s) { return s->a + s->b[1].a; }"),
+    }
 
-    # The review of #1163's probe: each of these runs code of its own file and must not get the exception.
+    def test_a_file_of_only_this_function_and_data_keeps_the_exception(self):
+        for k, (pre, fn) in self.CLEAN.items():
+            text = pre + fn + "\n"
+            self.assertEqual(equiv_test.own_file_helpers(text, self.span(text, "fn_7100000100")), [], k)
+
+    # The reviews of #1163's probes: each of these may run code of its own file and must not get the exception.
     MISSES = {
+        "macro-defined function": ("#define DEFINE_HELPER(name) static inline int name(int x){ return x*3+1; }\n"
+                                   "DEFINE_HELPER(H)\n", "int fn_7100000100(int a){ return H(a); }"),
+        "macro-defined function, separated": ("#define DEFINE_HELPER(name) static inline int name(int x){ return x; }\n"
+                                              "DEFINE_HELPER(H)\nint other;\n",
+                                              "int fn_7100000100(int a){ return H(a); }"),
+        "macro-defined destructor": ("#define DECL(n) struct n { int* p; ~n(){ *p = 3; } };\nDECL(S)\nS Make(int* q);\n",
+                                     "void fn_7100000100(int* q){ auto s = Make(q); }"),
+        "a macro invocation alone": ("HELPERS_FROM_A_HEADER(H)\n", "int fn_7100000100(int a){ return H(a); }"),
+        "+lambda": ("static const auto H = +[](int x) { return x*3+1; };\n",
+                    "int fn_7100000100(int a){ return H(a); }"),
+        "lambda in a wrapper": ("template<class T> struct Fn;\nstatic Fn<int(int)> H = [](int x) { return x*3+1; };\n",
+                                "int fn_7100000100(int a){ return H(a); }"),
+        "function pointer": ("static inline int G(int x){ return x*3+1; }\nstatic int (*const H)(int) = &G;\n",
+                             "int fn_7100000100(int a){ return H(a); }"),
+        "function reference": ("static inline int G(int x){ return x*3+1; }\nstatic int (&H)(int) = G;\n",
+                               "int fn_7100000100(int a){ return H(a); }"),
+        "unnamed type's destructor": ("struct S { int* p; ~S(){ *p = 3; } };\nS Make(int* q);\n",
+                                      "void fn_7100000100(int* q){ auto s = Make(q); }"),
+        "unnamed type's member": ("struct S { int a; int Get() const { return a*3; } };\nconst S* Find(int);\n",
+                                  "int fn_7100000100(int k){ return Find(k)->Get(); }"),
+        "unnamed namespace": ("namespace { int H(int x){ return x*3+1; } }\n", "int fn_7100000100(int a){ return H(a); }"),
+        "using-declaration": ("namespace n { int H(int x){ return x*3+1; } }\nusing n::H;\n",
+                              "int fn_7100000100(int a){ return H(a); }"),
+        "trailing return": ("static inline auto H(int x) -> int { return x*3+1; }\n",
+                            "int fn_7100000100(int a){ return H(a); }"),
+        "member initializer": ("struct S { int a = Init(); static int Init(); };\nint S::Init(){ return 3; }\n",
+                               "void fn_7100000100(void* p){ new (p) S(); }"),
+        "inside a conditional": ("#if 0\nstatic inline int H(int x){ return x; }\n#endif\n",
+                                 "int fn_7100000100(int a){ return a; }"),
         "plain": ("static inline int H(int x){ return x*3+1; }\n", "int fn_7100000100(int a){ return H(a); }"),
         "template call": ("template <class T> static inline T H(T x){ return x*3+1; }\n",
                           "int fn_7100000100(int a){ return H<int>(a); }"),
@@ -200,7 +240,6 @@ class SmallBody(unittest.TestCase):
                           "int fn_7100000100(const S* s){ return *s; }"),
         "template class member": ("template<class T> struct S { T a; T Get() const { return a*3; } };\n",
                                   "int fn_7100000100(const S<int>* s){ return s->Get(); }"),
-        "alias": ("struct S { int a; };\nusing T = S;\n", "int fn_7100000100(const T* s){ return s->a; }"),
         "after the body": ("struct S;\nint Get(const S* s);\n",
                            "int fn_7100000100(const S* s){ return Get(s); }\nint Get(const S* s) { return 3; }"),
     }
@@ -220,7 +259,8 @@ class SmallBody(unittest.TestCase):
         text = ("template <int N> static void SetX(float* p, float v);\n"
                 "template <> void SetX<0>(float* p, float v) { p[0] = v; }\n"
                 "void fn_71011cc65c(float* p, float v) { SetX<0>(p, v); }\n")
-        self.assertEqual(equiv_test.own_file_helpers(text, self.span(text, "fn_71011cc65c")), ["SetX"])
+        self.assertEqual(equiv_test.own_file_helpers(text, self.span(text, "fn_71011cc65c")),
+                         ["a function body (line 2)"])
 
 
 class Carry(unittest.TestCase):
@@ -411,7 +451,28 @@ class PullRequestRows(unittest.TestCase):
         head = {1: dict(b, digest="a3:y"), 2: dict(base[2], detail="new")}
         self.assertEqual(equiv_audit.changed(base, head), ([2], [1]))
 
-    def pr_rows(self, changed, formats=None, verified=(), accepted=False, sample=()):
+    HEAD = "0123456789abcdef0123456789abcdef01234567"
+
+    def run_of(self, head=HEAD, conclusion="success", event="workflow_dispatch", job="success"):
+        return {"databaseId": 7, "headSha": head, "event": event, "conclusion": conclusion,
+                "jobs": [{"name": "check", "conclusion": "success"},
+                         {"name": equiv_audit.REJUDGE_JOB, "conclusion": job}]}
+
+    def test_the_label_counts_only_with_a_full_re_judge_of_the_head(self):
+        ok = equiv_audit.over_cap_accepted
+        self.assertTrue(ok(self.HEAD, True, [self.run_of()])[0])
+        self.assertFalse(ok(self.HEAD, False, [self.run_of()])[0])                    # (no label)
+        self.assertFalse(ok(self.HEAD, True, [])[0])                                  # (no run)
+        other = "f" * 40
+        self.assertFalse(ok(other, True, [self.run_of()])[0])                         # (a push after the label)
+        self.assertFalse(ok(self.HEAD, True, [self.run_of(job="skipped")])[0])        # (`rejudge` not ticked)
+        self.assertFalse(ok(self.HEAD, True, [self.run_of(job="failure")])[0])
+        self.assertFalse(ok(self.HEAD, True, [self.run_of(conclusion="failure")])[0])
+        self.assertFalse(ok(self.HEAD, True, [self.run_of(event="pull_request")])[0])
+        self.assertFalse(ok(self.HEAD, True, [dict(self.run_of(), jobs=None)])[0])
+        self.assertFalse(ok("", True, [self.run_of(head="")])[0])                    # (no head to tie it to)
+
+    def pr_rows(self, changed, formats=None, verified=(), accepted=False, sample=(), runs=None):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             table = t / "eq.csv"
@@ -421,9 +482,12 @@ class PullRequestRows(unittest.TestCase):
             equiv_audit.write_addresses(t / "sample.txt", list(sample))
             argv = ["equiv_audit.py", "pr-rows", "--version", "2.1.0", "--table", str(table), "--rows",
                     str(t / "rows.txt"), "--formats", str(t / "formats.txt"), "--sample", str(t / "sample.txt"),
-                    "--out", str(t / "out.txt")] + (["--over-cap-accepted"] if accepted else [])
+                    "--out", str(t / "out.txt"), "--head", self.HEAD, "--repo", "o/r"] + \
+                (["--over-cap-label"] if accepted else [])
+            runs = [self.run_of()] if runs is None else runs
             with mock.patch("sys.argv", argv), mock.patch("builtins.print") as out, \
-                    mock.patch.object(equiv_audit, "restamp_verified", lambda v, pairs, head: set(verified)):
+                    mock.patch.object(equiv_audit, "restamp_verified", lambda v, pairs, head: set(verified)), \
+                    mock.patch.object(equiv_audit, "dispatch_runs", lambda repo, head: runs):
                 rc = equiv_audit.main()
             got = sorted(equiv_audit.read_addresses([f"@{t / 'out.txt'}"])) if (t / "out.txt").is_file() else None
         return rc, got, " ".join(str(c[0][0]) for c in out.call_args_list if c[0])
@@ -441,6 +505,35 @@ class PullRequestRows(unittest.TestCase):
     def test_with_the_label_past_the_cap_a_fixed_sample_is_still_judged(self):
         rc, got, _ = self.pr_rows(list(range(1, 30)), accepted=True)
         self.assertEqual((rc, len(got)), (0, equiv_audit.CAP))
+
+    def test_with_the_label_but_no_re_judge_of_the_head_it_still_fails(self):
+        rc, got, said = self.pr_rows(list(range(1, 30)), accepted=True, runs=[self.run_of(head="e" * 40)])
+        self.assertEqual((rc, got), (1, None))
+        self.assertIn("not accepted", said)
+        rc, _, _ = self.pr_rows(list(range(1, 30)), accepted=True, runs=[self.run_of(job="skipped")])
+        self.assertEqual(rc, 1)
+
+    def test_the_workflow_ties_the_label_to_the_head(self):
+        text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
+            encoding="utf-8")
+        check = text[text.index("\n  check:"):text.index("\n  rejudge:")]
+        self.assertIn("actions: read", check)
+        self.assertNotIn("actions: read", text[:text.index("\n  check:")])          # (this job only)
+        self.assertIn("--head $env:PR_HEAD --repo $env:REPO", check)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", check)
+        self.assertNotIn("--over-cap-accepted", text)
+        self.assertIn(f"name: {equiv_audit.REJUDGE_JOB}", text)
+
+    def test_format_only_counts_a_changed_proof_or_cross_check(self):
+        b = dict(claim(1, digest="a2:x"), proof="walk", crosscheck="pass")
+        self.assertTrue(equiv_audit.format_only(b, dict(b, digest="a3:y")))         # (the restamp alone)
+        self.assertFalse(equiv_audit.format_only(b, dict(b, digest="a3:y", crosscheck="not completed (time)")))
+        self.assertFalse(equiv_audit.format_only(b, dict(b, digest="a3:y", proof="symbolic")))
+        self.assertFalse(equiv_audit.format_only(b, dict(b, proof="", crosscheck="")))
+        half = dict(b, crosscheck="")
+        self.assertFalse(equiv_audit.format_only(half, dict(half, crosscheck="pass")))   # (only both empty)
+        empty = dict(b, proof="", crosscheck="")
+        self.assertTrue(equiv_audit.format_only(empty, dict(b, digest="a3:y")))     # (the one-time fill)
 
     def test_an_unverified_restamp_counts_as_changed(self):
         rc, got, _ = self.pr_rows([1, 2], formats=list(range(10, 30)), verified=range(10, 30))
