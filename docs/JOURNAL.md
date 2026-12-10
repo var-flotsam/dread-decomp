@@ -350,7 +350,475 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through 40c45e29e94c66acabc0cef0ecf6ec8e447f8da6 -->
+<!-- journal_sync: through f115d26de4751eb89e324460c7ea6fcc7acb777a -->
+
+**What "checked" proves: one tag one function, GOT bounds, memory kinds, static values; jump-table bound fixes (#1161, 2026-12-10).**
+
+Step 3 of the second review's plan: R2-14 (a reference counted as checked could name something the original does not have) and the matching half of R2-16 (a static's initial value was compared by nothing). It also fixes two leftovers of #1158 in `AbiFacts.checked`. The emulator half of R2-16 is left for step 4.
+
+This pull request changes tools, their tests, one data file (`data/got_bounds.csv`, addresses only) and one workflow line. No `src/`, `drafts/` or generated file changes, and no function changes status.
+
+### R2-14: what a checked reference proves
+
+**Tags: one tag, one function** (`check.py`: `tag_conflicts`, `tag_names`; `asmdiff.symbol_match`, `tagged_by_name`)
+- A symbol reaches an address *through a tag* when that address does not come from the function's own last name being exactly `fn_<addr>`. That covers:
+  - a tag identifier `<Tag>_fn_<addr>` in a scope or template argument;
+  - an identifier that is exactly `fn_<addr>` but is not the function's own last name: a scope `fn_X::foo()`, or a lambda or local class inside `fn_X`. The demangled last name decides (`asmdiff.own_last_name`).
+- The check collects every such symbol, defined or named by a mapped function's relocations, together with every other definition mapped to the same address. Per address they must be one function, compared by full demangled name, so a constructor's C1 and C2 fold into one.
+- One exception, for references only: an `fn_<addr>` that is a template argument's value (`UnkMapIter<120u, &fn_X(void*)>::Advance()`, a pointer to fn_X) is no tag. Such a reference never resolves to X: the resolver maps a referenced symbol by its whole name, never by `symbol_match`. A *definition* of such a symbol is still a tag, since `diff_functions` maps it to X. Five such references exist today; without this exception they were the only new `TAG` lines.
+- A second name prints `TAG <addr> <names>` and fails the run. The identification samples are left out, as for `DUPLICATE`.
+- `_ZT` symbols are left out of the references: a class's tables are objects, and a thunk's mangled name holds the name of the function it adjusts for, so a tag in it names that function, not the thunk.
+- **Measured in report mode first.** One address in the tree breaks the rule outside the samples: 0x71000e872c.
+  - `src/base/reflection/CVariable/CVariable_Init_ovb0136.cpp` calls the descriptor constructor through the tag `UnkRefl_fn_71000e872c`.
+  - `src/reflection/class_descriptors_00.cpp` defines the same constructor under its real name.
+  - So this is one function under two names, not a wrong function. The source cannot easily name `CVariable::refl_Description`, because that type is local to the generated file.
+  - It is recorded in `KNOWN_TAG_SHARES` with that reason, one row, and prints as `TAG-KNOWN`. The row passes only while the names found are exactly the two recorded ones.
+  - The three own-name-plus-tag collisions are all in `src/flag_id` samples.
+  - With the wider tag spelling, no symbol whose exact `fn_<addr>` is not its own last name is defined today, and the run still shows only that one `TAG-KNOWN`.
+- **The plan's 2,723.** That figure is a source-text count: tags that appear as the argument of more than one template (a traits struct plus a function template). At the symbol level every tag address has one template shape, so the rule, which works on symbols, covers what the plan meant.
+- Enforcing the rule therefore demotes nothing and needs no source change.
+- The "symbol the tree defines is resolved by where its definition was compared" half needed no new code:
+  - a reference resolves through a tag only when it is defined in the same object, and then by its compared address;
+  - a reference across objects never resolves through a tag.
+
+**GOT: position decides** (`asmdiff.Original.got_bounds`, `got_cell`, `check_relocs`)
+- `data/got_bounds.csv` records the original's `.got` for 2.1.0: start 0x7101cb9f90, end 0x7101d40a20.
+  - The start comes from the dynamic section: DT_PLTGOT plus the `.got.plt` cells.
+  - The end is one cell past the last cell the code loads as a slot. Every cell before it is loaded by an `adrp` + 64-bit `ldr`, 68,946 slots in all.
+  - The run of relocated cells goes on to 0x7101d46060, with 2,760 more cells that no code loads. Those are data. The file records the run's end too, and a record whose start or run disagrees with the dynamic section stops the run.
+- A GOT reference is read through `got_cell`, which answers only inside those bounds. A cell outside them is a `RELOC ... got` line that says so.
+- The mirror case: a plain reference to an address in the GOT is a `RELOC ... got-direct` line, whether it is a paired `adrp` + lo12, a page-only `adrp` or a low-bits-only lo12. For a paired one the address the original encodes decides; for an unpaired half, the address of ours that it resolves to.
+- `got_slot` keeps answering for any relocated cell. Vtable entries, the PLT and the generators read cells through it, so restricting it would have changed the generators' output.
+- `name_check.py --strict` now lists the targets read through more than one cell (`GOT-SLOTS`), as the plan asked, but **reports them only**. The first run found 5 such targets, and in each case both cells lie inside the original's own GOT: two symbols the linker put at one address each have their own slot. So "one target, one slot" is not true of the original. The bounds are what refuse a pointer variable.
+
+**Strings, constants and our own objects: the same part of the module** (`Original.region`, `asmdiff.REGIONS`, `ObjReloc.home`)
+- The module's segment map tells apart only three parts: the read-only segment, the writable segment's initialized part, and its zero-filled rest. The initialized part holds `.data.rel.ro`, `.got`, `.init_array` and `.data` alike; nothing here tells those apart.
+- The bytes of a string literal or constant-pool entry must lie in the original's read-only segment. The same bytes in the writable segment are a mismatch.
+- An object our object defines, when a reference resolves to it, must lie in the same part of the original:
+  - `.rodata` in the read-only segment, which holds no relocation at all in the original;
+  - `.data.rel.ro` (it is relocated) and `.data` in the writable segment's initialized part;
+  - `.bss` in the zero-filled rest.
+
+**First run**: no violations of the GOT or memory-part rules. The run checked 583,616 references and found 0 mismatches. Every one of the 190,306 GOT references matched code makes reads a cell inside the bounds. The unchecked counts equal the ceiling: 4,494 hand-written and 24,932 generated.
+
+**Documentation**: the `target_resolver` sentence in `check.py` (formerly line 341) now says that a match proves the address, not the name. The stale paragraph of `docs/reference.md` that #1119 left behind now describes:
+- the own statics `check.py` compares since #1119;
+- what a checked reference proves since this pull request.
+
+The module docstrings of `check.py` and `asmdiff.py` say the same.
+
+### R2-16, the matching half (`asmdiff.compare_static`, `check.static_values`)
+- `read_object` can also return each function-local static and guard (`_ZZ...`, `_ZGV...`) our object defines: the kind of memory, its initial bytes, and the relocations in it.
+- For each reference a matching function makes to one of them, the check compares our static with the original's object at the address that function encodes. This covers inline-function statics (`RelocReport.statics`) and a function's own statics (`.owned`). It requires:
+  - the same part of the module;
+  - the same bytes outside relocated fields;
+  - each relocated 64-bit field naming the same target as the original's cell.
+
+  A field whose symbol nothing resolves counts as a difference. The bytes compared are our static's length, not the original object's size, which the binary does not record.
+- A difference is a `RELOC ... static-value` line on that function, which then stops being `O`.
+- A static of ours in `.bss` must be zero-filled in the original.
+- `check.py` prints how many initial values it compared and how many differed. **First run: 14,254 compared, 0 differed.**
+- **What today's tree exercises.** It only ever compares zero-filled `.bss` statics of matching functions: 11,589 such statics lie in `.bss`. The 5 statics in `.rodata` belong to `m`/`M` functions, so they are not compared. The non-zero bytes path and the relocated-field path are therefore covered by unit tests only.
+
+### Leftovers from #1158 (`tools/abi_facts.py`)
+- **(a) Width.** Each value number now carries the width of the operation that made it (`Insn.widths`, `Insn.index`, `read_value`, `copied`).
+  - A `cmp w<i>` bounds an index loaded as `x<i>` only after a 32-bit write or a zero extension has made the upper half zero: `mov w,w`, `uxtw`, `and #0xffffffff` or `ubfx #0,#32`.
+  - The load's index must be `x<i>`, or `w<i>` with `uxtw`. Any other extend, `sxtw` included, is refused.
+- **(b) Branch targets.** `tables_agree` decides the bounds of a function's jump tables together.
+  - Every `br` that `jump_table` takes for a switch must have its table read with its own bounds check's count.
+  - No target of any of those tables may land inside any check's stretch. The stretch runs from after the first instruction of the check's block up to and including the `br`.
+  - Otherwise no table of the function is trusted.
+  - The docstring argues why deciding them together is sound: take the first dispatch that reads past its count.
+- `CACHE_VERSION` is now 20.
+- **Facts diff, v19 against v20, all 103,481 functions.** Main's code was run fresh against this branch and the facts compared field by field. Only `upper`, the bound, changed, and only in 3 functions, where it grew:
+  - 0x7100650d20 and 0x710073d900 (x1);
+  - 0x71008008b0 (x3-x7, v0-v7).
+
+  In all three, rule (b) refused: another `br` that `jump_table` takes for a switch has no table that can be read. Rule (a) changed no function: every bounds check in 2.1.0 already zero-extends.
+- **Verdict rows.** None of the 716 rows of `data/equivalence.csv` is one of the three functions or a direct caller of one. The only direct caller of the three is 0x71007fefc4, which has no row. No row's inputs changed, so nothing was judged again and RULES stays 13.
+- The review fixes (second commit) leave `tools/abi_facts.py` alone: `CACHE_VERSION` stays 20 and the facts are unchanged. Their `asmdiff.py` and `check.py` changes reach `check.py`'s diff cache through its digest of the tools.
+
+### Tests (no game data)
+- `tools/tests/test_checked_proves.py`:
+  - **GOT:** a slot inside the GOT is checked; a pointer variable outside it is a mismatch; a plain address into the GOT is a mismatch, paired or as a page-only or low-bits-only half, each with its control; `slot_conflicts`.
+  - **Bounds:** the record agrees with the dynamic section, or the run stops.
+  - **Memory parts:** a literal for a writable array is a mismatch; an object we define is held to its part; a `.data.rel.ro` object matches the writable segment and not the read-only one.
+  - **Static values:** the review's pair, 5 against 7, is a mismatch and the control passes, with the compared and differed counts; a static in `.bss` needs a zero-filled original; relocated fields are compared by target; `static_values` demotes the function and takes the reference out of the unresolved count.
+  - **Tags:** `symbol_match`; `tagged_by_name` (a scope `fn_X::foo()` and a lambda in `fn_X` are tags, the function's own name is not, a template argument's value is a tag as a definition and not as a reference, which the resolver does not map); a second member of a class named for its constructor fails, by definition, by reference and by own name; one function under one tag passes; the samples are left out; the recorded share passes only as recorded.
+- `tools/tests/test_proof_pairs.py` (`JumpTables`):
+  - a 32-bit compare of a 64-bit index is refused;
+  - an index rewritten between the check and the load is refused;
+  - a sign-extended index (`[x9, w0, sxtw]`) is refused;
+  - copy chains (`mov w8, w0` then `mov x0, x8`, and `uxtw`) are accepted;
+  - a table target inside a check's stretch is refused, with its control;
+  - another switch whose table cannot be read refuses;
+  - another switch whose dispatch parses but whose targets are unknown (it loads a register its check did not bound) refuses, with its control.
+
+  The "read in full" fixture now zero-extends x0 first, as Clang does.
+- `.github/workflows/check-local.yml`: `data/got_bounds.csv` is added to DECOMP_PATHS, which `test_decomp_paths` requires.
+
+### Verified by running, and by reading
+- **Run:**
+  - the full tool suite (2,684 tests);
+  - `check.py --version 2.1.0 --update`: O 96,767, m 672, M 330, W 1. No status changed; no REGRESSION, DUPLICATE, RELOC, TAG, EQUIV, STATIC or UNCHECKED lines; one `TAG-KNOWN`; static values 14,254 compared, 0 differed;
+  - `name_check.py --strict`;
+  - the facts diff;
+  - the gates: `decl_check --strict` PASS, `struct_check` PASS, `fakematch --unset --strict`, `rename --check`, `policy_check` (tree and `--base`), `gen_commands --check`, `drafts build-check`, `documented_unknowns --check`.
+- **Read, not run:** the soundness argument of `tables_agree`.
+
+### What remains
+- The emulator half of R2-16 belongs to step 4: the same comparison in `equiv_test.py`, the digest, the mutation gate, and the rise of RULES.
+- `trymatch.py` does not run the tag check or the static-value comparison, which need the whole tree or object. A worker sees a static-value or TAG failure only at `check.py`. A follow-up.
+- The recorded share at 0x71000e872c goes when the CVariable source can name the descriptor type.
+
+**Proof roles joined with a rule table; callee arguments compared by a bound (R2-1, R2-21) (#1158, 2026-12-10).**
+
+The fixes for the two High findings of the second review: R2-1 (the proofs' operand roles came from capstone alone, and capstone 5.0.7 misreports some forms) and R2-21 (the proofs compared callee arguments by an estimate of what each callee reads, not by a bound).
+
+The whole verdict table has been judged again under rules 13 (`equiv_test.py --rejudge --write`, one run of about 8 hours). The 12 functions marked functional whose `behaves` verdict fell have moved to drafts/. Details are under "Verdicts" below.
+
+### Operand roles (R2-1)
+- `tools/dread/renaming.py` takes each register operand's role from two sources: capstone and a rule table (`rule_roles`).
+  - Where the two agree, that role is used.
+  - Where they disagree, the operand counts as both read and written.
+  - The exception is the reviewed forms capstone 5.0.7 gets wrong (the 32-bit `adds` with an immediate, the list registers of a structure load). There the rule decides.
+- `tools/abi_facts.py` takes reads as the union of both sources, and keeps two sets of writes:
+  - *sure* writes, where both sources agree. These are used for liveness and the result scans.
+  - *possible* writes, where either source reports one. These are used for callers' evidence, `held` and `untouched`.
+- Capstone is pinned to 5.0.7 in the CI and documented install lines. `tools/dread/capstone_pin.py` refuses another version at run time with an install hint. `DREAD_CAPSTONE_UNPINNED=1` admits another version only in the sweep's `--write` path, which regenerates the expectation files and records no verdict; everywhere else the version is refused, whatever the variable says.
+
+### Callee argument bound (R2-21)
+- Each function's facts now carry `bound` beside `args`.
+  - `args` is the estimate. The lifter still uses it.
+  - `bound` is an upper bound, from the same liveness pass run conservatively. It counts as reading every argument register:
+    - a call that names nothing;
+    - a `br` whose jump table is not read in full. The bound takes a table's entry count from its bounds check only (`AbiFacts.checked`):
+      - a `cmp` with an immediate, whose first following branch is `b.hi` or `b.hs` with no flag write between;
+      - code straight from the start of the check's block to the `br`;
+      - the load's index holding the value the check compared, by value numbering over that stretch.
+
+      Otherwise the `br` is an indirect call. The estimate keeps its old count rule, so the lifter's facts do not change;
+    - a callee without facts;
+    - a system call;
+    - a variadic import;
+    - an import that takes a named type by value. 26 of the 399 imports with a signature do this, all of them handles or enums. The known one-word handles are excluded.
+  - The earlier guesses about switches and about "a class by value is one register" are gone from the bound.
+- The walk proof and the symbolic proof compare call arguments by the bound.
+- The emulator test varies the bound-only registers last. If the two runs agree on everything else and differ only in a register the bound holds and the estimate does not, the verdict is *inconclusive*, not *fail*.
+- The facts come from the complete table, so a verdict no longer depends on the order functions are judged in.
+- `CACHE_VERSION` is now 19 (18 before the jump-table check) and `SHAPE_VERSION` 5.
+- `RULES` is now 13, and `data/equivalence_kept.csv` is emptied: every row is judged again.
+
+### Tests
+- `tools/tests/test_proof_pairs.py`: the review's pairs as instruction words, with their controls.
+  - R2-1 groups (a) to (d), and R2-21 pairs 1 to 6, are refused.
+  - The six scratch-register cost pairs are refused under the bound and proved under the estimate.
+  - Each control is proved.
+  - Jump tables, as synthetic instruction words: a table read in full (with `b.hi` and with `b.hs`), and the three refusals (a compare of another register, a compare followed by `b.ne`, a compare in an earlier block).
+  - A system call bounds every register.
+  - The bound of a call cycle: the call that closes it finds its callee without facts, so the bound takes every argument register.
+- `tools/tests/test_equiv_undefined_args.py`: `Machine.call` records a bound-only register for a known callee whose bound exceeds its estimate, and none when the two are equal.
+- `tools/tests/test_roles_sweep.py`: an encoding sweep. For three slices of the instruction space, it records the walk's and the facts' roles for every pattern and compares them with committed expectations (`tools/tests/data/roles_sweep_{1,2,3}.txt`, about 2 MB, our own text, no game bytes).
+  - Slice 1 runs in the normal suite and takes about 5 s.
+  - All three run with `DREAD_ROLES_SWEEP=all`. The hosted build job sets that variable on a push to main and on a manual run (about 30 s more).
+  - Its `Pin` tests cover the pin: the variable alone does not admit another version; the `--write` path does.
+
+### Measurements
+- **The facts table.** The new v18 table equals main's v16 in `args`, `wide`, `fwd`, stack and `open` for all 103,481 functions.
+  - So gen_lift's inputs are unchanged, and `src/lifted` would not differ. `untouched` and `held` are identical over all 36,878 lifted functions.
+  - The bound exceeds the estimate in 31,338 functions, and covers x0-x7 and v0-v7 in 12,131.
+- **The jump-table check (v19 against v18)** changes only `upper`, the bound's own liveness, and only in 11 functions:
+  - 0x710015afd0, 0x71001cef80, 0x71002323e0, 0x7100248e50, 0x710030b448, 0x710039c074, 0x7100800d78, 0x7101154024, 0x7101216a78, 0x710121c0e8, 0x710121d88c.
+  - Every other field of every function is unchanged.
+  - The reviewer's five are among them. The other six have a table whose bounds check cannot be tied to the load's index within one straight stretch:
+    - in four (0x710015afd0, 0x71001cef80, 0x710030b448, 0x710039c074), the code after the bounds branch is also reached by a branch from elsewhere;
+    - in 0x7100800d78, the index is copied in another block;
+    - in 0x7101154024, the flags come from a `ccmp`.
+
+    Counting such a `br` as an indirect call only widens the bound.
+  - Of the 341 tables the estimate reads, the bound reads 313.
+  - None of the 716 verdict rows is one of the 11 functions or calls one of them directly. check.py calls a row stale on its RULES number or on the digest of our compiled function, not on the facts cache's version. So no row's inputs changed, RULES stays 13, and no verdict is judged again for this.
+- **The review's scan of the 348 proved rows** now flags 0 functions (1 before: class (a), the 32-bit `adds`). Three callers still do not decode in full, as before.
+
+### The review's pairs, before and after
+| Set | Before (main) | After |
+|---|---|---|
+| R2-1 groups (a) to (d) | proved | refused |
+| R2-21 pairs 1 to 6 | proved | refused |
+| Six scratch-register cost pairs | proved | refused (proved under the estimate, as the test shows) |
+| Their controls | proved | proved |
+
+### Verdicts
+The table is judged again under rules 13, and the re-judge took out 274 rows. By design, a run takes out any row it does not record again. A later `--prune` took out the 12 rows of the functions moved to drafts/.
+- **238 inconclusive rows of minor functions** (rules 11; 221 of them current through `data/equivalence_kept.csv`, which rules 13 empties). The run returned "not registers ... not judged" for all 238: the difference is operations in 132, control in 81, conditions in 17 and calls in 8. Their functions keep status m as tier 3.
+  - So the share of m functions with a row falls from 664 of 672 at main to 426 of 672 here.
+- **The 29 fail rows.** All were rules 11 and all were on M functions. None is recorded again as anything: the run returned "not registers ... not judged" for 15 (operations 7, control 4, calls 4), and the other 14 were not in the run.
+- **7 more inconclusive rows** of rules 11.
+
+| Verdict | Before (1002 rows) | After (716 rows) |
+|---|---|---|
+| proved | 348 | 335 |
+| behaves | 301 | 289 |
+| tested | 59 | 55 |
+| inconclusive | 265 | 37 |
+| fail | 29 | 0 |
+
+**Proved rows that fell (13).** All 13 functions stay in src/ as minor. They are now tier 3 and no longer count as done; check.py does not fail them. Each row below gives the call and the register the bound added. In each, the two builds disagree on that register at the call and agree on everything the estimate held, so the walk or symbolic proof refuses and the emulator test is inconclusive.
+| Function | Falls to | Cause |
+|---|---|---|
+| fn_71001d8000 | inconclusive | v3 at its first call (to 0x7100076020) |
+| fn_710038f50c | inconclusive | v3 at its second call (to 0x71006f4b0c) |
+| fn_71003daa70 | inconclusive | v3 at its second call (to 0x7101173914) |
+| fn_710046971c | inconclusive | v2 at its third call (to 0x7100360b84) |
+| fn_71004da7dc | inconclusive | v1 at its seventh call (to 0x71007c3a38) |
+| fn_71004e2000 | tested | the symbolic proof refuses: at a block the original holds a v2 value that no register of ours holds. The emulator test passes |
+| fn_710060ce44 | inconclusive | v3 at its fourth call (to 0x710119438c) |
+| fn_71006d51a4 | inconclusive | v1 at its second call (to 0x71006d6038) |
+| fn_71006fe9d4 | inconclusive | v2 at its third call (to 0x71002adc8c) |
+| fn_710073f888 | inconclusive | the proof refuses under the bound; the emulator test covered only 26% of the original's instructions |
+| fn_71007e3f6c | inconclusive | v0 at its fourteenth call (to 0x71000839a0) |
+| fn_7100e3c6a0 | inconclusive | v2 at its second call (to 0x71000803a4) |
+| fn_71012004ac | inconclusive | v5 at its first call (to 0x71011cdc30) |
+
+**Behaves rows that fell (12).** The functional mark needs a `behaves` verdict, so these 12 left src/ for drafts/ through `drafts.py add` (`from` tag `proof-roles-r13`).
+- Nine fell on a register only the bound holds:
+  - `fn_7100474760`: v2.
+  - `fn_71005cfdc0`: v1.
+  - `fn_7100767ba0`: v3 at the call to `rand`.
+  - `fn_7100a48994`: v0 at a call to 0x71000839a0.
+  - `fn_7100a4c170`: v0 at a call to 0x71000839a0.
+  - `fn_7100afa6ec`: x8 at the call to `nn::util::GenerateUuid`.
+  - `fn_7100d7b540`: v1 at a call to 0x7100d69400.
+  - `fn_7100e134a4`: x8 at a call to 0x7100066920.
+  - `fn_710111ad64`: v0 at a call to 0x71000839a0.
+- Three now report that a mutant passes too: `fn_71002afea8`, `fn_710041c498` and `fn_7100b41e84`. Bound-only registers are now varied last, which changes the input search, and here it no longer finds an input that tells the mutant apart.
+- Two were cut out of shared files whose other functions stay in src/: `fn_71002afea8` from `src/game/UnkNavMeshCell.cpp` and `fn_7100d7b540` from `src/game/CEntity.cpp`.
+
+**Tested rows that fell (5)**, all to inconclusive on a bound-only register. A tested row claims nothing, so nothing moves.
+- `fn_710023b424`: x8.
+- `fn_71009931f4`: v2.
+- `fn_7100b2eaac`: x8.
+- `fn_7100d45790`: v0.
+- `fn_7100e3cee0`: v2.
+
+**Statuses** (`check.py --update`):
+
+| Status | Before | After |
+|---|---|---|
+| O | 96,783 | 96,783 |
+| m | 674 | 674 |
+| M | 342 | 330 |
+| W | 1 | 1 |
+
+No REGRESSION, DUPLICATE, RELOC or EQUIV line. `lost_matches.py` reports no lost match.
+
+### What the bound costs
+- 13 of 348 proved rows (3.7%) and 12 of 301 behaves rows fall, as listed above.
+- Nearly all fall on a register the bound adds at an indirect call or at a callee whose estimate leaves it out: mostly a vector register, in a few cases x8.
+- Each could come back to proved through a narrower bound, from callee facts read rather than estimated. None can come back through the estimate.
+
+**Record five owner decisions of 2026-12-09 (second review) (#1160, 2026-12-09).**
+
+Records five owner decisions of 2026-12-09 in `docs/reference.md`, "Decisions made", as five rows after the 2026-12-08 ceiling rows. They answer the second review's plan:
+
+- R2-21: a pair is not `proved` under an estimate of what a callee reads; the proofs compare call registers by an upper bound (being built in #1158, not merged; the row says the tools do not enforce it today).
+- R2-4: the verdict re-judge is on for pull requests only; the nightly re-judge stays off; not switched on yet, it follows the proof fixes.
+- R2-18: a `proved` row may stand with a cross-check that did not complete; such rows are listed apart in reports.
+- R2-17: two rejected mutants suffice for a small body, only where it calls no helper of its own file.
+- R2-6: a family's sampled reads are counted all together with an upper bound reported; no re-read after a failed read until the generator or its data changes; each read's seed is drawn once.
+
+Docs only. Not decided and left out: a memory limit for compiling model output (awaits the owner). `docs/HANDOFF.md` is untouched: its pending list does not hold these five. `CLAUDE.md` is untouched (see the report on its proof-tier paragraph).
+
+policy_check (tree and `--base origin/main`) and `gen_commands --check` pass.
+
+**Second review, step 2: small fixes (R2-3, R2-11, R2-15, R2-19, R2-20, R2-12) and R2-2's documents (#1157, 2026-12-09).**
+
+### R2-11. The tracked ruleset says what the live one says
+
+`gh api repos/var-flotsam/dread-decomp/rulesets/25357601` was read back on 2026-12-09. The live ruleset already has `strict_required_status_checks_policy: true`, so "merge only when `CLEAN`" tests what it says. `.github/rulesets/main.json` now carries exactly the live values in the fields it sets: `strict_required_status_checks_policy: true`, `do_not_enforce_on_create: false`, `required_reviewers: []`, `require_extra_approval_for_unattributed_changes: true`. The live ruleset was not changed. `docs/maintaining.md`'s ruleset table names the strict setting and that the live ruleset is the authority. Tool test (`tools/tests/test_workflow_triggers.py`, `Ruleset`): the file parses and the strict flag is true, offline. Not done here: the nightly comparison with the live ruleset (a follow-up).
+
+### R2-2 step 7. The ceiling rules say one thing (documents only)
+
+`docs/reference.md`, "Decisions made": a new row records the owner's approval of 2026-12-08 of two more standing classes for `--raise-reloc-ceiling`: (iii) a function's own local static and its guard, on per-site checks (writable data, no other symbol or named global at the address, guard paired with its static); (iv) a function's own switch value lookup table (the compiler's private table for that function, the original's bytes equal ours over the whole table, no other function of the original reaches it). Still not approved: template-instance calls and a string-id table helper static with a destructor. Only the coordinator runs the flag, never a worker. The 2026-12-04 row points to it; the 0x710049a664 row says its own statics are now in class (iii); the "Relocation check limits" paragraph no longer says the flag is for "a function's own local static" without the class rule, and names the classes and who runs it. `docs/HANDOFF.md`'s hand-kept "Needs the owner" and "Owner decisions pending" lines no longer list a function's own local statics as pending (the lines are above the generated block).
+
+`docs/reviews/2026-12-01/followups.md`'s dated "Needs the owner" list gets a short dated note that the owner decided the own-local-static ceilings on 2026-12-08. Stale figures corrected: the unchecked-relocation totals are now 4,494 hand-written and 24,932 generated (29,426), confirmed by summing `data/reloc_ceiling.csv` and by this branch's `check.py` run; the proved rows that stop on the cross-check's bound are 14, not three (counted in `data/equivalence.csv`: "cross-check not completed", one on memory, 13 on time), in `docs/reviews/2026-12-01/followups.md` and the same sentence in `docs/HANDOFF.md`.
+
+### R2-3. The derived files must be committed
+
+The self-hosted step after `check.py --update` compares `data/functions`, `data/inline_statics.csv` and `data/reloc_ceiling.csv` with the commit, and names the file that differs and the command that fixes it (`python tools/check.py --version 2.1.0 --update`). Since `--update` lowers a ceiling above its count, slack in the committed ceiling file now fails too. Tool test (`DerivedFiles`): fails when one of the three paths is missing from the step.
+
+Before the change, `check.py --version 2.1.0 --update` was run on this branch's base (`origin/main` at 4c4d1d0b6): it changed nothing in either file, so `main` does not start red. Not observable here: the step itself runs only on the self-hosted runner.
+
+### R2-15. A function's own static at two addresses fails
+
+`check.py`: `owned_statics` no longer discards `OWNER_DISAGREES`. Each of the owning function's references to a static it names at two addresses becomes a `static` mismatch (a `RELOC` line; the function is not `O`), the function stops being an owner of its other statics, and the run prints `STATIC <addr> <name>: its own function names it at ...` and fails (counted with the other static failures; not for report-only generated directories, whose mismatches are reported only, as before). `name_check.py --strict`: a static whose references all lie in one source (a function's own static, or a file-local one) at two addresses now fails; only an inline function's static that differs between sources stays reported only. Tool tests: `test_reloc_verify.OwnedStatics.test_an_owner_naming_its_static_at_two_addresses_is_a_mismatch`, `test_name_check.Inconsistent.test_a_static_at_two_addresses_in_one_source_fails`.
+
+Run once here: **it demotes no function.** `check.py` found no owner whose references disagree (0 such problems on `main` and on this branch), and `name_check.py --strict` reports 0 names at more than one address and 0 inline-function statics that differ. The four functions of #1125 (0x710046534c, 0x710050b928, 0x71005c3160, 0x71010885d0) stay `O`.
+
+### R2-19. A base change runs every check again
+
+`check-local.yml`, `build.yml` and `policy.yml` run on `pull_request` types `opened, synchronize, reopened, edited`; a base change is an `edited` event, so it starts new runs that diff against the new base. No job is skipped on other edits (a title or description edit runs everything again). In `check-local.yml` and `build.yml` a base change cancels a running run of the old base, and any other edit does not (it waits behind the running one): `cancel-in-progress` is `${{ github.event.action != 'edited' || github.event.changes.base != null }}` (`build.yml`) and `${{ github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base != null) }}` (`check-local.yml`, with R2-20). `docs/maintaining.md`: after changing a base, wait for the new runs; which runs cancel. Tool test (`Triggers`): the three workflows list `edited`, and the two concurrency expressions are exactly these.
+
+Not verified, observable only after merge: that GitHub starts the three new runs on a base change, and how it evaluates the new `cancel-in-progress` expressions. That a base change carries `changes.base` and a title or description edit does not is reasoned from GitHub's documented `pull_request` `edited` payload, not observed. No YAML library is installed here; the edited files were checked by reading and by the offline tests, and the expressions use only the `github` context, which `concurrency` accepts.
+
+### R2-20. A push on `main` is checked by tree, and not cancelled
+
+The `changes` job's filter sets `paths=true` for every push, so the recorded-pass lookup decides: a push run skips the check only when a check with exactly that tree's inputs already passed. A cancelled or failed run leaves no record, so the next push run checks a tree containing its merge. The two optional steps (result-used facts, the function list's regeneration) are still decided by the push's range; the nightly runs both. `cancel-in-progress` is true only for pull requests (and not for their `edited` runs), so a running push or scheduled check finishes and a newer one waits. Tool test (`PushFilter`): runs the workflow's own diff script under bash in a made-up repository: a documents-only push gives `paths=true` and leaves `abi`/`fnlist` false, a push git cannot diff gives all three true, and a documents-only pull request still gives `paths=false` (skipped on Windows where Git's bash is not found; it ran here).
+
+Measured context: over two weeks 34 of 434 push runs on `main` were cancelled, and every one was covered by a later completed check (longest gap 84 minutes), so this closes a mechanism, not an observed miss. Cost: a push run now checks unless the tree's inputs have a recorded pass from `main` (pull-request caches are not visible to `main`), as a source merge already did.
+
+### R2-12 (the instance): moved to #1159
+
+An earlier commit of this branch carried it; a later commit restores `main`'s two sources (no history rewrite), so this pull request changes no file under `src/`.
+
+**One linker name, one operator* (second review, R2-12's instance) (#1159, 2026-12-09).**
+
+Two units defined a global inline `operator*(const CVector3D&, f32)`: one linker name, two bodies with different returns (the Shelmit unit's returned a `CVector3D` in registers, the minimap's an `UnkMinimapVec3`). At `-O2` both inline away, so nothing showed; a linker would keep one body for both, and the other's callers would read their result from the wrong place.
+
+- `src/game/CShelmitPlasmaRayAttack/CShelmitPlasmaRayAttack_Angle_l6b430c.cpp` drops its global `operator*` and includes `include/base/math/CVectorOps.h`, whose `operator*` is in namespace `base::math` (another linker name) and found by ADL. Its global `operator-` goes too: with the header included it would be ambiguous with `base::math::operator-` (the same body).
+- `src/game/CMinimapManager.cpp`'s operator becomes the named inline `ScaledMinimapVec3`, used by its one caller (fn_7100ea3f7c). Making it `static` instead was tried and rejected: it reorders fn_7100ea3f7c (`KIND` order, 10 differing instructions).
+
+**Sampled read of reflection-declared at generator c32dc44e3305: pass (#1156, 2026-12-09).**
+
+Records the sampled read that #1155 owed: one row in `data/family_reads.csv`, `reflection-declared` at generator commit `c32dc44e3305`, **pass** (20 of 20).
+
+**Which sub-families.** #1155 changed `tools/gen_reflection.py` and `tools/gen_classes.py`, so `tools/progress.py`'s `generator_state` marked `reflection-declared` (last read at `d251fedf7f4e`, #1152) as `changed`. That is the only sub-family with a recorded pass. After this row, `family_states` reports it as `passed`.
+
+**Sample.** `tools/refl_families.py --sample reflection-declared --seed 20261210`, drawn once. It is `random.Random(20261210).sample` over the 13,003 functions (1,317,732 bytes) of the sub-family, sorted by address; the family's size is unchanged. The 20 are 1,240 bytes.
+
+**The two comment checks, counted as fails where untrue.** Neither failed.
+1. **Opening comment.** Every sampled source's opening comment now says three things, each true of all 20 sources:
+   - the getter, the descriptor's functions and the attribute/field functions are static members;
+   - `refl_GetDynamicClass`, where the source defines it, is a virtual member;
+   - the descriptor constructor is CClass's.
+
+   Every `refl_` function they define is declared `static` in the class header, except `refl_GetDynamicClass`, which is declared `const override`; the two sources with a nested tunable define both classes this way. Across `include/reflected`, no declared header has any other non-static `refl_` member. `ReflectedClass.h`'s opening comment now says the same.
+2. **`pad_` mention.** None of the 42 class headers read (the sampled classes and their bases) mentions `pad_` arrays or has one. Across `include/reflected`, every header that mentions them has a `pad_` member, and no header without the mention has one.
+
+**The 20.**
+- **By role:** 5 refl_TypeOf, 2 empty refl_AddFields, 2 refl_Destroy, 2 refl_Hash, 2 refl_GetDynamicClass, 2 descriptor constructors, 1 each of refl_AddAttributes, refl_Equals, refl_CopyConstruct, refl_MoveConstruct and refl_CopyAssign.
+- **By class kind:**
+  - 8 timeline tracks and 3 events;
+  - 2 runtime components (the grapple point components, with `PropertyBlackboardIds` by value);
+  - 2 character-class components: CCharClassShineonAIComponent, which goes through CCharClassAIComponent, and CCharClassWeightActivatedPlatformSmartObjectComponent's `refl_CopyAssign`, the only sampled class from #1148's four regenerated files;
+  - 2 nested tunables, whose hosts reach CCharClassAttack;
+  - 1 attack;
+  - 1 X parasite behaviour, with a vector of `CGameLink<CActor>` by value;
+  - 1 abstract behaviour-tree node.
+
+Each was read on its own text, its class header and its whole base chain, with the types of members held by value.
+
+**Documented unknowns.** 18 of the 20 reach them, each with its comment directly above it and its row:
+- IAllocator's five slots;
+- 12 also CVariable's and CFunction's;
+- 2 `CActorComponentDef::field_0x21`;
+- 1 CCharClassAIComponent's eighteen and `CPerceptionRuleSet::field_0x39`;
+- 3 CCharClassAttack's nine.
+
+None fails a function.
+
+**Verdict:** pass, 20 of 20.
+
+**Close calls, not counted:**
+1. **"ReflectedObject's".** The new comment's parenthesis calls `refl_GetDynamicClass` "ReflectedObject's", but no sampled class derives from `base::reflection::ReflectedObject`, which CClass.h describes as a stand-in for a reflected object's virtual interface. Every root read declares the getter first, as ReflectedObject does, and no declared root puts its destructor first. I read the parenthesis as naming the slot, not a base class (20). If the owner reads it as claiming a base class, this would be a fail on all 20.
+2. **`fn_` declarations the rule does not reach,** in headers that are in reach:
+   - `CRntVector.h`'s operator new and delete spelled by address (20);
+   - `CVector.h`'s one (4);
+   - `CFilePathStrId.h`'s one (1);
+   - `UnkGameBlackboard.h`'s one (2).
+3. **`GameBBPropDef`.** It is the type of `CGameBBPropID`'s pointer member and has `vf_` slots, but a pointee is not in reach (2).
+4. **`WeakHandle`.** Only forward-declared in reach; its definition derives from `UnkRefObject` (3).
+5. **StringPoolStorage's aligned storage**, reached through CStrId (most of the 20).
+
+**Noted outside reach** (all in other functions of sampled files, or in headers not reached):
+- the three tunable files' asm-labelled statics and `refl_RegisterTunable`;
+- CXParasiteGoSpawnBehavior's asm-labelled TypeObject statics and a field registered at a bare offset;
+- the id table's placeholder member in CCharClassWeightActivatedPlatformSmartObjectComponent's `refl_AddFields`;
+- CClass.h's `fn_` declarations and address-form getter macros.
+
+**Checks.**
+- `tools/policy_check.py`: 0 problems.
+- `python -m unittest tools.tests.test_progress_names`: OK.
+- No tool writes `family_reads.csv`, so the row was added by hand, as in #1143 and #1152.
+
+**Generated reflection comments: refl_GetDynamicClass is virtual; pad_ arrays named only where present (#1155, 2026-12-09).**
+
+Fixes the two wrong comments the generators write into every generated reflection file, the close calls 1 and 2 of the last two sampled reads of `reflection-declared` (#1152 and the read before it). Comment text only: no generated code changes.
+
+1. **"static members" in `src/reflection/`.** `tools/gen_reflection.py`'s `DECLARED_HEADER` and `MIXED_HEADER` said a declared class's reflection functions are its static members, but every declared source also defines the class's `refl_GetDynamicClass`, a virtual member (ReflectedObject's slot). The comment now says which are static (getter, the functions the descriptor points to, the attribute/member-field functions) and that `refl_GetDynamicClass` is virtual; `DECLARED_HEADER` also no longer calls the descriptor constructor a member (it is CClass's constructor for `T::refl_Description`). The same correction in the hand-written `include/base/reflection/ReflectedClass.h` (its opening paragraph and the paragraph above `DREAD_REFLECTED_DECLARED_CLASS`).
+2. **"the pad_ arrays" in `include/reflected/`.** `tools/gen_classes.py`'s `header` wrote that line into every class header. It is now written only when the class's lines hold a padding array (`has_padding`, matching the `u8 pad_0x..[0x..];` form `class_lines` writes, `alignas` included); otherwise the line ends "at their offsets.". 458 of the 1,841 class headers have a `pad_` member and keep the mention; the other 1,383 lose it.
+
+**Files.** 1,703 in `src/reflection/` (1,687 declared-form, 16 mixed), 1,383 in `include/reflected/`, `include/base/reflection/ReflectedClass.h`, the two generators and two test files.
+
+**Comments only, proved.** A throwaway script (untracked) stripped `//` and `/* */` comments from each changed C++ file on both sides (`git show origin/main:<file>` and the working file) and compared the rest: 3,087 files, 0 differences. `tools/check.py --update`: no status change, `data/functions/` unchanged, no REGRESSION, DUPLICATE or RELOC line.
+
+**Tests.** `test_gen_classes`: the header names the `pad_` arrays only when the class has one (and `has_padding` ignores comments). `test_gen_reflection`: the declared and mixed comments name `refl_GetDynamicClass` as virtual.
+
+**For the next read.** This is a generator release (`tools/gen_reflection.py`, `tools/gen_classes.py`), so the `reflection-declared` pass recorded in `data/family_reads.csv` goes `changed` ("1 commit to tools/gen_reflection.py, tools/gen_classes.py, tools/refl_families.py since d251fedf7f4e", per `tools/progress.py`'s `family_states` on this branch) and owes a new sampled read after merge. `tools/refl_families.py` reports the sub-family unchanged in size: 13,003 functions, 1,317,732 bytes.
+
+**Free three held matches: one declaration on one layout for CScorpiusAIComponent and CChozoCommanderKiStrikeAttack (#1154, 2026-12-09).**
+
+Frees three drafts that already byte-matched but were held in `drafts/` because their definitions disagreed
+with a declaration elsewhere. Each disagreement was settled from the original's own use of its argument
+registers and from every caller's argument setup in the original; each class now has one layout in a header
+of its own and one declaration per function in its unit header.
+
+### fn_71006935a4 (CScorpiusAIComponent, enters a stage): matched, now `O`
+
+- The header said `(self, s32 id, bool flag)`; the draft defined `(self, bool, bool)`.
+- Evidence: the function's first test of its second argument register is a test of bit 0 alone (a bool's
+  test), not a compare of the whole word; with an `s32` the code at entry changed. Its third argument is kept
+  in a callee-saved register and later tested the same way. Every one of the five call sites in the original
+  (in `fn_7100693150`, `fn_7100693a3c` (no source yet), `fn_710069554c`, `fn_7100696f04` and
+  `fn_7100697ce0`) loads only the constants 0 or 1 into both registers. So both are `bool`: the first sets the started flag
+  (+0x14c28) and tells the target's state machine; the second picks which pair of timeline masks is set the
+  first time a stage is entered. The header comment "Enters stage `id`" was wrong and is gone.
+- The self type: a new `include/game/CScorpiusAIComponentLayout.h` holds `CScorpiusAIComponent` (the class
+  name from reflection; members placeholders), merging the view `fn_7100697ce0` wrote out with the three
+  members the promoted function reads (`started` +0x14c28, `entered_once` +0x14c29, +0x14d80). Its header
+  comment names the reflected bases (CBossAIComponent, CBehaviorTreeAIComponent, CAIComponent, CComponent,
+  CActorComponent; none has a layout to derive from yet), and +0x30 is CComponent's reflected `entity`,
+  viewed as `UnkActor*`. `fn_7100697ce0` uses it; `fn_7100693150` keeps its own view of the later members
+  (+0x14d90 on) and casts at its call, with a comment saying so.
+- The function reads the entity through a view of its own (link +0x228, collision container +0x2a0,
+  registry +0x2b0, audio +0x2b8, timeline +0x2e8), reached through one helper, because `UnkActor` does not
+  type the members it needs. The +0x2a0 member and the registry's list entries are typed as the collision
+  container pointer, as `UnkActor.h` types that offset; the function still matches.
+- Drafts `fn_7100696f04` and `fn_710069554c` drop their own declarations and use the header's (bool
+  arguments, cast at the call with a comment); their grades are unchanged (98.3% / 8, 30.4% / 159).
+
+### fn_7100436004 and fn_71004367c0 (CChozoCommanderKiStrikeAttack): matched, now `O`
+
+- Both were defined on a one-member view of the attack, while their callers (`fn_7100435da8`,
+  `fn_7100436284`, draft `fn_710043559c`) declared them on views of their own.
+- Evidence: each reads only its first argument register; the three call sites in the original load only the
+  attack pointer before the call. The parameter list `(self)` was right everywhere; only the self type
+  differed.
+- A new `include/game/CChozoCommanderKiStrikeAttackLayout.h` holds `CChozoCommanderKiStrikeAttack` deriving
+  from `CChozoCommanderGroundAttack` (the base from reflection). The member at +0x50 is the attack's
+  character class as `CCharClassChozoCommanderKiStrikeAttack`: the offsets the sources read from it
+  (+0x100, +0x104, +0x108, +0x10c, +0x110, +0x140) are exactly that reflected class's `fMinTimeCharging`,
+  `fMaxTimeCharging`, `fSlomo`, `fSlomotime`, `sSlomoFunction` and `fDistanceToEndCharge`, and the uses fit
+  the names (the charge ends at the minimum charging time; the slow motion is applied with its function's
+  name). Phase (+0x58), charge time (+0x5c), started (+0x60) and +0x84 follow.
+- `fn_7100435da8` and `fn_7100436284` move onto the layout (still matching) and call each other without
+  casts; `fn_7100435da8`, `fn_7100436004`, `fn_7100436284` and `fn_71004367c0` are declared once in
+  `include/game/CChozoCommanderKiStrikeAttack.h`. Draft `fn_710043559c` uses those declarations (cast at its
+  two calls, each with a comment that the file keeps its own view until it moves onto the layout); its grade is unchanged (26.2% / 376).
+
+### Not done
+
+- `fn_7100693150`'s own view of the Scorpius component (+0x14d90 on) and `fn_7100692c8c`'s declaration on it
+  are left as they were; folding them into the layout is the next step for that class.
+- The other Ki strike sources (`fn_71004365a8`, `fn_7100436b64`, `fn_7100436b7c`) still write their own
+  views; none of them disagrees with a declaration.
+
+### Checks
+
+`check.py --update`: no REGRESSION, DUPLICATE or RELOC line; src/ O 96767, m 672, M 342, W 1 (three new O);
+unchecked relocations at the ceiling unchanged (hand-written 4494, generated 24932). `decl_check.py --strict
+--base origin/main` PASS (nothing new), `struct_check.py --base origin/main` PASS, `fakematch.py --unset
+--strict`, `rename.py --check` and `policy_check.py` clean, `drafts.py build-check --base origin/main` breaks 0.
 
 **Sampled read of reflection-declared at generator d251fedf7f4e: pass (#1152, 2026-12-09).**
 
