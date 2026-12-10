@@ -39,7 +39,8 @@ It asks about:
     clusters such as `-iXDELETE` are read letter by letter);
   - a variable, parameter expansion, substitution, glob or brace expansion: as the command word, anywhere in
     a git argument list, in a gh argument list (except gh's read-only commands: pr view/checks/diff/list/status,
-    run view/list/watch, issue view/list), in the words a wrapper (`timeout`, `env`, `sudo`, ...) reads, in
+    run view/list/watch, issue view/list, and a double-quoted one as the value of a text option such as
+    `--body-file "$BODY"`), in the words a wrapper (`timeout`, `env`, `sudo`, ...) reads, in
     `find`'s arguments, or where a shell or an interpreter reads its options;
   - what it cannot read: a comment, a here-document or a `case` inside a command substitution, an escape inside
     a backtick substitution, an unclosed one, `<( )` or `>( )`, `$'...'`, `find -exec` (and -execdir, -ok,

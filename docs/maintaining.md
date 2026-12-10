@@ -102,7 +102,8 @@ about:
   `graphql` at all (flag clusters such as `-iXDELETE` are read letter by letter);
 - a variable, parameter expansion, substitution, glob or brace expansion as the command word, anywhere in a git
   argument list, in a gh argument list (except gh's read-only `pr view/checks/diff/list/status`,
-  `run view/list/watch`, `issue view/list`), in a wrapper's words (`timeout`, `env`, `sudo` and the like), in
+  `run view/list/watch`, `issue view/list`, and a double-quoted one as the value of `--body`, `--title`,
+  `--body-file`, `--subject` or `--match-head-commit`), in a wrapper's words (`timeout`, `env`, `sudo` and the like), in
   `find`'s arguments, or where a shell or an interpreter reads its options (`bash "$S"`). No variable is
   expanded, not even one the same line sets;
 - what it does not read: a comment, a here-document or a `case` inside a command substitution, an escape inside
