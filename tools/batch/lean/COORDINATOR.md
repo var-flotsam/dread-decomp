@@ -135,8 +135,8 @@ lines: do what that step below says, then run it again; it starts at the step it
 (`build/lean/finish.json`; a record that lists passes without a tree is ignored, and the run starts at step 5).
 Each passed step records the tree by content (the tree id of the working tree as `git add -A` would commit it,
 built in a temporary index, with the submodules, `--base` and what it names; finish's git commands run with
-`GIT_OPTIONAL_LOCKS=0`, so the real index is written only by the last mile's `git checkout` at step 5, never by
-a read); when the record no longer holds, the run goes again from step 5 when the tag, the
+`GIT_OPTIONAL_LOCKS=0`, so the real index's entries and staged texts change only by the last mile's `git checkout`
+at step 5; a worktree `git diff` may still refresh its stat data, so its bytes and time can change); when the record no longer holds, the run goes again from step 5 when the tag, the
 branch, `build/lean/config.json` or `queue.json` as step 6 left it changed (land and file are safe to run again),
 from step 9 when anything under `src/`, `include/`, `tools/` or `lib/`, the `--base` name or the merge base
 changed, from step 10 when the commit `--base` names moved, and from step 11 on any other change, and says so. A
@@ -240,7 +240,10 @@ revert is in progress. Each step below says what it runs and, where it stops, wh
     split the pull request; and the tool tests. A `REFS` line on a registers-only function is a wrong callee or
     global: fix it or send the file back.
     A check.py that runs past the step's time may leave `data/functions/` half-written: `git checkout --
-    data/functions` by hand.
+    data/functions` by hand. `finish` cannot tell check.py's own writes (`data/functions/`,
+    `data/inline_statics.csv`, `data/reloc_ceiling.csv`, `data/equivalence.csv`) from an outside write to those
+    files made while check.py runs: that one is not seen by finish and is caught by CI's `check` (a stale verdict,
+    a derived file that does not match); and a change made and undone between two of finish's looks is invisible.
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
     and open the pull request with `build/lean/pr_body.md` (the template's headings, written by `finish`; fill
     its lines marked TO FILL); its "What this changes" is the run's journal

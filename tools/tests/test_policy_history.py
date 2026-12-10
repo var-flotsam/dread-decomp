@@ -132,6 +132,20 @@ class Tree(Repo):
         self.assertIn(f"policy: 2 files of tree {tree[:12]} changed since main checked, 2 problems", out)
         self.assertEqual(git(self.repo, "status", "--porcelain").stdout.count("??"), 1)   # the real index as it was
 
+    def test_a_path_the_console_cannot_encode_is_shown_escaped(self):
+        git(self.repo, "checkout", "-q", "-b", "topic")
+        (self.repo / "名前.md").write_text(f"see {HOME}\n", encoding="utf-8")
+        raw = io.BytesIO()
+        console = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")   # a Windows console's code page
+        with redirect_stdout(console):
+            rc = policy_check.check_tree(self.repo, self.tree(), "main")
+        console.flush()
+        out = raw.getvalue().decode("cp1252")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("policy: \\u540d\\u524d.md (blob ", out)
+        self.assertIn("home path", out)
+        self.assertIn("1 problems", out)
+
     def test_a_clean_tree_passes(self):
         git(self.repo, "checkout", "-q", "-b", "topic")
         (self.repo / "ok.md").write_text("fine\n", encoding="utf-8")

@@ -156,8 +156,16 @@ class Base(unittest.TestCase):
         self.answers["git ls-files"] = (0, rel + "\0")
 
 
+def git_env():
+    """The environment every git call of these tests runs in: no GIT_* variable another test may have left in
+    os.environ (an index, a directory, a work tree), no global or system configuration, no optional locks."""
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0")
+    return env
+
+
 def g(root, *a, check=True):
-    r = subprocess.run(["git", *a], cwd=root, capture_output=True, text=True)
+    r = subprocess.run(["git", *a], cwd=Path(root).resolve(), capture_output=True, text=True, env=git_env())
     if r.returncode and check:
         raise RuntimeError(f"git {a}: {r.stderr}")
     return r.stdout
@@ -478,18 +486,23 @@ class Fingerprint(Repo):
         self.answers["decl_plan"], self.answers["hub_migrate"] = chunk, migrate
         self.assertEqual(self.finish(start=10)[0], 0, self.last)
 
-    def test_n14_the_real_index_keeps_its_bytes_and_time(self):
+    def test_n14_the_real_index_keeps_its_entries(self):
+        # finish's own git calls read os.environ: set it here, so no GIT_* variable or working directory another
+        # test left behind decides what this test sees
+        self.enterContext(mock.patch.dict(os.environ, git_env(), clear=True))
         self.passed()
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.root)
         self.w("src/game/A.cpp", "int staged;\n")
         g(self.root, "add", "src/game/A.cpp")
         self.w("src/game/A.cpp", "int unstaged;\n")
         self.w("src/game/N.cpp", "int n;\n")
-        index = self.root / ".git" / "index"
-        before = (index.read_bytes(), index.stat().st_mtime_ns, g(self.root, "status", "--porcelain"))
-        index_now = (index.read_bytes(), index.stat().st_mtime_ns)
+        # what finish guarantees is the index's entries and staged texts, and so what `git status` says; not its
+        # bytes or mtime: a worktree `git diff` (steps 7 and 9, the last mile) refreshes the stat data of a
+        # "racily clean" entry (one as new as its file), which GIT_OPTIONAL_LOCKS does not cover
+        before = (g(self.root, "ls-files", "-s"), g(self.root, "status", "--porcelain"))
         self.assertEqual(self.finish()[0], 0, self.last)
-        self.assertEqual((index.read_bytes(), index.stat().st_mtime_ns), index_now)
-        self.assertEqual(g(self.root, "status", "--porcelain"), before[2])
+        self.assertEqual((g(self.root, "ls-files", "-s"), g(self.root, "status", "--porcelain")), before)
 
     def test_n16_n17_refused_during_a_merge_or_a_rebase(self):
         g(self.root, "checkout", "-qb", "other", "main")
@@ -654,6 +667,23 @@ class Accept(Repo):
         self.assertEqual(self.finish(accept=10)[0], 0)
         self.assertIn("`chunk_1.tsv: LEFT  src/game/A.cpp  keeps its own declaration`", self.body())
 
+    def test_accept_10_after_step_10_wrote_sources_says_to_run_finish_once_more(self):
+        self.passed()
+        self.answers["decl_plan"] = self.plan
+
+        def migrate(cmd):
+            self.w("include/game/A.h", "int a(); // moved\n")
+            return 1, "  migrated include/game/A.h\n  LEFT src/game/B.cpp: copy kept\n1 rebuild round\n"
+        self.answers["hub_migrate"] = migrate
+        code, out = self.finish(start=10)
+        self.assertEqual(code, 2, out)
+        self.assertIn("--accept 10", out)
+        code, out = self.finish(accept=10)
+        self.assertEqual(code, 1, out)
+        self.assertIn("--accept 10: step 10 changed the run's sources, so step 9 has not passed on the tree it left: "
+                      "run finish once more (steps 9 and 10 rerun on the tree step 10 left), then --accept 10", out)
+        self.assertNotIn(10, self.state()["passed"])
+
     def test_s27_accept_before_a_stop_at_another_step_at_11_and_with_from(self):
         self.assertEqual(self.finish(accept=9)[0], 1)
         self.stop9(from_pass=False)
@@ -705,7 +735,7 @@ def graded(root, out, e, text=None):
         if text is not None:
             (root / e["file"]).write_text(text, encoding="utf-8", newline="")
             state, path = trymod.load_state({**e, "budget": 3}, out=out, cfg={})
-            trymod.note_text(state, str(root / e["file"]))
+            trymod.note_text(state, str(root / e["file"]), trymod.config().get("started"))
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(state), encoding="utf-8")
     with mock.patch.object(coord, "ROOT", root), mock.patch.object(coord, "OUT", out), \
@@ -796,6 +826,21 @@ class LastMile(Repo):
         self.assertEqual(code, 2, out)
         self.assertIn("no text try.py graded for its last job", out)
         self.assertIn("second_job", self.text())
+
+    def test_a_record_of_another_run_or_without_its_run_is_no_record(self):
+        for record in ({"started": 0}, {}):   # an earlier run's record; one an older try.py wrote
+            with self.subTest(record=record):
+                self.handed_back("int worker;\n")
+                path = self.out / "attempts" / "7100000100.json"
+                state = {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if k != "started"}
+                path.write_text(json.dumps({**state, **record}), encoding="utf-8")
+                code, out = self.finish()
+                self.assertEqual(code, 2, out)
+                self.assertIn("no text try.py graded for its last job on record (build/lean/attempts/7100000100.json",
+                              out)
+                self.assertIn("worker", self.text())
+                for name in ("finish.json", "last_mile.json"):
+                    (self.out / name).unlink(missing_ok=True)
 
     def test_s42_a_staged_target_stops(self):
         self.handed_back("int worker_non_matching;\n")
@@ -1421,9 +1466,39 @@ class Coord(unittest.TestCase):
             (root / "src" / "A.cpp").write_bytes(b"int w;\n")
             state = {}
             with mock.patch.object(trymod, "ROOT", root):
-                trymod.note_text(state, str(root / "src" / "A.cpp"))
-            self.assertEqual(state, {"file": "src/A.cpp", "last_sha": hashlib.sha256(b"int w;\n").hexdigest()})
-            self.assertIn("note_text(state, src)", (KIT / "try.py").read_text(encoding="utf-8"))
+                trymod.note_text(state, str(root / "src" / "A.cpp"), 7)
+            self.assertEqual(state, {"file": "src/A.cpp", "started": 7,
+                                     "last_sha": hashlib.sha256(b"int w;\n").hexdigest()})
+
+    def test_try_py_hashes_the_text_before_trymatch_grades_it(self):
+        """An edit made while trymatch builds is not the graded text: last_sha is the bytes as they were when the
+        build started, and the record names this run (config.json `started`)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "build" / "lean"
+            out.mkdir(parents=True)
+            src = root / "src" / "game" / "CFoo_Get_l000100.cpp"
+            src.parent.mkdir(parents=True)
+            src.write_bytes(b"int graded;\n")
+            (out / "config.json").write_text('{"started": 7}', encoding="utf-8")
+            (out / "queue.json").write_text(json.dumps([{"addr": "7100000100", "size": 200, "status": "running",
+                                                         "budget": 3, "attempts": [], "file": "src/game/x.cpp"}]),
+                                            encoding="utf-8")
+
+            def trymatch(cmd, **kw):
+                src.write_bytes(b"int edited_while_it_built;\n")
+                return mock.Mock(returncode=1, stderr="", stdout="  87.5%  0x7100000100  fn_7100000100  orig 200 B, "
+                                 "ours 204 B, 6 differing insns\n  KIND   registers\n0/1 functions match\n")
+
+            with mock.patch.object(trymod, "ROOT", root), mock.patch.object(trymod, "OUT", out), \
+                    mock.patch.object(trymod.subprocess, "run", trymatch), \
+                    mock.patch.object(trymod, "verifier_refusal", lambda: None), \
+                    mock.patch.object(trymod.sys, "argv", ["try.py", str(src)]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                trymod.main()
+            state = json.loads((out / "attempts" / "7100000100.json").read_text(encoding="utf-8"))
+            self.assertEqual((state["last_sha"], state["started"], state["file"]),
+                             (hashlib.sha256(b"int graded;\n").hexdigest(), 7, "src/game/CFoo_Get_l000100.cpp"))
 
     def test_land_and_file_leave_this_run_s_own_entries_to_be_run_again(self):
         e = {"addr": "7100000100", "landed_by": "T", "filed_by": "T"}

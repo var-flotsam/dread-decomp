@@ -31,7 +31,7 @@ finish is an unattended runner of gates, so it fails closed: an exit status a to
 summary line it does not find, a git command that fails, output it cannot read, or a step that runs past its time
 (60 minutes; the gates 150) stops the run with the step's log and the first error lines. A step's pass is never
 taken on stale evidence. Each completed step records the tree by content: the tree id `git write-tree` gives for
-the working tree (`git add -A` into a temporary index under build/lean/finish/; the real index is never touched),
+the working tree (`git add -A` into a temporary index under build/lean/finish/; the fingerprint only reads the real index),
 the submodules' commits and uncommitted changes, --base and what it names. A later run starts again
   - at step 5 when the tag, the branch, build/lean/config.json, or build/lean/queue.json as step 6 left it changed
     (land and file are safe to run again);
@@ -70,7 +70,7 @@ unstaged or untracked: a run commits nothing until step 12, and `fakematch.py --
 The last mile (prepare.py --from-src): after land, step 5 puts the committed text back in this run's target files
 that did not match (`git checkout -- <file>`, which writes the index's text: so only a file with nothing staged).
 It restores a file only when it is under src/ and its bytes are the text try.py last graded for the function's last
-job (`last_sha` in build/lean/attempts/<addr>.json, for that job); otherwise it stops and names the file (and the
+job (`last_sha` in build/lean/attempts/<addr>.json, for that job of this run: its `started`); otherwise it stops and names the file (and the
 record when there is none). At most once a run (config.json `started`), never once step 9 has started: the mark is
 kept in build/lean/last_mile.json and in each queue entry (`last_mile_run`), so deleting either file, or
 finish.json, does not repeat it.
@@ -78,7 +78,9 @@ finish.json, does not repeat it.
 One finish at a time per build/lean (build/lean/finish.lock, tools/dread/runlock.py: a dead holder's lock is taken
 over). finish refuses to run while anything under tools/ (tracked or untracked) differs from HEAD's committed text,
 and while a merge, rebase, cherry-pick or revert is in progress or a path is unmerged. Paths are read from git
-with -z, and git runs with GIT_OPTIONAL_LOCKS=0 (a read never rewrites the real index).
+with -z, and git runs with GIT_OPTIONAL_LOCKS=0 (`git status` never rewrites the real index). The real index's
+entries and staged texts change only by the last mile's `git checkout`; a worktree `git diff` may still refresh the
+stat data of a racily clean entry, so its bytes and mtime can change.
 
 Not a verifier file: it grades nothing itself and runs `coord.py land` as a command.
 """
@@ -166,7 +168,7 @@ def run(cmd: list[str], root: Path, timeout: float | None = None, env: dict | No
     """One command in the worktree: (exit status, stdout, stderr). Output goes through files, not pipes, so a
     timeout that kills the command's process tree cannot hang on a pipe a grandchild holds; a timeout raises
     subprocess.TimeoutExpired, and an interrupt (Ctrl+C) kills the tree before it goes on up. git runs with
-    GIT_OPTIONAL_LOCKS=0, so a read (`git status`) never refreshes the real index."""
+    GIT_OPTIONAL_LOCKS=0, so `git status` never refreshes the real index (a worktree `git diff` still may)."""
     if cmd and cmd[0] == "git":
         env = {**(os.environ if env is None else env), "GIT_OPTIONAL_LOCKS": "0"}
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
@@ -391,7 +393,7 @@ def last_mile(s: Step) -> list[str]:
             continue   # the committed text already: nothing to put back
         elif graded is None:
             problems.append(f"{f}: no text try.py graded for its last job on record ({c.rel(record)} has no "
-                            "`last_sha` for that job)")
+                            "`last_sha` for that job of this run, config.json `started`)")
         elif sha_of(c.root / f) != graded:
             problems.append(f"{f}: not the text try.py last graded for its job ({c.rel(record)}; changed since)")
         else:
@@ -413,12 +415,15 @@ def last_mile(s: Step) -> list[str]:
 
 def last_graded(c: Context, e: dict) -> str | None:
     """The sha256 of the text try.py last graded for the entry's last job (build/lean/attempts/<addr>.json, written
-    by try.py: `job` the job's index, `last_sha` the bytes it graded last), or None when there is none on record."""
+    by try.py: `job` the job's index, `last_sha` the bytes it graded last, `started` the run), or None when there is
+    none on record for this run (a record without `started`, or of another run, is none)."""
     try:
         state = json.loads((c.out / "attempts" / f"{e['addr']}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
     if state.get("job") != len(e.get("attempts") or []) - 1 or state.get("file") != e.get("file"):
+        return None
+    if "started" not in state or state["started"] != c.config().get("started"):   # another run's record
         return None
     return state.get("last_sha") or None
 
@@ -853,7 +858,7 @@ def digest(*parts: str) -> str:
 
 def fingerprint(c: Context) -> dict:
     """The tree by content: the id of the tree `git add -A` would commit (into a temporary index, a copy of the real
-    one, under build/lean/finish/; the real index is never touched; the tree step 12's commit would hold), the
+    one, under build/lean/finish/; the real index is only read; the tree step 12's commit would hold), the
     submodules (their commits and uncommitted changes), --base, what it names and the merge base with it, and the
     branch."""
     said = c.git("rev-parse", *[a for n in IN_PROGRESS for a in ("--git-path", n)], "--git-path", "index",
@@ -1063,7 +1068,11 @@ def plan_start(c: Context, state: dict, fp: dict, ctx: dict, start: int | None, 
         if stopped.get("fingerprint") != fp or stopped.get("context") != ctx:
             raise Stop(f"--accept {accept}: the tree changed since step {accept} stopped, so what it listed is not "
                        "what is there now: run finish again and judge its new stop")
-        if any(n not in state["passed"] for n in STEPS if n < accept):
+        missing = [n for n in STEPS if n < accept and n not in state["passed"]]
+        if accept == 10 and missing == [9]:   # step 10 itself wrote under src/ or include/, which step 9 reads
+            raise Stop("--accept 10: step 10 changed the run's sources, so step 9 has not passed on the tree it left: "
+                       "run finish once more (steps 9 and 10 rerun on the tree step 10 left), then --accept 10")
+        if missing:
             raise Stop(f"--accept {accept}: a step before it has not passed on this tree")
         state["steps"].setdefault(str(accept), {})["status"] = "accepted"
         state["passed"] = sorted(set(state["passed"]) | {accept})

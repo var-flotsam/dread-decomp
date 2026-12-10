@@ -275,8 +275,9 @@ def check_tree(cwd: Path, tree: str, against: str) -> int:
             listed[path] = meta.split()[2]
     blobs = [(sha, path) for path, sha in listed.items()]
     bad = blob_problems(cwd, blobs)
-    for path, sha, p in bad:
-        print(f"policy: {path} (blob {sha[:12]}): {p}")
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    for path, sha, p in bad:   # a path the console cannot encode is shown escaped, not lost to an encoding error
+        print(f"policy: {path} (blob {sha[:12]}): {p}".encode(encoding, "backslashreplace").decode(encoding))
     split = verifier_split(against, names)
     print(f"policy: {len(blobs)} files of tree {tree[:12]} changed since {against} checked, {len(bad) + split} problems")
     return 1 if bad or split else 0
