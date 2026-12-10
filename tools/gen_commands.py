@@ -30,8 +30,13 @@ GROUPS: list[tuple[str, list[str]]] = [
                                   "gen_vtable_addresses", "gen_vtable_classes"]),
     ("Matching", ["trymatch", "unit_try", "asmdiff", "nearcopy", "idiom", "hubs", "shape_census", "objdiff_gen"]),
     ("Checks and progress", ["check", "verify", "progress", "daily", "policy_check", "decl_check", "struct_check", "lost_matches", "fnlist_check", "ceiling_check", "name_check", "name_prefix_check", "rename", "rename_global", "documented_unknowns", "name_batch", "member_batch", "match_batch", "equiv_test", "equiv_audit", "ref_check", "permute", "drafts", "fakematch", "sample_review", "refl_families", "family_read", "dashboard_export", "status_card", "tu_status", "journal_sync",
+<<<<<<< HEAD
                              "refresh", "gen_commands", "doc_sizes"]),
     ("Refactoring (header migrations, file moves)", ["decl_plan", "hub_migrate", "struct_migrate", "baseline", "objsame", "unit_move", "objcompare"]),
+=======
+                             "refresh", "gen_commands"]),
+    ("Refactoring (header migrations, file moves)", ["decl_plan", "hub_migrate", "struct_migrate", "baseline", "objsame", "unit_move", "objcompare", "table_merge"]),
+>>>>>>> origin/main
     ("Port", ["port_sweep", "port_link", "port_lift", "port_addresses", "port_imports", "test_port_loader",
               "boot_distance", "forwarded_args", "recomp_trace", "nvn_procs", "bshdat", "pcode_emu", "ghidra/pcode"]),
 ]

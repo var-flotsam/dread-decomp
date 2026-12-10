@@ -840,6 +840,15 @@ Compare two trees of compiled objects function by function: code bytes and reloc
 python tools/objcompare.py build/units_before build/check/compile-only
 ```
 
+### `tools/table_merge.py`
+
+Merge a keyed table (one CSV row per line) row by row, as a git merge driver.
+
+```sh
+python tools/table_merge.py <base> <ours> <theirs> <path>     # the driver: writes <ours>
+python tools/table_merge.py --check                           # is the driver set up in this clone?
+```
+
 ## Port
 
 ### `tools/port_sweep.py`
