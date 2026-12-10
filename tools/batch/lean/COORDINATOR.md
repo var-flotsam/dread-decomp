@@ -90,6 +90,16 @@ or `differs`. Everything but a match is in
 
 ## After the workers
 
+**One command.** Once every worker is back, `PY tools/batch/lean/coord.py finish --tag <run>` runs steps 5 to 11
+below in order (`tools/batch/lean/finish.py`). Each step's commands and their full output go to
+`build/lean/finish/<NN>_<step>.log`; the terminal gets one line a step. It stops at the first step that needs a
+decision and prints the lines to look at: do what that step below says, then run it again, and it starts at the
+step it stopped at (`build/lean/finish.json`). `--from N` starts at step N: `--from N+1` goes on past a stop you
+judged fine as it is, `--from 5` starts over. Read a step's log only when it stopped there. When step 11 passes,
+it writes the pull request's description, `build/lean/pr_body.md`, from `usage.py` and `coord.py stats` (step
+13's figures) and what it recorded of the steps; `coord.py body --tag <run>` writes it again. Each step below says
+what it runs and, where it stops, what to do.
+
    **Continuing a queue.** A second run may keep `build/lean/queue.json` after the first run's pull request
    merged (a new branch in the same worktree; the verifier hashes unchanged). Give `land` and `file` the run's tag
    (`land --tag <run>`, `file --tag <run>`): each records it in the entry (`landed_by`, `filed_by`) and leaves
@@ -129,7 +139,9 @@ or `differs`. Everything but a match is in
    Then `PY tools/equiv_test.py --version 2.1.0 <the moved files that do not match> --write`: the `proved`
    verdict in `data/equivalence.csv` is what makes a registers-only function count.
 9. **Readability.** `PY tools/fakematch.py --unneeded-barriers --base origin/main --write` removes the
-   barriers that change no function's code. Then `PY tools/fakematch.py --base origin/main --list`: a barrier, an inlining attribute or a
+   barriers that change no function's code. (`finish` names the run's sources instead of `--base`: those under
+   `src/` added or changed since the merge base, staged or not; `--base` reads commits only, and the run commits
+   nothing before step 12. It stops on any form `--list` shows or any unset read `--unset` shows.) Then `PY tools/fakematch.py --base origin/main --list`: a barrier, an inlining attribute or a
    union a worker added only to match comes out, and `PY tools/fakematch.py --unset --base origin/main` lists
    every read of a variable that is not set (a text whose match proves nothing: give the callee the parameters
    it has, or send the file back); grade the file again (`drafts.py add ... --remove` if it no
@@ -146,12 +158,14 @@ or `differs`. Everything but a match is in
     with `src/` or `drafts/`; a run's pull request never needs its `Verifier-Change:` trailer), `PY tools/port_sweep.py --version 2.1.0 --jobs 8`, the tool tests. A
     `REFS` line on a registers-only function is a wrong callee or global: fix it or send the file back.
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
-    and open the pull request with the template's headings; its "What this changes" is the run's journal
+    and open the pull request with `build/lean/pr_body.md` (the template's headings, written by `finish`; fill
+    its lines marked TO FILL); its "What this changes" is the run's journal
     entry (`docs/JOURNAL.md` is filled from it after the merge, so the branch leaves the journal alone). You are the coordinator of this work, so you merge it
     once the required checks are green and `gh pr view <n> --json mergeStateStatus` says `CLEAN`
     (`gh pr merge <n> --merge --match-head-commit <sha>`, never `--admin`): a plain merge from the admin
     account also merges a branch that is behind `main` (`docs/maintaining.md`, "Bypass").
-13. **Report.** `PY tools/batch/lean/usage.py` and `coord.py stats`: matches, registers-only results and
+13. **Report.** `build/lean/pr_body.md` has these figures already; `PY tools/batch/lean/usage.py` and `coord.py stats`
+    print them in full: matches, registers-only results and
     what became of them (matched by the permuter, verified, held and why), the attempt each match came on
     (`matched_on_attempt`) and the matches with and without a reference (`references`), API-equivalent
     dollars per matched KB and the median start against the earlier runs (`tools/batch/README.md`); beside the

@@ -40,6 +40,13 @@
                           rates; the attempt each match came on (try.py's count; "after the budget" for a
                           filed match), which is what the attempt budget is set from
   coord.py reset-running  requeue jobs left "running" by an interrupted wave
+  coord.py finish --tag T [--from N] [--base REF]
+                          COORDINATOR.md's steps 5 to 11 in one command (finish.py): each step's full output to
+                          build/lean/finish/, one line a step on the terminal, a stop at the first step that needs
+                          a decision (run it again after the fix: it starts there), and once step 11 passes the pull
+                          request body, build/lean/pr_body.md, from usage.py and stats
+  coord.py body --tag T [--base REF]
+                          write build/lean/pr_body.md again (finish.py)
 
 A worker with several functions pays its start-up once: every lean worker starts at about 100,000 tokens, so
 one function per worker cost about 736,000 tokens a match in the pilot of 2026-11-12, where the batch runs of
@@ -611,10 +618,15 @@ def attempt_stats(q):
 
 
 def stats(q):
+    """Print stats_data(q) as one JSON line."""
+    print(json.dumps(stats_data(q), default=dict))
+
+
+def stats_data(q):
     """Counts by the queue's status (the workers' word, land's regrade), by model and outcome, and by tier, as
     before. Beside them, on their own: each function whose filed grade (coord.py file) is not its worker's outcome
     (`filed_grade_differs`), the matches among them (`filed_as_match_not_landed`), and the status counts with the
-    filed grades taken (`status_with_filed_grades`)."""
+    filed grades taken (`status_with_filed_grades`). finish.py's pull request body reads it."""
     st = Counter(e["status"] for e in q)
     att = Counter((a["model"], a["outcome"]) for e in q for a in e["attempts"])
     tiers = {}
@@ -628,14 +640,18 @@ def stats(q):
     held = {f"0x{e['addr']}": e.get("held", "") for e in q if e["status"] == "held"}
     if held:   # matches land held back, counted apart from `failed`
         extra["held"] = held
-    print(json.dumps({"status": st, "attempts": {f"{m}/{o}": c for (m, o), c in att.items()},
-                      "tiers": tiers, **attempt_stats(q), **extra}, default=dict))
+    return {"status": dict(st), "attempts": {f"{m}/{o}": c for (m, o), c in att.items()},
+            "tiers": {k: dict(v) for k, v in tiers.items()}, **attempt_stats(q),
+            **{k: dict(v) if isinstance(v, Counter) else v for k, v in extra.items()}}
 
 
 def main():
     cmd = sys.argv[1]
     if cmd == "file" and "--tag" not in sys.argv:
         sys.exit("coord.py file --tag <run name>")
+    if cmd in ("finish", "body"):   # steps 5 to 11 and the pull request body: finish.py, not a verifier file
+        import finish
+        return finish.main(sys.argv[1:], stats_data)
     q = load()
     if cmd in ("record", "wave", "land", "file"):
         n = record(q)
