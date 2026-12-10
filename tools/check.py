@@ -49,7 +49,9 @@ its unit folds the getter's call into its result) is compared with what that fun
 the original, when the function maps to an address and matches with no wrong relocation (inline_statics.owned):
 a different address is a RELOC line (kind `static`); the agreeing references, the function's own with them, count
 as `static` once the conditions above other than the record and the guard's order hold (at least two functions,
-writable data, no other symbol or named global there); otherwise they stay unchecked. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+writable data, no other symbol or named global there); otherwise they stay unchecked. When the function's own
+references name two addresses for one of its statics, each of them is a RELOC line (kind `static`) and
+`STATIC  <addr>  <name>: its own function names it at ...` fails the run. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).
@@ -492,7 +494,7 @@ def special_mismatches(res: asmdiff.FunctionResult, original: asmdiff.Original, 
 
 
 def owned_statics(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdiff.RelocReport], defined: set[str],
-                  full_names: dict[str, str]) -> dict[int, list[list]]:
+                  full_names: dict[str, str], split: dict[int, list[list]] | None = None) -> dict[int, list[list]]:
     """The references the matching functions of one object (`reports`, by index in `diffs`) make to the statics
     and guards of a function of the object that is not inline (asmdiff.local_static, inline_statics.owned): each
     one whose original address agrees with what the static's own function encodes is returned under its
@@ -500,18 +502,31 @@ def owned_statics(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdif
     across the tree in run()); each one that disagrees becomes a mismatch of kind `static` in its report, no
     longer unresolved. Statics whose address is not derivable are left as they are.
 
+    A static whose own function names two addresses for it (OWNER_DISAGREES: the source merged two of the
+    original's objects into one) is not left as it is: each of that function's references to it becomes a
+    `static` mismatch in the function's report, so the function is not `O`, and `split`, when given, gets
+    `[name, why]` under the function's index, a line that fails the run (run(); review of 2026-12-08, R2-15).
+
     An owner must have no wrong relocation of any kind, an owned static's included: a function that would itself
-    gain a `static` mismatch (for another function's static) is no longer an owner, and the addresses are derived
-    again without it, until no owner disagrees with another's (each round only removes owners, so it ends)."""
+    gain a `static` mismatch (for another function's static, or for one of its own it names at two addresses) is
+    no longer an owner, and the addresses are derived again without it, until no owner disagrees with another's
+    (each round only removes owners, so it ends)."""
     matched = {diffs[i].symbol for i, rep in reports.items() if not rep.mismatches}
     sites = [inline_statics.Site(diffs[i].symbol, off, sym, use, where)
              for i, rep in reports.items() for off, sym, use, where in rep.owned]
     if not sites:
         return {}
+    disagreeing: dict[str, tuple[str, list[int]]] = {}   # static -> (its function, the addresses it names)
     while True:
-        derived, _problems = inline_statics.owned(sites, defined, matched)
+        derived, problems = inline_statics.owned(sites, defined, matched)
+        for p in problems:
+            if p.reason == inline_statics.OWNER_DISAGREES:
+                owner = inline_statics.owner_symbol(p.symbol, defined)
+                disagreeing[p.symbol] = (owner, sorted({s.address for s in sites
+                                                        if s.symbol == p.symbol and s.function == owner}))
         owners = {owner for owner, _address in derived.values()}
         wrong = {s.function for s in sites if s.symbol in derived and s.address != derived[s.symbol][1]} & owners
+        wrong |= {owner for owner, _addresses in disagreeing.values()} & matched
         if not wrong:
             break
         matched -= wrong
@@ -519,6 +534,18 @@ def owned_statics(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdif
     out: dict[int, list[list]] = {}
     for i, rep in reports.items():
         for off, sym, use, where in rep.owned:
+            if sym in disagreeing and disagreeing[sym][0] == diffs[i].symbol:
+                addresses = disagreeing[sym][1]
+                name = strip_params(full_names.get(sym, sym))
+                named = ", ".join(f"{a:#x}" for a in addresses)
+                rep.unchecked["unresolved"] -= 1
+                rep.unresolved.remove((sym, use))
+                rep.mismatches.append(asmdiff.RelocMismatch(
+                    off, "static", sym, diffs[i].relocs[off].addend, next(a for a in addresses if a != where),
+                    where, detail=f"{name}: its own function names {named}; this reference"))
+                if split is not None and [name, named] not in split.get(i, []):
+                    split.setdefault(i, []).append([name, named])
+                continue
             if sym not in derived:
                 continue
             owner, address = derived[sym]
@@ -566,16 +593,19 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
                 for m in special:  # now a mismatch, no longer unresolved
                     rep.unresolved.remove(next(u for u in rep.unresolved if u[0] == m.symbol))
             reports[i] = rep
-    owned = owned_statics(diffs, reports, defined, full_names)
+    split: dict[int, list[list]] = {}
+    owned = owned_statics(diffs, reports, defined, full_names, split)
     out = []
     for i, res in enumerate(diffs):
         e = {"symbol": res.symbol, "name": names.get(res.symbol, res.symbol), "address": res.address,
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
-             "unresolved": [], "statics": [], "owned": [], "mismatches": [], "reloc_lines": []}
+             "unresolved": [], "statics": [], "owned": [], "split": [], "mismatches": [], "reloc_lines": []}
         if i in reports:
             rep = reports[i]
             # The references to the statics of a matching function of this object (inline_statics.owned).
             e["owned"] = owned.get(i, [])
+            # Its own statics it names at two addresses (owned_statics): a failing line in run().
+            e["split"] = split.get(i, [])
             e["checked"], e["unchecked"] = dict(rep.checked), dict(rep.unchecked)
             # What each unresolved relocation names, for the ratchet's message (tools/dread/reloc_ceiling.py).
             e["unresolved"] = [[use, strip_params(full_names.get(sym, sym))] for sym, use in rep.unresolved]
@@ -1002,6 +1032,7 @@ def run(args: argparse.Namespace) -> int:
     reloc_lines: dict[str, list[str]] = {}  # address -> RELOC lines, from every file defining it
     report_only_addrs: set[str] = set()  # addresses whose mismatches are in REPORT_ONLY directories
     demoted: set[str] = set()  # addresses a mismatch demoted
+    split_statics: list[tuple[str, str, str]] = []  # (function, static, addresses): one static named at two (owned_statics)
     report = asmdiff.RelocReport()
     unchecked: Counter = Counter()  # (scope, kind) -> unchecked relocations (tools/dread/reloc_ceiling.py)
     unresolved_of: dict[str, list[str]] = {}  # hand-written function's address -> `use name` of each unresolved one
@@ -1049,6 +1080,7 @@ def run(args: argparse.Namespace) -> int:
                     else:
                         status = notes.get(short, "W")
                         demoted.add(addr)
+                        split_statics.extend((addr, name, named) for name, named in e.get("split", []))
                     reloc_lines.setdefault(addr, []).extend(e["reloc_lines"])
             results[addr] = (status, e["name"], e["score"])
             if status == "m" and short in texts:
@@ -1096,6 +1128,13 @@ def run(args: argparse.Namespace) -> int:
         [e for src, _ in pairs for e in entries[src]], args, failed)
     if not args.no_reloc:
         report_owned(owned_problems, owned_ok, owned_found, [e for src, _ in pairs for e in entries[src]])
+        # A function that names one of its own statics at two addresses merged two of the original's objects
+        # into one: a difference in behaviour, which fails the run as the same contradiction does for an inline
+        # function's static (review of 2026-12-08, R2-15). Its references are `static` RELOC lines above.
+        for addr, name, named in sorted(split_statics):
+            print(f"STATIC  {addr}  {name}: its own function names it at {named}; the original has one object "
+                  "at each, so the source needs two")
+        static_failures += len(split_statics)
     rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed)
     # Parallel workstreams can each define the same function (e.g. a clone and a lifted copy).
     # The Phase 3 identification samples overlap other sources by design and are not counted.

@@ -593,7 +593,14 @@ void fn_7100e8f6bc(UnkMinimapOwner* self) {
 
 const base::math::CVector3D* GetMinimapMarkerColorForKind(const void* kind);
 
-inline UnkMinimapVec3 operator*(const base::math::CVector3D& v, f32 s) { return UnkMinimapVec3(v.x * s, v.y * s, v.z * s); }
+// A colour scaled into the minimap's vector. Not a global operator*(const CVector3D&, f32): that has one linker
+// name in every unit, and another unit's global one (the Shelmit plasma ray's angle unit, until it moved to
+// base/math/CVectorOps.h's, which is in namespace base::math and has another linker name) returned a CVector3D;
+// the linker keeps one body of an inline function for all of them (review of 2026-12-08, R2-12). Not `static`
+// either: a static helper reorders fn_7100ea3f7c.
+inline UnkMinimapVec3 ScaledMinimapVec3(const base::math::CVector3D& v, f32 s) {
+    return UnkMinimapVec3(v.x * s, v.y * s, v.z * s);
+}
 
 // The colour and the word fn_7100eb8a20 takes with a marker's shape.
 struct UnkMinimapMarkerColor {
@@ -619,7 +626,7 @@ void fn_7100ea3f7c(UnkMinimapOwner* self) {
             marker->box.max_y >= self->view.min_y && marker->box.min_y <= self->view.max_y) {
             UnkMinimapDrawList* lists = g_unk_71729cdaa0.lists;
             fn_7100eb8a20(&lists[0], &lists[3], &lists[1], marker->shape,
-                          UnkMinimapMarkerColor(*GetMinimapMarkerColorForKind(marker->kind) * 0.3f, 0.0f),
+                          UnkMinimapMarkerColor(ScaledMinimapVec3(*GetMinimapMarkerColorForKind(marker->kind), 0.3f), 0.0f),
                           UnkMinimapMarkerArg(marker->field_0x78));
         }
     }
