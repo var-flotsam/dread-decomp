@@ -14,6 +14,13 @@ budget are free, then each one counts), and CONFIRM runs after a match (declfile
 Outside a running job (coord.py land, a hand run) nothing is counted. The count also keeps the file last
 graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it.
 
+The early stop (#1184). A run may set a line in config.json (`early_stop`: {"after": N, "under": S}, from
+prepare.py --early-stop-after/--early-stop-under): once a job has N graded attempts without a match and its best
+score is under S%, the job ends there, as if its budget were spent (EARLY STOP, exit status 3), and the count
+records `ended_early`. Without the key nothing changes. The line comes from the runs' own record
+(tools/batch/lean/outcomes.py, "Early stop"): how often a job whose best was that low after N attempts went on
+to match.
+
 A text already graded. Within one run, a function's text that is the same as one try.py has graded for that
 function (comments and whitespace aside, with the same extra compiler flags) is not built again and costs no
 attempt: try.py prints `ALREADY GRADED: <that run's result>` and the output it printed then, with the exit
@@ -123,8 +130,19 @@ def repo_path(src):
         return Path(src).as_posix()
 
 
-def load_state(entry, out=None):
-    """This job's count so far. A count left by an earlier job of the same function is not this job's."""
+def early_line(cfg):
+    """The run's early-stop line, {"after": N, "under": S} (config.json `early_stop`), or None when it sets none."""
+    line = (cfg or {}).get("early_stop") or {}
+    try:
+        after, under = int(line["after"]), float(line["under"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return {"after": after, "under": under} if after >= 1 and under > 0 else None
+
+
+def load_state(entry, out=None, cfg=None):
+    """This job's count so far. A count left by an earlier job of the same function is not this job's. The run's
+    early-stop line (config.json) goes into the count, so spent() and count() read it from there."""
     job = len(entry.get("attempts") or [])
     path = (out or OUT) / "attempts" / f"{entry['addr']}.json"
     try:
@@ -134,6 +152,7 @@ def load_state(entry, out=None):
     if state.get("job") != job:
         state = {"addr": entry["addr"], "job": job, "graded": [], "build_failures": 0, "confirm": 0}
     state["budget"] = int(entry["budget"])
+    state["early_stop"] = early_line(config() if cfg is None else cfg)
     return state, path
 
 
@@ -144,16 +163,27 @@ def spent(state):
         return "the function matched and the confirmation runs are used"
     if not matched and len(state["graded"]) >= state["budget"]:
         return f"{len(state['graded'])} of {state['budget']} attempts are graded"
-    return None
+    return None if matched else early(state)
 
 
 def best(state):
     return max((g["score"] for g in state["graded"]), default=0.0)
 
 
+def early(state):
+    """Why the job ends before its budget is spent (the run's early-stop line), or None."""
+    line = state.get("early_stop")
+    n = len(state["graded"])
+    if not line or n < line["after"] or n >= state["budget"] or best(state) >= line["under"]:
+        return None
+    return (f"the best after {n} graded attempt(s) is {best(state):.1f}%, under the run's early-stop line "
+            f"({line['under']:g}% after {line['after']}; config.json)")
+
+
 def spent_line(state, why):
     last = state["graded"][-1] if state["graded"] else {}
-    return (f"BUDGET SPENT: {why} (best {best(state):.1f}%, last KIND {last.get('kind') or 'n/a'}). try.py did not "
+    head = "EARLY STOP" if state.get("ended_early") or early(state) else "BUDGET SPENT"
+    return (f"{head}: {why} (best {best(state):.1f}%, last KIND {last.get('kind') or 'n/a'}). try.py did not "
             "build. Write the result now (worker.md, step 5).")
 
 
@@ -198,6 +228,12 @@ def count(state, lines, returncode):
     if n >= budget:
         return (f"ATTEMPT {n} of {budget} graded (best {best(state):.1f}%): the budget is spent. Write the result now "
                 "(worker.md, step 5); try.py will not grade this function again.")
+    why = early(state)
+    if why:
+        state["ended_early"] = {"after": n, "best": best(state), "under": state["early_stop"]["under"]}
+        return (f"ATTEMPT {n} of {budget} graded. EARLY STOP: {why}, so this job ends here and its other "
+                f"{budget - n} attempt(s) are not spent. Write the result now (worker.md, step 5); try.py will not "
+                "grade this function again.")
     return f"ATTEMPT {n} of {budget} graded (best {best(state):.1f}%). {budget - n} left."
 
 
