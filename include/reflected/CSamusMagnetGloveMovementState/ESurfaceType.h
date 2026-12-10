@@ -7,6 +7,7 @@
 // is not given its values.
 #include "types.h"
 
+// CSamusMagnetGloveMovementState is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace CSamusMagnetGloveMovementState {
 enum class ESurfaceType : s32 {
     WALL = 0,

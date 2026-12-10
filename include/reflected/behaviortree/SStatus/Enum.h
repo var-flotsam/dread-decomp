@@ -7,6 +7,7 @@
 // given its values.
 #include "types.h"
 
+// SStatus is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace behaviortree::SStatus {
 enum class Enum : u32 {
     None = 0,

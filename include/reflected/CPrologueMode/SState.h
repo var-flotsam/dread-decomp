@@ -7,6 +7,7 @@
 // values.
 #include "types.h"
 
+// CPrologueMode is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace CPrologueMode {
 enum class SState : s32 {
     None = 0,

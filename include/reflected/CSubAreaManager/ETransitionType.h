@@ -7,6 +7,7 @@
 // given its values.
 #include "types.h"
 
+// CSubAreaManager is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace CSubAreaManager {
 enum class ETransitionType : s32 {
     None = 0,

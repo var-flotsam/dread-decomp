@@ -115,6 +115,11 @@ PRELUDE = [
     "using base::reflection::CFunction;",
 ]
 INT_TYPES = {1: "u8", 2: "s16", 4: "s32", 8: "s64"}  # enum-like values typed by a global descriptor
+# Values kept in a guarded weak static whose function a header defines: {(the static, the static its value is read
+# from or None): the value as written}. The empty and the full set of timeline layers
+# (base/global/timeline/TLayers.h), the defaults of the reflected TLayers fields.
+KNOWN_ENUM_STATICS = {(0x7101d57cc8, None): "base::global::timeline::NoLayers().bits",
+                      (0x7101d57cb8, 0x7101d57cc8): "base::global::timeline::AllLayers().bits"}
 
 
 @dataclass
@@ -474,8 +479,9 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
                 src = sorted(flag_reads - {held[0]})
                 if len(src) > 1:
                     return None
-                get = (f"base::reflection::refl_GetEnumNot8<{held[0]:#x}, {src[0]:#x}>()" if src
-                       else f"base::reflection::refl_GetEnumZero<{held[0]:#x}>()")
+                get = KNOWN_ENUM_STATICS.get((held[0], src[0] if src else None)) or (
+                    f"base::reflection::refl_GetEnumNot8<{held[0]:#x}, {src[0]:#x}>()" if src
+                    else f"base::reflection::refl_GetEnumZero<{held[0]:#x}>()")
                 decls.append(f"extern base::reflection::CType g_unk_{types[0]:x};")
                 return j + 1, f"    {target}Add<s32>(fn_{key:x}(), &g_unk_{types[0]:x}, s32({get}));"
             if len(types) != 1 or len(stores) != 1 or len(vals) != 2 or stores[0][2] not in INT_TYPES:

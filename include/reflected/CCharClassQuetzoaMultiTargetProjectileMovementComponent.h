@@ -11,7 +11,7 @@
 
 class CCharClassQuetzoaMultiTargetProjectileMovementComponent : public CCharClassLockOnMissileMovement {
 public:
-    // The reflection functions it has (src/reflection/), and its descriptor's traits.
+    // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
     static const base::reflection::CClass* refl_GetClass();
     static void refl_AddAttributes(base::reflection::CClass* cls);
     static void refl_AddFields(base::reflection::CClass* cls);

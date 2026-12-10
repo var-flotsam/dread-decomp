@@ -4,7 +4,8 @@
 // Reflection descriptors for one original translation unit (3 types):
 // a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
 // header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// ReflectedObject's); each other class has its functions in a namespace of its name
+// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
+// in a namespace of its name
 // (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
 // constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
 // declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
@@ -71,7 +72,7 @@ DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidSpinningNailsAttack::C
 void CKraidSpinningNailsDef::refl_AddAttributes(CClass*) {}
 void CKraidSpinningNailsDef::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("ESpinningNailsState", "eState", offsetof(CKraidSpinningNailsDef, eState));
-    DREAD_REFLECTED_FIELD_OF("ESpinningNailsSpeed", "eSpeed", offsetof(CKraidSpinningNailsDef, eSpeed), (DefaultValue, 1));
+    DREAD_REFLECTED_FIELD_OF("ESpinningNailsSpeed", "eSpeed", offsetof(CKraidSpinningNailsDef, eSpeed), (DefaultValue, ESpinningNailsSpeed::medium));
     DREAD_REFLECTED_FIELD(f32, "fAngle", offsetof(CKraidSpinningNailsDef, fAngle), (DefaultValue, 45.0f));
 }
 bool CKraidSpinningNailsDef::refl_Equals(const void* a, const void* b) { return a == b; }

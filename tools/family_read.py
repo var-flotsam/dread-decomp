@@ -66,6 +66,10 @@ STANDARD_SIZE = 20   # CLAUDE.md: 20 random functions a read
 # before tools/family_read.py (2026-11-23 to 2026-12-09); their seeds are what each reader recorded and `check`
 # does not recompute them. Every row after them was drawn by `draw` and must carry the seed derive_seed gives.
 LEGACY_ROWS = 18
+# Rows up to this one (counted as LEGACY_ROWS is) were drawn while a release was the generators and their data alone,
+# before the modules they import joined it (progress.GENERATOR_IMPORTS, 2026-12-10): their seeds are derived over
+# that shorter list, as they were drawn.
+IMPORTS_FROM_ROW = 20
 SIZE_WHY = re.compile(r"sample size (\d+) because \S")
 
 
@@ -91,13 +95,14 @@ def derive_seed(family: str, release: str, base: str, prior: int) -> int:
     return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "big")
 
 
-def seed_problem(r: dict, prior: int, git) -> str | None:
-    """Why a drawn row's seed is not the derived one (None when it is)."""
+def seed_problem(r: dict, prior: int, git, imports: bool = True) -> str | None:
+    """Why a drawn row's seed is not the derived one (None when it is); `imports`: whether its release includes the
+    modules the generators import (IMPORTS_FROM_ROW)."""
     base = (r.get("seed_from") or "").strip()
     commit = (r.get("generator_commit") or "").strip()
     if not base:
         return "no seed_from: a row after the hand-written ones is drawn by tools/family_read.py draw"
-    release = release_id(commit, progress.release_paths(r), git)
+    release = release_id(commit, progress.release_paths(r, imports=imports), git)
     if release is None:
         return f"git cannot name its generator_commit {commit!r} (a full clone is needed to check the seed)"
     code, full = git("rev-parse", "--verify", "--quiet", f"{base}^{{commit}}")
@@ -126,8 +131,9 @@ def lines_of(path: Path) -> list[str]:
     return path.read_text(encoding="utf-8").splitlines()
 
 
-def problems(path: Path, git=None, legacy: int = LEGACY_ROWS) -> list[str]:
-    """What is wrong with the file (the `check` command); `git` stands in for progress._git in tests."""
+def problems(path: Path, git=None, legacy: int = LEGACY_ROWS, imports_from: int = IMPORTS_FROM_ROW) -> list[str]:
+    """What is wrong with the file (the `check` command); `git` stands in for progress._git in tests, and `legacy`
+    and `imports_from` for LEGACY_ROWS and IMPORTS_FROM_ROW."""
     git = git or progress._git
     lines = lines_of(path)
     if not lines or lines[0] != ",".join(progress.FAMILY_COLUMNS):
@@ -152,7 +158,7 @@ def problems(path: Path, git=None, legacy: int = LEGACY_ROWS) -> list[str]:
                 out.append(f"{where}: a sample of {size_text}, not {STANDARD_SIZE}, and the notes do not say why "
                            f"(`sample size {size_text} because ...`)")
         if index > legacy:
-            why = seed_problem(r, before, git)
+            why = seed_problem(r, before, git, imports=index >= imports_from)
             if why:
                 out.append(f"{where}: {why}")
         v = progress.verdict(r)

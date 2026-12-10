@@ -4,7 +4,8 @@
 // Reflection descriptors for one original translation unit (4 types):
 // a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
 // header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// ReflectedObject's); each other class has its functions in a namespace of its name
+// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
+// in a namespace of its name
 // (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
 // constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
 // declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
@@ -80,7 +81,7 @@ const base::reflection::CClass* CCharClassCooldownXBossLavaDropsAttack::CTunable
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCooldownXBossLavaDropsMovementDef::refl_AddAttributes(CClass*) {}
 void CCooldownXBossLavaDropsMovementDef::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("ELavaDropArm", "eArmToChange", offsetof(CCooldownXBossLavaDropsMovementDef, eArmToChange), (DefaultValue, 1));
+    DREAD_REFLECTED_FIELD_OF("ELavaDropArm", "eArmToChange", offsetof(CCooldownXBossLavaDropsMovementDef, eArmToChange), (DefaultValue, ELavaDropArm::LeftDown));
     DREAD_REFLECTED_FIELD(f32, "fDelay", offsetof(CCooldownXBossLavaDropsMovementDef, fDelay), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fAnimSpeed", offsetof(CCooldownXBossLavaDropsMovementDef, fAnimSpeed), (DefaultValue, 1.0f));
 }
