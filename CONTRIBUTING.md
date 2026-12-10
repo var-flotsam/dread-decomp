@@ -94,6 +94,8 @@ git clone --recurse-submodules https://github.com/<you>/dread-decomp.git
 cd dread-decomp
 git remote add upstream https://github.com/var-flotsam/dread-decomp.git
 git config core.hooksPath tools/hooks      # the pre-commit and pre-push content checks; never bypass them
+git config merge.table.name "keyed table merge"   # optional: merges drafts/INDEX.csv and the data tables row by row
+git config merge.table.driver "<python> tools/table_merge.py %O %A %B %P"   # <python>: tools/table_merge.py's docstring
 ```
 
 ### 2. Toolchain
