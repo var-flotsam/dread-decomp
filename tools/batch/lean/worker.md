@@ -39,6 +39,9 @@ Keep your context small. It is the main cost of this run.
    an attempt (a few are free). Use the whole budget: don't stop early on a low score, since one extra or
    missing instruction near the top shifts everything after it and can make a near-match score under 50%.
    When the budget is spent, go to step 5 with what you have: no other way of grading, and no further edits.
+   A run may also end a job sooner: try.py prints `EARLY STOP` when the best score after the first attempts is
+   under the run's line, and then grades nothing more. Treat it as a spent budget (step 5, the outcome by the
+   last KIND line).
    If try.py prints `VERIFIER CHANGED` or `VERIFIER CHECK`, stop: write the result as `skipped` with that line
    as the blocker. Never edit try.py, tools/trymatch.py or any other tool.
    The game was built without strict aliasing, and so is our build: every store may alias a later load, so

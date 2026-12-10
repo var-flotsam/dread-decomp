@@ -14,15 +14,25 @@ worktree. `PY` below is `.venv/Scripts/python`.
    `python tools/worktree_setup.py ../dread-decomp-<run> --new claude/<run>-<YYYYMMDD> --oracle` (the venv,
    `orig/`, the function bounds and the Ghidra export, the caches `tools/equiv_test.py` needs; it grades one
    known match as proof). Work only in that worktree from here on.
-2. The queue. Pick the functions, then `PY tools/batch/lean/prepare.py --addrs FILE --model sonnet --budget 3
-   --ghidra` (one model; `--per-worker K`, 10 by default, puts up to K functions of one unit in a worker's job), or `--sample N` / `--all` for the tiered recipe in
-   `coord.py`'s docstring. `PY tools/hubs.py --version 2.1.0 --ready` lists functions whose callees are
+2. The queue. Pick the functions, then `PY tools/batch/lean/prepare.py --addrs FILE --ghidra` (the tiered recipe
+   in `coord.py`'s docstring: Sonnet first for every function, one Opus retry only for a Sonnet non-match whose
+   best reached `--retry-at`, 75% by default; `--per-worker K`, 10 by default, puts up to K functions of one unit
+   in a worker's job), or `--sample N` / `--all`. `--model X --budget N` gives every function one job on one
+   model instead, with no retry. `PY tools/hubs.py --version 2.1.0 --ready` lists functions whose callees are
    done; the pilot's result says to stay at 400 bytes or less. `FILE` is one hex address per line, or a CSV
    with an `address` column (a ranking's output, such as `build/order/top40.csv`). `--order nearest` queues
    the functions most like a matched hand-written one first, by the best `lined` score `similar.py` finds
    (recorded in each queue entry as `nearest`). The default, `--order size`, puts small functions first.
    `--order given` keeps the order of the `--addrs` file (a list you ranked yourself). What
    prepare.py writes, and what holds for the run:
+   - **Admission** (#1184). A function with no reference match and a best `lined` score under `--admit-lined`
+     (0.50) is not queued; `build/lean/refused.csv` lists each, and the last line prepare.py prints counts them.
+     Don't top a smaller queue up from further down your ranking: that is the pool's tail the line keeps out.
+     `--admit-all` is the owner's call. `PY tools/batch/lean/outcomes.py <run folders>` shows what each line
+     would have kept out of the recorded runs.
+   - **The early stop**, when you set it (`--early-stop-after N --early-stop-under S`, from outcomes.py's
+     "Early stop" table): try.py ends a job whose best after N graded attempts is under S% (`EARLY STOP`).
+     `coord.py stats` counts the jobs it ended (`ended_early`).
    - **Reference matches** (`--refs N`, default 3). Each function's context ends with the hand-written
      functions that already match and are closest to it (alike in code, or naming the same callees and
      globals), with their source (`similar.py`; `PY

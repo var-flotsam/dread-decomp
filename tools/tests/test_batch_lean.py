@@ -67,9 +67,19 @@ class Listing(unittest.TestCase):
 
 
 class Plan(unittest.TestCase):
-    def test_first_pass_by_size(self):
+    def test_the_first_pass_is_the_cheaper_model_whatever_the_size(self):
+        # #1184: Opus only on an answer that came close
         self.assertEqual(coord.plan(entry(), {}), ("sonnet", 2))
-        self.assertEqual(coord.plan(entry("large"), {}), ("opus", 3))
+        self.assertEqual(coord.plan(entry("large"), {}), ("sonnet", 3))
+        self.assertEqual(coord.plan(entry("large", prior={"best": 40, "blocker": ""}), {}), ("sonnet", 2))
+
+    def test_a_prior_function_that_came_close_gets_the_retry_too(self):
+        e = entry(prior={"best": 40, "blocker": ""}, attempts=[attempt("differs", 80)])
+        self.assertEqual(coord.plan(e, {}), ("opus", 2))
+
+    def test_the_run_sets_how_close_is_close(self):
+        self.assertIsNone(coord.plan(entry(attempts=[attempt("differs", 80)]), {"retry_at": 85}))
+        self.assertEqual(coord.plan(entry(attempts=[attempt("differs", 60)]), {"retry_at": 50}), ("opus", 2))
 
 
 class Queue(unittest.TestCase):
@@ -101,6 +111,25 @@ class Queue(unittest.TestCase):
         # prior failures still last; no score counts as 0
         self.assertEqual([x["addr"] for x in self.prepare.sort_entries(self.queue(), "nearest")],
                          ["f", "c", "a", "b", "d", "e"])
+
+    def test_admission_keeps_out_what_has_no_reference_and_a_low_score(self):
+        q = self.queue()   # lined: a .9, b .2, c .9, d none, e .95, f .9
+        found = {"b": [{"addr": 0x7100009000, "kind": "names"}], "d": []}
+        kept, out = self.prepare.admit(q, found, 0.5)
+        self.assertEqual([e["addr"] for e in kept], ["a", "b", "c", "e", "f"])   # b has a reference
+        self.assertEqual([e["addr"] for e in out], ["d"])                        # no score counts as 0
+        kept, out = self.prepare.admit(q, {}, 0.95)
+        self.assertEqual([e["addr"] for e in kept], ["e"])
+
+    def test_the_refused_list_says_what_decided_it(self):
+        q = [dict(entry(), addr="7100000100", unit=7, nearest={"lined": 0.31, "ref": "7100009000"}),
+             dict(entry(), addr="7100000200", unit=8)]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "refused.csv"
+            self.prepare.write_refused(q, path)
+            self.assertEqual(path.read_text(encoding="utf-8").splitlines(),
+                             ["address,size,unit,lined,nearest_ref", "0x7100000100,200,7,0.31,0x7100009000",
+                              "0x7100000200,200,8,0.0,"])
 
     def test_from_src_finds_each_function_s_defining_files(self):
         grep = ("src/game/A/fn_7100000100.cpp:12:void fn_7100000100(UnkFoo* self) {\n"
@@ -226,6 +255,43 @@ class Cap(unittest.TestCase):
         self.assertEqual(grader.spent(s), "3 of 3 attempts are graded")
         self.assertIn("BUDGET SPENT: 3 of 3 attempts are graded (best 87.5%, last KIND registers)",
                       grader.spent_line(s, grader.spent(s)))
+
+    def test_no_early_stop_line_changes_nothing(self):
+        s = self.state()
+        s["early_stop"] = grader.early_line({})
+        grader.count(s, ["  10.0%  0x7100000100  fn_7100000100  orig 200 B, ours 260 B, 40 differing insns"], 1)
+        self.assertIsNone(grader.spent(s))
+
+    def test_a_job_under_the_early_stop_line_ends_after_n(self):
+        low = ["  30.0%  0x7100000100  fn_7100000100  orig 200 B, ours 260 B, 40 differing insns",
+               "  KIND   operations"]
+        s = self.state(budget=4)
+        s["early_stop"] = grader.early_line({"early_stop": {"after": 2, "under": 50}})
+        self.assertEqual(grader.count(s, low, 1), "ATTEMPT 1 of 4 graded (best 30.0%). 3 left.")
+        last = grader.count(s, low, 1)
+        self.assertIn("ATTEMPT 2 of 4 graded. EARLY STOP: the best after 2 graded attempt(s) is 30.0%", last)
+        self.assertIn("its other 2 attempt(s) are not spent", last)
+        self.assertEqual(s["ended_early"], {"after": 2, "best": 30.0, "under": 50.0})
+        self.assertIn("under the run's early-stop line", grader.spent(s))
+        self.assertTrue(grader.spent_line(s, grader.spent(s)).startswith("EARLY STOP: "))
+
+    def test_a_close_job_goes_on_past_the_early_stop_line(self):
+        s = self.state(budget=4)
+        s["early_stop"] = grader.early_line({"early_stop": {"after": 1, "under": 50}})
+        self.assertEqual(grader.count(s, DIFFERS, 1), "ATTEMPT 1 of 4 graded (best 87.5%). 3 left.")
+        self.assertIsNone(grader.spent(s))
+
+    def test_the_budget_still_ends_a_job_the_line_would_not(self):
+        low = ["  30.0%  0x7100000100  fn_7100000100  orig 200 B, ours 260 B, 40 differing insns"]
+        s = self.state(budget=1)
+        s["early_stop"] = grader.early_line({"early_stop": {"after": 1, "under": 50}})
+        self.assertIn("the budget is spent", grader.count(s, low, 1))
+        self.assertNotIn("ended_early", s)
+
+    def test_a_malformed_line_is_no_line(self):
+        for cfg in ({"early_stop": {"after": 2}}, {"early_stop": {"after": 0, "under": 50}},
+                    {"early_stop": "x"}, {"early_stop": None}):
+            self.assertIsNone(grader.early_line(cfg))
 
     def test_a_build_failure_is_free_until_as_many_as_the_budget(self):
         s = self.state(budget=2)
@@ -1125,3 +1191,66 @@ class CoordinatorOverhead(Transcripts):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Outcomes(unittest.TestCase):
+    """outcomes.py: the record behind the admission line, the early stop and the retry (made-up runs)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.o = load("outcomes")
+
+    def test_a_job_is_read_from_try_s_count_before_the_queue(self):
+        queue = [{"addr": "a", "attempts": [{"model": "sonnet", "graded": [20, 40], "matched_on": None},
+                                            {"model": "opus", "graded": [80, 100], "matched_on": 2}]},
+                 {"addr": "b", "attempts": [{"outcome": "differs", "best": 50, "model": "opus"}]}]   # never counted
+        states = [{"addr": "a", "job": 1, "graded": [{"score": 80, "match": False}, {"score": 100, "match": True}]},
+                  {"addr": "c", "job": 0, "graded": [{"score": 10, "match": False}]},
+                  {"addr": "c", "graded": []}]
+        jobs = self.o.jobs_of("r", queue, states)
+        self.assertEqual([(j["addr"], j["job"], j["model"], j["matched_on"]) for j in jobs],
+                         [("a", 0, "sonnet", None), ("a", 1, "opus", 2), ("c", 0, "?", None)])
+
+    def test_early_stop_counts_only_jobs_that_went_on_unmatched(self):
+        jobs = [{"scores": [10, 20, 30], "matched_on": None},   # low, went on, never matched
+                {"scores": [15, 100], "matched_on": 2},          # low, matched later
+                {"scores": [100], "matched_on": 1},              # matched at once: not counted
+                {"scores": [30], "matched_on": None},            # ended after one: not counted
+                {"scores": [85, 90, 95], "matched_on": None}]    # close, went on
+        t = self.o.early_stop(jobs, 1, stops=(50,))
+        self.assertEqual(t["jobs"], 3)
+        self.assertEqual(t["lines"], [{"under": 50, "jobs_ended": 2, "attempts_saved": 3, "matches_lost": 1,
+                                       "matches_after_n": 1}])
+        self.assertEqual([(b["best"], b["jobs"], b["matched_later"]) for b in t["bands"]],
+                         [("0-20", 2, 1), ("80-90", 1, 0)])
+
+    def test_admission_shows_what_each_line_keeps_out(self):
+        def e(lined, refs, status, graded=(10, 20)):
+            return {"nearest": {"lined": lined}, "refs": refs, "status": status,
+                    "attempts": [{"graded": list(graded)}]}
+        entries = [e(0.2, [], "failed"), e(0.3, [], "matched"), e(0.2, [{"addr": 1}], "matched"),
+                   e(0.6, [], "registers"), {"status": "failed", "attempts": [{"graded": [1]}]}]   # no refs key
+        a = self.o.admission(entries, lines=(0.4,))
+        self.assertEqual(a["lines"], [{"line": 0.4, "functions": 4, "kept_out": 2, "matched_lost": 1,
+                                       "registers_lost": 0, "matched_kept": 1, "attempts_saved": 4}])
+
+    def test_retry_by_the_sonnet_best(self):
+        entries = [{"attempts": [{"model": "sonnet", "outcome": "differs", "best": 80},
+                                 {"model": "opus", "outcome": "match", "best": 100}]},
+                   {"attempts": [{"model": "sonnet", "outcome": "differs", "best": 50}]},
+                   {"attempts": [{"model": "sonnet", "outcome": "registers", "best": 97}]}]
+        self.assertEqual(self.o.retry(entries), [
+            {"best": "40-60", "sonnet_non_matches": 1, "opus_retries": 0, "retry_matched": 0},
+            {"best": "80-90", "sonnet_non_matches": 1, "opus_retries": 1, "retry_matched": 1}])
+
+    def test_it_reads_a_run_folder(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "attempts").mkdir()
+            (Path(d) / "queue.json").write_text(json.dumps([{"addr": "a", "status": "failed", "nearest": {"lined": 0.1},
+                                                             "refs": [], "attempts": [
+                                                                 {"model": "sonnet", "graded": [5, 6], "outcome": "differs",
+                                                                  "best": 6}]}]), encoding="utf-8")
+            (Path(d) / "attempts" / "a.seen.json").write_text("{}", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.o.main([d])
+        self.assertIn("1 run(s), 1 queue entries, 1 jobs try.py counted", out.getvalue())
