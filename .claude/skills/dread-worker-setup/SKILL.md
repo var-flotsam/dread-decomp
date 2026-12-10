@@ -10,7 +10,31 @@ The standing rules every worker job in dread-decomp follows, so a brief need not
 rules apply on top; where your brief says otherwise, the brief wins, except on a hard rule. Command usage is in
 `docs/commands.md` (generated from each tool's docstring): check flags there, not from memory.
 
-`PY` is the main checkout's venv python: `<main checkout>/.venv/Scripts/python`.
+`PY` below stands for the main checkout's venv python, `<main checkout>/.venv/Scripts/python`: it is a name for
+this document only. In a command, type the path itself, never a `PY=` variable.
+
+## Commands that never wait for approval
+
+The command guard (`tools/hooks/bash_guard.py`; `docs/maintaining.md`, the guard section) asks the owner about the
+shapes in the left column, and an unattended session then stops until someone answers. Type the right column.
+
+| Asks (never type) | Type instead |
+|---|---|
+| a variable, `$( )`, backtick or `~` path in a git command or a gh command that writes (`pr merge/create/edit/update-branch`, `issue comment`, `run rerun`), quoted or not: `git push -u origin "$B"`, `gh pr merge $N ... $SHA` | the literal branch, number, sha and path: `git push -u origin claude/<topic>`, `gh pr merge 123 --merge --match-head-commit <40-hex sha>` (read a value with a read-only command first, then type it) |
+| a variable as the command word: `$PY tools/x.py` | the path itself: `.venv/Scripts/python tools/x.py` (variables as its arguments are fine) |
+| inline code or a script on standard input: `python -c`, `python - <<EOF`, `node -e`, `bash -c`, `bash "$VAR"`, `cat x.sh \| bash` | write the script with the Write tool under `build/<job>/` and run it by literal path |
+| `awk`, `xargs`, `find -exec`, `eval` | the Grep and Glob tools, or one plain command |
+| `>` or `>>` into a path git does not ignore (`tee` is not read by the guard, but writes tracked files only through Edit and Write all the same) | the Write or Edit tool; `build/<job>/` is ignored and may be redirected into |
+| a commit message, PR title or body, inline or in a here-document, that names a refused command (`git push`, `git reset --hard`, `git clean`, `gh pr merge`, `--admin`, `--no-verify`) | `git commit -F build/<job>/msg.txt` and `--body-file build/<job>/pr.md`, written with Write; describe the rule in other words |
+| `gh api` with a field (`-f`, `-F`, `--input`), a method other than GET, or `graphql`; `git config` except `core.hooksPath tools/hooks` and the reads `--get <key>`, `--get-regexp`, `--list` | `gh pr` and `gh run` commands; or stop and report |
+
+Never prompts: literal branch names, numbers and paths in git and gh commands; variables in read-only gh commands
+(`pr view/checks/diff/list/status`, `run list/view/watch`, `issue view/list`); variables as arguments of a literal
+script path; `out=$(<read-only command>)` assignments; the venv interpreter by literal path running a script file;
+`git commit -F <file>` and `--body-file <file>`; scripts and message files written with Write under `build/<job>/`.
+
+When a command is refused or needs approval, do not retry another spelling: rewrite it in a literal form, or stop
+and report.
 
 ## 1. Your worktree
 
