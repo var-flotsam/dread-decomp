@@ -12,16 +12,17 @@
                           without it.
                           --from N starts at step N: an earlier step, to run it again, or a later one only when
                           every step before N passed on the tree as it is now.
-                          --accept N (steps 9 and 10 only): the lines step N stopped on were judged fine as they
-                          are; recorded as accepted (the body says so) when the tree is as it was at the stop, then
-                          the run goes on at N+1.
+                          --accept N: a stop that lists findings to judge (fakematch.py --list forms at step 9,
+                          hub_migrate.py LEFT files at step 10, each from a tool that ran to its summary) was judged
+                          fine; recorded with its findings (the body lists them) when the tree is as it was at the
+                          stop, then the run goes on at N+1. No other stop can be accepted.
                           When step 11 passes it writes build/lean/pr_body.md (below). --base: the branch the run
                           goes into (origin/main)
   coord.py body --tag T [--base REF]
                           writes build/lean/pr_body.md again: the pull request's description with the template's
                           headings, its figures from usage.py and coord.py stats (step 13), and what finish
-                          recorded of steps 5 to 11. Only when steps 5 to 11 passed on the tree as it is now. The
-                          lines marked TO FILL are the coordinator's
+                          recorded of steps 5 to 11. Only when steps 5 to 11 passed on the tree as it is now (a
+                          commit of that tree changes nothing). The lines marked TO FILL are the coordinator's
 
 Why: the coordinator's own session was about a quarter of a batch's cost, most of it spent reading the output of
 steps 5 to 13 (issue #1185). A step that needs nothing from the coordinator now costs it one line.
@@ -29,45 +30,59 @@ steps 5 to 13 (issue #1185). A step that needs nothing from the coordinator now 
 finish is an unattended runner of gates, so it fails closed: an exit status a tool does not give on success, a
 summary line it does not find, a git command that fails, output it cannot read, or a step that runs past its time
 (60 minutes; the gates 150) stops the run with the step's log and the first error lines. A step's pass is never
-taken on stale evidence: each completed step records a fingerprint of the tree (HEAD, and a hash of `git status
---porcelain`, `git diff`, `git diff --cached` and the untracked files). When the tree differs from the one the last
-completed step left, the run goes again from step 11, or from step 9 when sources under src/ or include/ changed.
-After a full pass on an unchanged tree, a run writes the body again and runs nothing.
+taken on stale evidence. Each completed step records the tree by content: the tree id `git write-tree` gives for
+the working tree (`git add -A` into a temporary index under build/lean/finish/; the real index is never touched),
+the submodules' commits and uncommitted changes, --base and what it names. A later run starts again
+  - at step 5 when the tag, the branch, build/lean/config.json, or build/lean/queue.json as step 6 left it changed
+    (land and file are safe to run again);
+  - at step 9 when anything under src/, include/, tools/ or lib/ (the submodules too), the --base name or the merge
+    base with it changed;
+  - at step 10 when the commit --base names moved;
+  - at step 11 when anything else in the tree changed.
+A step that sees the tree change while it runs (after its own writes) stops: rerun. After a full pass on an
+unchanged tree (a commit of it included), a run writes the body again and runs nothing.
 
 What stops a step:
   5 land          `coord.py land` fails (declaration problems, a changed verifier file), prints `MISSING <file>` (a
-                  reported match whose file is gone), or a draft was not retired. NOT A MATCH NOW lines are listed
-                  (step 6 files them)
+                  reported match whose file is gone), or a draft was not retired (the stop gives the commands for
+                  each case). NOT A MATCH NOW lines are listed (step 6 files them). The last mile, below
   6 file          a draft did not compile when filed (FILING FAILED) or a worker's file was refused (REFUSED). IN SRC
                   lines are listed (the last mile restored those files at step 5)
   7 permute       tools/permute.py or drafts.py grade fails
   8 promote       drafts.py promote or tools/equiv_test.py fails, the moved lines do not add up to promote's own
                   count, or a moved file that does not match has no `proved` verdict (it goes back with
                   `drafts.py add --remove`, by hand). A draft promote holds is reported, not stopped on
-  9 readability   tools/fakematch.py lists a form, or `--unset --strict` a read of a variable that is not set, in the
-                  run's sources
-  10 declarations tools/hub_migrate.py leaves a file (LEFT, UNDONE, SKIP, BROKEN, ABORT) or a plan step fails
-  11 gates        any gate fails; every gate runs, so one stop lists them all. EQUIV-PRUNE lines from check.py are
-                  handled (equiv_test.py --prune --write, then check.py again). tools/port_sweep.py fails it only
-                  when it does not run to its summary
+  9 readability   a read of a variable that is not set (`fakematch.py --unset --strict`, as CI runs it; never
+                  accepted), then a form `fakematch.py --list` lists, in the run's sources (acceptable)
+  10 declarations tools/hub_migrate.py leaves a file (LEFT: acceptable), or prints UNDONE, SKIP, BROKEN or ABORT, or
+                  fails
+  11 gates        any gate fails: every gate CI's build and policy jobs run that runs here (GATES), check.py and
+                  name_check.py; every gate runs, so one stop lists them all. EQUIV-PRUNE lines from check.py are
+                  handled (equiv_test.py --prune --write, then check.py again)
 The run's sources (step 9) are those under src/ added or changed since the merge base with --base, staged,
 unstaged or untracked: a run commits nothing until step 12, and `fakematch.py --base` reads commits only.
 
 The last mile (prepare.py --from-src): after land, step 5 puts the committed text back in this run's target files
-that did not match (`git checkout -- <those files>`), only on its first pass, never once step 9 or 10 has run, and
-it stops instead when any other tracked file under src/ has an unstaged change.
+that did not match (`git checkout -- <file>`, which writes the index's text: so only a file with nothing staged).
+It restores a file only when it is under src/ and its bytes are the text its worker handed back (the hash coord.py
+records then, `handback_sha`); otherwise it stops and names the file. At most once a run, never once step 9 has
+started: build/lean/last_mile.json, kept beside the queue, says so (deleting finish.json does not repeat it).
 
-One finish at a time per build/lean (build/lean/finish.lock), and finish refuses to run while finish.py or
-coord.py differ from HEAD's committed text.
+One finish at a time per build/lean (build/lean/finish.lock, tools/dread/runlock.py: a dead holder's lock is taken
+over), and finish refuses to run while a file it runs or relies on (GUARDED: the kit, tools/drafts.py,
+tools/dread/ and every tool in TOOLS) differs from HEAD's committed text.
 
-Standard library only. Not a verifier file: it grades nothing itself and runs `coord.py land` as a command.
+Not a verifier file: it grades nothing itself and runs `coord.py land` as a command.
 """
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -80,12 +95,20 @@ ROOT = KIT.parents[2]
 VERSION = "2.1.0"
 STEPS = (5, 6, 7, 8, 9, 10, 11)
 NAMES = {5: "land", 6: "file", 7: "permute", 8: "promote", 9: "readability", 10: "declarations", 11: "gates"}
-ACCEPTABLE = (9, 10)   # steps whose stop may be a judgement (a form that stays, a file left as it is)
 MINUTES = {11: 150}    # a step's time; the others DEFAULT_MINUTES
 DEFAULT_MINUTES = 60
 CHECK_WAIT = 60        # check.py --wait: minutes to wait for another worktree's run of the shared build/check
+KILL_WAIT = 30         # seconds to wait for a killed command's process tree to go
 SHOWN = 10             # attention lines printed at a stop
-GUARDED = ("tools/batch/lean/finish.py", "tools/batch/lean/coord.py")
+# Every tool a step runs, by name: the steps build their commands from this, and the guard refuses a run while any
+# of them, or anything in GUARDED, differs from HEAD.
+TOOLS = {name: f"tools/{name}.py" for name in (
+    "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "decl_check",
+    "struct_check", "name_check", "policy_check", "port_sweep", "lost_matches", "fnlist_check", "ceiling_check",
+    "family_read", "rename", "rename_global", "documented_unknowns", "gen_commands", "gen_classes", "doc_sizes")}
+TOOLS["coord"] = "tools/batch/lean/coord.py"
+GUARDED = ("tools/batch/lean/", "tools/dread/", *sorted(set(TOOLS.values())))
+SOURCES = ("src", "include", "tools", "lib")   # a change here runs step 9 again
 GENERATED = ("reflection", "reflection_types", "reflection_statics", "clones", "tables", "lifted")  # progress.py
 HIT = re.compile(r"^src/\S+:\d+\s{2}\S")   # fakematch's `path:line  ...` lines (--list, --unset)
 MOVED = re.compile(r"^moved\s+(0x[0-9a-fA-F]+)\s+(\S+)")
@@ -94,44 +117,57 @@ VERDICT = re.compile(r"^(" + "|".join(VERDICTS) + r")\s+(?:(0x[0-9a-fA-F]+)\s+)?
 ERROR = re.compile(r"Traceback \(most recent call last\)|\berror\b|\bfailed\b|\bFAIL|REGRESSION|DUPLICATE|MISSING|"
                    r"REFUSED|\bLEFT\b|UNDONE|BROKEN|ABORT|not retired|declaration problems|refus|verifier|"
                    r"\[stderr\]|cannot|does not compile", re.I)
+TRACEBACK = "Traceback (most recent call last)"
 
 
 class Stop(Exception):
-    """A step stops the run: its line and the lines to look at."""
+    """A step stops the run: its line and the lines to look at. `acceptable`: the lines are findings of a tool that
+    ran to its summary, which the coordinator may judge fine (--accept); nothing else is."""
 
-    def __init__(self, line: str, attention: list[str] | None = None):
+    def __init__(self, line: str, attention: list[str] | None = None, acceptable: bool = False):
         super().__init__(line)
-        self.line, self.attention = line, [a.rstrip() for a in attention or [] if a.strip()]
+        self.line, self.acceptable = line, acceptable
+        self.attention = [a.rstrip() for a in attention or [] if a.strip()]
 
 
 def kill_tree(p: subprocess.Popen):
+    """Kill a command and everything it started; wait at most KILL_WAIT seconds for it to go."""
     if os.name == "nt":
-        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True, timeout=KILL_WAIT)
     else:
         import signal
         try:
             os.killpg(p.pid, signal.SIGKILL)
         except OSError:
             p.kill()
-    p.wait()
+    try:
+        p.wait(timeout=KILL_WAIT)
+    except subprocess.TimeoutExpired:
+        pass
 
 
-def run(cmd: list[str], root: Path, timeout: float | None = None) -> tuple[int, str]:
-    """One command in the worktree: its exit status and its output (stdout, then stderr). Output goes through
-    files, not pipes, so a timeout that kills the command's process tree cannot hang on a pipe a grandchild holds;
-    a timeout raises subprocess.TimeoutExpired."""
+def run(cmd: list[str], root: Path, timeout: float | None = None, env: dict | None = None) -> tuple[int, str, str]:
+    """One command in the worktree: (exit status, stdout, stderr). Output goes through files, not pipes, so a
+    timeout that kills the command's process tree cannot hang on a pipe a grandchild holds; a timeout raises
+    subprocess.TimeoutExpired, and an interrupt (Ctrl+C) kills the tree before it goes on up."""
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
-        p = subprocess.Popen(cmd, cwd=root, stdout=out, stderr=err, stdin=subprocess.DEVNULL,
+        p = subprocess.Popen(cmd, cwd=root, stdout=out, stderr=err, stdin=subprocess.DEVNULL, env=env,
                              **({} if os.name == "nt" else {"start_new_session": True}))
         try:
             code = p.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
+        except (subprocess.TimeoutExpired, KeyboardInterrupt):
             kill_tree(p)
             raise
         out.seek(0)
         err.seek(0)
         o, e = (x.read().decode("utf-8", errors="replace").replace("\r\n", "\n") for x in (out, err))
-    return code, o + (("\n[stderr]\n" + e) if e.strip() else "")
+    return code, o, e
+
+
+def call(runner, cmd: list[str], root: Path, timeout: float | None, env: dict | None = None) -> tuple[int, str, str]:
+    """runner's answer as (exit, stdout, stderr); a runner may answer (exit, output) (the tests' stand-ins)."""
+    r = runner(cmd, root, timeout=timeout, **({"env": env} if env else {}))
+    return (r[0], r[1], r[2] if len(r) > 2 else "")
 
 
 def first_error(text: str, n: int = SHOWN) -> list[str]:
@@ -150,6 +186,13 @@ def plural(n: int, word: str, many: str | None = None) -> str:
     return f"{n} {word if n == 1 else (many or word + 's')}"
 
 
+def sha_of(path: Path) -> str | None:
+    try:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
 class Context:
     def __init__(self, root: Path, tag: str, base: str = "origin/main", runner=run, py: str | None = None,
                  version: str = VERSION):
@@ -157,62 +200,73 @@ class Context:
         self.py = py or sys.executable
         self.version = version
         self.out = root / "build" / "lean"
-        self.coord = KIT / "coord.py"
 
     def tool(self, name: str) -> Path:
-        return self.root / "tools" / name
+        return self.root / TOOLS[name]
 
     def rel(self, p: Path) -> str:
         return p.relative_to(self.root).as_posix()
 
-    def queue(self) -> list[dict]:
-        path = self.out / "queue.json"
+    def json_file(self, name: str, default):
+        path = self.out / name
         if not path.exists():
-            return []
+            return default
         try:
             return json.loads(path.read_text(encoding="utf-8"))
-        except ValueError as e:
-            raise Stop(f"build/lean/queue.json cannot be read: {e}")
+        except (OSError, ValueError) as e:
+            raise Stop(f"build/lean/{name} cannot be read: {e}")
 
-    def git(self, *args: str, timeout: float = 600) -> str:
-        """A git command outside a step (the fingerprint, the guard, the body's figures): its output, or a Stop."""
-        code, text = self.runner(["git", *args], self.root, timeout=timeout)
+    def queue(self) -> list[dict]:
+        return self.json_file("queue.json", [])
+
+    def config(self) -> dict:
+        return self.json_file("config.json", {})
+
+    def git(self, *args: str, env: dict | None = None, timeout: float = 600) -> str:
+        """A git command outside a step (the fingerprint, the guard, the body's figures): its stdout, or a Stop."""
+        code, out, err = call(self.runner, ["git", *args], self.root, timeout, env)
         if code != 0:
-            raise Stop(f"`git {' '.join(args)}` failed (exit {code})", first_error(text))
-        return text
+            raise Stop(f"`git {' '.join(args)}` failed (exit {code})", first_error(err + "\n" + out))
+        return out
 
 
 class Step:
     """One step's context: what it ran (for its log), what it found, and whether it stops the run."""
 
-    def __init__(self, ctx: Context, number: int):
-        self.ctx, self.number = ctx, number
+    def __init__(self, ctx: Context, number: int, state: dict):
+        self.ctx, self.number, self.state = ctx, number, state
         self.records: list[str] = []
         self.status = "done"
         self.line = ""
         self.attention: list[str] = []
+        self.acceptable = False
         self.notes: list[str] = []   # lines shown under a step that did not stop (NOT A MATCH NOW, IN SRC)
         self.facts: dict = {}
         self.minutes = MINUTES.get(number, DEFAULT_MINUTES)
         self.deadline = time.monotonic() + self.minutes * 60
 
     def run(self, cmd: list, ok: tuple[int, ...] | None = (0,), what: str | None = None) -> tuple[int, str]:
-        """Run a command, logged. An exit status not in `ok` stops the step with the first error lines (ok=None:
-        the caller judges it). Past the step's time the command is killed and the step stops."""
+        """Run a command, logged: (exit, its output). A tool's output is stdout then its stderr (marked [stderr]);
+        git's is stdout alone, its stderr logged and never parsed. An exit status not in `ok` stops the step with
+        the first error lines (ok=None: the caller judges it). Past the step's time the command is killed and the
+        step stops."""
         cmd = [str(x) for x in cmd]
         shown = " ".join(cmd).replace(str(self.ctx.py), "PY")
         left = self.deadline - time.monotonic()
         try:
             if left <= 0:
                 raise subprocess.TimeoutExpired(cmd, 0)
-            code, text = self.ctx.runner(cmd, self.ctx.root, timeout=left)
+            code, out, err = call(self.ctx.runner, cmd, self.ctx.root, left)
         except subprocess.TimeoutExpired:
             self.records.append(f"$ {shown}\n(killed: step {self.number}'s {self.minutes} minutes ran out)\n")
             raise Stop(f"step {self.number} ran past its {self.minutes} minutes in `{shown[:120]}`: the command was "
-                       "stopped. Find out why it was slow (another check.py run, a large batch) and run finish again")
-        self.records.append(f"$ {shown}\n(exit {code})\n{text.rstrip()}\n")
+                       "stopped" + HALF_WRITTEN.get(self.number, "") + ". Find out why it was slow (another check.py "
+                       "run, a large batch) and run finish again")
+        text = out if cmd[0] == "git" else out + (("\n[stderr]\n" + err) if err.strip() else "")
+        self.records.append(f"$ {shown}\n(exit {code})\n{out.rstrip()}\n" + (f"[stderr]\n{err.rstrip()}\n"
+                                                                              if err.strip() else ""))
         if ok is not None and code not in ok:
-            raise Stop(f"{what or shown[:60]} failed (exit {code})", first_error(text))
+            raise Stop(f"{what or shown[:60]} failed (exit {code})", first_error(text + "\n" + err))
         return code, text
 
     def git(self, *args: str) -> str:
@@ -226,24 +280,97 @@ class Step:
                        "nothing of this step counts", first_error(text))
         return m
 
+    def unchanged_since(self, mark: dict, ignore: tuple[str, ...] = ()):
+        """Stop when the tree changed while the step ran (since `mark`, taken after the step's own writes)."""
+        now = fingerprint(self.ctx)
+        if tree_part(now, ignore) != tree_part(mark, ignore):
+            raise Stop(f"the tree changed while step {self.number} ran (an edit or another command beside finish): "
+                       "what it read is not what is there now; run finish again")
+
+
+HALF_WRITTEN = {
+    8: "; drafts.py promote and equiv_test.py may have left data/functions/, data/equivalence.csv, drafts/INDEX.csv "
+       "or a moved file half-written: look at `git status`, and put back by hand what is (e.g. `git checkout -- "
+       "data/functions`); finish does not",
+    11: "; check.py --update may have left data/functions/ half-written: `git checkout -- data/functions` by hand "
+        "puts it back (finish does not)",
+}
+
 
 # --- the steps --------------------------------------------------------------------------------------------------
 
 
-def last_mile_targets(c: Context, queue: list[dict]) -> list[str]:
-    """This run's last-mile files (prepare.py --from-src) that did not match: land staged the ones that did."""
+def drafts_rows(c: Context) -> list[dict]:
+    path = c.root / "drafts" / "INDEX.csv"
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def not_retired(c: Context, lines: list[str]) -> list[str]:
+    """land's `draft not retired` lines, each with the commands that settle it."""
+    rows = drafts_rows(c)
+    landed = {int(e["addr"], 16) for e in c.queue() if e.get("landed_by") == c.tag}
     out = []
-    for e in queue:
-        if not e.get("in_src") or e.get("landed_by", c.tag) != c.tag or e.get("filed_by", c.tag) != c.tag:
+    for line in lines:
+        m = re.match(r"draft not retired\s+(\S+):\s*(.*)", line)
+        if not m:
+            out.append(line)
             continue
-        if e.get("status") != "matched" and e.get("file") and e["file"] not in out:
-            out.append(e["file"])
+        rel, why = m.groups()
+        mine = [r for r in rows if r.get("file") == rel]
+        here = [r["address"] for r in mine if int(r["address"], 16) in landed] or [r["address"] for r in mine]
+        addr = here[0] if here else "<address>"
+        out.append(line)
+        if len(mine) > 1:
+            out.append(f"  the draft also holds another function: delete only the row of {addr} from "
+                       "drafts/INDEX.csv (the file stays), then run finish again")
+        else:
+            out.append(f"  the draft is this function alone: once the landed file is seen to define {addr}, "
+                       f"`git rm {rel}` and delete its row from drafts/INDEX.csv, then run finish again")
     return out
 
 
-def step_land(s: Step, state: dict):
+def last_mile(s: Step) -> list[str]:
+    """Step 5's restore of this run's last-mile targets that did not match; the notes it makes."""
     c = s.ctx
-    code, text = s.run([c.py, c.coord, "land", "--tag", c.tag, "--ended"], ok=None)
+    queue = c.queue()
+    targets = [e for e in queue if e.get("in_src") and e.get("file") and e.get("status") != "matched"
+               and e.get("landed_by", c.tag) == c.tag]
+    if not targets:
+        return []
+    run = c.config().get("started", "")
+    done = c.json_file("last_mile.json", {})
+    if done.get("run") == run:
+        return [f"last mile: not restored ({done.get('why', 'done before')}; build/lean/last_mile.json)"]
+    problems = []
+    for e in targets:
+        f = e["file"]
+        if not f.startswith("src/"):
+            problems.append(f"{f}: not under src/")
+        elif s.git("diff", "--cached", "--name-only", "--", f).strip():
+            problems.append(f"{f}: has a staged text (`git checkout --` would write that, not the commit's)")
+        elif not e.get("handback_sha"):
+            problems.append(f"{f}: no record of the text its worker handed back (coord.py records it since this "
+                            "change)")
+        elif sha_of(c.root / f) != e["handback_sha"]:
+            problems.append(f"{f}: not the text its worker handed back (changed since)")
+    if problems:
+        raise Stop(f"{plural(len(problems), 'last-mile target')} not restored: finish restores only a file under "
+                   "src/ that holds its worker's text; look at each and restore it by hand (`git checkout HEAD -- "
+                   "<file>`) when the change is the worker's, then run finish again", problems)
+    files = [e["file"] for e in targets]
+    s.run(["git", "checkout", "--", *files], what="git checkout")
+    (c.out / "last_mile.json").write_text(json.dumps({"run": run, "why": "restored at step 5", "files": files}),
+                                          encoding="utf-8")
+    s.facts["restored_src"] = len(files)
+    return []
+
+
+def step_land(s: Step):
+    c = s.ctx
+    code, text = s.run([c.py, c.tool("coord"), "land", "--tag", c.tag, "--ended"], ok=None)
     staged = re.search(r"^(\d+) matching files staged", text, re.M)
     nothing = re.search(r"^no matches to land", text, re.M)
     missing = lines_with(text, "MISSING")
@@ -251,7 +378,7 @@ def step_land(s: Step, state: dict):
     left = lines_with(text, "draft not retired")
     s.facts = {"staged": int(staged.group(1)) if staged else 0, "not_a_match_now": len(not_now),
                "skipped": len(lines_with(text, "SKIP "))}
-    if code != 0 and not (code == 1 and staged and left):
+    if code != 0 and not (code == 1 and staged and left and TRACEBACK not in text):
         problems = re.search(r"^declfile: (\d+) problems", text, re.M)
         if problems and int(problems.group(1)):   # declfile's problem lines come just before its count
             before = text[:problems.start()].splitlines()
@@ -260,41 +387,23 @@ def step_land(s: Step, state: dict):
             shown = first_error(text)
         raise Stop(f"coord.py land failed (exit {code})", shown + [x for x in left + missing if x not in shown])
     if left:
-        raise Stop(f"{plural(len(left), 'superseded draft')} not retired: retire each by hand (drafts.py absorb) or "
-                   "say why it stays", left)
+        raise Stop(f"{plural(len(left), 'superseded draft')} not retired", not_retired(c, left))
     if not (staged or nothing):
         s.summary(text, r"^(\d+ matching files staged|no matches to land)", "coord.py land")
     if missing:
         raise Stop(f"{plural(len(missing), 'reported match')} whose file is gone (MISSING): land recorded each as "
                    "failed; find out why the file went (a match lost) before running finish again, which goes on "
                    "with them as failed", missing + not_now)
-    s.notes = not_now
-    targets = last_mile_targets(c, c.queue())
-    if targets:
-        ran = sorted(set(state.get("ever", [])) & {9, 10})
-        if state.get("restored_src"):
-            s.notes.append("last mile: committed text already restored on an earlier pass; not restored again")
-        elif ran:
-            s.notes.append(f"last mile: not restored (step {ran[0]} has run since; restoring now would undo it)")
-        else:
-            modified = [p for p in s.git("diff", "--name-only", "--", "src/").splitlines() if p.strip()]
-            other = [p for p in modified if p not in targets]
-            if other:
-                raise Stop(f"{plural(len(other), 'tracked file')} under src/ other than this run's last-mile targets "
-                           "have unstaged changes: restoring the targets is safe only on its own; commit, stash or "
-                           "undo those first", other)
-            s.run(["git", "checkout", "--", *targets], what="git checkout")
-            s.facts["restored_src"] = len(targets)
-            state["restored_src"] = True
+    s.notes = not_now + last_mile(s)
     s.line = f"{s.facts['staged']} matching files staged" + \
         (f"; {len(not_now)} no longer match (filed at step 6)" if not_now else "") + \
         (f"; committed text restored in {plural(s.facts['restored_src'], 'last-mile file')}"
          if s.facts.get("restored_src") else "")
 
 
-def step_file(s: Step, state: dict):
+def step_file(s: Step):
     c = s.ctx
-    code, text = s.run([c.py, c.coord, "file", "--tag", c.tag, "--ended"], ok=None)
+    code, text = s.run([c.py, c.tool("coord"), "file", "--tag", c.tag, "--ended"], ok=None)
     failed = lines_with(text, "FILING FAILED")
     refused = lines_with(text, "REFUSED")
     differs = lines_with(text, "FILED GRADE DIFFERS")
@@ -302,7 +411,7 @@ def step_file(s: Step, state: dict):
     if refused:
         raise Stop(f"{plural(len(refused), 'worker file')} refused (outside the job's folder or not named for its "
                    "address): look before filing them by hand", refused)
-    if code == 1 and failed:
+    if code == 1 and failed and TRACEBACK not in text:
         raise Stop(f"{plural(len(failed), 'draft')} did not compile when filed", failed)
     if code != 0:
         raise Stop(f"coord.py file failed (exit {code})", first_error(text))
@@ -315,7 +424,7 @@ def step_file(s: Step, state: dict):
         (f"; {len(in_src)} last-mile functions left in src/ (IN SRC)" if in_src else "")
 
 
-def step_permute(s: Step, state: dict):
+def step_permute(s: Step):
     c = s.ctx
     listed = c.out / "registers.txt"
     if not listed.exists():
@@ -327,10 +436,10 @@ def step_permute(s: Step, state: dict):
     if not files:
         s.status, s.line = "skipped", "no registers-only draft"
         return
-    _, text = s.run([c.py, c.tool("permute.py"), "--version", c.version, *files, "--write"], what="tools/permute.py")
+    _, text = s.run([c.py, c.tool("permute"), "--version", c.version, *files, "--write"], what="tools/permute.py")
     won = s.summary(text, r"^permute: (\d+) functions tried, (\d+) matched, (\d+) closer", "tools/permute.py")
     s.git("diff", "--stat", "--", "drafts/")
-    _, graded = s.run([c.py, c.tool("drafts.py"), "--version", c.version, "grade", "--from", c.tag, "--write"],
+    _, graded = s.run([c.py, c.tool("drafts"), "--version", c.version, "grade", "--from", c.tag, "--write"],
                       what="drafts.py grade")
     s.summary(graded, r"^drafts: \d+ graded", "drafts.py grade")
     s.facts = {"tried": int(won.group(1)), "matched": int(won.group(2)), "closer": int(won.group(3))}
@@ -347,13 +456,13 @@ def run_drafts(c: Context) -> list[dict]:
             and r.get("difference") in ("match", drafts.REGISTERS)]
 
 
-def step_promote(s: Step, state: dict, rows: list[dict] | None = None):
+def step_promote(s: Step, rows: list[dict] | None = None):
     c = s.ctx
     rows = run_drafts(c) if rows is None else rows
     if not rows:
         s.status, s.line = "skipped", "no draft of this run matches or is registers-only"
         return
-    _, text = s.run([c.py, c.tool("drafts.py"), "--version", c.version, "promote", *[r["file"] for r in rows],
+    _, text = s.run([c.py, c.tool("drafts"), "--version", c.version, "promote", *[r["file"] for r in rows],
                      "--write"], what="drafts.py promote")
     said = s.summary(text, r"^drafts: (\d+) moved to src/, (\d+) held", "drafts.py promote")
     moved = [(int(m.group(1), 16), m.group(2)) for m in map(MOVED.match, text.splitlines()) if m]
@@ -370,7 +479,7 @@ def step_promote(s: Step, state: dict, rows: list[dict] | None = None):
     s.facts = {"moved": len(moved), "moved_matching": len(moved) - len(unproved), "moved_proved": 0,
                "held": held, "not_ready": not_yet}
     if unproved:
-        code, out = s.run([c.py, c.tool("equiv_test.py"), "--version", c.version, *[r for _, r in unproved],
+        code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *[r for _, r in unproved],
                            "--write"], ok=(0, 1), what="tools/equiv_test.py")
         s.summary(out, r"^equiv_test: \d+ proved", "tools/equiv_test.py")
         verdicts: dict[str, list[str]] = {}
@@ -383,9 +492,9 @@ def step_promote(s: Step, state: dict, rows: list[dict] | None = None):
         if back:
             one = len(back) == 1
             raise Stop(f"{plural(len(back), 'moved file')} that {'does' if one else 'do'} not match "
-                       f"{'has' if one else 'have'} no `proved` verdict: each goes back "
-                       "to drafts/ (tools/drafts.py, after promote): `PY tools/drafts.py --version "
-                       f"{c.version} add <file> <addr> --from {c.tag} --remove`, then run finish again",
+                       f"{'has' if one else 'have'} no `proved` verdict: each goes back to drafts/ (tools/drafts.py, "
+                       f"after promote): `PY tools/drafts.py --version {c.version} add <file> <addr> --from {c.tag} "
+                       "--remove`, then run finish again",
                        [f"{rel}  0x{a:x}  ({why})" for a, rel, why in back])
     s.line = f"{len(moved)} moved to src/ ({s.facts['moved_proved']} proved, verdicts written), {held} held, " \
              f"{not_yet} not ready"
@@ -407,23 +516,22 @@ def run_sources(c: Context, s: Step) -> list[str]:
     return out
 
 
-def step_readability(s: Step, state: dict):
+def step_readability(s: Step):
     c = s.ctx
+    run = c.config().get("started", "")
+    if c.json_file("last_mile.json", {}).get("run") != run:   # never a last-mile restore once step 9 has started
+        (c.out / "last_mile.json").write_text(json.dumps({"run": run, "why": "step 9 had started"}),
+                                              encoding="utf-8")
     files = run_sources(c, s)
     s.records.append("the run's sources: " + (" ".join(files) or "none") + "\n")
     if not files:
         s.status, s.line = "skipped", "no source of this run under src/"
         return
-    fm = c.tool("fakematch.py")
+    fm = c.tool("fakematch")
     _, barriers = s.run([c.py, fm, "--unneeded-barriers", "--version", c.version, "--write", *files],
                         what="fakematch.py --unneeded-barriers")
     removed = s.summary(barriers, r"^\d+ barriers: (\d+) not needed", "fakematch.py --unneeded-barriers")
-    _, listed = s.run([c.py, fm, "--list", *files], what="fakematch.py --list")
-    unread = [x for x in listed.splitlines() if x.strip() and not HIT.match(x)]
-    if unread:   # --list prints hits only: a line of another shape is output this step cannot judge
-        raise Stop(f"fakematch.py --list printed {plural(len(unread), 'line')} that {'is' if len(unread) == 1 else 'are'}"
-                   " not a `path:line  kind` hit: its output was not read", unread)
-    hits = [x for x in listed.splitlines() if HIT.match(x)]
+    mark = fingerprint(c)   # after step 9's own writes
     code, unset = s.run([c.py, fm, "--unset", "--strict", *files], ok=(0, 1), what="fakematch.py --unset --strict")
     s.summary(unset, r"^\d+ files: \d+ reads of a variable that is not set", "fakematch.py --unset --strict")
     reads = [x for x in unset.splitlines() if HIT.match(x) and "(unset in the original)" not in x]
@@ -431,19 +539,30 @@ def step_readability(s: Step, state: dict):
     if code == 1 and not reads:
         raise Stop("fakematch.py --unset --strict failed (exit 1) with no unmarked read or uncompiled file listed",
                    first_error(unset))
-    s.facts = {"files": len(files), "barriers_removed": int(removed.group(1)), "forms": len(hits),
-               "unset": len(reads)}
-    if hits or reads:
-        raise Stop(f"{plural(len(hits), 'form')} to judge and {plural(len(reads), 'unset read')} in the run's "
-                   f"{plural(len(files), 'source')}: take out what was added only to match, then grade the file again "
-                   "(drafts.py add ... --remove if it no longer matches); a form that stays as it is: --accept 9",
-                   hits + reads)
-    s.line = f"{len(files)} sources: no form listed, no unset read; {s.facts['barriers_removed']} unneeded barriers removed"
+    s.facts = {"files": len(files), "barriers_removed": int(removed.group(1)), "unset": len(reads)}
+    if reads:   # a CI gate (build.yml): never accepted
+        raise Stop(f"{plural(len(reads), 'unset read')} in the run's {plural(len(files), 'source')}: give the callee "
+                   "the parameters it has, set the variable, or send the file back (drafts.py add ... --remove); "
+                   "CI fails these, so they cannot be accepted", reads)
+    code, listed = s.run([c.py, fm, "--list", *files], what="fakematch.py --list")
+    unread = [x for x in listed.splitlines() if x.strip() and not HIT.match(x)]
+    if unread:   # --list prints hits only: a line of another shape is output this step cannot judge
+        raise Stop(f"fakematch.py --list printed {plural(len(unread), 'line')} that {'is' if len(unread) == 1 else 'are'}"
+                   " not a `path:line  kind` hit: its output was not read", unread)
+    hits = [x for x in listed.splitlines() if HIT.match(x)]
+    s.facts["forms"] = len(hits)
+    s.unchanged_since(mark)
+    if hits:
+        raise Stop(f"{plural(len(hits), 'form')} to judge in the run's {plural(len(files), 'source')}: take out what "
+                   "was added only to match, then grade the file again (drafts.py add ... --remove if it no longer "
+                   "matches)", hits, acceptable=True)
+    s.line = f"{len(files)} sources: no unset read, no form listed; {s.facts['barriers_removed']} unneeded barriers removed"
 
 
-def step_declarations(s: Step, state: dict):
+def step_declarations(s: Step):
     c = s.ctx
-    _, text = s.run([c.py, c.tool("decl_plan.py"), "--write", "--grown", c.base], what="tools/decl_plan.py")
+    mark = fingerprint(c)   # what hub_migrate writes (src/, include/, drafts/) aside, the tree stays as it is
+    _, text = s.run([c.py, c.tool("decl_plan"), "--write", "--grown", c.base], what="tools/decl_plan.py")
     plan = s.summary(text, r"^plan: (\d+) symbols", "tools/decl_plan.py")
     folder = c.root / "build" / "decl_plans"
     chunks = sorted(folder.glob("chunk_*.tsv"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0)) \
@@ -456,21 +575,26 @@ def step_declarations(s: Step, state: dict):
         raise Stop(f"tools/decl_plan.py planned {plan.group(1)} symbols but wrote no chunk under build/decl_plans/")
     left = []
     for p in chunks:
-        code, out = s.run([c.py, c.tool("hub_migrate.py"), "--version", c.version, "--plan", c.rel(p)], ok=None)
-        found = [f"{p.name}: {x}" for x in lines_with(out, "LEFT", "UNDONE", "SKIP", "BROKEN", "ABORT")]
-        left += found
-        read = re.search(r"^\s*\d+ rebuild round", out, re.M) or \
-            (code == 0 and all(x.strip().startswith("DONE ") for x in out.splitlines() if x.strip()))
-        if code not in (0, 1, 2) or (code != 0 and not found):
-            raise Stop(f"tools/hub_migrate.py failed on {p.name} (exit {code})", left + first_error(out))
-        if not read and not found:
+        code, out = s.run([c.py, c.tool("hub_migrate"), "--version", c.version, "--plan", c.rel(p)], ok=None)
+        if TRACEBACK in out or code not in (0, 1, 2):   # a crash first: its lines are not findings
+            raise Stop(f"tools/hub_migrate.py failed on {p.name} (exit {code})", first_error(out))
+        if not re.search(r"^\s*\d+ rebuild round", out, re.M) and not (
+                code == 0 and all(x.strip().startswith("DONE ") for x in out.splitlines() if x.strip())):
             raise Stop(f"tools/hub_migrate.py printed no summary line on {p.name}: its output was not read",
                        first_error(out))
+        bad = [f"{p.name}: {x}" for x in lines_with(out, "UNDONE", "SKIP", "BROKEN", "ABORT")]
+        if bad:
+            raise Stop(f"tools/hub_migrate.py could not do {plural(len(bad), 'part')} of {p.name}: fix the plan or "
+                       "the files it names, then run finish again", bad)
+        found = [f"{p.name}: {x}" for x in lines_with(out, "LEFT")]
+        if code != 0 and not found:
+            raise Stop(f"tools/hub_migrate.py failed on {p.name} (exit {code})", first_error(out))
+        left += found
     s.facts = {"planned": int(plan.group(1)), "left": len(left), "chunks": len(chunks)}
+    s.unchanged_since(mark, ignore=("src", "include", "drafts"))
     if left:
-        raise Stop(f"{plural(len(left), 'line')} of hub_migrate to act on: edit the LEFT files by hand, or send a "
-                   "file whose copied symbol cannot be planned back to drafts/ with the reason as its note; a file "
-                   "left as it is on purpose: --accept 10", left)
+        raise Stop(f"{plural(len(left), 'file')} left by hub_migrate: edit them by hand, or send a file whose copied "
+                   "symbol cannot be planned back to drafts/ with the reason as its note", left, acceptable=True)
     s.line = f"{s.facts['planned']} copied symbols planned and moved into unit headers ({plural(len(chunks), 'chunk')})" \
         if chunks else "nothing copied to move"
 
@@ -495,64 +619,105 @@ def check_problems(code: int, text: str) -> list[str]:
     return bad
 
 
-def summary_gate(pattern: str, fails: str | None = None):
-    """A gate judged by its exit status and a summary line: exit 0 with the line passes."""
+def summary_gate(pattern: str | None, fails: str | None = None):
+    """A gate judged by its exit status and a summary line: exit 0 with the line passes. pattern None: a tool that
+    prints nothing on success (gen_classes.py --check), which then must print nothing."""
     def judge(code: int, text: str) -> list[str]:
         if code != 0:
             return [f"exit {code}"] + (lines_with(text, fails)[:6] if fails else []) + first_error(text, 4)
+        if pattern is None:
+            return [f"printed output where it prints none on success: {first_error(text, 1)}"] if text.strip() else []
         if not re.search(pattern, text, re.M):
             return [f"no summary line (/{pattern}/): the output was not read"]
         return []
     return judge
 
 
-def step_gates(s: Step, state: dict):
+def tests_judge(code: int, t: str) -> list[str]:
+    if code != 0:
+        return [f"exit {code}"] + lines_with(t, "FAIL:", "ERROR:")[:6] + first_error(t, 2)
+    if re.search(r"^Ran \d+ tests?", t, re.M) and re.search(r"^OK", t, re.M):
+        return []
+    return ["no `Ran N tests` and `OK` lines: the output was not read"]
+
+
+def gates(c: Context) -> list[tuple[str, list, object]]:
+    """Step 11's gates after check.py: every gate of .github/workflows/build.yml and policy.yml that runs here
+    (tools/tests/test_batch_lean_finish.py holds the two lists together), and name_check.py."""
+    py, b, v = c.py, c.base, c.version
+    t = c.tool
+    return [
+        ("policy_check", [py, t("policy_check")], summary_gate(r"^policy: \d+ files checked, 0 problems", "policy:")),
+        ("policy_check --base", [py, t("policy_check"), "--base", b],
+         summary_gate(r"^policy: \d+ files checked, 0 problems", "policy:")),
+        ("policy_check --commits", [py, t("policy_check"), "--commits", f"{b}..HEAD"],
+         summary_gate(r"^policy: \d+ blobs .* checked, 0 problems", "policy:")),
+        ("decl_check", [py, t("decl_check"), "--strict", "--base", b], summary_gate(r"^PASS decl_check", "FAIL")),
+        ("struct_check", [py, t("struct_check"), "--base", b], summary_gate(r"^PASS struct_check", "WORSE")),
+        ("fakematch --ratchet", [py, t("fakematch"), "--ratchet", "--base", b],
+         summary_gate(r"^PASS fakematch ratchet", "FAIL")),
+        ("fakematch --unset", [py, t("fakematch"), "--unset", "--strict"],
+         summary_gate(r"^\d+ files: \d+ reads of a variable that is not set")),
+        ("lost_matches", [py, t("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
+        ("fnlist_check", [py, t("fnlist_check"), "--base", b], summary_gate(r"^counted \(not L\): ")),
+        ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
+        ("family_read", [py, t("family_read"), "check"], summary_gate(r"^data/family_reads\.csv: ok")),
+        ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
+        ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
+        ("documented_unknowns", [py, t("documented_unknowns"), "--check"],
+         summary_gate(r"^data/documented_unknowns\.csv: \d+ row")),
+        ("gen_commands", [py, t("gen_commands"), "--check"], summary_gate(r"^gen_commands: docs/commands\.md is current")),
+        ("gen_classes", [py, t("gen_classes"), "--check"], summary_gate(None)),
+        ("doc_sizes", [py, t("doc_sizes"), "--check"], summary_gate(r"Read before the first command")),
+        ("name_check", [py, t("name_check"), "--version", v, "--strict"],
+         summary_gate(r"^name_check: \d+ references under")),
+        ("port_sweep", [py, t("port_sweep"), "--version", v, "--jobs", "8"],
+         summary_gate(r"^files: \d+ compiled \d+, failed \d+")),
+        ("tool tests", [py, "-m", "unittest", "discover", "-s", "tools/tests", "-t", "."], tests_judge),
+    ]
+
+
+def step_gates(s: Step):
     c = s.ctx
     problems: list[tuple[str, list[str]]] = []
+    texts: dict[str, str] = {}
 
     def gate(name: str, cmd: list, judge) -> str:
         code, text = s.run(cmd, ok=None)
         found = judge(code, text)
         if found:
             problems.append((name, found))
+        texts[name] = text
         return text
 
-    check = [c.py, c.tool("check.py"), "--version", c.version, "--update", "--wait", str(CHECK_WAIT)]
+    check = [c.py, c.tool("check"), "--version", c.version, "--update", "--wait", str(CHECK_WAIT)]
     text = gate("check", check, check_problems)
     prune = lines_with(text, "EQUIV-PRUNE")
     if prune and not problems:
-        gate("equiv_test --prune", [c.py, c.tool("equiv_test.py"), "--version", c.version, "--prune", "--write"],
+        gate("equiv_test --prune", [c.py, c.tool("equiv_test"), "--version", c.version, "--prune", "--write"],
              summary_gate(r"^equiv_test --prune: "))
         if not problems:
             gate("check (after --prune)", check, check_problems)
-    decl = gate("decl_check", [c.py, c.tool("decl_check.py"), "--strict", "--base", c.base],
-                summary_gate(r"^PASS decl_check", "FAIL"))
-    gate("struct_check", [c.py, c.tool("struct_check.py"), "--base", c.base],
-         summary_gate(r"^PASS struct_check", "WORSE"))
-    gate("name_check", [c.py, c.tool("name_check.py"), "--version", c.version, "--strict"],
-         summary_gate(r"^name_check: \d+ references under"))
-    gate("policy_check", [c.py, c.tool("policy_check.py"), "--base", c.base],
-         summary_gate(r"^policy: \d+ files checked, 0 problems", "policy:"))
-    sweep = gate("port_sweep", [c.py, c.tool("port_sweep.py"), "--version", c.version, "--jobs", "8"],
-                 summary_gate(r"^files: \d+ compiled \d+, failed \d+"))
-    tests = gate("tool tests", [c.py, "-m", "unittest", "discover", "-s", "tools/tests", "-t", "."],
-                 lambda code, t: ([f"exit {code}"] + lines_with(t, "FAIL:", "ERROR:")[:6] + first_error(t, 2))
-                 if code != 0 else
-                 ([] if re.search(r"^Ran \d+ tests?", t, re.M) and re.search(r"^OK", t, re.M)
-                  else ["no `Ran N tests` and `OK` lines: the output was not read"]))
+    mark = fingerprint(c)   # after check.py's own writes (data/functions/, data/equivalence.csv)
+    for name, cmd, judge in gates(c):
+        gate(name, cmd, judge)
+    s.unchanged_since(mark)
     before = c.out / "decl_before.txt"
     failed = [n for n, _ in problems]
-    s.facts = {"pruned": len(prune), "failed": failed,
+    s.facts = {"pruned": len(prune), "failed": failed, "gates": 1 + len(gates(c)),
                "decl_before": (before.read_text(encoding="utf-8", errors="replace").splitlines() or [""])[0].strip()
                if before.exists() else "",
-               "decl_after": next((x.strip() for x in decl.splitlines() if x.startswith("decl_check:")), ""),
-               "port_sweep": next((x.strip() for x in sweep.splitlines() if x.startswith("files: ")), ""),
-               "tests": next((x.strip() for x in tests.splitlines() if re.match(r"Ran \d+ tests?", x)), "")}
+               "decl_after": next((x.strip() for x in texts.get("decl_check", "").splitlines()
+                                   if x.startswith("decl_check:")), ""),
+               "port_sweep": next((x.strip() for x in texts.get("port_sweep", "").splitlines()
+                                   if x.startswith("files: ")), ""),
+               "tests": next((x.strip() for x in texts.get("tool tests", "").splitlines()
+                              if re.match(r"Ran \d+ tests?", x)), "")}
     if problems:
         firsts = [f"{n}: {found[0]}" for n, found in problems]
         rest = [f"{n}: {x}" for n, found in problems for x in found[1:]]
         raise Stop(f"{plural(len(failed), 'gate')} failed: {', '.join(failed)}", firsts + rest)
-    s.line = "check, decl_check, struct_check, name_check, policy_check, port_sweep and the tool tests pass" + \
+    s.line = f"check.py and {len(gates(c))} more gates pass (CI's build and policy gates, name_check)" + \
         (f"; {len(prune)} equivalence rows pruned" if prune else "")
 
 
@@ -563,35 +728,102 @@ RUNNERS = {5: step_land, 6: step_file, 7: step_permute, 8: step_promote, 9: step
 # --- the fingerprint, state, lock and logs -----------------------------------------------------------------------
 
 
-def digest(*parts: str | bytes) -> str:
+def digest(*parts: str) -> str:
     h = hashlib.sha256()
     for p in parts:
-        h.update(p if isinstance(p, bytes) else p.encode("utf-8", "replace"))
+        h.update(p.encode("utf-8", "replace"))
         h.update(b"\0")
     return h.hexdigest()[:20]
 
 
-def untracked(c: Context, *paths: str) -> list[str]:
-    """Untracked, not ignored files (names and contents: git status shows an untracked file's name only)."""
-    text = c.git("ls-files", "--others", "--exclude-standard", "-z", "--", *paths)
-    out = []
-    for name in sorted(x.strip() for x in text.split("\0") if x.strip()):
-        p = c.root / name
-        try:
-            out.append(name + ":" + (hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "-"))
-        except OSError as e:
-            raise Stop(f"{name} cannot be read for the tree's fingerprint: {e}")
-    return out
-
-
 def fingerprint(c: Context) -> dict:
-    """The tree as a step left it: HEAD, a hash of everything not committed, and one of the sources alone."""
-    head = c.git("rev-parse", "HEAD").strip()
-    tree = digest(head, c.git("status", "--porcelain", "--untracked-files=all"), c.git("diff"),
-                  c.git("diff", "--cached"), *untracked(c))
-    sources = digest(c.git("rev-parse", "HEAD:src", "HEAD:include"), c.git("diff", "HEAD", "--", "src/", "include/"),
-                     *untracked(c, "src/", "include/"))
-    return {"head": head, "tree": tree, "sources": sources}
+    """The tree by content: the top-level entries of the tree `git add -A` would commit (into a temporary index,
+    a copy of the real one, under build/lean/finish/; the real index is never touched), the submodules (their
+    commits and uncommitted changes), --base, what it names and the merge base with it, and the branch."""
+    said = c.git("rev-parse", "--git-path", "index", c.base + "^{commit}", "--abbrev-ref", "HEAD").splitlines()
+    if len(said) != 3:
+        raise Stop(f"`git rev-parse` printed {len(said)} lines for the index, {c.base} and the branch, not 3")
+    index, *said = said
+    tree, subs = content_tree(c, "", index)
+    entries = {}
+    for line in c.git("ls-tree", tree).splitlines():
+        meta, sep, name = line.partition("\t")
+        if sep:
+            entries[name] = meta.split()[-1]
+    return {"entries": entries, "subs": digest(*subs), "base": c.base, "base_rev": said[0].strip(),
+            "merge_base": c.git("merge-base", c.base, "HEAD").strip(), "branch": said[1].strip()}
+
+
+def content_tree(c: Context, sub: str, real_index: str | None = None) -> tuple[str, list[str]]:
+    """The tree id `git add -A` would commit in the repository at `sub` ('' the worktree, else a submodule's path),
+    built in a copy of its index under build/lean/finish/; and `path tree` for each submodule in it, recursively
+    (`git add -A` records a submodule's commit, not its uncommitted changes)."""
+    folder = c.out / "finish"
+    folder.mkdir(parents=True, exist_ok=True)
+    index = folder / ("fingerprint" + re.sub(r"[^\w]+", "_", sub) + ".index")
+    at = ["-C", sub] if sub else []
+    if real_index is None:
+        real_index = c.git(*at, "rev-parse", "--git-path", "index")
+    real = Path(real_index.strip() or ".git/index")
+    real = real if real.is_absolute() else c.root / sub / real
+    if real.is_file():
+        shutil.copyfile(real, index)
+    elif index.exists():
+        index.unlink()
+    env = {**os.environ, "GIT_INDEX_FILE": str(index)}
+    c.git(*at, "add", "-A", env=env)
+    tree = c.git(*at, "write-tree", env=env).strip()
+    subs = []
+    if (c.root / sub / ".gitmodules").is_file():
+        code, out, _ = call(c.runner, ["git", *at, "config", "-f", ".gitmodules", "--get-regexp", r"\.path$"],
+                            c.root, 600)
+        for line in out.splitlines() if code == 0 else []:
+            path = line.partition(" ")[2].strip()
+            inner = f"{sub}/{path}" if sub else path
+            if path and (c.root / inner / ".git").exists():
+                t, deeper = content_tree(c, inner)
+                subs += [f"{inner} {t}", *deeper]
+    return tree, subs
+
+
+def tree_part(fp: dict | None, ignore: tuple[str, ...] = ()) -> tuple:
+    fp = fp or {}
+    return tuple(sorted((k, v) for k, v in (fp.get("entries") or {}).items() if k not in ignore)), fp.get("subs")
+
+
+def run_context(c: Context, fp: dict) -> dict:
+    """What, when it changes, starts the run again at step 5: the tag, the branch, config.json, and queue.json (as
+    step 6 left it: compared once step 6 passed)."""
+    q = c.out / "queue.json"
+    cfg = c.out / "config.json"
+    return {"tag": c.tag, "branch": fp.get("branch"), "config": sha_of(cfg) if cfg.exists() else None,
+            "queue": sha_of(q) if q.exists() else None}
+
+
+def restart_at(state: dict, fp: dict, ctx: dict) -> tuple[int | None, str]:
+    """The earliest step the record no longer holds for, and why; (None, '') when it holds."""
+    old_ctx, old = state.get("context") or {}, state.get("fingerprint")
+    if old_ctx:
+        for k in ("tag", "branch", "config"):
+            if old_ctx.get(k) != ctx.get(k):
+                return 5, {"tag": "the tag", "branch": "the branch", "config": "build/lean/config.json"}[k] + \
+                    " changed"
+        if 6 in state.get("passed", []) and old_ctx.get("queue") and old_ctx.get("queue") != ctx.get("queue"):
+            return 5, "build/lean/queue.json changed since step 6"
+    if not old:
+        return None, ""
+    for name in SOURCES:
+        if (old.get("entries") or {}).get(name) != (fp.get("entries") or {}).get(name):
+            return 9, f"{name}/ changed"
+    if old.get("subs") != fp.get("subs"):
+        return 9, "a submodule changed"
+    if old.get("base") != fp.get("base") or old.get("merge_base") != fp.get("merge_base"):
+        return 9, "--base or the merge base with it changed"
+    if old.get("base_rev") != fp.get("base_rev"):
+        return 10, f"{fp.get('base')} moved"
+    if tree_part(old) != tree_part(fp):
+        return 11, "the tree changed"
+    return None, ""
 
 
 def load_state(c: Context) -> dict:
@@ -603,7 +835,9 @@ def load_state(c: Context) -> dict:
     except (OSError, ValueError) as e:
         raise Stop(f"build/lean/finish.json cannot be read ({e}): delete it to start over at step 5")
     if state.get("tag") != c.tag or "passed" not in state:   # another run's record, or the first: start over
-        state = {"tag": c.tag, "steps": {}, "passed": [], "ever": []}
+        state = {"tag": c.tag, "steps": {}, "passed": [], "accepted": {}}
+    if not isinstance(state.get("accepted"), dict):
+        state["accepted"] = {}
     return state
 
 
@@ -617,50 +851,33 @@ def next_step(state: dict) -> int:
     return next((n for n in STEPS if n not in state.get("passed", [])), 12)
 
 
+def drop_from(state: dict, n: int):
+    """Steps n.. no longer passed, nor their acceptances."""
+    state["passed"] = [x for x in state.get("passed", []) if x < n]
+    state["accepted"] = {k: v for k, v in (state.get("accepted") or {}).items() if int(k) < n}
+
+
 def log_path(c: Context, n: int) -> Path:
     return c.out / "finish" / f"{n:02d}_{NAMES[n]}.log"
 
 
-class Lock:
-    """build/lean/finish.lock, with the holder's pid: one finish at a time on a run's build/lean."""
-
-    def __init__(self, c: Context):
-        self.path = c.out / "finish.lock"
-        self.held = False
-
-    def __enter__(self):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        except FileExistsError:
-            try:
-                who = self.path.read_text(encoding="utf-8").strip()
-            except OSError:
-                who = "unknown"
-            raise Stop(f"another coord.py finish holds build/lean/finish.lock ({who}): wait for it. If no finish is "
-                       "running (one that was killed leaves a stale lock), delete build/lean/finish.lock and run "
-                       "again")
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            fh.write(f"pid {os.getpid()} since {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
-        self.held = True
-        return self
-
-    def __exit__(self, *exc):
-        if self.held:
-            try:
-                self.path.unlink()
-            except OSError:
-                pass
-        return False
+def lock(c: Context):
+    """build/lean/finish.lock through tools/dread/runlock.py: one finish at a time; a dead holder's lock is taken
+    over with a note."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from dread import runlock
+    return runlock.RunLock(c.out, "coord.py finish", wait=0, worktree=c.root, name="finish.lock", export=False), \
+        runlock.Busy
 
 
 def guard(c: Context):
-    """finish.py and coord.py as HEAD has them: an edit in the worktree would run untested code unattended."""
+    """The files finish runs or relies on as HEAD has them: an edit in the worktree would run untested code
+    unattended."""
     changed = [x for x in c.git("status", "--porcelain", "--untracked-files=all", "--", *GUARDED).splitlines()
                if x.strip()]
     if changed:
-        raise Stop("finish.py or coord.py differ from HEAD's committed text: commit the change (its own pull "
-                   "request: a kit fix) or restore it (`git checkout -- <file>`) before running finish", changed)
+        raise Stop("files finish runs differ from HEAD's committed text: commit the change (a kit or tool fix is its "
+                   "own pull request) or restore it (`git checkout -- <file>`) before running finish", changed)
 
 
 def write_log(c: Context, s: Step):
@@ -680,44 +897,40 @@ def show_lines(say, lines: list[str], path: str):
         say(f"       ... {len(lines) - SHOWN} more in {path}")
 
 
-def plan_start(c: Context, state: dict, cur: dict, start: int | None, accept: int | None, say) -> int:
+def plan_start(c: Context, state: dict, fp: dict, ctx: dict, start: int | None, accept: int | None, say) -> int:
     """Where this invocation starts, after taking stale passes out of the record; a Stop when --from or --accept
     asks for what the record does not allow."""
     if accept is not None and start is not None:
         raise Stop("give --accept or --from, not both")
-    last = state.get("fingerprint")
-    if last and last != cur:
-        again = 9 if last.get("sources") != cur["sources"] else 11
+    again, why = restart_at(state, fp, ctx)
+    if again is not None:
         stale = [n for n in state["passed"] if n >= again]
-        state["passed"] = [n for n in state["passed"] if n < again]
+        drop_from(state, again)
         if (state.get("stopped") or {}).get("step", 0) >= again:
             state.pop("stopped")   # what that stop listed was another tree's
         if stale:
-            say(f"  the tree changed since step {max(stale)} passed"
-                + (" (sources under src/ or include/ too)" if again == 9 else "")
-                + f": steps {again} to 11 run again")
+            say(f"  {why} since step {max(stale)} passed: steps {again} to 11 run again")
     if accept is not None:
         stopped = state.get("stopped") or {}
-        if accept not in ACCEPTABLE:
-            raise Stop(f"--accept takes step 9 or 10 (a judgement on what it listed), not {accept}")
         if stopped.get("step") != accept:
             raise Stop(f"--accept {accept}: the run did not stop at step {accept}"
                        + (f" (it stopped at step {stopped['step']})" if stopped.get("step") else ""))
-        if stopped.get("fingerprint") != cur:
+        if not stopped.get("acceptable"):
+            raise Stop(f"--accept {accept}: that stop lists no findings to judge (a tool that failed or was not "
+                       "read, a CI gate, a timeout): fix it and run finish again")
+        if stopped.get("fingerprint") != fp or stopped.get("context") != ctx:
             raise Stop(f"--accept {accept}: the tree changed since step {accept} stopped, so what it listed is not "
                        "what is there now: run finish again and judge its new stop")
         if any(n not in state["passed"] for n in STEPS if n < accept):
             raise Stop(f"--accept {accept}: a step before it has not passed on this tree")
-        rec = state["steps"].get(str(accept), {})
-        rec["status"] = "accepted"
-        state["steps"][str(accept)] = rec
+        state["steps"].setdefault(str(accept), {})["status"] = "accepted"
         state["passed"] = sorted(set(state["passed"]) | {accept})
-        state["accepted"] = sorted(set(state.get("accepted", [])) | {accept})
-        state["fingerprint"] = cur
+        state["accepted"][str(accept)] = stopped.get("findings", [])
+        state["fingerprint"], state["context"] = fp, ctx
         state.pop("stopped", None)
-        say(f"  {accept:>2} {NAMES[accept]:<13} accepted: the lines it stopped on stay as they are (recorded in the "
-            "body)")
-        return accept + 1 if start is None else start
+        say(f"  {accept:>2} {NAMES[accept]:<13} accepted: the {plural(len(state['accepted'][str(accept)]), 'finding')}"
+            " it stopped on stay as they are (listed in the body)")
+        return accept + 1
     if start is None:
         return next_step(state)
     if start not in STEPS and start != 12:
@@ -727,7 +940,7 @@ def plan_start(c: Context, state: dict, cur: dict, start: int | None, accept: in
         raise Stop(f"--from {start} would skip step {skipped[0]}, which has not passed on the tree as it is now "
                    f"(passed: {', '.join(map(str, state['passed'])) or 'none'}): run `coord.py finish --tag {c.tag}` "
                    f"(it starts at step {next_step(state)})")
-    state["passed"] = [n for n in state["passed"] if n < start]
+    drop_from(state, start)
     return start
 
 
@@ -737,8 +950,15 @@ def finish(c: Context, start: int | None = None, stats_of=None, say=print, accep
     stop, 1 when the run is refused before any step."""
     try:
         guard(c)
-        with Lock(c):
+        held, busy = lock(c)
+        try:
+            held.acquire()
+        except busy as e:
+            raise Stop(f"another coord.py finish is running on build/lean: {e}")
+        try:
             return _finish(c, start, stats_of, say, accept, workers_back, stop_default)
+        finally:
+            held.release()
     except Stop as e:
         say(f"coord.py finish: {e.line}")
         show_lines(say, e.attention, "the output above")
@@ -747,8 +967,8 @@ def finish(c: Context, start: int | None = None, stats_of=None, say=print, accep
 
 def _finish(c, start, stats_of, say, accept, workers_back, stop_default) -> int:
     state = load_state(c)
-    cur = fingerprint(c)
-    first = plan_start(c, state, cur, start, accept, say)
+    fp = fingerprint(c)
+    first = plan_start(c, state, fp, run_context(c, fp), start, accept, say)
     todo = [n for n in STEPS if n >= first]
     if (5 in todo or 6 in todo) and not workers_back:
         save_state(c, state)
@@ -762,39 +982,39 @@ def _finish(c, start, stats_of, say, accept, workers_back, stop_default) -> int:
         return 0
     say(f"coord.py finish --tag {c.tag}: steps {first} to 11; full output in {c.rel(c.out / 'finish')}/")
     for n in todo:
-        s = Step(c, n)
-        state["ever"] = sorted(set(state.get("ever", [])) | {n})
+        s = Step(c, n, state)
         try:
-            RUNNERS[n](s, state)
+            RUNNERS[n](s)
         except Stop as e:
-            s.status, s.line, s.attention = "stop", e.line, e.attention
+            s.status, s.line, s.attention, s.acceptable = "stop", e.line, e.attention, e.acceptable
         except Exception as e:   # a bug or an unreadable file: fail closed, with the traceback in the log
             s.status, s.line = "stop", f"finish.py failed in step {n}: {type(e).__name__}: {e}"
             s.records.append(traceback.format_exc())
         path = c.rel(write_log(c, s))
         try:
             fp = fingerprint(c)
+            ctx = run_context(c, fp)
         except Stop as e:
-            s.status, s.line, s.attention = "stop", f"after the step: {e.line}", e.attention
-            fp = None
-        state["steps"][str(n)] = {"status": s.status, "line": s.line, "facts": s.facts, "log": path,
-                                  "fingerprint": fp}
+            s.status, s.line, s.attention, s.acceptable = "stop", f"after the step: {e.line}", e.attention, False
+            fp = ctx = None
+        state["steps"][str(n)] = {"status": s.status, "line": s.line, "facts": s.facts, "log": path}
         say(f"  {n:>2} {NAMES[n]:<13} {s.status}: {s.line}")
         if s.status == "stop":
-            state["stopped"] = {"step": n, "fingerprint": fp}
-            if fp:
-                state["fingerprint"] = fp
+            # the record stays the last passed step's tree, so a change made before the stop (an edit under src/
+            # while the gates ran) still sends the next run back to the step it needs
+            state["stopped"] = {"step": n, "fingerprint": fp, "context": ctx, "acceptable": s.acceptable,
+                                "findings": s.attention if s.acceptable else []}
             save_state(c, state)
             say(f"       log: {path}")
             show_lines(say, s.attention, path)
             say(f"STOPPED at step {n} ({NAMES[n]}). Fix it and run `coord.py finish --tag {c.tag}` again (it starts "
-                f"at step {n})" + (f"; if every listed line is fine as it is, `--accept {n}`" if n in ACCEPTABLE
+                f"at step {n})" + (f"; if every listed finding is fine as it is, `--accept {n}`" if s.acceptable
                                    else "") + f". COORDINATOR.md, step {n}, says what to do.")
             return 2
         show_lines(say, s.notes, path)
         state["passed"] = sorted(set(state["passed"]) | {n})
-        state["fingerprint"] = fp
-        state["accepted"] = [x for x in state.get("accepted", []) if x != n]   # passed on its own this time
+        state["accepted"].pop(str(n), None)   # passed on its own this time
+        state["fingerprint"], state["context"] = fp, ctx
         state.pop("stopped", None)
         save_state(c, state)
     body = write_body(c, state, stats_of, stop_default)
@@ -821,8 +1041,6 @@ def o_count(rows) -> tuple[int, float]:
 
 def function_rows(c: Context, ref: str | None) -> list[dict]:
     """data/functions/*.csv rows of the worktree, or of `ref`; a Stop when git fails or nothing is found."""
-    import csv
-    import io
     rows = []
     if ref is None:
         for p in sorted((c.root / "data" / "functions").glob("*.csv")):
@@ -874,27 +1092,38 @@ def cost_of(c: Context, queue: list[dict], cfg: dict) -> dict:
                                           "TO FILL the cost figures"]}
     s = usage.summary(queue, jobs)
     return {"known": True, "usd_per_kb": s["usd_per_kb"], "usd": (s.get("usd") or {}).get("total", 0.0),
-            "lines": usage.report(s, cfg.get("stop_usd_per_kb")).splitlines()}
+            "matched": s.get("matched"), "lines": usage.report(s, cfg.get("stop_usd_per_kb")).splitlines()}
 
 
-def stop_line_lines(cfg: dict, cost: dict, stop_default: float | None) -> list[str]:
-    """The stop line, the run's figure against it, and whether the run ended past it. coord.py does not record
-    `wave --past-stop-line`: past the line is read from the figure, as wave's own test reads it."""
+def stop_line_lines(cfg: dict, cost: dict, record: dict, matched: int, stop_default: float | None) -> list[str]:
+    """The stop line, what wave recorded of it (build/lean/stop_line.json: a halt at the line, a wave given
+    --past-stop-line), the figure after land, and whether the run ended past the line: yes when wave halted or was
+    told to go past it, or when nothing matched, or when the figure is over the line; no only when the figure is
+    known and at or under it."""
     line = cfg.get("stop_usd_per_kb", stop_default)
     shown = f"${float(line):.2f} per matched KB" + ("" if "stop_usd_per_kb" in cfg else " (coord.py's default)") \
         if line is not None else "not known (no stop_usd_per_kb in build/lean/config.json)"
-    if not cost.get("known"):
-        return [f"Stop line: {shown}; cost per matched KB: cost not known; past the stop line: not known."]
-    rate = cost.get("usd_per_kb")
-    figure = f"${rate:.2f}" if rate is not None else "nothing matched"
-    if line is None:
+    waves = []
+    if record.get("halted"):
+        waves.append(f"`coord.py wave` halted at the stop line {record['halted']} time"
+                     f"{'s' if record['halted'] != 1 else ''} ({record.get('last_halt', '')})")
+    if record.get("past_stop_line"):
+        waves.append(f"{plural(record['past_stop_line'], 'wave')} went on past it (`--past-stop-line`)")
+    rate = cost.get("usd_per_kb") if cost.get("known") else None
+    figure = (f"${rate:.2f} per matched KB" if rate is not None else "nothing matched") if cost.get("known") \
+        else "cost not known"
+    if waves:
+        past = "yes (wave recorded it)"
+    elif not matched:
+        past = "yes (nothing matched)"
+    elif not cost.get("known") or line is None:
         past = "not known"
     elif rate is None:
-        past = "yes (nothing matched)" if cost.get("usd") else "no"
+        past = "yes (nothing matched)"
     else:
         past = "yes" if rate > float(line) else "no"
-    return [f"Stop line: {shown}; this run's figure: {figure} per matched KB; ended past the stop line: {past} (from "
-            "the figure: coord.py does not record `wave --past-stop-line`)."]
+    return [f"Stop line: {shown}. " + ("; ".join(waves) + ". " if waves else "No halt at it recorded by wave. ")
+            + f"Figure after land: {figure}. Ended past the stop line: {past}."]
 
 
 def require_passed(c: Context, state: dict):
@@ -903,17 +1132,18 @@ def require_passed(c: Context, state: dict):
     if missing:
         raise Stop(f"steps 5 to 11 have not all passed (step {missing[0]} has not): run `coord.py finish --tag "
                    f"{c.tag}` first")
-    if state.get("fingerprint") != fingerprint(c):
-        raise Stop(f"the tree changed since step 11 passed: run `coord.py finish --tag {c.tag}` (it runs the steps "
-                   "the change needs and writes the body)")
+    fp = fingerprint(c)
+    again, why = restart_at(state, fp, run_context(c, fp))
+    if again is not None:
+        raise Stop(f"{why} since step 11 passed: run `coord.py finish --tag {c.tag}` (it runs the steps the change "
+                   "needs and writes the body)")
 
 
 def write_body(c: Context, state: dict | None = None, stats_of=None, stop_default: float | None = None) -> Path:
     state = load_state(c) if state is None else state
     require_passed(c, state)
     queue = c.queue()
-    cfg_path = c.out / "config.json"
-    cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
+    cfg = c.config()
     stats = stats_of(queue) if stats_of else {}
     steps = state.get("steps", {})
     fact = lambda n: (steps.get(str(n)) or {}).get("facts") or {}   # noqa: E731
@@ -950,7 +1180,8 @@ def write_body(c: Context, state: dict | None = None, stats_of=None, stop_defaul
     cost = cost_of(c, queue, cfg)
     w.append("- Cost (`tools/batch/lean/usage.py`; API-equivalent dollars, no bill):")
     w += [f"  - {x.strip()}" for x in cost["lines"]]
-    w += [f"  - {x}" for x in stop_line_lines(cfg, cost, stop_default)]
+    w += [f"  - {x}" for x in stop_line_lines(cfg, cost, c.json_file("stop_line.json", {}), len(matched),
+                                              stop_default)]
     g = fact(11)
     if g.get("decl_before") or g.get("decl_after"):
         w.append(f"- Declarations (`tools/decl_check.py`): before: {g.get('decl_before') or 'not recorded'}; "
@@ -958,10 +1189,10 @@ def write_body(c: Context, state: dict | None = None, stats_of=None, stop_defaul
     f9 = fact(9)
     if f9.get("barriers_removed"):
         w.append(f"- `fakematch.py --unneeded-barriers` removed {f9['barriers_removed']} barriers.")
-    for n in state.get("accepted", []):
-        rec = steps.get(str(n)) or {}
-        w.append(f"- Step {n} ({NAMES[n]}) stopped and the coordinator accepted what it listed as it is: "
-                 f"{rec.get('line', '')} TO FILL: why each listed line stays.")
+    for n, findings in sorted((state.get("accepted") or {}).items(), key=lambda kv: int(kv[0])):
+        w.append(f"- Step {n} ({NAMES[int(n)]}) stopped on {plural(len(findings), 'finding')} the coordinator "
+                 "accepted as they are (TO FILL: why each stays):")
+        w += [f"  - `{x.strip()}`" for x in findings]
     notes = kit_notes(queue)
     w.append("- Kit notes: " + ("; ".join(notes) if notes else "no worker ended without its result file") + ".")
     w.append(f"- Next batch: {recommendation(cfg, stats)}. TO FILL: anything else the run taught.")

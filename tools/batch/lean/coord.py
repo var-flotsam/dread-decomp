@@ -79,8 +79,13 @@ nine runs with matches whose transcripts were read on 2026-12-01, it makes the s
 tokens a match the briefs used until then on seven, and the other two sat within 6% of a line;
 tools/batch/README.md). Over it, wave
 says so and hands out nothing; going on is the owner's call (--past-stop-line). Without transcripts to read
-it warns and goes on.
+it warns and goes on. A halt at the line and a wave given --past-stop-line are counted in build/lean/stop_line.json,
+which the pull request body (finish.py) reports.
+
+The last mile (prepare.py --from-src): record keeps the hash of each target file as its worker hands it back
+(`handback_sha`); finish.py puts the committed text back only over that exact text.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -232,6 +237,9 @@ def fold(e, r, state=None):
             r["ended_early"] = state["ended_early"]   # try.py's early stop (config.json `early_stop`)
     e["attempts"].append(r)
     e["status"] = "queued" if plan(e) else STATUS.get(r.get("outcome"), "failed")
+    if e.get("in_src") and e.get("file"):   # the last mile: the text the worker handed back (finish.py restores
+        p = ROOT / e["file"]                # the committed text only over this exact text)
+        e["handback_sha"] = hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
 
 
 def recovered(e, state):
@@ -352,6 +360,22 @@ def stop_line(q, cfg=None, jobs=None):
             f"${spent:.2f} API-equivalent: {rate}, over the line of ${line:.2f} (build/lean/config.json). "
             "No jobs handed out; going on is the owner's call (wave --past-stop-line)."
             + "".join(f"\n  {x}" for x in usage.beside_the_line(s)))
+
+
+def note_stop_line(halt, out=None):
+    """Record in build/lean/stop_line.json that a wave halted at the stop line (`halt`: its STOP LINE line) or, with
+    halt None, that a wave was given --past-stop-line: counts and the last halt, for finish.py's body."""
+    path = (out or OUT) / "stop_line.json"
+    try:
+        rec = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rec = {}
+    if halt:
+        rec["halted"] = rec.get("halted", 0) + 1
+        rec["last_halt"] = halt
+    else:
+        rec["past_stop_line"] = rec.get("past_stop_line", 0) + 1
+    path.write_text(json.dumps(rec), encoding="utf-8")
 
 
 TREE_DONE = ("O", "m", "M")   # function-list statuses of a function defined in src/
@@ -685,7 +709,10 @@ def main():
             return 0
     if cmd == "wave":
         per = int(sys.argv[sys.argv.index("--per-worker") + 1]) if "--per-worker" in sys.argv else None
-        stop = None if "--past-stop-line" in sys.argv else stop_line(q)
+        past = "--past-stop-line" in sys.argv
+        stop = None if past else stop_line(q)
+        if stop or past:   # finish.py's pull request body reports both
+            note_stop_line(stop.splitlines()[0] if stop else None)
         if stop:
             print(stop)
             return 3

@@ -328,6 +328,14 @@ def main():
             for x in sorted(want - set(work)):
                 print(f"prepare: 0x{x:x} left out: --from-src takes a function of status M or m defined in one src/ "
                       f"file (status {funcs.get(x, (0, 0, '?'))[2]}, {len(where.get(x, ()))} files)")
+            targets = sorted({f for x in work for f in where[x]})
+            dirty = subprocess.run(["git", "status", "--porcelain", "--", *targets], cwd=ROOT, capture_output=True,
+                                   text=True) if targets else None
+            if dirty is not None and (dirty.returncode or dirty.stdout.strip()):
+                # coord.py finish puts the committed text back in a target that did not match: a change made
+                # before the run would be lost with it
+                sys.exit("prepare: --from-src targets with uncommitted changes (commit or undo them first):\n  "
+                         + (dirty.stdout.strip() or dirty.stderr.strip()).replace("\n", "\n  "))
         else:
             work = [x for x in want if funcs.get(x, (0, 0, ""))[2] == "U" and x not in defined]
     else:

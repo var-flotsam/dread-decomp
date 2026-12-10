@@ -1349,7 +1349,7 @@ class PrepareMain(unittest.TestCase):
              0x7100000300: (200, "fn_7100000300", "U")}    # no reference, lined 0.40: admitted at 0.35
     LINED = {0x7100000100: 0.10, 0x7100000200: 0.20, 0x7100000300: 0.40}
 
-    def run_main(self, *argv, drafts=None, funcs=None):
+    def run_main(self, *argv, drafts=None, funcs=None, dirty=""):
         prepare = load("prepare")
         funcs = funcs or self.FUNCS
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -1398,7 +1398,8 @@ class PrepareMain(unittest.TestCase):
                    mock.patch.object(prepare.similar, "render", lambda *a, **k: ["(references)"]),
                    mock.patch.object(prepare.vtables, "sibling_map", lambda v: {}),
                    mock.patch.object(prepare, "tu_map", tu),
-                   mock.patch.object(prepare.subprocess, "run", lambda *a, **k: mock.Mock(stdout=grep, returncode=0)),
+                   mock.patch.object(prepare.subprocess, "run", lambda cmd, **k: mock.Mock(
+                       stdout=dirty if "status" in cmd else grep, stderr="", returncode=0)),
                    mock.patch.object(prepare.sys, "argv", argv)]
         with contextlib.ExitStack() as stack, contextlib.redirect_stdout(io.StringIO()) as printed:
             for p in patches:
@@ -1451,6 +1452,13 @@ class PrepareMain(unittest.TestCase):
         self.assertEqual(cfg["admission"]["off"], "from-src")
         self.assertIsNone(refused)
         self.assertNotIn("kept out by admission", printed)
+
+    def test_from_src_refuses_a_target_with_uncommitted_changes(self):
+        funcs = {x: (s, n, "M") for x, (s, n, _) in self.FUNCS.items()}
+        with self.assertRaises(SystemExit) as stop:
+            self.run_main("--from-src", funcs=funcs, dirty=" M src/game/CFoo/fn_7100000100.cpp\n")
+        self.assertIn("uncommitted changes", str(stop.exception.code))
+        self.assertIn("fn_7100000100.cpp", str(stop.exception.code))
 
 
 if __name__ == "__main__":
