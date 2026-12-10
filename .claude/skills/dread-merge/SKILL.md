@@ -35,25 +35,35 @@ Arguments: `$ARGUMENTS` (the pull request's number, then optionally `allowskip`)
 
 ## Running it
 
-From a checkout of the repository (any worktree on any branch; the script changes nothing locally), as a
+From a checkout of var-flotsam/dread-decomp (any worktree on any branch; it refuses any other repository), as a
 background command, since it polls every minute for up to six hours:
 
 ```sh
 bash .claude/skills/dread-merge/merge.sh <n> [allowskip]
 ```
 
-What it does, decided by `tools/merge_ready.py` (tested in `tools/tests/test_merge_ready.py`):
+The decision is `tools/merge_ready.py` (tested in `tools/tests/test_merge_ready.py`) as **origin/main** has it:
+the script fetches `main` and runs that copy, never the checkout's, so a branch cannot change the rule that merges
+it; it refuses while `origin/main` has no such file. One run at a time per clone: a lock folder
+`dread-merge.lock` in the git common directory (a stale one is reported with its pid; remove it by hand once no
+run is alive). Each round reads the changed files before deciding, and just before `gh pr merge` it reads the
+state again and goes on only if it is still `CLEAN` at the same head.
 
 | State | Action |
 |---|---|
 | policy, compile and check finished SUCCESS on the head (or a confirmed skip), `CLEAN` | `gh pr merge <n> --merge --match-head-commit <sha>`; prints `MERGED` |
-| `BEHIND` | `gh pr update-branch <n>`, then waits for the new runs |
-| a required check running, or the state `BLOCKED`/`UNKNOWN` while GitHub works it out | waits |
-| `DIRTY`, a check FAILURE/CANCELLED/missing, a skip without `allowskip`, a draft, closed, any other state | stops: `NOT MERGED: <reason>` |
+| a required check failed, was cancelled or is missing (even when `BEHIND`) | stops |
+| `BEHIND`, on a `claude/*` branch of var-flotsam/dread-decomp | `gh pr update-branch <n>`, then waits for the new runs |
+| `BEHIND`, on a fork's branch or any other branch | stops: ask the owner |
+| a required check running or not yet queued | waits |
+| `UNKNOWN` with every check finished | waits, at most 10 minutes |
+| `BLOCKED` with every check finished | stops: check review threads and the latest runs |
+| `DIRTY`, a skip without `allowskip`, a draft, closed, a head that is not a commit id, malformed output, any other state | stops: `NOT MERGED: <reason>` |
 
-It never passes `--admin` and never pushes. If it stops, report the reason; fix nothing on someone else's
-branch. If `gh pr merge` refuses because the head moved, run the script again: it checks the new head from the
-start.
+It never passes `--admin` and never force-pushes. Its one write besides the merge is `gh pr update-branch`, which
+makes GitHub add a merge commit of `main` to the pull request's own `claude/*` branch. If it stops, report the
+reason; fix nothing on someone else's branch. If the head moved, run the script again: it checks the new head
+from the start.
 
 ## After a merge
 

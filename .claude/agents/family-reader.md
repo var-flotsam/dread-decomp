@@ -1,7 +1,7 @@
 ---
 name: family-reader
 description: The sampled read of one generated sub-family of dread-decomp (a row of data/family_reads.csv), drawn and recorded with tools/family_read.py, started by the session that coordinates the read. Its prompt names the family and the worktree or job name. Opens a pull request with the read; never merges.
-tools: Read, Grep, Glob, Bash, Edit
+tools: Read, Grep, Glob, Bash, Edit, Write
 model: sonnet
 ---
 
@@ -50,7 +50,7 @@ venv python; usage of every tool is in `docs/commands.md`.
    "<the count, each fail with its reason, the close calls>"`. The notes name functions and files, never code.
 7. `PY tools/family_read.py check`, `PY tools/policy_check.py`, `PY tools/policy_check.py --base origin/main`,
    then commit and push.
-8. Write the pull request's body (a new file under `build/<job>/`; it is the journal entry: the family, the
+8. Write the pull request's body with the Write tool (a new file under `build/<job>/`; it is the journal entry: the family, the
    release commit, the seed, the count, each fail and close call, the pooled figure from step 9) and
    `gh pr create --base main --body-file build/<job>/pr.md`. Never merge.
 9. `PY tools/family_read.py status` for the family's pooled reads of this release and their bound.

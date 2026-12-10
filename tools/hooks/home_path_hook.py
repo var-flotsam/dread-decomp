@@ -3,9 +3,10 @@
 
 tools/policy_check.py (pre-push hook and the policy job) rejects a home directory path with a user name in it
 (HOME_PATH there, imported here so the two cannot drift). This hook catches one at the edit, while it is cheap to
-take out: when the edited file is inside a checkout of this repository and not gitignored, and its text matches,
-it tells the model so through hookSpecificOutput.additionalContext. It never blocks, prints nothing when there is
-nothing to say, and exits 0 on any error (malformed input, a missing file, no git).
+take out: when the edited file is inside a checkout of this repository (its resolved path too, so a symbolic link
+or junction out of the checkout is skipped) and not gitignored, and its text matches, it tells the model the file
+and line (never the matched text) through hookSpecificOutput.additionalContext. It never blocks, prints nothing
+when there is nothing to say, and exits 0 on any error (malformed input, a missing file, no git).
 
 Input: the hook's JSON on stdin (tool_input.file_path). Output: nothing, or one hookSpecificOutput JSON.
 """
@@ -48,6 +49,12 @@ def finding(file_path: str):
     root = repo_root(path)
     if root is None:
         return None
+    # Through a symbolic link or a junction the file may live outside the checkout (a worktree's build/ is the
+    # main checkout's): only a file whose resolved path stays under the resolved root is this checkout's.
+    try:
+        path.resolve(strict=True).relative_to(root.resolve(strict=True))
+    except (OSError, ValueError, RuntimeError):
+        return None
     rel = path.relative_to(root).as_posix()
     if ignored(root, rel):
         return None
@@ -62,7 +69,8 @@ def finding(file_path: str):
     if not m:
         return None
     line = text.count("\n", 0, m.start()) + 1
-    return (f"home_path_hook: {rel}:{line} contains a personal home path ({m.group(0)!r}). "
+    # Only where it is, never the matched text: the warning goes into the transcript.
+    return (f"home_path_hook: {rel}:{line} contains a personal home path. "
             "tools/policy_check.py rejects it in any tracked file (pre-push hook and the policy job): write "
             "%USERPROFILE%, $HOME or a placeholder such as <main checkout> or <repos> instead.")
 

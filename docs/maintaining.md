@@ -156,7 +156,8 @@ hook above:
 - `.claude/skills/dread-worker-setup/`: the standing rules a worker job otherwise repeats (worktree, junctions,
   editing, `check.py`'s lock, the gates, the pull request); loaded by Claude only.
 - `.claude/skills/dread-merge/`: `/dread-merge <n> [allowskip]`, this page's merge procedure as `merge.sh`,
-  deciding with `tools/merge_ready.py`; run by the operator only.
+  deciding with `origin/main`'s copy of `tools/merge_ready.py` (so usable once this has merged); run by the
+  operator only.
 - A PostToolUse hook on Write and Edit (`tools/hooks/home_path_hook.py`): warns the model when an edited file
   that git does not ignore holds a home path `tools/policy_check.py` rejects; never blocks.
 

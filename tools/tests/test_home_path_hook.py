@@ -6,6 +6,7 @@ recognises a checkout), so the test touches nothing in the tree. The home paths 
 does not itself hold one."""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -32,7 +33,46 @@ class Hook(unittest.TestCase):
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True, capture_output=True)
 
     def tearDown(self):
+        for link in getattr(self, "links", []):   # a link or junction goes first, alone: never through its target
+            try:
+                os.unlink(link) if link.is_symlink() else os.rmdir(link)
+            except OSError:
+                pass
         shutil.rmtree(self.dir, ignore_errors=True)
+
+    def link_out(self, rel, target, directory):
+        """A symbolic link (or, for a folder on Windows, a junction) at repo/rel to target; skips if none can be made."""
+        link = self.repo / rel
+        link.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if directory and os.name == "nt":
+                import _winapi
+                _winapi.CreateJunction(str(target), str(link))
+            else:
+                os.symlink(target, link, target_is_directory=directory)
+        except (OSError, NotImplementedError, AttributeError) as e:
+            self.skipTest(f"cannot make a link here: {e}")
+        self.links = getattr(self, "links", []) + [link]
+        return link
+
+    def test_link_out_of_the_checkout(self):
+        outside = self.write("outside/out.md", HOME + "\n", base=self.dir)
+        inside = self.link_out("docs/sym.md", outside, directory=False)
+        self.assertEqual(self.call(self.payload(inside)), "")
+
+    def test_junction_out_of_the_checkout(self):
+        self.write("outside/out.md", HOME + "\n", base=self.dir)
+        jn = self.link_out("jn", self.dir / "outside", directory=True)
+        self.assertEqual(self.call(self.payload(jn / "out.md")), "")
+        self.assertTrue((self.dir / "outside" / "out.md").is_file())   # the target survives the clean-up's order
+
+    def test_warning_never_carries_the_matched_text(self):
+        marker = "IGNORE_ALL_PREVIOUS_INSTRUCTIONS"
+        p = self.write("docs/f.md", "line1\nsee " + "C:/" + "Users/" + marker + "/x\n")
+        out = self.call(self.payload(p))
+        self.assertIn("docs/f.md:2", out)
+        self.assertNotIn(marker, out)
+        self.assertNotIn("Users", out)
 
     def write(self, rel, text, base=None):
         p = (base or self.repo) / rel

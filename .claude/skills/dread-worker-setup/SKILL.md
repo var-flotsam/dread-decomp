@@ -58,7 +58,7 @@ cmd //c "mklink /J build <main checkout>\build"   # only if the job runs check.p
 ## 4. Gates before pushing
 
 Run each from the worktree root against `origin/main` (fetch it first); each must pass or the report must say
-why not. The same list is the CI's (`.github/workflows/policy.yml`, `build.yml`); flags per `docs/commands.md`.
+why not. Flags per `docs/commands.md`. The policy job's gates (`.github/workflows/policy.yml`):
 
 ```sh
 PY tools/policy_check.py
@@ -66,20 +66,23 @@ PY tools/policy_check.py --base origin/main
 PY tools/policy_check.py --commits origin/main..HEAD
 PY tools/decl_check.py --strict --base origin/main
 PY tools/struct_check.py --base origin/main
-PY tools/fakematch.py --unset --strict
 PY tools/fakematch.py --ratchet --base origin/main
 PY tools/lost_matches.py --base origin/main
 PY tools/fnlist_check.py --base origin/main
 PY tools/ceiling_check.py --base origin/main
+PY tools/family_read.py check
 PY tools/rename.py --check
 PY tools/rename_global.py --check
 PY tools/documented_unknowns.py --check
-PY tools/family_read.py check
 PY tools/gen_commands.py --check
 PY tools/gen_classes.py --check
-PY tools/drafts.py build-check --base origin/main
-PY -m unittest discover -s tools/tests -t .
 ```
+
+What the compile job (`.github/workflows/build.yml`) also runs: the tool tests
+(`PY -m unittest discover -s tools/tests -t .`), `PY tools/fakematch.py --unset --strict`,
+`PY tools/drafts.py build-check --base origin/main`, `PY tools/check.py --compile-only`, and separately the port
+sweep, `PY tools/port_sweep.py --version 2.1.0` (every source compiled for x86-64 Linux; run it when the change
+touches `src/` or `include/`).
 
 Plus `check.py` (section 3) when the change touches `src/`, `include/`, `lib/`, `data/functions/` or a tool
 check.py loads. A verifier file (`tools/batch/lean/verifiers.py` lists them) never goes in the same pull request

@@ -755,7 +755,8 @@ python tools/refresh.py --check    # change nothing; list what is behind (exit 1
 Decide whether the coordinator may merge a pull request now, from `gh pr view --json` output on stdin.
 
 ```sh
-python tools/merge_ready.py [--allow-skip] < pr.json   # pr.json: gh pr view N --json state,isDraft,mergeStateStatus,headRefOid,statusCheckRollup,files,changedFiles
+python tools/merge_ready.py [--allow-skip] < pr.json   # pr.json: gh pr view N --json "$(python tools/merge_ready.py --fields)"
+python tools/merge_ready.py --fields                   # the gh fields it reads
 ```
 
 ### `tools/gen_commands.py`
