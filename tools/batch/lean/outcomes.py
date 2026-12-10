@@ -27,6 +27,10 @@ Three tables:
               2.3 requests: tools/batch/README.md).
   Retry       Sonnet jobs that did not match, by their best: how many got an Opus retry and how many of those
               matched. It is what coord.py's retry_at (75 by default) is set from.
+
+A job a run's early stop ended (`ended_early`, try.py's count and the queue's attempt) never went on, so what it
+would have done is unknown: the Admission and Early stop tables count such jobs (and their functions) on rows of
+their own and measure no line on them, so a run with the stop on does not make its own line look free.
 """
 from __future__ import annotations
 
@@ -62,7 +66,8 @@ def jobs_of(run, queue, states):
             if "graded" not in a:
                 continue   # a job no try.py counted (an older run)
             by_key[(e["addr"], i)] = {"run": run, "addr": e["addr"], "job": i, "model": a.get("model", "?"),
-                                      "scores": [float(x) for x in a["graded"]], "matched_on": a.get("matched_on")}
+                                      "scores": [float(x) for x in a["graded"]], "matched_on": a.get("matched_on"),
+                                      "ended_early": bool(a.get("ended_early"))}
     for st in states or []:
         if not isinstance(st, dict) or "addr" not in st or "graded" not in st:
             continue
@@ -71,7 +76,8 @@ def jobs_of(run, queue, states):
         known = by_key.get(key, {})
         by_key[key] = {"run": run, "addr": st["addr"], "job": key[1], "model": known.get("model", "?"),
                        "scores": [float(g.get("score", 0.0)) for g in runs],
-                       "matched_on": next((i for i, g in enumerate(runs, 1) if g.get("match")), None)}
+                       "matched_on": next((i for i, g in enumerate(runs, 1) if g.get("match")), None),
+                       "ended_early": bool(st.get("ended_early") or known.get("ended_early"))}
     return [by_key[k] for k in sorted(by_key)]
 
 
@@ -90,9 +96,18 @@ def band(value, edges):
     return edges[-2], edges[-1]
 
 
+def cut_short(e):
+    """Whether a queue entry has a job try.py's early stop ended (`ended_early`): its outcome is not what the
+    whole budget would have given, so the tables report it apart instead of measuring a line on it."""
+    return any(a.get("ended_early") for a in e.get("attempts") or [])
+
+
 def admission(entries, lines=LINES, edges=LINED_BANDS):
-    """The Admission table from queue entries (each with the run's `status`): {"bands": [...], "lines": [...]}."""
+    """The Admission table from queue entries (each with the run's `status`): {"bands": [...], "lines": [...],
+    "ended_early": {...}}. A function with a job the early stop ended is on the ended_early row only."""
     seen = [e for e in entries if e.get("attempts") and "nearest" in e and "refs" in e]
+    short = [e for e in seen if cut_short(e)]
+    seen = [e for e in seen if not cut_short(e)]
     bands = {}
     for e in seen:
         lined = (e.get("nearest") or {}).get("lined", 0.0)
@@ -112,11 +127,17 @@ def admission(entries, lines=LINES, edges=LINED_BANDS):
                     "matched_kept": sum(e.get("status") in MATCHED for e in seen) -
                     sum(e.get("status") in MATCHED for e in kept_out),
                     "attempts_saved": sum(len(a.get("graded") or []) for e in kept_out for a in e["attempts"])})
-    return {"bands": rows, "lines": out}
+    return {"bands": rows, "lines": out,
+            "ended_early": {"functions": len(short), "matched": sum(e.get("status") in MATCHED for e in short),
+                            "registers": sum(e.get("status") in REGISTERS for e in short)}}
 
 
 def early_stop(jobs, after, stops=STOPS, edges=SCORE_BANDS):
-    """The Early stop table for N = `after`: jobs with more than N graded attempts and no match in the first N."""
+    """The Early stop table for N = `after`: jobs with more than N graded attempts and no match in the first N.
+    A job the early stop ended is never measured (what it would have done is unknown): it is counted on the
+    ended_early row only."""
+    short = [j for j in jobs if j.get("ended_early")]
+    jobs = [j for j in jobs if not j.get("ended_early")]
     open_ = [j for j in jobs if len(j["scores"]) > after and not (j["matched_on"] and j["matched_on"] <= after)]
     bands = {}
     for j in open_:
@@ -134,7 +155,8 @@ def early_stop(jobs, after, stops=STOPS, edges=SCORE_BANDS):
                     "attempts_saved": sum(len(j["scores"]) - after for j in ended),
                     "matches_lost": sum(bool(j["matched_on"]) for j in ended),
                     "matches_after_n": sum(bool(j["matched_on"]) for j in open_)})
-    return {"after": after, "jobs": len(open_), "bands": rows, "lines": out}
+    return {"after": after, "jobs": len(open_), "bands": rows, "lines": out,
+            "ended_early": {"jobs": len(short), "attempts": sum(len(j["scores"]) for j in short)}}
 
 
 def retry(entries, edges=SCORE_BANDS):
@@ -162,19 +184,25 @@ def report(dirs, model=None):
     if model:
         jobs = [j for j in jobs if j["model"] == model]
     return {"runs": [str(d) for d in dirs], "functions": len(entries), "jobs": len(jobs),
+            "ended_early": sum(bool(j.get("ended_early")) for j in jobs),
             "admission": admission(entries), "early_stop": [early_stop(jobs, 1), early_stop(jobs, 2)],
             "retry": retry(entries)}
 
 
 def show(r):
     p = print
-    p(f"{len(r['runs'])} run(s), {r['functions']} queue entries, {r['jobs']} jobs try.py counted")
+    p(f"{len(r['runs'])} run(s), {r['functions']} queue entries, {r['jobs']} jobs try.py counted"
+      + (f"; {r['ended_early']} ended early by a run's early stop, on rows of their own" if r["ended_early"] else ""))
     a = r["admission"]
     p("\nAdmission: functions with an attempt, by lined band and reference match")
     p("  lined       ref  functions  matched  registers")
     for b in a["bands"]:
         p(f"  {b['lined']:<10}  {'yes' if b['reference'] else 'no':<3}  {b['functions']:>9}  {b['matched']:>7}  "
           f"{b['registers']:>9}")
+    if a["ended_early"]["functions"]:
+        x = a["ended_early"]
+        p(f"  ended early (any band; not in the lines below)  {x['functions']:>4}  {x['matched']:>7}  "
+          f"{x['registers']:>9}")
     p("  line   kept out  matches lost  registers lost  matches kept  attempts saved")
     for x in a["lines"]:
         p(f"  {x['line']:.2f}  {x['kept_out']:>9}  {x['matched_lost']:>12}  {x['registers_lost']:>14}  "
@@ -184,6 +212,9 @@ def show(r):
         p("  best after N  jobs  matched later  rate   attempts after N")
         for b in t["bands"]:
             p(f"  {b['best']:<12}  {b['jobs']:>4}  {b['matched_later']:>13}  {b['rate']:.3f}  {b['attempts_after']:>16}")
+        if t["ended_early"]["jobs"]:
+            p(f"  ended early   {t['ended_early']['jobs']:>4}  (not measured: the run's early stop ended them, "
+              f"{t['ended_early']['attempts']} graded attempts)")
         p("  under  jobs ended  attempts saved  matches lost")
         for x in t["lines"]:
             p(f"  {x['under']:>4}%  {x['jobs_ended']:>10}  {x['attempts_saved']:>14}  {x['matches_lost']:>12}")

@@ -36,6 +36,11 @@ def attempt(outcome, best=0, model="sonnet"):
     return {"outcome": outcome, "best": best, "model": model, "blocker": "x9 and x10 swapped"}
 
 
+def counted(outcome, best=0, model="sonnet"):
+    """A closed job as fold() leaves it: the worker's report and try.py's graded scores, whose best is `best`."""
+    return dict(attempt(outcome, best, model), graded=[best / 2, best])
+
+
 class Listing(unittest.TestCase):
     """context.py's annotated listing, on three made-up instructions (no game bytes)."""
 
@@ -74,12 +79,34 @@ class Plan(unittest.TestCase):
         self.assertEqual(coord.plan(entry("large", prior={"best": 40, "blocker": ""}), {}), ("sonnet", 2))
 
     def test_a_prior_function_that_came_close_gets_the_retry_too(self):
-        e = entry(prior={"best": 40, "blocker": ""}, attempts=[attempt("differs", 80)])
+        e = entry(prior={"best": 40, "blocker": ""}, attempts=[counted("differs", 80)])
         self.assertEqual(coord.plan(e, {}), ("opus", 2))
 
     def test_the_run_sets_how_close_is_close(self):
-        self.assertIsNone(coord.plan(entry(attempts=[attempt("differs", 80)]), {"retry_at": 85}))
-        self.assertEqual(coord.plan(entry(attempts=[attempt("differs", 60)]), {"retry_at": 50}), ("opus", 2))
+        self.assertIsNone(coord.plan(entry(attempts=[counted("differs", 80)]), {"retry_at": 85}))
+        self.assertEqual(coord.plan(entry(attempts=[counted("differs", 60)]), {"retry_at": 50}), ("opus", 2))
+
+    def test_the_retry_is_bought_on_the_kit_s_count_not_the_worker_s_word(self):
+        # the worker reports 90, try.py graded 40 and 50: no retry
+        said_more = dict(attempt("differs", 90), graded=[40.0, 50.0])
+        self.assertIsNone(coord.plan(entry(attempts=[said_more]), {}))
+        # the worker reports 10, try.py graded 80: the retry
+        said_less = dict(attempt("differs", 10), graded=[30.0, 80.0])
+        self.assertEqual(coord.plan(entry(attempts=[said_less]), {}), ("opus", 2))
+        self.assertEqual(coord.counted_best(said_less), 80.0)
+
+    def test_no_count_means_no_retry(self):
+        self.assertIsNone(coord.plan(entry(attempts=[attempt("differs", 95)]), {}))
+        self.assertIsNone(coord.plan(entry(attempts=[dict(attempt("differs", 95), graded=[])]), {}))
+        self.assertIsNone(coord.counted_best(attempt("differs", 95)))
+
+    def test_fold_takes_the_count_the_retry_reads(self):
+        e = dict(entry(), status="running", running_model="sonnet")
+        state = {"graded": [{"score": 70.0, "match": False}, {"score": 82.0, "match": False}], "budget": 2}
+        with mock.patch.object(coord, "CFG", {}):   # the tiered recipe, not a checkout's own run
+            coord.fold(e, {"addr": e["addr"], "outcome": "differs", "best": 10}, state)
+        self.assertEqual(e["attempts"][0]["graded"], [70.0, 82.0])
+        self.assertEqual(e["status"], "queued")   # 82 counted, whatever the worker said
 
 
 class Queue(unittest.TestCase):
@@ -184,9 +211,9 @@ class Queue(unittest.TestCase):
         self.assertIsNone(coord.plan(entry(attempts=[attempt("match", 100)]), {}))
 
     def test_a_close_non_match_gets_one_retry(self):
-        self.assertEqual(coord.plan(entry(attempts=[attempt("differs", 80)]), {}), ("opus", 2))
-        self.assertIsNone(coord.plan(entry(attempts=[attempt("differs", 60)]), {}))
-        self.assertIsNone(coord.plan(entry(attempts=[attempt("differs", 80), attempt("differs", 90, "opus")]), {}))
+        self.assertEqual(coord.plan(entry(attempts=[counted("differs", 80)]), {}), ("opus", 2))
+        self.assertIsNone(coord.plan(entry(attempts=[counted("differs", 60)]), {}))
+        self.assertIsNone(coord.plan(entry(attempts=[counted("differs", 80), counted("differs", 90, "opus")]), {}))
 
     def test_a_registers_only_result_gets_no_model_retry(self):
         # CLAUDE.md, tier 2: a permuter and the machine test take it from there, however close it is
@@ -439,6 +466,24 @@ class Cap(unittest.TestCase):
             "matched_on_attempt": {"1": 1, "2": 1}, "graded_attempts": 6,
             "references": {"with a reference/matched": 1, "without a reference/failed": 1,
                            "without a reference/matched": 1}})
+
+    def test_an_early_stop_passes_through_fold_into_the_stats(self):
+        stopped = {"after": 2, "best": 20.0, "under": 30.0}
+        e = dict(entry("large"), status="running", running_model="sonnet", refs=[])
+        state = {"graded": [{"score": 10.0, "match": False}, {"score": 20.0, "match": False}], "budget": 3,
+                 "ended_early": stopped}
+        other = dict(entry(), addr="7100000200", status="running", running_model="sonnet", refs=[])
+        with mock.patch.object(coord, "CFG", {}):
+            coord.fold(e, {"addr": e["addr"], "outcome": "differs", "best": 20}, state)
+            coord.fold(other, {"addr": other["addr"], "outcome": "differs", "best": 50},
+                       {"graded": [{"score": 50.0, "match": False}], "budget": 2})
+        self.assertEqual(e["attempts"][0]["ended_early"], stopped)
+        self.assertEqual(e["status"], "failed")
+        self.assertNotIn("ended_early", other["attempts"][0])
+        st = coord.attempt_stats([e, other])
+        self.assertEqual(st["ended_early"], {"jobs": 1, "attempts_not_spent": 1})
+        self.assertEqual(st["graded_attempts"], 3)
+        self.assertNotIn("ended_early", coord.attempt_stats([other]))
 
 
 meter = load("usage")
@@ -1189,10 +1234,6 @@ class CoordinatorOverhead(Transcripts):
         self.assertTrue(coord.stop_line(q, {"stop_usd_per_kb": 0.0001, "stop_after": 1}, [boss]).startswith("STOP"))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Outcomes(unittest.TestCase):
     """outcomes.py: the record behind the admission line, the early stop and the retry (made-up runs)."""
 
@@ -1254,3 +1295,163 @@ class Outcomes(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 self.o.main([d])
         self.assertIn("1 run(s), 1 queue entries, 1 jobs try.py counted", out.getvalue())
+        self.assertNotIn("ended early", out.getvalue())
+
+    def test_a_job_the_early_stop_ended_is_read_from_either_record(self):
+        queue = [{"addr": "a", "attempts": [{"model": "sonnet", "graded": [10, 20], "matched_on": None,
+                                            "ended_early": {"after": 2, "best": 20.0, "under": 30.0}}]},
+                 {"addr": "b", "attempts": [{"model": "sonnet", "graded": [10, 20, 30], "matched_on": None}]}]
+        states = [{"addr": "c", "job": 0, "graded": [{"score": 5, "match": False}], "ended_early": {"after": 1}}]
+        jobs = self.o.jobs_of("r", queue, states)
+        self.assertEqual([(j["addr"], j["ended_early"]) for j in jobs], [("a", True), ("b", False), ("c", True)])
+
+    def test_a_job_the_early_stop_ended_is_not_measured(self):
+        jobs = [{"scores": [10, 20, 30], "matched_on": None, "ended_early": False},
+                {"scores": [10, 20], "matched_on": None, "ended_early": True},     # cut short: own row
+                {"scores": [10, 20, 30], "matched_on": None, "ended_early": True}]
+        t = self.o.early_stop(jobs, 1, stops=(50,))
+        self.assertEqual(t["jobs"], 1)
+        self.assertEqual(t["lines"][0]["jobs_ended"], 1)
+        self.assertEqual(t["ended_early"], {"jobs": 2, "attempts": 5})
+
+    def test_admission_reports_a_function_cut_short_on_its_own_row(self):
+        def e(lined, status, early=False):
+            a = {"graded": [10, 20]}
+            if early:
+                a["ended_early"] = {"after": 2}
+            return {"nearest": {"lined": lined}, "refs": [], "status": status, "attempts": [a]}
+        a = self.o.admission([e(0.2, "failed"), e(0.2, "failed", early=True), e(0.6, "matched", early=True)],
+                             lines=(0.4,))
+        self.assertEqual(a["ended_early"], {"functions": 2, "matched": 1, "registers": 0})
+        self.assertEqual((a["lines"][0]["functions"], a["lines"][0]["kept_out"], a["lines"][0]["attempts_saved"]),
+                         (1, 1, 2))
+        self.assertEqual(sum(b["functions"] for b in a["bands"]), 1)
+
+    def test_the_report_prints_the_ended_early_rows(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "queue.json").write_text(json.dumps([
+                {"addr": "a", "status": "failed", "nearest": {"lined": 0.1}, "refs": [],
+                 "attempts": [{"model": "sonnet", "graded": [5, 6], "outcome": "differs", "best": 6,
+                               "ended_early": {"after": 2, "best": 6.0, "under": 30.0}}]}]), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.o.main([d])
+        text = out.getvalue()
+        self.assertIn("1 ended early by a run's early stop, on rows of their own", text)
+        self.assertIn("ended early (any band; not in the lines below)", text)
+        self.assertIn("(not measured: the run's early stop ended them, 2 graded attempts)", text)
+
+
+class PrepareMain(unittest.TestCase):
+    """prepare.py main()'s admission wiring, with stand-ins for the binary, the function list and the searches."""
+
+    FUNCS = {0x7100000100: (200, "fn_7100000100", "U"),    # a reference match: admitted
+             0x7100000200: (200, "fn_7100000200", "U"),    # no reference, lined 0.20: kept out at 0.35
+             0x7100000300: (200, "fn_7100000300", "U")}    # no reference, lined 0.40: admitted at 0.35
+    LINED = {0x7100000100: 0.10, 0x7100000200: 0.20, 0x7100000300: 0.40}
+
+    def run_main(self, *argv, drafts=None, funcs=None):
+        prepare = load("prepare")
+        funcs = funcs or self.FUNCS
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        out = tmp / "lean"
+        addrs = tmp / "addrs.txt"
+        addrs.write_text("".join(f"{x:x}\n" for x in funcs), encoding="utf-8")
+        grep = ""   # git grep's definitions in src/: none, unless the functions are already there (--from-src)
+        if any(st != "U" for _, _, st in funcs.values()):
+            (tmp / "src" / "game" / "CFoo").mkdir(parents=True)
+            for x in funcs:
+                (tmp / "src" / "game" / "CFoo" / f"fn_{x:x}.cpp").write_text(f"void fn_{x:x}() {{}}\n",
+                                                                           encoding="utf-8")
+                grep += f"src/game/CFoo/fn_{x:x}.cpp:1:void fn_{x:x}() {{\n"
+
+        class Index:
+            def __init__(self, *a, **k):
+                pass
+
+            def search(_, addr, size, k):
+                refs = [{"addr": 0x7100009000, "kind": "alike", "lined": 0.9, "named": True}] \
+                    if addr == 0x7100000100 and k else []
+                return refs, {"lined": self.LINED[addr], "ref": 0x7100009000}
+
+        class Binary:
+            def read(self, address, n):
+                return b""
+
+            def disasm(self, x, size, funcs):
+                return "  (listing)", []
+
+        unit = {"index": "7", "class_hint": "CFoo"}
+        tu = mock.Mock(load_map=lambda: [unit], unit_starts=lambda u: [], find_unit=lambda u, x, s: unit,
+                       source_folder=lambda u: "game/CFoo")
+        # --drafts takes its functions from the folder's file names, in place of an --addrs list
+        argv = ["prepare.py", *(["--drafts", str(drafts)] if drafts is not None else ["--addrs", str(addrs)]), *argv]
+        patches = [mock.patch.object(prepare, "OUT", out), mock.patch.object(prepare, "ROOT", tmp),
+                   mock.patch.object(prepare.verifiers, "uncommitted", lambda files: []),
+                   mock.patch.object(prepare.verifiers, "files", lambda: []),
+                   mock.patch.object(prepare.verifiers, "record", lambda root: {}),
+                   mock.patch.object(prepare.context, "load_functions", lambda: dict(funcs)),
+                   mock.patch.object(prepare, "current_diff", lambda f, x: ("", 50.0, "operations", False)),
+                   mock.patch.object(prepare.context, "Binary", Binary),
+                   mock.patch.object(prepare.context, "header_index", lambda: {}),
+                   mock.patch.object(prepare.similar, "Index", Index),
+                   mock.patch.object(prepare.similar, "definitions", lambda: {}),
+                   mock.patch.object(prepare.similar, "render", lambda *a, **k: ["(references)"]),
+                   mock.patch.object(prepare.vtables, "sibling_map", lambda v: {}),
+                   mock.patch.object(prepare, "tu_map", tu),
+                   mock.patch.object(prepare.subprocess, "run", lambda *a, **k: mock.Mock(stdout=grep, returncode=0)),
+                   mock.patch.object(prepare.sys, "argv", argv)]
+        with contextlib.ExitStack() as stack, contextlib.redirect_stdout(io.StringIO()) as printed:
+            for p in patches:
+                stack.enter_context(p)
+            prepare.main()
+        queue = json.loads((out / "queue.json").read_text(encoding="utf-8"))
+        cfg = json.loads((out / "config.json").read_text(encoding="utf-8"))
+        refused = out / "refused.csv"
+        return ([e["addr"] for e in queue], cfg, printed.getvalue(),
+                refused.read_text(encoding="utf-8").splitlines() if refused.exists() else None)
+
+    def test_the_default_line_keeps_out_and_lists_and_counts(self):
+        queued, cfg, printed, refused = self.run_main()
+        self.assertEqual(sorted(queued), ["7100000100", "7100000300"])
+        self.assertEqual(cfg["admission"], {"lined": 0.35})
+        self.assertEqual(refused, ["address,size,unit,lined,nearest_ref", "0x7100000200,200,7,0.2,0x7100009000"])
+        self.assertIn("kept out by admission 1 (no reference match and lined under 0.35", printed)
+
+    def test_a_higher_line_is_the_coordinator_s_and_is_recorded(self):
+        queued, cfg, printed, _ = self.run_main("--admit-lined", "0.5")
+        self.assertEqual(queued, ["7100000100"])
+        self.assertEqual(cfg["admission"], {"lined": 0.5})
+        self.assertIn("kept out by admission 2", printed)
+
+    def test_a_lower_line_is_refused(self):
+        with self.assertRaises(SystemExit) as stop:
+            self.run_main("--admit-lined", "0.2")
+        self.assertIn("a lower line is the owner's call", str(stop.exception.code))
+
+    def test_admit_all_turns_it_off(self):
+        queued, cfg, printed, refused = self.run_main("--admit-all")
+        self.assertEqual(len(queued), 3)
+        self.assertEqual(cfg["admission"], {"lined": None, "off": "admit-all"})
+        self.assertIsNone(refused)
+        self.assertIn("; admission off", printed)
+
+    def test_drafts_turn_it_off(self):
+        d = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for x in self.FUNCS:
+            (d / f"fn_{x:x}.cpp").write_text("// a draft\n", encoding="utf-8")
+        queued, cfg, printed, refused = self.run_main(drafts=d)
+        self.assertEqual(len(queued), 3)
+        self.assertEqual(cfg["admission"]["off"], "drafts")
+        self.assertIsNone(refused)
+
+    def test_from_src_turns_it_off(self):
+        funcs = {x: (s, n, "M") for x, (s, n, _) in self.FUNCS.items()}   # in src/, not matching
+        queued, cfg, printed, refused = self.run_main("--from-src", funcs=funcs)
+        self.assertEqual(len(queued), 3)
+        self.assertEqual(cfg["admission"]["off"], "from-src")
+        self.assertIsNone(refused)
+        self.assertNotIn("kept out by admission", printed)
+
+
+if __name__ == "__main__":
+    unittest.main()

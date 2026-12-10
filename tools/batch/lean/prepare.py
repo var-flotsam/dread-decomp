@@ -37,7 +37,8 @@
                                     coord.py wave's stop line (default 5.00 API-equivalent dollars per matched KB,
                                     applied once 20 functions have an attempt); config.json also records when the
                                     run started, which is where usage.py starts reading worker transcripts
-  --admit-lined X                   the admission line (below; default 0.50)
+  --admit-lined X                   the admission line (below; default 0.35); a value under the default is
+                                    refused: a lower line is the owner's call
   --admit-all                       queue every function asked for, past the admission line (the owner's call:
                                     tools/batch/README.md, "Batches")
   --retry-at S                      coord.py's Opus retry goes to a Sonnet non-match whose best is at least S%
@@ -48,11 +49,13 @@
                                     "Early stop" table, not by guess
 
 Admission (#1184). A function with no reference match (similar.py: no `alike`, `names` or `slot` reference) and a
-best `lined` score under the line (--admit-lined, 0.50 by default) does not enter the queue: jobs in which
+best `lined` score under the line (--admit-lined, 0.35 by default) does not enter the queue: jobs in which
 nothing matched took 56% of the money in the runs that report it, and these are the functions such jobs are made
-of. The lean waves ranked by `lined` (#925, #928, #931) paid $1.17 and $1.74 per matched KB above 0.52 and $5.51
-between 0.487 and 0.52, over the $5.00 stop line; among functions of 1 to 4 KB the bottom fifth by score matched
-3% (#900). Each function kept out is listed in build/lean/refused.csv (address, size, unit, lined, the nearest
+of. The default is set from the runs' own record (outcomes.py over 26 local run folders, 2026-12-10): functions
+with no reference match and a score under 0.30 matched 0 of 113; a line at 0.35 would have kept out 160
+functions, lost 3 matches and saved 514 graded attempts, where 0.50 would have lost 43 (of 187). The config
+records the line used (`admission`). A line under the default is refused: a lower one is the owner's call, as is
+--admit-all. Each function kept out is listed in build/lean/refused.csv (address, size, unit, lined, the nearest
 matched function), and prepare.py's last line counts them. A queue smaller than asked stays that size: it is not
 topped up from further down a ranked pool, whose tail is what the line keeps out (journal, 2026-12-08: "Pool
 tails are poor value"). Not applied to --from-src or --drafts, which start from a text that already exists.
@@ -98,7 +101,7 @@ import verifiers  # noqa: E402  (this folder)
 import vtables  # noqa: E402
 
 PRIOR_DRAFT_CHARS = 6000
-ADMIT_LINED = 0.50   # the admission line (module docstring, "Admission")
+ADMIT_LINED = 0.35   # the admission line (module docstring, "Admission"); a lower one is the owner's call
 
 
 ORDERS = ("size", "nearest", "given")
@@ -272,7 +275,7 @@ def main():
                     help="functions of one unit per worker (coord.py wave); 1 for one worker per function")
     ap.add_argument("--admit-lined", type=float, default=ADMIT_LINED,
                     help="a function with no reference match enters the queue only with a best lined score at least "
-                         "this (default 0.50)")
+                         f"this (default {ADMIT_LINED:g}; a lower value is refused: the owner's call)")
     ap.add_argument("--admit-all", action="store_true",
                     help="no admission line: every function asked for is queued (the owner's call)")
     ap.add_argument("--retry-at", type=float, default=75,
@@ -284,6 +287,9 @@ def main():
     a = ap.parse_args()
     if (a.early_stop_after is None) != (a.early_stop_under is None):
         sys.exit("prepare: --early-stop-after and --early-stop-under go together")
+    if a.admit_lined < ADMIT_LINED:
+        sys.exit(f"prepare: --admit-lined {a.admit_lined:g} is under the default line ({ADMIT_LINED:g}); a lower line "
+                 "is the owner's call (tools/batch/README.md, \"Batches\"), as is --admit-all")
 
     changed = verifiers.uncommitted(verifiers.files())
     if changed:
@@ -334,8 +340,9 @@ def main():
     cfg["verifiers"] = verifiers.record(ROOT)   # try.py and coord.py land refuse when one of these changes
     cfg["prior_drafts"] = not a.no_prior_drafts
     cfg["from_src"] = a.from_src
-    admission = not (a.admit_all or a.from_src or a.drafts)
-    cfg["admission"] = {"lined": a.admit_lined} if admission else None
+    off = "admit-all" if a.admit_all else "from-src" if a.from_src else "drafts" if a.drafts else None
+    admission = off is None
+    cfg["admission"] = {"lined": a.admit_lined} if admission else {"lined": None, "off": off}
     cfg["retry_at"] = a.retry_at
     if a.early_stop_after is not None:
         cfg["early_stop"] = {"after": a.early_stop_after, "under": a.early_stop_under}

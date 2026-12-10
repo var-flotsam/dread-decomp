@@ -50,7 +50,9 @@ Model and budget per job (prepare.py --model/--budget replaces the first three w
   large (> 600 B),  first pass        sonnet, 3 attempts
   a sonnet non-match that came close one opus retry from its draft, 2 attempts; close is a best of at least
                                       `retry_at` (config.json, prepare.py --retry-at; 75 by default), a prior
-                                      run's function included
+                                      run's function included. The best is the kit's own count, the highest
+                                      of try.py's graded runs (`graded`), not the worker's reported `best`;
+                                      a job try.py counted nothing for gets no retry
   a registers-only result             no further model attempt: the permuter and the machine test take it
                                       from there (CLAUDE.md, "Completion", tier 2)
 The cheaper model goes first and the stronger one only on an answer that came close (#1184): until then a large
@@ -114,14 +116,23 @@ def plan(e, cfg=None):
     if cfg.get("model"):  # one model, one job per function (prepare.py --model)
         return None if e["attempts"] else (cfg["model"], cfg.get("budget", 3))
     if not e["attempts"]:
-        return "sonnet", 2 if e["prior"] or e["tier"] == "small" else 3
+        return ("sonnet", 2) if e["prior"] or e["tier"] == "small" else ("sonnet", 3)
     last = e["attempts"][-1]
     if last["outcome"] in STATUS:
         return None
-    if (len(e["attempts"]) == 1 and last["model"] == "sonnet"
-            and (last.get("best") or 0) >= float(cfg.get("retry_at", RETRY_AT))):
+    best = counted_best(last)
+    if (len(e["attempts"]) == 1 and last["model"] == "sonnet" and best is not None
+            and best >= float(cfg.get("retry_at", RETRY_AT))):
         return "opus", 2
     return None
+
+
+def counted_best(job):
+    """The best score of a closed job as the kit counted it: the highest of try.py's graded runs (`graded`, folded
+    in by fold()), or None when try.py counted none. The worker's own `best` is not read: the retry is bought on
+    the kit's figure, never on the worker's word."""
+    scores = job.get("graded") or []
+    return max(float(s) for s in scores) if scores else None
 
 
 def ordinal(n):

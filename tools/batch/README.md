@@ -13,9 +13,11 @@ it keeps this shape; anything else (larger functions, another kit, a change to s
 still the owner's call:
 - at most about 100 functions, `U`, 400 bytes or less (the pilot's rate fell above that), drawn from
   `tools/hubs.py --ready` or one class's unit;
-- admitted by `prepare.py`: a function with no reference match and a best `lined` score under the line (0.50)
+- admitted by `prepare.py`: a function with no reference match and a best `lined` score under the line (0.35)
   is kept out (#1184; listed in `build/lean/refused.csv`), and a queue that comes out smaller than asked is not
-  topped up from lower in a ranked pool. `--admit-all` is the owner's call;
+  topped up from lower in a ranked pool. A lower line (prepare.py refuses one) and `--admit-all` are the
+  owner's call. The line is the record's (26 local run folders, 2026-12-10): no-reference functions under 0.30
+  matched 0 of 113; 0.35 would have lost 3 matches and saved 514 graded attempts, 0.50 would have lost 43;
 - several functions of one unit to a worker (`coord.py wave --per-worker`, 10 by default from `prepare.py`);
 - every step of `lean/COORDINATOR.md` after the workers, and every gate of its step 11, green before the pull
   request; the pull request reports matches, API-equivalent dollars per matched KB and the workers' median
