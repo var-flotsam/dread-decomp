@@ -317,15 +317,28 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   checked against it), never changes one, and drops only rows no matching function names any more. A
   symbol that is consistent but shares its address with another symbol or a named global, has a single
   user, lies outside writable data or is out of order stays unchecked under the ceiling, as before, with a
-  `STATIC-UNVERIFIED <name> <reason>` note (the first ten per reason, then counts). Neither check covers a
-  jump table whose address is computed away from its dispatch (hoisted out of a loop: following the
-  register across branches is not attempted), or a function's own local static (local binding: no other
-  unit names the object, so nothing can agree with it). Still not checked,
+  `STATIC-UNVERIFIED <name> <reason>` note (the first ten per reason, then counts). Since #1119 (2026-12-09) a
+  reference to a function's own local static (local binding) is compared with the address that function's
+  own matched code encodes for it, and counts as `static` under the same conditions but the record and the
+  guard's order (at least two functions name it, writable data, no other symbol or named global there); a
+  different address is a `RELOC ... static` line, and two addresses in the owner's own code fail the run
+  (`STATIC <addr> <name>`, the second review's R2-15). Neither check covers a jump table whose address is computed away from its
+  dispatch (hoisted out of a loop: following the register across branches is not attempted). What "checked"
+  proves since the second review's step 3 (R2-14, R2-16): a GOT reference is read through a cell inside the
+  original's `.got` only (`data/got_bounds.csv`), and a plain reference to an address in the GOT, paired or
+  not, is a `RELOC ... got-direct` line; a string literal or constant must lie in the original's read-only
+  segment, and an object our object defines in the same part as the original's (`asmdiff.REGIONS`: the
+  segment map tells only the read-only segment from the writable one, whose initialized part holds
+  `.data.rel.ro`, `.got`, `.init_array` and `.data` alike, and its zero-filled rest); the initial value of a
+  static or guard our object defines is compared with the original's at the address the functions encode, over
+  our static's length (`RELOC ... static-value`); and an address a tag (`<Tag>_fn_<addr>`, or an identifier
+  `fn_<addr>` that is not the function's own last name) gives to two functions fails the run (`TAG`).
+  Still not checked,
   29,426 relocations on 2026-12-09 (the sum of `data/reloc_ceiling.csv`: 4,494 hand-written, 24,932 generated;
   39,628 after #942, 40,236 on 2026-12-05, 58,565 on 2026-12-01): other unresolved symbols (local statics and
-  their guards, vtables by class name, destructors referred to through the GOT, other names that are not
-  address-based), lookup tables outside the constant pool and other local data, wide strings, and
-  conditional branches. So a callee
+  their guards that fail the conditions above, vtables by class name, destructors referred to through the GOT,
+  other names that are not address-based), lookup tables outside the constant pool and other local data, wide
+  strings, and conditional branches. So a callee
   declared under a made-up name is not verified. `__cxa_atexit` and `__dso_handle` resolve to main's own
   (`tools/dread/runtime_symbols.py`), and a member whose last name component is a function name unique in
   `data/functions/` resolves to that function. An inline constructor's or destructor's out-of-line copy (the

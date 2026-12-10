@@ -85,8 +85,10 @@ capstone_pin.require()   # (the reads and writes below were checked against one 
 MAX_SIZE = 65536
 # result_shape's and result_main's analysis (their cache is kept apart: a change does not cost the table)
 SHAPE_VERSION = 5   # (5: a write hides a caller's register only where capstone and the rule agree, R2-1)
-CACHE_VERSION = 19  # bump when the analysis changes (AbiFacts.load ignores other versions)
-#                     (18, R2-1 and R2-21: reads by union, two sets of writes, the bound; 17 was a trial's)
+CACHE_VERSION = 20  # bump when the analysis changes (AbiFacts.load ignores other versions)
+#                     (18, R2-1 and R2-21: reads by union, two sets of writes, the bound; 17 was a trial's;
+#                     20, the bound's jump tables: value numbers carry their width, every table's targets kept out
+#                     of every bounds check's stretch)
 MAX_DEPTH = 48  # callee recursion; deeper chains count as unknown
 INT_ARGS = frozenset(range(9))  # x0-x7 and x8
 FLOAT_ARGS = frozenset(range(100, 108))
@@ -347,6 +349,12 @@ class Insn:
     # are those either source reports: a write that sets a register for a later call (evidence, call_uses, held)
     # or may change one (untouched). One set cannot be careful for both uses (review of 2026-12-08, R2-1).
     may_defs: frozenset = frozenset()
+    # The width of each register operand, in the order of reg_ops: 32 for w<n> and wsp, 64 for x<n> and sp, 0 for
+    # any other register (AbiFacts.checked: a 32-bit and a 64-bit operation never share a value number).
+    widths: tuple = ()
+    # The memory operand's index register: (key, width, extend), the extend as capstone's ARM64_EXT_* (0 for none);
+    # None without one (AbiFacts.checked: which value the table load reads)
+    index: tuple | None = None
 
     @staticmethod
     def of(x) -> "Insn":
@@ -385,7 +393,18 @@ class Insn:
                     x.mnemonic in ("mov", "fmov") and len(ops) == 2 and "[" not in x.op_str
                     and all(isinstance(k, int) and k >= 100 for k in regs)
                     and len({CS.reg_name(op.reg)[0] for op in ops}) == 1 and CS.reg_name(ops[0].reg)[0] in "vd",
-                    frozenset(k for k in map(reg_key, may) if k is not None))
+                    frozenset(k for k in map(reg_key, may) if k is not None),
+                    tuple(_width(op.reg) for op in ops),
+                    (reg_key(mem[0].mem.index), _width(mem[0].mem.index), mem[0].ext)
+                    if mem and mem[0].mem.index else None)
+
+
+def _width(cs_reg: int) -> int:
+    """Insn.widths: 32 for w<n>/wsp, 64 for x<n>/sp/fp/lr, 0 for any other register."""
+    name = CS.reg_name(cs_reg)
+    if name in ("sp", "fp", "lr") or (name[0] == "x" and name[1:].isdigit()):
+        return 64
+    return 32 if name == "wsp" or (name[0] == "w" and name[1:].isdigit()) else 0
 
 
 def _most(a: bool | None, b: bool | None) -> bool | None:
@@ -577,11 +596,32 @@ class AbiFacts:
         return [at[t] for t in sorted(starts) if t > ins[i].address and t in at]
 
     @staticmethod
-    def index_copy(y) -> bool:
-        """Whether y copies a switch index unchanged into its first register: `mov`, or a zero extension of the
-        32-bit value the check compared (`and #0xffffffff`, `uxtw`, `ubfx #0, #32`)."""
-        return (y.mnemonic == "mov" and not y.imms) or (y.mnemonic == "and" and y.imms == (0xFFFFFFFF,)) \
-            or y.mnemonic == "uxtw" or (y.mnemonic == "ubfx" and y.imms == (0, 32))
+    def read_value(content: tuple, width: int) -> tuple:
+        """The value number of a register read at `width` bits whose whole content has the value number `content`
+        (AbiFacts.checked). A content whose upper half is known to be zero (a 32-bit write: its number starts with
+        "z") reads the same at either width; any other content read as w<n> is its low half, a value of its own."""
+        if width == 64 or content[0] == "z":
+            return content
+        if width == 32:
+            return ("z", "lo32", content)
+        return ("other", content)
+
+    @staticmethod
+    def copied(y, val) -> tuple | None:
+        """The value number y writes into its first register when it copies a value unchanged or zero-extends the
+        low half of one, given `val(key, width)`; None for any other instruction. A 64-bit copy keeps the whole
+        register (`mov x, x`); a 32-bit copy (`mov w, w`) and a zero extension (`uxtw x, w`, `and x, x, #0xffffffff`,
+        `ubfx x, x, #0, #32`) keep the low half, which is then known to be the whole value."""
+        if len(y.reg_ops) != 2 or len(y.widths) != 2:
+            return None
+        wd, ws = y.widths
+        src = y.reg_ops[1]
+        if y.mnemonic == "mov" and not y.imms and wd == ws and wd in (32, 64):
+            return val(src, wd)
+        if wd == 64 and ((y.mnemonic == "uxtw" and ws == 32) or (y.mnemonic == "and" and y.imms == (0xFFFFFFFF,))
+                         or (y.mnemonic == "ubfx" and y.imms == (0, 32))):
+            return val(src, 32)
+        return None
 
     @staticmethod
     def bounds_branch(ins: list, k: int, i: int) -> str | None:
@@ -594,19 +634,73 @@ class AbiFacts:
                 return None
         return None
 
-    def checked(self, ins: list, i: int, k: int, k_load: int) -> int | None:
+    def checked(self, ins: list, i: int, k: int, k_load: int, cross: bool = True) -> int | None:
         """The entry count of the switch br at ins[i] from its bounds check `cmp <r>, #<n>` at ins[k], or None
         when the check does not bound the index the table load at ins[k_load] reads: the first branch after the
         check must be `b.hi` (n + 1 entries) or `b.hs` (n) with no flag write between (bounds_branch); from the
         start of the check's block to the br the code must be straight (no branch target but that start, no branch
-        but the bounds branch), and the load's index must hold the value the check compared, by value numbering
-        over that stretch (a copy or zero extension keeps a value, index_copy; the same operation on the same value
-        with an immediate gives the same value; anything else written is a new value). A count from another
-        compare reads part of the table and leaves cases out of the bound's liveness (review of #1158, 2026-12-10:
-        two such tables in 2.1.0); a None makes the br an indirect call there."""
+        but the bounds branch: stretch()), and the load's index must hold the value the check compared, by value
+        numbering over that stretch. A copy or zero extension keeps a value (copied); the same operation of the
+        same width on the same value with an immediate gives the same value; anything else written is a new value.
+        A number carries the width of the operation that made it: a 32-bit and a 64-bit operation share one only
+        where a 32-bit write has made the upper half zero (read_value), so `cmp w<i>` bounds an index read as
+        x<i> only after a 32-bit write or zero extension of it (review of #1158, 2026-12-10, (a)). The load's index
+        is read as x<i>, or as w<i> with `uxtw`; another extend is refused.
+
+        `cross` (default) also requires every jump table of the function to agree (tables_agree): no target of
+        any of them, this one included, may land inside the stretch of any, since a jump there would pass the
+        check by (review of #1158, (b)). A count from another compare reads part of the table and leaves cases
+        out of the bound's liveness (two such tables in 2.1.0); a None makes the br an indirect call there."""
         after = self.bounds_branch(ins, k, i)
         if after is None:
             return None
+        s = self.stretch(ins, k, i, after)
+        if s is None:
+            return None
+        load = ins[k_load]
+        if load.index is None or load.index[0] is None or not isinstance(load.index[0], int):
+            return None
+        key, width, ext = load.index
+        if not ((width == 64 and ext in (0, arm64.ARM64_EXT_UXTX)) or (width == 32 and ext == arm64.ARM64_EXT_UXTW)):
+            return None
+        vals: dict = {}
+
+        def val(r, w):
+            return self.read_value(vals.get(r, ("entry", r)), w)
+        compared = None
+        for j in range(s, k_load):
+            y = ins[j]
+            if j == k:
+                if len(y.widths) < 1 or y.widths[0] not in (32, 64):
+                    return None
+                compared = val(y.reg_ops[0], y.widths[0])
+            dests = {r for r in y.may_defs if r != "nzcv"}
+            if not dests or y.mnemonic in FLAGS_ONLY:    # (a compare writes the flags alone: Insn.of)
+                continue
+            first = y.reg_ops[0] if y.reg_ops else None
+            wd = y.widths[0] if y.widths else 0
+            copy = self.copied(y, val) if dests == {first} else None
+            if copy is not None:
+                vals[first] = copy
+            elif (len(y.reg_ops) == 2 and dests == {first} and y.imms and y.mnemonic in PURE_IMM
+                  and y.widths == (wd, wd) and wd in (32, 64)):
+                vals[first] = ("z" if wd == 32 else "f", y.mnemonic, wd, val(y.reg_ops[1], wd), y.imms)
+            else:
+                for r in dests:
+                    # (a write of w<n> as the destination zeroes the upper half: the new value reads alike at either
+                    # width; any other write is a value of its own)
+                    vals[r] = ("z", "def", y.address, r) if r == first and wd == 32 else ("def", y.address, r)
+        if compared is None or val(key, width) != compared:
+            return None
+        if cross and not self.tables_agree(ins):
+            return None
+        return ins[k].imms[0] + (1 if after == "b.hi" else 0)
+
+    def stretch(self, ins: list, k: int, i: int, after: str) -> int | None:
+        """The index of the first instruction of the bounds check's block (the check at ins[k], the br at ins[i]):
+        walking back from the check to a direct branch target or the instruction after one that ends a block. None
+        when the code from the check to the br is not straight: a direct branch target inside it, or a branch other
+        than the one bounds branch `after`."""
         lo = ins[0].address
         hi = lo + 4 * len(ins)
         targets = {t for x in ins if x.mnemonic in BRANCHES or x.mnemonic.startswith("b.") for t in x.imms
@@ -622,50 +716,81 @@ class AbiFacts:
                 if branched or y.mnemonic != after:
                     return None
                 branched = True
-        load = ins[k_load]
-        index = set(load.uses - {load.mem[0]})
-        if len(index) != 1:
-            return None
-        vals: dict = {}
+        return s
 
-        def val(r):
-            return vals.get(r, ("entry", r))
-        compared = None
-        for j in range(s, k_load):
-            y = ins[j]
-            if j == k:
-                compared = val(y.reg_ops[0])
-            dests = {r for r in y.may_defs if r != "nzcv"}
-            if not dests or y.mnemonic in FLAGS_ONLY:    # (a compare writes the flags alone: Insn.of)
+    def tables_agree(self, ins: list) -> bool:
+        """Whether the bounds of a function's jump tables can be trusted together (checked, `cross`): every br that
+        jump_table takes for a switch has its table read with a count from its own bounds check (checked without
+        this test), and no target of any of these tables lands inside the stretch of any of them (after the first
+        instruction of the check's block, up to and including its br). Otherwise none is trusted: a table whose
+        targets are not known may jump anywhere.
+
+        Why together: take the first time a dispatch reads past its count. Every indirect jump before it went to a
+        target of these tables, none inside a stretch, and no direct branch lands inside one (stretch), so control
+        entered that stretch at its start and passed its check: a contradiction. So the counts hold all at once."""
+        key = ins[0].address
+        memo = self.__dict__.setdefault("_agree", {})
+        if key in memo:
+            return memo[key]
+        memo[key] = False   # (a cycle through this test, which cannot happen, refuses)
+        landing: set[int] = set()
+        inside: set[int] = set()
+        for j, y in enumerate(ins):
+            if y.mnemonic != "br" or not self.jump_table(ins, j):
                 continue
-            if len(y.reg_ops) == 2 and dests == {y.reg_ops[0]} and self.index_copy(y):
-                vals[y.reg_ops[0]] = val(y.reg_ops[1])
-            elif len(y.reg_ops) == 2 and dests == {y.reg_ops[0]} and y.imms and y.mnemonic in PURE_IMM:
-                vals[y.reg_ops[0]] = (y.mnemonic, val(y.reg_ops[1]), y.imms)
-            else:
-                for r in dests:
-                    vals[r] = ("def", y.address, r)
-        if compared is None or val(next(iter(index))) != compared:
-            return None
-        return ins[k].imms[0] + (1 if after == "b.hi" else 0)
+            parsed = self.dispatch(ins, j)
+            if parsed is None:
+                return False
+            _base, _load, _table, _count, k_load, k_cmp = parsed
+            after = self.bounds_branch(ins, k_cmp, j)
+            s = None if after is None else self.stretch(ins, k_cmp, j, after)
+            targets = self.table_targets(ins, j, strict=True, cross=False)
+            if s is None or targets is None:
+                return False
+            landing.update(targets)
+            inside.update(x.address for x in ins[s + 1:j + 1])
+        memo[key] = not landing & inside
+        return memo[key]
 
     @staticmethod
     def ends_block(y) -> bool:
         """Whether control may leave the straight line after y (a branch, a call or a return)."""
         return y.mnemonic in BRANCHES or y.mnemonic.startswith("b.") or y.mnemonic in ("bl", "blr", "br", "ret")
 
-    def table_targets(self, ins: list, i: int, strict: bool | None = None) -> list[int] | None:
+    def table_targets(self, ins: list, i: int, strict: bool | None = None, cross: bool = True) -> list[int] | None:
         """The targets of Clang's compressed jump table dispatched by the br at ins[i]:
         `cmp w<i>, #<n>; b.hi ...; adrp x<t>, ...; add x<t>, x<t>, #...; adr x<c>, <base>;
         ldrb/ldrh w<e>, [x<t>, x<i>...]; add x<c>, x<c>, x<e>, lsl #2; br x<c>` (n + 1 entries of 1
         or 2 bytes, each a word offset from <base>). None for another shape or without the image.
 
-        `strict` (default: for the bound, Facts.upper) takes the entry count from the bounds check only (checked()).
-        Otherwise the count is the first `cmp` with an immediate before the table's address, as the estimate has
-        always taken it; tools/gen_lift.py's facts stay as they were."""
+        `strict` (default: for the bound, Facts.upper) takes the entry count from the bounds check only (checked(),
+        with `cross`). Otherwise the count is the first `cmp` with an immediate before the table's address, as the
+        estimate has always taken it; tools/gen_lift.py's facts stay as they were."""
         data = getattr(getattr(self.orig, "img", None), "data", None)
         if data is None:
             return None
+        parsed = self.dispatch(ins, i)
+        if parsed is None:
+            return None
+        base, load, table, count, k_load, k_cmp = parsed
+        if self._upper if strict is None else strict:
+            count = self.checked(ins, i, k_cmp, k_load, cross)
+            if count is None:
+                return None
+        if not 0 < count <= 4096:
+            return None
+        import asmdiff
+        off = table - asmdiff.BASE
+        size = load[1]
+        if off < 0 or off + count * size > len(data):
+            return None
+        return [base + (int.from_bytes(data[off + n * size:off + (n + 1) * size], "little") << 2)
+                for n in range(count)]
+
+    @staticmethod
+    def dispatch(ins: list, i: int) -> tuple | None:
+        """(base, (table register, entry size), table address, estimated count, index of the load, index of the
+        compare) of the dispatch table_targets reads before the br at ins[i]; None for another shape."""
         c = ins[i].reg0
         base = load = table = count = None
         k_load = k_cmp = None
@@ -684,19 +809,7 @@ class AbiFacts:
                 count, k_cmp = y.imms[0] + 1, first + k
         if None in (base, load, table, count):
             return None
-        if self._upper if strict is None else strict:
-            count = self.checked(ins, i, k_cmp, k_load)
-            if count is None:
-                return None
-        if not 0 < count <= 4096:
-            return None
-        import asmdiff
-        off = table - asmdiff.BASE
-        size = load[1]
-        if off < 0 or off + count * size > len(data):
-            return None
-        return [base + (int.from_bytes(data[off + n * size:off + (n + 1) * size], "little") << 2)
-                for n in range(count)]
+        return base, load, table, count, k_load, k_cmp
 
     def fwd_of(self, addr: int, ins: list) -> frozenset:
         """Facts.fwd: the callers' evidence, for a function with an indirect call."""

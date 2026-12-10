@@ -32,9 +32,15 @@ object's own copy matches the recorded function, relocations included (tools/dre
 verified_copies), or when the last component of a qualified name is by itself a name unique in data/functions/;
 the address plus the addend must equal what the original encodes
 (BL/B offset, ADRP+lo12 address, or the GOT slot's RELATIVE relocation). Imports are
-compared by name through the original's PLT stub or GOT slot. The content of a string
-literal and of a constant-pool entry (a floating-point or vector constant, a switch's
-lookup table) must equal the original's at the address its instructions encode, and so must a
+compared by name through the original's PLT stub or GOT slot. A GOT reference is read through a cell inside the
+original's .got only (data/got_bounds.csv, asmdiff.Original.got_bounds): a pointer variable elsewhere that holds the
+same address is a RELOC line, and so is a plain reference (adrp + add or a load, paired or not) to an address in
+the GOT (kind `got-direct`; tools/name_check.py lists targets read through two cells, GOT-SLOTS). An object our object defines that a reference resolves to
+must lie in the same part of the original (asmdiff.REGIONS): the segment map tells only the read-only segment from
+the writable one (whose initialized part holds .data.rel.ro, .got, .init_array and .data alike) and its zero-filled
+rest. The content of a string literal and of a constant-pool entry (a floating-point or vector constant, a switch's
+lookup table) must equal the original's at the address its instructions encode, in its read-only segment (the same
+bytes in the writable segment are another object), and so must a
 switch's jump table in the function's own read-only section, with every entry inside the function
 (kind `jumptable`; asmdiff.jump_table). A reference to a guard variable or a function-local static of an
 inline function (weak in every unit that inlines it, so no name can carry its address) is verified across
@@ -51,7 +57,14 @@ a different address is a RELOC line (kind `static`); the agreeing references, th
 as `static` once the conditions above other than the record and the guard's order hold (at least two functions,
 writable data, no other symbol or named global there); otherwise they stay unchecked. When the function's own
 references name two addresses for one of its statics, each of them is a RELOC line (kind `static`) and
-`STATIC  <addr>  <name>: its own function names it at ...` fails the run. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+`STATIC  <addr>  <name>: its own function names it at ...` fails the run. The initial value of a function-local
+static or guard our object defines is compared with the original's object at the address a matching function
+encodes for it, the static of an inline function and a function's own alike (static_values,
+asmdiff.compare_static): the same kind of memory, the same bytes, each relocated field naming the same target; a
+difference is a RELOC line of kind `static-value` on that function. One tag, one function: an address that a tag
+(`<Tag>_fn_<addr>` in a scope or template argument, asmdiff.symbol_match) gives to two functions of the tree,
+defined or referenced, or to a function and another definition there, prints `TAG  <addr>  <names>` and fails the
+run (tag_conflicts; the identification samples are left out, as for DUPLICATE). Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).
@@ -157,7 +170,7 @@ DEFINITION = re.compile(r"^[A-Za-z_][\w:<>,\*& ]*?\b([A-Za-z_][\w:]*)\s*\(")
 # were corrected. Name a directory here only as a temporary measure while a generator is fixed.
 REPORT_ONLY: tuple[str, ...] = ()
 # Bump when the layout of <obj>.inputs.json or <obj>.diff.json changes.
-CACHE_VERSION = 1
+CACHE_VERSION = 1   # (a change to this file invalidates every <obj>.diff.json already: diff_inputs)
 DIFF_CHUNK = 256  # objects diffed per llvm-cxxfilt call
 
 
@@ -340,7 +353,9 @@ def target_resolver(by_name: dict[str, list[int]], full_names: dict[str, str], d
     (tools/gen_vtable_addresses.py); and a qualified name whose last component is, by itself, a name
     unique in data/functions/ (a function data/names.csv names at global scope that a source declares
     as a member, `UnkMenuStateMachine::CIngameMenu_EnterIconsHudState`). Each is then compared with
-    the original's target, so a wrong resolution fails as a RELOC mismatch, never passes.
+    the original's target, so a resolution to an address the original does not encode fails as a RELOC mismatch.
+    That proves the address, not the name: a symbol that reaches the right address by a tag it shares with another
+    function passes here, and is refused by the tree-wide rule instead (tag_conflicts, review of 2026-12-08, R2-14).
     """
     def unique(name: str) -> int | None:
         hits = by_name.get(name, [])
@@ -574,11 +589,125 @@ def reloc_line(addr: str, m: asmdiff.RelocMismatch, full_names: dict[str, str], 
     return f"RELOC  {addr}  {asmdiff.format_mismatch(m, sym)}  {src.relative_to(ROOT).as_posix()}"
 
 
+def static_values(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdiff.RelocReport],
+                  statics: dict[str, asmdiff.ObjStatic], original: asmdiff.Original, resolve,
+                  full_names: dict[str, str]) -> dict[int, list[int]]:
+    """Compare the initial value of each function-local static and guard our object defines (`statics`,
+    asmdiff.read_object) with the original's object at the address a matching function encodes for it (its
+    references in RelocReport.statics and .owned; tools/dread/inline_statics.py verifies that address across
+    functions): the same part of the module, the same bytes over our static's length (not the original object's
+    size, which the binary does not record), each relocated field naming the same target (asmdiff.compare_static).
+    A difference becomes a mismatch of kind `static-value` in the function's report, no longer unresolved, so the
+    function is not `O` (review of 2026-12-08, R2-16: a static placed at the original's address was compared by
+    address only, so `static u32 s = 7` stood for the original's `= 5`). A reference that is a mismatch already is
+    left as it is. Returns, per function index, [statics compared, statics that differed] for check.py's summary."""
+    counts: dict[int, list[int]] = {}
+    for i, rep in reports.items():
+        relocs = diffs[i].relocs
+        taken = {m.offset for m in rep.mismatches}
+        refs = [(off, sym, use, where) for off, sym, use, where in rep.owned]
+        for sym, use, where in rep.statics:
+            off = next((o for o, r in sorted(relocs.items()) if r.symbol == sym and o not in taken), None)
+            if off is not None:
+                refs.append((off, sym, use, where))
+        seen: set[tuple[str, int]] = set()
+        for off, sym, use, where in refs:
+            if sym not in statics or off in taken or (sym, where) in seen:
+                continue
+            seen.add((sym, where))
+            why = asmdiff.compare_static(statics[sym], original, where, resolve)
+            tally = counts.setdefault(i, [0, 0])
+            tally[0] += 1
+            if why is None:
+                continue
+            tally[1] += 1
+            if (sym, use) in rep.unresolved:
+                rep.unresolved.remove((sym, use))
+                rep.unchecked["unresolved"] -= 1
+            taken.add(off)
+            rep.mismatches.append(asmdiff.RelocMismatch(
+                off, "static-value", sym, relocs[off].addend, None, where,
+                detail=f"{strip_params(full_names.get(sym, sym))}: {why}"))
+    return counts
+
+
+def tag_names(res: asmdiff.FunctionResult, full_names: dict[str, str]) -> tuple[str | None, list[list]]:
+    """(the function's full demangled name when its address comes from a tag, else None; [[full demangled name,
+    address]] of each symbol its relocations name that reaches an address through a tag) for tag_conflicts. A tag
+    here is also an identifier exactly fn_<addr> that is not the function's own last name (asmdiff.tagged_by_name).
+    Left out of the references: a function-local static and a guard (`_ZZ`, `_ZGV`: objects), and every `_ZT`
+    symbol, which is a class's tables (vtable, VTT, typeinfo and its name: objects) or a thunk (`_ZTh`, `_ZTv`,
+    `_ZTc`: a function, whose mangled name holds the name of the function it adjusts for, so a tag in it names
+    that function, not the thunk)."""
+    hit = asmdiff.tagged_by_name(res.symbol, full_names.get(res.symbol, res.symbol))
+    own = full_names.get(res.symbol, res.symbol) if hit is not None and hit[1] else None
+    refs = []
+    for sym in sorted({r.symbol for r in res.relocs.values() if not r.section}):
+        if sym.startswith(("_ZZ", "_ZGV", "_ZT")):
+            continue
+        m = asmdiff.tagged_by_name(sym, full_names.get(sym, sym), reference=True)
+        if m is not None and m[1]:
+            refs.append([full_names.get(sym, sym), m[0]])
+    return own, refs
+
+
+# Addresses tag_conflicts finds that the first run (2026-12-10) recorded as known, with why: each is printed as
+# `TAG-KNOWN` and does not fail the run, only while the names found are exactly these. Not a class of exemption:
+# one row per address, each to be taken out when its source is fixed.
+KNOWN_TAG_SHARES: dict[int, tuple[frozenset[str], str]] = {
+    0x71000e872c: (frozenset({
+        "base::reflection::CClass::CClass<UnkRefl_fn_71000e872c>(base::global::CStrId const&, base::reflection::CClass "
+        "const*, void (*)(base::reflection::CClass*), void (*)(base::reflection::CClass*), UnkRefl_fn_71000e872c*)",
+        "base::reflection::CClass::CClass<base::reflection::CVariable::refl_Description>(base::global::CStrId const&, "
+        "base::reflection::CClass const*, void (*)(base::reflection::CClass*), void (*)(base::reflection::CClass*), "
+        "base::reflection::CVariable::refl_Description*)"}),
+        "one function under two names: CVariable's unit calls the descriptor constructor through a tag, since "
+        "CVariable::refl_Description is local to src/reflection/class_descriptors_00.cpp, which defines it"),
+}
+
+
+def known_tag_share(address: int, uses: list[tuple[str, str]]) -> str | None:
+    """KNOWN_TAG_SHARES' reason when tag_conflicts' finding at `address` is exactly the one recorded, else None."""
+    known = KNOWN_TAG_SHARES.get(address)
+    return known[1] if known is not None and {name for name, _ in uses} == known[0] else None
+
+
+def tag_conflicts(entries: list[tuple[Path, dict]], skip: list[Path]) -> dict[int, list[tuple[str, str]]]:
+    """Addresses that a tag (`<Tag>_fn_<addr>`, asmdiff.symbol_match) gives to more than one function: address ->
+    sorted [(name, source)]. Over every source but those under `skip` (the identification samples), the symbols
+    that reach an address through a tag, defined (diff entries' `tag`) or named by a mapped function's relocations
+    (`tag_refs`), and every other definition mapped to such an address, must be one function by their full
+    demangled names (a constructor's or destructor's variants fold, being one name). Two names fail the run: a
+    second member of a class named for its constructor reaches the constructor's address (review of 2026-12-08,
+    R2-14). A tag no definition or reference shares is left as it is."""
+    tagged: dict[int, set[tuple[str, str]]] = {}
+    other: dict[int, set[tuple[str, str]]] = {}
+    for src, e in entries:
+        if any(d in src.parents for d in skip):
+            continue
+        rel = src.relative_to(ROOT).as_posix()
+        if e.get("tag"):
+            tagged.setdefault(e["address"], set()).add((e["tag"], rel))
+        else:
+            other.setdefault(e["address"], set()).add((e.get("full") or e["name"], rel))
+        for name, address in e.get("tag_refs", []):
+            tagged.setdefault(address, set()).add((name, rel))
+    out = {}
+    for address, uses in tagged.items():
+        everything = uses | other.get(address, set())
+        if len({name for name, _ in everything}) > 1:
+            out[address] = sorted(everything)
+    return out
+
+
 def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: dict[str, str],
-                 original: asmdiff.Original, by_name: dict[str, list[int]], no_reloc: bool) -> list[dict]:
+                 original: asmdiff.Original, by_name: dict[str, list[int]], no_reloc: bool,
+                 statics: dict[str, asmdiff.ObjStatic] | None = None) -> list[dict]:
     """One object's diff as plain data (what <obj>.diff.json caches): per function its symbol,
     qualified name, address, score, whether it matches, and for a match its relocation report
-    and RELOC lines. Statuses are not part of it (main derives them with the annotations)."""
+    and RELOC lines. Statuses are not part of it (main derives them with the annotations).
+    `statics`: the object's function-local statics and guards (asmdiff.read_object), whose initial
+    values are compared (static_values)."""
     source = src.resolve().relative_to(ROOT).as_posix() if src.resolve().is_relative_to(ROOT) else None
     diffs, names, full_names, targets = diff_with_targets(functions, original, by_name, full_names, source)
     defined = {f.symbol for f in functions}
@@ -595,9 +724,13 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
             reports[i] = rep
     split: dict[int, list[list]] = {}
     owned = owned_statics(diffs, reports, defined, full_names, split)
+    values = static_values(diffs, reports, statics, original, targets, full_names) if statics else {}
     out = []
     for i, res in enumerate(diffs):
+        tag, tag_refs = tag_names(res, full_names)
         e = {"symbol": res.symbol, "name": names.get(res.symbol, res.symbol), "address": res.address,
+             "full": full_names.get(res.symbol, res.symbol), "tag": tag, "tag_refs": tag_refs,
+             "static_values": values.get(i, [0, 0]),
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
              "unresolved": [], "statics": [], "owned": [], "split": [], "mismatches": [], "reloc_lines": []}
         if i in reports:
@@ -632,7 +765,9 @@ def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
              digest(Path(special_copies.__file__)),
              special_copies.digest_rows(status_of=lambda a: rows.get(f"{a:#x}", {}).get("status")),
              # the statics of the object's own functions: diff_entries derives them (inline_statics.owned)
-             digest(Path(inline_statics.__file__))]
+             digest(Path(inline_statics.__file__)),
+             # the bounds a GOT reference is held to (asmdiff.Original.got_bounds)
+             digest(asmdiff.GOT_BOUNDS)]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
@@ -665,10 +800,13 @@ def diff_all(pairs: list[tuple[Path, Path]], original: asmdiff.Original, by_name
             pending.append((src, obj, d))
     reused = len(out)
     for i in range(0, len(pending), DIFF_CHUNK):
-        chunk = [(src, obj, d, asmdiff.read_object(obj)) for src, obj, d in pending[i:i + DIFF_CHUNK]]
+        chunk = []
+        for src, obj, d in pending[i:i + DIFF_CHUNK]:
+            statics: dict[str, asmdiff.ObjStatic] = {}
+            chunk.append((src, obj, d, statics, asmdiff.read_object(obj, statics)))
         full_names = demangle(sorted({s for *_, fns in chunk for s in object_symbols(fns)}), strip=False)
-        for src, obj, d, fns in chunk:
-            out[src] = diff_entries(src, fns, full_names, original, by_name, no_reloc)
+        for src, obj, d, statics, fns in chunk:
+            out[src] = diff_entries(src, fns, full_names, original, by_name, no_reloc, statics)
             if d is not None:
                 write_json(diff_path(obj), {"object": d, "inputs": inputs, "entries": out[src]})
     return out, reused
@@ -1123,6 +1261,9 @@ def run(args: argparse.Namespace) -> int:
               f"{len(report.mismatches)} mismatched in {len(reloc_lines)} functions"
               f" ({len(report_only_addrs - demoted)} in generated or sample files, reported only), "
               f"{sum(report.unchecked.values())} unchecked ({kinds(report.unchecked)})")
+        compared = [e.get("static_values", [0, 0]) for src, _ in pairs for e in entries[src]]
+        print(f"static values: {sum(c for c, _ in compared)} initial values of statics and guards compared with the "
+              f"original's, {sum(d for _, d in compared)} differed (static_values)")
     static_failures = 0 if args.no_reloc else report_statics(
         statics_problems, statics_ok, statics_recordable, statics_uses, statics_recorded,
         [e for src, _ in pairs for e in entries[src]], args, failed)
@@ -1148,6 +1289,18 @@ def run(args: argparse.Namespace) -> int:
         print(f"DUPLICATE  {addr}  " + "  ".join(str(f.relative_to(ROOT).as_posix()) for f in sorted(fs)))
     if duplicates:
         print(f"{len(duplicates)} functions defined in more than one file; rerun the generators (verify.py --regen)")
+    # One tag, one function (review of 2026-12-08, R2-14): an address a tag gives to two functions is ambiguous.
+    tags = tag_conflicts([(src, e) for src, _ in pairs for e in entries[src]], samples)
+    for address, uses in sorted(tags.items()):
+        why = known_tag_share(address, uses)
+        if why is not None:
+            print(f"TAG-KNOWN  {address:#x}  {why}")
+            del tags[address]
+            continue
+        print(f"TAG  {address:#x}  " + "  ".join(f"{name} ({src})" for name, src in uses))
+    if tags:
+        print(f"{len(tags)} addresses reached through a tag (<Tag>_fn_<addr>) by more than one function: give each "
+              "function its own fn_<addr> name, or the tag to one of them only")
 
     refs = wrong_references(original, by_name, where, {a for a, v in results.items() if v[0] != "O"}, demoted,
                             note_of)
@@ -1210,7 +1363,7 @@ def run(args: argparse.Namespace) -> int:
         print("statuses written to data/functions/")
     if not failed:   # a full run: every source compiled, so the cache's other results are known orphans or not
         prune_orphans(args.version)
-    return 1 if failed or regressions or duplicates or stale or refs or rises or static_failures else 0
+    return 1 if failed or regressions or duplicates or tags or stale or refs or rises or static_failures else 0
 
 
 if __name__ == "__main__":

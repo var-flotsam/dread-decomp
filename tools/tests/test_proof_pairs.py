@@ -346,22 +346,27 @@ class JumpTables(unittest.TestCase):
     its entry count from the bounds check of the load's index in the br's own block; otherwise the br is an
     indirect call (review of #1158, 2026-12-10)."""
 
-    CMP_W0_2, CMP_W0_3, CMP_W1_2 = 0x7100081F, 0x71000C1F, 0x7100083F
+    CMP_W0_2, CMP_W0_3, CMP_W1_2, CMP_W8_2 = 0x7100081F, 0x71000C1F, 0x7100083F, 0x7100091F
+    MOV_W0_W0, MOV_W8_W0, UXTW_X0_W0 = 0x2A0003E0, 0x2A0003E8, 0xD3407C00   # (uxtw is ubfx x0, x0, #0, #32)
+    ZEXT = (MOV_W0_W0,)   # x0 arrives with its upper half unknown: the check bounds x0 once a 32-bit write zeroes it
 
-    def switch(self, check, branch=HI, extra=()):
-        """A function at the image's BASE + 0x10000: `check; b.<branch> end; extra; adrp x9, table; add x9, x9, #0;
-        adr x10, cases; ldrb w11, [x9, x0]; add x10, x10, x11, lsl #2; br x10`, then four cases that read x1 to x4
-        (the table, three entries 0, 2, 4, reaches the first three), then `end: ret`."""
+    LDRB_X0, LDRB_W0_SXTW = 0x3860692B, 0x3860C92B   # ldrb w11, [x9, x0] / ldrb w11, [x9, w0, sxtw]
+
+    def switch(self, check, branch=HI, extra=(), pre=ZEXT, anchor=None, entries=(0, 2, 4), tail=(), load=LDRB_X0):
+        """A function at the image's BASE + 0x10000: `pre; check; b.<branch> end; extra; adrp x9, table;
+        add x9, x9, #0; adr x10, cases; <load: ldrb w11, [x9, x0]>; add x10, x10, x11, lsl #2; br x10`, then four
+        cases that read x1 to x4 (the table, three entries 0, 2, 4, reaches the first three), then `end: ret`, then
+        `tail`. `anchor`: the adr's target as an offset from the function's start instead of the first case."""
         import asmdiff
         f = asmdiff.BASE + 0x10000
-        head = len(extra) + 2
+        head = len(pre) + len(extra) + 2
         adr_at, cases = f + 4 * (head + 2), f + 4 * (head + 6)
-        off = cases - adr_at
-        words = [check, b_cond(branch, cases + 32), *extra, 0xB0000009, 0x91000129,
-                 0x10000000 | (off & 3) << 29 | (off >> 2) << 5 | 10, 0x3860692B, 0x8B0B094A, 0xD61F0140,
-                 mov(0, 1), RET, mov(0, 2), RET, mov(0, 3), RET, mov(0, 4), RET, RET]
+        off = (cases if anchor is None else f + anchor) - adr_at
+        words = [*pre, check, b_cond(branch, cases + 32), *extra, 0xB0000009, 0x91000129,
+                 0x10000000 | (off & 3) << 29 | ((off >> 2) & 0x7FFFF) << 5 | 10, load, 0x8B0B094A, 0xD61F0140,
+                 mov(0, 1), RET, mov(0, 2), RET, mov(0, 3), RET, mov(0, 4), RET, RET, *tail]
         orig = FakeOriginal({f: code(f, words)}, {})
-        orig.img = types.SimpleNamespace(data=bytes(0x11000) + bytes([0, 2, 4]))
+        orig.img = types.SimpleNamespace(data=bytes(0x11000) + bytes(entries))
         af = abi_facts.AbiFacts(orig, rows={}, graph=types.SimpleNamespace(callers={}))
         ins = af.decode(f)
         return af.table_targets(ins, head + 5, strict=True), af.facts(f)
@@ -375,6 +380,57 @@ class JumpTables(unittest.TestCase):
         # whatever the branch: only the strict count is checked here)
         targets, _ = self.switch(self.CMP_W0_3, HS)
         self.assertEqual(len(targets), 3)
+
+    def test_a_32_bit_compare_of_a_64_bit_index_is_refused(self):
+        # (cmp w0 bounds the low half; the load reads x0, whose upper half nothing has zeroed)
+        targets, f = self.switch(self.CMP_W0_2, pre=())
+        self.assertIsNone(targets)
+        self.assertLessEqual({4, 5, 6, 7, 100}, f.bound)
+
+    def test_an_index_rewritten_between_the_check_and_the_load_is_refused(self):
+        targets, f = self.switch(self.CMP_W0_2, extra=(mov(0, 5),))
+        self.assertIsNone(targets)
+        self.assertLessEqual({4, 6, 7, 100}, f.bound)
+
+    def test_copy_chains_keep_the_value(self):
+        # mov w8, w0; cmp w8, #2; ...; mov x0, x8: the load reads the value the check compared, zero-extended
+        targets, _ = self.switch(self.CMP_W8_2, pre=(self.MOV_W8_W0,), extra=(mov(0, 8),))
+        self.assertEqual(len(targets), 3)
+        # cmp w0, #2; ...; uxtw x0, w0: the zero extension of the compared value
+        targets, _ = self.switch(self.CMP_W0_2, pre=(), extra=(self.UXTW_X0_W0,))
+        self.assertEqual(len(targets), 3)
+
+    def test_a_table_target_inside_a_bounds_check_stretch_is_refused(self):
+        # the entries count from the function's start; the third leads to the bounds branch, past the check
+        targets, f = self.switch(self.CMP_W0_2, anchor=0, entries=(9, 11, 2))
+        self.assertIsNone(targets)
+        self.assertLessEqual({4, 5, 6, 7, 100}, f.bound)
+        targets, _ = self.switch(self.CMP_W0_2, anchor=0, entries=(9, 11, 13))   # (the control: cases only)
+        self.assertEqual(len(targets), 3)
+
+    def test_a_sign_extended_index_is_refused(self):
+        # ldrb w11, [x9, w0, sxtw]: the check bounds the unsigned value, the load reads it sign-extended
+        targets, f = self.switch(self.CMP_W0_2, load=self.LDRB_W0_SXTW)
+        self.assertIsNone(targets)
+        self.assertLessEqual({4, 5, 6, 7, 100}, f.bound)
+
+    def test_another_table_whose_count_is_not_its_checks_refuses(self):
+        # A second dispatch that parses and has a straight bounds check, but loads x2 where it compared w1: its
+        # targets are not known (checked gives no count), so no table of the function is trusted
+        import asmdiff
+        f = asmdiff.BASE + 0x10000
+        second = (self.CMP_W1_2, b_cond(HI, f), 0xB0000009, 0x91000129, 0x1000000A, 0x3862692B, 0x8B0B094A,
+                  0xD61F0140)
+        targets, _ = self.switch(self.CMP_W0_2, tail=second)
+        self.assertIsNone(targets)
+        # (the control: the same function without the second dispatch)
+        targets, _ = self.switch(self.CMP_W0_2)
+        self.assertEqual(len(targets), 3)
+
+    def test_another_table_with_unknown_targets_refuses(self):
+        # adr x12, .; br x12: a dispatch jump_table takes for a switch, whose table is not read
+        targets, f = self.switch(self.CMP_W0_2, tail=(0x1000000C, 0xD61F0180))
+        self.assertIsNone(targets)
 
     def test_a_compare_of_another_register_is_refused(self):
         targets, f = self.switch(self.CMP_W1_2)
