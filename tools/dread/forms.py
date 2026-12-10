@@ -62,13 +62,13 @@ TYPED_OFFSET = re.compile(rf"{CAST_TO_PTR}\s*{OPERAND}\s*\)?\s*(?:\[\s*{NUMBER}\
 BYTE_LOCAL = re.compile(rf"\b{BYTE_TYPE}\s*\*\s*(?:const\s+)?([A-Za-z_]\w*)\s*=")
 
 
-def byte_local_offsets(code: str) -> int:
+def byte_local_offsets(code: str, handed: frozenset[str] | set[str] = frozenset()) -> int:
     """Uses of a byte-pointer local with a constant offset: `u8* b = (u8*)p; *(u32*)(b + 0x10)` or `b[0x10]`,
     an offset cast in two steps. A local made only from casts of a `void*`, an allocator's result or a pointer
     member is a view of memory the function was handed (`const u8* b = static_cast<const u8*>(data); b[1]`), not
     counted."""
     n = 0
-    viewed = _viewing_locals(code)
+    viewed = _viewing_locals(code, handed)
     for name in set(BYTE_LOCAL.findall(code)) - viewed:
         n += len(re.findall(rf"(?<![\w.>]){re.escape(name)}\s*(?:[+-]\s*{NUMBER}\b|\[\s*{NUMBER}\s*\])", code))
     return n
@@ -136,11 +136,13 @@ def member_offset_spans(code: str) -> list[int]:
     return found
 
 
-def offset_forms(code: str) -> dict[str, int]:
-    """How many of each hidden offset form a (masked) text has (the screen's count)."""
+def offset_forms(code: str, handed: frozenset[str] | set[str] = frozenset()) -> dict[str, int]:
+    """How many of each hidden offset form a (masked) text has (the screen's count). `handed`: the `void*`
+    parameters that hold handed memory (_declarations)."""
     return {"an offset through a byte array": len(BYTE_INDEX.findall(code)),
             "an offset through pointer arithmetic": len(TYPED_OFFSET.findall(code)),
             "an offset from a member's address": len(member_offset_spans(code)),
+            # not narrowed by `handed`: a byte pointer of a void* indexed by a constant is refused as on main
             "an offset through a byte-pointer local": byte_local_offsets(code),
             "an offset through byte-pointer arithmetic": len(BYTE_ARITH.findall(code)),
             "a virtual call through an indexed table": len(TABLE_CALL.findall(code)) + len(TYPED_TABLE.findall(code)),
@@ -456,13 +458,16 @@ def _casts(toks: list[str], pointer_names: set[str] | frozenset = frozenset()) \
                 out.append((i, end, ty, end + 1))
         elif t in ADDRESS_TYPES and i + 1 < len(toks) and toks[i + 1] == "(":
             out.append((i, i, [t], i + 1))   # uintptr_t(p): a functional cast
+        elif t in pointer_names and i + 1 < len(toks) and toks[i + 1] == "(" and toks[i - 1:i] not in (["."], ["->"]):
+            out.append((i, i, [t], i + 1))   # P(self) with `using P = u32*`: a functional cast (fourth review)
     return out
 
 
 def _cast_end(toks: list[str], start: int, op: int) -> int:
     """The index after a cast's operand: the parentheses of `reinterpret_cast<T>(x)` (an index after them applies
     to the cast's value), the unary expression after `(T)` (an index there applies to the operand)."""
-    if toks[start] in ("reinterpret_cast", "static_cast") or toks[start] in ADDRESS_TYPES:
+    if toks[start] in ("reinterpret_cast", "static_cast") or toks[start] in ADDRESS_TYPES \
+            or (op == start + 1 and NAME.fullmatch(toks[start])):          # a functional cast, `P(x)`
         return _close(toks, op) + 1
     return _operand_end(toks, op)
 
@@ -590,10 +595,17 @@ def _constant(tok: str) -> bool:
                              r"[A-Z][A-Z0-9_]+", tok))
 
 
-def _declarations(toks: list[str]) -> tuple[set[str], dict[str, str]]:
-    """The names a text declares as `void*` (parameters and locals), and the names it declares as a pointer to a
-    class with that class's name (`UnkFoo* self` -> {"self": "UnkFoo"})."""
-    voids, classes = set(), {}
+def _declarations(toks: list[str], handed: frozenset[str] | set[str] = frozenset()) \
+        -> tuple[set[str], dict[str, str]]:
+    """The names a text declares as `void*` that hold memory the function was handed, and the names it declares
+    as a pointer to a class with that class's name (`UnkFoo* self` -> {"self": "UnkFoo"}).
+
+    A `void*` parameter is handed memory only when it is in `handed`: a parameter of the function being screened
+    that the text it replaces or a declaration shown gives that type (match_batch.handed_parameters; fourth
+    review of #1177). Any other `void*` parameter (of a helper or a lambda the text defines, or of a first draft
+    with no declaration shown) may receive the object, and is counted as the object. A `void*` local is handed
+    memory unless it is set from the object (below)."""
+    voids, classes, params = set(), {}, []
     for i, t in enumerate(toks):
         if not NAME.fullmatch(t) or toks[i + 1:i + 2] not in ([","], [")"], ["="], [";"]) or toks[i - 1:i] != ["*"]:
             continue
@@ -602,9 +614,18 @@ def _declarations(toks: list[str]) -> tuple[set[str], dict[str, str]]:
             j -= 1
         words = [w for w in toks[j + 1:i] if w not in ("*", "&", "const", "volatile", "::", "std")]
         if words == ["void"]:
-            voids.add(t)
+            if toks[i + 1] in (",", ")"):
+                params.append(t)
+            else:
+                voids.add(t)
         elif len(words) == 1 and words[0] not in BUILTIN_TYPES and words[0] not in EXPRESSION_WORDS:
             classes[t] = words[0]
+    for name in params:
+        if name in handed and params.count(name) == 1 and name not in voids:
+            voids.add(name)
+        else:
+            voids.discard(name)
+            classes.setdefault(name, "")           # a parameter that may receive the object
     # A pointer set from the object carries the object (third review of #1177, S1): `void* v = self;` (or
     # `v = (void*)this;`, `void* v = &self->a;`) makes `(u32*)v` a cast of the object, not of handed memory. A
     # `void*` stays handed memory only as a parameter (the signature is the original's: match_batch refuses a
@@ -758,19 +779,20 @@ def _open_bracket(toks: list[str], i: int) -> int:
     return -1
 
 
-def token_forms(code: str, macros: dict[str, str] | None = None, helpers: set[str] | frozenset = frozenset()) \
-        -> dict[str, int]:
+def token_forms(code: str, macros: dict[str, str] | None = None, helpers: set[str] | frozenset = frozenset(),
+                handed: frozenset[str] | set[str] = frozenset()) -> dict[str, int]:
     """How many of each TOKEN_KINDS form a preprocessed text (preprocessed()) has: spellings found on tokens, not on
     the text, so that spacing, a named constant, the constant first, a helper, a lambda or an alias of `std::` does
     not hide them. `macros` maps a macro name of the project's headers to the steering kind its expansion has
-    (steering_macros); `helpers` names the offset helpers the file or its headers define (offset_helpers)."""
+    (steering_macros); `helpers` names the offset helpers the file or its headers define (offset_helpers);
+    `handed` the `void*` parameters that hold handed memory (_declarations)."""
     toks = _without_static_asserts(tokens(code))
     n = dict.fromkeys(TOKEN_KINDS, 0)
     wide_names = set()   # names declared with a pointer-sized integer type: `u64 a = ...`, `uintptr_t base`
     byte_names = set()
     pointer_aliases, array_aliases = _aliases(toks)
     casts = _casts(toks, pointer_aliases)
-    voids, classes = _declarations(toks)
+    voids, classes = _declarations(toks, handed)
     kinds = {start: _operand_kind(toks[op:_cast_end(toks, start, op)], voids, classes) for start, _, _, op in casts}
     steppers, returners = _own_functions(toks)
     own_types = {toks[k + 1] for k, w in enumerate(toks[:-2]) if w in ("struct", "class", "union")
@@ -924,10 +946,10 @@ def token_forms(code: str, macros: dict[str, str] | None = None, helpers: set[st
 VIEWED_MEMORY = ("void", "alloc", "member")   # a cast of these views memory the text was handed (narrow tracking)
 
 
-def _viewing_locals(code: str) -> set[str]:
-    """The names a text sets only from casts of a `void*`, an allocator's result or a pointer member."""
+def _viewing_locals(code: str, handed: frozenset[str] | set[str] = frozenset()) -> set[str]:
+    """The names a text sets only from casts of a handed `void*`, an allocator's result or a pointer member."""
     toks = tokens(code)
-    voids, classes = _declarations(toks)
+    voids, classes = _declarations(toks, handed)
     seen: dict[str, set[str]] = {}
     for i, t in enumerate(toks):
         if t == "=" and i > 0 and NAME.fullmatch(toks[i - 1]) and toks[i - 2:i - 1] not in (["."], ["->"]):

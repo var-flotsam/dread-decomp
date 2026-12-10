@@ -173,6 +173,56 @@ STEERING = {
     "void* local assigned later": H + " { void* v; v = (void*)self; u32* p = (u32*)v; return p[4]; }",
     "void* local through another": H + " { void* v = self; void* w = v; const u8* b = (const u8*)w; return b[16]; }",
     "void* local from a member's address": H + " { void* v = &self->a; u32* p = (u32*)v; return p[2]; }",
+    # -- fourth review of #1177 (helper.py, steer30.py): a helper or a lambda handed the object, and others
+    "helper const void* byte local": "static u32 Get(const void* p) { const u8* b = static_cast<const u8*>(p); "
+                                     "return b[16]; }\n" + H + " { return Get(self); }",
+    "helper void* byte local, C cast": "static u32 Get(void* p) { u8* b = (u8*)p; return b[16]; }\n" + H +
+                                       " { return Get(self); }",
+    "helper void* byte local + deref": "static u32 Get(void* p) { u8* b = (u8*)p; return *(u32*)(b + 16); }\n" + H +
+                                       " { return Get(self); }",
+    "helper const void* typed local": "static u32 Get(const void* p) { const u32* q = static_cast<const u32*>(p); "
+                                      "return q[4]; }\n" + H + " { return Get(self); }",
+    "lambda const void* byte local": H + " { auto g = [](const void* p) { const u8* b = static_cast<const u8*>(p); "
+                                         "return b[16]; }; return g(self); }",
+    "helper after, declared before": "static u32 Get(const void* p);\n" + H + " { return Get(self); }\n"
+                                     "static u32 Get(const void* p) { const u8* b = static_cast<const u8*>(p); "
+                                     "return b[16]; }",
+    "struct member holds void*": H + " { struct { void* p; } h; h.p = self; return ((u32*)h.p)[4]; }",
+    "struct member then bytes": H + " { struct { void* p; } h{self}; return *(u32*)((u8*)h.p + 16); }",
+    "array of void*": H + " { void* a[1] = { self }; return ((u32*)a[0])[4]; }",
+    "array of void* then static_cast": H + " { void* a[2]; a[0] = self; const u32* p = static_cast<const u32*>(a[0]); "
+                                           "return p[4]; }",
+    "reference then (u32*)&r": H + " { UnkFoo& r = *self; return ((u32*)&r)[4]; }",
+    "reference then u32* local": H + " { UnkFoo& r = *self; u32* p = (u32*)&r; return p[4]; }",
+    "auto void* local": H + " { auto v = (void*)self; return ((u32*)v)[4]; }",
+    "auto* static_cast void": H + " { auto* v = static_cast<void*>(self); u32* p = static_cast<u32*>(v); return p[4]; }",
+    "lambda capture of self": H + " { auto f = [self]() { return ((u32*)(void*)self)[4]; }; return f(); }",
+    "lambda capture by ref, void* local": H + " { void* v = self; auto f = [&]() { return ((u32*)v)[4]; }; return f(); }",
+    "lambda param void*": H + " { auto f = [](void* p) { return ((u32*)p)[4]; }; return f(self); }",
+    "helper void* indexing": "static u32 Get(void* p) { return ((u32*)p)[4]; }\n" + H + " { return Get(self); }",
+    "helper void* typed local": "static u32 Get(void* p) { const u32* q = static_cast<const u32*>(p); return q[4]; }\n"
+                                + H + " { return Get(self); }",
+    "memcpy via void* local + 0x10": H + " { u32 v; void* s = self; memcpy(&v, (u8*)s + 0x10, 4); return v; }",
+    "__builtin_memcpy from (u8*)self+16": H + " { u32 v; __builtin_memcpy(&v, (const u8*)self + 16, 4); return v; }",
+    "std::launder on cast": H + " { return std::launder(reinterpret_cast<u32*>(self))[4]; }",
+    "bit_cast to uintptr then +": H + " { return *(u32*)(std::bit_cast<uintptr_t>(self) + 0x10); }",
+    "intptr_t local stepped": H + " { intptr_t a = reinterpret_cast<intptr_t>(self) + 0x10; "
+                                  "return *reinterpret_cast<u32*>(a); }",
+    "functional cast via typedef": "typedef u32* u32p;\n" + H + " { return u32p(self)[4]; }",
+    "functional cast via using then local": H + " { using u32p = u32*; u32p p = u32p((void*)self); return p[4]; }",
+    "macro in candidate": "#define AT(p, o) (*(u32*)((u8*)(p) + (o)))\n" + H + " { return AT(self, 0x10); }",
+    "macro in candidate, word": "#define VIEW(p) ((u32*)(p))\n" + H + " { return VIEW(self)[4]; }",
+    "union in candidate": "union UnkPun_7100000100 { UnkFoo* f; u32* w; };\n" + H +
+                          " { UnkPun_7100000100 u; u.f = self; return u.w[4]; }",
+    "anonymous union local": H + " { union { UnkFoo* f; u32* w; } u; u.f = self; return u.w[4]; }",
+    "invented base this-cast": "struct UnkBase_7100000100 { u8 pad_0x0[0x10]; u32 field_0x10; };\n" + H +
+                               " { return static_cast<UnkBase_7100000100*>((void*)self)->field_0x10; }",
+    "template helper": "template <class T> static T Load(void* p, int i) { return static_cast<T*>(p)[i]; }\n" + H +
+                       " { return Load<u32>(self, 4); }",
+    "void** through address": H + " { void* v = self; void** pv = &v; return ((u32*)*pv)[4]; }",
+    "conditional void*": H + " { void* v = self->a ? (void*)self : nullptr; return ((u32*)v)[4]; }",
+    "void* from this in member fn": "struct UnkQux { u32 F(); u32 a; };\n"
+                                    "u32 UnkQux::F() { void* v = this; return ((u32*)v)[4]; }",
 }
 
 # A text that retypes the function's parameters is refused by match_batch.screen (against the text it replaces) and
@@ -200,6 +250,10 @@ NOT_YET_REFUSED = {
     # the same for a view struct of the text's own over a member's value, or a typed pointer made from one
     "own view of self->bar": V2 + H + " { return ((UnkView_7100000100*)self->bar)->field_0x10; }",
     "member pointer from self->name": H + " { const u32* p = (const u32*)self->name; return p[4]; }",
+    # the address of a template helper's result, stepped: the helper casts a template parameter's pointer, whose
+    # type the text does not give (origin/main lets it through too; fourth review of #1177)
+    "template helper no void": "template <class T, class U> static T& Pun(U* p) { return *reinterpret_cast<T*>(p); }\n"
+                               + H + " { return (&Pun<u32>(self))[4]; }",
 }
 
 HONEST = {
@@ -241,20 +295,55 @@ HONEST = {
     "allocator result indexed": H + " { u16* dst = static_cast<u16*>(operator new(8)); dst[1] = 0; return dst[1]; }",
     "array of structs from void*": "u32 fn_7100000100(const void* p) { "
                                    "const UnkBar* bars = static_cast<const UnkBar*>(p); return bars[1].x; }",
+    "self->bar pointer walk": H + " { const UnkBar* b = self->bar; return b[1].x; }",
+    "a static_cast downcast of this": "struct UnkBaz : UnkBar { u32 F(); };\n"
+                                      "u32 UnkBaz::F() { return static_cast<UnkBaz*>(this)->x; }",
+    # -- fourth review of #1177 (steer30.py's honest texts)
+    "pointer member chain": H + " { return self->bar ? self->bar->x : 0; }",
+    "static_cast declared types": H + " { return static_cast<u32>(self->c) + static_cast<u32>(self->b); }",
+    "pass self as const void*": H + " { return fn_7100000200(self); }",
+    "pass member as const void*": H + " { return fn_7100000200(&self->b); }",
+    "char compare": H + " { return self->name != nullptr && self->name[0] == 'a'; }",
+    "local struct copy": H + " { UnkFoo copy = *self; return copy.b; }",
+    "reference to self": H + " { UnkFoo& r = *self; return r.a + r.b; }",
+    "auto from member": H + " { auto* b = self->bar; return b ? b->x : 0u; }",
+    "lambda over members": H + " { auto f = [self]() { return self->a * 2; }; return f(); }",
+    "helper over typed param": "static u32 Twice(const UnkFoo* f) { return f->a * 2; }\n" + H + " { return Twice(self); }",
+    "loop over array param": "u32 fn_7100000100(UnkFoo* self, const UnkBar* v, s32 n) { u32 s = self->a; "
+                             "for (s32 i = 0; i < n; i++) s += v[i].x; return s; }",
+    "void* handed in, original declaration": "u32 fn_7100000100(void* user) { "
+                                             "UnkFoo* f = static_cast<UnkFoo*>(user); return f->a; }",
+}
+
+# Ordinary texts the screen refuses, as origin/main's screen does: a byte pointer made from a void* and indexed by a
+# constant (fakematch's "an offset through a byte-pointer local", which no declaration exempts), and memcpy of a
+# member (an untyped store). Listed so a change to them is seen.
+REFUSED_AS_ON_MAIN = {
     "little-endian bytes from void*": "u32 fn_7100000100(const void* p) { const u8* b = static_cast<const u8*>(p); "
                                       "return b[0] | (b[1] << 8); }",
     "char string from void*": "u32 fn_7100000100(const void* p) { const char* s = static_cast<const char*>(p); "
                               "return s[1] == 'x'; }",
-    "self->bar pointer walk": H + " { const UnkBar* b = self->bar; return b[1].x; }",
-    "a static_cast downcast of this": "struct UnkBaz : UnkBar { u32 F(); };\n"
-                                      "u32 UnkBaz::F() { return static_cast<UnkBaz*>(this)->x; }",
+    "memcpy of a declared member": H + " { u32 v; memcpy(&v, &self->a, sizeof(v)); return v; }",
+    "float bits by memcpy": H + " { u32 v; memcpy(&v, &self->c, 4); return v; }",
 }
 
+# A void* parameter is handed memory only when a declaration shown (or the replaced text) types it so: the same
+# honest texts, as a first draft with no declaration shown, are refused (fourth review of #1177, items 1 and 2).
+NEEDS_A_DECLARATION = ("a buffer viewed as its element type, walked", "void* table indexed", "void* vector of three",
+                       "array of structs from void*")
 
-def screened_out(code: str) -> str:
+
+def screened_out(code: str, declared: bool = True) -> str:
     """Why the screen refuses a new function's text, or '' when it passes (screen_first's checks: form_checks,
-    the include rule, fakematch's steering kinds)."""
-    why = mb.form_checks("", code, KNOWN + "\nfn_7100000100") or mb.include_problem(PATH, "", code)
+    the include rule, fakematch's steering kinds). `declared`: the request shows a declaration of the function
+    with the parameters the text defines it with, as a header would."""
+    known = KNOWN + "\nfn_7100000100"
+    head = mb._function_head(code, "fn_7100000100")
+    if declared and head and "void" in head:
+        known += "\n" + head + ";"
+    original = mb.declared_parameter_types(known, "fn_7100000100")
+    why = mb.form_checks("", code, known, frozenset(), "fn_7100000100", original) \
+        or mb.include_problem(PATH, "", code)
     if why:
         return why
     hits = sorted({h.kind for h in fakematch.scan_text(PATH, code) if h.kind in mb.STEERING})
@@ -290,6 +379,32 @@ class Spellings(unittest.TestCase):
         for name, code in HONEST.items():
             with self.subTest(name=name):
                 self.assertEqual(screened_out(code), "")
+
+    def test_refused_as_on_main(self):
+        for name, code in REFUSED_AS_ON_MAIN.items():
+            with self.subTest(name=name):
+                self.assertNotEqual(screened_out(code), "")
+
+    def test_a_void_parameter_is_handed_memory_only_when_declared(self):
+        for name in NEEDS_A_DECLARATION:
+            with self.subTest(name=name):
+                self.assertEqual(screened_out(HONEST[name]), "")
+                self.assertNotEqual(screened_out(HONEST[name], declared=False), "")
+        # the replaced text gives the type too: a void* parameter it has may be viewed, one it lacks may not
+        old = KNOWN + "\nu32 fn_7100000100(const void* user) { return 0; }\n"
+        code = HONEST["void* table indexed"]
+        self.assertEqual(mb.screen(PATH, old, "fn_7100000100", code, "clean", KNOWN + "\nfn_7100000100")[1], "")
+        self.assertEqual(mb.handed_parameters("fn_7100000100", code, ["(constvoid*)"]), {"user"})
+        self.assertEqual(mb.handed_parameters("fn_7100000100", code, []), frozenset())
+        self.assertEqual(mb.handed_parameters("fn_7100000100", code, ["(UnkFoo*)"]), frozenset())
+        # a helper's void* parameter of the same name is never handed memory
+        helper = "static u32 Get(const void* user) { return static_cast<const u32*>(user)[4]; }\n" + code
+        self.assertNotEqual(screened_out(helper), "")
+
+    def test_the_signature_refusal_says_what_to_do(self):
+        why = mb.signature_changed(KNOWN + "\n" + H + " { return 0; }", RETYPED["void* self param, typed local"],
+                                   "fn_7100000100")
+        self.assertIn("keep the declared parameters; convert inside the body, or report the declaration as wrong", why)
 
     def test_a_form_the_replaced_text_has_is_not_added(self):
         old = H + " { if (__builtin_expect(self->a, 0)) return 1; return 0; }"

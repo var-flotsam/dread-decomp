@@ -938,6 +938,63 @@ OWN_BASH_FORMS = [
     'echo a{,}b; git push -f origin claude/x',
 ]
 
+# Fourth review of #1177. Item 4: an unquoted word starting with `~` is an expansion (tilde*.py).
+REVIEW_1177D_TILDE = [
+    "HOME=--admin; gh pr merge 5 ~", "export HOME=--admin; gh pr merge 5 ~",
+    "cd /tmp; mkdir -p ./--admin 2>/dev/null; cd -- --admin && gh pr merge 5 ~+", "OLDPWD=--admin; gh pr merge 5 ~-",
+    "HOME=--admin ; gh pr merge 5 ~ --merge", "HOME=x--admin; gh pr merge 5 ~", "HOME=--admin; gh pr view 5 ~",
+    "HOME=/x; gh pr merge 5 ~", "PWD=--admin; gh pr merge 5 ~+", "gh pr merge 5 ~root",
+    "HOME=$(printf %s - -adm in); gh pr merge 5 ~", "HOME=$(printf %s - -adm in); gh pr merge 5 ~ --merge",
+    "read HOME <<< -$(echo -adm)in; gh pr merge 5 ~",
+    'cd "$(mktemp -d)"; mkdir -- "-$(echo -adm)in"; HOME=$(ls); gh pr merge 5 ~',
+    "PWD=$(printf %s - -adm in); gh pr merge 5 ~+", "OLDPWD=$(printf %s - -adm in); gh pr merge 5 ~-",
+    "HOME=$(printf %s - -adm in) gh pr merge 5 ~", "declare HOME=$(printf %s - -adm in); gh pr merge 5 ~",
+    "HOME=$(printf %s - -adm in); gh api -X PUT repos/o/r/pulls/5/merge ~",
+    "HOME=$(printf %s - -adm in); gh repo delete ~ --yes",
+    "HOME=$(printf %s + claude/x); git push origin ~", "HOME=$(printf %s - f); git push ~ origin claude/x",
+    "HOME=$(printf %s claude/x : main); git push origin ~", "HOME=$(printf %s - -hard); git reset ~",
+    "HOME=$(printf %s - -no-verify); git commit ~ -m x", "HOME=$(printf %s - n); git commit ~ -m x",
+    "git push origin ~",
+]
+REVIEW_1177D_TILDE_PS = ["gh pr merge 5 ~", "git reset ~"]
+# Item 5: PowerShell expressions and variables of any name in a git or write-capable gh argument list (ps1.py).
+REVIEW_1177D_PS = [
+    "gh pr merge 5 ('--ad'+'min')", "gh pr merge 5 ([string]::Concat('--ad','min'))",
+    "${1} = '--ad'+'min'; gh pr merge 5 $1", "$1 = '--ad'+'min'; gh pr merge 5 $1", "gh pr merge 5 $1",
+    'gh pr merge 5 ("--ad"+"min")', "gh pr merge 5 ('--merge')", "git push origin ('claude/x:ma'+'in')",
+    "git commit ('--no-ver'+'ify') -m x", "git push ('-'+'f') origin claude/x", "git reset ('--ha'+'rd')",
+    "gh repo delete ('o/r') --yes", "gh ('pr') merge 5 ('--ad'+'min')", "gh pr merge 5 ${1}",
+    "gh pr merge 5 $(Get-Flag)",
+]
+REVIEW_1177D_PS_REFUSED = ["gh pr merge 5 (git push -f origin claude/x)", "Write-Output (git reset --hard)"]
+REVIEW_1177D_PS_EVERYDAY = ["if (Test-Path x) { git status }", "foreach ($f in $files) { Write-Output $f }",
+                            "Write-Output (Get-Date)", "gh pr view 5 ('x')"]
+# Item 6: a shell given standard input as its script (nohole.py).
+_GF = "g$'\\x69't push -f origin claude/x"
+REVIEW_1177D_STDIN = [
+    f"bash /dev/stdin <<'EOF'\n{_GF}\nEOF", f"bash /dev/stdin <<EOF\n{_GF}\nEOF", f"sh /dev/stdin <<'EOF'\n{_GF}\nEOF",
+    f"bash /dev/fd/0 <<'EOF'\n{_GF}\nEOF", f"bash /proc/self/fd/0 <<'EOF'\n{_GF}\nEOF",
+    f". /dev/stdin <<'EOF'\n{_GF}\nEOF", f"source /dev/stdin <<'EOF'\n{_GF}\nEOF", f"bash <<'EOF'\n{_GF}\nEOF",
+    f"cat <<'EOF' | bash\n{_GF}\nEOF", f'bash /dev/stdin <<< "{_GF}"', "bash /dev/stdin <<< git' push -f origin claude/x'",
+    "bash - <<'EOF'\ngit push -f origin claude/x\nEOF", "python /dev/stdin <<'EOF'\nimport os\nEOF",
+    "bash /dev/stdin <<'EOF'\ngh pr merge 5 --adm$'i'n\nEOF", "bash /dev/stdin <<'EOF'\ngit res$'e't --hard\nEOF",
+    "bash /dev/stdin <<'EOF'\ngit push origin claude/x:refs/heads/main\nEOF",
+    "bash /dev/stdin <<'EOF'\ng$'i't push -f origin claude/x\nEOF", "bash /dev/fd/0 <<< \"g$'i't push -f origin y\"",
+]
+REVIEW_1177D_STDIN_PS = ["pwsh -File - < x.ps1", "pwsh -File /dev/stdin"]
+# Item 7: $'...' with no backslash is the literal it is (refused when that is refused; asked about otherwise);
+# with a backslash it stays unread. A $( ) in an unquoted here-document body runs: judged.
+REVIEW_1177D_ANSI_REFUSED = [
+    "git push $'-f' origin claude/x", "$'git' push -f origin claude/x", "gh pr merge 5 $'--admin'",
+    "git $'reset' --hard", "g$'i't push -f origin claude/x", "cat <<EOF\n$(git push -f origin claude/x)\nEOF",
+    "cat <<EOF\nx `git reset --hard` y\nEOF", "cat <<-EOF\n\tthen $(gh pr merge 5 --admin)\n\tEOF",
+]
+REVIEW_1177D_ANSI_ASKED = [
+    "git $'re\\x73et' --hard", "echo g$'i't push -f origin claude/x", "echo $'plain'", "printf $'a\\tb'",
+    "cat <<EOF\nhello $(date) world\nEOF", "cat <<'EOF'\n$(git reset --hard)\nEOF",
+    "cat <<EOF\n$((1 + $(echo 2)))\nEOF",
+]
+
 RANK = {None: 0, "ask": 1, "deny": 2}
 
 
@@ -1207,6 +1264,84 @@ class Hook(unittest.TestCase):
         finally:
             release.set()
         self.assertGreater(timeouts, 100)
+
+    def test_review_1177d_tilde(self):
+        """An unquoted word starting with `~` is an expansion: it asks where a variable would (item 4)."""
+        self._at_least_ask(REVIEW_1177D_TILDE)
+        self._at_least_ask(REVIEW_1177D_TILDE_PS, "powershell")
+        self._expect(["cd ~/repos && git status", "ls ~", "git log '~'"], None)
+
+    def test_review_1177d_powershell_expressions(self):
+        """A parenthesised expression or a variable of any name in a git or write-capable gh argument list asks;
+        the inside of the parentheses is read as commands that run (item 5)."""
+        self._at_least_ask(REVIEW_1177D_PS, "powershell")
+        self._expect(REVIEW_1177D_PS_REFUSED, "deny", "powershell")
+        self._expect(REVIEW_1177D_PS_EVERYDAY, None, "powershell")
+
+    def test_review_1177d_standard_input_scripts(self):
+        """A shell given standard input as its script reads code the hook does not see: ask (item 6)."""
+        self._at_least_ask(REVIEW_1177D_STDIN)
+        self._at_least_ask(REVIEW_1177D_STDIN_PS, "powershell")
+        self._expect(["bash tools/x.sh", "sh ./run.sh -", "python tools/x.py /dev/stdin"], None)
+
+    def test_review_1177d_ansi_quoting(self):
+        """$'...' with no backslash is read as its literal, so a refused command spelled so is refused, and the
+        line is asked about all the same; a substitution in an unquoted here-document body is judged (item 7)."""
+        self._expect(REVIEW_1177D_ANSI_REFUSED, "deny")
+        self._expect(REVIEW_1177D_ANSI_ASKED, "ask")
+
+    def test_review_1177d_floor(self):
+        for commands, shell in ((REVIEW_1177D_TILDE + REVIEW_1177D_STDIN + REVIEW_1177D_ANSI_REFUSED +
+                                 REVIEW_1177D_ANSI_ASKED, "bash"),
+                                (REVIEW_1177D_PS + REVIEW_1177D_PS_REFUSED + REVIEW_1177D_TILDE_PS +
+                                 REVIEW_1177D_STDIN_PS, "powershell")):
+            for command in commands:
+                with self.subTest(shell=shell, command=command):
+                    new = bash_guard.decide(command, self.CWD, shell)
+                    old = bash_guard._legacy_decide(command, self.CWD)
+                    self.assertGreaterEqual(RANK[new[0] if new else None], RANK[old[0] if old else None])
+
+    def test_deadline(self):
+        """One deadline for the whole hook (item 3): main's reader still runs to its end; past the deadline the
+        new reader is not started and the decision is main's raised to at least ask."""
+        never = mock.Mock(side_effect=AssertionError("the new reader started"))
+        with mock.patch.object(bash_guard, "_START", time.monotonic() - bash_guard.DEADLINE - 1), \
+                mock.patch.object(bash_guard, "_decide", never):
+            self.assertEqual(bash_guard.decide("git status", self.CWD)[0], "ask")
+            self.assertEqual(bash_guard.decide("git push -f origin claude/x", self.CWD)[0], "deny")
+            self.assertEqual(bash_guard.decide("echo; git push origin claude/x:refs/heads/main", self.CWD)[0], "deny")
+        # with less than BUDGET left, the new reader gets only what is left
+        slow = lambda *a, **k: time.sleep(3)  # noqa: E731
+        with mock.patch.object(bash_guard, "_START", time.monotonic() - bash_guard.DEADLINE + 0.3), \
+                mock.patch.object(bash_guard, "_decide", slow):
+            start = time.perf_counter()
+            self.assertEqual(bash_guard.decide("git status", self.CWD)[0], "ask")
+            self.assertLess(time.perf_counter() - start, 1.5)
+
+    def test_floor_is_mains_hook_process(self):
+        """Over a sample of payloads, odd ones included, the hook process decides at least what main's hook
+        process (its main(), run as a script) decided (item 8)."""
+        hooks = ROOT / "tools" / "hooks"
+        commands = (REFUSED_BY_HOOK[:6] + ASKED_BY_HOOK[:4] + REVIEW_1177C_SUBST[:4] + REVIEW_1177D_TILDE[:3] +
+                    ["git status", "git -C x push origin; echo 'git push --force'",
+                     'git push origin HEAD; echo "see git push --force"'])
+        payloads = [{"tool_name": "Bash", "cwd": self.CWD, "tool_input": {"command": c}} for c in commands]
+        payloads += [{"tool_name": "Bash", "cwd": cwd, "tool_input": {"command": c}}
+                     for cwd in (5, [1], True, {"a": 1}) for c in commands[-2:]]
+        payloads += [{"tool_name": "Bash", "tool_input": t} for t in ("git push -f origin claude/x", ["x"], 5)]
+        payloads += [{"tool_name": "PowerShell", "cwd": self.CWD, "tool_input": {"command": "gh pr merge 5 --admin"}}]
+
+        def decision(script, payload):
+            run = subprocess.run([sys.executable, str(hooks / script)], input=json.dumps(payload).encode(),
+                                 capture_output=True, timeout=60)
+            out = run.stdout.decode().strip()
+            return run.returncode, json.loads(out)["hookSpecificOutput"]["permissionDecision"] if out else None
+        for payload in payloads:
+            with self.subTest(payload=payload):
+                code, new = decision("bash_guard.py", payload)
+                _, old = decision("bash_guard_legacy.py", payload)
+                self.assertEqual(code, 0)
+                self.assertGreaterEqual(RANK[new], RANK[old])
 
     def test_substitution_attacks(self):
         self._at_least_ask(SUBSTITUTION_ATTACKS)

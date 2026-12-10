@@ -78,9 +78,12 @@ command, not in one word order: `gh ... --admin`, `git ... --no-verify`, `git co
 (`--force-with-lease` to a `claude/*` branch still works). A PreToolUse hook, `tools/hooks/bash_guard.py`,
 reads each command line with two readers and returns the stricter decision (deny over ask over nothing). The
 first is main's reader as it stood before the second review of #1177 (`tools/hooks/bash_guard_legacy.py`, kept
-unchanged): a floor, so nothing it refused or asked about is let through. Main's reader runs first, with no time
-limit as on main; the stricter of the two is returned on every path, a timeout or an error in the new reader
-included. The second only adds strictness, and it refuses only a command it parsed as a command the shell runs
+unchanged): a floor, so nothing it refused or asked about is let through. Main's hook runs first on the same
+input, to its end as on main (odd input such as a cwd that is not a string included); the stricter of the two
+is returned on every path, a timeout or an error in the new reader included. The hook process has one deadline,
+17 seconds from its start, inside the 20 seconds Claude Code allows a hook: the new reader gets 5 seconds or what
+is left of them, and when nothing is left the decision is main's raised to at least ask. A line on which main's
+own reader takes longer than the hook is allowed is cut off as it was on main. The second only adds strictness, and it refuses only a command it parsed as a command the shell runs
 (on the line or inside a command substitution); text it does not run as a command (a here-document body, a
 comment, quoted text, a form it does not read) can make it ask, never refuse. So a line is refused when main's
 reader refuses it or when the new reader parsed a refused command in it. The new reader refuses `gh ... --admin`, `gh repo delete`, `git commit --no-verify`/`-n` (also in a cluster such as
@@ -104,16 +107,20 @@ about:
   before the subcommand;
 - `gh api` with `-X`/`--method` other than GET, any `-f`, `-F`, `--field`, `--raw-field` or `--input`, or
   `graphql` at all (flag clusters such as `-iXDELETE` are read letter by letter);
-- a variable, parameter expansion, substitution, glob or brace expansion as the command word, anywhere in a git
+- a variable (of any name, PowerShell's `$1` too), parameter expansion, substitution, tilde expansion (an
+  unquoted word starting with `~`), PowerShell parenthesised expression, glob or brace expansion as the command
+  word, anywhere in a git
   argument list, in a gh argument list (except gh's read-only `pr view/checks/diff/list/status`,
   `run view/list/watch`, `issue view/list`; quoted or not, and as an option's value too), in a wrapper's words (`timeout`, `env`, `sudo` and the like), in
   `find`'s arguments, or where a shell or an interpreter reads its options (`bash "$S"`). No variable is
   expanded, not even one the same line sets;
 - what it does not read: a comment, a here-document or a `case` inside a command substitution, an escape inside
-  a backtick substitution, an unclosed one, `<( )`, `>( )`, `$'...'`, `find -exec` (`-execdir`, `-ok`,
+  a backtick substitution, an unclosed one, parentheses nested more than 64 deep in one, `<( )`, `>( )`,
+  `$'...'` with a backslash in it, `find -exec` (`-execdir`, `-ok`,
   `fd -x`), `xargs`, `awk`, inline code (`python -c`, `node -e`, `perl -e`, `bash -c`, `pwsh -Command`, an
   encoded command, `cmd /c` unless its command line is a plain one), a shell or interpreter reading code from
-  standard input (a pipe or here-document into it), `eval`, `source`, `.`, PowerShell's `$( )`, `@( )`,
+  standard input (a pipe or here-document into it with no script named, or `-`, `/dev/stdin`, `/dev/fd/0` or
+  `/proc/self/fd/0` as its script), `eval`, `source`, `.`, PowerShell's `$( )`, `@( )`,
   `Invoke-Expression`, `Start-Process`, `Invoke-Command` and `&` of an expression or a script block, `env -S`,
   and an unclosed quote. Such a line asks (main's reader may still refuse it);
 - a command run through a wrapper whose options it does not read (`strace`, `gdb`, `watch`, `flock`, `su` and
@@ -124,10 +131,13 @@ about:
   `hooksPath`). Nothing is subtracted: a commit message or a pull request body naming one is asked about;
 - a redirection into a path of the repository that git does not ignore, into a variable, and more than 8
   redirections on a line;
-- a line the new reader does not finish within 5 seconds, an error in it, and hook input not in the expected
-  form (main's reader, which has no time limit, may still refuse);
+- a line the new reader does not finish in its time (above), an error in it, and hook input not in the
+  expected form (main's hook may still refuse);
 - a command it reads from text the shell does not run as that command (a here-document body, a comment) that
-  would be refused as a real command.
+  would be refused as a real command;
+- forms it reads and asks about all the same: `$'...'` with no backslash (read as the literal it is, so
+  `git $'reset' --hard` is refused) and a command substitution in an unquoted here-document body (whose
+  commands the shell runs, so they are judged as real ones and a refused one is refused).
 
 How it reads: a lexer reads quotes, escapes, `$name`, `${...}`, `$((...))`, comments, here-documents and
 redirections as bash does (PowerShell's quotes, here-strings, backtick escapes and `--%` for PowerShell),
@@ -135,8 +145,8 @@ splits simple commands at every operator, grouping and reserved word (braces, `i
 function bodies, `!`, `coproc`), and marks each word dynamic or not. A digit word is a file descriptor only
 when it touches its operator (`2>`, not `2 >`). Nothing it sets aside is dropped: each line of a here-document
 body, each comment and the inside of `(( ))` are also read as command lines, which can only ask. A command
-substitution (`$( )`,
-backticks, nested or inside double quotes) is read strictly: every command in it is judged as a top-level one,
+substitution (`$( )` or backticks, nested, inside double quotes or in an unquoted here-document body) and a
+PowerShell argument in parentheses are read strictly: every command in them is judged as a top-level one,
 and the word holding it is dynamic, which is fine as an assignment's value or an `echo` argument and asks in a
 git argument list. The raw text it counts and scans
 has only quote characters and backslashes removed, and is read both with line continuations joined and as it
@@ -147,7 +157,8 @@ Out of scope: what a script file runs (`bash x.sh`, `python x.py`), an alias or 
 command or in git's configuration files, a variable set in an earlier command, a program that runs a command
 named in its own option (`tar --to-command`, `rsync -e`) when the text names no refused phrase, and words a
 program builds at run time. `tools/tests/test_bash_guard.py` holds the commands each must refuse, ask about and
-let through, and checks that no decision is weaker than main's reader. Both are a convenience against mistakes,
+let through, and checks that no decision is weaker than main's reader, and over a sample of payloads, odd ones
+included, than main's hook process. Both are a convenience against mistakes,
 not a security boundary. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
 either takes effect only once the main checkout is fast-forwarded; if either script is missing there, the hook
 lets every command through.

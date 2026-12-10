@@ -395,19 +395,21 @@ HIDDEN_EXTERN = re.compile(r"\bextern\b[^;{}()]*__attribute__\s*\(\(\s*visibilit
 
 
 def counts(text: str, macros: dict[str, str] | None = None,
-           helpers: frozenset[str] | set[str] = frozenset()) -> dict[str, int]:
+           helpers: frozenset[str] | set[str] = frozenset(), handed: frozenset[str] | set[str] = frozenset()) \
+        -> dict[str, int]:
     """How many of each FORBIDDEN form, and of each token form (tools/dread/forms.py token_forms), a text has.
     Each keyword is counted on the text as written and as the compiler's first phases leave it (trigraphs,
     continuations, digraphs; forms.preprocessed), and the larger count is kept: `vola\\<newline>tile` and
     `<:<:noinline:>:>` count. `macros` and `helpers` are the project's steering macros and the offset helpers
-    the file and headers define (review finding R2-9)."""
+    the file and headers define (review finding R2-9); `handed` the `void*` parameters that hold handed memory
+    (handed_parameters)."""
     import fakematch
     code = HIDDEN_EXTERN.sub(";", forms.joined(fakematch.strip_comments(text)))
     pre = HIDDEN_EXTERN.sub(";", forms.preprocessed(text, fakematch.strip_comments))
     out = {what: max(len(rx.findall(code)), len(rx.findall(pre))) for what, rx in FORBIDDEN.items()}
     # a comment the build reads: tools/buildcfg.py takes compiler flags from a `// build-flags:` line
     out["a build-flags line"] = len(BUILD_FLAGS.findall(text))
-    out.update(forms.token_forms(pre, macros, helpers))
+    out.update(forms.token_forms(pre, macros, helpers, handed))
     return out
 
 
@@ -476,27 +478,86 @@ def include_problem(path: str, old_text: str, code: str) -> str:
     return ""
 
 
-def parameter_types(text: str, name: str) -> str | None:
-    """The parameter types of the first declaration or definition of `name` in `text` (names, storage words and
-    spacing aside: signature_key), or None when the text has none."""
+def _function_head(text: str, name: str) -> str | None:
+    """The head (return type to closing parenthesis) of the first declaration or definition of `name` in a
+    masked text, or None: a call is not one."""
     short = name.split("::")[-1]
-    masked = nb.mask(text)
-    for m in re.finditer(rf"(?<![\w.>])(?:[A-Za-z_]\w*::)*{re.escape(short)}\s*\(", masked):
+    for m in re.finditer(rf"(?<![\w.>])(?:[A-Za-z_]\w*::)*{re.escape(short)}\s*\(", text):
         depth, close = 1, m.end()
-        while close < len(masked) and depth:
-            depth += {"(": 1, ")": -1}.get(masked[close], 0)
+        while close < len(text) and depth:
+            depth += {"(": 1, ")": -1}.get(text[close], 0)
             close += 1
-        start = max(masked.rfind(c, 0, m.start()) for c in "\n;{}:") + 1
-        while masked[start - 2:start] == "::":                 # a qualified name's `::` is not a boundary
-            start = max(masked.rfind(c, 0, start - 2) for c in "\n;{}") + 1
-        head = re.sub(r"^\s*(?:public|protected|private)\s*:", "", masked[start:close]).strip()
-        after = re.sub(r"^(?:\s*\b(?:const|noexcept|override|final)\b)*\s*", "", masked[close:close + 60])
+        start = max(text.rfind(c, 0, m.start()) for c in "\n;{}:") + 1
+        while text[start - 2:start] == "::":                 # a qualified name's `::` is not a boundary
+            start = max(text.rfind(c, 0, start - 2) for c in "\n;{}") + 1
+        head = re.sub(r"^\s*(?:public|protected|private)\s*:", "", text[start:close]).strip()
+        after = re.sub(r"^(?:\s*\b(?:const|noexcept|override|final)\b)*\s*", "", text[close:close + 60])
         if not re.match(r"^[\w:<>,*&\s]+\b(?:[A-Za-z_]\w*::)*" + re.escape(short) + r"\s*\(", head) \
                 or head.startswith(("return", short)) or after[:1] not in ("{", ";"):
             continue                                       # a call, not a declaration or a definition
-        key = fd.signature_key(head, short)
-        return key[key.find("("):] if "(" in key else None
+        return head
     return None
+
+
+def parameter_types(text: str, name: str) -> str | None:
+    """The parameter types of the first declaration or definition of `name` in `text` (names, storage words and
+    spacing aside: signature_key), or None when the text has none."""
+    head = _function_head(nb.mask(text), name)
+    if head is None:
+        return None
+    key = fd.signature_key(head, name.split("::")[-1])
+    return key[key.find("("):] if "(" in key else None
+
+
+def _split_parameters(types: str) -> list[str]:
+    """`(a,b<c,d>,e)` -> ['a', 'b<c,d>', 'e']: a parameter list split at its top-level commas."""
+    inner, out, depth, cur = types[1:-1], [], 0, ""
+    for c in inner:
+        depth += {"(": 1, "<": 1, ")": -1, ">": -1}.get(c, 0)
+        if c == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += c
+    return out + [cur] if inner.strip() else out
+
+
+def declared_parameter_types(known: str, name: str) -> list[str]:
+    """The parameter types of each declaration of the function that `known` shows (`;` after the parameter
+    list)."""
+    short = name.split("::")[-1]
+    found = []
+    for line in re.findall(rf"^[^\n;{{}}]*\b{re.escape(short)}\s*\([^;{{}}]*\)[^;{{}}()]*;", nb.mask(known), re.M):
+        types = parameter_types(line, name)
+        if types is not None:
+            found.append(types)
+    return found
+
+
+def handed_parameters(name: str, code: str, original: list[str]) -> frozenset[str]:
+    """The `void*` parameters of the candidate's definition of `name` that hold memory the function was handed:
+    those every original (`original`: the parameter types of the text it replaces, or of the declarations shown)
+    types `void*` too, at the same place. Empty when nothing original is shown (a first draft with no
+    declaration), and never a parameter of a helper or a lambda the candidate defines (fourth review of #1177)."""
+    head = _function_head(nb.mask(code), name)
+    original = [o for o in original if o]
+    if head is None or not original:
+        return frozenset()
+    mine = _split_parameters(parameter_types(head + ";", name) or "()")
+    texts = _split_parameters("(" + head[head.find("(") + 1:-1] + ")")
+    out = set()
+    for k, (typ, text) in enumerate(zip(mine, texts)):
+        if typ.replace("const", "") != "void*":
+            continue
+        if not all(k < len(_split_parameters(o)) and _split_parameters(o)[k] == typ for o in original):
+            continue
+        m = re.search(r"([A-Za-z_]\w*)\s*$", text.split("=")[0])
+        if m:
+            out.add(m.group(1))
+    return frozenset(out)
+
+
+SIGNATURE_ADVICE = "keep the declared parameters; convert inside the body, or report the declaration as wrong"
 
 
 def signature_changed(before: str, code: str, name: str) -> str:
@@ -506,23 +567,17 @@ def signature_changed(before: str, code: str, name: str) -> str:
     was, now = parameter_types(before, name), parameter_types(code, name)
     if was is None or now is None or was == now:
         return ""
-    return f"the signature changed: parameters {was} became {now}"
+    return f"the signature changed: parameters {was} became {now} ({SIGNATURE_ADVICE})"
 
 
 def declared_signature_changed(known: str, code: str, name: str) -> str:
     """signature_changed for a first draft: against the declarations of the function the request showed (`;`
     after the parameter list), any of them when they disagree (DECLARED_APART); '' when none is shown."""
-    short = name.split("::")[-1]
-    masked = nb.mask(known)
-    found = []
-    for line in re.findall(rf"^[^\n;{{}}]*\b{re.escape(short)}\s*\([^;{{}}]*\)[^;{{}}()]*;", masked, re.M):
-        types = parameter_types(line, name)
-        if types is not None:
-            found.append(types)
+    found = declared_parameter_types(known, name)
     now = parameter_types(code, name)
     if not found or now is None or now in found:
         return ""
-    return f"the signature changed: parameters {found[0]} became {now}"
+    return f"the signature changed: parameters {found[0]} became {now} ({SIGNATURE_ADVICE})"
 
 
 BUILD_FLAGS = re.compile(r"//[ \t]*build-flags:")
@@ -540,8 +595,8 @@ def screen(path: str, old_text: str, name: str, code: str, pool: str, known: str
     new_text, new_lo, new_hi = splice_span(old_text, name, code)
     if definition_span(new_text, name) is None:
         return None, "the candidate does not define the function"
-    why = form_checks(old_fn, code, known, taken) or signature_changed(old_fn, code, name) \
-        or include_problem(path, old_text, code)
+    why = form_checks(old_fn, code, known, taken, name, [parameter_types(old_fn, name)]) \
+        or signature_changed(old_fn, code, name) or include_problem(path, old_text, code)
     if why:
         return None, why
     now = steering_in(path, new_text, line_of(new_text, new_lo), line_of(new_text, new_hi))
@@ -562,16 +617,22 @@ def shown_headers(known: str) -> str:
     return "\n".join(HEADER_FENCE.findall(known))
 
 
-def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[str] = frozenset()) -> str:
+def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[str] = frozenset(),
+                name: str | None = None, original: list[str | None] | None = None) -> str:
     """Why a candidate may not be compiled, or '': it may add none of the FORBIDDEN forms and none of the hidden
     offset forms (tools/dread/first_draft.py: through a byte array, pointer arithmetic on a cast, a byte-pointer
     local), no fn_ or g_unk_ name that `known` (what the request showed) does not have, no type whose name the
     tree already has (`taken`), no byte-array member that is not padding, no second view of a struct `known`
     defines, no empty struct as a member type, and no type or member name that is neither a placeholder nor one
     the project already uses. Each is counted against `old_fn`, the text the candidate replaces ('' for a new
-    function)."""
+    function). A `void*` parameter of `name` holds handed memory only where `original` (the parameter types of
+    the replaced text or of the declarations shown) types it so too; any other `void*` parameter is counted as
+    the object (handed_parameters; fourth review of #1177)."""
     macros, helpers = steering_context(known)
-    before, after = counts(old_fn, macros, helpers), counts(code, macros, helpers)
+    original = [o for o in (original or []) if o]
+    handed = handed_parameters(name, code, original) if name else frozenset()
+    handed_before = handed_parameters(name, old_fn, original) if name else frozenset()
+    before, after = counts(old_fn, macros, helpers, handed_before), counts(code, macros, helpers, handed)
     old_m, new_m, known_m = nb.mask(old_fn), nb.mask(code), nb.mask(known)
     # a union is refused when the candidate invents it, not when it names one a header shown defines
     usable = nb.mask(shown_headers(known))
@@ -579,7 +640,7 @@ def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[
     for what in after:
         if what not in forms.TOKEN_KINDS and after[what] > before[what]:
             return f"adds {what}"
-    was, now = fd.offset_forms(old_m), fd.offset_forms(new_m)
+    was, now = fd.offset_forms(old_m, handed_before), fd.offset_forms(new_m, handed)
     for what in now:
         if now[what] > was[what]:
             return f"adds {what}"
@@ -1717,7 +1778,8 @@ def screen_first(m: dict, code: str, known: str, taken: frozenset[str] | set[str
     # an untyped store the original itself makes (it calls memset or memcpy) is not one the candidate adds
     had = " ".join(f"{i}(0);" for i in m.get("imports", ()) if FORBIDDEN["an untyped store"].match(i + "("))
     why = form_checks(had, code, known + "\n" + " ".join(m["known_names"] + [expected, fd.placeholder(address)]),
-                      taken) or declared_signature_changed(known, code, expected) \
+                      taken, expected, declared_parameter_types(known, expected)) \
+        or declared_signature_changed(known, code, expected) \
         or include_problem(m["own"], "", code)
     if why:
         return None, proposed, why

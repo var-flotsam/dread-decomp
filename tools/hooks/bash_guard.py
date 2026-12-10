@@ -8,8 +8,10 @@ unexpected place or form slips past them. This hook reads the command line and d
 Two readers, the stricter wins (review of #1177, 2026-12-10). The first is main's reader as it stood before
 this design (`bash_guard_legacy.py`, kept unchanged); its decision is a floor. The second, below, only adds:
 for every input the hook returns the stricter of the two (deny over ask over nothing), so no command the old
-reader refused or asked about is let through. Main's reader runs first, unbudgeted as on main, and the stricter
-of the two is returned on every path, the new reader's timeout and errors included.
+reader refused or asked about is let through. Main's hook runs first on the same input, to its end as on main
+(_legacy_hook: odd input included), and the stricter of the two is returned on every path, the new reader's
+timeout and errors included. The hook process has one deadline, DEADLINE seconds from its start (Claude Code
+allows the hook 20): the new reader gets BUDGET seconds or what is left of them, none when nothing is.
 
 Who may refuse (third review of #1177): a line is refused only when main's reader refuses it or when the second
 reader parsed, as a command the shell runs (on the line or inside a command substitution), a command it
@@ -44,14 +46,18 @@ It asks about:
     GIT_SSH* or GIT_EXEC_PATH variables; 200 or more git options before the subcommand;
   - gh api with -X/--method other than GET, any -f/-F/--field/--raw-field/--input, or `graphql` (pflag
     clusters such as `-iXDELETE` are read letter by letter);
-  - a variable, parameter expansion, substitution, glob or brace expansion: as the command word, anywhere in
+  - a variable (any name, PowerShell's `$1` too), parameter expansion, substitution, tilde expansion (an
+    unquoted word starting with `~`), PowerShell parenthesised expression, glob or brace expansion: as the
+    command word, anywhere in
     a git argument list, in a gh argument list (except gh's read-only commands: pr view/checks/diff/list/status,
     run view/list/watch, issue view/list), in the words a wrapper (`timeout`, `env`, `sudo`, ...) reads, in
     `find`'s arguments, or where a shell or an interpreter reads its options;
   - what it cannot read: a comment, a here-document or a `case` inside a command substitution, an escape inside
-    a backtick substitution, an unclosed one, `<( )` or `>( )`, `$'...'`, `find -exec` (and -execdir, -ok,
+    a backtick substitution, an unclosed one, parentheses nested deeper than MAX_NESTING in one, `<( )` or
+    `>( )`, `$'...'` with a backslash, `find -exec` (and -execdir, -ok,
     `fd -x`), `xargs`, awk, inline code given to an interpreter (`python -c`, `node -e`, `perl -e`, ...) or a
-    shell (`bash -c`, `pwsh -Command`, `cmd /c`), a shell or interpreter reading code from standard input,
+    shell (`bash -c`, `pwsh -Command`, `cmd /c`), a shell or interpreter reading code from standard input
+    (no script, or `-`, `/dev/stdin`, `/dev/fd/0`, `/proc/self/fd/0` as its script),
     `eval`, `source` and `.`, PowerShell's `$( )`, `@( )`, `Invoke-Expression`, `Start-Process`,
     `Invoke-Command` and `&` of an expression or a script block, `env -S`; an unclosed quote;
   - a command run through a wrapper whose options it does not read (`strace`, `watch`, `flock`, ...);
@@ -59,9 +65,12 @@ It asks about:
     gh commands (below);
   - a redirection into a path inside the repository that git does not ignore, into a path that is a variable,
     and more than 8 redirections on one line;
-  - a line it has not finished reading within 5 seconds, an error in the reader, and input that is not in the
-    expected form;
-  - a command read from a here-document body or a comment that would be refused as a real command.
+  - a line it has not finished reading in its time (above), an error in the reader, and input that is not in
+    the expected form;
+  - a command read from a here-document body or a comment that would be refused as a real command;
+  - forms it reads and asks about all the same: `$'...'` with no backslash (read as its literal, so a refused
+    command spelled with it is refused) and a command substitution in an unquoted here-document body (its
+    commands are judged as real ones).
 
 What it cannot read asks; the raw text (quote characters and backslashes removed, read both with line
 continuations joined and as it stands) is scanned for the denied phrases (`check_raw`) only to say why, and
@@ -80,8 +89,9 @@ PowerShell), splits simple commands at every operator, grouping and reserved wor
 text and whether it is dynamic (a variable or other expansion, a glob or a brace expansion). A digit word is a
 file descriptor only when it touches the redirection operator (`2>`). Nothing the lexer sets aside is dropped:
 each line of a here-document body, each comment and the inside of `(( ))` are also read as command lines (best
-effort: a line that does not tokenize there is left to the raw phrase count); a refusal there is an ask. A command substitution (`$( )` or
-backticks, also inside double quotes and nested) is read strictly: its body is read as a command list and every
+effort: a line that does not tokenize there is left to the raw phrase count); a refusal there is an ask. A
+command substitution (`$( )` or backticks, also inside double quotes, nested or in an unquoted here-document
+body) and a PowerShell argument in parentheses are read strictly: its body is read as a command list and every
 command in it is judged as a top-level one, so a refusal or an ask inside decides for the whole line; the word
 that holds it is dynamic and follows the rules above for where it stands (fine as an assignment's value or an
 echo argument, an ask in a git argument list). No variable is expanded.
@@ -105,12 +115,18 @@ import re
 import subprocess
 import sys
 import threading
+import time
+
+_IMPORTED = time.monotonic()   # the hook process's start, near enough
+_START = None                  # where DEADLINE counts from: set by main(), so only the hook process has one
 
 DENY = "deny"
 ASK = "ask"
 
-BUDGET = 5.0        # seconds a decision may take by its own clock; past it the hook asks (or denies, below)
-MAX_TARGETS = 8     # redirection targets looked up in git (about 60 ms each); past it the hook asks
+BUDGET = 5.0        # seconds the new reader may take at most; past it the hook asks (or denies, below)
+DEADLINE = 17.0     # seconds from the process's start after which the new reader is not started or is given up
+MAX_NESTING = 64    # parentheses nested inside a command substitution that the reader reads; past it the hook asks
+MAX_TARGETS = 8    # redirection targets looked up in git (about 60 ms each); past it the hook asks
 MAX_GIT_LEAD = 200  # git options before a subcommand that the phrase count reads; past it every phrase counts
 GH_WINDOW = 40      # words after `gh` the phrase count reads for its subcommand
 
@@ -132,6 +148,27 @@ def _legacy_decide(command, cwd=None):
         return _LEGACY.decide(command, cwd)
     except Exception:  # noqa: BLE001 -- main's hook fell back the same way
         return _LEGACY.check_raw(command) if isinstance(command, str) else None
+
+
+def _legacy_hook(payload):
+    """What main's hook process decided for one payload (a dict), as main() ran it: its hook_output, and when that
+    raised, its raw check as a deny; None where it printed nothing (or failed with nothing printed). The floor
+    for every payload, odd input included (fourth review of #1177, item 8)."""
+    try:
+        out = _LEGACY.hook_output(payload)
+    except Exception:  # noqa: BLE001 -- main's main() fell back the same way
+        try:
+            command = (payload.get("tool_input") or {}).get("command")
+        except Exception:  # noqa: BLE001 -- main's hook then exited with an error and printed nothing
+            return None
+        result = _LEGACY.check_raw(command) if isinstance(command, str) else None
+        return _decision(DENY, result[1]) if result else None
+    if out is None:
+        return None
+    spec = out["hookSpecificOutput"]
+    reason = spec["permissionDecisionReason"]
+    return _decision(spec["permissionDecision"], reason[len("bash_guard: "):] if reason.startswith("bash_guard: ")
+                     else reason)
 
 
 PROTECTED_REPOS = ("dread-decomp-archive", "mpt-decomp")
@@ -161,6 +198,8 @@ INTERPRETERS = {"python", "python3", "py", "pypy", "pypy3", "node", "nodejs", "d
                 "php", "lua", "luajit", "rscript", "osascript", "tclsh", "wish"}
 INLINE_FLAGS = {"-c", "-e", "-E", "--eval", "--print", "--command", "--exec", "-"}
 INLINE_FLAGS_OF = {"php": {"-r"}, "node": {"-p"}, "nodejs": {"-p"}, "deno": {"eval"}}
+# A script path that is standard input (fourth review of #1177, item 6).
+STDIN_SCRIPTS = {"-", "/dev/stdin", "/dev/fd/0", "/proc/self/fd/0"}
 VERSION_FLAGS = {"--version", "-V", "--help", "-h", "-v", "-version"}
 AWKS = {"awk", "gawk", "mawk", "nawk"}
 UNREADABLE_PROGRAMS = {"eval": "eval", "invoke-expression": "Invoke-Expression", "iex": "Invoke-Expression",
@@ -279,7 +318,8 @@ class Lexed:
     def __init__(self):
         self.commands = []   # (words, called): called is PowerShell's `&` before the command
         self.targets = []    # words redirected into
-        self.extra = []      # (text, literal): lines set aside, also read as command lines
+        self.extra = []      # (text, literal): lines set aside, also read as command lines; literal "ask": a
+        #                      form read and asked about all the same (text is its name)
 
 
 _BASH_OPS = ("<<<", "<<-", "&>>", ";;&", "<<", ">>", "&&", "||", ";;", ";&", "|&", "&>", ">&", "<&", "<>", ">|",
@@ -385,6 +425,8 @@ def _subst_end(text, j):
             raise Unreadable("a here-document inside a command substitution")
         if c == "(":
             depth += 1
+            if depth > MAX_NESTING:                       # each level is read again inside: quadratic past this
+                raise Unreadable(f"parentheses nested more than {MAX_NESTING} deep in a command substitution")
         elif c == ")":
             depth -= 1
             if depth == 0:
@@ -420,7 +462,15 @@ def _dollar(text, i, literal, in_dq, extra):
     if literal and nxt in ("(", "'"):
         return i + 1, False, "$"                          # text in a line set aside
     if nxt == "'" and not in_dq:
-        raise Unreadable("$'...' quoting (its escapes can spell any word)")
+        j = text.find("'", i + 2)
+        if j < 0:
+            raise ValueError("unclosed $'")
+        if "\\" in text[i + 2:j]:
+            raise Unreadable("$'...' quoting with an escape (its escapes can spell any word)")
+        # no escape: the literal it is (fourth review, item 7), so a refused command spelled so is refused; the
+        # line is asked about all the same, as it was before the form was read
+        extra.append(("$'...' quoting", "ask"))
+        return j + 1, False, text[i + 2:j]
     if nxt == '"' and not in_dq:
         return i + 1, False, ""
     if text.startswith("$((", i):
@@ -534,6 +584,8 @@ def _word_bash(text, i, literal, extra):
     uq = "".join(shape)
     if "*" in uq or "?" in uq or ("[" in uq and "]" in uq[uq.index("["):]) or _brace_expansion(uq):
         dyn = True
+    if uq.startswith("~"):
+        dyn = True                                        # a tilde expansion: $HOME, $PWD, $OLDPWD, a user's home
     word = Word("".join(buf), dyn)
     return word, i, (not quoted and not dyn and word.text.isdigit())
 
@@ -549,6 +601,25 @@ def _skip_blanks(text, i):
     while i < len(text) and text[i] in " \t\r":
         i += 1
     return i
+
+
+def _heredoc_substitutions(line, extra):
+    """Sets aside each command substitution of a line of an unquoted here-document body: the shell runs it when
+    it reads the body, so it is read strictly as commands that run (fourth review of #1177, item 7), and the line
+    is asked about all the same (lex_bash), as it was before it was read. Quotes are
+    text there; a backslash escapes `$` and a backtick. Inside `$(( ))` or `${ }` it is not read: Unreadable."""
+    i, n = 0, len(line)
+    while i < n:
+        c = line[i]
+        if c == "\\":
+            i += 2
+            continue
+        if line.startswith("$((", i) or line.startswith("${", i):
+            raise Unreadable("a substitution inside $(( )) or ${ } in a here-document body")
+        if c == "`" or line.startswith("$(", i):
+            i, _ = _substitution(line, i, extra)
+            continue
+        i += 1
 
 
 def lex_bash(text, literal=False):
@@ -584,7 +655,8 @@ def lex_bash(text, literal=False):
                     if (line.lstrip("\t") if strip else line) == delim:
                         break
                     if not quoted and not literal and ("`" in line or "$(" in line):
-                        raise Unreadable("a substitution in a here-document body")
+                        _heredoc_substitutions(line, out.extra)
+                        out.extra.append(("a command substitution in a here-document body", "ask"))
                     out.extra.append((line, True))
             heredocs = []
             continue
@@ -646,7 +718,7 @@ def _ps_dollar(text, i, literal):
         if j < 0:
             raise ValueError("unclosed ${")
         return j + 1, True, text[i:j + 1]
-    m = re.match(r"[A-Za-z_?^$][A-Za-z0-9_:]*", text[i + 1:i + 129])
+    m = re.match(r"[A-Za-z0-9_?^$][A-Za-z0-9_:]*", text[i + 1:i + 129])     # any name: $1 too
     if m:
         return i + 1 + len(m.group(0)), True, "$" + m.group(0)
     return i + 1, False, "$"
@@ -732,6 +804,8 @@ def _word_ps(text, i, literal, out):
             continue
         if c == "@" and re.match(r"[A-Za-z_]", text[i + 1:i + 2]):
             dyn = True                                    # splatting
+        if c == "~" and not buf and not quoted:
+            dyn = True                                    # a home directory the shell fills in
         if c in ",*?[":
             dyn = True                                    # an array, or a wildcard a cmdlet expands
         buf.append(c)
@@ -805,6 +879,14 @@ def lex_ps(text, literal=False):
             word, i, _ = _word_ps(text, i, literal, out)
             if op != "<":
                 out.targets.append(word)
+            continue
+        if c == "(" and cur and cur[0].text.lower() not in PS_RESERVED_LEAD:
+            # an argument that is a parenthesised expression: its value is computed, so the word is dynamic, and
+            # its inside is read strictly as commands that run (fourth review of #1177, item 5)
+            j = _group_end(text, i + 1, "(", ")")
+            out.extra.append((text[i + 1:j - 1], None))
+            cur.append(Word(text[i:j], True))
+            i = j
             continue
         op = _op_at(text, i, ("&&", "||", ";", "|", "(", ")", "{", "}"))
         if op:
@@ -942,6 +1024,8 @@ def _code_reader(prog, texts, dyn):
             skip = False
             continue
         low = a.lower()
+        if low in STDIN_SCRIPTS and prog not in PS_SHELLS:
+            return f"{prog} {a} reads code from standard input"      # fourth review of #1177, item 6
         if prog in POSIX_SHELLS:
             if a in ("-s", "-") or (a.startswith("-") and not a.startswith("--") and "c" in a[1:]) \
                     or (a.startswith("+") and "c" in a[1:]):
@@ -954,6 +1038,8 @@ def _code_reader(prog, texts, dyn):
             return None
         if prog in PS_SHELLS:
             if low in ("-file", "-f"):
+                if k < len(args) and args[k].lower() in STDIN_SCRIPTS:
+                    return f"{prog} {a} {args[k]} reads code from standard input"
                 return None
             if low in ("-executionpolicy", "-ep", "-ex", "-workingdirectory", "-wd", "-configurationname",
                        "-windowstyle", "-w", "-outputformat", "-of", "-inputformat", "-if"):
@@ -1405,7 +1491,8 @@ def raw_variants(text):
     PowerShell's line continuations joined."""
     joined = text.replace("\\\r\n", "").replace("\\\n", "")
     ps_joined = text.replace("`\r\n", "").replace("`\n", "")
-    return {_RAW_STRIP.sub("", t) for t in (text, joined, ps_joined)}
+    ansi = re.sub(r"\$'([^'\\]*)'", r"\1", joined)        # $'...' with no escape is its literal (item 7)
+    return {_RAW_STRIP.sub("", t) for t in (text, joined, ps_joined, ansi)}
 
 
 def _phrase_of(words, k, counts):
@@ -1565,15 +1652,18 @@ def read(text, shell):
     """Reads a line: (commands, redirection targets, the set of indices into commands that are real commands).
     A command of the line or of a command substitution in it is real; one read from a line set aside (a
     here-document body, a comment, the inside of `(( ))`) is text the shell does not run as that command, and
-    can only ask. Raises Unreadable or ValueError."""
+    can only ask. Fourth: the forms the lexer read and asks about all the same. Raises Unreadable or ValueError."""
     top = lex(text, shell)
-    commands, unreadable, real = [], [], set()
+    commands, unreadable, real, asks = [], [], set(), []
     pending = [(words, called, True) for words, called in top.commands]
     extra = [(line, literal, literal is None) for line, literal in top.extra]
     k = 0
     while k < len(extra):                                 # lines set aside, read best effort as command lines
         line, literal, runs = extra[k]
         k += 1
+        if literal == "ask":                              # a form read, and asked about all the same
+            asks.append(line)
+            continue
         if literal is None:
             sub = lex(line, shell)                        # a command substitution's body: read strictly
         else:
@@ -1594,7 +1684,7 @@ def read(text, shell):
         commands.append(cmd)
     if unreadable:
         raise Unreadable(unreadable[0])
-    return commands, top.targets, real
+    return commands, top.targets, real, asks
 
 
 def _at_most_ask(decision, where):
@@ -1612,13 +1702,13 @@ def raw_ask(command):
 
 def _decide(command, cwd, shell):
     try:
-        commands, targets, real = read(command, shell)
+        commands, targets, real, asks = read(command, shell)
     except Unreadable as e:
         return _worst([raw_ask(command), _decision(ASK, f"the hook does not read this form: {e}.")])
     except ValueError as e:
         return _worst([raw_ask(command), _decision(ASK, f"the command cannot be tokenized ({e}).")])
     unrun = "in text the shell does not run as this command (a here-document body, a comment)"
-    decisions = []
+    decisions = [_decision(ASK, f"the hook asks about {a}.") for a in asks]
     for k, cmd in enumerate(commands):
         mine = [check_command(cmd, cwd)]
         mine += [_decision(DENY, a[6:] + ".") if a.startswith("deny: ") else _decision(ASK, a + ".")
@@ -1643,14 +1733,24 @@ def _decide(command, cwd, shell):
     return None
 
 
-def decide(command, cwd=None, shell="bash"):
+_UNSET = object()
+
+
+def decide(command, cwd=None, shell="bash", legacy=_UNSET):
     """The decision for one command line: None (no opinion) or (kind, reason), kind "deny" or "ask". It is the
-    stricter of main's reader (the floor) and this one, on every path. Main's reader runs first, here and with no
-    time limit, as it ran on main; only the new reader has BUDGET seconds, and past them, or when it fails, the
-    decision is main's or ask, whichever is stricter; never silence."""
+    stricter of main's reader (the floor; `legacy` when the caller has it already) and this one, on every path.
+    Main's reader runs first and to its end, as it ran on main. The hook process has one deadline, DEADLINE
+    seconds from its start (fourth review of #1177, item 3; main() sets _START): the new reader gets BUDGET
+    seconds or what is left of them, whichever is less, and when nothing is left it is not started. Past its time,
+    or when it fails, the decision is main's raised to at least ask; never silence."""
     if not isinstance(command, str) or not command.strip():
-        return None
-    legacy = _legacy_decide(command, cwd)                 # the floor, outside the budget
+        return legacy if legacy is not _UNSET else None
+    if legacy is _UNSET:
+        legacy = _legacy_decide(command, cwd)             # the floor, outside the budget
+    budget = BUDGET if _START is None else min(BUDGET, DEADLINE - (time.monotonic() - _START))
+    if budget <= 0:
+        return _worst([legacy, _decision(ASK, f"the hook's {DEADLINE:g} s were spent before the second reader "
+                                              f"could start.")])
     box = {}
 
     def run():
@@ -1660,9 +1760,9 @@ def decide(command, cwd=None, shell="bash"):
             box["error"] = e
     worker = threading.Thread(target=run, daemon=True)
     worker.start()
-    worker.join(BUDGET)
+    worker.join(budget)
     if worker.is_alive():
-        return _worst([legacy, _decision(ASK, f"the hook did not finish reading the command within {BUDGET:g} s.")])
+        return _worst([legacy, _decision(ASK, f"the hook did not finish reading the command within {budget:.3g} s.")])
     if "error" in box:
         return _worst([legacy, _decision(ASK, f"the hook failed reading the command "
                                               f"({type(box['error']).__name__}).")])
@@ -1670,20 +1770,22 @@ def decide(command, cwd=None, shell="bash"):
 
 
 def hook_output(payload):
-    """The hook's stdout for one PreToolUse payload (a dict), or None to print nothing."""
+    """The hook's stdout for one PreToolUse payload (a dict), or None to print nothing. Main's hook, run on the
+    same payload as main ran it (_legacy_hook), is the floor, odd input included."""
     tool = payload.get("tool_name")
     if tool not in ("Bash", "PowerShell"):
         return None
+    legacy = _legacy_hook(payload)
     tool_input = payload.get("tool_input")
     cwd = payload.get("cwd")
     command = tool_input.get("command") if isinstance(tool_input, dict) else tool_input
     shell = "powershell" if tool == "PowerShell" else "bash"
     if isinstance(tool_input, dict) and isinstance(command, str) and (cwd is None or isinstance(cwd, str)):
-        result = decide(command, cwd, shell)
+        result = decide(command, cwd, shell, legacy)
     else:
         # Not in the expected form: read what can be read, and never decide less than "ask".
         odd = _decision(ASK, "the hook's input is not in the expected form (a command string and a cwd string).")
-        result = _worst([decide(command, None, shell) if isinstance(command, str) else None, odd])
+        result = _worst([legacy, decide(command, None, shell, legacy) if isinstance(command, str) else None, odd])
     if result is None:
         return None
     kind, reason = result
@@ -1692,6 +1794,8 @@ def hook_output(payload):
 
 
 def main():
+    global _START
+    _START = _IMPORTED                                    # the hook process: one deadline from its start
     raw = sys.stdin.buffer.read().decode("utf-8", "replace").lstrip("﻿")  # PowerShell pipes add a BOM
     try:
         payload = json.loads(raw)
@@ -1706,7 +1810,7 @@ def main():
         command = tool_input.get("command") if isinstance(tool_input, dict) else None
         if payload.get("tool_name") not in ("Bash", "PowerShell"):
             return 0
-        legacy = _legacy_decide(command) if isinstance(command, str) and command.strip() else None
+        legacy = _legacy_hook(payload)
         result = _worst([legacy, _decision(ASK, "the hook failed")])
         out = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": result[0],
                                       "permissionDecisionReason": f"bash_guard: {result[1]} (hook error: {e})"}}
