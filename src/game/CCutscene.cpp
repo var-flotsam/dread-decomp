@@ -14,6 +14,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNamedNode.h"
+#include "game/UnkNamedNodeMap.h"
 #include "game/UnkNodeArrayCopy.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1134.h"
@@ -128,40 +129,9 @@ void fn_710106b2bc(UnkCutscene* self, f32 frame) {
 
 static_assert(sizeof(UnkNamedNode) == 0x98, "UnkNamedNode placeholder layout");
 
-// The nodes of a tree by the key (CRC-64) of their names.
-struct UnkNamedNodeMap {
-    u8 pad_0x0[8];
-    UnkNamedNode* values;
-    u64* keys;
-    u32 count;
-
-    UnkNamedNode* End() { return &values[count]; }
-    UnkNamedNode* Find(u64 key) {
-        for (u32 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return End();
-    }
-    UnkNamedNode* Get(const base::global::CStrId& name) {
-        UnkNamedNode* node = Find(UnkKeyOf(name));
-        if (node == End())
-            return nullptr;
-        return node;
-    }
-
-    // The CRC-64 of an id's string (the key of the CRntString at +0x10 of its data).
-    static u64 UnkKeyOf(const base::global::CStrId& id) {
-        return *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(id.data) + 0x30);
-    }
-};
-
-struct UnkNamedTreeOwner3 {
-    u8 pad_0x0[0x80];
-    UnkNamedNodeMap* nodes;
-};
 struct UnkNamedTreeOwner2 {
     u8 pad_0x0[0x78];
-    UnkNamedTreeOwner3* field_0x78;
+    UnkNamedNodeMapOwner* field_0x78;
 };
 struct UnkNamedTreeOwner1 {
     u8 pad_0x0[0x138];
@@ -186,9 +156,6 @@ void __stable_sort<UnkNamedNodeOrder&, UnkNamedNode**>(UnkNamedNode** first, Unk
                                                        ptrdiff_t buf_size) asm("fn_7101071bc0");
 }
 }  // namespace std
-
-// The child at `index`, and the first node at or under `node` with a payload (or null).
-UnkNamedNode* fn_7100195304(UnkNamedNode* node, u32 index);
 
 static inline const base::global::CStrId& UnkDcRoot() {
     return GameManagerIdTable().field_0xd40;  // "DC_Root"

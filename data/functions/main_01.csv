@@ -2026,7 +2026,7 @@ address,size,name,name_source,subsystem,status
 0x710014a86c,96,fn_710014a86c,unknown,unknown,O
 0x710014a8cc,96,fn_710014a8cc,unknown,unknown,O
 0x710014a92c,8,fn_710014a92c,unknown,animation?,O
-0x710014a934,224,fn_710014a934,unknown,animation?,U
+0x710014a934,224,fn_710014a934,unknown,animation?,O
 0x710014aa14,72,fn_710014aa14,unknown,engine?,O
 0x710014aa60,140,fn_710014aa60,unknown,unknown,O
 0x710014aaec,32,fn_710014aaec,unknown,animation?,O

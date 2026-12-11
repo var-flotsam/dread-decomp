@@ -5,6 +5,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CLogicShapeComponent.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkGameManager.h"
@@ -20,10 +21,6 @@ struct UnkRecord60_7100e5493c;
 UnkRecord60_7100e5493c* fn_7100e44f58(void* self, const u64* key);
 struct UnkBoundsRec_b0223;
 void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
-struct UnkHandleList_b0223;
-struct UnkRoom_b0223;
-UnkHandleList_b0223* fn_7100914230(UnkRoom_b0223* self);
-
 struct UnkMinimapData_le40c3c;
 UnkCentralUnitList* fn_7100a23208(UnkMinimapData_le40c3c* self);
 
@@ -132,8 +129,7 @@ void fn_7100e40c3c(UnkMinimapData_le40c3c* self) {
         Rebuild(rec, comp);
     }
 
-    UnkCentralUnitList* noFreezeRooms =
-        reinterpret_cast<UnkCentralUnitList*>(fn_7100914230(reinterpret_cast<UnkRoom_b0223*>(self)));
+    UnkCentralUnitList* noFreezeRooms = fn_7100914230();
     for (UnkCentralUnitEntry **it = noFreezeRooms->data, **end = it + noFreezeRooms->count; it != end; ++it) {
         UnkCentralUnitEntry* entry = *it;
         if (!entry)
