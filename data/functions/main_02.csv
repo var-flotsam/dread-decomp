@@ -3585,7 +3585,7 @@ address,size,name,name_source,subsystem,status
 0x710028ce1c,2900,fn_710028ce1c,unknown,ai/navmesh?,U
 0x710028d970,624,fn_710028d970,unknown,ai/navmesh?,O
 0x710028dbe0,2876,fn_710028dbe0,unknown,ai/navmesh?,U
-0x710028e71c,524,fn_710028e71c,unknown,ai/navmesh?,m
+0x710028e71c,524,fn_710028e71c,unknown,ai/navmesh?,U
 0x710028e928,1952,fn_710028e928,unknown,ai/navmesh?,U
 0x710028f0c8,100,fn_710028f0c8,unknown,ai/navmesh?,O
 0x710028f12c,1520,fn_710028f12c,unknown,ai/navmesh?,U

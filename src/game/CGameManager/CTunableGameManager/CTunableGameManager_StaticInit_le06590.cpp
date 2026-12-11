@@ -92,7 +92,6 @@ extern void* g_unk_7101aa99e0[];
 extern char g_unk_71727be8a1[];
 extern void* g_unk_7101aa9a10[];
 extern char g_unk_71727be8d1[];
-extern UnkTunable g_unk_71727be8d8;
 extern void* g_unk_7101aa9a40[];
 extern char g_unk_71727be901[];
 extern UnkTunable g_unk_71727be908;
