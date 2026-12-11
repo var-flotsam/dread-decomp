@@ -30,7 +30,9 @@ If any of the four is missing, stop and say so in your report: do not guess them
 Your commands run unattended, so type only the shapes in `.claude/skills/dread-worker-setup/SKILL.md`, section
 "Commands that never wait for approval". The three common traps: `$PY tools/x.py` (type the interpreter's path),
 `python -c` or `python - <<EOF` (write a script file in your scratch folder and run it by literal path), and a
-variable or `$( )` in a git command (read a value first, then type it).
+variable or `$( )` in a git command (read a value first, then type it). Reviews on 2026-12-11 also stopped on
+`cat > script.py <<'EOF'` (write the file with the Write tool), `awk` (use the Grep tool) and a `for` loop
+running `cmd //c` (one literal command per path, or a script file).
 
 ## Setting up your copy
 
