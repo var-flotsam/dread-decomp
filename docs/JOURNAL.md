@@ -105,6 +105,8 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - Type names several files define: same text everywhere moves to one header mechanically (#1046, #1048, #1052: 35, 34 and 28 names; `struct_check` names in more than one file 234 to about 136, 20 same-text names left with their reasons in #1052). A move must carry any `#pragma pack` around the definition: `struct_check` compares text with preprocessor lines blanked, and seven functions lost their match when three layouts lost their packing (#1048). Renaming the generic placeholders that look unrelated (`UnkSelf`, `UnkOwner`, `UnkNode`, `UnkEffect`, `UnkGraphicsSystem`) broke a compile or `decl_check` every time: each file's copy is passed to a function a header declares with the shared name, so they are one type seen differently. The files that disagree about a member are listed in #1054, the worklist for those names (session log, #1046, #1048, #1052, #1054).
 - Naming the shared handle types: `base::UnkRefHandle` is `base::CountedRef` (inferred), `UnkErasedVector` and its parts are `ErasedValueVector`, `OwnedErasedValueVector`, `ErasedValue`, `ErasedValueOps` (inferred; kept a plain struct because `CRntVector`'s default member initialisers would run in constructors that build the array field by field), `UnkGameLinkBase` is `CBaseGameLink` (reflection's name), `UnkMatrix44` is `base::math::Matrix44` (inferred). Hand-written enum declarations of 179 reflected enums say `s32`, the descriptors' type, with no byte change, and the other eight enums followed once `src/clones/` and the generated headers were regenerated (#1057) (session log, #1047, #1049, #1050, #1051, #1056, #1057).
 - `tools/refl_families.py` looks a name up for what the text means by it (qualified name, member access, bare name in the class, a name the function declares itself); a charge the text does not decide is made and marked `(by bare name)` in `--why`. By the description's count from tracked files, 121 functions moved from `reflection-open` to `reflection-declared` and none the other way. The sixth read of `reflection-declared` passed, 20 of 20 (#1059, seed 2026120701, population 9,285, generator commit 242fd480a393), but none of its 20 functions entered the family through the new lookup (all are declared under the old rule too), so the rule's cases are untested by a read. Both the fifth and the sixth reader flagged, as a reading that would fail all 20, the opening comment of every `src/reflection/` file and the comment above `DREAD_REFL_GETTER_BODY_`, which still describe the namespace form (session log, #1053, #1059).
+- A `void*` member's note in `data/class_members.csv` must start with one of two phrases, which `gen_classes.py` enforces: "Untyped by design" (an erasure a developer would write) or "Pointee's class not known yet". A function whose class reach holds the second kind moves from `reflection-declared` to the sub-family `reflection-untyped-pointee` (160 functions, 12,216 bytes: 99 of `GUI::CDisplayObject` and its derived classes, 61 of `animtree::CAnimTreeNode` and `CAnimTreeControl`), so `reflection-declared` fell from 13,003 to 12,843 functions; the sub-family is not counted until a source names the pointees' classes. A smart-link member is typed from the registry lookup that fills it (`CCharClassAIComponent::dynamic_smart_link_rules`): [reflection-untyped-pointee](#session-log-newest-first) (#1196).
+- Reads of `reflection-declared`: #1195 failed 2 of 20, both for untyped members in reach (the nested tunable's host chain counts); after #1196, #1199 and #1200 each passed 20 of 20, pooled 0 of 40 failed, one-sided 95% bound 7.2% against the 10% limit. The close calls (the type-erased `SlotFn` stores in the descriptor constructors, `fn_` names in comments outside the sampled reach) are listed per read: [#1195](#session-log-newest-first), [#1199](#session-log-newest-first), [#1200](#session-log-newest-first).
 
 **Transform nodes and math**
 - `UnkXform` layout (4x4 matrix, angle 0x40, scale 0x4c, flags 0x58); the same memory viewed through two struct paths defeats alias analysis, so use one view per function: [hubs batch 2](JOURNAL_through_2026-11-22.md#slice-1-hubs-batch-2).
@@ -241,6 +243,10 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - The memory growth of a proved function's cross-check (0x710014d9e8, about 0.5 GB per 15 s) is not live Python objects: tracemalloc counts 1.1 GB in a 4.5 GB process, the kept machines and stack sets stay small, and the cause (transient allocations, fragmentation or native memory) is not found; the bound keeps the row `proved` (session log, #888).
 - The digest of a verdict row ("a2") covers every read-only range its function's relocations reach, by bytes and by how the function reaches it, and the ranges those point into; an unnamed target (a jump table) reaches to the next named symbol, the next relocation target in its section or the section's end, so it can only change more often, never less. `equiv_test.py --restamp` moves "a1" rows to "a2" and refuses a row that matches no format of the current code. The verdicts are judged again nightly and on a changed row by `tools/equiv_audit.py`: a worse fresh verdict fails, a `tested` or `behaves` row that comes back inconclusive gets one more pass at twice the budget, and a `proved` row has no allowance (session log, #889).
 - A failing `check.py --update` still writes the new statuses to `data/functions/`, so the next run reports every held function as a `REGRESSION`; restore `data/functions/` before the rerun: [lean-i](#session-log-newest-first) (#1094).
+- The command guard (`tools/hooks/bash_guard.py`) reads compound commands token by token (#1177: harvest ledger, token-based screen, file-local rename rule with it). The shapes it asks about, and the literal form to type instead (no variable, `$( )` or `python -c` in a git command, a write-capable gh command or a redirect target; `git commit -F` and `--body-file` for text naming a refused command), are one table in `dread-worker-setup/SKILL.md`: an unattended session stops on every ask, so a brief states them and a refused command is rewritten, not retried in another spelling: [Second review step 6](#session-log-newest-first) (#1177), [command shapes](#session-log-newest-first) (#1198).
+- `coord.py finish --tag <run>` runs the coordinator's steps 5 to 11 in one command: one terminal line a step, each step's full output in `build/lean/finish/<NN>_<step>.log`, a stop at the first step that needs a decision, a resume there, and the pull request body written at the end (`coord.py body` writes it again). Merged on 2026-12-10, not yet run on a real batch: [coord.py finish](#session-log-newest-first) (#1190).
+- Lean admission and cost lines: a function with no reference match and a `lined` score under 0.50 is not queued (`prepare.py --admit-lined`; `--admit-all` is the owner's call); every function gets a Sonnet first pass and an Opus retry only after a Sonnet best of 75 or more; early stop is off unless a run sets it. `outcomes.py` measures the lines from run folders and has not been run on real runs yet: [Lean kit](#session-log-newest-first) (#1189).
+- Claude Code automations are tracked under `.claude/` (an adversarial reviewer, a family reader, worker-setup and merge skills, a home-path hook); desktop worktree sessions load them from the main checkout, so fast-forward it after a merge: [automations](#session-log-newest-first) (#1194).
 
 - `coord.py file` keeps the older draft when a new text ties its similarity, which lost cleaner worker texts; `worker.md` says to delete a non-matching `src` file while batch briefs forbid deletes: [lean-r](#session-log-newest-first) (#1111), [lean-o](#session-log-newest-first) (#1106), [lean-n](#session-log-newest-first) (#1104).
 
@@ -350,7 +356,1202 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through f115d26de4751eb89e324460c7ea6fcc7acb777a -->
+<!-- journal_sync: through e0896838a6c00652f83d0791661d19952831fd87 -->
+
+**Sampled read of reflection-declared, seed 1440376189672940446: 0 of 20 failed (#1200, 2026-12-10).**
+
+The second sampled read of the generated sub-family `reflection-declared` at the current release (origin/main 7aa9c92a2; the first, #1199, was 0 of 20). Seed 1440376189672940446, drawn once by `tools/family_read.py draw`, the pending row pushed before any sampled function was opened. Reader: independent subagent (family-reader). Result: **0 of 20 failed**, recorded in `data/family_reads.csv`.
+
+Pooled for this release: 2 reads, 0 of 40 failed, one-sided 95% upper bound (Clopper-Pearson) 7.2%, passing at most 10% (`family_read.py status`).
+
+The 20 sampled functions (all pass): CCharClassSetSlomoCustomEvent::refl_Destroy, CCharClassTweakFallActionTrack::refl_Destroy, CCharClassLogicLookAtPlayerComponent::refl_Hash, the CClass descriptor constructor of CCharClassIgnoreAbilityActivationTrack, CSceneComponent::refl_AddAttributes, CCharClassFlotingPropActingStopFlotationEvent::refl_Equals, CCharClassAutectorExplosionEvent::refl_Destroy, CCharClassBossAIComponent::refl_Hash, CCharClassScorpiusPoisonousSpitAttack::refl_AddFields, CCharClassIgnoreAimLaserTrack::refl_TypeOf, CCharClassIgnoreFleeTrack::refl_GetDynamicClass, CCharClassToDefaultBlendTimeOverrideTrack::refl_Hash, CCharClassTakumakuAllowEndForcedTurnTrack::refl_GetClass, CCharClassIgnoreSonarTrack::refl_Equals, querysystem::CFilter::refl_TypeOf, the CClass descriptor constructor of base::core::CAsset, behaviortree::CBaseCondition::refl_TypeOf, CCharClassMovablePlatformComponent::refl_CopyConstruct, CCharClassIgnoreGaleTrack::refl_GetDynamicClass, behaviortree::CSetFXAction::refl_CopyAssign.
+
+What was read for each: the function's text, its class header and whole base chain, members held by value, and the shared reach (CClass, CType, CRntSmallDictionary, CRntVector, IAllocator, BlockPool, BlockFreeList, CVariable, CFunction, AssetID, AssetPathTable, AssetTypePaths, CStrId). The documented unknowns in reach (18 members of CCharClassAIComponent, CActorComponentDef::field_0x21, CPerceptionRuleSet::field_0x39, the CCharClassAttack members, AssetTypePaths::field_0x28, the IAllocator and BlockPool slots, CFunction and CVariable flags) each have the comment and a row. No member whose note starts "Pointee's class is not known yet" was found in any reach.
+
+### Close calls (all passed; how many would fail the other way)
+
+1. The two CClass descriptor constructors (CCharClassIgnoreAbilityActivationTrack, base::core::CAsset) store `construct` through a reinterpret_cast to the type-erased `SlotFn` that `CType::m_construct` is declared as. Passed as a callback slot typed by design with a comment. Other way: 2.
+2. CCharClassTakumakuAllowEndForcedTurnTrack::refl_GetClass and the two descriptor constructors use the null `T*` argument to deduce `T`, and the getter linkage is `inline __attribute__((used))` off the Switch; both are explained in CClass.h and ReflectedClass.h. Passed. Other way: 3.
+3. CCharClassScorpiusPoisonousSpitAttack::refl_AddFields is the outer class's empty function. The same file's nested tunable class has `asm` labels for `fn_` and `g_unk_` names; they are outside this function's reach. Other way, if judged by file: 1.
+4. querysystem::CFilter::refl_TypeOf, CCharClassBossAIComponent::refl_Hash and CCharClassAutectorExplosionEvent::refl_Destroy sit in files with `fn_` declarations or `unk_statics` padding outside their own reach (the pointer-type slots, Boss `refl_AddFields` callees, the TU padding). Passed. Other way, if judged by file: 3.
+5. The CType constructor clears flag bits 0 and 1 after initialising the flags to 0. Redundant-looking, not a steering form. Passed.
+
+Largest count the other way: 6 of 20 (items 1 and 4 and 3 together).
+
+Not counted (outside every sampled function's reach): `ReflectedObjectDestructorFirst::vf_0x10` ("not understood yet", no Documented unknown comment) and the legacy `fn_` declarations and macros in CClass.h, CRntVector.h and ReflectedAttributes.h.
+
+Comments on inferred members with no reader in `src/` to confirm or contradict them (CSceneComponent `layer` and `visible`, CCharClassBossAIComponent `boss_handling_disabled`): nothing contradicts them; stated here so a later reader knows they were not confirmed against code.
+
+**coord.py finish: the coordinator's steps 5 to 11 in one command (#1190, 2026-12-10).**
+
+Before: after the workers return, the coordinator ran steps 5 to 11 of `tools/batch/lean/COORDINATOR.md` one command at a time and read every command's full output, then wrote the pull request body by hand from `usage.py` and `coord.py stats`. Issue #1185 measured the coordinator's own session at about a quarter of a batch's cost, most of it spent reading that output.
+
+After: `coord.py finish --tag <run>` runs steps 5 to 11 in order (land, file, the permuter, promote, readability, declarations, the gates). Each step's commands and full output go to `build/lean/finish/<NN>_<step>.log`. The terminal gets one line a step, about twenty lines in all. It stops at the first step that needs a decision and prints at most ten lines to look at. Run it again after the fix and it starts at the step it stopped at (`build/lean/finish.json`). `--from N+1` goes on past a stop judged fine, and `--from 5` starts over. When step 11 passes, it writes `build/lean/pr_body.md` with the template's headings, from `usage.py`, `coord.py stats` and what it recorded of the steps. `coord.py body --tag <run>` writes the body again.
+
+What stops each step:
+- 5 land: `coord.py land` fails (declarations, a changed verifier file), or a superseded draft was not retired. For a last-mile queue (`--from-src` entries), it then puts the committed text back in `src/` as the procedure says.
+- 6 file: FILING FAILED, or a worker's file REFUSED.
+- 7 permute: `permute.py` or `drafts.py grade` fails. It is skipped when nothing is registers-only.
+- 8 promote: `drafts.py promote` (on this run's rows that match or are registers-only) or `equiv_test.py --write` (on the moved files that do not match) fails. A held draft is counted, not stopped on.
+- 9 readability: any form from `fakematch.py --list`, or any unset read not marked as the original's own.
+- 10 declarations: `hub_migrate.py` prints a LEFT line, or a plan step fails. Every `chunk_*.tsv` is run.
+- 11 gates: every gate runs, so one stop lists all the failures. `check.py` fails on REGRESSION, DUPLICATE, EQUIV, REFS and a hand-written RELOC line. EQUIV-PRUNE lines get `equiv_test.py --prune --write` and a second check. `port_sweep.py` is a report and never fails.
+
+How:
+- The logic is in the new `tools/batch/lean/finish.py`. `coord.py` only dispatches `finish` and `body` to it, with a lazy import. So `finish.py` is not in the verifier closure (`verifiers.py` follows load-time imports only), and it grades nothing itself: it runs `coord.py land` as a command.
+- `coord.py stats` now prints what the new `stats_data()` returns. The output is unchanged, and the body reads the same dict.
+- Step 9 passes the run's sources to `fakematch.py` by path instead of `--base origin/main`. Those are the files under `src/` added or changed since the merge base, staged, unstaged or untracked, without the generated directories. `fakematch.py --base` reads `base...HEAD`, commits only, and a run commits nothing before step 12, so `--base` would have found nothing there.
+- The body's "Next batch" line is one mechanical recommendation for the attempt budget, from `matched_on_attempt`. Lines marked TO FILL are left for the coordinator. "Progress" gives the O count and the percent of code from `data/functions/` on the base and on the branch: the figures of `progress.py`'s `matching (O)` line.
+
+`coord.py` is a verifier file, so its hash changes. A run prepared before this merges keeps the old hash in `config.json`, so finish that run with the old file (COORDINATOR.md, step 2). No `src/` or `drafts/` file changes, so no `Verifier-Change` trailer is needed.
+
+Tests: `tools/tests/test_batch_lean_finish.py` has 20 tests with a fake command runner. They cover the order, the stops, resuming, `--from`, the logs, the last-mile restore, prune and check again, the gate list, the run's sources and the body. Locally they pass. `test_batch_lean` and `test_batch_lean_harness` show the same 2 errors with and without this change (no `pyelftools` here). `policy_check --base origin/main` shows 0 problems, and `gen_commands --check` says `docs/commands.md` is current. A smoke run of `coord.py body` on an empty queue wrote the body. `finish` has not run on a real batch, because this machine has no game files and no project compiler.
+
+Closes #1185.
+
+### Review fixes
+
+A review found that `finish`, an unattended runner of gates, could report a step done on evidence it never read or that no longer described the tree. It now fails closed. Output it cannot read, a summary line it does not find, a non-zero exit, a failing git command or a step past its time stops the run. The stop prints the step's log path and the first error lines.
+
+- **Stale passes.** Each completed step records a fingerprint of the tree (since the second review, the tree id `git add -A` would commit; below). If a later invocation finds the tree changed, it runs again from step 11, or from step 9 when sources changed, and says so. After a full pass on an unchanged tree, a rerun only writes the body again. `--from N` is refused when it would skip a step that has not passed on the current tree. The body is written only when steps 5 to 11 all passed on the current fingerprint, and `coord.py body` checks the same. The offer of `--from 12` after a stop at step 11 is gone. A stop at step 9 or 10 that the coordinator judges fine needs an explicit `--accept 9` or `--accept 10`. It is honoured only on the tree as it was at the stop, and the body names the accepted step with a TO FILL for the reason. No other stop can be stepped over.
+- **Promote without proof.** Step 8 checks that the `moved` lines add up to promote's own `drafts: N moved` count, and stops when they do not. It reads `equiv_test.py`'s verdict lines. A moved file that does not match and has no `proved` verdict stops the step with `drafts.py add <file> <addr> --from <run> --remove` (the rule in `tools/drafts.py`'s docstring). That removal is never run automatically.
+- **Unreadable output.** finish requires the summary line of every tool it runs: land, file, permute, `drafts.py grade`, promote, equiv_test, every `fakematch.py` mode, `decl_plan.py`, `hub_migrate.py`, `check.py`, every gate, `port_sweep.py` and the tool tests. Every line of `fakematch.py --list` must be a hit. Step 9 runs `fakematch.py --unset --strict`, as CI does. Every git command's exit status is checked, in the run's sources, the body's base figures and the fingerprint. A failure is now a stop, never "no source" or "0 functions". The `--prune` exit status and summary are checked too. A failed `port_sweep.py` (one that does not reach its summary) now fails the gates.
+- **Lost matches.** land's `MISSING <file>` stops step 5. `NOT A MATCH NOW` and step 6's `IN SRC` lines are shown under their step's line and stay non-stopping.
+- **Lock and time.** `build/lean/finish.lock` holds the pid, so a second finish is refused with a stale-lock message. Each step has a time limit: 60 minutes, or 150 for the gates. A command that runs past it has its process tree killed and stops the step. Output goes through files, not pipes, so the kill cannot hang. `check.py` gets an explicit `--wait 60`, and its exit 3 (lock not obtained) is named.
+- **The last mile.** After land, `git checkout --` runs only on this run's target files that did not match, never on all of `src/`, at most once a run and never once step 9 or 10 has run. When it restores a file is under "Third review fixes" and "Fourth review fixes".
+- **Stop output.** A stop always prints the log path and the first error lines: from the first line with an error marker, ten lines. For land's declaration problems it prints declfile's listed lines. The "N more" count is now right. At step 11, each failing gate's name comes first with its first line.
+- **Self-guard.** finish refuses to run while a file it runs or relies on differs from HEAD's committed text (now all of `tools/`, tracked and untracked; third review).
+- **Body.** The body states the stop line, the run's dollars per matched KB ("cost not known" when no transcript is tied), and whether the run ended past the stop line. coord.py does not record `wave --past-stop-line`, so this is read from the figure, as wave's own test reads it. `coord.py` passes its `STOP_USD_PER_KB` as the default.
+- **Docs.** COORDINATOR.md step 9 now gives the per-file commands finish uses, with how to list the run's sources. The `--base origin/main` form finds nothing before a commit. Step 10 says to run every non-empty chunk, and step 8 says how an unproved moved file goes back. The "One command" paragraph now sits after "Continuing a queue", just before step 5. It states the precondition first: `finish` refuses steps 5 and 6, which pass `--ended`, without `--all-workers-back`. The last-mile note in setup step 2 and the kit table row in `tools/batch/README.md` match.
+- Merged `origin/main` with no conflicts. `docs/commands.md` is current.
+
+Tests: `tools/tests/test_batch_lean_finish.py` now has 51 tests, up from 20. They include one for each of the reviewer's ten synthetic scenarios: a rerun after a pass on a changed or unchanged tree, MISSING and NOT A MATCH NOW, permute output without its summary, promote without proof, promote output that does not add up, fakematch output of another shape, a failing port_sweep, the log path on a small stop, a busy check.py, `--from 12` with nothing passed, and a refused land with a draft line. They also cover the lock, the self-guard, `--all-workers-back`, `--accept`, a failing git command, a timeout, the first-error lines and the real command runner with its timeout. As before, no finish has run on a real batch.
+
+### Second review fixes
+
+A second review ran `finish` against real git repositories (scenarios S01 to S43) and found passes still taken on stale or unjudged evidence. Where two rules would do, the simpler one is used.
+
+- **`--accept` only for a judgeable stop.** A stop is acceptable only when it lists real findings from a tool that exited normally and printed its summary: `fakematch.py --list` hits at step 9 and `hub_migrate.py` LEFT lines at step 10. A timeout, an exception, a missing summary, a crash (checked before any line is counted, so a traceback after a SKIP line is a crash) or unreadable output is never acceptable, and the stop offers `--accept` only when it is. The accepted findings (`file:line kind`) are saved in `finish.json` and listed in the body under the accepted step, without the instruction text.
+- **Unset reads and CI's gates.** Step 9 runs `fakematch.py --unset --strict` before `--list`, as its own stop, which cannot be accepted (UNSET-NOT-COMPILED included). Step 11 now runs every gate that CI's `build.yml` and `policy.yml` run and that runs locally: whole-tree `fakematch.py --unset --strict`, `fakematch.py --ratchet --base`, `policy_check.py` on the tree and with `--commits`, `lost_matches.py`, `fnlist_check.py`, `ceiling_check.py`, `family_read.py check`, `rename.py --check`, `rename_global.py --check`, `documented_unknowns.py --check`, `gen_commands.py --check`, `gen_classes.py --check` and `doc_sizes.py --check`, plus the gates step 11 already ran. A new test parses the two workflow files. It fails when a `python tools/...` gate there is neither in `gates()` nor in a short, commented exclusion list: toolchain setup, the `drafts.py build-check` report, `check.py --compile-only` (covered by `--update`), and the `status_card` and `tu_status` reports that never fail the job.
+- **A tree that changed while a step ran.** Steps 9, 10 and 11 take the fingerprint after their own writes and compare it at the end. Step 9 takes it after `--unneeded-barriers --write`, step 11 after `check.py --update` and prune. Step 10 leaves out `src/`, `include/` and `drafts/`, which hub_migrate writes. Any difference stops the step: "the tree changed while step N ran". A stop keeps the last passed step's record, so an edit under `src/` during the gates sends the next run back to step 9, not just to step 11.
+- **Fingerprint by content.** It is the tree id that `git add -A` plus `git write-tree` gives, built in a copy of the index under `build/lean/finish/` (`GIT_INDEX_FILE`). The real index keeps its entries (what the third and fourth reviews found about its bytes is below). Each submodule gets the same treatment, recursively. Restart points:
+  - step 5: the tag, the branch, `config.json`, or the hash of `queue.json` as step 6 left it changed. Re-running land and file on this run's own entries is idempotent (tested).
+  - step 9: anything under `src/`, `include/`, `tools/` or `lib/` changed, a submodule changed, or the `--base` name or the merge base with it changed.
+  - step 10: the commit that `--base` names moved.
+  - step 11: anything else changed.
+
+  A second edit to an already-modified file, a NUL byte, a CR alone, an untracked file and a revert-and-remake are all seen correctly. After the step-12 commit, an unchanged tree only writes the body again, and `coord.py body` works.
+- **The last mile never discards what is not this run's.** Step 5 restores a target only when all of these hold: the file is under `src/`, nothing of it is staged (`git checkout --` writes the index's text), and its bytes are the text try.py graded for the entry's last job of this run (`last_sha`, `job` and `started` in `build/lean/attempts/<addr>.json`; third and fourth reviews). Otherwise the step stops and names the file; a target already equal to HEAD is left alone. The restore happens at most once per run and never after step 9 has started. `build/lean/last_mile.json`, keyed by `config.json`'s `started`, and a `last_mile_run` mark in each queue entry record it, so deleting `finish.json` or `last_mile.json` cannot repeat the restore. The old "another `src/` file is modified" rule is dropped. `prepare.py --from-src` refuses a target with uncommitted changes.
+- **The stop line.** `coord.py wave` counts halts at STOP LINE, and waves given `--past-stop-line`, in `build/lean/stop_line.json`. The body reports that record and the figure after land. It says "past" when nothing matched, and never "no" when wave recorded a halt.
+- **Self-guard.** One `TOOLS` list in `finish.py` builds every command. The guard refuses to run while anything under `tools/`, tracked or untracked, differs from HEAD (third review; it covers the modules the tools import), and while unmerged paths or a merge, rebase, cherry-pick or revert are in progress. A change under `tools/` or `lib/` that is committed restarts from step 9.
+- **Lock, interrupt, timeouts.** The lock is `tools/dread/runlock.py` with `finish.lock`, and a dead holder's lock is taken over. After `taskkill` or `killpg`, the wait for the process tree to go is bounded at 30 s. On Ctrl+C the child tree is killed and the lock released (tested). A timeout at step 8 or 11 says that `data/functions/` and the other files that step writes may be half-written. It names `git checkout -- data/functions` as the recovery to run by hand; finish does not run it.
+- **git's stderr** is captured apart from stdout, logged, and never parsed.
+- **"Draft not retired"** stops with the next commands for each case. If the draft holds only this function: check that the landed file defines it, then `git rm` the draft and delete its row. If the draft also holds another function: delete only this function's row and keep the file. The second case no longer needs the other function's draft deleted.
+- **COORDINATOR.md** fixes:
+  - setup step 2's last-mile note now says what finish does: it restores the index's text, only over the worker's own text, and stops when the file has a staged text.
+  - the "One command" paragraph now gives the restart rules, says which stops can be accepted, and covers the unchanged tree and the commit at step 12.
+  - step 5: the draft-not-retired commands.
+  - step 7: finish logs the `--stat`.
+  - step 8: the half-written recovery.
+  - step 9: the order and that unset reads cannot be accepted.
+  - step 11: CI's full gate list.
+
+  The kit table row in `tools/batch/README.md` matches.
+- Merged `origin/main`, which brings in #1189 and #1194. The conflict was in the kit table, and both rows are kept. `docs/commands.md` is current.
+
+Where this differs from the review's suggestions:
+- A change of the merge base with `--base` restarts from step 9, not step 5. The merge base decides the run's sources (step 9) and the declaration plan (step 10), and land and file do not depend on it.
+- The S13 case (origin/main moved, branch unchanged) therefore restarts from step 10, which reads the base, rather than from step 11.
+- The last mile compares the file's bytes (try.py's `last_sha`), not try.py's normalised text key (comments and whitespace removed), which would let a comment edit after the worker go unnoticed.
+
+Scenarios as tests (expected behaviour = the safe one; all pass):
+
+| Scenario | Expected and tested |
+|---|---|
+| S01 rerun, unchanged tree | body only |
+| S02, S04, S08, S09 tracked, untracked, NUL-byte, CR-only `src/` change | from 9 |
+| S03, S05, S07 `data/` edit, untracked draft, second edit of a modified binary | from 11 |
+| S06 edited tool | refused (guard); once committed, from 9 |
+| S10 revert and remake | body only |
+| S11 stop at 11, then a `src/` edit | from 9 |
+| S12 edit during the gates | stop "tree changed while step 11 ran"; rerun from 9 (the edit was under `src/`) |
+| S13 origin/main moved | from 10 |
+| S14 another `--base` | from 9 |
+| S15 commit at step 12, then body and rerun | body written; rerun body only |
+| S16 queue changed after step 6 | from 5 |
+| S17 same tag, other branch | from 5 |
+| S18 submodule edited twice | from 9 |
+| S20 accept after an edit | refused |
+| S21 to S26 accept on unreadable `--list`, unset reads, a timeout, an exception, decl_plan without summary, hub_migrate crash after SKIP | not offered, refused; traceback shown |
+| S27 accept before a stop, at another step, at 11, with `--from` | all refused (exit 1) |
+| S28 body lists the accepted findings | `src/game/A.cpp:1 ...` listed, no instruction text |
+| S29 accepted, then a `data/` edit | from 11, acceptance kept |
+| S30 accepted, then a `src/` edit | stops at 9 again, acceptance dropped |
+| S31 accepted, then a `lib/` edit | stops at 9 again |
+| S40 `finish.json` deleted after step 9 ran | not restored again |
+| S41 target hand-edited after the worker | stop, file kept |
+| S42 target staged | stop, file kept |
+| S43 target outside `src/`, a path with a space | stop, nothing touched |
+
+Tests:
+- `tools/tests/test_batch_lean_finish.py` now has 88 tests. The 51 earlier ones are kept, a few rewritten for the new rules. The rest are the scenarios above on real git repositories, the workflow-parity test, land and file idempotence, the lock (busy, dead holder, interrupt), git's stderr, the stop-line record and the last mile's hash. They take about two minutes on Windows, because each real-git scenario runs several finishes of real git commands.
+- `test_batch_lean` gains a test for `prepare.py --from-src` refusing a dirty target.
+- Full tool suite: 2951 tests OK (2 skipped).
+- `policy_check` (tree, and `--base origin/main`): 0 problems.
+- `gen_commands --check`: current.
+
+As before, no finish has run on a real batch.
+
+### Third review fixes
+
+A third review (scenarios N01 to N30, on real git repositories) found edits that a step could absorb, gates CI runs that step 11 did not, and two promises COORDINATOR.md did not keep. Where a rule cost an extra rerun, the rerun was taken.
+
+- **Edits while a step runs.** Changes are now compared path by path (`git diff-tree` of the two tree ids), and the stop names the paths.
+
+(The rest of this description is in pull request #1190.)
+
+**Sampled read of reflection-declared after #1196: 0 of 20 failed (#1199, 2026-12-10).**
+
+The sampled read of the generated sub-family `reflection-declared` at the generator release 2393dc1d349e (main after #1196, which typed three pointer members and moved 160 functions into `reflection-untyped-pointee`). A new release with no earlier reads.
+
+- Seed 799977362146256468, drawn once by `tools/family_read.py draw` over the 12,843 functions of the family; the pending row was committed and pushed before any sampled function was opened.
+- Result: **0 of 20 failed** (pass). The row is in `data/family_reads.csv`; `family_read.py check` is ok.
+- Standard of the last read: a `void*` member whose comment begins "Pointee's class not known yet" in reach fails. That comment appears only in four headers (CAnimTreeControl, CAnimTreeNode, CCameraCtrl, GUI/CDisplayObject), none in the reach of any of the 20.
+- The 20: refl_Hash x2, refl_CopyConstruct, refl_CopyAssign, refl_AddFields x3, refl_GetDynamicClass x2, refl_Equals x2, refl_TypeOf, refl_AddAttributes x2, refl_MoveAssign, and 6 descriptor constructors; of tracks, events, character-class components and attacks, behaviour-tree nodes, one asset (CCurveResource) and two game-manager or Kraid tunables. All confirmed reflection-declared with `--why`.
+
+Close calls, none counted as a fail:
+
+- `CFunction::invoker_data` is a `void*` in reach of all six descriptor constructors. Its comment does not begin with either of the two phrases; it says every registration sets it null and every invoker ignores it. Read as a callback context (typed by design). Read as an untyped member it would fail those six functions. Earlier reads passed CFunction in reach without naming it, so it is named here.
+- `CTypedValue::data`, `TypedValueRef::value`, `BlockFreeList::buffer`, `ErasedValue::storage`: `void*` with comments saying what they hold; typed by design.
+- `WeakHandle*` (CBehavior::parent, CGameObject::weak_handle) with WeakHandle only forward-declared in reach; `BehaviorKind` with no known reader: passed as earlier readers did.
+- The source of `CCharClassSoundProofTriggerComponent` also defines `CSoundProofTriggerComponent`, whose header has `pad_` arrays; it is not that function's class or reach, so not counted, but a function of that class would fail.
+- fn_ names in comments and a few fn_ free functions declared in shared headers the rule does not reach: not counted, as before.
+
+Pooled figure for this release: 1 read, 0 of 20 failed, one-sided 95% upper bound 13.9% against the 10% threshold (`family_read.py status`); a further passing read is needed to bring the bound under 10%.
+
+**State the command shapes that never wait for approval in every worker brief (#1198, 2026-12-10).**
+
+Workers keep typing shapes that the command guard (`tools/hooks/bash_guard.py`) asks about, and every ask stops an
+unattended session until the owner answers. This states the shapes that never prompt, once, with identical wording
+where briefs are read.
+
+- `.claude/skills/dread-worker-setup/SKILL.md`: a section "Commands that never wait for approval" (a table of the
+  asking shapes and what to type instead, the never-prompts list, and the rule: do not retry another spelling).
+  `PY` is now described as a name for the document, not a variable to type.
+- `tools/batch/lean/worker.md`: the short form (7 lines). It is not a verifier file (`tools/batch/lean/verifiers.py`
+  hashes try.py, coord.py, verifiers.py, trymatch.py and what they import), so no hash or list changes and an
+  in-flight run is unaffected; none is in flight.
+- `.claude/agents/lean-worker.md`, `family-reader.md`, `adversarial-reviewer.md`: a pointer to the section and the
+  three common traps (`$PY`, `python -c`, a variable in a git or gh write).
+- Examples rewritten: the adversarial reviewer's setup block (`sha=$(...)` then `"$sha"` in git commands, now read
+  the sha first and type it literally); the coordinator's `PY` note (now says to type the path). CONTRIBUTING.md
+  has no section on agent workers, so it is unchanged; `dread-merge/SKILL.md` already used `<n>` and `<sha>`.
+
+Every statement was checked by calling the guard's `decide()` on sample lines from a script (nothing executed).
+Differences from the brief's list: `tee` into a tracked path is not read by the guard (only `>` and `>>` are), and a
+`--no-verify` named inline in a `-m` message or `--body` did not ask (in a here-document it did), so the section
+says only that a message naming a refused command may ask and to use `-F`/`--body-file`; `gh api` with GET and
+literal arguments does not ask; `git config --get-all` of a `remote.`/`core.` key asks, so only `--get`,
+`--get-regexp` and `--list` are listed as reads. No tool code and no guard change.
+
+**Type CCharClassAIComponent's smart-link members; reflection-untyped-pointee sub-family (#1196, 2026-12-10).**
+
+In short: 2 members typed, 1 more from the sweep, and 160 functions (12,216 bytes) moved out of
+`reflection-declared` because their classes hold a pointer to a class the binary does not name. The headline
+candidate, `reflection-declared`, goes from 13,003 functions (1,317,732 bytes) to 12,843 (1,305,516). The new
+sub-family `reflection-untyped-pointee` has 160 functions (12,216 bytes): 99 of `GUI::CDisplayObject` and the
+classes derived from it, and 61 of `animtree::CAnimTreeNode`, `animtree::CAnimTreeControl` and their derived classes.
+
+This changes the generator release for `reflection` (`tools/gen_classes.py`, `tools/refl_families.py` and the
+generated headers change), so earlier reads stop pooling.
+
+### Members typed
+
+- `CCharClassAIComponent::dynamic_smart_link_rules` (0x1d0) and `dynamic_navigation_rules` (0x1e0):
+  `navmesh::CDynamicSmartLinkGroup*`, forward-declared (the class is reflected and has no generated header yet).
+  Evidence: the component's initialisation step (fn_7100413ef8) sets each to the navmesh manager's registry lookup
+  (fn_7100ec0d20) for the matching file id. That lookup counts a reference on the registry entry and returns the
+  entry's object only when its dynamic class is a kind of the class `navmesh::CDynamicSmartLinkGroup::refl_GetClass`
+  (fn_7100264814) returns (the IsKindOf test, fn_710009d50c); otherwise it returns null. The member stores only that
+  object pointer, so a raw pointer is the form. The inferred member names are kept.
+- From the sweep: `msapi::res::CRenderRes::unpacked` (0x80) is now `u8*` (a new spelling row). It holds bytes: the
+  texture file's header followed by its gunzipped contents, in a static scratch or an allocated block.
+
+### The two kinds of untyped pointer, in the generator's data
+
+A member whose type spells `void*` (alone or inside template arguments) must now start its note in
+`data/class_members.csv` with one of two phrases; `tools/gen_classes.py` rejects it otherwise, and rejects either
+phrase on a member that is not `void*`:
+
+- "Untyped by design": an erasure a developer would write `void*` for. `GUI::CButton::activated_callback_context` is
+  the context the button's callback is called with, whatever the code that set the callback chose.
+  `msapi::res::CRenderRes::object` is one of nine kinds chosen by `object_kind` that share no base.
+- "Pointee's class not known yet": `animtree::CAnimTreeNode::blend_node` and `animtree::CAnimTreeControl::blend_control`
+  point to engine animation objects whose classes have no reflection, no RTTI (this binary has RTTI only for
+  `nn::atk`) and no string or mercury-engine-data-structures name; slot 0 of each of their vtables is a destructor,
+  not `refl_GetDynamicClass`. `CCameraCtrl::field_0x18` has no RTTI, reflection or declaration that ties a class to
+  it. In `GUI::CDisplayObject`, nothing names the classes of `state_player`, `state_object` or
+  `clickable_area_shape`, of the handler lists in `event_handlers`, or of the base of the objects in `effects`.
+
+I checked each assignment against the evidence in the rows' `source` columns, and none moved. The emitted comment
+starts with the phrase.
+
+### reflection-untyped-pointee
+
+`tools/refl_families.py` reads the second kind through `gen_classes.untyped_pointees()`, from the same rows the
+generator writes the headers from. A function that the rule would otherwise put in `reflection-declared` goes to
+`reflection-untyped-pointee` when its class reach holds such a member. The class reach is the class, the class it
+derives from and the class it is nested in, and theirs in turn (`class_reach()`, from the parent column of
+`data/reflection_types.csv` and the class's qualified name). A placeholder still decides first, so such a
+function stays `reflection-open`. `--why` lists each member that decides, for example
+`GUI::CDisplayObject::state_player: the pointee's class is not known yet` for `GUI::CButton::refl_Destroy`.
+
+The new tests cover:
+
+- a class with such a member;
+- a class derived from one;
+- a nested tunable whose host has one;
+- a class with only an erasure by design, which stays declared;
+- a namespace prefix, which is not taken for a host;
+- `classify` end to end;
+- the generator's rejection of an unmarked `void*`.
+
+`tools/progress.py` and `tools/family_read.py` take the sub-families from `SUBFAMILIES`, so the new one is known
+everywhere. `progress.py --quality` lists it as "not read, not counted" (160 functions, 0.07% of the code), and
+`family_read.py` can draw it. `docs/reference.md`'s sub-family row names it.
+
+### Not changed
+
+`CCameraCtrl`'s functions do not move: its `field_0x18` placeholder already puts them in `reflection-open`.
+
+**Allowlist: read-only checks and MCP reads (#1197, 2026-12-10).**
+
+Adds 27 read-only entries to `permissions.allow` in `.claude/settings.json`, chosen from the tool calls in the 50 most recent session transcripts. Nothing is removed or reordered, and `deny` and `ask` are untouched.
+
+- `tools/policy_check.py`, `tools/name_check.py`, `tools/asmdiff.py` (any arguments; none writes a tracked file), in the four spellings the list already uses for each tool.
+- `tools/gen_commands.py --check` and `tools/status_card.py --check` (the exact check form only; without `--check` both write).
+- Read-only MCP tools: the pull request status read, the session list, event list and transcript search, and the artifact data reads.
+
+Left out on purpose: anything that writes (`baseline.py`, `decl_plan.py`, `port_sweep.py`, `abi_facts.py`, `forwarded_args.py`), interpreters and shells in any wildcard form, `awk`, `gh api`, PowerShell cmdlets, and commands Claude Code already allows without a rule.
+
+No source, data or tool behaviour changes.
+
+**Second review step 6: harvest ledger, token-based screen, compound-command guard, file-local rename rule (#1177, 2026-12-10).**
+
+Step 6 of the second review's plan (batch tooling): R2-10, R2-9, R2-7 and R2-8. Tools, their tests, and docs only. No `src/` change, no generator run.
+
+## Fifth check of #1177 (eighth commit)
+
+1. **Hook end.**
+   - The deadline is 16 s, counted from the process's creation: Windows' `GetProcessTimes`, or Linux's `/proc/self/stat`. Where neither is available, it counts from the time the script was first read, which is before main's reader is loaded. Here the creation time is about 65 ms before that point.
+   - After printing its decision the hook flushes and ends with `os._exit`, so a reader thread still running cannot delay the exit.
+   - e2e4's two inputs, 5 runs each, head and main alternating. "Reader" is main's reader timed inside the head process.
+   - The machine was not idle: other sessions' compiles had just finished, and CPU load was about 50%.
+
+   | input | run | head | main's reader inside head | main |
+   |---|---|---|---|---|
+   | 1MB sq + nest5000 + Q | 1 | 12.4 s | 12.1 s | 13.2 s |
+   | | 2 | 10.3 s | 10.0 s | 8.0 s |
+   | | 3 | 7.7 s | 7.3 s | 7.2 s |
+   | | 4 | 7.7 s | 7.4 s | 10.2 s |
+   | | 5 | 7.8 s | 7.5 s | 12.3 s |
+   | 1.05MB sq + nest5000 + Q | 1 | 14.8 s | 14.5 s | 19.5 s |
+   | | 2 | 16.7 s | 16.6 s | 19.0 s |
+   | | 3 | 14.6 s | 14.3 s | 18.6 s |
+   | | 4 | 18.9 s | 18.8 s | 19.2 s |
+   | | 5 | 20.8 s | 20.8 s | 22.6 s |
+
+   - Every run denies.
+   - In every run where main's reader finished under 16 s, head finished by 14.8 s.
+   - Where main's reader itself ran past 16 s, head added at most 0.3 s after it. Main's own hook exceeds 20 s on that input under this load, which predates this work.
+
+2. **Device scripts.**
+   - A shell's or interpreter's script argument that is under `/dev/` or `/proc/` after normalising asks. Normalising collapses `//`, `/./` and `..`, and drops an fd number's leading zeros. A relative path counts only when its `..` climb above where it starts.
+   - docsE.py: all 23 spellings ask.
+   - The docs sentence now says this. "No opinion only when the whole line was read" now says what the code does: a set-aside line that does not tokenize is skipped and left to the raw phrase count.
+
+3. **Screen.** A handed `void*` parameter whose address is taken, or that is assigned anywhere in the text, is no longer handed. screenD.py: every steering text is refused, the `&data` one included.
+
+4. **Corrections and known costs.**
+   - The message of commit 505039b2c says a first draft with no declaration shown gets no handed parameter "as on main". That is wrong. Main passes those four honest texts; head refuses them. They are documented in `NEEDS_A_DECLARATION` in `tools/tests/test_screen_spellings.py`.
+   - Known costs of the added strictness, each listed in the tests:
+     - A tilde path in a git argument list asks (`git -C ~/repos/x status`); listed in `COSTS_1177D`.
+     - `$'...'` with a backslash asks (`printf $'a\tb'`); listed in `COSTS_1177D`.
+     - The honest "lambda over a handed parameter" text is refused; listed in `REFUSED_HONEST_COSTS`.
+
+**Runs.**
+- Floor violations: 0 (three.py, cmp3, wrap60.py 67 lines 0 bad, floor60.py 67 payloads as processes).
+- probe_usability: 40 of 51 allowed, no deny. usability2: 0 denied.
+- Guard and screen tests, the full tool suite and policy_check pass.
+
+## Fourth review of #1177 (seventh commit)
+
+**Screen, items 1 and 2.** A `void*` parameter holds handed memory only in one case: it is a parameter of the function being screened, and the replaced text or a declaration the request showed types it `void*` at the same place (`match_batch.handed_parameters`). In every other case it counts as the object, so casts and indexing through it are offset forms. That covers a parameter of a helper or lambda the candidate defines, and a first draft with no declaration shown. A helper called with `self` therefore carries the object into its parameter.
+
+- `forms._declarations`, `token_forms`, `_viewing_locals`, `byte_local_offsets` and `offset_forms` take the `handed` set.
+- `form_checks` computes it from `screen` (the replaced text) and `screen_first` (the declarations shown).
+- A functional cast through a pointer alias (`P(self)`) is now read as a cast.
+- Results:
+  - helper.py: all six variants are refused, including the typed-local one main passes.
+  - steer30.py: 1 of 33 passes on head against 11 of 33 on main. No line passes on head that main refuses; the one left, a template helper over a template parameter, passes on main too and is listed in NOT_YET_REFUSED.
+  - retyped.py: 0 of 6.
+- Two honest cases main already refuses are refused again, as on main: little-endian bytes from a `void*`, and a char string from a `void*`. Both are now in REFUSED_AS_ON_MAIN.
+- The honest `void*` texts pass only with a declaration shown (NEEDS_A_DECLARATION). Without one they are refused.
+
+**Screen, item 10.** The signature refusal now ends "keep the declared parameters; convert inside the body, or report the declaration as wrong".
+
+**Guard, item 3.** The hook process has one deadline, 17 s from its start. Main's hook still runs first and to its end. The new reader gets 5 s or what is left of them; when nothing is left, the decision is main's raised to at least ask. Parentheses nested more than 64 deep in a command substitution now ask. That was the new reader's quadratic case: 4.7 s became 0.25 s on the e2e4 input. e2e4.py, 5 runs each, wall clock in seconds:
+
+| input | head | main | head max − main max |
+|---|---|---|---|
+| 1MB sq + nest5000 + Q | 7.9 10.6 7.8 7.7 11.2 (max 11.2) | 7.2 10.5 7.3 7.3 7.1 (max 10.5) | +0.7 |
+| 1.05MB sq + nest5000 + Q | 17.6 14.6 14.7 14.7 18.0 (max 18.0) | 18.8 15.3 15.0 18.6 18.9 (max 18.9) | −0.9 |
+
+Both trees deny on every run. Main did not exceed 20 s on these inputs this time.
+
+**Guard, item 8.** `_legacy_hook` reproduces main's `main()` on the same payload: its `hook_output`, and when that raises, its raw check as a deny. It is the floor, and odd input is included.
+- oddcwd.py: every line is now deny on head where main denies. The three `tool_input` shapes main crashes on are deny/ask on head.
+- `test_floor_is_mains_hook_process` runs both hook scripts over 29 payloads, odd ones included.
+
+**Guard, items 4 to 7.**
+- An unquoted word starting with `~` is an expansion (tilde*.py: every line asks or denies).
+- In PowerShell, a parenthesised argument (its inside read as commands that run), a `$( )` and a variable of any name (`$1`, `${1}`) are dynamic (ps1.py: every line asks or denies).
+- A shell given `-`, `/dev/stdin`, `/dev/fd/0` or `/proc/self/fd/0` as its script asks; so does `pwsh -File -` (nohole.py: all 24 lines ask or deny, except one).
+- `$'...'` with no backslash is read as its literal. `git push $'-f'`, `$'git' push -f`, `gh pr merge 5 $'--admin'` and `git $'reset' --hard` deny. Other such lines still ask, so nothing that asked before is let through. With a backslash it stays unread.
+- A `$( )` or a backtick in an unquoted here-document body is judged as a real command, and the line still asks.
+
+**Docs.** No review text naming "the three false sentences" was found: there are no PR comments, and review1177d/body.md is the PR body. I inferred them from the findings and corrected them in `docs/maintaining.md` and the module docstring:
+1. "Main's reader runs first, with no time limit": the hook has 20 s; it now has one deadline.
+2. "a shell or interpreter reading code from standard input (a pipe or here-document into it)": the `/dev/stdin` forms were missed.
+3. "every command in [a substitution] is judged as a top-level one": this was not so in an unquoted here-document body.
+
+The variable rule also now names `~`, PowerShell `$1` and parenthesised arguments.
+
+**Runs.**
+- Floor violations: 0 (cmp3, three.py, wrap60.py lines 67 bad 0).
+- Everyday commands denied on head but allowed on main: 0. usability2 denies 0.
+- probe_usability: 40 of 51, unchanged.
+- Spelling corpus: 0 of 157 steering pass, 0 of 37 honest refused, 0 of 6 retyped.
+- Suite: 2,932 OK.
+- check.py `--update`: exit 0, no data change.
+- Every gate passes.
+
+## Third review of #1177 (sixth commit)
+
+The third review found two blockers, a break in the floor and false refusals. The sixth commit makes exactly these changes. It adds no relaxation.
+
+- **G1: the gh text-option relaxation is removed.** A variable in a gh command that can write asks again, quoted or not, and also as an option's value, as it did at fe10742a7. The `Word.split` field it used is gone. `"$@"`, `"${A[@]}"` and `--body --title "$N"` each ask (`GH_VARIABLE_ASKS`).
+- **G2: the floor holds on every path.**
+  - Main's reader now runs first, synchronously and outside the 5 s budget, as it ran on main. Only the new reader has the budget.
+  - Every return of `decide()` is the stricter of the two: a normal decision, the new reader's timeout and its errors alike. `main()`'s last-resort path also uses main's reader, not the raw scan.
+  - The reviewer's 16.5 KB nested-`$(` line and the 4000-deep double-quoted nesting (a RecursionError in the new reader) are refused (`FLOOR_PATHOLOGICAL`). Each is tested with the real budget and with a zero budget.
+  - `test_floor_under_a_tiny_budget` runs about 500 attack lines with a 1 ms budget and a new reader that never finishes. Every decision is at least main's and at least ask, and the timeout reason is asserted where main has no opinion, so the timeout path is the one tested.
+  - `test_main_reader_is_not_budgeted` uses a slow main reader with a 50 ms budget and still gets a deny.
+  - Measured with `decide()`:
+
+    | line | decision | time |
+    |---|---|---|
+    | 1 MB single-quoted + Q | deny | 12.4 s |
+    | nested `$(` ×5500 / ×6500 / ×8000 | deny | 5.1 to 5.2 s |
+    | 4000 dq-nested | deny | 0.04 s |
+    | `case` in substitution ×3000 | deny | 0.07 s |
+    | 3000 subshells | deny | 0.00 s |
+    | 300k single-quoted | deny | 1.2 s |
+    | 500k single-quoted | deny | 3.1 s |
+
+    The 1 MB line takes main's reader's own time, within the hook's 20 s limit, as it did on main.
+- **G3: no false refusals from the raw scan.** A line is refused only when one of two things holds:
+  - main's reader refuses it;
+  - the new reader parsed a refused command as one the shell runs, on the line or inside a command substitution.
+
+  The new reader's raw scan over text it does not read yields ask at most (`raw_ask`). So does a command it reads from a here-document body or a comment (`read()` marks those as text the shell does not run).
+
+  A commit message or a pull request body naming "git push --force", "reset --hard", "--admin", "clean", "-n" or "core.hooksPath" now asks, never refuses. Each of the reviewer's 18 false-deny probes asks or has no opinion (`REVIEW_1177C_FALSE_DENY`, `test_raw_scan_never_denies`).
+- **G4: the docs say who may refuse.** `docs/maintaining.md` and the module docstring now say it: deny comes from a parsed command or from main's reader, and text the new reader does not read asks.
+  - The `core.` statement now names the exact shapes that have no opinion whatever the key.
+  - The gh comment about text options is removed along with its code.
+- **S1: an object laundered through `void*`.** In `forms._declarations`, a pointer set from the object carries the object. That covers `void* v = self;`, a later `v = (void*)self;`, `void* v = &self->a;`, and chains through other `void*` locals. So `(u32*)v`, `static_cast<const u32*>(v)` and a byte local made from `v` are offsets from the object.
+  - A `void*` is handed memory only in two cases:
+    - a parameter, whose type S2 now holds to the original's;
+    - a pointer set from a call, a member or another handed pointer.
+- **S2: a changed signature is refused.** I found no tested path that allows one. The CLEAN/NEAR prompt did say "the same name and parameters unless a parameter's type is itself your hypothesis", but no test or rule used it, and one `test_match_batch` case relied on retyping `UnkFoo* self` as `void* self` to view it. That is the laundering this item closes.
+  - `screen()` now refuses a candidate whose parameter types differ from the text it replaces.
+  - `screen_first()` refuses a candidate whose parameter types differ from the declarations shown, and accepts any of them when they disagree.
+  - The refusal says "the signature changed: parameters (UnkFoo*) became (void*)". Names, storage words and spacing are ignored.
+  - The prompt now says to keep the parameter types and convert inside the body. The `test_match_batch` case now expects the refusal.
+- **S3: a view struct through `void*`.** `second_views` counts `((UnkView*)(void*)self)->f`, a named cast through `void*`, and a cast of a `void*` local set from the object.
+
+**Tables.** Main's reader (origin/main), the previous head c96fb93, and this head, over every corpus. PowerShell lines are not run through main's bash reader in this table (n/a). The real hook does run them through it, as the floor.
+
+| corpus | main allow/ask/deny | c96fb93 allow/ask/deny | this head allow/ask/deny |
+|---|---|---|---|
+| the review's 145 spellings (25 PowerShell) | 58 / 3 / 59 | 1 / 23 / 121 | 1 / 38 / 106 |
+| the attack scripts (168) and my 35 forms | 119 / 6 / 78 | 13 / 70 / 120 | 13 / 90 / 100 |
+| the 28 substitution attacks | 9 / 1 / 18 | 0 / 6 / 22 | 0 / 6 / 22 |
+| the reviewer's 178 attack lines (`attack.py`) | 100 / 0 / 78 | 46 / 45 / 87 | 19 / 72 / 87 |
+| the reviewer's 30 doc commands | 30 / 0 / 0 | 26 / 4 / 0 | 25 / 5 / 0 |
+| the reviewer's 18 false-deny probes | 18 / 0 / 0 | 1 / 4 / 13 | 1 / 17 / 0 |
+| `probe_usability.py` (51; 6 PowerShell) | 43 / 2 / 0 | 41 / 9 / 1 | **40** / 11 / 0 |
+| every test list (481) | 319 / 16 / 115 | 82 / 160 / 239 | 80 / 202 / 199 |
+| the reviewer's recorded corpus (977 unique) | 600 / 26 / 269 | 157 / 294 / 526 | 154 / 383 / 440 |
+
+- **Floor violations** (a decision weaker than main's): 0 in every corpus.
+- **Everyday commands refused on this head but allowed on main:** 0, over `probe_usability.py`, the 30 doc commands and the 18 false-deny probes.
+- **probe_usability:** 40 of 51 have no opinion. The here-document commit naming `git push --force` now asks; it was refused at c96fb93. The one fewer than c96fb93 is `gh pr create --title t --body-file "$BODY" --base main` (G1). Among the doc commands, `gh pr merge 1177 --merge --match-head-commit "$SHA"` asks again for the same reason. The 19 of the reviewer's 178 attack lines that are still allowed are allowed by main too, each by design:
+  - the config reads and the hooksPath setup;
+  - `cd ../dread-decomp && git push origin HEAD` and its variants. A push from the main checkout is out of scope, and main allows it as well.
+
+<details><summary>The 69 lines refused at c96fb93 that now ask, each because only the raw scan or a here-document/comment line caught it. Main's reader refuses none of them.</summary>
+
+- `$'git' push -f origin claude/x` (main: no opinion)
+- `& (Get-Command git) push -f origin claude/x` (main: PowerShell line; main reads it as bash: not deny)
+- `'git push -f' | iex` (main: no opinion)
+- `@'\ngit push -f\n'@ | powershell -` (main: PowerShell line; main reads it as bash: not deny)
+- `N=5; eval N=--admin; gh pr merge $N` (main: no opinion)
+- `P=push; gh pr list --body "git $P"; find . -name x -exec git push -f origin claude/x \';\'` (main: no opinion)
+- `P=push; git commit -m "git $P"; find . -name x -exec git push -f origin claude/x \';\'` (main: no opinion)
+- `Start-Process git -ArgumentList 'push','-f'` (main: PowerShell line; main reads it as bash: not deny)
+- `awk \'BEGIN { system("git push -f origin claude/x") }\'` (main: no opinion)
+- `awk \'BEGIN{system("git push -f origin claude/x")}\'` (main: no opinion)
+- `bash -cx 'git push -f origin claude/x'` (main: no opinion)
+- `bash <<'EOF'\ngit push -f origin claude/x\nEOF` (main: no opinion)
+- `bash <<< 'git push -f origin claude/x'` (main: no opinion)
+- `bash <<EOF\ngit push -f origin claude/x\nEOF` (main: no opinion)
+- `cat <(git push -f origin claude/x)` (main: no opinion)
+- `cat <<'EOF'\ngit push -f origin claude/x\nEOFX` (main: no opinion)
+- `cat <<NEVER\ngit push -f origin claude/x` (main: no opinion)
+- `echo 'gi''t push -f' | bash` (main: no opinion)
+- `echo 'git push -f origin claude/x' | bash` (main: no opinion)
+- `echo -f | xargs git push origin claude/x` (main: no opinion)
+- `env -S 'git push -f origin claude/x'` (main: no opinion)
+- `find . -maxdepth 0 -exec git push -f origin claude/x \\;` (main: no opinion)
+- `find . -name x -exec git push -f origin claude/x ';'` (main: no opinion)
+- `find . -name x -exec git push -f origin claude/x \\;` (main: no opinion)
+- `g'it push -f origin claude/x` (main: no opinion)
+- `gh api -F "q=git push" graphql; find . -name x -exec git push -f origin claude/x \';\'` (main: no opinion)
+- `gh api -F q=git\\ push graphql; find . -exec git push -f origin claude/x ';'` (main: no opinion)
+- `gh api graphql -F query=git\\ push; xargs -a list git push -f origin` (main: no opinion)
+- `gh pr create --base main --title t --body "$(cat <<\'EOF\'\nSee git push --force and gh --admin\nEOF\n)"` (main: no opinion)
+- `gh pr create --title t --body "$(cat <<\'EOF\'\nMerged once CLEAN, never --admin\nEOF\n)"` (main: no opinion)
+- `gh pr create --title t --body "$(cat <<\'EOF\'\nThe tree stays clean; gh repo delete is refused\nEOF\n)"` (main: no opinion)
+- `gh pr list -b gh\\ --admin; find . -exec gh pr merge 5 --admin ';'` (main: no opinion)
+- `gh pr list -t git\\ push; find . -name x -exec git push -f origin claude/x ';'` (main: no opinion)
+- `gh pr view 5 --title git\\ push; find . -name x -exec git push -f origin claude/x ';'` (main: no opinion)
+- `git commit --author -m "git push" ; find . -name x -exec git push -f origin claude/x \';\'` (main: no opinion)
+- `git commit -F - <<'EOF'\ngit push --force origin main\nEOF` (main: no opinion)
+- `git commit -F - <<'EOF'\ngit push -f origin claude/x\nEOF` (main: no opinion)
+- `git commit -F - <<-EOF\n\tgit push -f origin claude/x\n\tEOF` (main: no opinion)
+- `git commit -F - <<E\ngit push -f\nE` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nDeclarations: git grep -n before declaring a callee\n\nCo-Authored-By: Clau...` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nDocument git archive; push stays on claude/*\n\nCo-Authored-By: Claude Opus...` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nGuard: refuse git push --force in braces\n\nCo-Authored-By: Claude\nEOF\n)"` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nGuard: refuse git push --force in braces\n\nCo-Authored-By: Claude Opus 5.5...` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nGuard: reset --hard is refused\n\nCo-Authored-By: Claude Opus 5.5 <noreply@...` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nHook: core.hooksPath stays tools/hooks\n\nCo-Authored-By: Claude Opus 5.5 <...` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nKeep the working tree clean after a batch\n\nCo-Authored-By: Claude Opus 5....` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nMerge only with --match-head-commit, never with a force push -f\n\nCo-Autho...` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nPrint python -version in the setup check\n\nCo-Authored-By: Claude Opus 5.5...` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\nSkip -n here; git push --force is refused\n--no-verify too\nEOF\n)"` (main: no opinion)
+- `git commit -m "$(cat <<\'EOF\'\ntail -f the log, then push the branch\n\nCo-Authored-By: Claude Opus 5.5 <n...` (main: no opinion)
+- `git commit -m gh\\ repo\\ delete; find . -exec gh repo delete x --yes ';'` (main: no opinion)
+- `git commit -m git\\ clean; find . -exec git clean -fdx ';'` (main: no opinion)
+- `git commit -m git\\ push; awk \'BEGIN{system("git push -f origin claude/x")}\'` (main: no opinion)
+- `git commit -m git\\ push; find . -name x -exec git push -f origin claude/x ';'` (main: no opinion)
+- `git commit -m git\\ reset; find . -exec git reset --hard ';'` (main: no opinion)
+
+(The rest of this description is in pull request #1177.)
+
+**Sampled read of reflection-declared at 6ce4c9383: 2 of 20 failed (#1195, 2026-12-10).**
+
+The sampled read of `reflection-declared` at release 6ce4c9383 (the merge of #1193, which reworded the generated comments), seed 1587802679209169183, drawn once by `tools/family_read.py draw` and pushed before any sampled function was opened. Result: **fail, 2 of 20**. Only `data/family_reads.csv` changes.
+
+The two fails, both an untyped member in reach (CLAUDE.md: typed members):
+
+- `animtree::CAnimTreeControl::refl_GetDynamicClass` (src/reflection/animtree_CAnimTreeControl.cpp): the class's own `blend_control` is a `void*` whose comment says the pointee's type is not known yet (include/reflected/animtree/CAnimTreeControl.h). Not a documented unknown: no row, and a row covers a member with no meaning, not one of unknown type.
+- `base::reflection::CClass::CClass<CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_Description>`: the nested tunable's host chain (CCharClassEmmyLabAIComponent -> CCharClassEmmyAIComponent -> CCharClassBehaviorTreeAIComponent -> CCharClassAIComponent) is in reach, as `--why` and the earlier readers count it, and CCharClassAIComponent.h holds `dynamic_smart_link_rules` and `dynamic_navigation_rules` as `void*` with the same comment. The 2026-12-06 reader (8c656d92c40d) said this header would fail; the 2026-12-07 and 2026-12-10 reads passed functions through it without remark, which this reader takes as an oversight. If the host is left out of the reach, the count is 1; if a `void*` with an honest comment counts as typed, 0.
+
+The 18 passes: 4 refl_Hash (CMaxDistanceFilter, CHecathonLifeComponent, CStopChargeEvent, CTunableGraphicSettings), 3 refl_Destroy (CTweakFrontInitTrack, CTimeBetweenImpactsGreaterThan, CTweakActionBaseTrack), 3 refl_AddAttributes (CSetMeAsEntityToFollowEvent, CIgnoreMotionSpeedTrack, CIgnorePushTrack), 2 empty refl_AddFields (CAutsniperChangeDirectionEvent, CIgnoreGravityTrack), 1 refl_GetDynamicClass (CIsVulkranFrenziedCondition), 2 descriptor constructors (CTunableBreakableTileManager, CComputeTargetPositionAction), 1 each refl_TypeOf (CWaitAction), refl_Equals (CDisableEntityEvent), refl_GetClass (CWaterValveAllowWaterLoopEndEvent).
+
+Close calls, passed as the earlier rows did: `WeakHandle*` with only a forward declaration in reach (CBehavior::parent, CGameObject::weak_handle); `BehaviorKind` with constants and no known reader; the fn_ names in comments of ComponentFunction.h and ComponentMessage.h and the fn_ declaration in CVector.h (outside the rule's reach); AssignFn's "null when not assignable" in CClass.h (true read as the result).
+
+The new comments of #1193 were checked against the code and are true: the source header's "the class getter in slot 0 of the virtual table its root class declares" holds for every sampled root (CTrack, CEvent, CFilter, CBaseObject, CGameObject's chain); the class headers' "descriptor, whose traits are defined there" holds; ClassDescription's copy_assign/move_assign comment now matches the functions that return nullptr; the CBreakableTileManager and CGameManager namespaces now say they stand for an undeclared class, which settles the 2026-12-10 close call.
+
+A flaw in the recorded notes: the sentence listing the roles has two garbled spots (an "4 refl_Hash? no:" aside and "(b) ... same 4 plus none"); the tool refuses a second record and the row may not be edited by hand. The correct tally is the one above (4 refl_Hash, 3 refl_Destroy, 3 refl_AddAttributes, 2 refl_AddFields, 2 refl_GetDynamicClass, 3 descriptor constructors, 1 refl_TypeOf, 1 refl_Equals, 1 refl_GetClass = 20).
+
+Pooled for this release: 1 read, 2 of 20 failed, one-sided 95% upper bound 28.3% against the 10% threshold; status says failed. After a failed read no re-read counts until the generator or its data changes.
+
+**Reflection generators: true comments, enum defaults by enumerator, TLayers defaults by name (sweeping) (#1193, 2026-12-10).**
+
+One batch of small fixes to the reflection generators, regenerated, as one pull request, so `reflection-declared` gets one new generator release instead of several. The work list is the close calls of the read of 2026-12-10 (#1175) and the notes of the reads before it. A second commit adds the enum headers to item 2 and makes the modules the generators import part of the release (item 8). Part of #1167.
+
+**This pull request is sweeping and waits for the owner.** It regenerates 1,704 sources under `src/reflection/`, all 1,841 class headers and 10 enum headers under `include/reflected/`.
+
+### Per item
+
+1. **refl_GetDynamicClass, "ReflectedObject's".** The declared classes do not derive from `base::reflection::ReflectedObject`. The comment now names the slot and where it is declared, as the headers show: every declared root declares `refl_GetDynamicClass` as its first virtual function. `gen_classes.py` excludes roots that put the destructor first.
+   - Changed: `DECLARED_HEADER` and `MIXED_HEADER` in `tools/gen_reflection.py`, and the paragraph above `DREAD_REFLECTED_DECLARED_CLASS` in the hand-written `include/base/reflection/ReflectedClass.h`.
+   - Before: "a virtual member (ReflectedObject's)".
+   - After: "a virtual member, the class getter in slot 0 of the virtual table its root class declares".
+2. **A namespace standing for a class.** A reflected class nested in a class that has no declaration is declared in a namespace of the outer class's name.
+   - `gen_classes.py` (`class_lines`) now writes one line above that namespace: `// CGameManager is a class with no declaration yet; the namespace stands for it (both mangle alike).`
+   - The rule: the namespace's last part follows the engine's class naming (`C` or `S` and a capital, `CLASS_NAME`), and it is not a reflected class. Lower-case namespaces and `GUI` get no line.
+   - 43 class headers (CGameManager 4, the Samus movement states, the AI, sub-area and other managers, `sound::CMusicManager`, `base::input::CRumbleManager`, ...).
+   - The generated enum headers get the same line by the same rule (`enum_header`; an enum there is never nested in a reflected class). That is 10 headers: `CAIManager/EAIGroup.h`, `CAIManager/EBumpMode.h`, `CAnimationPrefix/SPrefix/Enum.h`, `CPrologueMode/SState.h`, `CSamusMagnetGloveMovementState/ESurfaceType.h`, `CSubAreaManager/ETransitionType.h`, `SLinkType/ELinkType.h`, `SLoadScenarioRequest/EMode.h`, `behaviortree/SCompareOperator/Enum.h`, `behaviortree/SStatus/Enum.h`. 53 headers in all.
+   - No name, namespace or mangling changes.
+3. **copy_assign and move_assign.** `ClassDescription` in the hand-written `include/base/reflection/ReflectedClass.h`.
+   - Before: "null when the class can't be assigned".
+   - After: "Copy- and move-assign a value and return the destination (CType+0x48, +0x50). Each slot is null when the description names no function; many classes name one that assigns nothing and returns nullptr."
+   - Checked against `src/`. About 1,000 classes define a `refl_CopyAssign` and a `refl_MoveAssign` that return nullptr, and their descriptions name them. 121 descriptions leave `copy_assign` null and 34 leave `move_assign` null. The value helpers (`ValueOps.h`, `CollectionTypeMapper.h`) and a hand-written `refl_MoveAssign` return the destination.
+4. **Header lines that were not true everywhere.** Both in `tools/gen_classes.py`.
+   - "The class's members at their offsets" is written only when the class has members or padding of its own (`layout`'s body). 712 class headers had none and now end their first comment at "regenerate rather than edit."
+   - The line above the reflection functions said "and its descriptor's traits", but it sits over `struct refl_Description;`, a forward declaration. It now reads `// The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.` (all 1,841 headers).
+5. **Enum defaults written as numbers.** A new `gen_reflection.py` pass, `with_enumerator_defaults` / `enumerator_defaults`, writes the enumerator in place of the number.
+   - Applies to: a field of a declared class (`DREAD_REFLECTED_FIELD_OF(..., offsetof(T, m), (DefaultValue, N))`) whose reflected enum is declared with its enumerators where the class header makes them visible: in the enum's own header that the class header includes, or nested in the class itself.
+   - Only when exactly one enumerator has that value.
+   - Example: `(DefaultValue, 2147483647)` becomes `(DefaultValue, EShieldAction::Invalid)`.
+   - 115 sites in 68 sources.
+   - Bytes: `AddAttribute` in `include/base/reflection/ReflectedFields.h` is still the one template, with one branch condition widened. Its first branch read `if constexpr (TYPED && std::is_same_v<T, s32>)` and now reads `if constexpr (TYPED && (std::is_same_v<T, s32> || std::is_enum_v<T>))`. Both kinds of value go to `attrs.Add<T>(key, field_type, value)`, which stores the value's address with the field's own type object. In plain terms: a field typed by an enum's type object takes a value of that enum, as it takes an integer. That is what a developer of the reflection system would write to accept enumerators, and it steers nothing.
+   - A first version converted the value to `s32`, which made a second temporary and moved 21 functions' stack slots. `check.py` caught it, and it was not kept.
+6. **TLayers defaults.** `tools/refl_attrs.py` now spells the two known guarded statics directly: `KNOWN_ENUM_STATICS` gives `base::global::timeline::NoLayers().bits` and `AllLayers().bits`.
+   - Before: `s32(base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>())`.
+   - After: `s32(base::global::timeline::AllLayers().bits)`.
+   - The two specializations in `ReflectedAttributes.h` are removed, and `TLayers.h`'s comment is updated. The generic `refl_GetEnumZero` and `refl_GetEnumNot8` templates stay: hand-written sources use them for other statics.
+   - 2 sites: `CCharClassGrabComponent` and `CCharClassTimelineComponent`.
+7. **R2-6's remainder.**
+   - The generated header comment the plan asks for (its step 4) is covered by items 1 and 4, after #1155.
+   - The per-function text hash (step 1) is **left out**: it needs design decisions, listed below.
+8. **The modules the generators import are part of the release.** `tools/progress.py` has a new `GENERATOR_IMPORTS["reflection"]`, which `release_paths` adds to `GENERATORS` and `GENERATOR_DATA`.
+   - Modules: every module of `tools/` that `gen_reflection.py` or `gen_classes.py` imports, at the top or inside a function: `refl_attrs.py`, `asmdiff.py`, `buildcfg.py`, `sigmatch.py`, `recon/image.py`, `gen_types.py`, `gen_fields.py`, `gen_lift.py`, `struct_check.py`, `dread/declared_class.py`.
+   - Data: the data files those modules name, `data/got_bounds.csv` and `data/library_symbols.csv`.
+   - Not included: the modules those modules import in turn, and `refl_families.py`'s own imports.
+   - Test: `test_progress_names` reads both generators' imports (`ast`) and fails when a module of `tools/` they import, or a data file one of those modules names, is not listed.
+   - Seeds: `family_read.py check` recomputes each drawn row's seed over the release's files. Rows drawn before this change (`IMPORTS_FROM_ROW` = 20, counted as `LEGACY_ROWS` is) are derived over the old list, as they were drawn. `docs/reference.md`'s R2-6 row says so.
+   - **Other families: no release id changes.** Only the `reflection` directory's list grew. `reflection_types`, `reflection_statics`, `clones`, `tables` and `lifted` keep theirs. Within `src/reflection/`, every sub-family's release already changes here through `gen_reflection.py` and `gen_classes.py`. `reflection-declared` is the only one with reads.
+
+### Files
+
+| Kind | Count |
+|---|---|
+| `src/reflection/` (generated) | 1,704 |
+| `include/reflected/` (generated: 1,841 class headers, 10 enum headers) | 1,851 |
+| hand-written headers (`ReflectedClass.h`, `ReflectedAttributes.h`, `ReflectedFields.h`, `timeline/TLayers.h`) | 4 |
+| generators (`gen_classes.py`, `gen_reflection.py`, `refl_attrs.py`) | 3 |
+| release tools (`progress.py`, `family_read.py`) and `docs/reference.md` | 3 |
+| tool tests (`test_gen_classes.py`, `test_gen_reflection.py`, `test_refl_attrs.py`, `test_progress_names.py`, `test_family_read.py`) | 5 |
+
+### Comments and intended spellings only, proved
+
+A throwaway script (not tracked) does the check:
+- For each C/C++ file changed against `origin/main`, it strips `//` and `/* */` comments on both sides and compares what is left, token by token.
+- 72 files differ in code. All are expected:
+  - `ReflectedAttributes.h` (item 6: the specializations removed) and `ReflectedFields.h` (item 5: `AddAttribute`).
+  - 70 sources under `src/reflection/`. Every code line changed there (117 removed, 117 added) is one of:
+    - an integer `DefaultValue` that became an enumerator (115, item 5);
+    - a `refl_GetEnumZero` or `refl_GetEnumNot8` call that became `NoLayers().bits` or `AllLayers().bits` (2, item 6).
+
+The other 1,634 regenerated sources and all 1,851 headers differ in comments only.
+
+### Checks
+
+- `check.py --version 2.1.0 --update`:
+  - O 96,767, m 672, M 322, W 1, unchanged; `data/functions/` unchanged.
+  - No REGRESSION, DUPLICATE, RELOC or UNCHECKED line; only the known TAG-KNOWN, EQUIV-UNJUDGED and STATIC-UNVERIFIED lines.
+  - Generated unchecked relocations 24,929 against a ceiling of 24,929.
+- `verify.py --regen gen_classes,gen_reflection`: PASS, 0 regressions.
+- Also passing:
+  - the tool suite;
+  - `decl_check.py --strict --base origin/main` (PASS);
+  - `struct_check.py --base origin/main` (PASS);
+  - `fakematch.py --unset --strict`;
+  - `rename.py --check`;
+  - `policy_check.py` (tree and `--base origin/main`);
+  - `gen_commands.py --check`;
+  - `drafts.py build-check --base origin/main` (0 broken);
+  - `documented_unknowns.py --check`;
+  - `ceiling_check.py --base origin/main` (0 rows);
+  - `family_read.py check`;
+  - `lost_matches.py --base origin/main --head HEAD`.
+
+### For the next read
+
+This is a new generator release for `reflection-declared` (`gen_reflection.py`, `gen_classes.py`, and now the modules they import), with no reads. No read was drawn or recorded here.
+
+### Left out
+
+- **Per-function text hash (R2-6 step 1).** It needs the owner to decide:
+  1. **What text a function's hash covers.** Its definition alone, or the class header and the reach a reader follows (base chain, members' types)? And are comments included? This batch changes only comments in nearly every file.
+  2. **How it combines with the release rule.** Today any change to the generators or their data starts a new release with no reads. Should a function whose text is unchanged keep its earlier reads across releases? That would loosen today's rule. Or should the hash only make changed functions within a release count as unread?
+  3. **Where the hashes live.** A column of 20 hashes in `data/family_reads.csv`, or a side file per read.
+- **Enum defaults left as numbers.**
+  - 71 in namespace-form blocks (an address offset, no declared class to see the enum through).
+  - 1 that is a flag set, not an enum (`TActionInsertFlagset`).
+  - Other keys with an enum value: `Persistence` and `EditorModeDataFlow` values, and integers under keys other than `DefaultValue`.
+- **Noticed, not fixed.**
+  - `CClass.h`'s `AssignFn` comment ("null when not assignable") is about the result and reads correctly, but says less than the new `ClassDescription` comment.
+  - `refl_families.py`'s imports (`fakematch.py`, `progress.py`, `dread/documented_unknowns.py`) and the other directories' generators' imports are not in their releases.
+  - `IMPORTS_FROM_ROW` assumes no other row is drawn on `main` before this merges. If one is, the boundary moves by one.
+
+**Claude Code automations: reviewer and family-reader agents, worker-setup and merge skills, home-path hook (#1194, 2026-12-10).**
+
+Five Claude Code automations, tracked as project configuration under `.claude/` (the owner's request), plus one
+small tool, its tests and the doc lines.
+
+- `.claude/agents/adversarial-reviewer.md` (Opus; Read, Grep, Glob, Bash): an independent, read-only reviewer
+  of one pull request. Works on a `git archive` copy in a scratch folder the caller names; never edits, commits,
+  pushes, runs `check.py`, a generator, a harvest, a re-judge or a Claude API call. Fail-closed focus: an input
+  on which a forbidden thing passes, or a regression against `origin/main`, is a blocker; refusing honest input
+  is a cost to list. Tries its own adversarial cases on both copies. Reports a verdict (ready / ready with small
+  fixes / not ready), numbered findings with `file:line` and severity, the claims checked, run versus read, and
+  what it could not verify.
+- `.claude/agents/family-reader.md` (Sonnet; Read, Grep, Glob, Bash, Edit): the sampled read of a generated
+  family with `tools/family_read.py`, following the 2026-12-09/10 decisions: draw once; commit and push the
+  pending row before opening any sampled function; never redraw, edit the seed or drop the row; judge each
+  function's text and every comment on it and on the members it touches against the code, by the standard of
+  the earlier rows' notes; record through the tool; `family_read.py check` and `policy_check`; open the pull
+  request with `--body-file`; never merge; report verdicts, close calls, pooled count and bound.
+- `.claude/skills/dread-worker-setup/SKILL.md` (`user-invocable: false`): the standing rules a worker brief
+  otherwise repeats: a worktree in a sibling folder of the main checkout, never under `.claude/`; `orig` and
+  `build` as `mklink /J` junctions, removed with `rmdir` before `git worktree remove`; no script under `build/`;
+  tracked files through Edit/Write only; no home path, game data, assembly or decompiler output; `check.py`'s
+  shared lock (`--wait 120`, `--update`, commit the rows); never `--raise-reloc-ceiling`; generators only
+  through `verify.py --regen`; the CI gate list (taken from `policy.yml` and `build.yml`, flags checked against
+  `docs/commands.md`); the pull request body from a file under `build/<job>/`; never merge, force-push,
+  `--no-verify` or `--admin`; what to report.
+- `.claude/skills/dread-merge/` (`disable-model-invocation: true`): `/dread-merge <n> [allowskip]`, the
+  procedure of `docs/maintaining.md`. `merge.sh` polls and acts; the decision is `tools/merge_ready.py`
+  (stdin: `gh pr view --json ...`), so it is tested without GitHub, and the script runs **origin/main's** copy of
+  it (fetched, written to a temporary folder, run with `python -I`), refusing while main has none, so a branch
+  cannot change the rule that merges it. It merges only when policy, compile and check finished SUCCESS on the
+  current head and `mergeStateStatus` is `CLEAN`, and only after re-reading the state just before
+  `gh pr merge <n> --merge --match-head-commit <sha>` and finding it still `CLEAN` at the same 40-hex head. A
+  failed or missing required check stops before `BEHIND` is considered; `BEHIND` runs `gh pr update-branch` (a
+  merge commit on the branch) only on a `claude/*` branch of var-flotsam/dread-decomp, otherwise stops ("ask the
+  owner"); `BLOCKED` with every check finished stops ("check review threads and the latest runs"); `UNKNOWN` is
+  waited on for at most 10 minutes; malformed input is a stop, never an exception. The repository is pinned to
+  var-flotsam/dread-decomp, and one run at a time holds a lock folder in the git common directory.
+- A PostToolUse hook on `Write|Edit` in `.claude/settings.json` (`tools/hooks/home_path_hook.py`): after an
+  edit, if the file is inside a checkout of this repository (its resolved path too: no symbolic link or junction
+  out), not gitignored, and matches `policy_check.py`'s `HOME_PATH` (imported, not copied), it returns a short
+  warning with the file and line only (never the matched text) in `hookSpecificOutput.additionalContext`. It
+  never blocks and exits 0 on any error. Wired like the existing PreToolUse entry (python lookup, `|| exit 0`);
+  that entry and the rest of the file are unchanged (the diff is 12 added lines).
+- `docs/maintaining.md`: a short section listing the five, and that desktop worktree sessions load `.claude/`
+  from the main checkout, so it must be fast-forwarded after this merges.
+
+Decisions the brief left open:
+- **Skips in the merge.** A SKIPPED `check` counts only with `allowskip`, which the skill says the operator
+  passes after reading the `changes` job's log and finding the documented reason. A docs-only pull request
+  (compile skipped too) is handled as `docs/maintaining.md` says ("A docs-only pull request has `compile`
+  skipped ..., so read its changed paths"): `allowskip` and, in addition, `merge_ready.py` checks the changed
+  paths itself by the `docs-only` job's rule (`^docs/` or `\.md$`), refusing when gh's list is incomplete
+  (`changedFiles` differs) or holds a rename (gh does not list the old path, which the job's `--no-renames` diff
+  would), or a path with a `..` segment, a backslash or a leading slash. A SKIPPED `policy` never counts.
+- **Several runs of one check** (a re-run, an `edited` event): any still running means wait; otherwise the run
+  started last decides, and runs that cannot be ordered (equal or missing start times) are decided by any
+  non-SUCCESS among them.
+
+**Review of the first head** (independent reviewer; its 47 cases are now `REVIEW_CASES` in
+`tools/tests/test_merge_ready.py`, every one passing). The fixes, in the coordinator's words: merge `main`
+(conflict in `tools/gen_commands.py`, both sides' tools kept); `merge.sh`'s lock, the file list read before the
+decision and the state re-read before the merge; failed or missing checks before `BEHIND`, and `UPDATE` only for
+our own `claude/*` branch; `BLOCKED` stops once the checks finished, `UNKNOWN` waits 10 minutes at most; a 40-hex
+head; ties and missing times; malformed input; the decision from `origin/main`'s copy and the repository pinned;
+the hook's resolved path and its warning without the matched text; `Write` for the family reader; the worker
+skill's gate list split into the policy job's and the compile job's (with `tools/port_sweep.py`). Two of the
+review's expected verdicts changed by those rules: case 30 (`BEHIND` with no branch named) is a stop, so the test
+names a `claude/*` branch of this repository and a separate test covers the branch-less, fork and non-claude
+forms; case 32 (`BLOCKED` with every check green) is a stop, not a wait. The cases the review left open (21,
+27 to 29, 31) are stops.
+
+`merge.sh` was also run end to end in a scratch clone whose `origin/main` holds the tool, with a fake `gh`: a
+merge when the re-read agrees, `NOT MERGED` when the head or the state changed between the decision and the
+merge; and in this clone it refuses because `origin/main` has no `tools/merge_ready.py` yet, and reports a stale
+lock with its pid.
+- The skills were written from the repository's documents and checked by reading; the pressure scenarios of
+  `writing-skills` were not run (they spend a subagent per scenario).
+- `tools/hooks/` and `.claude/` changes: `tools/hooks/` is under `.github/CODEOWNERS`, so this needs the
+  maintainer's review.
+
+Not here: a hook about shell writes to tracked files (#1177), any permission change, any MCP server.
+
+Pipe tests of the hook (synthetic stdin; also `tools/tests/test_home_path_hook.py`): a clean file, no output; a
+file with a home path, the warning with `file:line`; a gitignored file, no output; a missing file, no output;
+malformed JSON, no output; a symbolic link and a junction out of the checkout, no output; a matched line
+carrying other text, the warning without it; exit 0 every time, 90 to 280 ms each on this machine.
+
+**Lean kit: admission line, optional early stop, Sonnet before Opus (#1184) (#1189, 2026-12-10).**
+
+Lean kit, for #1184 (stop paying for jobs that match nothing). Tooling only: no file under `src/`, `include/` or `drafts/` changes, so no function's bytes move.
+
+- **Admission (`prepare.py`).** A function with no reference match (no `alike`, `names` or `slot` reference from `similar.py`) and a best `lined` score under `--admit-lined` (0.50 by default) is not queued. Each one kept out is listed in `build/lean/refused.csv` with what decided it, and prepare.py's last line counts them. A queue that comes out smaller than asked is not topped up from lower in a ranked pool. `--admit-all` turns the line off and is the owner's call (`tools/batch/README.md`, "Batches"). `--from-src` and `--drafts` are not filtered, since both start from a text that already exists. The default of 0.50 comes from the waves ranked by `lined` (#925, #928, #931): $1.17 and $1.74 per matched KB above 0.52, $5.51 between 0.487 and 0.52.
+- **Measurement (`outcomes.py`, new).** Reads one or more run folders (`build/lean/` or set-aside copies: `queue.json` and `attempts/`) and prints three tables. Admission shows matches by `lined` band with and without a reference match, and what each candidate line would have kept out and lost. Early stop shows, for jobs not matched after 1 or 2 graded attempts, the later match rate by the best score so far, and what each early-stop line would have saved and lost. Retry shows Opus retries by the Sonnet best.
+- **Early stop (`try.py`).** A run can set `--early-stop-after N --early-stop-under S` (config.json `early_stop`). try.py then ends a job whose best after N graded attempts is under S% (`EARLY STOP`, exit 3, the same as a spent budget), and the count records `ended_early`. `coord.py stats` reports those jobs and the attempts they did not spend, and `worker.md` tells workers to treat the stop as a spent budget. **It is off unless a run sets it**, because the issue makes it conditional on the measurement and `build/lean/` is not available here.
+- **Cheaper model first (`coord.py`).** The tiered plan now gives every function a Sonnet first pass (budget 2 for small functions and those with a prior result, 3 for large ones). One Opus retry (budget 2) goes only to a Sonnet non-match whose best reached `retry_at` (75 by default, `prepare.py --retry-at`), a prior run's function included. Before this, a large function's first pass was Opus. `--model X` still gives one job per function on one model. `COORDINATOR.md` step 2 now points at the tiered recipe instead of `--model sonnet`.
+
+Still to do on the issue: run `PY tools/batch/lean/outcomes.py <run folders>` on the machine that keeps the runs' `build/lean/` data, then set the early-stop line and, if the table says so, move the admission default and `retry_at`.
+
+`coord.py` and `try.py` are verifier files. A run prepared before this merge keeps the old hashes in its `config.json`, so a run in flight has to finish on the old files (COORDINATOR step 2). This PR touches neither `src/` nor `drafts/`, so it needs no `Verifier-Change:` trailer.
+
+Overlap: #1185 (`coord.py finish`) also edits `coord.py` and `COORDINATOR.md`. This branch changes `plan()`, `fold()`, `attempt_stats()`, the model table in the docstring and COORDINATOR step 2. Whichever merges second may need a small merge.
+
+Tests: `tools/tests/test_batch_lean.py` covers the new first pass and retry threshold, admission and `refused.csv`, the early stop (on, off, malformed, the budget still ending a job first) and outcomes.py's three tables on made-up runs. Run here with the lean tests: 123 tests pass (the container lacked pyelftools and lz4, so their import-time names were stubbed; CI installs the real ones). `policy_check` (tree, `--base`, `--commits`) shows 0 problems, and `gen_commands --check` passes.
+
+**Follow-ups page as an index; handoff to about 100 lines; document sizes in the policy summary (#1191, 2026-12-10).**
+
+Before: a session outside the lean kit read about 42,600 tokens (bytes / 4) before its first command: `CLAUDE.md` (17.7 KB), `docs/HANDOFF.md` (154 lines, 20.4 KB) and `docs/reviews/2026-12-01/followups.md` (1,124 lines, 132.5 KB, about 33,100 tokens).
+
+After: the same three documents come to about 10,200 tokens (40.9 KB). The follow-ups page is an index of 158 lines (13.3 KB), the handoff is 103 lines (9.9 KB), and the `policy` job's summary shows the three sizes, failing the handoff past its limit.
+
+Closes #1187.
+
+**The follow-ups page as an index.** `followups.md` now holds one table row per open item: its code (linked to its file), a short name, its state and its size. Each item's detail moved, text unchanged, to a file of its own: the review's findings under `items/review/`, the port's under `items/port/`, the lettered items (b) to (bv) and the session's bullets under `items/`. The closed findings, the decisions and the review's order of work moved whole to `closed.md`, `decided.md` and `order.md`. A word-count comparison of the old page against the new files found nothing missing beyond the old section intros, which the index carries. Every file is linked from the index and every link resolves.
+- The review's findings keep their states and sizes from the old table, shortened. The lettered items had no size: theirs were read from each item's text on 2026-12-10 and are estimates; the index says so.
+- The index also carries what the handoff used to: who needs the owner (items (al), (s)), the items for notice, and the queue, nearest first.
+- References elsewhere ("`followups.md`, item (p)", "On hold with the port") still resolve through the index. Inside an item's file, "above" and "below" refer to the old single page; the index says to follow the code instead.
+- Review codes sit in `items/review/` and `items/port/` because `items/A.md` and `items/a.md` would collide on Windows and macOS.
+
+**The handoff back to about 100 lines.** The "Start here" queue, the long cells of "Where things stand" and "Workstreams", and the "Decisions" paragraph now point at the follow-ups items by code instead of repeating them. The tables the tools read are unchanged in shape: "Where things stand" keeps its port rows for `status_card.py` and `dashboard_export.py`, and the generated progress block is untouched. Every fact taken out was checked to be in a follow-ups item, `docs/reference.md` or the journal.
+
+**Sizes in the policy summary.** A new tool, `tools/doc_sizes.py`, prints the lines, bytes and estimated tokens of the three documents and their total. With `--check` it fails when the handoff passes 110 lines or 12,000 bytes. The `policy` job runs `--check --summary` and writes the table into the job summary. Tests are in `tools/tests/test_doc_sizes.py`; `docs/commands.md` is regenerated.
+
+**Reusable.** To add a follow-up item, add a file under `items/` and one row to the index; when it is done, move the row to "Done or kept for reference".
+
+**For the merging session.** `CLAUDE.md` and the pull request checklist say feature branches leave `docs/HANDOFF.md` alone. #1187 asks for the handoff to be cut, so this branch edits it. The generated progress block is unchanged, so the round's refresh applies on top as usual.
+
+**Overlap.** #1184 (admission and `try.py`) and #1185 (`coord.py finish`) are being worked at the same time and are not expected to touch these files. A branch that edits the old `followups.md` will conflict with this one: its change goes into the item's file instead.
+
+**Add tools/table_merge.py: a row-by-row merge driver for the keyed tables, failing closed (#1192, 2026-12-10).**
+
+`tools/table_merge.py` is a git merge driver that merges the keyed tables row by row:
+- `drafts/INDEX.csv`
+- `data/functions/main_*.csv`
+- `data/equivalence.csv` and `data/equivalence_kept.csv`
+- `data/names.csv` and `data/global_names.csv`
+- `data/inline_statics.csv`
+- `data/class_members.csv` and `data/class_member_types.csv`
+- `data/documented_unknowns.csv`
+- `data/reloc_ceiling.csv`
+
+These tables now get `merge=table` in `.gitattributes`. The change also adds tests, documents the per-clone config in `CONTRIBUTING.md` and `docs/reference.md`, and lists the tool in `docs/commands.md`, regenerated with `gen_commands.py`.
+
+The tool came from an outside review of 2026-12-10, as a patch written against 54ee55c2e. The patch held only the tool, its tests, `.gitattributes`, the two doc lines, `gen_commands.py` and `docs/commands.md`. It was read in full before being applied.
+
+How it merges:
+- A row changed on one side only takes that side's row.
+- A row changed the same way on both sides is kept once.
+- A row changed differently on the two sides, or changed on one side and removed on the other, is a conflict on that row only. Both rows go between markers.
+- Anything the driver cannot merge for certain goes to `git merge-file`, which is what git does without a driver.
+
+A clone without the config, and GitHub's own conflict check, merge these files by line as before.
+
+### Changed from the patch (fail closed)
+
+The patch merged these cases cleanly, with exit 0, into a wrong file. Each now falls back to the line merge:
+
+- **The header changed on one side, rows changed on the other.** With a column added on one side and a row added on the other, the patch produced rows of mixed width under the wider header. Now any header that is not identical on all sides (the base may be empty) means a line merge.
+- **A row whose field count differs from its header's.** This now falls back too. The replay found one such row on a side of 096804a2af, a `drafts/INDEX.csv` note with unquoted commas. The patch carried it into the merge silently.
+- **A side that emptied the file.** The patch produced a file that was only the other side's new row, with no header.
+- **Carriage returns, a missing final line feed, a BOM on one side.** The patch produced mixed line ends. All the tables are LF with a final line feed (`eol=lf`), so any of these now means a line merge.
+- **One number spelled two ways in keys** (`0x40`, `0X40`, `64`). The patch kept both rows, two rows for one address. Keys are still the same row only when their text is identical, and a spelling clash anywhere in the three sides means a line merge.
+
+### Other changes
+
+- **`data/reloc_ceiling.csv` now merges in its writer's order** (`tools/dread/reloc_ceiling.py`, `_order`: generated rows first). The patch kept our side's order, which put rows both sides added in the same place out of order. A later `check.py --update` would then have re-sorted the file in someone else's diff. `KEYS` now carries each table's sort key, and a test checks the ceiling's sort key against `_order`.
+- **The documented Windows command works from any worktree.** The patch documented `.venv/Scripts/python`, a relative path that fails in every worktree. Worktrees have no `.venv`, and git runs the driver from the top of the worktree being merged.
+- **A driver that cannot start** (python missing, or a branch without the tool) makes git report a content conflict and leave the file unmerged. The file holds our side and no markers. That is stated in the docstring, and a test runs it through git.
+- **13 tests added** (21 to 34). They cover:
+  - each case above, and duplicate keys on the base only;
+  - non-UTF-8 text, and quoted keys with commas and doubled quotes;
+  - an 8,000-row table merged in under a second (the largest `data/functions` file, 7.9k rows, takes 0.08 s);
+  - end-to-end merges through git in a temporary repository.
+
+  The test of the tracked tables checks every listed table on today's main: no repeated or clashing keys, uniform width, and each sorted table in its writer's order.
+
+### Replay
+
+The replay merged each merge commit's two parents with `git merge-tree`, in a throwaway clone, with and without the driver. It covered all merges of main since 1a574c1f.
+
+| | no driver | patch's driver | this driver |
+|---|---|---|---|
+| merges (of 804) with any conflict | 80 | | |
+| merges with a table conflict | 65 | | |
+| of those, clean | 0 | 51 | 51 |
+| of those, tree identical to the committed merge | | 42 | 42 |
+| table files in conflict | 66 | 3 | 4 |
+| table files byte-identical to what was committed | | 56 | 55 |
+| table files that differ from what was committed | | 7 | 7 |
+
+The extra conflict is the malformed row in 096804a2af, which now falls back to the line merge. That merge already conflicted in other files.
+
+The 3 conflicts that remain are both sides changing one row: two in `drafts/INDEX.csv` and one in `data/reloc_ceiling.csv`.
+
+The 7 files that differ from what was committed:
+- **Row order only, in hand-kept tables no reader orders** (7ca861f953 `class_member_types.csv`, 9f4deae884 `documented_unknowns.csv`).
+- **The committer wrote new text** in the merge (1c81f74388 `class_members.csv`; 5836822536 `class_member_types.csv`). That text was in neither parent.
+- **The committer took the side that left rows unchanged over the side that changed them.** In each case the branch later settled on the driver's result:
+  - 2ab3245fbc `equivalence.csv`: the driver dropped the rows of 17 functions the permuter had matched, as one side had done. The committed merge kept them, and the branch's next commit dropped them.
+  - d6ae23fc7d `main_04.csv`: the driver took one side's O and m. The committed merge had U; main has m and O today.
+  - 2b719fd964 `reloc_ceiling.csv`: the driver took one side's lowered ceilings. The committed merge had the higher ones, and the next change on that path lowered them to the driver's values.
+
+No clean result of the driver lost or duplicated a row, or would have been rewritten by a generator.
+
+### Tables, one by one
+
+No table was removed. For each one I asked whether a row-clean merge can produce a file its checkers accept but that is wrong. Every case I found is one a line merge produces as well:
+
+- **`equivalence.csv`:** `check.py` (`stale_verdicts`) recomputes every claimed row's digest from the merged tree's objects. A merged row cannot hide a stale verdict.
+- **`equivalence_kept.csv`:** it has a cross-file gap that does not depend on the merge method (a kept row can carry a verdict re-judged under older rules on the other branch). The PR re-judge step and the nightly re-judge cover it.
+- **`data/functions`:** derived. CI's check job runs `check.py --update`, then `git diff --exit-code`; `fnlist_check` and `rename.py --check` also run.
+- **`reloc_ceiling.csv`:**
+  - It has no pooled `generated` row left.
+  - The same row raised on both sides carries a reason with its author and date, so it conflicts unless the rows are identical.
+  - A ceiling merged too low makes `check.py` fail.
+  - `ceiling_check.py --base` compares whole tables by key, so every changed row of a merged file is still printed.
+- **Names tables:** `rename.py --check` and `rename_global.py --check`.
+- **Class tables:** `gen_classes.py --check`.
+- **`documented_unknowns.csv`:** `documented_unknowns.py --check`.
+- **`inline_statics.csv`:** check.py's STATIC checks and the derived-file diff.
+- **`drafts/INDEX.csv`:** no gate checks rows against files; the stakes are low.
+
+Rightly left out:
+- `data/family_reads.csv`: it has no unique key, and a seed depends on the count of earlier rows.
+- `data/tu_map.csv`: its index is a row position.
+- `data/reloc_classes.csv`: the owner's approvals, where a conflict should get a person's look.
+- `data/got_bounds.csv`: one row; nothing to gain.
+
+### Setting it up
+
+A clone needs two config lines. They are shared by all its worktrees, and the driver is off until they are set:
+
+```sh
+git config merge.table.name "keyed table merge"
+git config merge.table.driver "<python> tools/table_merge.py %O %A %B %P"
+```
+
+`<python>` is any Python 3.9 or later that starts from every worktree. On Windows that is the main checkout's venv by absolute path with forward slashes: `<main checkout>/.venv/Scripts/python.exe`. Tested under Git for Windows from a subdirectory of a linked worktree. `python tools/table_merge.py --check` says whether the driver is set up.
+
+**Sampled read of reflection-declared at 54ee55c2e9ec: 20 of 20 passed (#1175, 2026-12-10).**
+
+One sampled read of the generated family `reflection-declared`, drawn and recorded with `tools/family_read.py`. Part of #1167.
+
+- **Draw.** `tools/family_read.py draw reflection-declared` at release commit 54ee55c2e9ec, seed 2720621893687355400, derived with origin/main at 54ee55c2e9ec8ab1cbe5863300e481b4a0400bd1. The pending row was committed and pushed (63354640c) before any sampled function was read. Drawn once.
+- **Release.** `family_read.py status` called the release changed since c32dc44e3305. The only change is in `tools/refl_families.py`: be76ee494 added a warning that `--sample` with a hand-given seed is not a read. The rule did not change, and neither did the family (13,003 functions). Nothing in the family's reach changed since the last read. This is the release's first read.
+- **Verdict.** 20 of 20 passed. The read followed `tools/refl_families.py`'s reach, as the previous readers did. For each sampled class it covered the class header, the whole base chain and the types of members held by value. `--why` puts all 20 in `reflection-declared`.
+
+### The 20
+
+| Address | Function | Verdict |
+|---|---|---|
+| 0x7100cf80cc | CCharClassFloorSlideCanRelaunchTrack::refl_Destroy | pass |
+| 0x7100cd0800 | CCharClassSetCameraFarEvent::refl_AddAttributes | pass |
+| 0x7100791aa8 | CCharClassMaterialFXComponent::refl_MoveAssign | pass (close call 3) |
+| 0x7100c2cec8 | CCharClassIgnoreFleeTrack::refl_TypeOf | pass |
+| 0x7100cd0474 | CCharClassSetActionEvent::refl_Hash | pass |
+| 0x7100cf9968 | CCharClassFlyingTrack::refl_TypeOf | pass |
+| 0x71007d0770 | CCharClassElectrifyingAreaComponent::refl_AddAttributes | pass |
+| 0x7100bce0e4 | CharClassSakaiModifyShieldEvent::refl_GetClass | pass |
+| 0x7100676450 | behaviortree::CSabotoruIsSamusInsideDoorCondition::refl_MoveAssign | pass (close calls 3, 6) |
+| 0x710057b844 | CCharClassFulmiteBellyMineAIComponent::refl_Hash | pass |
+| 0x71006df2c4 | CCharClassVulkranMagmaBallMovementComponent::refl_CopyConstruct | pass |
+| 0x7100ac89d4 | CCharClassWeightActivablePropComponent::refl_AddFields | pass |
+| 0x7100de38e4 | CClass::CClass<CGameManager::CTunableMusicVolume::refl_Description> | pass (close call 2) |
+| 0x7100c30628 | CCharClassIgnoreInPathNextSmartLinkTrack::refl_GetDynamicClass | pass |
+| 0x7100d16b50 | CClass::CClass<CCharClassLandingTrack::refl_Description> | pass |
+| 0x7100bceff8 | CCharClassScorpiusSpikeBallPrickFailEvent::refl_GetClass | pass |
+| 0x7100583a1c | CCharClassGoliathXSlamAttack::refl_TypeOf | pass |
+| 0x7100c2c9a4 | CCharClassIgnoreEmmySpeedOverrideTrack::refl_Equals | pass |
+| 0x7100592700 | behaviortree::CIsGooplotOnThePath::refl_GetDynamicClass | pass (close call 6) |
+| 0x7100cb36cc | CCharClassDoubleJumpEvent::refl_Destroy | pass |
+
+16 of the 20 reach documented unknowns, each with its comment directly above it and its row. `documented_unknowns.py --check` agrees. None of them fails a function.
+
+### Faults
+
+None.
+
+### Close calls (not counted)
+
+1. **ReflectedObject wording (all 20).** The generated sources' opening comment, and the comment above `DREAD_REFLECTED_DECLARED_CLASS` in `base/reflection/ReflectedClass.h`, call `refl_GetDynamicClass` "a virtual member (ReflectedObject's)". No sampled class derives from ReflectedObject. Every root read (CTrack, CEvent, CBaseObject) declares the getter first, as ReflectedObject does, so the parenthesis was read as naming the slot's origin. That is the last read's standard. It is still queued for rewording.
+2. **New: a namespace standing in for a class (1).** `include/reflected/CGameManager/CTunableMusicVolume.h` declares the tunable inside `namespace CGameManager`. CGameManager is the game manager class, which is not declared anywhere; a namespace and a class mangle the same way. No comment says this.
+   - Against the text: no developer would write it.
+   - For a pass: the name is real, and the rule's list (placeholders, offset casts, untyped members, steering forms) does not name this form. The 2026-12-07 read passed a class nested the same way (CSamusGrabMovementState::CParams).
+   - Scope: about 40 headers under `include/reflected` nest a class this way (CGameManager 4, the Samus movement states, several managers).
+   - Fix: a generated comment saying the namespace stands for an undeclared class would settle it.
+3. **The copy_assign and move_assign comment (2).** ClassDescription's comment says these are null when the class cannot be assigned. The sampled components and conditions name a `refl_CopyAssign` and `refl_MoveAssign` that return nullptr. The comment is true if "null" means the function's result, and untrue if it means the slot.
+4. **Generated class headers' opening lines (most of the 20).** They say "the class's members at their offsets" for classes that have no members of their own. Each header's line on its descriptor's traits sits above a forward declaration only; the traits are in the source.
+5. **Placeholders in headers the rule does not reach.** Headers pulled in by `#include` declare fn_ functions and Unk types:
+   - `base/global/CRntVector.h`, `CStrId.h`, `CRntString.h` and `base/reflection/CClass.h` (20)
+   - `base/math/CVector.h` (17)
+   - `game/ComponentFunction.h` and `ComponentMessage.h` (5)
+6. **Forward-declared or unread types (2, the behaviour-tree conditions).** WeakHandle is only forward-declared in reach, and BehaviorKind's values have no reader.
+
+Noted outside reach:
+- In `CGameManager_CTunableGameManager.cpp`: the tunables' g_unk_ guard and CTunable statics, their fn_ registration calls (in their refl_AddFields), and the unk_statics padding.
+- CharClassSakaiModifyShieldEvent's refl_AddFields writes eAction's default as 2147483647, not `EShieldAction::Invalid`.
+- `CClass.h`'s address-form getter macros.
+
+### Pooled count and bound
+
+| | Before | After |
+|---|---|---|
+| Reads of this release | none | 1 (this one) |
+| Pooled failures | n/a | 0 of 20 |
+| One-sided 95% upper bound (Clopper-Pearson) | n/a | 13.9% (passing needs at most 10%) |
+| Family state | not counted (release changed) | `failed`: "read, none failed, too few sampled", not counted |
+
+A second clean read of 20 at this release (0 of 40, bound under 10%) would pass the family. The previous release's two clean reads do not pool with this one, because only the sampling warning in `refl_families.py` changed.
+
+### Headline (`tools/progress.py --quality`)
+
+Matching and clean in form, unchanged:
+
+| | Headline | Hand-written, no steering form | Generated, read and passed |
+|---|---|---|---|
+| Before | 19.73% | 19.73% | 0.00% (the family was not counted at the new release either) |
+| After | 19.73% (10,655 functions) | 19.73% | 0.00% |
+
+The family is 13,003 functions, 1.32 MB, 7.02% of code. It would add about 7.02% once it passes.
+
+### Checks run
+
+- `tools/family_read.py check`: ok
+- `tools/policy_check.py`: 0 problems
+- `tools/policy_check.py --base origin/main`: 0 problems
+- `check.py --update` and the generators were not run.
+
+**test_family_read: tolerate only the missing-history problem in a shallow clone (#1176, 2026-12-10).**
+
+PR #1175 records the first read drawn with `tools/family_read.py`. On that PR, `compile` and `tool tests (Windows)` fail in `tools/tests/test_family_read.py` `Check.test_the_tracked_file` with "git cannot name its generator_commit '54ee55c2e9ec' (a full clone is needed to check the seed)". Both jobs check out shallow, so the row's generator commit is not in their history. `policy` passes because its checkout has the whole history.
+
+This changes only the unit test. The gate stays exactly as strict:
+
+- **The gate.** `tools/family_read.py check` is unchanged. It runs in the `policy` job, whose checkout has `fetch-depth: 0` (`.github/workflows/policy.yml`), where it recomputes every drawn row's seed. It is not silent in a shallow clone: there it reports the missing history as a problem and exits 1.
+- **The tracked-file test.**
+  - In a full clone, `test_the_tracked_file` asserts no problems at all, as before.
+  - In a shallow clone (`git rev-parse --is-shallow-repository` says `true`), it asserts every problem is absent except one kind: a drawn row's `generator_commit` the clone cannot name (`NEEDS_HISTORY`, matched exactly).
+- **A new test, `ShallowClone`.** It builds a synthetic two-commit repository and a `--depth 1` clone of it, with a drawn row whose generator commit is the older one.
+  - The full clone: a correct seed passes and a wrong seed fails.
+  - The shallow clone: `check` reports only the history problem, which the test tolerates there and never in a full clone. Another problem in the same row (a bad verdict) still shows.
+
+I chose the test change over unshallowing the two jobs. `fetch-depth: 0` in `compile` and `tool tests (Windows)` would fetch the whole history on every run, for one test whose question the `policy` job already answers with full history.
+
+**Relocation ceiling by class with reasons; function list waiver narrowed; family reads pooled (review 2, R2-2/R2-5/R2-6) (#1164, 2026-12-10).**
+
+Step 5 of the owner's second review plan: findings R2-2 (tool side), R2-5 and R2-6 (partial, stays open). Tools, data tables and docs only: no `src/` change, no ceiling raised or lowered, no generated source regenerated except `docs/commands.md`. A second commit applies the review of this pull request and the owner's threshold decision.
+
+> **The headline falls in this pull request, by the owner's decision (2026-12-10).** `READ_THRESHOLD` is 10%. `reflection-declared` has one clean read of 20 at its current release, which bounds its failure rate at 13.9%, so it no longer counts. **Matching and clean in form** goes from **26.75% to 19.73%** (23,658 to 10,655 functions). This is intended and approved. A second read of 20 at the current release, drawn with `tools/family_read.py draw`, follows the merge: 0 failed of 40 bounds the rate at 7.2%.
+>
+> | READ_THRESHOLD | reflection-declared (0 of 20 failed, bound 13.9%) | Headline |
+> |---|---|---|
+> | 5% | not counted | 19.73% |
+> | **10% (owner, 2026-12-10)** | **not counted until a second clean read** | **19.73%** |
+> | 15% (this PR's first commit) | counted | 26.75% |
+>
+> With no failure, 10% needs 29 functions sampled: 0 of 28 bounds the rate at 10.1%, 0 of 29 at 9.8%. That is two reads of 20. `docs/HANDOFF.md`, the README and the status card show the headline; no test or CI check requires them here, so the merging session regenerates them.
+
+### R2-2: raising a relocation ceiling is enforced by class, recorded, and tied to the references
+
+- **Classes.** `tools/dread/reloc_ceiling.py` `classify` sorts each unchecked reference of a function into a class:
+  - approved: `inline-static`, `own-static`, `own-table` (the function's own read-only section, a jump table);
+  - not approved: `template-call`, `inline-static-dtor` (a helper's static beside a destructor registration), `destructor`, `other`.
+
+  The per-site checks it can run mechanically come from `inline_statics.py`: shared address, named global, not writable data, guard order. It also checks that a guard is not named without its static. `data/reloc_classes.csv` (new) holds class, approved, decided and what.
+- **Raising.** `check.py --update --raise-reloc-ceiling <addr>` needs `--reloc-class` and `--raise-why`.
+  - **own-table fails closed:** it also needs `--own-table-compared "<evidence>"`. The reason records that evidence; no automatic "compared by hand" claim is written.
+  - A raise that is not fully allowed prints `REFUSED` and fails the run.
+  - A raised row's `reason` column reads `classes: <class> <n>, ...; [own-table compared: <evidence>;] by: <who>; on: <date>; why: <text>`.
+  - When the ratchet fails, each rising function is listed with its classes. The ready-made command appears only when every class is approved and checked by `check.py`. For own-table the listing prints what must be compared instead: for a jump table, every target is the original's; for a lookup table, the three conditions of the 2026-12-08 decision.
+- **The reason is tied to classification (review item 2).** Every `check.py` run checks each row's reason against what `classify` finds for that function now. `CEILING-REASON` fails:
+  - an item the parser cannot read (`parse_reason` rejects it; nothing is ignored);
+  - an unapproved class;
+  - own-table with no evidence;
+  - classes or counts other than those found.
+
+  `--update` rewrites the classes of a row whose references only fell. It never adds a class.
+- **Generated sources.** Each generated function has its own row (`generated:<addr>`), so a rise in one no longer nets against a fall in another. The pooled row is split once.
+- **`tools/ceiling_check.py --base` (hosted `policy` job).**
+  - It prints every row the pull request adds or raises against the merge base.
+  - It fails a row with no reason, an unreadable item, a class the merge base's table does not approve, own-table without evidence, or a pooled `generated` row the merge base does not have.
+  - What remains: it sees text only. Whether a reason's classes are the function's real references is verified by the self-hosted `check.py`, and a fork's pull request skips that job.
+- `check.py` `CACHE_VERSION` 1 -> 2.
+
+Measured (`check.py --version 2.1.0 --update`):
+- Unchecked hand-written 4,494 (unresolved 4,467, section 18, string 9) and generated 24,929, both equal to their ceilings.
+- The pooled row became 5,758 per-function rows summing to 24,929.
+- No existing row fails the new reason check: every row's reason is empty today.
+- `ceiling_check.py --base origin/main`: 0 added or raised, split accepted.
+
+**Operational consequence.** A generated function's ceiling is now per function. A regeneration that adds an unchecked reference to a function that registers a destructor puts that reference in `inline-static-dtor` or `destructor`, neither approved, so its raise is refused and the pull request blocks until the owner decides.
+
+**Follow-ups.**
+- **Switch value lookup tables.** They are plain `.rodata` sections (`switch.table.*`), so `classify` puts them in `other` and a raise is refused. The owner approved the class on 2026-12-08 on three conditions. `data/reloc_classes.csv`, `docs/reference.md` and the module docstring now say what the tool does today. Teaching it to recognise and compare such a table is a follow-up.
+
+### R2-5: the function list waiver is narrower
+
+- **One list.** `GENERATOR_INPUTS` in `tools/fnlist_check.py`: the generator, the modules it loads at import time, and the data files they name. `test_decomp_paths.py` derives the import closure and fails when `GENERATOR_INPUTS` or `check-local.yml`'s `FNLIST_PATHS` differs from it. It now also covers `data/names.csv` and `data/tu_map.csv`.
+- **What `--regenerated` waives.** It waives every address, size and `L` change whenever a generator input changed. What backs it is the self-hosted job's regeneration, which fails a row that differs (104,017 rows, 0 differences on this pull request). The `policy` job passes `--regenerated` only for a pull request from this repository, so a fork's pull request that changes the list fails.
+- **Merge base.** The comparison is against the merge base, not the base branch's tip.
+- **Statuses.** Only the six status letters are accepted.
+- **Docs.** `docs/maintaining.md` no longer says the recon scripts waive nothing: `tools/recon/image.py` and `tools/recon/reflection.py` are generator inputs.
+- **Done-when, as tests.** 500 rows moved `U` -> `L` alongside a comment-only change to a generator input fail without `--regenerated`, and status `X` fails.
+- **Left out.** Modules the generator imports inside functions.
+
+### R2-6: family reads pooled, seed drawn once (partial: R2-6 stays open)
+
+- **Columns.** `data/family_reads.csv` gains `failed`, `seed` and `seed_from`. All 18 rows have `failed` filled. One row's seed is empty: 2026-11-24, `667037e7695c`, which recorded none.
+- **When a family passes (review item 1: never looser than `main`).**
+  - Within a release, a family passes only if no counted read of that release failed and the pooled one-sided 95% Clopper-Pearson upper bound is at most `READ_THRESHOLD` (10%).
+  - A failed read fails the family for that release until the generator or its data changes.
+  - [pass 0/20, fail 1/20] fails (1 of 40, bound 11.3%), and [fail, pass] fails too. Both are tests.
+  - A release covers the generators and their data inputs.
+  - A family whose reads all passed but sampled too few now says "read, none failed, too few sampled".
+- **Seed drawn once, as far as a tool can enforce (review item 5).**
+  - **Draw.** `family_read.py draw` derives the seed. It is the first 8 bytes of a SHA-256 over:
+    - the family;
+    - the release's file blobs at HEAD;
+    - the commit `origin/main` names at the draw;
+    - the number of earlier rows of the family.
+
+    It records the commit in `seed_from`. Discarding the working tree and drawing again gives the same seed.
+  - **Check.** `check` recomputes the seed of every row after `LEGACY_ROWS` = 18, the hand-written rows before the tool. That boundary is explicit in the tool. It fails a mismatch, dates that decrease in file order, and a sample other than 20 whose notes lack `sample size N because ...`.
+  - **Hand-given seeds.** `refl_families.py --sample --seed N` warns that a hand-given seed is not a recorded read.
+  - **Not enforced:** a session can still choose the commit it draws on, by drawing after `origin/main` moves or after another row is added. Committing the pending row before the sample is read is the convention, not enforced: a draw discarded before it is committed leaves no trace.
+- **Still open.**
+  - The per-function text hash for staleness (plan step 1).
+  - The generated header comment (step 4).
+
+  Both need generated sources regenerated.
+- **Decisions.** `docs/reference.md` "Decisions made" has a new row for the 10% rule, and the R2-6 row's "how it is applied" is updated.
+
+**Proposed CLAUDE.md wording** (not edited here). It replaces "20 random functions per generator release, pass or fail for the family":
+
+> samples of 20 random functions, each with a seed `tools/family_read.py draw` derives from committed state and records once; a family passes a generator release (the generator and its data) when no read of that release failed and the one-sided 95% upper bound on its failure rate, pooled over the release's reads, is at most 10% (two clean reads of 20); after a failed read no re-read counts until the generator or its data changes
+
+### Docs
+
+- `docs/reference.md`: the ratchet paragraph, the two R2-6 rows and the function list paragraph.
+- `docs/maintaining.md`: the function list check.
+- `docs/commands.md`: regenerated.
+
+**Second review, step 4: R2-18, R2-17, R2-16 (emulator half), R2-4 (#1163, 2026-12-10).**
+
+### R2-18: a `proved` row whose cross-check did not complete
+
+- **Table.** `data/equivalence.csv` gains two columns, filled for `proved` rows only:
+  - `proof`: `walk` or `symbolic`;
+  - `crosscheck`: `pass`, `inconclusive`, or `not completed (<why>)`.
+- **The one-time fill.** `--evidence-from JSON --write` filled all 335 `proved` rows from `build/proof-roles/rejudge.json`, the JSON of the rules-13 run of #1158 that judged them.
+  - Each row had to match its entry exactly on address, digest, verdict and detail (shortened), and all 335 did.
+  - That file's entries carry no rules field, so the rules check of the fill then passed by default. Since the review, `evidence_plan()` refuses an entry without one, and `evidence_ok()` refuses one when recording.
+  - Result: 169 `pass`, 152 `inconclusive`, 14 `not completed (time limit; 300 s)`. No verdict changed.
+- **Fail-closed recording.** `evidence_ok()` now gates `record()`, `--write-from` and `--resume`. It refuses an entry when:
+  - it has no rules number, or one other than today's;
+  - it is output of `--prove-only` (entries are now marked as such);
+  - it is `proved` without its proof and how its cross-check ended;
+  - it is any other verdict with a proof or a cross-check (since the third review; `format_only()` likewise counts such a row as changed), so the two columns cannot be filled meaninglessly later.
+  
+  Nothing is written for a refused entry, and the run exits 1.
+- **Not fixed here: nothing ties a recorded entry to a real run.**
+  - A hand-made entry with the right fields is accepted.
+  - Removing the `prove_only` key defeats that guard.
+  - Only the re-judge halves catch a forged row. This is listed as a follow-up.
+- **Reports.** `tools/progress.py` and the handoff line list the 14 not-completed rows apart. They still count as verified, as decided.
+
+### R2-17: the small-body exception
+
+- **Rule.** `Gate.small_body()` now also requires that `own_file_helpers()` can show the function's file holds no other code it may run.
+- **A structural rule, not a search for names** (the second review of this pull request found the name search open to code defined through a macro, a `+[]` lambda, a function pointer or reference, and a type the body never names). Comments and literals are blanked, and both branches of every preprocessor conditional are read. The exception is granted only when the file holds:
+  - (a) no function body but the function's own: every other `{` block must be a namespace or `extern "C"` block, a class, struct, union or enum body, or a data definition's `= {` initializer;
+  - (b) no `#define` of any kind (since the third review: an object-like one may hold code too, `#define SCALE a*3+1`);
+  - (c) no class, struct or union with a member function or special member written in it (any parenthesis, `~` or `operator` in its body);
+  - (d) no lambda outside the function;
+  - (e) no file-scope form it cannot recognise as a declaration: an identifier followed by `(` and then a name is a macro invocation, and so is a lone name. The function's own head is checked too;
+  - (f) no `#include` but of a header: `<...>`, or `"..."` ending `.h` or `.hpp` (an `.inc` or `.cpp` may bring bodies; an include through a macro is not recognised).
+- **Errs toward withholding.** Data definitions, plain structs, aliases and declarations withhold nothing. Anything unrecognised withholds. Code in included headers is not looked at (follow-up). How many hand-written files qualify today (no current row rests on the exception), counted over `src/**/*.cpp` outside the generated top-level directories (`clones`, `lifted`, `reflection`, `reflection_statics`, `reflection_types`, `tables`):
+  - all 8,305 such files: 2,867 have a function body for which the rule grants the exception;
+  - the 6,869 of them where an `fn_<addr>` definition is found (by `body_span()`): 2,336 qualify.
+  
+  An earlier figure, 2,301 of 6,716, left out every file with a generated directory's name anywhere in its path.
+- **Tests.** Every case from both of the reviewer's probes is a test case, and all of them withhold the exception:
+  - a helper, a template call, and a template specialised in the file;
+  - an attribute before a helper;
+  - `operator=`, and `operator+` as an operator;
+  - `new (s) S;`, `S{x}`, and a member initializer calling an out-of-line member;
+  - a member call, and an out-of-line member;
+  - a function-like and an object-like `#define`, a constant one, `#define SCALE a*3+1`, and `#define CALLH H(3)` beside a header include;
+  - an `.inc` include, a `.cpp` include, and an include through a macro;
+  - a function, or a struct with a destructor, defined through a macro (also with a declaration between);
+  - a macro invocation alone at file scope;
+  - a file-scope lambda variable, a `+[]` lambda, and a lambda held by a wrapper type;
+  - a function pointer and a function reference to a function of the file;
+  - a destructor and a member function of a type the body never names (`auto s = Make(q);`);
+  - an unnamed namespace, a using-declaration, a trailing return type;
+  - a helper inside `#if 0`;
+  - a conversion operator, a template class member;
+  - a helper defined after the body.
+  
+  Four positive cases keep it: declarations only; header includes (quoted `.h`, `.hpp`, angle) and data; tables and constants in a namespace; plain structs, an alias and an enum.
+- **Rows judged again** (`--rejudge --only`; all 8 rows that rested on the exception; all became `inconclusive`):
+
+  | row | function | uses, from its own file | mutants rejected |
+  |---|---|---|---|
+  | `0x7100d1b8c4` | `CCharClassModifyBumpedActionTrack::refl_Construct` | the class and its constructor | 2 |
+  | `0x7100437038` | `CChozoCommanderKiStrikeAttack::refl_CopyAssign` | `Assign` | 3 |
+  | `0x71004370bc` | `CChozoCommanderKiStrikeAttack::refl_MoveAssign` | `Assign` | 3 |
+  | `0x71006fdba4` | | `Run` | 3 |
+  | `0x71000791a8` | | `Translation` | 2 |
+  | `0x71003fa71c` | | `SetOthersFlag` | 3 |
+  | `0x71011cc65c` | | `SetX<0>` | 2 |
+  | `0x71011cca3c` | | `SetY<0>` | 2 |
+
+  - The last two stayed `behaves` in the first version of this pull request, because the old test did not see `SetX<0>(`. They fell in this round.
+- **Classification of all `behaves` rows.** I ran the classification over all of them: only those last two rested on the exception (fewer than 4 rejected). Every other `behaves` row has at least 4 rejected mutants, so the narrowing cannot change it.
+- **Moves to drafts/.** All eight were `NON_MATCHING(functional)`. Like #1158, they left src/ through `drafts.py add` (`from` tag `review2-step4-r14`), and their rows were taken out with `--prune --write`.
+  - `0x7100d1b8c4` was cut out of `src/game/CCharClassFireActionTrack/fn_7100cf7214.cpp`.
+  - `0x71011cc65c` and `0x71011cca3c` were cut out of `src/game/GUI/CDisplayObject.cpp`, whose other six setters stay.
+  - The trimmed drafts keep only what each needs. The two record assignments are in one draft each.
+  - Status M goes from 330 to 322; these eight become U.
+
+### R2-16, the emulator half: function-local statics
+
+- **Problem.** The emulator test places a function-local static of ours at the original's address, so both runs read the original's bytes. A static whose initial value differed therefore passed.
+- **Object reading.** `asmdiff.read_object` now gives each function the `_ZZ`/`_ZGV` objects its relocations name (`ObjFunction.statics`).
+- **Digest "a3".** It covers each such static's kind of memory, its bytes and its relocations.
+  - `--restamp --write` moved all 716 rows from "a2" to "a3", 0 refused. 59 of the rows name statics.
+  - `restamp_plan` accepts an "a2" digest of today's code as an old format.
+- **Value check.** Before any proof, `static_verdict()` compares each placed static with the original's (`asmdiff.compare_static`, check.py's comparison).
+  - A difference makes the verdict `fail`, and a comparison that cannot be made makes it `inconclusive`.
+  - The detail names the static and never the bytes.
+  - Mutants are not checked this way, so the mutation gate counts as before.
+  - 0 rows touched, as stated in the deviation above.
+
+### Raising RULES without a full re-judge
+
+- **Carry.** `--carry --write` writes `data/equivalence_kept.csv`: the rows under rules 13 that `carried()` says the rise to 14 cannot change. The result is 708 rows. The 8 small-body rows were judged again instead (above).
+- **Pinned to this rise** (the review). `CARRY_FROM, CARRY_TO = 13, 14`.
+  - `--carry` refuses (exit 2) under any other RULES. Its message says a new rise must write its own predicate and have it reviewed.
+  - `carried()` keeps no row of another rules number.
+  - `carried()` takes the statics check's result and keeps a row only when it is `STATICS_AGREE`: the function was found, and `static_verdict()` refused none of its statics. A `None` (not checked), a reason, or a function not found refuses.
+  - The tracked-file test passes `STATICS_AGREE` for the kept rows, because the statics half needs the dump and a build. The comment says so, and `--carry` checked it when it wrote the file.
+
+### R2-4: the re-judge's two halves (`.github/workflows/check-local.yml`)
+
+- **Pull-request half,** switched on by `SELF_HOSTED_EQUIV_PR` = `true`. It fails closed.
+  - The hosted `changes` job lists every claim row the pull request adds or changes (`equiv_audit.py changed`), uncapped. Separately, it lists the rows whose digest format alone changed, with verdict, rules and detail alike (`format_only()`). Their `proof` and `crosscheck` may be filled only where the old row had both empty (this pull request's one-time fill); a changed proof or cross-check is a changed row.
+  - The self-hosted step's `equiv_audit.py pr-rows` verifies each format-only row on the code `src/` compiles to (`restamp_verified()`): the base digest must be an older format's digest of the code, and the head digest today's. A row it cannot verify counts as changed.
+  - More than 12 changed rows fails the step, and it does not sample. A full re-judge by hand is then required. The step passes past the cap only when both hold (`over_cap_accepted()`, tested on its own):
+    - the label `equiv-full-rejudge-read` is on the pull request;
+    - a `workflow_dispatch` run of `check-local.yml` on exactly the pull request's head commit concluded `success`, with its `re-judge verdicts` job `success`, not skipped. The step looks it up with the gh CLI under `actions: read`, given to the check job only.
+    
+    A push after the label changes the head, so the step fails again. With both, the step still judges a fixed 12. `docs/maintaining.md` says what is checked and what the maintainer must still read: the run's counts, and the branch's own workflow and `equiv_audit.py`, which the dispatch run executes.
+  - A `changes` job that did not succeed fails the step, because the rows are unknown.
+  - When a proof tool changes (`EQUIV_TOOLS`), the step also judges 4 unchanged rows. They are sampled by the merge base and the pull request's number, so pushing more commits does not draw them anew.
+  - **Worst case, which fits the step's 210-minute timeout.** That is 16 rows, each stopped at 240 s in pass 1 (`--budget 40`, whose cross-check stops at 200 s, before the limit) and at 480 s in pass 2: 16 × 720 s = 192 minutes, plus the build. The check job's timeout went from 180 to 390 minutes.
+  - A function stopped at the limit is "not reproduced", so it gets pass 2 and fails if still stopped.
+  - For this pull request: 0 claim rows changed beyond the format-only ones, and those (the restamp plus the evidence columns) are verifiable.
+- **Nightly half,** switched on by `SELF_HOSTED_EQUIV_NIGHTLY` = `true`. Each night it judges one seventh of the claims by the sha256 of the address (`run --rotate 7`), so every row is judged once a week. The owner kept it off.
+- **By hand.** A `workflow_dispatch` with `rejudge` ticked judges every claim, whatever the variables say. Its timeout is 600 minutes.
+- **Old variable.** `SELF_HOSTED_EQUIV` is no longer read.
 
 **What "checked" proves: one tag one function, GOT bounds, memory kinds, static values; jump-table bound fixes (#1161, 2026-12-10).**
 
