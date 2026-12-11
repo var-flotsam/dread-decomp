@@ -3345,7 +3345,7 @@ OPERAND_LIMIT = 128      # inputs one run gives, at most
 OPERAND_SHARE = 0.5      # of the function's budget, the phase's own time (the earlier phases spent the budget)
 OPERAND_DELTAS = (1, -1, 2, -2)   # how far an input's bytes may be from a side they are taken to compute
 OPERAND_WORDS = 256      # of the words a run read, the first that may hold a side
-OPERAND_PROBES = 48      # inputs of one run moved by one, to find a side that moves with an input (linear_variants)
+OPERAND_PROBES = 64      # inputs of one run moved a step, to find a side that moves with an input (linear_variants)
 
 
 def jump_table_checks(code: bytes, address: int) -> dict[int, int]:
@@ -3371,12 +3371,14 @@ def _width(*values: int) -> int:
     return next(n for n in (1, 2, 4, 8) if top < 1 << 8 * n)
 
 
-def operand_sides(base, inside, aim=frozenset(), tables=None) -> list[tuple[int, int, int, tuple, bool]]:
+def operand_sides(base, inside, aim=frozenset(), tables=None, part: bool | None = None) \
+        -> list[tuple[int, int, int, tuple, bool]]:
     """(x, y, size, targets, floating) of each compare a run made inside the function, once each: Machine.compares
     (two registers), Machine.ocompares (an immediate, a shifted or extended register, ccmp, ccmn, and the register
     cbz, cbnz, tbz and tbnz test) and Machine.fcompares (fcmp, fccmp). `targets`: the values the compared side is
     set to, () for the other side and one past it either way (neighbours), every index from 0 to K for a switch's
-    bounds check (`tables`, jump_table_checks()). Those at an address of `aim` come first."""
+    bounds check (`tables`, jump_table_checks()). Those at an address of `aim` come first; `part` True keeps only
+    those, False only the others."""
     tables = tables or {}
     out = []
     for pc, x, y in getattr(base, "compares", ()):
@@ -3389,6 +3391,8 @@ def operand_sides(base, inside, aim=frozenset(), tables=None) -> list[tuple[int,
         if inside(pc):
             out.append((pc not in aim, x, y, size, (), True))
     out.sort(key=lambda c: c[0])
+    if part is not None:
+        out = [c for c in out if c[0] != part]
     return list(dict.fromkeys(c[1:] for c in out))
 
 
@@ -3441,6 +3445,15 @@ def operand_variants(sides, sources, limit: int = OPERAND_LIMIT) -> list[tuple[t
     return out
 
 
+def input_word(m, w: int) -> int:
+    """The 8 bytes at w of a machine not yet run (the input, its overrides included), 0 when they cannot be read."""
+    import pcode_emu
+    try:
+        return m.peek(w, 8)
+    except (pcode_emu.Fault, pcode_emu.Inconclusive):
+        return 0
+
+
 def first_sides(run, pcs) -> dict[int, tuple[int, int, int]]:
     """{pc: (x, y, size)} of the first integer compare a run made at each address of `pcs` (Machine.compares and
     Machine.ocompares)."""
@@ -3454,11 +3467,26 @@ def first_sides(run, pcs) -> dict[int, tuple[int, int, int]]:
     return out
 
 
-def linear_variants(before: dict, after: dict, value: int) -> list[int]:
-    """Values for an input that held `value` in the run that gave `before` and `value + 1` in the run that gave
-    `after` ({pc: (x, y, size)}, first_sides()): where a compare's one side moved by exactly one either way and the
-    other not at all, the side is taken to follow the input (a count, `now - due`, `n - 1`), and the input is set
-    so the side lands on the other and one past it either way. Only an input, never a verdict: a guess that is
+def solve_step(step: int, gap: int, bits: int) -> int | None:
+    """The d, nearest zero, with step * d = gap modulo 2**bits; None when there is none (or step is 0)."""
+    mod = 1 << bits
+    step, gap = step % mod, gap % mod
+    if not step:
+        return None
+    s = (step & -step).bit_length() - 1        # step = 2**s * an odd number
+    if gap & ((1 << s) - 1):
+        return None
+    m = mod >> s
+    d = ((gap >> s) * pow(step >> s, -1, m)) % m if m > 1 else 0
+    return d - m if d > m // 2 else d
+
+
+def linear_variants(before: dict, after: dict, value: int, delta: int = 1) -> list[int]:
+    """Values for an input that held `value` in the run that gave `before` and `value + delta` in the run that gave
+    `after` ({pc: (x, y, size)}, first_sides()): where a compare's one side moved (by any step: a count, `now -
+    due`, `n - 1`, an index times its element's size) and the other did not, the side is taken to follow the input
+    in steps of that size, and the input is moved by as many deltas as bring the side to the other and one past it
+    either way (solve_step; none where the steps cannot land there). Only an input, never a verdict: a guess that is
     wrong is one more input compared."""
     out: list[int] = []
     full = (1 << 64) - 1
@@ -3468,18 +3496,13 @@ def linear_variants(before: dict, after: dict, value: int) -> list[int]:
         x2, y2, size2 = after[pc]
         if size2 != size:
             continue
-        mask = (1 << 8 * size) - 1
         for (p, q, p2, q2) in ((x, y, x2, y2), (y, x, y2, x2)):
             if q2 != q:
                 continue
-            step = (p2 - p) & mask
-            slope = 1 if step == 1 else -1 if step == mask else 0
-            if not slope:
-                continue
             for t in neighbours(q, size, False):
-                d = (t - p) & mask
-                d = d - (mask + 1) if d >> (8 * size - 1) else d   # (the shorter way round)
-                out.append((value + slope * d) & full)
+                d = solve_step(p2 - p, t - p, 8 * size)
+                if d is not None:
+                    out.append((value + d * delta) & full)
     return list(dict.fromkeys(v for v in out if v != value))
 
 
@@ -3537,8 +3560,9 @@ def operand_rounds(oracle, a: int) -> int:
         out += [(("f", n), ovr.get(("f", n), pcode_emu.f_to(n + 0.5, 4)))
                 for n in range(1, min(getattr(base, "calls", 0), TARGET_CALLS) + 1)]
         # (every word read, up to OPERAND_WORDS, not the sweeps' first few: a pointer read through two others, late
-        # in a run, is matched by its value)
-        out += [(("m", w), whole_word(base, w)) for w in base.read_words[:OPERAND_WORDS] if mutable(w)]
+        # in a run, is matched by its value; the value the input gave it, from the machine not yet run, not what
+        # the run left there: a field the function writes, a state, holds another value at its end)
+        out += [(("m", w), input_word(m, w)) for w in base.read_words[:OPERAND_WORDS] if mutable(w)]
         out += [(("o", k), r) for k, r in getattr(base, "out_words", ())]
         return out
 
@@ -3581,24 +3605,31 @@ def operand_rounds(oracle, a: int) -> int:
         aim = {c for b in left for c in feed.get(b, ())} | set(left)
         found: list = []
         for seed, ovr, base in frontier(aim, fresh):
+            # (the compares deciding a one-way branch first, then the moved inputs below, then the other compares)
             srcs = sources(seed, ovr, base)
-            for key, v in operand_variants(operand_sides(base, inside, aim, tables), srcs):
+            for key, v in operand_variants(operand_sides(base, inside, aim, tables, True), srcs):
                 if stop():
                     return state["added"]
                 attempt(seed, {**ovr, key: v}, found)
             # (then a side computed from an input by more than a small add: each input moved by one, and where a
             # compare deciding a one-way branch moved with it, the input set to bring it to the other side)
+            # (a memory word moved in its high half too: a 32-bit field at its offset 4)
             before = first_sides(base, aim)
-            for key, v in (srcs[:OPERAND_PROBES] if before else ()):
+            probes = [(key, v, delta) for key, v in srcs for delta in ((1, 1 << 32) if key[0] == "m" else (1,))]
+            for key, v, delta in (probes[:OPERAND_PROBES] if before else ()):
                 if stop():
                     return state["added"]
-                m = attempt(seed, {**ovr, key: (v + 1) & ((1 << 64) - 1)}, found)
+                m = attempt(seed, {**ovr, key: (v + delta) & ((1 << 64) - 1)}, found)
                 if m is None:
                     continue
-                for t in linear_variants(before, first_sides(m, aim), v):
+                for t in linear_variants(before, first_sides(m, aim), v, delta):
                     if stop():
                         return state["added"]
                     attempt(seed, {**ovr, key: t}, found)
+            for key, v in operand_variants(operand_sides(base, inside, aim, tables, False), srcs):
+                if stop():
+                    return state["added"]
+                attempt(seed, {**ovr, key: v}, found)
         if not found:
             break
         fresh = found

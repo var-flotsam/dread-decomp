@@ -257,10 +257,26 @@ class LinearVariants(unittest.TestCase):
         after = {0x10: (5, 100 - 51, 4)}
         self.assertEqual(equiv_test.linear_variants(before, after, 50), [95, 94, 96])
 
-    def test_a_side_that_did_not_move_by_one_or_whose_other_side_moved_gives_nothing(self):
-        self.assertEqual(equiv_test.linear_variants({1: (4, 9, 4)}, {1: (6, 9, 4)}, 3), [])     # moved by two
+    def test_a_side_that_moves_in_larger_steps_lands_where_the_steps_reach(self):
+        # side 4 moving by 2 an input step: 9 cannot be reached, 10 and 8 can
+        self.assertEqual(equiv_test.linear_variants({1: (4, 9, 4)}, {1: (6, 9, 4)}, 3), [6, 5])
+        # a count times 8 (`lsl x8, x8, #3; cbz x8`): the count brought to 0, and the field in a word's high half
+        # (0 + 1 and 0 - 1 are no multiple of 8 away)
+        self.assertEqual(equiv_test.linear_variants({1: (0x28, 0, 8)}, {1: (0x30, 0, 8)}, 5), [0])
+        self.assertEqual(equiv_test.linear_variants({1: (0x28, 0, 4)}, {1: (0x30, 0, 4)}, 7 | 5 << 32, 1 << 32), [7])
+
+    def test_a_side_that_did_not_move_or_whose_other_side_moved_gives_nothing(self):
+        self.assertEqual(equiv_test.linear_variants({1: (4, 9, 4)}, {1: (4, 9, 4)}, 3), [])     # did not move
         self.assertEqual(equiv_test.linear_variants({1: (4, 9, 4)}, {1: (5, 10, 4)}, 3), [])    # both moved
         self.assertEqual(equiv_test.linear_variants({1: (4, 9, 4)}, {}, 3), [])                 # not reached
+
+    def test_solve_step(self):
+        self.assertEqual(equiv_test.solve_step(1, -45, 32), -45)
+        self.assertEqual(equiv_test.solve_step(-1, -45, 32), 45)
+        self.assertEqual(equiv_test.solve_step(8, 16, 64), 2)
+        self.assertEqual(equiv_test.solve_step(3, 1, 8), (pow(3, -1, 256) + 128) % 256 - 128)  # 3 * 171 = 1 mod 256
+        self.assertIsNone(equiv_test.solve_step(8, 4, 64))
+        self.assertIsNone(equiv_test.solve_step(0, 4, 64))
 
     def test_first_sides_keeps_the_first_compare_at_each_address(self):
         run = _Run((), (), ocompares=[(8, 1, 2, 4), (8, 3, 4, 4)], compares=[(4, 5, 1 << 40)])
