@@ -12,7 +12,10 @@ with an ATTEMPT line: how many are graded, the best score, how many are left. Wh
 does not build any more (BUDGET SPENT, exit status 3). What does not count: a build failure (as many as the
 budget are free, then each one counts), and CONFIRM runs after a match (declfile.py's fixes are graded again).
 Outside a running job (coord.py land, a hand run) nothing is counted. The count also keeps the file last
-graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it.
+graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it. With it the
+sha256 of that file's bytes as try.py read them before grading (`last_sha`, a text already graded included) and the
+run (`started`, from config.json): finish.py puts the committed text back in a last-mile target only when the
+record is this run's and the file still holds exactly that text.
 
 The early stop (#1184). A run may set a line in config.json (`early_stop`: {"after": N, "under": S}, from
 prepare.py --early-stop-after/--early-stop-under): once a job has N graded attempts without a match and its best
@@ -237,6 +240,18 @@ def count(state, lines, returncode):
     return f"ATTEMPT {n} of {budget} graded (best {best(state):.1f}%). {budget - n} left."
 
 
+def note_text(state, src, started=None):
+    """The file this job grades (what coord.py rebuilds a result from when a worker writes none), the sha256 of its
+    bytes as read before trymatch runs, so the text graded (`last_sha`: finish.py puts the committed text back in a
+    last-mile target only over it), and the run it belongs to (config.json `started`)."""
+    state["file"] = repo_path(src)
+    state["started"] = started
+    try:
+        state["last_sha"] = hashlib.sha256(Path(src).read_bytes()).hexdigest()
+    except OSError:
+        state["last_sha"] = None
+
+
 def main():
     args = [x for x in sys.argv[1:] if x != "--full"]
     full = "--full" in sys.argv
@@ -258,9 +273,14 @@ def main():
         seen, seen_path = load_seen(entry["addr"], config().get("started"))
         prev = seen["texts"].get(key) if key else None
         if prev:
+            note_text(state, src, config().get("started"))
+            state_path.parent.mkdir(parents=True, exist_ok=True)
+            state_path.write_text(json.dumps(state), encoding="utf-8")
             print(already_line(prev))
             print(prev["output"])
             return prev["returncode"]
+    if entry:
+        note_text(state, src, config().get("started"))   # the bytes trymatch is about to grade
     py = ROOT / ".venv" / "Scripts" / "python.exe"
     if not py.exists():
         py = Path(sys.executable)
@@ -271,7 +291,6 @@ def main():
     output = shown(lines, p.returncode, full)
     if entry:
         deadline = count(state, lines, p.returncode)
-        state["file"] = repo_path(src)   # what coord.py rebuilds a result from when a worker writes none
         state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(json.dumps(state), encoding="utf-8")
         if key:

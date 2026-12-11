@@ -99,6 +99,61 @@ class History(Repo):
         self.assertEqual(policy_check.push_ranges([f"(delete) {z} refs/heads/gone {'4' * 40}"])[0], [])
 
 
+class Tree(Repo):
+    """--tree: the tree a commit not made yet would hold (coord.py finish builds it with `git write-tree` in a
+    temporary index, untracked files included), read from its blobs."""
+
+    def tree(self) -> str:
+        index = Path(self.tmp.name) / "tmp.index"
+        env = {**os.environ, "GIT_INDEX_FILE": str(index)}
+        git(self.repo, "read-tree", "HEAD", env=env)
+        git(self.repo, "add", "-A", env=env)
+        return git(self.repo, "write-tree", env=env).stdout.strip()
+
+    def check(self, tree: str):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = policy_check.check_tree(self.repo, tree, "main")
+        return rc, buf.getvalue()
+
+    def test_untracked_and_modified_files_are_read_from_the_tree(self):
+        git(self.repo, "checkout", "-q", "-b", "topic")
+        self.commit({"kept.md": "fine\n", "gone.md": "x\n"}, "topic")
+        (self.repo / "new dir").mkdir()
+        (self.repo / "new dir" / "café.md").write_text(f"see {HOME}\n", encoding="utf-8")   # untracked
+        (self.repo / "kept.md").write_text("a" * (policy_check.MAX_BYTES + 1), encoding="utf-8")  # modified
+        (self.repo / "gone.md").unlink()
+        tree = self.tree()
+        rc, out = self.check(tree)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("new dir/café.md", out)
+        self.assertIn("home path", out)
+        self.assertIn("kept.md", out)
+        self.assertIn(f"policy: 2 files of tree {tree[:12]} changed since main checked, 2 problems", out)
+        self.assertEqual(git(self.repo, "status", "--porcelain").stdout.count("??"), 1)   # the real index as it was
+
+    def test_a_path_the_console_cannot_encode_is_shown_escaped(self):
+        git(self.repo, "checkout", "-q", "-b", "topic")
+        (self.repo / "名前.md").write_text(f"see {HOME}\n", encoding="utf-8")
+        raw = io.BytesIO()
+        console = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")   # a Windows console's code page
+        with redirect_stdout(console):
+            rc = policy_check.check_tree(self.repo, self.tree(), "main")
+        console.flush()
+        out = raw.getvalue().decode("cp1252")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("policy: \\u540d\\u524d.md (blob ", out)
+        self.assertIn("home path", out)
+        self.assertIn("1 problems", out)
+
+    def test_a_clean_tree_passes(self):
+        git(self.repo, "checkout", "-q", "-b", "topic")
+        (self.repo / "ok.md").write_text("fine\n", encoding="utf-8")
+        rc, out = self.check(self.tree())
+        self.assertEqual(rc, 0, out)
+        self.assertIn("1 files of tree", out)
+
+
 class PrePushHook(Repo):
     """The hook as git runs it: a clean push goes through, a forbidden blob anywhere in the pushed commits stops
     the push, and a push that only deletes passes."""

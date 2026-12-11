@@ -424,6 +424,7 @@ python tools/policy_check.py                 # every tracked file
 python tools/policy_check.py --base <ref>    # files changed since <ref> (CI on pull requests)
 python tools/policy_check.py --commits <base>..<head>  # every blob those commits add
 python tools/policy_check.py --push <remote> < refs    # git's pre-push input: every blob the push adds
+python tools/policy_check.py --tree <tree> [--against <ref>]  # a tree's files changed since the merge base
 ```
 
 ### `tools/decl_check.py`
