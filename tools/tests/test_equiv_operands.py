@@ -1,0 +1,330 @@
+"""tools/equiv_test.py's operand phase and pcode_emu.int_compare (#1183): compares the input search did not see,
+sides placed where an input holds them at any byte offset, and the phase's gate. Synthetic words only."""
+import unittest
+
+from tools.tests import _path  # noqa: F401
+import equiv_test
+import pcode_emu
+
+try:
+    import port_lift
+except Exception:  # pragma: no cover
+    port_lift = None
+
+
+def words(*ws):
+    return b"".join(w.to_bytes(4, "little") for w in ws)
+
+
+REGS = {0: 0x1122334455667788, 1: 0x00000000_0A0B0C0D, 2: 0x10, 9: 0x2A, 21: 0x7000, 31: 0x5FFF0}
+
+
+class IntCompare(unittest.TestCase):
+    """The sides of the compares Machine.compares leaves out (encodings checked against capstone)."""
+
+    def ic(self, w):
+        return pcode_emu.int_compare(w, REGS.get)
+
+    def test_an_immediate(self):
+        self.assertEqual(self.ic(0x7100053F), (0x2A, 1, 4))                     # cmp w9, #1
+
+    def test_cmn_compares_with_the_negated_immediate(self):
+        self.assertEqual(self.ic(0xB100101F), (0x1122334455667788, (1 << 64) - 4, 8))   # cmn x0, #4
+
+    def test_an_immediate_against_the_stack_pointer(self):
+        self.assertEqual(self.ic(0xF10043FF), (0x5FFF0, 0x10, 8))                # cmp sp, #0x10
+
+    def test_ccmp_with_a_register_and_with_an_immediate(self):
+        self.assertEqual(self.ic(0xFA551000), (0x1122334455667788, 0x7000, 8))   # ccmp x0, x21, #0, ne
+        self.assertEqual(self.ic(0x7A430824), (0x0A0B0C0D, 3, 4))                # ccmp w1, #3, #4, eq
+        self.assertEqual(self.ic(0x3A410820), (0x0A0B0C0D, 0xFFFFFFFF, 4))       # ccmn w1, #1, #0, eq
+
+    def test_shifted_and_extended_registers(self):
+        self.assertEqual(self.ic(0xEB020C3F), (0x0A0B0C0D, 0x80, 8))             # cmp x1, x2, lsl #3
+        self.assertEqual(self.ic(0x6B82103F), (0x0A0B0C0D, 1, 4))                # cmp w1, w2, asr #4
+        self.assertEqual(self.ic(0xEB21401F), (0x1122334455667788, 0x0A0B0C0D, 8))   # cmp x0, w1, uxtw
+
+    def test_what_machine_compares_records_and_other_words_are_none(self):
+        for w in (0xEB01001F,     # cmp x0, x1: Machine.compares has it
+                  0x91000420,     # add x0, x1, #1 (no flags)
+                  0x9240001F):    # and sp, x0, #1 (no flags)
+            self.assertIsNone(self.ic(w), hex(w))
+
+    def test_subs_that_keeps_its_result_counts_as_a_compare(self):
+        self.assertEqual(self.ic(0xF1000420), (0x0A0B0C0D, 1, 8))                # subs x0, x1, #1
+        self.assertEqual(self.ic(0x6B010008), (0x55667788, 0x0A0B0C0D, 4))       # subs w8, w0, w1
+
+    def test_bit_tests_flip_what_decides_them(self):
+        regs = {**REGS, 8: 0x2B}
+        ic = lambda w: pcode_emu.int_compare(w, regs.get)  # noqa: E731
+        self.assertEqual(ic(0x7200011F), (0x2B, 0x2A, 4))                        # tst w8, #1: the bit cleared
+        self.assertEqual(ic(0x72001D09), (0x2B, 0x00, 4))                        # ands w9, w8, #0xff: all cleared
+        self.assertEqual(ic(0x7201001F), (0x55667788, 0x55667788 | 1 << 31, 4))  # tst w0, #0x80000000: set
+        self.assertEqual(ic(0xEA01001F), (0x1122334455667788, 0x1122334455667788 & ~0x0A0B0C0D, 8))  # tst x0, x1
+        self.assertEqual(ic(0xF240081F), (0x1122334455667788, 0x1122334455667789, 8))   # tst x0, #7: bit 0 set
+
+    def test_bitmask_immediates(self):
+        self.assertEqual(pcode_emu.bitmask_immediate(0, 0, 0, 32), 1)
+        self.assertEqual(pcode_emu.bitmask_immediate(0, 0, 7, 32), 0xFF)
+        self.assertEqual(pcode_emu.bitmask_immediate(0, 1, 0, 32), 0x80000000)
+        self.assertEqual(pcode_emu.bitmask_immediate(1, 0, 2, 64), 7)
+        self.assertEqual(pcode_emu.bitmask_immediate(0, 0, 0x3C, 64), 0x5555555555555555)   # 01 replicated
+        self.assertIsNone(pcode_emu.bitmask_immediate(0, 0, 0x3F, 32))
+
+    def test_branches_that_test_a_register(self):
+        self.assertEqual(self.ic(0xB4000040), (0x1122334455667788, 0, 8))        # cbz x0, #8
+        self.assertEqual(self.ic(0x35000041), (0x0A0B0C0D, 0, 4))                # cbnz w1, #8
+        self.assertEqual(self.ic(0x36000041), (0x0A0B0C0D, 0x0A0B0C0C, 4))       # tbz w1, #0, #8
+        self.assertEqual(self.ic(0x37280049), (0x2A, 0x0A, 4))                   # tbnz w9, #5, #8
+        self.assertEqual(self.ic(0xB7F80042), (0x10, 0x10 | 1 << 63, 8))         # tbnz x2, #0x3f, #8
+
+    def test_the_cheap_test_lets_every_compare_through(self):
+        for w in (0x7100053F, 0xB100101F, 0xF10043FF, 0xFA551000, 0x7A430824, 0x3A410820, 0xEB020C3F, 0x6B82103F,
+                  0xEB21401F, 0x2B01001F, 0xB4000040, 0x35000041, 0x36000041, 0xB7F80042, 0x71000508, 0x6B010008,
+                  0x7200011F, 0xEA01001F, 0x72001D09, 0xF240081F):
+            self.assertTrue(pcode_emu.maybe_int_compare(w), hex(w))
+        self.assertFalse(pcode_emu.maybe_int_compare(0x91000420))   # add x0, x1, #1
+        self.assertFalse(pcode_emu.maybe_int_compare(0xD503201F))   # nop
+
+    def test_cmn_of_two_registers_is_recorded_here(self):
+        self.assertEqual(self.ic(0x2B01001F), (0x55667788, (-0x0A0B0C0D) & 0xFFFFFFFF, 4))   # cmn w0, w1
+
+
+CMP_W8_5, B_HI, B_NE, BR_X10, NOP = 0x7100151F, 0x54000208, 0x54000041, 0xD61F0140, 0xD503201F
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class JumpTableChecks(unittest.TestCase):
+    def test_the_bounds_check_by_its_address(self):
+        self.assertEqual(equiv_test.jump_table_checks(words(NOP, CMP_W8_5, B_HI, NOP, BR_X10), 0x100), {0x104: 5})
+
+    def test_no_indirect_branch_no_check(self):
+        self.assertEqual(equiv_test.jump_table_checks(words(CMP_W8_5, B_HI, NOP), 0x100), {})
+
+
+class OperandVariants(unittest.TestCase):
+    def test_a_side_held_in_a_register_s_high_byte(self):
+        # `(a >> 24) == 2` saw 7: x1's byte 3 is set to 2, 3 and 1, the rest left as it was
+        got = equiv_test.operand_variants([(7, 2, 4, ())], [(("r", 1), 0x07ABCDEF)])
+        self.assertEqual(got, [(("r", 1), 0x02ABCDEF), (("r", 1), 0x03ABCDEF), (("r", 1), 0x01ABCDEF)])
+
+    def test_a_call_result_compared_with_a_register(self):
+        # `r != nullptr && r == this` (ccmp): the call's x0 takes this, and one past it either way
+        this, r = 0x500000001000, 0x500000002000
+        got = equiv_test.operand_variants([(r, this, 8, ())], [(("c", 1), r)])
+        self.assertEqual(got[0], (("c", 1), this))
+
+    def test_a_switch_bound_takes_every_index(self):
+        got = equiv_test.operand_variants([(9, 5, 4, tuple(range(6)))], [(("r", 1), 0x09000000)])
+        self.assertEqual([v for _, v in got], [i << 24 for i in range(6)])
+
+    def test_a_side_computed_by_a_small_subtract(self):
+        # `(a >> 24) - 1` against the bound saw 8 where x1's top byte is 9: set off by one
+        got = equiv_test.operand_variants([(8, 5, 4, tuple(range(6)))], [(("r", 1), 0x09000000)])
+        self.assertIn((("r", 1), 0x01000000), got)    # index 0
+        self.assertIn((("r", 1), 0x06000000), got)    # index 5
+
+    def test_exact_bytes_come_before_bytes_a_delta_off(self):
+        got = equiv_test.operand_variants([(8, 5, 4, ())], [(("r", 1), 0x09000000), (("m", 0x10), 0x08)])
+        self.assertEqual(got[0], (("m", 0x10), 0x05))
+
+    def test_a_zero_side_matches_at_the_lowest_offset_only_and_last(self):
+        got = equiv_test.operand_variants([(0, 3, 4, ()), (6, 3, 4, ())], [(("r", 0), 0x0006)])
+        self.assertEqual(got[0], (("r", 0), 0x03))
+        self.assertTrue(all(v & 0xFF00 == 0 for _, v in got))   # (byte 1, which is 0 too, is left alone)
+
+    def test_a_float_side_is_matched_whole_and_stepped_a_float_either_way(self):
+        one, two = pcode_emu.f_to(1.0, 4), pcode_emu.f_to(2.0, 4)
+        got = equiv_test.operand_variants([(one, two, 4, (), True)],
+                                          [(("r", 100), one), (("m", 0x10), one << 32 | 0x3F00)])
+        self.assertEqual(got[0], (("r", 100), two))
+        self.assertEqual(len([k for k, _ in got if k == ("r", 100)]), 3)
+        self.assertIn((("m", 0x10), two << 32 | 0x3F00), got)       # the high half of the word, the low left alone
+        # (no delta and no unaligned offset: a float is not a small count)
+        self.assertEqual(len(got), 6)
+
+    def test_a_pointer_tested_for_null_takes_null(self):
+        p = 0x500000003000
+        got = equiv_test.operand_variants([(p, 0, 8, ())], [(("m", 0x20), p), (("c", 2), 7)])
+        self.assertEqual(got[0], (("m", 0x20), 0))
+
+    def test_equal_sides_give_nothing_and_the_limit_holds(self):
+        self.assertEqual(equiv_test.operand_variants([(4, 4, 4, ())], [(("r", 0), 4)]), [])
+        many = [(i, i + 100, 4, ()) for i in range(1, 60)]
+        self.assertEqual(len(equiv_test.operand_variants(many, [(("r", 0), i) for i in range(1, 60)], limit=7)), 7)
+
+
+class _Run:
+    def __init__(self, visited, outcomes, ocompares=(), compares=()):
+        self.visited, self.outcomes = set(visited), set(outcomes)
+        self.ocompares, self.compares = list(ocompares), list(compares)
+        self.read_words, self.read_at, self.calls, self.results, self.out_words = [], {}, 0, [], []
+
+    def peek(self, w, n):
+        return 0
+
+
+class _Image:
+    relocs: dict = {}
+    rodata = (0, 0)
+
+    @staticmethod
+    def in_text(off):
+        return False
+
+
+class _Oracle:
+    """`cmp w8, #2; b.ne +8; nop; nop` where w8 = x0 >> 24: x0's top byte 2 runs the third instruction."""
+    A = 0x7100000100
+    CMP_W8_2 = 0x7100091F
+    CODE = words(CMP_W8_2, B_NE, NOP, NOP)
+
+    def __init__(self, base_runs):
+        self.runs = list(base_runs)
+        self.preset_orig: dict = {}
+        self.dicts: dict = {}
+        self.image_word = None
+        self.tried: list = []
+        self.orig = type("O", (), {"sizes": {self.A: 16}, "img": _Image, "function": staticmethod(lambda a: self.CODE)})
+        self.af = type("F", (), {"facts": staticmethod(lambda a: type("Facts", (), {"args": frozenset({0})}))})
+
+    def originals(self, a):
+        return self.runs
+
+    def out_of_time(self, phase):
+        return False
+
+    def machine(self, seed, inside, image_word, lift, preset, dicts, ovr, track, a):
+        return type("M", (), {"x": staticmethod(lambda k: ovr.get(("r", k), 0x07000000 if k == 0 else 0))})
+
+    def run_original(self, a, seed, ovr):
+        self.tried.append(dict(ovr))
+        x0 = ovr.get(("r", 0), 0x07000000)
+        top = (x0 >> 24) & 0xFF
+        cmp = [(a, top, 2, 4)]
+        if top == 2:
+            return _Run({a, a + 4, a + 8, a + 12}, {(a + 4, False)}, cmp)
+        return _Run({a, a + 4, a + 12}, {(a + 4, True)}, cmp)
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class OperandRounds(unittest.TestCase):
+    A = _Oracle.A
+
+    def first(self):
+        return (0, {}, _Run({self.A, self.A + 4, self.A + 12}, {(self.A + 4, True)}, [(self.A, 7, 2, 4)]))
+
+    def test_the_byte_an_immediate_compare_reads_is_set_and_the_run_kept(self):
+        oracle = _Oracle([self.first()])
+        self.assertTrue(equiv_test.coverage_incomplete(oracle, self.A))
+        self.assertEqual(equiv_test.operand_rounds(oracle, self.A), 1)
+        self.assertEqual(oracle.runs[-1][1], {("r", 0): 0x02000000})
+        self.assertFalse(equiv_test.coverage_incomplete(oracle, self.A))
+        self.assertEqual(equiv_test.operand_rounds(oracle, self.A), 0)     # covered: nothing more is run
+
+    def test_a_hardened_round_s_input_is_never_a_base(self):
+        # an alias input changed would still count as one (coverage_verdict), so only plain inputs are bases
+        run = self.first()
+        oracle = _Oracle([(0, {equiv_test.ALIAS: 1}, run[2]), (0, {pcode_emu.CLOBBER: 1}, run[2])])
+        self.assertEqual(equiv_test.operand_rounds(oracle, self.A), 0)
+        self.assertEqual(oracle.tried, [])
+
+    def test_a_covered_function_is_not_incomplete(self):
+        a = self.A
+        oracle = _Oracle([self.first(), (1, {}, _Run({a, a + 4, a + 8, a + 12}, {(a + 4, False)}))])
+        self.assertFalse(equiv_test.coverage_incomplete(oracle, a))
+
+
+class _LinearOracle(_Oracle):
+    """`cmp x8, x9; b.ne +8; nop; nop` where x8 = x0 - 1000 and x9 = 40000: a side no input holds the bytes of."""
+    def run_original(self, a, seed, ovr):
+        self.tried.append(dict(ovr))
+        side = (ovr.get(("r", 0), 0x07000000) - 1000) & ((1 << 64) - 1)
+        cmp = [(a, side, 40000)]
+        if side == 40000:
+            return _Run({a, a + 4, a + 8, a + 12}, {(a + 4, False)}, compares=cmp)
+        return _Run({a, a + 4, a + 12}, {(a + 4, True)}, compares=cmp)
+
+
+class LinearVariants(unittest.TestCase):
+    def test_a_side_that_moves_with_the_input_is_brought_to_the_other(self):
+        before = {0x10: (0x7000 - 1000, 40000, 8)}
+        after = {0x10: (0x7000 - 999, 40000, 8)}
+        self.assertEqual(equiv_test.linear_variants(before, after, 0x7000), [41000, 41001, 40999])
+
+    def test_a_side_that_moves_the_other_way(self):
+        before = {0x10: (5, 100 - 50, 4)}            # y = 100 - input, input 50
+        after = {0x10: (5, 100 - 51, 4)}
+        self.assertEqual(equiv_test.linear_variants(before, after, 50), [95, 94, 96])
+
+    def test_a_side_that_did_not_move_by_one_or_whose_other_side_moved_gives_nothing(self):
+        self.assertEqual(equiv_test.linear_variants({1: (4, 9, 4)}, {1: (6, 9, 4)}, 3), [])     # moved by two
+        self.assertEqual(equiv_test.linear_variants({1: (4, 9, 4)}, {1: (5, 10, 4)}, 3), [])    # both moved
+        self.assertEqual(equiv_test.linear_variants({1: (4, 9, 4)}, {}, 3), [])                 # not reached
+
+    def test_first_sides_keeps_the_first_compare_at_each_address(self):
+        run = _Run((), (), ocompares=[(8, 1, 2, 4), (8, 3, 4, 4)], compares=[(4, 5, 1 << 40)])
+        self.assertEqual(equiv_test.first_sides(run, {4, 8}), {4: (5, 1 << 40, 8), 8: (1, 2, 4)})
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class LinearProbes(unittest.TestCase):
+    def test_an_input_moved_by_one_finds_the_side_that_follows_it(self):
+        a = _Oracle.A
+        first = _LinearOracle([]).run_original(a, 0, {})
+        oracle = _LinearOracle([(0, {}, first)])
+        oracle.tried.clear()
+        self.assertEqual(equiv_test.operand_rounds(oracle, a), 1)
+        self.assertEqual(oracle.runs[-1][1], {("r", 0): 41000})
+        self.assertIn({("r", 0): 0x07000001}, oracle.tried)          # the probe came first
+
+
+class _TracedOracle(_Oracle):
+    """A run that makes 5000 distinct accesses: cut at pcode_emu.MAX_TRACE (4096), whole at a longer limit."""
+    def run_original(self, a, seed, ovr):
+        self.tried.append(dict(ovr))
+        r = _Run({a}, set())
+        r.traced = {(0x500000000000 + 8 * i, 8, False): None for i in range(min(5000, pcode_emu.MAX_TRACE))}
+        r.trace_full = 5000 > pcode_emu.MAX_TRACE
+        return r
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class LongerTraces(unittest.TestCase):
+    A = _Oracle.A
+
+    def test_a_cut_base_is_traced_again_only_when_asked(self):
+        oracle = _TracedOracle([])
+        oracle.runs = [(0, {}, oracle.run_original(self.A, 0, {}))]
+        oracle.tried.clear()
+        equiv_test.hardened_rounds(oracle, self.A)
+        self.assertFalse(equiv_test.ALIAS_STATS[self.A][3])      # cut: not every way to alias is known
+        self.assertEqual(oracle.tried, [])
+        equiv_test.hardened_rounds(oracle, self.A, equiv_test.WHOLE_TRACE)
+        self.assertTrue(equiv_test.ALIAS_STATS[self.A][3])       # traced again, whole
+        self.assertEqual(oracle.tried, [{}])                      # the same input, once
+        self.assertEqual(pcode_emu.MAX_TRACE, 4096)               # the limit as it was
+
+    def test_the_longer_trace_is_tried_only_after_every_input_agreed(self):
+        import inspect
+        src = inspect.getsource(equiv_test.judge)
+        first = src.index("oracle.check(")
+        again = src.index("hardened_rounds(oracle, a, WHOLE_TRACE)")
+        self.assertLess(first, again)
+        self.assertIn('if v == "pass" and not differs and WHOLE_TRACE and stats and not stats[3]', src)
+
+
+class JudgeGate(unittest.TestCase):
+    def test_the_phase_runs_only_where_the_earlier_phases_left_coverage_incomplete(self):
+        # (the gate that keeps every verdict the earlier phases could reach: read from judge's text, since judge
+        # needs an object and the dump to run)
+        import inspect
+        src = inspect.getsource(equiv_test.judge)
+        gate = src.index("coverage_incomplete(oracle, a)")
+        self.assertLess(src.index("hardened_rounds(oracle, a)"), gate)
+        self.assertLess(gate, src.index("operand_rounds(oracle, a)"))
+        self.assertLess(src.index("operand_rounds(oracle, a)"), src.index("oracle.check("))
+
+
+if __name__ == "__main__":
+    unittest.main()

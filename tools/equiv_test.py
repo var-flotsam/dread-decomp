@@ -107,7 +107,9 @@ across a load through another pointer, passed the rules before):
                      the inputs whose comparison reached a verdict (an input skipped counts for nothing), with
                      at least MIN_COMPARED of them; for a function that calls, one round where callees wrote
                      memory; for one with a way for its pointers (or a pointer and a global) to alias, every
-                     base trace whole (at most pcode_emu.MAX_TRACE accesses), every such way tried (at most
+                     base trace whole (at most pcode_emu.MAX_TRACE accesses; since 2026-12-11, #1183, a base
+                     cut there is traced again up to WHOLE_TRACE when every input agreed, and the alias inputs
+                     of its whole trace are run and compared too: longer_trace()), every such way tried (at most
                      ALIAS_LIMIT) and one alias round compared. Without that the verdict is
                      `inconclusive`, never `pass`.
 
@@ -201,7 +203,14 @@ returns 1 on a clear guard and 0 on a set one (or loses the race to another thre
 the guard, __cxa_atexit returns 0; each is still a call event, compared. And inputs with every guard the original
 checks clear, every one set, each one clear alone, each acquire losing the race and each guard cleared again after
 its release (guard_inputs, race_inputs), from the first runs, the runs each later phase keeps, and every sweep's
-frontier: a guard checked late in a large function, or a second time, was before seen in one state only.
+frontier: a guard checked late in a large function, or a second time, was before seen in one state only. Since
+2026-12-11 (#1183), for a function the phases above and the hardened rounds still leave short of full coverage
+(coverage_incomplete(), on every run of the original), an operand phase (operand_rounds()): every compare a run made,
+those Machine.compares never recorded too (an immediate, a shifted or extended register, ccmp and ccmn, the register
+a cbz or tbz tests: pcode_emu.int_compare), sets an input that holds one side's bytes, at any byte offset and in an
+argument register, a memory word, a call's result or an out-parameter word, to the other side and one past it, and a
+switch's bounds check to every index; and each input moved by one, where a compare deciding a one-way branch moves
+with it, set to bring that side to the other (linear_variants). A function those phases covered gets no input more.
 
 Needs the dump, the Ghidra-derived caches of the port oracle (build/port/abi_facts_v*.pickle and
 pcode_cache.pickle; tools/worktree_setup.py --oracle copies them into a worktree) and, for names other than
@@ -345,6 +354,16 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            of the mutation gate needs a function whose file the tool can show holds no other code it may run
 #            (Gate.small_body(), own_file_helpers(), owner 2026-12-09). Only the rows of functions with such a static that differs, and the `behaves` rows
 #            on the small-body exception, can change: the others are carried (carried(), written by --carry).)
+#            (Not raised, 2026-12-11, #1183: the operand phase (operand_rounds()) runs only for a function whose
+#            original every earlier phase and the hardened rounds left with an instruction unrun or a branch one way
+#            (coverage_incomplete(), over every run, compared or not). Such a function could reach no `proved` cross-
+#            check pass, `tested` or `behaves` before; its earlier inputs come first in the comparison, so an earlier
+#            `fail`, a bound-only or a void-result verdict is reached as before; only a coverage `inconclusive` can
+#            change, and only by more inputs compared, never by a rule relaxed. A function that reached full
+#            coverage before runs exactly as before: no row's verdict can change but such an `inconclusive` (and a
+#            proved row's cross-check that was inconclusive on coverage). The same day, the same reasoning: a base
+#            traced again up to WHOLE_TRACE (longer_trace()) only where every input agreed and coverage_verdict would
+#            say `inconclusive` for a cut trace or for an earlier reason of its own; the earlier inputs come first.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
@@ -3301,6 +3320,291 @@ def result_variants(sides, results: list[int], fresults: list[int], outs=()) -> 
     return out
 
 
+# --- operands placed where an input holds them (2026-12-11, #1183) ------------------------------------------
+# The survey of the drafts' `--any-kind` verdicts (#1183) found the input search blind to two kinds of compare that
+# decide a branch: those Machine.compares does not record (an immediate: `cmp w9, #2` where w9 is a byte of an
+# argument, `(a >> 24) == 2`, or a switch's bounds check on such a byte; a `ccmp`: `r != nullptr && r == this`, a
+# call's result against a register), and a side held in an input at a byte offset that is not a multiple of the
+# compare's width (placed_variants looks only there, and only in memory words, never in an argument register or a
+# call's result). Here every integer compare a run made (Machine.compares and Machine.ocompares, pcode_emu.
+# int_compare) gives inputs: wherever an argument register, a memory word the run read, a call's x0 or an
+# out-parameter word holds one side's bytes, at any byte offset, those bytes set to the other side and one past it
+# either way; for a switch's bounds check, to every index of the table. A side computed from an input by more than a
+# small add (`now - due` against a window, a count less one) is found by moving each input by one: where a compare
+# deciding a one-way branch moved by one with it and its other side did not, the input is set so the two meet
+# (linear_variants). The phase runs only for a function whose
+# original the earlier phases left without full coverage after the hardened rounds (judge(), coverage_incomplete()):
+# no function they covered gets an input more, so no verdict they could reach changes. Its inputs are inputs like
+# any other: compared on both versions, with their callee-write twins (hardened_rounds again), and the bar stays where
+# it was, every instruction and both ways of every branch over the inputs compared.
+
+OPERANDS = True          # (a test, or a comparison with the earlier phases alone, turns it off)
+OPERAND_ROUNDS = 4       # rounds, while one keeps a run
+OPERAND_RUNS = 8         # runs each round starts from: those that made a compare deciding a branch still one way first
+OPERAND_LIMIT = 128      # inputs one run gives, at most
+OPERAND_SHARE = 0.5      # of the function's budget, the phase's own time (the earlier phases spent the budget)
+OPERAND_DELTAS = (1, -1, 2, -2)   # how far an input's bytes may be from a side they are taken to compute
+OPERAND_WORDS = 256      # of the words a run read, the first that may hold a side
+OPERAND_PROBES = 48      # inputs of one run moved by one, to find a side that moves with an input (linear_variants)
+
+
+def jump_table_checks(code: bytes, address: int) -> dict[int, int]:
+    """{address of a `cmp wN, #K` that bounds a switch's index: K}, as jump_table_bounds() finds them (a bounds check
+    `b.hi`/`b.hs` directly after, an indirect `br` within the next 12 instructions, K at most JUMP_TABLE_MAX)."""
+    import capstone
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    cs.detail = True
+    insns = list(cs.disasm(code, address))
+    out: dict[int, int] = {}
+    for i, x in enumerate(insns[:-1]):
+        if x.mnemonic != "cmp" or insns[i + 1].mnemonic not in ("b.hi", "b.hs"):
+            continue
+        imm = [op.imm for op in x.operands if op.type == capstone.arm64_const.ARM64_OP_IMM]
+        if imm and 0 <= imm[0] <= JUMP_TABLE_MAX and any(y.mnemonic == "br" for y in insns[i + 2:i + 14]):
+            out[x.address] = imm[0]
+    return out
+
+
+def _width(*values: int) -> int:
+    """The fewest bytes of 1, 2, 4 and 8 that hold every value."""
+    top = max(values)
+    return next(n for n in (1, 2, 4, 8) if top < 1 << 8 * n)
+
+
+def operand_sides(base, inside, aim=frozenset(), tables=None) -> list[tuple[int, int, int, tuple, bool]]:
+    """(x, y, size, targets, floating) of each compare a run made inside the function, once each: Machine.compares
+    (two registers), Machine.ocompares (an immediate, a shifted or extended register, ccmp, ccmn, and the register
+    cbz, cbnz, tbz and tbnz test) and Machine.fcompares (fcmp, fccmp). `targets`: the values the compared side is
+    set to, () for the other side and one past it either way (neighbours), every index from 0 to K for a switch's
+    bounds check (`tables`, jump_table_checks()). Those at an address of `aim` come first."""
+    tables = tables or {}
+    out = []
+    for pc, x, y in getattr(base, "compares", ()):
+        if inside(pc):
+            out.append((pc not in aim, x, y, 8 if max(x, y) >= 1 << 32 else 4, (), False))
+    for pc, x, y, size in getattr(base, "ocompares", ()):
+        if inside(pc):
+            out.append((pc not in aim, x, y, size, tuple(range(tables[pc] + 1)) if pc in tables else (), False))
+    for pc, x, y, size in getattr(base, "fcompares", ()):
+        if inside(pc):
+            out.append((pc not in aim, x, y, size, (), True))
+    out.sort(key=lambda c: c[0])
+    return list(dict.fromkeys(c[1:] for c in out))
+
+
+def operand_variants(sides, sources, limit: int = OPERAND_LIMIT) -> list[tuple[tuple, int]]:
+    """(override key, value) inputs that set one side of a compare to the other (or just past it, or, with
+    `targets`, to each target) where an input holds it: for each (x, y, size, targets[, floating]) of `sides` and
+    each (key, value) of `sources` (64-bit values: an argument register's, a memory word's 8 bytes, a call's x0 or
+    f32, an out-parameter word), every byte offset at which the value's bytes, as wide as the two sides need
+    (_width), hold x (or y), with those bytes set and the rest of the value left as it was. A float side is matched
+    whole (its size), at offsets a multiple of its size, and set to the other side and the next float either way.
+    A side of 0 matches at the lowest offset only (zero bytes are everywhere), after the others. At most `limit`, in
+    the order of `sides`."""
+    out: list[tuple[tuple, int]] = []
+    seen: set = set()
+    full = (1 << 64) - 1
+    # (passes: exact bytes; then bytes OPERAND_DELTAS off, a side computed from the input by a small add or
+    # subtract, `switch (a >> 24)` compiled as `(a >> 24) - 1` against the table's bound, set off by as much; then a
+    # side of 0, at the lowest offset alone)
+    for deltas, zero_pass in (((0,), False), (OPERAND_DELTAS, False), ((0,), True)):
+        for side in sides:
+            x, y, size, targets, floating = (*side, False)[:5]
+            if floating and deltas != (0,):
+                continue
+            smask = (1 << 8 * size) - 1
+            x, y = x & smask, y & smask
+            if x == y and not targets:
+                continue
+            for want, other in ((x, y), (y, x)):
+                if (want == 0) != zero_pass:
+                    continue
+                values = targets if targets and want == x else ()
+                n = size if floating else min(_width(want, other, *values, *[abs(d) for d in deltas]), size)
+                mask = (1 << 8 * n) - 1
+                news = list(values) or neighbours(other, n, floating)
+                for d in deltas:
+                    pattern = (want + d) & mask
+                    if d and not pattern:
+                        continue
+                    for key, s in sources:
+                        for off in (range(0, 9 - n, n if floating else 1) if pattern else (0,)):
+                            if (s >> 8 * off) & mask != pattern:
+                                continue
+                            for t in news:
+                                v = (s & ~(mask << 8 * off) & full) | (((t + d) & mask) << 8 * off)
+                                if v != s and (key, v) not in seen:
+                                    seen.add((key, v))
+                                    out.append((key, v))
+                                    if len(out) >= limit:
+                                        return out
+    return out
+
+
+def first_sides(run, pcs) -> dict[int, tuple[int, int, int]]:
+    """{pc: (x, y, size)} of the first integer compare a run made at each address of `pcs` (Machine.compares and
+    Machine.ocompares)."""
+    out: dict[int, tuple[int, int, int]] = {}
+    for pc, x, y in getattr(run, "compares", ()):
+        if pc in pcs and pc not in out:
+            out[pc] = (x, y, 8 if max(x, y) >= 1 << 32 else 4)
+    for pc, x, y, size in getattr(run, "ocompares", ()):
+        if pc in pcs and pc not in out:
+            out[pc] = (x, y, size)
+    return out
+
+
+def linear_variants(before: dict, after: dict, value: int) -> list[int]:
+    """Values for an input that held `value` in the run that gave `before` and `value + 1` in the run that gave
+    `after` ({pc: (x, y, size)}, first_sides()): where a compare's one side moved by exactly one either way and the
+    other not at all, the side is taken to follow the input (a count, `now - due`, `n - 1`), and the input is set
+    so the side lands on the other and one past it either way. Only an input, never a verdict: a guess that is
+    wrong is one more input compared."""
+    out: list[int] = []
+    full = (1 << 64) - 1
+    for pc, (x, y, size) in before.items():
+        if pc not in after:
+            continue
+        x2, y2, size2 = after[pc]
+        if size2 != size:
+            continue
+        mask = (1 << 8 * size) - 1
+        for (p, q, p2, q2) in ((x, y, x2, y2), (y, x, y2, x2)):
+            if q2 != q:
+                continue
+            step = (p2 - p) & mask
+            slope = 1 if step == 1 else -1 if step == mask else 0
+            if not slope:
+                continue
+            for t in neighbours(q, size, False):
+                d = (t - p) & mask
+                d = d - (mask + 1) if d >> (8 * size - 1) else d   # (the shorter way round)
+                out.append((value + slope * d) & full)
+    return list(dict.fromkeys(v for v in out if v != value))
+
+
+def coverage_incomplete(oracle, a: int) -> bool:
+    """Whether the original's runs the oracle holds for `a`, every one of them (compared or not), leave an
+    instruction of the function unrun or one of its conditional branches one way: then no verdict can be a pass,
+    and only then does the operand phase run (judge())."""
+    size = oracle.orig.sizes[a]
+    code = oracle.orig.function(a)
+    seen: set = set()
+    outs: set = set()
+    for _, _, m in oracle.originals(a):
+        if not isinstance(m, str):
+            seen |= m.visited
+            outs |= m.outcomes
+    seen = {x for x in seen if a <= x < a + size}
+    return len(seen) * 4 < size or bool(one_way(conditional_branches(code, a), outs))
+
+
+def operand_rounds(oracle, a: int) -> int:
+    """The operand phase (the section's comment): up to OPERAND_ROUNDS rounds of operand_variants() from
+    OPERAND_RUNS runs each, a run kept for an instruction or a branch outcome of the function no run before it
+    reached. Stops when every instruction ran and every branch went both ways, or out of time. Returns how many
+    runs were added to the oracle's list for `a`."""
+    import pcode_emu
+    runs = oracle.originals(a)
+    size = oracle.orig.sizes[a]
+    code = oracle.orig.function(a)
+    own = sorted(conditional_branches(code, a))
+    feed = feeding(code, a)
+    tables = jump_table_checks(code, a)
+    regs, extra = input_registers(oracle.af.facts(a))
+    ints = [k for k in [*regs, *extra] if k < 8]
+    floats = [k for k in [*regs, *extra] if 100 <= k < 108]
+    mutable = mutable_words(oracle)
+    state = {"seen": set(), "outs": set(), "added": 0}
+
+    def inside(pc: int) -> bool:
+        return a <= pc < a + size
+    for _, _, m in runs:
+        if not isinstance(m, str):
+            state["seen"] |= {x for x in m.visited if inside(x)}
+            state["outs"] |= {o for o in m.outcomes if o[0] in own}
+
+    def done() -> bool:
+        return len(state["seen"]) * 4 >= size and not one_way(own, state["outs"])
+
+    def sources(seed, ovr, base) -> list[tuple[tuple, int]]:
+        m = oracle.machine(seed, inside, oracle.image_word, None, oracle.preset_orig, oracle.dicts.get(a, ()), ovr,
+                           False, a)
+        out = [(("r", k), ovr.get(("r", k), m.x(k))) for k in ints]
+        out += [(("r", k), ovr.get(("r", k), m.reg(pcode_emu.Q0 + pcode_emu.QSTRIDE * (k - 100), 8))) for k in floats]
+        out += [(("c", n), r) for n, r in enumerate(list(getattr(base, "results", ()))[:TARGET_CALLS], 1)]
+        # (a call's f32 in s0: the emulator's n + 0.5 unless the input set it, as more_inputs' targeted rounds)
+        out += [(("f", n), ovr.get(("f", n), pcode_emu.f_to(n + 0.5, 4)))
+                for n in range(1, min(getattr(base, "calls", 0), TARGET_CALLS) + 1)]
+        # (every word read, up to OPERAND_WORDS, not the sweeps' first few: a pointer read through two others, late
+        # in a run, is matched by its value)
+        out += [(("m", w), whole_word(base, w)) for w in base.read_words[:OPERAND_WORDS] if mutable(w)]
+        out += [(("o", k), r) for k, r in getattr(base, "out_words", ())]
+        return out
+
+    def frontier(aim: set, fresh: list) -> list:
+        # (never a hardened round's input: an alias input changed is no longer one, and would count as one
+        # (coverage_verdict); its callee-write twin is made again by hardened_rounds)
+        kept = [r for r in runs if not isinstance(r[2], str) and ALIAS not in r[1] and pcode_emu.CLOBBER not in r[1]]
+        made = [r for r in reversed(kept) if aim & {c[0] for k in ("compares", "ocompares", "fcompares")
+                                                    for c in getattr(r[2], k, ())}]
+        return list({id(r[2]): r for r in [*fresh, *made, *reversed(kept)]}.values())[:OPERAND_RUNS]
+    fresh: list = []
+    tried = {(seed, tuple(sorted(ovr.items(), key=repr))) for seed, ovr, _ in runs}
+
+    def attempt(seed, o, found: list):
+        """The original's run on this input (None if tried before or inconclusive), kept when it reached more."""
+        tag = (seed, tuple(sorted(o.items(), key=repr)))
+        if tag in tried:
+            return None
+        tried.add(tag)
+        try:
+            m = oracle.run_original(a, seed, o)
+        except pcode_emu.Inconclusive:
+            return None
+        if {x for x in m.visited if inside(x)} - state["seen"] \
+                or {o_ for o_ in m.outcomes if o_[0] in own} - state["outs"]:
+            runs.append((seed, o, m))
+            state["seen"] |= {x for x in m.visited if inside(x)}
+            state["outs"] |= {o_ for o_ in m.outcomes if o_[0] in own}
+            state["added"] += 1
+            found.append((seed, o, m))
+        return m
+
+    def stop() -> bool:
+        return done() or oracle.out_of_time("operand inputs")
+    for _ in range(OPERAND_ROUNDS):
+        if done():
+            break
+        # (a branch still one way, and the compares that decide it: cbz, cbnz, tbz and tbnz test a register themselves)
+        left = one_way(own, state["outs"])
+        aim = {c for b in left for c in feed.get(b, ())} | set(left)
+        found: list = []
+        for seed, ovr, base in frontier(aim, fresh):
+            srcs = sources(seed, ovr, base)
+            for key, v in operand_variants(operand_sides(base, inside, aim, tables), srcs):
+                if stop():
+                    return state["added"]
+                attempt(seed, {**ovr, key: v}, found)
+            # (then a side computed from an input by more than a small add: each input moved by one, and where a
+            # compare deciding a one-way branch moved with it, the input set to bring it to the other side)
+            before = first_sides(base, aim)
+            for key, v in (srcs[:OPERAND_PROBES] if before else ()):
+                if stop():
+                    return state["added"]
+                m = attempt(seed, {**ovr, key: (v + 1) & ((1 << 64) - 1)}, found)
+                if m is None:
+                    continue
+                for t in linear_variants(before, first_sides(m, aim), v):
+                    if stop():
+                        return state["added"]
+                    attempt(seed, {**ovr, key: t}, found)
+        if not found:
+            break
+        fresh = found
+    return state["added"]
+
+
 # --- the two states of a guarded static (2026-12-05) ------------------------------------------------------
 # A guard variable's state was whatever the input's memory held there: a static's construction (the acquire, the
 # constructor, the atexit registration, the release) ran or not as the seed's bytes fell, and the systematic sweep
@@ -3743,8 +4047,27 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
                     except pcode_emu.Inconclusive:
                         continue
             hardened_rounds(oracle, a)
+            if MORE_INPUTS and OPERANDS and coverage_incomplete(oracle, a):
+                # (only where no earlier phase reached full coverage: a function they covered runs as before; the
+                # phase's own time, and the deadline as it was for the comparison after it)
+                deadline = oracle.deadline
+                oracle.deadline = port_lift._clock() + OPERAND_SHARE * budget
+                try:
+                    if operand_rounds(oracle, a):
+                        hardened_rounds(oracle, a)
+                finally:
+                    oracle.deadline = deadline
             with void_compared(soft, differs):
                 v, d, _, _ = oracle.check(a, lo, ret, agreed)
+            stats = ALIAS_STATS.get(a)
+            if v == "pass" and not differs and WHOLE_TRACE and stats and not stats[3]:
+                # Every input agreed, and only a base's trace cut at pcode_emu.MAX_TRACE stands in the way
+                # (coverage_verdict): the bases traced again, longer, the alias inputs their whole traces give run
+                # too, and every input compared again. (Nothing else reaches here: no other verdict changes.)
+                if hardened_rounds(oracle, a, WHOLE_TRACE):
+                    agreed = []
+                    with void_compared(soft, differs):
+                        v, d, _, _ = oracle.check(a, lo, ret, agreed)
             LAST[a] = (list(oracle.orig_runs.get(a, ())), ret)
         except Exception as e:  # the emulator on an instruction or a state it does not model
             return "inconclusive", f"emulator: {type(e).__name__}: {e}"
@@ -4050,9 +4373,29 @@ def hardened_inputs(runs: list, bases: list, calls: bool, is_global=None, limit:
 ALIAS_STATS: dict[int, tuple] = {}  # address -> (pointers, shapes, tried, every base's trace whole) of its last rounds
 
 
-def hardened_rounds(oracle, a: int) -> int:
+WHOLE_TRACE = 1 << 16   # distinct accesses a base run is traced to again, when its first trace was cut (judge())
+
+
+def longer_trace(oracle, a: int, seed: int, ovr: dict, limit: int):
+    """The original's run on this input once more, its accesses traced up to `limit` distinct ones instead of
+    pcode_emu.MAX_TRACE (the same run: the emulator is deterministic; only what it records changes). None when the
+    run is inconclusive."""
+    import pcode_emu
+    before = pcode_emu.MAX_TRACE
+    pcode_emu.MAX_TRACE = limit
+    try:
+        return oracle.run_original(a, seed, ovr)
+    except pcode_emu.Inconclusive:
+        return None
+    finally:
+        pcode_emu.MAX_TRACE = before
+
+
+def hardened_rounds(oracle, a: int, trace_limit: int | None = None) -> int:
     """hardened_inputs() of `a`'s inputs the oracle holds, run and added to its runs (ALIAS_STATS[a] says how
-    many pointers and shapes there were). Returns how many runs were added."""
+    many pointers and shapes there were). Returns how many runs were added. With `trace_limit`, a base whose trace
+    was cut at pcode_emu.MAX_TRACE is traced again up to that many accesses (longer_trace()), and its alias shapes
+    come from the longer trace (judge(): only where the comparison passed and a cut trace alone stood in the way)."""
     import pcode_emu
     import port_lift
     runs = oracle.originals(a)
@@ -4066,7 +4409,11 @@ def hardened_rounds(oracle, a: int) -> int:
     # (bases: the first inputs the original ended on without a fault, then the others: a run that crashed on a
     # member pointer never read what it points to, and has no pointer words to alias)
     ended = sorted(kept, key=lambda r: getattr(r[2], "fault", None) is not None)
+    cut = []
     for seed, ovr, base in ended[:ALIAS_BASES]:
+        if trace_limit and getattr(base, "trace_full", False):
+            base = longer_trace(oracle, a, seed, ovr, trace_limit) or base
+        cut.append(getattr(base, "trace_full", False))
         m = oracle.machine(seed, lambda x: a <= x < a + size, oracle.image_word, None, oracle.preset_orig,
                            oracle.dicts.get(a, ()), ovr, False, a)
         entry = {k: m.x(k) for k in regs if k < 8}
@@ -4080,7 +4427,7 @@ def hardened_rounds(oracle, a: int) -> int:
     def is_global(x: int) -> bool:
         return pcode_emu.BASE <= x < image_hi and mutable(x & ~7)
     todo, pointers, shapes, tried = hardened_inputs([(s, o) for s, o, _ in kept], bases, calls, is_global)
-    whole = not any(getattr(mo, "trace_full", False) for _, _, mo in ended[:ALIAS_BASES])
+    whole = not any(cut)
     ALIAS_STATS[a] = (pointers, shapes, tried, whole)
     seen = {(seed, tuple(sorted(ovr.items(), key=repr))) for seed, ovr, _ in runs}
     for seed, ovr in todo:
