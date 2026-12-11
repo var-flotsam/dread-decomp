@@ -71,7 +71,6 @@ struct UnkVignette_le43acc : ReflectedObject {
     UnkShape_le43acc* shape;  // 0x30
 };
 
-
 using UnkIdLists_le43acc = CRntSmallDictionary<CStrId, UnkStrIdVec>;
 
 struct UnkMinimapRects_le43acc {

@@ -1,35 +1,12 @@
 // Unit 143: the bone filter looks a bone up by the key of its name and recurses over its children.
 // Names and layouts are placeholders.
+#include "base/animation/UnkSkeletonTransformerMember_b49a1.h"
 #include "game/UnkNamedNode.h"
+#include "game/UnkNamedNodeMap.h"
 #include "game/UnkTU143.h"
 #include "game/UnkTU212.h"
 #include "game/UnkTU23.h"
 #include "types.h"
-
-// Named tree nodes by the key (CRC-64) of their names.
-struct UnkTable_l14a934 {
-    u8 pad_0x0[8];
-    UnkNamedNode* entries;  // 0x8
-    u64* keys;              // 0x10
-    u32 count;              // 0x18
-
-    UnkNamedNode* Find(u64 key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &entries[i];
-        return End();
-    }
-    UnkNamedNode* End() { return &entries[count]; }
-    UnkNamedNode* FindEntry(u64 key) {
-        UnkNamedNode* it = Find(key);
-        return it != End() ? it : nullptr;
-    }
-};
-
-struct UnkOwner_l14a934 {
-    u8 pad_0x0[0x80];
-    UnkTable_l14a934* table;  // 0x80
-};
 
 struct UnkBase_l14a934 {
     u8 pad_0x0[8];
@@ -42,25 +19,27 @@ struct UnkSecond_l14a934 {
 // Derived object whose second base is what the filter refers to.
 struct UnkMid_l14a934 : UnkBase_l14a934, UnkSecond_l14a934 {
     u8 pad_0x10[0x60];
-    UnkOwner_l14a934* owner;  // 0x70
+    UnkNamedNodeMapOwner* skeleton;  // 0x70
 };
 
-// The bone filter animtree::CBoneFilterNode hands its excluded bone names to (fn_71002e220c).
+// The bone filter animtree::CBoneFilterNode hands its bone names to (fn_71002e220c: the included ones
+// through fn_710014a92c, the excluded ones through fn_710014a934). src/game_s1/fn_710014a86c.cpp's
+// UnkArrayHolder_710014a86c is the same class as its destructor sees it, with the word at +0x8 as an
+// integer and the member at +0x38 as bytes.
 struct UnkBoneFilter_ovb0126 {
     u8 pad_0x0[8];
     UnkSecond_l14a934* mid;  // 0x8
     u8 pad_0x10[0x28];
-    u8 field_0x38;
+    UnkSkeletonTransformerMember_b49a1 member_0x38;
 };
 
 void fn_710014a934(UnkBoneFilter_ovb0126* self, u64 key) {
     UnkMid_l14a934* mid = static_cast<UnkMid_l14a934*>(self->mid);
-    UnkTable_l14a934* table = mid->owner->table;
-    UnkNamedNode* entry = table->FindEntry(key);
-    if (!entry)
+    UnkNamedNode* bone = mid->skeleton->nodes->Get(key);
+    if (!bone)
         return;
-    fn_71000152b8(&self->field_0x38, key);
-    u32 n = entry->children.count;
+    fn_71000152b8(&self->member_0x38, key);
+    u32 n = bone->children.count;
     for (u32 i = 0; i != n; ++i)
-        fn_710014a934(self, fn_7100195304(entry, i)->name.data->Key());
+        fn_710014a934(self, fn_7100195304(bone, i)->name.data->Key());
 }
