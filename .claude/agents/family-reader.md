@@ -47,7 +47,10 @@ command per step, or a script file; wait for a background command's notification
    offset cast, an untyped member, a steering form (a barrier, `volatile`, an empty `if`), a line that reads as
    decompiler output. A member listed in `data/documented_unknowns.csv` for its class is not a placeholder. It
    also fails when a comment on it, or on a member or type it touches, says something the code does not do:
-   check every such comment against the code, not against the generator's intent.
+   check every such comment against the code, not against the generator's intent. Three things are readable and
+   do not fail a function (owner, 2026-12-11): a type-erased callback slot (an untyped context pointer with a
+   function pointer); a null `T*` used only to deduce a template type; placeholders elsewhere in the same file
+   but outside the sampled function's reach.
 5. Write down each verdict with one line of why, and every close call: what made it close, how you decided it,
    and what the verdict would be the other way. Decide a close call the way the earlier rows did; where they
    are silent, the stricter reading.
