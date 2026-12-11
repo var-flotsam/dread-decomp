@@ -187,8 +187,6 @@ void __stable_sort<UnkNamedNodeOrder&, UnkNamedNode**>(UnkNamedNode** first, Unk
 }
 }  // namespace std
 
-// The child at `index`, and the first node at or under `node` with a payload (or null).
-UnkNamedNode* fn_7100195304(UnkNamedNode* node, u32 index);
 
 static inline const base::global::CStrId& UnkDcRoot() {
     return GameManagerIdTable().field_0xd40;  // "DC_Root"

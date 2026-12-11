@@ -45,7 +45,6 @@ struct UnkAimSamples_b8fb48 {
 };
 
 void fn_710062fe68(UnkAimSamples_b8fb48* self, const UnkAimSample_b8fb48* sample);
-void fn_71000152b8(UnkAimPose_b8fb48* pose, u64 bone);
 void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 time, UnkAimPose_b8fb48* pose);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.

@@ -3,7 +3,6 @@
 // Names and layouts are placeholders.
 #include "base/UnkCloneRecords.h"
 #include "base/UnkCollectionIter.h"
-#include "base/UnkNoArg.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -12,6 +11,9 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
+#include "game/CLogicShapeComponent.h"
+#include "game/UnkCentralUnitEntry.h"
+#include "game/UnkCentralUnitList.h"
 #include "game/UnkTU2563.h"
 #include "types.h"
 
@@ -69,15 +71,6 @@ struct UnkVignette_le43acc : ReflectedObject {
     UnkShape_le43acc* shape;  // 0x30
 };
 
-struct UnkHandle_le43acc {
-    u8 unk_0x0[0x10];
-    ReflectedObject* target;
-};
-struct UnkHandleList_le43acc {
-    UnkHandle_le43acc** data;
-    u32 count;
-};
-UnkHandleList_le43acc* fn_7100914230(UnkNoArg);
 
 using UnkIdLists_le43acc = CRntSmallDictionary<CStrId, UnkStrIdVec>;
 
@@ -125,12 +118,12 @@ inline bool CentreInside(UnkShape_le43acc* shape, const Rect& rect) {
 
 void fn_7100e43acc(UnkMinimapRects_le43acc* self) {
     fn_71009ba68c(reinterpret_cast<UnkNavMeshItemMember*>(&self->field_0x6320));
-    UnkHandleList_le43acc* list = fn_7100914230(UnkNoArg());
-    for (UnkHandle_le43acc **h = list->data, **end = list->data + list->count; h != end; ++h) {
-        UnkHandle_le43acc* handle = *h;
+    UnkCentralUnitList* list = fn_7100914230();
+    for (UnkCentralUnitEntry **h = list->data, **end = list->data + list->count; h != end; ++h) {
+        UnkCentralUnitEntry* handle = *h;
         if (!handle)
             continue;
-        ReflectedObject* target = handle->target;
+        ReflectedObject* target = handle->object;
         if (!target || !fn_710009d50c(target->refl_GetDynamicClass(), fn_710076238c()))
             continue;
         UnkVignette_le43acc* vignette = static_cast<UnkVignette_le43acc*>(target);
