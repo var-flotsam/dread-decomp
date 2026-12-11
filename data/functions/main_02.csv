@@ -1998,7 +1998,7 @@ address,size,name,name_source,subsystem,status
 0x71002413a0,128,fn_71002413a0,unknown,engine/reflection?,O
 0x7100241420,16,fn_7100241420,unknown,engine/reflection?,O
 0x7100241430,16,fn_7100241430,unknown,engine/reflection?,O
-0x7100241440,284,fn_7100241440,unknown,engine/reflection?,m
+0x7100241440,284,fn_7100241440,unknown,engine/reflection?,U
 0x710024155c,12,fn_710024155c,unknown,engine/reflection?,O
 0x7100241568,36,fn_7100241568,unknown,engine/reflection?,O
 0x710024158c,260,fn_710024158c,unknown,engine/reflection?,O

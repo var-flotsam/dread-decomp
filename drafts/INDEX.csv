@@ -425,6 +425,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100226d9c,276,drafts/game/media/CMovieVideoStreamNx/CMovieVideoStreamNx_Sync_l226d9c.cpp,registers or order,97.1,2,lean-c,fallback due = media - prev + now: Clang reassociates to (media+now)-prev; original does (media-prev)+now
 0x71002323e0,272,drafts/game/UnkTU341/fn_71002323e0.cpp,registers or order,76.5,16,lean-ob3,prologue placed before the flag test (no shrink-wrap); loads and stores scheduled otherwise
 0x7100233a38,1044,drafts/game/UnkTU341/fn_7100233a38.cpp,operations,1.1,255,lean-r2kc,prologue: original saves x23 and has a 0xd0 frame (ours 0xc0); shifting everything; one symbol not mapped (lik
+0x7100241440,284,drafts/game/UnkTU341/fn_7100241440.cpp,registers or order,95.8,3,overnight,proved equivalent (tools/equiv_test.py); held: forms the element by an offset cast; and the shared UnkRcRef (include/game/UnkRcRef.h) has a copy constructor that compiles to other code; so it defines its own type
 0x7100246ba8,456,drafts/game/UnkTU341/fn_7100246ba8.cpp,registers or order,98.2,2,overnight,
 0x710024e2e8,220,drafts/game/CActorComponent/fn_710024e2e8.cpp,control flow,12.1,48,lean-b5,loop iterator/end register shape and key load order after retain
 0x710024fc10,1288,drafts/game/CActorComponent/fn_710024fc10.cpp,control flow,44.4,176,sib-cloud-1,97% opcodes in order but one extra branch (34 vs 33) and 3 insns short near the flag-switch/table-search tail
