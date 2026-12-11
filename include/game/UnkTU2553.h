@@ -38,8 +38,6 @@ UnkStepCallback* fn_7100dfc428(UnkStepCallbacks* self, u32 index);
 void* fn_7100e01680(UnkObj_7100e01680* self);
 extern u32 g_unk_71727bebb8;  // The kind the main camera is looked up with.
 extern UnkScriptManager_ovb0085* g_unk_71727bed90;
-struct UnkTunable;
-extern UnkTunable g_unk_71727be8d8;  // CTunableGameManager's music volume tunable.
 UnkPlayer* fn_7100dec788(UnkGameManager*);
 UnkOwner* fn_7100defcd4(UnkGameManager*);
 UnkWeakTarget* fn_7100debbc8(UnkGameManager* manager, const u64* key, const u32* kind);

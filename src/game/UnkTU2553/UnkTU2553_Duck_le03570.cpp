@@ -6,7 +6,7 @@
 #include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkTU23.h"
-#include "game/UnkTU2553.h"
+#include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkTU99.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
