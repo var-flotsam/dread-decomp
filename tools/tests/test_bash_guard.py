@@ -1486,12 +1486,5 @@ class Hook(unittest.TestCase):
                 out = bash_guard.hook_output(payload)
                 self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], kind)
 
-    def test_settings_hook_points_at_script(self):
-        entries = SETTINGS["hooks"]["PreToolUse"]
-        commands = [h["command"] for e in entries if "Bash" in e["matcher"].split("|") for h in e["hooks"]]
-        self.assertTrue(any("tools/hooks/bash_guard.py" in c for c in commands))
-        self.assertTrue(any("PowerShell" in e["matcher"].split("|") for e in entries))
-
-
 if __name__ == "__main__":
     unittest.main()

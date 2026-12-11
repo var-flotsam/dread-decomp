@@ -16,7 +16,9 @@ reads check.py's cache under `build/check/`), the gates and the pull request. `P
 venv python; usage of every tool is in `docs/commands.md`. Type only the commands the skill's section "Commands
 that never wait for approval" lists, or an unattended read stops at the owner's prompt: no `$PY tools/x.py` (type
 the interpreter's path), no `python -c` or `python - <<EOF`, no variable or `$( )` in a git or gh write (use the
-literal branch and number, `git commit -F <file>`, `--body-file <file>`).
+literal branch and number, `git commit -F <file>`, `--body-file <file>`), no `cat > file <<EOF` (the Write
+tool), no `awk` (the Grep tool), no shell loop running commands and no `until`/`sleep` polling (one literal
+command per step, or a script file; wait for a background command's notification).
 
 ## The rules of a read (never break these)
 

@@ -21,6 +21,8 @@ It holds all of your instructions except these rules, which hold in every case:
 - Keep your context small: it is the main cost of the run. Read what worker.md tells you to read and no more.
 - Type only commands that never wait for approval (worker.md, "Commands that never wait for approval"; the full
   list is in `.claude/skills/dread-worker-setup/SKILL.md`). The three common traps: `$PY tools/x.py` (a variable
-  as the command word), `python -c` or `python - <<EOF`, and a variable in a git or gh write.
+  as the command word), `python -c` or `python - <<EOF`, and a variable in a git or gh write. Also seen on
+  2026-12-11: `cat > file <<EOF` (use the Write tool), `awk` (the Grep tool), a shell loop running commands or
+  an `until`/`sleep` poll (one literal command per step; wait for a background command's notification).
 
 When every function is done, reply as the last step of worker.md says.
