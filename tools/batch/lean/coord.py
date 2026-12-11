@@ -40,6 +40,15 @@
                           rates; the attempt each match came on (try.py's count; "after the budget" for a
                           filed match), which is what the attempt budget is set from
   coord.py reset-running  requeue jobs left "running" by an interrupted wave
+  coord.py finish --tag T --all-workers-back [--from N] [--accept N] [--base REF]
+                          COORDINATOR.md's steps 5 to 11 in one command (finish.py), once every worker is back
+                          (--all-workers-back: steps 5 and 6 pass --ended): each step's full output to
+                          build/lean/finish/, one line a step on the terminal, a stop at the first step that needs
+                          a decision (run it again after the fix: it starts there, or earlier when the tree changed
+                          since a step passed), and once step 11 passes the pull request body,
+                          build/lean/pr_body.md, from usage.py and stats
+  coord.py body --tag T [--base REF]
+                          write build/lean/pr_body.md again (finish.py)
 
 A worker with several functions pays its start-up once: every lean worker starts at about 100,000 tokens, so
 one function per worker cost about 736,000 tokens a match in the pilot of 2026-11-12, where the batch runs of
@@ -70,7 +79,9 @@ nine runs with matches whose transcripts were read on 2026-12-01, it makes the s
 tokens a match the briefs used until then on seven, and the other two sat within 6% of a line;
 tools/batch/README.md). Over it, wave
 says so and hands out nothing; going on is the owner's call (--past-stop-line). Without transcripts to read
-it warns and goes on.
+it warns and goes on. Every wave is counted in build/lean/stop_line.json for the run (config.json `started`): the
+waves, those that halted at the line, and those that went on past it with --past-stop-line when the line would
+have halted them. The pull request body (finish.py) reports it.
 """
 import json
 import subprocess
@@ -343,6 +354,29 @@ def stop_line(q, cfg=None, jobs=None):
             f"${spent:.2f} API-equivalent: {rate}, over the line of ${line:.2f} (build/lean/config.json). "
             "No jobs handed out; going on is the owner's call (wave --past-stop-line)."
             + "".join(f"\n  {x}" for x in usage.beside_the_line(s)))
+
+
+def note_stop_line(run, halt, past, out=None):
+    """Record one wave in build/lean/stop_line.json, for finish.py's body: the run (config.json `started`; a record
+    of another run is started over), the waves, those that halted at the stop line (`halt`: its STOP LINE line, the
+    last kept) and those that went on past it with --past-stop-line (only when the line would have halted them)."""
+    path = (out or OUT) / "stop_line.json"
+    try:
+        rec = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rec = {}
+    if not isinstance(rec, dict) or rec.get("run") != run:
+        rec = {"run": run}
+    rec["waves"] = rec.get("waves", 0) + 1
+    rec.setdefault("halted", 0)
+    rec.setdefault("past_stop_line", 0)
+    if halt and past:
+        rec["past_stop_line"] += 1
+    elif halt:
+        rec["halted"] += 1
+    if halt:
+        rec["last_halt"] = halt
+    path.write_text(json.dumps(rec), encoding="utf-8")
 
 
 TREE_DONE = ("O", "m", "M")   # function-list statuses of a function defined in src/
@@ -631,10 +665,15 @@ def attempt_stats(q):
 
 
 def stats(q):
+    """Print stats_data(q) as one JSON line."""
+    print(json.dumps(stats_data(q), default=dict))
+
+
+def stats_data(q):
     """Counts by the queue's status (the workers' word, land's regrade), by model and outcome, and by tier, as
     before. Beside them, on their own: each function whose filed grade (coord.py file) is not its worker's outcome
     (`filed_grade_differs`), the matches among them (`filed_as_match_not_landed`), and the status counts with the
-    filed grades taken (`status_with_filed_grades`)."""
+    filed grades taken (`status_with_filed_grades`). finish.py's pull request body reads it."""
     st = Counter(e["status"] for e in q)
     att = Counter((a["model"], a["outcome"]) for e in q for a in e["attempts"])
     tiers = {}
@@ -648,14 +687,18 @@ def stats(q):
     held = {f"0x{e['addr']}": e.get("held", "") for e in q if e["status"] == "held"}
     if held:   # matches land held back, counted apart from `failed`
         extra["held"] = held
-    print(json.dumps({"status": st, "attempts": {f"{m}/{o}": c for (m, o), c in att.items()},
-                      "tiers": tiers, **attempt_stats(q), **extra}, default=dict))
+    return {"status": dict(st), "attempts": {f"{m}/{o}": c for (m, o), c in att.items()},
+            "tiers": {k: dict(v) for k, v in tiers.items()}, **attempt_stats(q),
+            **{k: dict(v) if isinstance(v, Counter) else v for k, v in extra.items()}}
 
 
 def main():
     cmd = sys.argv[1]
     if cmd == "file" and "--tag" not in sys.argv:
         sys.exit("coord.py file --tag <run name>")
+    if cmd in ("finish", "body"):   # steps 5 to 11 and the pull request body: finish.py, not a verifier file
+        import finish
+        return finish.main(sys.argv[1:], stats_data, STOP_USD_PER_KB)
     q = load()
     if cmd in ("record", "wave", "land", "file"):
         n = record(q)
@@ -667,8 +710,10 @@ def main():
             return 0
     if cmd == "wave":
         per = int(sys.argv[sys.argv.index("--per-worker") + 1]) if "--per-worker" in sys.argv else None
-        stop = None if "--past-stop-line" in sys.argv else stop_line(q)
-        if stop:
+        past = "--past-stop-line" in sys.argv
+        stop = stop_line(q)   # also under --past-stop-line, so the record says whether that wave went past it
+        note_stop_line(CFG.get("started"), stop.splitlines()[0] if stop else None, past)
+        if stop and not past:
             print(stop)
             return 3
         jobs = wave(q, int(sys.argv[2]), per)
