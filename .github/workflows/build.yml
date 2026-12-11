@@ -7,6 +7,8 @@
 #    fork, and when the repository variable SELF_HOSTED_CHECK is not 'true' (owner, 2026-11-12).
 #  - port sweep: every src/ file for x86-64 Linux with the runner's Clang (`tools/port_sweep.py`);
 #    fails when a file does not compile.
+#  - one definition: every src/ file again at -O0 for x86-64 Linux, the objects read back; fails when a name the
+#    linker sees has two bodies or a function two signatures (`tools/one_definition.py`, R2-12).
 #  - tool tests: tools/tests (unittest), including the ones that need the project compiler.
 #  - unset reads: no hand-written source reads a variable before it is set, unless its declaration
 #    says the original program leaves it unset (`tools/fakematch.py --unset --strict`; CLAUDE.md,
@@ -161,6 +163,13 @@ jobs:
               print("FAILED", f)
           sys.exit(1 if files["failed"] else 0)
           EOF
+      # One linker name, one body, one signature (the second review's R2-12): every source again at -O0, where nothing is
+      # inlined, so each inline function and template instance a unit uses is emitted, and the objects read back. Fails on
+      # a strong symbol defined twice, a name with two bodies, or a function under two signatures, unless
+      # data/one_definition_known.csv lists it exactly; port/sample_duplicates.txt's files are left out, as the port
+      # leaves them out (tools/one_definition.py). Runs after the sweep, under the same compiler cache.
+      - name: One definition (tools/one_definition.py)
+        run: python tools/one_definition.py --jobs 4 --json build/port/one_definition.json
       - name: Compiler cache statistics
         if: always()
         run: ccache --show-stats || true

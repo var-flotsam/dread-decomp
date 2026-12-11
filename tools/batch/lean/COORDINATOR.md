@@ -235,7 +235,7 @@ revert is in progress. Each step below says what it runs and, where it stops, wh
     tools/rename.py --check`, `PY tools/rename_global.py --check`, `PY tools/documented_unknowns.py --check`, `PY
     tools/gen_commands.py --check`, `PY tools/gen_classes.py --check`, `PY tools/doc_sizes.py --check`, `PY
     tools/name_check.py --version 2.1.0 --strict`, `PY tools/port_sweep.py --version 2.1.0 --jobs 8` (no file
-    failed), `PY tools/fnlist_check.py --version 2.1.0`, `PY tools/gen_vtable_classes.py --version 2.1.0
+    failed), `PY tools/one_definition.py --jobs 8` (no finding beyond data/one_definition_known.csv), `PY tools/fnlist_check.py --version 2.1.0`, `PY tools/gen_vtable_classes.py --version 2.1.0
     --check`, `PY tools/abi_facts.py --version 2.1.0 --check-result-used` (about six minutes), the claim rows of
     `data/equivalence.csv` the branch adds or changes (`PY tools/equiv_audit.py changed` against the merge base,
     format-only rows counted) against the cap CI judges in a pull request (`equiv_audit.py`'s `CAP`): over it,
