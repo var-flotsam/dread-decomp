@@ -412,7 +412,7 @@ python tools/progress.py --units
 Daily progress from main's history: matched, clean in form, untouched and drafts, one row per day.
 
 ```sh
-python tools/daily.py [--ref origin/main] [--days 14] [--now] [--csv FILE]
+python tools/daily.py [--ref origin/main] [--days 14] [--now] [--csv FILE] [--weeks 4]
 ```
 
 ### `tools/policy_check.py`

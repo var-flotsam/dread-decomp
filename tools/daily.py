@@ -18,17 +18,29 @@ Each day also shows the change from the day before. With --now, a last row "now"
 working tree; when build/check/<version>/ is present its clean-in-form figure is computed fresh
 (tools/progress.py's quality_report and names_report), otherwise it is HANDOFF's.
 
-Usage: python tools/daily.py [--ref origin/main] [--days 14] [--now] [--csv FILE]
+Then dollars by week (issue #1186): the cost lines (`Cost: $... API-equivalent (kind: ...`, written by
+tools/batch/lean/usage.py session; .github/pull_request_template.md, "Cost") of the pull requests merged into main
+in each of the last --weeks weeks (Monday to Sunday, by the merge's UTC date), read from GitHub, added up by kind of
+work; how many of the week's merges had a line; the clean-in-form change over the week (HANDOFF's figure at the
+last first-parent commit of the week against the week before's) and the dollars per point of it. The dollars are
+API-equivalent and compare work, no bill; a merge without a line adds nothing. GitHub token: $GH_TOKEN or
+$GITHUB_TOKEN, else `gh auth token`, else none (the repository is public). --weeks 0 leaves the table out.
+
+Usage: python tools/daily.py [--ref origin/main] [--days 14] [--now] [--csv FILE] [--weeks 4]
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import io
+import json
 import re
 import subprocess
 import sys
+import urllib.request
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -146,6 +158,110 @@ def table(rows: list[dict]) -> str:
     return "\n".join(out)
 
 
+REPO = "var-flotsam/dread-decomp"
+# usage.py session's line (tools/batch/lean/usage.py: COST_LINE and KINDS, which a test holds these to)
+COST_LINE = re.compile(r"Cost: \$([0-9][0-9,]*(?:\.[0-9]+)?) API-equivalent \(kind: ([a-z]+)")
+KINDS = ("matching", "naming", "reading", "layout", "tools", "docs", "review", "other")
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+
+
+def cost_lines(body: str | None) -> list[tuple[float, str]]:
+    """(dollars, kind) of each cost line in a pull request body (template comments left out); an unknown kind
+    counts as other."""
+    out = []
+    for m in COST_LINE.finditer(COMMENT.sub("", body or "")):
+        out.append((float(m.group(1).replace(",", "")), m.group(2) if m.group(2) in KINDS else "other"))
+    return out
+
+
+def week_of(day: str) -> str:
+    """The Monday (YYYY-MM-DD) of the week a day falls in."""
+    d = dt.date.fromisoformat(day[:10])
+    return (d - dt.timedelta(days=d.weekday())).isoformat()
+
+
+def merged_pulls(since: str, auth: str | None, get=None) -> list[dict]:
+    """{number, merged, body} of each pull request merged into main on or after `since` (YYYY-MM-DD, UTC), from
+    GitHub's list of closed pull requests, most recently updated first (a merge on or after `since` was updated then
+    too, so the pages stop at the first one updated before it)."""
+    def fetch(url):
+        req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "daily"})
+        if auth:
+            req.add_header("Authorization", f"Bearer {auth}")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    get = get or fetch
+    out, page = [], 1
+    while True:
+        batch = get(f"https://api.github.com/repos/{REPO}/pulls?state=closed&base=main&sort=updated"
+                    f"&direction=desc&per_page=100&page={page}")
+        for pr in batch:
+            if pr.get("merged_at") and pr["merged_at"][:10] >= since:
+                out.append({"number": pr["number"], "merged": pr["merged_at"][:10], "body": pr.get("body") or ""})
+        if len(batch) < 100 or (batch[-1].get("updated_at") or "")[:10] < since:
+            return out
+        page += 1
+
+
+def weekly(pulls: list[dict], weeks: list[str]) -> dict[str, dict]:
+    """Per week (its Monday): dollars by kind, the total, and merges with a cost line of all merges."""
+    out = {w: {"kinds": Counter(), "usd": 0.0, "priced": 0, "merged": 0} for w in weeks}
+    for pr in pulls:
+        w = out.get(week_of(pr["merged"]))
+        if w is None:
+            continue
+        w["merged"] += 1
+        lines = cost_lines(pr["body"])
+        w["priced"] += bool(lines)
+        for usd, kind in lines:
+            w["kinds"][kind] += usd
+            w["usd"] += usd
+    return out
+
+
+def headline_by_week(ref: str, weeks: list[str]) -> dict[str, float | None]:
+    """HANDOFF's clean-in-form figure at the last first-parent commit on or before each week's Sunday, and the
+    week before the first ("before")."""
+    log = [ln.split() for ln in git("log", "--first-parent", "--format=%H %cs", ref).splitlines()]
+    ends = {"before": (dt.date.fromisoformat(weeks[0]) - dt.timedelta(days=1)).isoformat()} if weeks else {}
+    ends.update({w: (dt.date.fromisoformat(w) + dt.timedelta(days=6)).isoformat() for w in weeks})
+    out = {}
+    for w, end in ends.items():
+        h = next((h for h, d in log if d <= end), None)
+        out[w] = finished_from_handoff(show(h, "docs/HANDOFF.md"))[0] if h else None
+    return out
+
+
+def cost_table(by_week: dict[str, dict], headline: dict[str, float | None]) -> str:
+    kinds = [k for k in KINDS if any(w["kinds"].get(k) for w in by_week.values())]
+    out = ["| Week of | Dollars | " + "".join(f"{k} | " for k in kinds) + "Priced | Clean in form | Per point |",
+           "|---|---|" + "---|" * len(kinds) + "---|---|---|"]
+    prev = headline.get("before")
+    for w, r in by_week.items():
+        cur = headline.get(w)
+        change = None if cur is None or prev is None else cur - prev
+        per = f"${r['usd'] / change:,.0f}" if change and change > 0 and r["usd"] else "n/a"
+        out.append(f"| {w} | ${r['usd']:,.2f} | " + "".join(f"${r['kinds'].get(k, 0):,.2f} | " for k in kinds) +
+                   f"{r['priced']} of {r['merged']} | " +
+                   ("n/a" if change is None else f"{change:+.2f} pt") + f" | {per} |")
+        prev = cur if cur is not None else prev
+    return "\n".join(out)
+
+
+def cost_report(ref: str, n: int, today: str | None = None) -> str:
+    today = today or dt.datetime.now(dt.timezone.utc).date().isoformat()
+    last = dt.date.fromisoformat(week_of(today))
+    weeks = [(last - dt.timedelta(weeks=i)).isoformat() for i in range(n - 1, -1, -1)]
+    import journal_sync
+    try:
+        pulls = merged_pulls(weeks[0], journal_sync.token())
+    except (OSError, ValueError) as e:
+        return f"Dollars by week: not read ({e.__class__.__name__}: {e})."
+    return ("Dollars by week: API-equivalent (usage.py session's cost lines in the merged pull requests; no bill), "
+            "by kind of work. Priced: merges with a cost line, of all merges. Per point: the week's dollars over "
+            "its clean-in-form change.\n\n" + cost_table(weekly(pulls, weeks), headline_by_week(ref, weeks)))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ref", default="origin/main", help="branch whose first-parent history is read (default origin/main)")
@@ -153,6 +269,7 @@ def main() -> int:
     ap.add_argument("--now", action="store_true", help="add a row for the working tree")
     ap.add_argument("--version", default="2.1.0", help="version of check.py's cache for --now (default 2.1.0)")
     ap.add_argument("--csv", type=Path, help="also write the rows as CSV")
+    ap.add_argument("--weeks", type=int, default=4, help="weeks of dollars from the cost lines (default 4; 0: none)")
     args = ap.parse_args()
     rows = history(args.ref, args.days)
     if args.now:
@@ -167,6 +284,8 @@ def main() -> int:
             w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore", lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
+    if args.weeks > 0:
+        print("\n" + cost_report(args.ref, args.weeks))
     return 0
 
 

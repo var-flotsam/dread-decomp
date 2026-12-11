@@ -24,10 +24,37 @@ It is now known (by those briefs printed as JSON and by its Agent calls), and tw
 figure give the workers alone and the coordinator's overhead. Also beside it, never in the matched count: the
 drafts coord.py file graded as a match that are not landed, and rebuilt (RECOVERED) matches coord.py land has
 not graded again.
+
+usage.py session [<transcript or session id> ...] [--kind K] [--base REF] [--json] [--list]: any session's
+cost, as the one line every pull request body carries (issue #1186; .github/pull_request_template.md, "Cost").
+With no argument it prices the session it runs in: $CLAUDE_CODE_SESSION_ID's transcript when that is set, else the
+newest transcript of this repository's folder under ~/.claude/projects/ (or of any folder whose transcript names
+a working directory inside this repository). A session's transcript is priced with its subagents'
+(<session>/subagents/*.jsonl); a subagent's own transcript passed by path is priced alone. Each request is
+counted once across all the files. --list prints this repository's transcripts, newest first, with their first
+user line, to find a subagent's own. The line:
+
+  Cost: $12.34 API-equivalent (kind: matching; opus-5-5 $11.80, sonnet-5-5 $0.54; 312 requests, 4 transcripts;
+  usage.py session, no bill). Bought: 4.2 KB matched (12 functions), 20 functions read, 9 members named,
+  3 functions named.
+
+What it bought is read from the tree against the merge base with --base (default origin/main), the working tree
+included: matched, the functions that are `O` in data/functions/ now and were not (their size); read, the
+functions of the sampled reads data/family_reads.csv gained (`pass` or `fail` rows); members named, the rows of
+data/member_names.csv and data/class_members.csv that now give a real name where there was none or a
+placeholder; functions named, the addresses data/names.csv gained. --kind (KINDS) says what the work was; by
+default matching when anything matched, else naming when anything was named, else reading when anything was
+read, else other. tools/daily.py adds the lines of the merged pull requests up by week and kind. The dollars
+compare work; they are no bill (sessions run on the subscription).
 """
+import argparse
+import csv
+import io
 import json
+import os
 import re
 import statistics
+import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
@@ -44,6 +71,13 @@ ADDRESS = re.compile(r"Address: ([0-9a-f]{10}) \((\d+) bytes\)")
 # what a filed draft's grade (coord.py file: drafts/INDEX.csv's `difference`) counts as; any other is a failure
 FILED_STATUS = {"match": "matched", "registers or order": "registers"}
 AGENT_TOOLS = ("Agent", "Task")   # the tools that start a worker: only the coordinator calls them
+PROJECTS = Path.home() / ".claude" / "projects"
+# what a session's work was, for tools/daily.py's dollars by kind of work
+KINDS = ("matching", "naming", "reading", "layout", "tools", "docs", "review", "other")
+# the cost line as cost_line writes it; tools/daily.py reads pull request bodies with it
+COST_LINE = re.compile(r"Cost: \$([0-9][0-9,]*(?:\.[0-9]+)?) API-equivalent \(kind: ([a-z]+)")
+# a member name that is no name (CLAUDE.md, "Names")
+PLACEHOLDER = re.compile(r"^(?:field_0x|unk_|vf_|pad_|Unk)")
 
 
 def stop_line_matched(e: dict) -> bool:
@@ -272,7 +306,265 @@ def report(s: dict, line: float | None = None) -> str:
     return "\n".join(out)
 
 
+def requests_of(path: Path) -> list[tuple[str, str | None, dict]]:
+    """(key, model, usage) of each API request in a transcript, once each, in order (the request's message id is
+    its key: Claude Code writes one line per content block and every line repeats the request's usage)."""
+    out, index = [], {}
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            try:
+                ev = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(ev, dict) or ev.get("type") != "assistant":
+                continue
+            msg = ev.get("message") or {}
+            usage = msg.get("usage") if isinstance(msg, dict) else None
+            if not usage:
+                continue
+            key = msg.get("id") or ev.get("requestId") or ev.get("uuid") or f"{path}:{len(out)}"
+            if key in index:
+                out[index[key]] = (key, msg.get("model") or out[index[key]][1], usage)
+            else:
+                index[key] = len(out)
+                out.append((key, msg.get("model"), usage))
+    return out
+
+
+def session_files(path: Path) -> list[Path]:
+    """A session's transcript and its subagents' (<session>/subagents/*.jsonl); a subagent's transcript alone."""
+    sub = path.parent / path.stem / "subagents"
+    if path.parent.name == "subagents" or not sub.is_dir():
+        return [path]
+    return [path, *sorted(sub.glob("*.jsonl"))]
+
+
+def project_folder(root: Path) -> str:
+    """The folder name Claude Code gives a working directory under ~/.claude/projects/."""
+    return re.sub(r"[^A-Za-z0-9]", "-", str(root))
+
+
+def transcript_cwd(path: Path) -> str | None:
+    """The working directory a transcript records (its first lines that name one)."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for _, line in zip(range(50), f):
+                try:
+                    ev = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(ev, dict) and isinstance(ev.get("cwd"), str):
+                    return ev["cwd"]
+    except OSError:
+        return None
+    return None
+
+
+def repository_transcripts(root: Path = ROOT, projects: Path | None = None) -> list[Path]:
+    """The session transcripts (not subagents') of this repository, newest first: its own folder's, else those of
+    any folder whose transcripts name a working directory inside the repository."""
+    projects = PROJECTS if projects is None else projects
+    own = projects / project_folder(root)
+    if own.is_dir():
+        found = list(own.glob("*.jsonl"))
+    else:
+        inside = lambda cwd: cwd and Path(cwd).resolve().is_relative_to(Path(root).resolve())   # noqa: E731
+        found = [p for p in projects.glob("*/*.jsonl") if inside(transcript_cwd(p))]
+    return sorted(found, key=lambda p: p.stat().st_mtime, reverse=True)
+
+
+def find_sessions(args: list[str], root: Path = ROOT, projects: Path | None = None,
+                  env: dict | None = None) -> list[Path]:
+    """The transcripts to price: each argument a path or a session id; none, the session this runs in."""
+    projects = PROJECTS if projects is None else projects
+    env = os.environ if env is None else env
+    out = []
+    for a in args:
+        p = Path(a)
+        if p.is_file():
+            out.append(p)
+            continue
+        named = sorted(projects.glob(f"*/{a}.jsonl"))
+        if not named:
+            raise SystemExit(f"usage.py session: no transcript {a!r} (a path, or a session id under {projects})")
+        out += named
+    if args:
+        return out
+    current = env.get("CLAUDE_CODE_SESSION_ID")
+    if current and re.fullmatch(r"[A-Za-z0-9_-]+", current):
+        named = sorted(projects.glob(f"*/{current}.jsonl"))
+        if named:
+            return named[:1]
+    return repository_transcripts(root, projects)[:1]
+
+
+def price_session(paths: list[Path]) -> dict:
+    """API-equivalent dollars of the given transcripts, each with its subagents', every request once."""
+    seen, by_model, files = set(), defaultdict(list), []
+    for p in paths:
+        for f in session_files(Path(p)):
+            if f in files:
+                continue
+            files.append(f)
+            for key, model, usage in requests_of(f):
+                if key in seen or (model or "").startswith("<"):   # "<synthetic>": no request was made
+                    continue
+                seen.add(key)
+                by_model[model or "?"].append(usage)
+    models = {(m or "?").replace("claude-", ""): dollars({"model": None if m == "?" else m, "requests": r})["total"]
+              for m, r in by_model.items()}
+    return {"files": len(files), "requests": len(seen), "usd": sum(models.values()),
+            "models": dict(sorted(models.items(), key=lambda kv: -kv[1]))}
+
+
+def git_at(root: Path, *args: str) -> str:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, check=True, encoding="utf-8",
+                          errors="replace").stdout
+
+
+def rows_at(root: Path, ref: str | None, rel: str) -> list[dict]:
+    """A CSV's rows at a commit, or in the working tree when ref is None; none when it is not there."""
+    if ref is None:
+        p = root / rel
+        text = p.read_text(encoding="utf-8") if p.is_file() else ""
+    else:
+        try:
+            text = git_at(root, "show", f"{ref}:{rel}")
+        except subprocess.CalledProcessError:
+            text = ""
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def function_rows_at(root: Path, ref: str | None) -> list[dict]:
+    if ref is None:
+        names = sorted(p.relative_to(root).as_posix() for p in (root / "data" / "functions").glob("*.csv"))
+    else:
+        names = [n for n in git_at(root, "ls-tree", "--name-only", ref, "data/functions/").split()
+                 if n.endswith(".csv")]
+    return [r for n in names for r in rows_at(root, ref, n)]
+
+
+def bought(base: str = "origin/main", root: Path = ROOT) -> dict | None:
+    """What the working tree adds against its merge base with `base` (module docstring); None when that base
+    cannot be read here."""
+    try:
+        mb = git_at(root, "merge-base", base, "HEAD").strip()
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+    def matched(ref):
+        return {r["address"]: int(r.get("size") or 0) for r in function_rows_at(root, ref)
+                if r.get("status") == "O"}
+    before, now = matched(mb), matched(None)
+    new = {a: n for a, n in now.items() if a not in before}
+
+    def read_rows(ref):
+        return {tuple(r.values()) for r in rows_at(root, ref, "data/family_reads.csv")
+                if r.get("verdict") in ("pass", "fail")}
+    reads_before = read_rows(mb)
+    read = sum(int(r.get("sample_size") or 0) for r in rows_at(root, None, "data/family_reads.csv")
+               if r.get("verdict") in ("pass", "fail") and tuple(r.values()) not in reads_before)
+
+    def named(ref):
+        out = {}
+        for r in rows_at(root, ref, "data/member_names.csv"):
+            out[("view", r.get("path"), r.get("struct"), r.get("placeholder"))] = r.get("name") or ""
+        for r in rows_at(root, ref, "data/class_members.csv"):
+            out[("class", r.get("class"), r.get("offset"))] = r.get("name") or ""
+        return {k for k, v in out.items() if v and not PLACEHOLDER.match(v)}
+    members = len(named(None) - named(mb))
+    fn_before = {r.get("address") for r in rows_at(root, mb, "data/names.csv")}
+    functions = len({r.get("address") for r in rows_at(root, None, "data/names.csv")} - fn_before)
+    return {"base": base, "kb_matched": round(sum(new.values()) / 1024, 2), "functions_matched": len(new),
+            "functions_read": read, "members_named": members, "functions_named": functions}
+
+
+def kind_of(b: dict | None) -> str:
+    """The kind of work a session's purchases suggest, when it gives none."""
+    if not b:
+        return "other"
+    if b["functions_matched"]:
+        return "matching"
+    if b["members_named"] or b["functions_named"]:
+        return "naming"
+    if b["functions_read"]:
+        return "reading"
+    return "other"
+
+
+def cost_line(price: dict, b: dict | None, kind: str | None = None) -> str:
+    """The one line of a pull request body (module docstring); COST_LINE reads it back."""
+    kind = kind or kind_of(b)
+    parts = ", ".join(f"{m} ${usd:.2f}" for m, usd in price["models"].items())
+    spent = (f"Cost: ${price['usd']:.2f} API-equivalent (kind: {kind}; " + (parts + "; " if parts else "") +
+             f"{price['requests']:,} request{'s' if price['requests'] != 1 else ''}, {price['files']} "
+             f"transcript{'s' if price['files'] != 1 else ''}; usage.py session, no bill).")
+    if b is None:
+        return spent + " Bought: not known (no merge base with the base branch here)."
+    return (spent + f" Bought: {b['kb_matched']:.1f} KB matched ({b['functions_matched']} "
+            f"function{'s' if b['functions_matched'] != 1 else ''}), {b['functions_read']} functions read, "
+            f"{b['members_named']} members named, {b['functions_named']} functions named.")
+
+
+def session_cost_line(args: list[str] | None = None, kind: str | None = None, base: str = "origin/main",
+                      root: Path = ROOT, projects: Path | None = None, env: dict | None = None) -> str:
+    """The cost line of the session this runs in (or of the transcripts named), or one that says why there is
+    none (a body is never left without its line)."""
+    paths = find_sessions(args or [], root, projects, env)
+    if not paths:
+        return ("Cost: not known (usage.py session found no transcript of this session on this machine): TO FILL "
+                "with `usage.py session <transcript>`.")
+    return cost_line(price_session(paths), bought(base, root), kind)
+
+
+def first_user_line(path: Path) -> str:
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for _, line in zip(range(200), f):
+                try:
+                    ev = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(ev, dict) and ev.get("type") == "user":
+                    text = " ".join(message_text(ev.get("message") or {}).split())
+                    if text:
+                        return text[:100]
+    except OSError:
+        pass
+    return ""
+
+
+def session_main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="usage.py session", description="Any session's cost as a pull request's "
+                                 "cost line (module docstring).")
+    ap.add_argument("sessions", nargs="*", help="transcript paths or session ids (default: this session)")
+    ap.add_argument("--kind", choices=KINDS, help="what the work was (default: from what it bought)")
+    ap.add_argument("--base", default="origin/main", help="the branch the work goes into (default origin/main)")
+    ap.add_argument("--json", action="store_true", help="the figures as JSON")
+    ap.add_argument("--list", action="store_true", help="this repository's transcripts, newest first")
+    a = ap.parse_args(argv)
+    if a.list:
+        for p in repository_transcripts()[:20]:
+            when = time.strftime("%Y-%m-%d %H:%M", time.localtime(p.stat().st_mtime))
+            for f in session_files(p):
+                print(f"{when}  {f.stat().st_size / 1e6:6.1f} MB  {f}\n    {first_user_line(f)}")
+        return 0
+    paths = find_sessions(a.sessions)
+    if not paths:
+        print(session_cost_line(a.sessions, a.kind, a.base))
+        return 1
+    price, b = price_session(paths), bought(a.base)
+    if a.json:
+        print(json.dumps({"files": [str(f) for p in paths for f in session_files(p)], "price": price, "bought": b,
+                          "kind": a.kind or kind_of(b), "line": cost_line(price, b, a.kind)}, indent=1))
+    else:
+        print(cost_line(price, b, a.kind))
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == "session":
+        return session_main(argv[1:])
     args = [a for a in argv if not a.startswith("--")]
     queue = json.loads((OUT / "queue.json").read_text(encoding="utf-8"))
     paths = transcripts(Path(args[0]) if args else None)

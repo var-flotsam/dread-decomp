@@ -185,7 +185,7 @@ title ID `010093801237C000`. Project compiler: upstream Clang 9.0.1 with the fla
 - **Bulk agent runs** on the lean kit need no go-ahead of their own when they keep the shape in
   `tools/batch/README.md` ("Batches") and pass every gate; each worker takes several functions of one unit.
 - **A pull request's description is its journal entry** ("What this changes": what matched, what did not and
-  why, anything reusable). Feature branches leave `docs/JOURNAL.md`, `docs/HANDOFF.md` and `data/tu_status.csv`
+  why, anything reusable), and its "Cost" section is the one line `tools/batch/lean/usage.py session` prints (#1186). Feature branches leave `docs/JOURNAL.md`, `docs/HANDOFF.md` and `data/tu_status.csv`
   alone; the merging session runs `tools/journal_sync.py` (adds the merged descriptions to the journal, newest
   first; it keeps the findings index by hand) and regenerates the others (`tools/progress.py --slice boot
   --handoff`, `tools/status_card.py --write`, `tools/tu_status.py --write`).

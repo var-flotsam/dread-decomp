@@ -120,8 +120,10 @@ as `src/` or `drafts/` unless the brief gives a `Verifier-Change:` reason (CONTR
   with the brief's line.
 - Push only your `claude/<topic>` branch: `git push -u origin claude/<topic>`.
 - Write the body to a new file under `build/<job>/` (Write tool; `build/` is gitignored) with the template's
-  headings (`.github/pull_request_template.md`: What this changes, Progress, Checklist). "What this changes" is the
-  journal entry: what matched, what did not and why, anything reusable. Then
+  headings (`.github/pull_request_template.md`: What this changes, Progress, Cost, Checklist). "What this changes" is
+  the journal entry: what matched, what did not and why, anything reusable. "Cost" is the one line
+  `python tools/batch/lean/usage.py session <your transcript> --kind <kind>` prints (`usage.py session --list` finds
+  your own transcript by its first line, your brief). Then
   `gh pr create --base main --title "<what changed>" --body-file build/<job>/pr.md`.
 - Leave `docs/JOURNAL.md`, `docs/HANDOFF.md` and `data/tu_status.csv` alone: the merging session updates them.
 - Never merge (the coordinator does), never force-push, never `--no-verify`, never `--admin`. If a hook or a
