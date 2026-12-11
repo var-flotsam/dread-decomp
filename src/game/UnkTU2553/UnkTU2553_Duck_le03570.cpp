@@ -6,12 +6,11 @@
 #include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkTU23.h"
+#include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkTU99.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
-
-extern UnkTunable g_unk_71727be8d8;
 
 // The tunable fields this function reads.
 struct UnkDuckTunable_le03570 {

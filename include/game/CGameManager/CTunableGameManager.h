@@ -6,6 +6,8 @@
 #include "game/UnkCopiedVector.h"
 #include "game/UnkWordsValue.h"
 #include "types.h"
+struct UnkTunable;
+extern UnkTunable g_unk_71727be8d8;  // The music volume tunable.
 extern char g_unk_7101aa9ac0[];  // The list's base vtable.
 extern char g_unk_7101aa9aa0[];  // The object's vtable.
 extern void* g_unk_7101aa9ae0[];
