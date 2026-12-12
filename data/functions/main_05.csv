@@ -3066,7 +3066,7 @@ address,size,name,name_source,subsystem,status
 0x71005ab53c,904,fn_71005ab53c,unknown,game/ai?,O
 0x71005ab8c4,80,fn_71005ab8c4,unknown,game/ai?,O
 0x71005ab914,4,fn_71005ab914,unknown,game/ai?,O
-0x71005ab918,532,fn_71005ab918,unknown,game/ai?,U
+0x71005ab918,532,fn_71005ab918,unknown,game/ai?,O
 0x71005abb2c,28,fn_71005abb2c,unknown,game/ai?,O
 0x71005abb48,344,fn_71005abb48,unknown,game/ai?,O
 0x71005abca0,28,CHecathonAIComponent::refl_GetDynamicClass,reflection,game/ai,O

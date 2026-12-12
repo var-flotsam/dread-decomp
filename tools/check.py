@@ -64,7 +64,13 @@ asmdiff.compare_static): the same kind of memory, the same bytes, each relocated
 difference is a RELOC line of kind `static-value` on that function. One tag, one function: an address that a tag
 (`<Tag>_fn_<addr>` in a scope or template argument, asmdiff.symbol_match) gives to two functions of the tree,
 defined or referenced, or to a function and another definition there, prints `TAG  <addr>  <names>` and fails the
-run (tag_conflicts; the identification samples are left out, as for DUPLICATE). Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+run (tag_conflicts; the identification samples are left out, as for DUPLICATE). A call or jump to a template
+instance whose symbol resolves to no address (reloc_ceiling.is_template_call; the instance is usually defined in
+another object, a generated one) is compared across the tree instead (owner, 2026-12-11: no ceiling class; issue
+#1188): when every definition of that linker name in src/ maps to one address and matches with no wrong relocation
+(instance_definitions; a definition whose own instance calls are wrong is left out, verify_instances), the
+original's branch target must be that address (kind `instance`; another address is a RELOC line of that kind);
+otherwise the call stays unchecked, of class template-call. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).
@@ -519,6 +525,92 @@ def special_mismatches(res: asmdiff.FunctionResult, original: asmdiff.Original, 
     return out
 
 
+def instance_calls(res: asmdiff.FunctionResult, rep: asmdiff.RelocReport, original: asmdiff.Original,
+                   full_names: dict[str, str]) -> list[list]:
+    """[offset, symbol, use, addend, the original's branch target, name] of each call or jump of a matching
+    function (`rep`, its relocation report) that stayed unresolved and that names a template instance
+    (reloc_ceiling.is_template_call): verified across the tree in run() against the instance's own definition
+    (instance_definitions, with_instances). Still counted as unresolved here."""
+    orig = original.function(res.address)
+    left = Counter(rep.unresolved)
+    out = []
+    for off, r in sorted(res.relocs.items()):
+        if r.section or r.type not in (asmdiff.CALL26, asmdiff.JUMP26):
+            continue
+        use = "call" if r.type == asmdiff.CALL26 else "jump"
+        if not left[(r.symbol, use)]:
+            continue
+        actual = asmdiff.branch_target(int.from_bytes(orig[off:off + 4], "little"), res.address + off)
+        if original.plt_import(actual) is not None:   # compared by name already (call26-plt), never unresolved
+            continue
+        name = strip_params(full_names.get(r.symbol, r.symbol))
+        left[(r.symbol, use)] -= 1
+        if reloc_ceiling.is_template_call(use, name):
+            out.append([off, r.symbol, use, r.addend, actual, name])
+    return out
+
+
+def instance_definitions(entries: list[tuple[Path, dict]], skip: list[Path],
+                         excluded: set[str] = frozenset()) -> dict[str, int]:
+    """symbol -> original address of each function the tree defines that a call to that symbol from another object
+    may be verified against (with_instances; owner, 2026-12-11: a call to a template instance is checked, not
+    raised). Every definition of the symbol (diff entries over every source but those under `skip`, the
+    identification samples) must map to one address and match with no wrong relocation, and the symbol is not in
+    `excluded` (a definition whose own instance calls are wrong: verify_instances). A definition maps as every
+    function check.py diffs does (diff_with_targets): through asmdiff.symbol_address (its own name or a scope that
+    is exactly fn_<addr>, or a tag `<Tag>_fn_<addr>` in a scope or template argument; never an fn_<addr> inside
+    template arguments, which is a pointer to that function), else a name unique in data/functions/ or the address
+    a constructor's or destructor's declaration names. A definition that maps to nothing has no entry, and
+    tools/one_definition.py holds the tree to one body per linker name. Two sources that define one symbol at one
+    address are also a DUPLICATE, which fails the run on its own."""
+    seen: dict[str, set[tuple[int, bool]]] = {}
+    for src, e in entries:
+        if any(d in src.parents for d in skip):
+            continue
+        seen.setdefault(e["symbol"], set()).add((e["address"], bool(e["matching"] and not e["mismatches"])))
+    return {sym: next(iter(defs))[0] for sym, defs in seen.items()
+            if sym not in excluded and len(defs) == 1 and next(iter(defs))[1]}
+
+
+def with_instances(e: dict, instances: dict[str, int], checked: Counter, unchecked: Counter,
+                   unresolved: list[list[str]]) -> list[asmdiff.RelocMismatch]:
+    """Verify an entry's unresolved calls to template instances (its `calls`, instance_calls) against the
+    instances' own definitions (`instances`, instance_definitions): the original's branch target must be the
+    address the instance's matched definition has. One that is counts as checked (kind `instance`); one that is
+    not is returned as a mismatch of kind `instance` (a RELOC line, the function demoted); one whose instance the
+    tree does not define and match stays unresolved (unchecked, class template-call). `checked`, `unchecked` and
+    `unresolved` (with_statics' results) are updated in place."""
+    wrong = []
+    for off, sym, use, addend, actual, name in e.get("calls", []):
+        if sym not in instances or [use, name] not in unresolved:
+            continue
+        unresolved.remove([use, name])
+        unchecked["unresolved"] -= 1
+        expected = instances[sym] + addend
+        if expected == actual:
+            checked["instance"] += 1
+        else:
+            wrong.append(asmdiff.RelocMismatch(off, "instance", sym, addend, expected, actual,
+                                               detail=f"{name}: its matched definition is at {instances[sym]:#x}, "
+                                                      f"the original calls"))
+    return wrong
+
+
+def verify_instances(entries: list[tuple[Path, dict]], skip: list[Path]) -> dict[str, int]:
+    """instance_definitions with every definition left out whose own calls to instances are wrong (with_instances
+    returns a mismatch for it): such a function is not matched, so it stands for no call. Leaving one out can only
+    turn other calls from wrong to unresolved, so the loop ends; a definition left out once stays out."""
+    excluded: set[str] = set()
+    while True:
+        instances = instance_definitions(entries, skip, excluded)
+        wrong = {e["symbol"] for _src, e in entries if e["matching"] and any(
+            sym in instances and instances[sym] + addend != actual
+            for _off, sym, _use, addend, actual, _name in e.get("calls", []))}
+        if wrong <= excluded:
+            return instances
+        excluded |= wrong
+
+
 def owned_statics(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdiff.RelocReport], defined: set[str],
                   full_names: dict[str, str], split: dict[int, list[list]] | None = None) -> dict[int, list[list]]:
     """The references the matching functions of one object (`reports`, by index in `diffs`) make to the statics
@@ -723,6 +815,7 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
     diffs, names, full_names, targets = diff_with_targets(functions, original, by_name, full_names, source)
     defined = {f.symbol for f in functions}
     reports: dict[int, asmdiff.RelocReport] = {}   # index in diffs -> its report, for a matching function
+    calls: dict[int, list[list]] = {}   # index in diffs -> its unresolved calls to template instances
     for i, res in enumerate(diffs):
         if res.matching and not no_reloc:
             rep = asmdiff.check_relocs(res, original, targets)
@@ -733,6 +826,7 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
                 for m in special:  # now a mismatch, no longer unresolved
                     rep.unresolved.remove(next(u for u in rep.unresolved if u[0] == m.symbol))
             reports[i] = rep
+            calls[i] = instance_calls(res, rep, original, full_names)
     split: dict[int, list[list]] = {}
     owned = owned_statics(diffs, reports, defined, full_names, split)
     values = static_values(diffs, reports, statics, original, targets, full_names) if statics else {}
@@ -743,7 +837,8 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
              "full": full_names.get(res.symbol, res.symbol), "tag": tag, "tag_refs": tag_refs,
              "static_values": values.get(i, [0, 0]),
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
-             "unresolved": [], "statics": [], "owned": [], "split": [], "mismatches": [], "reloc_lines": []}
+             "unresolved": [], "statics": [], "owned": [], "split": [], "calls": [], "mismatches": [],
+             "reloc_lines": []}
         if i in reports:
             rep = reports[i]
             # The references to the statics of a matching function of this object (inline_statics.owned).
@@ -755,6 +850,8 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
             e["unresolved"] = [[use, strip_params(full_names.get(sym, sym))] for sym, use in rep.unresolved]
             # The unresolved references to guards and inline-function statics, verified across the tree in run().
             e["statics"] = [[sym, use, where, strip_params(full_names.get(sym, sym))] for sym, use, where in rep.statics]
+            # The unresolved calls to template instances, verified across the tree in run() (with_instances).
+            e["calls"] = calls.get(i, [])
             # What a raise of its ceiling sorts (reloc_ceiling.classify): its unchecked section references, each
             # marked when it is the function's own read-only section, and whether it registers a destructor.
             own_rodata = ".rodata." + res.section[len(".text."):] if res.section.startswith(".text.") else None
@@ -782,6 +879,8 @@ def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
              special_copies.digest_rows(status_of=lambda a: rows.get(f"{a:#x}", {}).get("status")),
              # the statics of the object's own functions: diff_entries derives them (inline_statics.owned)
              digest(Path(inline_statics.__file__)),
+             # which unresolved calls diff_entries records as template-instance calls (reloc_ceiling.is_template_call)
+             digest(Path(reloc_ceiling.__file__)),
              # the bounds a GOT reference is held to (asmdiff.Original.got_bounds)
              digest(asmdiff.GOT_BOUNDS)]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
@@ -1346,6 +1445,12 @@ def run(args: argparse.Namespace) -> int:
     owned_ok, owned_problems = inline_statics.verify_owned(owned_found, original.region, named, statics_uses)
     static_reason = {p.symbol: p.reason for p in statics_problems}   # why each unverified one is (classify)
     owned_reason = {p.symbol: p.reason for p in owned_problems}
+    # The Phase 3 identification samples overlap other sources by design: not counted as definitions or duplicates.
+    samples = [ROOT / "src" / d for d in ("compiler_id", "flag_id", "atk_id")]
+    # Calls to template instances: verified against the instance's own matched definition (owner, 2026-12-11).
+    instances = {} if args.no_reloc else verify_instances([(src, e) for src, _ in pairs for e in entries[src]],
+                                                          samples)
+    instance_wrong = 0
     classes_of: dict[str, tuple[Counter, list[str]]] = {}   # scope -> (class -> count, per-site problems)
     where: dict[str, list[tuple[Path, str]]] = {}  # address -> (object, symbol) of every definition
     note_of: dict[str, str] = {}  # address of a NON_MATCHING(minor) function -> its note
@@ -1363,8 +1468,12 @@ def run(args: argparse.Namespace) -> int:
             addr = f"{e['address']:#x}"
             if e["matching"] and not args.no_reloc:
                 checked_e, unchecked_e, unresolved_e = with_statics(e, statics_ok, owned_ok)
-                report.merge(asmdiff.RelocReport(checked_e, unchecked_e,
-                                                 [asmdiff.RelocMismatch(**m) for m in e["mismatches"]]))
+                wrong = with_instances(e, instances, checked_e, unchecked_e, unresolved_e)
+                unchecked_e = +unchecked_e
+                instance_wrong += len(wrong)
+                mismatches_e = [asmdiff.RelocMismatch(**m) for m in e["mismatches"]] + wrong
+                lines_e = e["reloc_lines"] + [reloc_line(addr, m, {}, src) for m in wrong]
+                report.merge(asmdiff.RelocReport(checked_e, unchecked_e, mismatches_e))
                 scope = reloc_ceiling.scope_of(e["address"], generated)
                 for kind, n in unchecked_e.items():
                     unchecked[(scope, kind)] += n
@@ -1380,14 +1489,14 @@ def run(args: argparse.Namespace) -> int:
                     mine = classes_of.setdefault(scope, (Counter(), []))
                     mine[0].update(found)
                     mine[1].extend(problems)
-                if e["mismatches"]:
+                if mismatches_e:
                     if report_only:
                         report_only_addrs.add(addr)
                     else:
                         status = notes.get(short, "W")
                         demoted.add(addr)
                         split_statics.extend((addr, name, named) for name, named in e.get("split", []))
-                    reloc_lines.setdefault(addr, []).extend(e["reloc_lines"])
+                    reloc_lines.setdefault(addr, []).extend(lines_e)
             results[addr] = (status, e["name"], e["score"])
             if status == "m" and short in texts:
                 note_of[addr] = texts[short]
@@ -1432,6 +1541,11 @@ def run(args: argparse.Namespace) -> int:
         compared = [e.get("static_values", [0, 0]) for src, _ in pairs for e in entries[src]]
         print(f"static values: {sum(c for c, _ in compared)} initial values of statics and guards compared with the "
               f"original's, {sum(d for _, d in compared)} differed (static_values)")
+        calls_all = [c for src, _ in pairs for e in entries[src] if e["matching"] for c in e.get("calls", [])]
+        verified_calls = sum(1 for c in calls_all if c[1] in instances)
+        print(f"template-instance calls: {verified_calls} of {len(calls_all)} compared with their instance's matched "
+              f"definition, {instance_wrong} wrong; the other "
+              f"{len(calls_all) - verified_calls} stay unchecked (class template-call)")
     static_failures = 0 if args.no_reloc else report_statics(
         statics_problems, statics_ok, statics_recordable, statics_uses, statics_recorded,
         [e for src, _ in pairs for e in entries[src]], args, failed)
@@ -1446,8 +1560,7 @@ def run(args: argparse.Namespace) -> int:
         static_failures += len(split_statics)
     rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed, classes_of)
     # Parallel workstreams can each define the same function (e.g. a clone and a lifted copy).
-    # The Phase 3 identification samples overlap other sources by design and are not counted.
-    samples = [ROOT / "src" / d for d in ("compiler_id", "flag_id", "atk_id")]
+    # The Phase 3 identification samples overlap other sources by design and are not counted (`samples`, above).
     duplicates = {}
     for a, fs in defined_in.items():
         fs = {f for f in fs if not any(d in f.parents for d in samples)}

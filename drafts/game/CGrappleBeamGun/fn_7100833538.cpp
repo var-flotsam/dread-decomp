@@ -20,7 +20,6 @@ struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
 struct UnkPowerUpLifeType_b52;
 
-extern u32 g_unk_7172a0ba4c;
 
 struct UnkGrappleName_l833538 {
     u8 unk_0x0[0x10];

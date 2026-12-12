@@ -46,7 +46,9 @@ The classes (classify; their approval is data/reloc_classes.csv's):
                       reason records. A switch value lookup table is a plain .rodata section (`switch.table.*`), not
                       the function's own, and falls in `other` today: the owner approved it (2026-12-08, on three
                       conditions) but the tool refuses it until it can recognise and compare one (a follow-up).
-  template-call       a call to a template instance that resolves to no address.
+  template-call       a call to a template instance that resolves to no address and that check.py could not verify
+                      (its instance_definitions: the instance is not a matched function of the tree). Not approved
+                      (owner, 2026-12-11): check.py verifies such calls instead of a raise allowing them.
   destructor          a destructor that resolves to no address.
   other               anything else.
 
@@ -215,6 +217,14 @@ def parse_classes(text: str) -> dict[str, dict]:
                                  "what": r["what"].strip()} for r in csv.DictReader(text.splitlines())}
 
 
+def is_template_call(use: str, name: str) -> bool:
+    """Whether an unresolved reference is in the class `template-call`: a call or jump (`use`) to a template
+    instance, by its demangled name with the parameters stripped (`name`), a destructor left out. tools/check.py
+    verifies such a call itself when the instance is a matched function of the tree (instance_definitions); the
+    rest stay unchecked, and the class is not approved (owner, 2026-12-11)."""
+    return "~" not in name and use in ("call", "jump") and "<" in name
+
+
 def classify(unchecked: dict[str, int], unresolved: list, statics: list, owned: list, owned_keys: set[str],
              sections: list, atexit: bool) -> tuple[Counter, list[str]]:
     """Sort a matching function's unchecked references into the classes above: (class -> count, problems), each
@@ -253,7 +263,7 @@ def classify(unchecked: dict[str, int], unresolved: list, statics: list, owned: 
     for use, name in left:
         if "~" in name:
             classes[DESTRUCTOR] += 1
-        elif use in ("call", "jump") and "<" in name:
+        elif is_template_call(use, name):
             classes[TEMPLATE_CALL] += 1
         else:
             classes[OTHER] += 1
