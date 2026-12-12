@@ -4,7 +4,9 @@ Detail of one item of the follow-ups to the independent review of 2026-12-01; th
 
 An item of 2026-12-02 or later.
 
-(s) **Open, from #930 (a question for the owner):** may `equiv_test.py` ignore the return register of a
+(s) **Decided 2026-12-11 (owner, agreeing to the coordinator's recommendation): no.** `equiv_test.py` keeps checking
+the return register of a function declared void (`docs/reference.md`, "Decisions made"). The text below is kept as it was.
+**Was open, from #930 (a question for the owner):** may `equiv_test.py` ignore the return register of a
 function the IR declares void? Today 0x710080d4a0's draft stays inconclusive on "x0 differs at the return" of
 a function that returns nothing (#924 asked for the same). The design note (untracked scratch, outside git)
 says when ignoring x0 there would be sound and what the evidence costs: it would need whole-binary
