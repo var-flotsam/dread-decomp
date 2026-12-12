@@ -1182,7 +1182,7 @@ address,size,name,name_source,subsystem,status
 0x7100833448,200,fn_7100833448,unknown,game?,O
 0x7100833510,36,fn_7100833510,unknown,game?,O
 0x7100833534,4,fn_7100833534,unknown,game?,O
-0x7100833538,708,fn_7100833538,unknown,game?,U
+0x7100833538,708,fn_7100833538,unknown,game?,O
 0x71008337fc,80,fn_71008337fc,unknown,game?,O
 0x710083384c,68,fn_710083384c,unknown,game?,O
 0x7100833890,16,fn_7100833890,unknown,game?,O
