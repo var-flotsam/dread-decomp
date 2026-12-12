@@ -11,6 +11,7 @@
 #include "types.h"
 
 namespace animtree { class CAnimTreeNode; }
+namespace engine::render::anim { class SkeletalAnimTreeNode; }
 
 namespace animtree {
 class CAnimTreeNode : public animtree::CAnimTreeElement {
@@ -27,8 +28,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CAnimTreeNode() override;
-    // Pointee's class not known yet: the engine animation object the node drives, of a class with no reflection or RTTI (the name is inferred)
-    void* blend_node;  // 0x28
+    engine::render::anim::SkeletalAnimTreeNode* blend_node;  // 0x28: the node of the engine's skeletal animation tree this node drives (the name is inferred, and so is its class's: the class has no reflection, RTTI or string, and the objects are kept in the node list of the tree's engine::render::anim::CSkeletalAnimTree)
     animtree::CAnimTreeNode* parent;  // 0x30: the node whose children this node is among (the name is inferred)
     base::global::CRntVector<animtree::CAnimTreeNode*> children;  // 0x38: the node's children (the name is inferred)
     f32 weight;  // 0x60: the node's own weight, relative to its parent (the name is inferred)

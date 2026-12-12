@@ -45,7 +45,8 @@ command per step, or a script file; wait for a background command's notification
    and type it names, its class's header and whole base chain, and the types of members held by value. A
    function **fails** when its text does not read as source by CLAUDE.md's test: a `fn_<addr>` or `Unk` name, an
    offset cast, an untyped member, a steering form (a barrier, `volatile`, an empty `if`), a line that reads as
-   decompiler output. A member listed in `data/documented_unknowns.csv` for its class is not a placeholder, and a
+   decompiler output. A member listed in `data/documented_unknowns.csv` with kind `name` for its class is not a
+   placeholder (a `pointee` row names nothing), and a
    `void*` member with a row of kind `pointee` there is not an untyped member (owner, 2026-12-11: recorded unknown
    pointees count as readable; its comment says "Pointee's class not known yet"). It
    also fails when a comment on it, or on a member or type it touches, says something the code does not do:

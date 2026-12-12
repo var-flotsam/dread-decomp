@@ -24,12 +24,13 @@ in it found no RTTI, reflection or other source for their class. Columns:
             member, each checked by a person (the variable rule below); empty for none, and always empty for a
             `pointee` row, which ties no name
 
-The member's declaration carries a comment directly above it that says "Documented unknown" (kind `name`) or
-"Pointee's class not known yet" (kind `pointee`, with a `void*` in the member's type: tools/gen_classes.py writes
-that note above the member). A `pointee` row does not make a name readable: only the rule that counts reflection
+The member's declaration carries a comment directly above it that says "Documented unknown" (kind `name`), or
+whose line directly above opens with "Pointee's class not known yet" (kind `pointee`: a non-static data member
+declared exactly `void*`; tools/gen_classes.py writes that note above the member). A `pointee` row does not make a name readable: only the rule that counts reflection
 functions reads it (tools/refl_families.py, reflection-untyped-pointee), and the name ties below are of `name` rows
-alone. A row is deleted when a source for a name, or for the pointee's class, turns up (CLAUDE.md, "Names"): a
-pointee typed in data/class_members.csv is no longer `void*`, and --check then fails its row.
+alone. A row is deleted when a source for a name, or for the pointee's class, turns up, or when the pointee's use
+shows what it is and it gets an inferred name (CLAUDE.md, "Names"): a pointee typed in data/class_members.csv is no
+longer `void*`, and --check then fails its row.
 tools/documented_unknowns.py --check holds the table to
 the source, holds the tree to one type of each listed class's name (tree_problems), pins the uses through a
 variable to the files the rows list (uses_problems) and holds each tied override to its comment
@@ -114,7 +115,12 @@ COLUMNS = ["class", "member", "kind", "header", "date", "evidence", "uses"]
 KINDS = ("name", "pointee")   # a member whose name is unknown; a pointer member whose pointee's class is unknown
 POINTEE_MARK = "pointee's class not known yet"   # the comment directly above a `pointee` row's member says this
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
-VOID_POINTER = re.compile(r"\bvoid\s*\*")   # tools/gen_classes.py's: a member type that spells void*
+# What may stand between a `pointee` row's member's statement start and its name: an access label, `mutable`, then
+# exactly `void*` (cv-qualifiers and spacing aside). Not `static`, not a template or any other type around void*.
+EXACT_VOID_POINTER = re.compile(r"\s*(?:(?:public|protected|private)\s*:\s*)*(?:\bmutable\s+)?"
+                                r"(?:\b(?:const|volatile)\s+)*void\s*(?:\b(?:const|volatile)\b\s*)*\*"
+                                r"\s*(?:\b(?:const|volatile)\b\s*)*")
+DATA_MEMBER_END = re.compile(r"\s*[;={]")   # what follows a data member's name (not `(`: that is a method)
 ANONYMOUS = "(anonymous)"   # an anonymous namespace's level in a qualified name
 # The neutral placeholder forms a data member or a virtual slot may keep (tools/progress.py's PLACEHOLDER, member
 # forms only): field_0x.., unk_0x.., vf_0x.., vf_<n>.
@@ -1131,8 +1137,9 @@ def row_problems(rows: list[dict]) -> list[str]:
 def source_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
     """What the source contradicts: the header is missing; it does not define the class's block inside the
     listed namespaces; the block does not declare the member directly under that name; or the comment directly
-    above the declaration does not say "Documented unknown" (kind `name`) or "Pointee's class not known yet" (kind
-    `pointee`, whose member's type must also spell `void*`)."""
+    above the declaration does not say "Documented unknown" (kind `name`). A `pointee` row's member must be a
+    non-static data member declared exactly `void*` (EXACT_VOID_POINTER, DATA_MEMBER_END), and the comment line
+    directly above it must open with "Pointee's class not known yet"."""
     out = []
     for i, r in enumerate(rows, 2):
         where = f"data/documented_unknowns.csv:{i}"
@@ -1169,12 +1176,15 @@ def source_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
             above.append(raw[j])
             j -= 1
         if kind(r) == "pointee":
-            if not VOID_POINTER.search(code[_statement_start(code, decl.start()):decl.start()]):
-                out.append(f"{where}: {c}::{m} in {h} is not an untyped pointer (no void* in its type): its pointee "
-                           "has a class now, so delete the row")
-            if POINTEE_MARK not in " ".join(above).lower():
-                out.append(f"{where}: the comment directly above {c}::{m} in {h} does not say \"Pointee's class not "
-                           "known yet\"")
+            head = code[_statement_start(code, decl.start()):decl.start()]
+            if not (EXACT_VOID_POINTER.fullmatch(head) and DATA_MEMBER_END.match(code, decl.end())):
+                out.append(f"{where}: {c}::{m} in {h} is not a non-static data member declared exactly void* (a "
+                           "method, a static, or a type that only contains void* is not one; a typed pointee has a "
+                           "class now, so delete the row)")
+            opener = raw[line - 1].strip() if line >= 1 and above else ""
+            if not opener.startswith("//") or not opener[2:].strip().lower().startswith(POINTEE_MARK):
+                out.append(f"{where}: the comment line directly above {c}::{m} in {h} does not open with \"Pointee's "
+                           "class not known yet\"")
         elif MARK not in " ".join(above).lower():
             out.append(f"{where}: the comment directly above {c}::{m} in {h} does not say \"Documented unknown\"")
     return out

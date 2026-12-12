@@ -855,7 +855,19 @@ class DocumentedUnknown(unittest.TestCase):
         line = rf.census_documented(rows, {1: 8, 2: 16, 3: 4})
         self.assertIn("2 functions, 1 reflection-declared (8 bytes) and 1 reflection-open (16 bytes)", line)
         self.assertIn("Members: CFunc::field_0xb1, CFunc::vf_0x20.", line)
-        self.assertIn("No function", rf.census_documented(rows[2:], {}))
+        self.assertIn("No function reaches a documented unknown", rf.census_documented(rows[2:], {}))
+        self.assertIn("No function reaches a recorded unknown pointee", line)
+
+    def test_the_census_line_keeps_pointees_apart(self):
+        rows = [(None, 1, "a", "reflection-declared", [], ["CFunc::vf_0x20", "CHolder::thing" + rf.POINTEE]),
+                (None, 2, "b", "reflection-declared", [], ["CHolder::thing" + rf.POINTEE])]
+        line = rf.census_documented(rows, {1: 8, 2: 16})
+        self.assertIn("Documented unknowns in reach (data/documented_unknowns.csv; not placeholders): 1 functions, "
+                      "1 reflection-declared (8 bytes)", line)
+        self.assertIn("Members: CFunc::vf_0x20.", line)
+        self.assertIn("Recorded unknown pointees in reach (data/documented_unknowns.csv; not placeholders): 2 functions, "
+                      "2 reflection-declared (24 bytes)", line)
+        self.assertIn("Members: CHolder::thing.", line)
 
 
 CURRENT = lambda row: ("current", "")  # noqa: E731

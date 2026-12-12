@@ -35,8 +35,9 @@ classes of different shapes and a class's `refl_AddFields` can register function
 A recorded unknown pointee (owner, 2026-12-11: "recorded unknown pointees count as readable") is a member with a
 `pointee` row in data/documented_unknowns.csv: a whole-binary search for the class of the objects stored in it found
 no RTTI, reflection or other name, and tools/documented_unknowns.py --check holds the row to its header (the member's
-type spells void*, the comment directly above it says "Pointee's class not known yet"). Like a documented unknown it
-does not keep a function out of reflection-declared; --why lists it, and --sample marks it ("(pointee)").
+type is exactly void*, the comment line directly above it opens with "Pointee's class not known yet"). Like a
+documented unknown it does not keep a function out of reflection-declared; --why, --sample and --census list it
+apart from the documented unknowns.
 
 A function's own text is its definition (`... T::refl_<Role>(...) { ... }`); for the two functions the class
 macro makes (T::refl_GetClass and the descriptor constructor) it is the macro's line and the class's
@@ -884,8 +885,8 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None
     held = untyped_in_reach(who[0])
     if held:
         return "reflection-untyped-pointee", [f"{m}: the pointee's class is not known yet" for m in held]
-    if documented is not None:   # recorded unknown pointees in its class reach: not placeholders, reported beside them
-        documented.extend((0, f"{m} (pointee)", "its class reach") for m in untyped_in_reach(who[0], recorded=True))
+    if documented is not None:   # recorded unknown pointees in its class reach: not placeholders, reported apart
+        documented.extend((0, f"{m}{POINTEE}", "its class reach") for m in untyped_in_reach(who[0], recorded=True))
     return "reflection-declared", found
 
 
@@ -920,6 +921,9 @@ def class_reach(cls: str, parents: dict[str, str], known: set[str] | frozenset[s
                 todo.append(host)
                 break
     return out
+
+
+POINTEE = " (pointee)"   # how classify's `documented` marks a recorded unknown pointee, apart from a documented unknown
 
 
 def recorded_pointees() -> dict[str, frozenset[str]]:
@@ -992,7 +996,10 @@ def main() -> int:
         for w in why[:40]:
             print("  ", w)
         for d in sorted(set(documented))[:40]:
-            print("   documented unknown (not a placeholder):", d)
+            if is_pointee(d[1]):
+                print("   recorded unknown pointee (not an untyped member):", d[1].removesuffix(POINTEE))
+            else:
+                print("   documented unknown (not a placeholder):", d)
         return 0
     sizes = {int(r["address"], 16): int(r["size"]) for r in progress.load()}
     rows = list(classified(args.version))
@@ -1005,7 +1012,10 @@ def main() -> int:
         print(f"{len(picked)} of the {len(pool):,} functions of {args.sample}, random.Random({args.seed}).sample over "
               "them sorted by address:")
         for src, a, name, _, _, documented in picked:
-            mark = f"\tdocumented unknown in reach: {', '.join(documented)}" if documented else ""
+            names = [d for d in documented if not is_pointee(d)]
+            pointees = [d.removesuffix(POINTEE) for d in documented if is_pointee(d)]
+            mark = (f"\tdocumented unknown in reach: {', '.join(names)}" if names else "") + (
+                f"\trecorded unknown pointee in reach: {', '.join(pointees)}" if pointees else "")
             print(f"{src.relative_to(ROOT).as_posix()}\t{a:#x}\t{name}{mark}")
         if args.json:
             args.json.parent.mkdir(parents=True, exist_ok=True)
@@ -1063,19 +1073,31 @@ def main() -> int:
     return 0
 
 
+def is_pointee(d: str) -> bool:
+    """Whether an entry of `documented` (classify's) is a recorded unknown pointee, not a documented unknown."""
+    return d.endswith(POINTEE)
+
+
 def census_documented(mine: list, sizes: dict[int, int]) -> str:
-    """The census's line on documented unknowns: of `mine` (classified() rows), those whose reach takes one in
-    (with the rule's `first`: up to the step that decides), by sub-family, and which members."""
-    hit = [r for r in mine if r[5]]
-    if not hit:
-        return "\nNo function reaches a documented unknown (data/documented_unknowns.csv)."
-    parts = []
-    for fam in ("reflection-declared", "reflection-open"):
-        rs = [r for r in hit if r[3] == fam]
-        parts.append(f"{len(rs):,} {fam} ({sum(sizes.get(r[1], 0) for r in rs):,} bytes)")
-    members = sorted({d for r in hit for d in r[5]})
-    return (f"\nDocumented unknowns in reach (data/documented_unknowns.csv; not placeholders): {len(hit):,} functions, "
-            f"{' and '.join(parts)}; for reflection-open, up to the step that decides. Members: {', '.join(members)}.")
+    """The census's lines on documented unknowns and, apart, on recorded unknown pointees: of `mine` (classified()
+    rows), those whose reach takes one in (with the rule's `first`: up to the step that decides), by sub-family, and
+    which members."""
+    out = []
+    for what, kind, test in (("Documented unknowns", "a documented unknown", lambda d: not is_pointee(d)),
+                             ("Recorded unknown pointees", "a recorded unknown pointee", is_pointee)):
+        hit = [r for r in mine if any(test(d) for d in r[5])]
+        if not hit:
+            out.append(f"\nNo function reaches {kind} (data/documented_unknowns.csv).")
+            continue
+        parts = []
+        for fam in ("reflection-declared", "reflection-open"):
+            rs = [r for r in hit if r[3] == fam]
+            parts.append(f"{len(rs):,} {fam} ({sum(sizes.get(r[1], 0) for r in rs):,} bytes)")
+        members = sorted({d.removesuffix(POINTEE) for r in hit for d in r[5] if test(d)})
+        out.append(f"\n{what} in reach (data/documented_unknowns.csv; not placeholders): {len(hit):,} functions, "
+                   f"{' and '.join(parts)}; for reflection-open, up to the step that decides. Members: "
+                   f"{', '.join(members)}.")
+    return "".join(out)
 
 
 if __name__ == "__main__":

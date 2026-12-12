@@ -30,7 +30,8 @@ whole-binary search for the member's readers and writers, and deleted when a sou
 A row of kind `pointee` (owner, 2026-12-11: "recorded unknown pointees count as readable") records instead a pointer
 member whose pointee's class nothing in the binary names, after a whole-binary search for the objects stored in it,
 recorded in the pull request that adds the row. `--check` holds it to its header (the class declares the member
-directly, its type spells `void*`, and the comment directly above it says "Pointee's class not known yet") and to no
+directly as a non-static data member of type exactly `void*`, and the comment line directly above it opens with
+"Pointee's class not known yet") and to no
 `uses`; it ties no name, so the passes about the tree and the uses read the `name` rows only. tools/refl_families.py
 counts a function whose class reach holds such members as reflection-declared once each has its row. The row is
 deleted when the pointee gets a class: typed, the member is no longer `void*`, and `--check` fails the row.

@@ -426,7 +426,7 @@ POINTEE_HEADER = HEADER.replace(
     "    bool inherited;\n",
     "    bool inherited;\n"
     "    // Pointee's class not known yet: the handlers (the name is inferred)\n"
-    "    base::FixedVector<void*, 3> handlers;\n")
+    "    void* handlers = nullptr;\n")
 
 
 class Pointees(unittest.TestCase):
@@ -455,18 +455,37 @@ class Pointees(unittest.TestCase):
         self.assertIn("not a data member", du.row_problems([dict(POINTEE, member="a::b")])[0])
         self.assertIn("lists no uses", du.row_problems([dict(POINTEE, uses="src/a.cpp")])[0])
 
-    def test_the_comment_must_say_so(self):
-        text = POINTEE_HEADER.replace("    // Pointee's class not known yet: the handlers (the name is inferred)\n", "")
-        self.assertIn("does not say \"Pointee's class not known yet\"", self.check(text)[0])
+    NOTE = "    // Pointee's class not known yet: the handlers (the name is inferred)\n"
+
+    def test_the_comment_must_open_with_the_phrase(self):
+        missing = "does not open with \"Pointee's class not known yet\""
+        self.assertIn(missing, self.check(POINTEE_HEADER.replace(self.NOTE, ""))[0])
         # a documented-unknown comment is the other kind's
         text = POINTEE_HEADER.replace("Pointee's class not known yet", "Documented unknown")
-        self.assertIn("does not say \"Pointee's class not known yet\"", self.check(text)[0])
+        self.assertIn(missing, self.check(text)[0])
+        # buried mid-comment
+        text = POINTEE_HEADER.replace(self.NOTE, "    // The handlers. Pointee's class not known yet, it seems.\n")
+        self.assertIn(missing, self.check(text)[0])
+        # opening an earlier line of the comment, not the one directly above the member
+        text = POINTEE_HEADER.replace(self.NOTE, self.NOTE + "    // (more about the handlers)\n")
+        self.assertIn(missing, self.check(text)[0])
+        # any case, any spacing after the slashes
+        self.assertEqual(self.check(POINTEE_HEADER.replace("// Pointee's", "//pointee's")), [])
 
-    def test_a_typed_member_fails_the_row(self):
-        text = POINTEE_HEADER.replace("base::FixedVector<void*, 3>", "base::FixedVector<CHandler*, 3>")
-        got = self.check(text)
-        self.assertEqual(len(got), 1, got)
-        self.assertIn("not an untyped pointer", got[0])
+    def test_only_a_non_static_data_member_declared_exactly_void_pointer(self):
+        def got(decl):
+            return self.check(POINTEE_HEADER.replace("    void* handlers = nullptr;\n", f"    {decl}\n"))
+        for decl in ("void *handlers;", "const void* handlers;", "void* const handlers{};", "mutable void* handlers;",
+                     "public: void* handlers;"):
+            self.assertEqual(got(decl), [], decl)
+        for decl in ("CHandler* handlers;", "base::FixedVector<void*, 3> handlers;", "Dict<void*, CFoo*> handlers;",
+                     "Dict<CFoo*, void*> handlers;", "static void* handlers;", "void** handlers;"):
+            problems = got(decl)
+            self.assertEqual(len(problems), 1, (decl, problems))
+            self.assertIn("not a non-static data member declared exactly void*", problems[0], decl)
+        method = got("void* handlers();")   # a method: not a member the row can be about, however it is read
+        self.assertEqual(len(method), 1, method)
+        self.assertTrue("declares no member" in method[0] or "exactly void*" in method[0], method)
 
     def test_the_member_was_renamed(self):
         self.assertIn("declares no member", self.check(POINTEE_HEADER, member="others")[0])
