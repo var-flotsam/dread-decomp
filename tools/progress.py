@@ -951,8 +951,11 @@ def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None
         elif pool["cleared"]:
             r, files = pool["cleared"][-1]
             st = "cleared"
+            again = list_items(r, "failed_functions")
             detail = (f"its failed read of {(r.get('date') or '').strip()} is cleared: {', '.join(files)} changed "
-                      f"since {(r.get('generator_commit') or '').strip()}; a new read of this release counts")
+                      f"since {(r.get('generator_commit') or '').strip()}; a new read of this release counts"
+                      + (f", and passes only if it re-judges first, and passes, the failed "
+                         f"function{'s' if len(again) != 1 else ''} {', '.join(again)}" if again else ""))
         else:
             r = recorded[-1]
             pool = pooled([r])
