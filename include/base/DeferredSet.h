@@ -47,7 +47,7 @@ static_assert(sizeof(DeferredSet<void>) == 0x80, "DeferredSet layout");
 // (UnkTU39_SetMove_ovb0250.cpp).
 template <class Arg>
 struct DeferredCallback {
-    void* owner;
+    DeferredSet<DeferredCallback>* owner;
     void* context;
     u32 (*fn)(void* context, Arg value);
 };
