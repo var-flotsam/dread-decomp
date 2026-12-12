@@ -556,10 +556,13 @@ def instance_definitions(entries: list[tuple[Path, dict]], skip: list[Path],
     may be verified against (with_instances; owner, 2026-12-11: a call to a template instance is checked, not
     raised). Every definition of the symbol (diff entries over every source but those under `skip`, the
     identification samples) must map to one address and match with no wrong relocation, and the symbol is not in
-    `excluded` (a definition whose own instance calls are wrong: verify_instances). A definition maps by the
-    symbol's own name (a tag `<Tag>_fn_<addr>`, fn_<addr>, a name unique in data/functions/), as every function
-    check.py diffs does; a definition that maps to nothing has no entry, and tools/one_definition.py holds the tree
-    to one body per linker name."""
+    `excluded` (a definition whose own instance calls are wrong: verify_instances). A definition maps as every
+    function check.py diffs does (diff_with_targets): through asmdiff.symbol_address (its own name or a scope that
+    is exactly fn_<addr>, or a tag `<Tag>_fn_<addr>` in a scope or template argument; never an fn_<addr> inside
+    template arguments, which is a pointer to that function), else a name unique in data/functions/ or the address
+    a constructor's or destructor's declaration names. A definition that maps to nothing has no entry, and
+    tools/one_definition.py holds the tree to one body per linker name. Two sources that define one symbol at one
+    address are also a DUPLICATE, which fails the run on its own."""
     seen: dict[str, set[tuple[int, bool]]] = {}
     for src, e in entries:
         if any(d in src.parents for d in skip):
@@ -876,6 +879,8 @@ def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
              special_copies.digest_rows(status_of=lambda a: rows.get(f"{a:#x}", {}).get("status")),
              # the statics of the object's own functions: diff_entries derives them (inline_statics.owned)
              digest(Path(inline_statics.__file__)),
+             # which unresolved calls diff_entries records as template-instance calls (reloc_ceiling.is_template_call)
+             digest(Path(reloc_ceiling.__file__)),
              # the bounds a GOT reference is held to (asmdiff.Original.got_bounds)
              digest(asmdiff.GOT_BOUNDS)]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()

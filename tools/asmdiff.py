@@ -89,8 +89,9 @@ def symbol_address(symbol: str) -> int | None:
     `<Tag>_fn_<addr>` in a template argument (UnkRefl_fn_<addr>, UnkClone_fn_<addr>: how the reflection and
     clone templates name the instantiation that is that function) or in a scope (`Unk_fn_<addr>::Unk_fn_<addr>()`,
     a class named for its constructor: the Phase 3 samples). Not taken: fn_<addr> inside a longer identifier
-    (`fn_<addr>_helper`, `fn_<addr>0`, `Myfn_<addr>`), and a free function whose own name is a tag
-    (`Unk_fn_<addr>()`). An unmangled (extern "C") symbol counts only when it is exactly fn_<addr>. The
+    (`fn_<addr>_helper`, `fn_<addr>0`, `Myfn_<addr>`), a free function whose own name is a tag
+    (`Unk_fn_<addr>()`), and an identifier exactly fn_<addr> inside template arguments (`Invoke<&fn_<addr>>()`: a
+    pointer to that function, not the function itself). An unmangled (extern "C") symbol counts only when it is exactly fn_<addr>. The
     identifier's length prefix decides where it starts and ends, so a name next to it (`UnkStruct_0x18` then
     `fn_<addr>`, mangled `14UnkStruct_0x1813fn_<addr>`) is apart."""
     hit = symbol_match(symbol)
@@ -100,27 +101,120 @@ def symbol_address(symbol: str) -> int | None:
 def symbol_match(symbol: str) -> tuple[int, bool] | None:
     """(address, tagged) of symbol_address: `tagged` is True when the address comes from a tag identifier
     (`<Tag>_fn_<addr>`) rather than from an identifier that is exactly fn_<addr> (tools/check.py holds the tree-wide
-    rule for tags, tag_conflicts: one tag, one function)."""
+    rule for tags, tag_conflicts: one tag, one function). The identifiers are the mangled name's own
+    (mangled_identifiers); one that is exactly fn_<addr> inside template arguments is not taken (`Invoke<&fn_<addr>>()`
+    is not that function, and `Pair<&fn_<a>, UnkRefl_fn_<b>>` takes the tag), and a symbol whose identifiers cannot
+    be read names no address."""
     if not symbol.startswith("_Z"):
         m = NAME_RE.fullmatch(symbol)
         return (int(m.group(1), 16), False) if m else None
-    for m in NAME_RE.finditer(symbol):
-        end, s = m.end(), m.start()
-        while s > 2:
-            ident = symbol[s:end]
-            exact = s == m.start()
-            if exact or (ident.endswith("_" + m.group(0)) and _IDENT.fullmatch(ident)):
-                j = s
-                while j > 2 and symbol[j - 1].isdigit():
-                    j -= 1
-                    if int(symbol[j:s]) == end - s:
-                        if exact or j > 2:
-                            return int(m.group(1), 16), not exact
-                        break
-            if not (symbol[s - 1].isalnum() or symbol[s - 1] == "_"):
-                break
-            s -= 1
+    idents = mangled_identifiers(symbol)
+    if idents is None:
+        return None
+    for start, end, in_args in idents:
+        ident = symbol[start:end]
+        m = NAME_RE.search(ident, max(0, len(ident) - 13))
+        if m is None or m.end() != len(ident):
+            continue
+        if m.start() == 0:
+            if not in_args:
+                return int(m.group(1), 16), False
+        elif ident[m.start() - 1] == "_" and _IDENT.fullmatch(ident) and start - len(str(end - start)) > 2:
+            return int(m.group(1), 16), True
     return None
+
+
+def mangled_identifiers(symbol: str) -> list[tuple[int, int, bool]] | None:
+    """(start, end, inside template arguments) of each source name (`<length><identifier>`) of an Itanium-mangled
+    symbol, in order, or None when the symbol cannot be read this far. A reader of the grammar's shape only: it
+    follows what opens and closes with `E` (nested names, template arguments, argument packs, local names, function
+    types, expressions, lambdas, literals) and skips what holds digits that are not a length (substitutions,
+    template parameters, vector and array sizes, discriminators, literal values, thunk offsets)."""
+    n, i, stack, out = len(symbol), 2, [], []
+    if "." in symbol:   # a compiler's suffix (`.1`, `.cold`): no C++ identifier holds a dot
+        n = symbol.index(".")
+
+    def past(ch: str, at: int) -> int:
+        k = symbol.find(ch, at)
+        if k < 0:
+            raise ValueError
+        return k + 1
+    try:
+        if symbol.startswith(("TV", "TI", "TS", "TT", "GV", "GR", "TW", "TH"), 2):
+            i = 4
+        elif symbol.startswith(("Th", "Tv"), 2):
+            i = past("_", 4)
+            if symbol[3] == "v":
+                i = past("_", i)
+        while i < n:
+            c = symbol[i]
+            if c.isdigit():
+                j = i
+                while j < n and symbol[j].isdigit():
+                    j += 1
+                if stack and stack[-1] == "literal" and j < n and symbol[j] == "E":
+                    i = j   # a literal's value, after its type
+                    continue
+                end = j + int(symbol[i:j])
+                if end > n:
+                    return None
+                out.append((j, end, "I" in stack or "J" in stack))
+                i = end
+            elif c in "NIJFX":
+                stack.append(c)
+                i += 1
+            elif c == "Z":
+                stack.append("Z")
+                i += 1
+            elif c == "E":
+                if not stack:
+                    return None
+                top = stack.pop()
+                i += 1
+                if top == "U":   # a lambda's discriminator: [<number>] _
+                    i = past("_", i)
+            elif c == "L":
+                if symbol.startswith("L_Z", i) or symbol.startswith("LZ", i):
+                    stack.append("L")
+                    i += 3 if symbol[i + 1] == "_" else 2
+                else:            # a literal: its type, read as any type, then its value (digits before E)
+                    stack.append("literal")
+                    i += 1
+            elif c == "S":
+                i = i + 2 if i + 1 < n and symbol[i + 1] in "tabsiod" else past("_", i)
+            elif c == "T" or c == "A":
+                i = past("_", i)
+            elif c == "D":
+                nxt = symbol[i + 1] if i + 1 < n else ""
+                if nxt == "v":
+                    i = past("_", i)
+                elif nxt in ("t", "T"):
+                    stack.append("X")
+                    i += 2
+                else:
+                    i += 2
+            elif c == "C" and i + 1 < n and (symbol[i + 1].isdigit() or symbol[i + 1] == "I"):
+                i += 2
+            elif c == "U":
+                if symbol.startswith("Ut", i):
+                    i = past("_", i)
+                elif symbol.startswith("Ul", i):
+                    stack.append("U")
+                    i += 2
+                else:
+                    i += 1
+            elif c == "_":   # a local name's discriminator: _<digit> or __<number>_
+                i += 1
+                if i < n and symbol[i] == "_":
+                    i = past("_", i + 1)
+                else:
+                    while i < n and symbol[i].isdigit():
+                        i += 1
+            else:
+                i += 1
+    except (ValueError, IndexError):
+        return None
+    return out
 # A symbol that *is* an original function or global (optionally namespaced: callee::, folded::,
 # noret::, base::), as opposed to one that merely mentions an address (Unk_fn_<addr>::...).
 # unk_<addr> is the older spelling of g_unk_<addr>.
@@ -695,8 +789,9 @@ def tagged_by_name(symbol: str, demangled: str, reference: bool = False) -> tupl
     `reference`: the symbol is only named by a relocation. Then an fn_<addr> that is a template argument's value
     (`UnkMapIter<120u, &fn_<addr>(void*)>::Advance()`, a pointer to that function) is no tag: nothing resolves a
     reference through it (check.py's resolver maps a referenced symbol by its name, never by symbol_match), and the
-    function it names is fn_<addr> itself. A definition of such a symbol is still counted, since diff_functions
-    maps it to that address."""
+    function it names is fn_<addr> itself. symbol_match itself no longer takes an fn_<addr> inside template
+    arguments, so such a symbol, defined or referenced, reaches no address at all; the test on `demangled` below
+    stays for a name the two readings split differently."""
     hit = symbol_match(symbol)
     if hit is None or hit[1]:
         return hit
