@@ -6,39 +6,75 @@ The owner's decision of 2026-12-09 (the second review's R2-6; docs/reference.md,
 family are counted all together per generator release, with an upper bound on the failing share
 (tools/progress.py: family_states, upper_bound, READ_THRESHOLD); after a failed read no re-read counts until the
 generator or its data changes; and each read's seed is drawn once, so a read cannot be repeated until it passes.
-Before this tool the rows were added by hand, seed and all. Now:
+The owner's decision of 2026-12-12: a failed read also clears when a file named as its cause changes. Its row
+records in `cause` the file or files its failures were caused by, and a new read of the same family and release
+may be drawn once one of them differs by content from the failed read's commit (progress.cause_changed; a change
+taken back again clears nothing). The cleared read stays recorded; it and the reads before it leave the release's
+pool, so the family needs its usual clean reads after it (progress.pooled). A failed row with no cause (the rows
+before CAUSE_FROM_ROW) keeps the old rule. How it is applied (the coordinator's, 2026-12-12, on the reviews of #1219):
+a failed row also records its failed functions (`failed_functions`, each a name of its sample drawn again from its
+seed) and their addresses (`failed_addresses`), and the next read of the family judges them first (`rejudge`,
+written by draw) beside its own sample, whatever cleared the failure, a cause or a release change; it passes only if
+every one of them passes too, so a change that fixes nothing (whitespace, a comment, a move) clears the draw but not
+the failure. With several causes, one changing is enough to draw, and every earlier failure must pass for the read
+to count. A function to re-judge is found by its name; failing that, by its address (renamed: re-judged under its
+name now); it is resolved without a judgement (gone) only when neither is in the family any longer after a release
+change, never by a name that no longer matches; anything else stops the draw for the coordinator. Before this tool
+the rows were added by hand, seed and all. Now:
 
   draw FAMILY     derives the seed from committed state (derive_seed: the first 8 bytes of the SHA-256 of the
                   family, the release (the blobs of its generator and data files at HEAD), the commit origin/main
-                  names at the draw, and the number of earlier rows of the family), samples the family with it as
-                  `tools/refl_families.py --sample FAMILY --seed SEED` does, prints the sample, and appends a row
-                  with verdict `pending` (the release's commit, the date, the sample size, the seed and in
-                  `seed_from` the origin/main commit). Discarding the working tree and drawing again gives the
+                  names at the draw, the number of earlier rows of the family and the seeds of the cleared failed
+                  reads of the release it follows, cleared_seeds), samples the family with it as
+                  `tools/refl_families.py --sample FAMILY --seed SEED` does, prints the functions to re-judge first
+                  (rejudge_for, found by rejudge_entries: REJUDGE or GONE lines) and the sample, and appends a row
+                  with verdict `pending` (the release's commit, the date, the sample size, the seed, in
+                  `seed_from` the origin/main commit and in `rejudge` the functions to re-judge). Discarding the
+                  working tree and drawing again gives the
                   same seed. It refuses when the generator's or its data's files differ from HEAD (the release
                   would not be the one recorded), when a draw of the same family and release is still pending
-                  (record it first), when a read of the same release has failed (no re-read counts: change the
-                  generator or its data), and a sample size other than STANDARD_SIZE without --size-why.
-  record FAMILY   fills the pending row in: the functions that failed (`--failed N`: verdict `pass` exactly when 0),
-                  the reader and a note. The only way a pending row becomes a read.
+                  (record it first), when a read of the same release has failed and is not cleared (no re-read
+                  counts: change a file named as its cause, or the generator or its data), when a function to
+                  re-judge cannot be found (tell the coordinator), and a sample size other than STANDARD_SIZE without
+                  --size-why.
+  record FAMILY   fills the pending row in: the sampled functions that failed (`--failed N` and one
+                  `--failed-function NAME` each, a name of the sample drawn again from the row's seed), the verdict of
+                  each function to re-judge (`--rejudged NAME=pass|fail`, or `NAME=gone` for a GONE one), the reader,
+                  a note and for a fail its cause (`--cause PATH`, one or more). The verdict is `pass` exactly when
+                  nothing failed, sampled or re-judged; a fail needs a cause, a pass takes none. It writes the failed
+                  functions' addresses. The only way a pending row becomes a read.
   check           the file: the columns, verdicts pass/fail/pending, a `failed` count no larger than the sample and
                   agreeing with the verdict, a pending row with a seed and no count, at most one pending row per
                   family, no seed used twice by one family, dates that never decrease in file order, a sample size of
-                  STANDARD_SIZE unless the notes say why (`sample size N because ...`), and for every row after the
+                  STANDARD_SIZE unless the notes say why (`sample size N because ...`), for every row after the
                   first LEGACY_ROWS (the rows written by hand before this tool) a seed that derive_seed gives again
-                  from its row (policy job, which has the whole history; no game data).
+                  from its row and the `rejudge` that rejudge_for gives, and a cause, failed functions and their
+                  addresses only on a failed drawn row (all required from CAUSE_FROM_ROW on, an address for each
+                  function), each cause a canonical path under
+                  CAUSE_ROOTS (not CAUSE_EXCLUDED) of a file tracked and not generated at the row's generator_commit.
+                  With `--base REF` (the policy job), also that no read recorded at the merge base with REF is lost
+                  or changed in FIXED_COLUMNS. The policy job has the whole history; no game data.
   status          each family's pooled reads of the current release, its bound and state (no game data).
 
 What this enforces and what it does not: a seed cannot be re-drawn for the same family, release, origin/main commit
 and position in the file, and `check` fails a row whose seed is not the derived one. A session can still choose the
 commit it draws on (draw again after origin/main moves, or after another row is added), and committing the pending row
 before the sample is read is the convention, not enforced: a draw discarded before it is committed leaves no trace.
+The cause files' content is not an input of the seed (the cleared rows' seeds are), so editing a cause file in a
+working tree, or committing several edits on a branch, does not change the sample. Merging an edit does: it moves
+origin/main, which is an input, as any merge does. So a session could clear a read and redraw after each merged
+edit; what holds then is the re-judge (a trivial edit leaves the failed functions failing, and the read with them).
 
 The sub-families of src/reflection/ (tools/refl_families.py) are the families this draws for; a family read whole
 has no sampler here.
 
 Usage: python tools/family_read.py draw reflection-declared [--count 20 | --count N --size-why "..."] [--json PATH]
        python tools/family_read.py record reflection-declared --failed 0 --reader "independent subagent" --notes "..."
-       python tools/family_read.py check
+       python tools/family_read.py record reflection-declared --failed 1 --reader "..." --notes "..." \
+           --failed-function GUI::CCreditsButton::refl_GetClass --cause include/base/DeferredSet.h
+       python tools/family_read.py record reflection-declared --failed 0 --reader "..." --notes "..." \
+           --rejudged GUI::CCreditsButton::refl_GetClass=pass
+       python tools/family_read.py check [--base origin/main]
        python tools/family_read.py status
 """
 
@@ -50,6 +86,7 @@ import datetime
 import hashlib
 import io
 import json
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -70,7 +107,20 @@ LEGACY_ROWS = 18
 # before the modules they import joined it (progress.GENERATOR_IMPORTS, 2026-12-10): their seeds are derived over
 # that shorter list, as they were drawn.
 IMPORTS_FROM_ROW = 20
+# From this row on (counted as LEGACY_ROWS is: the read of 2026-12-12 at 9ef7876a39d0, #1217, the first failed read
+# after the owner's decision of that day) a failed read names its cause, its failed functions and their addresses
+# (#1217's backfilled from its sample, drawn again from its seed); the failed rows before it may not, and keep
+# the old rule (only a release change clears them).
+CAUSE_FROM_ROW = 23
+# Where a cause may be (the coordinator's review of #1219): the sources, headers, tools and data a fix touches; not
+# the record of the reads itself, which every read changes, nor documents the merging session rewrites.
+CAUSE_ROOTS = ("include/", "src/", "tools/", "data/")
+CAUSE_EXCLUDED = ("data/family_reads.csv",)
+CAUSE_EXCLUDED_DIRS = ("data/family_reads/",)
+# The columns a recorded read keeps for good (`check --base`): what it found and what it blamed.
+FIXED_COLUMNS = ("verdict", "sample_size", "failed", "cause", "failed_functions", "rejudge", "failed_addresses")
 SIZE_WHY = re.compile(r"sample size (\d+) because \S")
+ADDRESS = re.compile(r"0x[0-9a-f]+$")
 
 
 def release_id(commit: str, paths: list[str], git) -> str | None:
@@ -88,30 +138,181 @@ def release_id(commit: str, paths: list[str], git) -> str | None:
     return "\n".join(out)
 
 
-def derive_seed(family: str, release: str, base: str, prior: int) -> int:
+def derive_seed(family: str, release: str, base: str, prior: int, cleared: list[str] | tuple = ()) -> int:
     """The seed of a draw: the first 8 bytes (big-endian) of the SHA-256 of the family, the release (release_id),
-    the origin/main commit at the draw and the number of earlier rows of the family in the file."""
-    text = f"{family}\n{release}\n{base}\n{prior}"
+    the origin/main commit at the draw, the number of earlier rows of the family in the file and, when the draw
+    follows cleared failed reads of the release, their seeds (cleared_seeds; nothing is added when there are none,
+    so the seeds drawn before 2026-12-12 derive as they were drawn)."""
+    text = f"{family}\n{release}\n{base}\n{prior}" + (f"\ncleared {' '.join(cleared)}" if cleared else "")
     return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "big")
 
 
-def seed_problem(r: dict, prior: int, git, imports: bool = True) -> str | None:
+def cleared_seeds(earlier: list[dict], commit: str, paths: list[str], git) -> list[str]:
+    """The seeds of the failed reads among `earlier` (rows of one family, in file order) that a draw at `commit`
+    follows as cleared: of the same release at `commit` (release_id over `paths`) and with a cause file changed by
+    content between the read's commit and `commit` (progress.cause_changed). They are part of the draw's seed, fixed
+    by the file, so the derivation stays deterministic: a draw discarded and drawn again gets the same seed, and
+    the cause files' content (which a session could vary) is not an input."""
+    here = release_id(commit, paths, git)
+    out = []
+    for e in earlier:
+        if progress.verdict(e) != "fail" or not progress.cause_paths(e):
+            continue
+        if release_id((e.get("generator_commit") or "").strip(), paths, git) != here:
+            continue
+        if progress.cause_changed(e, git=git, target=commit):
+            out.append((e.get("seed") or "").strip())
+    return out
+
+
+def seed_problem(r: dict, prior: int, git, imports: bool = True, earlier: list[dict] | None = None) -> str | None:
     """Why a drawn row's seed is not the derived one (None when it is); `imports`: whether its release includes the
-    modules the generators import (IMPORTS_FROM_ROW)."""
+    modules the generators import (IMPORTS_FROM_ROW); `earlier`: the family's rows above it (for cleared_seeds)."""
     base = (r.get("seed_from") or "").strip()
     commit = (r.get("generator_commit") or "").strip()
     if not base:
         return "no seed_from: a row after the hand-written ones is drawn by tools/family_read.py draw"
-    release = release_id(commit, progress.release_paths(r, imports=imports), git)
+    paths = progress.release_paths(r, imports=imports)
+    release = release_id(commit, paths, git)
     if release is None:
         return f"git cannot name its generator_commit {commit!r} (a full clone is needed to check the seed)"
     code, full = git("rev-parse", "--verify", "--quiet", f"{base}^{{commit}}")
     if code != 0:
         return f"git cannot name its seed_from {base!r}"
-    want = derive_seed(r["family"].strip(), release, full.strip(), prior)
+    want = derive_seed(r["family"].strip(), release, full.strip(), prior,
+                       cleared_seeds(earlier or [], commit, paths, git))
     if (r.get("seed") or "").strip() != str(want):
         return f"seed {r.get('seed')!r} is not the one derived from its row ({want}): a seed is drawn once, by draw"
     return None
+
+
+def cause_problems(paths: list[str], commit: str, git) -> list[str]:
+    """What is wrong with `paths` as the cause of a read drawn at `commit`. Each must be:
+    - canonical: relative, forward slashes, no `.`, `..`, `./`, doubled or trailing slash (posixpath.normpath gives
+      it back unchanged), so one file has one spelling;
+    - under CAUSE_ROOTS and not one of CAUSE_EXCLUDED: a file that changes for its own reasons on every read or sync
+      (this file, the journal, the handoff) would clear the read by itself;
+    - a file tracked at that commit;
+    - not generated at that commit (its `.gitattributes`, linguist-generated: data/functions/, the unit table and
+      the generated sources change with every match or regeneration, which fixes nothing the reader faulted; name
+      the generator or a hand-kept file it reads instead)."""
+    out = []
+    code, _ = git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
+    if code != 0:
+        return [f"git cannot name its generator_commit {commit!r} (a full clone is needed to check the cause)"]
+    seen = set()
+    for p in paths:
+        if p in seen:
+            out.append(f"cause {p} is named twice")
+            continue
+        seen.add(p)
+        if ("\\" in p or p.startswith("/") or re.match(r"^[A-Za-z]:", p) or posixpath.normpath(p) != p
+                or p in (".", "..") or p.startswith("../")):
+            out.append(f"cause {p!r} is not a canonical repository path (relative, forward slashes, no ./, .. or "
+                       "doubled slash)")
+            continue
+        if not p.startswith(CAUSE_ROOTS) or p in CAUSE_EXCLUDED or p.startswith(CAUSE_EXCLUDED_DIRS):
+            out.append(f"cause {p} is not allowed: a cause is a file under {', '.join(CAUSE_ROOTS)} other than "
+                       f"{', '.join(CAUSE_EXCLUDED + CAUSE_EXCLUDED_DIRS)}")
+            continue
+        code, kind = git("cat-file", "-t", f"{commit}:{p}")
+        if code != 0 or kind.strip() != "blob":
+            out.append(f"cause {p} is not a file tracked at {commit}")
+            continue
+        code, attr = git("check-attr", f"--source={commit}", "linguist-generated", "--", p)
+        if code != 0:
+            out.append(f"git could not read the attributes of {p} at {commit}")
+        elif attr.strip().endswith(": true"):
+            out.append(f"cause {p} is a generated file at {commit}: name its generator or a hand-kept file it reads")
+    return out
+
+
+def function_problems(names: list[str], what: str) -> list[str]:
+    """What is wrong with a list column of function names (`failed_functions`, `rejudge`): a name given twice."""
+    seen, out = set(), []
+    for n in names:
+        if n in seen:
+            out.append(f"{what} names {n} twice")
+        seen.add(n)
+    return out
+
+
+def carried(earlier: list[dict]) -> dict | None:
+    """The read whose failed functions a draw after `earlier` (rows of one family, in file order) re-judges first:
+    the family's latest recorded read, when it failed, whatever cleared it (a cause file changed, or the release:
+    the coordinator's application of the owner's rule of 2026-12-12, second review of #1219), so no read after a
+    failure counts unless they now pass. None when the latest recorded read passed (it re-judged them, or there were
+    none) or there is no recorded read."""
+    for e in reversed(earlier):
+        if progress.verdict(e) == "fail":
+            return e
+        if progress.verdict(e) == "pass":
+            return None
+    return None
+
+
+def rejudge_for(earlier: list[dict]) -> list[str]:
+    """The functions a draw after `earlier` must re-judge first: the failed functions of carried(earlier), or []. Read
+    from the file alone, so `check` derives it again anywhere."""
+    row = carried(earlier)
+    return progress.list_items(row, "failed_functions") if row else []
+
+
+def members(family: str, version: str) -> list[tuple[str, int, str]]:
+    """(file, address, name) of every function tools/refl_families.py puts in `family` (check.py's cache)."""
+    import refl_families
+    return [(s.relative_to(ROOT).as_posix(), a, n) for s, a, n, fam, *_ in refl_families.classified(version)
+            if fam == family]
+
+
+def release_moved(row: dict, commit: str, paths: list[str], git) -> bool | None:
+    """Whether the release at `commit` differs from the one `row` was read at (None when git cannot tell)."""
+    then = release_id((row.get("generator_commit") or "").strip(), paths, git)
+    now = release_id(commit, paths, git)
+    return None if then is None or now is None else then != now
+
+
+def resolve_rejudge(names: list[str], addresses: list[str], found: list[tuple[str, int, str]],
+                    moved: bool) -> tuple[list[tuple[str, str, str, int, str]], list[str]]:
+    """Find each function to re-judge (`names`, with the `addresses` its failed read recorded, in order) among the
+    family's functions `found` ((file, address, name), check.py's cache). Returns (entries, problems); an entry is
+    (recorded name, how, file, address, name now), `how` one of:
+    - `found`: by its name, at its recorded address;
+    - `renamed`: not by its name, but its address is in the family: renamed since, and re-judged under its name now (a
+      name that no longer matches resolves nothing; the coordinator's second review of #1219);
+    - `gone`: neither its name nor its address is in the family and the release changed since the failed read
+      (`moved`): the generator no longer puts that function in the family, so it is resolved (record `NAME=gone`).
+    Anything else is a problem, and draw and record refuse: the name found at another address, a name and address both
+    missing from the release the failed read was of (check.py's cache stale, or a name the sample never had), or no
+    address recorded."""
+    by_name: dict[str, list[tuple[str, int]]] = {}
+    by_addr: dict[int, tuple[str, str]] = {}
+    for f, a, n in found:
+        by_name.setdefault(n, []).append((f, a))
+        by_addr.setdefault(a, (f, n))
+    entries, bad = [], []
+    for i, name in enumerate(names):
+        text = addresses[i] if i < len(addresses) else ""
+        if not ADDRESS.match(text):
+            bad.append(f"{name}: its failed read records no address for it ({text!r})")
+            continue
+        addr = int(text, 16)
+        hits = by_name.get(name, [])
+        if hits:
+            here = [f for f, a in hits if a == addr]
+            if here:
+                entries.append((name, "found", here[0], addr, name))
+            else:
+                bad.append(f"{name} is in the family at {', '.join(f'{a:#x}' for _, a in hits)}, not at {addr:#x} "
+                           "where its failed read found it")
+        elif addr in by_addr:
+            entries.append((name, "renamed", by_addr[addr][0], addr, by_addr[addr][1]))
+        elif moved:
+            entries.append((name, "gone", "", addr, ""))
+        else:
+            bad.append(f"{name} ({addr:#x}) is in the family neither by name nor by address in check.py's cache, and "
+                       "the release is the failed read's (run check.py; a name the sample never had cannot be found)")
+    return entries, bad
 
 
 def parse(line: str) -> dict:
@@ -131,22 +332,24 @@ def lines_of(path: Path) -> list[str]:
     return path.read_text(encoding="utf-8").splitlines()
 
 
-def problems(path: Path, git=None, legacy: int = LEGACY_ROWS, imports_from: int = IMPORTS_FROM_ROW) -> list[str]:
-    """What is wrong with the file (the `check` command); `git` stands in for progress._git in tests, and `legacy`
-    and `imports_from` for LEGACY_ROWS and IMPORTS_FROM_ROW."""
+def problems(path: Path, git=None, legacy: int = LEGACY_ROWS, imports_from: int = IMPORTS_FROM_ROW,
+             cause_from: int = CAUSE_FROM_ROW) -> list[str]:
+    """What is wrong with the file (the `check` command); `git` stands in for progress._git in tests, and `legacy`,
+    `imports_from` and `cause_from` for LEGACY_ROWS, IMPORTS_FROM_ROW and CAUSE_FROM_ROW."""
     git = git or progress._git
     lines = lines_of(path)
     if not lines or lines[0] != ",".join(progress.FAMILY_COLUMNS):
         return [f"{path.name}: the header is not {','.join(progress.FAMILY_COLUMNS)}"]
-    out, pending, seeds, prior, last_date, index = [], {}, {}, {}, "", 0
+    out, pending, seeds, last_date, index = [], {}, {}, "", 0
+    earlier: dict[str, list[dict]] = {}   # family -> its rows above
     for n, line in enumerate(lines[1:], 2):
         if not line.strip():
             continue
         r = parse(line)
         index += 1
         where = f"{path.name}:{n} ({r['family']}, {r['date']})"
-        before = prior.get(r["family"].strip(), 0)
-        prior[r["family"].strip()] = before + 1
+        mine = earlier.setdefault(r["family"].strip(), [])
+        before = len(mine)
         date = r["date"].strip()
         if date < last_date:
             out.append(f"{where}: its date is earlier than the row above's {last_date} (rows are appended in order)")
@@ -157,14 +360,53 @@ def problems(path: Path, git=None, legacy: int = LEGACY_ROWS, imports_from: int 
             if not why or why.group(1) != size_text:
                 out.append(f"{where}: a sample of {size_text}, not {STANDARD_SIZE}, and the notes do not say why "
                            f"(`sample size {size_text} because ...`)")
+        v = progress.verdict(r)
+        cause = progress.cause_paths(r)
+        named = progress.list_items(r, "failed_functions")
+        rejudge = progress.list_items(r, "rejudge")
+        addresses = progress.list_items(r, "failed_addresses")
         if index > legacy:
-            why = seed_problem(r, before, git, imports=index >= imports_from)
+            why = seed_problem(r, before, git, imports=index >= imports_from, earlier=list(mine))
             if why:
                 out.append(f"{where}: {why}")
-        v = progress.verdict(r)
+            want = rejudge_for(list(mine))
+            if rejudge != want:
+                out.append(f"{where}: rejudge {progress.LIST_SEP.join(rejudge) or '(none)'} is not the failed "
+                           f"functions of the failed read it follows ({progress.LIST_SEP.join(want) or 'none'}): "
+                           "draw writes it")
+        elif cause or named or rejudge or addresses:
+            out.append(f"{where}: a cause, failed functions or re-judged functions on a hand-written row: its "
+                       "generator_commit is the release's commit, not the read's, so a change of the cause cannot be "
+                       "measured from it")
+        mine.append(r)
+        if cause and v != "fail":
+            out.append(f"{where}: a cause on a {v or 'blank'} row: only a failed read names one")
+        elif cause:
+            if index > legacy:
+                out += [f"{where}: {p}" for p in cause_problems(cause, r["generator_commit"].strip(), git)]
+        elif v == "fail" and index >= cause_from:
+            out.append(f"{where}: a failed read with no cause: name the file or files its failures were caused by "
+                       "(tools/family_read.py record --cause PATH)")
+        out += [f"{where}: {p}" for p in function_problems(named, "failed_functions")
+                + function_problems(rejudge, "rejudge")]
+        again = [fn for fn in rejudge if fn in named]   # re-judged and failing again
+        if named and v != "fail":
+            out.append(f"{where}: failed functions on a {v or 'blank'} row: only a failed read names them")
+        elif v == "fail" and index >= cause_from and not named:
+            out.append(f"{where}: a failed read with no failed functions: name each (tools/family_read.py record "
+                       "--failed-function NAME)")
+        out += [f"{where}: failed address {x!r} is not 0x and lowercase hex" for x in addresses if not ADDRESS.match(x)]
+        if addresses and v != "fail":
+            out.append(f"{where}: failed addresses on a {v or 'blank'} row: only a failed read records them")
+        elif (addresses or (v == "fail" and index >= cause_from)) and len(addresses) != len(named):
+            out.append(f"{where}: {len(addresses)} failed addresses for {len(named)} failed functions: one each, in "
+                       "order (record writes them)")
         size = r["sample_size"].strip()
         failed = r["failed"].strip()
         seed = r["seed"].strip()
+        if v == "fail" and named and failed.isdigit() and not int(failed) <= len(named) <= int(failed) + len(again):
+            out.append(f"{where}: {len(named)} failed functions for {failed} failed in the sample and {len(again)} "
+                       "re-judged failing again")
         if not r["family"].strip() or not r["scope"].strip() or not r["date"].strip():
             out.append(f"{where}: family, scope and date are required")
         if v not in VERDICTS:
@@ -177,8 +419,8 @@ def problems(path: Path, git=None, legacy: int = LEGACY_ROWS, imports_from: int 
             out.append(f"{where}: {failed} failed of a sample of {size}")
         elif failed and v == "pass" and int(failed) != 0:
             out.append(f"{where}: verdict pass with {failed} failed")
-        elif failed and v == "fail" and int(failed) == 0:
-            out.append(f"{where}: verdict fail with 0 failed")
+        elif failed and v == "fail" and int(failed) == 0 and not again:
+            out.append(f"{where}: verdict fail with 0 failed and no re-judged function failing again")
         if v == "pending":
             if failed:
                 out.append(f"{where}: a pending draw with a count: record it (tools/family_read.py record)")
@@ -214,12 +456,77 @@ def sample(family: str, seed: int, count: int, version: str) -> tuple[list[tuple
     return [(s.relative_to(ROOT).as_posix(), a, n) for s, a, n, *_ in picked], len(pool)
 
 
-def draw(family: str, path: Path, count: int, version: str, git=None, state=None, sampler=sample,
-         today: str | None = None, size_why: str = "", base_ref: str = "origin/main") -> tuple[dict, list]:
-    """Append a pending row for a new read of `family` and return (row, sample); SystemExit with the reason when
-    a draw is refused (the module docstring). `git`, `state`, `sampler` and `today` stand in for the real ones in
-    tests. The seed is derive_seed's, never given."""
+def base_problems(path: Path, base: str, git=None, rel: str = "data/family_reads.csv") -> list[str]:
+    """What `check --base` adds: against the merge base of `base` and HEAD, every read recorded there is still in the
+    file (found by family, generator_commit, date and seed) with the same FIXED_COLUMNS, those the base's file
+    has, and a draw pending there keeps its `rejudge`. So a cause or a failed function cannot be edited after the
+    read (coordinator's review of #1219). `rel` is the file's path in the repository; `git` stands in for
+    progress._git in tests."""
     git = git or progress._git
+    code, mb = git("merge-base", base, "HEAD")
+    if code != 0 or not mb.strip():
+        return [f"git cannot find the merge base of {base} and HEAD: fetch {base} first"]
+    code, text = git("show", f"{mb.strip()}:{rel}")
+    if code != 0:
+        return []   # the file is new
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return []
+    columns = next(csv.reader([lines[0]]))
+    key_of = lambda r: tuple((r.get(k) or "").strip() for k in ("family", "generator_commit", "date", "seed"))  # noqa: E731
+    head: dict[tuple, list[dict]] = {}
+    for ln in lines_of(path)[1:]:
+        if ln.strip():
+            r = parse(ln)
+            head.setdefault(key_of(r), []).append(r)
+    out = []
+    for n, ln in enumerate(lines[1:], 2):
+        values = next(csv.reader([ln]))
+        old = {c: (values[i] if i < len(values) else "") for i, c in enumerate(columns)}
+        where = f"{rel}:{n} at the base ({old.get('family', '')}, {old.get('date', '')})"
+        match = head.get(key_of(old))
+        if not match:
+            out.append(f"{where}: no longer in the file with the same family, generator_commit, date and seed")
+            continue
+        new = match.pop(0)
+        fixed = FIXED_COLUMNS if progress.verdict(old) in ("pass", "fail") else ("rejudge",)
+        for c in fixed:
+            if c in columns and (old.get(c) or "").strip() != (new.get(c) or "").strip():
+                out.append(f"{where}: its {c} changed against the base ({(old.get(c) or '').strip()!r} -> "
+                           f"{(new.get(c) or '').strip()!r}); a recorded read keeps it")
+    return out
+
+
+def rejudge_entries(family: str, earlier: list[dict], commit: str, paths: list[str], git, version: str,
+                    index) -> list[tuple[str, str, str, int, str]]:
+    """resolve_rejudge's entries for a read after `earlier` (the family's rows above it) drawn at `commit`; SystemExit,
+    for the coordinator, when a function to re-judge cannot be found (draw and record share it)."""
+    names = rejudge_for(earlier)
+    if not names:
+        return []
+    prev = carried(earlier)
+    moved = release_moved(prev, commit, paths, git)
+    if moved is None:
+        raise SystemExit(f"git cannot name the release of the failed read of {prev['date']} "
+                         f"({prev['generator_commit']}): fetch the whole history")
+    entries, bad = resolve_rejudge(names, progress.list_items(prev, "failed_addresses"), index(family, version),
+                                   moved)
+    if bad:
+        raise SystemExit(f"a failed function of the read of {prev['date']} (seed {prev['seed']}) cannot be found to "
+                         "re-judge, so nothing is drawn or recorded; tell the coordinator, who decides: "
+                         + "; ".join(bad))
+    return entries
+
+
+def draw(family: str, path: Path, count: int, version: str, git=None, state=None, sampler=None,
+         today: str | None = None, size_why: str = "", base_ref: str = "origin/main",
+         index=None) -> tuple[dict, list, list]:
+    """Append a pending row for a new read of `family` and return (row, sample, the rejudge_entries); SystemExit with
+    the reason when a draw is refused (the module docstring). `git`, `state`, `sampler`, `index` (members) and
+    `today` stand in for the real ones in tests. The seed is derive_seed's, never given."""
+    git = git or progress._git
+    sampler = sampler or sample
+    index = index or members
     state = state or (lambda r: progress.generator_state(r, git=git))
     if family not in subfamilies():
         raise SystemExit(f"{family} is not a family this tool draws for: {', '.join(sorted(subfamilies()))}")
@@ -240,17 +547,27 @@ def draw(family: str, path: Path, count: int, version: str, git=None, state=None
     if late:
         raise SystemExit(f"a draw of {family} for this release is pending (seed {late[0]['seed']}, "
                          f"{late[0]['date']}): record it first (tools/family_read.py record {family} --failed N ...)")
-    pool = progress.pooled(mine)
-    if any(progress.verdict(r) == "fail" for r in pool["counted"]):
-        raise SystemExit(f"a read of {family} for this release failed: no re-read counts until the generator or its "
-                         f"data changes (owner, 2026-12-09); files: {', '.join(paths)}")
+    pool = progress.pooled(mine, lambda r: progress.cause_changed(r, git=git, target=head))
+    failed = [r for r in pool["counted"] if progress.verdict(r) == "fail"]
+    if failed:
+        cause = progress.cause_paths(failed[0])
+        raise SystemExit(
+            f"a read of {family} for this release failed ({failed[0]['date']}, seed {failed[0]['seed']}): no re-read "
+            "counts until " + (f"one of the files named as its cause changes by content since "
+                               f"{failed[0]['generator_commit']} ({', '.join(cause)}; owner, 2026-12-12) or "
+                               if cause else "") +
+            f"the generator or its data changes (owner, 2026-12-09); files: {', '.join(paths)}")
     code, base = git("rev-parse", "--verify", "--quiet", f"{base_ref}^{{commit}}")
     if code != 0 or not base.strip():
         raise SystemExit(f"git could not name {base_ref}: fetch it first (the seed is derived from it)")
     release = release_id(head, paths, git)
     if release is None:
         raise SystemExit("git could not name HEAD's release files")
-    seed = derive_seed(family, release, base.strip(), sum(1 for r in rows if r["family"].strip() == family))
+    family_rows = [r for r in rows if r["family"].strip() == family]
+    seed = derive_seed(family, release, base.strip(), len(family_rows),
+                       cleared_seeds(family_rows, head, paths, git))
+    rejudge = rejudge_for(family_rows)
+    entries = rejudge_entries(family, family_rows, head, paths, git, version, index)
     picked, population = sampler(family, seed, count, version)
     if not picked:
         raise SystemExit(f"{family} has no functions in check.py's cache for {version}: run check.py first")
@@ -259,16 +576,40 @@ def draw(family: str, path: Path, count: int, version: str, git=None, state=None
     if len(picked) != STANDARD_SIZE:
         notes += f"; sample size {len(picked)} because " + (
             size_why.strip() if count != STANDARD_SIZE else f"the family has only {population} functions")
+    if rejudge:
+        notes += (f"; re-judge first the {len(rejudge)} failed function{'s' if len(rejudge) != 1 else ''} of the "
+                  "failed read it follows (column rejudge): the read passes only if they pass too")
     row = {"family": family, "scope": SCOPE, "generator_commit": head, "date": today or datetime.date.today().isoformat(),
            "sample_size": str(len(picked)), "verdict": "pending", "reader": "", "notes": notes,
-           "failed": "", "seed": str(seed), "seed_from": base.strip()}
+           "failed": "", "seed": str(seed), "seed_from": base.strip(), "rejudge": progress.LIST_SEP.join(rejudge)}
     text = path.read_text(encoding="utf-8")
     path.write_text(text + ("" if text.endswith("\n") else "\n") + serialize(row) + "\n", encoding="utf-8")
-    return row, picked
+    return row, picked, entries
 
 
-def record(family: str, path: Path, failed: int, reader: str, notes: str) -> dict:
-    """Fill in the family's pending row: the count, the verdict it implies, the reader and the note."""
+def split_items(values) -> list[str]:
+    """Items given apart or joined with `|`, each once, in order."""
+    return list(dict.fromkeys(p.strip() for c in values for p in c.split("|") if p.strip()))
+
+
+def record(family: str, path: Path, failed: int, reader: str, notes: str, cause: list[str] | tuple = (),
+           git=None, failed_functions: list[str] | tuple = (), rejudged: list[str] | tuple = (),
+           version: str = "2.1.0", sampler=None, index=None) -> dict:
+    """Fill in the family's pending row: the count of the sample's failures, the reader, the note, and:
+    `failed_functions`, the sample's functions that failed (one per counted failure), each a name of the sample drawn
+    again from the row's seed (`sampler`), so a made-up or shortened name is refused;
+    `rejudged`, `NAME=pass`, `NAME=fail` or `NAME=gone` for each function of the row's `rejudge` (draw wrote it),
+    every one, as rejudge_entries finds it (`gone` exactly for one it resolves as gone);
+    `cause`, the repository paths the failures were caused by (each may hold several separated by `|`).
+    The verdict is `pass` exactly when no sampled function failed and every re-judged one passed or is gone; a failed
+    read needs a cause, a passed one takes none. The row's `failed_functions` are the sample's failures and the
+    re-judged functions that failed again, and `failed_addresses` their addresses. `git`, `sampler` and `index`
+    (members) stand in for the real ones in tests."""
+    git = git or progress._git
+    sampler = sampler or sample
+    index = index or members
+    paths = split_items(cause)
+    sampled_failed = split_items(failed_functions)
     lines = lines_of(path)
     at = [i for i, ln in enumerate(lines) if i and ln.strip() and parse(ln)["family"].strip() == family
           and progress.verdict(parse(ln)) == "pending"]
@@ -281,8 +622,72 @@ def record(family: str, path: Path, failed: int, reader: str, notes: str) -> dic
         raise SystemExit(f"--failed {failed} is not between 0 and the sample's {size}")
     if not reader.strip():
         raise SystemExit("--reader is required: who read it, and whether independent of the change")
-    row.update(failed=str(failed), verdict="pass" if failed == 0 else "fail", reader=reader,
-               notes=row["notes"] + (f"; {notes}" if notes else ""))
+    if len(sampled_failed) != failed:
+        raise SystemExit(f"--failed {failed} with {len(sampled_failed)} --failed-function: name each sampled function "
+                         "that failed, once")
+    address: dict[str, int] = {}
+    if sampled_failed:
+        picked, _ = sampler(family, int(row["seed"]), size, version)
+        in_sample = {n: a for _, a, n in picked}
+        for n in sampled_failed:
+            if n not in in_sample:
+                like = [s for s in in_sample if s.endswith("::" + n)]
+                raise SystemExit(f"--failed-function {n} is not a function of this read's sample (drawn again from "
+                                 f"seed {row['seed']}): give each name exactly as draw printed it"
+                                 + (f" (did you mean {', '.join(like)}?)" if like else ""))
+            address[n] = in_sample[n]
+    rejudge = progress.list_items(row, "rejudge")
+    verdicts: dict[str, str] = {}
+    for item in rejudged:
+        name, _, v = item.rpartition("=")
+        name, v = name.strip(), v.strip().lower()
+        if not name or v not in ("pass", "fail", "gone"):
+            raise SystemExit(f"--rejudged {item!r} is not NAME=pass, NAME=fail or NAME=gone")
+        if name not in rejudge:
+            raise SystemExit(f"--rejudged {name} is not in the row's rejudge list ({', '.join(rejudge) or 'empty'})")
+        if name in verdicts:
+            raise SystemExit(f"--rejudged {name} is given twice")
+        verdicts[name] = v
+    missing = [fn for fn in rejudge if fn not in verdicts]
+    if missing:
+        raise SystemExit("the row lists functions to re-judge first; give --rejudged NAME=pass|fail for each of: "
+                         + ", ".join(missing))
+    if rejudge:
+        earlier = [parse(ln) for ln in lines[1:at[0]] if ln.strip() and parse(ln)["family"].strip() == family]
+        entries = rejudge_entries(family, earlier, row["generator_commit"].strip(), progress.release_paths(row), git,
+                                  version, index)
+        if [e[0] for e in entries] != rejudge:
+            raise SystemExit("the row's rejudge is not the failed functions of the failed read it follows: run "
+                             "tools/family_read.py check")
+        for name, how, _, addr, now in entries:
+            if (verdicts[name] == "gone") != (how == "gone"):
+                raise SystemExit(
+                    f"--rejudged {name}={verdicts[name]}: " + (
+                        f"it is gone ({addr:#x} is no longer in {family} after a release change): give {name}=gone"
+                        if how == "gone" else
+                        f"it is in {family} at {addr:#x}" + (f" as {now}" if now != name else "")
+                        + ": judge it, pass or fail"))
+            address.setdefault(name, addr)
+    again = [fn for fn in rejudge if verdicts[fn] == "fail"]
+    gone = [fn for fn in rejudge if verdicts[fn] == "gone"]
+    fails = bool(failed or again)
+    if fails and not paths:
+        raise SystemExit("a failed read names its cause: --cause PATH for each file whose text failed (the header "
+                         "or source, the generator or a hand-kept file it reads), so that a change to it clears the "
+                         "read")
+    if not fails and paths:
+        raise SystemExit("--cause is for a failed read only")
+    why = cause_problems(paths, row["generator_commit"].strip(), git) if paths else []
+    if why:
+        raise SystemExit("; ".join(why))
+    named = list(dict.fromkeys(sampled_failed + again))
+    judged = (f"; re-judged first: {sum(v == 'pass' for v in verdicts.values())} pass, {len(again)} fail"
+              + (f", {len(gone)} gone (in the family by neither name nor address after a release change: "
+                 f"{', '.join(gone)})" if gone else "")) if rejudge else ""
+    row.update(failed=str(failed), verdict="fail" if fails else "pass", reader=reader,
+               notes=row["notes"] + judged + (f"; {notes}" if notes else ""), cause=progress.LIST_SEP.join(paths),
+               failed_functions=progress.LIST_SEP.join(named),
+               failed_addresses=progress.LIST_SEP.join(f"{address[n]:#x}" for n in named))
     lines[at[0]] = serialize(row)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return row
@@ -302,12 +707,24 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--failed", type=int, required=True, help="functions of the sample that failed the read")
     r.add_argument("--reader", required=True)
     r.add_argument("--notes", default="")
-    sub.add_parser("check", help="check data/family_reads.csv on its own")
+    r.add_argument("--failed-function", action="append", default=[], metavar="NAME",
+                   help="a sampled function that failed, by the sample's name (one for each of --failed)")
+    r.add_argument("--rejudged", action="append", default=[], metavar="NAME=pass|fail|gone",
+                   help="the verdict of a function the row lists to re-judge first (one for each; gone only where "
+                        "draw printed GONE)")
+    r.add_argument("--version", default="2.1.0")
+    r.add_argument("--cause", action="append", default=[], metavar="PATH",
+                   help="a file whose text failed the read (repeat for each; required for a failed read)")
+    c = sub.add_parser("check", help="check data/family_reads.csv on its own, and with --base against a base")
+    c.add_argument("--base", help="also: no recorded read of the merge base with REF lost or changed in "
+                                  f"{', '.join(FIXED_COLUMNS)}")
     sub.add_parser("status", help="each family's pooled reads of the current release")
     args = ap.parse_args(argv)
     path = progress.FAMILY_READS
     if args.command == "check":
         found = problems(path)
+        if args.base:
+            found += base_problems(path, args.base)
         for p in found:
             print(f"FAMILY-READS  {p}")
         print(f"{len(found)} problem(s) in {path.relative_to(ROOT).as_posix()}" if found
@@ -322,21 +739,33 @@ def main(argv: list[str] | None = None) -> int:
             print(f"history (a directory read as sub-families): {', '.join(history)}")
         return 0
     if args.command == "draw":
-        row, picked = draw(args.family, path, args.count, args.version, size_why=args.size_why)
+        row, picked, entries = draw(args.family, path, args.count, args.version, size_why=args.size_why)
         print(f"drew seed {row['seed']} for {args.family} at {row['generator_commit']} (derived with origin/main at "
               f"{row['seed_from'][:12]}): {len(picked)} functions "
               f"({row['notes']}); recorded as pending in {path.relative_to(ROOT).as_posix()}: commit that row before "
               "the sample is read")
+        if entries:
+            print("re-judge first (the failed functions of the failed read this one follows; the read passes only if "
+                  "every one passes; record each with --rejudged NAME=pass|fail by its recorded name, the fourth column, "
+                  "and a GONE one, no longer in the family, with --rejudged NAME=gone):")
+        for name, how, f, a, now in entries:
+            tag = "GONE" if how == "gone" else "REJUDGE"
+            print(f"{tag}\t{f}\t{a:#x}\t{name}" + (f"\t(now {now})" if how == "renamed" else ""))
         for f, a, n in picked:
             print(f"{f}\t{a:#x}\t{n}")
         if args.json:
             args.json.parent.mkdir(parents=True, exist_ok=True)
-            args.json.write_text(json.dumps([{"file": f, "address": f"{a:#x}", "name": n} for f, a, n in picked],
-                                            indent=1), encoding="utf-8")
+            first = [{"file": f, "address": f"{a:#x}", "name": name, "rejudge": how, "now": now}
+                     for name, how, f, a, now in entries]
+            args.json.write_text(json.dumps(first + [{"file": f, "address": f"{a:#x}", "name": n}
+                                                     for f, a, n in picked], indent=1), encoding="utf-8")
         return 0
-    row = record(args.family, path, args.failed, args.reader, args.notes)
+    row = record(args.family, path, args.failed, args.reader, args.notes, args.cause,
+                 failed_functions=args.failed_function, rejudged=args.rejudged, version=args.version)
     print(f"recorded {args.family} ({row['date']}, seed {row['seed']}): {row['failed']} of {row['sample_size']} "
-          f"failed, verdict {row['verdict']}")
+          f"failed, verdict {row['verdict']}" + (f"; failed functions {row['failed_functions']}"
+                                                 if row["failed_functions"] else "")
+          + (f"; cause {row['cause']}" if row["cause"] else ""))
     return 0
 
 

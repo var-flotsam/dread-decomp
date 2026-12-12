@@ -97,9 +97,15 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/ceiling_check.py --base "origin/$BASE_REF"
       # The sampled reads of generated families (data/family_reads.csv; owner, 2026-12-09, R2-6): verdicts,
-      # counts that agree with them, one pending draw per family, no seed drawn twice (tools/family_read.py).
+      # counts that agree with them, one pending draw per family, no seed drawn twice (tools/family_read.py). On a
+      # pull request also against the base: no recorded read lost, and its verdict, counts, cause and failed
+      # functions unchanged (a failed read's cause cannot be edited later; 2026-12-12).
       - name: Family reads
-        run: python tools/family_read.py check
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then base="--base=origin/$BASE_REF"; else base=""; fi
+          python tools/family_read.py check $base
       # The name map (data/names.csv, tools/rename.py): valid rows, carried by data/functions/, and no
       # hand-written code still using a renamed function's fn_<addr> placeholder.
       - name: Name map
