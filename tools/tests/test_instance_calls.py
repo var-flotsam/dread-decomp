@@ -27,7 +27,8 @@ PLAIN = "_ZN4test5PlainEv"                                   # test::Plain(): no
 CALLER, DEF, ELSEWHERE, IMPORT = 0x7100000100, 0x7100000500, 0x7100000600, 0x7100000900
 RET, NOP = 0xD65F03C0, 0xD503201F
 FULL = {INSTANCE: INSTANCE_NAME + "()", OTHER: OTHER_NAME + "()", PLAIN: "test::Plain()",
-        "fn_7100000100": "fn_7100000100", "fn_7100000600": "fn_7100000600"}
+        "fn_7100000100": "fn_7100000100", "fn_7100000600": "fn_7100000600", "fn_7100000a00": "fn_7100000a00"}
+WRONG_CALLEE = 0x7100000a00   # what a definition's own callee names where the original calls ELSEWHERE
 
 
 def bl(pc: int, target: int) -> int:
@@ -38,9 +39,9 @@ class Original:
     """The caller at CALLER: `bl call_target; ret`; the instance at DEF and another function at ELSEWHERE: `ret`.
     IMPORT is a PLT stub of `import_name`."""
 
-    def __init__(self, call_target: int = DEF, import_name: str | None = None):
+    def __init__(self, call_target: int = DEF, import_name: str | None = None, def_code: bytes | None = None):
         self.code = {CALLER: struct.pack("<2I", bl(CALLER, call_target), RET),
-                     DEF: struct.pack("<I", RET), ELSEWHERE: struct.pack("<I", RET)}
+                     DEF: def_code or struct.pack("<I", RET), ELSEWHERE: struct.pack("<I", RET)}
         self.sizes = {a: len(c) for a, c in self.code.items()}
         self.import_name = import_name
 
@@ -140,22 +141,29 @@ class InstanceCalls(unittest.TestCase):
         self.assertEqual((unchecked["unresolved"], wrong), (1, []))
 
     def test_an_instance_defined_twice_needs_every_definition_to_match(self):
+        """Two sources defining the instance at one address: a real run also fails it as a DUPLICATE (run(), on
+        the sources that define one address); the instance check only must not lean on either definition alone."""
         original = Original()
         tree = self.tree(original, ("game/caller.cpp", [caller()]), ("reflection_statics/s.cpp", [definition()]),
                          ("game/other.cpp", [definition(insn=NOP)]))
+        self.assertEqual(len({src for src, e in tree if e["address"] == DEF}), 2)   # the DUPLICATE condition
         _checked, unchecked, _unresolved, wrong = self.verify(tree)
         self.assertEqual((unchecked["unresolved"], wrong), (1, []))
         tree = self.tree(original, ("game/caller.cpp", [caller()]), ("reflection_statics/s.cpp", [definition()]),
                          ("game/other.cpp", [definition()]))
+        self.assertEqual(len({src for src, e in tree if e["address"] == DEF}), 2)   # a DUPLICATE all the same
         checked, unchecked, _unresolved, wrong = self.verify(tree)
         self.assertEqual((checked["instance"], unchecked, wrong), (1, Counter(), []))
 
     def test_a_definition_with_a_wrong_relocation_stands_for_nothing(self):
-        original = Original()
-        tree = self.tree(original, ("game/caller.cpp", [caller()]), ("reflection_statics/s.cpp", [definition()]))
+        original = Original(def_code=struct.pack("<2I", bl(DEF, ELSEWHERE), RET))   # the original's calls 0x...600
+        wrong_callee = asmdiff.ObjFunction(INSTANCE, struct.pack("<2I", 0x94000000, RET),
+                                           {0: asmdiff.ObjReloc(asmdiff.CALL26, "fn_7100000a00", 0, bind="undefined")})
+        tree = self.tree(original, ("game/caller.cpp", [caller()]), ("reflection_statics/s.cpp", [wrong_callee]))
         definer = next(e for _src, e in tree if e["address"] == DEF)
-        definer["mismatches"] = [{"offset": 0, "kind": "call26", "symbol": "x", "addend": 0, "expected": 1,
-                                  "actual": 2}]
+        self.assertTrue(definer["matching"])   # bytes match; check_relocs finds the callee wrong
+        self.assertEqual([(m["kind"], m["expected"], m["actual"]) for m in definer["mismatches"]],
+                         [("call26", WRONG_CALLEE, ELSEWHERE)])
         _checked, unchecked, _unresolved, wrong = self.verify(tree)
         self.assertEqual((unchecked["unresolved"], wrong), (1, []))
 
