@@ -20,8 +20,9 @@
                           goes into (origin/main)
   coord.py body --tag T [--base REF]
                           writes build/lean/pr_body.md again: the pull request's description with the template's
-                          headings, its figures from usage.py and coord.py stats (step 13), and what finish
-                          recorded of steps 5 to 11. Only when steps 5 to 11 passed on the tree as it is now (a
+                          headings, its figures from usage.py and coord.py stats (step 13), its cost line
+                          (`usage.py session`: this session and its workers), and what finish recorded of steps 5
+                          to 11. Only when steps 5 to 11 passed on the tree as it is now (a
                           commit of that tree changes nothing). The lines marked TO FILL are the coordinator's
 
 Why: the coordinator's own session was about a quarter of a batch's cost, most of it spent reading the output of
@@ -1252,6 +1253,14 @@ def cost_of(c: Context, queue: list[dict], cfg: dict) -> dict:
             "matched": s.get("matched"), "lines": usage.report(s, cfg.get("stop_usd_per_kb")).splitlines()}
 
 
+def session_line(c: Context) -> str:
+    """The body's cost line (issue #1186): this coordinator's session, its workers included (they are its
+    subagents), priced by usage.py session, and what the tree bought against --base."""
+    sys.path.insert(0, str(KIT))
+    import usage
+    return usage.session_cost_line(kind="matching", base=c.base, root=c.root)
+
+
 def stop_line_lines(cfg: dict, cost: dict, record: dict, matched: int, stop_default: float | None) -> list[str]:
     """The stop line, what wave recorded of it for this run (build/lean/stop_line.json, kept by config.json
     `started`: a halt at the line, a wave that went on past it with --past-stop-line), the figure after land, and
@@ -1364,7 +1373,7 @@ def write_body(c: Context, state: dict | None = None, stats_of=None, stop_defaul
     o1, p1 = o_count(function_rows(c, None))
     w += ["", "## Progress", "",
           f"- Matching (O), from `data/functions/`: {o0:,} functions, {p0:.4f}% of code on `{c.base}` -> "
-          f"{o1:,}, {p1:.4f}% on this branch.", ""]
+          f"{o1:,}, {p1:.4f}% on this branch.", "", "## Cost", "", session_line(c), ""]
     template = c.root / ".github" / "pull_request_template.md"
     if template.exists():
         text = template.read_text(encoding="utf-8")
