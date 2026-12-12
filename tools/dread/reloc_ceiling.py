@@ -37,6 +37,8 @@ The classes (classify; their approval is data/reloc_classes.csv's):
                       not after its variable.
   inline-static-dtor  the same in a function that registers a destructor (calls __cxa_atexit): the string-id table
                       helper's static the owner kept (2026-12-08). Every inline static of such a function is in it.
+                      Not approved (owner, 2026-12-10): check.py verifies a static the function registers itself
+                      (with_registrations; tools/dread/exit_registrations.py), and what it cannot verify stays here.
   own-static          the function's own local static or its guard (local binding) at the address its own matched
                       code encodes, unverified for having one user. Refused per site: the address is shared, a
                       named global's or not in writable data; a guard without its static.
@@ -49,7 +51,8 @@ The classes (classify; their approval is data/reloc_classes.csv's):
   template-call       a call to a template instance that resolves to no address and that check.py could not verify
                       (its instance_definitions: the instance is not a matched function of the tree). Not approved
                       (owner, 2026-12-11): check.py verifies such calls instead of a raise allowing them.
-  destructor          a destructor that resolves to no address.
+  destructor          a destructor that resolves to no address and that check.py could not verify (one an exit
+                      registration passes is compared with its matched definition: with_destructors).
   other               anything else.
 
 Metadata only: addresses, counts and reasons, never code bytes. Standard library only.
