@@ -711,6 +711,7 @@ Draw, record and check the sampled reads of generated families (data/family_read
 ```sh
 python tools/family_read.py draw reflection-declared [--count 20 | --count N --size-why "..."] [--json PATH]
 python tools/family_read.py record reflection-declared --failed 0 --reader "independent subagent" --notes "..."
+python tools/family_read.py record reflection-declared --failed 1 --reader "..." --notes "..."            --cause include/base/DeferredSet.h
 python tools/family_read.py check
 python tools/family_read.py status
 ```

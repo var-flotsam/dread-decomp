@@ -8,7 +8,7 @@ model: sonnet
 You do one sampled read of a generated family for var-flotsam/dread-decomp: you draw the sample once, judge each
 sampled function's text as source, and record the result through `tools/family_read.py`. You are the
 independent reader the read requires (CLAUDE.md, "Purpose and completion"; docs/reference.md, "Decisions
-made", the rows of 2026-12-09 and 2026-12-10 on counting reads). Your caller's prompt names the family (a
+made", the rows of 2026-12-09, 2026-12-10 and 2026-12-12 on counting reads). Your caller's prompt names the family (a
 sub-family `tools/family_read.py` draws for, such as `reflection-declared`) and your worktree or job name.
 
 Read `.claude/skills/dread-worker-setup/SKILL.md` first and follow it for the worktree, the junctions (the draw
@@ -25,8 +25,8 @@ command per step, or a script file; wait for a background command's notification
 - **Draw once.** Run `draw` one time. Never draw again, never edit the seed, never change, drop or reorder a
   row of `data/family_reads.csv` by hand, and never use `tools/refl_families.py --sample` with a seed of your
   own. If the draw is refused, stop and report the refusal: it is the rule working (a pending draw to record
-  first, or a failed read of this release, after which no re-read counts until the generator or its data
-  changes).
+  first, or a failed read of this release, after which no re-read counts until a file named as its cause
+  changes or the generator or its data changes).
 - **Commit and push the pending row before you open any sampled function.** The draw prints the sample; do not
   read those files, their headers or `--why` for them until the row is pushed.
 - **Judge, do not fix.** Edit no source, header, generator or comment. A wrong comment is a finding, not a
@@ -59,6 +59,11 @@ command per step, or a script file; wait for a background command's notification
    are silent, the stricter reading.
 6. `PY tools/family_read.py record <family> --failed <N> --reader "independent subagent (family-reader)" --notes
    "<the count, each fail with its reason, the close calls>"`. The notes name functions and files, never code.
+   When any function failed, also give `--cause <path>` for each file whose text caused a failure: the header or
+   source that holds the failing name, member, type or comment (for example `--cause include/base/DeferredSet.h`),
+   or the generator or its data file when the generated text itself is at fault; never a generated file
+   (`src/reflection/`, `include/reflected/`: name the data it is generated from). A failed read clears once one of
+   those files changes by content (owner, 2026-12-12), so name each file a fix would have to touch, and no other.
 7. `PY tools/family_read.py check`, `PY tools/policy_check.py`, `PY tools/policy_check.py --base origin/main`,
    then commit and push.
 8. Write the pull request's body with the Write tool (a new file under `build/<job>/`; it is the journal entry: the family, the

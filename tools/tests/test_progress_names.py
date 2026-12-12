@@ -182,6 +182,44 @@ class FamilyReads(unittest.TestCase):
         self.assertEqual(progress.family_states([row("1", 10, "pass", "0")], state=CURRENT)["lifted"]["state"],
                          "failed")
 
+    def test_a_cleared_failed_read_restarts_the_pool(self):
+        # owner, 2026-12-12: a failed read whose cause file changed is cleared; it stays recorded, and it and the reads
+        # before it leave the pool, so the release needs its usual two clean reads after it
+        row = lambda date, verdict, failed, cause="": {  # noqa: E731
+            "family": "lifted", "scope": "src/lifted/*", "generator_commit": "abc", "date": date,
+            "sample_size": "20", "verdict": verdict, "failed": failed, "cause": cause}
+        moved = lambda r: ["include/x.h"] if "include/x.h" in progress.cause_paths(r) else []  # noqa: E731
+        reads = [row("1", "pass", "0"), row("2", "fail", "1", "include/x.h"), row("3", "pass", "0")]
+        p = progress.pooled(reads, moved)
+        self.assertEqual([r["date"] for r in p["counted"]], ["3"])
+        self.assertEqual([(r["date"], why) for r, why in p["uncounted"]],
+                         [("1", "before a cleared failed read of the same release"),
+                          ("2", "a failed read cleared: include/x.h changed since abc")])
+        self.assertEqual([(r["date"], files) for r, files in p["cleared"]], [("2", ["include/x.h"])])
+        self.assertEqual((p["sampled"], p["failed"]), (20, 0))
+        # one clean read after it is too few; two pass
+        st = progress.family_states(reads, state=CURRENT, cleared=moved)["lifted"]
+        self.assertEqual((st["state"], st["sampled"], st["reads"], st["cleared"]),
+                         ("failed", 20, 1, [("2", ["include/x.h"])]))
+        self.assertIn("the failed read of 2 cleared (include/x.h changed)", progress.pool_text(st))
+        st = progress.family_states([*reads, row("4", "pass", "0")], state=CURRENT, cleared=moved)["lifted"]
+        self.assertEqual((st["state"], st["sampled"], st["failed"]), ("passed", 40, 0))
+        # no read since it: the family is "cleared", waiting for a new read
+        st = progress.family_states(reads[:2], state=CURRENT, cleared=moved)["lifted"]
+        self.assertEqual((st["state"], st["date"], st["sampled"]), ("cleared", "2", 0))
+        self.assertIn("include/x.h changed since abc", st["detail"])
+        self.assertTrue(progress.read_state(st).startswith("read and failed, cleared, not counted until a new read"))
+        # the cause unchanged (or changed and taken back): the fail stands, and nothing after it counts
+        st = progress.family_states(reads, state=CURRENT, cleared=lambda r: [])["lifted"]
+        self.assertEqual((st["state"], st["sampled"], st["failed"]), ("failed", 40, 1))
+        # a fail with no cause keeps the old rule (cause_changed gives nothing for it; asks nothing of git)
+        st = progress.family_states([row("1", "fail", "1"), row("2", "pass", "0")], state=CURRENT)["lifted"]
+        self.assertEqual((st["state"], st["failed"]), ("failed", 1))
+        # a cleared read after a fail that stands clears nothing: the first fail still counts
+        later = [row("1", "fail", "1", "include/y.h"), row("2", "fail", "1", "include/x.h"), row("3", "pass", "0")]
+        p = progress.pooled(later, moved)
+        self.assertEqual(([r["date"] for r in p["counted"]], p["cleared"]), (["1"], []))
+
     def test_the_release_includes_the_generators_data(self):
         import sys
         sys.path.insert(0, str(progress.ROOT / "tools" / "tests"))
