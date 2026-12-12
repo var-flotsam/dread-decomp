@@ -115,7 +115,7 @@ SHOWN = 10             # attention lines printed at a stop
 # of them, or anything in GUARDED, differs from HEAD.
 TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "decl_check",
-    "struct_check", "name_check", "policy_check", "port_sweep", "lost_matches", "fnlist_check", "ceiling_check",
+    "struct_check", "name_check", "policy_check", "port_sweep", "one_definition", "lost_matches", "fnlist_check", "ceiling_check",
     "family_read", "rename", "rename_global", "documented_unknowns", "gen_commands", "gen_classes", "doc_sizes",
     "gen_vtable_classes", "abi_facts", "equiv_audit")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
@@ -773,6 +773,8 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("lost_matches", [py, t("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
         ("fnlist_check", [py, t("fnlist_check"), "--base", b], summary_gate(r"^counted \(not L\): ")),
         ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
+        ("one_definition --base", [py, t("one_definition"), "--base", b],
+         summary_gate(r"^one definition --base: ", "RAISED")),
         ("family_read", [py, t("family_read"), "check"], summary_gate(r"^data/family_reads\.csv: ok")),
         ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
@@ -784,6 +786,9 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("name_check", [py, t("name_check"), "--version", v, "--strict"],
          summary_gate(r"^name_check: \d+ references under")),
         ("port_sweep", [py, t("port_sweep"), "--version", v, "--jobs", "8"], sweep_judge),
+        ("one_definition", [py, t("one_definition"), "--jobs", "8"],
+         summary_gate(r"^one definition: STRONG 0, BODIES 0, TYPES 0, SIGNATURES 0, STALE 0, NOT COMPILED 0;",
+                      "STALE")),
         ("fnlist_check --version", [py, t("fnlist_check"), "--version", v],
          summary_gate(r"^data/functions/ agrees with the dump")),
         ("gen_vtable_classes", [py, t("gen_vtable_classes"), "--version", v, "--check"],

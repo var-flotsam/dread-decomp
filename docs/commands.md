@@ -453,6 +453,18 @@ python tools/struct_check.py --base origin/main   # exit 1 when a name gained a 
 python tools/struct_check.py PATH...              # only names with a definition under these paths
 ```
 
+### `tools/one_definition.py`
+
+One linker name, one body, one type: fail when src/ defines or declares a name the linker sees in two ways.
+
+```sh
+python tools/one_definition.py                         # compile src/ at -O0 and check
+python tools/one_definition.py --jobs 16 --json build/port/one_definition.json
+python tools/one_definition.py --keep                  # the same, keeping the objects
+python tools/one_definition.py --no-compile            # check the objects a run with --keep left
+python tools/one_definition.py --base origin/main      # the known list against the base's: no row or unit added
+```
+
 ### `tools/lost_matches.py`
 
 Fail a change that turns a matched function (status O) back into anything else.

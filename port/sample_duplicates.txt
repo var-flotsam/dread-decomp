@@ -6,8 +6,9 @@
 # defines: src/flag_id/fn_7100227448.cpp defines CActor::refl_GetClass, which src/reflection/CActor.cpp
 # defines as well, and the other three define a constructor that src/lifted also defines with a
 # placeholder signature. tools/check.py exempts the sample directories from its DUPLICATE rule, so this
-# list is kept current from the definitions report of tools/port_sweep.py (llvm-nm over the objects),
-# not from check.py.
+# list is kept current from tools/one_definition.py (CI), which leaves these files out as the port does and
+# fails when a listed file no longer duplicates a definition; tools/port_sweep.py's definitions report
+# misses the first one, whose other definition is under CActor's real name.
 src/flag_id/fn_7100227448.cpp
 src/flag_id/fn_71005a2dd8.cpp
 src/flag_id/fn_71006a3390.cpp
