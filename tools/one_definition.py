@@ -34,9 +34,10 @@ frontend runs once and both are read. It fails on:
               struct_check.py's and the placeholder ratchet's (R2-13), not this check's. A variable of a literal
               structure type (a vtable, `{ [N x ptr] }`; a union's or a padded structure's initializer) is
               compared as a structure of its size. A variable declared as a structure no larger than its
-              definition (or, with no definition in src/, than its largest declaration) matches it: a
-              placeholder naming the members a unit uses, which reads nothing past the object's end; a vtable,
-              a VTT or a type_info is compared whole. A declaration of an array of unknown bound matches any bound
+              definition, when that is an aggregate (a structure, a union, an array; with no definition in src/,
+              its largest aggregate declaration), matches it: a placeholder naming the members a unit uses,
+              which reads nothing past the object's end (which placeholder is the right one is R2-13's); over a
+              scalar definition it does not; a vtable, a VTT or a type_info is compared whole. A declaration of an array of unknown bound matches any bound
               of the same element; a structure a unit has opaque (declared, never defined) matches any size; an
               address-only declaration (`[0 x i8]`, an extern byte array of unknown bound) matches any type; and
               src/lifted/'s types are not compared (the semantic lift declares and defines each function and
@@ -60,15 +61,19 @@ what it says.
 
 The findings already on main are listed in data/one_definition_known.csv (kind, name, count, sources, reason),
 to be fixed in src/ and then deleted. A listed finding passes when it defines its name exactly `count` ways
-(bodies, types, signatures or objects) in exactly the units `sources` lists (space-separated); more ways or a
-unit the row does not list fails (a new unit repeating a known body or type), and fewer of either fails until
-the row is lowered; a row whose name is defined once now fails (STALE). --base REF compares the list with REF's
-and fails when a row was added, a count raised or a unit added to a row (a unit that did not exist at REF may
-take the place of one the row lost: a renamed file), so the list only shrinks (CI runs it against a pull
-request's base); a revision git cannot read fails, and only a revision without the file passes as having
-nothing to compare. With --only, only the files named are compiled, so the rows' lower counts, missing units and
-stale rows are not judged (a row whose name the subset defines more ways, or in a unit the row does not list,
-still fails). A source that does not compile fails the run.
+(bodies, types, signatures or objects) in exactly the units `sources` lists, grouped as it groups them (the
+units of one body, type or signature space-separated, the groups separated by ` | `); more ways or a unit the row
+does not list fails (a new unit repeating a known body or type), and fewer of either fails until the row is
+lowered, as does a unit now in another group; a row whose name is defined once now fails (STALE). --base REF
+compares the list with REF's and fails when a row was added, a count raised or a unit added to a row, except a
+real rename: a unit new since REF that takes the place of one the row lost whose file is gone from the tree, with
+the same body or type (in the lost unit's group beside the same other units, or, alone in its group, with the
+lost file's bytes); so fixing one listed unit and adding another file that repeats the known body fails, and
+the list only shrinks (CI runs it against a pull request's base). A revision git cannot read fails, and only a
+revision without the file passes as having nothing to compare. With --only, only the files named are compiled,
+so the rows' lower counts, missing units and stale rows are not judged (a row whose name the subset defines more
+ways, or in a unit the row does not list or groups otherwise, still fails). A source that does not compile
+fails the run.
 
 Objects and IR go to build/port/one_definition/<worktree>-<hash of its path>/ (one folder per worktree, so two
 worktrees sharing build/ through a junction never read each other's objects; with --objects, elsewhere), the
@@ -793,9 +798,10 @@ def distinct_types(per: dict[str, list[str]], defined: set[str] | None = None, v
     (of one size) are one entry, shown as `A / B`; an address-only declaration (`[0 x i8]`, the lifted code's
     form for a global it only takes the address of) matches any type; a structure the unit has opaque matches one
     of any size, and a declaration of an array of unknown bound (`[0 x T]`) an array of the same element with a
-    bound. With `view` (a variable, not a vtable), a declaration as a structure no larger than the definition
-    (`defined`: the types some unit defines; with none, the largest declaration) matches it: a placeholder that
-    names the members a unit uses, which reads nothing past the object's end."""
+    bound. With `view` (a variable, not a vtable), a declaration as a structure no larger than an aggregate
+    definition (a structure, a union or an array; `defined`: the types some unit defines; with none, the largest
+    aggregate declaration) matches it: a placeholder that names the members a unit uses, which reads nothing past
+    the object's end. Over a scalar definition it does not."""
     defined = defined or set()
     names: dict[str, set[str]] = defaultdict(set)
     srcs: dict[str, set[str]] = defaultdict(set)
@@ -824,7 +830,10 @@ def distinct_types(per: dict[str, list[str]], defined: set[str] | None = None, v
                 merge(k, others[0])
     if view and len(names) > 1:
         sized = {k: shape_size(k) for k in names}
-        candidates = [k for k in names if sized[k] is not None and (k in defs or not defs)]
+        # Only an aggregate (a structure, a union, an array) has members a placeholder can name a part of: a
+        # structure declared over a scalar (`int` defined, `struct { float f; }` declared) is two types.
+        candidates = [k for k in names if sized[k] is not None and (k in defs or not defs)
+                      and (STRUCTURE_SHAPE.fullmatch(k) or k.startswith("["))]
         if candidates:
             ref = max(candidates, key=lambda k: (sized[k], k))
             for k in sorted(names):
@@ -956,14 +965,35 @@ def count(finding: dict) -> int:
     return len(finding["sources"])
 
 
+def finding_groups(finding: dict) -> list[frozenset[str]]:
+    """A finding's units, grouped by what they agree on: one group per body (BODIES), type (TYPES) or linker name
+    (SIGNATURES); all of a STRONG finding's units are one group."""
+    if finding["kind"] == "BODIES":
+        groups = finding["groups"]
+    elif finding["kind"] == "TYPES":
+        groups = list(finding["types"].values())
+    elif finding["kind"] == "SIGNATURES":
+        groups = list(finding["symbols"].values())
+    else:
+        groups = [finding["sources"]]
+    return [frozenset(g) for g in groups]
+
+
+def format_groups(groups) -> str:
+    """The known list's `sources` field: each group's units space-separated, the groups separated by ` | `."""
+    return " | ".join(" ".join(sorted(g)) for g in sorted(groups, key=lambda g: sorted(g)))
+
+
 def parse_known(text: str) -> dict[tuple[str, str], dict]:
-    """data/one_definition_known.csv's text: (kind, name) -> {count, sources, reason}. `sources` is the set of
-    units the finding involves (space-separated in the file; None for a list written before the column)."""
+    """data/one_definition_known.csv's text: (kind, name) -> {count, sources, groups, reason}. `groups` are the
+    units the finding involves, grouped by what they agree on (format_groups); `sources` their union. Both are
+    None for a list written before the column."""
     out = {}
     for r in csv.DictReader(io.StringIO(text)):
-        srcs = r.get("sources")
-        out[(r["kind"], r["name"])] = {"count": int(r["count"]), "reason": r["reason"],
-                                       "sources": None if srcs is None else set(srcs.split())}
+        field_ = r.get("sources")
+        groups = None if field_ is None else [frozenset(g.split()) for g in field_.split("|") if g.strip()]
+        out[(r["kind"], r["name"])] = {"count": int(r["count"]), "reason": r["reason"], "groups": groups,
+                                       "sources": None if groups is None else set().union(*groups)}
     return out
 
 
@@ -997,9 +1027,25 @@ def judge(findings: list[dict], rows: dict[tuple[str, str], dict], partial: bool
             out.append(f"{n} now: lower its row's count from {row['count']} to {n}")
         elif listed - srcs and not partial:
             out.append("take off its row: " + " ".join(sorted(listed - srcs)))
+        elif row.get("groups") is not None and not grouped_alike(finding_groups(f), row["groups"], partial):
+            out.append("its units are grouped otherwise now: " + format_groups(finding_groups(f)))
         else:
             out.append("")
     return out
+
+
+def grouped_alike(found: list[frozenset[str]], listed: list[frozenset[str]], partial: bool) -> bool:
+    """Whether a finding groups its units as its row does: the same groups, or in a partial run each found group
+    inside its own listed group."""
+    if not partial:
+        return set(found) == set(listed)
+    homes = []
+    for g in found:
+        home = next((i for i, h in enumerate(listed) if g <= h), None)
+        if home is None:
+            return False
+        homes.append(home)
+    return len(set(homes)) == len(homes)
 
 
 def stale_rows(rows: dict[tuple[str, str], dict], findings: list[dict], partial: bool = False) -> list[tuple[str, str]]:
@@ -1010,11 +1056,47 @@ def stale_rows(rows: dict[tuple[str, str], dict], findings: list[dict], partial:
     return sorted(key for key in rows if key not in found)
 
 
-def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict],
-            existed=lambda path: True) -> list[str]:
-    """The known list's rows that are new, counted higher, or list a unit the base's row does not: each fails.
-    A unit that did not exist at the base (`existed(path)` false) may replace one the row loses, so a renamed or
-    moved file keeps its row; never more units than the base's row."""
+class Tree:
+    """What the ratchet asks git about a rename: a path at the base, a path now, and two files' contents."""
+
+    def __init__(self, base: str):
+        self.base = base
+
+    def existed(self, path: str) -> bool:
+        return _git("cat-file", "-e", f"{self.base}:{path}").returncode == 0
+
+    def exists(self, path: str) -> bool:
+        return (ROOT / path).is_file()
+
+    def same_content(self, old: str, new: str) -> bool:
+        """Whether `new` in the working tree has the bytes `old` had at the base (git's blob ids)."""
+        a = _git("rev-parse", "--verify", "--quiet", f"{self.base}:{old}")
+        b = _git("hash-object", "--", new)
+        return a.returncode == 0 and b.returncode == 0 and a.stdout.strip() == b.stdout.strip()
+
+
+def renamed(p: str, old: dict, row: dict, lost: list[str], tree: Tree | None) -> str | None:
+    """The unit a row lost that `p` (a unit the row gained) is a rename of, or None. It must be a real rename:
+    `p` new since the base, the lost unit's file gone from the tree (not merely fixed), and the same body or type
+    as the lost unit had, shown by the groups: `p` stands in the lost unit's group with the same other units
+    (whose bodies or types the full run checked equal), or, a group of its own, `p` has the lost file's bytes."""
+    if tree is None or tree.existed(p) or not old.get("groups") or not row.get("groups"):
+        return None
+    now_group = next(g for g in row["groups"] if p in g)
+    for q in lost:
+        if tree.exists(q):
+            continue
+        was = next(g for g in old["groups"] if q in g)
+        if now_group - {p} == was - {q} and (len(was) > 1 or tree.same_content(q, p)):
+            return q
+    return None
+
+
+def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict], tree: Tree | None = None
+            ) -> list[str]:
+    """The known list's rows that are new, counted higher, or list a unit the base's row does not: each fails,
+    unless the unit is a rename of one the row lost (renamed(); `tree` answers git's part, and without it no
+    unit added passes)."""
     out = []
     for key, row in sorted(head.items()):
         old = base.get(key)
@@ -1026,9 +1108,15 @@ def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict]
         if old.get("sources") is None:
             continue
         now = row.get("sources") or set()
-        added = sorted(now - old["sources"])
-        moved = all(not existed(p) for p in added) and len(now) <= len(old["sources"])
-        if added and not moved:
+        lost = sorted(old["sources"] - now)
+        added = []
+        for p in sorted(now - old["sources"]):
+            q = renamed(p, old, row, lost, tree)
+            if q is None:
+                added.append(p)
+            else:
+                lost.remove(q)
+        if added:
             out.append(f"{key[0]} {key[1]}: units added: {' '.join(added)}")
     return out
 
@@ -1051,13 +1139,6 @@ def known_at(ref: str) -> str | None:
     return r.stdout
 
 
-def existed_at(ref: str):
-    """A test of whether a path existed at a git revision."""
-    def existed(path: str) -> bool:
-        return _git("cat-file", "-e", f"{ref}:{path}").returncode == 0
-    return existed
-
-
 def base_check(ref: str) -> int:
     """--base: the working tree's known list against the merge base of `ref` and HEAD (`ref` itself when git
     cannot find one, as in a shallow clone)."""
@@ -1071,7 +1152,7 @@ def base_check(ref: str) -> int:
         print(f"one definition --base: {KNOWN_REL} is new against {fork[:12]} ({len(head)} rows): nothing to compare")
         return 0
     base = parse_known(base_text)
-    failures = ratchet(base, head, existed_at(fork))
+    failures = ratchet(base, head, Tree(fork))
     for line in failures:
         print("RAISED     " + line)
     lowered = sum(1 for k, r in base.items() if k not in head or head[k]["count"] < r["count"])

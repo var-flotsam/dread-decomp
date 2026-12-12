@@ -125,6 +125,16 @@ class Find(unittest.TestCase):
         self.assertEqual(len(od.find([defined, scalar], {})), 1)  # not a structure: compared as before
         # declarations only: each structure no larger than the largest
         self.assertEqual(od.find([smaller, unit("src/c.cpp", types={"g_s": "%UnkBig#256"}, declared={"g_s"})], {}), [])
+        # an array definition is an aggregate too
+        array = unit("src/e.cpp", types={"g_t": "[8 x i32]"})
+        self.assertEqual(od.find([array, unit("src/f.cpp", types={"g_t": "%UnkHead#8"}, declared={"g_t"})], {}), [])
+
+    def test_w2_a_structure_declared_over_a_scalar(self):
+        # The final review's W2: `int g` defined, `struct { float f; }` declared elsewhere, is two types.
+        units = [unit("src/a.cpp", types={"g": "i32"}), unit("src/b.cpp", types={"g": "%W#4"}, declared={"g"})]
+        self.assertEqual([(f["kind"], f["name"]) for f in od.find(units, {})], [("TYPES", "g")])
+        units = [unit("src/a.cpp", types={"g": "i64"}, declared={"g"}), unit("src/b.cpp", types={"g": "%W#4"}, declared={"g"})]
+        self.assertEqual([(f["kind"], f["name"]) for f in od.find(units, {})], [("TYPES", "g")])
 
     def test_shape_sizes(self):
         self.assertEqual(od.shape_size("%T#24"), 24)
@@ -328,6 +338,20 @@ class Known(unittest.TestCase):
         self.assertIn("take off its row: b", od.judge([fewer], rows)[0])
         self.assertEqual(od.judge([fewer], rows, partial=True), [""])
 
+    def test_judge_by_groups(self):
+        rows = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1kf,2,a b | c,r\n")
+        found = {"kind": "BODIES", "name": "_Z1kf", "sources": ["a", "b", "c"], "groups": [["c"], ["a", "b"]]}
+        self.assertEqual(od.judge([found], rows), [""])
+        moved = dict(found, groups=[["a"], ["b", "c"]])  # the same units, b now with c's body
+        self.assertIn("grouped otherwise", od.judge([moved], rows)[0])
+        part = dict(found, sources=["a", "c"], groups=[["a"], ["c"]])
+        self.assertEqual(od.judge([part], rows, partial=True), [""])
+        merged = dict(found, sources=["a", "c"], groups=[["a", "c"]], kind="BODIES")
+        self.assertNotEqual(od.judge([merged], rows, partial=True), [""])
+        self.assertEqual(od.format_groups(od.finding_groups(found)), "a b | c")
+        types = {"kind": "TYPES", "name": "g", "sources": ["a", "b"], "types": {"i32": ["b"], "float": ["a"]}}
+        self.assertEqual(od.format_groups(od.finding_groups(types)), "a | b")
+
     def test_counts(self):
         self.assertEqual(od.count({"kind": "STRONG", "sources": ["a", "b", "c"]}), 3)
         self.assertEqual(od.count({"kind": "SIGNATURES", "symbols": {"f(int)": ["a"], "f(float)": ["b"]}}), 2)
@@ -344,28 +368,70 @@ class Known(unittest.TestCase):
         self.assertEqual(od.stale_rows(rows, [two]), [("BODIES", "_Z1gf")])
 
     def test_the_ratchet(self):
-        base = od.parse_known('kind,name,count,sources,reason\nBODIES,_Z1kf,3,a b c,"r, with a comma"\n'
-                              "BODIES,_Z1gf,2,a b,r\n")
-        self.assertEqual(base[("BODIES", "_Z1kf")], {"count": 3, "sources": {"a", "b", "c"}, "reason": "r, with a comma"})
-        lowered = {("BODIES", "_Z1kf"): {"count": 2, "sources": {"a", "b"}, "reason": "r"}}
+        base = od.parse_known('kind,name,count,sources,reason\nBODIES,_Z1kf,3,a | b | c,"r, with a comma"\n'
+                              "BODIES,_Z1gf,2,a | b,r\n")
+        self.assertEqual(base[("BODIES", "_Z1kf")],
+                         {"count": 3, "sources": {"a", "b", "c"}, "reason": "r, with a comma",
+                          "groups": [frozenset("a"), frozenset("b"), frozenset("c")]})
+
+        def row(text, count=2):
+            groups = [frozenset(g.split()) for g in text.split("|")]
+            return {"count": count, "sources": set().union(*groups), "groups": groups, "reason": "r"}
+
+        lowered = {("BODIES", "_Z1kf"): row("a | b")}
         self.assertEqual(od.ratchet(base, lowered), [])
-        raised = {**base, ("BODIES", "_Z1gf"): {"count": 3, "sources": {"a", "b"}, "reason": "r"}}
+        raised = {**base, ("BODIES", "_Z1gf"): row("a | b", 3)}
         self.assertEqual(len(od.ratchet(base, raised)), 1)
         self.assertIn("raised from 2 to 3", od.ratchet(base, raised)[0])
-        added = {**base, ("TYPES", "g_x"): {"count": 2, "sources": {"a", "b"}, "reason": "r"}}
+        added = {**base, ("TYPES", "g_x"): row("a | b")}
         self.assertIn("a new row", od.ratchet(base, added)[0])
         # a new unit repeating a known body, at the same count
-        unit_added = {**base, ("BODIES", "_Z1gf"): {"count": 2, "sources": {"a", "b", "d"}, "reason": "r"}}
+        unit_added = {**base, ("BODIES", "_Z1gf"): row("a d | b")}
         self.assertEqual(od.ratchet(base, unit_added), ["BODIES _Z1gf: units added: d"])
-        swapped = {**base, ("BODIES", "_Z1gf"): {"count": 2, "sources": {"a", "d"}, "reason": "r"}}
-        self.assertEqual(len(od.ratchet(base, swapped)), 1)
-        # a renamed file: the new path did not exist at the base and the row has no more units than before
-        self.assertEqual(od.ratchet(base, swapped, existed=lambda p: p != "d"), [])
-        self.assertEqual(len(od.ratchet(base, unit_added, existed=lambda p: p != "d")), 1)
-        # a list written before the sources column: the count alone
+        swapped = {**base, ("BODIES", "_Z1gf"): row("a | d")}
+        self.assertEqual(len(od.ratchet(base, swapped)), 1)  # no git to ask: no rename
+
+    def test_the_rename_exception(self):
+        base = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1gf,2,a q | b,r\nBODIES,_Z1hf,2,a | q,r\n")
+
+        def head(gf, hf):
+            text = f"kind,name,count,sources,reason\nBODIES,_Z1gf,2,{gf},r\nBODIES,_Z1hf,2,{hf},r\n"
+            return od.parse_known(text)
+
+        class FakeTree:
+            def __init__(self, files, same=()):
+                self.files, self.same = set(files), set(same)
+
+            def existed(self, path):
+                return path in {"a", "b", "q"}
+
+            def exists(self, path):
+                return path in self.files
+
+            def same_content(self, old, new):
+                return (old, new) in self.same
+
+        # q renamed to p: q is gone, p beside the same unit (a q -> a p) and, alone in its group, with q's bytes
+        renamed = FakeTree({"a", "b", "p"}, same={("q", "p")})
+        self.assertEqual(od.ratchet(base, head("a p | b", "a | p"), renamed), [])
+        # the same bytes are needed where p is alone in its group
+        self.assertEqual(od.ratchet(base, head("a p | b", "a | p"), FakeTree({"a", "b", "p"})),
+                         ["BODIES _Z1hf: units added: p"])
+        # p in another group than q was (another body)
+        self.assertEqual(od.ratchet(base, head("a | b p", "a | p"), renamed), ["BODIES _Z1gf: units added: p"])
+        # the trade: q fixed (still in the tree, off the row) and a new file p repeating the known body
+        traded = FakeTree({"a", "b", "q", "p"}, same={("q", "p")})
+        self.assertEqual(od.ratchet(base, head("a p | b", "a | p"), traded),
+                         ["BODIES _Z1gf: units added: p", "BODIES _Z1hf: units added: p"])
+        # a path that existed at the base is never a rename
+        self.assertEqual(od.ratchet(base, head("a | b", "a | b"), FakeTree({"a", "b"}, same={("q", "b")})),
+                         ["BODIES _Z1hf: units added: b"])
+
+    def test_an_old_list_without_sources(self):
         old = od.parse_known("kind,name,count,reason\nBODIES,_Z1gf,2,r\n")
-        self.assertEqual(old[("BODIES", "_Z1gf")]["sources"], None)
-        self.assertEqual(od.ratchet(old, {("BODIES", "_Z1gf"): unit_added[("BODIES", "_Z1gf")]}), [])
+        self.assertEqual((old[("BODIES", "_Z1gf")]["sources"], old[("BODIES", "_Z1gf")]["groups"]), (None, None))
+        head = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1gf,2,a d | b,r\n")
+        self.assertEqual(od.ratchet(old, head), [])
 
     def test_known_at(self):
         with mock.patch.object(od, "_git") as git:
@@ -568,6 +634,12 @@ class Objects(unittest.TestCase):
                      " int V::g() { return 2; }\n",
             "b.cpp": "struct V { virtual void k(); virtual int f(); V() {} }; V* ub() { return new V; }\n",
         }), [("TYPES", "vtable for V")])
+
+    def test_w2_an_int_declared_as_a_structure(self):
+        self.assertEqual(self.kinds({
+            "a.cpp": "int g_w2 = 3;\n",
+            "b.cpp": "struct W2 { float f; }; extern W2 g_w2; float ub() { return g_w2.f; }\n",
+        }), [("TYPES", "g_w2")])
 
     def test_a_literal_initializer_against_another_type(self):
         self.assertEqual(self.kinds({
