@@ -7,8 +7,9 @@
 #    fork, and when the repository variable SELF_HOSTED_CHECK is not 'true' (owner, 2026-11-12).
 #  - port sweep: every src/ file for x86-64 Linux with the runner's Clang (`tools/port_sweep.py`);
 #    fails when a file does not compile.
-#  - one definition: every src/ file again at -O0 for x86-64 Linux, the objects read back; fails when a name the
-#    linker sees has two bodies or a function two signatures (`tools/one_definition.py`, R2-12).
+#  - one definition: every src/ file again at -O0 for x86-64 Linux, the IR and objects read back; fails when a name
+#    the linker sees has two bodies or two types, or a function two signatures (`tools/one_definition.py`, R2-12),
+#    and when data/one_definition_known.csv gains a row against the pull request's base.
 #  - tool tests: tools/tests (unittest), including the ones that need the project compiler.
 #  - unset reads: no hand-written source reads a variable before it is set, unless its declaration
 #    says the original program leaves it unset (`tools/fakematch.py --unset --strict`; CLAUDE.md,
@@ -163,13 +164,6 @@ jobs:
               print("FAILED", f)
           sys.exit(1 if files["failed"] else 0)
           EOF
-      # One linker name, one body, one signature (the second review's R2-12): every source again at -O0, where nothing is
-      # inlined, so each inline function and template instance a unit uses is emitted, and the objects read back. Fails on
-      # a strong symbol defined twice, a name with two bodies, or a function under two signatures, unless
-      # data/one_definition_known.csv lists it exactly; port/sample_duplicates.txt's files are left out, as the port
-      # leaves them out (tools/one_definition.py). Runs after the sweep, under the same compiler cache.
-      - name: One definition (tools/one_definition.py)
-        run: python tools/one_definition.py --jobs 4 --json build/port/one_definition.json
       - name: Compiler cache statistics
         if: always()
         run: ccache --show-stats || true
@@ -178,6 +172,39 @@ jobs:
         with:
           path: ~/.cache/ccache
           key: ccache-port-${{ github.sha }}
+      # One linker name, one body, one type (the second review's R2-12): every source again at -O0, where nothing is
+      # inlined, so each inline function and template instance a unit uses is emitted; each source to LLVM IR and the
+      # IR to an object, both read back. Fails on a strong symbol defined twice, a name with two bodies or two types,
+      # a function under two signatures, or a source that does not compile, unless data/one_definition_known.csv lists
+      # the finding exactly; port/sample_duplicates.txt's files are left out, as the port leaves them out
+      # (tools/one_definition.py). Its own compiler cache (the IR step; ccache passes the IR-to-object step through),
+      # in a directory and a cache entry of its own, so the -O0 output never evicts the port sweep's -O2 objects.
+      # First the known list against the pull request's base: it only shrinks (no row added, no count raised).
+      - name: One definition's known list against the base (tools/one_definition.py --base)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          python tools/one_definition.py --base "$BASE"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (v4.3.0)
+        with:
+          path: ~/.cache/ccache-o0
+          key: ccache-o0-${{ github.sha }}
+          restore-keys: ccache-o0-
+      - name: One definition (tools/one_definition.py)
+        run: |
+          export CCACHE_DIR="$HOME/.cache/ccache-o0" CCACHE_MAXSIZE=500M   # the IR of every source: about 70 MB compressed
+          ccache --zero-stats >/dev/null
+          status=0
+          python tools/one_definition.py --jobs 4 --json build/port/one_definition.json || status=$?
+          ccache --show-stats || true
+          exit $status
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (v4.3.0)
+        if: always() && github.event_name == 'push'
+        with:
+          path: ~/.cache/ccache-o0
+          key: ccache-o0-${{ github.sha }}
 
   # The tools are written and mostly run on Windows, and the job above tests them on Linux only. This runs
   # the same tests on Windows without the project compiler: the tests that need it skip here (they run above).

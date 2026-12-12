@@ -455,12 +455,13 @@ python tools/struct_check.py PATH...              # only names with a definition
 
 ### `tools/one_definition.py`
 
-One linker name, one body, one signature: fail when src/ defines a name the linker sees in two different ways.
+One linker name, one body, one type: fail when src/ defines or declares a name the linker sees in two ways.
 
 ```sh
 python tools/one_definition.py                         # compile src/ at -O0 and check
 python tools/one_definition.py --jobs 16 --json build/port/one_definition.json
 python tools/one_definition.py --no-compile            # check the objects of an earlier run
+python tools/one_definition.py --base origin/main      # the known list against the base's: no row added or raised
 ```
 
 ### `tools/lost_matches.py`

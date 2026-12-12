@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One linker name, one body, one signature: fail when src/ defines a name the linker sees in two different ways.
+"""One linker name, one body, one type: fail when src/ defines or declares a name the linker sees in two ways.
 
 The second review's R2-12 (issue #1169). Two units defined a global inline `operator*(const CVector3D&, f32)`
 with different return types (#1159): one linker name, two bodies. At -O2 both inlined away and nothing showed,
@@ -9,47 +9,81 @@ defined twice and fn_<addr> functions defined twice, but it reads -O2 objects an
 
 This compiles every source under src/ for x86-64 Linux with the port sweep's compiler, headers and flags, but
 at -O0, where nothing is inlined, so every inline function, template instance and inline variable a unit uses
-is emitted as a weak definition. It reads the objects back (ELF, standard library only) and fails on:
+is emitted as a weak definition. Each source is compiled to LLVM IR (text) and the IR to an object, so the
+frontend runs once and both are read. It fails on:
 
   STRONG      a strong symbol defined in more than one object (a link error);
   BODIES      one linker name (an inline function, a template instance, an inline variable, a vtable) defined
               with two different bodies: the linker keeps one for every caller. Bodies are compared as their
-              bytes with each relocation replaced by what it refers to: a named symbol by its name, a constant
-              or string in the unit's own data by its bytes, a unit-local function by its name and bytes;
-  SIGNATURES  one function defined under more than one linker name: two signatures of one function, which no
-              linker notices (each caller gets its own copy). A function is known by its placeholder (fn_<addr>,
-              Unk_fn_<addr>), or by the member function name the function list (data/functions/) gives its address,
-              so a placeholder beside the renamed function counts too.
+              bytes with each relocation replaced by what it refers to, in a form that does not depend on where
+              the unit put things: a symbol other units see by its name; a string or a constant in a mergeable
+              section by its bytes; anything else of the unit's own (a file-static function or object, a local
+              array's initial value copied from .rodata, a switch's jump table) by its bytes and, in turn, its
+              own relocations, from the place referred to to the end of the object there (the symbol's size;
+              else the next symbol or place referred to in that section; else the section's end);
+  TYPES       one linker name declared or defined with two types across units, as the IR gives them: a
+              function's return and parameter types (so a C++ name whose mangling is the same but whose return
+              type differs, and an extern "C" function declared with other parameters), a variable's type (a
+              global defined `int` and declared `float` elsewhere; an inline variable of two types; an array of
+              one bound and of another). Types are compared as IR types with structures' names erased: scalars,
+              arrays and their bounds, by-value structures in a return or a parameter as the ABI passes them
+              (in registers, as a literal structure, or in memory, `sret`/`byval`), pointers as `ptr` (LLVM's
+              pointers carry no pointee type). Which structure a name is (placeholder against real class names,
+              two placeholders for one object) is struct_check.py's and the placeholder ratchet's (R2-13), not
+              this check's. A declaration of an array of unknown bound matches any bound of the same element; an
+              address-only declaration (`[0 x i8]`, an extern byte array of unknown bound) matches any type; a
+              variable defined with an initializer of a literal structure type (the compiler's form for a union
+              or padded initializer) is not compared; and src/lifted/'s types are not compared (the semantic lift
+              declares and defines each function and global with a generic type; its bodies are compared);
+  SIGNATURES  one function address defined under more than one linker name: two signatures of one function,
+              which no linker notices (each caller gets its own copy). A function is known by its placeholder
+              (fn_<addr>, Unk_fn_<addr>), or by the member function name the function list (data/functions/)
+              gives its address, so a placeholder beside the renamed function counts too.
+
+What is not caught: two inline definitions whose machine code and IR types are the same but whose C++ types
+differ (a function returning a pointer to one structure in one unit and to another in a second unit, with the
+same bytes); a declaration whose IR type is the same as the definition's (`int` and `unsigned`, `T*` and `U*`,
+two structures of different names or layouts); src/lifted/'s types. decl_check.py's one-declaration rule
+covers fn_ and g_unk_ declarations at the source.
 
 The objects that port/sample_duplicates.txt lists are left out, as port/CMakeLists.txt and tools/port_link.py
 leave them out of the port: the frozen Phase 3 identification samples that define a function another source
 also defines. A listed file that no longer duplicates any definition fails the check (STALE), so the list stays
 what it says.
 
-The findings already on main when the check was added are listed in data/one_definition_known.csv (kind, name,
-count, reason), to be fixed in src/ and then deleted. A listed finding passes when it defines its name exactly
-`count` ways (bodies, signatures or objects); more fails, and fewer fails until the row is lowered, so the list
-only shrinks. Any other finding fails, and so does a row whose name is defined once now (STALE). Files that do
-not compile are skipped here (the port sweep reports and fails them).
+The findings already on main are listed in data/one_definition_known.csv (kind, name, count, reason), to be fixed
+in src/ and then deleted. A listed finding passes when it defines its name exactly `count` ways (bodies, types,
+signatures or objects); more fails, and fewer fails until the row is lowered; a row whose name is defined once
+now fails (STALE). --base REF compares the list with REF's and fails when a row was added or a count raised, so
+the list only shrinks (CI runs it against a pull request's base). With --only, only the files named are
+compiled, so the rows' lower counts and stale rows are not judged (a row whose name the subset defines more
+ways than the row says still fails). A source that does not compile fails the run.
 
-Objects go to build/port/one_definition/ (with --objects, elsewhere), the report to stdout and, with --json,
-to a file. --no-compile checks objects already built. The target is x86_64-linux-gnu whatever the host, so the
-objects are ELF on every system; standard library only (it imports tools/port_sweep.py for the flags).
+Objects go to build/port/one_definition/<worktree>-<hash of its path>/ (one folder per worktree, so two
+worktrees sharing build/ through a junction never read each other's objects; with --objects, elsewhere), the
+report to stdout and, with --json, to a file. --no-compile checks objects already built. The target is
+x86_64-linux-gnu whatever the host, so the objects are ELF on every system; standard library only (it imports
+tools/port_sweep.py for the flags).
 
 Usage:
   python tools/one_definition.py                         # compile src/ at -O0 and check
   python tools/one_definition.py --jobs 16 --json build/port/one_definition.json
   python tools/one_definition.py --no-compile            # check the objects of an earlier run
+  python tools/one_definition.py --base origin/main      # the known list against the base's: no row added or raised
 """
 
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
 import hashlib
+import io
 import json
 import os
+import re
 import struct
+import subprocess
 import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -61,21 +95,31 @@ import port_sweep  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = "x86_64-linux-gnu"
-OBJECTS = ROOT / "build" / "port" / "one_definition"
 SAMPLE_DUPLICATES = ROOT / "port" / "sample_duplicates.txt"
 FUNCTIONS = ROOT / "data" / "functions"
-KNOWN = ROOT / "data" / "one_definition_known.csv"
+KNOWN_REL = "data/one_definition_known.csv"
+KNOWN = ROOT / KNOWN_REL
+KINDS = ("STRONG", "BODIES", "TYPES", "SIGNATURES")
+
+
+def default_objects(root: Path = ROOT) -> Path:
+    """build/port/one_definition/<worktree>-<hash of its path>: build/ is often a junction every worktree shares,
+    so each worktree gets a folder of its own."""
+    tag = hashlib.sha1(str(root.resolve()).lower().encode()).hexdigest()[:10]
+    return root / "build" / "port" / "one_definition" / f"{root.name}-{tag}"
+
 
 # ELF constants (System V gABI and the x86-64 psABI).
-SHT_SYMTAB, SHT_RELA, SHT_NOBITS = 2, 4, 8
-SHF_MERGE, SHF_STRINGS = 0x10, 0x20
+SHT_SYMTAB, SHT_RELA, SHT_NOBITS, SHT_SYMTAB_SHNDX = 2, 4, 8, 18
+SHF_ALLOC, SHF_EXECINSTR, SHF_MERGE, SHF_STRINGS = 0x2, 0x4, 0x10, 0x20
 STB_LOCAL, STB_GLOBAL, STB_WEAK, STB_GNU_UNIQUE = 0, 1, 2, 10
-STT_NOTYPE, STT_OBJECT, STT_FUNC, STT_SECTION, STT_TLS = 0, 1, 2, 3, 6
-SHN_UNDEF, SHN_LORESERVE = 0, 0xff00
-# PC-relative relocations: the addend is the target's offset less the distance from the field to the end of
-# the instruction (4 for a 32-bit field at the end), so the target starts 4 bytes past the addend.
+STT_NOTYPE, STT_OBJECT, STT_FUNC, STT_SECTION, STT_FILE, STT_TLS = 0, 1, 2, 3, 4, 6
+SHN_UNDEF, SHN_LORESERVE, SHN_XINDEX = 0, 0xff00, 0xffff
+# PC-relative relocations. In an instruction the addend is the target's offset less the distance from the field
+# to the end of the instruction (4 for the 32-bit field, more when an immediate follows it); in data, less the
+# field's own distance from the start of the object (a jump table's entries).
 PC_RELATIVE = {2, 4, 9, 24, 26, 41, 42}  # PC32, PLT32, GOTPCREL, PC64, GOTPC32, GOTPCRELX, REX_GOTPCRELX
-LOCAL_BODY_LIMIT = 1 << 16
+DEPTH_LIMIT = 200  # unit-local objects followed from one definition, one inside another
 
 
 @dataclass
@@ -95,13 +139,14 @@ class Symbol:
     name: str
     bind: int
     type: int
-    shndx: int
+    shndx: int  # the section index, SHN_XINDEX already resolved
     value: int
     size: int
+    reserved: bool = False  # SHN_ABS, SHN_COMMON and the other reserved indexes
 
     @property
     def defined(self) -> bool:
-        return SHN_UNDEF < self.shndx < SHN_LORESERVE
+        return self.shndx != SHN_UNDEF and not self.reserved
 
 
 @dataclass
@@ -118,22 +163,45 @@ class Elf:
             raise ValueError("not a little-endian ELF64 object")
         shoff, = struct.unpack_from("<Q", data, 0x28)
         shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x3a)
+        elf = cls(data)
+        if not shoff:
+            return elf
+
+        def header(i: int) -> tuple:
+            return struct.unpack_from("<IIQQQQIIQQ", data, shoff + i * shentsize)
+
+        # More than SHN_LORESERVE sections: the count is in section 0's size and the names' index in its link.
+        first = header(0)
+        if shnum == 0:
+            shnum = first[5]
+        if shstrndx == SHN_XINDEX:
+            shstrndx = first[6]
         raw = []
         for i in range(shnum):
-            name, typ, flags, _addr, off, size, link, info, _align, _entsize = struct.unpack_from(
-                "<IIQQQQIIQQ", data, shoff + i * shentsize)
-            raw.append((name, typ, flags, off, size, link, info, _entsize))
+            name, typ, flags, _addr, off, size, link, info, _align, entsize = header(i)
+            raw.append((name, typ, flags, off, size, link, info, entsize))
         strtab = raw[shstrndx]
-        elf = cls(data)
         for name, typ, flags, off, size, link, info, entsize in raw:
             elf.sections.append(Section(cstring(data, strtab[3] + name), typ, flags, off, size, link, info, entsize))
-        for sec in elf.sections:
-            if sec.type == SHT_SYMTAB:
-                names = elf.sections[sec.link]
-                for j in range(sec.size // 24):
-                    st_name, st_info, _other, shndx, value, size = struct.unpack_from("<IBBHQQ", data, sec.offset + j * 24)
-                    elf.symbols.append(Symbol(cstring(data, names.offset + st_name) if st_name else "",
-                                              st_info >> 4, st_info & 0xf, shndx, value, size))
+        # A symbol whose section index is SHN_XINDEX has it in the SHT_SYMTAB_SHNDX section that links its table.
+        extended: dict[int, Section] = {sec.link: sec for sec in elf.sections if sec.type == SHT_SYMTAB_SHNDX}
+        for k, sec in enumerate(elf.sections):
+            if sec.type != SHT_SYMTAB:
+                continue
+            names = elf.sections[sec.link]
+            xsec = extended.get(k)
+            for j in range(sec.size // 24):
+                st_name, st_info, _other, shndx, value, size = struct.unpack_from("<IBBHQQ", data, sec.offset + j * 24)
+                reserved = False
+                if shndx == SHN_XINDEX:
+                    if xsec is None:
+                        raise ValueError(f"symbol {j} has an extended section index and the object has no"
+                                         " SHT_SYMTAB_SHNDX section")
+                    shndx, = struct.unpack_from("<I", data, xsec.offset + j * 4)
+                elif shndx >= SHN_LORESERVE:
+                    reserved = True
+                elf.symbols.append(Symbol(cstring(data, names.offset + st_name) if st_name else "",
+                                          st_info >> 4, st_info & 0xf, shndx, value, size, reserved))
         for sec in elf.sections:
             if sec.type == SHT_RELA:
                 entries = []
@@ -159,43 +227,174 @@ def cstring(data: bytes, at: int) -> str:
     return data[at:end if end >= 0 else len(data)].decode("utf-8", "replace")
 
 
-def target_key(elf: Elf, symidx: int, rtype: int, addend: int) -> tuple:
-    """What a relocation refers to, in a form that does not depend on where the unit put things: a named
-    symbol other units can see by its name; anything private to the unit by its contents."""
-    sym = elf.symbols[symidx]
-    # A section's own symbol, or an assembler-local label (.L.str.1, .LCPI4_0: numbered per unit).
-    if sym.type == STT_SECTION or not sym.name or (sym.bind == STB_LOCAL and sym.name.startswith(".L")):
-        if not sym.defined:
-            return ("section?", addend)
-        sec = elf.sections[sym.shndx]
-        at = sym.value + addend + (4 if rtype in PC_RELATIVE else 0)
+def anonymous(sym: Symbol) -> bool:
+    """A section's own symbol, or an assembler-local label (.L.str.1, .LCPI4_0: numbered per unit)."""
+    return sym.type == STT_SECTION or not sym.name or (sym.bind == STB_LOCAL and sym.name.startswith(".L"))
+
+
+def immediate_after(code: bytes, field_at: int) -> int:
+    """The size of the immediate operand that follows an instruction's RIP-relative 32-bit displacement at
+    `field_at` (0 when none): the opcodes the compiler uses with a memory operand and an immediate. Exact for
+    those; any other instruction is taken to end with the field."""
+    def at(i: int) -> int:
+        return code[i] if 0 <= i < len(code) else -1
+    modrm, op, esc, esc2 = at(field_at - 1), at(field_at - 2), at(field_at - 3), at(field_at - 4)
+    if modrm < 0 or modrm & 0xc7 != 0x05:  # not mod 00, r/m 101: a call or jump's rel32, or no ModRM
+        return 0
+    if esc2 == 0x0f and esc == 0x3a:  # three-byte 0F 3A opcodes all take an imm8
+        return 1
+    if esc == 0x0f:
+        return 1 if op in (0x70, 0xa4, 0xac, 0xba, 0xc2, 0xc4, 0xc5, 0xc6) else 0
+    # One-byte opcodes; the 16-bit operand-size prefix (66, before any REX byte) halves a full immediate.
+    rex = 0x40 <= esc <= 0x4f
+    wide = 2 if (esc == 0x66 or (rex and esc2 == 0x66)) else 4
+    reg = (modrm >> 3) & 7
+    if op in (0x80, 0x82, 0x83, 0xc0, 0xc1, 0xc6, 0x6b):
+        return 1
+    if op in (0x81, 0xc7, 0x69):
+        return wide
+    if op == 0xf6 and reg in (0, 1):
+        return 1
+    if op == 0xf7 and reg in (0, 1):
+        return wide
+    return 0
+
+
+class Digests:
+    """Digests of an object's definitions, each in a form that does not depend on where the unit put things."""
+
+    def __init__(self, elf: Elf):
+        self.elf = elf
+        self.memo: dict[tuple[int, int, int], str] = {}
+        self.cyclic = False
+        self.code: dict[int, bytes] = {}
+        self.reloc_offsets = {k: [e[0] for e in v] for k, v in elf.relocs.items()}
+        # Per section: the named symbols that can enclose a place (sorted by address, globals first at one
+        # address), and every boundary an object there can end at.
+        named: dict[int, list[Symbol]] = defaultdict(list)
+        bounds: dict[int, set[int]] = defaultdict(set)
+        for sym in elf.symbols:
+            if not sym.defined or sym.type in (STT_SECTION, STT_FILE):
+                continue
+            bounds[sym.shndx].add(sym.value)
+            if sym.name and not sym.name.startswith(".L"):
+                named[sym.shndx].append(sym)
+        for syms in named.values():
+            syms.sort(key=lambda s: (s.value, s.bind == STB_LOCAL, s.name))
+        self.named = dict(named)
+        self.named_at = {k: [s.value for s in v] for k, v in named.items()}
+        for shndx, entries in elf.relocs.items():
+            if not 0 <= shndx < len(elf.sections) or not elf.sections[shndx].flags & SHF_ALLOC:
+                continue
+            for off, rtype, symidx, addend in entries:
+                sym = elf.symbols[symidx] if symidx < len(elf.symbols) else None
+                if sym is not None and sym.defined and anonymous(sym):
+                    bounds[sym.shndx].add(self.place_of(shndx, off, rtype, sym, addend, off))
+        self.bounds = {k: sorted(v) for k, v in bounds.items()}
+
+    def place_of(self, shndx: int, off: int, rtype: int, sym: Symbol, addend: int, span_start: int) -> int:
+        """The offset a relocation at `off` of section `shndx` refers to in its symbol's section."""
+        at = sym.value + addend
+        if rtype in PC_RELATIVE:
+            sec = self.elf.sections[shndx]
+            if sec.flags & SHF_EXECINSTR:
+                if shndx not in self.code:
+                    self.code[shndx] = self.elf.bytes_at(shndx, 0, sec.size)
+                at += 4 + immediate_after(self.code[shndx], off)
+            else:
+                at -= off - span_start
+        return at
+
+    def enclosing(self, shndx: int, at: int) -> Symbol | None:
+        """The named symbol `at` lies in: in code, the last function starting at or before it (a label inside a
+        function, or a jump table's entry that points into it); in data, the object that covers it."""
+        values = self.named_at.get(shndx)
+        if not values:
+            return None
+        i = bisect.bisect_right(values, at) - 1
+        if i < 0:
+            return None
+        while i > 0 and values[i - 1] == values[i]:
+            i -= 1
+        best = self.named[shndx][i]
+        if self.elf.sections[shndx].flags & SHF_EXECINSTR or at < best.value + max(best.size, 1):
+            return best
+        return None
+
+    def bound_after(self, shndx: int, at: int) -> int:
+        size = self.elf.sections[shndx].size
+        bounds = self.bounds.get(shndx, ())
+        i = bisect.bisect_right(bounds, at)
+        return min(bounds[i], size) if i < len(bounds) else size
+
+    def place(self, shndx: int, at: int, stack: list) -> tuple:
+        """What lies at offset `at` of a section, as a key that does not depend on the unit's layout."""
+        sec = self.elf.sections[shndx]
         if sec.flags & SHF_STRINGS:
-            tail = elf.bytes_at(sym.shndx, at, sec.size)
+            tail = self.elf.bytes_at(shndx, at, sec.size)
             return ("string", sec.name, tail.split(b"\0", 1)[0])
         if sec.flags & SHF_MERGE and sec.entsize:
-            return ("constant", sec.name, elf.bytes_at(sym.shndx, at, sec.entsize))
-        # Other data of the unit's own (a jump table, a file-static object without a symbol): where it lies in the
-        # section depends on what else the unit has, so only the section is compared.
-        return ("data", sec.name)
-    if sym.bind == STB_LOCAL:
-        if not sym.defined:
-            return ("local?", sym.name, addend)
-        body = elf.bytes_at(sym.shndx, sym.value, min(sym.size, LOCAL_BODY_LIMIT))
-        return ("local", sym.name, sym.size, hashlib.sha1(body).hexdigest(), addend)
-    return ("symbol", sym.name, addend)
+            return ("constant", sec.name, self.elf.bytes_at(shndx, at, sec.entsize))
+        sym = self.enclosing(shndx, at)
+        if sym is not None:
+            if sym.bind != STB_LOCAL:
+                return ("symbol", sym.name, at - sym.value)
+            return ("local", at - sym.value, self.of_symbol(sym, stack))
+        return ("data", sec.name, self.span(shndx, at, self.bound_after(shndx, at), stack))
 
+    def target(self, shndx: int, off: int, rtype: int, symidx: int, addend: int, span_start: int,
+               stack: list) -> tuple:
+        sym = self.elf.symbols[symidx]
+        if anonymous(sym):
+            if not sym.defined:
+                return ("section?", addend)
+            return self.place(sym.shndx, self.place_of(shndx, off, rtype, sym, addend, span_start), stack)
+        if sym.bind == STB_LOCAL:
+            if not sym.defined:
+                return ("local?", sym.name, addend)
+            return ("local", addend, self.of_symbol(sym, stack))
+        return ("symbol", sym.name, addend)
 
-def body(elf: Elf, sym: Symbol) -> str:
-    """A digest of a definition: its kind, size, bytes and normalised relocations."""
-    start, end = sym.value, sym.value + sym.size
-    code = elf.bytes_at(sym.shndx, start, sym.size)
-    refs = [(off - start, rtype, target_key(elf, symidx, rtype, addend))
-            for off, rtype, symidx, addend in elf.relocs.get(sym.shndx, ()) if start <= off < end]
-    h = hashlib.sha1()
-    h.update(repr((sym.type, sym.size, elf.sections[sym.shndx].type == SHT_NOBITS)).encode())
-    h.update(code)
-    h.update(repr(refs).encode())
-    return h.hexdigest()[:16]
+    def of_symbol(self, sym: Symbol, stack: list) -> str:
+        end = sym.value + sym.size if sym.size else self.bound_after(sym.shndx, sym.value)
+        return self.span(sym.shndx, sym.value, end, stack)
+
+    def span(self, shndx: int, start: int, end: int, stack: list) -> str:
+        """A digest of a section's bytes from `start` to `end` and of what their relocations refer to, followed
+        through the unit's own objects (a cycle by its distance up the chain, so two units agree)."""
+        key = (shndx, start, end)
+        if key in self.memo:
+            return self.memo[key]
+        if key in stack:
+            self.cyclic = True
+            return f"cycle {len(stack) - stack.index(key)}"
+        if len(stack) >= DEPTH_LIMIT:
+            self.cyclic = True
+            return "deep"
+        outer, self.cyclic = self.cyclic, False
+        stack.append(key)
+        entries = self.elf.relocs.get(shndx, ())
+        offsets = self.reloc_offsets.get(shndx, ())
+        lo, hi = bisect.bisect_left(offsets, start), bisect.bisect_left(offsets, end)
+        refs = [(off - start, rtype, self.target(shndx, off, rtype, symidx, addend, start, stack))
+                for off, rtype, symidx, addend in entries[lo:hi]]
+        stack.pop()
+        h = hashlib.sha1()
+        h.update(repr((end - start, self.elf.sections[shndx].type == SHT_NOBITS)).encode())
+        h.update(self.elf.bytes_at(shndx, start, end - start))
+        h.update(repr(refs).encode())
+        digest = h.hexdigest()[:16]
+        if not self.cyclic:  # a digest that met a cycle depends on where the chain started
+            self.memo[key] = digest
+        self.cyclic = self.cyclic or outer
+        return digest
+
+    def body(self, sym: Symbol) -> str:
+        """A digest of a definition: its kind, size, bytes and normalised relocations."""
+        h = hashlib.sha1()
+        h.update(repr((sym.type, sym.size)).encode())
+        h.update(self.span(sym.shndx, sym.value, sym.value + sym.size, []).encode())
+        return h.hexdigest()[:16]
 
 
 def definitions(elf: Elf) -> tuple[dict[str, str], dict[str, str], set[str]]:
@@ -203,16 +402,209 @@ def definitions(elf: Elf) -> tuple[dict[str, str], dict[str, str], set[str]]:
     strong: dict[str, str] = {}
     weak: dict[str, str] = {}
     functions: set[str] = set()
+    digests = Digests(elf)
     for sym in elf.symbols:
         if not sym.name or not sym.defined or sym.type not in (STT_NOTYPE, STT_OBJECT, STT_FUNC, STT_TLS):
             continue
         if sym.type == STT_FUNC:
             functions.add(sym.name)
         if sym.bind == STB_GLOBAL:
-            strong[sym.name] = body(elf, sym)
+            strong[sym.name] = digests.body(sym)
         elif sym.bind in (STB_WEAK, STB_GNU_UNIQUE):
-            weak[sym.name] = body(elf, sym)
+            weak[sym.name] = digests.body(sym)
     return strong, weak, functions
+
+
+# LLVM IR: the type of each name a unit declares or defines.
+LOCAL_LINKAGE = {"private", "internal"}
+IR_NAME = re.compile(r'@("(?:[^"\\]|\\.)*"|[-a-zA-Z$._0-9]+)')
+STRUCT_KEYWORD = re.compile(r'%(")?(?:struct|class|union)\.')
+QUOTED_SUFFIX = re.compile(r'%"([^"]*?)(?:\.\d+)+"')
+PLAIN_SUFFIX = re.compile(r'%([-a-zA-Z$._][-a-zA-Z$._0-9]*?)(?:\.\d+)+(?![-a-zA-Z$._0-9])')
+TYPE_ATTRIBUTES = ("sret(", "byval(", "inalloca(", "preallocated(")
+ANY_BOUND = re.compile(r"^\[0 x ")
+BOUNDED = re.compile(r"^\[\d+ x ")
+ADDRESS_ONLY = "[0 x i8]"
+STRUCT_NAME = re.compile(r'%"[^"]*"|%[-a-zA-Z$._][-a-zA-Z$._0-9]*')
+# The semantic lift's units declare and define each function and global with a generic type (an integer or pointer
+# return whatever the function returns, a byte array): scaffolding that shrinks to zero (docs/HANDOFF.md), whose
+# about 1,400 disagreements with the hand-written signatures would each be a known row to delete as the lift
+# shrinks. Their types are not compared; their bodies are.
+LIFTED = "src/lifted/"
+VARIABLE_PREFIX = 4096  # characters of a variable's line read: its type comes before any initializer
+
+
+def ir_name(token: str) -> str:
+    """An IR global's name without its quotes and escapes."""
+    if not token.startswith('"'):
+        return token
+    body_ = token[1:-1]
+    return re.sub(r"\\([0-9A-Fa-f]{2})", lambda m: chr(int(m.group(1), 16)), body_)
+
+
+def top_tokens(text: str) -> list[str]:
+    """`text` split at whitespace outside brackets and quotes: `range(i32 0, 2) { i64, i64 }` is two tokens."""
+    out, cur, depth, quoted = [], [], 0, False
+    for ch in text:
+        if quoted:
+            cur.append(ch)
+            if ch == '"':
+                quoted = False
+            continue
+        if ch == '"':
+            quoted = True
+        elif ch in "([{<":
+            depth += 1
+        elif ch in ")]}>":
+            depth = max(0, depth - 1)
+        elif ch.isspace() and depth == 0:
+            if cur:
+                out.append("".join(cur))
+                cur = []
+            continue
+        cur.append(ch)
+    if cur:
+        out.append("".join(cur))
+    return out
+
+
+def split_top(text: str, sep: str = ",") -> list[str]:
+    """`text` split at `sep` outside brackets and quotes."""
+    out, cur, depth, quoted = [], [], 0, False
+    for ch in text:
+        if quoted:
+            cur.append(ch)
+            if ch == '"':
+                quoted = False
+            continue
+        if ch == '"':
+            quoted = True
+        elif ch in "([{<":
+            depth += 1
+        elif ch in ")]}>":
+            depth = max(0, depth - 1)
+        elif ch == sep and depth == 0:
+            out.append("".join(cur).strip())
+            cur = []
+            continue
+        cur.append(ch)
+    tail = "".join(cur).strip()
+    if tail or out:
+        out.append(tail)
+    return out
+
+
+def closing(text: str, start: int) -> int:
+    """The index of the bracket that closes the one at `start`, quotes skipped; len(text) when none."""
+    depth, quoted = 0, False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if quoted:
+            quoted = ch != '"'
+            continue
+        if ch == '"':
+            quoted = True
+        elif ch in "([{<":
+            depth += 1
+        elif ch in ")]}>":
+            depth -= 1
+            if depth == 0:
+                return i
+    return len(text)
+
+
+def norm_type(t: str) -> str:
+    """An IR type in a form two units agree on: struct, class and union names alike, and without the `.N` the
+    IR adds to a name another type in the same unit already has."""
+    t = STRUCT_KEYWORD.sub(lambda m: "%" + (m.group(1) or ""), t)
+    t = QUOTED_SUFFIX.sub(r'%"\1"', t)
+    return PLAIN_SUFFIX.sub(r"%\1", t)
+
+
+def leading_type(tokens: list[str]) -> str:
+    """The type a value's tokens start with (`ptr addrspace(1)` kept together)."""
+    if not tokens:
+        return ""
+    t = tokens[0]
+    if len(tokens) > 1 and tokens[1].startswith("addrspace("):
+        t += " " + tokens[1]
+    return t
+
+
+def ir_function(line: str) -> tuple[str, str, bool] | None:
+    """(name, type, declared) of a `define` or `declare` line; None for a unit-local function or an LLVM
+    intrinsic."""
+    m = IR_NAME.search(line)
+    if not m:
+        return None
+    head = top_tokens(line[line.index(" ") + 1:m.start()])
+    if LOCAL_LINKAGE & set(head):
+        return None
+    name = ir_name(m.group(1))
+    if name.startswith("llvm."):
+        return None
+    ret = head[-1] if head else ""
+    if ret.startswith("addrspace(") and len(head) > 1:
+        ret = head[-2] + " " + ret
+    params = []
+    if m.end() < len(line) and line[m.end()] == "(":
+        inner = line[m.end() + 1:closing(line, m.end())]
+        for p in split_top(inner):
+            tokens = top_tokens(p)
+            if not tokens:
+                continue
+            kept = [leading_type(tokens)] + [t for t in tokens[1:] if t.startswith(TYPE_ATTRIBUTES)]
+            params.append(" ".join(kept))
+    return name, norm_type(f"{ret} ({', '.join(params)})"), line.startswith("declare ")
+
+
+def ir_variable(line: str) -> tuple[str, str, bool] | None:
+    """(name, type, declared) of a global variable's line; None for a unit-local one, an alias, or a definition
+    whose initializer has a literal structure type (not the declared type's name, so nothing to compare)."""
+    m = IR_NAME.match(line)
+    if not m or not line.startswith(" = ", m.end()):
+        return None
+    tokens = top_tokens(split_top(line[m.end() + 3:VARIABLE_PREFIX])[0])
+    if LOCAL_LINKAGE & set(tokens):
+        return None
+    for i, tok in enumerate(tokens):
+        if tok in ("global", "constant"):
+            t = leading_type(tokens[i + 1:])
+            break
+    else:
+        return None  # an alias or an ifunc: its target is compared
+    name = ir_name(m.group(1))
+    if name.startswith("llvm.") or not t:
+        return None
+    if t[0] in "[{<" and closing(t, 0) != len(t) - 1:
+        return None  # a type longer than the part of the line read: a literal structure, not compared
+    declared = "external" in tokens[:i] or "extern_weak" in tokens[:i]
+    if not declared and "{" in t:
+        return None
+    return name, norm_type(t), declared
+
+
+def ir_module(text: str) -> tuple[dict[str, str], set[str]]:
+    """Each name an IR module declares or defines that other units can see, to its normalised type; and the
+    names of those it only declares."""
+    types: dict[str, str] = {}
+    declared: set[str] = set()
+    for line in io.StringIO(text):
+        if line.startswith(("define ", "declare ")):
+            got = ir_function(line.rstrip("\n"))
+        elif line.startswith("@"):
+            got = ir_variable(line.rstrip("\n"))
+        else:
+            continue
+        if got:
+            types[got[0]] = got[1]
+            if got[2]:
+                declared.add(got[0])
+    return types, declared
+
+
+def ir_types(text: str) -> dict[str, str]:
+    return ir_module(text)[0]
 
 
 @dataclass
@@ -221,11 +613,19 @@ class Unit:
     strong: dict[str, str]
     weak: dict[str, str]
     functions: set[str]
+    types: dict[str, str] = field(default_factory=dict)
+    declared: set[str] = field(default_factory=set)  # the names of `types` the unit declares and does not define
 
 
-def read_unit(source: str, obj: Path) -> Unit:
+def ir_path(obj: Path) -> Path:
+    return obj.with_suffix(".ll")
+
+
+def read_unit(source: str, obj: Path, ir: Path | None = None) -> Unit:
     strong, weak, functions = definitions(Elf.parse(obj.read_bytes()))
-    return Unit(source, strong, weak, functions)
+    ir = ir or ir_path(obj)
+    types, declared = ir_module(ir.read_text(encoding="utf-8", errors="replace")) if ir.is_file() else ({}, set())
+    return Unit(source, strong, weak, functions, types, declared)
 
 
 def function_addresses(directory: Path = FUNCTIONS) -> dict[str, str]:
@@ -245,17 +645,55 @@ def function_addresses(directory: Path = FUNCTIONS) -> dict[str, str]:
     return {name: next(iter(addrs)) for name, addrs in seen.items() if len(addrs) == 1}
 
 
+def shape(t: str) -> str:
+    """A type with every structure's name erased: what TYPES compares (structures' names and layouts are
+    struct_check.py's and the placeholder ratchet's business, not the linker's)."""
+    return STRUCT_NAME.sub("%T", t)
+
+
+def distinct_types(per: dict[str, list[str]]) -> dict[str, list[str]]:
+    """The types one name has (type -> sources), one entry per shape: types that differ only in structure names
+    are one entry, shown as `A / B`; an address-only declaration (`[0 x i8]`, the lifted code's form for a global
+    it only takes the address of) matches any type; a declaration of an array of unknown bound (`[0 x T]`)
+    matches an array of the same element with a bound."""
+    names: dict[str, set[str]] = defaultdict(set)
+    srcs: dict[str, set[str]] = defaultdict(set)
+    for t, s in per.items():
+        k = shape(t)
+        names[k].add(t)
+        srcs[k].update(s)
+    for k in sorted(names):
+        if len(names) < 2:
+            break
+        if k not in names:
+            continue
+        if k == ADDRESS_ONLY:
+            del names[k], srcs[k]
+        elif ANY_BOUND.match(k):
+            element = k.split(" x ", 1)[1]
+            match = next((u for u in names if u != k and BOUNDED.match(u) and u.split(" x ", 1)[1] == element), None)
+            if match:
+                names[match] |= names.pop(k)
+                srcs[match] |= srcs.pop(k)
+    return {" / ".join(sorted(names[k])): sorted(srcs[k]) for k in sorted(names)}
+
+
 def find(units: list[Unit], demangled: dict[str, str], addresses: dict[str, str] | None = None) -> list[dict]:
-    """The findings over a set of units: STRONG, BODIES and SIGNATURES, each with the sources involved.
+    """The findings over a set of units: STRONG, BODIES, TYPES and SIGNATURES, each with the sources involved.
     `addresses` (function_addresses) places functions with real names; without it only fn_<addr> names are."""
     findings: list[dict] = []
     strong_in: dict[str, list[str]] = defaultdict(list)
     bodies: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    types: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     for u in units:
         for name in u.strong:
             strong_in[name].append(u.source)
         for name, digest in {**u.weak, **u.strong}.items():
             bodies[name][digest].append(u.source)
+        if u.source.startswith(LIFTED):
+            continue  # no types compared (see LIFTED); its bodies are, above
+        for name, t in u.types.items():
+            types[name][t].append(u.source)
     for name, srcs in sorted(strong_in.items()):
         if len(srcs) > 1:
             findings.append({"kind": "STRONG", "name": name, "sources": sorted(srcs)})
@@ -264,6 +702,12 @@ def find(units: list[Unit], demangled: dict[str, str], addresses: dict[str, str]
             groups = sorted(sorted(s) for s in per.values())
             findings.append({"kind": "BODIES", "name": name, "sources": sorted(s for g in groups for s in g),
                              "groups": groups})
+    for name, per in sorted(types.items()):
+        if len(per) > 1:
+            per = distinct_types(per)
+        if len(per) > 1:
+            findings.append({"kind": "TYPES", "name": name, "sources": sorted({s for v in per.values() for s in v}),
+                             "types": {t: sorted(s) for t, s in sorted(per.items())}})
     # Keyed by the demangled name: a constructor's or destructor's variants (C1/C2, D0/D1/D2) are one signature.
     by_address: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
     for u in units:
@@ -341,12 +785,21 @@ def stale_samples(units: list[Unit], listed: list[str], demangled: dict[str, str
 
 
 def count(finding: dict) -> int:
-    """How many ways a finding defines its name: bodies (BODIES), signatures (SIGNATURES), objects (STRONG)."""
+    """How many ways a finding defines its name: bodies (BODIES), types (TYPES), signatures (SIGNATURES),
+    objects (STRONG)."""
     if finding["kind"] == "BODIES":
         return len(finding["groups"])
+    if finding["kind"] == "TYPES":
+        return len(finding["types"])
     if finding["kind"] == "SIGNATURES":
         return len(finding["symbols"])
     return len(finding["sources"])
+
+
+def parse_known(text: str) -> dict[tuple[str, str], dict]:
+    """data/one_definition_known.csv's text: (kind, name) -> {count, reason}."""
+    return {(r["kind"], r["name"]): {"count": int(r["count"]), "reason": r["reason"]}
+            for r in csv.DictReader(io.StringIO(text))}
 
 
 def known(path: Path | None = None) -> dict[tuple[str, str], dict]:
@@ -354,14 +807,13 @@ def known(path: Path | None = None) -> dict[tuple[str, str], dict]:
     path = path or KNOWN
     if not path.is_file():
         return {}
-    with path.open(encoding="utf-8", newline="") as f:
-        return {(r["kind"], r["name"]): {"count": int(r["count"]), "reason": r["reason"]} for r in csv.DictReader(f)}
+    return parse_known(path.read_text(encoding="utf-8"))
 
 
-def judge(findings: list[dict], rows: dict[tuple[str, str], dict]) -> list[str]:
+def judge(findings: list[dict], rows: dict[tuple[str, str], dict], partial: bool = False) -> list[str]:
     """Per finding, why it fails ("" when its row in the known list covers it exactly). A row's count is the
     number of ways the name is defined; a finding with more fails, and so does one with fewer, so that the row
-    is lowered and no slack is left for another copy."""
+    is lowered and no slack is left for another copy. `partial` (a run over some of the sources) passes fewer."""
     out = []
     for f in findings:
         row = rows.get((f["kind"], f["name"]))
@@ -370,11 +822,61 @@ def judge(findings: list[dict], rows: dict[tuple[str, str], dict]) -> list[str]:
             out.append("not in the known list")
         elif n > row["count"]:
             out.append(f"{n} now, the known list says {row['count']}")
-        elif n < row["count"]:
+        elif n < row["count"] and not partial:
             out.append(f"{n} now: lower its row's count from {row['count']} to {n}")
         else:
             out.append("")
     return out
+
+
+def stale_rows(rows: dict[tuple[str, str], dict], findings: list[dict], partial: bool = False) -> list[tuple[str, str]]:
+    """The known list's rows no finding has (none in a partial run, which may leave a row's sources out)."""
+    if partial:
+        return []
+    found = {(f["kind"], f["name"]) for f in findings}
+    return sorted(key for key in rows if key not in found)
+
+
+def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict]) -> list[str]:
+    """The known list's rows that are new or counted higher than at the base: each fails."""
+    out = []
+    for key, row in sorted(head.items()):
+        old = base.get(key)
+        if old is None:
+            out.append(f"{key[0]} {key[1]}: a new row ({row['count']}); fix the source instead")
+        elif row["count"] > old["count"]:
+            out.append(f"{key[0]} {key[1]}: count raised from {old['count']} to {row['count']}")
+    return out
+
+
+def known_at(ref: str) -> str | None:
+    """The known list's text at a git revision; None when the revision has none."""
+    r = subprocess.run(["git", "show", f"{ref}:{KNOWN_REL}"], cwd=ROOT, capture_output=True, text=True,
+                       encoding="utf-8")
+    return r.stdout if r.returncode == 0 else None
+
+
+def base_check(ref: str) -> int:
+    """--base: the working tree's known list against the merge base of `ref` and HEAD (`ref` itself when git
+    cannot find one, as in a shallow clone)."""
+    if subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], cwd=ROOT,
+                      capture_output=True).returncode != 0:
+        raise SystemExit(f"one definition --base: no commit {ref}")
+    mb = subprocess.run(["git", "merge-base", ref, "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    fork = mb.stdout.strip() if mb.returncode == 0 and mb.stdout.strip() else ref
+    base_text = known_at(fork)
+    head = known()
+    if base_text is None:
+        print(f"one definition --base: {KNOWN_REL} is new against {fork[:12]} ({len(head)} rows): nothing to compare")
+        return 0
+    base = parse_known(base_text)
+    failures = ratchet(base, head)
+    for line in failures:
+        print("RAISED     " + line)
+    lowered = sum(1 for k, r in base.items() if k not in head or head[k]["count"] < r["count"])
+    print(f"one definition --base: {len(head)} rows, {len(failures)} added or raised, {lowered} lowered or removed,"
+          f" against {fork[:12]}")
+    return 1 if failures else 0
 
 
 def rel(path: Path) -> str:
@@ -382,10 +884,10 @@ def rel(path: Path) -> str:
 
 
 def demangle_all(units: list[Unit]) -> dict[str, str]:
-    """Every mangled name the units define, demangled by llvm-cxxfilt (else c++filt). SIGNATURES needs it, so
-    a run with neither stops instead of reporting each constructor's variants as two signatures."""
+    """Every mangled name the units define or declare, demangled by llvm-cxxfilt (else c++filt). SIGNATURES
+    needs it, so a run with neither stops instead of reporting each constructor's variants as two signatures."""
     import hostenv  # noqa: E402
-    names = {n for u in units for n in (*u.strong, *u.weak, *u.functions) if n.startswith("_Z")}
+    names = {n for u in units for n in (*u.strong, *u.weak, *u.functions, *u.types) if n.startswith("_Z")}
     if not names:
         return {}
     for tool in (hostenv.cxxfilt(), "c++filt"):
@@ -399,9 +901,9 @@ def demangle_all(units: list[Unit]) -> dict[str, str]:
 
 
 def flags() -> list[str]:
-    """The port sweep's flags for x86-64 Linux, with -O0 for -O2."""
-    host = ["-O0" if f == "-O2" else f for f in port_sweep.HOST_FLAGS]
-    out = [f"--target={TARGET}", *host, *port_sweep.DIAG_FLAGS, "-ferror-limit=1"]
+    """The port sweep's flags for x86-64 Linux, with -O0 for -O2, writing LLVM IR (text) instead of an object."""
+    host = ["-O0" if f == "-O2" else f for f in port_sweep.HOST_FLAGS if f != "-c"]
+    out = [f"--target={TARGET}", *host, "-S", "-emit-llvm", *port_sweep.DIAG_FLAGS, "-ferror-limit=1"]
     out += port_sweep.stdlib_flags("project", TARGET)
     out += port_sweep.project_includes()
     if port_sweep.RUNTIME_INCLUDE.is_dir():
@@ -409,50 +911,97 @@ def flags() -> list[str]:
     return out
 
 
+# The IR to an object: code generation only, so only the target, the optimisation level and the relocation model.
+CODEGEN_FLAGS = [f"--target={TARGET}", "-O0", "-fPIC", "-c", "-w", "-Wno-override-module"]
+
+
+def compile_one(cxx: str, fl: list[str], src: Path, obj_dir: Path, time_limit: float | None) -> tuple[Path, int, str]:
+    """A source to IR (port_sweep.compile_one with the IR flags), then the IR to an object."""
+    obj = port_sweep.obj_path(src, obj_dir)
+    ll = ir_path(obj)
+    for stale in (obj, ll):
+        if stale.is_file():
+            stale.unlink()
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [cxx, *fl, rel(src), "-o", str(ll)]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT,
+                           timeout=time_limit)
+        if r.returncode != 0:
+            return src, r.returncode, r.stderr
+        r = subprocess.run([cxx, *CODEGEN_FLAGS, str(ll), "-o", str(obj)], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", cwd=ROOT, timeout=time_limit)
+    except subprocess.TimeoutExpired:
+        return src, 1, f"{rel(src)}:1: fatal error: the compiler did not finish in {time_limit:g} s"
+    except OSError as e:
+        return src, 1, f"{rel(src)}:1: fatal error: cannot run the compiler: {e}"
+    return src, r.returncode, r.stderr
+
+
+def first_error(stderr: str) -> str:
+    for line in stderr.splitlines():
+        if "error" in line:
+            return line.strip()[:200]
+    lines = [ln.strip() for ln in stderr.splitlines() if ln.strip()]
+    return lines[0][:200] if lines else "no output"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cxx", default=None, help="clang++ (default: as the port sweep, $CXX or clang++ on PATH)")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4, help="parallel compiles")
-    ap.add_argument("--objects", default=str(OBJECTS), help="object directory (default build/port/one_definition)")
+    ap.add_argument("--objects", default=None,
+                    help="object directory (default build/port/one_definition/<worktree>-<hash>)")
     ap.add_argument("--no-compile", action="store_true", help="check the objects already in --objects")
-    ap.add_argument("--only", action="append", default=[], help="regex on the source path (repeatable)")
+    ap.add_argument("--only", action="append", default=[],
+                    help="regex on the source path (repeatable); the known list's lower counts and stale rows are not"
+                         " judged")
     ap.add_argument("--json", default=None, help="write the findings here too")
-    ap.add_argument("--time-limit", type=float, default=600, help="seconds one file may compile (default 600)")
+    ap.add_argument("--time-limit", type=float, default=600, help="seconds one compile step may take (default 600)")
+    ap.add_argument("--base", default=None,
+                    help="only compare data/one_definition_known.csv with REF's: fail on a row added or raised")
     args = ap.parse_args()
 
+    if args.base:
+        return base_check(args.base)
+
+    partial = bool(args.only)
     srcs = port_sweep.sources(args.only)
-    obj_dir = Path(args.objects)
-    failed: list[str] = []
+    obj_dir = Path(args.objects) if args.objects else default_objects()
+    failed: dict[str, str] = {}
     if not args.no_compile:
         cxx = args.cxx or port_sweep.host_cxx()
         fl = flags()
         print(f"one definition: {len(srcs)} sources at -O0, target {TARGET}, {port_sweep.compiler_version(cxx)},"
-              f" {args.jobs} jobs", flush=True)
+              f" {args.jobs} jobs, objects in {obj_dir}", flush=True)
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            results = list(pool.map(lambda s: port_sweep.compile_one(cxx, fl, s, obj_dir, args.time_limit or None), srcs))
-        failed = sorted(port_sweep.rel(s) for s, code, _ in results if code != 0)
+            results = list(pool.map(lambda s: compile_one(cxx, fl, s, obj_dir, args.time_limit or None), srcs))
+        failed = {port_sweep.rel(s): first_error(err) for s, code, err in results if code != 0}
     units: list[Unit] = []
     for s in srcs:
         source = port_sweep.rel(s)
         obj = port_sweep.obj_path(s, obj_dir)
-        if source in failed or not obj.is_file():
-            if source not in failed:
-                failed.append(source)
+        if source in failed:
+            continue
+        if not obj.is_file():
+            failed[source] = f"no object at {obj}"
             continue
         units.append(read_unit(source, obj))
-    failed.sort()
     demangled = demangle_all(units)
     listed = sample_duplicates()
     left_out = set(listed)
     addresses = function_addresses()
     findings = find([u for u in units if u.source not in left_out], demangled, addresses)
-    stale = stale_samples(units, listed, demangled, addresses)
+    stale = [] if partial else stale_samples(units, listed, demangled, addresses)
 
     rows = known()
-    verdicts = judge(findings, rows)
+    verdicts = judge(findings, rows, partial)
 
-    print(f"{len(units)} objects read, {len(failed)} sources not compiled (the port sweep reports why),"
-          f" {len(left_out & {u.source for u in units})} left out as port/sample_duplicates.txt lists")
+    print(f"{len(units)} objects read, {len(failed)} sources not compiled,"
+          f" {len(left_out & {u.source for u in units})} left out as port/sample_duplicates.txt lists"
+          + ("; a partial run (--only): lower counts and stale rows not judged" if partial else ""))
+    for src, why in sorted(failed.items()):
+        print(f"NOT COMPILED {src}: {why}")
     for f, verdict in zip(findings, verdicts):
         label = f["kind"] if verdict else "known"
         print(f"{label:10s} {f['kind'] + ' ' if not verdict else ''}{f['name']}  {demangled.get(f['name'], f['name'])}"
@@ -460,29 +1009,33 @@ def main() -> int:
         if f["kind"] == "BODIES":
             for i, group in enumerate(f["groups"], 1):
                 print(f"             body {i}: " + "  ".join(group))
+        elif f["kind"] == "TYPES":
+            for t, srcs_ in f["types"].items():
+                print(f"             {t}: " + "  ".join(srcs_))
         elif f["kind"] == "SIGNATURES":
             for sym, srcs_ in f["symbols"].items():
                 print(f"             {demangled.get(sym, sym)}: " + "  ".join(srcs_))
         else:
             print("             " + "  ".join(f["sources"]))
-    found = {(f["kind"], f["name"]) for f in findings}
-    gone = sorted(key for key in rows if key not in found)
+    gone = stale_rows(rows, findings, partial)
     for kind, name in gone:
         print(f"STALE      {kind} {name}  is in {rel(KNOWN)} but defined once now: delete its row")
     for src in stale:
         print(f"STALE      {src}  is listed in port/sample_duplicates.txt but duplicates no definition: take it off the list")
     failing = [f for f, v in zip(findings, verdicts) if v]
-    counts = {k: sum(1 for f in failing if f["kind"] == k) for k in ("STRONG", "BODIES", "SIGNATURES")}
+    counts = {k: sum(1 for f in failing if f["kind"] == k) for k in KINDS}
     print("one definition: " + ", ".join(f"{k} {v}" for k, v in counts.items())
-          + f", STALE {len(stale) + len(gone)}; {len(findings) - len(failing)} known ({rel(KNOWN)})")
+          + f", STALE {len(stale) + len(gone)}, NOT COMPILED {len(failed)};"
+            f" {len(findings) - len(failing)} known ({rel(KNOWN)})")
     if args.json:
         out = Path(args.json)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"objects": len(units), "not_compiled": failed, "left_out": sorted(left_out),
+                                   "partial": partial,
                                    "findings": [dict(f, verdict=v) for f, v in zip(findings, verdicts)],
                                    "stale_samples": stale, "stale_known": [list(k) for k in gone], "counts": counts},
                                   indent=1) + "\n", encoding="utf-8")
-    return 1 if failing or stale or gone else 0
+    return 1 if failing or stale or gone or failed else 0
 
 
 if __name__ == "__main__":

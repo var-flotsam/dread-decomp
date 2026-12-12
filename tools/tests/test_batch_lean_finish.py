@@ -89,7 +89,9 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "gen_classes": (0, ""),
     "doc_sizes": (0, "| **Read before the first command** | 464 | 40,886 |\n"),
     "port_sweep": (0, "files: 10 compiled 10, failed 0\n"),
-    "one_definition": (0, "one definition: STRONG 0, BODIES 0, SIGNATURES 0, STALE 0; 24 known (data/one_definition_known.csv)\n"),
+    "one_definition": (0, "one definition: STRONG 0, BODIES 0, TYPES 0, SIGNATURES 0, STALE 0, NOT COMPILED 0;"
+                          " 24 known (data/one_definition_known.csv)\n"
+                          "one definition --base: 24 rows, 0 added or raised, 0 lowered or removed, against abc123\n"),
     "unittest": (0, "....\n------\nRan 4 tests in 0.1s\n\nOK\n"),
 }
 FORM = (0, "src/game/A.cpp:1  barrier             fn_7100000100\n")
