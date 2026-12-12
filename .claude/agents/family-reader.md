@@ -67,7 +67,7 @@ command per step, or a script file; wait for a background command's notification
      of the failed read this one follows, in this release or an earlier one), judge those first, by the same
      standard, and give `--rejudged <name>=pass` or `--rejudged <name>=fail` for every one, by the name in the
      fourth column (a line ending `(now <name>)` is the same function renamed: judge it under its name now, record
-     it under the old one). A `GONE` line is a function no longer in the family after a release change: give
+     it under the old one). A `GONE` line is a function no longer generated at all after a release change: give
      `--rejudged <name>=gone`, judging nothing. The read passes only if every one of them passes or is gone; one
      still failing makes it a failed read, even when all 20 sampled functions pass.
    - **Cause.** When anything failed, sampled or re-judged, give `--cause <path>` for each file whose text caused a

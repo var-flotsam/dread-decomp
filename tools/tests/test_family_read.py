@@ -83,12 +83,17 @@ def sampler(family, seed, count, version):
     return [(f"src/reflection/F{i}.cpp", address(i), f"C{i}::refl_Equals") for i in range(count)], 500
 
 
-def members_but(*drop: int, renamed: dict | None = None):
-    """A fake members(): the family's functions C0 to C29 (the sampler's names and addresses), without those in
-    `drop`, and with those in `renamed` (index -> new name) under another name at the same address."""
+OTHER = "reflection-other"   # another sub-family, for a function the generator moved
+
+
+def members_but(*drop: int, renamed: dict | None = None, moved: tuple = ()):
+    """A fake generated(): the family's functions C0 to C29 (the sampler's names and addresses), without those in
+    `drop` (not generated at all), with those in `renamed` (index -> new name) under another name at the same address,
+    and those in `moved` in the sub-family OTHER; and one function of OTHER of its own."""
     renamed = renamed or {}
-    return lambda family, version: [(f"src/reflection/F{i}.cpp", address(i), renamed.get(i, f"C{i}::refl_Equals"))
-                                    for i in range(30) if i not in drop]
+    return lambda version: [(f"src/reflection/F{i}.cpp", address(i), renamed.get(i, f"C{i}::refl_Equals"),
+                             OTHER if i in moved else FAM) for i in range(30) if i not in drop] + [
+        ("src/reflection/G.cpp", address(99), "G::refl_Equals", OTHER)]
 
 
 CURRENT = lambda row: ("current", "")  # noqa: E731
@@ -101,7 +106,7 @@ class Draw(unittest.TestCase):
         self.path.write_text(HEADER + "\n", encoding="utf-8")
         # record draws the sample again (its failed functions are names of it) and finds the functions to re-judge
         # among the family's: the fake ones, never check.py's cache
-        for name, fake in (("sample", sampler), ("members", members_but())):
+        for name, fake in (("sample", sampler), ("generated", members_but())):
             patcher = mock.patch.object(fr, name, fake)
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -340,13 +345,14 @@ class Draw(unittest.TestCase):
         before = self.path.read_text(encoding="utf-8")
         # neither its name nor its address is in the family, and the release is the failed read's: the cache is stale
         # or the name was never right; nothing is drawn, and the coordinator is told
-        with self.assertRaisesRegex(SystemExit, r"cannot be found to re-judge.*tell the coordinator.*C1::refl_Equals "
-                                                r"\(0x7100000010\) is in the family neither by name nor by address"):
+        with self.assertRaisesRegex(SystemExit, r"cannot be found to re-judge or resolved.*tell the coordinator.*"
+                                                r"C1::refl_Equals \(0x7100000010\) is generated neither by name in "
+                                                r"reflection-declared nor by address"):
             self.draw(git=moved, index=members_but(1))
         # the name at another address than the failed read recorded
         with self.assertRaisesRegex(SystemExit, r"C1::refl_Equals is in the family at 0x7100000020, not at "
                                                 r"0x7100000010"):
-            self.draw(git=moved, index=lambda f, v: [("F.cpp", address(2), "C1::refl_Equals")])
+            self.draw(git=moved, index=lambda v: [("F.cpp", address(2), "C1::refl_Equals", FAM)])
         self.assertEqual(self.path.read_text(encoding="utf-8"), before)
         # a row with no address for it (a file edited by hand) cannot be re-judged either
         self.path.write_text(before.replace(",0x7100000010", ","), encoding="utf-8")
@@ -388,8 +394,29 @@ class Draw(unittest.TestCase):
             fr.record(FAM, self.path, 0, "r", "", git=new, rejudged=["C1::refl_Equals=gone"])
         row = fr.record(FAM, self.path, 0, "r", "", git=new, index=members_but(1), rejudged=["C1::refl_Equals=gone"])
         self.assertEqual((row["verdict"], row["failed_functions"]), ("pass", ""))
-        self.assertIn("1 gone (in the family by neither name nor address after a release change: C1::refl_Equals)",
-                      row["notes"])
+        self.assertIn("1 gone (no longer generated after a release change: C1::refl_Equals)", row["notes"])
+
+    def test_moved_to_another_sub_family_is_not_gone(self):
+        # the coordinator's review of #1219's follow-up: a release change that moves a failed function into another
+        # sub-family has not fixed it; only an address no generated function has any more is gone
+        new = self.release_change()
+        before = self.path.read_text(encoding="utf-8")
+        for index, now in ((members_but(moved=(1,)), ""),
+                           (members_but(moved=(1,), renamed={1: "C1::refl_Renamed"}), " as C1::refl_Renamed")):
+            with self.assertRaisesRegex(SystemExit, r"cannot be found to re-judge or resolved.*tell the coordinator.*"
+                                                    r"C1::refl_Equals \(0x7100000010\) is now in the sub-family "
+                                                    rf"reflection-other{now}, not in reflection-declared: moved by the "
+                                                    r"generator, not fixed, so it is not gone"):
+                self.draw(git=new, state=self.old, index=index)
+        self.assertEqual(self.path.read_text(encoding="utf-8"), before)   # nothing drawn
+        # the same check stops record: drawn while C1 was gone, then moved into another sub-family before the record
+        self.draw(git=new, state=self.old, index=members_but(1))
+        with self.assertRaisesRegex(SystemExit, "is now in the sub-family reflection-other"):
+            fr.record(FAM, self.path, 0, "r", "", git=new, index=members_but(moved=(1,)),
+                      rejudged=["C1::refl_Equals=gone"])
+        # another sub-family's own functions resolve nothing for this one: dropped from every sub-family, it is gone
+        self.assertEqual(fr.resolve_rejudge(["C1::refl_Equals"], ["0x7100000010"], FAM, members_but(1)("2.1.0"),
+                                            True)[0][0][1], "gone")
 
     def test_a_renamed_function_is_re_judged_by_its_address(self):
         new = self.release_change()
