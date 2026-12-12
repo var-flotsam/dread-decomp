@@ -1,6 +1,7 @@
 """tools/equiv_test.py's operand phase and pcode_emu.int_compare (#1183): compares the input search did not see,
 sides placed where an input holds them at any byte offset, and the phase's gate. Synthetic words only."""
 import unittest
+import unittest.mock
 
 from tools.tests import _path  # noqa: F401
 import equiv_test
@@ -321,25 +322,157 @@ class LongerTraces(unittest.TestCase):
         self.assertEqual(oracle.tried, [{}])                      # the same input, once
         self.assertEqual(pcode_emu.MAX_TRACE, 4096)               # the limit as it was
 
-    def test_the_longer_trace_is_tried_only_after_every_input_agreed(self):
-        import inspect
-        src = inspect.getsource(equiv_test.judge)
-        first = src.index("oracle.check(")
-        again = src.index("hardened_rounds(oracle, a, WHOLE_TRACE)")
-        self.assertLess(first, again)
-        self.assertIn('if v == "pass" and not differs and WHOLE_TRACE and stats and not stats[3]', src)
+    def test_the_alias_stats_say_which_limit_cut_the_trace(self):
+        stats = (2, 1, 1, False, equiv_test.WHOLE_TRACE)
+        _, d = equiv_test.coverage_verdict(bytes(16), 0x100, [(0, {}, _Run((), ()))] * 4, "", stats)
+        self.assertIn(str(equiv_test.WHOLE_TRACE), d)
+        _, d = equiv_test.coverage_verdict(bytes(16), 0x100, [(0, {}, _Run((), ()))] * 4, "", stats[:4])
+        self.assertIn(str(pcode_emu.MAX_TRACE), d)
 
 
 class JudgeGate(unittest.TestCase):
-    def test_the_phase_runs_only_where_the_earlier_phases_left_coverage_incomplete(self):
-        # (the gate that keeps every verdict the earlier phases could reach: read from judge's text, since judge
-        # needs an object and the dump to run)
+    def test_judge_compares_its_inputs_before_any_later_phase(self):
+        # (read from the texts, since judge needs an object and the dump to run)
         import inspect
         src = inspect.getsource(equiv_test.judge)
-        gate = src.index("coverage_incomplete(oracle, a)")
-        self.assertLess(src.index("hardened_rounds(oracle, a)"), gate)
-        self.assertLess(gate, src.index("operand_rounds(oracle, a)"))
-        self.assertLess(src.index("operand_rounds(oracle, a)"), src.index("oracle.check("))
+        self.assertLess(src.index("hardened_rounds(oracle, a)"), src.index("compare_inputs("))
+        self.assertNotIn("operand_rounds", src)
+        self.assertNotIn("WHOLE_TRACE", src)
+        later = inspect.getsource(equiv_test.later_inputs)
+        self.assertLess(later.index("coverage_incomplete(oracle, a)"), later.index("operand_rounds(oracle, a)"))
+        self.assertLess(later.index("operand_rounds(oracle, a)"), later.index("compare_added("))
+        self.assertLess(later.index("compare_added("), later.index("hardened_rounds(oracle, a, WHOLE_TRACE)"))
+
+
+# --- the review of #1210: inputs added before the comparison took a `fail` away --------------------------------------
+# port_lift.Oracle.check itself, on a fake oracle: two inputs where both runs crashed alike (agreements, none ended)
+# and one the original was cut off on, which, taken again at 8x the limits, shows a difference. One more agreeing
+# input that ended without a fault stops the retry, and the `fail` with it, when it is compared together with them.
+
+CRASH, CUT, ENDS = 0, 1, 2
+
+
+class _Orig:
+    def __init__(self, seed, scale=1):
+        self.seed, self.scale = seed, scale
+        self.cut = "steps" if seed % 10 == CUT and scale == 1 else None
+        crash = seed % 10 == CRASH
+        self.events = [(("end", "fault"),)] if crash else [(("end", "return"),)]
+        self.fault = 1 if crash else None
+        self.call_log, self.noret_call, self.small_outs = [], None, None
+        self.visited, self.outcomes, self.calls = {0x100, 0x104, 0x108, 0x10c}, set(), 0
+
+
+class _Lift:
+    def __init__(self, seed, scale):
+        self.seed, self.scale, self.events = seed, scale, []
+
+    def run(self, start):
+        return None
+
+
+def _compare(mo, ml, ret):
+    if mo.cut:
+        return "skip: the original was cut off"
+    return "x0 differs" if ml.seed % 10 == CUT else ""
+
+
+class _CheckOracle:
+    A = 0x100
+
+    def __init__(self, seeds):
+        self.orig_runs = {self.A: [(s, {}, _Orig(s)) for s in seeds]}
+        self.preset_orig, self.dicts, self.retry_runs = {}, {self.A: ()}, {}
+        self.orig = type("O", (), {"sizes": {self.A: 16}, "function": staticmethod(lambda a: bytes(16))})
+        self.deadline = None
+
+    def originals(self, a):
+        return self.orig_runs[a]
+
+    def out_of_time(self, phase):
+        return False
+
+    def run_original(self, a, seed, ovr, scale=1):
+        return _Orig(seed, scale)
+
+    def machine(self, seed, inside, word, lift, preset, dictionary=(), overrides=None, track=False, addr=None,
+                guide=None, scale=1):
+        return _Lift(seed, scale)
+
+    if port_lift is not None:
+        check = port_lift.Oracle.check
+
+
+class _Lo:
+    functions = {_CheckOracle.A: (0x100, 16)}
+    unresolved: dict = {}
+    text = (0x100, 0x110)
+    guards = ()
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class LaterInputsKeepAFail(unittest.TestCase):
+    A = _CheckOracle.A
+
+    def setUp(self):
+        patch = unittest.mock.patch.object(pcode_emu, "compare", _compare)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def test_the_hazard_the_order_avoids(self):
+        # compared together, the added agreement hides the difference the retry finds
+        self.assertEqual(_CheckOracle([0, 10, 1]).check(self.A, _Lo, None, [])[0], "fail")
+        self.assertEqual(_CheckOracle([0, 10, 1, 2]).check(self.A, _Lo, None, [])[0], "pass")
+
+    def test_a_fail_stays_a_fail_when_later_inputs_agree(self):
+        oracle = _CheckOracle([0, 10, 1])
+
+        def operand_rounds(oracle_, a):   # (an operand phase that finds an input that agrees and ends)
+            oracle_.orig_runs[a].append((2, {}, _Orig(2)))
+            return 1
+        with unittest.mock.patch.object(equiv_test, "operand_rounds", operand_rounds), \
+                unittest.mock.patch.object(equiv_test, "hardened_rounds", lambda *a, **k: 0), \
+                unittest.mock.patch.object(equiv_test, "coverage_incomplete", lambda *a: True):
+            v, d = equiv_test.compare_inputs(bytes(16), oracle, self.A, _Lo, None, [], (), [], 1.0)
+        self.assertEqual(v, "fail", d)
+        self.assertEqual(len(oracle.orig_runs[self.A]), 3)    # (no later phase ran)
+
+    def test_added_inputs_are_compared_on_their_own_and_can_add_a_fail(self):
+        # earlier inputs that pass; an added cut-off input with crash agreements beside it is still taken again
+        oracle = _CheckOracle([2, 12])
+        oracle.orig_runs[self.A] += [(s, {}, _Orig(s)) for s in (0, 1)]
+        agreed: list = []
+        found = equiv_test.compare_added(oracle, self.A, _Lo, None, agreed, (), [], 2)
+        self.assertEqual(found[0], "fail")
+        self.assertEqual(len(oracle.orig_runs[self.A]), 4)    # (the list as it was)
+
+    def test_added_inputs_that_agree_join_the_agreed(self):
+        oracle = _CheckOracle([2, 12])
+        oracle.orig_runs[self.A].append((22, {}, _Orig(22)))
+        agreed: list = []
+        self.assertIsNone(equiv_test.compare_added(oracle, self.A, _Lo, None, agreed, (), [], 2))
+        self.assertEqual([s for s, _, _ in agreed], [22])
+
+    def test_mutants_run_the_inputs_the_function_s_phase_found(self):
+        oracle = _CheckOracle([2, 12, 22, 32])
+        calls = []
+
+        def operand_rounds(oracle_, a):
+            calls.append(a)
+            oracle_.orig_runs[a].append((42, {("r", 0): 7}, _Orig(42)))
+            return 1
+        equiv_test.OPERAND_INPUTS.pop(self.A, None)
+        self.addCleanup(equiv_test.OPERAND_INPUTS.pop, self.A, None)
+        with unittest.mock.patch.object(equiv_test, "operand_rounds", operand_rounds), \
+                unittest.mock.patch.object(equiv_test, "hardened_rounds", lambda *a, **k: 0), \
+                unittest.mock.patch.object(equiv_test, "coverage_incomplete", lambda *a: True):
+            for _ in range(3):   # the function, then two of its mutants
+                oracle.orig_runs[self.A] = oracle.orig_runs[self.A][:4]
+                agreed: list = []
+                equiv_test.later_inputs(oracle, self.A, _Lo, None, agreed, (), [], 1.0, "pass", "")
+                self.assertEqual([s for s, _, _ in agreed], [42])
+        self.assertEqual(calls, [self.A])                     # searched once
+        self.assertEqual(equiv_test.OPERAND_INPUTS[self.A], [(42, {("r", 0): 7})])
 
 
 if __name__ == "__main__":

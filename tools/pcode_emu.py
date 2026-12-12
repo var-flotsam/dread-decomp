@@ -950,8 +950,9 @@ class Machine:
         # byte read) of each word loaded again, or loaded after the function wrote it, once a call was made:
         # what a callee might have changed (the ("w", ...) inputs).
         self.fcompares: list[tuple[int, int, int, int]] = []
-        # (address, first side, second side, size) of the first MAX_COMPARES other integer compares (int_compare: an
-        # immediate, a shifted or extended register, ccmp and ccmn), when reads are tracked. Kept apart from
+        # (address, first side, second side, size) of the first MAX_OCOMPARES other integer compares (int_compare: an
+        # immediate, a shifted or extended register, ccmp and ccmn, subs, adds, tst and ands, and the register cbz,
+        # cbnz, tbz and tbnz test), when reads are tracked. Kept apart from
         # `compares`, which every phase of the input search reads: only equiv_test's operand phase reads these.
         # (at most OCOMPARES_PER_PC of each instruction: a loop's counter would fill the list on its own)
         self.ocompares: list[tuple[int, int, int, int]] = []

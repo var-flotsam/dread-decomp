@@ -204,8 +204,10 @@ the guard, __cxa_atexit returns 0; each is still a call event, compared. And inp
 checks clear, every one set, each one clear alone, each acquire losing the race and each guard cleared again after
 its release (guard_inputs, race_inputs), from the first runs, the runs each later phase keeps, and every sweep's
 frontier: a guard checked late in a large function, or a second time, was before seen in one state only. Since
-2026-12-11 (#1183), for a function the phases above and the hardened rounds still leave short of full coverage
-(coverage_incomplete(), on every run of the original), an operand phase (operand_rounds()): every compare a run made,
+2026-12-11 (#1183), for a function whose inputs above all agreed and whose original they still leave short of full
+coverage (coverage_incomplete(), on every run of the original), an operand phase after that comparison
+(operand_rounds(); its inputs compared on their own after it, later_inputs(); a function's mutants and a second
+judgement run the inputs it found, OPERAND_INPUTS, instead of searching again): every compare a run made,
 those Machine.compares never recorded too (an immediate, a shifted or extended register, ccmp and ccmn, the register
 a cbz or tbz tests: pcode_emu.int_compare), sets an input that holds one side's bytes, at any byte offset and in an
 argument register, a memory word, a call's result or an out-parameter word, to the other side and one past it, and a
@@ -354,16 +356,15 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            of the mutation gate needs a function whose file the tool can show holds no other code it may run
 #            (Gate.small_body(), own_file_helpers(), owner 2026-12-09). Only the rows of functions with such a static that differs, and the `behaves` rows
 #            on the small-body exception, can change: the others are carried (carried(), written by --carry).)
-#            (Not raised, 2026-12-11, #1183: the operand phase (operand_rounds()) runs only for a function whose
-#            original every earlier phase and the hardened rounds left with an instruction unrun or a branch one way
-#            (coverage_incomplete(), over every run, compared or not). Such a function could reach no `proved` cross-
-#            check pass, `tested` or `behaves` before; its earlier inputs come first in the comparison, so an earlier
-#            `fail`, a bound-only or a void-result verdict is reached as before; only a coverage `inconclusive` can
-#            change, and only by more inputs compared, never by a rule relaxed. A function that reached full
-#            coverage before runs exactly as before: no row's verdict can change but such an `inconclusive` (and a
-#            proved row's cross-check that was inconclusive on coverage). The same day, the same reasoning: a base
-#            traced again up to WHOLE_TRACE (longer_trace()) only where every input agreed and coverage_verdict would
-#            say `inconclusive` for a cut trace or for an earlier reason of its own; the earlier inputs come first.)
+#            (Not raised, 2026-12-11, #1183: the operand phase (operand_rounds()) and a cut trace traced again up to
+#            WHOLE_TRACE (longer_trace()) run only after every earlier input was compared, as before, and only when
+#            they all agreed and coverage_verdict says `inconclusive` (later_inputs()); the inputs they add are
+#            compared on their own after that (compare_added()), so they can add a `fail` and never take one away
+#            (review of #1210: compared together, an added agreement that ended without a fault stopped Oracle.check
+#            taking a cut-off input again at 8x the limits). A `fail`, a bound-only, a void-result or an emulator
+#            verdict is reached exactly as before; only a coverage `inconclusive` can change, and only by more inputs
+#            compared, never by a rule relaxed. The proved rows whose cross-check was inconclusive are worth judging
+#            again once: a cross-check may now pass, or find a contradiction.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
@@ -3253,14 +3254,15 @@ def compared(base, inside, aim=frozenset()) -> list[tuple[int, int, int, bool]]:
 
 def feeding(code: bytes, address: int) -> dict[int, list[int]]:
     """{conditional branch: the compares before it in its block} (cmp, cmn, tst, ccmp, fcmp, fccmp and the
-    like, from the block's start or the last flag-setting compare chain): what decides which way it goes."""
+    like, and subs, adds and ands, which set the flags as they keep their result, from the block's start or the
+    last flag-setting compare chain): what decides which way it goes."""
     import capstone
     cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
     out: dict[int, list[int]] = {}
     block: list[int] = []
     for i in cs.disasm(code, address):
         m = i.mnemonic
-        if m.startswith(("cmp", "cmn", "tst", "ccmp", "ccmn", "fcmp", "fccmp")):
+        if m.startswith(("cmp", "cmn", "tst", "ccmp", "ccmn", "fcmp", "fccmp")) or m in ("subs", "adds", "ands"):
             block.append(i.address)
         elif m.startswith("b.") or m in ("cbz", "cbnz", "tbz", "tbnz"):
             out[i.address] = list(block)
@@ -3332,11 +3334,13 @@ def result_variants(sides, results: list[int], fresults: list[int], outs=()) -> 
 # either way; for a switch's bounds check, to every index of the table. A side computed from an input by more than a
 # small add (`now - due` against a window, a count less one) is found by moving each input by one: where a compare
 # deciding a one-way branch moved by one with it and its other side did not, the input is set so the two meet
-# (linear_variants). The phase runs only for a function whose
-# original the earlier phases left without full coverage after the hardened rounds (judge(), coverage_incomplete()):
-# no function they covered gets an input more, so no verdict they could reach changes. Its inputs are inputs like
-# any other: compared on both versions, with their callee-write twins (hardened_rounds again), and the bar stays where
-# it was, every instruction and both ways of every branch over the inputs compared.
+# (linear_variants). The phase runs only after the earlier inputs were all compared and agreed, for a function whose
+# original they leave without full coverage (later_inputs(), coverage_incomplete()): no function they covered gets an
+# input more, and its inputs, compared on their own after the others (compare_added()), can add a `fail` but never
+# take one away. Its inputs are inputs like any other: compared on both versions, with their callee-write twins
+# (hardened_rounds again), and the bar stays where it was, every instruction and both ways of every branch over the
+# inputs compared. A function's mutants (and the function judged again after them) run the inputs the phase found
+# for it (OPERAND_INPUTS) instead of searching again: the inputs are the original's, the same for every mutant.
 
 OPERANDS = True          # (a test, or a comparison with the earlier phases alone, turns it off)
 OPERAND_ROUNDS = 4       # rounds, while one keeps a run
@@ -3504,6 +3508,99 @@ def linear_variants(before: dict, after: dict, value: int, delta: int = 1) -> li
                 if d is not None:
                     out.append((value + d * delta) & full)
     return list(dict.fromkeys(v for v in out if v != value))
+
+
+OPERAND_INPUTS: dict[int, list] = {}   # address -> [(seed, overrides)] its operand phase added (later_inputs)
+
+
+def compare_added(oracle, a: int, lo, ret, agreed: list, soft, differs: list, before: int):
+    """Compare the original's runs for `a` past its first `before` (the inputs a later phase added) on their own,
+    after the earlier ones agreed: (verdict, detail) on a `fail` or on a bound-only skip (R2-21: one such input
+    leaves the function inconclusive), else None, with the agreed runs added to `agreed`. On their own, so that they
+    can add a `fail` and never take one away: Oracle.check takes a cut-off input again at 8x the limits only when
+    no agreement among the inputs it compares ended without a fault."""
+    import pcode_emu
+    runs = oracle.originals(a)
+    if len(runs) <= before:
+        return None
+    more: list = []
+    oracle.orig_runs[a] = runs[before:]
+    try:
+        with void_compared(soft, differs):
+            v, d, _, _ = oracle.check(a, lo, ret, more)
+    finally:
+        oracle.orig_runs[a] = runs
+    if v == "fail" or (v == "inconclusive" and d.startswith(pcode_emu.BOUND_ONLY)):
+        return v, d
+    agreed.extend(more)
+    return None
+
+
+def compare_inputs(code: bytes, oracle, a: int, lo, ret, agreed: list, soft, differs: list, budget: float):
+    """judge()'s comparison: every input the oracle holds for `a` compared (Oracle.check), and then, only when
+    they all agreed and coverage alone keeps the verdict from a pass (coverage_verdict), the later phases
+    (later_inputs). (2026-12-11, #1183, review of #1210: inputs added before the comparison could take a `fail`
+    away, since Oracle.check takes cut-off inputs again at 8x the limits only when no agreement ended without a
+    fault; compared apart, after, they can add a `fail` and never take one away.)"""
+    with void_compared(soft, differs):
+        v, d, _, _ = oracle.check(a, lo, ret, agreed)
+    if v == "pass" and not differs and coverage_verdict(code, a, agreed, d, ALIAS_STATS.get(a))[0] != "pass":
+        v, d = later_inputs(oracle, a, lo, ret, agreed, soft, differs, budget, v, d)
+    return v, d
+
+
+def later_inputs(oracle, a: int, lo, ret, agreed: list, soft, differs: list, budget: float, v: str, d: str):
+    """judge(), once every earlier input was compared and agreed and coverage alone keeps the verdict from a pass:
+    the operand phase (operand_rounds, where an instruction is unrun or a branch one way; for a function judged
+    before, its mutants and a second judgement, the inputs it found then, OPERAND_INPUTS, instead of a search),
+    their callee-write and alias twins, and a base whose trace was cut traced again (longer_trace); each set of
+    added inputs compared on its own after (compare_added). Returns (verdict, detail): a `fail` or a bound-only
+    `inconclusive` the added inputs gave, else `v`, `d` as they were, with `agreed` grown. A phase that stops on
+    an exception changes nothing (the alias stats as they were): the verdict stays the one the earlier inputs
+    reached."""
+    import pcode_emu
+    import port_lift
+    saved = ALIAS_STATS.get(a)
+    try:
+        if MORE_INPUTS and OPERANDS and coverage_incomplete(oracle, a):
+            runs = oracle.originals(a)
+            before = len(runs)
+            deadline = oracle.deadline
+            oracle.deadline = port_lift._clock() + OPERAND_SHARE * budget
+            try:
+                if a in OPERAND_INPUTS:
+                    added = 0
+                    for seed, ovr in OPERAND_INPUTS[a]:
+                        try:
+                            runs.append((seed, ovr, oracle.run_original(a, seed, ovr)))
+                            added += 1
+                        except pcode_emu.Inconclusive:
+                            continue
+                else:
+                    added = operand_rounds(oracle, a)
+                    OPERAND_INPUTS[a] = [(seed, ovr) for seed, ovr, _ in runs[before:]]
+                if added:
+                    hardened_rounds(oracle, a)
+            finally:
+                oracle.deadline = deadline
+            found = compare_added(oracle, a, lo, ret, agreed, soft, differs, before)
+            if found:
+                return found
+            saved = ALIAS_STATS.get(a)
+        stats = ALIAS_STATS.get(a)
+        if WHOLE_TRACE and stats and not stats[3]:
+            before = len(oracle.originals(a))
+            if hardened_rounds(oracle, a, WHOLE_TRACE):
+                found = compare_added(oracle, a, lo, ret, agreed, soft, differs, before)
+                if found:
+                    return found
+    except Exception:  # (the emulator on an instruction or a state it does not model, in a later phase)
+        if saved is None:
+            ALIAS_STATS.pop(a, None)
+        else:
+            ALIAS_STATS[a] = saved
+        return v, d
+    return v, d
 
 
 def coverage_incomplete(oracle, a: int) -> bool:
@@ -4078,27 +4175,7 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
                     except pcode_emu.Inconclusive:
                         continue
             hardened_rounds(oracle, a)
-            if MORE_INPUTS and OPERANDS and coverage_incomplete(oracle, a):
-                # (only where no earlier phase reached full coverage: a function they covered runs as before; the
-                # phase's own time, and the deadline as it was for the comparison after it)
-                deadline = oracle.deadline
-                oracle.deadline = port_lift._clock() + OPERAND_SHARE * budget
-                try:
-                    if operand_rounds(oracle, a):
-                        hardened_rounds(oracle, a)
-                finally:
-                    oracle.deadline = deadline
-            with void_compared(soft, differs):
-                v, d, _, _ = oracle.check(a, lo, ret, agreed)
-            stats = ALIAS_STATS.get(a)
-            if v == "pass" and not differs and WHOLE_TRACE and stats and not stats[3]:
-                # Every input agreed, and only a base's trace cut at pcode_emu.MAX_TRACE stands in the way
-                # (coverage_verdict): the bases traced again, longer, the alias inputs their whole traces give run
-                # too, and every input compared again. (Nothing else reaches here: no other verdict changes.)
-                if hardened_rounds(oracle, a, WHOLE_TRACE):
-                    agreed = []
-                    with void_compared(soft, differs):
-                        v, d, _, _ = oracle.check(a, lo, ret, agreed)
+            v, d = compare_inputs(ctx.orig.function(a), oracle, a, lo, ret, agreed, soft, differs, budget)
             LAST[a] = (list(oracle.orig_runs.get(a, ())), ret)
         except Exception as e:  # the emulator on an instruction or a state it does not model
             return "inconclusive", f"emulator: {type(e).__name__}: {e}"
@@ -4254,9 +4331,12 @@ def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=
     if any(getattr(mo, "calls", 0) for mo in runs) and not any(
             pcode_emu.CLOBBER in ovr and getattr(mo, "calls", 0) for _, ovr, mo in agreed):
         return "inconclusive", "no input on which callees wrote memory was compared"
-    pointers, shapes, tried, whole = (tuple(alias) + (True,))[:4] if alias else (0, 0, 0, True)
+    stats = tuple(alias) if alias else (0, 0, 0)
+    pointers, shapes, tried = stats[:3]
+    whole = stats[3] if len(stats) > 3 else True
+    limit = stats[4] if len(stats) > 4 else pcode_emu.MAX_TRACE   # (traced again up to WHOLE_TRACE: longer_trace)
     if not whole:
-        return "inconclusive", f"a run made more than {pcode_emu.MAX_TRACE} accesses: not every way to alias is known"
+        return "inconclusive", f"a run made more than {limit} accesses: not every way to alias is known"
     if shapes:
         if tried < shapes:
             return "inconclusive", f"{shapes} ways for its pointers to alias, {tried} tried (at most {ALIAS_LIMIT})"
@@ -4401,7 +4481,8 @@ def hardened_inputs(runs: list, bases: list, calls: bool, is_global=None, limit:
     return todo, pointers, len(shapes), len(taken)
 
 
-ALIAS_STATS: dict[int, tuple] = {}  # address -> (pointers, shapes, tried, every base's trace whole) of its last rounds
+ALIAS_STATS: dict[int, tuple] = {}  # address -> (pointers, shapes, tried, every base's trace whole, the trace's
+#                                     limit) of its last rounds
 
 
 WHOLE_TRACE = 1 << 16   # distinct accesses a base run is traced to again, when its first trace was cut (judge())
@@ -4459,7 +4540,7 @@ def hardened_rounds(oracle, a: int, trace_limit: int | None = None) -> int:
         return pcode_emu.BASE <= x < image_hi and mutable(x & ~7)
     todo, pointers, shapes, tried = hardened_inputs([(s, o) for s, o, _ in kept], bases, calls, is_global)
     whole = not any(cut)
-    ALIAS_STATS[a] = (pointers, shapes, tried, whole)
+    ALIAS_STATS[a] = (pointers, shapes, tried, whole, trace_limit or pcode_emu.MAX_TRACE)
     seen = {(seed, tuple(sorted(ovr.items(), key=repr))) for seed, ovr, _ in runs}
     for seed, ovr in todo:
         key = (seed, tuple(sorted(ovr.items(), key=repr)))
@@ -5230,12 +5311,12 @@ def release(oracle, a: int) -> None:
     """Drop what judging the function at `a` left behind, once its verdict is reached: the original's runs
     (oracle.orig_runs, LAST: emulator machines with their memory, the bulk of it), the long runs judge() took
     again (oracle.retry_runs), its dictionary, and the inputs and notes its mutants left (EXTRA, EQUIVALENT,
-    ALIAS_STATS). Nothing else reads them for another function, so a verdict does not change; without this a run
+    ALIAS_STATS, OPERAND_INPUTS). Nothing else reads them for another function, so a verdict does not change; without this a run
     over a long list held every function's runs to the end (2026-12-03: 14 to 17 GB over a few hundred drafts)."""
     oracle.orig_runs.pop(a, None)
     oracle.retry_runs.clear()
     oracle.dicts.pop(a, None)
-    for table in (LAST, EXTRA, EQUIVALENT, ALIAS_STATS):
+    for table in (LAST, EXTRA, EQUIVALENT, ALIAS_STATS, OPERAND_INPUTS):
         table.pop(a, None)
 
 
