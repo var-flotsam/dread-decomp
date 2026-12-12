@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+namespace engine::render::anim { class SkeletalAnimTreeControl; }
+
 namespace animtree {
 class CAnimTreeControl : public animtree::CAnimTreeElement {
 public:
@@ -28,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimTreeControl() override;
-    void* blend_control;  // 0x28: Pointee's class not known yet: the engine animation object whose weight (its +0x8) the control drives, of a class with no reflection or RTTI (the name is inferred)
+    engine::render::anim::SkeletalAnimTreeControl* blend_control;  // 0x28: the control of the engine's skeletal animation tree whose weight (its +0x8) this control drives (the name is inferred, and so is its class's: the class has no reflection, RTTI or string, and the objects are kept in the control list of the tree's engine::render::anim::CSkeletalAnimTree)
     f32 blend_in_time;  // 0x30: how long the control takes to blend in (the name is inferred, after CBoneControlDef's fBlendInTime)
     f32 blend_out_time;  // 0x34: how long the control takes to blend out (the name is inferred, after CBoneControlDef's fBlendOutTime)
     u32 blend_direction;  // 0x38: 0 while the control blends in, 1 while it blends out; unset in the original until the first blend starts (the name is inferred)

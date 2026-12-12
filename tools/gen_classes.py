@@ -27,7 +27,9 @@ tables that this merges in (a header is never edited by hand), and a third file 
       (`field_0x50`) when none is known (the rules for names are CLAUDE.md's), `note` a comment written
       after it (above it when it starts "Documented unknown": data/documented_unknowns.csv). A member whose
       type spells void* starts its note "Untyped by design" (an erasure a developer would write) or "Pointee's
-      class not known yet" (tools/refl_families.py reads these; UNTYPED_BY_DESIGN). A row at a reflected member's offset, with its name, adds only `init`: the member's
+      class not known yet" (tools/refl_families.py reads these; UNTYPED_BY_DESIGN), and the second kind's note goes
+      above it too, where a `pointee` row of data/documented_unknowns.csv is checked against it. A row at a
+      reflected member's offset, with its name, adds only `init`: the member's
       default initializer, as the class's constructor sets it. `source` says where the knowledge comes
       from (the matched function that uses it, RTTI, a string).
   data/class_methods.csv  class,kind,declaration,address,definition,source
@@ -186,7 +188,8 @@ DOCUMENTED_UNKNOWN = "documented unknown"
 # of untyped pointer it is, by starting the note with one of these (any case): an erasure by design, where a
 # developer would write void* (a callback's context, one of several unrelated kinds chosen by another member), or
 # a pointer whose pointee's class the binary does not name yet. tools/refl_families.py reads the second kind
-# (untyped_pointees()) to keep the functions whose classes hold one out of reflection-declared.
+# (untyped_pointees()) to keep the functions whose classes hold one out of reflection-declared, unless the member has
+# a `pointee` row in data/documented_unknowns.csv (a recorded unknown pointee; owner, 2026-12-11).
 UNTYPED_BY_DESIGN = "untyped by design"
 POINTEE_UNKNOWN = "pointee's class not known yet"
 VOID_POINTER = re.compile(r"\bvoid\s*\*")
@@ -524,9 +527,10 @@ def layout(name: str, types: dict[str, dict], fields: dict,
         if m.offset > align_up(at, malign):
             body.append(pad(at, m.offset - at))
         init = f" = {m.init}" if m.init else ""
-        if m.note.lower().startswith(DOCUMENTED_UNKNOWN):
-            # A documented unknown (data/documented_unknowns.csv): its note goes directly above it, where
-            # tools/documented_unknowns.py --check looks for the mark.
+        if m.note.lower().startswith(DOCUMENTED_UNKNOWN) or untyped_kind(m.note) == POINTEE_UNKNOWN:
+            # A documented unknown, or a pointer whose pointee's class is not known yet (data/documented_unknowns.csv,
+            # kinds `name` and `pointee`): its note goes directly above it, where tools/documented_unknowns.py
+            # --check looks for the mark.
             body.append(f"    // {m.note}")
             note = ""
         else:
