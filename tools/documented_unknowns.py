@@ -27,6 +27,14 @@ override of a listed slot that the rule ties in a derived class when the comment
 whole-binary search for the member's readers and writers, and deleted when a source for a name turns up
 (CLAUDE.md, "Names").
 
+A row of kind `pointee` (owner, 2026-12-11: "recorded unknown pointees count as readable") records instead a pointer
+member whose pointee's class nothing in the binary names, after a whole-binary search for the objects stored in it,
+recorded in the pull request that adds the row. `--check` holds it to its header (the class declares the member
+directly, its type spells `void*`, and the comment directly above it says "Pointee's class not known yet") and to no
+`uses`; it ties no name, so the passes about the tree and the uses read the `name` rows only. tools/refl_families.py
+counts a function whose class reach holds such members as reflection-declared once each has its row. The row is
+deleted when the pointee gets a class: typed, the member is no longer `void*`, and `--check` fails the row.
+
 Usage: python tools/documented_unknowns.py            # the rows
        python tools/documented_unknowns.py --check    # the table against the source (CI)
 """
@@ -56,7 +64,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"data/documented_unknowns.csv: {len(rows)} row(s), each agreeing with the source")
         return 0
     for r in rows:
-        print(f"{r['class']}::{r['member']}  ({r['header']}, {r['date']})\n    {r['evidence']}")
+        what = "  pointee's class not known" if du.kind(r) == "pointee" else ""
+        print(f"{r['class']}::{r['member']}{what}  ({r['header']}, {r['date']})\n    {r['evidence']}")
         if (r.get("uses") or "").strip():
             print(f"    uses through a variable, checked: {', '.join(r['uses'].split())}")
     return 0

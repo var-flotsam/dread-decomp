@@ -4,22 +4,33 @@ The owner's decision (2026-12-05, "yes to the documented unknown tier"): a membe
 comment recording the exhaustive search, counts as clean for the read, and is reported as its own figure, the
 way inferred names are. The mechanics below are the coordinator's design (docs/reference.md, "Decisions made").
 
-A row names one data member or virtual slot of one class whose placeholder name stays in the source because a
-whole-binary search for its readers and writers found nothing that says what it means. Columns:
+A row names one data member or virtual slot of one class. A row of kind `name` is a member whose placeholder name
+stays in the source because a whole-binary search for its readers and writers found nothing that says what it
+means. A row of kind `pointee` (owner, 2026-12-11: "recorded unknown pointees count as readable") is a pointer
+member, its own name known or not, whose pointee's class nothing names: a whole-binary search for the objects stored
+in it found no RTTI, reflection or other source for their class. Columns:
 
   class     the class, qualified as the header declares it (base::reflection::CVariable)
-  member    the member's or slot's neutral placeholder name as the source spells it: `field_0x..`, `unk_0x..`,
-            `vf_0x..` or `vf_<n>`. Never a function's own name in the function list (`fn_<addr>`), a class or
-            type name (`Unk...`), a global (`g_unk_...`) or a `pad_` array: padding nothing describes stays a
-            placeholder.
+  member    kind `name`: the member's or slot's neutral placeholder name as the source spells it: `field_0x..`,
+            `unk_0x..`, `vf_0x..` or `vf_<n>`. Never a function's own name in the function list (`fn_<addr>`), a
+            class or type name (`Unk...`), a global (`g_unk_...`) or a `pad_` array: padding nothing describes
+            stays a placeholder. Kind `pointee`: the data member's name as the source spells it.
+  kind      `name` or `pointee` (KINDS)
   header    the header under include/ that declares the class
   date      the day the row was added (YYYY-MM-DD)
-  evidence  one sentence in words: who writes it, who reads it, what search was done
+  evidence  one sentence in words: who writes it, who reads it, what search was done (for a pointee: what is
+            stored in it, and what was searched for the class of those objects)
   uses      the files (repository-relative, separated by spaces) where a use through a variable is tied to the
-            member, each checked by a person (the variable rule below); empty for none
+            member, each checked by a person (the variable rule below); empty for none, and always empty for a
+            `pointee` row, which ties no name
 
-The member's declaration carries a comment directly above it that says "Documented unknown". A row is deleted
-when a source for a name turns up (CLAUDE.md, "Names"). tools/documented_unknowns.py --check holds the table to
+The member's declaration carries a comment directly above it that says "Documented unknown" (kind `name`) or
+"Pointee's class not known yet" (kind `pointee`, with a `void*` in the member's type: tools/gen_classes.py writes
+that note above the member). A `pointee` row does not make a name readable: only the rule that counts reflection
+functions reads it (tools/refl_families.py, reflection-untyped-pointee), and the name ties below are of `name` rows
+alone. A row is deleted when a source for a name, or for the pointee's class, turns up (CLAUDE.md, "Names"): a
+pointee typed in data/class_members.csv is no longer `void*`, and --check then fails its row.
+tools/documented_unknowns.py --check holds the table to
 the source, holds the tree to one type of each listed class's name (tree_problems), pins the uses through a
 variable to the files the rows list (uses_problems) and holds each tied override to its comment
 (override_problems).
@@ -99,7 +110,11 @@ from pathlib import Path
 from dread.paths import DATA, ROOT
 
 PATH = DATA / "documented_unknowns.csv"
-COLUMNS = ["class", "member", "header", "date", "evidence", "uses"]
+COLUMNS = ["class", "member", "kind", "header", "date", "evidence", "uses"]
+KINDS = ("name", "pointee")   # a member whose name is unknown; a pointer member whose pointee's class is unknown
+POINTEE_MARK = "pointee's class not known yet"   # the comment directly above a `pointee` row's member says this
+IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
+VOID_POINTER = re.compile(r"\bvoid\s*\*")   # tools/gen_classes.py's: a member type that spells void*
 ANONYMOUS = "(anonymous)"   # an anonymous namespace's level in a qualified name
 # The neutral placeholder forms a data member or a virtual slot may keep (tools/progress.py's PLACEHOLDER, member
 # forms only): field_0x.., unk_0x.., vf_0x.., vf_<n>.
@@ -156,20 +171,40 @@ def short(cls: str) -> str:
     return cls.rsplit("::", 1)[-1].strip()
 
 
+def kind(row: dict) -> str:
+    """A row's kind (KINDS), `name` when the column is empty or absent."""
+    return (row.get("kind") or "").strip() or "name"
+
+
+def name_rows(rows: list[dict]) -> list[dict]:
+    """The rows of kind `name`: the ones whose member's placeholder name the rules below tie to its class."""
+    return [r for r in rows if kind(r) == "name"]
+
+
 def index(rows: list[dict]) -> dict[str, frozenset[str]]:
-    """{qualified class: its listed members}."""
+    """{qualified class: its listed members}, of the rows of kind `name` (a `pointee` row ties no name)."""
     out: dict[str, set[str]] = {}
-    for r in rows:
+    for r in name_rows(rows):
         c, m = (r.get("class") or "").strip().lstrip(":"), (r.get("member") or "").strip()
         if c and m:
             out.setdefault(c, set()).add(m)
     return {c: frozenset(ms) for c, ms in out.items()}
 
 
-def uses_index(rows: list[dict]) -> dict[tuple[str, str], frozenset[str]]:
-    """{(qualified class, member): the files its `uses` column acknowledges}."""
-    out: dict[tuple[str, str], set[str]] = {}
+def pointee_index(rows: list[dict]) -> dict[str, frozenset[str]]:
+    """{qualified class: its members whose pointee's class is a recorded unknown}, of the rows of kind `pointee`."""
+    out: dict[str, set[str]] = {}
     for r in rows:
+        c, m = (r.get("class") or "").strip().lstrip(":"), (r.get("member") or "").strip()
+        if kind(r) == "pointee" and c and m:
+            out.setdefault(c, set()).add(m)
+    return {c: frozenset(ms) for c, ms in out.items()}
+
+
+def uses_index(rows: list[dict]) -> dict[tuple[str, str], frozenset[str]]:
+    """{(qualified class, member): the files its `uses` column acknowledges}, of the rows of kind `name`."""
+    out: dict[tuple[str, str], set[str]] = {}
+    for r in name_rows(rows):
         c, m = (r.get("class") or "").strip().lstrip(":"), (r.get("member") or "").strip()
         if c and m:
             out.setdefault((c, m), set()).update((r.get("uses") or "").split())
@@ -178,6 +213,7 @@ def uses_index(rows: list[dict]) -> dict[tuple[str, str], frozenset[str]]:
 
 _DEFAULT: dict[str, frozenset[str]] | None = None
 _DEFAULT_USES: dict[tuple[str, str], frozenset[str]] | None = None
+_DEFAULT_POINTEES: dict[str, frozenset[str]] | None = None
 
 
 def default() -> dict[str, frozenset[str]]:
@@ -186,6 +222,14 @@ def default() -> dict[str, frozenset[str]]:
     if _DEFAULT is None:
         _DEFAULT = index(read())
     return _DEFAULT
+
+
+def default_pointees() -> dict[str, frozenset[str]]:
+    """The pointee index of data/documented_unknowns.csv, read once."""
+    global _DEFAULT_POINTEES
+    if _DEFAULT_POINTEES is None:
+        _DEFAULT_POINTEES = pointee_index(read())
+    return _DEFAULT_POINTEES
 
 
 def default_uses() -> dict[tuple[str, str], frozenset[str]]:
@@ -1056,36 +1100,44 @@ def row_problems(rows: list[dict]) -> list[str]:
         if set(r) != set(COLUMNS) or any(r[k] is None for k in COLUMNS):
             out.append(f"{where}: columns must be {','.join(COLUMNS)}")
             continue
-        c, m, h, d, e, u = (r[k].strip() for k in COLUMNS)
+        c, m, k, h, d, e, u = (r[col].strip() for col in COLUMNS)
         for f in u.split():
             if not USE_PATH.fullmatch(f):
                 out.append(f"{where}: use {f!r} is not a source file under src/, include/, drafts/ or lib/")
         if not CLASS.fullmatch(c):
             out.append(f"{where}: class {c!r} is not a (qualified) class name")
-        if not MEMBER.fullmatch(m):
+        if k not in KINDS:
+            out.append(f"{where}: kind {k!r} is not one of {', '.join(KINDS)}")
+        elif k == "name" and not MEMBER.fullmatch(m):
             out.append(f"{where}: member {m!r} is not a neutral member or slot placeholder (field_0x.., unk_0x.., "
                        "vf_0x.., vf_<n>); a function's own name, a type, a global or a pad_ array is never listed")
+        elif k == "pointee":
+            if not IDENTIFIER.fullmatch(m) or SLOT.fullmatch(m):
+                out.append(f"{where}: member {m!r} is not a data member's name (a `pointee` row is a pointer member)")
+            if u:
+                out.append(f"{where}: a `pointee` row ties no name, so it lists no uses")
         if not (h.startswith("include/") and h.endswith(".h")):
             out.append(f"{where}: header {h!r} is not a header under include/")
         if not DATE.fullmatch(d):
             out.append(f"{where}: date {d!r} is not YYYY-MM-DD")
         if len(e.split()) < 5:
             out.append(f"{where}: the evidence is empty or not a sentence (who writes, who reads, what search)")
-        if (c, m) in seen:
+        if (c, m, k) in seen:
             out.append(f"{where}: {c}::{m} is listed twice")
-        seen.add((c, m))
+        seen.add((c, m, k))
     return out
 
 
 def source_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
     """What the source contradicts: the header is missing; it does not define the class's block inside the
     listed namespaces; the block does not declare the member directly under that name; or the comment directly
-    above the declaration does not say "Documented unknown"."""
+    above the declaration does not say "Documented unknown" (kind `name`) or "Pointee's class not known yet" (kind
+    `pointee`, whose member's type must also spell `void*`)."""
     out = []
     for i, r in enumerate(rows, 2):
         where = f"data/documented_unknowns.csv:{i}"
         c, m, h = ((r.get(k) or "").strip() for k in ("class", "member", "header"))
-        if not (c and m and h):
+        if not (c and m and h) or kind(r) not in KINDS:
             continue
         path = root / h
         if not path.is_file():
@@ -1116,7 +1168,14 @@ def source_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
         while j >= 0 and raw[j].strip().startswith("//") and not lines[j].strip():
             above.append(raw[j])
             j -= 1
-        if MARK not in " ".join(above).lower():
+        if kind(r) == "pointee":
+            if not VOID_POINTER.search(code[_statement_start(code, decl.start()):decl.start()]):
+                out.append(f"{where}: {c}::{m} in {h} is not an untyped pointer (no void* in its type): its pointee "
+                           "has a class now, so delete the row")
+            if POINTEE_MARK not in " ".join(above).lower():
+                out.append(f"{where}: the comment directly above {c}::{m} in {h} does not say \"Pointee's class not "
+                           "known yet\"")
+        elif MARK not in " ".join(above).lower():
             out.append(f"{where}: the comment directly above {c}::{m} in {h} does not say \"Documented unknown\"")
     return out
 
@@ -1420,10 +1479,12 @@ def uses_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = 
 
 
 def problems(rows: list[dict] | None = None, root: Path = ROOT) -> list[str]:
-    """Every problem of the table: on its own, against its header, against the tree and its pinned uses."""
+    """Every problem of the table: on its own, against its header, against the tree and its pinned uses. The passes
+    about the tree and the uses hold the name ties, so they read the rows of kind `name` only."""
     rows = read() if rows is None else rows
     tree = Hierarchy(root)   # one index of the tree for the three passes that read it
-    return (row_problems(rows) + source_problems(rows, root) + tree_problems(rows, root, tree)
-            + uses_problems(rows, root, tree) + override_problems(rows, root, tree)
-            + undecided_problems(rows, root, tree) + qualified_problems(rows, root, tree)
-            + define_problems(rows, root))
+    tied = name_rows(rows)
+    return (row_problems(rows) + source_problems(rows, root) + tree_problems(tied, root, tree)
+            + uses_problems(tied, root, tree) + override_problems(tied, root, tree)
+            + undecided_problems(tied, root, tree) + qualified_problems(tied, root, tree)
+            + define_problems(tied, root))

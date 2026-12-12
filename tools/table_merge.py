@@ -85,7 +85,7 @@ KEYS: list[tuple[str, int, Callable[[tuple], tuple] | None]] = [
     ("data/inline_statics.csv", 1, rank),          # symbol
     ("data/class_members.csv", 2, None),           # class, offset
     ("data/class_member_types.csv", 1, None),      # spelling
-    ("data/documented_unknowns.csv", 2, None),     # class, member
+    ("data/documented_unknowns.csv", 3, None),     # class, member, kind
     ("data/reloc_ceiling.csv", 2, ceiling_rank),   # scope, kind
 ]
 OURS, SEP, THEIRS = "<<<<<<< ours\n", "=======\n", ">>>>>>> theirs\n"

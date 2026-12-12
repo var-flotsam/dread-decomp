@@ -28,7 +28,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimTreeControl() override;
-    void* blend_control;  // 0x28: Pointee's class not known yet: the engine animation object whose weight (its +0x8) the control drives, of a class with no reflection or RTTI (the name is inferred)
+    // Pointee's class not known yet: the engine animation object whose weight (its +0x8) the control drives, of a class with no reflection or RTTI (the name is inferred)
+    void* blend_control;  // 0x28
     f32 blend_in_time;  // 0x30: how long the control takes to blend in (the name is inferred, after CBoneControlDef's fBlendInTime)
     f32 blend_out_time;  // 0x34: how long the control takes to blend out (the name is inferred, after CBoneControlDef's fBlendOutTime)
     u32 blend_direction;  // 0x38: 0 while the control blends in, 1 while it blends out; unset in the original until the first blend starts (the name is inferred)

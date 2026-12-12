@@ -16,6 +16,7 @@
 
 namespace GUI { class CDisplayObject; }
 namespace GUI { class CDisplayObjectDef; }
+namespace base::spatial { class CPolygon2D; }
 
 namespace GUI {
 class CDisplayObject : public CGameObject {
@@ -36,19 +37,23 @@ public:
     base::global::CStrId sSkinName;  // 0x18: the reflected property sSkinName's storage (the name is the property's)
     base::global::CStrId skin_state_name;  // 0x20: the name of the skin state playing, empty when none (the name is inferred)
     GUI::CDisplayObjectDef* def = nullptr;  // 0x28: the object's definition in its skin (the name is inferred)
-    void* state_player = nullptr;  // 0x30: Pointee's class not known yet: the player of the skin state named by skin_state_name (the name is inferred)
+    // Pointee's class not known yet: the player of the skin state named by skin_state_name (the name is inferred)
+    void* state_player = nullptr;  // 0x30
     GUI::DisplayState derived_state;  // 0x38: the display state composed with the parent's (the name is inferred)
     GUI::DisplayState local_state;  // 0x78: the object's own display state (the name is inferred)
-    base::global::CRntDictionary<u32, void*> event_handlers;  // 0xb8: Pointee's class not known yet: the Lua event handlers by event kind, each a pointer to a list of handlers whose class has no name (the name is inferred)
-    base::FixedVector<void*, 3> effects;  // 0x100: Pointee's class not known yet: objects the display object owns and updates each step (the blink and fade effects among them), whose base class has no name (the name is inferred)
+    // Pointee's class not known yet: the Lua event handlers by event kind, each a pointer to a list of handlers whose class has no name (the name is inferred)
+    base::global::CRntDictionary<u32, void*> event_handlers;  // 0xb8
+    // Pointee's class not known yet: objects the display object owns and updates each step (the blink and fade effects among them), whose base class has no name (the name is inferred)
+    base::FixedVector<void*, 3> effects;  // 0x100
     GUI::CDisplayObject* parent = nullptr;  // 0x120: the container the object is a child of, a GUI::CDisplayObjectContainer, declared through its base (data/class_member_types.csv says why) (the name is inferred)
-    void* state_object = nullptr;  // 0x128: Pointee's class not known yet: the object the State property's name comes from (the name is inferred)
+    // Pointee's class not known yet: the object the State property's name comes from (the name is inferred)
+    void* state_object = nullptr;  // 0x128
     base::global::CStrId sID;  // 0x130: the reflected property sID's storage (the name is the property's)
     s32 FocusIdx;  // 0x138: the reflected property FocusIdx's storage (the name is the property's); the constructor leaves it unset
     s32 sort_key = 0;  // 0x13c: the place the object was given in the drawing order (the name is inferred)
     s32 sort_key_override;  // 0x140: the drawing order the object was given in place of sort_key, INT32_MAX when none (the name is inferred, after the reflected function SetSortKeyOverride); the constructor leaves it unset
     u32 change_flags = 0xffffffffu;  // 0x144: what changed since the derived state was last composed, a bit per kind (the name is inferred)
-    void* clickable_area_shape = nullptr;  // 0x148: Pointee's class not known yet: the shape the object is clicked in, when it has one (the name is inferred)
+    base::spatial::CPolygon2D* clickable_area_shape = nullptr;  // 0x148: the shape the object is clicked in, when it has one (the name is inferred; its class is the value type of GUI::CGUIManager::ShapeContainer's reflected mapShapes)
     base::global::CRntString ClickableAreaShapeID;  // 0x150: the reflected property ClickableAreaShapeID's storage, as text (the name is the property's)
     bool initialized = false;  // 0x180: whether Init has run and Release has not (the name is inferred)
     bool Focusable = false;  // 0x181: the reflected property Focusable's storage (the name is the property's)

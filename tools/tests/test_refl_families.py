@@ -686,9 +686,33 @@ class UntypedPointee(unittest.TestCase):
         import gen_classes
         return self.PARENTS, gen_classes.untyped_pointees(gen_classes.extra_from_rows(self.ROWS, []))
 
-    def held(self, cls):
-        with mock.patch.object(rf, "class_data", self.data):
-            return rf.untyped_in_reach(cls)
+    def held(self, cls, recorded=None, kind=False):
+        with mock.patch.object(rf, "class_data", self.data), \
+                mock.patch.object(rf, "recorded_pointees", lambda: recorded or {}):
+            return rf.untyped_in_reach(cls, recorded=kind)
+
+    def test_a_recorded_pointee_does_not_count_and_an_unrecorded_one_still_does(self):
+        rows = {"game::CHolder": frozenset({"thing"})}
+        self.assertEqual(self.held("game::CDerived", rows), [])
+        self.assertEqual(self.held("game::CDerived", rows, kind=True), ["game::CHolder::thing"])
+        self.assertEqual(self.held("game::CHost::CTunableHost", rows), ["game::CHost::things"])   # no row
+        self.assertEqual(self.held("game::CHolder", {"game::CHost": frozenset({"thing"})}),   # another class's row
+                         ["game::CHolder::thing"])
+
+    def test_classify_with_and_without_a_row(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = tree(Path(d))
+            headers = rf.Headers(Path(d))
+            with mock.patch.object(rf, "class_data", lambda: ({"CGood": "CPlain"}, {"CPlain": ["target"]})):
+                with mock.patch.object(rf, "recorded_pointees", lambda: {"CPlain": frozenset({"target"})}):
+                    documented: list = []
+                    recorded = rf.classify(SOURCE, "CGood::refl_Equals", src, headers, documented=documented)
+                with mock.patch.object(rf, "recorded_pointees", lambda: {"CPlain": frozenset({"other"})}):
+                    unrecorded = rf.classify(SOURCE, "CGood::refl_Equals", src, headers)
+        self.assertEqual(recorded, ("reflection-declared", []))
+        self.assertIn((0, "CPlain::target (pointee)", "its class reach"), documented)
+        self.assertEqual(unrecorded, ("reflection-untyped-pointee",
+                                      ["CPlain::target: the pointee's class is not known yet"]))
 
     def test_the_generator_s_rows_give_the_unknown_kind_only(self):
         self.assertEqual(self.data()[1], {"game::CHolder": ["thing"], "game::CHost": ["things"]})

@@ -328,8 +328,8 @@ class OverrideChains(unittest.TestCase):
         self.assertEqual(self.ties(tied, files), ["base::IAllocator::vf_0x60"])
 
 
-ROW = {"class": "ns::CVar", "member": "field_0xa9", "header": "include/ns/CVar.h", "date": "2026-12-05",
-       "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
+ROW = {"class": "ns::CVar", "member": "field_0xa9", "kind": "name", "header": "include/ns/CVar.h",
+       "date": "2026-12-05", "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
 
 
 class Rows(unittest.TestCase):
@@ -420,6 +420,58 @@ class Source(unittest.TestCase):
         self.assertIn("does not say", self.check(text)[0])
 
 
+POINTEE = dict(ROW, member="handlers", kind="pointee",
+               evidence="Stored only by one maker whose table has no typeinfo and no reflection.")
+POINTEE_HEADER = HEADER.replace(
+    "    bool inherited;\n",
+    "    bool inherited;\n"
+    "    // Pointee's class not known yet: the handlers (the name is inferred)\n"
+    "    base::FixedVector<void*, 3> handlers;\n")
+
+
+class Pointees(unittest.TestCase):
+    """Kind `pointee` (owner, 2026-12-11: recorded unknown pointees count as readable): a pointer member whose
+    pointee's class is not known, held to its header but tying no name."""
+
+    def check(self, header: str, **row) -> list[str]:
+        with tree(header) as d:
+            return du.problems([dict(POINTEE, **row)], Path(d))
+
+    def test_a_good_row(self):
+        self.assertEqual(du.row_problems([POINTEE]), [])
+        self.assertEqual(self.check(POINTEE_HEADER), [])
+        self.assertEqual(du.pointee_index([POINTEE, ROW]), {"ns::CVar": frozenset({"handlers"})})
+        self.assertEqual(du.index([POINTEE, ROW]), {"ns::CVar": frozenset({"field_0xa9"})})   # ties no name
+        self.assertEqual(du.uses_index([POINTEE]), {})
+
+    def test_the_kind_column(self):
+        self.assertIn("kind", du.row_problems([dict(ROW, kind="type")])[0])
+        self.assertIn("columns", du.row_problems([{k: v for k, v in ROW.items() if k != "kind"}])[0])
+        # the same member may be both: its name and its pointee's class unknown
+        self.assertEqual(du.row_problems([ROW, dict(ROW, kind="pointee")]), [])
+
+    def test_a_pointee_row_is_a_data_member_with_no_uses(self):
+        self.assertIn("not a data member", du.row_problems([dict(POINTEE, member="vf_0x20")])[0])
+        self.assertIn("not a data member", du.row_problems([dict(POINTEE, member="a::b")])[0])
+        self.assertIn("lists no uses", du.row_problems([dict(POINTEE, uses="src/a.cpp")])[0])
+
+    def test_the_comment_must_say_so(self):
+        text = POINTEE_HEADER.replace("    // Pointee's class not known yet: the handlers (the name is inferred)\n", "")
+        self.assertIn("does not say \"Pointee's class not known yet\"", self.check(text)[0])
+        # a documented-unknown comment is the other kind's
+        text = POINTEE_HEADER.replace("Pointee's class not known yet", "Documented unknown")
+        self.assertIn("does not say \"Pointee's class not known yet\"", self.check(text)[0])
+
+    def test_a_typed_member_fails_the_row(self):
+        text = POINTEE_HEADER.replace("base::FixedVector<void*, 3>", "base::FixedVector<CHandler*, 3>")
+        got = self.check(text)
+        self.assertEqual(len(got), 1, got)
+        self.assertIn("not an untyped pointer", got[0])
+
+    def test_the_member_was_renamed(self):
+        self.assertIn("declares no member", self.check(POINTEE_HEADER, member="others")[0])
+
+
 class Tree(unittest.TestCase):
     """The tree holds one type of each listed class's name (finding 3)."""
 
@@ -462,7 +514,7 @@ class QualifiedNames(unittest.TestCase):
     NESTED = "struct CCutSceneDef {\n    struct CActorDef { bool field_0x68; };\n    void h(CActorDef* a);\n};\n"
     GENERATED = "namespace CCutSceneDef { class CActorDef; }\n"
     HEADER = "include/reflected/CActorDef.h"
-    ROW = {"class": "CActorDef", "member": "field_0x68", "header": HEADER, "date": "2026-12-08",
+    ROW = {"class": "CActorDef", "member": "field_0x68", "kind": "name", "header": HEADER, "date": "2026-12-08",
            "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
 
     def ties(self, code: str, table=None, files: dict[str, str] | None = None) -> list[str]:
