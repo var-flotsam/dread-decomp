@@ -70,7 +70,13 @@ another object, a generated one) is compared across the tree instead (owner, 202
 #1188): when every definition of that linker name in src/ maps to one address and matches with no wrong relocation
 (instance_definitions; a definition whose own instance calls are wrong is left out, verify_instances), the
 original's branch target must be that address (kind `instance`; another address is a RELOC line of that kind);
-otherwise the call stays unchecked, of class template-call. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+otherwise the call stays unchecked, of class template-call. A function-local static registered for destruction at
+exit (owner, 2026-12-10: no ceiling class; issue #1174) is verified too (tools/dread/exit_registrations.py traces each
+call to __cxa_atexit back to the destructor in x0 and the static in x1; exit_registrations_of, with_destructors,
+with_registrations): when the call is checked, the destructor resolves to the original's (by its name, or else by its
+own matched definition in the tree, as an instance is; another address is a RELOC line of kind `destructor`), and the
+static and its guard pass the per-site checks of 2026-12-08 with one user as their only shortcoming, their references
+count as checked (kind `registered`); otherwise they stay unchecked. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).
@@ -169,8 +175,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
-from dread import (asm_labels, check_orphans, functions, inline_statics, reloc_ceiling, runlock,  # noqa: E402
-                   runtime_symbols, special_copies, vtable_addresses)
+from dread import (asm_labels, check_orphans, exit_registrations, functions, inline_statics,  # noqa: E402
+                   reloc_ceiling, runlock, runtime_symbols, special_copies, vtable_addresses)
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -605,10 +611,129 @@ def verify_instances(entries: list[tuple[Path, dict]], skip: list[Path]) -> dict
         instances = instance_definitions(entries, skip, excluded)
         wrong = {e["symbol"] for _src, e in entries if e["matching"] and any(
             sym in instances and instances[sym] + addend != actual
-            for _off, sym, _use, addend, actual, _name in e.get("calls", []))}
+            for _off, sym, _use, addend, actual, _name in e.get("calls", []) + e.get("dtors", []))}
         if wrong <= excluded:
             return instances
         excluded |= wrong
+
+
+def exit_registrations_of(res: asmdiff.FunctionResult, rep: asmdiff.RelocReport, original: asmdiff.Original,
+                          targets, full_names: dict[str, str]) -> tuple[list[list], list[list]]:
+    """(registrations, destructors) of a matching function (`rep`, its relocation report) for with_registrations:
+    each call to the exit-registration function (tools/dread/exit_registrations.py) as `[call offset, the call is
+    checked, the static (x1) or None, the destructor (x0) or None, the destructor's offset, its state, why]`, the state
+    `checked` (its name resolves and the original's target agrees), `wrong` (it resolves elsewhere: a mismatch
+    already), `unresolved` (verified across the tree in run(), with_destructors) or None (no destructor traced);
+    and, for each unresolved destructor, `[offset, symbol, use, addend, the original's target, name]` as
+    instance_calls records a call (None as the target when the original's GOT cell holds no address)."""
+    found = exit_registrations.registrations(original.function(res.address), res.address, res.relocs)
+    if not found:
+        return [], []
+    orig = original.function(res.address)
+
+    def insn(off: int) -> int:
+        return int.from_bytes(orig[off:off + 4], "little")
+    wrong_at = {m.offset for m in rep.mismatches}
+    regs, dtors = [], []
+    for reg in found:
+        call_ok = reg.call not in wrong_at and (exit_registrations.REGISTER, "call") not in rep.unresolved
+        static = reg.object.symbol if reg.object is not None and reg.object.addend == 0 \
+            and exit_registrations.is_static(reg.object.symbol) else None
+        why = reg.why
+        if reg.object is not None and static is None:
+            why = f"x1 names {reg.object.symbol}+{reg.object.addend:#x}, not a function-local static"
+        d = reg.destructor
+        dtor = state = off = None
+        if d is not None and d.addend == 0 and exit_registrations.is_destructor(
+                d.symbol, strip_params(full_names.get(d.symbol, d.symbol))):
+            dtor, off = d.symbol, d.page
+            if targets(d.symbol) is not None:
+                state = "wrong" if {d.page, d.low} & wrong_at else "checked"
+            else:
+                state = "unresolved"
+                page = asmdiff.adrp_target(insn(d.page), res.address + d.page)
+                if d.use == "address":
+                    actual = page + asmdiff.lo12_field(insn(d.low), exit_registrations.ADD_ABS_LO12_NC)
+                else:
+                    slot = page + asmdiff.lo12_field(insn(d.low), exit_registrations.LD64_GOT_LO12_NC)
+                    actual = original.got_cell(slot)[0] if original.in_got(slot) else None
+                dtors.append([d.page, d.symbol, d.use, d.addend, actual,
+                              strip_params(full_names.get(d.symbol, d.symbol))])
+        elif d is not None:
+            why = (why + "; " if why else "") + f"x0 names {d.symbol}+{d.addend:#x}, not a destructor"
+        regs.append([reg.call, call_ok, static, dtor, off, state, why])
+    return regs, dtors
+
+
+def with_destructors(e: dict, definitions: dict[str, int], checked: Counter, unchecked: Counter,
+                     unresolved: list[list[str]]) -> tuple[list[asmdiff.RelocMismatch], set[int]]:
+    """Verify an entry's unresolved destructor references that an exit registration passes (its `dtors`,
+    exit_registrations_of) against the destructor's own matched definition (`definitions`, verify_instances: every
+    definition of the linker name in src/ maps to one address and matches with no wrong relocation; the same mapping a
+    call to a template instance is verified by). The original's target must be that address: one that is counts as
+    checked (kind `destructor`) and its offset is returned; one that is not is a mismatch of kind `destructor` (a
+    RELOC line, the function demoted); one with no such definition stays unresolved, and so does its registration's
+    static. (wrong, offsets verified); `checked`, `unchecked`, `unresolved` are updated in place."""
+    wrong, verified = [], set()
+    for off, sym, use, addend, actual, name in e.get("dtors", []):
+        if sym not in definitions or actual is None or [use, name] not in unresolved:
+            continue
+        unresolved.remove([use, name])
+        unchecked["unresolved"] -= 1
+        expected = definitions[sym] + addend
+        if expected == actual:
+            checked["destructor"] += 1
+            verified.add(off)
+        else:
+            wrong.append(asmdiff.RelocMismatch(off, "destructor", sym, addend, expected, actual,
+                                               detail=f"{name}: its matched definition is at {definitions[sym]:#x}, "
+                                                      f"the original registers"))
+    return wrong, verified
+
+
+def with_registrations(e: dict, verified_dtors: set[int], statics_ok: dict[str, int], owned_ok: dict[str, int],
+                       reasons: dict[str, set[str]], addresses: dict[str, int], checked: Counter, unchecked: Counter,
+                       unresolved: list[list[str]]) -> int:
+    """Count as checked (kind `registered`) an entry's references to each function-local static it registers for
+    destruction at exit, and to that static's guard (owner, 2026-12-10, issue #1174: not a ceiling class; check.py
+    verifies them; tools/dread/exit_registrations.py). A registration (exit_registrations_of) verifies when its call is
+    checked, its destructor is (by name, or by its definition: `verified_dtors`, with_destructors), and the static and
+    its guard pass the per-site checks of 2026-12-08: each reference among the entry's `statics` (an inline function's)
+    or `owned` (its own) is verified already (`statics_ok`, `owned_ok`) or left unverified for having one user and for
+    nothing else (`reasons`: symbol or owned key -> every inline_statics reason against it, so the original's address
+    is writable data, a guard's .bss, and no other symbol or named global of the tree is there), the static itself is
+    among them, and for an inline function's guard the guard lies after its variable (`addresses`, inline_statics'
+    recordable addresses). Anything else leaves the references unresolved. Returns the registrations verified;
+    `checked`, `unchecked`, `unresolved` are updated in place."""
+    done: set[str] = set()
+    for _call, call_ok, static, dtor, off, state, _why in e.get("registrations", []):
+        if not call_ok or static is None or dtor is None or static in done:
+            continue
+        if not (state == "checked" or (state == "unresolved" and off in verified_dtors)):
+            continue
+        guard = exit_registrations.guard_of(static)
+        inline = [(sym, use, name) for sym, use, _w, name in e.get("statics", []) if sym in (static, guard)]
+        own = [(key, use, name) for key, use, _w, name in e.get("owned", [])
+               if key.partition("@")[0] in (static, guard)]
+        if not any(sym == static for sym, _u, _n in inline) and not any(
+                key.partition("@")[0] == static for key, _u, _n in own):
+            continue
+        single = {inline_statics.SINGLE}
+        if any(sym not in statics_ok and reasons.get(sym) != single for sym, _u, _n in inline) or any(
+                key not in owned_ok and reasons.get(key) != single for key, _u, _n in own):
+            continue
+        if any(sym == guard for sym, _u, _n in inline) and not (
+                static in addresses and guard in addresses and addresses[guard] > addresses[static]):
+            continue
+        refs = [(sym in statics_ok, use, name) for sym, use, name in inline]
+        refs += [(key in owned_ok, use, name) for key, use, name in own]
+        for ok, use, name in refs:
+            if not ok and [use, name] in unresolved:
+                unresolved.remove([use, name])
+                unchecked["unresolved"] -= 1
+                checked["registered"] += 1
+        done.add(static)
+    return len(done)
 
 
 def owned_statics(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdiff.RelocReport], defined: set[str],
@@ -816,6 +941,7 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
     defined = {f.symbol for f in functions}
     reports: dict[int, asmdiff.RelocReport] = {}   # index in diffs -> its report, for a matching function
     calls: dict[int, list[list]] = {}   # index in diffs -> its unresolved calls to template instances
+    registered: dict[int, tuple[list[list], list[list]]] = {}   # index -> its exit registrations, their destructors
     for i, res in enumerate(diffs):
         if res.matching and not no_reloc:
             rep = asmdiff.check_relocs(res, original, targets)
@@ -827,6 +953,7 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
                     rep.unresolved.remove(next(u for u in rep.unresolved if u[0] == m.symbol))
             reports[i] = rep
             calls[i] = instance_calls(res, rep, original, full_names)
+            registered[i] = exit_registrations_of(res, rep, original, targets, full_names)
     split: dict[int, list[list]] = {}
     owned = owned_statics(diffs, reports, defined, full_names, split)
     values = static_values(diffs, reports, statics, original, targets, full_names) if statics else {}
@@ -837,8 +964,8 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
              "full": full_names.get(res.symbol, res.symbol), "tag": tag, "tag_refs": tag_refs,
              "static_values": values.get(i, [0, 0]),
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
-             "unresolved": [], "statics": [], "owned": [], "split": [], "calls": [], "mismatches": [],
-             "reloc_lines": []}
+             "unresolved": [], "statics": [], "owned": [], "split": [], "calls": [], "registrations": [],
+             "dtors": [], "mismatches": [], "reloc_lines": []}
         if i in reports:
             rep = reports[i]
             # The references to the statics of a matching function of this object (inline_statics.owned).
@@ -852,6 +979,9 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
             e["statics"] = [[sym, use, where, strip_params(full_names.get(sym, sym))] for sym, use, where in rep.statics]
             # The unresolved calls to template instances, verified across the tree in run() (with_instances).
             e["calls"] = calls.get(i, [])
+            # Its calls to the exit-registration function and the unresolved destructors they pass, verified with
+            # the statics they register in run() (with_destructors, with_registrations).
+            e["registrations"], e["dtors"] = registered.get(i, ([], []))
             # What a raise of its ceiling sorts (reloc_ceiling.classify): its unchecked section references, each
             # marked when it is the function's own read-only section, and whether it registers a destructor.
             own_rodata = ".rodata." + res.section[len(".text."):] if res.section.startswith(".text.") else None
@@ -881,6 +1011,8 @@ def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
              digest(Path(inline_statics.__file__)),
              # which unresolved calls diff_entries records as template-instance calls (reloc_ceiling.is_template_call)
              digest(Path(reloc_ceiling.__file__)),
+             # how diff_entries finds the exit registrations and what they pass (exit_registrations_of)
+             digest(Path(exit_registrations.__file__)),
              # the bounds a GOT reference is held to (asmdiff.Original.got_bounds)
              digest(asmdiff.GOT_BOUNDS)]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
@@ -1445,12 +1577,17 @@ def run(args: argparse.Namespace) -> int:
     owned_ok, owned_problems = inline_statics.verify_owned(owned_found, original.region, named, statics_uses)
     static_reason = {p.symbol: p.reason for p in statics_problems}   # why each unverified one is (classify)
     owned_reason = {p.symbol: p.reason for p in owned_problems}
+    # Every reason against each (with_registrations: a registered static passes when one user is its only problem).
+    static_reasons: dict[str, set[str]] = {}
+    for p in statics_problems + owned_problems:
+        static_reasons.setdefault(p.symbol, set()).add(p.reason)
     # The Phase 3 identification samples overlap other sources by design: not counted as definitions or duplicates.
     samples = [ROOT / "src" / d for d in ("compiler_id", "flag_id", "atk_id")]
     # Calls to template instances: verified against the instance's own matched definition (owner, 2026-12-11).
     instances = {} if args.no_reloc else verify_instances([(src, e) for src, _ in pairs for e in entries[src]],
                                                           samples)
     instance_wrong = 0
+    destructor_wrong = registrations_verified = 0
     classes_of: dict[str, tuple[Counter, list[str]]] = {}   # scope -> (class -> count, per-site problems)
     where: dict[str, list[tuple[Path, str]]] = {}  # address -> (object, symbol) of every definition
     note_of: dict[str, str] = {}  # address of a NON_MATCHING(minor) function -> its note
@@ -1469,8 +1606,15 @@ def run(args: argparse.Namespace) -> int:
             if e["matching"] and not args.no_reloc:
                 checked_e, unchecked_e, unresolved_e = with_statics(e, statics_ok, owned_ok)
                 wrong = with_instances(e, instances, checked_e, unchecked_e, unresolved_e)
-                unchecked_e = +unchecked_e
                 instance_wrong += len(wrong)
+                # Statics registered for destruction at exit (owner, 2026-12-10; issue #1174): checked, not raised.
+                dtor_wrong, dtors_ok = with_destructors(e, instances, checked_e, unchecked_e, unresolved_e)
+                destructor_wrong += len(dtor_wrong)
+                wrong += dtor_wrong
+                registrations_verified += with_registrations(
+                    e, dtors_ok, statics_ok, owned_ok, static_reasons, statics_recordable, checked_e, unchecked_e,
+                    unresolved_e)
+                unchecked_e = +unchecked_e
                 mismatches_e = [asmdiff.RelocMismatch(**m) for m in e["mismatches"]] + wrong
                 lines_e = e["reloc_lines"] + [reloc_line(addr, m, {}, src) for m in wrong]
                 report.merge(asmdiff.RelocReport(checked_e, unchecked_e, mismatches_e))
@@ -1546,6 +1690,14 @@ def run(args: argparse.Namespace) -> int:
         print(f"template-instance calls: {verified_calls} of {len(calls_all)} compared with their instance's matched "
               f"definition, {instance_wrong} wrong; the other "
               f"{len(calls_all) - verified_calls} stay unchecked (class template-call)")
+        regs_all = [r for src, _ in pairs for e in entries[src] if e["matching"] for r in e.get("registrations", [])]
+        traced = sum(1 for r in regs_all if r[2] is not None and r[3] is not None)
+        dtors_all = [d for src, _ in pairs for e in entries[src] if e["matching"] for d in e.get("dtors", [])]
+        print(f"exit registrations: {len(regs_all)} in matching functions, {traced} traced to a static and a "
+              f"destructor, {registrations_verified} verified (their statics' and guards' references checked, kind "
+              f"registered); {len(dtors_all)} destructors with no name that resolves, "
+              f"{sum(1 for d in dtors_all if d[1] in instances)} compared with their matched definition, "
+              f"{destructor_wrong} wrong")
     static_failures = 0 if args.no_reloc else report_statics(
         statics_problems, statics_ok, statics_recordable, statics_uses, statics_recorded,
         [e for src, _ in pairs for e in entries[src]], args, failed)
