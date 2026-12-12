@@ -105,8 +105,11 @@ def _number(name: str) -> int | None:
 def _writes(insn, reg: int) -> bool:
     """Whether `insn` may write general register `reg` (either width): capstone's written registers, the first
     register operand of any instruction but a compare or a branch, and a memory operand's base under write-back."""
-    from capstone import arm64
-    _read, written = insn.regs_access()
+    from capstone import CsError, arm64
+    try:
+        _read, written = insn.regs_access()
+    except CsError:   # no access list for this form: taken as a write, so the trace stops
+        return True
     if any(_number(insn.reg_name(r)) == reg for r in written):
         return True
     ops = insn.operands
