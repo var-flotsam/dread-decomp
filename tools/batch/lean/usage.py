@@ -25,30 +25,49 @@ figure give the workers alone and the coordinator's overhead. Also beside it, ne
 drafts coord.py file graded as a match that are not landed, and rebuilt (RECOVERED) matches coord.py land has
 not graded again.
 
-usage.py session [<transcript or session id> ...] [--kind K] [--base REF] [--json] [--list]: any session's
-cost, as the one line every pull request body carries (issue #1186; .github/pull_request_template.md, "Cost").
-With no argument it prices the session it runs in: $CLAUDE_CODE_SESSION_ID's transcript when that is set, else the
-newest transcript of this repository's folder under ~/.claude/projects/ (or of any folder whose transcript names
-a working directory inside this repository). A session's transcript is priced with its subagents'
-(<session>/subagents/*.jsonl); a subagent's own transcript passed by path is priced alone. Each request is
-counted once across all the files. --list prints this repository's transcripts, newest first, with their first
-user line, to find a subagent's own. The line:
+usage.py session [<transcript or session id> ...] [--kind K] [--base REF] [--since TIME] [--no-record] [--json]
+[--list]: a session's cost since its last line, as the one line every pull request body carries (issue #1186;
+.github/pull_request_template.md, "Cost"). With no argument it prices the session it runs in:
+$CLAUDE_CODE_SESSION_ID's transcript when that is set, else the newest transcript of this repository's folder under
+~/.claude/projects/ (or of any folder whose transcript names a working directory inside this repository). A
+subagent shares its parent's CLAUDE_CODE_SESSION_ID, so when that session worked in another folder than the one this
+runs in, the no-argument form refuses rather than print the parent's total: a worker passes its own transcript,
+which --list finds. A session's transcript is priced with its subagents' (<session>/subagents/*.jsonl); a
+subagent's own transcript passed by path is priced alone. Each request is counted once across all the files.
 
-  Cost: $12.34 API-equivalent (kind: matching; opus-5-5 $11.80, sonnet-5-5 $0.54; 312 requests, 4 transcripts;
-  usage.py session, no bill). Bought: 4.2 KB matched (12 functions), 20 functions read, 9 members named,
-  3 functions named.
+Each request is priced in one line only, so the merged lines add up to the true cost (tools/daily.py sums them):
+a ledger, build/cost_line/ledger.json in the main checkout (shared by every worktree), records which requests each
+line priced and for which branch (the branch's upstream when it has one other than the base, else its name). A
+line leaves out requests another branch's line priced: a worker's own line, or the session's line for an earlier
+pull request. It prices only requests after the session's last request another line priced; when there is none,
+only those after the branch was created (its reflog, else its first commit), unless --since gives the time; a
+subagent's transcript passed alone has no such start. Running it again on the same branch prices the same requests
+again with any new ones, so the line is replaced, never added to. A worker's requests after its own line fall to
+its coordinator's next line. --no-record prints without writing the ledger.
+
+A request whose model is missing or not in tools/name_batch.py's PRICES is priced at the dearest rate there, and
+the line says so beside that model ("(unpriced model, priced at the dearest rate)"). Prices past 200k tokens of
+context are not modelled. --list prints this repository's session transcripts and the subagent transcripts that
+are this shell's session's, work inside this worktree, or whose brief names it, newest first, with their first
+user line. The line:
+
+  Cost: $12.34 API-equivalent (kind: matching; opus-5-5 $11.80, sonnet-5-5 $0.54; 312 requests since
+  2026-12-10 14:02 UTC, 4 transcripts; usage.py session, no bill). Bought: 4.2 KB matched (12 functions),
+  20 functions read, 9 members named, 3 functions named.
 
 What it bought is read from the tree against the merge base with --base (default origin/main), the working tree
 included: matched, the functions that are `O` in data/functions/ now and were not (their size); read, the
-functions of the sampled reads data/family_reads.csv gained (`pass` or `fail` rows); members named, the rows of
+functions of the sampled reads data/family_reads.csv gained (`pass` or `fail` rows whose family, scope, generator
+commit, date and seed are new: a changed note is no new read); members named, the rows of
 data/member_names.csv and data/class_members.csv that now give a real name where there was none or a
-placeholder; functions named, the addresses data/names.csv gained. --kind (KINDS) says what the work was; by
-default matching when anything matched, else naming when anything was named, else reading when anything was
-read, else other. tools/daily.py adds the lines of the merged pull requests up by week and kind. The dollars
-compare work; they are no bill (sessions run on the subscription).
+placeholder; functions named, the addresses data/names.csv gained. --kind (tools/dread/cost_line.py's KINDS, which
+the template lists) says what the work was; by default matching when anything matched, else naming when anything
+was named, else reading when anything was read, else other. tools/daily.py adds the lines of the merged pull
+requests up by week and kind. The dollars compare work; they are no bill (sessions run on the subscription).
 """
 import argparse
 import csv
+import datetime as dt
 import io
 import json
 import os
@@ -64,7 +83,9 @@ KIT = Path(__file__).resolve().parent
 ROOT = KIT.parents[2]
 OUT = ROOT / "build" / "lean"
 sys.path.insert(0, str(ROOT / "tools"))
-from name_batch import price_of  # noqa: E402
+from name_batch import PRICES, price_of  # noqa: E402
+from dread import runlock  # noqa: E402
+from dread.cost_line import COST_LINE, KINDS  # noqa: E402,F401  (COST_LINE: what tools/daily.py reads back)
 
 KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 ADDRESS = re.compile(r"Address: ([0-9a-f]{10}) \((\d+) bytes\)")
@@ -72,10 +93,12 @@ ADDRESS = re.compile(r"Address: ([0-9a-f]{10}) \((\d+) bytes\)")
 FILED_STATUS = {"match": "matched", "registers or order": "registers"}
 AGENT_TOOLS = ("Agent", "Task")   # the tools that start a worker: only the coordinator calls them
 PROJECTS = Path.home() / ".claude" / "projects"
-# what a session's work was, for tools/daily.py's dollars by kind of work
-KINDS = ("matching", "naming", "reading", "layout", "tools", "docs", "review", "other")
-# the cost line as cost_line writes it; tools/daily.py reads pull request bodies with it
-COST_LINE = re.compile(r"Cost: \$([0-9][0-9,]*(?:\.[0-9]+)?) API-equivalent \(kind: ([a-z]+)")
+# which requests each cost line priced, under the main checkout (ledger_path)
+LEDGER = Path("build") / "cost_line" / "ledger.json"
+UNPRICED = "(unpriced model, priced at the dearest rate)"
+NO_MODEL = "no model id"
+# the columns that make a family_reads.csv row a read of its own (its notes may change without a new read)
+READ_KEY = ("family", "scope", "generator_commit", "date", "seed")
 # a member name that is no name (CLAUDE.md, "Names")
 PLACEHOLDER = re.compile(r"^(?:field_0x|unk_|vf_|pad_|Unk)")
 
@@ -170,9 +193,10 @@ def context(usage: dict) -> int:
     return sum(usage.get(k) or 0 for k in KEYS[:3])
 
 
-def dollars(job: dict) -> dict:
-    """API-equivalent dollars of one job, by part, at its model's prices (an unknown model at the dearest)."""
-    p = price_of(job["model"])
+def dollars(job: dict, rates: dict | None = None) -> dict:
+    """API-equivalent dollars of one job, by part, at its model's prices (an unknown model at the dearest), or at
+    `rates` when given."""
+    p = rates or price_of(job["model"])
     out = Counter()
     for u in job["requests"]:
         split = u.get("cache_creation") or {}
@@ -306,9 +330,22 @@ def report(s: dict, line: float | None = None) -> str:
     return "\n".join(out)
 
 
-def requests_of(path: Path) -> list[tuple[str, str | None, dict]]:
-    """(key, model, usage) of each API request in a transcript, once each, in order (the request's message id is
-    its key: Claude Code writes one line per content block and every line repeats the request's usage)."""
+def when_of(ev: dict) -> float | None:
+    """A transcript line's time (its `timestamp`, ISO 8601), as seconds since the epoch; None when it has none."""
+    ts = ev.get("timestamp")
+    if not isinstance(ts, str):
+        return None
+    try:
+        t = dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).timestamp()
+
+
+def requests_of(path: Path) -> list[tuple[str, str | None, dict, float | None]]:
+    """(key, model, usage, time) of each API request in a transcript, once each, in order (the request's message id
+    is its key: Claude Code writes one line per content block and every line repeats the request's usage; the time
+    is its first line's)."""
     out, index = [], {}
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
@@ -324,10 +361,12 @@ def requests_of(path: Path) -> list[tuple[str, str | None, dict]]:
                 continue
             key = msg.get("id") or ev.get("requestId") or ev.get("uuid") or f"{path}:{len(out)}"
             if key in index:
-                out[index[key]] = (key, msg.get("model") or out[index[key]][1], usage)
+                old = out[index[key]]
+                out[index[key]] = (key, msg.get("model") or old[1], usage, old[3] if old[3] is not None else
+                                   when_of(ev))
             else:
                 index[key] = len(out)
-                out.append((key, msg.get("model"), usage))
+                out.append((key, msg.get("model"), usage, when_of(ev)))
     return out
 
 
@@ -360,6 +399,14 @@ def transcript_cwd(path: Path) -> str | None:
     return None
 
 
+def inside(path, folder) -> bool:
+    """Whether a path is the folder or inside it (letter case aside where the system ignores it)."""
+    if not path or not folder:
+        return False
+    p, f = (os.path.normcase(os.path.abspath(str(x))).rstrip("\\/") for x in (path, folder))
+    return p == f or p.startswith(f + os.sep)
+
+
 def repository_transcripts(root: Path = ROOT, projects: Path | None = None) -> list[Path]:
     """The session transcripts (not subagents') of this repository, newest first: its own folder's, else those of
     any folder whose transcripts name a working directory inside the repository."""
@@ -368,16 +415,43 @@ def repository_transcripts(root: Path = ROOT, projects: Path | None = None) -> l
     if own.is_dir():
         found = list(own.glob("*.jsonl"))
     else:
-        inside = lambda cwd: cwd and Path(cwd).resolve().is_relative_to(Path(root).resolve())   # noqa: E731
-        found = [p for p in projects.glob("*/*.jsonl") if inside(transcript_cwd(p))]
+        found = [p for p in projects.glob("*/*.jsonl") if inside(transcript_cwd(p), root)]
     return sorted(found, key=lambda p: p.stat().st_mtime, reverse=True)
 
 
-def find_sessions(args: list[str], root: Path = ROOT, projects: Path | None = None,
-                  env: dict | None = None) -> list[Path]:
-    """The transcripts to price: each argument a path or a session id; none, the session this runs in."""
+def names_folder(text: str, folder: Path) -> bool:
+    """Whether a text names a folder by its path, either slash, letter case aside."""
+    f = str(folder).replace("\\", "/").rstrip("/").lower()
+    return bool(f) and f in text.replace("\\", "/").lower()
+
+
+def worker_transcripts(root: Path = ROOT, projects: Path | None = None, env: dict | None = None) -> list[Path]:
+    """The subagent transcripts (<projects>/*/*/subagents/*.jsonl) a worker in this worktree may be: those of this
+    shell's session ($CLAUDE_CODE_SESSION_ID: a subagent's shell carries its parent's), those whose recorded working
+    directory is inside this worktree, and those whose brief (first user message) names it; newest first."""
     projects = PROJECTS if projects is None else projects
     env = os.environ if env is None else env
+    current = env.get("CLAUDE_CODE_SESSION_ID") or ""
+    found = []
+    for p in projects.glob("*/*/subagents/*.jsonl"):
+        if (re.fullmatch(r"[A-Za-z0-9_-]+", current) and p.parent.parent.name == current) \
+                or inside(transcript_cwd(p), root) or names_folder(first_user_text(p), root):
+            found.append(p)
+    return sorted(found, key=lambda p: p.stat().st_mtime, reverse=True)
+
+
+class NotThisSession(SystemExit):
+    """The no-argument form run where it would price another session than the caller's (find_sessions)."""
+
+
+def find_sessions(args: list[str], root: Path = ROOT, projects: Path | None = None,
+                  env: dict | None = None, here: Path | None = None) -> list[Path]:
+    """The transcripts to price: each argument a path or a session id; none, the session this runs in. A subagent's
+    shell carries its parent's CLAUDE_CODE_SESSION_ID, so when that session's recorded working directory holds
+    neither `here` (the current directory) nor `root`, this refuses (NotThisSession) rather than price the parent."""
+    projects = PROJECTS if projects is None else projects
+    env = os.environ if env is None else env
+    here = Path.cwd() if here is None else here
     out = []
     for a in args:
         p = Path(a)
@@ -394,32 +468,147 @@ def find_sessions(args: list[str], root: Path = ROOT, projects: Path | None = No
     if current and re.fullmatch(r"[A-Za-z0-9_-]+", current):
         named = sorted(projects.glob(f"*/{current}.jsonl"))
         if named:
+            worked = transcript_cwd(named[0])
+            if worked and not (inside(here, worked) and inside(root, worked)):
+                raise NotThisSession(
+                    f"usage.py session: this shell's session ({current}) worked in {worked}, and this runs in "
+                    f"{here}: a subagent's shell carries its parent's session id, so this would price the parent. "
+                    "A worker passes its own transcript (`usage.py session --list` finds it); the session itself "
+                    "passes its id (`usage.py session <id>`).")
             return named[:1]
     return repository_transcripts(root, projects)[:1]
 
 
-def price_session(paths: list[Path]) -> dict:
-    """API-equivalent dollars of the given transcripts, each with its subagents', every request once."""
-    seen, by_model, files = set(), defaultdict(list), []
+def rates_of(model: str | None) -> tuple[dict, bool]:
+    """A model id's rates from tools/name_batch.py's PRICES and whether it is listed there; a missing or unlisted id
+    gets the dearest listed rates (never invented ones)."""
+    if model:
+        for known, p in PRICES.items():
+            if model == known or model.startswith(known + "-"):
+                return p, True
+    return max(PRICES.values(), key=lambda p: p["output"]), False
+
+
+def price_session(paths: list[Path], owned: dict[str, str] | None = None, owner: str | None = None,
+                  since: float | None = None, start: float | None = None) -> dict:
+    """API-equivalent dollars of the requests in the given transcripts (each with its subagents') that this line
+    prices, every request once (module docstring). `owned`: the ledger's request -> branch; requests another
+    branch owns are left out. `since`: price only requests after it (seconds since the epoch); when None, after
+    the last request of the transcripts named that another branch owns, else after `start` (the branch's start;
+    not for a subagent's transcript named alone). A request this branch owns is priced whatever its time.
+    `keys` is what the ledger records for this line."""
+    owned = owned or {}
+    files = []
     for p in paths:
-        for f in session_files(Path(p)):
-            if f in files:
+        files += [f for f in session_files(Path(p)) if f not in files]
+    reqs = {f: requests_of(f) for f in files}
+    if since is None:
+        named = {Path(p) for p in paths}
+        prior = [w for f in named for k, _, _, w in reqs.get(f, [])
+                 if w is not None and owned.get(k) not in (None, owner)]
+        if prior:
+            since = max(prior)
+        elif any(Path(p).parent.name != "subagents" for p in paths):
+            since = start
+    seen, keys, by_model, used = set(), [], defaultdict(list), set()
+    left = Counter()
+    for f in files:
+        for key, model, use, when in reqs[f]:
+            if key in seen or (model or "").startswith("<"):   # "<synthetic>": no request was made
                 continue
-            files.append(f)
-            for key, model, usage in requests_of(f):
-                if key in seen or (model or "").startswith("<"):   # "<synthetic>": no request was made
-                    continue
-                seen.add(key)
-                by_model[model or "?"].append(usage)
-    models = {(m or "?").replace("claude-", ""): dollars({"model": None if m == "?" else m, "requests": r})["total"]
-              for m, r in by_model.items()}
-    return {"files": len(files), "requests": len(seen), "usd": sum(models.values()),
-            "models": dict(sorted(models.items(), key=lambda kv: -kv[1]))}
+            seen.add(key)
+            o = owned.get(key)
+            if o is not None and o != owner:
+                left["another line"] += 1
+                continue
+            if o is None and since is not None and when is not None and when <= since:
+                left["before"] += 1
+                continue
+            keys.append(key)
+            used.add(f)
+            by_model[model or ""].append(use)
+    models, unpriced = {}, []
+    for m, r in by_model.items():
+        rates, known = rates_of(m or None)
+        name = m.replace("claude-", "") if m else NO_MODEL
+        models[name] = dollars({"model": m or None, "requests": r}, rates)["total"]
+        if not known:
+            unpriced.append(name)
+    return {"files": len(used), "requests": len(keys), "usd": sum(models.values()),
+            "models": dict(sorted(models.items(), key=lambda kv: -kv[1])), "unpriced": sorted(unpriced),
+            "since": since, "keys": keys, "transcripts": [str(f) for f in files if f in used],
+            "left_out": dict(left)}
 
 
 def git_at(root: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=root, capture_output=True, check=True, encoding="utf-8",
                           errors="replace").stdout
+
+
+def git_or_none(root: Path, *args: str) -> str | None:
+    try:
+        return git_at(root, *args).strip()
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+
+def ledger_path(root: Path = ROOT) -> Path:
+    """build/cost_line/ledger.json in the main checkout (the parent of git's common directory), so every worktree
+    shares one; this checkout's own build/ when git cannot say."""
+    common = git_or_none(root, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    return (Path(common).parent if common else Path(root)) / LEDGER
+
+
+def read_ledger(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"owners": {}}
+    return data if isinstance(data.get("owners"), dict) else {"owners": {}}
+
+
+def owned_by(ledger: dict) -> dict[str, str]:
+    """request key -> the branch whose line priced it."""
+    return {k: o for o, e in ledger["owners"].items() for k in e.get("keys", [])}
+
+
+def record(ledger: dict, owner: str, price: dict) -> dict:
+    """The ledger with this line's requests and transcripts added to its branch's entry (keys only ever join)."""
+    e = ledger["owners"].setdefault(owner, {"keys": [], "transcripts": []})
+    e["keys"] = sorted(set(e.get("keys", [])) | set(price["keys"]))
+    e["transcripts"] = sorted(set(e.get("transcripts", [])) | set(price["transcripts"]))
+    e["usd"] = round(price["usd"], 4)
+    e["priced"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    return ledger
+
+
+def owner_of(root: Path = ROOT, base: str = "origin/main") -> str:
+    """The branch a line is for: the current branch's upstream without its remote when it has one other than the
+    base (a worker's local branch that pushes to the pull request's), else the branch's name."""
+    branch = git_or_none(root, "symbolic-ref", "--short", "-q", "HEAD")
+    if not branch:
+        sha = git_or_none(root, "rev-parse", "--short", "HEAD")
+        return f"HEAD@{sha}" if sha else "unknown"
+    up = git_or_none(root, "rev-parse", "--abbrev-ref", f"{branch}@{{upstream}}")
+    plain = lambda ref: ref.split("/", 1)[1] if "/" in ref else ref   # noqa: E731
+    if up and plain(up) not in (plain(base), "main"):
+        return plain(up)
+    return branch
+
+
+def branch_start(root: Path = ROOT, base: str = "origin/main") -> float | None:
+    """When the current branch was created (the oldest "branch: Created" entry of its reflog), else the author time
+    of its first commit past the merge base with `base`, else None."""
+    branch = git_or_none(root, "symbolic-ref", "-q", "HEAD")
+    if branch:
+        log = git_or_none(root, "reflog", "show", "--format=%gs%x09%ct", branch) or ""
+        created = [ln.rsplit("\t", 1)[1] for ln in log.splitlines()
+                   if ln.startswith("branch: Created") and "\t" in ln]
+        if created:
+            return float(created[-1])
+    mb = git_or_none(root, "merge-base", base, "HEAD")
+    first = git_or_none(root, "log", "--reverse", "--format=%at", f"{mb}..HEAD") if mb else None
+    return float(first.split()[0]) if first else None
 
 
 def rows_at(root: Path, ref: str | None, rel: str) -> list[dict]:
@@ -458,12 +647,12 @@ def bought(base: str = "origin/main", root: Path = ROOT) -> dict | None:
     before, now = matched(mb), matched(None)
     new = {a: n for a, n in now.items() if a not in before}
 
-    def read_rows(ref):
-        return {tuple(r.values()) for r in rows_at(root, ref, "data/family_reads.csv")
-                if r.get("verdict") in ("pass", "fail")}
-    reads_before = read_rows(mb)
+    def read_key(r):
+        return tuple(r.get(k) or "" for k in READ_KEY)
+    reads_before = {read_key(r) for r in rows_at(root, mb, "data/family_reads.csv")
+                    if r.get("verdict") in ("pass", "fail")}
     read = sum(int(r.get("sample_size") or 0) for r in rows_at(root, None, "data/family_reads.csv")
-               if r.get("verdict") in ("pass", "fail") and tuple(r.values()) not in reads_before)
+               if r.get("verdict") in ("pass", "fail") and read_key(r) not in reads_before)
 
     def named(ref):
         out = {}
@@ -495,9 +684,14 @@ def kind_of(b: dict | None) -> str:
 def cost_line(price: dict, b: dict | None, kind: str | None = None) -> str:
     """The one line of a pull request body (module docstring); COST_LINE reads it back."""
     kind = kind or kind_of(b)
-    parts = ", ".join(f"{m} ${usd:.2f}" for m, usd in price["models"].items())
+    unpriced = set(price.get("unpriced") or ())
+    parts = ", ".join(f"{m} ${usd:.2f}" + (f" {UNPRICED}" if m in unpriced else "")
+                      for m, usd in price["models"].items())
+    since = price.get("since")
+    when = (" since " + dt.datetime.fromtimestamp(since, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            if since is not None else "")
     spent = (f"Cost: ${price['usd']:.2f} API-equivalent (kind: {kind}; " + (parts + "; " if parts else "") +
-             f"{price['requests']:,} request{'s' if price['requests'] != 1 else ''}, {price['files']} "
+             f"{price['requests']:,} request{'s' if price['requests'] != 1 else ''}{when}, {price['files']} "
              f"transcript{'s' if price['files'] != 1 else ''}; usage.py session, no bill).")
     if b is None:
         return spent + " Bought: not known (no merge base with the base branch here)."
@@ -506,18 +700,43 @@ def cost_line(price: dict, b: dict | None, kind: str | None = None) -> str:
             f"{b['members_named']} members named, {b['functions_named']} functions named.")
 
 
+def priced_line(paths: list[Path], base: str = "origin/main", root: Path = ROOT, ledger: Path | None = None,
+                since: float | None = None, write: bool = True, owner: str | None = None) -> dict:
+    """Price the transcripts against the ledger and, with `write`, record what this line priced, holding the
+    ledger's lock throughout so two sessions pricing at once do not both take a request."""
+    ledger = ledger_path(root) if ledger is None else ledger
+    owner = owner or owner_of(root, base)
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    say = lambda msg: print(msg, file=sys.stderr, flush=True)   # noqa: E731
+    with runlock.RunLock(ledger.parent, "usage.py session", wait=120, worktree=root, say=say,
+                         name=ledger.name + ".lock", export=False):
+        data = read_ledger(ledger)
+        price = price_session(paths, owned_by(data), owner, since, branch_start(root, base))
+        if write:
+            tmp = ledger.with_suffix(".tmp")
+            tmp.write_text(json.dumps(record(data, owner, price), indent=0), encoding="utf-8")
+            os.replace(tmp, ledger)
+    return dict(price, owner=owner, ledger=str(ledger))
+
+
 def session_cost_line(args: list[str] | None = None, kind: str | None = None, base: str = "origin/main",
-                      root: Path = ROOT, projects: Path | None = None, env: dict | None = None) -> str:
+                      root: Path = ROOT, projects: Path | None = None, env: dict | None = None,
+                      here: Path | None = None, ledger: Path | None = None, since: float | None = None,
+                      write: bool = True) -> str:
     """The cost line of the session this runs in (or of the transcripts named), or one that says why there is
     none (a body is never left without its line)."""
-    paths = find_sessions(args or [], root, projects, env)
+    try:
+        paths = find_sessions(args or [], root, projects, env, here)
+    except SystemExit as e:
+        return f"Cost: not known ({e.code}): TO FILL with `usage.py session <transcript>`."
     if not paths:
         return ("Cost: not known (usage.py session found no transcript of this session on this machine): TO FILL "
                 "with `usage.py session <transcript>`.")
-    return cost_line(price_session(paths), bought(base, root), kind)
+    return cost_line(priced_line(paths, base, root, ledger, since, write), bought(base, root), kind)
 
 
-def first_user_line(path: Path) -> str:
+def first_user_text(path: Path) -> str:
+    """The text of a transcript's first user message (a subagent's brief), whitespace folded."""
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
             for _, line in zip(range(200), f):
@@ -528,35 +747,59 @@ def first_user_line(path: Path) -> str:
                 if isinstance(ev, dict) and ev.get("type") == "user":
                     text = " ".join(message_text(ev.get("message") or {}).split())
                     if text:
-                        return text[:100]
+                        return text
     except OSError:
         pass
     return ""
 
 
+def first_user_line(path: Path) -> str:
+    return first_user_text(path)[:100]
+
+
+def list_transcripts(root: Path = ROOT, projects: Path | None = None, env: dict | None = None) -> list[Path]:
+    """What --list shows: this repository's 20 newest session transcripts, then worker_transcripts, newest first."""
+    out = repository_transcripts(root, projects)[:20]
+    out += [p for p in worker_transcripts(root, projects, env) if p not in out]
+    return sorted(out, key=lambda p: p.stat().st_mtime, reverse=True)
+
+
 def session_main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(prog="usage.py session", description="Any session's cost as a pull request's "
-                                 "cost line (module docstring).")
+    ap = argparse.ArgumentParser(prog="usage.py session", description="A session's cost since its last line, as a "
+                                 "pull request's cost line (module docstring).")
     ap.add_argument("sessions", nargs="*", help="transcript paths or session ids (default: this session)")
-    ap.add_argument("--kind", choices=KINDS, help="what the work was (default: from what it bought)")
+    ap.add_argument("--kind", choices=KINDS, help="what the work was (default: from what it bought): " +
+                    "; ".join(f"{k}, {v}" for k, v in KINDS.items()))
     ap.add_argument("--base", default="origin/main", help="the branch the work goes into (default origin/main)")
+    ap.add_argument("--since", help="price only requests after this time (ISO 8601; UTC when it gives no zone)")
+    ap.add_argument("--no-record", action="store_true", help="print the line without writing the ledger")
     ap.add_argument("--json", action="store_true", help="the figures as JSON")
-    ap.add_argument("--list", action="store_true", help="this repository's transcripts, newest first")
+    ap.add_argument("--list", action="store_true", help="this repository's transcripts and this worktree's "
+                    "workers', newest first")
     a = ap.parse_args(argv)
     if a.list:
-        for p in repository_transcripts()[:20]:
-            when = time.strftime("%Y-%m-%d %H:%M", time.localtime(p.stat().st_mtime))
-            for f in session_files(p):
-                print(f"{when}  {f.stat().st_size / 1e6:6.1f} MB  {f}\n    {first_user_line(f)}")
+        for f in list_transcripts():
+            when = time.strftime("%Y-%m-%d %H:%M", time.localtime(f.stat().st_mtime))
+            print(f"{when}  {f.stat().st_size / 1e6:6.1f} MB  {f}\n    {first_user_line(f)}")
         return 0
-    paths = find_sessions(a.sessions)
+    since = None
+    if a.since:
+        since = when_of({"timestamp": a.since})
+        if since is None:
+            ap.error(f"--since {a.since!r} is not an ISO 8601 time")
+    try:
+        paths = find_sessions(a.sessions)
+    except NotThisSession as e:
+        print(e.code, file=sys.stderr)
+        return 2
     if not paths:
         print(session_cost_line(a.sessions, a.kind, a.base))
         return 1
-    price, b = price_session(paths), bought(a.base)
+    price, b = priced_line(paths, a.base, since=since, write=not a.no_record), bought(a.base)
     if a.json:
-        print(json.dumps({"files": [str(f) for p in paths for f in session_files(p)], "price": price, "bought": b,
-                          "kind": a.kind or kind_of(b), "line": cost_line(price, b, a.kind)}, indent=1))
+        shown = {k: v for k, v in price.items() if k != "keys"}
+        print(json.dumps({"price": shown, "bought": b, "kind": a.kind or kind_of(b),
+                          "line": cost_line(price, b, a.kind)}, indent=1))
     else:
         print(cost_line(price, b, a.kind))
     return 0

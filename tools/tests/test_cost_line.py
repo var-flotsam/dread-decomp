@@ -1,6 +1,7 @@
 """The cost line of issue #1186: usage.py session prices any session's transcript, says what the tree bought, and
 tools/daily.py adds the lines of merged pull requests up by week and kind. Made-up transcripts and a made-up
 repository only: no real transcript is read, none is committed."""
+import datetime as dt
 import importlib.util
 import json
 import os
@@ -12,6 +13,7 @@ from pathlib import Path
 from tools.tests import _path  # noqa: F401
 
 import daily  # noqa: E402
+from dread import cost_line as shared  # noqa: E402
 
 KIT = Path(__file__).resolve().parents[1] / "batch" / "lean"
 spec = importlib.util.spec_from_file_location("lean_usage_session", KIT / "usage.py")
@@ -20,17 +22,26 @@ spec.loader.exec_module(usage)
 
 OPUS = {"input_tokens": 10, "cache_creation_input_tokens": 20_000, "cache_read_input_tokens": 0, "output_tokens": 500}
 SONNET = {"input_tokens": 2, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 40_000, "output_tokens": 100}
+T0 = 1_800_000_000   # a made-up start time (seconds since the epoch)
+
+
+def stamp(t):
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 def write_transcript(path: Path, requests, cwd="/work/dread-decomp", first="Please fix the build"):
     """A made-up transcript as Claude Code writes it: one line per content block, each repeating the request's
-    usage. `requests`: (message id, model, usage, number of blocks)."""
+    usage. `requests`: (message id, model, usage, number of blocks[, time]); a request without a time is at T0 plus
+    its place."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    lines = [{"type": "user", "cwd": cwd, "message": {"role": "user", "content": first}}]
-    for mid, model, use, blocks in requests:
+    lines = [{"type": "user", "cwd": cwd, "timestamp": stamp(T0), "message": {"role": "user", "content": first}}]
+    for i, (mid, model, use, blocks, *at) in enumerate(requests):
+        when = at[0] if at else T0 + 1 + i
         for _ in range(blocks):
-            lines.append({"type": "assistant", "cwd": cwd,
-                          "message": {"id": mid, "model": model, "usage": use, "content": [{"type": "text"}]}})
+            msg = {"id": mid, "usage": use, "content": [{"type": "text"}]}
+            if model is not None:
+                msg["model"] = model
+            lines.append({"type": "assistant", "cwd": cwd, "timestamp": stamp(when), "message": msg})
     path.write_text("\n".join(json.dumps(x) for x in lines) + "\n", encoding="utf-8")
     return path
 
@@ -56,6 +67,7 @@ class Sessions(unittest.TestCase):
         p = usage.price_session([main])
         self.assertEqual((p["files"], p["requests"]), (2, 2))
         self.assertEqual(list(p["models"]), ["opus-5-5", "sonnet-5-5"])
+        self.assertEqual(p["unpriced"], [])
         self.assertAlmostEqual(p["usd"], price("claude-opus-5-5", OPUS) + price("claude-sonnet-5-5", SONNET))
 
     def test_a_subagent_s_own_transcript_is_priced_alone(self):
@@ -65,21 +77,65 @@ class Sessions(unittest.TestCase):
         self.assertEqual(usage.session_files(sub), [sub])
         self.assertAlmostEqual(usage.price_session([sub])["usd"], price("claude-sonnet-5-5", SONNET))
 
-    def test_an_unknown_model_is_priced_at_the_dearest_rates(self):
-        t = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-unknown-9", OPUS, 1)])
-        self.assertGreaterEqual(usage.price_session([t])["usd"], price("claude-opus-5-5", OPUS))
+    def test_an_unknown_or_missing_model_is_priced_at_the_dearest_rate_and_marked(self):
+        t = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-haiku-5-5", OPUS, 1), ("m2", None, OPUS, 1),
+                                                         ("m3", "claude-opus-5-5", OPUS, 1)])
+        p = usage.price_session([t])
+        dearest = max(usage.PRICES.values(), key=lambda r: r["output"])
+        self.assertAlmostEqual(p["models"]["haiku-5-5"], usage.dollars({"model": None, "requests": [OPUS]},
+                                                                        dearest)["total"])
+        self.assertEqual(p["unpriced"], ["haiku-5-5", usage.NO_MODEL])
+        line = usage.cost_line(p, None, "tools")
+        self.assertIn("haiku-5-5 $", line)
+        self.assertIn(f"haiku-5-5 ${p['models']['haiku-5-5']:.2f} (unpriced model, priced at the dearest rate)",
+                      line)
+        self.assertIn(f"{usage.NO_MODEL} ${p['models'][usage.NO_MODEL]:.2f} (unpriced model", line)
+        self.assertNotIn(f"opus-5-5 ${p['models']['opus-5-5']:.2f} (unpriced", line)
+        self.assertEqual(usage.rates_of("claude-opus-5-5"), (usage.PRICES["claude-opus-5-5"], True))
 
     def test_this_session_is_the_one_its_id_names_else_the_newest_of_the_repository(self):
-        old = write_transcript(self.folder / "old.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
+        old = write_transcript(self.folder / "old.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)], cwd=str(self.root))
         new = write_transcript(self.folder / "new.jsonl", [("m2", "claude-opus-5-5", OPUS, 1)])
         os.utime(old, (1_000, 1_000))
-        find = lambda args=(), env=None: usage.find_sessions(list(args), self.root, self.projects, env or {})  # noqa
+        find = lambda args=(), env=None: usage.find_sessions(list(args), self.root, self.projects, env or {},  # noqa
+                                                             self.root)
         self.assertEqual(find(), [new])
         self.assertEqual(find(env={"CLAUDE_CODE_SESSION_ID": "old"}), [old])
         self.assertEqual(find(["old"]), [old])
         self.assertEqual(find([str(new)]), [new])
         with self.assertRaises(SystemExit):
             find(["missing"])
+
+    def test_a_subagent_never_prices_its_parent_by_the_shared_session_id(self):
+        parent = self.projects / "parent-folder"
+        write_transcript(parent / "p1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)], cwd=str(self.root.parent / "x"))
+        env = {"CLAUDE_CODE_SESSION_ID": "p1"}
+        with self.assertRaises(usage.NotThisSession) as e:
+            usage.find_sessions([], self.root, self.projects, env, self.root)
+        self.assertIn("--list", str(e.exception.code))
+        line = usage.session_cost_line([], None, "origin/main", self.root, self.projects, env, self.root,
+                                       ledger=self.root / "ledger.json")
+        self.assertTrue(line.startswith("Cost: not known (usage.py session: this shell's session (p1)"), line)
+        self.assertIsNone(shared.read("## Cost\n\n" + line))
+        self.assertFalse((self.root / "ledger.json").exists())
+        # the session itself, in its own folder, is priced
+        here = self.root.parent / "x"
+        self.assertEqual(usage.find_sessions([], here / "sub", self.projects, env, here),
+                         [parent / "p1.jsonl"])
+
+    def test_a_worker_finds_its_own_transcript_in_the_list(self):
+        mine = write_transcript(self.projects / "elsewhere" / "p1" / "subagents" / "agent-a.jsonl",
+                                [("m1", "claude-opus-5-5", OPUS, 1)], cwd="/the/parent",
+                                first=f"Fix it in the worktree {self.root.as_posix()}; push.")
+        inside = write_transcript(self.projects / "elsewhere" / "p2" / "subagents" / "agent-b.jsonl",
+                                  [("m2", "claude-opus-5-5", OPUS, 1)], cwd=str(self.root / "tools"))
+        sibling = write_transcript(self.projects / "other" / "p3" / "subagents" / "agent-c.jsonl",
+                                   [("m3", "claude-opus-5-5", OPUS, 1)], cwd="/else", first="another job")
+        write_transcript(self.projects / "other" / "p4" / "subagents" / "agent-d.jsonl",
+                         [("m4", "claude-opus-5-5", OPUS, 1)], cwd="/else", first="unrelated")
+        got = usage.worker_transcripts(self.root, self.projects, {"CLAUDE_CODE_SESSION_ID": "p3"})
+        self.assertEqual(set(got), {mine, inside, sibling})
+        self.assertEqual(set(usage.list_transcripts(self.root, self.projects, {})), {mine, inside})
 
     def test_another_folder_counts_when_its_transcripts_work_inside_the_repository(self):
         inside = write_transcript(self.projects / "elsewhere" / "a.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)],
@@ -94,10 +150,109 @@ class Sessions(unittest.TestCase):
 
     def test_the_line_of_a_session_in_a_folder_with_no_base(self):
         write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
-        line = usage.session_cost_line([], "tools", "origin/main", self.root, self.projects, {})
+        line = usage.session_cost_line([], "tools", "origin/main", self.root, self.projects, {},
+                                       ledger=self.root / "ledger.json")
         self.assertTrue(line.startswith("Cost: $"), line)
         self.assertIn("(kind: tools; opus-5-5 $", line)
         self.assertIn("Bought: not known", line)
+
+
+class Ledger(unittest.TestCase):
+    """Each request is priced in one line only, so the merged lines add up to the true cost."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        self.ledger = self.dir / "build" / "cost_line" / "ledger.json"
+        self.folder = self.dir / "projects" / "f"
+
+    def line(self, paths, owner, kind="matching"):
+        """The figures and the body of a pull request with this line, as usage.py session would price it for
+        `owner` (the made-up folder is no git repository, so the branch has no start)."""
+        p = usage.priced_line(paths, root=self.dir, ledger=self.ledger, owner=owner)
+        return p, f"## What this changes\n\nx\n\n## Cost\n\n{usage.cost_line(p, None, kind)}\n\n## Checklist\n"
+
+    def weekly_sum(self, bodies):
+        pulls = [{"number": n, "merged": "2027-01-05", "body": b} for n, b in enumerate(bodies)]
+        return daily.weekly(pulls, ["2027-01-04"], say=lambda m: None)["2027-01-04"]["usd"]
+
+    def test_two_pull_requests_of_one_session_count_each_request_once(self):
+        s = self.folder / "s1.jsonl"
+        sub = self.folder / "s1" / "subagents" / "agent-a.jsonl"
+        first = [("m1", "claude-opus-5-5", OPUS, 2), ("m2", "claude-opus-5-5", OPUS, 1)]
+        write_transcript(s, first)
+        write_transcript(sub, [("w1", "claude-sonnet-5-5", SONNET, 1, T0 + 1)])
+        a, body_a = self.line([s], "claude/pr-a")
+        self.assertEqual(a["requests"], 3)
+        again, _ = self.line([s], "claude/pr-a")   # run again on the same branch: the same line
+        self.assertAlmostEqual(again["usd"], a["usd"])
+        # the session goes on: a second pull request
+        write_transcript(s, first + [("m3", "claude-opus-5-5", OPUS, 1), ("m4", "claude-sonnet-5-5", SONNET, 1)])
+        write_transcript(sub, [("w1", "claude-sonnet-5-5", SONNET, 1, T0 + 1),
+                               ("w2", "claude-sonnet-5-5", SONNET, 1, T0 + 5)])
+        b, body_b = self.line([s], "claude/pr-b")
+        self.assertEqual(b["requests"], 3)
+        self.assertEqual(b["left_out"], {"another line": 3})
+        self.assertIsNotNone(b["since"])
+        self.assertIn(" since ", usage.cost_line(b, None))
+        true = 3 * price("claude-opus-5-5", OPUS) + 3 * price("claude-sonnet-5-5", SONNET)
+        self.assertAlmostEqual(a["usd"] + b["usd"], true)
+        self.assertAlmostEqual(self.weekly_sum([body_a, body_b]), true, delta=0.02)
+        b2, _ = self.line([s], "claude/pr-b")
+        self.assertAlmostEqual(b2["usd"], b["usd"])
+
+    def test_a_coordinator_leaves_out_what_its_worker_priced(self):
+        coord = self.folder / "c1.jsonl"
+        worker = self.folder / "c1" / "subagents" / "agent-w.jsonl"
+        write_transcript(coord, [("c1", "claude-opus-5-5", OPUS, 1)])
+        write_transcript(worker, [("w1", "claude-sonnet-5-5", SONNET, 1), ("w2", "claude-sonnet-5-5", SONNET, 1)])
+        w, body_w = self.line([worker], "claude/worker-pr")
+        self.assertEqual((w["requests"], w["since"]), (2, None))
+        # the worker reports after its line; the coordinator goes on
+        write_transcript(worker, [("w1", "claude-sonnet-5-5", SONNET, 1), ("w2", "claude-sonnet-5-5", SONNET, 1),
+                                  ("w3", "claude-sonnet-5-5", SONNET, 1)])
+        write_transcript(coord, [("c1", "claude-opus-5-5", OPUS, 1), ("c2", "claude-opus-5-5", OPUS, 1)])
+        c, body_c = self.line([coord], "claude/coordinator-pr")
+        self.assertEqual(c["requests"], 3)   # c1, c2 and the worker's w3
+        true = 2 * price("claude-opus-5-5", OPUS) + 3 * price("claude-sonnet-5-5", SONNET)
+        self.assertAlmostEqual(w["usd"] + c["usd"], true)
+        self.assertAlmostEqual(self.weekly_sum([body_w, body_c]), true, delta=0.02)
+        led = json.loads(self.ledger.read_text(encoding="utf-8"))["owners"]
+        self.assertEqual(led["claude/worker-pr"]["keys"], ["w1", "w2"])
+        self.assertEqual(led["claude/coordinator-pr"]["transcripts"], sorted([str(coord), str(worker)]))
+
+    def test_a_first_line_starts_at_the_branch_and_since_overrides(self):
+        s = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1, T0 + 10),
+                                                         ("m2", "claude-opus-5-5", OPUS, 1, T0 + 20)])
+        p = usage.price_session([s], {}, "claude/x", None, T0 + 15)
+        self.assertEqual((p["requests"], p["left_out"]), (1, {"before": 1}))
+        p = usage.price_session([s], {}, "claude/x", T0 + 5, T0 + 15)
+        self.assertEqual(p["requests"], 2)
+        # a subagent's transcript named alone has no branch start
+        sub = write_transcript(self.folder / "s1" / "subagents" / "agent-a.jsonl",
+                               [("w1", "claude-opus-5-5", OPUS, 1, T0 + 10)])
+        self.assertEqual(usage.price_session([sub], {}, "claude/x", None, T0 + 15)["requests"], 1)
+
+    def test_no_record_leaves_the_ledger_alone(self):
+        s = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
+        usage.priced_line([s], root=self.dir, ledger=self.ledger, owner="claude/x", write=False)
+        self.assertFalse(self.ledger.exists())
+
+    def test_the_owner_is_the_upstream_other_than_the_base_else_the_branch(self):
+        root = self.dir / "repo"
+        root.mkdir()
+        for args in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"), ("config", "user.name", "t"),
+                     ("remote", "add", "origin", "https://example.invalid/none.git"),
+                     ("commit", "-q", "--allow-empty", "-m", "base"), ("update-ref", "refs/remotes/origin/main",
+                                                                        "HEAD"),
+                     ("update-ref", "refs/remotes/origin/claude/pr", "HEAD"),
+                     ("checkout", "-q", "-b", "claude/local", "--track", "origin/main")):
+            git(root, *args)
+        self.assertEqual(usage.owner_of(root, "origin/main"), "claude/local")
+        git(root, "branch", "-q", "--set-upstream-to", "origin/claude/pr")
+        self.assertEqual(usage.owner_of(root, "origin/main"), "claude/pr")
+        self.assertIsNotNone(usage.branch_start(root, "origin/main"))
 
 
 def git(root, *args):
@@ -135,6 +290,11 @@ class Bought(unittest.TestCase):
                          (0, 0, 0, 0))
         self.assertEqual(usage.kind_of(b), "other")
 
+    def test_a_changed_note_is_no_new_read(self):
+        self.write("data/family_reads.csv", "family,scope,generator_commit,date,sample_size,verdict,reader,notes,"
+                   "failed,seed,seed_from\nf,s,c1,2026-12-01,20,pass,another reader,a longer note,0,1,\n")
+        self.assertEqual(usage.bought("HEAD", self.root)["functions_read"], 0)
+
     def test_the_working_tree_is_read_against_the_base(self):
         self.write("data/functions/main_00.csv", "address,size,name,name_source,subsystem,status\n"
                    "0x7100000100,512,Bar,inferred,game,O\n0x7100000200,256,Foo,rtti,game,O\n"
@@ -171,15 +331,39 @@ class Line(unittest.TestCase):
         self.assertNotIn("\n", line)
         self.assertIn("Bought: not known", usage.cost_line(self.PRICE, None, "tools"))
         self.assertIn("(kind: other;", usage.cost_line(self.PRICE, None))
+        since = usage.cost_line(dict(self.PRICE, since=T0), None, "tools")
+        self.assertIn("40 requests since " + dt.datetime.fromtimestamp(T0, dt.timezone.utc).strftime(
+            "%Y-%m-%d %H:%M UTC") + ", 3 transcripts", since)
 
-    def test_daily_reads_back_what_usage_writes(self):
-        self.assertEqual(daily.COST_LINE.pattern, usage.COST_LINE.pattern)
-        self.assertEqual(daily.KINDS, usage.KINDS)
-        body = ("## What this changes\n\nx\n\n## Cost\n\n<!-- Cost: $9.99 API-equivalent (kind: docs -->\n"
-                + usage.cost_line(dict(self.PRICE, usd=1234.5), self.BOUGHT, "naming") + "\n"
-                "Cost: $2.00 API-equivalent (kind: weird; ...)\n")
-        self.assertEqual(daily.cost_lines(body), [(1234.5, "naming"), (2.0, "other")])
-        self.assertEqual(daily.cost_lines(None), [])
+    def test_one_copy_of_the_pattern_and_the_kinds(self):
+        self.assertIs(usage.COST_LINE, shared.COST_LINE)
+        self.assertIs(usage.KINDS, shared.KINDS)
+        self.assertIs(daily.KINDS, shared.KINDS)
+
+    def test_the_template_explains_every_kind(self):
+        template = (Path(__file__).resolve().parents[2] / ".github" / "pull_request_template.md").read_text(
+            encoding="utf-8")
+        for kind in shared.KINDS:
+            self.assertIn(kind, template.split("## Cost", 1)[1].split("## Checklist", 1)[0])
+
+    def test_daily_reads_only_the_first_line_under_the_cost_heading(self):
+        line = usage.cost_line(dict(self.PRICE, usd=1234.5), self.BOUGHT, "naming")
+        body = ("## What this changes\n\nBefore: Cost: $5.00 API-equivalent (kind: matching; quoted)\n\n## Cost\n\n"
+                "<!-- Cost: $9.99 API-equivalent (kind: docs -->\n" + line + "\n"
+                "Cost: $2.00 API-equivalent (kind: tools; ...)\n\n## Checklist\n")
+        self.assertEqual(daily.body_cost(body), (1234.5, "naming"))
+        self.assertIsNone(daily.body_cost(None))
+        self.assertIsNone(daily.body_cost("Cost: $5.00 API-equivalent (kind: matching; no heading)"))
+        self.assertIsNone(daily.body_cost("## Cost\n\n## Checklist\nCost: $5.00 API-equivalent (kind: matching;"))
+        self.assertIsNone(daily.body_cost("## Cost\n\nCost: not known (no transcript): TO FILL\n"))
+
+    def test_an_unknown_kind_is_counted_as_other_with_a_warning(self):
+        said = []
+        got = daily.body_cost("## Cost\n\nCost: $2.00 API-equivalent (kind: weird; x)\n", 7, said.append)
+        self.assertEqual(got, (2.0, "other"))
+        self.assertEqual(len(said), 1)
+        self.assertIn("#7", said[0])
+        self.assertIn("'weird'", said[0])
 
 
 class Weekly(unittest.TestCase):
@@ -187,9 +371,11 @@ class Weekly(unittest.TestCase):
         self.assertEqual(daily.week_of("2026-12-07"), "2026-12-07")
         self.assertEqual(daily.week_of("2026-12-13T23:59:00Z"), "2026-12-07")
         self.assertEqual(daily.week_of("2026-12-14"), "2026-12-14")
+        early = dt.datetime(2026, 12, 14, 2, 0, tzinfo=dt.timezone.utc)   # Sunday evening west of Greenwich
+        self.assertEqual(daily.utc_day(str(int(early.timestamp()))), "2026-12-14")
 
     def test_dollars_are_added_up_by_week_and_kind(self):
-        line = lambda usd, kind: f"Cost: ${usd} API-equivalent (kind: {kind}; x)"   # noqa: E731
+        line = lambda usd, kind: f"## Cost\n\nCost: ${usd} API-equivalent (kind: {kind}; x)"   # noqa: E731
         pulls = [{"merged": "2026-12-01", "body": line("10.00", "matching")},
                  {"merged": "2026-12-03", "body": line("5.50", "naming") + "\n" + line("1.00", "matching")},
                  {"merged": "2026-12-04", "body": "no line"},
@@ -197,11 +383,11 @@ class Weekly(unittest.TestCase):
                  {"merged": "2026-11-20", "body": line("99.00", "matching")}]
         w = daily.weekly(pulls, ["2026-11-30", "2026-12-07"])
         self.assertEqual((w["2026-11-30"]["usd"], w["2026-11-30"]["priced"], w["2026-11-30"]["merged"]),
-                         (16.5, 2, 3))
-        self.assertEqual(dict(w["2026-11-30"]["kinds"]), {"matching": 11.0, "naming": 5.5})
+                         (15.5, 2, 3))
+        self.assertEqual(dict(w["2026-11-30"]["kinds"]), {"matching": 10.0, "naming": 5.5})
         table = daily.cost_table(w, {"before": 20.0, "2026-11-30": 21.5, "2026-12-07": None})
         self.assertIn("| Week of | Dollars | matching | naming | tools | Priced | Clean in form | Per point |", table)
-        self.assertIn("| 2026-11-30 | $16.50 | $11.00 | $5.50 | $0.00 | 2 of 3 | +1.50 pt | $11 |", table)
+        self.assertIn("| 2026-11-30 | $15.50 | $10.00 | $5.50 | $0.00 | 2 of 3 | +1.50 pt | $10 |", table)
         self.assertIn("| 2026-12-07 | $2.00 | $0.00 | $0.00 | $2.00 | 1 of 1 | n/a | n/a |", table)
 
     def test_merged_pulls_stop_at_the_first_page_updated_before_the_window(self):
@@ -219,6 +405,15 @@ class Weekly(unittest.TestCase):
         got = daily.merged_pulls("2026-12-01", None, get)
         self.assertEqual([p["number"] for p in got], [3, 2])
         self.assertEqual(asked, [1, 2])
+
+    def test_no_network_by_default(self):
+        import sys
+        from unittest import mock
+        with mock.patch.object(sys, "argv", ["daily.py", "--days", "1"]), \
+                mock.patch.object(daily, "history", lambda ref, days: []), \
+                mock.patch.object(daily, "cost_report", side_effect=AssertionError("network")), \
+                mock.patch("builtins.print"):
+            self.assertEqual(daily.main(), 0)
 
 
 if __name__ == "__main__":
