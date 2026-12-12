@@ -39,12 +39,13 @@ def without_history_problems(problems: list[str], shallow: bool) -> list[str]:
 
 
 class FakeGit:
-    """HEAD c0ffee000000, origin/main BASE, every release file's blob `blob-<n>` (n changes with `bump`); every path
-    a file tracked at HEAD but `missing.h`; `changed`: the paths that differ between any two commits (a failed
+    """HEAD `head` (c0ffee000000 unless given), origin/main BASE; every release file's blob `blob-<n>` at HEAD (n is
+    `version`) and `blob-1` at c0ffee000000 (so a HEAD of another commit and version is another release); every path
+    a file tracked at those two but `missing.h`; `changed`: the paths that differ between any two commits (a failed
     read's cause files); `generated`: the paths .gitattributes marks generated."""
 
-    def __init__(self, dirty=False, base=BASE, version=1, changed=(), generated=()):
-        self.dirty, self.base, self.version = dirty, base, version
+    def __init__(self, dirty=False, base=BASE, version=1, changed=(), generated=(), head="c0ffee000000"):
+        self.dirty, self.base, self.version, self.head = dirty, base, version, head
         self.changed, self.generated = set(changed), set(generated)
 
     def __call__(self, *args):
@@ -54,25 +55,40 @@ class FakeGit:
             return 0, "\n".join(p for p in args[args.index("--") + 1:] if p in self.changed)
         if args[:2] == ("cat-file", "-t"):
             commit, path = args[2].split(":", 1)
-            return (0, "blob") if commit == "c0ffee000000" and not path.endswith("missing.h") else (128, "")
+            known = commit in ("c0ffee000000", self.head)
+            return (0, "blob") if known and not path.endswith("missing.h") else (128, "")
         if args[0] == "check-attr":
             p = args[-1]
             return 0, f"{p}: linguist-generated: {'true' if p in self.generated else 'unspecified'}"
         if args[:2] == ("rev-parse", "--short=12"):
-            return 0, "c0ffee000000"
+            return 0, self.head
         if args[:3] == ("rev-parse", "--verify", "--quiet"):
             ref = args[3][: -len("^{commit}")]
             if ref == "origin/main":
                 return 0, self.base
-            return (0, ref) if ref in ("c0ffee000000", self.base, "a" * 40) else (1, "")
+            return (0, ref) if ref in ("c0ffee000000", self.head, self.base, "a" * 40) else (1, "")
         if args[0] == "rev-parse" and ":" in args[1]:
             commit, path = args[1].split(":", 1)
-            return (0, f"blob-{self.version}-{path}") if commit == "c0ffee000000" else (128, "")
+            if commit == self.head:
+                return 0, f"blob-{self.version}-{path}"
+            return (0, f"blob-1-{path}") if commit == "c0ffee000000" else (128, "")
         return 0, ""
 
 
+def address(i: int) -> int:
+    return 0x7100000000 + 16 * i
+
+
 def sampler(family, seed, count, version):
-    return [(f"src/reflection/F{i}.cpp", 0x7100000000 + 16 * i, f"C{i}::refl_Equals") for i in range(count)], 500
+    return [(f"src/reflection/F{i}.cpp", address(i), f"C{i}::refl_Equals") for i in range(count)], 500
+
+
+def members_but(*drop: int, renamed: dict | None = None):
+    """A fake members(): the family's functions C0 to C29 (the sampler's names and addresses), without those in
+    `drop`, and with those in `renamed` (index -> new name) under another name at the same address."""
+    renamed = renamed or {}
+    return lambda family, version: [(f"src/reflection/F{i}.cpp", address(i), renamed.get(i, f"C{i}::refl_Equals"))
+                                    for i in range(30) if i not in drop]
 
 
 CURRENT = lambda row: ("current", "")  # noqa: E731
@@ -83,13 +99,21 @@ class Draw(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.path = Path(self.tmp.name) / "family_reads.csv"
         self.path.write_text(HEADER + "\n", encoding="utf-8")
+        # record draws the sample again (its failed functions are names of it) and finds the functions to re-judge
+        # among the family's: the fake ones, never check.py's cache
+        for name, fake in (("sample", sampler), ("members", members_but())):
+            patcher = mock.patch.object(fr, name, fake)
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def draw(self, **kw):
-        return fr.draw(FAM, self.path, kw.pop("count", 20), "2.1.0", git=kw.pop("git", FakeGit()),
-                       state=kw.pop("state", CURRENT), sampler=sampler, today="2026-12-10", **kw)
+        """draw's row and sample; the re-judge entries of the last draw in self.entries."""
+        row, picked, self.entries = fr.draw(FAM, self.path, kw.pop("count", 20), "2.1.0", git=kw.pop("git", FakeGit()),
+                                            state=kw.pop("state", CURRENT), sampler=sampler, today="2026-12-10", **kw)
+        return row, picked
 
     def test_draw_writes_a_pending_row_with_its_derived_seed(self):
         row, picked = self.draw()
@@ -131,14 +155,17 @@ class Draw(unittest.TestCase):
         first, _ = self.draw()
         row = fr.record(FAM, self.path, 2, "independent subagent", "18 of 20 passed", ["include/x.h"], git=FakeGit(),
                         failed_functions=["C1::refl_Equals", "C2::refl_Equals"])
-        self.assertEqual((row["verdict"], row["failed"], row["cause"], row["failed_functions"]),
-                         ("fail", "2", "include/x.h", "C1::refl_Equals | C2::refl_Equals"))
+        self.assertEqual((row["verdict"], row["failed"], row["cause"], row["failed_functions"],
+                          row["failed_addresses"]),
+                         ("fail", "2", "include/x.h", "C1::refl_Equals | C2::refl_Equals", "0x7100000010 | 0x7100000020"))
         with self.assertRaisesRegex(SystemExit, "no re-read counts"):
             self.draw()
-        # once the generator or its data changed, the old read is another release's, and a draw is allowed, with
-        # nothing to re-judge (a new release starts afresh)
-        row, _ = self.draw(state=lambda r: ("changed", "x") if r["seed"] == first["seed"] else ("current", ""))
-        self.assertEqual(row["rejudge"], "")
+        # once the generator or its data changed, the old read is another release's, and a draw is allowed; its
+        # failed functions are carried into the new release and re-judged first (coordinator, second review of #1219)
+        row, _ = self.draw(git=FakeGit(head="d00d00000000", version=2),
+                           state=lambda r: ("changed", "x") if r["seed"] == first["seed"] else ("current", ""))
+        self.assertEqual(row["rejudge"], "C1::refl_Equals | C2::refl_Equals")
+        self.assertEqual([e[1] for e in self.entries], ["found", "found"])
 
     # owner, 2026-12-12: a failed read clears when a file named as its cause changes by content
 
@@ -228,7 +255,7 @@ class Draw(unittest.TestCase):
             fr.record(FAM, self.path, 0, "r", "", git=moved)
         with self.assertRaisesRegex(SystemExit, "not in the row's rejudge list"):
             fr.record(FAM, self.path, 0, "r", "", git=moved, rejudged=["C9::refl_Hash=pass"])
-        with self.assertRaisesRegex(SystemExit, "not NAME=pass or NAME=fail"):
+        with self.assertRaisesRegex(SystemExit, "not NAME=pass, NAME=fail or NAME=gone"):
             fr.record(FAM, self.path, 0, "r", "", git=moved, rejudged=["C1::refl_Equals=maybe"])
         # its own sample passed, the re-judged function failed again: a failed read, with a cause of its own
         with self.assertRaisesRegex(SystemExit, "names its cause"):
@@ -263,13 +290,15 @@ class Draw(unittest.TestCase):
     def test_two_causes_one_fixed_leaves_the_other_failure(self):
         # two functions failed on two headers; fixing one header allows the draw (any cause), and the read counts only
         # if every earlier failure now passes: the other function still fails, so the read fails
-        self.failed_read(["include/x.h", "include/y.h"], ["C1::refl_Equals", "C2::refl_Hash"])
+        self.failed_read(["include/x.h", "include/y.h"], ["C1::refl_Equals", "C2::refl_Equals"])
         half = FakeGit(changed=["include/x.h"])
         row, _ = self.draw(git=half)
-        self.assertEqual(row["rejudge"], "C1::refl_Equals | C2::refl_Hash")
+        self.assertEqual(row["rejudge"], "C1::refl_Equals | C2::refl_Equals")
         row = fr.record(FAM, self.path, 0, "r", "", ["include/y.h"], git=half,
-                        rejudged=["C1::refl_Equals=pass", "C2::refl_Hash=fail"])
-        self.assertEqual((row["verdict"], row["failed_functions"]), ("fail", "C2::refl_Hash"))
+                        rejudged=["C1::refl_Equals=pass", "C2::refl_Equals=fail"])
+        self.assertEqual((row["verdict"], row["failed_functions"], row["failed_addresses"]),
+                         ("fail", "C2::refl_Equals", "0x7100000020"))
+        self.assertIn("re-judged first: 1 pass, 1 fail", row["notes"])
         self.assertEqual(fr.problems(self.path, git=half, legacy=0, imports_from=0), [])
         # and with y.h unchanged since that read, no re-read counts
         with self.assertRaisesRegex(SystemExit, "no re-read counts"):
@@ -284,8 +313,97 @@ class Draw(unittest.TestCase):
                              encoding="utf-8")
         got = fr.problems(self.path, git=moved, legacy=0, imports_from=0)
         self.assertEqual(len(got), 1)
-        self.assertIn("rejudge (none) is not the failed functions of the cleared read it follows (C1::refl_Equals)",
+        self.assertIn("rejudge (none) is not the failed functions of the failed read it follows (C1::refl_Equals)",
                       got[0])
+
+    # the coordinator's second review of #1219: a failed function is a name of the read's own sample, and one that
+    # cannot be found again stops the draw, unless the release changed and its address is gone from the family
+
+    def test_record_refuses_a_failed_function_the_sample_does_not_have(self):
+        self.draw()
+        for bad in ("C99::refl_Invented", "refl_Equals", "C1::refl_Hash"):
+            with self.assertRaisesRegex(SystemExit, "is not a function of this read's sample", msg=bad):
+                fr.record(FAM, self.path, 1, "r", "", ["include/x.h"], git=FakeGit(), failed_functions=[bad])
+        # a name without its namespace is refused, with the sample's name offered
+        named = lambda *a: ([("src/reflection/GUI_CCreditsButton.cpp", 0x7100000040,  # noqa: E731
+                              "GUI::CCreditsButton::refl_GetClass")] * 20, 500)
+        with self.assertRaisesRegex(SystemExit, r"did you mean GUI::CCreditsButton::refl_GetClass\?"):
+            fr.record(FAM, self.path, 1, "r", "", ["include/x.h"], git=FakeGit(), sampler=named,
+                      failed_functions=["CCreditsButton::refl_GetClass"])
+        row = fr.record(FAM, self.path, 1, "r", "", ["include/x.h"], git=FakeGit(), sampler=named,
+                        failed_functions=["GUI::CCreditsButton::refl_GetClass"])
+        self.assertEqual(row["failed_addresses"], "0x7100000040")
+
+    def test_a_function_to_re_judge_absent_at_draw_time_stops_the_draw(self):
+        self.failed_read()
+        moved = FakeGit(changed=["include/x.h"])   # the same release: only the cause changed
+        before = self.path.read_text(encoding="utf-8")
+        # neither its name nor its address is in the family, and the release is the failed read's: the cache is stale
+        # or the name was never right; nothing is drawn, and the coordinator is told
+        with self.assertRaisesRegex(SystemExit, r"cannot be found to re-judge.*tell the coordinator.*C1::refl_Equals "
+                                                r"\(0x7100000010\) is in the family neither by name nor by address"):
+            self.draw(git=moved, index=members_but(1))
+        # the name at another address than the failed read recorded
+        with self.assertRaisesRegex(SystemExit, r"C1::refl_Equals is in the family at 0x7100000020, not at "
+                                                r"0x7100000010"):
+            self.draw(git=moved, index=lambda f, v: [("F.cpp", address(2), "C1::refl_Equals")])
+        self.assertEqual(self.path.read_text(encoding="utf-8"), before)
+        # a row with no address for it (a file edited by hand) cannot be re-judged either
+        self.path.write_text(before.replace(",0x7100000010", ","), encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "records no address for it"):
+            self.draw(git=moved)
+
+    def release_change(self) -> FakeGit:
+        """The failed read of C1, then another release (the generator or its data changed) at HEAD d00d00000000."""
+        first = self.failed_read()
+        self.old = lambda r: ("changed", "x") if r["seed"] == first["seed"] else ("current", "")  # noqa: E731
+        return FakeGit(head="d00d00000000", version=2)
+
+    def test_a_release_change_carries_the_failure_into_the_re_judge(self):
+        new = self.release_change()
+        row, _ = self.draw(git=new, state=self.old)
+        self.assertEqual(row["rejudge"], "C1::refl_Equals")
+        with self.assertRaisesRegex(SystemExit, "give --rejudged NAME=pass\\|fail for each of: C1::refl_Equals"):
+            fr.record(FAM, self.path, 0, "r", "", git=new)
+        row = fr.record(FAM, self.path, 0, "r", "", ["include/x.h"], git=new, rejudged=["C1::refl_Equals=fail"])
+        self.assertEqual((row["verdict"], row["failed_functions"], row["failed_addresses"]),
+                         ("fail", "C1::refl_Equals", "0x7100000010"))
+        self.assertEqual(fr.problems(self.path, git=new, legacy=0, imports_from=0), [])
+        # `check` derives the carried list from the file alone: emptied by hand, it fails
+        lines = fr.lines_of(self.path)
+        self.path.write_text("\n".join(lines[:-1] + [lines[-1].replace(",C1::refl_Equals,0x", ",,0x")]) + "\n",
+                             encoding="utf-8")
+        self.assertTrue(any("rejudge (none) is not the failed functions" in p
+                            for p in fr.problems(self.path, git=new, legacy=0, imports_from=0)))
+
+    def test_gone_only_by_address_after_a_release_change(self):
+        new = self.release_change()
+        # neither its name nor its address is in the family after the release change: resolved, as gone
+        row, _ = self.draw(git=new, state=self.old, index=members_but(1))
+        self.assertEqual([e[:2] for e in self.entries], [("C1::refl_Equals", "gone")])
+        with self.assertRaisesRegex(SystemExit, "it is gone .*give C1::refl_Equals=gone"):
+            fr.record(FAM, self.path, 0, "r", "", git=new, index=members_but(1), rejudged=["C1::refl_Equals=pass"])
+        # and `gone` is refused for a function that is still there
+        with self.assertRaisesRegex(SystemExit, "it is in reflection-declared at 0x7100000010: judge it"):
+            fr.record(FAM, self.path, 0, "r", "", git=new, rejudged=["C1::refl_Equals=gone"])
+        row = fr.record(FAM, self.path, 0, "r", "", git=new, index=members_but(1), rejudged=["C1::refl_Equals=gone"])
+        self.assertEqual((row["verdict"], row["failed_functions"]), ("pass", ""))
+        self.assertIn("1 gone (in the family by neither name nor address after a release change: C1::refl_Equals)",
+                      row["notes"])
+
+    def test_a_renamed_function_is_re_judged_by_its_address(self):
+        new = self.release_change()
+        renamed = members_but(renamed={1: "C1::refl_Renamed"})
+        self.draw(git=new, state=self.old, index=renamed)
+        self.assertEqual(self.entries, [("C1::refl_Equals", "renamed", "src/reflection/F1.cpp", address(1),
+                                         "C1::refl_Renamed")])
+        # a name that no longer matches resolves nothing: it is judged, under its recorded name
+        with self.assertRaisesRegex(SystemExit, "as C1::refl_Renamed: judge it"):
+            fr.record(FAM, self.path, 0, "r", "", git=new, index=renamed, rejudged=["C1::refl_Equals=gone"])
+        row = fr.record(FAM, self.path, 0, "r", "", ["include/x.h"], git=new, index=renamed,
+                        rejudged=["C1::refl_Equals=fail"])
+        self.assertEqual((row["verdict"], row["failed_functions"], row["failed_addresses"]),
+                         ("fail", "C1::refl_Equals", "0x7100000010"))
 
     def test_refused_while_the_generator_differs_from_head(self):
         with self.assertRaisesRegex(SystemExit, "differ from HEAD"):
@@ -381,8 +499,19 @@ class Check(unittest.TestCase):
                 return fr.problems(p, git=git or FakeGit(), legacy=legacy, imports_from=0, cause_from=cause_from)
         release = fr.release_id("c0ffee000000", progress.release_paths({"family": FAM, "scope": "s"}), FakeGit())
         fail = f"{FAM},s,c0ffee000000,2026-12-02,20,fail,r,n,1,{fr.derive_seed(FAM, release, BASE, 0)},{BASE}"
-        row = lambda cause, named="C1::refl_Equals": f"{fail},{cause},{named}"  # noqa: E731
+        def row(cause, named="C1::refl_Equals", addresses=None):
+            if addresses is None:   # one address for each name
+                addresses = " | ".join(f"{address(i):#x}" for i, _ in enumerate(progress.list_items(
+                    {"n": named}, "n")))
+            return f"{fail},{cause},{named},,{addresses}"
         self.assertEqual(check(row("include/x.h | include/y.h")), [])
+        # an address for each failed function, in lowercase hex, and only on a failed row
+        self.assertIn("0 failed addresses for 1 failed functions", check(row("include/x.h", addresses=""))[0])
+        self.assertIn("2 failed addresses for 1 failed functions", check(row("include/x.h", addresses="0x1 | 0x2"))[0])
+        self.assertIn("failed address '0x7100AFB940' is not 0x and lowercase hex",
+                      check(row("include/x.h", addresses="0x7100AFB940"))[0])
+        self.assertIn("failed addresses on a pass row", check(
+            f"{FAM},s,abc,2026-12-01,20,pass,r,n,0,1,,,,,0x10", legacy=1)[-1])
         # a failed drawn row from cause_from on names its cause and failed functions; before it, it may not
         self.assertIn("a failed read with no cause", check(row(""))[0])
         self.assertIn("a failed read with no failed functions", check(row("include/x.h", ""))[0])
@@ -413,9 +542,10 @@ class Check(unittest.TestCase):
         self.assertGreaterEqual(len(rows), fr.CAUSE_FROM_ROW)
         r = rows[fr.CAUSE_FROM_ROW - 1]
         self.assertEqual((r["generator_commit"], r["verdict"], progress.cause_paths(r),
-                          progress.list_items(r, "failed_functions"), r.get("rejudge") or ""),
+                          progress.list_items(r, "failed_functions"), r.get("rejudge") or "",
+                          progress.list_items(r, "failed_addresses")),
                          ("9ef7876a39d0", "fail", ["include/base/DeferredSet.h"],
-                          ["GUI::CCreditsButton::refl_GetClass"], ""))
+                          ["GUI::CCreditsButton::refl_GetClass"], "", ["0x7100afb940"]))
         self.assertTrue(all(not progress.cause_paths(r) and not r["failed_functions"]
                             for r in rows[:fr.CAUSE_FROM_ROW - 1]))
 
@@ -458,7 +588,7 @@ class AgainstTheBase(unittest.TestCase):
             self.assertIn("its rejudge changed", against(rows[0], rows[1].replace("C1::refl_Equals", ""))[0])
             # a base without the new columns compares only what it has (this pull request's own backfill)
             old_header = ",".join(c for c in progress.FAMILY_COLUMNS
-                                  if c not in ("cause", "failed_functions", "rejudge"))
+                                  if c not in ("cause", "failed_functions", "rejudge", "failed_addresses"))
             p.write_text(old_header + f"\n{FAM},s,c1,2026-12-12,20,fail,r,n,1,11,b\n", encoding="utf-8")
             git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "old")
             base = git(root, "rev-parse", "HEAD")

@@ -515,12 +515,14 @@ FAMILY_READS = ROOT / "data" / "family_reads.csv"
 # (tools/family_read.py draw); verdict `pending` for a draw not recorded yet; `cause`: for a failed read, the
 # repository paths its failures were caused by (owner, 2026-12-12: the read clears when one of them changes by
 # content; cause_changed); `failed_functions`: for a failed read, the functions that failed it, by the name the
-# sample gives; `rejudge`: for a read drawn after a cleared failed read, that read's failed functions, judged first
-# (the coordinator's application of 2026-12-12: the read passes only if every one of them now passes too, so a
-# verdict is `pass` exactly when `failed` is 0 and none of them is among its own `failed_functions`). The three
-# list columns separate their items with LIST_SEP.
+# sample gives; `rejudge`: for a read drawn after a failed read of the family (cleared by its cause, or by a release
+# change), that read's failed functions, judged first (the coordinator's application of 2026-12-12: the read passes
+# only if every one of them now passes too, so a verdict is `pass` exactly when `failed` is 0 and none of them is
+# among its own `failed_functions`); `failed_addresses`: the address of each of `failed_functions`, in order (a
+# function renamed later is found again by it; tools/family_read.py). The four list columns separate their items
+# with LIST_SEP.
 FAMILY_COLUMNS = ["family", "scope", "generator_commit", "date", "sample_size", "verdict", "reader", "notes", "failed",
-                  "seed", "seed_from", "cause", "failed_functions", "rejudge"]
+                  "seed", "seed_from", "cause", "failed_functions", "rejudge", "failed_addresses"]
 LIST_SEP = " | "
 CAUSE_SEP = LIST_SEP
 # A family's pooled reads pass when none failed and the one-sided upper bound on its failing share, at
@@ -821,7 +823,7 @@ def cause_paths(row: dict) -> list[str]:
 
 
 def list_items(row: dict, column: str) -> list[str]:
-    """The items of one of the list columns (`cause`, `failed_functions`, `rejudge`), split at `|`; [] when empty."""
+    """The items of one of the list columns (`cause`, `failed_functions`, `rejudge`, `failed_addresses`), split at `|`; [] when empty."""
     return [p.strip() for p in (row.get(column) or "").split("|") if p.strip()]
 
 
