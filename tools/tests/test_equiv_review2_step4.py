@@ -546,6 +546,18 @@ class PullRequestRows(unittest.TestCase):
         self.assertNotIn("--over-cap-accepted", text)
         self.assertIn(f"name: {equiv_audit.REJUDGE_JOB}", text)
 
+    def test_the_step_clears_its_inputs_and_writes_them_from_arrays(self):
+        # Set-Content fed nothing leaves the file of the last run on the persistent runner (#1216 over #1218).
+        text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
+            encoding="utf-8")
+        check = text[text.index("\n  check:"):text.index("\n  rejudge:")]
+        step = check[check.index("Verdicts this pull request adds or changes"):]
+        self.assertIn("'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt'", step)
+        self.assertIn("Remove-Item -Force -ErrorAction SilentlyContinue", step)
+        for name in ("changed", "formats", "sample"):
+            self.assertRegex(step, rf"Set-Content [^\n]*{name}\.txt' -Value @\(")
+        self.assertNotRegex(step, r"\| Set-Content")
+
     def test_format_only_counts_a_changed_proof_or_cross_check(self):
         b = dict(claim(1, digest="a2:x"), proof="walk", crosscheck="pass")
         self.assertTrue(equiv_audit.format_only(b, dict(b, digest="a3:y")))         # (the restamp alone)
