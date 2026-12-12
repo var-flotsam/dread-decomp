@@ -179,7 +179,8 @@ jobs:
       # the finding exactly; port/sample_duplicates.txt's files are left out, as the port leaves them out
       # (tools/one_definition.py). Its own compiler cache (the IR step; ccache passes the IR-to-object step through),
       # in a directory and a cache entry of its own, so the -O0 output never evicts the port sweep's -O2 objects.
-      # First the known list against the pull request's base: it only shrinks (no row added, no count raised).
+      # First the known list against the pull request's base: it only shrinks (no row added, no count raised, no unit
+      # added to a row).
       - name: One definition's known list against the base (tools/one_definition.py --base)
         if: github.event_name == 'pull_request'
         env:

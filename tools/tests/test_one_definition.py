@@ -2,8 +2,9 @@
 with extended section indexes built here, port/sample_duplicates.txt, the known list's ratchet, and (with a clang++
 that can target x86_64-linux-gnu) the whole reading on small sources compiled here as the tool compiles src/: two
 bodies of one inline operator, as in #1159; inline functions that differ only in a local array, a jump table or a
-same-named file-static helper; one inline function each unit lays out differently; one name with two types. The
-sources are made up for the tests (the review of pull request #1206, cases A to S)."""
+same-named file-static helper or a file-static function a helper calls; one inline function each unit lays out
+differently; one name with two types, structures of two sizes, vtables of two lengths. The sources are made up for
+the tests (the reviews of pull request #1206, cases A to S, J3 to J7, T1 to T3 and V1)."""
 
 import contextlib
 import io
@@ -21,8 +22,8 @@ import one_definition as od
 import port_sweep
 
 
-def unit(source, strong=None, weak=None, functions=(), types=None):
-    return od.Unit(source, dict(strong or {}), dict(weak or {}), set(functions), dict(types or {}))
+def unit(source, strong=None, weak=None, functions=(), types=None, declared=()):
+    return od.Unit(source, dict(strong or {}), dict(weak or {}), set(functions), dict(types or {}), set(declared))
 
 
 class Find(unittest.TestCase):
@@ -104,6 +105,43 @@ class Find(unittest.TestCase):
         self.assertEqual(found[0]["types"], {'%"base::reflection::CType" / %UnkReflType': ["src/a.cpp", "src/b.cpp"],
                                              "i32": ["src/c.cpp"]})
 
+    def test_structures_of_other_sizes_are_compared(self):
+        units = [unit("src/a.cpp", types={"_Z1fv": "void (ptr sret(%A#24))", "g_s": "%A#4"}),
+                 unit("src/b.cpp", types={"_Z1fv": "void (ptr sret(%B#64))", "g_s": '%"{ i32 }"#4'})]
+        self.assertEqual([(f["kind"], f["name"]) for f in od.find(units, {})], [("TYPES", "_Z1fv")])
+
+    def test_a_variable_declared_as_a_smaller_structure(self):
+        # A placeholder structure that names only the members a unit uses: no read past the object's end.
+        defined = unit("src/a.cpp", types={"g_s": '%"base::CType"#224', "_ZTV1V": '%"{ [5 x ptr] }"#40'})
+        smaller = unit("src/b.cpp", types={"g_s": "%UnkType#72", "_ZTV1V": '%"{ [4 x ptr] }"#32'},
+                       declared={"g_s", "_ZTV1V"})
+        found = od.find([defined, smaller], {})
+        self.assertEqual([(f["kind"], f["name"]) for f in found], [("TYPES", "_ZTV1V")])  # a vtable: whole
+        larger = unit("src/c.cpp", types={"g_s": "%UnkBig#256"}, declared={"g_s"})
+        found = od.find([defined, smaller, larger], {})
+        self.assertEqual(found[1]["types"], {'%"base::CType"#224 / %UnkType#72': ["src/a.cpp", "src/b.cpp"],
+                                             "%UnkBig#256": ["src/c.cpp"]})
+        scalar = unit("src/d.cpp", types={"g_s": "i32"}, declared={"g_s"})
+        self.assertEqual(len(od.find([defined, scalar], {})), 1)  # not a structure: compared as before
+        # declarations only: each structure no larger than the largest
+        self.assertEqual(od.find([smaller, unit("src/c.cpp", types={"g_s": "%UnkBig#256"}, declared={"g_s"})], {}), [])
+
+    def test_shape_sizes(self):
+        self.assertEqual(od.shape_size("%T#24"), 24)
+        self.assertEqual(od.shape_size("[3 x %T#8]"), 24)
+        self.assertEqual(od.shape_size("i32"), 4)
+        self.assertIsNone(od.shape_size("%T#?"))
+        self.assertIsNone(od.shape_size("void (ptr)"))
+
+    def test_an_opaque_structure_matches_any_size(self):
+        units = [unit("src/a.cpp", types={"g_s": "%A#?"}), unit("src/b.cpp", types={"g_s": "%B#24"})]
+        self.assertEqual(od.find(units, {}), [])
+        units.append(unit("src/c.cpp", types={"g_s": "%C#32"}))
+        found = od.find(units, {})
+        self.assertEqual(found[0]["types"], {"%A#? / %B#24": ["src/a.cpp", "src/b.cpp"], "%C#32": ["src/c.cpp"]})
+        units = [unit("src/a.cpp", types={"g_t": "[0 x %A#?]"}), unit("src/b.cpp", types={"g_t": "[3 x %B#8]"})]
+        self.assertEqual(od.find(units, {}), [])
+
     def test_an_address_only_declaration_matches_any_type(self):
         units = [unit("src/a.cpp", types={"g_x": "[0 x i8]"}), unit("src/b.cpp", types={"g_x": "%UnkThing"})]
         self.assertEqual(od.find(units, {}), [])
@@ -128,7 +166,9 @@ class IrTypes(unittest.TestCase):
               "declare { i64, i64 } @_Z4pairv() #1\n")
         self.assertEqual(od.ir_types(ir), {
             "_Z3getPv": "ptr (ptr)", "foo_c": "void (double)", "printf": "i32 (ptr, ...)",
-            "_Z1fv": "void (ptr sret(%W))", "quoted.name": "i32 (i32)", "_Z4pairv": "{ i64, i64 } ()"})
+            "_Z1fv": "void (ptr sret(%W#?))", "quoted.name": "i32 (i32)", "_Z4pairv": "{ i64, i64 } ()"})
+        sized = "%struct.W.12 = type { i32, [5 x i8], ptr }\n" + ir
+        self.assertEqual(od.ir_types(sized)["_Z1fv"], "void (ptr sret(%W#24))")
 
     def test_variables(self):
         ir = ("@g_inl = linkonce_odr global i32 0, comdat, align 4\n"
@@ -142,8 +182,29 @@ class IrTypes(unittest.TestCase):
               "@_ZN1SC1Ev = dso_local unnamed_addr alias void (ptr), ptr @_ZN1SC2Ev\n"
               "@g_tls = thread_local(initialexec) global i32 0, align 4\n")
         self.assertEqual(od.ir_types(ir), {
-            "g_inl": "i32", "g_val": "float", "g_s": "%S", "g_t": '%"ns::T<int>"', "g_x": "{ i32, i32 }",
-            "g_arr": "[0 x %E]", "g_tls": "i32"})
+            "g_inl": "i32", "g_val": "float", "g_s": "%S#?", "g_t": '%"ns::T<int>"#?', "g_u": "%\"{ i32, [4 x i8] }\"#8",
+            "g_x": '%"{ i32, i32 }"#8', "g_arr": "[0 x %E#?]", "g_tls": "i32"})
+        sized = ('%"struct.ns::T<int>.1" = type { i8, i64 }\n%class.S.3 = type opaque\n'
+                 "%struct.E = type <{ i8, i32 }>\n" + ir)
+        got = od.ir_types(sized)
+        self.assertEqual((got["g_t"], got["g_s"], got["g_arr"]), ('%"ns::T<int>"#16', "%S#?", "[0 x %E#5]"))
+
+    def test_sizes(self):
+        lay = od.Layouts(od.type_definitions(
+            "%struct.A = type { i8, i64 }\n%struct.B = type { %struct.A, i32 }\n%struct.C = type { [3 x %struct.B] }\n"
+            "%struct.D = type <{ i8, i64 }>\n%struct.F = type { x86_fp80, i1 }\n%struct.G = type { <4 x float>, i8 }\n"
+            "%struct.H = type opaque\n%struct.I = type { %struct.H, i32 }\n%struct.J = type {}\n"))
+        sizes = {n: lay.size("%struct." + n) for n in "ABCDFGHIJ"}
+        self.assertEqual(sizes, {"A": "16", "B": "24", "C": "72", "D": "9", "F": "32", "G": "32", "H": "?",
+                                 "I": "?", "J": "0"})
+        self.assertEqual(lay.size("{ [5 x ptr] }"), "40")
+        self.assertEqual(lay.size("i48"), "8")
+
+    def test_a_vtable_definition_is_compared_by_size(self):
+        ir = ("@_ZTV1V = dso_local unnamed_addr constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr null, ptr @a,"
+              " ptr @b, ptr @c] }, align 8\n"
+              "@_ZTV1W = external unnamed_addr constant { [4 x ptr] }, align 8\n")
+        self.assertEqual(od.ir_types(ir), {"_ZTV1V": '%"{ [5 x ptr] }"#40', "_ZTV1W": '%"{ [4 x ptr] }"#32'})
 
     def test_a_long_initializer_is_not_read_past_the_type(self):
         line = "@g_big = dso_local global [3 x i32] [" + ", ".join(["i32 7"] * 3000) + "], align 4\n"
@@ -256,6 +317,17 @@ class Known(unittest.TestCase):
         self.assertIn("lower its row", od.judge([dict(two, kind="BODIES", groups=[["a"]])], rows)[0])
         self.assertEqual(od.judge([other], rows), ["not in the known list"])
 
+    def test_judge_by_units(self):
+        rows = {("BODIES", "_Z1kf"): {"count": 2, "sources": {"a", "b", "c"}, "reason": "r"}}
+        found = {"kind": "BODIES", "name": "_Z1kf", "sources": ["a", "b", "c"], "groups": [["a", "b"], ["c"]]}
+        self.assertEqual(od.judge([found], rows), [""])
+        more = dict(found, sources=["a", "b", "c", "d"], groups=[["a", "b", "d"], ["c"]])
+        self.assertIn("units its row does not list: d", od.judge([more], rows)[0])
+        self.assertIn("units its row does not list: d", od.judge([more], rows, partial=True)[0])
+        fewer = dict(found, sources=["a", "c"], groups=[["a"], ["c"]])
+        self.assertIn("take off its row: b", od.judge([fewer], rows)[0])
+        self.assertEqual(od.judge([fewer], rows, partial=True), [""])
+
     def test_counts(self):
         self.assertEqual(od.count({"kind": "STRONG", "sources": ["a", "b", "c"]}), 3)
         self.assertEqual(od.count({"kind": "SIGNATURES", "symbols": {"f(int)": ["a"], "f(float)": ["b"]}}), 2)
@@ -272,15 +344,43 @@ class Known(unittest.TestCase):
         self.assertEqual(od.stale_rows(rows, [two]), [("BODIES", "_Z1gf")])
 
     def test_the_ratchet(self):
-        base = od.parse_known('kind,name,count,reason\nBODIES,_Z1kf,3,"r, with a comma"\nBODIES,_Z1gf,2,r\n')
-        self.assertEqual(base[("BODIES", "_Z1kf")], {"count": 3, "reason": "r, with a comma"})
-        lowered = {("BODIES", "_Z1kf"): {"count": 2, "reason": "r"}}
+        base = od.parse_known('kind,name,count,sources,reason\nBODIES,_Z1kf,3,a b c,"r, with a comma"\n'
+                              "BODIES,_Z1gf,2,a b,r\n")
+        self.assertEqual(base[("BODIES", "_Z1kf")], {"count": 3, "sources": {"a", "b", "c"}, "reason": "r, with a comma"})
+        lowered = {("BODIES", "_Z1kf"): {"count": 2, "sources": {"a", "b"}, "reason": "r"}}
         self.assertEqual(od.ratchet(base, lowered), [])
-        raised = {**base, ("BODIES", "_Z1gf"): {"count": 3, "reason": "r"}}
+        raised = {**base, ("BODIES", "_Z1gf"): {"count": 3, "sources": {"a", "b"}, "reason": "r"}}
         self.assertEqual(len(od.ratchet(base, raised)), 1)
         self.assertIn("raised from 2 to 3", od.ratchet(base, raised)[0])
-        added = {**base, ("TYPES", "g_x"): {"count": 2, "reason": "r"}}
+        added = {**base, ("TYPES", "g_x"): {"count": 2, "sources": {"a", "b"}, "reason": "r"}}
         self.assertIn("a new row", od.ratchet(base, added)[0])
+        # a new unit repeating a known body, at the same count
+        unit_added = {**base, ("BODIES", "_Z1gf"): {"count": 2, "sources": {"a", "b", "d"}, "reason": "r"}}
+        self.assertEqual(od.ratchet(base, unit_added), ["BODIES _Z1gf: units added: d"])
+        swapped = {**base, ("BODIES", "_Z1gf"): {"count": 2, "sources": {"a", "d"}, "reason": "r"}}
+        self.assertEqual(len(od.ratchet(base, swapped)), 1)
+        # a renamed file: the new path did not exist at the base and the row has no more units than before
+        self.assertEqual(od.ratchet(base, swapped, existed=lambda p: p != "d"), [])
+        self.assertEqual(len(od.ratchet(base, unit_added, existed=lambda p: p != "d")), 1)
+        # a list written before the sources column: the count alone
+        old = od.parse_known("kind,name,count,reason\nBODIES,_Z1gf,2,r\n")
+        self.assertEqual(old[("BODIES", "_Z1gf")]["sources"], None)
+        self.assertEqual(od.ratchet(old, {("BODIES", "_Z1gf"): unit_added[("BODIES", "_Z1gf")]}), [])
+
+    def test_known_at(self):
+        with mock.patch.object(od, "_git") as git:
+            git.return_value = subprocess.CompletedProcess([], 0, "", "")
+            self.assertIsNone(od.known_at("abc"))  # the revision has no such file
+            git.side_effect = [subprocess.CompletedProcess([], 0, od.KNOWN_REL + "\n", ""),
+                               subprocess.CompletedProcess([], 0, "kind,name,count,reason\n", "")]
+            self.assertEqual(od.known_at("abc"), "kind,name,count,reason\n")
+            git.side_effect = [subprocess.CompletedProcess([], 128, "", "fatal: not a tree object")]
+            with self.assertRaises(SystemExit):
+                od.known_at("abc")
+            git.side_effect = [subprocess.CompletedProcess([], 0, od.KNOWN_REL + "\n", ""),
+                               subprocess.CompletedProcess([], 128, "", "fatal: bad object")]
+            with self.assertRaises(SystemExit):
+                od.known_at("abc")
 
     def test_the_repository_list(self):
         rows = od.known()
@@ -288,6 +388,10 @@ class Known(unittest.TestCase):
             self.assertIn(kind, od.KINDS, name)
             self.assertGreaterEqual(row["count"], 2, name)
             self.assertTrue(row["reason"].strip(), name)
+            self.assertIsNotNone(row["sources"], name)
+            self.assertGreaterEqual(len(row["sources"]), 2 if kind != "SIGNATURES" else 1, name)
+            for src in row["sources"]:
+                self.assertTrue(src.startswith("src/"), src)
 
 
 class Run(unittest.TestCase):
@@ -301,6 +405,38 @@ class Run(unittest.TestCase):
         self.assertIn("NOT COMPILED src/flag_id/fn_7100227448.cpp", out.getvalue())
         self.assertIn("NOT COMPILED 1;", out.getvalue())
         self.assertNotIn("STALE ", out.getvalue().replace("STALE 0", ""))
+
+    def test_an_object_without_its_ir_fails_the_run(self):
+        src = od.ROOT / "src/flag_id/fn_7100227448.cpp"
+        with tempfile.TemporaryDirectory() as tmp:
+            obj = port_sweep.obj_path(src, Path(tmp))
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            obj.write_bytes(b"")
+            argv = ["one_definition.py", "--no-compile", "--objects", tmp, "--only", r"^src/flag_id/fn_7100227448\.cpp$"]
+            out = io.StringIO()
+            with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(out):
+                code = od.main()
+        self.assertEqual(code, 1)
+        self.assertIn("NOT COMPILED src/flag_id/fn_7100227448.cpp: no IR at", out.getvalue())
+
+    def test_the_default_folder_is_removed_unless_kept(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "objs"
+            for keep in (False, True):
+                folder.mkdir(exist_ok=True)
+                argv = ["one_definition.py", "--only", r"^src/nothing-matches$"] + (["--keep"] if keep else [])
+                out = io.StringIO()
+                with mock.patch.object(sys, "argv", argv), mock.patch.object(od, "default_objects", return_value=folder), \
+                        mock.patch.object(port_sweep, "compiler_version", return_value="clang"), \
+                        contextlib.redirect_stdout(out):
+                    self.assertEqual(od.main(), 0)
+                self.assertEqual(folder.is_dir(), keep)
+            argv = ["one_definition.py", "--only", r"^src/nothing-matches$", "--objects", str(folder)]
+            with mock.patch.object(sys, "argv", argv), mock.patch.object(port_sweep, "compiler_version",
+                                                                         return_value="clang"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                od.main()
+            self.assertTrue(folder.is_dir())
 
     def test_an_address_inside_a_template_argument_is_not_the_function(self):
         names = {"_Z1fv": "f<&fn_7100000010>()", "_Z12fn_7100000010v": "fn_7100000010()"}
@@ -392,6 +528,55 @@ class Objects(unittest.TestCase):
             "a.cpp": "extern int ext1(); static int h() { return ext1(); } inline int k() { return h(); } int ua() { return k(); }\n",
             "b.cpp": "extern int ext2(); static int h() { return ext2(); } inline int k() { return h(); } int ub() { return k(); }\n",
         }), [("BODIES", "k()")])
+
+    # The re-review's cases (dd1c2a8f0): a file-static function's call to another in the same unit.
+
+    def test_j3_a_table_two_file_static_calls_down(self):
+        self.assertEqual(self.kinds({
+            "a.cpp": "static int t(int i) { const int q[6] = {1,2,3,4,5,6}; return q[i]; } static int h(int i) { return t(i); }"
+                     " inline int k(int i) { return h(i); } int ua(int i) { return k(i); }\n",
+            "b.cpp": "static int t(int i) { const int q[6] = {1,2,3,4,5,7}; return q[i]; } static int h(int i) { return t(i); }"
+                     " inline int k(int i) { return h(i); } int ub(int i) { return k(i); }\n",
+        }), [("BODIES", "k(int)")])
+
+    def test_j6_a_file_static_callee_of_a_file_static_helper(self):
+        self.assertEqual(self.kinds({
+            "a.cpp": "static int t() { return 1; } static int h() { return t(); } inline int k() { return h(); } int ua() { return k(); }\n",
+            "b.cpp": "static int t() { return 2; } static int h() { return t(); } inline int k() { return h(); } int ub() { return k(); }\n",
+        }), [("BODIES", "k()")])
+
+    def test_j7_the_same_file_static_chain_laid_out_differently(self):
+        self.assertEqual(self.kinds({
+            "a.cpp": "int pre1() { return 0; } static int t() { return 1; } static int h() { return t(); }"
+                     " inline int k() { return h(); } int ua() { return k(); }\n",
+            "b.cpp": "static int t() { return 1; } static int h() { return t(); } inline int k() { return h(); } int ub() { return k(); }\n",
+        }), [])
+
+    def test_t1_t2_t3_structures_of_other_sizes(self):
+        self.assertEqual(sorted(self.kinds({
+            "a.cpp": "struct Big1 { long a[3]; }; Big1 fn_7100000030() { return Big1{}; }\n"
+                     'struct P1 { long a[3]; }; extern "C" long cpass(P1 p) { return p.a[0]; }\n'
+                     "struct G1 { int a; }; G1 g_unk_7100000050;\n",
+            "b.cpp": "struct Big2 { long a[8]; }; Big2 fn_7100000030(); long ub() { return fn_7100000030().a[7]; }\n"
+                     'struct P2 { long a[6]; }; extern "C" long cpass(P2 p); long ub2() { P2 p{}; return cpass(p); }\n'
+                     "struct G2 { int a[16]; }; extern G2 g_unk_7100000050; int ub3() { return g_unk_7100000050.a[15]; }\n",
+        })), [("TYPES", "cpass"), ("TYPES", "fn_7100000030()"), ("TYPES", "g_unk_7100000050")])
+
+    def test_v1_a_vtable_of_three_slots_and_of_two(self):
+        self.assertEqual(self.kinds({
+            "a.cpp": "struct V { virtual void k(); virtual int f(); virtual int g(); }; void V::k() {} int V::f() { return 1; }"
+                     " int V::g() { return 2; }\n",
+            "b.cpp": "struct V { virtual void k(); virtual int f(); V() {} }; V* ub() { return new V; }\n",
+        }), [("TYPES", "vtable for V")])
+
+    def test_a_literal_initializer_against_another_type(self):
+        self.assertEqual(self.kinds({
+            "a.cpp": "union U8 { int i; char c[12]; }; U8 g_un = { 5 };\n"
+                     "struct PadS { char c; long l; }; PadS g_pad = { 1, 2 };\n"
+                     "struct PadT { char c; long l; }; PadT g_same = { 1, 2 };\n",
+            "b.cpp": "extern int g_un; extern int g_pad; struct PadT { char c; long l; }; extern PadT g_same;\n"
+                     "int ub() { return g_un + g_pad + g_same.c; }\n",
+        }), [("TYPES", "g_pad"), ("TYPES", "g_un")])
 
     def test_the_same_tables_and_helpers_laid_out_differently(self):
         shared = (self.SWITCH.format(0, 1, 2, 3, 4) +

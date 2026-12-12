@@ -25,16 +25,22 @@ frontend runs once and both are read. It fails on:
               function's return and parameter types (so a C++ name whose mangling is the same but whose return
               type differs, and an extern "C" function declared with other parameters), a variable's type (a
               global defined `int` and declared `float` elsewhere; an inline variable of two types; an array of
-              one bound and of another). Types are compared as IR types with structures' names erased: scalars,
-              arrays and their bounds, by-value structures in a return or a parameter as the ABI passes them
-              (in registers, as a literal structure, or in memory, `sret`/`byval`), pointers as `ptr` (LLVM's
-              pointers carry no pointee type). Which structure a name is (placeholder against real class names,
-              two placeholders for one object) is struct_check.py's and the placeholder ratchet's (R2-13), not
-              this check's. A declaration of an array of unknown bound matches any bound of the same element; an
-              address-only declaration (`[0 x i8]`, an extern byte array of unknown bound) matches any type; a
-              variable defined with an initializer of a literal structure type (the compiler's form for a union
-              or padded initializer) is not compared; and src/lifted/'s types are not compared (the semantic lift
-              declares and defines each function and global with a generic type; its bodies are compared);
+              one bound and of another; a vtable of three slots and of two). Types are compared as IR types
+              with structures' names erased and their sizes kept (x86-64 layout, from each unit's own type
+              definitions): scalars, arrays and their bounds, by-value structures in a return or a parameter as
+              the ABI passes them (in registers, as a literal structure, or in memory, `sret`/`byval`, by size),
+              structures by size, pointers as `ptr` (LLVM's pointers carry no pointee type). Which structure a
+              name is (placeholder against real class names, two placeholders for one object) is
+              struct_check.py's and the placeholder ratchet's (R2-13), not this check's. A variable of a literal
+              structure type (a vtable, `{ [N x ptr] }`; a union's or a padded structure's initializer) is
+              compared as a structure of its size. A variable declared as a structure no larger than its
+              definition (or, with no definition in src/, than its largest declaration) matches it: a
+              placeholder naming the members a unit uses, which reads nothing past the object's end; a vtable,
+              a VTT or a type_info is compared whole. A declaration of an array of unknown bound matches any bound
+              of the same element; a structure a unit has opaque (declared, never defined) matches any size; an
+              address-only declaration (`[0 x i8]`, an extern byte array of unknown bound) matches any type; and
+              src/lifted/'s types are not compared (the semantic lift declares and defines each function and
+              global with a generic type; its bodies are compared);
   SIGNATURES  one function address defined under more than one linker name: two signatures of one function,
               which no linker notices (each caller gets its own copy). A function is known by its placeholder
               (fn_<addr>, Unk_fn_<addr>), or by the member function name the function list (data/functions/)
@@ -43,33 +49,41 @@ frontend runs once and both are read. It fails on:
 What is not caught: two inline definitions whose machine code and IR types are the same but whose C++ types
 differ (a function returning a pointer to one structure in one unit and to another in a second unit, with the
 same bytes); a declaration whose IR type is the same as the definition's (`int` and `unsigned`, `T*` and `U*`,
-two structures of different names or layouts); src/lifted/'s types. decl_check.py's one-declaration rule
-covers fn_ and g_unk_ declarations at the source.
+two structures of different names or members but one size; a variable declared as a smaller structure than it
+is defined); src/lifted/'s types. decl_check.py's
+one-declaration rule covers fn_ and g_unk_ declarations at the source.
 
 The objects that port/sample_duplicates.txt lists are left out, as port/CMakeLists.txt and tools/port_link.py
 leave them out of the port: the frozen Phase 3 identification samples that define a function another source
 also defines. A listed file that no longer duplicates any definition fails the check (STALE), so the list stays
 what it says.
 
-The findings already on main are listed in data/one_definition_known.csv (kind, name, count, reason), to be fixed
-in src/ and then deleted. A listed finding passes when it defines its name exactly `count` ways (bodies, types,
-signatures or objects); more fails, and fewer fails until the row is lowered; a row whose name is defined once
-now fails (STALE). --base REF compares the list with REF's and fails when a row was added or a count raised, so
-the list only shrinks (CI runs it against a pull request's base). With --only, only the files named are
-compiled, so the rows' lower counts and stale rows are not judged (a row whose name the subset defines more
-ways than the row says still fails). A source that does not compile fails the run.
+The findings already on main are listed in data/one_definition_known.csv (kind, name, count, sources, reason),
+to be fixed in src/ and then deleted. A listed finding passes when it defines its name exactly `count` ways
+(bodies, types, signatures or objects) in exactly the units `sources` lists (space-separated); more ways or a
+unit the row does not list fails (a new unit repeating a known body or type), and fewer of either fails until
+the row is lowered; a row whose name is defined once now fails (STALE). --base REF compares the list with REF's
+and fails when a row was added, a count raised or a unit added to a row (a unit that did not exist at REF may
+take the place of one the row lost: a renamed file), so the list only shrinks (CI runs it against a pull
+request's base); a revision git cannot read fails, and only a revision without the file passes as having
+nothing to compare. With --only, only the files named are compiled, so the rows' lower counts, missing units and
+stale rows are not judged (a row whose name the subset defines more ways, or in a unit the row does not list,
+still fails). A source that does not compile fails the run.
 
-Objects go to build/port/one_definition/<worktree>-<hash of its path>/ (one folder per worktree, so two
+Objects and IR go to build/port/one_definition/<worktree>-<hash of its path>/ (one folder per worktree, so two
 worktrees sharing build/ through a junction never read each other's objects; with --objects, elsewhere), the
-report to stdout and, with --json, to a file. --no-compile checks objects already built. The target is
-x86_64-linux-gnu whatever the host, so the objects are ELF on every system; standard library only (it imports
-tools/port_sweep.py for the flags).
+report to stdout and, with --json, to a file. The default folder (about 550 MB) is removed at the end of a
+compiling run unless --keep is given; an --objects folder is never removed. --no-compile checks objects already
+built (by a run with --keep, or into --objects); a source with no object or no IR there is NOT COMPILED. The
+target is x86_64-linux-gnu whatever the host, so the objects are ELF on every system; standard library only (it
+imports tools/port_sweep.py for the flags).
 
 Usage:
   python tools/one_definition.py                         # compile src/ at -O0 and check
   python tools/one_definition.py --jobs 16 --json build/port/one_definition.json
-  python tools/one_definition.py --no-compile            # check the objects of an earlier run
-  python tools/one_definition.py --base origin/main      # the known list against the base's: no row added or raised
+  python tools/one_definition.py --keep                  # the same, keeping the objects
+  python tools/one_definition.py --no-compile            # check the objects a run with --keep left
+  python tools/one_definition.py --base origin/main      # the known list against the base's: no row or unit added
 """
 
 from __future__ import annotations
@@ -82,6 +96,7 @@ import io
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -425,13 +440,98 @@ TYPE_ATTRIBUTES = ("sret(", "byval(", "inalloca(", "preallocated(")
 ANY_BOUND = re.compile(r"^\[0 x ")
 BOUNDED = re.compile(r"^\[\d+ x ")
 ADDRESS_ONLY = "[0 x i8]"
-STRUCT_NAME = re.compile(r'%"[^"]*"|%[-a-zA-Z$._][-a-zA-Z$._0-9]*')
+# A structure's name in a normalised type, with the size the unit gives it (`#24`; `#?` when the unit has it
+# opaque); the shape keeps the size and erases the name.
+STRUCT_NAME = re.compile(r'(?:%"[^"]*"|%[-a-zA-Z$._][-a-zA-Z$._0-9]*)(#(?:\d+|\?))?')
+RAW_STRUCT = re.compile(r'%"(?:[^"\\]|\\.)*"|%[-a-zA-Z$._][-a-zA-Z$._0-9]*')
+SIZE_MARK = re.compile(r"#(\d+|\?)")
+# x86-64 System V: each IR scalar's size and alignment in bytes.
+SCALARS = {"i1": (1, 1), "i8": (1, 1), "i16": (2, 2), "i32": (4, 4), "i64": (8, 8), "i128": (16, 16),
+           "half": (2, 2), "bfloat": (2, 2), "float": (4, 4), "double": (8, 8), "x86_fp80": (16, 16),
+           "fp128": (16, 16), "ptr": (8, 8)}
 # The semantic lift's units declare and define each function and global with a generic type (an integer or pointer
 # return whatever the function returns, a byte array): scaffolding that shrinks to zero (docs/HANDOFF.md), whose
 # about 1,400 disagreements with the hand-written signatures would each be a known row to delete as the lift
 # shrinks. Their types are not compared; their bodies are.
 LIFTED = "src/lifted/"
-VARIABLE_PREFIX = 4096  # characters of a variable's line read: its type comes before any initializer
+VARIABLE_PREFIX = 1 << 16  # characters of a variable's line read: its type comes before any initializer
+
+
+class Layouts:
+    """The size and alignment of each IR type of one module, from its `%name = type ...` lines (x86-64)."""
+
+    def __init__(self, defs: dict[str, str] | None = None):
+        self.defs = defs or {}
+        self.memo: dict[str, tuple[int, int] | None] = {}
+
+    def of(self, t: str, depth: int = 0) -> tuple[int, int] | None:
+        """(size, alignment) of a type; None when it is opaque or not understood."""
+        t = t.strip()
+        if t in SCALARS:
+            return SCALARS[t]
+        if t.startswith("ptr"):
+            return 8, 8
+        if depth > 64:
+            return None
+        m = re.fullmatch(r"i(\d+)", t)
+        if m:
+            size = (int(m.group(1)) + 7) // 8
+            align = 1
+            while align < min(size, 16):
+                align *= 2
+            return -(-size // align) * align, align
+        if t.startswith("%"):
+            if t not in self.memo:
+                self.memo[t] = None  # a type that contains itself by value has no size
+                body_ = self.defs.get(t)
+                self.memo[t] = None if body_ is None or body_ == "opaque" else self.of(body_, depth + 1)
+            return self.memo[t]
+        packed = t.startswith("<{")
+        if packed or t.startswith("{"):
+            inner = t[2:-2] if packed else t[1:-1]
+            off, align = 0, 1
+            for f in (split_top(inner) if inner.strip() else []):
+                got = self.of(f, depth + 1)
+                if got is None:
+                    return None
+                s, a = got
+                if not packed:
+                    off = -(-off // a) * a
+                    align = max(align, a)
+                off += s
+            return -(-off // align) * align, align
+        m = re.fullmatch(r"([\[<])(\d+) x (.*)[\]>]", t)
+        if m:
+            got = self.of(m.group(3), depth + 1)
+            if got is None:
+                return None
+            n, (s, a) = int(m.group(2)), got
+            if m.group(1) == "[":
+                return n * s, a
+            size = n * s
+            align = 1
+            while align < size:
+                align *= 2
+            return -(-size // align) * align, align
+        return None
+
+    def size(self, t: str) -> str:
+        got = self.of(t)
+        return "?" if got is None else str(got[0])
+
+    def annotate(self, t: str) -> str:
+        """`t` with each named structure followed by its size: `%struct.Foo#24`."""
+        return RAW_STRUCT.sub(lambda m: f"{m.group(0)}#{self.size(m.group(0))}", t)
+
+
+def type_definitions(text: str) -> dict[str, str]:
+    """A module's named types: `%struct.Foo = type { i32, ptr }` gives `%struct.Foo` -> `{ i32, ptr }`."""
+    defs: dict[str, str] = {}
+    for line in io.StringIO(text):
+        if line.startswith("%") and " = type " in line:
+            name, _, body_ = line.rstrip("\n").partition(" = type ")
+            defs[name] = body_.strip()
+    return defs
 
 
 def ir_name(token: str) -> str:
@@ -531,9 +631,9 @@ def leading_type(tokens: list[str]) -> str:
     return t
 
 
-def ir_function(line: str) -> tuple[str, str, bool] | None:
+def ir_function(line: str, layouts: Layouts | None = None) -> tuple[str, str, bool] | None:
     """(name, type, declared) of a `define` or `declare` line; None for a unit-local function or an LLVM
-    intrinsic."""
+    intrinsic. With the module's layouts, each structure carries its size (an `sret` or `byval` structure)."""
     m = IR_NAME.search(line)
     if not m:
         return None
@@ -555,12 +655,15 @@ def ir_function(line: str) -> tuple[str, str, bool] | None:
                 continue
             kept = [leading_type(tokens)] + [t for t in tokens[1:] if t.startswith(TYPE_ATTRIBUTES)]
             params.append(" ".join(kept))
-    return name, norm_type(f"{ret} ({', '.join(params)})"), line.startswith("declare ")
+    t = f"{ret} ({', '.join(params)})"
+    return name, norm_type((layouts or Layouts()).annotate(t)), line.startswith("declare ")
 
 
-def ir_variable(line: str) -> tuple[str, str, bool] | None:
-    """(name, type, declared) of a global variable's line; None for a unit-local one, an alias, or a definition
-    whose initializer has a literal structure type (not the declared type's name, so nothing to compare)."""
+def ir_variable(line: str, layouts: Layouts | None = None) -> tuple[str, str, bool] | None:
+    """(name, type, declared) of a global variable's line; None for a unit-local one or an alias. A variable of a
+    literal structure type (a vtable, `{ [N x ptr] }`; a definition whose initializer is a union's or a padded
+    structure's) has no structure name to compare, so it stands as a structure of its size:
+    `%"{ [3 x ptr] }"#24`. With the module's layouts, each named structure carries its size."""
     m = IR_NAME.match(line)
     if not m or not line.startswith(" = ", m.end()):
         return None
@@ -577,11 +680,13 @@ def ir_variable(line: str) -> tuple[str, str, bool] | None:
     if name.startswith("llvm.") or not t:
         return None
     if t[0] in "[{<" and closing(t, 0) != len(t) - 1:
-        return None  # a type longer than the part of the line read: a literal structure, not compared
+        return None  # a type longer than the part of the line read: not compared
     declared = "external" in tokens[:i] or "extern_weak" in tokens[:i]
-    if not declared and "{" in t:
-        return None
-    return name, norm_type(t), declared
+    layouts = layouts or Layouts()
+    if t.startswith(("{", "<{")):
+        literal = norm_type(layouts.annotate(t)).replace('"', "'")
+        return name, f'%"{literal}"#{layouts.size(t)}', declared
+    return name, norm_type(layouts.annotate(t)), declared
 
 
 def ir_module(text: str) -> tuple[dict[str, str], set[str]]:
@@ -589,11 +694,12 @@ def ir_module(text: str) -> tuple[dict[str, str], set[str]]:
     names of those it only declares."""
     types: dict[str, str] = {}
     declared: set[str] = set()
+    layouts = Layouts(type_definitions(text))
     for line in io.StringIO(text):
         if line.startswith(("define ", "declare ")):
-            got = ir_function(line.rstrip("\n"))
+            got = ir_function(line.rstrip("\n"), layouts)
         elif line.startswith("@"):
-            got = ir_variable(line.rstrip("\n"))
+            got = ir_variable(line.rstrip("\n"), layouts)
         else:
             continue
         if got:
@@ -646,35 +752,84 @@ def function_addresses(directory: Path = FUNCTIONS) -> dict[str, str]:
 
 
 def shape(t: str) -> str:
-    """A type with every structure's name erased: what TYPES compares (structures' names and layouts are
-    struct_check.py's and the placeholder ratchet's business, not the linker's)."""
-    return STRUCT_NAME.sub("%T", t)
+    """A type with every structure's name erased and its size kept: what TYPES compares (which structure a name
+    is, placeholder or real, is struct_check.py's and the placeholder ratchet's business; how many bytes it has is
+    the linker's)."""
+    return STRUCT_NAME.sub(lambda m: "%T" + (m.group(1) or ""), t)
 
 
-def distinct_types(per: dict[str, list[str]]) -> dict[str, list[str]]:
+def flexible(k: str) -> bool:
+    """A shape that stands for more than one: a structure the unit has opaque (`#?`), an array of unknown bound."""
+    return "#?" in k or bool(ANY_BOUND.match(k))
+
+
+def matches(k: str, u: str) -> bool:
+    """Whether shape `k`, read with its unknowns (an opaque structure's size, an array's unknown bound), can be
+    shape `u`."""
+    head = ""
+    if ANY_BOUND.match(k):
+        head, k = r"\[\d+ x ", k[len("[0 x "):]
+    pattern = head + "".join(r"#(?:\d+|\?)" if p == "#?" else re.escape(p) for p in re.split(r"(#\?)", k))
+    return re.fullmatch(pattern, u) is not None
+
+
+STRUCTURE_SHAPE = re.compile(r"%T#(\d+)")
+
+
+def shape_size(k: str) -> int | None:
+    """The size in bytes of a shape (its structures by their kept sizes); None when it has none."""
+    m = STRUCTURE_SHAPE.fullmatch(k)
+    if m:
+        return int(m.group(1))
+    if "#?" in k or " (" in k:
+        return None
+    sizes = Layouts({f"%T#{n}": f"[{n} x i8]" for n in set(re.findall(r"%T#(\d+)", k))}).of(k)
+    return None if sizes is None else sizes[0]
+
+
+def distinct_types(per: dict[str, list[str]], defined: set[str] | None = None, view: bool = False
+                   ) -> dict[str, list[str]]:
     """The types one name has (type -> sources), one entry per shape: types that differ only in structure names
-    are one entry, shown as `A / B`; an address-only declaration (`[0 x i8]`, the lifted code's form for a global
-    it only takes the address of) matches any type; a declaration of an array of unknown bound (`[0 x T]`)
-    matches an array of the same element with a bound."""
+    (of one size) are one entry, shown as `A / B`; an address-only declaration (`[0 x i8]`, the lifted code's
+    form for a global it only takes the address of) matches any type; a structure the unit has opaque matches one
+    of any size, and a declaration of an array of unknown bound (`[0 x T]`) an array of the same element with a
+    bound. With `view` (a variable, not a vtable), a declaration as a structure no larger than the definition
+    (`defined`: the types some unit defines; with none, the largest declaration) matches it: a placeholder that
+    names the members a unit uses, which reads nothing past the object's end."""
+    defined = defined or set()
     names: dict[str, set[str]] = defaultdict(set)
     srcs: dict[str, set[str]] = defaultdict(set)
+    defs: set[str] = set()
     for t, s in per.items():
         k = shape(t)
         names[k].add(t)
         srcs[k].update(s)
-    for k in sorted(names):
+        if t in defined:
+            defs.add(k)
+
+    def merge(k: str, into: str) -> None:
+        names[into] |= names.pop(k)
+        srcs[into] |= srcs.pop(k)
+        if k in defs:
+            defs.add(into)
+
+    for k in sorted(names, key=lambda k: (k == ADDRESS_ONLY, flexible(k), k), reverse=True):
         if len(names) < 2:
             break
-        if k not in names:
-            continue
         if k == ADDRESS_ONLY:
             del names[k], srcs[k]
-        elif ANY_BOUND.match(k):
-            element = k.split(" x ", 1)[1]
-            match = next((u for u in names if u != k and BOUNDED.match(u) and u.split(" x ", 1)[1] == element), None)
-            if match:
-                names[match] |= names.pop(k)
-                srcs[match] |= srcs.pop(k)
+        elif flexible(k):
+            others = sorted((u for u in names if u != k and matches(k, u)), key=lambda u: (flexible(u), u))
+            if others:
+                merge(k, others[0])
+    if view and len(names) > 1:
+        sized = {k: shape_size(k) for k in names}
+        candidates = [k for k in names if sized[k] is not None and (k in defs or not defs)]
+        if candidates:
+            ref = max(candidates, key=lambda k: (sized[k], k))
+            for k in sorted(names):
+                if (k != ref and k not in defs and STRUCTURE_SHAPE.fullmatch(k) and sized[k] <= sized[ref]):
+                    merge(k, ref)
     return {" / ".join(sorted(names[k])): sorted(srcs[k]) for k in sorted(names)}
 
 
@@ -685,6 +840,7 @@ def find(units: list[Unit], demangled: dict[str, str], addresses: dict[str, str]
     strong_in: dict[str, list[str]] = defaultdict(list)
     bodies: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     types: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    defined: dict[str, set[str]] = defaultdict(set)
     for u in units:
         for name in u.strong:
             strong_in[name].append(u.source)
@@ -694,6 +850,8 @@ def find(units: list[Unit], demangled: dict[str, str], addresses: dict[str, str]
             continue  # no types compared (see LIFTED); its bodies are, above
         for name, t in u.types.items():
             types[name][t].append(u.source)
+            if name not in u.declared:
+                defined[name].add(t)
     for name, srcs in sorted(strong_in.items()):
         if len(srcs) > 1:
             findings.append({"kind": "STRONG", "name": name, "sources": sorted(srcs)})
@@ -704,7 +862,9 @@ def find(units: list[Unit], demangled: dict[str, str], addresses: dict[str, str]
                              "groups": groups})
     for name, per in sorted(types.items()):
         if len(per) > 1:
-            per = distinct_types(per)
+            # A variable's type has no parameter list; a vtable, a VTT or a type_info (`_ZT`) is compared whole.
+            view = not name.startswith("_ZT") and not any(" (" in t for t in per)
+            per = distinct_types(per, defined.get(name), view)
         if len(per) > 1:
             findings.append({"kind": "TYPES", "name": name, "sources": sorted({s for v in per.values() for s in v}),
                              "types": {t: sorted(s) for t, s in sorted(per.items())}})
@@ -797,13 +957,18 @@ def count(finding: dict) -> int:
 
 
 def parse_known(text: str) -> dict[tuple[str, str], dict]:
-    """data/one_definition_known.csv's text: (kind, name) -> {count, reason}."""
-    return {(r["kind"], r["name"]): {"count": int(r["count"]), "reason": r["reason"]}
-            for r in csv.DictReader(io.StringIO(text))}
+    """data/one_definition_known.csv's text: (kind, name) -> {count, sources, reason}. `sources` is the set of
+    units the finding involves (space-separated in the file; None for a list written before the column)."""
+    out = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        srcs = r.get("sources")
+        out[(r["kind"], r["name"])] = {"count": int(r["count"]), "reason": r["reason"],
+                                       "sources": None if srcs is None else set(srcs.split())}
+    return out
 
 
 def known(path: Path | None = None) -> dict[tuple[str, str], dict]:
-    """data/one_definition_known.csv: (kind, name) -> {count, reason}."""
+    """data/one_definition_known.csv: (kind, name) -> {count, sources, reason}."""
     path = path or KNOWN
     if not path.is_file():
         return {}
@@ -812,18 +977,26 @@ def known(path: Path | None = None) -> dict[tuple[str, str], dict]:
 
 def judge(findings: list[dict], rows: dict[tuple[str, str], dict], partial: bool = False) -> list[str]:
     """Per finding, why it fails ("" when its row in the known list covers it exactly). A row's count is the
-    number of ways the name is defined; a finding with more fails, and so does one with fewer, so that the row
-    is lowered and no slack is left for another copy. `partial` (a run over some of the sources) passes fewer."""
+    number of ways the name is defined and its sources the units involved; a finding with more ways, or with a
+    unit the row does not list (a new unit repeating a known body or type), fails, and so does one with fewer
+    of either, so that the row is lowered and no slack is left for another copy. `partial` (a run over some of
+    the sources) passes fewer."""
     out = []
     for f in findings:
         row = rows.get((f["kind"], f["name"]))
         n = count(f)
+        srcs = set(f["sources"])
+        listed = row["sources"] if row and row.get("sources") is not None else srcs
         if row is None:
             out.append("not in the known list")
         elif n > row["count"]:
             out.append(f"{n} now, the known list says {row['count']}")
+        elif srcs - listed:
+            out.append("units its row does not list: " + " ".join(sorted(srcs - listed)))
         elif n < row["count"] and not partial:
             out.append(f"{n} now: lower its row's count from {row['count']} to {n}")
+        elif listed - srcs and not partial:
+            out.append("take off its row: " + " ".join(sorted(listed - srcs)))
         else:
             out.append("")
     return out
@@ -837,32 +1010,60 @@ def stale_rows(rows: dict[tuple[str, str], dict], findings: list[dict], partial:
     return sorted(key for key in rows if key not in found)
 
 
-def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict]) -> list[str]:
-    """The known list's rows that are new or counted higher than at the base: each fails."""
+def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict],
+            existed=lambda path: True) -> list[str]:
+    """The known list's rows that are new, counted higher, or list a unit the base's row does not: each fails.
+    A unit that did not exist at the base (`existed(path)` false) may replace one the row loses, so a renamed or
+    moved file keeps its row; never more units than the base's row."""
     out = []
     for key, row in sorted(head.items()):
         old = base.get(key)
         if old is None:
             out.append(f"{key[0]} {key[1]}: a new row ({row['count']}); fix the source instead")
-        elif row["count"] > old["count"]:
+            continue
+        if row["count"] > old["count"]:
             out.append(f"{key[0]} {key[1]}: count raised from {old['count']} to {row['count']}")
+        if old.get("sources") is None:
+            continue
+        now = row.get("sources") or set()
+        added = sorted(now - old["sources"])
+        moved = all(not existed(p) for p in added) and len(now) <= len(old["sources"])
+        if added and not moved:
+            out.append(f"{key[0]} {key[1]}: units added: {' '.join(added)}")
     return out
 
 
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+
+
 def known_at(ref: str) -> str | None:
-    """The known list's text at a git revision; None when the revision has none."""
-    r = subprocess.run(["git", "show", f"{ref}:{KNOWN_REL}"], cwd=ROOT, capture_output=True, text=True,
-                       encoding="utf-8")
-    return r.stdout if r.returncode == 0 else None
+    """The known list's text at a git revision; None when the revision does not have the file. Any other git
+    failure stops the run."""
+    listed = _git("ls-tree", "--name-only", ref, "--", KNOWN_REL)
+    if listed.returncode != 0:
+        raise SystemExit(f"one definition --base: git ls-tree {ref} failed: {listed.stderr.strip()}")
+    if not listed.stdout.strip():
+        return None
+    r = _git("show", f"{ref}:{KNOWN_REL}")
+    if r.returncode != 0:
+        raise SystemExit(f"one definition --base: git show {ref}:{KNOWN_REL} failed: {r.stderr.strip()}")
+    return r.stdout
+
+
+def existed_at(ref: str):
+    """A test of whether a path existed at a git revision."""
+    def existed(path: str) -> bool:
+        return _git("cat-file", "-e", f"{ref}:{path}").returncode == 0
+    return existed
 
 
 def base_check(ref: str) -> int:
     """--base: the working tree's known list against the merge base of `ref` and HEAD (`ref` itself when git
     cannot find one, as in a shallow clone)."""
-    if subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], cwd=ROOT,
-                      capture_output=True).returncode != 0:
+    if _git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}").returncode != 0:
         raise SystemExit(f"one definition --base: no commit {ref}")
-    mb = subprocess.run(["git", "merge-base", ref, "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    mb = _git("merge-base", ref, "HEAD")
     fork = mb.stdout.strip() if mb.returncode == 0 and mb.stdout.strip() else ref
     base_text = known_at(fork)
     head = known()
@@ -870,7 +1071,7 @@ def base_check(ref: str) -> int:
         print(f"one definition --base: {KNOWN_REL} is new against {fork[:12]} ({len(head)} rows): nothing to compare")
         return 0
     base = parse_known(base_text)
-    failures = ratchet(base, head)
+    failures = ratchet(base, head, existed_at(fork))
     for line in failures:
         print("RAISED     " + line)
     lowered = sum(1 for k, r in base.items() if k not in head or head[k]["count"] < r["count"])
@@ -911,8 +1112,12 @@ def flags() -> list[str]:
     return out
 
 
-# The IR to an object: code generation only, so only the target, the optimisation level and the relocation model.
-CODEGEN_FLAGS = [f"--target={TARGET}", "-O0", "-fPIC", "-c", "-w", "-Wno-override-module"]
+# The IR to an object: code generation only, so only the target, the optimisation level and the relocation model;
+# and each function and object in a section of its own, so that every call and reference between two of a unit's
+# own functions is a relocation the digest follows (within one section the assembler resolves a call itself and
+# leaves only a distance, which says nothing of the callee's content).
+CODEGEN_FLAGS = [f"--target={TARGET}", "-O0", "-fPIC", "-ffunction-sections", "-fdata-sections", "-c", "-w",
+                 "-Wno-override-module"]
 
 
 def compile_one(cxx: str, fl: list[str], src: Path, obj_dir: Path, time_limit: float | None) -> tuple[Path, int, str]:
@@ -952,14 +1157,18 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4, help="parallel compiles")
     ap.add_argument("--objects", default=None,
                     help="object directory (default build/port/one_definition/<worktree>-<hash>)")
-    ap.add_argument("--no-compile", action="store_true", help="check the objects already in --objects")
+    ap.add_argument("--no-compile", action="store_true",
+                    help="check the objects already in --objects (or the default folder of a run with --keep)")
+    ap.add_argument("--keep", action="store_true",
+                    help="keep the default object folder after a compiling run (it is removed otherwise)")
     ap.add_argument("--only", action="append", default=[],
                     help="regex on the source path (repeatable); the known list's lower counts and stale rows are not"
                          " judged")
     ap.add_argument("--json", default=None, help="write the findings here too")
     ap.add_argument("--time-limit", type=float, default=600, help="seconds one compile step may take (default 600)")
     ap.add_argument("--base", default=None,
-                    help="only compare data/one_definition_known.csv with REF's: fail on a row added or raised")
+                    help="only compare data/one_definition_known.csv with REF's: fail on a row added, a count raised"
+                         " or a unit added to a row")
     args = ap.parse_args()
 
     if args.base:
@@ -985,6 +1194,9 @@ def main() -> int:
             continue
         if not obj.is_file():
             failed[source] = f"no object at {obj}"
+            continue
+        if not ir_path(obj).is_file():
+            failed[source] = f"no IR at {ir_path(obj)}"
             continue
         units.append(read_unit(source, obj))
     demangled = demangle_all(units)
@@ -1035,6 +1247,10 @@ def main() -> int:
                                    "findings": [dict(f, verdict=v) for f, v in zip(findings, verdicts)],
                                    "stale_samples": stale, "stale_known": [list(k) for k in gone], "counts": counts},
                                   indent=1) + "\n", encoding="utf-8")
+    if not args.no_compile and not args.keep and not args.objects:
+        # The default folder holds about 550 MB of IR and objects per worktree, under a build/ often shared.
+        shutil.rmtree(obj_dir, ignore_errors=True)
+        print(f"one definition: removed {obj_dir} (--keep keeps it for --no-compile)")
     return 1 if failing or stale or gone or failed else 0
 
 
