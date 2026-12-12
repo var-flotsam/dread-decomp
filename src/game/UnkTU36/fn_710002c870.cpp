@@ -13,6 +13,7 @@ struct UnkUnit36Tag {
     void* handle;
 };
 
+// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_710002c870(UnkUnit36Tag* self) {
     u64 result;
     for (s32 tries = 0; tries < 5; tries++) {

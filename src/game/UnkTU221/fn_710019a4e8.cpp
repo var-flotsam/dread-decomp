@@ -39,6 +39,7 @@ struct UnkBillboardDrawableFields {
 };
 static_assert(sizeof(UnkBillboardDrawableFields) == 0x128, "UnkBillboardDrawableFields placeholder layout");
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710019a4e8(UnkBillboardDrawable* drawable, u32 a, u32 slotCount) {
     UnkBillboardDrawableFields* self = reinterpret_cast<UnkBillboardDrawableFields*>(drawable);
     self->field_0x0 = 0;

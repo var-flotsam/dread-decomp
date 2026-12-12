@@ -35,17 +35,12 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71000280e0,508,drafts/game/UnkTU34/UnkTU34_ModeCurve_l0280e0.cpp,operations,26.0,91,lean-c2,scale/offset ldp scheduled after the key load and tail-merged into the shared return (orig keeps ldp per path)
 0x7100028414,504,drafts/game/UnkTU34/UnkTU34_ModeCurve_l028414.cpp,operations,24.6,92,lean-c2,scale/offset ldp sunk into the shared return tail (orig keeps it per path); Hermite key addressing
 0x710002864c,248,drafts/game/UnkTU34/fn_710002864c.cpp,operations,46.8,33,lean-b3,schedule of float math and key reload/index extension
-0x7100028784,336,drafts/game/UnkTU34/fn_7100028784.cpp,operations,30.2,58,lean-b3,float tail scheduling and register allocation
 0x710002895c,132,drafts/game/UnkTU34/fn_710002895c.cpp,control flow,18.2,26,lean-b3,base pointer hoisting / early-exit layout differs
 0x7100028a24,180,drafts/game/UnkTU34/fn_7100028a24.cpp,operations,62.2,17,lean-b3,load order and operand order in lerp tail; min-key compare reg
 0x710002a074,1192,drafts/game/UnkTU36/fn_710002a074.cpp,control flow,13.1,217,lean-r2kd,block layout: original tail-duplicates the status store + cancel-flag check into each case; ours keeps one sha
 0x710002a790,1132,drafts/game/UnkTU36/fn_710002a790.cpp,operations,83.2,46,lean-r2kd,result masks done in 64 bits (fn_710002d320 likely returns a 4-byte struct/u64; scratch 43.1%); slot-state byt
 0x710002b390,144,drafts/game/UnkTU36/fn_710002b390.cpp,control flow,55.6,15,lean-b4,compare order 5 then 3 and cmp #3 hs vs hi; branch layout
 0x710002b420,744,drafts/game/UnkTU36/fn_710002b420.cpp,operations,34.4,105,lean-r2kd,common tail: original keeps request.state=machine.state in each outcome block (no IR sinking); ours sinks it;
-0x710002c530,268,drafts/game/UnkTU36/fn_710002c530.cpp,control flow,14.5,57,lean-b4,result copied to callee-saved reg each unrolled try; original keeps only the last (callees and args are right)
-0x710002c660,372,drafts/game/UnkTU36/fn_710002c660.cpp,control flow,1.0,92,lean-measure,result truncation at return/exits and extra saved regs; struct copy stp order
-0x710002c870,228,drafts/game/UnkTU36/fn_710002c870.cpp,control flow,13.6,49,lean-b4,original fully unrolls the 5 flushes with result not kept across sleep; ours keeps result in a register and ro
-0x710002c960,228,drafts/game/UnkTU36/fn_710002c960.cpp,control flow,13.6,49,lean-b4,result copied to a callee-saved register each unrolled try; original keeps only the last
 0x710002d0d8,448,drafts/game/UnkTU36/fn_710002d0d8.cpp,operations,57.1,48,lean-r2kd,loop strength reduction: original keeps ids base self+0x10 and a 0-based index; ours folds the offset into the
 0x710002dedc,164,drafts/base/file/nx/CDeviceNX/CDeviceNX_CreateDir_l02dedc.cpp,operations,73.2,11,lean-z,orr kept (committed starts as created); 0x7fffffff should be set before the branch with csel only in the commi
 0x710002e224,456,drafts/base/file/nx/CDeviceNX/CDeviceNX_DeleteDir_l02e224.cpp,operations,36.0,72,lean-j,original keeps list head across DeleteFile calls (likely nocapture inferred for same-TU fn_710002e6e0); destru
@@ -65,9 +60,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710006c598,468,drafts/game/nn/time/fn_710006c598.cpp,operations,9.4,105,lean-ob1,ours folds add into pre-index ldp for the last point (1-instr shift skews the positional score); rest of tail
 0x710006c76c,472,drafts/game/nn/time/fn_710006c76c.cpp,control flow,0.0,118,lean-ob1,count reload after unlink needs union around count (UnkSList form; not allowed); add folded into pre-index ldp
 0x710006d55c,300,drafts/game/UnkTU46/UnkTU46_PruneLists_l06d55c.cpp,calls,12.0,60,lean-nt400-b,attempt 1 wasted on literal <What> path; final text has opcodes ~85% in order but sign-extended index/loop sha
-0x710006e590,532,drafts/game/UnkTU46/UnkTU46_IsPressed_l06e590.cpp,control flow,6.8,92,lean-s,98% opcodes in order but 3 extra insns: original hoists the u32 zext of the pad index above the switch; draft
 0x710006e900,852,drafts/game/UnkTU46/UnkTU46_JustPressed_l06e900.cpp,control flow,12.3,186,lean-u,source-pointer selection: original if-converts (csel) in the -1 and 0x4000000 cases but branches in 0x8000000/
-0x710006ec54,892,drafts/game/UnkTU46/UnkTU46_JustReleased_l06ec54.cpp,control flow,10.3,196,lean-u,original if-converts the source-pointer pick in -1/0x4000000 but branches in 0x8000000/default; draft (two hel
 0x710006f680,600,drafts/game/UnkTU47/UnkTU47_Update_l06f680.cpp,operations,64.7,53,lean-nt1k-b,same opcodes (98.7% in order) and calls; first-loop iterator/counter and static-vector address registers alloc
 0x710006fbb0,952,drafts/game/UnkTU47/fn_710006fbb0.cpp,control flow,8.7,217,lean-r2kg,found path returns via x21 (one merged return phi) where the original loads x0 and branches to a tail-merged e
 0x7100070204,160,drafts/game/UnkTU47/fn_7100070204.cpp,control flow,56.8,15,lean-b2,second index search: original hoists i=0 before the count test; ours splits an empty-table block
@@ -127,7 +120,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71000eb420,512,drafts/game/UnkTU88/UnkTU88_Acquire_l0eb420.cpp,control flow,48.4,58,lean-j,block layout of record lookup (found path out of line); separate result tail after fn_7100017390; GOT load ord
 0x71000eb984,324,drafts/game/UnkTU88/fn_71000eb984.cpp,control flow,51.9,39,fd-run2,first draft: Same walk; but the resource's path is viewed as UnkPooledStrId<g_unk_7101d47200> (as AssetName's path is) and the elemen
 0x71000ed2b8,456,drafts/game/UnkTU90/fn_71000ed2b8.cpp,operations,7.9,98,lean-r2kg,original copies the pushed entry's 7 padding bytes (0x11-0x17) from an unset stack temp; ours drops them (shif
-0x71000ed608,120,drafts/game/UnkTU90/UnkTU90_PushScope_l0ed608.cpp,operations,10.0,21,lean-c2,original copies 7 uninitialized bytes (entry 0x11..0x17) from a 16-byte stack frame; ours drops them (no frame
 0x71000ee3d8,248,drafts/game/UnkTU92/UnkTU92_Append_l0ee3d8.cpp,registers or order,98.4,1,lean-e,proved by tools/equiv_test.py; held: 1 declaration problem: src/game/UnkTU92/UnkTU92_Append_l0ee3d8.cpp:74 fn_71000ee3d8: defined as void fn_71000ee3d8(UnkEntryList_l0ee3d8*; UnkEntry_l0ee3d8*) -> declared elsewhere with other types; ...
 0x71000ee8f0,268,drafts/game/UnkTU92/UnkTU92_FieldTypedPtrRefined_l0ee8f0.cpp,match,100.0,0,lean-nt400,matches; held: adds a third local declaration of GetReflectedFieldTypedPtr; needs a header for it
 0x71000eeae4,588,drafts/game/UnkTU92/UnkTU92_EntryName_l0eeae4.cpp,registers or order,98.6,2,lean-c,proved by tools/equiv_test.py; held: 2 declaration problems: src/game/UnkTU92/UnkTU92_EntryName_l0eeae4.cpp:24 fn_71000eee7c: UnkReflTypedPtr fn_71000eee7c(const UnkTypedRef*; const u64*) -> src/game/UnkTU92/UnkTU92_FieldTypedPtr_l0ee...
@@ -179,7 +171,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710011faa0,300,drafts/game/UnkTU108/fn_710011faa0.cpp,operations,44.0,41,lean-b3,loop pointer based at element+0x40 in original; element base in mine
 0x7100120280,116,drafts/game/UnkTU108/fn_7100120280.cpp,operations,3.4,22,lean-b3,index = exact div by 3 of 3*v (mul by inverse) folds away in my source; ranges not reproduced
 0x7100121ac4,92,drafts/game/UnkTU108/UnkTU108_Erase_l121ac4.cpp,operations,17.4,18,lean-z,data pointer: original loads it once before the loop and again in the latch (PRE); ours loads it at loop top;
-0x7100121bb8,136,drafts/game/UnkTU108/fn_7100121bb8.cpp,operations,14.7,27,lean-b3,original pre-offsets pointers by 4 and loads x at -4; operand order and loop shape differ
 0x7100124170,428,drafts/game/UnkTU109/UnkTU109_AddPolygon_l124170.cpp,match,100.0,0,lean-nt1k,matches; held: copies the Reserve declaration of fn_710011f1ec (the polygon array struct has no header yet)
 0x71001243d4,216,drafts/game/UnkTU109/UnkTU109_PolygonSetBounds_l1243d4.cpp,match,100.0,0,lean-nt400-b,matches; held: its UnkPolygon2D and UnkPolygonCollection2D would be a 4th and 3rd different definition of those names (struct_check); they need one layout in a header first
 0x71001247c8,1980,drafts/game/UnkTU109/fn_71001247c8.cpp,control flow,10.3,396,lean-callee1,control flow: box-check compare order (max first); seg endpoints kept in registers across calls; tie-branch co
@@ -317,7 +308,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100194890,372,drafts/game/UnkTU211/fn_7100194890.cpp,operations,37.6,57,lean-b1,vector blend schedule: original multiplies/loads in a different order; shared tail
 0x7100195854,1544,drafts/game/UnkTU214/UnkTU214_Resize_l195854.cpp,operations,28.8,274,lean-d,near-match (97% opcodes in order): vertex-loop rows count copied to its own register (mov w10;w8) in original;
 0x71001997c8,140,drafts/game/UnkTU218/fn_71001997c8.cpp,operations,28.6,24,pilot50,behaves (functional); held: 1 declaration problem: src/game/UnkTU218/fn_71001997c8.cpp:19 fn_71001997c8: defined as u32 fn_71001997c8(UnkTU218Table*; u32; u32; base::math::CVector4D*; u32) -> declared elsewhere with other typ...
-0x710019a4e8,412,drafts/game/UnkTU221/fn_710019a4e8.cpp,operations,37.4,63,lean-ob1,store order of the zeroed/identity fields 0x20-0x124 (matrix zero-then-diagonal); header layout has pads so dr
 0x710019a684,1160,drafts/game/UnkTU221/UnkTU221_Setup_l19a684.cpp,control flow,4.5,276,lean-d,entry-construct loop end (madd vs reused size) and flags 0/4 branch shape at 0x124; store order of zero-init b
 0x710019b304,560,drafts/game/UnkTU221/fn_710019b304.cpp,operations,18.3,114,lean-ob1,control flow matches; slot index part*12 is a separate u32 induction in the original; ours masks a 64-bit one
 0x710019b5ec,508,drafts/game/UnkTU222/UnkTU222_BuildBones_l19b5ec.cpp,operations,98.4,2,lean-r,Find's values loads use x21 (&self->bones; the fn_710019b7e8 arg) instead of [x19;#8]; same with a hand loop;

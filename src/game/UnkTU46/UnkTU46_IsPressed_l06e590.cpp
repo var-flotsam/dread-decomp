@@ -40,6 +40,7 @@ struct UnkController_710006e590 {
     }
 };
 
+// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_710006e590(UnkController_710006e590* self, s32 item, u32 id) {
     if (id != 0xfd && id != 0)
         return false;

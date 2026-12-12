@@ -17,6 +17,7 @@ static bool IsBusy(u64 result) {
     return (result & 0x3ff1ff) == 0xb073;
 }
 
+// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_710002c960(UnkUnit36Tag* self) {
     for (s32 tries = 0; tries < 4; tries++) {
         u64 result = nn::nfp::Restore(self->handle);

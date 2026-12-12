@@ -20,6 +20,7 @@ struct UnkModeCurve3 {
     }
 };
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 f32 fn_7100028784(void* self, const f32* input, UnkModeCurve3* curve) {
     u32 n = curve->count;
     f32* keys = curve->Keys();

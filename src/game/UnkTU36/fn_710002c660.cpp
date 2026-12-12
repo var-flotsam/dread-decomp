@@ -32,6 +32,7 @@ static inline u64 CreateArea(const UnkAreaRequest* request) {
 
 static inline void Pause() { nn::os::SleepThread(nn::TimeSpan::FromNanoSeconds(200000000)); }
 
+// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u64 fn_710002c660(UnkAreaRequest* request) {
     u64 result = CreateArea(request);
     if ((result & 0x3ff1ff) == 0xb073) {
