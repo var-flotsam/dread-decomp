@@ -468,9 +468,16 @@ jobs:
           }
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           New-Item -ItemType Directory -Force 'build\equiv-ci' | Out-Null
-          $env:ROWS -split ' ' | Where-Object { $_ } | Set-Content -Encoding ascii 'build\equiv-ci\changed.txt'
-          $env:FORMATS -split ' ' | Where-Object { $_ } | ForEach-Object { $_ -replace '=', ' ' } | Set-Content -Encoding ascii 'build\equiv-ci\formats.txt'
-          $env:SAMPLE -split ' ' | Where-Object { $_ } | Set-Content -Encoding ascii 'build\equiv-ci\sample.txt'
+          # The runner is persistent and Windows PowerShell 5.1's Set-Content with nothing piped in neither creates
+          # nor truncates its file, so an empty ROWS used to leave the previous pull request's rows to be read
+          # (#1216's 166 rows failed #1218, which changed none). Every per-run input is removed first and written
+          # from an array, which gives an empty file for an empty list.
+          foreach ($f in 'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt') {
+            Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path 'build\equiv-ci' $f)
+          }
+          Set-Content -Encoding ascii -Path 'build\equiv-ci\changed.txt' -Value @($env:ROWS -split ' ' | Where-Object { $_ })
+          Set-Content -Encoding ascii -Path 'build\equiv-ci\formats.txt' -Value @($env:FORMATS -split ' ' | Where-Object { $_ } | ForEach-Object { $_ -replace '=', ' ' })
+          Set-Content -Encoding ascii -Path 'build\equiv-ci\sample.txt' -Value @($env:SAMPLE -split ' ' | Where-Object { $_ })
           $accept = if ($env:ACCEPTED -eq 'true') { @('--over-cap-label') } else { @() }
           & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --head $env:PR_HEAD --repo $env:REPO @accept
           if ($LASTEXITCODE -ne 0) {
