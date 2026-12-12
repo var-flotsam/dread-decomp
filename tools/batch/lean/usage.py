@@ -30,20 +30,27 @@ usage.py session [<transcript or session id> ...] [--kind K] [--base REF] [--sin
 .github/pull_request_template.md, "Cost"). With no argument it prices the session it runs in:
 $CLAUDE_CODE_SESSION_ID's transcript when that is set, else the newest transcript of this repository's folder under
 ~/.claude/projects/ (or of any folder whose transcript names a working directory inside this repository). A
-subagent shares its parent's CLAUDE_CODE_SESSION_ID, so when that session worked in another folder than the one this
-runs in, the no-argument form refuses rather than print the parent's total: a worker passes its own transcript,
-which --list finds. A session's transcript is priced with its subagents' (<session>/subagents/*.jsonl); a
+subagent shares its parent's CLAUDE_CODE_SESSION_ID, so when that session worked in another work tree than the one
+this runs in (a worktree inside the parent's folder included), the no-argument form refuses rather than print the
+parent's total: a worker passes its own transcript, which --list finds. A session's transcript is priced with its subagents' (<session>/subagents/*.jsonl); a
 subagent's own transcript passed by path is priced alone. Each request is counted once across all the files.
 
-Each request is priced in one line only, so the merged lines add up to the true cost (tools/daily.py sums them):
-a ledger, build/cost_line/ledger.json in the main checkout (shared by every worktree), records which requests each
-line priced and for which branch (the branch's upstream when it has one other than the base, else its name). A
-line leaves out requests another branch's line priced: a worker's own line, or the session's line for an earlier
-pull request. It prices only requests after the session's last request another line priced; when there is none,
-only those after the branch was created (its reflog, else its first commit), unless --since gives the time; a
-subagent's transcript passed alone has no such start. Running it again on the same branch prices the same requests
-again with any new ones, so the line is replaced, never added to. A worker's requests after its own line fall to
-its coordinator's next line. --no-record prints without writing the ledger.
+Each request is priced for one branch only, and a branch's line is its total, so the merged lines add up to the true
+cost from each session's first start onward (tools/daily.py sums them): a ledger, build/cost_line/ledger.json in the
+main checkout (shared by every worktree), records which requests each line priced, for which branch (the branch's
+upstream when it has one other than the base, else its name), and each transcript's dollars for it. A line leaves
+out requests another branch's line priced: a worker's own pull request, or the session's line for an earlier one.
+It adds the requests the ledger already gives its branch, read again from their transcripts or, for one that is
+gone, from the dollars stored, so a second worker on a branch (a fix worker passing only its own transcript) prints
+the branch's total, the first worker's included. Of new requests it prices only those after the session's last
+request another line priced; when there is none, those after the branch was created (the time of its reflog's
+creation entry), else after its first commit (the line says "since first commit"), unless --since gives the time;
+with none of these it refuses. A subagent's transcript passed alone needs no start. Running it again on the same
+branch gives the same line with anything new, so the line is replaced, never added to. A worker's requests after
+its own line fall to its coordinator's next line. --no-record prints without writing the ledger (no folder, no
+lock). A ledger that cannot be read is left as it is and nothing is priced. A "not known" line gives a short fixed
+reason, never a path (it goes into a public body); the details go to standard error. Not handled: the ledger only
+grows, and a branch renamed between two lines counts as two branches.
 
 A request whose model is missing or not in tools/name_batch.py's PRICES is priced at the dearest rate there, and
 the line says so beside that model ("(unpriced model, priced at the dearest rate)"). Prices past 200k tokens of
@@ -420,9 +427,12 @@ def repository_transcripts(root: Path = ROOT, projects: Path | None = None) -> l
 
 
 def names_folder(text: str, folder: Path) -> bool:
-    """Whether a text names a folder by its path, either slash, letter case aside."""
+    """Whether a text names a folder by its path, either slash, letter case aside: the whole path, ending at a path
+    component's end (`.../dread-wt-x` is not named by `.../dread-wt-x2`)."""
     f = str(folder).replace("\\", "/").rstrip("/").lower()
-    return bool(f) and f in text.replace("\\", "/").lower()
+    if not f:
+        return False
+    return re.search(rf"(?<![\w./-]){re.escape(f)}(?![\w-])", text.replace("\\", "/").lower()) is not None
 
 
 def worker_transcripts(root: Path = ROOT, projects: Path | None = None, env: dict | None = None) -> list[Path]:
@@ -444,11 +454,33 @@ class NotThisSession(SystemExit):
     """The no-argument form run where it would price another session than the caller's (find_sessions)."""
 
 
+class NotKnown(Exception):
+    """A line that cannot be priced. `short` is the reason the body's line gives (never a path); the message is
+    the detail, for standard error only."""
+
+    def __init__(self, short: str, detail: str = ""):
+        super().__init__(detail or short)
+        self.short = short
+
+
+def toplevel(path) -> str:
+    """The git work tree a folder is in (its top), else the folder itself."""
+    p = Path(path)
+    return (git_or_none(p, "rev-parse", "--show-toplevel") if p.is_dir() else None) or str(p)
+
+
+def same_folder(a, b) -> bool:
+    return os.path.normcase(os.path.abspath(str(a))).rstrip("\\/") == \
+        os.path.normcase(os.path.abspath(str(b))).rstrip("\\/")
+
+
 def find_sessions(args: list[str], root: Path = ROOT, projects: Path | None = None,
                   env: dict | None = None, here: Path | None = None) -> list[Path]:
     """The transcripts to price: each argument a path or a session id; none, the session this runs in. A subagent's
-    shell carries its parent's CLAUDE_CODE_SESSION_ID, so when that session's recorded working directory holds
-    neither `here` (the current directory) nor `root`, this refuses (NotThisSession) rather than price the parent."""
+    shell carries its parent's CLAUDE_CODE_SESSION_ID, so unless `here` (the current directory) and `root` are in the
+    same work tree as that session's recorded working directory (a folder of its own when it is no work tree), this
+    refuses (NotThisSession) rather than price the parent: a worker's worktree inside the parent's folder is
+    refused too. A worker that runs in its parent's own work tree cannot be told apart and passes its transcript."""
     projects = PROJECTS if projects is None else projects
     env = os.environ if env is None else env
     here = Path.cwd() if here is None else here
@@ -469,7 +501,8 @@ def find_sessions(args: list[str], root: Path = ROOT, projects: Path | None = No
         named = sorted(projects.glob(f"*/{current}.jsonl"))
         if named:
             worked = transcript_cwd(named[0])
-            if worked and not (inside(here, worked) and inside(root, worked)):
+            top = toplevel(worked) if worked else None
+            if top and not (same_folder(toplevel(here), top) and same_folder(toplevel(root), top)):
                 raise NotThisSession(
                     f"usage.py session: this shell's session ({current}) worked in {worked}, and this runs in "
                     f"{here}: a subagent's shell carries its parent's session id, so this would price the parent. "
@@ -490,28 +523,41 @@ def rates_of(model: str | None) -> tuple[dict, bool]:
 
 
 def price_session(paths: list[Path], owned: dict[str, str] | None = None, owner: str | None = None,
-                  since: float | None = None, start: float | None = None) -> dict:
-    """API-equivalent dollars of the requests in the given transcripts (each with its subagents') that this line
-    prices, every request once (module docstring). `owned`: the ledger's request -> branch; requests another
-    branch owns are left out. `since`: price only requests after it (seconds since the epoch); when None, after
-    the last request of the transcripts named that another branch owns, else after `start` (the branch's start;
-    not for a subagent's transcript named alone). A request this branch owns is priced whatever its time.
-    `keys` is what the ledger records for this line."""
-    owned = owned or {}
+                  since: float | None = None, start: tuple[float, str] | None = None,
+                  recorded: dict[str, dict] | None = None) -> dict:
+    """API-equivalent dollars of the requests this branch's line prices (module docstring), every request once: the
+    given transcripts' (each with its subagents'), and the requests the ledger already gives this branch in the
+    transcripts it recorded for it (`recorded`: transcript -> its figures), so the line is the branch's total. A
+    recorded transcript that can no longer be read counts by its stored figures.
+
+    `owned`: the ledger's request -> branch; requests another branch owns are left out. `since`: price only new
+    requests after it (seconds since the epoch); when None, after the last request of the transcripts named that
+    another branch owns, else after `start` ((time, how): the branch's start), which a transcript named that is not
+    a subagent's needs (NotKnown without it). A request this branch owns is priced whatever its time. `keys` and
+    `figures` (transcript -> models, requests, unpriced) are what the ledger records for this line."""
+    owned, recorded = owned or {}, recorded or {}
     files = []
     for p in paths:
         files += [f for f in session_files(Path(p)) if f not in files]
+    named_files = set(files)
+    files += [Path(t) for t in recorded if Path(t) not in named_files and Path(t).is_file()]
+    stored = {t: v for t, v in recorded.items() if Path(t) not in files and isinstance(v, dict) and v.get("models")}
     reqs = {f: requests_of(f) for f in files}
+    how = "--since" if since is not None else None
     if since is None:
         named = {Path(p) for p in paths}
         prior = [w for f in named for k, _, _, w in reqs.get(f, [])
                  if w is not None and owned.get(k) not in (None, owner)]
         if prior:
-            since = max(prior)
+            since, how = max(prior), "previous line"
         elif any(Path(p).parent.name != "subagents" for p in paths):
-            since = start
-    seen, keys, by_model, used = set(), [], defaultdict(list), set()
-    left = Counter()
+            if start is None:
+                raise NotKnown("no branch start", "usage.py session: the branch has no reflog entry of its creation "
+                               "and no commit past the base, so where this session's work began is not known; "
+                               "pass --since <time>")
+            since, how = start
+    seen, keys, left = set(), [], Counter()
+    by_file = defaultdict(lambda: defaultdict(list))
     for f in files:
         for key, model, use, when in reqs[f]:
             if key in seen or (model or "").startswith("<"):   # "<synthetic>": no request was made
@@ -521,23 +567,33 @@ def price_session(paths: list[Path], owned: dict[str, str] | None = None, owner:
             if o is not None and o != owner:
                 left["another line"] += 1
                 continue
+            if f not in named_files and o != owner:   # a recorded transcript: only what this branch was given
+                continue
             if o is None and since is not None and when is not None and when <= since:
                 left["before"] += 1
                 continue
             keys.append(key)
-            used.add(f)
-            by_model[model or ""].append(use)
-    models, unpriced = {}, []
-    for m, r in by_model.items():
-        rates, known = rates_of(m or None)
-        name = m.replace("claude-", "") if m else NO_MODEL
-        models[name] = dollars({"model": m or None, "requests": r}, rates)["total"]
-        if not known:
-            unpriced.append(name)
-    return {"files": len(used), "requests": len(keys), "usd": sum(models.values()),
-            "models": dict(sorted(models.items(), key=lambda kv: -kv[1])), "unpriced": sorted(unpriced),
-            "since": since, "keys": keys, "transcripts": [str(f) for f in files if f in used],
-            "left_out": dict(left)}
+            by_file[f][model or ""].append(use)
+    figures = {}
+    for f, by_model in by_file.items():
+        models, unpriced = {}, []
+        for m, r in by_model.items():
+            rates, known = rates_of(m or None)
+            name = m.replace("claude-", "") if m else NO_MODEL
+            models[name] = dollars({"model": m or None, "requests": r}, rates)["total"]
+            if not known:
+                unpriced.append(name)
+        figures[str(f)] = {"models": models, "requests": sum(len(r) for r in by_model.values()),
+                           "unpriced": sorted(unpriced)}
+    total, unpriced, requests = Counter(), set(), 0
+    for fig in [*figures.values(), *stored.values()]:
+        total.update({m: float(v) for m, v in fig["models"].items()})
+        unpriced |= set(fig.get("unpriced") or ())
+        requests += int(fig.get("requests") or 0)
+    return {"files": len(figures) + len(stored), "requests": requests, "usd": sum(total.values()),
+            "models": dict(sorted(total.items(), key=lambda kv: -kv[1])), "unpriced": sorted(unpriced),
+            "since": since, "since_how": how, "keys": keys, "figures": {**figures, **stored},
+            "stored": sorted(stored), "left_out": dict(left)}
 
 
 def git_at(root: Path, *args: str) -> str:
@@ -560,11 +616,26 @@ def ledger_path(root: Path = ROOT) -> Path:
 
 
 def read_ledger(path: Path) -> dict:
+    """The ledger: {"owners": {branch: {"keys": [request keys], "transcripts": {transcript: its figures}, ...}}};
+    empty when there is none. One that exists but cannot be read, or has another shape, is refused (NotKnown) and
+    left as it is: resetting it would let every request it records be priced again."""
+    if not path.exists():
+        return {"owners": {}}
+    detail = f"usage.py session: the ledger {path} is unreadable"
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {"owners": {}}
-    return data if isinstance(data.get("owners"), dict) else {"owners": {}}
+    except (OSError, ValueError) as e:
+        raise NotKnown("ledger unreadable", f"{detail} ({e}); it is left as it is: mend it or move it aside")
+    owners = data.get("owners") if isinstance(data, dict) else None
+    if not isinstance(owners, dict) or not all(
+            isinstance(e, dict) and isinstance(e.get("keys", []), list)
+            and isinstance(e.get("transcripts", {}), (dict, list)) for e in owners.values()):
+        raise NotKnown("ledger unreadable", f"{detail} (not the shape this tool writes); it is left as it is: mend "
+                       "it or move it aside")
+    for e in owners.values():   # before 2026-12-12 an entry listed its transcripts without their figures
+        if isinstance(e.get("transcripts"), list):
+            e["transcripts"] = {t: {} for t in e["transcripts"]}
+    return data
 
 
 def owned_by(ledger: dict) -> dict[str, str]:
@@ -573,10 +644,11 @@ def owned_by(ledger: dict) -> dict[str, str]:
 
 
 def record(ledger: dict, owner: str, price: dict) -> dict:
-    """The ledger with this line's requests and transcripts added to its branch's entry (keys only ever join)."""
-    e = ledger["owners"].setdefault(owner, {"keys": [], "transcripts": []})
+    """The ledger with this line's requests added to its branch's entry (keys only ever join) and each transcript's
+    figures for the branch, so a later line can count a transcript that is gone."""
+    e = ledger["owners"].setdefault(owner, {"keys": [], "transcripts": {}})
     e["keys"] = sorted(set(e.get("keys", [])) | set(price["keys"]))
-    e["transcripts"] = sorted(set(e.get("transcripts", [])) | set(price["transcripts"]))
+    e["transcripts"] = {**(e.get("transcripts") or {}), **price["figures"]}
     e["usd"] = round(price["usd"], 4)
     e["priced"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     return ledger
@@ -596,19 +668,20 @@ def owner_of(root: Path = ROOT, base: str = "origin/main") -> str:
     return branch
 
 
-def branch_start(root: Path = ROOT, base: str = "origin/main") -> float | None:
-    """When the current branch was created (the oldest "branch: Created" entry of its reflog), else the author time
-    of its first commit past the merge base with `base`, else None."""
+def branch_start(root: Path = ROOT, base: str = "origin/main") -> tuple[float, str] | None:
+    """(time, how) the current branch's work began: the time of the oldest "branch: Created" entry of its reflog
+    (the entry's own time, not its commit's), else the author time of its first commit past the merge base with
+    `base` ("first commit", which the line says), else None."""
     branch = git_or_none(root, "symbolic-ref", "-q", "HEAD")
     if branch:
-        log = git_or_none(root, "reflog", "show", "--format=%gs%x09%ct", branch) or ""
-        created = [ln.rsplit("\t", 1)[1] for ln in log.splitlines()
-                   if ln.startswith("branch: Created") and "\t" in ln]
+        log = git_or_none(root, "reflog", "show", "--date=unix", "--format=%gd%x09%gs", branch) or ""
+        created = [m.group(1) for ln in log.splitlines() if "\tbranch: Created" in ln
+                   for m in [re.search(r"@\{(\d+)\}\t", ln)] if m]
         if created:
-            return float(created[-1])
+            return float(created[-1]), "branch created"
     mb = git_or_none(root, "merge-base", base, "HEAD")
     first = git_or_none(root, "log", "--reverse", "--format=%at", f"{mb}..HEAD") if mb else None
-    return float(first.split()[0]) if first else None
+    return (float(first.split()[0]), "first commit") if first else None
 
 
 def rows_at(root: Path, ref: str | None, rel: str) -> list[dict]:
@@ -688,8 +761,10 @@ def cost_line(price: dict, b: dict | None, kind: str | None = None) -> str:
     parts = ", ".join(f"{m} ${usd:.2f}" + (f" {UNPRICED}" if m in unpriced else "")
                       for m, usd in price["models"].items())
     since = price.get("since")
-    when = (" since " + dt.datetime.fromtimestamp(since, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-            if since is not None else "")
+    stamp = dt.datetime.fromtimestamp(since, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC") \
+        if since is not None else ""
+    when = ("" if since is None else f" since first commit ({stamp})" if price.get("since_how") == "first commit"
+            else f" since {stamp}")
     spent = (f"Cost: ${price['usd']:.2f} API-equivalent (kind: {kind}; " + (parts + "; " if parts else "") +
              f"{price['requests']:,} request{'s' if price['requests'] != 1 else ''}{when}, {price['files']} "
              f"transcript{'s' if price['files'] != 1 else ''}; usage.py session, no bill).")
@@ -700,39 +775,69 @@ def cost_line(price: dict, b: dict | None, kind: str | None = None) -> str:
             f"{b['members_named']} members named, {b['functions_named']} functions named.")
 
 
+FROM_GIT = object()   # priced_line's start: read it from git (branch_start)
+
+
 def priced_line(paths: list[Path], base: str = "origin/main", root: Path = ROOT, ledger: Path | None = None,
-                since: float | None = None, write: bool = True, owner: str | None = None) -> dict:
+                since: float | None = None, write: bool = True, owner: str | None = None, start=FROM_GIT) -> dict:
     """Price the transcripts against the ledger and, with `write`, record what this line priced, holding the
-    ledger's lock throughout so two sessions pricing at once do not both take a request."""
+    ledger's lock throughout so two sessions pricing at once do not both take a request. Without `write` it only
+    reads: no folder made, no lock taken. NotKnown when the ledger is unreadable or busy, or the start not known."""
     ledger = ledger_path(root) if ledger is None else ledger
     owner = owner or owner_of(root, base)
+    start = branch_start(root, base) if start is FROM_GIT else start
+
+    def price():
+        data = read_ledger(ledger)
+        mine = data["owners"].get(owner) or {}
+        return data, price_session(paths, owned_by(data), owner, since, start, mine.get("transcripts"))
+    if not write:
+        return dict(price()[1], owner=owner, ledger=str(ledger))
     ledger.parent.mkdir(parents=True, exist_ok=True)
     say = lambda msg: print(msg, file=sys.stderr, flush=True)   # noqa: E731
-    with runlock.RunLock(ledger.parent, "usage.py session", wait=120, worktree=root, say=say,
-                         name=ledger.name + ".lock", export=False):
-        data = read_ledger(ledger)
-        price = price_session(paths, owned_by(data), owner, since, branch_start(root, base))
-        if write:
+    try:
+        with runlock.RunLock(ledger.parent, "usage.py session", wait=120, worktree=root, say=say,
+                             name=ledger.name + ".lock", export=False):
+            data, p = price()
             tmp = ledger.with_suffix(".tmp")
-            tmp.write_text(json.dumps(record(data, owner, price), indent=0), encoding="utf-8")
+            tmp.write_text(json.dumps(record(data, owner, p), indent=0), encoding="utf-8")
             os.replace(tmp, ledger)
-    return dict(price, owner=owner, ledger=str(ledger))
+    except runlock.Busy as e:
+        raise NotKnown("ledger busy", f"usage.py session: {e}")
+    return dict(p, owner=owner, ledger=str(ledger))
+
+
+def not_known(reason: str) -> str:
+    """A body's line when there is no figure. `reason` is one of a few fixed phrases, never a path: the line goes
+    into a public pull request body."""
+    return f"Cost: not known ({reason}): TO FILL with `usage.py session <transcript>`."
 
 
 def session_cost_line(args: list[str] | None = None, kind: str | None = None, base: str = "origin/main",
                       root: Path = ROOT, projects: Path | None = None, env: dict | None = None,
                       here: Path | None = None, ledger: Path | None = None, since: float | None = None,
-                      write: bool = True) -> str:
+                      write: bool = True, start=FROM_GIT) -> str:
     """The cost line of the session this runs in (or of the transcripts named), or one that says why there is
-    none (a body is never left without its line)."""
+    none (a body is never left without its line). The details of a "not known" line go to standard error only."""
+    def warn(msg):
+        print(msg, file=sys.stderr, flush=True)
     try:
         paths = find_sessions(args or [], root, projects, env, here)
+    except NotThisSession as e:
+        warn(e.code)
+        return not_known("this shell's session is another's; a worker passes its own transcript")
     except SystemExit as e:
-        return f"Cost: not known ({e.code}): TO FILL with `usage.py session <transcript>`."
+        warn(e.code)
+        return not_known("no transcript for this session")
     if not paths:
-        return ("Cost: not known (usage.py session found no transcript of this session on this machine): TO FILL "
-                "with `usage.py session <transcript>`.")
-    return cost_line(priced_line(paths, base, root, ledger, since, write), bought(base, root), kind)
+        warn("usage.py session: found no transcript of this session on this machine")
+        return not_known("no transcript for this session")
+    try:
+        price = priced_line(paths, base, root, ledger, since, write, start=start)
+    except NotKnown as e:
+        warn(str(e))
+        return not_known(e.short)
+    return cost_line(price, bought(base, root), kind)
 
 
 def first_user_text(path: Path) -> str:
@@ -795,7 +900,13 @@ def session_main(argv: list[str]) -> int:
     if not paths:
         print(session_cost_line(a.sessions, a.kind, a.base))
         return 1
-    price, b = priced_line(paths, a.base, since=since, write=not a.no_record), bought(a.base)
+    try:
+        price = priced_line(paths, a.base, since=since, write=not a.no_record)
+    except NotKnown as e:
+        print(e, file=sys.stderr)
+        print(not_known(e.short))
+        return 1
+    b = bought(a.base)
     if a.json:
         shown = {k: v for k, v in price.items() if k != "keys"}
         print(json.dumps({"price": shown, "bought": b, "kind": a.kind or kind_of(b),

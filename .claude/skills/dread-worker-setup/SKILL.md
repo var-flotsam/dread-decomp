@@ -125,9 +125,10 @@ as `src/` or `drafts/` unless the brief gives a `Verifier-Change:` reason (CONTR
   `PY tools/batch/lean/usage.py session <your transcript> --kind <kind>` prints, run from your worktree. A worker
   is a subagent: its shell carries the parent session's id, so the form with no transcript refuses; run
   `PY tools/batch/lean/usage.py session --list` first and pass the `subagents/agent-*.jsonl` path whose first
-  line is your brief. The line prices only requests no other line priced (a ledger under the main checkout's
-  `build/cost_line/`), so run it once, just before the body; running it again on the same branch gives the same
-  line with anything new. Then
+  line is your brief. The line is the branch's total: what you spent, plus what earlier workers on the same
+  branch already priced (a ledger under the main checkout's `build/cost_line/`), and nothing another branch's
+  line priced; so a fix worker's line replaces the earlier one in the body. Run it just before writing the body;
+  running it again on the same branch gives the same line with anything new. Then
   `gh pr create --base main --title "<what changed>" --body-file build/<job>/pr.md`.
 - Leave `docs/JOURNAL.md`, `docs/HANDOFF.md` and `data/tu_status.csv` alone: the merging session updates them.
 - Never merge (the coordinator does), never force-push, never `--no-verify`, never `--admin`. If a hook or a
