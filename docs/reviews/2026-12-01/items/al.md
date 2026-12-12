@@ -4,7 +4,9 @@ Detail of one item of the follow-ups to the independent review of 2026-12-01; th
 
 An item of 2026-12-02 or later.
 
-(al) **For the owner to confirm:** the documented-unknown tier is applied to the strict and loose name
+(al) **Decided 2026-12-11 (owner, agreeing to the coordinator's recommendation): confirmed, the tier reaches the name
+figures and calls (1) to (13) stand** (`docs/reference.md`, "Decisions made"). The text below is kept as it was.
+**For the owner to confirm (was):** the documented-unknown tier is applied to the strict and loose name
 figures of `--quality` as well as to the generated family's read. That is the coordinator's reading of the
 option's words "the way inferred names are", labelled so in `docs/reference.md`, "Decisions made"; the
 owner approved the tier ("yes to the documented unknown tier") but has not said whether it reaches the name

@@ -533,6 +533,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100dec088,a3:955041474f5ed5fd75f58394ea7e105d,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100df026c,a3:9852c1a1cce7baf04f3feb133270f69f,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e033c0,a3:2c2829ff9b7a4199c0d1f9aaa55e2d34,behaves,13,8 of 8 mutants rejected; similarity 87.0%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
+0x7100e03570,a3:374d0ae6386bfd92fef820d5f06cc7c7,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100e0f89c,a3:e10a5aa7f2d188db830af47901f0561c,behaves,13,8 of 8 mutants rejected; similarity 13.8%; operations; mutants 37 made; 8 tried; 8 rejected; 0 unjudged; 1 sam,,
 0x7100e10aac,a3:26734a6020d8e8f3dd09fff9f9b26e70,tested,13,tested (symbolic proof refused: a GOT slot for _ZGVZN9UnkMaskOfI15UnkMusicMaskTagE3AllEvE1s: no place in the o,,
 0x7100e13928,a3:b4034756268c1da9a5eb722b6ba4bf40,behaves,13,8 of 8 mutants rejected; similarity 29.7%; control; mutants 23 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,

@@ -15,9 +15,8 @@ so follow the code through this index.
 its line; when it is done, move its line to "Done or kept for reference". Keep each line to one row of the table:
 the detail goes in the file. Delete these pages when the open tables are empty.
 
-**Needs the owner:** the documented-unknown tier's reach into the name figures and the coordinator's calls
-([al](items/al.md)); whether `equiv_test.py` may ignore x0 of a void function ([s](items/s.md)); the rest of
-[the session's list](items/needs-owner.md). For notice: [v](items/v.md), [w](items/w.md), [x](items/x.md),
+**Needs the owner:** [the session's list](items/needs-owner.md) ((al) and (s) were decided on 2026-12-11:
+[al](items/al.md), [s](items/s.md)). For notice: [v](items/v.md), [w](items/w.md), [x](items/x.md),
 [p](items/p.md).
 
 **The queue, nearest first** (the handoff's, 2026-12-10): (bn), (bu), (bm) with (ac), (bb) and (bh), (bt), (bv),
@@ -78,7 +77,7 @@ States and sizes of these items were read from each item's text on 2026-12-10; t
 | [p](items/p.md) | Relocation ceilings: statics at shared addresses | partly done | a pull request |
 | [q](items/q.md) | Seven minors still differing in a value | partly done | a pull request |
 | [r](items/r.md) | Lean-kit problems wave 5 met | mostly done | hours |
-| [s](items/s.md) | May `equiv_test.py` ignore x0 of a void function? | needs the owner | hours once decided |
+| [s](items/s.md) | May `equiv_test.py` ignore x0 of a void function? | decided 2026-12-11: no | none |
 | [t](items/t.md) | The permuter's write-back for special members | partly done | hours |
 | [u](items/u.md) | Leftovers of the large-function probe | open, parked | a pull request |
 | [v](items/v.md) | What is left of `flatten` | for the owner's notice | hours |
@@ -94,7 +93,7 @@ States and sizes of these items were read from each item's text on 2026-12-10; t
 | [ah](items/ah.md) | `ComponentFunction`'s placeholders and views | open | hours |
 | [ai](items/ai.md) | `CActor` layout for `fn_710024f918` and other component views | open | a pull request |
 | [aj](items/aj.md) | `CBehaviorTree`'s members; a stale `gen_classes.py` spelling | open | hours |
-| [al](items/al.md) | Documented-unknown tier in the name figures; the coordinator's calls | needs the owner | none of its own |
+| [al](items/al.md) | Documented-unknown tier in the name figures; the coordinator's calls | decided 2026-12-11: confirmed | none of its own |
 | [am](items/am.md) | `UnkDefaultAllocator` and `UnkSubAllocator` on `IAllocator` | open | a pull request |
 | [an](items/an.md) | Old-style invokers (151 lines in 94 files) | open | a pull request |
 | [ao](items/ao.md) | Small leftovers of #966 to #973 | open | hours |
