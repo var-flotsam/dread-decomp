@@ -4,6 +4,7 @@ Detail of one item of the follow-ups to the independent review of 2026-12-01; th
 
 From the open items of the 2026-11-28 to 12-01 session.
 
+**Items (al) and (s) were decided 2026-12-11** ((al) confirmed; (s) no); the text below is as of 2026-12-06.
 **Needs the owner (as of 2026-12-06, after #1043):** whether the documented-unknown tier reaches the name
 figures, and the coordinator's calls of 2026-12-06 (both item (al)); #956 is merged (item (aa)); ceilings for a function's own local statics: 0x710049a664 (14 unchecked
 relocations since #940: 9 to its own local statics and their guards, outside the standing class, and 5 to an
