@@ -623,6 +623,109 @@ def native(w: int) -> bool:
 
 MAX_COMPARES = 64  # register compares a tracked run records (Machine.compares)
 MAX_RELOADS = 64   # words a tracked run loads again after a call (Machine.reloads)
+MAX_OCOMPARES = 256    # other compares a tracked run records (Machine.ocompares, int_compare)
+OCOMPARES_PER_PC = 4   # of them, at one instruction
+
+
+def maybe_int_compare(w: int) -> bool:
+    """A cheap test run before int_compare() at every step: false for every word int_compare() gives sides of."""
+    return (w >> 29) & 1 and ((w >> 24) & 0x1F) in (0x11, 0x0B, 0x12, 0x0A) or (w & 0x3FE00410) == 0x3A400000 \
+        or (w & 0x7C000000) == 0x34000000
+
+
+def bitmask_immediate(n: int, immr: int, imms: int, bits: int) -> int | None:
+    """The value of a logical instruction's bitmask immediate (the Arm ARM's DecodeBitMasks), None when reserved."""
+    combined = (n << 6) | (~imms & 0x3F)
+    length = combined.bit_length() - 1
+    if length < 1:
+        return None
+    esize = 1 << length
+    levels = esize - 1
+    s, r = imms & levels, immr & levels
+    if s == levels or esize > bits:
+        return None
+    welem = (1 << (s + 1)) - 1
+    elem = ((welem >> r) | (welem << (esize - r))) & ((1 << esize) - 1)
+    return sum(elem << (i * esize) for i in range(bits // esize))
+
+
+def int_compare(w: int, x) -> tuple[int, int, int] | None:
+    """(first side, second side, size in bytes) of an integer compare that Machine.compares does not record: `cmp`
+    and `cmn` with an immediate, a shifted register (a shift other than none) or an extended register, and `ccmp`
+    and `ccmn` with a register or an immediate (the sides as they are, whether or not the condition lets the compare
+    set the flags); `subs` and `adds` that keep their result set the flags as `cmp` and `cmn` do and count the same
+    (`subs w8, w8, #1; b.ne`: a count that reaches zero); None for any other instruction word, a plain `cmp` of two
+    registers included. `x(n)`: register n's 64-bit value (31 is the stack pointer in the immediate and extended
+    forms, the zero register otherwise). A `cmn` compares its first side with the second negated (the two are equal
+    when their sum is zero). The tests of bits, as (the register, the register with what decides the test changed):
+    `cbz`/`cbnz` (the other side 0), `tbz`/`tbnz` (the tested bit flipped), `tst` and `ands` with an immediate or a
+    register (every tested bit cleared when one is set, else the lowest tested bit set). For Machine.ocompares: what
+    equiv_test.operand_variants sets an input to, so that a test such as `x == this` behind a null check (`cmp x0,
+    #0; ccmp x0, x21`), `(a >> 24) == 2`, a flag word's bit or a null check of a pointer read from a pointer sees
+    both outcomes."""
+    size = 8 if w >> 31 else 4
+    mask = (1 << 8 * size) - 1
+    n, m = (w >> 5) & 31, (w >> 16) & 31
+
+    def r(k: int, sp: bool) -> int:
+        return 0 if k == 31 and not sp else x(k) & mask
+
+    def tested(v: int, bits: int) -> tuple[int, int, int] | None:
+        if not bits:
+            return None
+        return v, (v & ~bits) if v & bits else v | (bits & -bits), size
+    cmn = not (w >> 30) & 1
+    if (w & 0x7E000000) == 0x34000000:        # cbz/cbnz
+        return r(w & 31, False), 0, size
+    if (w & 0x7E000000) == 0x36000000:        # tbz/tbnz: bit b5:b40 of Rt (b5 set: an x register)
+        bit = (w >> 31) << 5 | (w >> 19) & 31
+        size = 8 if bit >= 32 or w >> 31 else 4
+        v = x(w & 31) & ((1 << 8 * size) - 1) if (w & 31) != 31 else 0
+        return v, v ^ (1 << bit), size
+    if (w & 0x7F800000) == 0x72000000:        # ands/tst #imm
+        if not w >> 31 and (w >> 22) & 1:
+            return None
+        bits = bitmask_immediate((w >> 22) & 1, (w >> 16) & 63, (w >> 10) & 63, 8 * size)
+        return tested(r(n, False), bits or 0)
+    if (w & 0x7F200000) == 0x6A000000:        # ands/tst (shifted register): the second operand, shifted, as the bits
+        shift, amount = (w >> 22) & 3, (w >> 10) & 63
+        if amount >= 8 * size:
+            return None
+        v = r(m, False)
+        bits = [(v << amount) & mask, v >> amount, ((v - (1 << 8 * size) if v >> (8 * size - 1) else v) >> amount)
+                & mask, ((v >> amount) | (v << (8 * size - amount))) & mask][shift]
+        return tested(r(n, False), bits)
+    if (w & 0x3F800000) == 0x31000000:        # cmp/cmn #imm (subs/adds #imm)
+        y = ((w >> 10) & 0xFFF) << (12 if (w >> 22) & 1 else 0)
+        first = r(n, True)
+    elif (w & 0x3F200000) == 0x2B000000:      # cmp/cmn, subs/adds (shifted register)
+        shift, amount = (w >> 22) & 3, (w >> 10) & 63
+        if shift == 3 or (shift == 0 and amount == 0 and not cmn and (w & 31) == 31) or amount >= 8 * size:
+            return None                       # (reserved; the plain register compare Machine.compares records)
+        v = r(m, False)
+        if shift == 0:
+            y = (v << amount) & mask
+        elif shift == 1:
+            y = v >> amount
+        else:
+            y = ((v - (1 << 8 * size) if v >> (8 * size - 1) else v) >> amount) & mask
+        first = r(n, False)
+    elif (w & 0x3FE00000) == 0x2B200000:      # cmp/cmn, subs/adds (extended register)
+        option, amount = (w >> 13) & 7, (w >> 10) & 7
+        if amount > 4:
+            return None
+        width = 8 << (option & 3)
+        v = r(m, False) & ((1 << width) - 1)
+        if option & 4 and width < 64 and v >> (width - 1):
+            v -= 1 << width
+        y = (v << amount) & mask
+        first = r(n, True)
+    elif (w & 0x3FE00410) == 0x3A400000:      # ccmp/ccmn: register (bit 11 clear) or #imm5 (bit 11 set)
+        y = m if (w >> 11) & 1 else r(m, False)
+        first = r(n, False)
+    else:
+        return None
+    return first, ((-y) & mask) if cmn else y & mask, size
 
 
 def fcmp_regs(w: int) -> tuple[int, int | None, int] | None:
@@ -847,6 +950,13 @@ class Machine:
         # byte read) of each word loaded again, or loaded after the function wrote it, once a call was made:
         # what a callee might have changed (the ("w", ...) inputs).
         self.fcompares: list[tuple[int, int, int, int]] = []
+        # (address, first side, second side, size) of the first MAX_OCOMPARES other integer compares (int_compare: an
+        # immediate, a shifted or extended register, ccmp and ccmn, subs, adds, tst and ands, and the register cbz,
+        # cbnz, tbz and tbnz test), when reads are tracked. Kept apart from
+        # `compares`, which every phase of the input search reads: only equiv_test's operand phase reads these.
+        # (at most OCOMPARES_PER_PC of each instruction: a loop's counter would fill the list on its own)
+        self.ocompares: list[tuple[int, int, int, int]] = []
+        self._ocount: dict[int, int] = {}
         self.reloads: list[tuple[int, int, int]] = []
         self._reload_seen: set = set()
         self._first_read: dict[int, int] = {}  # word -> the call count when it was first read
@@ -1884,6 +1994,11 @@ class Machine:
                         n, m, size = f
                         self.fcompares.append((pc, self.reg(Q0 + QSTRIDE * n, size),
                                                0 if m is None else self.reg(Q0 + QSTRIDE * m, size), size))
+                elif self.track and len(self.ocompares) < MAX_OCOMPARES and maybe_int_compare(w) \
+                        and self._ocount.get(pc, 0) < OCOMPARES_PER_PC \
+                        and (c := int_compare(w, lambda k: self.reg(SP, 8) if k == 31 else self.x(k))) is not None:
+                    self._ocount[pc] = self._ocount.get(pc, 0) + 1
+                    self.ocompares.append((pc, *c))
                 elif (w & 0x3FFFFC00) == 0x08DFFC00 and self.track and len(self.acquire_loads) < MAX_RESULTS_KEPT:
                     # ldarb/ldarh/ldar (a load-acquire): the address it reads, a guard variable's check
                     # (tools/equiv_test.py, guard_addresses)
