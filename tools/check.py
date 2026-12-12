@@ -175,7 +175,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
-from dread import (asm_labels, check_orphans, exit_registrations, functions, inline_statics,  # noqa: E402
+from dread import (asm_labels, capstone_pin, check_orphans, exit_registrations, functions, inline_statics,  # noqa: E402
                    reloc_ceiling, runlock, runtime_symbols, special_copies, vtable_addresses)
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
@@ -622,10 +622,13 @@ def exit_registrations_of(res: asmdiff.FunctionResult, rep: asmdiff.RelocReport,
     """(registrations, destructors) of a matching function (`rep`, its relocation report) for with_registrations:
     each call to the exit-registration function (tools/dread/exit_registrations.py) as `[call offset, the call is
     checked, the static (x1) or None, the destructor (x0) or None, the destructor's offset, its state, why]`, the state
-    `checked` (its name resolves and the original's target agrees), `wrong` (it resolves elsewhere: a mismatch
-    already), `unresolved` (verified across the tree in run(), with_destructors) or None (no destructor traced);
-    and, for each unresolved destructor, `[offset, symbol, use, addend, the original's target, name]` as
-    instance_calls records a call (None as the target when the original's GOT cell holds no address)."""
+    `checked` (its name resolves and check_relocs compared this very pair, page and low half, and counted it checked),
+    `wrong` (a mismatch at it already), `unresolved` (this very pair is one check_relocs left unresolved; verified
+    across the tree in run(), with_destructors) or None (no destructor traced, or a pair check_relocs did not read as
+    one reference: a page shared by two low halves pairs with the first only); and, once per relocation (two
+    registrations may pass one load), for each unresolved destructor `[page offset, symbol, use, addend, the original's
+    target, name]` as instance_calls records a call (None as the target when the original's GOT cell holds no
+    address). The pairs and offsets are check_relocs' own (RelocReport.pairs, checked_at, unresolved_at)."""
     found = exit_registrations.registrations(original.function(res.address), res.address, res.relocs)
     if not found:
         return [], []
@@ -635,6 +638,7 @@ def exit_registrations_of(res: asmdiff.FunctionResult, rep: asmdiff.RelocReport,
         return int.from_bytes(orig[off:off + 4], "little")
     wrong_at = {m.offset for m in rep.mismatches}
     regs, dtors = [], []
+    recorded: set[int] = set()   # destructor relocations already in `dtors` (one row per relocation)
     for reg in found:
         call_ok = reg.call not in wrong_at and (exit_registrations.REGISTER, "call") not in rep.unresolved
         static = reg.object.symbol if reg.object is not None and reg.object.addend == 0 \
@@ -647,10 +651,24 @@ def exit_registrations_of(res: asmdiff.FunctionResult, rep: asmdiff.RelocReport,
         if d is not None and d.addend == 0 and exit_registrations.is_destructor(
                 d.symbol, strip_params(full_names.get(d.symbol, d.symbol))):
             dtor, off = d.symbol, d.page
+            # The traced page and low half must be the very pair check_relocs read as one reference (a page shared
+            # by two low halves pairs with the first only; the other is counted `got-unpaired`, compared by nothing).
+            compared = rep.pairs.get(d.page) == d.low
             if targets(d.symbol) is not None:
-                state = "wrong" if {d.page, d.low} & wrong_at else "checked"
+                state = ("wrong" if {d.page, d.low} & wrong_at else
+                         "checked" if compared and d.page in rep.checked_at else None)
+                if state is None:
+                    why = (why + "; " if why else "") + f"destructor: +{d.page:#x}/+{d.low:#x} is not a pair " \
+                                                        "check_relocs compared"
+            elif not compared or d.page not in rep.unresolved_at:
+                why = (why + "; " if why else "") + f"destructor: +{d.page:#x}/+{d.low:#x} is not a pair " \
+                                                    "check_relocs left unresolved"
+            elif d.page in recorded:   # another registration passes the same load: one row per relocation
+                state = "unresolved"
             else:
                 state = "unresolved"
+                recorded.add(d.page)
+                # the original's target of this one relocation (its page and low half, as check_relocs read them)
                 page = asmdiff.adrp_target(insn(d.page), res.address + d.page)
                 if d.use == "address":
                     actual = page + asmdiff.lo12_field(insn(d.low), exit_registrations.ADD_ABS_LO12_NC)
@@ -673,11 +691,16 @@ def with_destructors(e: dict, definitions: dict[str, int], checked: Counter, unc
     call to a template instance is verified by). The original's target must be that address: one that is counts as
     checked (kind `destructor`) and its offset is returned; one that is not is a mismatch of kind `destructor` (a
     RELOC line, the function demoted); one with no such definition stays unresolved, and so does its registration's
-    static. (wrong, offsets verified); `checked`, `unchecked`, `unresolved` are updated in place."""
+    static. Each row is one relocation check_relocs counted as unresolved (exit_registrations_of keeps one row per
+    page offset, and only a pair in RelocReport.unresolved_at), so taking one `[use, name]` out of `unresolved` for it
+    takes out that relocation's count and no other's. (wrong, offsets verified); `checked`, `unchecked`, `unresolved`
+    are updated in place."""
     wrong, verified = [], set()
+    seen: set[int] = set()
     for off, sym, use, addend, actual, name in e.get("dtors", []):
-        if sym not in definitions or actual is None or [use, name] not in unresolved:
+        if off in seen or sym not in definitions or actual is None or [use, name] not in unresolved:
             continue
+        seen.add(off)
         unresolved.remove([use, name])
         unchecked["unresolved"] -= 1
         expected = definitions[sym] + addend
@@ -1013,6 +1036,8 @@ def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
              digest(Path(reloc_ceiling.__file__)),
              # how diff_entries finds the exit registrations and what they pass (exit_registrations_of)
              digest(Path(exit_registrations.__file__)),
+             # the capstone version it decodes with (tools/dread/capstone_pin.py)
+             digest(Path(capstone_pin.__file__)),
              # the bounds a GOT reference is held to (asmdiff.Original.got_bounds)
              digest(asmdiff.GOT_BOUNDS)]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
@@ -1571,8 +1596,11 @@ def run(args: argparse.Namespace) -> int:
     statics_uses = [] if args.no_reloc else static_uses(e for src, _ in pairs for e in entries[src])
     owned_found = [] if args.no_reloc else owned_uses(e for src, _ in pairs for e in entries[src])
     named = inline_statics.named_addresses() if statics_uses or owned_found else frozenset()
+    # A matched function's own static at the same address is another symbol there too (as verify_owned counts the
+    # inline ones for the own statics).
     statics_ok, statics_recordable, statics_problems = inline_statics.verify(
-        statics_uses, statics_recorded, original.region, named, update=args.update and not failed)
+        statics_uses, statics_recorded, original.region, named, update=args.update and not failed,
+        others=owned_found)
     # The statics of matched functions, checked against what their function encodes (inline_statics.owned).
     owned_ok, owned_problems = inline_statics.verify_owned(owned_found, original.region, named, statics_uses)
     static_reason = {p.symbol: p.reason for p in statics_problems}   # why each unverified one is (classify)

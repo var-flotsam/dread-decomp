@@ -27,7 +27,8 @@ register (x19-x28), and the value must come from a relocated `add` (an address: 
 cell: LD64_GOT_LO12_NC) whose base register in turn comes from the page relocation (ADRP) of the same symbol and
 addend. The trace fails closed: it stops, finding nothing, at an instruction it cannot decode, at any other write
 to the register it follows (capstone's written registers, joined with the first register operand of every
-instruction but a compare or a branch, and a write-back base), at a direct branch's target (another path may arrive
+instruction but a compare or a branch, a write-back base, and x0-x7 for svc, hvc and smc), at a direct branch's
+target (another path may arrive
 there with another value), at an unconditional branch or return, and at the start of the function. A function with
 an indirect jump (`br`) is not traced at all, since its targets are not known here. Such a registration is still
 listed, with what could not be found, and its static stays unchecked.
@@ -51,6 +52,7 @@ REGISTER = "__cxa_atexit"   # the exit-registration function's name (tools/dread
 DESTRUCTOR = re.compile(r"^_ZN.*?D[12]E")   # a complete or base destructor (tools/dread/asm_labels.py's form)
 CALLEE_SAVED = range(19, 29)
 DIRECT_BRANCHES = ("b", "cbz", "cbnz", "tbz", "tbnz")
+SUPERVISOR_CALLS = ("svc", "hvc", "smc")   # taken as writing x0-x7 (a system call's results)
 NO_WRITE = ("cmp", "cmn", "tst", "ccmp", "ccmn", "cbz", "cbnz", "tbz", "tbnz", "br", "ret")
 
 
@@ -104,8 +106,11 @@ def _number(name: str) -> int | None:
 
 def _writes(insn, reg: int) -> bool:
     """Whether `insn` may write general register `reg` (either width): capstone's written registers, the first
-    register operand of any instruction but a compare or a branch, and a memory operand's base under write-back."""
+    register operand of any instruction but a compare or a branch, a memory operand's base under write-back, and x0-x7
+    for a supervisor, hypervisor or secure monitor call."""
     from capstone import CsError, arm64
+    if insn.mnemonic in SUPERVISOR_CALLS and reg in range(8):   # results come back in x0-x7
+        return True
     try:
         _read, written = insn.regs_access()
     except CsError:   # no access list for this form: taken as a write, so the trace stops
@@ -233,8 +238,19 @@ def registrations(code: bytes, base: int, relocs: dict) -> list[Registration]:
 
 def is_destructor(symbol: str, demangled: str) -> bool:
     """Whether a registration's x0 names a destructor: a complete or base destructor by its mangled name, whose
-    demangled name (parameters stripped) ends in a `~` component."""
-    return DESTRUCTOR.match(symbol) is not None and "::~" in demangled
+    demangled name (parameters stripped) has a last component, after its last `::` outside template arguments, that
+    starts with `~`."""
+    return DESTRUCTOR.match(symbol) is not None and _last_component(demangled).startswith("~")
+
+
+def _last_component(name: str) -> str:
+    """What follows a qualified name's last `::` outside template arguments (`<...>`); "" when there is none."""
+    depth = 0
+    for i in range(len(name) - 1, 0, -1):
+        depth += {">": 1, "<": -1}.get(name[i], 0)
+        if depth == 0 and name[i - 1:i + 1] == "::":
+            return name[i + 1:]
+    return ""
 
 
 def is_static(symbol: str) -> bool:

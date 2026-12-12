@@ -364,6 +364,13 @@ class RelocReport:
     # check.py can tell the function's own .rodata (a jump or lookup table) from other data when it sorts what a
     # raised relocation ceiling allows (tools/dread/reloc_ceiling.py, classify)
     sections: list[tuple[str, str]] = field(default_factory=list)
+    # The page relocation's offset -> its low half's offset, for every page and low half check_relocs read as one
+    # address; and the offsets of the relocations it counted as checked or as unresolved (a pair under its page's
+    # offset). One function's report only (not merged): check.py's exit registrations need to know that the very pair
+    # they traced is the one compared, or the one left unresolved (tools/dread/exit_registrations.py).
+    pairs: dict[int, int] = field(default_factory=dict)
+    checked_at: set[int] = field(default_factory=set)
+    unresolved_at: set[int] = field(default_factory=set)
 
     def merge(self, other: RelocReport) -> None:
         self.checked.update(other.checked)
@@ -1151,6 +1158,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                         partner[off] = off2
                         paired.update((off, off2))
                         break
+    rep.pairs = dict(partner)
 
     def record(kind: str, r: ObjReloc, off: int, expected: int | None, actual: int | None,
                name: str | None = None, ok: bool | None = None) -> None:
@@ -1158,6 +1166,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             ok = actual == expected
         if ok:
             rep.checked[kind] += 1
+            rep.checked_at.add(off)
         else:
             rep.mismatches.append(RelocMismatch(off, kind, r.symbol, r.addend, expected, actual, name))
 
@@ -1243,6 +1252,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             else:
                 rep.unchecked["unresolved"] += 1
                 rep.unresolved.append((r.symbol, "call" if r.type == CALL26 else "jump"))
+                rep.unresolved_at.add(off)
         elif r.type == GOT_PAGE:
             if off not in partner:
                 rep.unchecked["got-unpaired"] += 1
@@ -1265,6 +1275,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             elif actual is not None:
                 rep.unchecked["unresolved"] += 1
                 rep.unresolved.append((r.symbol, "got"))
+                rep.unresolved_at.add(off)
                 if inline_static(r) and not r.addend:
                     rep.statics.append((r.symbol, "got", actual))
                 elif local_static(r) and not r.addend:
@@ -1276,6 +1287,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
         elif expected is None:
             rep.unchecked["unresolved"] += 1
             rep.unresolved.append((r.symbol, "address"))
+            rep.unresolved_at.add(off)
             if (inline_static(r) or local_static(r)) and r.type in ADRP_TYPES and off in partner:
                 where = adrp_target(insn(off), pc) + lo12_field(insn(partner[off]), res.relocs[partner[off]].type)
                 if inline_static(r):
