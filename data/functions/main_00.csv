@@ -1053,7 +1053,7 @@ address,size,name,name_source,subsystem,status
 0x710002876c,16,fn_710002876c,unknown,engine/reflection?,O
 0x710002877c,4,fn_710002877c,unknown,engine/reflection?,O
 0x7100028780,4,operator.delete,symbol,engine/reflection?,O
-0x7100028784,336,fn_7100028784,unknown,engine/reflection?,U
+0x7100028784,336,fn_7100028784,unknown,engine/reflection?,M
 0x71000288d4,4,operator.delete,symbol,engine/reflection?,O
 0x71000288d8,36,fn_71000288d8,unknown,engine/reflection?,O
 0x71000288fc,16,fn_71000288fc,unknown,engine/reflection?,O
@@ -1188,12 +1188,12 @@ address,size,name,name_source,subsystem,status
 0x710002c510,28,fn_710002c510,unknown,engine/reflection?,O
 0x710002c530,268,fn_710002c530,unknown,engine/reflection?,U
 0x710002c640,28,fn_710002c640,unknown,engine/reflection?,O
-0x710002c660,372,fn_710002c660,unknown,engine/reflection?,U
+0x710002c660,372,fn_710002c660,unknown,engine/reflection?,M
 0x710002c7e0,36,fn_710002c7e0,unknown,engine/reflection?,O
 0x710002c810,40,fn_710002c810,unknown,engine/reflection?,O
 0x710002c840,36,fn_710002c840,unknown,engine/reflection?,O
-0x710002c870,228,fn_710002c870,unknown,engine/reflection?,U
-0x710002c960,228,fn_710002c960,unknown,engine/reflection?,U
+0x710002c870,228,fn_710002c870,unknown,engine/reflection?,M
+0x710002c960,228,fn_710002c960,unknown,engine/reflection?,M
 0x710002ca50,32,fn_710002ca50,unknown,engine/reflection?,O
 0x710002ca70,32,fn_710002ca70,unknown,engine/reflection?,O
 0x710002ca90,32,fn_710002ca90,unknown,engine/reflection?,O
@@ -5589,7 +5589,7 @@ address,size,name,name_source,subsystem,status
 0x71000ed224,148,InitRntFileWriterAndWriteHeader,inferred,unknown,O
 0x71000ed2b8,456,fn_71000ed2b8,unknown,engine/reflection?,U
 0x71000ed480,392,fn_71000ed480,unknown,engine/reflection?,O
-0x71000ed608,120,fn_71000ed608,unknown,unknown,U
+0x71000ed608,120,fn_71000ed608,unknown,unknown,M
 0x71000ed680,160,fn_71000ed680,unknown,engine/reflection?,O
 0x71000ed720,48,fn_71000ed720,unknown,unknown,O
 0x71000ed750,8,fn_71000ed750,unknown,unknown,O

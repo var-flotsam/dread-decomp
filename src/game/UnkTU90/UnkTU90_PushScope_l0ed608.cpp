@@ -28,6 +28,7 @@ struct UnkScopeList_ed608 {
 };
 #pragma pack(pop)
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_71000ed608(UnkScopeList_ed608* list, void* name, const CType* type) {
     if (type == &base::reflection::TypeObject<void>::object)
         return 2;

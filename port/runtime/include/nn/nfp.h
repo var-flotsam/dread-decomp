@@ -16,7 +16,10 @@
 
 namespace nn::nfp {
 
-struct DeviceHandle;
+// Complete, as in the SDK (an 8-byte id): a source holds one as a member and passes it by value.
+struct DeviceHandle {
+    u64 m_Id;
+};
 struct TagInfo;
 struct CommonInfo;
 struct ModelInfo;
@@ -46,7 +49,9 @@ Result Mount(const DeviceHandle& device, ModelType model, MountTarget target);
 Result Unmount(const DeviceHandle& device);
 Result Flush(const DeviceHandle& device);
 Result Restore(const DeviceHandle& device);
-Result CreateApplicationArea(const DeviceHandle& device, const ApplicationAreaCreateInfo& info);
+// The game's build takes the handle by value and its caller reads the whole 64-bit result
+// (src/game/UnkTU36/fn_710002c660.cpp).
+u64 CreateApplicationArea(DeviceHandle device, const ApplicationAreaCreateInfo& info);
 Result OpenApplicationArea(const DeviceHandle& device, u32 access_id);
 Result GetApplicationArea(void* buffer, u64* size, const DeviceHandle& device, u64 buffer_size);
 Result SetApplicationArea(const DeviceHandle& device, const void* data, u64 size);

@@ -50,7 +50,7 @@ Result Mount(const DeviceHandle&, ModelType, MountTarget) { return NoDevice(); }
 Result Unmount(const DeviceHandle&) { return NoDevice(); }
 Result Flush(const DeviceHandle&) { return NoDevice(); }
 Result Restore(const DeviceHandle&) { return NoDevice(); }
-Result CreateApplicationArea(const DeviceHandle&, const ApplicationAreaCreateInfo&) { return NoDevice(); }
+u64 CreateApplicationArea(DeviceHandle, const ApplicationAreaCreateInfo&) { return NoDevice().value; }
 Result OpenApplicationArea(const DeviceHandle&, u32) { return NoDevice(); }
 Result GetApplicationArea(void*, u64*, const DeviceHandle&, u64) { return NoDevice(); }
 Result SetApplicationArea(const DeviceHandle&, const void*, u64) { return NoDevice(); }

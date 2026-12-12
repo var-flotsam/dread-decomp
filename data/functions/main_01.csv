@@ -923,7 +923,7 @@ address,size,name,name_source,subsystem,status
 0x7100121b2c,36,fn_7100121b2c,unknown,unknown,O
 0x7100121b50,52,fn_7100121b50,unknown,unknown,O
 0x7100121b84,52,fn_7100121b84,unknown,unknown,O
-0x7100121bb8,136,fn_7100121bb8,unknown,unknown,U
+0x7100121bb8,136,fn_7100121bb8,unknown,unknown,M
 0x7100121c40,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::spatial::CEditorSegment>>::Hash,reflection,engine/reflection,O
 0x7100121c48,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::spatial::CEditorSegment>>::TypeOf,reflection,engine/reflection,O
 0x7100121c54,64,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::spatial::CEditorSegment>>::Construct,reflection,engine/reflection,O
@@ -3247,7 +3247,7 @@ address,size,name,name_source,subsystem,status
 0x710019a3d8,44,fn_710019a3d8,unknown,unknown,O
 0x710019a404,36,fn_710019a404,unknown,unknown,O
 0x710019a430,184,fn_710019a430,unknown,unknown,O
-0x710019a4e8,412,fn_710019a4e8,unknown,unknown,U
+0x710019a4e8,412,fn_710019a4e8,unknown,unknown,M
 0x710019a684,1160,fn_710019a684,unknown,unknown,U
 0x710019ab0c,736,fn_710019ab0c,unknown,unknown,O
 0x710019adec,192,fn_710019adec,unknown,unknown,O
