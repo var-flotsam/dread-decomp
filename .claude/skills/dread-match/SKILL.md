@@ -114,7 +114,8 @@ again; never merge them by hand. Then:
   matched, what did not and why, anything reusable); leave `docs/JOURNAL.md` and `docs/HANDOFF.md` alone unless
   you are the session that merges.
 - `git push -u origin <branch>`, then open the pull request with the template's headings (What this changes
-  / Progress / Checklist); give matching and done before and after from `tools/progress.py`.
+  / Progress / Cost / Checklist); give matching and done before and after from `tools/progress.py`, and the
+  cost line from `tools/batch/lean/usage.py session` (`.claude/skills/dread-worker-setup`, section 5).
 - **Who merges:** the coordinator of the work. If this session is, merge once the required checks are green
   with `gh pr merge <n> --merge`, never `--admin`; then regenerate the handoff table and the status card
   (`tools/progress.py --slice boot --handoff`, `tools/status_card.py --write`) on the next branch. A sweeping
