@@ -32,13 +32,14 @@ $CLAUDE_CODE_SESSION_ID's transcript when that is set, else the newest transcrip
 ~/.claude/projects/ (or of any folder whose transcript names a working directory inside this repository). A
 subagent shares its parent's CLAUDE_CODE_SESSION_ID, so when that session worked in another work tree than the one
 this runs in (a worktree inside the parent's folder included), the no-argument form refuses rather than print the
-parent's total: a worker passes its own transcript, which --list finds. A session's transcript is priced with its subagents' (<session>/subagents/*.jsonl); a
-subagent's own transcript passed by path is priced alone. Each request is counted once across all the files.
+parent's total: a worker passes its own transcript, which --list finds. A session's transcript is priced with its
+subagents' (<session>/subagents/*.jsonl); a subagent's own transcript passed by path is priced alone. Each request is counted once across all the files.
 
 Each request is priced for one branch only, and a branch's line is its total, so the merged lines add up to the true
 cost from each session's first start onward (tools/daily.py sums them): a ledger, build/cost_line/ledger.json in the
 main checkout (shared by every worktree), records which requests each line priced, for which branch (the branch's
-upstream when it has one other than the base, else its name), and each transcript's dollars for it. A line leaves
+upstream when it has one other than the base, else its name), and each transcript's dollars for it, by its absolute
+path however it was typed (a relative key of an older ledger is made absolute where it resolves). A line leaves
 out requests another branch's line priced: a worker's own pull request, or the session's line for an earlier one.
 It adds the requests the ledger already gives its branch, read again from their transcripts or, for one that is
 gone, from the dollars stored, so a second worker on a branch (a fix worker passing only its own transcript) prints
@@ -522,6 +523,25 @@ def rates_of(model: str | None) -> tuple[dict, bool]:
     return max(PRICES.values(), key=lambda p: p["output"]), False
 
 
+def canonical(path) -> Path:
+    """A transcript's one spelling for the ledger: absolute (against the current directory), normalised, and in the
+    letter case the system compares by, so the same file typed two ways is one transcript."""
+    return Path(os.path.normcase(os.path.normpath(os.path.abspath(str(path)))))
+
+
+def normal_transcripts(recorded: dict[str, dict]) -> dict[str, dict]:
+    """A branch's recorded transcripts with each key canonical where it can be resolved: an absolute key always, a
+    relative one (as the first versions recorded what was typed) only when it names a file from the current
+    directory; any other stays as it is. Two keys for one file keep the figures with more requests."""
+    out: dict[str, dict] = {}
+    for t, v in recorded.items():
+        key = str(canonical(t)) if os.path.isabs(t) or Path(t).is_file() else t
+        old = out.get(key)
+        if old is None or int((v or {}).get("requests") or 0) > int((old or {}).get("requests") or 0):
+            out[key] = v
+    return out
+
+
 def price_session(paths: list[Path], owned: dict[str, str] | None = None, owner: str | None = None,
                   since: float | None = None, start: tuple[float, str] | None = None,
                   recorded: dict[str, dict] | None = None) -> dict:
@@ -535,17 +555,24 @@ def price_session(paths: list[Path], owned: dict[str, str] | None = None, owner:
     another branch owns, else after `start` ((time, how): the branch's start), which a transcript named that is not
     a subagent's needs (NotKnown without it). A request this branch owns is priced whatever its time. `keys` and
     `figures` (transcript -> models, requests, unpriced) are what the ledger records for this line."""
-    owned, recorded = owned or {}, recorded or {}
+    owned, recorded = owned or {}, normal_transcripts(recorded or {})
+    paths = [canonical(p) for p in paths]
     files = []
     for p in paths:
-        files += [f for f in session_files(Path(p)) if f not in files]
+        files += [f for f in session_files(p) if f not in files]
     named_files = set(files)
+    for t in [t for t in recorded if not os.path.isabs(t)]:   # a relative key the current directory did not resolve
+        parts = Path(os.path.normcase(os.path.normpath(t))).parts
+        ends = [f for f in files if ".." not in parts and f.parts[-len(parts):] == parts]
+        if len(ends) == 1:   # it ends the path of one transcript being priced: that transcript, counted once
+            figures = recorded.pop(t)
+            recorded.setdefault(str(ends[0]), figures)
     files += [Path(t) for t in recorded if Path(t) not in named_files and Path(t).is_file()]
     stored = {t: v for t, v in recorded.items() if Path(t) not in files and isinstance(v, dict) and v.get("models")}
     reqs = {f: requests_of(f) for f in files}
     how = "--since" if since is not None else None
     if since is None:
-        named = {Path(p) for p in paths}
+        named = set(paths)
         prior = [w for f in named for k, _, _, w in reqs.get(f, [])
                  if w is not None and owned.get(k) not in (None, owner)]
         if prior:
@@ -635,6 +662,7 @@ def read_ledger(path: Path) -> dict:
     for e in owners.values():   # before 2026-12-12 an entry listed its transcripts without their figures
         if isinstance(e.get("transcripts"), list):
             e["transcripts"] = {t: {} for t in e["transcripts"]}
+        e["transcripts"] = normal_transcripts(e.get("transcripts") or {})
     return data
 
 

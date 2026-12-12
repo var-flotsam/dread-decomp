@@ -290,7 +290,8 @@ class Ledger(unittest.TestCase):
         self.assertAlmostEqual(self.weekly_sum([body_w, body_c]), true, delta=0.02)
         led = json.loads(self.ledger.read_text(encoding="utf-8"))["owners"]
         self.assertEqual(led["claude/worker-pr"]["keys"], ["w1", "w2"])
-        self.assertEqual(sorted(led["claude/coordinator-pr"]["transcripts"]), sorted([str(coord), str(worker)]))
+        self.assertEqual(sorted(led["claude/coordinator-pr"]["transcripts"]), sorted([str(usage.canonical(coord)),
+                                                                                str(usage.canonical(worker))]))
 
     def test_a_fix_worker_s_line_is_the_branch_s_total(self):
         first = self.folder / "c1" / "subagents" / "agent-1.jsonl"
@@ -307,12 +308,56 @@ class Ledger(unittest.TestCase):
         first.unlink()
         three, _ = self.line([fix], "claude/pr")
         self.assertAlmostEqual(three["usd"], true)
-        self.assertEqual((three["requests"], three["files"], three["stored"]), (4, 2, [str(first)]))
+        self.assertEqual((three["requests"], three["files"], three["stored"]), (4, 2, [str(usage.canonical(first))]))
         # another branch's line still leaves all of them out
         write_transcript(fix, [("f1", "claude-opus-5-5", OPUS, 1), ("f2", "claude-opus-5-5", OPUS, 1),
                                ("f3", "claude-sonnet-5-5", SONNET, 1)])
         other, _ = self.line([fix], "claude/other")
         self.assertAlmostEqual(other["usd"], price("claude-sonnet-5-5", SONNET))
+
+    def test_a_transcript_typed_two_ways_is_one_transcript(self):
+        worker = write_transcript(self.folder / "c1" / "subagents" / "agent-1.jsonl",
+                                  [("w1", "claude-sonnet-5-5", SONNET, 1)])
+        elsewhere = self.dir / "elsewhere"
+        elsewhere.mkdir()
+        here = os.getcwd()
+        self.addCleanup(os.chdir, here)
+        os.chdir(worker.parent)
+        by_relative, _ = self.line([Path(worker.name)], "claude/pr")
+        os.chdir(elsewhere)
+        by_absolute, _ = self.line([worker], "claude/pr")
+        typed_again, _ = self.line([Path("..") / "projects" / "f" / "c1" / "subagents" / worker.name], "claude/pr")
+        self.assertAlmostEqual(by_relative["usd"], price("claude-sonnet-5-5", SONNET))
+        self.assertAlmostEqual(by_absolute["usd"], by_relative["usd"])
+        self.assertAlmostEqual(typed_again["usd"], by_relative["usd"])
+        self.assertEqual(list(json.loads(self.ledger.read_text(encoding="utf-8"))["owners"]["claude/pr"]
+                              ["transcripts"]), [str(usage.canonical(worker))])
+
+    def test_a_relative_key_of_an_older_ledger_is_made_absolute_where_it_resolves(self):
+        worker = write_transcript(self.folder / "c1" / "subagents" / "agent-1.jsonl",
+                                  [("w1", "claude-sonnet-5-5", SONNET, 1)])
+        fig = {"models": {"sonnet-5-5": price("claude-sonnet-5-5", SONNET)}, "requests": 1, "unpriced": []}
+        gone = {"models": {"opus-5-5": 1.0}, "requests": 1, "unpriced": []}
+        self.ledger.parent.mkdir(parents=True)
+        self.ledger.write_text(json.dumps({"owners": {"claude/pr": {
+            "keys": ["w1", "g1"], "transcripts": {worker.name: fig, "gone/agent-9.jsonl": gone}}}}),
+            encoding="utf-8")
+        here = os.getcwd()
+        self.addCleanup(os.chdir, here)
+        os.chdir(worker.parent)
+        got = usage.read_ledger(self.ledger)["owners"]["claude/pr"]["transcripts"]
+        self.assertEqual(set(got), {str(usage.canonical(worker)), "gone/agent-9.jsonl"})
+        os.chdir(self.dir)
+        p = usage.priced_line([worker], root=self.dir, ledger=self.ledger, owner="claude/pr", start=START,
+                              write=False)
+        # from another folder the relative key does not resolve, but it ends the path of a transcript being priced:
+        # the worker counts once, by its file; the key that names no such transcript, by its stored dollars
+        self.assertAlmostEqual(p["usd"], price("claude-sonnet-5-5", SONNET) + 1.0)
+        self.assertEqual(p["stored"], ["gone/agent-9.jsonl"])
+        os.chdir(worker.parent)
+        p = usage.priced_line([worker], root=self.dir, ledger=self.ledger, owner="claude/pr", start=START,
+                              write=False)
+        self.assertAlmostEqual(p["usd"], price("claude-sonnet-5-5", SONNET) + 1.0)
 
     def test_an_unreadable_ledger_is_left_alone_and_nothing_is_priced(self):
         s = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
