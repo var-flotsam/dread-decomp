@@ -125,6 +125,28 @@ class SymbolAddress(unittest.TestCase):
     def test_a_class_named_for_its_constructor(self):
         self.assertEqual(asmdiff.symbol_address("_ZN17Unk_fn_710037415cC2Ev"), 0x710037415c)
 
+    def test_an_fn_name_inside_template_arguments_names_no_address(self):
+        # Invoke<&fn_7100000600>(), UnkMapIter<120u, &fn_7100f8da4c(void*)>::Advance(): pointers to a function
+        for symbol in ("_Z6InvokeIXadL_Z13fn_7100000600vEEEvv",
+                       "_ZN10UnkMapIterILj120EXadL_Z13fn_7100f8da4cPvEEE7AdvanceEv",
+                       "_ZN10UnkMapIterIN4base10reflection11CTypedValueEXadL_Z13fn_71000a1c60PS2_EEE7AdvanceEv"):
+            self.assertIsNone(asmdiff.symbol_address(symbol), symbol)
+        # Pair<&fn_7100000600, UnkRefl_fn_7100000500>::Run(): the tag, not the first identifier
+        self.assertEqual(asmdiff.symbol_match("_ZN4PairIXadL_Z13fn_7100000600vEE21UnkRefl_fn_7100000500E3RunEv"),
+                         (0x7100000500, True))
+
+    def test_the_own_name_outside_template_arguments_still_maps(self):
+        # fn_7100000100<int>(), fn_7100c8f61c(CRntVector<UnkOutOfLineElement<160u, &fn_7100c886c0, nullptr>>, ...)
+        self.assertEqual(asmdiff.symbol_address("_Z13fn_7100000100IiEvv"), 0x7100000100)
+        self.assertEqual(asmdiff.symbol_address(
+            "_Z13fn_7100c8f61cPKN4base6global10CRntVectorI19UnkOutOfLineElementILj160EXadL_Z13fn_7100c886c0PvEELPFvS3_"
+            "S3_E0EEEEPNS_17UnkCollectionIterIS6_jEE"), 0x7100c8f61c)
+        # fn_7100000100()::screen with a compiler's suffix
+        self.assertEqual(asmdiff.symbol_address("_ZZ13fn_7100000100vE6screen.1"), 0x7100000100)
+
+    def test_a_name_that_cannot_be_read_names_no_address(self):
+        self.assertIsNone(asmdiff.symbol_address("_Z15fn_7100000100v"))   # its length runs past the end
+
 
 @unittest.skipIf(asmdiff is None, "pyelftools not installed")
 class ClassifyTest(unittest.TestCase):

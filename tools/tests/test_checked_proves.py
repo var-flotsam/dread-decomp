@@ -247,10 +247,10 @@ class Tags(unittest.TestCase):
         self.assertEqual(asmdiff.tagged_by_name("_ZN6callee13fn_7100001000Ev", "callee::fn_7100001000()"),
                          (FN, False))
         self.assertEqual(asmdiff.tagged_by_name("fn_7100001000", "fn_7100001000"), (FN, False))
-        # a pointer to fn_X as a template argument: a definition of it maps to X (diff_functions), so it is a tag;
-        # a reference to it resolves by its own name, never to X, so it is none
+        # a pointer to fn_X as a template argument: symbol_match takes no fn_<addr> inside template arguments, so
+        # neither a definition nor a reference of it reaches X (review of #1213)
         tmpl = "Iter<&fn_7100001000(void*)>::Advance()"
-        self.assertEqual(asmdiff.tagged_by_name("_ZN4IterIXadL_Z13fn_7100001000PvEEE7AdvanceEv", tmpl), (FN, True))
+        self.assertIsNone(asmdiff.tagged_by_name("_ZN4IterIXadL_Z13fn_7100001000PvEEE7AdvanceEv", tmpl))
         self.assertIsNone(asmdiff.tagged_by_name("_ZN4IterIXadL_Z13fn_7100001000PvEEE7AdvanceEv", tmpl,
                                                  reference=True))
         self.assertIsNone(asmdiff.target_resolver({"s": tmpl}, {})("s"))
