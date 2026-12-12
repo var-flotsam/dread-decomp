@@ -208,6 +208,12 @@ class FamilyReads(unittest.TestCase):
         st = progress.family_states(reads[:2], state=CURRENT, cleared=moved)["lifted"]
         self.assertEqual((st["state"], st["date"], st["sampled"]), ("cleared", "2", 0))
         self.assertIn("include/x.h changed since abc", st["detail"])
+        self.assertTrue(st["detail"].endswith("a new read of this release counts"))   # no failed functions recorded
+        # with them recorded, the detail names them: the new read re-judges them first (tools/family_read.py)
+        named = [reads[0], {**reads[1], "failed_functions": "C1::refl_Equals | C2::refl_Hash"}]
+        st = progress.family_states(named, state=CURRENT, cleared=moved)["lifted"]
+        self.assertIn("a new read of this release counts, and passes only if it re-judges first, and passes, the "
+                      "failed functions C1::refl_Equals, C2::refl_Hash", st["detail"])
         self.assertTrue(progress.read_state(st).startswith("read and failed, cleared, not counted until a new read"))
         # the cause unchanged (or changed and taken back): the fail stands, and nothing after it counts
         st = progress.family_states(reads, state=CURRENT, cleared=lambda r: [])["lifted"]

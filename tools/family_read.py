@@ -18,8 +18,9 @@ written by draw) beside its own sample, whatever cleared the failure, a cause or
 every one of them passes too, so a change that fixes nothing (whitespace, a comment, a move) clears the draw but not
 the failure. With several causes, one changing is enough to draw, and every earlier failure must pass for the read
 to count. A function to re-judge is found by its name; failing that, by its address (renamed: re-judged under its
-name now); it is resolved without a judgement (gone) only when neither is in the family any longer after a release
-change, never by a name that no longer matches; anything else stops the draw for the coordinator. Before this tool
+name now); it is resolved without a judgement (gone) only when, after a release change, neither is in the family and
+no generated function of any sub-family has its address (moved to another sub-family is not gone), never by a name
+that no longer matches; anything else stops the draw for the coordinator. Before this tool
 the rows were added by hand, seed and all. Now:
 
   draw FAMILY     derives the seed from committed state (derive_seed: the first 8 bytes of the SHA-256 of the
@@ -258,11 +259,11 @@ def rejudge_for(earlier: list[dict]) -> list[str]:
     return progress.list_items(row, "failed_functions") if row else []
 
 
-def members(family: str, version: str) -> list[tuple[str, int, str]]:
-    """(file, address, name) of every function tools/refl_families.py puts in `family` (check.py's cache)."""
+def generated(version: str) -> list[tuple[str, int, str, str]]:
+    """(file, address, name, sub-family) of every generated function tools/refl_families.py classifies, in every
+    sub-family of src/reflection/ (check.py's cache)."""
     import refl_families
-    return [(s.relative_to(ROOT).as_posix(), a, n) for s, a, n, fam, *_ in refl_families.classified(version)
-            if fam == family]
+    return [(s.relative_to(ROOT).as_posix(), a, n, fam) for s, a, n, fam, *_ in refl_families.classified(version)]
 
 
 def release_moved(row: dict, commit: str, paths: list[str], git) -> bool | None:
@@ -272,24 +273,30 @@ def release_moved(row: dict, commit: str, paths: list[str], git) -> bool | None:
     return None if then is None or now is None else then != now
 
 
-def resolve_rejudge(names: list[str], addresses: list[str], found: list[tuple[str, int, str]],
+def resolve_rejudge(names: list[str], addresses: list[str], family: str, found: list[tuple[str, int, str, str]],
                     moved: bool) -> tuple[list[tuple[str, str, str, int, str]], list[str]]:
-    """Find each function to re-judge (`names`, with the `addresses` its failed read recorded, in order) among the
-    family's functions `found` ((file, address, name), check.py's cache). Returns (entries, problems); an entry is
-    (recorded name, how, file, address, name now), `how` one of:
-    - `found`: by its name, at its recorded address;
+    """Find each function to re-judge (`names`, with the `addresses` its failed read recorded, in order) in `family`,
+    among the generated functions `found` ((file, address, name, sub-family) of every sub-family, generated(), check.py's
+    cache). Returns (entries, problems); an entry is (recorded name, how, file, address, name now), `how` one of:
+    - `found`: by its name in the family, at its recorded address;
     - `renamed`: not by its name, but its address is in the family: renamed since, and re-judged under its name now (a
       name that no longer matches resolves nothing; the coordinator's second review of #1219);
-    - `gone`: neither its name nor its address is in the family and the release changed since the failed read
-      (`moved`): the generator no longer puts that function in the family, so it is resolved (record `NAME=gone`).
-    Anything else is a problem, and draw and record refuse: the name found at another address, a name and address both
-    missing from the release the failed read was of (check.py's cache stale, or a name the sample never had), or no
-    address recorded."""
+    - `gone`: no generated function of any sub-family has its address any more (it is hand-written now, say) and the
+      release changed since the failed read (`moved`): nothing generated is left to fix, so it is resolved (record
+      `NAME=gone`).
+    Anything else is a problem, and draw and record refuse: the address now in another sub-family (moved there by the
+    release change, not fixed; the coordinator's review of #1219's follow-up), the name found at another address, a
+    name and address both missing from the release the failed read was of (check.py's cache stale, or a name the sample
+    never had), or no address recorded."""
     by_name: dict[str, list[tuple[str, int]]] = {}
     by_addr: dict[int, tuple[str, str]] = {}
-    for f, a, n in found:
-        by_name.setdefault(n, []).append((f, a))
-        by_addr.setdefault(a, (f, n))
+    elsewhere: dict[int, tuple[str, str]] = {}   # address -> (sub-family, name) outside `family`
+    for f, a, n, fam in found:
+        if fam == family:
+            by_name.setdefault(n, []).append((f, a))
+            by_addr.setdefault(a, (f, n))
+        else:
+            elsewhere.setdefault(a, (fam, n))
     entries, bad = [], []
     for i, name in enumerate(names):
         text = addresses[i] if i < len(addresses) else ""
@@ -307,10 +314,15 @@ def resolve_rejudge(names: list[str], addresses: list[str], found: list[tuple[st
                            "where its failed read found it")
         elif addr in by_addr:
             entries.append((name, "renamed", by_addr[addr][0], addr, by_addr[addr][1]))
+        elif addr in elsewhere:
+            bad.append(f"{name} ({addr:#x}) is now in the sub-family {elsewhere[addr][0]}"
+                       + (f" as {elsewhere[addr][1]}" if elsewhere[addr][1] != name else "")
+                       + f", not in {family}: moved by the generator, not fixed, so it is not gone")
         elif moved:
             entries.append((name, "gone", "", addr, ""))
         else:
-            bad.append(f"{name} ({addr:#x}) is in the family neither by name nor by address in check.py's cache, and "
+            bad.append(f"{name} ({addr:#x}) is generated neither by name in {family} nor by address in check.py's "
+                       "cache, and "
                        "the release is the failed read's (run check.py; a name the sample never had cannot be found)")
     return entries, bad
 
@@ -509,11 +521,11 @@ def rejudge_entries(family: str, earlier: list[dict], commit: str, paths: list[s
     if moved is None:
         raise SystemExit(f"git cannot name the release of the failed read of {prev['date']} "
                          f"({prev['generator_commit']}): fetch the whole history")
-    entries, bad = resolve_rejudge(names, progress.list_items(prev, "failed_addresses"), index(family, version),
+    entries, bad = resolve_rejudge(names, progress.list_items(prev, "failed_addresses"), family, index(version),
                                    moved)
     if bad:
         raise SystemExit(f"a failed function of the read of {prev['date']} (seed {prev['seed']}) cannot be found to "
-                         "re-judge, so nothing is drawn or recorded; tell the coordinator, who decides: "
+                         "re-judge or resolved, so nothing is drawn or recorded; tell the coordinator, who decides: "
                          + "; ".join(bad))
     return entries
 
@@ -522,11 +534,11 @@ def draw(family: str, path: Path, count: int, version: str, git=None, state=None
          today: str | None = None, size_why: str = "", base_ref: str = "origin/main",
          index=None) -> tuple[dict, list, list]:
     """Append a pending row for a new read of `family` and return (row, sample, the rejudge_entries); SystemExit with
-    the reason when a draw is refused (the module docstring). `git`, `state`, `sampler`, `index` (members) and
+    the reason when a draw is refused (the module docstring). `git`, `state`, `sampler`, `index` (generated) and
     `today` stand in for the real ones in tests. The seed is derive_seed's, never given."""
     git = git or progress._git
     sampler = sampler or sample
-    index = index or members
+    index = index or generated
     state = state or (lambda r: progress.generator_state(r, git=git))
     if family not in subfamilies():
         raise SystemExit(f"{family} is not a family this tool draws for: {', '.join(sorted(subfamilies()))}")
@@ -604,10 +616,10 @@ def record(family: str, path: Path, failed: int, reader: str, notes: str, cause:
     The verdict is `pass` exactly when no sampled function failed and every re-judged one passed or is gone; a failed
     read needs a cause, a passed one takes none. The row's `failed_functions` are the sample's failures and the
     re-judged functions that failed again, and `failed_addresses` their addresses. `git`, `sampler` and `index`
-    (members) stand in for the real ones in tests."""
+    (generated) stand in for the real ones in tests."""
     git = git or progress._git
     sampler = sampler or sample
-    index = index or members
+    index = index or generated
     paths = split_items(cause)
     sampled_failed = split_items(failed_functions)
     lines = lines_of(path)
@@ -663,7 +675,7 @@ def record(family: str, path: Path, failed: int, reader: str, notes: str, cause:
             if (verdicts[name] == "gone") != (how == "gone"):
                 raise SystemExit(
                     f"--rejudged {name}={verdicts[name]}: " + (
-                        f"it is gone ({addr:#x} is no longer in {family} after a release change): give {name}=gone"
+                        f"it is gone ({addr:#x} is no longer generated after a release change): give {name}=gone"
                         if how == "gone" else
                         f"it is in {family} at {addr:#x}" + (f" as {now}" if now != name else "")
                         + ": judge it, pass or fail"))
@@ -682,7 +694,7 @@ def record(family: str, path: Path, failed: int, reader: str, notes: str, cause:
         raise SystemExit("; ".join(why))
     named = list(dict.fromkeys(sampled_failed + again))
     judged = (f"; re-judged first: {sum(v == 'pass' for v in verdicts.values())} pass, {len(again)} fail"
-              + (f", {len(gone)} gone (in the family by neither name nor address after a release change: "
+              + (f", {len(gone)} gone (no longer generated after a release change: "
                  f"{', '.join(gone)})" if gone else "")) if rejudge else ""
     row.update(failed=str(failed), verdict="fail" if fails else "pass", reader=reader,
                notes=row["notes"] + judged + (f"; {notes}" if notes else ""), cause=progress.LIST_SEP.join(paths),
