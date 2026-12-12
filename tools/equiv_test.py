@@ -3510,7 +3510,9 @@ def linear_variants(before: dict, after: dict, value: int, delta: int = 1) -> li
     return list(dict.fromkeys(v for v in out if v != value))
 
 
-OPERAND_INPUTS: dict[int, list] = {}   # address -> [(seed, overrides)] its operand phase added (later_inputs)
+# address -> ([(seed, overrides)] the later phases added, the alias stats they left) (later_inputs: carried to the
+# function's mutants and to its second judgement, as EXTRA is, instead of a search for each)
+OPERAND_INPUTS: dict[int, tuple] = {}
 
 
 def compare_added(oracle, a: int, lo, ret, agreed: list, soft, differs: list, before: int):
@@ -3551,56 +3553,56 @@ def compare_inputs(code: bytes, oracle, a: int, lo, ret, agreed: list, soft, dif
 
 def later_inputs(oracle, a: int, lo, ret, agreed: list, soft, differs: list, budget: float, v: str, d: str):
     """judge(), once every earlier input was compared and agreed and coverage alone keeps the verdict from a pass:
-    the operand phase (operand_rounds, where an instruction is unrun or a branch one way; for a function judged
-    before, its mutants and a second judgement, the inputs it found then, OPERAND_INPUTS, instead of a search),
-    their callee-write and alias twins, and a base whose trace was cut traced again (longer_trace); each set of
-    added inputs compared on its own after (compare_added). Returns (verdict, detail): a `fail` or a bound-only
+    the operand phase (operand_rounds, where an instruction is unrun or a branch one way), their callee-write and
+    alias twins, and a base whose trace was cut traced again (longer_trace); each set of added inputs compared on
+    its own after (compare_added). For a function judged before (its mutants, and the function judged again after
+    them) the inputs those phases added then and the alias stats they left (OPERAND_INPUTS) instead of a search:
+    the inputs are the original's, the same for each. Returns (verdict, detail): a `fail` or a bound-only
     `inconclusive` the added inputs gave, else `v`, `d` as they were, with `agreed` grown. A phase that stops on
     an exception changes nothing (the alias stats as they were): the verdict stays the one the earlier inputs
     reached."""
     import pcode_emu
     import port_lift
     saved = ALIAS_STATS.get(a)
+    runs = oracle.originals(a)
+    first = len(runs)
     try:
+        if a in OPERAND_INPUTS:
+            # (a mutant, or the function judged again: the inputs the phases added for it, and the alias stats
+            # they left, without a search; every one of them compared as before)
+            inputs, stats = OPERAND_INPUTS[a]
+            for seed, ovr in inputs:
+                try:
+                    runs.append((seed, ovr, oracle.run_original(a, seed, ovr)))
+                except pcode_emu.Inconclusive:
+                    continue
+            if stats is not None:
+                ALIAS_STATS[a] = stats
+            return compare_added(oracle, a, lo, ret, agreed, soft, differs, first) or (v, d)
+        found = None
         if MORE_INPUTS and OPERANDS and coverage_incomplete(oracle, a):
-            runs = oracle.originals(a)
-            before = len(runs)
             deadline = oracle.deadline
             oracle.deadline = port_lift._clock() + OPERAND_SHARE * budget
             try:
-                if a in OPERAND_INPUTS:
-                    added = 0
-                    for seed, ovr in OPERAND_INPUTS[a]:
-                        try:
-                            runs.append((seed, ovr, oracle.run_original(a, seed, ovr)))
-                            added += 1
-                        except pcode_emu.Inconclusive:
-                            continue
-                else:
-                    added = operand_rounds(oracle, a)
-                    OPERAND_INPUTS[a] = [(seed, ovr) for seed, ovr, _ in runs[before:]]
-                if added:
+                if operand_rounds(oracle, a):
                     hardened_rounds(oracle, a)
             finally:
                 oracle.deadline = deadline
-            found = compare_added(oracle, a, lo, ret, agreed, soft, differs, before)
-            if found:
-                return found
+            found = compare_added(oracle, a, lo, ret, agreed, soft, differs, first)
             saved = ALIAS_STATS.get(a)
         stats = ALIAS_STATS.get(a)
-        if WHOLE_TRACE and stats and not stats[3]:
-            before = len(oracle.originals(a))
+        if not found and WHOLE_TRACE and stats and not stats[3]:
+            before = len(runs)
             if hardened_rounds(oracle, a, WHOLE_TRACE):
                 found = compare_added(oracle, a, lo, ret, agreed, soft, differs, before)
-                if found:
-                    return found
+        OPERAND_INPUTS[a] = ([(seed, ovr) for seed, ovr, _ in runs[first:]], ALIAS_STATS.get(a))
+        return found or (v, d)
     except Exception:  # (the emulator on an instruction or a state it does not model, in a later phase)
         if saved is None:
             ALIAS_STATS.pop(a, None)
         else:
             ALIAS_STATS[a] = saved
         return v, d
-    return v, d
 
 
 def coverage_incomplete(oracle, a: int) -> bool:

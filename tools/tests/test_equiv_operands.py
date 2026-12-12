@@ -339,9 +339,10 @@ class JudgeGate(unittest.TestCase):
         self.assertNotIn("operand_rounds", src)
         self.assertNotIn("WHOLE_TRACE", src)
         later = inspect.getsource(equiv_test.later_inputs)
-        self.assertLess(later.index("coverage_incomplete(oracle, a)"), later.index("operand_rounds(oracle, a)"))
-        self.assertLess(later.index("operand_rounds(oracle, a)"), later.index("compare_added("))
-        self.assertLess(later.index("compare_added("), later.index("hardened_rounds(oracle, a, WHOLE_TRACE)"))
+        search = later.index("coverage_incomplete(oracle, a)")
+        self.assertLess(search, later.index("operand_rounds(oracle, a)"))
+        compared = later.index("compare_added(", later.index("operand_rounds(oracle, a)"))
+        self.assertLess(compared, later.index("hardened_rounds(oracle, a, WHOLE_TRACE)"))
 
 
 # --- the review of #1210: inputs added before the comparison took a `fail` away --------------------------------------
@@ -461,18 +462,32 @@ class LaterInputsKeepAFail(unittest.TestCase):
             calls.append(a)
             oracle_.orig_runs[a].append((42, {("r", 0): 7}, _Orig(42)))
             return 1
+        traced = []
+
+        def hardened_rounds(oracle_, a, trace_limit=None):   # (a cut trace, whole when traced again)
+            if trace_limit:
+                traced.append(a)
+                oracle_.orig_runs[a].append((52, {equiv_test.ALIAS: 1}, _Orig(52)))
+                equiv_test.ALIAS_STATS[a] = (2, 1, 1, True, trace_limit)
+                return 1
+            equiv_test.ALIAS_STATS[a] = (2, 1, 1, False, pcode_emu.MAX_TRACE)
+            return 0
         equiv_test.OPERAND_INPUTS.pop(self.A, None)
         self.addCleanup(equiv_test.OPERAND_INPUTS.pop, self.A, None)
+        self.addCleanup(equiv_test.ALIAS_STATS.pop, self.A, None)
         with unittest.mock.patch.object(equiv_test, "operand_rounds", operand_rounds), \
-                unittest.mock.patch.object(equiv_test, "hardened_rounds", lambda *a, **k: 0), \
+                unittest.mock.patch.object(equiv_test, "hardened_rounds", hardened_rounds), \
                 unittest.mock.patch.object(equiv_test, "coverage_incomplete", lambda *a: True):
             for _ in range(3):   # the function, then two of its mutants
                 oracle.orig_runs[self.A] = oracle.orig_runs[self.A][:4]
+                equiv_test.ALIAS_STATS[self.A] = (2, 1, 1, False, pcode_emu.MAX_TRACE)
                 agreed: list = []
                 equiv_test.later_inputs(oracle, self.A, _Lo, None, agreed, (), [], 1.0, "pass", "")
-                self.assertEqual([s for s, _, _ in agreed], [42])
+                self.assertEqual([s for s, _, _ in agreed], [42, 52])
+                self.assertTrue(equiv_test.ALIAS_STATS[self.A][3])
         self.assertEqual(calls, [self.A])                     # searched once
-        self.assertEqual(equiv_test.OPERAND_INPUTS[self.A], [(42, {("r", 0): 7})])
+        self.assertEqual(traced, [self.A])                    # traced again once
+        self.assertEqual(equiv_test.OPERAND_INPUTS[self.A][0], [(42, {("r", 0): 7}), (52, {equiv_test.ALIAS: 1})])
 
 
 if __name__ == "__main__":
