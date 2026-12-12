@@ -11,7 +11,8 @@ checked is that our sources name these objects consistently with the original. A
      inlined), and the address agrees with the row this file records for the symbol, if any;
   2. the address lies in the module's writable data: a guard in .bss (a guard is always zero-initialized), a
      static in .data or .bss;
-  3. no other symbol of our tree stands for that address: no other guard or static is referenced at it, and no
+  3. no other symbol of our tree stands for that address: no other guard or static is referenced at it (an inline
+     function's, or a matched function's own: verify's `others`), and no
      named global or function (a `g_unk_<addr>`/`unk_<addr>`/`fn_<addr>` in src/ or include/, a row of
      data/global_names.csv or data/functions/) has it. Otherwise our link has several objects where the
      original has one;
@@ -125,9 +126,12 @@ def named_addresses(roots: tuple[Path, ...] = (SRC, INCLUDE), csvs: tuple[Path, 
 
 
 def verify(uses: list[Use], recorded: dict[str, int], region, named: set[int] | frozenset[int] = frozenset(),
-           update: bool = False, order: bool = True) -> tuple[dict[str, int], dict[str, int], list[Problem]]:
+           update: bool = False, order: bool = True,
+           others: list[Use] = ()) -> tuple[dict[str, int], dict[str, int], list[Problem]]:
     """(verified symbol -> address, recordable symbol -> address, problems) for every symbol `uses` names.
-    With `order` False, condition 5 (the guard after its variable) is not required.
+    With `order` False, condition 5 (the guard after its variable) is not required. `others` (the references to the
+    statics of matched functions, check.py's owned uses, keyed by owned_key) count as other symbols at their addresses
+    for condition 3 and are judged no further, as verify_owned counts these uses for them.
     `region(address)` says which part of the original module an address is in (asmdiff.Original.region: "data",
     "bss", ...); `named` holds the addresses the names of the tree stand for (named_addresses). Recordable: the
     symbols that satisfy the module docstring's 1 and 2, whose rows --update writes. Without `update`, a recordable
@@ -158,7 +162,7 @@ def verify(uses: list[Use], recorded: dict[str, int], region, named: set[int] | 
             continue
         recordable[symbol] = address
     at: dict[int, set[str]] = {}   # every address any reference encodes -> the symbols referenced at it
-    for u in uses:
+    for u in [*uses, *others]:
         at.setdefault(u.address, set()).add(u.symbol)
     for symbol, address in sorted(recordable.items()):
         users = sorted({u.function for u in by_symbol[symbol]})
