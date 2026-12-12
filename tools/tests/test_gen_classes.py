@@ -151,6 +151,20 @@ class ExtraTables(unittest.TestCase):
         self.assertEqual(lines[at - 1], f"    // {note}")
         self.assertNotIn("field_0x24", " ".join(line for line in lines if line.startswith("static_assert")))
 
+    def test_an_unknown_pointee_has_its_note_above(self):
+        """A "Pointee's class not known yet" note goes directly above the member, where a `pointee` row of
+        data/documented_unknowns.csv is checked against it; an erasure by design keeps its note after it."""
+        types = {**TYPES, "CLeaf": {**TYPES["CLeaf"], "size": "0x38"}}
+        note = "Pointee's class not known yet: the thing it was given"
+        erased = "Untyped by design: a callback's context"
+        extra = gc.Extra(members={"CLeaf": [member("CLeaf", "0x28", "void*", "thing", note=note),
+                                            member("CLeaf", "0x30", "void*", "context", note=erased)]})
+        lines, _ = gc.class_lines("CLeaf", types, FIELDS, extra)
+        at = lines.index("    void* thing;  // 0x28")
+        self.assertEqual(lines[at - 1], f"    // {note}")
+        self.assertIn(f"    void* context;  // 0x30: {erased}", lines)
+        self.assertIn('static_assert(offsetof(CLeaf, thing) == 0x28, "CLeaf::thing");', lines)
+
     def test_a_root_keeps_a_class_pointer(self):
         root = "base::core::CRoot"
         extra = gc.Extra(members={root: [member(root, "0x8", "const base::reflection::CClass*", "cls")]})
