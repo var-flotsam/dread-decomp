@@ -73,7 +73,6 @@ static_assert(__builtin_offsetof(UnkPadState, slotCur) == 0x640, "");
 static_assert(__builtin_offsetof(UnkPadState, bytesPrev) == 0x7a0, "");
 static_assert(__builtin_offsetof(UnkPadState, bytesCur) == 0x854, "");
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_710006ec54(UnkPadState* self, s32 button, s32 mode) {
     if (mode != 0xfd && mode != 0)
         return false;

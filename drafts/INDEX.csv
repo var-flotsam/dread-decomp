@@ -41,6 +41,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710002a790,1132,drafts/game/UnkTU36/fn_710002a790.cpp,operations,83.2,46,lean-r2kd,result masks done in 64 bits (fn_710002d320 likely returns a 4-byte struct/u64; scratch 43.1%); slot-state byt
 0x710002b390,144,drafts/game/UnkTU36/fn_710002b390.cpp,control flow,55.6,15,lean-b4,compare order 5 then 3 and cmp #3 hs vs hi; branch layout
 0x710002b420,744,drafts/game/UnkTU36/fn_710002b420.cpp,operations,34.4,105,lean-r2kd,common tail: original keeps request.state=machine.state in each outcome block (no IR sinking); ours sinks it;
+0x710002c530,268,drafts/game/UnkTU36/fn_710002c530.cpp,control flow,14.5,57,lean-b4,result copied to callee-saved reg each unrolled try; original keeps only the last (callees and args are right)
 0x710002d0d8,448,drafts/game/UnkTU36/fn_710002d0d8.cpp,operations,57.1,48,lean-r2kd,loop strength reduction: original keeps ids base self+0x10 and a 0-based index; ours folds the offset into the
 0x710002dedc,164,drafts/base/file/nx/CDeviceNX/CDeviceNX_CreateDir_l02dedc.cpp,operations,73.2,11,lean-z,orr kept (committed starts as created); 0x7fffffff should be set before the branch with csel only in the commi
 0x710002e224,456,drafts/base/file/nx/CDeviceNX/CDeviceNX_DeleteDir_l02e224.cpp,operations,36.0,72,lean-j,original keeps list head across DeleteFile calls (likely nocapture inferred for same-TU fn_710002e6e0); destru
@@ -60,7 +61,9 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710006c598,468,drafts/game/nn/time/fn_710006c598.cpp,operations,9.4,105,lean-ob1,ours folds add into pre-index ldp for the last point (1-instr shift skews the positional score); rest of tail
 0x710006c76c,472,drafts/game/nn/time/fn_710006c76c.cpp,control flow,0.0,118,lean-ob1,count reload after unlink needs union around count (UnkSList form; not allowed); add folded into pre-index ldp
 0x710006d55c,300,drafts/game/UnkTU46/UnkTU46_PruneLists_l06d55c.cpp,calls,12.0,60,lean-nt400-b,attempt 1 wasted on literal <What> path; final text has opcodes ~85% in order but sign-extended index/loop sha
+0x710006e590,532,drafts/game/UnkTU46/UnkTU46_IsPressed_l06e590.cpp,control flow,6.8,92,lean-s,98% opcodes in order but 3 extra insns: original hoists the u32 zext of the pad index above the switch; draft
 0x710006e900,852,drafts/game/UnkTU46/UnkTU46_JustPressed_l06e900.cpp,control flow,12.3,186,lean-u,source-pointer selection: original if-converts (csel) in the -1 and 0x4000000 cases but branches in 0x8000000/
+0x710006ec54,892,drafts/game/UnkTU46/UnkTU46_JustReleased_l06ec54.cpp,control flow,10.3,196,lean-u,original if-converts the source-pointer pick in -1/0x4000000 but branches in 0x8000000/default; draft (two hel
 0x710006f680,600,drafts/game/UnkTU47/UnkTU47_Update_l06f680.cpp,operations,64.7,53,lean-nt1k-b,same opcodes (98.7% in order) and calls; first-loop iterator/counter and static-vector address registers alloc
 0x710006fbb0,952,drafts/game/UnkTU47/fn_710006fbb0.cpp,control flow,8.7,217,lean-r2kg,found path returns via x21 (one merged return phi) where the original loads x0 and branches to a tail-merged e
 0x7100070204,160,drafts/game/UnkTU47/fn_7100070204.cpp,control flow,56.8,15,lean-b2,second index search: original hoists i=0 before the count test; ours splits an empty-table block

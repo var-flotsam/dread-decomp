@@ -14,7 +14,6 @@ static bool IsBusy(nn::Result result) {
     return (static_cast<u64>(result.GetInnerValueForDebug()) & 0x3ff1ff) == 0xb073;
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_710002c530(UnkUnit36Tag* self) {
     nn::Result result;
     for (s32 tries = 0; tries < 5; tries++) {
