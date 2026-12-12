@@ -133,6 +133,7 @@ class Base(unittest.TestCase):
         c = finish.Context(self.root, "T", base=base, runner=self.runner, py="PY")
         with contextlib.redirect_stdout(io.StringIO()) as out, \
                 mock.patch.object(finish, "cost_of", lambda c, q, cfg: self.cost), \
+                mock.patch.object(finish, "session_line", lambda c: "Cost: the session line"), \
                 mock.patch.object(finish, "run_drafts", lambda c: list(self.rows)):
             code = finish.finish(c, start, stats or (lambda q: {}), accept=accept, workers_back=back,
                                  stop_default=5.0)
@@ -403,7 +404,8 @@ class Fingerprint(Repo):
         g(self.root, "add", "-A")
         g(self.root, "commit", "-qm", "run")
         c = finish.Context(self.root, "T", runner=self.runner, py="PY")
-        with mock.patch.object(finish, "cost_of", lambda c, q, cfg: {"known": False, "lines": []}):
+        with mock.patch.object(finish, "cost_of", lambda c, q, cfg: {"known": False, "lines": []}), \
+                mock.patch.object(finish, "session_line", lambda c: "Cost: the session line"):
             finish.write_body(c)
         self.assertEqual((self.finish()[0], self.first_tool_step()), (0, "body only"))
 
@@ -1408,6 +1410,8 @@ class Body(Base):
         self.assertIn("REQUEUED 0x7100000200", body)
         self.assertIn("every match came by attempt 2 of 3: try `prepare.py --budget 2`", body)
         self.assertIn("- [ ] No game data.", body)
+        self.assertIn("## Cost\n\nCost: the session line\n", body)
+        self.assertLess(body.index("## Cost"), body.index("## Checklist"))
         self.assertNotIn("<!--", body)
         self.assertIn("on this branch", body)
 

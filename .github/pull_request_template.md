@@ -7,6 +7,16 @@
 
 <!-- tools/progress.py and tools/progress.py --quality, before -> after (percent and O count). -->
 
+## Cost
+
+<!-- One line, first under this heading: `python tools/batch/lean/usage.py session --kind <kind>`, run in the
+     session that did the work just before opening the pull request (a subagent passes its own transcript, which
+     `usage.py session --list` finds). It prints the API-equivalent dollars since the session's last line and what
+     they bought; tools/daily.py --weeks N adds the lines up by week and kind.
+     Kinds: matching (functions matched, proved or drafted), naming (functions, members, classes), reading (sampled
+     family reads), layout (class layouts, header batches), tools (tools, generators, CI), docs (documents only),
+     review (reviewing a pull request or fixing a review's findings), other. -->
+
 ## Checklist
 
 - [ ] No game data, keys, firmware, executables or dumps are added (`orig/` and `build/` stay local).
