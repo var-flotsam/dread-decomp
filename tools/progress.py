@@ -62,8 +62,10 @@ be repeated until a sample passes); a `pending` row (a draw not yet recorded: to
 nothing. A failed read names in `cause` the files its failures were caused by, and it is cleared once one of them
 differs by content from the read's commit (owner, 2026-12-12; cause_changed): it stays recorded, it and the reads
 before it leave the pool, and the release needs its usual clean reads after it (state "cleared" until one is
-recorded); a failed read with no cause is cleared only by a release change. The family passes when no counted read of the release failed (a failed read fails the family until the
-generator or its data changes: never looser than the latest read alone) and the one-sided 95% upper bound on its
+recorded); a failed read with no cause is cleared only by a release change. A read drawn after a cleared one judges
+that read's failed functions first (`rejudge`) and passes only if they pass too. The family passes when no counted
+read of the release failed (a failed read fails the family until it is cleared or the generator or its data
+changes: never looser than the latest read alone) and the one-sided 95% upper bound on its
 failing share (Clopper-Pearson, upper_bound) is at most READ_THRESHOLD; a read whose failures are not recorded
 bounds nothing (1). A family with no read of the
 current release keeps its latest read's state: failed, or a pass that does not count ("generator or its data
@@ -509,13 +511,18 @@ def name_tier(row: dict) -> str:
     src = row.get("name_source", "")
     return "named_sourced" if src in SOURCED else "named_inferred" if src == "inferred" else "named_unlisted"
 FAMILY_READS = ROOT / "data" / "family_reads.csv"
-# `failed`: the functions of the sample that failed the read (verdict `pass` exactly when 0); `seed`: the seed the
-# sample was drawn with, once (tools/family_read.py draw); verdict `pending` for a draw not recorded yet; `cause`: for a
-# failed read, the repository paths its failures were caused by, separated by CAUSE_SEP (owner, 2026-12-12: the read
-# clears when one of them changes by content; cause_changed).
+# `failed`: the functions of the random sample that failed the read; `seed`: the seed the sample was drawn with, once
+# (tools/family_read.py draw); verdict `pending` for a draw not recorded yet; `cause`: for a failed read, the
+# repository paths its failures were caused by (owner, 2026-12-12: the read clears when one of them changes by
+# content; cause_changed); `failed_functions`: for a failed read, the functions that failed it, by the name the
+# sample gives; `rejudge`: for a read drawn after a cleared failed read, that read's failed functions, judged first
+# (the coordinator's application of 2026-12-12: the read passes only if every one of them now passes too, so a
+# verdict is `pass` exactly when `failed` is 0 and none of them is among its own `failed_functions`). The three
+# list columns separate their items with LIST_SEP.
 FAMILY_COLUMNS = ["family", "scope", "generator_commit", "date", "sample_size", "verdict", "reader", "notes", "failed",
-                  "seed", "seed_from", "cause"]
-CAUSE_SEP = " | "
+                  "seed", "seed_from", "cause", "failed_functions", "rejudge"]
+LIST_SEP = " | "
+CAUSE_SEP = LIST_SEP
 # A family's pooled reads pass when none failed and the one-sided upper bound on its failing share, at
 # READ_CONFIDENCE, is at most READ_THRESHOLD (passes). The owner set it at 10% (2026-12-10, R2-6): with no failure
 # that needs 29 functions sampled (0 of 28 bounds the share at 10.1%, 0 of 29 at 9.8%), so two clean reads of 20.
@@ -810,20 +817,26 @@ def verdict(row: dict) -> str:
 
 def cause_paths(row: dict) -> list[str]:
     """The paths a failed read names as its cause (the `cause` column, split at CAUSE_SEP); [] when none."""
-    return [p.strip() for p in (row.get("cause") or "").split("|") if p.strip()]
+    return list_items(row, "cause")
+
+
+def list_items(row: dict, column: str) -> list[str]:
+    """The items of one of the list columns (`cause`, `failed_functions`, `rejudge`), split at `|`; [] when empty."""
+    return [p.strip() for p in (row.get(column) or "").split("|") if p.strip()]
 
 
 def cause_changed(row: dict, git=None, target: str = "HEAD") -> list[str]:
     """The cause files of a failed read (cause_paths) whose content differs between the row's `generator_commit`
     (the commit the read was drawn at) and `target`: the read is cleared when any does (owner, 2026-12-12). Compared
-    by content, as generator_state compares a release, so a change taken back again clears nothing. [] for a row that
-    is not a failed read, names no cause (then only a release change clears it), or whose commit git cannot name."""
+    by content, as generator_state compares a release, so a change taken back again clears nothing; the paths go to
+    git as literal pathspecs. [] for a row that is not a failed read, names no cause (then only a release change
+    clears it), or whose commit git cannot name."""
     paths = cause_paths(row)
     commit = (row.get("generator_commit") or "").strip()
     if verdict(row) != "fail" or not paths or not commit:
         return []
     git = git or _git
-    code, out = git("diff", "--no-renames", "--name-only", commit, target, "--", *paths)
+    code, out = git("--literal-pathspecs", "diff", "--no-renames", "--name-only", commit, target, "--", *paths)
     if code != 0:
         return []
     return [p for p in out.splitlines() if p.strip()]
@@ -897,8 +910,8 @@ def pooled(rows: list[dict], cleared=None) -> dict:
 
 def passes(pool: dict) -> bool:
     """Whether a release's pooled reads (pooled) pass: no counted read failed (a failed read fails the family until
-    the generator or its data changes, so pooling is never looser than the latest read alone), and the upper bound
-    on the failing share is at most READ_THRESHOLD."""
+    it is cleared, a file named as its cause changing, or the generator or its data changes, so pooling is never
+    looser than the latest read alone), and the upper bound on the failing share is at most READ_THRESHOLD."""
     return (bool(pool["counted"]) and all(verdict(r) == "pass" for r in pool["counted"])
             and pool["bound"] <= READ_THRESHOLD)
 
@@ -913,7 +926,8 @@ def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None
     current release keeps its latest recorded
     read: "failed" when that failed, else "changed" or "unchecked" (a pass that does not count). A scope is a path
     glob relative to the repository, or the path of a list file (`.txt`, `.csv`, `.lst`) with one glob or function
-    address per line (`#` comments). "cleared" lists (date, files) of the cleared failed reads of the release."""
+    address per line (`#` comments). "cleared" lists (date, files) of the cleared failed reads of the release;
+    "still_failing" the re-judged functions a counted read failed again (still_failing)."""
     state = state or generator_state
     cleared = cleared or cause_changed
     by_family: dict[str, list[tuple[int, dict]]] = {}
@@ -958,8 +972,14 @@ def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None
         out[f] = {"row": r, "state": st, "detail": detail, "globs": globs, "addrs": addrs,
                   "date": (r.get("date") or "").strip(), "sampled": pool["sampled"], "failed": pool["failed"],
                   "bound": pool["bound"], "reads": len(pool["counted"]), "uncounted": pool["uncounted"],
-                  "cleared": [((c.get("date") or "").strip(), files) for c, files in pool.get("cleared", [])]}
+                  "cleared": [((c.get("date") or "").strip(), files) for c, files in pool.get("cleared", [])],
+                  "still_failing": still_failing(pool["counted"])}
     return out
+
+
+def still_failing(rows: list[dict]) -> list[str]:
+    """The re-judged functions (`rejudge`) that failed again in `rows`: a read with any fails, whatever its sample."""
+    return [fn for r in rows for fn in list_items(r, "rejudge") if fn in list_items(r, "failed_functions")]
 
 
 def pool_text(v: dict) -> str:
@@ -973,7 +993,8 @@ def pool_text(v: dict) -> str:
             f"failed; one-sided {READ_CONFIDENCE:.0%} upper bound (Clopper-Pearson) {100 * v.get('bound', 1.0):.1f}%, "
             f"passing at most {READ_THRESHOLD:.0%}" + (f"; {late} read{'s' if late != 1 else ''} not counted" if late
                                                         else "")
-            + "".join(f"; the failed read of {d} cleared ({', '.join(files)} changed)" for d, files in done))
+            + "".join(f"; the failed read of {d} cleared ({', '.join(files)} changed)" for d, files in done)
+            + (f"; re-judged and failing again: {', '.join(v['still_failing'])}" if v.get("still_failing") else ""))
 
 
 def short_pool(v: dict) -> str:
@@ -990,7 +1011,7 @@ def pool_fields(v: dict | None) -> dict:
         return {}
     return {**{k: v[k] for k in ("sampled", "failed", "bound", "reads")},
             "uncounted": [((r.get("date") or "").strip(), why) for r, why in v["uncounted"]],
-            "cleared": list(v.get("cleared") or [])}
+            "cleared": list(v.get("cleared") or []), "still_failing": list(v.get("still_failing") or [])}
 
 
 def passed_scopes(reads: list[dict], root: Path = ROOT, state=None) -> list[tuple[list[str], set[int]]]:
@@ -1131,7 +1152,8 @@ def read_state(v: dict) -> str:
         return "not read, not counted"
     if st == "passed":
         return f"read and passed ({pool_text(v)}), counted"
-    if st == "failed" and v.get("failed") == 0:   # every read passed; too few functions sampled for the bound
+    if st == "failed" and v.get("failed") == 0 and not v.get("still_failing"):
+        # every read passed; too few functions sampled for the bound
         return f"read, none failed, too few sampled ({pool_text(v)}), not counted"
     if st == "failed":
         return f"read and failed ({pool_text(v)}), not counted"

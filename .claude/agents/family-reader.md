@@ -40,7 +40,7 @@ command per step, or a script file; wait for a background command's notification
 2. `PY tools/family_read.py draw <family> --json build/<job>/sample.json`, once.
 3. `git add data/family_reads.csv`, commit ("Draw a sampled read of <family>, seed <seed>", with the endings
    the setup skill gives), `git push -u origin <branch>`. Only then go on.
-4. Read each of the sampled functions. For each: `PY tools/refl_families.py --why <file> <function>` shows why
+4. If the draw printed `REJUDGE` lines, read those functions first, then each of the sampled functions. For each: `PY tools/refl_families.py --why <file> <function>` shows why
    it is in the family and what is in its reach; read the function's text, and in that reach every declaration
    and type it names, its class's header and whole base chain, and the types of members held by value. A
    function **fails** when its text does not read as source by CLAUDE.md's test: a `fn_<addr>` or `Unk` name, an
@@ -59,13 +59,23 @@ command per step, or a script file; wait for a background command's notification
    are silent, the stricter reading.
 6. `PY tools/family_read.py record <family> --failed <N> --reader "independent subagent (family-reader)" --notes
    "<the count, each fail with its reason, the close calls>"`. The notes name functions and files, never code.
-   When any function failed, also give `--cause <path>` for each file whose text caused a failure: the header or
-   source that holds the failing name, member, type or comment (for example `--cause include/base/DeferredSet.h`),
-   or the generator or its data file when the generated text itself is at fault; never a generated file
-   (`src/reflection/`, `include/reflected/`: name the data it is generated from). A failed read clears once one of
-   those files changes by content (owner, 2026-12-12), so name each file a fix would have to touch, and no other.
-7. `PY tools/family_read.py check`, `PY tools/policy_check.py`, `PY tools/policy_check.py --base origin/main`,
-   then commit and push.
+   - **Failed functions.** Give `--failed-function <name>` for each sampled function that failed, by the name the
+     sample printed (one per failure: `--failed 2` takes two).
+   - **Re-judged functions.** If the draw printed `REJUDGE` lines (the row's `rejudge` column: the failed functions
+     of the cleared read this one follows), judge those first, by the same standard, and give
+     `--rejudged <name>=pass` or `--rejudged <name>=fail` for every one. The read passes only if every one of them
+     passes too; one still failing makes it a failed read, even when all 20 sampled functions pass.
+   - **Cause.** When anything failed, sampled or re-judged, give `--cause <path>` for each file whose text caused a
+     failure: the hand-written header or source that holds the failing name, member, type or comment (for example
+     `--cause include/base/DeferredSet.h`), or the generator under `tools/` when the generated text itself is at
+     fault. A cause is a file under `include/`, `src/`, `tools/` or `data/`, written plainly (no `./`), and never a
+     generated file (`src/reflection/`, `include/reflected/`, `data/functions/` and the others `.gitattributes`
+     marks) or `data/family_reads.csv`: `record` refuses those. When a generated header is at fault, name its
+     generator or the hand-kept data file it is built from (such as `data/class_members.csv`), not the header. A
+     failed read clears once one of its cause files changes by content (owner, 2026-12-12), so name each file a fix
+     would have to touch, and no other.
+7. `PY tools/family_read.py check --base origin/main`, `PY tools/policy_check.py`,
+   `PY tools/policy_check.py --base origin/main`, then commit and push.
 8. Write the pull request's body with the Write tool (a new file under `build/<job>/`; it is the journal entry: the family, the
    release commit, the seed, the count, each fail and close call, the pooled figure from step 9) and
    `gh pr create --base main --body-file build/<job>/pr.md`. Never merge.
