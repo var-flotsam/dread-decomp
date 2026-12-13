@@ -509,7 +509,10 @@ class PullRequestRows(unittest.TestCase):
             runs = [self.run_of()] if runs is None else runs
             with mock.patch("sys.argv", argv), mock.patch("builtins.print") as out, \
                     mock.patch.object(equiv_audit, "restamp_verified", lambda v, pairs, head: set(verified)), \
-                    mock.patch.object(equiv_audit, "dispatch_runs", lambda repo, head: runs):
+                    mock.patch.object(equiv_audit, "dispatch_runs", lambda repo, head, branch="": runs), \
+                    mock.patch.object(equiv_audit, "older_head_clean",     # (no git here: an earlier commit refused)
+                                      lambda *a: (False, "not an ancestor (test)")), \
+                    mock.patch.object(equiv_audit, "same_inputs", lambda *a: (True, "same (test)")):
                 rc = equiv_audit.main()
             got = sorted(equiv_audit.read_addresses([f"@{t / 'out.txt'}"])) if (t / "out.txt").is_file() else None
         return rc, got, " ".join(str(c[0][0]) for c in out.call_args_list if c[0])
