@@ -674,6 +674,43 @@ class InteriorPointers(unittest.TestCase):
         self.assertGreater(pointers, 100000, "too few pointers found: the scan reads the wrong thing")
         self.assertEqual(inside, 0, f"{inside} of {pointers} pointers in data point into a function's body")
 
+    def test_no_direct_branch_enters_another_function_s_body(self):
+        """The same for code: no b, bl, b.cond, cbz/cbnz or tbz/tbnz of one function targets another function's
+        body other than at its entry (the word decoded by its fields, no disassembler)."""
+        import bisect
+        try:
+            import asmdiff
+            original = asmdiff.Original("2.1.0")
+        except (ImportError, OSError):
+            self.skipTest("no 2.1.0 dump (orig/2.1.0) or no recon (build/recon/2.1.0)")
+        starts = sorted(original.sizes)
+
+        def sext(v: int, bits: int) -> int:
+            return v - (1 << bits) if v >> (bits - 1) else v
+        branches = inside = 0
+        for a in starts:
+            code = original.function(a)
+            end = a + len(code)
+            for k in range(0, len(code) - 3, 4):
+                w = int.from_bytes(code[k:k + 4], "little")
+                if w & 0x7C000000 == 0x14000000:                          # b, bl
+                    d = sext(w & 0x3FFFFFF, 26)
+                elif w & 0xFF000010 == 0x54000000 or w & 0x7E000000 == 0x34000000:   # b.cond; cbz, cbnz
+                    d = sext((w >> 5) & 0x7FFFF, 19)
+                elif w & 0x7E000000 == 0x36000000:                          # tbz, tbnz
+                    d = sext((w >> 5) & 0x3FFF, 14)
+                else:
+                    continue
+                branches += 1
+                t = a + k + 4 * d
+                if a <= t < end:
+                    continue
+                j = bisect.bisect_right(starts, t) - 1
+                if j >= 0 and starts[j] < t < starts[j] + original.sizes[starts[j]]:
+                    inside += 1
+        self.assertGreater(branches, 500000, "too few branches found: the scan reads the wrong thing")
+        self.assertEqual(inside, 0, f"{inside} of {branches} direct branches enter another function's body")
+
 
 @unittest.skipIf(renaming is None, "capstone is not installed")
 class OperandRoles(unittest.TestCase):

@@ -545,11 +545,13 @@ is not that code's, whose proof fails, or whose argument is not the proof's coun
 only the proved outcomes lead to need not run either; an instruction no path from the entry reaches (a landing pad)
 is still required.
 
-**Adding a row.** Find the outcomes coverage lacks (the detail says how many branches went one way), then
-`python tools/unflippable.py --version 2.1.0 prove <function>` lists the outcomes of the function the proof shows
-impossible (`--all` also says why each other one is not). For each one the draft needs,
+**Adding a row.** The verdict's detail gives only a count (the share of instructions that ran, or how many branches
+went one way), not which outcomes are missing. `python tools/unflippable.py --version 2.1.0 prove <function>` lists
+the outcomes of the function the proof shows impossible (`--all` also says why each other one is not); record the
+ones the draft plausibly lacks and judge it again. For each one,
 `python tools/unflippable.py --version 2.1.0 add <function> <branch> taken|not-taken` proves it and writes the row;
-it refuses and writes nothing when the proof fails. Never write a row by hand. Then judge the draft again
+it refuses and writes nothing when the proof fails. Never write a row by hand. `add` takes no lock: two runs at once
+in one checkout can lose a row (never add an unproved one), so run them one at a time. Then judge the draft again
 (`equiv_test.py --any-kind`). A verdict that passes only because of rows notes `unflippable <key>` at the start of
 its detail.
 

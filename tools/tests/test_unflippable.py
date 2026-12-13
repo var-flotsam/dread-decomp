@@ -262,6 +262,24 @@ class Table(unittest.TestCase):
             self.assertTrue(p.read_text(encoding="utf-8").startswith("function,branch,never,argument,digest\n"))
         self.assertNotEqual(uf.rows_key([r]), uf.rows_key([uf.Row(A, A + 0xC, "not taken", "value", r.digest)]))
 
+    def test_a_malformed_table_counts_for_nothing(self):
+        import csv
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "t.csv"
+            big = "x" * (csv.field_size_limit() + 1)
+            p.write_text(f"function,branch,never,argument,digest\n{A:#x},{A + 0xC:#x},taken,value,{big}\n",
+                         encoding="utf-8")
+            with self.assertRaises(ValueError):        # (csv.Error inside: a field over the size limit)
+                uf.read_table(p)
+            saved = uf._rows
+            try:
+                uf._rows = None
+                self.assertEqual(uf.rows_by_function(p), {})
+            finally:
+                uf._rows = saved
+
     def test_the_checks_note(self):
         import unflippable as cli
         code = null_retest()

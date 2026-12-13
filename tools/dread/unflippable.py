@@ -12,7 +12,8 @@ Coverage is measured on the original, so a row is about the original: the functi
 conditional branch in it, the outcome that never happens ("taken" or "not taken", as the emulator records
 outcomes: taken means the branch goes to its target), the argument the proof used, and a digest of the
 original's bytes for the function (code_digest()). The original does not change, so the digest is a guard against
-a row recorded for other bounds (another size in data/functions/, another version); the proof itself is run again
+a row recorded for other bounds (another size in build/recon/<version>/main_eh_functions.json, which
+asmdiff.Original.sizes reads, or another version); the proof itself is run again
 by every reader, never read from the table: exempt() and the --check of tools/unflippable.py prove each row on the
 code they read, and a row whose proof fails counts for nothing (and fails --check).
 
@@ -123,13 +124,17 @@ def read_table(path: Path = TABLE) -> list[Row]:
     out = []
     with path.open(encoding="utf-8", newline="") as fh:
         reader = csv.DictReader(fh)
-        if reader.fieldnames != FIELDS:
-            raise ValueError(f"{path.name}: columns {reader.fieldnames}, not {FIELDS}")
-        for n, r in enumerate(reader, 2):
-            try:
-                out.append(Row(int(r["function"], 16), int(r["branch"], 16), r["never"], r["argument"], r["digest"]))
-            except (TypeError, ValueError) as e:
-                raise ValueError(f"{path.name}:{n}: {e}") from None
+        try:
+            if reader.fieldnames != FIELDS:
+                raise ValueError(f"{path.name}: columns {reader.fieldnames}, not {FIELDS}")
+            for n, r in enumerate(reader, 2):
+                try:
+                    out.append(Row(int(r["function"], 16), int(r["branch"], 16), r["never"], r["argument"],
+                                   r["digest"]))
+                except (TypeError, ValueError) as e:
+                    raise ValueError(f"{path.name}:{n}: {e}") from None
+        except csv.Error as e:   # (a field over the csv module's size limit, a stray NUL: malformed too)
+            raise ValueError(f"{path.name}:{reader.line_num}: {e}") from None
     return out
 
 
@@ -185,7 +190,7 @@ def rows_by_function(path: Path = TABLE) -> dict[int, list[Row]]:
     if _rows is None:
         try:
             table = read_table(path)
-        except ValueError:
+        except (ValueError, csv.Error):   # (csv.Error: e.g. a field over the csv module's size limit)
             table = []
         _rows = {}
         for r in table:

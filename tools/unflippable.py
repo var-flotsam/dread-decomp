@@ -15,7 +15,8 @@ that it cannot happen (owner, 2026-12-12), one branch at a time: a row of the ta
                              rows ("unflippable <key>" in its detail) still rests on exactly those (the check job)
 
 A row is never written by hand (the proof is what makes it a row, and --check runs it again). It is deleted when
-its function no longer needs it, and must be when its proof stops holding.
+its function no longer needs it, and must be when its proof stops holding. `add` takes no lock: two at once in
+one checkout can lose a row (the later write drops the other's), never add an unproved one; run them one at a time.
 
 Usage:
   python tools/unflippable.py --version 2.1.0 prove 0x71005571e0 [--all]
