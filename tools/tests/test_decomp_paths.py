@@ -236,15 +236,37 @@ class DecompPaths(unittest.TestCase):
         self.assertEqual(len(fc.judge(found, gen, set(), set(), regenerated=False)[1]), 500)
         self.assertEqual(len(fc.judge(found, gen, set(), set(), regenerated=True)[0]), 500)
 
-    def test_path_filter_diffs_without_rename_detection(self):
-        # A file moved out of a watched path (src/ to drafts/) must show its old path too.
+    def test_path_filters_list_paths_through_the_helper(self):
+        # A path filter lists changed paths and tree contents with tools/changed_paths.py (NUL-separated, never
+        # quoted, no rename detection so a file moved out of a watched path lists its old path too, a submodule
+        # pointer always counted), never with a bare `git diff --name-only` or `git ls-tree` (tests/
+        # test_changed_paths.py runs the helper). Every workflow is read, so a new filter cannot go back to them.
+        for wf in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+            text = wf.read_text(encoding="utf-8")
+            code = [ln.strip() for ln in text.splitlines() if not ln.strip().startswith("#")]
+            for ln in code:
+                for banned in ("--name-only", "--name-status", "--numstat", "git ls-files", "git ls-tree",
+                               "diff-tree", "git status"):
+                    self.assertNotIn(banned, ln, f"{wf.name}: {ln}")
+            self.assertFalse([ln for ln in code if "grep" in ln and "changed.txt" in ln], wf.name)
         for wf in ("check-local.yml", "build.yml"):
             text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
-            diffs = [ln.strip() for ln in text.splitlines()
-                     if "git diff" in ln and "--name-only" in ln and not ln.strip().startswith("#")]
-            self.assertTrue(diffs, wf)
-            for d in diffs:
-                self.assertIn("--no-renames", d, f"{wf}: {d}")
+            self.assertIn("tools/changed_paths.py list --range", text, wf)
+
+    def test_every_module_the_changes_job_runs_is_in_decomp_paths(self):
+        # The `changes` job decides whether the check runs; a change to what it runs (and to what that imports) must
+        # run the check, or a broken filter would pass itself and every later pull request would skip silently.
+        text = WORKFLOW.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        start = next(i for i, ln in enumerate(lines) if ln == "  changes:")
+        end = next(i for i in range(start + 1, len(lines)) if re.fullmatch(r"  [\w-]+:", lines[i]))
+        job = [ln for ln in lines[start:end] if not ln.strip().startswith("#")]
+        ran = sorted({m.group(1) for ln in job for m in re.finditer(r"\bpython3?\s+(tools/[\w/]+\.py)", ln)})
+        self.assertIn("tools/changed_paths.py", ran)
+        mods = closure(*(ROOT / r for r in ran))
+        pattern = re.compile(decomp_paths(text))
+        missing = sorted(p.relative_to(ROOT).as_posix() for p in mods if not pattern.search(p.relative_to(ROOT).as_posix()))
+        self.assertEqual(missing, [], "add these to DECOMP_PATHS: the changes job runs them")
 
 
 if __name__ == "__main__":
