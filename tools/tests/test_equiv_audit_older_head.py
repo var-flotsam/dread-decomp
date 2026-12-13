@@ -423,6 +423,32 @@ class Accepted(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("a later attempt of the same run", why)
 
+    def test_a_run_not_completed_refuses_while_it_lasts(self):
+        ok_older = lambda sha: (True, "clean")                                # noqa: E731
+        passed = dict(run(self.OLD, 5, "2026-12-12T00:00:00Z"), attempt=1, status="completed")
+
+        def waiting(sha, status="in_progress"):
+            return {"databaseId": 8, "headSha": sha, "event": "workflow_dispatch", "attempt": 1, "status": status,
+                    "conclusion": "", "createdAt": "2026-12-13T00:00:00Z", "jobs": []}
+        # no run in progress: accepted
+        self.assertTrue(equiv_audit.over_cap_accepted(self.HEAD, True, [passed], ok_older, lambda s: (True, ""))[0])
+        for status in ("queued", "in_progress", "waiting", "requested", "pending"):
+            with self.subTest(status=status):
+                ok, why = equiv_audit.over_cap_accepted(self.HEAD, True, [passed, waiting(self.HEAD, status)],
+                                                        ok_older, lambda s: (True, ""))
+                self.assertFalse(ok)
+                self.assertIn(f"run 8 attempt 1 on {self.HEAD[:12]} is {status}", why)
+        # on another commit: refuses when it has the head's inputs (or they cannot be compared), not otherwise
+        self.assertFalse(equiv_audit.over_cap_accepted(self.HEAD, True, [passed, waiting(self.X)], ok_older,
+                                                       lambda s: (True, "same"))[0])
+        self.assertTrue(equiv_audit.over_cap_accepted(self.HEAD, True, [passed, waiting(self.X)], ok_older,
+                                                      lambda s: (False, "differs"))[0])
+        self.assertFalse(equiv_audit.over_cap_accepted(self.HEAD, True, [passed, waiting(self.X)], ok_older)[0])
+        # an exact-head success waits only for a run on the head itself
+        on_head = dict(run(self.HEAD, 4, "2026-12-11T00:00:00Z"), attempt=1, status="completed")
+        self.assertTrue(equiv_audit.over_cap_accepted(self.HEAD, True, [on_head, waiting(self.X)])[0])
+        self.assertFalse(equiv_audit.over_cap_accepted(self.HEAD, True, [on_head, waiting(self.HEAD)])[0])
+
     def test_pr_rows_takes_the_branch_and_base_from_the_environment_and_prints_the_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
@@ -462,8 +488,8 @@ class DispatchRuns(unittest.TestCase):
             calls.append(cmd)
             if cmd[1:3] == ["run", "list"]:
                 ident = 1 if "--commit" in cmd else 2
-                out = [{"databaseId": 1, "headSha": "a", "attempt": 1}] + (
-                    [{"databaseId": ident, "headSha": "b", "attempt": 1}])
+                out = [{"databaseId": 1, "headSha": "a", "attempt": 1, "status": "completed"}] + (
+                    [{"databaseId": ident, "headSha": "b", "attempt": 1, "status": "completed"}])
             else:
                 out = {"attempt": 1, "conclusion": "success", "startedAt": "t",
                        "jobs": [{"name": equiv_audit.REJUDGE_JOB, "conclusion": "success"}]}
@@ -475,7 +501,7 @@ class DispatchRuns(unittest.TestCase):
         self.assertTrue(any("--commit" in c and "a" * 40 in c for c in lists))
         self.assertTrue(any("--branch" in c and "claude/x" in c for c in lists))
         self.assertTrue(all(c[c.index("--event") + 1] == "workflow_dispatch" for c in lists))
-        self.assertTrue(all(c[c.index("--status") + 1] == "completed" for c in lists))   # (failures too)
+        self.assertTrue(all("--status" not in c for c in lists))           # (every status: running ones too)
 
     def test_every_attempt_is_read_with_its_own_jobs(self):
         # A run on its second attempt: attempt 1 failed the re-judge, attempt 2 (re-run failed jobs) was cancelled.
@@ -487,7 +513,7 @@ class DispatchRuns(unittest.TestCase):
         def gh(cmd, **kw):
             if cmd[1:3] == ["run", "list"]:
                 out = [{"databaseId": 6, "headSha": "a" * 40, "event": "workflow_dispatch", "attempt": 2,
-                        "conclusion": "cancelled", "createdAt": "2026-12-13T00:00:00Z"}]
+                        "status": "completed", "conclusion": "cancelled", "createdAt": "2026-12-13T00:00:00Z"}]
             else:
                 out = views[cmd[cmd.index("--attempt") + 1]]
             return subprocess.CompletedProcess(cmd, 0, json.dumps(out), "")
@@ -500,6 +526,39 @@ class DispatchRuns(unittest.TestCase):
         views["2"]["attempt"] = 1                                           # (gh answered another attempt)
         with mock.patch("subprocess.run", gh), mock.patch("builtins.print"):
             self.assertEqual(equiv_audit.dispatch_runs("o/r", "a" * 40), [])
+
+    def test_a_re_run_of_a_failed_run_still_in_progress_refuses(self):
+        # The final review of #1228: a run's status follows its latest attempt, so while the re-run of a failed full
+        # re-judge of the head is in progress, the run (its failed attempt 1 included) is not `completed`.
+        head, r = "a" * 40, "b" * 40
+        asked = []
+
+        def gh(cmd, **kw):
+            if cmd[1:3] == ["run", "list"]:
+                out = [{"databaseId": 6, "headSha": head, "event": "workflow_dispatch", "attempt": 2,
+                        "status": "in_progress", "conclusion": "", "createdAt": "2026-12-13T00:00:00Z"},
+                       {"databaseId": 5, "headSha": r, "event": "workflow_dispatch", "attempt": 1,
+                        "status": "completed", "conclusion": "success", "createdAt": "2026-12-12T00:00:00Z"}]
+            else:
+                ident, k = cmd[3], cmd[cmd.index("--attempt") + 1]
+                asked.append((ident, k))
+                job = "failure" if ident == "6" else "success"
+                out = {"attempt": int(k), "conclusion": job, "startedAt": f"2026-12-1{3 if ident == '6' else 2}",
+                       "jobs": [{"name": equiv_audit.REJUDGE_JOB, "conclusion": job}]}
+            return subprocess.CompletedProcess(cmd, 0, json.dumps(out), "")
+        with mock.patch("subprocess.run", gh):
+            got = equiv_audit.dispatch_runs("o/r", head, "claude/x")
+        self.assertEqual(sorted(asked), [("5", "1"), ("6", "1")])            # (the running attempt is not read)
+        self.assertEqual(sorted((x["databaseId"], x["attempt"], x["status"]) for x in got),
+                         [(5, 1, "completed"), (6, 1, "completed"), (6, 2, "in_progress")])
+        ok, why = equiv_audit.over_cap_accepted(head, True, got, lambda s: (True, "clean"), lambda s: (True, "same"))
+        self.assertFalse(ok)
+        self.assertIn("run 6", why)
+        # (the failed attempt 1 alone refuses; without it the running attempt still does)
+        ok, why = equiv_audit.over_cap_accepted(head, True, [x for x in got if x["attempt"] == 2 or x["databaseId"] == 5],
+                                                lambda s: (True, "clean"), lambda s: (True, "same"))
+        self.assertFalse(ok)
+        self.assertIn("still running: wait for it", why)
 
     def test_gh_unreachable_gives_none(self):
         def gh(cmd, **kw):

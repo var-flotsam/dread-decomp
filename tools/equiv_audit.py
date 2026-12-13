@@ -463,8 +463,11 @@ def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None, s
     run's `createdAt`). The newest such attempt counts, unless an attempt that started after it failed its
     REJUDGE_JOB (a job conclusion outside NO_EVIDENCE) on the head, or on a commit for which `same(commit)`
     (same_inputs()) says it has the head's verdict inputs, or a later attempt of the same run failed: then nothing is
-    accepted (the review of #1228). A failure older than the accepted attempt does not count against it, as on one
-    head before. With no `same`, a newer failure anywhere but on the head refuses too. A push that changes a verdict
+    accepted (the review of #1228). A dispatch run not completed (a record whose `status` is not `completed`: queued
+    or in progress, a re-run of a failed attempt included) refuses too while it lasts: on the head, any acceptance;
+    on a commit with the head's verdict inputs, an earlier commit's run (an exact-head success waits only for a run
+    on the head itself; the final review of #1228). A failure older than the accepted attempt does not count against
+    it, as on one head before. With no `same`, a newer failure anywhere but on the head refuses too. A push that changes a verdict
     input after the run fails the check again until a full re-judge of a commit after it passes. What the run judged
     is still the maintainer's to read (docs/maintaining.md)."""
     if not labelled:
@@ -478,8 +481,12 @@ def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None, s
 
     def name(r: dict) -> str:
         return f"run {r.get('databaseId')} attempt {r.get('attempt') or 1}"
+
+    def running(r: dict) -> bool:
+        return r.get("event") == "workflow_dispatch" and (r.get("status") or "completed") != "completed"
+    pending = [r for r in runs if running(r)]
     refused, failed = [], []
-    for r in sorted(runs, key=run_key, reverse=True):
+    for r in sorted((r for r in runs if not running(r)), key=run_key, reverse=True):
         if r.get("event") != "workflow_dispatch":
             continue
         sha = r.get("headSha") or ""
@@ -515,6 +522,22 @@ def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None, s
                 return False, (f"{name(f)} on {fsha[:12]}, newer than {name(r)}, concluded "
                                f"{rejudge_conclusion(f)} in {REJUDGE_JOB!r} ({detail}): a full re-judge of these "
                                "verdict inputs failed after the one that passed")
+        # A dispatch run not completed (queued or running: a re-run of a failed attempt is one, and its finished
+        # attempts are already above) may yet fail: on the head it refuses any acceptance; on another commit with the
+        # head's verdict inputs it refuses an earlier commit's run (the final review of #1228).
+        for p in pending:
+            psha = p.get("headSha") or ""
+            if psha == head:
+                alike, detail = True, "the head itself"
+            elif sha == head:
+                continue                              # (an exact-head success: only a run on the head itself waits)
+            elif same is None:
+                alike, detail = True, "its inputs not compared"
+            else:
+                alike, detail = same(psha)
+            if alike:
+                return False, (f"{name(p)} on {psha[:12]} is {p.get('status')} ({detail}): a full re-judge is "
+                               "still running: wait for it")
         return True, why
     return False, (f"no successful workflow_dispatch run of {WORKFLOW} on {head[:12]}, or on an earlier commit of its "
                    f"history with no verdict input changed since, whose job {REJUDGE_JOB!r} passed (dispatch it with "
@@ -522,19 +545,21 @@ def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None, s
 
 
 def dispatch_runs(repo: str, head: str, branch: str = "") -> list[dict]:
-    """Every attempt of the completed workflow_dispatch runs of WORKFLOW in `repo`, of any conclusion (a failed full
-    re-judge counts against an older success: over_cap_accepted()), on commit `head` and, with `branch`, on that
-    branch (the pull request's head branch: runs of its earlier commits), by the gh CLI (GH_TOKEN with actions:
-    read). One dict per attempt (`gh run view --attempt N`, N = 1 .. the run's `attempt`): the run's id, commit and
-    event, with that attempt's number, conclusion, start (`startedAt`) and jobs. Any failure gives none, so
+    """Every attempt of the workflow_dispatch runs of WORKFLOW in `repo`, of any status and conclusion (a failed full
+    re-judge counts against an older success, and one still running may yet fail: over_cap_accepted()), on commit
+    `head` and, with `branch`, on that branch (the pull request's head branch: runs of its earlier commits), by the
+    gh CLI (GH_TOKEN with actions: read). One dict per finished attempt (`gh run view --attempt N`): the run's id,
+    commit and event, with that attempt's number, conclusion, start (`startedAt`), jobs and `status` `completed`. A
+    run not completed (a run's status is its latest attempt's: a queued or running re-run hides nothing here) gives
+    its finished attempts and one more dict for the running one, with the run's `status`. Any failure gives none, so
     over_cap_accepted() refuses."""
     def gh(*args: str) -> object:
         out = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
         if out.returncode:
             raise RuntimeError(out.stderr.strip()[:200])
         return json.loads(out.stdout or "null")
-    common = ("--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch", "--status", "completed",
-              "--limit", "50", "--json", "databaseId,headSha,headBranch,event,conclusion,createdAt,attempt")
+    common = ("--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch", "--limit", "50",
+              "--json", "databaseId,headSha,headBranch,event,status,conclusion,createdAt,attempt")
     try:
         found = {}
         for where in (("--commit", head),) + ((("--branch", branch),) if branch else ()):
@@ -543,14 +568,17 @@ def dispatch_runs(repo: str, head: str, branch: str = "") -> list[dict]:
         attempts = []
         for r in found.values():
             n = int(r["attempt"])
-            if n < 1:
-                raise ValueError(f"run {r['databaseId']} has attempt {n}")
-            for k in range(1, n + 1):
+            if n < 1 or not r.get("status"):
+                raise ValueError(f"run {r['databaseId']} has attempt {n}, status {r.get('status')!r}")
+            done = n if r["status"] == "completed" else n - 1
+            if done < n:
+                attempts.append({**r, "attempt": n, "jobs": []})
+            for k in range(1, done + 1):
                 view = gh("run", "view", str(r["databaseId"]), "--repo", repo, "--attempt", str(k),
                           "--json", "attempt,conclusion,startedAt,jobs") or {}
                 if int(view.get("attempt") or k) != k:
                     raise ValueError(f"run {r['databaseId']}: asked for attempt {k}, got {view.get('attempt')}")
-                attempts.append({**r, "attempt": k, "conclusion": view.get("conclusion"),
+                attempts.append({**r, "attempt": k, "status": "completed", "conclusion": view.get("conclusion"),
                                  "startedAt": view.get("startedAt") or "", "jobs": view.get("jobs") or []})
         return attempts
     except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as e:

@@ -421,8 +421,8 @@ on by its own repository variable, and a full pass by hand:
     `gh pr update-branch` (the merge script's update of a branch behind `main`), whose merge makes a new head and
     used to throw away a 7.5-hour run though it brought in no verdict input.
 
-  The runs are looked up by the head commit and by the pull request's head branch (`PR_BRANCH`), every completed
-  run whatever its conclusion, and every attempt of each (`gh run view --attempt N`: a re-run is another attempt
+  The runs are looked up by the head commit and by the pull request's head branch (`PR_BRANCH`), every run whatever
+  its status and conclusion, and every finished attempt of each (`gh run view --attempt N`: a re-run is another attempt
   of the same run, and without `--attempt` gh shows only the latest), ordered by when the attempt started. The
   newest attempt that qualifies counts, unless an attempt that started after it failed its `re-judge verdicts` job
   on the head or on a commit with the head's verdict inputs (`same_inputs()`, comparator aside, whatever the
@@ -431,7 +431,12 @@ on by its own repository variable, and a full pass by hand:
   success, cancelled, skipped or neutral (a failure, a timeout) is a failed re-judge; a cancelled or skipped job is
   no evidence either way and neither counts nor refuses, and so is an attempt with no such job at all (a run that
   failed to start, `startup_failure`, has no jobs); a failure older than the attempt that passed does not count
-  against it (as on one head before). The check job's checkout is the merge commit alone, so `pr-rows` fetches R,
+  against it (as on one head before). A dispatch run not completed (queued or running: a run's status is its
+  latest attempt's, so a re-run of a failed full re-judge leaves the whole run not completed for hours) refuses while
+  it lasts, "a full re-judge is still running: wait for it": on the head, any acceptance; on a commit with the head's
+  verdict inputs, a run of an earlier commit. Whether it ticked `rejudge` cannot be known before its check job ends,
+  so any dispatch run counts; an exact-head success waits only for a run on the head itself. The check job's
+  checkout is the merge commit alone, so `pr-rows` fetches R,
   the head and the base (`PR_BASE`; the whole history if the checkout is shallow; no submodules) before it compares
   them. Its git calls ignore replace refs and grafts and quote nothing, and it prints a character its output
   encoding lacks as an escape. The step prints the run and commit it accepted and every path that changed since, each
