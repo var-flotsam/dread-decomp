@@ -156,6 +156,35 @@ class Proofs(unittest.TestCase):
         with self.assertRaises(br.Refused):
             br.analyse(near, A, tables(SWITCH_CASES))
 
+    def test_a_br_whose_target_is_formed_from_adr_refuses(self):
+        # (review of #1235, finding 1) 0 adr x16, A-8; 4 add x16, x16, #0x48 (A+0x40: in the body); 8 mov w2, #1;
+        # c-2c mov w3, #0 (the adr more than ten instructions before the br: not a jump table's); 30 cbz x0, 0x3c;
+        # 34 mov w2, #0; 38 b 0x40; 3c br x16; 40 cbnz w2, 0x48; 44 ret; 48 ret. With x0 == 0 the br lands at
+        # 0x40 with w2 == 1, and the cbnz is taken: the graph that took the br for a tail call shows only w2 == 0
+        tail = words(0xb4000060, 0x52800002, 0x14000002, 0xd61f0200, 0x35000042, 0xd65f03c0, 0xd65f03c0)
+        filler = words(*[0x52800003] * 9)
+        code = words(0x10ffffd0, 0x91012210, 0x52800022) + filler + tail
+        with self.assertRaises(br.Refused) as e:
+            br.analyse(code, A)
+        self.assertIn("br", str(e.exception))
+        # adrp of the page before, add #1, lsl #12 and add #0x40: the same place
+        b = A + 0x1000
+        code = words(0xf0fffff0, 0x91400610, 0x91010210, 0x52800022) + words(*[0x52800003] * 8) + tail
+        with self.assertRaises(br.Refused):
+            br.analyse(code, b)
+        # a br whose target is loaded (no adr): a tail call, as before
+        self.assertEqual(self.proved(INDIRECT), {0x8: "not taken"})
+
+    def test_a_case_block_reached_only_through_its_table_is_scanned(self):
+        # (review of #1235, finding 2) the switch, its case block at 0x24 forming an address in the body
+        # (adr x0, A-8; add x0, x0, #0x30) and passing it to a callee
+        case = words(0x10fffea0, 0x9100c000, 0x94000400)
+        code = SWITCH[:0x24] + case + SWITCH[0x30:]
+        self.assertEqual(len(code), len(SWITCH))
+        with self.assertRaises(br.Refused) as e:
+            br.analyse(code, A, tables(SWITCH_CASES))
+        self.assertIn("self-reference", str(e.exception))
+
     def test_instructions_only_the_impossible_outcome_reaches(self):
         self.assertEqual(br.cut_instructions(NESTED, A, {(A + 4, True)}), {A + 0x10, A + 0x14, A + 0x18})
         self.assertEqual(br.cut_instructions(SWITCH, A, {(A + 0x28, True)}, tables(SWITCH_CASES)), {A + 0x38})
@@ -266,6 +295,26 @@ class Rows(unittest.TestCase):
         uf._rows = {A: [r]}
         self.assertEqual(equiv_test.coverage_verdict(code, A, runs)[0], "pass")
         self.assertEqual(equiv_test.UNFLIPPABLE_USED[A], uf.rows_key([r]))
+
+    def test_a_run_that_contradicts_a_row_refuses_the_verdict(self):
+        # (review of #1235) a compared run takes the outcome the row proves impossible, or runs an instruction only
+        # that outcome reaches: the row or its prover is wrong, and the verdict is refused, naming the branch
+        code = UNSIGNED_LOOP
+        r = self.row(code, A + 0x10)
+        uf._rows = {A: [r]}
+        both = {(A + 0xC, True), (A + 0xC, False)}
+        for run in (_Run({A + 4 * j for j in range(6)}, both | {(A + 0x10, False), (A + 0x10, True)}),
+                    _Run({A + 4 * j for j in range(7)}, both | {(A + 0x10, False)})):
+            runs = [(k, {}, _Run({A + 4 * j for j in range(6)}, both | {(A + 0x10, False)})) for k in range(3)]
+            verdict, detail = equiv_test.coverage_verdict(code, A, runs + [(3, {}, run)])
+            self.assertEqual(verdict, "inconclusive")
+            self.assertIn("unflippable_branches.csv", detail)
+            self.assertNotIn(A, equiv_test.UNFLIPPABLE_USED)
+        self.assertIn(f"{A + 0x18:#x}", detail)   # (the last run: the instruction only `taken` reaches)
+        taken = _Run({A + 4 * j for j in range(6)}, both | {(A + 0x10, True)})
+        self.assertIn(f"{A + 0x10:#x} taken", equiv_test.coverage_verdict(code, A, runs + [(3, {}, taken)])[1])
+        # the same runs without the contradicting one: a pass, resting on the row
+        self.assertEqual(equiv_test.coverage_verdict(code, A, runs + runs[:1])[0], "pass")
 
 
 if __name__ == "__main__":

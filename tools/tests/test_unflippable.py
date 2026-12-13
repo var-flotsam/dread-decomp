@@ -240,12 +240,16 @@ class Coverage(unittest.TestCase):
         runs = [(k, {}, _Run({A + 4 * j for j in range(6)}, {(A + 4, False), (A + 0xC, False)})) for k in range(4)]
         self.assertEqual(equiv_test.coverage_verdict(code, A, runs)[0], "inconclusive")
 
-    def test_a_function_fully_covered_rests_on_nothing(self):
+    def test_a_run_that_takes_a_proved_impossible_outcome_refuses_the_verdict(self):
+        # (review of #1235: once a pass that rested on nothing; a run taking the outcome a row proves impossible
+        # shows the row or its prover wrong, so no verdict is given, whether or not it would have needed the row)
         code = null_retest()
         self.rows(code, self.row(code, A + 0xC))
         runs = [(k, {}, _Run({A + 4 * j for j in range(8)}, {(A + 4, True), (A + 4, False), (A + 0xC, False),
                                                               (A + 0xC, True)})) for k in range(4)]
-        self.assertEqual(equiv_test.coverage_verdict(code, A, runs)[0], "pass")
+        verdict, detail = equiv_test.coverage_verdict(code, A, runs)
+        self.assertEqual(verdict, "inconclusive")
+        self.assertIn(f"{A + 0xC:#x} taken", detail)
         self.assertNotIn(A, equiv_test.UNFLIPPABLE_USED)
 
 

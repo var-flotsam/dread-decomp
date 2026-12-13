@@ -560,9 +560,17 @@ case block's test of what the table already decided, which the first refuses (`b
 loops. It keeps nothing of memory (a load is a new value), so a field reloaded and tested again is the first's. It
 refuses the whole function when an instruction does not decode, a jump table cannot be read, a block is not reached
 along the graph's edges, the analysis does not settle, or the code refers to its own body other than by a read
-jump table's `adr`. For a function the first's graph refuses, the instructions only the proved outcomes lead to
-come from the second's graph. `tools/tests/test_unflippable_fuzz.py` runs both provers against a concrete
-interpreter on random functions (`python -m tools.tests.test_unflippable_fuzz 3000` for a long run).
+jump table's `adr`: the search for such references (`renaming.self_references` with the tables' targets) follows
+each read table into its case blocks, and refuses any other `br` whose target was formed from `adr`/`adrp`, near
+the function or not, and any instruction it cannot follow (review of #1235). For a function the first's graph
+refuses, the instructions only the proved outcomes lead to come from the second's graph.
+`tools/tests/test_unflippable_fuzz.py` runs both provers against a concrete interpreter on random functions, some
+made to be refused (`python -m tools.tests.test_unflippable_fuzz 3000` for a long run).
+
+**A run that contradicts a row.** When any compared run of a judgement takes an outcome a row proves impossible, or
+runs an instruction only such outcomes lead to, the row or its prover is wrong: the verdict is `inconclusive`,
+naming the branch or instruction, whatever the coverage would otherwise have been. Report it; never delete the
+row to get a verdict without finding why.
 
 **Adding a row.** The verdict's detail gives only a count (the share of instructions that ran, or how many branches
 went one way), not which outcomes are missing. `python tools/unflippable.py --version 2.1.0 prove <function>` lists

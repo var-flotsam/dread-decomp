@@ -4367,6 +4367,15 @@ def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=
     # (unflippable_exemption: empty for a function with no proved row, so that every other function is judged
     # exactly as before)
     ex = unflippable_exemption(code, a)
+    # A compared run that takes an outcome a row proves impossible, or runs an instruction only such outcomes lead
+    # to, shows the row (or its prover) wrong: no verdict rests on the table then (review of #1235)
+    taken = sorted(ex.outcomes & outcomes)
+    ran = sorted(ex.instructions & covered)
+    if taken or ran:
+        what = (f"the branch at {taken[0][0]:#x} {'taken' if taken[0][1] else 'not taken'}" if taken
+                else f"the instruction at {ran[0]:#x}")
+        return "inconclusive", f"a compared run reached {what}, which data/unflippable_branches.csv proves never " \
+                               "happens: the row or its prover is wrong (tools/unflippable.py --check)"
     if len(covered | ex.instructions) * 4 < len(code):
         return "inconclusive", f"only {100 * len(covered) * 4 // len(code)}% of the original's instructions ran " \
                                "on inputs that were compared"

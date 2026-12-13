@@ -189,7 +189,7 @@ def _decode(code: bytes):
     return cs, out
 
 
-def self_references(code: bytes, base: int) -> list[str]:
+def self_references(code: bytes, base: int, jump_targets: dict | None = None) -> list[str]:
     """Every reference the code at `base` makes into its own body other than a branch within it (which the walks
     follow) and a call to its entry: a call (`bl`) to another place in it, an address of a place in it (`adr`;
     `adrp` of a page it lies on, whatever the low bits added after), a pc-relative literal load from it. The code
@@ -197,7 +197,9 @@ def self_references(code: bytes, base: int) -> list[str]:
     a function with one is no proof. A recursive call to the entry is a call like any other: it reaches the
     function being proved, in each version its own, so a pass rests on induction over the depth of recursion (a
     call that makes no deeper call behaves the same in both, and then so does each caller), for executions that
-    end. A jump table (`br`) is refused on its own.
+    end. The equivalence proofs and the first unflippable prover refuse a `br` (a jump table) on their own; the
+    second unflippable prover, which follows jump tables, passes `jump_targets` (pc_relative_references), and the
+    `adr` of each table's base is still listed here (that caller allows it).
 
     An address formed from an `adr` or `adrp` and then moved is followed too (review of 2026-12-01, round 5: `adr`
     to the body's end and a `sub` back into it, `adr` before the start and a load offset into it, `adrp` of an
@@ -224,7 +226,7 @@ def self_references(code: bytes, base: int) -> list[str]:
                 out.append(f"+{off:#x}: adrp of a page the function's own code lies on")
             elif m.startswith(("ldr", "ldrsw")) and not mem and imm and base <= imm[-1] < end:
                 out.append(f"+{off:#x}: a literal load from the function's own body")
-    return out + pc_relative_references(cs, insns, base, end)
+    return out + pc_relative_references(cs, insns, base, end, jump_targets)
 
 
 def access_size(m: str, names: list[str]) -> int:
@@ -236,7 +238,7 @@ def access_size(m: str, names: list[str]) -> int:
     return one * 2 if m.startswith(("ldp", "stp", "ldnp", "stnp")) else one
 
 
-def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
+def pc_relative_references(cs, insns: list, base: int, end: int, jump_targets: dict | None = None) -> list[str]:
     """The places where an address formed from `adr`/`adrp` may reach the function's own body [base, end), by a
     forward data flow over the function's instructions (every path, loops to a fixed point). Each register holds
     one of: nothing formed from `adr`/`adrp`; a constant (an `adr`/`adrp`, then copies and `add`/`sub` of an
@@ -263,16 +265,25 @@ def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
     pointer to a neighbouring function passed as a callback is ordinary code. Absolute addresses built with
     movz/movk are not followed: the module is position-independent and loaded at a base that varies, so no such
     constant names its code. Anything the operand-role table does not follow stops the flow (the proofs refuse
-    that instruction on their own)."""
+    that instruction on their own).
+
+    `jump_targets` ({index of a br: its targets}, the jump tables a caller has read: the second prover of
+    data/unflippable_branches.csv, tools/dread/branch_ranges.py) changes three things, for a caller that does not
+    refuse `br` on its own: each of those br goes on to its targets, so a case block reached only through its table
+    is scanned too; any other br is a tail call, refused when its target register holds anything formed from
+    adr/adrp (it may land in the body; review of #1235), and passing on what a tail call passes; and an
+    instruction the flow cannot follow is refused here, since that caller would not refuse it."""
     from capstone import arm64_const as c
     n = len(insns)
     decoded = []
-    for i in insns:
+    for k, i in enumerate(insns):
         if i is None:
-            return []
+            return [] if jump_targets is None else [f"+{4 * k:#x}: a word capstone does not decode"]
         try:
             decoded.append(_Insn(cs, i, i, False))
-        except NoProof:
+        except NoProof as e:
+            if jump_targets is not None:
+                return [f"+{4 * k:#x}: the adr/adrp flow cannot follow it ({e})"]
             return []   # (an instruction the proofs do not follow: they refuse it themselves)
 
     def near(v) -> bool:
@@ -293,6 +304,9 @@ def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
         imm = [o.imm for o in i.operands if o.type == c.ARM64_OP_IMM]
         inside = [(imm[-1] - base) // 4] if imm and base <= imm[-1] < end and not (imm[-1] - base) % 4 else []
         nxt = [k + 1] if k + 1 < n else []
+        if m == "br" and jump_targets is not None and k in jump_targets:
+            # (a jump table the caller has read: its cases are this function's code, scanned like any other)
+            return sorted({(t - base) // 4 for t in jump_targets[k] if base <= t < end and not (t - base) % 4})
         if m in ("ret", "br") or m in TRAPS:
             return []
         if m == "b":
@@ -395,6 +409,16 @@ def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
             strict = m == "bl" and bool(imm) and imm[-1] == base
         elif m == "ret" or (m == "b" and not succs(k)):
             passed = list(ARGS if m == "b" else RESULTS_ALL) + sorted(PRESERVED) + [("x", 30)]
+            strict = recursive
+        elif m == "br" and jump_targets is not None and k not in jump_targets:
+            # (with jump tables read, any other br is a tail call through a register: its target is refused when
+            # it holds anything formed from adr/adrp, near or not, since it may land in this body; what it passes
+            # on is a tail call's)
+            target = st.get(ins.uses[0][0]) if ins.uses else None
+            if target is not None:
+                out.append(f"{where}: the target of a br is formed from adr/adrp")
+                continue
+            passed = list(ARGS) + sorted(PRESERVED) + [("x", 30)]
             strict = recursive
         for r in passed:
             v = st.get(r)

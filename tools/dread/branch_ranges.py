@@ -44,7 +44,8 @@ impossible is impossible on every input, under the assumptions below.
              with every table of the function agreeing: tables_agree). On the way to each target, the value the
              bounds check compared is cut to the indices whose entry is that target. A `br` with an `adr` in the
              ten instructions before it (AbiFacts.jump_table) whose table cannot be read refuses the whole
-             function; any other `br` leaves the function (a tail call through a register).
+             function; any other `br` leaves the function (a tail call through a register), unless its target was
+             formed from `adr`/`adrp`, which refuses (below).
   loops      blocks are run to a fixed point; a value's ranges that still grow after WIDEN passes over a block are
              widened to everything. More than MAX_PASSES passes in all refuses the function.
 
@@ -52,8 +53,10 @@ A function is refused (no proof of any branch) when an instruction does not deco
 read, when a block is not reached along the graph's edges from the entry (it is reached some way the graph does
 not show: a dispatch of another shape, a computed goto; or it is dead code), when the analysis does not settle, or
 when the code refers to its own body other than by the `adr` of a jump table read here (tools/dread/renaming.py
-self_references: a call into its own body, an address of a place in it formed and passed on; such a place could be
-entered with a state the graph does not show). Refusing proves nothing and costs nothing.
+self_references, given the tables' targets: a call into its own body, an address of a place in it formed and passed
+on, a `br` other than a read table's whose target was formed from `adr`/`adrp` at any distance, or an instruction
+that search cannot follow; it follows each read table into its case blocks. Such a place could be entered with a
+state the graph does not show: review of #1235). Refusing proves nothing and costs nothing.
 
 What a proof assumes beyond its own checks, as the first prover does: that capstone decodes operands rightly (the
 pinned version, tools/dread/capstone_pin.py) and Insn.may_defs names every register an instruction may write; that
@@ -313,9 +316,12 @@ def _gpr(name: str):
     return None
 
 
-def _self_references(code: bytes, address: int, ins: list, dispatches: list[int]) -> list[str]:
-    """renaming.self_references of the code, less the `adr` of each jump table read here (its base, the address
-    the table's entries count from: the dispatch the graph follows). `dispatches`: indexes of those br."""
+def _self_references(code: bytes, address: int, ins: list, dispatches: dict[int, list]) -> list[str]:
+    """renaming.self_references of the code, with the jump tables read here followed as edges (its `jump_targets`:
+    a case block reached only through its table is scanned too, any other br's target is refused when formed from
+    adr/adrp, and an instruction its flow cannot follow refuses: review of #1235), less the `adr` of each table's
+    base (the address its entries count from: the dispatch the graph follows). `dispatches`: {index of the br: its
+    targets}."""
     from dread import renaming
     import abi_facts
     allowed = set()
@@ -326,7 +332,7 @@ def _self_references(code: bytes, address: int, ins: list, dispatches: list[int]
             y = ins[k]
             if y.mnemonic == "adr" and y.imms and y.imms[0] == base and y.reg_ops[:1] == (ins[i].reg0,):
                 allowed.add(f"+{4 * k:#x}: the address of a place in the function's own body")
-    return [r for r in renaming.self_references(code, address) if r not in allowed]
+    return [r for r in renaming.self_references(code, address, dispatches) if r not in allowed]
 
 
 def decode(code: bytes, address: int, tables=None) -> Code:
@@ -341,7 +347,7 @@ def decode(code: bytes, address: int, tables=None) -> Code:
     at = {x.address: k for k, x in enumerate(raw)}
     starts = {address}
     exits: dict[int, list] = {}
-    dispatches = []
+    dispatches: dict[int, list] = {}
     for k, x in enumerate(raw):
         m = x.mnemonic
         nxt = x.address + 4
@@ -358,7 +364,7 @@ def decode(code: bytes, address: int, tables=None) -> Code:
                 if targets is None or not all(address <= t < end and t in at for t in targets):
                     raise Refused(f"the jump table of the br at +{x.address - address:#x} is not read")
                 out = [(t, ("case", t)) for t in dict.fromkeys(targets)]
-                dispatches.append(k)
+                dispatches[k] = list(targets)
             else:
                 out = []           # (a tail call through a register)
         elif m in ENDS:
