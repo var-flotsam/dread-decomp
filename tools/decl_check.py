@@ -572,7 +572,7 @@ def print_list(r: Report) -> None:
 def print_symbol(r: Report, name: str) -> None:
     ds = sorted(r.decls.get(name, []), key=lambda d: (d.path, d.line))
     for d in ds:
-        print(f"{d.path}:{d.line}  [{d.scope}]  {d.signature}")
+        print(f"{changed_paths.shown(d.path)}:{d.line}  [{d.scope}]  {d.signature}")
     print(f"{name}: {len(ds)} declarations in {len(r.paths.get(name, []))} files, "
           f"{len(r.sigs.get(name, []))} distinct signatures")
 
@@ -875,7 +875,7 @@ def print_definition_types(found: dict[str, tuple[str, str, str, str]]) -> None:
     for what, n in kinds.most_common():
         print(f"  {n:5}  {what}")
     for symbol, (what, path, mine, theirs) in sorted(found.items(), key=lambda kv: (kv[1][0], kv[0])):
-        print(f"{symbol}  {what}\n    defined   {mine}  ({path})\n    declared  {theirs}")
+        print(f"{symbol}  {what}\n    defined   {mine}  ({changed_paths.shown(path)})\n    declared  {theirs}")
 
 
 def print_definitions(found: dict[str, tuple[str, str, str, str]]) -> None:
@@ -884,7 +884,7 @@ def print_definitions(found: dict[str, tuple[str, str, str, str]]) -> None:
     for what, n in kinds.most_common():
         print(f"  {n:5}  {what}")
     for symbol, (what, path, mine, theirs) in sorted(found.items(), key=lambda kv: (kv[1][0], kv[0])):
-        print(f"{symbol}  {what}\n    defined   {mine}  ({path})\n    declared  {theirs}")
+        print(f"{symbol}  {what}\n    defined   {mine}  ({changed_paths.shown(path)})\n    declared  {theirs}")
 
 
 def main() -> int:
@@ -902,6 +902,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="print the counts (and the top symbols) as JSON")
     ap.add_argument("--top", type=int, default=10, help="how many conflicting symbols to show (default 10)")
     args = ap.parse_args()
+    changed_paths.safe_console()   # a path inside a FAIL line never raises
 
     start = time.time()
     try:
@@ -920,6 +921,9 @@ def main() -> int:
         base_types = definition_type_differences(base_files, base) if args.base else {}
     except subprocess.CalledProcessError as e:
         print(f"FAIL decl_check: git {' '.join(e.cmd[1:3])} failed: {e.stderr.decode('utf-8', 'replace').strip()}")
+        return 2
+    except RuntimeError as e:   # changed_paths.files: git could not list a tree (an unreadable --base, say)
+        print(f"FAIL decl_check: {e}")
         return 2
     secs = time.time() - start
 

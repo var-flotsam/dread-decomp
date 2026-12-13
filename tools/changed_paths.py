@@ -126,6 +126,45 @@ def quote_path(path: str) -> str:
     return '"' + "".join(out) + '"'
 
 
+C_UNESCAPES = {v: k for k, v in C_ESCAPES.items()}
+
+
+def unquote_path(text: str) -> str:
+    """quote_path's inverse: a path as git prints it under core.quotePath=true (in double quotes with C and octal
+    escapes when it has a control character, `"`, `\\` or a byte >= 0x80; else as it is) back to the path, the bytes
+    decoded as UTF-8 (surrogateescape). For a caller that can only read git's text output: that output is ASCII
+    whatever the names, so it survives a decoding in the locale's encoding, which a raw UTF-8 name does not."""
+    if not (len(text) >= 2 and text[0] == '"' and text[-1] == '"'):
+        return text
+    raw, i, body = bytearray(), 0, text[1:-1]
+    while i < len(body):
+        ch = body[i]
+        if ch != "\\":
+            raw += ch.encode("utf-8", "surrogateescape")
+            i += 1
+        elif body[i + 1:i + 4].isdigit() and len(body[i + 1:i + 4]) == 3:
+            raw.append(int(body[i + 1:i + 4], 8))
+            i += 4
+        elif i + 1 < len(body) and body[i + 1] in C_UNESCAPES:
+            raw.append(C_UNESCAPES[body[i + 1]])
+            i += 2
+        else:
+            raise ValueError(f"not a path git quoted: {text!r}")
+    return bytes(raw).decode("utf-8", "surrogateescape")
+
+
+def safe_console() -> None:
+    """Make stdout and stderr write a character their encoding cannot hold backslash-escaped instead of raising
+    (a non-ASCII file name on a cp1252 console, the default for piped Python on Windows): a gate then prints its
+    FAIL line naming the file rather than a traceback. Each gate's main() calls it first; shown() does the same for
+    the paths a gate prints directly, and escapes control characters too."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="backslashreplace")
+        except (AttributeError, ValueError, OSError):
+            pass   # not a text stream that can (a test's StringIO): nothing to do
+
+
 def hits(path: str, rx: re.Pattern, invert: bool = False) -> bool:
     """Whether `path` is a match of `rx` (grep -E's search, `invert`: grep -v). A name with a newline is always a
     hit, in either sense, so that it is never skipped: Python's `$` also matches before a final newline, which

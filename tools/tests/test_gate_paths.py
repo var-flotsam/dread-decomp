@@ -3,10 +3,12 @@
 `git ls-files`, `git ls-tree --name-only` and `git diff --name-only` print a name with a non-ASCII character in quotes
 with octal escapes (`"src/game/\\303\\234nk.cpp"`), which matches no `src/` prefix, and `.split()` of that text cut a
 name at a space: such a file under src/ skipped tools/fakematch.py (--base, --ratchet), tools/decl_check.py (and
-tools/struct_check.py, which reads through it), tools/fnlist_check.py, tools/lost_matches.py and tools/rename.py
---check. Each is run here over a temporary repository holding such a name, and each refuses a name with a control
-character (tools/changed_paths.py's refuse_control, as tools/policy_check.py does). Names with a control character
-are written straight into the index (no file), so the tests run on Windows too.
+tools/struct_check.py, which reads through it), tools/fnlist_check.py, tools/lost_matches.py, tools/rename.py
+--check and tools/family_read.py's side-file comparison. Each is run here over a temporary repository holding such a
+name, and each refuses a name with a control character (tools/changed_paths.py's refuse_control, as
+tools/policy_check.py does). Names with a control character are written straight into the index (no file), so the
+tests run on Windows too. A gate's report names such a file on a cp1252 console (the default for piped Python on
+Windows) rather than raising.
 """
 
 import contextlib
@@ -21,8 +23,10 @@ from tools.tests import _path  # noqa: F401
 import changed_paths
 import decl_check
 import fakematch
+import family_read
 import fnlist_check
 import lost_matches
+import progress
 import rename
 import struct_check
 
@@ -242,6 +246,105 @@ class RenameCheck(Repo):
         self.stage_only(CONTROL_NAMES["escape"])
         with self.assertRaises(SystemExit):
             rename.tracked_files()
+
+
+class QuotedText(Repo):
+    def test_unquote_path_inverts_gits_own_quoting(self):
+        names = [NON_ASCII, SPACED, "src/game/\u03a9.cpp", 'src/game/q"b.cpp', "src/game/b\\s.cpp",
+                 *CONTROL_NAMES.values()]
+        for name in names:
+            self.stage_only(name)
+        quoted = git(self.root, "-c", "core.quotePath=true", "ls-files").splitlines()
+        self.assertTrue(all(q.isascii() for q in quoted))
+        self.assertEqual(sorted(changed_paths.unquote_path(q) for q in quoted),
+                         sorted(["data/functions/main_00.csv", "src/game/Plain.cpp", *names]))
+        for name in names:
+            self.assertEqual(changed_paths.unquote_path(changed_paths.quote_path(name)), name)
+        with self.assertRaises(ValueError):
+            changed_paths.unquote_path('"a\\qb"')
+
+
+def cp1252() -> io.TextIOWrapper:
+    """A console stream that cannot encode most non-ASCII characters, as piped Python's stdout on Windows."""
+    return io.TextIOWrapper(io.BytesIO(), encoding="cp1252", newline="\n")
+
+
+def written(stream: io.TextIOWrapper) -> str:
+    stream.flush()
+    return stream.buffer.getvalue().decode("cp1252")
+
+
+class Cp1252Console(Repo):
+    """A FAIL line names a file the console cannot encode, backslash-escaped, instead of raising."""
+    OMEGA = "src/game/\u03a9nk.cpp"   # not in cp1252
+
+    def test_safe_console(self):
+        out = cp1252()
+        with mock.patch("sys.stdout", out), mock.patch("sys.stderr", cp1252()):
+            changed_paths.safe_console()
+            print(self.OMEGA)
+        self.assertEqual(written(out), "src/game/\\u03a9nk.cpp\n")
+
+    def test_the_ratchet_names_the_file(self):
+        self.write(self.OMEGA, BARE)
+        self.commit()
+        out = cp1252()
+        with mock.patch("sys.argv", ["fakematch.py", "--ratchet", "--base", "base"]), mock.patch("sys.stdout", out):
+            rc = fakematch.main()
+        self.assertEqual(rc, 1)
+        self.assertIn("src/game/\\u03a9nk.cpp: barrier-no-comment 0 -> 1", written(out))
+
+    def test_the_strict_list_names_the_file(self):
+        self.write(self.OMEGA, BARE)
+        self.commit()
+        out = cp1252()
+        with mock.patch("sys.argv", ["fakematch.py", "--list", "--strict", "--base", "base"]), \
+                mock.patch("sys.stdout", out):
+            rc = fakematch.main()
+        self.assertEqual(rc, 1)
+        self.assertIn("src/game/\\u03a9nk.cpp:2  barrier-no-comment", written(out))
+
+
+class DeclCheckUnreadableBase(Repo):
+    def test_an_unreadable_base_fails_with_status_2(self):
+        out = io.StringIO()
+        with mock.patch("sys.argv", ["decl_check.py", "--strict", "--base", "no-such-ref"]), \
+                contextlib.redirect_stdout(out):
+            rc = decl_check.main()
+        self.assertEqual(rc, 2)
+        self.assertIn("FAIL decl_check: git ls-tree failed", out.getvalue())
+
+
+class FamilyReadSideFiles(Repo):
+    """check --base: every side file of text hashes at the base is kept, a non-ASCII name included."""
+    TEXT = "function,address,path,hash,note\nf,0x7100000000,src/reflection/F0.cpp," + "a" * 64 + ",\n"
+
+    def problems(self) -> list[str]:
+        g = lambda *a: progress._git(*a, root=self.root)  # noqa: E731
+        base = git(self.root, "rev-parse", "base")
+        return family_read.side_problems(self.root / "data" / "family_reads.csv", base, g)
+
+    def setUp(self):
+        super().setUp()
+        self.write("data/family_reads/Ünk-1.csv", self.TEXT)
+        self.commit()
+        git(self.root, "tag", "-f", "base")
+
+    def test_a_non_ascii_side_file_is_compared_with_the_base(self):
+        self.assertEqual(self.problems(), [])
+        self.write("data/family_reads/Ünk-1.csv", self.TEXT.replace("a" * 64, "b" * 64))
+        self.assertIn("data/family_reads/Ünk-1.csv: a side file of text hashes changed against the base; draw "
+                      "writes it once", self.problems())
+        (self.root / "data/family_reads/Ünk-1.csv").unlink()
+        self.assertEqual(self.problems(), ["data/family_reads/Ünk-1.csv: a side file of text hashes at the base is "
+                                           "gone"])
+
+    def test_a_control_character_in_a_side_file_name_is_a_problem(self):
+        self.stage_only("data/family_reads/a\nb.csv", self.TEXT)
+        git(self.root, "commit", "-q", "-m", "c")
+        git(self.root, "tag", "-f", "base")
+        self.assertIn("data/family_reads/a\\x0ab.csv: control character (a newline, say) in the file name",
+                      self.problems())
 
 
 if __name__ == "__main__":

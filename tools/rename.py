@@ -1095,6 +1095,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="verify the map, its application and its completeness")
     ap.add_argument("--list", action="store_true", help="print the map")
     args = ap.parse_args()
+    changed_paths.safe_console()
     if args.check:
         problems = check()
         for p in problems:

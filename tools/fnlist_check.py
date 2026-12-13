@@ -403,6 +403,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="with --base: the self-hosted check regenerates the list for this change, so a change to a "
                          "generator input may waive denominator changes (the policy job, this repository's PRs)")
     args = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):   # changed_paths.safe_console(), here so the check loads no more modules
+        try:
+            stream.reconfigure(errors="backslashreplace")   # a non-ASCII name on a cp1252 console never raises
+        except (AttributeError, ValueError, OSError):
+            pass
     if bool(args.base) == bool(args.version):
         ap.error("give --base or --version")
     if args.head and not args.base:

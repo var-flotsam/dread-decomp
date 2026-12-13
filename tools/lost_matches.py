@@ -99,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base", required=True, help="the base branch or commit, e.g. origin/main")
     ap.add_argument("--head", help="a commit to check instead of the working tree")
     args = ap.parse_args(argv)
+    changed_paths.safe_console()
 
     ok, bad = judge(statuses_at(args.base), statuses_at(args.head), demotions_at(args.base), demotions_at(args.head))
     for addr, name, now in ok:

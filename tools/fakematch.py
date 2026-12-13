@@ -677,7 +677,8 @@ def report_ratchet(base: str, total: Counter, files: list[tuple[str, Counter, Co
     only the totals."""
     if any(a[k] > b[k] for _, b, a in files for k in RATCHET_KINDS):
         for path, b, a in files:
-            print(f"{path}: " + ", ".join(f"{k} {b[k]} -> {a[k]}" for k in RATCHET_KINDS if a[k] != b[k]))
+            print(f"{changed_paths.shown(path)}: "
+                  + ", ".join(f"{k} {b[k]} -> {a[k]}" for k in RATCHET_KINDS if a[k] != b[k]))
     grew = [k for k in RATCHET_KINDS if total[k] > 0]
     change = ", ".join(f"{k} {total[k]:+d}" for k in RATCHET_KINDS)
     if grew:
@@ -1424,9 +1425,9 @@ def report_unset(found: list[tuple[str, int, str, bool]], failures: list[tuple[s
     """Print --unset's report; the exit status: 1 under `strict` on an unmarked read or a file that did not
     compile (every hand-written source compiles today, so one that does not is new, and its reads unknown)."""
     for path, line, text, original in found:
-        print(f"{path}:{line}  {text}" + ("  (unset in the original)" if original else ""))
+        print(f"{changed_paths.shown(path)}:{line}  {text}" + ("  (unset in the original)" if original else ""))
     for path, why in failures:
-        print(f"UNSET-NOT-COMPILED {path}: {why}")
+        print(f"UNSET-NOT-COMPILED {changed_paths.shown(path)}: {why}")
     bad = [r for r in found if not r[3]]
     print(f"{nfiles} files: {len(found)} reads of a variable that is not set, in "
           f"{len({r[0] for r in found})} files; {len(found) - len(bad)} marked as the original's own; "
@@ -1728,6 +1729,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, help="with --duplicates: at most this many blocks of each section")
     ap.add_argument("--json", action="store_true", help="with --duplicates: the blocks as JSON, best first")
     args = ap.parse_args()
+    changed_paths.safe_console()
 
     if args.ratchet:
         after = ratchet_files(None)
@@ -1786,7 +1788,8 @@ def main() -> int:
     if args.list:
         for h in hits:
             if args.kind in (None, h.kind):
-                print(f"{h.path}:{h.line}  {h.kind:18}  {h.function or '?'}" + (f"  (via {h.via})" if h.via else ""))
+                print(f"{changed_paths.shown(h.path)}:{h.line}  {h.kind:18}  {h.function or '?'}"
+                      + (f"  (via {h.via})" if h.via else ""))
         return 1 if args.strict and any(h.kind == "barrier-no-comment" for h in hits) else 0
 
     table = sizes()
