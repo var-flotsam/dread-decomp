@@ -621,6 +621,41 @@ class Fingerprint(Repo):
         self.assertTrue(finish.fingerprint(finish.Context(self.root, "T", base="origin/main", runner=self.runner,
                                                           py="PY"))["subs"])
 
+    def test_an_edit_in_the_second_its_index_entry_was_written_is_read(self):
+        """Git for Windows compares file times to the second: a same-size edit made in the second the index entry
+        was written matches the entry's stat, and only git's racy check (the entry is not older than the index file)
+        makes git read the file. The fingerprint's copy of the index keeps the real index's time, so the check sees
+        what it would see in the real index; a copy dated now trusted the stale entry (the s18 flake)."""
+        p = self.root / "src" / "game" / "A.cpp"
+        then = int(time.time()) - 100
+        os.utime(p, (then, then))
+        g(self.root, "update-index", "--refresh")   # the entry records `then`
+        self.w("src/game/A.cpp", "int z;\n")         # the same size as "int a;\n"
+        os.utime(p, (then, then))
+        index = Path(g(self.root, "rev-parse", "--git-path", "index").strip())
+        os.utime(index if index.is_absolute() else self.root / index, (then, then))   # written in the same second
+        self.assertIn(" M src/game/A.cpp", g(self.root, "status", "--porcelain"))   # git itself reads the file
+        tree = finish.fingerprint(finish.Context(self.root, "T", base="origin/main", runner=self.runner,
+                                                 py="PY"))["tree"]
+        self.assertEqual(g(self.root, "rev-parse", f"{tree}:src/game/A.cpp").strip(),
+                         g(self.root, "hash-object", "src/game/A.cpp").strip())
+
+    def test_a_submodule_edit_during_a_step_is_named(self):
+        sub = Path(tempfile.mkdtemp(prefix="fin1190sub_"))
+        self.addCleanup(rm_tree, sub)
+        g(sub, "init", "-q", "-b", "main")
+        (sub / "h.h").write_bytes(b"int h;\n")
+        g(sub, "add", "-A")
+        g(sub, "-c", "user.email=t@example.com", "-c", "user.name=x", "commit", "-qm", "s")
+        g(self.root, "-c", "protocol.file.allow=always", "submodule", "add", "-q", str(sub), "lib/nnsdk")
+        g(self.root, "commit", "-qm", "sub")
+        self.full_pass()
+        self.answers["check"] = lambda cmd: (self.w("lib/nnsdk/h.h", "int edited;\n"), PASSING["check"])[1]
+        code, out = self.finish(start=11)
+        self.assertEqual(code, 2, out)
+        self.assertIn("the tree changed while step 11 ran", out)
+        self.assertIn("lib/nnsdk/h.h (in the submodule lib/nnsdk)", out)
+
     def test_the_real_index_is_never_touched(self):
         self.w("src/game/A.cpp", "int a2;\n")
         g(self.root, "add", "src/game/A.cpp")
