@@ -68,7 +68,19 @@ what it runs, it runs under them.
 
 Which instructions then never run (cut_instructions()): those the function's entry reaches through the graph, but
 not once every recorded and proved outcome is taken out of it. equiv_test.coverage_verdict does not require them.
-An instruction the graph does not reach at all (a landing pad) is still required, as before.
+An instruction the graph does not reach at all (a landing pad) is still required, as before. For a function this
+graph refuses (a jump table) the second prover's graph is used, which follows Clang's jump tables and refuses a
+block it does not reach.
+
+Two provers (owner, 2026-12-13: #1233 folded in "as prover 2"). The one above is the first. The second,
+tools/dread/branch_ranges.py, runs forward from the function's entry over value ranges and known bits, through loops
+and Clang's jump tables (read from the original's image: default_tables()), and decides a branch that every path
+from the entry decides. They are independent: a row is proved when the prover its `argument` names proves it, and
+every reader runs that prover alone (row_problems): `ranges` names the second; any other argument (the forms of
+ARGUMENTS but `ranges`, joined by "+") names the first, which must still use exactly those forms. Re-running only
+the recorded prover keeps a reader's work one proof per row and its answer the one `add` saw; when that prover stops
+proving a row that the other proves, `add` records it again (a new row, so the verdicts that rest on it are judged
+again). `add` tries the first prover, then the second, so a row the first proves reads as it always has.
 """
 
 from __future__ import annotations
@@ -82,7 +94,9 @@ ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "data" / "unflippable_branches.csv"
 FIELDS = ["function", "branch", "never", "argument", "digest"]
 NEVER = ("taken", "not taken")
-ARGUMENTS = ("bit", "contradiction", "flags", "value")
+ARGUMENTS = ("bit", "contradiction", "flags", "value")   # the first prover's forms
+RANGES = "ranges"       # the argument of a row the second prover proved (tools/dread/branch_ranges.py), alone
+VERSION = "2.1.0"       # the original whose image default_tables() reads jump tables from (tools/unflippable.py sets it)
 DIGEST = "o1"           # the digest's format: sha256 of the function's address, size and the original's bytes
 MAX_PATHS = 512         # path suffixes one proof takes, at most (its cost: each is run once, forward)
 MAX_BLOCKS = 32         # blocks one suffix holds, at most (a loop is not unrolled past it)
@@ -147,26 +161,77 @@ def write_table(rows: list[Row], path: Path = TABLE) -> None:
             w.writerow([f"{r.function:#x}", f"{r.branch:#x}", r.never, r.argument, r.digest])
 
 
-def row_problems(row: Row, code: bytes | None) -> list[str]:
+def row_problems(row: Row, code: bytes | None, tables=None) -> list[str]:
     """Why a row counts for nothing (empty when it counts): a malformed field, no code for the function, a digest
-    that is not this code's, a branch that is not a conditional branch of it, or a proof that fails or uses
-    another argument than the row records. `code` is the original's bytes for row.function (None: not found)."""
+    that is not this code's, a branch that is not a conditional branch of it, or a proof by the prover the row
+    names (its argument: RANGES the second, else the first) that fails or, the first, uses another argument than
+    the row records. `code` is the original's bytes for row.function (None: not found); `tables` reads jump
+    tables for the second prover (default_tables when None)."""
     where = f"{row.function:#x} {row.branch:#x} {row.never}"
     if row.never not in NEVER:
         return [f"{where}: `never` must be one of {', '.join(NEVER)}"]
-    if not row.argument or any(p not in ARGUMENTS for p in row.argument.split("+")):
-        return [f"{where}: `argument` must be one or more of {', '.join(ARGUMENTS)}, joined by +"]
+    if row.argument != RANGES and (not row.argument or any(p not in ARGUMENTS for p in row.argument.split("+"))):
+        return [f"{where}: `argument` must be {RANGES}, or one or more of {', '.join(ARGUMENTS)} joined by +"]
     if code is None:
         return [f"{where}: no function at {row.function:#x} in the original"]
     if row.digest != code_digest(code, row.function):
         return [f"{where}: stale: the digest is not the original's code at {row.function:#x} ({len(code)} bytes)"]
     try:
+        if row.argument == RANGES:
+            prove_ranges(code, row.function, row.branch, row.taken, tables)
+            return []
         p = prove(code, row.function, row.branch, row.taken)
     except Refused as e:
         return [f"{where}: not proved: {e}"]
     if p.argument != row.argument:
         return [f"{where}: the proof uses {p.argument}, the row says {row.argument}"]
     return []
+
+
+# --- the second prover (tools/dread/branch_ranges.py) -------------------------------------------------------
+
+_af = None
+_ranges: dict[tuple, object] = {}
+
+
+def default_tables(ins: list, i: int):
+    """The targets of the jump table dispatched by the br at ins[i], read from the image of the original VERSION
+    (tools/abi_facts.py AbiFacts.table_targets, strict: the count from its own bounds check, every table of the
+    function agreeing); None when it cannot be read. Loads the original on first use only."""
+    global _af
+    if _af is None:
+        import abi_facts
+        import asmdiff
+        _af = abi_facts.AbiFacts(asmdiff.Original(VERSION), rows={})
+    return _af.table_targets(ins, i, strict=True)
+
+
+def ranges_decided(code: bytes, base: int, tables=None) -> dict[int, str]:
+    """{branch address: the outcome no input takes ("taken" or "not taken")} by the second prover for the
+    function at `base`, analysed once per code and table reader. Raises Refused (why the function is refused)."""
+    from dread import branch_ranges
+    tables = tables or default_tables
+    key = (base, code_digest(code, base), tables)
+    got = _ranges.get(key)
+    if got is None:
+        try:
+            got = branch_ranges.analyse(code, base, tables).decided
+        except branch_ranges.Refused as e:
+            got = f"{RANGES}: refused: {e}"
+        _ranges[key] = got
+    if isinstance(got, str):
+        raise Refused(got)
+    return got
+
+
+def prove_ranges(code: bytes, base: int, branch: int, taken: bool, tables=None) -> Proof:
+    """The second prover's proof that the conditional branch at `branch` never has the outcome `taken` (as prove());
+    raises Refused, saying why, when it does not show it."""
+    decided = ranges_decided(code, base, tables)
+    word = NEVER[0] if taken else NEVER[1]
+    if decided.get(branch) != word:
+        raise Refused(f"{RANGES}: {branch:#x} is not shown never {word}")
+    return Proof(RANGES, 0)
 
 
 @dataclass(frozen=True)
@@ -204,24 +269,32 @@ def rows_key(rows: list[Row]) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:8]
 
 
-def exempt(address: int, code: bytes, rows: list[Row] | None = None) -> Exemption:
+def exempt(address: int, code: bytes, rows: list[Row] | None = None, tables=None) -> Exemption:
     """The outcomes and instructions of the original function at `address` (its bytes: `code`) that coverage need
     not show: those of its rows (data/unflippable_branches.csv unless `rows` is given) whose digest is this code's
-    and whose proof holds on it now, and the instructions only those outcomes lead to (cut_instructions). Each
-    proof is run here, not read from the table. Empty for a function with no such row."""
+    and whose proof holds on it now, and the instructions only those outcomes lead to (cut_instructions; the
+    second prover's graph when the first's refuses the function). Each proof is run here, not read from the table.
+    Empty for a function with no such row. `tables`: as row_problems."""
     if rows is None:
         rows = rows_by_function().get(address, [])
     if not rows:
         return Exemption()
-    ck = (address, code_digest(code, address), tuple(sorted((r.branch, r.never, r.argument, r.digest) for r in rows)))
+    ck = (address, code_digest(code, address), tuple(sorted((r.branch, r.never, r.argument, r.digest) for r in rows)),
+          tables)
     got = _cache.get(ck)
     if got is None:
-        good = [r for r in rows if r.function == address and not row_problems(r, code)]
+        good = [r for r in rows if r.function == address and not row_problems(r, code, tables)]
         outcomes = frozenset((r.branch, r.taken) for r in good)
-        try:
-            cut = cut_instructions(code, address, outcomes) if outcomes else frozenset()
-        except Refused:
-            cut = frozenset()
+        cut = frozenset()
+        if outcomes:
+            try:
+                cut = cut_instructions(code, address, outcomes)
+            except Refused:
+                from dread import branch_ranges
+                try:
+                    cut = branch_ranges.cut_instructions(code, address, outcomes, tables or default_tables)
+                except branch_ranges.Refused:
+                    cut = frozenset()
         got = _cache[ck] = Exemption(outcomes, cut, rows_key(good) if good else "")
     return got
 
@@ -823,4 +896,28 @@ def candidates(code: bytes, base: int) -> list[tuple[int, bool, Proof | str]]:
                 out.append((base + 4 * k, taken, prove(code, base, base + 4 * k, taken)))
             except Refused as e:
                 out.append((base + 4 * k, taken, str(e)))
+    return out
+
+
+def survey(code: bytes, base: int, tables=None) -> list[tuple[int, bool, Proof | str, Proof | str]]:
+    """Every conditional branch of the function (b.<cc>, cbz, cbnz, tbz, tbnz, in address order) and outcome, with
+    each prover's proof or why there is none: (branch address, taken, first prover's, second prover's). A survey
+    (tools/unflippable.py prove), never a source of rows by itself."""
+    import capstone
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    branches = []
+    for off in range(0, len(code) - len(code) % 4, 4):
+        got = list(cs.disasm_lite(code[off:off + 4], base + off))
+        if got and (got[0][2].startswith("b.") or got[0][2] in ("cbz", "cbnz", "tbz", "tbnz")):
+            branches.append(base + off)
+    out = []
+    for b in branches:
+        for taken in (True, False):
+            got = []
+            for p in (prove, lambda *a: prove_ranges(*a, tables)):
+                try:
+                    got.append(p(code, base, b, taken))
+                except Refused as e:
+                    got.append(str(e))
+            out.append((b, taken, got[0], got[1]))
     return out

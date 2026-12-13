@@ -5052,6 +5052,8 @@ def main() -> int:
                          "under the previous rules it leaves current (carried()); with --write, write them to "
                          "data/equivalence_kept.csv. Needs the game files")
     args = ap.parse_args()
+    from dread import unflippable
+    unflippable.VERSION = args.version   # (the image the second prover of the table reads jump tables from)
     if args.prove_only and args.write:
         ap.error("--prove-only writes nothing and decides nothing: not with --write")
     if args.unjudged and not args.minor:

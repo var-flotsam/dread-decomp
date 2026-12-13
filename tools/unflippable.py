@@ -6,10 +6,15 @@ ways over the inputs compared. An outcome that no input can take counts as cover
 that it cannot happen (owner, 2026-12-12), one branch at a time: a row of the table, proved again by every reader
 (tools/dread/unflippable.py has the proof's rules and what it assumes). Needs the dump (orig/<version>).
 
-  prove ADDR [ADDR ...]      every conditional branch of each original function, both outcomes: which the proof
-                             shows never happen (a survey; writes nothing)
+  prove ADDR [ADDR ...]      every conditional branch of each original function, both outcomes: which each of the
+                             two provers shows never happen (a survey; writes nothing; --all: with why not)
   add ADDR BRANCH OUTCOME    prove that the branch at BRANCH of the function at ADDR never has OUTCOME ("taken"
-                             or "not-taken") and record the row; refused, writing nothing, when the proof fails
+                             or "not-taken") and record the row, with the first prover's argument when it proves
+                             it, else `ranges` when the second does; refused, writing nothing, when neither does
+
+Two provers (tools/dread/unflippable.py, "Two provers"): the first follows the paths to the branch backwards; the
+second (tools/dread/branch_ranges.py, from #1233) runs forward from the entry over value ranges, through loops and
+jump tables. A row's `argument` names the one that proved it, and every reader runs that one.
   --check                    every row: well formed, its digest the original's code, its proof holding with the
                              argument it records; and every verdict of data/equivalence.csv that notes it rests on
                              rows ("unflippable <key>" in its detail) still rests on exactly those (the check job)
@@ -100,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("branch")
     a.add_argument("outcome", choices=["taken", "not-taken"])
     args = ap.parse_args(argv)
+    uf.VERSION = args.version   # (the image the second prover reads jump tables from)
     orig = original(args.version)
     if args.check:
         try:
@@ -119,12 +125,21 @@ def main(argv: list[str] | None = None) -> int:
             if code is None:
                 print(f"{fa:#x}: no such function in the original")
                 continue
-            for b, taken, got in uf.candidates(code, fa):
+            for b, taken, first, second in uf.survey(code, fa):
                 word = "taken" if taken else "not-taken"
-                if isinstance(got, uf.Proof):
-                    print(f"{fa:#x} {b:#x} never {word}: proved ({got.argument}; {got.paths} paths)")
+                said = []
+                if isinstance(first, uf.Proof):
+                    said.append(f"first proves it ({first.argument}; {first.paths} paths)")
                 elif args.all:
-                    print(f"{fa:#x} {b:#x} {word}: {got}")
+                    said.append(f"first: {first}")
+                if isinstance(second, uf.Proof):
+                    said.append(f"second proves it ({uf.RANGES})")
+                elif args.all:
+                    said.append(f"second: {second}")
+                if isinstance(first, uf.Proof) or isinstance(second, uf.Proof):
+                    print(f"{fa:#x} {b:#x} never {word}: " + "; ".join(said))
+                elif args.all:
+                    print(f"{fa:#x} {b:#x} {word}: " + "; ".join(said))
         return 0
     if args.cmd == "add":
         fa, b = int(args.function, 16), int(args.branch, 16)
@@ -136,12 +151,16 @@ def main(argv: list[str] | None = None) -> int:
         try:
             proof = uf.prove(code, fa, b, taken)
         except uf.Refused as e:
-            print(f"not recorded: {e}")
-            return 1
+            try:
+                proof = uf.prove_ranges(code, fa, b, taken)
+            except uf.Refused as e2:
+                print(f"not recorded: first prover: {e}; second prover: {e2}")
+                return 1
         rows = [r for r in uf.read_table() if (r.function, r.branch, r.never) != (fa, b, uf.NEVER[not taken])]
         rows.append(uf.Row(fa, b, uf.NEVER[not taken], proof.argument, uf.code_digest(code, fa)))
         uf.write_table(rows)
-        print(f"recorded: {fa:#x} {b:#x} never {uf.NEVER[not taken]} ({proof.argument}; {proof.paths} paths)")
+        how = proof.argument if proof.argument == uf.RANGES else f"{proof.argument}; {proof.paths} paths"
+        print(f"recorded: {fa:#x} {b:#x} never {uf.NEVER[not taken]} ({how})")
         return 0
     ap.print_help()
     return 2
