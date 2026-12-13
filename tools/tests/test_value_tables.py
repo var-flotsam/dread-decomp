@@ -190,6 +190,12 @@ class Decode(unittest.TestCase):
         self.assertEqual(self.table(words).count, 3)
         words[8], words[7] = 0xB8687920, 0x2A0803E8        # lsl again, after mov w8, w8 (zero-extends)
         self.assertEqual(self.table(words).count, 3)
+        words[7] = 0xD3403D08                             # ubfx x8, x8, #0, #16 (the low 16 bits)
+        self.assertEqual(self.table(words).count, 3)
+        words[7] = 0xD340FD08                             # ubfx x8, x8, #0, #64: all of it, no bound
+        self.assertIsNone(self.table(words))
+        words[7] = 0xD3441D08                             # ubfx x8, x8, #4, #4: not from bit 0
+        self.assertIsNone(self.table(words))
         words[7], words[3] = NOP, 0xF100091F               # a 64-bit compare bounds all of it
         self.assertEqual(self.table(words).count, 3)
 
@@ -386,7 +392,10 @@ class Compiled(unittest.TestCase):
     def test_a_private_table_decodes_and_checks(self):
         fn, res, page_off, lo_off = self.decode("fn_7100000100")
         table = asmdiff.value_table(res, fn.code, page_off, lo_off)
-        self.assertIsNotNone(table)
+        # (this test's own switch, compiled here: its words name what the decoder did not take, never game code)
+        self.assertIsNotNone(table, f"page at {page_off}, low half at {lo_off}: "
+                             + " ".join(f"{w:08x}" for w in struct.unpack(f"<{len(fn.code) // 4}I", fn.code))
+                             + f"; rodata {[(d.via, len(d.data), d.users, bool(d.relocs)) for d in fn.rodata]}")
         self.assertEqual((table.width, table.count, table.data), (4, 3, VALUES))
         words = [struct.unpack_from("<I", fn.code, o)[0] for o in range(0, len(fn.code), 4)]
         original = ModuleOriginal.__new__(ModuleOriginal)
@@ -404,10 +413,13 @@ class Compiled(unittest.TestCase):
         self.assertEqual((rep.checked["valuetable"], rep.unchecked["section"], rep.mismatches), (1, 0, []))
 
     def test_identical_tables_merged_into_one_are_shared(self):
+        addends = set()
         for symbol in ("fn_7100000200", "fn_7100000300"):
             fn, res, page_off, lo_off = self.decode(symbol)
+            addends.add(fn.relocs[page_off].addend)
             self.assertEqual([d.users for d in fn.rodata], [2], symbol)
             self.assertIsNone(asmdiff.value_table(res, fn.code, page_off, lo_off))
+        self.assertEqual(len(addends), 1)   # one table, at one place in .rodata
 
 
 if __name__ == "__main__":
