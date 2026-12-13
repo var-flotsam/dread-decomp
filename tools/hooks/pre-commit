@@ -6,38 +6,25 @@
 max_bytes=1048576
 fail=0
 
-# Staged added/copied/modified/renamed/type-changed paths, NUL-separated (`-z`: git never quotes or escapes a name
-# then, so a non-ASCII `orig/...` or `.nso` name is itself and matches the patterns below). A shell cannot read a
-# NUL, so the list goes through a temporary file: it is turned into lines for the checks, and any name that does
-# not survive as exactly one line of printable characters (a newline, a tab, an escape...) is refused, since no
-# project file needs one.
-list=$(mktemp "${TMPDIR:-/tmp}/pre-commit.XXXXXX") || exit 1
-trap 'rm -f "$list"' EXIT
-if ! git -c core.quotePath=false diff --cached --name-only -z --diff-filter=ACMRT >"$list"; then
-    echo "pre-commit: cannot list the staged files" >&2
-    exit 1
-fi
-records=$(tr -cd '\0' <"$list" | wc -c | tr -d ' ')
-lines=$(tr '\0' '\n' <"$list" | wc -l | tr -d ' ')
-if [ "$records" -ne "$lines" ]; then
-    echo "pre-commit: refusing a staged file name with a newline in it" >&2
-    fail=1
-fi
-if tr '\0' '\n' <"$list" | LC_ALL=C grep -q '[[:cntrl:]]'; then
-    echo "pre-commit: refusing a staged file name with a control character in it" >&2
-    fail=1
-fi
-
-tr '\0' '\n' <"$list" |
+# Staged added/copied/modified/renamed paths, one per line (`read -d` isn't POSIX, and dash, the
+# Linux /bin/sh, rejects it). Git still quotes names containing newlines or control characters;
+# those are refused below rather than checked under a mangled name.
+git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR |
 {
     while IFS= read -r path; do
-        lowerpath=$(printf '%s' "$path" | tr '[:upper:]' '[:lower:]')
-        case "$lowerpath" in
+        case "$path" in
+            \"*)
+                echo "pre-commit: refusing $path (unusual characters in the file name)" >&2
+                fail=1
+                continue ;;
+        esac
+        case "$path" in
             orig/*|build/*)
                 echo "pre-commit: refusing '$path' (orig/ and build/ are local-only)" >&2
                 fail=1 ;;
         esac
-        case "$lowerpath" in
+        lower=$(printf '%s' "$path" | tr '[:upper:]' '[:lower:]')
+        case "$lower" in
             *.nso|*.nro|*.nca|*.nsp|*.xci|*.nsz|*.xcz|*.keys|*.elf)
                 echo "pre-commit: refusing '$path' (console binary or key file)" >&2
                 fail=1 ;;
@@ -50,5 +37,3 @@ tr '\0' '\n' <"$list" |
     done
     exit $fail
 }
-status=$?
-exit $status

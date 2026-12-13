@@ -239,7 +239,7 @@ def added_blobs(cwd: Path, include: list[str], exclude: list[str], all_remotes: 
     include = [i for i in include if is_commit(cwd, i)]   # (check_blobs refuses the others: nothing to diff)
     if not include:
         return []
-    scope =[*include, "--not", *exclude] + (["--remotes"] if all_remotes else [])
+    scope = [*include, "--not", *exclude] + (["--remotes"] if all_remotes else [])
     # Not `rev-list --objects`: it prints `<sha> <path>` with the path raw, so a newline in a name splits it, and it
     # lists a blob once, under one name, so a forbidden name for content some other name already carries went
     # unchecked. Each new commit's own changes are listed instead (`diff-tree -z`: a name is never quoted or split),
@@ -344,7 +344,7 @@ def check_tree(cwd: Path, tree: str, against: str) -> int:
     bad = blob_problems(cwd, blobs)
     for path, sha, p in bad:   # a path the console cannot encode is shown escaped, not lost to an encoding error
         print(shown(f"policy: {path} (blob {sha[:12]}): {p}"))
-    split =verifier_split(against, names)
+    split = verifier_split(against, names)
     print(f"policy: {len(blobs)} files of tree {tree[:12]} changed since {against} checked, {len(bad) + split} problems")
     return 1 if bad or split else 0
 
