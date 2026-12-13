@@ -47,12 +47,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "batch" / "lean"))
+sys.path.insert(0, str(ROOT / "tools"))
+import changed_paths  # noqa: E402  (NUL-separated, unquoted path lists; standard library only)
 import verifiers  # noqa: E402  (tools/batch/lean; standard library only)
+from equiv_audit import git_ok  # noqa: E402
 
 MAX_BYTES = 1024 * 1024
 LOCAL_DIRS = ("orig/", "build/")
 FORBIDDEN_EXT = {".nso", ".nro", ".nca", ".nsp", ".xci", ".nsz", ".xcz", ".keys", ".elf", ".bin",
                  ".pak", ".bmsad", ".bmscc", ".bcmdl", ".bctex", ".gpr"}
+# No project file needs a control character in its name; one hides a path from line-based tools.
+CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 INSN = (r"(?:ldr[bhs]?|ldur[bhs]?|ldp|ldar[bh]?|ldaxr|ldxr|str[bh]?|stur[bh]?|stp|stlr[bh]?|stxr|adrp?|adds?|subs?|"
         r"mov[kzn]?|mvn|bl|blr|br|b(?:\.[a-z]{2})?|cbz|cbnz|tbz|tbnz|cmp|cmn|tst|csel|cset|cinc|fmov|fadd|fsub|"
         r"fmul|fdiv|fcmp|fcvt\w*|scvtf|ucvtf|ands?|orr|eor|lsl|lsr|asr|ubfx|sbfx|ubfiz|bfi|bfxil|sxt[bhw]|uxt[bh]|"
@@ -86,19 +91,29 @@ EMAIL_ALLOWED: set[str] = {"LICENSE"}
 
 
 def tracked(base: str | None) -> list[str]:
+    """The paths to check, exactly as git stores them: NUL-separated plumbing output (`-z`), never the quoted form
+    (`"orig/\\303\\234.nso"`) that `git ls-files` and `git diff --name-only` print for a non-ASCII or control
+    character, which matches no `orig/` or extension pattern."""
     if base:
-        out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=ACMR", f"{base}...HEAD"],
-                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        mb = git_ok(ROOT, "merge-base", base, "HEAD").strip()
+        out = git_ok(ROOT, "diff-tree", "-r", "-z", "--no-renames", "--name-only", "--diff-filter=ACMR",
+                     "--ignore-submodules=none", mb, "HEAD")
     else:
-        out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    return [line for line in out.splitlines() if line]
+        out = git_ok(ROOT, "ls-files", "-z")
+    return [p for p in out.split("\0") if p]
 
 
 def changed_since(base: str) -> list[str]:
-    """Every path changed since `base` (deletions included, renames as a deletion and an addition)."""
-    out = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{base}...HEAD"],
-                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    return [line for line in out.splitlines() if line]
+    """Every path changed since `base` (deletions included, renames as a deletion and an addition), unquoted."""
+    return changed_paths.changed(ROOT, f"{base}...HEAD")
+
+
+def shown(path: str) -> str:
+    """`path` for a message: control characters escaped and anything the console cannot encode backslash-escaped,
+    so a hostile name neither breaks the line nor raises."""
+    text = "".join(f"\\x{ord(c):02x}" if ord(c) < 0x20 or ord(c) == 0x7F else c for c in path)
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    return text.encode(encoding, "backslashreplace").decode(encoding)
 
 
 VERIFIER_CHANGE = re.compile(r"^Verifier-Change:[ \t]*(.*?)[ \t]*$", re.M)
@@ -147,7 +162,9 @@ def verifier_split(base: str, changed: list[str] | None = None) -> int:
 
 def path_problems(path: str) -> list[str]:
     out = []
-    if path.startswith(LOCAL_DIRS):
+    if CONTROL.search(path):
+        out.append("control character (a newline, say) in the file name")
+    if path.lower().startswith(LOCAL_DIRS):
         out.append("orig/ and build/ are local-only")
     if Path(path).suffix.lower() in FORBIDDEN_EXT:
         out.append("console binary, container or key file type")
@@ -197,20 +214,37 @@ def exists(cwd: Path, sha: str) -> bool:
 
 
 def added_blobs(cwd: Path, include: list[str], exclude: list[str], all_remotes: bool = False) -> list[tuple[str, str]]:
-    """[(blob sha, path)]: every blob reachable from `include` and not from `exclude` (nor, with all_remotes, from
-    any remote-tracking ref), each once, under the first path git lists it at."""
+    """[(blob sha, path)]: every blob the commits reachable from `include` and not from `exclude` (nor, with
+    all_remotes, from any remote-tracking ref) add or change, at each path they do."""
     if not include:
         return []
-    args = ["rev-list", "--objects", *include, "--not", *exclude] + (["--remotes"] if all_remotes else [])
-    listed = []
-    for line in _git(cwd, *args).decode("utf-8", "replace").splitlines():
-        sha, _, path = line.partition(" ")
-        if path:   # commits have no path; trees and blobs do (the root tree's is empty)
+    scope = [*include, "--not", *exclude] + (["--remotes"] if all_remotes else [])
+    # Not `rev-list --objects`: it prints `<sha> <path>` with the path raw, so a newline in a name splits it, and it
+    # lists a blob once, under one name, so a forbidden name for content some other name already carries went
+    # unchecked. Each new commit's own changes are listed instead (`diff-tree -z`: a name is never quoted or split),
+    # one (blob, path) entry per path a commit adds or changes.
+    commits = _git(cwd, "rev-list", *scope).decode().split()
+    listed: list[tuple[str, str]] = []
+    if not commits:
+        return listed
+    seen: set[tuple[str, str]] = set()
+    # -m: a merge is diffed against each parent, so a conflict resolution's blob is listed too.
+    raw = _git(cwd, "-c", "core.quotePath=false", "diff-tree", "--stdin", "-r", "-z", "-m", "--root", "--no-renames",
+               "--no-commit-id", "--ignore-submodules=none",
+               stdin="".join(c + "\n" for c in commits).encode()).decode("utf-8", "surrogateescape")
+    fields = raw.split("\0")
+    i = 0
+    while i + 1 < len(fields):
+        if not fields[i].startswith(":"):   # (no other kind of field is expected)
+            i += 1
+            continue
+        _, new_mode, _, sha, _ = fields[i].split()[:5]
+        path = fields[i + 1]
+        i += 2
+        if new_mode != "160000" and sha.strip("0") and (sha, path) not in seen:   # not a submodule, not a deletion
+            seen.add((sha, path))
             listed.append((sha, path))
-    if not listed:
-        return []
-    kinds = _git(cwd, "cat-file", "--batch-check=%(objecttype)", stdin="".join(s + "\n" for s, _ in listed).encode())
-    return [sp for sp, kind in zip(listed, kinds.decode().split()) if kind == "blob"]
+    return listed
 
 
 def blob_problems(cwd: Path, blobs: list[tuple[str, str]]) -> list[tuple[str, str, str]]:
@@ -254,7 +288,7 @@ def check_blobs(cwd: Path, include: list[str], exclude: list[str], all_remotes: 
     blobs = added_blobs(cwd, include, exclude, all_remotes)
     bad = blob_problems(cwd, blobs)
     for path, sha, p in bad:
-        print(f"policy: {path} (blob {sha[:12]}): {p}")
+        print(f"policy: {shown(path)} (blob {sha[:12]}): {p}")
     print(f"policy: {len(blobs)} blobs {what} checked, {len(bad)} problems")
     return 1 if bad else 0
 
@@ -264,20 +298,19 @@ def check_tree(cwd: Path, tree: str, against: str) -> int:
     added or changed since the merge base of `against` and HEAD, read from the tree, not the worktree: the path,
     size and content rules, and the verifier/content rule on every path the tree changes."""
     since = _git(cwd, "merge-base", against, "HEAD").decode().strip()
-    names = [p for p in _git(cwd, "diff", "--name-only", "--no-renames", "-z", since, tree).decode("utf-8").split("\0")
-             if p]
+    names = [p for p in _git(cwd, "diff", "--name-only", "--no-renames", "-z", since, tree)
+             .decode("utf-8", "surrogateescape").split("\0") if p]
     kept = set(_git(cwd, "diff", "--name-only", "--no-renames", "--diff-filter=ACMRT", "-z", since, tree)
-               .decode("utf-8").split("\0"))
+               .decode("utf-8", "surrogateescape").split("\0"))
     listed = {}
-    for entry in _git(cwd, "ls-tree", "-r", "-z", tree).decode("utf-8").split("\0"):
+    for entry in _git(cwd, "ls-tree", "-r", "-z", tree).decode("utf-8", "surrogateescape").split("\0"):
         meta, _, path = entry.partition("\t")
         if path and path in kept and meta.split()[1] == "blob":
             listed[path] = meta.split()[2]
     blobs = [(sha, path) for path, sha in listed.items()]
     bad = blob_problems(cwd, blobs)
-    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
     for path, sha, p in bad:   # a path the console cannot encode is shown escaped, not lost to an encoding error
-        print(f"policy: {path} (blob {sha[:12]}): {p}".encode(encoding, "backslashreplace").decode(encoding))
+        print(f"policy: {shown(path)} (blob {sha[:12]}): {p}")
     split = verifier_split(against, names)
     print(f"policy: {len(blobs)} files of tree {tree[:12]} changed since {against} checked, {len(bad) + split} problems")
     return 1 if bad or split else 0
@@ -307,7 +340,7 @@ def main() -> int:
     files = tracked(args.base)
     for path in files:
         for p in problems(path):
-            print(f"policy: {path}: {p}")
+            print(f"policy: {shown(path)}: {p}")
             bad += 1
     if args.base:
         bad += verifier_split(args.base)
