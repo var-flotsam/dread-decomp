@@ -237,7 +237,8 @@ class History(Repo):
         return rc, buf.getvalue()
 
     def test_a_problem_line_is_printed_on_a_cp1252_console(self):
-        self.stage(["docs/n.txt"], data=("mail 日本" + "@" + "gmx.de\n").encode()   # (assembled: this file must not hold an address))
+        # (the address is assembled: this file must not hold one)
+        self.stage(["docs/n.txt"], data=("mail 日本" + "@" + "gmx.de\n").encode())
         git(self.repo, "commit", "-q", "-m", "c")
         raw = io.BytesIO()
         stream = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
