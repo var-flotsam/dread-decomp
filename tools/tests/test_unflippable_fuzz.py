@@ -19,6 +19,9 @@ Some functions are made to be refused (MODES): a block nothing reaches; a refere
 it, a br whose target an adr outside the body and an add put inside it, a case block reached only through its
 table passing an address in the body to a callee: the review of #1235's two findings); and some are analysed with
 too few passes to settle. The second prover must refuse each of the first kinds, the first prover the references.
+The mode "pad" adds a block nothing reaches that jumps back into the function (a landing pad), mostly into a
+loop, and half the runs of such a function start there, with any registers: what holds only on the way in from
+the entry must not be proved.
 
 Some functions hold a loop made to carry a fact (LOOPS): a test of a register before the loop, a body that may
 write the register, store over the field it was loaded from, call out or compare (or none of these), and a test
@@ -49,7 +52,7 @@ DATA = [0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 255, 256, 0xFFFF, 0x7FFFFFFF, 0x80000
 IMMS = [0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 255]
 REGS = [0, 1, 2, 19]     # the values tested (x19 is kept across calls)
 MEMBASE = 20             # the base register of loads and stores (callee-saved, never written here)
-MODES = ["plain"] * 14 + ["dead", "bl_in", "br_adr", "case_pass"]
+MODES = ["plain"] * 14 + ["dead", "bl_in", "br_adr", "case_pass", "pad", "pad"]
 SHORT = 0.08             # the share of functions the second prover analyses with too few passes to settle
 LOOPS = 0.06             # the share of a function's items that are a loop testing again what it tested before
 
@@ -175,7 +178,7 @@ class Fault(Exception):
     pass
 
 
-def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
+def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random, start: int = 0):
     """The outcomes ((branch address, taken)) of one run of the function, by the instruction set's rules."""
     regs = list(regs)
     out = set()
@@ -225,7 +228,7 @@ def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
         nzcv = rnd.getrandbits(4)
         seed, stored = rnd.getrandbits(32), {}   # (the callee may write any memory)
 
-    pc = A
+    pc = at[start]
     try:
         for _ in range(STEPS):
             if pc not in index:
@@ -417,7 +420,8 @@ def generate(rnd: random.Random, mode: str = "plain"):
     table = bytearray()
     want = rnd.randint(1, 2) if mode == "case_pass" else (rnd.choice((1, 1, 2)) if rnd.random() < 0.3 else 0)
     at_switch = set(rnd.sample(range(n), min(want, n)))
-    special = rnd.randrange(n)  # (where a reference into the body goes)
+    special = rnd.randrange(n)  # (where a reference into the body goes; in the mode "pad", a loop)
+    looped: list[int] = []      # (the spec indexes of the loops: where a pad mostly jumps)
 
     def reg():
         return rnd.choice(REGS)
@@ -461,8 +465,10 @@ def generate(rnd: random.Random, mode: str = "plain"):
             specs.append(("ret",))
             switches.append((first + 2, first + 5, first + 8, cases, base, address))
             continue
-        if rnd.random() < LOOPS:
-            specs += loop(rnd, len(specs))
+        if rnd.random() < LOOPS or mode == "pad" and i == special and not looped:
+            first = len(specs)
+            specs += loop(rnd, first)
+            looped += range(first, len(specs))
             continue
         roll = rnd.random()
         if roll < 0.18:
@@ -580,6 +586,9 @@ def generate(rnd: random.Random, mode: str = "plain"):
         out[k] = ("cbz", 64, reg(), to) if rnd.random() < 0.5 else ("bcc", rnd.choice(COND), to)
     if mode == "dead":
         out += [("movz", 64, 0, 1), ("ret",)]
+    if mode == "pad":   # (a landing pad: mov x9, #0; b <into the function>, mostly into a loop)
+        into = [k for k in looped if k not in inside] if rnd.random() < 0.8 else []
+        out += [("movz", 64, 9, 0), ("b", rnd.choice(into or targets_ok))]
     return out, bytes(table)
 
 
@@ -703,9 +712,10 @@ def fuzz(functions: int, seed: int) -> dict:
             stats["not refused"].append((mode, "first", specs))
         if not proved:
             continue
-        for _ in range(INPUTS):
+        for j in range(INPUTS):
             regs, nzcv = inputs(rnd)
-            for outcome in run(specs, at, table, regs, nzcv, rnd) & proved.keys():
+            start = len(specs) - 2 if mode == "pad" and j % 2 else 0   # (half the runs from the pad)
+            for outcome in run(specs, at, table, regs, nzcv, rnd, start) & proved.keys():
                 stats["violations"].append((specs, outcome, proved[outcome], regs, nzcv))
     return stats
 

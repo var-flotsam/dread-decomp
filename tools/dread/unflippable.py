@@ -35,8 +35,9 @@ The proof (prove()), on the original's code alone, nothing sampled:
              MAX_BLOCKS blocks (a loop), or when more than MAX_PATHS suffixes were taken.
   loops      only when the proof above fails, it is tried once more with loops summed up (the argument then
              names `loop`, so a row says which way it was proved and every reader takes the same way): a back
-             edge into a block H is an edge from a block H dominates (every way from the entry to it passes
-             through H); H's loop is H and every block that reaches the source of one of its back edges without
+             edge into a block H is an edge from a block H dominates (every way in to it passes through H, a
+             way in starting at the entry or at any block the entry does not reach, a landing pad being entered
+             some other way); H's loop is H and every block that reaches the source of one of its back edges without
              passing through H. A suffix that starts at H is not extended through H's back edges, but by each other
              predecessor P of H with the loop in between: [P, loop of H, H, ...]. Whatever ran between P's edge
              into H and the last arrival at H ran in H's loop (an arrival at H after P's is by a back edge, and
@@ -46,7 +47,9 @@ The proof (prove()), on the original's code alone, nothing sampled:
              acquire or release access, takes memory as changed (as a call does). A register the loop never writes
              keeps its term, so a fact about it from before the loop still holds after any number of passes: the
              loop-carried facts. Zero passes is covered too, the summary being weaker than none. A cycle with no
-             block dominating it (one entered in two places) is not summed up and fails as before.
+             block dominating it (one entered in two places, or from a block the entry does not reach) is not
+             summed up and fails as before. The argument names `loop` only when a suffix that settled the branch
+             passed a summary.
   terms      as tools/dread/symbolic.py runs a block: a register read before the suffix writes it is a symbol of
              its own; an instruction's result is a term of its operation (its decoded form, registers abstracted)
              and its operands' terms; a 64-bit register copy gives its source's term. A load's term names the
@@ -425,37 +428,107 @@ class _Loop:
     memory: bool        # whether the loop may change memory (a store, call, barrier, acquire or release)
 
 
-def _dominators(g: _Graph) -> dict[int, set[int]]:
-    """{block: the blocks every way from the entry to it passes through, itself included}, for the blocks the entry
-    reaches."""
+def _roots(g: _Graph) -> list[int]:
+    """Where a way in to the function's blocks may start: the entry, and every block the entry does not reach (a
+    landing pad, code entered through a pointer in data), which may be entered some other way with any state."""
     seen = _reach(g)
-    dom = {s: set(seen) for s in seen}
-    dom[0] = {0}
+    return [0] + [s for s in g.starts if s not in seen]
+
+
+def _dominators(g: _Graph) -> dict[int, int]:
+    """{block: its immediate dominator} (Cooper, Harvey and Kennedy's iteration), every way in starting at one of
+    _roots(); a root's is -1 (the roots' common start), so a loop that a root jumps into has no header that
+    dominates it. _dominance() reads it."""
+    roots = _roots(g)
+    post, done = [], set()
+    for r in roots:
+        if r in done:
+            continue
+        done.add(r)
+        stack = [(r, iter(g.succ[r]))]
+        while stack:
+            s, it = stack[-1]
+            for t in it:
+                if t not in done:
+                    done.add(t)
+                    stack.append((t, iter(g.succ[t])))
+                    break
+            else:
+                stack.pop()
+                post.append(s)
+    order = {s: i for i, s in enumerate(post)}   # (postorder: a dominator comes later)
+    order[-1] = len(post)
+    idom = {-1: -1}
+    for r in roots:
+        idom[r] = -1
+
+    def meet(a, b):
+        while a != b:
+            while order[a] < order[b]:
+                a = idom[a]
+            while order[b] < order[a]:
+                b = idom[b]
+        return a
     changed = True
     while changed:
         changed = False
-        for s in g.starts:
-            if s == 0 or s not in seen:
+        for s in reversed(post):
+            if s in roots:
                 continue
-            new = set(seen)
+            new = None
             for p in g.preds[s]:
-                if p in seen:
-                    new &= dom[p]
-            new.add(s)
-            if new != dom[s]:
-                dom[s], changed = new, True
-    return dom
+                if p in idom:
+                    new = p if new is None else meet(p, new)
+            if new is not None and idom.get(s) != new:
+                idom[s], changed = new, True
+    return idom
+
+
+def _dominance(idom: dict[int, int]):
+    """dominates(h, s): whether every way in to block s passes through block h (_dominators), by the dominator
+    tree's numbering (h dominates s when s's interval lies within h's)."""
+    kids: dict[int, list[int]] = {}
+    for s, d in idom.items():
+        if s != -1:
+            kids.setdefault(d, []).append(s)
+    first, last, n = {}, {}, 0
+    stack = [(-1, False)]
+    while stack:
+        s, closing = stack.pop()
+        if closing:
+            last[s] = n
+            continue
+        first[s] = n
+        n += 1
+        stack.append((s, True))
+        stack.extend((k, False) for k in kids.get(s, ()))
+
+    def dominates(h: int, s: int) -> bool:
+        return h in first and s in first and first[h] <= first[s] and last[s] <= last[h]
+    return dominates
+
+
+_loops_of: dict[tuple, dict] = {}
 
 
 def _loops(g: _Graph) -> dict[int, _Loop]:
-    """{header: its loop's summary} of every block with a back edge into it (the module's docstring, "loops")."""
+    """{header: its loop's summary} of every block with a back edge into it (the module's docstring, "loops").
+    Kept per function (its address and code); a graph with no edge back to an earlier block has no cycle, so none."""
+    key = (g.base, hashlib.sha256(b"".join(i.bytes for i in g.insns)).hexdigest())
+    if key not in _loops_of:
+        if len(_loops_of) > 64:
+            _loops_of.clear()
+        has_cycle = any(t <= s for s in g.starts for t in g.succ[s])
+        _loops_of[key] = _find_loops(g) if has_cycle else {}
+    return _loops_of[key]
+
+
+def _find_loops(g: _Graph) -> dict[int, _Loop]:
     from dread import symbolic
-    dom = _dominators(g)
+    dominates = _dominance(_dominators(g))
     out = {}
     for h in g.starts:
-        if h not in dom:
-            continue
-        back = frozenset(p for p in g.preds[h] if p in dom and h in dom[p])
+        back = frozenset(p for p in g.preds[h] if dominates(h, p))
         if not back:
             continue
         body, todo = {h}, list(back)
@@ -944,15 +1017,14 @@ def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
         raise Refused(f"{branch:#x}: both of its outcomes go to the next instruction")
     try:
         return _prove(g, k, taken, None)
-    except Refused:
+    except Refused as plain:
         loops = _loops(g)
         if not loops:
             raise
         try:
             return _prove(g, k, taken, loops)
-        except Refused:
-            pass
-        raise
+        except Refused as summed:
+            raise Refused(f"{plain}; with loops summed up: {summed}") from None
 
 
 def _prove(g: _Graph, k: int, taken: bool, loops: dict | None) -> Proof:
@@ -964,6 +1036,7 @@ def _prove(g: _Graph, k: int, taken: bool, loops: dict | None) -> Proof:
     todo = [[blk]]
     taken_n = 0
     forms: set = set()
+    summed = False   # (whether a path that settled it passed a loop's summary)
     word = "taken" if taken else "not taken"
     while todo:
         path = todo.pop()
@@ -973,6 +1046,7 @@ def _prove(g: _Graph, k: int, taken: bool, loops: dict | None) -> Proof:
         state, got, used = _suffix(g, path, k, ids, loops)
         if state == "impossible" or (state == "decided" and got != taken):
             forms |= used
+            summed = summed or any(isinstance(x, tuple) for x in path)
             continue
         where = " -> ".join(f"loop(+{4 * s[1]:#x})" if isinstance(s, tuple) else f"+{4 * s:#x}" for s in path)
         if state == "decided":
@@ -990,11 +1064,11 @@ def _prove(g: _Graph, k: int, taken: bool, loops: dict | None) -> Proof:
                 todo.append([p, *path])
             continue
         into = [p for p in g.preds[first] if p not in loop.back]
-        if not into:   # (cannot be: the entry reaches a header, so by an edge that is not a back edge)
+        if not into:   # (a header the entry does not reach: a cycle entered only from outside the function)
             raise Refused(f"undecided from a loop with no way in (+{4 * first:#x}): {where}")
         for p in into:
             todo.append([p, ("loop", first), *path])
-    if loops is not None:
+    if summed:
         forms.add("loop")
     return Proof("+".join(x for x in ARGUMENTS if x in forms), taken_n)
 

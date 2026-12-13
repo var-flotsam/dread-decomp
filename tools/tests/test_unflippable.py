@@ -186,8 +186,9 @@ class Loops(unittest.TestCase):
         for k, item in ((5, ("sub", 64, 19, 19, 1)), (1, ("movz", 64, 19, 0)), (5, ("ldr", 8, 19, 20, 8))):
             got = list(self.CARRIED)
             got[k] = item
-            with self.subTest(item=item), self.assertRaises(uf.Refused):
+            with self.subTest(item=item), self.assertRaises(uf.Refused) as e:
                 self.prove(got, 4)
+            self.assertIn("with loops summed up: ", str(e.exception))   # (both passes' reasons)
 
     def test_a_call_in_the_loop_forgets_a_caller_saved_register(self):
         got = [("cbz", 64, 1, 8) if s == ("cbz", 64, 19, 8) else ("cbz", 64, 1, 9) if s == ("cbz", 64, 19, 9)
@@ -256,6 +257,60 @@ class Loops(unittest.TestCase):
         g = uf._graph(null_retest(), A)
         self.assertEqual(uf._loops(g), {})
         self.assertEqual(uf.prove(null_retest(), A, A + 0xC, True).argument, "value")
+        self.assertEqual(uf._prove(g, 3, True, uf._loops(g)).argument, "value")
+        loops = {0: uf._Loop(frozenset(), frozenset(), False)}   # (a summary no settling path passes)
+        self.assertEqual(uf._prove(uf._graph(RANGE, A), 3, True, loops).argument, "value")
+
+    # x19 = 1; H: cbz x2, after; bl; ldr x1, [x20]; cbz x1, S; movz x3, #1; S: sub x2, x2, #1; b H;
+    # after: cbz x19, trap; ret; trap: ret. The exit test is never taken: the loop keeps x19.
+    WHILE = [("movz", 64, 19, 1), ("cbz", 64, 2, 8), ("bl",), ("ldr", 8, 1, 20, 0), ("cbz", 64, 1, 6),
+             ("movz", 64, 3, 1), ("sub", 64, 2, 2, 1), ("b", 1), ("cbz", 64, 19, 10), ("ret",), ("ret",)]
+
+    def test_dominance_by_its_definition(self):
+        # h dominates s when no way in reaches s once h is taken out (each way in starting at a root: the entry or
+        # a block the entry does not reach), on the fuzzer's functions, pads included
+        import random
+        from tools.tests import test_unflippable_fuzz as fz
+        rnd = random.Random(5)
+        checked = 0
+        for k in range(300):
+            items, _ = fz.generate(rnd, "pad" if k % 2 else "plain")
+            code, a = specs(*items)
+            try:
+                g = uf._graph(code, a)
+            except uf.Refused:
+                continue
+            dominates = uf._dominance(uf._dominators(g))
+            roots = uf._roots(g)
+            for h in g.starts:
+                seen, todo = set(), [r for r in roots if r != h]
+                while todo:
+                    x = todo.pop()
+                    if x not in seen:
+                        seen.add(x)
+                        todo.extend(t for t in g.succ[x] if t != h)
+                for t in g.starts:
+                    self.assertEqual(dominates(h, t), t == h or t not in seen, (items, h, t))
+            checked += 1
+        self.assertGreater(checked, 100)
+
+    def test_a_block_with_no_way_in_that_jumps_into_the_loop(self):
+        self.assertEqual(self.prove(self.WHILE, 8).argument, "loop+value")
+        # ... then a landing pad (after the last ret, so nothing reaches it): mov x9, #0; b <into the loop>.
+        # Entered there (by an unwind), x19 is any value, so the test after the loop may be taken: no header
+        # dominates the block it enters, though the pad writes nothing the summary would forget.
+        for into in (5, 6):   # (the body; its latch)
+            items = self.WHILE + [("movz", 64, 9, 0), ("b", into)]
+            with self.subTest(into=into), self.assertRaises(uf.Refused):
+                self.prove(items, 8)
+        # an inner loop's body: x19 = 1; H1: cbz x2, after; H2: bl; ldr x1, [x20]; cbz x1, S; movz x3, #1;
+        # S: sub x4, x4, #1; cbnz x4, H2; sub x2, x2, #1; b H1; after: cbz x19, trap; ret; trap: ret; pad
+        nested = [("movz", 64, 19, 1), ("cbz", 64, 2, 10), ("bl",), ("ldr", 8, 1, 20, 0), ("cbz", 64, 1, 6),
+                  ("movz", 64, 3, 1), ("sub", 64, 4, 4, 1), ("cbnz", 64, 4, 2), ("sub", 64, 2, 2, 1), ("b", 1),
+                  ("cbz", 64, 19, 12), ("ret",), ("ret",)]
+        self.assertEqual(self.prove(nested, 10).argument, "loop+value")
+        with self.assertRaises(uf.Refused):
+            self.prove(nested + [("movz", 64, 9, 0), ("b", 5)], 10)
 
 
 class _Run:

@@ -549,7 +549,8 @@ block with no way in undecided, a loop past 32 blocks, and more than 512 path su
 tries once more with each loop summed up: a path that reaches a loop's header from outside it passes the loop as
 one step that gives everything the loop may write a new unknown (and forgets memory if the loop stores, calls or
 has a barrier), so a fact from before the loop that the loop leaves alone still holds after it; such a proof's
-argument names `loop`, and a proof without a loop is what it was. Nothing is trusted: every
+argument names `loop`, and a proof without a loop is what it was. A loop that a block the entry does not reach
+(a landing pad) jumps into is not summed up: it may be entered there with any state. Nothing is trusted: every
 reader proves each row again on the original's code (`equiv_test.unflippable_exemption`), and a row whose digest
 is not that code's, whose proof fails, or whose argument is not the proof's counts for nothing. Instructions that
 only the proved outcomes lead to need not run either; an instruction no path from the entry reaches (a landing pad)
