@@ -537,20 +537,24 @@ def base_problems(path: Path, base: str, git=None, rel: str = "data/family_reads
 
 
 def side_problems(path: Path, mb: str, git, rel: str = "data/family_reads.csv") -> list[str]:
-    """The side files of text hashes that differ in the working tree from the commit that last added them, and those
+    """The side files of text hashes that differ in the working tree from the commit that first added them (renames
+    read as a delete and an add, so a file moved away and back, or deleted and added again, is held to its first
+    version), and those
     at the commit `mb` (base_problems) that are gone from, or differ in, the working tree: a read's hashes are
     written once, at its draw, and committed with its pending row."""
     folder = posixpath.splitext(rel)[0]
     out = []
     here = read_hash.side_dir(path)
     for p in sorted(here.iterdir()) if here.is_dir() else []:
-        code, added = git("log", "--diff-filter=A", "--format=%H", "-1", "HEAD", "--", f"{folder}/{p.name}")
-        if code != 0 or not added.strip():
+        code, adds = git("log", "--no-renames", "--diff-filter=A", "--format=%H", "HEAD", "--",
+                         f"{folder}/{p.name}")
+        added = adds.split()[-1] if code == 0 and adds.split() else ""   # the oldest: a later add-again counts not
+        if not added:
             continue   # not committed yet
-        code, first = git("show", f"{added.strip()}:{folder}/{p.name}")
+        code, first = git("show", f"{added}:{folder}/{p.name}")
         if code == 0 and p.is_file() and p.read_text(encoding="utf-8").splitlines() != first.splitlines():
-            out.append(f"{folder}/{p.name}: a side file of text hashes changed since the commit that added it "
-                       f"({added.strip()[:12]}); draw writes it once")
+            out.append(f"{folder}/{p.name}: a side file of text hashes changed since the commit that first added it "
+                       f"({added[:12]}); draw writes it once")
     code, names = git("ls-tree", "--name-only", f"{mb}:{folder}")
     if code != 0:
         return out   # no side file at the base

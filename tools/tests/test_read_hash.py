@@ -109,6 +109,12 @@ class TextHash(Tree):
         self.write("include/reflected/CMadeUp.h", HEADER, newline="\r\n")
         self.assertEqual(self.hash_of(), before)
 
+    def test_a_block_comment_closed_before_a_line_comment(self):
+        self.edit(FILE, "/* what refl_Hash\n   returns */", "/* what refl_Hash\n   returns\n   */ // x")
+        before = self.hash_of()
+        self.edit(FILE, "   returns\n", "   gives back\n")
+        self.assertNotEqual(self.hash_of(), before)
+
     def test_two_functions_of_a_file_hash_apart(self):
         self.assertNotEqual(self.hash_of(HASH), self.hash_of(EQUALS))
 

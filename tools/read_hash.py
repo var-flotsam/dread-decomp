@@ -23,7 +23,7 @@ How it is applied (2026-12-13, a design of the cloud session's, not the owner's 
 - When. `tools/family_read.py draw` writes the side file with the sample (the text as drawn, which the reader is
   to read). A function edited between the draw and the record counts as unread like any later edit. `record`
   refuses a side file whose functions are not the sample drawn again from the row's seed, and
-  `family_read.py check --base` one changed since the commit that added it or since the base. A side file edited
+  `family_read.py check --base` one changed since the commit that first added it or since the base. A side file edited
   before its first commit is not caught: committing the draw before reading is the convention, as for the row.
 - What it changes. `tools/progress.py` pools a release's counted reads (pooled): each function of a passed read
   whose hash differs now (the working tree) is taken out of that read's sampled count, and is reported. A failed
@@ -51,6 +51,7 @@ HEX64 = re.compile(r"[0-9a-f]{64}$")
 ADDRESS = re.compile(r"0x[0-9a-f]+$")
 FAMILY = re.compile(r"[a-z0-9][a-z0-9_-]*$")
 _COMMENT_LINE = re.compile(r"\s*(//|/\*|\*)")
+_ENDS_BLOCK = re.compile(r"\*/\s*(//.*)?$")   # a line that closes a block comment, a `//` comment after it or not
 SEP = " | "
 
 
@@ -75,8 +76,8 @@ def _with_comments(text: str, start: int) -> int:
     while line_start > 0:
         prev = text.rfind("\n", 0, line_start - 1) + 1
         line = text[prev:line_start - 1]
-        if line.rstrip().endswith("*/"):
-            opened = text.rfind("/*", 0, prev + len(line))
+        if _ENDS_BLOCK.search(line):
+            opened = text.rfind("/*", 0, prev + line.rindex("*/"))
             if opened == -1:
                 break
             line_start = text.rfind("\n", 0, opened) + 1

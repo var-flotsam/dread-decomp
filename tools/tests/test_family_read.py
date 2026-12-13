@@ -742,7 +742,7 @@ class SideFilesAgainstTheBase(unittest.TestCase):
             side.write_text(text.replace("a" * 64, "b" * 64), encoding="utf-8")
             self.assertEqual(fr.base_problems(p, base, git=g),
                              [f"data/family_reads/{FAM}-12.csv: a side file of text hashes changed since the commit "
-                              f"that added it ({base[:12]}); draw writes it once",
+                              f"that first added it ({base[:12]}); draw writes it once",
                               f"data/family_reads/{FAM}-12.csv: a side file of text hashes changed against the base; "
                               "draw writes it once"])
             # added on the branch (after the base) and edited in a later commit of it: caught before the merge
@@ -756,8 +756,30 @@ class SideFilesAgainstTheBase(unittest.TestCase):
             git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "forged")
             self.assertEqual(fr.base_problems(p, base, git=g),
                              [f"data/family_reads/{FAM}-13.csv: a side file of text hashes changed since the commit "
-                              f"that added it ({added[:12]}); draw writes it once"])
+                              f"that first added it ({added[:12]}); draw writes it once"])
             new.write_text(text, encoding="utf-8")
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "back")
+            forged = text.replace("a" * 64, "d" * 64)
+            want = [f"data/family_reads/{FAM}-13.csv: a side file of text hashes changed since the commit that first "
+                    f"added it ({added[:12]}); draw writes it once"]
+            # deleted and added again, edited: held to its first version, not to the later add
+            new.unlink()
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "drop")
+            new.write_text(forged, encoding="utf-8")
+            git(root, "add", "data")
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "again")
+            self.assertEqual(fr.base_problems(p, base, git=g), want)
+            # moved away and back, edited on the way
+            new.write_text(text, encoding="utf-8")
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "restore")
+            away = new.with_name(f"{FAM}-14.csv")
+            git(root, "mv", str(new), str(away))
+            away.write_text(forged, encoding="utf-8")
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "away")
+            git(root, "mv", str(away), str(new))
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "back again")
+            self.assertEqual(fr.base_problems(p, base, git=g), want)
+            new.write_text(text, encoding="utf-8")   # its first version again: fine, though not committed
             side.unlink()
             self.assertEqual(fr.base_problems(p, base, git=g),
                              [f"data/family_reads/{FAM}-12.csv: a side file of text hashes at the base is gone"])
