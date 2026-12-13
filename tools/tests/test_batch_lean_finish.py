@@ -1334,6 +1334,10 @@ NOT_IN_STEP_11 = {
                                    "(equiv_audit.py changed) against the same CAP",
     ("equiv_audit.py", "run"): "re-judges the changed rows with the P-code cache of the self-hosted runner; step 8 "
                                "wrote their verdicts and check.py fails a stale one (EQUIV)",
+    ("changed_paths.py", "list"): "decides which jobs run from the pull request's changed paths, not a gate",
+    ("changed_paths.py", "match"): "decides which jobs run from the pull request's changed paths, not a gate",
+    ("changed_paths.py", "count"): "decides which jobs run from the pull request's changed paths, not a gate",
+    ("changed_paths.py", "inputs"): "the cache key of a recorded pass, not a gate",
     ("daily.py", "--ref"): "the daily record, a report (`continue-on-error`), not a gate",
     ("fetch_toolchains.py", "9.0.1"): "toolchain setup, not a gate",
     ("fetch_sources.py", "libcxx-9.0.1.src"): "toolchain setup, not a gate",
