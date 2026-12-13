@@ -4685,6 +4685,234 @@ def append_verdict(path: Path | None, o: dict) -> None:
             fh.write(json.dumps({"rules": RULES, **{k: x for k, x in o.items() if not k.startswith("_")}}) + "\n")
 
 
+# --- the judgment cache (--cache; tools/equiv_audit.py run, the owner's go-ahead of 2026-12-13) ------------------
+# A dry --rejudge that is given --cache FILE takes, for a function whose fingerprint is the one an earlier verdict in
+# FILE was reached on, that verdict instead of judging the function again, and marks it "cached". The fingerprint
+# (row_fingerprint()) is everything this module's own judgment of the function reads that can differ between two
+# runs of the same tree on the same machine: the code as compiled now (its digest), the source text and the
+# include/ headers it reaches (with_headers(), which the mutants and own_file_helpers() read), the translation
+# unit's IR (the signature, parameters and result size judge() takes from it, and every type and declaration the
+# compiler used), the difference's kind, whether it is judged under --any-kind, the committed row, RULES and the
+# digest's format, the budget and the cross-check's bound, and, from the original's side (cache_prepare()), the
+# function's bytes, the P-code of its instruction words and the global tables of the P-code cache, its snapshot
+# (port_lift.SNAPSHOTS), and the ABI facts of the function and of each function its code branches to (facts as the
+# complete table holds them before anything is judged: a snapshot, so asking never changes the order facts are
+# computed in), and what names an original address across the tree (RESOLVER: the declarations' labels, the clones'
+# instantiations and the recorded special members' copies with their statuses). What the whole run shares (the tools, the data files, the original image, the build's recon files)
+# is tools/equiv_audit.py's half (cache_context()): it hands this module only entries reached under today's.
+# A verdict is taken only when it is a claim (proved, tested, behaves), has today's digest, passes evidence_ok(), and
+# no limit stopped it. Without --cache nothing here runs, and no verdict, line or file of a run changes. With it,
+# every verdict carries its function's "fingerprint", and a judged one the most memory the process held while the
+# function was proved and judged ("peak_mb", a sampled measurement: tools/equiv_audit.py schedules by it) and the
+# seconds that took ("seconds").
+CACHE_FORMAT = 1                     # raise when what row_fingerprint() covers changes
+CACHE: dict[int, dict] | None = None  # --cache: address -> the verdict FILE holds for it
+ORIGINAL_PARTS: dict[int, dict] = {}  # address -> the original's side of its fingerprint (cache_prepare())
+RESOLVER = "(absent)"                 # what names an address across the tree for every function (cache_prepare())
+ABSENT = "(absent)"
+PEAK_POLL = 0.5                      # seconds between two measurements of the process's memory (Meter)
+
+
+def canon(x):
+    """`x` as JSON that does not depend on the order a set or a dict was filled in: a fingerprint's input."""
+    if dataclasses.is_dataclass(x) and not isinstance(x, type):
+        return {"dataclass": type(x).__name__, "fields": [[f.name, canon(getattr(x, f.name))]
+                                                          for f in dataclasses.fields(x)]}
+    if isinstance(x, dict):
+        return {"dict": sorted(([canon(k), canon(v)] for k, v in x.items()), key=lambda kv: json.dumps(kv[0]))}
+    if isinstance(x, (set, frozenset)):
+        return {"set": sorted((canon(v) for v in x), key=json.dumps)}
+    if isinstance(x, (list, tuple)):
+        return [canon(v) for v in x]
+    if isinstance(x, bytes):
+        return {"bytes": x.hex()}
+    if x is None or isinstance(x, (str, int, float, bool)):
+        return x
+    if isinstance(x, Path):
+        return {"path": x.as_posix()}
+    return {"repr": repr(x)}   # (an object with no other form: an unstable repr only costs a cache miss)
+
+
+def fingerprint(parts) -> str:
+    """The sha256 of canon(parts)."""
+    return hashlib.sha256(json.dumps(canon(parts), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def sha256_text(text: str | None) -> str:
+    return ABSENT if text is None else hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    if not path.is_file():
+        return ABSENT
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def branch_targets(code: bytes, address: int) -> list[int]:
+    """Every address outside the function that its code branches to directly (B, BL, B.cond, CBZ/CBNZ, TBZ/TBNZ):
+    its direct callees, tail calls included, whose ABI facts its judgment reads."""
+    out = set()
+    end = address + len(code)
+    for i in range(0, len(code) - 3, 4):
+        w = int.from_bytes(code[i:i + 4], "little")
+        if w & 0x7C000000 == 0x14000000:                       # B, BL: imm26
+            off, bits = w & 0x3FFFFFF, 26
+        elif w & 0xFF000010 == 0x54000000 or w & 0x7E000000 == 0x34000000:   # B.cond, CBZ/CBNZ: imm19
+            off, bits = (w >> 5) & 0x7FFFF, 19
+        elif w & 0x7E000000 == 0x36000000:                     # TBZ/TBNZ: imm14
+            off, bits = (w >> 5) & 0x3FFF, 14
+        else:
+            continue
+        if off & (1 << (bits - 1)):
+            off -= 1 << bits
+        t = address + i + 4 * off
+        if not address <= t < end:
+            out.add(t)
+    return sorted(out)
+
+
+def read_cache(path: Path) -> dict[int, dict]:
+    """--cache: address -> an earlier verdict with its fingerprint, from a --json file or a .jsonl one. Fails open to
+    judging: a file that cannot be read or parsed is empty, and an entry without an address, a fingerprint, a digest
+    and a claim's verdict is left out (a later entry for an address wins)."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return {}
+    objs = []
+    if text.lstrip().startswith("["):
+        with contextlib.suppress(json.JSONDecodeError):
+            objs = json.loads(text)
+    else:
+        for line in text.splitlines():
+            with contextlib.suppress(json.JSONDecodeError):
+                objs.append(json.loads(line))
+    out = {}
+    for o in objs if isinstance(objs, list) else []:
+        if not isinstance(o, dict) or not all(isinstance(o.get(k), str) and o.get(k)
+                                              for k in ("address", "fingerprint", "digest", "verdict")):
+            continue
+        with contextlib.suppress(ValueError):
+            out[int(o["address"], 16)] = o
+    return out
+
+
+def cache_prepare(ctx: Context, targets) -> None:
+    """The original's side of each target's fingerprint (ORIGINAL_PARTS), before anything is judged: its bytes, the
+    P-code of its words (and the cache's global tables), its snapshot, and the ABI facts of the function and of its
+    branch_targets(), read from a copy of the facts' tables as loaded (never asked: asking computes, in an order);
+    and RESOLVER, every function's."""
+    import pickle
+    import check
+    import port_lift
+    from dread import special_copies
+    global RESOLVER
+    # (read across src/ and include/, not from the function's own unit: the declarations' address labels and
+    # comments, the clones' instantiations, and the recorded special members' copies with their functions' statuses,
+    # which say what address a symbol of our object stands for: tools/check.py's diff cache reads them alike)
+    RESOLVER = fingerprint([check.labels().digest(), clone_names(), special_copies.digest_rows()])
+    af = ctx.af
+    tables = {k: dict(getattr(af, k, None) or {}) for k in ("_facts", "_ret", "_saved_ret", "_shape", "_main")}
+    db = None
+    path = ROOT / "build" / "port" / "pcode_cache.pickle"
+    if path.is_file():
+        try:
+            with path.open("rb") as fh:
+                db = pickle.load(fh)
+        except Exception:   # (an unreadable cache is no input of a fingerprint: every target misses)
+            db = None
+    ops = db.get("ops", {}) if isinstance(db, dict) else None
+    shared = fingerprint([db.get(k) for k in ("userops", "registers", "opcodes")]) if isinstance(db, dict) else ABSENT
+    for a in sorted(targets or ()):
+        try:
+            code = ctx.orig.function(a)
+        except Exception:
+            ORIGINAL_PARTS[a] = {"original": ABSENT}
+            continue
+        words = sorted({int.from_bytes(code[i:i + 4], "little") for i in range(0, len(code) - 3, 4)})
+        ORIGINAL_PARTS[a] = {
+            "original": hashlib.sha256(code).hexdigest(),
+            "pcode": ABSENT if ops is None else fingerprint([shared, [[w, ops.get(w, ABSENT)] for w in words]]),
+            "snapshot": sha256_file(port_lift.SNAPSHOTS / f"fn_{a:x}.snap"),
+            "facts": fingerprint([[x, [t.get(x, ABSENT) for t in tables.values()]]
+                                  for x in [a] + branch_targets(code, a)])}
+    del db, ops
+
+
+def row_fingerprint(row: dict, committed: dict | None, text: str, ll: str | None, args, any_kind: bool) -> str:
+    """The fingerprint of one function's judgment (the section's comment): `row` as main() builds it (address, file,
+    digest, kind, similarity, size), its committed row, the source text with its headers, the unit's IR."""
+    a = int(row["address"], 16)
+    return fingerprint({
+        "format": CACHE_FORMAT, "rules": RULES, "digest_format": DIGEST,
+        "row": {k: row.get(k) for k in ("address", "file", "digest", "kind", "similarity", "size")},
+        "committed": {k: (committed or {}).get(k) for k in ("digest", "verdict", "rules", "proof", "crosscheck")},
+        "text": sha256_text(text), "ir": sha256_text(ll),
+        "signature": SIGNATURES.get(a), "params": PARAMS.get(a), "result_size": RESULT_SIZES.get(a),
+        "any_kind": any_kind, "budget": args.budget, "cross_check_memory": args.cross_check_memory,
+        "kill": KILL, "tce": TCE, "resolver": RESOLVER, "original": ORIGINAL_PARTS.get(a, ABSENT)})
+
+
+def cache_hit(address: int, fp: str, digest_now: str) -> dict | None:
+    """The verdict --cache holds for this function, marked "cached", if it was reached on this fingerprint and is a
+    claim a judgment of today's code under today's rules could record (evidence_ok()), with no limit reached."""
+    o = (CACHE or {}).get(address)
+    if o is None or o.get("fingerprint") != fp or o.get("digest") != digest_now or o.get("limit") \
+            or o.get("prove_only") or o.get("verdict") not in (PROVED, TESTED, BEHAVES) or evidence_ok(o) is not None:
+        return None
+    return {**{k: x for k, x in o.items() if k not in ("peak_mb", "seconds")}, "cached": True}
+
+
+class Meter:
+    """With --cache: the most memory the process and the processes it started held (tree_memory(), sampled every
+    PEAK_POLL seconds) and the seconds spent while each function was the current one (at()). What the process held
+    before a function started counts toward its peak, so a peak is if anything too high (the scheduler's bound)."""
+
+    def __init__(self, measure=None, poll: float = PEAK_POLL, clock=time.monotonic):
+        import os
+        import threading
+        if measure is None:
+            def measure(pid=os.getpid()):
+                return tree_memory(pid)
+        self.measure, self.poll, self.clock = measure, poll, clock
+        self.peak: dict[int, int] = {}
+        self.spent: dict[int, float] = {}
+        self.current, self.since = None, clock()
+        self.done = threading.Event()
+        self.thread = threading.Thread(target=self._watch, daemon=True)
+        self.thread.start()
+
+    def _sample(self) -> None:
+        a = self.current
+        if a is not None:
+            self.peak[a] = max(self.peak.get(a, 0), self.measure())
+
+    def _watch(self) -> None:
+        while not self.done.wait(self.poll):
+            self._sample()
+
+    def at(self, address: int | None) -> None:
+        """`address` is the function being proved or judged from now (None: none)."""
+        now = self.clock()
+        if self.current is not None:
+            self._sample()
+            self.spent[self.current] = self.spent.get(self.current, 0.0) + now - self.since
+        self.current, self.since = address, now
+        self._sample()
+
+    def stop(self) -> None:
+        self.at(None)
+        self.done.set()
+        self.thread.join()
+
+    def of(self, address: int) -> dict:
+        return {"peak_mb": round(self.peak.get(address, 0) / 2 ** 20), "seconds": round(self.spent.get(address, 0.0), 1)}
+
+
 def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
     """[(source, object, error)] with the project compiler; objects under build/equiv/."""
     import buildcfg
@@ -5037,6 +5265,12 @@ def main() -> int:
                     help="with --rejudge: only the rows at these addresses (0x...), before --shard; not with --write "
                          "(a partial --rejudge --write would take the other rows out). @FILE reads arguments from FILE, "
                          "one per line (tools/equiv_audit.py)")
+    ap.add_argument("--cache", type=Path, metavar="FILE",
+                    help="with a dry --rejudge: take the verdict FILE (--json or .jsonl) holds for a function whose "
+                         "fingerprint is the one it was reached on (row_fingerprint(); a claim, today's digest and "
+                         "rules, no limit) instead of judging it, marked \"cached\"; every verdict carries its "
+                         "fingerprint, and a judged one its peak memory and seconds. An empty FILE judges everything "
+                         "and records them (tools/equiv_audit.py run --cache)")
     ap.add_argument("--prune", action="store_true",
                     help="judge nothing: list the rows of data/equivalence.csv whose function is a byte match now "
                          "(status O in data/functions/) or defined by no source; with --write, take them out. "
@@ -5095,6 +5329,11 @@ def main() -> int:
         if args.rejudge or args.restamp or args.write_from or args.json:
             ap.error("--prune judges and rewrites nothing else: not with --rejudge, --restamp, --write-from or --json")
         return prune(args.version, args.write)
+    if args.cache is not None:
+        if not args.rejudge or args.write or args.write_from or args.prove_only:
+            ap.error("--cache goes with a dry --rejudge: not with --write, --write-from or --prove-only")
+        global CACHE
+        CACHE = read_cache(args.cache)
     if args.only is not None:
         if not args.rejudge or args.write:
             ap.error("--only goes with --rejudge, and not with --write")
@@ -5152,11 +5391,18 @@ def main() -> int:
     import check
     import port_lift
     ctx = Context(args.version)
+    meter = committed = None
+    if CACHE is not None:   # (the original's side of each fingerprint, before anything is judged)
+        cache_prepare(ctx, TARGETS)
+        committed = read_table()
+        meter = Meter()
     rows, _ = check.load_csv()
     by_name = check.csv_by_name(rows)
     jobs = []  # (address, object, source text, source, code)
     out = []
     for src, obj, err in compile_all(files):
+        if meter is not None:
+            meter.at(None)
         rel = src.relative_to(ROOT).as_posix() if src.is_relative_to(ROOT) else str(src)
         if err:
             if SHARD is None or SHARD[0] == 1:   # (no address to shard by: the first part reports it)
@@ -5189,11 +5435,21 @@ def main() -> int:
             size = result_size(ll, res.symbol) if ll else None
             if size:
                 RESULT_SIZES[res.address] = size
+            if CACHE is not None:
+                row["fingerprint"] = row_fingerprint(row, committed.get(res.address), text, ll, args,
+                                                     args.any_kind or res.address in behaved)
             if res.address in UNJUDGED:
                 continue
             if (done := resumed(res.address, row["digest"])) is not None:
+                if CACHE is not None and done.get("fingerprint") != row["fingerprint"]:
+                    done = {k: x for k, x in done.items() if k != "fingerprint"}   # (reached on other inputs)
                 out.append(done)
                 continue
+            if CACHE is not None:
+                if (hit := cache_hit(res.address, row["fingerprint"], row["digest"])) is not None:
+                    out.append(hit)
+                    continue
+                meter.at(res.address)
             # A function-local static of ours placed at the original's object: its initial bytes before anything
             # else (static_verdict(); neither proof nor the emulator, which reads the original's bytes there,
             # sees them)
@@ -5230,6 +5486,8 @@ def main() -> int:
                 jobs.append((res.address, obj, text, row))
                 row["_src"], row["_symbol"], row["_code"], row["_proof"] = src, res.symbol, codes[res.symbol], proof
                 row["_identity"] = code_identity(codes[res.symbol], by_symbol[res.symbol].relocs)
+    if meter is not None:
+        meter.at(None)
     proved_n = sum(1 for _, _, _, r in jobs if r["_proof"]) + sum(1 for o in out if o["verdict"] == PROVED)
     print(f"{len(files)} files, {proved_n} proved, {len(jobs)} "
           f"{'' if args.any_kind else 'registers or order '}functions to test"
@@ -5258,6 +5516,8 @@ def main() -> int:
         import pcode_emu
         for n, (a, obj, text, row) in enumerate(jobs, 1):
             append_verdict(starts, {**row, "proof": row["_proof"]})   # (a supervised worker: what a limit stops)
+            if meter is not None:
+                meter.at(a)
             pcode_emu.RELAXED.clear()
             UNFLIPPABLE_USED.pop(a, None)
             if row["_proof"]:   # (the cross-check, bounded: cross_check())
@@ -5317,12 +5577,20 @@ def main() -> int:
                 row["relaxed"] = sorted(relaxed)
                 note = f"rules {'+'.join(sorted(relaxed))} relaxed"
                 d = d.replace(": ", f": {note}; ", 1) if v == PROVED else f"{note}; {d}"
+            if meter is not None:
+                meter.at(None)
+                row.update(meter.of(a))
             out.append({**row, "verdict": v, "detail": d})
             append_verdict(progress, out[-1])
             if all(b != a for b, _, _, _ in jobs[n:]):   # (an address listed twice keeps its state for the next)
                 release(oracle, a)
             if n % 25 == 0:
                 print(f"  {n} of {len(jobs)} ({time.time() - t:.0f} s)", flush=True)
+    if meter is not None:
+        meter.stop()
+        cached = sum(1 for o in out if o.get("cached"))
+        print(f"equiv_test: {cached} verdicts taken from --cache (same fingerprint), {len(jobs)} functions judged",
+              flush=True)
     for o in out:   # (the rules each verdict was judged under: record() takes only today's; a resumed one keeps its own)
         o.setdefault("rules", RULES)
         if args.prove_only:
