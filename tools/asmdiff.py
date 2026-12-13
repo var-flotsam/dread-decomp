@@ -1303,7 +1303,8 @@ def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sp
         cmp  wI|xI, #k          (subs to the zero register)
         b.hi <out>  | b.hs     (taken when the index is out of range: k + 1 entries, or k)
         ...                    (the adrp and add, before or after; `and` of the index with an immediate,
-                                `ubfx` of its low bits from bit 0, or `mov wI, wI`, which only make it smaller)
+                                `ubfx` of its low bits from bit 0, or `mov wI, wI`, which only make it smaller;
+                                `sxtb`/`sxth`/`sxtw` when the compare keeps the sign bit clear: the same value)
         ldr{b,h,sb,sh,sw,} / ldr s|d|q  Rt, [xT, I, uxtw|sxtw|lsl|sxtx #log2(width)]
 
     where xT is the add's result from the adrp's page. A 64-bit index (lsl, sxtx) must be bounded in all 64 bits:
@@ -1376,7 +1377,7 @@ def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sp
             full, start = True, min(start, cmp_off - 4)
 
     # Straight-line from `start` to the load: no branch but the compare's, nothing a branch lands on, the table
-    # register written by its add only, the index only by an `and`, a `ubfx #0` or a `mov wI, wI` after the compare.
+    # register written by its add only, the index only by an `and`, a `ubfx #0`, a `mov wI, wI` or a sign extension that keeps it after the compare.
     for o in range(start + 4, load_off, 4):
         v = at(o)
         if o == cond_off:
@@ -1397,6 +1398,10 @@ def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sp
             elif v & 0x7F800000 == 0x53000000 and v & 31 == index and (v >> 5) & 31 == index \
                     and not (v >> 16) & 0x3F:             # UBFX wI|xI, I, #0, #n (UXTB, UXTH): the low n bits
                 full = full or not v >> 31 or (v >> 10) & 0x3F < 32
+            elif v & 0x7F800000 == 0x13000000 and v & 31 == index and (v >> 5) & 31 == index \
+                    and not (v >> 16) & 0x3F and (v >> 10) & 0x3F < 32 and count - 1 < 1 << ((v >> 10) & 0x3F):
+                full = True                               # SXTB, SXTH, SXTW: the low n bits, whose sign bit the
+                                                          # compare keeps clear, so the index itself, in all 64 bits
             else:
                 return None
     if option in (3, 7) and not full:

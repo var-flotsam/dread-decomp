@@ -158,6 +158,17 @@ class Decode(unittest.TestCase):
         t = self.table()
         self.assertEqual((t.width, t.count, t.load, t.data), (4, 3, 32, VALUES))
 
+    def test_the_project_compilers_shape_decodes(self):
+        # the same switch as the project's LLVM 9.0.1 compiles it (Compiled below): the index sign-extended after the
+        # compare, the adrp after that; page at 24, low half at 28
+        words = [0x79401808, 0x12844009, 0x0B090108, 0x7100091F, 0x540000C8, 0x93403D08, adrp(9), add(9, 9, 0),
+                 0xB8687920, RET, 0x2A1F03E0, RET]
+        res = asmdiff.FunctionResult("fn_7100001000", TEXT, 48, 48, [], {
+            24: asmdiff.ObjReloc(275, ".rodata", 0, section=True), 28: asmdiff.ObjReloc(277, ".rodata", 0, section=True)},
+            (asmdiff.ObjData((24,), VALUES, {}, 1),), ".text.fn_7100001000")
+        t = asmdiff.value_table(res, code(words), 24, 28)
+        self.assertEqual((t.width, t.count, t.load), (4, 3, 32))
+
     def test_only_the_entries_the_compare_allows_are_compared(self):
         t = self.table(table=VALUES + b"\xee" * 8)   # whatever follows in our .rodata is not the table
         self.assertEqual(t.data, VALUES)
@@ -196,6 +207,14 @@ class Decode(unittest.TestCase):
         self.assertIsNone(self.table(words))
         words[7] = 0xD3441D08                             # ubfx x8, x8, #4, #4: not from bit 0
         self.assertIsNone(self.table(words))
+        words[7] = 0x93403D08                             # sxth x8, w8: the project compiler's; entries 0-2
+        self.assertEqual(self.table(words).count, 3)       # keep bit 15 clear, so x8 is the index
+        words[7] = 0x93401D08                             # sxtb x8, w8: entries 0-2 keep bit 7 clear too
+        self.assertEqual(self.table(words).count, 3)
+        words[3] = 0x7102011F                             # cmp w8, #128: 129 entries, so bit 7 may be set
+        self.assertIsNone(self.table(words, table=VALUES * 43))
+        words[7] = 0x93403D08                             # sxth: bit 15 stays clear for 129 entries
+        self.assertEqual(self.table(words, table=VALUES * 43).count, 129)
         words[7], words[3] = NOP, 0xF100091F               # a 64-bit compare bounds all of it
         self.assertEqual(self.table(words).count, 3)
 
