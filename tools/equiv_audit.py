@@ -9,7 +9,8 @@ it in two halves, each switched on by its own repository variable (the second re
     more of the claims it did not change, by a seed (its merge base and number), so that a tool change is tried on
     rows it did not touch without judging the whole table inside a pull request's check. Past CAP changed rows it
     fails closed (pr-rows): a full re-judge by hand is required, and a maintainer who has read it labels the pull
-    request OVER_CAP_LABEL (over_cap_accepted(): only with a successful full re-judge of the pull request's head).
+    request OVER_CAP_LABEL (over_cap_accepted(): only with a successful full re-judge of the pull request's head,
+    or since 2026-12-13 of an earlier commit of its history when no verdict input changed since: older_head_clean()).
     A row whose digest format alone changed (format_only(): its empty evidence columns may be filled, once; a
     changed proof or cross-check is a change) counts as changed unless pr-rows verifies on the code that the old
     digest is an older format's digest of it (restamp_verified());
@@ -38,8 +39,9 @@ details may quote values the emulator saw, goes to files under --work (build/, n
   changed    the claim rows a pull request adds or changes (BASE and HEAD tables), the format-only ones apart; with
              --tools-changed, --sample of the unchanged claims, seeded by --seed (no game files)
   pr-rows    the rows a pull request's check judges: the changed ones and the format-only ones not verified,
-             exit 1 past --cap (unless --over-cap-label and a successful full re-judge of --head, found by the gh
-             CLI in --repo: over_cap_accepted()), and the sample (builds src/)
+             exit 1 past --cap (unless --over-cap-label and a successful full re-judge of --head, or of an earlier
+             commit of it on --branch with no verdict input changed since, found by the gh CLI in --repo:
+             over_cap_accepted()), and the sample (builds src/)
   compare    fresh verdicts (equiv_test.py --json files or their .jsonl companions) against the table
   run        pass 1 (sequential --shard parts, one equiv_test.py process at a time), compare, pass 2 with twice the
              budget for the rows not reproduced, the final comparison; exit 1 on a disagreement
@@ -60,6 +62,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -218,53 +221,189 @@ def over_cap_sample(rows: list[int], cap: int = CAP) -> list[int]:
 OVER_CAP_LABEL = "equiv-full-rejudge-read"   # docs/maintaining.md, "The nightly re-judge": past the cap
 WORKFLOW = "check-local.yml"                 # the workflow whose dispatch run with `rejudge` is the full re-judge
 REJUDGE_JOB = "re-judge verdicts"            # its job that judges every claim (the `name:` of `rejudge`)
+WORKFLOW_PATH = ROOT / ".github" / "workflows" / WORKFLOW
+# A full re-judge of an earlier commit of the branch counts for the head when the tree has changed since in no path a
+# verdict depends on (the owner, 2026-12-13: "Build option 2"). Those paths are defined once, in the workflow:
+# DECOMP_PATHS (what the matching build compiles and reads, check.py and every module it imports, and with it
+# equiv_test.py's whole import closure and the data/ files they name; tools/tests/test_decomp_paths.py and
+# test_equiv_audit.py keep it so) and EQUIV_TOOLS (the proofs, the emulator test and what feeds them, the P-code
+# scripts run as a subprocess included). verdict_inputs() reads both from the workflow.
+INPUT_KEYS = ("DECOMP_PATHS", "EQUIV_TOOLS")
+# Of what those match, the two files that decide how a full re-judge is run and compared and whether one is accepted,
+# and decide no verdict: a change to them after the run changes nothing that run computed (it ran its own commit's
+# copies, which the maintainer read before labelling), and the step that accepts it runs the head's copies whatever
+# this list says, so listing them would protect nothing. The maintainer reads their diff up to the head instead
+# (docs/maintaining.md), and older_head_clean() names them in the log when they changed.
+COMPARATOR = ("tools/equiv_audit.py", ".github/workflows/check-local.yml")
 
 
-def over_cap_accepted(head: str, labelled: bool, runs: list[dict]) -> tuple[bool, str]:
+def workflow_pattern(text: str, key: str) -> str:
+    """The `key` regular expression of the workflow's `env:` (DECOMP_PATHS, EQUIV_TOOLS): the folded scalar under
+    `<key>: >-`, on one line as the workflow writes it (the parser of tools/tests/test_decomp_paths.py)."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if re.fullmatch(rf"\s*{key}:\s*>-\s*", line):
+            indent = len(line) - len(line.lstrip())
+            body = []
+            for nxt in lines[i + 1:]:
+                if nxt.strip() and len(nxt) - len(nxt.lstrip()) <= indent:
+                    break
+                if nxt.strip():
+                    body.append(nxt.strip())
+            if len(body) != 1:
+                raise ValueError(f"{key} spans {len(body)} lines in the workflow; keep it on one")
+            return body[0]
+    raise ValueError(f"no `{key}: >-` in the workflow")
+
+
+def verdict_inputs(text: str | None = None) -> re.Pattern:
+    """The paths a verdict depends on: what any of the workflow's INPUT_KEYS matches (the workflow's text, or the
+    checkout's copy of it). verdict_input_paths() leaves COMPARATOR out."""
+    if text is None:
+        text = WORKFLOW_PATH.read_text(encoding="utf-8")
+    return re.compile("|".join(f"(?:{workflow_pattern(text, k)})" for k in INPUT_KEYS))
+
+
+def verdict_input_paths(paths: list[str], inputs: re.Pattern) -> list[str]:
+    """Those of `paths` (repository paths) a verdict depends on: matched by `inputs`, COMPARATOR excepted."""
+    return [p for p in paths if inputs.search(p) and p not in COMPARATOR]
+
+
+def git(cwd: Path, *args: str, timeout: float = 900) -> subprocess.CompletedProcess:
+    """git in `cwd`; a missing git or a timeout raises RuntimeError (the callers fail closed on it)."""
+    try:
+        return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise RuntimeError(f"git {args[0]}: {e}") from e
+
+
+def ensure_commits(cwd: Path, shas: list[str]) -> None:
+    """Make `shas` and their whole history present in the checkout at `cwd`, fetching from `origin` when one is
+    missing or the checkout is shallow (the check job's checkout is the merge commit alone, fetch-depth 1, so the
+    head and the run's commit are both absent there, and a shallow history could hide an ancestry). Raises
+    RuntimeError when git cannot."""
+    missing = [s for s in shas if git(cwd, "cat-file", "-e", f"{s}^{{commit}}").returncode]
+    shallow = git(cwd, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
+    if not missing and not shallow:
+        return
+    r = git(cwd, "fetch", "--no-tags", "--quiet", *(["--unshallow"] if shallow else []), "origin", *shas)
+    if r.returncode:
+        raise RuntimeError(f"git fetch of {', '.join(s[:12] for s in shas)} failed: {r.stderr.strip()[:200]}")
+    still = [s for s in shas if git(cwd, "cat-file", "-e", f"{s}^{{commit}}").returncode]
+    if still:
+        raise RuntimeError(f"not in the checkout after a fetch: {', '.join(s[:12] for s in still)}")
+
+
+def older_head_clean(commit: str, head: str, cwd: Path = ROOT, inputs: re.Pattern | None = None) -> tuple[bool, str]:
+    """Whether a full re-judge of `commit` stands for `head`, and why: `commit` is an ancestor of `head`
+    (`git merge-base --is-ancestor`: a commit a force-push left out of the head's history never counts) and the tree
+    diff between the two (`git diff --no-renames --name-only`, the two trees, so a merge counts by its content)
+    touches no verdict input (verdict_inputs(), COMPARATOR excepted). Prints the paths it checked. Any doubt (git
+    missing or failing, a commit not fetched, the workflow's lists unreadable) refuses."""
+    try:
+        if inputs is None:
+            inputs = verdict_inputs()
+        ensure_commits(cwd, [commit, head])
+        r = git(cwd, "merge-base", "--is-ancestor", commit, head)
+        if r.returncode == 1:
+            return False, f"{commit[:12]} is not in the history of the head {head[:12]}"
+        if r.returncode:
+            return False, f"git merge-base failed: {r.stderr.strip()[:200]}"
+        r = git(cwd, "diff", "--no-renames", "--name-only", commit, head)
+        if r.returncode:
+            return False, f"git diff failed: {r.stderr.strip()[:200]}"
+    except (OSError, RuntimeError, ValueError) as e:
+        return False, f"cannot compare {commit[:12]} with the head ({e})"
+    paths = sorted(set(r.stdout.split()))
+    bad = verdict_input_paths(paths, inputs)
+    print(f"equiv_audit: {len(paths)} paths changed between {commit[:12]} and the head {head[:12]}:")
+    for p in paths:
+        mark = ("VERDICT INPUT" if p in bad else "comparator, read its diff" if p in COMPARATOR else
+                "not a verdict input")
+        print(f"  {p}  ({mark})")
+    if bad:
+        return False, (f"{len(bad)} verdict input(s) changed since {commit[:12]}: " + ", ".join(bad[:10])
+                       + (" ..." if len(bad) > 10 else ""))
+    return True, f"{len(paths)} paths changed since, none a verdict input"
+
+
+def run_key(r: dict) -> tuple[str, int]:
+    """Newest first, by when the run was created, then by its id."""
+    try:
+        n = int(r.get("databaseId") or 0)
+    except (TypeError, ValueError):
+        n = 0
+    return str(r.get("createdAt") or ""), n
+
+
+def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None) -> tuple[bool, str]:
     """Whether a pull request past the cap may pass, and why (the review of #1163: the label alone is tied to no
     commit). Only when the label OVER_CAP_LABEL is on it AND `runs` (dispatch_runs()) holds a workflow_dispatch run
-    of WORKFLOW that concluded `success` on exactly `head`, the pull request's head commit, whose REJUDGE_JOB job
-    concluded `success` (not skipped: a dispatch without `rejudge` ticked skips it). A push after the label changes
-    the head, so the check fails again until a full re-judge of the new head passes. What the run judged is still
-    the maintainer's to read (docs/maintaining.md)."""
+    of WORKFLOW that concluded `success`, whose REJUDGE_JOB job concluded `success` (not skipped: a dispatch without
+    `rejudge` ticked skips it), on either
+      - exactly `head`, the pull request's head commit; or
+      - (since 2026-12-13, the owner's "Build option 2") an earlier commit for which `older(commit)` (in pr-rows:
+        older_head_clean()) says yes: an ancestor of the head with no verdict input changed since, as when
+        `gh pr update-branch` merges a main that brought in none.
+    The newest such run counts. A push that changes a verdict input after the run fails the check again until a
+    full re-judge of a commit after it passes. What the run judged is still the maintainer's to read
+    (docs/maintaining.md)."""
     if not labelled:
         return False, f"the pull request has no label {OVER_CAP_LABEL}"
     if not re.fullmatch(r"[0-9a-f]{40}", head or ""):
         return False, f"no head commit to tie the label to ({head!r})"
-    for r in runs:
-        if r.get("headSha") != head or r.get("event") != "workflow_dispatch" or r.get("conclusion") != "success":
+    refused = []
+    for r in sorted(runs, key=run_key, reverse=True):
+        if r.get("event") != "workflow_dispatch" or r.get("conclusion") != "success":
             continue
-        if any(j.get("name") == REJUDGE_JOB and j.get("conclusion") == "success" for j in r.get("jobs") or ()):
+        if not any(j.get("name") == REJUDGE_JOB and j.get("conclusion") == "success" for j in r.get("jobs") or ()):
+            continue
+        sha = r.get("headSha") or ""
+        if sha == head:
             return True, f"run {r.get('databaseId')} re-judged every claim on {head[:12]} and passed"
-    return False, (f"no successful workflow_dispatch run of {WORKFLOW} on {head[:12]} whose job {REJUDGE_JOB!r} "
-                   "passed (dispatch it with `rejudge` ticked on this exact commit)")
+        if older is None or not re.fullmatch(r"[0-9a-f]{40}", sha):
+            continue
+        ok, why = older(sha)
+        if ok:
+            return True, (f"run {r.get('databaseId')} re-judged every claim on {sha[:12]}, an earlier commit of the "
+                          f"head {head[:12]}, and passed; {why}")
+        refused.append(f"run {r.get('databaseId')} on {sha[:12]}: {why}")
+    return False, (f"no successful workflow_dispatch run of {WORKFLOW} on {head[:12]}, or on an earlier commit of its "
+                   f"history with no verdict input changed since, whose job {REJUDGE_JOB!r} passed (dispatch it with "
+                   "`rejudge` ticked on this branch)" + "".join(f"; {x}" for x in refused))
 
 
-def dispatch_runs(repo: str, head: str) -> list[dict]:
-    """The successful workflow_dispatch runs of WORKFLOW on commit `head` of `repo`, each with its `jobs`, by the gh
-    CLI (GH_TOKEN with actions: read). Any failure gives none, so over_cap_accepted() refuses."""
+def dispatch_runs(repo: str, head: str, branch: str = "") -> list[dict]:
+    """The successful workflow_dispatch runs of WORKFLOW in `repo` on commit `head` and, with `branch`, on that
+    branch (the pull request's head branch: runs of its earlier commits), each with its `jobs`, by the gh CLI
+    (GH_TOKEN with actions: read). Any failure gives none, so over_cap_accepted() refuses."""
     def gh(*args: str) -> object:
         out = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
         if out.returncode:
             raise RuntimeError(out.stderr.strip()[:200])
         return json.loads(out.stdout or "null")
+    common = ("--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch", "--status", "success",
+              "--limit", "20", "--json", "databaseId,headSha,headBranch,event,conclusion,createdAt")
     try:
-        runs = gh("run", "list", "--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch",
-                  "--commit", head, "--status", "success", "--limit", "20",
-                  "--json", "databaseId,headSha,event,conclusion") or []
+        found = {}
+        for where in (("--commit", head),) + ((("--branch", branch),) if branch else ()):
+            for r in gh("run", "list", *where, *common) or []:
+                found[r["databaseId"]] = r
+        runs = list(found.values())
         for r in runs:
             r["jobs"] = (gh("run", "view", str(r["databaseId"]), "--repo", repo, "--json", "jobs") or {}).get("jobs", [])
         return runs
-    except (OSError, RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as e:
         print(f"equiv_audit: the dispatch runs could not be read ({e}): none counted")
         return []
 
 
 def over_cap_message(n: int, cap: int = CAP) -> str:
     return (f"equiv_audit: {n} claim rows added or changed, more than the {cap} a pull request's check judges: a full "
-            f"re-judge is required. Run the workflow ({WORKFLOW}) by hand on this branch's head commit with `rejudge` "
-            f"ticked; when it passes, a maintainer who has read that run adds the label {OVER_CAP_LABEL} and runs this "
-            "check again; a later push needs a new run (docs/maintaining.md, \"The nightly re-judge\").")
+            f"re-judge is required. Run the workflow ({WORKFLOW}) by hand on this branch with `rejudge` ticked; when "
+            f"it passes, a maintainer who has read that run adds the label {OVER_CAP_LABEL} and runs this check again; "
+            "a later push that changes a verdict input needs a new run (docs/maintaining.md, \"The nightly "
+            "re-judge\").")
 
 
 def restamp_verified(version: str, pairs: dict[int, str], head: dict[int, dict]) -> set[int]:
@@ -436,9 +575,14 @@ def main() -> int:
     p.add_argument("--cap", type=int, default=CAP)
     p.add_argument("--over-cap-label", action="store_true",
                    help=f"the pull request has the label {OVER_CAP_LABEL}: past the cap, with a successful full "
-                        "re-judge of --head (over_cap_accepted()), judge a fixed sample of --cap rows instead of failing")
-    p.add_argument("--head", default="", help="the pull request's head commit (the full re-judge must be of it)")
+                        "re-judge of --head or of an earlier commit of it with no verdict input changed since "
+                        "(over_cap_accepted()), judge a fixed sample of --cap rows instead of failing")
+    p.add_argument("--head", default="", help="the pull request's head commit (the full re-judge must be of it, or "
+                                              "of an earlier commit of its history: older_head_clean())")
     p.add_argument("--repo", default="", help="OWNER/NAME, where dispatch_runs() looks for that run")
+    p.add_argument("--branch", default=os.environ.get("PR_BRANCH", ""),
+                   help="the pull request's head branch, whose dispatch runs of earlier commits count too (default: "
+                        "the environment's PR_BRANCH, which the workflow sets)")
     p.add_argument("--out", type=Path, required=True, help="the rows to judge, one per line")
     m = sub.add_parser("compare", help="fresh verdicts against the table")
     m.add_argument("--json", type=Path, nargs="+", required=True, help="equiv_test.py --json files (or .jsonl)")
@@ -494,8 +638,9 @@ def main() -> int:
               f"{len(unverified)} counted as changed")
         rows |= unverified
         if len(rows) > args.cap:
-            runs = dispatch_runs(args.repo, args.head) if args.over_cap_label and args.repo else []
-            ok, why = over_cap_accepted(args.head, args.over_cap_label, runs)
+            runs = dispatch_runs(args.repo, args.head, args.branch) if args.over_cap_label and args.repo else []
+            ok, why = over_cap_accepted(args.head, args.over_cap_label, runs,
+                                        older=lambda sha: older_head_clean(sha, args.head))
             if not ok:
                 print(over_cap_message(len(rows), args.cap))
                 print(f"equiv_audit: not accepted: {why}")

@@ -402,15 +402,37 @@ on by its own repository variable, and a full pass by hand:
   adds the label `equiv-full-rejudge-read` to the pull request and edits its description (an `edited` event runs
   the check again with the label; re-running a job alone does not see a new label).
   **What the step checks** (`equiv_audit.py`, `over_cap_accepted()`, looked up with the gh CLI under the job's
-  `actions: read`): the label is on the pull request, and a `workflow_dispatch` run of `check-local.yml` on exactly
-  the pull request's head commit concluded `success` with its `re-judge verdicts` job concluded `success` (not
-  skipped, as it is when `rejudge` was not ticked). A push after the label changes the head, so the step fails
-  again until a full re-judge of the new head passes. If the runner cannot reach the gh CLI, nothing is accepted.
+  `actions: read`): the label is on the pull request, and a `workflow_dispatch` run of `check-local.yml` concluded
+  `success` with its `re-judge verdicts` job concluded `success` (not skipped, as it is when `rejudge` was not
+  ticked), on either
+  - exactly the pull request's head commit; or
+  - since 2026-12-13 (the owner's "Build option 2"), an earlier commit R of its branch, when nothing a verdict
+    depends on changed between R and the head (`older_head_clean()`): R is an ancestor of the head
+    (`git merge-base --is-ancestor`; a commit a force-push dropped never counts), and the diff of the two trees
+    (`git diff --no-renames --name-only R HEAD`, so a merge counts by what it brought in) touches no path matched
+    by the workflow's `DECOMP_PATHS` or `EQUIV_TOOLS` (read from the workflow, not copied), except
+    `tools/equiv_audit.py` and `.github/workflows/check-local.yml` themselves. This is for `gh pr update-branch`
+    (the merge script's update of a branch behind `main`), whose merge makes a new head and used to throw away a
+    7.5-hour run though it brought in no verdict input.
+
+  The runs are looked up by the head commit and by the pull request's head branch (`PR_BRANCH`); the newest that
+  qualifies counts. The check job's checkout is the merge commit alone, so `pr-rows` fetches R and the head (the
+  whole history, if the checkout is shallow) before it compares them. The step prints the run and commit it
+  accepted and every path that changed since, each marked a verdict input, the comparator, or neither. A push after
+  the label that changes a verdict input fails the step again until a full re-judge of a later commit passes. Any
+  doubt refuses: the gh CLI unreachable, a commit that cannot be fetched, a git error, the workflow's lists
+  unreadable. **Why the comparator's two files are not inputs**: the run at R executed R's own copies of them,
+  which the maintainer read before labelling, so a later change to them changes no verdict that run produced; and
+  the step that accepts runs the head's copies whatever the list says, so listing them would guard nothing. Their
+  diff up to the head is read instead (below).
   **What the maintainer must still read** before labelling, since the step cannot: the run's log, that pass 1
   judged every claim (its claim count is the table's) and that its `DISAGREES` count is 0 and every
   `not reproduced` row came back in pass 2; and the pull request's diff of `.github/workflows/check-local.yml` and
-  `tools/equiv_audit.py`, because a dispatch run executes the branch's own copies, which could judge less. With the
-  label the step still judges a fixed sample of 12 of the changed rows, and merging is the maintainer's call.
+  `tools/equiv_audit.py`, because a dispatch run executes the branch's own copies, which could judge less. When the
+  step accepts a run of an earlier commit, also its log: the accepted run's commit is the one that was read, the
+  list of changed paths has no verdict input, and, if a comparator file is on it, its diff since that commit (a
+  change there could accept less). With the label the step still judges a fixed sample of 12 of the changed rows
+  on the head, and merging is the maintainer's call.
 - **Nightly** (`SELF_HOSTED_EQUIV_NIGHTLY` = `true`; job `rejudge`, after the 02:17 UTC check): one part in seven of
   the claim rows, by the sha256 of the address and the day (`equiv_audit.py run --rotate 7`), so every row is
   judged once a week. The owner kept this half off on 2026-12-09.
