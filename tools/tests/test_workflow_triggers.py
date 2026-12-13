@@ -338,7 +338,9 @@ class PushFilter(unittest.TestCase):
                 for rel, body in files.items():
                     (repo / rel).parent.mkdir(parents=True, exist_ok=True)
                     (repo / rel).write_text(body, encoding="utf-8", newline="\n")
-                git("add", "-A")
+                # only these files: run_step copies tools/changed_paths.py in, and Python may rewrite its
+                # tools/__pycache__ on any run, which `add -A` would commit as a change that is not documentation
+                git("add", "--", *files)
                 git("commit", "-qm", "c")
                 return git("rev-parse", "HEAD")
 
