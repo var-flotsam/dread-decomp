@@ -48,6 +48,32 @@ class Inconsistent(unittest.TestCase):
         self.assertEqual(sorted(s for s, _a, _r in failing), ["_ZTV1B", "_ZZ1fvE1s", "_ZZL1hvE1s"])
         self.assertEqual([s for s, _a, _r in reported], ["_ZZ1gvE1s"])
 
+    def test_two_statics_at_one_address_fail_the_other_way(self):
+        # Issue #1173: the rule is two-way. One address of writable data that two different statics or guards point
+        # to is two objects of ours where the original has one; the same symbol from two sources is one name; a
+        # read-only address (which a linker may fold) and a name that is not a static do not count.
+        uses = {("", "_ZZ1fvE1s"): [(0x7101d00000, "src/a.cpp", 0x7100002000)],
+                ("", "_ZZ1gvE1s"): [(0x7101d00000, "src/b.cpp", 0x7100003000)],
+                ("src/c.cpp", "_ZZL1hvE1t"): [(0x7101d00100, "src/c.cpp", 0x7100004000)],
+                ("src/d.cpp", "_ZZL1hvE1t"): [(0x7101d00100, "src/d.cpp", 0x7100005000)],
+                ("", "_ZGVZ1kvE1u"): [(0x7101d00200, "src/a.cpp", 0x7100006000)],
+                ("", "_ZZ1kvE1u"): [(0x7101d00200, "src/a.cpp", 0x7100006000)],
+                ("", "_ZZ1mvE1c"): [(0x7101900000, "src/a.cpp", 0x7100007000)],
+                ("", "_ZZ1nvE1c"): [(0x7101900000, "src/b.cpp", 0x7100008000)],
+                ("", "_ZTV1B"): [(0x7101d00300, "src/a.cpp", 1)],
+                ("", "_ZTV1C"): [(0x7101d00300, "src/b.cpp", 2)]}
+        region = {0x7101d00000: "bss", 0x7101d00100: "data", 0x7101d00200: "bss", 0x7101900000: "rodata",
+                  0x7101d00300: "data"}.get
+        found = name_check.shared(uses, region)
+        self.assertEqual([(a, [s for s, _r in syms]) for a, syms in found],
+                         [(0x7101d00000, ["_ZZ1fvE1s", "_ZZ1gvE1s"]),
+                          (0x7101d00200, ["_ZGVZ1kvE1u", "_ZZ1kvE1u"])])
+        self.assertEqual(found[0][1][0][1], [(0x7101d00000, "src/a.cpp", 0x7100002000)])
+        # without the regions, every address counts (the read-only pair too)
+        self.assertEqual(len(name_check.shared(uses)), 3)
+        # one static at one address, whoever references it, is fine
+        self.assertEqual(name_check.shared({("", "_ZZ1fvE1s"): uses[("", "_ZZ1fvE1s")] * 2}, region), [])
+
     def test_a_thunk_counts_as_its_target(self):
         words = {0x7100001000: 0x14000004, 0x7100001010: 0xD65F03C0, 0x7100002000: 0x17FFFC00}
         sizes = {0x7100001000: 4, 0x7100001010: 4, 0x7100002000: 12}

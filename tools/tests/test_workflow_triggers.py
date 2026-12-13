@@ -347,8 +347,13 @@ class PushFilter(unittest.TestCase):
                 return rc, got.get("docs_only")
             docs = commit({"docs/b.md": "b\n", "docs/Ünk.md": "u\n"})
             self.assertEqual(docs_only(first, docs), (0, "true"))
+            # a document under tools/ is not documentation: the tool tests read them (issue #1173)
+            tool_doc = commit({"tools/batch/README.md": "t\n", "docs/c.md": "c\n"})
+            self.assertEqual(docs_only(docs, tool_doc), (0, "false"))
+            nested = commit({"docs/tools/d.md": "d\n", "port/tools.md": "p\n"})
+            self.assertEqual(docs_only(tool_doc, nested), (0, "true"))
             source = commit({"src/game/Ünk.cpp": "int u;\n"})
-            self.assertEqual(docs_only(docs, source), (0, "false"))
+            self.assertEqual(docs_only(nested, source), (0, "false"))
             self.assertEqual(docs_only(first, source), (0, "false"))
             self.assertEqual(docs_only(source, source), (0, "false"))   # nothing listed: compile anyway
             # a submodule bump `ignore = all` hides from git diff

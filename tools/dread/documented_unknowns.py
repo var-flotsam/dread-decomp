@@ -18,6 +18,9 @@ in it found no RTTI, reflection or other source for their class. Columns:
   kind      `name` or `pointee` (KINDS)
   header    the header under include/ that declares the class
   date      the day the row was added (YYYY-MM-DD)
+  decided_by  the pull request that added the row and records its whole-binary search, as `#<number>`
+            (issue #1173: the rows before the column were filled from git history, each the pull request whose
+            merge first added it); a new row's pull request is opened first and its number written in
   evidence  one sentence in words: who writes it, who reads it, what search was done (for a pointee: what is
             stored in it, and what was searched for the class of those objects)
   uses      the files (repository-relative, separated by spaces) where a use through a variable is tied to the
@@ -111,7 +114,8 @@ from pathlib import Path
 from dread.paths import DATA, ROOT
 
 PATH = DATA / "documented_unknowns.csv"
-COLUMNS = ["class", "member", "kind", "header", "date", "evidence", "uses"]
+COLUMNS = ["class", "member", "kind", "header", "date", "decided_by", "evidence", "uses"]
+DECIDED_BY = re.compile(r"#[1-9][0-9]*")   # the pull request that added the row
 KINDS = ("name", "pointee")   # a member whose name is unknown; a pointer member whose pointee's class is unknown
 POINTEE_MARK = "pointee's class not known yet"   # the comment directly above a `pointee` row's member says this
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
@@ -1106,7 +1110,7 @@ def row_problems(rows: list[dict]) -> list[str]:
         if set(r) != set(COLUMNS) or any(r[k] is None for k in COLUMNS):
             out.append(f"{where}: columns must be {','.join(COLUMNS)}")
             continue
-        c, m, k, h, d, e, u = (r[col].strip() for col in COLUMNS)
+        c, m, k, h, d, b, e, u = (r[col].strip() for col in COLUMNS)
         for f in u.split():
             if not USE_PATH.fullmatch(f):
                 out.append(f"{where}: use {f!r} is not a source file under src/, include/, drafts/ or lib/")
@@ -1126,6 +1130,9 @@ def row_problems(rows: list[dict]) -> list[str]:
             out.append(f"{where}: header {h!r} is not a header under include/")
         if not DATE.fullmatch(d):
             out.append(f"{where}: date {d!r} is not YYYY-MM-DD")
+        if not DECIDED_BY.fullmatch(b):
+            out.append(f"{where}: decided_by {b!r} is not the pull request that added the row (#<number>), "
+                       "whose description records the whole-binary search")
         if len(e.split()) < 5:
             out.append(f"{where}: the evidence is empty or not a sentence (who writes, who reads, what search)")
         if (c, m, k) in seen:

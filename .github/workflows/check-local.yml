@@ -139,7 +139,7 @@ env:
   # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
   # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes|unflippable_branches)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|changed_paths|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_functions_csv|fnlist_check|unflippable)\.py$|^tools/ghidra/(pcode|common)\.py$|^\.gitmodules$|^\.gitattributes$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes|unflippable_branches)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|changed_paths|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_vtable_addresses|gen_functions_csv|fnlist_check|unflippable)\.py$|^tools/ghidra/(pcode|common)\.py$|^\.gitmodules$|^\.gitattributes$|^\.github/workflows/check-local\.yml$
   # Changed paths that also run the result-used check (tools/abi_facts.py --check-result-used, about six minutes):
   # the modules its analysis runs. Its answer depends only on the original, the Ghidra export and these tools, never on
   # src/, so a pull request that matches functions does not pay for it. data/functions/ is left out on purpose (every
@@ -460,6 +460,17 @@ jobs:
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           & $py tools/gen_vtable_classes.py --version 2.1.0 --check
+          exit $LASTEXITCODE
+      # The virtual table addresses check.py resolves `vtable for X` to (data/vtable_addresses.csv): derived again from
+      # the matching functions' references and the dump, a class added, removed or moved, or a table checked
+      # differently, fails; counts that moved alone are listed (tools/gen_vtable_addresses.py --check; issue #1173). After
+      # the build check, whose objects it reads. Prints classes, addresses and counts only.
+      - name: Vtable addresses (tools/gen_vtable_addresses.py --check)
+        shell: powershell
+        run: |
+          (Get-Process -Id $PID).PriorityClass = 'Normal'
+          $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          & $py tools/gen_vtable_addresses.py --version 2.1.0 --check
           exit $LASTEXITCODE
       # The branch outcomes counted as covered without an input (data/unflippable_branches.csv; owner, 2026-12-12: one
       # branch at a time, each with a proof): every row's digest is the original's code and its proof holds again on

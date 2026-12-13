@@ -277,6 +277,8 @@ Derive virtual table addresses by agreement and write data/vtable_addresses.csv 
 ```sh
 python tools/gen_vtable_addresses.py --version 2.1.0           # derive and report; writes nothing
 python tools/gen_vtable_addresses.py --version 2.1.0 --write   # also write data/vtable_addresses.csv
+python tools/gen_vtable_addresses.py --version 2.1.0 --check   # exit 1 if data/vtable_addresses.csv is stale
+python tools/gen_vtable_addresses.py --check-form              # exit 1 if the file is not in its form (no dump)
 ```
 
 ### `tools/gen_vtable_classes.py`
@@ -500,7 +502,7 @@ Does every name that is not an address stand for one address of the original?
 
 ```sh
 python tools/name_check.py --version 2.1.0            # the report; exit 0
-python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address
+python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address,
 ```
 
 ### `tools/name_prefix_check.py`
