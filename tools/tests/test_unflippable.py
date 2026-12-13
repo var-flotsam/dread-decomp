@@ -151,6 +151,113 @@ class Proofs(unittest.TestCase):
         self.assertEqual(uf.cut_instructions(null_retest(), A, set()), set())
 
 
+def specs(*items):
+    """(code, address) of a function written as the fuzzer's specs (tools/tests/test_unflippable_fuzz.py encode():
+    labels are spec indexes), placed where the fuzzer places its functions."""
+    from tools.tests import test_unflippable_fuzz as fz
+    code, _ = fz.assemble(list(items))
+    return code, fz.A
+
+
+class Loops(unittest.TestCase):
+    """The first prover's loop summary (module docstring, "loops"): a fact from before a loop about what the loop
+    never writes holds inside it, however many times it went round."""
+
+    # cbz x19, out; H: bl; ldr x1, [x20]; cbz x1, skip; cbz x19, trap; skip: sub x2, x2, #1; cbnz x2, H; out: ret;
+    # trap: ret. The second cbz x19 is never taken: x19 is not zero after the first, and nothing in the loop writes
+    # it (a call keeps x19). Going backwards round the loop never ends (the call makes each load new).
+    CARRIED = [("cbz", 64, 19, 8), ("bl",), ("ldr", 8, 1, 20, 0), ("cbz", 64, 1, 5), ("cbz", 64, 19, 9),
+               ("sub", 64, 2, 2, 1), ("cbnz", 64, 2, 1), ("ret",), ("ret",), ("ret",)]
+
+    def prove(self, items, at, taken=True):
+        code, a = specs(*items)
+        return uf.prove(code, a, a + 4 * at, taken)
+
+    def test_a_fact_from_before_the_loop_carries(self):
+        p = self.prove(self.CARRIED, 4)
+        self.assertEqual(p.argument, "loop+value")
+        code, a = specs(*self.CARRIED)
+        with self.assertRaises(uf.Refused):   # (without the summary: round the loop until MAX_BLOCKS)
+            uf._prove(uf._graph(code, a), 4, True, None)
+        with self.assertRaises(uf.Refused):   # (and the other outcome is not shown impossible)
+            self.prove(self.CARRIED, 4, False)
+
+    def test_what_the_loop_writes_does_not_carry(self):
+        for k, item in ((5, ("sub", 64, 19, 19, 1)), (1, ("movz", 64, 19, 0)), (5, ("ldr", 8, 19, 20, 8))):
+            got = list(self.CARRIED)
+            got[k] = item
+            with self.subTest(item=item), self.assertRaises(uf.Refused):
+                self.prove(got, 4)
+
+    def test_a_call_in_the_loop_forgets_a_caller_saved_register(self):
+        got = [("cbz", 64, 1, 8) if s == ("cbz", 64, 19, 8) else ("cbz", 64, 1, 9) if s == ("cbz", 64, 19, 9)
+               else ("ldr", 8, 3, 20, 0) if s == ("ldr", 8, 1, 20, 0) else ("cbz", 64, 3, 5)
+               if s == ("cbz", 64, 1, 5) else s for s in self.CARRIED]
+        with self.assertRaises(uf.Refused):
+            self.prove(got, 4)
+        got[1] = ("movz", 64, 2, 7)   # (no call: x1 carries)
+        self.assertIn("value", self.prove(got, 4).argument)
+
+    def test_a_store_in_the_loop_forgets_a_field(self):
+        # ldr x1, [x20]; cbz x1, out; H: bl; ldr x1, [x20]; cbz x1, trap; [store]; sub x19, x19, #1; cbnz x19, H;
+        # out: ret; trap: ret
+        def field(store):
+            return [("ldr", 8, 1, 20, 0), ("cbz", 64, 1, 8), ("movz", 64, 2, 1), ("ldr", 8, 1, 20, 0),
+                    ("cbz", 64, 1, 9), store, ("sub", 64, 19, 19, 1), ("cbnz", 64, 19, 2), ("ret",), ("ret",)]
+        self.assertIn("value", self.prove(field(("str", 8, 31, 20, 8)), 4).argument)   # (another word)
+        for store in (("str", 8, 31, 20, 0), ("str", 4, 31, 20, 4), ("bl",)):
+            with self.subTest(store=store), self.assertRaises(uf.Refused):
+                self.prove(field(store), 4)
+
+    def test_flags_from_before_the_loop(self):
+        # cmp w19, #5; b.hi out; H: ldr x1, [x20]; [x]; sub x2, x2, #1; cbnz x2, H; b.hi trap; ret;
+        # out: ret; trap: ret. The b.hi after the loop reads the flags of the compare before it.
+        def flags(x):
+            return [("subs", 32, 31, 19, 5), ("bcc", "hi", 8), ("ldr", 8, 1, 20, 0), x, ("sub", 64, 2, 2, 1),
+                    ("cbnz", 64, 2, 2), ("bcc", "hi", 9), ("ret",), ("ret",), ("ret",)]
+        got = self.prove(flags(("str", 8, 1, 20, 0)), 6)   # (a store leaves the flags alone)
+        self.assertEqual(got.argument, "flags+loop+value")
+        code, a = specs(*flags(("str", 8, 1, 20, 0)))
+        with self.assertRaises(uf.Refused):
+            uf._prove(uf._graph(code, a), 6, True, None)
+        for x in (("cmpr", 64, 3, 2, 0), ("bl",)):   # (a compare, a call: the flags are new)
+            with self.subTest(x=x), self.assertRaises(uf.Refused):
+                self.prove(flags(x), 6)
+
+    def test_nested_loops(self):
+        # cbz x19, out; H1: bl; H2: ldr x1, [x20]; cbz x1, skip; cbz x19, trap; skip: bl; sub x2, x2, #1;
+        # cbnz x2, H2; [x]; cbnz x3, H1; ret; out: ret; trap: ret
+        def nested(x):
+            return [("cbz", 64, 19, 11), ("bl",), ("ldr", 8, 1, 20, 0), ("cbz", 64, 1, 5), ("cbz", 64, 19, 12),
+                    ("bl",), ("sub", 64, 2, 2, 1), ("cbnz", 64, 2, 2), x, ("cbnz", 64, 3, 1), ("ret",), ("ret",),
+                    ("ret",)]
+        self.assertEqual(self.prove(nested(("sub", 64, 3, 3, 1)), 4).argument, "loop+value")
+        with self.assertRaises(uf.Refused):   # (the outer loop writes x19)
+            self.prove(nested(("movz", 64, 19, 0)), 4)
+
+    def test_a_cycle_entered_in_two_places_is_not_summed_up(self):
+        # cbz x19, C; A: cbz x19, trap; C: bl; sub x2, x2, #1; cbnz x2, A; ret; trap: ret
+        # (x19 is zero on the way into C, and C goes on to A, where the test is taken)
+        items = [("cbz", 64, 19, 2), ("cbz", 64, 19, 6), ("bl",), ("sub", 64, 2, 2, 1), ("cbnz", 64, 2, 1),
+                 ("ret",), ("ret",)]
+        code, a = specs(*items)
+        self.assertEqual(uf._loops(uf._graph(code, a)), {})
+        with self.assertRaises(uf.Refused):
+            self.prove(items, 1)
+
+    def test_a_loop_row_is_read_back(self):
+        code, a = specs(*self.CARRIED)
+        row = uf.Row(a, a + 16, "taken", "loop+value", uf.code_digest(code, a))
+        self.assertEqual(uf.row_problems(row, code), [])
+        self.assertTrue(uf.row_problems(uf.Row(a, a + 16, "taken", "value", row.digest), code))
+        self.assertEqual(uf.exempt(a, code, [row]).outcomes, frozenset({(a + 16, True)}))
+
+    def test_a_function_without_a_loop_proves_as_before(self):
+        g = uf._graph(null_retest(), A)
+        self.assertEqual(uf._loops(g), {})
+        self.assertEqual(uf.prove(null_retest(), A, A + 0xC, True).argument, "value")
+
+
 class _Run:
     def __init__(self, visited, outcomes):
         self.visited, self.outcomes, self.calls = set(visited), set(outcomes), 0
