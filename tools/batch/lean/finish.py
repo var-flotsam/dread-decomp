@@ -116,7 +116,7 @@ SHOWN = 10             # attention lines printed at a stop
 TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "decl_check",
     "struct_check", "name_check", "policy_check", "port_sweep", "one_definition", "lost_matches", "fnlist_check", "ceiling_check",
-    "family_read", "rename", "rename_global", "documented_unknowns", "gen_commands", "gen_classes", "doc_sizes",
+    "family_read", "rename", "rename_global", "documented_unknowns", "branch_proof", "gen_commands", "gen_classes", "doc_sizes",
     "gen_vtable_classes", "abi_facts", "equiv_audit")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
 GUARDED = ("tools/",)   # every tool and what it imports, tracked or not, must be HEAD's (the guard)
@@ -780,6 +780,7 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
         ("documented_unknowns", [py, t("documented_unknowns"), "--check"],
          summary_gate(r"^data/documented_unknowns\.csv: \d+ row")),
+        ("branch_proof", [py, t("branch_proof"), "check"], summary_gate(r"^\d+ recorded branch proofs: ok")),
         ("gen_commands", [py, t("gen_commands"), "--check"], summary_gate(r"^gen_commands: docs/commands\.md is current")),
         ("gen_classes", [py, t("gen_classes"), "--check"], summary_gate(None)),
         ("doc_sizes", [py, t("doc_sizes"), "--check"], summary_gate(r"Read before the first command")),
@@ -793,6 +794,8 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
          summary_gate(r"^data/functions/ agrees with the dump")),
         ("gen_vtable_classes", [py, t("gen_vtable_classes"), "--version", v, "--check"],
          summary_gate(r"^data/vtable_classes\.csv: up to date")),
+        ("branch_proof --version", [py, t("branch_proof"), "--version", v, "check"],
+         summary_gate(r"^\d+ recorded branch proofs: ok")),
         ("abi_facts", [py, t("abi_facts"), "--version", v, "--check-result-used"],
          summary_gate(r"^\d+ functions, \d+ indirect targets; .* 0 differ from the whole-graph fixed point")),
         ("equivalence cap", [py, t("equiv_audit"), "changed", "--base", c.rel(c.out / "finish" / "equivalence_base.csv"),

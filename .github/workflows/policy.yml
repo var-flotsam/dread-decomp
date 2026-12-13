@@ -118,6 +118,10 @@ jobs:
       # slot name with evidence, its class and member still in its header, the comment above saying so.
       - name: Documented unknowns
         run: python tools/documented_unknowns.py --check
+      # Recorded branch proofs (data/branch_proofs.csv; owner, 2026-12-12): the table's form. The self-hosted check
+      # proves every row again on the dump (check-local.yml).
+      - name: Branch proofs (form)
+        run: python tools/branch_proof.py check
       - name: Command index current (docs/commands.md)
         run: python tools/gen_commands.py --check
       - name: Reflected class headers current (include/reflected/)

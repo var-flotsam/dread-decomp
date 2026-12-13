@@ -631,6 +631,17 @@ python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-ni
 python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
 ```
 
+### `tools/branch_proof.py`
+
+Proofs that one way of one conditional branch of the original can never be taken (owner, 2026-12-12).
+
+```sh
+python tools/branch_proof.py --version 2.1.0 ADDR [ADDR...]          # the branches each function decides
+python tools/branch_proof.py --version 2.1.0 record FUNCTION BRANCH   # add the row, if it proves
+python tools/branch_proof.py check                                    # the table's form (no game data)
+python tools/branch_proof.py --version 2.1.0 check [--write]          # and every row proved again
+```
+
 ### `tools/ref_check.py`
 
 Wrong addresses in functions that do not match: what a function refers to, against the original.

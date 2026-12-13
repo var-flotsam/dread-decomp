@@ -1830,6 +1830,54 @@ def one_way(branches: list[int], outcomes: set) -> list[int]:
     return [b for b in branches if (b, True) not in outcomes or (b, False) not in outcomes]
 
 
+# Branches no input can take one way (owner, 2026-12-12, docs/reference.md "Decisions made"): a way of a conditional
+# branch recorded in data/branch_proofs.csv counts as taken, and the instructions only that way reaches as run, while
+# tools/branch_proof.py proves it again on the original's bytes (branch_proof.excused). Read once; tests set it.
+BRANCH_PROOFS: dict | None = None
+_EXCUSED: dict = {}
+
+
+def proved_ways(code: bytes, a: int, tables=None):
+    """branch_proof.excused for the function at `a` from the recorded rows (BRANCH_PROOFS), cached per code.
+    `tables(ins, i)` reads a switch's targets (AbiFacts.table_targets, strict); without it a function with a jump
+    table excuses nothing."""
+    global BRANCH_PROOFS
+    import branch_proof
+    if BRANCH_PROOFS is None:
+        BRANCH_PROOFS = branch_proof.rows_by_function()
+    recorded = BRANCH_PROOFS.get(a)
+    if not recorded:
+        return branch_proof.Excused()
+    key = (a, code, tuple(sorted(recorded.items())), tables is not None)
+    if key not in _EXCUSED:
+        _EXCUSED[key] = branch_proof.excused(code, a, recorded, tables)
+    return _EXCUSED[key]
+
+
+def uncovered(code: bytes, a: int, visited, outcomes, tables=None) -> tuple[set, list[int], object]:
+    """(the instructions of the function that ran or a proof excuses, its conditional branches not seen both ways
+    and not excused, what the proofs excused): the coverage coverage_verdict, coverage_incomplete and the operand
+    phase require. A recorded way that holds counts as seen (proved_ways), unless a run took it, or ran an
+    instruction it excuses: then the proof is contradicted and excuses nothing."""
+    ex = proved_ways(code, a, tables)
+    if any((b, way == "taken") in outcomes for b, way in ex.ways) or set(ex.instructions) & set(visited):
+        # (a run took a way proved never taken: the proof is wrong, and excuses nothing; review of the first draft)
+        print(f"branch proofs of {a:#x}: a run took a way they prove never taken; not counted (tools/branch_proof.py)",
+              file=sys.stderr)
+        ex = type(ex)()
+    ran = {x for x in visited if a <= x < a + len(code)} | set(ex.instructions)
+    outs = set(outcomes) | {(b, way == "taken") for b, way in ex.ways}
+    left = [b for b in one_way(conditional_branches(code, a), outs) if b not in ex.branches]
+    return ran, left, ex
+
+
+def table_reader(af):
+    """The jump-table reader proved_ways takes, from an AbiFacts (None without one)."""
+    if af is None or not hasattr(af, "table_targets"):
+        return None
+    return lambda ins, i: af.table_targets(ins, i, strict=True)
+
+
 def read_table(path: Path = TABLE) -> dict[int, dict]:
     if not path.is_file():
         return {}
@@ -3546,7 +3594,8 @@ def compare_inputs(code: bytes, oracle, a: int, lo, ret, agreed: list, soft, dif
     fault; compared apart, after, they can add a `fail` and never take one away.)"""
     with void_compared(soft, differs):
         v, d, _, _ = oracle.check(a, lo, ret, agreed)
-    if v == "pass" and not differs and coverage_verdict(code, a, agreed, d, ALIAS_STATS.get(a))[0] != "pass":
+    if v == "pass" and not differs and coverage_verdict(code, a, agreed, d, ALIAS_STATS.get(a),
+                                                       table_reader(getattr(oracle, "af", None)))[0] != "pass":
         v, d = later_inputs(oracle, a, lo, ret, agreed, soft, differs, budget, v, d)
     return v, d
 
@@ -3617,8 +3666,8 @@ def coverage_incomplete(oracle, a: int) -> bool:
         if not isinstance(m, str):
             seen |= m.visited
             outs |= m.outcomes
-    seen = {x for x in seen if a <= x < a + size}
-    return len(seen) * 4 < size or bool(one_way(conditional_branches(code, a), outs))
+    seen, left, _ = uncovered(code, a, seen, outs, table_reader(getattr(oracle, "af", None)))
+    return len(seen) * 4 < size or bool(left)
 
 
 def operand_rounds(oracle, a: int) -> int:
@@ -3647,7 +3696,8 @@ def operand_rounds(oracle, a: int) -> int:
             state["outs"] |= {o for o in m.outcomes if o[0] in own}
 
     def done() -> bool:
-        return len(state["seen"]) * 4 >= size and not one_way(own, state["outs"])
+        ran, left, _ = uncovered(code, a, state["seen"], state["outs"], table_reader(getattr(oracle, "af", None)))
+        return len(ran) * 4 >= size and not left
 
     def sources(seed, ovr, base) -> list[tuple[tuple, int]]:
         m = oracle.machine(seed, inside, oracle.image_word, None, oracle.preset_orig, oracle.dicts.get(a, ()), ovr,
@@ -3857,7 +3907,8 @@ def more_inputs(oracle, a: int) -> int:
             state["outs"] |= taken(m)
 
     def done() -> bool:
-        return len(state["seen"]) * 4 >= size and not one_way(sorted(own), state["outs"])
+        ran, left, _ = uncovered(code, a, state["seen"], state["outs"], table_reader(getattr(oracle, "af", None)))
+        return len(ran) * 4 >= size and not left
     regs, extra = input_registers(oracle.af.facts(a))
     mutable = mutable_words(oracle)
     floats = [pcode_emu.f_to(v, 4) for v in SYS_FLOATS]
@@ -4188,7 +4239,7 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
         if differs:
             return "inconclusive", f"the IR declares no result, and {differs[0]} differs at the return (callers may " \
                                    "read it, or it is scratch)"
-        return coverage_verdict(ctx.orig.function(a), a, agreed, d, ALIAS_STATS.get(a))
+        return coverage_verdict(ctx.orig.function(a), a, agreed, d, ALIAS_STATS.get(a), table_reader(ctx.af))
 
 
 def void_registers(code: bytes) -> tuple:
@@ -4319,13 +4370,15 @@ def code_formed_targets(functions: dict[int, bytes]) -> frozenset:
     return frozenset(out)
 
 
-def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=None) -> tuple[str, str]:
+def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=None, tables=None) -> tuple[str, str]:
     """The verdict of runs that all agreed, from the inputs whose comparison reached a verdict (`agreed`: (seed,
     overrides, the original's run)) only: at least MIN_COMPARED of them; one round where callees wrote memory
     (pcode_emu.CLOBBER) for a function that calls; for a function with a way for two pointers (or a pointer and a
     global) to alias (`alias`: (pointers, shapes, tried, every base's trace whole) of hardened_rounds; None counts
     as none), every base trace whole, every alias shape tried and at least one alias input compared; every instruction of the original run; every conditional branch both ways. An input that was
-    skipped (one run cut off, the original crashing where ours did not) shows nothing and counts for nothing."""
+    skipped (one run cut off, the original crashing where ours did not) shows nothing and counts for nothing.
+    A branch way recorded in data/branch_proofs.csv whose proof holds again counts as taken, and what only it
+    reaches as run (uncovered(); `tables` reads the original's jump tables for the proof)."""
     runs = [mo for _, _, mo in agreed if not isinstance(mo, str)]
     if len(runs) < MIN_COMPARED:
         return "inconclusive", f"only {len(runs)} inputs compared (at least {MIN_COMPARED})"
@@ -4350,14 +4403,17 @@ def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=
     for mo in runs:
         covered |= mo.visited
         outcomes |= mo.outcomes
-    covered = {x for x in covered if a <= x < a + len(code)}
+    covered, left, ex = uncovered(code, a, covered, outcomes, tables)
     if len(covered) * 4 < len(code):
         return "inconclusive", f"only {100 * len(covered) * 4 // len(code)}% of the original's instructions ran " \
                                "on inputs that were compared"
-    branches = conditional_branches(code, a)
-    left = one_way(branches, outcomes)
     if left:
-        return "inconclusive", f"{len(left)} of {len(branches)} conditional branches went only one way"
+        return "inconclusive", f"{len(left)} of {len(conditional_branches(code, a))} conditional branches went " \
+                               "only one way"
+    if ex.proofs:
+        n = len(ex.proofs)
+        detail = f"{detail}; " if detail else ""
+        detail += f"{n} branch{'es' if n > 1 else ''} proved one way (data/branch_proofs.csv)"
     return "pass", detail
 
 

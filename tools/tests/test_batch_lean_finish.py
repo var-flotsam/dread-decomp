@@ -85,6 +85,7 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "rename": (0, "rename --check: 1 names in data/names.csv, 0 problems\n"),
     "rename_global": (0, "rename_global --check: 1 names in data/global_names.csv, 0 problems\n"),
     "documented_unknowns": (0, "data/documented_unknowns.csv: 1 row(s), each agreeing with the source\n"),
+    "branch_proof": (0, "0 recorded branch proofs: ok\n"),
     "gen_commands": (0, "gen_commands: docs/commands.md is current\n"),
     "gen_classes": (0, ""),
     "doc_sizes": (0, "| **Read before the first command** | 464 | 40,886 |\n"),
