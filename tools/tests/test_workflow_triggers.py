@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import textwrap
 import unittest
@@ -167,6 +168,16 @@ class PushFilter(unittest.TestCase):
                 "AFTER": "", **env}
         script = repo.parent / "diff.sh"
         script.write_text(self.script, encoding="utf-8", newline="\n")
+        # the workflow's checkout has tools/; the made-up repository gets the helper and the module it imports
+        (repo / "tools").mkdir(exist_ok=True)
+        for name in ("changed_paths.py", "equiv_audit.py"):
+            shutil.copyfile(ROOT / "tools" / name, repo / "tools" / name)
+        # `python3` of the workflow is this interpreter (a Windows machine has a stub of that name)
+        shim = repo.parent / "shim"
+        shim.mkdir(exist_ok=True)
+        (shim / "python3").write_text(f'#!/bin/sh\nexec "{Path(sys.executable).as_posix()}" "$@"\n',
+                                      encoding="utf-8", newline="\n")
+        full["PATH"] = shim.as_posix() + os.pathsep + full["PATH"]
         subprocess.run([self.bash, "-e", script.as_posix()], cwd=repo, env=full, check=True, capture_output=True)
         return dict(ln.split("=", 1) for ln in out.read_text(encoding="utf-8").splitlines() if "=" in ln)
 
@@ -207,6 +218,41 @@ class PushFilter(unittest.TestCase):
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=first, PR_HEAD=docs)
             self.assertEqual(got["paths"], "false")
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=docs, PR_HEAD=source)
+            self.assertEqual(got["paths"], "true")
+
+    def test_a_pull_request_sees_a_non_ascii_path_and_an_ignored_submodule(self):
+        # (`git diff --name-only` quoted the first and `.gitmodules` `ignore = all` hid the second: the check skipped)
+        if not self.bash:
+            self.skipTest("no bash")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            (repo / "docs").mkdir(parents=True)
+
+            def git(*args):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                                       "-c", "core.autocrlf=false", *args], cwd=repo, check=True,
+                                      capture_output=True, text=True, encoding="utf-8").stdout.strip()
+            git("init", "-q")
+            (repo / "docs" / "a.md").write_text("a\n", encoding="utf-8")
+            git("config", "-f", ".gitmodules", "submodule.lib/nnsdk.path", "lib/nnsdk")
+            git("config", "-f", ".gitmodules", "submodule.lib/nnsdk.url", "./nnsdk")
+            git("config", "-f", ".gitmodules", "submodule.lib/nnsdk.ignore", "all")
+            git("add", "-A")
+            git("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},lib/nnsdk")
+            git("commit", "-qm", "one")
+            first = git("rev-parse", "HEAD")
+            (repo / "src" / "game").mkdir(parents=True)
+            (repo / "src" / "game" / "Ünk.cpp").write_text("int u;\n", encoding="utf-8")
+            git("add", "-A")   # (drops the gitlink: no checkout of it)
+            git("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},lib/nnsdk")
+            git("commit", "-qm", "a non-ASCII source")
+            unicode_head = git("rev-parse", "HEAD")
+            git("update-index", "--cacheinfo", f"160000,{'2' * 40},lib/nnsdk")
+            git("commit", "-qm", "the submodule's pointer")
+            bump = git("rev-parse", "HEAD")
+            got = self.run_filter(repo, EVENT="pull_request", PR_BASE=first, PR_HEAD=unicode_head)
+            self.assertEqual(got["paths"], "true")
+            got = self.run_filter(repo, EVENT="pull_request", PR_BASE=unicode_head, PR_HEAD=bump)
             self.assertEqual(got["paths"], "true")
 
 

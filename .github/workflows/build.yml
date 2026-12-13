@@ -61,12 +61,14 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          # --no-renames: a file moved from src/ into docs/ lists its old path too.
-          git diff --no-renames --name-only "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
-          echo "$(wc -l < "$RUNNER_TEMP/changed.txt") files changed; the ones that are not documentation:"
-          if grep -Ev '^docs/|\.md$' "$RUNNER_TEMP/changed.txt"; then
+          # tools/changed_paths.py: no rename detection (a file moved from src/ into docs/ lists its old path too),
+          # paths never quoted, a submodule pointer counted whatever .gitmodules' `ignore` says.
+          python3 tools/changed_paths.py list --range "$BASE...$HEAD" --out "$RUNNER_TEMP/changed.txt"
+          count=$(python3 tools/changed_paths.py count --list "$RUNNER_TEMP/changed.txt")
+          echo "$count files changed; the ones that are not documentation:"
+          if python3 tools/changed_paths.py match --invert --list "$RUNNER_TEMP/changed.txt" '^docs/|\.md$'; then
             echo "docs_only=false" >> "$GITHUB_OUTPUT"
-          elif [ -s "$RUNNER_TEMP/changed.txt" ]; then
+          elif [ "$count" != 0 ]; then
             echo "(none: the compile job is skipped, which counts as passing)"
             echo "docs_only=true" >> "$GITHUB_OUTPUT"
           else

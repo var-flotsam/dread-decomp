@@ -236,15 +236,21 @@ class DecompPaths(unittest.TestCase):
         self.assertEqual(len(fc.judge(found, gen, set(), set(), regenerated=False)[1]), 500)
         self.assertEqual(len(fc.judge(found, gen, set(), set(), regenerated=True)[0]), 500)
 
-    def test_path_filter_diffs_without_rename_detection(self):
-        # A file moved out of a watched path (src/ to drafts/) must show its old path too.
+    def test_path_filters_list_paths_through_the_helper(self):
+        # A path filter lists changed paths and tree contents with tools/changed_paths.py (NUL-separated, never
+        # quoted, no rename detection so a file moved out of a watched path lists its old path too, a submodule
+        # pointer always counted), never with a bare `git diff --name-only` or `git ls-tree` (tests/
+        # test_changed_paths.py runs the helper). Every workflow is read, so a new filter cannot go back to them.
+        for wf in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+            text = wf.read_text(encoding="utf-8")
+            code = [ln.strip() for ln in text.splitlines() if not ln.strip().startswith("#")]
+            for ln in code:
+                self.assertFalse("git diff" in ln and "--name-only" in ln, f"{wf.name}: {ln}")
+                self.assertNotIn("git ls-tree", ln, f"{wf.name}: {ln}")
+            self.assertFalse([ln for ln in code if "grep" in ln and "changed.txt" in ln], wf.name)
         for wf in ("check-local.yml", "build.yml"):
             text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
-            diffs = [ln.strip() for ln in text.splitlines()
-                     if "git diff" in ln and "--name-only" in ln and not ln.strip().startswith("#")]
-            self.assertTrue(diffs, wf)
-            for d in diffs:
-                self.assertIn("--no-renames", d, f"{wf}: {d}")
+            self.assertIn("tools/changed_paths.py list --range", text, wf)
 
 
 if __name__ == "__main__":

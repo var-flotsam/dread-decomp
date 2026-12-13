@@ -133,7 +133,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base != null) }}
 
 env:
-  # Changed paths (git diff --no-renames --name-only) that make a pull request run the check: everything
+  # Changed paths (tools/changed_paths.py list: diff-tree, no renames, submodules counted) that make a pull request run the check: everything
   # the matching build compiles or includes, the statuses it writes, and the tools that do it: check.py,
   # every tools/ module it imports (transitively, function-level imports included) and the data/ files
   # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
@@ -207,10 +207,12 @@ jobs:
             echo "fnlist=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # --no-renames: a file moved out of a watched path (src/ to drafts/) lists its old path too.
-          git diff --no-renames --name-only "$range" > "$RUNNER_TEMP/changed.txt"
-          echo "$(wc -l < "$RUNNER_TEMP/changed.txt") files changed; the ones the check depends on:"
-          if grep -E "$DECOMP_PATHS" "$RUNNER_TEMP/changed.txt"; then
+          # tools/changed_paths.py: NUL-separated, never quoted (a non-ASCII path is itself), no rename detection (a
+          # file moved out of a watched path, src/ to drafts/, lists its old path too), a submodule pointer counted
+          # whatever .gitmodules' `ignore` says; the patterns are matched in Python.
+          python3 tools/changed_paths.py list --range "$range" --out "$RUNNER_TEMP/changed.txt"
+          echo "$(python3 tools/changed_paths.py count --list "$RUNNER_TEMP/changed.txt") files changed; the ones the check depends on:"
+          if python3 tools/changed_paths.py match --list "$RUNNER_TEMP/changed.txt" "$DECOMP_PATHS"; then
             echo "paths=true" >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" = push ]; then
             echo "(none in this push; a push decides from the tree: the check runs unless these inputs already passed)"
@@ -220,14 +222,14 @@ jobs:
             echo "paths=false" >> "$GITHUB_OUTPUT"
           fi
           echo "the ones the result-used check depends on:"
-          if grep -E "$ABI_PATHS" "$RUNNER_TEMP/changed.txt"; then
+          if python3 tools/changed_paths.py match --list "$RUNNER_TEMP/changed.txt" "$ABI_PATHS"; then
             echo "abi=true" >> "$GITHUB_OUTPUT"
           else
             echo "(none: that step is skipped)"
             echo "abi=false" >> "$GITHUB_OUTPUT"
           fi
           echo "the ones the function list's regeneration depends on:"
-          if grep -E "$FNLIST_PATHS" "$RUNNER_TEMP/changed.txt"; then
+          if python3 tools/changed_paths.py match --list "$RUNNER_TEMP/changed.txt" "$FNLIST_PATHS"; then
             echo "fnlist=true" >> "$GITHUB_OUTPUT"
           else
             echo "(none: the list is checked against the dump only, not regenerated)"
@@ -253,7 +255,7 @@ jobs:
           git show "$base:data/equivalence.csv" > "$RUNNER_TEMP/eq_base.csv" 2>/dev/null || : > "$RUNNER_TEMP/eq_base.csv"
           git show "$PR_HEAD:data/equivalence.csv" > "$RUNNER_TEMP/eq_head.csv" 2>/dev/null || : > "$RUNNER_TEMP/eq_head.csv"
           tools=""
-          if grep -E "$EQUIV_TOOLS" "$RUNNER_TEMP/changed.txt"; then
+          if python3 tools/changed_paths.py match --list "$RUNNER_TEMP/changed.txt" "$EQUIV_TOOLS"; then
             tools="--tools-changed --seed $base:$PR_NUMBER"
           fi
           python3 tools/equiv_audit.py changed --base "$RUNNER_TEMP/eq_base.csv" --head "$RUNNER_TEMP/eq_head.csv" \
@@ -269,7 +271,7 @@ jobs:
       # input, only documentation say, skips the check it already passed.
       - id: inputs
         run: |
-          hash=$(git ls-tree -r HEAD | awk -F '\t' '$2 ~ ENVIRON["DECOMP_PATHS"]' | sha256sum | cut -c1-64)
+          hash=$(python3 tools/changed_paths.py inputs --rev HEAD "$DECOMP_PATHS")
           echo "inputs: $hash"
           echo "hash=$hash" >> "$GITHUB_OUTPUT"
       - id: passed
