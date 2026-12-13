@@ -57,14 +57,25 @@ The proof (prove()), on the original's code alone, nothing sampled:
              register holds its 64-bit value in its low 32 bits, so its 32-bit and 64-bit facts are one. The
              branch is decided when a form of its condition is decided by the facts of the same form; the argument
              recorded is the set of forms used ("contradiction" for a suffix closed as impossible).
+  spills     where the paths above refuse, the proof is tried once more keeping the stack across calls, when the
+             function's frame never escapes (_private_frame: following every path from the entry, no value made
+             from sp is ever an argument or the target of a call, or stored anywhere, so no callee is given an
+             address in the frame). Then a store whose address is sp's root term plus a constant at or above sp's
+             own at a call (the frame the function has allocated: a callee writes below the sp it is called with)
+             is still the last store of its bytes after the call, and a load of exactly those bytes reads what it
+             stored (as above, and for `stp` and `ldp` of general registers too, part by part). Such a proof's
+             argument names `spill`; a proof that needs no spill is what it was.
 
 What a proof assumes: what tools/dread/symbolic.py assumes of an instruction (its operand-role table, capstone's
 decoding, an instruction a function of the registers it reads and, a load, of the bytes it reads); a callee changes
 no register but the caller-saved ones and the flags (AAPCS64) and returns where it was called from, or not at all;
 memory changes only by the function's own stores and by its calls, barriers and acquire or release accesses (no
 other thread writes it between two of those; the emulator test runs one thread), and nothing is mapped below
-NULL_PAGE; the code is entered only at its entry (checked as above). These are the emulator test's own model:
-what it runs, it runs under them.
+NULL_PAGE; the code is entered only at its entry (checked as above); and (spills) a callee writes the caller's frame
+only through addresses in it that the caller gave it (in an argument register, or stored where it can read them;
+tools/pcode_emu.py writes the stack only as out-parameters through x0-x8 and through stack objects whose address
+escaped) and below the sp it is called with. These are the emulator test's own model: what it runs, it runs under
+them.
 
 Which instructions then never run (cut_instructions()): those the function's entry reaches through the graph, but
 not once every recorded and proved outcome is taken out of it. equiv_test.coverage_verdict does not require them.
@@ -94,7 +105,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "data" / "unflippable_branches.csv"
 FIELDS = ["function", "branch", "never", "argument", "digest"]
 NEVER = ("taken", "not taken")
-ARGUMENTS = ("bit", "contradiction", "flags", "value")   # the first prover's forms
+ARGUMENTS = ("bit", "contradiction", "flags", "spill", "value")   # the first prover's forms (spill: the stack kept)
 RANGES = "ranges"       # the argument of a row the second prover proved (tools/dread/branch_ranges.py), alone
 VERSION = "2.1.0"       # the original whose image default_tables() reads jump tables from (tools/unflippable.py sets it)
 DIGEST = "o1"           # the digest's format: sha256 of the function's address, size and the original's bytes
@@ -543,9 +554,10 @@ class Proof:
 class _Run:
     """One path suffix run forward on terms (the module's docstring, "terms")."""
 
-    def __init__(self, g: _Graph, ids: dict):
+    def __init__(self, g: _Graph, ids: dict, spill: bool = False):
         self.g = g
         self.ids = ids            # shared across suffixes of one proof: the same key is the same term
+        self.spill = spill        # keep the frame's stores across calls (the module's docstring, "spills")
         self.regs: dict = {}
         self.aff: dict = {}
         self.zext: set = set()    # terms written through a 32-bit register: the upper half is zero
@@ -601,7 +613,7 @@ class _Run:
         fl = self.reg(symbolic.FLAGS) if op.rflags else None
         acc = self._access(op) if op.access is not None else None
         if op.kind in ("call", "tail"):
-            self.seg, self.stores = self.seg + 1, []
+            self.seg, self.stores = self.seg + 1, self._kept() if self.spill else []
             for loc in symbolic.CALLER_SAVED:
                 self.regs[loc] = self.t("call", self.pos, loc)
             for loc in symbolic.VECTOR_SAVED:
@@ -622,7 +634,8 @@ class _Run:
             hits = [(p, a, v) for p, a, v in self.stores if symbolic._may_alias(acc, a)]
             got = self._forwarded(op, insn, acc, hits[-1]) if hits and op.kind == "load" else None
             if got is not None:   # (the bytes a store left, read back whole: the stored value)
-                self.regs[op.defs[0]] = got
+                for d, term in zip(op.defs, got):
+                    self.regs[d] = term
                 return
             term = self.t("i", op.sig, uses, fl, ("mem", self.seg, tuple(p for p, _, _ in hits)))
             if op.kind == "acquire":
@@ -657,6 +670,12 @@ class _Run:
                 # (a register compared with itself, the same term: equal, so Z and C set, N and V clear)
                 self.facts.flags[("f", flags)] = self.facts.flags.get(("f", flags), set(range(16))) & {0b0110}
 
+    def _kept(self) -> list:
+        """The stores a call leaves (spills): every store, in order, still a store that may reach its bytes, but
+        only one into the frame at or above sp keeps its value (to be read back); _private_frame holds."""
+        root, c = self._aff(self.reg(("sp",)))
+        return [(p, a, v if a[0] == (root, None, None) and a[1] >= c else None) for p, a, v in self.stores]
+
     @staticmethod
     def _constant(insn) -> tuple[int, int] | None:
         """(width, value) of a `mov` of an immediate or of the zero register into a general register."""
@@ -675,42 +694,56 @@ class _Run:
         return None
 
     def _stored(self, insn, before: dict):
-        """(size, term) of the value a plain `str`/`stur` of a general register stores, or None."""
+        """The parts ((offset from the access, size, term), ...) of the values a plain `str`/`stur` of a general
+        register stores (spills: and an `stp` of two), or None."""
         from capstone import arm64_const as c
         from dread import renaming
         ops = insn.operands
-        if insn.mnemonic not in ("str", "stur") or len(ops) != 2 or ops[0].type != c.ARM64_OP_REG \
-                or ops[1].type != c.ARM64_OP_MEM or insn.writeback:
+        pair = insn.mnemonic == "stp" and self.spill
+        if insn.mnemonic not in ("str", "stur") and not pair or len(ops) != 2 + pair \
+                or any(o.type != c.ARM64_OP_REG for o in ops[:-1]) or ops[-1].type != c.ARM64_OP_MEM \
+                or insn.writeback:
             return None
-        name = insn.reg_name(ops[0].reg)
-        if name in ("wzr", "xzr"):
-            zero = self.t("zero")
-            self.zext.add(zero)
-            self.facts.add(("value", (32, zero), [(0, 0)]), True)
-            return (4 if name[0] == "w" else 8), zero
-        loc = renaming._reg(name)
-        if name[:1] not in "wx" or loc not in before:
-            return None
-        return (4 if name[0] == "w" else 8), before[loc]
+        parts = []
+        for j, o in enumerate(ops[:-1]):
+            name = insn.reg_name(o.reg)
+            size = 4 if name[:1] == "w" else 8
+            if name in ("wzr", "xzr"):
+                zero = self.t("zero")
+                self.zext.add(zero)
+                self.facts.add(("value", (32, zero), [(0, 0)]), True)
+                parts.append((j * size, size, zero))
+                continue
+            loc = renaming._reg(name)
+            if name[:1] not in "wx" or loc not in before:
+                return None
+            parts.append((j * size, size, before[loc]))
+        return tuple(parts)
 
-    def _forwarded(self, op, insn, acc, last) -> int | None:
-        """The term a plain `ldr`/`ldur` of a general register reads when the last store that may reach its bytes
-        wrote exactly them (the same root term, offset and size) from a general register: the stored term itself,
-        for 8 bytes, or for 4 bytes when that term's upper half is zero (it was written through a 32-bit register),
-        so the value is the same whole. Else None (the load is a term of its own)."""
+    def _forwarded(self, op, insn, acc, last) -> list | None:
+        """The terms a plain `ldr`/`ldur` of a general register (spills: and an `ldp` of two) reads when the last
+        store that may reach its bytes wrote each of them exactly (the same root term, with no index, offset and
+        size) from a general register: the stored term itself, for 8 bytes, or for 4 bytes when that term's upper
+        half is zero (it was written through a 32-bit register), so the value is the same whole. Else None (the
+        load is a term of its own). The last store wrote every byte of a part it holds, so nothing came between."""
         from capstone import arm64_const as c
         ops = insn.operands
         _, at, value = last
-        if insn.mnemonic not in ("ldr", "ldur") or len(ops) != 2 or ops[0].type != c.ARM64_OP_REG \
-                or insn.writeback or value is None or len(op.defs) != 1:
+        pair = insn.mnemonic == "ldp" and self.spill
+        if insn.mnemonic not in ("ldr", "ldur") and not pair or len(ops) != 2 + pair \
+                or any(o.type != c.ARM64_OP_REG for o in ops[:-1]) or insn.writeback or value is None \
+                or len(op.defs) != 1 + pair or at[0] != acc[0]:
             return None
-        name = insn.reg_name(ops[0].reg)
-        size = 4 if name[:1] == "w" else 8 if name[:1] == "x" else None
-        if size is None or at[:3] != acc[:3] or at[2] != size or value[0] != size:
-            return None
-        if size == 4 and value[1] not in self.zext:
-            return None
-        return value[1]
+        parts = {(at[1] + off, size): term for off, size, term in value}
+        got = []
+        for j, o in enumerate(ops[:-1]):
+            name = insn.reg_name(o.reg)
+            size = 4 if name[:1] == "w" else 8 if name[:1] == "x" else None
+            term = parts.get((acc[1] + j * (size or 0), size))
+            if size is None or term is None or size == 4 and term not in self.zext:
+                return None
+            got.append(term)
+        return got
 
     @staticmethod
     def _dest_widths(insn) -> dict:
@@ -798,11 +831,11 @@ class _Run:
         return out
 
 
-def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict) -> tuple[str, bool | None, set]:
+def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict, spill: bool = False) -> tuple[str, bool | None, set]:
     """Run the suffix `path` (block starts, the last one holding the branch as its last instruction). Returns
     ("impossible", None, forms) when its facts contradict each other, ("decided", taken, forms) when they decide
     the branch, ("open", None, set()) otherwise."""
-    run = _Run(g, ids)
+    run = _Run(g, ids, spill)
     for j, s in enumerate(path):
         last = j == len(path) - 1
         stop = branch_k if last else g.end[s] - 1
@@ -843,13 +876,29 @@ def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict) -> tuple[str, 
 def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
     """A proof that the conditional branch at `branch` of the original function at `base` (its bytes: `code`) is
     never taken (`taken` True) or never falls through (`taken` False), by the rules in the module's docstring.
-    Raises Refused, saying why, when it cannot be shown."""
+    Raises Refused, saying why, when it cannot be shown. The paths are tried first as they always were; only where
+    they refuse, with the frame kept across calls ("spills"), so a proof without that is the one it always was."""
     g = _graph(code, base)
     k = (branch - base) // 4
     if not (0 <= k < len(g.ops)) or (branch - base) % 4 or g.ops[k].kind != "cbranch":
         raise Refused(f"{branch:#x} is not a conditional branch of the function at {base:#x}")
     if (g.ops[k].target - base) // 4 == k + 1:
         raise Refused(f"{branch:#x}: both of its outcomes go to the next instruction")
+    try:
+        return _prove(g, k, taken, False)
+    except Refused:
+        if not _private_frame(g):
+            raise
+        try:
+            return _prove(g, k, taken, True)
+        except Refused:
+            pass
+        raise
+
+
+def _prove(g: _Graph, k: int, taken: bool, spill: bool) -> Proof:
+    """prove() on the graph, with the frame's stores kept across calls or not (`spill`)."""
+    branch = g.base + 4 * k
     blk = g.block_of(k)
     ids: dict = {}
     todo = [[blk]]
@@ -861,7 +910,7 @@ def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
         taken_n += 1
         if taken_n > MAX_PATHS:
             raise Refused(f"more than {MAX_PATHS} paths to {branch:#x}")
-        state, got, used = _suffix(g, path, k, ids)
+        state, got, used = _suffix(g, path, k, ids, spill)
         if state == "impossible" or (state == "decided" and got != taken):
             forms |= used
             continue
@@ -877,7 +926,66 @@ def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
             raise Refused(f"undecided after {MAX_BLOCKS} blocks: {where}")
         for p in g.preds[first]:
             todo.append([p, *path])
+    if spill:
+        forms.add("spill")
     return Proof("+".join(x for x in ARGUMENTS if x in forms), taken_n)
+
+
+def _private_frame(g: _Graph) -> bool:
+    """Whether no callee can be given an address in the function's frame (the module's docstring, "spills"): on
+    every path from the entry, a register that may hold a value made from sp (sp itself, and whatever an
+    instruction that reads one writes; a load reads memory, never such a value, as none is ever stored; a call
+    leaves none in the registers it writes) is never an argument register or the target of a call or tail call,
+    and never stored, however (the data registers of a store, of an atomic, an exclusive or a release)."""
+    from capstone import arm64_const as c
+    from dread import renaming, symbolic
+    sp = ("sp",)
+    callee_gets = set(renaming.ARGS) | {("x", 8)}
+    state: dict[int, frozenset] = {0: frozenset({sp})}
+    todo = [0]
+    while todo:
+        s = todo.pop()
+        made = set(state[s])
+        for k in range(s, g.end[s]):
+            op = g.ops[k]
+            if op.kind in ("call", "tail"):
+                if made & ((callee_gets | set(op.uses)) - {sp}):
+                    return False
+                made -= set(symbolic.CALLER_SAVED) | set(symbolic.VECTOR_SAVED) | {symbolic.FLAGS}
+            elif op.access is not None:
+                base_loc, index_loc = op.access[0], op.access[1]
+                data = set(op.uses) - {base_loc, index_loc}
+                if op.kind not in ("load", "acquire"):   # (a store, a release, an atomic: its data registers)
+                    insn = g.insns[k]
+                    for o in insn.operands:
+                        if o.type == c.ARM64_OP_REG:
+                            try:
+                                loc = renaming._reg(insn.reg_name(o.reg))
+                            except renaming.NoProof:
+                                return False
+                            if loc is not None:
+                                data.add(loc)
+                if made & data:
+                    return False
+                wb = op.access[5] is not None and base_loc in made
+                made -= set(op.defs)
+                if wb:
+                    made.add(base_loc)
+            elif made & (set(op.uses) | ({symbolic.FLAGS} if op.rflags else set())):
+                made |= {d for d in op.defs if d is not None}
+                if op.wflags:
+                    made.add(symbolic.FLAGS)
+            else:
+                made -= set(op.defs)
+                if op.wflags:
+                    made.discard(symbolic.FLAGS)
+            made.add(sp)
+        for t in g.succ.get(s, []):
+            new = state.get(t, frozenset()) | made
+            if new != state.get(t):
+                state[t] = frozenset(new)
+                todo.append(t)
+    return True
 
 
 def candidates(code: bytes, base: int) -> list[tuple[int, bool, Proof | str]]:

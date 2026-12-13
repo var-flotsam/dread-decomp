@@ -303,5 +303,94 @@ class Table(unittest.TestCase):
         self.assertTrue(cli.check(Orig, [bad], {}))                             # a row whose proof fails
 
 
+
+class Spills(unittest.TestCase):
+    """A value spilled to the frame and loaded back after a call (the module's docstring, "spills"). Functions in the
+    fuzzer's specs (tools/tests/test_unflippable_fuzz.py: subsp, addspsp, addsp, stpx, ldpx; 31 as a base is sp)."""
+
+    @staticmethod
+    def code(items):
+        from tools.tests import test_unflippable_fuzz as fz
+        return fz.assemble(items)[0], fz.A
+
+    def prove(self, items, at, taken=True):
+        code, a = self.code(items)
+        return uf.prove(code, a, a + 4 * at, taken)
+
+    @staticmethod
+    def spilled(mid, store=("str", 8, 0, 31, 8), load=("ldr", 8, 1, 31, 8)):
+        # sub sp, sp, #32; cbz x0, out; [store x0 to the frame]; [mid]; [load it into x1]; cbz x1, out;
+        # add sp, sp, #32; ret; out: ret. x1 is x0 as it was before the calls, so not zero.
+        items = [("subsp", 32), ("cbz", 64, 0, None), store, *mid, load, ("cbz", 64, 1, None), ("addspsp", 32),
+                 ("ret",), ("ret",)]
+        return [x[:-1] + (len(items) - 1,) if x[-1] is None else x for x in items], len(items) - 4
+
+    def test_a_spill_carries_a_fact_across_calls(self):
+        items, at = self.spilled([("bl",), ("bl",)])
+        self.assertEqual(self.prove(items, at).argument, "spill+value")
+        code, a = self.code(items)
+        g = uf._graph(code, a)
+        self.assertTrue(uf._private_frame(g))
+        with self.assertRaises(uf.Refused):   # (the paths alone: the load after the call is a new value)
+            uf._prove(g, at, True, False)
+        with self.assertRaises(uf.Refused):   # (and it can be zero no more than before: the other way is open)
+            self.prove(items, at, False)
+
+    def test_a_pair(self):
+        for store, load in ((("stpx", 2, 0, 31, 0), ("ldpx", 2, 1, 31, 0)),    # (x0 the pair's second half)
+                            (("stpx", 0, 2, 31, 8), ("ldr", 8, 1, 31, 8)),     # (a pair stored, one half loaded)
+                            (("str", 8, 0, 31, 8), ("ldpx", 1, 2, 31, 8))):    # (one stored, a pair loaded)
+            with self.subTest(store=store, load=load):
+                items, at = self.spilled([("bl",)], store, load)
+                if load[0] == "ldpx" and store[0] == "str":
+                    with self.assertRaises(uf.Refused):   # (the pair's other half was not that store's)
+                        self.prove(items, at)
+                else:
+                    self.assertEqual(self.prove(items, at).argument, "spill+value")
+
+    def test_four_bytes_of_a_value_whose_upper_half_is_zero(self):
+        # (mov w0, w0 first: then 4 bytes hold it whole)
+        items, at = self.spilled([("bl",)], ("str", 4, 0, 31, 8), ("ldr", 4, 1, 31, 8))
+        items.insert(1, ("movr", 32, 0, 0))
+        items = [x[:-1] + (x[-1] + 1,) if x[0] == "cbz" else x for x in items]
+        self.assertEqual(self.prove(items, at + 1, True).argument, "spill+value")
+
+    def test_what_breaks_it(self):
+        for name, mid in (("the slot's address passed to the call", [("addsp", 0, 8), ("bl",)]),
+                          ("an address in the frame stored away", [("addsp", 3, 16), ("str", 8, 3, 20, 0), ("bl",)]),
+                          ("an address in the frame kept in a callee-saved register and passed later",
+                           [("addsp", 19, 0), ("bl",), ("movr", 64, 0, 19), ("bl",)]),
+                          ("sp above the slot at the call", [("addspsp", 32), ("bl",), ("subsp", 32)]),
+                          ("the function's own store over the slot", [("addsp", 9, 8), ("str", 8, 31, 9, 0), ("bl",)])):
+            with self.subTest(name):
+                items, at = self.spilled(mid)
+                code, a = self.code(items)
+                self.assertEqual(uf._private_frame(uf._graph(code, a)), "address" not in name)
+                with self.assertRaises(uf.Refused):
+                    self.prove(items, at)
+
+    def test_an_escape_on_another_path_counts(self):
+        # cbz x2 over `add x0, sp, #8; bl`: the frame escapes on one path, so no path keeps it
+        items, at = self.spilled([("cbz", 64, 2, 6), ("addsp", 0, 8), ("bl",), ("bl",)])
+        code, a = self.code(items)
+        self.assertFalse(uf._private_frame(uf._graph(code, a)))
+        with self.assertRaises(uf.Refused):
+            self.prove(items, at)
+
+    def test_a_proof_without_a_spill_is_what_it_was(self):
+        # the same test twice with no call between: the paths prove it, and the argument names no spill
+        items = [("subsp", 32), ("cbz", 64, 0, 6), ("str", 8, 0, 31, 8), ("ldr", 8, 1, 31, 8), ("cbz", 64, 1, 6),
+                 ("addspsp", 32), ("ret",)]
+        self.assertEqual(self.prove(items, 4).argument, "value")
+
+    def test_a_spill_row_is_read_back(self):
+        items, at = self.spilled([("bl",)])
+        code, a = self.code(items)
+        row = uf.Row(a, a + 4 * at, "taken", "spill+value", uf.code_digest(code, a))
+        self.assertEqual(uf.row_problems(row, code), [])
+        self.assertEqual(uf.exempt(a, code, [row]).outcomes, {(a + 4 * at, True)})
+        wrong = uf.Row(a, a + 4 * at, "taken", "value", uf.code_digest(code, a))
+        self.assertTrue(uf.row_problems(wrong, code))
+
 if __name__ == "__main__":
     unittest.main()
