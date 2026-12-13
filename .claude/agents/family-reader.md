@@ -39,7 +39,7 @@ command per step, or a script file; wait for a background command's notification
    family's earlier rows in `data/family_reads.csv` (all of them, before you draw). They are the standard you
    apply: what earlier readers counted as a fail, which reach they followed, how they settled close calls.
 2. `PY tools/family_read.py draw <family> --json build/<job>/sample.json`, once.
-3. `git add data/family_reads.csv`, commit ("Draw a sampled read of <family>, seed <seed>", with the endings
+3. `git add data/family_reads.csv data/family_reads/` (the row and the read's side file of text hashes), commit ("Draw a sampled read of <family>, seed <seed>", with the endings
    the setup skill gives), `git push -u origin <branch>`. Only then go on.
 4. If the draw printed `REJUDGE` lines, read those functions first (a `GONE` line is not read), then each of the sampled functions. For each: `PY tools/refl_families.py --why <file> <function>` shows why
    it is in the family and what is in its reach; read the function's text, and in that reach every declaration
@@ -75,7 +75,7 @@ command per step, or a script file; wait for a background command's notification
      `--cause include/base/DeferredSet.h`), or the generator under `tools/` when the generated text itself is at
      fault. A cause is a file under `include/`, `src/`, `tools/` or `data/`, written plainly (no `./`), and never a
      generated file (`src/reflection/`, `include/reflected/`, `data/functions/` and the others `.gitattributes`
-     marks) or `data/family_reads.csv`: `record` refuses those. When a generated header is at fault, name its
+     marks), `data/family_reads.csv` or `data/family_reads/`: `record` refuses those. When a generated header is at fault, name its
      generator or the hand-kept data file it is built from (such as `data/class_members.csv`), not the header. A
      failed read clears once one of its cause files changes by content (owner, 2026-12-12), so name each file a fix
      would have to touch, and no other.

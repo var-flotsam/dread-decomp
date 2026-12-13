@@ -60,11 +60,17 @@ the rows were added by hand, seed and all. Now:
 What this enforces and what it does not: a seed cannot be re-drawn for the same family, release, origin/main commit
 and position in the file, and `check` fails a row whose seed is not the derived one. A session can still choose the
 commit it draws on (draw again after origin/main moves, or after another row is added), and committing the pending row
-before the sample is read is the convention, not enforced: a draw discarded before it is committed leaves no trace.
+before the sample is read is the convention, not enforced: a draw discarded before it is committed leaves no trace
+but its untracked side file of text hashes, which `check` reports until it is removed or the same draw is made again.
 The cause files' content is not an input of the seed (the cleared rows' seeds are), so editing a cause file in a
 working tree, or committing several edits on a branch, does not change the sample. Merging an edit does: it moves
 origin/main, which is an input, as any merge does. So a session could clear a read and redraw after each merged
 edit; what holds then is the re-judge (a trivial edit leaves the failed functions failing, and the read with them).
+
+Each draw also writes the sample's text hashes to a side file, data/family_reads/<family>-<seed>.csv
+(tools/read_hash.py; owner, 2026-12-11, R2-6 step 1): within a release, a function whose text changed since its draw
+counts as unread (tools/progress.py's pooled). `check` wants one for every drawn row from read_hash.HASHES_FROM_ROW on
+and none that no row names; `check --base` fails one of the base that changed or is gone.
 
 The sub-families of src/reflection/ (tools/refl_families.py) are the families this draws for; a family read whole
 has no sampler here.
@@ -96,6 +102,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import progress  # noqa: E402
+import read_hash  # noqa: E402
 
 SCOPE = "src/reflection/*.cpp"   # the scope of a sub-family's row (the rule, not the glob, decides membership)
 VERDICTS = ("pass", "fail", "pending")
@@ -345,14 +352,18 @@ def lines_of(path: Path) -> list[str]:
 
 
 def problems(path: Path, git=None, legacy: int = LEGACY_ROWS, imports_from: int = IMPORTS_FROM_ROW,
-             cause_from: int = CAUSE_FROM_ROW) -> list[str]:
-    """What is wrong with the file (the `check` command); `git` stands in for progress._git in tests, and `legacy`,
-    `imports_from` and `cause_from` for LEGACY_ROWS, IMPORTS_FROM_ROW and CAUSE_FROM_ROW."""
+             cause_from: int = CAUSE_FROM_ROW, hashes_from: int = read_hash.HASHES_FROM_ROW) -> list[str]:
+    """What is wrong with the file (the `check` command) and with its side files of text hashes (read_hash; one for
+    each drawn row from `hashes_from` on, none that no row names); `git` stands in for progress._git in tests, and
+    `legacy`, `imports_from`, `cause_from` and `hashes_from` for LEGACY_ROWS, IMPORTS_FROM_ROW, CAUSE_FROM_ROW and
+    read_hash.HASHES_FROM_ROW."""
     git = git or progress._git
     lines = lines_of(path)
     if not lines or lines[0] != ",".join(progress.FAMILY_COLUMNS):
         return [f"{path.name}: the header is not {','.join(progress.FAMILY_COLUMNS)}"]
     out, pending, seeds, last_date, index = [], {}, {}, "", 0
+    folder = read_hash.side_dir(path)
+    named_sides: set[str] = set()
     earlier: dict[str, list[dict]] = {}   # family -> its rows above
     for n, line in enumerate(lines[1:], 2):
         if not line.strip():
@@ -391,6 +402,16 @@ def problems(path: Path, git=None, legacy: int = LEGACY_ROWS, imports_from: int 
                        "generator_commit is the release's commit, not the read's, so a change of the cause cannot be "
                        "measured from it")
         mine.append(r)
+        side = read_hash.side_file(r, folder)
+        if side is not None:
+            named_sides.add(side.name)
+        if index >= hashes_from and r["seed"].strip():
+            if side is None or not side.is_file():
+                out.append(f"{where}: no side file of text hashes ({read_hash.side_dir(Path(path.name)).name}/"
+                           f"{side.name if side else '?'}; tools/family_read.py draw writes it)")
+            else:
+                size_n = r["sample_size"].strip()
+                out += [f"{where}: {p}" for p in read_hash.problems(side, int(size_n) if size_n.isdigit() else None)]
         if cause and v != "fail":
             out.append(f"{where}: a cause on a {v or 'blank'} row: only a failed read names one")
         elif cause:
@@ -446,6 +467,11 @@ def problems(path: Path, git=None, legacy: int = LEGACY_ROWS, imports_from: int 
                 out.append(f"{where}: seed {seed} already drawn for {r['family']} (line {seeds[(r['family'], seed)]})")
             else:
                 seeds[(r["family"], seed)] = n
+    if folder.is_dir():
+        for p in sorted(folder.iterdir()):
+            if p.name not in named_sides:
+                out.append(f"{folder.name}/{p.name}: no drawn row of {path.name} names this side file "
+                           "(<family>-<seed>.csv)")
     for family, ns in pending.items():
         if len(ns) > 1:
             out.append(f"{path.name}: {family} has {len(ns)} pending draws (lines {', '.join(map(str, ns))}); one at "
@@ -472,18 +498,20 @@ def base_problems(path: Path, base: str, git=None, rel: str = "data/family_reads
     """What `check --base` adds: against the merge base of `base` and HEAD, every read recorded there is still in the
     file (found by family, generator_commit, date and seed) with the same FIXED_COLUMNS, those the base's file
     has, and a draw pending there keeps its `rejudge`. So a cause or a failed function cannot be edited after the
-    read (coordinator's review of #1219). `rel` is the file's path in the repository; `git` stands in for
+    read (coordinator's review of #1219). Every side file of text hashes the base has (read_hash) is still there,
+    unchanged. `rel` is the file's path in the repository; `git` stands in for
     progress._git in tests."""
     git = git or progress._git
     code, mb = git("merge-base", base, "HEAD")
     if code != 0 or not mb.strip():
         return [f"git cannot find the merge base of {base} and HEAD: fetch {base} first"]
+    out = side_problems(path, mb.strip(), git, rel)
     code, text = git("show", f"{mb.strip()}:{rel}")
     if code != 0:
-        return []   # the file is new
+        return out   # the file is new
     lines = [ln for ln in text.splitlines() if ln.strip()]
     if not lines:
-        return []
+        return out
     columns = next(csv.reader([lines[0]]))
     key_of = lambda r: tuple((r.get(k) or "").strip() for k in ("family", "generator_commit", "date", "seed"))  # noqa: E731
     head: dict[tuple, list[dict]] = {}
@@ -491,7 +519,6 @@ def base_problems(path: Path, base: str, git=None, rel: str = "data/family_reads
         if ln.strip():
             r = parse(ln)
             head.setdefault(key_of(r), []).append(r)
-    out = []
     for n, ln in enumerate(lines[1:], 2):
         values = next(csv.reader([ln]))
         old = {c: (values[i] if i < len(values) else "") for i, c in enumerate(columns)}
@@ -506,6 +533,40 @@ def base_problems(path: Path, base: str, git=None, rel: str = "data/family_reads
             if c in columns and (old.get(c) or "").strip() != (new.get(c) or "").strip():
                 out.append(f"{where}: its {c} changed against the base ({(old.get(c) or '').strip()!r} -> "
                            f"{(new.get(c) or '').strip()!r}); a recorded read keeps it")
+    return out
+
+
+def side_problems(path: Path, mb: str, git, rel: str = "data/family_reads.csv") -> list[str]:
+    """The side files of text hashes that differ in the working tree from the commit that first added them (renames
+    read as a delete and an add, so a file moved away and back, or deleted and added again, is held to its first
+    version), and those
+    at the commit `mb` (base_problems) that are gone from, or differ in, the working tree: a read's hashes are
+    written once, at its draw, and committed with its pending row."""
+    folder = posixpath.splitext(rel)[0]
+    out = []
+    here = read_hash.side_dir(path)
+    for p in sorted(here.iterdir()) if here.is_dir() else []:
+        code, adds = git("log", "--no-renames", "--diff-filter=A", "--format=%H", "HEAD", "--",
+                         f"{folder}/{p.name}")
+        added = adds.split()[-1] if code == 0 and adds.split() else ""   # the oldest: a later add-again counts not
+        if not added:
+            continue   # not committed yet
+        code, first = git("show", f"{added}:{folder}/{p.name}")
+        if code == 0 and p.is_file() and p.read_text(encoding="utf-8").splitlines() != first.splitlines():
+            out.append(f"{folder}/{p.name}: a side file of text hashes changed since the commit that first added it "
+                       f"({added[:12]}); draw writes it once")
+    code, names = git("ls-tree", "--name-only", f"{mb}:{folder}")
+    if code != 0:
+        return out   # no side file at the base
+    for name in [n.strip() for n in names.splitlines() if n.strip()]:
+        code, old = git("show", f"{mb}:{folder}/{name}")
+        if code != 0:
+            continue
+        now = read_hash.side_dir(path) / name
+        if not now.is_file():
+            out.append(f"{folder}/{name}: a side file of text hashes at the base is gone")
+        elif now.read_text(encoding="utf-8").splitlines() != old.splitlines():
+            out.append(f"{folder}/{name}: a side file of text hashes changed against the base; draw writes it once")
     return out
 
 
@@ -532,10 +593,11 @@ def rejudge_entries(family: str, earlier: list[dict], commit: str, paths: list[s
 
 def draw(family: str, path: Path, count: int, version: str, git=None, state=None, sampler=None,
          today: str | None = None, size_why: str = "", base_ref: str = "origin/main",
-         index=None) -> tuple[dict, list, list]:
+         index=None, hasher=None) -> tuple[dict, list, list]:
     """Append a pending row for a new read of `family` and return (row, sample, the rejudge_entries); SystemExit with
     the reason when a draw is refused (the module docstring). `git`, `state`, `sampler`, `index` (generated) and
-    `today` stand in for the real ones in tests. The seed is derive_seed's, never given."""
+    `today` stand in for the real ones in tests. The seed is derive_seed's, never given. The sample's text hashes
+    (`hasher`, read_hash.text_hash's by default) go into the read's side file (read_hash.side_file)."""
     git = git or progress._git
     sampler = sampler or sample
     index = index or generated
@@ -583,6 +645,19 @@ def draw(family: str, path: Path, count: int, version: str, git=None, state=None
     picked, population = sampler(family, seed, count, version)
     if not picked:
         raise SystemExit(f"{family} has no functions in check.py's cache for {version}: run check.py first")
+    side = read_hash.side_file({"family": family, "seed": str(seed)}, read_hash.side_dir(path))
+    if side is None:
+        raise SystemExit(f"{family!r} cannot name a side file of text hashes (lowercase letters, digits, - and _)")
+    if hasher is None:
+        import refl_families
+        shared = refl_families.Headers(ROOT)
+        hasher = lambda f, n: read_hash.text_hash(f, n, ROOT, shared)  # noqa: E731
+    hashes = []
+    for f, a, n in picked:
+        found = hasher(f, n)
+        if found is None:
+            raise SystemExit(f"no text hash for {n} ({f}, {a:#x}): its file or class macro is not found")
+        hashes.append(found)
     notes = (f"drawn by tools/family_read.py: random.Random({seed}).sample over the {population} functions "
              f"tools/refl_families.py puts in {family}, sorted by address")
     if len(picked) != STANDARD_SIZE:
@@ -594,6 +669,7 @@ def draw(family: str, path: Path, count: int, version: str, git=None, state=None
     row = {"family": family, "scope": SCOPE, "generator_commit": head, "date": today or datetime.date.today().isoformat(),
            "sample_size": str(len(picked)), "verdict": "pending", "reader": "", "notes": notes,
            "failed": "", "seed": str(seed), "seed_from": base.strip(), "rejudge": progress.LIST_SEP.join(rejudge)}
+    read_hash.write(side, picked, hashes)
     text = path.read_text(encoding="utf-8")
     path.write_text(text + ("" if text.endswith("\n") else "\n") + serialize(row) + "\n", encoding="utf-8")
     return row, picked, entries
@@ -638,8 +714,19 @@ def record(family: str, path: Path, failed: int, reader: str, notes: str, cause:
         raise SystemExit(f"--failed {failed} with {len(sampled_failed)} --failed-function: name each sampled function "
                          "that failed, once")
     address: dict[str, int] = {}
+    side = read_hash.side_file(row, read_hash.side_dir(path))
+    row_no = sum(1 for ln in lines[1:at[0] + 1] if ln.strip())
+    wants_side = row_no >= read_hash.HASHES_FROM_ROW or (side is not None and side.is_file())
+    if wants_side and (side is None or not side.is_file()):
+        raise SystemExit(f"no side file of text hashes for this draw ({read_hash.side_dir(Path(path.name)).name}/"
+                         f"{side.name if side else '?'}): draw writes it; draw again if it was lost before a commit")
+    picked = sampler(family, int(row["seed"]), size, version)[0] if sampled_failed or wants_side else []
+    if wants_side:
+        listed = [(r["file"], r["address"], r["function"]) for r in read_hash.read(side)]
+        if listed != [(f, f"{a:#x}", n) for f, a, n in picked]:
+            raise SystemExit(f"{side.name} does not list the sample drawn again from seed {row['seed']} (file, "
+                             "address and name, in order): it is draw's, never edited")
     if sampled_failed:
-        picked, _ = sampler(family, int(row["seed"]), size, version)
         in_sample = {n: a for _, a, n in picked}
         for n in sampled_failed:
             if n not in in_sample:

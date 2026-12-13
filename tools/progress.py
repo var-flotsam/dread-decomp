@@ -875,7 +875,7 @@ def upper_bound(failed: int | None, sampled: int, confidence: float = READ_CONFI
     return hi
 
 
-def pooled(rows: list[dict], cleared=None) -> dict:
+def pooled(rows: list[dict], cleared=None, unread=None) -> dict:
     """The reads of one release (`rows`, oldest first) counted together: {"counted", "uncounted", "cleared",
     "sampled", "failed", "bound"}. Counted: every recorded read up to and including the first that failed; after it,
     no read of the same release counts (owner, 2026-12-09), and a `pending` draw never does. `uncounted` is
@@ -885,6 +885,10 @@ def pooled(rows: list[dict], cleared=None) -> dict:
     is listed in `cleared` as (row, files), and it and every read before it are left out of the pool, so the
     release starts afresh and needs its usual clean reads after it (the choice of tools/family_read.py's first
     cleared read, 2026-12-12). A cleared read after a failed read that still stands clears nothing.
+    `unread(row)` (read_hash.changed, or None for no hashes) gives the functions of a read whose text changed since
+    its draw, within the release (None for a read with no side file): each is taken out of a passed counted read's
+    sampled count, as unread (owner, 2026-12-11, R2-6 step 1), and listed in `unread` as (row, functions). A failed
+    read keeps its count: it fails the release until it is cleared.
     `failed` is None when a counted read does not record its count; the bound is then 1."""
     counted, uncounted, done, failed_seen = [], [], [], False
     for r in rows:
@@ -903,11 +907,13 @@ def pooled(rows: list[dict], cleared=None) -> dict:
         else:
             counted.append(r)
             failed_seen = v != "pass"
-    sampled = sum(int((r.get("sample_size") or "0").strip() or 0) for r in counted)
+    gone = [(r, names) for r in counted if verdict(r) == "pass" and unread and (names := unread(r))]
+    sampled = (sum(int((r.get("sample_size") or "0").strip() or 0) for r in counted)
+               - sum(len(names) for _, names in gone))
     fails = [failures(r) for r in counted]
     failed = None if None in fails else sum(fails)
-    return {"counted": counted, "uncounted": uncounted, "cleared": done, "sampled": sampled, "failed": failed,
-            "bound": upper_bound(failed, sampled)}
+    return {"counted": counted, "uncounted": uncounted, "cleared": done, "sampled": max(sampled, 0), "failed": failed,
+            "bound": upper_bound(failed, max(sampled, 0)), "unread": gone}
 
 
 def passes(pool: dict) -> bool:
@@ -918,7 +924,7 @@ def passes(pool: dict) -> bool:
             and pool["bound"] <= READ_THRESHOLD)
 
 
-def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None) -> dict[str, dict]:
+def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None, unread=None) -> dict[str, dict]:
     """Per family, what its reads mean now: {family: {"row", "state", "detail", "globs", "addrs", "date", "sampled",
     "failed", "bound", "reads", "uncounted", "cleared"}}. The reads of the current release (`state`, generator_state,
     says "current") are pooled (pooled, with `cleared`, cause_changed by default): state "passed" when none of them
@@ -929,9 +935,13 @@ def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None
     read: "failed" when that failed, else "changed" or "unchecked" (a pass that does not count). A scope is a path
     glob relative to the repository, or the path of a list file (`.txt`, `.csv`, `.lst`) with one glob or function
     address per line (`#` comments). "cleared" lists (date, files) of the cleared failed reads of the release;
-    "still_failing" the re-judged functions a counted read failed again (still_failing)."""
+    "still_failing" the re-judged functions a counted read failed again (still_failing); "unread" (date, functions)
+    for each counted read with functions whose text changed since its draw (`unread`, read_hash.changed on the side
+    files under `root`'s data/family_reads/ by default; pooled takes them out of the count)."""
     state = state or generator_state
     cleared = cleared or cause_changed
+    if unread is None:
+        unread = _text_changed(root)
     by_family: dict[str, list[tuple[int, dict]]] = {}
     for i, r in enumerate(reads):
         by_family.setdefault(r["family"].strip(), []).append((i, r))
@@ -943,7 +953,7 @@ def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None
             continue
         states = [state(r) for r in rows]
         current = [r for r, (st, _) in zip(rows, states) if st == "current"]
-        pool = pooled(current, cleared)
+        pool = pooled(current, cleared, unread)
         if pool["counted"]:
             r = pool["counted"][-1]
             st = "passed" if passes(pool) else "failed"
@@ -978,8 +988,27 @@ def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None
                   "date": (r.get("date") or "").strip(), "sampled": pool["sampled"], "failed": pool["failed"],
                   "bound": pool["bound"], "reads": len(pool["counted"]), "uncounted": pool["uncounted"],
                   "cleared": [((c.get("date") or "").strip(), files) for c, files in pool.get("cleared", [])],
-                  "still_failing": still_failing(pool["counted"])}
+                  "still_failing": still_failing(pool["counted"]),
+                  "unread": [((c.get("date") or "").strip(), names) for c, names in pool.get("unread", [])]}
     return out
+
+
+def _text_changed(root: Path):
+    """unread for family_states: read_hash.changed over `root`'s side files, one refl_families.Headers shared by all
+    of them, made only when a read has a side file."""
+    folder = root / "data" / "family_reads"
+    shared: list = []
+
+    def unread(row: dict) -> list[str] | None:
+        import read_hash
+        side = read_hash.side_file(row, folder)
+        if side is None or not side.is_file():
+            return None
+        if not shared:
+            import refl_families
+            shared.append(refl_families.Headers(root))
+        return read_hash.changed(row, folder, root, shared[0])
+    return unread
 
 
 def still_failing(rows: list[dict]) -> list[str]:
@@ -999,7 +1028,9 @@ def pool_text(v: dict) -> str:
             f"passing at most {READ_THRESHOLD:.0%}" + (f"; {late} read{'s' if late != 1 else ''} not counted" if late
                                                         else "")
             + "".join(f"; the failed read of {d} cleared ({', '.join(files)} changed)" for d, files in done)
-            + (f"; re-judged and failing again: {', '.join(v['still_failing'])}" if v.get("still_failing") else ""))
+            + (f"; re-judged and failing again: {', '.join(v['still_failing'])}" if v.get("still_failing") else "")
+            + "".join(f"; {len(names)} function{'s' if len(names) != 1 else ''} of the read of {d} changed since and "
+                      f"counted as unread ({', '.join(names)})" for d, names in v.get("unread") or []))
 
 
 def short_pool(v: dict) -> str:
@@ -1016,7 +1047,8 @@ def pool_fields(v: dict | None) -> dict:
         return {}
     return {**{k: v[k] for k in ("sampled", "failed", "bound", "reads")},
             "uncounted": [((r.get("date") or "").strip(), why) for r, why in v["uncounted"]],
-            "cleared": list(v.get("cleared") or []), "still_failing": list(v.get("still_failing") or [])}
+            "cleared": list(v.get("cleared") or []), "still_failing": list(v.get("still_failing") or []),
+            "unread": list(v.get("unread") or [])}
 
 
 def passed_scopes(reads: list[dict], root: Path = ROOT, state=None) -> list[tuple[list[str], set[int]]]:
