@@ -738,6 +738,14 @@ python tools/family_read.py check [--base origin/main]
 python tools/family_read.py status
 ```
 
+### `tools/read_hash.py`
+
+The per-function text hash of a sampled read (owner, 2026-12-11, R2-6 step 1): a function whose text changed since it was read counts as unread, within a generator release.
+
+```sh
+python tools/read_hash.py FILE NAME        # the hash and the headers of one function, as draw records it
+```
+
 ### `tools/dashboard_export.py`
 
 Tables for the private progress dashboard, written to build/dashboard/ (counts only, no code).
