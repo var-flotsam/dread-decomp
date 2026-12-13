@@ -253,6 +253,93 @@ class Coverage(unittest.TestCase):
         self.assertNotIn(A, equiv_test.UNFLIPPABLE_USED)
 
 
+class Callees(unittest.TestCase):
+    """What a known callee returns (the module's docstring, "callees"): its own code, read by `callees`, bounds x0
+    after the call. The fuzzer's instructions (tools/tests/test_unflippable_fuzz.py): every `bl` there goes to
+    fz.CALLEE."""
+
+    @staticmethod
+    def pair(callee, caller):
+        from tools.tests import test_unflippable_fuzz as fz
+        code, _ = fz.assemble(caller)
+        cc, _ = fz.assemble(callee, fz.CALLEE)
+        return code, fz.A, (lambda t: cc if t == fz.CALLEE else None)
+
+    def test_a_constant_returned(self):
+        # callee: mov w0, #5; ret. caller: bl; cbz x0, (ret); ret; ret
+        code, base, read = self.pair([("movz", 32, 0, 5), ("ret",)], [("bl",), ("cbz", 64, 0, 3), ("ret",), ("ret",)])
+        self.assertEqual(uf.prove(code, base, base + 4, True, read).argument, "callee+value")
+        with self.assertRaises(uf.Refused):
+            uf.prove(code, base, base + 4, False, read)
+        with self.assertRaises(uf.Refused):
+            uf.prove(code, base, base + 4, True, lambda t: None)   # (no code for it: nothing known)
+
+    def test_every_return_counts(self):
+        # callee: cbz x1, 3; mov w0, #5; ret; mov w0, #0; ret: 0 or 5
+        callee = [("cbz", 64, 1, 3), ("movz", 32, 0, 5), ("ret",), ("movz", 32, 0, 0), ("ret",)]
+        for test, provable in (([("cbz", 64, 0, 3)], False),                              # (0 is one of them)
+                               ([("subs", 64, 31, 0, 9), ("bcc", "hi", 4)], True)):         # (neither is over 9)
+            code, base, read = self.pair(callee, [("bl",)] + test + [("ret",), ("ret",)])
+            at = base + 4 * len(test)
+            if provable:
+                self.assertIn("callee", uf.prove(code, base, at, True, read).argument.split("+"))
+            else:
+                with self.assertRaises(uf.Refused):
+                    uf.prove(code, base, at, True, read)
+
+    def test_the_width_read(self):
+        # callee: mov x0, #-2 (all ones but bit 0): bit 63 is set, w0 is 0xfffffffe
+        code, base, read = self.pair([("movn", 64, 0, 1), ("ret",)],
+                                     [("bl",), ("tbz", 0, 63, 3), ("ret",), ("ret",)])
+        self.assertIn("callee", uf.prove(code, base, base + 4, True, read).argument.split("+"))
+        # callee: ldrb w0, [x20]: bit 31 is clear
+        code, base, read = self.pair([("ldr", 1, 0, 20, 0), ("ret",)],
+                                     [("bl",), ("tbnz", 0, 31, 3), ("ret",), ("ret",)])
+        self.assertIn("callee", uf.prove(code, base, base + 4, True, read).argument.split("+"))
+        with self.assertRaises(uf.Refused):
+            uf.prove(code, base, base + 4, False, read)
+
+    def test_what_gives_nothing(self):
+        caller = [("bl",), ("cbz", 64, 0, 3), ("ret",), ("ret",)]
+        for callee in ([("cbz", 64, 1, 3), ("movz", 32, 0, 5), ("ret",), ("btail",)],   # (a tail call out)
+                       [("movz", 32, 0, 5), ("blr",), ("ret",)],                        # (another's result)
+                       [("movr", 32, 0, 1), ("ret",)],                                  # (an argument)
+                       [("movz", 32, 0, 5)]):                                           # (falls off its end)
+            code, base, read = self.pair(callee, caller)
+            with self.assertRaises(uf.Refused, msg=callee):
+                uf.prove(code, base, base + 4, True, read)
+        # caller: blr x16 (no address): nothing known, whatever is at the callee's
+        code, base, read = self.pair([("movz", 32, 0, 5), ("ret",)], [("blr",), ("cbz", 64, 0, 3), ("ret",), ("ret",)])
+        with self.assertRaises(uf.Refused):
+            uf.prove(code, base, base + 4, True, read)
+
+    def test_a_call_between_forgets_it(self):
+        # caller: bl; bl; cbz x0: x0 is the second call's, which is the same callee here
+        code, base, read = self.pair([("movz", 32, 0, 5), ("ret",)],
+                                     [("bl",), ("movz", 64, 0, 0), ("blr",), ("cbz", 64, 0, 5), ("ret",), ("ret",)])
+        with self.assertRaises(uf.Refused):
+            uf.prove(code, base, base + 12, True, read)
+
+    def test_a_proof_without_a_callee_is_what_it_was(self):
+        def never(t):
+            raise AssertionError("not read")
+        self.assertEqual(uf.prove(RANGE, A, A + 0xC, True, never).argument, "value")
+        code = words(LDR_X8_X0_8, 0xB4000040, BL_OUT, RET, BRK)   # (a call after it)
+        self.assertEqual(uf.prove(code, A, A + 4, True, never).argument, "value")
+
+    def test_a_callee_row_is_read_back(self):
+        code, base, read = self.pair([("movz", 32, 0, 5), ("ret",)], [("bl",), ("cbz", 64, 0, 3), ("ret",), ("ret",)])
+        row = uf.Row(base, base + 4, "taken", "callee+value", uf.code_digest(code, base))
+        saved = uf.callee_code
+        try:
+            uf.callee_code = read
+            self.assertEqual(uf.row_problems(row, code), [])
+            uf.callee_code = lambda t: None
+            self.assertTrue(uf.row_problems(row, code))
+        finally:
+            uf.callee_code = saved
+
+
 class Table(unittest.TestCase):
     def test_round_trip_and_key(self):
         import tempfile

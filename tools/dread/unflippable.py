@@ -57,6 +57,13 @@ The proof (prove()), on the original's code alone, nothing sampled:
              register holds its 64-bit value in its low 32 bits, so its 32-bit and 64-bit facts are one. The
              branch is decided when a form of its condition is decided by the facts of the same form; the argument
              recorded is the set of forms used ("contradiction" for a suffix closed as impossible).
+  callees    where the paths above refuse, the proof is tried once more with what each direct callee (`bl` to an
+             address) can return: the second prover's analysis (tools/dread/branch_ranges.py) of the callee's own
+             code in the original, from its entry with any state, gives the values x0 may hold at each of its
+             returns, at 64 and at 32 bits; their union is a fact about the call's new x0 (_returns). A callee
+             that may leave some other way than its own return (a tail call, a `br` out, falling off its end),
+             that the analysis refuses, or whose code is not found gives nothing. Such a proof's argument names
+             `callee`; a proof that needs none is what it was.
 
 What a proof assumes: what tools/dread/symbolic.py assumes of an instruction (its operand-role table, capstone's
 decoding, an instruction a function of the registers it reads and, a load, of the bytes it reads); a callee changes
@@ -64,7 +71,10 @@ no register but the caller-saved ones and the flags (AAPCS64) and returns where 
 memory changes only by the function's own stores and by its calls, barriers and acquire or release accesses (no
 other thread writes it between two of those; the emulator test runs one thread), and nothing is mapped below
 NULL_PAGE; the code is entered only at its entry (checked as above). These are the emulator test's own model:
-what it runs, it runs under them.
+what it runs, it runs under them. A `callee` proof also assumes that a direct call runs the code at its target in
+the original (the image is read-only; no symbol is interposed) and that the second prover's assumptions hold of
+that code. The emulator does not run callees (it makes their results up), so in its runs such an outcome may
+still be taken; that only covers it, and an exemption only takes a requirement away.
 
 Which instructions then never run (cut_instructions()): those the function's entry reaches through the graph, but
 not once every recorded and proved outcome is taken out of it. equiv_test.coverage_verdict does not require them.
@@ -94,7 +104,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "data" / "unflippable_branches.csv"
 FIELDS = ["function", "branch", "never", "argument", "digest"]
 NEVER = ("taken", "not taken")
-ARGUMENTS = ("bit", "contradiction", "flags", "value")   # the first prover's forms
+ARGUMENTS = ("bit", "callee", "contradiction", "flags", "value")   # the first prover's forms (callee: what one returns)
 RANGES = "ranges"       # the argument of a row the second prover proved (tools/dread/branch_ranges.py), alone
 VERSION = "2.1.0"       # the original whose image default_tables() reads jump tables from (tools/unflippable.py sets it)
 DIGEST = "o1"           # the digest's format: sha256 of the function's address, size and the original's bytes
@@ -543,9 +553,10 @@ class Proof:
 class _Run:
     """One path suffix run forward on terms (the module's docstring, "terms")."""
 
-    def __init__(self, g: _Graph, ids: dict):
+    def __init__(self, g: _Graph, ids: dict, callees=None):
         self.g = g
         self.ids = ids            # shared across suffixes of one proof: the same key is the same term
+        self.callees = callees    # a callee's code by its address, or None: what it returns is not used
         self.regs: dict = {}
         self.aff: dict = {}
         self.zext: set = set()    # terms written through a 32-bit register: the upper half is zero
@@ -607,6 +618,11 @@ class _Run:
             for loc in symbolic.VECTOR_SAVED:
                 self.regs[loc] = self.t("call", self.pos, loc)   # (only their low halves survive: unknown)
             self.regs[symbolic.FLAGS] = self.t("call", self.pos, "flags")
+            got = _returns(op.target, self.callees) if op.kind == "call" and self.callees is not None else None
+            if got is not None:   # (what the callee's own code can return: the module's docstring, "callees")
+                x0 = self.regs[("x", 0)]
+                for width, region in got.items():
+                    self.facts.add(self.value_view(width, x0, region), True)
             return
         if op.kind == "barrier":
             self.seg, self.stores = self.seg + 1, []
@@ -798,11 +814,11 @@ class _Run:
         return out
 
 
-def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict) -> tuple[str, bool | None, set]:
+def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict, callees=None) -> tuple[str, bool | None, set]:
     """Run the suffix `path` (block starts, the last one holding the branch as its last instruction). Returns
     ("impossible", None, forms) when its facts contradict each other, ("decided", taken, forms) when they decide
     the branch, ("open", None, set()) otherwise."""
-    run = _Run(g, ids)
+    run = _Run(g, ids, callees)
     for j, s in enumerate(path):
         last = j == len(path) - 1
         stop = branch_k if last else g.end[s] - 1
@@ -840,16 +856,33 @@ def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict) -> tuple[str, 
     return "decided", got, forms
 
 
-def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
+def prove(code: bytes, base: int, branch: int, taken: bool, callees=None) -> Proof:
     """A proof that the conditional branch at `branch` of the original function at `base` (its bytes: `code`) is
     never taken (`taken` True) or never falls through (`taken` False), by the rules in the module's docstring.
-    Raises Refused, saying why, when it cannot be shown."""
+    Raises Refused, saying why, when it cannot be shown. The paths are tried first as they always were; only where
+    they refuse and the function calls an address, with what its callees can return ("callees", their code read by
+    `callees`: callee_code when None), so a proof without that is the one it always was."""
     g = _graph(code, base)
     k = (branch - base) // 4
     if not (0 <= k < len(g.ops)) or (branch - base) % 4 or g.ops[k].kind != "cbranch":
         raise Refused(f"{branch:#x} is not a conditional branch of the function at {base:#x}")
     if (g.ops[k].target - base) // 4 == k + 1:
         raise Refused(f"{branch:#x}: both of its outcomes go to the next instruction")
+    try:
+        return _prove(g, k, taken, None)
+    except Refused:
+        if not any(op.kind == "call" and op.target is not None for op in g.ops):
+            raise
+        try:
+            return _prove(g, k, taken, callees or callee_code)
+        except Refused:
+            pass
+        raise
+
+
+def _prove(g: _Graph, k: int, taken: bool, callees) -> Proof:
+    """prove() on the graph, with what the callees return (`callees`: their code by address) or not (None)."""
+    branch = g.base + 4 * k
     blk = g.block_of(k)
     ids: dict = {}
     todo = [[blk]]
@@ -861,7 +894,7 @@ def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
         taken_n += 1
         if taken_n > MAX_PATHS:
             raise Refused(f"more than {MAX_PATHS} paths to {branch:#x}")
-        state, got, used = _suffix(g, path, k, ids)
+        state, got, used = _suffix(g, path, k, ids, callees)
         if state == "impossible" or (state == "decided" and got != taken):
             forms |= used
             continue
@@ -877,7 +910,96 @@ def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
             raise Refused(f"undecided after {MAX_BLOCKS} blocks: {where}")
         for p in g.preds[first]:
             todo.append([p, *path])
+    if callees is not None:
+        forms.add("callee")
     return Proof("+".join(x for x in ARGUMENTS if x in forms), taken_n)
+
+
+_orig = None
+_returned: dict[tuple, object] = {}
+
+
+def callee_code(address: int) -> bytes | None:
+    """The original's code of the function at `address` (VERSION's image; None when no function starts there, or
+    when there is no original here: a reader that proves a row has it, as it has the row's own code). Loads the
+    original on first use only."""
+    global _orig
+    if _orig is None:
+        import asmdiff
+        try:
+            _orig = asmdiff.Original(VERSION)
+        except OSError:
+            _orig = False
+    if not _orig:
+        return None
+    return _orig.function(address) if address in _orig.sizes else None
+
+
+def _returns(target: int | None, callees) -> dict | None:
+    """{width: region} of the values x0 holds when the function at `target` returns (the module's docstring,
+    "callees"): the union over its returns of what the second prover's analysis of its own code finds there, from
+    its entry with any state. None when nothing is known: no address, no code, refused, a way out that is not its
+    own return, or nothing narrower than every value."""
+    from dread import branch_ranges as br
+    if target is None:
+        return None
+    code = callees(target)
+    if not code:
+        return None
+    key = (target, hashlib.sha256(code).hexdigest(), callees)
+    if key in _returned:
+        return _returned[key]
+    got = None
+    try:
+        r = br.analyse(code, target, default_tables if callees is callee_code else _no_tables)
+        got = _at_returns(r)
+    except br.Refused:
+        got = None
+    _returned[key] = got
+    return got
+
+
+def _no_tables(ins: list, i: int):
+    return None   # (a callee given by a reader other than the original's: its jump tables are not read)
+
+
+def _at_returns(r) -> dict | None:
+    from dread import branch_ranges as br
+    c = r.code
+    end = c.address + 4 * len(c.raw)
+    union: dict[int, list] = {64: [], 32: []}
+    returns = 0
+    for s, st in r.entry.items():
+        cur = st.copy()
+        rng = br._block(c, s)
+        for k in rng[:-1]:
+            br.step(c, k, cur)
+        x = c.raw[rng[-1]]
+        m = x.mnemonic
+        if m == "ret":
+            if x.operands and x.reg_name(x.operands[0].reg) not in ("x30", "lr"):
+                return None
+            returns += 1
+            for w in (64, 32):
+                union[w] += list(cur.get(cur.regs[0], w).ranges)
+        elif m in ("brk", "udf", "hlt"):
+            continue
+        elif m in ("bl", "blr") and rng[-1] == len(c.raw) - 1:
+            continue   # (a call last in the function never returns)
+        elif m in ("b", "br") or m.startswith("b.") or m in br.COND_BRANCHES:
+            # (a branch: every way it takes must stay in the function; a tail call leaves it)
+            t = c.ins[rng[-1]].imms[-1] if m != "br" else None
+            if m == "br" and not c.succ.get(s) or m != "br" and not c.address <= t < end:
+                return None
+            if m != "b" and m != "br" and rng[-1] == len(c.raw) - 1:
+                return None   # (the way it falls through is off its end)
+        elif not c.succ.get(s):
+            return None   # (falls off its end)
+    if not returns:
+        return None
+    out = {w: [tuple(x) for x in br._norm(union[w], w)] for w in (64, 32)}
+    out = {w: rs for w, rs in out.items() if rs != [(0, br.MASK[w])]}
+    return out or None
 
 
 def candidates(code: bytes, base: int) -> list[tuple[int, bool, Proof | str]]:

@@ -20,6 +20,12 @@ it, a br whose target an adr outside the body and an add put inside it, a case b
 table passing an address in the body to a callee: the review of #1235's two findings); and some are analysed with
 too few passes to settle. The second prover must refuse each of the first kinds, the first prover the references.
 
+Some functions have a known callee (KNOWN): the target of their `bl` is a small function of its own (callee():
+a test of an argument, then returns of a constant, a masked or narrow value, a cset, the argument itself, or a
+tail call out), given to the first prover as that callee's code, and the interpreter runs it at every `bl` (its
+own calls, `blr`, and a tail call give made-up values, as any unknown callee's). Such a function tests x0 after
+its calls more often (RESULTS). Without one, a `bl` is an unknown callee as before.
+
 Each test run is short (FUNCTIONS functions); for a long run:
     python -m tools.tests.test_unflippable_fuzz 3000 [seed]
 """
@@ -38,6 +44,9 @@ NULL_PAGE = uf.NULL_PAGE
 BASE = 0x7100000000      # asmdiff.BASE: the image's first byte
 A = BASE + 0x1000        # each function's address
 TABLE = BASE + 0x140000  # its jump tables' (more than renaming.NEAR from the function: as rodata is), 0x100 apart
+CALLEE = A + 0x10000     # where every `bl` goes (encode): a known callee's address
+KNOWN = 0.5              # the share of functions whose callee is known (callee())
+RESULTS = 0.12           # in those, the share of items that are a call and a test of what it returned
 COND = ["eq", "ne", "hs", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le"]
 DATA = [0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 255, 256, 0xFFFF, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFE, 0xFFFFFFFF,
         0x100000000, 1 << 63, (1 << 64) - 1, (1 << 64) - 2]
@@ -124,6 +133,8 @@ def encode(spec, here: int, at: dict) -> int:
         return 0x94000000 | ((0x10000 - (here - A)) // 4 & 0x3FFFFFF)   # (a function after this one)
     if op == "blr":
         return 0xD63F0000 | 16 << 5
+    if op == "btail":    # b <a function far away>: a tail call
+        return 0x14000000 | (0x20000 // 4)
     if op == "blin":     # a call into the function's own body
         return 0x94000000 | rel(spec[1], 26)
     if op == "b":
@@ -169,8 +180,10 @@ class Fault(Exception):
     pass
 
 
-def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
-    """The outcomes ((branch address, taken)) of one run of the function, by the instruction set's rules."""
+def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random, callee=None, final=None):
+    """The outcomes ((branch address, taken)) of one run of the function, by the instruction set's rules. `callee`:
+    (its specs, their addresses), run at every `bl`; `final`: where the registers go when the function returns
+    (a callee's run: left empty when it never does)."""
     regs = list(regs)
     out = set()
     seed = rnd.getrandbits(32)
@@ -212,14 +225,23 @@ def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
         v = ((~(a ^ b) & (a ^ r)) >> (w - 1)) & 1
         return r, n << 3 | z << 2 | c << 1 | v
 
-    def call():
+    def call(known=False):
         nonlocal nzcv, seed, stored
+        x0 = None
+        if known and callee is not None:   # (the known callee runs; what it returns is its own)
+            got: list = []
+            run(callee[0], callee[1], table, regs[:31], nzcv, rnd, None, got)
+            if not got:
+                raise Fault()   # (it never returned: the run ends there)
+            x0 = got[0][0]
         for r in list(range(19)) + [30]:
             regs[r] = rnd.choice(DATA) if rnd.random() < 0.7 else rnd.getrandbits(64)
+        if x0 is not None:
+            regs[0] = x0
         nzcv = rnd.getrandbits(4)
         seed, stored = rnd.getrandbits(32), {}   # (the callee may write any memory)
 
-    pc = A
+    pc = at[0]
     try:
         for _ in range(STEPS):
             if pc not in index:
@@ -292,7 +314,12 @@ def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
                 for i in range(size):
                     stored[(a + i) & m64] = (v >> (8 * i)) & 0xFF
             elif op in ("bl", "blr"):
-                call()
+                call(op == "bl")
+            elif op == "btail":   # (a tail call: what the other function returns, made up)
+                if final is not None:
+                    regs[0] = rnd.choice(DATA) if rnd.random() < 0.7 else rnd.getrandbits(64)
+                    final.append(list(regs))
+                break
             elif op == "blin":
                 regs[30] = nxt
                 stack.append(nxt)
@@ -311,6 +338,8 @@ def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
                     nxt = at[s[-1]]
             elif op == "ret":
                 if not stack:
+                    if final is not None:
+                        final.append(list(regs))
                     break
                 nxt = stack.pop()
             elif op == "adrp":
@@ -335,7 +364,46 @@ def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
     return out
 
 
-def generate(rnd: random.Random, mode: str = "plain"):
+def callee(rnd: random.Random) -> list:
+    """A small known callee: a test of an argument (x1 or x2), then on each way a return of some value in x0, or
+    now and then a tail call. Its calls are `blr` (a `bl` would call itself: encode)."""
+    def value():
+        k = rnd.randrange(9)
+        if k == 0:
+            return [("movz", rnd.choice((32, 64)), 0, rnd.choice(IMMS))]
+        if k == 1:
+            return [("movn", 64, 0, rnd.choice((0, 1, 0xFFFF)))]
+        if k == 2:
+            return [("and", 32, 0, rnd.choice((0, 1, 2)), rnd.randint(1, 4), 0)]
+        if k == 3:
+            return [("subs", 32, 31, 1, rnd.choice(IMMS)), ("cset", rnd.choice((32, 64)), 0, rnd.choice(COND))]
+        if k == 4:
+            return [("ldr", 1, 0, MEMBASE, rnd.randrange(8))]
+        if k == 5:
+            return [("movr", 32, 0, rnd.choice((1, 2)))]
+        if k == 6:
+            return [("ubfm", 64, 0, rnd.choice((1, 2)), rnd.choice((32, 48, 60)), 63)]
+        if k == 7:
+            return []   # (x0 as it came)
+        return [("blr",)]   # (what another callee returned)
+
+    def tail():
+        return [("btail",)] if rnd.random() < 0.15 else [("ret",)]
+    kind = rnd.choice(("cbz", "cbnz", "tbz", "cmp"))
+    r = rnd.choice((1, 2))
+    a = value() + tail()
+    b = (a[:-1] if rnd.random() < 0.4 else value()) + tail()   # (now and then the same value both ways)
+    if rnd.random() < 0.3:
+        b = [("movz", 64, 3, 1)] + b   # (something before it)
+    test = {"cbz": [("cbz", 64, r, None)], "cbnz": [("cbnz", 32, r, None)],
+            "tbz": [("tbz", r, rnd.choice((0, 5)), None)],
+            "cmp": [("subs", 64, 31, r, rnd.choice(IMMS)), ("bcc", rnd.choice(COND), None)]}[kind]
+    out = test + a + b
+    to = len(test) + len(a)
+    return [x[:-1] + (to,) if x[-1] is None else x for x in out]
+
+
+def generate(rnd: random.Random, mode: str = "plain", results: float = 0.0):
     """(specs, table bytes): a random function of the mode (MODES). Labels are spec indexes; a jump table is a unit
     no branch lands inside but its first instruction."""
     n = rnd.randint(6, 22)
@@ -388,6 +456,16 @@ def generate(rnd: random.Random, mode: str = "plain"):
                 specs += [("adrabs", 0, A - 8), ("addlab", 0, 0, base, A - 8), ("bl",)]
             specs.append(("ret",))
             switches.append((first + 2, first + 5, first + 8, cases, base, address))
+            continue
+        if rnd.random() < results:   # (a call, and a test of what it returned)
+            specs.append(("bl",))
+            kind = rnd.choice(("cbz", "cbnz", "tbz", "cmp"))
+            if kind == "cmp":
+                specs += [("subs", rnd.choice((32, 64)), 31, 0, rnd.choice(IMMS)), ("bcc", rnd.choice(COND), None)]
+            elif kind == "tbz":
+                specs.append((rnd.choice(("tbz", "tbnz")), 0, rnd.choice((0, 1, 5, 31, 32, 40, 63)), None))
+            else:
+                specs.append((kind, rnd.choice((32, 64)), 0, None))
             continue
         roll = rnd.random()
         if roll < 0.18:
@@ -527,8 +605,8 @@ def reached(specs) -> set[int]:
     return seen
 
 
-def assemble(specs):
-    at = {k: A + 4 * k for k in range(len(specs))}
+def assemble(specs, base: int = A):
+    at = {k: base + 4 * k for k in range(len(specs))}
     return b"".join(encode(s, at[k], at).to_bytes(4, "little") for k, s in enumerate(specs)), at
 
 
@@ -580,12 +658,17 @@ def fuzz(functions: int, seed: int) -> dict:
     """Generate and check `functions` functions; the counts, every violation found (a proved outcome taken), and
     every function of a refusing mode a prover did not refuse."""
     rnd = random.Random(seed)
-    stats = {"functions": 0, "first proofs": 0, "second proofs": 0, "first refused": 0, "second refused": 0,
+    stats = {"functions": 0, "callee proofs": 0,
+             "first proofs": 0, "second proofs": 0, "first refused": 0, "second refused": 0,
              "switches": 0, "two switches": 0, "short": 0, "violations": [], "not refused": []}
     for _ in range(functions):
         mode = rnd.choice(MODES)
-        specs, table = generate(rnd, mode)
+        known = rnd.random() < KNOWN
+        specs, table = generate(rnd, mode, RESULTS if known else 0.0)
         code, at = assemble(specs)
+        cspecs = callee(rnd) if known else None
+        ccode, cat = assemble(cspecs, CALLEE) if known else (None, None)
+        reader = (lambda t, c=ccode: c if t == CALLEE else None)
         tables = table_reader(table)
         stats["functions"] += 1
         brs = sum(s[0] == "br" for s in specs)
@@ -602,8 +685,9 @@ def fuzz(functions: int, seed: int) -> dict:
                     continue
                 for taken in (True, False):
                     try:
-                        uf.prove(code, A, A + 4 * k, taken)
+                        p = uf.prove(code, A, A + 4 * k, taken, reader)
                         proved[(A + 4 * k, taken)] = "first"
+                        stats["callee proofs"] += "callee" in p.argument.split("+")
                         stats["first proofs"] += 1
                     except uf.Refused:
                         pass
@@ -628,7 +712,7 @@ def fuzz(functions: int, seed: int) -> dict:
             continue
         for _ in range(INPUTS):
             regs, nzcv = inputs(rnd)
-            for outcome in run(specs, at, table, regs, nzcv, rnd) & proved.keys():
+            for outcome in run(specs, at, table, regs, nzcv, rnd, (cspecs, cat) if known else None) & proved.keys():
                 stats["violations"].append((specs, outcome, proved[outcome], regs, nzcv))
     return stats
 
@@ -647,12 +731,14 @@ class Encodings(unittest.TestCase):
                 "ldrpost": "ldr", "str": "str", "bl": "bl", "blr": "blr", "blin": "bl", "b": "b", "bcc": "b.",
                 "cbz": "cbz", "cbnz": "cbnz", "tbz": "tbz", "tbnz": "tbnz", "ret": "ret", "adrp": "adrp",
                 "addimm64": "add", "adr": "adr", "adrabs": "adr", "addlab": "add", "ldrbx": "ldrb",
-                "addlsl2": "add", "br": "br", "brreg": "br"}
+                "addlsl2": "add", "br": "br", "brreg": "br", "btail": "b"}
         seen = set()
-        for k in range(200):
-            specs, _ = generate(rnd, MODES[(k // 3) % len(MODES)] if k % 3 == 0 else "plain")
-            code, at = assemble(specs)
-            got = list(cs.disasm(code, A))
+        for k in range(300):
+            base = CALLEE if k >= 200 else A
+            mode = MODES[(k // 3) % len(MODES)] if k % 3 == 0 else "plain"
+            specs = callee(rnd) if k >= 200 else generate(rnd, mode)[0]
+            code, at = assemble(specs, base)
+            got = list(cs.disasm(code, base))
             self.assertEqual(len(got), len(specs))
             for s, i in zip(specs, got):
                 names = want[s[0]] if isinstance(want[s[0]], tuple) else (want[s[0]],)
@@ -675,6 +761,7 @@ class Fuzz(unittest.TestCase):
         self.assertGreater(stats["switches"], 10)
         self.assertGreater(stats["two switches"], 0)
         self.assertGreater(stats["second refused"], 5)
+        self.assertGreater(stats["callee proofs"], 0)
 
 
 if __name__ == "__main__":
