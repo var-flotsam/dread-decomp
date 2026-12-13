@@ -94,6 +94,9 @@ def main(argv: list[str] | None = None) -> int:
         for line in fail + drift:
             print(line)
         if fail:
+            # The whole file as derived now, so a run without the dump (CI's log) shows what --write would commit.
+            print(f"{shown} as derived now:")
+            print(vtable_addresses.text(found), end="")
             print(f"FAIL {shown} is stale ({len(fail)} classes): run tools/gen_vtable_addresses.py --version "
                   f"{args.version} --write and commit it")
             return 1
