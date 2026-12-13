@@ -165,7 +165,7 @@ env:
   # earlier commit of a pull request counts for its head only when none of them changed since, tools/equiv_audit.py
   # and this file only as the base branch changed them (tools/equiv_audit.py, older_head_clean()). One line, as above.
   EQUIV_TOOLS: >-
-    ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
+    ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable|branch_ranges)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
   FNLIST_PATHS: >-
     ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/(__init__|functions|library|names|paths)\.py$|^data/(library_symbols|function_list_changes|names|tu_map)\.csv$|^\.github/workflows/check-local\.yml$
 

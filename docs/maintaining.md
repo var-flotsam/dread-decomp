@@ -528,10 +528,16 @@ earlier compare already ruled out. A draft with one can never pass. The owner's 
 "Decisions made"): such an outcome counts as covered only with a recorded proof that it cannot happen, one branch at
 a time, never by pattern. The record is `data/unflippable_branches.csv`, one row per outcome: the function's
 address, the branch's address in the original (coverage is measured on the original, so a row does not depend on
-anyone's draft), the outcome that never happens (`taken` or `not taken`), the forms of argument the proof used
-(`value`, `bit`, `flags`, `contradiction`) and a digest of the original's code for the function.
+anyone's draft), the outcome that never happens (`taken` or `not taken`), the argument, which names the prover that
+proved it (below), and a digest of the original's code for the function.
 
-**The proof** (`tools/dread/unflippable.py`, whose docstring has the rules and what they assume) follows every path
+**Two provers** (owner, 2026-12-13: #1233 folded in "as prover 2"). A row's `argument` says which one proved it, and
+every reader runs that one alone: the forms the first prover used (`value`, `bit`, `flags`, `contradiction`, joined
+by `+`), or `ranges` for the second. The two are independent; re-running only the recorded one keeps each reader's
+work to one proof per row and its answer the one `add` saw. If the recorded prover stops proving a row the other
+proves, `add` it again (a new row, so the verdicts resting on it are judged again).
+
+**The first proof** (`tools/dread/unflippable.py`, whose docstring has the rules and what they assume) follows every path
 to the branch backwards from it and runs each path's suffix forward on terms, as `tools/dread/symbolic.py` runs a
 block: what the branches on the suffix decided about a value, a bit or a compare's flags, with nothing in between
 that could change it (a store that may reach the bytes, a call, a barrier), decides the branch. A few more facts
@@ -545,21 +551,43 @@ is not that code's, whose proof fails, or whose argument is not the proof's coun
 only the proved outcomes lead to need not run either; an instruction no path from the entry reaches (a landing pad)
 is still required.
 
+**The second proof** (`tools/dread/branch_ranges.py`, from #1233, whose docstring has its rules and assumptions)
+runs forward from the function's entry to a fixed point, keeping for each register a set of unsigned ranges and
+known bits at 32 and 64 bits, cut on each way out of `cbz`/`cbnz`, `tbz`/`tbnz` and `b.<cc>` after a remembered
+compare; a way whose set is empty is never taken. It follows Clang's jump tables, reading their targets from the
+original's image (`AbiFacts.table_targets`, strict) and cutting the bounds-checked index per case, so it proves a
+case block's test of what the table already decided, which the first refuses (`br`); and it carries facts through
+loops. It keeps nothing of memory (a load is a new value), so a field reloaded and tested again is the first's. It
+refuses the whole function when an instruction does not decode, a jump table cannot be read, a block is not reached
+along the graph's edges, the analysis does not settle, or the code refers to its own body other than by a read
+jump table's `adr`: the search for such references (`renaming.self_references` with the tables' targets) follows
+each read table into its case blocks, and refuses any other `br` whose target was formed from `adr`/`adrp`, near
+the function or not, and any instruction it cannot follow (review of #1235). For a function the first's graph
+refuses, the instructions only the proved outcomes lead to come from the second's graph.
+`tools/tests/test_unflippable_fuzz.py` runs both provers against a concrete interpreter on random functions, some
+made to be refused (`python -m tools.tests.test_unflippable_fuzz 3000` for a long run).
+
+**A run that contradicts a row.** When any compared run of a judgement takes an outcome a row proves impossible, or
+runs an instruction only such outcomes lead to, the row or its prover is wrong: the verdict is `inconclusive`,
+naming the branch or instruction, whatever the coverage would otherwise have been. Report it; never delete the
+row to get a verdict without finding why.
+
 **Adding a row.** The verdict's detail gives only a count (the share of instructions that ran, or how many branches
 went one way), not which outcomes are missing. `python tools/unflippable.py --version 2.1.0 prove <function>` lists
-the outcomes of the function the proof shows impossible (`--all` also says why each other one is not); record the
-ones the draft plausibly lacks and judge it again. For each one,
-`python tools/unflippable.py --version 2.1.0 add <function> <branch> taken|not-taken` proves it and writes the row;
-it refuses and writes nothing when the proof fails. Never write a row by hand. `add` takes no lock: two runs at once
+the outcomes of the function either prover shows impossible, and which (`--all` also says why each other one is
+not); record the ones the draft plausibly lacks and judge it again. For each one,
+`python tools/unflippable.py --version 2.1.0 add <function> <branch> taken|not-taken` proves it, with the first
+prover when it can and else the second, and writes the row with that prover's argument; it refuses and writes
+nothing when neither proves it. Never write a row by hand. `add` takes no lock: two runs at once
 in one checkout can lose a row (never add an unproved one), so run them one at a time. Then judge the draft again
 (`equiv_test.py --any-kind`). A verdict that passes only because of rows notes `unflippable <key>` at the start of
 its detail.
 
 **The check** (`python tools/unflippable.py --version 2.1.0 --check`, the self-hosted check job; it needs the dump):
-every row well formed, not listed twice, its digest the original's code and its proof holding with the argument it
-records; and every row of `data/equivalence.csv` whose detail notes `unflippable <key>` still rests on exactly the
+every row well formed, not listed twice, its digest the original's code and its proof holding by the prover its
+argument names (with that argument, for the first); and every row of `data/equivalence.csv` whose detail notes `unflippable <key>` still rests on exactly the
 function's proved rows. Deleting or changing a row a recorded verdict rests on fails it until that verdict is judged
-again. The table and `tools/dread/unflippable.py` are verdict inputs (`DECOMP_PATHS` and `EQUIV_TOOLS`): a pull
+again. The table, `tools/dread/unflippable.py` and `tools/dread/branch_ranges.py` are verdict inputs (`DECOMP_PATHS` and `EQUIV_TOOLS`): a pull
 request that changes them takes the sample of unchanged rows a proof-tool change takes.
 
 ## The weekly sampled read
