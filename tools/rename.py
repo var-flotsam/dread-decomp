@@ -70,6 +70,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import changed_paths  # noqa: E402  (unquoted file lists: a non-ASCII name is read like any other)
 import decl_check  # noqa: E402
 from dread import functions  # noqa: E402
 from dread import names  # noqa: E402
@@ -91,9 +92,11 @@ def hand_written(path: str) -> bool:
 
 
 def tracked_files() -> list[str]:
-    out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
-                         capture_output=True, text=True, check=True).stdout
-    return sorted(p for p in set(out.splitlines()) if hand_written(p) and (ROOT / p).is_file())
+    """The hand-written files in the working tree, tracked and untracked (not ignored), listed unquoted
+    (tools/changed_paths.py): `git ls-files` text printed a non-ASCII name in quotes, which no `src/` prefix
+    matched, so --check never read such a file. A name with a control character fails."""
+    listed = changed_paths.files(ROOT, None, ("src", "include", "drafts", "port"))
+    return [p for p in changed_paths.refuse_control(listed, "rename") if hand_written(p) and (ROOT / p).is_file()]
 
 
 def read(path: str) -> str:

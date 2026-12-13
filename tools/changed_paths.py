@@ -24,6 +24,13 @@ three dots), `BASE..HEAD` from BASE itself. A rename lists its old path too. `in
 `git ls-tree -r` quotes it (core.quotePath=true), so a name cannot forge a line. The hash of a tree is what the
 workflow computed before this tool existed, except that a path with a character git quotes (non-ASCII, a control
 character, `"` or a backslash) now counts when it matches REGEX: it used to be hidden behind its opening quote.
+
+The code-quality gates (tools/fakematch.py, tools/decl_check.py and through it tools/struct_check.py,
+tools/rename.py --check, tools/lost_matches.py) list the files they read with files() and changed() below rather
+than from `git ls-files` / `git ls-tree` / `git diff --name-only` text, so a non-ASCII src/ name is read like any
+other; and they refuse a name with a control character (refuse_control), as tools/policy_check.py does, since no
+project file needs one. tools/fnlist_check.py does the same with its own `-z` calls (it loads no more modules
+than the self-hosted job's FNLIST_PATHS lists).
 """
 
 from __future__ import annotations
@@ -36,6 +43,42 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from equiv_audit import git_ok, tree_changes  # noqa: E402
+
+
+# No project file needs a control character in its name; one hides a path from line-based tools. (C0 and C1
+# controls, and the bidirectional marks and embeddings that reorder a name on screen.) tools/policy_check.py refuses
+# one in any form; the gates refuse one among the paths they read.
+CONTROL = re.compile("[\x00-\x1f\x7f-\x9f\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+
+
+def shown(path: str) -> str:
+    """`path` for a message: control characters escaped and anything the console cannot encode backslash-escaped,
+    so a hostile name neither breaks the line nor raises."""
+    text = CONTROL.sub(lambda m: f"\\x{ord(m.group()):02x}", path)
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    return text.encode(encoding, "backslashreplace").decode(encoding)
+
+
+def refuse_control(paths: list[str], tool: str) -> list[str]:
+    """`paths`, or SystemExit (status 1, the message on stderr) when one has a control character: a gate that
+    reads files by name fails rather than read one such name, as tools/policy_check.py does."""
+    bad = [p for p in paths if CONTROL.search(p)]
+    if bad:
+        more = f" and {len(bad) - 10} more" if len(bad) > 10 else ""
+        raise SystemExit(f"{tool}: control character (a newline, say) in the file name: "
+                         + ", ".join(shown(p) for p in bad[:10]) + more + " (no project file needs one; rename it)")
+    return paths
+
+
+def files(cwd: Path, ref: str | None = None, paths: tuple[str, ...] = ()) -> list[str]:
+    """The files at git revision `ref` (`git ls-tree -r -z --name-only --full-tree`), or with `ref` None the working
+    tree's tracked and untracked, not ignored, files (`git ls-files -z --cached --others --exclude-standard`), under
+    the literal pathspecs `paths` (all when empty). Unquoted, sorted, each once; RuntimeError when git cannot say."""
+    if ref is None:
+        out = git_ok(cwd, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *paths)
+    else:
+        out = git_ok(cwd, "ls-tree", "-r", "-z", "--name-only", "--full-tree", ref, "--", *paths)
+    return sorted({p for p in out.split("\0") if p})
 
 
 def changed(cwd: Path, rng: str) -> list[str]:

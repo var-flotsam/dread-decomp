@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from dread import functions  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists: a non-ASCII name is read like any other)
 
 DEMOTIONS = "data/demotions.csv"
 
@@ -51,8 +52,11 @@ def statuses_at(ref: str | None) -> dict[int, tuple[str, str]]:
     if ref is None:
         rows = functions.rows()
     else:
-        for name in _git("ls-tree", "--name-only", ref, "data/functions/").split():
-            if name.endswith(".csv"):
+        # Listed unquoted (tools/changed_paths.py), only the directory's own files, as `ls-tree <ref> dir/` lists
+        # them; a name with a control character fails.
+        listed = changed_paths.files(ROOT, ref, ("data/functions/",))
+        for name in changed_paths.refuse_control(listed, "lost_matches"):
+            if name.endswith(".csv") and "/" not in name[len("data/functions/"):]:
                 rows.extend(csv.DictReader(io.StringIO(_git("show", f"{ref}:{name}"))))
     return {int(r["address"], 16): (r["name"], r["status"]) for r in rows}
 

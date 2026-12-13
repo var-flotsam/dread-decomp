@@ -54,6 +54,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import re
 import subprocess
 import sys
 import time
@@ -90,12 +91,31 @@ def _git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True, encoding="utf-8").stdout
 
 
+# A control character in a file name (tools/changed_paths.py's CONTROL, which tools/policy_check.py refuses too;
+# repeated here so the check loads no more modules than FNLIST_PATHS lists).
+CONTROL = re.compile("[\x00-\x1f\x7f-\x9f\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+
+
+def _paths(*args: str) -> list[str]:
+    """The NUL-separated paths a git command prints with -z (passed in `args`), never in git's quoted form (a
+    non-ASCII name in quotes and octal escapes, which `.split()` also cut at a space); SystemExit when one has a
+    control character, which no project file needs."""
+    out = subprocess.run(["git", "-c", "core.quotePath=false", *args], cwd=ROOT, capture_output=True,
+                         check=True).stdout.decode("utf-8", "surrogateescape")
+    paths = [p for p in out.split("\0") if p]
+    bad = [p for p in paths if CONTROL.search(p)]
+    if bad:
+        raise SystemExit("fnlist_check: control character (a newline, say) in the file name: "
+                         + ", ".join(repr(p) for p in bad[:10]) + " (no project file needs one; rename it)")
+    return paths
+
+
 def files_at(ref: str | None) -> dict[str, list[dict]]:
     """File name -> rows of data/functions/ at `ref`, or in the working tree when None, in file order."""
     if ref is None:
         return functions.by_file()
     out = {}
-    for path in sorted(_git("ls-tree", "--name-only", ref, "data/functions/").split()):
+    for path in sorted(_paths("ls-tree", "-z", "--name-only", ref, "--", "data/functions/")):
         if path.endswith(".csv"):
             out[path.rsplit("/", 1)[-1]] = list(csv.DictReader(io.StringIO(_git("show", f"{ref}:{path}"))))
     return out
@@ -126,8 +146,11 @@ def merge_base(base: str, head: str | None) -> str:
 
 
 def changed_files(base: str, head: str | None) -> list[str]:
-    """Paths the change touches: `head` (the working tree when None) against `base` (a merge base: merge_base)."""
-    return _git("diff", "--no-renames", "--name-only", base, *([head] if head else [])).split()
+    """Paths the change touches: `head` (the working tree when None) against `base` (a merge base: merge_base),
+    unquoted (`-z`: the old text output quoted a non-ASCII name and `.split()` cut one with a space); a name with
+    a control character fails."""
+    return _paths("diff", "-z", "--no-renames", "--name-only", "--no-relative", "--no-ext-diff", base,
+                  *([head] if head else []), "--")
 
 
 def generator_inputs(paths: list[str]) -> list[str]:

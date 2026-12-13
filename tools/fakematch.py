@@ -142,6 +142,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from progress import GENERATED_DIRS  # noqa: E402
 from dread import forms  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists: a non-ASCII name is read like any other)
 
 KINDS = ("offset-cast", "offset-form", "offset-helper", "volatile", "empty-block", "barrier", "barrier-no-comment",
          "goto", "goto-no-comment", "untyped-store", "fixed-store", "inlining", "union", "tag")
@@ -647,16 +648,16 @@ def ratchet(before: dict[str, str], after: dict[str, str]) -> tuple[Counter, lis
 
 
 def ratchet_files(ref: str | None) -> dict[str, str]:
-    """{path: text} of the ratchet's files (in_ratchet) in the working tree (ref None) or at a git ref."""
+    """{path: text} of the ratchet's files (in_ratchet) in the working tree (ref None) or at a git ref. The names
+    come unquoted (tools/changed_paths.py), so a non-ASCII name is counted; one with a control character fails."""
     def git(*args: str, data: bytes | None = None) -> bytes:
         return subprocess.run(["git", *args], cwd=ROOT, input=data, capture_output=True, check=True).stdout
+    listed = changed_paths.refuse_control(changed_paths.files(ROOT, ref, ("src", "include")), "fakematch --ratchet")
     if ref is None:
-        names = git("ls-files", "--cached", "--others", "--exclude-standard").decode("utf-8", "replace")
         return {p: (ROOT / p).read_bytes().decode("utf-8", "replace").replace("\r\n", "\n")
-                for p in sorted(set(filter(in_ratchet, names.splitlines()))) if (ROOT / p).is_file()}
-    names = git("ls-tree", "-r", "--name-only", ref).decode("utf-8", "replace")
-    paths = sorted(filter(in_ratchet, names.splitlines()))
-    blob = git("cat-file", "--batch", data="".join(f"{ref}:{p}\n" for p in paths).encode("utf-8"))
+                for p in filter(in_ratchet, listed) if (ROOT / p).is_file()}
+    paths = list(filter(in_ratchet, listed))
+    blob = git("cat-file", "--batch", data="".join(f"{ref}:{p}\n" for p in paths).encode("utf-8", "surrogateescape"))
     out, pos = {}, 0
     for p in paths:
         nl = blob.index(b"\n", pos)
@@ -1030,12 +1031,14 @@ def hand_written(paths: list[Path]) -> list[Path]:
 
 
 def changed_files(base: str) -> list[Path]:
-    """The sources under src/ the branch adds or changes since `base`. Renames off: a file moved from drafts/
-    into src/ is an addition, so the forms it carries count as the branch's (with rename detection on, the
-    move is an R and --diff-filter=AM dropped it)."""
-    r = subprocess.run(["git", "diff", "--no-renames", "--name-only", "--diff-filter=AM", f"{base}...HEAD"],
-                       cwd=ROOT, capture_output=True, text=True, check=True)
-    return [ROOT / p for p in r.stdout.split() if p.startswith("src/") and (ROOT / p).is_file()]
+    """The sources under src/ the branch adds or changes since `base` (from the merge base: `base...HEAD`) that
+    are files now. Renames off: a file moved from drafts/ into src/ is an addition, so the forms it carries count
+    as the branch's. The paths come unquoted (tools/changed_paths.py): `git diff --name-only` printed a non-ASCII
+    name in quotes, which no `src/` prefix matched, so such a file was never scanned; a name with a control
+    character fails."""
+    paths = changed_paths.refuse_control([p for p in changed_paths.changed(ROOT, f"{base}...HEAD")
+                                          if p.startswith("src/")], "fakematch --base")
+    return [ROOT / p for p in paths if (ROOT / p).is_file()]
 
 
 def sizes() -> dict[int, tuple[int, str]]:

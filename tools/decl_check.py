@@ -72,9 +72,10 @@ data/global_names.csv have named, renamed or taken back since (tools/rename.py, 
 rename or a revert by itself adds and removes nothing.
 
 Standard library and git only, no game data, so CI can run it. <ref>'s files are read with one
-`git cat-file --batch` over `git ls-tree -r --name-only <ref>` (the same bytes `git show
+`git cat-file --batch` over `git ls-tree -r -z --name-only <ref>` (the same bytes `git show
 <ref>:<path>` gives, in one process). The current tree is the working tree, tracked and untracked
-(not ignored) files.
+(not ignored) files. Names are listed NUL-separated, never in git's quoted form (tools/changed_paths.py), so a
+non-ASCII file name is read; a name with a control character under src/ or include/ fails the run.
 """
 
 from __future__ import annotations
@@ -92,6 +93,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import changed_paths  # noqa: E402  (unquoted file lists: a non-ASCII name is read like any other)
+
 GENERATED = ("src/reflection/", "src/reflection_types/", "src/reflection_statics/", "src/clones/",
              "src/lifted/", "src/tables/")
 SUFFIXES = (".cpp", ".cc", ".cxx", ".h", ".hpp")
@@ -204,18 +208,20 @@ def git(*args: str, data: bytes | None = None) -> bytes:
 
 
 def tree_files(ref: str | None) -> dict[str, str]:
-    """path -> text of every hand-written file, in the working tree (ref None) or at a git ref."""
+    """path -> text of every hand-written file, in the working tree (ref None) or at a git ref. The names come
+    unquoted (tools/changed_paths.py): `git ls-files` and `git ls-tree` text printed a non-ASCII name in quotes,
+    which no `src/` or `include/` prefix matched, so such a file was never read; a name with a control character
+    under src/ or include/ fails (SystemExit)."""
+    listed = changed_paths.refuse_control(changed_paths.files(ROOT, ref, ("src", "include")), "decl_check")
     if ref is None:
-        names = git("ls-files", "--cached", "--others", "--exclude-standard").decode("utf-8", "replace")
         out = {}
-        for p in sorted(set(filter(hand_written, names.splitlines()))):
+        for p in filter(hand_written, listed):
             f = ROOT / p
             if f.is_file():
                 out[p] = f.read_bytes().decode("utf-8", "replace")
         return out
-    names = git("ls-tree", "-r", "--name-only", ref).decode("utf-8", "replace")
-    paths = sorted(filter(hand_written, names.splitlines()))
-    blob = git("cat-file", "--batch", data="".join(f"{ref}:{p}\n" for p in paths).encode("utf-8"))
+    paths = list(filter(hand_written, listed))
+    blob = git("cat-file", "--batch", data="".join(f"{ref}:{p}\n" for p in paths).encode("utf-8", "surrogateescape"))
     out = {}
     pos = 0
     for p in paths:
