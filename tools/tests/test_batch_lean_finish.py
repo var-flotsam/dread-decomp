@@ -599,6 +599,28 @@ class Fingerprint(Repo):
         self.w("lib/nnsdk/h.h", "int h3;\n")
         self.assertEqual(self.starts(), 9, self.last)
 
+    def test_a_failed_submodule_listing_stops_the_fingerprint_instead_of_dropping_the_submodules(self):
+        sub = Path(tempfile.mkdtemp(prefix="fin1190sub_"))
+        self.addCleanup(rm_tree, sub)
+        g(sub, "init", "-q", "-b", "main")
+        (sub / "h.h").write_text("int h;\n")
+        g(sub, "add", "-A")
+        g(sub, "-c", "user.email=t@example.com", "-c", "user.name=x", "commit", "-qm", "s")
+        g(self.root, "-c", "protocol.file.allow=always", "submodule", "add", "-q", str(sub), "lib/nnsdk")
+        g(self.root, "commit", "-qm", "sub")
+
+        def runner(cmd, root, timeout=None, env=None):
+            if cmd[:2] == ["git", "config"]:   # the read of .gitmodules fails (a file another process holds)
+                return 128, "", "fatal: unable to read config file\n"
+            return self.runner(cmd, root, timeout, env)
+
+        c = finish.Context(self.root, "T", base="origin/main", runner=runner, py="PY")
+        with self.assertRaises(finish.Stop) as e:
+            finish.fingerprint(c)
+        self.assertIn("could not be listed", e.exception.line)
+        self.assertTrue(finish.fingerprint(finish.Context(self.root, "T", base="origin/main", runner=self.runner,
+                                                          py="PY"))["subs"])
+
     def test_the_real_index_is_never_touched(self):
         self.w("src/game/A.cpp", "int a2;\n")
         g(self.root, "add", "src/game/A.cpp")
