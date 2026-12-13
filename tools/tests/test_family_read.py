@@ -99,6 +99,12 @@ def members_but(*drop: int, renamed: dict | None = None, moved: tuple = ()):
 CURRENT = lambda row: ("current", "")  # noqa: E731
 
 
+def fake_hash(file, name, root=None, headers=None):
+    """read_hash.text_hash for the made-up sample: a hash of the name, and one header."""
+    import hashlib
+    return hashlib.sha256(name.encode()).hexdigest(), ["include/reflected/X.h"]
+
+
 class Draw(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -110,6 +116,10 @@ class Draw(unittest.TestCase):
             patcher = mock.patch.object(fr, name, fake)
             patcher.start()
             self.addCleanup(patcher.stop)
+        # draw hashes each sampled function's text (read_hash): a made-up hash of its name, never the tree's text
+        patcher = mock.patch.object(fr.read_hash, "text_hash", fake_hash)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -134,6 +144,76 @@ class Draw(unittest.TestCase):
         self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0), [])
         # a pending draw counts for nothing
         self.assertEqual(progress.family_states(rows, state=CURRENT), {})
+
+    def side(self, row: dict) -> Path:
+        return self.path.with_suffix("") / f"{FAM}-{row['seed']}.csv"
+
+    def test_draw_writes_the_side_file_of_text_hashes(self):
+        row, picked = self.draw()
+        found = fr.read_hash.read(self.side(row))
+        self.assertEqual([(r["file"], int(r["address"], 16), r["function"]) for r in found], picked)
+        self.assertEqual([r["hash"] for r in found], [fake_hash(f, n)[0] for f, _, n in picked])
+        self.assertEqual({r["headers"] for r in found}, {"include/reflected/X.h"})
+        self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0, hashes_from=0), [])
+
+    def test_a_draw_with_a_function_it_cannot_hash_is_refused_and_writes_nothing(self):
+        with mock.patch.object(fr.read_hash, "text_hash", lambda f, n, root=None, headers=None: None):
+            with self.assertRaisesRegex(SystemExit, "no text hash for C0::refl_Equals"):
+                self.draw()
+        self.assertEqual(progress.read_family_reads(self.path), [])
+        self.assertFalse(self.path.with_suffix("").exists())
+
+    def test_check_wants_each_side_file_and_no_other(self):
+        row, _ = self.draw()
+        side = self.side(row)
+        kept = side.read_text()
+        side.unlink()
+        got = fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0, hashes_from=0)
+        self.assertEqual(len(got), 1)
+        self.assertIn("no side file of text hashes", got[0])
+        # a row before HASHES_FROM_ROW needs none
+        self.assertEqual(fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0, hashes_from=2), [])
+        side.write_text(kept)
+        side.with_name(f"{FAM}-1.csv").write_text(kept)   # a side file no row names
+        got = fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0, hashes_from=0)
+        self.assertEqual(got, [f"family_reads/{FAM}-1.csv: no drawn row of family_reads.csv names this side file "
+                               "(<family>-<seed>.csv)"])
+        side.with_name(f"{FAM}-1.csv").unlink()
+        side.write_text(kept.replace("0x7100000000", "0x71000000zz"))
+        got = fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0, hashes_from=0)
+        self.assertTrue(got and "is not 0x and lowercase hex" in got[0], got)
+        side.write_text("\n".join(kept.splitlines()[:-1]) + "\n")   # one function short of the sample
+        got = fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0, hashes_from=0)
+        self.assertTrue(got and "19 functions for a sample of 20" in got[0], got)
+
+    def test_a_changed_function_counts_as_unread(self):
+        """Two clean reads of 20 pool to 40 sampled (bound 7.2%); with 12 functions of them changed since their draw,
+        28 (bound 10.1%), and the family no longer passes (owner, 2026-12-11)."""
+        rows = []
+        for i in range(2):
+            self.draw(git=FakeGit(base=f"{i}" * 40))
+            fr.record(FAM, self.path, 0, "r", "")
+        rows = progress.read_family_reads(self.path)
+        sides = [fr.read_hash.read(self.side(r)) for r in rows]
+        changed = {rows[0]["seed"]: [x["function"] for x in sides[0][:12]]}
+        unread = lambda r: changed.get(r["seed"], [])  # noqa: E731
+        whole = progress.family_states(rows, state=CURRENT, unread=lambda r: [])[FAM]
+        self.assertEqual((whole["state"], whole["sampled"], round(100 * whole["bound"], 1)), ("passed", 40, 7.2))
+        part = progress.family_states(rows, state=CURRENT, unread=unread)[FAM]
+        self.assertEqual((part["state"], part["sampled"], round(100 * part["bound"], 1)), ("failed", 28, 10.1))
+        self.assertEqual(part["unread"], [(rows[0]["date"], changed[rows[0]["seed"]])])
+        self.assertIn("12 functions of the read of 2026-12-10 changed since and counted as unread",
+                      progress.pool_text(part))
+        # with no hook, the side files are looked for under the given root: none there, so nothing is unread
+        self.assertEqual(progress.family_states(rows, root=Path(self.tmp.name), state=CURRENT)[FAM]["sampled"], 40)
+
+    def test_a_failed_read_keeps_its_count(self):
+        self.draw()
+        fr.record(FAM, self.path, 1, "r", "", cause=["include/x.h"], git=FakeGit(),
+                  failed_functions=["C0::refl_Equals"])
+        rows = progress.read_family_reads(self.path)
+        pool = progress.pooled(rows, unread=lambda r: ["C0::refl_Equals", "C1::refl_Equals"])
+        self.assertEqual((pool["sampled"], pool["failed"], pool["unread"]), (20, 1, []))
 
     def test_discarding_the_draw_and_drawing_again_gives_the_same_seed(self):
         first, _ = self.draw()
@@ -620,6 +700,38 @@ class AgainstTheBase(unittest.TestCase):
             git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "old")
             base = git(root, "rev-parse", "HEAD")
             self.assertEqual(against(rows[0]), [])
+
+
+class SideFilesAgainstTheBase(unittest.TestCase):
+    """`check --base` on a real repository: a side file of text hashes at the merge base is kept as it is."""
+
+    def test_a_side_file_cannot_be_edited_or_dropped_later(self):
+        def git(cwd: Path, *args: str) -> str:
+            return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "data" / "family_reads").mkdir(parents=True)
+            p = root / "data" / "family_reads.csv"
+            p.write_text(HEADER + "\n", encoding="utf-8")
+            side = root / "data" / "family_reads" / f"{FAM}-12.csv"
+            text = (",".join(fr.read_hash.COLUMNS) + "\nC0::refl_Equals,0x7100000000,src/reflection/F0.cpp,"
+                    + "a" * 64 + ",\n")
+            side.write_text(text, encoding="utf-8")
+            git(root, "init", "-q")
+            git(root, "add", "data")
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+            base = git(root, "rev-parse", "HEAD")
+            g = lambda *a: progress._git(*a, root=root)  # noqa: E731
+            self.assertEqual(fr.base_problems(p, base, git=g), [])
+            side.write_text(text.replace("a" * 64, "b" * 64), encoding="utf-8")
+            self.assertEqual(fr.base_problems(p, base, git=g),
+                             [f"data/family_reads/{FAM}-12.csv: a side file of text hashes changed against the base; "
+                              "draw writes it once"])
+            side.unlink()
+            self.assertEqual(fr.base_problems(p, base, git=g),
+                             [f"data/family_reads/{FAM}-12.csv: a side file of text hashes at the base is gone"])
+            side.write_text(text.replace("\n", "\r\n"), encoding="utf-8")   # line ends alone: the same file
+            self.assertEqual(fr.base_problems(p, base, git=g), [])
 
 
 class CauseByContent(unittest.TestCase):

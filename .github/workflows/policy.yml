@@ -99,7 +99,8 @@ jobs:
       # The sampled reads of generated families (data/family_reads.csv; owner, 2026-12-09, R2-6): verdicts,
       # counts that agree with them, one pending draw per family, no seed drawn twice (tools/family_read.py). On a
       # pull request also against the base: no recorded read lost, and its verdict, counts, cause and failed
-      # functions unchanged (a failed read's cause cannot be edited later; 2026-12-12).
+      # functions unchanged (a failed read's cause cannot be edited later; 2026-12-12). Each read's side file of
+      # text hashes (data/family_reads/, tools/read_hash.py) is there and in form, and unchanged against the base.
       - name: Family reads
         env:
           BASE_REF: ${{ github.base_ref }}
