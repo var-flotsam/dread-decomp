@@ -42,7 +42,9 @@ rest. The content of a string literal and of a constant-pool entry (a floating-p
 lookup table) must equal the original's at the address its instructions encode, in its read-only segment (the same
 bytes in the writable segment are another object), and so must a
 switch's jump table in the function's own read-only section, with every entry inside the function
-(kind `jumptable`; asmdiff.jump_table). A reference to a guard variable or a function-local static of an
+(kind `jumptable`; asmdiff.jump_table), and a switch's value lookup table in plain .rodata on the owner's three
+conditions (kind `valuetable`; asmdiff.value_table: the compiler's private table for the function, the original's
+bytes equal over every entry the compare allows, and nothing else of the original reaching it). A reference to a guard variable or a function-local static of an
 inline function (weak in every unit that inlines it, so no name can carry its address) is verified across
 the tree instead (tools/dread/inline_statics.py, kind `static`): the original's address is in writable data
 (a guard in .bss), every matching function naming the symbol encodes the same address, it agrees with
