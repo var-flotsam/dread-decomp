@@ -434,6 +434,24 @@ class Command(unittest.TestCase):
                                           cache=Path("c.jsonl"))
         self.assertEqual(cmd[-2:], ["--cache", "c.jsonl"])
 
+    def test_run_takes_the_cache_flags_only_with_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            table = Path(tmp) / "eq.csv"
+            table.write_text("address,digest,verdict,rules,detail\n0x10,a3:d,proved,14,\n", encoding="utf-8")
+            seen = []
+            for extra in ([], ["--cache", str(Path(tmp) / "s.json"), "--refresh", "--parallel-gb", "8"]):
+                with mock.patch.object(equiv_audit, "run", lambda *a, **k: seen.append(k) or 0), \
+                        mock.patch("builtins.print"), mock.patch.object(sys, "argv", [
+                            "equiv_audit.py", "run", "--version", "2.1.0", "--table", str(table), *extra]):
+                    self.assertEqual(equiv_audit.main(), 0)
+            for bad in (["--refresh"], ["--parallel-gb", "8"]):
+                with mock.patch.object(sys, "argv", ["equiv_audit.py", "run", "--version", "2.1.0", *bad]), \
+                        mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+                    equiv_audit.main()
+        self.assertEqual(seen[0], {})   # (without --cache, run() is called as before)
+        self.assertEqual(seen[1], {"cache": (Path(tmp) / "s.json").resolve(), "refresh": True, "parallel_gb": 8.0,
+                                   "jobs": equiv_audit.JOBS})
+
     def test_a_cache_goes_with_a_dry_rejudge_only(self):
         for extra in (["--write"], ["--prove-only"], []):
             with self.subTest(extra=extra), mock.patch.object(sys, "argv", ["equiv_test.py", "--cache", "c.jsonl",

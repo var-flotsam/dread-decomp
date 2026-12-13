@@ -1168,9 +1168,10 @@ def main() -> int:
         ap.error("--refresh and --parallel-gb go with --cache")
     if args.parallel_gb < 0 or args.jobs < 1:
         ap.error("--parallel-gb at least 0 and --jobs at least 1")
+    cached = {} if args.cache is None else {"cache": args.cache.resolve(), "refresh": args.refresh,
+                                            "parallel_gb": args.parallel_gb, "jobs": args.jobs}
     return 1 if run(args.version, args.table, only, args.shards, args.work.resolve(), args.budget, args.limit,
-                    cache=args.cache.resolve() if args.cache else None, refresh=args.refresh,
-                    parallel_gb=args.parallel_gb, jobs=args.jobs) else 0
+                    **cached) else 0
 
 
 if __name__ == "__main__":
