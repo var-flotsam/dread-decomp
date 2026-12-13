@@ -124,6 +124,22 @@ class WholeTreeAndBase(Repo):
         git(self.repo, "commit", "-q", "-m", "drop")
         self.assertEqual(self.run_main("--base", "with")[0], 0)
 
+    def test_a_symlink_turned_into_a_file_is_listed_by_the_base_form(self):
+        oid = self.blob(b"target")
+        git(self.repo, "update-index", "--add", "--cacheinfo", f"120000,{oid},src/link.cpp")
+        git(self.repo, "commit", "-q", "-m", "link")
+        git(self.repo, "tag", "linked")
+        git(self.repo, "update-index", "--add", "--cacheinfo", f"100644,{self.blob(b'y' * 9)},src/link.cpp")
+        git(self.repo, "commit", "-q", "-m", "file")
+        with mock.patch.object(policy_check, "ROOT", self.repo):
+            self.assertIn("src/link.cpp", policy_check.tracked("linked"))
+
+    def test_odd_segments_and_invisible_characters_are_refused(self):
+        for name in ("./orig/x.dat", "a//b.cpp", "src/../orig/x.dat", "src/.", "src/a\x85b.cpp", "src/a‮b.cpp",
+                     "src/a‏b.cpp"):
+            with self.subTest(name):
+                self.assertTrue(policy_check.path_problems(name))
+
     def test_the_path_rules(self):
         self.assertTrue(policy_check.path_problems("src/a\nb"))
         self.assertTrue(policy_check.path_problems("src/a\x1bb"))
@@ -161,6 +177,75 @@ class History(Repo):
         self.stage(["src/Ü.nso"])
         git(self.repo, "commit", "-q", "-m", "merge")
         self.assertEqual(self.commits()[0], 1)
+
+    def big_tree(self) -> str:
+        """A tree holding a 1 MB+ file, in no commit."""
+        oid = self.blob(b"x" * (1024 * 1024 + 1))
+        return git(self.repo, "mktree", stdin=f"100644 blob {oid}\tgame.dat\n".encode())
+
+    def shapes(self) -> dict[str, str]:
+        """Refs of every kind that is not a commit: to a tree, to a blob, and chains of tags ending in one."""
+        tree, blob = self.big_tree(), self.blob(b"y" * (1024 * 1024 + 1))
+        git(self.repo, "update-ref", "refs/light/tree", tree)
+        git(self.repo, "update-ref", "refs/light/blob", blob)
+        git(self.repo, "tag", "-a", "-m", "t", "tag-tree", tree)
+        git(self.repo, "tag", "-a", "-m", "t", "tag-blob", blob)
+        git(self.repo, "tag", "-a", "-m", "t", "chain-tree", "tag-tree")
+        return {"tree": tree, "blob": blob, "light tree": "refs/light/tree", "light blob": "refs/light/blob",
+                "tag of a tree": "tag-tree", "tag of a blob": "tag-blob", "chain ending in a tree": "chain-tree"}
+
+    def test_a_pushed_ref_that_is_not_a_commit_is_refused_in_every_shape(self):
+        for label, ref in self.shapes().items():
+            with self.subTest(label):
+                rc, text = self.check([ref], ["base"], True)
+                self.assertEqual(rc, 1, text)
+                self.assertIn("refused", text)
+
+    def test_a_mixed_push_refuses_and_still_reads_the_commits(self):
+        self.commit(["src/Ü.nso"])
+        rc, text = self.check(["HEAD", self.shapes()["tree"]], ["base"])
+        self.assertEqual(rc, 1)
+        self.assertIn("refused", text)
+        self.assertIn("console binary", text)
+
+    def test_a_tag_of_a_commit_is_read_as_the_commit(self):
+        self.commit(["src/Ü.nso"])
+        git(self.repo, "tag", "-a", "-m", "t", "release", "HEAD")
+        rc, text = self.check(["release"], ["base"])
+        self.assertEqual(rc, 1, text)
+        self.assertIn("console binary", text)
+
+    def test_the_pre_push_form_refuses_a_tree_ref(self):
+        tree = self.big_tree()
+        include, exclude = policy_check.push_ranges([f"refs/tags/t {tree} refs/tags/t {'0' * 40}"])
+        rc, text = self.check(include, exclude, True)
+        self.assertEqual(rc, 1, text)
+
+    def test_an_entry_that_names_a_tree_is_not_a_blob(self):
+        inner = git(self.repo, "mktree", stdin=f"100644 blob {self.blob(b'z' * (1024 * 1024 + 1))}\tinner\n".encode())
+        outer = git(self.repo, "hash-object", "-w", "-t", "tree", "--literally", "--stdin",
+                    stdin=b"100644 big.dat\0" + bytes.fromhex(inner))
+        commit = git(self.repo, "-c", "core.protectNTFS=false", "commit-tree", outer, "-p", "base", "-m", "x")
+        git(self.repo, "update-ref", "HEAD", commit)
+        rc, text = self.check(["HEAD"], ["base"])
+        self.assertEqual(rc, 1, text)
+
+    def check(self, include, exclude, all_remotes=False):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = policy_check.check_blobs(self.repo, include, exclude, all_remotes, "t")
+        return rc, buf.getvalue()
+
+    def test_a_problem_line_is_printed_on_a_cp1252_console(self):
+        self.stage(["docs/n.txt"], data=("mail 日本" + "@" + "gmx.de\n").encode()   # (assembled: this file must not hold an address))
+        git(self.repo, "commit", "-q", "-m", "c")
+        raw = io.BytesIO()
+        stream = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+        with contextlib.redirect_stdout(stream):
+            rc = policy_check.check_blobs(self.repo, ["HEAD"], ["base"], False, "t")
+        stream.flush()
+        self.assertEqual(rc, 1)
+        self.assertIn(b"email address", raw.getvalue())
 
     def test_plain_history_passes(self):
         self.commit(PLAIN + NON_ASCII_OK)

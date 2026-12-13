@@ -50,14 +50,15 @@ sys.path.insert(0, str(ROOT / "tools" / "batch" / "lean"))
 sys.path.insert(0, str(ROOT / "tools"))
 import changed_paths  # noqa: E402  (NUL-separated, unquoted path lists; standard library only)
 import verifiers  # noqa: E402  (tools/batch/lean; standard library only)
-from equiv_audit import git_ok  # noqa: E402
+from equiv_audit import NO_GRAFTS, git_ok  # noqa: E402
 
 MAX_BYTES = 1024 * 1024
 LOCAL_DIRS = ("orig/", "build/")
 FORBIDDEN_EXT = {".nso", ".nro", ".nca", ".nsp", ".xci", ".nsz", ".xcz", ".keys", ".elf", ".bin",
                  ".pak", ".bmsad", ".bmscc", ".bcmdl", ".bctex", ".gpr"}
 # No project file needs a control character in its name; one hides a path from line-based tools.
-CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+# (C0 and C1 controls, and the bidirectional marks and embeddings that reorder a name on screen)
+CONTROL = re.compile("[\x00-\x1f\x7f-\x9f‎‏‪-‮⁦-⁩]")
 INSN = (r"(?:ldr[bhs]?|ldur[bhs]?|ldp|ldar[bh]?|ldaxr|ldxr|str[bh]?|stur[bh]?|stp|stlr[bh]?|stxr|adrp?|adds?|subs?|"
         r"mov[kzn]?|mvn|bl|blr|br|b(?:\.[a-z]{2})?|cbz|cbnz|tbz|tbnz|cmp|cmn|tst|csel|cset|cinc|fmov|fadd|fsub|"
         r"fmul|fdiv|fcmp|fcvt\w*|scvtf|ucvtf|ands?|orr|eor|lsl|lsr|asr|ubfx|sbfx|ubfiz|bfi|bfxil|sxt[bhw]|uxt[bh]|"
@@ -96,7 +97,7 @@ def tracked(base: str | None) -> list[str]:
     character, which matches no `orig/` or extension pattern."""
     if base:
         mb = git_ok(ROOT, "merge-base", base, "HEAD").strip()
-        out = git_ok(ROOT, "diff-tree", "-r", "-z", "--no-renames", "--name-only", "--diff-filter=ACMR",
+        out = git_ok(ROOT, "diff-tree", "-r", "-z", "--no-renames", "--name-only", "--diff-filter=ACMRT",
                      "--ignore-submodules=none", mb, "HEAD")
     else:
         out = git_ok(ROOT, "ls-files", "-z")
@@ -111,7 +112,7 @@ def changed_since(base: str) -> list[str]:
 def shown(path: str) -> str:
     """`path` for a message: control characters escaped and anything the console cannot encode backslash-escaped,
     so a hostile name neither breaks the line nor raises."""
-    text = "".join(f"\\x{ord(c):02x}" if ord(c) < 0x20 or ord(c) == 0x7F else c for c in path)
+    text = CONTROL.sub(lambda m: f"\\x{ord(m.group()):02x}", path)
     encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
     return text.encode(encoding, "backslashreplace").decode(encoding)
 
@@ -145,7 +146,8 @@ def verifier_split(base: str, changed: list[str] | None = None) -> int:
         report = ["policy: verifier files changed together with src/ or drafts/, allowed by a Verifier-Change "
                   "trailer (review these files):", *(f"  {t}" for t in tools),
                   *(f"  reason: {r}" for r in reasons)]
-        print("\n".join(report))
+        for line in report:
+            print(shown(line))
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a", encoding="utf-8") as fh:
@@ -153,7 +155,7 @@ def verifier_split(base: str, changed: list[str] | None = None) -> int:
                          + "".join(f"\nReason: {r}\n" for r in reasons) + "\n")
         return 0
     for line in lines:
-        print(f"policy: {line}")
+        print(shown(f"policy: {line}"))
     print("policy: if the verifier change has to go with these files, say why in a commit trailer "
           "`Verifier-Change: <reason>`" + (f" ({empty} Verifier-Change trailer(s) found with no reason)" if empty
                                            else ""))
@@ -164,6 +166,8 @@ def path_problems(path: str) -> list[str]:
     out = []
     if CONTROL.search(path):
         out.append("control character (a newline, say) in the file name")
+    if any(seg in ("", ".", "..") for seg in path.split("/")):   # `./orig/x.dat` is orig/x.dat to a checkout
+        out.append("empty, `.` or `..` segment in the file name")
     if path.lower().startswith(LOCAL_DIRS):
         out.append("orig/ and build/ are local-only")
     if Path(path).suffix.lower() in FORBIDDEN_EXT:
@@ -205,8 +209,24 @@ def content_problems(path: str, data: bytes) -> list[str]:
 ZERO = "0" * 40
 
 
+def _run(cwd: Path, *args: str, stdin: bytes | None = None) -> subprocess.CompletedProcess:
+    """git in `cwd` with the environment equiv_audit.git() uses (replace refs and grafts ignored: either could fake
+    an ancestry or a tree), bytes in and out."""
+    env = {**os.environ, "GIT_LITERAL_PATHSPECS": "1", "GIT_PAGER": "cat", "GIT_TERMINAL_PROMPT": "0",
+           "GIT_GRAFT_FILE": str(NO_GRAFTS)}
+    return subprocess.run(["git", "--no-replace-objects", *args], cwd=cwd, input=stdin, capture_output=True, env=env)
+
+
 def _git(cwd: Path, *args: str, stdin: bytes | None = None) -> bytes:
-    return subprocess.run(["git", *args], cwd=cwd, input=stdin, capture_output=True, check=True).stdout
+    r = _run(cwd, *args, stdin=stdin)
+    if r.returncode:
+        raise subprocess.CalledProcessError(r.returncode, ["git", *args], r.stdout, r.stderr)
+    return r.stdout
+
+
+def is_commit(cwd: Path, ref: str) -> bool:
+    """Whether `ref` peels to a commit (a commit, or a tag chain ending in one)."""
+    return _run(cwd, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}").returncode == 0
 
 
 def exists(cwd: Path, sha: str) -> bool:
@@ -216,9 +236,10 @@ def exists(cwd: Path, sha: str) -> bool:
 def added_blobs(cwd: Path, include: list[str], exclude: list[str], all_remotes: bool = False) -> list[tuple[str, str]]:
     """[(blob sha, path)]: every blob the commits reachable from `include` and not from `exclude` (nor, with
     all_remotes, from any remote-tracking ref) add or change, at each path they do."""
+    include = [i for i in include if is_commit(cwd, i)]   # (check_blobs refuses the others: nothing to diff)
     if not include:
         return []
-    scope = [*include, "--not", *exclude] + (["--remotes"] if all_remotes else [])
+    scope =[*include, "--not", *exclude] + (["--remotes"] if all_remotes else [])
     # Not `rev-list --objects`: it prints `<sha> <path>` with the path raw, so a newline in a name splits it, and it
     # lists a blob once, under one name, so a forbidden name for content some other name already carries went
     # unchecked. Each new commit's own changes are listed instead (`diff-tree -z`: a name is never quoted or split),
@@ -256,11 +277,18 @@ def blob_problems(cwd: Path, blobs: list[tuple[str, str]]) -> list[tuple[str, st
     pos = 0
     for sha, path in blobs:
         nl = data.index(b"\n", pos)
-        _, kind, size = data[pos:nl].decode().split()
+        header = data[pos:nl].decode().split()
+        if len(header) != 3:   # `<sha> missing`
+            pos = nl + 1
+            out.append((path, sha, "object is missing"))
+            continue
+        _, kind, size = header
         body = data[nl + 1:nl + 1 + int(size)]
         pos = nl + 1 + int(size) + 1   # the content, then a newline
         found = path_problems(path)
-        if int(size) > MAX_BYTES:
+        if kind != "blob":   # (a tree behind a file entry would hide whatever it holds)
+            found.append(f"the entry is a {kind}, not a blob")
+        elif int(size) > MAX_BYTES:
             found.append(f"{size} bytes > 1 MB limit")
         else:
             found += content_problems(path, body)
@@ -285,12 +313,17 @@ def push_ranges(lines: list[str]) -> tuple[list[str], list[str]]:
 
 
 def check_blobs(cwd: Path, include: list[str], exclude: list[str], all_remotes: bool, what: str) -> int:
+    # A pushed ref that is not a commit (a tag or ref to a tree or a blob, or a chain ending in one) has no history to
+    # read its paths from, and no legitimate use: refused.
+    refused = [i for i in include if not is_commit(cwd, i)]
     blobs = added_blobs(cwd, include, exclude, all_remotes)
     bad = blob_problems(cwd, blobs)
+    for i in refused:
+        print(shown(f"policy: {i}: does not lead to a commit (a tag or ref to a tree or a blob): refused"))
     for path, sha, p in bad:
-        print(f"policy: {shown(path)} (blob {sha[:12]}): {p}")
-    print(f"policy: {len(blobs)} blobs {what} checked, {len(bad)} problems")
-    return 1 if bad else 0
+        print(shown(f"policy: {path} (blob {sha[:12]}): {p}"))
+    print(f"policy: {len(blobs)} blobs {what} checked, {len(bad) + len(refused)} problems")
+    return 1 if bad or refused else 0
 
 
 def check_tree(cwd: Path, tree: str, against: str) -> int:
@@ -310,8 +343,8 @@ def check_tree(cwd: Path, tree: str, against: str) -> int:
     blobs = [(sha, path) for path, sha in listed.items()]
     bad = blob_problems(cwd, blobs)
     for path, sha, p in bad:   # a path the console cannot encode is shown escaped, not lost to an encoding error
-        print(f"policy: {shown(path)} (blob {sha[:12]}): {p}")
-    split = verifier_split(against, names)
+        print(shown(f"policy: {path} (blob {sha[:12]}): {p}"))
+    split =verifier_split(against, names)
     print(f"policy: {len(blobs)} files of tree {tree[:12]} changed since {against} checked, {len(bad) + split} problems")
     return 1 if bad or split else 0
 
@@ -340,7 +373,7 @@ def main() -> int:
     files = tracked(args.base)
     for path in files:
         for p in problems(path):
-            print(f"policy: {shown(path)}: {p}")
+            print(shown(f"policy: {path}: {p}"))
             bad += 1
     if args.base:
         bad += verifier_split(args.base)
