@@ -66,6 +66,7 @@ import argparse
 import json
 import os
 import pickle
+import re
 import subprocess
 import sys
 import time
@@ -181,28 +182,63 @@ NARROW_PARAMS = frozenset({"bool", "char", "signed char", "unsigned char", "shor
                            "unsigned int", "wchar_t", "char16_t", "char32_t"})
 
 
+# What may follow a demangled function's parameter list: its cv- and ref-qualifiers, and a clone's suffix.
+_QUALIFIERS = re.compile(r"(?:\s*(?:const|volatile|&&|&|noexcept))*\s*$")
+_CLONE = re.compile(r"(?:\s+\(\.[\w.]+\)|\s*\[clone [^\]]*\])+$")
+
+
+def param_list(demangled: str) -> tuple[str, str] | None:
+    """(the function's name, the text of its parameter list) of a demangled function name; None for a name without
+    a parameter list (an unmangled one) or with unbalanced parentheses. The parameter list is the last balanced
+    `(...)` group, after which only qualifiers (` const`, ` &&`) and a clone's suffix may follow: a `(` before it
+    belongs to the name (`(anonymous namespace)::f(int)`, `Foo<void (int)>::f(int)`, `A::operator()(int)`) or to a
+    parameter (`f(void (*)(int), int)`), so the first `(` is not where the parameters start (#1170). A function
+    that returns a function pointer (`void (*f<int>(int))(char)`, a template's name shows its return type) has its
+    name and parameters inside the group before the returned function's parameters."""
+    s = _CLONE.sub("", demangled.strip())
+    end = len(s) - len(_QUALIFIERS.search(s).group(0))
+    if end <= 0 or s[end - 1] != ")":
+        return None
+    depth = 0
+    for i in range(end - 1, -1, -1):
+        if s[i] == ")":
+            depth += 1
+        elif s[i] == "(":
+            depth -= 1
+            if depth == 0:
+                break
+    else:
+        return None
+    name = s[:i].rstrip()
+    if name.endswith(")") and not name.endswith("operator()"):
+        # (the returned function's parameters: the function's own declarator is the group before them)
+        inner = param_list(name)
+        if inner is None:
+            return None
+        return param_list(inner[1].lstrip("*& "))
+    return name, s[i + 1:end - 1]
+
+
 def split_params(demangled: str) -> list[str] | None:
     """The parameter types of a demangled function name (`nn::os::ConvertToTimeSpan(nn::os::Tick)`),
-    split at top-level commas; None for a name without a parameter list (an unmangled one)."""
-    open_ = demangled.find("(")
-    if open_ < 0:
+    split at top-level commas (param_list); None for a name without a parameter list (an unmangled one)."""
+    found = param_list(demangled)
+    if found is None:
         return None
-    depth, start, out = 0, open_ + 1, []
-    for i in range(open_, len(demangled)):
-        c = demangled[i]
+    text = found[1]
+    depth, start, out = 0, 0, []
+    for i, c in enumerate(text):
         if c in "(<[":
             depth += 1
         elif c in ")>]":
             depth -= 1
-            if depth == 0:
-                inner = demangled[start:i].strip()
-                if inner:
-                    out.append(inner)
-                return [p for p in out if p != "void"]
-        elif c == "," and depth == 1:
-            out.append(demangled[start:i].strip())
+        elif c == "," and depth == 0:
+            out.append(text[start:i].strip())
             start = i + 1
-    return None
+    last = text[start:].strip()
+    if last or out:
+        out.append(last)
+    return [p for p in out if p != "void"]
 
 
 def signature_facts(demangled: str) -> Facts | None:
@@ -214,12 +250,13 @@ def signature_facts(demangled: str) -> Facts | None:
     parameters: a name in a class scope (CamelCase, as the SDK's and the game's classes are,
     while namespaces are lowercase: movie::Buffer::SetRange, not nn::os::GetSystemTick) counts
     it as x0."""
-    params = split_params(demangled)
-    if params is None:
+    found = param_list(demangled)
+    if found is None:
         return None
+    params = split_params(demangled)
     ints = floats = 0
     wide: set[int] = set()
-    name = demangled[:demangled.find("(")]
+    name = found[0]
     scope = name.rsplit("::", 1)[0].rsplit("::", 1)[-1] if "::" in name else ""
     if scope[:1].isupper():
         ints, wide = 1, {0}  # (this: a member of a class, CamelCase in the SDK as in the game)

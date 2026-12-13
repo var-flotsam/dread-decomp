@@ -766,7 +766,10 @@ class Oracle:
         events or snapshot room, a loop that calls), the first RETRY_INPUTS of those are run again,
         both sides, with RETRY_SCALE times the limits: two runs cut off still decide nothing
         (pcode_emu.compare). A pass needs an agreement on an input the original ended on without a
-        fault: agreements where both runs crashed alike alone are inconclusive."""
+        fault: agreements where both runs crashed alike alone are inconclusive. An input on which the two runs
+        differ only in a register a callee's facts bound and do not estimate (pcode_emu.BOUND_ONLY) makes the
+        function inconclusive, with that input's detail; the inputs after it are still compared, and a `fail` on
+        any of them is the verdict (#1170: stopping at the first such input hid a later failure)."""
         start, size = lo.functions[addr]
         bad = [n for p, ns in lo.unresolved.items() if start <= p < start + size for n in ns]
         if bad:
@@ -775,6 +778,7 @@ class Oracle:
         word = lambda a: pcode_emu._word(lo, a)  # noqa: E731
         preset = {**self.preset_orig, **{g: 1 for g in lo.guards}}
         agreed, why, covered, retry = 0, "", set(), []
+        bound = ""  # (the first input a bound-only difference left undecided: the function is inconclusive, R2-21)
         # (agreements on an input the original ended on without a fault: two runs that crashed alike
         # were compared only up to the crash, never on the result or what follows it, so a function
         # whose every agreement is a crash in both is not shown equivalent, pcode_emu.compare)
@@ -822,8 +826,10 @@ class Oracle:
             if v == "fail":
                 return "fail", d, agreed, covered
             if v == "skip" and d.startswith(pcode_emu.BOUND_ONLY):
-                # (a register the callee may read differs: no input can show the function equivalent, R2-21)
-                return "inconclusive", d, 0, covered
+                # (a register the callee may read differs: no input can show the function equivalent, R2-21; the
+                # remaining inputs are still compared, so that a later one's `fail` is not hidden, #1170)
+                bound = bound or d
+                continue
             if v == "skip":
                 why = why or d
                 if mo.cut and len(retry) < RETRY_INPUTS:
@@ -859,7 +865,8 @@ class Oracle:
                 if v == "fail":
                     return "fail", f"{d} (with {scale}x the limits)", agreed, covered
                 if v == "skip" and d.startswith(pcode_emu.BOUND_ONLY):
-                    return "inconclusive", d, 0, covered
+                    bound = bound or d
+                    continue
                 if v == "agree":
                     agreed += 1
                     ended += not crashed(mo) or d == "exact"
@@ -867,6 +874,8 @@ class Oracle:
                         agreed_runs.append((seed, ovr, mo))
                 else:
                     why = f"{d} (also with {scale}x the limits)"
+        if bound:
+            return "inconclusive", bound, 0, covered
         if not agreed:
             return "inconclusive", why or "no input", 0, covered
         if not ended:

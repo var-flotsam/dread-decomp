@@ -377,6 +377,15 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            data/equivalence.csv had one when the table began, so every row stays current; a verdict judged later
 #            that rests on rows notes their key, and tools/unflippable.py --check fails it when they change. A
 #            `fail` is never turned into a pass by it: it only drops a coverage requirement no input could meet.)
+#            (Not raised, 2026-12-13, #1170: port_lift.Oracle.check no longer stops at the first input with a bound-only
+#            difference (pcode_emu.BOUND_ONLY): the inputs after it are compared too, and a `fail` on one is the
+#            verdict; with none, the function is `inconclusive` with the first such input's detail, as before. It can
+#            only turn such an `inconclusive` into a `fail` (a proved row's cross-check into a contradiction, a
+#            mutant's into a rejection); a pass is never reached by it. And abi_facts.split_params finds the parameter
+#            list as the last balanced group, not at the first `(`, which only a name with a `(` before its
+#            parameters (an anonymous namespace, a function type in a template argument, operator()) reads
+#            differently; the ABI facts' table is cached (abi_facts.CACHE_VERSION), so a table already built keeps
+#            the old reading until it is built again.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
