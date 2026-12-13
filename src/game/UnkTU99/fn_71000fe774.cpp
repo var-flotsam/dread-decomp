@@ -6,6 +6,7 @@
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"
+#include "base/UnkPathIdSlot.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
@@ -18,13 +19,6 @@ using base::snd::UnkSoundSystemATK;
 struct UnkVoicePath {
     u8 pad_0x0[0x30];
     u64 key;
-};
-
-// Storage for a file-path id whose release is written out by hand.
-union UnkPathIdSlot_l0fe774 {
-    CFilePathStrId id;
-    UnkPathIdSlot_l0fe774() {}
-    ~UnkPathIdSlot_l0fe774() {}
 };
 
 struct UnkPathVoice_l0fe774 {
@@ -49,7 +43,7 @@ bool fn_71000fe774(UnkSoundSystemATK* self, const CFilePathStrId& path, f32 valu
         UnkPathSystem_l0fe774* system = reinterpret_cast<UnkPathSystem_l0fe774*>(self);
         fn_7100132cd0();
         fn_710006691c(&system->mutex);
-        UnkPathIdSlot_l0fe774 slot;
+        UnkPathIdSlot slot;
         new (&slot.id) CFilePathStrId(fn_71000f63b0(path));
         base::global::StringPoolEntry* data = slot.id.data;
         u64 key = data->Key();

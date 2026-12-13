@@ -10,14 +10,14 @@
 #include "game/UnkTU99.h"
 #include "types.h"
 
-struct UnkNamedInfo {
+struct UnkVoicePath {
     u8 pad_0x0[0x30];
-    u64 name;
+    u64 key;
 };
 
 struct UnkNamedVoice_l0fdfd8 {
     u8 pad_0x0[0x90];
-    UnkNamedInfo* info;
+    UnkVoicePath* path;
 };
 
 struct UnkNamedOwner_l0fdfd8 {
@@ -43,12 +43,12 @@ bool fn_71000fdfd8(UnkSoundSystemATK* system, const base::global::CFilePathStrId
         u64 name;
         {
             base::global::CFilePathStrId key = fn_71000f63b0(id);
-            name = reinterpret_cast<const UnkNamedInfo*>(key.data)->name;
+            name = key.data->Key();
         }
         UnkNamedVoice_l0fdfd8** it = self->voices;
         for (u64 bytes = u64(self->count) * sizeof(*it); bytes != 0; bytes -= sizeof(*it)) {
             UnkNamedVoice_l0fdfd8* voice = *it++;
-            if (voice->info->name == name) {
+            if (voice->path->key == name) {
                 fn_7100105a80(reinterpret_cast<UnkSound*>(voice), value, 0.0f);
                 found = true;
                 break;
