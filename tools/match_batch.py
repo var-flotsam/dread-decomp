@@ -816,6 +816,8 @@ def compile_source(src: Path, source: str, obj: Path, keep: bool = False) -> lis
         return limited.timed_out_text(timeout)
     except limited.MemoryLimitExceeded:  # the same, past the memory limit: the text fails
         return limited.memory_text(memory)
+    except limited.LimitSetupFailed as e:  # the limit could not be set: the same, and the batch goes on
+        return limited.setup_failed_text(e)
     except ValueError as e:             # a `// build-flags:` line naming no flag tools/buildcfg.py knows
         return drafts.short(str(e), 200)
     if r.returncode != 0:

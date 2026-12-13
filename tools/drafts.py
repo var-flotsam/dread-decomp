@@ -208,6 +208,8 @@ def functions(src: Path) -> list[dict] | str:
         return limited.timed_out_text(timeout)
     except limited.MemoryLimitExceeded:  # past the memory limit: the same
         return limited.memory_text(memory)
+    except limited.LimitSetupFailed as e:  # the limit could not be set: the same, and the batch goes on
+        return limited.setup_failed_text(e)
     except ValueError as e:             # a `// build-flags:` line naming no flag tools/buildcfg.py knows
         return short(str(e))
     if r.returncode != 0:
@@ -834,6 +836,8 @@ def build_errors(root: Path, files: list[str], jobs: int,
             return rel, limited.timed_out_text(timeout)
         except limited.MemoryLimitExceeded:
             return rel, limited.memory_text(memory)
+        except limited.LimitSetupFailed as e:
+            return rel, limited.setup_failed_text(e)
         if r.returncode != 0:
             return rel, first_error(r.stderr, [root, ROOT])
         if deps is not None:

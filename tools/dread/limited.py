@@ -20,7 +20,7 @@ libraries), so the figure has to be generous enough that the difference never de
 comes near it on either system, and a runaway one passes it on both.
 
 An allocation past the limit fails, and the compiler reports it and stops. A run that fails (non-zero exit) and
-either reports running out of memory on a line of its own (OUT_OF_MEMORY: LLVM, the C++ runtime, Python) or,
+either reports running out of memory on a line of its own (OUT_OF_MEMORY: LLVM, the C++ runtime; not a source line echoed under a diagnostic) or,
 on Windows, whose job saw a process reach the limit, raises MemoryLimitExceeded, recorded as "exceeded the
 memory limit" (memory_text): its own reason, like a timeout. Either way the text does not build, so the reason
 changes no grade (a failing compile whose own output happens to carry such a line is recorded under it in
@@ -65,9 +65,13 @@ COMPILE_TIMEOUT = 60.0   # seconds; every tool that takes it has a --compile-tim
 COMPILE_MEMORY = 4096
 
 # How a failed allocation is reported, on a line of its own: LLVM's bad-alloc handler (the clang driver installs
-# it as the new-handler), the C++ runtime's uncaught std::bad_alloc, Python's MemoryError (the tests' stand-in).
+# it as the new-handler) and the C++ runtime's uncaught std::bad_alloc. Only the compiler's own lines: Python's
+# MemoryError is not here (a source line clang echoes under a diagnostic can say it); the tests' Python stand-ins
+# for the compiler add it to this pattern themselves. A line clang 9 echoes from the source is followed by its
+# caret line, and does not count (reports_out_of_memory).
 OUT_OF_MEMORY = re.compile(r"^(?:LLVM ERROR: out of memory|terminate called after throwing an instance of "
-                           r"'std::bad_alloc'|MemoryError\b)", re.M)
+                           r"'std::bad_alloc')", re.M)
+_CARET_LINE = re.compile(r"^\s*[~ ]*\^[~ ]*$")
 
 # Sets the limit and becomes the command (POSIX). argv: the limit in bytes, the command's resolved path, its
 # argv. The hard limit too, so nothing in the tree can raise it.
@@ -93,6 +97,19 @@ class MemoryLimitExceeded(subprocess.SubprocessError):
         return f"Command '{self.cmd}' exceeded the memory limit of {self.limit} MiB"
 
 
+class LimitSetupFailed(subprocess.SubprocessError):
+    """The memory limit could not be put on the command (Windows: the job object could not be made or the process
+    not put in it), so it was not run, or was stopped before it did anything. The callers record the text as not
+    built, as for a timeout, so one failed assignment does not end a batch."""
+
+    def __init__(self, cmd, reason: str):
+        super().__init__(cmd, reason)
+        self.cmd, self.reason = cmd, reason
+
+    def __str__(self):
+        return f"Command '{self.cmd}' could not be put under its memory limit: {self.reason}"
+
+
 def kill_tree(p: subprocess.Popen, job=None) -> None:
     """End `p` and every process it started (started by run(): its own process group on POSIX, its job on
     Windows when it has one)."""
@@ -116,14 +133,16 @@ def posix_limit_applies() -> bool:
     return os.name != "nt" and sys.platform != "darwin"
 
 
-def _resolve(program: str, cwd) -> str:
-    """The file Popen would run for `program` on POSIX, or FileNotFoundError as Popen raises it, so a missing
-    compiler still fails in the caller and not as a compile that did not build."""
+def _resolve(program, cwd, env=None) -> str:
+    """The file Popen would run for `program` (a string or a path) on POSIX, searching the PATH of `env` when
+    one is given, or FileNotFoundError as Popen raises it, so a missing compiler still fails in the caller and
+    not as a compile that did not build."""
+    program = os.fspath(program)
     if os.sep in program:
         path = os.path.join(os.fspath(cwd), program) if cwd is not None else program
         found = path if os.path.isfile(path) and os.access(path, os.X_OK) else None
     else:
-        found = shutil.which(program)
+        found = shutil.which(program, path=env["PATH"] if env is not None and "PATH" in env else None)
     if found is None:
         raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), program)
     return os.path.abspath(found)
@@ -142,18 +161,24 @@ def run(cmd: list[str], timeout: float | None, memory: int | None = None, **kw) 
         kw["creationflags"] = kw.get("creationflags", 0) | subprocess.CREATE_NEW_PROCESS_GROUP
         if memory:
             from dread import winjob
-            job = winjob.Job(memory * 1024 * 1024)
+            try:
+                job = winjob.Job(memory * 1024 * 1024)
+            except OSError as e:
+                raise LimitSetupFailed(cmd, str(e)) from e
             kw["creationflags"] |= winjob.CREATE_SUSPENDED
     else:
         kw["start_new_session"] = True
         if memory and posix_limit_applies():
             argv = [sys.executable, "-I", "-S", "-c", _LAUNCH, str(memory * 1024 * 1024),
-                    _resolve(cmd[0], kw.get("cwd")), *cmd]
+                    _resolve(cmd[0], kw.get("cwd"), kw.get("env")), *map(os.fspath, cmd)]
     try:
         with subprocess.Popen(argv, **kw) as p:
             if job is not None:
                 try:
                     job.adopt(p.pid)
+                except OSError as e:   # the command is ended, not run: one failed assignment is not a batch's end
+                    kill_tree(p, job)
+                    raise LimitSetupFailed(cmd, str(e)) from e
                 except BaseException:
                     kill_tree(p, job)
                     raise
@@ -176,17 +201,27 @@ def run(cmd: list[str], timeout: float | None, memory: int | None = None, **kw) 
 
 
 def reports_out_of_memory(err) -> bool:
-    """Whether a run's error output (text or bytes) reports a failed allocation on a line of its own."""
+    """Whether a run's error output (text or bytes) reports a failed allocation on a line of its own: a line of
+    OUT_OF_MEMORY that is not a source line echoed under a diagnostic (the caret line follows those)."""
     if err is None:
         return False
     if isinstance(err, bytes):
         err = err.decode("utf-8", "replace")
-    return OUT_OF_MEMORY.search(err) is not None
+    lines = err.splitlines()
+    for i, line in enumerate(lines):
+        if OUT_OF_MEMORY.match(line) and not (i + 1 < len(lines) and _CARET_LINE.match(lines[i + 1])):
+            return True
+    return False
 
 
 def timed_out_text(timeout: float) -> str:
     """The reason recorded for a compile that ran past its time limit."""
     return f"did not compile in {timeout:g} s (killed)"
+
+
+def setup_failed_text(e: "LimitSetupFailed") -> str:
+    """The reason recorded for a compile that could not be put under its memory limit."""
+    return f"could not be put under the memory limit ({e.reason})"
 
 
 def memory_text(memory: int) -> str:
