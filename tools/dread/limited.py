@@ -27,9 +27,21 @@ changes no grade (a failing compile whose own output happens to carry such a lin
 place of its first error line). A run that succeeds is returned as it is, so a compile under the limit is
 graded exactly as without one.
 
-COMPILE_MEMORY is a placeholder until it is measured: the peak address space (POSIX; VmPeak on Linux) and peak
-commit (Windows) of legitimate compiles, the candidate corpus under build/name_batch/ and the six largest
-sources of src/, with a wide margin over the largest.
+Measured 2026-12-13 for COMPILE_MEMORY, on Windows, each compile in a job object with no effective limit, the
+peaks read from the job (PeakProcessMemoryUsed, the largest commit of any one process; PeakJobMemoryUsed, the
+whole tree's): the six largest sources of src/ (338 to 452 KB, generated) compiled to objects, alone: 76 to 125
+MiB per process (127 MiB per job at most; collection_types_00 the largest). 2,000 candidate sources sampled
+(seed 20261213) from the 2,890 under build/name_batch/, as match_batch compiles them: 849 built, the rest
+failed on errors in the source (the tree has moved on since); per process max 26.3 MiB, 99th percentile 24.7,
+median 4.9 for those that built (max 27.5 over all 2,000). The 2,751 drafts as `drafts.py build-check` compiles
+them (syntax only): per process max 33.0 MiB, 99th percentile 22.5, median 7.4; 35 did not build, all on errors
+in the source. No compile failed for any other reason. The largest figure of all is 125 MiB per process, 127 per
+job. The POSIX address space (VmPeak) was not measured: no Linux distribution with the project compiler is
+reachable from the measuring machine, so nothing is estimated for it. COMPILE_MEMORY is 4096 MiB: 32 times the
+largest commit measured, and the figure the placeholder already had, kept because the address space of the
+same compile on Linux is not known and is larger than its commit (it counts the mapped program and libraries).
+The rule used: at least four times the largest peak commit, a power of two, never under 2048, and without a
+POSIX measurement not under 4096.
 
 Measured 2026-12-02 for COMPILE_TIMEOUT: 2,444 candidate compiles of the match runs under build/name_batch/
 (scratch source written to object written, 8 at a time): median 0.12 s, 99th percentile 0.76 s, slowest 1.52 s;
@@ -48,8 +60,8 @@ import subprocess
 import sys
 
 COMPILE_TIMEOUT = 60.0   # seconds; every tool that takes it has a --compile-timeout option
-# MiB, per process; every tool that takes it has a --compile-memory option. A PLACEHOLDER, not measured yet: the
-# coordinator measures legitimate compiles on the real corpus and sets it (the docstring says what to measure).
+# MiB, per process; every tool that takes it has a --compile-memory option. Measured 2026-12-13 (docstring): the
+# largest legitimate compile commits 125 MiB on Windows; 4096 is 32 times that and covers the Linux address space.
 COMPILE_MEMORY = 4096
 
 # How a failed allocation is reported, on a line of its own: LLVM's bad-alloc handler (the clang driver installs
