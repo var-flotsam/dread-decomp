@@ -11,7 +11,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 9,0x7100001fb8,0x7100002e74,UnkTU9,high,unknown,partial,12,3716,11,0,0,0,0,1,0,2484,2484
 10,0x7100002e74,0x71000042b4,base::animation::CAnimationBlendSkeletonTransformer,high,engine/base,partial,37,5172,36,0,0,0,0,1,0,4816,4816
 11,0x71000042b4,0x7100005808,base::animation::CAnimationResource,high,engine/base,partial,39,5440,38,0,0,1,0,0,0,5344,5344
-12,0x7100005808,0x7100006254,base::animation::CAnimationSkeletonTransformer,high,engine/base,partial,32,2636,31,0,0,0,0,1,0,2428,2428
+12,0x7100005808,0x7100006254,base::animation::CAnimationSkeletonTransformer,high,engine/base,matched,32,2636,32,0,0,0,0,0,0,2636,2636
 13,0x7100006254,0x710000928c,base::animation::CBlendSpace1D,high,engine/base,partial,86,12328,79,0,0,0,0,7,0,7520,7520
 14,0x710000928c,0x7100011758,base::animation::CBlendSpaceResource,high,engine/reflection,partial,251,33940,245,2,1,0,0,4,0,28676,29200
 15,0x7100011760,0x7100011824,UnkTU15,high,unknown,partial,2,196,1,0,0,0,0,1,0,68,68
@@ -33,9 +33,9 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 31,0x7100025060,0x71000255c4,base::core::CDefinition,high,engine/base,matched,12,1376,12,0,0,0,0,0,1,1376,1376
 32,0x71000255c4,0x7100027774,UnkTU32,high,engine/base,partial,38,8608,34,1,1,0,0,3,0,6744,7236
 33,0x7100027780,0x7100027910,UnkTU33,high,unknown,partial,2,400,1,0,0,0,0,1,0,128,128
-34,0x7100027910,0x71000299fc,UnkTU34,high,engine/reflection,partial,83,8404,71,0,0,2,0,10,0,4548,4548
+34,0x7100027910,0x71000299fc,UnkTU34,high,engine/reflection,partial,83,8404,71,0,0,3,0,9,0,4548,4548
 35,0x71000299fc,0x710002a028,base::curves::CCurveResource,high,engine/base,matched,17,1568,17,0,0,0,0,0,0,1568,1568
-36,0x710002a028,0x710002d964,UnkTU36,high,engine/reflection,partial,118,14312,107,1,1,1,0,9,1,9276,9332
+36,0x710002a028,0x710002d964,UnkTU36,high,engine/reflection,partial,118,14312,107,1,1,4,0,6,1,9276,9332
 37,0x710002d970,0x710002da00,UnkTU37,high,unknown,matched,1,144,1,0,0,0,0,0,0,144,144
 38,0x710002da00,0x710002f4e4,base::file::nx::CDeviceNX,high,engine/base,partial,46,6872,42,0,0,0,0,4,0,4712,4712
 39,0x710002f4e4,0x7100065d24,UnkTU39,low,engine/base,partial,44,223276,40,0,0,0,0,4,0,126120,126120
@@ -89,7 +89,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 87,0x71000e8a58,0x71000e98a0,base::res::CRes,high,engine/base,matched,18,3656,18,0,0,0,0,0,0,3656,3656
 88,0x71000e98a0,0x71000ecda0,UnkTU88,high,unknown,partial,43,13560,38,1,0,0,0,4,0,9292,9292
 89,0x71000ecda0,0x71000ed224,UnkTU89,high,engine/reflection,matched,14,1148,14,0,0,0,0,0,0,1148,1148
-90,0x71000ed224,0x71000edda0,UnkTU90,high,engine/reflection,partial,16,2940,13,0,0,0,0,3,0,1624,1624
+90,0x71000ed224,0x71000edda0,UnkTU90,high,engine/reflection,partial,16,2940,13,0,0,1,0,2,0,1624,1624
 91,0x71000edda0,0x71000edfc0,UnkTU91,high,engine/reflection,matched,2,540,2,0,0,0,0,0,0,540,540
 92,0x71000edfc0,0x71000ef534,UnkTU92,high,engine/reflection,partial,25,5492,19,1,1,0,0,5,0,2240,2504
 93,0x71000ef534,0x71000efdb0,UnkTU93,high,engine/reflection,partial,18,2164,17,0,0,0,0,1,0,1604,1604
@@ -107,7 +107,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 105,0x710010c194,0x710010c7a4,UnkTU105,high,engine/base,matched,13,1540,13,0,0,0,0,0,0,1540,1540
 106,0x710010c7a4,0x710010d604,UnkTU106,high,engine/base,partial,24,3672,23,0,0,0,0,1,0,3400,3400
 107,0x710010d604,0x7100110c54,UnkTU107,high,engine/base,partial,46,13864,39,2,0,5,0,0,0,7856,7856
-108,0x7100110c54,0x71001239b0,UnkTU108,low,engine/reflection,partial,555,77140,538,3,1,2,0,12,0,67212,67388
+108,0x7100110c54,0x71001239b0,UnkTU108,low,engine/reflection,partial,555,77140,538,3,1,3,0,11,0,67212,67388
 109,0x71001239b0,0x71001259f4,UnkTU109,high,engine/base,partial,33,8252,26,2,2,1,0,4,0,4124,4228
 110,0x71001259f4,0x7100132c04,malloc,high,unknown,partial,113,52628,74,8,3,4,0,27,6,13236,15168
 111,0x7100132c10,0x71001395b8,base::tunable::CTunable,high,unknown,partial,198,26804,187,6,1,0,0,5,0,18644,18932
@@ -142,7 +142,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 140,0x710014803c,0x7100149bec,UnkTU140,high,game/ai,partial,26,7080,24,0,0,0,0,2,0,3132,3132
 141,0x7100149bec,0x710014a32c,UnkTU141,high,unknown,matched,16,1844,16,0,0,0,0,0,1,1844,1844
 142,0x710014a32c,0x710014a7ac,UnkTU142,high,engine/reflection,matched,6,1152,6,0,0,0,0,0,0,1152,1152
-143,0x710014a7ac,0x710014aaec,UnkTU143,high,animation,partial,7,828,6,0,0,0,0,1,0,604,604
+143,0x710014a7ac,0x710014aaec,UnkTU143,high,animation,matched,7,828,7,0,0,0,0,0,0,828,828
 144,0x710014aaec,0x710014abcc,UnkTU144,high,unknown,matched,6,220,6,0,0,0,0,0,0,220,220
 145,0x710014abcc,0x710014ae3c,UnkTU145,high,engine,matched,5,624,5,0,0,0,0,0,0,624,624
 146,0x710014ae3c,0x710014b0fc,UnkTU146,high,unknown,matched,28,692,28,0,0,0,0,0,0,692,692
@@ -220,7 +220,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 218,0x710019706c,0x7100199fcc,UnkTU218,high,unknown,partial,24,12124,20,1,1,0,0,3,0,4424,5296
 219,0x7100199fcc,0x710019a16c,UnkTU219,high,unknown,matched,3,412,3,0,0,0,0,0,0,412,412
 220,0x710019a16c,0x710019a4e8,UnkTU220,high,unknown,matched,7,884,7,0,0,0,0,0,0,884,884
-221,0x710019a4e8,0x710019b5ec,UnkTU221,high,unknown,partial,9,4344,6,0,0,0,0,3,0,2212,2212
+221,0x710019a4e8,0x710019b5ec,UnkTU221,high,unknown,partial,9,4344,6,0,0,1,0,2,0,2212,2212
 222,0x710019b5ec,0x710019bd2c,UnkTU222,high,unknown,partial,8,1852,7,0,0,0,0,1,0,1344,1344
 223,0x710019bd2c,0x710019c69c,UnkTU223,high,unknown,partial,14,2404,13,0,0,0,0,1,0,1752,1752
 224,0x710019c69c,0x710019dcac,UnkTU224,high,engine/reflection,partial,23,5644,20,1,0,1,0,1,0,3128,3128
@@ -864,7 +864,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 862,0x71005a5918,0x71005a5fc0,behaviortree::CHecathonFollowPathAction,high,ai/behaviortree,partial,20,1700,19,0,0,0,0,1,0,1188,1188
 863,0x71005a5fc0,0x71005a7a74,CCharClassHecathonAIComponent,high,game/characters,matched,45,6832,45,0,0,0,0,0,0,6832,6832
 864,0x71005a7a74,0x71005a7e70,CCharClassHecathonLifeComponent,high,game/characters,matched,19,1012,19,0,0,0,0,0,0,1012,1012
-865,0x71005a7e70,0x71005ac180,CHecathonAIComponent,high,game/ai,partial,45,17168,39,1,1,0,0,5,0,11332,12524
+865,0x71005a7e70,0x71005ac180,CHecathonAIComponent,high,game/ai,partial,45,17168,40,1,1,0,0,4,0,11864,13056
 866,0x71005ac180,0x71005ac6e0,CHecathonLifeComponent,high,game/components,matched,16,1376,16,0,0,0,0,0,0,1376,1376
 867,0x71005ac6e0,0x71005acc5c,UnkTU867,high,unknown,matched,7,1392,7,0,0,0,0,0,0,1392,1392
 868,0x71005acc5c,0x71005ad140,CCharClassHydrogigaAttack,high,game/characters,matched,15,1248,15,0,0,0,0,0,0,1248,1248
@@ -2552,7 +2552,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2550,0x7100dde0c8,0x7100ddebbc,UnkTU2550,high,unknown,partial,9,2792,6,1,1,0,0,2,0,1072,1564
 2551,0x7100ddebbc,0x7100dded9c,UnkTU2551,high,unknown,matched,8,476,8,0,0,0,0,0,0,476,476
 2552,0x7100dded9c,0x7100de277c,CExplosionGfx,high,game,partial,65,14808,63,0,0,1,0,1,0,12064,12064
-2553,0x7100de277c,0x7100e04d68,CGameManager::CTunableGameManager,medium,unknown,partial,290,140748,248,5,2,1,0,36,0,77148,78212
+2553,0x7100de277c,0x7100e04d68,CGameManager::CTunableGameManager,medium,unknown,partial,290,140748,248,6,3,1,0,35,0,77148,78860
 2554,0x7100e04d68,0x7100e06ce0,CGameManager::CTunableGameManager,high,unknown,matched,86,8040,86,0,0,0,0,0,0,8040,8040
 2555,0x7100e06ce0,0x7100e07b60,UnkTU2555,high,game,matched,25,3712,25,0,0,0,0,0,0,3712,3712
 2556,0x7100e07b60,0x7100e0f028,CLightManager,high,engine/reflection,partial,188,29892,184,0,0,0,0,4,0,27424,27424

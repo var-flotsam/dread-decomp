@@ -218,6 +218,10 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A proof and the emulator test that disagree are worth reading at the event level: at 0x7100d55920 the original's run copied bytes from callee-saved save slots (which no C code defines) into a stack object passed to a call, and the window of a call argument did not skip undefined bytes as memory did. Any path that marks a value undefined must be skipped everywhere a comparison reads it: memory, results, call arguments (session log, #858).
 - A `fail` verdict on a `NON_MATCHING(minor)` function means the mark's reason is wrong, not that the test is: the five main-menu set-ups "differing in epilogue scheduling" returned true where the original returns the null it tested, and matched once fixed (session log, #856, #857). `equiv_test.py --prune` takes out rows of functions that now match; `check.py` warns `EQUIV-PRUNE` (session log, #859).
 - Iterating a `frozenset` of strings follows Python's per-process hash seed: `refl_families.py --census` attributed functions to a different first placeholder from run to run; walk names sorted and sort placeholders as a total order (session log, #855).
+- `check.py` now verifies two things it left unchecked: a call to a template instance is compared with the instance's matched definition when the tree defines one (114 of 281 compared, none wrong; the other 167 name instances the tree does not define; #1213, used by #1214), and a function-local static registered for destruction at exit is compared through the `__cxa_atexit` call's traced x0 (`tools/dread/exit_registrations.py`; 83 ceiling rows dropped, 9 lowered; #1221). Both fail closed, and both files are verifier files, so a change to them stays out of a `src/` pull request: session log, #1213, #1221.
+- A pull request past the cap of 12 changed verdict rows passes only with a full re-judge on its head; since #1228 a full re-judge of an earlier head counts when no verdict input changed between it and the head (an ancestor, a tree diff touching no input, comparator files changed only as the base changed them), because `gh pr update-branch` makes a new head and threw away 7.5-hour runs. Re-judging the 166 `proved` rows with an inconclusive or incomplete cross-check gave 24 `pass`, 128 still inconclusive, none lost its proof (session log, #1228, #1216).
+- A git index copy made for a fingerprint must keep the real index's modification time: git's racy check compares file times to the second on Windows, so a copy dated later makes it trust a stale same-size entry and two reads with no edit between them differ (the `test_s18` flake on the Windows runner; #1226's guess, a silent `.gitmodules` listing failure, was not the cause but its stop on a failed listing stays): session log, #1229, #1226.
+- A failed family read clears when the file named as its cause changes, and a "gone" re-judge is scoped to every sub-family, not the one being read (#1219, #1222); the read of #1217 failed 1 of 20 on `DeferredSet.h` (fixed by #1218), and the reads of #1223, #1224 and #1225 each passed 20 of 20; read each entry's "Pooled" line for the figure against the 10% bound (session log).
 - Agent deny rules are glob patterns over the whole command, so they depend on argument order; `tools/hooks/bash_guard.py` tokenizes compound commands and reads git's and gh's own arguments, and is a convenience against mistakes, not a security boundary (session log, #849).
 - A draft file that is a copy of its whole unit must not be promoted: it would define every matched function of the unit twice, and only `check.py`'s `DUPLICATE` noticed afterwards (0x7100fc39b0); `drafts.py promote` now holds such a draft, naming the functions `src/` already defines, and the one function belongs in the unit's file in place of its declaration ([#862](#session-log-newest-first), [#863](#session-log-newest-first)).
 - A permuter pass over every registers-or-order minor (`permute.py --minor`, 1500 tries each, 4 jobs, about 1.7 hours): 319 tried, 32 matched, 17 kept; the 15 declined matched only as steering text (single-use temporaries, a yoda comparison, `1 - 6 * -i`, negated constants, `^ 1` for a negation, an empty `if` arm, a switch as an if chain, a local assigned twice, a ternary folded into an argument) and stay minor. The winners were the order of two statements or declarations, operand order in a test, a `bool` local as `u8`. Two kept texts matched again in the plain spelling (`!actor`, `field_0x30 == nullptr`); one did not (`data + count != it`), so respell by hand and recompile before trusting the tool's odd spelling ([#864](#session-log-newest-first)).
@@ -356,7 +360,1249 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through e0896838a6c00652f83d0791661d19952831fd87 -->
+<!-- journal_sync: through e740bf2200d075b0f0c82fd4cde6ee5e6212e9e0 -->
+
+**Re-judge the proved rows with an inconclusive or incomplete cross-check (#1216, 2026-12-13).**
+
+One-off re-judge after #1210 strengthened the cross-check. The 166 `proved` rows of `data/equivalence.csv` whose `crosscheck` column was `inconclusive` (152) or `not completed` (14) were judged again with the current tool (`equiv_test.py --rejudge --only`, 900 s wall-clock limit per function) and recorded with `--write-from`.
+
+| crosscheck | before | after |
+|---|---|---|
+| pass (of these 166) | 0 | 24 |
+| inconclusive | 152 | 128 |
+| not completed (time limit; 300 s) | 14 | 14 |
+| contradiction | 0 | 0 |
+
+- All 166 rows stay `proved` (walk 19, symbolic 147); none lost its proof; no function hit the wall-clock limit.
+- Contradictions: none.
+- Whole table: crosscheck `pass` 170 -> 194, `inconclusive` 152 -> 128, `not completed` 14.
+- Every re-judged row now carries rules 14 and a fresh digest. `data/equivalence_kept.csv` (the allowlist of rows kept under rules 13) is regenerated with `equiv_test.py --carry --write`: it drops the 166 rows that are now current under 14, which the allowlist unit test required (one of them, at 0x7100714808, was in it).
+- No function status changes, so `check.py --update` was not needed; `lost_matches.py` reports nothing lost.
+
+**equiv_audit: accept a full re-judge of an earlier head when no verdict input changed since (#1228, 2026-12-13).**
+
+A pull request past the cap of 12 changed verdict rows passes its self-hosted check only with the label
+`equiv-full-rejudge-read` and a successful full re-judge (a `workflow_dispatch` run of `check-local.yml` with
+`rejudge` ticked, its `re-judge verdicts` job passing). Until now that run had to be on exactly the head commit. The
+merge script brings a branch that is behind `main` up to date with `gh pr update-branch`, which makes a new head,
+so a 7.5-hour run was thrown away even when the merge brought in nothing a verdict depends on. #1216 lost two runs
+this way (the second, run 49015966339 on 2a4269a6, 679 of 679 claims agreeing). The owner chose option 2 on
+2026-12-13 ("Build option 2"), after keeping it in reserve on 2026-12-12 ("Don't split, but keep option 2 in mind
+if this keeps happening."). Both are recorded in `docs/reference.md`, "Decisions made".
+
+`tools/equiv_audit.py`:
+- `over_cap_accepted(head, labelled, runs, older=None, same=None)` still requires the label,
+  `event == workflow_dispatch`, `conclusion == success` and the `re-judge verdicts` job at `success`. It goes
+  through the runs newest first (by `createdAt`, then id). A run on the head is accepted as before, with no git. A
+  run on another commit R is accepted only when `older(R)` says yes.
+- It refuses when a run newer than the accepted one failed its re-judge job, on the head or on a commit whose
+  verdict inputs are the head's (`same()`, which is `same_inputs()`).
+- `older_head_clean(R, head, base)` requires all of:
+  - R is an ancestor of the head (`git merge-base --is-ancestor`): a commit a force-push dropped never counts;
+  - the tree diff R..head (`git diff-tree -r -z --no-renames --ignore-submodules=none`, split on NUL) touches no
+    verdict input;
+  - the comparator files changed only as the base branch changed them (`from_base()`).
+- Before comparing, `ensure_commits()` fetches R, the head and the base from `origin` when one is missing or the
+  checkout is shallow. The fetch uses `--no-tags --no-recurse-submodules`, plus `--unshallow` when shallow. The
+  check job's checkout is the merge commit alone at fetch-depth 1, and the history is about 120 MB, fetched once
+  into the runner's persistent checkout.
+- Each changed path is printed with a mark: `VERDICT INPUT`, `comparator, from the base branch`,
+  `COMPARATOR, NOT FROM THE BASE BRANCH` or `not a verdict input`. The acceptance line names the run and its commit.
+- It fails closed on any doubt.
+- `dispatch_runs(repo, head, branch)` lists runs of any status and conclusion, by `--commit head` and by
+  `--branch`, merged by run id. It returns one record per finished attempt of each run, read with `gh run view
+  --attempt N`, plus one record per running attempt. Attempts are ordered by their `startedAt`. A run still queued
+  or running refuses while it lasts. Any gh failure gives no runs.
+- Every git call ignores replace refs and grafts, and pr-rows prints a character its stdout lacks as an escape.
+- `pr-rows --branch` and `--base-commit` default to the environment's `PR_BRANCH` and `PR_BASE`, which the step
+  sets in its `env:` block.
+
+**The input set, defined once in the workflow.** Every path matched by `DECOMP_PATHS` or `EQUIV_TOOLS`, read with
+the one-line parser of `test_decomp_paths.py` from two copies of `check-local.yml`: the head's and the base
+branch's (`git cat-file blob`). The union is used, and either copy unreadable refuses.
+- `DECOMP_PATHS` already holds:
+  - `src/`, `include/`, `lib/` (the submodules too), `data/functions/`;
+  - `data/equivalence.csv`, `equivalence_kept.csv`, and the names, classes and reflection tables;
+  - the toolchain and source pins, `.gitmodules`, all of `tools/dread/`;
+  - check.py with every module it imports.
+- `equiv_test.py`'s full import closure (function-level imports included) and the `data/` files those modules name
+  were already all in it. A test keeps it so.
+- **Added:**
+  - `tools/ghidra/pcode.py` and `tools/ghidra/common.py`, in both lists. `port_lift.py` runs pcode.py as a
+    subprocess for the P-code of words the cache lacks, and the emulator test runs on that P-code. The test now
+    derives these scripts from the subprocess calls in equiv_test's closure, and fails if port_lift's call stops
+    being found.
+  - `.gitattributes`, in `DECOMP_PATHS` only.
+
+  Adding to `DECOMP_PATHS` changes every branch's recorded input hash, so each open pull request's check runs once
+  more.
+
+**The comparator** (`tools/equiv_audit.py`, `.github/workflows/check-local.yml`) is an input unless its whole
+change since R came from the base branch. Both conditions must hold:
+- its entry at the head equals its entry at the base;
+- every merge base of R and the base lies on the base's first-parent chain;
+- its entry at R equals its entry at every such merge base.
+
+When both hold, R ran the base's copies of its day, which were reviewed when they merged there, and the head carries
+the base's copies of today. Any other change means the code that ran is not what the pull request's diff shows
+(the Review section, finding 1).
+
+**#1216 after its update** (rerun against current `main`, with #1226 and #1227 merged). The simulation built
+R = 2a4269a6, the current `main` and this branch's head with `git merge-tree` and `commit-tree`, writing no refs.
+It then ran `over_cap_accepted` end to end, with the real dispatch runs of `claude/rejudge-crosscheck-1210`
+(read-only gh): run 49015966339 on 2a4269a6 is accepted. 8 paths changed:
+- `check-local.yml` and `tools/equiv_audit.py`, both from the base branch;
+- `docs/maintaining.md`, `docs/reference.md`, `tools/batch/lean/finish.py` and three test files, none an input.
+
+Its branch has no failed dispatch run: the two completed runs both succeeded.
+
+**Safeguards kept:**
+- The label is still required.
+- The fixed sample of 12 changed rows is still judged on the head.
+- Nothing is accepted without gh.
+- A push after the label that changes a verdict input, the comparator included unless it came from the base, fails
+  the step again.
+
+Not covered, as before: the runner's untracked inputs (the P-code and ABI-fact caches, the Ghidra install), which an
+exact-head run shares. Also out of scope: the `changes` job's own grep has the same quoting and submodule blind
+spots; the coordinator is sending that separately.
+
+Docs: `docs/maintaining.md`, "The nightly re-judge": what the step accepts, why the comparator counts unless it came
+from the base, what the maintainer reads before labelling and what the coordinator reads before merging.
+`docs/reference.md`: the decision row. `docs/commands.md` is current.
+
+**finish: keep the real index's time on the fingerprint's index copy (the s18 Windows flake) (#1229, 2026-12-13).**
+
+**Cause of the intermittent `test_s18_a_submodule_edited_twice_runs_from_9` failure on the Windows runner:**
+`content_tree()` in `tools/batch/lean/finish.py` copied each repository's index with `shutil.copyfile` (the copy
+dated *now*) and ran `git add -A` + `git write-tree` in the copy. git trusts an index entry whose stat matches the
+file unless the entry is not older than the index file (its racy-git check), and Git for Windows compares file
+times to the second. A same-size edit made in the second the entry was written is caught by that check in the real
+index, but a copy dated in a later second makes git trust the stale entry. So the fingerprint held the file's *new*
+blob while its copy was made within that second, and the *old* blob after it: two reads with no edit between them
+differed, and the step stopped with "the tree changed while step N ran ... (a submodule)".
+
+Why s18 hits it on Windows only: the test commits the submodule's `h.h` with `write_text("int h;\n")`, which on
+Windows writes CRLF (8 bytes), then edits it to `"int h2;\n"` (8 bytes, `write_bytes`), right after the clone's
+checkout. Same size, same second, unchanged creation time (Git for Windows' ctime) means the stat matches. The
+failure needs the second boundary to fall between two of the run's reads (after step 6 / during 10 / during 11)
+while the earlier read was still within the clone's second: a fast runner reaches step 10 within about a second of
+the checkout, a slower machine never does (the reason it never reproduced locally).
+
+**Fix:** the copy keeps the real index's access and modification times (`os.utime` with the real index's
+`st_mtime_ns`, read before the copy), so git applies exactly the racy check it would apply to the real index. This
+also covers the worktree's own index: a same-size edit of a source made in the second git wrote its entry was
+missed by the fingerprint the same way (a false "unchanged", or a false "changed" a second later).
+
+**Stop message:** a submodule mismatch now lists each changed path with its submodule
+(`lib/nnsdk/h.h (in the submodule lib/nnsdk)`, from `git diff-tree` in the submodule between the two recorded
+trees), or the submodule and both trees when the paths cannot be listed. The fingerprint records each submodule's
+tree (`sub_trees`) beside the digest; a record from before this change still shows `(a submodule)`.
+
+**Why #1226's guess was not it:** #1226 assumed the `.gitmodules` listing failed silently and the submodule list
+came back empty. The listing was fine; the submodule's tree id itself flipped between reads, from the stale-stat
+trust above.
+
+### Evidence
+
+- CI: five failures of this test on `tool tests (Windows)`, all "(a submodule)" with no path, at step 10 (jobs
+  150142689972, 150566092864, 150757643325) and step 11 (jobs 150421413809, 150973181205, the last after #1226).
+- Mechanism, isolated: in s18's repository, setting `h.h`'s mtime to its index entry's, then copying the index and
+  running `git add -A` + `write-tree` in the copy: same second (any nanoseconds) gives the old blob, the next
+  second the new one. Git for Windows 2.56 here; `git status` on the real index reports the file modified throughout.
+- The natural flake did not reproduce locally: 0 of 160 runs of the test under load (4 parallel loops of 40), 0
+  of 40 unloaded runs started at 20 offsets within the wall-clock second. This machine takes more than a second
+  from the checkout to step 6.
+- Reproduction of the flake with the timing forced (a build-local script): s18 with its submodule entry and edit
+  dated a future second F = now + d, so reads before F see the edit and reads after it may not. Before the fix:
+  4 of 12 (d = 0.5 to 6 s, step 0.5) and 7 of 25 (d = 0 to 6 s, step 0.25) failed, with the CI's exact stops at
+  step 10 and step 11 ("(a submodule)"). After the fix: 0 of 25.
+- New test `test_an_edit_in_the_second_its_index_entry_was_written_is_read` (deterministic: the entry, the file
+  and the real index dated one past second, a same-size edit): failed before the fix (the fingerprint's tree held
+  the old blob while `git status` showed the file modified), passes after. On Linux git also compares ctime
+  (change time), so it passes there either way.
+- New test `test_a_submodule_edit_during_a_step_is_named`: an edit of `lib/nnsdk/h.h` during step 11's check is
+  named in the stop; failed before (only "(a submodule)").
+
+### Tests and gates
+
+- `python -m unittest discover -s tools/tests -t .`: 3271 tests, OK (1 skipped).
+- `tools.tests.test_batch_lean_finish`: 110 tests, OK.
+- policy_check (plain, `--base`, `--commits`), decl_check `--strict`, struct_check, fakematch `--ratchet`,
+  lost_matches, fnlist_check, ceiling_check, family_read check, rename `--check`, rename_global `--check`,
+  documented_unknowns `--check`, gen_commands `--check`, gen_classes `--check`: all pass. No `src/`, `include/` or
+  `data/` change, so no check.py run.
+
+**check-local: pass --over-cap-label as one argument (#1227, 2026-12-13).**
+
+The `check` job's step that runs `tools/equiv_audit.py pr-rows` built `$accept` from a bare `if` statement. Under Windows PowerShell 5.1 a one-element result of that statement is unrolled on assignment, so with the label accepted `$accept` was the plain string `--over-cap-label`, not an array. Splatting a string into a native command passes its characters one by one, which is why #1216 (the first pull request with the `equiv-full-rejudge-read` label) failed with `unrecognized arguments` followed by the label's letters. With the label absent `$accept` was `$null`, which happened to work.
+
+Fix: `$accept = @(if (...) { '--over-cap-label' })`, so it is an array in both cases; `@accept` is unchanged. No other behaviour of the step changes.
+
+Other places checked: every workflow under `.github/workflows/` and the step scripts they call, for a variable assigned from an `if` or expression and then splatted with `@name`. This is the only splat in any of them. The other `$x = if (...)` assignments (`$py`, `$extra`, `$jobs`) are passed as plain `$name` values, never splatted, so none needed a change.
+
+Test: `test_the_over_cap_label_reaches_the_script_as_one_argument` (tools/tests/test_equiv_review2_step4.py) extracts the `$accept` line from the workflow, runs it under `powershell.exe -NoProfile` with ACCEPTED true and false, splats into a native stub that prints its argv, and asserts that exactly `--over-cap-label` / nothing arrives. It skips where `powershell.exe` is absent. A native stub is used because a PowerShell function would bind a splatted string whole and hide the bug.
+
+**finish: a failed submodule listing stops the fingerprint instead of dropping the submodules (#1226, 2026-12-13).**
+
+`test_s18_a_submodule_edited_twice_runs_from_9` failed twice on CI's Windows tool-test job (#1218, #1225) with "the tree changed while step 10 ran" and no path listed beside it, only "(a submodule)", and passed on rerun.
+
+**Cause (from the code; I could not reproduce it locally).** The fingerprint's submodule digest is built from a list of submodules read with `git config -f .gitmodules --get-regexp`. `content_tree` treated every non-zero exit of that call as an empty list. One failed read (exit other than 1, for example a file another process held for a moment) therefore gave a different submodule digest than the previous step's, with an unchanged root tree: the exact signature of the failure (no changed path, only "(a submodule)"). Nothing else in the fingerprint can differ silently: the root and submodule trees are content hashes built with `git add -A` into an index copy, so mtime granularity and racy-git stat entries cannot change them, and a failed `git add` or `write-tree` already stops loudly. Real runs could hit the same false alarm.
+
+**Fix.** Only exit 1 (no submodule paths) means "none". Any other exit now stops the fingerprint with a message saying the submodule listing failed, instead of dropping the submodules from it. A new test makes the listing fail and checks the stop.
+
+Limit: this turns a silent mismatch into a clear stop, so a transient failure of that read would still need a rerun; the stop now says why.
+
+**Record the second sampled read of reflection-declared at a5f592279611: 0 of 20 failed (#1225, 2026-12-12).**
+
+The second sampled read of the sub-family `reflection-declared` at its current generator release, **a5f592279611** (after #1221). Like the first read of this release (#1224), it passes with **0 of 20 failed**.
+
+- **Draw.** Seed `4150249349161313851`, drawn once by `tools/family_read.py draw` at fd0c0464d6ac over the 13,003 functions of reflection-declared. The draw listed no functions to re-judge. The pending row was committed and pushed (6bd605f1d) before any sampled function was opened.
+- **Release.** Between a5f592279611 and fd0c0464d6ac, the only change under `include/`, `src/` or `data/` is the first read's row in `data/family_reads.csv`. The text read here is therefore the text #1224 passed. Each function was still judged on its own text.
+- **Reach.** For each function the reader:
+  - ran `tools/refl_families.py --why` (all 20 are reflection-declared, and none reaches a recorded unknown pointee);
+  - read the function's text, its class header and whole base chain, and for nested tunables the host class and its chain;
+  - read the members held by value and the shared headers in reach (ReflectedClass.h, CClass.h, CStrId.h, CRntVector.h, CRntString.h, CRntFile.h, CTypedValue.h, ReflectedAttributes.h, CFilePathStrId.h, ComponentFunction.h, ComponentMessage.h, CPerceptionRuleSetLayout.h, EnemyPresetVector.h, SDeathImpactDisplacementLayout.h, AnimTime.h, TActionInsertFlagset.h, TEventPropsFlags.h, BehaviorKind.h, SStatus/Enum.h and the reflected enum headers).
+
+### The 20, all pass
+
+| Role | Count | Classes |
+|---|---|---|
+| refl_TypeOf | 5 | CCharClassCharacterMovement (through CCharClassMovementComponent and CCharClassComponent to CActorComponentDef, field_0x21 documented); CCharClassScorpiusPoisonousGasAttack (through CCharClassScorpiusAttack); CCharClassPoisonFlyDiveAttack (both to CCharClassAttack, nine documented unknowns); CCharClassTweakJumpGroundActionTrack (through CCharClassTweakActionBaseTrack); CCharClassFloorSlideFallInitTrack |
+| refl_Hash | 4 | querysystem::CMinTargetDistanceFilter (through CFilter); CCharClassStopPlanktonConeTrack; CCharClassPlayCurrentEnvironmentSoundEvent (CEvent, TEventPropsFlags); CCharClassHydrogigaAttack |
+| refl_AddAttributes | 2 | CCharClassConvertToMbOnDamageTrack; the CooldownXBoss strong-whip tunable (empty; host through CCharClassCooldownXBossAttack to CCharClassAttack) |
+| descriptor constructor | 2 | CCharClassCaterzillaAIComponent (through CCharClassBehaviorTreeAIComponent and CCharClassAIComponent: 18 documented unknowns and CPerceptionRuleSet::field_0x39, each with comment and row; smart-link group pointers typed); CCharClassWeightActivatedPlatformSmartObjectComponent |
+| refl_GetDynamicClass | 2 | behaviortree::CWasImpacted (through CBaseCondition, CBehavior and CGameObject to CBaseObject); CCharClassEnableCullingEvent |
+| refl_Destroy | 2 | CCharClassLetBossDieTrack; CCharClassMeleeDamageProgressiveArcTrack |
+| refl_Equals | 1 | CCharClassSetRelativeCameraAnimationEmmyGrabEvent (through CCharClassSetRelativeCameraAnimationBaseEvent) |
+| refl_MoveConstruct | 1 | CCharClassChozoWarriorXSpitMovementComponent (empty; through CCharClassProjectileMovement and CCharClassWeaponMovement, enums with their values) |
+| refl_GetClass | 1 | the CooldownXBoss laser-bite tunable |
+
+### Comments checked against the code
+
+- **Sources' opening comment.** It says refl_GetDynamicClass is the getter in slot 0 of the root's table. That is true of every root read (CTrack, CEvent, CFilter, CBaseObject, CCharClassAttack).
+- **ClassDescription.** Its hash comment and its copy_assign/move_assign comment are true of the sampled descriptions.
+- **CCharClassTweakActionBaseTrack::maintain_frame_unit.** Its comment matches its setter in `src/game/CCharClassTweakActionBaseTrack/CCharClassTweakActionBaseTrack_Set.cpp`.
+
+### Close calls (none counted; each decided as earlier rows did)
+
+1. **Laser-bite tunable, refl_GetClass.** It names the tunable's refl_AddFields. In the same source, that function's body has asm-labelled statics and an fn_ registration. The rule judges another function of the source on its own text, and earlier readers noted those bodies as outside reach. Read the other way: 1 fail.
+2. **CCharClassAIComponent::path_distance_mode.** An unsigned integer whose comment lists its two values, with no enum. It passed as earlier readers passed offset_mode, DisplayState's modes and the same member before (1: the Caterzilla descriptor constructor).
+3. **game/UnkGameManagerIdTable.h.** CCharClassWeightActivatedPlatformSmartObjectComponent.cpp includes it for its refl_AddFields, which is outside the descriptor constructor's reach (1).
+4. **A g_unk_ array.** CCharClassSetRelativeCameraAnimationEmmyGrabEvent.cpp declares one for its refl_AddFields. That is outside the sampled refl_Equals (1).
+5. **Members passed as before:**
+   - WeakHandle is only forward-declared in reach, and BehaviorKind has no known reader (1).
+   - CTunable::reset_by_registry is named from its writers only, and its comment says so (2).
+   - CCharClassWeaponMovement::can_be_meleed's comment (1).
+6. **CRntVector's empty hang loop.** Its growth paths hang in an empty loop where the original does, and comments say so. Read as faithful, not as a steering form.
+7. **fn_ and g_unk_ names in reached headers.** Several headers in reach name fn_ or g_unk_ addresses in comments, or declare fn_ functions or Unk types the rule does not reach: CRntVector.h, CClass.h, CStrId.h, CRntString.h, CRntFile.h, CTypedValue.h, CFilePathStrId.h, ComponentFunction.h, ComponentMessage.h, CVector.h, the documented-unknown comments, EnemyPresetVector.h and ReflectedAttributes.h. Not counted, as before.
+8. **StringPoolStorage.** Its aligned storage, reached through CStrId.
+9. **CType and CClass.h, as before:** CType's constructor clears flag bits after zeroing them, and CClass.h's AssignFn line is true when read as the function's result.
+
+**Noted outside reach:** asm-labelled statics and fn_ registrations in the refl_AddFields of the nested tunables in the four sampled tunable sources.
+
+**Sampled read of reflection-declared at a5f592279611, seed 17576213345326431284: 0 of 20 failed (#1224, 2026-12-12).**
+
+A sampled read of the sub-family `reflection-declared`, the first of the release that #1221 opened by changing `tools/asmdiff.py`, a release input. Two rows of `data/family_reads.csv`: the pending draw (committed and pushed before any sampled function was opened), then the recorded result. No source, header, generator or comment changed.
+
+- **Release commit:** a5f592279611 (origin/main after #1221).
+- **Seed:** 17576213345326431284, drawn once by `tools/family_read.py draw` over the 13,003 functions of the family.
+- **Re-judge:** none listed by the draw (the previous release's failed read was already cleared by its re-judge, which passed).
+- **Result:** 0 of 20 failed; the read passes.
+- **Text read:** nothing under `include/`, `src/reflection/` or the reflection data changed since 04f9cd90c93e, the last release read (only `tools/` and three `data/` files outside the reach), so this read judged the same text the last read passed.
+
+The reader ran `tools/refl_families.py --why` on all 20 (all reflection-declared, none reaching a recorded unknown pointee), and read for each one the function's text, its class header and whole base chain, the members held by value, and the shared headers in reach: ReflectedClass.h, CClass.h, CStrId.h, StringPool.h, CRntVector.h, CRntSmallDictionary.h, TypeConverter.h, ReflectedAttributes.h (Attributes, CVariable, CFunction), ReflectedFields.h, BlockPool.h, DeferredSet.h, ComponentFunction.h, ComponentMessage.h, PropertyBlackboardIds.h, and CGameBBPropID.
+
+All 20 pass:
+
+- **4 refl_Equals.**
+  - CCharClassInfesterBallMovementComponent goes through CCharClassProjectileMovement (EProjectileMeleeHitReaction has its values), CCharClassWeaponMovement, CCharClassMovementComponent and CCharClassComponent to CActorComponentDef (documented field_0x21).
+  - CCharClassHangShotTrack, CCharClassAllowFleeWalkTrack and CCharClassJumpTrack go through CTrack.
+- **2 refl_GetClass.**
+  - CCharClassGroundShockerAttack goes through CCharClassAttack, whose nine documented unknowns each have their comment and row.
+  - CCharClassChozoWarriorEnableGlaiveTrack has one f32 member.
+- **2 refl_CopyAssign**, each returning null.
+  - behaviortree::CComputeTargetPositionInPathAction has a CStrId member and goes through CBaseAction and CBehavior to CGameObject and CBaseObject.
+  - CAIManager::CTunableAIManager goes through base::tunable::CTunable. CAIManager::EBumpMode has its values, and a comment says the namespace stands for an undeclared class.
+- **3 refl_AddFields.**
+  - CCharClassDeathAnimTrack registers one CStrId field whose default is a copy of the empty id.
+  - CCharClassEnableCullingEvent registers one bool field and goes through CEvent's TEventPropsFlags.
+  - CCharClassDropXParasiteEvent is empty.
+- **2 refl_AddAttributes:** CCharClassCommanderWingsTrack (EWings has its values) and CCharClassAttackCanBeAbortedTrack.
+- **1 refl_Destroy:** CCharClassShinesparkTrack.
+- **1 refl_MoveConstruct:** behaviortree::CChangeAutsniperDirAction, empty.
+- **3 refl_GetDynamicClass.**
+  - GUI::CContinueGameButton goes through GUI::CButton (DeferredCallback's owner is typed, field_0x288 is documented, and the context with its function is a callback slot), CDisplayObjectContainer and CDisplayObject.
+  - animtree::CBlendNodeDef goes through CAnimTreeElementDef.
+  - CCharClassIgnoreSlopeIKBlendingTrack.
+- **1 refl_TypeOf:** CCharClassEmmyValveComponent, through CCharClassComponent.
+- **1 descriptor constructor:** CPullableGrapplePointComponent, through CGrapplePointComponent (PropertyBlackboardIds held by value), CComponent, CActorComponent and CGameObject.
+
+Comments checked against the code, all true:
+
+- Each source's opening comment says refl_GetDynamicClass is the getter in slot 0 of the root's table. Every root read (CTrack, CEvent, CBaseObject, CCharClassAttack, CAnimTreeElementDef) declares the getter first.
+- The class headers' line on members at their offsets appears only where the class has members.
+- The nested-class line in CCharClassGroundShockerAttack.h is true.
+- ClassDescription's slot comments are true of the sampled refl_CopyAssign.
+
+Close calls. None counted; each was decided as earlier rows decided it:
+
+1. **CPullableGrapplePointComponent::used.** An s32 that the constructors zero and that is set from the blackboard's Used flag; one function compares it with a side of 1 or -1. There is no enum for it. Its comment says exactly this, and its evidence in `data/class_members.csv` supports it. Passed, as offset_mode (2026-12-06) and DisplayState's x_mode and y_mode and path_distance_mode (2026-12-12) were. Counted the other way: 1 fail, the descriptor constructor.
+2. **CTunableAIManager::iIgnorePlayerMode.** An s32 with the reflection's own name and type. Passed, as CEmmyConfiguration's mode members were (1 function).
+3. **WeakHandle and BehaviorKind.** WeakHandle is only forward-declared in reach (CGameObject::weak_handle, CBehavior::parent, CButton::root_handle, CGrapplePointComponent::attached), and BehaviorKind has no known reader (4 functions).
+4. **CClass.h devices.** The descriptor constructor's cast to the type-erased SlotFn, the null T* that deduces T, and the port-only getter linkage, each explained in CClass.h and ReflectedClass.h (3 functions).
+5. **Placeholders in sampled files, outside the sampled functions.**
+   - The nested tunable in CCharClassGroundShockerAttack.cpp: asm-labelled statics and an fn_ registration.
+   - CCharClassEmmyValveComponent.cpp: CEmmyValveComponent (another class in that file) has an asm-labelled TypeObject and fn_ invokers.
+   - CAIManager_CTunableAIManager.cpp: asm-labelled statics in its refl_AddFields, and unk_statics padding.
+   - GUI_CContinueGameButton.cpp: unk_statics padding.
+6. **Addresses in reached headers.** Headers in reach that name fn_ or g_unk_ addresses in comments, or declare fn_ free functions the rule does not reach. Not counted, as before.
+7. **Placeholder file names.** ReflectedFields.h includes game/UnkTU36.h and UnkTU89.h, and PropertyBlackboardIds.h includes game/UnkGameBlackboard.h. The types reached through them are clean.
+8. **StringPoolStorage.** Its aligned storage, reached through CStrId (most of the 20).
+9. **CType's constructor.** It clears flag bits right after zeroing them.
+
+**Pooled for this release** (`tools/family_read.py status`): 1 read, 0 of 20 failed. The one-sided 95% upper bound (Clopper-Pearson) is 13.9%, above the 10% threshold, so the status line still reads "failed" until more passing reads are pooled.
+
+**check.py verifies function-local statics registered for destruction at exit (#1221, 2026-12-12).**
+
+The owner decided on 2026-12-10 (#1174) that a function-local static whose destructor is registered at exit gets no relocation-ceiling class. Instead `tools/check.py` verifies it. This pull request implements that half of #1174. The memory-limit half (T6) is not part of it.
+
+The shape follows #1213:
+- record during the diff;
+- verify across the tree after every object is diffed;
+- compare with the original's target;
+- a mismatch is a `RELOC` line;
+- anything that cannot be proved stays unchecked.
+
+**Finding the registration.** The new `tools/dread/exit_registrations.py` looks at each call in a matching function whose relocation names `__cxa_atexit`. It traces the values of x0 (the destructor) and x1 (the object) back through the code to the relocations that formed them:
+- a `mov` from another register is followed;
+- a call is crossed only by a callee-saved register;
+- the value must come from a relocated `add` (an address) or `ldr` (a GOT cell), and that instruction's base must come from the `adrp` of the same symbol and addend.
+
+The trace fails closed. It stops at any other write to the register it follows (capstone's written registers, joined with the first register operand of anything but a compare or a branch, and write-back bases). It also stops at a direct branch's target, a clobbering call, an unconditional branch or return, an instruction that does not decode, or the function's start. A function with an indirect jump (`br`) is not traced at all.
+
+It never matches names against a pattern. The static is the symbol of the relocation that formed x1, and it must be a `_ZZ` function-local static. The destructor must be a D1/D2 symbol whose demangled name ends in a `~` component.
+
+**What is checked.** `check.py` records each registration in `diff_entries` (`exit_registrations_of`). In `run()`, a registration verifies when all three hold:
+1. **The destructor** resolves to the original's destructor. Either its name resolves and `check_relocs` found the original's target equal, or the name resolves to no address and `with_destructors` compares the original's target with the destructor's own matched definition. That uses the same mapping as `instance_definitions` (#1213). Another address is a `RELOC ... destructor` line, and the function is demoted. `verify_instances`' fixed point also leaves out a definition whose own destructor references are wrong.
+2. **The registration call** is `__cxa_atexit` and is checked. In this binary main defines `__cxa_atexit` itself and does not export it (`tools/dread/runtime_symbols.py`). So the call is compared by address, not through a PLT import name. If an import ever stood there, `check_relocs` would compare it by name as it does every PLT call.
+3. **The static and its guard** pass the per-site checks of 2026-12-08. Each of their references in the function is either verified already, or is unverified by `inline_statics` for having one user and for nothing else. That means the original's address is in writable data (a guard in .bss), and no other symbol of the tree and no named global is at that address. The static itself must be among the references. For an inline function's static, the guard must also lie after its variable.
+
+When a registration verifies, the references to the static and its guard count as checked, kind `registered` (`with_registrations`). Nothing is raised, and no class is added to `data/reloc_classes.csv`. The `inline-static-dtor` and `destructor` rows there stay "not approved". Their text now says what `check.py` verifies.
+
+**First run** (`check.py --version 2.1.0 --update`):
+- 6,822 exit registrations in matching functions.
+- 2,874 traced to a static and a destructor.
+- 123 verified: **556 references now checked** (kind `registered`).
+- 3,741 registrations pass a destructor whose name resolves to nowhere. These are `CClass`, `CPointerType`, `AttributeKey`, `UnkReflRegistry`, `CType`, the lifted `StrId`, and a few others. The tree defines and matches none of them, so 0 were compared by definition and 0 were wrong; they stay unchecked.
+- Unchecked fell from 29,309 to 28,753: hand-written from 4,380 to 3,987, generated from 24,929 to 24,766.
+- No status changed. No `RELOC`, `REGRESSION`, `STATIC`, `DUPLICATE` or `TAG` line.
+
+The untraced registrations fall into these groups:
+- 2,372: x1 formed by a plain `add` from a register, almost all with an unresolved destructor anyway. In the ones with a checked destructor (15), the static sits 8 bytes after its guard in merged globals.
+- 742 + 527 + about 70 (lifted): x1 names a named global such as `GameManagerIdTable()`'s `g_unk_7101d552d0`, not a function-local static.
+- 152: a branch target inside the sequence.
+- 33: an indirect jump in the function.
+
+Following `add xN, xM, #imm` from a guard to its merged static would be a follow-up worth about 15 registrations.
+
+**Ceiling rows.** `data/reloc_ceiling.csv` has **83 rows dropped** (49 hand-written, 34 generated) and **9 lowered**: 0x7100507d24, 0x710050b928, 0x71005ce70c, 0x710067be80, 0x71006f0f00, 0x710093a130, 0x7100e01978, 0x71011065bc, 0x71011ac144. **None raised.** `ceiling_check.py --base`: 0 added or raised, 92 lowered or dropped.
+
+**The held match 0x710049a664** (CChozoWarriorAIComponent's melee camera) is not a draft any more. It landed on 2026-12-08 (9ea9a9c16) with its ceiling raised to 9 under own-static. Its two `CStrId` statics and their guards now verify as registered, with `CStrId`'s destructor through `data/special_copies.csv`. So nothing of it is unchecked, and its row (`0x710049a664,unresolved,9`) is among the 83 dropped. No second pull request is needed.
+
+**Others like it.** No held draft in `drafts/INDEX.csv` waits on this class:
+- 0x7100103ef0 registers `~UnkSubAllocator` but is held on a conflicting declaration (decl_check), not a ceiling.
+- 0x7101200c78 and 0x7101201054 (CList) register `GameManagerIdTable()`'s table, a named global, not a function-local static.
+
+What this does release is the 49 hand-written matched functions whose ceiling rows fall to 0, listed in the ceiling diff.
+
+**Docs.** In `docs/reference.md`, "Decisions made":
+- the 2026-12-10 row now says what is applied and that the T6 half is not built;
+- the 0x710049a664 row records that it landed and has nothing unchecked now;
+- "Relocation check limits" names the new exception.
+
+The `check.py` and `tools/dread/reloc_ceiling.py` docstrings describe the check.
+
+**Tests.** `tools/tests/test_exit_registrations.py` (10 tests at first; 19 after the review fixes below) uses hand-assembled objects and a made-up original with no game data. It covers:
+- the tracer finds the destructor and the static;
+- a verified destructor passes, both by its matched definition and by its name;
+- a wrong destructor gives a `RELOC ... destructor` line;
+- a wrong registration call (another function, or another import's PLT stub) gives a `RELOC` line and leaves the static unchecked;
+- an unresolvable destructor stays unchecked;
+- a static that fails the per-site checks (not writable data; a named global's address) stays unchecked;
+- the tracer fails closed at a branch target, at a call that clobbers the register, and on an indirect jump;
+- an untraced registration leaves its static unchecked.
+
+**Review fixes (commit f3296c6a6).** Two blockers were found in review. Neither occurs in the tree today, but each broke fail-closed:
+1. **A destructor checked by name now requires the pair `check_relocs` compared.** Before, the destructor counted as checked when no mismatch sat at the traced page and low half, even if `check_relocs` had never compared them. Case: one GOT page followed by two loads of the destructor. `check_relocs` pairs the page with the first load only and counts the second `got-unpaired`, yet the second registration still verified. `check_relocs` now records its own pairs and the offsets it counted checked or unresolved (`RelocReport.pairs`, `checked_at`, `unresolved_at`, in `tools/asmdiff.py`). A by-name destructor counts only when the traced page and low half are a pair in `pairs` and the page is in `checked_at`.
+2. **An unresolved destructor is now recorded once per relocation.** It is recorded only when `check_relocs` left that very pair unresolved. Before, `dtors` had one row per registration, and each row removed one `[use, name]` label. So two registrations sharing one load could take away the count of a third, untraced reference to the same destructor that points elsewhere in the original. Now each verified relocation takes out its own count and no other's. The review counted 24 functions that share a destructor load today; all of them resolve by name.
+
+Also fixed:
+- `inline_statics.verify` now counts the matched functions' own statics at an address as other symbols there (`others`), as `verify_owned` already did the other way round. This also tightens main's existing two-user case. On the tree it changes nothing: the same 6,291 references to 86 objects verify, and no status or ceiling changes.
+- `svc`, `hvc` and `smc` end the trace of x0-x7.
+- `is_destructor` now tests the last component outside template arguments, as its docstring says.
+- `tools/dread/capstone_pin.py` is an input of the cached diff.
+
+Tests added (19 in all now) for:
+- findings 1 and 2, adapted from the reviewer's cases;
+- finding 3;
+- an inline static registered with its guard after it (passes) and before it (stays unchecked);
+- one user plus another reason (refused);
+- a definition whose own destructor reference is wrong, which `verify_instances` leaves out;
+- `svc`, and the destructor-name test.
+
+After the fixes and a merge of main, `check.py --version 2.1.0 --update` gives the same counts as before: 6,822 registrations, 2,874 traced, 123 verified, 556 references (kind `registered`), unchecked 28,753. It writes no file.
+
+**CI.** `tools/check.py`, `tools/dread/` and `data/reloc_classes.csv` are in `DECOMP_PATHS`, so the self-hosted check runs. `tools/dread/exit_registrations.py` is a new verifier file. It is in a tools-only pull request, with nothing under `src/` or `drafts/`. The review fixes touch `tools/asmdiff.py`, which is in `ABI_PATHS` too, so the result-used check also runs.
+
+**Record the sampled read of reflection-declared, seed 2405856063434745134: 0 of 20 failed (#1223, 2026-12-12).**
+
+A sampled read of the sub-family `reflection-declared` at release 04f9cd90c93e (after #1218 typed `DeferredCallback::owner` and #1219 let a failed read clear when a file named as its cause changes). Seed 2405856063434745134. I ran `tools/family_read.py draw` once and pushed the pending row before I opened any sampled or re-judged function.
+
+**Re-judged first: GUI::CCreditsButton::refl_GetClass passes.** It was the one failure of the 2026-12-12 read (9ef7876a39d0, cause `include/base/DeferredSet.h`). In the family's reach, that header is the only file under `include/`, `src/reflection/` or `data/` that changed since then.
+- `DeferredCallback`'s owner now points to the `DeferredSet` of that callback. That is the type the header's comment gives.
+- The matched set move in `src/game/UnkTU39/UnkTU39_SetMove_ovb0250.cpp` stores the new set there. The destructor in `UnkTU39_Dtors_ovb0250.cpp` and the invoke loop in `base/UnkCloneHelpers.h` clear it.
+- The struct's context and function pair is a type-erased callback slot. The owner's 2026-12-11 ruling makes that readable.
+- I checked the comments in `DeferredSet.h` and on `CButton`'s members against the code, and they are true.
+- `CButton::field_0x288` has a kind `name` row and its comment.
+- The `CDisplayObjectContainer` and `CDisplayObject` chain is unchanged and clean.
+
+**Count: 0 of 20 failed.** `--why` confirmed every sampled function is in `reflection-declared`. For each one I read the function's text, the class header and its whole base chain, and the members it holds by value.
+- **8 timeline tracks, through CTrack:**
+  - CCharClassKeepAutoLockOnTargetTrack::refl_Destroy
+  - CCharClassOverrideSpeedHyperDashTrack::refl_AddFields
+  - CCharClassKraidCanAbortFierceSwipeAttackTrack::refl_AddAttributes
+  - CCharClassGunUnpossessCheckCantFireTrack::refl_TypeOf
+  - CCharClassIgnoreChangeSegmentOnInpathTrack::refl_TypeOf
+  - CCharClassCombatTrack::refl_AddFields
+  - CCharClassToDefaultBlendTimeOverrideTrack::refl_TypeOf
+  - CCharClassIgnoreRelocateInPathTrack::refl_GetClass
+- **3 events, through CEvent:**
+  - the descriptor constructors of CCharClassAutectorExplosionEvent and CCharClassChozoWarriorSetInvulnerableEvent
+  - CCharClassSetDoorLockedEvent::refl_Destroy
+- **3 character-class components, through CCharClassComponent and CActorComponentDef:**
+  - CCharClassGrappleBeamComponent::refl_MoveConstruct, through CCharClassWeaponMovement
+  - CCharClassFanCoolDownComponent::refl_Destroy
+  - CCharClassWeightActivatedPlatformSmartObjectComponent::refl_CopyConstruct
+- **2 nested AI tunables:**
+  - CTunableEmmyShipyardAIComponent::refl_AddAttributes. It holds CEmmyConfiguration by value. Its host goes through CCharClassEmmyAIComponent, which holds a CCharClassEmmyGrabSamusAttack by value.
+  - CTunableCharClassShineonAIComponent::refl_Destroy.
+  - Both hosts reach CCharClassBehaviorTreeAIComponent and CCharClassAIComponent.
+- **1 attack:** CCharClassInfesterReloadAttack::refl_TypeOf.
+- **1 trigger logic action:** CIgnoreFloorSlideUpperBodySubmergedLogicAction::refl_GetClass.
+- **2 behaviour-tree nodes:** behaviortree::CIsZoneReachableCondition::refl_MoveAssign and behaviortree::CCentralUnitDeactivateWeaponAction::refl_GetDynamicClass.
+
+Every documented unknown in reach has its comment directly above it and a row. These include CCharClassAIComponent's eighteen, CCharClassAttack's nine, CEmmyConfiguration::field_0x1f0, CPerceptionRuleSet::field_0x39 and CActorComponentDef::field_0x21. No reach has a member commented "Pointee's class not known yet". The tree's one such comment is in `include/reflected/CCameraCtrl.h`, which no sampled function reaches.
+
+**Close calls.** None counted as a fail; each was decided as earlier rows did:
+1. **CCharClassAIComponent::path_distance_mode** is an unsigned integer whose comment lists its two values; no enum exists for it. I passed it as earlier readers passed `offset_mode` (2026-12-06) and `DisplayState`'s x_mode and y_mode (2026-12-12). It affects the 2 AI tunables.
+2. **CEmmyConfiguration's mode members:** they are integers, and one f32 is named with an `i` prefix. They keep the names and types the reflection registers.
+3. **WeakHandle and BehaviorKind:** WeakHandle is only forward-declared in reach, and BehaviorKind's values have no known reader. This affects the 2 behaviour-tree nodes, and the button's `root_handle`.
+4. **UnkGameManagerIdTable.h:** the WeightActivatedPlatformSmartObjectComponent source includes `game/UnkGameManagerIdTable.h` for its refl_AddFields. That is outside the sampled refl_CopyConstruct's reach. Same judgment as the 2026-12-09 and 2026-12-10 readers.
+5. **Placeholders in sampled files, outside the sampled functions:**
+   - unk_statics padding in the Autector event source
+   - asm-labelled statics and an fn_ registration in the two tunable sources' refl_AddFields
+   - fn_ invokers in CFanCoolDownComponent, another class of the FanCoolDown source
+6. **fn_ addresses in headers in reach:** some headers name fn_ addresses in comments or declare fn_ free functions the rule does not reach: DeferredSet.h, CRntVector.h, CClass.h, CVector.h, CFilePathStrId.h, and the documented-unknown comments in CCharClassAttack.h and CCharClassAIComponent.h. Not counted, as before.
+7. **StringPoolStorage's aligned storage**, reached through CStrId.
+8. **CClass.h's AssignFn line** is true if read as the function's result. Passed, as before.
+
+**Pooled for this release** (`family_read.py status`): 1 counted read, 20 sampled, 0 failed. The one-sided 95% upper bound is 13.9% against the 10% threshold, so the family does not pass yet and needs more reads. The cleared failed read of 2026-12-12 is not counted.
+
+**Scope a gone re-judge to every sub-family; name the re-judge in status (#1222, 2026-12-12).**
+
+Follow-up to #1219: the two minor findings of the coordinator's third look.
+
+**1. "gone" is scoped to every sub-family, not the one being read.** Before, a failed function that a release change moved into another sub-family resolved as `gone` without being fixed.
+- `tools/family_read.py`: the lookup `draw` and `record` use is now `generated()`, every generated function of every sub-family of `src/reflection/` (`refl_families.classified`), instead of `members()` of one family. `resolve_rejudge` takes the family and works through these cases:
+  - **Found by name in the family:** re-judged.
+  - **Renamed in the family:** re-judged by its address.
+  - **Moved:** the address is now in another sub-family. `draw` and `record` stop with a message for the coordinator, like the other unresolved cases: "now in the sub-family X (as NAME), not in FAMILY: moved by the generator, not fixed, so it is not gone".
+  - **Gone:** only when, after a release change, no generated function of any sub-family has that address any more, for example because it is now hand-written.
+- `docs/reference.md` (the 2026-12-12 row's "how it is applied"), the module docstring and the reader brief now describe `gone` this way.
+- Tests:
+  - a function moved to another sub-family, under the same name or a new one, stops the draw, and nothing is written;
+  - the same check stops `record` when the function moved between the draw and the record;
+  - another sub-family's own functions don't block `gone` for an address no sub-family has.
+
+**2. Status wording.** In `progress.family_states`, the detail for a `cleared` family (shown by `family_read.py status` and `progress.py --quality`) now names the failed functions the next read must re-judge first. Today: `reflection-declared: cleared (...; a new read of this release counts, and passes only if it re-judges first, and passes, the failed function GUI::CCreditsButton::refl_GetClass)`. A cleared row with no failed functions recorded (none today) keeps the old wording. Test in `tools/tests/test_progress_names.py`.
+
+Gates:
+- the full tool suite: 3249 tests OK, 1 skipped;
+- `family_read.py check` and `check --base origin/main`: ok;
+- `policy_check` plain, `--base origin/main` and `--commits origin/main..HEAD`: 0 problems;
+- `gen_commands --check`: current;
+- `check.py`: not needed, since nothing in DECOMP_PATHS changes.
+
+**Clear a failed family read when a file named as its cause changes (#1219, 2026-12-12).**
+
+Records two owner decisions of 2026-12-12 ("1 Yes, 2 I agree") as rows of `docs/reference.md`, "Decisions made", and implements the first, with the coordinator's application of it from two reviews (the second and the last commits; `origin/main` is merged in, no rebase).
+
+**1. A failed read clears when the file named as its cause changes.** Background: read #1217 of `reflection-declared` failed 1 of 20 on `include/base/DeferredSet.h` (`DeferredCallback::owner` untyped), which #1218 types. That header is not among the release's files, so under the 2026-12-09 rule no re-read could count. Hand-written headers stay out of the release's inputs.
+
+- **Columns.** `data/family_reads.csv` gains four columns, each a list separated by ` | `:
+  - `cause`: the files a failed read's failures were caused by.
+  - `failed_functions`: the functions that failed, by the sample's name.
+  - `rejudge`: for a read drawn after a failed one, that read's failed functions, written by `draw`.
+  - `failed_addresses` (last): the address of each failed function, in order, written by `record`.
+- **Record.** `tools/family_read.py record` takes these options:
+  - `--failed-function NAME`: one per counted failure. It must be a name of the sample drawn again from the row's seed. A made-up name, or one missing its namespace, is refused; for the latter the sample's name is offered.
+  - `--rejudged NAME=pass|fail|gone`: one for every function in `rejudge`, all required; `gone` only for a function `draw` printed as `GONE` (below), and refused for any other.
+  - `--cause PATH`: required for a fail, refused for a pass.
+
+  The verdict is `pass` exactly when nothing failed, sampled or re-judged.
+- **What a cause may be.** Each cause path must be:
+  - canonical: relative, forward slashes, no `./`, `..`, doubled or trailing slash, so one spelling per file;
+  - under `include/`, `src/`, `tools/` or `data/`, and not `data/family_reads.csv` or `data/family_reads/`. A file that changes on every read or sync, such as this file, the journal or the handoff, would clear a read by itself;
+  - a file (blob) tracked at the row's `generator_commit`;
+  - not generated according to that commit's own `.gitattributes` (`git check-attr --source`), because `data/functions/`, the unit table and the generated sources change with every match or regeneration. The rule stays alongside the allowlist for that reason.
+
+  Causes go to git as literal pathspecs.
+- **`check`** also:
+  - requires a cause, failed functions and one lowercase-hex address for each on every failed row from #1217's on (`CAUSE_FROM_ROW`);
+  - refuses them on pass, pending and hand-written rows;
+  - bounds the failed-function count by the sample's count plus the re-judged functions failing again;
+  - recomputes each drawn row's `rejudge` from the file alone.
+- **`check --base REF`** compares against the merge base with REF. It fails if a read recorded there is gone, or if its verdict, sample size, counts, cause, failed functions, their addresses or re-judge list changed. It also fails if a draw pending there changed its re-judge list. So a cause cannot be edited after the read. Only columns the base's file has are compared, so this pull request's own backfill passes. The policy job runs it on pull requests (`--base=origin/$BASE_REF`), and `tools/batch/lean/finish.py` runs it as a gate.
+- **Backfill.** #1217's row gets `include/base/DeferredSet.h`, `GUI::CCreditsButton::refl_GetClass` and `0x7100afb940`. The name is exactly what check.py's cache gives (`refl_families.classified`, through this worktree's `build/` junction), and it is in the sample drawn again from the row's seed (population 13,003), at that address. The older failed rows stay empty and keep the old rule (only a release change clears them):
+  - The hand-written rows record the release's commit, not the read's. One named file, `include/game/AnimTime.h`, does not even exist at its row's commit.
+  - The 2026-12-10 failure names two generated headers whose inputs are already in the release.
+- **Draw rule.** `draw` refuses after a failed read of the same release unless one of its cause files differs by content between the read's commit and HEAD. A change that is reverted clears nothing.
+- **Re-judge (the coordinator's application of the owner's rule, marked so in the row).** A change can be trivial: whitespace, a comment or a move. So the next read lists the failed read's functions as "re-judge first": in the row, in the notes, and printed as `REJUDGE` lines with file and address, and as the first entries of `--json`. That read counts only if every one of them now passes. If any still fails, it is a failed read with its own cause.
+
+  This holds whatever cleared the failure. The re-judge list is the failed functions of the family's latest recorded read when that read failed, so they carry into the first read of a new release too: a read after any clearing counts only if they pass. It is read from the file alone, so `check` derives it anywhere.
+
+  This also settles "any versus all causes": a draw is allowed when any cause changed, but the read counts only if every earlier failure now passes. Once a read after the failure is recorded, later draws re-judge only what that read failed.
+- **Finding a function to re-judge.** `draw` and `record` look each one up among the family's functions in check.py's cache:
+  - by its name, at its recorded address: re-judged;
+  - not by name, but its address is in the family: renamed, re-judged under its name now (printed `(now NAME)`), recorded under the old one. A name that no longer matches resolves nothing;
+  - neither its name nor its address in the family, after a release change: resolved without a judgement. `draw` prints it as `GONE`, and `record` takes `NAME=gone`;
+  - anything else stops `draw` before any row is written, and stops `record`, with a message for the coordinator: neither found while the release is still the failed read's (a stale cache, or a name the sample never had), the name at another address, or no address recorded. This replaces the old "(not found in the cache)" line, after which `draw` used to carry on.
+- **Pooling (unchanged choice).** The cleared failed read stays recorded, but it and every read of the release before it leave the pool, so the family needs its usual two clean reads afterwards. A cleared read that comes after a failure that still stands clears nothing.
+- **Seed.** `derive_seed` adds the seeds of the cleared failed reads that the draw follows. Those are fixed by the file, so the derivation stays deterministic and non-repeatable. The cause files' content is not an input, so edits in a working tree or on a branch do not change the sample.
+
+  Merging an edit does change it, though: it moves `origin/main`, which feeds the seed, as any merge does. A session could therefore clear a read and redraw after each merged edit. The docstring and the row now say so plainly; what holds then is the re-judge.
+- **Status.** A family whose release has had no counted read since a cleared failure has state `cleared` in `family_states`, `--quality` and `family_read.py status`. `pool_text` and `read_state` name re-judged functions that failed again.
+
+  With #1218 merged (and `main` merged into this branch), `family_read.py status` reads `reflection-declared: cleared` (`include/base/DeferredSet.h` changed since 9ef7876a39d0). Its next read re-judges `GUI::CCreditsButton::refl_GetClass` first.
+- **Docs.**
+  - The reader's brief asks the reader to:
+    - judge the `REJUDGE` functions first, a renamed one under its name now, and record a `GONE` one as `gone`;
+    - give `--failed-function` exactly as the sample printed it, and `--rejudged` and `--cause`;
+    - name a hand-written file or the generator as the cause, or the hand-kept data a generated header is built from, never the generated file itself.
+  - Stale sentences fixed to "no counted read ... failed" and "until it is cleared or the generator or its data changes":
+    - `docs/reference.md`, the 2026-12-10 row and its title;
+    - `tools/progress.py`, the module docstring and `passes`;
+    - `CLAUDE.md` line 28.
+
+    The `CLAUDE.md` change is minimal: "no read" became "no counted read", and the re-read clause now reads "or a file the failed row names as its cause changes, and then counts only if the failed functions now pass (owner, 2026-12-12; the re-judge is the coordinator's application)".
+  - In `docs/reference.md`, the owner's part of the row says a new read "may be drawn once a cause has changed". The "how it is applied" part says plainly that "at least one cause changed, by content" and the re-judge are the coordinator's, including the carry across a release change and the lookup by address.
+- **Tests.**
+  - `tools/tests/test_family_read.py`:
+    - a fail with no cause keeps the old rule;
+    - a changed cause allows a draw, with the derived seed, its determinism and `check` recomputing it;
+    - an unchanged cause is refused, a reverted one is refused (on a real repository), and one of two causes changing is enough to draw;
+    - a trivial edit clears the draw but the re-judged function still fails, so the read is failed;
+    - a fixed cause and a pass count, and the next draw re-judges nothing;
+    - with two causes, fixing one allows the draw, the other function still fails, so the read is failed, and no further draw is allowed until its own cause changes;
+    - `record`'s refusals: missing or extra failed functions, missing or unknown re-judge verdicts, a disallowed, non-canonical, untracked or generated cause;
+    - the generated rule read at the row's commit (real repository), and literal pathspecs;
+    - `record` refuses an invented failed function, one missing its namespace (offering the sample's name), and one the sample does not have; it writes the addresses;
+    - a function to re-judge that is absent at draw time in the same release stops the draw (nothing written), as do a name at another address and a missing address;
+    - a release change carries the failure into the re-judge, and `check` fails the carried list emptied by hand;
+    - gone only by address after a release change (`=pass` refused for a gone one, `=gone` refused for one still there); a renamed function is re-judged by its address and `=gone` is refused for it;
+    - `check` on all columns (addresses: count, format, only on a fail) and on `rejudge`;
+    - `check --base` on a real repository: an edited cause, failed function or verdict, a dropped read and an emptied re-judge list all fail; recording a pending row passes; a base without the new columns passes.
+  - `tools/tests/test_progress_names.py`: pooling after clearing.
+
+**2. A branch no input can take counts as covered only with a recorded proof that it cannot flip**, one branch at a time, never by pattern. Recorded only; the row says the tool work is pending.
+
+**Type DeferredCallback::owner as the set that holds the callback (#1218, 2026-12-12).**
+
+`base::DeferredCallback<Arg>::owner` in `include/base/DeferredSet.h` was a `void*`, though its comment says it is the set that holds the callback, and the matched set move assigns it as that set. It is now `DeferredSet<DeferredCallback>*`, a pointer to the set of the callback's own type (every holder in the tree is a `DeferredSet<DeferredCallback<X>>`, so the pointer type follows from the header). `DeferredSet` is defined above it, so no forward declaration is needed.
+
+This fixes the cause of read #1217's one failure, `GUI::CCreditsButton::refl_GetClass`: its base `GUI::CButton` holds `on_accept_state_finished`, a `base::DeferredCallback<bool>`, by value, and the header stated that member's type without giving it.
+
+The two writers (the set move and the destructor loop in unit 39) already assign a set pointer or null, so no use needed an edit and none gained a cast. No code changes: `check.py --update` printed no REGRESSION, DUPLICATE or RELOC line and changed no `data/functions` row.
+
+A hand-written header is not a release input of the family (`release_paths` in `tools/progress.py`), so this alone does not let `reflection-declared` be re-read.
+
+### Other `void*` members in `include/base/` (not changed)
+
+A search for `void*` members whose comment names a pointee type visible in the same header found none that qualify. Nearest, listed only:
+- `UnkHandle::owner` (`UnkHandle.h`): "releases the target through the owner"; no owner type is declared there.
+- `UnkPooledChainedMap::last` and `first` (`input/UnkRumbleManager.h`): the node list's last and first node; the node type is not in that header.
+- `UnkResDescHead::registry` (`UnkResDesc.h`): "the registry's second base"; not a type.
+- `UnkSoundVoice2_b56::owner` and `owner_next` (`snd/UnkSoundVoice2.h`): no comment names a type.
+
+**Clear the verdict re-judge step's input files on every run (#1220, 2026-12-12).**
+
+The self-hosted check's "Verdicts this pull request adds or changes" step wrote its input files with
+`... | Set-Content`. In Windows PowerShell 5.1, `Set-Content` with nothing piped in neither creates nor
+truncates its file (shown in a scratch script: the pipeline form leaves the old lines, `-Value @(...)` leaves an
+empty file). On the persistent runner an empty `ROWS` therefore left the previous run's `changed.txt` in place:
+#1216 changed 166 verdict rows and wrote them; #1218 changed none (its log shows `ROWS:` empty), yet
+`equiv_audit.py pr-rows` read the leftover file, reported 166 claim rows and failed the check.
+
+Fix: the step now removes `changed.txt`, `formats.txt`, `sample.txt` and `rows.txt` under `build\equiv-ci` first
+(`-ErrorAction SilentlyContinue`) and writes the first three with `Set-Content -Value @(...)`, so an empty list gives
+an empty file. A test in `test_equiv_review2_step4.py` pins both.
+
+Other jobs: the `rejudge` job (nightly and dispatch, `build\equiv-nightly`) passes no input files from the step,
+so it has no such pattern. In `tools/equiv_audit.py`, `pr-rows` rewrites `--out` (rows.txt) every run, `run` rewrites
+`claims.txt` and `retry.txt`, and `rejudge()` deletes the pass JSON files before each process. Its reads of
+`--rows`, `--formats` and `--sample` only tolerate a missing file, which is correct once the step creates them
+fresh; no tool change was needed.
+
+**Sampled read of reflection-declared, seed 1582934981423416817: 1 of 20 failed (#1217, 2026-12-12).**
+
+A sampled read of the sub-family `reflection-declared` at the release after #1215 (origin/main 9ef7876a39d0): **1 of 20 failed**, verdict fail. Seed 1582934981423416817, drawn once by `tools/family_read.py draw` over the 13,003 functions of the family. The pending row was committed and pushed (3cf32eb70) before any sampled function was opened. The second commit records the result in `data/family_reads.csv`.
+
+This was meant as the first of two clean reads the family needs to count again. It failed, so `status` now reports the family as failed. Under the read rules, no re-read of this release counts until the generator or its data changes.
+
+**How the functions were read.** `tools/refl_families.py --why` put all 20 in reflection-declared, and none of them reaches a recorded unknown pointee. For each function the reader read:
+- the function's own text;
+- its class header and the whole base chain;
+- for nested tunables, the host class and its chain;
+- the members held by value, followed transitively;
+- the shared headers in reach.
+
+The shared library headers have not changed since the last read (7aa9c92a2a30). #1215 typed CDisplayObject's former pointee-unknown members. One sample reaches CDisplayObject: the button below.
+
+**The fail.** `GUI::CCreditsButton::refl_GetClass` (`src/reflection/GUI_CCreditsButton.cpp`).
+- Its base `GUI::CButton` (`include/reflected/GUI/CButton.h`) holds `on_accept_state_finished`, a `base::DeferredCallback` of bool, by value.
+- DeferredCallback's `owner` (`include/base/DeferredSet.h`) is an untyped pointer. Its comment says it is the set that holds the callback. That set's type (a DeferredSet of DeferredCallback of the argument) is defined in the same header, and the matched set move (`src/game/UnkTU39/UnkTU39_SetMove_ovb0250.cpp`) assigns it as that type.
+- So the header states the member's type but does not give it. The second 2026-12-05 read failed the same kind of member (BlockPool's vtable, TypeConverter's keys, CTypedValue's type, CFunction's invoker).
+- The same failure applies to every reflected `GUI::CButton` descendant. No other reflected class holds a DeferredCallback by value: CCameraCtrl's DeferredSets hold them through pointers.
+- Possible fix (not made here, since the read judges and does not fix): type `owner` as a pointer to the DeferredSet that holds the callback, in `include/base/DeferredSet.h`.
+
+**The 19 passes.**
+- `CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_Hash`
+- `CReserveTankInfo::CTunableReserveTanks::refl_TypeOf`
+- `refl_AddAttributes` (both empty): `CCharClassShakernautPiercingLaserAttack`, `CCharClassChozoCommanderLandingSlamAttack`
+- `refl_AddFields` (all empty): `CCharClassFXSetAutoManagedEvent`, `CCharClassShowSmartObjectDialogEvent`, `behaviortree::CChozoRobotSoldierIsRangedEntityCondition`, `CCoolShinesparkMarkMinimapLogicAction`
+- `CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_MoveAssign`
+- `refl_Destroy`: `CCharClassCrazyTrack`, `CCharClassFXDeleteEvent`
+- `refl_TypeOf`: `CCharClassIgnoreRotateWhenMovingTrack`, `ICharClassFXCreateAndLinkEvent`, `behaviortree::CShakernautIsTargetDetectedPartiallyCondition`, `behaviortree::CSetRotationAction`
+- `refl_GetDynamicClass`: `CStateParams`, `CCharClassNavMeshItemComponent`, `CCharClassCentralUnitAIComponent` (CCharClassAIComponent's two smart-link group pointers, the 2026-12-10 failure, are now typed)
+- `CCharClassCutsceneOnInputCallbackEvent::refl_GetClass`
+
+**Close calls, none counted as a fail.**
+1. The fail above. It would pass if the callback-slot exemption covered the whole callback struct and not just the context pointer with its function pointer.
+2. CButton's `activated_callback_context` with `activated_callback`: a type-erased callback slot, readable under the owner's 2026-12-11 ruling.
+3. GUI::DisplayState's `x_mode` and `y_mode`: u32 values listed in a comment, with no enum anywhere. Passed, as the 2026-12-06 reader passed `offset_mode`.
+4. FixedVector's byte storage. Passed like StringPoolStorage's.
+5. WeakHandle is only forward-declared in reach, and BehaviorKind has no reader. Passed as before.
+6. `CReserveTankInfo.h` and `CGameLink.h` include headers with placeholder file names (`game/UnkGameBlackboard.h`, `base/UnkDestructors.h`). Their placeholder contents are not reached. Passed as before.
+7. `bPlaceholder` in CCentralUnitAIComponent is the reflected property's own name, not a placeholder.
+8. Comments naming fn_ and g_unk_ addresses, and fn_ declarations the rule does not reach. Not counted, as before.
+9. ErasedValue's storage is an erasure by design. Passed.
+
+**Noted outside reach:** asm-labelled statics and fn_ registrations in the three sampled tunable sources' `refl_AddFields`, and CClass.h's address-form getter macros.
+
+**Pooled figure** (`tools/family_read.py status`): this release has 1 read, 20 sampled and 1 failed. The one-sided 95% upper bound (Clopper-Pearson) is 21.6%, against the 10% threshold, so the family is failed at this release.
+
+**Record unknown pointees, name six by their use, and count recorded ones as readable (new reflection release) (#1215, 2026-12-12).**
+
+This implements the owner's decision of 2026-12-11, "Recorded unknown pointees count as readable" (docs/reference.md, "Decisions made"), and applies its standard to the eight members noted "Pointee's class not known yet". Under that standard, a pointee gets a sourced name where a source names its class, and an inferred name where its use shows what it is. It stays a recorded unknown only where neither does.
+
+**Per member: 1 named from a source, 6 named by inference, 1 recorded.** The binary's only RTTI is nn::atk's (82 class type infos), so RTTI names none of them.
+
+| Member | Outcome | How |
+|---|---|---|
+| `GUI::CDisplayObject::clickable_area_shape` | **`base::spatial::CPolygon2D*`**, sourced (reflection) | See "How clickable_area_shape was named" below. |
+| `GUI::CDisplayObject::state_player` | **`GUI::SkinStatePlayer*`**, inferred | ChangeSkinState (fn_71011ce6e8) builds the object from the skin state it found. The update steps it and reads its finished flag. It plays the skin state named by `skin_state_name`. |
+| `GUI::CDisplayObject::effects` | **`base::FixedVector<GUI::DisplayObjectEffect*, 3>`**, inferred | The elements are made only by the blink and fade makers (fn_710120280c, fn_7101202d1c). The display object updates each one every step and deletes them in Init and Release. The name is of their common base. |
+| `GUI::CDisplayObject::event_handlers` | **`base::global::CRntDictionary<u32, GUI::EventHandlerList*>`**, inferred | The values are the 0x30-byte lists the Lua handler registration (fn_7100b1e34c, through fn_7100b1e1f4) makes per event kind. |
+| `GUI::CDisplayObject::state_object` | **`GUI::DisplayObjectStateMachine*`**, inferred | Found through the review: see "How state_object was read" below. |
+| `animtree::CAnimTreeNode::blend_node` | **`engine::render::anim::SkeletalAnimTreeNode*`**, inferred | fn_71002dba54 appends the object to the node list (+0x40) of the `engine::render::anim::CSkeletalAnimTree` the tree owns at +0x70 (`animtree::AnimTreeInstance::skeletal_anim_tree`). So the objects are that engine tree's nodes. |
+| `animtree::CAnimTreeControl::blend_control` | **`engine::render::anim::SkeletalAnimTreeControl*`**, inferred | fn_71002dbb50 hands the object to fn_710014ba2c, which is in `CSkeletalAnimTree`'s unit. That function appends it to the tree's control list (+0xf0). The control writes a blend weight to it. |
+| `CCameraCtrl::field_0x18` | **recorded** (kind `pointee`, the one row) | See "Why CCameraCtrl::field_0x18 stays recorded" below. |
+
+How clickable_area_shape was named:
+- The ClickableAreaShapeID setter (fn_71011d403c) is the member's only writer (a scan of the GUI units).
+- It stores what the GUI root's lookup fn_71011ba9dc finds in the dictionary behind the root's +0x1b0.
+- The only writer of +0x1b0, besides the clear, is fn_71011ba714. It reads a shape file through the reflected type `std::unique_ptr<GUI::CGUIManager::ShapeContainer>`.
+- `ShapeContainer` registers its dictionary at offset 0 as `mapShapes`, a `CRntDictionary<CStrId, base::spatial::CPolygon2D*>`.
+- The hit test fn_7100116de0 is in `CPolygon2D`'s unit.
+
+How state_object was read:
+- The State property's setter invoker (fn_71011d3f30) calls slot 0x1b8 (fn_71011cf290).
+- That slot hands the member and the state's id to fn_71011dcd04.
+- fn_71011dcd04 looks the id up in a dictionary of states at the pointee's +0x20. It passes the current state (its +0x8) and the found one to fn_71011dcc50, makes the found one current, and calls fn_71011dcc4c on it.
+- The getter names the current state.
+
+The new names are inferred, so they carry no `C` prefix, as with `animtree::AnimTreeInstance` (decision (al), call (2)). Each is a forward declaration; no layout is needed:
+- the four plain pointers are spelling rows in `data/class_member_types.csv`;
+- the two containers each get a small header that brings the container and declares the class: `include/game/GUI/EventHandlerLists.h` and `include/game/GUI/DisplayObjectEffects.h`, after `game/GUI/DisplayObjectList.h`.
+
+The two `void*` container spellings these members used are removed from `data/class_member_types.csv`.
+
+Why CCameraCtrl::field_0x18 stays recorded:
+- The member's own name is still a placeholder, so its functions stay `reflection-open` whatever its type.
+- Its use shows an object with a transform node at +0x20 and projection parameters behind +0x130, which is close to a camera. But nothing shows which class it is, a game camera or an engine scene camera. Its constructor's table has no reflection.
+- I kept it recorded rather than guess. Naming the member and its pointee belongs with the camera controller's layout.
+- Corrected evidence: fn_71010ed98c is reached from two virtual-table entries and from fifteen direct callers, among them `CAnimatedCameraCtrl_InitFromArgNodeAndDef` and `CAutofocusAimCameraCtrl_OnPossess`. Only one setter, fn_71001453c4, is shown to be applied both to this object and to CCameraComponent's scene object.
+
+**Corrections to the first version's search records.** The rows these belonged to are deleted, so the corrections are recorded here.
+- `state_object`: the whole-binary scan covered single 64-bit stores (`str` and `stur`) at +0x128, not paired `stp` stores. The 65 stores that were neither registrations nor clears were classified by unit, not read one by one. In any case, use now shows what the pointee is: see "How state_object was read" above.
+- `blend_node`: in fn_71002e8310 the stored object's virtual table (0x7101a220d8) is written inline, not by a separate constructor. fn_7100014d94 only builds a stack temporary, so it is not one of the stored objects' constructors.
+
+**The table, the check and the counting rule.**
+- `data/documented_unknowns.csv` has a `kind` column (`class,member,kind,header,date,evidence,uses`). The 48 earlier rows are `name`. The new kind `pointee` records a pointer member whose pointee's class neither a source nor its use shows.
+- `tools/documented_unknowns.py --check` (in `tools/dread/documented_unknowns.py`) holds a `pointee` row to its header:
+  - the class's block declares the member directly as a **non-static data member declared exactly `void*`**. Cv-qualifiers, spacing, `mutable` and an access label are allowed. A method, a `static`, `void**`, or a type that only contains `void*` (`Dict<void*, CFoo*>`, `FixedVector<void*, 3>`) is refused, and so is a typed member, so a row is deleted when a name arrives;
+  - **the comment line directly above it opens with "Pointee's class not known yet"**: not buried mid-comment, and not on an earlier line of the comment;
+  - its `uses` column is empty.
+- A pointee row ties no name. `index()`, `uses_index()` and the tree, uses, override, undecided, qualified-name and define passes read only the `name` rows.
+- `tools/table_merge.py` keys the table on class, member and kind.
+- `tools/gen_classes.py` writes a "Pointee's class not known yet" note as a comment directly above the member. A new test in `tools/tests/test_gen_classes.py` checks this, and checks that an erasure by design keeps its trailing note.
+- `tools/refl_families.py` keeps a function in `reflection-untyped-pointee` only for noted members without a row. Recorded ones count as `reflection-declared`.
+- `--why`, `--sample` and `--census` list recorded pointees apart from documented unknowns: `--why` prints "recorded unknown pointee (not an untyped member)", and the census has a line of its own.
+- Tests:
+  - the check: `Dict<void*, CFoo*>`, `void* m();`, `static void* m;`, the phrase buried mid-comment or on an earlier comment line, a good row, the kind column, and the name and uses rules;
+  - the counting rule: recorded against unrecorded, through a base and a host;
+  - the census line kept apart;
+  - the generator note.
+
+**Generated output.** Regenerated through `tools/verify.py --regen gen_classes`. Three headers change: `include/reflected/GUI/CDisplayObject.h`, `animtree/CAnimTreeNode.h` and `animtree/CAnimTreeControl.h`. **Not a sweeping regeneration.**
+
+**Follow-ups**
+- `src/game/GUI/CGUIManager.cpp`, around line 406, calls the +0x1b0 container the skin container, but its type is `std::unique_ptr<GUI::CGUIManager::ShapeContainer>`. This is left alone because a fix is not comment-only: the accessor `Skins()` and the `UnkSkin*` types carry the wrong name in code.
+- `CCameraCtrl::field_0x18`: its name and its pointee's class, with the camera controller's layout.
+
+**Promote 0x71005ab918: its template-instance call is verified (0x7100833538 stays held) (#1214, 2026-12-12).**
+
+**Based on #1213's branch (`claude/template-instance-calls`), not on `main`.** The function needs #1213's verifier: without it, its call to a template instance is unchecked and its ceiling would have to rise, which the owner ruled out on 2026-12-11. A verifier change never shares a pull request with `src/` or `drafts/`, so the two are separate. Merge #1213 first; this pull request's base then moves to `main`.
+
+Two byte matches were held in `drafts/` because of a call to a template instance (#1188). One lands and one stays held.
+
+- **0x71005ab918 (`fn_71005ab918`, CHecathonAIComponent's unit, 532 bytes): lands as `O`.**
+  - Moved by `drafts.py promote`. The only change is the relative include path, rehomed.
+  - Its call to `refl_FindTyped<UnkRefl_fn_71005aad7c>` is now checked by #1213's verifier: the original calls 0x71005aad7c, where the instance's generated definition matches.
+  - It has no unchecked reference left, so no ceiling row is needed.
+  - Its layer-mask statics (`NoLayers()`/`AllLayers()`), the other reason it was held earlier, leave nothing unchecked now: the hand-written unchecked count did not change when it was added.
+- **0x7100833538 (`fn_7100833538`, CGrappleBeamGun's unit, 708 bytes): still held in `drafts/`.**
+  - It matches, and `check.py` verifies its call to the template instance at 0x7100833f4c (it was `O` with nothing unchecked in a trial run).
+  - But its unit inlines `GameManagerIdTable()`. `data/one_definition_known.csv` lists the two bodies of that name by unit, so a new unit fails `tools/one_definition.py` ("units its row does not list"). Its `--base` ratchet in the compile job refuses adding a unit to a row.
+  - Landing it needs either the lifted units' renamed tables fixed, so the row shrinks or goes, or the coordinator's ruling on adding a unit with the header's own body to that row. The draft's note says so.
+  - In the draft, a redundant `extern` that a header already declares was dropped. It still grades `match`.
+  - The commit history shows it promoted and then moved back; the second commit says why.
+
+**Kept stacked:** #1213's review fixes (cache key, `symbol_match` no longer taking an `fn_<addr>` inside template arguments, test fixes) were merged into this branch from `claude/template-instance-calls`, with no rebase (merge commit 29b26ebdc). This pull request's own diff is unchanged. 0x71005ab918's symbol is its own `fn_<addr>` name, which maps as before.
+
+**check.py verifies calls to template instances against the instance's matched definition (#1188) (#1213, 2026-12-12).**
+
+The owner decided on 2026-12-11 (#1188) that template-instance calls get no relocation-ceiling class. Instead `tools/check.py` verifies them, the same treatment destructor-registered statics got on 2026-12-10. This pull request implements that.
+
+**Why they were unchecked.** A call to a template instance, for example `refl_FindTyped<UnkRefl_fn_71005aad7c>`, names the instance by its mangled linker name. The tag in a template argument maps a *definition* to its address (`asmdiff.symbol_address`). A *relocation target* resolves only through an exact `fn_<addr>`/`g_unk_<addr>` name, a global's name, or a name unique in `data/functions/`. So a call from one object to an instance that another object defines (usually generated, in `src/reflection_statics/`) resolved to no address. It was counted as unchecked, class `template-call`.
+
+**How it is verified now.** The check is tree-wide and fails closed:
+- `diff_entries` records each unresolved call or jump of a matching function that names a template instance, with the original's branch target at that site (`instance_calls`, cached as the entry's `calls`). A template instance is `reloc_ceiling.is_template_call`, the predicate `classify` already used.
+- In `run()`, `instance_definitions` maps a linker name to an address only when every definition of it in `src/` (identification samples left out) maps to one address and matches with no wrong relocation. A definition whose own instance calls are wrong is left out, iterated to a fixed point (`verify_instances`).
+- `with_instances` then requires the original's branch target to equal that address:
+  - when it does, the call counts as checked, kind `instance`;
+  - when it does not, it is a `RELOC` line of kind `instance` and the function is demoted;
+  - when the instance has no such definition, the call stays unchecked, class `template-call`, which `data/reloc_classes.csv` still does not approve.
+
+Names are never pattern-matched to an address. The address always comes from the instance's own matched definition, by the same mapping check.py uses for every definition it diffs. `tools/one_definition.py` (in CI) holds the tree to one body per linker name.
+
+**First run.** 114 of 281 template-instance calls were compared, none wrong. The other 167 name instances the tree does not define and match, and stay unchecked. The unchecked count fell by 114. `check.py --update` dropped 87 rows of `data/reloc_ceiling.csv` and raised none; no status changed.
+
+Also in this pull request:
+- the `template-call` row of `data/reloc_classes.csv` (still not approved) says what check.py now does;
+- the 2026-12-11 row of `docs/reference.md`, "Decisions made", no longer says the tool work is pending.
+
+Nothing from the #1174 destructor work was reusable, since it has not landed. The nearest precedent is `verified_copies`, which accepts a name only when the definition's bytes match the original's at the address.
+
+**CI.** `tools/check.py`, `tools/dread/` and `data/reloc_classes.csv` are all in `DECOMP_PATHS`, so the check job runs for this change.
+
+**Review fixes (commit 40379ce81):**
+- `diff_inputs` now hashes `tools/dread/reloc_ceiling.py`, whose `is_template_call` chooses the calls `diff_entries` caches.
+- `asmdiff.symbol_match` reads the mangled name's own identifiers (`mangled_identifiers`, a reader of the grammar's shape) and no longer takes an identifier that is exactly `fn_<addr>` inside template arguments:
+  - `Invoke<&fn_<addr>>()` maps to nothing;
+  - `Pair<&fn_<a>, UnkRefl_fn_<b>>` takes the tag;
+  - a name it cannot read maps to nothing.
+
+  Over every symbol of every object in the check cache (221,437), only five `UnkMapIter<..., &fn_<addr>>::Advance()` symbols change. All five are referenced only, never defined, so no definition maps differently. `tagged_by_name` already ignored them as references. `test_checked_proves` pinned the old mapping of such a definition and now pins the new one. The `instance_definitions` docstring now says how a definition maps.
+- `test_instance_calls`:
+  - the two-definitions case notes and asserts the DUPLICATE condition that a real run also fails;
+  - the wrong-relocation definer gets its mismatch through `check_relocs` instead of having it set by hand.
+- After the fixes: `check.py --version 2.1.0` again compares 114 of 281 calls, 0 wrong, with no status change. The suite passes (3219 tests).
+- `tools/asmdiff.py` is in `DECOMP_PATHS` and in the equivalence and ABI path sets, so those CI steps run too.
+
+The second pull request, which promotes the two held matches 0x71005ab918 and 0x7100833538, follows on top of this branch. It is kept apart because a verifier change never shares a pull request with `src/`.
+
+Tests: `tools/tests/test_instance_calls.py` uses hand-assembled objects and a made-up original. It covers:
+- a verified call and a verified jump;
+- a wrong target, which gives a RELOC line;
+- an instance the tree does not define, or that maps to no address, which stays unchecked and has a raise refused;
+- a non-matching definition, two disagreeing definitions, and a definition with a wrong relocation or a wrong instance call of its own;
+- a definition only in an identification sample;
+- PLT and same-object calls, which are not recorded.
+
+**Promote seven functional drafts to src/ (#1212, 2026-12-11).**
+
+Promotes the drafts that `tools/equiv_test.py --any-kind` now judges `behaves` (#1210) into src/ as `NON_MATCHING(functional)`, through `drafts.py promote --functional`. Each candidate was judged first at CI's settings (`--budget 40`, 240 s limit per function); all ten said `behaves` ("8 of 8 mutants rejected", full coverage). Seven moved; their rows are in data/equivalence.csv and data/functions/ is regenerated. They count as functional, not done. 0x710019b304 was left out on purpose (over the re-judge time budget).
+
+| Function | Verdict | Time | Outcome |
+|---|---|---|---|
+| 0x7100028784 | behaves | 17 s | promoted |
+| 0x710002c530 | behaves | 19 s | held in drafts/: defines `UnkUnit36Tag` with a typed member where 0x710002c870 and 0x710002c960 use a void pointer, so struct_check grows |
+| 0x710002c660 | behaves | 23 s | promoted |
+| 0x710002c870 | behaves | 10 s | promoted |
+| 0x710002c960 | behaves | 14 s | promoted |
+| 0x710006e590 | behaves | 16 s | held in drafts/: redeclares fn_710006d7d8 and fn_710006e7a4 locally (decl_check grows) |
+| 0x710006ec54 | behaves | 19 s | held in drafts/: redeclares fn_710006e7a4 and defines a second `UnkPadState` layout (decl_check and struct_check grow) |
+| 0x71000ed608 | behaves | 9 s | promoted |
+| 0x7100121bb8 | behaves | 14 s | promoted (one declaration taken from a header) |
+| 0x710019a4e8 | behaves | 116 s | promoted (under the 240 s limit) |
+
+Times are for the draft run, one function at a time. The three held ones are put back in drafts/ with their notes and their rows removed; their declaration clean-up (shared headers for the pad and input-owner functions, one `UnkUnit36Tag`) is a separate piece of work, and each then promotes with the same command.
+
+Port sweep (x86-64): 0x710002c660 failed there because the runtime's nn/nfp.h only declared `DeviceHandle` (the source holds one as a member) and its by-reference `CreateApplicationArea` was ambiguous beside the source's by-value declaration. The runtime now has the SDK's 8-byte `DeviceHandle` and declares `CreateApplicationArea` as the game's build calls it (handle by value, 64-bit result). The source and the aarch64 code are unchanged, so the `behaves` verdict stands.
+
+Reusable: `promote --functional --verdicts` takes the per-function json files from `equiv_test.py --any-kind --json`, and the `behaves` rows are then written with `equiv_test.py --any-kind --write` on the moved src/ files.
+
+**Add a one-definition check for linker names with two bodies, types or signatures (R2-12) (#1206, 2026-12-11).**
+
+Before: nothing failed when one linker name had two different bodies or two signatures across `src/`. The port sweep only compares strong definitions at -O2, where inline functions are inlined away, so a case like #1159 (two `operator*` with different return types under one mangled name) went unseen.
+
+After: `tools/one_definition.py` (R2-12 of #1169) compiles every `src/` file again at -O0 for the x86-64 port, where every used inline function is kept as a weak definition. Each source is compiled to LLVM IR (text) and the IR to an object, so the frontend runs once and both are read. It fails on four kinds of finding, on a source that does not compile, and on a stale known row or sample:
+
+- **STRONG:** a linker name with two strong definitions.
+- **BODIES:** a weak name (inline function, template instance, inline variable, vtable) whose definitions differ. The IR-to-object step uses `-ffunction-sections -fdata-sections`, so every call and reference between a unit's own functions and objects is a relocation. Bodies are compared as code bytes plus relocations, each relocation replaced by what it refers to in a layout-independent form: a symbol other units see by its name; a string or a mergeable constant by its bytes; anything else of the unit's own (a file-static function or object, a local array's initial value copied from `.rodata`, a switch's jump table) by its bytes and, in turn, its own relocations, from the place referred to to the end of the object there (the symbol's size, else the next symbol or referenced place in that section, else the section end). A file-local symbol's name is not compared (it means nothing to the linker). A RIP-relative field followed by an immediate operand is placed by its opcode.
+- **TYPES** (new): one linker name declared or defined with two types across units, from the IR: a function's return and parameter types, and a variable's type.
+- **SIGNATURES:** one function address (an `fn_<addr>` placeholder, or a member name the function list maps to that address) defined under two linker names.
+
+### What TYPES catches, exactly
+
+Caught: the same mangled or C name with a different IR type in two units, for definitions and declarations alike: a different return type under one mangled name (an `fn_` defined returning `int` and declared returning `float`); an `extern "C"` function declared with other parameters; a variable defined `int` and declared `float`; an inline variable of two types; arrays of different bounds or elements; a by-value result or parameter the ABI passes differently (in memory with `sret`/`byval` in one unit, in registers in another); an `sret` or `byval` structure of another size; a global of another size; vtables of different lengths, defined or only referenced; a union or padded initializer against another type.
+
+Structure names are erased and their sizes kept: each `%name` becomes `%T#<size>`, the size computed from the unit's own `%name = type ...` lines with the x86-64 layout (scalars, pointers, arrays, vectors, packed structures); a structure the unit has opaque is `#?` and matches any size. A variable of a literal structure type (every vtable, `{ [N x ptr] }`; a union's or a padded structure's initializer) is compared as a structure of its size.
+
+Not caught, by design:
+
+- Which structure a name is, at one size: a placeholder struct in one unit and the real class in another for one object, or two placeholders, are not told apart when their sizes agree. That is the placeholder debt (R2-13) and `struct_check.py`'s ground, not a linker disagreement.
+- A variable declared as a structure no larger than its definition, when the definition is an aggregate (a structure, a union or an array; with no definition in `src/`, its largest aggregate declaration): a placeholder naming the members a unit uses (`extern UnkReflType g_unk_...` for a 224-byte `CType`), which reads nothing past the object's end. 829 globals are declared this way on the tree; without this rule each would be a known row. Over a scalar definition it does not apply (`int g` defined and `struct { float f; }` declared elsewhere is a finding). Vtables, VTTs and `type_info` compare whole; a declaration larger than the definition, or a non-structure declaration, still fails.
+- Placeholder-view debt (which placeholder structure a unit declares a global as) is left to R2-13.
+- Pointee types: LLVM's pointers are all `ptr`, so `T*` against `U*` is not told apart (the review's case A: two inline functions with identical bytes returning pointers to different structures). Integer signedness (`int` against `unsigned`) is not told apart either.
+- `src/lifted/`'s types: the semantic lift declares and defines every function and global with a generic type (an integer or pointer return, a byte array), about 1,400 disagreements with the hand-written signatures, each of which would be a known row to delete as the lift shrinks. Its bodies are still compared.
+- An address-only declaration (`[0 x i8]`, an extern byte array of unknown bound) matches any type; an array of unknown bound matches any bound of its element.
+
+`decl_check.py`'s one-declaration rule still covers `fn_`/`g_unk_` declarations at the source.
+
+### The first review's findings and what changed
+
+1. **Blocker, blind data references.** Fixed as above. The 13 inline functions defined in two or more units that relied on the section-only comparison (`UnkWeakRef` copy and assign, `UnkRef` destructor and assign, `UnkGrappleStateMachine_l81ade89::FindState`, `SetBlendMode`, `IsSideNormal` and the rest) all still compare equal by content: **no new BODIES finding**, so nothing was added for `src/`. On the way, the first version keyed file-local helpers by their mangled names, which carry each unit's own placeholder type (`RefRelease(UnkRefObj_l21d238*)` and `RefRelease(UnkRefObj_ovb0246*)`) and split identical `UnkRef` members into four bodies; locals are now compared by content only.
+2. **The known list ratchets.** `--base REF` compares `data/one_definition_known.csv` with REF's (the merge base when git finds one, REF itself in a shallow clone) and fails on a row added or a count raised. CI runs it on pull requests against `github.event.pull_request.base.sha`, before the -O0 compile; the batch kit's step 11 runs it against origin/main. On this branch main has no list yet, so it passes with a note; against this pull request's previous head it reports the 43 new rows and fails, as it should.
+3. **Signatures scope.** TYPES above. The review's cases B, C, D and E are caught; A is not (pointer types), stated in the docstring and tested as scope.
+4. **ccache.** The -O0 compile has its own `CCACHE_DIR` (`~/.cache/ccache-o0`, `CCACHE_MAXSIZE=500M`) and its own `actions/cache` entry (`ccache-o0-<sha>`, saved on pushes to main like the port sweep's), so it never evicts the port sweep's -O2 objects (`ccache-port-<sha>`, 2 GB, about 900 MB per saved entry). ccache caches the source-to-IR step; the IR-to-object step is passed through. Sizes, measured on the whole tree: the IR is 387 MiB for 10,737 sources, 62 MiB compressed (zlib level 1, near ccache's zstd level 1), so the new entry is about 70 to 100 MB a push; with the port sweep's about 900 MB and the toolchain entry's 555 MB, each push to main saves about 1 GB, well inside GitHub's 10 GB repository limit, whose least-recently-used eviction keeps the newest entries. The -O0 objects (112 MiB) are not cached.
+5. `--only` passes lower counts and finds no stale row or stale sample (a count above a row still fails).
+6. A source that does not compile, or has no object under `--no-compile`, fails the run, each named on a `NOT COMPILED` line with its first error.
+7. File-local helpers are compared by bytes and relocations, followed through (the review's case J).
+8. Objects go to `build/port/one_definition/<worktree>-<hash of its path>/` by default, one folder per worktree, so worktrees sharing `build/` through a junction never read each other's objects.
+9. Extended section indexes: a section count or names index in section 0 (`e_shnum` 0, `e_shstrndx` `SHN_XINDEX`) and symbol indexes in `SHT_SYMTAB_SHNDX` are read; a symbol with `SHN_XINDEX` and no such table is a clear error.
+
+### The second review's findings (at dd1c2a8f0) and what changed
+
+1. **Blocker, unrelocated local calls.** A call from one file-local function to another in the same `.text` was resolved by the assembler, so the callee's content never reached the digest (the reviewer's J3 and J6, and a three-level chain in the real pipeline). The IR-to-object step now uses `-ffunction-sections -fdata-sections`: every function and object has a section of its own, every such call is a relocation, and the digest follows it by content. Checked against the earlier flags on the whole tree: the same 24 BODIES rows at the same counts and units, and **no new BODIES finding**, so the weak functions that reach the reviewer's 1,658 file-local functions with such calls (`UnkWeakRef::operator=` in its 5 units among them) agree by content. J3 and J6 are found; J7 (the same chain laid out differently) finds nothing.
+2. **Sizes kept when names are erased.** As above. The reviewer's T1 (sret 24 against 64 bytes), T2 (byval 24 against 48) and T3 (global 4 against 64) are found. The sret/byval pairs on the tree agree in size (for example `fn_7100e01d98`, 8 bytes in both units; `JoinValueListIntoSeparatedString`, 48 bytes in all three), so no row was added for them.
+3. **Literal-type variables.** Compared as a structure of their size instead of skipped. V1 (a vtable of 3 slots defined, 2 referenced elsewhere) and V2 (3 and 2, referenced only) are found, and so are a union initializer and a padded-structure initializer declared `int` elsewhere. On the tree this raised TYPES by 854, of which 829 were globals declared as a smaller placeholder structure and 25 had an opaque declaration beside them; with the view rule above, none remains. One known row went stale under that rule and is deleted: `g_unk_7172721508`, declared as a structure no larger than the one-element array that defines it.
+4. **The ratchet counts units.** `data/one_definition_known.csv` has a `sources` column (the units each finding involves, space-separated). A finding in a unit its row does not list fails, in every run; a row listing a unit the finding no longer involves fails in a full run, so the row is narrowed. `--base` fails a row that gains a unit, except a real rename (tightened after the final review, below).
+5. **`--base` and git failures.** `git ls-tree REF -- data/one_definition_known.csv` decides whether the revision has the file: no output means new (nothing to compare), any git error stops the run, and then `git show` must succeed.
+6. **`--no-compile` and a missing IR.** An object without its `.ll` is `NOT COMPILED ...: no IR at ...`.
+7. **Disk.** The default folder `build/port/one_definition/<worktree>-<hash>/` (about 550 MB of IR and objects) is removed at the end of a compiling run unless `--keep` is given; `--no-compile` reads what a `--keep` run left. An `--objects` folder is never removed. In the docstring and `docs/commands.md`.
+
+### The final review's findings (at abd411c87) and what changed
+
+1. **The view rule over a scalar.** A structure declaration no larger than the definition now passes only over an aggregate definition (structure, union, array). The reviewer's W2 (`int g` defined, `struct { float f; }` declared) is a TYPES finding, tested on made-up units and on compiled sources. No new finding on the tree.
+2. **The rename exception allowed a trade.** The known list's `sources` field now groups each row's units by what they agree on (one group per body, type or signature, separated by ` | `), and a full run fails a unit that moved to another group, so the groups stand for the bodies and types the run compared. `--base` lets a unit new since the base take the place of a lost unit only for a real rename: the lost unit's file is gone from the tree (not merely fixed), and the new unit has the lost unit's body or type, shown by standing in its group beside the same other units, or, when it is alone in its group, by having the lost file's bytes (git blob ids; `--base` does not compile). Fixing one listed unit and adding a new file that repeats the known body fails, tested with the trade, a rename beside other units, a lone rename with and without the same bytes, another group, and a path that existed at the base.
+
+### Counts on the tree (main at c4804ab44, merged into this branch)
+
+- Before (the pull request's first head): STRONG 0, BODIES 0, SIGNATURES 0, STALE 0; 24 known (all BODIES).
+- At dd1c2a8f0: STRONG 0, BODIES 0, TYPES 0, SIGNATURES 0, STALE 0, NOT COMPILED 0; 67 known (24 BODIES, 43 TYPES).
+- Now, on a full compile of this branch (12 jobs): 10,737 objects, 0 not compiled; STRONG 0, BODIES 0, TYPES 0, SIGNATURES 0, STALE 0, NOT COMPILED 0; 66 known (24 BODIES, 42 TYPES); the object folder removed at the end. The same after the final review's fixes, with the list regrouped. `--base origin/main`: the file is new against main, nothing to compare. `--base dd1c2a8f0`: 66 rows, 0 added or raised, 1 lowered or removed; `--base 8d14ac0a5`: 66 rows, 0 added or raised, 0 lowered or removed. Full tool suite: 3,163 tests, OK (1 skipped).
+- On the way: with the sizes and literal types but before the view rule, TYPES was 854 (see 3). Before the first review's fixes TYPES was 3,768, before structure names were erased, `[0 x i8]` declarations matched anything and `src/lifted/` was left out.
+- Known list: 24 BODIES rows (unchanged but for their units) and 42 TYPES rows, each with its units and its difference in words. For a follow-up in `src/` (a verifier never shares a pull request with `src/`):
+  - 19 functions that a generated `src/clones/` unit gives as returning nothing and hand-written units as returning a pointer (15, the assign-style helpers that return `this`) or `bool` (4); 5 more pairs of hand-written units that disagree the same way (pointer against nothing); 3 where `src/reflection_statics/statics_00.cpp` says pointer and hand-written units say 64-bit integer.
+  - `fn_71009dacbc`: its result in memory in five units, in two registers in `CRumbleComponent.cpp` (a real ABI disagreement); `fn_71011938bc`: no parameters and no result in two units, a result in memory and three parameters in four.
+  - `fn_71002dfaf0`: parameter 2 `bool` in two units, `int` in one; `fn_71000810b0`: parameter 1 32-bit in five, 64-bit in two.
+  - `fn_7100117ba0`, `fn_7100222f14`, `fn_7100266c44`, `fn_7100b31464`: declared with no or fewer parameters in one unit.
+  - `vtable for UnkLocalQuery`: 3 entries in one unit, 5 in another.
+  - `g_unk_7101d58738`, `g_unk_7101d58748`: a structure in some units, a 32-bit integer in others; `g_unk_7101d676d8`, `g_unk_716e454178`: a structure and an array of pointers; `g_unk_71726aef08`, `g_unk_7172795ef0`: arrays of different bounds or an array against a structure.
+
+### Tests
+
+`tools/tests/test_one_definition.py` turns the reviews' synthetic cases into unit tests (sources made up for the tests, compiled as the tool compiles `src/`, IR then object): H (local array), I (jump table), J (same-named static helper), J3 (a table two file-static calls down), J6 (a file-static callee of a file-static helper) and #1159 found as BODIES; B, C, D, E, T1, T2, T3, V1 and the union and padded initializers found as TYPES; A tested as out of scope; J7, P (the same tables, jump tables, helpers and a file-static written with an immediate, laid out differently) and Q, R, S find nothing. Also: the IR reader on made-up IR lines (sizes from type definitions, opaque structures, vtable definitions), the layout sizes, the view rule for smaller declarations, an ELF built in the test with extended section indexes, the immediate-operand decoder, the ratchet by count and by unit (with a renamed file), `known_at`'s git failures, partial runs, a run with a missing object or a missing IR failing, the default folder removed unless `--keep` (and an `--objects` folder kept), the per-worktree folder, address-only declarations and the lifted exclusion. The reviewer's other cases (A, T5, T6: pointee types, signedness, the lift's types) stay out of scope as stated.
+
+Where it runs: the `compile` job after the port sweep, and the batch kit's step 11 (`tools/batch/lean/finish.py`, `COORDINATOR.md`), both forms. A full run took about 4 to 5 minutes on 12 jobs here (the IR and codegen steps together), against about 4 minutes for the object-only compile before; in CI the earlier version took about 8 minutes uncached on 4 jobs, and with the IR step cached the codegen step remains. The ELF and IR reading is standard library only; it needs `llvm-cxxfilt` or `c++filt` for demangling.
+
+**equiv_test: an operand phase and longer traces for drafts the functional test could not judge (#1183) (#1210, 2026-12-11).**
+
+Issue #1183: why `tools/equiv_test.py --any-kind` (the functional test) cannot judge most drafts that build, and
+a fix for the largest causes. Tool change only: no `src/`, `drafts/` or `data/` change, and no verdict written to
+`data/equivalence.csv`.
+
+**Survey.** `equiv_test.py --all-drafts` (any kind) over `drafts/INDEX.csv`, sharded, resuming the 264
+registers-or-order rows of the prover sweep (#1180, PR #1207). The full survey runs about 2,400 functions and was
+too slow to finish here (about 90 s a function under load, and the session crashed once), so the histogram is the
+591 rows judged by the cut-off: the 264 prover-sweep rows plus 327 of the other drafts, in each shard's file order.
+The sibling sweep's numbers for its 264 rows are reproduced exactly (coverage instructions 75, branches one way
+35, alias trace 23, bound-only 21, unresolved 12, void result 5).
+
+The old local-static / guard GOT cause is already handled (guard modelling, RULES 12); what is left of it shows as
+"unresolved symbol" (14 rows, mostly a static with no address in the original's image).
+
+Coverage dominates. Diagnosing a sample of coverage-inconclusive drafts (every agreed input counted, compared
+coverage equal to every original run's coverage, so the gap is the input search's reach, not skipped inputs)
+found the search blind to most of the compares that decide the branches left one way:
+
+- `Machine.compares` recorded only `cmp` of two plain registers. Compares with an immediate, a shifted or extended
+  register, `ccmp`/`ccmn`, `subs`/`adds` that keep their result, `tst`/`ands`, and the registers `cbz`, `cbnz`,
+  `tbz`, `tbnz` test were never seen, so no input was aimed at them.
+- Sides held at a byte offset that is not a multiple of the compare's width (a byte compared after a shift, a
+  switch on `(a >> 24) - 1`), or in an argument register or a call's result, were never matched.
+- A side computed from an input (`now - due` against a window, a count times an element size) is held by no input.
+- Memory words were taken from the end of a run, so a field the function writes held another value there than the
+  input gave it.
+- A base run whose access trace passed `pcode_emu.MAX_TRACE` (4,096 distinct accesses) left the alias rounds
+  incomplete, whatever else happened.
+
+**The fix** (all inputs, no rule changed):
+
+- `pcode_emu.int_compare` / `Machine.ocompares`: the other integer compares and bit tests a tracked run makes,
+  their two sides as the run saw them (kept apart from `Machine.compares`, which every phase reads; at most 256 a
+  run, 4 per instruction).
+- `equiv_test.operand_rounds`, run only for a function whose original every earlier phase and the hardened rounds
+  left with an instruction unrun or a branch one way (`coverage_incomplete`, over every run, compared or not), with
+  its own time (half the function's budget). Each round starts from up to 8 runs (those that made a compare
+  deciding a branch still one way first; never an alias or callee-write input, which would stop being one if
+  changed). It sets an input that holds one side's bytes (at any byte offset; argument registers, float argument
+  registers, call results, out-parameter words, and up to 256 words the run read, as the input gave them) to the
+  other side and one past it either way (then a side a small add away, then zero sides); a switch's bounds check
+  to every index. Then each input moved a step (one, and for a memory word also one in its high half): where a
+  compare deciding a one-way branch moved with it and its other side did not, the input is solved to bring that
+  side to the other modulo its width (`linear_variants`, `solve_step`). A run is kept when it reaches an
+  instruction or a branch outcome no run before it did; the kept runs get their callee-write twins
+  (`hardened_rounds` again) and are compared like any other input.
+- `equiv_test.longer_trace`: when every input agreed and only a base's cut trace stood in the way, the bases are
+  traced again up to 65,536 accesses (the same run; only what is recorded changes), the alias inputs the whole
+  traces give are run, and the added inputs are compared.
+
+**Order (after review).** Both later phases run only after every earlier input was compared, and only when they
+all agreed and coverage alone keeps the verdict from a pass (`compare_inputs`, `later_inputs`). The inputs they
+add are compared on their own after that (`compare_added`), so they can add a `fail` and never take one away. The
+first version ran the phases before the comparison. There an added agreement that ended without a fault stopped
+`Oracle.check` from taking a cut-off input again at 8x the limits, which could hide a `fail`. A later phase that
+stops on an exception leaves the verdict and the alias stats as the earlier inputs left them.
+
+**Cost (after review).** The inputs the later phases add for a function are kept with the alias stats they leave
+(`OPERAND_INPUTS`). Its mutants, and the function judged again after them, run those inputs (like EXTRA) instead
+of searching or tracing again.
+
+**Smaller fixes (after review).** A trace cut again at the longer limit now names that limit (65,536) in its
+detail, not 4096: the alias stats carry the limit. `feeding()` counts `subs`, `adds` and `ands`. The comment on
+the compare record in `pcode_emu` names `MAX_OCOMPARES`.
+
+The bar is unchanged: `behaves`/`tested`/a cross-check `pass` still need the same results on every input tried,
+every instruction run and every conditional branch both ways over the inputs compared, the callee-write and alias
+rounds, and (for `behaves`) the mutation gate. RULES is not raised: a `fail`, bound-only, void-result or emulator
+verdict is reached exactly as before, and only a coverage `inconclusive` (or a proved row's cross-check that was
+inconclusive on coverage) can change. The comment by `RULES` says so.
+
+**Rows to judge again after the merge (a separate job, not run here).** The 152 `proved` rows of
+`data/equivalence.csv` whose cross-check is `inconclusive`, and the 14 whose cross-check was not completed, should
+be judged again once after this merges. Their cross-check may now pass, or may find a contradiction.
+
+**Measured.** Every row of the 591 whose cause was coverage or a cut trace (285) was judged again with the first
+version of this branch, the others carried. Under the order above, a row either keeps these verdicts or comes out
+worse where the earlier inputs alone decide. That means `fail` where a retry at 8x finds a difference, and
+`inconclusive` where every earlier agreement was a crash. The re-runs after the review are under "Checks after the review" below.
+
+| verdict or cause | before | after |
+|---|---:|---:|
+| coverage: instructions | 172 | 162 |
+| coverage: branches one way | 60 | 54 |
+| fail | 58 | 60 |
+| alias: trace over 4096 | 53 | 4 |
+| tested | 53 | 78 |
+| bound-only call register | 36 | 38 |
+| does not compile | 35 | 35 |
+| proved | 22 | 22 |
+| void result register differs | 22 | 23 |
+| limit: memory | 21 | 21 |
+| mutant passes too | 16 | 16 |
+| unresolved symbol | 14 | 14 |
+| behaves | 12 | 23 |
+| limit: time | 9 | 26 |
+| alias: too many shapes | 3 | 6 |
+| alias: no alias input compared | 2 | 6 |
+| helper/in place | 2 | 2 |
+| mutation gate: too few rejected | 1 | 1 |
+| **rows** | 591 | 591 |
+
+Of the 285 judged again, 38 reached a verdict: 25 `tested`, 11 `behaves`, 2 `fail` (two `CDeviceNX` drafts,
+0x710002e224 and 0x710002e6e0, that call a different function from the original on an input the search had not
+reached before: real differences). Of the 53 rows stopped by a cut trace, 4 still are; of the others, 29 now stop
+on coverage (24 instructions, 5 branches), 6 on alias shapes, 12 at the time limit, and 2 reached a verdict. 17 more rows stop at the 600 s per-function limit: the new phases
+and the longer trace cost time, on rows that were inconclusive already. Rows still short of coverage mostly run a
+larger share of their instructions than before (for example 77% to 91%, 88% to 96%, 86% to 98% in the sample).
+
+**What did not move, and why.**
+
+- *Infeasible branch outcomes.* Several remaining one-way branches cannot go the other way on any input: a
+  pointer reloaded from the same field and tested for null again with nothing between (inlined helpers), a
+  switch's case block that re-tests the value the jump table already decided, the sign of `-late` tested just after
+  `late > window` was taken. "Every branch both ways" cannot be met there by any input. Excluding outcomes proved
+  infeasible would change what full coverage means, so it is not done here; it needs a reviewed rule (and a proof,
+  for example from `tools/dread/symbolic.py`, that the outcome cannot be taken).
+- *Bound-only call registers* (36 to 38). A register only the callee's facts' upper bound says it may read differs
+  at a call; R2-21 makes the whole function inconclusive then. Taking the callers' argument writes as evidence
+  would put the heuristic estimate where R2-21 put the bound, which is a loosening, so it is held.
+- *Values from modelled callees and stub memory* (null checks of pointers read through an object a callee made up)
+  are held by no input; the operand phase cannot reach them.
+- `limit: memory` (21) are survey rows run beside six other shards with a 3.5 GB cap; they are not a cause of the
+  tool's.
+
+**Checks after the review.**
+
+- *Fails stay fails.* 20 of the survey's 58 `fail` rows were judged again, drawn at random with seed 1210 and
+  sharing the survey's limits. All 20 still `fail`.
+- *The reviewer's case* is a test: `LaterInputsKeepAFail`, on port_lift's own `Oracle.check`. Two crash-only
+  agreements and a cut-off input are a `fail`. Compared together with one more agreeing input that ends, they
+  pass; that is the hazard. Through `compare_inputs` they stay `fail`, and no later phase runs.
+- *Candidate times at CI's pull-request budget* (`--budget 40 --max-seconds-per-function 240`, two other judging
+  processes beside it), with the verdict each reached. The last two were timed on this head. The first nine were
+  timed one commit earlier, when only the operand inputs were carried; carrying the retrace's inputs as well can
+  only shorten a mutant's judgement. The first version of this branch took 17 to 576 s for these drafts:
+
+| draft | seconds | verdict |
+|---|---:|---|
+| 0x7100028784 | 19 | behaves |
+| 0x710002c530 | 17 | behaves |
+| 0x710002c660 | 28 | behaves |
+| 0x710002c870 | 5 | behaves |
+| 0x710002c960 | 13 | behaves |
+| 0x710006e590 | 16 | behaves |
+| 0x710006ec54 | 22 | behaves |
+| 0x71000ed608 | 5 | behaves |
+| 0x7100121bb8 | 15 | behaves |
+| 0x710019a4e8 | 208 | behaves |
+| 0x710019b304 | stopped at 240 | (limit) |
+
+  A profile of 0x710019b304 shows where its time goes. The later phases take about 0.2 s per judgement now that
+  their inputs are carried. Each of the 9 judgements (the draft and its 8 mutants, every mutant a `fail`) spends
+  its whole 40 s budget in the existing systematic search (`more_inputs`), before anything is compared. On main the
+  draft stops `inconclusive` within one budget, so no gate runs. Now it reaches a pass, and the mutation gate costs
+  nine budgets. That does not fit pass 1 (240 s) or pass 2 (about 9 x 80 s against 480 s).
+  0x710019a4e8 fits pass 1 with little room. Making the gate's mutants cheaper (compare a mutant on the draft's
+  inputs before its own search) is a separate change to the mutation gate.
+
+**Promotion candidates** (not promoted here; `drafts.py promote --functional` belongs in a separate pull request
+after this one): 0x7100028784, 0x710002c530, 0x710002c660, 0x710002c870, 0x710002c960, 0x710006e590,
+0x710006ec54, 0x71000ed608 and 0x7100121bb8 reproduce `behaves` well inside CI's budget, and 0x710019a4e8 within
+it. Hold 0x710019b304: CI could not reproduce its verdict within the limits above.
+
+Reusable: `pcode_emu.int_compare` (sides of every flag-setting compare and bit test), `equiv_test.solve_step`
+(modular linear solve), and the finding that the end-of-run memory is not the input (read words from a machine not
+yet run, `input_word`).
+
+Tests: `tools/tests/test_equiv_operands.py` (encodings checked against capstone, operand variants, linear probes on
+synthetic oracles, the longer-trace gate, the judge's phase order); synthetic words only.
+
+**Update settings.json (#1211, 2026-12-11).**
+
+**Price any session; a cost line in every pull request body (#1186) (#1205, 2026-12-11).**
+
+Before: only lean batches reported a cost (about one pull request in eight), so nobody could say what a headline point costs or what share of a week goes to matching.
+
+After: every pull request body has a "Cost" section whose first line is what `tools/batch/lean/usage.py session` prints: the branch's API-equivalent dollars (its requests no other branch's line has priced), by model, the kind of work, and what the tree bought against its merge base (KB matched, functions read, members named, functions named). `tools/daily.py --weeks N` reads those lines back from the pull requests merged into main and prints dollars by kind of work per week, with the week's clean-in-form change and the dollars per point.
+
+How:
+- `usage.py session [transcript or session id ...] [--kind K] [--base REF] [--since TIME] [--no-record] [--json] [--list]` prices a session's transcript with its subagents' (`<session>/subagents/*.jsonl`), each request once by message id, at `tools/name_batch.py`'s prices. With no argument it prices the session it runs in: `$CLAUDE_CODE_SESSION_ID`'s transcript, else the newest transcript of this repository's folder under `~/.claude/projects/` (or of any folder whose transcripts record a working directory inside the repository).
+- **Each request is priced for one branch only, and a branch's line is its total**, so the merged lines add up to the true cost from each session's first start onward. A ledger, `build/cost_line/ledger.json` in the main checkout (found through git's common directory, so every worktree shares it, junction or not), records which requests each line priced, for which branch, and each transcript's dollars for that branch. The branch is the current branch's upstream when it has one other than the base (a worker's local branch that pushes to the pull request's branch), else its name.
+  - A line leaves out requests another branch's line priced (a worker's own pull request; the session's line for an earlier pull request).
+  - It adds the requests the ledger already gives its branch: read again from their recorded transcripts, or, for a transcript that is gone, from the dollars stored. So a fix worker that passes only its own transcript prints the branch's total, the first worker's included, and its line replaces the earlier one.
+  - Of new requests it prices only those after the session's last request another line priced; when there is none, those after the branch was created (the time of its reflog's creation entry itself), else after its first commit past the base (the line then says "since first commit"), unless `--since` gives the time. With no reflog entry, no commit and no `--since` it refuses rather than price the whole session. A subagent's transcript passed alone needs no start (it is one job).
+  - Running it again on the same branch gives the same line with anything new; `--no-record` prints without writing, makes no folder and takes no lock. A worker's requests after its own line fall to its coordinator's next line. The ledger is written under a lock (`tools/dread/runlock.py`); a busy lock gives "Cost: not known (ledger busy)".
+  - A ledger that exists but is not JSON or not the shape the tool writes is refused ("Cost: not known (ledger unreadable)") and left untouched, the reason on standard error: resetting it would let every request it records be priced again.
+  - A "not known" line gives a short fixed reason and never a path, since `coord.py finish` writes it into a public body; the details go to standard error.
+  - Not handled: the ledger only grows (nothing prunes it), and a branch renamed between two lines counts as two branches.
+- **A worker finds its own transcript.** `--list` shows this repository's session transcripts and the subagent transcripts (`<projects>/*/*/subagents/*.jsonl`) that are this shell's session's, record a working directory inside this worktree, or whose brief names this worktree's path. A subagent's shell carries its parent's `CLAUDE_CODE_SESSION_ID` (checked on this machine: no variable of its own tells it apart), so unless the current directory and this checkout are in the same git work tree as that session's recorded working directory, the no-argument form refuses with a message telling a worker to pass its own transcript from `--list`; it never prints the parent's total. A worktree inside the parent's folder is refused too; the parent's own subfolders (same work tree) are not. A worker that runs in its parent's own work tree cannot be told apart this way and must pass its transcript, as the worker-setup skill says. A brief names a worktree only by its whole path (`.../dread-wt-x` does not match `.../dread-wt-x2`).
+- **Unpriced models are marked.** A request whose model id is missing or not in `name_batch.PRICES` is priced at the dearest rate there and the line says so beside it, e.g. `haiku-5-5 $2.27 (unpriced model, priced at the dearest rate)`; no prices are invented. Pricing past 200k tokens of context is not modelled.
+- What it bought is read from tracked tables, the working tree against the merge base: functions newly `O` in `data/functions/` (KB and count), the sample sizes of `pass`/`fail` rows of `data/family_reads.csv` whose family, scope, generator commit, date and seed are new (a changed note is no new read), rows of `data/member_names.csv` and `data/class_members.csv` that now give a real name, and addresses `data/names.csv` gained. `--kind` is one of the kinds in `tools/dread/cost_line.py`; by default it is inferred from what was bought.
+- `tools/dread/cost_line.py` holds the one copy of the line's pattern, the kinds (with what each covers) and the body reader; `usage.py` and `daily.py` import them.
+- `tools/daily.py --weeks N` (default 0: no table and no network, so the main-only CI step and offline runs make no calls) fetches the merged pull requests of those weeks from GitHub's pull list and reads each body's cost line: the first non-blank line under its "Cost" heading, template comments left out, nothing else in the body. A line of an unknown kind counts as other with a warning on standard error. Weeks of merges and the clean-in-form figure are both bucketed by UTC date (the first-parent commits by `%ct` in UTC, the merges by `merged_at`).
+- `coord.py finish` / `coord.py body` (`finish.py`) add a "## Cost" section with that line for the coordinator's session (its workers are its subagents; those that priced themselves are left out), kind matching.
+- `.github/pull_request_template.md` gains the "Cost" heading with one line listing the kinds; `CLAUDE.md`, `tools/batch/README.md`, the worker-setup skill (how a worker gets its line) and the match skill (the template's headings) say where the line comes from. `docs/commands.md` regenerated.
+- Transcripts are never committed: `tools/tests/test_cost_line.py` uses made-up transcripts and made-up repositories, including two pull requests from one session, a coordinator with a worker that priced itself, and a fix worker after a first worker on one branch (also with the first worker's transcript gone), where the weekly sum equals the true cost; unreadable ledgers (bad JSON, a list, wrong entry shapes); no path in any "not known" line; and the branch start from a reflog entry, from the first commit, and refused with neither.
+
+### Review (independent reviewer) and what changed
+
+1. Double counting in the weekly dollars (blocker): a line priced the whole session, so a second pull request of one session recounted the first, and a coordinator recounted workers with lines of their own. Now the ledger above; tests for both cases check the weekly sum against the true cost.
+2. A worker could not find its own transcript, and the no-argument form in a subagent priced the parent. Now `--list` searches subagent transcripts and the no-argument form refuses there; the worker-setup skill's steps match.
+3. Unknown or missing models were priced silently. Now marked in the line, missing ids too; `PRICES` is unchanged.
+4. `daily.py` read any matching text in the body. Now only the first line under the "Cost" heading.
+5. Two copies of the pattern and kinds. Now one, in `tools/dread/cost_line.py`.
+6. The kinds were not explained where an author reads, and an unknown kind was folded into other silently. Now the template lists them and `daily.py` warns.
+7. `daily.py` reached the network by default. Now only with `--weeks N`; weeks and progress use the same UTC date.
+8. Minor: a family read with only a changed note no longer counts; the CLAUDE.md line this pull request added is wrapped; the match skill lists Cost among the template's headings; this body's Cost line is a real one.
+
+### Re-review at 4ce4d7658 and what changed
+
+The double counting was confirmed fixed. Four findings, fixed here:
+
+1. A second worker on a branch replaced the first worker's dollars (a fix worker passes only its own transcript, and the ledger already gave the first worker's requests to the branch). Now a branch's line also prices what the ledger gives the branch, from the recorded transcripts or the stored per-transcript dollars.
+2. An unreadable ledger was silently reset. Now refused and left untouched, with the reason on standard error.
+3. A home path could reach a public body through a "not known" line. Now fixed short reasons only; a test checks every "not known" line for path separators and home-like strings.
+4. The branch start read the commit's time, not the reflog entry's. Now the entry's own time (`--date=unix`, `%gd`); without a reflog the first commit's author time, marked "since first commit"; with neither, refused.
+
+Also: a busy ledger gives "not known (ledger busy)"; `--no-record` makes no folder and takes no lock; a brief names a worktree only by a whole path component; the no-argument form is refused in a worktree inside the parent's folder.
+
+Left as they are: ledger growth (nothing prunes it) and branch renames (a renamed branch counts as two).
+
+### Final re-review at e67bed789 and what changed
+
+A transcript priced by a relative path was recorded as typed; pricing it again by an absolute path from another folder counted its stored dollars beside the file and doubled the line. Now every transcript path is made absolute, normalised and case-folded before it is priced or recorded. A relative key of an older ledger is made absolute when the ledger is read, where it names a file from the current directory; one that does not, but ends the path of a transcript being priced, is that transcript; any other is left as it is. Tests: a worker priced by a relative path, then by an absolute path and another relative spelling from another folder (one figure throughout), and an older ledger's relative keys read from both folders.
+
+Not changed, for the coordinator: `.claude/settings.json` has no allow entry for `usage.py`, so running it may ask for approval; permission settings are left to the owner.
+
+Checked on this machine: the no-argument form, run by a worker in its own worktree, refuses with the message above; `--list` shows the worker's own transcript first; the line below is that transcript's, priced by path.
+
+**Record the owner's decisions of 2026-12-11 (#1209, 2026-12-11).**
+
+Records the owner's decisions of 2026-12-11 (docs only).
+
+- `docs/reference.md`, "Decisions made": six new rows: template-instance calls get no ceiling class and `check.py` is to verify the original's instance (#1188, tool work pending); recorded unknown pointees count as readable on the documented unknowns' standard, with `reflection-untyped-pointee` uncounted until the table and its check exist (tool work pending); the three reader rules; the per-function text hash for reads (R2-6 step 1; side files under `data/family_reads/`; tool work pending); items (al) confirmed and (s) decided no; #1108 closed unmerged (its branch is kept).
+- `.claude/agents/family-reader.md`: the three reader rules (type-erased callback slots, a null `T*` used only to deduce a template type, placeholders outside the sampled function's reach).
+- Items (al) and (s) marked decided in `docs/reviews/2026-12-01/items/al.md`, `items/s.md`, `followups.md`, `decided.md` and `items/needs-owner.md`.
+
+`CLAUDE.md`, `docs/JOURNAL.md`, `docs/HANDOFF.md` and `data/tu_status.csv` are untouched.
+
+**Refine generator output readability criteria (#1208, 2026-12-11).**
+
+**Run the prover over the unjudged minors and registers-or-order drafts; promote one proved draft (#1207, 2026-12-11).**
+
+Issue #1180 (speed/cost W1.2): the prover run over the minors with no verdict and the registers-or-order drafts. No model tokens.
+
+**Minors with no verdict** (`equiv_test.py --minor --unjudged`, 544 files): none could be judged. All 267 left out are not registers-or-order differences, so the prover does not apply to them: operations 147, control flow 87, conditions 18, calls 15. Proved 0, tested 0, behaves 0, fail 0, inconclusive 0, other 267 (not registers-only). No row recorded; these still show as EQUIV-UNJUDGED in `check.py`. The "cannot judge" cause for them is the kind of difference, not a prover limit; they need a match or a rewrite, not a proof.
+
+**Drafts that differ in registers or order** (`equiv_test.py --drafts`, 264 files, 263 functions to test): proved 22 (symbolic 19, walk 3), tested 53, behaves 0, fail 15, inconclusive 174, other 1 (not registers-only).
+
+**Promoted: 1 of the 22 proved** (`drafts.py promote --write --verdicts`, then `equiv_test.py --write` on the moved file): UnkTU2553 Duck (0x7100e03570). It lands as NON_MATCHING(minor) with a `proved` row (1 row added to `data/equivalence.csv`) and status `m` in `data/functions/`. No `tested` or `behaves` draft was promoted.
+
+**Reconciled after the first promotion** (three were promoted at first; two failed `decl_check` and `struct_check`, and one was held back for readability):
+- UnkTU2553: `g_unk_71727be8d8` had a local extern in the Duck source and another in the CTunableGameManager static-init source, with no header. It is now declared once in `include/game/CGameManager/CTunableGameManager.h` (not in UnkTU2553.h: a global forward declaration of `UnkTunable` there broke a Kraid draft that names the type through a using-declaration) and both sources use it (no local extern left). Still proved; the static-init source still matches (O count unchanged).
+- UnkTU341 (0x7100241440) went back to `drafts/` and its row was dropped, with two blockers in its `drafts/INDEX.csv` note: its body forms the element pointer through an offset cast (not allowed in `src/`), and the shared `UnkRcRef` (`include/game/UnkRcRef.h`) has a copy constructor that compiles to other code (a memset clears the pointer), so the unit needs a local type of its own (`UnkRcRef_l241440`). Still `proved` as a draft.
+- UnkTU365 (0x710028e71c) went back to `drafts/` and its row was dropped. Its `Reserve` member is a fourth per-class copy of the declaration of `fn_710011f1ec` (an asm label); no header declares it (the three other copies are members of three different structs in UnkTU108), so a shared declaration needs a common vector type first. Still `proved` as a draft, with the reason in its `drafts/INDEX.csv` note.
+
+**The other 19 proved drafts are held by `promote`**, not by the prover: 17 on declaration problems (a parameter list or result the tree declares differently, a header that already declares the symbol, a sibling source that defines a callee with other types), 2 because no definition line was found for the function. They stay in `drafts/` with their `proved` verdicts in the run's JSON; they need their declarations reconciled with the tree (the work of #1179), then a `promote`. Addresses: 0x71004cee70, 0x71004d048c, 0x71009f3bf8, 0x710074a6b8, 0x7100adeaf4, 0x7100addcc8, 0x710094293c, 0x7100d4b8f4, 0x7100dca36c, 0x7100e13abc, 0x7100e2eef8, 0x71001d70b8, 0x7100f5d270, 0x7101053850, 0x7101053968, 0x71011320dc, 0x710054b4b0, 0x71000ee3d8, 0x71000eeae4.
+
+**Histogram of why the rest are not proved** (feeds #1170). Drafts, 264 judged:
+
+| Verdict | Count | Cause |
+|---|---|---|
+| inconclusive | 75 | only a share of the original's instructions ran on the inputs compared (coverage) |
+| inconclusive | 35 | some conditional branches went only one way (coverage) |
+| inconclusive | 23 | a run made more than 4096 accesses: not every way to alias is known |
+| inconclusive | 21 | a register only the bound holds: a call's argument register (v or x) the callee may read |
+| inconclusive | 5 | the IR declares no result and a return register differs (callers may read it, or it is scratch) |
+| inconclusive | 4 | unresolved vtable for UnkCallbackBase |
+| inconclusive | 2 | unresolved `operator*` on UnkMtx |
+| inconclusive | 9 | does not compile (return-type overload) 1; too many aliasing ways 1; unresolved vtables (UnkList, a std function wrapper) 2; unresolved `refl_FindTyped` instantiations 4; a defined-here callee that runs in place where the original calls another 1 |
+| tested | 53 | the emulator test passes, the symbolic proof refuses: GOT slot of a local-static guard with no place in the original 8; a call argument or a store differing in what a load reads or the stores' order 14; an indirect jump 4; loads moved across a store or call 3; branch condition, graph or block shape differs 6; sp or x register differs at a call 2; live-out or loop renaming 4; the renaming walk refusing on unchecked relocations 3; an unmodelled instruction 1; a relocation target unknown 1; the rest single causes |
+| fail | 15 | a differing input: an event before the original's fault 4; a call argument differs (v 4, x 2) 6; memory at the end 4; the result register differs 1 |
+| proved | 22 | |
+
+Reading it: about 133 of 174 inconclusive are coverage (inputs do not reach enough of the code or branches) or aliasing bounds, a fuzzer limit, not a prover refusal; 21 are the call-argument-register rule; the unresolved-symbol group is 12 and fixable by naming the callee. The 53 tested are the largest group a prover extension could convert (GOT slots of local-static guards, store/load ordering).
+
+**permute.py** on the 3 functions first promoted (cheap: 1500 tries each, 103 s in total): 0 matched. 0x7100e03570 came closer (26 to 24 differing instructions) but not to a match; the text is in the ignored `build/permute/`, not committed. permute on the 19 held drafts was skipped: they are not in `src/` yet.
+
+Deferred, not done: the declarations of the 19 held drafts, 0x710028e71c (a shared vector type for `fn_710011f1ec`) and 0x7100241440 (the offset cast and the `UnkRcRef` copy constructor); a permute pass after they land; rerunning the minors once a function's difference kind changes.
+
+**Placeholder argument counts of lifted callees (include/): fn_71000152b8 takes its key, two bone walks promoted (#1202, 2026-12-11).**
+
+Issue #1179 (speed/cost W1.1): correct the placeholder declarations of functions defined only in lifted code where they disagree with the callee on argument count, regrade the drafts that call them, and promote what matches.
+
+**Census, recomputed.** For each draft, I compiled it and resolved every direct call or tail branch to an original address. Of the 2,761 draft files, 1,449 call a function that only `src/lifted/` defines (3,107 distinct call sites). At 132 of those sites (98 files, 73 callees), the declaration's integer or float register count differs from what `tools/abi_facts.py` says the callee reads. The 2026-12-08 figure of 360 was counted another way and its script is not tracked, so the two numbers are not comparable. The method, step by step, so it can be repeated (the script is a one-off and is not tracked):
+
+1. Lifted-only functions: every definition in `src/lifted/*.cpp`, meaning a line starting at the margin that names `fn_<addr>(` and ends in `{`. From these I removed every address that another source of `src/` defines: the `entries` of each `build/check/2.1.0/**/*.o.diff.json` outside `lifted/` whose source still exists.
+2. Each file of `drafts/INDEX.csv` compiled with `buildcfg.cxx_command`. 35 do not build and are left out.
+3. For each function of each object: each `CALL26`/`JUMP26` relocation to a symbol, resolved by the `targets` resolver of `check.diff_with_targets` (falling back to the `fn_<addr>` in the symbol). Kept when the address is lifted-only, once per caller and symbol.
+4. Declared registers: `forwarded_args.declared()` on the demangled symbol (`this` takes x0; an integer, pointer or reference takes one x register; a float or double one v register). Callee: `abi_facts.AbiFacts(Original("2.1.0")).facts(addr)`, `.ints` and `.floats`, computed lazily as the command line does (not from the cached pickle). A site counts when either count differs.
+5. What the original caller writes at the site, for the table below: in the caller (the draft's address), for each `bl` or `b` to the callee, the argument registers that `Insn.may_defs` writes. The walk goes back through the block, stops at a call or a block start, and excludes registers read again before the call. This is `AbiFacts.evidence` restricted to one caller and one call.
+
+**Most of these declarations are right.** For each of the 132 sites I also read what the original caller writes, in the block before the call, into argument registers the callee does not read:
+
+| Original call site | Sites | Callees |
+|---|---|---|
+| The declaration passes a register the callee ignores, and the original caller sets it just before the call (an argument the callee does not use, often `this`) | 96 | 50 |
+| The declaration passes a register the callee ignores, and the original does not set it in that block (it still holds an entry value or an earlier result, so no instruction either way) | 19 | 10 |
+| The callee reads a register the declaration lacks, and the original does not set it in that block (passed on untouched) | 16 | 12 |
+| Both of the first and third | 1 | 1 |
+| The callee reads a register the declaration lacks, and the original sets it | 0 | 0 |
+
+The callee's reads (`abi_facts`' `args`) alone are not the measure of a declaration. The measure is the callers' writes taken together (`AbiFacts.evidence`), or the callee's read of a value the caller still holds. At 0x7100005c98 and 0x710014a934, for example, the caller passes its own `key` on to `fn_71000152b8` without writing x1. Trimming the 96 to the callee's reads would make the drafts drop loads the original has. No site among the 132 has a short declaration that costs an instruction the original executes. Reusable: when a declaration's count is in doubt, compare it with the callers' writes (and the values they pass on untouched), not with the callee's reads alone.
+
+**Declarations changed** (all in `include/`, none in generated code):
+- `fn_71000152b8` takes `(void* pose, u64 bone)` and is declared in `include/game/UnkTU23.h`. Before, it was declared locally in `src/game/CAIAimAction/fn_7100b8fb48.cpp` with two parameters and in two drafts with one. In those drafts the second register still holds the function's own `key` argument at the call, so passing `key` costs nothing and says what the original passes.
+- `fn_7100195304` moves from `src/game/CCutscene.cpp` to `include/game/UnkTU212.h`, unchanged (`UnkNamedNode* (UnkNamedNode*, u32)`).
+- `fn_710014a92c` and `fn_710014a934` take `(UnkBoneFilter_ovb0126*, u64 key)` and are declared in a new `include/game/UnkTU143.h`. `src/game/animtree/CBoneFilterNode/CBoneFilterNode_Bones_ovb0126.cpp` had declared them with `const char*` and read the value through an offset cast at +0x30 of the string entry. That offset holds the CRC-64 key (`StringPoolEntry::Key()`, which the file now calls), so the offset cast is gone. Its code is unchanged and it still matches.
+
+**Promoted, matching** (`drafts.py promote --write`; `check.py` gives both `O`):
+- 0x7100005c98, `src/base/animation/CAnimationSkeletonTransformer/CAnimationSkeletonTransformer_VisitBone_l005c98.cpp`
+- 0x710014a934, `src/game/UnkTU143/UnkTU143_Recurse_l14a934.cpp`
+
+Both already matched as drafts but were held on declarations: the one-parameter `fn_71000152b8`, their own views of `fn_7100195304`, and (for 0x710014a934) its type against CBoneFilterNode's declaration. Their bone nodes are now `UnkNamedNode` (0x98 bytes; the child count is `children.count` at +0x78), and the child's key is `name.data->Key()`.
+
+**Shared layouts (from review).** All three use these:
+- The keyed node map and its lookup are in a header of their own, `include/game/UnkNamedNodeMap.h`: `UnkNamedNodeMap` with `End`, `Find` and `Get` (by key, and by `CStrId`), and `UnkNamedNodeMapOwner`, which holds the map at +0x80. They are used from `src/game/CCutscene.cpp` (its map and its former `UnkNamedTreeOwner3`) and from both promoted files. A `u32` loop index matches in all three.
+  - CCutscene's two functions compile to the same digest as before, so the `proved` verdict of the minor 0x7101065450 stays current.
+  - CCutscene's `UnkKeyOf` offset cast is gone: `Get(const CStrId&)` calls `StringPoolEntry::Key()`.
+- The 0x38-byte object built by `fn_7100014d94` and destroyed by `fn_7100014e88` is `UnkSkeletonTransformerMember_b49a1`. It moved unchanged from `CAnimationSkeletonTransformer_Ctor_b49.cpp` to `include/base/animation/UnkSkeletonTransformerMember_b49a1.h`.
+- The transformer's layout (`UnkSkeletonTransformer_b49a1` and its two bases) moved to `include/base/animation/UnkSkeletonTransformer_b49a1.h`, with the word at +0x18 typed as the skeleton (`UnkNamedNodeMapOwner*`, initialised to `nullptr`). The constructor, copy and assignment still match, and 0x7100005c98 now takes `UnkSkeletonTransformer_b49a1*`.
+- 0x710014a934 holds the member at +0x38. It keeps its own view of the bone filter, because `src/game_s1/fn_710014a86c.cpp`'s `UnkArrayHolder_710014a86c` (the same class, as its destructor sees it) types +0x8 as an integer, and its base is shared with four other classes of that file. Unifying them is a layout batch of its own.
+- Left: `src/game/UnkTU2661/UnkTU2661_PayloadName_l065a10.cpp` has a fourth copy of the map (`UnkNamedNodeMap_l065a10`). The review named three, and this one can move to the header in the same way later.
+
+**Drafts edited without changing the call count in a way that matters:** the two unit-2563 drafts (0x7100e40c3c, 0x7100e43acc) now call `fn_7100914230()` through `include/game/CLogicShapeComponent.h` instead of local declarations with one argument or an `UnkNoArg`. The callee reads nothing and the original sets nothing. 0x7100e43acc uses `UnkCentralUnitList`/`UnkCentralUnitEntry`, which have the same layout as its own types had. In 0x7100e40c3c, dropping the argument from `fn_7100a23208` made the grade worse (218 to 224 differing instructions), so that call keeps `self`. With only the `fn_7100914230` change the grade goes from 218 to 214.
+
+**Regrade** (`drafts.py grade --write`) of 128 drafts: the 98 files above, every draft that includes a changed header, and the edited ones.
+- Regraded to `match`: 0 new. The two promoted drafts were `match` before and now match in `src/`.
+- Regraded to registers-or-order: 0.
+- Did not move: 126. One of these improved within its kind: 0x7100e40c3c, operations, 218 to 214. 0x71010d0fc8's row was stale: it went from control flow 72.2% to operations 86.7%, and none of this change reaches it.
+
+**Not fixed, and why:**
+- `fn_71001d09a8`, `fn_710117ab48`, `fn_71009c5a24`, `fn_710019964c`: matched `src/` callers declare fewer parameters than the callee reads and leave the extra register unloaded. Some drafts declare the longer form. A full signature needs an `UnkNoArg` decision at each matched caller, which is beyond an argument-count fix. Their drafts are far from matching.
+- `fn_710051db44`: its header has two parameters, the callee reads none, and draft 0x710051575c passes one. Bytes are the same either way. The draft would need an argument of its own to forward, and nothing says it has one.
+- No placeholder involved lives only in generated code.
+
+No `REGRESSION`, `DUPLICATE` or `RELOC` line. The hand-written unchecked relocations stay at the ceiling (4,494).
+
+**Remove PreToolUse hook from settings.json (#1204, 2026-12-11).**
+
+**Name the command forms that stopped unattended agents (#1203, 2026-12-11).**
+
+The owner reported frequent approval prompts on 2026-12-11. The coordinator replayed every Bash and PowerShell command of its session and its three subagents through `tools/hooks/bash_guard.py`'s `decide()`. That found eight distinct prompts. The guard was right to ask in every case; the agents had drifted into forms the guard does not read:
+
+| Form | Seen in |
+|---|---|
+| `powershell -Command "..."` from Bash | coordinator (2) |
+| a variable as the interpreter inside a `for` loop over gate commands | #1179 worker |
+| `<( )` inside an `until` poll of a background output file | #1179 worker |
+| `awk` | #1179 worker, #1202 reviewer |
+| `cat > script.py <<'EOF'`: the guard reads each body line as a command line, so `sys.argv[1] = ...` asks | #1202 reviewer (2) |
+| a `for` loop running `cmd //c "rmdir ..."` | #1202 reviewer |
+
+What changed:
+
+- **Worker skill:** `.claude/skills/dread-worker-setup/SKILL.md` gains one table row for these forms, with what to type instead: the Write tool, one literal command per step or a script file, a background command's completion notification, and the PowerShell tool.
+- **Agent definitions:** the trap lists in `.claude/agents/adversarial-reviewer.md`, `family-reader.md` and `lean-worker.md` name the same forms. The reviewer started with the old three-trap list and still hit three of these.
+
+Nothing about the guard changes.
+
+Reusable: to find which commands prompted, replay the transcript's `tool_use` commands through `bash_guard.decide(command, cwd, shell)`. An approved ask leaves no trace in the transcript, so grepping for the guard's reason text finds nothing.
 
 **Sampled read of reflection-declared, seed 1440376189672940446: 0 of 20 failed (#1200, 2026-12-10).**
 

@@ -642,6 +642,17 @@ python tools/branch_proof.py check                                    # the tabl
 python tools/branch_proof.py --version 2.1.0 check [--write]          # and every row proved again
 ```
 
+### `tools/changed_paths.py`
+
+The changed paths and tree contents the workflows decide from, listed without quoting or ignored submodules.
+
+```sh
+python tools/changed_paths.py list --range BASE...HEAD --out FILE   # BASE..HEAD: the two trees as they are
+python tools/changed_paths.py match --list FILE REGEX [--invert]    # grep -E: prints the matches, exit 1 if none
+python tools/changed_paths.py count --list FILE                     # the number of paths
+python tools/changed_paths.py inputs --rev HEAD REGEX               # the hash of the matching tracked entries
+```
+
 ### `tools/ref_check.py`
 
 Wrong addresses in functions that do not match: what a function refers to, against the original.
