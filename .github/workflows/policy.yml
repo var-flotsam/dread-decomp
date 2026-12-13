@@ -65,10 +65,10 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/fakematch.py --ratchet --base "origin/$BASE_REF"
-      # Source debt (#1169, R2-13; the coordinator's proposal for the owner, 2026-12-13: "cannot grow, per base"):
+      # Source debt (#1169, R2-13), a report and not a gate until the owner decides (docs/reference.md, "Source debt"):
       # placeholder type definitions (`Unk...`), address-named files (fn_<addr>) and address-named directories in
-      # src/ and include/, each a whole-tree total, may not grow against the merge base; a move or rename passes.
-      # The counts go to the job summary (tools/source_debt.py).
+      # src/, include/ and drafts/, each a whole-tree total against the merge base, generated sources apart, and the
+      # change per function newly done. It exits 0; the counts go to the job summary (tools/source_debt.py).
       - name: Source debt (vs base branch)
         if: github.event_name == 'pull_request'
         env:

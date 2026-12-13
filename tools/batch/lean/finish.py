@@ -776,7 +776,7 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
         ("one_definition --base", [py, t("one_definition"), "--base", b],
          summary_gate(r"^one definition --base: ", "RAISED")),
-        ("source_debt", [py, t("source_debt"), "--base", b], summary_gate(r"^PASS source debt", "GREW")),
+        ("source_debt", [py, t("source_debt"), "--base", b], summary_gate(r"^REPORT source debt")),
         ("family_read", [py, t("family_read"), "check", "--base", b], summary_gate(r"^data/family_reads\.csv: ok")),
         ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
