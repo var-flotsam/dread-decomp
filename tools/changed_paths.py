@@ -14,11 +14,16 @@ run it with the runner's python3).
   python tools/changed_paths.py count --list FILE                     # the number of paths
   python tools/changed_paths.py inputs --rev HEAD REGEX               # the hash of the matching tracked entries
 
+Exit status: 0, `match` found a path (or the command succeeded); 1, `match` found none; 2, any error (the
+workflows fail the step on 2, so a broken helper never reads as "nothing changed"). A name with a newline always
+matches, in either sense (Python's `$` also matches before a final newline).
+
 `list` writes the paths NUL-terminated. `BASE...HEAD` is the diff from the merge base (what `git diff` does with
 three dots), `BASE..HEAD` from BASE itself. A rename lists its old path too. `inputs` hashes `<mode> <type>
-<object>\\t<path>` lines of the tracked paths REGEX matches (a blob, or a submodule's commit), the form
-`git ls-tree -r` prints for paths with no special character, so the hash of a tree without a quoted path is what
-the workflow computed before this tool existed.
+<object>\\t<path>` lines of the tracked paths REGEX matches (a blob, or a submodule's commit), the path quoted as
+`git ls-tree -r` quotes it (core.quotePath=true), so a name cannot forge a line. The hash of a tree is what the
+workflow computed before this tool existed, except that a path with a character git quotes (non-ASCII, a control
+character, `"` or a backslash) now counts when it matches REGEX: it used to be hidden behind its opening quote.
 """
 
 from __future__ import annotations
@@ -57,10 +62,41 @@ def tree_lines(cwd: Path, rev: str) -> list[tuple[str, str]]:
     return entries
 
 
+C_ESCAPES = {7: "a", 8: "b", 9: "t", 10: "n", 11: "v", 12: "f", 13: "r", 34: '"', 92: "\\"}
+
+
+def quote_path(path: str) -> str:
+    """The path as `git ls-tree` prints it under core.quotePath=true (git's quote_c_style): in double quotes with C
+    escapes (and octal for the rest) when a byte is a control character, `"`, `\\` or >= 0x80, else unchanged. So a
+    line of the hash input never contains a newline of a name, and a name cannot forge another line."""
+    raw = path.encode("utf-8", "surrogateescape")
+    if not any(b < 0x20 or b >= 0x7F or b in (34, 92) for b in raw):
+        return path
+    out = []
+    for b in raw:
+        if b in C_ESCAPES:
+            out.append("\\" + C_ESCAPES[b])
+        elif b < 0x20 or b >= 0x7F:
+            out.append(f"\\{b:03o}")
+        else:
+            out.append(chr(b))
+    return '"' + "".join(out) + '"'
+
+
+def hits(path: str, rx: re.Pattern, invert: bool = False) -> bool:
+    """Whether `path` is a match of `rx` (grep -E's search, `invert`: grep -v). A name with a newline is always a
+    hit, in either sense, so that it is never skipped: Python's `$` also matches before a final newline, which
+    grep never sees in a line."""
+    return "\n" in path or bool(rx.search(path)) != invert
+
+
 def inputs_hash(cwd: Path, rev: str, pattern: str) -> str:
+    """sha256 of the tracked entries `pattern` matches, one `<mode> <type> <object>`, tab, quoted path, newline
+    each: what `git ls-tree -r <rev>` prints for them (quoted names included), without a name's own bytes able
+    to forge a line."""
     rx = re.compile(pattern)
-    text = "".join(f"{meta}\t{path}\n" for meta, path in tree_lines(cwd, rev) if rx.search(path))
-    return hashlib.sha256(text.encode("utf-8", "surrogateescape")).hexdigest()
+    text = "".join(f"{meta}\t{quote_path(path)}\n" for meta, path in tree_lines(cwd, rev) if hits(path, rx))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def read_list(path: Path) -> list[str]:
@@ -88,7 +124,15 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("inputs")
     p.add_argument("--rev", default="HEAD")
     p.add_argument("pattern")
-    args = ap.parse_args(argv)
+    args = ap.parse_args(argv)   # a usage error exits 2 as well
+    try:
+        return run(args)
+    except Exception as e:   # any failure is 2, never the 1 of "no match": the workflows fail the step on it
+        print(f"changed_paths: {args.cmd}: {type(e).__name__}: {e}", file=sys.stderr)
+        return 2
+
+
+def run(args: argparse.Namespace) -> int:
     cwd = Path.cwd()
     if args.cmd == "list":
         paths = changed(cwd, args.range)
@@ -96,10 +140,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "match":
         rx = re.compile(args.pattern)
-        hits = [x for x in read_list(args.list) if bool(rx.search(x)) != args.invert]
-        for x in hits:
-            emit(x)
-        return 0 if hits else 1
+        found = [x for x in read_list(args.list) if hits(x, rx, args.invert)]
+        for x in found:
+            emit(quote_path(x))
+        return 0 if found else 1
     if args.cmd == "count":
         print(len(read_list(args.list)))
         return 0

@@ -159,15 +159,20 @@ class PushFilter(unittest.TestCase):
         self.assertRegex(self.script, r'elif \[ "\$EVENT" = push \]; then\n\s*echo .*\n\s*echo "paths=true"')
 
     def run_filter(self, repo: Path, **env) -> dict[str, str]:
+        return self.run_step(self.script, repo, **env)[1]
+
+    def run_step(self, script_text: str, repo: Path, check: bool = True, **env) -> tuple[int, dict[str, str]]:
+        """A workflow step's script under `bash -e` in `repo`, as the runner runs it: (exit status, the
+        GITHUB_OUTPUT lines)."""
         out = repo.parent / "output.txt"
         out.write_text("", encoding="utf-8")
         wf = text("check-local.yml")
         full = {**os.environ, "GITHUB_OUTPUT": str(out), "RUNNER_TEMP": str(repo.parent),
                 "DECOMP_PATHS": decomp_paths(wf), "ABI_PATHS": decomp_paths(wf, "ABI_PATHS"),
-                "FNLIST_PATHS": decomp_paths(wf, "FNLIST_PATHS"), "PR_BASE": "", "PR_HEAD": "", "BEFORE": "",
-                "AFTER": "", **env}
-        script = repo.parent / "diff.sh"
-        script.write_text(self.script, encoding="utf-8", newline="\n")
+                "FNLIST_PATHS": decomp_paths(wf, "FNLIST_PATHS"), "EQUIV_TOOLS": decomp_paths(wf, "EQUIV_TOOLS"),
+                "PR_BASE": "", "PR_HEAD": "", "BEFORE": "", "AFTER": "", **env}
+        script = repo.parent / "step.sh"
+        script.write_text(script_text, encoding="utf-8", newline="\n")
         # the workflow's checkout has tools/; the made-up repository gets the helper and the module it imports
         (repo / "tools").mkdir(exist_ok=True)
         for name in ("changed_paths.py", "equiv_audit.py"):
@@ -178,8 +183,11 @@ class PushFilter(unittest.TestCase):
         (shim / "python3").write_text(f'#!/bin/sh\nexec "{Path(sys.executable).as_posix()}" "$@"\n',
                                       encoding="utf-8", newline="\n")
         full["PATH"] = shim.as_posix() + os.pathsep + full["PATH"]
-        subprocess.run([self.bash, "-e", script.as_posix()], cwd=repo, env=full, check=True, capture_output=True)
-        return dict(ln.split("=", 1) for ln in out.read_text(encoding="utf-8").splitlines() if "=" in ln)
+        r = subprocess.run([self.bash, "-e", script.as_posix()], cwd=repo, env=full, capture_output=True)
+        if check and r.returncode:
+            raise AssertionError(f"step failed ({r.returncode}): {r.stderr.decode(errors='replace')[-500:]}")
+        return r.returncode, dict(ln.split("=", 1) for ln in out.read_text(encoding="utf-8").splitlines()
+                                  if "=" in ln)
 
     def test_a_push_decides_from_the_tree(self):
         if not self.bash:
@@ -254,6 +262,137 @@ class PushFilter(unittest.TestCase):
             self.assertEqual(got["paths"], "true")
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=unicode_head, PR_HEAD=bump)
             self.assertEqual(got["paths"], "true")
+
+    # main's pipeline before tools/changed_paths.py, as its workflow text had it
+    OLD_INPUTS = r"""git ls-tree -r HEAD | awk -F '\t' '$2 ~ ENVIRON["DECOMP_PATHS"]' | sha256sum | cut -c1-64"""
+
+    def repo_with(self, tmp: str, files: dict[str, str], odd: tuple[str, ...] = ()):
+        """A repository (the made-up kind of run_step) with `files` committed, then `odd` names (a quote, a
+        backslash, a tab, a newline: not creatable as files on Windows) added to the index of a second commit;
+        returns (repo, git, first commit, second commit)."""
+        repo = Path(tmp) / "repo"
+        repo.mkdir()
+
+        def git(*args):
+            return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                                   "-c", "core.autocrlf=false", *args], cwd=repo, check=True,
+                                  capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        git("init", "-q")
+        for rel, body in files.items():
+            (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            (repo / rel).write_text(body, encoding="utf-8", newline="\n")
+        git("add", "-A")
+        git("commit", "-qm", "one")
+        first = git("rev-parse", "HEAD")
+        if odd:
+            blob = git("rev-parse", "HEAD:" + next(iter(files)))
+            for name in odd:
+                git("-c", "core.protectNTFS=false", "update-index", "--add", "--cacheinfo", f"100644,{blob},{name}")
+            git("commit", "-qm", "two")
+        return repo, git, first, git("rev-parse", "HEAD")
+
+    def test_an_empty_list_for_a_pull_request_runs_everything(self):
+        if not self.bash:
+            self.skipTest("no bash")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, _, first, _ = self.repo_with(tmp, {"docs/a.md": "a\n"})
+            got = self.run_filter(repo, EVENT="pull_request", PR_BASE=first, PR_HEAD=first)
+            self.assertEqual(got, {"paths": "true", "abi": "true", "fnlist": "true"})
+
+    def test_a_failing_helper_fails_the_step_never_a_skip(self):
+        if not self.bash:
+            self.skipTest("no bash")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, _, first, _ = self.repo_with(tmp, {"docs/a.md": "a\n"})
+            # a range git cannot read
+            rc, got = self.run_step(self.script, repo, check=False, EVENT="pull_request", PR_BASE="f" * 40,
+                                    PR_HEAD=first)
+            self.assertNotEqual(rc, 0)
+            self.assertEqual(got, {})
+
+    def test_a_pattern_that_fails_is_an_error_not_a_skip(self):
+        if not self.bash:
+            self.skipTest("no bash")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, git, first, _ = self.repo_with(tmp, {"docs/a.md": "a\n"})
+            (repo / "docs" / "a.md").write_text("b\n", encoding="utf-8")
+            git("commit", "-qam", "documents only")
+            head = git("rev-parse", "HEAD")
+            rc, got = self.run_step(self.script, repo, check=False, EVENT="pull_request", PR_BASE=first,
+                                    PR_HEAD=head)
+            self.assertEqual((rc, got["paths"]), (0, "false"))
+            for key in ("DECOMP_PATHS", "ABI_PATHS", "FNLIST_PATHS"):
+                with self.subTest(key=key):
+                    rc, got = self.run_step(self.script, repo, check=False, EVENT="pull_request", PR_BASE=first,
+                                            PR_HEAD=head, **{key: "("})
+                    self.assertNotEqual(rc, 0)
+
+    def test_the_docs_only_step_of_the_compile_workflow(self):
+        if not self.bash:
+            self.skipTest("no bash")
+        script = step_run(text("build.yml"), "- id: diff")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, git, first, _ = self.repo_with(tmp, {"docs/a.md": "a\n", "README.md": "r\n"})
+
+            def commit(files: dict[str, str]) -> str:
+                for rel, body in files.items():
+                    (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+                    (repo / rel).write_text(body, encoding="utf-8", newline="\n")
+                git("add", "-A")
+                git("commit", "-qm", "c")
+                return git("rev-parse", "HEAD")
+
+            def docs_only(base: str, head: str, **env) -> tuple[int, str | None]:
+                rc, got = self.run_step(script, repo, check=False, BASE=base, HEAD=head, **env)
+                return rc, got.get("docs_only")
+            docs = commit({"docs/b.md": "b\n", "docs/Ünk.md": "u\n"})
+            self.assertEqual(docs_only(first, docs), (0, "true"))
+            source = commit({"src/game/Ünk.cpp": "int u;\n"})
+            self.assertEqual(docs_only(docs, source), (0, "false"))
+            self.assertEqual(docs_only(first, source), (0, "false"))
+            self.assertEqual(docs_only(source, source), (0, "false"))   # nothing listed: compile anyway
+            # a submodule bump `ignore = all` hides from git diff
+            git("config", "-f", ".gitmodules", "submodule.lib/sub.path", "lib/sub")
+            git("config", "-f", ".gitmodules", "submodule.lib/sub.url", "./sub")
+            git("config", "-f", ".gitmodules", "submodule.lib/sub.ignore", "all")
+            git("add", ".gitmodules")
+            git("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},lib/sub")
+            git("commit", "-qm", "sub")
+            sub1 = git("rev-parse", "HEAD")
+            git("update-index", "--cacheinfo", f"160000,{'2' * 40},lib/sub")
+            git("commit", "-qm", "bump")
+            self.assertEqual(docs_only(sub1, git("rev-parse", "HEAD")), (0, "false"))
+            # a git failure fails the step, so the compile job still runs (it is skipped only on "true")
+            rc, out = docs_only("f" * 40, source)
+            self.assertNotEqual(rc, 0)
+            self.assertIsNone(out)
+
+    def test_the_inputs_step_hashes_what_the_old_pipeline_did(self):
+        if not self.bash:
+            self.skipTest("no bash")
+        script = step_run(text("check-local.yml"), "- id: inputs")
+        with tempfile.TemporaryDirectory() as tmp:
+            # names git quotes, all outside the watched paths, and plain ones inside
+            repo, git, _, head = self.repo_with(
+                tmp, {"src/a.cpp": "int a;\n", "include/a.h": "int a;\n", "docs/a.md": "a\n", "docs/Ünk.md": "u\n",
+                      "tools/check.py": "#\n"},
+                odd=('docs/q"uote.md', "docs/back\\slash.md", "docs/t\tab.md"))   # (a newline name always counts: not here)
+            rc, got = self.run_step(script, repo)
+            old = subprocess.run([self.bash, "-c", self.OLD_INPUTS], cwd=repo, capture_output=True, text=True,
+                                 env={**os.environ, "DECOMP_PATHS": decomp_paths(text("check-local.yml"))})
+            self.assertEqual(old.returncode, 0, old.stderr)
+            # (the quoted-name docs files are not inputs; the new step and the old one agree on the tree)
+            self.assertRegex(got["hash"], r"^[0-9a-f]{64}$")
+            self.assertEqual(got["hash"], old.stdout.strip())
+            # a watched path git quotes: the old pipeline never saw it, the new step does (the one-time change)
+            (repo / "src" / "Ünk.cpp").write_text("int u;\n", encoding="utf-8")
+            git("add", "src")   # (not -A: run_step put untracked copies of the helper in tools/)
+            git("commit", "-qm", "a watched non-ASCII path")
+            rc, got2 = self.run_step(script, repo)
+            old2 = subprocess.run([self.bash, "-c", self.OLD_INPUTS], cwd=repo, capture_output=True, text=True,
+                                  env={**os.environ, "DECOMP_PATHS": decomp_paths(text("check-local.yml"))})
+            self.assertEqual(old2.stdout.strip(), old.stdout.strip())
+            self.assertNotEqual(got2["hash"], got["hash"])
 
 
 if __name__ == "__main__":

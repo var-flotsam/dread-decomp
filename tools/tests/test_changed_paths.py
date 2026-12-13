@@ -37,6 +37,20 @@ class Repo:
         self.git("commit", "-qm", "c")
         return self.git("rev-parse", "HEAD")
 
+    def entries(self, names: list[str]) -> str:
+        """Commit a tree of exactly these names (any bytes but NUL: they go into the index directly, no files, so
+        a newline or a quote is fine on Windows too), all one blob."""
+        blob = self.path / ".blob"
+        blob.write_text("x\n", encoding="utf-8", newline="\n")
+        oid = self.git("hash-object", "-w", str(blob))
+        blob.unlink()
+        self.git("read-tree", "--empty")
+        for name in names:
+            # (protectNTFS refuses a backslash or a quote in a name, though the tree is never checked out here)
+            self.git("-c", "core.protectNTFS=false", "update-index", "--add", "--cacheinfo", f"100644,{oid},{name}")
+        self.git("commit", "-q", "--allow-empty", "-m", "entries")
+        return self.git("rev-parse", "HEAD")
+
     def submodule(self, sha: str, ignore: bool) -> str:
         if ignore:
             self.git("config", "-f", ".gitmodules", "submodule.lib/sub.path", "lib/sub")
@@ -127,6 +141,59 @@ class ChangedPaths(unittest.TestCase):
         self.repo.git("update-index", "--cacheinfo", f"160000,{'5' * 40},lib/sub")
         self.repo.git("commit", "-qm", "bump")
         self.assertNotEqual(h2, changed_paths.inputs_hash(self.repo.path, "HEAD", DECOMP))
+
+    NAMES = ["src/plain.cpp", "src/game/Ünk.cpp", 'src/q"uote.cpp', "src/back\\slash.cpp", "src/t\tab.cpp",
+             "src/new\nline.cpp", "src/del\x7f.cpp", "src/bell\x07.cpp", "src/sp ace.cpp", "docs/Ünk.md"]
+
+    def test_quote_path_is_git_s_own_quoting(self):
+        self.repo.entries(self.NAMES)
+        quoted = [ln.split("\t", 1)[1] for ln in self.repo.git("ls-tree", "-r", "--full-tree", "HEAD").split("\n")
+                  if "\t" in ln and not ln.startswith(" ")]
+        # (the listing is split on newlines, but the one name with a newline is quoted by git, so each line is one)
+        self.assertEqual(sorted(quoted), sorted(changed_paths.quote_path(n) for n in self.NAMES))
+
+    def test_the_inputs_hash_is_the_text_git_ls_tree_prints_for_the_matching_paths(self):
+        self.repo.entries(self.NAMES)
+        listing = self.repo.git("ls-tree", "-r", "--full-tree", "HEAD").split("\n")
+        want = "".join(f"{ln}\n" for ln in listing if ln.split("\t", 1)[1].startswith(('src/', '"src/')))
+        got = changed_paths.inputs_hash(self.repo.path, "HEAD", r"^src/")
+        self.assertEqual(got, hashlib.sha256(want.encode()).hexdigest())
+
+    def test_a_name_with_a_newline_cannot_forge_a_line(self):
+        # (the unquoted form of the one-name tree reads as the two-name tree, so the two hashed alike)
+        two = self.repo.entries(["src/a.cpp", "src/b.cpp"])
+        meta = self.repo.git("ls-tree", "--full-tree", two, "src/a.cpp").split("\t")[0]
+        h2 = changed_paths.inputs_hash(self.repo.path, two, r"^src/")
+        one = self.repo.entries([f"src/a.cpp\n{meta}\tsrc/b.cpp"])
+        h1 = changed_paths.inputs_hash(self.repo.path, one, r"^src/")
+        self.assertNotEqual(h1, h2)
+        forged = f"{meta}\tsrc/a.cpp\n{meta}\tsrc/b.cpp\n"
+        self.assertEqual(h2, hashlib.sha256(forged.encode()).hexdigest())
+
+    def test_a_name_with_a_newline_is_always_a_hit(self):
+        import re
+        rx = re.compile(r"\.md$")
+        self.assertTrue(changed_paths.hits("docs/a.md", rx))
+        self.assertFalse(changed_paths.hits("docs/a.md", rx, invert=True))
+        # `$` matches before a final newline; the name is a hit either way instead of a silent skip or a false skip
+        self.assertTrue(changed_paths.hits("src/a.cpp\n", re.compile(r"^docs/|\.md$"), invert=True))
+        self.assertTrue(changed_paths.hits("src/a.md\n", re.compile(r"^docs/|\.md$"), invert=True))
+        self.assertTrue(changed_paths.hits("tools/x.py\n", re.compile(r"^tools/x\.py$")))
+
+    def test_an_error_is_exit_2_not_no_match(self):
+        old = os.getcwd()
+        os.chdir(self.repo.path)
+        self.addCleanup(os.chdir, old)
+        self.repo.commit({"docs/a.md": "a\n"})
+        out = Path(self.tmp.name) / "c.txt"
+        out.write_bytes(b"src/a.cpp\0")
+        self.assertEqual(changed_paths.main(["match", "--list", str(out), "^src/"]), 0)
+        self.assertEqual(changed_paths.main(["match", "--list", str(out), "^docs/"]), 1)
+        self.assertEqual(changed_paths.main(["match", "--list", str(out), "("]), 2)           # a bad pattern
+        self.assertEqual(changed_paths.main(["match", "--list", str(out) + "x", "^src/"]), 2)   # no such list
+        self.assertEqual(changed_paths.main(["list", "--range", "nope...HEAD", "--out", str(out)]), 2)
+        self.assertEqual(changed_paths.main(["list", "--range", "HEAD", "--out", str(out)]), 2)
+        self.assertEqual(changed_paths.main(["inputs", "--rev", "nope", "^src/"]), 2)
 
     def test_the_command_line(self):
         a = self.repo.commit({"docs/a.md": "a\n"})

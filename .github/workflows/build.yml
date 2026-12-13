@@ -66,7 +66,11 @@ jobs:
           python3 tools/changed_paths.py list --range "$BASE...$HEAD" --out "$RUNNER_TEMP/changed.txt"
           count=$(python3 tools/changed_paths.py count --list "$RUNNER_TEMP/changed.txt")
           echo "$count files changed; the ones that are not documentation:"
-          if python3 tools/changed_paths.py match --invert --list "$RUNNER_TEMP/changed.txt" '^docs/|\.md$'; then
+          # exit 0: a path that is not documentation; 1: none; 2 (an error) fails the step, so compile runs
+          rc=0
+          python3 tools/changed_paths.py match --invert --list "$RUNNER_TEMP/changed.txt" '^docs/|\.md$' || rc=$?
+          if [ "$rc" -gt 1 ]; then echo "tools/changed_paths.py failed ($rc)"; exit 1; fi
+          if [ "$rc" = 0 ]; then
             echo "docs_only=false" >> "$GITHUB_OUTPUT"
           elif [ "$count" != 0 ]; then
             echo "(none: the compile job is skipped, which counts as passing)"
