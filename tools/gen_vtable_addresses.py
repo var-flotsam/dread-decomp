@@ -13,12 +13,13 @@ reference to the wrong table or one name used for two classes), `shared` (anothe
 same address), `few` (too few source files to rule out one mistaken source), `table` (the address does not look like
 the class's table).
 
-`--check` derives the table again and fails when a class is added, removed, or changes address, slot count or what
-it was checked against (the columns check.py's resolution rests on, vtable_addresses.KEY); a difference in the
-counts alone is listed and does not fail, since every matching function that names a recorded class's table moves
-them (the self-hosted check job, beside tools/gen_vtable_classes.py --check). `--check-form` needs no dump: the
-file is in the form this tool writes, one row per class and per address, each table agreed on by enough files
-(CI's policy job, vtable_addresses.form_problems).
+`--check` is the gate (the self-hosted check job, beside tools/gen_vtable_classes.py --check): it derives the table
+again and fails on any difference from the file, a class added, removed or moved, its slots or what it was checked
+against changed, or its counts alone moved. A matching change that names a recorded class's table moves the counts,
+so, as with gen_vtable_classes.py, the pull request runs --write and commits the file; on failure --check prints
+the file as derived now, so CI's log has it. `--check-form` needs no dump and checks the shape only: the file is in
+the form this tool writes, one row per class and per address, each table agreed on by enough files (CI's policy
+job, vtable_addresses.form_problems); a changed address or count in that form passes it and fails --check.
 
 Usage:
   python tools/gen_vtable_addresses.py --version 2.1.0           # derive and report; writes nothing
@@ -86,22 +87,18 @@ def main(argv: list[str] | None = None) -> int:
     def generated(cls: str) -> int:
         return sum(1 for _a, s, _f in refs[cls] if s.startswith(GENERATED_PREFIXES))
     if args.check:
-        committed = []
-        if vtable_addresses.PATH.exists():
-            with vtable_addresses.PATH.open(encoding="utf-8", newline="") as f:
-                committed = list(csv.DictReader(f))
-        fail, drift = vtable_addresses.stale(committed, found)
-        for line in fail + drift:
+        content = vtable_addresses.PATH.read_text(encoding="utf-8") if vtable_addresses.PATH.exists() else ""
+        problems = vtable_addresses.check_problems(content, found, shown)
+        for line in problems:
             print(line)
-        if fail:
+        if problems:
             # The whole file as derived now, so a run without the dump (CI's log) shows what --write would commit.
             print(f"{shown} as derived now:")
             print(vtable_addresses.text(found), end="")
-            print(f"FAIL {shown} is stale ({len(fail)} classes): run tools/gen_vtable_addresses.py --version "
+            print(f"FAIL {shown} is stale ({len(problems)} differences): run tools/gen_vtable_addresses.py --version "
                   f"{args.version} --write and commit it")
             return 1
-        print(f"{shown}: up to date ({len(found)} classes" + (f"; counts moved for {len(drift)}, not a failure)"
-                                                               if drift else ")"))
+        print(f"{shown}: up to date ({len(found)} classes)")
         return 0
     total = sum(len(v) for v in refs.values())
     agreed = sum(r["references"] for r in found)

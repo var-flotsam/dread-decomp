@@ -205,18 +205,29 @@ class Form(unittest.TestCase):
 
 
 class Stale(unittest.TestCase):
-    """--check (the self-hosted check job): a regeneration that adds, removes or moves a class, or changes what its
-    table was checked against, fails; counts that moved alone do not."""
+    """--check (the self-hosted check job, the gate): a regeneration that differs in any column fails; stale() names
+    a difference in the counts alone apart (the review of #1240: a count-only hand edit must fail)."""
     def committed(self):
         return list(__import__("csv").DictReader(va.text([ROW]).splitlines()))
 
     def test_same_rows_pass(self):
         self.assertEqual(va.stale(self.committed(), [ROW]), ([], []))
 
-    def test_counts_alone_are_listed_not_failed(self):
+    def test_counts_alone_are_named_apart(self):
         fail, drift = va.stale(self.committed(), [dict(ROW, functions=5, files=4, references=9)])
         self.assertEqual(fail, [])
         self.assertEqual(len(drift), 1)
+        for column in ("functions", "files", "references"):
+            self.assertNotEqual(va.stale(self.committed(), [dict(ROW, **{column: 99})]), ([], []), column)
+
+    def test_check_fails_on_any_difference(self):
+        text = va.text([ROW])
+        self.assertEqual(va.check_problems(text, [ROW]), [])
+        for change in ({"functions": 5}, {"files": 4}, {"references": 9}, {"address": "0x7101a1b600"}):
+            self.assertTrue(va.check_problems(text, [dict(ROW, **change)]), change)
+        self.assertTrue(va.check_problems(text.replace("\n", "\r\n"), [ROW]))   # the text itself
+        self.assertTrue(va.check_problems("", [ROW]))                              # no file
+        self.assertTrue(va.check_problems(text, []))
 
     def test_added_removed_or_changed_fails(self):
         b = dict(ROW, **{"class": "B", "address": "0x7101a1b2e0"})

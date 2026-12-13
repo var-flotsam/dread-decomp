@@ -502,7 +502,8 @@ Does every name that is not an address stand for one address of the original?
 
 ```sh
 python tools/name_check.py --version 2.1.0            # the report; exit 0
-python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address
+python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address,
+python tools/name_check.py --version 2.1.0 --write-shared   # rewrite data/shared_statics.csv (lower it)
 ```
 
 ### `tools/name_prefix_check.py`
