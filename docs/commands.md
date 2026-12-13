@@ -705,6 +705,17 @@ python tools/fakematch.py --ratchet --base origin/main   # exit 1 when uncomment
 python tools/fakematch.py --duplicates [--normalize] [--limit N] [--json] [PATH...]
 ```
 
+### `tools/source_debt.py`
+
+Source debt may not grow: placeholder types and address-named files and directories in src/ and include/.
+
+```sh
+python tools/source_debt.py                         # today's counts, by kind, hand-written and generated
+python tools/source_debt.py --list placeholder-types   # each counted item of one kind
+python tools/source_debt.py --base origin/main      # fail when a kind grew against the merge base (CI)
+python tools/source_debt.py --base origin/main --head HEAD --summary "$GITHUB_STEP_SUMMARY"
+```
+
 ### `tools/sample_review.py`
 
 The week's sample of newly decompiled hand-written functions, for a person or an independent session to read.

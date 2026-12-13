@@ -65,6 +65,16 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/fakematch.py --ratchet --base "origin/$BASE_REF"
+      # Source debt (#1169, R2-13; the coordinator's proposal for the owner, 2026-12-13: "cannot grow, per base"):
+      # placeholder type definitions (`Unk...`), address-named files (fn_<addr>) and address-named directories in
+      # src/ and include/, each a whole-tree total, may not grow against the merge base; a move or rename passes.
+      # On a push the counts go to the job summary only (tools/source_debt.py).
+      - name: Source debt (vs base branch)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then base="--base=origin/$BASE_REF"; else base=""; fi
+          python tools/source_debt.py --summary "$GITHUB_STEP_SUMMARY" $base
       # No matched function lost (owner, 2026-11-16, approved during the rule freeze after #482 reached main):
       # every function that is O in data/functions/ on the base branch must still be O in the merge this
       # pull request makes. check.py compares a branch with itself, so a branch committed from a stale tree
