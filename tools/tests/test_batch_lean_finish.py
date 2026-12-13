@@ -76,6 +76,7 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "fnlist_check": (0, "counted (not L): 1 functions, 100 bytes at the merge base\n"
                         "data/functions/ agrees with the dump\n"),
     "gen_vtable_classes": (0, "data/vtable_classes.csv: up to date (10 tables)\n"),
+    "unflippable": (0, "8 rows, 0 problems\n"),
     "abi_facts": (0, "9 functions, 2 indirect targets; answers 9; 0 differ from the whole-graph fixed point, 0 of "
                      "them answered\n"),
     "equiv_audit": (0, "equiv_audit: 2 claim rows added or changed, and 0 whose digest format alone changed, empty "
