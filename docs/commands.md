@@ -631,6 +631,16 @@ python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-ni
 python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
 ```
 
+### `tools/unflippable.py`
+
+Branch outcomes of the original that no input can take: data/unflippable_branches.csv (survey, add, check).
+
+```sh
+python tools/unflippable.py --version 2.1.0 prove 0x71005571e0 [--all]
+python tools/unflippable.py --version 2.1.0 add 0x71005571e0 0x7100557408 not-taken
+python tools/unflippable.py --version 2.1.0 --check
+```
+
 ### `tools/changed_paths.py`
 
 The changed paths and tree contents the workflows decide from, listed without quoting or ignored submodules.

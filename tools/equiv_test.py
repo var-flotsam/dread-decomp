@@ -111,7 +111,12 @@ across a load through another pointer, passed the rules before):
                      cut there is traced again up to WHOLE_TRACE when every input agreed, and the alias inputs
                      of its whole trace are run and compared too: longer_trace()), every such way tried (at most
                      ALIAS_LIMIT) and one alias round compared. Without that the verdict is
-                     `inconclusive`, never `pass`.
+                     `inconclusive`, never `pass`. Since 2026-12-13 (owner, 2026-12-12: one branch at a time,
+                     never by pattern) a branch outcome no input can take counts as covered when
+                     data/unflippable_branches.csv records it and its proof holds on the original's code, proved
+                     again here (tools/dread/unflippable.py), and the instructions only such outcomes lead to need
+                     not run (unflippable_exemption); a pass that rests on them notes "unflippable <key>" at the
+                     start of its detail, and tools/unflippable.py --check fails the note when the rows change.
 
 What a tested pass still assumes (RULES 5, after the reviews of #830 and #838): a callee changes only memory
 outside the stack, its own arguments' stack objects and stack objects whose address escaped before it (not the
@@ -365,6 +370,13 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            verdict is reached exactly as before; only a coverage `inconclusive` can change, and only by more inputs
 #            compared, never by a rule relaxed. The proved rows whose cross-check was inconclusive are worth judging
 #            again once: a cross-check may now pass, or find a contradiction.)
+#            (Not raised, 2026-12-13, the owner's rule of 2026-12-12: a branch outcome no input can take counts as
+#            covered when data/unflippable_branches.csv records it with a proof that holds on the original
+#            (unflippable_exemption(), coverage_verdict). It changes only coverage_verdict, and only for a function
+#            with a proved row: no other function's runs, inputs, comparisons or verdict change. No row of
+#            data/equivalence.csv had one when the table began, so every row stays current; a verdict judged later
+#            that rests on rows notes their key, and tools/unflippable.py --check fails it when they change. A
+#            `fail` is never turned into a pass by it: it only drops a coverage requirement no input could meet.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
@@ -4351,14 +4363,32 @@ def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=
         covered |= mo.visited
         outcomes |= mo.outcomes
     covered = {x for x in covered if a <= x < a + len(code)}
-    if len(covered) * 4 < len(code):
+    # The outcomes data/unflippable_branches.csv proves no input can take, and the instructions only they lead to
+    # (unflippable_exemption: empty for a function with no proved row, so that every other function is judged
+    # exactly as before)
+    ex = unflippable_exemption(code, a)
+    if len(covered | ex.instructions) * 4 < len(code):
         return "inconclusive", f"only {100 * len(covered) * 4 // len(code)}% of the original's instructions ran " \
                                "on inputs that were compared"
     branches = conditional_branches(code, a)
-    left = one_way(branches, outcomes)
+    left = one_way([b for b in branches if b not in ex.instructions], outcomes | ex.outcomes)
     if left:
         return "inconclusive", f"{len(left)} of {len(branches)} conditional branches went only one way"
+    if ex and (len(covered) * 4 < len(code) or one_way(branches, outcomes)):
+        UNFLIPPABLE_USED[a] = ex.key   # (the pass rests on the rows: noted in the verdict's detail, main())
     return "pass", detail
+
+
+UNFLIPPABLE_USED: dict[int, str] = {}   # address -> the key of the rows a pass of coverage_verdict rested on
+
+
+def unflippable_exemption(code: bytes, a: int):
+    """The branch outcomes and instructions of the original function at `a` (its bytes: `code`) that coverage need
+    not show: the rows of data/unflippable_branches.csv for it whose digest is this code's and whose proof holds on
+    it, proved here again (tools/dread/unflippable.py; owner, 2026-12-12: one branch at a time, never by pattern),
+    and the instructions only those outcomes lead to. Empty for a function with no such row."""
+    from dread import unflippable
+    return unflippable.exempt(a, code)
 
 
 # --- the rounds that find what V2 found (2026-12-01) ---------------------------------------------------
@@ -5218,6 +5248,7 @@ def main() -> int:
         for n, (a, obj, text, row) in enumerate(jobs, 1):
             append_verdict(starts, {**row, "proof": row["_proof"]})   # (a supervised worker: what a limit stops)
             pcode_emu.RELAXED.clear()
+            UNFLIPPABLE_USED.pop(a, None)
             if row["_proof"]:   # (the cross-check, bounded: cross_check())
                 v, d, crosscheck = cross_checked(row["kind"], row["_proof"],
                                                  lambda: judge(ctx, oracle, obj, a, text, args.budget),
@@ -5261,6 +5292,14 @@ def main() -> int:
                         + (f"{told} inputs found for its mutants; " if told else "") \
                         + (f"{same} mutants the compiler shows equivalent ({EQUIVALENT[a][0]}); " if same else "") + d
             row = {k: x for k, x in row.items() if not k.startswith("_")}
+            used = UNFLIPPABLE_USED.pop(a, None)
+            if used and v in (PROVED, TESTED, BEHAVES):
+                # (a pass whose coverage rests on rows of data/unflippable_branches.csv says so, at the start of its
+                # detail where short() keeps it, with the rows' key: tools/unflippable.py --check fails it when the
+                # function's proved rows are no longer those; "unflippable" in --json)
+                row["unflippable"] = used
+                note = f"unflippable {used}"
+                d = d.replace(": ", f": {note}; ", 1) if v == PROVED else f"{note}; {d}"
             if relaxed:
                 # (a verdict that rests on rule D or H says so: in the detail, at its start where short() keeps it
                 # for data/equivalence.csv, after the proof's name for a proved one, and as "relaxed" in --json)

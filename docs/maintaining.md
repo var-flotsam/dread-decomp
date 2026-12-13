@@ -519,6 +519,49 @@ and sets the two anew, or judges every row again (`--rejudge --only ... --json X
 X.json`). `--write-from` and `--resume` take only entries of today's rules, with a `proved` entry's proof and
 cross-check outcome, and never the output of `--prove-only` (`evidence_ok()`).
 
+## Branch outcomes no input can take
+
+The emulator test passes a function only when every instruction of the original ran and every conditional branch
+of it went both ways (`equiv_test.coverage_verdict`). Some outcomes cannot happen on any input: a field loaded again
+and tested for null again with nothing between that could change it, a value compared with a constant that an
+earlier compare already ruled out. A draft with one can never pass. The owner's rule (2026-12-12, `docs/reference.md`,
+"Decisions made"): such an outcome counts as covered only with a recorded proof that it cannot happen, one branch at
+a time, never by pattern. The record is `data/unflippable_branches.csv`, one row per outcome: the function's
+address, the branch's address in the original (coverage is measured on the original, so a row does not depend on
+anyone's draft), the outcome that never happens (`taken` or `not taken`), the forms of argument the proof used
+(`value`, `bit`, `flags`, `contradiction`) and a digest of the original's code for the function.
+
+**The proof** (`tools/dread/unflippable.py`, whose docstring has the rules and what they assume) follows every path
+to the branch backwards from it and runs each path's suffix forward on terms, as `tools/dread/symbolic.py` runs a
+block: what the branches on the suffix decided about a value, a bit or a compare's flags, with nothing in between
+that could change it (a store that may reach the bytes, a call, a barrier), decides the branch. A few more facts
+come from the instructions themselves: a `mov` of a constant, a register compared with itself, a value stored and
+read back whole from the same address, and a pointer that a completed load or store already used (the emulator
+maps nothing below `pcode_emu.NULL_PAGE`, so the run would have ended there had it been null). It refuses an
+indirect jump, a function that forms an address in its own body, a path that reaches the function's entry or a
+block with no way in undecided, a loop past 32 blocks, and more than 512 path suffixes. Nothing is trusted: every
+reader proves each row again on the original's code (`equiv_test.unflippable_exemption`), and a row whose digest
+is not that code's, whose proof fails, or whose argument is not the proof's counts for nothing. Instructions that
+only the proved outcomes lead to need not run either; an instruction no path from the entry reaches (a landing pad)
+is still required.
+
+**Adding a row.** The verdict's detail gives only a count (the share of instructions that ran, or how many branches
+went one way), not which outcomes are missing. `python tools/unflippable.py --version 2.1.0 prove <function>` lists
+the outcomes of the function the proof shows impossible (`--all` also says why each other one is not); record the
+ones the draft plausibly lacks and judge it again. For each one,
+`python tools/unflippable.py --version 2.1.0 add <function> <branch> taken|not-taken` proves it and writes the row;
+it refuses and writes nothing when the proof fails. Never write a row by hand. `add` takes no lock: two runs at once
+in one checkout can lose a row (never add an unproved one), so run them one at a time. Then judge the draft again
+(`equiv_test.py --any-kind`). A verdict that passes only because of rows notes `unflippable <key>` at the start of
+its detail.
+
+**The check** (`python tools/unflippable.py --version 2.1.0 --check`, the self-hosted check job; it needs the dump):
+every row well formed, not listed twice, its digest the original's code and its proof holding with the argument it
+records; and every row of `data/equivalence.csv` whose detail notes `unflippable <key>` still rests on exactly the
+function's proved rows. Deleting or changing a row a recorded verdict rests on fails it until that verdict is judged
+again. The table and `tools/dread/unflippable.py` are verdict inputs (`DECOMP_PATHS` and `EQUIV_TOOLS`): a pull
+request that changes them takes the sample of unchanged rows a proof-tool change takes.
+
 ## The weekly sampled read
 
 The checks cannot say whether a function reads as source. Once a week, read 20 of the functions that were
