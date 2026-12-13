@@ -139,7 +139,7 @@ env:
   # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
   # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_functions_csv|fnlist_check)\.py$|^tools/ghidra/(pcode|common)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_functions_csv|fnlist_check)\.py$|^tools/ghidra/(pcode|common)\.py$|^\.gitmodules$|^\.gitattributes$|^\.github/workflows/check-local\.yml$
   # Changed paths that also run the result-used check (tools/abi_facts.py --check-result-used, about six minutes):
   # the modules its analysis runs. Its answer depends only on the original, the Ghidra export and these tools, never on
   # src/, so a pull request that matches functions does not pay for it. data/functions/ is left out on purpose (every
@@ -161,9 +161,9 @@ env:
   # (see the header): the proofs, the emulator test and what feeds them, with tools/ghidra/pcode.py and the module it
   # loads, which port_lift.py runs as a subprocess for the P-code of words the cache lacks. tools/tests/
   # test_workflow_triggers.py fails when one of the proof modules is missing. DECOMP_PATHS and EQUIV_TOOLS together
-  # are also the paths a verdict depends on: a full re-judge of an earlier commit of a pull request counts for its
-  # head only when none of them (tools/equiv_audit.py and this file excepted) changed since
-  # (tools/equiv_audit.py, older_head_clean()). One line, as above.
+  # are also the paths a verdict depends on (the head's lists and the base branch's, together): a full re-judge of an
+  # earlier commit of a pull request counts for its head only when none of them changed since, tools/equiv_audit.py
+  # and this file only as the base branch changed them (tools/equiv_audit.py, older_head_clean()). One line, as above.
   EQUIV_TOOLS: >-
     ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/equivalence_kept\.csv$
   FNLIST_PATHS: >-
@@ -446,10 +446,11 @@ jobs:
       # "The nightly re-judge"). The label counts only with a workflow_dispatch run of this workflow that succeeded
       # with its `re-judge verdicts` job succeeding (not skipped), on exactly the pull request's head commit or on an
       # earlier commit of its branch (PR_BRANCH) that is an ancestor of the head with no verdict input changed since
-      # (DECOMP_PATHS and EQUIV_TOOLS, tools/equiv_audit.py and this file excepted; pr-rows fetches the two commits,
-      # since this checkout is the merge commit alone, and prints the paths it compared). pr-rows looks the runs up
-      # with the gh CLI (GH_TOKEN, actions: read above); a push after the label that changes a verdict input fails the
-      # step again until a new full re-judge passes. Then `run` judges them, and the 4 unchanged rows sampled when a proof tool changed;
+      # (DECOMP_PATHS and EQUIV_TOOLS of the head's and the base's copy of this file, PR_BASE; tools/equiv_audit.py and
+      # this file only as the base branch changed them; pr-rows fetches the commits, since this checkout is the merge
+      # commit alone, and prints the paths it compared), and no newer full re-judge of the head's verdict inputs
+      # failed. pr-rows looks the runs up with the gh CLI (GH_TOKEN, actions: read above); a push after the label that
+      # changes a verdict input fails the step again until a new full re-judge passes. Then `run` judges them, and the 4 unchanged rows sampled when a proof tool changed;
       # a fresh verdict worse than the committed one fails the check. The worst case, which must fit the step's
       # timeout: 16 rows, each stopped at 240 s in pass 1 (--budget 40: the cross-check stops at 200 s, before) and
       # 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the marked sources (about 10 minutes).
@@ -468,6 +469,8 @@ jobs:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           # (read by pr-rows as its --branch default: the branch whose dispatch runs of earlier commits count too)
           PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          # (read by pr-rows as its --base-commit default: the base's lists of verdict inputs join the head's)
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
           REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |

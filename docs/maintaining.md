@@ -409,30 +409,44 @@ on by its own repository variable, and a full pass by hand:
   - since 2026-12-13 (the owner's "Build option 2"), an earlier commit R of its branch, when nothing a verdict
     depends on changed between R and the head (`older_head_clean()`): R is an ancestor of the head
     (`git merge-base --is-ancestor`; a commit a force-push dropped never counts), and the diff of the two trees
-    (`git diff --no-renames --name-only R HEAD`, so a merge counts by what it brought in) touches no path matched
-    by the workflow's `DECOMP_PATHS` or `EQUIV_TOOLS` (read from the workflow, not copied), except
-    `tools/equiv_audit.py` and `.github/workflows/check-local.yml` themselves. This is for `gh pr update-branch`
-    (the merge script's update of a branch behind `main`), whose merge makes a new head and used to throw away a
-    7.5-hour run though it brought in no verdict input.
+    (`git diff-tree -r -z --no-renames --ignore-submodules=none R HEAD`: a merge counts by what it brought in, a
+    non-ASCII path is itself, a submodule pointer counts whatever `.gitmodules` says) touches no path matched by
+    `DECOMP_PATHS` or `EQUIV_TOOLS` in the head's copy of the workflow or the base branch's (the union: a pull
+    request cannot narrow the lists it is judged by; either copy unreadable refuses). `tools/equiv_audit.py` and
+    `.github/workflows/check-local.yml` themselves, the comparator, count as inputs too, unless their whole change
+    since R came from the base branch (`from_base()`): their entry at the head is the base's, and their entry at R is
+    the one at the merge base of R and the base. This is for `gh pr update-branch` (the merge script's update of a
+    branch behind `main`), whose merge makes a new head and used to throw away a 7.5-hour run though it brought in
+    no verdict input.
 
-  The runs are looked up by the head commit and by the pull request's head branch (`PR_BRANCH`); the newest that
-  qualifies counts. The check job's checkout is the merge commit alone, so `pr-rows` fetches R and the head (the
-  whole history, if the checkout is shallow) before it compares them. The step prints the run and commit it
-  accepted and every path that changed since, each marked a verdict input, the comparator, or neither. A push after
-  the label that changes a verdict input fails the step again until a full re-judge of a later commit passes. Any
-  doubt refuses: the gh CLI unreachable, a commit that cannot be fetched, a git error, the workflow's lists
-  unreadable. **Why the comparator's two files are not inputs**: the run at R executed R's own copies of them,
-  which the maintainer read before labelling, so a later change to them changes no verdict that run produced; and
-  the step that accepts runs the head's copies whatever the list says, so listing them would guard nothing. Their
-  diff up to the head is read instead (below).
+  The runs are looked up by the head commit and by the pull request's head branch (`PR_BRANCH`), every completed
+  run whatever its conclusion; the newest that qualifies counts, unless a run newer than it failed its
+  `re-judge verdicts` job on the head or on a commit with the head's verdict inputs (`same_inputs()`, comparator
+  aside, whatever the ancestry; when git cannot tell, taken as the same): a full re-judge of these inputs failed
+  after the one that passed, so nothing is accepted. A failure, a timeout or any conclusion other than success,
+  cancelled or skipped is a failed re-judge; a cancelled or skipped one is no evidence either way and neither counts
+  nor refuses; a failure older than the run that passed does not count against it (as on one head before). The
+  check job's checkout is the merge commit alone, so `pr-rows` fetches R, the head and the base (`PR_BASE`; the
+  whole history if the checkout is shallow; no submodules) before it compares them. Its git calls ignore replace
+  refs and quote nothing. The step prints the run and commit it accepted and every path that changed since, each
+  marked a verdict input, a comparator file from the base branch, one not from the base branch, or neither. A push
+  after the label that changes a verdict input, the comparator included unless it came from the base, fails the
+  step again until a full re-judge of a later commit passes. Any doubt refuses: the gh CLI unreachable, a commit
+  that cannot be fetched, a git error, a copy of the lists unreadable.
+  **Why the comparator counts unless it came from the base.** The run at R executed R's own copies of the two files.
+  If the branch changed them, the code that ran is not what the pull request's diff against the base shows: a copy
+  weakened at R (a re-judge job that judges nothing under the same name, say) and restored at the head leaves an
+  empty diff, so nobody would read what ran, and a push after the label that changed only them would be accepted
+  with no new run. When their whole change came from the base, R ran the base's copies of its day, which were
+  reviewed when they merged there, and the head carries the base's copies of today.
   **What the maintainer must still read** before labelling, since the step cannot: the run's log, that pass 1
   judged every claim (its claim count is the table's) and that its `DISAGREES` count is 0 and every
   `not reproduced` row came back in pass 2; and the pull request's diff of `.github/workflows/check-local.yml` and
-  `tools/equiv_audit.py`, because a dispatch run executes the branch's own copies, which could judge less. When the
-  step accepts a run of an earlier commit, also its log: the accepted run's commit is the one that was read, the
-  list of changed paths has no verdict input, and, if a comparator file is on it, its diff since that commit (a
-  change there could accept less). With the label the step still judges a fixed sample of 12 of the changed rows
-  on the head, and merging is the maintainer's call.
+  `tools/equiv_audit.py` at the run's commit, because a dispatch run executes the branch's own copies, which could
+  judge less. **What the coordinator reads before merging** (the step's log exists only after the label): the
+  verdicts step's acceptance line names the run the maintainer read and its commit, and its list of changed paths
+  shows no verdict input and no comparator file not from the base branch. With the label the step still judges a
+  fixed sample of 12 of the changed rows on the head, and merging is the maintainer's call.
 - **Nightly** (`SELF_HOSTED_EQUIV_NIGHTLY` = `true`; job `rejudge`, after the 02:17 UTC check): one part in seven of
   the claim rows, by the sha256 of the address and the day (`equiv_audit.py run --rotate 7`), so every row is
   judged once a week. The owner kept this half off on 2026-12-09.

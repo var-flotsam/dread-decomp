@@ -227,14 +227,21 @@ WORKFLOW_PATH = ROOT / ".github" / "workflows" / WORKFLOW
 # DECOMP_PATHS (what the matching build compiles and reads, check.py and every module it imports, and with it
 # equiv_test.py's whole import closure and the data/ files they name; tools/tests/test_decomp_paths.py and
 # test_equiv_audit.py keep it so) and EQUIV_TOOLS (the proofs, the emulator test and what feeds them, the P-code
-# scripts run as a subprocess included). verdict_inputs() reads both from the workflow.
+# scripts run as a subprocess included). verdict_inputs() reads both from the head's copy of the workflow AND the base
+# branch's (the review of #1228: a pull request cannot narrow the lists it is judged by), and uses their union.
 INPUT_KEYS = ("DECOMP_PATHS", "EQUIV_TOOLS")
-# Of what those match, the two files that decide how a full re-judge is run and compared and whether one is accepted,
-# and decide no verdict: a change to them after the run changes nothing that run computed (it ran its own commit's
-# copies, which the maintainer read before labelling), and the step that accepts it runs the head's copies whatever
-# this list says, so listing them would protect nothing. The maintainer reads their diff up to the head instead
-# (docs/maintaining.md), and older_head_clean() names them in the log when they changed.
+# Of what those match, the two files that decide how a full re-judge is run and compared and whether one is accepted.
+# Each is a verdict input like any other UNLESS its whole change since the run's commit R came from the base branch
+# (from_base()): its entry at the head is the base's, and its entry at R is the one at the merge base of R and the
+# base. That is the update-branch case (main's own copy, reviewed when it merged there, replaces the one main had when
+# R was made). Anything else, a copy weakened at R and restored at the head, or a push after the label that changes
+# only these files, is code nobody reviewed for this run, and needs a new run (the review of #1228).
 COMPARATOR = ("tools/equiv_audit.py", ".github/workflows/check-local.yml")
+# A full re-judge's REJUDGE_JOB conclusions that are no evidence either way: a run cancelled (by hand, or a runner
+# restart) or with `rejudge` not ticked judged nothing to the end. Any other conclusion but `success` (failure,
+# timed_out, startup_failure, ...) is a failed re-judge, and one newer than the accepted run, on the head or on a
+# commit with the same verdict inputs, refuses (over_cap_accepted()).
+NO_EVIDENCE = ("cancelled", "skipped", "neutral", "", None)
 
 
 def workflow_pattern(text: str, key: str) -> str:
@@ -256,37 +263,56 @@ def workflow_pattern(text: str, key: str) -> str:
     raise ValueError(f"no `{key}: >-` in the workflow")
 
 
-def verdict_inputs(text: str | None = None) -> re.Pattern:
-    """The paths a verdict depends on: what any of the workflow's INPUT_KEYS matches (the workflow's text, or the
-    checkout's copy of it). verdict_input_paths() leaves COMPARATOR out."""
-    if text is None:
-        text = WORKFLOW_PATH.read_text(encoding="utf-8")
-    return re.compile("|".join(f"(?:{workflow_pattern(text, k)})" for k in INPUT_KEYS))
+def verdict_inputs(*texts: str) -> re.Pattern:
+    """The paths a verdict depends on: what any of INPUT_KEYS matches in any of `texts` (copies of the workflow: the
+    head's and the base branch's, so the union). verdict_input_paths() leaves COMPARATOR out. Raises ValueError when
+    a copy lacks a list."""
+    if not texts:
+        raise ValueError("no copy of the workflow to read the verdict inputs from")
+    return re.compile("|".join(f"(?:{workflow_pattern(t, k)})" for t in texts for k in INPUT_KEYS))
 
 
 def verdict_input_paths(paths: list[str], inputs: re.Pattern) -> list[str]:
-    """Those of `paths` (repository paths) a verdict depends on: matched by `inputs`, COMPARATOR excepted."""
+    """Those of `paths` (repository paths) a verdict depends on: matched by `inputs`, COMPARATOR excepted (from_base()
+    judges those)."""
     return [p for p in paths if inputs.search(p) and p not in COMPARATOR]
 
 
 def git(cwd: Path, *args: str, timeout: float = 900) -> subprocess.CompletedProcess:
-    """git in `cwd`; a missing git or a timeout raises RuntimeError (the callers fail closed on it)."""
+    """git in `cwd`, independent of the checkout's configuration where an answer could depend on it: replace refs
+    ignored (`--no-replace-objects`: they could graft a history), paths never quoted (`core.quotePath=false`; the
+    callers use -z anyway), pathspecs literal (GIT_LITERAL_PATHSPECS), no pager or prompt. stdout is decoded as
+    UTF-8 (git's own path encoding), never the locale's. A missing git or a timeout raises RuntimeError (the callers
+    fail closed on it)."""
+    env = {**os.environ, "GIT_LITERAL_PATHSPECS": "1", "GIT_PAGER": "cat", "GIT_TERMINAL_PROMPT": "0"}
     try:
-        return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(["git", "--no-replace-objects", "-c", "core.quotePath=false", *args], cwd=cwd, env=env,
+                           capture_output=True, timeout=timeout)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise RuntimeError(f"git {args[0]}: {e}") from e
+    return subprocess.CompletedProcess(r.args, r.returncode, r.stdout.decode("utf-8", "surrogateescape"),
+                                       r.stderr.decode("utf-8", "replace"))
+
+
+def git_ok(cwd: Path, *args: str) -> str:
+    """git's stdout, or RuntimeError when it fails."""
+    r = git(cwd, *args)
+    if r.returncode:
+        raise RuntimeError(f"git {args[0]} failed: {r.stderr.strip()[:200]}")
+    return r.stdout
 
 
 def ensure_commits(cwd: Path, shas: list[str]) -> None:
     """Make `shas` and their whole history present in the checkout at `cwd`, fetching from `origin` when one is
     missing or the checkout is shallow (the check job's checkout is the merge commit alone, fetch-depth 1, so the
-    head and the run's commit are both absent there, and a shallow history could hide an ancestry). Raises
-    RuntimeError when git cannot."""
+    head, the base and the run's commit are all absent there, and a shallow history could hide an ancestry or a
+    merge base). Submodules are never fetched. Raises RuntimeError when git cannot."""
     missing = [s for s in shas if git(cwd, "cat-file", "-e", f"{s}^{{commit}}").returncode]
-    shallow = git(cwd, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
+    shallow = git_ok(cwd, "rev-parse", "--is-shallow-repository").strip() == "true"
     if not missing and not shallow:
         return
-    r = git(cwd, "fetch", "--no-tags", "--quiet", *(["--unshallow"] if shallow else []), "origin", *shas)
+    r = git(cwd, "fetch", "--no-tags", "--no-recurse-submodules", "--quiet", *(["--unshallow"] if shallow else []),
+            "origin", *shas)
     if r.returncode:
         raise RuntimeError(f"git fetch of {', '.join(s[:12] for s in shas)} failed: {r.stderr.strip()[:200]}")
     still = [s for s in shas if git(cwd, "cat-file", "-e", f"{s}^{{commit}}").returncode]
@@ -294,37 +320,92 @@ def ensure_commits(cwd: Path, shas: list[str]) -> None:
         raise RuntimeError(f"not in the checkout after a fetch: {', '.join(s[:12] for s in still)}")
 
 
-def older_head_clean(commit: str, head: str, cwd: Path = ROOT, inputs: re.Pattern | None = None) -> tuple[bool, str]:
+def tree_changes(cwd: Path, a: str, b: str) -> list[str]:
+    """Every path whose entry differs between the trees of commits `a` and `b`, recursively, as git stores it:
+    `git diff-tree` (plumbing: no diff.* configuration), -z (no quoting: a non-ASCII path is itself),
+    --no-renames (a move lists its old path too), --ignore-submodules=none (a submodule pointer counts whatever
+    .gitmodules' `ignore` says), so a merge counts by its content."""
+    out = git_ok(cwd, "diff-tree", "-r", "-z", "--no-renames", "--name-only", "--ignore-submodules=none", a, b)
+    return sorted({p for p in out.split("\0") if p})
+
+
+def tree_entry(cwd: Path, commit: str, path: str) -> str | None:
+    """`path`'s mode and object at `commit` (None when absent); RuntimeError when git fails."""
+    out = git_ok(cwd, "ls-tree", "-z", "--full-tree", commit, "--", path)
+    for rec in out.split("\0"):
+        meta, _, name = rec.partition("\t")
+        if name == path:
+            mode, _, oid = meta.split(" ")
+            return f"{mode} {oid}"
+    return None
+
+
+def workflow_inputs(cwd: Path, *commits: str) -> re.Pattern:
+    """verdict_inputs() of the workflow's copies at `commits` (`git cat-file blob`, no filters); RuntimeError or
+    ValueError when one cannot be read."""
+    rel = WORKFLOW_PATH.relative_to(ROOT).as_posix()
+    return verdict_inputs(*(git_ok(cwd, "cat-file", "blob", f"{c}:{rel}") for c in commits))
+
+
+def from_base(cwd: Path, path: str, commit: str, head: str, base: str) -> bool:
+    """Whether `path`'s whole change between `commit` and `head` came from the base branch: its entry at `head` is
+    its entry at `base`, and its entry at `commit` is its entry at every merge base of `commit` and `base` (so the
+    branch had not changed it either). RuntimeError when git cannot tell."""
+    bases = git_ok(cwd, "merge-base", "--all", commit, base).split()
+    if not bases:
+        raise RuntimeError(f"{commit[:12]} and the base {base[:12]} have no merge base")
+    at_run = tree_entry(cwd, commit, path)
+    return (tree_entry(cwd, head, path) == tree_entry(cwd, base, path)
+            and all(tree_entry(cwd, m, path) == at_run for m in bases))
+
+
+def older_head_clean(commit: str, head: str, base: str, cwd: Path = ROOT) -> tuple[bool, str]:
     """Whether a full re-judge of `commit` stands for `head`, and why: `commit` is an ancestor of `head`
-    (`git merge-base --is-ancestor`: a commit a force-push left out of the head's history never counts) and the tree
-    diff between the two (`git diff --no-renames --name-only`, the two trees, so a merge counts by its content)
-    touches no verdict input (verdict_inputs(), COMPARATOR excepted). Prints the paths it checked. Any doubt (git
-    missing or failing, a commit not fetched, the workflow's lists unreadable) refuses."""
+    (`git merge-base --is-ancestor`: a commit a force-push left out of the head's history never counts), and the
+    tree diff between the two (tree_changes()) touches no verdict input (the union of the head's and `base`'s lists,
+    workflow_inputs()) and no COMPARATOR file whose change did not wholly come from `base` (from_base()). Prints the
+    paths it checked. Any doubt (git missing or failing, a commit not fetched, a copy of the lists unreadable)
+    refuses."""
+    for name, sha in (("run", commit), ("head", head), ("base", base)):
+        if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
+            return False, f"no {name} commit to compare ({sha!r})"
     try:
-        if inputs is None:
-            inputs = verdict_inputs()
-        ensure_commits(cwd, [commit, head])
+        ensure_commits(cwd, [commit, head, base])
         r = git(cwd, "merge-base", "--is-ancestor", commit, head)
         if r.returncode == 1:
             return False, f"{commit[:12]} is not in the history of the head {head[:12]}"
         if r.returncode:
             return False, f"git merge-base failed: {r.stderr.strip()[:200]}"
-        r = git(cwd, "diff", "--no-renames", "--name-only", commit, head)
-        if r.returncode:
-            return False, f"git diff failed: {r.stderr.strip()[:200]}"
+        inputs = workflow_inputs(cwd, head, base)
+        paths = tree_changes(cwd, commit, head)
+        bad = verdict_input_paths(paths, inputs)
+        unreviewed = [p for p in paths if p in COMPARATOR and not from_base(cwd, p, commit, head, base)]
     except (OSError, RuntimeError, ValueError) as e:
         return False, f"cannot compare {commit[:12]} with the head ({e})"
-    paths = sorted(set(r.stdout.split()))
-    bad = verdict_input_paths(paths, inputs)
     print(f"equiv_audit: {len(paths)} paths changed between {commit[:12]} and the head {head[:12]}:")
     for p in paths:
-        mark = ("VERDICT INPUT" if p in bad else "comparator, read its diff" if p in COMPARATOR else
-                "not a verdict input")
+        mark = ("VERDICT INPUT" if p in bad else "COMPARATOR, NOT FROM THE BASE BRANCH" if p in unreviewed else
+                "comparator, from the base branch" if p in COMPARATOR else "not a verdict input")
         print(f"  {p}  ({mark})")
+    bad += unreviewed
     if bad:
         return False, (f"{len(bad)} verdict input(s) changed since {commit[:12]}: " + ", ".join(bad[:10])
                        + (" ..." if len(bad) > 10 else ""))
     return True, f"{len(paths)} paths changed since, none a verdict input"
+
+
+def same_inputs(commit: str, head: str, base: str, cwd: Path = ROOT) -> tuple[bool, str]:
+    """Whether `commit` has the verdict inputs `head` has (no path of the union of lists differs, the COMPARATOR
+    files ignored, whatever the ancestry), for a failed full re-judge of `commit`: on the same inputs it refuses an
+    older success. When git cannot tell, it counts as the same (fail closed)."""
+    try:
+        ensure_commits(cwd, [commit, head, base])
+        bad = verdict_input_paths(tree_changes(cwd, commit, head), workflow_inputs(cwd, head, base))
+    except (OSError, RuntimeError, ValueError) as e:
+        return True, f"cannot compare it with the head ({e}), so taken as the same"
+    if bad:
+        return False, f"{len(bad)} verdict input(s) differ from the head's"
+    return True, "the same verdict inputs as the head"
 
 
 def run_key(r: dict) -> tuple[str, int]:
@@ -336,54 +417,84 @@ def run_key(r: dict) -> tuple[str, int]:
     return str(r.get("createdAt") or ""), n
 
 
-def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None) -> tuple[bool, str]:
+def rejudge_conclusion(r: dict) -> str | None:
+    """The conclusion of a run's REJUDGE_JOB job (None when it has none)."""
+    for j in r.get("jobs") or ():
+        if j.get("name") == REJUDGE_JOB:
+            return j.get("conclusion")
+    return None
+
+
+def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None, same=None) -> tuple[bool, str]:
     """Whether a pull request past the cap may pass, and why (the review of #1163: the label alone is tied to no
-    commit). Only when the label OVER_CAP_LABEL is on it AND `runs` (dispatch_runs()) holds a workflow_dispatch run
-    of WORKFLOW that concluded `success`, whose REJUDGE_JOB job concluded `success` (not skipped: a dispatch without
-    `rejudge` ticked skips it), on either
+    commit). Only when the label OVER_CAP_LABEL is on it AND `runs` (dispatch_runs(): completed runs, any conclusion)
+    holds a workflow_dispatch run of WORKFLOW that concluded `success`, whose REJUDGE_JOB job concluded `success`
+    (not skipped: a dispatch without `rejudge` ticked skips it), on either
       - exactly `head`, the pull request's head commit; or
       - (since 2026-12-13, the owner's "Build option 2") an earlier commit for which `older(commit)` (in pr-rows:
         older_head_clean()) says yes: an ancestor of the head with no verdict input changed since, as when
         `gh pr update-branch` merges a main that brought in none.
-    The newest such run counts. A push that changes a verdict input after the run fails the check again until a
-    full re-judge of a commit after it passes. What the run judged is still the maintainer's to read
-    (docs/maintaining.md)."""
+    The newest such run counts, unless a workflow_dispatch run NEWER than it failed its REJUDGE_JOB (a conclusion
+    outside NO_EVIDENCE) on the head, or on a commit for which `same(commit)` (same_inputs()) says it has the head's
+    verdict inputs: then nothing is accepted (the review of #1228). A failure older than the accepted run does not
+    count against it, as on one head before. With no `same`, a newer failure anywhere but on the head refuses too.
+    A push that changes a verdict input after the run fails the check again until a full re-judge of a commit after
+    it passes. What the run judged is still the maintainer's to read (docs/maintaining.md)."""
     if not labelled:
         return False, f"the pull request has no label {OVER_CAP_LABEL}"
     if not re.fullmatch(r"[0-9a-f]{40}", head or ""):
         return False, f"no head commit to tie the label to ({head!r})"
-    refused = []
+    refused, failed = [], []
     for r in sorted(runs, key=run_key, reverse=True):
-        if r.get("event") != "workflow_dispatch" or r.get("conclusion") != "success":
+        if r.get("event") != "workflow_dispatch":
             continue
-        if not any(j.get("name") == REJUDGE_JOB and j.get("conclusion") == "success" for j in r.get("jobs") or ()):
+        job, sha = rejudge_conclusion(r), r.get("headSha") or ""
+        if job not in NO_EVIDENCE and job != "success":
+            failed.append(r)
             continue
-        sha = r.get("headSha") or ""
+        if job != "success" or r.get("conclusion") != "success":
+            continue
         if sha == head:
-            return True, f"run {r.get('databaseId')} re-judged every claim on {head[:12]} and passed"
-        if older is None or not re.fullmatch(r"[0-9a-f]{40}", sha):
+            why = f"run {r.get('databaseId')} re-judged every claim on {head[:12]} and passed"
+        elif older is not None and re.fullmatch(r"[0-9a-f]{40}", sha):
+            ok, detail = older(sha)
+            if not ok:
+                refused.append(f"run {r.get('databaseId')} on {sha[:12]}: {detail}")
+                continue
+            why = (f"run {r.get('databaseId')} re-judged every claim on {sha[:12]}, an earlier commit of the head "
+                   f"{head[:12]}, and passed; {detail}")
+        else:
             continue
-        ok, why = older(sha)
-        if ok:
-            return True, (f"run {r.get('databaseId')} re-judged every claim on {sha[:12]}, an earlier commit of the "
-                          f"head {head[:12]}, and passed; {why}")
-        refused.append(f"run {r.get('databaseId')} on {sha[:12]}: {why}")
+        for f in failed:
+            fsha = f.get("headSha") or ""
+            if fsha == head:
+                alike, detail = True, "the head itself"
+            elif same is None:
+                alike, detail = True, "its inputs not compared"
+            else:
+                alike, detail = same(fsha)
+            if alike:
+                return False, (f"run {f.get('databaseId')} on {fsha[:12]}, newer than run {r.get('databaseId')}, "
+                               f"concluded {rejudge_conclusion(f)} in {REJUDGE_JOB!r} ({detail}): a full re-judge "
+                               "of these verdict inputs failed after the one that passed")
+        return True, why
     return False, (f"no successful workflow_dispatch run of {WORKFLOW} on {head[:12]}, or on an earlier commit of its "
                    f"history with no verdict input changed since, whose job {REJUDGE_JOB!r} passed (dispatch it with "
                    "`rejudge` ticked on this branch)" + "".join(f"; {x}" for x in refused))
 
 
 def dispatch_runs(repo: str, head: str, branch: str = "") -> list[dict]:
-    """The successful workflow_dispatch runs of WORKFLOW in `repo` on commit `head` and, with `branch`, on that
-    branch (the pull request's head branch: runs of its earlier commits), each with its `jobs`, by the gh CLI
-    (GH_TOKEN with actions: read). Any failure gives none, so over_cap_accepted() refuses."""
+    """The completed workflow_dispatch runs of WORKFLOW in `repo`, of any conclusion (a failed full re-judge counts
+    against an older success: over_cap_accepted()), on commit `head` and, with `branch`, on that branch (the pull
+    request's head branch: runs of its earlier commits), each with its `jobs`, by the gh CLI (GH_TOKEN with
+    actions: read). Any failure gives none, so over_cap_accepted() refuses."""
     def gh(*args: str) -> object:
         out = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
         if out.returncode:
             raise RuntimeError(out.stderr.strip()[:200])
         return json.loads(out.stdout or "null")
-    common = ("--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch", "--status", "success",
-              "--limit", "20", "--json", "databaseId,headSha,headBranch,event,conclusion,createdAt")
+    common = ("--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch", "--status", "completed",
+              "--limit", "50", "--json", "databaseId,headSha,headBranch,event,conclusion,createdAt")
     try:
         found = {}
         for where in (("--commit", head),) + ((("--branch", branch),) if branch else ()):
@@ -583,6 +694,10 @@ def main() -> int:
     p.add_argument("--branch", default=os.environ.get("PR_BRANCH", ""),
                    help="the pull request's head branch, whose dispatch runs of earlier commits count too (default: "
                         "the environment's PR_BRANCH, which the workflow sets)")
+    p.add_argument("--base-commit", default=os.environ.get("PR_BASE", ""),
+                   help="the base branch's commit the pull request is checked against: its copy of the workflow's "
+                        "lists joins the head's, and a comparator file may differ from the run's only as the base "
+                        "changed it (default: the environment's PR_BASE, which the workflow sets)")
     p.add_argument("--out", type=Path, required=True, help="the rows to judge, one per line")
     m = sub.add_parser("compare", help="fresh verdicts against the table")
     m.add_argument("--json", type=Path, nargs="+", required=True, help="equiv_test.py --json files (or .jsonl)")
@@ -640,7 +755,8 @@ def main() -> int:
         if len(rows) > args.cap:
             runs = dispatch_runs(args.repo, args.head, args.branch) if args.over_cap_label and args.repo else []
             ok, why = over_cap_accepted(args.head, args.over_cap_label, runs,
-                                        older=lambda sha: older_head_clean(sha, args.head))
+                                        older=lambda sha: older_head_clean(sha, args.head, args.base_commit),
+                                        same=lambda sha: same_inputs(sha, args.head, args.base_commit))
             if not ok:
                 print(over_cap_message(len(rows), args.cap))
                 print(f"equiv_audit: not accepted: {why}")
