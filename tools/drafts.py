@@ -58,7 +58,8 @@ Usage:
   python tools/drafts.py --version 2.1.0 add FILE.cpp ADDR --from TAG [--note TEXT] [--replace] [--remove]
   python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--write] [--jobs N]
   python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write] [--verdicts JSON ...]
-  (every command that compiles takes --compile-timeout SECONDS before it, default 60: tools/dread/limited.py)
+  (every command that compiles takes --compile-timeout SECONDS and --compile-memory MIB before it, defaults
+  60 s and limited.COMPILE_MEMORY: tools/dread/limited.py)
   python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
   python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
 Needs the dump, but for absorb and build-check; promote needs what tools/equiv_test.py needs for a draft that does not match.
@@ -200,10 +201,13 @@ def functions(src: Path) -> list[dict] | str:
     obj = OUT / "obj" / (re.sub(r"\W+", "_", src.resolve().relative_to(ROOT).as_posix()) + ".o")
     obj.parent.mkdir(parents=True, exist_ok=True)
     timeout = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
+    memory = _state.get("compile_memory", limited.COMPILE_MEMORY)
     try:
-        r = limited.run(_state["buildcfg"].cxx_command(src, obj), timeout, text=True)
+        r = limited.run(_state["buildcfg"].cxx_command(src, obj), timeout, memory, text=True)
     except subprocess.TimeoutExpired:   # the tree is killed; the draft counts as not building
         return limited.timed_out_text(timeout)
+    except limited.MemoryLimitExceeded:  # past the memory limit: the same
+        return limited.memory_text(memory)
     except ValueError as e:             # a `// build-flags:` line naming no flag tools/buildcfg.py knows
         return short(str(e))
     if r.returncode != 0:
@@ -823,10 +827,13 @@ def build_errors(root: Path, files: list[str], jobs: int,
         if deps is not None:
             cmd += ["-MD", "-MF", "-", "-MT", "draft"]  # with -fsyntax-only the list is all stdout has
         timeout = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
+        memory = _state.get("compile_memory", limited.COMPILE_MEMORY)
         try:
-            r = limited.run(cmd, timeout, cwd=root, text=True, encoding="utf-8", errors="replace")
+            r = limited.run(cmd, timeout, memory, cwd=root, text=True, encoding="utf-8", errors="replace")
         except subprocess.TimeoutExpired:
             return rel, limited.timed_out_text(timeout)
+        except limited.MemoryLimitExceeded:
+            return rel, limited.memory_text(memory)
         if r.returncode != 0:
             return rel, first_error(r.stderr, [root, ROOT])
         if deps is not None:
@@ -1011,6 +1018,9 @@ def main() -> int:
     ap.add_argument("--compile-timeout", type=float, default=limited.COMPILE_TIMEOUT,
                     help="seconds one compile may take before its process tree is killed and the draft counts as "
                          f"not building (default {limited.COMPILE_TIMEOUT:g}; tools/dread/limited.py)")
+    ap.add_argument("--compile-memory", type=int, default=limited.COMPILE_MEMORY, metavar="MIB",
+                    help="MiB each process of one compile may take before the draft counts as not building "
+                         f"(default {limited.COMPILE_MEMORY}; 0: no limit; tools/dread/limited.py)")
     sub = ap.add_subparsers(dest="command", required=True)
     a = sub.add_parser("add", help="file a source as the draft of one function")
     a.add_argument("file", type=Path)
@@ -1047,6 +1057,7 @@ def main() -> int:
     c.add_argument("--summary", metavar="FILE", help="append the report as Markdown (CI: $GITHUB_STEP_SUMMARY)")
     args = ap.parse_args()
     _state["compile_timeout"] = args.compile_timeout
+    _state["compile_memory"] = args.compile_memory
     os.chdir(ROOT)
     if args.command in ("absorb", "build-check"):
         sys.path.insert(0, str(ROOT / "tools"))
