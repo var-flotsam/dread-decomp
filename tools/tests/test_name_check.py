@@ -48,9 +48,9 @@ class Inconsistent(unittest.TestCase):
         self.assertEqual(sorted(s for s, _a, _r in failing), ["_ZTV1B", "_ZZ1fvE1s", "_ZZL1hvE1s"])
         self.assertEqual([s for s, _a, _r in reported], ["_ZZ1gvE1s"])
 
-    def test_two_statics_at_one_address_fail_the_other_way(self):
-        # Issue #1173: the rule is two-way. One address of writable data that two different statics or guards point
-        # to is two objects of ours where the original has one; the same symbol from two sources is one name; a
+    def test_two_statics_at_one_address_are_found_the_other_way(self):
+        # Issue #1173: the rule is two-way, the other way reported (SHARED-STATIC). One address of writable data that
+        # two different statics or guards point to is two objects of ours where the original has one; the same symbol from two sources is one name; a
         # read-only address (which a linker may fold) and a name that is not a static do not count.
         uses = {("", "_ZZ1fvE1s"): [(0x7101d00000, "src/a.cpp", 0x7100002000)],
                 ("", "_ZZ1gvE1s"): [(0x7101d00000, "src/b.cpp", 0x7100003000)],
