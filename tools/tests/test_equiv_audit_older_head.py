@@ -4,9 +4,12 @@ together), the comparator's two files changed only as the base branch changed th
 the same inputs failed (the owner, 2026-12-13: "Build option 2"; the review of #1228). The git half runs in a
 temporary repository with no remote; nothing reaches the network."""
 import ast
+import io
 import json
+import os
 import re
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -182,6 +185,58 @@ class OlderHead(unittest.TestCase):
         ok, why = self.clean(self.r, head, base)
         self.assertTrue(ok, why)
 
+    def test_a_merge_base_off_the_base_s_first_parent_chain_is_not_the_base(self):
+        # The second review of #1228: pull requests merge with --merge, so a work-in-progress commit W of a merged
+        # branch (a weak equiv_audit.py, fixed before its merge) is reachable from main though main never had it.
+        g = self.repo.git
+        g("checkout", "-q", "-b", "other", self.first)
+        w = self.repo.commit({"tools/equiv_audit.py": "# weak\n"}, "work in progress")
+        self.repo.commit({"tools/equiv_audit.py": BASE["tools/equiv_audit.py"]}, "fixed before the merge")
+        g("checkout", "-q", "main")
+        g("merge", "-q", "--no-ff", "--no-edit", "other")
+        base = g("rev-parse", "HEAD")
+        g("checkout", "-q", "-b", "attack", w)                       # (starts from W: the weak copy runs at R)
+        r = self.repo.commit({"data/equivalence.csv": "address\n0x1\n"}, "rows")
+        g("merge", "-q", "--no-edit", "main")                        # (update-branch)
+        head = g("rev-parse", "HEAD")
+        self.assertEqual(g("merge-base", "--all", r, base), w)
+        ok, why = self.clean(r, head, base)
+        self.assertFalse(ok)
+        self.assertIn("tools/equiv_audit.py", why)
+        # (without the chain test it would have passed: W's tree is the run's, and the head's copy is main's)
+        self.assertTrue(equiv_audit.from_base(self.repo.path, "tools/equiv_audit.py", r, head, base, {w}))
+
+    def test_a_base_change_merged_from_a_branch_is_from_the_base(self):
+        # The normal update-branch case, main's change landing through a merged pull request (--no-ff).
+        g = self.repo.git
+        g("checkout", "-q", "-b", "fix", self.first)
+        self.repo.commit({"tools/equiv_audit.py": "# wip\n"}, "work in progress")
+        self.repo.commit({"tools/equiv_audit.py": "# reviewed\n"}, "fixed")
+        g("checkout", "-q", "main")
+        g("merge", "-q", "--no-ff", "--no-edit", "fix")
+        base = g("rev-parse", "HEAD")
+        g("checkout", "-q", "pr")
+        g("merge", "-q", "--no-edit", "main")
+        ok, why = self.clean(self.r, g("rev-parse", "HEAD"), base)
+        self.assertTrue(ok, why)
+
+    def test_grafts_cannot_fake_an_ancestry(self):
+        g = self.repo.git
+        g("checkout", "-q", "-b", "side", self.first)
+        side = self.repo.commit({"docs/a.md": "side\n"})
+        g("checkout", "-q", "pr")
+        head = self.repo.commit({"docs/a.md": "head\n"})
+        grafts = self.repo.path / ".git" / "info" / "grafts"
+        grafts.parent.mkdir(parents=True, exist_ok=True)
+        grafts.write_text(f"{head} {side}\n", encoding="ascii", newline="\n")
+        fooled = subprocess.run(["git", "merge-base", "--is-ancestor", side, head], cwd=self.repo.path,
+                                capture_output=True).returncode == 0
+        if not fooled:
+            self.skipTest("this git ignores .git/info/grafts")
+        ok, why = self.clean(side, head)
+        self.assertFalse(ok)
+        self.assertIn("not in the history", why)
+
     def test_the_lists_are_the_union_of_the_head_s_and_the_base_s(self):
         # The head drops src/ from its own DECOMP_PATHS: a src/ change is still a verdict input by the base's list.
         narrowed = WF_TEXT.replace("^(src|include|lib)/|", "^(include|lib)/|", 1)
@@ -331,6 +386,43 @@ class Accepted(unittest.TestCase):
         before = run(self.HEAD, 4, "2026-12-11T00:00:00Z", job="failure", conclusion="failure")
         self.assertTrue(equiv_audit.over_cap_accepted(self.HEAD, True, [passed, before], ok_older, same)[0])
 
+    def test_a_failed_attempt_re_run_and_cancelled_still_refuses(self):
+        # The second review of #1228: run 6 on the head failed in attempt 1; "re-run failed jobs" was cancelled in
+        # attempt 2. Every attempt is evidence: attempt 1's failure refuses the older success at R.
+        ok_older = lambda sha: (True, "clean")                                # noqa: E731
+        same = lambda sha: (True, "same")                                     # noqa: E731
+        passed = dict(run(self.OLD, 5, "2026-12-12T00:00:00Z"), attempt=1, startedAt="2026-12-12T00:00:00Z")
+        first = dict(run(self.HEAD, 6, "2026-12-13T00:00:00Z", job="failure", conclusion="failure"), attempt=1,
+                     startedAt="2026-12-13T00:00:00Z")
+        second = dict(run(self.HEAD, 6, "2026-12-13T00:00:00Z", job="cancelled", conclusion="cancelled"), attempt=2,
+                      startedAt="2026-12-13T09:00:00Z")
+        self.assertTrue(equiv_audit.over_cap_accepted(self.HEAD, True, [passed, second], ok_older, same)[0])
+        ok, why = equiv_audit.over_cap_accepted(self.HEAD, True, [passed, first, second], ok_older, same)
+        self.assertFalse(ok)
+        self.assertIn("run 6 attempt 1", why)
+
+    def test_attempts_are_ordered_by_their_start_not_the_run_s_creation(self):
+        ok_older = lambda sha: (True, "clean")                                # noqa: E731
+        same = lambda sha: (True, "same")                                     # noqa: E731
+        passed = dict(run(self.OLD, 5, "2026-12-12T00:00:00Z"), attempt=1, startedAt="2026-12-12T00:00:00Z")
+        # (run 4 was created before run 5, but its re-run attempt started after it and failed)
+        rerun = dict(run(self.HEAD, 4, "2026-12-11T00:00:00Z", job="failure", conclusion="failure"), attempt=2,
+                     startedAt="2026-12-13T00:00:00Z")
+        ok, why = equiv_audit.over_cap_accepted(self.HEAD, True, [passed, rerun], ok_older, same)
+        self.assertFalse(ok)
+        self.assertIn("run 4 attempt 2", why)
+        rerun["startedAt"] = "2026-12-11T00:00:00Z"                          # (started before: no evidence against)
+        self.assertTrue(equiv_audit.over_cap_accepted(self.HEAD, True, [passed, rerun], ok_older, same)[0])
+
+    def test_a_later_attempt_of_the_accepted_run_failing_refuses(self):
+        ok_older = lambda sha: (True, "clean")                                # noqa: E731
+        passed = dict(run(self.OLD, 5, "2026-12-12T00:00:00Z"), attempt=1, startedAt="2026-12-12T00:00:00Z")
+        again = dict(run(self.OLD, 5, "2026-12-12T00:00:00Z", job="failure", conclusion="failure"), attempt=2,
+                     startedAt="2026-12-13T00:00:00Z")
+        ok, why = equiv_audit.over_cap_accepted(self.HEAD, True, [passed, again], ok_older, lambda s: (False, ""))
+        self.assertFalse(ok)
+        self.assertIn("a later attempt of the same run", why)
+
     def test_pr_rows_takes_the_branch_and_base_from_the_environment_and_prints_the_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
@@ -358,7 +450,7 @@ class Accepted(unittest.TestCase):
             said = " ".join(str(c[0][0]) for c in out.call_args_list if c[0])
             self.assertEqual(rc, 0)
             self.assertEqual(seen, {"repo": "o/r", "head": self.HEAD, "branch": "claude/x", "base": self.OLDER})
-            self.assertIn(f"run 5 re-judged every claim on {self.OLD[:12]}", said)
+            self.assertIn(f"run 5 attempt 1 re-judged every claim on {self.OLD[:12]}", said)
             self.assertEqual(len(equiv_audit.read_addresses([f"@{t / 'out.txt'}"])), equiv_audit.CAP)
 
 
@@ -370,9 +462,11 @@ class DispatchRuns(unittest.TestCase):
             calls.append(cmd)
             if cmd[1:3] == ["run", "list"]:
                 ident = 1 if "--commit" in cmd else 2
-                out = [{"databaseId": 1, "headSha": "a"}] + ([{"databaseId": ident, "headSha": "b"}])
+                out = [{"databaseId": 1, "headSha": "a", "attempt": 1}] + (
+                    [{"databaseId": ident, "headSha": "b", "attempt": 1}])
             else:
-                out = {"jobs": [{"name": equiv_audit.REJUDGE_JOB, "conclusion": "success"}]}
+                out = {"attempt": 1, "conclusion": "success", "startedAt": "t",
+                       "jobs": [{"name": equiv_audit.REJUDGE_JOB, "conclusion": "success"}]}
             return subprocess.CompletedProcess(cmd, 0, json.dumps(out), "")
         with mock.patch("subprocess.run", gh):
             got = equiv_audit.dispatch_runs("o/r", "a" * 40, "claude/x")
@@ -383,6 +477,30 @@ class DispatchRuns(unittest.TestCase):
         self.assertTrue(all(c[c.index("--event") + 1] == "workflow_dispatch" for c in lists))
         self.assertTrue(all(c[c.index("--status") + 1] == "completed" for c in lists))   # (failures too)
 
+    def test_every_attempt_is_read_with_its_own_jobs(self):
+        # A run on its second attempt: attempt 1 failed the re-judge, attempt 2 (re-run failed jobs) was cancelled.
+        views = {"1": {"attempt": 1, "conclusion": "failure", "startedAt": "2026-12-13T00:00:00Z",
+                       "jobs": [{"name": equiv_audit.REJUDGE_JOB, "conclusion": "failure"}]},
+                 "2": {"attempt": 2, "conclusion": "cancelled", "startedAt": "2026-12-13T09:00:00Z",
+                       "jobs": [{"name": equiv_audit.REJUDGE_JOB, "conclusion": "cancelled"}]}}
+
+        def gh(cmd, **kw):
+            if cmd[1:3] == ["run", "list"]:
+                out = [{"databaseId": 6, "headSha": "a" * 40, "event": "workflow_dispatch", "attempt": 2,
+                        "conclusion": "cancelled", "createdAt": "2026-12-13T00:00:00Z"}]
+            else:
+                out = views[cmd[cmd.index("--attempt") + 1]]
+            return subprocess.CompletedProcess(cmd, 0, json.dumps(out), "")
+        with mock.patch("subprocess.run", gh):
+            got = equiv_audit.dispatch_runs("o/r", "a" * 40)
+        self.assertEqual([(r["attempt"], r["conclusion"], equiv_audit.rejudge_conclusion(r), r["startedAt"])
+                          for r in sorted(got, key=equiv_audit.run_key)],
+                         [(1, "failure", "failure", "2026-12-13T00:00:00Z"),
+                          (2, "cancelled", "cancelled", "2026-12-13T09:00:00Z")])
+        views["2"]["attempt"] = 1                                           # (gh answered another attempt)
+        with mock.patch("subprocess.run", gh), mock.patch("builtins.print"):
+            self.assertEqual(equiv_audit.dispatch_runs("o/r", "a" * 40), [])
+
     def test_gh_unreachable_gives_none(self):
         def gh(cmd, **kw):
             if "--branch" in cmd:
@@ -392,6 +510,29 @@ class DispatchRuns(unittest.TestCase):
             self.assertEqual(equiv_audit.dispatch_runs("o/r", "a" * 40, "claude/x"), [])
         with mock.patch("subprocess.run", side_effect=OSError("no gh")), mock.patch("builtins.print"):
             self.assertEqual(equiv_audit.dispatch_runs("o/r", "a" * 40, "claude/x"), [])
+
+
+class Output(unittest.TestCase):
+    """The runner's PowerShell gives Python a cp1252 stdout: a non-ASCII path must print, not raise."""
+
+    def test_a_non_ascii_path_prints_escaped_on_a_cp1252_stream(self):
+        strict = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        with self.assertRaises(UnicodeEncodeError):
+            print("  docs/あ.md  (not a verdict input)", file=strict, flush=True)
+        raw = io.BytesIO()
+        out = io.TextIOWrapper(raw, encoding="cp1252")
+        equiv_audit.safe_output(out)
+        print("  docs/あ.md  (not a verdict input)", file=out, flush=True)
+        self.assertIn(b"docs/\\u3042.md", raw.getvalue())
+
+    def test_the_command_reconfigures_its_streams_at_entry(self):
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252"}
+        done = subprocess.run([sys.executable, str(ROOT / "tools" / "equiv_audit.py"), "あ"], env=env,
+                              capture_output=True, cwd=ROOT)
+        err = done.stderr.decode("cp1252", "replace")
+        self.assertEqual(done.returncode, 2, err)                          # (argparse's refusal, not a traceback)
+        self.assertNotIn("UnicodeEncodeError", err)
+        self.assertIn("\\u3042", err)
 
 
 def subprocess_scripts(modules: set[Path]) -> set[Path]:

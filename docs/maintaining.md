@@ -414,21 +414,27 @@ on by its own repository variable, and a full pass by hand:
     `DECOMP_PATHS` or `EQUIV_TOOLS` in the head's copy of the workflow or the base branch's (the union: a pull
     request cannot narrow the lists it is judged by; either copy unreadable refuses). `tools/equiv_audit.py` and
     `.github/workflows/check-local.yml` themselves, the comparator, count as inputs too, unless their whole change
-    since R came from the base branch (`from_base()`): their entry at the head is the base's, and their entry at R is
-    the one at the merge base of R and the base. This is for `gh pr update-branch` (the merge script's update of a
-    branch behind `main`), whose merge makes a new head and used to throw away a 7.5-hour run though it brought in
-    no verdict input.
+    since R came from the base branch (`from_base()`): their entry at the head is the base's, every merge base of R
+    and the base lies on the base's first-parent chain (`git rev-list --first-parent`: a state of the base branch
+    itself, not a side commit of a branch merged into it), and their entry at R is the one at that merge base. A
+    branch stacked on another unmerged branch fails this and needs a run on its head. This is for
+    `gh pr update-branch` (the merge script's update of a branch behind `main`), whose merge makes a new head and
+    used to throw away a 7.5-hour run though it brought in no verdict input.
 
   The runs are looked up by the head commit and by the pull request's head branch (`PR_BRANCH`), every completed
-  run whatever its conclusion; the newest that qualifies counts, unless a run newer than it failed its
-  `re-judge verdicts` job on the head or on a commit with the head's verdict inputs (`same_inputs()`, comparator
-  aside, whatever the ancestry; when git cannot tell, taken as the same): a full re-judge of these inputs failed
-  after the one that passed, so nothing is accepted. A failure, a timeout or any conclusion other than success,
-  cancelled or skipped is a failed re-judge; a cancelled or skipped one is no evidence either way and neither counts
-  nor refuses; a failure older than the run that passed does not count against it (as on one head before). The
-  check job's checkout is the merge commit alone, so `pr-rows` fetches R, the head and the base (`PR_BASE`; the
-  whole history if the checkout is shallow; no submodules) before it compares them. Its git calls ignore replace
-  refs and quote nothing. The step prints the run and commit it accepted and every path that changed since, each
+  run whatever its conclusion, and every attempt of each (`gh run view --attempt N`: a re-run is another attempt
+  of the same run, and without `--attempt` gh shows only the latest), ordered by when the attempt started. The
+  newest attempt that qualifies counts, unless an attempt that started after it failed its `re-judge verdicts` job
+  on the head or on a commit with the head's verdict inputs (`same_inputs()`, comparator aside, whatever the
+  ancestry; when git cannot tell, taken as the same), or a later attempt of the same run failed: a full re-judge
+  of these inputs failed after the one that passed, so nothing is accepted. A job that concluded anything but
+  success, cancelled, skipped or neutral (a failure, a timeout) is a failed re-judge; a cancelled or skipped job is
+  no evidence either way and neither counts nor refuses, and so is an attempt with no such job at all (a run that
+  failed to start, `startup_failure`, has no jobs); a failure older than the attempt that passed does not count
+  against it (as on one head before). The check job's checkout is the merge commit alone, so `pr-rows` fetches R,
+  the head and the base (`PR_BASE`; the whole history if the checkout is shallow; no submodules) before it compares
+  them. Its git calls ignore replace refs and grafts and quote nothing, and it prints a character its output
+  encoding lacks as an escape. The step prints the run and commit it accepted and every path that changed since, each
   marked a verdict input, a comparator file from the base branch, one not from the base branch, or neither. A push
   after the label that changes a verdict input, the comparator included unless it came from the base, fails the
   step again until a full re-judge of a later commit passes. Any doubt refuses: the gh CLI unreachable, a commit
@@ -437,8 +443,14 @@ on by its own repository variable, and a full pass by hand:
   If the branch changed them, the code that ran is not what the pull request's diff against the base shows: a copy
   weakened at R (a re-judge job that judges nothing under the same name, say) and restored at the head leaves an
   empty diff, so nobody would read what ran, and a push after the label that changed only them would be accepted
-  with no new run. When their whole change came from the base, R ran the base's copies of its day, which were
-  reviewed when they merged there, and the head carries the base's copies of today.
+  with no new run. When their whole change came from the base, R ran the copies of a state of the base branch (a
+  commit on its first-parent chain, each the merge of a reviewed pull request or a direct commit), and the head
+  carries the base's copies of today. A merge base off that chain (a work-in-progress commit of a merged pull
+  request, reachable from the base through its merge though the base never had its tree) is not such a state.
+  **By design**: a run at R uses the base's older copies of the comparator when the branch is behind, which the
+  run's own log and the maintainer's read cover; and a pull request into a base other than `main` is judged by that
+  base's copies of the comparator (and its lists), not `main`'s, so its acceptance holds for that base only and
+  reaches `main` only through the base's own pull request, checked on its own.
   **What the maintainer must still read** before labelling, since the step cannot: the run's log, that pass 1
   judged every claim (its claim count is the table's) and that its `DISAGREES` count is 0 and every
   `not reproduced` row came back in pass 2; and the pull request's diff of `.github/workflows/check-local.yml` and

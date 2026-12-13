@@ -237,10 +237,11 @@ INPUT_KEYS = ("DECOMP_PATHS", "EQUIV_TOOLS")
 # R was made). Anything else, a copy weakened at R and restored at the head, or a push after the label that changes
 # only these files, is code nobody reviewed for this run, and needs a new run (the review of #1228).
 COMPARATOR = ("tools/equiv_audit.py", ".github/workflows/check-local.yml")
-# A full re-judge's REJUDGE_JOB conclusions that are no evidence either way: a run cancelled (by hand, or a runner
-# restart) or with `rejudge` not ticked judged nothing to the end. Any other conclusion but `success` (failure,
-# timed_out, startup_failure, ...) is a failed re-judge, and one newer than the accepted run, on the head or on a
-# commit with the same verdict inputs, refuses (over_cap_accepted()).
+# A full re-judge's REJUDGE_JOB conclusions that are no evidence either way: a job cancelled (by hand, or a runner
+# restart) or skipped (`rejudge` not ticked) judged nothing to the end, and an attempt with no such job at all (None:
+# a run that failed to start, startup_failure, has no jobs) judged nothing either. Any other job conclusion than
+# `success` (failure, timed_out, ...) is a failed re-judge, and one in an attempt newer than the accepted one, on the
+# head or on a commit with the same verdict inputs, refuses (over_cap_accepted()).
 NO_EVIDENCE = ("cancelled", "skipped", "neutral", "", None)
 
 
@@ -278,13 +279,19 @@ def verdict_input_paths(paths: list[str], inputs: re.Pattern) -> list[str]:
     return [p for p in paths if inputs.search(p) and p not in COMPARATOR]
 
 
+# A graft file that can never exist (a path under this regular file): git() points GIT_GRAFT_FILE at it, so
+# .git/info/grafts, which --no-replace-objects does not disable, cannot rewrite a history either.
+NO_GRAFTS = Path(__file__).resolve() / "no-grafts"
+
+
 def git(cwd: Path, *args: str, timeout: float = 900) -> subprocess.CompletedProcess:
     """git in `cwd`, independent of the checkout's configuration where an answer could depend on it: replace refs
-    ignored (`--no-replace-objects`: they could graft a history), paths never quoted (`core.quotePath=false`; the
-    callers use -z anyway), pathspecs literal (GIT_LITERAL_PATHSPECS), no pager or prompt. stdout is decoded as
-    UTF-8 (git's own path encoding), never the locale's. A missing git or a timeout raises RuntimeError (the callers
-    fail closed on it)."""
-    env = {**os.environ, "GIT_LITERAL_PATHSPECS": "1", "GIT_PAGER": "cat", "GIT_TERMINAL_PROMPT": "0"}
+    and grafts ignored (`--no-replace-objects`, GIT_GRAFT_FILE at NO_GRAFTS: either could fake an ancestry or a merge
+    base), paths never quoted (`core.quotePath=false`; the callers use -z anyway), pathspecs literal
+    (GIT_LITERAL_PATHSPECS), no pager or prompt. stdout is decoded as UTF-8 (git's own path encoding), never the
+    locale's. A missing git or a timeout raises RuntimeError (the callers fail closed on it)."""
+    env = {**os.environ, "GIT_LITERAL_PATHSPECS": "1", "GIT_PAGER": "cat", "GIT_TERMINAL_PROMPT": "0",
+           "GIT_GRAFT_FILE": str(NO_GRAFTS)}
     try:
         r = subprocess.run(["git", "--no-replace-objects", "-c", "core.quotePath=false", *args], cwd=cwd, env=env,
                            capture_output=True, timeout=timeout)
@@ -347,13 +354,26 @@ def workflow_inputs(cwd: Path, *commits: str) -> re.Pattern:
     return verdict_inputs(*(git_ok(cwd, "cat-file", "blob", f"{c}:{rel}") for c in commits))
 
 
-def from_base(cwd: Path, path: str, commit: str, head: str, base: str) -> bool:
+def first_parents(cwd: Path, base: str) -> set[str]:
+    """The commits of `base`'s first-parent chain: the base branch's own states (each a merge of a reviewed pull
+    request, or a direct commit), not the side commits of the branches merged into it."""
+    return set(git_ok(cwd, "rev-list", "--first-parent", base).split())
+
+
+def from_base(cwd: Path, path: str, commit: str, head: str, base: str, chain: set[str] | None = None) -> bool:
     """Whether `path`'s whole change between `commit` and `head` came from the base branch: its entry at `head` is
-    its entry at `base`, and its entry at `commit` is its entry at every merge base of `commit` and `base` (so the
-    branch had not changed it either). RuntimeError when git cannot tell."""
+    its entry at `base`, every merge base of `commit` and `base` lies on `base`'s first-parent chain (`chain`, from
+    first_parents(); so it was a state of the base branch itself: pull requests merge with --merge, so a work in
+    progress commit of a merged branch is reachable from the base though the base never had its tree; the second
+    review of #1228), and `path`'s entry at `commit` is its entry at every such merge base (so the branch had not
+    changed it either). A branch stacked on another unmerged branch fails this. RuntimeError when git cannot tell."""
     bases = git_ok(cwd, "merge-base", "--all", commit, base).split()
     if not bases:
         raise RuntimeError(f"{commit[:12]} and the base {base[:12]} have no merge base")
+    if chain is None:
+        chain = first_parents(cwd, base)
+    if any(m not in chain for m in bases):
+        return False
     at_run = tree_entry(cwd, commit, path)
     return (tree_entry(cwd, head, path) == tree_entry(cwd, base, path)
             and all(tree_entry(cwd, m, path) == at_run for m in bases))
@@ -379,7 +399,9 @@ def older_head_clean(commit: str, head: str, base: str, cwd: Path = ROOT) -> tup
         inputs = workflow_inputs(cwd, head, base)
         paths = tree_changes(cwd, commit, head)
         bad = verdict_input_paths(paths, inputs)
-        unreviewed = [p for p in paths if p in COMPARATOR and not from_base(cwd, p, commit, head, base)]
+        touched = [p for p in paths if p in COMPARATOR]
+        chain = first_parents(cwd, base) if touched else set()
+        unreviewed = [p for p in touched if not from_base(cwd, p, commit, head, base, chain)]
     except (OSError, RuntimeError, ValueError) as e:
         return False, f"cannot compare {commit[:12]} with the head ({e})"
     print(f"equiv_audit: {len(paths)} paths changed between {commit[:12]} and the head {head[:12]}:")
@@ -408,13 +430,14 @@ def same_inputs(commit: str, head: str, base: str, cwd: Path = ROOT) -> tuple[bo
     return True, "the same verdict inputs as the head"
 
 
-def run_key(r: dict) -> tuple[str, int]:
-    """Newest first, by when the run was created, then by its id."""
+def run_key(r: dict) -> tuple[str, int, int]:
+    """The order of attempts: by when the attempt started (`startedAt`; a re-run keeps the run's `createdAt`, which
+    stands in only when no start is known), then by the run's id and the attempt's number."""
     try:
-        n = int(r.get("databaseId") or 0)
+        n, k = int(r.get("databaseId") or 0), int(r.get("attempt") or 1)
     except (TypeError, ValueError):
-        n = 0
-    return str(r.get("createdAt") or ""), n
+        n, k = 0, 1
+    return str(r.get("startedAt") or r.get("createdAt") or ""), n, k
 
 
 def rejudge_conclusion(r: dict) -> str | None:
@@ -434,49 +457,64 @@ def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None, s
       - (since 2026-12-13, the owner's "Build option 2") an earlier commit for which `older(commit)` (in pr-rows:
         older_head_clean()) says yes: an ancestor of the head with no verdict input changed since, as when
         `gh pr update-branch` merges a main that brought in none.
-    The newest such run counts, unless a workflow_dispatch run NEWER than it failed its REJUDGE_JOB (a conclusion
-    outside NO_EVIDENCE) on the head, or on a commit for which `same(commit)` (same_inputs()) says it has the head's
-    verdict inputs: then nothing is accepted (the review of #1228). A failure older than the accepted run does not
-    count against it, as on one head before. With no `same`, a newer failure anywhere but on the head refuses too.
-    A push that changes a verdict input after the run fails the check again until a full re-judge of a commit after
-    it passes. What the run judged is still the maintainer's to read (docs/maintaining.md)."""
+    Each element of `runs` is one ATTEMPT of a run (dispatch_runs(): a re-run is another attempt of the same run, and
+    `gh run view` without --attempt shows only the latest, so a failed attempt re-run and then cancelled would read as
+    cancelled; the second review of #1228), ordered by the attempt's start (`startedAt`; a re-run does not change the
+    run's `createdAt`). The newest such attempt counts, unless an attempt that started after it failed its
+    REJUDGE_JOB (a job conclusion outside NO_EVIDENCE) on the head, or on a commit for which `same(commit)`
+    (same_inputs()) says it has the head's verdict inputs, or a later attempt of the same run failed: then nothing is
+    accepted (the review of #1228). A failure older than the accepted attempt does not count against it, as on one
+    head before. With no `same`, a newer failure anywhere but on the head refuses too. A push that changes a verdict
+    input after the run fails the check again until a full re-judge of a commit after it passes. What the run judged
+    is still the maintainer's to read (docs/maintaining.md)."""
     if not labelled:
         return False, f"the pull request has no label {OVER_CAP_LABEL}"
     if not re.fullmatch(r"[0-9a-f]{40}", head or ""):
         return False, f"no head commit to tie the label to ({head!r})"
+
+    def failed_rejudge(r: dict) -> bool:
+        job = rejudge_conclusion(r)
+        return job not in NO_EVIDENCE and job != "success"
+
+    def name(r: dict) -> str:
+        return f"run {r.get('databaseId')} attempt {r.get('attempt') or 1}"
     refused, failed = [], []
     for r in sorted(runs, key=run_key, reverse=True):
         if r.get("event") != "workflow_dispatch":
             continue
-        job, sha = rejudge_conclusion(r), r.get("headSha") or ""
-        if job not in NO_EVIDENCE and job != "success":
+        sha = r.get("headSha") or ""
+        if failed_rejudge(r):
             failed.append(r)
             continue
-        if job != "success" or r.get("conclusion") != "success":
+        if rejudge_conclusion(r) != "success" or r.get("conclusion") != "success":
             continue
         if sha == head:
-            why = f"run {r.get('databaseId')} re-judged every claim on {head[:12]} and passed"
+            why = f"{name(r)} re-judged every claim on {head[:12]} and passed"
         elif older is not None and re.fullmatch(r"[0-9a-f]{40}", sha):
             ok, detail = older(sha)
             if not ok:
-                refused.append(f"run {r.get('databaseId')} on {sha[:12]}: {detail}")
+                refused.append(f"{name(r)} on {sha[:12]}: {detail}")
                 continue
-            why = (f"run {r.get('databaseId')} re-judged every claim on {sha[:12]}, an earlier commit of the head "
-                   f"{head[:12]}, and passed; {detail}")
+            why = (f"{name(r)} re-judged every claim on {sha[:12]}, an earlier commit of the head {head[:12]}, and "
+                   f"passed; {detail}")
         else:
             continue
-        for f in failed:
+        later = [x for x in runs if x.get("databaseId") == r.get("databaseId")
+                 and int(x.get("attempt") or 1) > int(r.get("attempt") or 1) and failed_rejudge(x)]
+        for f in later + failed:
             fsha = f.get("headSha") or ""
-            if fsha == head:
+            if f.get("databaseId") == r.get("databaseId"):
+                alike, detail = True, "a later attempt of the same run"
+            elif fsha == head:
                 alike, detail = True, "the head itself"
             elif same is None:
                 alike, detail = True, "its inputs not compared"
             else:
                 alike, detail = same(fsha)
             if alike:
-                return False, (f"run {f.get('databaseId')} on {fsha[:12]}, newer than run {r.get('databaseId')}, "
-                               f"concluded {rejudge_conclusion(f)} in {REJUDGE_JOB!r} ({detail}): a full re-judge "
-                               "of these verdict inputs failed after the one that passed")
+                return False, (f"{name(f)} on {fsha[:12]}, newer than {name(r)}, concluded "
+                               f"{rejudge_conclusion(f)} in {REJUDGE_JOB!r} ({detail}): a full re-judge of these "
+                               "verdict inputs failed after the one that passed")
         return True, why
     return False, (f"no successful workflow_dispatch run of {WORKFLOW} on {head[:12]}, or on an earlier commit of its "
                    f"history with no verdict input changed since, whose job {REJUDGE_JOB!r} passed (dispatch it with "
@@ -484,26 +522,37 @@ def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None, s
 
 
 def dispatch_runs(repo: str, head: str, branch: str = "") -> list[dict]:
-    """The completed workflow_dispatch runs of WORKFLOW in `repo`, of any conclusion (a failed full re-judge counts
-    against an older success: over_cap_accepted()), on commit `head` and, with `branch`, on that branch (the pull
-    request's head branch: runs of its earlier commits), each with its `jobs`, by the gh CLI (GH_TOKEN with
-    actions: read). Any failure gives none, so over_cap_accepted() refuses."""
+    """Every attempt of the completed workflow_dispatch runs of WORKFLOW in `repo`, of any conclusion (a failed full
+    re-judge counts against an older success: over_cap_accepted()), on commit `head` and, with `branch`, on that
+    branch (the pull request's head branch: runs of its earlier commits), by the gh CLI (GH_TOKEN with actions:
+    read). One dict per attempt (`gh run view --attempt N`, N = 1 .. the run's `attempt`): the run's id, commit and
+    event, with that attempt's number, conclusion, start (`startedAt`) and jobs. Any failure gives none, so
+    over_cap_accepted() refuses."""
     def gh(*args: str) -> object:
         out = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
         if out.returncode:
             raise RuntimeError(out.stderr.strip()[:200])
         return json.loads(out.stdout or "null")
     common = ("--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch", "--status", "completed",
-              "--limit", "50", "--json", "databaseId,headSha,headBranch,event,conclusion,createdAt")
+              "--limit", "50", "--json", "databaseId,headSha,headBranch,event,conclusion,createdAt,attempt")
     try:
         found = {}
         for where in (("--commit", head),) + ((("--branch", branch),) if branch else ()):
             for r in gh("run", "list", *where, *common) or []:
                 found[r["databaseId"]] = r
-        runs = list(found.values())
-        for r in runs:
-            r["jobs"] = (gh("run", "view", str(r["databaseId"]), "--repo", repo, "--json", "jobs") or {}).get("jobs", [])
-        return runs
+        attempts = []
+        for r in found.values():
+            n = int(r["attempt"])
+            if n < 1:
+                raise ValueError(f"run {r['databaseId']} has attempt {n}")
+            for k in range(1, n + 1):
+                view = gh("run", "view", str(r["databaseId"]), "--repo", repo, "--attempt", str(k),
+                          "--json", "attempt,conclusion,startedAt,jobs") or {}
+                if int(view.get("attempt") or k) != k:
+                    raise ValueError(f"run {r['databaseId']}: asked for attempt {k}, got {view.get('attempt')}")
+                attempts.append({**r, "attempt": k, "conclusion": view.get("conclusion"),
+                                 "startedAt": view.get("startedAt") or "", "jobs": view.get("jobs") or []})
+        return attempts
     except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as e:
         print(f"equiv_audit: the dispatch runs could not be read ({e}): none counted")
         return []
@@ -662,7 +711,19 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     return bad + report(final, "pass 2")
 
 
+def safe_output(*streams) -> None:
+    """Never fail on printing: a character the stream's encoding lacks (a non-ASCII path under the runner's
+    PowerShell, cp1252) is written as a backslash escape instead of raising UnicodeEncodeError, which would end
+    pr-rows with a traceback the step reports as an over-cap refusal (the second review of #1228)."""
+    for s in streams or (sys.stdout, sys.stderr):
+        try:
+            s.reconfigure(errors="backslashreplace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main() -> int:
+    safe_output()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("changed", help="the claim rows HEAD adds or changes against BASE (no game files)")
