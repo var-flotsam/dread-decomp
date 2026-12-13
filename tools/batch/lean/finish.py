@@ -116,6 +116,7 @@ SHOWN = 10             # attention lines printed at a stop
 TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "decl_check",
     "struct_check", "name_check", "policy_check", "port_sweep", "one_definition", "lost_matches", "fnlist_check", "ceiling_check",
+    "source_debt",
     "family_read", "rename", "rename_global", "documented_unknowns", "gen_commands", "gen_classes", "doc_sizes",
     "gen_vtable_classes", "abi_facts", "equiv_audit", "unflippable")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
@@ -775,6 +776,7 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
         ("one_definition --base", [py, t("one_definition"), "--base", b],
          summary_gate(r"^one definition --base: ", "RAISED")),
+        ("source_debt", [py, t("source_debt"), "--base", b], summary_gate(r"^PASS source debt", "GREW")),
         ("family_read", [py, t("family_read"), "check", "--base", b], summary_gate(r"^data/family_reads\.csv: ok")),
         ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),

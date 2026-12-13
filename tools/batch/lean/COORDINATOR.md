@@ -231,7 +231,8 @@ revert is in progress. Each step below says what it runs and, where it stops, wh
     `decl_before.txt`), `PY tools/struct_check.py --base origin/main` (PASS: no type name gained a second,
     different definition), `PY tools/fakematch.py --ratchet --base origin/main`, `PY tools/fakematch.py --unset
     --strict` (the whole tree), `PY tools/lost_matches.py --base origin/main`, `PY tools/fnlist_check.py --base
-    origin/main`, `PY tools/ceiling_check.py --base origin/main`, `PY tools/family_read.py check`, `PY
+    origin/main`, `PY tools/ceiling_check.py --base origin/main`, `PY tools/source_debt.py --base origin/main` (no
+    placeholder type, `fn_<addr>` file or address-named directory more than at the base), `PY tools/family_read.py check`, `PY
     tools/rename.py --check`, `PY tools/rename_global.py --check`, `PY tools/documented_unknowns.py --check`, `PY
     tools/gen_commands.py --check`, `PY tools/gen_classes.py --check`, `PY tools/doc_sizes.py --check`, `PY
     tools/name_check.py --version 2.1.0 --strict`, `PY tools/port_sweep.py --version 2.1.0 --jobs 8` (no file

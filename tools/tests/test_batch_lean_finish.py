@@ -82,6 +82,8 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "equiv_audit": (0, "equiv_audit: 2 claim rows added or changed, and 0 whose digest format alone changed, empty "
                        "evidence columns perhaps filled\n0x7100000100 0x7100000200\n"),
     "ceiling_check": (0, "data/reloc_ceiling.csv: 0 rows added or raised, 0 lowered or dropped\n"),
+    "source_debt": (0, "PASS source debt: no kind grew against origin/main (abc123) (placeholder-types +0,"
+                       " address-files +0, address-dirs +0)\n"),
     "family_read": (0, "data/family_reads.csv: ok\n"),
     "rename": (0, "rename --check: 1 names in data/names.csv, 0 problems\n"),
     "rename_global": (0, "rename_global --check: 1 names in data/global_names.csv, 0 problems\n"),
