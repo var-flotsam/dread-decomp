@@ -509,7 +509,10 @@ class PullRequestRows(unittest.TestCase):
             runs = [self.run_of()] if runs is None else runs
             with mock.patch("sys.argv", argv), mock.patch("builtins.print") as out, \
                     mock.patch.object(equiv_audit, "restamp_verified", lambda v, pairs, head: set(verified)), \
-                    mock.patch.object(equiv_audit, "dispatch_runs", lambda repo, head: runs):
+                    mock.patch.object(equiv_audit, "dispatch_runs", lambda repo, head, branch="": runs), \
+                    mock.patch.object(equiv_audit, "older_head_clean",     # (no git here: an earlier commit refused)
+                                      lambda *a: (False, "not an ancestor (test)")), \
+                    mock.patch.object(equiv_audit, "same_inputs", lambda *a: (True, "same (test)")):
                 rc = equiv_audit.main()
             got = sorted(equiv_audit.read_addresses([f"@{t / 'out.txt'}"])) if (t / "out.txt").is_file() else None
         return rc, got, " ".join(str(c[0][0]) for c in out.call_args_list if c[0])
@@ -557,6 +560,37 @@ class PullRequestRows(unittest.TestCase):
         for name in ("changed", "formats", "sample"):
             self.assertRegex(step, rf"Set-Content [^\n]*{name}\.txt' -Value @\(")
         self.assertNotRegex(step, r"\| Set-Content")
+
+    def test_the_over_cap_label_reaches_the_script_as_one_argument(self):
+        # A bare `if` yielding one string is unrolled, and splatting a string passes its characters (#1216).
+        import os
+        import re
+        import shutil
+        import subprocess
+        import sys
+        text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
+            encoding="utf-8")
+        check = text[text.index("\n  check:"):text.index("\n  rejudge:")]
+        step = check[check.index("Verdicts this pull request adds or changes"):]
+        line = re.search(r"^\s*(\$accept = [^\n]*)$", step, re.M).group(1)
+        self.assertIn("@(if", line)
+        ps = shutil.which("powershell.exe")
+        if ps is None:
+            self.skipTest("powershell.exe is not available")
+        with tempfile.TemporaryDirectory() as tmp:
+            # A native stub: a PowerShell function would bind a splatted string whole and hide the bug.
+            stub = Path(tmp) / "stub.py"
+            stub.write_text("import sys\nfor a in sys.argv[1:]:\n    print('arg=' + a)\n", encoding="ascii")
+            script = Path(tmp) / "accept.ps1"
+            script.write_text(
+                f"$py = '{sys.executable}'\n" + line + f"\n& $py '{stub}' one @accept two\n", encoding="ascii")
+            for accepted, want in (("true", ["arg=one", "arg=--over-cap-label", "arg=two"]),
+                                   ("false", ["arg=one", "arg=two"])):
+                env = dict(os.environ, ACCEPTED=accepted)
+                done = subprocess.run([ps, "-NoProfile", "-NonInteractive", "-File", str(script)],
+                                      capture_output=True, text=True, env=env)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(done.stdout.split(), want)
 
     def test_format_only_counts_a_changed_proof_or_cross_check(self):
         b = dict(claim(1, digest="a2:x"), proof="walk", crosscheck="pass")

@@ -315,7 +315,7 @@ class Step:
         now = fingerprint(self.ctx)
         changed = [p for p in tree_changes(self.ctx, mark, now) if not allowed(p)]
         if mark.get("subs") != now.get("subs"):
-            changed.append("(a submodule)")
+            changed += sub_changes(self.ctx, mark, now)
         if changed:
             raise Stop(f"the tree changed while step {self.number} ran (an edit or another command beside finish): "
                        "what it read is not what is there now; run finish again", changed)
@@ -880,7 +880,8 @@ def fingerprint(c: Context) -> dict:
     tree, subs = content_tree(c, "", index)
     if c.merge_bases.get((base_rev, head)) is None:   # the same two commits have the same merge base
         c.merge_bases[(base_rev, head)] = c.git("merge-base", c.base, "HEAD").strip()
-    return {"tree": tree, "subs": digest(*subs), "base": c.base, "base_rev": base_rev, "head": head,
+    return {"tree": tree, "subs": digest(*subs), "sub_trees": dict(x.rpartition(" ")[::2] for x in subs),
+            "base": c.base, "base_rev": base_rev, "head": head,
             "merge_base": c.merge_bases[(base_rev, head)], "branch": branch}
 
 
@@ -897,7 +898,13 @@ def content_tree(c: Context, sub: str, real_index: str | None = None) -> tuple[s
     real = Path(real_index.strip() or ".git/index")
     real = real if real.is_absolute() else c.root / sub / real
     if real.is_file():
+        # The copy keeps the real index's time. git trusts an entry whose stat matches the file unless the entry is
+        # not older than the index file (its racy check), and Git for Windows compares times to the second: a copy
+        # dated now made git trust an entry written in the same second as a same-size edit, so the tree held the
+        # old blob until the second had passed, and two reads with no edit between them differed.
+        times = real.stat()
         shutil.copyfile(real, index)
+        os.utime(index, ns=(times.st_atime_ns, times.st_mtime_ns))
     elif index.exists():
         index.unlink()
     env = {**os.environ, "GIT_INDEX_FILE": str(index)}
@@ -907,6 +914,9 @@ def content_tree(c: Context, sub: str, real_index: str | None = None) -> tuple[s
     if (c.root / sub / ".gitmodules").is_file():
         code, out, _ = call(c.runner, ["git", *at, "config", "-f", ".gitmodules", "--get-regexp", r"\.path$"],
                             c.root, 600)
+        if code not in (0, 1):   # 1 is "no submodule path"; any other failure (a locked file) is not an empty list:
+            raise Stop(f"`git config -f .gitmodules` failed (exit {code}) in {sub or '.'}: the submodules could not "
+                       "be listed, so the fingerprint would silently leave them out; run finish again")
         for line in out.splitlines() if code == 0 else []:
             path = line.partition(" ")[2].strip()
             inner = f"{sub}/{path}" if sub else path
@@ -930,6 +940,28 @@ def tree_changes(c: Context, old: dict | None, new: dict | None) -> list[str]:
     if code != 0 or not a or not b:
         return [UNKNOWN]
     return [p for p in out.split("\0") if p.strip()]
+
+
+def sub_changes(c: Context, old: dict, new: dict) -> list[str]:
+    """What differs in the submodules between two fingerprints: each changed path, named with its submodule; the
+    submodule and both trees when git cannot list the paths; '(a submodule)' when a record has no trees (an older
+    finish.json)."""
+    a, b = old.get("sub_trees"), new.get("sub_trees")
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return ["(a submodule)"]
+    out = []
+    for path in sorted(set(a) | set(b)):
+        if a.get(path) == b.get(path):
+            continue
+        if path not in a or path not in b:
+            out.append(f"{path} (a submodule {'no longer' if path in a else 'newly'} listed)")
+            continue
+        code, text, _ = call(c.runner, ["git", "-C", path, "diff-tree", "-r", "-z", "--name-only", "--no-renames",
+                                        a[path], b[path]], c.root, 600)
+        paths = [p for p in text.split("\0") if p.strip()] if code == 0 else []
+        out += [f"{path}/{p} (in the submodule {path})" for p in paths] or \
+            [f"{path} (a submodule: tree {a[path][:12]}, then {b[path][:12]})"]
+    return out or ["(a submodule)"]
 
 
 def run_context(c: Context, fp: dict) -> dict:
