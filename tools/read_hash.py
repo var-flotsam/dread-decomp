@@ -140,7 +140,7 @@ def write(path: Path, picked: list[tuple[str, int, str]], hashes: list[tuple[str
     for (f, a, n), (digest, rels) in zip(picked, hashes):
         w.writerow([n, f"{a:#x}", f, digest, SEP.join(rels)])
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(out.getvalue(), encoding="utf-8")
+    path.write_bytes(out.getvalue().encode("utf-8"))   # `\n` line ends on every system
 
 
 def read(path: Path) -> list[dict]:

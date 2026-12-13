@@ -783,7 +783,7 @@ class SideFilesAgainstTheBase(unittest.TestCase):
             side.unlink()
             self.assertEqual(fr.base_problems(p, base, git=g),
                              [f"data/family_reads/{FAM}-12.csv: a side file of text hashes at the base is gone"])
-            side.write_text(text.replace("\n", "\r\n"), encoding="utf-8")   # line ends alone: the same file
+            side.write_bytes(text.replace("\n", "\r\n").encode("utf-8"))   # line ends alone: the same file
             self.assertEqual(fr.base_problems(p, base, git=g), [])
 
 
