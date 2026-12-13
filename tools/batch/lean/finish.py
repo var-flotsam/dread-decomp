@@ -907,6 +907,9 @@ def content_tree(c: Context, sub: str, real_index: str | None = None) -> tuple[s
     if (c.root / sub / ".gitmodules").is_file():
         code, out, _ = call(c.runner, ["git", *at, "config", "-f", ".gitmodules", "--get-regexp", r"\.path$"],
                             c.root, 600)
+        if code not in (0, 1):   # 1 is "no submodule path"; any other failure (a locked file) is not an empty list:
+            raise Stop(f"`git config -f .gitmodules` failed (exit {code}) in {sub or '.'}: the submodules could not "
+                       "be listed, so the fingerprint would silently leave them out; run finish again")
         for line in out.splitlines() if code == 0 else []:
             path = line.partition(" ")[2].strip()
             inner = f"{sub}/{path}" if sub else path

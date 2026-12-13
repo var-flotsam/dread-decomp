@@ -488,7 +488,9 @@ jobs:
           Set-Content -Encoding ascii -Path 'build\equiv-ci\changed.txt' -Value @($env:ROWS -split ' ' | Where-Object { $_ })
           Set-Content -Encoding ascii -Path 'build\equiv-ci\formats.txt' -Value @($env:FORMATS -split ' ' | Where-Object { $_ } | ForEach-Object { $_ -replace '=', ' ' })
           Set-Content -Encoding ascii -Path 'build\equiv-ci\sample.txt' -Value @($env:SAMPLE -split ' ' | Where-Object { $_ })
-          $accept = if ($env:ACCEPTED -eq 'true') { @('--over-cap-label') } else { @() }
+          # @( ) keeps $accept an array: a one-element result of a bare `if` is unrolled to a string, and splatting a
+          # string into a native command passes its characters one by one (#1216).
+          $accept = @(if ($env:ACCEPTED -eq 'true') { '--over-cap-label' })
           & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --head $env:PR_HEAD --repo $env:REPO @accept
           if ($LASTEXITCODE -ne 0) {
             Write-Output "::error::more verdict rows changed than a pull request's check judges: a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"

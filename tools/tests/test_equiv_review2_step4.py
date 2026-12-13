@@ -560,6 +560,37 @@ class PullRequestRows(unittest.TestCase):
             self.assertRegex(step, rf"Set-Content [^\n]*{name}\.txt' -Value @\(")
         self.assertNotRegex(step, r"\| Set-Content")
 
+    def test_the_over_cap_label_reaches_the_script_as_one_argument(self):
+        # A bare `if` yielding one string is unrolled, and splatting a string passes its characters (#1216).
+        import os
+        import re
+        import shutil
+        import subprocess
+        import sys
+        text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
+            encoding="utf-8")
+        check = text[text.index("\n  check:"):text.index("\n  rejudge:")]
+        step = check[check.index("Verdicts this pull request adds or changes"):]
+        line = re.search(r"^\s*(\$accept = [^\n]*)$", step, re.M).group(1)
+        self.assertIn("@(if", line)
+        ps = shutil.which("powershell.exe")
+        if ps is None:
+            self.skipTest("powershell.exe is not available")
+        with tempfile.TemporaryDirectory() as tmp:
+            # A native stub: a PowerShell function would bind a splatted string whole and hide the bug.
+            stub = Path(tmp) / "stub.py"
+            stub.write_text("import sys\nfor a in sys.argv[1:]:\n    print('arg=' + a)\n", encoding="ascii")
+            script = Path(tmp) / "accept.ps1"
+            script.write_text(
+                f"$py = '{sys.executable}'\n" + line + f"\n& $py '{stub}' one @accept two\n", encoding="ascii")
+            for accepted, want in (("true", ["arg=one", "arg=--over-cap-label", "arg=two"]),
+                                   ("false", ["arg=one", "arg=two"])):
+                env = dict(os.environ, ACCEPTED=accepted)
+                done = subprocess.run([ps, "-NoProfile", "-NonInteractive", "-File", str(script)],
+                                      capture_output=True, text=True, env=env)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(done.stdout.split(), want)
+
     def test_format_only_counts_a_changed_proof_or_cross_check(self):
         b = dict(claim(1, digest="a2:x"), proof="walk", crosscheck="pass")
         self.assertTrue(equiv_audit.format_only(b, dict(b, digest="a3:y")))         # (the restamp alone)
