@@ -452,6 +452,9 @@ def pcode_db(words: set[int], cache: Path) -> dict:
 
 class Oracle:
     small_counts = False  # --small-out-counts (_init_worker sets it for the process)
+    # Whether check() ends at the first bound-only input (pcode_emu.BOUND_ONLY) instead of comparing the rest:
+    # set while equiv_test's mutation gate judges mutants (gate_judging), so the gate counts as it did before #1170
+    bound_stops = False
 
     def __init__(self, orig: asmdiff.Original, facts: abi_facts.AbiFacts, db: dict, inputs: int, fuzz: bool = True):
         self.orig, self.af, self.db, self.inputs, self.fuzz = orig, facts, db, inputs, fuzz
@@ -769,7 +772,9 @@ class Oracle:
         fault: agreements where both runs crashed alike alone are inconclusive. An input on which the two runs
         differ only in a register a callee's facts bound and do not estimate (pcode_emu.BOUND_ONLY) makes the
         function inconclusive, with that input's detail; the inputs after it are still compared, and a `fail` on
-        any of them is the verdict (#1170: stopping at the first such input hid a later failure)."""
+        any of them is the verdict (#1170: stopping at the first such input hid a later failure). Its cut-off inputs
+        are then not taken again at RETRY_SCALE. With `bound_stops` (the mutation gate's mutants,
+        equiv_test.gate_judging) the first such input ends the comparison, as before #1170."""
         start, size = lo.functions[addr]
         bad = [n for p, ns in lo.unresolved.items() if start <= p < start + size for n in ns]
         if bad:
@@ -827,7 +832,10 @@ class Oracle:
                 return "fail", d, agreed, covered
             if v == "skip" and d.startswith(pcode_emu.BOUND_ONLY):
                 # (a register the callee may read differs: no input can show the function equivalent, R2-21; the
-                # remaining inputs are still compared, so that a later one's `fail` is not hidden, #1170)
+                # remaining inputs are still compared, so that a later one's `fail` is not hidden, #1170, except
+                # for the mutation gate's mutants: bound_stops)
+                if self.bound_stops:
+                    return "inconclusive", d, 0, covered
                 bound = bound or d
                 continue
             if v == "skip":
@@ -839,7 +847,9 @@ class Oracle:
             ended += not crashed(mo) or d == "exact"
             if agreed_runs is not None:
                 agreed_runs.append((seed, ovr, mo))
-        if not ended and retry:
+        if not ended and retry and not bound:
+            # (after a bound-only input nothing can make the function pass: its cut-off inputs are not taken again
+            # at RETRY_SCALE, the longest runs of all, as they were not before #1170)
             scale = pcode_emu.RETRY_SCALE
             for seed, ovr in retry:
                 if self.out_of_time("retries"):

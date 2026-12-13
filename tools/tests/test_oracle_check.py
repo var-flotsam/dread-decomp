@@ -78,17 +78,23 @@ class BoundOnly(unittest.TestCase):
     (pcode_emu.BOUND_ONLY) leaves the function inconclusive, but the inputs after it are still compared: a `fail`
     on a later one is the verdict (#1170: the first such input used to end the comparison and hide it)."""
 
-    def check(self, tags, retried=None):
+    def check(self, tags, retried=None, stops=False):
         """Oracle.check over originals tagged `tags`: "agree", "fail", "bound<n>" (a bound-only difference, n in its
         detail) or "cut" (an ordinary skip on a run cut off, taken again at RETRY_SCALE as a run tagged
-        `retried`)."""
+        `retried`). `stops`: Oracle.bound_stops, as the mutation gate sets it."""
         emu = port_lift.pcode_emu
         o = port_lift.Oracle.__new__(port_lift.Oracle)
+        o.bound_stops = stops
         o.preset_orig, o.dicts, o.retry_runs, o.last = {}, {ADDR: ()}, {}, None
         o.originals = lambda addr: [(n, {}, tagged(t, cut="steps" if t == "cut" else None))
                                     for n, t in enumerate(tags)]
         o.out_of_time = lambda phase: False
-        o.run_original = lambda addr, seed, ovr, scale=1: tagged(retried)
+        self.retried = []
+
+        def run_original(addr, seed, ovr, scale=1):
+            self.retried.append(seed)
+            return tagged(retried)
+        o.run_original = run_original
         o.machine = lambda *a, **k: types.SimpleNamespace(run=lambda start: None, events=[])
         lo = types.SimpleNamespace(functions={ADDR: (0x70C0000000, 16)}, unresolved={},
                                    text=(0x70C0000000, 0x70C0000010), guards=())
@@ -124,12 +130,29 @@ class BoundOnly(unittest.TestCase):
         self.assertEqual(v[0], "inconclusive")
         self.assertTrue(v[1].startswith(port_lift.pcode_emu.BOUND_ONLY), v[1])
 
-    def test_a_failure_on_a_retried_input_is_not_hidden(self):
-        """No agreement ended, so the cut-off input is taken again at RETRY_SCALE; its `fail` there is the verdict
-        too (the retries used not to run at all after a bound-only input)."""
+    def test_no_retry_after_a_bound_only_input(self):
+        """No agreement ended, but after a bound-only input nothing can make the function pass: its cut-off input is
+        not taken again at RETRY_SCALE (the longest runs; they were not before #1170 either)."""
         v = self.check(["bound1", "cut"], retried="fail")
+        self.assertEqual(v[0], "inconclusive")
+        self.assertTrue(v[1].startswith(f"{port_lift.pcode_emu.BOUND_ONLY}: call 1 "), v[1])
+        self.assertEqual(self.retried, [])
+        v = self.check(["cut", "bound1", "fail"], retried="agree")
         self.assertEqual(v[0], "fail")
-        self.assertIn("with", v[1])
+        self.assertEqual(self.retried, [])
+
+    def test_a_failure_on_a_retried_input_without_a_bound_only_one(self):
+        v = self.check(["cut"], retried="fail")
+        self.assertEqual(v[0], "fail")
+        self.assertEqual(self.retried, [0])
+
+    def test_the_mutation_gate_stops_at_the_first_bound_only_input(self):
+        """bound_stops (equiv_test.gate_judging): a mutant's judgment ends at its first bound-only input, unjudged,
+        as before #1170, even when a later input would fail; the gate's counts are unchanged."""
+        v = self.check(["agree", "bound1", "fail"], stops=True)
+        self.assertEqual((v[0], v[2]), ("inconclusive", 0))
+        self.assertTrue(v[1].startswith(f"{port_lift.pcode_emu.BOUND_ONLY}: call 1 "), v[1])
+        self.assertEqual(self.check(["fail", "bound1"], stops=True)[0], "fail")
 
     def test_a_bound_only_retry_leaves_it_inconclusive(self):
         v = self.check(["cut", "agree"], retried="bound7")

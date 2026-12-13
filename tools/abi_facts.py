@@ -182,21 +182,22 @@ NARROW_PARAMS = frozenset({"bool", "char", "signed char", "unsigned char", "shor
                            "unsigned int", "wchar_t", "char16_t", "char32_t"})
 
 
-# What may follow a demangled function's parameter list: its cv- and ref-qualifiers, and a clone's suffix.
-_QUALIFIERS = re.compile(r"(?:\s*(?:const|volatile|&&|&|noexcept))*\s*$")
+# What may follow a demangled function's parameter list: its cv- and ref-qualifiers (asmdiff.QUALIFIERS), and a
+# clone's suffix.
 _CLONE = re.compile(r"(?:\s+\(\.[\w.]+\)|\s*\[clone [^\]]*\])+$")
 
 
 def param_list(demangled: str) -> tuple[str, str] | None:
     """(the function's name, the text of its parameter list) of a demangled function name; None for a name without
     a parameter list (an unmangled one) or with unbalanced parentheses. The parameter list is the last balanced
-    `(...)` group, after which only qualifiers (` const`, ` &&`) and a clone's suffix may follow: a `(` before it
+    `(...)` group, after which only qualifiers (` const`, ` &&`: asmdiff.QUALIFIERS) and a clone's suffix may follow: a `(` before it
     belongs to the name (`(anonymous namespace)::f(int)`, `Foo<void (int)>::f(int)`, `A::operator()(int)`) or to a
     parameter (`f(void (*)(int), int)`), so the first `(` is not where the parameters start (#1170). A function
     that returns a function pointer (`void (*f<int>(int))(char)`, a template's name shows its return type) has its
     name and parameters inside the group before the returned function's parameters."""
     s = _CLONE.sub("", demangled.strip())
-    end = len(s) - len(_QUALIFIERS.search(s).group(0))
+    q = asmdiff.QUALIFIERS.search(s)
+    end = q.start() if q else len(s)
     if end <= 0 or s[end - 1] != ")":
         return None
     depth = 0

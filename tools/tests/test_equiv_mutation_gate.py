@@ -42,7 +42,7 @@ class Gate(unittest.TestCase):
     'fail', 'pass', 'inconclusive', 'same' (builds to the function's own code), 'nobuild', 'killed' (passes, a
     targeted input tells it apart), 'equivalent' (passes, the compiler shows it the same program)."""
 
-    def run_gate(self, outcomes, text=TEXT, src_name="fn.cpp", root=None, budget=77.0):
+    def run_gate(self, outcomes, text=TEXT, src_name="fn.cpp", root=None, budget=77.0, oracle=None):
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
         root = root or tmp
         src = root / "src" / src_name
@@ -70,12 +70,15 @@ class Gate(unittest.TestCase):
         def ensure_pcode(ctx, oracle, a, objects):
             self.given_pcode += [nth(o) for o in objects]
 
-        def judge(ctx, oracle, mobj, a, text_, budget_):
+        def judge(ctx, oracle_, mobj, a, text_, budget_):
             self.current = nth(mobj)
             self.assertIn(self.current, self.given_pcode)   # (its words had P-code before it ran)
             self.budgets.append(budget_)
             self.judged_texts.append(text_)
             o = outcomes.get(self.current, "inconclusive")
+            if o == "bound-then-fail":   # (a bound-only input, then a failing one: Oracle.check's bound_stops decides)
+                return ("inconclusive", "a register only the bound holds: call 1") \
+                    if getattr(oracle_, "bound_stops", False) else ("fail", "")
             return ("pass", "") if o in ("pass", "killed", "equivalent") else \
                 ("fail", "") if o == "reloc" else \
                 (o, f"covered {self.current} of 9 branches") if o == "inconclusive" else (o, "")
@@ -96,7 +99,7 @@ class Gate(unittest.TestCase):
                 mock.patch.object(equiv_test, "ensure_pcode", ensure_pcode), \
                 mock.patch.object(equiv_test, "kill_values", lambda *a: []), \
                 mock.patch.object(equiv_test, "same_program", same_program):
-            return equiv_test.survivor(_Ctx(), None, src, A, "fn_7100000100", OWN_CODE,
+            return equiv_test.survivor(_Ctx(), oracle, src, A, "fn_7100000100", OWN_CODE,
                                        src.read_text(encoding="utf-8"), budget, equiv_test.code_identity(OWN_CODE, {}))
 
     def test_the_body_makes_fourteen_mutants(self):
@@ -127,6 +130,22 @@ class Gate(unittest.TestCase):
         g = self.run_gate({n: "inconclusive" for n in range(MADE)})
         self.assertEqual(g.why_unjudged, ["covered N of N branches"])
         self.assertIn("(unjudged: covered N of N branches)", g.summary())
+
+    def test_a_mutant_a_bound_only_input_left_unjudged_stays_unjudged(self):
+        """#1170: the function's own judgment compares the inputs after a bound-only one, and a later `fail` is its
+        verdict; a mutant's does not (equiv_test.gate_judging), so the gate is as strict as before. Mutant 3 meets a
+        bound-only input and then a failing one, mutant 8 passes: counted unjudged, mutant 3 leaves the gate at 7
+        rejected, so it goes on to mutant 8, the survivor, and refuses; counted rejected, the gate would have stopped
+        at 8 rejected after mutant 7 and let `behaves` stand."""
+        oracle = type("Oracle", (), {"bound_stops": False})()
+        outcomes = {n: "fail" for n in range(8)}
+        outcomes[3], outcomes[8] = "bound-then-fail", "pass"
+        g = self.run_gate(outcomes, oracle=oracle)
+        self.assertEqual((g.tried, g.rejected, g.unjudged), (9, 7, 1))
+        self.assertIn("mutant 8 passes too", g.survivor)
+        self.assertIsNotNone(g.refusal())
+        self.assertEqual(g.why_unjudged, ["a register only the bound holds: call N"])
+        self.assertFalse(oracle.bound_stops)   # (set only while the gate judges)
 
     def test_too_few_rejected_is_inconclusive(self):
         few = equiv_test.MIN_REJECTED - 1
