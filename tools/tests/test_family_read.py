@@ -186,6 +186,20 @@ class Draw(unittest.TestCase):
         got = fr.problems(self.path, git=FakeGit(), legacy=0, imports_from=0, hashes_from=0)
         self.assertTrue(got and "19 functions for a sample of 20" in got[0], got)
 
+    def test_record_holds_the_side_file_to_the_sample(self):
+        row, _ = self.draw()
+        side = self.side(row)
+        kept = side.read_text()
+        side.write_text(kept.replace("C3::refl_Equals", "C77::refl_Equals"))   # another function put in
+        with self.assertRaisesRegex(SystemExit, "does not list the sample drawn again"):
+            fr.record(FAM, self.path, 0, "r", "")
+        side.unlink()
+        with mock.patch.object(fr.read_hash, "HASHES_FROM_ROW", 1):
+            with self.assertRaisesRegex(SystemExit, "no side file of text hashes for this draw"):
+                fr.record(FAM, self.path, 0, "r", "")
+        side.write_text(kept)
+        self.assertEqual(fr.record(FAM, self.path, 0, "r", "")["verdict"], "pass")
+
     def test_a_changed_function_counts_as_unread(self):
         """Two clean reads of 20 pool to 40 sampled (bound 7.2%); with 12 functions of them changed since their draw,
         28 (bound 10.1%), and the family no longer passes (owner, 2026-12-11)."""
@@ -409,7 +423,9 @@ class Draw(unittest.TestCase):
         for bad in ("C99::refl_Invented", "refl_Equals", "C1::refl_Hash"):
             with self.assertRaisesRegex(SystemExit, "is not a function of this read's sample", msg=bad):
                 fr.record(FAM, self.path, 1, "r", "", ["include/x.h"], git=FakeGit(), failed_functions=[bad])
-        # a name without its namespace is refused, with the sample's name offered
+        # a name without its namespace is refused, with the sample's name offered (another sampler than draw's: the
+        # side file, which lists draw's sample, is taken away for this; an early row needs none)
+        next(self.path.with_suffix("").glob("*.csv")).unlink()
         named = lambda *a: ([("src/reflection/GUI_CCreditsButton.cpp", 0x7100000040,  # noqa: E731
                               "GUI::CCreditsButton::refl_GetClass")] * 20, 500)
         with self.assertRaisesRegex(SystemExit, r"did you mean GUI::CCreditsButton::refl_GetClass\?"):
@@ -725,8 +741,23 @@ class SideFilesAgainstTheBase(unittest.TestCase):
             self.assertEqual(fr.base_problems(p, base, git=g), [])
             side.write_text(text.replace("a" * 64, "b" * 64), encoding="utf-8")
             self.assertEqual(fr.base_problems(p, base, git=g),
-                             [f"data/family_reads/{FAM}-12.csv: a side file of text hashes changed against the base; "
+                             [f"data/family_reads/{FAM}-12.csv: a side file of text hashes changed since the commit "
+                              f"that added it ({base[:12]}); draw writes it once",
+                              f"data/family_reads/{FAM}-12.csv: a side file of text hashes changed against the base; "
                               "draw writes it once"])
+            # added on the branch (after the base) and edited in a later commit of it: caught before the merge
+            new = side.with_name(f"{FAM}-13.csv")
+            new.write_text(text, encoding="utf-8")
+            side.write_text(text, encoding="utf-8")
+            git(root, "add", "data")
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "draw")
+            added = git(root, "rev-parse", "HEAD")
+            new.write_text(text.replace("a" * 64, "c" * 64), encoding="utf-8")
+            git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "forged")
+            self.assertEqual(fr.base_problems(p, base, git=g),
+                             [f"data/family_reads/{FAM}-13.csv: a side file of text hashes changed since the commit "
+                              f"that added it ({added[:12]}); draw writes it once"])
+            new.write_text(text, encoding="utf-8")
             side.unlink()
             self.assertEqual(fr.base_problems(p, base, git=g),
                              [f"data/family_reads/{FAM}-12.csv: a side file of text hashes at the base is gone"])

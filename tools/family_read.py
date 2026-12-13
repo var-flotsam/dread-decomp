@@ -537,13 +537,23 @@ def base_problems(path: Path, base: str, git=None, rel: str = "data/family_reads
 
 
 def side_problems(path: Path, mb: str, git, rel: str = "data/family_reads.csv") -> list[str]:
-    """The side files of text hashes at the commit `mb` (base_problems) that are gone from, or differ in, the
-    working tree: a read's hashes are written once, at its draw."""
+    """The side files of text hashes that differ in the working tree from the commit that last added them, and those
+    at the commit `mb` (base_problems) that are gone from, or differ in, the working tree: a read's hashes are
+    written once, at its draw, and committed with its pending row."""
     folder = posixpath.splitext(rel)[0]
+    out = []
+    here = read_hash.side_dir(path)
+    for p in sorted(here.iterdir()) if here.is_dir() else []:
+        code, added = git("log", "--diff-filter=A", "--format=%H", "-1", "HEAD", "--", f"{folder}/{p.name}")
+        if code != 0 or not added.strip():
+            continue   # not committed yet
+        code, first = git("show", f"{added.strip()}:{folder}/{p.name}")
+        if code == 0 and p.is_file() and p.read_text(encoding="utf-8").splitlines() != first.splitlines():
+            out.append(f"{folder}/{p.name}: a side file of text hashes changed since the commit that added it "
+                       f"({added.strip()[:12]}); draw writes it once")
     code, names = git("ls-tree", "--name-only", f"{mb}:{folder}")
     if code != 0:
-        return []   # no side file at the base
-    out = []
+        return out   # no side file at the base
     for name in [n.strip() for n in names.splitlines() if n.strip()]:
         code, old = git("show", f"{mb}:{folder}/{name}")
         if code != 0:
@@ -700,8 +710,19 @@ def record(family: str, path: Path, failed: int, reader: str, notes: str, cause:
         raise SystemExit(f"--failed {failed} with {len(sampled_failed)} --failed-function: name each sampled function "
                          "that failed, once")
     address: dict[str, int] = {}
+    side = read_hash.side_file(row, read_hash.side_dir(path))
+    row_no = sum(1 for ln in lines[1:at[0] + 1] if ln.strip())
+    wants_side = row_no >= read_hash.HASHES_FROM_ROW or (side is not None and side.is_file())
+    if wants_side and (side is None or not side.is_file()):
+        raise SystemExit(f"no side file of text hashes for this draw ({read_hash.side_dir(Path(path.name)).name}/"
+                         f"{side.name if side else '?'}): draw writes it; draw again if it was lost before a commit")
+    picked = sampler(family, int(row["seed"]), size, version)[0] if sampled_failed or wants_side else []
+    if wants_side:
+        listed = [(r["file"], r["address"], r["function"]) for r in read_hash.read(side)]
+        if listed != [(f, f"{a:#x}", n) for f, a, n in picked]:
+            raise SystemExit(f"{side.name} does not list the sample drawn again from seed {row['seed']} (file, "
+                             "address and name, in order): it is draw's, never edited")
     if sampled_failed:
-        picked, _ = sampler(family, int(row["seed"]), size, version)
         in_sample = {n: a for _, a, n in picked}
         for n in sampled_failed:
             if n not in in_sample:

@@ -12,14 +12,19 @@ How it is applied (2026-12-13, a design of the cloud session's, not the owner's 
 - The text hashed. The comment lines its source opens with (the generated header comment, about every function of
   the file), the function's own text as tools/refl_families.py finds it (own_text: its definition, or for
   refl_GetClass and the descriptor constructor the class macro's line and the `refl_Description` block), each piece
-  with the comment lines right above it, unstripped. Then, for each class of its class reach (class_reach: the
-  class, the class it derives from and the class it is nested in, and theirs in turn), every header the source
-  includes, directly or not, that declares that class with a block, whole (a forward declaration alone when none
-  has a block), comments and all. A header that declares more than the class is hashed whole, so an edit anywhere
-  in it counts: stricter than the class's own lines, never looser. Line ends are normalised to `\n`. A function
-  whose class macro or file is no longer found has no hash, and counts as changed.
+  with the comment lines right above it (`//` lines and `/* */` blocks; a blank line ends them), unstripped. Then,
+  whole, every header the source includes, directly or not: the reach a reader follows (refl_families.reach: the
+  class and its bases, the types its members hold, the declarations, macros and bodies its text names) is looked up
+  only in those headers, so they hold all of it. More than the reach: an edit to an included header the function
+  does not reach counts too, which is stricter, never looser. Line ends are normalised to `\n`. A function whose
+  class macro or file is no longer found has no hash, and counts as changed. Not hashed: the rest of the source
+  (other functions, and a class block declared in the source itself, which the generator writes), and functions a
+  read re-judges (the `rejudge` column).
 - When. `tools/family_read.py draw` writes the side file with the sample (the text as drawn, which the reader is
-  to read). A function edited between the draw and the record counts as unread like any later edit.
+  to read). A function edited between the draw and the record counts as unread like any later edit. `record`
+  refuses a side file whose functions are not the sample drawn again from the row's seed, and
+  `family_read.py check --base` one changed since the commit that added it or since the base. A side file edited
+  before its first commit is not caught: committing the draw before reading is the convention, as for the row.
 - What it changes. `tools/progress.py` pools a release's counted reads (pooled): each function of a passed read
   whose hash differs now (the working tree) is taken out of that read's sampled count, and is reported. A failed
   read is left as it is: it fails the release until its cause or the release changes (owner, 2026-12-12).
@@ -64,12 +69,19 @@ def side_file(row: dict, folder: Path) -> Path | None:
 
 
 def _with_comments(text: str, start: int) -> int:
-    """`start` moved back over the comment lines right above it (none blank between)."""
+    """`start` moved back over the comment lines right above it, none blank between: `//` lines, and `/* */` blocks
+    whole (from the line their `/*` is on)."""
     line_start = text.rfind("\n", 0, start) + 1
     while line_start > 0:
         prev = text.rfind("\n", 0, line_start - 1) + 1
         line = text[prev:line_start - 1]
-        if not line.strip() or not _COMMENT_LINE.match(line) and not line.rstrip().endswith("*/"):
+        if line.rstrip().endswith("*/"):
+            opened = text.rfind("/*", 0, prev + len(line))
+            if opened == -1:
+                break
+            line_start = text.rfind("\n", 0, opened) + 1
+            continue
+        if not line.strip() or not _COMMENT_LINE.match(line):
             break
         line_start = prev
     return min(line_start, start)
@@ -88,7 +100,10 @@ def _opening_comment(text: str) -> str:
 def text_hash(file: str, name: str, root: Path = ROOT, headers=None) -> tuple[str, list[str]] | None:
     """(the hash, the headers hashed, relative) of the function `name` (as check.py's cache names it) of the source
     `file` (relative to `root`), or None when its file or its class macro is not found. `headers` is a
-    refl_families.Headers to reuse across calls."""
+    refl_families.Headers to reuse across calls. The headers hashed are every header the source includes, directly
+    or not (Headers.visible): the reach refl_families.reach follows (the class and its bases, the types of its
+    members, the declarations and macros its text names, the bodies it calls) is looked up only there, so this
+    holds all of it, and more: an edit to an included header outside the function's reach counts too."""
     import refl_families as rf
     src = root / file
     if not src.is_file():
@@ -103,22 +118,16 @@ def text_hash(file: str, name: str, root: Path = ROOT, headers=None) -> tuple[st
     spans = rf.own_text(code, who[0], who[1], (macro.start(), len(code) if line_end == -1 else line_end))
     own = [text[_with_comments(text, a):b] for a, b in spans] if spans else [text]
     own.insert(0, _opening_comment(text))
-    parents, untyped = rf.class_data()
-    seen = headers.visible(src)
-    here = src.resolve()
-    found: set[Path] = set()
-    for cls in rf.class_reach(who[0], parents, set(untyped)):
-        last = re.sub(r"<.*", "", cls).split("::")[-1].strip()
-        decls = [(p, d) for p, is_type, d in headers.decls.get(last, []) if is_type and p in seen and p != here]
-        found |= {p for p, d in decls if "{" in d} or {p for p, _ in decls}
-    rels = sorted(p.relative_to(root.resolve()).as_posix() for p in found)
+    here, top = src.resolve(), root.resolve()
+    rels = sorted(p.relative_to(top).as_posix() for p in headers.visible(src) if p != here and p.is_relative_to(top))
+    texts = headers.__dict__.setdefault("_read_hash_texts", {})   # each header read once per Headers
     h = hashlib.sha256()
     for piece in [FORMAT, file, name, *own]:
         h.update(piece.encode("utf-8") + b"\0")
     for rel in rels:
-        h.update(rel.encode("utf-8") + b"\0")
-        h.update((root / rel).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").encode("utf-8")
-                 + b"\0")
+        if rel not in texts:
+            texts[rel] = (root / rel).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+        h.update(rel.encode("utf-8") + b"\0" + texts[rel].encode("utf-8") + b"\0")
     return h.hexdigest(), rels
 
 
