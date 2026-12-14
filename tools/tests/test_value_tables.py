@@ -9,20 +9,28 @@ The code here is assembled by hand (each word checked against llvm-mc) and place
 tables, so no game data is involved; the objects are minimal hand-written ELF files. One case compiles small switches
 with the project compiler, and is skipped without it."""
 
+import argparse
+import contextlib
+import io
 import struct
 import subprocess
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 import buildcfg
 import fetch_toolchains
 
+from dread import reloc_ceiling
+
 try:
     import asmdiff
+    import check
 except ImportError:  # pyelftools missing
-    asmdiff = None
+    asmdiff = check = None
 
 TEXT = 0x7100001000       # our function; the others follow it
 RODATA = 0x7100100000     # one page of read-only data
@@ -91,12 +99,20 @@ DISPATCH = [
 ]
 PAGE_OFF, LO_OFF = 20, 24
 
+# The same switch as the project's LLVM 9.0.1 compiles it (Compiled below), the shape of the function the review of
+# 2026-12-14 found unverified: a u16 field less a constant, compared with 2, `b.hi` to the default at the end, the index
+# sign-extended after the compare (sxth), then the adrp, the add and the load; page at 24, low half at 28.
+LLVM9 = [0x79401808, 0x12844009, 0x0B090108, 0x7100091F, 0x540000C8, 0x93403D08, adrp(9), add(9, 9, 0),
+         0xB8687920, RET, 0x2A1F03E0, RET]
+LLVM9_PAGE, LLVM9_LO = 24, 28
 
-def ours(words=DISPATCH, table=VALUES, users=1, table_relocs=None, symbol=".rodata", diff=()):
+
+def ours(words=DISPATCH, table=VALUES, users=1, table_relocs=None, symbol=".rodata", diff=(), page_off=PAGE_OFF,
+         lo_off=LO_OFF):
     """Our side: the function as our object has it, its relocations section-relative into .rodata."""
-    data = (asmdiff.ObjData((PAGE_OFF,), table, table_relocs or {}, users),)
-    relocs = {PAGE_OFF: asmdiff.ObjReloc(275, symbol, 0x10, section=True),
-              LO_OFF: asmdiff.ObjReloc(277, symbol, 0x10, section=True)}
+    data = (asmdiff.ObjData((page_off,), table, table_relocs or {}, users),)
+    relocs = {page_off: asmdiff.ObjReloc(275, symbol, 0x10, section=True),
+              lo_off: asmdiff.ObjReloc(277, symbol, 0x10, section=True)}
     n = 4 * len(words)
     return asmdiff.FunctionResult("fn_7100001000", TEXT, n, n, list(diff), relocs, data, ".text.fn_7100001000")
 
@@ -106,10 +122,11 @@ class ModuleOriginal:
     of words, each a function; a None list is code outside every known function), and one page of read-only data
     at RODATA holding `table` at TABLE. `cells` are relocated data cells: (address held, cell's address)."""
 
-    def __init__(self, words=DISPATCH, table=VALUES, others=(), cells=(), part="rodata", reach=True):
+    def __init__(self, words=DISPATCH, table=VALUES, others=(), cells=(), part="rodata", reach=True,
+                 page_off=PAGE_OFF, lo_off=LO_OFF):
         words = list(words)
-        words[PAGE_OFF // 4] = adrp(9, TEXT + PAGE_OFF, TABLE)
-        words[LO_OFF // 4] = add(9, 9, TABLE & 0xFFF)
+        words[page_off // 4] = adrp(9, TEXT + page_off, TABLE)
+        words[lo_off // 4] = add(9, 9, TABLE & 0xFFF)
         blobs, self.sizes, at = [code(words)], {TEXT: 4 * len(words)}, TEXT + 4 * len(words)
         for fn in others:
             body = code(fn(at) if callable(fn) else fn)
@@ -122,7 +139,7 @@ class ModuleOriginal:
         page[TABLE - RODATA:TABLE - RODATA + len(table)] = table
         self.page, self.part, self.cells = bytes(page), part, sorted(cells)
         if not reach:
-            self.references_into = None
+            self.references_into = self.reaches_into = None
 
     def function(self, address: int) -> bytes:
         return self.text[address - TEXT:address - TEXT + self.sizes[address]]
@@ -138,9 +155,12 @@ class ModuleOriginal:
     def plt_import(self, address: int):
         return None
 
-    def references_into(self, lo: int, hi: int, own=(0, 0)):
+    def reaches_into(self, lo: int, hi: int, own=(0, 0)):
         functions = sorted((a, a + n) for a, n in self.sizes.items())
-        return asmdiff.Reach(self.text, TEXT, functions, self.cells).references_into(lo, hi, own)
+        return asmdiff.Reach(self.text, TEXT, functions, self.cells).reaches_into(lo, hi, own)
+
+    def references_into(self, lo: int, hi: int, own=(0, 0)):
+        return [a for a, _why in self.reaches_into(lo, hi, own)]
 
 
 def outside(make):
@@ -159,15 +179,23 @@ class Decode(unittest.TestCase):
         self.assertEqual((t.width, t.count, t.load, t.data), (4, 3, 32, VALUES))
 
     def test_the_project_compilers_shape_decodes(self):
-        # the same switch as the project's LLVM 9.0.1 compiles it (Compiled below): the index sign-extended after the
-        # compare, the adrp after that; page at 24, low half at 28
-        words = [0x79401808, 0x12844009, 0x0B090108, 0x7100091F, 0x540000C8, 0x93403D08, adrp(9), add(9, 9, 0),
-                 0xB8687920, RET, 0x2A1F03E0, RET]
-        res = asmdiff.FunctionResult("fn_7100001000", TEXT, 48, 48, [], {
-            24: asmdiff.ObjReloc(275, ".rodata", 0, section=True), 28: asmdiff.ObjReloc(277, ".rodata", 0, section=True)},
-            (asmdiff.ObjData((24,), VALUES, {}, 1),), ".text.fn_7100001000")
-        t = asmdiff.value_table(res, code(words), 24, 28)
+        res = ours(LLVM9, page_off=LLVM9_PAGE, lo_off=LLVM9_LO)
+        t = asmdiff.value_table(res, code(LLVM9), LLVM9_PAGE, LLVM9_LO)
         self.assertEqual((t.width, t.count, t.load), (4, 3, 32))
+
+    def test_a_refusal_says_why(self):
+        def why(words=DISPATCH, **kw):
+            return asmdiff.value_table_why(ours(words, **kw), code(words), PAGE_OFF, LO_OFF)
+        self.assertIsInstance(why(), asmdiff.ValueTable)
+        self.assertIn("2 sections of our object point into the table", why(users=2))
+        self.assertIn("holds relocations", why(table_relocs={0: asmdiff.ObjReloc(257, "x", 0)}))
+        self.assertIn("not plain read-only data", why(symbol=".rodata.str1.1"))
+        words = list(DISPATCH)
+        words[11] = 0xD61F0100                            # br x8
+        self.assertIn("indirect jump", why(words))
+        words = list(DISPATCH)
+        words[3] = 0x71000D1F                             # cmp w8, #3: four entries
+        self.assertIn("4 entries of 4 bytes, more than our table's 12 bytes", why(words))
 
     def test_only_the_entries_the_compare_allows_are_compared(self):
         t = self.table(table=VALUES + b"\xee" * 8)   # whatever follows in our .rodata is not the table
@@ -292,6 +320,12 @@ class Compare(unittest.TestCase):
         self.assertUnchecked(self.report(others=[derived_into]))
         self.assertChecked(self.report(others=[derived_away]))   # another object's address, passed on
 
+    def test_an_add_into_the_pages_own_register_forms_an_address(self):
+        # adrp x8; add x8, x8, #lo: the usual way to address another object on the page (the review of 2026-12-14
+        # found the table refused; this add was taken for a store of the page)
+        other = lambda at: [adrp(8, at, TABLE), add(8, 8, 0x100), ldr_w(0, 8, 4), RET]
+        self.assertChecked(self.report(others=[other]))
+
     def test_the_page_is_followed_until_overwritten(self):
         killed = lambda at: [adrp(8, at, TABLE), movz_w(8, 1), add(0, 8, TABLE & 0xFFF), RET]
         self.assertChecked(self.report(others=[killed]))
@@ -314,9 +348,54 @@ class Compare(unittest.TestCase):
         self.assertUnchecked(self.report(cells=[(TABLE + 8, RODATA + 0x800)]))
         self.assertChecked(self.report(cells=[(TABLE + 12, RODATA + 0x800)]))   # just past the table
 
-    def test_an_adrp_outside_every_known_function_counts(self):
-        stray = outside(lambda at: [adrp(8, at, TABLE), RET])
-        self.assertUnchecked(self.report(others=[stray]))
+    def test_code_outside_every_known_function_is_followed_like_a_function(self):
+        # (no FDE gives its bounds: the stretch between the known functions around it stands for them)
+        away = outside(lambda at: [adrp(8, at, TABLE), ldr_w(0, 8, 0x100), RET])
+        returned = outside(lambda at: [adrp(0, at, TABLE), RET])
+        into = outside(lambda at: [adrp(8, at, TABLE), ldr_w(0, 8, 0x20C), RET])
+        self.assertChecked(self.report(others=[away]))
+        self.assertUnchecked(self.report(others=[returned]))
+        self.assertUnchecked(self.report(others=[into, [RET]]))   # a known function after it bounds it
+
+    def test_another_functions_jump_table_on_the_same_page(self):
+        # A switch's jump table at RODATA + 0x100, its base live at the `br`: followed from every instruction of the
+        # function (where the jump may land), it reaches only its own table.
+        def jumps(at, case=movz_w(0, 1)):
+            return [adrp(9, at, TABLE), add(9, 9, 0x100), 0x71000C1F,   # cmp w0, #3
+                    0x54000108,                                         # b.hi +8 words
+                    adr(10, at + 16, at + 32), 0x3860692B,              # adr x10, cases; ldrb w11, [x9, x0]
+                    0x8B0B094A, 0xD61F0140,                             # add x10, x10, x11, lsl #2; br x10
+                    case, RET, movz_w(0, 2), RET]
+        self.assertChecked(self.report(others=[jumps]))
+        # a case that loads at an offset from the jump table's base into the value table counts
+        into = lambda at: jumps(at, ldr_w(0, 9, 0x10C))
+        rep = self.report(others=[into])
+        self.assertUnchecked(rep)
+        self.assertIn("an address live at an indirect jump may reach the table", rep.notes[0][1])
+
+    def test_the_project_compilers_shape_with_neighbours(self):
+        # the function the review of 2026-12-14 found unverified, as LLVM 9 lays it out (synthetic bytes, a made-up
+        # table), among a jump-table dispatch and code without known bounds that use the same page for other objects
+        res = ours(LLVM9, page_off=LLVM9_PAGE, lo_off=LLVM9_LO)
+        neighbours = [lambda at: [adrp(8, at, TABLE), add(8, 8, 0x100), 0xB8605900, 0xD61F0100],   # br x8
+                      outside(lambda at: [adrp(1, at, TABLE), add(1, 1, 0x40), bl(-100), RET]),
+                      [RET]]
+        original = ModuleOriginal(LLVM9, others=neighbours, page_off=LLVM9_PAGE, lo_off=LLVM9_LO)
+        rep = asmdiff.check_relocs(res, original, lambda sym: None)
+        self.assertEqual((rep.checked["valuetable"], dict(rep.unchecked), rep.mismatches, rep.notes),
+                         (1, {}, [], []))
+
+    def test_an_unchecked_table_says_why(self):
+        rep = self.report(others=[lambda at: [adrp(8, at, TABLE), 0xD61F0020]])   # br x1 with the page live
+        self.assertEqual(rep.notes, [(PAGE_OFF, "not verified as a value table: decoded (3 entries of 4 bytes), but "
+                                                f"1 other place(s) of the original may reach its table: "
+                                                f"{TEXT + 48:#x} (the page is live at an indirect jump)")])
+        rep = self.report(res=ours(users=2))
+        self.assertEqual(rep.notes, [(PAGE_OFF, "not verified as a value table: 2 sections of our object point into "
+                                                "the table (a private table has one: the function's)")])
+        rep = self.report(reach=False)
+        self.assertIn("the original cannot say what else reaches its table", rep.notes[0][1])
+        self.assertEqual(self.report().notes, [])
 
     def test_our_own_function_is_not_another(self):
         # the function's own adrp is the one it decodes; Reach leaves the function's own range out
@@ -325,6 +404,30 @@ class Compare(unittest.TestCase):
         reach = asmdiff.Reach(original.text, TEXT, functions, [])
         self.assertEqual(reach.references_into(TABLE, TABLE + 12), [TEXT + PAGE_OFF])
         self.assertEqual(reach.references_into(TABLE, TABLE + 12, (TEXT, TEXT + 48)), [])
+
+
+@unittest.skipUnless(asmdiff, "needs pyelftools")
+class Reasons(unittest.TestCase):
+    """Why a table stayed unchecked reaches check.py's UNCHECKED line (asmdiff.py -v prints the same notes)."""
+
+    def test_the_unchecked_line_names_why(self):
+        scope = f"{TEXT:#x}"
+        args = argparse.Namespace(update=False, raise_reloc_ceiling=None, version="2.1.0", reloc_class=None,
+                                  raise_why=None, raised_by=None, own_table_compared=None)
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as d:
+            path, table = Path(d) / "reloc_ceiling.csv", Path(d) / "reloc_classes.csv"
+            reloc_ceiling.write({}, path)
+            table.write_text("class,approved,decided,what\nother,no,,g\n", encoding="utf-8")
+            with mock.patch.object(reloc_ceiling, "PATH", path), \
+                    mock.patch.object(reloc_ceiling, "CLASSES_PATH", table), contextlib.redirect_stdout(out):
+                rises = check.unchecked_ratchet(
+                    Counter({(scope, "section"): 1}), {}, {scope: ("O", "fn_7100001000", 1.0)}, args, failed=False,
+                    classes_of={scope: (Counter({"other": 1}), [])},
+                    notes_of={scope: ["+0x18 not verified as a value table: the function has an indirect jump"]})
+        self.assertEqual(rises, [(scope, "section", 1, 0)])
+        self.assertIn("UNCHECKED  0x7100001000  fn_7100001000  section 1 > ceiling 0: +0x18 not verified as a value "
+                      "table: the function has an indirect jump", out.getvalue())
 
 
 @unittest.skipUnless(asmdiff, "needs pyelftools")

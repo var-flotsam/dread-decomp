@@ -391,10 +391,12 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   compare allows (else a `RELOC ... valuetable` line); and nothing else of the original forms or holds an address
   in it: every `adrp` to its page in another function is followed through that function's code until the page
   register is overwritten (an address formed in the table, any other use of the page itself, the page as an
-  argument or live at an indirect jump all count; an `adrp` outside every known function counts), and every
-  `adr`, literal load and relocated data cell is compared. A table that fails a condition the tool cannot settle
-  (shared in our object or the original, a dispatch it does not decode) stays unchecked in `other`, refused as
-  before. `tools/dread/reloc_ceiling.py`'s `classify` sorts each unchecked reference and
+  argument or live at an indirect jump all count; an address formed elsewhere on the page and live at an
+  indirect jump counts when an instruction of that function adds to it or accesses at an offset from it into the
+  table; code without an FDE is followed between the functions around it), and every `adr`, literal load and
+  relocated data cell is compared. A table that fails a condition the tool cannot settle (shared in our object
+  or the original, a dispatch it does not decode) stays unchecked in `other`, refused as before; `asmdiff.py -v`
+  and `check.py`'s `UNCHECKED` line say which condition (`not verified as a value table: ...`). `tools/dread/reloc_ceiling.py`'s `classify` sorts each unchecked reference and
   runs the per-site checks it can make mechanically (the static's or guard's address problem from
   `inline_statics.py`: shared, named global, not writable data, guard order, a guard without its static); a raise
   whose references are not all in approved classes that `--reloc-class` names, or that fails a check, prints

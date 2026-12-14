@@ -36,10 +36,10 @@ compare_value_table, kind `valuetable`): it is the compiler's private table for 
 relocation of its own, no other section of our object points into it, and the dispatch that reads it is
 decoded: a compare and an out-of-range branch, then an indexed load from the adrp + add's register), the
 original's bytes at the address its instructions encode, in its read-only data, equal ours over every entry
-the compare allows, and nothing else of the original forms or holds an address in it (Original.references_into:
+the compare allows, and nothing else of the original forms or holds an address in it (Original.reaches_into:
 every `adrp` to its page followed through its function, every `adr`, literal load and relocated data cell).
-A table another part of the original reaches stays unchecked, as before; a different place or different bytes
-are a mismatch.
+A table another part of the original reaches stays unchecked, as before, with why in RelocReport.notes (printed
+by -v and on check.py's UNCHECKED line); a different place or different bytes are a mismatch.
 Conditional branches, other section-relative references (a table whose dispatch is not decoded, wide
 strings, local data) and symbols that do not resolve are counted as unchecked by kind, never as a
 mismatch; the references to guard variables and inline functions' statics among the unresolved ones
@@ -389,6 +389,10 @@ class RelocReport:
     pairs: dict[int, int] = field(default_factory=dict)
     checked_at: set[int] = field(default_factory=set)
     unresolved_at: set[int] = field(default_factory=set)
+    # (page offset, why) of each section reference left unchecked that check_relocs tried as a switch's value lookup
+    # table and could not verify (value_table_why, compare_value_table): `asmdiff.py -v` and check.py's UNCHECKED
+    # line print them, addresses and words only
+    notes: list[tuple[int, str]] = field(default_factory=list)
 
     def merge(self, other: RelocReport) -> None:
         self.checked.update(other.checked)
@@ -486,9 +490,13 @@ class Original:
         return None, None
 
     def references_into(self, lo: int, hi: int, own: tuple[int, int] = (0, 0)) -> list[int]:
-        """Reach.references_into over the module: what outside `own` forms or holds an address in [lo, hi) (a value
-        table's third condition, compare_value_table). The index is built on first use, once per Original (check.py
-        shares one across its worker threads)."""
+        """The addresses reaches_into finds, without the reasons."""
+        return [address for address, _why in self.reaches_into(lo, hi, own)]
+
+    def reaches_into(self, lo: int, hi: int, own: tuple[int, int] = (0, 0)) -> list[tuple[int, str]]:
+        """Reach.reaches_into over the module: what outside `own` forms or holds an address in [lo, hi), and why (a
+        value table's third condition, compare_value_table). The index is built on first use, once per Original
+        (check.py shares one across its worker threads)."""
         with _REACH_LOCK:
             if getattr(self, "_reach", None) is None:
                 mod = self.img.mod
@@ -503,7 +511,7 @@ class Original:
                         if target is not None:
                             cells.append((target, BASE + off))
                 self._reach = Reach(text, BASE + mod.text.mem_offset, functions, sorted(cells))
-        return self._reach.references_into(lo, hi, own)
+        return self._reach.reaches_into(lo, hi, own)
 
     def plt_import(self, address: int) -> str | None:
         """The import a PLT stub at `address` jumps through (adrp x16; ldr x17, [x16, #lo12]), else None."""
@@ -518,7 +526,8 @@ class Original:
         return name
 
 
-_REACH_LOCK = threading.Lock()   # Original.references_into builds its index once (a module-wide lock: no lock to pickle)
+# Original.reaches_into builds its index once (a module-wide lock: no lock to pickle)
+_REACH_LOCK = threading.Lock()
 
 GOT_BOUNDS = ROOT / "data" / "got_bounds.csv"
 
@@ -641,7 +650,8 @@ def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None) -> li
                         targets_by_section.setdefault(target, {})[r["r_offset"]] = at
                         anchors.setdefault(at[0], set()).add(at[1])
         starts = {k: sorted(anchor) for k, anchor in anchors.items()}
-        pointing: dict[int, list[tuple[int, int]]] = {}   # section -> (offset in it, section whose relocation points there)
+        # section -> (offset in it, section whose relocation points there)
+        pointing: dict[int, list[tuple[int, int]]] = {}
         for source, targets in targets_by_section.items():
             for shndx, off in targets.values():
                 pointing.setdefault(shndx, []).append((off, source))
@@ -1291,8 +1301,15 @@ class ValueTable:
 
 
 def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, span: int = 12) -> ValueTable | None:
-    """The switch value lookup table that the adrp at `page_off` and the add at `lo_off` address, or None when the
-    reference is not one this decodes. `code` is the original's (check_relocs runs on functions whose bytes match).
+    """value_table_why's table, or None when it gives a reason instead."""
+    table = value_table_why(res, code, page_off, lo_off, span)
+    return table if isinstance(table, ValueTable) else None
+
+
+def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int, span: int = 12) -> ValueTable | str:
+    """The switch value lookup table that the adrp at `page_off` and the add at `lo_off` address, or, when the
+    reference is not one this decodes, why not, in words (check_relocs keeps it for `asmdiff.py -v` and check.py's
+    UNCHECKED line). `code` is the original's (check_relocs runs on functions whose bytes match).
 
     The reference must be section-relative into read-only data other than a string or constant-pool section (no
     symbol of the object covers it: a table the compiler made, with no source name), the range carry no relocation
@@ -1311,27 +1328,31 @@ def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sp
     a 64-bit compare, a 32-bit write of the index just before a 32-bit compare, or an `and` that clears the upper
     half. Our table must hold the `count` entries the compare allows."""
     if not res.section.startswith(".text.") or not res.bytes_match:
-        return None
+        return "not in a function section of its own, or its bytes differ"
     page, lo = res.relocs[page_off], res.relocs[lo_off]
     if not page.section or page.type != 275 or lo.type != 277 or page.data is not None:
-        return None
+        return "not an adrp and add pair into a section"
     if not (page.symbol == ".rodata" or page.symbol.startswith(".rodata.")) \
             or page.symbol.startswith((".rodata.str", ".rodata.cst")):
-        return None
+        return "not plain read-only data (a string or constant-pool section, or writable)"
     ours = next((d for d in res.rodata if d.via in ((page_off,), (lo_off,))), None)
-    if ours is None or ours.relocs or not ours.data or ours.users != 1:
-        return None
+    if ours is None or not ours.data:
+        return "our object has no data where the pair points"
+    if ours.relocs:
+        return "our table holds relocations (addresses, not values)"
+    if ours.users != 1:
+        return f"{ours.users} sections of our object point into the table (a private table has one: the function's)"
 
     def at(o: int) -> int:
         return struct.unpack_from("<I", code, o)[0]
     adrp, add = at(page_off), at(lo_off)
     if adrp & 0x9F000000 != 0x90000000 or add & 0xFFC00000 != 0x91000000 or (add >> 5) & 31 != adrp & 31:
-        return None
+        return "the pair is not an adrp and an add of its page"
     table_reg = add & 31
     load_off = next((o for o in range(lo_off + 4, min(len(code), lo_off + 4 + 4 * span), 4)
                      if at(o) & 0x3B200C00 == 0x38200800 and (at(o) >> 5) & 31 == table_reg), None)
     if load_off is None:
-        return None
+        return f"no load indexed from the table register within {span} instructions of the add"
     w = at(load_off)
     size, simd, opc = w >> 30, (w >> 26) & 1, (w >> 22) & 3
     if simd:
@@ -1340,30 +1361,31 @@ def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sp
         elif opc == 3 and size == 0:
             width = 16
         else:
-            return None                                    # a store
+            return "the indexed access is a store"
     elif opc == 0 or (size == 3 and opc != 1) or (size == 2 and opc == 3):
-        return None                                        # a store, PRFM, or unallocated
+        return "the indexed access is a store, a prefetch or unallocated"
     else:
         width = 1 << size
     option, scaled, index = (w >> 13) & 7, (w >> 12) & 1, (w >> 16) & 31
     if option not in (2, 3, 6, 7) or (width > 1 and not scaled) or index in (31, table_reg):
-        return None
+        return "the load's index is not scaled to the entry, or is the table register"
 
     # The compare: the nearest `b.hi`/`b.hs` before the load, directly after a compare of the index.
     first = max(0, load_off - 4 * span)
     cond_off = next((o for o in range(load_off - 4, first - 4, -4) if _is_branch(at(o))), None)
     if cond_off is None or cond_off < 4 or at(cond_off) & 0xFF00001F not in (0x54000008, 0x54000002):
-        return None
+        return "the nearest branch before the load is not a b.hi or b.hs"
     cmp = at(cond_off - 4)
     if cmp & 0x7F80001F != 0x7100001F or (cmp >> 5) & 31 != index:
-        return None
+        return "the b.hi or b.hs does not follow a compare of the load's index with an immediate"
     cmp_off = cond_off - 4
     k = (cmp >> 10) & 0xFFF
     if cmp & 0x400000:
         k <<= 12
     count = k + 1 if at(cond_off) & 0xF == 8 else k
     if count < 1 or count * width > len(ours.data):
-        return None
+        return (f"the compare lets the load read {count} entries of {width} bytes, more than our table's "
+                f"{len(ours.data)} bytes")
     # How far the index is bounded: its low 32 bits by any compare; all 64 by a 64-bit one, or by a 32-bit write of
     # the index directly before a 32-bit one (data processing with sf = 0 clears the upper half).
     full = bool(cmp >> 31)
@@ -1377,21 +1399,22 @@ def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sp
             full, start = True, min(start, cmp_off - 4)
 
     # Straight-line from `start` to the load: no branch but the compare's, nothing a branch lands on, the table
-    # register written by its add only, the index only by an `and`, a `ubfx #0`, a `mov wI, wI` or a sign extension that keeps it after the compare.
+    # register written by its add only, the index only by an `and`, a `ubfx #0`, a `mov wI, wI` or a sign extension
+    # that keeps it after the compare.
     for o in range(start + 4, load_off, 4):
         v = at(o)
         if o == cond_off:
             continue
         if _is_branch(v):
-            return None
+            return "a branch between the compare and the load"
         writes = _writes(v)
         if o > lo_off and table_reg in writes or page_off < o < lo_off and adrp & 31 in writes:
-            return None
+            return "the table register is written between the add and the load"
         if o > cmp_off and index in writes:
             if v & 0x7F800000 == 0x12000000 and v & 31 == index and (v >> 5) & 31 == index:   # AND (immediate)
                 mask = _bitmask((v >> 22) & 1, (v >> 16) & 0x3F, (v >> 10) & 0x3F, 64 if v >> 31 else 32)
                 if mask is None:
-                    return None
+                    return "an and of the index with a mask that does not decode"
                 full = full or not v >> 31 or mask < 1 << 32
             elif v == 0x2A0003E0 | index << 16 | index:   # MOV wI, wI: zero-extends
                 full = True
@@ -1403,30 +1426,31 @@ def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sp
                 full = True                               # SXTB, SXTH, SXTW: the low n bits, whose sign bit the
                                                           # compare keeps clear, so the index itself, in all 64 bits
             else:
-                return None
+                return ("the index is changed between the compare and the load other than by and, ubfx, mov or a "
+                        "sign extension")
     if option in (3, 7) and not full:
-        return None
+        return "a 64-bit index whose upper half nothing bounds"
     landing = set()
     for o in range(0, len(code) - 3, 4):
         v = at(o)
         if _indirect_jump(v):
-            return None
+            return "the function has an indirect jump (targets the code does not say)"
         t = _direct_target(v, o)
         if t is not None:
             landing.add(t)
     if any(start < t <= load_off for t in landing):
-        return None
+        return "a branch of the function lands between the compare and the load"
     return ValueTable(ours.data[:count * width], width, count, load_off)
 
 
 def compare_value_table(table: ValueTable, res: FunctionResult, original: Original, page_off: int,
-                        lo_off: int) -> RelocMismatch | None | bool:
+                        lo_off: int) -> RelocMismatch | None | str:
     """The owner's conditions for a function's own switch value lookup table (2026-12-08): None when the original's
     table, at the address its adrp + add encode, lies in the module's read-only data and holds our table's bytes over
     every entry the function may read, and no other function or data of the original reaches it
-    (Original.references_into); a mismatch of kind `valuetable` when the place or the bytes differ; False when they
-    agree but something else of the original reaches the table, or the original cannot say what does (the reference
-    then stays unchecked, as before)."""
+    (Original.reaches_into); a mismatch of kind `valuetable` when the place or the bytes differ; why not, in words,
+    when they agree but something else of the original reaches the table, or the original cannot say what does (the
+    reference then stays unchecked, as before)."""
     orig = original.function(res.address)
     page, lo = (struct.unpack_from("<I", orig, o)[0] for o in (page_off, lo_off))
     where = adrp_target(page, res.address + page_off) + lo12_field(lo, 277)
@@ -1441,15 +1465,41 @@ def compare_value_table(table: ValueTable, res: FunctionResult, original: Origin
     if theirs != table.data:
         i = next(i for i in range(len(table.data)) if theirs is None or theirs[i] != table.data[i]) // table.width
         return fail(f"the original's entry {i} differs")
-    reach = getattr(original, "references_into", None)
-    if reach is None:
-        return False
-    others = reach(where, where + len(table.data), (res.address, res.address + len(orig)))
-    return None if others == [] else False
+    span = (where, where + len(table.data), (res.address, res.address + len(orig)))
+    reaches = getattr(original, "reaches_into", None)
+    if reaches is not None:
+        others = reaches(*span)
+    elif getattr(original, "references_into", None) is not None:
+        others = [(a, "") for a in original.references_into(*span)]
+    else:
+        return "the original cannot say what else reaches its table"
+    if not others:
+        return None
+    shown = ", ".join(f"{a:#x}" + (f" ({why})" if why else "") for a, why in others[:3])
+    more = f" and {len(others) - 3} more" if len(others) > 3 else ""
+    return f"{len(others)} other place(s) of the original may reach its table: {shown}{more}"
+
+
+def _offset_access(w: int) -> tuple[int, int, bool] | None:
+    """(immediate, bytes, True) for an add of an unshifted immediate to the register in field 5-9 (an address formed,
+    counted as one byte); (offset, bytes it accesses, False) for a load or store at an immediate offset from it
+    (unsigned offset, unscaled, or a pair's signed offset); else None."""
+    if w & 0xFFC00000 == 0x91000000:                                    # ADD xD, xN, #imm (unshifted)
+        return (w >> 10) & 0xFFF, 1, True
+    if w & 0x3B000000 == 0x39000000:                                    # LDR/STR [xN, #imm] (unsigned offset)
+        scale = 4 if w & 0x04800000 == 0x04800000 else w >> 30
+        return ((w >> 10) & 0xFFF) << scale, 1 << scale, False
+    if w & 0x3B200C00 == 0x38000000:                                    # LDUR/STUR [xN, #simm9] (unscaled)
+        scale = 4 if w & 0x04800000 == 0x04800000 else w >> 30
+        return _sext((w >> 12) & 0x1FF, 9), 1 << scale, False
+    if w & 0x3B800000 == 0x29000000:                                    # LDP/STP [xN, #simm7] (signed offset)
+        scale = (2 + (w >> 31)) if not w & 0x04000000 else 2 + (w >> 30)
+        return _sext((w >> 15) & 0x7F, 7) * (1 << scale), 2 << scale, False
+    return None
 
 
 class Reach:
-    """What in a module forms or holds an address (Original.references_into, for a value table's third condition): an
+    """What in a module forms or holds an address (Original.reaches_into, for a value table's third condition): an
     index of its code, built once: every `adrp` by the page it computes, every `adr` and literal load by its target;
     and every relocated cell of its data by the address it holds. `text` is the code segment's bytes at absolute
     address `text_base`; `functions` the (start, end) of each known function, sorted; `cells` (address the cell
@@ -1481,47 +1531,60 @@ class Reach:
     def word(self, address: int) -> int:
         return self.words[(address - self.base) // 4]
 
-    def function_of(self, pc: int) -> tuple[int, int] | None:
+    def function_of(self, pc: int) -> tuple[int, int]:
+        """The known function holding `pc`, or, for code outside every known function (no FDE says its bounds), the
+        stretch between the known functions around it, followed like a function."""
         i = bisect.bisect_right(self.starts, pc) - 1
         if i >= 0 and self.functions[i][0] <= pc < self.functions[i][1]:
             return self.functions[i]
-        return None
+        start = self.functions[i][1] if i >= 0 else self.base
+        end = self.starts[i + 1] if i + 1 < len(self.starts) else self.base + 4 * len(self.words)
+        return start, end
 
     def references_into(self, lo: int, hi: int, own: tuple[int, int] = (0, 0)) -> list[int]:
-        """The addresses of the instructions outside [own) and of the data cells that form or hold an address in
-        [lo, hi): a cell whose relocation, or an `adr` or literal load whose target, lies there; an `adrp` to a page
-        the range touches from which its function's code may form such an address, or use the page itself another
-        way (_page_reaches); and an `adrp` outside every known function, whose use is not followed."""
+        """The addresses of what reaches [lo, hi) from outside [own) (reaches_into), without the reasons."""
+        return [address for address, _why in self.reaches_into(lo, hi, own)]
+
+    def reaches_into(self, lo: int, hi: int, own: tuple[int, int] = (0, 0)) -> list[tuple[int, str]]:
+        """The instructions outside [own) and the data cells that form or hold an address in [lo, hi), each with why:
+        a cell whose relocation, or an `adr` or literal load whose target, lies there; an `adrp` to a page the range
+        touches from which the code that follows it may form such an address, or use the page itself another way
+        (_page_reaches). Sorted by address."""
         out = []
-        for table in (self.direct, self.cells):
+        for table, why in ((self.direct, "an adr or literal load of an address in it"),
+                           (self.cells, "a data cell holding an address in it")):
             i = bisect.bisect_left(table, (lo, -1))
             while i < len(table) and table[i][0] < hi:
                 if not own[0] <= table[i][1] < own[1]:
-                    out.append(table[i][1])
+                    out.append((table[i][1], why))
                 i += 1
         for page in range(lo & ~0xFFF, hi, 0x1000):
             for pc in self.pages.get(page, ()):
                 if own[0] <= pc < own[1]:
                     continue
-                fn = self.function_of(pc)
-                if fn is None or self._page_reaches(pc, fn, page, lo, hi):
-                    out.append(pc)
+                why = self._page_reaches(pc, self.function_of(pc), page, lo, hi)
+                if why is not None:
+                    out.append((pc, why))
         return sorted(out)
 
-    def _page_reaches(self, pc: int, fn: tuple[int, int], page: int, lo: int, hi: int, limit: int = 20000) -> bool:
-        """Whether the page the adrp at `pc` sets may reach [lo, hi), followed through its function's code from there
-        (fall-through and direct branches inside the function, each instruction once for each set of values known).
+    def _page_reaches(self, pc: int, fn: tuple[int, int], page: int, lo: int, hi: int,
+                      limit: int = 200000) -> str | None:
+        """Why the page the adrp at `pc` sets may reach [lo, hi), or None: it is followed through the code of `fn`
+        (its function, or the stretch of code without known bounds it lies in) from there, by fall-through and by
+        direct branches inside `fn`, each instruction once for each set of values known.
 
         The values followed are the page and the addresses an add of an immediate forms from a value followed; a
         load or store at an immediate offset from one forms an address too. An address formed in the range counts.
         Any other use of the page itself counts, since what it then forms is not known: a register operand, a copy,
-        a store of it, an argument (x0-x7) at a call, a return or a branch out of the function, or any value
-        followed still live at an indirect jump. Another use of an address formed outside the range does not: what
-        indexes from an object stays in that object (an object of the original that a register index or a callee
-        ran past into the table would be read past its end)."""
+        a store of it, an argument (x0-x7) at a call, a return or a branch out of `fn`, or the page live at an
+        indirect jump. Another use of an address formed outside the range does not: what indexes from an object
+        stays in that object (an object of the original that a register index or a callee ran past into the table
+        would be read past its end). An address live at an indirect jump (a jump table's base, say) counts when any
+        instruction of `fn`, where the jump may land, adds to its register, or loads or stores at an offset from it,
+        into the range; past `fn` it is an argument like any other."""
         reg = self.word(pc) & 31
         if reg == 31:
-            return False                                                # adrp to the zero register
+            return None                                                 # adrp to the zero register
         base, size = fn[0], fn[1] - fn[0]
 
         def inside(address: int, width: int = 1) -> bool:
@@ -1529,6 +1592,7 @@ class Reach:
 
         todo = [(pc + 4 - base, ((reg, "page", page),))]
         seen: set = set()
+        spread: set = set()
         steps = 0
         while todo:
             off, frozen = todo.pop()
@@ -1540,49 +1604,49 @@ class Reach:
                 seen.add(key)
                 steps += 1
                 if steps > limit:
-                    return True                                         # too many paths to follow: assume it does
+                    return "too many paths to follow"
                 w = self.word(base + off)
                 known = _regs(w)
                 reads, writes = (_fields(w), _fields(w)) if known is None else known
                 rd, rn = w & 31, (w >> 5) & 31
                 formed: dict[int, tuple[str, int]] = {}
                 handled: set[int] = set()
-                if rn in values and w & 0xFFC00000 == 0x91000000:       # ADD xD, xV, #imm (unshifted)
-                    address = values[rn][1] + ((w >> 10) & 0xFFF)
-                    if inside(address):
-                        return True
-                    formed[rd] = ("address", address)
-                    handled.add(rn)
-                elif rn in values and w & 0x3B000000 == 0x39000000:     # LDR/STR [xV, #imm] (unsigned offset)
-                    scale = 4 if w & 0x04800000 == 0x04800000 else w >> 30
-                    if inside(values[rn][1] + (((w >> 10) & 0xFFF) << scale), 1 << scale):
-                        return True
-                    handled.add(rn)
-                elif rn in values and w & 0x3B200C00 == 0x38000000:     # LDUR/STUR [xV, #simm9] (unscaled)
-                    scale = 4 if w & 0x04800000 == 0x04800000 else w >> 30
-                    if inside(values[rn][1] + _sext((w >> 12) & 0x1FF, 9), 1 << scale):
-                        return True
-                    handled.add(rn)
-                elif rn in values and w & 0x3B800000 == 0x29000000:     # LDP/STP [xV, #simm7] (signed offset)
-                    scale = (2 + (w >> 31)) if not w & 0x04000000 else 2 + (w >> 30)
-                    if inside(values[rn][1] + _sext((w >> 15) & 0x7F, 7) * (1 << scale), 2 << scale):
-                        return True
+                access = _offset_access(w) if rn in values else None
+                if access is not None:
+                    delta, width, is_add = access
+                    if inside(values[rn][1] + delta, width):
+                        return "forms an address in the table" if is_add else \
+                            "loads or stores at an offset into the table"
+                    if is_add:                                          # a new address
+                        formed[rd] = ("address", values[rn][1] + delta)
                     handled.add(rn)
                 uses = set(reads)
                 if handled:
                     uses.discard(rn)
-                    gp_store = not w & 0x04000000 and (w >> 22) & (1 if w & 0x38000000 == 0x28000000 else 3) == 0
+                    gp_store = not access[2] and not w & 0x04000000 \
+                        and (w >> 22) & (1 if w & 0x38000000 == 0x28000000 else 3) == 0
                     if gp_store and (rd == rn or w & 0x38000000 == 0x28000000 and (w >> 10) & 31 == rn):
                         uses.add(rn)                                    # the value itself stored
                 if any(values.get(r, ("", 0))[0] == "page" for r in uses):
-                    return True                                         # another use of the page itself
+                    return "uses the page another way (a register operand, a copy or a store)"
                 page_args = any(r <= 7 and k == "page" for r, (k, _v) in values.items())
                 if w & 0xFE000000 == 0xD6000000:                        # BR, BLR, RET
                     opc = (w >> 21) & 0xF
-                    if opc in (0, 8):
-                        return True                                     # an indirect jump with a value live
+                    if opc in (0, 8):                                   # an indirect jump
+                        if any(k == "page" for k, _v in values.values()):
+                            return "the page is live at an indirect jump"
+                        for r, (_k, v) in values.items():               # it may land anywhere in fn
+                            if (r, v) in spread:
+                                continue
+                            spread.add((r, v))
+                            for o in range(0, size - 3, 4):
+                                u = self.word(base + o)
+                                access = _offset_access(u) if (u >> 5) & 31 == r else None
+                                if access is not None and inside(v + access[0], access[1]):
+                                    return "an address live at an indirect jump may reach the table"
+                        break
                     if page_args:
-                        return True
+                        return "passes the page to a call" if opc in (1, 9) else "returns the page"
                     if opc in (1, 9):                                   # a call: x0-x18 and x30 do not survive
                         values = {r: v for r, v in values.items() if 19 <= r <= 28}
                         off += 4
@@ -1590,7 +1654,7 @@ class Reach:
                     break                                               # a return
                 if w & 0xFC000000 == 0x94000000:                        # BL
                     if page_args:
-                        return True
+                        return "passes the page to a call"
                     values = {r: v for r, v in values.items() if 19 <= r <= 28}
                     off += 4
                     continue
@@ -1601,13 +1665,13 @@ class Reach:
                 if target is not None:                                  # B, B.cond, CBZ/CBNZ, TBZ/TBNZ
                     if not 0 <= target < size:
                         if page_args:
-                            return True                                 # a tail branch may pass it on
+                            return "passes the page on by a branch out of its function"
                     elif values:
                         todo.append((target, tuple((r, k, v) for r, (k, v) in values.items())))
                     if w & 0xFC000000 == 0x14000000:                    # B: no fall-through
                         break
                 off += 4
-        return False
+        return None
 
 
 def check_relocs(res: FunctionResult, original: Original, resolve=default_resolve) -> RelocReport:
@@ -1693,22 +1757,28 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                 else:
                     rep.mismatches.append(mismatch)
                 continue
-            values = value_table(res, orig, off, partner[off])
-            if values is not None:
+            values = value_table_why(res, orig, off, partner[off])
+            if isinstance(values, ValueTable):
                 verdict = compare_value_table(values, res, original, off, partner[off])
                 if verdict is None:
                     rep.checked["valuetable"] += 1
                     continue
-                if verdict is not False:
+                if isinstance(verdict, RelocMismatch):
                     rep.mismatches.append(verdict)
                     continue
                 # Another part of the original reaches the table, or nothing says what does: unchecked, as before.
+                values = f"decoded ({values.count} entries of {values.width} bytes), but {verdict}"
+            not_verified = values
+        else:
+            not_verified = None
         if r.section:
             kind = "string" if r.symbol.startswith(".rodata.str") else "section"
             read = getattr(original, "data_at", None)
             if r.data is None or read is None or r.type not in ADRP_TYPES or off not in partner:
                 rep.unchecked[kind] += 1
                 rep.sections.append((r.symbol, kind))
+                if kind == "section" and not_verified is not None:
+                    rep.notes.append((off, f"not verified as a value table: {not_verified}"))
                 continue
             # The content of a string literal or constant-pool entry: the bytes at the address the
             # original's ADRP + lo12 pair encodes must be the ones our object points at.
@@ -2092,6 +2162,9 @@ def main() -> int:
                 for m in rep.mismatches:
                     sym = full_names.get(m.symbol, m.symbol)
                     print(f"  RELOC  {format_mismatch(m, strip_params(sym))}")
+                if args.verbose:
+                    for off, why in rep.notes:
+                        print(f"  UNCHECKED  +{off:#x}  {why}")
             if args.verbose and not r.matching:
                 print_side_by_side(r, original, codes[r.symbol])
     print(f"{matched}/{total} functions match")
