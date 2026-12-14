@@ -999,10 +999,25 @@ def tag_index_rows(entries: list[tuple[Path, dict]]) -> list[list]:
 def write_tag_index(version: str, entries: list[tuple[Path, dict]], complete: bool) -> None:
     """Write tag_index_rows of a run's entries to build/check/<version>/tag_index.json, for object_tag_findings.
     `complete`: every source compiled (a failed compile leaves its definitions out of the rows). Not a cache: no run
-    of check.py reads it, and nothing check.py reports depends on it."""
+    of check.py reads it, and nothing check.py reports depends on it. `source` (the checkout's folder name) and
+    `written` (seconds since the epoch) say where it came from and how old it is: the build/ folder is shared by
+    every worktree, so the run that wrote it may be another checkout's (tag_index_origin)."""
     path = cache_dir(version) / TAG_INDEX
     path.parent.mkdir(parents=True, exist_ok=True)
-    write_json(path, {"complete": complete, "rows": tag_index_rows(entries)})
+    write_json(path, {"complete": complete, "source": ROOT.name, "written": int(time.time()),
+                      "rows": tag_index_rows(entries)})
+
+
+def tag_index_origin(index: dict, now: float | None = None) -> str:
+    """Where the tag index came from and how old it is, as `index from <checkout>, <age> old`."""
+    source = index.get("source") if isinstance(index.get("source"), str) else "an unknown checkout"
+    written = index.get("written")
+    if not isinstance(written, (int, float)):
+        return f"index from {source}, age unknown"
+    seconds = max(0, int((time.time() if now is None else now) - written))
+    age = (f"{seconds} s" if seconds < 120 else f"{seconds // 60} min" if seconds < 7200
+           else f"{seconds // 3600} h" if seconds < 172800 else f"{seconds // 86400} d")
+    return f"index from {source}, {age} old"
 
 
 def read_tag_index(version: str) -> dict | None:

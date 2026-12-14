@@ -22,8 +22,15 @@ rest of the tree, or this object defines an address another source reaches throu
 gets a `TAG  <addr>  <names>` line and counts as not matching, since check.py would fail the run. The
 rest of the tree is what the last check.py run recorded (build/check/<version>/tag_index.json), with
 this source's own rows replaced by this build's: no pass over the tree. Without that file only this
-object is compared, and a `TAGS` line says so. A share check.py records as known prints `TAG-KNOWN`
-and does not count.
+object is compared, and a `TAGS` line says so; the same line says so when the file records that its run
+did not compile every source (`complete` false). The file is shared by every worktree, so each `TAG` line
+ends with where the index came from and how old it is. A share check.py records as known prints
+`TAG-KNOWN` and does not count.
+
+NOT checked here, so a MATCH is not "check.py will say O" (issue #1255 tracks closing these): calls to
+template instances and destructors that are wrong (check.py, the exit-registration and instance-call
+checks); the tree-wide agreement of function-local statics and guards (inline_statics.verify and
+verify_owned); and the UNCHECKED ceiling. check.py's run stays the judge of a source before it is committed.
 
 A function that differs gets a `KIND` line saying what to fix first (asmdiff.classify): calls, control
 flow, operations, or registers only. Work on them in that order; only a registers-only difference is
@@ -91,6 +98,7 @@ def main() -> int:
     entries = check.diff_entries(src, funcs, full_names, original, by_name, args.no_reloc, statics, diffed)
     index = check.read_tag_index(args.version)
     tags, known_tags = check.object_tag_findings(src, entries, index, check.sample_dirs())
+    origin = check.tag_index_origin(index) if index is not None else None
     mismatched = tagged = 0
     for res, e in zip(results, entries):
         status = "MATCH" if res.matching else f"{res.score:5.1%}"
@@ -111,11 +119,15 @@ def main() -> int:
             print(f"  TAG-KNOWN  {address:#x}  {known_tags[address]}")
         shared = [a for a in mine if a in tags]
         for address in shared:
-            print(f"  TAG    {address:#x}  " + "  ".join(f"{name} ({where})" for name, where in tags[address]))
+            print(f"  TAG    {address:#x}  " + "  ".join(f"{name} ({where})" for name, where in tags[address])
+                  + (f"  [{origin}]" if origin else ""))
         if shared and res.matching and not e["mismatches"]:
             tagged += 1
     if index is None:
         print(f"TAGS  compared within this object only: no {check.TAG_INDEX} from a check.py run of {args.version}")
+    elif not index.get("complete"):
+        print(f"TAGS  the tag index is incomplete ({origin}): a source failed to compile in that run, so a conflict "
+              "with a function it left out is not seen here; check.py is the judge")
     if not args.no_alias_probe:
         alias_probe(src, obj, args.flags, results, original, by_name, source, names)
     unmapped = len(funcs) - len(results)

@@ -14,6 +14,7 @@ import json
 import struct
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -222,6 +223,33 @@ class Trymatch(unittest.TestCase):
         self.assertEqual(out.count("  TAG    0x7100001000"), 2)
         self.assertIn("TAGS  compared within this object only: no tag_index.json", out)
 
+    def test_an_incomplete_index_is_said_so_never_passed_silently(self):
+        self.functions = [("fn_7100001000", FN, {})]
+        self.full_names = {"fn_7100001000": "fn_7100001000(char*)"}
+        self.index = {"complete": False, "source": "dread-wt-other", "written": 0, "rows": []}
+        rc, out = self.run_main()
+        self.assertEqual(rc, 0)
+        self.assertRegex(out, r"TAGS  the tag index is incomplete \(index from dread-wt-other, \d+ d old\)")
+        self.index["complete"] = True
+        _rc, out = self.run_main()
+        self.assertNotIn("TAGS", out)
+
+    def test_a_tag_line_says_where_the_index_came_from_and_how_old(self):
+        member = "_ZN17Unk_fn_71000010003fooEv"
+        self.functions = [(member, FN, {})]
+        self.full_names = {member: "Unk_fn_7100001000::foo()"}
+        self.other_source("b.cpp", [FN, None, "fn_7100001000(char*)", []])
+        self.index.update(source="dread-wt-other", written=0)
+        _rc, out = self.run_main()
+        self.assertRegex(out, r"  TAG    0x7100001000 .*\[index from dread-wt-other, \d+ d old\]")
+        lean = load_try()
+        self.assertFalse(lean.grade_of(out.splitlines(), "7100001000", 1)[2])
+
+    def test_the_origin_of_an_index(self):
+        self.assertEqual(check.tag_index_origin({"source": "w", "written": 1000}, now=1030), "index from w, 30 s old")
+        self.assertEqual(check.tag_index_origin({"source": "w", "written": 0}, now=3 * 3600), "index from w, 3 h old")
+        self.assertEqual(check.tag_index_origin({"rows": []}), "index from an unknown checkout, age unknown")
+
 
 @unittest.skipIf(asmdiff is None, "pyelftools not installed")
 class CheckUnchanged(unittest.TestCase):
@@ -286,6 +314,8 @@ class CheckUnchanged(unittest.TestCase):
                                                       "tag_refs": []})]
             check.write_tag_index("9.9.9", entries, complete=False)
             index = check.read_tag_index("9.9.9")
+            self.assertEqual(index.pop("source"), Path(tmp).name)
+            self.assertLess(abs(index.pop("written") - time.time()), 60)
             self.assertEqual(index, {"complete": False, "rows": [["src/a.cpp", FN, None, "f()", []]]})
             (Path(tmp) / "build" / "check" / "9.9.9" / check.TAG_INDEX).write_text("{not json")
             self.assertIsNone(check.read_tag_index("9.9.9"))

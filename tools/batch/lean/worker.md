@@ -179,7 +179,13 @@ Foo"). Inline asm with instructions in it is never allowed.
 - Every callee and global you name must be the one the original uses at that place (ctx names them). A RELOC
   line from try.py means one is not (or a static's initial value differs): fix it before anything else. A TAG
   line means a `<Tag>_fn_<addr>` name of yours gives an address to a function that has another name in the tree:
-  use the name the tree uses (`git grep -n "fn_<addr>"`), or the function's own `fn_<addr>`.
+  use the name the tree uses (`git grep -n "fn_<addr>"`), or the function's own `fn_<addr>`. When the
+  other name is in a file that is not yours, do not edit that file: put the TAG line in your result as the
+  blocker and the coordinator settles it. A `TAGS` line means try.py compared your file with less than the
+  whole tree (no tag index, or an incomplete one): say so in the result when you matched.
+- A MATCH from try.py is not "check.py will say O". It does not check wrong calls to template instances or
+  destructors, the tree-wide agreement of function-local statics and guards, or the UNCHECKED ceiling
+  (issue #1255). The coordinator's check.py run is the judge; do not run it yourself.
 - If the function you DEFINE is declared elsewhere (git grep), use that parameter list exactly.
 - Write only your target files (plus the draft/result files above). Never edit any other file, a header
   included: parallel workers share them, and the coordinator moves shared declarations to headers afterwards.
