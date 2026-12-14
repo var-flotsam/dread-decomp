@@ -148,6 +148,69 @@ class Run(unittest.TestCase):
                       "at fault", text)
         self.assertNotIn("::warning::", text)
 
+    def test_no_sampled_row_judged_is_never_enough(self):
+        # (0 of 0 agreeing used to pass: the review of #1248, blocker 1)
+        self.assertEqual(equiv_audit.timed_out([equiv_audit.Finding(0x10, "behaves", None, "TIMED OUT", seconds=480)],
+                                               {0x10, 0x20}, {}), 1)
+
+    def test_a_tool_that_hangs_on_every_row_fails_on_every_re_run(self):
+        # (the reviewer's case: re-runs of a pull request whose proof tool hangs on every row; each run records into
+        # the one shared times file, and pr-rows draws the sample from it before each run)
+        hang = (lambda a: stopped(a, "time", 240), lambda a: stopped(a, "time", 480))
+        rows = [0x10, 0x20, 0x30] + [0x100 + i for i in range(20)]
+        table = "address,digest,verdict,rules,detail\n" + "".join(f"{a:#x},a3:x,behaves,13,\n" for a in rows)
+        pr = {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/pull/7/merge", "GITHUB_EVENT_NAME": "pull_request"}
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "eq.csv").write_text(table, encoding="utf-8")
+            (t / "changed.txt").write_text("", encoding="utf-8")
+            (t / "sample.txt").write_text("".join(f"{a:#x}\n" for a in rows[:16]), encoding="utf-8")
+            for attempt in range(8):
+                argv = ["equiv_audit.py", "pr-rows", "--version", "2.1.0", "--table", str(t / "eq.csv"), "--rows",
+                        str(t / "changed.txt"), "--sample", str(t / "sample.txt"), "--out", str(t / "rows.txt"),
+                        "--sampled-out", str(t / "sampled.txt"), "--times", str(t / "times.csv"), "--limit", "240"]
+                with mock.patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()), \
+                        mock.patch.dict(os.environ, pr):
+                    self.assertEqual(equiv_audit.main(), 0, attempt)
+                picked = [int(a, 16) for a in (t / "rows.txt").read_text(encoding="utf-8").split()]
+                self.assertEqual(picked, sorted(rows[:4]), attempt)   # (a time-out never passes a row over)
+
+                def rejudge(version, only, work, json_path, budget, shard, python=None, limit=None):
+                    listed = only.read_text(encoding="utf-8").split()
+                    json_path.write_text(json.dumps([hang[budget > 40](int(a, 16)) for a in listed]),
+                                         encoding="utf-8")
+                with mock.patch.object(equiv_audit, "rejudge", rejudge), redirect_stdout(io.StringIO()), \
+                        mock.patch.object(equiv_audit, "missing_inputs", lambda version: []), \
+                        mock.patch.dict(os.environ, pr):
+                    bad = equiv_audit.run("2.1.0", t / "eq.csv", set(picked), 1, t / "work", 40.0, 240.0,
+                                          set(picked), t / "times.csv")
+                self.assertEqual(bad, 4, attempt)
+
+    def test_disagree_then_time_out_fails_on_every_later_run(self):
+        # (the reviewer's case: a sampled row disagrees, then times out on every re-run; half the sample agrees)
+        times_runs = [(lambda a: fresh(a, "fail"),) * 2] + [(lambda a: stopped(a, "time", 240),
+                                                              lambda a: stopped(a, "time", 480))] * 4
+        with tempfile.TemporaryDirectory() as tmp:
+            times = Path(tmp) / "times.csv"
+            for n, behaviour10 in enumerate(times_runs):
+                behaviour = {0x10: behaviour10, 0x20: self.ok, 0x30: (lambda a: fresh(a, "tested"),) * 2}
+                bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x20, 0x30}, times=times)
+                self.assertEqual(bad, 1, n)
+                if n:
+                    self.assertIn("found it disagreeing or not reproduced, which a time-out does not clear", text)
+            # (and pr-rows never passes it over, even after main's nightly agreed near the limit since)
+            history = equiv_audit.read_times(times)
+            history[0x10].append(T(230.0, "agrees", TODAY, "refs/heads/main", "schedule"))
+            self.assertEqual(equiv_audit.near_limit(history, [0x10], 240.0, TODAY), [])
+
+    def test_not_reproduced_in_pass_1_then_timed_out_in_pass_2_is_a_disagreement(self):
+        # (the single-run case: a `tested` row inconclusive in pass 1, stopped in pass 2, sampled, the rest agree)
+        behaviour = {0x10: self.ok, 0x20: self.ok,
+                     0x30: (lambda a: fresh(a, "inconclusive"), lambda a: stopped(a, "time", 480))}
+        bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x20, 0x30})
+        self.assertEqual(bad, 1)
+        self.assertIn("DISAGREES       0x30", text)
+
     def test_a_lone_sampled_row_timed_out_fails(self):
         behaviour = {0x10: (lambda a: stopped(a, "time", 240), lambda a: stopped(a, "time", 480)),
                      0x20: self.ok, 0x30: (lambda a: fresh(a, "tested"),) * 2}
@@ -202,6 +265,14 @@ equiv_test: 3 functions
 """
 TODAY = datetime.datetime.now(datetime.timezone.utc).date().toordinal()
 T = equiv_audit.Timing
+MAIN = ("refs/heads/main", "schedule")
+DISPATCH = ("refs/heads/main", "workflow_dispatch")
+PR = ("refs/pull/7/merge", "pull_request")
+
+
+def M(seconds, outcome, day=TODAY, who=MAIN):
+    """An entry written by `who` (main's nightly run by default)."""
+    return T(seconds, outcome, day, *who)
 
 
 def finding(a, outcome, seconds=None):
@@ -220,47 +291,90 @@ class Times(unittest.TestCase):
         # (blocker 1 of the review: a row that disagreed keeps its outcome and no time, so it is never passed over)
         got = equiv_audit.timings([finding(1, "agrees"), finding(2, "TIMED OUT", 240.0), finding(3, "DISAGREES"),
                                    finding(4, "not reproduced"), finding(5, "better"), finding(6, "agrees")],
-                                  {1: 41.0, 2: 240.0, 3: 230.0, 4: 230.0, 5: 12.0}, TODAY)
-        self.assertEqual(got, {1: T(41.0, "agrees", TODAY), 2: T(240.0, "TIMED OUT", TODAY),
-                               3: T(None, "DISAGREES", TODAY), 4: T(None, "not reproduced", TODAY),
-                               5: T(12.0, "better", TODAY)})   # (6: no time line, as a cached row: left alone)
+                                  {1: 41.0, 2: 240.0, 3: 230.0, 4: 230.0, 5: 12.0}, TODAY,
+                                  {"ref": MAIN[0], "event": MAIN[1]})
+        self.assertEqual(got, {1: M(41.0, "agrees"), 2: M(240.0, "TIMED OUT"), 3: M(None, "DISAGREES"),
+                               4: M(None, "not reproduced"),
+                               5: M(12.0, "better")})   # (6: no time line, as a cached row: left alone)
 
     def test_a_time_out_with_no_time_line_takes_the_detail_s_seconds(self):
-        self.assertEqual(equiv_audit.timings([finding(1, "TIMED OUT", 480.0)], {}, TODAY),
+        self.assertEqual(equiv_audit.timings([finding(1, "TIMED OUT", 480.0)], {}, TODAY, {}),
                          {1: T(480.0, "TIMED OUT", TODAY)})
 
-    def test_a_newer_entry_replaces_an_older_one_and_a_row_with_no_time_line_keeps_its_own(self):
+    def test_each_entry_names_the_run_that_wrote_it(self):
+        env = {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "schedule"}
+        self.assertEqual(equiv_audit.run_identity(env), {"ref": "refs/heads/main", "event": "schedule"})
+        self.assertEqual(equiv_audit.run_identity({}), {"ref": "", "event": "local"})
+        self.assertTrue(equiv_audit.fills_main_store({"ref": "refs/heads/main", "event": "workflow_dispatch"}))
+        for ident in ({"ref": PR[0], "event": PR[1]}, {"ref": "refs/heads/claude/x", "event": "workflow_dispatch"},
+                      {"ref": "refs/heads/main", "event": "push"}, {"ref": "", "event": "local"}):
+            self.assertFalse(equiv_audit.fills_main_store(ident), ident)
+        with mock.patch.dict(os.environ, env):
+            self.assertEqual(equiv_audit.timings([finding(1, "agrees")], {1: 9.0}, TODAY), {1: M(9.0, "agrees")})
+
+    def test_each_row_keeps_its_history_and_old_entries_are_dropped(self):
+        # (a later entry never replaces an earlier one: the review of #1248, blocker 2)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "build" / "equiv-times.csv"
-            equiv_audit.record(path, {1: T(240.0, "TIMED OUT", TODAY - 1), 2: T(41.0, "agrees", TODAY - 1)})
-            equiv_audit.record(path, equiv_audit.timings([finding(1, "DISAGREES"), finding(2, "agrees")], {}, TODAY))
-            self.assertEqual(equiv_audit.read_times(path), {1: T(None, "DISAGREES", TODAY),
-                                                            2: T(41.0, "agrees", TODAY - 1)})
+            equiv_audit.record(path, {1: M(None, "DISAGREES", TODAY - 1), 2: M(41.0, "agrees", TODAY - 20)}, TODAY - 1)
+            equiv_audit.record(path, equiv_audit.timings([finding(1, "TIMED OUT", 240.0), finding(2, "agrees")], {},
+                                                         TODAY, {"ref": PR[0], "event": PR[1]}), TODAY)
+            self.assertEqual(equiv_audit.read_times(path),
+                             {1: [M(None, "DISAGREES", TODAY - 1), M(240.0, "TIMED OUT", TODAY, PR)]})
             self.assertFalse(path.with_name(path.name + ".tmp").exists())
 
     def test_an_unreadable_times_file_is_no_times(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "t.csv"
-            path.write_text("address,seconds,outcome,day\n0x10,abc,agrees,1\nnot,a,row\n0x20,12,agrees,5\n"
-                            "0x30,12,agrees,\n", encoding="utf-8")
-            self.assertEqual(equiv_audit.read_times(path), {0x20: T(12.0, "agrees", 5)})
+            path.write_text("address,seconds,outcome,day,ref,event\n0x10,abc,agrees,1,,\nnot,a,row\n"
+                            "0x20,12,agrees,5,refs/heads/main,schedule\n0x30,12,agrees,,,\n", encoding="utf-8")
+            self.assertEqual(equiv_audit.read_times(path), {0x20: [M(12.0, "agrees", 5)]})
             self.assertEqual(equiv_audit.read_times(Path(tmp) / "missing.csv"), {})
             # (the first version's columns, address,seconds,timed_out: no row, so nothing passed over)
             path.write_text("address,seconds,timed_out\n0x10,240,1\n", encoding="utf-8")
             self.assertEqual(equiv_audit.read_times(path), {})
+            # (the second version's, with no writer: kept, but nobody's, so it passes nothing over)
+            path.write_text(f"address,seconds,outcome,day\n0x10,230,agrees,{TODAY}\n", encoding="utf-8")
+            got = equiv_audit.read_times(path)
+            self.assertEqual(got, {0x10: [T(230.0, "agrees", TODAY)]})
+            self.assertEqual(equiv_audit.near_limit(got, [0x10], 240.0, TODAY), [])
 
     def test_near_the_limit(self):
-        times = {1: T(191.0, "agrees", TODAY), 2: T(192.0, "agrees", TODAY), 3: T(240.0, "TIMED OUT", TODAY),
-                 4: T(10.0, "TIMED OUT", TODAY), 6: T(230.0, "better", TODAY)}
-        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 3, 4, 5, 6}, 240.0, TODAY), [2, 3, 4, 6])
+        times = {1: [M(191.0, "agrees")], 2: [M(192.0, "agrees")], 6: [M(230.0, "better", who=DISPATCH)]}
+        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 5, 6}, 240.0, TODAY), [2, 6])
 
-    def test_a_row_that_last_disagreed_or_was_not_reproduced_is_never_passed_over(self):
-        times = {1: T(None, "DISAGREES", TODAY), 2: T(None, "not reproduced", TODAY), 3: T(230.0, "DISAGREES", TODAY)}
-        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 3}, 240.0, TODAY), [])
+    def test_a_time_out_never_passes_a_row_over(self):
+        # (blocker 1: a hanging tool's time-outs used to empty the sample in four re-runs)
+        times = {3: [M(240.0, "TIMED OUT")], 4: [M(230.0, "agrees", TODAY - 1), M(10.0, "TIMED OUT")],
+                 5: [M(240.0, "TIMED OUT", who=PR)]}
+        self.assertEqual(equiv_audit.near_limit(times, {3, 4, 5}, 240.0, TODAY), [])
+
+    def test_only_main_s_own_runs_pass_a_row_over(self):
+        # (blocker 1: never a pull request's check, nor a dispatch on another branch, nor a local run)
+        for who in (PR, ("refs/heads/claude/x", "workflow_dispatch"), ("", "local"), ("", "")):
+            self.assertEqual(equiv_audit.near_limit({1: [M(230.0, "agrees", who=who)]}, [1], 240.0, TODAY), [], who)
+        # (main's latest decides: a later pull request's entry neither adds nor takes away)
+        times = {1: [M(230.0, "agrees", TODAY - 2), M(20.0, "agrees", TODAY, PR)],
+                 2: [M(230.0, "agrees", TODAY - 2), M(20.0, "agrees", TODAY - 1)]}
+        self.assertEqual(equiv_audit.near_limit(times, [1, 2], 240.0, TODAY), [1])
+
+    def test_a_row_with_a_disagreement_in_its_history_is_never_passed_over(self):
+        # (blocker 2: whatever comes after it, by any run)
+        times = {1: [M(None, "DISAGREES", TODAY - 3), M(230.0, "agrees")],
+                 2: [M(None, "not reproduced", TODAY - 1, PR), M(230.0, "agrees")],
+                 3: [M(None, "DISAGREES", TODAY - 15), M(230.0, "agrees")]}
+        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 3}, 240.0, TODAY), [3])
 
     def test_an_entry_older_than_fourteen_days_no_longer_passes_a_row_over(self):
-        times = {1: T(240.0, "TIMED OUT", TODAY - 14), 2: T(240.0, "TIMED OUT", TODAY - 15)}
+        times = {1: [M(230.0, "agrees", TODAY - 14)], 2: [M(230.0, "agrees", TODAY - 15)]}
         self.assertEqual(equiv_audit.near_limit(times, {1, 2}, 240.0, TODAY), [1])
+
+    def test_a_future_dated_entry_has_expired(self):
+        # (minor 3: an entry dated ahead never passes a row over, and a future disagreement still doubts it)
+        self.assertEqual(equiv_audit.near_limit({1: [M(230.0, "agrees", TODAY + 1)]}, [1], 240.0, TODAY), [])
+        self.assertEqual(equiv_audit.near_limit({1: [M(230.0, "agrees", TODAY - 1), M(230.0, "agrees", TODAY + 400)]},
+                                                [1], 240.0, TODAY), [1])
+        self.assertTrue(equiv_audit.doubted([M(None, "DISAGREES", TODAY + 400)], TODAY))
 
     def run_recording(self, logs, verdicts, limit):
         with tempfile.TemporaryDirectory() as tmp:
@@ -273,8 +387,10 @@ class Times(unittest.TestCase):
                 second = budget > 60 or (budget > 40 and limit is not None)
                 json_path.write_text(json.dumps([verdicts[second](limit)]), encoding="utf-8")
                 json_path.with_suffix(".log").write_text(logs[second], encoding="utf-8")
+            env = {"GITHUB_ACTIONS": "true", "GITHUB_REF": MAIN[0], "GITHUB_EVENT_NAME": MAIN[1]}
             with mock.patch.object(equiv_audit, "rejudge", rejudge), mock.patch("builtins.print"), \
-                    mock.patch.object(equiv_audit, "missing_inputs", lambda version: []):
+                    mock.patch.object(equiv_audit, "missing_inputs", lambda version: []), \
+                    mock.patch.dict(os.environ, env):
                 equiv_audit.run("2.1.0", table, None, 1, t / "w", 40.0 if limit else 60.0, limit, set(), times)
             return equiv_audit.read_times(times)
 
@@ -282,20 +398,20 @@ class Times(unittest.TestCase):
         got = self.run_recording(("  0x10: limit: time (past 240 s; 3 GB)\n", "  0x10: 301 s, peak 3.1 GB\n"),
                                  (lambda limit: stopped(0x10, "time", limit), lambda limit: fresh(0x10, "behaves")),
                                  240.0)
-        self.assertEqual(got, {0x10: T(301.0, "agrees", TODAY)})
+        self.assertEqual(got, {0x10: [M(240.0, "TIMED OUT"), M(301.0, "agrees")]})
 
     def test_an_unlimited_run_records_its_times_too(self):
         # (the nightly half and the dispatch: equiv_test.py prints "judged in" when it runs unsupervised)
         got = self.run_recording(("  0x10: judged in 301 s\n", ""), (lambda limit: fresh(0x10, "behaves"),) * 2,
                                  None)
-        self.assertEqual(got, {0x10: T(301.0, "agrees", TODAY)})
+        self.assertEqual(got, {0x10: [M(301.0, "agrees")]})
 
     def test_a_disagreement_is_recorded_with_no_time(self):
         got = self.run_recording(("  0x10: 230 s, peak 1 GB\n", ""), (lambda limit: fresh(0x10, "fail"),) * 2,
                                  240.0)
-        self.assertEqual(got, {0x10: T(None, "DISAGREES", TODAY)})
+        self.assertEqual(got, {0x10: [M(None, "DISAGREES")]})
 
-    def pr_rows(self, t, times_text, sample="0x10\n0x20\n0x30\n", changed="0x40\n", size=None):
+    def pr_rows(self, t, times_text, sample="0x10\n0x20\n0x30\n", changed="0x40\n", size=None, code=0):
         (t / "eq.csv").write_text(TABLE + "0x40,a3:x,behaves,13,\n0x50,a3:x,behaves,13,\n0x60,a3:x,tested,13,\n",
                                   encoding="utf-8")
         (t / "changed.txt").write_text(changed, encoding="utf-8")
@@ -309,37 +425,83 @@ class Times(unittest.TestCase):
             argv += ["--sample-size", str(size)]
         out = io.StringIO()
         with mock.patch.object(sys, "argv", argv), redirect_stdout(out):
-            self.assertEqual(equiv_audit.main(), 0)
+            self.assertEqual(equiv_audit.main(), code)
+        if code:
+            return None, None, out.getvalue()
         return ((t / "rows.txt").read_text(encoding="utf-8").split(),
                 (t / "sampled.txt").read_text(encoding="utf-8").split(), out.getvalue())
+
+    HEAD = "address,seconds,outcome,day,ref,event\n"
 
     def test_pr_rows_replaces_a_sampled_row_recorded_near_the_limit_with_the_next_of_the_order(self):
         with tempfile.TemporaryDirectory() as tmp:
             rows, sampled, text = self.pr_rows(
-                Path(tmp), f"address,seconds,outcome,day\n0x30,240,TIMED OUT,{TODAY}\n0x20,200,agrees,{TODAY}\n"
-                           f"0x10,41,agrees,{TODAY}\n", sample="0x30\n0x10\n0x20\n0x50\n0x60\n", size=3)
+                Path(tmp), self.HEAD + f"0x30,230,agrees,{TODAY},refs/heads/main,workflow_dispatch\n"
+                                       f"0x20,200,agrees,{TODAY},refs/heads/main,schedule\n"
+                                       f"0x10,41,agrees,{TODAY},refs/heads/main,schedule\n",
+                sample="0x30\n0x10\n0x20\n0x50\n0x60\n", size=3)
         self.assertEqual(sampled, ["0x10", "0x50", "0x60"])   # (the sample keeps its size)
         self.assertEqual(rows, ["0x10", "0x40", "0x50", "0x60"])
-        self.assertIn("sampled row 0x30 passed over: its last recorded judge was stopped past 240 s", text)
-        self.assertIn("sampled row 0x20 passed over: its last recorded judge took 200 s", text)
+        self.assertIn(f"sampled row 0x30 passed over: main's last judge of it (workflow_dispatch, day {TODAY}) took "
+                      "230 s", text)
+        self.assertIn(f"sampled row 0x20 passed over: main's last judge of it (schedule, day {TODAY}) took 200 s", text)
 
-    def test_pr_rows_says_so_when_the_spares_run_out(self):
+    def test_pr_rows_fails_when_the_spares_run_out(self):
+        # (blocker 1: fewer rows than --sample-size is a refusal, never a smaller or empty sample)
         with tempfile.TemporaryDirectory() as tmp:
-            _, sampled, text = self.pr_rows(Path(tmp), f"address,seconds,outcome,day\n0x10,240,TIMED OUT,{TODAY}\n",
-                                            sample="0x10\n0x20\n", size=2)
-        self.assertEqual(sampled, ["0x20"])
-        self.assertIn("only 1 sampled rows left", text)
+            _, _, text = self.pr_rows(Path(tmp), self.HEAD + f"0x10,230,agrees,{TODAY},refs/heads/main,schedule\n",
+                                      sample="0x10\n0x20\n", size=2, code=1)
+        self.assertIn("only 1 sampled rows left of the 2 asked for", text)
+        with tempfile.TemporaryDirectory() as tmp:
+            _, _, text = self.pr_rows(Path(tmp), self.HEAD + f"0x10,230,agrees,{TODAY},refs/heads/main,schedule\n",
+                                      sample="0x10\n", size=4, code=1)
+        self.assertIn("only 0 sampled rows left", text)
 
-    def test_pr_rows_draws_a_row_that_last_disagreed_again(self):
+    def test_pr_rows_ignores_a_pull_request_s_own_times(self):
         with tempfile.TemporaryDirectory() as tmp:
-            _, sampled, _ = self.pr_rows(Path(tmp), f"address,seconds,outcome,day\n0x10,,DISAGREES,{TODAY}\n",
+            _, sampled, _ = self.pr_rows(Path(tmp), self.HEAD + f"0x10,240,TIMED OUT,{TODAY},refs/heads/main,schedule\n"
+                                                                f"0x20,230,agrees,{TODAY},refs/pull/7/merge,"
+                                                                "pull_request\n",
                                          sample="0x10\n0x20\n0x30\n", size=2)
         self.assertEqual(sampled, ["0x10", "0x20"])
 
+    def test_pr_rows_draws_a_row_that_disagreed_again(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, sampled, _ = self.pr_rows(Path(tmp), self.HEAD + f"0x10,,DISAGREES,{TODAY - 2},refs/pull/7/merge,"
+                                                                "pull_request\n"
+                                                                f"0x10,230,agrees,{TODAY},refs/heads/main,schedule\n",
+                                         sample="0x10\n0x20\n0x30\n", size=2)
+        self.assertEqual(sampled, ["0x10", "0x20"])
+
+    def test_pr_rows_refuses_a_limit_that_is_not_a_finite_positive_number(self):
+        # (minor 4: float() takes "nan" and "inf", and nan <= 0 is false)
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            for bad in ("nan", "NaN", "inf", "-inf", "0", "-5"):
+                for cmd in (["pr-rows", "--version", "2.1.0", "--rows", str(t / "r.txt"), "--out", str(t / "o.txt"),
+                             "--times", str(t / "times.csv")],
+                            ["run", "--version", "2.1.0", "--times", str(t / "times.csv")]):
+                    argv = ["equiv_audit.py", *cmd, f"--limit={bad}"]
+                    with mock.patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()), \
+                            mock.patch("sys.stderr", io.StringIO()), \
+                            mock.patch.object(equiv_audit, "run", lambda *a: self.fail("ran")):
+                        with self.assertRaises(SystemExit) as e:
+                            equiv_audit.main()
+                    self.assertEqual(e.exception.code, 2, (bad, cmd[0]))
+            self.assertFalse((t / "o.txt").exists())
+
+    def test_the_workflow_refuses_a_nan_or_infinite_rejudge_limit(self):
+        # (minor 4, the dispatch's own parse: [double]::TryParse takes NaN and Infinity)
+        text = (Path(equiv_audit.ROOT) / ".github" / "workflows" / "check-local.yml").read_text(encoding="utf-8")
+        line = next(x for x in text.splitlines() if "[double]::TryParse($env:LIMIT" in x)
+        self.assertIn("[double]::IsNaN($sec)", line)
+        self.assertIn("[double]::IsInfinity($sec)", line)
+        self.assertIn("$sec -le 0", line)
+
     def test_pr_rows_never_leaves_out_a_changed_row(self):
         with tempfile.TemporaryDirectory() as tmp:
-            # (0x40 is changed and recorded as timed out; a changed row also listed as sampled is not sampled)
-            rows, sampled, _ = self.pr_rows(Path(tmp), f"address,seconds,outcome,day\n0x40,240,TIMED OUT,{TODAY}\n",
+            # (0x40 is changed and recorded near the limit by main; a changed row also listed as sampled is not sampled)
+            rows, sampled, _ = self.pr_rows(Path(tmp), self.HEAD + f"0x40,230,agrees,{TODAY},refs/heads/main,schedule\n",
                                             sample="0x10\n0x40\n", changed="0x40\n")
         self.assertEqual(rows, ["0x10", "0x40"])
         self.assertEqual(sampled, ["0x10"])

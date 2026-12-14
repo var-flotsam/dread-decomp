@@ -397,11 +397,20 @@ on by its own repository variable, and a full pass by hand:
   minutes. Never the whole table: a full pass takes hours.
   Since 2026-12-14 (#1248) a row stopped at the limit is TIMED OUT, never DISAGREES. Still stopped in pass 2, a
   row the pull request changed fails the step: judge it with the workflow run by hand, `rejudge` ticked and
-  `rejudge_limit` set to a larger number of seconds (empty: no limit). A sampled row only warns while at least half
-  of the sampled rows agree; with fewer, every sampled time-out fails, since the changed proof tool may hang. Each
-  run records its time per row in `build\equiv-times.csv` (never tracked): `pr-rows` passes over a sampled row
-  whose last judge, at most 14 days old, agreed in 80% of the limit or more or timed out, and takes the next row
-  of the seed's order in its place. A row whose last judge disagreed or was not reproduced is never passed over.
+  `rejudge_limit` set to a larger number of seconds (empty: no limit; it must be a finite number above 0). A
+  sampled row only warns while at least half of the sampled rows agree, and at least one does; with fewer, every
+  sampled time-out fails, since the changed proof tool may hang. Each run adds its time per row to the history in
+  `build\equiv-times.csv` (never tracked), each entry marked with the run's ref and event. `pr-rows` passes over a
+  sampled row only when the latest judge of it by main's own runs (the nightly run or a dispatch on `main`, never
+  a pull request's check or a dispatch on another branch), at most 14 days old and not dated ahead, agreed in 80%
+  of the limit or more; it takes the next row of the seed's order in its place, and fails when fewer rows are left
+  than the sample asks for. A time-out never passes a row over. A row with a disagreement or a "not reproduced"
+  in its last 14 days is never passed over, and its time-out fails, whatever came after it; in one run, a row not
+  reproduced in pass 1 and stopped in pass 2 is a disagreement.
+  **A changed row that needs more than the check's 480 s needs an owner decision.** The dispatch above judges it
+  without the limit, but nothing reads that run's result back into the pull request's check, so the step stays
+  red on every push. The coordinator does not merge it: it asks the owner, with the dispatch run's link and its
+  verdict for the row, whether to merge over the red step.
 - **Past the cap** (more than 12 changed rows, as after a change of `RULES` or a new digest format that cannot be
   verified), the step fails: it does not sample. The way through: run the workflow by hand on the pull request's
   branch with `rejudge` ticked (below). The pull request must carry the rows as that run left them: the run judges

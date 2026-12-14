@@ -34,14 +34,19 @@ limit says what the run could afford, not what the function does (#1241 and #124
 row that needs about 300 s failed both as DISAGREES). It is judged once more in pass 2 (twice the limit) like a row
 not reproduced. Still timed out then, it fails the run, asking for the by-hand re-judge (check-local.yml's dispatch
 with `rejudge`, and `rejudge_limit` for a larger limit), unless it is one of --sampled (rows a pull request did not
-change, judged because it changes a proof tool) and at least half of the sampled rows judged agree: then it is a
-warning. With fewer agreeing, every sampled time-out fails too, since the changed proof tool may be what hangs (the
-review of #1248). A row stopped at the memory limit, or whose worker ended, is still not reproduced.
-Each run's time per row is kept in --times (build/, never tracked; record()): the seconds of a row that agrees, or
-the limit of one that timed out, and for a row that disagreed or was not reproduced its outcome alone. pr-rows draws
-the sample past such a row only when its last entry agreed or timed out, is at most TIMES_DAYS old, and is near the
-limit (NEAR_LIMIT), taking the next row of the seed's order in its place (sample_order()), so a row that disagreed
-is drawn again on every re-run.
+change, judged because it changes a proof tool) and at least half of the sampled rows judged agree, and at least
+one does: then it is a warning. With fewer agreeing, every sampled time-out fails too, since the changed proof tool
+may be what hangs (the review of #1248). A row stopped at the memory limit, or whose worker ended, is still not
+reproduced, and a row not reproduced in pass 1 and stopped in pass 2 is a disagreement: pass 1's doubt stands.
+Each run's time per row is kept in --times (build/, never tracked; record()) as a history of entries, each marked
+with the run that wrote it (run_identity(): its git ref and event): the seconds of a row that agrees, or the limit of
+one that timed out, and for a row that disagreed or was not reproduced its outcome alone. A row whose history holds
+a disagreement or a "not reproduced" within TIMES_DAYS (doubted()) is never passed over, and a time-out of it always
+fails. pr-rows draws the sample past a row only when the latest entry written by main's own runs (scheduled or
+dispatched on main: fills_main_store(); never a pull request's check, whose proof tool may be the changed one)
+agreed, at most TIMES_DAYS old and not dated ahead, near the limit (NEAR_LIMIT), taking the next row of the seed's
+order in its place (sample_order()); a time-out never passes a row over, and fewer rows left than --sample-size
+fails pr-rows (the review of #1248, blocker 1).
 A committed `proved` row has no budget exception: both proofs (the renaming walk and the symbolic proof) are
 deterministic and unbounded by --budget, run before the emulator, and a stopped cross-check keeps the verdict
 `proved`, so a `proved` row that comes back anything else lost its proof. The one exception is the time limit
@@ -59,12 +64,13 @@ details may quote values the emulator saw, goes to files under --work (build/, n
   pr-rows    the rows a pull request's check judges: the changed ones and the format-only ones not verified,
              exit 1 past --cap (unless --over-cap-label and a successful full re-judge of --head, or of an earlier
              commit of it on --branch with no verdict input changed since, found by the gh CLI in --repo:
-             over_cap_accepted()), and the first --sample-size rows of the sample's order that --times does not
-             record as near --limit (builds src/)
+             over_cap_accepted()), and the first --sample-size rows of the sample's order that main's runs in
+             --times did not record as near --limit, exit 1 when fewer are left (builds src/)
   compare    fresh verdicts (equiv_test.py --json files or their .jsonl companions) against the table
   run        pass 1 (sequential --shard parts, one equiv_test.py process at a time), compare, pass 2 with twice the
              budget for the rows not reproduced or timed out, the final comparison; exit 1 on a disagreement or on
-             a row still timed out that is not one of --sampled, or that is while fewer than half of --sampled agree
+             a row still timed out that is not one of --sampled, that is while fewer than half of --sampled (or
+             none) agree, or whose --times history holds a disagreement
 
 Usage:
   python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out R.txt --formats-out F.txt
@@ -84,6 +90,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -735,6 +742,32 @@ class Timing:
     seconds: float | None   # None: the row disagreed or was not reproduced (its outcome is recorded, not its time)
     outcome: str            # its Finding's outcome
     day: int                # when, as a proleptic Gregorian ordinal (UTC)
+    ref: str = ""           # the run that wrote it (run_identity()): its git ref ...
+    event: str = ""         # ... and its event; only a scheduled or dispatched run on main (fills_main_store())
+                            # passes a row over, never a pull request's check (the review of #1248, blocker 1)
+
+
+# Who writes the entries others may rely on (the review of #1248, blocker 1; the same rule as #1246's cache): a run
+# of the workflow on main, scheduled or dispatched. A pull request's check runs its own (possibly changed) proof
+# tool, so its times say nothing about main's; its entries are kept for their outcomes (a disagreement it saw is
+# never passed over) but never pass a row over. This guards against mistakes, not against a branch's own code: what
+# a branch runs on the shared runner can write any file it likes.
+MAIN_REF = "refs/heads/main"
+TRUSTED_EVENTS = ("schedule", "workflow_dispatch")
+
+
+def run_identity(env=None) -> dict:
+    """{"ref", "event"} of this run: in GitHub Actions its GITHUB_REF and GITHUB_EVENT_NAME; elsewhere no ref and
+    "local"."""
+    env = os.environ if env is None else env
+    if env.get("GITHUB_ACTIONS") == "true":
+        return {"ref": env.get("GITHUB_REF", ""), "event": env.get("GITHUB_EVENT_NAME", "")}
+    return {"ref": "", "event": "local"}
+
+
+def fills_main_store(ident: dict) -> bool:
+    """Whether a run of this identity is main's own: a scheduled or dispatched run on main."""
+    return ident.get("ref") == MAIN_REF and ident.get("event") in TRUSTED_EVENTS
 
 
 def log_times(text: str) -> dict[int, float]:
@@ -755,16 +788,25 @@ def today() -> int:
     return datetime.datetime.now(datetime.timezone.utc).date().toordinal()
 
 
-def read_times(path: Path) -> dict[int, Timing]:
-    """address -> the row's last recorded Timing; {} when there is no file. A line that does not parse is skipped:
-    the file only decides which sampled rows a pull request passes over, never a verdict."""
-    out: dict[int, Timing] = {}
+TIMES_COLUMNS = ["address", "seconds", "outcome", "day", "ref", "event"]
+
+
+def read_times(path: Path) -> dict[int, list[Timing]]:
+    """address -> the row's recorded Timings, oldest first; {} when there is no file. A line that does not parse is
+    skipped: the file only decides which sampled rows a pull request passes over and which time-outs are doubted,
+    never a verdict. An entry with no `ref` and `event` (the first versions' files) is nobody's: it never passes a
+    row over."""
+    out: dict[int, list[Timing]] = {}
     try:
         with path.open(newline="", encoding="utf-8", errors="replace") as fh:
             for r in csv.DictReader(fh):
                 try:
                     sec = r.get("seconds") or ""
-                    out[int(r["address"], 16)] = Timing(float(sec) if sec else None, r["outcome"], int(r["day"]))
+                    t = Timing(float(sec) if sec else None, r["outcome"], int(r["day"]),
+                               r.get("ref") or "", r.get("event") or "")
+                    if not r["outcome"]:
+                        continue
+                    out.setdefault(int(r["address"], 16), []).append(t)
                 except (KeyError, TypeError, ValueError):
                     pass
     except (OSError, csv.Error):
@@ -772,54 +814,79 @@ def read_times(path: Path) -> dict[int, Timing]:
     return out
 
 
-def timings(findings: list[Finding], seconds: dict[int, float], day: int) -> dict[int, Timing]:
-    """What record() keeps of a pass: a row that agrees (or did better) with its seconds, and only when the run
-    printed them (a row it took from elsewhere, with no time line, keeps its older entry); a row TIMED OUT with the
-    limit it was stopped past; a row that disagreed or was not reproduced with its outcome and no time, so that it is
-    never passed over (near_limit())."""
+def timings(findings: list[Finding], seconds: dict[int, float], day: int, ident: dict | None = None
+            ) -> dict[int, Timing]:
+    """What record() adds for a pass, each entry marked with the run that wrote it (`ident`, run_identity() when
+    None): a row that agrees (or did better) with its seconds, and only when the run printed them (a row it took from
+    elsewhere, with no time line, adds nothing); a row TIMED OUT with the limit it was stopped past; a row that
+    disagreed or was not reproduced with its outcome and no time, so that it is never passed over (near_limit())."""
+    ident = run_identity() if ident is None else ident
+    ref, event = ident.get("ref", ""), ident.get("event", "")
     out: dict[int, Timing] = {}
     for f in findings:
         if f.outcome in AGREED:
             if f.address in seconds:
-                out[f.address] = Timing(seconds[f.address], f.outcome, day)
+                out[f.address] = Timing(seconds[f.address], f.outcome, day, ref, event)
         elif f.outcome == "TIMED OUT":
             sec = seconds.get(f.address, f.seconds)
-            out[f.address] = Timing(sec, f.outcome, day)
+            out[f.address] = Timing(sec, f.outcome, day, ref, event)
         else:
-            out[f.address] = Timing(None, f.outcome, day)
+            out[f.address] = Timing(None, f.outcome, day, ref, event)
     return out
 
 
-def record(path: Path, times: dict[int, Timing]) -> None:
-    """Merge `times` into the file at `path` (a row's newer entry replaces its older one), written whole by a
-    replace, so a run stopped halfway leaves the old file or the new one."""
+def record(path: Path, times: dict[int, Timing], day: int | None = None, days: int = TIMES_DAYS) -> None:
+    """Add `times` to the history in the file at `path` (each row keeps every entry: a time-out after a
+    disagreement never hides it, the review of #1248, blocker 2), dropping entries more than `days` older than `day`
+    (today() when None); written whole by a replace, so a run stopped halfway leaves the old file or the new one."""
     if not times:
         return
-    merged = {**read_times(path), **times}
+    day = today() if day is None else day
+    merged = read_times(path)
+    for a, t in times.items():
+        merged.setdefault(a, []).append(t)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     with tmp.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["address", "seconds", "outcome", "day"])
+        w.writerow(TIMES_COLUMNS)
         for a in sorted(merged):
-            t = merged[a]
-            w.writerow([f"{a:#x}", "" if t.seconds is None else f"{t.seconds:g}", t.outcome, t.day])
+            for t in merged[a]:
+                if day - t.day > days:
+                    continue
+                w.writerow([f"{a:#x}", "" if t.seconds is None else f"{t.seconds:g}", t.outcome, t.day, t.ref,
+                            t.event])
     os.replace(tmp, path)
 
 
-def near_limit(times: dict[int, Timing], rows, limit: float, day: int, share: float = NEAR_LIMIT,
+def doubted(entries: list[Timing], day: int, days: int = TIMES_DAYS) -> bool:
+    """Whether a row's history holds a disagreement or a "not reproduced" (any outcome but agreeing or timing out),
+    by any run, at most `days` old on `day` or dated after it (a clock that ran ahead never clears a doubt)."""
+    return any(t.outcome not in (*AGREED, "TIMED OUT") and day - t.day <= days for t in entries)
+
+
+def pass_over(entries: list[Timing], limit: float, day: int, share: float = NEAR_LIMIT,
+              days: int = TIMES_DAYS) -> Timing | None:
+    """The entry for which a pull request's sample passes a row over, or None. Only main's own runs count
+    (fills_main_store()), only within `days` before `day` (an entry dated after `day` has expired too: the review of
+    #1248, minor 3), and only when the latest of them agreed in at least `share` of `limit` seconds. Never for a
+    time-out (a hanging tool would otherwise empty the sample: blocker 1), and never while the row is doubted()."""
+    if doubted(entries, day, days):
+        return None
+    t = None
+    for x in entries:   # (the latest of main's; among one day's, the later in the file)
+        if fills_main_store({"ref": x.ref, "event": x.event}) and 0 <= day - x.day <= days \
+                and (t is None or x.day >= t.day):
+            t = x
+    if t is not None and t.outcome in AGREED and t.seconds is not None and t.seconds >= share * limit:
+        return t
+    return None
+
+
+def near_limit(times: dict[int, list[Timing]], rows, limit: float, day: int, share: float = NEAR_LIMIT,
                days: int = TIMES_DAYS) -> list[int]:
-    """The rows of `rows` a pull request's sample passes over: those whose last entry (`times`) agreed or timed out,
-    is at most `days` old on `day`, and took at least `share` of `limit` seconds or timed out. A row with no entry,
-    an older one, or one whose last judge disagreed or was not reproduced is never passed over."""
-    out = []
-    for a in rows:
-        t = times.get(a)
-        if t is None or day - t.day > days or t.outcome not in (*AGREED, "TIMED OUT"):
-            continue
-        if t.outcome == "TIMED OUT" or (t.seconds is not None and t.seconds >= share * limit):
-            out.append(a)
-    return sorted(out)
+    """The rows of `rows` a pull request's sample passes over (pass_over())."""
+    return sorted(a for a in rows if pass_over(times.get(a, []), limit, day, share, days) is not None)
 
 
 def pick_sample(order: list[int], changed: set[int], n: int, passed: set[int]) -> list[int]:
@@ -903,8 +970,12 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
         print(f"  part {k} of {shards}: {len(read_fresh([path]))} verdicts", flush=True)
     fresh = read_fresh(paths)
     first = compare(table, fresh, claims)
+    day = today()
+    # (each row's history before this run: a time-out of a row that disagreed or was not reproduced within
+    # TIMES_DAYS is never only a warning, the review of #1248, blocker 2)
+    history = read_times(times) if times else {}
     if times:
-        record(times, timings(first, {a: s for p in paths for a, s in log_times(read_log(p)).items()}, today()))
+        record(times, timings(first, {a: s for p in paths for a, s in log_times(read_log(p)).items()}, day), day)
     bad = report(first, "pass 1")
     again = [f.address for f in first if f.outcome in ("not reproduced", "TIMED OUT")]
     if not again:
@@ -917,12 +988,19 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     rejudge(version, retry, work / "pass2", path, 2 * budget, None, **extra(2))
     fresh.update(read_fresh([path]))
     final = compare(table, fresh, again, final=True)
+    # (a row not reproduced in pass 1 and stopped at the limit in pass 2 is still not reproduced: pass 1's
+    # disagreement stands, in one run as across runs, the review of #1248, blocker 2)
+    not_reproduced = {f.address for f in first if f.outcome == "not reproduced"}
+    for f in final:
+        if f.outcome == "TIMED OUT" and f.address in not_reproduced:
+            f.outcome = "DISAGREES"
     if times:
-        record(times, timings(final, log_times(read_log(path)), today()))
+        record(times, timings(final, log_times(read_log(path)), day), day)
     bad += report(final, "pass 2")
     retried = {f.address for f in final}
     outcomes = {f.address: f.outcome for f in first if f.address not in retried} | {f.address: f.outcome for f in final}
-    return bad + timed_out(final, sampled or set(), outcomes)
+    doubt = {a for a, entries in history.items() if doubted(entries, day)}
+    return bad + timed_out(final, sampled or set(), outcomes, doubt)
 
 
 def read_log(json_path: Path) -> str:
@@ -945,21 +1023,29 @@ BY_HAND = ("judge it by hand with the re-judge dispatch: check-local.yml's workf
            "'The nightly re-judge')")
 
 
-def timed_out(final: list[Finding], sampled: set[int], outcomes: dict[int, str]) -> int:
+def timed_out(final: list[Finding], sampled: set[int], outcomes: dict[int, str], doubt: set[int] = frozenset()
+              ) -> int:
     """Say what each row still TIMED OUT after pass 2 means, and return how many fail the run. A row of `sampled`
     (judged only because the pull request changes a proof tool) is a warning while at least half of the sampled rows
-    judged (`outcomes`: each row's last outcome) agree; with fewer, the changed proof tool may be what hangs, so it
-    fails too. Any other row has to reach its verdict, so it fails and asks for the by-hand re-judge."""
+    judged (`outcomes`: each row's last outcome) agree, and at least one does (0 of 0 is never enough: the review of
+    #1248, blocker 1); with fewer, the changed proof tool may be what hangs, so it fails too. A row of `doubt` (its
+    recorded history holds a disagreement or a "not reproduced" within TIMES_DAYS: doubted()) fails too: a time-out
+    never hides an earlier disagreement (blocker 2). Any other row has to reach its verdict, so it fails and asks for
+    the by-hand re-judge."""
     judged = [a for a in sampled if a in outcomes]
     agreeing = sum(1 for a in judged if outcomes[a] in AGREED)
-    enough = 2 * agreeing >= len(judged)
+    enough = agreeing > 0 and 2 * agreeing >= len(judged)
     failing = 0
     for f in final:
         if f.outcome != "TIMED OUT":
             continue
         took = f"past {f.seconds:g} s" if f.seconds is not None else "at the time limit"
         head = f"{f.address:#x} (committed {f.committed}) was stopped {took} in both passes, so it has no fresh verdict"
-        if f.address in sampled and enough:
+        if f.address in doubt:
+            failing += 1
+            annotate("error", f"{head}; a run in the last {TIMES_DAYS} days found it disagreeing or not reproduced, "
+                              f"which a time-out does not clear; {BY_HAND}")
+        elif f.address in sampled and enough:
             annotate("warning", f"{head}; it is a sampled row this pull request did not change, and {agreeing} of "
                                 f"{len(judged)} sampled rows agree, so this is a warning only")
         elif f.address in sampled:
@@ -1028,9 +1114,10 @@ def main() -> int:
     p.add_argument("--sampled-out", type=Path,
                    help="write here the sampled rows it kept (run --sampled: a time-out of one is a warning)")
     p.add_argument("--limit", type=float, default=PR_LIMIT,
-                   help=f"run's --limit (default {PR_LIMIT:g}): a sampled row whose last recorded judge (--times, "
-                        f"at most {TIMES_DAYS} days old) agreed in at least {NEAR_LIMIT:g} of it, or timed out, is "
-                        "passed over for the next of the order")
+                   help=f"run's --limit (default {PR_LIMIT:g}): a sampled row whose last judge by a run on main "
+                        f"(--times, at most {TIMES_DAYS} days old) agreed in at least {NEAR_LIMIT:g} of it, with no "
+                        "disagreement recorded since, is passed over for the next of the order; fewer rows left than "
+                        "--sample-size is exit 1")
     p.add_argument("--times", type=Path, default=TIMES, help="the recorded times (run --times)")
     m = sub.add_parser("compare", help="fresh verdicts against the table")
     m.add_argument("--json", type=Path, nargs="+", required=True, help="equiv_test.py --json files (or .jsonl)")
@@ -1057,6 +1144,12 @@ def main() -> int:
     r.add_argument("--times", type=Path, default=TIMES,
                    help="record each pass's seconds per row here, for pr-rows (default build/equiv-times.csv)")
     args = ap.parse_args()
+    # (a time limit is a finite number of seconds above 0: float() takes "nan" and "inf", and nan <= 0 is false;
+    # the review of #1248, minor 4)
+    if getattr(args, "limit", None) is not None and not (math.isfinite(args.limit) and args.limit > 0):
+        ap.error(f"--limit: a finite number of seconds above 0, not {args.limit!r}")
+    if args.cmd == "pr-rows" and args.sample_size < 0:
+        ap.error("--sample-size: at least 0")
     if args.cmd == "changed":
         base, head = read_table(args.base), read_table(args.head)
         if args.tools_changed and not args.seed:
@@ -1108,19 +1201,27 @@ def main() -> int:
             rows = set(over_cap_sample(sorted(rows), args.cap))
         order = read_ordered(args.sample) if args.sample else []
         times = read_times(args.times)
+        day = today()
         # (a changed row is never only sampled: it has to reach its verdict; one passed over gives its place to the
         # next of the order)
-        slow = set(near_limit(times, [a for a in order if a not in rows], args.limit, today()))
+        candidates = [a for a in order if a not in rows]
+        slow = set(near_limit(times, candidates, args.limit, day))
         sample = set(pick_sample(order, rows, args.sample_size, slow))
         last = max((order.index(b) for b in sample), default=-1) if len(sample) == args.sample_size else len(order)
         for a in sorted(slow, key=order.index):
             if order.index(a) < last:
-                t = times[a]
-                print(f"equiv_audit: sampled row {a:#x} passed over: its last recorded judge "
-                      + (f"was stopped past {t.seconds:g} s" if t.outcome == "TIMED OUT" else f"took {t.seconds:g} s")
-                      + f", near the limit of {args.limit:g} s; the next row of the sample's order takes its place")
-        if slow and len(sample) < args.sample_size:
-            print(f"equiv_audit: only {len(sample)} sampled rows left after passing over rows near the limit")
+                t = pass_over(times[a], args.limit, day)
+                print(f"equiv_audit: sampled row {a:#x} passed over: main's last judge of it ({t.event}, day "
+                      f"{t.day}) took {t.seconds:g} s, near the limit of {args.limit:g} s; the next row of the "
+                      "sample's order takes its place")
+        # (fewer sampled rows than asked for is a refusal, never a smaller sample: passing over rows must not leave a
+        # changed proof tool judged on nothing, the review of #1248, blocker 1)
+        need = min(args.sample_size, len(candidates))
+        if len(sample) < need:
+            print(f"equiv_audit: only {len(sample)} sampled rows left of the {args.sample_size} asked for, after "
+                  f"passing over {len(slow)} rows main's runs judged near the limit: the sample's order ran out; "
+                  "judge the pull request by hand (docs/maintaining.md, 'The nightly re-judge')")
+            return 1
         write_addresses(args.out, sorted(rows | sample))
         if args.sampled_out:
             write_addresses(args.sampled_out, sorted(sample))

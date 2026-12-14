@@ -507,13 +507,16 @@ jobs:
       # (with the seconds it was stopped past), not a disagreement, and is judged again in pass 2 at twice the limit;
       # still timed out, a row the pull request changed fails the step and asks for the re-judge by hand (the
       # `rejudge` dispatch, with `rejudge_limit` larger or empty), and a sampled row (sampled.txt, written by
-      # pr-rows) is a warning while at least half of the sampled rows agree: the pull request did not change it
-      # (#1241 and #1243 failed on 0x710119780c, sampled, about 300 s). Every run's seconds per row are kept in
-      # build\equiv-times.csv (an agreeing row's time, a timed-out row's limit, and for a row that disagreed or was
-      # not reproduced its outcome alone). The changes job's sample.txt is the seed's order, the 4 sampled rows and
-      # 12 spares after them; pr-rows passes over a row whose last judge, at most 14 days old, agreed in 80% of the
-      # limit (192 s) or more or timed out, and takes the next row in its place; a row that last disagreed or was
-      # not reproduced is never passed over. The worst case, which must fit the step's timeout, is unchanged by
+      # pr-rows) is a warning while at least half of the sampled rows agree, and one at least: the pull request did
+      # not change it (#1241 and #1243 failed on 0x710119780c, sampled, about 300 s). Every run's seconds per row are
+      # kept in build\equiv-times.csv as a history, each entry marked with the run's ref and event (an agreeing row's
+      # time, a timed-out row's limit, and for a row that disagreed or was not reproduced its outcome alone). The
+      # changes job's sample.txt is the seed's order, the 4 sampled rows and 12 spares after them; pr-rows passes
+      # over a row only when main's own latest judge of it (the nightly run or a dispatch on main, never a pull
+      # request's check), at most 14 days old, agreed in 80% of the limit (192 s) or more, and takes the next row in
+      # its place; a time-out never passes a row over, a row with a disagreement or "not reproduced" in the 14 days
+      # is never passed over and its time-out always fails, and pr-rows fails with fewer rows left than the sample
+      # asks for (the review of #1248). The worst case, which must fit the step's timeout, is unchanged by
       # that: 16 rows (12 changed and 4 sampled), each stopped at 240 s in pass 1 (--budget 40: the cross-check
       # stops at 200 s, before) and 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the
       # marked sources (about 10 minutes), within the 210. A sampled row with no recorded time, or one that has
@@ -561,7 +564,7 @@ jobs:
           $accept = @(if ($env:ACCEPTED -eq 'true') { '--over-cap-label' })
           & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --sampled-out 'build\equiv-ci\sampled.txt' --limit 240 --head $env:PR_HEAD --repo $env:REPO @accept
           if ($LASTEXITCODE -ne 0) {
-            Write-Output "::error::more verdict rows changed than a pull request's check judges: a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
+            Write-Output "::error::pr-rows refused (the lines above): more verdict rows changed than a pull request's check judges, or too few sampled rows left; a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
             exit 1
           }
           & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --sampled '@build\equiv-ci\sampled.txt' --budget 40 --limit 240 --work 'build\equiv-ci'
@@ -615,8 +618,10 @@ jobs:
           $limit = @()
           if ($env:EVENT_NAME -ne 'schedule' -and $env:LIMIT) {
             $sec = 0.0
-            if (-not [double]::TryParse($env:LIMIT, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$sec) -or $sec -le 0) {
-              Write-Output "::error::rejudge_limit: a number of seconds above 0, or empty for no limit"
+            # (finite and above 0: TryParse takes NaN and Infinity, and NaN -le 0 is false; equiv_audit.py refuses
+            # them too)
+            if (-not [double]::TryParse($env:LIMIT, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$sec) -or [double]::IsNaN($sec) -or [double]::IsInfinity($sec) -or $sec -le 0) {
+              Write-Output "::error::rejudge_limit: a finite number of seconds above 0, or empty for no limit"
               exit 1
             }
             $limit = @('--limit', $sec.ToString([Globalization.CultureInfo]::InvariantCulture))
