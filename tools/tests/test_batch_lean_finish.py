@@ -85,6 +85,9 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "equiv_audit": (0, "equiv_audit: 2 claim rows added or changed, and 0 whose digest format alone changed, empty "
                        "evidence columns perhaps filled\n0x7100000100 0x7100000200\n"),
     "ceiling_check": (0, "data/reloc_ceiling.csv: 0 rows added or raised, 0 lowered or dropped\n"),
+    "source_debt": (0, "PASS source debt against origin/main (abc123): no new address-named file or directory, and"
+                       " no debt added without a match (placeholder-types +0, address-files +0, address-dirs +0;"
+                       " generated placeholder-types +0; no function newly done; 0 newly matched or verified)\n"),
     "family_read": (0, "data/family_reads.csv: ok\n"),
     "verdict_runs": (0, "verdict_runs: 2 rows, 2 with a run record, 0 without; 0 problems\n"),
     "rename": (0, "rename --check: 1 names in data/names.csv, 0 problems\n"),
@@ -1125,6 +1128,19 @@ class Stops(Base):
         self.assertIn("--wait", self.calls[self.keys().index("check")])
         self.assertNotIn("--accept", out)
         self.assertFalse((self.out / "pr_body.md").exists())
+
+    def test_new_source_debt_stops_the_gates_and_its_warning_does_not(self):   # owner, 2026-12-14
+        self.answers["source_debt"] = (1, "FAIL source debt: new address-named files in src/ or include/ (1):"
+                                          " src/game/fn_7100000100.cpp\nFAIL source debt against origin/main\n")
+        code, out = self.finish()
+        self.assertEqual(code, 2, out)
+        self.assertIn("source_debt: exit 1", out)
+        self.assertIn("FAIL source debt: new address-named files", out)
+        self.answers["source_debt"] = (0, "WARNING source debt: +40 placeholder types in src/ and include/ for 2 new"
+                                          " matches\n" + PASSING["source_debt"][1])
+        code, out = self.finish(start=11)
+        self.assertEqual(code, 0, out)
+        self.assertIn("WARNING source debt: +40 placeholder types", out)
 
     def test_a_failing_port_sweep_or_a_busy_check_stops_the_gates(self):   # first review, scenarios 6 and 8
         self.answers["port_sweep"] = (1, "Traceback (most recent call last):\nboom\n")

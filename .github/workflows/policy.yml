@@ -65,6 +65,24 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/fakematch.py --ratchet --base "origin/$BASE_REF"
+      # Source debt (#1169, R2-13), blocked narrowly (owner, 2026-12-14, docs/reference.md, "Source debt"): fails a
+      # pull request that adds an address-named file or directory (fn_<addr>, game_s<N>) to hand-written src/ or
+      # include/, or adds placeholder types (`Unk...`) or address-named files there without newly matching or
+      # verifying a function. A pull request that matches is never failed for its placeholders; above twice the
+      # trailing figure per match it gets a warning. Drafts and generated sources are counted but never fail. The
+      # counts, the verdict and the step's time go to the job summary (tools/source_debt.py).
+      - name: Source debt (vs base branch)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          start=$(date +%s)
+          code=0
+          python tools/source_debt.py --base "origin/$BASE_REF" --enforce --summary "$GITHUB_STEP_SUMMARY" || code=$?
+          took=$(( $(date +%s) - start ))
+          echo "source debt: took ${took} s"
+          echo "Took ${took} s on this runner." >> "$GITHUB_STEP_SUMMARY"
+          exit $code
       # No matched function lost (owner, 2026-11-16, approved during the rule freeze after #482 reached main):
       # every function that is O in data/functions/ on the base branch must still be O in the merge this
       # pull request makes. check.py compares a branch with itself, so a branch committed from a stale tree
