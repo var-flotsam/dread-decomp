@@ -4,12 +4,11 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkTU2621.h"
+#include "game/UnkTU2622.h"
 #include "types.h"
 
 using base::global::CRntString;
-
-struct UnkEntry_b0235;
-void fn_7100fc6fc0(UnkEntry_b0235* self, const UnkEntry_b0235* other);
 
 struct UnkListNode_lfc7268 {
     void* value;
@@ -38,26 +37,23 @@ struct UnkEntry_lfc7268 {
 };
 static_assert(sizeof(UnkEntry_lfc7268) == 0x208, "UnkEntry_lfc7268 layout");
 
-struct alignas(8) UnkEntryRaw_lfc7268 {
-    u8 raw[0x208];
+typedef base::global::CRntVector<UnkEntry_lfc7268> UnkEntries_lfc7268;
 
-    UnkEntryRaw_lfc7268(const UnkEntryRaw_lfc7268& other) {
-        fn_7100fc6fc0(reinterpret_cast<UnkEntry_b0235*>(this), reinterpret_cast<const UnkEntry_b0235*>(&other));
-    }
-    inline ~UnkEntryRaw_lfc7268() { reinterpret_cast<UnkEntry_lfc7268*>(this)->~UnkEntry_lfc7268(); }
-};
+// As src/game/UnkTU2622/UnkTU2622_Load_ovb0246.cpp defines it.
+struct UnkEntryRaw_b0246;
 
-typedef base::global::CRntVector<UnkEntryRaw_lfc7268> UnkEntries_lfc7268;
-
-void fn_7100fc7d94(base::global::CRntVector<UnkEntryRaw_lfc7268>* self, u32 capacity);
+// Reserves room for `capacity` entries.
+static inline void Reserve_lfc7268(UnkEntries_lfc7268* self, u32 capacity) {
+    fn_7100fc7d94(reinterpret_cast<base::global::CRntVector<UnkEntryRaw_b0246>*>(self), capacity);
+}
 
 UnkEntries_lfc7268* fn_7100fc7268(UnkEntries_lfc7268* self, const UnkEntries_lfc7268* other) {
     if (self != other) {
         for (u64 i = 0; i < self->count; ++i)
-            self->data[i].~UnkEntryRaw_lfc7268();
+            self->data[i].~UnkEntry_lfc7268();
         self->count = 0;
-        fn_7100fc7d94(self, other->capacity);
-        for (const UnkEntryRaw_lfc7268 *it = other->data, *end = it + other->count; it != end; ++it) {
+        Reserve_lfc7268(self, other->capacity);
+        for (const UnkEntry_lfc7268 *it = other->data, *end = it + other->count; it != end; ++it) {
             u32 n = self->count;
             u32 capacity = self->capacity;
             if (capacity <= n && self->step != 0)
@@ -65,8 +61,9 @@ UnkEntries_lfc7268* fn_7100fc7268(UnkEntries_lfc7268* self, const UnkEntries_lfc
             if ((s32)n >= (s32)capacity)
                 for (;;) {
                 }
-            fn_7100fc7d94(self, capacity);
-            new (&self->data[self->count]) UnkEntryRaw_lfc7268(*it);
+            Reserve_lfc7268(self, capacity);
+            fn_7100fc6fc0(reinterpret_cast<UnkEntry_b0235*>(&self->data[self->count]),
+                          reinterpret_cast<const UnkEntry_b0235*>(it));
             ++self->count;
         }
     }

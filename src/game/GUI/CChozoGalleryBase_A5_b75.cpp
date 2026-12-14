@@ -32,9 +32,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-void fn_7100af9cd0();
-extern void* g_unk_7101a98af8[];
-
 struct UnkGalleryItem_A5_b75 {
     virtual void vf_0x0();
     void vf_0x1e8(const char* name, bool b) {

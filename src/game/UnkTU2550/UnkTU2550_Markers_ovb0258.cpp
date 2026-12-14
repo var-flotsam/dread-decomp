@@ -1,19 +1,22 @@
+#include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU2550.h"
 #include "game/UnkTU274.h"
 #include "types.h"
 
+using base::global::CFilePathStrId;
 using base::global::CStrId;
 
+// The two marker models' paths (elements of a static array of path ids).
 extern char g_unk_71727be340[] __attribute__((visibility("hidden")));
 extern char g_unk_71727be348[] __attribute__((visibility("hidden")));
 
+// A marker: the scene node's header, then its node (switched off once created).
 struct UnkSceneObj_b0258s : UnkSceneNode {
-    u8 pad_0x18[0x30];
+    UnkToggle node;  // 0x18
 };
-
-void fn_7100dde5d0(UnkRenderPool* pool, const void* key, UnkSceneObj_b0258s** out, const CStrId* name);
 
 struct UnkMarkers_b0258s {
     UnkSceneObj_b0258s* first[20];   // 0x0
@@ -26,25 +29,25 @@ struct UnkMarkers_b0258s {
 void fn_7100dde0e4(UnkMarkers_b0258s* self) {
     for (u32 i = 0; i < 20; ++i) {
         UnkRenderManager* mgr = g_unk_7101d47300;
-        UnkSceneObj_b0258s* node = nullptr;
-        fn_7100dde5d0(mgr->field_0x218, g_unk_71727be340, &node, &base::global::CStrId::Empty());
+        UnkSceneNode* node = nullptr;
+        fn_7100dde5d0(mgr->field_0x218, reinterpret_cast<const CFilePathStrId*>(g_unk_71727be340), &node,
+                      &CStrId::Empty());
         fn_7100219ae0(mgr, node, 0);
-        UnkSceneObj_b0258s* obj = node;
-        UnkToggle* toggle = reinterpret_cast<UnkToggle*>(reinterpret_cast<char*>(obj) + 0x18);
-        fn_71001f4c94(toggle, false);
-        fn_71001f4338(toggle, false);
+        UnkSceneObj_b0258s* obj = static_cast<UnkSceneObj_b0258s*>(node);
+        fn_71001f4c94(&obj->node, false);
+        fn_71001f4338(&obj->node, false);
         self->first[i] = obj;
     }
     self->field_0x140 = 0;
     for (u32 i = 0; i < 20; ++i) {
         UnkRenderManager* mgr = g_unk_7101d47300;
-        UnkSceneObj_b0258s* node = nullptr;
-        fn_7100dde5d0(mgr->field_0x218, g_unk_71727be348, &node, &base::global::CStrId::Empty());
+        UnkSceneNode* node = nullptr;
+        fn_7100dde5d0(mgr->field_0x218, reinterpret_cast<const CFilePathStrId*>(g_unk_71727be348), &node,
+                      &CStrId::Empty());
         fn_7100219ae0(mgr, node, 0);
-        UnkSceneObj_b0258s* obj = node;
-        UnkToggle* toggle = reinterpret_cast<UnkToggle*>(reinterpret_cast<char*>(obj) + 0x18);
-        fn_71001f4c94(toggle, false);
-        fn_71001f4338(toggle, false);
+        UnkSceneObj_b0258s* obj = static_cast<UnkSceneObj_b0258s*>(node);
+        fn_71001f4c94(&obj->node, false);
+        fn_71001f4338(&obj->node, false);
         self->second[i] = obj;
     }
     self->field_0x144 = 0;

@@ -4643,7 +4643,7 @@ address,size,name,name_source,subsystem,status
 0x71001f9cd4,160,fn_71001f9cd4,unknown,engine?,O
 0x71001f9d74,192,fn_71001f9d74,unknown,engine?,O
 0x71001f9e34,88,fn_71001f9e34,unknown,engine?,O
-0x71001f9e8c,188,fn_71001f9e8c,unknown,engine?,U
+0x71001f9e8c,188,fn_71001f9e8c,unknown,engine?,O
 0x71001f9f48,12,fn_71001f9f48,unknown,engine?,O
 0x71001f9f54,12,fn_71001f9f54,unknown,engine?,O
 0x71001f9f60,96,fn_71001f9f60,unknown,engine?,O

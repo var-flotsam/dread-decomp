@@ -12,8 +12,9 @@ void fn_7100924684(UnkMagnetSurface_ovb0137* self, bool on);
 void fn_71005b5508(void*, bool on) {
     static base::global::CStrId s_name("magnetsurface_hydrogiga", true);
     UnkGameManager* manager = g_unk_7101d47310;
+    u32 kind_value = g_unk_71727bebb8;
     u64 key = s_name.data->Key();
-    alignas(8) u32 kind = g_unk_71727bebb8;
+    alignas(8) u32 kind = kind_value;
     if (UnkWeakTarget* entity = fn_7100debbc8(manager, &key, &kind))
         fn_7100924684(reinterpret_cast<UnkMagnetSurface_ovb0137*>(fn_71005b6320(entity)), on);
 }

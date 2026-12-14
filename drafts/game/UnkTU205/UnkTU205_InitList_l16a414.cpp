@@ -1,3 +1,5 @@
+// Unit 205: lazily creates a static list object (vtable, vector reserved for 20 entries) and registers its destructor.
+// Names and layouts are placeholders.
 #include "types.h"
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
@@ -8,7 +10,12 @@ struct Unk2_710016a414 {
     u64 field_0x10;  // 0x10
     u64 field_0x18;  // 0x18
 
-    Unk2_710016a414(u64 a, u64 b, u64 c, u64 d) : field_0x0(a), field_0x8(b), field_0x10(c), field_0x18(d) {}
+    Unk2_710016a414(u64 a, u64 b, u64 c, u64 d) {
+        field_0x10 = c;
+        field_0x18 = d;
+        field_0x0 = a;
+        field_0x8 = b;
+    }
 };
 
 struct Unk0_710016a414 {

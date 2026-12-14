@@ -32,12 +32,9 @@ struct UnkNailMovement_l6066b4 {
 
 // The speed's share of the top speed, 0 to 1.
 inline f32 SpeedShare(f32 speed) {
-    const f32 kTopSpeed = 1500.0f;
     if (speed <= 0.0f)
         return 0.0f;
-    if (speed > kTopSpeed)
-        speed = kTopSpeed;
-    return speed / kTopSpeed;
+    return (!(speed >= 1500.0f) ? speed : 1500.0f) / 1500.0f;
 }
 
 void fn_71006066b4(UnkNailMovement_l6066b4* self, f32 dt) {
@@ -45,8 +42,8 @@ void fn_71006066b4(UnkNailMovement_l6066b4* self, f32 dt) {
     base::math::Vector3 angle = self->owner->xform.GetAngle();
     f32 speed = __builtin_sqrtf(self->vel_x * self->vel_x + self->vel_y * self->vel_y + self->vel_z * self->vel_z);
     f32 share = SpeedShare(speed);
-    f32 turn = dt * 6.2831855f * share;
     f32 rate = self->char_class->spin_rate;
+    f32 turn = dt * 6.2831855f * share;
     f32 delta = self->vel_x < 0.0f ? rate * turn : -(rate * turn);
     angle.z = delta + angle.z;
     UnkNailOwner_l6066b4* owner = self->owner;

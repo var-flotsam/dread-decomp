@@ -2,6 +2,7 @@
 // fallback direction when the first probe fails. Names and layouts are placeholders.
 #include "types.h"
 #include "base/math/Matrix44.h"
+#include "game/CDaivoSpitAttack.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGrappleAnswer_b50.h"
 
@@ -31,7 +32,6 @@ struct UnkDaivoAIComponent_71004df920 {
 
 struct UnkNavPoint_b0012;
 
-extern const u64 g_unk_7101649be0;
 char* fn_71004e05cc();
 bool fn_71004e05d8(const UnkNavPoint_b0012* pos, const UnkNavPoint_b0012* dir, const UnkNavPoint_b0012* up);
 

@@ -18,6 +18,12 @@ struct UnkGrowArray_l0030ec {
             data = nullptr;
         }
     }
+
+    void Clear() {
+        count = 0;
+        capacity = 0;
+        data = nullptr;
+    }
 };
 
 struct UnkElem30_l0030ec {
@@ -68,9 +74,11 @@ void fn_71000030ec(UnkPoseBuffer_l0030ec* self) {
     self->field_0x84 = 1;
     for (s32 i = 0; i < self->entries.count; i++) {
         // The first entry is emptied without freeing its arrays (as the original does).
-        UnkPoseEntry_l0030ec& entry = self->entries.data[i];
-        if (i == 0)
-            entry = UnkPoseEntry_l0030ec();
+        UnkPoseEntry_l0030ec* entry = &self->entries.data[i];
+        if (i == 0) {
+            entry->array_0x10.Clear();
+            entry->array_0x0.Clear();
+        }
         self->entries.data[i].array_0x0.Free();
         self->entries.data[i].array_0x10.Free();
     }

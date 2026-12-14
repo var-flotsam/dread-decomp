@@ -6,6 +6,8 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/UnkRenderManager.h"
+#include "game/UnkTU2550.h"
 #include "types.h"
 
 struct UnkTaggedWidgetObject;
@@ -17,18 +19,23 @@ char* fn_71001f4260(char* p0);
 bool fn_7100141b64(UnkOwner118* self, const base::global::CFilePathStrId* path);
 void fn_7100141b04(UnkTaggedObject* self);
 
-struct UnkWidgetObject_ldde5d0 {
-    u8 pad_0x0[0x18];
+// The object: the scene node's header, then the widget's node.
+struct UnkWidgetObject_ldde5d0 : UnkSceneNode {
     u8 node[0x118];  // 0x18
 };
 static_assert(sizeof(UnkWidgetObject_ldde5d0) == 0x130, "UnkWidgetObject_ldde5d0 layout");
 
+// The render manager's pool (game/UnkRenderManager.h's UnkRenderPool) as far as this file uses it: a chained
+// hash set of the objects, each its own value (as src/base/spatial/UnkModelInstanceSet.cpp reads it).
 using UnkWidgetSet_ldde5d0 = base::global::CRntDictionary<u64, u64>;
 
-UnkWidgetObject_ldde5d0* fn_7100dde5d0(UnkWidgetSet_ldde5d0* set, const base::global::CFilePathStrId* path,
-                                       UnkWidgetObject_ldde5d0** out, UnkWidgetArg* arg) {
+UnkSceneNode* fn_7100dde5d0(UnkRenderPool* pool, const base::global::CFilePathStrId* path, UnkSceneNode** out,
+                            const base::global::CStrId* name) {
+    UnkWidgetSet_ldde5d0* set = reinterpret_cast<UnkWidgetSet_ldde5d0*>(pool);
     auto* object = static_cast<UnkWidgetObject_ldde5d0*>(AllocateObject(sizeof(UnkWidgetObject_ldde5d0), 0x38));
-    fn_7100141aac(reinterpret_cast<UnkTaggedWidgetObject*>(object), arg);
+    // The widget's constructor takes the object's name.
+    fn_7100141aac(reinterpret_cast<UnkTaggedWidgetObject*>(object),
+                  reinterpret_cast<UnkWidgetArg*>(const_cast<base::global::CStrId*>(name)));
     UnkWidgetObject_ldde5d0* result = nullptr;
     if (object) {
         fn_71001f4260(reinterpret_cast<char*>(object->node));

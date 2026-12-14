@@ -1,3 +1,7 @@
+// Unit CCharClassLavaPoolComponent: constructor of the lava pool component; runs the base constructor, sets the vtable,
+// clears its state and names it "Lava Pool". Names and layouts are placeholders.
+#include "game/CCharClassLavaPoolComponent.h"
+#include "game/CCharClassLiquidPoolComponent.h"
 #include "types.h"
 #include "base/core/AssetName.h"
 #include "base/global/CStrId.h"
@@ -5,10 +9,7 @@
 #include "base/UnkPooledStrId.h"
 
 struct UnkWaterPoolComponent_b53;
-void fn_71009000bc(UnkWaterPoolComponent_b53* object);
-extern void* g_unk_7101a80778[];
 
-// The 8-byte member at the end of the component, built by fn_71008fd1e0.
 struct Unk2_71008fbb64 {
     void* field_0x0;  // 0x0
 };
@@ -33,7 +34,9 @@ struct UnkLavaPoolComponent_71008fbb64 {
     u8 pad_0xb80[0x60];
     bool field_0xbe0;                    // 0xbe0
     u8 pad_0xbe1[0xaf];
-    u32 field_0xc90[5];                  // 0xc90
+    void* field_0xc90;                   // 0xc90
+    void* field_0xc98;                   // 0xc98
+    u32 field_0xca0;                     // 0xca0
     u8 pad_0xca4[4];
     void* field_0xca8;                   // 0xca8
     bool field_0xcb0;                    // 0xcb0
@@ -48,21 +51,19 @@ struct UnkLavaPoolComponent_71008fbb64 {
 
 void fn_71008fbb64(UnkLavaPoolComponent_71008fbb64* self) {
     fn_71009000bc(reinterpret_cast<UnkWaterPoolComponent_b53*>(self));
+    self->field_0xc90 = nullptr;
     self->field_0x0 = &g_unk_7101a80778[2];
-    self->field_0xc90[0] = 0;
-    self->field_0xc90[1] = 0;
-    self->field_0xc90[2] = 0;
-    self->field_0xc90[3] = 0;
-    self->field_0xc90[4] = 0;
+    self->field_0xc98 = nullptr;
+    self->field_0xca0 = 0;
     self->field_0xca8 = nullptr;
     fn_71008fd1e0(&self->field_0xcc8);
     self->field_0xb78.ReleaseAndTake(base::global::CStrId("Lava Pool", true));
     self->field_0xb74 = 0x100000;
     self->field_0xae1 = true;
+    self->field_0xadc = 2;
     self->field_0xbe0 = true;
     self->field_0xae9 = true;
     self->field_0xcbc = 2.0f;
-    self->field_0xadc = 2;
     self->field_0xcb0 = false;
     self->field_0xcb1 = Unk0_71008fbb64();
     self->field_0xcb4 = 0;

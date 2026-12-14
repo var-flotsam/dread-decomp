@@ -34,8 +34,6 @@ struct UnkDaivoController_b46a1;
 
 // The spit actor's definition.
 extern CStrId g_unk_71726d93f8 __attribute__((visibility("hidden")));
-// The mouth's point on the Daivo's model.
-extern const u64 g_unk_7101649be0;
 
 void fn_71004dc590(UnkSelf_71004dc590* self, UnkWeakTarget* other);
 void fn_71004e092c(UnkDaivoController_b46a1* controller, const CVector3D* position, const CVector3D* forward,

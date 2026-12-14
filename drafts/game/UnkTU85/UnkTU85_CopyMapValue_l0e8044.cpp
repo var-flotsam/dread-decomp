@@ -20,22 +20,22 @@ struct UnkValueMap_l0e8044 {
 };
 
 UnkReflValue fn_71000e8044(UnkValueMap_l0e8044* self, const u64* key) {
-    UnkReflValue* it = self->Find(*key);
     UnkReflValue r;
-    if (it != self->values + self->count) {
-        r.data = nullptr;
-        r.type = nullptr;
-        r.kind = it->kind;
-        const void* value = it->type == nullptr ? nullptr
-                            : (it->by_reference == 1 || it->type->m_size > 8)
-                                ? it->data
-                                : it;
-        fn_71000a18d4(&r, reinterpret_cast<const base::reflection::CType*>(it->type), value, false);
-        return r;
-    }
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
-    r.by_reference = 1;
+    UnkReflValue* it = self->Find(*key);
+    if (it == self->values + self->count) {
+        r.kind = 2;
+        r.by_reference = 1;
+        return r;
+    }
+    r.kind = it->kind;
+    const void* value = nullptr;
+    if (it->type) {
+        value = it;
+        if (it->by_reference == 1 || it->type->m_size > 8)
+            value = it->data;
+    }
+    fn_71000a18d4(&r, it->type, value, false);
     return r;
 }

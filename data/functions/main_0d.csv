@@ -5403,7 +5403,7 @@ address,size,name,name_source,subsystem,status
 0x7100dde0e4,312,fn_7100dde0e4,unknown,unknown,O
 0x7100dde21c,456,fn_7100dde21c,unknown,unknown,O
 0x7100dde3e4,492,fn_7100dde3e4,unknown,unknown,m
-0x7100dde5d0,328,fn_7100dde5d0,unknown,unknown,U
+0x7100dde5d0,328,fn_7100dde5d0,unknown,unknown,O
 0x7100dde718,132,fn_7100dde718,unknown,unknown,O
 0x7100dde79c,4,fn_7100dde79c,unknown,unknown,O
 0x7100dde7a0,900,fn_7100dde7a0,unknown,unknown,U

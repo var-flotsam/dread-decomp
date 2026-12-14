@@ -1,11 +1,10 @@
 // CShineonAIComponent unit (tools/tu_map.py unit 1058): after the base update, eases the up/down factor at
 // +0x146d0 towards the vertical part of the owner's normalized velocity, at most 2*dt per call, and reports
 // it to the owner's value bag as "UpDownFactor". Names and layouts are placeholders.
-#include <math.h>
 #include "../../../src/game_s7/PropertyBagS7.h"
-#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
@@ -43,20 +42,19 @@ static_assert(__builtin_offsetof(UnkShineonAI_l6bef78, up_down_factor) == 0x146d
 
 void fn_71006bef78(UnkShineonAI_l6bef78* self, f32 dt) {
     fn_7100369c44(reinterpret_cast<UnkSelf_7100369c44*>(self), dt);
-    CVector3D v = self->owner->movement->velocity;
-    f32 inv = 1.0f / (sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
+    const CVector3D& v = self->owner->movement->velocity;
+    f32 inv = 1.0f / (__builtin_sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
     f32 target = v.y * inv;
     fn_710002614c(&self->owner->transform);
 
     // Move the factor towards the target by at most 2*dt.
     f32& factor = self->up_down_factor;
     f32 step = dt + dt;
-    f32 current = factor;
-    f32 low = current - step;
-    f32 high = step + current;
+    f32 low = factor - step;
+    f32 high = step + factor;
     f32 down = target > low ? target : low;
     f32 up = target < high ? target : high;
-    factor = !(target > current) ? down : up;
+    factor = target <= factor ? down : up;
 
     fn_710033187c(&self->owner->bag_owner->bag, CStrId("UpDownFactor", true), factor);
 }

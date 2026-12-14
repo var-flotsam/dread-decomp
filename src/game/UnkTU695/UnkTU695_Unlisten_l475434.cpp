@@ -11,7 +11,7 @@ struct UnkListenerHost_l475434 {
     u64 field_0x0;
     UnkListeners_l475434 listeners;  // 0x8
     u8 pad_0x38[0x78 - 0x38];
-    u64 current;  // 0x78
+    void* current;  // 0x78
 };
 static_assert(__builtin_offsetof(UnkListenerHost_l475434, current) == 0x78, "");
 static_assert(__builtin_offsetof(UnkListenerHost_l475434, listeners.head) == 0x18, "");
@@ -60,14 +60,13 @@ static inline void Erase(UnkListeners_l475434* list, UnkListenerNode_l475434* no
     }
 }
 
-void fn_7100475434(UnkListenerHost_l475434* self, u64 key) {
+void fn_7100475434(UnkListenerHost_l475434* self, void* listener) {
     UnkListeners_l475434* list = &self->listeners;
-    if (IndexOf(list, key) >= 0) {
-        if (UnkListenerNode_l475434* node = Find(list, key))
-            Erase(list, node);
-        if (self->current == key) {
-            self->current = 0;
-            return;
-        }
-    }
+    u64 key = reinterpret_cast<u64>(listener);
+    if (IndexOf(list, key) < 0)
+        return;
+    if (UnkListenerNode_l475434* node = Find(list, key))
+        Erase(list, node);
+    if (self->current == listener)
+        self->current = nullptr;
 }
