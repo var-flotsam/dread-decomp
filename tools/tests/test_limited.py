@@ -254,7 +254,7 @@ class Limited(unittest.TestCase):
 
     def test_a_model_s_text_has_the_short_limit_and_the_tree_s_files_the_long_one(self):
         import match_batch as mb
-        self.assertEqual((limited.MODEL_COMPILE_TIMEOUT, limited.COMPILE_TIMEOUT), (10.0, 60.0))
+        self.assertEqual((limited.MODEL_COMPILE_TIMEOUT, limited.COMPILE_TIMEOUT), (10.0, 30.0))
         seen = []
 
         def record(cmd, timeout, memory=None, **kw):
@@ -271,7 +271,7 @@ class Limited(unittest.TestCase):
                     model = mb.compile_text("int x;\n", "src/a.cpp", Path(tmp) / "cand", model=True)
                     self.assertEqual((tree, model), (limited.timed_out_text(seen[-2][0]),
                                                      limited.timed_out_text(seen[-1][0])))
-        self.assertEqual(seen, [(60.0, 4096), (10.0, 4096), (30.0, 300), (5.0, 300)])
+        self.assertEqual(seen, [(30.0, 4096), (10.0, 4096), (30.0, 300), (5.0, 300)])
 
     def test_every_compile_of_a_model_s_text_in_match_batch_takes_the_short_limit(self):
         # each compile_text() of a text made with a model's answer passes model=True; the one that compiles a tree
@@ -294,7 +294,7 @@ class Limited(unittest.TestCase):
             self.assertEqual(mb.main(["--model-compile-timeout", "4", "--compile-timeout", "40", "cost"]), 0)
             self.assertEqual((mb._state["model_compile_timeout"], mb._state["compile_timeout"]), (4.0, 40.0))
             mb.main(["cost"])
-            self.assertEqual((mb._state["model_compile_timeout"], mb._state["compile_timeout"]), (10.0, 60.0))
+            self.assertEqual((mb._state["model_compile_timeout"], mb._state["compile_timeout"]), (10.0, 30.0))
 
 
 class ProofTool(unittest.TestCase):
@@ -343,7 +343,7 @@ class ProofTool(unittest.TestCase):
             src.write_text("int f() { return 1; }\n", encoding="utf-8")
             (tmp / "work" / "mutants").mkdir(parents=True)   # (the caller's, in the mutation check)
             with mock.patch.object(self.et, "WORK", tmp / "work"), mock.patch.object(self.et, "ROOT", tmp):
-                for err, reason in ((subprocess.TimeoutExpired(["clang"], 60.0), "did not compile in 60 s (killed)"),
+                for err, reason in ((subprocess.TimeoutExpired(["clang"], 30.0), "did not compile in 30 s (killed)"),
                                     (limited.MemoryLimitExceeded(["clang"], 4096),
                                      "exceeded the memory limit (4096 MiB)")):
                     with self.subTest(reason=reason), self.stopped(err):

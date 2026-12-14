@@ -67,8 +67,9 @@ difference is a RELOC line of kind `static-value` on that function. One tag, one
 (`<Tag>_fn_<addr>` in a scope or template argument, asmdiff.symbol_match) gives to two functions of the tree,
 defined or referenced, or to a function and another definition there, prints `TAG  <addr>  <names>` and fails the
 run (tag_conflicts; the identification samples are left out, as for DUPLICATE). Each run also writes what that rule
-reads of every source to build/check/<version>/tag_index.json (write_tag_index), so that tools/trymatch.py can hold one
-object to the same rule without a pass over the tree (object_tag_findings). A call or jump to a template
+and the tree-wide checks below (the statics' agreement, instance calls, destructors) read of every source to
+build/check/<version>/tag_index.json (write_tag_index), so that tools/trymatch.py can hold one object to the same
+rules and to its ceiling without a pass over the tree (object_tag_findings, object_checks). A call or jump to a template
 instance whose symbol resolves to no address (reloc_ceiling.is_template_call; the instance is usually defined in
 another object, a generated one) is compared across the tree instead (owner, 2026-12-11: no ceiling class; issue
 #1188): when every definition of that linker name in src/ maps to one address and matches with no wrong relocation
@@ -167,6 +168,7 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import functools
 import hashlib
 import json
 import os
@@ -924,19 +926,12 @@ def tag_names(res: asmdiff.FunctionResult, full_names: dict[str, str]) -> tuple[
     return own, refs
 
 
-# Addresses tag_conflicts finds that the first run (2026-12-10) recorded as known, with why: each is printed as
-# `TAG-KNOWN` and does not fail the run, only while the names found are exactly these. Not a class of exemption:
-# one row per address, each to be taken out when its source is fixed.
-KNOWN_TAG_SHARES: dict[int, tuple[frozenset[str], str]] = {
-    0x71000e872c: (frozenset({
-        "base::reflection::CClass::CClass<UnkRefl_fn_71000e872c>(base::global::CStrId const&, base::reflection::CClass "
-        "const*, void (*)(base::reflection::CClass*), void (*)(base::reflection::CClass*), UnkRefl_fn_71000e872c*)",
-        "base::reflection::CClass::CClass<base::reflection::CVariable::refl_Description>(base::global::CStrId const&, "
-        "base::reflection::CClass const*, void (*)(base::reflection::CClass*), void (*)(base::reflection::CClass*), "
-        "base::reflection::CVariable::refl_Description*)"}),
-        "one function under two names: CVariable's unit calls the descriptor constructor through a tag, since "
-        "CVariable::refl_Description is local to src/reflection/class_descriptors_00.cpp, which defines it"),
-}
+# Addresses tag_conflicts finds that were recorded as known, with why: each is printed as `TAG-KNOWN` and does not
+# fail the run, only while the names found are exactly these. Not a class of exemption: one row per address, each to
+# be taken out when its source is fixed. The first run (2026-12-10) recorded one, 0x71000e872c (CVariable's unit
+# called the descriptor constructor through a tag); its source names CVariable::refl_Description since #1172's
+# follow-up, so none is left.
+KNOWN_TAG_SHARES: dict[int, tuple[frozenset[str], str]] = {}
 
 
 def known_tag_share(address: int, uses: list[tuple[str, str]]) -> str | None:
@@ -990,22 +985,47 @@ def tag_findings(entries: list[tuple[Path, dict]],
 
 
 def tag_index_rows(entries: list[tuple[Path, dict]]) -> list[list]:
-    """What tag_conflicts reads of each diff entry, one row each: [source (repo_rel), address, tag (its full name
-    when a tag gives the address, else None), full name, tag references ([[full name, address], ...])]."""
-    return [[repo_rel(src), e["address"], e.get("tag"), e.get("full") or e["name"], e.get("tag_refs", [])]
+    """What the tree-wide rules read of each diff entry, one row each: what tag_conflicts reads, [source (repo_rel),
+    address, tag (its full name when a tag gives the address, else None), full name, tag references ([[full name,
+    address], ...])], then what tree_verdicts reads (INDEX_CHECKS: object_checks), [symbol, matching (0 or 1),
+    mismatched (1 when it has a wrong relocation), its unresolved calls to template instances, its destructors,
+    its references to inline statics, its references to its object's own statics], each list as the entry has it
+    and empty for a function that does not match."""
+    return [[repo_rel(src), e["address"], e.get("tag"), e.get("full") or e["name"], e.get("tag_refs", []),
+             e.get("symbol"), int(bool(e.get("matching"))), int(bool(e.get("mismatches"))),
+             *(e.get(k, []) if e.get("matching") else [] for k in ("calls", "dtors", "statics", "owned"))]
             for src, e in entries]
 
 
+INDEX_CHECKS = 12   # the length of a tag index row that carries what tree_verdicts reads (tag_index_rows)
+
+
+def index_entry(row: list) -> dict:
+    """A diff entry made of an index row (tag_index_rows), with what tag_conflicts and tree_verdicts read of it."""
+    path, address, tag, full, refs = row[:5]
+    e = {"address": address, "tag": tag, "full": full, "name": full, "tag_refs": refs}
+    if len(row) >= INDEX_CHECKS:
+        symbol, matching, mismatched, calls, dtors, statics, owned = row[5:INDEX_CHECKS]
+        e.update(symbol=symbol, matching=bool(matching), mismatches=[None] if mismatched else [], calls=calls,
+                 dtors=dtors, statics=statics, owned=owned)
+    return e
+
+
 def write_tag_index(version: str, entries: list[tuple[Path, dict]], complete: bool) -> None:
-    """Write tag_index_rows of a run's entries to build/check/<version>/tag_index.json, for object_tag_findings.
+    """Write tag_index_rows of a run's entries to build/check/<version>/tag_index.json, for object_tag_findings and
+    object_checks.
     `complete`: every source compiled (a failed compile leaves its definitions out of the rows). Not a cache: no run
     of check.py reads it, and nothing check.py reports depends on it. `source` (the checkout's folder name) and
     `written` (seconds since the epoch) say where it came from and how old it is: the build/ folder is shared by
-    every worktree, so the run that wrote it may be another checkout's (tag_index_origin)."""
+    every worktree, so the run that wrote it may be another checkout's (tag_index_origin). On disk each row keeps
+    the five columns tag_conflicts reads under `rows`, and the rest goes under `checks`, one item per row in the
+    same order (read_tag_index joins them): a checkout whose trymatch.py predates `checks` reads `rows` as it
+    always did, since the build/ folder is shared."""
     path = cache_dir(version) / TAG_INDEX
     path.parent.mkdir(parents=True, exist_ok=True)
+    rows = tag_index_rows(entries)
     write_json(path, {"complete": complete, "source": ROOT.name, "written": int(time.time()),
-                      "rows": tag_index_rows(entries)})
+                      "rows": [row[:5] for row in rows], "checks": [row[5:] for row in rows]})
 
 
 def tag_index_origin(index: dict, now: float | None = None) -> str:
@@ -1021,12 +1041,19 @@ def tag_index_origin(index: dict, now: float | None = None) -> str:
 
 
 def read_tag_index(version: str) -> dict | None:
-    """The last run's tag index (write_tag_index), or None when there is none or it cannot be read."""
+    """The last run's tag index (write_tag_index), or None when there is none or it cannot be read. Its `checks`
+    are joined to its rows (tag_index_rows' whole rows) when there is one per row; otherwise the rows stay as the
+    five columns, which object_checks reads as an index without them."""
     try:
         index = json.loads((cache_dir(version) / TAG_INDEX).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    return index if isinstance(index, dict) and isinstance(index.get("rows"), list) else None
+    if not isinstance(index, dict) or not isinstance(index.get("rows"), list):
+        return None
+    checks = index.pop("checks", None)
+    if isinstance(checks, list) and len(checks) == len(index["rows"]):
+        index["rows"] = [row + extra for row, extra in zip(index["rows"], checks)]
+    return index
 
 
 def object_tag_findings(src: Path, mine: list[dict], index: dict | None,
@@ -1040,20 +1067,112 @@ def object_tag_findings(src: Path, mine: list[dict], index: dict | None,
     KNOWN_TAG_SHARES), so a finding here is one check.py makes once this object is in the tree, as far as the index
     is current."""
     touched = {e["address"] for e in mine} | {address for e in mine for _name, address in e.get("tag_refs", [])}
-    entries = [(src, e) for e in mine]
+    entries = [(src, e) for e in mine] + other_entries(
+        src, index, lambda row: row[1] in touched or any(a in touched for _name, a in row[4]))
+    failing, known = tag_findings(entries, skip)
+    return ({a: uses for a, uses in failing.items() if a in touched},
+            {a: why for a, why in known.items() if a in touched})
+
+
+def other_entries(src: Path, index: dict | None, keep) -> list[tuple[Path, dict]]:
+    """(source, index_entry) of each index row that `keep(row)` accepts, of every source but `src` (its rows are
+    the object's fresh entries' to replace) that this checkout has (a source deleted since the index was written
+    defines nothing)."""
     rel = repo_rel(src)
     present: dict[str, bool] = {}
-    for path, address, tag, full, refs in (index or {}).get("rows", []):
-        if path == rel or (address not in touched and not any(a in touched for _name, a in refs)):
+    out = []
+    for row in (index or {}).get("rows", []):
+        path = row[0]
+        if path == rel or not keep(row):
             continue
         if path not in present:
             present[path] = (ROOT / path).is_file()
         if present[path]:
-            entries.append((ROOT / path, {"address": address, "tag": tag, "full": full, "name": full,
-                                          "tag_refs": refs}))
-    failing, known = tag_findings(entries, skip)
-    return ({a: uses for a, uses in failing.items() if a in touched},
-            {a: why for a, why in known.items() if a in touched})
+            out.append((ROOT / path, index_entry(row)))
+    return out
+
+
+@dataclasses.dataclass
+class ObjectChecks:
+    """object_checks' findings for one object: per index of its entries, the wrong instance calls and destructors
+    (`wrong`, RELOC lines of kind instance or destructor), the failing STATIC lines of the statics it names
+    (`statics`), the UNCHECKED lines of its scopes above their ceilings (`unchecked`), and the statics check.py
+    --update would record for it (`new`, not a failure); `compared` False when the index carries no rows for
+    tree_verdicts (none, or one written before INDEX_CHECKS), so only this object was compared with itself."""
+    wrong: dict[int, list]
+    statics: dict[int, list[str]]
+    unchecked: dict[int, list[str]]
+    new: dict[int, list[str]]
+    compared: bool
+
+
+def object_checks(src: Path, mine: list[dict], index: dict | None, skip: list[Path], region,
+                  recorded: dict[str, int] | None = None, ceiling: dict | None = None,
+                  named=None) -> ObjectChecks:
+    """check.py's tree-wide checks of matching functions for one object, without a pass over the tree
+    (tools/trymatch.py; issue #1255): its diff entries (`mine`, diff_entries of `src`) with the other sources' rows the
+    last check.py run recorded (`index`, read_tag_index; their rows of `src` replaced by `mine`) go through run()'s
+    own code: tree_verdicts (the guards' and inline-function statics' agreement, inline_statics.verify and
+    verify_owned, and the template instances' and destructors' definitions, verify_instances) and judge_entry for each
+    matching function of `mine` (its instance calls and destructors, with_instances and with_destructors; its
+    registered statics, with_registrations), then its unchecked counts against data/reloc_ceiling.csv
+    (reloc_ceiling.rises, `ceiling`, default the file). As in a run with --update (what a pull request commits), an
+    address of a static that data/inline_statics.csv does not record yet is recorded, not failed: it is returned
+    under `new`. `recorded` defaults to data/inline_statics.csv and `named` (a function) to
+    inline_statics.named_addresses, with every address the source itself names when it lies outside src/. Only the
+    findings of `mine` are returned: a STATIC problem of a symbol none of `mine` names is the tree's own."""
+    rows = (index or {}).get("rows", [])
+    compared = index is not None and all(len(r) >= INDEX_CHECKS for r in rows)
+    used = {sym for e in mine for _o, sym, *_ in e.get("calls", []) + e.get("dtors", [])}
+    if compared:
+        used |= {sym for r in rows for _o, sym, *_ in r[8] + r[9]}
+        others = other_entries(src, index, lambda r: any(r[8:INDEX_CHECKS]) or r[5] in used)
+    else:
+        others = []
+    if named is None:
+        def named():
+            names = inline_statics.named_addresses()
+            if not src.resolve().is_relative_to(ROOT / "src"):
+                text = src.read_text(encoding="utf-8", errors="replace")
+                names |= {int(m, 16) for m in inline_statics.ADDRESS_NAME.findall(text)}
+            return names
+    recorded = inline_statics.read() if recorded is None else recorded
+    tree = tree_verdicts([(src, e) for e in mine] + others, recorded, region, named, True, skip)
+    ceiling = reloc_ceiling.read() if ceiling is None else ceiling
+    generated = src.resolve().is_relative_to(ROOT / "src") and \
+        src.resolve().relative_to(ROOT / "src").parts[0] in asm_labels.GENERATED
+    problems = {p.symbol: p for p in tree.statics_problems + tree.owned_problems if p.fails}
+    out = ObjectChecks({}, {}, {}, {}, compared)
+    current: Counter = Counter()   # (scope, kind) -> unchecked, summed over the scope's definitions as run() sums them
+    targets: dict[str, list[str]] = {}
+    notes: dict[str, list[str]] = {}
+    first: dict[str, int] = {}   # scope -> the first of `mine` in it, which its UNCHECKED lines go under
+    for i, e in enumerate(mine):
+        if not e["matching"]:
+            continue
+        names = {sym: name for sym, _u, _w, name in e.get("statics", [])}
+        names.update({key: name for key, _u, _w, name in e.get("owned", [])})
+        failing = [f"{names[s]}  {problems[s].reason}: {problems[s].why}" for s in sorted(names) if s in problems]
+        if failing:
+            out.statics[i] = failing
+        new = [f"{names[s]}  {tree.statics_recordable[s]:#x}" for s in sorted(names)
+               if s in tree.statics_recordable and s not in recorded]
+        if new:
+            out.new[i] = new
+        v = judge_entry(e, tree)
+        if v.wrong:
+            out.wrong[i] = v.wrong
+        scope = reloc_ceiling.scope_of(e["address"], generated)
+        first.setdefault(scope, i)
+        for kind, n in v.unchecked.items():
+            current[(scope, kind)] += n
+        targets.setdefault(scope, []).extend(f"{use} {name}" for use, name in v.unresolved)
+        notes.setdefault(scope, []).extend(f"+{off:#x} {why}" for off, why in e.get("notes", []))
+    for scope, kind, n, limit in reloc_ceiling.rises(dict(current), ceiling):
+        i = first[scope]
+        out.unchecked.setdefault(i, []).append(
+            unchecked_line(scope, kind, n, limit, mine[i]["name"], targets[scope], notes[scope]))
+    return out
 
 
 def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: dict[str, str],
@@ -1444,18 +1563,8 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
           f"generated {sum(total(ceiling, True).values())}")
     rises = reloc_ceiling.rises(current, ceiling)
     for scope, kind, n, limit in rises:
-        if reloc_ceiling.is_generated(scope):
-            name = "" if scope == reloc_ceiling.GENERATED else f"  {results.get(scope_address(scope), (None, '?'))[1]}"
-            print(f"UNCHECKED  {scope}{name}  {kind} {n} > ceiling {limit}: a generator now emits references "
-                  "check.py cannot compare (fix the generator)")
-            continue
-        what = ""
-        if kind == "unresolved":
-            targets = unresolved_of.get(scope, [])
-            what = ": " + ", ".join(targets[:8]) + (f" and {len(targets) - 8} more" if len(targets) > 8 else "")
-        elif kind == "section" and (notes_of or {}).get(scope):
-            what = ": " + "; ".join((notes_of or {})[scope][:4])
-        print(f"UNCHECKED  {scope}  {results.get(scope, (None, '?'))[1]}  {kind} {n} > ceiling {limit}{what}")
+        name = None if scope == reloc_ceiling.GENERATED else results.get(scope_address(scope), (None, '?'))[1]
+        print(unchecked_line(scope, kind, n, limit, name, unresolved_of.get(scope, []), (notes_of or {}).get(scope)))
     if rises:
         print(f"{len(rises)} counts of unchecked relocations rose above data/reloc_ceiling.csv: those targets are "
               "never compared with the original's, so a wrong callee or global there would pass. Give each target a "
@@ -1485,6 +1594,23 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
     elif args.update and ceiling != committed:
         print("data/reloc_ceiling.csv written")
     return rises + reason_failures
+
+
+def unchecked_line(scope: str, kind: str, n: int, limit: int, name: str | None, targets: list[str],
+                   notes: list[str] | None) -> str:
+    """The `UNCHECKED` line of a count above its ceiling (unchecked_ratchet; tools/trymatch.py through
+    object_checks): `name` the function's (None for the pooled generated row), `targets` the `use name` of each
+    unresolved reference, `notes` why each section reference tried as a value lookup table stayed unchecked."""
+    if reloc_ceiling.is_generated(scope):
+        shown = "" if name is None else f"  {name}"
+        return (f"UNCHECKED  {scope}{shown}  {kind} {n} > ceiling {limit}: a generator now emits references "
+                "check.py cannot compare (fix the generator)")
+    what = ""
+    if kind == "unresolved":
+        what = ": " + ", ".join(targets[:8]) + (f" and {len(targets) - 8} more" if len(targets) > 8 else "")
+    elif kind == "section" and notes:
+        what = ": " + "; ".join(notes[:4])
+    return f"UNCHECKED  {scope}  {name}  {kind} {n} > ceiling {limit}{what}"
 
 
 def scope_address(scope: str) -> str:
@@ -1570,6 +1696,98 @@ def with_statics(e: dict, verified: dict[str, int],
             unchecked["unresolved"] -= 1
             checked["static"] += 1
     return checked, +unchecked, unresolved
+
+
+@dataclasses.dataclass
+class TreeVerdicts:
+    """What run() verifies across the tree before it judges each matching function (tree_verdicts): the guards' and
+    inline-function statics' references (inline_statics.verify), the statics of matched functions (verify_owned)
+    and the template instances' and destructors' matched definitions (verify_instances)."""
+    statics_uses: list
+    owned_found: list
+    statics_ok: dict
+    statics_recordable: dict
+    statics_problems: list
+    owned_ok: dict
+    owned_problems: list
+    instances: dict
+
+    @functools.cached_property
+    def static_reason(self) -> dict[str, str]:
+        """Why each unverified inline static is (classify)."""
+        return {p.symbol: p.reason for p in self.statics_problems}
+
+    @functools.cached_property
+    def owned_reason(self) -> dict[str, str]:
+        return {p.symbol: p.reason for p in self.owned_problems}
+
+    @functools.cached_property
+    def static_reasons(self) -> dict[str, set[str]]:
+        """Every reason against each (with_registrations: a registered static passes when one user is its only
+        problem)."""
+        out: dict[str, set[str]] = {}
+        for p in self.statics_problems + self.owned_problems:
+            out.setdefault(p.symbol, set()).add(p.reason)
+        return out
+
+
+def tree_verdicts(entries: list[tuple[Path, dict]], recorded: dict[str, int], region, named, update: bool,
+                  skip: list[Path]) -> TreeVerdicts:
+    """TreeVerdicts of `entries` (every source's diff entries; run() gives the whole tree's, object_checks one
+    object's with the index's rows of the rest). `named`: a function giving inline_statics.named_addresses, called
+    only when some static is referenced. `skip`: the identification samples, left out of the instances."""
+    statics_uses = static_uses(e for _src, e in entries)
+    owned_found = owned_uses(e for _src, e in entries)
+    names = named() if statics_uses or owned_found else frozenset()
+    # A matched function's own static at the same address is another symbol there too (as verify_owned counts the
+    # inline ones for the own statics).
+    statics_ok, recordable, problems = inline_statics.verify(statics_uses, recorded, region, names, update=update,
+                                                             others=owned_found)
+    owned_ok, owned_problems = inline_statics.verify_owned(owned_found, region, names, statics_uses)
+    return TreeVerdicts(statics_uses, owned_found, statics_ok, recordable, problems, owned_ok, owned_problems,
+                        verify_instances(entries, skip))
+
+
+@dataclasses.dataclass
+class EntryVerdict:
+    """One matching function judged against the tree's verdicts (judge_entry): its checked and unchecked counts and
+    unresolved references once the verified ones count as checked, its wrong instance calls and destructors, the
+    registrations verified, and what a raise of its ceiling would sort (reloc_ceiling.classify)."""
+    checked: Counter
+    unchecked: Counter
+    unresolved: list
+    wrong: list
+    instance_wrong: int
+    destructor_wrong: int
+    registrations: int
+    classes: Counter
+    problems: list
+
+
+def judge_entry(e: dict, tree: TreeVerdicts) -> EntryVerdict:
+    """A matching entry's references to verified statics, template instances, destructors and registered statics
+    counted as checked (with_statics, with_instances, with_destructors, with_registrations), the wrong ones returned
+    as mismatches, and the classes of what stays unchecked (reloc_ceiling.classify): run()'s judgement of one function,
+    which tools/trymatch.py makes of one object (object_checks)."""
+    checked, unchecked, unresolved = with_statics(e, tree.statics_ok, tree.owned_ok)
+    wrong = with_instances(e, tree.instances, checked, unchecked, unresolved)
+    instance_wrong = len(wrong)
+    # Statics registered for destruction at exit (owner, 2026-12-10; issue #1174): checked, not raised.
+    dtor_wrong, dtors_ok = with_destructors(e, tree.instances, checked, unchecked, unresolved)
+    wrong += dtor_wrong
+    registrations = with_registrations(e, dtors_ok, tree.statics_ok, tree.owned_ok, tree.static_reasons,
+                                       tree.statics_recordable, checked, unchecked, unresolved)
+    unchecked = +unchecked
+    found, problems = Counter(), []
+    if unchecked:   # what a raise of this scope's ceiling would allow (reloc_ceiling.classify)
+        static_reason, owned_reason = tree.static_reason, tree.owned_reason
+        found, problems = reloc_ceiling.classify(
+            unchecked, unresolved,
+            [(s, u, n, static_reason.get(s, "")) for s, u, _w, n in e.get("statics", []) if s not in tree.statics_ok],
+            [(k, u, n, owned_reason.get(k, "")) for k, u, _w, n in e.get("owned", []) if k not in tree.owned_ok],
+            {k for k, *_ in e.get("owned", [])}, e.get("sections", []), e.get("atexit", False))
+    return EntryVerdict(checked, unchecked, unresolved, wrong, instance_wrong, len(dtor_wrong), registrations,
+                        found, problems)
 
 
 STATIC_UNVERIFIED_SHOWN = 10   # STATIC-UNVERIFIED lines printed per reason before the count
@@ -1746,31 +1964,21 @@ def run(args: argparse.Namespace) -> int:
     pairs = [(src, obj) for src, obj in zip(srcs, objects) if obj is not None]
     entries, reused = diff_all(pairs, original, by_name, diff_inputs(args.version, rows, args.no_reloc),
                                args.no_reloc, cache)
-    # Guards and inline-function statics: verified across every matching function at once (dread/inline_statics.py).
-    statics_recorded = inline_statics.read()
-    statics_uses = [] if args.no_reloc else static_uses(e for src, _ in pairs for e in entries[src])
-    owned_found = [] if args.no_reloc else owned_uses(e for src, _ in pairs for e in entries[src])
-    named = inline_statics.named_addresses() if statics_uses or owned_found else frozenset()
-    # A matched function's own static at the same address is another symbol there too (as verify_owned counts the
-    # inline ones for the own statics).
-    statics_ok, statics_recordable, statics_problems = inline_statics.verify(
-        statics_uses, statics_recorded, original.region, named, update=args.update and not failed,
-        others=owned_found)
-    # The statics of matched functions, checked against what their function encodes (inline_statics.owned).
-    owned_ok, owned_problems = inline_statics.verify_owned(owned_found, original.region, named, statics_uses)
-    static_reason = {p.symbol: p.reason for p in statics_problems}   # why each unverified one is (classify)
-    owned_reason = {p.symbol: p.reason for p in owned_problems}
-    # Every reason against each (with_registrations: a registered static passes when one user is its only problem).
-    static_reasons: dict[str, set[str]] = {}
-    for p in statics_problems + owned_problems:
-        static_reasons.setdefault(p.symbol, set()).add(p.reason)
     # The Phase 3 identification samples overlap other sources by design: not counted as definitions or duplicates.
     samples = sample_dirs()
-    # What the tag rule reads of every source, for tools/trymatch.py (object_tag_findings); nothing here reads it.
-    write_tag_index(args.version, [(src, e) for src, _ in pairs for e in entries[src]], not failed)
-    # Calls to template instances: verified against the instance's own matched definition (owner, 2026-12-11).
-    instances = {} if args.no_reloc else verify_instances([(src, e) for src, _ in pairs for e in entries[src]],
-                                                          samples)
+    every = [(src, e) for src, _ in pairs for e in entries[src]]
+    # What the tree-wide rules read of every source, for tools/trymatch.py (object_tag_findings, object_checks);
+    # nothing here reads it.
+    write_tag_index(args.version, every, not failed)
+    # Verified across every matching function at once: guards and inline-function statics (dread/inline_statics.py),
+    # the statics of matched functions against what their function encodes (inline_statics.owned), and calls to
+    # template instances against the instance's own matched definition (owner, 2026-12-11).
+    statics_recorded = inline_statics.read()
+    tree = tree_verdicts([] if args.no_reloc else every, statics_recorded, original.region,
+                         inline_statics.named_addresses, args.update and not failed, samples)
+    statics_ok, statics_problems = tree.statics_ok, tree.statics_problems
+    owned_ok, owned_problems = tree.owned_ok, tree.owned_problems
+    statics_uses, owned_found, instances = tree.statics_uses, tree.owned_found, tree.instances
     instance_wrong = 0
     destructor_wrong = registrations_verified = 0
     classes_of: dict[str, tuple[Counter, list[str]]] = {}   # scope -> (class -> count, per-site problems)
@@ -1789,37 +1997,24 @@ def run(args: argparse.Namespace) -> int:
             status = "O" if e["matching"] else notes.get(short, "W")
             addr = f"{e['address']:#x}"
             if e["matching"] and not args.no_reloc:
-                checked_e, unchecked_e, unresolved_e = with_statics(e, statics_ok, owned_ok)
-                wrong = with_instances(e, instances, checked_e, unchecked_e, unresolved_e)
-                instance_wrong += len(wrong)
-                # Statics registered for destruction at exit (owner, 2026-12-10; issue #1174): checked, not raised.
-                dtor_wrong, dtors_ok = with_destructors(e, instances, checked_e, unchecked_e, unresolved_e)
-                destructor_wrong += len(dtor_wrong)
-                wrong += dtor_wrong
-                registrations_verified += with_registrations(
-                    e, dtors_ok, statics_ok, owned_ok, static_reasons, statics_recordable, checked_e, unchecked_e,
-                    unresolved_e)
-                unchecked_e = +unchecked_e
-                mismatches_e = [asmdiff.RelocMismatch(**m) for m in e["mismatches"]] + wrong
-                lines_e = e["reloc_lines"] + [reloc_line(addr, m, {}, src) for m in wrong]
-                report.merge(asmdiff.RelocReport(checked_e, unchecked_e, mismatches_e))
+                v = judge_entry(e, tree)
+                instance_wrong += v.instance_wrong
+                destructor_wrong += v.destructor_wrong
+                registrations_verified += v.registrations
+                mismatches_e = [asmdiff.RelocMismatch(**m) for m in e["mismatches"]] + v.wrong
+                lines_e = e["reloc_lines"] + [reloc_line(addr, m, {}, src) for m in v.wrong]
+                report.merge(asmdiff.RelocReport(v.checked, v.unchecked, mismatches_e))
                 scope = reloc_ceiling.scope_of(e["address"], generated)
-                for kind, n in unchecked_e.items():
+                for kind, n in v.unchecked.items():
                     unchecked[(scope, kind)] += n
-                if not generated and unresolved_e:
-                    unresolved_of.setdefault(scope, []).extend(f"{use} {name}" for use, name in unresolved_e)
+                if not generated and v.unresolved:
+                    unresolved_of.setdefault(scope, []).extend(f"{use} {name}" for use, name in v.unresolved)
                 if not generated and e.get("notes"):
                     notes_of.setdefault(scope, []).extend(f"+{off:#x} {why}" for off, why in e["notes"])
-                if unchecked_e:   # what a raise of this scope's ceiling would allow (reloc_ceiling.classify)
-                    found, problems = reloc_ceiling.classify(
-                        unchecked_e, unresolved_e,
-                        [(s, u, n, static_reason.get(s, "")) for s, u, _w, n in e.get("statics", [])
-                         if s not in statics_ok],
-                        [(k, u, n, owned_reason.get(k, "")) for k, u, _w, n in e.get("owned", []) if k not in owned_ok],
-                        {k for k, *_ in e.get("owned", [])}, e.get("sections", []), e.get("atexit", False))
+                if v.unchecked:
                     mine = classes_of.setdefault(scope, (Counter(), []))
-                    mine[0].update(found)
-                    mine[1].extend(problems)
+                    mine[0].update(v.classes)
+                    mine[1].extend(v.problems)
                 if mismatches_e:
                     if report_only:
                         report_only_addrs.add(addr)
@@ -1879,7 +2074,7 @@ def run(args: argparse.Namespace) -> int:
               f"{sum(1 for d in dtors_all if d[1] in instances)} compared with their matched definition, "
               f"{destructor_wrong} wrong")
     static_failures = 0 if args.no_reloc else report_statics(
-        statics_problems, statics_ok, statics_recordable, statics_uses, statics_recorded,
+        statics_problems, statics_ok, tree.statics_recordable, statics_uses, statics_recorded,
         [e for src, _ in pairs for e in entries[src]], args, failed)
     if not args.no_reloc:
         report_owned(owned_problems, owned_ok, owned_found, [e for src, _ in pairs for e in entries[src]])

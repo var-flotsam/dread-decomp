@@ -22,7 +22,8 @@ template, a second copy of an inline function) count as one meaning too, and are
 Usage:
   python tools/name_check.py --version 2.1.0            # the report; exit 0
   python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address,
-                                                        # or a shared static is new or grown (SHARED-STATIC)
+                                                        # a shared static is new or grown (SHARED-STATIC), or a
+                                                        # target is read through an unrecorded GOT cell (GOT-SLOTS)
   python tools/name_check.py --version 2.1.0 --write-shared   # rewrite data/shared_statics.csv (lower it)
 --strict fails on every such name but a static of an inline function referenced from more than one source at
 different addresses, which is reported only (`INLINE-STATIC`); a static whose references all lie in one source,
@@ -33,9 +34,10 @@ had 350 such addresses when this was added (2026-12-13), most of them one helper
 reflection templates' statics, so they are a ratchet: data/shared_statics.csv records each address and how many
 statics and guards point to it, and --strict fails on an address not recorded or one more of them point to
 (`SHARED-STATIC`). An address that fewer point to, or none, is reported; `--write-shared` writes the file as the
-tree is now, to lower it. The targets that matching functions reach through more than one GOT cell are
-listed (`GOT-SLOTS`, slot_conflicts) and do not fail: the original has five such targets in 2.1.0, each cell inside
-its GOT (two symbols at one address, each with its slot); check.py holds every cell to the GOT's bounds.
+tree is now, to lower it. One target, one GOT slot (issue #1172): a target that matching functions reach through
+more than one GOT cell (slot_conflicts) fails --strict (`GOT-SLOTS`) unless KNOWN_GOT_SLOTS records it with exactly
+those cells and why (`GOT-SLOTS-KNOWN`): the original has five such targets in 2.1.0, each cell inside its GOT and
+relocated to the target, recorded on 2026-12-14; check.py holds every cell to the GOT's bounds.
 Reads the objects tools/check.py built (run it first) and the user's own dump.
 """
 
@@ -195,6 +197,32 @@ def slot_conflicts(slots: dict) -> list[tuple[object, list[int]]]:
     return sorted(((t, sorted(cells)) for t, cells in slots.items() if len(cells) > 1), key=lambda x: str(x[0]))
 
 
+# The targets matched code reaches through more than one GOT cell that were recorded when --strict began to fail on
+# the others (2026-12-14, issue #1172): target -> (its cells, why). In each, the original's own GOT has the two cells,
+# each relocated by the module to the target, and both are inside the GOT (check.py holds every cell to its bounds);
+# a linker gives a symbol one slot, so the likely cause is two symbols at one address (folded identical code, an
+# alias). Each of our matching functions reads the cell the original's function reads at that place (check.py
+# compares the cell), so this is the original's layout, not a pointer variable of ours.
+_TWO_SYMBOLS = "the original's GOT has both cells, each relocated to this address"
+KNOWN_GOT_SLOTS: dict[object, tuple[frozenset[int], str]] = {
+    0x71000407f0: (frozenset({0x7101cbbb38, 0x7101cbcca0}), f"fn_71000407f0: {_TWO_SYMBOLS}"),
+    0x710007ecd4: (frozenset({0x7101cbc290, 0x7101cc5f78}), f"CRntString_Destroy: {_TWO_SYMBOLS}"),
+    0x7100096604: (frozenset({0x7101cba240, 0x7101cbc9e8}), f"fn_7100096604: {_TWO_SYMBOLS}"),
+    0x710009cc04: (frozenset({0x7101cba388, 0x7101cbcec0}), f"fn_710009cc04: {_TWO_SYMBOLS}"),
+    0x7101d46060: (frozenset({0x7101cba048, 0x7101cba050}), f"g_unk_7101d46060: {_TWO_SYMBOLS}"),
+}
+
+
+def slot_failures(doubled: list[tuple[object, list[int]]],
+                  known: dict | None = None) -> list[tuple[object, list[int]]]:
+    """slot_conflicts' targets that --strict fails on (issue #1172): every one but a target KNOWN_GOT_SLOTS records
+    with exactly these cells. A new target, or a recorded one read through another cell, is a pointer variable of the
+    original's GOT standing for the target, or two of our symbols where the original has one: name it so that one
+    cell is read (or record it here, with why, when the original itself has the second cell)."""
+    known = KNOWN_GOT_SLOTS if known is None else known
+    return [(t, cells) for t, cells in doubled if t not in known or set(cells) != set(known[t][0])]
+
+
 def collect(version: str, only=None, slots: dict | None = None, regions: dict | None = None):
     """({(scope, symbol): references}, {symbol: demangled name}, code_of) over every object check.py built;
     code_of(address) is the masked code of the original's function at that address, or None. With
@@ -266,19 +294,24 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
-    ap.add_argument("--strict", action="store_true", help="exit 1 when a name points to more than one address, or "
-                    "a shared static is not recorded in data/shared_statics.csv or has grown")
+    ap.add_argument("--strict", action="store_true", help="exit 1 when a name points to more than one address, "
+                    "a shared static is not recorded in data/shared_statics.csv or has grown, or a target is read "
+                    "through more than one GOT cell and KNOWN_GOT_SLOTS does not record those cells")
     ap.add_argument("--write-shared", action="store_true", help="write data/shared_statics.csv as the tree is now")
     args = ap.parse_args()
     slots: dict = {}
     regions: dict = {}
     uses, names, code_of = collect(args.version, slots=slots, regions=regions)
     doubled = slot_conflicts(slots)
+    slot_fails = slot_failures(doubled)
     print(f"name_check: {sum(len(c) for c in slots.values())} GOT cells read by matching functions for "
-          f"{len(slots)} targets; {len(doubled)} targets read through more than one cell")
+          f"{len(slots)} targets; {len(doubled)} targets read through more than one cell, "
+          f"{len(slot_fails)} of them not recorded in KNOWN_GOT_SLOTS")
     for target, cells in doubled:
         shown = f"0x{target:x}" if isinstance(target, int) else target
-        print(f"GOT-SLOTS  {shown}  " + "  ".join(f"0x{c:x}" for c in cells))
+        tag = "GOT-SLOTS  " if (target, cells) in slot_fails else "GOT-SLOTS-KNOWN  "
+        print(f"{tag}{shown}  " + "  ".join(f"0x{c:x}" for c in cells)
+              + ("" if (target, cells) in slot_fails else f"  {KNOWN_GOT_SLOTS[target][1]}"))
     everything = inconsistent(uses, code_of)
     copies = len(inconsistent(uses)) - len(everything)
     # A static of an inline function defined in several files with different statics: reported, not yet failed
@@ -316,12 +349,13 @@ def main() -> int:
     if grown:
         print("one object of the original is two statics of ours: name it once (one function's static, or one "
               "shared helper whose static it is)")
-    if (found or grown) and args.strict:
+    if slot_fails:
+        print("a target read through a GOT cell KNOWN_GOT_SLOTS does not record (GOT-SLOTS) is two of our names for "
+              "one object, or a cell that is not the target's slot: read it through the cell the original's function "
+              "reads, or record it in KNOWN_GOT_SLOTS with why when the original itself has the second cell")
+    if (found or grown or slot_fails) and args.strict:
         print("FAIL name_check: give each of these one meaning: correct the reference, or rename what is another thing")
         return 1
-    # Reported, not failed: the original itself has two GOT cells for one target in five places in 2.1.0 (two
-    # symbols the linker put at one address each have their slot), so a second cell is not by itself a pointer
-    # variable; check.py holds every cell read as a slot to the GOT's bounds, which is what refuses that.
     return 0
 
 

@@ -59,7 +59,7 @@ whichever tool submits). The key comes only from DREAD_NAMES_API_KEY (tools/name
 cancelled, or cut off at max_tokens): that one is asked again. Every compile has a time limit past which its
 process tree is killed and the text does not build (tools/dread/limited.py): --model-compile-timeout (default 10 s)
 for a text made with a model's answer, which nobody has read yet (compile_text(model=True)), --compile-timeout
-(default 60 s) for the tree's own files; and a memory limit (--compile-memory) past which it does not build either,
+(default 30 s) for the tree's own files; and a memory limit (--compile-memory) past which it does not build either,
 each recorded as its own reason. A
 second harvest of a first-draft run files nothing twice: every write of a match or a draft is recorded in the
 run's written.jsonl (a line before it and one after), a function the ledger says was written and whose file still

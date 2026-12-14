@@ -198,7 +198,7 @@ class Limits(unittest.TestCase):
             return ut.compile_error(["clang"])
 
     def test_the_limits_reach_the_compile_and_a_limit_hit_is_its_own_reason(self):
-        self.assertEqual(ut.LIMITS, [60.0, 4096])
+        self.assertEqual(ut.LIMITS, [30.0, 4096])
         ut.LIMITS[:] = [7.0, 300]
         self.assertEqual(self.outcome(subprocess.CompletedProcess([], 0, "", "")), (None, None))
         self.assertEqual(self.outcome(subprocess.CompletedProcess([], 1, "", "a.cpp:1: error: x\n")),
@@ -230,7 +230,7 @@ class Limits(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), mock.patch.object(ut.limited, "run", slow):
             self.assertFalse(ut.run(["clang"], "the link"))
-        self.assertEqual(out.getvalue(), "BUILD FAILED the link: did not compile in 60 s (killed)\n")
+        self.assertEqual(out.getvalue(), "BUILD FAILED the link: did not compile in 30 s (killed)\n")
 
 
 if __name__ == "__main__":
