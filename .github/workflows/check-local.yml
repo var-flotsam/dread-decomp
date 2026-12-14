@@ -105,6 +105,16 @@
 # the day (run 832, 2026-11-16). The build step raises its own PowerShell to Normal before it starts
 # Python, so check.py and its compiler processes start at Normal too. The first step prints the class the
 # job started at.
+#
+# Runners (2026-12-14, owner: a second runner on the same PC). Two runners, each with its own folder, Task Scheduler
+# task and checkout, prepared as above: the one labelled `dread` (dread-pc) runs the check of pull requests and
+# pushes; the one labelled `heavy` (dread-pc-2) runs the nightly and manual checks, the re-judge that follows them
+# (hours) and boot-nightly.yml, so a long re-judge never holds up a pull request's check. Each checkout has its own
+# build\check (and check.lock), build\equiv-ci, build\equiv-nightly, build\equiv-cache and copies of the P-code
+# caches, so the two never write one file, with one exception: the verdict times (build\equiv-times.csv), which
+# pr-rows on the `dread` runner reads and the re-judge writes. The `heavy` runner's .env sets DREAD_EQUIV_TIMES to
+# the `dread` runner's file and the re-judge step passes it as --times, so the two keep one history. Shared
+# read-only: orig\, build\recon, build\ghidra_export, build\cache (junctions), the toolchain cache and DREAD_PYTHON.
 
 name: check (self-hosted)
 
@@ -366,7 +376,9 @@ jobs:
       !cancelled() && vars.SELF_HOSTED_CHECK == 'true' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
       (needs.changes.result != 'success' || needs.changes.outputs.decomp == 'true')
-    runs-on: self-hosted
+    # Two runners (header, "Runners"): a pull request's or a push's check on the one labelled dread, the nightly and
+    # manual runs, whose re-judge follows them for hours, on the one labelled heavy.
+    runs-on: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && fromJSON('["self-hosted", "heavy"]') || fromJSON('["self-hosted", "dread"]') }}
     # actions: read, for this job only: the verdicts step below looks up the full re-judge run of the pull request's
     # head commit, or of an earlier commit of its branch (tools/equiv_audit.py over_cap_accepted()), when the pull
     # request is past the cap and labelled.
@@ -634,7 +646,8 @@ jobs:
       !cancelled() && vars.SELF_HOSTED_CHECK == 'true' &&
       ((github.event_name == 'schedule' && vars.SELF_HOSTED_EQUIV_NIGHTLY == 'true') ||
        (github.event_name == 'workflow_dispatch' && inputs.rejudge))
-    runs-on: self-hosted
+    # (only ever after a nightly or manual check, so always the heavy runner, where that check ran)
+    runs-on: [self-hosted, heavy]
     # (a seventh: about an hour and a quarter; a full pass by hand: about 8 hours, and a second pass for the rows
     # not reproduced)
     timeout-minutes: 600
@@ -675,6 +688,9 @@ jobs:
           }
           $sw = [Diagnostics.Stopwatch]::StartNew()
           $more = @('--cache', 'build\equiv-cache\judgments.json')
+          # The times file the check job's pr-rows reads lives in the other runner's checkout; the heavy runner's .env
+          # names it (header, "Runners"). Without it, this checkout's own build\equiv-times.csv.
+          if ($env:DREAD_EQUIV_TIMES) { $more += @('--times', $env:DREAD_EQUIV_TIMES) }
           if ($env:PARALLEL_GB -and $env:PARALLEL_JOBS) {
             $more += @('--parallel-gb', $env:PARALLEL_GB, '--jobs', $env:PARALLEL_JOBS)
           }
