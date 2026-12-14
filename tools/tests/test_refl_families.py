@@ -956,6 +956,16 @@ class Counted(unittest.TestCase):
         q = {k: {"functions": 0, "bytes": 0} for k in progress.QUALITIES}
         self.assertEqual(progress.headline(q, n), {"functions": 4, "bytes": 32})
 
+    def test_untyped_pointee_never_counts_whatever_a_row_says(self):
+        # #1167: the sub-family is uncounted by rule, not only for want of a read
+        n = self.report(["reflection-untyped-pointee,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,"])
+        sub = n["subfamilies"]["reflection"]["reflection-untyped-pointee"]
+        self.assertEqual(sub["state"], "not read")
+        self.assertIn("pointees", sub["detail"])
+        self.assertIn("not counted (", progress.read_state(sub))
+        self.assertNotIn("reflection-untyped-pointee", n["read_passed_families"])
+        self.assertEqual(n["read_passed"]["functions"], 0)
+
     def test_a_read_of_the_whole_directory_is_history(self):
         for family in ("reflection", "refl"):   # by its name or by its scope
             n = self.report([f"{family},src/reflection/*.cpp,abc,2026-11-28,20,pass,reader,"])

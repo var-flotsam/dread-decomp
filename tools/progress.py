@@ -745,6 +745,16 @@ GENERATOR_IMPORTS = {"reflection": ["tools/refl_attrs.py", "tools/asmdiff.py", "
 # headers it reads are among the directory's GENERATORS.
 SPLIT = {"reflection": "refl_families"}
 
+# Sub-families that never count, whatever rows of data/family_reads.csv say about them, with why (#1167, 2026-12-14; the owner left
+# the reflection reads' decisions to the coordinator). `reflection-untyped-pointee` holds
+# functions whose reach has a pointer member whose pointee's class is neither named nor recorded as a documented
+# unknown (`data/documented_unknowns.csv`, kind `pointee`): it counts when its pointees are typed or recorded, which
+# moves the function into `reflection-declared`, never by a read of the sub-family itself.
+UNCOUNTED_SUBFAMILIES = {
+    "reflection-untyped-pointee": "pointees' classes neither named nor recorded as documented unknowns; "
+                                  "counts only once typed or recorded, when its functions move to reflection-declared",
+}
+
 
 def split_module(d: str):
     import importlib
@@ -1084,6 +1094,7 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
            "generated": {d: {"matching": zero(), "clean": zero()} for d in sorted(GENERATED_DIRS)},
            "read_passed": zero(), "read_failed": {}, "read_stale": {}, "subfamilies": {}, "read_history": []}
     states, out["read_history"] = split_states(family_states(read_family_reads(reads_path), ROOT, state))
+    states = {f: v for f, v in states.items() if f not in UNCOUNTED_SUBFAMILIES}
     subs: dict[str, str] = {}   # sub-family -> its directory
     sorters: dict[str, tuple] = {}
     for d in sorted(SPLIT):
@@ -1096,7 +1107,8 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
             out["subfamilies"][d][s] = {**zero(), "what": what, "state": v["state"] if v else "not read",
                                         "date": v["date"] if v else "",
                                         "sample_size": str(v["sampled"]) if v else "",
-                                        "detail": v["detail"] if v else "", **pool_fields(v)}
+                                        "detail": v["detail"] if v else UNCOUNTED_SUBFAMILIES.get(s, ""),
+                                        **pool_fields(v)}
     # a sub-family's read covers the functions the rule puts in it, whatever its scope says
     scopes = [(v["globs"], v["addrs"]) for f, v in states.items() if v["state"] == "passed" and f not in subs]
     out["read_passed_families"] = {f: {"date": v["date"], **pool_fields(v)} for f, v in states.items()
@@ -1189,7 +1201,7 @@ def read_state(v: dict) -> str:
     """A sub-family's read, in words (names_report's `subfamilies`)."""
     st = v["state"]
     if st == "not read":
-        return "not read, not counted"
+        return f"not counted ({v['detail']})" if v.get("detail") else "not read, not counted"
     if st == "passed":
         return f"read and passed ({pool_text(v)}), counted"
     if st == "failed" and v.get("failed") == 0 and not v.get("still_failing"):
