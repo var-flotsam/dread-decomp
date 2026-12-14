@@ -36,6 +36,9 @@ RET = 0xD65F03C0
 ADD_X8_0 = 0x91000108        # add x8, x8, #0 (AT is page-aligned)
 VAR = "_ZZ6Helperv1s"        # a function-local static of an inline function (weak: every unit that inlines it)
 ADRP, ADD_LO12 = 275, 277    # R_AARCH64_ADR_PREL_PG_HI21, R_AARCH64_ADD_ABS_LO12_NC
+# A made-up recorded share (check.KNOWN_TAG_SHARES; none is recorded today): one function under a tag and its name.
+SHARE = {0x7100005000: (frozenset({"C::C<UnkRefl_fn_7100005000>(UnkRefl_fn_7100005000*)",
+                                   "C::C<D::refl_Description>(D::refl_Description*)"}), "made up")}
 
 
 def adrp_x8(pc, target):
@@ -69,6 +72,8 @@ class Trymatch(unittest.TestCase):
         self.statics = {}
         self.index = {"complete": True, "rows": []}
         self.original = Original([RET])
+        self.ceiling = {}        # data/reloc_ceiling.csv's rows, (scope, kind) -> count
+        self.recorded = {}       # data/inline_statics.csv's
 
         def diff_with_targets(funcs, original, by_name, source=None):
             results = [asmdiff.FunctionResult(sym, address, len(self.original.code), len(self.original.code),
@@ -90,7 +95,10 @@ class Trymatch(unittest.TestCase):
                   mock.patch.object(asmdiff, "read_object", read_object),
                   mock.patch.object(asmdiff, "Original", lambda version: self.original),
                   mock.patch.object(check, "diff_with_targets", diff_with_targets),
-                  mock.patch.object(check, "read_tag_index", lambda version: self.index)):
+                  mock.patch.object(check, "read_tag_index", lambda version: self.index),
+                  mock.patch.object(check.reloc_ceiling, "read", lambda: self.ceiling),
+                  mock.patch.object(check.inline_statics, "read", lambda: self.recorded),
+                  mock.patch.object(check.inline_statics, "named_addresses", lambda: set())):
             p.start()
             self.addCleanup(p.stop)
 
@@ -102,9 +110,10 @@ class Trymatch(unittest.TestCase):
         return rc, out.getvalue()
 
     def other_source(self, name, *rows):
-        """A source of the rest of the tree, on disk, with its rows in the tag index."""
+        """A source of the rest of the tree, on disk, with its rows in the tag index (what tree_verdicts reads, when
+        a row leaves it out: a matching function with no references to check)."""
         (self.root / "src" / name).write_text("// made up\n")
-        self.index["rows"] += [[f"src/{name}", *row] for row in rows]
+        self.index["rows"] += [[f"src/{name}", *row, *[None, 1, 0, [], [], [], []][len(row) - 4:]] for row in rows]
 
     # --- the static-value comparison (R2-16) ---
 
@@ -115,6 +124,10 @@ class Trymatch(unittest.TestCase):
         relocs = {0: asmdiff.ObjReloc(ADRP, VAR, 0, bind="weak"), 4: asmdiff.ObjReloc(ADD_LO12, VAR, 0, bind="weak")}
         self.functions = [("fn_7100001000", FN, relocs)]
         self.statics = {VAR: asmdiff.ObjStatic("data", struct.pack("<I", ours), {})}
+        # a second function of the tree names the static at the same address, so its references verify
+        self.recorded = {VAR: AT}
+        self.other_source("b.cpp", [OTHER, None, "g()", [], "_Z1gv", 1, 0, [], [], [[VAR, "address", AT, "Helper()::s"]],
+                                    []])
         return self.run_main()
 
     def test_a_wrong_static_value_is_not_a_match(self):
@@ -198,8 +211,9 @@ class Trymatch(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertNotIn("TAG", out)
 
+    @mock.patch.dict(check.KNOWN_TAG_SHARES if asmdiff else {}, SHARE)
     def test_a_recorded_share_is_reported_and_passes(self):
-        (address, (names, _why)), = check.KNOWN_TAG_SHARES.items()
+        (address, (names, _why)), = SHARE.items()
         tagged, plain = sorted(names, key=lambda n: "UnkRefl_fn" not in n)
         self.functions = [("fn_7100002000", OTHER, {})]
         self.full_names = {"fn_7100002000": "fn_7100002000()"}
@@ -286,14 +300,14 @@ class CheckUnchanged(unittest.TestCase):
                    (root / "flag_id" / "d.cpp", {"address": OTHER, "name": "h", "full": "h()", "tag": "h()",
                                                  "tag_refs": []})]
         rows = check.tag_index_rows(entries)
-        again = [(check.ROOT / path, {"address": address, "tag": tag, "full": full, "name": full, "tag_refs": refs})
-                 for path, address, tag, full, refs in json.loads(json.dumps(rows))]
+        again = [(check.ROOT / row[0], check.index_entry(row)) for row in json.loads(json.dumps(rows))]
         self.assertEqual(check.tag_conflicts(again, check.sample_dirs()),
                          check.tag_conflicts(entries, check.sample_dirs()))
         self.assertEqual(sorted(check.tag_conflicts(entries, check.sample_dirs())), [FN, 0x7100003000])
 
+    @mock.patch.dict(check.KNOWN_TAG_SHARES if asmdiff else {}, SHARE)
     def test_tag_findings_split_as_run_reported_them(self):
-        (address, (names, why)), = check.KNOWN_TAG_SHARES.items()
+        (address, (names, why)), = SHARE.items()
         root = check.ROOT / "src"
         entries = [(root / f"k{i}.cpp", {"address": address, "name": n, "full": n, "tag": n if "UnkRefl" in n else None,
                                          "tag_refs": []}) for i, n in enumerate(sorted(names))]
@@ -316,7 +330,8 @@ class CheckUnchanged(unittest.TestCase):
             index = check.read_tag_index("9.9.9")
             self.assertEqual(index.pop("source"), Path(tmp).name)
             self.assertLess(abs(index.pop("written") - time.time()), 60)
-            self.assertEqual(index, {"complete": False, "rows": [["src/a.cpp", FN, None, "f()", []]]})
+            self.assertEqual(index, {"complete": False,
+                                     "rows": [["src/a.cpp", FN, None, "f()", [], None, 0, 0, [], [], [], []]]})
             (Path(tmp) / "build" / "check" / "9.9.9" / check.TAG_INDEX).write_text("{not json")
             self.assertIsNone(check.read_tag_index("9.9.9"))
 

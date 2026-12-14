@@ -49,8 +49,15 @@ POSIX measurement not under 4096.
 
 Measured 2026-12-02 for COMPILE_TIMEOUT: 2,444 candidate compiles of the match runs under build/name_batch/
 (scratch source written to object written, 8 at a time): median 0.12 s, 99th percentile 0.76 s, slowest 1.52 s;
-the six largest sources of src/ (340 to 450 KB, generated) compile in 1.1 to 2.6 s each, alone. 60 s is more than
-twenty times the slowest.
+the six largest sources of src/ (340 to 450 KB, generated) compile in 1.1 to 2.6 s each, alone.
+
+Measured 2026-12-14 to cut COMPILE_TIMEOUT from 60 s (#1174; the memory limit had been in place since #1237), on a
+16-thread Windows machine, each compile through run() with COMPILE_MEMORY: the six largest sources of src/ (329 to 441
+KB) alone, 2.2 to 4.8 s; the same six compiled 16 at once (32 compiles), slowest 9.1 s, median 5.1 s; 32 at once
+(64 compiles, twice the machine's threads), slowest 14.3 s, median 8.1 s. None failed. COMPILE_TIMEOUT is 30 s: twice
+the slowest compile on a machine running twice as many compiles as it has threads, and six times the slowest alone.
+What it saves: a compile that would run away (a template or constexpr fan-out in a draft, a permuter variant or a
+file of the tree) is stopped after 30 s, not 60; a compile in time is not touched.
 
 Two time limits (#1174, T6; owner, 2026-12-10: "consider cutting COMPILE_TIMEOUT from 60 s to about 10 s"):
 - MODEL_COMPILE_TIMEOUT, 10 s, for a model's text that nobody has read yet: match_batch.py's candidates (the text a
@@ -62,11 +69,11 @@ Two time limits (#1174, T6; owner, 2026-12-10: "consider cutting COMPILE_TIMEOUT
   (the file with the answer put in), so a candidate in one of the large units on a loaded machine can pass 10 s
   without being a runaway, and is then reported as not built (the reason says so); the value stays at 10 s, as the
   measured candidates are far below it and a lost candidate costs a retry, not a verdict (#1251's review).
-- COMPILE_TIMEOUT, 60 s, for every other compile: a source of src/, a draft, a header or a variant the permuter
-  made of a person's text, and every compile of the proof tool. The six largest generated sources take up to 2.6 s
-  alone, and a machine that runs eight compiles at once and a batch beside them can make that several times longer;
-  a hand-written text past 10 s is far more likely a loaded machine than a runaway compile, and stopping it would
-  report a good text as not building.
+- COMPILE_TIMEOUT, 30 s (60 s until 2026-12-14), for every other compile: a source of src/, a draft, a header or a
+  variant the permuter made of a person's text, and every compile of the proof tool. The six largest generated
+  sources take up to 4.8 s alone and 14.3 s on a machine running twice as many compiles as it has threads (the
+  measurement above); a hand-written text past 10 s is far more likely a loaded machine than a runaway compile, and
+  stopping it would report a good text as not building.
 The memory limit, COMPILE_MEMORY, is the same for both: what a runaway compile takes does not depend on who wrote
 it. Each tool that compiles takes --compile-timeout and --compile-memory (tools/equiv_test.py: the defaults alone,
 since it is a proof tool and the defaults are part of what its verdicts were made under); a limit hit is reported
@@ -89,7 +96,7 @@ import signal
 import subprocess
 import sys
 
-COMPILE_TIMEOUT = 60.0   # seconds; every tool that takes it has a --compile-timeout option
+COMPILE_TIMEOUT = 30.0   # seconds; every tool that takes it has a --compile-timeout option (docstring: 2026-12-14)
 # seconds, for a model's text nobody has read yet (match_batch.py's candidates, trymatch.py --model-output; docstring)
 MODEL_COMPILE_TIMEOUT = 10.0
 # MiB, per process; every tool that takes it has a --compile-memory option. Measured 2026-12-13 (docstring): the
