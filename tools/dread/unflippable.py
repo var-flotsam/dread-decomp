@@ -83,6 +83,15 @@ The proof (prove()), on the original's code alone, nothing sampled:
              is still the last store of its bytes after the call, and a load of exactly those bytes reads what it
              stored (as above, and for `stp` and `ldp` of general registers too, part by part). Such a proof's
              argument names `spill`; a proof that needs no spill is what it was.
+  callees    where the paths above refuse, the proof is tried once more, with loops summed up and (where the
+             frame is private) spills kept, and with what each direct callee (`bl` to an
+             address) can return: the second prover's analysis (tools/dread/branch_ranges.py) of the callee's own
+             code in the original, from its entry with any state, gives the values x0 may hold at each of its
+             returns, at 64 and at 32 bits; their union is a fact about the call's new x0 (_returns). A callee
+             that may leave some other way than its own return (a tail call, a `br` out, falling off its end),
+             that the analysis refuses, or whose code is not found gives nothing. Such a proof's argument names
+             `callee` when a path closed only with such a fact (the same path without them does not); a proof that
+             needs none is what it was, and a refusal gives every pass's reason.
 
 What a proof assumes: what tools/dread/symbolic.py assumes of an instruction (its operand-role table, capstone's
 decoding, an instruction a function of the registers it reads and, a load, of the bytes it reads); a callee changes
@@ -96,6 +105,12 @@ escaped) and below the sp it is called with. That last is the emulator's model, 
 reads, and may write, the arguments passed on the stack above that sp, which the emulator never does (it writes the
 stack only through out-parameters in x0-x8). These are the emulator test's own model: what it runs, it runs under
 them.
+A `callee` proof also assumes that a direct call runs the code at its target in
+the original (the image is read-only; no symbol is interposed) and that the second prover's assumptions hold of
+that code. The emulator does not run callees (it makes their results up); for a function with such a row, the
+made-up result of a call to a callee whose code bounds it is drawn from inside that bound (callee_results;
+tools/pcode_emu.py Machine.call), so its runs keep to this model. Inputs stay free, and an exemption only takes a
+requirement away.
 
 Which instructions then never run (cut_instructions()): those the function's entry reaches through the graph, but
 not once every recorded and proved outcome is taken out of it. equiv_test.coverage_verdict does not require them.
@@ -125,7 +140,8 @@ ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "data" / "unflippable_branches.csv"
 FIELDS = ["function", "branch", "never", "argument", "digest"]
 NEVER = ("taken", "not taken")
-ARGUMENTS = ("bit", "contradiction", "flags", "loop", "spill", "value")   # the first prover's forms (loop: loops summed up; spill: the stack kept)
+ARGUMENTS = ("bit", "callee", "contradiction", "flags", "loop", "spill", "value")   # the first prover's forms
+# (callee: what one returns; loop: loops summed up; spill: the stack kept)
 RANGES = "ranges"       # the argument of a row the second prover proved (tools/dread/branch_ranges.py), alone
 VERSION = "2.1.0"       # the original whose image default_tables() reads jump tables from (tools/unflippable.py sets it)
 DIGEST = "o1"           # the digest's format: sha256 of the function's address, size and the original's bytes
@@ -271,6 +287,10 @@ class Exemption:
     outcomes: frozenset = frozenset()
     instructions: frozenset = frozenset()
     key: str = ""        # a hash of the rows it rests on (empty: none)
+    # (callee address, {width: ((lo, hi), ...)}): what each direct callee's own code can return (_returns), only
+    # when one of the rows names `callee`; the emulator's made-up results of those calls are drawn from inside it
+    # (callee_results; tools/pcode_emu.py Machine.call), so its runs keep to the model such a row was proved under
+    results: tuple = ()
 
     def __bool__(self) -> bool:
         return bool(self.outcomes)
@@ -326,8 +346,32 @@ def exempt(address: int, code: bytes, rows: list[Row] | None = None, tables=None
                     cut = branch_ranges.cut_instructions(code, address, outcomes, tables or default_tables)
                 except branch_ranges.Refused:
                     cut = frozenset()
-        got = _cache[ck] = Exemption(outcomes, cut, rows_key(good) if good else "")
+        results = ()
+        if any("callee" in r.argument.split("+") for r in good):
+            results = _callee_results(code, address)
+        got = _cache[ck] = Exemption(outcomes, cut, rows_key(good) if good else "", results)
     return got
+
+
+def callee_results(address: int, code: bytes, rows: list[Row] | None = None, tables=None) -> dict[int, dict]:
+    """{callee address: {width: [(lo, hi), ...]}}: what the direct callees of the original function at `address`
+    (its bytes: `code`) can return, by their own code (_returns), when a row of it whose proof holds names
+    `callee` (exempt()); {} otherwise, so that every other function's runs are what they were. The emulator test
+    draws the made-up result of a call to one of them from inside this (tools/equiv_test.py callee_bounds)."""
+    return {t: {w: list(rs) for w, rs in b} for t, b in exempt(address, code, rows, tables).results}
+
+
+def _callee_results(code: bytes, address: int) -> tuple:
+    try:
+        g = _graph(code, address)
+    except Refused:
+        return ()
+    out = []
+    for t in sorted({op.target for op in g.ops if op.kind == "call" and op.target is not None}):
+        got = _returns(t, callee_code)
+        if got:
+            out.append((t, tuple((w, tuple(got[w])) for w in sorted(got))))
+    return tuple(out)
 
 
 # --- the graph --------------------------------------------------------------------------------------------
@@ -709,10 +753,11 @@ class Proof:
 class _Run:
     """One path suffix run forward on terms (the module's docstring, "terms")."""
 
-    def __init__(self, g: _Graph, ids: dict, spill: bool = False):
+    def __init__(self, g: _Graph, ids: dict, spill: bool = False, callees=None):
         self.g = g
         self.ids = ids            # shared across suffixes of one proof: the same key is the same term
         self.spill = spill        # keep the frame's stores across calls (the module's docstring, "spills")
+        self.callees = callees    # a callee's code by its address, or None: what it returns is not used
         self.regs: dict = {}
         self.aff: dict = {}
         self.zext: set = set()    # terms written through a 32-bit register: the upper half is zero
@@ -774,6 +819,11 @@ class _Run:
             for loc in symbolic.VECTOR_SAVED:
                 self.regs[loc] = self.t("call", self.pos, loc)   # (only their low halves survive: unknown)
             self.regs[symbolic.FLAGS] = self.t("call", self.pos, "flags")
+            got = _returns(op.target, self.callees) if op.kind == "call" and self.callees is not None else None
+            if got is not None:   # (what the callee's own code can return: the module's docstring, "callees")
+                x0 = self.regs[("x", 0)]
+                for width, region in got.items():
+                    self.facts.add(self.value_view(width, x0, region), True)
             return
         if op.kind == "barrier":
             self.seg, self.stores = self.seg + 1, []
@@ -994,13 +1044,14 @@ class _Run:
         return out
 
 
-def _suffix(g: _Graph, path: list, branch_k: int, ids: dict, loops: dict | None = None, spill: bool = False) \
-        -> tuple[str, bool | None, set]:
+def _suffix(g: _Graph, path: list, branch_k: int, ids: dict, loops: dict | None = None, spill: bool = False,
+            callees=None) -> tuple[str, bool | None, set]:
     """Run the suffix `path` (block starts, the last one holding the branch as its last instruction; ("loop", H)
     between a block and H: any number of passes of H's loop, `loops[H]`), with the frame's stores kept across calls
-    or not (`spill`). Returns ("impossible", None, forms) when its facts contradict each other, ("decided", taken,
-    forms) when they decide the branch, ("open", None, set()) otherwise."""
-    run = _Run(g, ids, spill)
+    or not (`spill`), and with what the callees return when `callees` (their code by address) is given. Returns
+    ("impossible", None, forms) when its facts contradict each other, ("decided", taken, forms) when they decide the
+    branch, ("open", None, set()) otherwise."""
+    run = _Run(g, ids, spill, callees)
     for j, s in enumerate(path):
         if isinstance(s, tuple):
             run.summary(loops[s[1]])
@@ -1041,12 +1092,15 @@ def _suffix(g: _Graph, path: list, branch_k: int, ids: dict, loops: dict | None 
     return "decided", got, forms
 
 
-def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
+def prove(code: bytes, base: int, branch: int, taken: bool, callees=None) -> Proof:
     """A proof that the conditional branch at `branch` of the original function at `base` (its bytes: `code`) is
     never taken (`taken` True) or never falls through (`taken` False), by the rules in the module's docstring.
     Raises Refused, saying why (each pass's reason), when it cannot be shown. The paths are tried first as they
-    always were; only where they refuse, with loops summed up ("loops"), then with that and the frame kept across
-    calls ("spills"), so a proof without an extension is the one it always was."""
+    always were. Only where they refuse are the extensions tried, each pass adding to the one before it: with the
+    function's loops summed up (when it has any, "loops"), then with the frame kept across calls as well (when the
+    frame is private, "spills"), then with what its callees can return as well (when it calls an address,
+    "callees"; their code read by `callees`: callee_code when None). So a proof an earlier pass gives is the one it
+    always was."""
     g = _graph(code, base)
     k = (branch - base) // 4
     if not (0 <= k < len(g.ops)) or (branch - base) % 4 or g.ops[k].kind != "cbranch":
@@ -1058,23 +1112,26 @@ def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
     except Refused as e:
         reasons = [str(e)]
     # (then each extension, adding to those before it, so a proof the earlier ones make is the one they always
-    # made: loops summed up, then with the frame's stores kept across calls as well)
+    # made: loops summed up, then with the frame's stores kept across calls as well, then with callee results too)
     loops = _loops(g) or None
-    passes = ([(loops, False, "with loops summed up")] if loops else []) + \
-        ([(loops, True, "with spills kept")] if _private_frame(g) else [])
+    private = _private_frame(g)
+    passes = ([(loops, False, None, "with loops summed up")] if loops else []) + \
+        ([(loops, True, None, "with spills kept")] if private else [])
+    if any(op.kind == "call" and op.target is not None for op in g.ops):
+        passes.append((loops, private, callees or callee_code, "with callee results"))
     if not passes:
         raise Refused(reasons[0])
-    for lp, spill, what in passes:
+    for lp, spill, cc, what in passes:
         try:
-            return _prove(g, k, taken, lp, spill)
+            return _prove(g, k, taken, lp, spill, cc)
         except Refused as e:
             reasons.append(f"{what}: {e}")
     raise Refused("; ".join(reasons))
 
 
-def _prove(g: _Graph, k: int, taken: bool, loops: dict | None, spill: bool = False) -> Proof:
+def _prove(g: _Graph, k: int, taken: bool, loops: dict | None, spill: bool = False, callees=None) -> Proof:
     """prove() on the graph, for the conditional branch k; with `loops` (_loops), loops summed up; with `spill`,
-    the frame's stores kept across calls."""
+    the frame's stores kept across calls; with `callees` (their code by address), what the callees return."""
     base = g.base
     branch = base + 4 * k
     blk = g.block_of(k)
@@ -1089,12 +1146,15 @@ def _prove(g: _Graph, k: int, taken: bool, loops: dict | None, spill: bool = Fal
         taken_n += 1
         if taken_n > MAX_PATHS:
             raise Refused(f"more than {MAX_PATHS} paths to {branch:#x}")
-        state, got, used = _suffix(g, path, k, ids, loops, spill)
+        state, got, used = _suffix(g, path, k, ids, loops, spill, callees)
         if state == "impossible" or (state == "decided" and got != taken):
             forms |= used
             summed = summed or any(isinstance(x, tuple) for x in path)
-            if spill and "spill" not in forms and _suffix(g, path, k, {}, loops, False)[:2] != (state, got):
+            if spill and "spill" not in forms and _suffix(g, path, k, {}, loops, False, callees)[:2] != (state, got):
                 forms.add("spill")   # (the suffix closed only with the frame kept: a kept store was used)
+            if callees is not None and "callee" not in forms \
+                    and _suffix(g, path, k, {}, loops, spill, None)[:2] != (state, got):
+                forms.add("callee")   # (the suffix closed only with what a callee returns: the bound was used)
             continue
         where = " -> ".join(f"loop(+{4 * s[1]:#x})" if isinstance(s, tuple) else f"+{4 * s:#x}" for s in path)
         if state == "decided":
@@ -1181,6 +1241,93 @@ def _private_frame(g: _Graph) -> bool:
                 state[t] = frozenset(new)
                 todo.append(t)
     return True
+
+
+_orig = None
+_returned: dict[tuple, object] = {}
+
+
+def callee_code(address: int) -> bytes | None:
+    """The original's code of the function at `address` (VERSION's image; None when no function starts there, or
+    when there is no original here: a reader that proves a row has it, as it has the row's own code). Loads the
+    original on first use only."""
+    global _orig
+    if _orig is None:
+        import asmdiff
+        try:
+            _orig = asmdiff.Original(VERSION)
+        except OSError:
+            _orig = False
+    if not _orig:
+        return None
+    return _orig.function(address) if address in _orig.sizes else None
+
+
+def _returns(target: int | None, callees) -> dict | None:
+    """{width: region} of the values x0 holds when the function at `target` returns (the module's docstring,
+    "callees"): the union over its returns of what the second prover's analysis of its own code finds there, from
+    its entry with any state. None when nothing is known: no address, no code, refused, a way out that is not its
+    own return, or nothing narrower than every value."""
+    from dread import branch_ranges as br
+    if target is None:
+        return None
+    code = callees(target)
+    if not code:
+        return None
+    key = (target, hashlib.sha256(code).hexdigest(), callees)
+    if key in _returned:
+        return _returned[key]
+    got = None
+    try:
+        r = br.analyse(code, target, default_tables if callees is callee_code else _no_tables)
+        got = _at_returns(r)
+    except br.Refused:
+        got = None
+    _returned[key] = got
+    return got
+
+
+def _no_tables(ins: list, i: int):
+    return None   # (a callee given by a reader other than the original's: its jump tables are not read)
+
+
+def _at_returns(r) -> dict | None:
+    from dread import branch_ranges as br
+    c = r.code
+    end = c.address + 4 * len(c.raw)
+    union: dict[int, list] = {64: [], 32: []}
+    returns = 0
+    for s, st in r.entry.items():
+        cur = st.copy()
+        rng = br._block(c, s)
+        for k in rng[:-1]:
+            br.step(c, k, cur)
+        x = c.raw[rng[-1]]
+        m = x.mnemonic
+        if m == "ret":
+            if x.operands and x.reg_name(x.operands[0].reg) not in ("x30", "lr"):
+                return None
+            returns += 1
+            for w in (64, 32):
+                union[w] += list(cur.get(cur.regs[0], w).ranges)
+        elif m in ("brk", "udf", "hlt"):
+            continue
+        elif m in ("bl", "blr") and rng[-1] == len(c.raw) - 1:
+            continue   # (a call last in the function never returns)
+        elif m in ("b", "br") or m.startswith("b.") or m in br.COND_BRANCHES:
+            # (a branch: every way it takes must stay in the function; a tail call leaves it)
+            t = c.ins[rng[-1]].imms[-1] if m != "br" else None
+            if m == "br" and not c.succ.get(s) or m != "br" and not c.address <= t < end:
+                return None
+            if m != "b" and m != "br" and rng[-1] == len(c.raw) - 1:
+                return None   # (the way it falls through is off its end)
+        elif not c.succ.get(s):
+            return None   # (falls off its end)
+    if not returns:
+        return None
+    out = {w: [tuple(x) for x in br._norm(union[w], w)] for w in (64, 32)}
+    out = {w: rs for w, rs in out.items() if rs != [(0, br.MASK[w])]}
+    return out or None
 
 
 def candidates(code: bytes, base: int) -> list[tuple[int, bool, Proof | str]]:
