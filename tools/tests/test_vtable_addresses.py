@@ -166,5 +166,94 @@ class InlineStatics(unittest.TestCase):
         self.assertFalse(name_check.file_local("_ZTV1B"))
 
 
+ROW = {"class": "A", "address": "0x7101a1b540", "functions": 4, "files": 3, "references": 6, "slots": 10,
+       "checked": "shape"}
+
+
+class Form(unittest.TestCase):
+    """--check-form (the policy job, no dump): the file is what the tool writes, in its form."""
+    def good(self):
+        return va.text([ROW, dict(ROW, **{"class": "B", "address": "0x7101a1b2e0", "checked": "shape+class_methods vtable+slot 2"})])
+
+    def test_the_tools_own_output_passes(self):
+        self.assertEqual(va.form_problems(self.good()), [])
+        self.assertEqual(va.form_problems(va.PATH.read_text(encoding="utf-8")), [], "the committed file")
+
+    def test_a_hand_edit_fails(self):
+        lines = self.good().splitlines(keepends=True)
+        unsorted = lines[0] + lines[2] + lines[1]
+        self.assertIn("regenerate it", " ".join(va.form_problems(unsorted)))
+        self.assertTrue(va.form_problems(self.good().replace("0x7101a1b2e0", "0x7101A1B2E0")))
+        self.assertTrue(va.form_problems(self.good().replace("0x7101a1b2e0", "0x7101a1b540")))  # one address, two classes
+        self.assertTrue(va.form_problems(self.good() + self.good().splitlines(keepends=True)[1]))  # a class twice
+        self.assertTrue(va.form_problems(va.text([dict(ROW, files=2)])))  # fewer files than MIN_FILES
+        self.assertTrue(va.form_problems(va.text([dict(ROW, checked="by hand")])))
+        self.assertTrue(va.form_problems(va.text([dict(ROW, references=2)])))
+        self.assertTrue(va.form_problems(va.text([dict(ROW, slots="ten")])))
+        self.assertTrue(va.form_problems("class,address\nA,0x7101a1b540\n"))
+        self.assertTrue(va.form_problems(""))
+
+    def test_main_check_form(self):
+        import gen_vtable_addresses as gen
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "vtable_addresses.csv"
+            path.write_text(self.good(), encoding="utf-8")
+            with mock.patch.object(va, "PATH", path), mock.patch.object(gen, "DATA", Path(d)):
+                self.assertEqual(gen.main(["--check-form"]), 0)
+                path.write_text(self.good().replace("shape+", "Shape+"), encoding="utf-8")
+                self.assertEqual(gen.main(["--check-form"]), 1)
+
+
+class Stale(unittest.TestCase):
+    """--check (the self-hosted check job, the gate): a regeneration that differs in any column fails; stale() names
+    a difference in the counts alone apart (the review of #1240: a count-only hand edit must fail)."""
+    def committed(self):
+        return list(__import__("csv").DictReader(va.text([ROW]).splitlines()))
+
+    def test_same_rows_pass(self):
+        self.assertEqual(va.stale(self.committed(), [ROW]), ([], []))
+
+    def test_counts_alone_are_named_apart(self):
+        fail, drift = va.stale(self.committed(), [dict(ROW, functions=5, files=4, references=9)])
+        self.assertEqual(fail, [])
+        self.assertEqual(len(drift), 1)
+        for column in ("functions", "files", "references"):
+            self.assertNotEqual(va.stale(self.committed(), [dict(ROW, **{column: 99})]), ([], []), column)
+
+    def test_check_fails_on_any_difference(self):
+        text = va.text([ROW])
+        self.assertEqual(va.check_problems(text, [ROW]), [])
+        for change in ({"functions": 5}, {"files": 4}, {"references": 9}, {"address": "0x7101a1b600"}):
+            self.assertTrue(va.check_problems(text, [dict(ROW, **change)]), change)
+        self.assertTrue(va.check_problems(text.replace("\n", "\r\n"), [ROW]))   # the text itself
+        self.assertTrue(va.check_problems("", [ROW]))                              # no file
+        self.assertTrue(va.check_problems(text, []))
+
+    def test_added_removed_or_changed_fails(self):
+        b = dict(ROW, **{"class": "B", "address": "0x7101a1b2e0"})
+        self.assertIn("ADDED", va.stale(self.committed(), [ROW, b])[0][0])
+        self.assertIn("REMOVED", va.stale(self.committed(), [])[0][0])
+        for change in ({"address": "0x7101a1b600"}, {"slots": 9}, {"checked": "shape+slot 1"}):
+            fail, _ = va.stale(self.committed(), [dict(ROW, **change)])
+            self.assertEqual(len(fail), 1, change)
+            self.assertIn("CHANGED", fail[0])
+
+
+class Wiring(unittest.TestCase):
+    """The form check runs in the policy job; the regeneration in the self-hosted check job, after the build check whose
+    objects it reads, and a change to the tool runs that job (DECOMP_PATHS)."""
+    def test_both_checks_run_in_ci(self):
+        import re
+        from tools.tests import test_decomp_paths as dp
+        wf = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+        policy = (wf / "policy.yml").read_text(encoding="utf-8")
+        self.assertIn("run: python tools/gen_vtable_addresses.py --check-form", policy)
+        local = (wf / "check-local.yml").read_text(encoding="utf-8")
+        build = local.index("tools/check.py --version 2.1.0 --update")
+        regen = local.index("tools/gen_vtable_addresses.py --version 2.1.0 --check")
+        self.assertLess(build, regen)
+        self.assertTrue(re.search(dp.decomp_paths(local), "tools/gen_vtable_addresses.py"))
+
+
 if __name__ == "__main__":
     unittest.main()

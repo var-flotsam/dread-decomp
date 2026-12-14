@@ -136,7 +136,7 @@ title ID `010093801237C000`. Project compiler: upstream Clang 9.0.1 with the fla
   member or a virtual slot of a class; never a function's own name in the function list, a type or a `pad_`
   array. A derived class's `override` of a listed slot is covered by the base's row when the class reaches the
   listed class through single bases (`tools/documented_unknowns.py`). The pull request that adds a row records
-  a whole-binary search for its readers and writers, and the row is deleted when a source for a name turns up. A use through a variable counts only in a file the row's
+  a whole-binary search for its readers and writers (the row's `decided_by` names it, `#<number>`), and the row is deleted when a source for a name turns up. A use through a variable counts only in a file the row's
   `uses` column lists, and `--check` fails on any other, so a person checks each new variable's type and adds it.
   A row of kind `pointee` (owner, 2026-12-11) is instead a `void*` data member whose pointee's class neither a
   source nor its use shows, noted "Pointee's class not known yet" directly above it: it names nothing, and only
