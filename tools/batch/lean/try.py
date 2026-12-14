@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """try.py <file.cpp> [--full]: tools/trymatch.py with short output, for agents.
 
-Prints each function's summary line (MATCH / similarity / differing insns), its RELOC lines, and only
+Prints each function's summary line (MATCH / similarity / differing insns), its RELOC and TAG lines, and only
 the differing instructions with one line of context, at most 30 diff lines per function (--full: all).
 A build failure prints the first 20 error lines. Objects go under build/lean/obj/<file stem>/ so
 parallel agents never share one. Exit status as trymatch: 0 all match, 1 differs, 2 build failure.
@@ -12,8 +12,12 @@ line and the run is a build failure.
 The attempt cap. While a function's job is running (coord.py wave gave it a budget), each run that builds
 and is graded is one attempt. try.py counts them in build/lean/attempts/<addr>.json and ends every run
 with an ATTEMPT line: how many are graded, the best score, how many are left. When the budget is spent it
-does not build any more (BUDGET SPENT, exit status 3). What does not count: a build failure (as many as the
-budget are free, then each one counts), and CONFIRM runs after a match (declfile.py's fixes are graded again).
+does not build any more (BUDGET SPENT, exit status 3). A MATCH with a RELOC or TAG line under it (a wrong
+relocation target or static initial value, or an address a tag shares with another function: what check.py
+refuses; trymatch.py, issue #1172) is graded as no match. What does not count: a build failure (as many as the
+budget are free, then each one counts), CONFIRM runs after a match (declfile.py's fixes are graded again),
+and a run that crashed before grading (a traceback and no summary line for the function; the tool failed, not
+the text): it prints RUN CRASHED, charges nothing and caches nothing, so rerun it.
 Outside a running job (coord.py land, a hand run) nothing is counted. The count also keeps the file last
 graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it. With it the
 sha256 of that file's bytes as try.py read them before grading (`last_sha`, a text already graded included) and the
@@ -36,6 +40,9 @@ The verifiers. While a lean run is set up (build/lean/config.json or queue.json 
 that no verifier file (verifiers.py: this file, trymatch.py and what they load) differs from the hash
 prepare.py recorded or from the committed version; if one does, it grades nothing, names the file and exits
 with status 4.
+
+The model. The count records the model of the job it belongs to (`model`, the queue entry's `running_model`:
+coord.py wave's choice), so outcomes.py can read each job's model from the count alone, the queue gone.
 """
 import hashlib
 import json
@@ -158,6 +165,7 @@ def load_state(entry, out=None, cfg=None):
     if state.get("job") != job:
         state = {"addr": entry["addr"], "job": job, "graded": [], "build_failures": 0, "confirm": 0}
     state["budget"] = int(entry["budget"])
+    state["model"] = entry.get("running_model")
     state["early_stop"] = early_line(config() if cfg is None else cfg)
     return state, path
 
@@ -205,9 +213,23 @@ def grade_of(lines, addr, returncode):
                 score = 100.0 if match else float(m.group(1).rstrip("%"))
         elif own and l.startswith("  KIND"):
             kind = l.split(None, 1)[1].strip()
-        elif own and l.startswith("  RELOC"):
+        elif own and l.startswith(("  RELOC", "  TAG ")):   # not "  TAG-KNOWN", which check.py lets pass
             match = False
     return score, kind, match and returncode == 0
+
+
+def crashed(lines, addr, returncode):
+    """True when trymatch died before grading this function: a return code other than 0 and 2 (2 is a build
+    failure; 1 counts only with a Python traceback in the output) and no summary line for addr. Such a run says nothing about the text, so it is not an attempt."""
+    if returncode in (0, 2):
+        return False
+    if returncode == 1 and not any("Traceback (most recent call last)" in l for l in lines):
+        return False   # an ordinary "differs" exit that printed no summary is still graded as before
+    return not any((m := SUMMARY.match(l)) and m.group(2) == addr for l in lines)
+
+
+CRASHED_LINE = ("RUN CRASHED before grading (not an attempt, not recorded): the tool failed, not your text. "
+                "Rerun the same command.")
 
 
 def count(state, lines, returncode):
@@ -293,6 +315,9 @@ def main():
                        cwd=ROOT, capture_output=True, text=True)
     lines = (p.stdout + p.stderr).splitlines()
     output = shown(lines, p.returncode, full)
+    if entry and crashed(lines, entry["addr"], p.returncode):
+        print(output + "\n" + CRASHED_LINE)   # no attempt charged, nothing cached for the text
+        return p.returncode
     if entry:
         deadline = count(state, lines, p.returncode)
         state_path.parent.mkdir(parents=True, exist_ok=True)
@@ -339,7 +364,8 @@ def shown(lines, returncode, full=False):
         block.clear()
 
     for l in lines:
-        if l.startswith("  ") and not any(t in l for t in ("RELOC", "KIND", "ALIAS", "SHAPE")):
+        if l.startswith("  ") and not any(t in l for t in ("RELOC", "KIND", "ALIAS", "SHAPE")) \
+                and not l.startswith("  TAG"):
             block.append(l)
         else:
             flush()

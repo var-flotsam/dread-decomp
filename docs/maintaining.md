@@ -397,6 +397,24 @@ on by its own repository variable, and a full pass by hand:
   sample seeded by its merge base and number (pushing more commits does not draw it anew). Each function is
   stopped at 240 seconds (480 in pass 2), with `--budget 40`, so the worst case, 16 rows, fits the step's 210
   minutes. Never the whole table: a full pass takes hours.
+  Since 2026-12-14 (#1248) a row stopped at the limit is TIMED OUT, never DISAGREES. Still stopped in pass 2, a
+  row the pull request changed fails the step: judge it with the workflow run by hand, `rejudge` ticked and
+  `rejudge_limit` set to a larger number of seconds (empty: no limit; it must be a finite number above 0). A
+  sampled row only warns while at least half of the sampled rows agree, and at least one does; with fewer, every
+  sampled time-out fails, since the changed proof tool may hang. Each run adds its time per row to the history in
+  `build\equiv-times.csv` (never tracked), each entry marked with the run's ref and event. `pr-rows` passes over a
+  sampled row only when the latest judge of it by main's own runs (the nightly run or a dispatch on `main`, never
+  a pull request's check or a dispatch on another branch), at most 14 days old and not dated ahead, agreed in 80%
+  of the limit or more; it takes the next row of the seed's order in its place, and fails when fewer rows are left
+  than the sample asks for. A time-out never passes a row over. A row with a disagreement or a "not reproduced"
+  in its last 14 days, recorded by main's own runs or by the same pull request's earlier runs (another pull
+  request's never count, so one broken pull request cannot fail the others), is never passed over, and its
+  time-out fails, whatever came after it; in one run, a row not
+  reproduced in pass 1 and stopped in pass 2 is a disagreement.
+  **A changed row that needs more than the check's 480 s needs an owner decision.** The dispatch above judges it
+  without the limit, but nothing reads that run's result back into the pull request's check, so the step stays
+  red on every push. The coordinator does not merge it: it asks the owner, with the dispatch run's link and its
+  verdict for the row, whether to merge over the red step.
 - **Past the cap** (more than 12 changed rows, as after a change of `RULES` or a new digest format that cannot be
   verified), the step fails: it does not sample. The way through: run the workflow by hand on the pull request's
   branch with `rejudge` ticked (below). The pull request must carry the rows as that run left them: the run judges
@@ -547,9 +565,11 @@ anyone's draft), the outcome that never happens (`taken` or `not taken`), the ar
 proved it (below), and a digest of the original's code for the function.
 
 **Two provers** (owner, 2026-12-13: #1233 folded in "as prover 2"). A row's `argument` says which one proved it, and
-every reader runs that one alone: the forms the first prover used (`value`, `bit`, `flags`, `contradiction`, and
-`loop` when it summed up a loop, `spill` when it kept the frame across a call, joined by `+`), or `ranges` for the second. The two are independent; re-running only the recorded one keeps each reader's
-work to one proof per row and its answer the one `add` saw. If the recorded prover stops proving a row the other
+every reader runs that one alone: the forms the first prover used (`value`, `bit`, `flags`, `contradiction`, joined
+by `+`, with `loop` when it summed up a loop, `spill` when it kept the frame across a call and `callee` when a known
+callee's result decided it), or `ranges` for the second. The two are independent; re-running only the recorded one
+keeps each reader's work to one proof per row and its answer the one `add` saw. If the recorded prover stops proving
+a row the other
 proves, `add` it again (a new row, so the verdicts resting on it are judged again).
 
 **The first proof** (`tools/dread/unflippable.py`, whose docstring has the rules and what they assume) follows every path
@@ -561,18 +581,26 @@ read back whole from the same address, and a pointer that a completed load or st
 maps nothing below `pcode_emu.NULL_PAGE`, so the run would have ended there had it been null). It refuses an
 indirect jump, a function that forms an address in its own body, a path that reaches the function's entry or a
 block with no way in undecided, a loop past 32 blocks, and more than 512 path suffixes. Where the paths refuse, it
-tries once more with each loop summed up: a path that reaches a loop's header from outside it passes the loop as
-one step that gives everything the loop may write a new unknown (and forgets memory if the loop stores, calls or
-has a barrier), so a fact from before the loop that the loop leaves alone still holds after it; such a proof's
-argument names `loop`, and a proof without a loop is what it was. A loop that a block the entry does not reach
-(a landing pad) jumps into is not summed up: it may be entered there with any state. Where that refuses too and
-the function's frame never escapes (no value made from `sp` is ever passed to a call or stored), it tries once more
-with loops summed up and the frame's stores kept across calls: a slot at or above `sp` at the call still holds what
-was stored there, so a value spilled before a call and loaded back after it is the value it was; such a proof's
-argument names `spill` when a kept store decided a path, and a refusal gives every pass's reason. Nothing is
-trusted: every
-reader proves each row again on the original's code (`equiv_test.unflippable_exemption`), and a row whose digest
-is not that code's, whose proof fails, or whose argument is not the proof's counts for nothing. Instructions that
+tries again with each extension, each pass adding to the one before it. First each loop is summed up: a path that
+reaches a loop's header from outside it passes the loop as one step that gives everything the loop may write a new
+unknown (and forgets memory if the loop stores, calls or has a barrier), so a fact from before the loop that the loop
+leaves alone still holds after it. A loop that a block the entry does not reach (a landing pad) jumps into is not
+summed up: it may be entered there with any state. Then, where the function's frame never escapes (no value made
+from `sp` is ever passed to a call or stored), the frame's stores are kept across calls too: a slot at or above `sp`
+at the call still holds what was stored there, so a value spilled before a call and loaded back after it is the
+value it was. Then, where the function calls an address, with loops summed up and spills kept as before, what each
+such callee returns is used too: the second prover's analysis of the callee's own code in the original,
+from its entry with any state, bounds x0 at each of its returns, and the union of those holds after the call. A callee
+with a way out that is not its own return (a tail call, a jump it cannot follow, falling off its end) gives nothing,
+and so does a call through a register. A proof's argument names `loop` only when a path through a loop's summary
+decided it, `spill` only when a kept store decided a path and `callee` only when a callee's result decided a path; a proof an earlier pass gives is what it was, and
+a refusal gives every pass's reason. The emulator does not run callees: it makes their results up. For a function with
+a row that names `callee`, the made-up x0 of a call to such a callee is drawn from inside what its code can return
+(`equiv_test.callee_bounds`, `pcode_emu.Machine.callee_results`), in the original's runs and the lift's alike, so the
+runs keep to the model the row was proved under; inputs stay free, and every other function's runs are what they
+were. Nothing is trusted: every reader proves each row again on the original's code
+(`equiv_test.unflippable_exemption`), and a row whose digest is not that code's, whose proof fails, or whose argument
+is not the proof's counts for nothing. Instructions that
 only the proved outcomes lead to need not run either; an instruction no path from the entry reaches (a landing pad)
 is still required.
 

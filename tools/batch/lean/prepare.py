@@ -47,6 +47,12 @@
                                     try.py ends a job whose best after N graded attempts is under S% (config.json
                                     `early_stop`); off unless both are given. Set them from outcomes.py's
                                     "Early stop" table, not by guess
+  --escalate-at S --escalate-budget M
+                                    with --model sonnet: a Sonnet job that did not match and whose best graded
+                                    score is at least S% gets one Opus job of M attempts (config.json
+                                    `escalate`; coord.py plan()); off unless both are given, so a one-model run
+                                    stays one job a function. The tiered recipe (no --model) escalates already,
+                                    by --retry-at. Set S from outcomes.py's "Retry" and "Models" tables
 
 Admission (#1184). A function with no reference match (similar.py: no `alike`, `names` or `slot` reference) and a
 best `lined` score under the line (--admit-lined, 0.35 by default) does not enter the queue: jobs in which
@@ -251,7 +257,7 @@ def main():
     ap.add_argument("--effort", help="Agent effort for every job, e.g. high")
     ap.add_argument("--ghidra", action="store_true")
     ap.add_argument("--model", choices=("sonnet", "opus"),
-                    help="one model for every job (no retries); default: coord.py's tiers. Workers are Sonnet or "
+                    help="one model for every job (no retries unless --escalate-at); default: coord.py's tiers. Workers are Sonnet or "
                          "Opus, not Fable (owner, 2026-12-01)")
     ap.add_argument("--stop-usd-per-kb", type=float, default=5.00,
                     help="coord.py wave's stop line: API-equivalent dollars per matched KB (usage.py)")
@@ -284,9 +290,21 @@ def main():
                     help="with --early-stop-under: try.py ends a job after this many graded attempts ...")
     ap.add_argument("--early-stop-under", type=float,
                     help="... when its best score is under this (percent); outcomes.py's Early stop table sets it")
+    ap.add_argument("--escalate-at", type=float,
+                    help="with --model sonnet and --escalate-budget: a Sonnet non-match whose best is at least this "
+                         "(percent) gets one Opus job ...")
+    ap.add_argument("--escalate-budget", type=int, help="... of this many attempts (off unless both are given)")
     a = ap.parse_args()
     if (a.early_stop_after is None) != (a.early_stop_under is None):
         sys.exit("prepare: --early-stop-after and --early-stop-under go together")
+    if (a.escalate_at is None) != (a.escalate_budget is None):
+        sys.exit("prepare: --escalate-at and --escalate-budget go together")
+    if a.escalate_at is not None:
+        if a.model != "sonnet":
+            sys.exit("prepare: --escalate-at goes with --model sonnet (the tiered recipe, with no --model, already "
+                     "gives a close Sonnet non-match one Opus job: --retry-at)")
+        if not 0 < a.escalate_at <= 100 or a.escalate_budget < 1:
+            sys.exit("prepare: --escalate-at is a score over 0 and at most 100, --escalate-budget at least 1")
     if a.admit_lined < ADMIT_LINED:
         sys.exit(f"prepare: --admit-lined {a.admit_lined:g} is under the default line ({ADMIT_LINED:g}); a lower line "
                  "is the owner's call (tools/batch/README.md, \"Batches\"), as is --admit-all")
@@ -354,6 +372,8 @@ def main():
     cfg["retry_at"] = a.retry_at
     if a.early_stop_after is not None:
         cfg["early_stop"] = {"after": a.early_stop_after, "under": a.early_stop_under}
+    if a.escalate_at is not None:
+        cfg["escalate"] = {"at": a.escalate_at, "budget": a.escalate_budget}
     (OUT / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
 
     units = tu_map.load_map()

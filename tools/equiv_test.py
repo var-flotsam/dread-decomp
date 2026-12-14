@@ -386,6 +386,10 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            data/equivalence.csv had one when the table began, so every row stays current; a verdict judged later
 #            that rests on rows notes their key, and tools/unflippable.py --check fails it when they change. A
 #            `fail` is never turned into a pass by it: it only drops a coverage requirement no input could meet.)
+#            (Not raised, 2026-12-14, the coordinator's decision on #1247: for a function with a proved row whose
+#            argument names `callee`, the made-up result of a call to a callee whose own code bounds it is drawn
+#            from inside that bound (callee_bounds), in both versions' runs. It changes only such functions' runs;
+#            no row of data/unflippable_branches.csv named `callee` then, so no verdict changes.)
 #            (Not raised, 2026-12-13, #1170: port_lift.Oracle.check no longer stops at the first input with a bound-only
 #            difference (pcode_emu.BOUND_ONLY) when it judges a function or a proof's cross-check: the inputs after it
 #            are compared too, and a `fail` on one is the verdict; with none, the function is `inconclusive` with the
@@ -2812,6 +2816,25 @@ def prepare(oracle) -> None:
     initialisation; here both versions read the same guard (pair_statics), so it is an input like any word and
     each run takes the initialisation or skips it, as the inputs say."""
     oracle.preset_orig = {}
+    oracle.callee_bounds = lambda a: callee_bounds(oracle, a)
+
+
+CALLEE_BOUNDS: dict[int, dict] = {}   # address -> callee_bounds(), once per function
+
+
+def callee_bounds(oracle, a: int) -> dict:
+    """{callee: {width: ranges}}: what the direct callees of the original function at `a` can return by their own
+    code, when a row of data/unflippable_branches.csv for it whose proof holds names `callee`; {} for every other
+    function (tools/dread/unflippable.py callee_results). Each run of the function, the original's and the lift's,
+    draws the made-up result of a call to one of them from inside it (pcode_emu.Machine.callee_results): the proof
+    rests on what the callee's code returns, which the emulator, running no callee, otherwise makes up freely, so
+    a run would take the outcome the row proves impossible and coverage_verdict would refuse the verdict
+    (coordinator's decision on #1247: inputs stay free, only those calls' results are bounded)."""
+    got = CALLEE_BOUNDS.get(a)
+    if got is None:
+        from dread import unflippable
+        got = CALLEE_BOUNDS[a] = unflippable.callee_results(a, oracle.orig.function(a))
+    return got
 
 
 SOURCES: dict[Path, str] = {}  # object -> its source (a repository path), for the special members' labels
@@ -5365,6 +5388,7 @@ def main() -> int:
         import pcode_emu
         for n, (a, obj, text, row) in enumerate(jobs, 1):
             append_verdict(starts, {**row, "proof": row["_proof"]})   # (a supervised worker: what a limit stops)
+            began = time.time()
             pcode_emu.RELAXED.clear()
             UNFLIPPABLE_USED.pop(a, None)
             if row["_proof"]:   # (the cross-check, bounded: cross_check())
@@ -5426,6 +5450,8 @@ def main() -> int:
                 d = d.replace(": ", f": {note}; ", 1) if v == PROVED else f"{note}; {d}"
             out.append({**row, "verdict": v, "detail": d, "run": run_stamp(row["file"])})
             append_verdict(progress, out[-1])
+            if worker is None:   # (its wall clock, as the supervisor prints a worker's: equiv_audit.py's --times)
+                print(f"  {a:#x}: judged in {time.time() - began:.0f} s", flush=True)
             if all(b != a for b, _, _, _ in jobs[n:]):   # (an address listed twice keeps its state for the next)
                 release(oracle, a)
             if n % 25 == 0:

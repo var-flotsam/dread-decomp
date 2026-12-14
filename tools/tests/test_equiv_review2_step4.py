@@ -621,8 +621,13 @@ class PullRequestRows(unittest.TestCase):
             self.assertEqual(equiv_audit.restamp_verified("2.1.0", pairs, head), {1})
 
     def test_a_function_stopped_at_the_limit_is_not_reproduced(self):
+        # (since #1248: the time limit is TIMED OUT in both passes, never a disagreement, and run() decides what a
+        # row still timed out means; the memory limit is still not reproduced, then a disagreement)
         table = {1: claim(1, "proved")}
         fresh = {1: {"address": "0x1", "verdict": "inconclusive", "limit": "time", "digest": "a3:x"}}
+        self.assertEqual(equiv_audit.compare(table, fresh, [1])[0].outcome, "TIMED OUT")
+        self.assertEqual(equiv_audit.compare(table, fresh, [1], final=True)[0].outcome, "TIMED OUT")
+        fresh = {1: {"address": "0x1", "verdict": "inconclusive", "limit": "memory", "digest": "a3:x"}}
         self.assertEqual(equiv_audit.compare(table, fresh, [1])[0].outcome, "not reproduced")
         self.assertEqual(equiv_audit.compare(table, fresh, [1], final=True)[0].outcome, "DISAGREES")
 
