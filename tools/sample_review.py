@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from dread import functions  # noqa: E402
 from progress import GENERATED_DIRS  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 
 DONE = ("O", "m", "M")
 QUESTIONS = [
@@ -56,7 +57,7 @@ def git(*args: str) -> str:
 def statuses_at(commit: str) -> dict[int, str]:
     """address -> status of the function list as it was at a commit."""
     out = {}
-    for name in git("ls-tree", "--name-only", commit, "data/functions/").split():
+    for name in changed_paths.own_files(ROOT, commit, "data/functions"):   # unquoted: a non-ASCII name as itself
         if name.endswith(".csv"):
             for row in csv.DictReader(io.StringIO(git("show", f"{commit}:{name}"))):
                 out[int(row["address"], 16)] = row["status"]
