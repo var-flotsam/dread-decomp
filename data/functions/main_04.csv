@@ -5617,7 +5617,7 @@ address,size,name,name_source,subsystem,status
 0x71004e7660,476,fn_71004e7660,unknown,game/ai?,O
 0x71004e783c,60,fn_71004e783c,unknown,game/ai?,O
 0x71004e7878,64,fn_71004e7878,unknown,game/ai?,O
-0x71004e78b8,348,fn_71004e78b8,unknown,game/ai?,M
+0x71004e78b8,348,fn_71004e78b8,unknown,game/ai?,U
 0x71004e7a14,56,fn_71004e7a14,unknown,game/ai?,O
 0x71004e7a4c,48,CDredhedAIComponent_GetTunableFloatForSubspecies,inferred,game/ai?,O
 0x71004e7a7c,172,fn_71004e7a7c,unknown,game/ai?,O

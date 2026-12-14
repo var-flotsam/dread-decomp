@@ -12,7 +12,8 @@ writes it beside every row it writes (--write, --write-from, --restamp --write, 
   check --base REF  also the change since the merge base with REF (the policy job): every row it adds or changes
                     has a record new in it that describes it; a `judge` record names a version of tools/equiv_test.py
                     reachable from HEAD whose RULES is the row's rules, and a source blob its path held at the merge
-                    base, at HEAD or in a commit between; a `restamp` changed only the digest and an `evidence` only
+                    base, at HEAD or in a commit between, and that names the function (#1256), with its compile
+                    (`compile`, whose digest is the row's) when that version of the tool records one; a `restamp` changed only the digest and an `evidence` only
                     the proof and crosscheck columns, of the merge base's row or of a row an earlier commit of the
                     branch judged (or restamped or filled from one); no `backfill` or `unstamped` record for a row
                     it adds or changes; a record new for a row it did not change is checked the same way, and a
@@ -84,6 +85,8 @@ class History:
         self._rules: dict[str, int | None] = {}
         self._sources: dict[str, set[str]] = {}
         self._branch: dict[tuple[int, str], tuple[dict, dict]] | None = None
+        self._compiles: dict[str, bool] = {}
+        self._names: dict[int, str] | None = None
 
     def tool_rules(self, blob: str) -> int | None:
         if not vr.BLOB.match(blob):
@@ -97,9 +100,46 @@ class History:
             return None
         if blob not in self._rules:
             r = git(self.root, "cat-file", "blob", blob)
-            m = vr.RULES_LINE.search(r.stdout.encode("utf-8", "surrogateescape")) if r.returncode == 0 else None
+            text = r.stdout.encode("utf-8", "surrogateescape") if r.returncode == 0 else b""
+            m = vr.RULES_LINE.search(text)
             self._rules[blob] = int(m.group(1)) if m else None
+            self._compiles[blob] = bool(vr.COMPILE_LINE.search(text))
         return self._rules[blob]
+
+    def tool_compiles(self, blob: str) -> bool:
+        """Whether that version of tools/equiv_test.py (reachable from HEAD) writes `compile` (#1256)."""
+        return self.tool_rules(blob) is not None and self._compiles.get(blob, False)
+
+    def function_names(self) -> dict[int, str]:
+        """address -> name, from data/functions/ at HEAD (read once)."""
+        if self._names is None:
+            import csv
+            import io
+            self._names = {}
+            listed = git_ok(self.root, "ls-tree", "--name-only", self.head, "data/functions/").split("\n")
+            for rel in (p for p in listed if p.endswith(".csv")):
+                for r in csv.DictReader(io.StringIO(show(self.root, self.head, rel))):
+                    try:
+                        self._names[int(r["address"], 16)] = r.get("name") or ""
+                    except (KeyError, TypeError, ValueError):
+                        continue
+        return self._names
+
+    def source_names(self, path: str, blob: str, address: str) -> str | None:
+        """#1256: a problem when the source text at `blob` does not name the function at `address`
+        (verdict_runs.names_function()), else None."""
+        try:
+            a = int(address, 16)
+        except ValueError:
+            return f"not an address: {address!r}"
+        r = git(self.root, "cat-file", "blob", blob)
+        if r.returncode != 0:
+            return f"its record's source blob {blob[:12]} cannot be read"
+        name = self.function_names().get(a)
+        if vr.names_function(r.stdout, a, name):
+            return None
+        return (f"its record's source ({path} at {blob[:12]}) does not name the function (fn_{a:x}"
+                + (f" or {vr.unqualified(name)}" if name and vr.unqualified(name) else "") + ")")
 
     def preload_sources(self, paths: list[str]) -> None:
         todo = sorted({p for p in paths if p and p not in self._sources})
@@ -152,7 +192,8 @@ def check(root: Path, base: str | None, strict: bool) -> int:
         history.preload_sources([r.get("source") or "" for r in head_records.values() if r.get("mode") == "judge"])
         problems += vr.check_change(vr.table_rows(show(root, mb, vr.TABLE_REL)), head_table,
                                     vr.parse(show(root, mb, vr.LEDGER_REL)), head_records,
-                                    history.tool_rules, history.source_held, history.branch_row)
+                                    history.tool_rules, history.source_held, history.branch_row,
+                                    history.tool_compiles, history.source_names)
     for p in problems:
         print(f"verdict_runs: {p}")
     print(f"verdict_runs: {len(table)} rows, {len(table) - len(missing)} with a run record, {len(missing)} without"

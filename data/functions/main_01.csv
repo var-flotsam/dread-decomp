@@ -966,7 +966,7 @@ address,size,name,name_source,subsystem,status
 0x710012436c,64,fn_710012436c,unknown,engine/base?,m
 0x71001243ac,40,fn_71001243ac,unknown,engine/base?,m
 0x71001243d4,216,fn_71001243d4,unknown,engine/base?,U
-0x71001244ac,796,fn_71001244ac,unknown,engine/base?,M
+0x71001244ac,796,fn_71001244ac,unknown,engine/base?,U
 0x71001247c8,1980,fn_71001247c8,unknown,engine/base?,U
 0x7100124f84,604,fn_7100124f84,unknown,engine/base?,U
 0x71001251e0,108,fn_71001251e0,unknown,engine/base?,O
@@ -2465,7 +2465,7 @@ address,size,name,name_source,subsystem,status
 0x710015e2d0,232,fn_710015e2d0,unknown,unknown,m
 0x710015e3c0,4,fn_710015e3c0,unknown,unknown,O
 0x710015e3d0,220,fn_710015e3d0,unknown,unknown,O
-0x710015e4b0,232,fn_710015e4b0,unknown,unknown,M
+0x710015e4b0,232,fn_710015e4b0,unknown,unknown,U
 0x710015e5a0,96,fn_710015e5a0,unknown,msapi?,O
 0x710015e600,248,fn_710015e600,unknown,unknown,O
 0x710015e700,584,fn_710015e700,unknown,unknown,O
@@ -2522,7 +2522,7 @@ address,size,name,name_source,subsystem,status
 0x7100161e10,72,fn_7100161e10,unknown,unknown,O
 0x7100161e60,332,fn_7100161e60,unknown,msapi?,U
 0x7100161fb0,28,fn_7100161fb0,unknown,unknown,O
-0x7100161fd0,772,fn_7100161fd0,unknown,unknown,M
+0x7100161fd0,772,fn_7100161fd0,unknown,unknown,U
 0x71001622e0,12,GetBufferCapacityOrZero,inferred,unknown,O
 0x71001622f0,8,fn_71001622f0,unknown,unknown,O
 0x7100162300,40,fn_7100162300,unknown,msapi?,O
@@ -3286,7 +3286,7 @@ address,size,name,name_source,subsystem,status
 0x710019c9f4,188,fn_710019c9f4,unknown,unknown,O
 0x710019cab0,1260,fn_710019cab0,unknown,engine/reflection?,U
 0x710019cf9c,472,fn_710019cf9c,unknown,game?,O
-0x710019d174,1032,fn_710019d174,unknown,engine/reflection?,M
+0x710019d174,1032,fn_710019d174,unknown,engine/reflection?,U
 0x710019d57c,100,fn_710019d57c,unknown,unknown,O
 0x710019d5e0,128,fn_710019d5e0,unknown,unknown,O
 0x710019d660,100,fn_710019d660,unknown,unknown,O
@@ -3911,7 +3911,7 @@ address,size,name,name_source,subsystem,status
 0x71001c3ec0,28,fn_71001c3ec0,unknown,unknown,O
 0x71001c3edc,404,fn_71001c3edc,unknown,unknown,U
 0x71001c4070,936,fn_71001c4070,unknown,unknown,U
-0x71001c4418,248,fn_71001c4418,unknown,unknown,M
+0x71001c4418,248,fn_71001c4418,unknown,unknown,U
 0x71001c4510,332,fn_71001c4510,unknown,gui?,U
 0x71001c465c,52,fn_71001c465c,unknown,gui?,O
 0x71001c4690,140,fn_71001c4690,unknown,unknown,O

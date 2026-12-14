@@ -2697,7 +2697,7 @@ address,size,name,name_source,subsystem,status
 0x7100d56b08,484,fn_7100d56b08,unknown,unknown,M
 0x7100d56cec,476,fn_7100d56cec,unknown,unknown,U
 0x7100d56ec8,516,fn_7100d56ec8,unknown,unknown,U
-0x7100d570cc,556,fn_7100d570cc,unknown,engine/reflection?,M
+0x7100d570cc,556,fn_7100d570cc,unknown,engine/reflection?,U
 0x7100d572f8,452,fn_7100d572f8,unknown,unknown,U
 0x7100d574bc,4,operator.delete,symbol,unknown,O
 0x7100d574c0,4,fn_7100d574c0,unknown,unknown,O
@@ -5424,7 +5424,7 @@ address,size,name,name_source,subsystem,status
 0x7100ddf344,240,CExplosionGfx::refl_GetClass,reflection,game,O
 0x7100ddf434,3628,CExplosionGfx::refl_AddFields,reflection,game,O
 0x7100de0260,388,CExplosionGfx::refl_InitClass,reflection,game,O
-0x7100de03e4,992,fn_7100de03e4,unknown,game?,M
+0x7100de03e4,992,fn_7100de03e4,unknown,game?,U
 0x7100de07c4,264,fn_7100de07c4,unknown,game?,O
 0x7100de08cc,36,fn_7100de08cc,unknown,game?,O
 0x7100de08f0,960,fn_7100de08f0,unknown,game?,O

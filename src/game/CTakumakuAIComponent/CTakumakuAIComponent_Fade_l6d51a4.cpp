@@ -45,7 +45,6 @@ struct UnkTakumakuAI_l6d51a4 {
     UnkTakumakuBlend_l6d51a4 blend;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71006d6038 the two builds may differ in v1, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_71006d51a4(UnkTakumakuAI_l6d51a4* self, f32 dt) {
     UnkAnimationComponent* animation;
     UnkTakumakuOwner_l6d51a4* owner = self->owner;
@@ -74,8 +73,10 @@ void fn_71006d51a4(UnkTakumakuAI_l6d51a4* self, f32 dt) {
 
     f32 target = blend.target;
     f32 current = blend.current;
-    if (!(current + eps >= target && current - eps <= target)) {
-        f32 t = blend.speed * dt;
+    bool reached = current - eps <= target && eps + current >= target;
+    if (!reached) {
+        f32 speed = blend.speed;
+        f32 t = speed * dt;
         f32 value;
         if (t >= 1.0f) {
             value = target;
