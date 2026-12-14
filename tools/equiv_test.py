@@ -5258,6 +5258,7 @@ def main() -> int:
         import pcode_emu
         for n, (a, obj, text, row) in enumerate(jobs, 1):
             append_verdict(starts, {**row, "proof": row["_proof"]})   # (a supervised worker: what a limit stops)
+            began = time.time()
             pcode_emu.RELAXED.clear()
             UNFLIPPABLE_USED.pop(a, None)
             if row["_proof"]:   # (the cross-check, bounded: cross_check())
@@ -5319,6 +5320,8 @@ def main() -> int:
                 d = d.replace(": ", f": {note}; ", 1) if v == PROVED else f"{note}; {d}"
             out.append({**row, "verdict": v, "detail": d})
             append_verdict(progress, out[-1])
+            if worker is None:   # (its wall clock, as the supervisor prints a worker's: equiv_audit.py's --times)
+                print(f"  {a:#x}: judged in {time.time() - began:.0f} s", flush=True)
             if all(b != a for b, _, _, _ in jobs[n:]):   # (an address listed twice keeps its state for the next)
                 release(oracle, a)
             if n % 25 == 0:

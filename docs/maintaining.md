@@ -395,6 +395,13 @@ on by its own repository variable, and a full pass by hand:
   sample seeded by its merge base and number (pushing more commits does not draw it anew). Each function is
   stopped at 240 seconds (480 in pass 2), with `--budget 40`, so the worst case, 16 rows, fits the step's 210
   minutes. Never the whole table: a full pass takes hours.
+  Since 2026-12-14 (#1248) a row stopped at the limit is TIMED OUT, never DISAGREES. Still stopped in pass 2, a
+  row the pull request changed fails the step: judge it with the workflow run by hand, `rejudge` ticked and
+  `rejudge_limit` set to a larger number of seconds (empty: no limit). A sampled row only warns while at least half
+  of the sampled rows agree; with fewer, every sampled time-out fails, since the changed proof tool may hang. Each
+  run records its time per row in `build\equiv-times.csv` (never tracked): `pr-rows` passes over a sampled row
+  whose last judge, at most 14 days old, agreed in 80% of the limit or more or timed out, and takes the next row
+  of the seed's order in its place. A row whose last judge disagreed or was not reproduced is never passed over.
 - **Past the cap** (more than 12 changed rows, as after a change of `RULES` or a new digest format that cannot be
   verified), the step fails: it does not sample. The way through: run the workflow by hand on the pull request's
   branch with `rejudge` ticked (below). The pull request must carry the rows as that run left them: the run judges

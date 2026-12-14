@@ -22,22 +22,31 @@ A full pass is by hand: workflow_dispatch with `rejudge` ticked.
 The order of verdicts: proved > tested = behaves > inconclusive > fail (`contradiction`, `not registers` and any
 other word rank with fail). `proved` with "cross-check not completed" in its detail is `proved`: the proof is what
 counts. A fresh verdict at least as good as the committed one agrees; a worse one is a DISAGREEMENT and fails the
-run, with two exceptions, which are "not reproduced" instead:
+run, with two exceptions, which are "not reproduced" instead (and a row stopped at --limit, TIMED OUT, below):
   - no fresh verdict at all for the row (the process stopped, ran out of memory, or the source no longer builds);
   - a committed `tested` or `behaves` row that comes back `inconclusive`: the emulator test ran out of budget or
     coverage this time (its inputs, coverage and mutants are bounded by --budget).
 The rows not reproduced are judged once more, in the same job, with twice the budget (pass 2); a row still not
 reproduced then is a disagreement.
 A row stopped at --limit's time limit (the verdict's "limit" is "time") has no verdict either, but it is reported
-TIMED OUT with its time, never as a disagreement: the limit says what the run could afford, not what the function
-does (#1241 and #1243, 2026-12-13: a sampled `behaves` row that needs about 300 s failed both as DISAGREES). It is
-judged once more in pass 2 (twice the limit) like a row not reproduced; still timed out then, it fails the run,
-asking for a judge by hand with no limit, unless it is one of --sampled (rows a pull request did not change, which
-pr-rows sampled because it changes a proof tool): those are a warning. A row stopped at the memory limit, or whose
-worker ended, is still not reproduced. A limited run's time per function is kept in --times (build/, never tracked),
-and pr-rows leaves out a sampled row whose last recorded time is near the limit (NEAR_LIMIT). A committed `proved` row has no budget exception: both proofs (the renaming walk
-and the symbolic proof) are deterministic and unbounded in time, run before the emulator, and a stopped
-cross-check keeps the verdict `proved`, so a `proved` row that comes back anything else lost its proof.
+TIMED OUT with its time, never as a disagreement, whatever its committed verdict (a `proved` row included): the
+limit says what the run could afford, not what the function does (#1241 and #1243, 2026-12-13: a sampled `behaves`
+row that needs about 300 s failed both as DISAGREES). It is judged once more in pass 2 (twice the limit) like a row
+not reproduced. Still timed out then, it fails the run, asking for the by-hand re-judge (check-local.yml's dispatch
+with `rejudge`, and `rejudge_limit` for a larger limit), unless it is one of --sampled (rows a pull request did not
+change, judged because it changes a proof tool) and at least half of the sampled rows judged agree: then it is a
+warning. With fewer agreeing, every sampled time-out fails too, since the changed proof tool may be what hangs (the
+review of #1248). A row stopped at the memory limit, or whose worker ended, is still not reproduced.
+Each run's time per row is kept in --times (build/, never tracked; record()): the seconds of a row that agrees, or
+the limit of one that timed out, and for a row that disagreed or was not reproduced its outcome alone. pr-rows draws
+the sample past such a row only when its last entry agreed or timed out, is at most TIMES_DAYS old, and is near the
+limit (NEAR_LIMIT), taking the next row of the seed's order in its place (sample_order()), so a row that disagreed
+is drawn again on every re-run.
+A committed `proved` row has no budget exception: both proofs (the renaming walk and the symbolic proof) are
+deterministic and unbounded by --budget, run before the emulator, and a stopped cross-check keeps the verdict
+`proved`, so a `proved` row that comes back anything else lost its proof. The one exception is the time limit
+above: a `proved` row stopped there (a proof, or the bounded cross-check, still running at --limit) is TIMED OUT,
+not a disagreement, and follows the same rule as any other row (the review of #1248).
 A fresh digest other than the row's is printed as a note (the code changed since it was judged); failing that is
 tools/check.py's business.
 
@@ -45,15 +54,17 @@ What reaches the log: addresses, source paths, verdict words and counts. equiv_t
 details may quote values the emulator saw, goes to files under --work (build/, never uploaded).
 
   changed    the claim rows a pull request adds or changes (BASE and HEAD tables), the format-only ones apart; with
-             --tools-changed, --sample of the unchanged claims, seeded by --seed (no game files)
+             --tools-changed, --sample of the unchanged claims, seeded by --seed, and --sample-out lists that order
+             with --spare rows after the sample (no game files)
   pr-rows    the rows a pull request's check judges: the changed ones and the format-only ones not verified,
              exit 1 past --cap (unless --over-cap-label and a successful full re-judge of --head, or of an earlier
              commit of it on --branch with no verdict input changed since, found by the gh CLI in --repo:
-             over_cap_accepted()), and the sample, less the rows --times records as near --limit (builds src/)
+             over_cap_accepted()), and the first --sample-size rows of the sample's order that --times does not
+             record as near --limit (builds src/)
   compare    fresh verdicts (equiv_test.py --json files or their .jsonl companions) against the table
   run        pass 1 (sequential --shard parts, one equiv_test.py process at a time), compare, pass 2 with twice the
              budget for the rows not reproduced or timed out, the final comparison; exit 1 on a disagreement or on
-             a row still timed out that is not one of --sampled
+             a row still timed out that is not one of --sampled, or that is while fewer than half of --sampled agree
 
 Usage:
   python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out R.txt --formats-out F.txt
@@ -87,16 +98,20 @@ RANK = {"proved": 3, "tested": 2, "behaves": 2, "inconclusive": 1, "fail": 0}
 # The pull-request half's bounds (the second review's R2-4 and the review of #1163). Its worst case must fit in the
 # check job: CAP + SAMPLE = 16 rows, each stopped at PR_LIMIT seconds in pass 1 (--budget PR_BUDGET, whose
 # cross-check stops at 5 x the budget, 200 s, before the limit) and at twice that in pass 2: 16 x (240 + 480) s =
-# 11,520 s = 192 minutes, the step's timeout in check-local.yml with the restamp check's build before it. Leaving
-# out a sampled row recorded near the limit (NEAR_LIMIT) makes a slow known row cost nothing, but it does not lower
-# the worst case: a row with no recorded time, or one that has slowed since, can still run to both limits.
+# 11,520 s = 192 minutes, the step's timeout in check-local.yml with the restamp check's build before it. Passing
+# over a sampled row recorded near the limit (NEAR_LIMIT) takes the next row of the order in its place, so the sample
+# stays SAMPLE rows and the worst case is the same: a row with no recorded time, or one that has slowed since, can
+# still run to both limits.
 CAP = 12              # the claim rows a pull request may add or change and be judged in its check; past it, it fails
 SAMPLE = 4            # unchanged rows a pull request that changes a proof tool judges as well (unchanged_sample())
 BUDGET = 60.0         # equiv_test.py's default --budget, seconds per function
 PR_BUDGET = 40.0      # the pull-request half's --budget
 PR_LIMIT = 240.0      # the pull-request half's --limit (equiv_test.py --max-seconds-per-function), pass 1
-NEAR_LIMIT = 0.8      # pr-rows leaves out a sampled row whose last recorded time is at least this share of --limit
-TIMES = ROOT / "build" / "equiv-times.csv"   # a limited run's seconds per row (record_times(); never tracked)
+NEAR_LIMIT = 0.8      # pr-rows passes over a sampled row whose last recorded time is at least this share of --limit
+SPARE = 12            # rows after the sample, in the seed's order, that take a passed-over row's place (changed)
+TIMES = ROOT / "build" / "equiv-times.csv"   # each run's seconds per row (record(); never tracked)
+TIMES_DAYS = 14       # a recorded time older than this many days no longer passes a row over
+AGREED = ("agrees", "better")
 
 
 def rank(verdict: str) -> int:
@@ -642,14 +657,20 @@ def restamp_verified(version: str, pairs: dict[int, str], head: dict[int, dict])
     return {a for a in rows if new.get(a) == head[a]["digest"] or (a in same and pairs[a] == head[a]["digest"])}
 
 
+def sample_order(head: dict[int, dict], base: dict[int, dict], seed: str) -> list[int]:
+    """Every claim row of `head` that `base` holds alike, in the order of the sha256 of the seed and the address:
+    unchanged_sample() is its first `n`, and pr-rows takes the next ones in place of a row it passes over."""
+    rows = [a for a, r in head.items() if r["verdict"] in CLAIMS and base.get(a) == r]
+    return sorted(rows, key=lambda a: hashlib.sha256(f"{seed}:{a:#x}".encode()).hexdigest())
+
+
 def unchanged_sample(head: dict[int, dict], base: dict[int, dict], n: int, seed: str) -> list[int]:
     """`n` claim rows of `head` that `base` holds alike, chosen by the sha256 of the seed and the address: for a pull
     request that changes a proof tool, which may change any row's verdict without changing the row, a bounded sample
     of the rows it did not change, beside those it did (2026-12-10, the second review's R2-4: never the whole table
     inside a pull request's check). The seed is the pull request's merge base and number, so a push of more
     commits does not draw it anew."""
-    rows = [a for a, r in head.items() if r["verdict"] in CLAIMS and base.get(a) == r]
-    return sorted(sorted(rows, key=lambda a: hashlib.sha256(f"{seed}:{a:#x}".encode()).hexdigest())[:n])
+    return sorted(sample_order(head, base, seed)[:n])
 
 
 ROTATION = 7   # the nightly half judges one part in ROTATION of the claims (a night's part; every row once a week)
@@ -679,6 +700,18 @@ def write_addresses(path: Path, addresses: list[int]) -> None:
     path.write_text("".join(f"{a:#x}\n" for a in addresses), encoding="utf-8")
 
 
+def read_ordered(path: Path) -> list[int]:
+    """The addresses of a file, one per line, in its order, each once; [] when there is no file."""
+    if not path.is_file():
+        return []
+    out: list[int] = []
+    for w in path.read_text(encoding="utf-8").split():
+        a = int(w, 16)
+        if a not in out:
+            out.append(a)
+    return out
+
+
 def read_addresses(args: list[str]) -> set[int]:
     """Addresses given as 0x... words, or @FILE with one per line."""
     out = set()
@@ -688,39 +721,50 @@ def read_addresses(args: list[str]) -> set[int]:
     return out
 
 
-# A limited (supervised) equiv_test.py run prints each function's wall clock as it ends, "  0x...: 295 s, peak 3.2
-# GB", and a function stopped at the time limit as "  0x...: limit: time (past 240 s; ...)" (its supervise()). An
-# unlimited run prints neither, so only a limited run (the pull-request half's) records times.
+# equiv_test.py prints each function's wall clock as it ends: a limited (supervised) run's supervisor as "  0x...:
+# 295 s, peak 3.2 GB", and a function it stopped at the time limit as "  0x...: limit: time (past 240 s; ...)"; an
+# unlimited run as "  0x...: judged in 295 s". Each times the judging of the function (the emulator, its mutants and
+# a proof's cross-check), not the proofs and builds before them, which are the same either way.
 TIME_LINE = re.compile(r"^\s+(0x[0-9a-fA-F]+): ([0-9.]+) s, peak ")
+JUDGED_LINE = re.compile(r"^\s+(0x[0-9a-fA-F]+): judged in ([0-9.]+) s")
 LIMIT_LINE = re.compile(r"^\s+(0x[0-9a-fA-F]+): limit: time \(past ([0-9.]+) s")
 
 
-def log_times(text: str) -> dict[int, tuple[float, bool]]:
-    """address -> (seconds, stopped at the time limit) from a limited equiv_test.py run's output; a later line
-    wins. A time-limited function's seconds are the limit it was stopped past: it needs at least that."""
-    out: dict[int, tuple[float, bool]] = {}
+@dataclass
+class Timing:
+    seconds: float | None   # None: the row disagreed or was not reproduced (its outcome is recorded, not its time)
+    outcome: str            # its Finding's outcome
+    day: int                # when, as a proleptic Gregorian ordinal (UTC)
+
+
+def log_times(text: str) -> dict[int, float]:
+    """address -> seconds from an equiv_test.py run's output; a later line wins. A time-limited function's seconds
+    are the limit it was stopped past: it needs at least that."""
+    out: dict[int, float] = {}
     for line in text.splitlines():
-        m = TIME_LINE.match(line)
-        if m:
-            out[int(m.group(1), 16)] = (float(m.group(2)), False)
-            continue
-        m = LIMIT_LINE.match(line)
-        if m:
-            out[int(m.group(1), 16)] = (float(m.group(2)), True)
+        for pattern in (TIME_LINE, JUDGED_LINE, LIMIT_LINE):
+            m = pattern.match(line)
+            if m:
+                out[int(m.group(1), 16)] = float(m.group(2))
+                break
     return out
 
 
-def read_times(path: Path) -> dict[int, tuple[float, bool]]:
-    """address -> (seconds, timed out) of each row's last recorded limited judge; {} when there is no file. A line
-    that does not parse is skipped (the file is a cache, not a record anyone relies on for a verdict)."""
-    out: dict[int, tuple[float, bool]] = {}
-    if not path.is_file():
-        return out
+def today() -> int:
+    import datetime
+    return datetime.datetime.now(datetime.timezone.utc).date().toordinal()
+
+
+def read_times(path: Path) -> dict[int, Timing]:
+    """address -> the row's last recorded Timing; {} when there is no file. A line that does not parse is skipped:
+    the file only decides which sampled rows a pull request passes over, never a verdict."""
+    out: dict[int, Timing] = {}
     try:
         with path.open(newline="", encoding="utf-8", errors="replace") as fh:
             for r in csv.DictReader(fh):
                 try:
-                    out[int(r["address"], 16)] = (float(r["seconds"]), r.get("timed_out") == "1")
+                    sec = r.get("seconds") or ""
+                    out[int(r["address"], 16)] = Timing(float(sec) if sec else None, r["outcome"], int(r["day"]))
                 except (KeyError, TypeError, ValueError):
                     pass
     except (OSError, csv.Error):
@@ -728,8 +772,26 @@ def read_times(path: Path) -> dict[int, tuple[float, bool]]:
     return out
 
 
-def record_times(path: Path, times: dict[int, tuple[float, bool]]) -> None:
-    """Merge `times` into the file at `path` (a row's newer time replaces its older one), written whole by a
+def timings(findings: list[Finding], seconds: dict[int, float], day: int) -> dict[int, Timing]:
+    """What record() keeps of a pass: a row that agrees (or did better) with its seconds, and only when the run
+    printed them (a row it took from elsewhere, with no time line, keeps its older entry); a row TIMED OUT with the
+    limit it was stopped past; a row that disagreed or was not reproduced with its outcome and no time, so that it is
+    never passed over (near_limit())."""
+    out: dict[int, Timing] = {}
+    for f in findings:
+        if f.outcome in AGREED:
+            if f.address in seconds:
+                out[f.address] = Timing(seconds[f.address], f.outcome, day)
+        elif f.outcome == "TIMED OUT":
+            sec = seconds.get(f.address, f.seconds)
+            out[f.address] = Timing(sec, f.outcome, day)
+        else:
+            out[f.address] = Timing(None, f.outcome, day)
+    return out
+
+
+def record(path: Path, times: dict[int, Timing]) -> None:
+    """Merge `times` into the file at `path` (a row's newer entry replaces its older one), written whole by a
     replace, so a run stopped halfway leaves the old file or the new one."""
     if not times:
         return
@@ -738,18 +800,33 @@ def record_times(path: Path, times: dict[int, tuple[float, bool]]) -> None:
     tmp = path.with_name(path.name + ".tmp")
     with tmp.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["address", "seconds", "timed_out"])
+        w.writerow(["address", "seconds", "outcome", "day"])
         for a in sorted(merged):
-            sec, out = merged[a]
-            w.writerow([f"{a:#x}", f"{sec:g}", "1" if out else "0"])
+            t = merged[a]
+            w.writerow([f"{a:#x}", "" if t.seconds is None else f"{t.seconds:g}", t.outcome, t.day])
     os.replace(tmp, path)
 
 
-def near_limit(times: dict[int, tuple[float, bool]], rows, limit: float, share: float = NEAR_LIMIT) -> list[int]:
-    """The rows of `rows` whose last recorded judge (`times`) took at least `share` of `limit` seconds, or was
-    stopped at a time limit: a pull request's sampled row that would likely time out (pr-rows leaves it out). A row
-    with no recorded time is not near."""
-    return sorted(a for a in rows if a in times and (times[a][1] or times[a][0] >= share * limit))
+def near_limit(times: dict[int, Timing], rows, limit: float, day: int, share: float = NEAR_LIMIT,
+               days: int = TIMES_DAYS) -> list[int]:
+    """The rows of `rows` a pull request's sample passes over: those whose last entry (`times`) agreed or timed out,
+    is at most `days` old on `day`, and took at least `share` of `limit` seconds or timed out. A row with no entry,
+    an older one, or one whose last judge disagreed or was not reproduced is never passed over."""
+    out = []
+    for a in rows:
+        t = times.get(a)
+        if t is None or day - t.day > days or t.outcome not in (*AGREED, "TIMED OUT"):
+            continue
+        if t.outcome == "TIMED OUT" or (t.seconds is not None and t.seconds >= share * limit):
+            out.append(a)
+    return sorted(out)
+
+
+def pick_sample(order: list[int], changed: set[int], n: int, passed: set[int]) -> list[int]:
+    """The first `n` rows of `order` (the seed's order, `changed --sample-out`) that are neither changed nor in
+    `passed` (near_limit()): a row passed over is replaced by the next one, so the sample keeps its size while the
+    order lasts."""
+    return [a for a in order if a not in changed and a not in passed][:n]
 
 
 def rejudge(version: str, only: Path, work: Path, json_path: Path, budget: float, shard: tuple[int, int] | None,
@@ -801,8 +878,9 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     """`run`: pass 1 in `shards` sequential parts, the comparison, pass 2 (twice the budget, and twice `limit`) for
     the rows not reproduced or timed out, the final comparison. The number of failures: disagreements, and rows
     still timed out after pass 2 that are not in `sampled` (a missing input counts as one). A row of `sampled` still
-    timed out is a warning. `limit`: seconds per function before it is stopped with no verdict (TIMED OUT), pass 1.
-    `times`: where each limited pass's seconds per row are recorded (record_times()), none when None."""
+    timed out is a warning while at least half of the sampled rows judged agree (timed_out()). `limit`: seconds per
+    function before it is stopped with no verdict (TIMED OUT), pass 1.
+    `times`: where each pass's seconds per row are recorded (record()), none when None."""
     extra = (lambda k: {"limit": k * limit}) if limit else (lambda k: {})
     table = read_table(table_path)
     claims = targets(table, only)
@@ -821,12 +899,12 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     for k in range(1, shards + 1):
         path = work / f"pass1_{k}.json"
         rejudge(version, listed, work / f"pass1_{k}", path, budget, (k, shards) if shards > 1 else None, **extra(1))
-        if limit and times:
-            record_times(times, log_times(read_log(path)))
         paths.append(path)
         print(f"  part {k} of {shards}: {len(read_fresh([path]))} verdicts", flush=True)
     fresh = read_fresh(paths)
     first = compare(table, fresh, claims)
+    if times:
+        record(times, timings(first, {a: s for p in paths for a, s in log_times(read_log(p)).items()}, today()))
     bad = report(first, "pass 1")
     again = [f.address for f in first if f.outcome in ("not reproduced", "TIMED OUT")]
     if not again:
@@ -837,12 +915,14 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
           + (f", --limit {2 * limit:g}" if limit else ""), flush=True)
     path = work / "pass2.json"
     rejudge(version, retry, work / "pass2", path, 2 * budget, None, **extra(2))
-    if limit and times:
-        record_times(times, log_times(read_log(path)))
     fresh.update(read_fresh([path]))
     final = compare(table, fresh, again, final=True)
+    if times:
+        record(times, timings(final, log_times(read_log(path)), today()))
     bad += report(final, "pass 2")
-    return bad + timed_out(final, sampled or set(), version)
+    retried = {f.address for f in final}
+    outcomes = {f.address: f.outcome for f in first if f.address not in retried} | {f.address: f.outcome for f in final}
+    return bad + timed_out(final, sampled or set(), outcomes)
 
 
 def read_log(json_path: Path) -> str:
@@ -860,23 +940,35 @@ def annotate(kind: str, text: str) -> None:
         print(f"::{kind}::{text}", flush=True)
 
 
-def timed_out(final: list[Finding], sampled: set[int], version: str) -> int:
-    """Say what each row still TIMED OUT after pass 2 means, and return how many fail the run: a row of `sampled`
-    (unchanged by the pull request, judged only because it changes a proof tool) is a warning; any other row has to
-    reach its verdict, so it fails and asks for a judge by hand with no time limit."""
+BY_HAND = ("judge it by hand with the re-judge dispatch: check-local.yml's workflow_dispatch with `rejudge` "
+           "ticked, and `rejudge_limit` larger than this limit or empty for none (docs/maintaining.md, "
+           "'The nightly re-judge')")
+
+
+def timed_out(final: list[Finding], sampled: set[int], outcomes: dict[int, str]) -> int:
+    """Say what each row still TIMED OUT after pass 2 means, and return how many fail the run. A row of `sampled`
+    (judged only because the pull request changes a proof tool) is a warning while at least half of the sampled rows
+    judged (`outcomes`: each row's last outcome) agree; with fewer, the changed proof tool may be what hangs, so it
+    fails too. Any other row has to reach its verdict, so it fails and asks for the by-hand re-judge."""
+    judged = [a for a in sampled if a in outcomes]
+    agreeing = sum(1 for a in judged if outcomes[a] in AGREED)
+    enough = 2 * agreeing >= len(judged)
     failing = 0
     for f in final:
         if f.outcome != "TIMED OUT":
             continue
         took = f"past {f.seconds:g} s" if f.seconds is not None else "at the time limit"
-        if f.address in sampled:
-            annotate("warning", f"{f.address:#x} (committed {f.committed}) was stopped {took} in both passes; it "
-                                "is a sampled row this pull request did not change, so this is a warning only")
+        head = f"{f.address:#x} (committed {f.committed}) was stopped {took} in both passes, so it has no fresh verdict"
+        if f.address in sampled and enough:
+            annotate("warning", f"{head}; it is a sampled row this pull request did not change, and {agreeing} of "
+                                f"{len(judged)} sampled rows agree, so this is a warning only")
+        elif f.address in sampled:
+            failing += 1
+            annotate("error", f"{head}; only {agreeing} of {len(judged)} sampled rows agree, so the proof tool this "
+                              f"pull request changes may be at fault; {BY_HAND}")
         else:
             failing += 1
-            annotate("error", f"{f.address:#x} (committed {f.committed}) was stopped {took} in both passes, so it "
-                              "has no fresh verdict; judge it by hand with no time limit: python tools/equiv_audit.py "
-                              f"run --version {version} --only {f.address:#x}")
+            annotate("error", f"{head}; {BY_HAND}")
     return failing
 
 
@@ -906,13 +998,17 @@ def main() -> int:
                    help="the pull request changes a proof tool: a sample of the claim rows it did not change too "
                         "(--sample, seeded by --seed)")
     c.add_argument("--sample", type=int, default=SAMPLE, help=f"rows of that sample (default {SAMPLE})")
+    c.add_argument("--spare", type=int, default=SPARE,
+                   help=f"rows after the sample that --sample-out also lists, in order (default {SPARE})")
     c.add_argument("--seed", default="", help="the sample's seed (the pull request's merge base and number)")
     p = sub.add_parser("pr-rows", help="the rows a pull request's check judges, or exit 1 past the cap (builds src/)")
     p.add_argument("--version", required=True)
     p.add_argument("--table", type=Path, default=TABLE)
     p.add_argument("--rows", type=Path, required=True, help="`changed --out`")
     p.add_argument("--formats", type=Path, help="`changed --formats-out`: verified by restamp_verified()")
-    p.add_argument("--sample", type=Path, help="`changed --sample-out`")
+    p.add_argument("--sample", type=Path, help="`changed --sample-out`: the sample's order, with its spare rows")
+    p.add_argument("--sample-size", type=int, default=SAMPLE,
+                   help=f"rows of that order to judge, past those near the limit (default {SAMPLE})")
     p.add_argument("--cap", type=int, default=CAP)
     p.add_argument("--over-cap-label", action="store_true",
                    help=f"the pull request has the label {OVER_CAP_LABEL}: past the cap, with a successful full "
@@ -932,8 +1028,9 @@ def main() -> int:
     p.add_argument("--sampled-out", type=Path,
                    help="write here the sampled rows it kept (run --sampled: a time-out of one is a warning)")
     p.add_argument("--limit", type=float, default=PR_LIMIT,
-                   help=f"run's --limit (default {PR_LIMIT:g}): a sampled row whose last recorded time (--times) is "
-                        f"at least {NEAR_LIMIT:g} of it, or that timed out, is left out")
+                   help=f"run's --limit (default {PR_LIMIT:g}): a sampled row whose last recorded judge (--times, "
+                        f"at most {TIMES_DAYS} days old) agreed in at least {NEAR_LIMIT:g} of it, or timed out, is "
+                        "passed over for the next of the order")
     p.add_argument("--times", type=Path, default=TIMES, help="the recorded times (run --times)")
     m = sub.add_parser("compare", help="fresh verdicts against the table")
     m.add_argument("--json", type=Path, nargs="+", required=True, help="equiv_test.py --json files (or .jsonl)")
@@ -956,9 +1053,9 @@ def main() -> int:
     r.add_argument("--limit", type=float, help="seconds per function in pass 1 (twice in pass 2), then no verdict")
     r.add_argument("--sampled", nargs="+", metavar="ADDR",
                    help="rows the pull request did not change (0x... or @FILE): still timed out after pass 2, a "
-                        "warning instead of a failure")
+                        "warning instead of a failure while at least half of them agree")
     r.add_argument("--times", type=Path, default=TIMES,
-                   help="record each limited pass's seconds per row here, for pr-rows (default build/equiv-times.csv)")
+                   help="record each pass's seconds per row here, for pr-rows (default build/equiv-times.csv)")
     args = ap.parse_args()
     if args.cmd == "changed":
         base, head = read_table(args.base), read_table(args.head)
@@ -976,7 +1073,11 @@ def main() -> int:
             args.formats_out.parent.mkdir(parents=True, exist_ok=True)
             args.formats_out.write_text("".join(f"{a:#x} {base[a]['digest']}\n" for a in formats), encoding="utf-8")
         if args.sample_out:
-            write_addresses(args.sample_out, more)
+            # (in the seed's order, the sample first and SPARE rows after it: pr-rows takes the next of them in place
+            # of a sampled row it passes over, and the check job keeps the order through the job output)
+            order = sample_order(head, base, args.seed)[:args.sample + args.spare] if args.tools_changed else []
+            args.sample_out.parent.mkdir(parents=True, exist_ok=True)
+            args.sample_out.write_text("".join(f"{a:#x}\n" for a in order), encoding="utf-8")
         print(" ".join(f"{a:#x}" for a in rows + more))
         return 0
     if args.cmd == "pr-rows":
@@ -1005,16 +1106,21 @@ def main() -> int:
             print(f"equiv_audit: {len(rows)} claim rows changed, past the cap of {args.cap}; the label "
                   f"{OVER_CAP_LABEL} and {why}: judging a fixed sample of {args.cap} here")
             rows = set(over_cap_sample(sorted(rows), args.cap))
-        sample = read_addresses([f"@{args.sample}"]) if args.sample and args.sample.is_file() else set()
-        sample -= rows   # (a changed row is never only sampled: it has to reach its verdict)
+        order = read_ordered(args.sample) if args.sample else []
         times = read_times(args.times)
-        slow = near_limit(times, sample, args.limit)
-        for a in slow:
-            sec, out = times[a]
-            print(f"equiv_audit: sampled row {a:#x} left out: its last recorded judge "
-                  + (f"was stopped past {sec:g} s" if out else f"took {sec:g} s")
-                  + f", near the limit of {args.limit:g} s")
-        sample -= set(slow)
+        # (a changed row is never only sampled: it has to reach its verdict; one passed over gives its place to the
+        # next of the order)
+        slow = set(near_limit(times, [a for a in order if a not in rows], args.limit, today()))
+        sample = set(pick_sample(order, rows, args.sample_size, slow))
+        last = max((order.index(b) for b in sample), default=-1) if len(sample) == args.sample_size else len(order)
+        for a in sorted(slow, key=order.index):
+            if order.index(a) < last:
+                t = times[a]
+                print(f"equiv_audit: sampled row {a:#x} passed over: its last recorded judge "
+                      + (f"was stopped past {t.seconds:g} s" if t.outcome == "TIMED OUT" else f"took {t.seconds:g} s")
+                      + f", near the limit of {args.limit:g} s; the next row of the sample's order takes its place")
+        if slow and len(sample) < args.sample_size:
+            print(f"equiv_audit: only {len(sample)} sampled rows left after passing over rows near the limit")
         write_addresses(args.out, sorted(rows | sample))
         if args.sampled_out:
             write_addresses(args.sampled_out, sorted(sample))

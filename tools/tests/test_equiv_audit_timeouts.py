@@ -1,7 +1,9 @@
 """tools/equiv_audit.py: a row stopped at the time limit is TIMED OUT, never a disagreement; still timed out after
-pass 2 it fails the run when the pull request changed it and is a warning when it was only sampled; a limited run's
-times are recorded, and pr-rows leaves out a sampled row recorded near the limit (#1241 and #1243, 2026-12-13; no
-game files)."""
+pass 2 it fails the run when the pull request changed it, and when it was only sampled it is a warning while at
+least half of the sampled rows agree; every run's times are recorded, and pr-rows passes over a sampled row recorded
+near the limit for the next of the sample's order, never one that last disagreed (#1241 and #1243, 2026-12-13; the
+review of #1248, 2026-12-14; no game files)."""
+import datetime
 import io
 import json
 import os
@@ -121,18 +123,45 @@ class Run(unittest.TestCase):
         bad, _, text = self.run_audit(behaviour, sampled={0x30}, env={"GITHUB_ACTIONS": "true"})
         self.assertEqual(bad, 1)
         self.assertIn("::error::0x10 (committed behaves) was stopped past 480 s in both passes", text)
-        self.assertIn("judge it by hand with no time limit: python tools/equiv_audit.py run --version 2.1.0 "
-                      "--only 0x10", text)
+        self.assertIn("judge it by hand with the re-judge dispatch: check-local.yml's workflow_dispatch with "
+                      "`rejudge` ticked, and `rejudge_limit` larger than this limit or empty for none", text)
         self.assertNotIn("DISAGREES       0x10", text)
 
-    def test_a_sampled_row_still_timed_out_is_a_warning_only(self):
+    def test_a_sampled_row_still_timed_out_is_a_warning_while_half_the_sample_agrees(self):
         behaviour = {0x10: (lambda a: stopped(a, "time", 240), lambda a: stopped(a, "time", 480)),
                      0x20: self.ok, 0x30: (lambda a: fresh(a, "tested"),) * 2}
-        bad, _, text = self.run_audit(behaviour, sampled={0x10}, env={"GITHUB_ACTIONS": "true"})
+        bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x30}, env={"GITHUB_ACTIONS": "true"})
         self.assertEqual(bad, 0)
-        self.assertIn("::warning::0x10 (committed behaves) was stopped past 480 s in both passes; it is a sampled "
-                      "row this pull request did not change", text)
+        self.assertIn("::warning::0x10 (committed behaves) was stopped past 480 s in both passes, so it has no fresh "
+                      "verdict; it is a sampled row this pull request did not change, and 1 of 2 sampled rows "
+                      "agree", text)
         self.assertNotIn("::error::", text)
+
+    def test_sampled_time_outs_fail_when_fewer_than_half_the_sample_agree(self):
+        # (a changed proof tool that hangs on every row must not pass as warnings: the review of #1248, blocker 2)
+        hang = (lambda a: stopped(a, "time", 240), lambda a: stopped(a, "time", 480))
+        behaviour = {0x10: hang, 0x20: hang, 0x30: (lambda a: fresh(a, "tested"),) * 2}
+        bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x20, 0x30}, env={"GITHUB_ACTIONS": "true"})
+        self.assertEqual(bad, 2)
+        self.assertIn("::error::0x10 (committed behaves) was stopped past 480 s in both passes, so it has no fresh "
+                      "verdict; only 1 of 3 sampled rows agree, so the proof tool this pull request changes may be "
+                      "at fault", text)
+        self.assertNotIn("::warning::", text)
+
+    def test_a_lone_sampled_row_timed_out_fails(self):
+        behaviour = {0x10: (lambda a: stopped(a, "time", 240), lambda a: stopped(a, "time", 480)),
+                     0x20: self.ok, 0x30: (lambda a: fresh(a, "tested"),) * 2}
+        bad, _, text = self.run_audit(behaviour, sampled={0x10})
+        self.assertEqual(bad, 1)
+        self.assertIn("only 0 of 1 sampled rows agree", text)
+
+    def test_a_sampled_row_agreeing_in_pass_2_counts_as_agreeing(self):
+        behaviour = {0x10: (lambda a: stopped(a, "time", 240), lambda a: stopped(a, "time", 480)),
+                     0x20: (lambda a: stopped(a, "time", 240), lambda a: fresh(a, "proved")),
+                     0x30: (lambda a: fresh(a, "tested"),) * 2}
+        bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x20})
+        self.assertEqual(bad, 0)
+        self.assertIn("1 of 2 sampled rows agree", text)
 
     def test_a_sampled_row_that_disagrees_still_fails(self):
         behaviour = {0x10: (lambda a: stopped(a, "time", 240), lambda a: fresh(a, "fail")),
@@ -169,38 +198,71 @@ equiv_test: 3 functions
   0x710119780c: limit: time (past 240 s; 3.1 GB at the end); peak 3.1 GB
   0x71001ea0ec: 41 s, peak 0.8 GB
   0x7100001760: 199 s, peak 1.2 GB
+  0x7100002000: judged in 77 s
 """
+TODAY = datetime.datetime.now(datetime.timezone.utc).date().toordinal()
+T = equiv_audit.Timing
+
+
+def finding(a, outcome, seconds=None):
+    return equiv_audit.Finding(a, "behaves", None, outcome, seconds=seconds)
 
 
 class Times(unittest.TestCase):
-    """(d) the times a limited run records, and the sampled rows pr-rows leaves out because of them."""
+    """(d) the times each run records, and the sampled rows pr-rows passes over because of them."""
 
-    def test_a_limited_run_s_log_gives_each_row_s_seconds(self):
-        self.assertEqual(equiv_audit.log_times(LOG), {0x710119780c: (240.0, True), 0x71001ea0ec: (41.0, False),
-                                                      0x7100001760: (199.0, False)})
+    def test_a_run_s_log_gives_each_row_s_seconds(self):
+        self.assertEqual(equiv_audit.log_times(LOG), {0x710119780c: 240.0, 0x71001ea0ec: 41.0, 0x7100001760: 199.0,
+                                                      0x7100002000: 77.0})
         self.assertEqual(equiv_audit.log_times("equiv_test: nothing per function\n"), {})
 
-    def test_a_newer_time_replaces_an_older_one(self):
+    def test_only_an_agreeing_or_timed_out_row_records_a_time(self):
+        # (blocker 1 of the review: a row that disagreed keeps its outcome and no time, so it is never passed over)
+        got = equiv_audit.timings([finding(1, "agrees"), finding(2, "TIMED OUT", 240.0), finding(3, "DISAGREES"),
+                                   finding(4, "not reproduced"), finding(5, "better"), finding(6, "agrees")],
+                                  {1: 41.0, 2: 240.0, 3: 230.0, 4: 230.0, 5: 12.0}, TODAY)
+        self.assertEqual(got, {1: T(41.0, "agrees", TODAY), 2: T(240.0, "TIMED OUT", TODAY),
+                               3: T(None, "DISAGREES", TODAY), 4: T(None, "not reproduced", TODAY),
+                               5: T(12.0, "better", TODAY)})   # (6: no time line, as a cached row: left alone)
+
+    def test_a_time_out_with_no_time_line_takes_the_detail_s_seconds(self):
+        self.assertEqual(equiv_audit.timings([finding(1, "TIMED OUT", 480.0)], {}, TODAY),
+                         {1: T(480.0, "TIMED OUT", TODAY)})
+
+    def test_a_newer_entry_replaces_an_older_one_and_a_row_with_no_time_line_keeps_its_own(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "build" / "equiv-times.csv"
-            equiv_audit.record_times(path, equiv_audit.log_times(LOG))
-            equiv_audit.record_times(path, {0x710119780c: (301.0, False)})
-            self.assertEqual(equiv_audit.read_times(path)[0x710119780c], (301.0, False))
-            self.assertEqual(equiv_audit.read_times(path)[0x71001ea0ec], (41.0, False))
+            equiv_audit.record(path, {1: T(240.0, "TIMED OUT", TODAY - 1), 2: T(41.0, "agrees", TODAY - 1)})
+            equiv_audit.record(path, equiv_audit.timings([finding(1, "DISAGREES"), finding(2, "agrees")], {}, TODAY))
+            self.assertEqual(equiv_audit.read_times(path), {1: T(None, "DISAGREES", TODAY),
+                                                            2: T(41.0, "agrees", TODAY - 1)})
             self.assertFalse(path.with_name(path.name + ".tmp").exists())
 
     def test_an_unreadable_times_file_is_no_times(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "t.csv"
-            path.write_text("address,seconds,timed_out\n0x10,abc,0\nnot,a,row\n0x20,12,0\n", encoding="utf-8")
-            self.assertEqual(equiv_audit.read_times(path), {0x20: (12.0, False)})
+            path.write_text("address,seconds,outcome,day\n0x10,abc,agrees,1\nnot,a,row\n0x20,12,agrees,5\n"
+                            "0x30,12,agrees,\n", encoding="utf-8")
+            self.assertEqual(equiv_audit.read_times(path), {0x20: T(12.0, "agrees", 5)})
             self.assertEqual(equiv_audit.read_times(Path(tmp) / "missing.csv"), {})
+            # (the first version's columns, address,seconds,timed_out: no row, so nothing passed over)
+            path.write_text("address,seconds,timed_out\n0x10,240,1\n", encoding="utf-8")
+            self.assertEqual(equiv_audit.read_times(path), {})
 
     def test_near_the_limit(self):
-        times = {1: (191.0, False), 2: (192.0, False), 3: (240.0, True), 4: (10.0, True)}
-        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 3, 4, 5}, 240.0), [2, 3, 4])
+        times = {1: T(191.0, "agrees", TODAY), 2: T(192.0, "agrees", TODAY), 3: T(240.0, "TIMED OUT", TODAY),
+                 4: T(10.0, "TIMED OUT", TODAY), 6: T(230.0, "better", TODAY)}
+        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 3, 4, 5, 6}, 240.0, TODAY), [2, 3, 4, 6])
 
-    def test_run_records_each_limited_pass_s_times(self):
+    def test_a_row_that_last_disagreed_or_was_not_reproduced_is_never_passed_over(self):
+        times = {1: T(None, "DISAGREES", TODAY), 2: T(None, "not reproduced", TODAY), 3: T(230.0, "DISAGREES", TODAY)}
+        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 3}, 240.0, TODAY), [])
+
+    def test_an_entry_older_than_fourteen_days_no_longer_passes_a_row_over(self):
+        times = {1: T(240.0, "TIMED OUT", TODAY - 14), 2: T(240.0, "TIMED OUT", TODAY - 15)}
+        self.assertEqual(equiv_audit.near_limit(times, {1, 2}, 240.0, TODAY), [1])
+
+    def run_recording(self, logs, verdicts, limit):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             table = t / "eq.csv"
@@ -208,33 +270,34 @@ class Times(unittest.TestCase):
             times = t / "times.csv"
 
             def rejudge(version, only, work, json_path, budget, shard, python=None, limit=None):
-                second = budget > 40
-                verdict = fresh(0x10, "behaves") if second else stopped(0x10, "time", limit)
-                json_path.write_text(json.dumps([verdict]), encoding="utf-8")
-                json_path.with_suffix(".log").write_text(
-                    "  0x10: 301 s, peak 3.1 GB\n" if second else "  0x10: limit: time (past 240 s; 3 GB)\n",
-                    encoding="utf-8")
+                second = budget > 60 or (budget > 40 and limit is not None)
+                json_path.write_text(json.dumps([verdicts[second](limit)]), encoding="utf-8")
+                json_path.with_suffix(".log").write_text(logs[second], encoding="utf-8")
             with mock.patch.object(equiv_audit, "rejudge", rejudge), mock.patch("builtins.print"), \
                     mock.patch.object(equiv_audit, "missing_inputs", lambda version: []):
-                self.assertEqual(equiv_audit.run("2.1.0", table, None, 1, t / "w", 40.0, 240.0, set(), times), 0)
-            self.assertEqual(equiv_audit.read_times(times), {0x10: (301.0, False)})
+                equiv_audit.run("2.1.0", table, None, 1, t / "w", 40.0 if limit else 60.0, limit, set(), times)
+            return equiv_audit.read_times(times)
 
-    def test_an_unlimited_run_records_nothing(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            t = Path(tmp)
-            table = t / "eq.csv"
-            table.write_text("address,digest,verdict,rules,detail\n0x10,a3:x,behaves,13,\n", encoding="utf-8")
+    def test_run_records_each_pass_s_times(self):
+        got = self.run_recording(("  0x10: limit: time (past 240 s; 3 GB)\n", "  0x10: 301 s, peak 3.1 GB\n"),
+                                 (lambda limit: stopped(0x10, "time", limit), lambda limit: fresh(0x10, "behaves")),
+                                 240.0)
+        self.assertEqual(got, {0x10: T(301.0, "agrees", TODAY)})
 
-            def rejudge(version, only, work, json_path, budget, shard, python=None):
-                json_path.write_text(json.dumps([fresh(0x10, "behaves")]), encoding="utf-8")
-                json_path.with_suffix(".log").write_text("  0x10: 301 s, peak 3.1 GB\n", encoding="utf-8")
-            with mock.patch.object(equiv_audit, "rejudge", rejudge), mock.patch("builtins.print"), \
-                    mock.patch.object(equiv_audit, "missing_inputs", lambda version: []):
-                equiv_audit.run("2.1.0", table, None, 1, t / "w", 60.0, None, None, t / "times.csv")
-            self.assertFalse((t / "times.csv").exists())
+    def test_an_unlimited_run_records_its_times_too(self):
+        # (the nightly half and the dispatch: equiv_test.py prints "judged in" when it runs unsupervised)
+        got = self.run_recording(("  0x10: judged in 301 s\n", ""), (lambda limit: fresh(0x10, "behaves"),) * 2,
+                                 None)
+        self.assertEqual(got, {0x10: T(301.0, "agrees", TODAY)})
 
-    def pr_rows(self, t, times_text, sample="0x10\n0x20\n0x30\n", changed="0x40\n"):
-        (t / "eq.csv").write_text(TABLE + "0x40,a3:x,behaves,13,\n", encoding="utf-8")
+    def test_a_disagreement_is_recorded_with_no_time(self):
+        got = self.run_recording(("  0x10: 230 s, peak 1 GB\n", ""), (lambda limit: fresh(0x10, "fail"),) * 2,
+                                 240.0)
+        self.assertEqual(got, {0x10: T(None, "DISAGREES", TODAY)})
+
+    def pr_rows(self, t, times_text, sample="0x10\n0x20\n0x30\n", changed="0x40\n", size=None):
+        (t / "eq.csv").write_text(TABLE + "0x40,a3:x,behaves,13,\n0x50,a3:x,behaves,13,\n0x60,a3:x,tested,13,\n",
+                                  encoding="utf-8")
         (t / "changed.txt").write_text(changed, encoding="utf-8")
         (t / "sample.txt").write_text(sample, encoding="utf-8")
         if times_text is not None:
@@ -242,34 +305,80 @@ class Times(unittest.TestCase):
         argv = ["equiv_audit.py", "pr-rows", "--version", "2.1.0", "--table", str(t / "eq.csv"), "--rows",
                 str(t / "changed.txt"), "--sample", str(t / "sample.txt"), "--out", str(t / "rows.txt"),
                 "--sampled-out", str(t / "sampled.txt"), "--times", str(t / "times.csv"), "--limit", "240"]
+        if size is not None:
+            argv += ["--sample-size", str(size)]
         out = io.StringIO()
         with mock.patch.object(sys, "argv", argv), redirect_stdout(out):
             self.assertEqual(equiv_audit.main(), 0)
         return ((t / "rows.txt").read_text(encoding="utf-8").split(),
                 (t / "sampled.txt").read_text(encoding="utf-8").split(), out.getvalue())
 
-    def test_pr_rows_leaves_out_a_sampled_row_recorded_near_the_limit(self):
+    def test_pr_rows_replaces_a_sampled_row_recorded_near_the_limit_with_the_next_of_the_order(self):
         with tempfile.TemporaryDirectory() as tmp:
-            rows, sampled, text = self.pr_rows(Path(tmp), "address,seconds,timed_out\n0x10,240,1\n0x20,200,0\n"
-                                                          "0x30,41,0\n")
-        self.assertEqual(rows, ["0x30", "0x40"])
-        self.assertEqual(sampled, ["0x30"])
-        self.assertIn("sampled row 0x10 left out: its last recorded judge was stopped past 240 s", text)
-        self.assertIn("sampled row 0x20 left out: its last recorded judge took 200 s", text)
+            rows, sampled, text = self.pr_rows(
+                Path(tmp), f"address,seconds,outcome,day\n0x30,240,TIMED OUT,{TODAY}\n0x20,200,agrees,{TODAY}\n"
+                           f"0x10,41,agrees,{TODAY}\n", sample="0x30\n0x10\n0x20\n0x50\n0x60\n", size=3)
+        self.assertEqual(sampled, ["0x10", "0x50", "0x60"])   # (the sample keeps its size)
+        self.assertEqual(rows, ["0x10", "0x40", "0x50", "0x60"])
+        self.assertIn("sampled row 0x30 passed over: its last recorded judge was stopped past 240 s", text)
+        self.assertIn("sampled row 0x20 passed over: its last recorded judge took 200 s", text)
+
+    def test_pr_rows_says_so_when_the_spares_run_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, sampled, text = self.pr_rows(Path(tmp), f"address,seconds,outcome,day\n0x10,240,TIMED OUT,{TODAY}\n",
+                                            sample="0x10\n0x20\n", size=2)
+        self.assertEqual(sampled, ["0x20"])
+        self.assertIn("only 1 sampled rows left", text)
+
+    def test_pr_rows_draws_a_row_that_last_disagreed_again(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, sampled, _ = self.pr_rows(Path(tmp), f"address,seconds,outcome,day\n0x10,,DISAGREES,{TODAY}\n",
+                                         sample="0x10\n0x20\n0x30\n", size=2)
+        self.assertEqual(sampled, ["0x10", "0x20"])
 
     def test_pr_rows_never_leaves_out_a_changed_row(self):
         with tempfile.TemporaryDirectory() as tmp:
             # (0x40 is changed and recorded as timed out; a changed row also listed as sampled is not sampled)
-            rows, sampled, _ = self.pr_rows(Path(tmp), "address,seconds,timed_out\n0x40,240,1\n",
+            rows, sampled, _ = self.pr_rows(Path(tmp), f"address,seconds,outcome,day\n0x40,240,TIMED OUT,{TODAY}\n",
                                             sample="0x10\n0x40\n", changed="0x40\n")
         self.assertEqual(rows, ["0x10", "0x40"])
         self.assertEqual(sampled, ["0x10"])
 
-    def test_pr_rows_with_no_recorded_times_keeps_the_whole_sample(self):
+    def test_pr_rows_with_no_recorded_times_keeps_the_first_of_the_order(self):
         with tempfile.TemporaryDirectory() as tmp:
-            rows, sampled, _ = self.pr_rows(Path(tmp), None)
+            rows, sampled, _ = self.pr_rows(Path(tmp), None, sample="0x30\n0x10\n0x20\n0x50\n", size=3)
         self.assertEqual(rows, ["0x10", "0x20", "0x30", "0x40"])
         self.assertEqual(sampled, ["0x10", "0x20", "0x30"])
+
+
+class Order(unittest.TestCase):
+    """`changed --sample-out` lists the seed's order, the sample first and its spares after."""
+
+    def test_the_sample_is_the_order_s_first_rows_and_the_spares_follow(self):
+        rows = {a: row(a, "behaves") for a in range(0x10, 0x10 + 40)}
+        order = equiv_audit.sample_order(rows, rows, "abc:7")
+        self.assertEqual(sorted(order), sorted(rows))
+        self.assertEqual(equiv_audit.unchanged_sample(rows, rows, 4, "abc:7"), sorted(order[:4]))
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            text = "address,digest,verdict,rules,detail\n" + "".join(
+                f"{a:#x},a3:x,behaves,13,\n" for a in rows)
+            (t / "b.csv").write_text(text, encoding="utf-8")
+            argv = ["equiv_audit.py", "changed", "--base", str(t / "b.csv"), "--head", str(t / "b.csv"), "--out",
+                    str(t / "r.txt"), "--tools-changed", "--seed", "abc:7", "--sample-out", str(t / "s.txt")]
+            with mock.patch.object(sys, "argv", argv), mock.patch("builtins.print"):
+                self.assertEqual(equiv_audit.main(), 0)
+            self.assertEqual(equiv_audit.read_ordered(t / "s.txt"), order[:4 + equiv_audit.SPARE])
+
+    def test_with_no_proof_tool_changed_the_order_is_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "b.csv").write_text(TABLE, encoding="utf-8")
+            argv = ["equiv_audit.py", "changed", "--base", str(t / "b.csv"), "--head", str(t / "b.csv"), "--out",
+                    str(t / "r.txt"), "--sample-out", str(t / "s.txt")]
+            with mock.patch.object(sys, "argv", argv), mock.patch("builtins.print"):
+                self.assertEqual(equiv_audit.main(), 0)
+            self.assertEqual((t / "s.txt").read_text(encoding="utf-8"), "")
 
 
 if __name__ == "__main__":
