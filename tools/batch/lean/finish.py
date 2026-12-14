@@ -776,7 +776,8 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
         ("one_definition --base", [py, t("one_definition"), "--base", b],
          summary_gate(r"^one definition --base: ", "RAISED")),
-        ("source_debt", [py, t("source_debt"), "--base", b], summary_gate(r"^REPORT source debt")),   # ADVISORY
+        ("source_debt", [py, t("source_debt"), "--base", b, "--enforce"],
+         summary_gate(r"^(PASS|FAIL) source debt", "FAIL source debt")),
         ("family_read", [py, t("family_read"), "check", "--base", b], summary_gate(r"^data/family_reads\.csv: ok")),
         ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
@@ -808,9 +809,9 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
     ]
 
 
-# Gates that report and never stop a batch: a failure is a warning under step 11 (the owner has not decided that
-# source debt blocks; docs/reference.md, "Source debt").
-ADVISORY = {"source_debt"}
+# Warnings a gate prints that never stop the batch: shown under step 11 (source debt's count of placeholder types
+# per new match, owner 2026-12-14, docs/reference.md, "Source debt").
+WARNINGS = {"source_debt": "WARNING source debt"}
 
 
 def step_gates(s: Step):
@@ -821,10 +822,10 @@ def step_gates(s: Step):
     def gate(name: str, cmd: list, judge) -> str:
         code, text = s.run(cmd, ok=None)
         found = judge(code, text)
-        if found and name in ADVISORY:
-            s.notes += [f"WARNING {name} (advisory, does not stop the batch): {x}" for x in found]
-        elif found:
+        if found:
             problems.append((name, found))
+        if name in WARNINGS:
+            s.notes += lines_with(text, WARNINGS[name])
         texts[name] = text
         return text
 
