@@ -310,6 +310,98 @@ class TestPolicy(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn(f"{A1}: a `restamp` record, but the row changed in verdict too", out)
 
+    def _rewrite(self, address: str, mode: str, **fields: str) -> None:
+        """equiv_test.py --restamp --write or --evidence-from --write on one row: the fields changed, the record of
+        that mode naming the row before as its prior."""
+        r = self.repo
+        table = vr.table_rows(r.table.read_text(encoding="utf-8"))
+        a = int(address, 16)
+        prior = dict(table[a])
+        table[a].update(fields)
+        equiv_test.write_table(table, r.table)
+        vr.sync(table, vr.record_for_rows({a: table[a]}, mode, {a: prior}), r.ledger)
+
+    def test_restamp_and_evidence_of_a_row_the_branch_judged(self):
+        # the branch judges A1 again (a changed row) and adds A3; main moves on and is merged in (its merge base is
+        # now main's tip, which has neither judged row); then a restamp of both, then evidence on top of a restamp
+        r = self.repo
+        r.write({**entry(A1, f"a3:{'1' * 32}", detail="tested; again"), "run": r.stamp()},
+                {**entry(A3, f"a3:{'3' * 32}"), "run": r.stamp()})
+        r.commit("judged")
+        git(r.root, "checkout", "-q", "main")
+        (r.root / "src" / "b.cpp").write_bytes(b"int g() { return 1; }\n")
+        r.commit("main moves on")
+        git(r.root, "checkout", "-q", "pr")
+        git(r.root, "merge", "-q", "main")
+        self._rewrite(A1, "restamp", digest=f"a3:{'7' * 32}")
+        self._rewrite(A3, "restamp", digest=f"a3:{'8' * 32}")
+        r.commit("restamped after the merge")
+        code, out = r.check()
+        self.assertEqual(code, 0, out)
+        self._rewrite(A3, "evidence", proof="symbolic", crosscheck="pass")
+        r.commit("evidence filled")
+        code, out = r.check()
+        self.assertEqual(code, 0, out)
+        # a restamp of a judged row that changed more than the digest
+        self._rewrite(A3, "restamp", digest=f"a3:{'9' * 32}", verdict="proved")
+        r.commit("a restamp that changed more")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A3}: a `restamp` record, but the row changed in verdict too", out)
+
+    def test_restamp_of_a_row_no_run_backs_fails(self):
+        # an earlier commit of the branch adds A3 by hand with a made-up `backfill` record that describes it; a
+        # restamp naming that row as its prior does not make it a judged row
+        r = self.repo
+        table = vr.table_rows(r.table.read_text(encoding="utf-8"))
+        a3 = int(A3, 16)
+        table[a3] = dict(zip(vr.TABLE_FIELDS, [A3, f"a3:{'3' * 32}", "proved", str(equiv_test.RULES), "by hand",
+                                               "symbolic", "pass"]))
+        equiv_test.write_table(table, r.table)
+        vr.sync(table, {a3: vr.record(table[a3], "backfill")}, r.ledger)
+        r.commit("by hand")
+        self._rewrite(A3, "restamp", digest=f"a3:{'8' * 32}")
+        r.commit("restamped")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A3}: a `restamp` record whose prior row, from earlier in this branch, no run backs", out)
+        # and a prior that no commit of the branch had
+        records = vr.read(r.ledger)
+        records[a3]["prior"] = "r1:" + "0" * 32
+        vr.write(records, r.ledger)
+        r.commit("a made-up prior")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A3}: a `restamp` record whose prior row is neither the merge base's nor one recorded", out)
+
+    def test_new_record_of_an_unchanged_row_is_checked_too(self):
+        # after the backfill: a `judge` record put in place of a row's `backfill` record must hold up as one for a
+        # changed row would; a real one passes, one naming a source blob that never was fails
+        r = self.repo
+        self._backfill()
+        a1 = int(A1, 16)
+        table = vr.table_rows(r.table.read_text(encoding="utf-8"))
+        records = vr.read(r.ledger)
+        records[a1] = vr.record(table[a1], "judge", r.stamp())
+        vr.write(records, r.ledger)
+        r.commit("judged the same")
+        code, out = r.check()
+        self.assertEqual(code, 0, out)
+        records[a1] = vr.record(table[a1], "judge", {**r.stamp(), "source_blob": "f" * 40})
+        vr.write(records, r.ledger)
+        r.commit("a made-up source")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A1}: its record's source (src/a.cpp at ffffffffffff) is no version of that file", out)
+        # and a record swapped for a `backfill` one
+        records[a1] = vr.record(table[a1], "backfill", {"id": "b" * 12, "tool": records[a1]["tool"],
+                                                        "at": "2026-12-14T09:00Z"})
+        vr.write(records, r.ledger)
+        r.commit("swapped for a backfill")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A1}: a `backfill` record in place of the merge base's record", out)
+
     def test_rows_taken_out_leave_records_over(self):
         r = self.repo
         self._backfill()

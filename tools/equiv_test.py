@@ -276,7 +276,8 @@ source's blob, the run), and the policy job refuses a row a pull request adds or
 (tools/verdict_runs.py check). A verdict carries its record's stamp from the process that judged it ("run" in --json
 and the .jsonl), so --write-from and --resume record the judging run; an entry with no stamp is written `unstamped`,
 which the policy job refuses. The record is written after the table, under the same lock, and changes nothing the
-table holds.
+table holds. --write-from takes the stamp as its file has it, so a --json file edited by hand gives a record the
+policy job accepts; that, like a record computed by hand, only the pull request's re-judge catches.
 
 The committed verdicts can be judged again (tools/equiv_audit.py, which also says when a fresh verdict counts as a
 disagreement): a pull request's rows it adds or changes, and a seventh of the table each night, each half switched
@@ -5447,6 +5448,9 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     for o in out:
         if int(o["address"] or "0", 16) in kept:
             proved = o["verdict"] == PROVED
+            # (the stamp is taken as the file has it: --write-from cannot tell a stamp this tool wrote from one
+            # edited into the --json file by hand, so an edited file gives a `judge` record the policy job accepts.
+            # Like a hand-computed record, only the pull request's re-judge catches that: tools/dread/verdict_runs.py)
             runs[int(o["address"], 16)] = o.get("run")
             table[int(o["address"], 16)] = {"address": o["address"], "digest": o["digest"], "verdict": o["verdict"],
                                              "rules": str(RULES), "detail": short(o["detail"]),

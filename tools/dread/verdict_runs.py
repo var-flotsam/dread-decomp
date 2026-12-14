@@ -35,13 +35,16 @@ changed against the merge base without a record new in the same change; a record
 `judge` record whose tool blob is not a version of tools/equiv_test.py reachable from HEAD, whose RULES is not the
 row's rules, or whose source blob is not one its path held at the merge base, at HEAD or in a commit between; a
 `restamp` that changed more than the digest, an `evidence` that changed more than the proof and crosscheck columns,
-or either whose prior is not the base row; a `backfill` or `unstamped` record for an added or changed row; and a
-record taken out while its row stays.
+or either whose prior is neither the base row nor a row an earlier commit of the branch recorded and a run backs
+(judged, or restamped or filled from such a row); a `backfill` or `unstamped` record for an added or changed row; a
+record new for a row the change did not touch that fails the same checks, or a `backfill` or `unstamped` record put
+in place of the base's record; and a record taken out while its row stays.
 
 What it does not do. The record is a commitment, not a signature: whoever reads this module can compute a record by
 hand, naming a real tool version and a real source. So it stops a row edited by hand on its own, a verdict copied to
 another function, a field changed after the run (a `tested` made `proved`, a detail shortened), and a row that names
-rules its tool did not have; it does not stop someone who forges the record too. That one the pull request's
+rules its tool did not have; it does not stop someone who forges the record too, nor a `run` stamp edited into the
+--json file that equiv_test.py --write-from then writes (it takes the stamp as the file has it). That one the pull request's
 re-judge still catches, as before. A record signed with a key that only the judging machine holds would close it
 (the design note of the pull request that added this module; a decision for the owner).
 
@@ -267,11 +270,83 @@ def changed_columns(old: dict, new: dict) -> set[str]:
     return {f for f in TABLE_FIELDS if (old.get(f) or "") != (new.get(f) or "")}
 
 
+CHAIN = 20   # how many `restamp` / `evidence` records back a branch may chain before its judged row
+
+
+def judge_problems(where: str, r: dict, row: dict, tool_rules, source_held) -> list[str]:
+    """What is wrong with a `judge` record of `row` (it describes the row: checked by the caller)."""
+    out = []
+    rules = tool_rules(r.get("tool") or "")
+    if rules is None:
+        out.append(f"{where}: its record names a tools/equiv_test.py ({r.get('tool')}) that is no version of it "
+                   "reachable from HEAD (judged with an uncommitted or unmerged tool: commit it, or judge again)")
+    elif str(rules) != row["rules"]:
+        out.append(f"{where}: the row says rules {row['rules']}, the tool its record names has RULES {rules}")
+    if not source_held(r.get("source") or "", r.get("source_blob") or ""):
+        out.append(f"{where}: its record's source ({r.get('source')} at {(r.get('source_blob') or '')[:12]}) is no "
+                   "version of that file at the merge base, at HEAD or in a commit between (judged on uncommitted "
+                   "text: commit it, or judge again)")
+    return out
+
+
+def derived_problems(where: str, address: int, r: dict, row: dict, base_row: dict | None, tool_rules, source_held,
+                     branch_row, depth: int = 0) -> list[str]:
+    """What is wrong with a `restamp` or `evidence` record of `row`: its prior must be the merge base's row, or a row
+    recorded earlier in this branch that a run backs (judged, or itself restamped or filled from a backed row), and
+    the row may differ from that prior only in the mode's columns."""
+    mode = r.get("mode")
+    allowed = RESTAMP_COLUMNS if mode == "restamp" else EVIDENCE_COLUMNS
+    out = []
+    prior = r.get("prior") or ""
+    before = None
+    if base_row is not None and prior == row_hash(base_row):
+        before = base_row
+    else:
+        found = branch_row(address, prior) if branch_row and ROW.match(prior) else None
+        if found is None:
+            out.append(f"{where}: a `{mode}` record whose prior row is neither the merge base's nor one recorded "
+                       "earlier in this branch")
+        else:
+            before, before_record = found
+            if depth >= CHAIN:
+                out.append(f"{where}: a `{mode}` record more than {CHAIN} rewrites from the row its branch judged")
+            else:
+                backing = backed_problems(where, address, before_record, before, base_row, tool_rules, source_held,
+                                          branch_row, depth + 1)
+                if backing:
+                    out.append(f"{where}: a `{mode}` record whose prior row, from earlier in this branch, no run "
+                               f"backs: {backing[0].removeprefix(where + ': ')}")
+                    before = None
+    if before is not None:
+        extra = sorted(changed_columns(before, row) - allowed)
+        if extra:
+            out.append(f"{where}: a `{mode}` record, but the row changed in {', '.join(extra)} too "
+                       f"(it may change only {', '.join(sorted(allowed))})")
+    if tool_rules(r.get("tool") or "") is None:
+        out.append(f"{where}: its record names a tools/equiv_test.py ({r.get('tool')}) that is no version of it "
+                   "reachable from HEAD")
+    return out
+
+
+def backed_problems(where: str, address: int, r: dict, row: dict, base_row: dict | None, tool_rules, source_held,
+                    branch_row, depth: int) -> list[str]:
+    """Whether a row recorded earlier in the branch is backed by a run: judged, or derived from a backed row."""
+    mode = r.get("mode")
+    if mode == "judge":
+        return judge_problems(where, r, row, tool_rules, source_held)
+    if mode in ("restamp", "evidence"):
+        return derived_problems(where, address, r, row, base_row, tool_rules, source_held, branch_row, depth)
+    return [f"{where}: its record there is `{mode}`"]
+
+
 def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_records: dict[int, dict],
-                 head_records: dict[int, dict], tool_rules, source_held) -> list[str]:
+                 head_records: dict[int, dict], tool_rules, source_held, branch_row=None) -> list[str]:
     """The policy rule for a change (merge base -> HEAD), as problems. `tool_rules(blob)` is the RULES number of a
     version of tools/equiv_test.py reachable from HEAD with that blob id, or None when the blob is no such version;
-    `source_held(path, blob)` says whether `path` held that blob at the merge base, at HEAD or in a commit between."""
+    `source_held(path, blob)` says whether `path` held that blob at the merge base, at HEAD or in a commit between;
+    `branch_row(address, row_hash)` is (row, its record) when a commit after the merge base (up to HEAD) had that
+    row at that address with a record describing it, else None (a `restamp` or `evidence` of a row the branch
+    judged earlier)."""
     out = []
     for a in sorted(head_table):
         row, base_row = head_table[a], base_table.get(a)
@@ -293,31 +368,9 @@ def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_
             continue
         mode = r.get("mode")
         if mode == "judge":
-            rules = tool_rules(r.get("tool") or "")
-            if rules is None:
-                out.append(f"{where}: its record names a tools/equiv_test.py ({r.get('tool')}) that is no version of "
-                           "it reachable from HEAD (judged with an uncommitted or unmerged tool: commit it, or judge "
-                           "again)")
-            elif str(rules) != row["rules"]:
-                out.append(f"{where}: the row says rules {row['rules']}, the tool its record names has RULES {rules}")
-            if not source_held(r.get("source") or "", r.get("source_blob") or ""):
-                out.append(f"{where}: its record's source ({r.get('source')} at {(r.get('source_blob') or '')[:12]}) "
-                           "is no version of that file at the merge base, at HEAD or in a commit between (judged on "
-                           "uncommitted text: commit it, or judge again)")
+            out += judge_problems(where, r, row, tool_rules, source_held)
         elif mode in ("restamp", "evidence"):
-            allowed = RESTAMP_COLUMNS if mode == "restamp" else EVIDENCE_COLUMNS
-            if base_row is None:
-                out.append(f"{where}: a `{mode}` record for a row the merge base does not have")
-            else:
-                extra = sorted(changed_columns(base_row, row) - allowed)
-                if extra:
-                    out.append(f"{where}: a `{mode}` record, but the row changed in {', '.join(extra)} too "
-                               f"(it may change only {', '.join(sorted(allowed))})")
-                if r.get("prior") != row_hash(base_row):
-                    out.append(f"{where}: a `{mode}` record whose prior row is not the merge base's")
-            if tool_rules(r.get("tool") or "") is None:
-                out.append(f"{where}: its record names a tools/equiv_test.py ({r.get('tool')}) that is no version of "
-                           "it reachable from HEAD")
+            out += derived_problems(where, a, r, row, base_row, tool_rules, source_held, branch_row)
         elif mode == "backfill":
             out.append(f"{where}: a row {what} with a `backfill` record: a backfill grandfathers only rows the merge "
                        "base already had, unchanged")
@@ -327,10 +380,29 @@ def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_
     for a, r in sorted(head_records.items()):
         if a < 0 or a not in head_table or head_table[a] != base_table.get(a) or r == base_records.get(a):
             continue
-        # a record new in this change for a row it did not change (a backfill, a run that judged the row the same)
-        if r.get("row") != row_hash(head_table[a]):
-            out.append(f"{head_table[a]['address']}: a record added or changed for a row that did not change, and it "
-                       "does not describe that row")
+        # a record new in this change for a row it did not change (a backfill, a run that judged the row the same):
+        # checked as a changed row's record is, so that no record is swapped for a weaker or a made-up one
+        row = head_table[a]
+        where = row["address"]
+        if r.get("row") != row_hash(row):
+            out.append(f"{where}: a record added or changed for a row that did not change, and it does not describe "
+                       "that row")
+            continue
+        mode = r.get("mode")
+        if mode == "judge":
+            out += judge_problems(where, r, row, tool_rules, source_held)
+        elif mode in ("restamp", "evidence"):
+            out += derived_problems(where, a, r, row, base_table.get(a), tool_rules, source_held, branch_row)
+        elif mode == "backfill":
+            if a in base_records:
+                out.append(f"{where}: a `backfill` record in place of the merge base's record: a backfill only "
+                           "fills a missing record")
+            elif tool_rules(r.get("tool") or "") is None:
+                out.append(f"{where}: its `backfill` record names a tools/equiv_test.py ({r.get('tool')}) that is "
+                           "no version of it reachable from HEAD")
+        elif a in base_records:   # unstamped
+            out.append(f"{where}: an `{mode}` record in place of the merge base's record of a row that did not "
+                       "change")
     for a, r in sorted(base_records.items()):
         if a >= 0 and a not in head_records and a in head_table and head_table[a] == base_table.get(a):
             out.append(f"{head_table[a]['address']}: its record was taken out while its row stays")

@@ -13,8 +13,10 @@ writes it beside every row it writes (--write, --write-from, --restamp --write, 
                     has a record new in it that describes it; a `judge` record names a version of tools/equiv_test.py
                     reachable from HEAD whose RULES is the row's rules, and a source blob its path held at the merge
                     base, at HEAD or in a commit between; a `restamp` changed only the digest and an `evidence` only
-                    the proof and crosscheck columns, each of the merge base's row; no `backfill` or `unstamped`
-                    record for a row it adds or changes; no record taken out while its row stays. Standard library and
+                    the proof and crosscheck columns, of the merge base's row or of a row an earlier commit of the
+                    branch judged (or restamped or filled from one); no `backfill` or `unstamped` record for a row
+                    it adds or changes; a record new for a row it did not change is checked the same way, and a
+                    `backfill` only fills a missing record; no record taken out while its row stays. Standard library and
                     git only: no game data. It needs the history from the merge base (the policy job fetches it all).
   backfill          the one-time grandfathering (the coordinator, on main, locally): a `backfill` record for every row
                     of data/equivalence.csv that has none, naming the tools/equiv_test.py of HEAD. It refuses when
@@ -81,6 +83,7 @@ class History:
         self._tools: set[str] | None = None
         self._rules: dict[str, int | None] = {}
         self._sources: dict[str, set[str]] = {}
+        self._branch: dict[tuple[int, str], tuple[dict, dict]] | None = None
 
     def tool_rules(self, blob: str) -> int | None:
         if not vr.BLOB.match(blob):
@@ -111,6 +114,20 @@ class History:
                     s.add(b)
             self._sources[p] = s
 
+    def branch_row(self, address: int, row: str) -> tuple[dict, dict] | None:
+        """(the row, its record) when a commit after the merge base, up to HEAD, had a row at `address` that hashes
+        to `row` and a record describing it: the earlier row a `restamp` or `evidence` record of the branch may
+        name as its prior. Read once, from each commit that changed the table or the ledger."""
+        if self._branch is None:
+            self._branch = {}
+            revs = git_ok(self.root, "rev-list", f"{self.mb}..{self.head}", "--", vr.TABLE_REL, vr.LEDGER_REL).split()
+            for rev in revs:
+                table = vr.table_rows(show(self.root, rev, vr.TABLE_REL))
+                for a, r in vr.parse(show(self.root, rev, vr.LEDGER_REL)).items():
+                    if a in table and r.get("row") == vr.row_hash(table[a]):
+                        self._branch.setdefault((a, r["row"]), (table[a], r))
+        return self._branch.get((address, row))
+
     def source_held(self, path: str, blob: str) -> bool:
         if not path.startswith("src/") or not vr.BLOB.match(blob):
             return False
@@ -135,7 +152,7 @@ def check(root: Path, base: str | None, strict: bool) -> int:
         history.preload_sources([r.get("source") or "" for r in head_records.values() if r.get("mode") == "judge"])
         problems += vr.check_change(vr.table_rows(show(root, mb, vr.TABLE_REL)), head_table,
                                     vr.parse(show(root, mb, vr.LEDGER_REL)), head_records,
-                                    history.tool_rules, history.source_held)
+                                    history.tool_rules, history.source_held, history.branch_row)
     for p in problems:
         print(f"verdict_runs: {p}")
     print(f"verdict_runs: {len(table)} rows, {len(table) - len(missing)} with a run record, {len(missing)} without"
