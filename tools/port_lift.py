@@ -875,6 +875,8 @@ class Oracle:
                 if v == "fail":
                     return "fail", f"{d} (with {scale}x the limits)", agreed, covered
                 if v == "skip" and d.startswith(pcode_emu.BOUND_ONLY):
+                    if self.bound_stops:   # (the mutation gate: as before #1170, in this phase too)
+                        return "inconclusive", d, 0, covered
                     bound = bound or d
                     continue
                 if v == "agree":

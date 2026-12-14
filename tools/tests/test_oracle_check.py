@@ -93,7 +93,7 @@ class BoundOnly(unittest.TestCase):
 
         def run_original(addr, seed, ovr, scale=1):
             self.retried.append(seed)
-            return tagged(retried)
+            return tagged(retried() if callable(retried) else retried)
         o.run_original = run_original
         o.machine = lambda *a, **k: types.SimpleNamespace(run=lambda start: None, events=[])
         lo = types.SimpleNamespace(functions={ADDR: (0x70C0000000, 16)}, unresolved={},
@@ -153,6 +153,21 @@ class BoundOnly(unittest.TestCase):
         self.assertEqual((v[0], v[2]), ("inconclusive", 0))
         self.assertTrue(v[1].startswith(f"{port_lift.pcode_emu.BOUND_ONLY}: call 1 "), v[1])
         self.assertEqual(self.check(["fail", "bound1"], stops=True)[0], "fail")
+
+    def test_the_mutation_gate_stops_at_a_bound_only_retry_too(self):
+        """bound_stops in the retry phase: no agreement ended, the cut-off inputs are taken again at RETRY_SCALE,
+        and the first meets a bound-only difference: the mutant is unjudged there, as before #1170, though a later
+        retry fails (without bound_stops that later `fail` is the verdict)."""
+        tags = ["cut", "cut"]
+        retried = iter(["bound4", "fail"])
+        v = self.check(tags, retried=lambda: next(retried), stops=True)
+        self.assertEqual((v[0], v[2]), ("inconclusive", 0))
+        self.assertTrue(v[1].startswith(f"{port_lift.pcode_emu.BOUND_ONLY}: call 4 "), v[1])
+        self.assertEqual(self.retried, [0])
+        retried = iter(["bound4", "fail"])
+        v = self.check(tags, retried=lambda: next(retried))
+        self.assertEqual(v[0], "fail")
+        self.assertEqual(self.retried, [0, 1])
 
     def test_a_bound_only_retry_leaves_it_inconclusive(self):
         v = self.check(["cut", "agree"], retried="bound7")
