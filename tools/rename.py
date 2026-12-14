@@ -977,8 +977,7 @@ def rename(address: int, new: str, reason: str, dry_run: bool, use_compiler: boo
 
 def tools_mentioning(ident: str) -> list[str]:
     """The tools whose text spells `ident`: one that looks a function up by name needs the address instead."""
-    out = subprocess.run(["git", "ls-files", *TOOL_DIRS], cwd=ROOT, capture_output=True, text=True,
-                         check=True).stdout.splitlines()
+    out = changed_paths.tracked(ROOT, TOOL_DIRS)   # unquoted: a non-ASCII name as itself, not git's quoted form
     return [p for p in out if p.endswith(".py") and word(ident).search((ROOT / p).read_text(encoding="utf-8"))]
 
 

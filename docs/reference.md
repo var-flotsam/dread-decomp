@@ -358,7 +358,8 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   their guards that fail the conditions above, except a static a matching function registers for destruction at
   exit whose registration verifies (`tools/dread/exit_registrations.py`, kind `registered`; "Decisions made",
   2026-12-10), vtables by class name, destructors referred to through the GOT,
-  other names that are not address-based), lookup tables outside the constant pool and other local data, wide
+  other names that are not address-based), lookup tables outside the constant pool that are not a function's
+  own switch value table verified as below, and other local data, wide
   strings, and conditional branches. So a callee
   declared under a made-up name is not verified. `__cxa_atexit` and `__dso_handle` resolve to main's own
   (`tools/dread/runtime_symbols.py`), and a member whose last name component is a function name unique in
@@ -383,9 +384,21 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   `inline-static` (an inline helper's static or guard), `own-table` (a jump table in the function's own read-only
   section), `own-static` (its own local static and guard); `template-call`, `inline-static-dtor` (a helper's
   static beside a destructor registration), `destructor` and `other` are not approved. The owner also approved a
-  function's own switch value lookup table on 2026-12-08, on three conditions, but such a table is a plain
-  `.rodata` section (`switch.table.*`) that the tool puts in `other` and refuses today; teaching it to recognise
-  and compare one is a follow-up. `tools/dread/reloc_ceiling.py`'s `classify` sorts each unchecked reference and
+  function's own switch value lookup table on 2026-12-08, on three conditions; such a table is a plain `.rodata`
+  range (`switch.table.*`), and since #1172 `check.py` verifies it instead of a raise allowing it (kind
+  `valuetable`, `asmdiff.value_table`): no symbol of our object covers it, it carries no relocation, only the
+  function's own section points into it, and the dispatch that reads it is decoded (a compare, an out-of-range
+  branch, an indexed load from the adrp + add's register, in straight-line code no branch lands in); the
+  original's bytes at the address its instructions encode, in its read-only data, equal ours over every entry the
+  compare allows (else a `RELOC ... valuetable` line); and nothing else of the original forms or holds an address
+  in it: every `adrp` to its page in another function is followed through that function's code until the page
+  register is overwritten (an address formed in the table, any other use of the page itself, the page as an
+  argument or live at an indirect jump all count; an address formed elsewhere on the page and live at an
+  indirect jump counts when an instruction of that function adds to it or accesses at an offset from it into the
+  table; code without an FDE is followed between the functions around it), and every `adr`, literal load and
+  relocated data cell is compared. A table that fails a condition the tool cannot settle (shared in our object
+  or the original, a dispatch it does not decode) stays unchecked in `other`, refused as before; `asmdiff.py -v`
+  and `check.py`'s `UNCHECKED` line say which condition (`not verified as a value table: ...`). `tools/dread/reloc_ceiling.py`'s `classify` sorts each unchecked reference and
   runs the per-site checks it can make mechanically (the static's or guard's address problem from
   `inline_statics.py`: shared, named global, not writable data, guard order, a guard without its static); a raise
   whose references are not all in approved classes that `--reloc-class` names, or that fails a check, prints

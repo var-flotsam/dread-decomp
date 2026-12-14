@@ -48,6 +48,7 @@ import baseline  # noqa: E402
 import buildcfg  # noqa: E402
 import decl_check  # noqa: E402
 import hostenv  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "build" / "objsame"
@@ -322,9 +323,9 @@ def git(*args: str, cwd: Path = ROOT) -> str:
 
 def changed_since(ref: str) -> list[str]:
     """Hand-written sources to rebuild for the edits since `ref`: changed ones and includers of changed headers."""
-    paths = set(git("diff", "--name-only", "--no-renames", ref, "--").split("\n"))
-    paths |= set(git("ls-files", "--others", "--exclude-standard").split("\n"))
-    return sorted(baseline.expand({p for p in paths if p and decl_check.hand_written(p)}))
+    # Unquoted (tools/changed_paths.py): git's text output quoted a non-ASCII name, which hand_written() refused.
+    paths = set(changed_paths.worktree_changes(ROOT, ref)) | set(changed_paths.untracked(ROOT))
+    return sorted(baseline.expand({p for p in paths if decl_check.hand_written(p)}))
 
 
 class Worktree:
