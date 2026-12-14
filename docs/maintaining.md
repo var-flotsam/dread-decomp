@@ -533,9 +533,10 @@ proved it (below), and a digest of the original's code for the function.
 
 **Two provers** (owner, 2026-12-13: #1233 folded in "as prover 2"). A row's `argument` says which one proved it, and
 every reader runs that one alone: the forms the first prover used (`value`, `bit`, `flags`, `contradiction`, joined
-by `+`, with `loop` when it summed up a loop and `callee` when a known callee's result decided it), or `ranges` for
-the second. The two are independent; re-running only the recorded one keeps each reader's work to one proof per row
-and its answer the one `add` saw. If the recorded prover stops proving a row the other
+by `+`, with `loop` when it summed up a loop, `spill` when it kept the frame across a call and `callee` when a known
+callee's result decided it), or `ranges` for the second. The two are independent; re-running only the recorded one
+keeps each reader's work to one proof per row and its answer the one `add` saw. If the recorded prover stops proving
+a row the other
 proves, `add` it again (a new row, so the verdicts resting on it are judged again).
 
 **The first proof** (`tools/dread/unflippable.py`, whose docstring has the rules and what they assume) follows every path
@@ -551,12 +552,15 @@ tries again with each extension, each pass adding to the one before it. First ea
 reaches a loop's header from outside it passes the loop as one step that gives everything the loop may write a new
 unknown (and forgets memory if the loop stores, calls or has a barrier), so a fact from before the loop that the loop
 leaves alone still holds after it. A loop that a block the entry does not reach (a landing pad) jumps into is not
-summed up: it may be entered there with any state. Then, where the function calls an address, with loops still summed
-up, what each such callee returns is used too: the second prover's analysis of the callee's own code in the original,
+summed up: it may be entered there with any state. Then, where the function's frame never escapes (no value made
+from `sp` is ever passed to a call or stored), the frame's stores are kept across calls too: a slot at or above `sp`
+at the call still holds what was stored there, so a value spilled before a call and loaded back after it is the
+value it was. Then, where the function calls an address, with loops summed up and spills kept as before, what each
+such callee returns is used too: the second prover's analysis of the callee's own code in the original,
 from its entry with any state, bounds x0 at each of its returns, and the union of those holds after the call. A callee
 with a way out that is not its own return (a tail call, a jump it cannot follow, falling off its end) gives nothing,
 and so does a call through a register. A proof's argument names `loop` only when a path through a loop's summary
-decided it and `callee` only when a callee's result decided a path; a proof an earlier pass gives is what it was, and
+decided it, `spill` only when a kept store decided a path and `callee` only when a callee's result decided a path; a proof an earlier pass gives is what it was, and
 a refusal gives every pass's reason. The emulator does not run callees: it makes their results up. For a function with
 a row that names `callee`, the made-up x0 of a call to such a callee is drawn from inside what its code can return
 (`equiv_test.callee_bounds`, `pcode_emu.Machine.callee_results`), in the original's runs and the lift's alike, so the
