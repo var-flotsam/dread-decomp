@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tu_map  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -122,8 +123,8 @@ def apply(sources: dict[Path, Path]) -> None:
     # Old paths named in text elsewhere (comments, docs; the journal is history).
     renames = {p.relative_to(ROOT).as_posix(): q.relative_to(ROOT).as_posix() for p, q in sources.items()}
     pattern = re.compile("|".join(re.escape(a) for a in sorted(renames, key=len, reverse=True)))
-    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-    for rel in tracked:
+    # Unquoted (tools/changed_paths.py): git's text output quoted a non-ASCII name, and `.split()` cut one at a space.
+    for rel in changed_paths.tracked(ROOT):
         f = ROOT / rel
         if rel == "docs/JOURNAL.md" or f.suffix not in (".md", ".py", ".h", ".cpp", ".txt") or not f.is_file():
             continue

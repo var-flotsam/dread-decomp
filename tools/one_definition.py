@@ -112,6 +112,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import port_sweep  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = "x86_64-linux-gnu"
@@ -1128,10 +1129,11 @@ def _git(*args: str) -> subprocess.CompletedProcess:
 def known_at(ref: str) -> str | None:
     """The known list's text at a git revision; None when the revision does not have the file. Any other git
     failure stops the run."""
-    listed = _git("ls-tree", "--name-only", ref, "--", KNOWN_REL)
-    if listed.returncode != 0:
-        raise SystemExit(f"one definition --base: git ls-tree {ref} failed: {listed.stderr.strip()}")
-    if not listed.stdout.strip():
+    try:   # listed unquoted (tools/changed_paths.py), as every other file list is
+        listed = changed_paths.files(ROOT, ref, (KNOWN_REL,))
+    except RuntimeError as e:
+        raise SystemExit(f"one definition --base: git ls-tree {ref} failed: {e}")
+    if KNOWN_REL not in listed:
         return None
     r = _git("show", f"{ref}:{KNOWN_REL}")
     if r.returncode != 0:

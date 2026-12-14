@@ -45,9 +45,10 @@ The classes (classify; their approval is data/reloc_classes.csv's):
   own-table           a reference into the function's own read-only section (.rodata.<function>): a switch's jump
                       table check.py does not decode. check.py cannot compare it with the original's, so a raise is
                       refused unless the coordinator gives what was compared (--own-table-compared), which the
-                      reason records. A switch value lookup table is a plain .rodata section (`switch.table.*`), not
-                      the function's own, and falls in `other` today: the owner approved it (2026-12-08, on three
-                      conditions) but the tool refuses it until it can recognise and compare one (a follow-up).
+                      reason records. A switch value lookup table is a plain .rodata range (`switch.table.*`), not
+                      the function's own section: the owner approved it (2026-12-08, on three conditions), and
+                      check.py verifies those (asmdiff.value_table, kind `valuetable`, #1172); one it cannot
+                      verify (shared, or a dispatch it does not decode) falls in `other` and is refused.
   template-call       a call to a template instance that resolves to no address and that check.py could not verify
                       (its instance_definitions: the instance is not a matched function of the tree). Not approved
                       (owner, 2026-12-11): check.py verifies such calls instead of a raise allowing them.
@@ -86,14 +87,15 @@ REFUSED_OWN = ("shared address", "named global", "not writable data")
 # Classes whose conditions check.py cannot check: a raise allowing one needs the coordinator's evidence that they
 # hold (check.py --own-table-compared), recorded in the reason. own-table: the function's own read-only section, a
 # jump table whose targets were compared with the original's (switch value lookup tables are plain .rodata
-# `switch.table.*` sections, which classify puts in `other` today: the tool does not recognise them yet).
+# `switch.table.*` ranges, which check.py verifies itself since #1172; one it cannot verify is in `other`).
 COMPARED = {OWN_TABLE: "own-table compared"}
 MANUAL_CONDITIONS = {OWN_TABLE: "the coordinator compares the table with the original's: for a jump table, every "
                                 "entry's target is the original's (by address) and the table is the function's own; "
                                 "for a switch value lookup table (owner, 2026-12-08), it is the compiler's private "
                                 "table for that function, the original's bytes at the address the function encodes "
                                 "equal ours over the whole table, and no other function of the original reaches it "
-                                "(the tool puts such a table in `other` today and refuses it); then raise with "
+                                "(check.py verifies such a table itself, kind valuetable; one it cannot verify is in "
+                                "`other` and refused); then raise with "
                                 "--own-table-compared \"<what was compared>\""}
 
 
