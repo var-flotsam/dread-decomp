@@ -15,8 +15,12 @@
 #    says the original program leaves it unset (`tools/fakematch.py --unset --strict`; CLAUDE.md,
 #    "No unset values"). The project compiler's own warnings, syntax only, the whole tree.
 #    A second job runs them on Windows, without the compiler (those tests skip there).
-#  - drafts: which drafts/ a pull request stops building, in the job summary (`tools/drafts.py
-#    build-check --base`, the project compiler, syntax only). A report, never a failure.
+#  - drafts: how many drafts/ do not build, in the job summary (`tools/drafts.py build-check`, the project
+#    compiler, syntax only). A report, never a failure.
+#
+# Per pull request (2026-12-14, the CI cuts): the port sweep, the unset reads of the sources it changes, and the
+# tool tests when it changes a path they read. On a push to main, the nightly run and a manual run: all of the
+# above on the whole tree, with one definition and the drafts report.
 #
 # A pull request that changes only documentation (every changed path under docs/, CLAUDE.md, or a .md
 # under port/) skips the compile job; a required check counts the skipped job as passing. The tool tests run on a
@@ -123,6 +127,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
           submodules: true
+          fetch-depth: 2   # the merge commit and its parents: the unset-reads step diffs against HEAD^1
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5 (v5.6.0)
         with:
           python-version: "3.12"
@@ -150,22 +155,25 @@ jobs:
         env:
           DREAD_ROLES_SWEEP: ${{ github.event_name != 'pull_request' && 'all' || '' }}
         run: python -m unittest discover -s tools/tests -t . -v
+      # On a pull request, the hand-written sources under src/ it adds or changes (against HEAD^1, the base side of
+      # the merge commit the checkout holds: fetch-depth 2 above); on a push, the nightly run and a manual run, the
+      # whole tree (2026-12-14, the CI cuts: 217 whole-tree runs, 0 failures, 2.8 minutes each).
       - name: No unset reads (tools/fakematch.py --unset --strict)
-        run: python tools/fakematch.py --unset --strict
-      # Drafts (drafts/) are built by nothing else, so a header move or rename breaks them silently. A report,
-      # not a gate: on a pull request, the drafts that build at the base and not in the merge, with each one's
-      # first error, in the job summary; on a push, how many drafts do not build. The tool exits 0 whatever
-      # it finds and fails only when it cannot run.
-      - name: Drafts this pull request breaks (tools/drafts.py build-check, a report)
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          EVENT: ${{ github.event_name }}
         run: |
-          if [ -n "$BASE" ]; then
-            git fetch --no-tags --depth=1 origin "$BASE"
-            python tools/drafts.py build-check --base "$BASE" --jobs 4 --summary "$GITHUB_STEP_SUMMARY"
+          if [ "$EVENT" = pull_request ]; then
+            python tools/fakematch.py --unset --strict --base HEAD^1
           else
-            python tools/drafts.py build-check --jobs 4 --summary "$GITHUB_STEP_SUMMARY"
+            python tools/fakematch.py --unset --strict
           fi
+      # Drafts (drafts/) are built by nothing else, so a header move or rename breaks them silently. A report,
+      # not a gate: how many drafts do not build, in the job summary. On a push, the nightly run and a manual run only
+      # (the CI cuts: a report that never fails). The tool exits 0 whatever it finds and fails only when it cannot
+      # run; `drafts.py build-check --base <ref>` lists the drafts a branch stops building, run by hand.
+      - name: Drafts that do not build (tools/drafts.py build-check, a report)
+        if: github.event_name != 'pull_request'
+        run: python tools/drafts.py build-check --jobs 4 --summary "$GITHUB_STEP_SUMMARY"
       - name: Matching build (tools/check.py --compile-only)
         if: >-
           vars.SELF_HOSTED_CHECK != 'true' ||
@@ -221,21 +229,30 @@ jobs:
       # the finding exactly; port/sample_duplicates.txt's files are left out, as the port leaves them out
       # (tools/one_definition.py). Its own compiler cache (the IR step; ccache passes the IR-to-object step through),
       # in a directory and a cache entry of its own, so the -O0 output never evicts the port sweep's -O2 objects.
-      # First the known list against the pull request's base: it only shrinks (no row added, no count raised, no unit
-      # added to a row).
-      - name: One definition's known list against the base (tools/one_definition.py --base)
-        if: github.event_name == 'pull_request'
+      # First the known list against the commit before the push: it only shrinks (no row added, no count raised, no
+      # unit added to a row).
+      # Both steps run on a push to main, the nightly run and a manual run only (2026-12-14, the CI cuts: 204 and 169
+      # runs on pull requests, 0 failures; the second whole-tree x86-64 compile, 2.2 minutes). A pull request compiles
+      # every source for x86-64 once, in the port sweep above. A failure on main opens or updates the issue "CI
+      # failure on main" (nightly.yml); fix forward.
+      - name: One definition's known list against the commit before the push (tools/one_definition.py --base)
+        if: github.event_name == 'push'
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE"
-          python tools/one_definition.py --base "$BASE"
+          if git fetch --no-tags --depth=1 origin "$BEFORE" 2>/dev/null; then
+            python tools/one_definition.py --base "$BEFORE"
+          else
+            echo "the push's old commit ($BEFORE) cannot be fetched: the known list is checked by the full run below only"
+          fi
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (v4.3.0)
+        if: github.event_name != 'pull_request'
         with:
           path: ~/.cache/ccache-o0
           key: ccache-o0-${{ github.sha }}
           restore-keys: ccache-o0-
       - name: One definition (tools/one_definition.py)
+        if: github.event_name != 'pull_request'
         run: |
           export CCACHE_DIR="$HOME/.cache/ccache-o0" CCACHE_MAXSIZE=500M   # the IR of every source: about 70 MB compressed
           ccache --zero-stats >/dev/null

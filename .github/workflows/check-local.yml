@@ -178,6 +178,11 @@ env:
   # and this file only as the base branch changed them (tools/equiv_audit.py, older_head_clean()). One line, as above.
   EQUIV_TOOLS: >-
     ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable|branch_ranges|limited|winjob)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
+  # Changed paths that run the unflippable-branches check on a pull request (2026-12-14, the CI cuts: 74 runs, 0
+  # failures): its table, the verdicts that rest on it, the tool and what it loads. A push follows its range like the
+  # two optional steps above; the nightly and manual runs always run it. One line, as above.
+  UNFLIPPABLE_PATHS: >-
+    ^tools/(unflippable|asmdiff)\.py$|^tools/dread/|^tools/recon/image\.py$|^data/(unflippable_branches|equivalence)\.csv$|^\.github/workflows/check-local\.yml$
   FNLIST_PATHS: >-
     ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/(__init__|functions|library|names|paths)\.py$|^data/(library_symbols|function_list_changes|names|tu_map)\.csv$|^\.github/workflows/check-local\.yml$
 
@@ -194,6 +199,7 @@ jobs:
       decomp: ${{ steps.decide.outputs.decomp }}
       abi: ${{ steps.diff.outputs.abi }}
       fnlist: ${{ steps.diff.outputs.fnlist }}
+      unflippable: ${{ steps.diff.outputs.unflippable }}
       inputs: ${{ steps.inputs.outputs.hash }}
       equiv_rows: ${{ steps.equiv.outputs.rows }}
       equiv_formats: ${{ steps.equiv.outputs.formats }}
@@ -221,6 +227,7 @@ jobs:
             echo "paths=true" >> "$GITHUB_OUTPUT"
             echo "abi=true" >> "$GITHUB_OUTPUT"
             echo "fnlist=true" >> "$GITHUB_OUTPUT"
+            echo "unflippable=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # tools/changed_paths.py: NUL-separated, never quoted (a non-ASCII path is itself), no rename detection (a
@@ -241,6 +248,7 @@ jobs:
             echo "paths=true" >> "$GITHUB_OUTPUT"
             echo "abi=true" >> "$GITHUB_OUTPUT"
             echo "fnlist=true" >> "$GITHUB_OUTPUT"
+            echo "unflippable=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "$count files changed; the ones the check depends on:"
@@ -266,6 +274,13 @@ jobs:
           else
             echo "(none: the list is checked against the dump only, not regenerated)"
             echo "fnlist=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "the ones the unflippable-branches check depends on:"
+          if match "$UNFLIPPABLE_PATHS"; then
+            echo "unflippable=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "(none: that step is skipped)"
+            echo "unflippable=false" >> "$GITHUB_OUTPUT"
           fi
       # The claim rows (proved, tested, behaves) of data/equivalence.csv the pull request adds or changes, against
       # the merge base as the diff above, uncapped (the check job fails past the cap: tools/equiv_audit.py pr-rows);
@@ -501,8 +516,10 @@ jobs:
       # branch at a time, each with a proof): every row's digest is the original's code and its proof holds again on
       # it, and every verdict of data/equivalence.csv that notes it rests on rows still rests on exactly those
       # (tools/unflippable.py --check). Needs the dump, so here and not in the policy job; seconds. Prints addresses
-      # and counts only.
+      # and counts only. Only when a pull request or push changes UNFLIPPABLE_PATHS, and on every nightly and manual
+      # run (2026-12-14, the CI cuts).
       - name: Unflippable branches (tools/unflippable.py --check)
+        if: needs.changes.result != 'success' || needs.changes.outputs.unflippable == 'true'
         shell: powershell
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
