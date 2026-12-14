@@ -111,7 +111,7 @@ static inline bool IsPlayerCloaked() {
     if (!player || !player->abilities)
         return false;
     UnkCloakAbility_l911ac0* ability = reinterpret_cast<UnkCloakAbility_l911ac0*>(
-        fn_71003012f8(player->abilities, reinterpret_cast<u64>(&fn_7100323590())));
+        fn_71003012f8(player->abilities, fn_7100323590()));
     if (!ability || !fn_710009d50c(ability->GetClass(), fn_7100320270()))
         return false;
     return ability->GetState() == 6;

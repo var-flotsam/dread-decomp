@@ -14,6 +14,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU56.h"
@@ -134,10 +135,8 @@ bool fn_7100256268(UnkActorDefFile_ovb0118* self, base::global::CRntFile* file) 
     return true;
 }
 
-struct UnkSpawnDefRef_b52;
-
-// What fn_71011938bc returns, as this unit holds it: the resource is released when nothing else
-// holds it (its count is not touched here).
+// What fn_71011938bc returns (game/UnkSpawnDefRef_b52.h), as this unit releases it: the resource is
+// released when nothing else holds it, and its count is not dropped here.
 struct UnkActorDefRef_ovb0118 {
     base::core::CAsset* ptr;
     ~UnkActorDefRef_ovb0118() {

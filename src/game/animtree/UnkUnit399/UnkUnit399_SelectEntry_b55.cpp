@@ -63,7 +63,7 @@ void fn_71002dfa18(UnkAnimNode399* self, UnkEntry399* entry);
 void fn_71002d51d8(UnkAnimNode399* self, const u64& key) {
     UnkEntry399** it = self->Find(key);
     fn_71002dfa18(self, it == self->values + self->count ? nullptr : *it);
-    fn_71002dfaf0(reinterpret_cast<UnkLayerNode*>(self), false, 1.0f, false);
+    fn_71002dfaf0(reinterpret_cast<UnkLayerNode*>(self), 0, 1.0f, false);
     UnkListener399* listener = self->owner->Listener();
     void* object = (*self)[key]->field_0x28;
     if (object != nullptr) {

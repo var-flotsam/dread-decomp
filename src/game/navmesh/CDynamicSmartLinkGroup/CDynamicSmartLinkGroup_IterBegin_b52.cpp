@@ -8,6 +8,7 @@
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "types.h"
 
 // A counted reference released by its destructor.
@@ -31,27 +32,19 @@ struct UnkSmartLinkIterArray_b52 {
     u32 count;
 };
 
-// Re-points an iterator's cached value at (index, element); signature as
-// src/base/animation/CBlendSpaceResource/UnkVariantHolderSet_b42.cpp defines it.
-template <u32 Skip>
-struct UnkVariantHolder_b42a1;
-struct UnkStruct_0x10;
-// fn_7100266c44 (signature as src/flag_id/fn_7100266c04.cpp declares it; its second argument is unused).
-void UnkIterUpdate_b52(void* self) asm("_Z13fn_7100266c44P14UnkStruct_0x10PKS_");
-
 struct UnkSmartLinkIter_b52 {
     u32 index;
     UnkSmartLinkIterEntry_b52* element;
     base::UnkIterValue<UnkSmartLinkIterEntry_b52, u32> current;
 
     UnkSmartLinkIter_b52(u32 index, UnkSmartLinkIterEntry_b52* element) : index(index), element(element) {
-        UnkIterUpdate_b52(this);
+        fn_7100266c44(this);
     }
     UnkSmartLinkIter_b52& operator=(const UnkSmartLinkIter_b52& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;
-            UnkIterUpdate_b52(this);
+            fn_7100266c44(this);
         }
         return *this;
     }

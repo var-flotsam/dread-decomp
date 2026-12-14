@@ -194,5 +194,28 @@ class Disassembly(unittest.TestCase):
         self.assertEqual(gc.got_list(orig, insns), [0x7100000500, None])
 
 
+class CalleeResults(unittest.TestCase):
+    """A clone declares its callee with the result the hand-written definition has (one linker name, one type;
+    tools/one_definition.py, issue #1169)."""
+
+    def test_declaration_takes_the_definitions_result(self):
+        text = "void fn_7100000100(void*, const void*);\nvoid fn_7100000200(char*, void*);\n" \
+               "    static void f(char* s, void* v) { fn_7100000200(s, v); }"
+        out = gc.with_callee_results(text, {0x7100000100: "void*", 0x7100000200: "bool"})
+        self.assertIn("void* fn_7100000100(void*, const void*);", out)
+        self.assertIn("bool fn_7100000200(char*, void*);", out)
+        self.assertIn("{ fn_7100000200(s, v); }", out)  # a call is not a declaration
+        self.assertEqual(gc.with_callee_results(text, {}), text)
+
+    def test_result_pattern(self):
+        def ret(line):
+            m = gc.RESULT_DECL_RE.match(gc.ATTRIBUTE_RE.sub("", line))
+            return m and " ".join(m.group("ret").split())
+        self.assertEqual(ret("UnkReflFunctionData* fn_71000dded4(char* array, void* it) {"), "UnkReflFunctionData*")
+        self.assertEqual(ret("bool fn_7100840064(char* a, const void* b);"), "bool")
+        self.assertEqual(ret("__attribute__((flatten)) void* fn_71000e24b0(void* dst, const void* src) {"), "void*")
+        self.assertIsNone(ret("    fn_7100840064(a, b);"))
+
+
 if __name__ == "__main__":
     unittest.main()

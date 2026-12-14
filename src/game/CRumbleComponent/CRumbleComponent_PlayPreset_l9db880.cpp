@@ -112,8 +112,5 @@ UnkHandle fn_71009db880(CRumbleComponent* self, void* a, void* b, u32 index) {
                           preset->flag_a, preset->flag_b, false);
         return reinterpret_cast<const UnkHandle&>(handle);
     }
-    // fn_71009dacbc is given a third flag it does not read (src/game/CRumbleComponent.cpp).
-    using PlayFn = UnkHandle (*)(CRumbleComponent*, const UnkRumbleParams*, bool, bool, bool);
-    return reinterpret_cast<PlayFn>(&fn_71009dacbc)(self, reinterpret_cast<const UnkRumbleParams*>(&desc),
-                                                   preset->flag_a, preset->flag_b, false);
+    return fn_71009dacbc(self, reinterpret_cast<const UnkRumbleParams*>(&desc), preset->flag_a, preset->flag_b, false);
 }

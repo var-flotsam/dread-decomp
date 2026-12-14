@@ -7,10 +7,7 @@
 struct UnkPolygonHit;
 
 // The query a polygon collection shape (type 0x10) runs for a shape placed in its frame: the
-// translation to report the points at, the collection's data and the sink. Same type as in
-// src/game_hi/fn_7100d56604.cpp (vtable at 0x7101aa8870).
-// The query a polygon collection shape runs (same type as in src/game/UnkCollisionContacts.cpp and
-// src/game_hi/fn_7100d56604.cpp, vtable at 0x7101aa8870).
+// translation to report the points at, the collection's data and the sink (vtable at 0x7101aa8870).
 struct UnkLocalQuery {
     virtual void vf_0x0();
     virtual void vf_0x8();

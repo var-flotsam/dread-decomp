@@ -14,6 +14,7 @@ from pathlib import Path
 
 import fetch_sources
 import fetch_toolchains
+from dread.paths import worktree_scratch  # noqa: F401  (the generators' trial-compile folder, per checkout)
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPILER = "9.0.1"

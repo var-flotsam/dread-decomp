@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/UnkResType.h"
 #include "reflected/CCharClassSetRelativeCameraAnimationWithDirectionEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -17,7 +18,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassSetRelativeCameraAnimationWithDirectionEvent
-extern CStrId* g_unk_716e454178[];
+extern const UnkResType g_unk_716e454178;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_AddAttributes(CClass* cls) {
@@ -25,10 +26,10 @@ void CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_AddAttributes(
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Camera", true));
 }
 void CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPathLookingRight", offsetof(CCharClassSetRelativeCameraAnimationWithDirectionEvent, sAnimationPathLookingRight), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_716e454178[6])));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPathLookingLeft", offsetof(CCharClassSetRelativeCameraAnimationWithDirectionEvent, sAnimationPathLookingLeft), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_716e454178[6])));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPathLookingUp", offsetof(CCharClassSetRelativeCameraAnimationWithDirectionEvent, sAnimationPathLookingUp), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_716e454178[6])));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPathLookingDown", offsetof(CCharClassSetRelativeCameraAnimationWithDirectionEvent, sAnimationPathLookingDown), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_716e454178[6])));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPathLookingRight", offsetof(CCharClassSetRelativeCameraAnimationWithDirectionEvent, sAnimationPathLookingRight), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(g_unk_716e454178.extensions[0])));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPathLookingLeft", offsetof(CCharClassSetRelativeCameraAnimationWithDirectionEvent, sAnimationPathLookingLeft), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(g_unk_716e454178.extensions[0])));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPathLookingUp", offsetof(CCharClassSetRelativeCameraAnimationWithDirectionEvent, sAnimationPathLookingUp), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(g_unk_716e454178.extensions[0])));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPathLookingDown", offsetof(CCharClassSetRelativeCameraAnimationWithDirectionEvent, sAnimationPathLookingDown), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(g_unk_716e454178.extensions[0])));
 }
 bool CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_Hash() { return -1; }

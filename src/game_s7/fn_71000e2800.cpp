@@ -519,7 +519,7 @@ void fn_71000ba884(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d61268[];
 void AssignRntStringVectorFromCString();
 extern TypeConverter g_unk_7101d61270;
-void fn_71000e24b0(void* dst, const void* src);
+void* fn_71000e24b0(void* dst, const void* src);  // Returns dst.
 extern TypeConverter g_unk_7101d61290;
 void AssignRntStringVectorFromHeldString();
 extern TypeConverter g_unk_7101d612b0;
@@ -1033,6 +1033,6 @@ void fn_71000e2800() {
     __cxa_atexit(fn_7100096604, g_unk_7101d61130, g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d61268, g_unk_7101d61130);
     InitConversion(&g_unk_7101d61270, TypeOf<base::reflection::ValueType<const char*>>, reinterpret_cast<UnkEnumType*>(g_unk_7101d61130), reinterpret_cast<base::reflection::TypeConverter::Function>(&AssignRntStringVectorFromCString));
-    InitConversion(&g_unk_7101d61290, TypeOf<base::reflection::ValueType<base::global::CRntString>>, reinterpret_cast<UnkEnumType*>(g_unk_7101d61130), fn_71000e24b0);
+    InitConversion(&g_unk_7101d61290, TypeOf<base::reflection::ValueType<base::global::CRntString>>, reinterpret_cast<UnkEnumType*>(g_unk_7101d61130), reinterpret_cast<base::reflection::TypeConverter::Function>(&fn_71000e24b0));
     InitConversion(&g_unk_7101d612b0, TypeOf<base::reflection::ValueType<base::global::CStrId>>, reinterpret_cast<UnkEnumType*>(g_unk_7101d61130), reinterpret_cast<base::reflection::TypeConverter::Function>(&AssignRntStringVectorFromHeldString));
 }

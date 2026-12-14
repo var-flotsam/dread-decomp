@@ -100,7 +100,7 @@ bool fn_710083f7b0(UnkSamusGunComponent_b50* gun) {
     bool charged = false;
     if (UnkAbilitySet* abilities = static_cast<UnkAbilitySet*>(fn_7100df5440(g_unk_7101d47310))) {
         UnkGunAbility_l83f7b0* ability = reinterpret_cast<UnkGunAbility_l83f7b0*>(
-            fn_71003012f8(abilities, reinterpret_cast<u64>(&GameManagerIdTable().field_0xf18)));
+            fn_71003012f8(abilities, GameManagerIdTable().field_0xf18));
         if (ability) {
             s32 state = ability->state;
             if (state == 7)

@@ -6,7 +6,7 @@
 #include "types.h"
 
 // The vector scaled to unit length (kept finite for a zero vector).
-inline base::math::Vector3 Normalized(const base::math::Vector3& v) {
+static inline base::math::Vector3 Normalized(const base::math::Vector3& v) {
     f32 inv = 1.0f / (sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
     return base::math::Vector3(v.x * inv, v.y * inv, inv * v.z);
 }

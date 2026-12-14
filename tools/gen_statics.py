@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
 import buildcfg  # noqa: E402
 import refl_attrs  # noqa: E402
+from dread.paths import worktree_scratch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "reflection_statics"
@@ -637,7 +638,7 @@ def own_statics(orig: asmdiff.Original, addrs: set[int]) -> tuple[list[tuple[str
         gl.load_facts(orig, orig.version)  # (pass-through, as gen_lift: calls name what their callees read)
     cands = own_candidates(gl, orig, addrs)
     reloc_bad: set[int] = set()  # byte-identical lifts naming the wrong target (gen_lift's strict diff)
-    chosen, _, _ = gl.lift_rounds(orig, cands, ROOT / "build" / "gen_statics" / "own", reloc_bad=reloc_bad)
+    chosen, _, _ = gl.lift_rounds(orig, cands, worktree_scratch("gen_statics") / "own", reloc_bad=reloc_bad)
     if reloc_bad - set(chosen):
         print(f"own statics: {len(reloc_bad - set(chosen))} byte-identical lift(s) rejected for a wrong "
               "relocation target: " + " ".join(f"{a:x}" for a in sorted(reloc_bad - set(chosen))))
@@ -697,7 +698,7 @@ def main() -> int:
             if kind == "registry_map" and f["guard"] in registries:
                 uses[a] = registries[f["guard"]]
 
-    work = ROOT / "build" / "gen_statics"
+    work = worktree_scratch("gen_statics")
     work.mkdir(parents=True, exist_ok=True)
     src, obj = work / "candidates.cpp", work / "candidates.o"
     src.write_text("\n".join(PRELUDE + sorted(decls) + layout(sorted(blocks), blocks, uses)) + "\n",

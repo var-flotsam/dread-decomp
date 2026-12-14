@@ -11,10 +11,8 @@
 #include "game/UnkTU327.h"
 #include "types.h"
 
-// Declared as in src/game/media/UnkMovieUnit327/UnkMovieUnit327_b50.cpp; here it gets the collector's
-// list in x0 and the stream in x1, so it is called through a cast.
-struct UnkMovieEmpty_b50;
-struct UnkMovieEventOwner_b50;
+// fn_7100222f14 (game/UnkTU327.h) does not read its first argument, which the movie worker leaves unset;
+// this caller sets it to the collector's list and passes the stream in x1, so it calls through a cast.
 
 // Declared with this item type in src/base/UnkUnit322/UnkUnit322_Dispatch.cpp.
 struct UnkItem322;

@@ -68,6 +68,10 @@ ATEXIT = 0x7100000250          # __cxa_atexit
 ID_TABLE_CTOR = 0x7100031894
 ID_TABLE_INCLUDE = '#include "game/UnkGameManagerIdTable.h"'
 ID_TABLE_HEADER = Path(__file__).resolve().parent.parent / "include" / "game" / "UnkGameManagerIdTable.h"
+# A default value read from a resource type's file extensions (UnkResType::extensions, at this offset): written
+# as the type's member, with base/UnkResType.h included (gen_reflection.with_final_includes).
+RES_TYPE_EXTENSIONS = 0x30
+RES_TYPE_INCLUDE = '#include "base/UnkResType.h"'
 _id_table_members: set[int] | None = None
 
 
@@ -405,6 +409,9 @@ def value_expr(type_name: str, vals: list[tuple]) -> str | None:
     if type_name == "base::global::CName" and kind == "imm" and width == 8:
         return f"base::global::CName(base::global::PrecomputedHash{{}}, {payload:#x}u)"
     if type_name == "base::global::CStrId" and kind == "gfield" and width == 8:
+        if payload[1] == RES_TYPE_EXTENSIONS:
+            # A resource type's first file extension (base/UnkResType.h).
+            return f"CStrId(g_unk_{payload[0]:x}.extensions[0])"
         # A CStrId that a global object points to (its pointer array, indexed by offset).
         return f"CStrId(*g_unk_{payload[0]:x}[{payload[1] // 8}])"
     if type_name == "bool" and kind == "imm" and width == 1 and payload in (0, 1):
@@ -578,7 +585,9 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
         else:
             type_name = VALUE_TYPES.get(evs[j].target)
             expr = value_expr(type_name, vals) if type_name else None
-            if expr and "[" in expr:
+            if expr and ".extensions[0]" in expr:
+                decls.extend([f"extern const UnkResType g_unk_{v[1][0]:x};" for v in vals if v[0] == "gfield"])
+            elif expr and "[" in expr:
                 decls.extend([f"extern CStrId* g_unk_{v[1][0]:x}[];" for v in vals if v[0] == "gfield"])
             elif expr and expr.startswith("CStrId(g_unk_") and vals[0][1] != GLOBAL_CSTRID:
                 decls.append(f"extern CStrId g_unk_{vals[0][1]:x};")
@@ -1101,7 +1110,7 @@ def _compile(version: str, candidates: dict[int, tuple[list[str], str]], workdir
     # game manager's id table, whose slots default values copy: the generator includes each only in the files
     # that use it (gen_reflection.with_final_includes).
     text = PRELUDE + ['#include "base/tunable/CTunableManager.h"', '#include "base/global/StrIdInline.h"',
-                      ID_TABLE_INCLUDE] + decls \
+                      ID_TABLE_INCLUDE, RES_TYPE_INCLUDE] + decls \
         + [s for _, s in candidates.values()]
     src.write_text("\n".join(text) + "\n", encoding="utf-8")
     r = subprocess.run(buildcfg.cxx_command(src, obj), capture_output=True, text=True)

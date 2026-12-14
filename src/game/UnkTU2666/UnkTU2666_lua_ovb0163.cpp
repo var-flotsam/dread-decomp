@@ -23,6 +23,7 @@
 #include "game/UnkPackRefTarget_b0163.h"
 #include "game/UnkPackRef_b0163.h"
 #include "game/UnkSlomoSettings.h"
+#include "game/UnkSubareaStaticZero_ovb0139.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU1643.h"
@@ -493,20 +494,6 @@ s32 OnMeleeTutorial(lua_State* L) {
 struct UnkManager;
 void fn_7100eed4b0(void* manager, const CStrId* id, UnkCamMask_b0101 mask, bool enable, bool instant);
 
-struct UnkSubareaStaticZero_b0163 {
-    u32 value;
-    UnkSubareaStaticZero_b0163() : value(0) {}
-};
-
-inline const UnkSubareaStaticZero_b0163& UnkSubareaStaticZero() {
-    static UnkSubareaStaticZero_b0163 s_value asm("g_unk_7172719980");
-    return s_value;
-}
-
-inline u32 UnkSubareaAllMask() {
-    static u32 s_mask asm("g_unk_7172719970") = ~UnkSubareaStaticZero().value & 0x1ff;
-    return s_mask;
-}
 
 static inline void* SubareaManager_b0163() {
     void* manager = g_unk_7101d47360;

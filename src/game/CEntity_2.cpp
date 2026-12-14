@@ -111,10 +111,8 @@ base::snd::SoundHandle fn_7100d7c590(UnkEntityWithSound* self, void* a) {
     if (self->sound) return CAudioComponent_FindSoundHandleByPath(self->sound, a);
     return g_unk_7108b6c460;
 }
-// fn_71009dacbc is given a third flag it does not read (src/game/CRumbleComponent.cpp).
 UnkHandle fn_7100d7c650(UnkEntityWithSound* self, const UnkRumbleParams* params, bool a, bool b, bool c) {
-    using Fn = UnkHandle (*)(CRumbleComponent*, const UnkRumbleParams*, bool, bool, bool);
-    if (self->rumble) return reinterpret_cast<Fn>(&fn_71009dacbc)(self->rumble, params, a, b, c);
+    if (self->rumble) return fn_71009dacbc(self->rumble, params, a, b, c);
     return g_unk_7101d586c0;
 }
 UnkHandle fn_7100d7c68c(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e) {

@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2729.h"
@@ -292,28 +293,13 @@ bool fn_710119e684(UnkSubAreaGuiCache* cache, const base::UnkStrIdMember* id, bo
     return any & 1;
 }
 
-struct UnkActorDefFactory;
-struct UnkSpawnDefRef_b52;
-
-// What fn_71011938bc returns, as this unit holds it: the resource's count is dropped when the handle
-// goes.
-struct UnkDefHandle_b0231 {
-    base::core::CAsset* ptr;
-    ~UnkDefHandle_b0231() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
-
 // Loads the actor definition `id` names and adds it to the cache (fn_710119dff8) unless the cache is
 // disabled. True when there is one.
 bool fn_710119e4ec(UnkSubAreaGuiCache* cache, const CStrId* id, bool flag) {
     UnkGameManager* manager = g_unk_7101d47310;
     if (!manager->field_0x608 || manager->field_0x1aa8)
         return false;
-    using Load = UnkDefHandle_b0231 (*)(UnkActorDefFactory*, const CStrId*, const base::global::CFilePathStrId*);
-    UnkDefHandle_b0231 def = reinterpret_cast<Load>(fn_71011938bc)(g_unk_71726a0220, id, &g_empty_file_path_id);
+    UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, id, &g_empty_file_path_id);
     if (!def.ptr)
         return false;
     fn_710119dff8(cache, def.ptr, flag);

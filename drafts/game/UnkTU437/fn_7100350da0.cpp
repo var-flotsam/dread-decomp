@@ -15,7 +15,7 @@
 
 extern u8 g_unk_717270f910[];
 extern u8 g_unk_71726b16d0[];
-u64 fn_7100323590();
+const base::global::CStrId& fn_7100323590();
 
 struct UnkInventory;
 

@@ -103,7 +103,7 @@ int fn_710107b500(lua_State* L) {
         bool in_state6 = false;
         if (UnkAbilitySet* abilities = reinterpret_cast<UnkPlayer_l07b500*>(player)->abilities) {
             UnkAbility* ability =
-                fn_71003012f8(abilities, reinterpret_cast<u64>(&GameManagerIdTable().field_0xf18));
+                fn_71003012f8(abilities, GameManagerIdTable().field_0xf18);
             if (ability)
                 in_state6 = reinterpret_cast<UnkAbility_l07b500*>(ability)->GetState() == 6;
         }

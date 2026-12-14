@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/UnkResType.h"
 #include "reflected/CCharClassSetRelativeCameraAnimationEmmyGrabEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -17,7 +18,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassSetRelativeCameraAnimationEmmyGrabEvent
-extern CStrId* g_unk_716e454178[];
+extern const UnkResType g_unk_716e454178;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassSetRelativeCameraAnimationEmmyGrabEvent::refl_AddAttributes(CClass* cls) {
@@ -25,7 +26,7 @@ void CCharClassSetRelativeCameraAnimationEmmyGrabEvent::refl_AddAttributes(CClas
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Camera", true));
 }
 void CCharClassSetRelativeCameraAnimationEmmyGrabEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeAnimationPath", offsetof(CCharClassSetRelativeCameraAnimationEmmyGrabEvent, sAlternativeAnimationPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_716e454178[6])));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeAnimationPath", offsetof(CCharClassSetRelativeCameraAnimationEmmyGrabEvent, sAlternativeAnimationPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(g_unk_716e454178.extensions[0])));
     DREAD_REFLECTED_FIELD(f32, "fAlternativeCameraDistanceThreshold", offsetof(CCharClassSetRelativeCameraAnimationEmmyGrabEvent, fAlternativeCameraDistanceThreshold), (DefaultValue, 50.0f));
 }
 bool CCharClassSetRelativeCameraAnimationEmmyGrabEvent::refl_Equals(const void* a, const void* b) { return a == b; }

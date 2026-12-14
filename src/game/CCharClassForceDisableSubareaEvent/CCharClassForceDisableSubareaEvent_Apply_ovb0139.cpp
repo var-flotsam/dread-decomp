@@ -14,16 +14,6 @@ using base::global::CStrId;
 
 struct UnkManager;
 
-inline const UnkSubareaStaticZero_ovb0139& UnkSubareaStaticZero() {
-    static UnkSubareaStaticZero_ovb0139 s_value asm("g_unk_7172719980");
-    return s_value;
-}
-
-inline u32 UnkSubareaAllMask() {
-    static u32 s_mask asm("g_unk_7172719970") = ~UnkSubareaStaticZero().value & 0x1ff;
-    return s_mask;
-}
-
 void CCharClassForceDisableSubareaEvent_ApplyDisableSubareaMask(UnkSubareaEvent_ovb0139* self) {
     if (self->setup.data == &g_string_pool->empty)
         return;

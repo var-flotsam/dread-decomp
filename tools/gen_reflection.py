@@ -64,6 +64,7 @@ import asmdiff  # noqa: E402
 import buildcfg  # noqa: E402
 import gen_types  # noqa: E402
 import refl_attrs  # noqa: E402
+from buildcfg import worktree_scratch  # noqa: E402
 import sigmatch  # noqa: E402
 from image import BASE  # noqa: E402
 
@@ -1322,10 +1323,19 @@ def with_id_table_include(text: str) -> str:
     return with_include(text, refl_attrs.ID_TABLE_INCLUDE) if _ID_TABLE_USE.search(text) else text
 
 
+_RES_TYPE_USE = re.compile(r"^extern const UnkResType g_unk_", re.M)
+
+
+def with_res_type_include(text: str) -> str:
+    """`text` with base/UnkResType.h when it reads a resource type's members (a default value that copies its
+    first file extension, refl_attrs.RES_TYPE_EXTENSIONS)."""
+    return with_include(text, refl_attrs.RES_TYPE_INCLUDE) if _RES_TYPE_USE.search(text) else text
+
+
 def with_final_includes(text: str) -> str:
-    """`text` with the headers the final pass adds by what it uses: the tunable manager's, StrIdInline.h and the
-    game manager's id table."""
-    return with_id_table_include(with_strid_inline_include(with_registry_include(text)))
+    """`text` with the headers the final pass adds by what it uses: the tunable manager's, StrIdInline.h, the
+    game manager's id table and the resource type."""
+    return with_res_type_include(with_id_table_include(with_strid_inline_include(with_registry_include(text))))
 
 
 # The declared-class form of a class block, as text (tools/dread/declared_class.py; tools/gen_classes.py
@@ -1655,10 +1665,32 @@ def declared_classes() -> tuple[dict[str, str], dict[str, int], dict[tuple[str, 
             declared_nested())
 
 
+BASELINE_SAMPLE = 4  # committed sources compiled before generating (baseline_compiles)
+
+
+def baseline_compiles(sample: int = BASELINE_SAMPLE) -> None:
+    """Fail unless a sample of the committed src/reflection/ sources compiles as it is. The generator keeps a form
+    only when its trial compile succeeds and falls back to a plainer one otherwise, so a hand-written header that
+    does not compile (an edit in progress) silently rewrites most of the tree into fallback forms instead of
+    failing; tools/verify.py --regen checks its whole baseline first, a plain run checks this sample."""
+    files = sorted(f for f in OUT.glob("*.cpp")) if OUT.exists() else []
+    if not files:
+        return
+    step = max(1, len(files) // sample)
+    work = worktree_scratch("reflection_baseline")
+    work.mkdir(parents=True, exist_ok=True)
+    for f in files[::step][:sample]:
+        r = subprocess.run(buildcfg.cxx_command(f, work / f"{f.stem}.o"), capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit(f"{f.relative_to(ROOT).as_posix()} does not compile before regeneration; fix the "
+                             f"sources it includes first:\n{r.stderr[:3000]}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
     args = ap.parse_args()
+    baseline_compiles()
 
     orig = asmdiff.Original(args.version)
     with (ROOT / "data" / "reflection_types.csv").open(newline="", encoding="utf-8") as f:
@@ -1696,7 +1728,7 @@ def main() -> int:
                 parsed = refl_attrs.parse(orig, a, getters)
                 if parsed:
                     candidates[a] = parsed
-    attr_ok = refl_attrs.verify(args.version, candidates, ROOT / "build" / "reflection_attrs")
+    attr_ok = refl_attrs.verify(args.version, candidates, worktree_scratch("reflection_attrs"))
     # Type objects static initialisers build, named by data/reflection_fields.csv for the fields they type
     # (ReflectedTypes.h); those another header already declares keep their address.
     with (ROOT / "data" / "reflection_fields.csv").open(newline="", encoding="utf-8") as f:
@@ -1715,14 +1747,14 @@ def main() -> int:
             parsed = refl_attrs.parse(orig, a, getters)
             if parsed:
                 others[a] = parsed
-    others_ok = sorted(refl_attrs.verify(args.version, others, ROOT / "build" / "reflection_others") & set(others))
+    others_ok = sorted(refl_attrs.verify(args.version, others, worktree_scratch("reflection_others")) & set(others))
     # Out-of-line reflected-function initialisers (fn_X(fn, name)): also TU-independent.
     inits = {}
     for a in initialiser_candidates(orig):
         parsed = refl_attrs.parse_initialiser(orig, a, getters)
         if parsed:
             inits[a] = parsed
-    inits_ok = refl_attrs.verify(args.version, inits, ROOT / "build" / "reflection_inits") & set(inits)
+    inits_ok = refl_attrs.verify(args.version, inits, worktree_scratch("reflection_inits")) & set(inits)
     # Descriptor constructors outside generated getter TUs depend only on their traits.
     # Padded TUs (layout_gap > 0) keep their constructors here too: their file falls back to the
     # skipped-TU form when the padding doesn't reproduce the layout.
@@ -1739,7 +1771,7 @@ def main() -> int:
         scratch += [f"DREAD_REFL_TAG({a:x});",
                     *(SLOT_TYPES[slot][1].format(name=f"fn_{h:x}") for slot, h in traits.items()),
                     *constructor_lines(a, size, abstract, traits)]
-    work = ROOT / "build" / "reflection_ctors"
+    work = worktree_scratch("reflection_ctors")
     work.mkdir(parents=True, exist_ok=True)
     (work / "candidates.cpp").write_text(chr(10).join(scratch) + chr(10), encoding="utf-8")
     r = subprocess.run(buildcfg.cxx_command(work / "candidates.cpp", work / "candidates.o"), capture_output=True, text=True)
@@ -1986,7 +2018,7 @@ def main() -> int:
             gen_types.NAME_RE.search(d.split("(")[0]).group(0) in names - {f"fn_{p[2]:x}"}
             and d not in text_ and d not in header_text
             for d in gen_types.used_decls(p[0], ptr_decls))])
-    work = ROOT / "build" / "reflection_ptrs"
+    work = worktree_scratch("reflection_ptrs")
     work.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(TYPES_HEADER, work / TYPES_HEADER.name)  # the files there include it as their neighbour
     # Qualified name -> address of the readable classes' functions (the names data/functions/ gives them).
@@ -2069,7 +2101,7 @@ def main() -> int:
                 class_of_init[a] = t
     named_head = ['#include "base/reflection/CClass.h"', '#include "base/reflection/ReflectedClass.h"', "",
                   *READABLE_PRELUDE, ""]
-    work = ROOT / "build" / "reflection_loose"
+    work = worktree_scratch("reflection_loose")
     work.mkdir(parents=True, exist_ok=True)
 
     def check_loose(a: int) -> bool:
@@ -2168,7 +2200,7 @@ def main() -> int:
     built = built_type_objects(args.version, [f.read_text(encoding="utf-8") for f in OUT.glob("*.cpp")], set(collections_named))
     # Tried in turn: a file whose declarations of T collide with its own keeps the narrower set.
     tiers = [{**built, **collections_named}, collections_named, named]
-    work = ROOT / "build" / "reflection_type_objects"
+    work = worktree_scratch("reflection_type_objects")
     work.mkdir(parents=True, exist_ok=True)
 
     def builds(f: Path, text: str) -> bool:
@@ -2213,7 +2245,7 @@ def main() -> int:
         for addr, n in names_of_type.items():
             for key in [n, *asmdiff.name_aliases(n)]:
                 pointer_names[key] = addr
-    pointer_work = ROOT / "build" / "reflection_local_pointers"
+    pointer_work = worktree_scratch("reflection_local_pointers")
     pointer_work.mkdir(parents=True, exist_ok=True)
 
     def matching(f: Path, text: str) -> set[int]:

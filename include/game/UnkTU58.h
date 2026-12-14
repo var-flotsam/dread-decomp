@@ -9,7 +9,7 @@
 struct UnkHms;
 struct UnkGfxFrameSource;
 struct UnkTimer_7100080c40;
-void* fn_71000810b0(u32 value);
+void fn_71000810b0(s64 ms);  // Sleeps the calling thread for `ms` milliseconds (the whole 64-bit word).
 s64 fn_7100080b7c(UnkGfxFrameSource* timer);  // The timer's time in microseconds.
 s64 fn_7100080fb4(const UnkTimer_7100080c40* self);
 extern u32 g_unk_7101d58e48;  // The current frame.

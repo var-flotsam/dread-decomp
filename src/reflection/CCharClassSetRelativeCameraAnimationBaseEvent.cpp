@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/UnkResType.h"
 #include "reflected/CCharClassSetRelativeCameraAnimationBaseEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -17,7 +18,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassSetRelativeCameraAnimationBaseEvent
-extern CStrId* g_unk_716e454178[];
+extern const UnkResType g_unk_716e454178;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassSetRelativeCameraAnimationBaseEvent::refl_AddAttributes(CClass* cls) {
@@ -25,7 +26,7 @@ void CCharClassSetRelativeCameraAnimationBaseEvent::refl_AddAttributes(CClass* c
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Camera", true));
 }
 void CCharClassSetRelativeCameraAnimationBaseEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPath", offsetof(CCharClassSetRelativeCameraAnimationBaseEvent, sAnimationPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_716e454178[6])));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimationPath", offsetof(CCharClassSetRelativeCameraAnimationBaseEvent, sAnimationPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(g_unk_716e454178.extensions[0])));
     DREAD_REFLECTED_FIELD(bool, "bRawChange", offsetof(CCharClassSetRelativeCameraAnimationBaseEvent, bRawChange), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fInitInterpTime", offsetof(CCharClassSetRelativeCameraAnimationBaseEvent, fInitInterpTime), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fExitInterpTime", offsetof(CCharClassSetRelativeCameraAnimationBaseEvent, fExitInterpTime), (DefaultValue, 1.0f));

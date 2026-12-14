@@ -1,6 +1,7 @@
 // The constructor of the object of unit 51, whose reflected class base::input::CRumbleManager::
 // CTunableRumbleManager names the file (the object's own type is unverified; base/input/UnkRumbleManager.h).
 #include "base/BlockFreeList.h"
+#include "base/input/UnkRumbleChannels.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/UnkZeroVector3.h"
 
@@ -16,8 +17,8 @@ void fn_7100075958(void* map, u32 buckets, u32 nodes);
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-// A function-local static word (zero-initialised under its guard) that this constructor reads.
-extern u32 g_unk_7101d58738;
+// UnkRumbleChannelsNone()'s static and its guard.
+extern UnkRumbleChannels g_unk_7101d58738;
 extern u64 g_unk_7101d58740;
 
 void fn_71000733e4(UnkRumbleManager* self) {
@@ -82,14 +83,15 @@ void fn_71000733e4(UnkRumbleManager* self) {
     self->field_0x21f0 = z;
     self->field_0x21f8 = 0;
     self->field_0x2200 = 0;
-    u32* zero = &g_unk_7101d58738;
+    // UnkRumbleChannelsNone() written out: its guard has no name of its own to compare with the original's.
+    UnkRumbleChannels* none = &g_unk_7101d58738;
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d58740), __ATOMIC_ACQUIRE) & 1), 0)) {
         if (__cxa_guard_acquire(&g_unk_7101d58740)) {
-            *zero = 0;
+            none->bits = 0;
             __cxa_guard_release(&g_unk_7101d58740);
         }
     }
-    self->field_0x2204 = *zero;
+    self->field_0x2204 = none->bits;
     self->field_0x2208 = 0x100;
 }
 

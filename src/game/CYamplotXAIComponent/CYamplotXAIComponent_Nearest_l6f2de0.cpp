@@ -32,7 +32,7 @@ inline f32 DistanceSq(const UnkYamplotXCandidate_l6f2de0* c, const CVector2D& po
     return dx * dx + dy * dy;
 }
 
-inline CVector3D Position(const UnkActor* actor) {
+static inline CVector3D Position(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 

@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/UnkResType.h"
 #include "reflected/CCharClassStopVibrationEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -17,7 +18,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassStopVibrationEvent
-extern CStrId* g_unk_7101d676d8[];
+extern const UnkResType g_unk_7101d676d8;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassStopVibrationEvent::refl_AddAttributes(CClass* cls) {
@@ -25,7 +26,7 @@ void CCharClassStopVibrationEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Vibration", true));
 }
 void CCharClassStopVibrationEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sPath", offsetof(CCharClassStopVibrationEvent, sPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_7101d676d8[6])));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sPath", offsetof(CCharClassStopVibrationEvent, sPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(g_unk_7101d676d8.extensions[0])));
 }
 bool CCharClassStopVibrationEvent::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassStopVibrationEvent::refl_Hash() { return -1; }

@@ -41,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
 import buildcfg  # noqa: E402
 import refl_attrs  # noqa: E402
+from dread.paths import worktree_scratch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "reflection_types"
@@ -1833,7 +1834,7 @@ def main() -> int:
             return [enum_declaration(name)] + emit_enum_ops(init, name, o, body)
         return emit_enum(init, body)
 
-    work = ROOT / "build" / "gen_types"
+    work = worktree_scratch("gen_types")
     work.mkdir(parents=True, exist_ok=True)
     src, obj = work / "candidates.cpp", work / "candidates.o"
     for attempt in range(2):
