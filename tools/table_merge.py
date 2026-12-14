@@ -80,6 +80,7 @@ KEYS: list[tuple[str, int, Callable[[tuple], tuple] | None]] = [
     ("data/functions/main_*.csv", 1, rank),        # address
     ("data/equivalence.csv", 1, rank),             # address
     ("data/equivalence_kept.csv", 2, rank),        # rules, address
+    ("data/verdict_runs.csv", 1, rank),            # address
     ("data/names.csv", 1, rank),                   # address
     ("data/global_names.csv", 1, rank),            # address
     ("data/inline_statics.csv", 1, rank),          # symbol

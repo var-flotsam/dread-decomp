@@ -89,6 +89,7 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
                        " no debt added without a match (placeholder-types +0, address-files +0, address-dirs +0;"
                        " generated placeholder-types +0; no function newly done; 0 newly matched or verified)\n"),
     "family_read": (0, "data/family_reads.csv: ok\n"),
+    "verdict_runs": (0, "verdict_runs: 2 rows, 2 with a run record, 0 without; 0 problems\n"),
     "rename": (0, "rename --check: 1 names in data/names.csv, 0 problems\n"),
     "rename_global": (0, "rename_global --check: 1 names in data/global_names.csv, 0 problems\n"),
     "documented_unknowns": (0, "data/documented_unknowns.csv: 1 row(s), each agreeing with the source\n"),

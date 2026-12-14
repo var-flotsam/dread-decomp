@@ -118,7 +118,7 @@ TOOLS = {name: f"tools/{name}.py" for name in (
     "struct_check", "name_check", "policy_check", "port_sweep", "one_definition", "lost_matches", "fnlist_check", "ceiling_check",
     "source_debt",
     "family_read", "rename", "rename_global", "documented_unknowns", "gen_commands", "gen_classes", "doc_sizes",
-    "gen_vtable_classes", "gen_vtable_addresses", "abi_facts", "equiv_audit", "unflippable")}
+    "gen_vtable_classes", "gen_vtable_addresses", "abi_facts", "equiv_audit", "unflippable", "verdict_runs")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
 GUARDED = ("tools/",)   # every tool and what it imports, tracked or not, must be HEAD's (the guard)
 SOURCES = ("src", "include", "tools", "lib")   # a change here (top-level entries) runs step 9 again
@@ -779,6 +779,8 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("source_debt", [py, t("source_debt"), "--base", b, "--enforce"],
          summary_gate(r"^(PASS|FAIL) source debt", "FAIL source debt")),
         ("family_read", [py, t("family_read"), "check", "--base", b], summary_gate(r"^data/family_reads\.csv: ok")),
+        ("verdict_runs", [py, t("verdict_runs"), "check", "--base", b],
+         summary_gate(r"^verdict_runs: \d+ rows, .*; 0 problems$", "verdict_runs:")),
         ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
         ("documented_unknowns", [py, t("documented_unknowns"), "--check"],
