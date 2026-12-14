@@ -344,7 +344,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0f888,220,CDemolitionBlockSonarTargetComponent_DestroyAndDelete,inferred,game/components?,O
 0x7100a0f964,556,fn_7100a0f964,unknown,game/components?,U
 0x7100a0fb90,72,fn_7100a0fb90,unknown,game/components?,O
-0x7100a0fbd8,236,fn_7100a0fbd8,unknown,game/components?,M
+0x7100a0fbd8,236,fn_7100a0fbd8,unknown,game/components?,U
 0x7100a0fcc4,128,fn_7100a0fcc4,unknown,game/components?,M
 0x7100a0fd44,28,CDemolitionBlockSonarTargetComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a0fd60,132,fn_7100a0fd60,unknown,game/components?,O
