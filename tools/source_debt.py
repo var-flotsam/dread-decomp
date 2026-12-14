@@ -38,7 +38,8 @@ path) whose count of that kind changed is listed, with the names added and remov
 in a shallow clone), the way tools/one_definition.py --base does; CI runs it in the policy job against the pull
 request's base. The tree at the base is read from git; the side compared is the working tree (tracked and untracked
 files git does not ignore), or with --head REV that revision. Paths come NUL-separated from git plumbing, never quoted
-(tools/changed_paths.py). A revision git cannot read stops the run (exit 2).
+(tools/changed_paths.py). Any error (a revision git cannot read, a bad row, the summary file) prints `WARNING
+source_debt: <error>` and exits 0, so the report never fails a pull request; with --enforce it exits 2.
 
 Not counted: placeholder-named directories (`UnkTU<N>`, `UnkUnit<N>`): a unit with no name yet has nowhere else to
 go, and moving files out of an address slice into one is progress; placeholder members (`field_0x..`, `unk_..`),
@@ -480,25 +481,29 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.enforce and not args.base:
         ap.error("--enforce needs --base")
+    try:
+        return run(args)
+    except Exception as e:   # any failure (git, csv, parsing, the report, the summary file): a message, no traceback
+        message = f"{type(e).__name__}: {e}" if not isinstance(e, RuntimeError) else str(e)
+        if args.enforce or args.trailing is not None:
+            print(f"source debt: {message}", file=sys.stderr)
+            return 2
+        # a report never fails a pull request (the coordinator's re-check of #1239): a warning and exit 0
+        print(f"WARNING source_debt: {message}")
+        return 0
+
+
+def run(args: argparse.Namespace) -> int:
     root = ROOT
     if args.trailing is not None:
-        try:
-            print("\n".join(trailing(root, args.head or "HEAD", args.trailing)))
-        except Exception as e:
-            print(f"source debt: {type(e).__name__}: {e}", file=sys.stderr)
-            return 2
+        print("\n".join(trailing(root, args.head or "HEAD", args.trailing)))
         return 0
-    try:
-        head = revision_debt(root, args.head) if args.head else worktree_debt(root)
-        fork = fork_point(root, args.base, args.head or "HEAD") if args.base else None
-        base = revision_debt(root, fork) if fork else None
-        statuses = (function_statuses(root, fork), function_statuses(root, args.head)) if fork else None
-        done = newly_done(*statuses) if fork else None
-        matched = newly_matched(*statuses) if fork else 0
-    except Exception as e:   # a git, csv or parsing failure: a message and exit 2, never a traceback
-        print(f"source debt: {type(e).__name__}: {e}" if not isinstance(e, RuntimeError) else f"source debt: {e}",
-              file=sys.stderr)
-        return 2
+    head = revision_debt(root, args.head) if args.head else worktree_debt(root)
+    fork = fork_point(root, args.base, args.head or "HEAD") if args.base else None
+    base = revision_debt(root, fork) if fork else None
+    statuses = (function_statuses(root, fork), function_statuses(root, args.head)) if fork else None
+    done = newly_done(*statuses) if fork else None
+    matched = newly_matched(*statuses) if fork else 0
     if args.list:
         for item, n in sorted(head.items[args.list].items()):
             print(("  ".join(item) if isinstance(item, tuple) else item) + (f"  x{n}" if n > 1 else ""))

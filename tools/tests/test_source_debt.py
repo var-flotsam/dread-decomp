@@ -269,14 +269,33 @@ class RatchetTest(unittest.TestCase):
         self.assertIn("no function newly done", out)
         self.assertNotIn("/ new functions -", out)
 
-    def test_an_unexpected_error_is_a_message_and_exit_2(self):
+    def test_an_error_in_the_report_is_a_warning_and_exit_0(self):
         self.write("data/functions/main_00.csv", FUNCTIONS + "0x7100000100,4,fn,auto,game,O\n")
         self.commit("change")
         with mock.patch.object(sd, "newly_done", side_effect=ValueError("bad row")):
             code, out = self.run_tool("--base", "main")
-        self.assertEqual(code, 2, out)
-        self.assertIn("source debt: ValueError: bad row", out)
+        self.assertEqual(code, 0, out)
+        self.assertIn("WARNING source_debt: ValueError: bad row", out)
         self.assertNotIn("Traceback", out)
+
+    def test_an_error_after_the_counting_is_caught_too(self):
+        for target in ("compare", "table"):
+            with self.subTest(target), mock.patch.object(sd, target, side_effect=KeyError("boom")):
+                code, out = self.run_tool("--base", "main")
+            self.assertEqual(code, 0, out)
+            self.assertIn("WARNING source_debt: KeyError: 'boom'", out)
+        code, out = self.run_tool("--base", "main", "--summary", str(self.root / "no" / "such" / "dir" / "s.md"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("WARNING source_debt: FileNotFoundError", out)
+
+    def test_an_error_under_enforce_is_a_message_and_exit_2(self):
+        for target in ("newly_done", "compare"):
+            with self.subTest(target), mock.patch.object(sd, target, side_effect=ValueError("bad row")):
+                code, out = self.run_tool("--base", "main", "--enforce")
+            self.assertEqual(code, 2, out)
+            self.assertIn("source debt: ValueError: bad row", out)
+            self.assertNotIn("WARNING", out)
+            self.assertNotIn("Traceback", out)
 
     def test_generated_sources_are_their_own_figure_outside_the_gate(self):
         self.write("src/reflection/r2.cpp", "struct UnkGen2 { int g; };\n")
@@ -347,8 +366,11 @@ class RatchetTest(unittest.TestCase):
 
     def test_a_revision_git_cannot_read_stops_the_run(self):
         code, out = self.run_tool("--base", "no-such-branch")
+        self.assertEqual(code, 0, out)   # the report: a warning
+        self.assertIn("WARNING source_debt: no commit no-such-branch", out)
+        code, out = self.run_tool("--base", "no-such-branch", "--enforce")
         self.assertEqual(code, 2, out)
-        self.assertIn("no commit no-such-branch", out)
+        self.assertIn("source debt: no commit no-such-branch", out)
 
     def test_summary_and_list(self):
         summary = self.root / "summary.md"
