@@ -175,7 +175,6 @@ struct alignas(8) UnkEntry_b0235 {
     }
 };
 
-void fn_7100fc6fc0(UnkEntry_b0235* self, const UnkEntry_b0235* other);
 inline UnkEntry_b0235::UnkEntry_b0235(const UnkEntry_b0235& other) {
     fn_7100fc6fc0(this, &other);
 }

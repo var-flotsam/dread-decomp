@@ -284,6 +284,15 @@ def hand_written_files(root: Path = ROOT) -> list[Path]:
     return files
 
 
+def read_source(path: Path) -> str | None:
+    """The text of a listed source file, or None when it is gone or unreadable: lean workers add and delete
+    files under src/ while another run lists them, so a vanished file contributes nothing."""
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except (FileNotFoundError, NotADirectoryError, IsADirectoryError):
+        return None
+
+
 def split_member(demangled: str) -> tuple[str, tuple | None, str, str]:
     """(class's last name, its template arguments or None, member name, parameter list) of a demangled
     constructor or destructor name such as `ns::Box<16ul>::~Box()`."""
@@ -313,8 +322,8 @@ class Labels:
         self.root = root
         self.by_file: dict[str, list[Label]] = {}
         for p in (files if files is not None else hand_written_files(root)):
-            text = p.read_text(encoding="utf-8", errors="replace")
-            if "fn_" not in text and "// vtable" not in text:
+            text = read_source(p)
+            if text is None or ("fn_" not in text and "// vtable" not in text):
                 continue
             found = scan_text(text, p.relative_to(root).as_posix())
             if found:
@@ -326,7 +335,7 @@ class Labels:
         when first asked."""
         if source not in self.by_file:
             path = self.root / source
-            text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+            text = read_source(path) or ""
             self.by_file[source] = scan_text(text, source)
         return self.by_file[source]
 
@@ -373,7 +382,7 @@ class Labels:
         cache = self.__dict__.setdefault("_members", {})
         if path not in cache:
             p = self.root / path
-            text = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
+            text = read_source(p) or ""
             cache[path] = scan_members(text, path) if "// fn_" in text else []
         return cache[path]
 

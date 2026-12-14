@@ -3087,7 +3087,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb1350,88,fn_7100eb1350,unknown,engine/reflection?,O
 0x7100eb13a8,48,fn_7100eb13a8,unknown,engine/reflection?,O
 0x7100eb13d8,116,fn_7100eb13d8,unknown,engine/reflection?,O
-0x7100eb144c,292,fn_7100eb144c,unknown,engine/reflection?,U
+0x7100eb144c,292,fn_7100eb144c,unknown,engine/reflection?,O
 0x7100eb1570,252,fn_7100eb1570,unknown,engine/reflection?,O
 0x7100eb166c,440,fn_7100eb166c,unknown,engine/reflection?,m
 0x7100eb1824,436,fn_7100eb1824,unknown,engine/reflection?,O

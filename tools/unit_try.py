@@ -35,6 +35,10 @@ Usage:
   python tools/unit_try.py --version 2.1.0 0x7100df492c --with-drafts -v   # a draft (or src file) by address
   python tools/unit_try.py --version 2.1.0 0x710015ddc0 --unit 180 --add src/game/UnkTU181/foo.cpp
   python tools/unit_try.py --version 2.1.0 src/game/CGameManager.cpp --only 0x7100df19c0 --minimal
+Every compile (to IR, to bitcode, the link, the unit's object) has a time limit and a memory limit
+(--compile-timeout, default limited.COMPILE_TIMEOUT; --compile-memory; tools/dread/limited.py), past which its
+process tree is stopped: a source is then a build failure, and another draft left out, each with the limit's
+reason in place of the compiler's error.
 Exit status: 0 when every function of the draft matches in the unit, 1 otherwise, 2 on a build failure.
 """
 
@@ -46,18 +50,19 @@ import dataclasses
 import json
 import os
 import re
-import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dread import limited  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "drafts" / "INDEX.csv"
 QUIET = ["-Wno-unused-command-line-argument"]
 NOPASSES = ["-Xclang", "-disable-llvm-passes"]
+LIMITS = [limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY]   # (seconds, MiB) of every compile; main() sets them
 
 # ---------------------------------------------------------------------------------------------
 # Textual LLVM IR: the top-level entities this needs (no game data, no compiler; unit-tested)
@@ -312,10 +317,44 @@ def rel(p: Path) -> str:
     return p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)
 
 
+def compile_error(cmd: list[str]) -> tuple[str | None, str | None]:
+    """Why a compile under the limits (LIMITS) did not succeed: (None, None) when it did; (the limit's reason,
+    None) when a limit stopped it (limited.run_or_reason()); (None, the compiler's error output) when it failed."""
+    r, why = limited.run_or_reason(cmd, *LIMITS, text=True)
+    if why:
+        return why, None
+    return None, None if r.returncode == 0 else r.stderr
+
+
+def failure_text(what: str, why: str | None, err: str | None) -> str:
+    """The BUILD FAILED report of a source: the limit's reason on its line, else the compiler's output under it."""
+    return f"BUILD FAILED {what}: {why}\n" if why else f"BUILD FAILED {what}\n{err}"
+
+
+def sort_outcomes(outcomes: list[tuple[str | None, str | None]], jobs: list[tuple[Path, str]]) -> list[bool] | None:
+    """What emit_all() does with its compiles' outcomes (compile_error(), one per (path, role) of `jobs`): None,
+    after a BUILD FAILED report for each, when a source that is not a draft did not compile (the unit cannot be
+    assembled); else whether each compiled, another draft that did not being left out with why (the limit that
+    stopped it, or that it does not compile: drafts are not built, so headers move on without them)."""
+    failed = False
+    for (why, err), (path, role) in zip(outcomes, jobs):
+        if role != "draft" and (why or err is not None):
+            print(failure_text(rel(path), why, err), end="")
+            failed = True
+    if failed:
+        return None
+    built = []
+    for (why, err), (path, role) in zip(outcomes, jobs):
+        built.append(not why and err is None)
+        if not built[-1]:
+            print(f"  left out: {rel(path)} ({why or 'does not compile'})")
+    return built
+
+
 def run(cmd: list[str], what: str) -> bool:
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode != 0:
-        print(f"BUILD FAILED {what}\n{r.stderr}", end="")
+    why, err = compile_error(cmd)
+    if why or err is not None:
+        print(failure_text(what, why, err), end="")
         return False
     return True
 
@@ -347,7 +386,14 @@ def main() -> int:
                     help="where the work goes (default build/unit_try/<version>/<subject's stem>)")
     ap.add_argument("-v", "--verbose", action="store_true", help="side-by-side disassembly; list missing functions")
     ap.add_argument("--no-reloc", action="store_true", help="skip the relocation target check")
+    ap.add_argument("--compile-timeout", type=float, default=limited.COMPILE_TIMEOUT, metavar="SECONDS",
+                    help="seconds one compile may take before its process tree is killed "
+                         f"(default {limited.COMPILE_TIMEOUT:g}; tools/dread/limited.py)")
+    ap.add_argument("--compile-memory", type=int, default=limited.COMPILE_MEMORY, metavar="MIB",
+                    help="MiB each process of one compile may take "
+                         f"(default {limited.COMPILE_MEMORY}; 0: no limit; tools/dread/limited.py)")
     args = ap.parse_args()
+    LIMITS[:] = [args.compile_timeout, args.compile_memory]
 
     rows, _ = check.load_csv()
     by_name = check.csv_by_name(rows)
@@ -383,22 +429,17 @@ def main() -> int:
         base = len(modules)
         lls = [out / f"{base + k:03d}_{path.stem}.ll" for k, (path, _) in enumerate(jobs)]
 
-        def one(k: int) -> bool:
+        def one(k: int) -> tuple[str | None, str | None]:
             path, role = jobs[k]
-            cmd = buildcfg.cxx_command(path, lls[k], [*QUIET, *NOPASSES, "-S", "-emit-llvm"])
-            if role == "draft":
-                return subprocess.run(cmd, capture_output=True, text=True).returncode == 0
-            return run(cmd, rel(path))
+            return compile_error(buildcfg.cxx_command(path, lls[k], [*QUIET, *NOPASSES, "-S", "-emit-llvm"]))
 
         with ThreadPoolExecutor(args.jobs) as pool:
-            oks = list(pool.map(one, range(len(jobs))))
-        if not all(ok for ok, (_, role) in zip(oks, jobs) if role != "draft"):
+            built = sort_outcomes(list(pool.map(one, range(len(jobs)))), jobs)
+        if built is None:
             return False
-        for ok, (path, role), ll in zip(oks, jobs, lls):
+        for ok, (path, role), ll in zip(built, jobs, lls):
             if ok:
                 modules.append(Module(rel(path), role, parse(ll.read_text(encoding="utf-8"))))
-            else:
-                print(f"  left out: {rel(path)} (does not compile)")
         return True
 
     modules: list[Module] = []

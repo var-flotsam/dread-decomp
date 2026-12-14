@@ -270,6 +270,15 @@ Since 2026-12-10 (RULES 14, the second review's R2-16) a function-local static o
 at the original's object must start with the original's value (static_verdict(), before either proof): the test
 itself reads the original's bytes there and never ours.
 
+Since 2026-12-14 (#1171) every row written (--write, --write-from, --restamp --write, --evidence-from --write) gets a
+run record in data/verdict_runs.csv beside it (tools/dread/verdict_runs.py: the row's hash, this tool's blob, the
+source's blob, the run), and the policy job refuses a row a pull request adds or changes without one
+(tools/verdict_runs.py check). A verdict carries its record's stamp from the process that judged it ("run" in --json
+and the .jsonl), so --write-from and --resume record the judging run; an entry with no stamp is written `unstamped`,
+which the policy job refuses. The record is written after the table, under the same lock, and changes nothing the
+table holds. --write-from takes the stamp as its file has it, so a --json file edited by hand gives a record the
+policy job accepts; that, like a record computed by hand, only the pull request's re-judge catches.
+
 The committed verdicts can be judged again (tools/equiv_audit.py, which also says when a fresh verdict counts as a
 disagreement): a pull request's rows it adds or changes, and a seventh of the table each night, each half switched
 on by its own repository variable (.github/workflows/check-local.yml).
@@ -377,6 +386,10 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            data/equivalence.csv had one when the table began, so every row stays current; a verdict judged later
 #            that rests on rows notes their key, and tools/unflippable.py --check fails it when they change. A
 #            `fail` is never turned into a pass by it: it only drops a coverage requirement no input could meet.)
+#            (Not raised, 2026-12-14, the coordinator's decision on #1247: for a function with a proved row whose
+#            argument names `callee`, the made-up result of a call to a callee whose own code bounds it is drawn
+#            from inside that bound (callee_bounds), in both versions' runs. It changes only such functions' runs;
+#            no row of data/unflippable_branches.csv named `callee` then, so no verdict changes.)
 #            (Not raised, 2026-12-13, #1170: port_lift.Oracle.check no longer stops at the first input with a bound-only
 #            difference (pcode_emu.BOUND_ONLY) when it judges a function or a proof's cross-check: the inputs after it
 #            are compared too, and a `fail` on one is the verdict; with none, the function is `inconclusive` with the
@@ -1088,6 +1101,9 @@ class Gate:
     survivor: str | None = None   # the first mutant that passed and nothing told apart
     why_unjudged: list[str] = dataclasses.field(default_factory=list)   # the test's reasons, the first 3 distinct
     exhausted: bool = False   # every mutant made was built (and each one of other code judged) before it stopped
+    # a mutant's compile a limit stopped (compile_mutant(), MutantStopped): its reason. The gate stops there and
+    # refuses: such a mutant is no `no_build`, as it might have built and survived (#1251's review)
+    stopped: str = ""
     # why the function may run code of its own file (own_file_helpers(), fail-closed): a body whose file has any
     # gets no small-body exception (owner, 2026-12-09, R2-17)
     own_helpers: list[str] = dataclasses.field(default_factory=list)
@@ -1097,15 +1113,19 @@ class Gate:
                 f"{self.same_code} same code, {self.no_build} no build, {self.equivalent} equivalent"
                 + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else "")
                 + (f" (its own file has {'; '.join(self.own_helpers[:3])})" if self.own_helpers else "")
-                + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else ""))
+                + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else "")
+                + (f" (stopped: {self.stopped})" if self.stopped else ""))
 
     def refusal(self) -> str | None:
         """Why the gate does not let a `behaves` stand (the verdict is `inconclusive` then), or None. It fails
-        closed: no body, no mutant, a survivor, or fewer than MIN_REJECTED mutants rejected."""
+        closed: no body, no mutant, a mutant's compile stopped by a limit, a survivor, or fewer than MIN_REJECTED
+        mutants rejected."""
         if not self.where:
             return "no body of the function found to mutate (its source or the headers it includes)"
         if not self.made:
             return f"no mutant can be made of its body ({self.where})"
+        if self.stopped:
+            return f"{self.stopped}, so whether that mutant would survive is not known"
         if self.survivor:
             return f"{self.survivor}: the inputs cannot tell such a change apart"
         if self.rejected < MIN_REJECTED and not self.small_body():
@@ -1122,7 +1142,7 @@ class Gate:
         class with a member function, lambda or unrecognised file-scope form; owner, 2026-12-09, the second
         review's R2-17: such code holds logic the gate does not mutate, so the full requirement stands)."""
         return self.exhausted and self.tried < MIN_REJECTED and self.rejected == self.tried \
-            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers
+            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers and not self.stopped
 
 
 _PP_LINE = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", re.M)   # a preprocessor line, with its continuations
@@ -1397,11 +1417,30 @@ def where_label(at: Path) -> str:
     return at.name
 
 
+def compile_run(cmd: list[str], **kw) -> tuple[subprocess.CompletedProcess | None, str | None]:
+    """Every compile this tool makes (its sources, its mutants, the other optimisation levels, the IR), under
+    tools/dread/limited.py's limits for a person's text (COMPILE_TIMEOUT, COMPILE_MEMORY; #1174, T6): (the result,
+    None), or (None, the reason) when a limit stopped it. Under both limits the result is subprocess.run's
+    (capture_output=True), so a compile that finishes in time and in memory is judged exactly as before; one that
+    a limit stops is a text that does not build, which only takes evidence away: a source that does not build is
+    not judged, a program same_program() cannot build is no sameness, and a mutant a limit stops closes the mutation
+    gate (compile_mutant(), MutantStopped): it is not a mutant that does not build, as how loaded the machine is
+    must not decide whether a mutant that might survive is skipped. The limits are the defaults, not options: they
+    are part of what a verdict was made under."""
+    from dread import limited
+    return limited.run_or_reason(cmd, limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY, **kw)
+
+
+class MutantStopped(Exception):
+    """A mutant's compile a limit stopped (compile_mutant()); args[0] is the reason (tools/dread/limited.py's)."""
+
+
 def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) -> tuple[Path, list[str]] | None:
     """Write mutant `n` of the file `at` (the source `src` itself, or a header it includes) and compile it into
     `mobj`: (the source compiled, the extra flags) on success, None when it does not compile. A header's mutant
     is written under include-relative path in a directory of its own put first on the quote-include path; a
-    libc++ header's, on the -I path (searched before the -isystem one that holds libc++)."""
+    libc++ header's, on the -I path (searched before the -isystem one that holds libc++). A compile a limit stops
+    raises MutantStopped: it did not show that the mutant does not build."""
     import buildcfg
     work = WORK / "mutants"
     if at == src:
@@ -1414,7 +1453,15 @@ def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) 
         mh.parent.mkdir(parents=True, exist_ok=True)
         mh.write_text(mtext, encoding="utf-8")
         msrc, extra = src, ["-I" if system else "-iquote", str(inc), "-iquote", str(src.parent)]
-    r = subprocess.run(buildcfg.cxx_command(msrc, mobj, extra), capture_output=True, text=True)
+    r, why = compile_run(buildcfg.cxx_command(msrc, mobj, extra), text=True)
+    if why:
+        raise MutantStopped(why)
+    from dread import limited
+    if r.returncode != 0 and limited.COMPILE_MEMORY and limited.posix_limit_applies() and limited.died_abnormally(r):
+        # (Linux) under RLIMIT_AS a compiler that dies by a signal or reports a crash or a failed allocation need not
+        # print the out-of-memory line run() looks for: it is a stopped compile all the same, never no_build
+        raise MutantStopped(f"ended abnormally under the memory limit ({limited.COMPILE_MEMORY:g} MiB; "
+                            f"exit {r.returncode})")
     return (msrc, extra) if r.returncode == 0 else None
 
 
@@ -1463,7 +1510,8 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
     is skipped. Each other is judged with the function's own `budget`, until MUTANTS have been judged (rejected,
     or passed) or MUTANT_TRIES tried: a `fail` rejects it; a pass that a targeted search (kill()) tells apart
     rejects it too; a pass the compiler shows to be the function itself (same_program()) is set aside; any other
-    pass is the survivor and ends the gate; an `inconclusive` is unjudged and counts for nothing. Gate.refusal()
+    pass is the survivor and ends the gate; an `inconclusive` is unjudged and counts for nothing; a mutant whose
+    compile a limit stops (MutantStopped) ends the gate, which then refuses (Gate.stopped). Gate.refusal()
     says whether a `behaves` stands. An input that tells a mutant apart joins EXTRA[a]: the function and every
     later mutant are judged on it too, so the caller judges the function again when EXTRA[a] grew."""
     import asmdiff
@@ -1483,7 +1531,11 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
         out, n = [], start
         while n < len(texts) and len(out) < MUTANT_BATCH:
             mobj = WORK / "mutants" / f"{a:x}_{n}.o"
-            built = compile_mutant(src, at, texts[n], mobj, n, a)
+            try:
+                built = compile_mutant(src, at, texts[n], mobj, n, a)
+            except MutantStopped as e:   # not a mutant that does not build: the gate stops and refuses
+                gate.stopped = f"mutant {n}: {e.args[0]}"
+                return [], n
             mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol] if built else []
             if not mine:
                 gate.no_build += 1
@@ -1497,7 +1549,7 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
     queue, nxt = [], 0
     with gate_judging(oracle):
         while True:
-            if gate.survivor or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
+            if gate.survivor or gate.stopped or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
                 break
             if not queue:
                 if nxt >= len(texts):
@@ -1537,7 +1589,7 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
                 gate.equivalent += 1
                 continue
             gate.survivor = f"mutant {n} passes too ({short(diff, 60)}), also after a targeted search"
-    gate.exhausted = nxt >= len(texts) and not queue
+    gate.exhausted = nxt >= len(texts) and not queue and not gate.stopped
     return gate
 
 
@@ -1626,7 +1678,8 @@ def same_program(src: Path, msrc: Path, symbol: str, minc: list[str] | None = No
 
     def code(path: Path, flags: list[str], extra: list[str], tag: str) -> bytes | None:
         out = work / f"{path.stem}_{tag}_tce{'_'.join(x.strip('-') for x in extra)}.o"
-        if subprocess.run(buildcfg.cxx_command(path, out, flags + extra), capture_output=True).returncode != 0:
+        r, _ = compile_run(buildcfg.cxx_command(path, out, flags + extra))
+        if r is None or r.returncode != 0:
             return None
         if not any(f.symbol == symbol for f in asmdiff.read_object(out)):
             return None
@@ -1639,7 +1692,8 @@ def same_program(src: Path, msrc: Path, symbol: str, minc: list[str] | None = No
     def ir(path: Path, flags: list[str], tag: str) -> str | None:
         out = work / f"{path.stem}_{tag}_tce.ll"
         cmd = [x for x in buildcfg.cxx_command(path, out, flags + ["-S", "-emit-llvm"]) if x != "-c"]
-        if subprocess.run(cmd, capture_output=True).returncode != 0 or not out.is_file():
+        r, _ = compile_run(cmd)
+        if r is None or r.returncode != 0 or not out.is_file():
             return None
         ll = out.read_text(encoding="utf-8", errors="replace")
         return ir_program(ll) if ir_function(ll, symbol) is not None else None
@@ -1890,6 +1944,20 @@ def table_lock(path: Path = TABLE, wait: float | None = -1.0, **kw):
     wait = TABLE_WAIT if wait is not None and wait < 0 else wait   # (-1: the default, read when called)
     return runlock.RunLock(path.parent, "equiv_test.py (writing " + path.name + ")", wait=wait, worktree=ROOT,
                            name=path.name + ".lock", export=False, **kw)
+
+
+def ledger_for(path: Path = TABLE) -> Path:
+    """The run records of a table (tools/dread/verdict_runs.py): data/verdict_runs.csv beside data/equivalence.csv."""
+    return path.with_name("verdict_runs.csv")
+
+
+SOURCE_BLOBS: dict[str, str] = {}   # source (relative) -> its git blob id when it was read for judging (run_stamp())
+
+
+def run_stamp(rel: str) -> dict:
+    """The run record's stamp of a verdict reached now, in this process, on the source `rel` (verdict_runs.stamp())."""
+    from dread import verdict_runs
+    return verdict_runs.stamp(rel, SOURCE_BLOBS.get(rel, ""))
 
 
 def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
@@ -2269,9 +2337,13 @@ def evidence_from(paths: list[Path], write: bool, path: Path = TABLE) -> int:
         for a in sorted(set(open_rows) - set(plan)):
             print(f"left: {a:#x} (no entry is exactly this row)")
         if write and plan:
+            from dread import verdict_runs
+            priors = {a: dict(table[a]) for a in plan}
             for a, (proof, crosscheck) in plan.items():
                 table[a]["proof"], table[a]["crosscheck"] = proof, crosscheck
             write_table(table, path)
+            verdict_runs.sync(table, verdict_runs.record_for_rows({a: table[a] for a in plan}, "evidence", priors),
+                              ledger_for(path))
     return 0
 
 
@@ -2744,6 +2816,25 @@ def prepare(oracle) -> None:
     initialisation; here both versions read the same guard (pair_statics), so it is an input like any word and
     each run takes the initialisation or skips it, as the inputs say."""
     oracle.preset_orig = {}
+    oracle.callee_bounds = lambda a: callee_bounds(oracle, a)
+
+
+CALLEE_BOUNDS: dict[int, dict] = {}   # address -> callee_bounds(), once per function
+
+
+def callee_bounds(oracle, a: int) -> dict:
+    """{callee: {width: ranges}}: what the direct callees of the original function at `a` can return by their own
+    code, when a row of data/unflippable_branches.csv for it whose proof holds names `callee`; {} for every other
+    function (tools/dread/unflippable.py callee_results). Each run of the function, the original's and the lift's,
+    draws the made-up result of a call to one of them from inside it (pcode_emu.Machine.callee_results): the proof
+    rests on what the callee's code returns, which the emulator, running no callee, otherwise makes up freely, so
+    a run would take the outcome the row proves impossible and coverage_verdict would refuse the verdict
+    (coordinator's decision on #1247: inputs stay free, only those calls' results are bounded)."""
+    got = CALLEE_BOUNDS.get(a)
+    if got is None:
+        from dread import unflippable
+        got = CALLEE_BOUNDS[a] = unflippable.callee_results(a, oracle.orig.function(a))
+    return got
 
 
 SOURCES: dict[Path, str] = {}  # object -> its source (a repository path), for the special members' labels
@@ -4714,6 +4805,247 @@ def append_verdict(path: Path | None, o: dict) -> None:
             fh.write(json.dumps({"rules": RULES, **{k: x for k, x in o.items() if not k.startswith("_")}}) + "\n")
 
 
+# --- the judgment cache (--cache; tools/equiv_audit.py run, the owner's go-ahead of 2026-12-13) ------------------
+# A dry --rejudge that is given --cache FILE takes, for a function whose fingerprint is the one an earlier verdict in
+# FILE was reached on, that verdict instead of judging the function again, and marks it "cached". The fingerprint
+# (row_fingerprint()) is everything this module's own judgment of the function reads that can differ between two
+# runs of the same tree on the same machine: the code as compiled now (its digest), the source text and the
+# include/ headers it reaches (with_headers(), which the mutants and own_file_helpers() read), the translation
+# unit's IR (the signature, parameters and result size judge() takes from it, and every type and declaration the
+# compiler used), the difference's kind, whether it is judged under --any-kind, the committed row, RULES and the
+# digest's format, the budget and the cross-check's bound, and, from the original's side (cache_prepare()), the
+# function's bytes, the P-code of its instruction words and the global tables of the P-code cache, its snapshot
+# (port_lift.SNAPSHOTS), and the ABI facts of the function and of each function its code branches to (facts as the
+# complete table holds them before anything is judged: a snapshot, so asking never changes the order facts are
+# computed in), and what names an original address across the tree (RESOLVER: the declarations' labels, the clones'
+# instantiations and the recorded special members' copies with their statuses). What the whole run shares (the tools, the data files, the original image, the build's recon files)
+# is tools/equiv_audit.py's half (cache_context()): it hands this module only entries reached under today's.
+# A verdict is taken only when it is a claim (proved, tested, behaves), has today's digest, passes evidence_ok(), and
+# no limit stopped it. Without --cache nothing here runs, and no verdict, line or file of a run changes. With it,
+# every verdict carries its function's "fingerprint", and a judged one the most memory the process held while the
+# function was proved and judged ("peak_mb", a sampled measurement: tools/equiv_audit.py schedules by it) and the
+# seconds that took ("seconds").
+CACHE_FORMAT = 1                     # raise when what row_fingerprint() covers changes
+CACHE: dict[int, dict] | None = None  # --cache: address -> the verdict FILE holds for it
+ORIGINAL_PARTS: dict[int, dict] = {}  # address -> the original's side of its fingerprint (cache_prepare())
+RESOLVER = "(absent)"                 # what names an address across the tree for every function (cache_prepare())
+ABSENT = "(absent)"
+PEAK_POLL = 0.5                      # seconds between two measurements of the process's memory (Meter)
+
+
+def canon(x):
+    """`x` as JSON that does not depend on the order a set or a dict was filled in: a fingerprint's input."""
+    if dataclasses.is_dataclass(x) and not isinstance(x, type):
+        return {"dataclass": type(x).__name__, "fields": [[f.name, canon(getattr(x, f.name))]
+                                                          for f in dataclasses.fields(x)]}
+    if isinstance(x, dict):
+        return {"dict": sorted(([canon(k), canon(v)] for k, v in x.items()), key=lambda kv: json.dumps(kv[0]))}
+    if isinstance(x, (set, frozenset)):
+        return {"set": sorted((canon(v) for v in x), key=json.dumps)}
+    if isinstance(x, (list, tuple)):
+        return [canon(v) for v in x]
+    if isinstance(x, bytes):
+        return {"bytes": x.hex()}
+    if x is None or isinstance(x, (str, int, float, bool)):
+        return x
+    if isinstance(x, Path):
+        return {"path": x.as_posix()}
+    return {"repr": repr(x)}   # (an object with no other form: an unstable repr only costs a cache miss)
+
+
+def fingerprint(parts) -> str:
+    """The sha256 of canon(parts)."""
+    return hashlib.sha256(json.dumps(canon(parts), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def sha256_text(text: str | None) -> str:
+    return ABSENT if text is None else hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    if not path.is_file():
+        return ABSENT
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def branch_targets(code: bytes, address: int) -> list[int]:
+    """Every address outside the function that its code branches to directly (B, BL, B.cond, CBZ/CBNZ, TBZ/TBNZ):
+    its direct callees, tail calls included, whose ABI facts its judgment reads."""
+    out = set()
+    end = address + len(code)
+    for i in range(0, len(code) - 3, 4):
+        w = int.from_bytes(code[i:i + 4], "little")
+        if w & 0x7C000000 == 0x14000000:                       # B, BL: imm26
+            off, bits = w & 0x3FFFFFF, 26
+        elif w & 0xFF000010 == 0x54000000 or w & 0x7E000000 == 0x34000000:   # B.cond, CBZ/CBNZ: imm19
+            off, bits = (w >> 5) & 0x7FFFF, 19
+        elif w & 0x7E000000 == 0x36000000:                     # TBZ/TBNZ: imm14
+            off, bits = (w >> 5) & 0x3FFF, 14
+        else:
+            continue
+        if off & (1 << (bits - 1)):
+            off -= 1 << bits
+        t = address + i + 4 * off
+        if not address <= t < end:
+            out.add(t)
+    return sorted(out)
+
+
+def read_cache(path: Path) -> dict[int, dict]:
+    """--cache: address -> an earlier verdict with its fingerprint, from a --json file or a .jsonl one. Fails open to
+    judging: a file that cannot be read or parsed is empty, and an entry without an address, a fingerprint, a digest
+    and a claim's verdict is left out (a later entry for an address wins)."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return {}
+    objs = []
+    if text.lstrip().startswith("["):
+        with contextlib.suppress(json.JSONDecodeError):
+            objs = json.loads(text)
+    else:
+        for line in text.splitlines():
+            with contextlib.suppress(json.JSONDecodeError):
+                objs.append(json.loads(line))
+    out = {}
+    for o in objs if isinstance(objs, list) else []:
+        if not isinstance(o, dict) or not all(isinstance(o.get(k), str) and o.get(k)
+                                              for k in ("address", "fingerprint", "digest", "verdict")):
+            continue
+        with contextlib.suppress(ValueError):
+            out[int(o["address"], 16)] = o
+    return out
+
+
+def resolver_part() -> str:
+    """RESOLVER: what names an original address across src/ and include/, not from the function's own unit: the
+    declarations' address labels and comments, the clones' instantiations, and the recorded special members' copies
+    with their functions' statuses, which say what address a symbol of our object stands for (tools/check.py's diff
+    cache reads them alike)."""
+    import check
+    from dread import special_copies
+    return fingerprint([check.labels().digest(), clone_names(), special_copies.digest_rows()])
+
+
+def cache_prepare(ctx: Context, targets, pcode: Path | None = None, snapshots: Path | None = None,
+                  resolver=resolver_part) -> None:
+    """The original's side of each target's fingerprint (ORIGINAL_PARTS), before anything is judged: its bytes, the
+    P-code of its words (and the cache's global tables; `pcode`, default build/port/pcode_cache.pickle), its snapshot
+    (`snapshots`, default port_lift.SNAPSHOTS), and the ABI facts of the function and of its branch_targets(), read
+    from a copy of the facts' tables as loaded (never asked: asking computes, in an order); and RESOLVER, every
+    function's. A target whose bytes or P-code cannot be read gets a part cache_hit() refuses."""
+    import pickle
+    global RESOLVER
+    if snapshots is None:
+        import port_lift
+        snapshots = port_lift.SNAPSHOTS
+    pcode = ROOT / "build" / "port" / "pcode_cache.pickle" if pcode is None else pcode
+    RESOLVER = resolver()
+    af = ctx.af
+    tables = {k: dict(getattr(af, k, None) or {}) for k in ("_facts", "_ret", "_saved_ret", "_shape", "_main")}
+    db = None
+    if pcode.is_file():
+        try:
+            with pcode.open("rb") as fh:
+                db = pickle.load(fh)
+        except Exception:   # (an unreadable cache is no input of a fingerprint: every target misses)
+            db = None
+    ops = db.get("ops") if isinstance(db, dict) and isinstance(db.get("ops"), dict) else None
+    shared = fingerprint([db.get(k) for k in ("userops", "registers", "opcodes")]) if ops is not None else ABSENT
+    for a in sorted(targets or ()):
+        try:
+            code = ctx.orig.function(a)
+        except Exception:
+            ORIGINAL_PARTS[a] = {"original": ABSENT}
+            continue
+        words = sorted({int.from_bytes(code[i:i + 4], "little") for i in range(0, len(code) - 3, 4)})
+        ORIGINAL_PARTS[a] = {
+            "original": hashlib.sha256(code).hexdigest(),
+            "pcode": ABSENT if ops is None else fingerprint([shared, [[w, ops.get(w, ABSENT)] for w in words]]),
+            "snapshot": sha256_file(snapshots / f"fn_{a:x}.snap"),
+            "facts": fingerprint([[x, [t.get(x, ABSENT) for t in tables.values()]]
+                                  for x in [a] + branch_targets(code, a)])}
+    del db, ops
+
+
+def row_fingerprint(row: dict, committed: dict | None, text: str, ll: str | None, args, any_kind: bool) -> str:
+    """The fingerprint of one function's judgment (the section's comment): `row` as main() builds it (address, file,
+    digest, kind, similarity, size), its committed row, the source text with its headers, the unit's IR."""
+    a = int(row["address"], 16)
+    return fingerprint({
+        "format": CACHE_FORMAT, "rules": RULES, "digest_format": DIGEST,
+        "row": {k: row.get(k) for k in ("address", "file", "digest", "kind", "similarity", "size")},
+        "committed": {k: (committed or {}).get(k) for k in ("digest", "verdict", "rules", "proof", "crosscheck")},
+        "text": sha256_text(text), "ir": sha256_text(ll),
+        "signature": SIGNATURES.get(a), "params": PARAMS.get(a), "result_size": RESULT_SIZES.get(a),
+        "any_kind": any_kind, "budget": args.budget, "cross_check_memory": args.cross_check_memory,
+        "kill": KILL, "tce": TCE, "resolver": RESOLVER, "original": ORIGINAL_PARTS.get(a, ABSENT)})
+
+
+def cache_hit(address: int, fp: str, digest_now: str) -> dict | None:
+    """The verdict --cache holds for this function, marked "cached", if it was reached on this fingerprint and is a
+    claim a judgment of today's code under today's rules could record (evidence_ok()), with no limit reached."""
+    o = (CACHE or {}).get(address)
+    part = ORIGINAL_PARTS.get(address)
+    if not isinstance(part, dict) or ABSENT in (part.get("original", ABSENT), part.get("pcode", ABSENT)) \
+            or RESOLVER == ABSENT:   # (an original side that could not be read: no hit, whatever FILE says)
+        return None
+    if o is None or o.get("fingerprint") != fp or o.get("digest") != digest_now or o.get("limit") \
+            or o.get("prove_only") or o.get("verdict") not in (PROVED, TESTED, BEHAVES) or evidence_ok(o) is not None:
+        return None
+    return {**{k: x for k, x in o.items() if k not in ("peak_mb", "seconds")}, "cached": True}
+
+
+class Meter:
+    """With --cache: the most memory the process and the processes it started held (tree_memory(), sampled every
+    PEAK_POLL seconds) and the seconds spent while each function was the current one (at()). What the process held
+    before a function started counts toward its peak, so a peak is if anything too high (the scheduler's bound)."""
+
+    def __init__(self, measure=None, poll: float = PEAK_POLL, clock=time.monotonic):
+        import os
+        import threading
+        if measure is None:
+            def measure(pid=os.getpid()):
+                return tree_memory(pid)
+        self.measure, self.poll, self.clock = measure, poll, clock
+        self.peak: dict[int, int] = {}
+        self.spent: dict[int, float] = {}
+        self.current, self.since = None, clock()
+        self.done = threading.Event()
+        self.thread = threading.Thread(target=self._watch, daemon=True)
+        self.thread.start()
+
+    def _sample(self) -> None:
+        a = self.current
+        if a is not None:
+            self.peak[a] = max(self.peak.get(a, 0), self.measure())
+
+    def _watch(self) -> None:
+        while not self.done.wait(self.poll):
+            self._sample()
+
+    def at(self, address: int | None) -> None:
+        """`address` is the function being proved or judged from now (None: none)."""
+        now = self.clock()
+        if self.current is not None:
+            self._sample()
+            self.spent[self.current] = self.spent.get(self.current, 0.0) + now - self.since
+        self.current, self.since = address, now
+        self._sample()
+
+    def stop(self) -> None:
+        self.at(None)
+        self.done.set()
+        self.thread.join()
+
+    def of(self, address: int) -> dict:
+        return {"peak_mb": round(self.peak.get(address, 0) / 2 ** 20), "seconds": round(self.spent.get(address, 0.0), 1)}
+
+
 def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
     """[(source, object, error)] with the project compiler; objects under build/equiv/."""
     import buildcfg
@@ -4723,7 +5055,9 @@ def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
         rel = src.relative_to(ROOT) if src.is_relative_to(ROOT) else Path(src.name)
         obj = WORK / rel.with_suffix(".o")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run(buildcfg.cxx_command(src, obj), capture_output=True, text=True)
+        r, why = compile_run(buildcfg.cxx_command(src, obj), text=True)
+        if why:   # a limit stopped it: its reason, in place of the compiler's first error line
+            return src, obj, why
         return src, obj, "" if r.returncode == 0 else (r.stderr.strip().splitlines() or ["compiler failed"])[0]
     with ThreadPoolExecutor(8) as ex:
         return list(ex.map(one, files))
@@ -4873,11 +5207,16 @@ def restamp(version: str, write: bool, path: Path = TABLE) -> int:
         # (the code was compiled with the table unlocked: under the lock, read it again and stamp only the rows that
         # still carry the digest this run judged)
         with table_lock(path):
+            from dread import verdict_runs
             now = read_table(path)
+            priors = {}
             for a, d in new.items():
                 if a in now and now[a]["digest"] == table[a]["digest"]:
+                    priors[a] = dict(now[a])
                     now[a]["digest"] = d
             write_table(now, path)
+            verdict_runs.sync(now, verdict_runs.record_for_rows({a: now[a] for a in priors}, "restamp", priors),
+                              ledger_for(path))
     return 1 if refused else 0
 
 
@@ -5066,6 +5405,12 @@ def main() -> int:
                     help="with --rejudge: only the rows at these addresses (0x...), before --shard; not with --write "
                          "(a partial --rejudge --write would take the other rows out). @FILE reads arguments from FILE, "
                          "one per line (tools/equiv_audit.py)")
+    ap.add_argument("--cache", type=Path, metavar="FILE",
+                    help="with a dry --rejudge: take the verdict FILE (--json or .jsonl) holds for a function whose "
+                         "fingerprint is the one it was reached on (row_fingerprint(); a claim, today's digest and "
+                         "rules, no limit) instead of judging it, marked \"cached\"; every verdict carries its "
+                         "fingerprint, and a judged one its peak memory and seconds. An empty FILE judges everything "
+                         "and records them (tools/equiv_audit.py run --cache)")
     ap.add_argument("--prune", action="store_true",
                     help="judge nothing: list the rows of data/equivalence.csv whose function is a byte match now "
                          "(status O in data/functions/) or defined by no source; with --write, take them out. "
@@ -5124,6 +5469,11 @@ def main() -> int:
         if args.rejudge or args.restamp or args.write_from or args.json:
             ap.error("--prune judges and rewrites nothing else: not with --rejudge, --restamp, --write-from or --json")
         return prune(args.version, args.write)
+    if args.cache is not None:
+        if not args.rejudge or args.write or args.write_from or args.prove_only:
+            ap.error("--cache goes with a dry --rejudge: not with --write, --write-from or --prove-only")
+        global CACHE
+        CACHE = read_cache(args.cache)
     if args.only is not None:
         if not args.rejudge or args.write:
             ap.error("--only goes with --rejudge, and not with --write")
@@ -5180,12 +5530,21 @@ def main() -> int:
     import asmdiff
     import check
     import port_lift
+    from dread import verdict_runs
+    verdict_runs.begin()   # (the run and this tool's blob, read before anything is judged: its records' stamp)
     ctx = Context(args.version)
+    meter = committed = None
+    if CACHE is not None:   # (the original's side of each fingerprint, before anything is judged)
+        cache_prepare(ctx, TARGETS)
+        committed = read_table()
+        meter = Meter()
     rows, _ = check.load_csv()
     by_name = check.csv_by_name(rows)
     jobs = []  # (address, object, source text, source, code)
     out = []
     for src, obj, err in compile_all(files):
+        if meter is not None:
+            meter.at(None)
         rel = src.relative_to(ROOT).as_posix() if src.is_relative_to(ROOT) else str(src)
         if err:
             if SHARD is None or SHARD[0] == 1:   # (no address to shard by: the first part reports it)
@@ -5202,6 +5561,7 @@ def main() -> int:
         if not mine:
             continue
         text = with_headers(src.read_text(encoding="utf-8", errors="replace"))
+        SOURCE_BLOBS[rel] = verdict_runs.git_blob(src.read_bytes(), rel)   # (the source judged: run_stamp())
         ll = ir_text(src)
         for res in mine:
             kind = asmdiff.classify(ctx.orig.function(res.address), codes[res.symbol]).split(" ")[0]
@@ -5218,18 +5578,28 @@ def main() -> int:
             size = result_size(ll, res.symbol) if ll else None
             if size:
                 RESULT_SIZES[res.address] = size
+            if CACHE is not None:
+                row["fingerprint"] = row_fingerprint(row, committed.get(res.address), text, ll, args,
+                                                     args.any_kind or res.address in behaved)
             if res.address in UNJUDGED:
                 continue
             if (done := resumed(res.address, row["digest"])) is not None:
+                if CACHE is not None and done.get("fingerprint") != row["fingerprint"]:
+                    done = {k: x for k, x in done.items() if k != "fingerprint"}   # (reached on other inputs)
                 out.append(done)
                 continue
+            if CACHE is not None:
+                if (hit := cache_hit(res.address, row["fingerprint"], row["digest"])) is not None:
+                    out.append(hit)
+                    continue
+                meter.at(res.address)
             # A function-local static of ours placed at the original's object: its initial bytes before anything
             # else (static_verdict(); neither proof nor the emulator, which reads the original's bytes there,
             # sees them)
             if by_symbol[res.symbol].statics:
                 got = static_verdict(ctx, obj, res.address, by_symbol[res.symbol])
                 if got is not None:
-                    out.append({**row, "verdict": got[0], "detail": got[1]})
+                    out.append({**row, "verdict": got[0], "detail": got[1], "run": run_stamp(rel)})
                     continue
             proof = None
             if kind == "registers":   # the walk first, then the symbolic proof (the module's docstring)
@@ -5259,6 +5629,8 @@ def main() -> int:
                 jobs.append((res.address, obj, text, row))
                 row["_src"], row["_symbol"], row["_code"], row["_proof"] = src, res.symbol, codes[res.symbol], proof
                 row["_identity"] = code_identity(codes[res.symbol], by_symbol[res.symbol].relocs)
+    if meter is not None:
+        meter.at(None)
     proved_n = sum(1 for _, _, _, r in jobs if r["_proof"]) + sum(1 for o in out if o["verdict"] == PROVED)
     print(f"{len(files)} files, {proved_n} proved, {len(jobs)} "
           f"{'' if args.any_kind else 'registers or order '}functions to test"
@@ -5287,6 +5659,9 @@ def main() -> int:
         import pcode_emu
         for n, (a, obj, text, row) in enumerate(jobs, 1):
             append_verdict(starts, {**row, "proof": row["_proof"]})   # (a supervised worker: what a limit stops)
+            if meter is not None:
+                meter.at(a)
+            began = time.time()
             pcode_emu.RELAXED.clear()
             UNFLIPPABLE_USED.pop(a, None)
             if row["_proof"]:   # (the cross-check, bounded: cross_check())
@@ -5346,12 +5721,22 @@ def main() -> int:
                 row["relaxed"] = sorted(relaxed)
                 note = f"rules {'+'.join(sorted(relaxed))} relaxed"
                 d = d.replace(": ", f": {note}; ", 1) if v == PROVED else f"{note}; {d}"
-            out.append({**row, "verdict": v, "detail": d})
+            if meter is not None:
+                meter.at(None)
+                row.update(meter.of(a))
+            out.append({**row, "verdict": v, "detail": d, "run": run_stamp(row["file"])})
             append_verdict(progress, out[-1])
+            if worker is None:   # (its wall clock, as the supervisor prints a worker's: equiv_audit.py's --times)
+                print(f"  {a:#x}: judged in {time.time() - began:.0f} s", flush=True)
             if all(b != a for b, _, _, _ in jobs[n:]):   # (an address listed twice keeps its state for the next)
                 release(oracle, a)
             if n % 25 == 0:
                 print(f"  {n} of {len(jobs)} ({time.time() - t:.0f} s)", flush=True)
+    if meter is not None:
+        meter.stop()
+        cached = sum(1 for o in out if o.get("cached"))
+        print(f"equiv_test: {cached} verdicts taken from --cache (same fingerprint), {len(jobs)} functions judged",
+              flush=True)
     for o in out:   # (the rules each verdict was judged under: record() takes only today's; a resumed one keeps its own)
         o.setdefault("rules", RULES)
         if args.prove_only:
@@ -5438,15 +5823,27 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
         for a in gone:
             print(f"row taken out: {a:#x} (was {table[a]['verdict']} under rules {table[a]['rules']})")
             del table[a]
+    runs = {}   # address -> the stamp of the verdict written (verdict_runs.record(): none makes it `unstamped`)
     for o in out:
         if int(o["address"] or "0", 16) in kept:
             proved = o["verdict"] == PROVED
+            # (the stamp is taken as the file has it: --write-from cannot tell a stamp this tool wrote from one
+            # edited into the --json file by hand, so an edited file gives a `judge` record the policy job accepts.
+            # Like a hand-computed record, only the pull request's re-judge catches that: tools/dread/verdict_runs.py)
+            runs[int(o["address"], 16)] = o.get("run")
             table[int(o["address"], 16)] = {"address": o["address"], "digest": o["digest"], "verdict": o["verdict"],
                                              "rules": str(RULES), "detail": short(o["detail"]),
                                              "proof": o["proof"] if proved else "",
                                              "crosscheck": short(o["crosscheck"]) if proved else ""}
             n += 1
     write_table(table, path)
+    from dread import verdict_runs
+    records = {a: verdict_runs.record(table[a], "judge", run) for a, run in runs.items()}
+    verdict_runs.sync(table, records, ledger_for(path))
+    unstamped = sum(1 for r in records.values() if r["mode"] == "unstamped")
+    if unstamped:
+        print(f"{unstamped} rows written with no run stamp (judged by an older equiv_test.py, or taken from a file no "
+              "run of it wrote): their records say `unstamped`, which the policy job refuses; judge them again")
     print(f"{n} rows written to {path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path} "
           f"({len(table)} in all)" + (f"; {refused} not recorded (see above)" if refused else ""))
     return 1 if refused else 0
@@ -5466,7 +5863,8 @@ def ir_text(src: Path) -> str | None:
     out = WORK / "ir" / rel.with_suffix(".ll")
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [x for x in buildcfg.cxx_command(src, out, ["-S", "-emit-llvm"]) if x != "-c"]
-    if subprocess.run(cmd, capture_output=True).returncode != 0 or not out.is_file():
+    r, _ = compile_run(cmd)
+    if r is None or r.returncode != 0 or not out.is_file():
         return None
     return out.read_text(encoding="utf-8", errors="replace")
 

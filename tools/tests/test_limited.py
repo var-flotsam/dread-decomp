@@ -239,5 +239,157 @@ class Limited(unittest.TestCase):
         self.assertEqual(seen, [(limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY)] * 2 + [(7.0, 300)] * 2)
 
 
+    def test_run_or_reason_gives_each_limit_its_own_reason(self):
+        ok = limited.run_or_reason([sys.executable, "-c", "print('out')"], 30, LIMIT, text=True)
+        self.assertEqual((ok[0].returncode, ok[0].stdout.strip(), ok[1]), (0, "out", None))
+        failed = limited.run_or_reason([sys.executable, "-c", "import sys; sys.exit(2)"], 30, LIMIT)
+        self.assertEqual((failed[0].returncode, failed[1]), (2, None))   # a failure is the compiler's, not a limit
+        slow = limited.run_or_reason([sys.executable, "-c", "import time; time.sleep(30)"], 1.0, LIMIT)
+        self.assertEqual(slow, (None, "did not compile in 1 s (killed)"))
+        for err, reason in ((limited.MemoryLimitExceeded(["clang"], 300), "exceeded the memory limit (300 MiB)"),
+                            (limited.LimitSetupFailed(["clang"], "no job"),
+                             "could not be put under the memory limit (no job)")):
+            with self.subTest(reason=reason), mock.patch.object(limited, "run", side_effect=err):
+                self.assertEqual(limited.run_or_reason(["clang"], 60, 300), (None, reason))
+
+    def test_a_model_s_text_has_the_short_limit_and_the_tree_s_files_the_long_one(self):
+        import match_batch as mb
+        self.assertEqual((limited.MODEL_COMPILE_TIMEOUT, limited.COMPILE_TIMEOUT), (10.0, 60.0))
+        seen = []
+
+        def record(cmd, timeout, memory=None, **kw):
+            seen.append((timeout, memory))
+            raise subprocess.TimeoutExpired(cmd, timeout)
+        cfg = mock.Mock(cxx_command=lambda src, obj: ["clang"])
+        with mock.patch.object(limited, "run", record), tempfile.TemporaryDirectory() as tmp:
+            for state in ({}, {"compile_timeout": 30.0, "model_compile_timeout": 5.0, "compile_memory": 300}):
+                with mock.patch.dict(mb._state, {"buildcfg": cfg, "asmdiff": None, "check": None}):
+                    for k in ("compile_timeout", "model_compile_timeout", "compile_memory"):
+                        mb._state.pop(k, None)
+                    mb._state.update(state)
+                    tree = mb.compile_source(Path(tmp) / "a.cpp", "src/a.cpp", Path(tmp) / "a.o")
+                    model = mb.compile_text("int x;\n", "src/a.cpp", Path(tmp) / "cand", model=True)
+                    self.assertEqual((tree, model), (limited.timed_out_text(seen[-2][0]),
+                                                     limited.timed_out_text(seen[-1][0])))
+        self.assertEqual(seen, [(60.0, 4096), (10.0, 4096), (30.0, 300), (5.0, 300)])
+
+    def test_every_compile_of_a_model_s_text_in_match_batch_takes_the_short_limit(self):
+        # each compile_text() of a text made with a model's answer passes model=True; the one that compiles a tree
+        # file with a barrier taken out (a person's text, in context()) keeps the long limit
+        import ast
+        import match_batch as mb
+        calls = {}
+        for fn in ast.walk(ast.parse(Path(mb.__file__).read_text(encoding="utf-8"))):
+            if isinstance(fn, ast.FunctionDef):
+                for c in ast.walk(fn):
+                    if isinstance(c, ast.Call) and getattr(c.func, "id", None) == "compile_text":
+                        calls.setdefault(fn.name, []).append(any(
+                            k.arg == "model" and getattr(k.value, "value", None) is True for k in c.keywords))
+        self.assertEqual(calls, {"context": [False], "judge_first": [True], "write_first_match": [True],
+                                 "judge": [True]})
+
+    def test_the_options_set_both_limits(self):
+        import match_batch as mb
+        with mock.patch.dict(mb._state), mock.patch.object(mb, "cmd_cost", lambda args: 0):
+            self.assertEqual(mb.main(["--model-compile-timeout", "4", "--compile-timeout", "40", "cost"]), 0)
+            self.assertEqual((mb._state["model_compile_timeout"], mb._state["compile_timeout"]), (4.0, 40.0))
+            mb.main(["cost"])
+            self.assertEqual((mb._state["model_compile_timeout"], mb._state["compile_timeout"]), (10.0, 60.0))
+
+
+class ProofTool(unittest.TestCase):
+    """tools/equiv_test.py's compiles (#1174, T6): each goes through limited.run with the defaults for a person's
+    text, a compile under the limits is subprocess.run's result, and one a limit stopped only takes evidence away:
+    the source is not judged (its reason recorded), same_program() finds no sameness and ir_text() no IR. A mutant's
+    stopped compile raises MutantStopped, which closes the mutation gate (test_equiv_mutation_gate.py): a mutant
+    that might survive must not be skipped because the machine was loaded."""
+
+    def setUp(self):
+        import buildcfg
+        import equiv_test
+        self.et = equiv_test
+        self.seen = []
+        for patch in (mock.patch.object(buildcfg, "cxx_command",
+                                        lambda src, obj, extra=None: ["clang", "-c", str(src), "-o", str(obj)]),):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def stopped(self, err):
+        def run(cmd, timeout, memory=None, **kw):
+            self.seen.append((timeout, memory))
+            raise err
+        return mock.patch.object(limited, "run", run)
+
+    def test_the_defaults_reach_every_compile_and_a_compile_under_them_is_unchanged(self):
+        done = subprocess.CompletedProcess(["clang"], 0, b"", b"")
+
+        def run(cmd, timeout, memory=None, **kw):
+            self.seen.append((timeout, memory))
+            return done
+        with mock.patch.object(limited, "run", run):
+            self.assertEqual(self.et.compile_run(["clang"]), (done, None))
+        self.assertEqual(self.seen, [(limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY)])
+        # (the real thing, with Python as the compiler: the result is subprocess.run's, output and all)
+        cmd = [sys.executable, "-c", "import sys; print('o'); print('e', file=sys.stderr); sys.exit(1)"]
+        plain = subprocess.run(cmd, capture_output=True)
+        got, why = self.et.compile_run(cmd)
+        self.assertEqual((got.returncode, got.stdout, got.stderr, why), (plain.returncode, plain.stdout, plain.stderr,
+                                                                         None))
+
+    def test_a_stopped_compile_only_takes_evidence_away(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            src = tmp / "a.cpp"
+            src.write_text("int f() { return 1; }\n", encoding="utf-8")
+            (tmp / "work" / "mutants").mkdir(parents=True)   # (the caller's, in the mutation check)
+            with mock.patch.object(self.et, "WORK", tmp / "work"), mock.patch.object(self.et, "ROOT", tmp):
+                for err, reason in ((subprocess.TimeoutExpired(["clang"], 60.0), "did not compile in 60 s (killed)"),
+                                    (limited.MemoryLimitExceeded(["clang"], 4096),
+                                     "exceeded the memory limit (4096 MiB)")):
+                    with self.subTest(reason=reason), self.stopped(err):
+                        self.assertEqual(self.et.compile_all([src]),
+                                         [(src, tmp / "work" / "a.o", reason)])   # not judged; why, in the detail
+                        with self.assertRaises(self.et.MutantStopped) as stop:   # closes the mutation gate
+                            self.et.compile_mutant(src, src, "int f() { return 2; }\n", tmp / "m.o", 0, 0x7100000100)
+                        self.assertEqual(stop.exception.args, (reason,))
+                        self.assertIsNone(self.et.same_program(src, src, "_Z1fv"))   # no sameness
+                        self.assertIsNone(self.et.ir_text(src))
+        self.assertTrue(self.seen)
+        self.assertEqual(set(self.seen), {(limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY)})
+
+    def test_a_mutant_compile_that_dies_under_the_memory_limit_stops_the_gate_on_linux(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            src = tmp / "a.cpp"
+            src.write_text("int f() { return 1; }\n", encoding="utf-8")
+            (tmp / "work" / "mutants").mkdir(parents=True)
+
+            def result(code, err):
+                return subprocess.CompletedProcess(["clang"], code, "", err)
+
+            def run(r):
+                return mock.patch.object(limited, "run", lambda cmd, timeout, memory=None, **kw: r)
+
+            def mutant():
+                return self.et.compile_mutant(src, src, "int f() { return 2; }\n", tmp / "m.o", 0, 0x7100000100)
+            died = [result(-9, ""), result(137, ""), result(1, "clang: error: clang frontend command failed due to "
+                                                                "signal (use -v to see invocation)\n"),
+                    result(1, "error: unable to execute command: Cannot allocate memory\n")]
+            with mock.patch.object(self.et, "WORK", tmp / "work"), mock.patch.object(self.et, "ROOT", tmp):
+                for r in died:
+                    with self.subTest(r=r.returncode, err=r.stderr), run(r):
+                        with mock.patch.object(limited, "posix_limit_applies", lambda: True):
+                            with self.assertRaises(self.et.MutantStopped):
+                                mutant()
+                        with mock.patch.object(limited, "posix_limit_applies", lambda: False):   # Windows: as before
+                            self.assertIsNone(mutant())
+                # an ordinary error stays a mutant that does not build; a success is a build
+                with run(result(1, "a.cpp:1:1: error: expected ';'\n")), \
+                        mock.patch.object(limited, "posix_limit_applies", lambda: True):
+                    self.assertIsNone(mutant())
+                with run(result(0, "")), mock.patch.object(limited, "posix_limit_applies", lambda: True):
+                    self.assertIsNotNone(mutant())
+
+
 if __name__ == "__main__":
     unittest.main()

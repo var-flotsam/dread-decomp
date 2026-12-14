@@ -2427,7 +2427,7 @@ address,size,name,name_source,subsystem,status
 0x7100475244,300,fn_7100475244,unknown,game/ai?,O
 0x7100475370,36,fn_7100475370,unknown,unknown,O
 0x7100475394,160,fn_7100475394,unknown,game/ai?,O
-0x7100475434,252,fn_7100475434,unknown,game/ai?,U
+0x7100475434,252,fn_7100475434,unknown,game/ai?,O
 0x7100475530,52,fn_7100475530,unknown,unknown,O
 0x7100475564,160,fn_7100475564,unknown,unknown,O
 0x7100475604,1192,fn_7100475604,unknown,unknown,U
@@ -5385,7 +5385,7 @@ address,size,name,name_source,subsystem,status
 0x71004df84c,76,fn_71004df84c,unknown,game/ai?,O
 0x71004df898,96,fn_71004df898,unknown,game/ai?,O
 0x71004df8f8,40,fn_71004df8f8,unknown,game/ai?,O
-0x71004df920,396,fn_71004df920,unknown,game/ai?,U
+0x71004df920,396,fn_71004df920,unknown,game/ai?,O
 0x71004dfaac,32,fn_71004dfaac,unknown,game/ai?,O
 0x71004dfacc,28,CDaivoAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x71004dfae8,132,fn_71004dfae8,unknown,game/ai?,O

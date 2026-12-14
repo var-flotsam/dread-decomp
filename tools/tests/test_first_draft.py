@@ -777,7 +777,7 @@ def answer(cid, *codes, stop="end_turn"):
         "usage": {"input_tokens": 1000, "output_tokens": 1000, "cache_read_input_tokens": 3000}}}}
 
 
-def fake_compile_text(text, path, where, keep=False):
+def fake_compile_text(text, path, where, keep=False, model=False):
     """A made-up compiler: a function's grade is the marker in its body; BROKEN does not build; CHANGES in the
     text changes the code of every function."""
     import re

@@ -45,12 +45,15 @@ bool fn_7100362938(UnkAttack_7100362938* self) {
     if (!ai || !cls || !limit)
         return false;
     f32 range = ai->vf_0x670();
-    if (limit->field_0x118 >= 0.001f) {
+    if (!(limit->field_0x118 < 0.001f)) {
         f32 r2 = range * range;
         owner = self->field_0x8;
-        base::math::CVector3D a = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
-        base::math::CVector3D b = {target->field_0x44, target->field_0x54, target->field_0x64};
-        return !(LengthSq(b - a) > r2);
+        f32 dy = target->field_0x54 - owner->field_0x54;
+        f32 dx = target->field_0x44 - owner->field_0x44;
+        f32 dz = target->field_0x64 - owner->field_0x64;
+        f32 distSq = dz * dz + (dy * dy + dx * dx);
+        if (!(distSq > r2))
+            return true;
     }
     return false;
 }

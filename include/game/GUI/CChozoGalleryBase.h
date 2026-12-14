@@ -6,3 +6,5 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 extern base::global::CStrId g_unk_717275ce28 __attribute__((visibility("hidden")));
+void fn_7100af9cd0();
+extern void* g_unk_7101a98af8[];
