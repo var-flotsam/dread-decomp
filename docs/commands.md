@@ -628,8 +628,8 @@ Judge the committed verdicts of data/equivalence.csv again and compare (the revi
 python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out R.txt --formats-out F.txt
 python tools/equiv_audit.py compare --json build/v3/rj_1.json --shard 1/4    # a dry --rejudge --shard 1/4 run
 python tools/equiv_audit.py changed --base B.csv --out R.txt --tools-changed --seed SHA:N --sample-out S.txt
-python tools/equiv_audit.py pr-rows --version 2.1.0 --rows R.txt --formats F.txt --sample S.txt --out J.txt       --sampled-out K.txt --limit 240
-python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --sampled @K.txt --budget 40 --limit 240       --work build/equiv-ci
+python tools/equiv_audit.py pr-rows --version 2.1.0 --rows R.txt --formats F.txt --sample S.txt --out J.txt       --sampled-out K.txt --limit 240 --recorded SR.txt
+python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --sampled @K.txt --budget 40 --limit 240       --work build/equiv-ci --agreed-out A.txt
 python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
 python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
 python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --parallel-gb 24 --jobs 4    # the same, faster
@@ -828,6 +828,29 @@ Decide whether the coordinator may merge a pull request now, from `gh pr view --
 ```sh
 python tools/merge_ready.py [--allow-skip] < pr.json   # pr.json: gh pr view N --json "$(python tools/merge_ready.py --fields)"
 python tools/merge_ready.py --fields                   # the gh fields it reads
+```
+
+### `tools/train.py`
+
+Land several ready pull requests with one run of the checks: a train.
+
+```sh
+python tools/train.py plan [--lane tools|matching|all] [N ...]
+python tools/train.py build --lane tools|matching|all [--max 15] [--name claude/train-YYYYMMDD-K] [--push] [--open] [N ...]
+python tools/train.py members <commit> [--base origin/main]
+python tools/train.py status <train pull request>
+```
+
+### `tools/ci_records.py`
+
+Which slow steps of the self-hosted check already passed with the inputs they have now (the runner's ledger).
+
+```sh
+python tools/ci_records.py have abi|fnlist
+python tools/ci_records.py record abi|fnlist
+python tools/ci_records.py judged --rows R.txt [--formats F.txt] [--sample S.txt --sample-recorded SR.txt]
+python tools/ci_records.py record verdict --rows AGREED.txt
+python tools/ci_records.py list
 ```
 
 ### `tools/gen_commands.py`

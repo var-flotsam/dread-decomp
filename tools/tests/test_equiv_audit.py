@@ -145,6 +145,49 @@ class Run(unittest.TestCase):
         self.assertEqual(calls[2], (["0x20", "0x30"], 2 * equiv_audit.BUDGET, None))
         self.assertEqual(bad, 1)   # 0x30 is still inconclusive with twice the budget; 0x20 is reproduced
 
+    def test_the_rows_reproduced_are_listed_after_each_pass(self):
+        """--agreed-out (tools/ci_records.py records them): the rows judged again at least as well, on the code
+        their digest names; never a row not reproduced, a disagreement or one whose fresh digest is another's."""
+        seen = []
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            table = t / "eq.csv"
+            table.write_text("address,digest,verdict,rules,detail\n0x10,a2:x,proved,11,\n0x20,a2:x,behaves,11,\n"
+                             "0x30,a2:x,tested,11,\n0x40,a2:x,tested,11,\n0x50,a2:x,proved,11,\n", encoding="utf-8")
+            out = t / "agreed.txt"
+            out.write_text("0x999\n", encoding="utf-8")     # an earlier run's list on the runner
+
+            def rejudge(version, only, work, json_path, budget, shard, python=None):
+                seen.append(out.read_text(encoding="utf-8").splitlines())
+                second = budget > equiv_audit.BUDGET
+                verdicts = {"0x10": "proved", "0x20": "behaves" if second else "inconclusive",
+                            "0x30": "inconclusive", "0x40": "proved", "0x50": "tested"}
+                entries = [fresh(int(a, 16), verdicts[a]) for a in only.read_text(encoding="utf-8").split()]
+                for e in entries:
+                    if e["address"] == "0x40":
+                        e["digest"] = "a2:other"             # better, but of other code than the row's
+                json_path.write_text(json.dumps(entries), encoding="utf-8")
+            with mock.patch.object(equiv_audit, "rejudge", rejudge), mock.patch("builtins.print"), \
+                    mock.patch.object(equiv_audit, "missing_inputs", lambda version: []):
+                bad = equiv_audit.run("2.1.0", table, None, 1, t / "work", equiv_audit.BUDGET, agreed_out=out)
+            listed = out.read_text(encoding="utf-8").splitlines()
+        # (each line names the source the row was judged from: tools/ci_records.py keys tested and behaves rows on it)
+        self.assertEqual(seen, [[], ["0x10 src/x.cpp"]])   # emptied before pass 1; pass 1's rows there before pass 2
+        self.assertEqual(listed, ["0x10 src/x.cpp", "0x20 src/x.cpp"])   # 0x20 reproduced in pass 2; 0x30 not,
+        # 0x40 stale, 0x50 worse
+        self.assertEqual(bad, 2)                    # 0x30 and 0x50
+
+    def test_no_claim_leaves_an_empty_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            table = t / "eq.csv"
+            table.write_text("address,digest,verdict,rules,detail\n0x10,a2:x,proved,11,\n", encoding="utf-8")
+            out = t / "agreed.txt"
+            out.write_text("0x10\n", encoding="utf-8")
+            with mock.patch("builtins.print"):
+                self.assertEqual(equiv_audit.run("2.1.0", table, set(), 1, t / "w", 60.0, agreed_out=out), 0)
+            self.assertEqual(out.read_text(encoding="utf-8"), "")
+
     def test_a_missing_input_fails_before_anything_is_judged(self):
         with tempfile.TemporaryDirectory() as tmp:
             table = Path(tmp) / "eq.csv"

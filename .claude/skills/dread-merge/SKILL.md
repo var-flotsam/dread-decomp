@@ -13,6 +13,9 @@ head commit that was checked.
 
 Arguments: `$ARGUMENTS` (the pull request's number, then optionally `allowskip`).
 
+Several ready pull requests can land together with one run of the checks: /dread-train builds the train, and this
+procedure then merges the train's own pull request like any other.
+
 ## Before running it
 
 1. **Is it yours to merge?** The coordinator of a piece of work merges it; the owner merges major, sweeping

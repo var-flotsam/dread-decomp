@@ -99,6 +99,30 @@
 # wait for each other. Its own output, whose details may quote values the emulator saw, stays in those
 # directories (never uploaded); the log gets addresses, source paths, verdict words and counts only.
 #
+# Steps that already passed (tools/ci_records.py, whose docstring has the rule and what it leaves out). The whole
+# check is skipped by one hash over DECOMP_PATHS (above), so a change to any of those files, on the branch or on
+# main, starts a full run, and the three slow steps used to be decided by the pull request's own diff alone: a
+# branch that merged main three times while it waited ran them four times with nothing they read changed. Each of
+# them now writes a record when it passes, keyed by the hash of its own inputs at the commit under test, into a
+# ledger on the runner (build\ci-records\passed.tsv; hashes, addresses and times, never uploaded), and a pull
+# request or push run whose step has that key skips it:
+#   - the result-used facts: the tracked files ABI_PATHS matches;
+#   - the function list's regeneration: the tracked files FNLIST_PATHS matches (the check against the dump still
+#     runs every time);
+#   - the verdicts step: one record per claim row judged again with a verdict at least as good, on the code its
+#     digest names: the proof tools (every tools/ and .github/ file DECOMP_PATHS or EQUIV_TOOLS matches, and
+#     EQUIV_TOOLS' data files), the address and the whole row, and for a `tested` or `behaves` row the blob of the
+#     source file it was judged from (its mutation gate reads the source text). Rows with a record are taken out of
+#     the changed and the format-only lists before pr-rows counts its cap, so the cap is over the rows still to
+#     judge: its reason is the step's time, and a recorded row takes none. A recorded sampled row keeps its place in
+#     the sample (pr-rows --recorded) and is not judged again, so records never leave the sample short of rows,
+#     which pr-rows refuses. Passing the cap in steps, across pushes or train members, is allowed (the owner,
+#     2026-12-14: the cap is about time only). A pull request that lands in a train
+#     (tools/train.py) is judged in its own run, and the train's run judges only what no member's run did.
+# The conditions that decide whether a step is asked for are unchanged, and a nightly or manual run reads no
+# record, so a record can only take a run away. The ledger is on the runner because the Actions cache of one pull
+# request's run is readable by that pull request alone. A lost ledger means every step runs.
+#
 # Priority. The runner is started by a Task Scheduler task, and Task Scheduler starts tasks at priority 7 by default,
 # Windows' BELOW_NORMAL class, which every child process inherits. While the PC is busy with anything at
 # normal priority the check then got only leftover CPU: a check that takes 3 minutes at night took 62 in
@@ -147,10 +171,11 @@ env:
   # Changed paths (tools/changed_paths.py list: diff-tree, no renames, submodules counted) that make a pull request run the check: everything
   # the matching build compiles or includes, the statuses it writes, and the tools that do it: check.py,
   # every tools/ module it imports (transitively, function-level imports included) and the data/ files
-  # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
+  # they name, and tools/ci_records.py, which decides which of the job's slow steps run. tools/tests/
+  # test_decomp_paths.py derives that closure and fails when a member is missing
   # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|verdict_runs|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|shared_statics|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes|unflippable_branches)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|changed_paths|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_vtable_addresses|gen_functions_csv|fnlist_check|unflippable)\.py$|^tools/ghidra/(pcode|common)\.py$|^\.gitmodules$|^\.gitattributes$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|verdict_runs|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|shared_statics|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes|unflippable_branches)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|changed_paths|ci_records|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_vtable_addresses|gen_functions_csv|fnlist_check|unflippable)\.py$|^tools/ghidra/(pcode|common)\.py$|^\.gitmodules$|^\.gitattributes$|^\.github/workflows/check-local\.yml$
   # Changed paths that also run the result-used check (tools/abi_facts.py --check-result-used, about six minutes):
   # the modules its analysis runs. Its answer depends only on the original, the Ghidra export and these tools, never on
   # src/, so a pull request that matches functions does not pay for it. data/functions/ is left out on purpose (every
@@ -435,22 +460,29 @@ jobs:
       # --check-result-used; review of 2026-12-01, follow-up (e)): a function answered "result unused" whose result a
       # caller reads would let equiv_test.py prove a pair that differs in it. Reads the dump and build\ghidra_export
       # (a junction in the runner's checkout, as for boot-nightly.yml), not the step above's objects; about six minutes,
-      # so only when a pull request or push changes ABI_PATHS, and on every nightly and manual run. Prints counts and
-      # addresses only.
+      # so only when a pull request or push changes ABI_PATHS, and on every nightly and manual run; and not again when
+      # it already passed on this runner with the same ABI_PATHS files (tools/ci_records.py `have abi` exits 0; the
+      # header, "Steps that already passed"). Prints counts and addresses only.
       - name: Result-used facts (tools/abi_facts.py --check-result-used)
         if: needs.changes.result != 'success' || needs.changes.outputs.abi == 'true'
         shell: powershell
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          & $py tools/ci_records.py have abi
+          if ($LASTEXITCODE -eq 0) { exit 0 }
           & $py tools/abi_facts.py --version 2.1.0 --check-result-used
-          exit $LASTEXITCODE
+          $rc = $LASTEXITCODE
+          if ($rc -eq 0) { & $py tools/ci_records.py record abi }
+          exit $rc
       # The function list, the denominator of every progress figure, against the dump (tools/fnlist_check.py; review of
       # 2026-12-01, V5): the rows' addresses and sizes are the ones .eh_frame and the Ghidra export (build\ghidra_export,
       # a junction as above) give, they lie in the text section, and the bytes no row covers are padding; seconds, on
       # every run. With --derived it also regenerates the list into build\fnlist and compares addresses, sizes and L
       # flags (about two minutes): when a pull request or push changes FNLIST_PATHS, and on every nightly and manual
-      # run. Prints addresses, names and counts only.
+      # run; and not again when the regeneration already passed on this runner with the same FNLIST_PATHS files
+      # (tools/ci_records.py `have fnlist` exits 0; the header, "Steps that already passed"): the check against the
+      # dump then runs alone. Prints addresses, names and counts only.
       - name: Function list (tools/fnlist_check.py)
         shell: powershell
         env:
@@ -458,12 +490,20 @@ jobs:
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
-          if ($env:DERIVE -eq 'true') {
+          $derive = $env:DERIVE -eq 'true'
+          if ($derive) {
+            & $py tools/ci_records.py have fnlist
+            if ($LASTEXITCODE -eq 0) { $derive = $false }
+          }
+          if ($derive) {
             & $py tools/fnlist_check.py --version 2.1.0 --derived
+            $rc = $LASTEXITCODE
+            if ($rc -eq 0) { & $py tools/ci_records.py record fnlist }
           } else {
             & $py tools/fnlist_check.py --version 2.1.0
+            $rc = $LASTEXITCODE
           }
-          exit $LASTEXITCODE
+          exit $rc
       # The classes of the virtual tables (tools/gen_vtable_classes.py --check): data/vtable_classes.csv is what the
       # dump and data/ (the function list's names, the reflection's parents) give today. Seconds; prints counts only.
       - name: Vtable classes (tools/gen_vtable_classes.py --check)
@@ -529,7 +569,13 @@ jobs:
       # slowed since its last judge, can still run to both limits; passing over only takes the slow rows it knows
       # of out of the usual case (0x710119780c alone cost 240 + about 300 s on every branch).
       # A `changes` job that did not succeed fails the step (the rows are unknown). equiv_test.py's own output stays
-      # in build\equiv-ci.
+      # in build\equiv-ci. Before pr-rows, tools/ci_records.py `judged` takes out of the changed and format-only lists
+      # the rows a run on this runner already judged again under the same proof tools, row for row (the header, "Steps
+      # that already passed"): the cap and the worst case above are over the rows left. The sample's order stays whole;
+      # its recorded rows go to sample_recorded.txt, and pr-rows (--recorded) keeps each in its place without judging
+      # it, so a record never makes pr-rows refuse for too few sampled rows. `run` lists the rows it reproduced
+      # (--agreed-out), and they are recorded whatever `run`'s result, so a run that fails on one row does not judge
+      # the others again (a step stopped at its timeout records nothing).
       - name: Verdicts this pull request adds or changes (tools/equiv_audit.py)
         if: github.event_name == 'pull_request' && vars.SELF_HOSTED_EQUIV_PR == 'true'
         timeout-minutes: 210
@@ -559,22 +605,26 @@ jobs:
           # nor truncates its file, so an empty ROWS used to leave the previous pull request's rows to be read
           # (#1216's 166 rows failed #1218, which changed none). Every per-run input is removed first and written
           # from an array, which gives an empty file for an empty list.
-          foreach ($f in 'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt', 'sampled.txt') {
+          foreach ($f in 'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt', 'sampled.txt', 'agreed.txt', 'sample_recorded.txt') {
             Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path 'build\equiv-ci' $f)
           }
           Set-Content -Encoding ascii -Path 'build\equiv-ci\changed.txt' -Value @($env:ROWS -split ' ' | Where-Object { $_ })
           Set-Content -Encoding ascii -Path 'build\equiv-ci\formats.txt' -Value @($env:FORMATS -split ' ' | Where-Object { $_ } | ForEach-Object { $_ -replace '=', ' ' })
           Set-Content -Encoding ascii -Path 'build\equiv-ci\sample.txt' -Value @($env:SAMPLE -split ' ' | Where-Object { $_ })
+          # (always exits 0; on an error the lists stay whole)
+          & $py tools/ci_records.py judged --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --sample-recorded 'build\equiv-ci\sample_recorded.txt'
           # @( ) keeps $accept an array: a one-element result of a bare `if` is unrolled to a string, and splatting a
           # string into a native command passes its characters one by one (#1216).
           $accept = @(if ($env:ACCEPTED -eq 'true') { '--over-cap-label' })
-          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --sampled-out 'build\equiv-ci\sampled.txt' --limit 240 --head $env:PR_HEAD --repo $env:REPO @accept
+          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --sampled-out 'build\equiv-ci\sampled.txt' --recorded 'build\equiv-ci\sample_recorded.txt' --limit 240 --head $env:PR_HEAD --repo $env:REPO @accept
           if ($LASTEXITCODE -ne 0) {
             Write-Output "::error::pr-rows refused (the lines above): more verdict rows changed than a pull request's check judges, or too few sampled rows left; a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
             exit 1
           }
-          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --sampled '@build\equiv-ci\sampled.txt' --budget 40 --limit 240 --work 'build\equiv-ci'
-          exit $LASTEXITCODE
+          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --sampled '@build\equiv-ci\sampled.txt' --budget 40 --limit 240 --work 'build\equiv-ci' --agreed-out 'build\equiv-ci\agreed.txt'
+          $rc = $LASTEXITCODE
+          & $py tools/ci_records.py record verdict --rows 'build\equiv-ci\agreed.txt'
+          exit $rc
       # Counts only (no code): the day's matched and finished shares, computed from the cache the check just
       # wrote, so the daily record (tools/daily.py) has a fresh "finished" figure without a commit to main.
       - name: Daily progress (counts only)

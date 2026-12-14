@@ -1359,6 +1359,11 @@ NOT_IN_STEP_11 = {
     ("changed_paths.py", "match"): "decides which jobs run from the pull request's changed paths, not a gate",
     ("changed_paths.py", "count"): "decides which jobs run from the pull request's changed paths, not a gate",
     ("changed_paths.py", "inputs"): "the cache key of a recorded pass, not a gate",
+    ("ci_records.py", "have"): "asks the self-hosted runner's ledger whether a slow step already passed with the "
+                               "inputs it has now; it decides whether that step runs, not a gate",
+    ("ci_records.py", "record"): "writes that ledger after a step passed, not a gate",
+    ("ci_records.py", "judged"): "takes the verdict rows the runner already judged again out of the lists the "
+                                 "re-judge reads, not a gate",
     ("daily.py", "--ref"): "the daily record, a report (`continue-on-error`), not a gate",
     ("fetch_toolchains.py", "9.0.1"): "toolchain setup, not a gate",
     ("fetch_sources.py", "libcxx-9.0.1.src"): "toolchain setup, not a gate",

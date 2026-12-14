@@ -66,12 +66,17 @@ details may quote values the emulator saw, goes to files under --work (build/, n
              exit 1 past --cap (unless --over-cap-label and a successful full re-judge of --head, or of an earlier
              commit of it on --branch with no verdict input changed since, found by the gh CLI in --repo:
              over_cap_accepted()), and the first --sample-size rows of the sample's order that main's runs in
-             --times did not record as near --limit, exit 1 when fewer are left (builds src/)
+             --times did not record as near --limit, exit 1 when fewer are left; a row of --recorded (judged
+             already on the runner: tools/ci_records.py) keeps its place in the sample and is not judged (builds
+             src/)
   compare    fresh verdicts (equiv_test.py --json files or their .jsonl companions) against the table
   run        pass 1 (sequential --shard parts, one equiv_test.py process at a time), compare, pass 2 with twice the
              budget for the rows not reproduced or timed out, the final comparison; exit 1 on a disagreement or on
              a row still timed out that is not one of --sampled, that is while fewer than half of --sampled (or
-             none) agree, or whose --times history holds a disagreement. With --cache, a claim whose fingerprint
+             none) agree, or whose --times history holds a disagreement. --agreed-out lists the rows reproduced,
+             which the check job records (tools/ci_records.py) so that the next run of the pull request, or of a
+             train that carries it, judges only the rest; `pr-rows` then counts its cap over the rows still to
+             judge. With --cache, a claim whose fingerprint
              is unchanged since its last successful judgment by a run on main takes that judgment (the judgment
              cache's section; --refresh takes none; --cache-local: this machine's own store), and
              with --parallel-gb the claims of a small recorded peak memory are judged first, --jobs processes at
@@ -83,9 +88,9 @@ Usage:
   python tools/equiv_audit.py compare --json build/v3/rj_1.json --shard 1/4    # a dry --rejudge --shard 1/4 run
   python tools/equiv_audit.py changed --base B.csv --out R.txt --tools-changed --seed SHA:N --sample-out S.txt
   python tools/equiv_audit.py pr-rows --version 2.1.0 --rows R.txt --formats F.txt --sample S.txt --out J.txt \
-      --sampled-out K.txt --limit 240
+      --sampled-out K.txt --limit 240 --recorded SR.txt
   python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --sampled @K.txt --budget 40 --limit 240 \
-      --work build/equiv-ci
+      --work build/equiv-ci --agreed-out A.txt
   python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
   python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
   python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --parallel-gb 24 --jobs 4    # the same, faster
@@ -993,6 +998,24 @@ def missing_inputs(version: str) -> list[str]:
     return missing
 
 
+def reproduced(findings: list[Finding]) -> list[int]:
+    """The rows of `findings` judged again with a verdict at least as good as the committed one, on the code the
+    row's digest names (a fresh digest other than the row's is not this row's code): what tools/ci_records.py records,
+    so that a later run of the same pull request, or of a train that carries it, does not judge them again."""
+    return [f.address for f in findings if f.outcome in ("agrees", "better") and not f.stale]
+
+
+def write_agreed(path: Path, *passes: list[Finding]) -> None:
+    """--agreed-out: the rows reproduced() names in any of `passes`, `ADDRESS [SOURCE]` a line, the source being the
+    file equiv_test.py judged it from (tools/ci_records.py keys a `tested` or `behaves` row on that file)."""
+    files: dict[int, str] = {}
+    for findings in passes:
+        keep = set(reproduced(findings))
+        files.update({f.address: f.file for f in findings if f.address in keep})
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{a:#x} {files[a]}".rstrip() + "\n" for a in sorted(files)), encoding="utf-8")
+
+
 # --- the judgment cache and the scheduler of a full re-judge (the owner's go-ahead of 2026-12-13) -----------------
 # `run --cache` skips a claim whose fingerprint is the one its last successful judgment by a run on main was reached
 # on (provenance: MAIN_REF's comment below).
@@ -1303,7 +1326,7 @@ def cache_today() -> str:
 def run(version: str, table_path: Path, only: set[int] | None, shards: int, work: Path, budget: float,
         limit: float | None = None, sampled: set[int] | None = None, times: Path | None = None,
         cache: Path | None = None, refresh: bool = False, parallel_gb: float = 0.0, jobs: int = JOBS,
-        local: bool = False, take: float = 100.0) -> int:
+        local: bool = False, take: float = 100.0, agreed_out: Path | None = None) -> int:
     """`run`: pass 1 in `shards` sequential parts, the comparison, pass 2 (twice the budget, and twice `limit`) for
     the rows not reproduced or timed out, the final comparison. The number of failures: disagreements, and rows
     still timed out after pass 2 that are not in `sampled` (a missing input counts as one). A row of `sampled` still
@@ -1315,7 +1338,12 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     `refresh`: none is taken, every claim is judged and recorded; `local`: the store is this machine's own
     (--cache-local); `take`: only that percent of the usable entries is taken (--cache-take).
     `parallel_gb`, `jobs`: the claims whose recorded peak is at most parallel_gb / jobs are judged first, `jobs`
-    processes at once (schedule()). Without `cache`, everything is as it was."""
+    processes at once (schedule()). Without `cache`, everything is as it was.
+    `agreed_out`: a file that gets the rows reproduced() names (never a TIMED OUT one), written empty at the start
+    (an earlier run's list is not this one's: the runner keeps its files), after pass 1 and after pass 2, so a run
+    stopped in pass 2 keeps pass 1's."""
+    if agreed_out:
+        write_agreed(agreed_out)
     extra = (lambda k: {"limit": k * limit}) if limit else (lambda k: {})
     table = read_table(table_path)
     claims = targets(table, only)
@@ -1377,6 +1405,8 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     if times:
         # (a verdict taken from the cache prints no time line, so it records no time)
         record(times, timings(first, {a: s for p in paths for a, s in log_times(read_log(p)).items()}, day), day)
+    if agreed_out:
+        write_agreed(agreed_out, first)
     bad = report(first, "pass 1")
     again = [f.address for f in first if f.outcome in ("not reproduced", "TIMED OUT")]
     findings = {f.address: f for f in first}
@@ -1399,6 +1429,8 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
         if times:
             record(times, timings(final, log_times(read_log(path)), day), day)
         findings.update({f.address: f for f in final})
+        if agreed_out:
+            write_agreed(agreed_out, first, final)
         bad += report(final, "pass 2")
     if store is not None:
         target = write_path(cache, ident, local)
@@ -1558,6 +1590,9 @@ def main() -> int:
                         "disagreement recorded since, is passed over for the next of the order; fewer rows left than "
                         "--sample-size is exit 1")
     p.add_argument("--times", type=Path, default=TIMES, help="the recorded times (run --times)")
+    p.add_argument("--recorded", type=Path,
+                   help="rows of the sample's order already judged under the same proof tools (tools/ci_records.py "
+                        "judged --sample-recorded): they fill their place in the sample and are not judged again")
     m = sub.add_parser("compare", help="fresh verdicts against the table")
     m.add_argument("--json", type=Path, nargs="+", required=True, help="equiv_test.py --json files (or .jsonl)")
     m.add_argument("--table", type=Path, default=TABLE)
@@ -1600,6 +1635,9 @@ def main() -> int:
                         "warning instead of a failure while at least half of them agree")
     r.add_argument("--times", type=Path, default=TIMES,
                    help="record each pass's seconds per row here, for pr-rows (default build/equiv-times.csv)")
+    r.add_argument("--agreed-out", type=Path,
+                   help="write the rows reproduced on the code their digest names here, one per line, whatever the "
+                        "exit status (tools/ci_records.py record verdict)")
     args = ap.parse_args()
     # (a time limit is a finite number of seconds above 0: float() takes "nan" and "inf", and nan <= 0 is false;
     # the review of #1248, minor 4)
@@ -1659,10 +1697,15 @@ def main() -> int:
         order = read_ordered(args.sample) if args.sample else []
         times = read_times(args.times)
         day = today()
+        # (rows of the order this runner already judged under the same proof tools, tools/ci_records.py judged
+        # --sample-recorded: each keeps its place in the sample and is not judged again, and is never passed over, so
+        # records never leave the sample short of rows)
+        recorded = (set(read_addresses([f"@{args.recorded}"])) if args.recorded and args.recorded.is_file()
+                    else set())
         # (a changed row is never only sampled: it has to reach its verdict; one passed over gives its place to the
         # next of the order)
         candidates = [a for a in order if a not in rows]
-        slow = set(near_limit(times, candidates, args.limit, day))
+        slow = set(near_limit(times, [a for a in candidates if a not in recorded], args.limit, day))
         sample = set(pick_sample(order, rows, args.sample_size, slow))
         last = max((order.index(b) for b in sample), default=-1) if len(sample) == args.sample_size else len(order)
         for a in sorted(slow, key=order.index):
@@ -1679,6 +1722,11 @@ def main() -> int:
                   f"passing over {len(slow)} rows main's runs judged near the limit: the sample's order ran out; "
                   "judge the pull request by hand (docs/maintaining.md, 'The nightly re-judge')")
             return 1
+        already = sample & recorded
+        if already:
+            print(f"equiv_audit: {len(already)} of the {len(sample)} sampled rows were judged already on this runner "
+                  "under the same proof tools (tools/ci_records.py): not judged again")
+        sample -= already
         write_addresses(args.out, sorted(rows | sample))
         if args.sampled_out:
             write_addresses(args.sampled_out, sorted(sample))
@@ -1722,8 +1770,9 @@ def main() -> int:
         "cache": LOCAL_STORE if args.cache_local else args.cache.resolve(), "refresh": args.refresh,
         "parallel_gb": args.parallel_gb, "jobs": args.jobs, "local": args.cache_local, "take": args.cache_take}
     sampled = read_addresses(args.sampled) if args.sampled else set()
+    agreed = {"agreed_out": args.agreed_out} if args.agreed_out else {}
     return 1 if run(args.version, args.table, only, args.shards, args.work.resolve(), args.budget, args.limit,
-                    sampled, args.times, **cached) else 0
+                    sampled, args.times, **cached, **agreed) else 0
 
 
 if __name__ == "__main__":
