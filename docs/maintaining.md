@@ -477,7 +477,7 @@ on by its own repository variable, and a full pass by hand:
   base's copies of the comparator (and its lists), not `main`'s, so its acceptance holds for that base only and
   reaches `main` only through the base's own pull request, checked on its own.
   **What the maintainer must still read** before labelling, since the step cannot: the run's log, that pass 1
-  judged every claim (its claim count is the table's) and that its `DISAGREES` count is 0 and every
+  judged every claim (its claim count is the table's; those taken from the judgment cache count, below) and that its `DISAGREES` count is 0 and every
   `not reproduced` row came back in pass 2; and the pull request's diff of `.github/workflows/check-local.yml` and
   `tools/equiv_audit.py` at the run's commit, because a dispatch run executes the branch's own copies, which could
   judge less. **What the coordinator reads before merging** (the step's log exists only after the label): the
@@ -490,6 +490,65 @@ on by its own repository variable, and a full pass by hand:
 - **By hand** (run the workflow with `rejudge` ticked, whatever the variables say): every `proved`, `tested` and
   `behaves` row, in four sequential parts, one `equiv_test.py` process at a time (a single function can take
   12 GB). About 8 hours on 2026-12-09; the job's timeout is 600 minutes.
+
+**The judgment cache** (since 2026-12-13, the owner's go-ahead in the Duet channel; `equiv_audit.py run --cache`,
+`equiv_test.py --cache`). Both halves of the job keep each successful judgment in the runner's
+`build\equiv-cache\judgments.json` (under `build/`, never uploaded), and a full pass by hand takes a claim's kept
+judgment instead of judging it again when nothing it was reached on changed: its fingerprint is the same. The
+fingerprint has two halves. The run's (`cache_context()`): every tracked file the workflow's `DECOMP_PATHS` and
+`EQUIV_TOOLS` match, except `src/`, `include/` and `data/equivalence.csv`, and of `data/functions/` only the address,
+size and name columns; a submodule by its commit; the original, the recon and Ghidra exports, the port's address map
+and the ABI facts' table; the Python version, the system, the installed Python packages and Ghidra's version. The
+function's (`row_fingerprint()`): its digest, its
+source with the headers it includes, its unit's IR, its committed row, `RULES`, the budget, its original bytes and
+their P-code, its snapshot, the ABI facts of the function and of what it branches to, and what names an address
+across the tree (the declarations' labels, the clones, the special members' copies with their statuses). A judgment
+is kept only when it was a claim at least as good as the committed verdict, on today's digest, with no limit
+reached; a row judged otherwise loses its entry. A kept judgment is taken for 14 days from when it was made
+(`CACHE_DAYS`); after that the row is judged anew even if nothing changed. The nightly part never takes one
+(`--refresh`): it judges its seventh and records it, so every row is judged anew once a week. A missing, unreadable
+or malformed store, or a checkout whose inputs cannot be read, takes nothing and judges every claim. To judge every
+claim by hand with nothing taken, tick `rejudge_from_scratch` with `rejudge`. The log says how many verdicts came
+from the cache (`verdicts taken from the cache`); pass 1's claim count is still the table's.
+
+*Who fills it.* Each kept judgment records the commit, ref and event of the run that wrote it. A run takes only
+judgments written by a scheduled or dispatched run on `main` (`refs/heads/main`). A run on any other branch (a
+dispatch of `rejudge` on a pull request's branch) may take main's judgments, but writes its own to a store of that
+branch's (`build\equiv-cache\branches\`), which no run reads, so judgments made under a branch's tools never reach
+main's runs or another branch's. This guards against mistakes, not against a branch's own code: anything run on the
+shared runner can write any file under `build\`. On your own machine, `--cache-local` uses a store of its own
+(`build/equiv-cache/local.json`) that any local run may take from. The rule is the one `pr-rows` applies to the
+times file above (`trusted_writer()` in `tools/equiv_audit.py` decides for both), except that the times file also
+counts a pull request's own earlier runs against its later ones; the cache never takes a pull request's judgments.
+With `rejudge_limit` set, the dispatch judges every claim one process at a time (the parallel variables are
+ignored then); time-outs and the times file work as without the cache, and a verdict taken from the cache records
+no time.
+
+*A known limit: order.* Some facts `equiv_test.py` uses are computed lazily during a run and kept for the rest of it
+(the ABI facts' `_ret`, `_shape` and `_main` tables, filled as functions are judged), so what a function sees can
+depend on which functions were judged before it in the same process. A cached run skips rows, which changes that
+order. No verdict is known to depend on it, but nothing proves that none does. To check, judge the same head once
+from scratch and once with half the claims taken from the cache, and compare the final verdicts:
+
+```
+python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --cache-local --refresh --work build/rj-scratch
+python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --cache-local --cache-take 50 --work build/rj-cached
+python tools/equiv_audit.py same build/rj-scratch build/rj-cached
+```
+
+The first run judges everything and fills the local store; the second takes half the claims (the same half each
+time, by address) from it and judges the rest; `same` lists every claim whose verdict, proof or cross-check differs
+and exits 1 if any does. Run it again after a change to how `equiv_test.py` computes facts.
+
+**Judging several at once.** `equiv_test.py --cache` records, for each function it judges, the most memory its
+process held while that function was proved and judged and the seconds it took. With the repository variables
+`EQUIV_PARALLEL_GB` and `EQUIV_PARALLEL_JOBS` set, `run --parallel-gb GB --jobs N` judges first, N processes at
+once, the claims whose recorded peak is at most GB / N (so the N processes together stay under GB), balanced by
+their recorded seconds; every other claim, with no recorded peak or one a limit stopped, goes one process at a time
+as before. Both variables are unset until the runner's numbers are measured: run the workflow by hand once with
+`rejudge` (it records the peaks), read the `peaks` in the store, then set `EQUIV_PARALLEL_GB` to the memory the
+runner can spare for the job and `EQUIV_PARALLEL_JOBS` to its cores, at most. The parallel processes each build the
+sources they judge, so the first minutes of a run cost more.
 
 **The rule.** proved > tested = behaves > inconclusive > fail (a `contradiction` or `not registers` ranks with
 fail). A fresh verdict worse than the committed one is a `DISAGREES` line and fails the job; a better one is listed
