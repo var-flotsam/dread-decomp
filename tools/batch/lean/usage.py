@@ -93,6 +93,7 @@ OUT = ROOT / "build" / "lean"
 sys.path.insert(0, str(ROOT / "tools"))
 from name_batch import PRICES, price_of  # noqa: E402
 from dread import runlock  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 from dread.cost_line import COST_LINE, KINDS  # noqa: E402,F401  (COST_LINE: what tools/daily.py reads back)
 
 KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
@@ -729,8 +730,8 @@ def function_rows_at(root: Path, ref: str | None) -> list[dict]:
     if ref is None:
         names = sorted(p.relative_to(root).as_posix() for p in (root / "data" / "functions").glob("*.csv"))
     else:
-        names = [n for n in git_at(root, "ls-tree", "--name-only", ref, "data/functions/").split()
-                 if n.endswith(".csv")]
+        # unquoted (tools/changed_paths.py): a non-ASCII name is the file's own, not git's quoted form
+        names = [n for n in changed_paths.own_files(root, ref, "data/functions") if n.endswith(".csv")]
     return [r for n in names for r in rows_at(root, ref, n)]
 
 

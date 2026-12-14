@@ -54,6 +54,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import policy_check  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 from dread import runlock  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -107,10 +108,9 @@ def check_kinds(lines: list[str]) -> dict[str, list[str]]:
 
 
 def policy_files() -> list[str]:
-    """Tracked and untracked (not ignored) files: what the policy rules read."""
-    return sorted(set(policy_check.tracked(None)) | set(subprocess.run(
-        ["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True,
-        check=True).stdout.splitlines()))
+    """Tracked and untracked (not ignored) files: what the policy rules read. Both unquoted (policy_check.tracked,
+    changed_paths.untracked), so an untracked non-ASCII name is checked as itself, not as git's quoted form."""
+    return sorted(set(policy_check.tracked(None)) | set(changed_paths.untracked(ROOT)))
 
 
 def main() -> int:

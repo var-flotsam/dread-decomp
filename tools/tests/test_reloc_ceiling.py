@@ -339,6 +339,7 @@ class MadeUpCallee(unittest.TestCase):
         self.assertEqual(written, {(FN, "unresolved"): 3})
         rises, out, written, _ = self.run_ratchet({(FN, "unresolved"): 3}, update=True)
         self.assertEqual((rises, written), ([], {(FN, "unresolved"): 1}))
+        self.assertIn("CEILING  0x7100001000  unresolved 3 -> 1", out)   # the row --update changed, by name
 
     def test_raise_of_an_approved_class_writes_the_reason(self):
         rises, out, written, rows = self.run_ratchet({}, update=True, raise_scopes=[FN], named=["own-static"],
