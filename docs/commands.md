@@ -828,6 +828,29 @@ python tools/merge_ready.py [--allow-skip] < pr.json   # pr.json: gh pr view N -
 python tools/merge_ready.py --fields                   # the gh fields it reads
 ```
 
+### `tools/train.py`
+
+Land several ready pull requests with one run of the checks: a train.
+
+```sh
+python tools/train.py plan [--lane tools|matching|all] [N ...]
+python tools/train.py build --lane tools|matching|all [--max 15] [--name claude/train-YYYYMMDD-K] [--push] [--open] [N ...]
+python tools/train.py members <commit> [--base origin/main]
+python tools/train.py status <train pull request>
+```
+
+### `tools/ci_records.py`
+
+Which slow steps of the self-hosted check already passed with the inputs they have now (the runner's ledger).
+
+```sh
+python tools/ci_records.py have abi|fnlist
+python tools/ci_records.py record abi|fnlist
+python tools/ci_records.py judged --rows R.txt [--formats F.txt] [--sample S.txt]
+python tools/ci_records.py record verdict --rows AGREED.txt
+python tools/ci_records.py list
+```
+
 ### `tools/gen_commands.py`
 
 Generate docs/commands.md: every tool's one-line purpose and usage lines, from its docstring.
