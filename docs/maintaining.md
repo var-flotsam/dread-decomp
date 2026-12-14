@@ -236,7 +236,7 @@ the ready ones with one run, as a merge queue would (GitHub offers none on a use
 
 ```sh
 python tools/train.py plan                            # what may board, by lane, and what stays behind and why
-python tools/train.py build --lane matching --open    # cut claude/train-<date>-<k> from main, board, push, open its pull request
+python tools/train.py build --lane matching --open    # cut claude/train-<date>-<k> from main, board, push, open its pull request (up to 15)
 bash .claude/skills/dread-merge/merge.sh <its number> # the usual merge: policy, compile and check on the train, CLEAN
 python tools/train.py status <its number>             # every member merged? (GitHub marks one merged when its head reaches main)
 ```
@@ -245,11 +245,25 @@ python tools/train.py status <its number>             # every member merged? (Gi
 `main`'s history reads as it does today one level down, and `tools/journal_sync.py` writes each member's entry
 (the train's own pull request only lists them). A member that conflicts with the train so far is taken off again
 and stays behind; the tables with `merge=table` merge row by row when the clone has the driver
-(`tools/table_merge.py --check`). The rules:
+(`tools/table_merge.py --check`). `build --push` and `build --open` push the branch and open its pull request from
+inside Python (`git push` and `gh pr create` run by `tools/train.py` itself, not typed by the session), so the
+session's command guard does not see those two commands; the branch is always a new `claude/train-*` and nothing
+is forced. `build` refuses while `merge.sh`'s lock (`dread-merge.lock` in the git common directory) exists or
+another train's pull request is open. The rules:
 
 - **What boards:** open, not a draft, a `claude/*` branch of this repository based on `main`, no conflict with
-  `main`, no unresolved review thread, and `policy`, `compile` and `check` finished on its current head (a skipped
-  `compile` or `check` counts: the train runs both). It need not be up to date: that wait is what a train removes.
+  `main`, no unresolved review thread, no review requesting changes, and `policy`, `compile` and `check` finished
+  on its current head (a skipped `compile` or `check` counts: the train runs both). It need not be up to date: that
+  wait is what a train removes. A pull request whose head contains the head of another open pull request that is
+  not boarding too (stacked on it, or a merge of its branch) stays behind: landing it would land the other's work
+  unreviewed in this train. Board them together, or land the other first.
+- **Past the cap.** A member that changes more verdict rows than the cap (12) has no ledger records for most of
+  them (its own check failed closed at `pr-rows`, or with the over-cap label judged only a sample), so the train's
+  check, which counts the cap over the rows no record covers, fails closed the same way. Passing the cap in steps
+  is allowed (the owner, 2026-12-14: the cap is about the step's time only): rows recorded by one push's run, or by
+  one train member's, no longer count against the next run's cap, so a pull request that adds its rows over
+  several pushes of 12 or fewer, or a train whose members each stayed under it, is judged in full without the
+  over-cap label.
 - **One lane a train.** `tools`: the pull request changes a tool the check runs (a `tools/` or `.github/` file
   `DECOMP_PATHS` or `EQUIV_TOOLS` matches, or `EQUIV_TOOLS`' data files). `matching`: everything else. A changed
   check tool makes every recorded verdict stale (next section), so a mixed train judges every verdict row of its
@@ -422,13 +436,16 @@ six minutes), the function list's regeneration (about two) and the re-judge of t
 changes. Each now writes a record when it passes, keyed by the hash of its own inputs at the commit under test,
 into a ledger on the runner (`build\ci-records\passed.tsv` in the runner's checkout: hashes, addresses and
 times; never uploaded), and a pull request or push run whose step has that key skips it. A verdict row's key is
-the proof tools, its address and the whole row, and the rows with a record leave the lists before `pr-rows`
-counts its cap of 12, so the cap is over the rows still to judge. The nightly and manual runs read no record, a
+the proof tools, its address and the whole row (and for a `tested` or `behaves` row the blob of the source file it
+was judged from, since its mutation gate reads the source text), and the rows with a record leave the changed lists
+before `pr-rows` counts its cap of 12, so the cap is over the rows still to judge; stepping past 12 that way, across
+pushes or train members, is allowed (the owner, 2026-12-14). A recorded row of the sample keeps its place in it
+unjudged (`pr-rows --recorded`), so records never leave the sample short of rows. The nightly and manual runs read no record, a
 record older than 14 days does not count, and a changed copy of `tools/ci_records.py` or of the workflow reads
 none of the other copy's records. On the runner, `python tools/ci_records.py list` shows what the ledger holds;
 deleting the file makes every step run once more, which is always safe. What a record leaves out is in the tool's
-docstring: a row reproduced once is not tried again when its source text or a header changes and still compiles
-to the same code, which the project already treats as the same row (its digest).
+docstring: a row reproduced once is not tried again when a header changes and its code stays the same, which the
+project already treats as the same row (its digest).
 
 ## The nightly re-judge
 

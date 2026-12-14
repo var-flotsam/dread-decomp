@@ -115,8 +115,8 @@ title ID `010093801237C000`. Project compiler: upstream Clang 9.0.1 with the fla
   `--admin`: a pull request GitHub will not merge without it is not ready; say
   why and stop. The owner merges major, sweeping revisions of `main`; when unsure whether a change is
   sweeping, ask. A function is `O` only when its bytes match and `check.py` passes. The merging session may land
-  several ready pull requests as one train, with one run of the checks (`tools/train.py`; `docs/maintaining.md`,
-  "Landing several at once").
+  up to 15 ready pull requests as one train, with one run of the checks (`tools/train.py`; `docs/maintaining.md`,
+  "Landing several at once"; owner, 2026-12-14): the train's pull request is the one merged at a time.
 - `.claude/settings.json` allowlists the everyday commands; a user-level or `.claude/settings.local.json` rule
   overrides it.
 
