@@ -914,7 +914,7 @@ address,size,name,name_source,subsystem,status
 0x710054cff8,372,fn_710054cff8,unknown,unknown,U
 0x710054d16c,6500,fn_710054d16c,unknown,unknown,U
 0x710054ead0,1248,fn_710054ead0,unknown,unknown,U
-0x710054efb0,2360,fn_710054efb0,unknown,unknown,U
+0x710054efb0,2360,fn_710054efb0,unknown,unknown,O
 0x710054f8e8,368,fn_710054f8e8,unknown,unknown,U
 0x710054fa58,636,fn_710054fa58,unknown,unknown,O
 0x710054fcd4,2416,fn_710054fcd4,unknown,unknown,U

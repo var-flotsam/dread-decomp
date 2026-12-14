@@ -14,21 +14,8 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU811.h"
 #include "game_s2/UnkChargeComponent.h"
+#include "game/UnkEmmyMsgAI_A3_b64.h"
 #include "types.h"
-
-struct UnkEmmyMsgRecord_A3_b64 {
-    u32 state;
-    bool locked;
-    u8 pad_0x5[0x800 - 0x5];
-    bool field_0x800;
-};
-
-struct UnkEmmyMsgAI_A3_b64 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;
-    u8 pad_0x38[0x29ef0 - 0x38];
-    UnkEmmyMsgRecord_A3_b64 record;
-};
 
 // The owner's part at +0x260.
 static inline void* Part260_A3_b64(UnkActor* owner) {

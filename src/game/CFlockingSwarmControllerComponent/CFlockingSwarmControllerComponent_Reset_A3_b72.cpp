@@ -4,6 +4,7 @@
 // of five flag bits set at +0x338 (a function-local "all" mask built from a function-local "none" one, both
 // reached through the GOT like inline functions' statics) and the words at +0x3c0 and +0x2bc cleared.
 // Names and layouts are placeholders.
+#include "game/CFlockingSwarmControllerComponent.h"
 #include "types.h"
 
 struct UnkSwarmFlags_A3_b72 {
@@ -48,7 +49,6 @@ struct UnkFlockingSwarm2_A3_b72 {
 };
 
 void fn_7100748424(UnkFlockingSwarm2_A3_b72* self);
-void fn_7100738164(void* list, u32 count);
 
 void CFlockingSwarmControllerComponent_ResetAndResizeMemberLists(UnkFlockingSwarm2_A3_b72* self) {
     fn_7100748424(self);

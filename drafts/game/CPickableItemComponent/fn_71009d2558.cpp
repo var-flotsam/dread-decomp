@@ -34,7 +34,6 @@ struct UnkEntityState;
 struct UnkStruct_71002334fc;
 struct UnkSpawnGroupKey;
 extern u64 g_unk_717273ffc8 __attribute__((visibility("hidden")));
-extern UnkProperty g_unk_717273fe30;
 
 // An entry registered with its root (fn_71009d4418 adds it, fn_71009d3dc4 removes it).
 struct UnkPickEntry_ovb0094 {

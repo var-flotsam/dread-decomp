@@ -70,7 +70,9 @@ struct UnkStreamPath_l18d308 {
         fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
     }
     ~UnkStreamPath_l18d308() { reinterpret_cast<UnkPathMember_l18d308*>(this)->~UnkPathMember_l18d308(); }
-    void operator=(const CFilePathStrId& other) { *reinterpret_cast<CFilePathStrId*>(this) = other; }
+    void operator=(CFilePathStrId&& other) {
+        *reinterpret_cast<CFilePathStrId*>(this) = static_cast<CFilePathStrId&&>(other);
+    }
 };
 
 struct UnkStreamName_l18d308 {
@@ -146,7 +148,11 @@ void fn_710118d308(UnkIngameMenu_l18d308* self) {
     fn_7100219e7c(g_unk_7101d47300, 1, 0);
     fn_7100219e88(g_unk_7101d47300, 0, 0.0f, 7000.0f);
     {
-        const f32 rect[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+        f32 rect[4];
+        rect[0] = 1.0f;
+        rect[1] = 1.0f;
+        rect[2] = 1.0f;
+        rect[3] = 1.0f;
         fn_7100219ef4(g_unk_7101d47300, rect, 0);
     }
 
@@ -157,8 +163,8 @@ void fn_710118d308(UnkIngameMenu_l18d308* self) {
     desc.field_0x30 = 0.2f;
     CSoundSystem_PlayOrRestartSound(reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820),
                                     reinterpret_cast<UnkSoundDesc_ovb0074*>(&desc));
-    }
 
     bool flag = true;
     fn_71000303c0(&reinterpret_cast<UnkGameManagerSets_l18d308*>(g_unk_7101d47310)->callbacks, &flag);
+    }
 }

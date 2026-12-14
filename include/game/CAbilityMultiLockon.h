@@ -9,3 +9,5 @@
 const base::global::CStrId& fn_71003182d8();  // The ability's id.
 extern char g_unk_7101a22fe8[];
 extern UnkTunable g_unk_71726af8b0;
+extern void* g_unk_7101a22db8[];  // CAbilityMultiLockon's vtable
+extern void* g_unk_7101a23040[];  // the vtable of the member at +0x3f0

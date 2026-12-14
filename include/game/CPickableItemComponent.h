@@ -12,3 +12,4 @@ void fn_71009cef20(void* p);
 extern void* g_unk_7101a89358[];
 extern UnkProperty g_unk_717273fe08;
 extern u8 g_unk_717273fe60[];
+extern UnkProperty g_unk_717273fe30;

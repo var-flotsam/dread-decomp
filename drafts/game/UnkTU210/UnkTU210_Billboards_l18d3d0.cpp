@@ -1,152 +1,117 @@
-// Unit 210 (a GPU particle system's emitters): writes one camera-facing quad (four vertices) per live
-// particle into the shared vertex buffer, with rotated texture coordinates and the particle's colour.
-// Names and layouts are placeholders.
+// A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
+// into the frame's vertex buffer, for emitters with a per-particle size, rotation and colour, with one
+// alpha, texture pivot, texture scale and angle. Names and layouts are placeholders.
 #include <math.h>
 
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
-#include "base/math/Vector3.h"
+#include "game/UnkParticleEmitter.h"
 #include "game/UnkTU210.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
-struct UnkVec2f_l18d3d0 {
-    f32 x, y;
-};
+using base::math::CVector2D;
+using base::math::CVector3D;
 
-// One per-particle attribute: its default value and the per-particle values (null when unused).
-template <class T>
-struct UnkParticleAttr_l18d3d0 {
-    u8 pad_0x0[0x10];
-    T value;
-    T* data;
-
-    const T* At(u32 particle) const { return data ? &data[particle] : &value; }
-};
-
-struct UnkEmitter_l18d3d0 {
-    u8 pad_0x0[0x68];
-    UnkParticleAttr_l18d3d0<base::math::Vector3> position;  // 0x68
-    UnkParticleAttr_l18d3d0<base::math::Vector3> field_0x90;
-    UnkParticleAttr_l18d3d0<base::math::Vector3> field_0xb8;
-    UnkParticleAttr_l18d3d0<base::math::Vector3> field_0xe0;
-    UnkParticleAttr_l18d3d0<base::math::Vector3> field_0x108;
-    UnkParticleAttr_l18d3d0<base::math::Vector3> color;  // 0x130
-    UnkParticleAttr_l18d3d0<f32> alpha;                  // 0x158
-    UnkParticleAttr_l18d3d0<UnkVec2f_l18d3d0> uv_offset;  // 0x178
-    UnkParticleAttr_l18d3d0<f32> uv_angle;               // 0x198
-    UnkParticleAttr_l18d3d0<UnkVec2f_l18d3d0> uv_scale;   // 0x1b8
-    u8 pad_0x1d8[0x348 - 0x1d8];
-    s32 flags;                        // 0x348
-    UnkVec2f_l18d3d0 corners[4];      // 0x34c
-    u8 pad_0x36c[0x8];
-    UnkVec2f_l18d3d0 size;            // 0x374
-    u8 pad_0x37c[0x390 - 0x37c];
-    u32 count;                        // 0x390
-    u32* indices;                     // 0x398
-    u8 pad_0x3a0[0x3f0 - 0x3a0];
-    base::math::Matrix44 matrix;      // 0x3f0
-    u8 pad_0x430[0xa];
-    u8 world_space;                   // 0x43a
-};
-static_assert(__builtin_offsetof(UnkEmitter_l18d3d0, flags) == 0x348, "layout");
-static_assert(__builtin_offsetof(UnkEmitter_l18d3d0, size) == 0x374, "layout");
-static_assert(__builtin_offsetof(UnkEmitter_l18d3d0, matrix) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkEmitter_l18d3d0, world_space) == 0x43a, "layout");
-
-struct UnkVertex_l18d3d0 {
-    base::math::Vector3 pos;
-    f32 u, v;
-    f32 r, g, b;
-    f32 a;
-};
-
-struct UnkQuad_l18d3d0 {
-    UnkVertex_l18d3d0 v[4];
-};
-
-void fn_710016fa84(UnkEmitter_l18d3d0* self, const base::math::Vector3* dir, const base::math::Vector3* v,
-                   base::math::Vector3* up, base::math::Vector3* right);
-
-void fn_710018d3d0(UnkEmitter_l18d3d0* self, const base::math::Vector3* direction) {
-    base::math::Vector3 up(0.0f, 0.0f, 0.0f);
-    base::math::Vector3 right(0.0f, 0.0f, 0.0f);
-    UnkQuad_l18d3d0* quads = static_cast<UnkQuad_l18d3d0*>(g_unk_716e34c3d0);
-    s32 flags = self->flags;
-    f32 sizeX = self->size.x;
-    f32 sizeY = self->size.y;
-    base::math::Vector3 dir = *direction;
-
-    if (!self->world_space) {
-        base::math::Vector3 transformed = TransformDirectionByMatrix3x3(self->matrix, dir);
-        dir = transformed;
+void fn_710018d3d0(UnkParticleEmitter* self, const base::math::Vector3& direction) {
+    UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
+    CVector3D side;
+    side.x = 0.0f;
+    side.y = 0.0f;
+    side.z = 0.0f;
+    CVector3D fwd;
+    fwd.x = 0.0f;
+    fwd.y = 0.0f;
+    fwd.z = 0.0f;
+    s32 flags = self->sizeFlags;
+    f32 scaleX = self->scale.x;
+    f32 scaleY = self->scale.y;
+    base::math::Vector3 dir = direction;
+    if (!self->directionIsLocal) {
+        dir = TransformDirectionByMatrix3x3(self->matrix, dir);
         f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
         dir.x = dir.x * inv;
         dir.y = inv * dir.y;
         dir.z = inv * dir.z;
     }
 
-    f32 angle = self->uv_angle.value;
+    f32 angle = self->angle.value;
     f32 s = sinf(angle);
     f32 c = cosf(angle);
-    u32 count = self->count;
-    if (count == 0)
+    if (self->count == 0)
         return;
 
-    f32 hc = c * 0.5f;
-    f32 nhs = s * -0.5f;
-    f32 nhc = c * -0.5f;
-    f32 hs = s * 0.5f;
-    f32 offX = self->uv_offset.value.x;
-    f32 scaleX = self->uv_scale.value.x;
-    f32 offY = self->uv_offset.value.y;
-    f32 scaleY = self->uv_scale.value.y;
-    f32 u0 = scaleX * ((hc - hs) - offX) + 0.5f;
-    f32 v0 = ((nhs + nhc) - offY) * scaleY + 0.5f;
-    f32 u1 = scaleX * ((nhc - hs) - offX) + 0.5f;
-    f32 v1 = ((hs + nhc) - offY) * scaleY + 0.5f;
-    f32 u2 = scaleX * ((hc - nhs) - offX) + 0.5f;
-    f32 v2 = ((nhs + hc) - offY) * scaleY + 0.5f;
-    f32 u3 = scaleX * ((nhc - nhs) - offX) + 0.5f;
-    f32 v3 = ((hs + hc) - offY) * scaleY + 0.5f;
-    f32 sumX = sizeX * (f32)(flags & 2);
-    f32 sumY = sizeY * (f32)(flags & 2);
-    f32 prodX = sizeX * (f32)(flags & 1);
-    f32 prodY = sizeY * (f32)(flags & 1);
+    f32 sinHalf = s * 0.5f;
+    f32 sinNegHalf = s * -0.5f;
+    f32 cosHalf = c * 0.5f;
+    f32 cosNegHalf = c * -0.5f;
+    const CVector2D& pivot = self->uvPivot.value;
+    const CVector2D& uvScale = self->uvScale.value;
+    f32 u0 = (cosHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
+    f32 v0 = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u1 = (cosNegHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
+    f32 v1 = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u2 = (cosHalf - sinNegHalf - pivot.x) * uvScale.x + 0.5f;
+    f32 v2 = (sinNegHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u3 = (cosNegHalf - sinNegHalf - pivot.x) * uvScale.x + 0.5f;
+    f32 v3 = (sinHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
 
-    for (u32 i = 0, left = count; left != 0; left--, i++) {
-        u32 particle = self->indices[i];
-        const base::math::Vector3* a = self->field_0xb8.At(particle);
-        const base::math::Vector3* b = self->field_0xe0.At(particle);
-        f32 width = sumX * (a->x + b->x) + prodX * (a->x * b->x);
-        f32 height = sumY * (a->y + b->y) + prodY * (a->y * b->y);
-        fn_710016fa84(self, &dir, self->field_0x90.At(particle), &up, &right);
-        const base::math::Vector3& center = self->position.data[particle];
-        f32 rx = width * right.x;
-        f32 ry = width * right.y;
-        f32 rz = width * right.z;
-        f32 ux = height * up.x;
-        f32 uy = height * up.y;
-        f32 uz = height * up.z;
-        UnkQuad_l18d3d0& quad = quads[i];
-        for (s32 k = 0; k < 4; k++) {
-            quad.v[k].pos.x = center.x + rx * self->corners[k].x + ux * self->corners[k].y;
-            quad.v[k].pos.y = center.y + ry * self->corners[k].x + uy * self->corners[k].y;
-            quad.v[k].pos.z = center.z + rz * self->corners[k].x + uz * self->corners[k].y;
-        }
+    f32 add = flags & 2;
+    f32 mul = flags & 1;
+    f32 addX = scaleX * add;
+    f32 addY = scaleY * add;
+    f32 mulX = scaleX * mul;
+    f32 mulY = scaleY * mul;
 
-        const base::math::Vector3* color = self->color.At(self->indices[i]);
-        quad.v[0].r = quad.v[1].r = quad.v[2].r = quad.v[3].r = color->x;
-        quad.v[0].g = quad.v[1].g = quad.v[2].g = quad.v[3].g = color->y;
-        quad.v[0].b = quad.v[1].b = quad.v[2].b = quad.v[3].b = color->z;
-        f32 alpha = self->alpha.value;
-        quad.v[0].u = u0;
-        quad.v[0].v = v0;
-        quad.v[1].u = u1;
-        quad.v[1].v = v1;
-        quad.v[2].u = u2;
-        quad.v[2].v = v2;
-        quad.v[3].u = u3;
-        quad.v[3].v = v3;
-        quad.v[0].a = quad.v[1].a = quad.v[2].a = quad.v[3].a = alpha;
+    for (u32 i = 0, left = self->count; left != 0; left--, i++) {
+        const u32* indices = self->indices;
+        UnkParticleQuad& q = quads[i];
+
+        const CVector3D& p = self->position.values[indices[i]];
+        const CVector3D& a = self->sizeA.Get(indices[i]);
+        const CVector3D& b = self->sizeB.Get(indices[i]);
+        f32 sumX = a.x + b.x;
+        f32 sumPartY = addY * (a.y + b.y);
+        f32 sumPartX = addX * sumX;
+        f32 productPartX = a.x * b.x * mulX;
+        f32 productPartY = a.y * b.y * mulY;
+        f32 width = sumPartX + productPartX;
+        f32 height = sumPartY + productPartY;
+        fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.Get(indices[i]),
+                      &side, &fwd);
+        f32 rx = width * fwd.x;
+        f32 ry = width * fwd.y;
+        f32 rz = width * fwd.z;
+        f32 ux = height * side.x;
+        f32 uy = height * side.y;
+        f32 uz = height * side.z;
+
+        q.v[0].x = p.x + rx * self->corners[0].x + ux * self->corners[0].y;
+        q.v[0].y = p.y + ry * self->corners[0].x + uy * self->corners[0].y;
+        q.v[0].z = p.z + rz * self->corners[0].x + uz * self->corners[0].y;
+        q.v[1].x = p.x + rx * self->corners[1].x + ux * self->corners[1].y;
+        q.v[1].y = p.y + ry * self->corners[1].x + uy * self->corners[1].y;
+        q.v[1].z = p.z + rz * self->corners[1].x + uz * self->corners[1].y;
+        q.v[2].x = p.x + rx * self->corners[2].x + ux * self->corners[2].y;
+        q.v[2].y = p.y + ry * self->corners[2].x + uy * self->corners[2].y;
+        q.v[2].z = p.z + rz * self->corners[2].x + uz * self->corners[2].y;
+        q.v[3].x = p.x + rx * self->corners[3].x + ux * self->corners[3].y;
+        q.v[3].y = p.y + ry * self->corners[3].x + uy * self->corners[3].y;
+        q.v[3].z = p.z + rz * self->corners[3].x + uz * self->corners[3].y;
+
+        const UnkParticleColor& color = self->color.Get(indices[i]);
+        q.v[0].color[0] = q.v[1].color[0] = q.v[2].color[0] = q.v[3].color[0] = color.rgb[0];
+        q.v[0].color[1] = q.v[1].color[1] = q.v[2].color[1] = q.v[3].color[1] = color.rgb[1];
+        q.v[0].color[2] = q.v[1].color[2] = q.v[2].color[2] = q.v[3].color[2] = color.rgb[2];
+        q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = self->alpha.value;
+
+        q.v[0].u = u0;
+        q.v[0].v = v0;
+        q.v[1].u = u1;
+        q.v[1].v = v1;
+        q.v[2].u = u2;
+        q.v[2].v = v2;
+        q.v[3].u = u3;
+        q.v[3].v = v3;
     }
 }

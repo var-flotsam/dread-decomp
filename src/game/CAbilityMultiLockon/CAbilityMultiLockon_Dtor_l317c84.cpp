@@ -19,9 +19,6 @@ using base::global::CStrId;
 
 struct UnkCameraCtrl_ovb0049;
 
-extern void* g_unk_7101a22db8[];  // CAbilityMultiLockon's vtable
-extern void* g_unk_7101a23040[];  // the vtable of the member at +0x3f0
-
 // Drops a counted reference.
 static inline void Release(UnkRefObject* p) {
     if (p && --p->ref_count == 0)

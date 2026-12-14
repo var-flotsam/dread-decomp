@@ -31,3 +31,4 @@ struct UnkRedenkiScratch_ovb0084;
 // Whether a route from `from` to `to` can be found.
 bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, base::math::CVector2D* from, base::math::CVector2D* to,
                    UnkRedenkiScratch_ovb0084* scratch, bool flag);
+void fn_7100738164(void* list, u32 count);
