@@ -172,6 +172,41 @@ def mix(*vals: int) -> int:
     return h
 
 
+def within(v: int, bound: dict) -> int:
+    """`v` (64 bits) if it lies in `bound` ({64: [(lo, hi), ...], 32: [...]}: a callee's results, either width
+    may be missing), else a value inside it chosen by `v` alone: the same `v` always gives the same value, and one
+    already inside is kept. When no value lies in both widths' ranges, `v` as it was."""
+    v &= 0xFFFFFFFFFFFFFFFF
+    r64, r32 = bound.get(64) or [(0, 0xFFFFFFFFFFFFFFFF)], bound.get(32) or [(0, 0xFFFFFFFF)]
+
+    def ok(x):
+        return any(lo <= x <= hi for lo, hi in r64) and any(lo <= x & 0xFFFFFFFF <= hi for lo, hi in r32)
+
+    def into(x, rs):   # (x moved into the union of `rs`, spread over it by x)
+        size = sum(hi - lo + 1 for lo, hi in rs)
+        x %= size
+        for lo, hi in rs:
+            if x <= hi - lo:
+                return lo + x
+            x -= hi - lo + 1
+        return rs[0][0]
+
+    if ok(v):
+        return v
+    x = into(v, r64)
+    if ok(x):
+        return x
+    x = x & ~0xFFFFFFFF | into(x & 0xFFFFFFFF, r32)
+    if ok(x):
+        return x
+    for lo, hi in r64:   # (the first value of each 64-bit range whose low half is in a 32-bit range)
+        for a, b in r32:
+            y = lo & ~0xFFFFFFFF | max(lo & 0xFFFFFFFF, a) if lo & 0xFFFFFFFF <= b else (lo & ~0xFFFFFFFF) + (1 << 32) | a
+            if y <= hi and ok(y):
+                return y
+    return v
+
+
 # Memory profiles by seed (seed % 4): the shares of zero, small integers, pointers and floats, the
 # rest noise. Several profiles reach more paths than one (null checks, counts, flags).
 PROFILES = [(5, 35, 40, 10), (55, 15, 20, 5), (5, 10, 75, 5), (10, 60, 20, 5)]
@@ -750,6 +785,11 @@ class Machine:
     # The function under test's own abi_facts (port_lift.machine, the original's run): an indirect
     # call with x8 still as it came in is passed x8 when the function's callers set it (Facts.fwd).
     own_facts = None
+    # {callee address: {width: [(lo, hi), ...]}}: what each of those callees' own code can return, for the function
+    # under test when a row of data/unflippable_branches.csv for it names `callee` (port_lift.Oracle.machine, from
+    # equiv_test.callee_bounds); a call to one of them draws its made-up x0 from inside (within()), so the runs
+    # keep to the model the row was proved under. Empty for every other function: its runs are what they were.
+    callee_results: dict = {}
     # port_lift --small-out-counts (off: both stay as here, and nothing below changes a run). The
     # original's run tracks which made-up out-parameter words (keys (call, argument, offset), as
     # ("o", key) overrides) its code then compares with a non-constant or scales into an address,
@@ -1637,6 +1677,9 @@ class Machine:
         ret = self.runtime_call(runtime, n, raw[0]) if runtime is not None else None
         if ret is None:
             ret = self.overrides.get(("c", n), rec.x[0] if rec is not None else self.word(mix(n, 11, self.seed)))
+            bound = self.callee_results.get(target) if self.callee_results else None
+            if bound:   # (a callee whose own code bounds its result: callee_results)
+                ret = within(ret, bound)
         self.regs[X0:X0 + 8] = (ret & 0xFFFFFFFFFFFFFFFF).to_bytes(8, "little")
         if len(self.results) < MAX_RESULTS_KEPT:
             self.results.append(ret & 0xFFFFFFFFFFFFFFFF)

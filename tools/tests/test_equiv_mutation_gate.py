@@ -42,7 +42,7 @@ class Gate(unittest.TestCase):
     'fail', 'pass', 'inconclusive', 'same' (builds to the function's own code), 'nobuild', 'killed' (passes, a
     targeted input tells it apart), 'equivalent' (passes, the compiler shows it the same program)."""
 
-    def run_gate(self, outcomes, text=TEXT, src_name="fn.cpp", root=None, budget=77.0):
+    def run_gate(self, outcomes, text=TEXT, src_name="fn.cpp", root=None, budget=77.0, oracle=None):
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
         root = root or tmp
         src = root / "src" / src_name
@@ -55,6 +55,8 @@ class Gate(unittest.TestCase):
             return int(Path(path).stem.split("_")[1])
 
         def compile_mutant(src_, at, mtext, mobj, n, a):
+            if outcomes.get(n) == "stopped":   # a limit stopped its compile (tools/dread/limited.py)
+                raise equiv_test.MutantStopped("exceeded the memory limit (4096 MiB)")
             return None if outcomes.get(n) == "nobuild" else (src_, [])
 
         def read_object(mobj):
@@ -70,12 +72,15 @@ class Gate(unittest.TestCase):
         def ensure_pcode(ctx, oracle, a, objects):
             self.given_pcode += [nth(o) for o in objects]
 
-        def judge(ctx, oracle, mobj, a, text_, budget_):
+        def judge(ctx, oracle_, mobj, a, text_, budget_):
             self.current = nth(mobj)
             self.assertIn(self.current, self.given_pcode)   # (its words had P-code before it ran)
             self.budgets.append(budget_)
             self.judged_texts.append(text_)
             o = outcomes.get(self.current, "inconclusive")
+            if o == "bound-then-fail":   # (a bound-only input, then a failing one: Oracle.check's bound_stops decides)
+                return ("inconclusive", "a register only the bound holds: call 1") \
+                    if getattr(oracle_, "bound_stops", False) else ("fail", "")
             return ("pass", "") if o in ("pass", "killed", "equivalent") else \
                 ("fail", "") if o == "reloc" else \
                 (o, f"covered {self.current} of 9 branches") if o == "inconclusive" else (o, "")
@@ -96,7 +101,7 @@ class Gate(unittest.TestCase):
                 mock.patch.object(equiv_test, "ensure_pcode", ensure_pcode), \
                 mock.patch.object(equiv_test, "kill_values", lambda *a: []), \
                 mock.patch.object(equiv_test, "same_program", same_program):
-            return equiv_test.survivor(_Ctx(), None, src, A, "fn_7100000100", OWN_CODE,
+            return equiv_test.survivor(_Ctx(), oracle, src, A, "fn_7100000100", OWN_CODE,
                                        src.read_text(encoding="utf-8"), budget, equiv_test.code_identity(OWN_CODE, {}))
 
     def test_the_body_makes_fourteen_mutants(self):
@@ -127,6 +132,22 @@ class Gate(unittest.TestCase):
         g = self.run_gate({n: "inconclusive" for n in range(MADE)})
         self.assertEqual(g.why_unjudged, ["covered N of N branches"])
         self.assertIn("(unjudged: covered N of N branches)", g.summary())
+
+    def test_a_mutant_a_bound_only_input_left_unjudged_stays_unjudged(self):
+        """#1170: the function's own judgment compares the inputs after a bound-only one, and a later `fail` is its
+        verdict; a mutant's does not (equiv_test.gate_judging), so the gate is as strict as before. Mutant 3 meets a
+        bound-only input and then a failing one, mutant 8 passes: counted unjudged, mutant 3 leaves the gate at 7
+        rejected, so it goes on to mutant 8, the survivor, and refuses; counted rejected, the gate would have stopped
+        at 8 rejected after mutant 7 and let `behaves` stand."""
+        oracle = type("Oracle", (), {"bound_stops": False})()
+        outcomes = {n: "fail" for n in range(8)}
+        outcomes[3], outcomes[8] = "bound-then-fail", "pass"
+        g = self.run_gate(outcomes, oracle=oracle)
+        self.assertEqual((g.tried, g.rejected, g.unjudged), (9, 7, 1))
+        self.assertIn("mutant 8 passes too", g.survivor)
+        self.assertIsNotNone(g.refusal())
+        self.assertEqual(g.why_unjudged, ["a register only the bound holds: call N"])
+        self.assertFalse(oracle.bound_stops)   # (set only while the gate judges)
 
     def test_too_few_rejected_is_inconclusive(self):
         few = equiv_test.MIN_REJECTED - 1
@@ -206,7 +227,7 @@ class Gate(unittest.TestCase):
         ok = type("Done", (), {"returncode": 0})()
         with mock.patch.object(equiv_test, "WORK", tmp / "work"), mock.patch.object(equiv_test, "ROOT", tmp), \
                 mock.patch.object(buildcfg, "cxx_command", lambda s, o, extra: [str(s), *extra]), \
-                mock.patch.object(equiv_test.subprocess, "run", lambda cmd, **kw: seen.append(cmd) or ok):
+                mock.patch.object(equiv_test, "compile_run", lambda cmd, **kw: (seen.append(cmd) or ok, None)):
             msrc, extra = equiv_test.compile_mutant(src, header, "mutated", tmp / "work" / "m.o", 3, A)
         inc = tmp / "work" / "mutants" / f"{A:x}_3_inc"
         self.assertEqual(msrc, src)
@@ -221,6 +242,28 @@ class Gate(unittest.TestCase):
         self.assertIn("only 1", equiv_test.Gate(**small, tried=1, rejected=1).refusal())
         self.assertIn("only 2", equiv_test.Gate(**small, tried=3, rejected=2, unjudged=1).refusal())
         self.assertIn("only 3", equiv_test.Gate(**{**small, "exhausted": False}, tried=3, rejected=3).refusal())
+
+    def test_a_mutant_a_limit_stopped_makes_the_verdict_inconclusive(self):
+        # (#1251's review: were it counted as `no_build`, a small body could keep its exception, and a mutant that
+        # might have survived would be skipped by how loaded the machine is. It closes the gate instead.)
+        small = "int fn_7100000100(int a) {\n    return 2;\n}\n"   # 4 mutants
+        g = self.run_gate({0: "nobuild", 1: "fail", 2: "fail", 3: "fail"}, text=small)
+        self.assertIsNone(g.refusal())   # a real compile error: no evidence, and the small body stands
+        g = self.run_gate({0: "stopped", 1: "fail", 2: "fail", 3: "fail"}, text=small)
+        self.assertEqual((g.no_build, g.tried, g.stopped, g.exhausted),
+                         (0, 0, "mutant 0: exceeded the memory limit (4096 MiB)", False))
+        self.assertFalse(g.small_body())
+        self.assertEqual(g.refusal(), "mutant 0: exceeded the memory limit (4096 MiB), so whether that mutant would "
+                                      "survive is not known")
+        self.assertIn("(stopped: mutant 0: exceeded the memory limit (4096 MiB))", g.summary())
+        # later, after enough mutants were rejected to let a `behaves` stand: refused all the same
+        g = self.run_gate({**{n: "fail" for n in range(7)}, 7: "stopped"})
+        self.assertEqual((g.rejected, g.no_build), (0, 0))   # (the batch it was in is not judged either)
+        self.assertIn("mutant 7: exceeded the memory limit", g.refusal())
+        # (a mutant the gate never builds, past the MUTANTS it judges, is never compiled: nothing to stop)
+        g = self.run_gate({**{n: "fail" for n in range(8)}, 9: "stopped"})
+        self.assertEqual((g.rejected, g.stopped), (8, ""))
+        self.assertIsNone(g.refusal())
 
     def test_the_gate_says_when_it_saw_every_mutant(self):
         g = self.run_gate({n: "fail" for n in range(MADE)}, text="int fn_7100000100(int a) {\n    return 2;\n}\n")
@@ -279,7 +322,7 @@ class Gate(unittest.TestCase):
         with mock.patch.object(equiv_test, "WORK", tmp / "work"), mock.patch.object(equiv_test, "ROOT", tmp), \
                 mock.patch.object(equiv_test, "libcxx_dir", lambda: libcxx), \
                 mock.patch.object(buildcfg, "cxx_command", lambda s, o, extra: [str(s), *extra]), \
-                mock.patch.object(equiv_test.subprocess, "run", lambda cmd, **kw: ok):
+                mock.patch.object(equiv_test, "compile_run", lambda cmd, **kw: (ok, None)):
             msrc, extra = equiv_test.compile_mutant(src, libcxx / "algorithm", "mutated", tmp / "m.o", 2, A)
         inc = tmp / "work" / "mutants" / f"{A:x}_2_inc"
         self.assertEqual((msrc, extra[:2]), (src, ["-I", str(inc)]))

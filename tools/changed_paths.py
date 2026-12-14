@@ -31,6 +31,12 @@ than from `git ls-files` / `git ls-tree` / `git diff --name-only` text, so a non
 other; and they refuse a name with a control character (refuse_control), as tools/policy_check.py does, since no
 project file needs one. tools/fnlist_check.py does the same with its own `-z` calls (it loads no more modules
 than the self-hosted job's FNLIST_PATHS lists).
+
+The other tools that list files read them the same way (tracked(), untracked(), own_files(), dirs(),
+worktree_changes(); unquoted_lines() for a git that answers text through a stand-in): tools/progress.py,
+one_definition.py, dread/check_orphans.py, baseline.py, daily.py, status_card.py, sample_review.py,
+journal_sync.py, member_batch.py, rename.py, objsame.py, unit_move.py, verify.py, name_batch.py and
+batch/lean/finish.py and usage.py. They refuse no name: only the gates do.
 """
 
 from __future__ import annotations
@@ -79,6 +85,53 @@ def files(cwd: Path, ref: str | None = None, paths: tuple[str, ...] = ()) -> lis
     else:
         out = git_ok(cwd, "ls-tree", "-r", "-z", "--name-only", "--full-tree", ref, "--", *paths)
     return sorted({p for p in out.split("\0") if p})
+
+
+def tracked(cwd: Path, paths: tuple[str, ...] = ()) -> list[str]:
+    """The working tree's tracked files alone (`git ls-files -z --cached`, what a bare `git ls-files` lists) under
+    the literal pathspecs `paths` (all when empty). Unquoted, sorted, each once; RuntimeError when git cannot say."""
+    out = git_ok(cwd, "ls-files", "-z", "--cached", "--", *paths)
+    return sorted({p for p in out.split("\0") if p})
+
+
+def untracked(cwd: Path, paths: tuple[str, ...] = ()) -> list[str]:
+    """The working tree's untracked, not ignored, files alone (`git ls-files -z --others --exclude-standard`) under
+    the literal pathspecs `paths` (all when empty). Unquoted, sorted, each once; RuntimeError when git cannot say."""
+    out = git_ok(cwd, "ls-files", "-z", "--others", "--exclude-standard", "--", *paths)
+    return sorted({p for p in out.split("\0") if p})
+
+
+def own_files(cwd: Path, ref: str, directory: str) -> list[str]:
+    """The entries directly in `directory` at git revision `ref`, not those of its subdirectories: what
+    `git ls-tree --name-only <ref> <directory>/` lists (a subdirectory by its own name), unquoted and sorted;
+    RuntimeError when git cannot say."""
+    out = git_ok(cwd, "ls-tree", "-z", "--name-only", "--full-tree", ref, "--", directory.rstrip("/") + "/")
+    return sorted({p for p in out.split("\0") if p})
+
+
+def dirs(cwd: Path, ref: str, paths: tuple[str, ...] = ()) -> list[str]:
+    """The directories at git revision `ref` under the literal pathspecs `paths` (all when empty), at any depth, a
+    named directory itself included: `git ls-tree -r -d --name-only`, unquoted and sorted; RuntimeError when git
+    cannot say."""
+    out = git_ok(cwd, "ls-tree", "-r", "-d", "-z", "--name-only", "--full-tree", ref, "--", *paths)
+    return sorted({p for p in out.split("\0") if p})
+
+
+def worktree_changes(cwd: Path, ref: str, paths: tuple[str, ...] = ()) -> list[str]:
+    """The tracked paths whose working-tree content differs from `ref`'s (`git diff --name-only <ref>`: renames off,
+    no external diff, paths from the top) under the literal pathspecs `paths` (all when empty). Unquoted, sorted,
+    each once; RuntimeError when git cannot say."""
+    out = git_ok(cwd, "diff", "-z", "--no-renames", "--name-only", "--no-relative", "--no-ext-diff", ref, "--",
+                 *paths)
+    return sorted({p for p in out.split("\0") if p})
+
+
+def unquoted_lines(text: str) -> list[str]:
+    """The paths of a git listing printed one a line under core.quotePath=true (git's default; quote_path's form),
+    each turned back into itself (unquote_path), blank lines skipped. For a caller whose git goes through a
+    stand-in that answers text (tools/progress.py's _git, tools/batch/lean/finish.py's runner): the quoted text is
+    ASCII, so a name splits neither at a space nor at a newline, and survives any decoding."""
+    return [unquote_path(line) for line in text.splitlines() if line.strip()]
 
 
 def changed(cwd: Path, rng: str) -> list[str]:

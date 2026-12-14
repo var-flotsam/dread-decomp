@@ -628,12 +628,21 @@ Judge the committed verdicts of data/equivalence.csv again and compare (the revi
 python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out R.txt --formats-out F.txt
 python tools/equiv_audit.py compare --json build/v3/rj_1.json --shard 1/4    # a dry --rejudge --shard 1/4 run
 python tools/equiv_audit.py changed --base B.csv --out R.txt --tools-changed --seed SHA:N --sample-out S.txt
-python tools/equiv_audit.py pr-rows --version 2.1.0 --rows R.txt --formats F.txt --sample S.txt --out J.txt
-python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --budget 40 --limit 240 --work build/equiv-ci
+python tools/equiv_audit.py pr-rows --version 2.1.0 --rows R.txt --formats F.txt --sample S.txt --out J.txt       --sampled-out K.txt --limit 240
+python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --sampled @K.txt --budget 40 --limit 240       --work build/equiv-ci
 python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
 python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
 python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --parallel-gb 24 --jobs 4    # the same, faster
 python tools/equiv_audit.py same build/rj-scratch build/rj-cached    # the order check
+```
+
+### `tools/verdict_runs.py`
+
+Check the run records of data/equivalence.csv (data/verdict_runs.csv), and grandfather the rows made before them.
+
+```sh
+python tools/verdict_runs.py check [--base REF] [--strict]
+python tools/verdict_runs.py backfill [--write]
 ```
 
 ### `tools/unflippable.py`
@@ -708,6 +717,19 @@ python tools/fakematch.py PATH...             # only these files or directories
 python tools/fakematch.py --ratchet           # barriers and gotos written in each file, with and without comment
 python tools/fakematch.py --ratchet --base origin/main   # exit 1 when uncommented ones grew (CI)
 python tools/fakematch.py --duplicates [--normalize] [--limit N] [--json] [PATH...]
+```
+
+### `tools/source_debt.py`
+
+Source debt against a base: placeholder types and address-named files and directories, blocked narrowly.
+
+```sh
+python tools/source_debt.py                         # today's counts, by kind, hand-written and generated
+python tools/source_debt.py --list placeholder-types   # each counted item of one kind
+python tools/source_debt.py --base origin/main      # how each kind changed against the merge base (exit 0)
+python tools/source_debt.py --base origin/main --enforce   # the gate: exit 1 on a failure (CI, step 11)
+python tools/source_debt.py --base origin/main --head HEAD --enforce --summary "$GITHUB_STEP_SUMMARY"
+python tools/source_debt.py --trailing 120 --head origin/main   # replay the gate over 120 merges; the trailing figure
 ```
 
 ### `tools/sample_review.py`

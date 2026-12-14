@@ -68,11 +68,15 @@ def worktrees(root: Path) -> list[Path] | None:
 
 
 def tracked_at(root: Path, ref: str) -> set[str] | None:
-    """The sources under src/ at `ref`, relative to src/; None when the ref cannot be read."""
-    out = _git(root, "ls-tree", "-r", "--name-only", ref, "--", "src")
-    if out is None:
+    """The sources under src/ at `ref`, relative to src/; None when the ref cannot be read. Listed unquoted
+    (tools/changed_paths.py, found in tools/, which every caller puts on sys.path): git's quoted form of a
+    non-ASCII name matched no `src/` prefix, so such a source counted as gone at `ref`."""
+    import changed_paths
+    try:
+        listed = changed_paths.files(root, ref, ("src",))
+    except RuntimeError:
         return None
-    return {line[len("src/"):] for line in out.splitlines() if line.startswith("src/") and line.endswith(".cpp")}
+    return {p[len("src/"):] for p in listed if p.startswith("src/") and p.endswith(".cpp")}
 
 
 def liveness(root: Path, ref: str = "origin/main") -> Callable[[str], bool] | None:

@@ -76,7 +76,10 @@
 # fails before it judges anything. A fresh verdict worse than the committed one fails (proved > tested = behaves >
 # inconclusive > fail). A `tested` or `behaves` row that comes back inconclusive, or a row with no fresh verdict,
 # is "not reproduced" and is judged once more in the same job with twice the budget; it fails only if it is still
-# not reproduced. A `proved` row has no such allowance: both proofs are deterministic and come before the bounded
+# not reproduced. A row stopped at the pull-request half's time limit is TIMED OUT, never a disagreement: it too is
+# judged once more with twice the limit, and still timed out it fails if the pull request changed it, and a sampled
+# row is a warning only while at least half of the sampled rows agree (otherwise the changed proof tool may be what
+# hangs, and it fails too). A `proved` row can come out TIMED OUT as well; apart from that it has no allowance: both proofs are deterministic and come before the bounded
 # emulator, and a stopped cross-check stays `proved`, so a `proved` row that comes back as anything else lost its
 # proof.
 #   - a pull request, when SELF_HOSTED_EQUIV_PR is 'true': the `changes` job lists the claim rows the pull request
@@ -122,6 +125,10 @@ on:
         description: "With rejudge: take no judgment from the runner's cache (every claim judged, as before it)"
         type: boolean
         default: false
+      rejudge_limit:
+        description: "With rejudge: seconds per function before it is stopped with no verdict, twice that in the second pass (empty: no limit)"
+        type: string
+        default: ""
   schedule:
     - cron: "17 2 * * *"   # an hour before boot-nightly.yml, which reads build/check
 
@@ -143,7 +150,7 @@ env:
   # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
   # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|shared_statics|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes|unflippable_branches)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|changed_paths|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_vtable_addresses|gen_functions_csv|fnlist_check|unflippable)\.py$|^tools/ghidra/(pcode|common)\.py$|^\.gitmodules$|^\.gitattributes$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|equivalence_kept|verdict_runs|global_names|got_bounds|names|reloc_ceiling|inline_statics|special_copies|vtable_addresses|vtable_classes|shared_statics|class_members|class_member_types|class_methods|class_scope|reflection_fields|reflection_types|reflection_enum_values|library_symbols|function_list_changes|tu_map|reloc_classes|unflippable_branches)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|changed_paths|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_clones|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_vtable_classes|gen_vtable_addresses|gen_functions_csv|fnlist_check|unflippable)\.py$|^tools/ghidra/(pcode|common)\.py$|^\.gitmodules$|^\.gitattributes$|^\.github/workflows/check-local\.yml$
   # Changed paths that also run the result-used check (tools/abi_facts.py --check-result-used, about six minutes):
   # the modules its analysis runs. Its answer depends only on the original, the Ghidra export and these tools, never on
   # src/, so a pull request that matches functions does not pay for it. data/functions/ is left out on purpose (every
@@ -163,13 +170,14 @@ env:
   # as above.
   # Changed paths that make a pull request's verdict re-judge also take a sample of the claim rows it did not change
   # (see the header): the proofs, the emulator test and what feeds them, with tools/ghidra/pcode.py and the module it
-  # loads, which port_lift.py runs as a subprocess for the P-code of words the cache lacks. tools/tests/
+  # loads, which port_lift.py runs as a subprocess for the P-code of words the cache lacks, and tools/dread/limited.py
+  # (with winjob.py on Windows), the time and memory limits every compile of equiv_test.py runs under. tools/tests/
   # test_workflow_triggers.py fails when one of the proof modules is missing. DECOMP_PATHS and EQUIV_TOOLS together
   # are also the paths a verdict depends on (the head's lists and the base branch's, together): a full re-judge of an
   # earlier commit of a pull request counts for its head only when none of them changed since, tools/equiv_audit.py
   # and this file only as the base branch changed them (tools/equiv_audit.py, older_head_clean()). One line, as above.
   EQUIV_TOOLS: >-
-    ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable|branch_ranges)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
+    ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable|branch_ranges|limited|winjob)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
   FNLIST_PATHS: >-
     ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/(__init__|functions|library|names|paths)\.py$|^data/(library_symbols|function_list_changes|names|tu_map)\.csv$|^\.github/workflows/check-local\.yml$
 
@@ -500,9 +508,26 @@ jobs:
       # commit alone, and prints the paths it compared), and no newer full re-judge of the head's verdict inputs
       # failed. pr-rows looks the runs up with the gh CLI (GH_TOKEN, actions: read above); a push after the label that
       # changes a verdict input fails the step again until a new full re-judge passes. Then `run` judges them, and the 4 unchanged rows sampled when a proof tool changed;
-      # a fresh verdict worse than the committed one fails the check. The worst case, which must fit the step's
-      # timeout: 16 rows, each stopped at 240 s in pass 1 (--budget 40: the cross-check stops at 200 s, before) and
-      # 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the marked sources (about 10 minutes).
+      # a fresh verdict worse than the committed one fails the check. A row stopped at the time limit is TIMED OUT
+      # (with the seconds it was stopped past), not a disagreement, and is judged again in pass 2 at twice the limit;
+      # still timed out, a row the pull request changed fails the step and asks for the re-judge by hand (the
+      # `rejudge` dispatch, with `rejudge_limit` larger or empty), and a sampled row (sampled.txt, written by
+      # pr-rows) is a warning while at least half of the sampled rows agree, and one at least: the pull request did
+      # not change it (#1241 and #1243 failed on 0x710119780c, sampled, about 300 s). Every run's seconds per row are
+      # kept in build\equiv-times.csv as a history, each entry marked with the run's ref and event (an agreeing row's
+      # time, a timed-out row's limit, and for a row that disagreed or was not reproduced its outcome alone). The
+      # changes job's sample.txt is the seed's order, the 4 sampled rows and 12 spares after them; pr-rows passes
+      # over a row only when main's own latest judge of it (the nightly run or a dispatch on main, never a pull
+      # request's check), at most 14 days old, agreed in 80% of the limit (192 s) or more, and takes the next row in
+      # its place; a time-out never passes a row over, a row with a disagreement or "not reproduced" in the 14 days
+      # (by main's runs or this pull request's earlier ones, never another's) is never passed over and its time-out
+      # always fails, and pr-rows fails with fewer rows left than the sample
+      # asks for (the review of #1248). The worst case, which must fit the step's timeout, is unchanged by
+      # that: 16 rows (12 changed and 4 sampled), each stopped at 240 s in pass 1 (--budget 40: the cross-check
+      # stops at 200 s, before) and 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the
+      # marked sources (about 10 minutes), within the 210. A sampled row with no recorded time, or one that has
+      # slowed since its last judge, can still run to both limits; passing over only takes the slow rows it knows
+      # of out of the usual case (0x710119780c alone cost 240 + about 300 s on every branch).
       # A `changes` job that did not succeed fails the step (the rows are unknown). equiv_test.py's own output stays
       # in build\equiv-ci.
       - name: Verdicts this pull request adds or changes (tools/equiv_audit.py)
@@ -534,7 +559,7 @@ jobs:
           # nor truncates its file, so an empty ROWS used to leave the previous pull request's rows to be read
           # (#1216's 166 rows failed #1218, which changed none). Every per-run input is removed first and written
           # from an array, which gives an empty file for an empty list.
-          foreach ($f in 'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt') {
+          foreach ($f in 'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt', 'sampled.txt') {
             Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path 'build\equiv-ci' $f)
           }
           Set-Content -Encoding ascii -Path 'build\equiv-ci\changed.txt' -Value @($env:ROWS -split ' ' | Where-Object { $_ })
@@ -543,12 +568,12 @@ jobs:
           # @( ) keeps $accept an array: a one-element result of a bare `if` is unrolled to a string, and splatting a
           # string into a native command passes its characters one by one (#1216).
           $accept = @(if ($env:ACCEPTED -eq 'true') { '--over-cap-label' })
-          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --head $env:PR_HEAD --repo $env:REPO @accept
+          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --sampled-out 'build\equiv-ci\sampled.txt' --limit 240 --head $env:PR_HEAD --repo $env:REPO @accept
           if ($LASTEXITCODE -ne 0) {
-            Write-Output "::error::more verdict rows changed than a pull request's check judges: a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
+            Write-Output "::error::pr-rows refused (the lines above): more verdict rows changed than a pull request's check judges, or too few sampled rows left; a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
             exit 1
           }
-          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --budget 40 --limit 240 --work 'build\equiv-ci'
+          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --sampled '@build\equiv-ci\sampled.txt' --budget 40 --limit 240 --work 'build\equiv-ci'
           exit $LASTEXITCODE
       # Counts only (no code): the day's matched and finished shares, computed from the cache the check just
       # wrote, so the daily record (tools/daily.py) has a fresh "finished" figure without a commit to main.
@@ -566,8 +591,11 @@ jobs:
   # variable SELF_HOSTED_EQUIV_NIGHTLY is 'true': tonight's seventh of the claims (--rotate 7). By hand, with the
   # `rejudge` input of workflow_dispatch: every claim, in four sequential parts (one equiv_test.py process at a
   # time; a full pass took about 8 hours on the owner's PC on 2026-12-09), whatever the variable says. Then a
-  # second pass with twice the budget for the rows not reproduced. The two variables are independent: the
-  # pull-request half (SELF_HOSTED_EQUIV_PR, the check job above) does not switch this on.
+  # second pass with twice the budget for the rows not reproduced. The `rejudge_limit` input stops each function at
+  # that many seconds (twice in the second pass), and a row still stopped fails the job as TIMED OUT; empty, as by
+  # default, it has no limit. It is how a row a pull request changed that timed out in its check is judged (#1248).
+  # Both record each row's time in build\equiv-times.csv, which the check job's pr-rows reads. The two variables are
+  # independent: the pull-request half (SELF_HOSTED_EQUIV_PR, the check job above) does not switch this on.
   # Never add upload-artifact here either: build\equiv-nightly holds equiv_test.py's details (header).
   rejudge:
     name: re-judge verdicts
@@ -600,9 +628,21 @@ jobs:
           FROM_SCRATCH: ${{ inputs.rejudge_from_scratch }}
           PARALLEL_GB: ${{ vars.EQUIV_PARALLEL_GB }}
           PARALLEL_JOBS: ${{ vars.EQUIV_PARALLEL_JOBS }}
+          LIMIT: ${{ inputs.rejudge_limit }}
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          $limit = @()
+          if ($env:EVENT_NAME -ne 'schedule' -and $env:LIMIT) {
+            $sec = 0.0
+            # (finite and above 0: TryParse takes NaN and Infinity, and NaN -le 0 is false; equiv_audit.py refuses
+            # them too)
+            if (-not [double]::TryParse($env:LIMIT, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$sec) -or [double]::IsNaN($sec) -or [double]::IsInfinity($sec) -or $sec -le 0) {
+              Write-Output "::error::rejudge_limit: a finite number of seconds above 0, or empty for no limit"
+              exit 1
+            }
+            $limit = @('--limit', $sec.ToString([Globalization.CultureInfo]::InvariantCulture))
+          }
           $sw = [Diagnostics.Stopwatch]::StartNew()
           $more = @('--cache', 'build\equiv-cache\judgments.json')
           if ($env:PARALLEL_GB -and $env:PARALLEL_JOBS) {
@@ -612,12 +652,13 @@ jobs:
             & $py tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work 'build\equiv-nightly' @more --refresh
           } else {
             if ($env:FROM_SCRATCH -eq 'true') { $more += '--refresh' }
-            & $py tools/equiv_audit.py run --version 2.1.0 --shards 4 --work 'build\equiv-nightly' @more
+            # (with a limit, every claim goes one process at a time: run() schedules nothing in parallel then)
+            & $py tools/equiv_audit.py run --version 2.1.0 --shards 4 --work 'build\equiv-nightly' @more @limit
           }
           $rc = $LASTEXITCODE
           Write-Output "equiv_audit.py: $([int]$sw.Elapsed.TotalMinutes) minutes"
           if ($rc -ne 0) {
-            Write-Output "::error::a committed verdict was not reproduced (the DISAGREES lines above); docs/maintaining.md, 'The nightly re-judge'"
+            Write-Output "::error::a committed verdict was not reproduced or timed out (the DISAGREES and TIMED OUT lines above); docs/maintaining.md, 'The nightly re-judge'"
           }
           exit $rc
 

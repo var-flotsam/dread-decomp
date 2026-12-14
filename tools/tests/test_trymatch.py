@@ -1,8 +1,11 @@
 """tools/trymatch.py's main(): object placement, exit status and the RELOC check, with the compiler,
-the function list and the original binary replaced by stand-ins (no game data, no toolchain).
+the function list and the original binary replaced by stand-ins (no game data, no toolchain). check.py's
+per-object checks themselves (check.diff_entries) are a stand-in here; tools/tests/test_trymatch_checks.py runs
+them for real on synthetic objects.
 """
 
 import contextlib
+import dataclasses
 import io
 import subprocess
 import tempfile
@@ -22,7 +25,7 @@ def res(symbol, address, matching=True):
     return asmdiff.FunctionResult(symbol, address, 8, 8, [] if matching else [1])
 
 
-class Main(unittest.TestCase):
+class Harness(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -35,6 +38,7 @@ class Main(unittest.TestCase):
         self.results = [res("fn_7100000100", 0x7100000100)]
         self.reloc_mismatches = []
         self.commands = []
+        self.limits = []
 
         def cxx_command(src, obj, extra):
             self.commands.append((src, obj, extra))
@@ -43,20 +47,31 @@ class Main(unittest.TestCase):
         def diff_with_targets(funcs, original, by_name, source=None):
             return self.results, {}, {}, None
 
+        def diff_entries(src, funcs, full_names, original, by_name, no_reloc, statics=None, diffed=None):
+            wrong = [] if no_reloc else [dataclasses.asdict(m) for m in self.reloc_mismatches]
+            return [{"address": r.address, "name": r.symbol, "full": r.symbol, "tag": None, "tag_refs": [],
+                     "mismatches": wrong if r.matching else []} for r in diffed[0]]
+
         for p in (mock.patch.object(trymatch, "ROOT", self.root),
                   mock.patch.object(trymatch.buildcfg, "cxx_command", cxx_command),
-                  mock.patch.object(trymatch.subprocess, "run", lambda *a, **k: self.build),
+                  mock.patch.object(trymatch.limited, "run", self.compile),
                   mock.patch.object(trymatch.check, "load_csv", lambda: ({}, {})),
-                  mock.patch.object(trymatch.asmdiff, "read_object", lambda obj: self.objects),
+                  mock.patch.object(trymatch.asmdiff, "read_object", lambda obj, statics=None: self.objects),
                   mock.patch.object(trymatch.asmdiff, "Original",
                                     lambda v: types.SimpleNamespace(function=lambda a: RET)),
                   mock.patch.object(trymatch.check, "diff_with_targets", diff_with_targets),
-                  mock.patch.object(trymatch.check, "special_mismatches", lambda *a, **k: []),
-                  mock.patch.object(trymatch.asmdiff, "check_relocs",
-                                    lambda r, o, t: types.SimpleNamespace(mismatches=self.reloc_mismatches)),
+                  mock.patch.object(trymatch.check, "diff_entries", diff_entries),
+                  mock.patch.object(trymatch.check, "read_tag_index", lambda version: {"rows": []}),
                   mock.patch.object(trymatch.asmdiff, "format_mismatch", lambda m, sym: f"{sym} differs")):
             p.start()
             self.addCleanup(p.stop)
+
+    def compile(self, cmd, timeout, memory=None, **kw):
+        self.limits.append((timeout, memory))
+        build = self.build.pop(0) if isinstance(self.build, list) else self.build
+        if isinstance(build, Exception):
+            raise build
+        return build
 
     def run_main(self, *argv):
         out = io.StringIO()
@@ -64,6 +79,8 @@ class Main(unittest.TestCase):
             rc = trymatch.main()
         return rc, out.getvalue()
 
+
+class Main(Harness):
     def test_all_match(self):
         rc, out = self.run_main(str(self.src))
         self.assertEqual(rc, 0)
@@ -101,7 +118,7 @@ class Main(unittest.TestCase):
         self.assertIn("1/2 functions match", out)
 
     def test_wrong_relocation_target_counts_as_mismatch(self):
-        self.reloc_mismatches = [types.SimpleNamespace(symbol="fn_7100000300")]
+        self.reloc_mismatches = [asmdiff.RelocMismatch(0, "call26", "fn_7100000300", 0, 0x7100000300, 0x7100000400)]
         rc, out = self.run_main(str(self.src))
         self.assertEqual(rc, 1)
         self.assertIn("  RELOC  fn_7100000300 differs", out)
@@ -109,7 +126,7 @@ class Main(unittest.TestCase):
         self.assertIn("1 with a wrong relocation target", out)
 
     def test_no_reloc_skips_check(self):
-        self.reloc_mismatches = [types.SimpleNamespace(symbol="fn_7100000300")]
+        self.reloc_mismatches = [asmdiff.RelocMismatch(0, "call26", "fn_7100000300", 0, 0x7100000300, 0x7100000400)]
         rc, out = self.run_main("--no-reloc", str(self.src))
         self.assertEqual(rc, 0)
         self.assertNotIn("RELOC", out)
@@ -119,6 +136,65 @@ class Main(unittest.TestCase):
         rc, out = self.run_main(str(self.src))
         self.assertEqual(rc, 1)
         self.assertIn("0/0 functions match (2 not mapped to an address)", out)
+
+
+
+class Limits(Harness):
+    """#1174, T6: every compile goes through tools/dread/limited.py, a person's text under the 60 s limit and a
+    model's (--model-output, which tools/batch/lean/try.py passes) under the 10 s one, and a limit hit is reported
+    as its own reason, not as a compiler error."""
+
+    def test_a_person_s_text_has_the_long_limit_and_a_model_s_the_short_one(self):
+        self.run_main(str(self.src))
+        self.run_main("--model-output", str(self.src))
+        self.run_main("--model-output", "--compile-timeout", "5", "--compile-memory", "300", str(self.src))
+        self.assertEqual(self.limits, [(trymatch.limited.COMPILE_TIMEOUT, trymatch.limited.COMPILE_MEMORY),
+                                       (trymatch.limited.MODEL_COMPILE_TIMEOUT, trymatch.limited.COMPILE_MEMORY),
+                                       (5.0, 300)])
+        self.assertEqual((trymatch.limited.COMPILE_TIMEOUT, trymatch.limited.MODEL_COMPILE_TIMEOUT), (60.0, 10.0))
+
+    def test_a_limit_hit_is_its_own_reason_and_a_build_failure(self):
+        for err, reason in ((subprocess.TimeoutExpired(["clang"], 10.0), "did not compile in 10 s (killed)"),
+                            (trymatch.limited.MemoryLimitExceeded(["clang"], 4096),
+                             "exceeded the memory limit (4096 MiB)"),
+                            (trymatch.limited.LimitSetupFailed(["clang"], "no job"),
+                             "could not be put under the memory limit (no job)")):
+            with self.subTest(reason=reason):
+                self.build = err
+                rc, out = self.run_main("--model-output", str(self.src))
+                self.assertEqual(rc, 2)
+                self.assertEqual(out, f"LIMIT  {reason}\n")   # nothing graded, no compiler error line
+
+    def test_the_alias_probe_has_the_same_limits_and_says_when_one_stopped_it(self):
+        self.results = [res("fn_7100000100", 0x7100000100, False)]
+        self.objects[0] = asmdiff.ObjFunction("fn_7100000100", BL + RET, {})
+        ok = subprocess.CompletedProcess([], 0, "", "")
+        self.build = [ok, trymatch.limited.MemoryLimitExceeded(["clang"], 300)]
+        rc, out = self.run_main("--compile-memory", "300", str(self.src))
+        self.assertEqual(rc, 1)
+        self.assertIn("  ALIAS  not tried: exceeded the memory limit (300 MiB)", out)
+        self.assertEqual(self.limits, [(60.0, 300), (60.0, 300)])
+        self.assertEqual(self.commands[-1][2], ["-fstrict-aliasing"])   # the probe's compile
+
+    def test_the_lean_kit_grades_a_worker_s_text_as_a_model_s(self):
+        import importlib.util
+        kit = Path(trymatch.__file__).resolve().parent / "batch" / "lean"
+        spec = importlib.util.spec_from_file_location("lean_try_for_limits", kit / "try.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        seen = []
+
+        def run(cmd, **kw):
+            seen.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, "1/1 functions match\n", "")
+        with mock.patch.object(mod, "OUT", self.root / "lean"), mock.patch.object(mod.subprocess, "run", run), \
+                mock.patch.object(mod, "verifier_refusal", lambda: None), \
+                mock.patch.object(mod.sys, "argv", ["try.py", str(self.src), "--", "-fno-inline"]), \
+                contextlib.redirect_stdout(io.StringIO()):
+            mod.main()
+        cmd = seen[0]
+        self.assertIn("--model-output", cmd)
+        self.assertLess(cmd.index("--model-output"), cmd.index("--"))   # an option, not a compiler flag
 
 
 if __name__ == "__main__":

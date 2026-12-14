@@ -283,6 +283,38 @@ class Cap(unittest.TestCase):
         self.assertIn("BUDGET SPENT: 3 of 3 attempts are graded (best 87.5%, last KIND registers)",
                       grader.spent_line(s, grader.spent(s)))
 
+    def test_a_crashed_run_is_not_an_attempt_and_is_not_cached(self):
+        from unittest import mock
+        import contextlib
+        import io
+        crash = ["Traceback (most recent call last):", "FileNotFoundError: gone"]
+        self.assertTrue(grader.crashed(crash, "7100000100", 1))
+        self.assertTrue(grader.crashed([], "7100000100", 139))
+        self.assertFalse(grader.crashed(DIFFERS, "7100000100", 1))
+        self.assertFalse(grader.crashed([], "7100000100", 2))
+        self.assertFalse(grader.crashed([], "7100000100", 1))   # no traceback: graded as before
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "queue.json").write_text(json.dumps([running(budget=2)]), encoding="utf-8")
+            replies = [crash, DIFFERS]
+
+            def fake(cmd, **kw):
+                lines = replies.pop(0)
+                return mock.Mock(returncode=1, stdout="\n".join(lines) + "\n", stderr="")
+
+            printed = []
+            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake), \
+                    mock.patch.object(grader, "verifier_refusal", lambda: None):
+                for _ in range(2):
+                    buf = io.StringIO()
+                    with mock.patch.object(grader.sys, "argv", ["try.py", "src/game/CFoo/CFoo_Get_l000100.cpp"]), \
+                            contextlib.redirect_stdout(buf):
+                        grader.main()
+                    printed.append(buf.getvalue().strip().splitlines()[-1])
+            self.assertTrue(printed[0].startswith("RUN CRASHED"))
+            # the same text, rerun, is graded for the first time, not replayed as ALREADY GRADED 0
+            self.assertEqual(printed[1], "ATTEMPT 1 of 2 graded (best 87.5%). 1 left.")
+
     def test_no_early_stop_line_changes_nothing(self):
         s = self.state()
         s["early_stop"] = grader.early_line({})

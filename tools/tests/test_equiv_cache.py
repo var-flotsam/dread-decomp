@@ -458,15 +458,18 @@ class Provenance(unittest.TestCase):
     def test_a_run_s_identity(self):
         env = {"GITHUB_ACTIONS": "true", "GITHUB_SHA": "abc", "GITHUB_REF": "refs/heads/main",
                "GITHUB_EVENT_NAME": "schedule"}
-        self.assertEqual(equiv_audit.run_identity(env=env),
+        self.assertEqual(equiv_audit.run_identity(env=env, root=Path(".")),
                          {"commit": "abc", "ref": "refs/heads/main", "event": "schedule"})
+        # (without a root, the times file's identity: ref and event only, as #1248 records them)
+        self.assertEqual(equiv_audit.run_identity(env=env), {"ref": "refs/heads/main", "event": "schedule"})
+        self.assertEqual(equiv_audit.run_identity(env={}), {"ref": "", "event": "local"})
         with tempfile.TemporaryDirectory() as tmp:
             git(tmp, "init", "-q", "-b", "work")
             git(tmp, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x")
-            got = equiv_audit.run_identity(Path(tmp), env={})
+            got = equiv_audit.run_identity(env={}, root=Path(tmp))
             self.assertEqual((got["ref"], got["event"], len(got["commit"])), ("refs/heads/work", "local", 40))
             git(tmp, "checkout", "-q", "--detach")
-            self.assertEqual(equiv_audit.run_identity(Path(tmp), env={})["ref"], "(detached)")
+            self.assertEqual(equiv_audit.run_identity(env={}, root=Path(tmp))["ref"], "(detached)")
 
     def test_only_a_scheduled_or_dispatched_run_on_main_fills_the_store(self):
         self.assertTrue(equiv_audit.fills_main_store(MAIN))
@@ -486,6 +489,32 @@ class Provenance(unittest.TestCase):
         self.assertEqual([x["address"] for x in equiv_audit.usable_entries(store, "C", claims, day)], ["0x1"])
         local = equiv_audit.usable_entries(store, "C", claims, day, local=True)
         self.assertEqual([x["address"] for x in local], ["0x4"])   # (--cache-local: this machine's runs only)
+
+    def test_one_provenance_rule_for_the_cache_and_the_times_file(self):
+        # trusted_writer() decides for both: main's scheduled or dispatched runs are relied on by each; a pull
+        # request's earlier run counts against its own later runs in the times file (counts_against()), but its
+        # judgments are never taken from the cache, which has no reader's pull request.
+        pr = {"ref": "refs/pull/7/merge", "event": "pull_request"}
+        for w in (MAIN, {**MAIN, "event": "workflow_dispatch"}):
+            self.assertTrue(equiv_audit.trusted_writer(w))
+            self.assertTrue(equiv_audit.trusted_writer(w, reader=pr))
+            self.assertTrue(equiv_audit.trusted_entry({"written_by": w}, local=False))
+            self.assertTrue(equiv_audit.counts_against(equiv_audit.Timing(1.0, "agrees", 1, w["ref"], w["event"]),
+                                                       pr))
+        self.assertTrue(equiv_audit.trusted_writer({"ref": "refs/pull/7/head", "event": "pull_request"}, reader=pr))
+        self.assertFalse(equiv_audit.trusted_writer({"ref": "refs/pull/8/merge", "event": "pull_request"},
+                                                    reader=pr))
+        self.assertFalse(equiv_audit.trusted_writer(pr))
+        self.assertFalse(equiv_audit.trusted_entry({"written_by": pr}, local=False))
+        self.assertTrue(equiv_audit.counts_against(equiv_audit.Timing(None, "DISAGREES", 1, pr["ref"], pr["event"]),
+                                                   {"ref": "refs/pull/7/head", "event": "pull_request"}))
+        # --cache-local: this machine's runs only, never main's
+        self.assertTrue(equiv_audit.trusted_writer({"ref": "", "event": "local"}, local=True))
+        self.assertFalse(equiv_audit.trusted_writer(MAIN, local=True))
+        self.assertFalse(equiv_audit.trusted_writer({"ref": "", "event": "local"}))
+        for bad in (None, "main", {}):
+            self.assertFalse(equiv_audit.trusted_writer(bad))
+            self.assertFalse(equiv_audit.trusted_entry({"written_by": bad}, local=False))
 
     def test_a_run_that_does_not_fill_the_store_writes_its_ref_s_own(self):
         cache = Path("c") / "judgments.json"
@@ -563,6 +592,7 @@ for x in mine:
         continue
     with open(Path(sys.argv[1]).with_name("judged.txt"), "a") as fh:
         fh.write(x + "\n")
+    print(f"  {x}: judged in 1 s", flush=True)   # (equiv_test.py's time line, which equiv_audit.py's --times reads)
     o = {"file": "src/x.cpp", "address": x, "digest": "a3:d", "verdict": verdict, "detail": "d", "fingerprint": fp,
          "peak_mb": int(x, 16) * 100, "seconds": 1.0}
     if verdict == "proved":
@@ -604,17 +634,17 @@ class CachedRun(unittest.TestCase):
         return cmd
 
     def run_audit(self, cache=True, refresh=False, parallel_gb=0.0, jobs=2, context="C", shards=2, ident=MAIN,
-                  work="work", take=100.0):
+                  work="work", take=100.0, times=None):
         judged = self.t / "judged.txt"
         judged.unlink(missing_ok=True)
         with mock.patch.object(equiv_audit, "rejudge_command", self.command), mock.patch("builtins.print"), \
                 mock.patch.object(equiv_audit, "missing_inputs", lambda version: []), \
                 mock.patch.object(equiv_audit, "cache_context", lambda version: context), \
-                mock.patch.object(equiv_audit, "run_identity", lambda: ident), \
-                mock.patch.object(equiv_audit, "today", lambda: self.day):
+                mock.patch.object(equiv_audit, "run_identity", lambda env=None, root=None: ident), \
+                mock.patch.object(equiv_audit, "cache_today", lambda: self.day):
             bad = equiv_audit.run("2.1.0", self.table, None, shards, self.t / work, equiv_audit.BUDGET,
                                   cache=self.store if cache else None, refresh=refresh, parallel_gb=parallel_gb,
-                                  jobs=jobs, take=take)
+                                  jobs=jobs, take=take, times=times)
         n = sorted(judged.read_text().split()) if judged.is_file() else []
         return bad, n
 
@@ -628,6 +658,20 @@ class CachedRun(unittest.TestCase):
         self.assertEqual(self.run_audit(cache=False), (2, ["0x1", "0x2", "0x2", "0x3", "0x4"]))
         store = json.loads(self.store.read_text())
         self.assertEqual(sorted(store["entries"]), ["0x1", "0x3"])   # (a disagreement keeps no judgment)
+
+    def test_the_times_file_records_only_the_rows_judged(self):
+        # (#1248's times file and the cache in one run: a verdict taken from the cache printed no time, so it adds
+        # no entry; the judged rows' entries are marked with main's run, so they may pass a row over)
+        times = self.t / "times.csv"
+        self.assertEqual(self.run_audit(times=times)[0], 0)
+        first = equiv_audit.read_times(times)
+        self.assertEqual(sorted(first), [1, 2, 3, 4])
+        self.assertTrue(all(len(e) == 1 and e[0].seconds == 1.0 and e[0].ref == equiv_audit.MAIN_REF
+                            and e[0].event == "schedule" for e in first.values()))
+        self.set_code({"0x1": ["proved", 1], "0x2": ["behaves", 1], "0x3": ["tested", 2], "0x4": ["proved", 1]})
+        self.assertEqual(self.run_audit(times=times), (0, ["0x3"]))
+        after = equiv_audit.read_times(times)
+        self.assertEqual({a: len(e) for a, e in after.items()}, {1: 1, 2: 1, 3: 2, 4: 1})
 
     def test_another_context_refresh_or_age_judges_everything(self):
         self.run_audit()
