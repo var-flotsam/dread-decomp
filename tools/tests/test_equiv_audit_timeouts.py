@@ -35,6 +35,9 @@ def stopped(a, limit, seconds):
 
 TABLE = ("address,digest,verdict,rules,detail\n"
          "0x10,a3:x,behaves,13,\n0x20,a3:x,proved,13,\n0x30,a3:x,tested,13,\n")
+# (a check of pull request 7, as GitHub Actions names it)
+PR7_ENV = {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/pull/7/merge", "GITHUB_EVENT_NAME": "pull_request"}
+PR7_IDENT = {"ref": "refs/pull/7/merge", "event": "pull_request"}
 
 
 class TimedOut(unittest.TestCase):
@@ -194,14 +197,41 @@ class Run(unittest.TestCase):
             times = Path(tmp) / "times.csv"
             for n, behaviour10 in enumerate(times_runs):
                 behaviour = {0x10: behaviour10, 0x20: self.ok, 0x30: (lambda a: fresh(a, "tested"),) * 2}
-                bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x20, 0x30}, times=times)
+                bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x20, 0x30}, times=times, env=PR7_ENV)
                 self.assertEqual(bad, 1, n)
                 if n:
                     self.assertIn("found it disagreeing or not reproduced, which a time-out does not clear", text)
             # (and pr-rows never passes it over, even after main's nightly agreed near the limit since)
             history = equiv_audit.read_times(times)
             history[0x10].append(T(230.0, "agrees", TODAY, "refs/heads/main", "schedule"))
-            self.assertEqual(equiv_audit.near_limit(history, [0x10], 240.0, TODAY), [])
+            self.assertEqual(equiv_audit.near_limit(history, [0x10], 240.0, TODAY, ident=PR7_IDENT), [])
+
+    def test_another_pull_request_s_disagreement_does_not_count_against_this_one(self):
+        # (the coordinator's decision on #1248: only main's runs and this pull request's own earlier runs count)
+        timeout = (lambda a: stopped(a, "time", 240), lambda a: stopped(a, "time", 480))
+        with tempfile.TemporaryDirectory() as tmp:
+            times = Path(tmp) / "times.csv"
+            equiv_audit.record(times, {0x10: M(None, "DISAGREES", TODAY, ("refs/pull/9/merge", "pull_request"))},
+                               TODAY)
+            behaviour = {0x10: timeout, 0x20: self.ok, 0x30: (lambda a: fresh(a, "tested"),) * 2}
+            env = {**PR7_ENV, "GITHUB_ACTIONS": "true"}
+            bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x20, 0x30}, times=times, env=env)
+            self.assertEqual(bad, 0)   # (pull request 9's disagreement: a warning only for pull request 7)
+            self.assertIn("::warning::0x10", text)
+            # (pull request 7's own earlier disagreement does count, as does main's)
+            for who in (("refs/pull/7/head", "pull_request"), MAIN, DISPATCH):
+                equiv_audit.record(times, {0x10: M(None, "not reproduced", TODAY, who)}, TODAY)
+                bad, _, text = self.run_audit(behaviour, sampled={0x10, 0x20, 0x30}, times=times, env=env)
+                self.assertEqual(bad, 1, who)
+                self.assertIn("which a time-out does not clear", text)
+                times.unlink()
+                equiv_audit.record(times, {0x10: M(None, "DISAGREES", TODAY, ("refs/pull/9/merge", "pull_request"))},
+                                   TODAY)
+        # (and on the sampling side: another pull request's disagreement does not stop main's time from passing over)
+        history = {0x10: [M(None, "DISAGREES", TODAY, ("refs/pull/9/merge", "pull_request")), M(230.0, "agrees")]}
+        self.assertEqual(equiv_audit.near_limit(history, [0x10], 240.0, TODAY, ident=PR7_IDENT), [0x10])
+        history[0x10].insert(0, M(None, "DISAGREES", TODAY, ("refs/pull/7/merge", "pull_request")))
+        self.assertEqual(equiv_audit.near_limit(history, [0x10], 240.0, TODAY, ident=PR7_IDENT), [])
 
     def test_not_reproduced_in_pass_1_then_timed_out_in_pass_2_is_a_disagreement(self):
         # (the single-run case: a `tested` row inconclusive in pass 1, stopped in pass 2, sampled, the rest agree)
@@ -359,11 +389,11 @@ class Times(unittest.TestCase):
         self.assertEqual(equiv_audit.near_limit(times, [1, 2], 240.0, TODAY), [1])
 
     def test_a_row_with_a_disagreement_in_its_history_is_never_passed_over(self):
-        # (blocker 2: whatever comes after it, by any run)
+        # (blocker 2: whatever comes after it, by main's runs or this pull request's own, PR = pull request 7)
         times = {1: [M(None, "DISAGREES", TODAY - 3), M(230.0, "agrees")],
                  2: [M(None, "not reproduced", TODAY - 1, PR), M(230.0, "agrees")],
                  3: [M(None, "DISAGREES", TODAY - 15), M(230.0, "agrees")]}
-        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 3}, 240.0, TODAY), [3])
+        self.assertEqual(equiv_audit.near_limit(times, {1, 2, 3}, 240.0, TODAY, ident=PR7_IDENT), [3])
 
     def test_an_entry_older_than_fourteen_days_no_longer_passes_a_row_over(self):
         times = {1: [M(230.0, "agrees", TODAY - 14)], 2: [M(230.0, "agrees", TODAY - 15)]}
@@ -424,7 +454,7 @@ class Times(unittest.TestCase):
         if size is not None:
             argv += ["--sample-size", str(size)]
         out = io.StringIO()
-        with mock.patch.object(sys, "argv", argv), redirect_stdout(out):
+        with mock.patch.object(sys, "argv", argv), redirect_stdout(out), mock.patch.dict(os.environ, PR7_ENV):
             self.assertEqual(equiv_audit.main(), code)
         if code:
             return None, None, out.getvalue()

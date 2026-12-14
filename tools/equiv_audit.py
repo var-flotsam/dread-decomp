@@ -41,8 +41,9 @@ reproduced, and a row not reproduced in pass 1 and stopped in pass 2 is a disagr
 Each run's time per row is kept in --times (build/, never tracked; record()) as a history of entries, each marked
 with the run that wrote it (run_identity(): its git ref and event): the seconds of a row that agrees, or the limit of
 one that timed out, and for a row that disagreed or was not reproduced its outcome alone. A row whose history holds
-a disagreement or a "not reproduced" within TIMES_DAYS (doubted()) is never passed over, and a time-out of it always
-fails. pr-rows draws the sample past a row only when the latest entry written by main's own runs (scheduled or
+a disagreement or a "not reproduced" within TIMES_DAYS (doubted()), written by main's own runs or by this pull
+request's earlier runs (never another pull request's: counts_against()), is never passed over, and a time-out of it
+always fails. pr-rows draws the sample past a row only when the latest entry written by main's own runs (scheduled or
 dispatched on main: fills_main_store(); never a pull request's check, whose proof tool may be the changed one)
 agreed, at most TIMES_DAYS old and not dated ahead, near the limit (NEAR_LIMIT), taking the next row of the seed's
 order in its place (sample_order()); a time-out never passes a row over, and fewer rows left than --sample-size
@@ -859,19 +860,41 @@ def record(path: Path, times: dict[int, Timing], day: int | None = None, days: i
     os.replace(tmp, path)
 
 
-def doubted(entries: list[Timing], day: int, days: int = TIMES_DAYS) -> bool:
+PULL_REF = re.compile(r"refs/pull/(\d+)/")
+
+
+def pull_number(ref: str) -> str | None:
+    """The pull request number of a pull request's ref (refs/pull/N/merge or refs/pull/N/head), or None."""
+    m = PULL_REF.match(ref or "")
+    return m.group(1) if m else None
+
+
+def counts_against(t: Timing, ident: dict) -> bool:
+    """Whether entry `t` may count against a row for the run `ident` (the coordinator's decision on #1248): written
+    by main's own runs (fills_main_store()), or by an earlier run of the same pull request (the same number). Another
+    pull request's entries never count, so one broken pull request cannot fail the others for TIMES_DAYS."""
+    if fills_main_store({"ref": t.ref, "event": t.event}):
+        return True
+    mine = pull_number(ident.get("ref", ""))
+    return mine is not None and pull_number(t.ref) == mine
+
+
+def doubted(entries: list[Timing], day: int, days: int = TIMES_DAYS, ident: dict | None = None) -> bool:
     """Whether a row's history holds a disagreement or a "not reproduced" (any outcome but agreeing or timing out),
-    by any run, at most `days` old on `day` or dated after it (a clock that ran ahead never clears a doubt)."""
-    return any(t.outcome not in (*AGREED, "TIMED OUT") and day - t.day <= days for t in entries)
+    written by main's runs or by this pull request's earlier runs (counts_against(); `ident`: run_identity() when
+    None), at most `days` old on `day` or dated after it (a clock that ran ahead never clears a doubt)."""
+    ident = run_identity() if ident is None else ident
+    return any(t.outcome not in (*AGREED, "TIMED OUT") and day - t.day <= days and counts_against(t, ident)
+               for t in entries)
 
 
 def pass_over(entries: list[Timing], limit: float, day: int, share: float = NEAR_LIMIT,
-              days: int = TIMES_DAYS) -> Timing | None:
+              days: int = TIMES_DAYS, ident: dict | None = None) -> Timing | None:
     """The entry for which a pull request's sample passes a row over, or None. Only main's own runs count
     (fills_main_store()), only within `days` before `day` (an entry dated after `day` has expired too: the review of
     #1248, minor 3), and only when the latest of them agreed in at least `share` of `limit` seconds. Never for a
     time-out (a hanging tool would otherwise empty the sample: blocker 1), and never while the row is doubted()."""
-    if doubted(entries, day, days):
+    if doubted(entries, day, days, ident):
         return None
     t = None
     for x in entries:   # (the latest of main's; among one day's, the later in the file)
@@ -884,9 +907,10 @@ def pass_over(entries: list[Timing], limit: float, day: int, share: float = NEAR
 
 
 def near_limit(times: dict[int, list[Timing]], rows, limit: float, day: int, share: float = NEAR_LIMIT,
-               days: int = TIMES_DAYS) -> list[int]:
+               days: int = TIMES_DAYS, ident: dict | None = None) -> list[int]:
     """The rows of `rows` a pull request's sample passes over (pass_over())."""
-    return sorted(a for a in rows if pass_over(times.get(a, []), limit, day, share, days) is not None)
+    ident = run_identity() if ident is None else ident
+    return sorted(a for a in rows if pass_over(times.get(a, []), limit, day, share, days, ident) is not None)
 
 
 def pick_sample(order: list[int], changed: set[int], n: int, passed: set[int]) -> list[int]:
@@ -999,7 +1023,8 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
     bad += report(final, "pass 2")
     retried = {f.address for f in final}
     outcomes = {f.address: f.outcome for f in first if f.address not in retried} | {f.address: f.outcome for f in final}
-    doubt = {a for a, entries in history.items() if doubted(entries, day)}
+    ident = run_identity()
+    doubt = {a for a, entries in history.items() if doubted(entries, day, ident=ident)}
     return bad + timed_out(final, sampled or set(), outcomes, doubt)
 
 
@@ -1029,7 +1054,8 @@ def timed_out(final: list[Finding], sampled: set[int], outcomes: dict[int, str],
     (judged only because the pull request changes a proof tool) is a warning while at least half of the sampled rows
     judged (`outcomes`: each row's last outcome) agree, and at least one does (0 of 0 is never enough: the review of
     #1248, blocker 1); with fewer, the changed proof tool may be what hangs, so it fails too. A row of `doubt` (its
-    recorded history holds a disagreement or a "not reproduced" within TIMES_DAYS: doubted()) fails too: a time-out
+    recorded history holds a disagreement or a "not reproduced" within TIMES_DAYS by main's runs or this pull
+    request's: doubted()) fails too: a time-out
     never hides an earlier disagreement (blocker 2). Any other row has to reach its verdict, so it fails and asks for
     the by-hand re-judge."""
     judged = [a for a in sampled if a in outcomes]
@@ -1210,7 +1236,7 @@ def main() -> int:
         last = max((order.index(b) for b in sample), default=-1) if len(sample) == args.sample_size else len(order)
         for a in sorted(slow, key=order.index):
             if order.index(a) < last:
-                t = pass_over(times[a], args.limit, day)
+                t = pass_over(times[a], args.limit, day, ident=run_identity())
                 print(f"equiv_audit: sampled row {a:#x} passed over: main's last judge of it ({t.event}, day "
                       f"{t.day}) took {t.seconds:g} s, near the limit of {args.limit:g} s; the next row of the "
                       "sample's order takes its place")

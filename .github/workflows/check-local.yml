@@ -515,7 +515,8 @@ jobs:
       # over a row only when main's own latest judge of it (the nightly run or a dispatch on main, never a pull
       # request's check), at most 14 days old, agreed in 80% of the limit (192 s) or more, and takes the next row in
       # its place; a time-out never passes a row over, a row with a disagreement or "not reproduced" in the 14 days
-      # is never passed over and its time-out always fails, and pr-rows fails with fewer rows left than the sample
+      # (by main's runs or this pull request's earlier ones, never another's) is never passed over and its time-out
+      # always fails, and pr-rows fails with fewer rows left than the sample
       # asks for (the review of #1248). The worst case, which must fit the step's timeout, is unchanged by
       # that: 16 rows (12 changed and 4 sampled), each stopped at 240 s in pass 1 (--budget 40: the cross-check
       # stops at 200 s, before) and 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the

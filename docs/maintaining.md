@@ -405,7 +405,9 @@ on by its own repository variable, and a full pass by hand:
   a pull request's check or a dispatch on another branch), at most 14 days old and not dated ahead, agreed in 80%
   of the limit or more; it takes the next row of the seed's order in its place, and fails when fewer rows are left
   than the sample asks for. A time-out never passes a row over. A row with a disagreement or a "not reproduced"
-  in its last 14 days is never passed over, and its time-out fails, whatever came after it; in one run, a row not
+  in its last 14 days, recorded by main's own runs or by the same pull request's earlier runs (another pull
+  request's never count, so one broken pull request cannot fail the others), is never passed over, and its
+  time-out fails, whatever came after it; in one run, a row not
   reproduced in pass 1 and stopped in pass 2 is a disagreement.
   **A changed row that needs more than the check's 480 s needs an owner decision.** The dispatch above judges it
   without the limit, but nothing reads that run's result back into the pull request's check, so the step stays
