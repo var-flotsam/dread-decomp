@@ -249,15 +249,37 @@ class RatchetTest(unittest.TestCase):
                        "0x7100000400": "m"})
         code, out = self.ratchet()
         self.assertEqual(code, 1, out)
-        self.assertIn("3 functions newly done, placeholder-types per new function +0.67", out)
+        self.assertIn("3 functions newly done, placeholder-types change in the whole tree / new functions +0.67", out)
         self.assertIn("| placeholder-types | 2 | 4 | +2 | +0.67 |", out)
+
+    def test_the_figure_per_function_only_with_new_functions_and_whole_tree(self):
+        # A pull request that joins two views beside one new function reads -1.00: a whole-tree change.
+        self.write("src/game/CFoo/CFoo.cpp", "void f(void*) {}\n")
+        self.statuses({"0x7100000000": "O", "0x7100000100": "O", "0x7100000200": "U", "0x7100000300": "U"})
+        code, out = self.ratchet()
+        self.assertEqual(code, 0, out)
+        self.assertIn("| placeholder-types | 2 | 1 | -1 | -1.00 |", out)
+        self.statuses({"0x7100000000": "O", "0x7100000100": "U", "0x7100000200": "U", "0x7100000300": "U"})
+        code, out = self.ratchet()
+        self.assertIn("| placeholder-types | 2 | 1 | -1 | - |", out)
+        self.assertIn("no function newly done", out)
+        self.assertNotIn("/ new functions -", out)
+
+    def test_an_unexpected_error_is_a_message_and_exit_2(self):
+        self.write("data/functions/main_00.csv", FUNCTIONS + "0x7100000100,4,fn,auto,game,O\n")
+        self.commit("change")
+        with mock.patch.object(sd, "newly_done", side_effect=ValueError("bad row")):
+            code, out = self.run_tool("--base", "main")
+        self.assertEqual(code, 2, out)
+        self.assertIn("source debt: ValueError: bad row", out)
+        self.assertNotIn("Traceback", out)
 
     def test_generated_sources_are_their_own_figure_outside_the_gate(self):
         self.write("src/reflection/r2.cpp", "struct UnkGen2 { int g; };\n")
         code, out = self.ratchet()
         self.assertEqual(code, 0, out)
         self.assertIn("generated placeholder-types +1", out)
-        self.assertIn("| placeholder-types | 2 | 2 | +0 | no new function | 2 | +1 |", out)
+        self.assertIn("| placeholder-types | 2 | 2 | +0 | - | 2 | +1 |", out)
 
     def test_kinds_do_not_pay_for_each_other(self):
         self.write("src/game/CFoo/CFoo.cpp", "void f(void*) {}\n")
@@ -332,7 +354,7 @@ class RatchetTest(unittest.TestCase):
         self.assertIn("drafts/game/CFoo/fn_7100000200.cpp  UnkDraft", out)
         text = summary.read_text(encoding="utf-8")
         self.assertIn("### Source debt", text)
-        self.assertIn("| address-dirs | 1 | 1 | +0 | no new function | 0 | +0 |", text)
+        self.assertIn("| address-dirs | 1 | 1 | +0 | - | 0 | +0 |", text)
         self.assertIn("Functions newly done", text)
 
 

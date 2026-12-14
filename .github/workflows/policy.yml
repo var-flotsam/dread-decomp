@@ -68,12 +68,18 @@ jobs:
       # Source debt (#1169, R2-13), a report and not a gate until the owner decides (docs/reference.md, "Source debt"):
       # placeholder type definitions (`Unk...`), address-named files (fn_<addr>) and address-named directories in
       # src/, include/ and drafts/, each a whole-tree total against the merge base, generated sources apart, and the
-      # change per function newly done. It exits 0; the counts go to the job summary (tools/source_debt.py).
+      # change per function newly done. It exits 0; the counts and the step's time go to the job summary
+      # (tools/source_debt.py).
       - name: Source debt (vs base branch)
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: python tools/source_debt.py --base "origin/$BASE_REF" --summary "$GITHUB_STEP_SUMMARY"
+        run: |
+          start=$(date +%s)
+          python tools/source_debt.py --base "origin/$BASE_REF" --summary "$GITHUB_STEP_SUMMARY"
+          took=$(( $(date +%s) - start ))
+          echo "source debt: took ${took} s"
+          echo "Took ${took} s on this runner." >> "$GITHUB_STEP_SUMMARY"
       # No matched function lost (owner, 2026-11-16, approved during the rule freeze after #482 reached main):
       # every function that is O in data/functions/ on the base branch must still be O in the merge this
       # pull request makes. check.py compares a branch with itself, so a branch committed from a stale tree

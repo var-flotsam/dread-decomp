@@ -1125,6 +1125,13 @@ class Stops(Base):
         self.assertNotIn("--accept", out)
         self.assertFalse((self.out / "pr_body.md").exists())
 
+    def test_the_source_debt_report_never_stops_the_gates(self):
+        for start, answer in ((None, (2, "source debt: no commit origin/main\n")), (11, (0, "something else\n"))):
+            self.answers["source_debt"] = answer
+            code, out = self.finish(start=start)
+            self.assertEqual(code, 0, out)
+            self.assertIn("WARNING source_debt (advisory, does not stop the batch)", out)
+
     def test_a_failing_port_sweep_or_a_busy_check_stops_the_gates(self):   # first review, scenarios 6 and 8
         self.answers["port_sweep"] = (1, "Traceback (most recent call last):\nboom\n")
         self.answers["check"] = (3, "check.py: build/check/2.1.0/check.lock held by pid 1; gave up\n")

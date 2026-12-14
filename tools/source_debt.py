@@ -26,9 +26,10 @@ sources (`.gitattributes`: tools/progress.py GENERATED_DIRS, the generated heade
 hand-written figures are what --enforce gates. Each kind is a whole-tree total, so a file or directory moved or
 renamed, a placeholder moved from a source into a header, or two views of one placeholder joined changes nothing.
 Beside the totals, --base reports the functions newly done (data/functions/: `U` or `W` at the base, or not listed,
-and `O`, `m` or `M` now) and each hand-written kind's change per newly done function: a figure a later gate can use
-without blocking matches. When a hand-written total grew, each file (or path) whose count of that kind changed is
-listed, with the names added and removed.
+and `O`, `m` or `M` now) and, when there are some, each hand-written kind's change in the whole tree divided by them:
+a figure a later gate can use without blocking matches. It is a whole-tree change, so a pull request that only joins
+or moves types beside its new functions reads as a negative figure. When a hand-written total grew, each file (or
+path) whose count of that kind changed is listed, with the names added and removed.
 
 --base REF compares with the merge base of REF and HEAD (or --head's revision; REF itself when git cannot find one, as
 in a shallow clone), the way tools/one_definition.py --base does; CI runs it in the policy job against the pull
@@ -305,22 +306,22 @@ def changes(kind: str, base: Debt, head: Debt) -> list[str]:
 
 
 def per_function(n: int, done: int | None) -> str:
-    if done is None:
-        return "-"
-    return f"{n / done:+.2f}" if done else "no new function"
+    """A kind's change in the whole tree divided by the functions newly done, only when there are some (`-`
+    otherwise): a whole-tree change, so a pull request that only moves or joins types reads as a negative figure."""
+    return f"{n / done:+.2f}" if done else "-"
 
 
 def table(head: Debt, base: Debt | None, done: int | None = None) -> list[str]:
-    """The counts as Markdown: per kind, hand-written (the base's, now, the change, per newly done function) and
-    generated (now, the change)."""
+    """The counts as Markdown: per kind, hand-written (the base's, now, the change, the change divided by the functions
+    newly done when there are some) and generated (now, the change)."""
     if base is None:
         rows = ["| Source debt | Hand-written | Generated |", "|---|---:|---:|"]
         for k in KINDS:
             h, g = head.split(k)
             rows.append(f"| {k} | {h} | {g} |")
         return rows
-    rows = ["| Source debt | Hand-written at base | Now | Change | Per new function | Generated now "
-            "| Generated change |", "|---|---:|---:|---:|---:|---:|---:|"]
+    rows = ["| Source debt | Hand-written at base | Now | Change | Change in the whole tree / new functions "
+            "| Generated now | Generated change |", "|---|---:|---:|---:|---:|---:|---:|"]
     for k in KINDS:
         (hb, _), (h, g) = base.split(k), head.split(k)
         rows.append(f"| {k} | {hb} | {h} | {h - hb:+d} | {per_function(h - hb, done)} | {g} "
@@ -341,7 +342,7 @@ def compare(base: Debt, head: Debt, against: str, done: int, enforce: bool = Fal
         lines += changes(k, base, head)
     summary = (", ".join(f"{k} {change(base, head, k, 0):+d}" for k in KINDS)
                + f"; generated placeholder-types {change(base, head, 'placeholder-types', 1):+d}"
-               + (f"; {done} functions newly done, placeholder-types per new function "
+               + (f"; {done} functions newly done, placeholder-types change in the whole tree / new functions "
                   + per_function(change(base, head, "placeholder-types", 0), done) if done else
                   "; no function newly done"))
     if enforce and up:
@@ -372,8 +373,9 @@ def main(argv: list[str] | None = None) -> int:
         fork = fork_point(root, args.base, args.head or "HEAD") if args.base else None
         base = revision_debt(root, fork) if fork else None
         done = newly_done(function_statuses(root, fork), function_statuses(root, args.head)) if fork else None
-    except RuntimeError as e:
-        print(f"source debt: {e}", file=sys.stderr)
+    except Exception as e:   # a git, csv or parsing failure: a message and exit 2, never a traceback
+        print(f"source debt: {type(e).__name__}: {e}" if not isinstance(e, RuntimeError) else f"source debt: {e}",
+              file=sys.stderr)
         return 2
     if args.list:
         for item, n in sorted(head.items[args.list].items()):

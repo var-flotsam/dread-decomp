@@ -233,7 +233,7 @@ revert is in progress. Each step below says what it runs and, where it stops, wh
     --strict` (the whole tree), `PY tools/lost_matches.py --base origin/main`, `PY tools/fnlist_check.py --base
     origin/main`, `PY tools/ceiling_check.py --base origin/main`, `PY tools/source_debt.py --base origin/main` (a
     report: how placeholder types, `fn_<addr>` files and address-named directories changed, and per new
-    function), `PY tools/family_read.py check`, `PY tools/rename.py --check`, `PY tools/rename_global.py --check`,
+    function; advisory, so a failure of it is a warning under the step, never a stop), `PY tools/family_read.py check`, `PY tools/rename.py --check`, `PY tools/rename_global.py --check`,
     `PY tools/documented_unknowns.py --check`, `PY
     tools/gen_commands.py --check`, `PY tools/gen_classes.py --check`, `PY tools/doc_sizes.py --check`, `PY
     tools/name_check.py --version 2.1.0 --strict`, `PY tools/port_sweep.py --version 2.1.0 --jobs 8` (no file

@@ -776,7 +776,7 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
         ("one_definition --base", [py, t("one_definition"), "--base", b],
          summary_gate(r"^one definition --base: ", "RAISED")),
-        ("source_debt", [py, t("source_debt"), "--base", b], summary_gate(r"^REPORT source debt")),
+        ("source_debt", [py, t("source_debt"), "--base", b], summary_gate(r"^REPORT source debt")),   # ADVISORY
         ("family_read", [py, t("family_read"), "check", "--base", b], summary_gate(r"^data/family_reads\.csv: ok")),
         ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
@@ -804,6 +804,11 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
     ]
 
 
+# Gates that report and never stop a batch: a failure is a warning under step 11 (the owner has not decided that
+# source debt blocks; docs/reference.md, "Source debt").
+ADVISORY = {"source_debt"}
+
+
 def step_gates(s: Step):
     c = s.ctx
     problems: list[tuple[str, list[str]]] = []
@@ -812,7 +817,9 @@ def step_gates(s: Step):
     def gate(name: str, cmd: list, judge) -> str:
         code, text = s.run(cmd, ok=None)
         found = judge(code, text)
-        if found:
+        if found and name in ADVISORY:
+            s.notes += [f"WARNING {name} (advisory, does not stop the batch): {x}" for x in found]
+        elif found:
             problems.append((name, found))
         texts[name] = text
         return text
