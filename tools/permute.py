@@ -84,6 +84,12 @@ without matching is not written back, even with --write: its best text is left i
 (or .closer.h), and only that file is the text of the `best` figure (until 2026-12-05 it was nowhere: lean-w3
 kept a text for 0x71007b583c that permute reported at 5 -> 3 and trymatch graded at 5). The work folder's t.cpp
 is the last text compiled, not the best one. Grade the .closer file before keeping it.
+
+The limits. Every compile has a time limit and a memory limit (--compile-timeout, default limited.COMPILE_TIMEOUT,
+since every variant is a few lines moved in a person's text; --compile-memory; tools/dread/limited.py), past which
+its process tree is stopped and the text counts as not building. A function whose own text is stopped is skipped
+with the reason as its note; candidates stopped during the search are counted by reason under the function's line
+(`stopped:`), so a limit hit is never mistaken for a text that does not compile.
 """
 
 from __future__ import annotations
@@ -105,7 +111,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from dread import asm_labels, rewrites  # noqa: E402
+from dread import asm_labels, limited, rewrites  # noqa: E402
 
 OUT = ROOT / "build" / "permute"  # --out changes it: set_out()
 STMT = re.compile(r"^\s+[^\s/{}#][^{}]*;\s*(//.*)?$")
@@ -589,6 +595,19 @@ def put_back(real: list[str], match: list[str], addr: str, name: str | None = No
 # --- the compiler side --------------------------------------------------------------------------------
 
 _state: dict = {}
+# (seconds, MiB) of every compile (--compile-timeout, --compile-memory); set in each worker (init_worker())
+LIMITS = [limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY]
+STOPPED: list[str] = []   # the reason of each compile a limit stopped, this function's, in order
+
+
+def set_limits(timeout: float, memory: int) -> None:
+    LIMITS[:] = [timeout, memory]
+
+
+def init_worker(out, timeout: float, memory: int) -> None:
+    """Each worker's initializer: a spawned worker imports this module afresh, so --out and the limits go to it."""
+    set_out(out)
+    set_limits(timeout, memory)
 
 
 def _init(version: str) -> None:
@@ -644,9 +663,14 @@ STRICT = ["-Werror=uninitialized", "-Werror=sometimes-uninitialized"]
 
 
 def builds(src: Path, obj: Path, extra: list[str] | tuple = ()) -> bool:
-    """Whether the project compiler takes the file, with these flags added."""
+    """Whether the project compiler takes the file, with these flags added, within the limits (LIMITS); a compile
+    stopped by one has its reason appended to STOPPED."""
     import buildcfg
-    return subprocess.run(buildcfg.cxx_command(src, obj) + list(extra), capture_output=True, text=True).returncode == 0
+    r, why = limited.run_or_reason(buildcfg.cxx_command(src, obj) + list(extra), *LIMITS, text=True)
+    if why:
+        STOPPED.append(why)
+        return False
+    return r.returncode == 0
 
 
 def compiled_cost(lines: list[str], work: Path, addr: str, extra: list[str] | tuple = (),
@@ -686,7 +710,11 @@ def registers_only(src: Path) -> list[str]:
     asmdiff, check = _state["asmdiff"], _state["check"]
     obj = OUT / "probe" / (src.stem + ".o")
     obj.parent.mkdir(parents=True, exist_ok=True)
-    if subprocess.run(buildcfg.cxx_command(src, obj), capture_output=True, text=True).returncode != 0:
+    r, why = limited.run_or_reason(buildcfg.cxx_command(src, obj), *LIMITS, text=True)
+    if why:
+        print(f"skipped  {shown(src)}: {why}", flush=True)
+        return []
+    if r.returncode != 0:
         return []
     funcs = asmdiff.read_object(obj)
     codes = {f.symbol: f.code for f in funcs}
@@ -713,6 +741,7 @@ def _run(job: tuple) -> dict:
     work = OUT / "work" / addr
     work.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    STOPPED.clear()
     name = _state["names"].get(int(addr, 16))
     orig = prepared(src)
     # a constructor or destructor the text names by an alias or a declaration's address, not by fn_<addr>
@@ -738,9 +767,14 @@ def _run(job: tuple) -> dict:
     def regions(lines):
         span = body_span(lines, addr, name)
         return [span, *rewrites.helper_spans(lines, span)] if span else []
+    stopped_before = len(STOPPED)
     row = search(orig, addr, cost, iterations, random.Random(seed), name, kinds, regions)
     if row.get("note") == "no body found":
         row["note"] = no_body_reason(orig, addr, name)
+    elif row.get("note") == "does not build" and len(STOPPED) > stopped_before:
+        row["note"] = STOPPED[stopped_before]   # the start text's own compile was stopped by a limit: that is why
+    if STOPPED:
+        row["stopped"] = dict(collections.Counter(STOPPED))
     if special:
         row["definition"] = special
     lines = row.pop("lines")
@@ -855,8 +889,15 @@ def main() -> int:
                     help="also wrap statements in a block of their own, or unwrap one (stack-slot sharing)")
     ap.add_argument("--out", default="build/permute",
                     help="the work and output directory (default build/permute)")
+    ap.add_argument("--compile-timeout", type=float, default=limited.COMPILE_TIMEOUT, metavar="SECONDS",
+                    help="seconds one compile may take before its process tree is killed and the text counts as "
+                         f"not building (default {limited.COMPILE_TIMEOUT:g}; tools/dread/limited.py)")
+    ap.add_argument("--compile-memory", type=int, default=limited.COMPILE_MEMORY, metavar="MIB",
+                    help="MiB each process of one compile may take before the text counts as not building "
+                         f"(default {limited.COMPILE_MEMORY}; 0: no limit; tools/dread/limited.py)")
     args = ap.parse_args()
     set_out(args.out)
+    set_limits(args.compile_timeout, args.compile_memory)
     picked = targets(args)
     if not picked:
         ap.error("no files: name some, or --minor, or --drafts")
@@ -870,7 +911,8 @@ def main() -> int:
     print(f"{len(picked)} files, {len(jobs)} functions to try, {args.iterations} tries each", flush=True)
     t0 = time.time()
     rows = []
-    with multiprocessing.Pool(args.jobs, initializer=set_out, initargs=(OUT,)) as pool:
+    with multiprocessing.Pool(args.jobs, initializer=init_worker,
+                              initargs=(OUT, args.compile_timeout, args.compile_memory)) as pool:
         for row in pool.imap_unordered(run, jobs):
             rows.append(row)
             state = "MATCH" if row["matched"] and not row.get("note") else row.get("note", "")
@@ -880,6 +922,8 @@ def main() -> int:
                 print(f"    {line[:150]}")
             if row.get("closer"):
                 print(f"    closer, not written back: {row['closer']} has the text of {row['best']}")
+            for why, n in row.get("stopped", {}).items():
+                print(f"    stopped: {n} compile(s) {why}")
             if row["matched"] and not row.get("note") and not row["checked"]:
                 print("    not checked for a read before a set: the file's own text has one. Read the result.")
     (OUT / "results.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")

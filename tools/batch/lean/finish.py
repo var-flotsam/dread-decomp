@@ -116,8 +116,9 @@ SHOWN = 10             # attention lines printed at a stop
 TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "decl_check",
     "struct_check", "name_check", "policy_check", "port_sweep", "one_definition", "lost_matches", "fnlist_check", "ceiling_check",
+    "source_debt",
     "family_read", "rename", "rename_global", "documented_unknowns", "gen_commands", "gen_classes", "doc_sizes",
-    "gen_vtable_classes", "gen_vtable_addresses", "abi_facts", "equiv_audit", "unflippable")}
+    "gen_vtable_classes", "gen_vtable_addresses", "abi_facts", "equiv_audit", "unflippable", "verdict_runs")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
 GUARDED = ("tools/",)   # every tool and what it imports, tracked or not, must be HEAD's (the guard)
 SOURCES = ("src", "include", "tools", "lib")   # a change here (top-level entries) runs step 9 again
@@ -775,7 +776,11 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
         ("one_definition --base", [py, t("one_definition"), "--base", b],
          summary_gate(r"^one definition --base: ", "RAISED")),
+        ("source_debt", [py, t("source_debt"), "--base", b, "--enforce"],
+         summary_gate(r"^(PASS|FAIL) source debt", "FAIL source debt")),
         ("family_read", [py, t("family_read"), "check", "--base", b], summary_gate(r"^data/family_reads\.csv: ok")),
+        ("verdict_runs", [py, t("verdict_runs"), "check", "--base", b],
+         summary_gate(r"^verdict_runs: \d+ rows, .*; 0 problems$", "verdict_runs:")),
         ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
         ("documented_unknowns", [py, t("documented_unknowns"), "--check"],
@@ -806,6 +811,11 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
     ]
 
 
+# Warnings a gate prints that never stop the batch: shown under step 11 (source debt's count of placeholder types
+# per new match, owner 2026-12-14, docs/reference.md, "Source debt").
+WARNINGS = {"source_debt": "WARNING source debt"}
+
+
 def step_gates(s: Step):
     c = s.ctx
     problems: list[tuple[str, list[str]]] = []
@@ -816,6 +826,8 @@ def step_gates(s: Step):
         found = judge(code, text)
         if found:
             problems.append((name, found))
+        if name in WARNINGS:
+            s.notes += lines_with(text, WARNINGS[name])
         texts[name] = text
         return text
 
@@ -1370,6 +1382,9 @@ def write_body(c: Context, state: dict | None = None, stats_of=None, stop_defaul
     matched = [e for e in queue if e.get("status") == "matched"]
     kb = sum(e.get("size") or 0 for e in matched) / 1024
     setup = ", ".join(f"{k} {cfg[k]}" for k in ("model", "budget", "per_worker") if cfg.get(k))
+    esc = cfg.get("escalate") or {}
+    if esc.get("at") is not None and esc.get("budget") is not None:   # prepare.py --escalate-at/--escalate-budget
+        setup += (", " if setup else "") + f"escalate at {esc['at']:g}% to opus, budget {esc['budget']}"
     w = ["## What this changes", "",
          f"Lean run `{c.tag}`: {len(queue)} functions queued" + (f" ({setup})" if setup else "") +
          f"; {status.get('matched', 0)} matched ({kb:.1f} KB), {status.get('registers', 0)} registers-only, "

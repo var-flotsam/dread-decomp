@@ -10,9 +10,27 @@ check.py for that.
 The object goes to build/trymatch/<version>/<name>.o (or under --obj-dir, so that parallel runs on
 different sources keep their objects apart), never next to the source.
 
-Relocation targets are checked as in check.py: a function that matches byte-for-byte also
-has to name the original's callees, globals and GOT slots, or it gets a `RELOC` line under
-its MATCH line and counts as not matching (`--no-reloc` skips this).
+Relocation targets are checked as in check.py, by its own code for one object (check.diff_entries): a
+function that matches byte-for-byte also has to name the original's callees, globals and GOT slots, and
+the initial value of each function-local static or guard it names has to be the original's (kind
+`static-value`), or it gets a `RELOC` line under its MATCH line and counts as not matching
+(`--no-reloc` skips this).
+
+One tag, one function, as in check.py (check.tag_conflicts, issue #1172): when an address that a tag
+(`<Tag>_fn_<addr>`) gives to a function of this object, defined or called, is another function's in the
+rest of the tree, or this object defines an address another source reaches through a tag, the function
+gets a `TAG  <addr>  <names>` line and counts as not matching, since check.py would fail the run. The
+rest of the tree is what the last check.py run recorded (build/check/<version>/tag_index.json), with
+this source's own rows replaced by this build's: no pass over the tree. Without that file only this
+object is compared, and a `TAGS` line says so; the same line says so when the file records that its run
+did not compile every source (`complete` false). The file is shared by every worktree, so each `TAG` line
+ends with where the index came from and how old it is. A share check.py records as known prints
+`TAG-KNOWN` and does not count.
+
+NOT checked here, so a MATCH is not "check.py will say O" (issue #1255 tracks closing these): calls to
+template instances and destructors that are wrong (check.py, the exit-registration and instance-call
+checks); the tree-wide agreement of function-local statics and guards (inline_statics.verify and
+verify_owned); and the UNCHECKED ceiling. check.py's run stays the judge of a source before it is committed.
 
 A function that differs gets a `KIND` line saying what to fix first (asmdiff.classify): calls, control
 flow, operations, or registers only. Work on them in that order; only a registers-only difference is
@@ -21,17 +39,21 @@ from registers (asmdiff.structure): the share of opcodes in the same order, the 
 stack slots each body uses. A low score with a high opcode share is a few extra or missing instructions,
 not a different function; a slot count that differs is a spill or a local held in memory on one side.
 
+Every compile has a time limit and a memory limit (tools/dread/limited.py; --compile-timeout, --compile-memory),
+past which its process tree is stopped: a `LIMIT` line says which, and the run ends as a build failure. The time
+limit is limited.COMPILE_TIMEOUT for a person's text and limited.MODEL_COMPILE_TIMEOUT with --model-output, which
+tools/batch/lean/try.py passes for a worker's text. The strict-aliasing probe compiles under the same limits.
+
 Usage:
   python tools/trymatch.py --version 2.1.0 src/flag_id/fn_7100227448.cpp
   python tools/trymatch.py --version 2.1.0 scratch.cpp -v              # side-by-side diff
   python tools/trymatch.py --version 2.1.0 scratch.cpp -- -fno-inline  # extra compiler flags
-Exit status: 0 when every mapped function matches, 1 otherwise (2 on a build failure).
+Exit status: 0 when every mapped function matches, 1 otherwise (2 on a build failure, a limit hit included).
 """
 
 from __future__ import annotations
 
 import argparse
-import subprocess
 import sys
 from pathlib import Path
 
@@ -39,6 +61,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
 import buildcfg  # noqa: E402
 import check  # noqa: E402
+from dread import limited  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -52,13 +75,26 @@ def main() -> int:
     ap.add_argument("--obj-dir", type=Path, help="where the object goes (default build/trymatch/<version>/)")
     ap.add_argument("--no-alias-probe", action="store_true",
                     help="skip the second build with strict aliasing for functions that do not match")
+    ap.add_argument("--model-output", action="store_true",
+                    help="the text is a model's, not yet read: the shorter time limit "
+                         f"(default {limited.MODEL_COMPILE_TIMEOUT:g} s; tools/dread/limited.py)")
+    ap.add_argument("--compile-timeout", type=float, metavar="SECONDS",
+                    help="seconds one compile may take before its process tree is killed (default "
+                         f"{limited.COMPILE_TIMEOUT:g}, {limited.MODEL_COMPILE_TIMEOUT:g} with --model-output)")
+    ap.add_argument("--compile-memory", type=int, default=limited.COMPILE_MEMORY, metavar="MIB",
+                    help="MiB each process of one compile may take "
+                         f"(default {limited.COMPILE_MEMORY}; 0: no limit; tools/dread/limited.py)")
     ap.add_argument("flags", nargs="*", help="extra compiler flags (after --)")
     args = ap.parse_args()
+    limits = compile_limits(args)
 
     src = args.source.resolve()
     obj = (args.obj_dir or ROOT / "build" / "trymatch" / args.version) / (src.stem + ".o")
     obj.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(buildcfg.cxx_command(src, obj, args.flags), capture_output=True, text=True)
+    r, why = limited.run_or_reason(buildcfg.cxx_command(src, obj, args.flags), *limits, text=True)
+    if why:
+        print(f"LIMIT  {why}")
+        return 2
     if r.returncode != 0:
         print(r.stderr, end="")
         return 2
@@ -67,15 +103,22 @@ def main() -> int:
 
     rows, _ = check.load_csv()
     by_name = check.csv_by_name(rows)
-    funcs = asmdiff.read_object(obj)
+    statics: dict[str, asmdiff.ObjStatic] = {}
+    funcs = asmdiff.read_object(obj, statics)
     codes = {f.symbol: f.code for f in funcs}
     original = asmdiff.Original(args.version)
 
     source = src.resolve().relative_to(check.ROOT).as_posix() if src.resolve().is_relative_to(check.ROOT) else None
-    results, names, full_names, targets = check.diff_with_targets(funcs, original, by_name, source=source)
-    defined = {f.symbol for f in funcs}
-    mismatched = 0
-    for res in results:
+    diffed = check.diff_with_targets(funcs, original, by_name, source=source)
+    results, names, full_names, _targets = diffed
+    # check.py's own per-object checks (relocation targets, statics' addresses and initial values, tags), so that a
+    # match check.py would refuse is not graded a match here (issue #1172).
+    entries = check.diff_entries(src, funcs, full_names, original, by_name, args.no_reloc, statics, diffed)
+    index = check.read_tag_index(args.version)
+    tags, known_tags = check.object_tag_findings(src, entries, index, check.sample_dirs())
+    origin = check.tag_index_origin(index) if index is not None else None
+    mismatched = tagged = 0
+    for res, e in zip(results, entries):
         status = "MATCH" if res.matching else f"{res.score:5.1%}"
         print(f"{status:>6}  {res.address:#x}  {names.get(res.symbol, res.symbol)}  "
               f"orig {res.orig_size} B, ours {res.our_size} B, {len(res.diff_insns)} differing insns")
@@ -84,24 +127,46 @@ def main() -> int:
             print(f"  SHAPE  {asmdiff.structure(original.function(res.address), codes[res.symbol])}")
         if args.verbose and not res.matching:
             asmdiff.print_side_by_side(res, original, codes[res.symbol])
-        if res.matching and not args.no_reloc:
-            rep = asmdiff.check_relocs(res, original, targets)
-            rep.mismatches += check.special_mismatches(res, original, targets, full_names, source, defined)
-            if rep.mismatches:
-                mismatched += 1
-                for m in rep.mismatches:
-                    sym = check.strip_params(full_names.get(m.symbol, m.symbol))
-                    print(f"  RELOC  {asmdiff.format_mismatch(m, sym)}")
+        if res.matching and e["mismatches"]:
+            mismatched += 1
+            for m in e["mismatches"]:
+                sym = check.strip_params(full_names.get(m["symbol"], m["symbol"]))
+                print(f"  RELOC  {asmdiff.format_mismatch(asmdiff.RelocMismatch(**m), sym)}")
+        mine = sorted({e["address"]} | {address for _name, address in e["tag_refs"]})
+        for address in (a for a in mine if a in known_tags):
+            print(f"  TAG-KNOWN  {address:#x}  {known_tags[address]}")
+        shared = [a for a in mine if a in tags]
+        for address in shared:
+            print(f"  TAG    {address:#x}  " + "  ".join(f"{name} ({where})" for name, where in tags[address])
+                  + (f"  [{origin}]" if origin else ""))
+        if shared and res.matching and not e["mismatches"]:
+            tagged += 1
+    if index is None:
+        print(f"TAGS  compared within this object only: no {check.TAG_INDEX} from a check.py run of {args.version}")
+    elif not index.get("complete"):
+        print(f"TAGS  the tag index is incomplete ({origin}): a source failed to compile in that run, so a conflict "
+              "with a function it left out is not seen here; check.py is the judge")
     if not args.no_alias_probe:
-        alias_probe(src, obj, args.flags, results, original, by_name, source, names)
+        alias_probe(src, obj, args.flags, results, original, by_name, source, names, limits)
     unmapped = len(funcs) - len(results)
-    matched = sum(r.matching for r in results) - mismatched
+    matched = sum(r.matching for r in results) - mismatched - tagged
     print(f"{matched}/{len(results)} functions match" + (f" ({unmapped} not mapped to an address)" if unmapped else "")
-          + (f"; {mismatched} with a wrong relocation target" if mismatched else ""))
+          + (f"; {mismatched} with a wrong relocation target" if mismatched else "")
+          + (f"; {tagged} sharing a tag's address with another function (TAG)" if tagged else ""))
     return 0 if results and matched == len(results) else 1
 
 
-def alias_probe(src: Path, obj: Path, flags: list[str], results, original, by_name, source, names) -> None:
+def compile_limits(args) -> tuple[float, int]:
+    """(time limit, memory limit) of every compile of this run: --compile-timeout, else the model's or a person's
+    default (--model-output); --compile-memory."""
+    timeout = args.compile_timeout
+    if timeout is None:
+        timeout = limited.MODEL_COMPILE_TIMEOUT if args.model_output else limited.COMPILE_TIMEOUT
+    return timeout, args.compile_memory
+
+
+def alias_probe(src: Path, obj: Path, flags: list[str], results, original, by_name, source, names,
+                limits: tuple[float, int] = (limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY)) -> None:
     """Build again with -fstrict-aliasing and say which non-matching functions get closer.
 
     The game was built without type-based alias analysis (buildcfg.CODEGEN). A large gain here means the
@@ -114,8 +179,12 @@ def alias_probe(src: Path, obj: Path, flags: list[str], results, original, by_na
     if not misses or "-fstrict-aliasing" in cmd:
         return
     probe = obj.with_name(obj.stem + ".alias.o")
-    if subprocess.run(buildcfg.cxx_command(src, probe, [*flags, "-fstrict-aliasing"]),
-                      capture_output=True, text=True).returncode != 0:
+    r, why = limited.run_or_reason(buildcfg.cxx_command(src, probe, [*flags, "-fstrict-aliasing"]), *limits,
+                                   text=True)
+    if why:
+        print(f"  ALIAS  not tried: {why}")
+        return
+    if r.returncode != 0:
         return
     again, _, _, _ = check.diff_with_targets(asmdiff.read_object(probe), original, by_name, source=source)
     for res in again:

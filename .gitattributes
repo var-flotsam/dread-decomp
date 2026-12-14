@@ -37,6 +37,7 @@ drafts/INDEX.csv merge=table
 data/functions/main_*.csv linguist-generated=true merge=table
 data/equivalence.csv merge=table
 data/equivalence_kept.csv merge=table
+data/verdict_runs.csv merge=table
 data/names.csv merge=table
 data/global_names.csv merge=table
 data/inline_statics.csv merge=table
