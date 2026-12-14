@@ -61,6 +61,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import name_batch as nb  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 from dread.paths import ROOT  # noqa: E402
 
 TABLE = ROOT / "data" / "member_names.csv"
@@ -336,8 +337,9 @@ def read(path: str) -> str:
 
 
 def hand_files() -> list[str]:
-    out = subprocess.run(["git", "ls-files", "--", *SCAN_ROOTS], cwd=ROOT, capture_output=True, text=True,
-                         encoding="utf-8").stdout.split()
+    """The tracked hand-written sources and headers under SCAN_ROOTS, listed unquoted (tools/changed_paths.py): git's
+    text output quoted a non-ASCII name (no `.cpp` ending matched) and `.split()` cut a name at a space."""
+    out = changed_paths.tracked(ROOT, SCAN_ROOTS)
     return sorted(p for p in out if p.endswith((".cpp", ".h")) and not p.startswith(nb.GENERATED))
 
 

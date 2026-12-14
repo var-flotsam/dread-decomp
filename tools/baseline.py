@@ -40,6 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import decl_check  # noqa: E402
+import changed_paths  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "build" / "baseline"
@@ -54,9 +55,10 @@ def rel(path: Path | str) -> str:
 
 
 def hand_written_files() -> list[str]:
-    names = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", "src", "include"],
-                           cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
-    return sorted({n for n in names if n and decl_check.hand_written(n) and (ROOT / n).is_file()})
+    """The hand-written files under src/ and include/, tracked or untracked (not ignored), listed unquoted
+    (tools/changed_paths.py): git's text output quoted a non-ASCII name, which no `src/` prefix matched."""
+    names = changed_paths.files(ROOT, None, ("src", "include"))
+    return sorted({n for n in names if decl_check.hand_written(n) and (ROOT / n).is_file()})
 
 
 _INCLUDE_CACHE: dict[str, list[str]] | None = None
