@@ -20,7 +20,7 @@ dread-worker-setup/SKILL.md`, "Commands that never wait for approval").
    in `coord.py`'s docstring: Sonnet first for every function, one Opus retry only for a Sonnet non-match whose
    best reached `--retry-at`, 75% by default; `--per-worker K`, 10 by default, puts up to K functions of one unit
    in a worker's job), or `--sample N` / `--all`. `--model X --budget N` gives every function one job on one
-   model instead, with no retry. `PY tools/hubs.py --version 2.1.0 --ready` lists functions whose callees are
+   model instead, with no retry unless `--escalate-at` (with `--escalate-budget`) is given. `PY tools/hubs.py --version 2.1.0 --ready` lists functions whose callees are
    done; the pilot's result says to stay at 400 bytes or less. `FILE` is one hex address per line, or a CSV
    with an `address` column (a ranking's output, such as `build/order/top40.csv`). `--order nearest` queues
    the functions most like a matched hand-written one first, by the best `lined` score `similar.py` finds

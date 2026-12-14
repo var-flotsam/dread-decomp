@@ -1480,6 +1480,18 @@ class Body(Base):
         self.assertNotIn("<!--", body)
         self.assertIn("on this branch", body)
 
+    def test_the_body_names_the_escalation_line_among_the_setup(self):
+        (self.out / "config.json").write_text(json.dumps(
+            {"model": "sonnet", "budget": 3, "escalate": {"at": 80.0, "budget": 2}}), encoding="utf-8")
+        q = [{"addr": "7100000100", "size": 512, "status": "matched", "tier": "small", "prior": None,
+              "attempts": [{"model": "sonnet", "outcome": "match", "graded": [100], "matched_on": 1}]}]
+        (self.out / "queue.json").write_text(json.dumps(q), encoding="utf-8")
+        self.cost = {"known": True, "usd_per_kb": 2.0, "usd": 1.0, "lines": ["usage line"]}
+        code, _ = self.finish(stats=coord.stats_data)
+        self.assertEqual(code, 0)
+        self.assertIn("Lean run `T`: 1 functions queued (model sonnet, budget 3, escalate at 80% to opus, budget 2);",
+                      self.body())
+
     def test_the_body_command_refuses_before_a_pass(self):
         c = finish.Context(self.root, "T", runner=self.runner, py="PY")
         with self.assertRaises(finish.Stop):

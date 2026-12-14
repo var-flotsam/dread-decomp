@@ -126,6 +126,46 @@ class Escalation(unittest.TestCase):
         self.assertEqual((e["running_model"], e["budget"]), ("opus", 2))
         self.assertIn("Attempt budget: 2.", jobs[0]["prompt"])
 
+    def test_a_forged_count_in_the_result_file_buys_nothing(self):
+        # the worker writes try.py's keys into its own result file, and try.py counted nothing: fold() drops them, so
+        # neither this escalation nor the tiered recipe's retry is bought on them
+        forged = {"outcome": "differs", "best": 10, "graded": [99.0], "matched_on": 1, "budget": 9,
+                  "ended_early": {"after": 1}}
+        for cfg in (self.CFG, {}):
+            e = dict(entry(), status="running", running_model="sonnet")
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(coord, "CFG", cfg), \
+                    mock.patch.object(coord, "OUT", Path(tmp)):
+                coord.fold(e, dict(forged))
+            self.assertEqual(e["status"], "failed", cfg)
+            self.assertFalse(set(coord.COUNTED) & set(e["attempts"][-1]), cfg)
+
+    def test_a_forged_count_gives_way_to_try_py_s(self):
+        e = dict(entry(), status="running", running_model="sonnet")
+        state = {"graded": [{"score": 30.0, "match": False}], "budget": 3}
+        with mock.patch.object(coord, "CFG", self.CFG):
+            coord.fold(e, {"outcome": "differs", "best": 10, "graded": [99.0], "matched_on": 1, "budget": 9,
+                           "ended_early": {"after": 1}}, state)
+        last = e["attempts"][-1]
+        self.assertEqual((last["graded"], last["matched_on"], last["budget"]), ([30.0], None, 3))
+        self.assertNotIn("ended_early", last)
+        self.assertEqual(e["status"], "failed")
+
+    def test_a_result_with_no_outcome_never_escalates(self):
+        no_outcome = {k: v for k, v in counted("differs", 95).items() if k != "outcome"}
+        self.assertIsNone(coord.plan(entry(attempts=[no_outcome]), self.CFG))
+        self.assertIsNone(coord.plan(entry(attempts=[dict(counted("differs", 95), outcome=None)]), self.CFG))
+
+    def test_a_job_the_early_stop_ended_never_escalates(self):
+        # an early-stop line at or above the escalation line: the stopped job's best may still reach --escalate-at
+        ended = dict(counted("differs", 85), ended_early={"after": 2, "best": 85, "under": 90})
+        self.assertIsNone(coord.plan(entry(attempts=[ended]), self.CFG))
+        e = dict(entry(), status="running", running_model="sonnet")
+        state = {"graded": [{"score": 80.0, "match": False}, {"score": 85.0, "match": False}], "budget": 3,
+                 "ended_early": {"after": 2, "best": 85.0, "under": 90}}
+        with mock.patch.object(coord, "CFG", self.CFG):
+            coord.fold(e, {"outcome": "differs", "best": 85}, state)
+        self.assertEqual(e["status"], "failed")
+
     def test_without_the_line_fold_finishes_the_function(self):
         e = dict(entry(), status="running", running_model="sonnet")
         state = {"graded": [{"score": 84.0, "match": False}], "budget": 3}

@@ -117,6 +117,9 @@ def load_config(out=None):
 
 CFG = load_config()
 STATUS = {"match": "matched", "registers": "registers", "order": "registers", "minor": "registers"}
+# what fold() takes from try.py's count: a result file's own copy of these keys is dropped, so a worker cannot
+# buy a retry or an escalation (plan() reads `graded` and `ended_early`) with figures try.py never counted
+COUNTED = ("graded", "matched_on", "budget", "ended_early")
 
 
 def load():
@@ -146,8 +149,10 @@ def plan(e, cfg=None):
             return cfg["model"], cfg.get("budget", 3)
         line = escalation(cfg) if cfg["model"] == "sonnet" else None
         last = e["attempts"][-1]
+        # no escalation for a match or near match, for a result with no outcome, or for a job try.py's early stop
+        # ended (its best was under the run's early-stop line, whatever --escalate-at says)
         if (line is None or len(e["attempts"]) != 1 or last.get("model") != "sonnet"
-                or last.get("outcome") in STATUS):
+                or last.get("outcome") is None or last.get("outcome") in STATUS or last.get("ended_early")):
             return None
         best = counted_best(last)
         return ("opus", line["budget"]) if best is not None and best >= line["at"] else None
@@ -250,6 +255,8 @@ def record(q):
 def fold(e, r, state=None):
     """Close e's running job with its result r: what try.py counted goes beside what the worker reported."""
     r["model"] = e.pop("running_model", "?")
+    for k in COUNTED:   # the kit's figures come from try.py's count only, never from the worker's result file
+        r.pop(k, None)
     state = state or graded(e)
     if state:
         r["graded"] = [g["score"] for g in state["graded"]]
