@@ -4,10 +4,11 @@
 name: checks
 
 on:
-  # `edited` too: a change of the pull request's base is one, and the run it starts checks against the new base
-  # (review of 2026-12-08, R2-19). A title or description edit runs it again as well.
+  # Not `edited` (2026-12-14, the CI cuts): a title or description edit re-ran every workflow (28% of all runs). A
+  # change of the pull request's base is an `edited` event too, so after one push a commit or re-run the workflows
+  # by hand (docs/maintaining.md). No job reads the title, the description or the labels from the event.
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
 

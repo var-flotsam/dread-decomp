@@ -20,8 +20,7 @@ The decision behind .claude/skills/dread-merge/merge.sh (CLAUDE.md, "Pushing and
 Checked in this order: the pull request, the head, the input's shape, failed or disallowed required checks, a
 missing one (unless GitHub is still queuing it), then BEHIND, then running checks, then the merge state.
 
-The required checks are the ruleset's: policy, compile and check. When a name has several runs (a re-run, an
-`edited` event), any of them still running means WAIT; otherwise the run started last decides, and when runs
+The required checks are the ruleset's: policy, compile and check. When a name has several runs (a re-run), any of them still running means WAIT; otherwise the run started last decides, and when runs
 cannot be ordered (equal or missing start times) any of those that is not SUCCESS decides.
 
 Skips (docs/maintaining.md: "Two skips are normal and count as passing, but the merging session confirms the

@@ -1,8 +1,8 @@
 """The workflows' triggers, concurrency and derived-file comparison (review of 2026-12-08, R2-3, R2-11, R2-19, R2-20).
 
-- R2-19: a change of a pull request's base is an `edited` event, which `pull_request` does not run on by default, so
-  every workflow lists it; a base change cancels a running check or compile on the old base, while a title or
-  description edit (also `edited`) must not, only wait behind it.
+- R2-19, then the CI cuts (2026-12-14): no workflow runs on `edited` (a title or description edit re-ran all three);
+  a base change is followed by a push or a re-run by hand, and no job reads a value a person edits after the push
+  from the event (the re-judge label is read from the API when the job runs).
 - R2-20: a push run of the self-hosted check decides from the tree, not from the pushed range (the filter sets
   `paths=true` for a push, so the recorded-pass lookup decides), and a push run is never cancelled.
 - R2-3: after `check.py --update` the self-hosted job compares every file it derives with the committed one.
@@ -102,11 +102,25 @@ def find_bash() -> str | None:
 
 
 class Triggers(unittest.TestCase):
-    def test_every_pull_request_workflow_runs_on_edited(self):
+    def test_no_pull_request_workflow_runs_on_edited(self):
+        # (2026-12-14, the CI cuts: a title or description edit re-ran all three workflows, 28% of the runs; a base
+        # change is pushed or re-run by hand instead)
         for name in PULL_REQUEST_WORKFLOWS:
             types = pull_request_types(text(name))
             self.assertIsNotNone(types, f"{name}: pull_request has no `types:`")
-            self.assertEqual(sorted(types), sorted(["opened", "synchronize", "reopened", "edited"]), name)
+            self.assertEqual(sorted(types), sorted(["opened", "synchronize", "reopened"]), name)
+
+    def test_no_job_reads_the_title_body_or_labels_from_the_event(self):
+        # without `edited`, a value of the event that a person changes after the push would be stale in a re-run
+        for name in PULL_REQUEST_WORKFLOWS:
+            code = "\n".join(ln for ln in text(name).splitlines() if not ln.lstrip().startswith("#"))
+            self.assertNotRegex(code, r"github\.event\.pull_request\.(title|body|labels)", name)
+
+    def test_the_rejudge_label_is_read_when_the_job_runs(self):
+        script = step_run(text("check-local.yml"), "- id: equiv")
+        self.assertIn('gh api "repos/$REPO/issues/$PR_NUMBER/labels"', script)
+        self.assertIn("grep -qx 'equiv-full-rejudge-read'", script)
+        self.assertIn("ACCEPTED=false", script)   # a failed lookup is no label
 
     def test_reader(self):
         src = ("on:\n  pull_request:\n    # a comment\n    types: [opened, edited]\n  push:\n    branches: [main]\n"
@@ -115,16 +129,11 @@ class Triggers(unittest.TestCase):
         self.assertIsNone(pull_request_types("on:\n  pull_request:\n  push:\n    branches: [main]\n"))
         self.assertEqual(cancel_in_progress(src), "${{ x }}")
 
-    EDITED = "github.event.action != 'edited' || github.event.changes.base != null"
-
-    def test_only_a_base_change_among_edits_cancels(self):
-        # A title or description edit waits behind a running run; a base change (`changes.base` in the event's
-        # payload) cancels the run on the old base.
-        self.assertEqual(cancel_in_progress(text("build.yml")), "${{ " + self.EDITED + " }}")
+    def test_a_newer_compile_cancels_the_running_one(self):
+        self.assertEqual(cancel_in_progress(text("build.yml")), "true")
 
     def test_a_push_check_is_never_cancelled(self):
-        self.assertEqual(cancel_in_progress(text("check-local.yml")),
-                         "${{ github.event_name == 'pull_request' && (" + self.EDITED + ") }}")
+        self.assertEqual(cancel_in_progress(text("check-local.yml")), "${{ github.event_name == 'pull_request' }}")
 
 
 class DerivedFiles(unittest.TestCase):

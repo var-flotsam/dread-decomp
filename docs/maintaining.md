@@ -369,11 +369,11 @@ merging `main` into a branch. `workflow_dispatch` lets you start a run by hand
 from the Actions tab.
 
 For a stacked PR (based on another PR's branch), change its base to `main` *before* merging and
-deleting the lower branch; otherwise GitHub closes it. After changing a base, wait for the new runs of
-`policy`, `compile` and `check` (a base change is an `edited` event, which all three workflows run on since
-2026-12-09) and merge only when they are green: the earlier runs checked the branch against the old base.
-A base change cancels a running `compile` or `check` of the old base; a title or description edit (also an
-`edited` event, but with no base in the event's `changes`) waits behind a running one instead of cancelling it.
+deleting the lower branch; otherwise GitHub closes it. After changing a base, start new runs of `policy`,
+`compile` and `check` (push a commit, such as a merge of `main`, or re-run the three workflows from the Actions
+tab) and merge only when they are green: the earlier runs checked the branch against the old base. Since
+2026-12-14 no workflow runs on `edited` (a base change, a title or a description edit), so nothing starts them by
+itself; a title or description edit no longer re-runs anything.
 
 A push run of `check` on `main` decides from the tree, not from the push: it runs unless a check with exactly
 that tree's inputs already passed, and it is never cancelled by a later push (a newer one waits). A merge that
@@ -419,8 +419,8 @@ on by its own repository variable, and a full pass by hand:
   verified), the step fails: it does not sample. The way through: run the workflow by hand on the pull request's
   branch with `rejudge` ticked (below). The pull request must carry the rows as that run left them: the run judges
   the committed rows and passes only if each fresh verdict is at least as good. A maintainer reads that run, then
-  adds the label `equiv-full-rejudge-read` to the pull request and edits its description (an `edited` event runs
-  the check again with the label; re-running a job alone does not see a new label).
+  adds the label `equiv-full-rejudge-read` to the pull request and re-runs the `check (self-hosted)` workflow's
+  jobs (all of them: the `changes` job reads the labels from the API when it runs, since 2026-12-14).
   **What the step checks** (`equiv_audit.py`, `over_cap_accepted()`, looked up with the gh CLI under the job's
   `actions: read`): the label is on the pull request, and a `workflow_dispatch` run of `check-local.yml` concluded
   `success` with its `re-judge verdicts` job concluded `success` (not skipped, as it is when `rejudge` was not
