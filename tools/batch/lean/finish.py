@@ -1382,6 +1382,9 @@ def write_body(c: Context, state: dict | None = None, stats_of=None, stop_defaul
     matched = [e for e in queue if e.get("status") == "matched"]
     kb = sum(e.get("size") or 0 for e in matched) / 1024
     setup = ", ".join(f"{k} {cfg[k]}" for k in ("model", "budget", "per_worker") if cfg.get(k))
+    esc = cfg.get("escalate") or {}
+    if esc.get("at") is not None and esc.get("budget") is not None:   # prepare.py --escalate-at/--escalate-budget
+        setup += (", " if setup else "") + f"escalate at {esc['at']:g}% to opus, budget {esc['budget']}"
     w = ["## What this changes", "",
          f"Lean run `{c.tag}`: {len(queue)} functions queued" + (f" ({setup})" if setup else "") +
          f"; {status.get('matched', 0)} matched ({kb:.1f} KB), {status.get('registers', 0)} registers-only, "

@@ -20,7 +20,7 @@ dread-worker-setup/SKILL.md`, "Commands that never wait for approval").
    in `coord.py`'s docstring: Sonnet first for every function, one Opus retry only for a Sonnet non-match whose
    best reached `--retry-at`, 75% by default; `--per-worker K`, 10 by default, puts up to K functions of one unit
    in a worker's job), or `--sample N` / `--all`. `--model X --budget N` gives every function one job on one
-   model instead, with no retry. `PY tools/hubs.py --version 2.1.0 --ready` lists functions whose callees are
+   model instead, with no retry unless `--escalate-at` (with `--escalate-budget`) is given. `PY tools/hubs.py --version 2.1.0 --ready` lists functions whose callees are
    done; the pilot's result says to stay at 400 bytes or less. `FILE` is one hex address per line, or a CSV
    with an `address` column (a ranking's output, such as `build/order/top40.csv`). `--order nearest` queues
    the functions most like a matched hand-written one first, by the best `lined` score `similar.py` finds
@@ -43,6 +43,15 @@ dread-worker-setup/SKILL.md`, "Commands that never wait for approval").
      `--model X --budget N` run with N over 2). `coord.py stats` counts the jobs it ended (`ended_early`), and
      outcomes.py reports them on rows of their own, so a later measurement is not read off jobs the stop cut
      short.
+   - **Escalation in a one-model run** (#1184). The tiered recipe (no `--model`) already runs Sonnet first and
+     gives one Opus job only to a Sonnet non-match whose best reached `--retry-at`. A `--model sonnet --budget N`
+     run is one job a function and never escalates, unless you pass `--escalate-at S --escalate-budget M` when
+     preparing it: a Sonnet job that did not match and whose best graded score (try.py's count, not the
+     worker's word) is at least S% then gets one Opus job of M attempts, from its draft. Off unless both are
+     given; prepare.py refuses them without `--model sonnet`; config.json records the line (`escalate`). No
+     line is chosen yet: set S from outcomes.py's "Retry" table (Sonnet non-matches by best, and how the Opus
+     jobs after them did) and its "Models" table (jobs, matches, match rate and graded attempts per match, by
+     model; try.py records each job's model in its count). The dollars by model are `usage.py session`'s.
    - **Reference matches** (`--refs N`, default 3). Each function's context ends with the hand-written
      functions that already match and are closest to it (alike in code, or naming the same callees and
      globals), with their source (`similar.py`; `PY

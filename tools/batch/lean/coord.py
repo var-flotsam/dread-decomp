@@ -64,6 +64,12 @@ Model and budget per job (prepare.py --model/--budget replaces the first three w
                                       a job try.py counted nothing for gets no retry
   a registers-only result             no further model attempt: the permuter and the machine test take it
                                       from there (CLAUDE.md, "Completion", tier 2)
+  one model (prepare.py --model)      one job per function, no retry, unless the run sets an escalation line
+  a --model sonnet non-match that     one opus job from its draft, of `escalate`'s budget attempts, when the
+  reached the escalation line         run's config.json has `escalate`: {"at": S, "budget": M} (prepare.py
+                                      --escalate-at/--escalate-budget) and the job's counted best is at least
+                                      S; off unless set, so a one-model run stays one job a function. The best
+                                      is read as the retry reads it (try.py's graded runs)
 The cheaper model goes first and the stronger one only on an answer that came close (#1184): until then a large
 function's first pass was Opus, and most runs since 2026-12-07 were one Opus job per function (--model opus),
 so Opus paid for every function that came nowhere near.
@@ -111,6 +117,9 @@ def load_config(out=None):
 
 CFG = load_config()
 STATUS = {"match": "matched", "registers": "registers", "order": "registers", "minor": "registers"}
+# what fold() takes from try.py's count: a result file's own copy of these keys is dropped, so a worker cannot
+# buy a retry or an escalation (plan() reads `graded` and `ended_early`) with figures try.py never counted
+COUNTED = ("graded", "matched_on", "budget", "ended_early")
 
 
 def load():
@@ -121,11 +130,32 @@ def save(q):
     Q.write_text(json.dumps(q, indent=1), encoding="utf-8")
 
 
+def escalation(cfg):
+    """The run's escalation line, {"at": S, "budget": M} (config.json `escalate`, prepare.py --escalate-at and
+    --escalate-budget), or None when it sets none or sets it malformed. It applies to a --model sonnet run only."""
+    line = (cfg or {}).get("escalate") or {}
+    try:
+        at, budget = float(line["at"]), int(line["budget"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return {"at": at, "budget": budget} if 0 < at <= 100 and budget >= 1 else None
+
+
 def plan(e, cfg=None):
     """(model, budget) for e's next job, or None when it is finished."""
     cfg = CFG if cfg is None else cfg
-    if cfg.get("model"):  # one model, one job per function (prepare.py --model)
-        return None if e["attempts"] else (cfg["model"], cfg.get("budget", 3))
+    if cfg.get("model"):  # one model, one job per function (prepare.py --model), unless the run escalates
+        if not e["attempts"]:
+            return cfg["model"], cfg.get("budget", 3)
+        line = escalation(cfg) if cfg["model"] == "sonnet" else None
+        last = e["attempts"][-1]
+        # no escalation for a match or near match, for a result with no outcome, or for a job try.py's early stop
+        # ended (its best was under the run's early-stop line, whatever --escalate-at says)
+        if (line is None or len(e["attempts"]) != 1 or last.get("model") != "sonnet"
+                or last.get("outcome") is None or last.get("outcome") in STATUS or last.get("ended_early")):
+            return None
+        best = counted_best(last)
+        return ("opus", line["budget"]) if best is not None and best >= line["at"] else None
     if not e["attempts"]:
         return ("sonnet", 2) if e["prior"] or e["tier"] == "small" else ("sonnet", 3)
     last = e["attempts"][-1]
@@ -225,6 +255,8 @@ def record(q):
 def fold(e, r, state=None):
     """Close e's running job with its result r: what try.py counted goes beside what the worker reported."""
     r["model"] = e.pop("running_model", "?")
+    for k in COUNTED:   # the kit's figures come from try.py's count only, never from the worker's result file
+        r.pop(k, None)
     state = state or graded(e)
     if state:
         r["graded"] = [g["score"] for g in state["graded"]]

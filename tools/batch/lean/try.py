@@ -40,6 +40,9 @@ The verifiers. While a lean run is set up (build/lean/config.json or queue.json 
 that no verifier file (verifiers.py: this file, trymatch.py and what they load) differs from the hash
 prepare.py recorded or from the committed version; if one does, it grades nothing, names the file and exits
 with status 4.
+
+The model. The count records the model of the job it belongs to (`model`, the queue entry's `running_model`:
+coord.py wave's choice), so outcomes.py can read each job's model from the count alone, the queue gone.
 """
 import hashlib
 import json
@@ -162,6 +165,7 @@ def load_state(entry, out=None, cfg=None):
     if state.get("job") != job:
         state = {"addr": entry["addr"], "job": job, "graded": [], "build_failures": 0, "confirm": 0}
     state["budget"] = int(entry["budget"])
+    state["model"] = entry.get("running_model")
     state["early_stop"] = early_line(config() if cfg is None else cfg)
     return state, path
 
