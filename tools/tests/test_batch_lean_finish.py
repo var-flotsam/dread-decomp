@@ -86,6 +86,7 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
                        "evidence columns perhaps filled\n0x7100000100 0x7100000200\n"),
     "ceiling_check": (0, "data/reloc_ceiling.csv: 0 rows added or raised, 0 lowered or dropped\n"),
     "family_read": (0, "data/family_reads.csv: ok\n"),
+    "verdict_runs": (0, "verdict_runs: 2 rows, 2 with a run record, 0 without; 0 problems\n"),
     "rename": (0, "rename --check: 1 names in data/names.csv, 0 problems\n"),
     "rename_global": (0, "rename_global --check: 1 names in data/global_names.csv, 0 problems\n"),
     "documented_unknowns": (0, "data/documented_unknowns.csv: 1 row(s), each agreeing with the source\n"),

@@ -634,6 +634,15 @@ python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-ni
 python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
 ```
 
+### `tools/verdict_runs.py`
+
+Check the run records of data/equivalence.csv (data/verdict_runs.csv), and grandfather the rows made before them.
+
+```sh
+python tools/verdict_runs.py check [--base REF] [--strict]
+python tools/verdict_runs.py backfill [--write]
+```
+
 ### `tools/unflippable.py`
 
 Branch outcomes of the original that no input can take: data/unflippable_branches.csv (survey, add, check).

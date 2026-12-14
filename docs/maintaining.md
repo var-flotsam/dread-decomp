@@ -519,6 +519,19 @@ and sets the two anew, or judges every row again (`--rejudge --only ... --json X
 X.json`). `--write-from` and `--resume` take only entries of today's rules, with a `proved` entry's proof and
 cross-check outcome, and never the output of `--prove-only` (`evidence_ok()`).
 
+**Run records (#1171).** Every row `equiv_test.py` writes gets a record in `data/verdict_runs.csv` (the row's hash,
+the blob of the `equiv_test.py` that judged it and of its source, the run), and the policy job
+(`tools/verdict_runs.py check --base`) refuses a row a pull request adds or changes without a new record that
+describes it, names a committed `equiv_test.py` with the row's rules and a committed version of its source. Commit
+`data/verdict_runs.csv` with `data/equivalence.csv`, and judge on committed tools: a record that names an uncommitted
+tool or source is refused until the same text is committed. A `--write-from` of a `--json` from before the records
+writes `unstamped` records, which the policy job refuses: judge those rows again. The rows that were in the table
+before the records existed are grandfathered once, on `main`, with a clean tree: `python tools/verdict_runs.py
+backfill` (dry), then `--write`, and `data/verdict_runs.csv` alone in its own pull request; after it merges, add
+`--strict` to the policy step so that a row with no record fails anywhere. The record is a commitment, not a
+signature (`tools/dread/verdict_runs.py`): a forger who writes the record too is still caught only by the re-judge
+above.
+
 ## Branch outcomes no input can take
 
 The emulator test passes a function only when every instruction of the original ran and every conditional branch

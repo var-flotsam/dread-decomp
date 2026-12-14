@@ -270,6 +270,14 @@ Since 2026-12-10 (RULES 14, the second review's R2-16) a function-local static o
 at the original's object must start with the original's value (static_verdict(), before either proof): the test
 itself reads the original's bytes there and never ours.
 
+Since 2026-12-14 (#1171) every row written (--write, --write-from, --restamp --write, --evidence-from --write) gets a
+run record in data/verdict_runs.csv beside it (tools/dread/verdict_runs.py: the row's hash, this tool's blob, the
+source's blob, the run), and the policy job refuses a row a pull request adds or changes without one
+(tools/verdict_runs.py check). A verdict carries its record's stamp from the process that judged it ("run" in --json
+and the .jsonl), so --write-from and --resume record the judging run; an entry with no stamp is written `unstamped`,
+which the policy job refuses. The record is written after the table, under the same lock, and changes nothing the
+table holds.
+
 The committed verdicts can be judged again (tools/equiv_audit.py, which also says when a fresh verdict counts as a
 disagreement): a pull request's rows it adds or changes, and a seventh of the table each night, each half switched
 on by its own repository variable (.github/workflows/check-local.yml).
@@ -1863,6 +1871,20 @@ def table_lock(path: Path = TABLE, wait: float | None = -1.0, **kw):
                            name=path.name + ".lock", export=False, **kw)
 
 
+def ledger_for(path: Path = TABLE) -> Path:
+    """The run records of a table (tools/dread/verdict_runs.py): data/verdict_runs.csv beside data/equivalence.csv."""
+    return path.with_name("verdict_runs.csv")
+
+
+SOURCE_BLOBS: dict[str, str] = {}   # source (relative) -> its git blob id when it was read for judging (run_stamp())
+
+
+def run_stamp(rel: str) -> dict:
+    """The run record's stamp of a verdict reached now, in this process, on the source `rel` (verdict_runs.stamp())."""
+    from dread import verdict_runs
+    return verdict_runs.stamp(rel, SOURCE_BLOBS.get(rel, ""))
+
+
 def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
@@ -2240,9 +2262,13 @@ def evidence_from(paths: list[Path], write: bool, path: Path = TABLE) -> int:
         for a in sorted(set(open_rows) - set(plan)):
             print(f"left: {a:#x} (no entry is exactly this row)")
         if write and plan:
+            from dread import verdict_runs
+            priors = {a: dict(table[a]) for a in plan}
             for a, (proof, crosscheck) in plan.items():
                 table[a]["proof"], table[a]["crosscheck"] = proof, crosscheck
             write_table(table, path)
+            verdict_runs.sync(table, verdict_runs.record_for_rows({a: table[a] for a in plan}, "evidence", priors),
+                              ledger_for(path))
     return 0
 
 
@@ -4844,11 +4870,16 @@ def restamp(version: str, write: bool, path: Path = TABLE) -> int:
         # (the code was compiled with the table unlocked: under the lock, read it again and stamp only the rows that
         # still carry the digest this run judged)
         with table_lock(path):
+            from dread import verdict_runs
             now = read_table(path)
+            priors = {}
             for a, d in new.items():
                 if a in now and now[a]["digest"] == table[a]["digest"]:
+                    priors[a] = dict(now[a])
                     now[a]["digest"] = d
             write_table(now, path)
+            verdict_runs.sync(now, verdict_runs.record_for_rows({a: now[a] for a in priors}, "restamp", priors),
+                              ledger_for(path))
     return 1 if refused else 0
 
 
@@ -5151,6 +5182,8 @@ def main() -> int:
     import asmdiff
     import check
     import port_lift
+    from dread import verdict_runs
+    verdict_runs.begin()   # (the run and this tool's blob, read before anything is judged: its records' stamp)
     ctx = Context(args.version)
     rows, _ = check.load_csv()
     by_name = check.csv_by_name(rows)
@@ -5173,6 +5206,7 @@ def main() -> int:
         if not mine:
             continue
         text = with_headers(src.read_text(encoding="utf-8", errors="replace"))
+        SOURCE_BLOBS[rel] = verdict_runs.git_blob(src.read_bytes(), rel)   # (the source judged: run_stamp())
         ll = ir_text(src)
         for res in mine:
             kind = asmdiff.classify(ctx.orig.function(res.address), codes[res.symbol]).split(" ")[0]
@@ -5200,7 +5234,7 @@ def main() -> int:
             if by_symbol[res.symbol].statics:
                 got = static_verdict(ctx, obj, res.address, by_symbol[res.symbol])
                 if got is not None:
-                    out.append({**row, "verdict": got[0], "detail": got[1]})
+                    out.append({**row, "verdict": got[0], "detail": got[1], "run": run_stamp(rel)})
                     continue
             proof = None
             if kind == "registers":   # the walk first, then the symbolic proof (the module's docstring)
@@ -5317,7 +5351,7 @@ def main() -> int:
                 row["relaxed"] = sorted(relaxed)
                 note = f"rules {'+'.join(sorted(relaxed))} relaxed"
                 d = d.replace(": ", f": {note}; ", 1) if v == PROVED else f"{note}; {d}"
-            out.append({**row, "verdict": v, "detail": d})
+            out.append({**row, "verdict": v, "detail": d, "run": run_stamp(row["file"])})
             append_verdict(progress, out[-1])
             if all(b != a for b, _, _, _ in jobs[n:]):   # (an address listed twice keeps its state for the next)
                 release(oracle, a)
@@ -5409,15 +5443,24 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
         for a in gone:
             print(f"row taken out: {a:#x} (was {table[a]['verdict']} under rules {table[a]['rules']})")
             del table[a]
+    runs = {}   # address -> the stamp of the verdict written (verdict_runs.record(): none makes it `unstamped`)
     for o in out:
         if int(o["address"] or "0", 16) in kept:
             proved = o["verdict"] == PROVED
+            runs[int(o["address"], 16)] = o.get("run")
             table[int(o["address"], 16)] = {"address": o["address"], "digest": o["digest"], "verdict": o["verdict"],
                                              "rules": str(RULES), "detail": short(o["detail"]),
                                              "proof": o["proof"] if proved else "",
                                              "crosscheck": short(o["crosscheck"]) if proved else ""}
             n += 1
     write_table(table, path)
+    from dread import verdict_runs
+    records = {a: verdict_runs.record(table[a], "judge", run) for a, run in runs.items()}
+    verdict_runs.sync(table, records, ledger_for(path))
+    unstamped = sum(1 for r in records.values() if r["mode"] == "unstamped")
+    if unstamped:
+        print(f"{unstamped} rows written with no run stamp (judged by an older equiv_test.py, or taken from a file no "
+              "run of it wrote): their records say `unstamped`, which the policy job refuses; judge them again")
     print(f"{n} rows written to {path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path} "
           f"({len(table)} in all)" + (f"; {refused} not recorded (see above)" if refused else ""))
     return 1 if refused else 0
