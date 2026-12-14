@@ -66,6 +66,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dread.paths import BUILD, ROOT  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 
 # The model and its settings (Claude API reference shipped with Claude Code 2.1.330, read 2026-11-24).
 MODEL = "claude-opus-5-5"
@@ -285,11 +286,19 @@ class Tree:
         return sorted(ln[len(prefix):] if ln.startswith(prefix) else ln for ln in out.stdout.splitlines() if ln)
 
     def ls(self, directory: str) -> list[str]:
-        return sorted(git("ls-tree", "-r", "--name-only", self.rev, "--", directory).split())
+        """Every file under `directory`, at any depth: unquoted (tools/changed_paths.py), so a non-ASCII name is the
+        file's own (git's text output quoted it, and `show` then failed) and a space does not cut it."""
+        return self._listed(changed_paths.files, directory)
 
     def dirs(self, directory: str = "src") -> list[str]:
-        """Every directory under `directory`, at any depth."""
-        return sorted(git("ls-tree", "-r", "-d", "--name-only", self.rev, "--", directory).split())
+        """Every directory under `directory`, at any depth (`directory` itself too), unquoted as ls() is."""
+        return self._listed(changed_paths.dirs, directory)
+
+    def _listed(self, lister, directory: str) -> list[str]:
+        try:
+            return lister(ROOT, self.rev, (directory,))
+        except RuntimeError as e:
+            raise SystemExit(f"name_batch: git ls-tree {self.rev} -- {directory} failed: {e}")
 
 
 # ---------------------------------------------------------------------------------------------------- C++ text

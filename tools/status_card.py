@@ -37,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import progress  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 from dread import functions, handoff  # noqa: E402
 from dread.paths import ROOT  # noqa: E402
 
@@ -65,7 +66,7 @@ def rows_at(ref: str) -> list[dict]:
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, check=True,
                                     encoding="utf-8").stdout
     out: list[dict] = []
-    for name in git("ls-tree", "--name-only", ref, "data/functions/").split():
+    for name in changed_paths.own_files(ROOT, ref, "data/functions"):   # unquoted: a non-ASCII name as itself
         if name.endswith(".csv"):
             out.extend(csv.DictReader(io.StringIO(git("show", f"{ref}:{name}"))))
     return out

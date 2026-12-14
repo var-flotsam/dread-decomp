@@ -377,6 +377,16 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            data/equivalence.csv had one when the table began, so every row stays current; a verdict judged later
 #            that rests on rows notes their key, and tools/unflippable.py --check fails it when they change. A
 #            `fail` is never turned into a pass by it: it only drops a coverage requirement no input could meet.)
+#            (Not raised, 2026-12-13, #1170: port_lift.Oracle.check no longer stops at the first input with a bound-only
+#            difference (pcode_emu.BOUND_ONLY) when it judges a function or a proof's cross-check: the inputs after it
+#            are compared too, and a `fail` on one is the verdict; with none, the function is `inconclusive` with the
+#            first such input's detail, as before, and its cut-off inputs are not taken again at RETRY_SCALE, as they
+#            were not before. So a bound-only `inconclusive` can become a `fail`, and a proved row's bound-only
+#            cross-check a contradiction; a pass is never reached by it. The mutation gate is unchanged: its mutants
+#            are judged as before (gate_judging), a bound-only input leaving one unjudged. And abi_facts.split_params
+#            finds the parameter list as the last balanced group, not at the first `(`, which only a name with a `(`
+#            before its parameters reads differently; every import of the dump reads the same both ways (the
+#            coordinator's check of #1242: 1,017 import stubs, identical facts).)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
@@ -1427,6 +1437,24 @@ def ensure_pcode(ctx: Context, oracle, a: int, objects: list[Path]) -> None:
         oracle.db["ops"].update(new["ops"])
 
 
+@contextlib.contextmanager
+def gate_judging(oracle):
+    """While the block runs, port_lift.Oracle.check ends a judgment at its first bound-only input (bound_stops), as
+    it did before #1170: the mutation gate counts such a mutant unjudged, whatever later inputs would show, so the
+    gate is exactly as strict as before (a mutant rejected there instead could lift a refusal for too few rejected
+    mutants, or stop the gate before a later survivor; easing the gate is the owner's decision). The function's own
+    judgment, and a proof's cross-check, compare every input. A test's gate may have no oracle."""
+    if oracle is None:
+        yield
+        return
+    saved = getattr(oracle, "bound_stops", False)
+    oracle.bound_stops = True
+    try:
+        yield
+    finally:
+        oracle.bound_stops = saved
+
+
 def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, text: str,
              budget: float = 60.0, own: str | None = None) -> Gate:
     """The mutation gate for a function that behaves (the module's docstring; 2026-12-02, fail closed). Mutants
@@ -1467,47 +1495,48 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
         ensure_pcode(ctx, oracle, a, [mobj for _, _, mobj, _, _ in out])
         return out, n
     queue, nxt = [], 0
-    while True:
-        if gate.survivor or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
-            break
-        if not queue:
-            if nxt >= len(texts):
+    with gate_judging(oracle):
+        while True:
+            if gate.survivor or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
                 break
-            queue, nxt = built_ones(nxt)
             if not queue:
+                if nxt >= len(texts):
+                    break
+                queue, nxt = built_ones(nxt)
+                if not queue:
+                    continue
+            n, mtext, mobj, built, mine = queue.pop(0)
+            gate.tried += 1
+            msrc, extra = built
+            SOURCES[mobj] = SOURCES.get(src, str(src))
+            whole = with_headers(text)
+            v, why = judge(ctx, oracle, mobj, a, whole.replace(base, mtext, 1) if at != src else with_headers(mtext),
+                           budget)
+            if v == "fail":
+                gate.rejected += 1
                 continue
-        n, mtext, mobj, built, mine = queue.pop(0)
-        gate.tried += 1
-        msrc, extra = built
-        SOURCES[mobj] = SOURCES.get(src, str(src))
-        whole = with_headers(text)
-        v, why = judge(ctx, oracle, mobj, a, whole.replace(base, mtext, 1) if at != src else with_headers(mtext),
-                       budget)
-        if v == "fail":
-            gate.rejected += 1
-            continue
-        if v != "pass":
-            gate.unjudged += 1
-            why = re.sub(r"\d+", "N", re.sub(r"(?:[A-Za-z]:)?[\\/][^\s;|]*[\\/][^\s;|]*", "<path>", why or v))
-            if why not in gate.why_unjudged and len(gate.why_unjudged) < 3:
-                gate.why_unjudged.append(why)
-            continue
-        diff = next((f"{y.strip()}" for x, y in zip(base.splitlines(), mtext.splitlines()) if x != y), "")
-        runs, ret = LAST.get(a, ([], None))
-        values = kill_values(ctx.orig.function(a), code, mine[0].code)
-        found = kill(ctx, oracle, a, mobj, ret, runs, values, KILL_BUDGET) if KILL else None
-        if found is not None:
-            EXTRA.setdefault(a, []).append(found)
-            gate.rejected += 1
-            gate.told_apart += 1
-            continue
-        how = same_program(src, msrc, symbol, extra) if TCE else None
-        if how:
-            # the compiler makes one program of both texts: the mutant is the function, not a breakage of it
-            EQUIVALENT.setdefault(a, []).append(f"mutant {n} ({short(diff, 40)}): {how}")
-            gate.equivalent += 1
-            continue
-        gate.survivor = f"mutant {n} passes too ({short(diff, 60)}), also after a targeted search"
+            if v != "pass":
+                gate.unjudged += 1
+                why = re.sub(r"\d+", "N", re.sub(r"(?:[A-Za-z]:)?[\\/][^\s;|]*[\\/][^\s;|]*", "<path>", why or v))
+                if why not in gate.why_unjudged and len(gate.why_unjudged) < 3:
+                    gate.why_unjudged.append(why)
+                continue
+            diff = next((f"{y.strip()}" for x, y in zip(base.splitlines(), mtext.splitlines()) if x != y), "")
+            runs, ret = LAST.get(a, ([], None))
+            values = kill_values(ctx.orig.function(a), code, mine[0].code)
+            found = kill(ctx, oracle, a, mobj, ret, runs, values, KILL_BUDGET) if KILL else None
+            if found is not None:
+                EXTRA.setdefault(a, []).append(found)
+                gate.rejected += 1
+                gate.told_apart += 1
+                continue
+            how = same_program(src, msrc, symbol, extra) if TCE else None
+            if how:
+                # the compiler makes one program of both texts: the mutant is the function, not a breakage of it
+                EQUIVALENT.setdefault(a, []).append(f"mutant {n} ({short(diff, 40)}): {how}")
+                gate.equivalent += 1
+                continue
+            gate.survivor = f"mutant {n} passes too ({short(diff, 60)}), also after a targeted search"
     gate.exhausted = nxt >= len(texts) and not queue
     return gate
 
