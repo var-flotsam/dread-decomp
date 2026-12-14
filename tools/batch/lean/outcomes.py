@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """What the lean runs' own record says about where their money buys nothing (#1184): the figures behind
-prepare.py's admission line, try.py's early stop and coord.py's Opus retry.
+prepare.py's admission line, try.py's early stop and coord.py's Opus retry and escalation line.
 
   outcomes.py [RUN_DIR ...] [--model sonnet|opus] [--json]
 
@@ -8,10 +8,11 @@ A RUN_DIR is a run's build/lean/ folder (the default) or a copy of one set aside
 (every job of every function: model, outcome, try.py's graded scores and the attempt a match came on) and its
 attempts/<addr>.json (try.py's count of a function's latest job, with each graded run's score and whether it
 matched). A job in both is read from attempts/, which says which run matched; a job only try.py counted (a
-queue no longer there) is read from attempts/ alone. Nothing game-derived is printed: addresses' counts and
+queue no longer there) is read from attempts/ alone, its model from the count's `model` (try.py records it; a
+count an older try.py wrote has none, and its model reads `?`). Nothing game-derived is printed: addresses' counts and
 scores only. Standard library only.
 
-Three tables:
+Four tables:
 
   Admission   the functions with a recorded attempt whose queue entry has both `nearest` (the best `lined` score
               against a matched hand-written function) and `refs` (the reference matches prepare.py gave), by
@@ -25,8 +26,13 @@ Three tables:
               jobs ended, attempts not spent, matches lost. A line is worth setting where the attempts saved are
               many and the matches lost are few; the dollars follow the attempts (a graded attempt costs about
               2.3 requests: tools/batch/README.md).
-  Retry       Sonnet jobs that did not match, by their best: how many got an Opus retry and how many of those
-              matched. It is what coord.py's retry_at (75 by default) is set from.
+  Retry       Sonnet jobs that did not match, by their best (try.py's graded runs, as coord.py reads it; the
+              worker's own `best` only for a job try.py did not count): how many got an Opus job after it and how
+              many of those matched. It is what coord.py's retry_at (75 by default) and a --model sonnet run's
+              escalation line (prepare.py --escalate-at) are set from.
+  Models      the jobs try.py counted, by model: jobs, matched, the match rate, graded attempts and graded
+              attempts per match. Graded attempts are the cost the record holds; the dollars by model are
+              usage.py's (the worker transcripts), which this does not read.
 
 A job a run's early stop ended (`ended_early`, try.py's count and the queue's attempt) never went on, so what it
 would have done is unknown: the Admission and Early stop tables count such jobs (and their functions) on rows of
@@ -74,7 +80,8 @@ def jobs_of(run, queue, states):
         key = (st["addr"], st.get("job", 0))
         runs = st["graded"]
         known = by_key.get(key, {})
-        by_key[key] = {"run": run, "addr": st["addr"], "job": key[1], "model": known.get("model", "?"),
+        by_key[key] = {"run": run, "addr": st["addr"], "job": key[1],
+                       "model": known.get("model") or st.get("model") or "?",
                        "scores": [float(g.get("score", 0.0)) for g in runs],
                        "matched_on": next((i for i, g in enumerate(runs, 1) if g.get("match")), None),
                        "ended_early": bool(st.get("ended_early") or known.get("ended_early"))}
@@ -159,20 +166,41 @@ def early_stop(jobs, after, stops=STOPS, edges=SCORE_BANDS):
             "ended_early": {"jobs": len(short), "attempts": sum(len(j["scores"]) for j in short)}}
 
 
+def job_best(job):
+    """A closed queue job's best: the highest of try.py's graded runs (`graded`), as coord.py's retry and
+    escalation read it, else the worker's reported `best` (a job try.py did not count)."""
+    scores = job.get("graded") or []
+    return max(float(x) for x in scores) if scores else float(job.get("best") or 0)
+
+
 def retry(entries, edges=SCORE_BANDS):
-    """The Retry table: the first job of each function that was a Sonnet non-match, by its best."""
+    """The Retry table: the first job of each function that was a Sonnet non-match, by its best (job_best)."""
     bands = {}
     for e in entries:
         att = e.get("attempts") or []
         if not att or att[0].get("model") != "sonnet" or att[0].get("outcome") in ("match", "registers", "order"):
             continue
-        b = bands.setdefault(band(float(att[0].get("best") or 0), edges), {"sonnet_non_matches": 0, "opus_retries": 0,
-                                                                             "retry_matched": 0})
+        b = bands.setdefault(band(job_best(att[0]), edges), {"sonnet_non_matches": 0, "opus_retries": 0,
+                                                             "retry_matched": 0})
         b["sonnet_non_matches"] += 1
         if len(att) > 1 and att[1].get("model") == "opus":
             b["opus_retries"] += 1
             b["retry_matched"] += att[1].get("outcome") == "match"
     return [{"best": f"{lo:g}-{min(hi, 100):g}", **v} for (lo, hi), v in sorted(bands.items())]
+
+
+def models(jobs):
+    """The Models table: the jobs try.py counted, by model (a job the early stop ended included: it was paid for)."""
+    out = {}
+    for j in jobs:
+        m = out.setdefault(j["model"], {"model": j["model"], "jobs": 0, "matched": 0, "attempts": 0})
+        m["jobs"] += 1
+        m["matched"] += bool(j["matched_on"])
+        m["attempts"] += len(j["scores"])
+    for m in out.values():
+        m["rate"] = round(m["matched"] / m["jobs"], 3)
+        m["attempts_per_match"] = round(m["attempts"] / m["matched"], 1) if m["matched"] else None
+    return [out[k] for k in sorted(out)]
 
 
 def report(dirs, model=None):
@@ -181,12 +209,13 @@ def report(dirs, model=None):
         q, j = load_run(d)
         entries += q
         jobs += j
+    by_model = models(jobs)   # every model's jobs, whatever --model picks for the early-stop tables
     if model:
         jobs = [j for j in jobs if j["model"] == model]
     return {"runs": [str(d) for d in dirs], "functions": len(entries), "jobs": len(jobs),
             "ended_early": sum(bool(j.get("ended_early")) for j in jobs),
             "admission": admission(entries), "early_stop": [early_stop(jobs, 1), early_stop(jobs, 2)],
-            "retry": retry(entries)}
+            "retry": retry(entries), "models": by_model}
 
 
 def show(r):
@@ -222,6 +251,11 @@ def show(r):
     p("  best     non-matches  opus retries  retry matched")
     for b in r["retry"]:
         p(f"  {b['best']:<7}  {b['sonnet_non_matches']:>11}  {b['opus_retries']:>12}  {b['retry_matched']:>13}")
+    p("\nModels: jobs try.py counted, by model (dollars by model: usage.py session)")
+    p("  model    jobs  matched  rate   graded attempts  attempts per match")
+    for m in r["models"]:
+        per = "n/a" if m["attempts_per_match"] is None else f"{m['attempts_per_match']:g}"
+        p(f"  {m['model']:<7}  {m['jobs']:>4}  {m['matched']:>7}  {m['rate']:.3f}  {m['attempts']:>15}  {per:>18}")
 
 
 def main(argv=None):
