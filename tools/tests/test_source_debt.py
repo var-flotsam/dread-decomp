@@ -174,6 +174,15 @@ class RatchetTest(unittest.TestCase):
         self.assertIn("| address-files | 2 | 0 |", out)
         self.assertIn("| address-dirs | 1 | 0 |", out)
 
+    def test_bad_argument_warns_in_report_mode_and_fails_under_enforce(self):
+        for bad in (("--bogus",), ("--list", "bogus")):
+            code, out = self.run_tool(*bad)
+            self.assertEqual(code, 0, out)
+            self.assertIn("WARNING source_debt", out)
+        with self.assertRaises(SystemExit) as cm:
+            self.run_tool("--base", "main", "--enforce", "--bogus")
+        self.assertEqual(cm.exception.code, 2)
+
     def test_unchanged_passes(self):
         code, out = self.run_tool("--base", "main", "--enforce")
         self.assertEqual(code, 0, out)

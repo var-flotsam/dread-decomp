@@ -516,7 +516,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--trailing", type=int, default=None, metavar="N",
                     help="replay the gate over the last N merges to --head (default HEAD) and print the figure per "
                          "match that TRAILING_PER_MATCH holds")
-    args = ap.parse_args(argv)
+    given = sys.argv[1:] if argv is None else argv
+    try:
+        args = ap.parse_args(argv)
+    except SystemExit as e:
+        # a bad argument in report mode is a warning and exit 0, like any other failure of the report; --help (0) and
+        # --enforce (the gate) keep argparse's own exit
+        if e.code in (0, None) or any(a.startswith("--en") for a in given):
+            raise
+        print("WARNING source_debt: bad arguments (see the usage above)")
+        return 0
     if args.enforce and not args.base:
         ap.error("--enforce needs --base")
     try:
