@@ -361,14 +361,14 @@ class Fingerprint(Repo):
             self.w("src/game/A.cpp", "int edited_during_gates;\n")
             return PASSING["check"]
         self.answers["check"] = check
-        self.answers["port_sweep"] = lambda cmd: (self.w("data/names.csv", "during\n"), PASSING["port_sweep"])[1]
+        self.answers["rename"] = lambda cmd: (self.w("data/names.csv", "during\n"), PASSING["rename"])[1]
         self.passed()
         code, out = self.finish(start=11)
         self.assertEqual(code, 2)
         self.assertIn("the tree changed while step 11 ran", out)
         self.assertFalse((self.out / "pr_body.md").exists())
         self.answers["check"] = PASSING["check"]
-        self.answers["port_sweep"] = PASSING["port_sweep"]
+        self.answers["rename"] = PASSING["rename"]
         self.assertEqual(self.starts(), 9, self.last)
 
     def test_an_edit_during_readability_stops_it(self):
@@ -465,12 +465,22 @@ class Fingerprint(Repo):
         self.assertNotIn("data/equivalence.csv", out)
         self.assertFalse((self.out / "pr_body.md").exists())
 
-    def test_n03_a_port_sweep_with_failed_files_stops_even_at_exit_0(self):
-        self.answers["port_sweep"] = (0, "files: 900 compiled 897, failed 3\n")
+    def test_n03_a_gate_whose_summary_counts_problems_stops_even_at_exit_0(self):
+        self.answers["equiv_audit"] = (0, "equiv_audit: 40 claim rows added or changed, and 0 whose digest format "
+                                          "alone changed\n")
         self.passed()
         code, out = self.finish(start=11)
         self.assertEqual((code, self.state()["next"]), (2, 11), out)
-        self.assertIn("port_sweep: 3 files failed", out)
+        self.assertIn("equivalence cap: 40 claim rows", out)
+
+    def test_the_whole_tree_gates_ci_runs_are_not_run_here(self):   # 2026-12-14, the CI cuts
+        self.finish()
+        ran = set(self.keys())
+        for name in ("unittest", "port_sweep", "one_definition", "abi_facts", "unflippable", "gen_vtable_classes",
+                     "gen_classes", "gen_commands", "doc_sizes", "documented_unknowns"):
+            self.assertNotIn(name, ran)
+        self.assertNotIn(["--unset", "--strict"], [c[2:] for c in self.calls if key(c) == "fakematch --unset"])
+        self.assertNotIn([], [c[2:] for c in self.calls if key(c) == "policy_check"])   # the whole-tree form
 
     def test_n13_an_edit_while_step_10_runs_stops_unless_hub_migrate_reports_it(self):
         def plan(cmd):
@@ -1142,24 +1152,23 @@ class Stops(Base):
         self.assertEqual(code, 0, out)
         self.assertIn("WARNING source debt: +40 placeholder types", out)
 
-    def test_a_failing_port_sweep_or_a_busy_check_stops_the_gates(self):   # first review, scenarios 6 and 8
-        self.answers["port_sweep"] = (1, "Traceback (most recent call last):\nboom\n")
+    def test_a_failing_gate_or_a_busy_check_stops_the_gates(self):   # first review, scenarios 6 and 8
+        self.answers["ceiling_check"] = (1, "Traceback (most recent call last):\nboom\n")
         self.answers["check"] = (3, "check.py: build/check/2.1.0/check.lock held by pid 1; gave up\n")
         code, out = self.finish()
         self.assertEqual(code, 2)
-        self.assertIn("port_sweep: exit 1", out)
+        self.assertIn("ceiling_check: exit 1", out)
         self.assertIn("gave up waiting", out)
 
     def test_a_gate_without_its_summary_fails(self):
         self.answers["check"] = (0, "garbage\n")
-        self.answers["unittest"] = (0, "nothing\n")
-        self.answers["gen_classes"] = (0, "unexpected\n")
+        self.answers["rename_global"] = (0, "nothing\n")
         code, out = self.finish()
         self.assertEqual(code, 2)
         self.assertIn("check: no summary line", out)
         log = (self.out / "finish" / "11_gates.log").read_text(encoding="utf-8")
-        self.assertIn("tool tests: no `Ran N tests`", log)
-        self.assertIn("gen_classes", self.state()["steps"]["11"]["line"])
+        self.assertIn("rename_global: no summary line", log)
+        self.assertIn("rename_global", self.state()["steps"]["11"]["line"])
 
     def test_a_failed_prune_fails_the_gates(self):
         self.answers["check"] = (0, "EQUIV-PRUNE  0x7100000100  matches now\n1 functions in src/: O 1\n")
@@ -1367,30 +1376,66 @@ NOT_IN_STEP_11 = {
     ("status_card.py", "--summary"): "a report that never fails the job (`|| echo`)",
     ("tu_status.py", "--summary"): "a report that never fails the job (`|| echo`)",
     ("tu_status.py", "--check"): "a notice that never fails the job (`|| echo`)",
+    # 2026-12-14, the CI cuts: whole-tree gates a run's change cannot move, or that CI repeats anyway
+    ("-m", "unittest"): "finish refuses to run while tools/ differs from HEAD, so a run cannot change what they test",
+    ("gen_commands.py", "--check"): "reads the tools' docstrings, which a run cannot change",
+    ("policy_check.py", ""): "the whole tree; --tree, --base and --commits here cover what the run changes",
+    ("fakematch.py", "--unset"): "step 9 runs it on the run's sources; CI runs it on the whole tree",
+    ("port_sweep.py", "--version"): "a whole-tree x86-64 compile; CI's compile job runs it on every pull request",
+    ("one_definition.py", "--jobs"): "a whole-tree x86-64 compile; CI runs it on main and nightly",
+    ("one_definition.py", "--base"): "its known list, which a run does not write; CI runs it on main and nightly",
+    ("abi_facts.py", "--version"): "reads the dump, the Ghidra export and tools only, none of which a run changes",
+    ("unflippable.py", "--version"): "data/unflippable_branches.csv and the dump, which a run does not write",
+    ("gen_vtable_classes.py", "--version"): "the dump and data a run does not write; CI runs it",
+    ("gen_classes.py", "--check"): "the reflected headers and their tables, which a run does not write",
+    ("doc_sizes.py", "--check"): "the documents a session reads first, which a run does not write",
+    ("documented_unknowns.py", "--check"): "CI runs it on main and nightly (it never failed a pull request)",
+}
+
+
+def ci_gates() -> set[tuple[str, str]]:
+    """(tool, first argument) of every command the three workflows run."""
+    ci = set()
+    for wf in ("build.yml", "policy.yml", "check-local.yml"):
+        text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
+        for line in text.splitlines():
+            if line.lstrip().startswith("#"):
+                continue
+            # `python`, `python3`, and check-local's PowerShell `& $py` and `"$py`"`
+            for m in re.finditer(r"(?:\bpython3?|\$py`?\"?)\s+(-m\s+unittest|tools/[\w/]+\.py)"
+                                 r"(?:[ \t]+([^\s|;&>`]+))?", line):
+                tool = "-m" if m.group(1).startswith("-m") else Path(m.group(1)).name
+                first = "unittest" if tool == "-m" else (m.group(2) or "").strip("\"'")
+                ci.add((tool, first))
+    return ci
+
+
+# Step 11's gates that no workflow runs in that form, each with why.
+LOCAL_ONLY = {
+    ("policy_check.py", "--tree"): "the tree step 12 would commit, untracked files included: CI has the commit and runs "
+                                   "policy_check.py on its tree, --base and --commits",
 }
 
 
 class Workflows(unittest.TestCase):
-    def test_step_11_runs_every_gate_ci_runs(self):
-        ci = set()
-        for wf in ("build.yml", "policy.yml", "check-local.yml"):
-            text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
-            for line in text.splitlines():
-                if line.lstrip().startswith("#"):
-                    continue
-                # `python`, `python3`, and check-local's PowerShell `& $py` and `"$py`"`
-                for m in re.finditer(r"(?:\bpython3?|\$py`?\"?)\s+(-m\s+unittest|tools/[\w/]+\.py)"
-                                     r"(?:[ \t]+([^\s|;&>`]+))?", line):
-                    tool = "-m" if m.group(1).startswith("-m") else Path(m.group(1)).name
-                    first = "unittest" if tool == "-m" else (m.group(2) or "").strip("\"'")
-                    ci.add((tool, first))
+    """Since 2026-12-14 (the CI cuts) step 11 runs a subset of CI's gates: the ones scoped to the run's change. A gate
+    here that CI lacks would stop a batch on something CI never checks."""
+
+    def mine(self) -> set[tuple[str, str]]:
+        found = {(Path(cmd[1]).name if cmd[1] != "-m" else "-m", cmd[2] if len(cmd) > 2 else "")
+                 for _, cmd, _ in finish.gates(finish.Context(ROOT, "T", py="PY"), {})}
+        return found | {("check.py", "--version")}
+
+    def test_every_gate_of_step_11_is_a_ci_gate(self):
+        ci = ci_gates()
         for gate in (("fakematch.py", "--ratchet"), ("abi_facts.py", "--version"), ("equiv_audit.py", "pr-rows"),
                      ("gen_vtable_classes.py", "--version")):
             self.assertIn(gate, ci)   # each workflow was read
-        mine = {(Path(cmd[1]).name if cmd[1] != "-m" else "-m", cmd[2] if len(cmd) > 2 else "")
-                for _, cmd, _ in finish.gates(finish.Context(ROOT, "T", py="PY"), {})}
-        mine.add(("check.py", "--version"))
-        missing = sorted(ci - mine - set(NOT_IN_STEP_11))
+        extra = sorted(self.mine() - ci - set(LOCAL_ONLY))
+        self.assertEqual(extra, [], "step 11 gates that no workflow runs (or list them in LOCAL_ONLY with why)")
+
+    def test_every_ci_gate_left_out_of_step_11_says_why(self):
+        missing = sorted(ci_gates() - self.mine() - set(NOT_IN_STEP_11))
         self.assertEqual(missing, [], "CI gates that step 11 neither runs nor lists in NOT_IN_STEP_11")
 
 
