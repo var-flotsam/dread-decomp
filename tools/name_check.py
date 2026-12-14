@@ -21,10 +21,19 @@ template, a second copy of an inline function) count as one meaning too, and are
 
 Usage:
   python tools/name_check.py --version 2.1.0            # the report; exit 0
-  python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address
+  python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address,
+                                                        # or a shared static is new or grown (SHARED-STATIC)
+  python tools/name_check.py --version 2.1.0 --write-shared   # rewrite data/shared_statics.csv (lower it)
 --strict fails on every such name but a static of an inline function referenced from more than one source at
 different addresses, which is reported only (`INLINE-STATIC`); a static whose references all lie in one source,
-a function's own included, fails. The targets that matching functions reach through more than one GOT cell are
+a function's own included, fails. The other way (issue #1173): one address of the original's writable data that two
+different statics or guards point to (shared) is two objects of our link where the original has one; the same
+symbol in two sources (a file-local static of a header's function compiled into both) is one name there. The tree
+had 350 such addresses when this was added (2026-12-13), most of them one helper's static spelled in two scopes or
+reflection templates' statics, so they are a ratchet: data/shared_statics.csv records each address and how many
+statics and guards point to it, and --strict fails on an address not recorded or one more of them point to
+(`SHARED-STATIC`). An address that fewer point to, or none, is reported; `--write-shared` writes the file as the
+tree is now, to lower it. The targets that matching functions reach through more than one GOT cell are
 listed (`GOT-SLOTS`, slot_conflicts) and do not fail: the original has five such targets in 2.1.0, each cell inside
 its GOT (two symbols at one address, each with its slot); check.py holds every cell to the GOT's bounds.
 Reads the objects tools/check.py built (run it first) and the user's own dump.
@@ -129,6 +138,55 @@ def failing_and_reported(everything: list[tuple[str, int, list]], uses) -> tuple
     return [t for t in everything if t not in reported], reported
 
 
+STATICS = ("_ZZ", "_ZGV")   # a function-local static, a guard (a label, `.L`, names no object)
+WRITABLE = ("data", "bss")
+SHARED_PATH = ROOT / "data" / "shared_statics.csv"   # the recorded shared statics: address,symbols
+
+
+def read_shared(path: Path = SHARED_PATH) -> dict[int, int]:
+    """{address: how many statics and guards point to it} as recorded (empty when there is no file)."""
+    import csv
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8", newline="") as f:
+        return {int(r["address"], 16): int(r["symbols"]) for r in csv.DictReader(f)}
+
+
+def shared_text(found: list[tuple[int, list]]) -> str:
+    """The file --write-shared writes of shared()'s result."""
+    return "address,symbols\n" + "".join(f"0x{a:x},{len(syms)}\n" for a, syms in found)
+
+
+def shared_ratchet(found: list[tuple[int, list]], known: dict[int, int]):
+    """(grown, fewer): the addresses of shared()'s result that are not recorded or that more statics or guards point
+    to than recorded, as (address, symbols, recorded count); and the recorded addresses that fewer point to now,
+    or none, as (address, count now, recorded count)."""
+    now = {a: syms for a, syms in found}
+    grown = [(a, syms, known.get(a, 0)) for a, syms in found if len(syms) > known.get(a, 0)]
+    fewer = [(a, len(now.get(a, ())), n) for a, n in sorted(known.items()) if len(now.get(a, ())) < n]
+    return grown, fewer
+
+
+def shared(uses: dict[tuple[str, str], list[tuple[int, str, int]]],
+           region_of=None) -> list[tuple[int, list[tuple[str, list]]]]:
+    """[(address, [(symbol, its references at the address)])] for every address of the original that two or more
+    different statics or guards point to: two objects of our link where the original has one, the converse of
+    inconsistent()'s one name, one address (issue #1173). Symbols, not scopes, are compared: the same file-local
+    static in two sources (a header's `static` function compiled into both, where the original's one unit is our
+    two files) is one name. With `region_of(address)` (asmdiff.Original.region) only an address in the module's
+    writable data counts, where no linker folds two objects into one."""
+    at: dict[int, dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    for (_scope, symbol), refs in uses.items():
+        if symbol.startswith(STATICS):
+            for r in refs:
+                at[r[0]][symbol].append(r)
+    out = []
+    for address, by in sorted(at.items()):
+        if len(by) > 1 and (region_of is None or region_of(address) in WRITABLE):
+            out.append((address, sorted((s, sorted(rs)) for s, rs in by.items())))
+    return out
+
+
 def slot_conflicts(slots: dict) -> list[tuple[object, list[int]]]:
     """[(what a GOT cell holds, the cells)] for each target matched code reaches through more than one GOT cell
     (`slots`: target -> set of cell addresses, collect's `slots`). A linker gives a symbol one slot, but two
@@ -137,17 +195,19 @@ def slot_conflicts(slots: dict) -> list[tuple[object, list[int]]]:
     return sorted(((t, sorted(cells)) for t, cells in slots.items() if len(cells) > 1), key=lambda x: str(x[0]))
 
 
-def collect(version: str, only=None, slots: dict | None = None):
+def collect(version: str, only=None, slots: dict | None = None, regions: dict | None = None):
     """({(scope, symbol): references}, {symbol: demangled name}, code_of) over every object check.py built;
     code_of(address) is the masked code of the original's function at that address, or None. With
     `only(demangled name) -> bool`, the references to the names it accepts are collected instead, whether
     check.py resolves them or not (tools/gen_vtable_addresses.py derives what check.py resolves them to).
     `slots`, when given, gets every GOT cell the matching functions read, under what the cell holds
-    (slot_conflicts)."""
+    (slot_conflicts). `regions`, when given, gets the original's asmdiff.Original.region under "of" (shared)."""
     import asmdiff
     import check
 
     original = asmdiff.Original(version)
+    if regions is not None:
+        regions["of"] = original.region
     rows, _ = check.load_csv()
     by_name = check.csv_by_name(rows)
     loaded, symbols = [], set()
@@ -206,10 +266,13 @@ def collect(version: str, only=None, slots: dict | None = None):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
-    ap.add_argument("--strict", action="store_true", help="exit 1 when a name points to more than one address")
+    ap.add_argument("--strict", action="store_true", help="exit 1 when a name points to more than one address, or "
+                    "a shared static is not recorded in data/shared_statics.csv or has grown")
+    ap.add_argument("--write-shared", action="store_true", help="write data/shared_statics.csv as the tree is now")
     args = ap.parse_args()
     slots: dict = {}
-    uses, names, code_of = collect(args.version, slots=slots)
+    regions: dict = {}
+    uses, names, code_of = collect(args.version, slots=slots, regions=regions)
     doubled = slot_conflicts(slots)
     print(f"name_check: {sum(len(c) for c in slots.values())} GOT cells read by matching functions for "
           f"{len(slots)} targets; {len(doubled)} targets read through more than one cell")
@@ -236,7 +299,24 @@ def main() -> int:
     if inline:
         print("an inline function's static is one object in the program: two files whose statics differ define two "
               "functions of the original under one name (give each its own name, or make it `static`)")
-    if found and args.strict:
+    # The other way (issue #1173): one object of the original's writable data, two statics or guards of ours; a
+    # ratchet against data/shared_statics.csv (see the docstring).
+    doubled_statics = shared(uses, regions.get("of"))
+    if args.write_shared:
+        SHARED_PATH.write_text(shared_text(doubled_statics), encoding="utf-8", newline="\n")
+        print(f"wrote data/shared_statics.csv ({len(doubled_statics)} addresses)")
+    grown, fewer = shared_ratchet(doubled_statics, read_shared())
+    print(f"name_check: {len(doubled_statics)} addresses of writable data that more than one static or guard points "
+          f"to; {len(grown)} not recorded in data/shared_statics.csv or grown, {len(fewer)} recorded ones with fewer "
+          "now (lower the file with --write-shared)")
+    for address, symbols, was in grown:
+        print(f"SHARED-STATIC  0x{address:x}  {len(symbols)} statics or guards (recorded: {was})")
+        for symbol, refs in symbols:
+            print(f"    {names.get(symbol, symbol)}: " + ", ".join(f"fn_{f:x} {src}" for _a, src, f in refs))
+    if grown:
+        print("one object of the original is two statics of ours: name it once (one function's static, or one "
+              "shared helper whose static it is)")
+    if (found or grown) and args.strict:
         print("FAIL name_check: give each of these one meaning: correct the reference, or rename what is another thing")
         return 1
     # Reported, not failed: the original itself has two GOT cells for one target in five places in 2.1.0 (two

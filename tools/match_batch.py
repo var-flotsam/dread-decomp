@@ -57,7 +57,8 @@ pass that pool's cap (--cap; clean 80, near 80, first-draft 150; name_batch.KIND
 whichever tool submits). The key comes only from DREAD_NAMES_API_KEY (tools/name_batch.py, make_client).
 `build` leaves out what earlier runs of the pool asked, but for a request that got no answer (errored, expired,
 cancelled, or cut off at max_tokens): that one is asked again. Every compile of a candidate has a time limit
-(--compile-timeout, tools/dread/limited.py) past which its process tree is killed and the text does not build. A
+(--compile-timeout, tools/dread/limited.py) past which its process tree is killed and the text does not build, and
+a memory limit (--compile-memory) past which it does not build either, each recorded as its own reason. A
 second harvest of a first-draft run files nothing twice: every write of a match or a draft is recorded in the
 run's written.jsonl (a line before it and one after), a function the ledger says was written and whose file still
 defines it is reported from the ledger and not judged again, a definition in src/ no ledger line explains is
@@ -808,10 +809,15 @@ def compile_source(src: Path, source: str, obj: Path, keep: bool = False) -> lis
     asmdiff, check = _state["asmdiff"], _state["check"]
     obj.parent.mkdir(parents=True, exist_ok=True)
     timeout = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
+    memory = _state.get("compile_memory", limited.COMPILE_MEMORY)
     try:
-        r = limited.run(_state["buildcfg"].cxx_command(src, obj), timeout, text=True)
+        r = limited.run(_state["buildcfg"].cxx_command(src, obj), timeout, memory, text=True)
     except subprocess.TimeoutExpired:   # a template or constexpr fan-out: the tree is killed, the text fails
         return limited.timed_out_text(timeout)
+    except limited.MemoryLimitExceeded:  # the same, past the memory limit: the text fails
+        return limited.memory_text(memory)
+    except limited.LimitSetupFailed as e:  # the limit could not be set: the same, and the batch goes on
+        return limited.setup_failed_text(e)
     except ValueError as e:             # a `// build-flags:` line naming no flag tools/buildcfg.py knows
         return drafts.short(str(e), 200)
     if r.returncode != 0:
@@ -2047,6 +2053,7 @@ def _harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
     import drafts
     drafts.init(args.version)
     drafts._state["compile_timeout"] = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
+    drafts._state["compile_memory"] = _state.get("compile_memory", limited.COMPILE_MEMORY)
     requests = {r["custom_id"]: r for r in nb.read_jsonl(d / "requests.jsonl")}
     rows, jobs, bases, knowns = [], [], {}, {}
     if not args.dry_run:
@@ -2663,6 +2670,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--compile-timeout", type=float, default=limited.COMPILE_TIMEOUT,
                     help="seconds one compile may take before its process tree is killed and the text counts as "
                          f"not building (default {limited.COMPILE_TIMEOUT:g}; tools/dread/limited.py)")
+    ap.add_argument("--compile-memory", type=int, default=limited.COMPILE_MEMORY, metavar="MIB",
+                    help="MiB each process of one compile may take before the text counts as not building "
+                         f"(default {limited.COMPILE_MEMORY}; 0: no limit; tools/dread/limited.py)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="choose functions of a pool and write their requests")
     b.add_argument("--run", required=True)
@@ -2719,6 +2729,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("cost", help="the match runs in the ledger")
     args = ap.parse_args(argv)
     _state["compile_timeout"] = args.compile_timeout
+    _state["compile_memory"] = args.compile_memory
     return {"build": cmd_build, "submit": cmd_submit, "status": nb.cmd_status, "fetch": cmd_fetch,
             "harvest": cmd_harvest, "apply": cmd_apply, "cost": cmd_cost}[args.cmd](args)
 

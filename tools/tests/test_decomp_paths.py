@@ -14,6 +14,10 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from tools.tests import _path  # noqa: F401
+from dread import import_graph
+from dread.import_graph import imports  # noqa: F401  (tools/tests/test_equiv_audit_older_head.py reads it here)
+
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = ROOT / "tools"
 WORKFLOW = ROOT / ".github" / "workflows" / "check-local.yml"
@@ -39,71 +43,10 @@ def decomp_paths(text: str, key: str = "DECOMP_PATHS") -> str:
     raise ValueError(f"no `{key}: >-` in the workflow")
 
 
-def module_files(name: str, roots: list[Path]) -> set[Path]:
-    """<root>/<name>.py or <root>/<name>/__init__.py for a dotted module name under any search root; empty for
-    the standard library and third-party packages."""
-    found = set()
-    for root in roots:
-        base = root.joinpath(*name.split("."))
-        for p in (base.with_suffix(".py"), base / "__init__.py"):
-            if p.is_file():
-                found.add(p)
-    return found
-
-
-def path_roots(path: Path, tree: ast.AST) -> set[Path]:
-    """Directories a module puts on sys.path as `sys.path.insert(0, str(<its dir> / "name"))` (asmdiff.py adds
-    tools/recon, whose image.py it imports as `image`)."""
-    roots = set()
-    for node in ast.walk(tree):
-        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "insert"
-                and ast.unparse(node.func.value) == "sys.path"):
-            for c in ast.walk(node):
-                if isinstance(c, ast.Constant) and isinstance(c.value, str) and (path.parent / c.value).is_dir():
-                    roots.add((path.parent / c.value).resolve())
-    return roots
-
-
-def imports(tree: ast.AST, roots: list[Path]) -> set[Path]:
-    """The tools/ modules one file imports, at any depth of the file: function-level imports count, since
-    proving which functions check.py reaches is more than a path filter is worth."""
-    found = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                parts = alias.name.split(".")
-                for k in range(1, len(parts) + 1):  # `import a.b` loads a and a.b
-                    found |= module_files(".".join(parts[:k]), roots)
-        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
-            parts = node.module.split(".")
-            for k in range(1, len(parts) + 1):
-                found |= module_files(".".join(parts[:k]), roots)
-            for alias in node.names:  # `from dread import names` imports a submodule
-                found |= module_files(f"{node.module}.{alias.name}", roots)
-    return found
-
-
-def load_time(tree: ast.Module) -> ast.Module:
-    """The statements a module runs when it is imported: its body without function and class definitions."""
-    return ast.Module(body=[n for n in tree.body
-                            if not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))],
-                      type_ignores=[])
-
-
 def closure(*starts: Path, at_load: bool = False) -> set[Path]:
-    """`starts` and every tools/ module they import, transitively. The search roots are tools/ (each tool puts it
-    on sys.path) and whatever directory a module of the closure adds. `at_load`: only the imports a module makes
-    when it is loaded, not those inside its functions."""
-    roots = [TOOLS]
-    trees: dict[Path, ast.AST] = {}
-    more = {s.resolve() for s in starts}
-    while more:  # until nothing changes: a root added late may resolve an import an earlier module made
-        for q in more:
-            trees[q] = ast.parse(q.read_text(encoding="utf-8"), str(q))
-            roots += sorted(path_roots(q, trees[q]) - set(roots))
-        more = {q.resolve() for t in trees.values()
-                for q in imports(load_time(t) if at_load else t, roots)} - trees.keys()
-    return set(trees)
+    """`starts` and every tools/ module they import, transitively (tools/dread/import_graph.py, which check.py's
+    diff cache key uses too). `at_load`: only the imports a module makes when it is loaded."""
+    return import_graph.closure(*starts, at_load=at_load, tools=TOOLS)
 
 
 # What tools/abi_facts.py --check-result-used runs: abi_facts itself and the two modules its check mode imports

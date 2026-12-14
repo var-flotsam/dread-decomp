@@ -6,6 +6,7 @@
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"
+#include "base/UnkPathIdSlot.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
@@ -20,32 +21,26 @@ struct UnkVoicePath {
     u64 key;
 };
 
-// Storage for a file-path id whose release is written out by hand.
-union UnkPathIdSlot {
-    CFilePathStrId id;
-    UnkPathIdSlot() {}
-    ~UnkPathIdSlot() {}
-};
-
-struct UnkPathVoice {
+struct UnkPathVoice_l0fe774 {
     u8 pad_0x0[0x90];
     UnkVoicePath* path;
 };
 
-struct UnkPathSystem {
+struct UnkPathSystem_l0fe774 {
     u8 pad_0x0[0x418];
-    UnkPathVoice** list_0x418;
+    UnkPathVoice_l0fe774** list_0x418;
     u32 count_0x420;
     u8 pad_0x424[0x400568 - 0x424];
     nn::os::MutexType mutex;
 };
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71000fe774(UnkSoundSystemATK* self, const CFilePathStrId& path, f32 value, bool on) {
     bool found;
     if (__builtin_expect(g_unk_7108b6ab60 & 1, 1)) {
         found = false;
     } else {
-        UnkPathSystem* system = reinterpret_cast<UnkPathSystem*>(self);
+        UnkPathSystem_l0fe774* system = reinterpret_cast<UnkPathSystem_l0fe774*>(self);
         fn_7100132cd0();
         fn_710006691c(&system->mutex);
         UnkPathIdSlot slot;
@@ -63,7 +58,7 @@ bool fn_71000fe774(UnkSoundSystemATK* self, const CFilePathStrId& path, f32 valu
             slot.id.data = &pool->empty;
         }
         found = false;
-        for (UnkPathVoice **it = system->list_0x418, **end = it + system->count_0x420; it != end; ++it) {
+        for (UnkPathVoice_l0fe774 **it = system->list_0x418, **end = it + system->count_0x420; it != end; ++it) {
             if ((*it)->path->key == key) {
                 if (on)
                     fn_7100105c9c(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), value);

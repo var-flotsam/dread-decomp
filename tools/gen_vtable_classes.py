@@ -47,6 +47,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import io
 import struct
 import sys
@@ -413,6 +414,14 @@ def function_view(address: int, rows: list[dict], slots: list[dict], parent: dic
     return out
 
 
+def stale_lines(current: str, derived: str) -> list[str]:
+    """The lines that differ between the committed file and the derived one, as a unified
+    diff with no context: a run without the dump can then apply what the check derived."""
+    return [line.rstrip("\n") for line in difflib.unified_diff(
+        current.splitlines(keepends=True), derived.splitlines(keepends=True),
+        "committed", "derived now", n=0)]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
@@ -434,6 +443,7 @@ def main() -> int:
     if args.check:
         current = PATH.read_text(encoding="utf-8") if PATH.exists() else ""
         if current != text:
+            print("\n".join(stale_lines(current, text)))
             print(f"{PATH.relative_to(DATA.parent).as_posix()} is stale: run tools/gen_vtable_classes.py "
                   f"--version {args.version} --write")
             return 1
