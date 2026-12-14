@@ -119,6 +119,11 @@ jobs:
       # slot name with evidence, its class and member still in its header, the comment above saying so.
       - name: Documented unknowns
         run: python tools/documented_unknowns.py --check
+      # The virtual table addresses (data/vtable_addresses.csv) in the form tools/gen_vtable_addresses.py writes: one row
+      # per class and per address, each table agreed on by enough source files, sorted, nothing edited by hand. The
+      # regeneration needs the dump and runs in the self-hosted check (`--check`; issue #1173).
+      - name: Vtable addresses in form (tools/gen_vtable_addresses.py --check-form)
+        run: python tools/gen_vtable_addresses.py --check-form
       - name: Command index current (docs/commands.md)
         run: python tools/gen_commands.py --check
       - name: Reflected class headers current (include/reflected/)

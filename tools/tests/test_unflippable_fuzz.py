@@ -19,6 +19,14 @@ Some functions are made to be refused (MODES): a block nothing reaches; a refere
 it, a br whose target an adr outside the body and an add put inside it, a case block reached only through its
 table passing an address in the body to a callee: the review of #1235's two findings); and some are analysed with
 too few passes to settle. The second prover must refuse each of the first kinds, the first prover the references.
+The mode "pad" adds a block nothing reaches that jumps back into the function (a landing pad), mostly into a
+loop, and half the runs of such a function start there, with any registers: what holds only on the way in from
+the entry must not be proved.
+
+Some functions hold a loop made to carry a fact (LOOPS): a test of a register before the loop, a body that may
+write the register, store over the field it was loaded from, call out or compare (or none of these), and a test
+of the same register (or a bare b.<cc> reading the compare's flags) inside or after the loop; the first prover's
+loop summary (its argument names `loop`) proves those the old paths cannot.
 
 Some functions spill (SPILLS): a frame allocated on sp, a register tested, stored to a slot (str or stp), one or two
 calls, the slot loaded back (ldr or ldp) and tested again; and now and then what breaks it: the slot's address
@@ -54,8 +62,9 @@ DATA = [0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 255, 256, 0xFFFF, 0x7FFFFFFF, 0x80000
 IMMS = [0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 255]
 REGS = [0, 1, 2, 19]     # the values tested (x19 is kept across calls)
 MEMBASE = 20             # the base register of loads and stores (callee-saved, never written here)
-MODES = ["plain"] * 14 + ["dead", "bl_in", "br_adr", "case_pass"]
+MODES = ["plain"] * 14 + ["dead", "bl_in", "br_adr", "case_pass", "pad", "pad"]
 SHORT = 0.08             # the share of functions the second prover analyses with too few passes to settle
+LOOPS = 0.06             # the share of a function's items that are a loop testing again what it tested before
 
 
 def holds(cond: str, nzcv: int) -> bool:
@@ -189,7 +198,7 @@ class Fault(Exception):
     pass
 
 
-def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
+def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random, start: int = 0):
     """The outcomes ((branch address, taken)) of one run of the function, by the instruction set's rules."""
     regs = list(regs) + [SP0]   # (regs[31]: sp, as a base register; as a data register 31 is the zero register)
     out = set()
@@ -260,7 +269,7 @@ def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
         nzcv = rnd.getrandbits(4)
         seed, stored = rnd.getrandbits(32), {}   # (the callee may write any memory)
 
-    pc = A
+    pc = at[start]
     try:
         for _ in range(STEPS):
             if pc not in index:
@@ -388,6 +397,72 @@ def run(specs, at, table: bytes, regs: list, nzcv: int, rnd: random.Random):
     return out
 
 
+def loop(rnd: random.Random, at: int) -> list:
+    """A loop whose body tests again what was tested before it (a loop-carried fact, the first prover's loop
+    summary): a test of r (or a compare and a b.<cc>); the header; a body; the same test again (or a b.<cc> on the
+    flags still left from before the loop); more body; a branch back to the header (`subs` and b.<cc>, or `sub` and
+    cbnz, which leaves the flags). Half the time the body after the test holds one thing that keeps the fact from
+    carrying (a call, a store over r's field, a write of r, a flag setter), so that the summary must forget it.
+    `at`: the index of its first spec."""
+    r = rnd.choice(REGS)
+    w = rnd.choice((32, 64))
+    kind = rnd.choice(("cbz", "cbnz", "tbz", "tbnz", "cmp", "cmp"))
+    bit = rnd.choice((0, 1, 3, 31))
+    field = rnd.random() < 0.5   # (r loaded from memory before the loop and in it: a field the loop may store)
+    off = 8 * rnd.randrange(3)
+    others = [x for x in REGS if x != r]
+    carried = kind == "cmp" and rnd.random() < 0.5   # (the second test reads the flags from before the loop)
+
+    def test(again: bool):
+        if kind in ("cbz", "cbnz"):
+            return [(kind, w, r, None)]
+        if kind in ("tbz", "tbnz"):
+            return [(kind, r, bit, None)]
+        if again and carried:
+            return [("bcc", rnd.choice(COND), None)]
+        return [("subs", w, 31, r, rnd.choice(IMMS)), ("bcc", rnd.choice(COND), None)]
+
+    def body(breaker: bool):
+        out = []
+        for _ in range(rnd.randint(0, 2)):
+            k = rnd.randrange(6)
+            o = rnd.choice(others)
+            if k == 0 and not carried:
+                out.append(("bl",))
+            elif k == 1:
+                out.append(("str", rnd.choice((4, 8)), rnd.choice(others + [31]), MEMBASE, 8 * rnd.randrange(3)))
+            elif k == 2:
+                out.append(("ldr", 8, o, MEMBASE, 8 * rnd.randrange(3)))
+            elif k == 3:
+                out.append(("movz", w, o, rnd.choice(IMMS)))
+            elif k == 4:
+                out.append(("cbz", 64, o, None))   # (a way inside the body)
+            elif not carried:
+                out.append(("cmpr", 64, o, rnd.choice(others), 0))
+        if breaker:
+            k = rnd.choice(("call", "store", "write", "flags"))
+            if k == "call":
+                out.append(("bl",))
+            elif k == "store":
+                out.append(("str", 8 if w == 64 else 4, rnd.choice((31, rnd.choice(others))), MEMBASE, off))
+            elif k == "write":
+                out.append(("add", w, r, r, rnd.choice(IMMS[1:])))
+            else:
+                out.append(("cmpr", 64, rnd.choice(others), rnd.choice(others), 0))
+            rnd.shuffle(out)
+        return out
+    load = [("ldr", 8 if w == 64 else 4, r, MEMBASE, off)] if field else []
+    out = list(load) + test(False)
+    header = at + len(out)
+    out += body(False) + (load if not carried else []) + test(True) + body(rnd.random() < 0.5)
+    counter = rnd.choice(others)
+    if carried or rnd.random() < 0.5:
+        out += [("sub", 64, counter, counter, 1), ("cbnz", 64, counter, header)]
+    else:
+        out += [("subs", 64, counter, counter, 1), ("bcc", rnd.choice(("ne", "hi", "ge")), header)]
+    return out
+
+
 def generate(rnd: random.Random, mode: str = "plain"):
     """(specs, table bytes): a random function of the mode (MODES). Labels are spec indexes; a jump table is a unit
     no branch lands inside but its first instruction."""
@@ -398,7 +473,10 @@ def generate(rnd: random.Random, mode: str = "plain"):
     table = bytearray()
     want = rnd.randint(1, 2) if mode == "case_pass" else (rnd.choice((1, 1, 2)) if rnd.random() < 0.3 else 0)
     at_switch = set(rnd.sample(range(n), min(want, n)))
-    special = rnd.randrange(n)  # (where a reference into the body goes)
+    special = rnd.randrange(n)  # (where a reference into the body goes; in the mode "pad", a loop)
+    looped: list[int] = []      # (the spec indexes of the loops: where a pad mostly jumps)
+    spilled: list[int] = []     # (where each spill starts: where a pad that passes the frame to a call jumps)
+    pad_spill = mode == "pad" and rnd.random() < 0.5   # (the pad's kind: into a spill, or into a loop)
 
     def reg():
         return rnd.choice(REGS)
@@ -442,7 +520,13 @@ def generate(rnd: random.Random, mode: str = "plain"):
             specs.append(("ret",))
             switches.append((first + 2, first + 5, first + 8, cases, base, address))
             continue
-        if rnd.random() < SPILLS:
+        if rnd.random() < LOOPS or mode == "pad" and i == special and not looped and not pad_spill:
+            first = len(specs)
+            specs += loop(rnd, first)
+            looped += range(first, len(specs))
+            continue
+        if rnd.random() < SPILLS or pad_spill and i == special and not spilled:
+            spilled.append(len(specs))
             specs += spill(rnd)
             continue
         roll = rnd.random()
@@ -561,6 +645,13 @@ def generate(rnd: random.Random, mode: str = "plain"):
         out[k] = ("cbz", 64, reg(), to) if rnd.random() < 0.5 else ("bcc", rnd.choice(COND), to)
     if mode == "dead":
         out += [("movz", 64, 0, 1), ("ret",)]
+    if mode == "pad" and pad_spill and spilled:
+        # (a landing pad that passes an address in sp's frame to a call, then jumps to a spill's start: the callee
+        # may keep the address, so every later call may write the frame; the review of #1244)
+        out += [("movz", 64, 9, 0), ("addsp", 0, rnd.choice((0, 8, 16))), ("bl",), ("b", rnd.choice(spilled))]
+    elif mode == "pad":   # (a landing pad: mov x9, #0; b <into the function>, mostly into a loop)
+        into = [k for k in looped if k not in inside] if rnd.random() < 0.8 else []
+        out += [("movz", 64, 9, 0), ("b", rnd.choice(into or targets_ok))]
     return out, bytes(table)
 
 
@@ -694,8 +785,8 @@ def fuzz(functions: int, seed: int) -> dict:
     """Generate and check `functions` functions; the counts, every violation found (a proved outcome taken), and
     every function of a refusing mode a prover did not refuse."""
     rnd = random.Random(seed)
-    stats = {"functions": 0, "spill proofs": 0,
-             "first proofs": 0, "second proofs": 0, "first refused": 0, "second refused": 0,
+    stats = {"functions": 0, "first proofs": 0, "loop proofs": 0, "spill proofs": 0, "second proofs": 0,
+             "first refused": 0, "second refused": 0,
              "switches": 0, "two switches": 0, "short": 0, "violations": [], "not refused": []}
     for _ in range(functions):
         mode = rnd.choice(MODES)
@@ -721,6 +812,7 @@ def fuzz(functions: int, seed: int) -> dict:
                         proved[(A + 4 * k, taken)] = "first"
                         stats["spill proofs"] += "spill" in p.argument.split("+")
                         stats["first proofs"] += 1
+                        stats["loop proofs"] += "loop" in p.argument.split("+")
                     except uf.Refused:
                         pass
         except uf.Refused:
@@ -742,9 +834,11 @@ def fuzz(functions: int, seed: int) -> dict:
             stats["not refused"].append((mode, "first", specs))
         if not proved:
             continue
-        for _ in range(INPUTS):
+        pad = max(k for k, x in enumerate(specs) if x == ("movz", 64, 9, 0)) if mode == "pad" else None
+        for j in range(INPUTS):
             regs, nzcv = inputs(rnd)
-            for outcome in run(specs, at, table, regs, nzcv, rnd) & proved.keys():
+            start = pad if pad is not None and j % 2 else 0   # (half the runs from the pad)
+            for outcome in run(specs, at, table, regs, nzcv, rnd, start) & proved.keys():
                 stats["violations"].append((specs, outcome, proved[outcome], regs, nzcv))
     return stats
 
@@ -788,6 +882,7 @@ class Fuzz(unittest.TestCase):
         self.assertEqual(stats["not refused"][:1], [])
         # (the fuzzer reaches both provers' proofs, the jump-table path and the second prover's refusals)
         self.assertGreater(stats["first proofs"], 10)
+        self.assertGreater(stats["loop proofs"], 0)
         self.assertGreater(stats["second proofs"], 10)
         self.assertGreater(stats["switches"], 10)
         self.assertGreater(stats["two switches"], 0)

@@ -178,6 +178,15 @@ class Assign(unittest.TestCase):
                                          "0x1010,0x1000,1,CLeaf,getter,0xa,yes\n")
 
 
+    def test_a_stale_check_prints_the_lines_that_differ(self):
+        committed = "table,class\n0x10,CA\n0x20,CB\n"
+        derived = "table,class\n0x10,CA\n0x18,CNew\n0x20,CB2\n"
+        lines = g.stale_lines(committed, derived)
+        self.assertEqual([x for x in lines if x[:1] in "+-" and x[:3] not in ("---", "+++")],
+                         ["-0x20,CB", "+0x18,CNew", "+0x20,CB2"])
+        self.assertEqual(g.stale_lines(derived, derived), [])
+
+
 class FunctionView(unittest.TestCase):
     def test_slot_is_traced_to_the_ancestor_that_introduces_it(self):
         rows = [{"table": "0x1010", "class": "CLeaf", "evidence": "getter", "sourced": "yes"},
