@@ -5,6 +5,9 @@ Prints each function's summary line (MATCH / similarity / differing insns), its 
 the differing instructions with one line of context, at most 30 diff lines per function (--full: all).
 A build failure prints the first 20 error lines. Objects go under build/lean/obj/<file stem>/ so
 parallel agents never share one. Exit status as trymatch: 0 all match, 1 differs, 2 build failure.
+The text is a worker's, so trymatch compiles it with --model-output: the shorter time limit for a model's text
+(tools/dread/limited.py, MODEL_COMPILE_TIMEOUT), past which, or past the memory limit, trymatch prints a LIMIT
+line and the run is a build failure.
 
 The attempt cap. While a function's job is running (coord.py wave gave it a budget), each run that builds
 and is graded is one attempt. try.py counts them in build/lean/attempts/<addr>.json and ends every run
@@ -285,7 +288,8 @@ def main():
     if not py.exists():
         py = Path(sys.executable)
     p = subprocess.run([str(py), str(ROOT / "tools" / "trymatch.py"), "--version", "2.1.0", src, "-v",
-                        "--obj-dir", str(ROOT / "build" / "lean" / "obj" / Path(src).stem), *args[1:]],
+                        "--obj-dir", str(ROOT / "build" / "lean" / "obj" / Path(src).stem), "--model-output",
+                        *args[1:]],
                        cwd=ROOT, capture_output=True, text=True)
     lines = (p.stdout + p.stderr).splitlines()
     output = shown(lines, p.returncode, full)

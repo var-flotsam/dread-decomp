@@ -1,5 +1,9 @@
-"""A subprocess with a time limit and a memory limit that ends its whole process tree: the compiles of a model's
-candidates (tools/match_batch.py) and of drafts (tools/drafts.py), whose text nobody has read yet.
+"""A subprocess with a time limit and a memory limit that ends its whole process tree, for the compiles of text that
+may not be the committed tree's (#1174, T6): a model's candidates (tools/match_batch.py), drafts (tools/drafts.py),
+a text tried by hand or by a lean batch's worker (tools/trymatch.py, tools/batch/lean/try.py), the permuter's
+variants (tools/permute.py), a unit put together from its sources and drafts (tools/unit_try.py) and the proof
+tool's compiles (tools/equiv_test.py: its sources, its mutants, the other optimisation levels and the IR).
+tools/check.py's build of the tree, which CI builds whole, is not routed through it.
 
 The clang driver runs the compiler proper as a child process (clang 9 does not compile in its own process), so
 killing the driver alone would leave the child running and holding the output pipes: the tree goes, by
@@ -47,6 +51,32 @@ Measured 2026-12-02 for COMPILE_TIMEOUT: 2,444 candidate compiles of the match r
 (scratch source written to object written, 8 at a time): median 0.12 s, 99th percentile 0.76 s, slowest 1.52 s;
 the six largest sources of src/ (340 to 450 KB, generated) compile in 1.1 to 2.6 s each, alone. 60 s is more than
 twenty times the slowest.
+
+Two time limits (#1174, T6; owner, 2026-12-10: "consider cutting COMPILE_TIMEOUT from 60 s to about 10 s"):
+- MODEL_COMPILE_TIMEOUT, 10 s, for a model's text that nobody has read yet: match_batch.py's candidates (the text a
+  request's answer makes of the file, compile_text()) and a lean batch worker's tries (try.py runs trymatch.py with
+  --model-output). The slowest of those 2,444 candidate compiles took 1.52 s, so 10 s is more than six times it,
+  and a model's text that takes longer is no text worth grading: a template or constexpr fan-out is the case the
+  limit is for. A first-draft candidate is compiled under it before tools/drafts.py ever sees it, so drafts.py
+  keeps the longer limit. The limit is a trade-off, not a bound: a model's text is compiled inside its whole unit
+  (the file with the answer put in), so a candidate in one of the large units on a loaded machine can pass 10 s
+  without being a runaway, and is then reported as not built (the reason says so); the value stays at 10 s, as the
+  measured candidates are far below it and a lost candidate costs a retry, not a verdict (#1251's review).
+- COMPILE_TIMEOUT, 60 s, for every other compile: a source of src/, a draft, a header or a variant the permuter
+  made of a person's text, and every compile of the proof tool. The six largest generated sources take up to 2.6 s
+  alone, and a machine that runs eight compiles at once and a batch beside them can make that several times longer;
+  a hand-written text past 10 s is far more likely a loaded machine than a runaway compile, and stopping it would
+  report a good text as not building.
+The memory limit, COMPILE_MEMORY, is the same for both: what a runaway compile takes does not depend on who wrote
+it. Each tool that compiles takes --compile-timeout and --compile-memory (tools/equiv_test.py: the defaults alone,
+since it is a proof tool and the defaults are part of what its verdicts were made under); a limit hit is reported
+as its own reason, never as an error line of the compiler (run_or_reason()).
+
+Under both limits a compile is exactly subprocess.run's (run() returns the same result), so routing a tool's
+compiles through here changes nothing for a text that compiles in time and in memory: only a compile that would
+have run past a limit (and, without one, hung a batch or taken the machine's memory) now stops, as a text that
+does not build. For the proof tool that can only take evidence away (a mutant that does not build is skipped and a
+source that does not build is not judged), never grant a verdict.
 """
 
 from __future__ import annotations
@@ -60,6 +90,8 @@ import subprocess
 import sys
 
 COMPILE_TIMEOUT = 60.0   # seconds; every tool that takes it has a --compile-timeout option
+# seconds, for a model's text nobody has read yet (match_batch.py's candidates, trymatch.py --model-output; docstring)
+MODEL_COMPILE_TIMEOUT = 10.0
 # MiB, per process; every tool that takes it has a --compile-memory option. Measured 2026-12-13 (docstring): the
 # largest legitimate compile commits 125 MiB on Windows; 4096 is 32 times that and covers the Linux address space.
 COMPILE_MEMORY = 4096
@@ -212,6 +244,41 @@ def reports_out_of_memory(err) -> bool:
         if OUT_OF_MEMORY.match(line) and not (i + 1 < len(lines) and _CARET_LINE.match(lines[i + 1])):
             return True
     return False
+
+
+_DIED = re.compile(r"due to signal|Cannot allocate memory|PLEASE submit a bug report|^Stack dump:|"
+                   r"unable to execute command|std::bad_alloc", re.M)
+
+
+def died_abnormally(r: subprocess.CompletedProcess) -> bool:
+    """Whether a failed run ended the way a stopped one can on POSIX under the memory limit: by a signal (a negative
+    code, or 128 + n as a shell reports it), or with an error output where the driver says its compiler crashed
+    or could not allocate. Such a failure shows nothing about the text compiled (#1251's review): a failed
+    allocation need not leave a line reports_out_of_memory() reads."""
+    if r.returncode == 0:
+        return False
+    if r.returncode < 0 or 128 < r.returncode < 160:
+        return True
+    err = r.stderr
+    if isinstance(err, bytes):
+        err = err.decode("utf-8", "replace")
+    return bool(err and _DIED.search(err))
+
+
+def run_or_reason(cmd: list[str], timeout: float | None, memory: int | None = None,
+                  **kw) -> tuple[subprocess.CompletedProcess | None, str | None]:
+    """run(), with a limit hit turned into the reason recorded for it: (the result, None), or (None, the reason)
+    when the compile ran past its time limit (timed_out_text()), past its memory limit (memory_text()) or could not
+    be put under it (setup_failed_text()). A tool that compiles reports the reason as its own, not as a compiler
+    error, and treats the text as not building."""
+    try:
+        return run(cmd, timeout, memory, **kw), None
+    except subprocess.TimeoutExpired:
+        return None, timed_out_text(timeout)
+    except MemoryLimitExceeded:
+        return None, memory_text(memory)
+    except LimitSetupFailed as e:
+        return None, setup_failed_text(e)
 
 
 def timed_out_text(timeout: float) -> str:

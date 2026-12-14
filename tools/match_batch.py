@@ -56,9 +56,11 @@ submit lock and the budget check are name_batch's own (build/name_batch/ledger.c
 pass that pool's cap (--cap; clean 80, near 80, first-draft 150; name_batch.KIND_CAPS, checked under the lock
 whichever tool submits). The key comes only from DREAD_NAMES_API_KEY (tools/name_batch.py, make_client).
 `build` leaves out what earlier runs of the pool asked, but for a request that got no answer (errored, expired,
-cancelled, or cut off at max_tokens): that one is asked again. Every compile of a candidate has a time limit
-(--compile-timeout, tools/dread/limited.py) past which its process tree is killed and the text does not build, and
-a memory limit (--compile-memory) past which it does not build either, each recorded as its own reason. A
+cancelled, or cut off at max_tokens): that one is asked again. Every compile has a time limit past which its
+process tree is killed and the text does not build (tools/dread/limited.py): --model-compile-timeout (default 10 s)
+for a text made with a model's answer, which nobody has read yet (compile_text(model=True)), --compile-timeout
+(default 60 s) for the tree's own files; and a memory limit (--compile-memory) past which it does not build either,
+each recorded as its own reason. A
 second harvest of a first-draft run files nothing twice: every write of a match or a draft is recorded in the
 run's written.jsonl (a line before it and one after), a function the ledger says was written and whose file still
 defines it is reported from the ledger and not judged again, a definition in src/ no ledger line explains is
@@ -801,14 +803,16 @@ def init(version: str) -> None:
     _state["status"] = {int(r["address"], 16): r["status"] for r in rows.values()}
 
 
-def compile_source(src: Path, source: str, obj: Path, keep: bool = False) -> list[dict] | str:
+def compile_source(src: Path, source: str, obj: Path, keep: bool = False, model: bool = False) -> list[dict] | str:
     """Every mapped function `src` defines, as it compiles now: [{address, name, difference, similarity,
     differing, digest}] (and with `keep` the diff result and code, for an excerpt); the first error line when it
-    does not build. `source` is the repository path the text belongs to (a scratch copy keeps its file's)."""
+    does not build. `source` is the repository path the text belongs to (a scratch copy keeps its file's). With
+    `model` the text is made with a model's answer: the shorter time limit (limited.MODEL_COMPILE_TIMEOUT)."""
     import drafts
     asmdiff, check = _state["asmdiff"], _state["check"]
     obj.parent.mkdir(parents=True, exist_ok=True)
-    timeout = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
+    timeout = (_state.get("model_compile_timeout", limited.MODEL_COMPILE_TIMEOUT) if model
+               else _state.get("compile_timeout", limited.COMPILE_TIMEOUT))
     memory = _state.get("compile_memory", limited.COMPILE_MEMORY)
     try:
         r = limited.run(_state["buildcfg"].cxx_command(src, obj), timeout, memory, text=True)
@@ -955,13 +959,14 @@ def scratch(run: str, *parts: str) -> Path:
     return nb.run_dir(run) / "work" / Path(*parts)
 
 
-def compile_text(text: str, path: str, where: Path, keep: bool = False) -> list[dict] | str:
-    """Compile `text` as a scratch copy of the repository file `path` (its relative includes rewritten)."""
+def compile_text(text: str, path: str, where: Path, keep: bool = False, model: bool = False) -> list[dict] | str:
+    """Compile `text` as a scratch copy of the repository file `path` (its relative includes rewritten); `model`:
+    the text is made with a model's answer (compile_source())."""
     import drafts
     where.mkdir(parents=True, exist_ok=True)
     src = where / Path(path).name
     src.write_text(drafts.rehome(text, (ROOT / path).parent, where), encoding="utf-8", newline="\n")
-    return compile_source(src, path, where / (Path(path).stem + ".o"), keep)
+    return compile_source(src, path, where / (Path(path).stem + ".o"), keep, model)
 
 
 # ---------------------------------------------------------------------------------------------------- pools
@@ -1838,7 +1843,8 @@ def judge_first(run: str, m: dict, index: int, cand: dict, known: str, bases: di
     address = int(m["address"], 16)
     errors = []
     for path, text in first_texts(m, code):
-        got = compile_text(text, path, scratch(run, "cand", m["custom_id"], str(index), Path(path).stem))
+        got = compile_text(text, path, scratch(run, "cand", m["custom_id"], str(index), Path(path).stem),
+                           model=True)
         if isinstance(got, str):
             errors.append(got)
             continue
@@ -2276,7 +2282,7 @@ def write_first_match(run: str, m: dict, best: dict, ledger: WriteLedger | None 
             if isinstance(found, str):
                 return ""
             base = {f["address"]: f["digest"] for f in found}
-        got = compile_text(text, path, scratch(run, "write", m["custom_id"]))
+        got = compile_text(text, path, scratch(run, "write", m["custom_id"]), model=True)
         if isinstance(got, str):
             return ""
         mine = next((f for f in got if f["address"] == address), None)
@@ -2527,7 +2533,7 @@ def judge(run: str, m: dict, index: int, cand: dict, base_text: str, base: list[
     if new_text is None:
         row["why"] = why
         return row
-    got = compile_text(new_text, m["path"], scratch(run, "cand", m["custom_id"], str(index)))
+    got = compile_text(new_text, m["path"], scratch(run, "cand", m["custom_id"], str(index)), model=True)
     if isinstance(got, str):
         row["why"] = f"does not build: {got}"
         return row
@@ -2668,8 +2674,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--version", default="2.1.0", help="the dump's version (build, harvest, apply)")
     ap.add_argument("--compile-timeout", type=float, default=limited.COMPILE_TIMEOUT,
-                    help="seconds one compile may take before its process tree is killed and the text counts as "
-                         f"not building (default {limited.COMPILE_TIMEOUT:g}; tools/dread/limited.py)")
+                    help="seconds one compile of the tree's own files may take before its process tree is killed "
+                         f"and the text counts as not building (default {limited.COMPILE_TIMEOUT:g}; "
+                         "tools/dread/limited.py)")
+    ap.add_argument("--model-compile-timeout", type=float, default=limited.MODEL_COMPILE_TIMEOUT,
+                    help="the same for a text made with a model's answer "
+                         f"(default {limited.MODEL_COMPILE_TIMEOUT:g}; tools/dread/limited.py)")
     ap.add_argument("--compile-memory", type=int, default=limited.COMPILE_MEMORY, metavar="MIB",
                     help="MiB each process of one compile may take before the text counts as not building "
                          f"(default {limited.COMPILE_MEMORY}; 0: no limit; tools/dread/limited.py)")
@@ -2729,6 +2739,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("cost", help="the match runs in the ledger")
     args = ap.parse_args(argv)
     _state["compile_timeout"] = args.compile_timeout
+    _state["model_compile_timeout"] = args.model_compile_timeout
     _state["compile_memory"] = args.compile_memory
     return {"build": cmd_build, "submit": cmd_submit, "status": nb.cmd_status, "fetch": cmd_fetch,
             "harvest": cmd_harvest, "apply": cmd_apply, "cost": cmd_cost}[args.cmd](args)

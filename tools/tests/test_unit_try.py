@@ -1,7 +1,11 @@
 """tools/unit_try.py: the text side (top-level items of a module, definitions turned into declarations, the owner
-of a static, the order of a made-up unit's functions and statics, which sources a unit takes). No compiler and no
-game data."""
+of a static, the order of a made-up unit's functions and statics, which sources a unit takes) and the limits on its
+compiles, with a stand-in for tools/dread/limited.py's run. No compiler and no game data."""
+import contextlib
+import io
+import subprocess
 import unittest
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 import unit_try as ut
@@ -172,6 +176,61 @@ class Sources(unittest.TestCase):
         self.assertTrue(ut.keeps_whole([0x100, 0x150, 0x900, None], 0x100, 0x200))
         self.assertFalse(ut.keeps_whole([0x100, 0x900, 0x950], 0x100, 0x200))
         self.assertFalse(ut.keeps_whole([None], 0x100, 0x200))
+
+
+
+class Limits(unittest.TestCase):
+    """#1174, T6: every compile goes through tools/dread/limited.py under --compile-timeout and --compile-memory; a
+    source a limit stopped is a build failure that names the limit, another draft is left out naming it."""
+
+    def setUp(self):
+        self.saved = list(ut.LIMITS)
+        self.addCleanup(lambda: ut.LIMITS.__setitem__(slice(None), self.saved))
+        self.seen = []
+
+    def outcome(self, result):
+        def run(cmd, timeout, memory=None, **kw):
+            self.seen.append((timeout, memory))
+            if isinstance(result, Exception):
+                raise result
+            return result
+        with mock.patch.object(ut.limited, "run", run):
+            return ut.compile_error(["clang"])
+
+    def test_the_limits_reach_the_compile_and_a_limit_hit_is_its_own_reason(self):
+        self.assertEqual(ut.LIMITS, [60.0, 4096])
+        ut.LIMITS[:] = [7.0, 300]
+        self.assertEqual(self.outcome(subprocess.CompletedProcess([], 0, "", "")), (None, None))
+        self.assertEqual(self.outcome(subprocess.CompletedProcess([], 1, "", "a.cpp:1: error: x\n")),
+                         (None, "a.cpp:1: error: x\n"))
+        self.assertEqual(self.outcome(subprocess.TimeoutExpired(["clang"], 7.0)),
+                         ("did not compile in 7 s (killed)", None))
+        self.assertEqual(self.outcome(ut.limited.MemoryLimitExceeded(["clang"], 300)),
+                         ("exceeded the memory limit (300 MiB)", None))
+        self.assertEqual(self.seen, [(7.0, 300)] * 4)
+
+    def test_a_stopped_source_fails_the_build_and_a_stopped_draft_is_left_out_with_the_reason(self):
+        jobs = [(ut.ROOT / "src" / "a.cpp", "src"), (ut.ROOT / "drafts" / "b.cpp", "draft"),
+                (ut.ROOT / "drafts" / "c.cpp", "draft")]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            built = ut.sort_outcomes([(None, None), ("exceeded the memory limit (4096 MiB)", None),
+                                      (None, "c.cpp:1: error: x\n")], jobs)
+        self.assertEqual(built, [True, False, False])
+        self.assertEqual(out.getvalue(), "  left out: drafts/b.cpp (exceeded the memory limit (4096 MiB))\n"
+                                         "  left out: drafts/c.cpp (does not compile)\n")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            built = ut.sort_outcomes([("did not compile in 60 s (killed)", None), (None, None), (None, None)], jobs)
+        self.assertIsNone(built)
+        self.assertEqual(out.getvalue(), "BUILD FAILED src/a.cpp: did not compile in 60 s (killed)\n")
+
+        def slow(cmd, timeout, memory=None, **kw):
+            raise subprocess.TimeoutExpired(cmd, timeout)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), mock.patch.object(ut.limited, "run", slow):
+            self.assertFalse(ut.run(["clang"], "the link"))
+        self.assertEqual(out.getvalue(), "BUILD FAILED the link: did not compile in 60 s (killed)\n")
 
 
 if __name__ == "__main__":

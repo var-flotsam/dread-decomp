@@ -21,17 +21,21 @@ from registers (asmdiff.structure): the share of opcodes in the same order, the 
 stack slots each body uses. A low score with a high opcode share is a few extra or missing instructions,
 not a different function; a slot count that differs is a spill or a local held in memory on one side.
 
+Every compile has a time limit and a memory limit (tools/dread/limited.py; --compile-timeout, --compile-memory),
+past which its process tree is stopped: a `LIMIT` line says which, and the run ends as a build failure. The time
+limit is limited.COMPILE_TIMEOUT for a person's text and limited.MODEL_COMPILE_TIMEOUT with --model-output, which
+tools/batch/lean/try.py passes for a worker's text. The strict-aliasing probe compiles under the same limits.
+
 Usage:
   python tools/trymatch.py --version 2.1.0 src/flag_id/fn_7100227448.cpp
   python tools/trymatch.py --version 2.1.0 scratch.cpp -v              # side-by-side diff
   python tools/trymatch.py --version 2.1.0 scratch.cpp -- -fno-inline  # extra compiler flags
-Exit status: 0 when every mapped function matches, 1 otherwise (2 on a build failure).
+Exit status: 0 when every mapped function matches, 1 otherwise (2 on a build failure, a limit hit included).
 """
 
 from __future__ import annotations
 
 import argparse
-import subprocess
 import sys
 from pathlib import Path
 
@@ -39,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
 import buildcfg  # noqa: E402
 import check  # noqa: E402
+from dread import limited  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -52,13 +57,26 @@ def main() -> int:
     ap.add_argument("--obj-dir", type=Path, help="where the object goes (default build/trymatch/<version>/)")
     ap.add_argument("--no-alias-probe", action="store_true",
                     help="skip the second build with strict aliasing for functions that do not match")
+    ap.add_argument("--model-output", action="store_true",
+                    help="the text is a model's, not yet read: the shorter time limit "
+                         f"(default {limited.MODEL_COMPILE_TIMEOUT:g} s; tools/dread/limited.py)")
+    ap.add_argument("--compile-timeout", type=float, metavar="SECONDS",
+                    help="seconds one compile may take before its process tree is killed (default "
+                         f"{limited.COMPILE_TIMEOUT:g}, {limited.MODEL_COMPILE_TIMEOUT:g} with --model-output)")
+    ap.add_argument("--compile-memory", type=int, default=limited.COMPILE_MEMORY, metavar="MIB",
+                    help="MiB each process of one compile may take "
+                         f"(default {limited.COMPILE_MEMORY}; 0: no limit; tools/dread/limited.py)")
     ap.add_argument("flags", nargs="*", help="extra compiler flags (after --)")
     args = ap.parse_args()
+    limits = compile_limits(args)
 
     src = args.source.resolve()
     obj = (args.obj_dir or ROOT / "build" / "trymatch" / args.version) / (src.stem + ".o")
     obj.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(buildcfg.cxx_command(src, obj, args.flags), capture_output=True, text=True)
+    r, why = limited.run_or_reason(buildcfg.cxx_command(src, obj, args.flags), *limits, text=True)
+    if why:
+        print(f"LIMIT  {why}")
+        return 2
     if r.returncode != 0:
         print(r.stderr, end="")
         return 2
@@ -93,7 +111,7 @@ def main() -> int:
                     sym = check.strip_params(full_names.get(m.symbol, m.symbol))
                     print(f"  RELOC  {asmdiff.format_mismatch(m, sym)}")
     if not args.no_alias_probe:
-        alias_probe(src, obj, args.flags, results, original, by_name, source, names)
+        alias_probe(src, obj, args.flags, results, original, by_name, source, names, limits)
     unmapped = len(funcs) - len(results)
     matched = sum(r.matching for r in results) - mismatched
     print(f"{matched}/{len(results)} functions match" + (f" ({unmapped} not mapped to an address)" if unmapped else "")
@@ -101,7 +119,17 @@ def main() -> int:
     return 0 if results and matched == len(results) else 1
 
 
-def alias_probe(src: Path, obj: Path, flags: list[str], results, original, by_name, source, names) -> None:
+def compile_limits(args) -> tuple[float, int]:
+    """(time limit, memory limit) of every compile of this run: --compile-timeout, else the model's or a person's
+    default (--model-output); --compile-memory."""
+    timeout = args.compile_timeout
+    if timeout is None:
+        timeout = limited.MODEL_COMPILE_TIMEOUT if args.model_output else limited.COMPILE_TIMEOUT
+    return timeout, args.compile_memory
+
+
+def alias_probe(src: Path, obj: Path, flags: list[str], results, original, by_name, source, names,
+                limits: tuple[float, int] = (limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY)) -> None:
     """Build again with -fstrict-aliasing and say which non-matching functions get closer.
 
     The game was built without type-based alias analysis (buildcfg.CODEGEN). A large gain here means the
@@ -114,8 +142,12 @@ def alias_probe(src: Path, obj: Path, flags: list[str], results, original, by_na
     if not misses or "-fstrict-aliasing" in cmd:
         return
     probe = obj.with_name(obj.stem + ".alias.o")
-    if subprocess.run(buildcfg.cxx_command(src, probe, [*flags, "-fstrict-aliasing"]),
-                      capture_output=True, text=True).returncode != 0:
+    r, why = limited.run_or_reason(buildcfg.cxx_command(src, probe, [*flags, "-fstrict-aliasing"]), *limits,
+                                   text=True)
+    if why:
+        print(f"  ALIAS  not tried: {why}")
+        return
+    if r.returncode != 0:
         return
     again, _, _, _ = check.diff_with_targets(asmdiff.read_object(probe), original, by_name, source=source)
     for res in again:
