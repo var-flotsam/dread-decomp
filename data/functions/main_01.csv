@@ -4256,7 +4256,7 @@ address,size,name,name_source,subsystem,status
 0x71001e9ffc,152,fn_71001e9ffc,unknown,unknown,O
 0x71001ea094,4,fn_71001ea094,unknown,unknown,O
 0x71001ea098,84,fn_71001ea098,unknown,unknown,U
-0x71001ea0ec,252,fn_71001ea0ec,unknown,unknown,M
+0x71001ea0ec,252,fn_71001ea0ec,unknown,unknown,U
 0x71001ea1e8,424,fn_71001ea1e8,unknown,unknown,U
 0x71001ea390,4,operator.delete,symbol,unknown,O
 0x71001ea394,4,operator.delete,symbol,unknown,O

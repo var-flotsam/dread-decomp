@@ -374,6 +374,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71001e8670,436,drafts/game/UnkTU267/fn_71001e8670.cpp,registers or order,84.4,17,fd-r3b,first draft: First write: self is a view with the render target at 0xa0; two 0x18-byte blocks at 0xb0/0xc8 copied member by member; a
 0x71001e8ad4,872,drafts/game/UnkTU267/fn_71001e8ad4.cpp,control flow,29.3,153,lean-r2kg,switch case compare order (0x2000 before 0x800) and block layout of the three inlined CRntVector PushBacks
 0x71001ea098,84,drafts/game/UnkTU268/fn_71001ea098.cpp,operations,23.8,15,lean7,search loop carries a found flag; ours exits via compare
+0x71001ea0ec,252,drafts/game/UnkTU268/fn_71001ea0ec.cpp,operations,25.0,47,lean7,search loop exit order and 64-bit count index; ALIAS line 25.0 -> 39.7 with strict aliasing; no local found
 0x71001ea1e8,424,drafts/game/UnkTU268/fn_71001ea1e8.cpp,control flow,14.2,91,lean-r2kg,outer loop: original tests obj and binding count per element (ccmp); ours hoists the count==0 exit out of the
 0x71001eb0c0,1524,drafts/game/UnkTU270/fn_71001eb0c0.cpp,operations,16.9,316,lean-r2ki,ALIAS: 6.3% -> 16.9% without strict aliasing (unit 270 not in data/unit_flags.csv): the original keeps the dea
 0x71001eba14,288,drafts/game/UnkTU270/fn_71001eba14.cpp,control flow,4.2,64,lean-b1,guard order: original loads the disabled flag before the range checks; with a separate return for an empty slo
