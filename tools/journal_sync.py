@@ -37,6 +37,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import changed_paths  # noqa: E402  (unquoted file lists)
+
 JOURNAL = ROOT / "docs" / "JOURNAL.md"
 REPO = "var-flotsam/dread-decomp"
 MARKER = re.compile(r"<!-- journal_sync: through ([0-9a-f]{40}) -->")
@@ -62,8 +65,9 @@ def merges_after(last: str, ref: str) -> list[tuple[str, int, str]]:
 
 
 def touched_journal(merge: str) -> bool:
-    """Whether the merged pull request changed docs/JOURNAL.md (it then wrote its own entry)."""
-    return "docs/JOURNAL.md" in git("diff", "--name-only", f"{merge}^1", merge).split()
+    """Whether the merged pull request changed docs/JOURNAL.md (it then wrote its own entry). The paths come
+    unquoted and whole (tools/changed_paths.py): split at spaces, a file named `x docs/JOURNAL.md` counted too."""
+    return "docs/JOURNAL.md" in changed_paths.changed(ROOT, f"{merge}^1..{merge}")
 
 
 def token() -> str | None:

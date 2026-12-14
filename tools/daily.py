@@ -49,6 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dread import cost_line  # noqa: E402
 from dread.cost_line import KINDS  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted file lists)
 
 ROOT = Path(__file__).resolve().parent.parent
 QUALITY = re.compile(r"(?:matching and clean in form|byte-matching and readable) \*\*([0-9.]+)%\*\* "
@@ -94,7 +95,7 @@ def drafts_count(text: str) -> int:
 
 def row_at(ref: str, day: str) -> dict:
     rows = []
-    for name in git("ls-tree", "--name-only", ref, "data/functions/").split():
+    for name in changed_paths.own_files(ROOT, ref, "data/functions"):   # unquoted: a non-ASCII name as itself
         if name.endswith(".csv"):
             rows.extend(csv.DictReader(io.StringIO(show(ref, name))))
     pct, n = finished_from_handoff(show(ref, "docs/HANDOFF.md"))
