@@ -1525,16 +1525,14 @@ class Machine:
             sel.append((k, 32 if narrow or (f is not None and (k < 9 or 100 <= k < 108) and k not in f.wide) else 64))
         # The registers the callee may read beyond those selected (BOUND_ONLY): its facts' upper bound outside their
         # estimate, every other argument register for a callee without facts. Not compared: a difference there makes
-        # the input decide nothing, and the function inconclusive (compare, port_lift's check). The function's own
-        # recursion included (#1170, 2026-12-14): a register its facts' bound names that our IR gives it no parameter
-        # in is not compared (SELF_ARGS), and is bound-only, so a difference there is no pass either.
+        # the input decide nothing, and the function inconclusive (compare, port_lift's check).
         chosen = {k for k, _ in sel}
         if self.bound_only is None:
             self.bound_only = {}
         self.bound_only[len(getattr(self, "events", ()))] = tuple(   # (the call's event, recorded next)
             k for k in list(range(9)) + list(range(100, 108))
             if k not in chosen and self.state.get(k, "junk") != "junk" and k != self.target_reg
-            and (f is None or k in getattr(f, "bound", f.args)))
+            and (params is None or k in params) and (f is None or k in getattr(f, "bound", f.args)))
         # Arguments beyond the eight registers: the callee's stack slots at [sp + 8i] (key 200 + i),
         # 32 bits each (a 32-bit argument leaves the upper half of its slot unspecified).
         sp = self.reg(SP, 8)
