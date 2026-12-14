@@ -534,7 +534,7 @@ proved it (below), and a digest of the original's code for the function.
 
 **Two provers** (owner, 2026-12-13: #1233 folded in "as prover 2"). A row's `argument` says which one proved it, and
 every reader runs that one alone: the forms the first prover used (`value`, `bit`, `flags`, `contradiction`, and
-`loop` when it summed up a loop, joined by `+`), or `ranges` for the second. The two are independent; re-running only the recorded one keeps each reader's
+`loop` when it summed up a loop, `spill` when it kept the frame across a call, joined by `+`), or `ranges` for the second. The two are independent; re-running only the recorded one keeps each reader's
 work to one proof per row and its answer the one `add` saw. If the recorded prover stops proving a row the other
 proves, `add` it again (a new row, so the verdicts resting on it are judged again).
 
@@ -551,7 +551,12 @@ tries once more with each loop summed up: a path that reaches a loop's header fr
 one step that gives everything the loop may write a new unknown (and forgets memory if the loop stores, calls or
 has a barrier), so a fact from before the loop that the loop leaves alone still holds after it; such a proof's
 argument names `loop`, and a proof without a loop is what it was. A loop that a block the entry does not reach
-(a landing pad) jumps into is not summed up: it may be entered there with any state. Nothing is trusted: every
+(a landing pad) jumps into is not summed up: it may be entered there with any state. Where that refuses too and
+the function's frame never escapes (no value made from `sp` is ever passed to a call or stored), it tries once more
+with loops summed up and the frame's stores kept across calls: a slot at or above `sp` at the call still holds what
+was stored there, so a value spilled before a call and loaded back after it is the value it was; such a proof's
+argument names `spill` when a kept store decided a path, and a refusal gives every pass's reason. Nothing is
+trusted: every
 reader proves each row again on the original's code (`equiv_test.unflippable_exemption`), and a row whose digest
 is not that code's, whose proof fails, or whose argument is not the proof's counts for nothing. Instructions that
 only the proved outcomes lead to need not run either; an instruction no path from the entry reaches (a landing pad)
