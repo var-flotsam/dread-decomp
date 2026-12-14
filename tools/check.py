@@ -1280,6 +1280,10 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
                 if +found != named and all(n <= named.get(c, 0) for c, n in found.items()) and +found:
                     reasons[key] = reloc_ceiling.with_classes(reason, found)
         if ceiling != committed or reasons != {k: r for k, (_n, r) in rows.items() if r}:
+            # each row --update changes, so a run whose committed file then differs says which (addresses only)
+            for key in sorted(set(ceiling) | set(committed), key=reloc_ceiling._order):
+                if ceiling.get(key, 0) != committed.get(key, 0):
+                    print(f"CEILING  {key[0]}  {key[1]} {committed.get(key, 0)} -> {ceiling.get(key, 0)}")
             reloc_ceiling.write(ceiling, reasons=reasons)
     elif args.update:
         print("unchecked relocations: a source failed to compile, so data/reloc_ceiling.csv is left as it was")
