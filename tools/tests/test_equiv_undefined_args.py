@@ -101,6 +101,25 @@ class UndefinedBytesInACallsStackObject(unittest.TestCase):
         self.assertEqual(bound_only({0, 8}), [True])
         self.assertEqual(bound_only({0}), [False])
 
+    def test_a_recursion_s_register_outside_our_parameters_is_bound_only(self):
+        # (#1170: a call to the function itself compares only the parameters our IR gives it, SELF_ARGS; a register its
+        # facts' bound names beyond them, x8 here, was compared by nothing. It is bound-only now: a difference there
+        # makes the input decide nothing, never a pass)
+        own = pcode_emu.BASE + cal.CALLEE
+        facts = types.SimpleNamespace(args=frozenset({0, 8}), bound=frozenset({0, 8}), wide=frozenset({0, 8}),
+                                      stack_slots=0, fwd=frozenset())
+        saved = dict(equiv_test.PARAMS)
+        equiv_test.PARAMS[own] = frozenset({("x", 0)})
+        try:
+            m = cal.machine(cal._code(FROM_SAVE), 0, {})
+            m.facts = lambda target: facts
+            with equiv_test.strict(own=own):
+                m.run(pcode_emu.BASE)
+        finally:
+            equiv_test.PARAMS.clear()
+            equiv_test.PARAMS.update(saved)
+        self.assertEqual([8 in regs for regs in m.bound_only.values()], [True])
+
     def test_a_callee_without_facts_may_read_the_x8_only_one_build_set(self):
         self.assertIn(pcode_emu.BOUND_ONLY, self.compare(FROM_SAVE, FROM_REGISTER, known=False))
 

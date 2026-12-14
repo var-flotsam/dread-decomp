@@ -409,6 +409,11 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            the detail of a standing verdict gives are unchanged (the helper phase's counts are in --json only, and
 #            in the detail of the verdict it refuses). Every `behaves` row whose file has a helper the body names or
 #            runs was judged again under this change before it merged; the rows that fell were recorded.)
+#            (Not raised, 2026-12-14, #1170: a call to the function itself (its recursion) still compares only the
+#            argument registers our IR gives it (SELF_ARGS), and a register its ABI facts' bound names beyond them is
+#            now bound-only (pcode_emu.Machine.call), as at any other call: a difference there makes the input
+#            decide nothing (`inconclusive`), where before nothing compared it. It can only take a pass away, and
+#            only from a function that calls itself; those rows were judged again before it merged.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
