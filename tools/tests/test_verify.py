@@ -85,8 +85,7 @@ class Main(unittest.TestCase):
                   mock.patch.object(verify, "run", self.fake_run),
                   mock.patch.object(verify.policy_check, "tracked", lambda base: ["a.txt"]),
                   mock.patch.object(verify.policy_check, "problems", lambda f: self.problems.get(f, [])),
-                  mock.patch.object(verify, "subprocess", types.SimpleNamespace(
-                      run=lambda *a, **k: types.SimpleNamespace(stdout="b.txt\n")))):
+                  mock.patch.object(verify.changed_paths, "untracked", lambda cwd: ["b.txt"])):
             p.start()
             self.addCleanup(p.stop)
 

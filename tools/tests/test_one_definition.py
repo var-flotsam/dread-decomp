@@ -434,17 +434,20 @@ class Known(unittest.TestCase):
         self.assertEqual(od.ratchet(old, head), [])
 
     def test_known_at(self):
-        with mock.patch.object(od, "_git") as git:
-            git.return_value = subprocess.CompletedProcess([], 0, "", "")
+        # The list is looked for with changed_paths.files (unquoted names) and read with `git show`.
+        with mock.patch.object(od.changed_paths, "files") as files, mock.patch.object(od, "_git") as git:
+            files.return_value = []
             self.assertIsNone(od.known_at("abc"))  # the revision has no such file
-            git.side_effect = [subprocess.CompletedProcess([], 0, od.KNOWN_REL + "\n", ""),
-                               subprocess.CompletedProcess([], 0, "kind,name,count,reason\n", "")]
+            git.assert_not_called()
+            files.return_value = [od.KNOWN_REL]
+            git.side_effect = [subprocess.CompletedProcess([], 0, "kind,name,count,reason\n", "")]
             self.assertEqual(od.known_at("abc"), "kind,name,count,reason\n")
-            git.side_effect = [subprocess.CompletedProcess([], 128, "", "fatal: not a tree object")]
+            self.assertEqual(files.call_args.args[1:], ("abc", (od.KNOWN_REL,)))
+            files.side_effect = RuntimeError("git ls-tree failed: fatal: not a tree object")
             with self.assertRaises(SystemExit):
                 od.known_at("abc")
-            git.side_effect = [subprocess.CompletedProcess([], 0, od.KNOWN_REL + "\n", ""),
-                               subprocess.CompletedProcess([], 128, "", "fatal: bad object")]
+            files.side_effect = None
+            git.side_effect = [subprocess.CompletedProcess([], 128, "", "fatal: bad object")]
             with self.assertRaises(SystemExit):
                 od.known_at("abc")
 

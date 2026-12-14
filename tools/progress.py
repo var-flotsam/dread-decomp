@@ -116,6 +116,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dread import documented_unknowns, functions  # noqa: E402
+import changed_paths  # noqa: E402  (unquoted_lines: a non-ASCII name in git's text output read as itself)
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUSES = ["O", "m", "M", "W", "U"]
@@ -773,8 +774,10 @@ REPO = ROOT  # where git runs (ROOT may stand for a made-up tree in tests; the h
 
 def _git(*args: str, root: Path = REPO) -> tuple[int, str]:
     import subprocess
+    # core.quotePath=true, git's default, whatever the checkout's configuration says: a listed name is then ASCII,
+    # which the locale's decoding cannot garble, and changed_paths.unquoted_lines reads it back.
     try:
-        r = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+        r = subprocess.run(["git", "-c", "core.quotePath=true", *args], cwd=root, capture_output=True, text=True)
     except OSError as e:
         return 1, str(e)
     return r.returncode, r.stdout.strip()
@@ -806,7 +809,7 @@ def generator_state(row: dict, git=None) -> tuple[str, str]:
     code, out = git("diff", "--no-renames", "--name-only", commit, "HEAD", "--", *paths)
     if code != 0:
         return "unchecked", f"git could not compare {commit} with HEAD"
-    changed = out.split()
+    changed = changed_paths.unquoted_lines(out)   # quoted (a non-ASCII name), or with a space: still one path
     if changed:
         return "changed", f"{', '.join(changed)} changed since {commit}"
     return "current", ""
@@ -841,7 +844,7 @@ def cause_changed(row: dict, git=None, target: str = "HEAD") -> list[str]:
     code, out = git("--literal-pathspecs", "diff", "--no-renames", "--name-only", commit, target, "--", *paths)
     if code != 0:
         return []
-    return [p for p in out.splitlines() if p.strip()]
+    return changed_paths.unquoted_lines(out)   # git's quoted form of a non-ASCII name, back to the name
 
 
 def failures(row: dict) -> int | None:
