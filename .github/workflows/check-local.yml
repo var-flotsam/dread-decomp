@@ -577,7 +577,9 @@ jobs:
       # The judgment cache (tools/equiv_audit.py, "the judgment cache"): build\equiv-cache\judgments.json stays on the
       # runner (checkout with clean: false, under build/, never uploaded). The nightly part judges every one of its
       # claims anew (--refresh) and records them; a full pass by hand takes a claim's recorded judgment when its
-      # fingerprint is unchanged, unless rejudge_from_scratch is ticked. With the repository variables
+      # fingerprint is unchanged, unless rejudge_from_scratch is ticked. Only a run on main (GITHUB_REF) writes the
+      # store others read; a dispatch on another branch takes main's judgments and writes its own apart
+      # (build\equiv-cache\branches\, read by no run). With the repository variables
       # EQUIV_PARALLEL_GB and EQUIV_PARALLEL_JOBS (set them once the runner's numbers are measured: docs/maintaining.md,
       # "The nightly re-judge"), the claims of a small recorded peak memory are judged that many processes at once.
       - name: Judge the claims again (tools/equiv_audit.py run; nightly --rotate 7, by hand every claim)

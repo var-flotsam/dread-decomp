@@ -478,7 +478,8 @@ judgment instead of judging it again when nothing it was reached on changed: its
 fingerprint has two halves. The run's (`cache_context()`): every tracked file the workflow's `DECOMP_PATHS` and
 `EQUIV_TOOLS` match, except `src/`, `include/` and `data/equivalence.csv`, and of `data/functions/` only the address,
 size and name columns; a submodule by its commit; the original, the recon and Ghidra exports, the port's address map
-and the ABI facts' table; the Python version and the system. The function's (`row_fingerprint()`): its digest, its
+and the ABI facts' table; the Python version, the system, the installed Python packages and Ghidra's version. The
+function's (`row_fingerprint()`): its digest, its
 source with the headers it includes, its unit's IR, its committed row, `RULES`, the budget, its original bytes and
 their P-code, its snapshot, the ABI facts of the function and of what it branches to, and what names an address
 across the tree (the declarations' labels, the clones, the special members' copies with their statuses). A judgment
@@ -489,6 +490,30 @@ reached; a row judged otherwise loses its entry. A kept judgment is taken for 14
 or malformed store, or a checkout whose inputs cannot be read, takes nothing and judges every claim. To judge every
 claim by hand with nothing taken, tick `rejudge_from_scratch` with `rejudge`. The log says how many verdicts came
 from the cache (`verdicts taken from the cache`); pass 1's claim count is still the table's.
+
+*Who fills it.* Each kept judgment records the commit, ref and event of the run that wrote it. A run takes only
+judgments written by a scheduled or dispatched run on `main` (`refs/heads/main`). A run on any other branch (a
+dispatch of `rejudge` on a pull request's branch) may take main's judgments, but writes its own to a store of that
+branch's (`build\equiv-cache\branches\`), which no run reads, so judgments made under a branch's tools never reach
+main's runs or another branch's. This guards against mistakes, not against a branch's own code: anything run on the
+shared runner can write any file under `build\`. On your own machine, `--cache-local` uses a store of its own
+(`build/equiv-cache/local.json`) that any local run may take from.
+
+*A known limit: order.* Some facts `equiv_test.py` uses are computed lazily during a run and kept for the rest of it
+(the ABI facts' `_ret`, `_shape` and `_main` tables, filled as functions are judged), so what a function sees can
+depend on which functions were judged before it in the same process. A cached run skips rows, which changes that
+order. No verdict is known to depend on it, but nothing proves that none does. To check, judge the same head once
+from scratch and once with half the claims taken from the cache, and compare the final verdicts:
+
+```
+python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --cache-local --refresh --work build/rj-scratch
+python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --cache-local --cache-take 50 --work build/rj-cached
+python tools/equiv_audit.py same build/rj-scratch build/rj-cached
+```
+
+The first run judges everything and fills the local store; the second takes half the claims (the same half each
+time, by address) from it and judges the rest; `same` lists every claim whose verdict, proof or cross-check differs
+and exits 1 if any does. Run it again after a change to how `equiv_test.py` computes facts.
 
 **Judging several at once.** `equiv_test.py --cache` records, for each function it judges, the most memory its
 process held while that function was proved and judged and the seconds it took. With the repository variables

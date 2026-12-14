@@ -4801,32 +4801,41 @@ def read_cache(path: Path) -> dict[int, dict]:
     return out
 
 
-def cache_prepare(ctx: Context, targets) -> None:
-    """The original's side of each target's fingerprint (ORIGINAL_PARTS), before anything is judged: its bytes, the
-    P-code of its words (and the cache's global tables), its snapshot, and the ABI facts of the function and of its
-    branch_targets(), read from a copy of the facts' tables as loaded (never asked: asking computes, in an order);
-    and RESOLVER, every function's."""
-    import pickle
+def resolver_part() -> str:
+    """RESOLVER: what names an original address across src/ and include/, not from the function's own unit: the
+    declarations' address labels and comments, the clones' instantiations, and the recorded special members' copies
+    with their functions' statuses, which say what address a symbol of our object stands for (tools/check.py's diff
+    cache reads them alike)."""
     import check
-    import port_lift
     from dread import special_copies
+    return fingerprint([check.labels().digest(), clone_names(), special_copies.digest_rows()])
+
+
+def cache_prepare(ctx: Context, targets, pcode: Path | None = None, snapshots: Path | None = None,
+                  resolver=resolver_part) -> None:
+    """The original's side of each target's fingerprint (ORIGINAL_PARTS), before anything is judged: its bytes, the
+    P-code of its words (and the cache's global tables; `pcode`, default build/port/pcode_cache.pickle), its snapshot
+    (`snapshots`, default port_lift.SNAPSHOTS), and the ABI facts of the function and of its branch_targets(), read
+    from a copy of the facts' tables as loaded (never asked: asking computes, in an order); and RESOLVER, every
+    function's. A target whose bytes or P-code cannot be read gets a part cache_hit() refuses."""
+    import pickle
     global RESOLVER
-    # (read across src/ and include/, not from the function's own unit: the declarations' address labels and
-    # comments, the clones' instantiations, and the recorded special members' copies with their functions' statuses,
-    # which say what address a symbol of our object stands for: tools/check.py's diff cache reads them alike)
-    RESOLVER = fingerprint([check.labels().digest(), clone_names(), special_copies.digest_rows()])
+    if snapshots is None:
+        import port_lift
+        snapshots = port_lift.SNAPSHOTS
+    pcode = ROOT / "build" / "port" / "pcode_cache.pickle" if pcode is None else pcode
+    RESOLVER = resolver()
     af = ctx.af
     tables = {k: dict(getattr(af, k, None) or {}) for k in ("_facts", "_ret", "_saved_ret", "_shape", "_main")}
     db = None
-    path = ROOT / "build" / "port" / "pcode_cache.pickle"
-    if path.is_file():
+    if pcode.is_file():
         try:
-            with path.open("rb") as fh:
+            with pcode.open("rb") as fh:
                 db = pickle.load(fh)
         except Exception:   # (an unreadable cache is no input of a fingerprint: every target misses)
             db = None
-    ops = db.get("ops", {}) if isinstance(db, dict) else None
-    shared = fingerprint([db.get(k) for k in ("userops", "registers", "opcodes")]) if isinstance(db, dict) else ABSENT
+    ops = db.get("ops") if isinstance(db, dict) and isinstance(db.get("ops"), dict) else None
+    shared = fingerprint([db.get(k) for k in ("userops", "registers", "opcodes")]) if ops is not None else ABSENT
     for a in sorted(targets or ()):
         try:
             code = ctx.orig.function(a)
@@ -4837,7 +4846,7 @@ def cache_prepare(ctx: Context, targets) -> None:
         ORIGINAL_PARTS[a] = {
             "original": hashlib.sha256(code).hexdigest(),
             "pcode": ABSENT if ops is None else fingerprint([shared, [[w, ops.get(w, ABSENT)] for w in words]]),
-            "snapshot": sha256_file(port_lift.SNAPSHOTS / f"fn_{a:x}.snap"),
+            "snapshot": sha256_file(snapshots / f"fn_{a:x}.snap"),
             "facts": fingerprint([[x, [t.get(x, ABSENT) for t in tables.values()]]
                                   for x in [a] + branch_targets(code, a)])}
     del db, ops
@@ -4861,6 +4870,10 @@ def cache_hit(address: int, fp: str, digest_now: str) -> dict | None:
     """The verdict --cache holds for this function, marked "cached", if it was reached on this fingerprint and is a
     claim a judgment of today's code under today's rules could record (evidence_ok()), with no limit reached."""
     o = (CACHE or {}).get(address)
+    part = ORIGINAL_PARTS.get(address)
+    if not isinstance(part, dict) or ABSENT in (part.get("original", ABSENT), part.get("pcode", ABSENT)) \
+            or RESOLVER == ABSENT:   # (an original side that could not be read: no hit, whatever FILE says)
+        return None
     if o is None or o.get("fingerprint") != fp or o.get("digest") != digest_now or o.get("limit") \
             or o.get("prove_only") or o.get("verdict") not in (PROVED, TESTED, BEHAVES) or evidence_ok(o) is not None:
         return None
