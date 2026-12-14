@@ -75,7 +75,13 @@ details may quote values the emulator saw, goes to files under --work (build/, n
              a row still timed out that is not one of --sampled, that is while fewer than half of --sampled (or
              none) agree, or whose --times history holds a disagreement. --agreed-out lists the rows reproduced,
              which the check job records (tools/ci_records.py) so that the next run of the pull request, or of a
-             train that carries it, judges only the rest; `pr-rows` then counts its cap over the rows still to judge
+             train that carries it, judges only the rest; `pr-rows` then counts its cap over the rows still to
+             judge. With --cache, a claim whose fingerprint
+             is unchanged since its last successful judgment by a run on main takes that judgment (the judgment
+             cache's section; --refresh takes none; --cache-local: this machine's own store), and
+             with --parallel-gb the claims of a small recorded peak memory are judged first, --jobs processes at
+             once
+  same       whether two runs' final verdicts agree (their --work folders): the order check of docs/maintaining.md
 
 Usage:
   python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out R.txt --formats-out F.txt
@@ -87,16 +93,20 @@ Usage:
       --work build/equiv-ci --agreed-out A.txt
   python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
   python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
+  python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --parallel-gb 24 --jobs 4    # the same, faster
+  python tools/equiv_audit.py same build/rj-scratch build/rj-cached    # the order check
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import hashlib
 import json
 import math
 import os
+import platform
 import re
 import subprocess
 import sys
@@ -752,27 +762,10 @@ class Timing:
                             # passes a row over, never a pull request's check (the review of #1248, blocker 1)
 
 
-# Who writes the entries others may rely on (the review of #1248, blocker 1; the same rule as #1246's cache): a run
-# of the workflow on main, scheduled or dispatched. A pull request's check runs its own (possibly changed) proof
-# tool, so its times say nothing about main's; its entries are kept for their outcomes (a disagreement it saw is
-# never passed over) but never pass a row over. This guards against mistakes, not against a branch's own code: what
-# a branch runs on the shared runner can write any file it likes.
-MAIN_REF = "refs/heads/main"
-TRUSTED_EVENTS = ("schedule", "workflow_dispatch")
-
-
-def run_identity(env=None) -> dict:
-    """{"ref", "event"} of this run: in GitHub Actions its GITHUB_REF and GITHUB_EVENT_NAME; elsewhere no ref and
-    "local"."""
-    env = os.environ if env is None else env
-    if env.get("GITHUB_ACTIONS") == "true":
-        return {"ref": env.get("GITHUB_REF", ""), "event": env.get("GITHUB_EVENT_NAME", "")}
-    return {"ref": "", "event": "local"}
-
-
-def fills_main_store(ident: dict) -> bool:
-    """Whether a run of this identity is main's own: a scheduled or dispatched run on main."""
-    return ident.get("ref") == MAIN_REF and ident.get("event") in TRUSTED_EVENTS
+# Who writes the entries others may rely on (the review of #1248, blocker 1): the same rule as the judgment cache's,
+# one helper for both (trusted_writer(), "Provenance" below). A pull request's check runs its own (possibly changed)
+# proof tool, so its times say nothing about main's; its entries are kept for their outcomes (a disagreement it saw
+# is never passed over) but never pass a row over.
 
 
 def log_times(text: str) -> dict[int, float]:
@@ -877,10 +870,7 @@ def counts_against(t: Timing, ident: dict) -> bool:
     """Whether entry `t` may count against a row for the run `ident` (the coordinator's decision on #1248): written
     by main's own runs (fills_main_store()), or by an earlier run of the same pull request (the same number). Another
     pull request's entries never count, so one broken pull request cannot fail the others for TIMES_DAYS."""
-    if fills_main_store({"ref": t.ref, "event": t.event}):
-        return True
-    mine = pull_number(ident.get("ref", ""))
-    return mine is not None and pull_number(t.ref) == mine
+    return trusted_writer({"ref": t.ref, "event": t.event}, reader=ident)
 
 
 def doubted(entries: list[Timing], day: int, days: int = TIMES_DAYS, ident: dict | None = None) -> bool:
@@ -902,7 +892,7 @@ def pass_over(entries: list[Timing], limit: float, day: int, share: float = NEAR
         return None
     t = None
     for x in entries:   # (the latest of main's; among one day's, the later in the file)
-        if fills_main_store({"ref": x.ref, "event": x.event}) and 0 <= day - x.day <= days \
+        if trusted_writer({"ref": x.ref, "event": x.event}) and 0 <= day - x.day <= days \
                 and (t is None or x.day >= t.day):
             t = x
     if t is not None and t.outcome in AGREED and t.seconds is not None and t.seconds >= share * limit:
@@ -924,25 +914,65 @@ def pick_sample(order: list[int], changed: set[int], n: int, passed: set[int]) -
     return [a for a in order if a not in changed and a not in passed][:n]
 
 
-def rejudge(version: str, only: Path, work: Path, json_path: Path, budget: float, shard: tuple[int, int] | None,
-            python: str = sys.executable, limit: float | None = None) -> None:
-    """One dry equiv_test.py --rejudge process (waited for: one at a time); its output to a log under `work`.
-    `limit`: each function stopped after that many seconds (--max-seconds-per-function; no verdict for it)."""
-    work.mkdir(parents=True, exist_ok=True)
-    cmd = [python, str(ROOT / "tools" / "equiv_test.py"), "--version", version, "--rejudge", "--only", f"@{only}",
+def rejudge_command(version: str, only: Path, work: Path, json_path: Path, budget: float,
+                    shard: tuple[int, int] | None, python: str = sys.executable, limit: float | None = None,
+                    cache: Path | None = None) -> list[str]:
+    """The command line of one dry equiv_test.py --rejudge process."""
+    cmd =[python, str(ROOT / "tools" / "equiv_test.py"), "--version", version, "--rejudge", "--only", f"@{only}",
            "--work", str(work), "--json", str(json_path), "--budget", f"{budget:g}"]
     if limit:
         cmd += ["--max-seconds-per-function", f"{limit:g}"]
     if shard:
         cmd += ["--shard", f"{shard[0]}/{shard[1]}"]
-    log = json_path.with_suffix(".log")
+    if cache is not None:
+        cmd += ["--cache", str(cache)]
+    return cmd
+
+
+def rejudge_start(cmd: list[str], work: Path, json_path: Path) -> subprocess.Popen:
+    """Start one equiv_test.py process, its output to a log beside its --json (an earlier run's verdicts removed)."""
+    work.mkdir(parents=True, exist_ok=True)
+    json_path.parent.mkdir(parents=True, exist_ok=True)
     for old in (json_path, json_path.with_suffix(".jsonl")):   # (an earlier run's verdicts are not this one's)
         old.unlink(missing_ok=True)
-    with log.open("w", encoding="utf-8") as fh:
-        rc = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT).returncode
+    with json_path.with_suffix(".log").open("w", encoding="utf-8") as fh:
+        return subprocess.Popen(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
+
+
+def rejudge_ended(rc: int, json_path: Path) -> None:
     # (1 is equiv_test.py's own word for a fail or a contradiction among its verdicts, which compare() reads)
     if rc not in (0, 1):
-        print(f"  equiv_test.py exited {rc}; its output is in {log}", flush=True)
+        print(f"  equiv_test.py exited {rc}; its output is in {json_path.with_suffix('.log')}", flush=True)
+
+
+def rejudge(version: str, only: Path, work: Path, json_path: Path, budget: float, shard: tuple[int, int] | None,
+            python: str = sys.executable, limit: float | None = None, cache: Path | None = None) -> None:
+    """One dry equiv_test.py --rejudge process (waited for: one at a time); its output to a log under `work`.
+    `limit`: each function stopped after that many seconds (--max-seconds-per-function; no verdict for it).
+    `cache`: equiv_test.py --cache (the verdicts it may take for an unchanged fingerprint)."""
+    cmd = rejudge_command(version, only, work, json_path, budget, shard, python, limit, cache)
+    proc = rejudge_start(cmd, work, json_path)
+    rejudge_ended(proc.wait(), json_path)
+
+
+def rejudge_parallel(version: str, groups: list[Path], work: Path, budget: float, python: str = sys.executable,
+                     cache: Path | None = None) -> list[Path]:
+    """One dry equiv_test.py --rejudge process for each address file in `groups`, all at once, waited for; their
+    --json paths. If this process is stopped, so are they."""
+    procs = []
+    try:
+        for k, only in enumerate(groups, 1):
+            path = work / f"pass1_p{k}.json"
+            procs.append((rejudge_start(rejudge_command(version, only, work / f"pass1_p{k}", path, budget, None,
+                                                        python, None, cache), work / f"pass1_p{k}", path), path))
+        for proc, path in procs:
+            rejudge_ended(proc.wait(), path)
+    finally:
+        for proc, _ in procs:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+    return [path for _, path in procs]
 
 
 def missing_inputs(version: str) -> list[str]:
@@ -986,18 +1016,332 @@ def write_agreed(path: Path, *passes: list[Finding]) -> None:
     path.write_text("".join(f"{a:#x} {files[a]}".rstrip() + "\n" for a in sorted(files)), encoding="utf-8")
 
 
+# --- the judgment cache and the scheduler of a full re-judge (the owner's go-ahead of 2026-12-13) -----------------
+# `run --cache` skips a claim whose fingerprint is the one its last successful judgment by a run on main was reached
+# on (provenance: MAIN_REF's comment below).
+# A fingerprint has two halves. This module's, cache_context(), is what every row of the run shares: the paths a
+# verdict depends on as the workflow lists them (verdict_inputs(), DECOMP_PATHS and EQUIV_TOOLS: the same list a
+# full re-judge of an earlier commit is accepted by, older_head_clean()), each file's content, except src/ and
+# include/ (each row's half covers its own code, text, headers and IR), data/equivalence.csv (each row's half holds its
+# committed row) and data/functions/, whose address, size and name columns only are read for a verdict (the status
+# a match changes is not); a submodule by its recorded commit; and the files under orig/ and build/ that equiv_test.py
+# reads besides (ORIGINAL_FILES), the Python version, the system, the installed Python packages (installed_packages())
+# and Ghidra's version (ghidra_version()). equiv_test.py's half, row_fingerprint(), is the
+# function's own: its code (the digest), source and headers, the unit's IR, its committed row, RULES, the budget, its
+# original bytes, their P-code, its snapshot, and the ABI facts of the function and of what it branches to.
+# A judgment is kept (CACHE_FILE, under build/, the runner's) only when it was successful: a claim, as good as the
+# committed verdict (compare(): agrees or better), on today's digest, no limit reached. A row judged otherwise loses
+# its entry. An entry is used only under today's context and for CACHE_DAYS after the judgment it carries was made
+# (a cached verdict carried forward keeps its first date), so every claim is judged anew at least that often even if
+# nothing changes; `--refresh` judges everything and records it (the nightly half: every row anew once a week). A
+# missing, unreadable or malformed store, or an entry that is not well formed, is no entry: the row is judged.
+# The scheduler: with --parallel-gb, the claims whose recorded peak memory (equiv_test.py --cache's "peak_mb", the
+# most the judging process held while it proved and judged them) is at most GB / --jobs are judged first in --jobs
+# equiv_test.py processes at once, so the processes together stay under GB; the others, and every claim with no
+# recorded peak or one a memory limit stopped, then go one process at a time as before (--shards).
+CACHE_FILE = ROOT / "build" / "equiv-cache" / "judgments.json"
+CACHE_STORE = 1     # the store's format: a store of another is no store
+CACHE_DAYS = 14     # days a judgment may be carried forward before the row is judged anew
+JOBS = 4            # --jobs' default
+# Read for a verdict besides the tracked inputs (equiv_test.py, asmdiff.py, callgraph.py, Context): the original, the
+# recon and Ghidra exports, the port's address map and the ABI facts' table. {v}: the version.
+ORIGINAL_FILES = ("orig/{v}/exefs/main", "orig/{v}/main.elf", "build/recon/{v}/main_eh_functions.json",
+                  "build/ghidra_export/{v}/main_functions.jsonl", "build/port/addresses.json")
+# Who may fill the store that others read (the review of #1246): a run of the workflow on main, scheduled or dispatched.
+# A run on any other ref takes main's entries only and writes its own into a store of its ref's (BRANCH_STORES under
+# the store's folder) that no run reads. A run outside GitHub Actions with --cache-local uses a store of its machine's
+# own (LOCAL_STORE), never the runner's job's. Each entry records the commit, ref and event that wrote it
+# ("written_by", run_identity()). This keeps a branch's judgments, made under its own tools, out of main's and other
+# branches' runs; it cannot stop code a branch runs on the shared runner from writing any file it likes.
+# A known limit (docs/maintaining.md): equiv_test.py computes some facts lazily during a run, and which rows a run
+# skips changes the order they are computed in; `same` compares a cached run with one from scratch.
+MAIN_REF = "refs/heads/main"
+TRUSTED_EVENTS = ("schedule", "workflow_dispatch")
+BRANCH_STORES = "branches"
+LOCAL_STORE = ROOT / "build" / "equiv-cache" / "local.json"
+
+
+def in_actions(env=None) -> bool:
+    return (os.environ if env is None else env).get("GITHUB_ACTIONS") == "true"
+
+
+# Provenance: one rule for both records a run relies on, the judgment cache's store (trusted_entry()) and the
+# re-judge times file (counts_against(), pass_over()). An entry is relied on only when trusted_writer() says so.
+def run_identity(env=None, root: Path | None = None) -> dict:
+    """{"ref", "event"} of this run: in GitHub Actions its GITHUB_REF and GITHUB_EVENT_NAME; elsewhere no ref and
+    "local". With `root` (the judgment cache's record of who wrote an entry) also "commit" (GITHUB_SHA, or the
+    checkout's HEAD), and outside Actions the checkout's branch's ref ("(detached)" when none)."""
+    env = os.environ if env is None else env
+    if in_actions(env):
+        ident = {"ref": env.get("GITHUB_REF", ""), "event": env.get("GITHUB_EVENT_NAME", "")}
+        return ident if root is None else {"commit": env.get("GITHUB_SHA", ""), **ident}
+    if root is None:
+        return {"ref": "", "event": "local"}
+    try:
+        commit = git_ok(root, "rev-parse", "HEAD").strip()
+        r = git(root, "symbolic-ref", "-q", "HEAD")
+        ref = r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else "(detached)"
+    except RuntimeError:
+        commit, ref = "", "(detached)"
+    return {"commit": commit, "ref": ref, "event": "local"}
+
+
+def fills_main_store(ident: dict) -> bool:
+    """Whether a run of this identity is main's own, the one whose records others read: a scheduled or dispatched
+    run on main."""
+    return ident.get("ref") == MAIN_REF and ident.get("event") in TRUSTED_EVENTS
+
+
+def trusted_writer(writer, reader: dict | None = None, local: bool = False) -> bool:
+    """Whether a record written by the run `writer` ({"ref", "event"}) may be relied on: written by main's own runs
+    (fills_main_store()). With `reader` (the run relying on it) on a pull request's ref, also by an earlier run of the
+    same pull request (the times file's disagreements, counts_against()). With `local` (the judgment cache's
+    --cache-local) only by a run of this machine instead (its store holds no other). Anything else, or no writer,
+    is not relied on."""
+    if not isinstance(writer, dict):
+        return False
+    if local:
+        return writer.get("event") == "local"
+    if fills_main_store(writer):
+        return True
+    mine = pull_number((reader or {}).get("ref", ""))
+    return mine is not None and pull_number(writer.get("ref", "")) == mine
+
+
+def trusted_entry(e: dict, local: bool) -> bool:
+    """Whether a judgment cache entry may be taken: trusted_writer() of its `written_by`, with no reader (a pull
+    request's own judgments are never taken)."""
+    return trusted_writer(e.get("written_by"), local=local)
+
+
+def write_path(cache: Path, ident: dict, local: bool) -> Path:
+    """Where a run writes: the store itself for a run that fills it (fills_main_store(), or any run with
+    --cache-local); otherwise a store of its ref's own, BRANCH_STORES/<sha256 of the ref>.json beside it, which no
+    run reads."""
+    if local or fills_main_store(ident):
+        return cache
+    return cache.parent / BRANCH_STORES / f"{hashlib.sha256(ident.get('ref', '').encode()).hexdigest()[:16]}.json"
+
+
+def take_share(a: int, percent: float) -> bool:
+    """--cache-take: whether a claim is among the `percent` of usable entries taken, by the sha256 of its address
+    (the same claims every time), so a run judges the rest with some rows skipped (the order check)."""
+    return int(hashlib.sha256(f"{a:#x}".encode()).hexdigest()[:8], 16) % 10000 < percent * 100
+
+
+def installed_packages() -> str:
+    """The Python distributions installed, by name and version (the interpreter's pip freeze)."""
+    import importlib.metadata as md
+    seen = sorted({(str(d.metadata.get("Name") or "").lower(), d.version) for d in md.distributions()})
+    return hashlib.sha256(json.dumps(seen).encode()).hexdigest()
+
+
+def ghidra_version() -> str:
+    """The installed Ghidra's application.properties (its version and release), as tools/ghidra/common.py finds it;
+    "(absent)" when it finds none."""
+    import importlib.util
+    try:
+        spec = importlib.util.spec_from_file_location("_ghidra_common", ROOT / "tools" / "ghidra" / "common.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return file_sha256(mod.find_ghidra() / "Ghidra" / "application.properties")
+    except (SystemExit, Exception):
+        return "(absent)"
+
+
+def file_sha256(path: Path) -> str:
+    if not path.is_file():
+        return "(absent)"
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def function_list_digest(path: Path) -> str:
+    """A data/functions/ file's address, size and name columns, the only ones a verdict reads."""
+    if not path.is_file():
+        return "(absent)"
+    with path.open(newline="", encoding="utf-8") as fh:
+        rows = [[r.get("address"), r.get("size"), r.get("name")] for r in csv.DictReader(fh)]
+    return hashlib.sha256(json.dumps(rows).encode()).hexdigest()
+
+
+def cache_context(version: str, root: Path = ROOT, inputs: re.Pattern | None = None) -> str | None:
+    """The half of every row's fingerprint the run shares (the section's comment), or None when it cannot be read
+    (no git, no workflow): then nothing is taken from the cache."""
+    try:
+        if inputs is None:
+            inputs = verdict_inputs((root / ".github" / "workflows" / WORKFLOW).read_text(encoding="utf-8"))
+        listing = git_ok(root, "ls-files", "-s", "-z")
+    except (OSError, RuntimeError, ValueError):
+        return None
+    h = hashlib.sha256()
+
+    def add(*parts: str) -> None:
+        h.update(("\0".join(parts) + "\n").encode("utf-8", "surrogateescape"))
+    add("store", str(CACHE_STORE), "python", platform.python_version(), platform.system())
+    add("packages", installed_packages(), "ghidra", ghidra_version())
+    for entry in sorted(e for e in listing.split("\0") if e):
+        meta, path = entry.split("\t", 1)
+        mode, oid = meta.split(" ")[:2]
+        if not inputs.search(path) or path.startswith(("src/", "include/")) or path == "data/equivalence.csv":
+            continue
+        if mode == "160000":
+            add(path, "submodule", oid)
+        elif path.startswith("data/functions/") and path.endswith(".csv"):
+            add(path, function_list_digest(root / path))
+        else:
+            add(path, file_sha256(root / path))
+    for name in ORIGINAL_FILES:
+        add(name, file_sha256(root / name.format(v=version)))
+    for p in sorted((root / "build" / "port").glob("abi_facts_v*.pickle")):
+        add(p.name, file_sha256(p))
+    return h.hexdigest()
+
+
+def read_store(path: Path) -> dict:
+    """The cache's store ({"store", "entries": {address: verdict}, "peaks": {address: {...}}}); an empty one when the
+    file is missing, unreadable or of another format (nothing is taken from it, and the run judges every row)."""
+    empty = {"store": CACHE_STORE, "entries": {}, "peaks": {}}
+    try:
+        o = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        if path.exists():
+            print(f"equiv_audit: {path} is not a readable cache: every claim is judged", flush=True)
+        return empty
+    if not isinstance(o, dict) or o.get("store") != CACHE_STORE or not isinstance(o.get("entries"), dict) \
+            or not isinstance(o.get("peaks"), dict):
+        print(f"equiv_audit: {path} is not a cache of this format: every claim is judged", flush=True)
+        return empty
+    return o
+
+
+def write_store(path: Path, store: dict) -> None:
+    """The store, replaced in one step (a stopped write leaves the old one)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(store, indent=0, sort_keys=True), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def entry_day(e: dict) -> int | None:
+    try:
+        return datetime.date.fromisoformat(e["judged"]).toordinal()
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def usable_entries(store: dict, context: str, claims: list[int], today: int, local: bool = False,
+                   take: float = 100.0) -> list[dict]:
+    """The store's entries for `claims` that may be taken: well formed, written by a run that may fill the store
+    (trusted_entry()), of today's context, judged within CACHE_DAYS, and among `take` percent of the claims
+    (take_share()). equiv_test.py takes one only for the same fingerprint."""
+    out = []
+    for a in claims:
+        e = store["entries"].get(f"{a:#x}")
+        if not isinstance(e, dict) or e.get("context") != context or e.get("address") != f"{a:#x}":
+            continue
+        if not trusted_entry(e, local) or not take_share(a, take):
+            continue
+        day = entry_day(e)
+        if day is None or not 0 <= today - day <= CACHE_DAYS:
+            continue
+        if not all(isinstance(e.get(k), str) and e.get(k) for k in ("fingerprint", "digest", "verdict")):
+            continue
+        out.append(e)
+    return out
+
+
+def recorded_peak(peaks: dict, a: int) -> int | None:
+    """The MB a claim's last judgment peaked at, or None: none recorded, none measured, or a limit stopped it."""
+    p = peaks.get(f"{a:#x}")
+    if not isinstance(p, dict) or p.get("limit") or not isinstance(p.get("peak_mb"), int) or p["peak_mb"] <= 0:
+        return None
+    return p["peak_mb"]
+
+
+def schedule(claims: list[int], peaks: dict, parallel_gb: float, jobs: int) -> tuple[list[list[int]], list[int]]:
+    """(the groups judged at once, one equiv_test.py process each; the claims judged after them one process at a
+    time). A claim goes into a group when its recorded peak is at most parallel_gb / jobs: each process then holds at
+    most that, and the processes together at most parallel_gb. Groups are balanced by recorded seconds (the longest
+    first into the group with least). No parallel_gb, fewer than two jobs or fewer than two such claims: none."""
+    if parallel_gb <= 0 or jobs < 2:
+        return [], list(claims)
+    each = parallel_gb * 1024 / jobs
+    small = [a for a in claims if (p := recorded_peak(peaks, a)) is not None and p <= each]
+    if len(small) < 2:
+        return [], list(claims)
+
+    def seconds(a: int) -> float:
+        s = peaks.get(f"{a:#x}", {}).get("seconds")
+        return float(s) if isinstance(s, (int, float)) and s >= 0 else 0.0
+    groups: list[list[int]] = [[] for _ in range(min(jobs, len(small)))]
+    load = [0.0] * len(groups)
+    for a in sorted(small, key=lambda a: (-seconds(a), a)):
+        k = min(range(len(groups)), key=lambda i: (load[i], i))
+        groups[k].append(a)
+        load[k] += seconds(a)
+    chosen = set(small)
+    return [sorted(g) for g in groups], [a for a in claims if a not in chosen]
+
+
+def update_store(store: dict, context: str, table: dict[int, dict], fresh: dict[int, dict],
+                 findings: list[Finding], today: str, writer: dict | None = None) -> tuple[int, int]:
+    """The store after a run: each judged claim's peak and seconds; a successful judgment (a claim at least as good
+    as the committed verdict, today's digest, no limit, a fingerprint) kept with today's context, dated today unless
+    it was itself taken from the cache (then it keeps its date and writer), and marked written by `writer`
+    (run_identity()); every other row the run judged loses its entry. (kept, dropped)."""
+    kept = dropped = 0
+    for f in findings:
+        key = f"{f.address:#x}"
+        o = fresh.get(f.address)
+        if o is not None and not o.get("cached"):
+            if o.get("limit"):
+                store["peaks"][key] = {"limit": str(o["limit"]), "on": today}
+            elif isinstance(o.get("peak_mb"), int):
+                store["peaks"][key] = {"peak_mb": o["peak_mb"], "seconds": o.get("seconds"), "on": today}
+        ok = (o is not None and f.outcome in ("agrees", "better") and not f.stale and o.get("verdict") in CLAIMS
+              and isinstance(o.get("fingerprint"), str) and o.get("fingerprint") and not o.get("limit")
+              and o.get("digest") == table[f.address]["digest"])
+        if ok:
+            carried = o.get("cached") and isinstance(o.get("judged"), str)
+            judged = o["judged"] if carried else today
+            # (who wrote it: the run that reached the judgment; a carried one keeps its writer)
+            by = o.get("written_by") if carried and isinstance(o.get("written_by"), dict) else writer
+            store["entries"][key] = {**{k: x for k, x in o.items() if k not in ("cached", "peak_mb", "seconds")},
+                                     "context": context, "judged": judged, "written_by": by}
+            kept += 1
+        elif store["entries"].pop(key, None) is not None:
+            dropped += 1
+    return kept, dropped
+
+
+def cache_today() -> str:
+    """The judgment cache's date of today (ISO), the day its entries are dated and aged by."""
+    return datetime.date.today().isoformat()
+
+
 def run(version: str, table_path: Path, only: set[int] | None, shards: int, work: Path, budget: float,
         limit: float | None = None, sampled: set[int] | None = None, times: Path | None = None,
-        agreed_out: Path | None = None) -> int:
+        cache: Path | None = None, refresh: bool = False, parallel_gb: float = 0.0, jobs: int = JOBS,
+        local: bool = False, take: float = 100.0, agreed_out: Path | None = None) -> int:
     """`run`: pass 1 in `shards` sequential parts, the comparison, pass 2 (twice the budget, and twice `limit`) for
     the rows not reproduced or timed out, the final comparison. The number of failures: disagreements, and rows
     still timed out after pass 2 that are not in `sampled` (a missing input counts as one). A row of `sampled` still
     timed out is a warning while at least half of the sampled rows judged agree (timed_out()). `limit`: seconds per
     function before it is stopped with no verdict (TIMED OUT), pass 1.
-    `times`: where each pass's seconds per row are recorded (record()), none when None. `agreed_out`: a file that
-    gets the rows reproduced() names (never a TIMED OUT one), written empty at the start (an earlier run's list is
-    not this one's: the runner keeps its files), after pass 1 and after pass 2, so a run stopped in pass 2 keeps
-    pass 1's."""
+    `times`: where each pass's seconds per row are recorded (record()), none when None.
+    `cache`: the judgment cache's store (the section below): a claim whose fingerprint is unchanged since its last
+    successful judgment takes that judgment (written by a run on main: the store's provenance, write_path());
+    `refresh`: none is taken, every claim is judged and recorded; `local`: the store is this machine's own
+    (--cache-local); `take`: only that percent of the usable entries is taken (--cache-take).
+    `parallel_gb`, `jobs`: the claims whose recorded peak is at most parallel_gb / jobs are judged first, `jobs`
+    processes at once (schedule()). Without `cache`, everything is as it was.
+    `agreed_out`: a file that gets the rows reproduced() names (never a TIMED OUT one), written empty at the start
+    (an earlier run's list is not this one's: the runner keeps its files), after pass 1 and after pass 2, so a run
+    stopped in pass 2 keeps pass 1's."""
     if agreed_out:
         write_agreed(agreed_out)
     extra = (lambda k: {"limit": k * limit}) if limit else (lambda k: {})
@@ -1011,53 +1355,122 @@ def run(version: str, table_path: Path, only: set[int] | None, shards: int, work
         print("equiv_audit: missing, so nothing was judged: " + "; ".join(missing))
         return 1
     work.mkdir(parents=True, exist_ok=True)
-    listed = work / "claims.txt"
-    write_addresses(listed, claims)
-    print(f"equiv_audit: pass 1, {len(claims)} claims in {shards} part(s), --budget {budget:g}", flush=True)
+    store = context = cache_in = ident = None
+    if cache is not None:
+        context = cache_context(version)
+        if context is None:
+            print("equiv_audit: the verdict inputs could not be read, so the cache is not used: every claim is judged",
+                  flush=True)
+        else:
+            ident = run_identity(root=ROOT)
+            store = read_store(cache)
+            day = datetime.date.fromisoformat(cache_today()).toordinal()
+            usable = [] if refresh else usable_entries(store, context, claims, day, local, take)
+            cache_in = work / "cache_in.jsonl"
+            cache_in.write_text("".join(json.dumps(e) + "\n" for e in usable), encoding="utf-8")
+            print(f"equiv_audit: the cache holds a judgment for {len(usable)} of {len(claims)} claims"
+                  + (" (--refresh: none is taken)" if refresh else "")
+                  + " (taken when the function's fingerprint is unchanged)", flush=True)
+    more = (lambda k: {**extra(k), "cache": cache_in}) if cache_in is not None else extra
+    groups, rest = schedule(claims, store["peaks"], parallel_gb, jobs) if store is not None and not limit \
+        else ([], claims)
     paths = []
-    for k in range(1, shards + 1):
-        path = work / f"pass1_{k}.json"
-        rejudge(version, listed, work / f"pass1_{k}", path, budget, (k, shards) if shards > 1 else None, **extra(1))
-        paths.append(path)
-        print(f"  part {k} of {shards}: {len(read_fresh([path]))} verdicts", flush=True)
+    if groups:
+        files = []
+        for k, g in enumerate(groups, 1):
+            files.append(work / f"claims_p{k}.txt")
+            write_addresses(files[-1], g)
+        print(f"equiv_audit: pass 1, {sum(map(len, groups))} claims in {len(groups)} processes at once "
+              f"(recorded peak at most {parallel_gb * 1024 / jobs:.0f} MB each), --budget {budget:g}", flush=True)
+        paths += rejudge_parallel(version, files, work, budget, cache=cache_in)
+        print(f"  at once: {len(read_fresh(paths))} verdicts", flush=True)
+    if rest:
+        listed = work / "claims.txt"
+        write_addresses(listed, rest)
+        print(f"equiv_audit: pass 1, {len(rest)} claims in {shards} part(s), --budget {budget:g}", flush=True)
+        for k in range(1, shards + 1):
+            path = work / f"pass1_{k}.json"
+            rejudge(version, listed, work / f"pass1_{k}", path, budget, (k, shards) if shards > 1 else None, **more(1))
+            paths.append(path)
+            print(f"  part {k} of {shards}: {len(read_fresh([path]))} verdicts", flush=True)
     fresh = read_fresh(paths)
     first = compare(table, fresh, claims)
+    if cache_in is not None:
+        print(f"equiv_audit: {sum(1 for o in fresh.values() if o.get('cached'))} verdicts taken from the cache",
+              flush=True)
     day = today()
     # (each row's history before this run: a time-out of a row that disagreed or was not reproduced within
     # TIMES_DAYS is never only a warning, the review of #1248, blocker 2)
     history = read_times(times) if times else {}
     if times:
+        # (a verdict taken from the cache prints no time line, so it records no time)
         record(times, timings(first, {a: s for p in paths for a, s in log_times(read_log(p)).items()}, day), day)
     if agreed_out:
         write_agreed(agreed_out, first)
     bad = report(first, "pass 1")
     again = [f.address for f in first if f.outcome in ("not reproduced", "TIMED OUT")]
-    if not again:
-        return bad
-    retry = work / "retry.txt"
-    write_addresses(retry, again)
-    print(f"equiv_audit: pass 2, {len(again)} rows not reproduced or timed out, --budget {2 * budget:g}"
-          + (f", --limit {2 * limit:g}" if limit else ""), flush=True)
-    path = work / "pass2.json"
-    rejudge(version, retry, work / "pass2", path, 2 * budget, None, **extra(2))
-    fresh.update(read_fresh([path]))
-    final = compare(table, fresh, again, final=True)
-    # (a row not reproduced in pass 1 and stopped at the limit in pass 2 is still not reproduced: pass 1's
-    # disagreement stands, in one run as across runs, the review of #1248, blocker 2)
-    not_reproduced = {f.address for f in first if f.outcome == "not reproduced"}
-    for f in final:
-        if f.outcome == "TIMED OUT" and f.address in not_reproduced:
-            f.outcome = "DISAGREES"
-    if times:
-        record(times, timings(final, log_times(read_log(path)), day), day)
-    if agreed_out:
-        write_agreed(agreed_out, first, final)
-    bad += report(final, "pass 2")
+    findings = {f.address: f for f in first}
+    final: list[Finding] = []
+    if again:
+        retry = work / "retry.txt"
+        write_addresses(retry, again)
+        print(f"equiv_audit: pass 2, {len(again)} rows not reproduced or timed out, --budget {2 * budget:g}"
+              + (f", --limit {2 * limit:g}" if limit else ""), flush=True)
+        path = work / "pass2.json"
+        rejudge(version, retry, work / "pass2", path, 2 * budget, None, **more(2))
+        fresh.update(read_fresh([path]))
+        final = compare(table, fresh, again, final=True)
+        # (a row not reproduced in pass 1 and stopped at the limit in pass 2 is still not reproduced: pass 1's
+        # disagreement stands, in one run as across runs, the review of #1248, blocker 2)
+        not_reproduced = {f.address for f in first if f.outcome == "not reproduced"}
+        for f in final:
+            if f.outcome == "TIMED OUT" and f.address in not_reproduced:
+                f.outcome = "DISAGREES"
+        if times:
+            record(times, timings(final, log_times(read_log(path)), day), day)
+        findings.update({f.address: f for f in final})
+        if agreed_out:
+            write_agreed(agreed_out, first, final)
+        bad += report(final, "pass 2")
+    if store is not None:
+        target = write_path(cache, ident, local)
+        mine = store if target == cache else read_store(target)
+        kept, dropped = update_store(mine, context, table, fresh, list(findings.values()), cache_today(), ident)
+        write_store(target, mine)
+        print(f"equiv_audit: the cache keeps {kept} judgments of this run ({dropped} dropped)"
+              + ("" if target == cache else f" in this ref's own store, which no run reads (not a run on main)"),
+              flush=True)
     retried = {f.address for f in final}
     outcomes = {f.address: f.outcome for f in first if f.address not in retried} | {f.address: f.outcome for f in final}
-    ident = run_identity()
-    doubt = {a for a, entries in history.items() if doubted(entries, day, ident=ident)}
+    reader = run_identity()
+    doubt = {a for a, entries in history.items() if doubted(entries, day, ident=reader)}
     return bad + timed_out(final, sampled or set(), outcomes, doubt)
+
+
+VERDICT_FIELDS = ("verdict", "proof", "crosscheck")
+
+
+def final_verdicts(work: Path) -> dict[int, dict]:
+    """A run's last verdict for each claim, from its --work folder: pass 1's files, then pass 2's over them."""
+    first = sorted(work.glob("pass1_*.json")) + sorted(p.with_suffix(".json") for p in work.glob("pass1_*.jsonl")
+                                                       if not p.with_suffix(".json").is_file())
+    return read_fresh(first + [work / "pass2.json"])
+
+
+def same(a: Path, b: Path) -> list[str]:
+    """`same`: where two runs' final verdicts differ (VERDICT_FIELDS, or a claim one of them has no verdict for), one
+    line each; none when they agree. The order check of docs/maintaining.md: a run with --cache-take against one
+    with --refresh on the same head."""
+    x, y = final_verdicts(a), final_verdicts(b)
+    out = []
+    for addr in sorted(set(x) | set(y)):
+        if addr not in x or addr not in y:
+            out.append(f"{addr:#x}: a verdict in {b if addr in y else a} only")
+            continue
+        got = [(k, x[addr].get(k), y[addr].get(k)) for k in VERDICT_FIELDS if x[addr].get(k) != y[addr].get(k)]
+        if got:
+            out.append(f"{addr:#x}: " + ", ".join(f"{k} {p!r} against {q!r}" for k, p, q in got))
+    return out
 
 
 def read_log(json_path: Path) -> str:
@@ -1187,6 +1600,8 @@ def main() -> int:
     m.add_argument("--shard", type=lambda t: tuple(int(x) for x in t.split("/")), metavar="K/N",
                    help="the --shard the run was given")
     m.add_argument("--final", action="store_true", help="a row not reproduced is a disagreement")
+    s = sub.add_parser("same", help="whether two runs' final verdicts agree (the order check): exit 1 if not")
+    s.add_argument("work", type=Path, nargs=2, help="the two runs' --work folders")
     r = sub.add_parser("run", help="judge the claims again and compare (two passes)")
     r.add_argument("--version", required=True)
     r.add_argument("--table", type=Path, default=TABLE)
@@ -1199,6 +1614,22 @@ def main() -> int:
     r.add_argument("--work", type=Path, default=ROOT / "build" / "equiv-audit")
     r.add_argument("--budget", type=float, default=BUDGET)
     r.add_argument("--limit", type=float, help="seconds per function in pass 1 (twice in pass 2), then no verdict")
+    r.add_argument("--cache", type=Path, nargs="?", const=CACHE_FILE, metavar="STORE",
+                   help="skip a claim whose fingerprint is the one its last successful judgment by a run on main "
+                        "was reached on, taking that judgment (the judgment cache's section; STORE default "
+                        "build/equiv-cache/judgments.json), and record this run's judgments there")
+    r.add_argument("--refresh", action="store_true",
+                   help="with --cache: take no judgment from it; judge every claim and record them")
+    r.add_argument("--parallel-gb", type=float, default=0.0, metavar="GB",
+                   help="with --cache: judge first, --jobs processes at once, the claims whose recorded peak memory "
+                        "is at most GB / --jobs (schedule()); the rest as before")
+    r.add_argument("--jobs", type=int, default=JOBS, help=f"with --parallel-gb: processes at once (default {JOBS})")
+    r.add_argument("--cache-local", action="store_true",
+                   help="outside GitHub Actions: use this machine's own store (build/equiv-cache/local.json; "
+                        "--cache's STORE ignored), whose entries any local run may take")
+    r.add_argument("--cache-take", type=float, default=100.0, metavar="PERCENT",
+                   help="with --cache: take only this percent of the usable entries (the same claims each time), "
+                        "so the run judges the rest with some rows skipped: the order check of docs/maintaining.md")
     r.add_argument("--sampled", nargs="+", metavar="ADDR",
                    help="rows the pull request did not change (0x... or @FILE): still timed out after pass 2, a "
                         "warning instead of a failure while at least half of them agree")
@@ -1307,6 +1738,17 @@ def main() -> int:
         found = compare(table, read_fresh(args.json), addresses, args.final)
         # (with --final, a row still timed out has no verdict: a failure here, where nothing says it was sampled)
         return 1 if report(found, "compare") or (args.final and any(f.outcome == "TIMED OUT" for f in found)) else 0
+    if args.cmd == "same":
+        a, b = args.work
+        if not final_verdicts(a) or not final_verdicts(b):
+            print(f"equiv_audit: no verdicts in {a if not final_verdicts(a) else b}")
+            return 1
+        diff = same(a, b)
+        for line in diff:
+            print(line)
+        print(f"equiv_audit: {len(diff)} claims whose final verdicts differ"
+              + ("" if diff else f" ({len(final_verdicts(a))} compared)"))
+        return 1 if diff else 0
     if args.shards < 1:
         ap.error("--shards: at least 1")
     only = read_addresses(args.only) if args.only else None
@@ -1316,9 +1758,21 @@ def main() -> int:
         part = todays_part(args.rotate, args.day)
         only = rotation(read_table(args.table), part, args.rotate)
         print(f"equiv_audit: part {part + 1} of {args.rotate} of the rotation: {len(only)} claims")
+    if (args.refresh or args.parallel_gb or args.cache_local or args.cache_take != 100.0) and args.cache is None:
+        ap.error("--refresh, --parallel-gb, --cache-local and --cache-take go with --cache")
+    if args.cache_local and in_actions():
+        ap.error("--cache-local is for a machine's own runs, not GitHub Actions")
+    if not 0 <= args.cache_take <= 100:
+        ap.error("--cache-take: a percent, 0 to 100")
+    if args.parallel_gb < 0 or args.jobs < 1:
+        ap.error("--parallel-gb at least 0 and --jobs at least 1")
+    cached = {} if args.cache is None else {
+        "cache": LOCAL_STORE if args.cache_local else args.cache.resolve(), "refresh": args.refresh,
+        "parallel_gb": args.parallel_gb, "jobs": args.jobs, "local": args.cache_local, "take": args.cache_take}
     sampled = read_addresses(args.sampled) if args.sampled else set()
+    agreed = {"agreed_out": args.agreed_out} if args.agreed_out else {}
     return 1 if run(args.version, args.table, only, args.shards, args.work.resolve(), args.budget, args.limit,
-                    sampled, args.times, args.agreed_out) else 0
+                    sampled, args.times, **cached, **agreed) else 0
 
 
 if __name__ == "__main__":

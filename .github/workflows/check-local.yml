@@ -145,6 +145,10 @@ on:
         description: "Also judge every committed verdict again (the rejudge job, about 8 hours)"
         type: boolean
         default: false
+      rejudge_from_scratch:
+        description: "With rejudge: take no judgment from the runner's cache (every claim judged, as before it)"
+        type: boolean
+        default: false
       rejudge_limit:
         description: "With rejudge: seconds per function before it is stopped with no verdict, twice that in the second pass (empty: no limit)"
         type: string
@@ -659,10 +663,21 @@ jobs:
         with:
           submodules: true
           clean: false
+      # The judgment cache (tools/equiv_audit.py, "the judgment cache"): build\equiv-cache\judgments.json stays on the
+      # runner (checkout with clean: false, under build/, never uploaded). The nightly part judges every one of its
+      # claims anew (--refresh) and records them; a full pass by hand takes a claim's recorded judgment when its
+      # fingerprint is unchanged, unless rejudge_from_scratch is ticked. Only a run on main (GITHUB_REF) writes the
+      # store others read; a dispatch on another branch takes main's judgments and writes its own apart
+      # (build\equiv-cache\branches\, read by no run). With the repository variables
+      # EQUIV_PARALLEL_GB and EQUIV_PARALLEL_JOBS (set them once the runner's numbers are measured: docs/maintaining.md,
+      # "The nightly re-judge"), the claims of a small recorded peak memory are judged that many processes at once.
       - name: Judge the claims again (tools/equiv_audit.py run; nightly --rotate 7, by hand every claim)
         shell: powershell
         env:
           EVENT_NAME: ${{ github.event_name }}
+          FROM_SCRATCH: ${{ inputs.rejudge_from_scratch }}
+          PARALLEL_GB: ${{ vars.EQUIV_PARALLEL_GB }}
+          PARALLEL_JOBS: ${{ vars.EQUIV_PARALLEL_JOBS }}
           LIMIT: ${{ inputs.rejudge_limit }}
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
@@ -679,10 +694,16 @@ jobs:
             $limit = @('--limit', $sec.ToString([Globalization.CultureInfo]::InvariantCulture))
           }
           $sw = [Diagnostics.Stopwatch]::StartNew()
+          $more = @('--cache', 'build\equiv-cache\judgments.json')
+          if ($env:PARALLEL_GB -and $env:PARALLEL_JOBS) {
+            $more += @('--parallel-gb', $env:PARALLEL_GB, '--jobs', $env:PARALLEL_JOBS)
+          }
           if ($env:EVENT_NAME -eq 'schedule') {
-            & $py tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work 'build\equiv-nightly'
+            & $py tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work 'build\equiv-nightly' @more --refresh
           } else {
-            & $py tools/equiv_audit.py run --version 2.1.0 --shards 4 --work 'build\equiv-nightly' @limit
+            if ($env:FROM_SCRATCH -eq 'true') { $more += '--refresh' }
+            # (with a limit, every claim goes one process at a time: run() schedules nothing in parallel then)
+            & $py tools/equiv_audit.py run --version 2.1.0 --shards 4 --work 'build\equiv-nightly' @more @limit
           }
           $rc = $LASTEXITCODE
           Write-Output "equiv_audit.py: $([int]$sw.Elapsed.TotalMinutes) minutes"

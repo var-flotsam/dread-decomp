@@ -632,6 +632,8 @@ python tools/equiv_audit.py pr-rows --version 2.1.0 --rows R.txt --formats F.txt
 python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --sampled @K.txt --budget 40 --limit 240       --work build/equiv-ci
 python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
 python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
+python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --parallel-gb 24 --jobs 4    # the same, faster
+python tools/equiv_audit.py same build/rj-scratch build/rj-cached    # the order check
 ```
 
 ### `tools/verdict_runs.py`
