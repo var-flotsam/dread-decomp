@@ -1249,7 +1249,11 @@ def function_rows(c: Context, ref: str | None) -> list[dict]:
             with p.open(encoding="utf-8", newline="") as fh:
                 rows += list(csv.DictReader(fh))
     else:
-        for name in c.git("ls-tree", "--name-only", ref, "data/functions/").split():
+        # git's quoted form (core.quotePath=true, its default) read back by tools/changed_paths.py: through the
+        # runner, which answers text, a non-ASCII name is then the file's own, and a space does not cut it.
+        sys.path.insert(0, str(ROOT / "tools"))
+        import changed_paths
+        for name in changed_paths.unquoted_lines(c.git("ls-tree", "--name-only", ref, "data/functions/")):
             if name.endswith(".csv"):
                 rows += list(csv.DictReader(io.StringIO(c.git("show", f"{ref}:{name}"))))
     if not rows:

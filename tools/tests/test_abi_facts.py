@@ -261,3 +261,35 @@ class ImportSignatures(unittest.TestCase):
         self.assertEqual(f.wide, frozenset({0, 1, 100}))
         self.assertTrue(self.facts("g(" + ", ".join(["long"] * 9) + ")").stack)
         self.assertIsNone(self.facts("memcpy"))
+
+    def test_the_parameter_list_is_the_last_group_not_the_first_paren(self):
+        """A `(` before the parameter list belongs to the name (#1170: the parser split at the first `(`)."""
+        f = self.facts("(anonymous namespace)::Pick(int, float)")
+        self.assertEqual(f.args, frozenset({0, 100}))
+        f = self.facts("Holder<void (int)>::Run(long, double)")   # (a class: `this` in x0)
+        self.assertEqual((f.args, f.wide), (frozenset({0, 1, 100}), frozenset({0, 1, 100})))
+        f = self.facts("Functor::operator()(int, int) const")
+        self.assertEqual(f.args, frozenset({0, 1, 2}))
+        self.assertEqual(self.facts("Functor::operator()()").args, frozenset({0}))
+
+    def test_a_function_pointer_parameter_and_a_returned_function_pointer(self):
+        f = self.facts("nn::os::SetHook(void (*)(void*, int), void*)")
+        self.assertEqual(f.args, frozenset({0, 1}))
+        self.assertFalse(abi_facts.by_value("void (*)(void*, int)"))
+        # (a template's demangled name shows its return type: here a function pointer around the declarator)
+        f = self.facts("void (*nn::util::Pick<int>(int, float))(char)")
+        self.assertEqual(f.args, frozenset({0, 100}))
+
+    def test_qualifiers_and_a_clone_suffix_follow_the_parameters(self):
+        self.assertEqual(abi_facts.split_params("A::f(int, long) const &&"), ["int", "long"])
+        self.assertEqual(abi_facts.split_params("f(int) (.constprop.0)"), ["int"])
+        self.assertEqual(abi_facts.split_params("f(void)"), [])
+        self.assertEqual(abi_facts.split_params("f()"), [])
+        self.assertIsNone(abi_facts.split_params("f(int"))
+        self.assertIsNone(abi_facts.split_params("memcpy"))
+
+    def test_param_list_names_the_function(self):
+        self.assertEqual(abi_facts.param_list("(anonymous namespace)::Pick(int)"),
+                         ("(anonymous namespace)::Pick", "int"))
+        self.assertEqual(abi_facts.param_list("void (*nn::util::Pick<int>(int))(char)"), ("nn::util::Pick<int>", "int"))
+        self.assertEqual(abi_facts.param_list("Functor::operator()(int)"), ("Functor::operator()", "int"))
