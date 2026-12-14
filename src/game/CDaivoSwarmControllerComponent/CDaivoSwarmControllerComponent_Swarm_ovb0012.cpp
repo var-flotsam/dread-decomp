@@ -295,8 +295,9 @@ static inline UnkNavMeshManager* NavMeshManager() {
 }
 
 // Whether the navigation mesh finds nothing (fn_7100ebfa7c) along the 300-unit segment from `pos`
-// in direction `dir`.
-bool fn_71004e05d8(const UnkNavPoint_b0012* pos, const UnkNavPoint_b0012* dir) {
+// in direction `dir`. Its callers also pass the owner's up vector (fn_71004df920 loads it at both calls),
+// which the probe does not read.
+bool fn_71004e05d8(const UnkNavPoint_b0012* pos, const UnkNavPoint_b0012* dir, const UnkNavPoint_b0012* up) {
     f32 x = dir->x * 300.0f;
     f32 y = dir->y * 300.0f;
     UnkNavPoint_b0012 start(pos->x, pos->y);

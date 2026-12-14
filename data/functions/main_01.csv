@@ -3142,7 +3142,7 @@ address,size,name,name_source,subsystem,status
 0x7100193fcc,128,fn_7100193fcc,unknown,unknown,O
 0x710019404c,4,operator.delete,symbol,unknown,O
 0x7100194050,236,fn_7100194050,unknown,unknown,U
-0x710019413c,324,fn_710019413c,unknown,unknown,U
+0x710019413c,324,fn_710019413c,unknown,unknown,O
 0x7100194280,4,operator.delete,symbol,unknown,O
 0x7100194284,44,fn_7100194284,unknown,unknown,O
 0x71001942b0,60,fn_71001942b0,unknown,unknown,O
@@ -4643,7 +4643,7 @@ address,size,name,name_source,subsystem,status
 0x71001f9cd4,160,fn_71001f9cd4,unknown,engine?,O
 0x71001f9d74,192,fn_71001f9d74,unknown,engine?,O
 0x71001f9e34,88,fn_71001f9e34,unknown,engine?,O
-0x71001f9e8c,188,fn_71001f9e8c,unknown,engine?,U
+0x71001f9e8c,188,fn_71001f9e8c,unknown,engine?,O
 0x71001f9f48,12,fn_71001f9f48,unknown,engine?,O
 0x71001f9f54,12,fn_71001f9f54,unknown,engine?,O
 0x71001f9f60,96,fn_71001f9f60,unknown,engine?,O

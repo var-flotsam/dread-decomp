@@ -7,3 +7,6 @@
 
 struct UnkDaivoController_b46a1;
 UnkDaivoController_b46a1* fn_71004dc4b4(void* owner);
+
+// The mouth's point on the Daivo's model (also read by CDaivoAIComponent's probe).
+extern const u64 g_unk_7101649be0;

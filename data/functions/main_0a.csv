@@ -629,7 +629,7 @@ address,size,name,name_source,subsystem,status
 0x7100a19914,28,CEmmySpawnPointComponent::refl_TypeOf,reflection,game/components,O
 0x7100a19930,100,CEmmySpawnPointComponent::refl_Construct,reflection,game/components,O
 0x7100a19994,12,CEmmySpawnPointComponent::refl_Destroy,reflection,game/components,O
-0x7100a199a0,248,fn_7100a199a0,unknown,game/components?,U
+0x7100a199a0,248,fn_7100a199a0,unknown,game/components?,O
 0x7100a19aa0,160,fn_7100a19aa0,unknown,game/components?,O
 0x7100a19b40,4,CGobblerSpawnPointComponent::refl_AddAttributes,reflection,game/components,O
 0x7100a19b44,244,CGobblerSpawnPointComponent::refl_GetClass,reflection,game/components,O
@@ -5667,7 +5667,7 @@ address,size,name,name_source,subsystem,status
 0x7100aef384,24,fn_7100aef384,unknown,unknown,O
 0x7100aef39c,160,fn_7100aef39c,unknown,engine/reflection?,O
 0x7100aef43c,176,fn_7100aef43c,unknown,engine/reflection?,O
-0x7100aef4ec,392,fn_7100aef4ec,unknown,unknown,U
+0x7100aef4ec,392,fn_7100aef4ec,unknown,unknown,O
 0x7100aef674,240,fn_7100aef674,unknown,game/core?,O
 0x7100aef764,420,fn_7100aef764,unknown,unknown,O
 0x7100aef910,1012,fn_7100aef910,unknown,engine/reflection?,O
@@ -5875,7 +5875,7 @@ address,size,name,name_source,subsystem,status
 0x7100af9be8,8,GUI::CChozoGalleryBase::refl_Equals,reflection,gui,O
 0x7100af9bf0,8,GUI::CChozoGalleryBase::refl_Hash,reflection,gui,O
 0x7100af9bf8,28,GUI::CChozoGalleryBase::refl_TypeOf,reflection,gui,O
-0x7100af9c14,176,GUI::CChozoGalleryBase::refl_Construct,reflection,gui,U
+0x7100af9c14,176,GUI::CChozoGalleryBase::refl_Construct,reflection,gui,O
 0x7100af9cc4,12,GUI::CChozoGalleryBase::refl_Destroy,reflection,gui,O
 0x7100af9cd0,16,fn_7100af9cd0,unknown,gui?,O
 0x7100af9ce0,268,fn_7100af9ce0,unknown,gui?,O

@@ -4,8 +4,10 @@
 // 0x7100fc71ac-0x7100fc7f6c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CRntString.h"
+#include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkEntryRaw_b0246;
 struct UnkPtrList;
 struct UnkScenarioLoadRequest;
 void fn_7100fc71ac(void* loader);  // The loader's constructor.
@@ -17,3 +19,4 @@ void fn_7100fc7500(UnkScenarioLoadRequest* self, const base::global::CRntString*
                    const base::global::CRntString* name2, UnkPtrList* blackboards, void (*fn)(),
                    const base::global::CRntString* project, const base::global::CRntString* s2,
                    const base::global::CRntString* s3);
+void fn_7100fc7d94(base::global::CRntVector<UnkEntryRaw_b0246>* self, u32 capacity);

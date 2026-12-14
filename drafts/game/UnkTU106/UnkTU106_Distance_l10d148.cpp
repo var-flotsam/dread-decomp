@@ -25,9 +25,8 @@ f32 fn_710010d148(const UnkBox2D* box, const UnkPoint2D* point, UnkPoint2D* clos
     }
     f32 y = box->max.y;
     if (!(y < py)) {
-        y = py;
-        if (box->min.y > py)
-            y = box->min.y;
+        f32 lo = box->min.y;
+        y = lo <= py ? py : lo;
     }
     if (closest) {
         closest->x = x;
