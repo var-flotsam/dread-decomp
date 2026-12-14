@@ -653,6 +653,63 @@ class CalleeRuns(unittest.TestCase):
                          equiv_test.BEHAVES)
         self.assertEqual(equiv_test.UNFLIPPABLE_USED[a], uf.rows_key([row]))
 
+    def test_through_the_oracle(self):
+        """The real wiring (review of #1247): equiv_test.prepare sets port_lift.Oracle.callee_bounds, and
+        Oracle.machine fills Machine.callee_results for the function under test (addr), and for no other machine."""
+        import port_lift
+        gd, a, code = self.gd, self.gd.A, self.code
+        proof = uf.prove(code, a, a + 8, True)
+        uf._rows = {a: [uf.Row(a, a + 8, "taken", proof.argument, uf.code_digest(code, a))]}
+        uf._cache.clear()
+
+        class Img:   # (what port_lift.Oracle reads of the original's image: the code at BASE, no relocations)
+            data = code.ljust(0x1000, b"\0")
+            relocs: dict = {}
+            text = (0, 0x1000)
+            rwdata = (0x1000, 0x2000)
+
+            @staticmethod
+            def pointer(off):
+                return None
+
+        class Orig:
+            img = Img()
+
+            @staticmethod
+            def function(x):
+                return code if x == a else None
+
+        class Facts:
+            import_name = staticmethod(gd.imports)
+
+            @staticmethod
+            def facts(x):
+                return None
+
+        db = {"ops": {**gd.cal.OPS, **gd.OPS}, "userops": {}, "opcodes": gd.OPCODES}
+        oracle = port_lift.Oracle(Orig(), Facts(), db, 4)
+        self.assertIsNone(oracle.callee_bounds)   # (every run as it was until equiv_test prepares it)
+
+        def machine(ovr, addr):
+            return oracle.machine(0, lambda x: a <= x < a + len(code),
+                                  lambda x: int.from_bytes(code[x - a:x - a + 4], "little"), None, {},
+                                  overrides=ovr, track=True, addr=addr)
+
+        free = machine({("c", 1): 0}, a)
+        self.assertEqual(free.callee_results, {})
+        free.run(a)
+        self.assertEqual(free.results[0], 0)   # (unprepared: the made-up 0 stands)
+        equiv_test.prepare(oracle)
+        m = machine({("c", 1): 0}, a)
+        self.assertEqual(m.callee_results, {a + gd.ACQUIRE: {64: [(5, 5)], 32: [(5, 5)]}})
+        m.run(a)
+        self.assertEqual(m.results[0], 5)   # (the call's result drawn from inside what the callee returns)
+        self.assertEqual(machine({}, None).callee_results, {})   # (a machine for no function under test)
+        uf._rows = {}
+        uf._cache.clear()
+        equiv_test.CALLEE_BOUNDS.clear()
+        self.assertEqual(machine({}, a).callee_results, {})   # (no row that names `callee`: nothing bounded)
+
     def test_without_a_callee_row_the_runs_are_as_they_were(self):
         a = self.gd.A
         self.assertEqual(equiv_test.callee_bounds(self.oracle(), a), {})   # (no row)
