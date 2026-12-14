@@ -63,6 +63,10 @@ gh api repos/var-flotsam/dread-decomp/rulesets --method POST --input .github/rul
 | Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline, and reports as passing when `SELF_HOSTED_CHECK` is unset) must pass, and the branch must be up to date with `main` (`strict_required_status_checks_policy`; the live ruleset has it, and the tracked file was made to say exactly what the live one says on 2026-12-09: the live ruleset is the authority) |
 | Bypass | Repository admins, **through a pull request only**: the maintainer can merge their own PR without a second reviewer, but still can't push to `main` directly. The bypass also skips the required checks, so sessions never ask for it (`gh pr merge --admin`; `CLAUDE.md`, "Pushing and merging"): with the last-push approval off (2026-11-11) a green pull request merges without it. **It is also used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merges a pull request that is behind `main`, and GitHub records the push as a bypass of the strict rule; 40 of the 88 most recent rule evaluations on `main` were such bypasses, #782 and #800 among them, which merged into a tree that did not build. While the bypass actor stays in the ruleset, merge only when `gh pr view <n> --json mergeStateStatus` says `CLEAN` (up to date and green), with `--match-head-commit <sha>` |
 
+Since 2026-12-14 (R2-11, issue #1173) the nightly report workflow (`.github/workflows/nightly.yml`) compares the
+tracked file with the live ruleset every night (`tools/ruleset_check.py`): a difference fails the job and opens or
+updates the issue "CI failure on main". Change the live ruleset and the tracked file together.
+
 When there are other maintainers, require one approving code-owner review again and remove the bypass, so
 every change gets a second pair of eyes. Until then the required checks are the review, and the coordinator of
 a piece of work merges it; the owner merges major, sweeping revisions of `main` (`CLAUDE.md`, "Pushing and

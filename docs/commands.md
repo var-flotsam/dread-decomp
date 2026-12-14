@@ -830,6 +830,14 @@ python tools/merge_ready.py [--allow-skip] < pr.json   # pr.json: gh pr view N -
 python tools/merge_ready.py --fields                   # the gh fields it reads
 ```
 
+### `tools/ruleset_check.py`
+
+Compare the tracked ruleset of main (.github/rulesets/main.json) with the live one GitHub enforces.
+
+```sh
+python tools/ruleset_check.py --live live.json [--tracked .github/rulesets/main.json]
+```
+
 ### `tools/gen_commands.py`
 
 Generate docs/commands.md: every tool's one-line purpose and usage lines, from its docstring.

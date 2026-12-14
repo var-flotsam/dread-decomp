@@ -239,6 +239,24 @@ class Ruleset(unittest.TestCase):
         self.assertIs(checks["strict_required_status_checks_policy"], True)
         self.assertEqual({c["context"] for c in checks["required_status_checks"]}, {"policy", "compile", "check"})
 
+    def test_the_live_ruleset_is_compared_nightly(self):
+        # R2-11: the nightly report workflow fetches the live ruleset and compares it with the tracked file
+        src = text("nightly.yml")
+        self.assertRegex("\n".join(top_level(src, "on")), r"\n\s*schedule:\n\s*- cron:")
+        self.assertIn("python3 tools/ruleset_check.py --live", src)
+
+    def test_a_failure_on_main_opens_or_updates_an_issue(self):
+        src = text("nightly.yml")
+        on = "\n".join(top_level(src, "on"))
+        for wf in ('"checks"', '"build"', '"check (self-hosted)"'):
+            self.assertIn(wf, on)   # the names the three workflows give themselves
+        for name in ("policy.yml", "build.yml", "check-local.yml"):
+            first = next(ln for ln in text(name).splitlines() if ln.startswith("name:"))
+            self.assertIn(f'"{first.split(":", 1)[1].strip()}"', on, name)
+        self.assertIn("github.event.workflow_run.conclusion == 'failure'", src)
+        self.assertIn("issues: write", src)
+        self.assertEqual(src.count('gh issue create --title "$title"'), 2)
+
 
 class PushFilter(unittest.TestCase):
     """The `changes` job's diff step, run as the workflow runs it."""
