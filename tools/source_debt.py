@@ -6,9 +6,10 @@ grown a little at each pass (+71 types, +3 `fn_` files at the verification pass)
 three kinds of source debt over src/, include/ and drafts/ and, with --base, reports how each changed against the
 base. With --enforce (CI and the batch kit's step 11) it is the owner's narrow gate ("Block narrowly", 2026-12-14;
 docs/reference.md, "Source debt"; gate() has the rules): a new address-named file or directory in hand-written src/
-or include/ fails, so does debt added there by a pull request that newly matches or verifies no function, and a
-pull request that matches is never failed for its placeholders, only warned when its figure per function is above
-twice the trailing one (--trailing measures it). Without --enforce, --base exits 0 and prints what would fail.
+or include/ fails, so does debt added there by a pull request that newly matches or verifies no function (`O`, or
+`m` with a `proved` row in data/equivalence.csv), and a pull request that matches is never failed for its
+placeholders, only warned when its placeholder types per new match are above twice the trailing figure (--trailing
+measures it). Without --enforce, --base exits 0 and prints what would fail.
 
   placeholder-types  definitions of a type whose name is `Unk` and an upper-case letter, a digit or `_`
                      (`UnkStruct_0x40`, `UnkActor`, `UnkTU12_State`; not `Unknown...`): a `struct`, `class`, `union`
@@ -77,14 +78,18 @@ KINDS = ("placeholder-types", "address-files", "address-dirs")
 TOPS = ("src", "include", "drafts")
 DONE = {"O", "m", "M"}       # data/functions/ statuses of a function decompiled in src/
 NOT_DONE = {"U", "W"}
-MATCHED = {"O", "m"}          # matched, or minor differences (verified or tested equivalent): what lands in src/
+# A match for the gate: `O`, or `m` with a `proved` row in data/equivalence.csv (tier 2, verified equivalence; check.py
+# fails a proved row that no longer describes the code, so a row in the tree is a current one). A bare `m` is only the
+# minor mark and grants nothing.
+PROVED = "proved"
 GATED = ("src", "include")    # the gate's trees: hand-written sources outside drafts/
 # The trailing figure: the change in hand-written placeholder type definitions in the whole tree per function newly
-# done (the report's "change in the whole tree / new functions"), over the merges to main that newly did functions.
-# The gate warns a pull request that matches above twice it (WARN_FACTOR). Measured with `--trailing 120` (see
+# matched or verified (newly_matched: `O`, or `m` with a proved row), over the merges to main that matched. The gate
+# warns a pull request that matches above twice it (WARN_FACTOR). Measured with `--trailing 120` (see
 # TRAILING_MEASURED); measure it again and update both when it drifts.
-TRAILING_PER_FUNCTION = 5.01
-TRAILING_MEASURED = "2026-12-14, the 120 merges to main up to 9cf9a16fd: +1,158 over 231 functions newly done"
+TRAILING_PER_MATCH = 5.11
+TRAILING_MEASURED = ("2026-12-14, the 120 merges to main up to 97eab2015: +961 over 188 functions newly matched "
+                     "or verified")
 WARN_FACTOR = 2
 
 # A placeholder type's name: `Unk`, then an upper-case letter, a digit or `_` (so not `Unknown...`).
@@ -180,18 +185,18 @@ class Debt:
 
     def __init__(self) -> None:
         self.items: dict[str, Counter] = {k: Counter() for k in KINDS}
-        self.built_dirs: dict[str, set[str]] = {}   # address-named directory -> names of its files outside drafts/
-        self.names: set[str] = set()   # the name of every file in src/, include/ and drafts/
+        self.built_dirs: dict[str, set[str]] = {}   # address-named directory -> its files outside drafts/
+        self.paths: set[str] = set()   # every file in src/, include/ and drafts/
 
     def add_file(self, path: str, text: str | None, types: Counter | None = None) -> None:
         """Count a file; its placeholder types from its text, or as already counted (types)."""
-        self.names.add(PurePosixPath(path).name)
+        self.paths.add(path)
         if ADDRESS_FILE.match(PurePosixPath(path).name):
             self.items["address-files"][path] += 1
         for d in address_dirs(path):
             self.items["address-dirs"][d] = 1
             if not path.startswith("drafts/") and not generated(path):
-                self.built_dirs.setdefault(d, set()).add(PurePosixPath(path).name)
+                self.built_dirs.setdefault(d, set()).add(path)
         if types is None and text is not None:
             types = type_definitions(text)
         if types:
@@ -306,21 +311,54 @@ def function_statuses(root: Path, rev: str | None) -> dict[str, str]:
     return out
 
 
+def proved_rows(root: Path, rev: str | None) -> set[str]:
+    """The addresses with a `proved` row in data/equivalence.csv at a revision, or in the working tree when rev is
+    None (none when the file is not there)."""
+    if rev is None:
+        f = root / "data" / "equivalence.csv"
+        text = f.read_text(encoding="utf-8") if f.is_file() else ""
+    else:
+        r = git(root, "show", f"{rev}:data/equivalence.csv")
+        text = r.stdout if r.returncode == 0 else ""
+    return {row["address"] for row in csv.DictReader(io.StringIO(text))
+            if row.get("address") and row.get("verdict") == PROVED}
+
+
 def newly_done(base: dict[str, str], head: dict[str, str]) -> int:
     """Functions done now (`O`, `m`, `M`) that were not at the base (`U`, `W`, or not listed)."""
     return sum(1 for a, st in head.items() if st in DONE and base.get(a, "U") in NOT_DONE)
 
 
-def newly_matched(base: dict[str, str], head: dict[str, str]) -> int:
-    """Functions matched or verified now (`O`, `m`) that were not at the base (any other status, or not listed)."""
-    return sum(1 for a, st in head.items() if st in MATCHED and base.get(a, "U") not in MATCHED)
+def newly_matched(base: dict[str, str], head: dict[str, str], base_proved: set[str] = frozenset(),
+                  head_proved: set[str] = frozenset()) -> int:
+    """Functions matched or verified now that were not at the base: `O`, or `m` with a `proved` row (PROVED)."""
+    def matched(status: str, address: str, proved: set[str]) -> bool:
+        return status == "O" or (status == "m" and address in proved)
+    return sum(1 for a, st in head.items()
+               if matched(st, a, head_proved) and not matched(base.get(a, "U"), a, base_proved))
 
 
-def gate(base: Debt, head: Debt, matched: int, done: int) -> tuple[list[str], list[str]]:
-    """The owner's narrow gate (2026-12-14, "Block narrowly"): (failures, warnings).
+def carried(base: Debt, head: Debt) -> set[str]:
+    """The head's files that were there at the base: at the same path, or moved (a file of the same name gone from
+    its base path, one for one, so a draft promoted into src/ is carried and a second copy beside a kept draft is
+    not)."""
+    out = head.paths & base.paths
+    gone, arrived = {}, {}
+    for path in sorted(base.paths - head.paths):
+        gone.setdefault(PurePosixPath(path).name, []).append(path)
+    for path in sorted(head.paths - base.paths):
+        arrived.setdefault(PurePosixPath(path).name, []).append(path)
+    for name, paths in arrived.items():
+        out.update(paths[:len(gone.get(name, []))])
+    return out
 
-    A file is new when no file of its name was anywhere in src/, include/ or drafts/ at the base, so a move, a
-    rename or a promoted draft is not new.
+
+def gate(base: Debt, head: Debt, matched: int) -> tuple[list[str], list[str]]:
+    """The owner's narrow gate (2026-12-14, "Block narrowly"): (failures, warnings). matched: functions newly matched
+    or verified (newly_matched).
+
+    A file is new unless it is carried (carried(): at its base path, or moved there from a path in src/, include/ or
+    drafts/ that is gone), so a move, a rename or a promoted draft is not new, and a copy beside a kept draft is.
 
     1. A new address-named file in hand-written src/ or include/ fails, and so does an address-named directory there
        that was not there at the base (a draft's folder counts as its src/ folder) and holds only new files. A
@@ -328,16 +366,16 @@ def gate(base: Debt, head: Debt, matched: int, done: int) -> tuple[list[str], li
     2. More placeholder types or address-named files in hand-written src/ and include/ with no function newly matched
        or verified fails. Growth there counts only as far as the whole hand-written tree (drafts/ too) grew, so a
        draft promoted into src/ adds nothing. A pull request that matches is never failed for its placeholders.
-    3. A pull request that matches, and whose change in hand-written placeholder types in the whole tree per function
-       newly done (the report's figure) is above WARN_FACTOR times TRAILING_PER_FUNCTION, is warned, never failed."""
+    3. A pull request that matches, and whose change in hand-written placeholder types in the whole tree per new match
+       is above WARN_FACTOR times TRAILING_PER_MATCH, is warned, never failed."""
     fails, warns = [], []
-    known = base.names
-    new_files = sorted(p for p in head.gated("address-files") if PurePosixPath(p).name not in known)
+    kept = carried(base, head)
+    new_files = sorted(p for p in head.gated("address-files") if p not in kept)
     if new_files:
         fails.append(f"new address-named files in src/ or include/ ({len(new_files)}): " + ", ".join(new_files[:10])
                      + (" ..." if len(new_files) > 10 else ""))
-    new_dirs = sorted(d for d, names in head.built_dirs.items()
-                      if d not in base.items["address-dirs"] and not names & known)
+    new_dirs = sorted(d for d, paths in head.built_dirs.items()
+                      if d not in base.items["address-dirs"] and not paths & kept)
     if new_dirs:
         fails.append(f"new address-named directories in src/ or include/: {', '.join(new_dirs)}")
     types, files = (min(sum(head.gated(k).values()) - sum(base.gated(k).values()), change(base, head, k, 0))
@@ -345,13 +383,13 @@ def gate(base: Debt, head: Debt, matched: int, done: int) -> tuple[list[str], li
     if (types > 0 or files > 0) and not matched:
         fails.append(f"source debt in src/ and include/ rose (placeholder-types {types:+d}, address-files {files:+d})"
                      " and no function was newly matched or verified")
-    limit, grew = WARN_FACTOR * TRAILING_PER_FUNCTION, change(base, head, "placeholder-types", 0)
-    if matched and done and grew / done > limit:
-        warns.append(f"{grew:+d} hand-written placeholder types in the whole tree for {done} "
-                     f"function{'' if done == 1 else 's'} newly done ({matched} newly matched or verified), "
-                     f"{grew / done:+.2f} per function, above {limit:.2f} ({WARN_FACTOR} x the trailing "
-                     f"{TRAILING_PER_FUNCTION:g}, TRAILING_PER_FUNCTION). A warning, not a failure: name the new types "
-                     "or share the views where you can")
+    limit, grew = WARN_FACTOR * TRAILING_PER_MATCH, change(base, head, "placeholder-types", 0)
+    if matched and grew / matched > limit:
+        warns.append(f"{grew:+d} hand-written placeholder types in the whole tree for {matched} "
+                     f"function{'' if matched == 1 else 's'} newly matched or verified, {grew / matched:+.2f} per "
+                     f"match, above {limit:.2f} ({WARN_FACTOR} x the trailing {TRAILING_PER_MATCH:g}, "
+                     "TRAILING_PER_MATCH). A warning, not a failure: name the new types or share the views where you "
+                     "can")
     return fails, warns
 
 
@@ -418,7 +456,7 @@ def compare(base: Debt, head: Debt, against: str, done: int, matched: int = 0,
                + (f"; {done} functions newly done, placeholder-types change in the whole tree / new functions "
                   + per_function(change(base, head, "placeholder-types", 0), done) if done else
                   "; no function newly done") + f"; {matched} newly matched or verified")
-    fails, warns = gate(base, head, matched, done or 0)
+    fails, warns = gate(base, head, matched)
     for w in warns:
         lines.append(f"WARNING source debt: {w}")
         if os.environ.get("GITHUB_ACTIONS") == "true":
@@ -441,28 +479,28 @@ def compare(base: Debt, head: Debt, against: str, done: int, matched: int = 0,
 
 def trailing(root: Path, rev: str, n: int) -> list[str]:
     """Replay the gate over the last n merges on rev's first-parent line, each against its first parent: the figure
-    TRAILING_PER_FUNCTION holds (the change in hand-written placeholder types in the whole tree per function newly
-    done, over the merges that newly did functions) and the merges the gate would have failed or warned."""
+    TRAILING_PER_MATCH holds (the change in hand-written placeholder types in the whole tree per function newly
+    matched or verified, over the merges that matched) and the merges the gate would have failed or warned."""
     log = git_ok(root, "log", "--first-parent", "--merges", f"-n{n}", "--format=%H %ad %s", "--date=short", rev)
     merges = [x.split(" ", 2) for x in log.splitlines() if x]
     cache: dict[str, Counter] = {}
-    types = done_total = failed = warned = 0
+    types = matched_total = failed = warned = 0
     out = []
     for sha, date, subject in reversed(merges):
         base, head = revision_debt(root, sha + "^1", cache), revision_debt(root, sha, cache)
-        before, after = function_statuses(root, sha + "^1"), function_statuses(root, sha)
-        done = newly_done(before, after)
-        fails, warns = gate(base, head, newly_matched(before, after), done)
-        if done:
+        matched = newly_matched(function_statuses(root, sha + "^1"), function_statuses(root, sha),
+                                proved_rows(root, sha + "^1"), proved_rows(root, sha))
+        fails, warns = gate(base, head, matched)
+        if matched:
             types += change(base, head, "placeholder-types", 0)
-            done_total += done
+            matched_total += matched
         failed, warned = failed + bool(fails), warned + bool(warns)
         out += [f"  {date} {sha[:12]} {subject[:60]}: {kind} {x}"
                 for kind, found in (("FAIL", fails), ("WARNING", warns)) for x in found]
-    figure = f"{types / done_total:.2f}" if done_total else "-"
-    return out + [f"trailing {len(merges)} merges to {rev}: {done_total} functions newly done, {types:+d} hand-written "
-                  f"placeholder types in the whole tree in those merges, {figure} per function; the gate would fail "
-                  f"{failed} and warn {warned} (TRAILING_PER_FUNCTION is {TRAILING_PER_FUNCTION:g}, "
+    figure = f"{types / matched_total:.2f}" if matched_total else "-"
+    return out + [f"trailing {len(merges)} merges to {rev}: {matched_total} functions newly matched or verified, "
+                  f"{types:+d} hand-written placeholder types in the whole tree in those merges, {figure} per match; "
+                  f"the gate would fail {failed} and warn {warned} (TRAILING_PER_MATCH is {TRAILING_PER_MATCH:g}, "
                   f"{TRAILING_MEASURED})"]
 
 
@@ -477,7 +515,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--summary", default=None, help="append the counts as a Markdown table to this file")
     ap.add_argument("--trailing", type=int, default=None, metavar="N",
                     help="replay the gate over the last N merges to --head (default HEAD) and print the figure per "
-                         "function that TRAILING_PER_FUNCTION holds")
+                         "match that TRAILING_PER_MATCH holds")
     args = ap.parse_args(argv)
     if args.enforce and not args.base:
         ap.error("--enforce needs --base")
@@ -503,7 +541,7 @@ def run(args: argparse.Namespace) -> int:
     base = revision_debt(root, fork) if fork else None
     statuses = (function_statuses(root, fork), function_statuses(root, args.head)) if fork else None
     done = newly_done(*statuses) if fork else None
-    matched = newly_matched(*statuses) if fork else 0
+    matched = newly_matched(*statuses, proved_rows(root, fork), proved_rows(root, args.head)) if fork else 0
     if args.list:
         for item, n in sorted(head.items[args.list].items()):
             print(("  ".join(item) if isinstance(item, tuple) else item) + (f"  x{n}" if n > 1 else ""))
