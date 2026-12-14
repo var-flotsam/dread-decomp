@@ -8,8 +8,9 @@ from pathlib import Path
 from tools.tests import _path  # noqa: F401
 import permute
 
+import buildcfg
+
 try:
-    import buildcfg
     import fetch_toolchains
     HAVE_COMPILER = fetch_toolchains.clang_path(buildcfg.COMPILER).is_file()
 except Exception:  # pragma: no cover
@@ -351,6 +352,87 @@ class Closer(unittest.TestCase):
                 self.assertEqual(cost(text)[0], 3)                  # the text the `best` figure is of
                 self.assertEqual((root / "drafts" / "fn_7100000100.cpp").read_text(encoding="utf-8"),
                                  "\n".join(SRC))                   # nothing written back
+
+
+class Limits(unittest.TestCase):
+    """#1174, T6: every compile goes through tools/dread/limited.py under --compile-timeout and --compile-memory, and
+    a compile a limit stopped is reported as such: the function's note when it was its own text, a count by reason
+    of the candidates it stopped otherwise."""
+
+    def setUp(self):
+        from unittest import mock
+        import subprocess
+        from dread import limited
+        self.mock, self.subprocess, self.limited = mock, subprocess, limited
+        self.seen = []
+        self.saved = list(permute.LIMITS), permute.OUT
+        self.addCleanup(self.restore)
+        for patch in (mock.patch.object(buildcfg, "cxx_command", lambda src, obj, extra=None: ["clang", str(src)]),):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def restore(self):
+        permute.LIMITS[:], permute.OUT = self.saved
+        permute.STOPPED.clear()
+
+    def fake(self, ok_calls: int, err):
+        """A stand-in for limited.run: the first ok_calls compiles succeed, every later one is stopped by err."""
+        def run(cmd, timeout, memory=None, **kw):
+            self.seen.append((timeout, memory))
+            if len(self.seen) <= ok_calls:
+                return self.subprocess.CompletedProcess(cmd, 0, "", "")
+            raise err(cmd, timeout, memory)
+        return run
+
+    def test_a_person_s_text_has_the_long_limit(self):
+        self.restore()
+        self.assertEqual(permute.LIMITS, [self.limited.COMPILE_TIMEOUT, self.limited.COMPILE_MEMORY])
+
+    def test_the_limits_reach_every_compile_and_a_worker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            permute.init_worker(tmp, 7.0, 300)
+            self.assertEqual((permute.OUT, permute.LIMITS), (Path(tmp), [7.0, 300]))
+        timeout = lambda cmd, t, m: self.subprocess.TimeoutExpired(cmd, t)   # noqa: E731
+        with self.mock.patch.object(permute.limited, "run", self.fake(1, timeout)):
+            self.assertTrue(permute.builds(Path("t.cpp"), Path("t.o")))
+            self.assertFalse(permute.builds(Path("t.cpp"), Path("t.o"), permute.STRICT))
+        self.assertEqual(self.seen, [(7.0, 300), (7.0, 300)])
+        self.assertEqual(permute.STOPPED, ["did not compile in 7 s (killed)"])
+
+    def run_one(self, fake) -> dict:
+        def cost(lines, work, addr, extra=(), header=None):   # compiled_cost's build, then a made-up grade
+            return (5, False) if permute.builds(work / "t.cpp", work / "t.o", extra) else (None, False)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "drafts").mkdir()
+            (root / "drafts" / "fn_7100000100.cpp").write_text("\n".join(SRC), encoding="utf-8")
+            with self.mock.patch.object(permute, "ROOT", root), self.mock.patch.object(permute, "OUT", root / "out"), \
+                    self.mock.patch.object(permute, "compiled_cost", cost), \
+                    self.mock.patch.object(permute.limited, "run", fake), \
+                    self.mock.patch.dict(permute._state, {"orig": object(), "names": {}}):
+                return permute._run(("2.1.0", "drafts/fn_7100000100.cpp", "7100000100", 20, 3, permute.KINDS))
+
+    def test_a_function_whose_own_text_is_stopped_says_why(self):
+        permute.set_limits(60.0, 300)
+        large = lambda cmd, t, m: self.limited.MemoryLimitExceeded(cmd, m)   # noqa: E731
+        row = self.run_one(self.fake(0, large))
+        self.assertEqual(row["note"], "exceeded the memory limit (300 MiB)")   # not "does not build"
+        self.assertEqual(row["stopped"], {"exceeded the memory limit (300 MiB)": 2})   # the strict probe and the start
+
+    def test_candidates_a_limit_stopped_are_counted_by_reason(self):
+        permute.set_limits(10.0, 4096)
+        slow = lambda cmd, t, m: self.subprocess.TimeoutExpired(cmd, t)   # noqa: E731
+        row = self.run_one(self.fake(2, slow))   # the strict probe and the start build; every candidate is stopped
+        self.assertNotIn("note", row)
+        self.assertEqual((row["start"], row["built"]), (5, 0))
+        self.assertEqual(row["stopped"], {"did not compile in 10 s (killed)": len(self.seen) - 2})   # each of them
+        self.assertGreater(len(self.seen), 2)
+        # and a text that does not compile is still that, with nothing stopped
+        permute.STOPPED.clear()
+        failing = self.run_one(lambda cmd, timeout, memory=None, **kw: self.subprocess.CompletedProcess(cmd, 1, "",
+                                                                                                         "error: x"))
+        self.assertEqual(failing["note"], "does not build")
+        self.assertNotIn("stopped", failing)
 
 
 @unittest.skipUnless(HAVE_COMPILER, "needs the project compiler")

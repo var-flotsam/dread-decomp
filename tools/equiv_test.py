@@ -1397,6 +1397,18 @@ def where_label(at: Path) -> str:
     return at.name
 
 
+def compile_run(cmd: list[str], **kw) -> tuple[subprocess.CompletedProcess | None, str | None]:
+    """Every compile this tool makes (its sources, its mutants, the other optimisation levels, the IR), under
+    tools/dread/limited.py's limits for a person's text (COMPILE_TIMEOUT, COMPILE_MEMORY; #1174, T6): (the result,
+    None), or (None, the reason) when a limit stopped it. Under both limits the result is subprocess.run's
+    (capture_output=True), so a compile that finishes in time and in memory is judged exactly as before; one that
+    a limit stops is a text that does not build, which only takes evidence away: a source that does not build is
+    not judged, a mutant that does not build is skipped (and counted as such), and a program same_program() cannot
+    build is no sameness. The limits are the defaults, not options: they are part of what a verdict was made under."""
+    from dread import limited
+    return limited.run_or_reason(cmd, limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY, **kw)
+
+
 def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) -> tuple[Path, list[str]] | None:
     """Write mutant `n` of the file `at` (the source `src` itself, or a header it includes) and compile it into
     `mobj`: (the source compiled, the extra flags) on success, None when it does not compile. A header's mutant
@@ -1414,8 +1426,8 @@ def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) 
         mh.parent.mkdir(parents=True, exist_ok=True)
         mh.write_text(mtext, encoding="utf-8")
         msrc, extra = src, ["-I" if system else "-iquote", str(inc), "-iquote", str(src.parent)]
-    r = subprocess.run(buildcfg.cxx_command(msrc, mobj, extra), capture_output=True, text=True)
-    return (msrc, extra) if r.returncode == 0 else None
+    r, _ = compile_run(buildcfg.cxx_command(msrc, mobj, extra), text=True)
+    return (msrc, extra) if r is not None and r.returncode == 0 else None
 
 
 MUTANT_BATCH = 8   # mutants built (to other code) before their new instruction words get P-code in one go
@@ -1626,7 +1638,8 @@ def same_program(src: Path, msrc: Path, symbol: str, minc: list[str] | None = No
 
     def code(path: Path, flags: list[str], extra: list[str], tag: str) -> bytes | None:
         out = work / f"{path.stem}_{tag}_tce{'_'.join(x.strip('-') for x in extra)}.o"
-        if subprocess.run(buildcfg.cxx_command(path, out, flags + extra), capture_output=True).returncode != 0:
+        r, _ = compile_run(buildcfg.cxx_command(path, out, flags + extra))
+        if r is None or r.returncode != 0:
             return None
         if not any(f.symbol == symbol for f in asmdiff.read_object(out)):
             return None
@@ -1639,7 +1652,8 @@ def same_program(src: Path, msrc: Path, symbol: str, minc: list[str] | None = No
     def ir(path: Path, flags: list[str], tag: str) -> str | None:
         out = work / f"{path.stem}_{tag}_tce.ll"
         cmd = [x for x in buildcfg.cxx_command(path, out, flags + ["-S", "-emit-llvm"]) if x != "-c"]
-        if subprocess.run(cmd, capture_output=True).returncode != 0 or not out.is_file():
+        r, _ = compile_run(cmd)
+        if r is None or r.returncode != 0 or not out.is_file():
             return None
         ll = out.read_text(encoding="utf-8", errors="replace")
         return ir_program(ll) if ir_function(ll, symbol) is not None else None
@@ -4723,7 +4737,9 @@ def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
         rel = src.relative_to(ROOT) if src.is_relative_to(ROOT) else Path(src.name)
         obj = WORK / rel.with_suffix(".o")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run(buildcfg.cxx_command(src, obj), capture_output=True, text=True)
+        r, why = compile_run(buildcfg.cxx_command(src, obj), text=True)
+        if why:   # a limit stopped it: its reason, in place of the compiler's first error line
+            return src, obj, why
         return src, obj, "" if r.returncode == 0 else (r.stderr.strip().splitlines() or ["compiler failed"])[0]
     with ThreadPoolExecutor(8) as ex:
         return list(ex.map(one, files))
@@ -5466,7 +5482,8 @@ def ir_text(src: Path) -> str | None:
     out = WORK / "ir" / rel.with_suffix(".ll")
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [x for x in buildcfg.cxx_command(src, out, ["-S", "-emit-llvm"]) if x != "-c"]
-    if subprocess.run(cmd, capture_output=True).returncode != 0 or not out.is_file():
+    r, _ = compile_run(cmd)
+    if r is None or r.returncode != 0 or not out.is_file():
         return None
     return out.read_text(encoding="utf-8", errors="replace")
 

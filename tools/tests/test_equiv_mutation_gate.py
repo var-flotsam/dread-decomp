@@ -225,7 +225,7 @@ class Gate(unittest.TestCase):
         ok = type("Done", (), {"returncode": 0})()
         with mock.patch.object(equiv_test, "WORK", tmp / "work"), mock.patch.object(equiv_test, "ROOT", tmp), \
                 mock.patch.object(buildcfg, "cxx_command", lambda s, o, extra: [str(s), *extra]), \
-                mock.patch.object(equiv_test.subprocess, "run", lambda cmd, **kw: seen.append(cmd) or ok):
+                mock.patch.object(equiv_test, "compile_run", lambda cmd, **kw: (seen.append(cmd) or ok, None)):
             msrc, extra = equiv_test.compile_mutant(src, header, "mutated", tmp / "work" / "m.o", 3, A)
         inc = tmp / "work" / "mutants" / f"{A:x}_3_inc"
         self.assertEqual(msrc, src)
@@ -298,7 +298,7 @@ class Gate(unittest.TestCase):
         with mock.patch.object(equiv_test, "WORK", tmp / "work"), mock.patch.object(equiv_test, "ROOT", tmp), \
                 mock.patch.object(equiv_test, "libcxx_dir", lambda: libcxx), \
                 mock.patch.object(buildcfg, "cxx_command", lambda s, o, extra: [str(s), *extra]), \
-                mock.patch.object(equiv_test.subprocess, "run", lambda cmd, **kw: ok):
+                mock.patch.object(equiv_test, "compile_run", lambda cmd, **kw: (ok, None)):
             msrc, extra = equiv_test.compile_mutant(src, libcxx / "algorithm", "mutated", tmp / "m.o", 2, A)
         inc = tmp / "work" / "mutants" / f"{A:x}_2_inc"
         self.assertEqual((msrc, extra[:2]), (src, ["-I", str(inc)]))

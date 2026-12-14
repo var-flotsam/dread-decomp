@@ -159,13 +159,14 @@ env:
   # as above.
   # Changed paths that make a pull request's verdict re-judge also take a sample of the claim rows it did not change
   # (see the header): the proofs, the emulator test and what feeds them, with tools/ghidra/pcode.py and the module it
-  # loads, which port_lift.py runs as a subprocess for the P-code of words the cache lacks. tools/tests/
+  # loads, which port_lift.py runs as a subprocess for the P-code of words the cache lacks, and tools/dread/limited.py
+  # (with winjob.py on Windows), the time and memory limits every compile of equiv_test.py runs under. tools/tests/
   # test_workflow_triggers.py fails when one of the proof modules is missing. DECOMP_PATHS and EQUIV_TOOLS together
   # are also the paths a verdict depends on (the head's lists and the base branch's, together): a full re-judge of an
   # earlier commit of a pull request counts for its head only when none of them changed since, tools/equiv_audit.py
   # and this file only as the base branch changed them (tools/equiv_audit.py, older_head_clean()). One line, as above.
   EQUIV_TOOLS: >-
-    ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable|branch_ranges)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
+    ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable|branch_ranges|limited|winjob)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
   FNLIST_PATHS: >-
     ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/(__init__|functions|library|names|paths)\.py$|^data/(library_symbols|function_list_changes|names|tu_map)\.csv$|^\.github/workflows/check-local\.yml$
 
