@@ -42,7 +42,9 @@ rest. The content of a string literal and of a constant-pool entry (a floating-p
 lookup table) must equal the original's at the address its instructions encode, in its read-only segment (the same
 bytes in the writable segment are another object), and so must a
 switch's jump table in the function's own read-only section, with every entry inside the function
-(kind `jumptable`; asmdiff.jump_table). A reference to a guard variable or a function-local static of an
+(kind `jumptable`; asmdiff.jump_table), and a switch's value lookup table in plain .rodata on the owner's three
+conditions (kind `valuetable`; asmdiff.value_table: the compiler's private table for the function, the original's
+bytes equal over every entry the compare allows, and nothing else of the original reaching it). A reference to a guard variable or a function-local static of an
 inline function (weak in every unit that inlines it, so no name can carry its address) is verified across
 the tree instead (tools/dread/inline_statics.py, kind `static`): the original's address is in writable data
 (a guard in .bss), every matching function naming the symbol encodes the same address, it agrees with
@@ -988,7 +990,7 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
              "static_values": values.get(i, [0, 0]),
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
              "unresolved": [], "statics": [], "owned": [], "split": [], "calls": [], "registrations": [],
-             "dtors": [], "mismatches": [], "reloc_lines": []}
+             "dtors": [], "mismatches": [], "reloc_lines": [], "notes": []}
         if i in reports:
             rep = reports[i]
             # The references to the statics of a matching function of this object (inline_statics.owned).
@@ -1009,6 +1011,8 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
             # marked when it is the function's own read-only section, and whether it registers a destructor.
             own_rodata = ".rodata." + res.section[len(".text."):] if res.section.startswith(".text.") else None
             e["sections"] = [[sym, kind, sym == own_rodata] for sym, kind in rep.sections]
+            # Why each section reference tried as a switch's value lookup table stayed unchecked (the UNCHECKED line).
+            e["notes"] = [[off, why] for off, why in rep.notes]
             e["atexit"] = any(r.symbol == "__cxa_atexit" for r in res.relocs.values())
             e["mismatches"] = [dataclasses.asdict(m) for m in rep.mismatches]
             e["reloc_lines"] = [reloc_line(f"{res.address:#x}", m, full_names, src) for m in rep.mismatches]
@@ -1237,13 +1241,15 @@ def stale_notes(statuses: dict[str, str], marked: dict[str, tuple[str, str]]) ->
 
 def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], results: dict[str, tuple],
                       args: argparse.Namespace, failed: bool,
-                      classes_of: dict[str, tuple[Counter, list[str]]] | None = None) -> list[tuple[str, str, int, int]]:
+                      classes_of: dict[str, tuple[Counter, list[str]]] | None = None,
+                      notes_of: dict[str, list[str]] | None = None) -> list[tuple[str, str, int, int]]:
     """Compare the unchecked relocations with data/reloc_ceiling.csv (tools/dread/reloc_ceiling.py): print the
     counts, one `UNCHECKED` line per scope and kind above its ceiling, and with --update write the lowered ceiling,
     raised only for the --raise-reloc-ceiling scopes whose references all fall in approved classes that
     --reloc-class names and pass their per-site checks (`classes_of`, scope -> (class -> count, problems):
     reloc_ceiling.classify); a scope that does not prints `REFUSED` and keeps its rise. Each raised row records its
-    reason. Returns the rises that fail the run."""
+    reason. A `section` line adds why each reference tried as a value lookup table stayed unchecked (`notes_of`,
+    scope -> `+offset why`). Returns the rises that fail the run."""
     rows = reloc_ceiling.read_rows()
     committed = {k: n for k, (n, _r) in rows.items()}
     reasons = {k: r for k, (_n, r) in rows.items() if r}
@@ -1274,6 +1280,10 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
                 if +found != named and all(n <= named.get(c, 0) for c, n in found.items()) and +found:
                     reasons[key] = reloc_ceiling.with_classes(reason, found)
         if ceiling != committed or reasons != {k: r for k, (_n, r) in rows.items() if r}:
+            # each row --update changes, so a run whose committed file then differs says which (addresses only)
+            for key in sorted(set(ceiling) | set(committed), key=reloc_ceiling._order):
+                if ceiling.get(key, 0) != committed.get(key, 0):
+                    print(f"CEILING  {key[0]}  {key[1]} {committed.get(key, 0)} -> {ceiling.get(key, 0)}")
             reloc_ceiling.write(ceiling, reasons=reasons)
     elif args.update:
         print("unchecked relocations: a source failed to compile, so data/reloc_ceiling.csv is left as it was")
@@ -1317,6 +1327,8 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
         if kind == "unresolved":
             targets = unresolved_of.get(scope, [])
             what = ": " + ", ".join(targets[:8]) + (f" and {len(targets) - 8} more" if len(targets) > 8 else "")
+        elif kind == "section" and (notes_of or {}).get(scope):
+            what = ": " + "; ".join((notes_of or {})[scope][:4])
         print(f"UNCHECKED  {scope}  {results.get(scope, (None, '?'))[1]}  {kind} {n} > ceiling {limit}{what}")
     if rises:
         print(f"{len(rises)} counts of unchecked relocations rose above data/reloc_ceiling.csv: those targets are "
@@ -1599,6 +1611,7 @@ def run(args: argparse.Namespace) -> int:
     report = asmdiff.RelocReport()
     unchecked: Counter = Counter()  # (scope, kind) -> unchecked relocations (tools/dread/reloc_ceiling.py)
     unresolved_of: dict[str, list[str]] = {}  # hand-written function's address -> `use name` of each unresolved one
+    notes_of: dict[str, list[str]] = {}  # hand-written function's address -> why each value table stayed unchecked
     srcs = sources()
     objects = compile_all(args.version, srcs, args.jobs, cache)
     failed = any(o is None for o in objects)
@@ -1665,6 +1678,8 @@ def run(args: argparse.Namespace) -> int:
                     unchecked[(scope, kind)] += n
                 if not generated and unresolved_e:
                     unresolved_of.setdefault(scope, []).extend(f"{use} {name}" for use, name in unresolved_e)
+                if not generated and e.get("notes"):
+                    notes_of.setdefault(scope, []).extend(f"+{off:#x} {why}" for off, why in e["notes"])
                 if unchecked_e:   # what a raise of this scope's ceiling would allow (reloc_ceiling.classify)
                     found, problems = reloc_ceiling.classify(
                         unchecked_e, unresolved_e,
@@ -1752,7 +1767,8 @@ def run(args: argparse.Namespace) -> int:
             print(f"STATIC  {addr}  {name}: its own function names it at {named}; the original has one object "
                   "at each, so the source needs two")
         static_failures += len(split_statics)
-    rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed, classes_of)
+    rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed, classes_of,
+                                                               notes_of)
     # Parallel workstreams can each define the same function (e.g. a clone and a lifted copy).
     # The Phase 3 identification samples overlap other sources by design and are not counted (`samples`, above).
     duplicates = {}
