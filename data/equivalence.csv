@@ -684,7 +684,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7101213640,a3:c0efa34c44f6dca97f6d97761b538738,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7101213798,a3:651e615ed9abda8879d78b18f774b091,behaves,13,8 of 8 mutants rejected; similarity 25.0%; operations; mutants 42 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x7101213858,a3:880e850391f00ead59b7f0e8fc21e603,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x7101215464,a3:de9df61a1d6d0eda7b4f55c1b9feb0bc,tested,13,tested (symbolic proof refused: events: the block at +0x0; the stores after the last call or barrier: the stor,,
+0x7101215464,a3:de9df61a1d6d0eda7b4f55c1b9feb0bc,tested,14,tested (symbolic proof refused: events: the block at +0x0; the stores after the last call or barrier: the stor,,
 0x710122cc20,a3:a6c998f411b2de2454d20e670f9c25e2,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x710122d8d8,a3:59862e7be8e03313eb28106e7b854115,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710122f380,a3:7f847f6139c862031a6d40eea3b5a583,behaves,13,8 of 8 mutants rejected; similarity 96.4%; control; mutants 12 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
