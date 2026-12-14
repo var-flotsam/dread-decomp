@@ -70,7 +70,7 @@ TOOL_REL = "tools/equiv_test.py"
 # The columns of data/equivalence.csv, in order: equiv_test.FIELDS (tools/tests/test_verdict_runs.py keeps the two
 # the same). Not imported: the policy job reads this module without equiv_test.py's engine.
 TABLE_FIELDS = ["address", "digest", "verdict", "rules", "detail", "proof", "crosscheck"]
-FIELDS = ["address", "row", "mode", "run", "at", "tool", "source", "source_blob", "prior"]
+FIELDS = ["address", "row", "mode", "run", "at", "tool", "source", "source_blob", "prior", "compile"]
 MODES = ("judge", "restamp", "evidence", "backfill", "unstamped")
 ROW_FORMAT = "r1"
 ROW = re.compile(rf"^{ROW_FORMAT}:[0-9a-f]{{32}}$")
@@ -79,6 +79,13 @@ RUN = re.compile(r"^[0-9a-f]{12}$")
 AT = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\dZ$")
 ADDRESS = re.compile(r"^0x[0-9a-f]+$")
 RULES_LINE = re.compile(rb"^RULES = (\d+)\b", re.M)   # (tools/equiv_test.py's own line)
+# `compile` (2026-12-14, #1256): COMPILE_FORMAT, the first 32 hex digits of the SHA-256 of the object file the verdict
+# was judged from, then `@` and the function's digest in that object (equiv_test.digest_of()). A version of
+# tools/equiv_test.py that writes it says so in a line of its own (COMPILE_LINE); the check then requires it of every
+# `judge` record naming that version, and requires its digest to be the row's.
+COMPILE_FORMAT = "o1"
+COMPILE = re.compile(rf"^{COMPILE_FORMAT}:[0-9a-f]{{32}}@(a\d+:[0-9a-f]+)$")
+COMPILE_LINE = re.compile(rb"^RECORDS_COMPILE = True\b", re.M)
 RESTAMP_COLUMNS = frozenset({"digest"})
 EVIDENCE_COLUMNS = frozenset({"proof", "crosscheck"})
 
@@ -130,12 +137,22 @@ def begin(root: Path = ROOT) -> dict:
     return _RUN
 
 
-def stamp(source: str, source_blob: str, root: Path = ROOT) -> dict:
-    """The stamp of one verdict reached in this process: the run, the time, and the source it was judged from. It goes
-    into the verdict's entry ("run"), and with it into --json and the .jsonl, so the run that writes the table later
-    (--write-from, --resume, a supervisor) records the judging run, not itself."""
+def stamp(source: str, source_blob: str, root: Path = ROOT, compile: str = "") -> dict:
+    """The stamp of one verdict reached in this process: the run, the time, the source it was judged from, and (since
+    #1256) the compile: compile_id() of the object and the function's digest in it. It goes into the verdict's entry
+    ("run"), and with it into --json and the .jsonl, so the run that writes the table later (--write-from, --resume, a
+    supervisor) records the judging run, not itself."""
     run = begin(root)
-    return {"id": run["id"], "tool": run["tool"], "at": utc_minute(), "source": source, "source_blob": source_blob}
+    out = {"id": run["id"], "tool": run["tool"], "at": utc_minute(), "source": source, "source_blob": source_blob}
+    if compile:
+        out["compile"] = compile
+    return out
+
+
+def compile_id(obj_sha256: str, digest: str) -> str:
+    """The record's `compile` of a function whose digest in an object file is `digest`; `obj_sha256`, the hex
+    SHA-256 of that file's bytes."""
+    return f"{COMPILE_FORMAT}:{obj_sha256[:32]}@{digest}"
 
 
 # --- records ------------------------------------------------------------------------------------------------------
@@ -153,7 +170,16 @@ def record(row: dict, mode: str, run: dict | None = None, prior: dict | None = N
             "at": str(run.get("at", "")) or utc_minute(), "tool": str(run.get("tool", "")),
             "source": str(run.get("source", "")) if mode == "judge" else "",
             "source_blob": str(run.get("source_blob", "")) if mode == "judge" else "",
-            "prior": row_hash(prior) if prior is not None and mode in ("restamp", "evidence") else ""}
+            "prior": row_hash(prior) if prior is not None and mode in ("restamp", "evidence") else "",
+            "compile": str(run.get("compile", "")) if mode == "judge" else ""}
+
+
+def same_record(a: dict | None, b: dict | None) -> bool:
+    """Whether two records are the same, over FIELDS (a column a ledger of an older header lacks reads as empty)."""
+    if a is None or b is None:
+        return a is b
+    return all((a.get(f) or "") == (b.get(f) or "") for f in FIELDS) and not a.get("_duplicate") \
+        and not b.get("_duplicate")
 
 
 def parse(text: str) -> dict[int, dict]:
@@ -242,8 +268,12 @@ def form(records: dict[int, dict]) -> list[str]:
                 out.append(f"{where}: a `judge` record names no source under src/")
             if not BLOB.match(r.get("source_blob") or ""):
                 out.append(f"{where}: a `judge` record without its source's blob id")
+            if r.get("compile") and not COMPILE.match(r["compile"]):
+                out.append(f"{where}: `compile` is not {COMPILE_FORMAT}:, 32 hex digits, @ and a digest")
         elif r.get("source") or r.get("source_blob"):
             out.append(f"{where}: a source on a `{mode}` record (only `judge` names one)")
+        if mode != "judge" and r.get("compile"):
+            out.append(f"{where}: a compile on a `{mode}` record (only `judge` names one)")
         if mode in ("restamp", "evidence"):
             if not ROW.match(r.get("prior") or ""):
                 out.append(f"{where}: a `{mode}` record without the row it rewrote (`prior`)")
@@ -273,7 +303,42 @@ def changed_columns(old: dict, new: dict) -> set[str]:
 CHAIN = 20   # how many `restamp` / `evidence` records back a branch may chain before its judged row
 
 
-def judge_problems(where: str, r: dict, row: dict, tool_rules, source_held) -> list[str]:
+class Hooks:
+    """The checks of #1256 that read more than the two callables above (check_change()'s keyword arguments):
+    `tool_compiles(blob)` whether that version of tools/equiv_test.py writes `compile` (COMPILE_LINE), and
+    `source_names(path, blob, address)` a problem when the source text at that blob does not name the function
+    at `address`, else None. Either None: that check is not made (a caller that cannot read git)."""
+
+    def __init__(self, tool_compiles=None, source_names=None):
+        self.tool_compiles, self.source_names = tool_compiles, source_names
+
+
+NO_HOOKS = Hooks()
+
+
+def unqualified(name: str) -> str:
+    """The identifier a source spells a data/functions/ name with: templates' arguments dropped, the last `::` part,
+    its leading identifier (`ns::C<T>::~C` -> `C`, `A::operator==` -> `operator`); '' when there is none."""
+    while True:
+        bare = re.sub(r"<[^<>]*>", "", name)
+        if bare == name:
+            break
+        name = bare
+    m = re.search(r"[A-Za-z_]\w*", name.split("::")[-1])
+    return m.group() if m else ""
+
+
+def names_function(text: str, address: int, name: str | None) -> bool:
+    """Whether a source's text names the function at `address`: its placeholder `fn_<address>` (a definition, an
+    alias or a `// fn_` comment), or the identifier of its data/functions/ name (unqualified()) as a whole word
+    (#1256: a record cannot name an unrelated file's blob for a row)."""
+    if re.search(rf"\bfn_{address:x}\b", text):
+        return True
+    word = unqualified(name or "")
+    return bool(word) and re.search(rf"(?<![\w]){re.escape(word)}(?![\w])", text) is not None
+
+
+def judge_problems(where: str, r: dict, row: dict, tool_rules, source_held, hooks: Hooks = NO_HOOKS) -> list[str]:
     """What is wrong with a `judge` record of `row` (it describes the row: checked by the caller)."""
     out = []
     rules = tool_rules(r.get("tool") or "")
@@ -282,15 +347,29 @@ def judge_problems(where: str, r: dict, row: dict, tool_rules, source_held) -> l
                    "reachable from HEAD (judged with an uncommitted or unmerged tool: commit it, or judge again)")
     elif str(rules) != row["rules"]:
         out.append(f"{where}: the row says rules {row['rules']}, the tool its record names has RULES {rules}")
-    if not source_held(r.get("source") or "", r.get("source_blob") or ""):
+    held = source_held(r.get("source") or "", r.get("source_blob") or "")
+    if not held:
         out.append(f"{where}: its record's source ({r.get('source')} at {(r.get('source_blob') or '')[:12]}) is no "
                    "version of that file at the merge base, at HEAD or in a commit between (judged on uncommitted "
                    "text: commit it, or judge again)")
+    # #1256: the record ties the row to its compile, and its source to the function
+    compiled = r.get("compile") or ""
+    if compiled:
+        m = COMPILE.match(compiled)
+        if m and m.group(1) != row.get("digest"):
+            out.append(f"{where}: its record's compile is of the digest {m.group(1)}, not the row's {row.get('digest')} "
+                       "(the row was not judged on the build its record names)")
+    elif rules is not None and hooks.tool_compiles is not None and hooks.tool_compiles(r.get("tool") or ""):
+        out.append(f"{where}: its record names no compile, though the tools/equiv_test.py it names records one")
+    if held and hooks.source_names is not None:
+        why = hooks.source_names(r.get("source") or "", r.get("source_blob") or "", row.get("address") or "")
+        if why:
+            out.append(f"{where}: {why}")
     return out
 
 
 def derived_problems(where: str, address: int, r: dict, row: dict, base_row: dict | None, tool_rules, source_held,
-                     branch_row, depth: int = 0) -> list[str]:
+                     branch_row, depth: int = 0, hooks: Hooks = NO_HOOKS) -> list[str]:
     """What is wrong with a `restamp` or `evidence` record of `row`: its prior must be the merge base's row, or a row
     recorded earlier in this branch that a run backs (judged, or itself restamped or filled from a backed row), and
     the row may differ from that prior only in the mode's columns."""
@@ -312,7 +391,7 @@ def derived_problems(where: str, address: int, r: dict, row: dict, base_row: dic
                 out.append(f"{where}: a `{mode}` record more than {CHAIN} rewrites from the row its branch judged")
             else:
                 backing = backed_problems(where, address, before_record, before, base_row, tool_rules, source_held,
-                                          branch_row, depth + 1)
+                                          branch_row, depth + 1, hooks)
                 if backing:
                     out.append(f"{where}: a `{mode}` record whose prior row, from earlier in this branch, no run "
                                f"backs: {backing[0].removeprefix(where + ': ')}")
@@ -332,24 +411,26 @@ def derived_problems(where: str, address: int, r: dict, row: dict, base_row: dic
 
 
 def backed_problems(where: str, address: int, r: dict, row: dict, base_row: dict | None, tool_rules, source_held,
-                    branch_row, depth: int) -> list[str]:
+                    branch_row, depth: int, hooks: Hooks = NO_HOOKS) -> list[str]:
     """Whether a row recorded earlier in the branch is backed by a run: judged, or derived from a backed row."""
     mode = r.get("mode")
     if mode == "judge":
-        return judge_problems(where, r, row, tool_rules, source_held)
+        return judge_problems(where, r, row, tool_rules, source_held, hooks)
     if mode in ("restamp", "evidence"):
-        return derived_problems(where, address, r, row, base_row, tool_rules, source_held, branch_row, depth)
+        return derived_problems(where, address, r, row, base_row, tool_rules, source_held, branch_row, depth, hooks)
     return [f"{where}: its record there is `{mode}`"]
 
 
 def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_records: dict[int, dict],
-                 head_records: dict[int, dict], tool_rules, source_held, branch_row=None) -> list[str]:
+                 head_records: dict[int, dict], tool_rules, source_held, branch_row=None, tool_compiles=None,
+                 source_names=None) -> list[str]:
     """The policy rule for a change (merge base -> HEAD), as problems. `tool_rules(blob)` is the RULES number of a
     version of tools/equiv_test.py reachable from HEAD with that blob id, or None when the blob is no such version;
     `source_held(path, blob)` says whether `path` held that blob at the merge base, at HEAD or in a commit between;
     `branch_row(address, row_hash)` is (row, its record) when a commit after the merge base (up to HEAD) had that
     row at that address with a record describing it, else None (a `restamp` or `evidence` of a row the branch
-    judged earlier)."""
+    judged earlier). `tool_compiles` and `source_names` (#1256): Hooks."""
+    hooks = Hooks(tool_compiles, source_names)
     out = []
     for a in sorted(head_table):
         row, base_row = head_table[a], base_table.get(a)
@@ -362,7 +443,7 @@ def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_
             out.append(f"{where}: a row {what} with no run record in {LEDGER_REL}: write rows with "
                        "tools/equiv_test.py --write (or --write-from of its own --json), never by hand")
             continue
-        if r == base_records.get(a):
+        if same_record(r, base_records.get(a)):
             out.append(f"{where}: a row {what}, but its record is the merge base's: the run that wrote it made none")
             continue
         if r.get("row") != row_hash(row):
@@ -371,9 +452,9 @@ def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_
             continue
         mode = r.get("mode")
         if mode == "judge":
-            out += judge_problems(where, r, row, tool_rules, source_held)
+            out += judge_problems(where, r, row, tool_rules, source_held, hooks)
         elif mode in ("restamp", "evidence"):
-            out += derived_problems(where, a, r, row, base_row, tool_rules, source_held, branch_row)
+            out += derived_problems(where, a, r, row, base_row, tool_rules, source_held, branch_row, hooks=hooks)
         elif mode == "backfill":
             out.append(f"{where}: a row {what} with a `backfill` record: a backfill grandfathers only rows the merge "
                        "base already had, unchanged")
@@ -381,7 +462,7 @@ def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_
             out.append(f"{where}: a row {what} whose record says no run stamped its verdict (mode {mode}: judged by "
                        "an older tools/equiv_test.py, or taken from a file no run of it wrote): judge it again")
     for a, r in sorted(head_records.items()):
-        if a < 0 or a not in head_table or head_table[a] != base_table.get(a) or r == base_records.get(a):
+        if a < 0 or a not in head_table or head_table[a] != base_table.get(a) or same_record(r, base_records.get(a)):
             continue
         # a record new in this change for a row it did not change (a backfill, a run that judged the row the same):
         # checked as a changed row's record is, so that no record is swapped for a weaker or a made-up one
@@ -393,9 +474,10 @@ def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_
             continue
         mode = r.get("mode")
         if mode == "judge":
-            out += judge_problems(where, r, row, tool_rules, source_held)
+            out += judge_problems(where, r, row, tool_rules, source_held, hooks)
         elif mode in ("restamp", "evidence"):
-            out += derived_problems(where, a, r, row, base_table.get(a), tool_rules, source_held, branch_row)
+            out += derived_problems(where, a, r, row, base_table.get(a), tool_rules, source_held, branch_row,
+                                    hooks=hooks)
         elif mode == "backfill":
             if a in base_records:
                 out.append(f"{where}: a `backfill` record in place of the merge base's record: a backfill only "

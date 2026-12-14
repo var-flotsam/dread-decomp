@@ -28,6 +28,12 @@ def git(root: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=root, env=env, check=True, capture_output=True, text=True).stdout
 
 
+def source(n: int) -> str:
+    """src/a.cpp's text: it names the three functions (#1256: a record's source must name its function)."""
+    return f"int fn_{int(A1, 16):x}() {{ return {n}; }}\nint fn_{int(A2, 16):x}() {{ return 0; }}\n" \
+           f"int fn_{int(A3, 16):x}() {{ return 0; }}\n"
+
+
 def entry(address: str, digest: str, verdict: str = "tested", detail: str = "tested; emulator", **kw) -> dict:
     """A verdict entry as equiv_test.py's judging loop makes it (before the stamp)."""
     return {"file": "src/a.cpp", "address": address, "digest": digest, "verdict": verdict, "detail": detail,
@@ -49,7 +55,7 @@ class Repo:
         (tmp / ".gitattributes").write_bytes(b"* text=auto eol=lf\n")
         self.table.write_text(HEADER + ROW1 + ROW2, encoding="utf-8")
         self.tool.write_text(f"# stand-in\nRULES = {equiv_test.RULES}  # today's\n", encoding="utf-8")
-        (tmp / "src" / "a.cpp").write_text("int f() { return 1; }\n", encoding="utf-8")
+        (tmp / "src" / "a.cpp").write_text(source(1), encoding="utf-8")
         self.commit("base")
         git(tmp, "checkout", "-q", "-b", "pr")
         vr._RUN = None
@@ -209,10 +215,10 @@ class TestPolicy(unittest.TestCase):
 
     def test_source_committed_later_in_the_branch_passes(self):
         r = self.repo
-        (r.root / "src" / "a.cpp").write_text("int f() { return 2; }\n", encoding="utf-8")
+        (r.root / "src" / "a.cpp").write_text(source(2), encoding="utf-8")
         stamp = r.stamp()
         r.commit("the source")
-        (r.root / "src" / "a.cpp").write_text("int f() { return 3; }\n", encoding="utf-8")
+        (r.root / "src" / "a.cpp").write_text(source(3), encoding="utf-8")
         r.write({**entry(A3, f"a3:{'3' * 32}"), "run": stamp})
         r.commit("judged on the source of the commit before")
         self.assertEqual(r.check()[0], 0)
@@ -448,6 +454,117 @@ class TestPolicy(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             equiv_test.record([{**entry(A1, f"a3:{'1' * 32}"), "verdict": "contradiction"}], path=r.table)
         self.assertFalse(r.ledger.exists())
+
+
+class TestCompileAndName(unittest.TestCase):
+    """#1256: a `judge` record names its compile (the object's hash and the function's digest in it), which must be
+    the row's digest, and its source must name the function."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.repo = Repo(Path(self._tmp.name))
+
+    def tearDown(self):
+        vr._RUN = None
+        self._tmp.cleanup()
+
+    def compiling_tool(self) -> None:
+        """The stand-in tool becomes a version that records the compile (RECORDS_COMPILE), committed."""
+        r = self.repo
+        r.tool.write_text(f"# stand-in\nRULES = {equiv_test.RULES}  # today's\nRECORDS_COMPILE = True\n",
+                          encoding="utf-8")
+        r.commit("a tool that records the compile")
+        vr._RUN = None
+
+    def test_the_real_tool_records_the_compile(self):
+        text = (Path(equiv_test.__file__)).read_bytes()
+        self.assertRegex(text, vr.COMPILE_LINE)
+
+    def test_compile_of_the_rows_digest_passes(self):
+        self.compiling_tool()
+        r = self.repo
+        d = f"a3:{'3' * 32}"
+        r.write({**entry(A3, d), "run": {**r.stamp(), "compile": vr.compile_id("f" * 64, d)}})
+        r.commit("judged")
+        code, out = r.check()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(vr.read(r.ledger)[int(A3, 16)]["compile"], f"o1:{'f' * 32}@{d}")
+
+    def test_no_compile_from_a_tool_that_records_one_fails(self):
+        self.compiling_tool()
+        r = self.repo
+        r.write({**entry(A3, f"a3:{'3' * 32}"), "run": r.stamp()})
+        r.commit("judged")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A3}: its record names no compile", out)
+
+    def test_compile_of_another_digest_fails(self):
+        self.compiling_tool()
+        r = self.repo
+        r.write({**entry(A3, f"a3:{'3' * 32}"), "run": {**r.stamp(), "compile": vr.compile_id("f" * 64, f"a3:{'4' * 32}")}})
+        r.commit("judged on another build")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn("not the row's", out)
+
+    def test_a_malformed_compile_fails_the_form(self):
+        rec = vr.record(dict(zip(vr.TABLE_FIELDS, [A1, "a3:x", "tested", "14", "d", "", ""])), "judge",
+                        {"id": "c" * 12, "tool": "d" * 40, "at": "2026-12-14T07:00Z", "source": "src/a.cpp",
+                         "source_blob": "e" * 40, "compile": "made up"})
+        self.assertTrue(any("`compile` is not" in p for p in vr.form({int(A1, 16): rec})))
+
+    def test_source_that_does_not_name_the_function_fails(self):
+        r = self.repo
+        (r.root / "src" / "b.cpp").write_text("int g() { return 1; }\n", encoding="utf-8")
+        r.commit("an unrelated file")
+        src = r.root / "src" / "b.cpp"
+        stamp = vr.stamp("src/b.cpp", vr.git_blob(src.read_bytes(), "src/b.cpp", r.root), r.root)
+        r.write({**entry(A3, f"a3:{'3' * 32}"), "run": stamp})
+        r.commit("judged, naming an unrelated file")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A3}: its record's source (src/b.cpp", out)
+        self.assertIn("does not name the function", out)
+
+    def test_source_naming_the_function_by_its_name_passes(self):
+        r = self.repo
+        (r.root / "data" / "functions").mkdir()
+        (r.root / "data" / "functions" / "main_00.csv").write_text(
+            "address,size,name,name_source,subsystem,status\n"
+            f"{A3},4,\"game::CThing<int>::~CThing\",rtti,game,M\n", encoding="utf-8")
+        (r.root / "src" / "b.cpp").write_text("CThing::~CThing() {}\n", encoding="utf-8")
+        r.commit("a named function")
+        src = r.root / "src" / "b.cpp"
+        stamp = vr.stamp("src/b.cpp", vr.git_blob(src.read_bytes(), "src/b.cpp", r.root), r.root)
+        r.write({**entry(A3, f"a3:{'3' * 32}"), "run": stamp})
+        r.commit("judged")
+        code, out = r.check()
+        self.assertEqual(code, 0, out)
+
+    def test_a_ledger_of_the_older_header_is_the_same_records(self):
+        # the base's ledger lacks `compile`; the head's, rewritten with today's header, holds the same records: no
+        # record counts as new (same_record()), so nothing is checked again
+        r = self.repo
+        r.write({**entry(A3, f"a3:{'3' * 32}"), "run": r.stamp()})
+        old = r.ledger.read_text(encoding="utf-8").splitlines()
+        cut = [line.rsplit(",", 1)[0] for line in old]   # (the last column, compile, taken off)
+        r.ledger.write_text("\n".join(cut) + "\n", encoding="utf-8")
+        r.commit("judged, the ledger in the older header")
+        git(r.root, "branch", "-f", "main", "HEAD")
+        r.ledger.write_text("\n".join(old) + "\n", encoding="utf-8")
+        r.commit("the same records, today's header")
+        code, out = r.check()
+        self.assertEqual(code, 0, out)
+
+    def test_names_function(self):
+        self.assertTrue(vr.names_function("void fn_7100000100() {}", 0x7100000100, None))
+        self.assertFalse(vr.names_function("void fn_71000001000() {}", 0x7100000100, None))
+        self.assertTrue(vr.names_function("void A::Run() {}", 0x7100000100, "ns::A<int>::Run"))
+        self.assertFalse(vr.names_function("void A::Runner() {}", 0x7100000100, "ns::A::Run"))
+        self.assertEqual(vr.unqualified("A::operator=="), "operator")
+        self.assertEqual(vr.unqualified("ns::C<T<int>>::~C"), "C")
+        self.assertEqual(vr.unqualified(""), "")
 
 
 class TestStampTravels(unittest.TestCase):
