@@ -12,7 +12,8 @@ writes it beside every row it writes (--write, --write-from, --restamp --write, 
   check --base REF  also the change since the merge base with REF (the policy job): every row it adds or changes
                     has a record new in it that describes it; a `judge` record names a version of tools/equiv_test.py
                     reachable from HEAD whose RULES is the row's rules, and a source blob its path held at the merge
-                    base, at HEAD or in a commit between; a `restamp` changed only the digest and an `evidence` only
+                    base, at HEAD or in a commit between, and that names the function (#1256), with its compile
+                    (`compile`, whose digest is the row's) when that version of the tool records one; a `restamp` changed only the digest and an `evidence` only
                     the proof and crosscheck columns, of the merge base's row or of a row an earlier commit of the
                     branch judged (or restamped or filled from one); no `backfill` or `unstamped` record for a row
                     it adds or changes; a record new for a row it did not change is checked the same way, and a

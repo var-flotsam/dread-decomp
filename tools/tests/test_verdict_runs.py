@@ -502,7 +502,11 @@ class TestCompileAndName(unittest.TestCase):
     def test_compile_of_another_digest_fails(self):
         self.compiling_tool()
         r = self.repo
-        r.write({**entry(A3, f"a3:{'3' * 32}"), "run": {**r.stamp(), "compile": vr.compile_id("f" * 64, f"a3:{'4' * 32}")}})
+        d = f"a3:{'3' * 32}"
+        r.write({**entry(A3, d), "run": {**r.stamp(), "compile": vr.compile_id("f" * 64, d)}})
+        records = vr.read(r.ledger)   # (the writer refuses such a stamp: the record is made by hand here)
+        records[int(A3, 16)]["compile"] = vr.compile_id("f" * 64, f"a3:{'4' * 32}")
+        vr.write(records, r.ledger)
         r.commit("judged on another build")
         code, out = r.check()
         self.assertEqual(code, 1)
@@ -520,7 +524,7 @@ class TestCompileAndName(unittest.TestCase):
         r.commit("an unrelated file")
         src = r.root / "src" / "b.cpp"
         stamp = vr.stamp("src/b.cpp", vr.git_blob(src.read_bytes(), "src/b.cpp", r.root), r.root)
-        r.write({**entry(A3, f"a3:{'3' * 32}"), "run": stamp})
+        r.write({**entry(A3, f"a3:{'3' * 32}"), "file": "src/b.cpp", "run": stamp})
         r.commit("judged, naming an unrelated file")
         code, out = r.check()
         self.assertEqual(code, 1)
@@ -537,7 +541,7 @@ class TestCompileAndName(unittest.TestCase):
         r.commit("a named function")
         src = r.root / "src" / "b.cpp"
         stamp = vr.stamp("src/b.cpp", vr.git_blob(src.read_bytes(), "src/b.cpp", r.root), r.root)
-        r.write({**entry(A3, f"a3:{'3' * 32}"), "run": stamp})
+        r.write({**entry(A3, f"a3:{'3' * 32}"), "file": "src/b.cpp", "run": stamp})
         r.commit("judged")
         code, out = r.check()
         self.assertEqual(code, 0, out)
@@ -556,6 +560,20 @@ class TestCompileAndName(unittest.TestCase):
         r.commit("the same records, today's header")
         code, out = r.check()
         self.assertEqual(code, 0, out)
+
+    def test_an_entry_edited_after_its_run_is_not_written(self):
+        # beyond #1256: a --json entry whose stamp names another source, or a compile of another digest, was edited
+        r = self.repo
+        d = f"a3:{'3' * 32}"
+        good = {**entry(A3, d), "run": {**r.stamp(), "compile": vr.compile_id("f" * 64, d)}}
+        self.assertIsNone(equiv_test.stamp_mismatch(good))
+        moved = {**good, "digest": f"a3:{'4' * 32}"}
+        self.assertIn("compile is not of the entry's digest", equiv_test.stamp_mismatch(moved))
+        other = {**good, "file": "src/b.cpp"}
+        self.assertIn("names the source src/a.cpp", equiv_test.stamp_mismatch(other))
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(equiv_test.record([moved], path=r.table), 1)
+        self.assertNotIn(A3, r.table.read_text(encoding="utf-8"))
 
     def test_names_function(self):
         self.assertTrue(vr.names_function("void fn_7100000100() {}", 0x7100000100, None))

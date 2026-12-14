@@ -29,6 +29,11 @@ The record. Every row equiv_test.py writes gets one record in data/verdict_runs.
   source        for `judge`: the file under src/ the function was judged from, and
   source_blob   its git blob id when it was read for judging
   prior         for `restamp` and `evidence`: the row hash of the row before the rewrite
+  compile       for `judge` (since #1256, 2026-12-14): the object file the function was judged from (the first 32 hex
+                digits of its SHA-256) and the function's digest in it, `o1:<hash>@<digest>`. Required of every
+                `judge` record naming a tools/equiv_test.py that writes it (COMPILE_LINE), and its digest must be the
+                row's; and the source blob must name the function (names_function(): its fn_<address>, or the
+                identifier of its data/functions/ name), so a record cannot name an unrelated file's blob
 
 What the policy check (tools/verdict_runs.py check, check_change()) then refuses, with no game data: a row added or
 changed against the merge base without a record new in the same change; a record that does not hash to its row; a

@@ -6025,6 +6025,23 @@ def record(out: list[dict], path: Path = TABLE, drop: dict[int, dict] | None = N
         return _record(out, path, drop)
 
 
+def stamp_mismatch(o: dict) -> str | None:
+    """Why an entry's run stamp does not belong to the entry (#1171, forged entries; beyond #1256), or None: a stamp
+    whose source is another file than the entry's, or whose compile names another digest than the entry's. Such an
+    entry was edited after its run (a --json file changed by hand, or a stamp copied from another verdict), so
+    nothing is written for it. A stamp with no compile (an older tool) is checked on its source alone; an entry with
+    no stamp is left to the record's `unstamped` mode."""
+    run = o.get("run")
+    if not isinstance(run, dict):
+        return None
+    if run.get("source") and run["source"] != o.get("file"):
+        return f"its run stamp names the source {run['source']}, not {o.get('file')}: the entry was edited after its run"
+    m = re.match(r"^o\d+:[0-9a-f]{32}@(\S+)$", str(run.get("compile") or ""))
+    if run.get("compile") and (not m or m.group(1) != o.get("digest")):
+        return "its run stamp's compile is not of the entry's digest: the entry was edited after its run"
+    return None
+
+
 def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     table = read_table(path)
     n = 0
@@ -6038,7 +6055,7 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     refused = 0
     for o in out:
         if o["file"].startswith("src/") and o["address"] and o["verdict"] in RECORDED and not o.get("limit"):
-            why = evidence_ok(o)
+            why = evidence_ok(o) or stamp_mismatch(o)
             if why is not None:   # (fails closed: nothing is written for it; see evidence_ok())
                 print(f"not recorded: {o['address']} ({o['verdict']}): {why}")
                 refused += 1
