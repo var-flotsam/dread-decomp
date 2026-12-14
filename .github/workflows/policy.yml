@@ -4,12 +4,17 @@
 name: checks
 
 on:
-  # `edited` too: a change of the pull request's base is one, and the run it starts checks against the new base
-  # (review of 2026-12-08, R2-19). A title or description edit runs it again as well.
+  # Not `edited` (2026-12-14, the CI cuts): a title or description edit re-ran every workflow (28% of all runs). A
+  # change of the pull request's base is an `edited` event too, so after one push a commit or re-run the workflows
+  # by hand (docs/maintaining.md). No job reads the title, the description or the labels from the event.
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
+  workflow_dispatch:
+  # Nightly: every step, the ones a pull request leaves to main included (the CI cuts, 2026-12-14).
+  schedule:
+    - cron: "7 1 * * *"
 
 permissions:
   contents: read
@@ -144,39 +149,44 @@ jobs:
       # code still spelling a named global's g_unk_<addr> placeholder or asm label.
       - name: Global name map
         run: python tools/rename_global.py --check
+      # ---- On a push to main, the nightly run and a manual run only (2026-12-14, the CI cuts) ----
+      # These never failed a pull request in the audit (240 policy jobs, 0 failures), so they left the per-PR set:
+      # a new gate starts here and earns a per-PR slot only after it catches something (docs/maintaining.md, "Gate
+      # admission"). A failure on main opens or updates the issue "CI failure on main" (nightly.yml); fix forward.
       # Documented unknowns (data/documented_unknowns.csv; owner, 2026-12-05): each row a neutral member or
       # slot name with evidence, its class and member still in its header, the comment above saying so.
       - name: Documented unknowns
+        if: github.event_name != 'pull_request'
         run: python tools/documented_unknowns.py --check
       # The virtual table addresses (data/vtable_addresses.csv) in the form tools/gen_vtable_addresses.py writes: one row
       # per class and per address, each table agreed on by enough source files, sorted, nothing edited by hand. The
-      # regeneration needs the dump and runs in the self-hosted check (`--check`; issue #1173).
+      # regeneration needs the dump and runs in the self-hosted check on every pull request that changes the file
+      # (`--check`, which also checks the form; issue #1173).
       - name: Vtable addresses in form (tools/gen_vtable_addresses.py --check-form)
+        if: github.event_name != 'pull_request'
         run: python tools/gen_vtable_addresses.py --check-form
       - name: Command index current (docs/commands.md)
+        if: github.event_name != 'pull_request'
         run: python tools/gen_commands.py --check
       - name: Reflected class headers current (include/reflected/)
+        if: github.event_name != 'pull_request'
         run: python tools/gen_classes.py --check
       # The documents a session reads before its first command (CLAUDE.md, the handoff, the follow-ups index), with
       # their sizes in the job summary, and the handoff's limit of about 100 lines (#1187; tools/doc_sizes.py). Over
       # its limit, the handoff fails the job: its detail goes to the journal or a follow-ups item.
       - name: Document sizes (job summary; the handoff's limit)
+        if: github.event_name != 'pull_request'
         run: python tools/doc_sizes.py --check --summary "$GITHUB_STEP_SUMMARY"
-      # The README's status card (tools/status_card.py) for this commit, in the job summary; on a pull
-      # request with what the change does to the whole binary. Tracked files only, never fails the job.
+      # The README's status card (tools/status_card.py) for this commit, in the job summary. Tracked files only,
+      # never fails the job.
       - name: Status card (job summary)
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          if [ -n "$BASE_REF" ]; then base="--base=origin/$BASE_REF"; else base=""; fi
-          python tools/status_card.py --summary "$GITHUB_STEP_SUMMARY" $base || echo "::warning::status card failed"
-      # Status per translation unit (tools/tu_status.py), under the card: the units by state and, on a pull
-      # request, the units the change moves. data/tu_status.csv itself is refreshed by the session that merges
-      # a round (docs/maintaining.md), so a stale file is a notice here, never a failure.
+        if: github.event_name != 'pull_request'
+        run: python tools/status_card.py --summary "$GITHUB_STEP_SUMMARY" || echo "::warning::status card failed"
+      # Status per translation unit (tools/tu_status.py), under the card: the units by state. data/tu_status.csv
+      # itself is refreshed by the session that merges a round (docs/maintaining.md), so a stale file is a notice
+      # here, never a failure.
       - name: Translation units (job summary)
-        env:
-          BASE_REF: ${{ github.base_ref }}
+        if: github.event_name != 'pull_request'
         run: |
-          if [ -n "$BASE_REF" ]; then base="--base=origin/$BASE_REF"; else base=""; fi
-          python tools/tu_status.py --summary "$GITHUB_STEP_SUMMARY" $base || echo "::warning::unit summary failed"
+          python tools/tu_status.py --summary "$GITHUB_STEP_SUMMARY" || echo "::warning::unit summary failed"
           python tools/tu_status.py --check || echo "::notice::data/tu_status.csv is behind data/functions/; the merging session refreshes it (tools/tu_status.py --write)"

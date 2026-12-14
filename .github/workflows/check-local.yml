@@ -129,14 +129,26 @@
 # the day (run 832, 2026-11-16). The build step raises its own PowerShell to Normal before it starts
 # Python, so check.py and its compiler processes start at Normal too. The first step prints the class the
 # job started at.
+#
+# Runners (2026-12-14, owner: a second runner on the same PC). Two runners, each with its own folder, Task Scheduler
+# task and checkout, prepared as above: the one labelled `dread` (dread-pc) runs the check of pull requests and
+# pushes; the one labelled `heavy` (dread-pc-2) runs the nightly and manual checks, the re-judge that follows them
+# (hours) and boot-nightly.yml, so a long re-judge never holds up a pull request's check. Each checkout has its own
+# build\check (and check.lock), build\equiv-ci, build\equiv-nightly, build\equiv-cache and copies of the P-code
+# caches, so the two never write one file, with one exception: the verdict times (build\equiv-times.csv), which
+# pr-rows on the `dread` runner reads and the re-judge writes. The `heavy` runner's .env sets DREAD_EQUIV_TIMES to
+# the `dread` runner's file and the re-judge step passes it as --times, so the two keep one history. Shared
+# read-only: orig\, build\recon, build\ghidra_export, build\cache (junctions), the toolchain cache and DREAD_PYTHON.
 
 name: check (self-hosted)
 
 on:
-  # `edited` too: a change of the pull request's base is one, and the runs it starts diff against the new base
-  # (review of 2026-12-08, R2-19). A title or description edit runs the jobs again as well; none is skipped.
+  # Not `edited` (2026-12-14, the CI cuts): a title or description edit re-ran every workflow. After a change of
+  # the pull request's base (also `edited`), push a commit or re-run the workflows by hand (docs/maintaining.md).
+  # The one input that is not in the commit, the label equiv-full-rejudge-read, is read from the API when the job
+  # runs, so a re-run sees a label added since.
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
   workflow_dispatch:
@@ -159,13 +171,11 @@ on:
 permissions:
   contents: read
 
-# A newer run of a pull request cancels its running one, except a title or description edit (`edited` with no base
-# in `changes`), which waits behind it; a base change cancels the run on the old base. A push or scheduled run is
-# never cancelled: it finishes, and a newer one waits (GitHub keeps one waiting run per group, the newest; review
-# of 2026-12-08, R2-19 and R2-20).
+# A newer run of a pull request cancels its running one. A push or scheduled run is never cancelled: it finishes,
+# and a newer one waits (GitHub keeps one waiting run per group, the newest; review of 2026-12-08, R2-20).
 concurrency:
   group: check-local-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base != null) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Changed paths (tools/changed_paths.py list: diff-tree, no renames, submodules counted) that make a pull request run the check: everything
@@ -203,6 +213,11 @@ env:
   # and this file only as the base branch changed them (tools/equiv_audit.py, older_head_clean()). One line, as above.
   EQUIV_TOOLS: >-
     ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable|branch_ranges|limited|winjob)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
+  # Changed paths that run the unflippable-branches check on a pull request (2026-12-14, the CI cuts: 74 runs, 0
+  # failures): its table, the verdicts that rest on it, the tool and what it loads. A push follows its range like the
+  # two optional steps above; the nightly and manual runs always run it. One line, as above.
+  UNFLIPPABLE_PATHS: >-
+    ^tools/(unflippable|asmdiff)\.py$|^tools/dread/|^tools/recon/image\.py$|^data/(unflippable_branches|equivalence)\.csv$|^\.github/workflows/check-local\.yml$
   FNLIST_PATHS: >-
     ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/(__init__|functions|library|names|paths)\.py$|^data/(library_symbols|function_list_changes|names|tu_map)\.csv$|^\.github/workflows/check-local\.yml$
 
@@ -211,10 +226,15 @@ jobs:
     name: changes
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
+    # pull-requests: read, for the label equiv-full-rejudge-read, read when the job runs (the `equiv` step)
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       decomp: ${{ steps.decide.outputs.decomp }}
       abi: ${{ steps.diff.outputs.abi }}
       fnlist: ${{ steps.diff.outputs.fnlist }}
+      unflippable: ${{ steps.diff.outputs.unflippable }}
       inputs: ${{ steps.inputs.outputs.hash }}
       equiv_rows: ${{ steps.equiv.outputs.rows }}
       equiv_formats: ${{ steps.equiv.outputs.formats }}
@@ -242,6 +262,7 @@ jobs:
             echo "paths=true" >> "$GITHUB_OUTPUT"
             echo "abi=true" >> "$GITHUB_OUTPUT"
             echo "fnlist=true" >> "$GITHUB_OUTPUT"
+            echo "unflippable=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # tools/changed_paths.py: NUL-separated, never quoted (a non-ASCII path is itself), no rename detection (a
@@ -262,6 +283,7 @@ jobs:
             echo "paths=true" >> "$GITHUB_OUTPUT"
             echo "abi=true" >> "$GITHUB_OUTPUT"
             echo "fnlist=true" >> "$GITHUB_OUTPUT"
+            echo "unflippable=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "$count files changed; the ones the check depends on:"
@@ -288,22 +310,38 @@ jobs:
             echo "(none: the list is checked against the dump only, not regenerated)"
             echo "fnlist=false" >> "$GITHUB_OUTPUT"
           fi
+          echo "the ones the unflippable-branches check depends on:"
+          if match "$UNFLIPPABLE_PATHS"; then
+            echo "unflippable=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "(none: that step is skipped)"
+            echo "unflippable=false" >> "$GITHUB_OUTPUT"
+          fi
       # The claim rows (proved, tested, behaves) of data/equivalence.csv the pull request adds or changes, against
       # the merge base as the diff above, uncapped (the check job fails past the cap: tools/equiv_audit.py pr-rows);
       # apart, the rows whose digest format or evidence columns alone changed, with their base digests (the check
       # job verifies each restamp on the code, or counts the row as changed). When the pull request changes a proof
       # tool (EQUIV_TOOLS), 4 of the claim rows it did not change as well, seeded by the merge base and the pull
       # request's number, so that pushing more commits does not draw them anew. `accepted`: the pull request has
-      # the label equiv-full-rejudge-read (a maintainer read a full re-judge by hand; docs/maintaining.md). Python's
-      # standard library only; nothing here fails the job.
+      # the label equiv-full-rejudge-read (a maintainer read a full re-judge by hand; docs/maintaining.md), read
+      # from the API now, not from the event, so re-running the workflow sees a label added after the push (the
+      # workflows no longer run on `edited`). A failed lookup counts as no label, which can only fail the check.
+      # Python's standard library only; nothing here fails the job.
       - id: equiv
         if: github.event_name == 'pull_request'
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          ACCEPTED: ${{ contains(github.event.pull_request.labels.*.name, 'equiv-full-rejudge-read') }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          ACCEPTED=false
+          if gh api "repos/$REPO/issues/$PR_NUMBER/labels" --jq '.[].name' > "$RUNNER_TEMP/labels.txt"; then
+            if grep -qx 'equiv-full-rejudge-read' "$RUNNER_TEMP/labels.txt"; then ACCEPTED=true; fi
+          else
+            echo "::warning::the pull request's labels could not be read: equiv-full-rejudge-read counts as absent"
+          fi
           base=$(git merge-base "$PR_BASE" "$PR_HEAD")
           git show "$base:data/equivalence.csv" > "$RUNNER_TEMP/eq_base.csv" 2>/dev/null || : > "$RUNNER_TEMP/eq_base.csv"
           git show "$PR_HEAD:data/equivalence.csv" > "$RUNNER_TEMP/eq_head.csv" 2>/dev/null || : > "$RUNNER_TEMP/eq_head.csv"
@@ -363,7 +401,9 @@ jobs:
       !cancelled() && vars.SELF_HOSTED_CHECK == 'true' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
       (needs.changes.result != 'success' || needs.changes.outputs.decomp == 'true')
-    runs-on: self-hosted
+    # Two runners (header, "Runners"): a pull request's or a push's check on the one labelled dread, the nightly and
+    # manual runs, whose re-judge follows them for hours, on the one labelled heavy.
+    runs-on: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && fromJSON('["self-hosted", "heavy"]') || fromJSON('["self-hosted", "dread"]') }}
     # actions: read, for this job only: the verdicts step below looks up the full re-judge run of the pull request's
     # head commit, or of an earlier commit of its branch (tools/equiv_audit.py over_cap_accepted()), when the pull
     # request is past the cap and labelled.
@@ -528,8 +568,10 @@ jobs:
       # branch at a time, each with a proof): every row's digest is the original's code and its proof holds again on
       # it, and every verdict of data/equivalence.csv that notes it rests on rows still rests on exactly those
       # (tools/unflippable.py --check). Needs the dump, so here and not in the policy job; seconds. Prints addresses
-      # and counts only.
+      # and counts only. Only when a pull request or push changes UNFLIPPABLE_PATHS, and on every nightly and manual
+      # run (2026-12-14, the CI cuts).
       - name: Unflippable branches (tools/unflippable.py --check)
+        if: needs.changes.result != 'success' || needs.changes.outputs.unflippable == 'true'
         shell: powershell
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
@@ -654,7 +696,8 @@ jobs:
       !cancelled() && vars.SELF_HOSTED_CHECK == 'true' &&
       ((github.event_name == 'schedule' && vars.SELF_HOSTED_EQUIV_NIGHTLY == 'true') ||
        (github.event_name == 'workflow_dispatch' && inputs.rejudge))
-    runs-on: self-hosted
+    # (only ever after a nightly or manual check, so always the heavy runner, where that check ran)
+    runs-on: [self-hosted, heavy]
     # (a seventh: about an hour and a quarter; a full pass by hand: about 8 hours, and a second pass for the rows
     # not reproduced)
     timeout-minutes: 600
@@ -695,6 +738,9 @@ jobs:
           }
           $sw = [Diagnostics.Stopwatch]::StartNew()
           $more = @('--cache', 'build\equiv-cache\judgments.json')
+          # The times file the check job's pr-rows reads lives in the other runner's checkout; the heavy runner's .env
+          # names it (header, "Runners"). Without it, this checkout's own build\equiv-times.csv.
+          if ($env:DREAD_EQUIV_TIMES) { $more += @('--times', $env:DREAD_EQUIV_TIMES) }
           if ($env:PARALLEL_GB -and $env:PARALLEL_JOBS) {
             $more += @('--parallel-gb', $env:PARALLEL_GB, '--jobs', $env:PARALLEL_JOBS)
           }

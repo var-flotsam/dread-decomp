@@ -1,0 +1,96 @@
+# What a failure on main or of the nightly runs does (2026-12-14, the CI cuts), and the nightly comparison of the
+# ruleset (R2-11, issue #1173).
+#
+# The gates that never failed a pull request left the per-PR set for the push to main and the nightly run
+# (policy.yml, build.yml, check-local.yml; docs/maintaining.md, "Gate admission"), so a failure there must not wait
+# for someone to look at the Actions tab: when one of those workflows concludes `failure` on main (a push, the
+# nightly schedule or a manual run), the `report` job opens the issue "CI failure on main", or comments on it when
+# it is already open, with the run's link. Close the issue once main is green again.
+#
+# The `ruleset` job (nightly and by hand) compares .github/rulesets/main.json with the live ruleset of main
+# (tools/ruleset_check.py); a difference fails it and reports the same way.
+#
+# GitHub runs a workflow_run or schedule workflow from the default branch's copy of this file, with this
+# repository's token; no code of the reported run is checked out or executed. issues: write for the two jobs only.
+name: nightly report
+
+on:
+  workflow_run:
+    workflows: ["checks", "build", "check (self-hosted)"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "47 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: report a failure on main
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the issue "CI failure on main"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_NAME: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_EVENT: ${{ github.event.workflow_run.event }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          title="CI failure on main"
+          body="The workflow **$RUN_NAME** failed on main ($RUN_EVENT, commit $RUN_SHA): $RUN_URL"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+            echo "commented on #$number"
+          else
+            gh issue create --title "$title" --body "$body (opened by .github/workflows/nightly.yml: fix forward, then close this issue; docs/maintaining.md, \"Gate admission\")"
+          fi
+
+  ruleset:
+    name: tracked ruleset is the live one
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
+        with:
+          submodules: false
+      # The ruleset named `main` (the id is looked up, not written here); standard library only.
+      - name: Compare .github/rulesets/main.json with the live ruleset (tools/ruleset_check.py)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          id=$(gh api "repos/$REPO/rulesets" --jq 'map(select(.name == "main")) | .[0].id // empty')
+          if [ -z "$id" ]; then echo "::error::no ruleset named main is visible to this token"; exit 1; fi
+          gh api "repos/$REPO/rulesets/$id" > "$RUNNER_TEMP/live.json"
+          python3 tools/ruleset_check.py --live "$RUNNER_TEMP/live.json"
+      - name: Open or update the issue "CI failure on main"
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="CI failure on main"
+          body="The tracked ruleset (.github/rulesets/main.json) is not the live one, or could not be read: $RUN_URL"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body (opened by .github/workflows/nightly.yml)"
+          fi

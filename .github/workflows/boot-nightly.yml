@@ -51,7 +51,8 @@ jobs:
   boot:
     name: boot distance
     if: vars.SELF_HOSTED_CHECK == 'true'
-    runs-on: self-hosted
+    # The heavy runner, whose checkout the nightly check refreshes (check-local.yml's header, "Runners").
+    runs-on: [self-hosted, heavy]
     timeout-minutes: 90
     env:
       LIFTED: build\port\lifted_all14

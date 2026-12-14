@@ -1317,6 +1317,27 @@ def unjudged_minors(table: dict[int, dict], statuses: dict[str, str]) -> list[st
     return sorted((a for a, s in statuses.items() if s == "m" and int(a, 16) not in table), key=lambda a: int(a, 16))
 
 
+def status_report(results: dict, rows: dict, reloc_lines: dict, show_all: bool = False) -> tuple[list[str], int]:
+    """The status lines (each function's relocation lines first) and the number of regressions (O before, not O
+    now). One line per function that does not match, every one with show_all (--all): the matching ones made a
+    97,809-line, 6.9 MB log a run (the CI cuts, 2026-12-14). A REGRESSION line is never left out, nor a relocation
+    line, and a count says how many matching functions were."""
+    out, regressions, hidden = [], 0, 0
+    for addr, (status, name, score) in sorted(results.items()):
+        flag = ""
+        if rows.get(addr, {}).get("status") == "O" and status != "O":
+            flag = "  REGRESSION (was O)"
+            regressions += 1
+        out += reloc_lines.get(addr, [])
+        if status == "O" and not show_all:
+            hidden += 1
+            continue
+        out.append(f"{status}  {addr}  {score:6.1%}  {name}{flag}")
+    if hidden:
+        out.append(f"({hidden} matching functions not listed; --all lists every function)")
+    return out, regressions
+
+
 def summary_counts(results: dict, rows: dict) -> tuple[dict[str, int], dict[str, int]]:
     """The summary line's O/m/M/W counts, as tools/progress.py counts them: a function whose row of
     data/functions/ has status L (library; `--update` never rewrites it) is left out and counted apart. An
@@ -1642,6 +1663,8 @@ def main() -> int:
     ap.add_argument("--version", help="dump version to diff against (required unless --compile-only)")
     ap.add_argument("--update", action="store_true", help="write statuses into data/functions/")
     ap.add_argument("-j", "--jobs", type=int, default=8, help="parallel compiles")
+    ap.add_argument("--all", action="store_true",
+                    help="list every function's status line; by default only those that do not match (O lines left out)")
     ap.add_argument("--no-reloc", action="store_true", help="skip the relocation target check")
     ap.add_argument("--compile-only", action="store_true",
                     help="only compile every source with the project toolchain; needs no dump (hosted CI)")
@@ -1817,16 +1840,9 @@ def run(args: argparse.Namespace) -> int:
             where.setdefault(addr, []).append((obj, e["symbol"]))
     print(f"cache: {len(pairs) - reused} of {len(pairs)} objects diffed, {reused} reused")
 
-    regressions = 0
-    for addr, (status, name, score) in sorted(results.items()):
-        old = rows.get(addr, {}).get("status")
-        flag = ""
-        if old == "O" and status != "O":
-            flag = "  REGRESSION (was O)"
-            regressions += 1
-        for line in reloc_lines.get(addr, []):
-            print(line)
-        print(f"{status}  {addr}  {score:6.1%}  {name}{flag}")
+    lines, regressions = status_report(results, rows, reloc_lines, args.all)
+    for line in lines:
+        print(line)
     # An O function no source defines any more is lost too, not only one that stopped matching: most often a
     # name the sources give it that data/functions/ does not carry (a rename outside tools/rename.py), so its
     # definition maps to no address. Not counted when a compile failed (its functions are missing then).

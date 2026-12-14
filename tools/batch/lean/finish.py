@@ -60,8 +60,8 @@ What stops a step:
                   accepted), then a form `fakematch.py --list` lists, in the run's sources (acceptable)
   10 declarations tools/hub_migrate.py leaves a file (LEFT: acceptable), or prints UNDONE, SKIP, BROKEN or ABORT, or
                   fails
-  11 gates        any gate fails: every gate CI's build, policy and check-local jobs run that runs here (gates()),
-                  check.py and name_check.py, policy_check.py --tree on the tree step 12 would commit (untracked
+  11 gates        any gate fails: the gates scoped to the run's own change, each also a per-PR CI gate (gates();
+                  the whole-tree ones are CI's alone), check.py and name_check.py, policy_check.py --tree on the tree step 12 would commit (untracked
                   files included), and the claim rows of data/equivalence.csv against the pull-request cap (over it:
                   split the pull request); every gate runs, so one stop lists them all. EQUIV-PRUNE lines from
                   check.py are handled (equiv_test.py --prune --write, then check.py again)
@@ -115,10 +115,8 @@ SHOWN = 10             # attention lines printed at a stop
 # of them, or anything in GUARDED, differs from HEAD.
 TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "decl_check",
-    "struct_check", "name_check", "policy_check", "port_sweep", "one_definition", "lost_matches", "fnlist_check", "ceiling_check",
-    "source_debt",
-    "family_read", "rename", "rename_global", "documented_unknowns", "gen_commands", "gen_classes", "doc_sizes",
-    "gen_vtable_classes", "gen_vtable_addresses", "abi_facts", "equiv_audit", "unflippable", "verdict_runs")}
+    "struct_check", "name_check", "policy_check", "lost_matches", "fnlist_check", "ceiling_check", "source_debt",
+    "family_read", "rename", "rename_global", "gen_vtable_addresses", "equiv_audit", "verdict_runs")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
 GUARDED = ("tools/",)   # every tool and what it imports, tracked or not, must be HEAD's (the guard)
 SOURCES = ("src", "include", "tools", "lib")   # a change here (top-level entries) runs step 9 again
@@ -697,23 +695,6 @@ def summary_gate(pattern: str | None, fails: str | None = None):
     return judge
 
 
-def tests_judge(code: int, t: str) -> list[str]:
-    if code != 0:
-        return [f"exit {code}"] + lines_with(t, "FAIL:", "ERROR:")[:6] + first_error(t, 2)
-    if re.search(r"^Ran \d+ tests?", t, re.M) and re.search(r"^OK", t, re.M):
-        return []
-    return ["no `Ran N tests` and `OK` lines: the output was not read"]
-
-
-def sweep_judge(code: int, text: str) -> list[str]:
-    """port_sweep.py: exit 0, its `files: ... failed N` line, and N = 0 (build.yml fails on any failed file)."""
-    found = summary_gate(r"^files: \d+ compiled \d+, failed \d+")(code, text)
-    if found:
-        return found
-    failed = int(re.search(r"^files: \d+ compiled \d+, failed (\d+)", text, re.M).group(1))
-    return [f"{plural(failed, 'file')} failed to compile for the port"] + lines_with(text, "FAIL")[:6] if failed else []
-
-
 def equiv_cap(c: Context) -> int:
     """The claim rows a pull request may add or change (tools/equiv_audit.py's CAP, which check-local.yml's
     `equiv_audit.py pr-rows` applies)."""
@@ -752,15 +733,20 @@ def equiv_base(c: Context, fp: dict) -> Path:
 
 
 def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
-    """Step 11's gates after check.py: every gate of .github/workflows/build.yml, policy.yml and check-local.yml that
-    runs here (tools/tests/test_batch_lean_finish.py holds the lists together), on `fp`, the tree as check.py left
-    it: policy_check --tree reads what step 12's commit would hold."""
+    """Step 11's gates after check.py, on `fp`, the tree as check.py left it: policy_check --tree reads what step 12's
+    commit would hold. Only gates scoped to what a run changes (its diff against the base, or the dump against
+    data/functions/), each one CI also runs on every pull request (tools/tests/test_batch_lean_finish.py holds the
+    lists together). The whole-tree gates whose inputs a run cannot change are left to CI (2026-12-14, the CI cuts:
+    step 11 took 23 to 27 minutes, about 20 of them repeating CI): the tool tests and gen_commands (finish refuses
+    to run while tools/ differs from HEAD), abi_facts, unflippable and gen_vtable_classes (the dump and data a run
+    does not write), gen_classes, doc_sizes and documented_unknowns, the whole-tree policy_check (--tree, --base and
+    --commits cover the change), the whole-tree fakematch --unset (step 9 ran it on the run's sources), and the two
+    x86-64 compiles (the port sweep and one_definition)."""
     py, b, v = c.py, c.base, c.version
     t = c.tool
     return [
         ("policy_check --tree", [py, t("policy_check"), "--tree", fp.get("tree") or "HEAD", "--against", b],
          summary_gate(r"^policy: \d+ files of tree \S+ changed since \S+ checked, 0 problems", "policy:")),
-        ("policy_check", [py, t("policy_check")], summary_gate(r"^policy: \d+ files checked, 0 problems", "policy:")),
         ("policy_check --base", [py, t("policy_check"), "--base", b],
          summary_gate(r"^policy: \d+ files checked, 0 problems", "policy:")),
         ("policy_check --commits", [py, t("policy_check"), "--commits", f"{b}..HEAD"],
@@ -769,13 +755,9 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
         ("struct_check", [py, t("struct_check"), "--base", b], summary_gate(r"^PASS struct_check", "WORSE")),
         ("fakematch --ratchet", [py, t("fakematch"), "--ratchet", "--base", b],
          summary_gate(r"^PASS fakematch ratchet", "FAIL")),
-        ("fakematch --unset", [py, t("fakematch"), "--unset", "--strict"],
-         summary_gate(r"^\d+ files: \d+ reads of a variable that is not set")),
         ("lost_matches", [py, t("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
         ("fnlist_check", [py, t("fnlist_check"), "--base", b], summary_gate(r"^counted \(not L\): ")),
         ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
-        ("one_definition --base", [py, t("one_definition"), "--base", b],
-         summary_gate(r"^one definition --base: ", "RAISED")),
         ("source_debt", [py, t("source_debt"), "--base", b, "--enforce"],
          summary_gate(r"^(PASS|FAIL) source debt", "FAIL source debt")),
         ("family_read", [py, t("family_read"), "check", "--base", b], summary_gate(r"^data/family_reads\.csv: ok")),
@@ -783,31 +765,16 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
          summary_gate(r"^verdict_runs: \d+ rows, .*; 0 problems$", "verdict_runs:")),
         ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
         ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
-        ("documented_unknowns", [py, t("documented_unknowns"), "--check"],
-         summary_gate(r"^data/documented_unknowns\.csv: \d+ row")),
-        ("gen_commands", [py, t("gen_commands"), "--check"], summary_gate(r"^gen_commands: docs/commands\.md is current")),
-        ("gen_classes", [py, t("gen_classes"), "--check"], summary_gate(None)),
-        ("doc_sizes", [py, t("doc_sizes"), "--check"], summary_gate(r"Read before the first command")),
         ("name_check", [py, t("name_check"), "--version", v, "--strict"],
          summary_gate(r"^name_check: \d+ references under")),
-        ("port_sweep", [py, t("port_sweep"), "--version", v, "--jobs", "8"], sweep_judge),
-        ("one_definition", [py, t("one_definition"), "--jobs", "8"],
-         summary_gate(r"^one definition: STRONG 0, BODIES 0, TYPES 0, SIGNATURES 0, STALE 0, NOT COMPILED 0;",
-                      "STALE")),
         ("fnlist_check --version", [py, t("fnlist_check"), "--version", v],
          summary_gate(r"^data/functions/ agrees with the dump")),
-        ("gen_vtable_classes", [py, t("gen_vtable_classes"), "--version", v, "--check"],
-         summary_gate(r"^data/vtable_classes\.csv: up to date")),
         ("gen_vtable_addresses --check-form", [py, t("gen_vtable_addresses"), "--check-form"],
          summary_gate(r"^data/vtable_addresses\.csv: in form", "FAIL")),
         ("gen_vtable_addresses", [py, t("gen_vtable_addresses"), "--version", v, "--check"],
          summary_gate(r"^data/vtable_addresses\.csv: up to date", "FAIL")),
-        ("unflippable", [py, t("unflippable"), "--version", v, "--check"], summary_gate(r"^\d+ rows, 0 problems")),
-        ("abi_facts", [py, t("abi_facts"), "--version", v, "--check-result-used"],
-         summary_gate(r"^\d+ functions, \d+ indirect targets; .* 0 differ from the whole-graph fixed point")),
         ("equivalence cap", [py, t("equiv_audit"), "changed", "--base", c.rel(c.out / "finish" / "equivalence_base.csv"),
                              "--head", "data/equivalence.csv"], cap_judge(equiv_cap(c))),
-        ("tool tests", [py, "-m", "unittest", "discover", "-s", "tools/tests", "-t", "."], tests_judge),
     ]
 
 
@@ -851,16 +818,12 @@ def step_gates(s: Step):
                "decl_before": (before.read_text(encoding="utf-8", errors="replace").splitlines() or [""])[0].strip()
                if before.exists() else "",
                "decl_after": next((x.strip() for x in texts.get("decl_check", "").splitlines()
-                                   if x.startswith("decl_check:")), ""),
-               "port_sweep": next((x.strip() for x in texts.get("port_sweep", "").splitlines()
-                                   if x.startswith("files: ")), ""),
-               "tests": next((x.strip() for x in texts.get("tool tests", "").splitlines()
-                              if re.match(r"Ran \d+ tests?", x)), "")}
+                                   if x.startswith("decl_check:")), "")}
     if problems:
         firsts = [f"{n}: {found[0]}" for n, found in problems]
         rest = [f"{n}: {x}" for n, found in problems for x in found[1:]]
         raise Stop(f"{plural(len(failed), 'gate')} failed: {', '.join(failed)}", firsts + rest)
-    s.line = f"check.py and {len(gates(c, after))} more gates pass (CI's build, policy and check-local gates)" + \
+    s.line = f"check.py and {len(gates(c, after))} more gates pass (the run's own; CI runs the whole-tree ones)" + \
         (f"; {len(prune)} equivalence rows pruned" if prune else "")
 
 

@@ -42,5 +42,28 @@ class SummaryCounts(unittest.TestCase):
         self.assertEqual(check.library_clause({"O": 0, "m": 0, "M": 0, "W": 0}), "")
 
 
+@unittest.skipIf(check is None, "pyelftools is not installed")
+class StatusLines(unittest.TestCase):
+    """Only the functions that do not match are listed unless --all (the CI cuts, 2026-12-14)."""
+
+    RESULTS = {"0x1": result("O"), "0x2": result("m"), "0x3": result("W"), "0x4": result("O")}
+    ROWS = {"0x1": {"status": "O"}, "0x2": {"status": "U"}, "0x3": {"status": "O"}, "0x4": {"status": "U"}}
+    RELOC = {"0x4": ["RELOC  0x4  a -> b"]}
+
+    def test_matching_functions_are_counted_not_listed(self):
+        lines, regressions = check.status_report(self.RESULTS, self.ROWS, self.RELOC)
+        self.assertEqual(regressions, 1)
+        self.assertEqual(lines, ["m  0x2  100.0%  name", "W  0x3  100.0%  name  REGRESSION (was O)",
+                                 "RELOC  0x4  a -> b",
+                                 "(2 matching functions not listed; --all lists every function)"])
+
+    def test_all_lists_every_function(self):
+        lines, regressions = check.status_report(self.RESULTS, self.ROWS, self.RELOC, show_all=True)
+        self.assertEqual(regressions, 1)
+        self.assertEqual(lines, ["O  0x1  100.0%  name", "m  0x2  100.0%  name",
+                                 "W  0x3  100.0%  name  REGRESSION (was O)", "RELOC  0x4  a -> b",
+                                 "O  0x4  100.0%  name"])
+
+
 if __name__ == "__main__":
     unittest.main()

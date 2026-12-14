@@ -63,6 +63,10 @@ gh api repos/var-flotsam/dread-decomp/rulesets --method POST --input .github/rul
 | Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline, and reports as passing when `SELF_HOSTED_CHECK` is unset) must pass, and the branch must be up to date with `main` (`strict_required_status_checks_policy`; the live ruleset has it, and the tracked file was made to say exactly what the live one says on 2026-12-09: the live ruleset is the authority) |
 | Bypass | Repository admins, **through a pull request only**: the maintainer can merge their own PR without a second reviewer, but still can't push to `main` directly. The bypass also skips the required checks, so sessions never ask for it (`gh pr merge --admin`; `CLAUDE.md`, "Pushing and merging"): with the last-push approval off (2026-11-11) a green pull request merges without it. **It is also used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merges a pull request that is behind `main`, and GitHub records the push as a bypass of the strict rule; 40 of the 88 most recent rule evaluations on `main` were such bypasses, #782 and #800 among them, which merged into a tree that did not build. While the bypass actor stays in the ruleset, merge only when `gh pr view <n> --json mergeStateStatus` says `CLEAN` (up to date and green), with `--match-head-commit <sha>` |
 
+Since 2026-12-14 (R2-11, issue #1173) the nightly report workflow (`.github/workflows/nightly.yml`) compares the
+tracked file with the live ruleset every night (`tools/ruleset_check.py`): a difference fails the job and opens or
+updates the issue "CI failure on main". Change the live ruleset and the tracked file together.
+
 When there are other maintainers, require one approving code-owner review again and remove the bypass, so
 every change gets a second pair of eyes. Until then the required checks are the review, and the coordinator of
 a piece of work merges it; the owner merges major, sweeping revisions of `main` (`CLAUDE.md`, "Pushing and
@@ -166,6 +170,24 @@ included, than main's hook process. Both are a convenience against mistakes,
 not a security boundary. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
 either takes effect only once the main checkout is fast-forwarded; if either script is missing there, the hook
 lets every command through.
+
+## Gate admission
+
+Since 2026-12-14 (the CI cuts; docs/reference.md, "Decisions made": the owner delegated the call, the coordinator
+chose) a check earns its place on every pull request by catching something:
+
+- **A new gate starts on `main` and nightly**: a step with `if: github.event_name != 'pull_request'` in
+  `policy.yml`, `build.yml` or `check-local.yml`, which run on a push to `main`, on their nightly schedule and by
+  hand. A failure there opens or updates the issue "CI failure on main" (`.github/workflows/nightly.yml`); fix
+  forward, then close the issue.
+- **It gets a per-PR slot only after it catches something** there (a real problem, not its own bug): its pull
+  request names the failure. A gate whose inputs are a few paths can run on a pull request only when they change
+  (a paths filter, as `ABI_PATHS`, `FNLIST_PATHS`, `UNFLIPPABLE_PATHS` and `TOOL_TEST_PATHS` do).
+- Never on this list: `check.py` (no lost match), the content policy (no game data, no home paths) and the compile.
+  The required checks `policy`, `compile` and `check` report on every pull request head; a step may skip, the job
+  may not where it should run (a skipped required job counts as passing).
+- The batch kit's step 11 (`tools/batch/lean/finish.py`, `gates()`) runs only gates scoped to a run's change, each
+  one a per-PR CI gate (`tools/tests/test_batch_lean_finish.py` holds the two lists together).
 
 ## Merging a pull request
 
@@ -419,11 +441,11 @@ merging `main` into a branch. `workflow_dispatch` lets you start a run by hand
 from the Actions tab.
 
 For a stacked PR (based on another PR's branch), change its base to `main` *before* merging and
-deleting the lower branch; otherwise GitHub closes it. After changing a base, wait for the new runs of
-`policy`, `compile` and `check` (a base change is an `edited` event, which all three workflows run on since
-2026-12-09) and merge only when they are green: the earlier runs checked the branch against the old base.
-A base change cancels a running `compile` or `check` of the old base; a title or description edit (also an
-`edited` event, but with no base in the event's `changes`) waits behind a running one instead of cancelling it.
+deleting the lower branch; otherwise GitHub closes it. After changing a base, start new runs of `policy`,
+`compile` and `check` (push a commit, such as a merge of `main`, or re-run the three workflows from the Actions
+tab) and merge only when they are green: the earlier runs checked the branch against the old base. Since
+2026-12-14 no workflow runs on `edited` (a base change, a title or a description edit), so nothing starts them by
+itself; a title or description edit no longer re-runs anything.
 
 A push run of `check` on `main` decides from the tree, not from the push: it runs unless a check with exactly
 that tree's inputs already passed, and it is never cancelled by a later push (a newer one waits). A merge that
@@ -487,8 +509,8 @@ on by its own repository variable, and a full pass by hand:
   verified), the step fails: it does not sample. The way through: run the workflow by hand on the pull request's
   branch with `rejudge` ticked (below). The pull request must carry the rows as that run left them: the run judges
   the committed rows and passes only if each fresh verdict is at least as good. A maintainer reads that run, then
-  adds the label `equiv-full-rejudge-read` to the pull request and edits its description (an `edited` event runs
-  the check again with the label; re-running a job alone does not see a new label).
+  adds the label `equiv-full-rejudge-read` to the pull request and re-runs the `check (self-hosted)` workflow's
+  jobs (all of them: the `changes` job reads the labels from the API when it runs, since 2026-12-14).
   **What the step checks** (`equiv_audit.py`, `over_cap_accepted()`, looked up with the gh CLI under the job's
   `actions: read`): the label is on the pull request, and a `workflow_dispatch` run of `check-local.yml` concluded
   `success` with its `re-judge verdicts` job concluded `success` (not skipped, as it is when `rejudge` was not
