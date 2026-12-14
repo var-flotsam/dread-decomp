@@ -58,10 +58,11 @@ The proof (prove()), on the original's code alone, nothing sampled:
              branch is decided when a form of its condition is decided by the facts of the same form; the argument
              recorded is the set of forms used ("contradiction" for a suffix closed as impossible).
   spills     where the paths above refuse, the proof is tried once more keeping the stack across calls, when the
-             function's frame never escapes (_private_frame: following every path from the entry, no value made
-             from sp is ever an argument or the target of a call, or stored anywhere, so no callee is given an
-             address in the frame). Then a store whose address is sp's root term plus a constant at or above sp's
-             own at a call (the frame the function has allocated: a callee writes below the sp it is called with)
+             function's frame never escapes (_private_frame: following every path from the entry and from every
+             block the entry does not reach, no value made from sp is ever an argument or the target of a call,
+             or stored anywhere, so no callee is given an address in the frame). Then a store whose address is
+             sp's root term plus a constant at or above sp's own at a call (the frame the function has allocated:
+             in the emulator's model a callee writes below the sp it is called with)
              is still the last store of its bytes after the call, and a load of exactly those bytes reads what it
              stored (as above, and for `stp` and `ldp` of general registers too, part by part). Such a proof's
              argument names `spill`; a proof that needs no spill is what it was.
@@ -74,7 +75,9 @@ other thread writes it between two of those; the emulator test runs one thread),
 NULL_PAGE; the code is entered only at its entry (checked as above); and (spills) a callee writes the caller's frame
 only through addresses in it that the caller gave it (in an argument register, or stored where it can read them;
 tools/pcode_emu.py writes the stack only as out-parameters through x0-x8 and through stack objects whose address
-escaped) and below the sp it is called with. These are the emulator test's own model: what it runs, it runs under
+escaped) and below the sp it is called with. That last is the emulator's model, not AAPCS64's: a real callee
+reads, and may write, the arguments passed on the stack above that sp, which the emulator never does (it writes the
+stack only through out-parameters in x0-x8). These are the emulator test's own model: what it runs, it runs under
 them.
 
 Which instructions then never run (cut_instructions()): those the function's entry reaches through the graph, but
@@ -886,14 +889,13 @@ def prove(code: bytes, base: int, branch: int, taken: bool) -> Proof:
         raise Refused(f"{branch:#x}: both of its outcomes go to the next instruction")
     try:
         return _prove(g, k, taken, False)
-    except Refused:
+    except Refused as plain:
         if not _private_frame(g):
             raise
         try:
             return _prove(g, k, taken, True)
-        except Refused:
-            pass
-        raise
+        except Refused as kept:
+            raise Refused(f"{plain}; with spills kept: {kept}") from None
 
 
 def _prove(g: _Graph, k: int, taken: bool, spill: bool) -> Proof:
@@ -936,13 +938,18 @@ def _private_frame(g: _Graph) -> bool:
     every path from the entry, a register that may hold a value made from sp (sp itself, and whatever an
     instruction that reads one writes; a load reads memory, never such a value, as none is ever stored; a call
     leaves none in the registers it writes) is never an argument register or the target of a call or tail call,
-    and never stored, however (the data registers of a store, of an atomic, an exclusive or a release)."""
+    and never stored, however (the data registers of a store, of an atomic, an exclusive or a release). A block
+    the entry does not reach (a landing pad, code entered through a pointer in data) is a way in too, with every
+    register taken as one that may hold such a value."""
     from capstone import arm64_const as c
     from dread import renaming, symbolic
     sp = ("sp",)
     callee_gets = set(renaming.ARGS) | {("x", 8)}
     state: dict[int, frozenset] = {0: frozenset({sp})}
-    todo = [0]
+    every = {sp, symbolic.FLAGS} | callee_gets | {x for op in g.ops for x in (*op.uses, *op.defs) if x is not None}
+    for s in set(g.starts) - _reach(g):
+        state[s] = frozenset(every)
+    todo = list(state)
     while todo:
         s = todo.pop()
         made = set(state[s])

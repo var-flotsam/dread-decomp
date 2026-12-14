@@ -377,6 +377,25 @@ class Spills(unittest.TestCase):
         with self.assertRaises(uf.Refused):
             self.prove(items, at)
 
+    def test_a_block_with_no_way_in_counts(self):
+        # a landing pad after the last ret: add x0, sp, #8; bl; b <the test of x0>. Entered there, a callee is
+        # given the slot's address (and may keep it), then the path from the test on spills, calls and reloads
+        # without passing the pad: the frame is not private.
+        items, at = self.spilled([("bl",)])
+        self.assertEqual(self.prove(items, at).argument, "spill+value")
+        pad = items + [("addsp", 0, 8), ("bl",), ("b", 1)]
+        code, a = self.code(pad)
+        self.assertFalse(uf._private_frame(uf._graph(code, a)))
+        with self.assertRaises(uf.Refused) as e:
+            self.prove(pad, at)
+        self.assertNotIn("with spills kept", str(e.exception))   # (not tried: the frame escapes)
+
+    def test_both_reasons(self):
+        items, at = self.spilled([("bl",), ("str", 8, 31, 31, 8), ("bl",)])   # (a store over the slot)
+        with self.assertRaises(uf.Refused) as e:
+            self.prove(items, at)
+        self.assertIn("; with spills kept: ", str(e.exception))
+
     def test_a_proof_without_a_spill_is_what_it_was(self):
         # the same test twice with no call between: the paths prove it, and the argument names no spill
         items = [("subsp", 32), ("cbz", 64, 0, 6), ("str", 8, 0, 31, 8), ("ldr", 8, 1, 31, 8), ("cbz", 64, 1, 6),
