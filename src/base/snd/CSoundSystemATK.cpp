@@ -718,7 +718,6 @@ static inline void* Allocate(UnkAtkHeap* heap, u64 size, u64 align) {
 
 // The sub-allocator for the engine's work buffers and the two engine heaps, with their memory
 // (0x600000, 0x800000 and 0x6000000 bytes). The sound system is published in g_unk_7101d685c8.
-extern base::UnkSubAllocator g_unk_7108b69000;
 extern char g_unk_7101d69000[];
 extern char g_unk_7102369000[];
 extern char g_unk_7102b69000[];
@@ -726,11 +725,9 @@ void fn_7100081500(base::UnkSubAllocator* self);  // shuts the sub-allocator dow
 
 // The nn::atk objects this sets up (static, in the library's data) and the library functions
 // used, all of them the statically linked library's (status L); names are placeholders.
-extern u8 g_unk_7108b6abc8[] __attribute__((visibility("hidden")));  // the sound archive player's block
 extern u8 g_unk_7108b6acf8[] __attribute__((visibility("hidden")));  // the listeners and effects
 extern u8 g_unk_7108b6ad30[] __attribute__((visibility("hidden")));  // the sound category's registry record
 extern u8 g_unk_7108b6b1c8[] __attribute__((visibility("hidden")));  // the async thread
-extern u8 g_unk_7108b6bd10[] __attribute__((visibility("hidden")));  // the sound archive
 void fn_710120a2c0(void* params);
 u64 fn_710120a344(void* params);
 bool fn_710120ade0(void* params, void* buffer, u64 size);

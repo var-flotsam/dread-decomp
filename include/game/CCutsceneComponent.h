@@ -11,6 +11,9 @@ struct UnkSideFound_b49;
 struct UnkTriggerListElement;
 struct UnkElem_0x88;
 struct UnkCutsceneEntry_A5_b68;
+struct UnkCutsceneComponent_b49a3;
+// Loads the component's pack when it holds none (src/game/CCutsceneComponent/CCutsceneComponent_LoadPack_l7a6758.cpp).
+void fn_71007a6758(UnkCutsceneComponent_b49a3* self);
 void fn_71007a8280(void* object);
 void fn_71007a8eec(void* self);
 void fn_71007abba4(UnkCutsceneEntry_A5_b68* dst, UnkCutsceneEntry_A5_b68* src);

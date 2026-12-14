@@ -5,6 +5,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkTU811.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -52,7 +53,6 @@ void fn_71005521a0(UnkEmmyAI_b57a3* self, UnkEmmyIdEvent_b57a3* event) {
 
 struct UnkStruct_710117af10;
 struct UnkCls_710117af10;
-extern CStrId g_unk_71726e1fc0 __attribute__((visibility("hidden")));
 
 struct UnkEmmyAIStagger_b57a3 {
     u8 pad_0x0[0x30];

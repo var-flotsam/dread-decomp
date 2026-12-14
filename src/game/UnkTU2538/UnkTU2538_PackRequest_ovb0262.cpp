@@ -30,7 +30,6 @@ inline UnkMaskedId::UnkMaskedId() { fn_7100c939dc(this); }
 
 struct UnkPackManager_b0163;
 
-UnkPackRef_b0163 fn_7101199f08(UnkPackManager_b0163* self, const CFilePathStrId& path);
 UnkPackRef_b0163 fn_7101197008(UnkPackManager_b0163* self, const CFilePathStrId& path, const UnkMaskedId& id,
                                   bool flag);
 void fn_7100da6748();

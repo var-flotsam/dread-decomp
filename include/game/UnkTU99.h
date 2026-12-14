@@ -4,6 +4,7 @@
 // 0x71000f43c0-0x71001043e4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/snd/UnkSoundSystemATK.h"
+#include "base/UnkDefaultAllocator.h"
 #include "types.h"
 
 struct UnkSoundStart;
@@ -39,3 +40,9 @@ bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b);
 bool fn_71000fdfd8(base::snd::UnkSoundSystemATK* self, const base::global::CFilePathStrId& path, f32 value);
 extern u8 g_unk_7108b6b3c0[] __attribute__((visibility("hidden")));
 extern u8 g_unk_7108b6b600[] __attribute__((visibility("hidden")));
+// The sub-allocator for the engine's work buffers and the two engine heaps.
+extern base::UnkSubAllocator g_unk_7108b69000;
+// The unit's static data: the sound archive player's block and what follows it.
+extern u8 g_unk_7108b6abc8[] __attribute__((visibility("hidden")));
+// The sound archive (nn::atk, set up by the unit's static initialiser).
+extern u8 g_unk_7108b6bd10[] __attribute__((visibility("hidden")));
