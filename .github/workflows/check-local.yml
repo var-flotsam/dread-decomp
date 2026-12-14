@@ -76,7 +76,9 @@
 # fails before it judges anything. A fresh verdict worse than the committed one fails (proved > tested = behaves >
 # inconclusive > fail). A `tested` or `behaves` row that comes back inconclusive, or a row with no fresh verdict,
 # is "not reproduced" and is judged once more in the same job with twice the budget; it fails only if it is still
-# not reproduced. A `proved` row has no such allowance: both proofs are deterministic and come before the bounded
+# not reproduced. A row stopped at the pull-request half's time limit is TIMED OUT, never a disagreement: it too is
+# judged once more with twice the limit, and still timed out it fails only if the pull request changed it (a sampled
+# row is a warning). A `proved` row has no such allowance: both proofs are deterministic and come before the bounded
 # emulator, and a stopped cross-check stays `proved`, so a `proved` row that comes back as anything else lost its
 # proof.
 #   - a pull request, when SELF_HOSTED_EQUIV_PR is 'true': the `changes` job lists the claim rows the pull request
@@ -496,9 +498,18 @@ jobs:
       # commit alone, and prints the paths it compared), and no newer full re-judge of the head's verdict inputs
       # failed. pr-rows looks the runs up with the gh CLI (GH_TOKEN, actions: read above); a push after the label that
       # changes a verdict input fails the step again until a new full re-judge passes. Then `run` judges them, and the 4 unchanged rows sampled when a proof tool changed;
-      # a fresh verdict worse than the committed one fails the check. The worst case, which must fit the step's
-      # timeout: 16 rows, each stopped at 240 s in pass 1 (--budget 40: the cross-check stops at 200 s, before) and
-      # 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the marked sources (about 10 minutes).
+      # a fresh verdict worse than the committed one fails the check. A row stopped at the time limit is TIMED OUT
+      # (with the seconds it was stopped past), not a disagreement, and is judged again in pass 2 at twice the limit;
+      # still timed out, a row the pull request changed fails the step and asks for a judge by hand with no limit,
+      # and a sampled row (sampled.txt, written by pr-rows) is a warning: the pull request did not change it (#1241
+      # and #1243 failed on 0x710119780c, sampled, about 300 s). Each limited pass's seconds per row are kept in
+      # build\equiv-times.csv, and pr-rows leaves out a sampled row whose last recorded time is 80% of the limit
+      # (192 s) or more, or that timed out. The worst case, which must fit the step's timeout, is unchanged by
+      # that: 16 rows (12 changed and 4 sampled), each stopped at 240 s in pass 1 (--budget 40: the cross-check
+      # stops at 200 s, before) and 480 s in pass 2, so 16 x 720 s = 192 minutes, plus pr-rows' build of the
+      # marked sources (about 10 minutes), within the 210. A sampled row with no recorded time, or one that has
+      # slowed since its last judge, can still run to both limits; a skipped row only takes the slow ones it
+      # knows of out of the usual case (0x710119780c alone cost 240 + about 300 s on every branch).
       # A `changes` job that did not succeed fails the step (the rows are unknown). equiv_test.py's own output stays
       # in build\equiv-ci.
       - name: Verdicts this pull request adds or changes (tools/equiv_audit.py)
@@ -530,7 +541,7 @@ jobs:
           # nor truncates its file, so an empty ROWS used to leave the previous pull request's rows to be read
           # (#1216's 166 rows failed #1218, which changed none). Every per-run input is removed first and written
           # from an array, which gives an empty file for an empty list.
-          foreach ($f in 'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt') {
+          foreach ($f in 'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt', 'sampled.txt') {
             Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path 'build\equiv-ci' $f)
           }
           Set-Content -Encoding ascii -Path 'build\equiv-ci\changed.txt' -Value @($env:ROWS -split ' ' | Where-Object { $_ })
@@ -539,12 +550,12 @@ jobs:
           # @( ) keeps $accept an array: a one-element result of a bare `if` is unrolled to a string, and splatting a
           # string into a native command passes its characters one by one (#1216).
           $accept = @(if ($env:ACCEPTED -eq 'true') { '--over-cap-label' })
-          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --head $env:PR_HEAD --repo $env:REPO @accept
+          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --sampled-out 'build\equiv-ci\sampled.txt' --limit 240 --head $env:PR_HEAD --repo $env:REPO @accept
           if ($LASTEXITCODE -ne 0) {
             Write-Output "::error::more verdict rows changed than a pull request's check judges: a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
             exit 1
           }
-          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --budget 40 --limit 240 --work 'build\equiv-ci'
+          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --sampled '@build\equiv-ci\sampled.txt' --budget 40 --limit 240 --work 'build\equiv-ci'
           exit $LASTEXITCODE
       # Counts only (no code): the day's matched and finished shares, computed from the cache the check just
       # wrote, so the daily record (tools/daily.py) has a fresh "finished" figure without a commit to main.
