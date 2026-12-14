@@ -167,6 +167,24 @@ not a security boundary. Desktop worktree sessions read `.claude/` from the main
 either takes effect only once the main checkout is fast-forwarded; if either script is missing there, the hook
 lets every command through.
 
+## Gate admission
+
+Since 2026-12-14 (the CI cuts; docs/reference.md, "Decisions made": the owner delegated the call, the coordinator
+chose) a check earns its place on every pull request by catching something:
+
+- **A new gate starts on `main` and nightly**: a step with `if: github.event_name != 'pull_request'` in
+  `policy.yml`, `build.yml` or `check-local.yml`, which run on a push to `main`, on their nightly schedule and by
+  hand. A failure there opens or updates the issue "CI failure on main" (`.github/workflows/nightly.yml`); fix
+  forward, then close the issue.
+- **It gets a per-PR slot only after it catches something** there (a real problem, not its own bug): its pull
+  request names the failure. A gate whose inputs are a few paths can run on a pull request only when they change
+  (a paths filter, as `ABI_PATHS`, `FNLIST_PATHS`, `UNFLIPPABLE_PATHS` and `TOOL_TEST_PATHS` do).
+- Never on this list: `check.py` (no lost match), the content policy (no game data, no home paths) and the compile.
+  The required checks `policy`, `compile` and `check` report on every pull request head; a step may skip, the job
+  may not where it should run (a skipped required job counts as passing).
+- The batch kit's step 11 (`tools/batch/lean/finish.py`, `gates()`) runs only gates scoped to a run's change, each
+  one a per-PR CI gate (`tools/tests/test_batch_lean_finish.py` holds the two lists together).
+
 ## Merging a pull request
 
 Hosted CI checks content policy and declaration consistency (`tools/decl_check.py --base`), blocks new source
