@@ -1721,7 +1721,7 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_71009c3960> {
 };
 template base::reflection::UnkReflValue base::reflection::refl_GetIterElementValue<UnkClone_fn_71009c3960, UnkCloneBlock<UnkClone_fn_71009c3960, 0x28>>(void*, char*);
 struct UnkClone_fn_71009c3a7c;
-void fn_71009c09a8(char*, void*);
+void* fn_71009c09a8(char*, void*);
 template <> struct base::UnkKeyedFoundTraits<UnkClone_fn_71009c3a7c> {
     static void found(char* s, void* v) { fn_71009c09a8(s, v); }
 };
@@ -2079,7 +2079,7 @@ template <> struct base::reflection::UnkTypedPtrTraits<UnkClone_fn_7100a055b0> {
 };
 template base::reflection::UnkReflTypedPtr base::reflection::refl_PointeeTyped<UnkClone_fn_7100a055b0>(void* const*);
 struct UnkClone_fn_7100a056a0;
-void fn_7100a04210(char*, const void*);
+bool fn_7100a04210(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_7100a056a0> {
     static void call(char* t, const void* v) { fn_7100a04210(t, v); }
@@ -3163,7 +3163,7 @@ template void base::DeferredSet<UnkClone_fn_7100a73fd0>::Remove(UnkClone_fn_7100
 struct UnkClone_fn_7100a743dc;
 template void base::DeferredSet<UnkClone_fn_7100a743dc>::Add(UnkClone_fn_7100a743dc*);
 struct UnkClone_fn_7100a748ac;
-void fn_71000ce19c(void*, const void*);
+void* fn_71000ce19c(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100a748ac> {
     static void assign(void* dst, const void* src) { fn_71000ce19c(dst, src); }
 };
@@ -3842,7 +3842,7 @@ template <> struct UnkCloneAssignTraits<UnkClone_fn_7100ad1920> {
 };
 template base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100ad1920, 0x80>, u32>& base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100ad1920, 0x80>, u32>::operator=(const base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100ad1920, 0x80>, u32>&);
 struct UnkClone_fn_7100ad19b8;
-void fn_7100acfe74(void*, const void*);
+void* fn_7100acfe74(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100ad19b8> {
     static void assign(void* dst, const void* src) { fn_7100acfe74(dst, src); }
 };
@@ -4143,7 +4143,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7100aed5cc> {
 };
 template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_7100aed5cc, 0x28>, UnkCloneStrId<UnkClone_fn_7100aed5cc>>(void*);
 struct UnkClone_fn_7100aed654;
-void fn_71000df484(void*, const void*);
+void* fn_71000df484(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100aed654> {
     static void assign(void* dst, const void* src) { fn_71000df484(dst, src); }
 };
@@ -4173,7 +4173,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7100aedf64> {
 };
 template void base::UnkKeyedMoveArray<UnkClone_fn_7100aedf64, 0x28>::Clear();
 struct UnkClone_fn_7100aee134;
-void fn_7100aef1d8(char*, void*);
+void* fn_7100aef1d8(char*, void*);
 template <> struct base::UnkKeyedFoundTraits<UnkClone_fn_7100aee134> {
     static void found(char* s, void* v) { fn_7100aef1d8(s, v); }
 };
@@ -4181,7 +4181,7 @@ template void base::refl_KeyedFindThen<UnkClone_fn_7100aee134, 0, 0x28>(char*, c
 struct UnkClone_fn_7100aee1c4;
 template void* base::refl_KeyedFind<UnkClone_fn_7100aee1c4, 0x0, 0x28>(char*, const base::UnkStrIdMember*);
 struct UnkClone_fn_7100aee230;
-void fn_71000df484(void*, const void*);
+void* fn_71000df484(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100aee230> {
     static void assign(void* dst, const void* src) { fn_71000df484(dst, src); }
 };
@@ -4703,7 +4703,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7100b5ad5c> {
 };
 template base::UnkIndexPairIter<UnkClone_fn_7100b5ad5c, 0x40>* base::refl_IndexPairIterAssign(base::UnkIndexPairIter<UnkClone_fn_7100b5ad5c, 0x40>*, const base::UnkIndexPairIter<UnkClone_fn_7100b5ad5c, 0x40>*);
 struct UnkClone_fn_7100b5b268;
-void fn_7100b5b31c(void*, const void*);
+void* fn_7100b5b31c(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100b5b268> {
     static void assign(void* dst, const void* src) { fn_7100b5b31c(dst, src); }
 };

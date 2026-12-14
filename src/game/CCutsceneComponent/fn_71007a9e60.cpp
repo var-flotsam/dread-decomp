@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCamMask_b0101.h"
+#include "game/UnkSubareaStaticZero_ovb0139.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2730.h"
@@ -20,20 +21,6 @@ struct UnkManager;
 void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkCamMask_b0101 mask, bool enable,
                    bool a, bool b);
 
-struct UnkSubareaStaticZero_l7a9e60 {
-    u32 value;
-    UnkSubareaStaticZero_l7a9e60() : value(0) {}
-};
-
-inline const UnkSubareaStaticZero_l7a9e60& UnkSubareaStaticZero() {
-    static UnkSubareaStaticZero_l7a9e60 s_value asm("g_unk_7172719980");
-    return s_value;
-}
-
-inline u32 UnkSubareaAllMask() {
-    static u32 s_mask asm("g_unk_7172719970") = ~UnkSubareaStaticZero().value & 0x1ff;
-    return s_mask;
-}
 
 struct UnkSubarea_l7a9e60 {
     CStrId name;

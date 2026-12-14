@@ -123,7 +123,5 @@ UnkHandle fn_71009db2e0(CRumbleComponent* self, void* a, bool b, bool c, bool d)
     desc.field_0x3c = 1.0f;
     desc.field_0x40 = def->field_0x6d;
     desc.field_0x41 = def->field_0x6c;
-    // fn_71009dacbc is given a third flag it does not read (src/game/CRumbleComponent.cpp).
-    using Fn = UnkHandle (*)(CRumbleComponent*, const UnkRumbleParams*, bool, bool, bool);
-    return reinterpret_cast<Fn>(&fn_71009dacbc)(self, reinterpret_cast<const UnkRumbleParams*>(&desc), b, b, false);
+    return fn_71009dacbc(self, reinterpret_cast<const UnkRumbleParams*>(&desc), b, b, false);
 }

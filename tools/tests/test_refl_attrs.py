@@ -81,6 +81,10 @@ class ValueExpr(unittest.TestCase):
                          "CStrId(g_unk_7101000010)")
         self.assertEqual(ra.value_expr("base::global::CStrId", [("gfield", (0x7101000020, 0x18), 8)]),
                          "CStrId(*g_unk_7101000020[3])")
+        # a resource type's first file extension, read as the type's member (issue #1169)
+        self.assertEqual(ra.value_expr("base::global::CStrId",
+                                       [("gfield", (0x7101000020, ra.RES_TYPE_EXTENSIONS), 8)]),
+                         "CStrId(g_unk_7101000020.extensions[0])")
         self.assertEqual(ra.value_expr("base::global::CName", [("imm", 0x1234, 8)]),
                          "base::global::CName(base::global::PrecomputedHash{}, 0x1234u)")
         self.assertEqual(ra.value_expr("base::global::CFilePathStrId", [("global", ra.GLOBAL_CFP, 8)]),

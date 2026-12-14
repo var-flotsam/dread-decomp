@@ -2,6 +2,7 @@
 // +0x1e4 reads 3 (acquire load), feeds the stream (fn_7100221d48) while it is stopping (+0xc28) and
 // bit 2 of its flags at +0x40 is clear, then calls fn_71000810b0 with the stream's word at +0xcc8
 // (a wait). Names and layouts are placeholders.
+#include "game/UnkTU58.h"
 #include "types.h"
 
 struct UnkMovieAudioStream_b68a1 {
@@ -21,9 +22,6 @@ struct UnkMovieAudioWorker_b68a1 {
     UnkMovieAudioStream_b68a1* stream;  // 0x1f0
 };
 
-// fn_71000810b0 (declared `void* fn_71000810b0(u32 value)` in src/engine/HostArguments.cpp) under a
-// local name taking the whole word: the original loads the 64-bit interval as it is.
-void* SleepFor_b68a1(u64 value) asm("_Z13fn_71000810b0j");
 void fn_7100221d48(UnkMovieAudioStream_b68a1* stream);
 
 void CMovieAudioStreamNx_ThreadMain(UnkMovieAudioWorker_b68a1* self) {
@@ -31,6 +29,6 @@ void CMovieAudioStreamNx_ThreadMain(UnkMovieAudioWorker_b68a1* self) {
     while (__atomic_load_n(&self->state, __ATOMIC_ACQUIRE) != 3) {
         if (stream->stopping && !(stream->flags & 4))
             fn_7100221d48(stream);
-        SleepFor_b68a1(stream->interval);
+        fn_71000810b0(stream->interval);
     }
 }

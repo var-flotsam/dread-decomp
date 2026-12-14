@@ -763,6 +763,49 @@ class StrIdInlineInclude(unittest.TestCase):
         self.assertIn('#include "base/tunable/CTunableManager.h"', lines)
 
 
+class ResTypeInclude(unittest.TestCase):
+    """base/UnkResType.h goes into the files whose default values read a resource type's extensions (one linker name,
+    one type: the hand-written headers declare those globals as UnkResType; issue #1169)."""
+
+    def test_added_where_a_resource_type_is_declared(self):
+        text = '#include "a.h"\nextern const UnkResType g_unk_7101d676d8;\nauto v = CStrId(g_unk_7101d676d8.extensions[0]);'
+        self.assertIn(refl_attrs.RES_TYPE_INCLUDE, gr.with_final_includes(text).split(chr(10)))
+
+    def test_not_added_elsewhere(self):
+        text = '#include "a.h"\nextern CStrId* g_unk_7101000020[];'
+        self.assertEqual(gr.with_res_type_include(text), text)
+
+
+class Baseline(unittest.TestCase):
+    """A plain run fails when the committed sources do not compile, instead of rewriting the tree into fallback
+    forms (the 1,911-file rewrite of issue #1169)."""
+
+    def test_fails_when_a_committed_source_does_not_compile(self):
+        failed = mock.Mock(returncode=1, stderr="error: x")
+        with mock.patch.object(gr, "OUT", gr.ROOT / "src" / "reflection"), \
+                mock.patch.object(gr.subprocess, "run", return_value=failed):
+            with self.assertRaises(SystemExit):
+                gr.baseline_compiles(sample=1)
+
+    def test_passes_when_they_compile(self):
+        ok = mock.Mock(returncode=0, stderr="")
+        with mock.patch.object(gr.subprocess, "run", return_value=ok) as run:
+            gr.baseline_compiles(sample=2)
+        self.assertLessEqual(run.call_count, 2)
+
+
+class WorktreeScratch(unittest.TestCase):
+    """Generators compile trial sources in a scratch folder of the checkout's own (build/ is a shared junction)."""
+
+    def test_two_checkouts_get_two_folders(self):
+        from pathlib import Path
+        from dread.paths import worktree_scratch
+        a = worktree_scratch("reflection_ptrs", Path("C:/repos/one"))
+        b = worktree_scratch("reflection_ptrs", Path("C:/repos/two"))
+        self.assertNotEqual(a, b)
+        self.assertEqual(a.parent, Path("C:/repos/one/build/reflection_ptrs"))
+        self.assertEqual(a, worktree_scratch("reflection_ptrs", Path("C:/repos/one")))
+
 
 class ClassStatics(unittest.TestCase):
     TEXT = "\n".join([

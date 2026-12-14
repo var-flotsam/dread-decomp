@@ -7,6 +7,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityMultiLockon.h"
+#include "game/CAbilityOpticCamouflage.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/UnkAbility.h"
@@ -29,7 +30,9 @@ struct UnkPlayer {
     UnkAbilityHolder* holder;
 };
 
-template <u64 (*Id)(), UnkAbility* (*Find)(UnkAbilitySet*, u64), const CClass* (*Class)()>
+using base::global::CStrId;
+
+template <const CStrId& (*Id)(), UnkAbility* (*Find)(UnkAbilitySet*, const CStrId&), const CClass* (*Class)()>
 static inline UnkAbility* GetAbility(UnkPlayer* self) {
     UnkAbilityHolder* holder = self->holder;
     if (!holder || !holder->owner)
@@ -42,8 +45,6 @@ static inline UnkAbility* GetAbility(UnkPlayer* self) {
         return nullptr;
     return fn_710009d50c(ability->vf_0x0(), Class()) ? ability : nullptr;
 }
-
-u64 fn_7100323590();
 
 UnkAbility* fn_7100df5308(UnkPlayer* self) {
     return GetAbility<fn_7100327d14, fn_71003013ec, fn_71003255a4>(self);
@@ -80,7 +81,7 @@ struct UnkStatefulAbility : UnkAbility {
     }
 };
 
-template <u64 (*Id)(), const CClass* (*Class)()>
+template <const CStrId& (*Id)(), const CClass* (*Class)()>
 static inline bool IsInState6(UnkPlayer* self) {
     UnkAbility* ability = GetAbility<Id, fn_71003013ec, Class>(self);
     if (!ability)

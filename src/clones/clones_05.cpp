@@ -74,7 +74,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7100e6e968> {
 };
 template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_7100e6e968, 0xc8>, UnkCloneStrId<UnkClone_fn_7100e6e968>>(void*);
 struct UnkClone_fn_7100e6e9f0;
-void fn_7100e6e1b0(void*, const void*);
+void* fn_7100e6e1b0(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100e6e9f0> {
     static void assign(void* dst, const void* src) { fn_7100e6e1b0(dst, src); }
 };
@@ -104,7 +104,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7100e6f23c> {
 };
 template void base::UnkKeyedMoveArray<UnkClone_fn_7100e6f23c, 0xc8>::Clear();
 struct UnkClone_fn_7100e6f338;
-void fn_7100e70438(char*, void*);
+void* fn_7100e70438(char*, void*);
 template <> struct base::UnkKeyedFoundTraits<UnkClone_fn_7100e6f338> {
     static void found(char* s, void* v) { fn_7100e70438(s, v); }
 };
@@ -112,13 +112,13 @@ template void base::refl_KeyedFindThen<UnkClone_fn_7100e6f338, 0, 0xc8>(char*, c
 struct UnkClone_fn_7100e6f3c8;
 template void* base::refl_KeyedFind<UnkClone_fn_7100e6f3c8, 0x0, 0xc8>(char*, const base::UnkStrIdMember*);
 struct UnkClone_fn_7100e6f434;
-void fn_7100e6e1b0(void*, const void*);
+void* fn_7100e6e1b0(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100e6f434> {
     static void assign(void* dst, const void* src) { fn_7100e6e1b0(dst, src); }
 };
 template void base::refl_KeyedFindAssign<UnkClone_fn_7100e6f434, 0, 0xc8>(char*, const base::UnkStrIdMember*, const UnkCloneAssignElem<UnkClone_fn_7100e6f434, 0xc8>*);
 struct UnkClone_fn_7100e6f4c4;
-void fn_7100e6e320(void*, const void*);
+void* fn_7100e6e320(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100e6f4c4> {
     static void assign(void* dst, const void* src) { fn_7100e6e320(dst, src); }
 };
@@ -152,7 +152,7 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_7100e71198> {
 };
 template base::reflection::UnkReflValue base::reflection::refl_GetIterElementValue<UnkClone_fn_7100e71198, UnkCloneBlock<UnkClone_fn_7100e71198, 0x18>>(void*, char*);
 struct UnkClone_fn_7100e7138c;
-void fn_7100e72018(char*, void*);
+void* fn_7100e72018(char*, void*);
 template <> struct base::UnkKeyedFoundTraits<UnkClone_fn_7100e7138c> {
     static void found(char* s, void* v) { fn_7100e72018(s, v); }
 };
@@ -330,13 +330,13 @@ template base::reflection::UnkReflValue base::reflection::refl_SetFieldValue<Unk
 struct UnkClone_fn_7100eacf24;
 template void base::refl_StrIdDtorAt<UnkClone_fn_7100eacf24, 0x0, UnkCloneStrId<UnkClone_fn_7100eacf24>>(char*);
 struct UnkClone_fn_7100ead4ec;
-void fn_7100eac64c(void*, const void*);
+void* fn_7100eac64c(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100ead4ec> {
     static void assign(void* dst, const void* src) { fn_7100eac64c(dst, src); }
 };
 template base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100ead4ec, 0x118>, u32>& base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100ead4ec, 0x118>, u32>::operator=(const base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100ead4ec, 0x118>, u32>&);
 struct UnkClone_fn_7100ead584;
-void fn_7100eac82c(void*, const void*);
+void* fn_7100eac82c(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100ead584> {
     static void assign(void* dst, const void* src) { fn_7100eac82c(dst, src); }
 };
@@ -370,7 +370,7 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_7100eaf4a0> {
 };
 template base::reflection::UnkReflValue base::reflection::refl_GetIterElementValue<UnkClone_fn_7100eaf4a0, UnkCloneBlock<UnkClone_fn_7100eaf4a0, 0x10>>(void*, char*);
 struct UnkClone_fn_7100eb05f4;
-void fn_7100eafb70(void*, const void*);
+void* fn_7100eafb70(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100eb05f4> {
     static void assign(void* dst, const void* src) { fn_7100eafb70(dst, src); }
 };
@@ -394,7 +394,7 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_7100eb0d34> {
 };
 template base::reflection::UnkReflValue base::reflection::refl_GetIterElementValue<UnkClone_fn_7100eb0d34, UnkCloneBlock<UnkClone_fn_7100eb0d34, 0x28>>(void*, char*);
 struct UnkClone_fn_7100eb0eec;
-void fn_7100eb19d8(char*, void*);
+void* fn_7100eb19d8(char*, void*);
 template <> struct base::UnkKeyedFoundTraits<UnkClone_fn_7100eb0eec> {
     static void found(char* s, void* v) { fn_7100eb19d8(s, v); }
 };
@@ -402,7 +402,7 @@ template void base::refl_KeyedFindThen<UnkClone_fn_7100eb0eec, 0, 0x28>(char*, c
 struct UnkClone_fn_7100eb0f7c;
 template void* base::refl_KeyedFind<UnkClone_fn_7100eb0f7c, 0x0, 0x28>(char*, const base::UnkStrIdMember*);
 struct UnkClone_fn_7100eb0fe8;
-void fn_7100eafb70(void*, const void*);
+void* fn_7100eafb70(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100eb0fe8> {
     static void assign(void* dst, const void* src) { fn_7100eafb70(dst, src); }
 };
@@ -583,7 +583,7 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_7100edb274> {
 };
 template base::reflection::UnkReflValue base::reflection::refl_GetIterElementValue<UnkClone_fn_7100edb274, UnkCloneBlock<UnkClone_fn_7100edb274, 0x8>>(void*, char*);
 struct UnkClone_fn_7100edc734;
-void fn_7100edbef4(void*, const void*);
+void* fn_7100edbef4(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100edc734> {
     static void assign(void* dst, const void* src) { fn_7100edbef4(dst, src); }
 };
@@ -4499,7 +4499,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7100f866fc> {
 };
 template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_7100f866fc, 0x68>, UnkCloneStrId<UnkClone_fn_7100f866fc>>(void*);
 struct UnkClone_fn_7100f86784;
-void fn_7100f86150(void*, const void*);
+void* fn_7100f86150(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100f86784> {
     static void assign(void* dst, const void* src) { fn_7100f86150(dst, src); }
 };
@@ -5242,7 +5242,7 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_7100fff978> {
 };
 template base::reflection::UnkReflValue base::reflection::refl_GetIterElementValue<UnkClone_fn_7100fff978, UnkCloneBlock<UnkClone_fn_7100fff978, 0x30>>(void*, char*);
 struct UnkClone_fn_7101000a8c;
-void fn_7101000724(void*, const void*);
+void* fn_7101000724(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7101000a8c> {
     static void assign(void* dst, const void* src) { fn_7101000724(dst, src); }
 };
@@ -5352,7 +5352,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7101005204> {
 };
 template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_7101005204, 0x50>, UnkCloneStrId<UnkClone_fn_7101005204>>(void*);
 struct UnkClone_fn_710100528c;
-void fn_7100fee85c(void*, const void*);
+void* fn_7100fee85c(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_710100528c> {
     static void assign(void* dst, const void* src) { fn_7100fee85c(dst, src); }
 };

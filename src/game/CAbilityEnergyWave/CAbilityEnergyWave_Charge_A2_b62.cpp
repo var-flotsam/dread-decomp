@@ -32,8 +32,7 @@ void fn_71002fe318(CAbilityComponent* self) {
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101648cf8), &mask.id, false, -1.0f);
     }
     self->timer = 0.0f;
-    u64 id = fn_71003182d8();
-    CAbility* entry = fn_7100300970(self, reinterpret_cast<const CStrId*>(id));
+    CAbility* entry = fn_7100300970(self, &fn_71003182d8());
     if (!entry)
         return;
     s32 state = entry->state;

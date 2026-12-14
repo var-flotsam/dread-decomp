@@ -71,7 +71,7 @@ struct UnkStepCallback;
 struct UnkAbility;
 struct UnkAbilitySet;
 
-extern char g_unk_71727bee18[] __attribute__((visibility("hidden")));
+extern CStrId g_unk_71727bee18 __attribute__((visibility("hidden")));
 
 struct UnkTgmPlayer_b205 {
     u8 pad_0x0[0x2e0];
@@ -97,7 +97,7 @@ ReflectedObject* fn_7100df554c(UnkTgm_b205* self) {
     if (!abilities)
         return nullptr;
     ReflectedObject* ability =
-        reinterpret_cast<ReflectedObject*>(fn_71003012f8(abilities, reinterpret_cast<u64>(g_unk_71727bee18)));
+        reinterpret_cast<ReflectedObject*>(fn_71003012f8(abilities, g_unk_71727bee18));
     if (!ability)
         return nullptr;
     return fn_710009d50c(ability->refl_GetDynamicClass(), fn_7100306914()) ? ability : nullptr;
@@ -114,7 +114,7 @@ ReflectedObject* fn_7100df5460(UnkTgm_b205* self) {
     if (!abilities)
         return nullptr;
     ReflectedObject* ability = reinterpret_cast<ReflectedObject*>(
-        fn_71003012f8(abilities, reinterpret_cast<u64>(&GameManagerIdTable().field_0xf18)));
+        fn_71003012f8(abilities, GameManagerIdTable().field_0xf18));
     if (!ability)
         return nullptr;
     return fn_710009d50c(ability->refl_GetDynamicClass(), fn_7100303134()) ? ability : nullptr;

@@ -10,5 +10,7 @@
 struct UnkSpittailMagmaBallMovement;
 struct UnkModel;
 struct UnkRenderPool;
-void fn_71006cae2c(UnkRenderPool*, const base::global::CFilePathStrId&, UnkModel**, base::global::CStrId*);
+// Creates a model in the pool, loaded from `path` unless it is empty; returns its scene node.
+void* fn_71006cae2c(UnkRenderPool* pool, const base::global::CFilePathStrId& path, UnkModel** out,
+                    base::global::CStrId* name);
 void fn_71006ca5d4(UnkSpittailMagmaBallMovement* self, void* c);

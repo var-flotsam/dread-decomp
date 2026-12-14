@@ -64,10 +64,6 @@ struct UnkRegistry_b0255 {
 };
 static_assert(__builtin_offsetof(UnkRegistry_b0255, graph) == 0xc8, "layout");
 
-// The query entries, as the other files declare these functions.
-struct UnkQueryEntry_b50;
-
-// Appends an object under its id and returns the object slot.
 u64* AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry) {
     auto* self = static_cast<UnkPairVec_b0255*>(map);
     const u64* value = reinterpret_cast<const u64*>(entry);

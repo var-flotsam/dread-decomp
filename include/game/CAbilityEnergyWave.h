@@ -3,6 +3,7 @@
 // CAbilityEnergyWave: functions and globals of this translation unit that other files use (tools/tu_map.py unit 429,
 // 0x71002fd4b0-0x7100306910). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct CAbilityComponent;
@@ -17,8 +18,8 @@ struct UnkHitFlags_b152;
 struct UnkScriptCaller;
 bool fn_7100305088(UnkScriptCaller* self, const char* name, const char* fmt, ...);
 void fn_71002fda50(CAbilityComponent* self, bool all, bool force_off);
-UnkAbility* fn_71003013ec(UnkAbilitySet* set, u64 id);
-UnkAbility* fn_71003012f8(UnkAbilitySet* set, u64 id);
+UnkAbility* fn_71003013ec(UnkAbilitySet* set, const base::global::CStrId& id);
+UnkAbility* fn_71003012f8(UnkAbilitySet* set, const base::global::CStrId& id);
 void fn_71002fe318(CAbilityComponent* self);
 // Hands the component's life component the amount, clamped to what it has.
 void fn_710030171c(CAbilityComponent* self, f32 amount);

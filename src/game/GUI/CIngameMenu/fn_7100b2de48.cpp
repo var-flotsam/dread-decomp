@@ -10,6 +10,7 @@
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkIngameMenuMsg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -607,7 +608,6 @@ void fn_7100b313bc();
 void fn_7100b313c4();
 void fn_7100b31394();
 struct UnkIngameMenu_lb30fa0;
-struct UnkMsg_lb30fa0;
 bool fn_7100b31464(UnkIngameMenu_lb30fa0* self, UnkMsg_lb30fa0 msg);
 
 struct UnkMenuStatesBase {

@@ -206,8 +206,7 @@ public:
     UnkMovieDecoder_b50 field_0x50;
 };
 
-// Their first parameter is an empty object (passed in x0 with nothing set).
-struct UnkMovieEmpty_b50 : UnkLeftoverReg {};
+// Their first parameter is an empty object (game/UnkTU327.h).
 u32 fn_7100223014(UnkMovieEmpty_b50 tag, UnkMovieEventOwner_b50* owner);
 void fn_710021b9e4(UnkMovieEventOwner_b50* owner);
 void ApplyQueuedEventHolderLinkRequests(UnkMovieUnit327_b50* self);

@@ -34,13 +34,13 @@ inline bool InRange(f32 x, f32 low, f32 high) {
     return high >= x && low <= x;
 }
 
-inline bool IsNear(f32 v, f32 target) {
+inline bool IsNearTarget(f32 v, f32 target) {
     return InRange(target, v - 0.001f, v + 0.001f);
 }
 
 // Whether a box normal points along x, to +1 or -1 (`x`).
-inline bool IsSideNormal(const CVector3D& n, f32 x) {
-    return IsNear(n.x, x) && IsNear(n.y, 0.0f) && IsNear(n.z, 0.0f);
+inline bool IsSideNormalAt(const CVector3D& n, f32 x) {
+    return IsNearTarget(n.x, x) && IsNearTarget(n.y, 0.0f) && IsNearTarget(n.z, 0.0f);
 }
 
 static inline bool HitCircle(const void* b, void* x5, const UnkCapsuleCircle& circle, UnkCapsuleContact* out) {
@@ -64,7 +64,7 @@ bool fn_710012efb0(const void* b, void* x5, const UnkShape8Geometry* a, UnkConta
     UnkCapsuleBox box = {capsule->center - capsule->Extent(), capsule->center + capsule->Extent()};
     if (fn_710012dbd0(static_cast<const UnkBox2D*>(b), x5, &box, reinterpret_cast<UnkContactPoint*>(&contact))) {
         // The box's contact wins over a circle's only on the box's left or right side.
-        if (!hit || IsSideNormal(contact.normal_a, 1.0f) || IsSideNormal(contact.normal_a, -1.0f)) {
+        if (!hit || IsSideNormalAt(contact.normal_a, 1.0f) || IsSideNormalAt(contact.normal_a, -1.0f)) {
             *result = contact;
             hit = true;
         }

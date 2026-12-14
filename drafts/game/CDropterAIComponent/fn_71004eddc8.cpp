@@ -34,8 +34,8 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
 
 struct UnkViewRegion;
 bool fn_7100d635b8(UnkViewRegion* region, const CVector2D* pos);
-u64 fn_710033b6a4();
-u64 fn_7100327d14();
+const CStrId& fn_710033b6a4();
+const CStrId& fn_7100327d14();
 void* fn_71004ee92c(UnkActor* actor);
 void* fn_71004daf78(UnkActor* actor);
 f32 fn_71004ebbf0();
@@ -167,7 +167,7 @@ static bool InCurrentSubArea(UnkActor* actor) {
     return found;
 }
 
-static UnkAbility* FindAbility(UnkAbilitySet* set, u64 id, const base::reflection::CClass* cls) {
+static UnkAbility* FindAbility(UnkAbilitySet* set, const CStrId& id,const base::reflection::CClass* cls) {
     UnkAbility* ability = fn_71003012f8(set, id);
     if (ability && fn_710009d50c(ability->vf_0x0(), cls))
         return ability;

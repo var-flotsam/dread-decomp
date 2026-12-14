@@ -191,11 +191,11 @@ UnkEnergyWaveFlags_ovb22 fn_710032b328(CAbility* entry, void* a, void* b);
 // The flags of the two abilities fn_710033b6a4 and fn_7100327d14 name, combined.
 UnkEnergyWaveFlags_ovb22 fn_7100301c0c(CAbilityComponent* self, void* a, void* b) {
     UnkEnergyWaveFlags_ovb22 flags = NoFlags();
-    if (CAbility* entry = fn_7100301cf0(self, reinterpret_cast<const CStrId*>(fn_710033b6a4()))) {
+    if (CAbility* entry = fn_7100301cf0(self, &fn_710033b6a4())) {
         UnkEnergyWaveFlags_ovb22 more = fn_710033e498(entry, a, b);
         flags.bits = more.bits | flags.bits;
     }
-    if (CAbility* entry = fn_7100301e20(self, reinterpret_cast<const CStrId*>(fn_7100327d14()))) {
+    if (CAbility* entry = fn_7100301e20(self, &fn_7100327d14())) {
         UnkEnergyWaveFlags_ovb22 more = fn_710032b328(entry, a, b);
         flags.bits = flags.bits | more.bits;
     }

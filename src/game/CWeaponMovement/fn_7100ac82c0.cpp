@@ -147,7 +147,7 @@ static inline bool IsBoosting(CAbility* ability) {
 }
 
 template <const base::reflection::CClass* (*GetClass)()>
-static inline CAbility* FindAbility(UnkAbilitySet* abilities, u64 id) {
+static inline CAbility* FindAbility(UnkAbilitySet* abilities, const base::global::CStrId& id) {
     CAbility* ability = reinterpret_cast<CAbility*>(fn_71003012f8(abilities, id));
     if (!ability)
         return nullptr;
