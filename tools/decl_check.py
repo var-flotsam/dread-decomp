@@ -72,9 +72,10 @@ data/global_names.csv have named, renamed or taken back since (tools/rename.py, 
 rename or a revert by itself adds and removes nothing.
 
 Standard library and git only, no game data, so CI can run it. <ref>'s files are read with one
-`git cat-file --batch` over `git ls-tree -r --name-only <ref>` (the same bytes `git show
+`git cat-file --batch` over `git ls-tree -r -z --name-only <ref>` (the same bytes `git show
 <ref>:<path>` gives, in one process). The current tree is the working tree, tracked and untracked
-(not ignored) files.
+(not ignored) files. Names are listed NUL-separated, never in git's quoted form (tools/changed_paths.py), so a
+non-ASCII file name is read; a name with a control character under src/ or include/ fails the run.
 """
 
 from __future__ import annotations
@@ -92,6 +93,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import changed_paths  # noqa: E402  (unquoted file lists: a non-ASCII name is read like any other)
+
 GENERATED = ("src/reflection/", "src/reflection_types/", "src/reflection_statics/", "src/clones/",
              "src/lifted/", "src/tables/")
 SUFFIXES = (".cpp", ".cc", ".cxx", ".h", ".hpp")
@@ -204,18 +208,20 @@ def git(*args: str, data: bytes | None = None) -> bytes:
 
 
 def tree_files(ref: str | None) -> dict[str, str]:
-    """path -> text of every hand-written file, in the working tree (ref None) or at a git ref."""
+    """path -> text of every hand-written file, in the working tree (ref None) or at a git ref. The names come
+    unquoted (tools/changed_paths.py): `git ls-files` and `git ls-tree` text printed a non-ASCII name in quotes,
+    which no `src/` or `include/` prefix matched, so such a file was never read; a name with a control character
+    under src/ or include/ fails (SystemExit)."""
+    listed = changed_paths.refuse_control(changed_paths.files(ROOT, ref, ("src", "include")), "decl_check")
     if ref is None:
-        names = git("ls-files", "--cached", "--others", "--exclude-standard").decode("utf-8", "replace")
         out = {}
-        for p in sorted(set(filter(hand_written, names.splitlines()))):
+        for p in filter(hand_written, listed):
             f = ROOT / p
             if f.is_file():
                 out[p] = f.read_bytes().decode("utf-8", "replace")
         return out
-    names = git("ls-tree", "-r", "--name-only", ref).decode("utf-8", "replace")
-    paths = sorted(filter(hand_written, names.splitlines()))
-    blob = git("cat-file", "--batch", data="".join(f"{ref}:{p}\n" for p in paths).encode("utf-8"))
+    paths = list(filter(hand_written, listed))
+    blob = git("cat-file", "--batch", data="".join(f"{ref}:{p}\n" for p in paths).encode("utf-8", "surrogateescape"))
     out = {}
     pos = 0
     for p in paths:
@@ -566,7 +572,7 @@ def print_list(r: Report) -> None:
 def print_symbol(r: Report, name: str) -> None:
     ds = sorted(r.decls.get(name, []), key=lambda d: (d.path, d.line))
     for d in ds:
-        print(f"{d.path}:{d.line}  [{d.scope}]  {d.signature}")
+        print(f"{changed_paths.shown(d.path)}:{d.line}  [{d.scope}]  {d.signature}")
     print(f"{name}: {len(ds)} declarations in {len(r.paths.get(name, []))} files, "
           f"{len(r.sigs.get(name, []))} distinct signatures")
 
@@ -869,7 +875,7 @@ def print_definition_types(found: dict[str, tuple[str, str, str, str]]) -> None:
     for what, n in kinds.most_common():
         print(f"  {n:5}  {what}")
     for symbol, (what, path, mine, theirs) in sorted(found.items(), key=lambda kv: (kv[1][0], kv[0])):
-        print(f"{symbol}  {what}\n    defined   {mine}  ({path})\n    declared  {theirs}")
+        print(f"{symbol}  {what}\n    defined   {mine}  ({changed_paths.shown(path)})\n    declared  {theirs}")
 
 
 def print_definitions(found: dict[str, tuple[str, str, str, str]]) -> None:
@@ -878,7 +884,7 @@ def print_definitions(found: dict[str, tuple[str, str, str, str]]) -> None:
     for what, n in kinds.most_common():
         print(f"  {n:5}  {what}")
     for symbol, (what, path, mine, theirs) in sorted(found.items(), key=lambda kv: (kv[1][0], kv[0])):
-        print(f"{symbol}  {what}\n    defined   {mine}  ({path})\n    declared  {theirs}")
+        print(f"{symbol}  {what}\n    defined   {mine}  ({changed_paths.shown(path)})\n    declared  {theirs}")
 
 
 def main() -> int:
@@ -896,6 +902,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="print the counts (and the top symbols) as JSON")
     ap.add_argument("--top", type=int, default=10, help="how many conflicting symbols to show (default 10)")
     args = ap.parse_args()
+    changed_paths.safe_console()   # a path inside a FAIL line never raises
 
     start = time.time()
     try:
@@ -914,6 +921,9 @@ def main() -> int:
         base_types = definition_type_differences(base_files, base) if args.base else {}
     except subprocess.CalledProcessError as e:
         print(f"FAIL decl_check: git {' '.join(e.cmd[1:3])} failed: {e.stderr.decode('utf-8', 'replace').strip()}")
+        return 2
+    except RuntimeError as e:   # changed_paths.files: git could not list a tree (an unreadable --base, say)
+        print(f"FAIL decl_check: {e}")
         return 2
     secs = time.time() - start
 
