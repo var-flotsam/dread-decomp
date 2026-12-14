@@ -45,7 +45,7 @@ int fn_7100000100(int v) {
 DEF = re.compile(r"^[A-Za-z_][\w\s\*]*?\b(fn_[0-9a-f]+)\s*\([^;{]*\)\s*\{", re.M)
 
 
-def stand_in_compile(text, path, where, keep=False):
+def stand_in_compile(text, path, where, keep=False, model=False):
     """The project's compiler, as far as these tests need it: a second definition and an undeclared helper do
     not build; every fn_ defined is graded, a match unless its body has /*draft*/."""
     names = DEF.findall(text)
@@ -329,7 +329,7 @@ class Harvest(unittest.TestCase):
     def test_unit_file_changed_during_the_write_is_read_again(self):
         calls = []
 
-        def edit_once(text, path, where, keep=False):
+        def edit_once(text, path, where, keep=False, model=False):
             if not calls:
                 (self.root / UNIT).write_text(UNIT_TEXT + "// edited meanwhile\n", encoding="utf-8")
             calls.append(path)
