@@ -36,6 +36,7 @@ static inline bool IsColorTag(const UnkTextBuffer_l1c4418& text, u32 i) {
     return s[i + 1] == U'c' || s[i + 1] == U'C';
 }
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71001c4418(void* p, const s32* string) {
     UnkTextNode_l1c4418* self = static_cast<UnkTextNode_l1c4418*>(p);
     fn_7100066af0(reinterpret_cast<UnkLayoutText*>(self->text_0xb0), reinterpret_cast<const char32_t*>(string));

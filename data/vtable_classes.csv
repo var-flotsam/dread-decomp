@@ -14,6 +14,7 @@ table,vtable,slots,class,evidence,by,sourced
 0x7101a1a148,0x7101a1a138,3,base::global::timeline::CTrack,getter,0x710006b5e4,yes
 0x7101a1a458,0x7101a1a448,4,base::input::CRumbleManager::CTunableRumbleManager,getter,0x71000750c0,yes
 0x7101a1a488,0x7101a1a478,4,base::tunable::CTunable,getter,0x7100075100,yes
+0x7101a1a4d8,0x7101a1a4c8,26,base::BlockPool,source,data,yes
 0x7101a1adc0,0x7101a1adb0,19,base::file::CDeviceQueue,getter,0x7100084ee0,yes
 0x7101a1aec0,0x7101a1aeb0,19,base::file::CFileCacheDevice,getter,0x7100087248,yes
 0x7101a1b118,0x7101a1b108,19,base::file::CPackManagerDevice,getter,0x710008b318,yes

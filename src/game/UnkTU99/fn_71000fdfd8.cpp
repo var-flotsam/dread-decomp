@@ -10,25 +10,29 @@
 #include "game/UnkTU99.h"
 #include "types.h"
 
-struct UnkNamedInfo {
+struct UnkVoicePath {
     u8 pad_0x0[0x30];
-    u64 name;
+    u64 key;
 };
 
-struct UnkNamedVoice {
+struct UnkNamedVoice_l0fdfd8 {
     u8 pad_0x0[0x90];
-    UnkNamedInfo* info;
+    UnkVoicePath* path;
 };
 
-struct UnkNamedOwner {
+struct UnkNamedOwner_l0fdfd8 {
     u8 pad_0x0[0x418];
-    UnkNamedVoice** voices;
+    UnkNamedVoice_l0fdfd8** voices;
     u32 count;
     u8 pad_0x424[0x400568 - 0x424];
     nn::os::MutexType mutex;
 };
 
-bool fn_71000fdfd8(UnkNamedOwner* self, const base::global::CFilePathStrId& id, f32 value) {
+using base::snd::UnkSoundSystemATK;
+
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+bool fn_71000fdfd8(UnkSoundSystemATK* system, const base::global::CFilePathStrId& id, f32 value) {
+    auto* self = reinterpret_cast<UnkNamedOwner_l0fdfd8*>(system);
     bool found;
     if (g_unk_7108b6ab60 & 1) {
         found = false;
@@ -39,12 +43,12 @@ bool fn_71000fdfd8(UnkNamedOwner* self, const base::global::CFilePathStrId& id, 
         u64 name;
         {
             base::global::CFilePathStrId key = fn_71000f63b0(id);
-            name = reinterpret_cast<const UnkNamedInfo*>(key.data)->name;
+            name = key.data->Key();
         }
-        UnkNamedVoice** it = self->voices;
+        UnkNamedVoice_l0fdfd8** it = self->voices;
         for (u64 bytes = u64(self->count) * sizeof(*it); bytes != 0; bytes -= sizeof(*it)) {
-            UnkNamedVoice* voice = *it++;
-            if (voice->info->name == name) {
+            UnkNamedVoice_l0fdfd8* voice = *it++;
+            if (voice->path->key == name) {
                 fn_7100105a80(reinterpret_cast<UnkSound*>(voice), value, 0.0f);
                 found = true;
                 break;
