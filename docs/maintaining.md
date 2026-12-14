@@ -551,8 +551,12 @@ the function calls an address, it tries once more with what each such callee ret
 of the callee's own code in the original, from its entry with any state, bounds x0 at each of its returns, and the
 union of those holds after the call. A callee with a way out that is not its own return (a tail call, a jump it
 cannot follow, falling off its end) gives nothing, and so does a call through a register. Such a proof's argument
-names `callee`, and a proof without a callee is what it was. The emulator does not run callees (it makes their
-results up), so it may still take such an outcome; that only covers the instructions behind it. Nothing is
+names `callee` only when a callee's result decided a path (the refusal gives both reasons), and a proof without a
+callee is what it was. The emulator does not run callees: it makes their results up. For a function with a row that
+names `callee`, the made-up x0 of a call to such a callee is drawn from inside what its code can return
+(`equiv_test.callee_bounds`, `pcode_emu.Machine.callee_results`), in the original's runs and the lift's alike, so
+the runs keep to the model the row was proved under; inputs stay free, and every other function's runs are what
+they were. Nothing is
 trusted: every reader proves each row again on the original's code (`equiv_test.unflippable_exemption`), and a row
 whose digest is not that code's, whose proof fails, or whose argument is not the proof's counts for nothing.
 Instructions that

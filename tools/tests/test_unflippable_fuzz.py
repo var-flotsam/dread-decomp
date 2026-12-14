@@ -654,13 +654,17 @@ def second(code: bytes, tables, short: bool):
         br.MAX_PASSES = saved
 
 
+def _nothing(t):
+    return None   # (no callee's code: the first prover as it is without one)
+
+
 def fuzz(functions: int, seed: int) -> dict:
     """Generate and check `functions` functions; the counts, every violation found (a proved outcome taken), and
     every function of a refusing mode a prover did not refuse."""
     rnd = random.Random(seed)
     stats = {"functions": 0, "callee proofs": 0,
              "first proofs": 0, "second proofs": 0, "first refused": 0, "second refused": 0,
-             "switches": 0, "two switches": 0, "short": 0, "violations": [], "not refused": []}
+             "switches": 0, "two switches": 0, "short": 0, "violations": [], "not refused": [], "argument": []}
     for _ in range(functions):
         mode = rnd.choice(MODES)
         known = rnd.random() < KNOWN
@@ -687,7 +691,16 @@ def fuzz(functions: int, seed: int) -> dict:
                     try:
                         p = uf.prove(code, A, A + 4 * k, taken, reader)
                         proved[(A + 4 * k, taken)] = "first"
-                        stats["callee proofs"] += "callee" in p.argument.split("+")
+                        named = "callee" in p.argument.split("+")
+                        stats["callee proofs"] += named
+                        # (`callee` named exactly when the callee's code was needed: without it the proof refuses,
+                        # and a proof that does not name it is the same proof without it; the review of #1247)
+                        try:
+                            plain = uf.prove(code, A, A + 4 * k, taken, _nothing).argument
+                        except uf.Refused:
+                            plain = None
+                        if (plain is None) != named or plain not in (None, p.argument):
+                            stats["argument"].append((specs, A + 4 * k, taken, p.argument, plain))
                         stats["first proofs"] += 1
                     except uf.Refused:
                         pass
@@ -755,6 +768,7 @@ class Fuzz(unittest.TestCase):
         stats = fuzz(FUNCTIONS, 20261213)
         self.assertEqual(stats["violations"][:1], [])
         self.assertEqual(stats["not refused"][:1], [])
+        self.assertEqual(stats["argument"][:1], [])
         # (the fuzzer reaches both provers' proofs, the jump-table path and the second prover's refusals)
         self.assertGreater(stats["first proofs"], 10)
         self.assertGreater(stats["second proofs"], 10)
@@ -777,4 +791,6 @@ if __name__ == "__main__":
         for k, spec in enumerate(v[2]):
             print(f"  {4 * k:#x} {spec}")
     print({k: (len(v) if isinstance(v, list) else v) for k, v in got.items()})
-    sys.exit(1 if got["violations"] or got["not refused"] else 0)
+    for v in got["argument"][:5]:
+        print("ARGUMENT", hex(v[1]), v[2], "with the callee:", v[3], "without:", v[4])
+    sys.exit(1 if got["violations"] or got["not refused"] or got["argument"] else 0)

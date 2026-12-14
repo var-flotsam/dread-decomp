@@ -464,6 +464,9 @@ class Oracle:
         self.orig_runs: dict[int, list] = {}
         self.retry_runs: dict = {}  # (address, seed, overrides) -> the original's run at RETRY_SCALE (check)
         self.dicts: dict[int, tuple] = {}
+        # address -> {callee: {width: ranges}} for pcode_emu.Machine.callee_results, or None (every run as it was):
+        # equiv_test.prepare sets it (equiv_test.callee_bounds), for the functions it judges by their proved rows
+        self.callee_bounds = None
 
     def image_word(self, a: int) -> int:
         off = a - pcode_emu.BASE
@@ -479,6 +482,8 @@ class Oracle:
             f = self.af.facts(addr)
             m.arg_slots = f.stack_slots if f is not None else 0
             m.own_facts = f  # (an indirect call is passed the x8 the callers set: Machine.call)
+            if self.callee_bounds is not None:
+                m.callee_results = self.callee_bounds(addr)   # (both versions' runs alike: Machine.call)
         m.guide = guide  # (the lift's run: the original's calls, for its out-parameters)
         return m
 

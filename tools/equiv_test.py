@@ -377,6 +377,10 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            data/equivalence.csv had one when the table began, so every row stays current; a verdict judged later
 #            that rests on rows notes their key, and tools/unflippable.py --check fails it when they change. A
 #            `fail` is never turned into a pass by it: it only drops a coverage requirement no input could meet.)
+#            (Not raised, 2026-12-14, the coordinator's decision on #1247: for a function with a proved row whose
+#            argument names `callee`, the made-up result of a call to a callee whose own code bounds it is drawn
+#            from inside that bound (callee_bounds), in both versions' runs. It changes only such functions' runs;
+#            no row of data/unflippable_branches.csv named `callee` then, so no verdict changes.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
@@ -2715,6 +2719,25 @@ def prepare(oracle) -> None:
     initialisation; here both versions read the same guard (pair_statics), so it is an input like any word and
     each run takes the initialisation or skips it, as the inputs say."""
     oracle.preset_orig = {}
+    oracle.callee_bounds = lambda a: callee_bounds(oracle, a)
+
+
+CALLEE_BOUNDS: dict[int, dict] = {}   # address -> callee_bounds(), once per function
+
+
+def callee_bounds(oracle, a: int) -> dict:
+    """{callee: {width: ranges}}: what the direct callees of the original function at `a` can return by their own
+    code, when a row of data/unflippable_branches.csv for it whose proof holds names `callee`; {} for every other
+    function (tools/dread/unflippable.py callee_results). Each run of the function, the original's and the lift's,
+    draws the made-up result of a call to one of them from inside it (pcode_emu.Machine.callee_results): the proof
+    rests on what the callee's code returns, which the emulator, running no callee, otherwise makes up freely, so
+    a run would take the outcome the row proves impossible and coverage_verdict would refuse the verdict
+    (coordinator's decision on #1247: inputs stay free, only those calls' results are bounded)."""
+    got = CALLEE_BOUNDS.get(a)
+    if got is None:
+        from dread import unflippable
+        got = CALLEE_BOUNDS[a] = unflippable.callee_results(a, oracle.orig.function(a))
+    return got
 
 
 SOURCES: dict[Path, str] = {}  # object -> its source (a repository path), for the special members' labels

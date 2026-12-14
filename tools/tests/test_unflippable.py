@@ -320,6 +320,24 @@ class Callees(unittest.TestCase):
         with self.assertRaises(uf.Refused):
             uf.prove(code, base, base + 12, True, read)
 
+    def test_both_reasons(self):
+        # (review of #1247: a refusal gives the plain pass's reason and the callee pass's)
+        code, base, read = self.pair([("movz", 32, 0, 5), ("ret",)], [("bl",), ("cbz", 64, 0, 3), ("ret",), ("ret",)])
+        with self.assertRaises(uf.Refused) as e:
+            uf.prove(code, base, base + 4, False, read)
+        plain, _, called = str(e.exception).partition("; with callee results: ")
+        self.assertIn("undecided from the function's entry", plain)
+        self.assertIn("not taken on the path", called)
+
+    def test_callee_only_when_a_bound_decided(self):
+        # (review of #1247) a path the callee's result closes names `callee`; one closed by the code alone does not.
+        # caller: bl; cbz x0 (never taken: 5); mov x9, #0; cbz x9 (always taken), so its not-taken needs no callee
+        code, base, read = self.pair([("movz", 32, 0, 5), ("ret",)],
+                                     [("bl",), ("cbz", 64, 0, 5), ("movz", 64, 9, 0), ("cbz", 64, 9, 5),
+                                      ("ret",), ("ret",)])
+        self.assertIn("callee", uf.prove(code, base, base + 4, True, read).argument.split("+"))
+        self.assertNotIn("callee", uf.prove(code, base, base + 12, False, read).argument.split("+"))
+
     def test_a_proof_without_a_callee_is_what_it_was(self):
         def never(t):
             raise AssertionError("not read")
@@ -338,6 +356,128 @@ class Callees(unittest.TestCase):
             self.assertTrue(uf.row_problems(row, code))
         finally:
             uf.callee_code = saved
+
+
+class CalleeRuns(unittest.TestCase):
+    """A function with a row that names `callee` judged end to end on tools/pcode_emu.py (the hand-assembled
+    harness of tools/tests/test_equiv_guards.py): the emulator makes a callee's result up, so without the bound a run
+    takes the outcome the row proves impossible and coverage refuses the verdict; with it (equiv_test.callee_bounds,
+    pcode_emu.Machine.callee_results), the run keeps to the proof's model and the function reaches `behaves`
+    (coordinator's decision on #1247)."""
+
+    MOVZ_W0_5 = 0x528000A0   # mov w0, #5: the callee's whole body, with ret
+    NOP = 0xD503201F
+
+    def setUp(self):
+        try:
+            import pcode_emu
+            from tools.tests import test_equiv_guards as gd
+            if gd.pcode_emu is None:
+                raise ImportError
+        except ImportError:
+            self.skipTest("pyelftools or capstone is not installed")
+        self.pe, self.gd = pcode_emu, gd
+        self.saved = dict(pcode_emu.OPNAMES), uf._rows, uf.callee_code
+        pcode_emu.set_opcodes(gd.OPCODES)
+        a = gd.A
+        callee = words(self.MOVZ_W0_5, RET)
+        uf.callee_code = lambda t: callee if t == a + gd.ACQUIRE else None   # (its code, at the first callee's)
+        # mov x21, x30; bl callee; cbz w0, +20; mov x30, x21; nop; nop; ret; mov x30, x21; ret
+        self.words = [gd.MOV_X21_LR, gd.bl(4, gd.ACQUIRE), gd.CBZ_W0_20, gd.MOV_LR_X21, gd.NOP, gd.NOP, gd.RET,
+                      gd.MOV_LR_X21, gd.RET]
+        self.code = words(*self.words)
+        uf._rows = {}
+        uf._cache.clear()
+        equiv_test.UNFLIPPABLE_USED.clear()
+        equiv_test.CALLEE_BOUNDS.clear()
+
+    def tearDown(self):
+        self.pe.OPNAMES.clear()
+        self.pe.OPNAMES.update(self.saved[0])
+        uf._rows, uf.callee_code = self.saved[1], self.saved[2]
+        uf._cache.clear()
+        equiv_test.UNFLIPPABLE_USED.clear()
+        equiv_test.CALLEE_BOUNDS.clear()
+
+    def oracle(self):
+        """What equiv_test.callee_bounds reads of port_lift.Oracle: the original's code by address."""
+        code, a = self.code, self.gd.A
+
+        class Orig:
+            @staticmethod
+            def function(x):
+                return code if x == a else None
+
+        return type("O", (), {"orig": Orig})()
+
+    def judge(self, bounded: bool):
+        """Coverage of the function against itself on the inputs and one more: the call's result set to 0, as
+        port_lift's search sets a call's result to take the other side of a branch."""
+        gd, a = self.gd, self.gd.A
+        bounds = equiv_test.callee_bounds(self.oracle(), a) if bounded else {}
+        # (and one where callees write memory, which coverage requires of a function that calls)
+        inputs = [(seed, {}) for seed in range(4)] + [(0, {("c", 1): 0}), (1, {self.pe.CLOBBER: 1})]
+        agreed, results = [], []
+        for seed, ovr in inputs:
+            ms = []
+            for _ in range(2):   # (the original's run and the lift's: the same words, each bounded alike)
+                m = gd.machine(self.code, seed, ovr)
+                m.callee_results = bounds
+                m.run(a)
+                ms.append(m)
+            self.assertEqual(self.pe.compare(ms[0], ms[1], "x64"), "")
+            agreed.append((seed, ovr, ms[0]))
+            results.append(ms[0].results[0])
+        return equiv_test.coverage_verdict(self.code, a, agreed), results
+
+    def test_a_callee_row_reaches_behaves(self):
+        a = self.gd.A
+        proof = uf.prove(self.code, a, a + 8, True)
+        self.assertIn("callee", proof.argument.split("+"))
+        row = uf.Row(a, a + 8, "taken", proof.argument, uf.code_digest(self.code, a))
+        self.assertEqual(uf.row_problems(row, self.code), [])
+        uf._rows = {a: [row]}
+        uf._cache.clear()
+        # without the bound: the made-up 0 takes the branch the row proves never taken
+        (v, d), results = self.judge(False)
+        self.assertEqual(v, "inconclusive")
+        self.assertIn("proves never happens", d)
+        self.assertIn(0, results)
+        # with it: every call returns what the callee's code can (5), and the verdict is a pass, so `behaves`
+        self.assertEqual(equiv_test.callee_bounds(self.oracle(), a), {a + self.gd.ACQUIRE: {
+            64: [(5, 5)], 32: [(5, 5)]}})
+        (v, d), results = self.judge(True)
+        self.assertEqual(v, "pass", d)
+        self.assertEqual(set(results), {5})
+        self.assertEqual(equiv_test.settle("control flow (a functional difference)", None, v, d)[0],
+                         equiv_test.BEHAVES)
+        self.assertEqual(equiv_test.UNFLIPPABLE_USED[a], uf.rows_key([row]))
+
+    def test_without_a_callee_row_the_runs_are_as_they_were(self):
+        a = self.gd.A
+        self.assertEqual(equiv_test.callee_bounds(self.oracle(), a), {})   # (no row)
+        _, free = self.judge(False)
+        _, bounded = self.judge(True)
+        self.assertEqual(free, bounded)
+        self.assertIn(0, free)
+        # a row of the same function that names no callee bounds nothing either
+        row = uf.Row(a, a + 8, "taken", "callee+value", uf.code_digest(self.code, a))
+        uf._rows = {a: [uf.Row(a, a + 8, "taken", "value", row.digest)]}   # (its proof fails: it counts for nothing)
+        uf._cache.clear()
+        equiv_test.CALLEE_BOUNDS.clear()
+        self.assertEqual(uf.callee_results(a, self.code), {})
+
+    def test_within(self):
+        within = self.pe.within
+        self.assertEqual(within(7, {64: [(0, 9)], 32: [(0, 9)]}), 7)               # (inside: kept)
+        self.assertEqual(within(12, {64: [(0, 9)]}), 2)                             # (12 mod 10)
+        self.assertEqual(within(12, {64: [(0, 9)]}), within(12, {64: [(0, 9)]}))     # (the same each time)
+        self.assertEqual(within(0, {64: [(5, 5)], 32: [(5, 5)]}), 5)
+        for v in (0, 1, 0xFFFFFFFF, 1 << 32, -1, 0x123456789):   # (both widths at once)
+            x = within(v, {64: [(0, 0xFFFFFFFF), (1 << 63, (1 << 64) - 1)], 32: [(16, 31)]})
+            self.assertTrue(x <= 0xFFFFFFFF or x >= 1 << 63, hex(x))
+            self.assertTrue(16 <= x & 0xFFFFFFFF <= 31, hex(x))
+        self.assertEqual(within(3, {64: [(0, 9)], 32: [(20, 30)]}), 3)              # (no value in both: as it was)
 
 
 class Table(unittest.TestCase):

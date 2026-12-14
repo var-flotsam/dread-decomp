@@ -63,7 +63,8 @@ The proof (prove()), on the original's code alone, nothing sampled:
              returns, at 64 and at 32 bits; their union is a fact about the call's new x0 (_returns). A callee
              that may leave some other way than its own return (a tail call, a `br` out, falling off its end),
              that the analysis refuses, or whose code is not found gives nothing. Such a proof's argument names
-             `callee`; a proof that needs none is what it was.
+             `callee` when a path closed only with such a fact (the same path without them does not); a proof that
+             needs none is what it was, and a refusal gives both passes' reasons.
 
 What a proof assumes: what tools/dread/symbolic.py assumes of an instruction (its operand-role table, capstone's
 decoding, an instruction a function of the registers it reads and, a load, of the bytes it reads); a callee changes
@@ -73,8 +74,10 @@ other thread writes it between two of those; the emulator test runs one thread),
 NULL_PAGE; the code is entered only at its entry (checked as above). These are the emulator test's own model:
 what it runs, it runs under them. A `callee` proof also assumes that a direct call runs the code at its target in
 the original (the image is read-only; no symbol is interposed) and that the second prover's assumptions hold of
-that code. The emulator does not run callees (it makes their results up), so in its runs such an outcome may
-still be taken; that only covers it, and an exemption only takes a requirement away.
+that code. The emulator does not run callees (it makes their results up); for a function with such a row, the
+made-up result of a call to a callee whose code bounds it is drawn from inside that bound (callee_results;
+tools/pcode_emu.py Machine.call), so its runs keep to this model. Inputs stay free, and an exemption only takes a
+requirement away.
 
 Which instructions then never run (cut_instructions()): those the function's entry reaches through the graph, but
 not once every recorded and proved outcome is taken out of it. equiv_test.coverage_verdict does not require them.
@@ -250,6 +253,10 @@ class Exemption:
     outcomes: frozenset = frozenset()
     instructions: frozenset = frozenset()
     key: str = ""        # a hash of the rows it rests on (empty: none)
+    # (callee address, {width: ((lo, hi), ...)}): what each direct callee's own code can return (_returns), only
+    # when one of the rows names `callee`; the emulator's made-up results of those calls are drawn from inside it
+    # (callee_results; tools/pcode_emu.py Machine.call), so its runs keep to the model such a row was proved under
+    results: tuple = ()
 
     def __bool__(self) -> bool:
         return bool(self.outcomes)
@@ -305,8 +312,32 @@ def exempt(address: int, code: bytes, rows: list[Row] | None = None, tables=None
                     cut = branch_ranges.cut_instructions(code, address, outcomes, tables or default_tables)
                 except branch_ranges.Refused:
                     cut = frozenset()
-        got = _cache[ck] = Exemption(outcomes, cut, rows_key(good) if good else "")
+        results = ()
+        if any("callee" in r.argument.split("+") for r in good):
+            results = _callee_results(code, address)
+        got = _cache[ck] = Exemption(outcomes, cut, rows_key(good) if good else "", results)
     return got
+
+
+def callee_results(address: int, code: bytes, rows: list[Row] | None = None, tables=None) -> dict[int, dict]:
+    """{callee address: {width: [(lo, hi), ...]}}: what the direct callees of the original function at `address`
+    (its bytes: `code`) can return, by their own code (_returns), when a row of it whose proof holds names
+    `callee` (exempt()); {} otherwise, so that every other function's runs are what they were. The emulator test
+    draws the made-up result of a call to one of them from inside this (tools/equiv_test.py callee_bounds)."""
+    return {t: {w: list(rs) for w, rs in b} for t, b in exempt(address, code, rows, tables).results}
+
+
+def _callee_results(code: bytes, address: int) -> tuple:
+    try:
+        g = _graph(code, address)
+    except Refused:
+        return ()
+    out = []
+    for t in sorted({op.target for op in g.ops if op.kind == "call" and op.target is not None}):
+        got = _returns(t, callee_code)
+        if got:
+            out.append((t, tuple((w, tuple(got[w])) for w in sorted(got))))
+    return tuple(out)
 
 
 # --- the graph --------------------------------------------------------------------------------------------
@@ -870,14 +901,14 @@ def prove(code: bytes, base: int, branch: int, taken: bool, callees=None) -> Pro
         raise Refused(f"{branch:#x}: both of its outcomes go to the next instruction")
     try:
         return _prove(g, k, taken, None)
-    except Refused:
+    except Refused as e:
         if not any(op.kind == "call" and op.target is not None for op in g.ops):
             raise
-        try:
-            return _prove(g, k, taken, callees or callee_code)
-        except Refused:
-            pass
-        raise
+        plain = e
+    try:
+        return _prove(g, k, taken, callees or callee_code)
+    except Refused as e:
+        raise Refused(f"{plain}; with callee results: {e}") from None
 
 
 def _prove(g: _Graph, k: int, taken: bool, callees) -> Proof:
@@ -897,6 +928,8 @@ def _prove(g: _Graph, k: int, taken: bool, callees) -> Proof:
         state, got, used = _suffix(g, path, k, ids, callees)
         if state == "impossible" or (state == "decided" and got != taken):
             forms |= used
+            if callees is not None and "callee" not in forms and _suffix(g, path, k, {}, None)[:2] != (state, got):
+                forms.add("callee")   # (the suffix closed only with what a callee returns: the bound was used)
             continue
         where = " -> ".join(f"+{4 * s:#x}" for s in path)
         if state == "decided":
@@ -910,8 +943,6 @@ def _prove(g: _Graph, k: int, taken: bool, callees) -> Proof:
             raise Refused(f"undecided after {MAX_BLOCKS} blocks: {where}")
         for p in g.preds[first]:
             todo.append([p, *path])
-    if callees is not None:
-        forms.add("callee")
     return Proof("+".join(x for x in ARGUMENTS if x in forms), taken_n)
 
 
