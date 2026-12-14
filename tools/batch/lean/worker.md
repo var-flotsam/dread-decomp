@@ -67,7 +67,7 @@ form, or stop and report. The full list is in `.claude/skills/dread-worker-setup
    `.venv/Scripts/python tools/batch/lean/declfile.py <file>` and fix what it lists, then rerun try.py (after a
    match two confirmation runs are free).
 5. Result. Only a match stays in src/; the coordinator places everything else.
-   - MATCH (and no RELOC line): keep the file. Outcome `match`.
+   - MATCH (and no RELOC or TAG line): keep the file. Outcome `match`.
    - The budget is spent and the last KIND line says `order` (the same instructions in another order) or
      `registers` (the same instructions with other registers): outcome `order` or `registers`, as KIND says.
      This is a good result, not a failure: a reordering search and a machine test take it from here, so do
@@ -177,7 +177,9 @@ Foo"). Inline asm with instructions in it is never allowed.
   (`g_unk_<target address>`), never after the slot. Hidden (PC-relative) ones:
   `__attribute__((visibility("hidden"))) extern`.
 - Every callee and global you name must be the one the original uses at that place (ctx names them). A RELOC
-  line from try.py means one is not: fix it before anything else.
+  line from try.py means one is not (or a static's initial value differs): fix it before anything else. A TAG
+  line means a `<Tag>_fn_<addr>` name of yours gives an address to a function that has another name in the tree:
+  use the name the tree uses (`git grep -n "fn_<addr>"`), or the function's own `fn_<addr>`.
 - If the function you DEFINE is declared elsewhere (git grep), use that parameter list exactly.
 - Write only your target files (plus the draft/result files above). Never edit any other file, a header
   included: parallel workers share them, and the coordinator moves shared declarations to headers afterwards.

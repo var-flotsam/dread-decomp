@@ -64,7 +64,9 @@ asmdiff.compare_static): the same kind of memory, the same bytes, each relocated
 difference is a RELOC line of kind `static-value` on that function. One tag, one function: an address that a tag
 (`<Tag>_fn_<addr>` in a scope or template argument, asmdiff.symbol_match) gives to two functions of the tree,
 defined or referenced, or to a function and another definition there, prints `TAG  <addr>  <names>` and fails the
-run (tag_conflicts; the identification samples are left out, as for DUPLICATE). A call or jump to a template
+run (tag_conflicts; the identification samples are left out, as for DUPLICATE). Each run also writes what that rule
+reads of every source to build/check/<version>/tag_index.json (write_tag_index), so that tools/trymatch.py can hold one
+object to the same rule without a pass over the tree (object_tag_findings). A call or jump to a template
 instance whose symbol resolves to no address (reloc_ceiling.is_template_call; the instance is usually defined in
 another object, a generated one) is compared across the tree instead (owner, 2026-12-11: no ceiling class; issue
 #1188): when every definition of that linker name in src/ maps to one address and matches with no wrong relocation
@@ -195,6 +197,10 @@ REPORT_ONLY: tuple[str, ...] = ()
 # Bump when the layout of <obj>.inputs.json or <obj>.diff.json changes.
 CACHE_VERSION = 2   # (a change to this file invalidates every <obj>.diff.json already: diff_inputs)
 DIFF_CHUNK = 256  # objects diffed per llvm-cxxfilt call
+# The Phase 3 identification samples (under src/) overlap other sources by design: not counted as definitions,
+# duplicates or tag conflicts (run(), tag_findings; tools/trymatch.py leaves them out the same way).
+SAMPLE_DIRS = ("compiler_id", "flag_id", "atk_id")
+TAG_INDEX = "tag_index.json"   # in cache_dir(version): write_tag_index, read_tag_index
 
 
 def annotations(src: Path, functional: bool = False) -> dict[str, str]:
@@ -252,6 +258,20 @@ def cache_dir(version: str) -> Path:
 
 def object_path(version: str, src: Path) -> Path:
     return cache_dir(version) / src.relative_to(ROOT / "src").with_suffix(".o")
+
+
+def sample_dirs() -> list[Path]:
+    """The identification samples' directories (SAMPLE_DIRS), as tag_conflicts' `skip` takes them."""
+    return [ROOT / "src" / d for d in SAMPLE_DIRS]
+
+
+def repo_rel(path: Path) -> str:
+    """A source as check.py names it in a line: relative to the repository, with forward slashes; a path outside the
+    repository (a scratch file tools/trymatch.py builds) as given."""
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
 
 
 def digest(path: Path) -> str | None:
@@ -837,7 +857,7 @@ def object_symbols(functions: list[asmdiff.ObjFunction]) -> list[str]:
 
 def reloc_line(addr: str, m: asmdiff.RelocMismatch, full_names: dict[str, str], src: Path) -> str:
     sym = strip_params(full_names.get(m.symbol, m.symbol))
-    return f"RELOC  {addr}  {asmdiff.format_mismatch(m, sym)}  {src.relative_to(ROOT).as_posix()}"
+    return f"RELOC  {addr}  {asmdiff.format_mismatch(m, sym)}  {repo_rel(src)}"
 
 
 def static_values(diffs: list[asmdiff.FunctionResult], reports: dict[int, asmdiff.RelocReport],
@@ -936,7 +956,7 @@ def tag_conflicts(entries: list[tuple[Path, dict]], skip: list[Path]) -> dict[in
     for src, e in entries:
         if any(d in src.parents for d in skip):
             continue
-        rel = src.relative_to(ROOT).as_posix()
+        rel = repo_rel(src)
         if e.get("tag"):
             tagged.setdefault(e["address"], set()).add((e["tag"], rel))
         else:
@@ -951,16 +971,86 @@ def tag_conflicts(entries: list[tuple[Path, dict]], skip: list[Path]) -> dict[in
     return out
 
 
+def tag_findings(entries: list[tuple[Path, dict]],
+                 skip: list[Path]) -> tuple[dict[int, list[tuple[str, str]]], dict[int, str]]:
+    """tag_conflicts' findings as they are reported: (address -> uses, for each that fails: a `TAG` line; address ->
+    why, for each that KNOWN_TAG_SHARES records exactly as found: a `TAG-KNOWN` line, which does not fail). run()
+    reports the tree's; tools/trymatch.py one object's (object_tag_findings), under the function involved."""
+    failing: dict[int, list[tuple[str, str]]] = {}
+    known: dict[int, str] = {}
+    for address, uses in tag_conflicts(entries, skip).items():
+        why = known_tag_share(address, uses)
+        if why is None:
+            failing[address] = uses
+        else:
+            known[address] = why
+    return failing, known
+
+
+def tag_index_rows(entries: list[tuple[Path, dict]]) -> list[list]:
+    """What tag_conflicts reads of each diff entry, one row each: [source (repo_rel), address, tag (its full name
+    when a tag gives the address, else None), full name, tag references ([[full name, address], ...])]."""
+    return [[repo_rel(src), e["address"], e.get("tag"), e.get("full") or e["name"], e.get("tag_refs", [])]
+            for src, e in entries]
+
+
+def write_tag_index(version: str, entries: list[tuple[Path, dict]], complete: bool) -> None:
+    """Write tag_index_rows of a run's entries to build/check/<version>/tag_index.json, for object_tag_findings.
+    `complete`: every source compiled (a failed compile leaves its definitions out of the rows). Not a cache: no run
+    of check.py reads it, and nothing check.py reports depends on it."""
+    path = cache_dir(version) / TAG_INDEX
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_json(path, {"complete": complete, "rows": tag_index_rows(entries)})
+
+
+def read_tag_index(version: str) -> dict | None:
+    """The last run's tag index (write_tag_index), or None when there is none or it cannot be read."""
+    try:
+        index = json.loads((cache_dir(version) / TAG_INDEX).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return index if isinstance(index, dict) and isinstance(index.get("rows"), list) else None
+
+
+def object_tag_findings(src: Path, mine: list[dict], index: dict | None,
+                        skip: list[Path]) -> tuple[dict[int, list[tuple[str, str]]], dict[int, str]]:
+    """tag_findings for one object, without a pass over the tree (tools/trymatch.py): its diff entries (`mine`,
+    diff_entries of `src`) with the rows of the other sources the last check.py run recorded (`index`,
+    read_tag_index; None: this object alone). The index's rows of `src` itself are replaced by `mine`, and the rows
+    of a source this checkout does not have are left out. Only rows at an address that one of `mine` defines or
+    reaches through a tag are read, and only findings at such an address are returned: any other is the tree's own,
+    which check.py reports, not this object's. The rule and its known shares are check.py's own (tag_conflicts,
+    KNOWN_TAG_SHARES), so a finding here is one check.py makes once this object is in the tree, as far as the index
+    is current."""
+    touched = {e["address"] for e in mine} | {address for e in mine for _name, address in e.get("tag_refs", [])}
+    entries = [(src, e) for e in mine]
+    rel = repo_rel(src)
+    present: dict[str, bool] = {}
+    for path, address, tag, full, refs in (index or {}).get("rows", []):
+        if path == rel or (address not in touched and not any(a in touched for _name, a in refs)):
+            continue
+        if path not in present:
+            present[path] = (ROOT / path).is_file()
+        if present[path]:
+            entries.append((ROOT / path, {"address": address, "tag": tag, "full": full, "name": full,
+                                          "tag_refs": refs}))
+    failing, known = tag_findings(entries, skip)
+    return ({a: uses for a, uses in failing.items() if a in touched},
+            {a: why for a, why in known.items() if a in touched})
+
+
 def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: dict[str, str],
                  original: asmdiff.Original, by_name: dict[str, list[int]], no_reloc: bool,
-                 statics: dict[str, asmdiff.ObjStatic] | None = None) -> list[dict]:
+                 statics: dict[str, asmdiff.ObjStatic] | None = None, diffed: tuple | None = None) -> list[dict]:
     """One object's diff as plain data (what <obj>.diff.json caches): per function its symbol,
     qualified name, address, score, whether it matches, and for a match its relocation report
     and RELOC lines. Statuses are not part of it (main derives them with the annotations).
     `statics`: the object's function-local statics and guards (asmdiff.read_object), whose initial
-    values are compared (static_values)."""
+    values are compared (static_values). `diffed`: what diff_with_targets returned for these functions already
+    (tools/trymatch.py prints from it too), so that they are not diffed twice; the entries, one per diff in its
+    order, are the same."""
     source = src.resolve().relative_to(ROOT).as_posix() if src.resolve().is_relative_to(ROOT) else None
-    diffs, names, full_names, targets = diff_with_targets(functions, original, by_name, full_names, source)
+    diffs, names, full_names, targets = diffed or diff_with_targets(functions, original, by_name, full_names, source)
     defined = {f.symbol for f in functions}
     reports: dict[int, asmdiff.RelocReport] = {}   # index in diffs -> its report, for a matching function
     calls: dict[int, list[list]] = {}   # index in diffs -> its unresolved calls to template instances
@@ -1624,7 +1714,9 @@ def run(args: argparse.Namespace) -> int:
     for p in statics_problems + owned_problems:
         static_reasons.setdefault(p.symbol, set()).add(p.reason)
     # The Phase 3 identification samples overlap other sources by design: not counted as definitions or duplicates.
-    samples = [ROOT / "src" / d for d in ("compiler_id", "flag_id", "atk_id")]
+    samples = sample_dirs()
+    # What the tag rule reads of every source, for tools/trymatch.py (object_tag_findings); nothing here reads it.
+    write_tag_index(args.version, [(src, e) for src, _ in pairs for e in entries[src]], not failed)
     # Calls to template instances: verified against the instance's own matched definition (owner, 2026-12-11).
     instances = {} if args.no_reloc else verify_instances([(src, e) for src, _ in pairs for e in entries[src]],
                                                           samples)
@@ -1765,14 +1857,12 @@ def run(args: argparse.Namespace) -> int:
     if duplicates:
         print(f"{len(duplicates)} functions defined in more than one file; rerun the generators (verify.py --regen)")
     # One tag, one function (review of 2026-12-08, R2-14): an address a tag gives to two functions is ambiguous.
-    tags = tag_conflicts([(src, e) for src, _ in pairs for e in entries[src]], samples)
-    for address, uses in sorted(tags.items()):
-        why = known_tag_share(address, uses)
-        if why is not None:
-            print(f"TAG-KNOWN  {address:#x}  {why}")
-            del tags[address]
+    tags, known_tags = tag_findings([(src, e) for src, _ in pairs for e in entries[src]], samples)
+    for address in sorted(tags.keys() | known_tags.keys()):
+        if address in known_tags:
+            print(f"TAG-KNOWN  {address:#x}  {known_tags[address]}")
             continue
-        print(f"TAG  {address:#x}  " + "  ".join(f"{name} ({src})" for name, src in uses))
+        print(f"TAG  {address:#x}  " + "  ".join(f"{name} ({src})" for name, src in tags[address]))
     if tags:
         print(f"{len(tags)} addresses reached through a tag (<Tag>_fn_<addr>) by more than one function: give each "
               "function its own fn_<addr> name, or the tag to one of them only")

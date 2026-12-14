@@ -1,8 +1,11 @@
 """tools/trymatch.py's main(): object placement, exit status and the RELOC check, with the compiler,
-the function list and the original binary replaced by stand-ins (no game data, no toolchain).
+the function list and the original binary replaced by stand-ins (no game data, no toolchain). check.py's
+per-object checks themselves (check.diff_entries) are a stand-in here; tools/tests/test_trymatch_checks.py runs
+them for real on synthetic objects.
 """
 
 import contextlib
+import dataclasses
 import io
 import subprocess
 import tempfile
@@ -43,17 +46,21 @@ class Main(unittest.TestCase):
         def diff_with_targets(funcs, original, by_name, source=None):
             return self.results, {}, {}, None
 
+        def diff_entries(src, funcs, full_names, original, by_name, no_reloc, statics=None, diffed=None):
+            wrong = [] if no_reloc else [dataclasses.asdict(m) for m in self.reloc_mismatches]
+            return [{"address": r.address, "name": r.symbol, "full": r.symbol, "tag": None, "tag_refs": [],
+                     "mismatches": wrong if r.matching else []} for r in diffed[0]]
+
         for p in (mock.patch.object(trymatch, "ROOT", self.root),
                   mock.patch.object(trymatch.buildcfg, "cxx_command", cxx_command),
                   mock.patch.object(trymatch.subprocess, "run", lambda *a, **k: self.build),
                   mock.patch.object(trymatch.check, "load_csv", lambda: ({}, {})),
-                  mock.patch.object(trymatch.asmdiff, "read_object", lambda obj: self.objects),
+                  mock.patch.object(trymatch.asmdiff, "read_object", lambda obj, statics=None: self.objects),
                   mock.patch.object(trymatch.asmdiff, "Original",
                                     lambda v: types.SimpleNamespace(function=lambda a: RET)),
                   mock.patch.object(trymatch.check, "diff_with_targets", diff_with_targets),
-                  mock.patch.object(trymatch.check, "special_mismatches", lambda *a, **k: []),
-                  mock.patch.object(trymatch.asmdiff, "check_relocs",
-                                    lambda r, o, t: types.SimpleNamespace(mismatches=self.reloc_mismatches)),
+                  mock.patch.object(trymatch.check, "diff_entries", diff_entries),
+                  mock.patch.object(trymatch.check, "read_tag_index", lambda version: {"rows": []}),
                   mock.patch.object(trymatch.asmdiff, "format_mismatch", lambda m, sym: f"{sym} differs")):
             p.start()
             self.addCleanup(p.stop)
@@ -101,7 +108,7 @@ class Main(unittest.TestCase):
         self.assertIn("1/2 functions match", out)
 
     def test_wrong_relocation_target_counts_as_mismatch(self):
-        self.reloc_mismatches = [types.SimpleNamespace(symbol="fn_7100000300")]
+        self.reloc_mismatches = [asmdiff.RelocMismatch(0, "call26", "fn_7100000300", 0, 0x7100000300, 0x7100000400)]
         rc, out = self.run_main(str(self.src))
         self.assertEqual(rc, 1)
         self.assertIn("  RELOC  fn_7100000300 differs", out)
@@ -109,7 +116,7 @@ class Main(unittest.TestCase):
         self.assertIn("1 with a wrong relocation target", out)
 
     def test_no_reloc_skips_check(self):
-        self.reloc_mismatches = [types.SimpleNamespace(symbol="fn_7100000300")]
+        self.reloc_mismatches = [asmdiff.RelocMismatch(0, "call26", "fn_7100000300", 0, 0x7100000300, 0x7100000400)]
         rc, out = self.run_main("--no-reloc", str(self.src))
         self.assertEqual(rc, 0)
         self.assertNotIn("RELOC", out)

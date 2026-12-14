@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """try.py <file.cpp> [--full]: tools/trymatch.py with short output, for agents.
 
-Prints each function's summary line (MATCH / similarity / differing insns), its RELOC lines, and only
+Prints each function's summary line (MATCH / similarity / differing insns), its RELOC and TAG lines, and only
 the differing instructions with one line of context, at most 30 diff lines per function (--full: all).
 A build failure prints the first 20 error lines. Objects go under build/lean/obj/<file stem>/ so
 parallel agents never share one. Exit status as trymatch: 0 all match, 1 differs, 2 build failure.
@@ -9,7 +9,9 @@ parallel agents never share one. Exit status as trymatch: 0 all match, 1 differs
 The attempt cap. While a function's job is running (coord.py wave gave it a budget), each run that builds
 and is graded is one attempt. try.py counts them in build/lean/attempts/<addr>.json and ends every run
 with an ATTEMPT line: how many are graded, the best score, how many are left. When the budget is spent it
-does not build any more (BUDGET SPENT, exit status 3). What does not count: a build failure (as many as the
+does not build any more (BUDGET SPENT, exit status 3). A MATCH with a RELOC or TAG line under it (a wrong
+relocation target or static initial value, or an address a tag shares with another function: what check.py
+refuses; trymatch.py, issue #1172) is graded as no match. What does not count: a build failure (as many as the
 budget are free, then each one counts), and CONFIRM runs after a match (declfile.py's fixes are graded again).
 Outside a running job (coord.py land, a hand run) nothing is counted. The count also keeps the file last
 graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it. With it the
@@ -202,7 +204,7 @@ def grade_of(lines, addr, returncode):
                 score = 100.0 if match else float(m.group(1).rstrip("%"))
         elif own and l.startswith("  KIND"):
             kind = l.split(None, 1)[1].strip()
-        elif own and l.startswith("  RELOC"):
+        elif own and l.startswith(("  RELOC", "  TAG ")):   # not "  TAG-KNOWN", which check.py lets pass
             match = False
     return score, kind, match and returncode == 0
 
@@ -335,7 +337,8 @@ def shown(lines, returncode, full=False):
         block.clear()
 
     for l in lines:
-        if l.startswith("  ") and not any(t in l for t in ("RELOC", "KIND", "ALIAS", "SHAPE")):
+        if l.startswith("  ") and not any(t in l for t in ("RELOC", "KIND", "ALIAS", "SHAPE")) \
+                and not l.startswith("  TAG"):
             block.append(l)
         else:
             flush()
