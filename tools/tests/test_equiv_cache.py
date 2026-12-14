@@ -565,9 +565,9 @@ class Schedule(unittest.TestCase):
 
 # A stand-in for equiv_test.py --rejudge --cache: each function's verdict is a function of its "code" in a JSON
 # file (address -> [verdict, version of its inputs]); a function takes the --cache entry whose fingerprint (here
-# the version of its inputs) is today's, and counts a judgment in judged.txt otherwise.
+# the version of its inputs) is today's, and counts a judgment in the folder judged/ otherwise.
 FAKE = r'''
-import json, sys
+import json, os, sys, time
 from pathlib import Path
 a = sys.argv
 only = Path(a[a.index("--only") + 1][1:]).read_text().split()
@@ -590,8 +590,10 @@ for x in mine:
     if c and c["fingerprint"] == fp:
         res.append({**c, "cached": True})
         continue
-    with open(Path(sys.argv[1]).with_name("judged.txt"), "a") as fh:
-        fh.write(x + "\n")
+    # (one file per judgment: processes judging at once lose no line, as appends to one file can on Windows)
+    d = Path(sys.argv[1]).with_name("judged")
+    d.mkdir(exist_ok=True)
+    (d / f"{x}-{os.getpid()}-{time.time_ns()}").write_text(x)
     print(f"  {x}: judged in 1 s", flush=True)   # (equiv_test.py's time line, which equiv_audit.py's --times reads)
     o = {"file": "src/x.cpp", "address": x, "digest": "a3:d", "verdict": verdict, "detail": "d", "fingerprint": fp,
          "peak_mb": int(x, 16) * 100, "seconds": 1.0}
@@ -635,8 +637,9 @@ class CachedRun(unittest.TestCase):
 
     def run_audit(self, cache=True, refresh=False, parallel_gb=0.0, jobs=2, context="C", shards=2, ident=MAIN,
                   work="work", take=100.0, times=None):
-        judged = self.t / "judged.txt"
-        judged.unlink(missing_ok=True)
+        judged = self.t / "judged"
+        for f in judged.glob("*"):
+            f.unlink()
         with mock.patch.object(equiv_audit, "rejudge_command", self.command), mock.patch("builtins.print"), \
                 mock.patch.object(equiv_audit, "missing_inputs", lambda version: []), \
                 mock.patch.object(equiv_audit, "cache_context", lambda version: context), \
@@ -645,7 +648,7 @@ class CachedRun(unittest.TestCase):
             bad = equiv_audit.run("2.1.0", self.table, None, shards, self.t / work, equiv_audit.BUDGET,
                                   cache=self.store if cache else None, refresh=refresh, parallel_gb=parallel_gb,
                                   jobs=jobs, take=take, times=times)
-        n = sorted(judged.read_text().split()) if judged.is_file() else []
+        n = sorted(f.read_text() for f in judged.glob("*"))
         return bad, n
 
     def test_an_unchanged_function_is_not_judged_again_and_a_changed_one_is(self):
