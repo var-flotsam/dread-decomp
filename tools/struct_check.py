@@ -162,6 +162,7 @@ def main() -> int:
     ap.add_argument("--name")
     ap.add_argument("--base", metavar="REF")
     args = ap.parse_args()
+    decl_check.changed_paths.safe_console()
     by = collect(decl_check.tree_files(None))
     if args.paths:
         under = tuple(p.resolve().relative_to(ROOT).as_posix() for p in args.paths)
