@@ -5,7 +5,6 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CTrack.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "game/CCharClassModifyBumpedActionTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -14,6 +13,7 @@ struct UnkClass;
 struct UnkRoot;
 void fn_710006afb8(UnkRoot* self, UnkClass* cls);
 extern UnkClass g_unk_71727abcd8 __attribute__((visibility("hidden")));
+extern void* g_unk_7101aa7c88[];  // the four-id class's vtable
 
 struct UnkRoot {
     void** vtable;
