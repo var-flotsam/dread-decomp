@@ -529,8 +529,8 @@ writes `unstamped` records, which the policy job refuses: judge those rows again
 before the records existed are grandfathered once, on `main`, with a clean tree: `python tools/verdict_runs.py
 backfill` (dry), then `--write`, and `data/verdict_runs.csv` alone in its own pull request; after it merges, add
 `--strict` to the policy step so that a row with no record fails anywhere. The record is a commitment, not a
-signature (`tools/dread/verdict_runs.py`): a forger who writes the record too is still caught only by the re-judge
-above.
+signature (`tools/dread/verdict_runs.py`): a forger who writes the record too (a `--write-from` of a hand-made
+`--json` file, say) is still caught only by the re-judge above.
 
 ## Branch outcomes no input can take
 

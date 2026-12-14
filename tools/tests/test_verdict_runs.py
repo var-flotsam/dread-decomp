@@ -326,7 +326,7 @@ class TestPolicy(unittest.TestCase):
         # now main's tip, which has neither judged row); then a restamp of both, then evidence on top of a restamp
         r = self.repo
         r.write({**entry(A1, f"a3:{'1' * 32}", detail="tested; again"), "run": r.stamp()},
-                {**entry(A3, f"a3:{'3' * 32}"), "run": r.stamp()})
+                {**entry(A3, f"a3:{'3' * 32}", verdict="proved", detail="symbolic: same", proof="symbolic", crosscheck="pass"), "run": r.stamp()})
         r.commit("judged")
         git(r.root, "checkout", "-q", "main")
         (r.root / "src" / "b.cpp").write_bytes(b"int g() { return 1; }\n")
@@ -338,16 +338,38 @@ class TestPolicy(unittest.TestCase):
         r.commit("restamped after the merge")
         code, out = r.check()
         self.assertEqual(code, 0, out)
-        self._rewrite(A3, "evidence", proof="symbolic", crosscheck="pass")
+        self._rewrite(A3, "evidence", proof="walk", crosscheck="inconclusive")
         r.commit("evidence filled")
         code, out = r.check()
         self.assertEqual(code, 0, out)
         # a restamp of a judged row that changed more than the digest
-        self._rewrite(A3, "restamp", digest=f"a3:{'9' * 32}", verdict="proved")
+        self._rewrite(A3, "restamp", digest=f"a3:{'9' * 32}", verdict="tested")
         r.commit("a restamp that changed more")
         code, out = r.check()
         self.assertEqual(code, 1)
         self.assertIn(f"{A3}: a `restamp` record, but the row changed in verdict too", out)
+
+    def test_evidence_on_a_tested_row_fails(self):
+        r = self.repo
+        self._backfill()
+        self._rewrite(A1, "evidence", proof="symbolic", crosscheck="pass")   # A1 is `tested`
+        r.commit("evidence on a tested row")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A1}: an `evidence` record on a row whose prior verdict is 'tested'", out)
+
+    def test_unstamped_record_on_an_unchanged_row_fails(self):
+        # a branch pre-empting the backfill: a record of mode unstamped for a row it did not change, no record at base
+        r = self.repo
+        records = vr.read(r.ledger) if r.ledger.exists() else {}
+        table = vr.table_rows(r.table.read_text(encoding="utf-8"))
+        a1 = int(A1, 16)
+        records[a1] = vr.record(table[a1], "unstamped", {"id": "a" * 12, "tool": "f" * 40, "at": "2026-12-14T07:00Z"})
+        vr.write(records, r.ledger)
+        r.commit("unstamped record on an unchanged row")
+        code, out = r.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"{A1}: an `unstamped` record added for a row that did not change", out)
 
     def test_restamp_of_a_row_no_run_backs_fails(self):
         # an earlier commit of the branch adds A3 by hand with a made-up `backfill` record that describes it; a

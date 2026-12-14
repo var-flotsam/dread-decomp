@@ -317,6 +317,9 @@ def derived_problems(where: str, address: int, r: dict, row: dict, base_row: dic
                     out.append(f"{where}: a `{mode}` record whose prior row, from earlier in this branch, no run "
                                f"backs: {backing[0].removeprefix(where + ': ')}")
                     before = None
+    if before is not None and mode == "evidence" and before.get("verdict") != "proved":
+        out.append(f"{where}: an `evidence` record on a row whose prior verdict is {before.get('verdict')!r}, "
+                   "not `proved` (only a proved row is filled in with evidence)")
     if before is not None:
         extra = sorted(changed_columns(before, row) - allowed)
         if extra:
@@ -403,6 +406,9 @@ def check_change(base_table: dict[int, dict], head_table: dict[int, dict], base_
         elif a in base_records:   # unstamped
             out.append(f"{where}: an `{mode}` record in place of the merge base's record of a row that did not "
                        "change")
+        else:   # unstamped, with no record at the base: only the backfill may grandfather an unchanged row
+            out.append(f"{where}: an `{mode}` record added for a row that did not change: only a `backfill` "
+                       "(on main, in its own pull request) records an unchanged row")
     for a, r in sorted(base_records.items()):
         if a >= 0 and a not in head_records and a in head_table and head_table[a] == base_table.get(a):
             out.append(f"{head_table[a]['address']}: its record was taken out while its row stays")
