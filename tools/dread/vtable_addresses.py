@@ -59,11 +59,101 @@ def address(name: str) -> int | None:
 
 
 def write(rows: list[dict], path: Path | None = None) -> None:
-    path = path or PATH
-    with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
-        w.writeheader()
-        w.writerows(sorted(rows, key=lambda r: r["class"]))
+    (path or PATH).write_text(text(rows), encoding="utf-8", newline="\n")
+
+
+# The columns check.py's resolution rests on, and the derivation's verdict on the table. A regeneration that differs
+# in any column makes the committed file stale (tools/gen_vtable_addresses.py --check, the gate), the counts
+# (functions, files, references) included, so a hand edit of any field is caught (the review of #1240); stale()
+# names the differences in KEY first.
+KEY = ("class", "address", "slots", "checked")
+CHECKED = ("shape", "class_methods vtable")   # with `slot <n>`, the parts of `checked` table_test writes
+HEX = re.compile(r"0x71[0-9a-f]{8}")
+
+
+def text(rows: list[dict]) -> str:
+    """The file write() makes of `rows`."""
+    import io
+    out = io.StringIO()
+    w = csv.DictWriter(out, fieldnames=COLUMNS, lineterminator="\n")
+    w.writeheader()
+    w.writerows(sorted(({c: str(r[c]) for c in COLUMNS} for r in rows), key=lambda r: r["class"]))
+    return out.getvalue()
+
+
+def form_problems(content: str, min_files: int = MIN_FILES) -> list[str]:
+    """What is wrong with the file's text on its own, without the dump (CI's policy job, --check-form): its shape
+    only, since a changed address or count in the right form is caught by --check alone. The columns, one row per class and per address, each field in the form derive() writes, a table at least
+    min_files source files agreed on, and the text exactly what write() makes of its rows (sorted by class,
+    nothing hand-formatted)."""
+    lines = content.splitlines()
+    if not lines or lines[0] != ",".join(COLUMNS):
+        return [f"the header is not {','.join(COLUMNS)}"]
+    rows = list(csv.DictReader(content.splitlines()))
+    out: list[str] = []
+    seen: dict[str, Counter] = {"class": Counter(), "address": Counter()}
+    for n, r in enumerate(rows, start=2):
+        if None in r or any(r.get(c) is None for c in COLUMNS):
+            out.append(f"line {n}: {len(COLUMNS)} columns expected")
+            continue
+        where = f"line {n} ({r['class']})"
+        seen["class"][r["class"]] += 1
+        seen["address"][r["address"]] += 1
+        if not r["class"].strip() or r["class"] != r["class"].strip():
+            out.append(f"{where}: no class, or spaces around it")
+        if not HEX.fullmatch(r["address"]):
+            out.append(f"{where}: address {r['address']!r} is not 0x71 and eight lower-case hex digits")
+        counts = {c: r[c] for c in ("functions", "files", "references", "slots")}
+        if not all(v.isdigit() and v == str(int(v)) for v in counts.values()):
+            out.append(f"{where}: functions, files, references and slots must be whole numbers")
+        else:
+            f, files, refs, slots = (int(counts[c]) for c in ("functions", "files", "references", "slots"))
+            if files < min_files:
+                out.append(f"{where}: {files} files; a table is recorded only when {min_files} agree")
+            if not (1 <= f <= refs and files <= refs):
+                out.append(f"{where}: the counts do not fit together (functions {f}, files {files}, references {refs})")
+            if slots < 1:
+                out.append(f"{where}: no slot")
+        parts = r["checked"].split("+")
+        if parts[:1] != ["shape"] or any(not (p in CHECKED or re.fullmatch(r"slot \d+", p)) for p in parts):
+            out.append(f"{where}: checked {r['checked']!r} is not what table_test writes")
+    for col, count in seen.items():
+        out += [f"{col} {v} is listed {k} times" for v, k in sorted(count.items()) if k > 1]
+    if not out and text(rows) != content:
+        out.append("the file is not what tools/gen_vtable_addresses.py writes (sorted by class, one form per field): "
+                   "regenerate it, never edit it by hand")
+    return out
+
+
+def stale(committed: list[dict], derived: list[dict]) -> tuple[list[str], list[str]]:
+    """(differences that make the committed file stale, differences in the counts alone) between the file's rows and
+    the rows derive() gives today, each as a line naming the class. Both fail --check: the second only says that
+    the class's table and address agree and its counts moved (an ordinary matching change: run --write)."""
+    have = {r["class"]: {c: str(r[c]) for c in COLUMNS} for r in committed}
+    now = {r["class"]: {c: str(r[c]) for c in COLUMNS} for r in derived}
+    fail, drift = [], []
+    for cls in sorted(have.keys() | now.keys()):
+        a, b = have.get(cls), now.get(cls)
+        if a is None:
+            fail.append(f"ADDED    {cls} at {b['address']} (derived now, not in the file)")
+        elif b is None:
+            fail.append(f"REMOVED  {cls} at {a['address']} (in the file, not derived now: run the tool without "
+                        "--check to see why)")
+        elif any(a[c] != b[c] for c in KEY):
+            fail.append(f"CHANGED  {cls}: " + ", ".join(f"{c} {a[c]} -> {b[c]}" for c in KEY if a[c] != b[c]))
+        elif a != b:
+            drift.append(f"counts   {cls}: " + ", ".join(f"{c} {a[c]} -> {b[c]}" for c in COLUMNS if a[c] != b[c]))
+    return fail, drift
+
+
+def check_problems(content: str, derived: list[dict], shown: str = "data/vtable_addresses.csv") -> list[str]:
+    """--check's verdict: every difference between the committed file's text and what write() makes of the rows
+    derived now, in every column (stale(), both lists), and the text itself; empty when the file is up to date."""
+    committed = list(csv.DictReader(content.splitlines())) if content else []
+    fail, drift = stale(committed, derived)
+    if not (fail or drift) and content != text(derived):
+        return [f"FORM     {shown} is not exactly what --write makes of the same rows"]
+    return fail + drift
 
 
 def derive(refs: dict[str, list[tuple[int, str, int]]], table, min_files: int = MIN_FILES):

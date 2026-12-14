@@ -9,7 +9,8 @@ helper every tool uses are in tools/dread/documented_unknowns.py.
 
 `--check` (CI's policy job) fails when a row is malformed (a column missing; a member that is not a neutral data
 member or slot placeholder, `field_0x..`, `unk_0x..`, `vf_0x..` or `vf_<n>`: never a function's own name in the
-function list, a type, a global or a `pad_` array; an empty evidence sentence; a row listed twice), or when the
+function list, a type, a global or a `pad_` array; an empty evidence sentence; a `decided_by` that is not the
+pull request that added the row, `#<number>`; a row listed twice), or when the
 source no longer agrees: the header is gone, does not define the class's block inside its namespaces, the block
 does not declare a member of that name directly (renamed, or removed), or the comment directly above the member
 does not say "Documented unknown". It also fails when any source under src/, include/, drafts/ or lib/ (its
@@ -66,7 +67,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     for r in rows:
         what = "  pointee's class not known" if du.kind(r) == "pointee" else ""
-        print(f"{r['class']}::{r['member']}{what}  ({r['header']}, {r['date']})\n    {r['evidence']}")
+        print(f"{r['class']}::{r['member']}{what}  ({r['header']}, {r['date']}, {r['decided_by']})\n"
+              f"    {r['evidence']}")
         if (r.get("uses") or "").strip():
             print(f"    uses through a variable, checked: {', '.join(r['uses'].split())}")
     return 0

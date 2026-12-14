@@ -175,8 +175,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
-from dread import (asm_labels, capstone_pin, check_orphans, exit_registrations, functions, inline_statics,  # noqa: E402
-                   reloc_ceiling, runlock, runtime_symbols, special_copies, vtable_addresses)
+from dread import (asm_labels, capstone_pin, check_orphans, exit_registrations, functions, import_graph,  # noqa: E402
+                   inline_statics, reloc_ceiling, runlock, runtime_symbols, special_copies, vtable_addresses)
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -1016,28 +1016,42 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
     return out
 
 
+# The modules whose code decides an object's diff entries (diff_entries and what it calls): asmdiff (the comparison
+# and the original's image), asm_labels (the special members' addresses), runtime_symbols and vtable_addresses (the
+# resolver's other tables, target_resolver), special_copies (recorded inline special members' copies,
+# verified_copies), inline_statics (the statics of the object's own functions, owned_statics), reloc_ceiling
+# (which unresolved calls are template-instance calls, reloc_ceiling.is_template_call), exit_registrations (the exit
+# registrations and what they pass, exit_registrations_of), capstone_pin (the capstone version it decodes with).
+# diff_inputs digests each with every tools/ module it loads (diff_code): a cached diff made by other code is not
+# reused (issue #1173: the key had left out tools/recon/image.py, tools/dread/global_names.py and
+# tools/dread/functions.py, which asmdiff loads).
+DIFF_MODULES = (asmdiff, asm_labels, capstone_pin, exit_registrations, inline_statics, reloc_ceiling, runtime_symbols,
+                special_copies, vtable_addresses)
+
+
+def diff_code() -> list[Path]:
+    """DIFF_MODULES' files and every tools/ module they load when imported (dread/import_graph.closure at load time:
+    the imports their functions make are of modules already loaded, or of check.py itself, asmdiff.main's), sorted
+    by path below tools/. check.py itself is digested apart, first."""
+    tools = Path(__file__).resolve().parent
+    mods = import_graph.closure(*(Path(m.__file__) for m in DIFF_MODULES), at_load=True, tools=tools)
+    return sorted(mods - {Path(__file__).resolve()}, key=lambda p: p.relative_to(tools).as_posix())
+
+
 def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
     """Digest of everything an object's diff depends on besides the object itself."""
     names = hashlib.sha256("\n".join(f"{a},{r['name']}" for a, r in sorted(rows.items())).encode()).hexdigest()
     tools = Path(__file__).resolve().parent
-    parts = [CACHE_VERSION, digest(Path(__file__).resolve()), digest(tools / "asmdiff.py"),
+    parts = [CACHE_VERSION, digest(Path(__file__).resolve()),
+             # the code that compares (DIFF_MODULES and what they load), by path below tools/
+             [[p.relative_to(tools).as_posix(), digest(p)] for p in diff_code()],
              digest(ROOT / "orig" / version / "exefs" / "main"),
              digest(ROOT / "build" / "recon" / version / "main_eh_functions.json"),
-             names, asmdiff.cxxfilt(), no_reloc, digest(Path(asm_labels.__file__)), labels().digest(),
-             # the resolver's other tables (target_resolver): a change to one of them changes what is compared
-             digest(Path(runtime_symbols.__file__)), digest(Path(vtable_addresses.__file__)),
+             names, asmdiff.cxxfilt(), no_reloc, labels().digest(),
+             # the resolver's tables (target_resolver): a change to one of them changes what is compared
              digest(vtable_addresses.PATH), digest(ROOT / "data" / "global_names.csv"),
              # recorded inline special members' copies, with their functions' statuses (verified_copies)
-             digest(Path(special_copies.__file__)),
              special_copies.digest_rows(status_of=lambda a: rows.get(f"{a:#x}", {}).get("status")),
-             # the statics of the object's own functions: diff_entries derives them (inline_statics.owned)
-             digest(Path(inline_statics.__file__)),
-             # which unresolved calls diff_entries records as template-instance calls (reloc_ceiling.is_template_call)
-             digest(Path(reloc_ceiling.__file__)),
-             # how diff_entries finds the exit registrations and what they pass (exit_registrations_of)
-             digest(Path(exit_registrations.__file__)),
-             # the capstone version it decodes with (tools/dread/capstone_pin.py)
-             digest(Path(capstone_pin.__file__)),
              # the bounds a GOT reference is held to (asmdiff.Original.got_bounds)
              digest(asmdiff.GOT_BOUNDS)]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
