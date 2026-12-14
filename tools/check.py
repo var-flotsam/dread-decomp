@@ -1017,11 +1017,15 @@ def write_tag_index(version: str, entries: list[tuple[Path, dict]], complete: bo
     `complete`: every source compiled (a failed compile leaves its definitions out of the rows). Not a cache: no run
     of check.py reads it, and nothing check.py reports depends on it. `source` (the checkout's folder name) and
     `written` (seconds since the epoch) say where it came from and how old it is: the build/ folder is shared by
-    every worktree, so the run that wrote it may be another checkout's (tag_index_origin)."""
+    every worktree, so the run that wrote it may be another checkout's (tag_index_origin). On disk each row keeps
+    the five columns tag_conflicts reads under `rows`, and the rest goes under `checks`, one item per row in the
+    same order (read_tag_index joins them): a checkout whose trymatch.py predates `checks` reads `rows` as it
+    always did, since the build/ folder is shared."""
     path = cache_dir(version) / TAG_INDEX
     path.parent.mkdir(parents=True, exist_ok=True)
+    rows = tag_index_rows(entries)
     write_json(path, {"complete": complete, "source": ROOT.name, "written": int(time.time()),
-                      "rows": tag_index_rows(entries)})
+                      "rows": [row[:5] for row in rows], "checks": [row[5:] for row in rows]})
 
 
 def tag_index_origin(index: dict, now: float | None = None) -> str:
@@ -1037,12 +1041,19 @@ def tag_index_origin(index: dict, now: float | None = None) -> str:
 
 
 def read_tag_index(version: str) -> dict | None:
-    """The last run's tag index (write_tag_index), or None when there is none or it cannot be read."""
+    """The last run's tag index (write_tag_index), or None when there is none or it cannot be read. Its `checks`
+    are joined to its rows (tag_index_rows' whole rows) when there is one per row; otherwise the rows stay as the
+    five columns, which object_checks reads as an index without them."""
     try:
         index = json.loads((cache_dir(version) / TAG_INDEX).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    return index if isinstance(index, dict) and isinstance(index.get("rows"), list) else None
+    if not isinstance(index, dict) or not isinstance(index.get("rows"), list):
+        return None
+    checks = index.pop("checks", None)
+    if isinstance(checks, list) and len(checks) == len(index["rows"]):
+        index["rows"] = [row + extra for row, extra in zip(index["rows"], checks)]
+    return index
 
 
 def object_tag_findings(src: Path, mine: list[dict], index: dict | None,

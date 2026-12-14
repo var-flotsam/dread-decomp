@@ -332,7 +332,16 @@ class CheckUnchanged(unittest.TestCase):
             self.assertLess(abs(index.pop("written") - time.time()), 60)
             self.assertEqual(index, {"complete": False,
                                      "rows": [["src/a.cpp", FN, None, "f()", [], None, 0, 0, [], [], [], []]]})
-            (Path(tmp) / "build" / "check" / "9.9.9" / check.TAG_INDEX).write_text("{not json")
+            # on disk the rows keep the five columns an older trymatch.py unpacks (the build/ folder is shared)
+            path = Path(tmp) / "build" / "check" / "9.9.9" / check.TAG_INDEX
+            on_disk = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(on_disk["rows"], [["src/a.cpp", FN, None, "f()", []]])
+            self.assertEqual(on_disk["checks"], [[None, 0, 0, [], [], [], []]])
+            # an index an older check.py wrote has no `checks`: its rows stay five columns
+            del on_disk["checks"]
+            path.write_text(json.dumps(on_disk), encoding="utf-8")
+            self.assertEqual(check.read_tag_index("9.9.9")["rows"], [["src/a.cpp", FN, None, "f()", []]])
+            path.write_text("{not json")
             self.assertIsNone(check.read_tag_index("9.9.9"))
 
     def test_a_path_outside_the_repository_is_named_as_given(self):
