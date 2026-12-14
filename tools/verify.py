@@ -86,7 +86,8 @@ def run(*args: str) -> tuple[int, list[str], float]:
 
 def check(version: str, update: bool) -> tuple[int, set[str], list[str], str, list[str]]:
     """Run check.py: (exit code, O addresses, BUILD FAILED sources, summary, all lines)."""
-    rc, lines, _ = run("tools/check.py", "--version", version, *(["--update"] if update else []))
+    # --all: the O addresses are read from the status lines, which check.py otherwise leaves out for matches
+    rc, lines, _ = run("tools/check.py", "--version", version, "--all", *(["--update"] if update else []))
     o = {m.group(2) for m in map(STATUS_LINE.match, lines) if m and m.group(1) == "O"}
     failed = [ln.split(" ", 2)[2] for ln in lines if ln.startswith("BUILD FAILED ")]
     summary = next((m.group(1) for m in map(SUMMARY_LINE.match, lines) if m), "")

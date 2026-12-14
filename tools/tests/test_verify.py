@@ -60,7 +60,8 @@ class Parsing(unittest.TestCase):
         calls = []
         with mock.patch.object(verify, "run", lambda *a: calls.append(a) or (0, lines, 1.0)):
             rc, o, failed, summary, all_lines = verify.check("9.9.9", update=True)
-        self.assertEqual(calls, [("tools/check.py", "--version", "9.9.9", "--update")])
+        # --all: check.py lists matching functions only when asked, and their O lines are what this reads
+        self.assertEqual(calls, [("tools/check.py", "--version", "9.9.9", "--all", "--update")])
         self.assertEqual(o, {"0x7100000100", "0x7100000200"})
         self.assertEqual(failed, ["src/a/b.cpp"])
         self.assertEqual(summary, "O 2, m 1")
@@ -172,7 +173,7 @@ class Main(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("FAIL regressions: 1 functions no longer O: 0x7100000999", out)
         self.assertEqual(self.baseline_file.read_text(), "0x7100000100\n0x7100000999\n")  # not overwritten
-        self.assertNotIn(("tools/check.py", "--version", "9.9.9"), self.calls)
+        self.assertNotIn(("tools/check.py", "--version", "9.9.9", "--all"), self.calls)
 
     def test_flagged_regression_line_counts(self):
         self.outputs[("tools/check.py", True)] = (1, status("0x7100000100") + [
@@ -244,7 +245,7 @@ class Main(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("FAIL gen_statics (exit 3): ValueError: boom", out)
         self.assertNotIn(("tools/gen_clones.py", "--version", "9.9.9"), self.calls)
-        self.assertNotIn(("tools/check.py", "--version", "9.9.9", "--update"), self.calls)
+        self.assertNotIn(("tools/check.py", "--version", "9.9.9", "--all", "--update"), self.calls)
         self.assertIn("NEXT: run `python tools/gen_statics.py --version 9.9.9` alone", out)
 
     def test_policy_problem_fails(self):
