@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Source debt, reported against a base: placeholder types and address-named files and directories.
+"""Source debt against a base: placeholder types and address-named files and directories, blocked narrowly.
 
 The second review's R2-13 (issue #1169). Since the review the tree's placeholder types and address-named files had
 grown a little at each pass (+71 types, +3 `fn_` files at the verification pass), and nothing reported it. This counts
 three kinds of source debt over src/, include/ and drafts/ and, with --base, reports how each changed against the
-base. It reports only: the owner has not decided whether growth blocks (docs/reference.md, "Source debt"), so --base
-exits 0 whatever the change; --enforce makes growth of a hand-written kind exit 1, for when a gate is decided.
+base. With --enforce (CI and the batch kit's step 11) it is the owner's narrow gate ("Block narrowly", 2026-12-14;
+docs/reference.md, "Source debt"; gate() has the rules): a new address-named file or directory in hand-written src/
+or include/ fails, so does debt added there by a pull request that newly matches or verifies no function (`O`, or
+`m` with a `proved` row in data/equivalence.csv), and a pull request that matches is never failed for its
+placeholders, only warned when its placeholder types per new match are above twice the trailing figure (--trailing
+measures it). Without --enforce, --base exits 0 and prints what would fail.
 
   placeholder-types  definitions of a type whose name is `Unk` and an upper-case letter, a digit or `_`
                      (`UnkStruct_0x40`, `UnkActor`, `UnkTU12_State`; not `Unknown...`): a `struct`, `class`, `union`
@@ -23,11 +27,11 @@ exits 0 whatever the change; --enforce makes growth of a hand-written kind exit 
 
 drafts/ is counted with src/ and include/, so promoting a draft (tools/drafts.py promote) changes nothing. Generated
 sources (`.gitattributes`: tools/progress.py GENERATED_DIRS, the generated headers) are a figure of their own: the
-hand-written figures are what --enforce gates. Each kind is a whole-tree total, so a file or directory moved or
+hand-written figures are what the gate weighs. Each kind is a whole-tree total, so a file or directory moved or
 renamed, a placeholder moved from a source into a header, or two views of one placeholder joined changes nothing.
 Beside the totals, --base reports the functions newly done (data/functions/: `U` or `W` at the base, or not listed,
 and `O`, `m` or `M` now) and, when there are some, each hand-written kind's change in the whole tree divided by them:
-a figure a later gate can use without blocking matches. It is a whole-tree change, so a pull request that only joins
+the figure the gate's warning weighs (never a failure). It is a whole-tree change, so a pull request that only joins
 or moves types beside its new functions reads as a negative figure. When a hand-written total grew, each file (or
 path) whose count of that kind changed is listed, with the names added and removed.
 
@@ -46,9 +50,10 @@ go, and moving files out of an address slice into one is progress; placeholder m
 Usage:
   python tools/source_debt.py                         # today's counts, by kind, hand-written and generated
   python tools/source_debt.py --list placeholder-types   # each counted item of one kind
-  python tools/source_debt.py --base origin/main      # how each kind changed against the merge base (CI; exit 0)
-  python tools/source_debt.py --base origin/main --enforce   # exit 1 when a hand-written kind grew (not in CI)
-  python tools/source_debt.py --base origin/main --head HEAD --summary "$GITHUB_STEP_SUMMARY"
+  python tools/source_debt.py --base origin/main      # how each kind changed against the merge base (exit 0)
+  python tools/source_debt.py --base origin/main --enforce   # the gate: exit 1 on a failure (CI, step 11)
+  python tools/source_debt.py --base origin/main --head HEAD --enforce --summary "$GITHUB_STEP_SUMMARY"
+  python tools/source_debt.py --trailing 120 --head origin/main   # replay the gate over 120 merges; the trailing figure
 """
 
 from __future__ import annotations
@@ -73,6 +78,19 @@ KINDS = ("placeholder-types", "address-files", "address-dirs")
 TOPS = ("src", "include", "drafts")
 DONE = {"O", "m", "M"}       # data/functions/ statuses of a function decompiled in src/
 NOT_DONE = {"U", "W"}
+# A match for the gate: `O`, or `m` with a `proved` row in data/equivalence.csv (tier 2, verified equivalence; check.py
+# fails a proved row that no longer describes the code, so a row in the tree is a current one). A bare `m` is only the
+# minor mark and grants nothing.
+PROVED = "proved"
+GATED = ("src", "include")    # the gate's trees: hand-written sources outside drafts/
+# The trailing figure: the change in hand-written placeholder type definitions in the whole tree per function newly
+# matched or verified (newly_matched: `O`, or `m` with a proved row), over the merges to main that matched. The gate
+# warns a pull request that matches above twice it (WARN_FACTOR). Measured with `--trailing 120` (see
+# TRAILING_MEASURED); measure it again and update both when it drifts.
+TRAILING_PER_MATCH = 5.11
+TRAILING_MEASURED = ("2026-12-14, the 120 merges to main up to 97eab2015: +961 over 188 functions newly matched "
+                     "or verified")
+WARN_FACTOR = 2
 
 # A placeholder type's name: `Unk`, then an upper-case letter, a digit or `_` (so not `Unknown...`).
 NAME = r"(Unk[A-Z0-9_]\w*)\b"
@@ -167,22 +185,35 @@ class Debt:
 
     def __init__(self) -> None:
         self.items: dict[str, Counter] = {k: Counter() for k in KINDS}
+        self.built_dirs: dict[str, set[str]] = {}   # address-named directory -> its files outside drafts/
+        self.paths: set[str] = set()   # every file in src/, include/ and drafts/
 
-    def add_file(self, path: str, text: str | None) -> None:
+    def add_file(self, path: str, text: str | None, types: Counter | None = None) -> None:
+        """Count a file; its placeholder types from its text, or as already counted (types)."""
+        self.paths.add(path)
         if ADDRESS_FILE.match(PurePosixPath(path).name):
             self.items["address-files"][path] += 1
         for d in address_dirs(path):
             self.items["address-dirs"][d] = 1
-        if text is not None:
-            for name, n in type_definitions(text).items():
+            if not path.startswith("drafts/") and not generated(path):
+                self.built_dirs.setdefault(d, set()).add(path)
+        if types is None and text is not None:
+            types = type_definitions(text)
+        if types:
+            for name, n in types.items():
                 self.items["placeholder-types"][(path, name)] += n
 
     def total(self, kind: str) -> int:
         return sum(self.items[kind].values())
 
     def hand(self, kind: str) -> Counter:
-        """A kind's hand-written items (the figures --enforce gates)."""
+        """A kind's hand-written items."""
         return Counter({i: n for i, n in self.items[kind].items() if not item_generated(i)})
+
+    def gated(self, kind: str) -> Counter:
+        """A kind's hand-written items in src/ and include/ (not drafts/): what the gate weighs."""
+        return Counter({i: n for i, n in self.hand(kind).items()
+                        if (i[0] if isinstance(i, tuple) else i).split("/", 1)[0] in GATED})
 
     def split(self, kind: str) -> tuple[int, int]:
         """(hand-written, generated) of a kind."""
@@ -211,8 +242,9 @@ def worktree_debt(root: Path) -> Debt:
     return debt
 
 
-def revision_debt(root: Path, rev: str) -> Debt:
-    """The debt of the tree at a git revision (blobs by object id, so no path is quoted or split)."""
+def revision_debt(root: Path, rev: str, cache: dict[str, Counter] | None = None) -> Debt:
+    """The debt of the tree at a git revision (blobs by object id, so no path is quoted or split). cache: placeholder
+    types already counted, by blob id, kept across revisions (--trailing reads hundreds of trees)."""
     out = git_ok(root, "ls-tree", "-r", "-z", "--full-tree", rev, "--", *TOPS)
     entries = []
     for rec in out.split("\0"):
@@ -222,12 +254,13 @@ def revision_debt(root: Path, rev: str) -> Debt:
         _mode, kind, oid = meta.split(" ")
         if kind == "blob" and in_scope(path):
             entries.append((path, oid))
-    wanted = [(p, oid) for p, oid in entries if reads_types(p)]
-    texts = cat_blobs(root, [oid for _, oid in wanted])
+    cache = {} if cache is None else cache
+    need = sorted({oid for p, oid in entries if reads_types(p) and oid not in cache})
+    for oid, text in zip(need, cat_blobs(root, need)):
+        cache[oid] = type_definitions(text)
     debt = Debt()
-    by_path = dict(zip((p for p, _ in wanted), texts))
-    for path, _oid in entries:
-        debt.add_file(path, by_path.get(path))
+    for path, oid in entries:
+        debt.add_file(path, None, cache.get(oid) if reads_types(path) else None)
     return debt
 
 
@@ -278,9 +311,86 @@ def function_statuses(root: Path, rev: str | None) -> dict[str, str]:
     return out
 
 
+def proved_rows(root: Path, rev: str | None) -> set[str]:
+    """The addresses with a `proved` row in data/equivalence.csv at a revision, or in the working tree when rev is
+    None (none when the file is not there)."""
+    if rev is None:
+        f = root / "data" / "equivalence.csv"
+        text = f.read_text(encoding="utf-8") if f.is_file() else ""
+    else:
+        r = git(root, "show", f"{rev}:data/equivalence.csv")
+        text = r.stdout if r.returncode == 0 else ""
+    return {row["address"] for row in csv.DictReader(io.StringIO(text))
+            if row.get("address") and row.get("verdict") == PROVED}
+
+
 def newly_done(base: dict[str, str], head: dict[str, str]) -> int:
     """Functions done now (`O`, `m`, `M`) that were not at the base (`U`, `W`, or not listed)."""
     return sum(1 for a, st in head.items() if st in DONE and base.get(a, "U") in NOT_DONE)
+
+
+def newly_matched(base: dict[str, str], head: dict[str, str], base_proved: set[str] = frozenset(),
+                  head_proved: set[str] = frozenset()) -> int:
+    """Functions matched or verified now that were not at the base: `O`, or `m` with a `proved` row (PROVED)."""
+    def matched(status: str, address: str, proved: set[str]) -> bool:
+        return status == "O" or (status == "m" and address in proved)
+    return sum(1 for a, st in head.items()
+               if matched(st, a, head_proved) and not matched(base.get(a, "U"), a, base_proved))
+
+
+def carried(base: Debt, head: Debt) -> set[str]:
+    """The head's files that were there at the base: at the same path, or moved (a file of the same name gone from
+    its base path, one for one, so a draft promoted into src/ is carried and a second copy beside a kept draft is
+    not)."""
+    out = head.paths & base.paths
+    gone, arrived = {}, {}
+    for path in sorted(base.paths - head.paths):
+        gone.setdefault(PurePosixPath(path).name, []).append(path)
+    for path in sorted(head.paths - base.paths):
+        arrived.setdefault(PurePosixPath(path).name, []).append(path)
+    for name, paths in arrived.items():
+        out.update(paths[:len(gone.get(name, []))])
+    return out
+
+
+def gate(base: Debt, head: Debt, matched: int) -> tuple[list[str], list[str]]:
+    """The owner's narrow gate (2026-12-14, "Block narrowly"): (failures, warnings). matched: functions newly matched
+    or verified (newly_matched).
+
+    A file is new unless it is carried (carried(): at its base path, or moved there from a path in src/, include/ or
+    drafts/ that is gone), so a move, a rename or a promoted draft is not new, and a copy beside a kept draft is.
+
+    1. A new address-named file in hand-written src/ or include/ fails, and so does an address-named directory there
+       that was not there at the base (a draft's folder counts as its src/ folder) and holds only new files. A
+       renamed directory, or one a draft is promoted into, holds a file that was there before.
+    2. More placeholder types or address-named files in hand-written src/ and include/ with no function newly matched
+       or verified fails. Growth there counts only as far as the whole hand-written tree (drafts/ too) grew, so a
+       draft promoted into src/ adds nothing. A pull request that matches is never failed for its placeholders.
+    3. A pull request that matches, and whose change in hand-written placeholder types in the whole tree per new match
+       is above WARN_FACTOR times TRAILING_PER_MATCH, is warned, never failed."""
+    fails, warns = [], []
+    kept = carried(base, head)
+    new_files = sorted(p for p in head.gated("address-files") if p not in kept)
+    if new_files:
+        fails.append(f"new address-named files in src/ or include/ ({len(new_files)}): " + ", ".join(new_files[:10])
+                     + (" ..." if len(new_files) > 10 else ""))
+    new_dirs = sorted(d for d, paths in head.built_dirs.items()
+                      if d not in base.items["address-dirs"] and not paths & kept)
+    if new_dirs:
+        fails.append(f"new address-named directories in src/ or include/: {', '.join(new_dirs)}")
+    types, files = (min(sum(head.gated(k).values()) - sum(base.gated(k).values()), change(base, head, k, 0))
+                    for k in ("placeholder-types", "address-files"))
+    if (types > 0 or files > 0) and not matched:
+        fails.append(f"source debt in src/ and include/ rose (placeholder-types {types:+d}, address-files {files:+d})"
+                     " and no function was newly matched or verified")
+    limit, grew = WARN_FACTOR * TRAILING_PER_MATCH, change(base, head, "placeholder-types", 0)
+    if matched and grew / matched > limit:
+        warns.append(f"{grew:+d} hand-written placeholder types in the whole tree for {matched} "
+                     f"function{'' if matched == 1 else 's'} newly matched or verified, {grew / matched:+.2f} per "
+                     f"match, above {limit:.2f} ({WARN_FACTOR} x the trailing {TRAILING_PER_MATCH:g}, "
+                     "TRAILING_PER_MATCH). A warning, not a failure: name the new types or share the views where you "
+                     "can")
+    return fails, warns
 
 
 def change(base: Debt, head: Debt, kind: str, part: int) -> int:
@@ -333,11 +443,11 @@ def table(head: Debt, base: Debt | None, done: int | None = None) -> list[str]:
     return rows
 
 
-def compare(base: Debt, head: Debt, against: str, done: int, enforce: bool = False) -> tuple[int, list[str]]:
-    """(exit status, report lines): 1 only with enforce, when a hand-written kind grew."""
+def compare(base: Debt, head: Debt, against: str, done: int, matched: int = 0,
+            enforce: bool = False) -> tuple[int, list[str]]:
+    """(exit status, report lines): the report, then the gate's findings; 1 only with enforce, when the gate fails."""
     lines = []
-    up = grown(base, head)
-    for k in up:
+    for k in grown(base, head):
         hb, h = base.split(k)[0], head.split(k)[0]
         lines.append(f"GREW {k}: {hb} hand-written at {against}, {h} now. Where it changed:")
         lines += changes(k, base, head)
@@ -345,26 +455,67 @@ def compare(base: Debt, head: Debt, against: str, done: int, enforce: bool = Fal
                + f"; generated placeholder-types {change(base, head, 'placeholder-types', 1):+d}"
                + (f"; {done} functions newly done, placeholder-types change in the whole tree / new functions "
                   + per_function(change(base, head, "placeholder-types", 0), done) if done else
-                  "; no function newly done"))
-    if enforce and up:
-        lines.append(f"FAIL source debt: more hand-written {' and '.join(up)} than at {against} ({summary}). Give the "
-                     "new placeholder a real name, use the type's existing definition or header, or name the file and "
-                     "directory for its class or unit (tools/tu_map.py --function <addr>); a move or rename passes")
-        return 1, lines
-    if enforce:
-        lines.append(f"PASS source debt: no hand-written kind grew against {against} ({summary})")
-    else:
+                  "; no function newly done") + f"; {matched} newly matched or verified")
+    fails, warns = gate(base, head, matched)
+    for w in warns:
+        lines.append(f"WARNING source debt: {w}")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            lines.append(f"::warning title=Source debt::{w}")
+    if not enforce:
+        lines += [f"WOULD FAIL source debt: {f}" for f in fails]
         lines.append(f"REPORT source debt against {against}, hand-written ({summary}); a report, not a gate")
+        return 0, lines
+    if fails:
+        lines += [f"FAIL source debt: {f}" for f in fails]
+        lines.append(f"FAIL source debt against {against} ({summary}). Name a new file and its directory for its class "
+                     "or unit (tools/tu_map.py --function <addr>); give a new placeholder a real name or use the "
+                     "type's existing definition or header; a move, a rename or a promoted draft passes, and so does "
+                     "a pull request that newly matches a function")
+        return 1, lines
+    lines.append(f"PASS source debt against {against}: no new address-named file or directory, and no debt added "
+                 f"without a match ({summary})")
     return 0, lines
+
+
+def trailing(root: Path, rev: str, n: int) -> list[str]:
+    """Replay the gate over the last n merges on rev's first-parent line, each against its first parent: the figure
+    TRAILING_PER_MATCH holds (the change in hand-written placeholder types in the whole tree per function newly
+    matched or verified, over the merges that matched) and the merges the gate would have failed or warned."""
+    log = git_ok(root, "log", "--first-parent", "--merges", f"-n{n}", "--format=%H %ad %s", "--date=short", rev)
+    merges = [x.split(" ", 2) for x in log.splitlines() if x]
+    cache: dict[str, Counter] = {}
+    types = matched_total = failed = warned = 0
+    out = []
+    for sha, date, subject in reversed(merges):
+        base, head = revision_debt(root, sha + "^1", cache), revision_debt(root, sha, cache)
+        matched = newly_matched(function_statuses(root, sha + "^1"), function_statuses(root, sha),
+                                proved_rows(root, sha + "^1"), proved_rows(root, sha))
+        fails, warns = gate(base, head, matched)
+        if matched:
+            types += change(base, head, "placeholder-types", 0)
+            matched_total += matched
+        failed, warned = failed + bool(fails), warned + bool(warns)
+        out += [f"  {date} {sha[:12]} {subject[:60]}: {kind} {x}"
+                for kind, found in (("FAIL", fails), ("WARNING", warns)) for x in found]
+    figure = f"{types / matched_total:.2f}" if matched_total else "-"
+    return out + [f"trailing {len(merges)} merges to {rev}: {matched_total} functions newly matched or verified, "
+                  f"{types:+d} hand-written placeholder types in the whole tree in those merges, {figure} per match; "
+                  f"the gate would fail {failed} and warn {warned} (TRAILING_PER_MATCH is {TRAILING_PER_MATCH:g}, "
+                  f"{TRAILING_MEASURED})"]
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--base", default=None, help="report how each kind changed against the merge base of REF and HEAD")
     ap.add_argument("--head", default=None, help="count at this revision instead of the working tree")
-    ap.add_argument("--enforce", action="store_true", help="with --base: exit 1 when a hand-written kind grew")
+    ap.add_argument("--enforce", action="store_true",
+                    help="with --base: exit 1 when the gate fails (a new address-named file or directory in src/ or "
+                         "include/, or debt added there with no new match)")
     ap.add_argument("--list", choices=KINDS, default=None, help="print each counted item of a kind")
     ap.add_argument("--summary", default=None, help="append the counts as a Markdown table to this file")
+    ap.add_argument("--trailing", type=int, default=None, metavar="N",
+                    help="replay the gate over the last N merges to --head (default HEAD) and print the figure per "
+                         "match that TRAILING_PER_MATCH holds")
     args = ap.parse_args(argv)
     if args.enforce and not args.base:
         ap.error("--enforce needs --base")
@@ -372,7 +523,7 @@ def main(argv: list[str] | None = None) -> int:
         return run(args)
     except Exception as e:   # any failure (git, csv, parsing, the report, the summary file): a message, no traceback
         message = f"{type(e).__name__}: {e}" if not isinstance(e, RuntimeError) else str(e)
-        if args.enforce:
+        if args.enforce or args.trailing is not None:
             print(f"source debt: {message}", file=sys.stderr)
             return 2
         # a report never fails a pull request (the coordinator's re-check of #1239): a warning and exit 0
@@ -382,10 +533,15 @@ def main(argv: list[str] | None = None) -> int:
 
 def run(args: argparse.Namespace) -> int:
     root = ROOT
+    if args.trailing is not None:
+        print("\n".join(trailing(root, args.head or "HEAD", args.trailing)))
+        return 0
     head = revision_debt(root, args.head) if args.head else worktree_debt(root)
     fork = fork_point(root, args.base, args.head or "HEAD") if args.base else None
     base = revision_debt(root, fork) if fork else None
-    done = newly_done(function_statuses(root, fork), function_statuses(root, args.head)) if fork else None
+    statuses = (function_statuses(root, fork), function_statuses(root, args.head)) if fork else None
+    done = newly_done(*statuses) if fork else None
+    matched = newly_matched(*statuses, proved_rows(root, fork), proved_rows(root, args.head)) if fork else 0
     if args.list:
         for item, n in sorted(head.items[args.list].items()):
             print(("  ".join(item) if isinstance(item, tuple) else item) + (f"  x{n}" if n > 1 else ""))
@@ -393,12 +549,15 @@ def run(args: argparse.Namespace) -> int:
     print("\n".join(rows))
     status = 0
     if base is not None:
-        status, lines = compare(base, head, f"{args.base} ({fork[:12]})", done, args.enforce)
+        status, lines = compare(base, head, f"{args.base} ({fork[:12]})", done, matched, args.enforce)
         print("\n".join(lines))
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as f:
-            f.write("### Source debt (tools/source_debt.py, a report)\n\n" + "\n".join(rows) + "\n\n")
+            verdicts = [x for x in (lines if base is not None else []) if x.startswith(("FAIL", "WARNING", "PASS"))]
+            f.write("### Source debt (tools/source_debt.py)\n\n" + "\n".join(rows) + "\n\n"
+                    + "".join(f"- {v}\n" for v in verdicts) + ("\n" if verdicts else ""))
     return status
+
 
 if __name__ == "__main__":
     sys.exit(main())

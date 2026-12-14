@@ -710,14 +710,15 @@ python tools/fakematch.py --duplicates [--normalize] [--limit N] [--json] [PATH.
 
 ### `tools/source_debt.py`
 
-Source debt, reported against a base: placeholder types and address-named files and directories.
+Source debt against a base: placeholder types and address-named files and directories, blocked narrowly.
 
 ```sh
 python tools/source_debt.py                         # today's counts, by kind, hand-written and generated
 python tools/source_debt.py --list placeholder-types   # each counted item of one kind
-python tools/source_debt.py --base origin/main      # how each kind changed against the merge base (CI; exit 0)
-python tools/source_debt.py --base origin/main --enforce   # exit 1 when a hand-written kind grew (not in CI)
-python tools/source_debt.py --base origin/main --head HEAD --summary "$GITHUB_STEP_SUMMARY"
+python tools/source_debt.py --base origin/main      # how each kind changed against the merge base (exit 0)
+python tools/source_debt.py --base origin/main --enforce   # the gate: exit 1 on a failure (CI, step 11)
+python tools/source_debt.py --base origin/main --head HEAD --enforce --summary "$GITHUB_STEP_SUMMARY"
+python tools/source_debt.py --trailing 120 --head origin/main   # replay the gate over 120 merges; the trailing figure
 ```
 
 ### `tools/sample_review.py`

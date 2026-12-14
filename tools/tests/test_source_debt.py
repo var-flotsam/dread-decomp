@@ -113,6 +113,9 @@ class RatchetTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
+        figure = mock.patch.object(sd, "TRAILING_PER_MATCH", 5.0)   # the tests' own trailing figure
+        figure.start()
+        self.addCleanup(figure.stop)
         self.git("init", "-q", "-b", "main")
         self.write("src/game/CFoo/CFoo.cpp", "struct UnkA { int a; };\nvoid f(UnkA*) {}\n")
         self.write("src/game_s1/fn_7100000000.cpp", "void fn_7100000000() {}\n")
@@ -138,6 +141,11 @@ class RatchetTest(unittest.TestCase):
     def statuses(self, table: dict[str, str]) -> None:
         self.write("data/functions/main_00.csv",
                    FUNCTIONS + "".join(f"{a},4,fn_{a[2:]},auto,game,{st}\n" for a, st in table.items()))
+
+    def proved(self, *addresses: str) -> None:
+        """data/equivalence.csv with a `proved` row for each address (and a `tested` one that grants nothing)."""
+        self.write("data/equivalence.csv", "address,digest,verdict,rules,detail,proof,crosscheck\n"
+                   + "".join(f"{a},a3:00,proved,13,,,\n" for a in addresses) + "0x7100000300,a3:00,tested,13,,,\n")
 
     def commit(self, msg: str) -> None:
         self.git("add", "-A")
@@ -181,7 +189,9 @@ class RatchetTest(unittest.TestCase):
         self.assertIn("src/game/CFoo/CFoo_Update.cpp: +UnkB", out)
         self.assertIn("placeholder-types +1, address-files +1, address-dirs +0", out)
         self.assertIn("a report, not a gate", out)
-        self.assertNotIn("FAIL", out)
+        self.assertIn("WOULD FAIL source debt: new address-named files in src/ or include/ (1): "
+                      "src/game/CFoo/fn_7100000100.cpp", out)
+        self.assertNotIn("\nFAIL", out)
 
     def test_enforce_needs_a_base(self):
         with self.assertRaises(SystemExit):
@@ -219,10 +229,10 @@ class RatchetTest(unittest.TestCase):
         self.assertIn("GREW address-dirs", out)
         self.assertIn("  + src/game_s9", out)
 
-    def test_a_new_draft_counts(self):
+    def test_a_new_draft_is_reported_and_passes_the_gate(self):
         self.write("drafts/game_s9/UnkTU3/fn_7100000300.cpp", "struct UnkView { int v; };\n")
         code, out = self.ratchet()
-        self.assertEqual(code, 1, out)
+        self.assertEqual(code, 0, out)
         self.assertIn("placeholder-types +1, address-files +1, address-dirs +1", out)
 
     def test_a_promotion_changes_nothing_and_counts_as_a_new_function(self):
@@ -238,6 +248,7 @@ class RatchetTest(unittest.TestCase):
         self.commit("draft")
         self.git("branch", "-f", "main", "HEAD")
         self.git("mv", "drafts/game_s1/fn_7100000300.cpp", "src/game_s1/fn_7100000300.cpp")
+        self.statuses({"0x7100000000": "O", "0x7100000100": "U", "0x7100000200": "U", "0x7100000300": "O"})
         code, out = self.ratchet()
         self.assertEqual(code, 0, out)
         self.assertIn("address-dirs +0", out)
@@ -248,8 +259,9 @@ class RatchetTest(unittest.TestCase):
         self.statuses({"0x7100000000": "O", "0x7100000100": "O", "0x7100000200": "U", "0x7100000300": "M",
                        "0x7100000400": "m"})
         code, out = self.ratchet()
-        self.assertEqual(code, 1, out)
+        self.assertEqual(code, 0, out)   # a pull request that matches is never failed for its placeholders
         self.assertIn("3 functions newly done, placeholder-types change in the whole tree / new functions +0.67", out)
+        self.assertIn("1 newly matched or verified", out)   # the `m` has no proved row
         self.assertIn("| placeholder-types | 2 | 4 | +2 | +0.67 |", out)
 
     def test_the_figure_per_function_only_with_new_functions_and_whole_tree(self):
@@ -379,6 +391,208 @@ class RatchetTest(unittest.TestCase):
         self.assertIn("| address-dirs | 1 | 1 | +0 | - | 0 | +0 |", text)
         self.assertIn("Functions newly done", text)
 
+
+
+class GateTest(RatchetTest):
+    """The owner's narrow gate (2026-12-14, "Block narrowly"), with --enforce as CI runs it."""
+
+    def match(self, *addresses: str) -> None:
+        table = {"0x7100000000": "O", "0x7100000100": "U", "0x7100000200": "U", "0x7100000300": "U"}
+        table.update({a: "O" for a in addresses})
+        self.statuses(table)
+
+    def enforce(self) -> tuple[int, str]:
+        self.commit("change")
+        return self.run_tool("--base", "main", "--enforce")
+
+    # Rule 1: no new address-named file or directory in hand-written src/ or include/.
+    def test_a_new_address_named_file_fails_even_with_a_match(self):
+        self.write("src/game/CFoo/fn_7100000100.cpp", "void fn_7100000100() {}\n")
+        self.match("0x7100000100")
+        code, out = self.enforce()
+        self.assertEqual(code, 1, out)
+        self.assertIn("FAIL source debt: new address-named files in src/ or include/ (1): "
+                      "src/game/CFoo/fn_7100000100.cpp", out)
+
+    def test_a_match_in_a_file_named_for_its_unit_passes(self):
+        self.write("src/game/CFoo/CFoo_Update_l000100.cpp", "void Update() {}\n")
+        self.match("0x7100000100")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+        self.assertIn("PASS source debt", out)
+
+    def test_a_promoted_draft_keeps_its_name_and_passes(self):
+        self.git("mv", "drafts/game/CFoo/fn_7100000200.cpp", "src/game/CFoo/fn_7100000200.cpp")
+        self.match("0x7100000200")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+
+    def test_a_moved_address_named_file_passes(self):
+        self.git("mv", "src/game_s1/fn_7100000000.cpp", "src/game/CFoo/fn_7100000000.cpp")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+
+    def test_a_new_address_named_draft_passes(self):
+        self.write("drafts/game_s9/fn_7100000300.cpp", "struct UnkDraftView { int v; };\n")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+
+    def test_a_new_address_named_directory_fails_and_a_renamed_one_passes(self):
+        self.git("mv", "src/game_s1", "src/game_s2")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+        self.write("src/game_s7/CFoo_Init.cpp", "void Init() {}\n")
+        code, out = self.enforce()
+        self.assertEqual(code, 1, out)
+        self.assertIn("FAIL source debt: new address-named directories in src/ or include/: src/game_s7\n", out)
+
+    def test_a_draft_promoted_into_its_address_directory_passes(self):
+        self.write("drafts/game_s5/CFoo_Init_l000300.cpp", "void Init() {}\n")
+        self.commit("draft")
+        self.git("branch", "-f", "main", "HEAD")
+        (self.root / "src/game_s5").mkdir(parents=True)
+        self.git("mv", "drafts/game_s5/CFoo_Init_l000300.cpp", "src/game_s5/CFoo_Init_l000300.cpp")
+        self.match("0x7100000300")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+
+    # Rule 2: no debt added in src/ or include/ without a new match.
+    def test_a_new_placeholder_without_a_match_fails(self):
+        self.write("src/game/CFoo/CFoo_Update.cpp", "struct UnkB { int b; };\n")
+        code, out = self.enforce()
+        self.assertEqual(code, 1, out)
+        self.assertIn("FAIL source debt: source debt in src/ and include/ rose (placeholder-types +1, "
+                      "address-files +0) and no function was newly matched or verified", out)
+
+    def test_a_match_that_adds_placeholders_passes(self):
+        self.write("src/game/CFoo/CFoo_Update_l000100.cpp",
+                   "struct UnkB_l000100 { int b; };\nstruct UnkC_l000100 { int c; };\nvoid Update() {}\n")
+        self.match("0x7100000100")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 newly matched or verified", out)
+        self.assertNotIn("WARNING", out)
+
+    def test_a_minor_counts_only_with_a_proved_row_and_a_major_never(self):
+        self.write("src/game/CFoo/CFoo_Update.cpp", "struct UnkB { int b; };\n")
+        self.statuses({"0x7100000000": "O", "0x7100000100": "M", "0x7100000200": "U", "0x7100000300": "U"})
+        self.proved("0x7100000100")
+        self.assertEqual(self.enforce()[0], 1)
+        self.statuses({"0x7100000000": "O", "0x7100000100": "m", "0x7100000200": "U", "0x7100000300": "m"})
+        self.proved()   # the minor mark alone, and a `tested` row: not verified
+        code, out = self.enforce()
+        self.assertEqual(code, 1, out)
+        self.assertIn("0 newly matched or verified", out)
+        self.proved("0x7100000100")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 newly matched or verified", out)
+
+    def test_a_minor_newly_proved_counts_and_one_proved_before_does_not(self):
+        self.statuses({"0x7100000000": "O", "0x7100000100": "m", "0x7100000200": "U", "0x7100000300": "U"})
+        self.commit("an unjudged minor")
+        self.git("branch", "-f", "main", "HEAD")
+        self.write("src/game/CFoo/CFoo_Update.cpp", "struct UnkB { int b; };\n")
+        self.proved("0x7100000100")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 newly matched or verified", out)
+        self.git("branch", "-f", "main", "HEAD")   # enforce() committed it
+        self.write("src/game/CFoo/CFoo_Update.cpp", "struct UnkB { int b; };\nstruct UnkC { int c; };\n")
+        code, out = self.enforce()
+        self.assertEqual(code, 1, out)
+        self.assertIn("0 newly matched or verified", out)
+
+    def test_a_copy_beside_a_kept_draft_is_new(self):
+        (self.root / "src/game/CFoo/fn_7100000200.cpp").write_text(
+            (self.root / "drafts/game/CFoo/fn_7100000200.cpp").read_text(encoding="utf-8"), encoding="utf-8")
+        self.match("0x7100000200")
+        code, out = self.enforce()
+        self.assertEqual(code, 1, out)
+        self.assertIn("new address-named files in src/ or include/ (1): src/game/CFoo/fn_7100000200.cpp", out)
+
+    def test_a_copy_beside_a_kept_source_is_new_and_a_move_is_not(self):
+        self.write("src/game/CFoo/fn_7100000000.cpp", "int y;\n")
+        code, out = self.enforce()
+        self.assertEqual(code, 1, out)
+        self.assertIn("(1): src/game/CFoo/fn_7100000000.cpp", out)
+        self.git("rm", "-q", "src/game_s1/fn_7100000000.cpp")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+
+    def test_a_promoted_draft_with_placeholders_passes_without_a_match(self):
+        self.git("mv", "drafts/game/CFoo/fn_7100000200.cpp", "src/game/CFoo/fn_7100000200.cpp")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+
+    def test_placeholders_in_drafts_or_generated_sources_pass(self):
+        self.write("drafts/game/CFoo/fn_7100000200.cpp", "struct UnkDraft { int d; };\nstruct UnkMore {};\n")
+        self.write("src/reflection/r2.cpp", "struct UnkGen2 { int g; };\n")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+
+    def test_a_cleanup_without_a_match_passes(self):
+        self.write("src/game/CFoo/CFoo.cpp", "struct CFooState { int a; };\n")
+        code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+
+    # Rule 3: a warning, never a failure, above twice the trailing figure per match.
+    def test_many_placeholders_per_match_warn_and_pass(self):
+        views = "".join(f"struct UnkV{i}_l000100 {{ int v; }};\n" for i in range(3))
+        self.write("src/game/CFoo/CFoo_Update_l000100.cpp", views)
+        self.match("0x7100000100")
+        with mock.patch.object(sd, "TRAILING_PER_MATCH", 1.0), \
+                mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}):
+            code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+        self.assertIn("WARNING source debt: +3 hand-written placeholder types in the whole tree for 1 function newly "
+                      "matched or verified, +3.00 per match, above 2.00 (2 x the trailing 1,", out)
+        self.assertIn("::warning title=Source debt::", out)
+        self.assertIn("PASS source debt", out)
+
+    def test_debt_in_drafts_counts_toward_the_warning_but_never_without_a_match(self):
+        self.write("drafts/game/CFoo/fn_7100000200.cpp", "".join(f"struct UnkD{i} {{}};\n" for i in range(5)))
+        with mock.patch.object(sd, "TRAILING_PER_MATCH", 1.0):
+            code, out = self.enforce()
+            self.assertEqual(code, 0, out)
+            self.assertNotIn("WARNING", out)
+            self.match("0x7100000100")
+            code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+        self.assertIn("WARNING source debt: +4 hand-written placeholder types", out)
+
+    def test_twice_the_figure_exactly_does_not_warn(self):
+        self.write("src/game/CFoo/CFoo_Update_l000100.cpp", "struct UnkV1 { int v; };\nstruct UnkV2 { int v; };\n")
+        self.match("0x7100000100")
+        with mock.patch.object(sd, "TRAILING_PER_MATCH", 1.0):
+            code, out = self.enforce()
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("WARNING", out)
+
+    def test_trailing_replays_the_gate_over_merges(self):
+        for branch, write in (("a", lambda: (self.write("src/game/CFoo/CFoo_A_l000100.cpp",
+                                                        "struct UnkA1 {};\nstruct UnkA2 {};\n"),
+                                             self.match("0x7100000100"))),
+                              ("b", lambda: self.write("src/game/CFoo/fn_7100000300.cpp", "int x;\n"))):
+            self.git("checkout", "-q", "-b", branch, "main")
+            write()
+            self.commit(branch)
+            self.git("checkout", "-q", "main")
+            self.git("merge", "-q", "--no-ff", "-m", f"Merge {branch}", branch)
+        code, out = self.run_tool("--trailing", "5")
+        self.assertEqual(code, 0, out)
+        self.assertIn("trailing 2 merges to HEAD: 1 functions newly matched or verified, +2 hand-written placeholder "
+                      "types in the whole tree in those merges, 2.00 per match; the gate would fail 1 and warn 0", out)
+        self.assertIn("Merge b: FAIL new address-named files in src/ or include/ (1): src/game/CFoo/fn_7100000300.cpp",
+                      out)
+
+    def test_the_summary_holds_the_verdict(self):
+        self.write("src/game/CFoo/fn_7100000100.cpp", "void fn_7100000100() {}\n")
+        self.commit("change")
+        summary = self.root / "summary.md"
+        code, _ = self.run_tool("--base", "main", "--enforce", "--summary", str(summary))
+        self.assertEqual(code, 1)
+        self.assertIn("- FAIL source debt: new address-named files", summary.read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()

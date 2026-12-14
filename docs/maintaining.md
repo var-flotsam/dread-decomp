@@ -169,8 +169,9 @@ lets every command through.
 
 ## Merging a pull request
 
-Hosted CI checks content policy and declaration consistency (`tools/decl_check.py --base`), reports how source
-debt (placeholder types, `fn_<addr>` files, address-named directories) changed (`tools/source_debt.py --base`), and
+Hosted CI checks content policy and declaration consistency (`tools/decl_check.py --base`), blocks new source
+debt narrowly (`tools/source_debt.py --base --enforce`: no new `fn_<addr>` file or address-named directory in
+`src/` or `include/`, and no placeholder types added there without a new match), and
 `.github/workflows/build.yml` compiles every source twice without game data: with the project
 compiler (`tools/check.py --compile-only`, upstream Clang 9.0.1 pinned in `data/toolchains.json`)
 and for x86-64 Linux (`tools/port_sweep.py`), then a third time at -O0 to check that each name the linker sees has
