@@ -5667,7 +5667,7 @@ address,size,name,name_source,subsystem,status
 0x7100aef384,24,fn_7100aef384,unknown,unknown,O
 0x7100aef39c,160,fn_7100aef39c,unknown,engine/reflection?,O
 0x7100aef43c,176,fn_7100aef43c,unknown,engine/reflection?,O
-0x7100aef4ec,392,fn_7100aef4ec,unknown,unknown,U
+0x7100aef4ec,392,fn_7100aef4ec,unknown,unknown,O
 0x7100aef674,240,fn_7100aef674,unknown,game/core?,O
 0x7100aef764,420,fn_7100aef764,unknown,unknown,O
 0x7100aef910,1012,fn_7100aef910,unknown,engine/reflection?,O
