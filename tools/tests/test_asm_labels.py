@@ -166,6 +166,17 @@ class Lookup(unittest.TestCase):
         self.assertIsNone(addr)
         self.assertIn("different addresses", why)
 
+    def test_a_file_deleted_after_listing_contributes_nothing(self):
+        root = Path(self.tmp.name)
+        listed = asm_labels.hand_written_files(root)
+        (root / "src" / "b.cpp").unlink()   # another run's file, gone between the listing and the read
+        labels = Labels(root, files=listed)
+        self.assertIn("include/x.h", labels.by_file)
+        self.assertNotIn("src/b.cpp", labels.by_file)
+        self.assertEqual(labels.in_file("src/b.cpp"), [])
+        self.assertEqual(labels.members_in("src/b.cpp"), [])
+        self.assertIsNone(asm_labels.read_source(root / "src" / "b.cpp"))
+
     def test_digest_follows_labels(self):
         before = self.labels.digest()
         (Path(self.tmp.name) / "include" / "x.h").write_text(HEADER.replace("fn_710007e704", "fn_710007e708"),

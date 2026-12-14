@@ -15,7 +15,9 @@ with an ATTEMPT line: how many are graded, the best score, how many are left. Wh
 does not build any more (BUDGET SPENT, exit status 3). A MATCH with a RELOC or TAG line under it (a wrong
 relocation target or static initial value, or an address a tag shares with another function: what check.py
 refuses; trymatch.py, issue #1172) is graded as no match. What does not count: a build failure (as many as the
-budget are free, then each one counts), and CONFIRM runs after a match (declfile.py's fixes are graded again).
+budget are free, then each one counts), CONFIRM runs after a match (declfile.py's fixes are graded again),
+and a run that crashed before grading (a traceback and no summary line for the function; the tool failed, not
+the text): it prints RUN CRASHED, charges nothing and caches nothing, so rerun it.
 Outside a running job (coord.py land, a hand run) nothing is counted. The count also keeps the file last
 graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it. With it the
 sha256 of that file's bytes as try.py read them before grading (`last_sha`, a text already graded included) and the
@@ -212,6 +214,20 @@ def grade_of(lines, addr, returncode):
     return score, kind, match and returncode == 0
 
 
+def crashed(lines, addr, returncode):
+    """True when trymatch died before grading this function: a return code other than 0 and 2 (2 is a build
+    failure; 1 counts only with a Python traceback in the output) and no summary line for addr. Such a run says nothing about the text, so it is not an attempt."""
+    if returncode in (0, 2):
+        return False
+    if returncode == 1 and not any("Traceback (most recent call last)" in l for l in lines):
+        return False   # an ordinary "differs" exit that printed no summary is still graded as before
+    return not any((m := SUMMARY.match(l)) and m.group(2) == addr for l in lines)
+
+
+CRASHED_LINE = ("RUN CRASHED before grading (not an attempt, not recorded): the tool failed, not your text. "
+                "Rerun the same command.")
+
+
 def count(state, lines, returncode):
     """Add this run to the count; the line that ends its output."""
     n, budget = len(state["graded"]), state["budget"]
@@ -295,6 +311,9 @@ def main():
                        cwd=ROOT, capture_output=True, text=True)
     lines = (p.stdout + p.stderr).splitlines()
     output = shown(lines, p.returncode, full)
+    if entry and crashed(lines, entry["addr"], p.returncode):
+        print(output + "\n" + CRASHED_LINE)   # no attempt charged, nothing cached for the text
+        return p.returncode
     if entry:
         deadline = count(state, lines, p.returncode)
         state_path.parent.mkdir(parents=True, exist_ok=True)
