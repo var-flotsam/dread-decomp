@@ -338,7 +338,9 @@ class PushFilter(unittest.TestCase):
                 for rel, body in files.items():
                     (repo / rel).parent.mkdir(parents=True, exist_ok=True)
                     (repo / rel).write_text(body, encoding="utf-8", newline="\n")
-                git("add", "-A")
+                # only these files: run_step copies tools/changed_paths.py in, and Python may rewrite its
+                # tools/__pycache__ on any run, which `add -A` would commit as a change that is not documentation
+                git("add", "--", *files)
                 git("commit", "-qm", "c")
                 return git("rev-parse", "HEAD")
 
@@ -347,8 +349,18 @@ class PushFilter(unittest.TestCase):
                 return rc, got.get("docs_only")
             docs = commit({"docs/b.md": "b\n", "docs/Ünk.md": "u\n"})
             self.assertEqual(docs_only(first, docs), (0, "true"))
+            # only docs/, CLAUDE.md and port/'s .md files are documentation: the tool tests read documents
+            # elsewhere, under tools/ and .claude/ among them (issue #1173)
+            tool_doc = commit({"tools/batch/README.md": "t\n", "docs/c.md": "c\n"})
+            self.assertEqual(docs_only(docs, tool_doc), (0, "false"))
+            agent = commit({".claude/agents/worker.md": "a\n"})
+            self.assertEqual(docs_only(tool_doc, agent), (0, "false"))
+            readme = commit({"README.md": "r2\n"})
+            self.assertEqual(docs_only(agent, readme), (0, "false"))
+            nested = commit({"docs/tools/d.md": "d\n", "port/tools.md": "p\n", "CLAUDE.md": "c\n"})
+            self.assertEqual(docs_only(readme, nested), (0, "true"))
             source = commit({"src/game/Ünk.cpp": "int u;\n"})
-            self.assertEqual(docs_only(docs, source), (0, "false"))
+            self.assertEqual(docs_only(nested, source), (0, "false"))
             self.assertEqual(docs_only(first, source), (0, "false"))
             self.assertEqual(docs_only(source, source), (0, "false"))   # nothing listed: compile anyway
             # a submodule bump `ignore = all` hides from git diff

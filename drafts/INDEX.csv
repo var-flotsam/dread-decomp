@@ -88,7 +88,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710007cb4c,920,drafts/game/UnkTU56/fn_710007cb4c.cpp,operations,13.9,197,lean-oc1,same blocks and instructions per case; block placement differs (the i case va_arg check is out of line in the
 0x710007d788,2060,drafts/game/UnkTU56/fn_710007d788.cpp,control flow,1.0,498,lean-r6k,frame/regalloc like sibling fn_710007cf30: original keeps &position; table base and 0x20 in callee-saved regs
 0x7100085688,680,drafts/base/file/CFileCacheDevice/fn_7100085688.cpp,operations,72.9,45,lean-r2kg,failure-path set clear recomputes the set address (self+8) in its own register instead of reusing the set poin
-0x7100085d8c,292,drafts/base/file/CFileCacheDevice/fn_7100085d8c.cpp,calls,6.5,68,lean-b5,clang folds the set null check the original keeps in the value-destroy walk; one extra call/layout differs
 0x71000863d0,100,drafts/base/file/CFileCacheDevice/fn_71000863d0.cpp,control flow,0.0,18,lean-b5,clang folds the map null check the original keeps; control flow differs
 0x7100086fa0,332,drafts/base/file/CFileCacheDevice/CFileCacheDevice_Open_l086fa0.cpp,control flow,96.4,3,lean-c,insert-null path: original branches to epilogue reusing x0=0 (cbnz back to handle block) instead of cbz + mov
 0x7100089754,244,drafts/base/file/CPackManagerDevice/fn_7100089754.cpp,operations,96.7,2,pilot50,behaves (functional); held: 1 declaration problem: src/base/file/CPackManagerDevice/fn_7100089754.cpp:16 fn_7100089754: defined as bool fn_7100089754(UnkFileDevice*; const UnkStrIdMemberOf<g_file_path_pool>*; bool; u32; const...
@@ -146,11 +145,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71000fd43c,828,drafts/game/UnkTU99/fn_71000fd43c.cpp,control flow,14.6,176,lean-o2,sanitised path id data is read once in the original (37.6% with a hand-released union slot; not kept); block l
 0x71000fd9f8,292,drafts/game/UnkTU99/UnkTU99_Update_l0fd9f8.cpp,calls,32.9,42,lean-g,ours proves ref non-null from the +0x11b load and drops the null checks of the 2nd/3rd validity tests (and the
 0x71000fdb1c,1212,drafts/game/UnkTU99/fn_71000fdb1c.cpp,operations,83.0,50,lean-r2ke,4 instructions short in the track loop (original keeps a failure flag in x27 and reloads the pool GOT); regist
-0x71000fdfd8,260,drafts/game/UnkTU99/fn_71000fdfd8.cpp,operations,10.6,58,pilot50,early-exit layout and loop counter form
-0x71000fe2f8,288,drafts/game/UnkTU99/fn_71000fe2f8.cpp,operations,2.8,68,lean-b1,flag-set early exit shares the epilogue in the original (frame 0x50 with x23); ours duplicates the epilogue; s
 0x71000fe56c,276,drafts/game/UnkTU99/fn_71000fe56c.cpp,calls,33.3,45,pilot50,inlined CFilePathStrId release: extra call; pool slot register and local slot differ
-0x71000fe680,244,drafts/game/UnkTU99/fn_71000fe680.cpp,operations,0.0,61,lean-b1,flag-set path placement and prologue shape (original early-exits with fmov s8;wzr then b to shared epilogue);
-0x71000fe774,288,drafts/game/UnkTU99/fn_71000fe774.cpp,operations,2.8,68,lean-b1,flag-set early exit: original shares the epilogue (frame 0x50; x23 holds the pool slot); ours duplicates it an
 0x71000fec3c,480,drafts/game/UnkTU99/fn_71000fec3c.cpp,conditions,95.8,5,overnight,
 0x71000fee1c,252,drafts/game/UnkTU99/fn_71000fee1c.cpp,operations,60.0,24,lean,
 0x7100100170,336,drafts/game/UnkTU99/fn_7100100170.cpp,conditions,98.8,1,overnight,any-kind test (RULES 11; 2026-12-03): fail; on an input where the original faults; its calls or stores part from the original's before that fault; not to be promoted unchanged
@@ -345,7 +340,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71001c2ec0,384,drafts/game/UnkTU253/fn_71001c2ec0.cpp,control flow,83.3,16,lean-oc2,after the entry search; the count<9 || exists test folds into cset/orr and the empty-list path is threaded; or
 0x71001c32bc,88,drafts/game/UnkTU253/fn_71001c32bc.cpp,control flow,12.5,19,lean7,original zeroes w0 in the prologue after moving self to x8; ours branches to separate return paths (control fl
 0x71001c4070,936,drafts/game/UnkTU257/UnkTU257_LayoutGlyphs_l1c4070.cpp,operations,36.6,147,lean-c2,one extra stack slot (9 vs 8) and the tint table addresses hoisted into x27 across the loop; 2-4 extra instruc
-0x71001c4418,248,drafts/game/UnkTU257/fn_71001c4418.cpp,operations,38.7,36,lean-ob3,original reloads the text length (+0xc0) inside the loop for the tag bounds check; ours reuses the hoisted val
 0x71001c4510,332,drafts/game/UnkTU257/UnkTU257_MeasureWidth_l1c4510.cpp,control flow,59.8,31,lean-c2,colour-tag skip path duplicates the loop increment (one extra branch); w20/w24 swapped
 0x71001c6fa0,1600,drafts/game/UnkTU259/fn_71001c6fa0.cpp,control flow,1.0,391,lean-r2kh,logic reconstructed (cone apex/rim/back points; nearest/farthest; projection); 16 vs 14 branches; light pointe
 0x71001c75e0,584,drafts/game/UnkTU259/fn_71001c75e0.cpp,control flow,10.3,128,lean-r2kh,branch count 5 vs 4 (original re-tests dMin); float register allocation

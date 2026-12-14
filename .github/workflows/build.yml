@@ -18,9 +18,11 @@
 #  - drafts: which drafts/ a pull request stops building, in the job summary (`tools/drafts.py
 #    build-check --base`, the project compiler, syntax only). A report, never a failure.
 #
-# A pull request that changes only documentation (every changed path under docs/ or ending in .md)
-# skips the compile job; a required check counts the skipped job as passing. The `docs-only` job
-# decides, and if it fails the compile job runs. Pushes to main and manual runs always compile.
+# A pull request that changes only documentation (every changed path under docs/, CLAUDE.md, or a .md
+# under port/; issue #1173: any other document, such as one under tools/ or .claude/, may be read by the
+# tool tests, so a change there runs them) skips the compile job and the Windows tool tests; a required
+# check counts the skipped job as passing. The `docs-only` job decides, and if it fails the compile job runs. Pushes to main and manual runs
+# always compile.
 #
 # Downloads are open-source releases only (LLVM, libc++ headers), hash-pinned and cached. Nothing
 # from orig/ or build/ is read or uploaded. Read-only token; no secrets.
@@ -66,9 +68,11 @@ jobs:
           python3 tools/changed_paths.py list --range "$BASE...$HEAD" --out "$RUNNER_TEMP/changed.txt"
           count=$(python3 tools/changed_paths.py count --list "$RUNNER_TEMP/changed.txt")
           echo "$count files changed; the ones that are not documentation:"
-          # exit 0: a path that is not documentation; 1: none; 2 (an error) fails the step, so compile runs
+          # exit 0: a path that is not documentation; 1: none; 2 (an error) fails the step, so compile runs.
+          # Only docs/, CLAUDE.md and port/'s .md files are documentation here: the tool tests read documents
+          # elsewhere (tools/, .claude/agents/), so a change to one runs them (issue #1173).
           rc=0
-          python3 tools/changed_paths.py match --invert --list "$RUNNER_TEMP/changed.txt" '^docs/|\.md$' || rc=$?
+          python3 tools/changed_paths.py match --invert --list "$RUNNER_TEMP/changed.txt" '^docs/|^CLAUDE\.md$|^port/.*\.md$' || rc=$?
           if [ "$rc" -gt 1 ]; then echo "tools/changed_paths.py failed ($rc)"; exit 1; fi
           if [ "$rc" = 0 ]; then
             echo "docs_only=false" >> "$GITHUB_OUTPUT"

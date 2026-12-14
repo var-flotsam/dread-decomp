@@ -533,8 +533,8 @@ anyone's draft), the outcome that never happens (`taken` or `not taken`), the ar
 proved it (below), and a digest of the original's code for the function.
 
 **Two provers** (owner, 2026-12-13: #1233 folded in "as prover 2"). A row's `argument` says which one proved it, and
-every reader runs that one alone: the forms the first prover used (`value`, `bit`, `flags`, `contradiction`, joined
-by `+`), or `ranges` for the second. The two are independent; re-running only the recorded one keeps each reader's
+every reader runs that one alone: the forms the first prover used (`value`, `bit`, `flags`, `contradiction`, and
+`loop` when it summed up a loop, joined by `+`), or `ranges` for the second. The two are independent; re-running only the recorded one keeps each reader's
 work to one proof per row and its answer the one `add` saw. If the recorded prover stops proving a row the other
 proves, `add` it again (a new row, so the verdicts resting on it are judged again).
 
@@ -546,7 +546,12 @@ come from the instructions themselves: a `mov` of a constant, a register compare
 read back whole from the same address, and a pointer that a completed load or store already used (the emulator
 maps nothing below `pcode_emu.NULL_PAGE`, so the run would have ended there had it been null). It refuses an
 indirect jump, a function that forms an address in its own body, a path that reaches the function's entry or a
-block with no way in undecided, a loop past 32 blocks, and more than 512 path suffixes. Nothing is trusted: every
+block with no way in undecided, a loop past 32 blocks, and more than 512 path suffixes. Where the paths refuse, it
+tries once more with each loop summed up: a path that reaches a loop's header from outside it passes the loop as
+one step that gives everything the loop may write a new unknown (and forgets memory if the loop stores, calls or
+has a barrier), so a fact from before the loop that the loop leaves alone still holds after it; such a proof's
+argument names `loop`, and a proof without a loop is what it was. A loop that a block the entry does not reach
+(a landing pad) jumps into is not summed up: it may be entered there with any state. Nothing is trusted: every
 reader proves each row again on the original's code (`equiv_test.unflippable_exemption`), and a row whose digest
 is not that code's, whose proof fails, or whose argument is not the proof's counts for nothing. Instructions that
 only the proved outcomes lead to need not run either; an instruction no path from the entry reaches (a landing pad)

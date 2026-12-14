@@ -46,7 +46,9 @@ template <> struct base::UnkChainedSetTraits<UnkTag_l085d8c> {
 };
 struct UnkTrivialKey_l085d8c {};
 
-void fn_7100085d8c(UnkCacheSet_l085d8c* set) {
+// NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+void fn_7100085d8c(void* member) {
+    auto* set = static_cast<UnkCacheSet_l085d8c*>(member);
     UnkCacheCursor_l085d8c cur(set->first_node, set, set->first_bucket);
     for (; cur.node; cur.Next()) {
         if (cur.node->value) {
