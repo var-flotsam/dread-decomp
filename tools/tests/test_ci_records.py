@@ -7,6 +7,7 @@ Made-up repositories and tables; no game data, no network. The workflow's own pa
 import datetime
 import io
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -31,15 +32,18 @@ def table(*rows: tuple[int, str, str]) -> str:
 class Repo:
     """A throwaway git repository whose HEAD the tool reads as the commit under test."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, init: bool = True):
         self.path = path
-        path.mkdir(parents=True)
-        self.git("init", "-q")
+        if init:
+            path.mkdir(parents=True)
+            self.git("init", "-q")
 
     def git(self, *args: str) -> str:
+        env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
         return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c",
                                "core.autocrlf=false", *args], cwd=self.path, check=True, capture_output=True,
-                              text=True, encoding="utf-8").stdout.strip()
+                              text=True, encoding="utf-8", stdin=subprocess.DEVNULL, env=env,
+                              timeout=60).stdout.strip()
 
     def commit(self, files: dict[str, str | None], message: str = "c") -> str:
         for name, body in files.items():
@@ -63,12 +67,28 @@ BASE = {WF: WF_TEXT, "tools/ci_records.py": "# records\n", "tools/abi_facts.py":
         "docs/a.md": "a\n", "data/equivalence.csv": table((0x10, "a3:one", "proved"), (0x20, "a3:two", "tested"))}
 
 
+_TEMPLATE: list = []   # (a TemporaryDirectory holding the base repository, made once and copied for each test)
+
+
+def tearDownModule():
+    for t in _TEMPLATE:
+        t.cleanup()
+
+
+def base_repo() -> Path:
+    """The repository at BASE, made once per module (on Windows each git process costs about a tenth of a second)."""
+    if not _TEMPLATE:
+        _TEMPLATE.append(tempfile.TemporaryDirectory())
+        Repo(Path(_TEMPLATE[0].name) / "repo").commit(BASE)
+    return Path(_TEMPLATE[0].name) / "repo"
+
+
 class Case(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         t = Path(self.tmp.name)
-        self.repo = Repo(t / "repo")
-        self.repo.commit(BASE)
+        shutil.copytree(base_repo(), t / "repo")
+        self.repo = Repo(t / "repo", init=False)
         self.ledger = t / "runner" / "passed.tsv"
         self.env = mock.patch.dict(os.environ, {"DREAD_CI_RECORDS": str(self.ledger),
                                                 "GITHUB_EVENT_NAME": "pull_request"})
@@ -172,6 +192,12 @@ class Steps(Case):
         self.assertIn(f"{11:064x}", ci_records.read(self.ledger))
 
 
+# (a commit and two git processes a key, about a tenth of a second each on Windows: the hosted Windows job's 15
+# minutes, #1260. The keys are the same on every system; the Linux tool tests of the compile job run this.)
+HOSTED_WINDOWS = os.name == "nt" and os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+@unittest.skipIf(HOSTED_WINDOWS, "many git processes: the Linux tool tests run it (hosted Windows: 15 minutes)")
 class Verdicts(Case):
     def test_a_recorded_row_is_known_until_the_row_changes(self):
         self.assertEqual(self.known(0x10, 0x20), set())
@@ -223,12 +249,10 @@ class Verdicts(Case):
         self.assertEqual(self.known(0x10, 0x20), {0x10})
 
     def test_a_changed_proof_tool_judges_every_row_again(self):
+        # (tools/equiv_test.py: SampleAcrossPushes; this file and the workflow: Steps, a changed copy)
         for path, body in (("tools/dread/symbolic.py", "# proof 2\n"),          # EQUIV_TOOLS
-                           ("tools/equiv_test.py", "# test 2\n"),
                            ("data/unflippable_branches.csv", "address\n0x1\n"),   # EQUIV_TOOLS' data
-                           ("tools/check.py", "# check 2\n"),                     # DECOMP_PATHS, under tools/
-                           ("tools/ci_records.py", "# records 2\n"),
-                           (WF, WF_TEXT + "# a comment\n")):
+                           ("tools/check.py", "# check 2\n")):                    # DECOMP_PATHS, under tools/
             self.record_rows(0x10)
             self.assertEqual(self.known(0x10), {0x10}, path)
             self.repo.commit({path: body})

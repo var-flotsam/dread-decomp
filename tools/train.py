@@ -72,6 +72,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
@@ -96,13 +97,22 @@ THREADS_QUERY = ("query($owner:String!,$name:String!,$number:Int!){repository(ow
                  "pullRequest(number:$number){reviewThreads(first:100){nodes{isResolved}}}}}")
 
 
+NO_PROMPT_VARS = {"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never", "GH_PROMPT_DISABLED": "1"}
+
+
+def no_prompt() -> dict:
+    """The environment for git and gh: this one, with every prompt turned off."""
+    return {**os.environ, **NO_PROMPT_VARS}
+
+
 class Stop(Exception):
     """A usage or setup error: the message is printed and the exit status is 2."""
 
 
 def git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
+    # (never waits for input: no terminal prompt, standard input closed)
     r = subprocess.run(["git", "-c", "core.quotePath=false", *args], cwd=cwd, capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+                       encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL, env=no_prompt())
     if check and r.returncode:
         raise Stop(f"git {' '.join(args[:3])} failed: {(r.stderr or r.stdout).strip()[-400:]}")
     return r
@@ -111,7 +121,8 @@ def git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProces
 def gh(*args: str) -> str:
     """gh's standard output; Stop when it fails (the tests put a stand-in here)."""
     try:
-        r = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        r = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           stdin=subprocess.DEVNULL, env=no_prompt())
     except OSError as e:
         raise Stop(f"gh cannot be run: {e}") from e
     if r.returncode:
@@ -208,9 +219,9 @@ def lane_of(paths: list[str], pats: dict[str, re.Pattern]) -> str:
 
 
 def changed_paths_of(root: Path, base: str, sha: str) -> list[str]:
-    """The paths the pull request changes: its head against its merge base with main, renames listed twice."""
-    mb = git(root, "merge-base", base, sha).stdout.strip()
-    out = git(root, "diff-tree", "-r", "-z", "--no-renames", "--name-only", mb, sha).stdout
+    """The paths the pull request changes: its head against its merge base with main (`base...sha`), renames
+    listed twice."""
+    out = git(root, "diff", "--name-only", "-z", "--no-renames", f"{base}...{sha}").stdout
     return sorted({p for p in out.split("\0") if p})
 
 
@@ -224,6 +235,7 @@ class Member:
     sha: str
     title: str
     lane: str = ""
+    added: frozenset | None = None   # the commits its head adds to main (added()), once read
 
 
 @dataclass
@@ -240,20 +252,40 @@ def fetch(root: Path, numbers: list[int], remote: str = "origin") -> None:
     git(root, "fetch", "--no-tags", "--quiet", remote, "+refs/heads/main:refs/remotes/origin/main", *specs)
 
 
-def fetched_head(root: Path, number: int) -> str:
-    return git(root, "rev-parse", "--verify", f"refs/train/pull/{number}^{{commit}}").stdout.strip()
+def fetched_heads(root: Path, numbers: list[int]) -> dict[int, str]:
+    """number -> the fetched head of each, in one git process."""
+    out = git(root, "rev-parse", *[f"refs/train/pull/{n}^{{commit}}" for n in numbers]).stdout.split()
+    if len(out) != len(numbers):
+        raise Stop(f"git rev-parse gave {len(out)} commits for {len(numbers)} fetched heads")
+    return dict(zip(numbers, out))
 
 
 def is_ancestor(root: Path, a: str, b: str) -> bool:
     return git(root, "merge-base", "--is-ancestor", a, b, check=False).returncode == 0
 
 
-def carried(root: Path, sha: str, others: dict[int, str], base: str = "origin/main") -> list[int]:
+def added(root: Path, sha: str, base: str = "origin/main") -> frozenset:
+    """The commits `sha` has and `base` has not (empty: `sha` is in `base`)."""
+    return frozenset(git(root, "rev-list", sha, f"^{base}").stdout.split())
+
+
+def added_by(root: Path, m: Member, base: str = "origin/main") -> frozenset:
+    if m.added is None:
+        m.added = added(root, m.sha, base)
+    return m.added
+
+
+def carried(root: Path, sha: str, others: dict[int, str], base: str = "origin/main",
+            commits: frozenset | None = None) -> list[int]:
     """The pull requests among `others` (number -> head) whose head `sha` contains and `base` does not: landing `sha`
-    would land their commits too, unreviewed in this train. (A head this clone has no object for is in no fetched
-    head's history, so it is not contained: `git merge-base --is-ancestor` fails and counts as no.)"""
-    return sorted(n for n, h in others.items()
-                  if isinstance(h, str) and SHA.match(h) and is_ancestor(root, h, sha) and not is_ancestor(root, h, base))
+    would land their commits too, unreviewed in this train. One `git rev-list` of what `sha` adds to `base` (or
+    `commits`, that list read already), whatever the number of open pull requests (a head this clone has no object
+    for is in no fetched head's history, so it is not in that list)."""
+    wanted = {h: n for n, h in others.items() if isinstance(h, str) and SHA.match(h)}
+    if not wanted:
+        return []
+    inside = commits if commits is not None else added(root, sha, base)
+    return sorted(n for h, n in wanted.items() if h in inside)
 
 
 def drop_carriers(root: Path, members: list[Member], heads: dict[int, str], base: str = "origin/main"
@@ -265,7 +297,8 @@ def drop_carriers(root: Path, members: list[Member], heads: dict[int, str], base
         boarding = {m.number for m in kept}
         out = []
         for m in kept:
-            c = carried(root, m.sha, {n: h for n, h in heads.items() if n not in boarding}, base)
+            c = carried(root, m.sha, {n: h for n, h in heads.items() if n not in boarding}, base,
+                        added_by(root, m, base))
             if c:
                 left.append((m.number, carry_reason(c)))
             else:
@@ -284,9 +317,13 @@ def carry_reason(numbers: list[int]) -> str:
 def boarding_order(root: Path, members: list[Member]) -> list[Member]:
     """By number, except that a member whose head another member's head contains boards before it: merged after
     it, its merge would be empty ("already up to date") and it would have no merge commit of its own."""
+    def inside(m: Member, o: Member) -> bool:
+        if m.added is not None and o.added is not None:   # (read already: no git process)
+            return bool(m.added) and m.sha in o.added
+        return is_ancestor(root, m.sha, o.sha)
     out: list[Member] = []
     for m in sorted(members, key=lambda m: m.number):
-        at = next((i for i, o in enumerate(out) if m.sha != o.sha and is_ancestor(root, m.sha, o.sha)), len(out))
+        at = next((i for i, o in enumerate(out) if m.sha != o.sha and inside(m, o)), len(out))
         out.insert(at, m)
     return out
 
@@ -318,12 +355,14 @@ def build(root: Path, name: str, members: list[Member], base: str = "origin/main
         git(root, "worktree", "add", "--quiet", "-b", name, str(tree), base)
         try:
             for m in boarding_order(root, members):
-                if is_ancestor(tree, m.sha, "HEAD"):
+                known = m.added is not None and all(b.added is not None for b in result.boarded)
+                if (not m.added or any(m.sha == b.sha or m.sha in b.added for b in result.boarded)) if known \
+                        else is_ancestor(tree, m.sha, "HEAD"):
                     result.left.append((m.number, "its head is already in the train or in main"))
                     continue
                 boarded = {b.number for b in result.boarded}
                 c = carried(tree, m.sha, {n: h for n, h in (heads or {}).items()
-                                          if n != m.number and n not in boarded}, base)
+                                          if n != m.number and n not in boarded}, base, m.added)
                 if c:
                     result.left.append((m.number, carry_reason(c)))
                     continue
@@ -435,16 +474,18 @@ def gather(root: Path, numbers: list[int], base: str = "origin/main", heads: dic
         return ready, left
     fetch(root, sorted(pulls))
     pats = lane_patterns(root, base)
+    fetched = fetched_heads(root, sorted(pulls))
     for n, pr in sorted(pulls.items()):
-        got = fetched_head(root, n)
+        got = fetched[n]
         if got != pr["headRefOid"]:
             left.append((n, f"its branch moved while this ran (checked {pr['headRefOid'][:12]}, fetched {got[:12]})"))
             continue
-        if is_ancestor(root, got, base):
+        commits = added(root, got, base)
+        if not commits:
             left.append((n, "its head is already in main"))
             continue
         ready.append(Member(n, pr["headRefName"], got, str(pr.get("title") or ""),
-                            lane_of(changed_paths_of(root, base, got), pats)))
+                            lane_of(changed_paths_of(root, base, got), pats), commits))
     ready, carriers = drop_carriers(root, ready, heads, base)
     return ready, sorted(left + carriers)
 

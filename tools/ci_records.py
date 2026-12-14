@@ -200,7 +200,7 @@ def key(kind: str, tree: list[tuple[str, str]], inputs: str, *more: str) -> str:
 
 def step_key(kind: str, root: Path = ROOT, rev: str = "HEAD") -> str:
     tree = entries(root, rev)
-    rx = patterns(root, rev)[STEPS[kind]]
+    rx = patterns_of(tree, root, rev)[STEPS[kind]]
     return key(kind, tree, hash_of(tree, lambda p: changed_paths.hits(p, rx)))
 
 
@@ -219,10 +219,22 @@ def verdict_key(tree: list[tuple[str, str]], tools: str, address: int, row: dict
     return key("verdict", tree, tools, *more)
 
 
+_PATTERNS: dict[str, dict[str, re.Pattern]] = {}
+
+
+def patterns_of(tree: list[tuple[str, str]], root: Path, rev: str) -> dict[str, re.Pattern]:
+    """patterns(), read once per workflow blob (its entry in `tree` names the content: one git process fewer each
+    later call)."""
+    wf = blob(tree, WORKFLOW)
+    if wf not in _PATTERNS:
+        _PATTERNS[wf] = patterns(root, rev)
+    return _PATTERNS[wf]
+
+
 def proof_hash(root: Path, rev: str) -> tuple[list[tuple[str, str]], str]:
     """(the tree at `rev`, the hash of its proof tools)."""
     tree = entries(root, rev)
-    pats = patterns(root, rev)
+    pats = patterns_of(tree, root, rev)
     return tree, hash_of(tree, lambda p: proof_tool(p, pats))
 
 

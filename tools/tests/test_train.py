@@ -10,7 +10,9 @@ train.
 import contextlib
 import io
 import json
+import os
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -103,6 +105,25 @@ class Boardable(unittest.TestCase):
             self.assertIsNone(train.unresolved_threads(7))
 
 
+GIT_TIMEOUT = 60   # seconds: a git process that waits on anything fails the test instead of the job's time limit
+# The end-to-end classes start hundreds of git processes, about a tenth of a second each on Windows, which pushed
+# the hosted Windows job past its 15 minutes (#1260). They run in the Linux tool tests of the compile job and on
+# every machine outside GitHub Actions; on the hosted Windows runner `Build` stays, which covers the clone, the
+# line ends (core.autocrlf=true there) and the table driver.
+HOSTED_WINDOWS = os.name == "nt" and os.environ.get("GITHUB_ACTIONS") == "true"
+SLOW = "hundreds of git processes: the Linux tool tests run it (hosted Windows: build.yml's 15 minutes)"
+
+
+def quiet(cmd: list[str]) -> None:
+    subprocess.run(cmd, check=True, capture_output=True, stdin=subprocess.DEVNULL, env=train.no_prompt(),
+                   timeout=GIT_TIMEOUT)
+
+
+def tearDownModule():
+    if Repos._template is not None:
+        Repos._template.cleanup()
+
+
 class Git:
     def __init__(self, path: Path):
         self.path = path
@@ -110,7 +131,8 @@ class Git:
     def __call__(self, *args: str) -> str:
         return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c",
                                "core.autocrlf=false", *args], cwd=self.path, check=True, capture_output=True,
-                              text=True, encoding="utf-8").stdout.strip()
+                              text=True, encoding="utf-8", stdin=subprocess.DEVNULL, env=train.no_prompt(),
+                              timeout=GIT_TIMEOUT).stdout.strip()
 
     def write(self, files: dict[str, str]) -> None:
         for name, body in files.items():
@@ -133,28 +155,46 @@ BASE = {WF: (ROOT / WF).read_text(encoding="utf-8"), "tools/table_merge.py": (RO
 class Repos(unittest.TestCase):
     """origin (bare), `seed` (where the branches are made) and `clone` (the merging session's checkout)."""
 
+    # (the three repositories are made once per module and copied for each test: on Windows every git process
+    # costs about a tenth of a second, and making them took a dozen)
+    _template: tempfile.TemporaryDirectory | None = None
+    _main0 = ""
+
+    @classmethod
+    def template(cls) -> Path:
+        if Repos._template is None:
+            Repos._template = tempfile.TemporaryDirectory()
+            t = Path(Repos._template.name)
+            origin = t / "origin.git"
+            quiet(["git", "init", "-q", "--bare", "-b", "main", str(origin)])
+            seed = Git(t / "seed")
+            quiet(["git", "init", "-q", "-b", "main", str(seed.path)])
+            seed("config", "core.autocrlf", "false")
+            seed("remote", "add", "origin", str(origin))
+            Repos._main0 = seed.commit(BASE, "base")
+            seed("push", "-q", "origin", "main")
+            # (`-c` on clone writes core.autocrlf=false into the clone's own config, so train.py's git, which passes
+            # no -c, and the scratch worktree it adds read it too: a machine with core.autocrlf=true globally would
+            # otherwise check the fixture out with CRLF line ends and see every file as changed)
+            quiet(["git", "clone", "-q", "-c", "core.autocrlf=false", str(origin), str(t / "clone")])
+            clone = Git(t / "clone")
+            for k, v in (("user.name", "merger"), ("user.email", "merger@example.com"),
+                         ("merge.table.driver", f"{shlex.quote(sys.executable)} tools/table_merge.py %O %A %B %P")):
+                clone("config", k, v)
+            clone("checkout", "-q", "-b", "claude/session")
+        return Path(Repos._template.name)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        t = Path(self.tmp.name)
+        t = Path(self.tmp.name) / "r"
+        shutil.copytree(self.template(), t)
         self.origin = t / "origin.git"
-        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.origin)], check=True)
         self.seed = Git(t / "seed")
-        subprocess.run(["git", "init", "-q", "-b", "main", str(self.seed.path)], check=True)
-        self.seed("config", "core.autocrlf", "false")
-        self.seed("remote", "add", "origin", str(self.origin))
-        self.main0 = self.seed.commit(BASE, "base")
-        self.seed("push", "-q", "origin", "main")
-        self.heads: dict[int, tuple[str, str]] = {}
-        # (`-c` on clone writes core.autocrlf=false into the clone's own config, so train.py's git, which passes no
-        # -c, and the scratch worktree it adds read it too: a machine with core.autocrlf=true globally would
-        # otherwise check the fixture out with CRLF line ends and see every file as changed)
-        subprocess.run(["git", "clone", "-q", "-c", "core.autocrlf=false", str(self.origin), str(t / "clone")],
-                       check=True)
         self.clone = Git(t / "clone")
-        for k, v in (("user.name", "merger"), ("user.email", "merger@example.com")):
-            self.clone("config", k, v)
-        self.clone("checkout", "-q", "-b", "claude/session")
-        self.driver(True)
+        self.seed("remote", "set-url", "origin", str(self.origin))
+        self.clone("remote", "set-url", "origin", str(self.origin))
+        self.main0 = Repos._main0
+        self.heads: dict[int, tuple[str, str]] = {}
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -164,14 +204,21 @@ class Repos(unittest.TestCase):
             self.clone("config", "merge.table.driver",
                        f"{shlex.quote(sys.executable)} tools/table_merge.py %O %A %B %P")
         else:
-            subprocess.run(["git", "config", "--unset", "merge.table.driver"], cwd=self.clone.path)
+            self.clone("config", "--unset", "merge.table.driver")
 
     def branch(self, number: int, name: str, files: dict[str, str], start: str = "main") -> train.Member:
-        """A pull request: a branch off `start` on origin, and refs/pull/<number>/head as GitHub keeps it."""
-        self.seed("checkout", "-q", "-B", name, start)
-        sha = self.seed.commit(files, f"work of #{number}")
-        self.seed("push", "-q", "origin", f"{name}:{name}", f"{sha}:refs/pull/{number}/head")
-        self.seed("checkout", "-q", "main")
+        """A pull request: a branch off `start` on origin, and refs/pull/<number>/head as GitHub keeps it. Written
+        into origin by one `git fast-import` (a checkout, a commit and a push took six git processes)."""
+        def data(text: str) -> bytes:
+            raw = text.encode("utf-8")
+            return b"data %d\n" % len(raw) + raw + b"\n"
+        stream = (f"commit refs/heads/{name}\nmark :1\ncommitter t <t@example.com> 1765700000 +0000\n".encode()
+                  + data(f"work of #{number}") + f"from refs/heads/{start}\n".encode()
+                  + b"".join(f"M 100644 inline {path}\n".encode() + data(body) for path, body in files.items())
+                  + f"reset refs/pull/{number}/head\nfrom :1\n\nget-mark :1\n".encode())
+        r = subprocess.run(["git", "fast-import", "--quiet", "--force"], cwd=self.origin, input=stream,
+                           capture_output=True, check=True, env=train.no_prompt(), timeout=GIT_TIMEOUT)
+        sha = r.stdout.decode().strip()
         self.heads[number] = (name, sha)
         return train.Member(number, name, sha, f"Title {number}")
 
@@ -183,8 +230,7 @@ class Repos(unittest.TestCase):
 
     def land(self, name: str, number: int) -> str:
         """What GitHub does when the train's pull request merges: a merge commit on main with its subject."""
-        self.seed("fetch", "-q", "origin")
-        self.seed("checkout", "-q", "main")
+        self.seed("fetch", "-q", "origin")     # (seed stays on main: branch() writes into origin directly)
         self.seed("merge", "-q", "--no-ff", "-m", f"Merge pull request #{number} from {OWNER}/{name}",
                   f"origin/{name}")
         self.seed("push", "-q", "origin", "main")
@@ -251,8 +297,7 @@ class Build(Repos):
 
     def test_a_head_already_in_main_does_not_board(self):
         a = self.branch(11, "claude/a", {"src/a.cpp": "int a;\n"})
-        self.seed("merge", "-q", "--no-ff", "-m", f"Merge pull request #11 from {OWNER}/claude/a", "claude/a")
-        self.seed("push", "-q", "origin", "main")
+        self.land("claude/a", 11)
         self.fetch()
         result = train.build(self.clone.path, self.NAME, [a])
         self.assertEqual(result.boarded, [])
@@ -281,6 +326,7 @@ class Build(Repos):
         self.assertEqual(train.next_name(self.clone.path, day), "claude/train-20261214-3")
 
 
+@unittest.skipIf(HOSTED_WINDOWS, SLOW)
 class Members(Repos):
     NAME = "claude/train-20261214-1"
 
@@ -321,9 +367,7 @@ class Members(Repos):
 
     def test_the_journal_reads_each_member_and_puts_the_marker_on_main(self):
         self.branch(8, "claude/plain", {"src/p.cpp": "int p;\n"})
-        self.seed("merge", "-q", "--no-ff", "-m", f"Merge pull request #8 from {OWNER}/claude/plain", "claude/plain")
-        self.seed("push", "-q", "origin", "main")
-        plain = self.seed("rev-parse", "HEAD")
+        plain = self.land("claude/plain", 8)
         merge = self.land(self.train(), 30)
         self.clone("fetch", "-q", "origin")
         with mock.patch("builtins.print") as printed:
@@ -348,6 +392,7 @@ class Members(Repos):
         self.assertEqual(through, merge)
 
 
+@unittest.skipIf(HOSTED_WINDOWS, SLOW)
 class Commands(Repos):
     """plan, build and status with gh answered from a table."""
 
@@ -395,7 +440,9 @@ class Commands(Repos):
                  statusCheckRollup=[run("policy"), run("compile"), run("check", "FAILURE")])
         self.add(15, "claude/docs", {"docs/x.md": "x\n"})
 
-    def test_plan_sorts_by_lane_and_changes_nothing(self):
+    def test_plan_and_build_by_lane(self):
+        # (one fixture for plan, the refusal to mix lanes, a lane built locally and named numbers: each git process
+        # costs about a tenth of a second on Windows)
         self.fixture()
         rc, text = self.main("plan")
         self.assertEqual(rc, 0)
@@ -406,16 +453,20 @@ class Commands(Repos):
         self.assertFalse(any(c[:2] == ("pr", "create") for c in self.calls))
         rc, text = self.main("plan", "--lane", "tools")
         self.assertIn("#11: it is in the matching lane", text)
-
-    def test_build_refuses_to_mix_lanes_unless_told(self):
-        self.fixture()
+        # build refuses to mix lanes unless told
         rc, text = self.main("build")
         self.assertEqual(rc, 2)
         self.assertIn("both lanes", text)
         self.assertEqual(self.clone("branch", "--list", "claude/train-*"), "")
-
-    def test_build_a_lane_locally(self):
-        self.fixture()
+        # named numbers only (the open list is still read: what a member carries is checked against every open one)
+        self.calls.clear()
+        rc, text = self.main("build", "--name", "claude/train-20261214-2", "11", "15")
+        self.assertEqual(rc, 0, text)
+        self.assertIn("2 aboard", text)
+        self.assertEqual([n for _, n, _ in train.members_of(self.clone.path, "claude/train-20261214-2", "origin/main")],
+                         [11, 15])
+        self.assertFalse(any(c[:2] == ("pr", "view") and c[2] in ("12", "13", "14") for c in self.calls))
+        # a lane, built locally
         rc, text = self.main("build", "--lane", "matching", "--name", "claude/train-20261214-1")
         self.assertEqual(rc, 0, text)
         self.assertIn("3 aboard", text)
@@ -424,8 +475,7 @@ class Commands(Repos):
         self.assertIn("left behind #14: check finished FAILURE", text)
         self.assertEqual([n for _, n, _ in train.members_of(self.clone.path, "claude/train-20261214-1", "origin/main")],
                          [11, 12, 15])
-        self.assertEqual(subprocess.run(["git", "ls-remote", "--heads", str(self.origin), "claude/train-*"],
-                                        capture_output=True, text=True).stdout, "")
+        self.assertEqual(self.clone("ls-remote", "--heads", str(self.origin), "claude/train-*"), "")
 
     def test_build_one_lane_needs_no_flag_and_open_pushes_and_opens(self):
         self.add(11, "claude/a", {"src/a.cpp": "int a;\n"})
@@ -433,8 +483,7 @@ class Commands(Repos):
         rc, text = self.main("build", "--name", "claude/train-20261214-1", "--open")
         self.assertEqual(rc, 0, text)
         tip = self.clone("rev-parse", "claude/train-20261214-1")
-        listed = subprocess.run(["git", "ls-remote", "--heads", str(self.origin), "claude/train-20261214-1"],
-                                capture_output=True, text=True).stdout
+        listed = self.clone("ls-remote", "--heads", str(self.origin), "claude/train-20261214-1")
         self.assertTrue(listed.startswith(tip))
         (created,) = self.created
         self.assertEqual((created["--base"], created["--head"]), ("main", "claude/train-20261214-1"))
@@ -459,16 +508,6 @@ class Commands(Repos):
         rc, text = self.main("build", "--lane", "matching")
         self.assertEqual(rc, 1)
         self.assertIn("#11: its branch moved while this ran", text)
-
-    def test_named_numbers_only(self):
-        self.fixture()
-        rc, text = self.main("build", "--name", "claude/train-20261214-1", "11", "15")
-        self.assertEqual(rc, 0, text)
-        self.assertIn("2 aboard", text)
-        self.assertEqual([n for _, n, _ in train.members_of(self.clone.path, "claude/train-20261214-1", "origin/main")],
-                         [11, 15])
-        # (the open list is still read: what a member carries is checked against every open pull request)
-        self.assertFalse(any(c[:2] == ("pr", "view") and c[2] in ("12", "13", "14") for c in self.calls))
 
     def stacked(self, number: int, name: str, files: dict[str, str], start: str, **over) -> train.Member:
         m = self.branch(number, name, files, start=start)
