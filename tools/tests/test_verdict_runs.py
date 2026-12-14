@@ -44,6 +44,9 @@ class Repo:
         (tmp / "data").mkdir()
         (tmp / "tools").mkdir()
         (tmp / "src").mkdir()
+        # the repository's own line-ending rule: without it a Windows checkout (Git for Windows' core.autocrlf in its
+        # system config, which git() here leaves out) stores CRLF text that `git hash-object --path` would not
+        (tmp / ".gitattributes").write_bytes(b"* text=auto eol=lf\n")
         self.table.write_text(HEADER + ROW1 + ROW2, encoding="utf-8")
         self.tool.write_text(f"# stand-in\nRULES = {equiv_test.RULES}  # today's\n", encoding="utf-8")
         (tmp / "src" / "a.cpp").write_text("int f() { return 1; }\n", encoding="utf-8")
