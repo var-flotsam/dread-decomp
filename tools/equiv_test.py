@@ -1443,6 +1443,12 @@ def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) 
     r, why = compile_run(buildcfg.cxx_command(msrc, mobj, extra), text=True)
     if why:
         raise MutantStopped(why)
+    from dread import limited
+    if r.returncode != 0 and limited.COMPILE_MEMORY and limited.posix_limit_applies() and limited.died_abnormally(r):
+        # (Linux) under RLIMIT_AS a compiler that dies by a signal or reports a crash or a failed allocation need not
+        # print the out-of-memory line run() looks for: it is a stopped compile all the same, never no_build
+        raise MutantStopped(f"ended abnormally under the memory limit ({limited.COMPILE_MEMORY:g} MiB; "
+                            f"exit {r.returncode})")
     return (msrc, extra) if r.returncode == 0 else None
 
 

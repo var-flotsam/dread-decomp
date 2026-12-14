@@ -357,6 +357,39 @@ class ProofTool(unittest.TestCase):
         self.assertTrue(self.seen)
         self.assertEqual(set(self.seen), {(limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY)})
 
+    def test_a_mutant_compile_that_dies_under_the_memory_limit_stops_the_gate_on_linux(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            src = tmp / "a.cpp"
+            src.write_text("int f() { return 1; }\n", encoding="utf-8")
+            (tmp / "work" / "mutants").mkdir(parents=True)
+
+            def result(code, err):
+                return subprocess.CompletedProcess(["clang"], code, "", err)
+
+            def run(r):
+                return mock.patch.object(limited, "run", lambda cmd, timeout, memory=None, **kw: r)
+
+            def mutant():
+                return self.et.compile_mutant(src, src, "int f() { return 2; }\n", tmp / "m.o", 0, 0x7100000100)
+            died = [result(-9, ""), result(137, ""), result(1, "clang: error: clang frontend command failed due to "
+                                                                "signal (use -v to see invocation)\n"),
+                    result(1, "error: unable to execute command: Cannot allocate memory\n")]
+            with mock.patch.object(self.et, "WORK", tmp / "work"), mock.patch.object(self.et, "ROOT", tmp):
+                for r in died:
+                    with self.subTest(r=r.returncode, err=r.stderr), run(r):
+                        with mock.patch.object(limited, "posix_limit_applies", lambda: True):
+                            with self.assertRaises(self.et.MutantStopped):
+                                mutant()
+                        with mock.patch.object(limited, "posix_limit_applies", lambda: False):   # Windows: as before
+                            self.assertIsNone(mutant())
+                # an ordinary error stays a mutant that does not build; a success is a build
+                with run(result(1, "a.cpp:1:1: error: expected ';'\n")), \
+                        mock.patch.object(limited, "posix_limit_applies", lambda: True):
+                    self.assertIsNone(mutant())
+                with run(result(0, "")), mock.patch.object(limited, "posix_limit_applies", lambda: True):
+                    self.assertIsNotNone(mutant())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -246,6 +246,25 @@ def reports_out_of_memory(err) -> bool:
     return False
 
 
+_DIED = re.compile(r"due to signal|Cannot allocate memory|PLEASE submit a bug report|^Stack dump:|"
+                   r"unable to execute command|std::bad_alloc", re.M)
+
+
+def died_abnormally(r: subprocess.CompletedProcess) -> bool:
+    """Whether a failed run ended the way a stopped one can on POSIX under the memory limit: by a signal (a negative
+    code, or 128 + n as a shell reports it), or with an error output where the driver says its compiler crashed
+    or could not allocate. Such a failure shows nothing about the text compiled (#1251's review): a failed
+    allocation need not leave a line reports_out_of_memory() reads."""
+    if r.returncode == 0:
+        return False
+    if r.returncode < 0 or 128 < r.returncode < 160:
+        return True
+    err = r.stderr
+    if isinstance(err, bytes):
+        err = err.decode("utf-8", "replace")
+    return bool(err and _DIED.search(err))
+
+
 def run_or_reason(cmd: list[str], timeout: float | None, memory: int | None = None,
                   **kw) -> tuple[subprocess.CompletedProcess | None, str | None]:
     """run(), with a limit hit turned into the reason recorded for it: (the result, None), or (None, the reason)
