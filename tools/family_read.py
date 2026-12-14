@@ -102,6 +102,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import progress  # noqa: E402
+import changed_paths  # noqa: E402  (unquote_path, CONTROL, shown, safe_console)
 import read_hash  # noqa: E402
 
 SCOPE = "src/reflection/*.cpp"   # the scope of a sub-family's row (the rule, not the glob, decides membership)
@@ -555,10 +556,16 @@ def side_problems(path: Path, mb: str, git, rel: str = "data/family_reads.csv") 
         if code == 0 and p.is_file() and p.read_text(encoding="utf-8").splitlines() != first.splitlines():
             out.append(f"{folder}/{p.name}: a side file of text hashes changed since the commit that first added it "
                        f"({added[:12]}); draw writes it once")
-    code, names = git("ls-tree", "--name-only", f"{mb}:{folder}")
+    # Quoted on purpose (core.quotePath=true, git's default) and unquoted here: the quoted text is ASCII, so it
+    # survives `git` decoding stdout in the locale's encoding, which a raw non-ASCII name does not. Read as it was,
+    # a quoted name made `git show` fail and the loop skipped that side file.
+    code, names = git("-c", "core.quotePath=true", "ls-tree", "--name-only", f"{mb}:{folder}")
     if code != 0:
         return out   # no side file at the base
-    for name in [n.strip() for n in names.splitlines() if n.strip()]:
+    for name in [changed_paths.unquote_path(n) for n in names.splitlines() if n.strip()]:
+        if changed_paths.CONTROL.search(name):
+            out.append(f"{folder}/{changed_paths.shown(name)}: control character (a newline, say) in the file name")
+            continue
         code, old = git("show", f"{mb}:{folder}/{name}")
         if code != 0:
             continue
@@ -819,6 +826,7 @@ def main(argv: list[str] | None = None) -> int:
                                   f"{', '.join(FIXED_COLUMNS)}")
     sub.add_parser("status", help="each family's pooled reads of the current release")
     args = ap.parse_args(argv)
+    changed_paths.safe_console()
     path = progress.FAMILY_READS
     if args.command == "check":
         found = problems(path)

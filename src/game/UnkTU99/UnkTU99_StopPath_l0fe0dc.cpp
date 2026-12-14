@@ -33,7 +33,6 @@ struct UnkPathSystem_fe0dc {
     nn::os::MutexType mutex;
 };
 
-bool fn_71000fdfd8(UnkSoundSystemATK* self, const CFilePathStrId& path, f32 value);
 void fn_7100105b90(UnkPathVoice_fe0dc* voice);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.

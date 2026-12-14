@@ -237,7 +237,7 @@ revert is in progress. Each step below says what it runs and, where it stops, wh
     tools/name_check.py --version 2.1.0 --strict`, `PY tools/port_sweep.py --version 2.1.0 --jobs 8` (no file
     failed), `PY tools/one_definition.py --jobs 8` (no finding beyond data/one_definition_known.csv) and `--base origin/main`
     (no row added or raised), `PY tools/fnlist_check.py --version 2.1.0`, `PY tools/gen_vtable_classes.py --version 2.1.0
-    --check`, `PY tools/unflippable.py --version 2.1.0 --check`, `PY tools/abi_facts.py --version 2.1.0 --check-result-used` (about six minutes), the claim rows of
+    --check`, `PY tools/gen_vtable_addresses.py --check-form` and `--version 2.1.0 --check`, `PY tools/unflippable.py --version 2.1.0 --check`, `PY tools/abi_facts.py --version 2.1.0 --check-result-used` (about six minutes), the claim rows of
     `data/equivalence.csv` the branch adds or changes (`PY tools/equiv_audit.py changed` against the merge base,
     format-only rows counted) against the cap CI judges in a pull request (`equiv_audit.py`'s `CAP`): over it,
     split the pull request; and the tool tests. A `REFS` line on a registers-only function is a wrong callee or

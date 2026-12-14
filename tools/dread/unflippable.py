@@ -33,6 +33,23 @@ The proof (prove()), on the original's code alone, nothing sampled:
              The proof fails when a suffix reaches the function's entry block undecided (the caller's state is any
              state), a block with no predecessor (it may be entered some other way, a landing pad), more than
              MAX_BLOCKS blocks (a loop), or when more than MAX_PATHS suffixes were taken.
+  loops      only when the proof above fails, it is tried once more with loops summed up (the argument then
+             names `loop`, so a row says which way it was proved and every reader takes the same way): a back
+             edge into a block H is an edge from a block H dominates (every way in to it passes through H, a
+             way in starting at the entry or at any block the entry does not reach, a landing pad being entered
+             some other way); H's loop is H and every block that reaches the source of one of its back edges without
+             passing through H. A suffix that starts at H is not extended through H's back edges, but by each other
+             predecessor P of H with the loop in between: [P, loop of H, H, ...]. Whatever ran between P's edge
+             into H and the last arrival at H ran in H's loop (an arrival at H after P's is by a back edge, and
+             what runs between two arrivals, by a back edge, is in the loop), so the summary gives every register
+             any instruction of the loop may write a new unknown term (a call's: every caller-saved register, v8 to
+             v15 and the flags; a flag setter's: the flags), and, when the loop has a store, a call, a barrier or an
+             acquire or release access, takes memory as changed (as a call does). A register the loop never writes
+             keeps its term, so a fact about it from before the loop still holds after any number of passes: the
+             loop-carried facts. Zero passes is covered too, the summary being weaker than none. A cycle with no
+             block dominating it (one entered in two places, or from a block the entry does not reach) is not
+             summed up and fails as before. The argument names `loop` only when a suffix that settled the branch
+             passed a summary.
   terms      as tools/dread/symbolic.py runs a block: a register read before the suffix writes it is a symbol of
              its own; an instruction's result is a term of its operation (its decoded form, registers abstracted)
              and its operands' terms; a 64-bit register copy gives its source's term. A load's term names the
@@ -107,7 +124,8 @@ ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "data" / "unflippable_branches.csv"
 FIELDS = ["function", "branch", "never", "argument", "digest"]
 NEVER = ("taken", "not taken")
-ARGUMENTS = ("bit", "callee", "contradiction", "flags", "value")   # the first prover's forms (callee: what one returns)
+ARGUMENTS = ("bit", "callee", "contradiction", "flags", "loop", "value")   # the first prover's forms (callee: what
+# one returns; loop: loops summed up)
 RANGES = "ranges"       # the argument of a row the second prover proved (tools/dread/branch_ranges.py), alone
 VERSION = "2.1.0"       # the original whose image default_tables() reads jump tables from (tools/unflippable.py sets it)
 DIGEST = "o1"           # the digest's format: sha256 of the function's address, size and the original's bytes
@@ -442,6 +460,141 @@ def cut_instructions(code: bytes, base: int, outcomes) -> frozenset[int]:
     g = _graph(code, base)
     full, cut = _reach(g), _reach(g, frozenset(outcomes))
     return frozenset(base + 4 * k for s in full - cut for k in range(s, g.end[s]))
+
+
+@dataclass(frozen=True)
+class _Loop:
+    """One loop header's summary (the module's docstring, "loops")."""
+    back: frozenset     # the header's predecessors by a back edge (blocks it dominates)
+    writes: frozenset   # every location an instruction of the loop may write
+    memory: bool        # whether the loop may change memory (a store, call, barrier, acquire or release)
+
+
+def _roots(g: _Graph) -> list[int]:
+    """Where a way in to the function's blocks may start: the entry, and every block the entry does not reach (a
+    landing pad, code entered through a pointer in data), which may be entered some other way with any state."""
+    seen = _reach(g)
+    return [0] + [s for s in g.starts if s not in seen]
+
+
+def _dominators(g: _Graph) -> dict[int, int]:
+    """{block: its immediate dominator} (Cooper, Harvey and Kennedy's iteration), every way in starting at one of
+    _roots(); a root's is -1 (the roots' common start), so a loop that a root jumps into has no header that
+    dominates it. _dominance() reads it."""
+    roots = _roots(g)
+    post, done = [], set()
+    for r in roots:
+        if r in done:
+            continue
+        done.add(r)
+        stack = [(r, iter(g.succ[r]))]
+        while stack:
+            s, it = stack[-1]
+            for t in it:
+                if t not in done:
+                    done.add(t)
+                    stack.append((t, iter(g.succ[t])))
+                    break
+            else:
+                stack.pop()
+                post.append(s)
+    order = {s: i for i, s in enumerate(post)}   # (postorder: a dominator comes later)
+    order[-1] = len(post)
+    idom = {-1: -1}
+    for r in roots:
+        idom[r] = -1
+
+    def meet(a, b):
+        while a != b:
+            while order[a] < order[b]:
+                a = idom[a]
+            while order[b] < order[a]:
+                b = idom[b]
+        return a
+    changed = True
+    while changed:
+        changed = False
+        for s in reversed(post):
+            if s in roots:
+                continue
+            new = None
+            for p in g.preds[s]:
+                if p in idom:
+                    new = p if new is None else meet(p, new)
+            if new is not None and idom.get(s) != new:
+                idom[s], changed = new, True
+    return idom
+
+
+def _dominance(idom: dict[int, int]):
+    """dominates(h, s): whether every way in to block s passes through block h (_dominators), by the dominator
+    tree's numbering (h dominates s when s's interval lies within h's)."""
+    kids: dict[int, list[int]] = {}
+    for s, d in idom.items():
+        if s != -1:
+            kids.setdefault(d, []).append(s)
+    first, last, n = {}, {}, 0
+    stack = [(-1, False)]
+    while stack:
+        s, closing = stack.pop()
+        if closing:
+            last[s] = n
+            continue
+        first[s] = n
+        n += 1
+        stack.append((s, True))
+        stack.extend((k, False) for k in kids.get(s, ()))
+
+    def dominates(h: int, s: int) -> bool:
+        return h in first and s in first and first[h] <= first[s] and last[s] <= last[h]
+    return dominates
+
+
+_loops_of: dict[tuple, dict] = {}
+
+
+def _loops(g: _Graph) -> dict[int, _Loop]:
+    """{header: its loop's summary} of every block with a back edge into it (the module's docstring, "loops").
+    Kept per function (its address and code); a graph with no edge back to an earlier block has no cycle, so none."""
+    key = (g.base, hashlib.sha256(b"".join(i.bytes for i in g.insns)).hexdigest())
+    if key not in _loops_of:
+        if len(_loops_of) > 64:
+            _loops_of.clear()
+        has_cycle = any(t <= s for s in g.starts for t in g.succ[s])
+        _loops_of[key] = _find_loops(g) if has_cycle else {}
+    return _loops_of[key]
+
+
+def _find_loops(g: _Graph) -> dict[int, _Loop]:
+    from dread import symbolic
+    dominates = _dominance(_dominators(g))
+    out = {}
+    for h in g.starts:
+        back = frozenset(p for p in g.preds[h] if dominates(h, p))
+        if not back:
+            continue
+        body, todo = {h}, list(back)
+        while todo:
+            s = todo.pop()
+            if s not in body:
+                body.add(s)
+                todo.extend(g.preds[s])
+        writes: set = set()
+        memory = False
+        for s in body:
+            for k in range(s, g.end[s]):
+                op = g.ops[k]
+                writes.update(d for d in op.defs if d is not None)
+                if op.wflags:
+                    writes.add(symbolic.FLAGS)
+                if op.kind in ("call", "tail"):
+                    writes.update(symbolic.CALLER_SAVED)
+                    writes.update(symbolic.VECTOR_SAVED)
+                    writes.add(symbolic.FLAGS)
+                if op.kind in ("store", "release", "acquire", "call", "tail", "barrier"):
+                    memory = True
+        out[h] = _Loop(back, frozenset(writes), memory)
+    return out
 
 
 # --- facts ------------------------------------------------------------------------------------------------
@@ -808,6 +961,14 @@ class _Run:
             out.append(("rel", op.sig, before[op.uses[0]], before[op.uses[1]]))
         return out
 
+    def summary(self, loop: _Loop) -> None:
+        """Any number of passes of a loop (the module's docstring, "loops"): what it may write is a new unknown."""
+        self.pos += 1
+        for loc in sorted(loop.writes, key=str):
+            self.regs[loc] = self.t("loop", self.pos, loc)
+        if loop.memory:
+            self.seg, self.stores = self.seg + 1, []
+
     def views(self, k: int) -> list[tuple]:
         """The forms of the condition of the conditional branch k, each (view, holds means taken)."""
         from dread import symbolic
@@ -845,12 +1006,17 @@ class _Run:
         return out
 
 
-def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict, callees=None) -> tuple[str, bool | None, set]:
-    """Run the suffix `path` (block starts, the last one holding the branch as its last instruction). Returns
-    ("impossible", None, forms) when its facts contradict each other, ("decided", taken, forms) when they decide
-    the branch, ("open", None, set()) otherwise."""
+def _suffix(g: _Graph, path: list, branch_k: int, ids: dict, loops: dict | None = None, callees=None) \
+        -> tuple[str, bool | None, set]:
+    """Run the suffix `path` (block starts, the last one holding the branch as its last instruction; ("loop", H)
+    between a block and H: any number of passes of H's loop, `loops[H]`), with what the callees return when
+    `callees` (their code by address) is given. Returns ("impossible", None, forms) when its facts contradict each
+    other, ("decided", taken, forms) when they decide the branch, ("open", None, set()) otherwise."""
     run = _Run(g, ids, callees)
     for j, s in enumerate(path):
+        if isinstance(s, tuple):
+            run.summary(loops[s[1]])
+            continue
         last = j == len(path) - 1
         stop = branch_k if last else g.end[s] - 1
         for k in range(s, stop):
@@ -862,7 +1028,7 @@ def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict, callees=None) 
             run.step(stop)
             continue
         target, fall = g.succ[s]
-        nxt = path[j + 1]
+        nxt = next(x for x in path[j + 1:] if not isinstance(x, tuple))
         views = run.views(stop)
         if target == fall:
             continue
@@ -890,9 +1056,11 @@ def _suffix(g: _Graph, path: list[int], branch_k: int, ids: dict, callees=None) 
 def prove(code: bytes, base: int, branch: int, taken: bool, callees=None) -> Proof:
     """A proof that the conditional branch at `branch` of the original function at `base` (its bytes: `code`) is
     never taken (`taken` True) or never falls through (`taken` False), by the rules in the module's docstring.
-    Raises Refused, saying why, when it cannot be shown. The paths are tried first as they always were; only where
-    they refuse and the function calls an address, with what its callees can return ("callees", their code read by
-    `callees`: callee_code when None), so a proof without that is the one it always was."""
+    Raises Refused, saying why, when it cannot be shown. The paths are tried first as they always were. Only where
+    they refuse are the extensions tried, each pass adding to the one before it: with the function's loops summed
+    up (when it has any), then with what its callees can return as well (when it calls an address; "callees",
+    their code read by `callees`: callee_code when None). So a proof an earlier pass gives is the one it always
+    was, and a refusal gives every pass's reason."""
     g = _graph(code, base)
     k = (branch - base) // 4
     if not (0 <= k < len(g.ops)) or (branch - base) % 4 or g.ops[k].kind != "cbranch":
@@ -902,36 +1070,47 @@ def prove(code: bytes, base: int, branch: int, taken: bool, callees=None) -> Pro
     try:
         return _prove(g, k, taken, None)
     except Refused as e:
-        if not any(op.kind == "call" and op.target is not None for op in g.ops):
-            raise
-        plain = e
-    try:
-        return _prove(g, k, taken, callees or callee_code)
-    except Refused as e:
-        raise Refused(f"{plain}; with callee results: {e}") from None
+        reasons = [str(e)]
+    loops = _loops(g) or None
+    passes = [(loops, None, "with loops summed up")] if loops else []
+    if any(op.kind == "call" and op.target is not None for op in g.ops):
+        passes.append((loops, callees or callee_code, "with callee results"))
+    if not passes:
+        raise Refused(reasons[0])
+    for lp, cc, what in passes:   # (each pass adds to the one before it: a proof an earlier pass gives is unchanged)
+        try:
+            return _prove(g, k, taken, lp, cc)
+        except Refused as e:
+            reasons.append(f"{what}: {e}")
+    raise Refused("; ".join(reasons))
 
 
-def _prove(g: _Graph, k: int, taken: bool, callees) -> Proof:
-    """prove() on the graph, with what the callees return (`callees`: their code by address) or not (None)."""
-    branch = g.base + 4 * k
+def _prove(g: _Graph, k: int, taken: bool, loops: dict | None, callees=None) -> Proof:
+    """prove() on the graph, for the conditional branch k; with `loops` (_loops), loops summed up; with `callees`
+    (their code by address), what the callees return."""
+    base = g.base
+    branch = base + 4 * k
     blk = g.block_of(k)
     ids: dict = {}
     todo = [[blk]]
     taken_n = 0
     forms: set = set()
+    summed = False   # (whether a path that settled it passed a loop's summary)
     word = "taken" if taken else "not taken"
     while todo:
         path = todo.pop()
         taken_n += 1
         if taken_n > MAX_PATHS:
             raise Refused(f"more than {MAX_PATHS} paths to {branch:#x}")
-        state, got, used = _suffix(g, path, k, ids, callees)
+        state, got, used = _suffix(g, path, k, ids, loops, callees)
         if state == "impossible" or (state == "decided" and got != taken):
             forms |= used
-            if callees is not None and "callee" not in forms and _suffix(g, path, k, {}, None)[:2] != (state, got):
+            summed = summed or any(isinstance(x, tuple) for x in path)
+            if callees is not None and "callee" not in forms \
+                    and _suffix(g, path, k, {}, loops, None)[:2] != (state, got):
                 forms.add("callee")   # (the suffix closed only with what a callee returns: the bound was used)
             continue
-        where = " -> ".join(f"+{4 * s:#x}" for s in path)
+        where = " -> ".join(f"loop(+{4 * s[1]:#x})" if isinstance(s, tuple) else f"+{4 * s:#x}" for s in path)
         if state == "decided":
             raise Refused(f"{branch:#x} is {word} on the path {where}")
         first = path[0]
@@ -941,8 +1120,18 @@ def _prove(g: _Graph, k: int, taken: bool, callees) -> Proof:
             raise Refused(f"undecided from a block with no way in from the function (+{4 * first:#x}): {where}")
         if len(path) >= MAX_BLOCKS:
             raise Refused(f"undecided after {MAX_BLOCKS} blocks: {where}")
-        for p in g.preds[first]:
-            todo.append([p, *path])
+        loop = loops.get(first) if loops else None
+        if loop is None:
+            for p in g.preds[first]:
+                todo.append([p, *path])
+            continue
+        into = [p for p in g.preds[first] if p not in loop.back]
+        if not into:   # (a header the entry does not reach: a cycle entered only from outside the function)
+            raise Refused(f"undecided from a loop with no way in (+{4 * first:#x}): {where}")
+        for p in into:
+            todo.append([p, ("loop", first), *path])
+    if summed:
+        forms.add("loop")
     return Proof("+".join(x for x in ARGUMENTS if x in forms), taken_n)
 
 

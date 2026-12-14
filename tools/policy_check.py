@@ -56,9 +56,10 @@ MAX_BYTES = 1024 * 1024
 LOCAL_DIRS = ("orig/", "build/")
 FORBIDDEN_EXT = {".nso", ".nro", ".nca", ".nsp", ".xci", ".nsz", ".xcz", ".keys", ".elf", ".bin",
                  ".pak", ".bmsad", ".bmscc", ".bcmdl", ".bctex", ".gpr"}
-# No project file needs a control character in its name; one hides a path from line-based tools.
-# (C0 and C1 controls, and the bidirectional marks and embeddings that reorder a name on screen)
-CONTROL = re.compile("[\x00-\x1f\x7f-\x9f‎‏‪-‮⁦-⁩]")
+# No project file needs a control character in its name; one hides a path from line-based tools. One definition,
+# shared with the code-quality gates (tools/changed_paths.py: C0 and C1 controls, and the bidirectional marks and
+# embeddings that reorder a name on screen).
+CONTROL = changed_paths.CONTROL
 INSN = (r"(?:ldr[bhs]?|ldur[bhs]?|ldp|ldar[bh]?|ldaxr|ldxr|str[bh]?|stur[bh]?|stp|stlr[bh]?|stxr|adrp?|adds?|subs?|"
         r"mov[kzn]?|mvn|bl|blr|br|b(?:\.[a-z]{2})?|cbz|cbnz|tbz|tbnz|cmp|cmn|tst|csel|cset|cinc|fmov|fadd|fsub|"
         r"fmul|fdiv|fcmp|fcvt\w*|scvtf|ucvtf|ands?|orr|eor|lsl|lsr|asr|ubfx|sbfx|ubfiz|bfi|bfxil|sxt[bhw]|uxt[bh]|"
@@ -109,12 +110,7 @@ def changed_since(base: str) -> list[str]:
     return changed_paths.changed(ROOT, f"{base}...HEAD")
 
 
-def shown(path: str) -> str:
-    """`path` for a message: control characters escaped and anything the console cannot encode backslash-escaped,
-    so a hostile name neither breaks the line nor raises."""
-    text = CONTROL.sub(lambda m: f"\\x{ord(m.group()):02x}", path)
-    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
-    return text.encode(encoding, "backslashreplace").decode(encoding)
+shown = changed_paths.shown   # `path` for a message, control characters escaped (tools/changed_paths.py)
 
 
 VERIFIER_CHANGE = re.compile(r"^Verifier-Change:[ \t]*(.*?)[ \t]*$", re.M)

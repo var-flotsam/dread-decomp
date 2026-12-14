@@ -117,7 +117,7 @@ TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "decl_check",
     "struct_check", "name_check", "policy_check", "port_sweep", "one_definition", "lost_matches", "fnlist_check", "ceiling_check",
     "family_read", "rename", "rename_global", "documented_unknowns", "gen_commands", "gen_classes", "doc_sizes",
-    "gen_vtable_classes", "abi_facts", "equiv_audit", "unflippable")}
+    "gen_vtable_classes", "gen_vtable_addresses", "abi_facts", "equiv_audit", "unflippable")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
 GUARDED = ("tools/",)   # every tool and what it imports, tracked or not, must be HEAD's (the guard)
 SOURCES = ("src", "include", "tools", "lib")   # a change here (top-level entries) runs step 9 again
@@ -793,6 +793,10 @@ def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
          summary_gate(r"^data/functions/ agrees with the dump")),
         ("gen_vtable_classes", [py, t("gen_vtable_classes"), "--version", v, "--check"],
          summary_gate(r"^data/vtable_classes\.csv: up to date")),
+        ("gen_vtable_addresses --check-form", [py, t("gen_vtable_addresses"), "--check-form"],
+         summary_gate(r"^data/vtable_addresses\.csv: in form", "FAIL")),
+        ("gen_vtable_addresses", [py, t("gen_vtable_addresses"), "--version", v, "--check"],
+         summary_gate(r"^data/vtable_addresses\.csv: up to date", "FAIL")),
         ("unflippable", [py, t("unflippable"), "--version", v, "--check"], summary_gate(r"^\d+ rows, 0 problems")),
         ("abi_facts", [py, t("abi_facts"), "--version", v, "--check-result-used"],
          summary_gate(r"^\d+ functions, \d+ indirect targets; .* 0 differ from the whole-graph fixed point")),

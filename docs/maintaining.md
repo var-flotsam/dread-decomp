@@ -533,9 +533,9 @@ proved it (below), and a digest of the original's code for the function.
 
 **Two provers** (owner, 2026-12-13: #1233 folded in "as prover 2"). A row's `argument` says which one proved it, and
 every reader runs that one alone: the forms the first prover used (`value`, `bit`, `flags`, `contradiction`, joined
-by `+`, and `callee` when a known callee's result decided it), or `ranges` for the second. The two are independent;
-re-running only the recorded one keeps each reader's work to one proof per row and its answer the one `add` saw. If
-the recorded prover stops proving a row the other
+by `+`, with `loop` when it summed up a loop and `callee` when a known callee's result decided it), or `ranges` for
+the second. The two are independent; re-running only the recorded one keeps each reader's work to one proof per row
+and its answer the one `add` saw. If the recorded prover stops proving a row the other
 proves, `add` it again (a new row, so the verdicts resting on it are judged again).
 
 **The first proof** (`tools/dread/unflippable.py`, whose docstring has the rules and what they assume) follows every path
@@ -546,20 +546,24 @@ come from the instructions themselves: a `mov` of a constant, a register compare
 read back whole from the same address, and a pointer that a completed load or store already used (the emulator
 maps nothing below `pcode_emu.NULL_PAGE`, so the run would have ended there had it been null). It refuses an
 indirect jump, a function that forms an address in its own body, a path that reaches the function's entry or a
-block with no way in undecided, a loop past 32 blocks, and more than 512 path suffixes. Where the paths refuse and
-the function calls an address, it tries once more with what each such callee returns: the second prover's analysis
-of the callee's own code in the original, from its entry with any state, bounds x0 at each of its returns, and the
-union of those holds after the call. A callee with a way out that is not its own return (a tail call, a jump it
-cannot follow, falling off its end) gives nothing, and so does a call through a register. Such a proof's argument
-names `callee` only when a callee's result decided a path (the refusal gives both reasons), and a proof without a
-callee is what it was. The emulator does not run callees: it makes their results up. For a function with a row that
-names `callee`, the made-up x0 of a call to such a callee is drawn from inside what its code can return
-(`equiv_test.callee_bounds`, `pcode_emu.Machine.callee_results`), in the original's runs and the lift's alike, so
-the runs keep to the model the row was proved under; inputs stay free, and every other function's runs are what
-they were. Nothing is
-trusted: every reader proves each row again on the original's code (`equiv_test.unflippable_exemption`), and a row
-whose digest is not that code's, whose proof fails, or whose argument is not the proof's counts for nothing.
-Instructions that
+block with no way in undecided, a loop past 32 blocks, and more than 512 path suffixes. Where the paths refuse, it
+tries again with each extension, each pass adding to the one before it. First each loop is summed up: a path that
+reaches a loop's header from outside it passes the loop as one step that gives everything the loop may write a new
+unknown (and forgets memory if the loop stores, calls or has a barrier), so a fact from before the loop that the loop
+leaves alone still holds after it. A loop that a block the entry does not reach (a landing pad) jumps into is not
+summed up: it may be entered there with any state. Then, where the function calls an address, with loops still summed
+up, what each such callee returns is used too: the second prover's analysis of the callee's own code in the original,
+from its entry with any state, bounds x0 at each of its returns, and the union of those holds after the call. A callee
+with a way out that is not its own return (a tail call, a jump it cannot follow, falling off its end) gives nothing,
+and so does a call through a register. A proof's argument names `loop` only when a path through a loop's summary
+decided it and `callee` only when a callee's result decided a path; a proof an earlier pass gives is what it was, and
+a refusal gives every pass's reason. The emulator does not run callees: it makes their results up. For a function with
+a row that names `callee`, the made-up x0 of a call to such a callee is drawn from inside what its code can return
+(`equiv_test.callee_bounds`, `pcode_emu.Machine.callee_results`), in the original's runs and the lift's alike, so the
+runs keep to the model the row was proved under; inputs stay free, and every other function's runs are what they
+were. Nothing is trusted: every reader proves each row again on the original's code
+(`equiv_test.unflippable_exemption`), and a row whose digest is not that code's, whose proof fails, or whose argument
+is not the proof's counts for nothing. Instructions that
 only the proved outcomes lead to need not run either; an instruction no path from the entry reaches (a landing pad)
 is still required.
 

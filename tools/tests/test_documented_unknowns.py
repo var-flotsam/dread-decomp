@@ -329,7 +329,7 @@ class OverrideChains(unittest.TestCase):
 
 
 ROW = {"class": "ns::CVar", "member": "field_0xa9", "kind": "name", "header": "include/ns/CVar.h",
-       "date": "2026-12-05", "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
+       "date": "2026-12-05", "decided_by": "#960", "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
 
 
 class Rows(unittest.TestCase):
@@ -353,6 +353,20 @@ class Rows(unittest.TestCase):
         self.assertIn("header", du.row_problems([dict(ROW, header="src/x.cpp")])[0])
         self.assertIn("columns", du.row_problems([{k: v for k, v in ROW.items() if k != "evidence"}])[0])
         self.assertIn("listed twice", du.row_problems([ROW, dict(ROW)])[0])
+
+    def test_decided_by_names_the_pull_request_that_added_the_row(self):
+        # Issue #1173: each row says which pull request decided it, the one whose description records the search.
+        for bad in ("", "960", "PR 960", "#", "#0", "#09", "#960 #972", "owner"):
+            got = du.row_problems([dict(ROW, decided_by=bad)])
+            self.assertEqual(len(got), 1, bad)
+            self.assertIn("decided_by", got[0])
+        self.assertIn("columns", du.row_problems([{k: v for k, v in ROW.items() if k != "decided_by"}])[0])
+        self.assertEqual(du.row_problems([dict(ROW, decided_by=" #1215 ")]), [])
+
+    def test_every_committed_row_names_its_pull_request(self):
+        rows = du.read()
+        self.assertTrue(rows)
+        self.assertEqual([p for p in du.row_problems(rows) if "decided_by" in p], [])
 
 
 HEADER = """\
@@ -534,7 +548,7 @@ class QualifiedNames(unittest.TestCase):
     GENERATED = "namespace CCutSceneDef { class CActorDef; }\n"
     HEADER = "include/reflected/CActorDef.h"
     ROW = {"class": "CActorDef", "member": "field_0x68", "kind": "name", "header": HEADER, "date": "2026-12-08",
-           "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
+           "decided_by": "#1134", "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
 
     def ties(self, code: str, table=None, files: dict[str, str] | None = None) -> list[str]:
         table = self.OUTER if table is None else table
