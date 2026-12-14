@@ -55,6 +55,8 @@ class Gate(unittest.TestCase):
             return int(Path(path).stem.split("_")[1])
 
         def compile_mutant(src_, at, mtext, mobj, n, a):
+            if outcomes.get(n) == "stopped":   # a limit stopped its compile (tools/dread/limited.py)
+                raise equiv_test.MutantStopped("exceeded the memory limit (4096 MiB)")
             return None if outcomes.get(n) == "nobuild" else (src_, [])
 
         def read_object(mobj):
@@ -240,6 +242,28 @@ class Gate(unittest.TestCase):
         self.assertIn("only 1", equiv_test.Gate(**small, tried=1, rejected=1).refusal())
         self.assertIn("only 2", equiv_test.Gate(**small, tried=3, rejected=2, unjudged=1).refusal())
         self.assertIn("only 3", equiv_test.Gate(**{**small, "exhausted": False}, tried=3, rejected=3).refusal())
+
+    def test_a_mutant_a_limit_stopped_makes_the_verdict_inconclusive(self):
+        # (#1251's review: were it counted as `no_build`, a small body could keep its exception, and a mutant that
+        # might have survived would be skipped by how loaded the machine is. It closes the gate instead.)
+        small = "int fn_7100000100(int a) {\n    return 2;\n}\n"   # 4 mutants
+        g = self.run_gate({0: "nobuild", 1: "fail", 2: "fail", 3: "fail"}, text=small)
+        self.assertIsNone(g.refusal())   # a real compile error: no evidence, and the small body stands
+        g = self.run_gate({0: "stopped", 1: "fail", 2: "fail", 3: "fail"}, text=small)
+        self.assertEqual((g.no_build, g.tried, g.stopped, g.exhausted),
+                         (0, 0, "mutant 0: exceeded the memory limit (4096 MiB)", False))
+        self.assertFalse(g.small_body())
+        self.assertEqual(g.refusal(), "mutant 0: exceeded the memory limit (4096 MiB), so whether that mutant would "
+                                      "survive is not known")
+        self.assertIn("(stopped: mutant 0: exceeded the memory limit (4096 MiB))", g.summary())
+        # later, after enough mutants were rejected to let a `behaves` stand: refused all the same
+        g = self.run_gate({**{n: "fail" for n in range(7)}, 7: "stopped"})
+        self.assertEqual((g.rejected, g.no_build), (0, 0))   # (the batch it was in is not judged either)
+        self.assertIn("mutant 7: exceeded the memory limit", g.refusal())
+        # (a mutant the gate never builds, past the MUTANTS it judges, is never compiled: nothing to stop)
+        g = self.run_gate({**{n: "fail" for n in range(8)}, 9: "stopped"})
+        self.assertEqual((g.rejected, g.stopped), (8, ""))
+        self.assertIsNone(g.refusal())
 
     def test_the_gate_says_when_it_saw_every_mutant(self):
         g = self.run_gate({n: "fail" for n in range(MADE)}, text="int fn_7100000100(int a) {\n    return 2;\n}\n")

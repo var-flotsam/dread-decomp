@@ -1088,6 +1088,9 @@ class Gate:
     survivor: str | None = None   # the first mutant that passed and nothing told apart
     why_unjudged: list[str] = dataclasses.field(default_factory=list)   # the test's reasons, the first 3 distinct
     exhausted: bool = False   # every mutant made was built (and each one of other code judged) before it stopped
+    # a mutant's compile a limit stopped (compile_mutant(), MutantStopped): its reason. The gate stops there and
+    # refuses: such a mutant is no `no_build`, as it might have built and survived (#1251's review)
+    stopped: str = ""
     # why the function may run code of its own file (own_file_helpers(), fail-closed): a body whose file has any
     # gets no small-body exception (owner, 2026-12-09, R2-17)
     own_helpers: list[str] = dataclasses.field(default_factory=list)
@@ -1097,15 +1100,19 @@ class Gate:
                 f"{self.same_code} same code, {self.no_build} no build, {self.equivalent} equivalent"
                 + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else "")
                 + (f" (its own file has {'; '.join(self.own_helpers[:3])})" if self.own_helpers else "")
-                + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else ""))
+                + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else "")
+                + (f" (stopped: {self.stopped})" if self.stopped else ""))
 
     def refusal(self) -> str | None:
         """Why the gate does not let a `behaves` stand (the verdict is `inconclusive` then), or None. It fails
-        closed: no body, no mutant, a survivor, or fewer than MIN_REJECTED mutants rejected."""
+        closed: no body, no mutant, a mutant's compile stopped by a limit, a survivor, or fewer than MIN_REJECTED
+        mutants rejected."""
         if not self.where:
             return "no body of the function found to mutate (its source or the headers it includes)"
         if not self.made:
             return f"no mutant can be made of its body ({self.where})"
+        if self.stopped:
+            return f"{self.stopped}, so whether that mutant would survive is not known"
         if self.survivor:
             return f"{self.survivor}: the inputs cannot tell such a change apart"
         if self.rejected < MIN_REJECTED and not self.small_body():
@@ -1122,7 +1129,7 @@ class Gate:
         class with a member function, lambda or unrecognised file-scope form; owner, 2026-12-09, the second
         review's R2-17: such code holds logic the gate does not mutate, so the full requirement stands)."""
         return self.exhausted and self.tried < MIN_REJECTED and self.rejected == self.tried \
-            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers
+            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers and not self.stopped
 
 
 _PP_LINE = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", re.M)   # a preprocessor line, with its continuations
@@ -1403,17 +1410,24 @@ def compile_run(cmd: list[str], **kw) -> tuple[subprocess.CompletedProcess | Non
     None), or (None, the reason) when a limit stopped it. Under both limits the result is subprocess.run's
     (capture_output=True), so a compile that finishes in time and in memory is judged exactly as before; one that
     a limit stops is a text that does not build, which only takes evidence away: a source that does not build is
-    not judged, a mutant that does not build is skipped (and counted as such), and a program same_program() cannot
-    build is no sameness. The limits are the defaults, not options: they are part of what a verdict was made under."""
+    not judged, a program same_program() cannot build is no sameness, and a mutant a limit stops closes the mutation
+    gate (compile_mutant(), MutantStopped): it is not a mutant that does not build, as how loaded the machine is
+    must not decide whether a mutant that might survive is skipped. The limits are the defaults, not options: they
+    are part of what a verdict was made under."""
     from dread import limited
     return limited.run_or_reason(cmd, limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY, **kw)
+
+
+class MutantStopped(Exception):
+    """A mutant's compile a limit stopped (compile_mutant()); args[0] is the reason (tools/dread/limited.py's)."""
 
 
 def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) -> tuple[Path, list[str]] | None:
     """Write mutant `n` of the file `at` (the source `src` itself, or a header it includes) and compile it into
     `mobj`: (the source compiled, the extra flags) on success, None when it does not compile. A header's mutant
     is written under include-relative path in a directory of its own put first on the quote-include path; a
-    libc++ header's, on the -I path (searched before the -isystem one that holds libc++)."""
+    libc++ header's, on the -I path (searched before the -isystem one that holds libc++). A compile a limit stops
+    raises MutantStopped: it did not show that the mutant does not build."""
     import buildcfg
     work = WORK / "mutants"
     if at == src:
@@ -1426,8 +1440,10 @@ def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) 
         mh.parent.mkdir(parents=True, exist_ok=True)
         mh.write_text(mtext, encoding="utf-8")
         msrc, extra = src, ["-I" if system else "-iquote", str(inc), "-iquote", str(src.parent)]
-    r, _ = compile_run(buildcfg.cxx_command(msrc, mobj, extra), text=True)
-    return (msrc, extra) if r is not None and r.returncode == 0 else None
+    r, why = compile_run(buildcfg.cxx_command(msrc, mobj, extra), text=True)
+    if why:
+        raise MutantStopped(why)
+    return (msrc, extra) if r.returncode == 0 else None
 
 
 MUTANT_BATCH = 8   # mutants built (to other code) before their new instruction words get P-code in one go
@@ -1475,7 +1491,8 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
     is skipped. Each other is judged with the function's own `budget`, until MUTANTS have been judged (rejected,
     or passed) or MUTANT_TRIES tried: a `fail` rejects it; a pass that a targeted search (kill()) tells apart
     rejects it too; a pass the compiler shows to be the function itself (same_program()) is set aside; any other
-    pass is the survivor and ends the gate; an `inconclusive` is unjudged and counts for nothing. Gate.refusal()
+    pass is the survivor and ends the gate; an `inconclusive` is unjudged and counts for nothing; a mutant whose
+    compile a limit stops (MutantStopped) ends the gate, which then refuses (Gate.stopped). Gate.refusal()
     says whether a `behaves` stands. An input that tells a mutant apart joins EXTRA[a]: the function and every
     later mutant are judged on it too, so the caller judges the function again when EXTRA[a] grew."""
     import asmdiff
@@ -1495,7 +1512,11 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
         out, n = [], start
         while n < len(texts) and len(out) < MUTANT_BATCH:
             mobj = WORK / "mutants" / f"{a:x}_{n}.o"
-            built = compile_mutant(src, at, texts[n], mobj, n, a)
+            try:
+                built = compile_mutant(src, at, texts[n], mobj, n, a)
+            except MutantStopped as e:   # not a mutant that does not build: the gate stops and refuses
+                gate.stopped = f"mutant {n}: {e.args[0]}"
+                return [], n
             mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol] if built else []
             if not mine:
                 gate.no_build += 1
@@ -1509,7 +1530,7 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
     queue, nxt = [], 0
     with gate_judging(oracle):
         while True:
-            if gate.survivor or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
+            if gate.survivor or gate.stopped or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
                 break
             if not queue:
                 if nxt >= len(texts):
@@ -1549,7 +1570,7 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
                 gate.equivalent += 1
                 continue
             gate.survivor = f"mutant {n} passes too ({short(diff, 60)}), also after a targeted search"
-    gate.exhausted = nxt >= len(texts) and not queue
+    gate.exhausted = nxt >= len(texts) and not queue and not gate.stopped
     return gate
 
 

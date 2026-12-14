@@ -58,7 +58,10 @@ Two time limits (#1174, T6; owner, 2026-12-10: "consider cutting COMPILE_TIMEOUT
   --model-output). The slowest of those 2,444 candidate compiles took 1.52 s, so 10 s is more than six times it,
   and a model's text that takes longer is no text worth grading: a template or constexpr fan-out is the case the
   limit is for. A first-draft candidate is compiled under it before tools/drafts.py ever sees it, so drafts.py
-  keeps the longer limit.
+  keeps the longer limit. The limit is a trade-off, not a bound: a model's text is compiled inside its whole unit
+  (the file with the answer put in), so a candidate in one of the large units on a loaded machine can pass 10 s
+  without being a runaway, and is then reported as not built (the reason says so); the value stays at 10 s, as the
+  measured candidates are far below it and a lost candidate costs a retry, not a verdict (#1251's review).
 - COMPILE_TIMEOUT, 60 s, for every other compile: a source of src/, a draft, a header or a variant the permuter
   made of a person's text, and every compile of the proof tool. The six largest generated sources take up to 2.6 s
   alone, and a machine that runs eight compiles at once and a batch beside them can make that several times longer;

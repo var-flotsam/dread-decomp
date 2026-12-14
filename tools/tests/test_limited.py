@@ -299,9 +299,10 @@ class Limited(unittest.TestCase):
 
 class ProofTool(unittest.TestCase):
     """tools/equiv_test.py's compiles (#1174, T6): each goes through limited.run with the defaults for a person's
-    text, a compile under the limits is subprocess.run's result, and one a limit stopped is a text that does not
-    build, which only takes evidence away: the source is not judged (its reason recorded), the mutant is skipped,
-    same_program() finds no sameness and ir_text() no IR."""
+    text, a compile under the limits is subprocess.run's result, and one a limit stopped only takes evidence away:
+    the source is not judged (its reason recorded), same_program() finds no sameness and ir_text() no IR. A mutant's
+    stopped compile raises MutantStopped, which closes the mutation gate (test_equiv_mutation_gate.py): a mutant
+    that might survive must not be skipped because the machine was loaded."""
 
     def setUp(self):
         import buildcfg
@@ -335,7 +336,7 @@ class ProofTool(unittest.TestCase):
         self.assertEqual((got.returncode, got.stdout, got.stderr, why), (plain.returncode, plain.stdout, plain.stderr,
                                                                          None))
 
-    def test_a_stopped_compile_is_a_text_that_does_not_build(self):
+    def test_a_stopped_compile_only_takes_evidence_away(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             src = tmp / "a.cpp"
@@ -348,8 +349,9 @@ class ProofTool(unittest.TestCase):
                     with self.subTest(reason=reason), self.stopped(err):
                         self.assertEqual(self.et.compile_all([src]),
                                          [(src, tmp / "work" / "a.o", reason)])   # not judged; why, in the detail
-                        self.assertIsNone(self.et.compile_mutant(src, src, "int f() { return 2; }\n",
-                                                                 tmp / "m.o", 0, 0x7100000100))   # skipped
+                        with self.assertRaises(self.et.MutantStopped) as stop:   # closes the mutation gate
+                            self.et.compile_mutant(src, src, "int f() { return 2; }\n", tmp / "m.o", 0, 0x7100000100)
+                        self.assertEqual(stop.exception.args, (reason,))
                         self.assertIsNone(self.et.same_program(src, src, "_Z1fv"))   # no sameness
                         self.assertIsNone(self.et.ir_text(src))
         self.assertTrue(self.seen)
