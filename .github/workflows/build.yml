@@ -19,10 +19,11 @@
 #    build-check --base`, the project compiler, syntax only). A report, never a failure.
 #
 # A pull request that changes only documentation (every changed path under docs/, CLAUDE.md, or a .md
-# under port/; issue #1173: any other document, such as one under tools/ or .claude/, may be read by the
-# tool tests, so a change there runs them) skips the compile job and the Windows tool tests; a required
-# check counts the skipped job as passing. The `docs-only` job decides, and if it fails the compile job runs. Pushes to main and manual runs
-# always compile.
+# under port/) skips the compile job; a required check counts the skipped job as passing. The tool tests run on a
+# pull request only when it changes a path they read (TOOL_TEST_PATHS below; documents under docs/ and CLAUDE.md
+# among them, so a documents-only pull request runs the Windows tests: issue #1173); the compile job then reports
+# a no-op step in their place. The `docs-only` job decides both, and if it fails everything runs. Pushes to main,
+# the nightly run and manual runs always compile and test.
 #
 # Downloads are open-source releases only (LLVM, libc++ headers), hash-pinned and cached. Nothing
 # from orig/ or build/ is read or uploaded. Read-only token; no secrets.
@@ -36,13 +37,26 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Nightly: every gate and the tool tests (the CI cuts, 2026-12-14).
+  schedule:
+    - cron: "37 1 * * *"
 
 permissions:
   contents: read
 
+env:
+  # Changed paths that run the tool tests on a pull request (2026-12-14, the CI cuts): tools/ and its tests, the
+  # workflows and the kit's documents the tests read (.github/, .claude/), the documents and data they read from the
+  # tree (docs/, the top-level documents, data/ but the files a matching pull request writes), lib/ and the
+  # submodule settings. A matching pull request (src/, include/, data/functions/ and the derived data) does not run
+  # them; a push to main and the nightly run always do, so a test that reads src/ and breaks is caught there. One
+  # line, as in check-local.yml.
+  TOOL_TEST_PATHS: >-
+    ^tools/|^\.github/|^\.claude/|^docs/|^(CLAUDE|CONTRIBUTING|README)\.md$|^lib/|^\.git(modules|attributes)$|^data/(?!functions/|(inline_statics|reloc_ceiling|equivalence|verdict_runs)\.csv$)
+
 # A newer run of the same ref cancels the running one.
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -52,6 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       docs_only: ${{ steps.diff.outputs.docs_only }}
+      tools: ${{ steps.diff.outputs.tools }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
@@ -82,6 +97,18 @@ jobs:
             echo "(no changed files listed: compiling anyway)"
             echo "docs_only=false" >> "$GITHUB_OUTPUT"
           fi
+          # The tool tests' inputs (TOOL_TEST_PATHS above): exit 0, run them; 1, a no-op pass; 2 fails the step, and
+          # then they run. An empty list (a failure to list) runs them too.
+          echo "the ones the tool tests read:"
+          rc=0
+          python3 tools/changed_paths.py match --list "$RUNNER_TEMP/changed.txt" "$TOOL_TEST_PATHS" || rc=$?
+          if [ "$rc" -gt 1 ]; then echo "tools/changed_paths.py failed ($rc)"; exit 1; fi
+          if [ "$rc" = 0 ] || [ "$count" = 0 ]; then
+            echo "tools=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "(none: the tool tests are not run on this pull request; a push to main and the nightly run run them)"
+            echo "tools=false" >> "$GITHUB_OUTPUT"
+          fi
 
   compile:
     name: compile
@@ -111,7 +138,13 @@ jobs:
           python tools/fetch_toolchains.py 9.0.1
           python tools/fetch_sources.py libcxx-9.0.1.src
           git diff --exit-code -- data/toolchains.json data/sources.json   # pins must already match
+      # On a pull request only when it changes a path the tests read (TOOL_TEST_PATHS; the `docs-only` job decides,
+      # and when that job did not succeed they run); always on a push, the nightly run and a manual run.
+      - name: Tool tests not run (no path they read changed)
+        if: needs.docs-only.result == 'success' && needs.docs-only.outputs.tools != 'true'
+        run: echo "tool tests skipped on this pull request (no TOOL_TEST_PATHS file changed); main and nightly run them"
       - name: Tool tests (tools/tests, with the project compiler)
+        if: needs.docs-only.result != 'success' || needs.docs-only.outputs.tools == 'true'
         # (all three slices of the operand-roles sweep on a push to main or a manual run, about 30 s more; a pull
         # request checks slice 1: tools/tests/test_roles_sweep.py)
         env:
@@ -218,11 +251,14 @@ jobs:
 
   # The tools are written and mostly run on Windows, and the job above tests them on Linux only. This runs
   # the same tests on Windows without the project compiler: the tests that need it skip here (they run above).
+  # Not a required check, so it is skipped as a whole on a pull request that changes no TOOL_TEST_PATHS file; it
+  # runs on a documents-only pull request that changes one (the tests read docs/ and CLAUDE.md; issue #1173), where
+  # the compile job is skipped.
   tool-tests-windows:
     name: tool tests (Windows)
     needs: docs-only
     if: >-
-      !cancelled() && (needs.docs-only.result != 'success' || needs.docs-only.outputs.docs_only != 'true')
+      !cancelled() && (needs.docs-only.result != 'success' || needs.docs-only.outputs.tools == 'true')
     runs-on: windows-latest
     timeout-minutes: 15
     steps:

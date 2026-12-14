@@ -129,6 +129,16 @@ class Triggers(unittest.TestCase):
         self.assertIsNone(pull_request_types("on:\n  pull_request:\n  push:\n    branches: [main]\n"))
         self.assertEqual(cancel_in_progress(src), "${{ x }}")
 
+    def test_the_tool_tests_follow_their_paths_and_run_when_the_decision_failed(self):
+        src = text("build.yml")
+        run = "needs.docs-only.result != 'success' || needs.docs-only.outputs.tools == 'true'"
+        self.assertEqual(src.count(run), 2, "the Linux step and the Windows job")   # a failed `docs-only` runs them
+        # the required compile job still reports: the Linux tests are a step, never the job's own condition
+        lines = src.splitlines()
+        at = next(i for i, ln in enumerate(lines) if ln.strip() == "compile:")
+        cond = next(ln for ln in lines[at:] if ln.strip().startswith("if:"))
+        self.assertNotIn("tools", " ".join(lines[lines.index(cond, at):lines.index(cond, at) + 3]))
+
     def test_a_newer_compile_cancels_the_running_one(self):
         self.assertEqual(cancel_in_progress(text("build.yml")), "true")
 
@@ -353,11 +363,22 @@ class PushFilter(unittest.TestCase):
                 git("commit", "-qm", "c")
                 return git("rev-parse", "HEAD")
 
+            tool_paths = decomp_paths(text("build.yml"), "TOOL_TEST_PATHS")
+
+            def step(base: str, head: str, **env) -> tuple[int, dict]:
+                return self.run_step(script, repo, check=False, BASE=base, HEAD=head, TOOL_TEST_PATHS=tool_paths,
+                                     **env)
+
             def docs_only(base: str, head: str, **env) -> tuple[int, str | None]:
-                rc, got = self.run_step(script, repo, check=False, BASE=base, HEAD=head, **env)
+                rc, got = step(base, head, **env)
                 return rc, got.get("docs_only")
+
+            def tools(base: str, head: str) -> str | None:
+                return step(base, head)[1].get("tools")
             docs = commit({"docs/b.md": "b\n", "docs/Ünk.md": "u\n"})
             self.assertEqual(docs_only(first, docs), (0, "true"))
+            # the tool tests read docs/: a documents-only pull request runs them (the Windows job; issue #1173)
+            self.assertEqual(tools(first, docs), "true")
             # only docs/, CLAUDE.md and port/'s .md files are documentation: the tool tests read documents
             # elsewhere, under tools/ and .claude/ among them (issue #1173)
             tool_doc = commit({"tools/batch/README.md": "t\n", "docs/c.md": "c\n"})
@@ -372,6 +393,18 @@ class PushFilter(unittest.TestCase):
             self.assertEqual(docs_only(nested, source), (0, "false"))
             self.assertEqual(docs_only(first, source), (0, "false"))
             self.assertEqual(docs_only(source, source), (0, "false"))   # nothing listed: compile anyway
+            self.assertEqual(tools(source, source), "true")             # and test
+            # a matching pull request (sources and the data it derives) does not run the tool tests (the CI cuts)
+            self.assertEqual(tools(nested, source), "false")
+            matching = commit({"include/game/A.h": "int a;\n", "data/functions/main_00.csv": "x\n",
+                               "data/equivalence.csv": "e\n", "data/inline_statics.csv": "i\n",
+                               "data/reloc_ceiling.csv": "r\n", "data/verdict_runs.csv": "v\n"})
+            self.assertEqual(tools(source, matching), "false")
+            for path in ("tools/x.py", ".github/workflows/x.yml", ".claude/agents/w.md", "data/names.csv",
+                         "lib/sub2/x.h", "CONTRIBUTING.md"):
+                with self.subTest(path=path):
+                    before = git("rev-parse", "HEAD")
+                    self.assertEqual(tools(before, commit({path: path + "\n"})), "true")
             # a submodule bump `ignore = all` hides from git diff
             git("config", "-f", ".gitmodules", "submodule.lib/sub.path", "lib/sub")
             git("config", "-f", ".gitmodules", "submodule.lib/sub.url", "./sub")
