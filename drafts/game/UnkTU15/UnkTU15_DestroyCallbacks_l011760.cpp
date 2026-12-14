@@ -1,4 +1,4 @@
-// UnkTU15: destroys a global array of two std::function callbacks, last first (static destructor).
+// UnkTU15: static destructor, destroys a global array of two std::function callbacks, last first.
 // Names and layouts are placeholders.
 #include <functional>
 

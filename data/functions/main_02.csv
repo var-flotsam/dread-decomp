@@ -3675,7 +3675,7 @@ address,size,name,name_source,subsystem,status
 0x71002a71dc,100,fn_71002a71dc,unknown,ai/navmesh?,O
 0x71002a7240,84,fn_71002a7240,unknown,ai/navmesh?,O
 0x71002a7294,4,operator.delete,symbol,ai/navmesh?,O
-0x71002a7298,168,fn_71002a7298,unknown,ai/navmesh?,U
+0x71002a7298,168,fn_71002a7298,unknown,ai/navmesh?,m
 0x71002a7340,84,fn_71002a7340,unknown,ai/navmesh?,O
 0x71002a7394,84,fn_71002a7394,unknown,ai/navmesh?,O
 0x71002a73e8,84,fn_71002a73e8,unknown,ai/navmesh?,O

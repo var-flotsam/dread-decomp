@@ -5230,7 +5230,7 @@ address,size,name,name_source,subsystem,status
 0x71008fb79c,244,CLavaPoolComponent::refl_GetClass,reflection,game/components,O
 0x71008fb890,372,CLavaPoolComponent::refl_AddFields,reflection,game/components,O
 0x71008fba04,352,CLavaPoolComponent::refl_InitClass,reflection,game/components,O
-0x71008fbb64,256,fn_71008fbb64,unknown,game/components?,U
+0x71008fbb64,256,fn_71008fbb64,unknown,game/components?,O
 0x71008fbc64,184,fn_71008fbc64,unknown,game/components?,O
 0x71008fbd1c,36,fn_71008fbd1c,unknown,game/components?,O
 0x71008fbd40,56,fn_71008fbd40,unknown,game/components?,O

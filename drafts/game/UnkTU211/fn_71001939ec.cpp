@@ -1,9 +1,9 @@
 // UnkTU211: writes one entry of an output table with a value blended between three keyed values by the
 // progress of a timed object. Names and layouts are placeholders.
+#include "game/UnkTU208.h"
 #include "types.h"
 
 struct UnkTimed_ovb0167;
-f32 fn_710016cdd0(UnkTimed_ovb0167* self, u32 index);
 
 struct UnkBlendTarget {
     u8 pad_0x0[8];

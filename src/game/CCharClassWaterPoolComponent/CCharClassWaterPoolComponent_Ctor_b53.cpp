@@ -4,11 +4,11 @@
 // members, then the object's own slot 3 (vf_0x18). Names and layout are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
 #include "types.h"
 
 struct UnkWaterPoolComponent_b53;
-void fn_71009000bc(UnkWaterPoolComponent_b53* self);
 void fn_710090b950(char* self);
 
 struct UnkWaterPoolComponent_b53 {

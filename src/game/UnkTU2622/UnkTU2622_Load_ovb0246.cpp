@@ -5,14 +5,13 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkTU2621.h"
+#include "game/UnkTU2622.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
 using base::global::CRntString;
-
-struct UnkEntry_b0235;
-void fn_7100fc6fc0(UnkEntry_b0235* self, const UnkEntry_b0235* other);
 
 struct UnkRequestListNode_b0246 {
     void* value;
@@ -60,8 +59,6 @@ struct alignas(8) UnkEntryRaw_b0246 {
     }
     inline ~UnkEntryRaw_b0246() { reinterpret_cast<UnkLoadEntry_b0246*>(this)->~UnkLoadEntry_b0246(); }
 };
-
-void fn_7100fc7d94(base::global::CRntVector<UnkEntryRaw_b0246>* self, u32 capacity);
 
 struct UnkScenarioLoadEntry;
 struct UnkString_7100fc4b34;

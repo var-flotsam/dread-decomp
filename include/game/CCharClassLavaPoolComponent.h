@@ -12,3 +12,4 @@ UnkMagmaList_b50* fn_71008fbdb4();
 extern UnkProperty g_unk_7172733338;
 extern UnkPropertyEx<> g_unk_7172733360;
 UnkWaterPoolPlatform_b0086* fn_71008fbfc0(void* source);
+extern void* g_unk_7101a80778[];

@@ -30,6 +30,11 @@ struct UnkMagmaRainUpdate_l3ea960 {
 };
 static_assert(__builtin_offsetof(UnkMagmaRainUpdate_l3ea960, timer) == 0x5c, "layout");
 
+static inline CVector3D Pos(const UnkActor& a) {
+    CVector3D p = {a.field_0x44, a.field_0x54, a.field_0x64};
+    return p;
+}
+
 void fn_71003ea960(UnkMagmaRainUpdate_l3ea960* self, f32 dt) {
     if (self->owner == nullptr)
         return;
@@ -40,8 +45,7 @@ void fn_71003ea960(UnkMagmaRainUpdate_l3ea960* self, f32 dt) {
     const base::math::Matrix44& m =
         fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     UnkActor* owner = self->owner;
-    CVector3D d = CVector3D{target->field_0x44, target->field_0x54, target->field_0x64} -
-                  CVector3D{owner->field_0x44, owner->field_0x54, owner->field_0x64};
+    CVector3D d = Pos(*target) - Pos(*owner);
     CVector3D forward = {m.m[2], m.m[6], m.m[10]};
 
     bool stop;
@@ -65,8 +69,15 @@ void fn_71003ea960(UnkMagmaRainUpdate_l3ea960* self, f32 dt) {
     }
 
     // The attack ends only where the owner's character class lets the attack track be aborted.
-    if (owner != nullptr && owner->field_0x220 != nullptr && stop)
-        stop = fn_710117b348(static_cast<UnkAnimationComponent*>(owner->field_0x220), fn_7100c0ccc8());
-    if (stop)
+    if (owner != nullptr) {
+        UnkAnimationComponent* track = static_cast<UnkAnimationComponent*>(owner->field_0x220);
+        if ((track == nullptr) | !stop) {
+            if (stop)
+                CBigkranXMagmaRainAttack_SetState(reinterpret_cast<UnkMagmaRain_b59*>(self), 3);
+        } else if (fn_710117b348(track, fn_7100c0ccc8())) {
+            CBigkranXMagmaRainAttack_SetState(reinterpret_cast<UnkMagmaRain_b59*>(self), 3);
+        }
+    } else if (stop) {
         CBigkranXMagmaRainAttack_SetState(reinterpret_cast<UnkMagmaRain_b59*>(self), 3);
+    }
 }

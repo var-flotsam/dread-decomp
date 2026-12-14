@@ -5,3 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern u8 g_unk_71729f0020[] __attribute__((visibility("hidden")));
+
+// Copy-constructs a scenario load request's entry in place from another.
+struct UnkEntry_b0235;
+void fn_7100fc6fc0(UnkEntry_b0235* self, const UnkEntry_b0235* other);
