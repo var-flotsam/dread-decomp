@@ -11,11 +11,11 @@ of the file compiles to the code it had, and the text gained no steering form. T
   clean  functions that already match (O) whose text has a steering form tools/fakematch.py reports (an offset
          cast, `volatile`, an empty block, an empty asm barrier). A candidate is kept when the function still
          matches and fakematch reports no such form in it any more.
-  near   drafts of drafts/INDEX.csv that differ from the original in registers or instruction order only (or,
+  near   drafts (rows in drafts/index/) that differ from the original in registers or instruction order only (or,
          with --min-similarity, any draft at least that close). A candidate is kept on a byte match; `apply`
          writes it over the draft, and tools/drafts.py promote moves it to src/.
 
-  first-draft  functions nobody has attempted (status U, no row in drafts/INDEX.csv), smallest first: written
+  first-draft  functions nobody has attempted (status U, no row in drafts/index/), smallest first: written
          from nothing. A match goes into src/<the unit's folder>/ (at the end of the file tools/tu_map.py names
          for the unit when it exists, else in a file of that name, or fn_<address>.cpp beside it), a compiling
          non-match into drafts/ through tools/drafts.py add (the best of the function's candidates), and a
@@ -1043,7 +1043,7 @@ def clean_candidates(run: str, jobs: int, max_size: int, skip: set[int]) -> list
 
 
 def near_candidates(min_similarity: float | None, max_size: int, skip: set[int]) -> list[dict]:
-    """Drafts close to the original, fewest differing instructions first (grades as drafts/INDEX.csv has them;
+    """Drafts close to the original, fewest differing instructions first (grades as their rows have them;
     each is compiled again when its request is built)."""
     import drafts
     out = []
@@ -1969,7 +1969,7 @@ class WriteLedger:
         path = (e or {}).get("path") or b["path"]
         if b["kept"] == "match":
             holds = (ROOT / path).is_file() and definition_span(read(path), m["name"]) is not None
-        else:   # a draft is written when its file exists and drafts/INDEX.csv has its row
+        else:   # a draft is written when its file exists and it has its row (drafts/index/)
             import drafts
             holds = (ROOT / path).is_file() and any(int(r["address"], 16) == int(m["address"], 16)
                                                     for r in drafts.read_index())

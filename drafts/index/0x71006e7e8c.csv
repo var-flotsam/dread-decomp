@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006e7e8c,512,drafts/game/UnkTU1102/fn_71006e7e8c.cpp,operations,76.6,30,lean-sib2,id-list remove (player +0x2b0; count +0x848; ids +0x84c): original guards the find on the byte size and keeps

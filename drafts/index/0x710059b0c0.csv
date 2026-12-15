@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710059b0c0,612,drafts/game/CGooplotAIComponent/fn_710059b0c0.cpp,operations,3.9,147,lean-oc2,original keeps the constant 2 in x23 across fn_71010c7e6c (extra callee-saved register shifts the whole diff);

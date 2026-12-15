@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003ca6e4,452,drafts/game/CAutsharpAIComponent/CAutsharpAIComponent_Rotate_l3ca6e4.cpp,operations,71.7,32,lean-h,stack slot assignment of the bone matrix vs product temp (sp vs x29-0x70) plus fp register choice; draft is at

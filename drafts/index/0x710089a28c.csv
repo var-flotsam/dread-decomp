@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710089a28c,884,drafts/game/CCharClassSteamJetComponent/fn_710089a28c.cpp,calls,17.6,174,lean-sib3,original loads handle->ptr+0x10 twice (check; then use); ours CSEs it to one load; shifting the rest; opcodes

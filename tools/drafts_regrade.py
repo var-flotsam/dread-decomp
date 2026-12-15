@@ -13,12 +13,14 @@ draft's landing raising another function's unchecked references, say) is not see
 prints the hold its index row recorded. With --all every other draft is graded again first (tools/drafts.py's
 grade, nothing written to the index) and the ones that match now are judged too, as `newly`.
 
-Nothing under drafts/ or src/ is changed; the report goes to --json (default build/drafts/regrade.json). The
-promotion stays the coordinator's: tools/drafts.py promote FILE ... --write, then tools/check.py --update. A
-nightly run on the heavy runner after the nightly check keeps the list current.
+Nothing under drafts/ or src/ is changed; the report goes to --json (default build/drafts/regrade.json), and with
+--summary FILE also as Markdown (the drafts that would land, then how many are held by which judge). The promotion
+stays the coordinator's: tools/drafts.py promote FILE ... --write, then tools/check.py --update. The nightly report
+(.github/workflows/nightly.yml, job `regrade`) runs it with --all on the heavy runner and writes the summary to its
+run's page.
 
 Usage:
-  python tools/drafts_regrade.py --version 2.1.0 [--all] [--jobs N] [--json OUT]
+  python tools/drafts_regrade.py --version 2.1.0 [--all] [--jobs N] [--json OUT] [--summary FILE.md]
 """
 
 from __future__ import annotations
@@ -99,12 +101,35 @@ def regrade_all(version: str, rows: list[dict], jobs: int) -> list[dict]:
     return [r for r, g in zip(others, graded) if g["difference"] in BYTES_MATCH]
 
 
+def summary(report: list[dict], version: str, all_: bool, held: int, newly: int) -> str:
+    """The report as Markdown: the drafts that would land (with the promote command), then the held count by judge."""
+    lands = [e for e in report if e["verdict"] == "lands"]
+    out = ["## Drafts that would land now (tools/drafts_regrade.py" + (" --all" if all_ else "") + ")", "",
+           f"{held} held byte matches" + (f" and {newly} drafts that match now" if all_ else "")
+           + f": **{len(lands)} would land** ({sum(e['size'] for e in lands)} B), {len(report) - len(lands)} held "
+           f"({sum(e['judge'] == 'trymatch' for e in report)} by trymatch, "
+           f"{sum(e['judge'] == 'promote' for e in report)} by promote). Nothing was promoted.", ""]
+    if lands:
+        out += ["| address | size | file | graded | its row's hold |", "|---|---|---|---|---|"]
+        for e in lands:
+            held_by = e["note"].split("held:", 1)[1].strip() if "held:" in e["note"] else ""
+            cell = held_by.replace("|", "/")[:160]
+            out.append(f"| {e['address']} | {e['size']} B | `{e['file']}` | {e['graded']} | {cell} |")
+        out += ["", "To land them (the coordinator's step):", "", "```",
+                f"python tools/drafts.py --version {version} promote "
+                + " ".join(sorted({e['file'] for e in lands})) + " --write",
+                f"python tools/check.py --version {version} --update", "```"]
+    return "\n".join(out) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
     ap.add_argument("--all", action="store_true", help="grade every other draft again first and judge the new matches")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--json", type=Path, default=ROOT / "build" / "drafts" / "regrade.json")
+    ap.add_argument("--summary", type=Path, metavar="FILE",
+                    help="append the report as Markdown (the nightly report: $GITHUB_STEP_SUMMARY)")
     a = ap.parse_args()
     rows = drafts.read_index()
     held = [r for r in rows if r["difference"] in BYTES_MATCH]
@@ -146,6 +171,9 @@ def main() -> int:
               + " ".join(sorted({e['file'] for e in lands})) + " --write; then tools/check.py --update")
     a.json.parent.mkdir(parents=True, exist_ok=True)
     a.json.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    if a.summary:
+        with a.summary.open("a", encoding="utf-8") as fh:
+            fh.write(summary(report, a.version, a.all, len(held), len(newly)))
     return 0
 
 

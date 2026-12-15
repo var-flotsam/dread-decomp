@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100fadb10,1576,drafts/game/UnkTU2612/UnkTU2612_FromList_lfadb10.cpp,control flow,10.7,330,lean-band4k-20261214,control flow: ours has 2 fewer branches and 88 fewer bytes; pool register choice (x0 vs x8) and the copy loop

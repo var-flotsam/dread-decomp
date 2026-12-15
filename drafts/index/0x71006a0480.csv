@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006a0480,172,drafts/game/CScourgeAIComponent/CScourgeAIComponent_IsOutlineClear_l6a0480.cpp,control flow,39.5,23,lean-e,original keeps an unthreaded join after the null +0x608 check (x0=0; w20=0; cbnz x0); ours threads it straight

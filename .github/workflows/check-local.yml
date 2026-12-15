@@ -694,6 +694,22 @@ jobs:
           & $py tools/daily.py --ref HEAD --days 1 --now | Tee-Object -Variable out
           $out | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
 
+  # The witness of a skipped check (review of #1277): a hosted job that runs exactly when the check above is skipped
+  # by its own rule (the variable set, this repository's code, and `changes` found no input of the matching build
+  # changed, or a check with these inputs already passed). A check skipped for any other reason (the variable unset,
+  # a fork's pull request, a cancelled run) leaves it skipped too, so the coordinator's merge (tools/merge_ready.py,
+  # "Skips") does not count that skip. tools/tests/test_workflow_triggers.py keeps its condition the check's opposite.
+  check-skipped:
+    name: check not needed
+    needs: changes
+    if: >-
+      !cancelled() && vars.SELF_HOSTED_CHECK == 'true' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
+      (needs.changes.result == 'success' && needs.changes.outputs.decomp != 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "the check is skipped by its own rule (the changes job's log says why)"
+
   # Committed `proved`, `tested` and `behaves` verdicts judged again (tools/equiv_audit.py run; the rule is in the
   # header), after the check (whatever its result: the two test different things). Nightly, when the repository
   # variable SELF_HOSTED_EQUIV_NIGHTLY is 'true': tonight's seventh of the claims (--rotate 7). By hand, with the

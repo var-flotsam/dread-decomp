@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710097e088,436,drafts/game/UnkTU1449/UnkTU1449_MagnetGrab_l97e088.cpp,operations,93.6,7,lean-h,state lookup loop: original tests count<<3 (lsl+cbz x) and counts bytes down; ours cbz w8 and a negated counte

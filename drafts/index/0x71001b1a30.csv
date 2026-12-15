@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001b1a30,340,drafts/game/msapi/res/CRenderRes/fn_71001b1a30.cpp,operations,83.9,12,fd-r3b,first draft: First write: looks the pair up (fn_710001a39c); counts a read of the key's path; and when that path is not the empty id

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100eeeda4,1184,drafts/game/UnkTU2577/UnkTU2577_Enable_leeeda4.cpp,operations,20.9,234,lean-t,one extra instruction (297 vs 296) and swapped self/&records registers (x20/x21); opcodes 98.8% in order

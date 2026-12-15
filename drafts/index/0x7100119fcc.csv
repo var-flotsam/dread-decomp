@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100119fcc,392,drafts/game/UnkTU108/UnkTU108_ShiftPoints_l119fcc.cpp,calls,6.1,67,lean-ready-20261214,original unswitches the loop on the mapper callable (4 calls; duplicated loop); ours 3 calls; offset loaded as

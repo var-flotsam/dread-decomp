@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710062ca10,644,drafts/game/CObsydomithonAIComponent/fn_710062ca10.cpp,operations,12.7,140,lean-r2kg,frame 0x60 vs 0x70 (emit temporaries share the bounds slot in ours); handle kept as a pointer in a register; s

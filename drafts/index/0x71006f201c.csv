@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006f201c,752,drafts/game/CYamplotXAIComponent/fn_71006f201c.cpp,registers or order,87.2,24,lean-r2kh,scheduling of the probe segment math against the query hit zeroing (registers KIND)

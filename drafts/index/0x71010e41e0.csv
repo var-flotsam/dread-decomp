@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010e41e0,1260,drafts/game/CCameraComponent/fn_71010e41e0.cpp,calls,36.8,196,lean-r2kf,call to fn_71010ee048 not emitted as a tail call (bl + shared epilogue); everything after shifts; flags at +0x

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003c5168,836,drafts/game/CAutoolAIComponent/fn_71003c5168.cpp,operations,32.5,141,lean-sib4,state kind tests: original loads kind twice (1 then 2; no switch); ours folds to one load and tests 2 before 1

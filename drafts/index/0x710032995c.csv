@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710032995c,1560,drafts/game/CAbilityShinespark/fn_710032995c.cpp,control flow,13.6,336,sib-cloud-1,opcodes 99.4% same order but state 4/5 test merged (and/ccmp) where original keeps cmp 5 / cmp 4 separate; shi

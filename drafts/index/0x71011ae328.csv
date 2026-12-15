@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011ae328,552,drafts/game/UnkTU2742/fn_71011ae328.cpp,control flow,1.4,63,lean-r2k,key search loop: original peels the first element check; find_if_not/do-while/found-var forms tried

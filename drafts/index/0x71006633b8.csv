@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006633b8,740,drafts/game/CRockDiverAIComponent/fn_71006633b8.cpp,registers or order,93.0,13,lean-sib3,s10/s11 swapped for the normalized x/y and owner x/y load order; keys declared as one hidden 2-element array g

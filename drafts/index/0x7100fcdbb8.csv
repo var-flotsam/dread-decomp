@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100fcdbb8,840,drafts/game/UnkTU2626/fn_7100fcdbb8.cpp,operations,72.4,57,lean-r2kf,pointer loops written with < (b.hs/b.lo for the original b.eq/b.ne; != gives an LSR down-counter); erase index

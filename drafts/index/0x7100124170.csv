@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100124170,428,drafts/game/UnkTU109/UnkTU109_AddPolygon_l124170.cpp,match,100.0,0,lean-nt1k,matches; held: copies the Reserve declaration of fn_710011f1ec (the polygon array struct has no header yet)

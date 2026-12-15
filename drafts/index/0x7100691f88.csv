@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100691f88,368,drafts/game/CScorpiusAIComponent/fn_7100691f88.cpp,operations,1.1,84,lean-fam0a,original keeps self+0x14cd8 and two state-data addresses as separate hoisted bases (8 more instrs); all calls

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010fc39c,220,drafts/game/UnkTU2702/UnkTU2702_PathX_l0fc39c.cpp,operations,47.4,28,lean-ready-20261214,segment pointer sunk past the call (add x20;sp;#8); original loads the word per branch straight from sp

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ea40b4,1104,drafts/game/UnkTU2566/UnkTU2566_DrawOccluders_lea40b4.cpp,calls,23.2,204,ready-20261215i,EARLY STOP; opcodes 89.7% same order via UnkIterValue<CRntVector<u64>;CStrId> iterator; frame 0xe0 vs 0x100 (s

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003139c0,1868,drafts/game/CAbilityGhostAura/fn_71003139c0.cpp,calls,3.0,412,lean-r2kh,loop cursor store is promoted out of the loop (the original stores it each pass); the two interpolation paths

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100984e54,1340,drafts/game/UnkTU1454/fn_7100984e54.cpp,operations,92.8,24,lean-w2-20261205,stack slot order: query/params slot should be above the mode/mask slots (draft is the 92.8% version)

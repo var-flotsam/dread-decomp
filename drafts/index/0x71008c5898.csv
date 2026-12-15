@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008c5898,216,drafts/game/CDemolitionBlockLifeComponent/CDemolitionBlockLifeComponent_HasHuskFlag_l8c5898.cpp,control flow,57.4,16,lean-nt400,control flow: original tests flag by branch and returns via two exits; ours uses cset and one exit

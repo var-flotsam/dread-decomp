@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dd1e34,2156,drafts/game/UnkTU2545/fn_7100dd1e34.cpp,operations,22.6,417,lean-r6k,539 vs 537 instrs: zeroing of +0xe4..+0x113 lowers as one memset (pre-index base) where the original has six s

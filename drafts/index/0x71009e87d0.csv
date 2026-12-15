@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009e87d0,2352,drafts/game/UnkTU1501/fn_71009e87d0.cpp,calls,2.4,445,sib-cloud-a,21 calls vs 15 (probe loop/ref-release shape); frame 0x640 vs 0x600; opcodes 49% in order

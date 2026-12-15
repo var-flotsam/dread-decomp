@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710097f2dc,760,drafts/game/UnkTU1450/UnkTU1450_Apply_l97f2dc.cpp,operations,10.5,164,lean-l,the params lookup's state local is kept on the stack (extra stack slot; x23 stored next to the value) and x23/

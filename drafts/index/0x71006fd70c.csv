@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006fd70c,828,drafts/game/UnkTU1118/fn_71006fd70c.cpp,calls,12.2,177,lean-r2ki,stack slot layout of the xy temporaries and the loop's peeled first iteration; logic and callees line up

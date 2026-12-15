@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100147730,208,drafts/game/UnkTU134/UnkTU134_CopyWords_l147730.cpp,operations,3.8,49,lean-nt400,original keeps this-0x20 base and offset 0x40 unfolded

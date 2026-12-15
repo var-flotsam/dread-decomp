@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b30d70,560,drafts/game/GUI/CIngameMenu/CIngameMenu_EnterPending_lb30d70.cpp,registers or order,95.0,7,lean-h,x8/x10 swap and scheduling around the OnShow/OnShowFromGame vf_0x1e8 call (same as sibling fn_7100b2eaac)

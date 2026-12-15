@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100f0edfc,284,drafts/game/CPlayerInfo/fn_7100f0edfc.cpp,operations,39.4,40,lean-b5,slot loop and name buffer layout still differ; any-kind test (RULES 11; 2026-12-03): fail; call 4 gets another value in argument x2; not to be promoted unchanged

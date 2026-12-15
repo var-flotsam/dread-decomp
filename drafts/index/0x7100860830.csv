@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100860830,1076,drafts/game/CCollisionComponent/CCollisionComponent_LoadRecords_l860830.cpp,calls,26.4,148,ready-20261215h,calls 19 vs 21: the original inlines the temp record's 3 id releases and the vector grow's moved-element loop;

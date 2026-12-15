@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d56cec,476,drafts/game/UnkTU2509/UnkTU2509_SegmentQuery_ld56cec.cpp,operations,58.8,49,lean-f,one extra 8-byte stack slot shifts every slot below the segment; the fadd operands are swapped (shape point +

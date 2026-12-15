@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ac3d74,292,drafts/game/CProjectileMovement/fn_7100ac3d74.cpp,registers or order,78.1,16,fd-run2,first draft: Vector member; previous value copied first; and the whole velocity built as a vector local from the stored member (the z

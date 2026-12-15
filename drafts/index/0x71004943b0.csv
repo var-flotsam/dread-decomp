@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004943b0,448,drafts/game/CChozoWarriorDeflectorShieldAttack/fn_71004943b0.cpp,operations,99.1,1,lean-sib2,one insn: mvn vs eor #1 on the negated fn_710049cbd8 result (try a u32 result variable as in fn_7100495740)

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710082a87c,984,drafts/game/CMovableGrapplePointComponent/fn_710082a87c.cpp,operations,3.7,236,lean-sib4,frame 0x120 vs 0x130 and temp slots; fn_710115217c and vf_0x1b0 take base::math::Vector3 by value (cast used); x/y kept i

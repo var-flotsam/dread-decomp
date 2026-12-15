@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b18a14,488,drafts/game/GUI/IDisplayObjectTrack/fn_7100b18a14.cpp,control flow,9.0,100,lean-r2kg,key search loop: original peels the first compare and counts remaining bytes; find_if/range-for/index forms do

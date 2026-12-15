@@ -32,8 +32,8 @@ docs/JOURNAL.md merge=union
 # stops on a conflict although no row changed on both sides. tools/table_merge.py merges these by the
 # row's key; it conflicts only on a row both sides changed differently. The command lives in each clone's
 # config (tools/table_merge.py's docstring; `python tools/table_merge.py --check`). A clone without it, and
-# GitHub's own conflict check, merge these files by line as before.
-drafts/INDEX.csv merge=table
+# GitHub's own conflict check, merge these files by line as before. (The drafts' rows are one file each under
+# drafts/index/, so they need no driver: tools/dread/drafts_index.py.)
 data/functions/main_*.csv linguist-generated=true merge=table
 data/equivalence.csv merge=table
 data/equivalence_kept.csv merge=table

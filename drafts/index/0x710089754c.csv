@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710089754c,1472,drafts/game/CCharClassShootActivatorHidrogigaComponent/fn_710089754c.cpp,control flow,6.5,335,lean-fam0a,the original keeps the class-check result and a csel'd AI pointer live across the hit check (no jump threading

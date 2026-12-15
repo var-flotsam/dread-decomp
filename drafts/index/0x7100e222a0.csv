@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e222a0,836,drafts/game/UnkTU2562/UnkTU2562_Setup_le222a0.cpp,operations,17.2,172,lean-n,original never loads x0 for fn_7100e225e4 calls 2-5 (unused self arg; same-TU callee in UnkTU2562_Pickup_ovo03

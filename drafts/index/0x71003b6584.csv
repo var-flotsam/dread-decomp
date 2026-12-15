@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003b6584,1068,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_Hit_l3b6584.cpp,operations,49.4,134,ready-20261215h,2 extra insns in contact struct (vtable g_unk_7101a20ed8) construction/GOT load order; opcodes 95.9% same orde

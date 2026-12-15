@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710069fe28,508,drafts/game/CScourgeAIComponent/CScourgeAIComponent_Reach_l69fe28.cpp,operations,5.5,116,lean-nt1k-b,AI cast result folded to a bool (original keeps the pointer in x23 and selects it); frame 8 bytes smaller; x27

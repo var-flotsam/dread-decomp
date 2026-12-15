@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100344190,1844,drafts/game/UnkTU437/fn_7100344190.cpp,operations,18.9,373,lean-sib3,opcodes 93-98% in order; the handle slot address (+0x548/+0x568) stays in a register (x22) where the original

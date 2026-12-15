@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005bb568,728,drafts/game/UnkTU883/fn_71005bb568.cpp,operations,68.1,56,lean-fam0a,behaves (functional; re-judged 2026-12-04); held: adds a 17th local copy of fn_7100ae986c; which has no header (moving it there changes a function of CGameBlackboard; decl_check)

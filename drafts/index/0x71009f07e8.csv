@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009f07e8,768,drafts/game/UnkTU1501/fn_71009f07e8.cpp,operations,28.4,136,lean-r2k,CParams copy of the request: original copies field by field from sp offsets after the derived vtable load; our

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100daa638,756,drafts/game/CAIManager/CTunableAIManager/fn_7100daa638.cpp,calls,48.7,95,lean-oc2,first 50 insns line up; new list in Add: original reloads map count after the list stores (ours keeps it); and

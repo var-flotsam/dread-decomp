@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101024b28,768,drafts/game/sound/CSoundManager/fn_7101024b28.cpp,control flow,67.5,61,lean-oc2,block layout: ours duplicates the handle-validity check on the muted (field_0x5c5) path; also needs CSoundMana

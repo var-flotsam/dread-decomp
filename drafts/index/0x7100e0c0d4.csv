@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e0c0d4,384,drafts/game/CLightManager/CLightManager_FindOrAdd_le0c0d4.cpp,registers or order,69.8,29,ready-20261215g,same opcodes in same order; x19/x20 swapped (key vs node register)

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d1b8c4,144,drafts/game/CCharClassModifyBumpedActionTrack/CCharClassModifyBumpedActionTrack_Construct_ld1b8c4.cpp,match,100.0,0,free-matches-20261215,byte-matches; held: promoting it raises refl_GetClass (0x7100d1b068) to 5 unchecked references and refl_GetDynamicClass (0x7100d1b878) to 1: s_class is a named global and one reference is an unverified destructor

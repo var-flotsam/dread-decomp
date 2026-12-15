@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003516b8,376,drafts/game/UnkTU437/UnkTU437_Reset_l3516b8.cpp,control flow,48.9,46,lean-j,grapple state +0x10 loaded twice in original (ours folds to orr/cmp); original keeps the two world null checks
