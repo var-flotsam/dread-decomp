@@ -171,17 +171,23 @@ function with one line in the comment lines directly above its definition, for e
 
 that is, `// CLEANUP(steering): <the form>: <what it reproduces>`. A barrier also keeps its own one-line comment
 directly above it.
-Outcome `match`, with the form in the blocker. `tools/fakematch.py --cleanup` lists every such function, marked
-or not. Never for `volatile`, an empty `if`, an untyped store, an offset cast or an unset local: each stands for a
-wrong type or a missing helper, so take it out, grade again and report what the file then is (usually `order`
-or `registers`), naming the form in the blocker. Inline asm with instructions in it is never allowed.
+The mark is required on every function that needs the form, wherever the form sits. Keep the form in your target
+file where you can (a barrier in the function, a helper as a `static inline` function of the file). A union
+around a member of a struct whose layout is in your unit's header under include/ sits there, and so may a helper
+of that header: the tools do not follow a header under include/ to the functions that use it, so the mark on each
+of those functions is what counts them outside the clean headline. Never put a steering form in any other header.
+Outcome `match`, with the form and where it sits in the blocker. `tools/fakematch.py --cleanup` lists every such
+function, marked or not. Never for `volatile`, an empty `if`, an untyped store, an offset cast or an unset local:
+each stands for a wrong type or a missing helper, so take it out, grade again and report what the file then is
+(usually `order` or `registers`), naming the form in the blocker. Inline asm with instructions in it is never
+allowed.
 
 Padding statics. When the function's own static lands at its original offset only once the unit's statics that
-no one has written yet are stood in for, the file may stand them in with padding statics in
-`tools/gen_reflection.py`'s form (`padding_lines()`: `alignas(8) char unk_statics_<n>[<size>];` and
+no one has written yet are stood in for, the file may stand them in with padding statics in exactly
+`tools/gen_reflection.py`'s form and names (`padding_lines()`: `alignas(8) char unk_statics_<n>[<size>];` and
 `char unk_statics_anchor;` in an anonymous namespace, and a `refl_UnkStaticsUse_<addr>(void** out)` that stores
-their addresses). Each function of the file then carries the mark (`// CLEANUP(steering): padding: <what it
-stands in for>`).
+their addresses): the tools find padding by those names only. Each function of the file then carries the mark
+(`// CLEANUP(steering): padding: <what it stands in for>`).
 
 ## Conventions (CLAUDE.md, condensed)
 

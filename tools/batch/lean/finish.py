@@ -52,10 +52,12 @@ What stops a step, where a person must look:
                   read of a variable that is not set goes back to drafts/ by itself, its queue entry `held`; the
                   step stops only for one it cannot send (a file the merge base already has, one whose address
                   the run does not know, one fakematch could not compile), and when fakematch counts more unmarked
-                  reads than finish read lines of. `fakematch.py --list`'s forms on the lines the run added go into
-                  the body; never a stop. A byte match that needs a steering form lands as O, with the cleanup mark
+                  reads than finish read lines of. `fakematch.py --list`'s forms on the lines the run added, in its
+                  sources and its headers under include/ (the generated ones aside), go into the body; never a
+                  stop. A byte match that needs a steering form lands as O, with the cleanup mark
                   (`// CLEANUP(steering): ...` above its definition; fakematch.py --cleanup lists them) and outside
-                  the clean headline until the form goes (the 2026-12-15 audit, section 2.12)
+                  the clean headline until the form goes (the 2026-12-15 audit, section 2.12); for a form in a
+                  header the mark is what keeps its users out of the headline (progress.py counts the mark)
   10 declarations tools/decl_plan.py and tools/hub_migrate.py move the run's copied declarations into unit headers.
                   What hub_migrate leaves (LEFT, UNDONE, SKIP, BROKEN, ABORT: it puts back every edit it cannot
                   verify) is a report in the body, never a stop: the owner's decision 5 (2026-12-15, "split") made
@@ -65,13 +67,16 @@ What stops a step, where a person must look:
                   step ran (the trees `git add -A` would commit before and after it)
   11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV, REFS or hand-written RELOC line), lost_matches.py
                   --base and policy_check.py --tree on the tree step 12 would commit (untracked files included):
-                  the gates that keep a byte match honest; and the declaration and layout gates decision 5 keeps,
-                  decl_check.py's check of conflicting declarations (as gates() runs it, the spelling CI's policy
-                  job runs) and struct_check.py --base. Every gate runs, so one stop lists them all. EQUIV-PRUNE
+                  the gates that keep a byte match honest; and the declaration and layout gates, decl_check.py
+                  --strict --base (the spelling CI's policy job runs: decision 5 keeps its check of conflicting
+                  declarations a gate and makes the rest a report, which decl_check.py does not do yet, so until it
+                  does a copy step 10 left where it is still stops here) and struct_check.py --base. Every gate
+                  runs, so one stop lists them all. EQUIV-PRUNE
                   lines from check.py are handled by equiv_test.py --prune --write (data/equivalence.csv only;
                   check.py is not run again). The rest is CI's: it judges the pushed commit
 The run's sources (step 9) are those under src/ added or changed since the merge base with --base, staged,
-unstaged or untracked: a run commits nothing until step 12, and `fakematch.py --base` reads commits only.
+unstaged or untracked: a run commits nothing until step 12, and `fakematch.py --base` reads commits only. Its
+headers are those under include/ found the same way; step 9 lists their forms only.
 
 The record (build/lean/finish.json) is the steps that passed for the tag, and a stop. There is no fingerprint of
 the tree: a step is run again by --from (2026-12-15 audit, A81: the fingerprints, the restart rules and the
@@ -132,8 +137,11 @@ TOOLS["coord"] = "tools/batch/lean/coord.py"
 GUARDED = ("tools/",)   # every tool and what it imports, tracked or not, must be HEAD's (the guard)
 IN_PROGRESS = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply")
 GENERATED = ("reflection", "reflection_types", "reflection_statics", "clones", "tables", "lifted")  # progress.py
-# fakematch's `path:line  ...` lines (--list, --unset); a path may hold a space (`src/game/With Space.cpp:3  x`)
+GENERATED_HEADERS = ("include/reflected/", "include/base/reflection/UnkClassGetters.h")   # fakematch.py's
+# fakematch's `path:line  ...` lines (--unset; --list: FORM, which reads the run's headers too); a path may hold a
+# space (`src/game/With Space.cpp:3  x`)
 HIT = re.compile(r"^(src/.+?):(\d+)\s{2}\S")
+FORM = re.compile(r"^((?:src|include)/.+?):(\d+)\s{2}\S")
 UNSET_SUMMARY = r"^\d+ files: (\d+) reads of a variable that is not set(?:, in \d+ files; (\d+) marked)?"
 MOVED = re.compile(r"^moved\s+(0x[0-9a-fA-F]+)\s+(\S+)")
 VERDICTS = ("proved", "tested", "behaves", "fail", "inconclusive", "not registers", "contradiction", "not proved")
@@ -805,15 +813,15 @@ def merge_base(s: Step) -> str:
     return since[0].strip()
 
 
-def run_sources(c: Context, s: Step, base: str) -> tuple[list[str], set[str]]:
-    """The run's sources: under src/, added or changed since the merge base `base` (staged or not), or new; and the
-    new ones (untracked)."""
-    changed = s.git("diff", "--no-renames", "--name-only", "-z", "--diff-filter=AM", base, "--", "src/")
-    new = s.git("ls-files", "-z", "--others", "--exclude-standard", "--", "src/")
+def run_sources(c: Context, s: Step, base: str, folder: str = "src/") -> tuple[list[str], set[str]]:
+    """The run's sources: under src/ (or `folder`: include/ for the run's headers), added or changed since the merge
+    base `base` (staged or not), or new, the generated ones aside; and the new ones (untracked)."""
+    changed = s.git("diff", "--no-renames", "--name-only", "-z", "--diff-filter=AM", base, "--", folder)
+    new = s.git("ls-files", "-z", "--others", "--exclude-standard", "--", folder)
+    generated = tuple(f"src/{d}/" for d in GENERATED) + GENERATED_HEADERS
     out = []
     for p in changed.split("\0") + new.split("\0"):
-        if p.startswith("src/") and not p.startswith(tuple(f"src/{d}/" for d in GENERATED)) and p not in out \
-                and (c.root / p).is_file():
+        if p.startswith(folder) and not p.startswith(generated) and p not in out and (c.root / p).is_file():
             out.append(p)
     return out, {p for p in new.split("\0") if p}
 
@@ -907,14 +915,19 @@ def step_readability(s: Step):
     if not files:
         s.line = f"{len(s.facts['sent_back'])} sent back to drafts/ (unset read); no source of this run left in src/"
         return
-    code, listed = s.run([c.py, fm, "--list", *files], ok=None, what="fakematch.py --list")
-    hits = [x for x in listed.splitlines() if HIT.match(x)]
+    # The run's headers under include/ are listed too: a steering form a function needs may sit in its class's layout
+    # or a helper there, which the scan of the function's own file does not follow (its users need the cleanup mark).
+    headers, new_headers = run_sources(c, s, base, "include/")
+    if headers:
+        s.records.append("the run's headers: " + " ".join(headers) + "\n")
+    code, listed = s.run([c.py, fm, "--list", *files, *headers], ok=None, what="fakematch.py --list")
+    hits = [x for x in listed.splitlines() if FORM.match(x)]
     if code != 0:   # a report: its failure is a note, never a stop
         s.notes.append(f"fakematch.py --list failed (exit {code}): the forms were not listed")
     else:
-        added = added_lines(s, base, files, untracked)
+        added = added_lines(s, base, files + headers, untracked | new_headers)
         for x in hits:
-            m = HIT.match(x)
+            m = FORM.match(x)
             lines = added.get(m.group(1), set())
             if lines is None or int(m.group(2)) in lines:
                 s.facts["forms"].append(x.strip())
@@ -1042,7 +1055,9 @@ def gates(c: Context, tree: str) -> list[tuple[str, list, object]]:
     them repeating CI). The two that keep a byte match honest beside it: lost_matches.py, no function that matched
     on the base matches no longer; policy_check.py --tree, what step 12's commit would hold (no game data, no
     excerpt, no home path). And the declaration and layout gates, decl_check.py --strict and struct_check.py, as
-    step 11 ran them before the audit: the owner's decision 5 on them is open, so they stay until it is made."""
+    CI's policy job runs them. The owner's decision 5 (2026-12-15, "split") keeps struct_check.py and decl_check.py's
+    check of conflicting declarations failing and makes the rest of --strict a report; until decl_check.py does
+    that, --strict here also fails on a copy step 10 left where it is."""
     py, b = c.py, c.base
     return [
         ("lost_matches", [py, c.tool("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
@@ -1408,10 +1423,13 @@ def write_body(c: Context, state: dict | None = None, stats_of=None) -> Path:
                   if stats.get("filed_as_match_not_landed") else ""))
     forms = fact(9).get("forms") or []
     if forms:
-        w.append(f"- Forms `fakematch.py --list` lists on lines this run added ({len(forms)}). A byte match with one "
-                 "lands as O, counted outside the clean headline until the form goes; each such function carries "
-                 "`// CLEANUP(steering): <the form>: <what it reproduces>` above its definition (`fakematch.py "
-                 "--cleanup --base` lists them, marked or not):")
+        w.append(f"- Forms `fakematch.py --list` lists on lines this run added, in its sources and its headers under "
+                 f"`include/` ({len(forms)}). A byte match with one lands as O, counted outside the clean headline "
+                 "until the form goes. The function that needs one is to carry `// CLEANUP(steering): <the form>: "
+                 "<what it reproduces>` above its definition, which nothing here checks; for a form in a header "
+                 "the mark is what counts its users outside the headline, since the scan does not follow a header "
+                 "under `include/` to them (`fakematch.py --cleanup --base` lists the forms, and the functions "
+                 "marked or not):")
         w += [f"  - `{x}`" for x in forms]
     left = fact(10).get("report") or []
     if left:
@@ -1450,7 +1468,7 @@ def main(argv: list[str], stats_of=None) -> int:
             print(f"coord.py body: {e.line}")
             return 1
         return 0
-    if "--accept" in argv:
+    if any(x == "--accept" or x.startswith("--accept=") for x in argv):
         sys.exit("coord.py finish: --accept is gone (2026-12-15): what hub_migrate.py leaves at step 10 is a report "
                  "in the body now (the owner's decision 5), and no other stop could be accepted. Fix what the stop "
                  "names and run finish again, or --from N")

@@ -67,13 +67,16 @@ Kinds:
                     one form of a member template the class declares for any tag (base::global::UnkCopyByPointer,
                     which picks CFilePathStrId's copy that reads the other id's pointer, in
                     game/sound/SoundPathCopyTag.h). Building the tag is a hit as for `inlining`'s tags
-  padding           padding statics: a `char unk_statics_<n>[...]` or `char unk_statics_anchor` of the file, the
-                    form tools/gen_reflection.py's padding_lines() writes, standing in for statics of the unit not
+  padding           padding statics: the form tools/gen_reflection.py's padding_lines() writes (`alignas(8) char
+                    unk_statics_<n>[...]` and `char unk_statics_anchor`), standing in for statics of the unit not
                     reconstructed yet so that the file's own statics sit at their original offsets in the unit's
                     merged globals (with a `refl_UnkStaticsUse_<tag>` function that takes their addresses, so
-                    GlobalMerge keeps them). A hand-written file may use them (the 2026-12-15 audit, section 2.12);
-                    the hit, at the first of them, is in each function of the file (the padding places every static
-                    the file has), but the use function. Found by scan_text only (not a pattern of PATTERNS, which
+                    GlobalMerge keeps them). A hand-written file may use them (the 2026-12-15 audit, section 2.12).
+                    Found by their names, which are the form's and nothing else's: any `unk_statics_<...>` name in
+                    the code, of any type, size, initializer or array shape, or a `refl_UnkStaticsUse_` function
+                    (padding under any other name is not seen: lean/worker.md requires these names). The hit, at
+                    the first of them, is in each function of the file (the padding places every static the file
+                    has), but the use function. Found by scan_text only (not a pattern of PATTERNS, which
                     tools/refl_families.py reads)
 
 Each hit is attributed to the function definition it sits in. Hits in a function named fn_<addr>
@@ -100,16 +103,25 @@ comment directly above it, saying which form and what it reproduces:
     // CLEANUP(steering): barrier: keeps the second load of count after the call
     void CFoo::Update() {
 
+(comment lines, attribute lines, a `template <...>` head and a line of only the return type or specifiers may
+stand between the mark and the definition). The mark counts on its own: tools/progress.py --quality counts a
+function whose definition carries it as steered wherever its form sits, so a form the scan cannot attribute to it
+(a union in a layout or an inline helper in a header under include/, which the scan does not follow) still keeps it
+out of the clean headline. The mark only ever moves a function out of the headline, never into it.
+
 --cleanup lists every hand-written function with a steering form (progress.py's STEERING, `padding` among them),
-marked or not, so the forms can be taken out later; it fails nothing.
+marked or not, every function that carries the mark with no form the scan sees in its file, and the forms in the
+hand-written headers under include/ (by default it reads src/ and include/, the generated sources and headers
+aside), so the forms can be taken out later; it fails nothing.
 
 Usage:
   python tools/fakematch.py                     # counts per kind; exit 0
   python tools/fakematch.py --list [--kind K]   # every hit: file:line, kind, function
   python tools/fakematch.py --cleanup [--base REF] [PATH...]
-                                                # each function with a steering form or padding statics: the line
-                                                # of its definition, `marked` or `UNMARKED` (the cleanup mark
-                                                # above), its name and its forms; a report, always exit 0
+                                                # each function (or type) with a steering form or padding statics,
+                                                # or with the cleanup mark: the line of its definition, `marked` or
+                                                # `UNMARKED`, its name and its forms; src/ and include/ by default
+                                                # (--base: the files of both changed since REF); a report, exit 0
   python tools/fakematch.py --base origin/main  # only files changed since <ref> (a branch's or a PR's)
   python tools/fakematch.py --strict            # exit 1 on any barrier-no-comment
   python tools/fakematch.py --unset [PATH...]   # every read of a variable that is not set, by the project
@@ -173,8 +185,10 @@ KINDS = ("offset-cast", "offset-form", "offset-helper", "volatile", "empty-block
 # Padding statics (module docstring, `padding`): gen_reflection.py's form. Not in PATTERNS: tools/refl_families.py
 # turns every pattern of PATTERNS that progress.STEERING names into a sub-family rule, and the generated reflection
 # sources all have padding, so a pattern here would move every one of them into another sub-family.
-PADDING = re.compile(r"\bchar\s+unk_statics_\w+\s*(?:\[[^\]\n]*\])?\s*;")
 PADDING_USE = "refl_UnkStaticsUse_"   # the function that takes the padding's addresses: part of the form
+# Any name of the form, in code (comments are blanked first): the names are reserved for padding, so a spelling other
+# than gen_reflection's exact one (another type, an initializer, a second dimension, two declarators) is found too.
+PADDING = re.compile(r"\bunk_statics_\w+|\b" + PADDING_USE + r"\w*")
 CLEANUP_MARK = "CLEANUP(steering)"    # module docstring, "The cleanup mark"
 _BYTE_T = r"(?:const\s+)?(?:char|u8|s8|unsigned\s+char|signed\s+char|uintptr_t|uptr|intptr_t|size_t|u64|s64)"
 PATTERNS = {
@@ -633,12 +647,17 @@ def goto_commented(raw: list[str], line: int) -> bool:
 
 
 _HEAD_LINE = re.compile(r"(?:" + _ATTR.pattern + r"|\[\[[^\]]*\]\]\s*|template\s*<.*>\s*)+")
+# A line of a definition's head before its name: only specifiers and the return type (`static inline u32`,
+# `const CFoo*`), never a statement (`;`), a block, a call or a label (cleanup_marked refuses a line ending in a
+# single `:`). One character class, so a long line that fails costs one pass, not a backtracking search.
+_SPEC_LINE = re.compile(r"[\w\s:*&<>,]+")
 
 
 def cleanup_marked(raw: list[str], line: int) -> bool:
     """Whether the definition on 1-based `line` of the file's lines `raw` carries the cleanup mark (module
     docstring): CLEANUP_MARK on its line, or in the comment lines directly above it (read upwards over comment
-    lines and lines that hold only an attribute or a `template <...>` head, to the first other line)."""
+    lines and lines that hold only an attribute, a `template <...>` head, or specifiers and a return type, to the
+    first other line)."""
     if not 0 < line <= len(raw):
         return False
     if CLEANUP_MARK in raw[line - 1]:
@@ -649,17 +668,33 @@ def cleanup_marked(raw: list[str], line: int) -> bool:
         if s.startswith(("//", "/*", "*")):
             if CLEANUP_MARK in s:
                 return True
-        elif not (s and _HEAD_LINE.fullmatch(s)):
+        elif not s:
             return False
+        elif not (_HEAD_LINE.fullmatch(s) or (_SPEC_LINE.fullmatch(s) and (s.endswith("::") or not s.endswith(":")))):
+            return False   # a statement, a brace, a label or an access specifier: not this definition's head
         k -= 1
     return False
+
+
+def marked_definitions(text: str) -> list[tuple[int, str]]:
+    """(line, name) of each function definition of `text` that carries the cleanup mark (cleanup_marked), not a
+    type's `(member)` entry: what tools/progress.py counts as steered whatever the scan finds (module docstring,
+    "The cleanup mark")."""
+    if CLEANUP_MARK not in text:
+        return []
+    text = text.replace("\r\n", "\n")
+    raw = text.split("\n")
+    return [(k, name) for k, name in function_starts(strip_comments(text))
+            if not name.endswith("::(member)") and cleanup_marked(raw, k)]
 
 
 def cleanup_rows(path: str, text: str, hits: list[Hit]) -> list[tuple[int, str, list[str], bool]]:
     """(the line of its definition, the function, its steering kinds, whether it carries the cleanup mark) of each
     function of the file `path` (its `text`, `hits` from scan_text) with a steering form (tools/progress.py's
-    STEERING, `padding` among them), by line: what --cleanup lists. A function whose definition line the text does
-    not show (a name the hit spells otherwise) is placed at its first hit."""
+    STEERING, `padding` among them), and of each function that carries the mark with no form here (its kinds
+    empty: a form elsewhere, such as a header under include/), by line: what --cleanup lists. A type's entry is
+    named `Type::(member)`. A function whose definition line the text does not show (a name the hit spells
+    otherwise) is placed at its first hit."""
     steering = set(_steering_kinds())
     text = text.replace("\r\n", "\n")
     raw = text.split("\n")
@@ -677,6 +712,8 @@ def cleanup_rows(path: str, text: str, hits: list[Hit]) -> list[tuple[int, str, 
     for fn, ks in kinds.items():
         line = first.get(fn) or first.get(fn.split("::")[-1]) or at[fn]
         rows.append((line, fn, sorted(ks), cleanup_marked(raw, line)))
+    seen = {line for line, *_ in rows}
+    rows += [(line, fn, [], True) for line, fn in marked_definitions(text) if line not in seen]
     return sorted(rows)
 
 
@@ -1113,14 +1150,14 @@ def hand_written(paths: list[Path]) -> list[Path]:
     return out
 
 
-def changed_files(base: str) -> list[Path]:
-    """The sources under src/ the branch adds or changes since `base` (from the merge base: `base...HEAD`) that
-    are files now. Renames off: a file moved from drafts/ into src/ is an addition, so the forms it carries count
-    as the branch's. The paths come unquoted (tools/changed_paths.py): `git diff --name-only` printed a non-ASCII
-    name in quotes, which no `src/` prefix matched, so such a file was never scanned; a name with a control
-    character fails."""
+def changed_files(base: str, under: tuple[str, ...] = ("src/",)) -> list[Path]:
+    """The sources under src/ (or the folders `under` names) the branch adds or changes since `base` (from the
+    merge base: `base...HEAD`) that are files now. Renames off: a file moved from drafts/ into src/ is an addition,
+    so the forms it carries count as the branch's. The paths come unquoted (tools/changed_paths.py): `git diff
+    --name-only` printed a non-ASCII name in quotes, which no `src/` prefix matched, so such a file was never
+    scanned; a name with a control character fails."""
     paths = changed_paths.refuse_control([p for p in changed_paths.changed(ROOT, f"{base}...HEAD")
-                                          if p.startswith("src/")], "fakematch --base")
+                                          if p.startswith(under)], "fakematch --base")
     return [ROOT / p for p in paths if (ROOT / p).is_file()]
 
 
@@ -1779,21 +1816,33 @@ def report_duplicates(groups: list[DupGroup], nfiles: int, limit: int | None, mi
     return 0
 
 
+NO_FORM_HERE = "(no form in this file: the mark counts it)"   # a --cleanup row of a mark with no form the scan sees
+
+
 def report_cleanup(files: list[Path]) -> int:
-    """--cleanup: one line per function with a steering form or padding statics (cleanup_rows), then the counts.
-    A report: always 0."""
-    marked = unmarked = 0
+    """--cleanup: one line per function or type with a steering form or padding statics, or a function with the
+    cleanup mark (cleanup_rows), then the counts: functions and types apart (a type's entry, `Type::(member)`, is a
+    form in a layout, not a function). The generated headers are skipped. A report: always 0."""
+    marked = unmarked = types = only_mark = 0
     paths = set()
     for f in files:
         rel = f.resolve().relative_to(ROOT).as_posix()
+        if rel.startswith(GENERATED_HEADERS):
+            continue
         text = f.read_text(encoding="utf-8", errors="replace")
         for line, fn, ks, mark in cleanup_rows(rel, text, scan_text(rel, text)):
-            print(f"{changed_paths.shown(rel)}:{line}  {'marked' if mark else 'UNMARKED':8}  {fn}  {', '.join(ks)}")
+            print(f"{changed_paths.shown(rel)}:{line}  {'marked' if mark else 'UNMARKED':8}  {fn}  "
+                  f"{', '.join(ks) or NO_FORM_HERE}")
+            paths.add(rel)
+            if fn.endswith("::(member)"):
+                types += 1
+                continue
             marked += mark
             unmarked += not mark
-            paths.add(rel)
-    print(f"{marked + unmarked} functions with a steering form or padding statics in {len(paths)} files: {marked} "
-          f"marked, {unmarked} UNMARKED (the mark: `// {CLEANUP_MARK}: <the form>: <what it reproduces>` directly "
+            only_mark += not ks
+    print(f"{marked + unmarked} functions with a steering form, padding statics or the cleanup mark, and {types} types "
+          f"with a steering form, in {len(paths)} files: of the functions {marked} marked ({only_mark} with no form in "
+          f"their file), {unmarked} UNMARKED (the mark: `// {CLEANUP_MARK}: <the form>: <what it reproduces>` directly "
           "above the definition; a report, nothing fails)")
     return 0
 
@@ -1814,8 +1863,8 @@ def main() -> int:
     ap.add_argument("--list", action="store_true", help="every hit")
     ap.add_argument("--kind", choices=KINDS, help="with --list: only this kind")
     ap.add_argument("--cleanup", action="store_true",
-                    help="each function with a steering form or padding statics, marked or not (the cleanup mark); "
-                         "a report, exit 0")
+                    help="each function with a steering form or padding statics, marked or not, and each with the "
+                         "cleanup mark; src/ and include/ by default; a report, exit 0")
     ap.add_argument("--strict", action="store_true",
                     help="exit 1 on a barrier without its comment; with --unset, on an unmarked read")
     ap.add_argument("--ratchet", action="store_true",
@@ -1848,7 +1897,11 @@ def main() -> int:
             print(f"| {k} | {sum(c[k] for c in counts.values()):,} | {sum(1 for c in counts.values() if c[k]):,} |")
         return 0
 
-    files = changed_files(args.base) if args.base else [p.resolve() for p in args.paths] or [ROOT / "src"]
+    if args.cleanup:   # the headers under include/ too: a form a function needs may sit in its class's layout there
+        files = changed_files(args.base, ("src/", "include/")) if args.base else \
+            [p.resolve() for p in args.paths] or [ROOT / "src", ROOT / "include"]
+    else:
+        files = changed_files(args.base) if args.base else [p.resolve() for p in args.paths] or [ROOT / "src"]
     files = hand_written(files)
     if args.duplicates:
         texts = {f.resolve().relative_to(ROOT).as_posix(): f.read_text(encoding="utf-8", errors="replace")

@@ -110,6 +110,37 @@ class Quality(unittest.TestCase):
         self.assertEqual([q[A + o][0] for o in (0, 0x10, 0x20, 0x30)],
                          ["complete", "match_generated", "missing", "unproven"])
 
+    def test_the_cleanup_mark_and_padding_keep_a_match_out_of_the_clean_headline(self):
+        # The 2026-12-15 audit, section 2.12: a byte match that needs a steering form lands as O, outside the clean
+        # headline. The mark counts on its own, for a form the scan does not see (here a union in the class's layout
+        # under include/); padding statics steer each function of their file.
+        rows = [fn(0x000, "O"), fn(0x010, "O"), fn(0x020, "O")]
+        sources = {
+            "game/a": ('#include "game/CZzThing.h"\n'
+                       "// CLEANUP(steering): union: CZzThing::count, in its header, keeps the reload\n"
+                       "s32 fn_7100000000(CZzThing* t) {\n    return t->count + t->count;\n}\n"
+                       "s32 fn_7100000010(CZzThing* t) {\n    return t->kind;\n}\n",
+                       [{"address": A, "name": "fn_7100000000"}, {"address": A + 0x10, "name": "fn_7100000010"}]),
+            "game/b": ("namespace {\nalignas(8) char unk_statics_0[0x10];\nchar unk_statics_anchor;\n}\n"
+                       "void refl_UnkStaticsUse_7100000020(void** out) {\n    out[0] = unk_statics_0;\n}\n"
+                       "// (no mark: the padding counts by itself)\n"
+                       "u32 fn_7100000020(u32 a) {\n    static u32 s_count;\n    return s_count += a;\n}\n",
+                       [{"address": A + 0x20, "name": "fn_7100000020"}]),
+        }
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for stem, (text, entries) in sources.items():
+                p = root / "build" / "check" / "9.9.7" / f"{stem}.o.diff.json"
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+                src = root / "src" / f"{stem}.cpp"
+                src.parent.mkdir(parents=True, exist_ok=True)
+                src.write_text(text, encoding="utf-8")
+            with mock.patch.object(progress, "ROOT", root):
+                q = progress.quality_by_address("9.9.7", rows, frozenset())
+        self.assertEqual([q[A + o] for o in (0, 0x10, 0x20)],
+                         [("match_steered", True), ("complete", False), ("match_steered", True)])
+
 
 class Resolve(unittest.TestCase):
     def test_by_index_name_and_other_class(self):

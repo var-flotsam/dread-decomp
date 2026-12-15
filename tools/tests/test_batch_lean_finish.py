@@ -338,9 +338,10 @@ class Stops(Base):
         self.assertEqual(self.state()["stopped"], {"step": 11})
 
     def test_accept_is_gone(self):
-        with self.assertRaises(SystemExit) as e:
-            finish.main(["finish", "--tag", "T", "--all-workers-back", "--accept", "10"])
-        self.assertIn("--accept is gone", str(e.exception))
+        for spelling in (["--accept", "10"], ["--accept=10"]):
+            with self.subTest(spelling=spelling), self.assertRaises(SystemExit) as e:
+                finish.main(["finish", "--tag", "T", "--all-workers-back", *spelling])
+            self.assertIn("--accept is gone", str(e.exception))
 
     def test_every_gate_runs_and_the_stop_names_each(self):
         self.answers["check"] = (1, "REGRESSION 0x7100000100\n1 functions in src/: O 0\n")
@@ -588,6 +589,31 @@ class Readability(Base):
         self.assertIn("lands as O, counted outside the clean headline", self.body())
         self.assertIn("`// CLEANUP(steering): <the form>: <what it reproduces>`", self.body())
 
+    def test_forms_in_the_run_s_headers_go_into_the_body_too(self):
+        # A union a match needs may sit in its class's layout under include/, which the scan of the function's own
+        # file does not follow (its users carry the cleanup mark): step 9 lists the forms the run added there too.
+        self.source(untracked=False)
+        self.source("include/game/A.h", "struct A {\n    union {\n        s32 n;\n    };\n};\n", untracked=False)
+        self.source("include/reflected/R.h", "struct R {};\n", untracked=False)   # generated: never listed
+
+        def diff(cmd):
+            if "tools/" in cmd:
+                return 0, ""
+            if "--name-only" in cmd:
+                return 0, "include/game/A.h\0include/reflected/R.h\0" if "include/" in cmd else "src/game/A.cpp\0"
+            return 0, "+++ b/src/game/A.cpp\n@@ -0,0 +1,2 @@\n+++ b/include/game/A.h\n@@ -1,0 +2,3 @@\n"
+        self.answers["git diff"] = diff
+        self.answers["fakematch --list"] = (0, "include/game/A.h:2  union  A::(member)\n"
+                                               "include/game/A.h:1  union  A::(member)\n")
+        code, out = self.finish()
+        self.assertEqual(code, 0, out)
+        listed = next(c for c in self.calls if key(c) == "fakematch --list")
+        self.assertEqual(listed[3:], ["src/game/A.cpp", "include/game/A.h"])
+        f = self.facts(9)
+        self.assertEqual((f["forms"], f["forms_elsewhere"]), (["include/game/A.h:2  union  A::(member)"], 1))
+        self.assertIn("`include/game/A.h:2  union  A::(member)`", self.body())
+        self.assertIn("for a form in a header the mark is what counts its users outside the headline", self.body())
+
     def test_a_failed_list_is_a_note(self):
         self.source()
         self.answers["fakematch --list"] = (2, "Traceback (most recent call last):\n")
@@ -658,6 +684,10 @@ class Lines(unittest.TestCase):
         self.assertEqual(finish.HIT.match("src/game/A.cpp:3  x is read").groups(), ("src/game/A.cpp", "3"))
         self.assertIsNone(finish.HIT.match("include/game/A.h:1  barrier  a"))
         self.assertIsNone(finish.HIT.match("2 files: 0 reads of a variable that is not set"))
+        # --list's lines: the run's headers under include/ too (step 9)
+        self.assertEqual(finish.FORM.match("include/game/A B.h:1  union  A::(member)").groups(),
+                         ("include/game/A B.h", "1"))
+        self.assertIsNone(finish.FORM.match("2 files: 0 reads of a variable that is not set"))
 
 
 class Body(Base):
