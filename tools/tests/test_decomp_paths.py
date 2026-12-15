@@ -4,13 +4,13 @@ depends on: every tools/ module check.py imports, transitively, and every file u
 A pull request that changes only paths outside DECOMP_PATHS skips the real check, which a required check counts
 as passing; a dependency missing from the list is a change the check never sees (review of 2026-12-01, S3).
 ABI_PATHS, the narrower filter of the job's tools/abi_facts.py --check-result-used step, covers the modules that
-check loads; FNLIST_PATHS, the filter of the function list's regeneration (tools/fnlist_check.py --derived), covers
-the modules it and the generator load and the tracked files that decide a row's address, size or L flag.
+check loads, but for the helpers that only find files and take locks (ABI_NOT_WATCHED). tools/fnlist_check.py's
+GENERATOR_INPUTS, the files whose change waives a moved row on a pull request, are the generator's inputs but for
+data/names.csv.
 """
 
 import ast
 import re
-import subprocess
 import unittest
 from pathlib import Path
 
@@ -52,6 +52,11 @@ def closure(*starts: Path, at_load: bool = False) -> set[Path]:
 # What tools/abi_facts.py --check-result-used runs: abi_facts itself and the two modules its check mode imports
 # inside functions (equiv_test.indirect_targets, which calls vtables.build).
 ABI_STARTS = ("abi_facts.py", "equiv_test.py", "vtables.py")
+# Loaded by those modules but left out of ABI_PATHS on purpose (friction audit A41, 2026-12-15): they find files and
+# take locks, they decide no fact, and the nightly run always runs the step. The workflow itself is left out too.
+ABI_NOT_WATCHED = {"tools/dread/paths.py", "tools/dread/runlock.py"}
+# The generator's input that waives no moved row (friction audit B46): names only, never an address, a size or L.
+NOT_A_GENERATOR_WAIVER = {"data/names.csv"}
 
 
 def data_files(path: Path) -> set[str]:
@@ -127,43 +132,37 @@ class DecompPaths(unittest.TestCase):
         self.assertNotIn("tools/check.py", mods)
 
     def test_result_used_check_inputs_are_in_abi_paths(self):
-        # The modules abi_facts.py --check-result-used loads must run its CI step when they change, and the check
-        # job itself must not be skipped for them.
+        # The modules abi_facts.py --check-result-used loads must run its CI step when they change (but for
+        # ABI_NOT_WATCHED), and the check job itself must not be skipped for any of them.
         text = WORKFLOW.read_text(encoding="utf-8")
         abi, decomp = re.compile(decomp_paths(text, "ABI_PATHS")), re.compile(decomp_paths(text))
         paths = {p.relative_to(ROOT).as_posix() for p in closure(*(TOOLS / s for s in ABI_STARTS), at_load=True)}
-        paths.add(".github/workflows/check-local.yml")
-        self.assertEqual(sorted(p for p in paths if not abi.search(p)), [],
+        self.assertEqual(sorted(p for p in paths - ABI_NOT_WATCHED if not abi.search(p)), [],
                          "add these to ABI_PATHS in .github/workflows/check-local.yml")
-        self.assertEqual(sorted(p for p in paths if not decomp.search(p)), [],
+        self.assertEqual(sorted(p for p in paths | {".github/workflows/check-local.yml"} if not decomp.search(p)), [],
                          "add these to DECOMP_PATHS in .github/workflows/check-local.yml")
+        # (the ones left out are left out on purpose: a stale exclusion is removed with its reason)
+        self.assertLessEqual(ABI_NOT_WATCHED, paths)
+        self.assertEqual(sorted(p for p in ABI_NOT_WATCHED | {".github/workflows/check-local.yml"} if abi.search(p)),
+                         [])
 
-    def test_function_list_inputs_are_in_fnlist_paths(self):
-        # What tools/fnlist_check.py and the generator it runs load, and the tracked files the generator's address,
-        # size and L columns depend on, must regenerate the list when they change; the check job must run for them.
-        # One list (review of 2026-12-08, R2-5): the hosted check waives a denominator change for a change to a
-        # generator input (fnlist_check.GENERATOR_INPUTS) because the self-hosted job regenerates the list then, so
-        # GENERATOR_INPUTS is exactly the generator's load-time closure and the data files it names, and the
-        # tracked files FNLIST_PATHS matches are exactly those, the check's own modules, its allowance file and the
-        # workflow: neither list may cover a file the other does not.
+    def test_function_list_inputs(self):
+        # The hosted check waives a denominator change for a change to a generator input (fnlist_check.
+        # GENERATOR_INPUTS), so GENERATOR_INPUTS is exactly the generator's load-time closure and the data files it
+        # names, data/names.csv apart (NOT_A_GENERATOR_WAIVER); the nightly run regenerates the list (--derived).
+        # The check job, which runs tools/fnlist_check.py --version on every run, must run for each of them.
         import fnlist_check
         text = WORKFLOW.read_text(encoding="utf-8")
-        fnlist, decomp = re.compile(decomp_paths(text, "FNLIST_PATHS")), re.compile(decomp_paths(text))
+        decomp = re.compile(decomp_paths(text))
         generator = generator_inputs()
         self.assertIn("tools/dread/library.py", generator)
-        self.assertEqual(sorted(fnlist_check.GENERATOR_INPUTS), sorted(generator),
+        self.assertLessEqual(NOT_A_GENERATOR_WAIVER, generator)
+        self.assertEqual(sorted(fnlist_check.GENERATOR_INPUTS), sorted(generator - NOT_A_GENERATOR_WAIVER),
                          "tools/fnlist_check.py's GENERATOR_INPUTS must be the generator's inputs, exactly")
         checker = {p.relative_to(ROOT).as_posix() for p in closure(TOOLS / "fnlist_check.py", at_load=True)}
-        paths = generator | checker | {".github/workflows/check-local.yml", "data/function_list_changes.csv"}
-        self.assertEqual(sorted(p for p in paths if not fnlist.search(p)), [],
-                         "add these to FNLIST_PATHS in .github/workflows/check-local.yml")
+        paths = generator | checker | {"data/function_list_changes.csv"}
         self.assertEqual(sorted(p for p in paths if not decomp.search(p)), [],
                          "add these to DECOMP_PATHS in .github/workflows/check-local.yml")
-        tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
-        if tracked:
-            self.assertEqual(sorted(p for p in tracked if fnlist.search(p) and p not in paths), [],
-                             "FNLIST_PATHS matches files that are not the generator's inputs or the check's: narrow "
-                             "it in .github/workflows/check-local.yml")
 
     def test_a_generator_input_waives_only_with_a_regeneration(self):
         # The reviewer's change: 500 rows from U to L and one comment line in a Ghidra export script. The script is
