@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100179fd0,1324,drafts/game/UnkTU210/UnkTU210_Billboards_l179fd0.cpp,registers or order,88.5,38,lean-band4k-20261214,hoisted uv-corner and size-factor constants scheduled in another order; position load placement in loop

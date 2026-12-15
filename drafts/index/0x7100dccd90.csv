@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dccd90,736,drafts/game/UnkTU2544/fn_7100dccd90.cpp,build fails,,,lean-r2ki,the true flag store is placed before the USER_DATA string-id ctor instead of after it (w21 kept) | B2 (2026-12-01): does not build: it passes g_unk_71727bd298 to fn_7100332c80 as a property name (UnkPropertyName*); the tree's one declaration (game/UnkTU2544.h) makes it a StrIdBase that src/ uses as an id; which the global is needs deciding; a cast would hide it

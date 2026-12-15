@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b2081c,588,drafts/game/GUI/CGammaAdjustComposition/fn_7100b2081c.cpp,calls,34.9,94,lean-sib2,frame 0x90 vs 0x70: original keeps both branches' callback pairs in separate slots and shares one fn_7100b5fde

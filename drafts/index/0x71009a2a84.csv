@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009a2a84,224,drafts/game/CSamusHangMovementState/CParams/CParams_Probe_l9a2a84.cpp,operations,10.7,49,lean-s,search loop: original tests count*8 for zero and steps a separate pointer (no post-index load); draft has the

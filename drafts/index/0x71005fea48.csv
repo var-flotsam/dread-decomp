@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005fea48,604,drafts/game/CKraidAIComponent/fn_71005fea48.cpp,control flow,34.4,79,lean-sib2,two-dot test compiles to a branch instead of cset/cset/and joined with the name-compare path; CStrId copy/rele

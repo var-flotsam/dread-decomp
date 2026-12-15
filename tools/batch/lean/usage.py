@@ -82,7 +82,7 @@ from dread.cost_line import COST_LINE, KINDS  # noqa: E402,F401  (COST_LINE: wha
 
 KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 ADDRESS = re.compile(r"Address: ([0-9a-f]{10}) \((\d+) bytes\)")
-# what a filed draft's grade (coord.py file: drafts/INDEX.csv's `difference`) counts as; any other is a failure
+# what a filed draft's grade (coord.py file: its drafts/index/ row's `difference`) counts as; any other is a failure
 FILED_STATUS = {"match": "matched", "registers or order": "registers"}
 AGENT_TOOLS = ("Agent", "Task")   # the tools that start a worker: only the coordinator calls them
 PROJECTS = Path.home() / ".claude" / "projects"

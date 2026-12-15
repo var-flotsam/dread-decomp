@@ -4,8 +4,8 @@
 with octal escapes (`"src/game/\\303\\234nk.cpp"`), which matches no `src/` prefix, and `.split()` of that text cut a
 name at a space: such a file under src/ skipped tools/fakematch.py (--base, --ratchet), tools/decl_check.py (and
 tools/struct_check.py, which reads through it), tools/fnlist_check.py, tools/lost_matches.py, tools/rename.py
---check and tools/family_read.py's side-file comparison. Each is run here over a temporary repository holding such a
-name, and each refuses a name with a control character (tools/changed_paths.py's refuse_control, as
+--check, and tools/family_read.py's check that a draw is of a commit's tree. Each is run here over a temporary
+repository holding such a name, and each gate refuses a name with a control character (tools/changed_paths.py's refuse_control, as
 tools/policy_check.py does). Names with a control character are written straight into the index (no file), so the
 tests run on Windows too. A gate's report names such a file on a cp1252 console (the default for piped Python on
 Windows) rather than raising.
@@ -315,36 +315,26 @@ class DeclCheckUnreadableBase(Repo):
         self.assertIn("FAIL decl_check: git ls-tree failed", out.getvalue())
 
 
-class FamilyReadSideFiles(Repo):
-    """check --base: every side file of text hashes at the base is kept, a non-ASCII name included."""
-    TEXT = "function,address,path,hash,note\nf,0x7100000000,src/reflection/F0.cpp," + "a" * 64 + ",\n"
+class FamilyReadDraw(Repo):
+    """draw and record want src/, include/, data/ and tools/ as HEAD has them: a changed or untracked file under a
+    non-ASCII or spaced name is found (family_read.tree_changes)."""
 
-    def problems(self) -> list[str]:
-        g = lambda *a: progress._git(*a, root=self.root)  # noqa: E731
-        base = git(self.root, "rev-parse", "base")
-        return family_read.side_problems(self.root / "data" / "family_reads.csv", base, g)
+    def changes(self) -> list[str] | None:
+        return family_read.tree_changes(git=lambda *a: progress._git(*a, root=self.root))
 
-    def setUp(self):
-        super().setUp()
-        self.write("data/family_reads/Ünk-1.csv", self.TEXT)
+    def test_a_non_ascii_or_spaced_change_is_found(self):
+        self.write(NON_ASCII, "a\n")
+        self.write(SPACED, "a\n")
+        self.write("data/family_reads.csv", "x\n")
         self.commit()
-        git(self.root, "tag", "-f", "base")
-
-    def test_a_non_ascii_side_file_is_compared_with_the_base(self):
-        self.assertEqual(self.problems(), [])
-        self.write("data/family_reads/Ünk-1.csv", self.TEXT.replace("a" * 64, "b" * 64))
-        self.assertIn("data/family_reads/Ünk-1.csv: a side file of text hashes changed against the base; draw "
-                      "writes it once", self.problems())
-        (self.root / "data/family_reads/Ünk-1.csv").unlink()
-        self.assertEqual(self.problems(), ["data/family_reads/Ünk-1.csv: a side file of text hashes at the base is "
-                                           "gone"])
-
-    def test_a_control_character_in_a_side_file_name_is_a_problem(self):
-        self.stage_only("data/family_reads/a\nb.csv", self.TEXT)
-        git(self.root, "commit", "-q", "-m", "c")
-        git(self.root, "tag", "-f", "base")
-        self.assertIn("data/family_reads/a\\x0ab.csv: control character (a newline, say) in the file name",
-                      self.problems())
+        self.assertEqual(self.changes(), [])
+        self.write("data/family_reads.csv", "y\n")   # the record itself is not part of a key
+        self.write("docs/note.md", "y\n")            # nor is anything outside src/, include/, data/ and tools/
+        self.assertEqual(self.changes(), [])
+        self.write(NON_ASCII, "b\n")
+        self.write(SPACED, "b\n")
+        self.write("include/Ü new.h", "b\n")
+        self.assertEqual(sorted(self.changes()), sorted([NON_ASCII, SPACED, "include/Ü new.h"]))
 
 
 if __name__ == "__main__":

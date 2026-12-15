@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100f0f4d0,164,drafts/game/CPlayerInfo/fn_7100f0f4d0.cpp,operations,43.9,23,lean-b5,original caches the id pointer across the call; ours reloads it from the record; any-kind test (RULES 11; 2026-12-03): fail; the original writes a byte that it leaves unwritten by the return; not to be promoted unchanged

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dd895c,400,drafts/game/UnkTU2545/UnkTU2545_FlowAdvance_ldd895c.cpp,match,100.0,0,nearmiss-C,byte-matches; held because tools/check.py cannot verify its three own value lookup tables (they sit behind a branch into a shared tail; which asmdiff's value-table decoder refuses); the tables were compared equal to the original's by hand on 2026-12-15

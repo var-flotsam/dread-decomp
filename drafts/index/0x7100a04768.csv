@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a04768,868,drafts/game/CSmartObjectComponent/fn_7100a04768.cpp,registers or order,98.2,4,lean-r2ki,float register choice around the 0.9 width scale and the y-center fadd operand order (attempt 1 lost to a try.

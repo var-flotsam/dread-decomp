@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b17198,352,drafts/game/GUI/IDisplayObjectTrack/IDisplayObjectTrack_Sample_lb17198.cpp,operations,48.9,45,lean-x,&keys (this+0x40) is computed in the entry block and shared with the data load; the original computes it again

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a6e354,1076,drafts/game/CAccessPointComponent/CAccessPointComponent_Refresh_la6e354.cpp,calls,56.3,91,lean-w5-20261205,loop is unswitched on the sub-object null check (ours 1264 B vs 1076 B); original tests it inside the loop

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001da650,492,drafts/game/UnkTU260/fn_71001da650.cpp,registers or order,91.9,10,fd-r3b,first draft: Same function; different source shape: the bind list starts empty through a constructor and takes its eight entries thro

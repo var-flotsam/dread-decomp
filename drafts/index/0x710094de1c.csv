@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710094de1c,1236,drafts/game/UnkTU1428/fn_710094de1c.cpp,operations,84.1,45,pilot14o,static sound desc sits 0x2c8 past the path static (unit bss layout); so its init stores differ; fx argument sc

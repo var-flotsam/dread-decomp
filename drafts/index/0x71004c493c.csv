@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004c493c,1648,drafts/game/CCooldownXBossLavaCarpetAttack/fn_71004c493c.cpp,operations,21.8,307,lean-r2ki,first ~90 insns match; frame 0x10 larger; outline loop indexes by offset in the original; burning flag kept as

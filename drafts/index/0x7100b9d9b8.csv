@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b9d9b8,460,drafts/game/CCharClassCallEmmyEvent/fn_7100b9d9b8.cpp,control flow,14.0,98,lean-r2kg,list copy loop: original reloads the source count after each ref increment (registers shift from there)

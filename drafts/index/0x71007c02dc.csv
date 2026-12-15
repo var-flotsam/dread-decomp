@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007c02dc,528,drafts/game/CDrop/CDrop_Spawn_l7c02dc.cpp,registers or order,86.4,18,lean-h,schedule of owner-pair copy vs field loads; fadd operand order; prologue mov order; fn_71007c01a0 declared wit

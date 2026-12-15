@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101025628,324,drafts/game/sound/CSoundManager/CSoundManager_ApplyToSounds_l025628.cpp,operations,47.6,41,ready-20261215e,slot loop: refs pointer and end computed with mul/subs instead of ldr/add x20 = x19 + count*16 (operations)

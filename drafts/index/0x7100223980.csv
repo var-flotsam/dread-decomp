@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100223980,524,drafts/game/UnkTU329/fn_7100223980.cpp,operations,3.1,107,lean-r2kg,owner vcall: original recomputes the owner pointer from both contains-flags off a second base (allocator_a sym

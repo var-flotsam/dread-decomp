@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002003ec,236,drafts/base/reflection/reflection_ApplyFirstActive_l2003ec.cpp,control flow,79.7,12,ready-20261215,two tail calls give per-path sub x3 but no csel on the last (y) check; one call with a pointer local gives cse

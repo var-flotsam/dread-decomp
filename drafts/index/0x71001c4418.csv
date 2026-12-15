@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001c4418,248,drafts/game/UnkTU257/fn_71001c4418.cpp,operations,38.7,36,verdict-followups,behaves fell to inconclusive under the helper mutation gate (#1171; R2-17); 2026-12-14

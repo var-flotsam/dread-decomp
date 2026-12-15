@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010cde34,596,drafts/game/CEnemyMovement/CEnemyMovement_Update_l0cde34.cpp,conditions,96.0,6,lean-z,loop counter i++ > 8 gets LFTR (add/cmp #10/b.eq) instead of cmp #8/add/b.hi; same form matches inlined in Unk

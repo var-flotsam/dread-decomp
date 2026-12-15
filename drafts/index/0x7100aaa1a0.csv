@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100aaa1a0,1328,drafts/game/CBombMovement/fn_7100aaa1a0.cpp,operations,41.0,195,sib-cloud-b,spin block: original tests xform flags with ldrb and reloads flags at the GetAngle/SetAngle merge; ours keeps

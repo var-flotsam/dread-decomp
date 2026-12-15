@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ad24d0,568,drafts/game/UnkTU1629/UnkTU1629_Insert_lad24d0.cpp,operations,51.4,66,lean-nt1k,our build tail-merges the shift path's final data[index] address with the append path's (3 fewer insns); rest

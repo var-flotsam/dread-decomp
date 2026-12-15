@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710046a5f4,1048,drafts/game/UnkTU687/fn_710046a5f4.cpp,operations,13.4,224,lean-w2-20261205,original keeps &self->owner in x23 and has 0x20 locals area; ours rematerializes self+8 so frame/ops shift

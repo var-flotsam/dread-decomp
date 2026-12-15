@@ -270,32 +270,36 @@ UnkTileElemVector_ovb0028* fn_71007616e8(UnkTileStatesMap_ovb0028* self, UnkTile
 }
 
 // Shrinks both arrays to the count.
-void fn_7100760bf0(UnkTileStatesMap_ovb0028* self) {
-    if (self->count == self->capacity)
-        return;
-    auto* values = static_cast<UnkTileElemVector_ovb0028*>(
-        self->allocator->Allocate((u64)self->count * sizeof(UnkTileElemVector_ovb0028), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
-    if (UnkTileElemVector_ovb0028* src = self->values) {
-        UnkTileElemVector_ovb0028* dst = values;
-        for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
-            MoveVector(dst, src);
-            src->Free();
-        }
-        self->allocator->Free(self->values);
+// One text for fn_7100760bf0 and its exact copy fn_7100eb166c, the same code at other addresses:
+#define COPIES_OF_FN_7100760BF0(addr)                                                                                    \
+    void fn_##addr(UnkTileStatesMap_ovb0028* self) {                                                                     \
+        if (self->count == self->capacity)                                                                               \
+            return;                                                                                                      \
+        auto* values = static_cast<UnkTileElemVector_ovb0028*>(                                                          \
+            self->allocator->Allocate((u64)self->count * sizeof(UnkTileElemVector_ovb0028), 8, self->flags));            \
+        auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags)); \
+        if (UnkTileElemVector_ovb0028* src = self->values) {                                                             \
+            UnkTileElemVector_ovb0028* dst = values;                                                                     \
+            for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {                                                        \
+                MoveVector(dst, src);                                                                                    \
+                src->Free();                                                                                             \
+            }                                                                                                            \
+            self->allocator->Free(self->values);                                                                         \
+        }                                                                                                                \
+        if (CStrId* src = self->keys) {                                                                                  \
+            CStrId* dst = keys;                                                                                          \
+            for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {                                                        \
+                new (dst) CStrId(*src);                                                                                  \
+                src->Reset();                                                                                            \
+            }                                                                                                            \
+            self->allocator->Free(self->keys);                                                                           \
+        }                                                                                                                \
+        self->values = values;                                                                                           \
+        self->keys = keys;                                                                                               \
+        self->capacity = self->count;                                                                                    \
     }
-    if (CStrId* src = self->keys) {
-        CStrId* dst = keys;
-        for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
-            new (dst) CStrId(*src);
-            src->Reset();
-        }
-        self->allocator->Free(self->keys);
-    }
-    self->values = values;
-    self->keys = keys;
-    self->capacity = self->count;
-}
+COPIES_OF_FN_7100760BF0(7100760bf0)
+COPIES_OF_FN_7100760BF0(7100eb166c)
 
 // Copy constructor.
 void fn_71007605c4(UnkTileStatesMap_ovb0028* self, const UnkTileStatesMap_ovb0028* other) {

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71000fdb1c,1212,drafts/game/UnkTU99/fn_71000fdb1c.cpp,operations,83.0,50,lean-r2ke,4 instructions short in the track loop (original keeps a failure flag in x27 and reloads the pool GOT); regist

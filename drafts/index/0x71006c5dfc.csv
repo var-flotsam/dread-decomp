@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006c5dfc,1144,drafts/game/CSluggerAIComponent/CSluggerAIComponent_AcidballInit_l6c5dfc.cpp,calls,15.7,239,lean-w5-20261205,event-find loop shape (peeled first iteration; count-based) and frame size 0x140 vs 0x120; opcodes ~89% in ord

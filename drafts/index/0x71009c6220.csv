@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009c6220,1204,drafts/game/CNavMeshItemStage/CNavMeshItemStage_Register_l9c6220.cpp,calls,15.6,219,lean-y,calls 21 vs 18 (tail-duplicated manager/lookup calls); map Find end/null check form; ALIAS 15.6->56.8% with st

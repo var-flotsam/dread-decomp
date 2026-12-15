@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100949db0,1092,drafts/game/UnkTU1428/fn_7100949db0.cpp,operations,65.6,86,lean-fam0a,hits tail at +0x974: original six separate 8-byte zero stores; ours paired (stp); hit-list destructor loop blo

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010cd348,340,drafts/game/CEnemyMovement/fn_71010cd348.cpp,control flow,9.4,67,lean-b4,state test (id<=6 and not locked) compiles to bics/cset; original ccmp with state-found path inlined different; any-kind test (RULES 11; 2026-12-03): fail; it returns where the original makes a call; not to be promoted unchanged

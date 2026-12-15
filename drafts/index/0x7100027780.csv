@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100027780,272,drafts/game/UnkTU33/UnkTU33_DestroyStatics_l027780.cpp,calls,30.7,45,lean-nt400-b,original sinks the shared blr of the std::function destroy/destroy_deallocate select; ours does not merge (300

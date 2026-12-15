@@ -20,7 +20,8 @@
   coord.py land [--tag T] [--base REF]
                           grade every match again, check its declarations against the tree and `git add` it;
                           a file that does not match any more becomes a draft. The landed function's old draft
-                          (file and drafts/INDEX.csv row) is removed and staged with it (drafts.py absorb).
+                          (file and its row, drafts/index/<address>.csv) is removed and staged with it (drafts.py
+                          absorb).
                           Commits nothing. A match the declaration check names, or whose file was moved to drafts/
                           (a row there), is `held` (with its reason), not `failed`; stats counts it apart. An entry
                           an earlier run of a continued queue handled (`landed_by` another tag, or a function the
@@ -28,8 +29,8 @@
                           naming the files, nothing graded) while anything under tools/ differs from the commit
                           checked out, or a commit of this branch changed it since its merge base with --base
                           (origin/main) (verifiers.py: a worker's edit of what grades it)
-  coord.py file --tag T   every function that did not match goes to drafts/ with a graded row of
-                          drafts/INDEX.csv (tools/drafts.py), `from` = T; the registers-only ones are listed in
+  coord.py file --tag T   every function that did not match goes to drafts/ with a graded row
+                          (drafts/index/, tools/drafts.py), `from` = T; the registers-only ones are listed in
                           build/lean/registers.txt (LF line ends) for tools/permute.py and tools/equiv_test.py;
                           a draft is graded as the worker graded it (its includes written for its src/ folder);
                           one that does not compile is reported as FILING FAILED and counted, a note (exit 0); a function
@@ -44,7 +45,7 @@
                           rates; the attempt each match came on (try.py's count; "after the budget" for a
                           filed match), which is what the attempt budget is set from
   coord.py reset-running  requeue jobs left "running" by an interrupted wave
-  coord.py finish --tag T --all-workers-back [--from N] [--accept 10] [--base REF]
+  coord.py finish --tag T --all-workers-back [--from N] [--base REF]
                           COORDINATOR.md's steps 5 to 11 in one command (finish.py), once every worker is back
                           (--all-workers-back: steps 5 and 6 pass --ended): each step's full output to
                           build/lean/finish/, one line a step on the terminal, a stop only where a person must look
@@ -407,7 +408,7 @@ def changed_headers():
 
 
 def draft_addresses():
-    """The addresses that have a row in drafts/INDEX.csv."""
+    """The addresses that have a draft's row (drafts/index/)."""
     sys.path.insert(0, str(ROOT / "tools"))
     import drafts
     drafts.init(VERSION)
@@ -456,7 +457,7 @@ def land(q, tag=None, tree=None, base="origin/main"):
         if not (ROOT / f).exists():
             drafted = draft_addresses() if drafted is None else drafted
             if int(e["addr"], 16) in drafted:
-                e["status"], e["held"] = "held", "moved to drafts/ (a row of drafts/INDEX.csv)"
+                e["status"], e["held"] = "held", "moved to drafts/ (a row in drafts/index/)"
                 print(f"SKIP 0x{e['addr']}: held, its text is in drafts/ ({f} is not in src/)")
             else:
                 print("MISSING", f)
@@ -502,7 +503,7 @@ def land(q, tag=None, tree=None, base="origin/main"):
 
 
 def retire_drafts(q, landed):
-    """Remove the draft (file and drafts/INDEX.csv row) of each function that now matches in src/, through
+    """Remove the draft (file and drafts/index/ row) of each function that now matches in src/, through
     tools/drafts.py absorb (the code `drafts.py absorb --write` runs), and stage the removals. A draft the file
     does not define the function of is left and named. 1 when one was left, else 0."""
     sys.path.insert(0, str(ROOT / "tools"))
@@ -528,7 +529,7 @@ def retire_drafts(q, landed):
         gone += [r["file"] for r in mine if r not in rows]
     if gone:
         drafts.write_index(rows)
-        subprocess.run(["git", "add", "-A", "--", "drafts/INDEX.csv", *gone], cwd=ROOT)   # a draft never committed is no error
+        subprocess.run(["git", "add", "-A", "--", "drafts/index", *gone], cwd=ROOT)   # a draft never committed is no error
         print(f"{len(gone)} superseded draft{'s' if len(gone) != 1 else ''} retired and staged")
     return 1 if left else 0
 

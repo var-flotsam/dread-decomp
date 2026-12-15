@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b93f54,880,drafts/game/UnkTU1734/fn_7100b93f54.cpp,build fails,,,lean-sib3,the two button-list member addresses are selected as offsets (ours) instead of two adds and a csel; sound sink | B3 (2026-12-01): still does not build: it declares g_unk_71729f0228 with another type than the tree's one declaration

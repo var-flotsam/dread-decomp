@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dd8540,1052,drafts/game/UnkTU2545/fn_7100dd8540.cpp,operations,54.3,119,lean-r2kh,frame 0x10 smaller: sound-id temp shares a stack slot with the popup callbacks (original keeps them apart); bo

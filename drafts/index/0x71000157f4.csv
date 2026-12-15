@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71000157f4,496,drafts/game/UnkTU23/UnkTU23_Blend_l0157f4.cpp,registers or order,12.9,108,lean-e,same instructions; register/order differ around loop start (values vs cursor kept in separate registers)

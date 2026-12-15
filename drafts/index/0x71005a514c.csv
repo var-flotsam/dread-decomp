@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005a514c,332,drafts/game/CGroundShockerAIComponent/CGroundShockerAIComponent_CanHit_l5a514c.cpp,control flow,34.9,54,lean-e,control flow of the final condition: original tests vulnerable; collision; then fuses (object != 0) & thawed;

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010f8b98,1740,drafts/game/UnkTU2702/fn_71010f8b98.cpp,operations,57.8,183,lean-sib3,id-group loop addressing (group base from items array) and vtable GOT load order; opcodes 98.5% in order; atte

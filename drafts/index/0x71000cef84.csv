@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71000cef84,84,drafts/game/UnkTU83/UnkTU83_EraseAt_l0cef84.cpp,operations,42.9,11,lean-z,original loads data in preheader and loop latch; ours keeps one load at the loop top (one instruction short)

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100938fcc,772,drafts/game/CMultiModelUpdaterComponent/fn_7100938fcc.cpp,registers or order,97.9,4,lean-r2ke,"create path: original reloads the model (+0x50) before the scale call (fn_71001435f0); ours reuses the created | 2026-12-08: builds since UnkGameManagerIdTable has field_0xd18 (id table fold); does not match (registers or order, 4 instructions)"

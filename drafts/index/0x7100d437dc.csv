@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d437dc,280,drafts/game/logic/collision/CCollider/CCollider_EraseAt_ld437dc.cpp,operations,61.4,27,ready-20261215e,original keeps the index in x21 and compares it as 32-bit in the final count check; our loop counter (u64) is

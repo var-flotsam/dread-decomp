@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710049a34c,792,drafts/game/CChozoWarriorAIComponent/fn_710049a34c.cpp,operations,43.4,110,lean-fam0a,stack layout: one slot fewer (matrices at 8- not 16-byte offsets); -pi/2 kept as a 64-bit pair; extra x27 save

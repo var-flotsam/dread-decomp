@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710015c020,124,drafts/game/UnkTU178/UnkTU178_BuildRotScale_l15c020.cpp,operations,48.4,15,lean-nt400-b,original emits separate fneg right after sinf and schedules muls differently; ours fuses to fnmul

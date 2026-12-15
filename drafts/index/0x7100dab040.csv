@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dab040,1164,drafts/game/CAIManager/CTunableAIManager/fn_7100dab040.cpp,operations,38.8,177,pilot14s,stack slots: UnkStrIdHandle does not share the rumble params slot (sp+8); 94% opcodes same order; 1 extra insn

@@ -1535,7 +1535,7 @@ class PrepareMain(unittest.TestCase):
              0x7100000300: (200, "fn_7100000300", "U")}    # no reference, lined 0.40: admitted at 0.35
     LINED = {0x7100000100: 0.10, 0x7100000200: 0.20, 0x7100000300: 0.40}
 
-    def run_main(self, *argv, drafts=None, funcs=None, dirty="", taken=None, pool=False):
+    def run_main(self, *argv, drafts=None, funcs=None, dirty="", taken=None, pool=False, proved=()):
         prepare = load("prepare")
         funcs = funcs or self.FUNCS
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -1574,6 +1574,7 @@ class PrepareMain(unittest.TestCase):
                                 else ["--addrs", str(addrs)]), *argv]
         patches = [mock.patch.object(prepare, "OUT", out), mock.patch.object(prepare, "ROOT", tmp),
                    mock.patch.object(prepare, "live_queues", lambda root, base: dict(taken or {})),
+                   mock.patch.object(prepare, "proved_addresses", lambda: frozenset(proved)),
                    mock.patch.object(prepare.context, "load_functions", lambda: dict(funcs)),
                    mock.patch.object(prepare, "current_diff", lambda f, x: ("", 50.0, "operations", False)),
                    mock.patch.object(prepare.context, "Binary", Binary),
@@ -1658,6 +1659,37 @@ class PrepareMain(unittest.TestCase):
         self.assertEqual(cfg["admission"]["off"], "from-src")
         self.assertIsNone(refused)
         self.assertNotIn("kept out by admission", printed)
+
+    def test_from_src_takes_majors_and_minors_only_with_minors_and_never_a_proved_one(self):
+        # The 2026-12-15 audit, section 2.11, unparked the M last mile only; a proved minor is the permuter's.
+        funcs = {0x7100000100: (200, "fn_7100000100", "M"), 0x7100000200: (200, "fn_7100000200", "m"),
+                 0x7100000300: (200, "fn_7100000300", "m")}
+        queued, _, printed, _ = self.run_main("--from-src", funcs=funcs)
+        self.assertEqual(queued, ["7100000100"])
+        self.assertIn("0x7100000200 left out: status m: the minors' line is parked", printed)
+        queued, _, printed, _ = self.run_main("--from-src", "--minors", funcs=funcs, proved={0x7100000300})
+        self.assertEqual(sorted(queued), ["7100000100", "7100000200"])
+        self.assertIn("prepare: 0x7100000300 left out: status m with a proved verdict: verified equivalent, its match "
+                      "is the permuter's (tools/permute.py)", printed)
+
+    def test_from_src_never_takes_a_function_in_a_generated_source(self):
+        prepare = load("prepare")
+        funcs = {0x7100000100: (200, "fn_7100000100", "M"), 0x7100000200: (200, "fn_7100000200", "M"),
+                 0x7100000300: (200, "fn_7100000300", "U")}
+        where = {0x7100000100: {"src/tables/boss_rush_7100000100.cpp"},
+                 0x7100000200: {"src/game/a.cpp", "src/game/b.cpp"}, 0x7100000300: {"src/game/c.cpp"}}
+        work, left = prepare.last_mile(set(funcs), funcs, where)
+        self.assertEqual(work, [])
+        self.assertEqual(left, [
+            "prepare: 0x7100000100 left out: defined in a generated source (src/tables/boss_rush_7100000100.cpp), "
+            "which is regenerated, never edited by hand",
+            "prepare: 0x7100000200 left out: --from-src takes a function defined in exactly one src/ file (2 files)",
+            "prepare: 0x7100000300 left out: --from-src takes a function of status M (status U)"])
+
+    def test_minors_goes_with_from_src(self):
+        with self.assertRaises(SystemExit) as stop:
+            self.run_main("--minors")
+        self.assertIn("--minors goes with --from-src", str(stop.exception.code))
 
     def test_from_src_refuses_a_target_with_uncommitted_changes(self):
         funcs = {x: (s, n, "M") for x, (s, n, _) in self.FUNCS.items()}

@@ -76,7 +76,7 @@ class ToolAndContentTogether(unittest.TestCase):
             return policy_check.main(), out.getvalue()
 
     def test_a_verifier_with_src_and_drafts_passes(self):
-        status, out = self.run_base(["tools/trymatch.py", "src/game/a.cpp", "drafts/INDEX.csv"])
+        status, out = self.run_base(["tools/trymatch.py", "src/game/a.cpp", "drafts/index/0x7100000100.csv"])
         self.assertEqual(status, 0, out)
         self.assertIn("policy: 3 files checked, 0 problems", out)
 

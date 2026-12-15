@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002a9170,624,drafts/game/UnkTU365/fn_71002a9170.cpp,operations,29.5,108,lean-r2kh,std::function arg temps in swapped stack slots; &seg->end hoisted before the direction loads; bad_function_cal

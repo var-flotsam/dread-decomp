@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100543cd0,1224,drafts/game/UnkTU811/UnkTU811_Spread_l543cd0.cpp,registers or order,98.4,5,lean-w2,mean division order (y first in original) with s9/s10 sums; and stp/mov order in the spreads push

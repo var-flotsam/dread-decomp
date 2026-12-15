@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005fcea4,248,drafts/game/CKraidAIComponent/fn_71005fcea4.cpp,operations,40.3,35,lean-fam0a,ours tests the target before the life pointer; the state search guard tests count; the original count*8 (the s

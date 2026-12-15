@@ -36,10 +36,20 @@
                                     that already match and look most like it, with their source, at the end of its
                                     context (similar.py)
   --from-src                        with --addrs: the last mile. Takes functions already in src/ that do not match
-                                    (status M or m, defined in exactly one file) instead of status-U ones. The
-                                    target is that file, edited in place; the context opens with `ALREADY IN src/`,
-                                    then the file's text and its difference from the original now (trymatch, graded
-                                    at prepare time), and the worker follows worker.md, "A target already in src/"
+                                    (status M, defined in exactly one file, not under a generated directory of
+                                    src/, which is regenerated and never edited by hand) instead of status-U ones.
+                                    The target is that file, edited in place; the context opens with `ALREADY IN
+                                    src/`, then the file's text and its difference from the original now
+                                    (trymatch, graded at prepare time), and the worker follows worker.md, "A target
+                                    already in src/". The M line is no longer parked (the 2026-12-15 audit, section
+                                    2.11): a last-mile batch of majors is an ordinary lean batch
+                                    (tools/batch/README.md, "Batches"), paced like any other; the pilot's 16 queued
+                                    jobs that never ran (#913) go first (COORDINATOR.md, step 2)
+  --minors                          with --from-src: status m functions too, but never one with a `proved` verdict
+                                    (verified equivalent: its match is the permuter's, tools/permute.py, not a
+                                    model's). The minors' line is still parked, with its own recipe and stop rule
+                                    (docs/reference.md, "The minors' last mile"): a run with --minors is the
+                                    owner's call, not a batch of the "Batches" shape
   --no-prior-drafts                 leave out the prior attempts below
   --prior-draft-chars N             the most characters of a prior attempt's text in a context (default 6000)
   --stop-usd-per-kb X --stop-after N
@@ -90,7 +100,7 @@ build/lean/ctx/<addr>.txt (annotated disassembly + headers that already declare 
 reference matches). The kit runs in place from tools/batch/lean/; everything it writes is under build/lean/ of the
 worktree.
 
-A prior attempt. By default a function with a row in drafts/INDEX.csv gets that draft's text in its context,
+A prior attempt. By default a function with a draft (a row in drafts/index/) gets that draft's text in its context,
 headed by its recorded difference (operations, control flow, calls, registers or order, build fails), its
 similarity and its note, and marked as a non-matching attempt to improve on, not a reference (the run of
 2026-12-01 queued 98 functions, 94 of which had a draft their workers never saw). The text is bounded: at most
@@ -249,16 +259,13 @@ def live_queues(root=ROOT, base="origin/main", git=None):
 
 
 def draft_index(root=ROOT):
-    """{address: its drafts/INDEX.csv row}, or {} without the file."""
-    path = Path(root) / "drafts" / "INDEX.csv"
-    if not path.is_file():
-        return {}
-    with path.open(newline="", encoding="utf-8") as fh:
-        return {int(r["address"], 16): r for r in csv.DictReader(fh) if r.get("address")}
+    """{address: its draft's row} (drafts/index/, tools/dread/drafts_index.py), or {} without the folder."""
+    from dread import drafts_index
+    return {int(r["address"], 16): r for r in drafts_index.read(drafts_index.directory(root)) if r.get("address")}
 
 
 def prior_draft(row, root=ROOT, limit=PRIOR_DRAFT_CHARS):
-    """(context lines, the queue entry's `draft`) for a drafts/INDEX.csv row, or ([], None) when its file is
+    """(context lines, the queue entry's `draft`) for a draft's row (drafts/index/), or ([], None) when its file is
     missing. The text is cut at a line boundary to at most `limit` characters."""
     path = Path(root) / row["file"]
     try:
@@ -281,7 +288,43 @@ def prior_draft(row, root=ROOT, limit=PRIOR_DRAFT_CHARS):
 
 
 IN_SRC = "ALREADY IN src/"   # the first words of a --from-src context; worker.md, "A target already in src/"
-SRC_STATUSES = ("M", "m")
+SRC_STATUSES = ("M",)          # the last mile the 2026-12-15 audit unparked (section 2.11): majors only
+MINOR = "m"                    # only with --minors, and never a proved one (last_mile())
+
+
+def proved_addresses() -> frozenset[int]:
+    """The functions with a `proved` verdict under today's rules (tools/equiv_test.py's addresses_with): verified
+    equivalent, tier 2, whose match is the permuter's to find, not a model's (CLAUDE.md, "Proof tiers")."""
+    import equiv_test
+    return equiv_test.addresses_with(equiv_test.PROVED)
+
+
+def last_mile(want, funcs, where, minors=False, proved=frozenset()):
+    """(the functions of `want` a --from-src run takes, a line for each it leaves out). It takes a function of status
+    M (with `minors`, also an m that is not in `proved`) defined in exactly one src/ file (`where`: defining_files())
+    outside the generated directories, which are never edited by hand (CLAUDE.md, "Generated sources")."""
+    import progress
+    generated = tuple(f"src/{d}/" for d in sorted(progress.GENERATED_DIRS))
+    work, out = [], []
+    for x in sorted(want):
+        status = funcs.get(x, (0, 0, "?"))[2]
+        files = where.get(x, ())
+        if status == MINOR and not minors:
+            why = ("status m: the minors' line is parked (its own recipe and stop rule; a proved one is the "
+                   "permuter's); --minors takes an unproved one")
+        elif status == MINOR and x in proved:
+            why = "status m with a proved verdict: verified equivalent, its match is the permuter's (tools/permute.py)"
+        elif status not in SRC_STATUSES and status != MINOR:
+            why = f"--from-src takes a function of status M (status {status})"
+        elif len(files) != 1:
+            why = f"--from-src takes a function defined in exactly one src/ file ({len(files)} files)"
+        elif next(iter(files)).startswith(generated):
+            why = f"defined in a generated source ({next(iter(files))}), which is regenerated, never edited by hand"
+        else:
+            work.append(x)
+            continue
+        out.append(f"prepare: 0x{x:x} left out: {why}")
+    return work, out
 
 
 def defining_files(defs):
@@ -353,9 +396,13 @@ def main():
                     help="queue order: size (small first, the default), nearest (best match to a matched function "
                          "first) or given (the order of the --addrs file)")
     ap.add_argument("--from-src", action="store_true",
-                    help="with --addrs: functions already in src/ that do not match (M or m), edited in place")
+                    help="with --addrs: functions already in src/ that do not match (status M; not in a generated "
+                         "source), edited in place")
+    ap.add_argument("--minors", action="store_true",
+                    help="with --from-src: also status m functions without a proved verdict (the minors' line, "
+                         "parked: the owner's call)")
     ap.add_argument("--no-prior-drafts", action="store_true",
-                    help="leave a function's drafts/INDEX.csv draft out of its context")
+                    help="leave a function's draft (a row in drafts/index/) out of its context")
     ap.add_argument("--prior-draft-chars", type=int, default=PRIOR_DRAFT_CHARS,
                     help="the most characters of a prior attempt's text in a context")
     ap.add_argument("--seed", type=int, default=1109)
@@ -393,6 +440,8 @@ def main():
     funcs = context.load_functions()
     if a.from_src and not a.addrs:
         sys.exit("prepare: --from-src takes the functions an --addrs file lists")
+    if a.minors and not a.from_src:
+        sys.exit("prepare: --minors goes with --from-src")
     if a.order == "given" and not a.addrs:
         sys.exit("prepare: --order given keeps the order of an --addrs file")
     defs = subprocess.run(["git", "grep", "-nE", r"^[A-Za-z].*\bfn_[0-9a-f]{10}\(.*\)\s*(const\s*)?\{?$", "--",
@@ -418,10 +467,9 @@ def main():
     if a.addrs or a.drafts:
         want = set(listed) if a.addrs else set(draft_src)
         if a.from_src:
-            work = [x for x in want if funcs.get(x, (0, 0, ""))[2] in SRC_STATUSES and len(where.get(x, ())) == 1]
-            for x in sorted(want - set(work)):
-                print(f"prepare: 0x{x:x} left out: --from-src takes a function of status M or m defined in one src/ "
-                      f"file (status {funcs.get(x, (0, 0, '?'))[2]}, {len(where.get(x, ()))} files)")
+            work, left = last_mile(want, funcs, where, a.minors, proved_addresses() if a.minors else frozenset())
+            for line in left:
+                print(line)
             targets = sorted({f for x in work for f in where[x]})
             dirty = subprocess.run(["git", "status", "--porcelain", "--", *targets], cwd=ROOT, capture_output=True,
                                    text=True) if targets else None

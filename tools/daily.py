@@ -12,7 +12,7 @@ that day on --ref (the committer's own date), so the record costs main no commit
                says when that line was last regenerated, since only a run with check.py's cache writes it.
                The CSV keeps the column names finished_pct and finished_functions for its readers
   untouched    `U` bytes
-  drafts       rows of drafts/INDEX.csv
+  drafts       drafts with a row (drafts/index/; drafts/INDEX.csv before 2026-12-15)
 
 Each day also shows the change from the day before. With --now, a last row "now" is added from the
 working tree; when build/check/<version>/ is present its clean-in-form figure is computed fresh
@@ -90,7 +90,15 @@ def finished_from_handoff(text: str) -> tuple[float | None, int | None]:
 
 
 def drafts_count(text: str) -> int:
+    """The rows of a table in the old one-file form (drafts/INDEX.csv, before 2026-12-15)."""
     return max(0, sum(1 for ln in text.splitlines() if ln.strip()) - 1)
+
+
+def drafts_at(ref: str) -> int:
+    """How many drafts have a row at `ref`: one file a row under drafts/index/, or the old one table before the
+    split (tools/dread/drafts_index.py)."""
+    rows = [p for p in changed_paths.own_files(ROOT, ref, "drafts/index") if p.endswith(".csv")]
+    return len(rows) if rows else drafts_count(show(ref, "drafts/INDEX.csv"))
 
 
 def row_at(ref: str, day: str) -> dict:
@@ -102,7 +110,7 @@ def row_at(ref: str, day: str) -> dict:
     as_of = git("log", "-1", "--format=%cI", ref, "--", "docs/HANDOFF.md").strip()[:16].replace("T", " ")
     return {"day": day, "commit": git("rev-parse", "--short=8", ref).strip(), **status_totals(rows),
             "finished_pct": pct, "finished_functions": n, "finished_as_of": as_of,
-            "drafts": drafts_count(show(ref, "drafts/INDEX.csv"))}
+            "drafts": drafts_at(ref)}
 
 
 def history(ref: str, days: int) -> list[dict]:
@@ -128,16 +136,15 @@ def now_row(version: str) -> dict:
     from dread import functions
     rows = functions.rows()
     r = {"day": "now", "commit": git("rev-parse", "--short=8", "HEAD").strip(), **status_totals(rows),
-         "drafts": drafts_count((ROOT / "drafts" / "INDEX.csv").read_text(encoding="utf-8"))}
+         "drafts": sum(1 for p in (ROOT / "drafts" / "index").glob("*.csv"))}
     if (ROOT / "build" / "check" / version).is_dir():
         import progress
         progress.VERIFIED = progress.verified_addresses()
         progress.TESTED = progress.tested_addresses()
         progress.FUNCTIONAL = progress.functional_addresses()
         counted = [x for x in rows if x["status"] != "L"]
-        qa = progress.quality_by_address(version, counted)
-        h = progress.headline(progress.quality_report(version, counted, qa=qa),
-                              progress.names_report(version, counted, qa))
+        _, quality, names = progress.quality_names(version, counted)   # memoised: a second run on this tree is quick
+        h = progress.headline(quality, names)
         r.update(finished_pct=100 * h["bytes"] / r["total_bytes"],
                  finished_functions=h["functions"], finished_as_of="computed now")
     else:

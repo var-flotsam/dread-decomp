@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100706b10,1532,drafts/game/UnkTU1130/UnkTU1130_FindPath_l706b10.cpp,control flow,4.4,366,lean-q,early path now bl+b (query declared at top); self->path address not hoisted before 0x12ac0 test; rest of diff

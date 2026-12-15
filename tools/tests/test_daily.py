@@ -24,6 +24,15 @@ class Figures(unittest.TestCase):
         self.assertEqual(daily.drafts_count("address,size\n0x1,4\n0x2,8\n"), 2)
         self.assertEqual(daily.drafts_count(""), 0)
 
+    def test_drafts_at_counts_row_files_and_falls_back_to_the_old_table(self):
+        from unittest import mock
+        with mock.patch.object(daily.changed_paths, "own_files",
+                               lambda root, ref, d: ["drafts/index/0x1.csv", "drafts/index/0x2.csv", "drafts/index/x"]):
+            self.assertEqual(daily.drafts_at("HEAD"), 2)
+        with mock.patch.object(daily.changed_paths, "own_files", lambda root, ref, d: []), \
+                mock.patch.object(daily, "show", lambda ref, path: "address\n0x1\n0x2\n0x3\n"):
+            self.assertEqual(daily.drafts_at("HEAD~100"), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

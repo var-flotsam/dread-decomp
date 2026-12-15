@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006f4fc0,324,drafts/game/CAINavigationComponent/CAINavigationComponent_Face_l6f4fc0.cpp,registers or order,84.0,13,lean-e,order of the two loads/stores of the fixed-direction copy and of the dy/dz loads (s9/s10 swapped)

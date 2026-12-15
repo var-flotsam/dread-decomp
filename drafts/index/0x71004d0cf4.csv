@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004d0cf4,1976,drafts/game/CCooldownXBossAIComponent/fn_71004d0cf4.cpp,control flow,5.1,440,lean-r2kb,original addresses all phase data through one base (self+0x15150); ours hoists separate field addresses; frame

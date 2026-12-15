@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100558948,644,drafts/game/UnkTU811/UnkTU811_FindDoor_l558948.cpp,operations,88.8,16,lean-n,loop guard: original tests count*24 (byte size) for zero; ours tests count; rest of body lines up

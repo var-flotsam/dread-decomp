@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d5ac50,852,drafts/game/UnkTU2510/UnkTU2510_Remove_ld5ac50.cpp,control flow,5.1,202,lean-m,items-loop guard: original tests count*8 (lsl+cbz) and keeps base and iterator in separate registers; ours fol

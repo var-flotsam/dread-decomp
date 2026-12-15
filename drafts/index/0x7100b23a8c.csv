@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b23a8c,1892,drafts/game/GUI/CGlobalMapComposition/CGlobalMapComposition_Ctor_lb23a8c.cpp,operations,91.8,39,lean-band4k-20261214,no result file; rebuilt by coord.py from try.py's count (last KIND operations)

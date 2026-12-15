@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100fc1cd8,628,drafts/game/UnkTU2619/fn_7100fc1cd8.cpp,calls,12.6,135,equiv-guard-reach-20261205,lost behaves under rules 12: 97% coverage; reference-count decrements reaching zero and an acquire after the guard was set go one way

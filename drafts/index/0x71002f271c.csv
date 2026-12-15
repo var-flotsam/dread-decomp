@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002f271c,600,drafts/game/CPlaythroughDef/fn_71002f271c.cpp,control flow,30.7,104,lean-r2kg,&list+0x40 kept live in a register (extra x28 save); one branch fewer (likely the count!=0 check folded); 57%

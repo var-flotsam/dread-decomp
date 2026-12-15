@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71000f0ad8,1120,drafts/game/UnkTU94/UnkTU94_ApplyField_l0f0ad8.cpp,control flow,3.6,267,ready-20261215i,early stop; control flow 33 vs 34 branches; frame 0xc0 vs 0xb0; extra saved register; CStrId scope and tempora

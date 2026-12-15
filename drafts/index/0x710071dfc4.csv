@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710071dfc4,696,drafts/game/CAudioComponent/fn_710071dfc4.cpp,control flow,22.4,134,lean-sib2,erase loop control flow: original re-tests it==end after erase and sinks the not-stopped advance; opcodes 96.8

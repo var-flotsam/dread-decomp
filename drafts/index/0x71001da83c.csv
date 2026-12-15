@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001da83c,2684,drafts/game/UnkTU260/fn_71001da83c.cpp,operations,6.6,612,pilot14s,KIND operations; 97% opcodes in order; 671 vs 656 instrs; ring-state clear at +0xadb8 block layout and stack s
