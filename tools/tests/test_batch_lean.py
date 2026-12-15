@@ -238,7 +238,11 @@ class Brief(unittest.TestCase):
         self.assertNotIn("Ghidra", text)
 
     def test_ghidra_s_view_is_for_reading(self):
-        text = coord.prompt(entry(), "sonnet", 6, {"ghidra": True})
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(coord, "OUT", Path(tmp)):
+            self.assertNotIn("Ghidra", coord.prompt(entry(), "sonnet", 6, {"ghidra": True}))   # prepare got none
+            (Path(tmp) / "ghidra").mkdir()
+            (Path(tmp) / "ghidra" / "7100000100.txt").write_text("view", encoding="utf-8")
+            text = coord.prompt(entry(), "sonnet", 6, {"ghidra": True})
         self.assertIn("build/lean/ghidra/7100000100.txt", text)
         self.assertIn("Never copy its text", text)
 
@@ -303,8 +307,7 @@ class Cap(unittest.TestCase):
                 return mock.Mock(returncode=1, stdout="\n".join(lines) + "\n", stderr="")
 
             printed = []
-            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake), \
-                    mock.patch.object(grader, "verifier_refusal", lambda: None):
+            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake):
                 for _ in range(2):
                     buf = io.StringIO()
                     with mock.patch.object(grader.sys, "argv", ["try.py", "src/game/CFoo/CFoo_Get_l000100.cpp"]), \
@@ -329,8 +332,7 @@ class Cap(unittest.TestCase):
                 return mock.Mock(returncode=code, stdout="\n".join(lines) + "\n", stderr="")
 
             last, codes = [], []
-            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake), \
-                    mock.patch.object(grader, "verifier_refusal", lambda: None):
+            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake):
                 for _ in range(runs):
                     buf = io.StringIO()
                     with mock.patch.object(grader.sys, "argv", ["try.py", "src/game/CFoo/CFoo_Get_l000100.cpp"]), \
@@ -481,8 +483,7 @@ class Cap(unittest.TestCase):
                 return mock.Mock(returncode=1, stdout="\n".join(DIFFERS) + "\n", stderr="")
 
             printed = []
-            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake), \
-                    mock.patch.object(grader, "verifier_refusal", lambda: None):   # test_batch_lean_harness.py
+            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake):
                 for _ in range(3):
                     buf = io.StringIO()
                     with mock.patch.object(grader.sys, "argv", ["try.py", "src/game/CFoo/CFoo_Get_l000100.cpp"]), \
@@ -499,7 +500,7 @@ class Cap(unittest.TestCase):
     def test_wave_writes_the_budget_try_py_enforces(self):
         from unittest import mock
         q = [entry(), entry("large")]
-        q[1]["addr"] = "7100000200"
+        q[1]["addr"], q[1]["unit"] = "7100000200", 2
         # the run's config.json from a directory of its own, not the checkout's build/lean/
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "config.json").write_text(json.dumps({"per_worker": 1}), encoding="utf-8")
@@ -515,9 +516,10 @@ class Cap(unittest.TestCase):
             e["addr"], e["unit"] = f"71000001{i}0", unit
             q.append(e)
         jobs = coord.wave(q, 8, per_worker=3, cfg={"model": "sonnet", "budget": 3})
-        self.assertEqual([j["addrs"] for j in jobs],
-                         [["7100000100", "7100000110", "7100000130"], ["7100000120"], ["7100000140"]])
-        self.assertTrue(all(e["status"] == "running" and e["budget"] == 3 for e in q))
+        # one job a unit a wave: unit 7's fourth function waits for a later wave
+        self.assertEqual([j["addrs"] for j in jobs], [["7100000100", "7100000110", "7100000130"], ["7100000120"]])
+        self.assertTrue(all(e["status"] == "running" and e["budget"] == 3 for e in q[:4]))
+        self.assertEqual(q[4]["status"], "queued")
         text = jobs[0]["prompt"]
         self.assertEqual(text.count("Follow tools/batch/lean/worker.md"), 1)
         self.assertIn("You have 3 functions", text)
@@ -539,8 +541,16 @@ class Cap(unittest.TestCase):
 
     def test_one_function_per_worker_is_still_the_default(self):
         q = [entry(), entry()]
-        q[1]["addr"] = "7100000200"
+        q[1]["addr"], q[1]["unit"] = "7100000200", 2
         self.assertEqual([j["addrs"] for j in coord.wave(q, 8, cfg={})], [["7100000100"], ["7100000200"]])
+
+    def test_a_unit_gets_no_job_while_one_of_it_runs(self):
+        q = [dict(entry(), unit=7, status="running"), dict(entry(), addr="7100000200", unit=7),
+             dict(entry(), addr="7100000300", unit=8)]
+        self.assertEqual([j["addrs"] for j in coord.wave(q, 8, cfg={})], [["7100000300"]])
+        self.assertEqual(q[1]["status"], "queued")
+        q[0]["status"] = "matched"
+        self.assertEqual([j["addrs"] for j in coord.wave(q, 8, cfg={})], [["7100000200"]])
 
     def test_stats_say_which_attempt_matched(self):
         q = [dict(entry(attempts=[dict(attempt("match", 100), graded=[60.0, 100.0], matched_on=2)]), status="matched",
@@ -659,8 +669,8 @@ class Meter(Transcripts):
         self.assertEqual([j["addrs"] for j in meter.tied_jobs([entry()], paths)], [{"7100000100": 512}])
 
 
-class StopLine(Transcripts):
-    """coord.py wave stops handing out jobs once the run is over its line."""
+class SpendLine(Transcripts):
+    """coord.py wave prints the run's spend figure beside the reference line; it never stops the run."""
 
     def queue(self, matched=1, failed=1):
         q = [dict(entry(attempts=[attempt("match", 100)]), addr=f"71000001{i}0", size=512, status="matched")
@@ -670,29 +680,46 @@ class StopLine(Transcripts):
         jobs = [self.job(e["addr"], addrs=((e["addr"], 512),)) for e in q]
         return q, jobs
 
-    def test_the_line_waits_for_enough_finished_functions(self):
+    def test_the_figure_waits_for_enough_finished_functions(self):
         q, jobs = self.queue(matched=0, failed=2)
-        self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 3}, jobs))
+        self.assertIsNone(coord.spend_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 3}, jobs))
 
-    def test_over_the_line_the_run_stops(self):
+    def test_over_the_line_it_says_so_and_is_no_stop(self):
         q, jobs = self.queue()
-        why = coord.stop_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 2}, jobs)
-        self.assertTrue(why.startswith("STOP LINE: 2 functions finished, 1 matched (0.5 KB)"))
-        self.assertIn("--past-stop-line", why)
+        line = coord.spend_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 2}, jobs)
+        self.assertTrue(line.startswith("SPEND: 2 functions finished, 1 matched (0.5 KB)"), line)
+        self.assertIn("(over the reference line of $0.01)", line)
+        self.assertIn("not a stop", line)
 
-    def test_at_or_under_the_line_it_goes_on(self):
+    def test_at_or_under_the_line(self):
         q, jobs = self.queue()
-        self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": 100.0, "stop_after": 2}, jobs))
+        self.assertIn("(at or under the reference line of $100.00)",
+                      coord.spend_line(q, {"stop_usd_per_kb": 100.0, "stop_after": 2}, jobs))
 
-    def test_no_match_at_all_is_over_any_line(self):
+    def test_no_match_at_all(self):
         q, jobs = self.queue(matched=0, failed=2)
-        self.assertIn("nothing matched", coord.stop_line(q, {"stop_usd_per_kb": 1000.0, "stop_after": 2}, jobs))
+        self.assertIn("nothing matched yet", coord.spend_line(q, {"stop_usd_per_kb": 1000.0, "stop_after": 2}, jobs))
 
-    def test_without_transcripts_it_warns_and_goes_on(self):
+    def test_without_transcripts_there_is_no_figure(self):
         q, _ = self.queue()
-        with contextlib.redirect_stderr(io.StringIO()) as err:
-            self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 2}, []))
-        self.assertIn("not applied", err.getvalue())
+        self.assertIsNone(coord.spend_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 2}, []))
+
+    def test_wave_hands_out_jobs_over_the_line(self):
+        q, jobs = self.queue(matched=1, failed=1)
+        q.append(dict(entry(), addr="7100000300", unit=3))
+        err = io.StringIO()
+        with mock.patch.object(coord, "CFG", {"stop_usd_per_kb": 0.01, "stop_after": 2}), \
+                mock.patch.object(coord.usage, "transcripts", lambda *a, **k: []), \
+                mock.patch.object(coord.usage, "tied_jobs", lambda *a: jobs), \
+                mock.patch.object(coord, "save", lambda q: None), \
+                mock.patch.object(coord, "load", lambda: q), \
+                mock.patch.object(coord, "record", lambda q: 0), \
+                mock.patch.object(coord.sys, "argv", ["coord.py", "wave", "8"]), \
+                contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(err):
+            code = coord.main()
+        self.assertIn(code, (0, None))
+        self.assertIn('"7100000300"', out.getvalue())
+        self.assertIn("SPEND:", err.getvalue())
 
 
 class WorkerDefinition(unittest.TestCase):
@@ -922,12 +949,12 @@ class FilingFixes(FilingBase):
             self.assertTrue((self.out / "filing" / m.group(1)).resolve().is_file(), text)
         self.assertFalse(list((self.out / "filing").glob("*.cpp")))   # the staged copy is not left behind
 
-    def test_a_compile_failure_is_loud_and_keeps_the_old_draft(self):
+    def test_a_compile_failure_is_a_note_and_keeps_the_old_draft(self):
         self.old_index = [{"address": "0x7100000100", "file": "drafts/game/fn.cpp", "difference": "operations",
                            "similarity": "40"}]
         self.grade_result = {"difference": "build fails", "similarity": "", "error": "unknown type name"}
         code, out = self.file(self.worker_draft())
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 0)   # a note since 2026-12-15 (the audit's A82), never a stop
         self.assertIn("FILING FAILED 0x7100000100", out)
         self.assertIn("FILING FAILED: 1 draft", out)
         self.assertNotIn("kept the draft there is", out)
@@ -935,7 +962,7 @@ class FilingFixes(FilingBase):
     def test_a_compile_failure_with_no_old_draft_is_counted_too(self):
         self.grade_result = {"difference": "build fails", "similarity": ""}
         code, out = self.file(self.worker_draft())
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 0)
         self.assertIn("FILING FAILED: 1 draft", out)
 
     def test_registers_txt_has_lf_ends(self):
@@ -1001,11 +1028,11 @@ class FilingFixes(FilingBase):
         self.assertEqual(e["status"], "failed")          # the queue keeps the worker's word
         self.assertEqual(meter.status_of(e), "matched")
         self.assertEqual(meter.status_of(other), "failed")
-        # reported on its own line, never in the headline matched count or the stop line's figure
+        # reported on its own line, never in the headline matched count or the spend figure
         s = meter.summary([e, other], [])
         self.assertEqual((s["matched"], s["filed_match"]), (0, {"functions": 1, "kb": 1.0}))
         self.assertIn("filed as match, not landed (not in the matched count): 1 function, 1.0 KB; drafts.py "
-                      "promote lands them", meter.beside_the_line(s))
+                      "promote lands them", meter.beside(s))
         st = coord.attempt_stats([e, other])
         self.assertEqual((st["matched_on_attempt"], st["filed_as_match_not_landed"]), ({}, ["0x7100000100"]))
         with contextlib.redirect_stdout(io.StringIO()) as printed:
@@ -1223,7 +1250,7 @@ class Recover(unittest.TestCase):
     def run_main(self, q, *argv):
         (self.out / "queue.json").write_text(json.dumps(q), encoding="utf-8")
         with mock.patch.object(coord, "Q", self.out / "queue.json"), \
-                mock.patch.object(coord, "stop_line", lambda q: None), \
+                mock.patch.object(coord, "spend_line", lambda q: None), \
                 mock.patch.object(coord, "wave", lambda q, k, per=None: []), \
                 mock.patch.object(coord.sys, "argv", ["coord.py", *argv]), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
@@ -1260,6 +1287,88 @@ class Recover(unittest.TestCase):
             self.assertEqual(grader.repo_path(Path(tmp) / "x.cpp"), (Path(tmp) / "x.cpp").as_posix())
 
 
+class LiveQueues(unittest.TestCase):
+    """prepare.py leaves out a function another live run has queued (the 2026-12-15 audit, A94)."""
+
+    def setUp(self):
+        self.prepare = load("prepare")
+        self.tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+    def tree(self, name, entries):
+        root = self.tmp / name
+        (root / "build" / "lean").mkdir(parents=True)
+        if entries is not None:
+            (root / "build" / "lean" / "queue.json").write_text(json.dumps(entries), encoding="utf-8")
+        return root
+
+    def found(self, roots, merged=(), dirty=()):
+        def git(args, cwd):
+            if args[:2] == ["worktree", "list"]:
+                return 0, "".join(f"worktree {r.as_posix()}\nHEAD {r.name}\nbranch refs/heads/{r.name}\n\n"
+                                  for r in roots)
+            if args[0] == "merge-base":
+                return (0 if args[2] in merged else 1), ""
+            if args[0] == "status":
+                return 0, (" M src/a.cpp\n" if Path(cwd).name in dirty else "")
+            raise AssertionError(args)
+        return self.prepare.live_queues(roots[0], "origin/main", git)
+
+    def test_a_running_or_unmerged_run_keeps_its_functions(self):
+        me = self.tree("me", [{"addr": "7100000900", "status": "queued"}])
+        busy = self.tree("busy", [{"addr": "7100000100", "status": "running"}])
+        open_pr = self.tree("open", [{"addr": "7100000200", "status": "matched"}])
+        self.assertEqual(self.found([me, busy, open_pr]), {0x7100000100: "busy", 0x7100000200: "open"})
+
+    def test_a_merged_clean_run_is_done(self):
+        me = self.tree("me", None)
+        done = self.tree("done", [{"addr": "7100000100", "status": "matched"}])
+        self.assertEqual(self.found([me, done], merged=("done",)), {})
+        self.assertEqual(self.found([me, done], merged=("done",), dirty=("done",)), {0x7100000100: "done"})
+
+    def test_this_worktree_s_own_queue_is_not_read(self):
+        me = self.tree("me", [{"addr": "7100000100", "status": "running"}])
+        self.assertEqual(self.found([me]), {})
+
+    def test_git_status_in_another_worktree_takes_no_lock(self):
+        me = self.tree("me", None)
+        other = self.tree("other", [{"addr": "7100000100", "status": "matched"}])
+        envs = []
+
+        def run(cmd, **kw):
+            envs.append((cmd[1], (kw.get("env") or {}).get("GIT_OPTIONAL_LOCKS")))
+            if cmd[1] == "worktree":
+                out = "".join(f"worktree {r.as_posix()}\nHEAD {r.name}\n\n" for r in (me, other))
+                return mock.Mock(returncode=0, stdout=out)
+            return mock.Mock(returncode=0, stdout="")   # merged (merge-base 0), clean (status empty)
+        with mock.patch.object(self.prepare.subprocess, "run", run):
+            self.assertEqual(self.prepare.live_queues(me, "origin/main"), {})
+        self.assertIn(("status", "0"), envs)
+        self.assertTrue(all(lock == "0" for _, lock in envs), envs)
+
+    def test_worktrees_are_read_from_git_s_list(self):
+        text = "worktree C:/a\nHEAD 1111\nbranch refs/heads/x\n\nworktree C:/b\nHEAD 2222\ndetached\n\n"
+        self.assertEqual(self.prepare.worktrees(text), [(Path("C:/a"), "1111"), (Path("C:/b"), "2222")])
+
+
+class GhidraView(unittest.TestCase):
+    def test_a_view_past_its_time_is_left_out_and_prepare_goes_on(self):
+        prepare = load("prepare")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "7100000100.txt"
+            slow = mock.Mock(side_effect=prepare.subprocess.TimeoutExpired(["ghidra"], 120))
+            with mock.patch.object(prepare.subprocess, "run", slow):
+                self.assertEqual(prepare.ghidra_view("7100000100", path, 120), "Ghidra ran past 120 s")
+            self.assertEqual(slow.call_args.kwargs["timeout"], 120)
+            failed = mock.Mock(return_value=mock.Mock(stdout="", stderr="no project", returncode=1))
+            with mock.patch.object(prepare.subprocess, "run", failed):
+                self.assertEqual(prepare.ghidra_view("7100000100", path), "no project")
+            self.assertFalse(path.exists())
+            ok = mock.Mock(return_value=mock.Mock(stdout="// Ghidra decompilation\n", stderr="", returncode=0))
+            with mock.patch.object(prepare.subprocess, "run", ok):
+                self.assertIsNone(prepare.ghidra_view("7100000100", path))
+            self.assertTrue(path.exists())
+
+
 class GivenOrder(unittest.TestCase):
     def test_the_list_s_order_is_kept(self):
         prepare = load("prepare")
@@ -1294,31 +1403,21 @@ class CoordinatorOverhead(Transcripts):
         self.assertTrue(self.coordinator("c3", printed_wave=False)["coordinator"])
         self.assertFalse(self.job()["coordinator"])
 
-    def test_the_stop_line_s_figure_is_unchanged_and_the_parts_are_beside_it(self):
+    def test_the_figure_counts_every_tied_transcript_with_no_split(self):
         q = [dict(entry(attempts=[attempt("match", 100)]), size=1024, status="matched")]
         worker, boss = self.job("a", addrs=(("7100000100", 1024),)), self.coordinator()
         s = meter.summary(q, [worker, boss])
         w, c = meter.dollars(worker)["total"], meter.dollars(boss)["total"]
-        # the headline, as before: every tied transcript, the coordinator's included
+        # every tied transcript, the coordinator's included; the overhead split went with the stop line (A101)
         self.assertEqual(s["jobs"], 2)
         self.assertAlmostEqual(s["usd_per_kb"], round(w + c, 4), places=4)
-        self.assertAlmostEqual(s["workers"]["usd_per_kb"], round(w, 4), places=4)
-        self.assertAlmostEqual(s["coordinator"]["usd"], round(c, 4), places=4)
+        self.assertNotIn("workers", s)
+        self.assertNotIn("coordinator", s)
         text = meter.report(s, 5.0)
-        self.assertIn("the stop line's figure: per matched function", text)
-        self.assertIn("workers only (not the stop line's figure)", text)
-        self.assertIn("coordinator overhead (inside the stop line's figure, as before)", text)
-
-    def test_the_stop_line_counts_the_coordinator_as_before(self):
-        q = [dict(entry(attempts=[attempt("match", 100)]), size=1024, status="matched")]
-        worker, boss = self.job("a", addrs=(("7100000100", 1024),)), self.coordinator()
-        w, c = meter.dollars(worker)["total"], meter.dollars(boss)["total"]
-        self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": (w + c) * 1.01, "stop_after": 1}, [worker, boss]))
-        why = coord.stop_line(q, {"stop_usd_per_kb": w * 1.01, "stop_after": 1}, [worker, boss])
-        self.assertTrue(why.startswith("STOP LINE"))       # over the line once the coordinator's cost is in
-        self.assertIn("workers only (not the stop line's figure)", why)
-        # the coordinator's transcript alone is still read, as before: the line applies
-        self.assertTrue(coord.stop_line(q, {"stop_usd_per_kb": 0.0001, "stop_after": 1}, [boss]).startswith("STOP"))
+        self.assertIn("per matched function", text)
+        self.assertIn("(reference line $5.00 per matched KB; a figure, not a stop)", text)
+        self.assertIn("(over the reference line", coord.spend_line(q, {"stop_usd_per_kb": w * 1.01, "stop_after": 1},
+                                                                   [worker, boss]))
 
 
 class Outcomes(unittest.TestCase):
@@ -1436,7 +1535,7 @@ class PrepareMain(unittest.TestCase):
              0x7100000300: (200, "fn_7100000300", "U")}    # no reference, lined 0.40: admitted at 0.35
     LINED = {0x7100000100: 0.10, 0x7100000200: 0.20, 0x7100000300: 0.40}
 
-    def run_main(self, *argv, drafts=None, funcs=None, dirty=""):
+    def run_main(self, *argv, drafts=None, funcs=None, dirty="", taken=None, pool=False):
         prepare = load("prepare")
         funcs = funcs or self.FUNCS
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -1471,11 +1570,10 @@ class PrepareMain(unittest.TestCase):
         tu = mock.Mock(load_map=lambda: [unit], unit_starts=lambda u: [], find_unit=lambda u, x, s: unit,
                        source_folder=lambda u: "game/CFoo")
         # --drafts takes its functions from the folder's file names, in place of an --addrs list
-        argv = ["prepare.py", *(["--drafts", str(drafts)] if drafts is not None else ["--addrs", str(addrs)]), *argv]
+        argv = ["prepare.py", *([] if pool else ["--drafts", str(drafts)] if drafts is not None
+                                else ["--addrs", str(addrs)]), *argv]
         patches = [mock.patch.object(prepare, "OUT", out), mock.patch.object(prepare, "ROOT", tmp),
-                   mock.patch.object(prepare.verifiers, "uncommitted", lambda files: []),
-                   mock.patch.object(prepare.verifiers, "files", lambda: []),
-                   mock.patch.object(prepare.verifiers, "record", lambda root: {}),
+                   mock.patch.object(prepare, "live_queues", lambda root, base: dict(taken or {})),
                    mock.patch.object(prepare.context, "load_functions", lambda: dict(funcs)),
                    mock.patch.object(prepare, "current_diff", lambda f, x: ("", 50.0, "operations", False)),
                    mock.patch.object(prepare.context, "Binary", Binary),
@@ -1511,10 +1609,31 @@ class PrepareMain(unittest.TestCase):
         self.assertEqual(cfg["admission"], {"lined": 0.5})
         self.assertIn("kept out by admission 2", printed)
 
-    def test_a_lower_line_is_refused(self):
-        with self.assertRaises(SystemExit) as stop:
-            self.run_main("--admit-lined", "0.2")
-        self.assertIn("a lower line is the owner's call", str(stop.exception.code))
+    def test_a_lower_line_is_the_coordinator_s_too(self):
+        queued, cfg, printed, _ = self.run_main("--admit-lined", "0.15")
+        self.assertEqual(sorted(queued), ["7100000100", "7100000200", "7100000300"])
+        self.assertEqual(cfg["admission"], {"lined": 0.15})
+        self.assertNotIn("verifiers", cfg)   # no hashes recorded since 2026-12-15 (A58)
+
+    def test_the_pool_is_ranked_by_similarity_and_cut_at_top(self):
+        queued, cfg, printed, _ = self.run_main("--all", "--order", "nearest", "--top", "1", pool=True)
+        self.assertEqual(queued, ["7100000300"])   # admitted, and the nearest of the admitted
+        self.assertIn("past --top 1, left out 1", printed)
+
+    def test_the_pool_takes_a_size_band(self):
+        funcs = dict(self.FUNCS)
+        funcs[0x7100000400] = (5000, "fn_7100000400", "U")
+        self.LINED = {**self.LINED, 0x7100000400: 0.9}
+        queued, *_ = self.run_main("--all", "--admit-all", funcs=funcs, pool=True)
+        self.assertNotIn("7100000400", queued)   # over --max 2000
+        queued, *_ = self.run_main("--all", "--admit-all", "--max", "0", "--min", "300", funcs=funcs, pool=True)
+        self.assertEqual(queued, ["7100000400"])
+
+    def test_a_function_another_live_run_queued_is_left_out(self):
+        queued, _, printed, _ = self.run_main("--admit-all", taken={0x7100000300: "dread-wt-other"})
+        self.assertEqual(sorted(queued), ["7100000100", "7100000200"])
+        self.assertIn("0x7100000300 left out: the live run in dread-wt-other has it in its queue", printed)
+        self.assertIn("in another live run's queue, left out 1", printed)
 
     def test_admit_all_turns_it_off(self):
         queued, cfg, printed, refused = self.run_main("--admit-all")

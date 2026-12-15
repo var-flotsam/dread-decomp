@@ -39,10 +39,12 @@ function (comments and whitespace aside, with the same extra compiler flags) is 
 attempt: try.py prints `ALREADY GRADED: <that run's result>` and the output it printed then, with the exit
 status it had then. That covers a retry job that grades its starting draft first.
 
-The verifiers. While a lean run is set up (build/lean/config.json or queue.json exists), try.py first checks
-that no verifier file (verifiers.py: this file, trymatch.py and what they load) differs from the hash
-prepare.py recorded or from the committed version; if one does, it grades nothing, names the file and exits
-with status 4.
+The tools. try.py grades with the tools as they are on disk; coord.py land, which grades every reported
+match again through try.py, refuses while anything under tools/ differs from the commit checked out, or a
+commit of the branch changed it since its merge base with origin/main (verifiers.py), so a worker's edit of what
+grades it never lands a match. (Until 2026-12-15 try.py also
+refused, exit 4, when a verifier file differed from a hash prepare.py recorded; that stopped every run after a
+merge of main that touched the grading path: the audit's A58.)
 
 The model. The count records the model of the job it belongs to (`model`, the queue entry's `running_model`:
 coord.py wave's choice), so outcomes.py can read each job's model from the count alone, the queue gone.
@@ -54,15 +56,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-KIT = Path(__file__).resolve().parent
-sys.path.insert(0, str(KIT))
-import verifiers  # noqa: E402  (this folder)
-
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "build" / "lean"
 CAP = 30
 CONFIRM = 2   # runs after a match that do not count
-REFUSED = 4   # exit status when a verifier file changed
 SUMMARY = re.compile(r"^\s*(MATCH|[\d.]+%)\s+0x([0-9a-f]+)\s")
 # C++ tokens, longest first, so that `x + +y` and `x++y` stay apart once the spaces are dropped.
 TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[A-Za-z_0-9.]+|->\*?|\+\+|--|<<=|>>=|<<|>>|<=|>=|'
@@ -112,13 +109,6 @@ def config():
         return json.loads((OUT / "config.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-
-
-def verifier_refusal():
-    """Why try.py must not grade (a verifier file changed), or None. Checked only while a lean run is set up."""
-    if not (OUT / "config.json").exists() and not (OUT / "queue.json").exists():
-        return None
-    return verifiers.refusal(config(), ROOT)
 
 
 def job_of(src, queue):
@@ -308,10 +298,6 @@ def main():
     args = [x for x in sys.argv[1:] if x != "--full"]
     full = "--full" in sys.argv
     src = args[0]
-    refused = verifier_refusal()
-    if refused:
-        print(refused)
-        return REFUSED
     entry = state = None
     if (OUT / "queue.json").exists():
         entry = job_of(src, json.loads((OUT / "queue.json").read_text(encoding="utf-8")))
