@@ -1262,7 +1262,7 @@ class Machine:
         a &= 0xFFFFFFFFFFFFFFFF
         if a < NULL_PAGE:
             raise Fault(a, "store", size)
-        if self.track and track:
+        if track and getattr(self, "track", False):   # (a test's bare Machine has no `track`)
             # (a spill of a loaded register, run() keeps it for the register store_source names; any other store
             # there ends the last)
             spills = self.__dict__.setdefault("spills", {})
@@ -1758,8 +1758,8 @@ class Machine:
                     w = min(8, size - j)  # (the low bytes of the word, at the object's end)
                     self.store(p + j, w, v)
                     self.out_at.update((p + j + i, p) for i in range(w))
-                    if self.track:   # (the input that sets it: Machine.input_at)
-                        self.out_bytes.update((p + j + i, ((n, k, j), p + j, w)) for i in range(w))
+                    if getattr(self, "track", False):   # (the input that sets it: Machine.input_at)
+                        self.__dict__.setdefault("out_bytes", {}).update((p + j + i, ((n, k, j), p + j, w)) for i in range(w))
                     if self.count_track:
                         t = {(n, k, j): 0}
                         for i in range(w):
