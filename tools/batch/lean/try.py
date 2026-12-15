@@ -18,7 +18,9 @@ shares with another function, a static the tree names at two addresses, or unche
 function's ceiling: what check.py refuses; trymatch.py, issues #1172 and #1255) is graded as no match. What does not count: a build failure (as many as the
 budget are free, then each one counts), CONFIRM runs after a match (declfile.py's fixes are graded again),
 and a run that crashed before grading (a traceback and no summary line for the function; the tool failed, not
-the text): it prints RUN CRASHED, charges nothing and caches nothing, so rerun it.
+the text): it prints RUN CRASHED, charges nothing and caches nothing, so rerun it. A run that fails on a file
+missing under it (a traceback or a build failure that names a missing file: another worker's file deleted
+while the tree-wide checks read src/) is made once more at once, and only the second run is graded (RETRIED).
 Outside a running job (coord.py land, a hand run) nothing is counted. The count also keeps the file last
 graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it. With it the
 sha256 of that file's bytes as try.py read them before grading (`last_sha`, a text already graded included) and the
@@ -230,6 +232,29 @@ def crashed(lines, addr, returncode):
     return not any((m := SUMMARY.match(l)) and m.group(2) == addr for l in lines)
 
 
+# A file the run read went away under it: Python's FileNotFoundError (the tree-wide checks list src/, then read each
+# file) or the compiler's or the OS's message for a missing file.
+VANISHED = re.compile(r"FileNotFoundError|No such file or directory|file not found|cannot find the (?:file|path)",
+                      re.I)
+
+
+def vanished(lines, returncode):
+    """True when a run failed (not 0, not an ordinary `differs` exit 1 without a traceback) and its output says a
+    file it read was missing: another worker's file deleted during the run, most likely (several workers add and
+    delete files under src/ in one worktree). main() runs it once more and grades only that second run, so the
+    failure costs no attempt and no free build failure; a text's own missing include fails the second run the same
+    way and is graded as before."""
+    if returncode == 0:
+        return False
+    if returncode == 1 and not any("Traceback (most recent call last)" in l for l in lines):
+        return False
+    return any(VANISHED.search(l) for l in lines)
+
+
+RETRIED_LINE = ("RETRIED: the first run failed on a file that was missing ({}), most likely another worker's file "
+                "deleted during the run; only the run below is graded.")
+
+
 CRASHED_LINE = ("RUN CRASHED before grading (not an attempt, not recorded): the tool failed, not your text. "
                 "Rerun the same command.")
 
@@ -311,12 +336,20 @@ def main():
     py = ROOT / ".venv" / "Scripts" / "python.exe"
     if not py.exists():
         py = Path(sys.executable)
-    p = subprocess.run([str(py), str(ROOT / "tools" / "trymatch.py"), "--version", "2.1.0", src, "-v",
-                        "--obj-dir", str(ROOT / "build" / "lean" / "obj" / Path(src).stem), "--model-output",
-                        *args[1:]],
-                       cwd=ROOT, capture_output=True, text=True)
+    cmd = [str(py), str(ROOT / "tools" / "trymatch.py"), "--version", "2.1.0", src, "-v",
+           "--obj-dir", str(ROOT / "build" / "lean" / "obj" / Path(src).stem), "--model-output", *args[1:]]
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     lines = (p.stdout + p.stderr).splitlines()
+    retried = None
+    if vanished(lines, p.returncode):
+        # (another worker's file, listed by the tree-wide checks, was deleted while this run read the tree: the
+        # failure says nothing about the text, so the run is made again and only the second one is graded)
+        retried = next((l.strip() for l in lines if VANISHED.search(l)), "")
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        lines = (p.stdout + p.stderr).splitlines()
     output = shown(lines, p.returncode, full)
+    if retried is not None:
+        output = RETRIED_LINE.format(retried[:160]) + "\n" + output
     if entry and crashed(lines, entry["addr"], p.returncode):
         print(output + "\n" + CRASHED_LINE)   # no attempt charged, nothing cached for the text
         return p.returncode

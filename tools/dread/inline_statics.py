@@ -116,7 +116,11 @@ def named_addresses(roots: tuple[Path, ...] = (SRC, INCLUDE), csvs: tuple[Path, 
     for root in roots:
         for p in root.rglob("*"):
             if p.suffix in SOURCE_SUFFIXES and p.is_file():
-                out.update(int(m, 16) for m in ADDRESS_NAME.findall(p.read_text(encoding="utf-8", errors="replace")))
+                try:
+                    text = p.read_text(encoding="utf-8", errors="replace")
+                except (FileNotFoundError, NotADirectoryError, IsADirectoryError):
+                    continue   # (deleted since it was listed: another worker's file; it names nothing now)
+                out.update(int(m, 16) for m in ADDRESS_NAME.findall(text))
     if csvs is None:
         csvs = (DATA / "global_names.csv", *sorted((DATA / "functions").glob("*.csv")))
     for path in csvs:

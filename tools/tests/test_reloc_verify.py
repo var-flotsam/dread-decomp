@@ -281,6 +281,23 @@ class InlineStatics(unittest.TestCase):
             self.assertEqual(inline_statics.named_addresses((root,), (root / "names.csv",)),
                              {0x7172000008, 0x7100000100, 0x7172000020})
 
+    def test_a_source_deleted_after_it_was_listed_names_nothing(self):
+        # (several lean workers add and delete files under src/ in one worktree: trymatch's tree-wide checks list
+        # the tree, then read each file; one deleted in between must not crash the run)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "a.cpp").write_text("// fn_7100000100\n", encoding="utf-8")
+            (root / "b.cpp").write_text("// fn_7100000200\n", encoding="utf-8")
+            real = Path.read_text
+
+            def read(p, *a, **kw):
+                if p.name == "b.cpp":
+                    p.unlink()   # (gone between the listing and the read)
+                return real(p, *a, **kw)
+            with mock.patch.object(Path, "read_text", read):
+                got = inline_statics.named_addresses((root,), ())
+            self.assertEqual(got, {0x7100000100})
+
     def test_a_single_user_is_unverified_but_recorded(self):
         ok, recordable, problems = self.verify([(F1, VAR, BSS), (F1, VAR, BSS), (F1, GUARD, BSS + 8)])
         self.assertEqual(ok, {})
