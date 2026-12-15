@@ -167,6 +167,43 @@ class Nearest(unittest.TestCase):
             self.assertEqual(t.index().nearest(BASE + 0x800, 36), [])
 
 
+class Copies(unittest.TestCase):
+    """An exact copy (tools/nearcopy.py: the same normalised instructions) comes first, whatever its file holds."""
+
+    def test_an_exact_copy_is_first_even_in_a_file_with_a_form_the_brief_rules_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Nearest().tree(tmp)
+            pc = BASE + 0x300   # the target's code with another callee: other targets, the same offsets
+            t.add(pc, getter(pc, 10, 0x48, OTHER), "src/game/CFoo/CFoo_Get_l000300.cpp",
+                  "void fn_7100000300(void* self) {\n    asm volatile(\"\" ::: \"memory\");\n}\n")
+            refs, best = t.index().search(BASE + 0x800, 36)
+            # 0x100 lines up as the copy does, so it is no second `alike`; it names the target's callee
+            self.assertEqual([(r["addr"], r["kind"]) for r in refs], [(pc, "copy"), (BASE + 0x100, "names")])
+            self.assertEqual((refs[0]["offsets"], refs[0]["clean"]), (True, False))
+            self.assertEqual(best, {"lined": 1.0, "ref": pc})
+            text = "\n".join(similar.render(refs[:1], root=t.root))
+            self.assertIn(f"[1] fn_{pc:x}, an exact copy of yours", text)
+            self.assertIn("its struct offsets equal yours too, its file has a form worker.md rules out", text)
+
+    def test_the_copy_with_equal_offsets_is_the_one_shown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Nearest().tree(tmp)
+            near, same = BASE + 0x300, BASE + 0x400
+            t.add(near, getter(near, 10, 0x50, HELPER), "src/game/CFoo/CFoo_Get_l000300.cpp")
+            t.add(same, getter(same, 10, 0x48, OTHER), "src/game/CFoo/CFoo_Get_l000400.cpp")
+            copies = [r for r in t.index().nearest(BASE + 0x800, 36) if r["kind"] == "copy"]
+            self.assertEqual([(r["addr"], r["offsets"], r["clean"]) for r in copies], [(same, True, True)])
+
+    def test_a_copy_whose_offsets_differ_says_so(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Nearest().tree(tmp)
+            near = BASE + 0x300
+            t.add(near, getter(near, 10, 0x50, HELPER), "src/game/CFoo/CFoo_Get_l000300.cpp")
+            refs = t.index().nearest(BASE + 0x800, 36)
+            self.assertEqual((refs[0]["addr"], refs[0]["kind"], refs[0]["offsets"]), (near, "copy", False))
+            self.assertIn("its struct offsets differ from yours", "\n".join(similar.render(refs, root=t.root)))
+
+
 class Best(unittest.TestCase):
     """Index.search's `best`: the score prepare.py --order nearest sorts by, before the clean-file filter and the
     MIN_LINED floor."""
