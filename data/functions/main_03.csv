@@ -263,7 +263,7 @@ address,size,name,name_source,subsystem,status
 0x7100316aec,2272,CAbilityMultiLockon::CTunableAbilityMultiLockon::refl_AddFields,reflection,game,O
 0x71003173cc,388,CAbilityMultiLockon::CTunableAbilityMultiLockon::refl_InitClass,reflection,game,O
 0x7100317550,696,fn_7100317550,unknown,game?,O
-0x7100317808,1148,fn_7100317808,unknown,game?,U
+0x7100317808,1148,fn_7100317808,unknown,game?,O
 0x7100317c84,1196,fn_7100317c84,unknown,game?,O
 0x7100318130,328,fn_7100318130,unknown,game?,O
 0x7100318278,32,fn_7100318278,unknown,game?,O

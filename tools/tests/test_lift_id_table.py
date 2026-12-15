@@ -151,8 +151,9 @@ class UnnamedGuard(unittest.TestCase):
                 self.assertIsNone(r, r and r[0])
                 self.assertIn("unknown value", lifter.reason)
 
-    def test_only_the_id_table(self):
-        self.assertEqual(gen_lift.UNNAMED_GUARDS, frozenset({SLOT}))
+    def test_only_the_id_table_and_the_file_path_pool(self):
+        # the id table's guard and the file-path pool's (whose helper is base::global::EnsureFilePathPool)
+        self.assertEqual(gen_lift.UNNAMED_GUARDS, frozenset({SLOT, 0x7101cba0c0}))
 
 
 def table_load(pc: int) -> list[int]:

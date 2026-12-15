@@ -2,6 +2,7 @@
 // Small functions lifted from their instructions, byte-identical to the original.
 // Each function follows its own declarations, so dropping one leaves the rest unchanged.
 #include "types.h"
+#include "base/global/CFilePathStrId.h"
 #define HIDDEN __attribute__((visibility("hidden")))
 // Bit casts between float and integer registers (fmov).
 inline f32 lift_f32(u32 v) { f32 f; __builtin_memcpy(&f, &v, 4); return f; }
@@ -10,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -20,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -42,6 +42,7 @@ typedef s32 __attribute__((may_alias)) a_s32;
 typedef f32 __attribute__((may_alias)) a_f32;
 typedef f64 __attribute__((may_alias)) a_f64;
 
+namespace lift_guard { using base::global::EnsureFilePathPool; }
 struct lift_at_t {}; inline void* operator new(decltype(sizeof 0), void* p, lift_at_t) noexcept { return p; }
 
 namespace callee { char* fn_710006f914(char*, char*); }
@@ -266,7 +267,6 @@ char* fn_7100071740() {
 }
 
 extern char g_unk_7101d47200[];
-extern char g_unk_7101d472f0[];
 void fn_710007174c(char* p0) {
     *(u64*)(((char*)(p0) + 16) + 0) = (u64)(u64)(0);
     *(u64*)(((char*)(p0) + 16) + 8) = (u64)(u64)(0);
@@ -277,13 +277,12 @@ void fn_710007174c(char* p0) {
     u64 r6_8 = (u64)*(u64*)((char*)(r5_20) + 0);
     u64 m0 = r6_8;
     if ((u64)(u64)(r6_8) == 0) {
-        char* r8_8 = (char*)g_unk_7101d472f0;
         lift_guard::EnsureFilePathPool();
-        u64 r10_8 = (u64)*(u64*)((char*)(r5_20) + 0);
-        m0 = r10_8;
+        u64 r9_8 = (u64)*(u64*)((char*)(r5_20) + 0);
+        m0 = r9_8;
     }
-    u64 r14_8 = (u64)(u64)(m0) + (u64)(16);
-    *(u64*)((char*)(r2_19) + 24) = (u64)(u64)(r14_8);
+    u64 r13_8 = (u64)(u64)(m0) + (u64)(16);
+    *(u64*)((char*)(r2_19) + 24) = (u64)(u64)(r13_8);
     return;
 }
 

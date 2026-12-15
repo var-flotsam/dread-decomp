@@ -2,6 +2,7 @@
 // Small functions lifted from their instructions, byte-identical to the original.
 // Each function follows its own declarations, so dropping one leaves the rest unchanged.
 #include "types.h"
+#include "base/global/CFilePathStrId.h"
 #define HIDDEN __attribute__((visibility("hidden")))
 // Bit casts between float and integer registers (fmov).
 inline f32 lift_f32(u32 v) { f32 f; __builtin_memcpy(&f, &v, 4); return f; }
@@ -10,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -20,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -42,6 +42,9 @@ typedef s32 __attribute__((may_alias)) a_s32;
 typedef f32 __attribute__((may_alias)) a_f32;
 typedef f64 __attribute__((may_alias)) a_f64;
 
+namespace lift_guard { using base::global::EnsureFilePathPool; }
+namespace lift_guard { using base::global::EnsureFilePathPool; }
+namespace lift_guard { using base::global::EnsureFilePathPool; }
 extern char g_unk_7101a80058[];
 extern char g_unk_7101d47300[];
 namespace callee { char* fn_71002199d8(u64, u64, u32); }
@@ -1821,7 +1824,6 @@ extern char g_unk_7101a80a48[];
 extern char g_unk_7101d470e0[];
 extern char g_unk_7101d47108[];
 extern char g_unk_7101d47200[];
-extern char g_unk_7101d472f0[];
 namespace callee { char* fn_71008fd5b0(char*); }
 void fn_71008fd4b0(char* p0) {
     char* r0_19 = p0;
@@ -1834,26 +1836,25 @@ void fn_71008fd4b0(char* p0) {
     u64 r7_8 = (u64)*(u64*)((char*)(r6_20) + 0);
     u64 m0 = r7_8;
     if ((u64)(u64)(r7_8) == 0) {
-        char* r9_8 = (char*)g_unk_7101d472f0;
         lift_guard::EnsureFilePathPool();
-        u64 r11_8 = (u64)*(u64*)((char*)(r6_20) + 0);
-        m0 = r11_8;
+        u64 r10_8 = (u64)*(u64*)((char*)(r6_20) + 0);
+        m0 = r10_8;
     }
-    u64 r15_8 = (u64)(u64)(m0) + (u64)(16);
-    *(u64*)(((char*)(r0_19) + 128) + 0) = (u64)(u64)(r15_8);
+    u64 r14_8 = (u64)(u64)(m0) + (u64)(16);
+    *(u64*)(((char*)(r0_19) + 128) + 0) = (u64)(u64)(r14_8);
     *(u64*)(((char*)(r0_19) + 128) + 8) = (u64)(u64)(0);
     *(u64*)((char*)(r0_19) + 144) = (u64)(u64)(0);
     *(u32*)((char*)(r0_19) + 152) = (u32)(u64)(0);
-    char* r20_8 = (char*)g_unk_7101d470e0;
-    u64 r21_8 = (u64)*(u64*)((char*)(r20_8) + 0);
-    *(u64*)((char*)(r0_19) + 160) = (u64)(u64)(r21_8);
-    char* r23_9 = (char*)g_unk_7101d47108;
-    u64 r24_9 = (u64)*(u64*)((char*)(r23_9) + 0);
-    u64 r25_9 = (u64)(u64)(r24_9) + (u64)(16);
-    if ((u64)(u64)(r25_9) != (u64)(r21_8)) {
-        u32 r27_9 = (u32)*(u32*)((char*)(r21_8) + 8);
-        u32 r28_9 = (u32)(u64)(r27_9) + (u32)(1);
-        *(u32*)((char*)(r21_8) + 8) = (u32)(u64)(r28_9);
+    char* r19_8 = (char*)g_unk_7101d470e0;
+    u64 r20_8 = (u64)*(u64*)((char*)(r19_8) + 0);
+    *(u64*)((char*)(r0_19) + 160) = (u64)(u64)(r20_8);
+    char* r22_9 = (char*)g_unk_7101d47108;
+    u64 r23_9 = (u64)*(u64*)((char*)(r22_9) + 0);
+    u64 r24_9 = (u64)(u64)(r23_9) + (u64)(16);
+    if ((u64)(u64)(r24_9) != (u64)(r20_8)) {
+        u32 r26_9 = (u32)*(u32*)((char*)(r20_8) + 8);
+        u32 r27_9 = (u32)(u64)(r26_9) + (u32)(1);
+        *(u32*)((char*)(r20_8) + 8) = (u32)(u64)(r27_9);
     }
     return;
 }

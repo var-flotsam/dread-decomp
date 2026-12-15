@@ -166,10 +166,10 @@ GUARDS = {
     0x7101cbbcf8: ("(void)lift_guard::TypeId<lift_guard::TypeIdTag>::id();", []),
 }
 # Guards whose address the lifted code leaves unnamed: the load of the guard's address that only its check
-# reads is not written out (Lifter.step), so no `g_unk_<guard>` stands for it. The id table's guard is the
-# hand-written helper's, which tools/check.py verifies only while no other name of the tree has its address
+# reads is not written out (Lifter.step), so no `g_unk_<guard>` stands for it. The id table's and the file-path pool's guards are the
+# hand-written helpers', which tools/check.py verifies only while no other name of the tree has its address
 # (tools/dread/inline_statics.py).
-UNNAMED_GUARDS = frozenset({0x7101cbbb20})
+UNNAMED_GUARDS = frozenset({0x7101cbbb20, 0x7101cba0c0})
 # The id table itself (GameManagerIdTable()'s static). A function that checks its guard reads the table's
 # address through the helper's result (ID_TABLE_VAR), never through a declaration of its own: in a file that
 # includes the header, `extern char g_unk_7101d552d0[]` and the helper's static are two objects of one name,
@@ -3739,8 +3739,8 @@ HEADER = ['#include "types.h"', '#define HIDDEN __attribute__((visibility("hidde
           "inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }",
           "// Inlined helpers on guarded statics (GUARDS).",
           "namespace lift_guard {",
-          "u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();",
-          "extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;",
+          "u32 fn_7100080568(); void fn_710007fdb4();",
+          "extern char* g_unk_7101d47108;",
           "// Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the",
           "// labels name the addresses for tools/check.py, tools/dread/asm_labels.py).",
           "struct StringPoolHolder {",
@@ -3749,7 +3749,6 @@ HEADER = ['#include "types.h"', '#define HIDDEN __attribute__((visibility("hidde
           '    ~StringPoolHolder() asm("fn_7100080004");',
           "};",
           "inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }",
-          "inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }",
           "struct ZeroWord { u32 value; ZeroWord() : value(0) {} };",
           "template <class T> struct TypeId {",
           "    static ZeroWord& base() { static ZeroWord s_base; return s_base; }",
@@ -3774,11 +3773,29 @@ def uses_id_table(text: str) -> bool:
     return bool(_ID_TABLE_USE.search(text))
 
 
+# The file-path pool's guard (GUARDS): the one inline helper of the hand-written headers, base::global::
+# EnsureFilePathPool(), so its static and guard have one name in the whole tree. The helper is brought into
+# lift_guard by a using-declaration, after HEADER. As the id table's, only the files that use it include
+# the header (build_all).
+FILE_PATH_INCLUDE = '#include "base/global/CFilePathStrId.h"'
+FILE_PATH_USING = "namespace lift_guard { using base::global::EnsureFilePathPool; }"
+_FILE_PATH_USE = re.compile(r"^(?![ \t]*//).*\blift_guard::EnsureFilePathPool\(\)", re.M)
+
+
+def uses_file_path_pool(text: str) -> bool:
+    return bool(_FILE_PATH_USE.search(text))
+
+
 def head_lines(definitions) -> list[str]:
-    """HEADER for a file holding `definitions`, with the id table's header when one of them reads it."""
+    """HEADER for a file holding `definitions`, with the id table's header when one of them reads it and the
+    file-path pool's when one of them calls its helper."""
+    definitions = list(definitions)
+    head = list(HEADER)
+    if any(uses_file_path_pool(d) for d in definitions):
+        head = [head[0], FILE_PATH_INCLUDE, *head[1:], FILE_PATH_USING]
     if any(uses_id_table(d) for d in definitions):
-        return [HEADER[0], ID_TABLE_INCLUDE, *HEADER[1:]]
-    return list(HEADER)
+        head = [head[0], ID_TABLE_INCLUDE, *head[1:]]
+    return head
 
 
 # Placement new without <new>, for a callee's x8 result built where x8 points (Lifter.sret_call). A
@@ -3926,8 +3943,12 @@ def build_all(orig: asmdiff.Original, lifted: list[dict[int, tuple[str, set[str]
     work.mkdir(parents=True, exist_ok=True)
     # The functions that read the game manager's id table are built in TUs of their own, the only ones that
     # include its header (head_lines): elsewhere it would clash with lifted declarations of the same globals.
+    # The ones that call the file-path pool's helper likewise (its header declares that pool's global).
     groups = [[sorted(a for a in lifted[k] if uses_id_table(lifted[k][a][0])),
-               sorted(a for a in lifted[k] if not uses_id_table(lifted[k][a][0]))] for k in range(len(lifted))]
+               sorted(a for a in lifted[k] if uses_file_path_pool(lifted[k][a][0])
+                      and not uses_id_table(lifted[k][a][0])),
+               sorted(a for a in lifted[k] if not uses_id_table(lifted[k][a][0])
+                      and not uses_file_path_pool(lifted[k][a][0]))] for k in range(len(lifted))]
 
     def build(job: tuple[int, int, int]) -> tuple[set[int], set[int], dict[int, float], set[int]]:
         k, g, part = job
@@ -3961,7 +3982,7 @@ def build_all(orig: asmdiff.Original, lifted: list[dict[int, tuple[str, set[str]
             defs = {a: d for a, d in defs.items() if a not in bad}
         raise SystemExit(f"variant {k} still fails to compile")
 
-    jobs = [(k, g, part) for k in range(len(lifted)) for g in range(2)
+    jobs = [(k, g, part) for k in range(len(lifted)) for g in range(3)
             for part in range((len(groups[k][g]) + SCRATCH_CHUNK - 1) // SCRATCH_CHUNK)]
     with ThreadPoolExecutor() as pool:
         results = list(pool.map(build, jobs))
