@@ -376,6 +376,70 @@ class Gates(Base):
         self.assertEqual(code, 2)
         self.assertIn("gave up waiting", out)
 
+    WARNINGS = ("REFS  0x7100000200  fn_7100000200: calls fn_1 where the original calls fn_2\n"
+                "REFS  0x7100000200  fn_7100000200: refers to g_x, which the original does not\n"
+                "1 wrong addresses in non-matching functions (a warning: ...)\n"
+                "EQUIV-STALE  0x7100000400  its status is M, not m: the verdict belongs to other code\n"
+                "EQUIV-DEMOTE  0x7100000300  its code changed since it was judged `proved`: written `stale`\n"
+                "1 rows of data/equivalence.csv judged other code (1 written `stale`, ...)\n")
+
+    def test_the_warnings_pass_and_are_named_in_the_line_the_notes_and_the_body(self):
+        # (since 2026-12-15 they fail nothing: a batch must not lose a done function without a word)
+        self.answers["check"] = (0, self.WARNINGS + "1 functions in src/: O 1\n")
+        code, out = self.finish()
+        self.assertEqual(code, 0, out)
+        line = next(x for x in out.splitlines() if x.lstrip().startswith("11 gates"))
+        self.assertIn("DEMOTED 1 verdict row to `stale` (0x7100000300)", line)
+        self.assertIn("commit data/equivalence.csv", line)
+        self.assertIn("REFERENCES TO CHECK in 1 function (0x7100000200)", line)
+        self.assertIn("1 EQUIV-STALE line", line)
+        for shown in ("EQUIV-DEMOTE  0x7100000300", "REFS  0x7100000200  fn_7100000200: refers to g_x",
+                      "EQUIV-STALE  0x7100000400"):
+            self.assertIn(shown, out)   # (the lines themselves, under the step's line)
+        f = self.facts(11)
+        self.assertEqual((f["demoted"], f["equiv_stale"], len(f["refs"])), (["0x7100000300"], ["0x7100000400"], 2))
+        body = self.body()
+        self.assertIn("### Demoted", body)
+        self.assertRegex(body, r"(?s)### Demoted\n\n.*`stale`.*0x7100000300\.")
+        self.assertIn("### References to check", body)
+        self.assertIn("- `REFS  0x7100000200  fn_7100000200: calls fn_1 where the original calls fn_2`", body)
+        self.assertIn("`EQUIV-STALE` (check.py, a warning", body)
+        self.assertLess(body.index("### References to check"), body.index("## Progress"))
+
+    def test_no_warnings_no_sections(self):
+        self.assertEqual(self.finish()[0], 0)
+        line = next(x for x in self.last.splitlines() if x.lstrip().startswith("11 gates"))
+        self.assertNotIn("DEMOTED", line)
+        self.assertNotIn("REFERENCES", line)
+        for gone in ("### Demoted", "### References to check", "EQUIV-STALE"):
+            self.assertNotIn(gone, self.body())
+
+    def test_the_body_lists_at_most_its_share_of_refs_lines(self):
+        refs = "".join(f"REFS  0x71000{i:05x}  f: calls fn_1\n" for i in range(finish.BODY_REFS + 3))
+        self.answers["check"] = (0, refs + "1 functions in src/: O 1\n")
+        self.assertEqual(self.finish()[0], 0)
+        body = self.body()
+        self.assertEqual(body.count("- `REFS  "), finish.BODY_REFS)
+        self.assertIn("- ... 3 more in step 11's log", body)
+        self.assertIn(f"REFERENCES TO CHECK in {finish.BODY_REFS + 3} functions (0x7100000000, ", self.last)
+        self.assertIn(f"and {finish.BODY_REFS - 2} more)", self.last)
+
+    def killed_in_check(self, cmd):
+        """check.py --update killed while it wrote a demotion into the table: the table cut short."""
+        (self.root / "data" / "equivalence.csv").write_text("address,digest,verd", encoding="utf-8")
+        raise subprocess.TimeoutExpired(cmd, 600)
+
+    def test_a_check_killed_at_the_step_s_time_puts_the_table_back(self):
+        table = b"address,digest,verdict\n0x7100000900,d,proved\n"   # (a row step 8 recorded, not committed)
+        (self.root / "data" / "equivalence.csv").write_bytes(table)
+        self.answers["check"] = self.killed_in_check
+        code, out = self.finish()
+        self.assertEqual(code, 2, out)
+        self.assertEqual((self.root / "data" / "equivalence.csv").read_bytes(), table)
+        self.assertIn("data/equivalence.csv: put back as it was before the step's check.py ran", out)
+        self.assertIn("rewrite data/equivalence.csv", out)   # HALF_WRITTEN[11] names it
+        self.assertIn("data/equivalence.csv", finish.HALF_WRITTEN[11])
+
 
 class Promote(Base):
     def setUp(self):
@@ -624,6 +688,20 @@ class Lines(unittest.TestCase):
         self.assertEqual(len(p(0, "EQUIV  0x71  pass\nREFS  0x72  a: b\nDUPLICATE  0x73  a b\n" + ok)), 2)
         self.assertEqual(p(1, "boom\n" + ok)[0], "exit 1")
         self.assertIn("no summary line", p(0, "boom\n")[0])
+
+    def test_the_warnings_step_11_carries(self):
+        # (they fail nothing, so step 11 carries them into its line and the body instead: warnings_of)
+        w = finish.warnings_of("REFS  0x72  a: b\nREFS  0x72  a: c\n  EQUIV-DEMOTE  0x73  why: written `stale`\n"
+                               "EQUIV-STALE  0x74  why\nEQUIV-DEMOTE  0x73  again\nEQUIV-UNJUDGED  0x75\n"
+                               "2 wrong addresses in non-matching functions (a warning)\n")
+        self.assertEqual(w["demoted"], ["0x73"])
+        self.assertEqual(w["stale"], ["0x74"])
+        self.assertEqual(w["refs"], ["REFS  0x72  a: b", "REFS  0x72  a: c"])
+        self.assertEqual(len(w["lines"]), 5)
+        self.assertEqual(finish.first_fields(w["refs"]), ["0x72"])
+        self.assertEqual(finish.few(["a", "b", "c"], 2), "a, b and 1 more")
+        self.assertEqual(finish.warnings_of("1 functions in src/: O 1\n"),
+                         {"demoted": [], "stale": [], "refs": [], "lines": []})
 
     def test_a_hit_line_s_path_may_hold_a_space(self):
         self.assertEqual(finish.HIT.match("src/game/B C.cpp:12  barrier    fn_7100000100").groups(),

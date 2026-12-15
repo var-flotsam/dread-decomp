@@ -332,6 +332,16 @@ class DerivedFiles(unittest.TestCase):
         self.assertEqual(missing, [], "compare these after check.py --update as well")
         self.assertIn("check.py --version 2.1.0 --update", script)   # the message names the fixing command
 
+    def test_a_passing_check_still_shows_its_warnings(self):
+        # (REFS, EQUIV-STALE and EQUIV-DEMOTE fail nothing since 2026-12-15: an annotation and the step summary say
+        # them, read from the log before it is deleted)
+        script = step_run(text("check-local.yml"), "- name: Build check (tools/check.py --update)")
+        self.assertIn("foreach ($kind in @('REFS', 'EQUIV-STALE', 'EQUIV-DEMOTE'))", script)
+        self.assertIn("::warning::", script)
+        self.assertIn("GITHUB_STEP_SUMMARY", script)
+        self.assertLess(script.index("::warning::"), script.index("Remove-Item $log"))
+        self.assertLess(script.index("Remove-Item $log"), script.index("exit $rc"))
+
 
 class Nightly(unittest.TestCase):
     def test_a_failure_on_main_opens_or_updates_an_issue(self):

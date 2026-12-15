@@ -452,6 +452,21 @@ jobs:
           Get-Content $log
           Write-Output "check.py: $([int]$sw.Elapsed.TotalSeconds) s with -j $jobs"
           $bad = @(Select-String -Path $log -Pattern '^BUILD FAILED |REGRESSION \(was O\)$|^DUPLICATE ').Count
+          # check.py's warnings fail nothing since 2026-12-15 (the friction audit's package 13): one annotation a kind,
+          # with its count of functions and the first addresses, and the counts in the step summary, so a check that
+          # passes still shows them.
+          $warned = @()
+          foreach ($kind in @('REFS', 'EQUIV-STALE', 'EQUIV-DEMOTE')) {
+            $at = @(Select-String -Path $log -CaseSensitive -Pattern "^$kind\s" | ForEach-Object { ($_.Line -split '\s+')[1] } | Select-Object -Unique)
+            if ($at.Count -ne 0) {
+              $first = (@($at | Select-Object -First 5) -join ' ') + $(if ($at.Count -gt 5) { " and $($at.Count - 5) more" } else { '' })
+              Write-Output "::warning::tools/check.py: $kind lines for $($at.Count) functions (a warning, not a failure): $first"
+              $warned += "| $kind | $($at.Count) | $first |"
+            }
+          }
+          if ($warned.Count -ne 0 -and $env:GITHUB_STEP_SUMMARY) {
+            @('### tools/check.py warnings', '', '| kind | functions | first |', '|---|---|---|') + $warned | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          }
           Remove-Item $log -ErrorAction SilentlyContinue
           if ($bad -ne 0) {
             Write-Output "::error::tools/check.py printed $bad BUILD FAILED / REGRESSION / DUPLICATE lines (see above)"

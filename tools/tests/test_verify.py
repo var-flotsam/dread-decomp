@@ -356,11 +356,38 @@ class StandInCheck(unittest.TestCase):
         self.assertNotIn("FAIL REFS", out)
         self.assertIn("FAIL UNCHECKED: 1 references", out)
 
-    def test_exit_0_with_refs_and_equiv_warnings_passes(self):
+    def test_exit_0_with_refs_and_equiv_warnings_passes_and_names_them(self):
+        # (warnings since 2026-12-15: they fail nothing, so NOTE lines name them rather than nothing at all)
         rc, out = self.run_with_check(0, "REFS  0x7100000200  fn_7100000200: calls fn_1 where the original calls fn_2",
-                                      "EQUIV-DEMOTE  0x7100000100  its code changed since it was judged `proved`")
+                                      "REFS  0x7100000200  fn_7100000200: refers to g_x, which the original does not",
+                                      "EQUIV-STALE  0x7100000300  its status is M, not m",
+                                      "EQUIV-DEMOTE  0x7100000100  its code changed since it was judged `proved`: "
+                                      "written `stale`",
+                                      "EQUIV-DEMOTE  0x7100000400  its code changed since it was judged `tested`: "
+                                      "left as it is (judged again meanwhile)")
         self.assertEqual(rc, 0, out)
         self.assertIn("RESULT: PASS", out)
+        self.assertIn("NOTE demoted: 1 rows of data/equivalence.csv written `stale`", out)
+        self.assertIn("): 0x7100000100. data/equivalence.csv changed: commit it", out)
+        self.assertNotIn("0x7100000400", out)   # (judged again meanwhile: the table kept its row)
+        self.assertIn("NOTE references to check (REFS, a warning): 1 functions: 0x7100000200;", out)
+        self.assertIn("NOTE EQUIV-STALE (a warning): 1 verdict rows or functional marks do not describe the tree: "
+                      "0x7100000300", out)
+
+    def test_no_warning_no_note(self):
+        rc, out = self.run_with_check(0)
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("NOTE", out)
+
+    def test_warning_notes_list_five_and_count_the_rest(self):
+        lines = [f"EQUIV-DEMOTE  0x71000{i:05x}  its code changed since it was judged `proved`: written `stale`"
+                 for i in range(7)]
+        notes = verify.warning_notes(lines, "9.9.9")
+        self.assertEqual(len(notes), 1)
+        self.assertIn("NOTE demoted: 7 rows", notes[0])
+        self.assertIn("0x7100000004 and 2 more.", notes[0])
+        self.assertIn("--version 9.9.9 --write", notes[0])
+        self.assertEqual(verify.warning_notes(["7 rows of data/equivalence.csv judged other code"], "9.9.9"), [])
 
     def test_exit_1_with_nothing_recognisable_fails(self):
         rc, out = self.run_with_check(1, "something new went wrong")

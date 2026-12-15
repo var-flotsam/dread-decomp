@@ -233,9 +233,13 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
     --against origin/main` (untracked and modified files included); and the declaration and layout gates, kept
     while the owner's decision on them is open, `PY tools/decl_check.py --strict --base origin/main` (PASS) and
     `PY tools/struct_check.py --base origin/main` (PASS: no type name gained a second, different definition).
-    Every gate runs, so one stop lists them all. The rest is CI's: it judges the pushed commit. A `REFS` line on a
-    registers-only function is a wrong callee or global, which no proof will pass: fix it or send the file back. A check.py that runs past the step's time may leave
-    `data/functions/` half-written: `git checkout -- data/functions` by hand.
+    Every gate runs, so one stop lists them all. The rest is CI's: it judges the pushed commit. The warnings are
+    never hidden: the step's line names the demoted rows (`DEMOTED`: functions that no longer count as done until
+    judged again) and the functions with `REFS` lines (`REFERENCES TO CHECK`), the lines themselves follow it, and
+    the body lists them under "Demoted" and "References to check". A `REFS` line on a registers-only function is
+    a wrong callee or global, which no proof will pass: fix it or send the file back. A check.py that runs past
+    the step's time may leave `data/functions/` half-written: `git checkout -- data/functions` by hand; `finish`
+    puts `data/equivalence.csv` back itself (not `git checkout`: that would drop the rows step 8 recorded).
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
     and open the pull request with `build/lean/pr_body.md` as `finish` wrote it, as soon as the batch is done:
     it waits on no other pull request. Its "What this changes" is the run's journal entry (`docs/JOURNAL.md` is
