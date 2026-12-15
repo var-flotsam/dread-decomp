@@ -111,9 +111,10 @@ empty. `--no-reloc` skips the check.
 Caches (build/check/<version>/, next to each object): a source is recompiled only when its
 compile command, the compiler's own bytes, or the content of any file in its dependency list (clang -MD: the
 source and every header it includes, system headers too) or of the object itself differs from the last
-build, or a file is added or taken away under a name one of those files includes, in a folder clang looks in for
-it (the dependency list names only the files clang opened, not the lookups that found none, such as a header added
-beside the source under a name found in include/ until then: include_key) (`<obj>.inputs.json`). An object whose
+build, or a file is added or taken away under a name one of those files looks up (#include, __has_include,
+#pragma dependency), in a folder clang looks in for it (the dependency list names only the files clang opened,
+not the lookups that found none, such as a header added beside the source under a name found in include/ until
+then: include_key) (`<obj>.inputs.json`). An object whose
 lookups cannot be recorded (include_key) is compiled every time. The key is the same in every worktree that has
 the same files, since worktrees share build/ (a junction): clang runs in the repository's root, every path inside
 the repository it is given or reports is written relative to that root (compile_command, key_path), so neither
@@ -372,37 +373,172 @@ def run_compiler(args: list[str], **kw) -> subprocess.CompletedProcess:
 
 
 # Where a compile looked for a header and found none: the dependency list names only the files clang opened, so the
-# key also holds where each include directive finds its file (include_key).
-INCLUDE_DIRECTIVE = re.compile(rb"^[ \t]*#[ \t]*(?:include_next|include|import)\b[ \t]*([^\r\n]*)", re.M)
-HAS_INCLUDE = re.compile(rb"\b__has_include(?:_next)?[ \t]*\([ \t]*(<[^>\r\n]*>|\"[^\"\r\n]*\")")
-DEFINE_DIRECTIVE = re.compile(rb"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", re.M)
+# key also holds where each lookup an input can make finds its file (include_key). The scan reads a file as clang's
+# first steps leave it (logical_text, without_comments) and errs towards seeing too much: a directive anywhere in a
+# line, in a comment it keeps or a disabled #if branch too, is recorded (that costs only a compile), and a lookup
+# whose name it cannot read refuses the object (Includes.unknown). Trigraphs are not replaced: include_key refuses a
+# command that can turn them on (unmodelled).
+BOM = b"\xef\xbb\xbf"
+SPLICE = re.compile(rb"\\[ \t\f\v]*\n")   # backslash-newline; clang allows spaces between, with a warning
+COMMENT_START = re.compile(rb"/[/*]")
+# Before a comment on its line, what may make clang read `//` or `/*` as text: a literal's or a header name's
+# opening, or #error and #warning, whose message clang reads to the line's end as it is (without_comments).
+TEXT_START = re.compile(rb"[\"'<]|\b(?:error|warning)\b")
+RAW_STRING = re.compile(rb"(?<![\w$])(?:u8|u|U|L)?R\"")   # not after a letter, digit, _ or $: no identifier or
+#                                                          number then has the R
+NOT_PLAIN_IN_ANGLES = re.compile(rb"/[/*]|[\"'\\]")   # what a header name <...> must not hold to end at its first >
+#                                                       as plain text does
+GAP = rb"(?:[ \t\f\v\0]|/\*.*?\*/)*"      # whitespace (NUL is whitespace to clang) and block comments, which may span
+#                                           lines
+GAP_RE = re.compile(GAP, re.S)
+DIRECTIVE = re.compile(rb"(?:#|%:)" + GAP + rb"(?:include_next|include|import)\b", re.S)   # `%:` is `#`
+HAS_INCLUDE = re.compile(rb"\b__has_include(?:_next)?\b")
+# `#if defined(__has_include)`, `#ifndef __has_include`, `#define __has_include(...) 0`: not a lookup.
+NOT_A_LOOKUP = re.compile(rb"\b(?:defined" + GAP + rb"\(?|ifdef|ifndef|undef|define)" + GAP + rb"(?=__has_include)",
+                          re.S)
+DEPENDENCY = re.compile(rb"\bdependency" + GAP, re.S)   # #pragma GCC|clang dependency "file": a lookup too
+DEFINE = re.compile(rb"define(?:[ \t\f\v\0\n]|/\*.*?\*/)+([A-Za-z_]\w*)", re.S)   # (a word: defines_in)
+DIRECTIVE_REST = re.compile(rb"(?:[^\n/]|/(?![*/])|/\*.*?\*/)*", re.S)   # to the line's end or a // comment
+BLOCK_COMMENT = re.compile(rb"/\*.*?\*/", re.S)
 MACRO_NAME = re.compile(rb"[A-Za-z_]\w*")
+
+
+def logical_text(data: bytes) -> bytes:
+    """A file's content as clang's first steps leave it: a leading UTF-8 BOM dropped, CR LF and a lone CR made line
+    ends, a backslash-newline joined away (inside a word too)."""
+    if data.startswith(BOM):
+        data = data[len(BOM):]
+    return SPLICE.sub(b"", data.replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
+
+
+def without_comments(text: bytes) -> bytes:
+    """logical_text with every comment that is certainly one made a space, so that what a comment says is not taken
+    for a lookup. Certainly one: nothing before it on its line may make clang read it as text (text_before), and a
+    `//` comment holds no `*/` (it may be inside a /* comment this kept, which then ends there); that line is
+    otherwise kept to its end as it is, and from the first raw string (R"...", which spans lines) not in a removed
+    comment on, the rest of the file is kept. A comment that is text to clang is never removed, so no directive is
+    hidden; one kept costs at most a lookup recorded or an object refused."""
+    out, pos = [], 0
+    raw = RAW_STRING.search(text) if b'R"' in text else None
+    while True:
+        while raw and raw.start() < pos:   # one inside a comment this removed is not a raw string
+            raw = RAW_STRING.search(text, pos)
+        limit = raw.start() if raw else len(text)
+        m = COMMENT_START.search(text, pos, limit)
+        if not m:
+            out.append(text[pos:])
+            return b"".join(out)
+        start, line_comment = m.start(), m.group() == b"//"
+        end = text.find(b"\n", start)
+        end = len(text) if end < 0 else end
+        if text_before(text, max(text.rfind(b"\n", 0, start) + 1, pos), start, end) or \
+                line_comment and text.find(b"*/", start, end) >= 0:
+            if raw and raw.start() < end:   # in this line, which is kept: maybe a raw string
+                out.append(text[pos:])
+                return b"".join(out)
+            out.append(text[pos:end])   # the line as it is
+            pos = end
+            continue
+        out.append(text[pos:start] + b" ")
+        close = end if line_comment else text.find(b"*/", start + 2)
+        pos = len(text) if close < 0 else close if line_comment else close + 2
+
+
+def text_before(text: bytes, begin: int, at: int, end: int) -> bool:
+    """Whether text[begin:at], the code before a comment's start at `at` on its line (which ends at `end`), may make
+    clang read that start as text (TEXT_START): a `<` counts unless a plain `<...>` (none of
+    NOT_PLAIN_IN_ANGLES in it, closed before `at`) reads the same as a header name and as operators."""
+    while True:
+        m = TEXT_START.search(text, begin, at)
+        if not m:
+            return False
+        if m.group() != b"<":
+            return True
+        close = text.find(b">", m.start() + 1, end)
+        if close < 0 or close > at or NOT_PLAIN_IN_ANGLES.search(text, m.start() + 1, close):
+            return True
+        begin = close + 1
+
+
+def header_name(text: bytes, at: int) -> tuple[str, str] | None:
+    """The header name written at `at` ("x" or <x>), as (`"` or `<`, the name), lexed as clang lexes one: a backslash
+    escapes the next character, and a line end before the close means there is none (None)."""
+    kind = text[at:at + 1]
+    close = {b'"': b'"', b"<": b">"}.get(kind)
+    i = at + 1
+    while close and i < len(text):
+        c = text[i:i + 1]
+        if c == close:
+            return kind.decode(), text[at + 1:i].decode("utf-8", "surrogateescape")
+        if c == b"\n":
+            break
+        i += 2 if c == b"\\" else 1
+    return None
 
 
 @dataclasses.dataclass(frozen=True)
 class Includes:
-    """The include directives of one compile input, every one in the text (in a disabled #if branch too)."""
+    """The lookups one compile input can make, every one in the text (in a comment or a disabled #if branch too)."""
     names: tuple[tuple[str, str], ...]   # (`"` or `<`, the name as written): #include, #include_next, #import,
-    #                                       __has_include
-    macros: tuple[str, ...]              # `#include NAME`: the macro that names the file ("" when not one identifier)
-    defines: frozenset[str]              # the macros it #defines
+    #                                       __has_include, __has_include_next, #pragma dependency
+    macros: tuple[str, ...]              # `#include NAME`: NAME, one identifier
+    defines: frozenset[str]              # every identifier after the word `define`: the macros it may #define
+    unknown: bool = False                # a lookup whose name the scan cannot read: an include of anything but a
+    #                                       header name or one identifier, __has_include of anything but a header name
 
 
 _input_includes: dict[str, Includes | None] = {}
 
 
-def scan_includes(text: bytes) -> Includes:
+def scan_includes(data: bytes) -> Includes:
     """The Includes of a file's content."""
-    names, macros = [], []
-    for operand in [m.group(1).strip() for m in INCLUDE_DIRECTIVE.finditer(text)] + HAS_INCLUDE.findall(text):
-        close = {b'"': b'"', b"<": b">"}.get(operand[:1])
-        end = operand.find(close, 1) if close else -1
-        if end > 0:
-            names.append((operand[:1].decode(), operand[1:end].decode("utf-8", "surrogateescape")))
+    text = without_comments(logical_text(data))
+    names, macros, unknown = [], [], False
+    for m in DIRECTIVE.finditer(text):
+        at = GAP_RE.match(text, m.end()).end()
+        name = header_name(text, at)
+        if name:
+            names.append(name)
+            continue
+        rest = BLOCK_COMMENT.sub(b" ", DIRECTIVE_REST.match(text, at).group(0)).strip(b" \t\f\v\0")
+        if MACRO_NAME.fullmatch(rest):
+            macros.append(rest.decode())
         else:
-            name = MACRO_NAME.match(operand)
-            macros.append(name.group(0).decode() if name and name.end() == len(operand) else "")
-    return Includes(tuple(names), tuple(macros), frozenset(m.decode() for m in DEFINE_DIRECTIVE.findall(text)))
+            unknown = True
+    not_lookups = {m.end() for m in NOT_A_LOOKUP.finditer(text)} if b"__has_include" in text else set()
+    for m in HAS_INCLUDE.finditer(text) if b"__has_include" in text else ():   # (`in`: much faster than the search)
+        if m.start() in not_lookups:
+            continue
+        at = GAP_RE.match(text, m.end()).end()
+        name = header_name(text, GAP_RE.match(text, at + 1).end()) if text[at:at + 1] == b"(" else None
+        if name:
+            names.append(name)
+        else:
+            unknown = True
+    for m in DEPENDENCY.finditer(text) if b"dependency" in text else ():
+        at = m.end()
+        if text[at:at + 2] == b'\\"':   # inside _Pragma("GCC dependency \"file\"")
+            line_end = text.find(b"\n", at)
+            end = text.find(b'\\"', at + 2, len(text) if line_end < 0 else line_end)
+            if end > 0:
+                names.append(('"', text[at + 2:end].decode("utf-8", "surrogateescape")))
+        else:
+            name = header_name(text, at)
+            if name:
+                names.append(name)   # (anything else is not a file name to clang: it looks nothing up)
+    return Includes(tuple(names), tuple(macros), defines_in(text), unknown)
+
+
+def defines_in(text: bytes) -> frozenset[str]:
+    """Every identifier after the word `define` (DEFINE, which starts with the word itself so that the search is
+    fast; a match after a letter, digit or _ is not the word, and the search goes on from the next byte)."""
+    out, pos = set(), 0
+    while m := DEFINE.search(text, pos):
+        before = text[m.start() - 1:m.start()] if m.start() else b""
+        if not (before.isalnum() or before == b"_"):
+            out.add(m.group(1).decode())
+        pos = m.start() + 1
+    return frozenset(out)
 
 
 def includes_of(path: str) -> Includes | None:
@@ -471,37 +607,75 @@ def file_in(folder: str, name: str) -> str:
     return _is_file[folder, name]
 
 
+def absolute(name: str) -> bool:
+    """Whether clang takes an included name as an absolute path and looks nowhere else (LLVM's is_absolute): on
+    Windows a drive or a UNC share and then a root (Python's os.path.isabs also counts `/x.h`, which clang looks for
+    in every folder), elsewhere a leading `/`."""
+    if os.name == "nt":
+        drive, rest = os.path.splitdrive(name)
+        return bool(drive) and rest[:1] in ("\\", "/")
+    return name.startswith("/")
+
+
+def plain(name: str) -> bool:
+    """Whether an included name is relative with neither a drive nor a root (`/x.h`, `\\x.h`, `C:x.h` are not): one
+    that joins onto a folder as clang joins it."""
+    drive, rest = os.path.splitdrive(name)
+    return not drive and rest[:1] not in (os.sep, os.altsep or os.sep)
+
+
 def found_by(key: str, search: SearchPath) -> tuple[str, Includes] | None:
-    """For each name an input (a key_path) includes (includes_of), every file clang could take for it, in search
-    order: the input's own folder (a quoted name), then the search path's folders; each a key_path, kept when it
-    exists. More than the first is kept, so `#include_next` is covered too. With the input's Includes; None when it
-    cannot be read. Computed once per run per input."""
+    """For each name an input (a key_path) can look up (includes_of), every file clang could take for it, in search
+    order: the input's own folder (a quoted name), then the search path's folders (all of them for either kind of
+    name: `#include_next <x.h>` in a header found in a quoted-only folder goes on from the next one); each a
+    key_path, kept when it exists. More than the first is kept, so `#include_next` is covered too. An absolute name
+    is looked for there only. With the input's Includes; None (the object is not kept) when it cannot be read, has a
+    lookup the scan cannot name (Includes.unknown), or names a file with a drive or a root that is not absolute
+    (`/x.h` on Windows). Computed once per run per input."""
     if (search, key) not in _found:
         includes = includes_of(input_file(key))
-        if includes is None:
+        if includes is None or includes.unknown:
             _found[search, key] = None
             return None
         here = os.path.dirname(key)
         lines = []
         for kind, name in includes.names:
-            folders = [""] if os.path.isabs(name) else [here, *search[0], *search[1]] if kind == '"' else search[1]
+            if absolute(name):
+                folders = [""]
+            elif plain(name):
+                folders = [here, *search[0], *search[1]] if kind == '"' else [*search[0], *search[1]]
+            else:
+                _found[search, key] = None
+                return None
             lines.append("\t".join([kind + name, *filter(None, (file_in(d, name) for d in folders))]))
         _found[search, key] = ("\n".join(lines), includes)
     return _found[search, key]
 
 
-FORCED_INCLUDE = ("-include", "-imacros")
+# Flags under which clang reads an input or looks a name up in ways the scan does not follow: a forced include,
+# trigraphs (`??=include`; on too under a -std that is neither GNU nor C++17 or later), Microsoft's lookup rules and
+# #pragma include_alias, a virtual file system, modules.
+UNMODELLED = ("-include", "-imacros", "-trigraphs", "--trigraphs", "-ftrigraphs", "-fms-extensions",
+              "-fms-compatibility", "-ivfsoverlay", "-fmodules")
+NO_TRIGRAPHS_STD = re.compile(r"(?:gnu|c\+\+(?:17|1z|2a|20|2b|23|2c|26)$)")
+
+
+def unmodelled(cmd: list[str]) -> bool:
+    """Whether a compile command has a flag the header lookups' record does not follow (UNMODELLED)."""
+    std = [a.split("=", 1)[1] for a in cmd if a.startswith(("-std=", "--std="))]
+    return any(a.startswith(UNMODELLED) for a in cmd) or bool(std) and not NO_TRIGRAPHS_STD.match(std[-1])
 
 
 def include_key(cmd: list[str], inputs) -> str | None:
     """The key's record of the header lookups (found_by) of every input (key_paths): its digest. A header added under
     a name an input includes, earlier in the search order than the file it found (a miss when the object was built:
     beside the source or an including header, or in an earlier -I folder), changes it, and so does one taken away.
-    The digest names no worktree. None (the object is not kept) when the search path is unknown, an input cannot be
-    read, the command forces an include (-include, -imacros), or an input has `#include NAME` where NAME is not one
-    identifier, is reserved (_...), or is defined by the command (-D) or by any input; otherwise that directive
+    The digest names no worktree. None (the object is not kept) when the search path is unknown, the command has a
+    flag the record does not follow (unmodelled), found_by has no record for an input, or an input has
+    `#include NAME` where NAME is reserved (_...), is in any argument of the command (-DNAME, -D NAME=...), or may be
+    defined by any input (the word `define` before it, in any spelling clang reads as one); otherwise that directive
     cannot take effect (an undefined NAME there fails the build), so it needs no record."""
-    if any(a.startswith(FORCED_INCLUDE) for a in cmd):
+    if unmodelled(cmd):
         return None
     search = search_path(cmd)
     if search is None:
@@ -517,11 +691,7 @@ def include_key(cmd: list[str], inputs) -> str | None:
     macros = {m for includes in found for m in includes.macros}
     if macros:
         defined = set().union(*(includes.defines for includes in found))
-        it = iter(cmd)
-        for a in it:
-            if a.startswith("-D"):
-                defined.add((a[2:] or next(it, "")).split("=")[0])
-        if any(not m or m.startswith("_") or m in defined for m in macros):
+        if any(m.startswith("_") or m in defined or any(m in a for a in cmd) for m in macros):
             return None
     return h.hexdigest()
 

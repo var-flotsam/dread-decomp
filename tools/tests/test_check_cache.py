@@ -5,6 +5,8 @@ own code (as test_asmdiff.py does), so no game data is involved. Skipped when th
 (tools/fetch_toolchains.py 9.0.1) or pyelftools is not installed; the hosted build job has both.
 """
 
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -83,8 +85,12 @@ class KeyPaths(unittest.TestCase):
 
     def test_inside_the_root_is_relative(self):
         self.assertEqual(check.key_path(str(self.a / "include" / "game" / "a.h"), self.a), "include/game/a.h")
-        # clang's own spellings: relative to the root it ran in, mixed separators, `..`
-        self.assertEqual(check.key_path("include\\game/a.h", self.a), "include/game/a.h")
+        # clang's own spellings: relative to the root it ran in, `..`, and on Windows mixed separators (elsewhere a
+        # backslash is part of a name)
+        if os.name == "nt":
+            self.assertEqual(check.key_path("include\\game/a.h", self.a), "include/game/a.h")
+        else:
+            self.assertEqual(check.key_path("include\\game/a.h", self.a), "include\\game/a.h")
         self.assertEqual(check.key_path("src/game/../../include/a.h", self.a), "include/a.h")
         self.assertEqual(check.input_file("include/a.h", self.a), os.path.join(str(self.a), "include/a.h"))
 
@@ -263,13 +269,152 @@ class IncludeDirectives(unittest.TestCase):
         f = tmp / "a.h"
         f.write_bytes(b'#include "q.h"  // a comment\r\n  #  include <sub/a.h>\n#include_next <n.h>\n#import "i.h"\n'
                       b"#if __has_include(<h.h>)\n#endif\n#if defined(USER_H)\n#include USER_H\n#endif\n"
-                      b"#include MAKE(x)\n#define LOCAL 1\n// #include \"commented.h\"\n#includex \"no.h\"\n")
+                      b"#define LOCAL 1\n// #include \"commented.h\"\n#includex \"no.h\"\n")
         check.new_run()
         inc = check.includes_of(str(f))
         self.assertEqual(inc.names, (('"', "q.h"), ("<", "sub/a.h"), ("<", "n.h"), ('"', "i.h"), ("<", "h.h")))
-        self.assertEqual(inc.macros, ("USER_H", ""))
+        self.assertEqual(inc.macros, ("USER_H",))
         self.assertEqual(inc.defines, frozenset({"LOCAL"}))
+        self.assertFalse(inc.unknown)
         self.assertIsNone(check.includes_of(str(tmp / "missing.h")))
+        # An include of anything but a header name or one identifier: the scan cannot name the file.
+        self.assertTrue(check.scan_includes(b"#include MAKE(x)\n").unknown)
+        self.assertTrue(check.scan_includes(b'#include "unterminated.h\n').unknown)
+
+    def test_spellings_clang_reads_as_an_include(self):
+        # Each is `#include "fixture.h"` to clang: its first steps drop a leading BOM, end lines at a lone CR, join a
+        # backslash-newline (spaces may come between), make a comment a space; `%:` is `#`; a form feed, a vertical
+        # tab and NUL are spaces in a directive.
+        for label, text in {"BOM": b'\xef\xbb\xbf#include "fixture.h"\n',
+                            "comment after #": b'#/**/include "fixture.h"\n',
+                            "comment before #": b'/* x */ #include "fixture.h"\n',
+                            "comment over a line end": b'#/*\n*/include "fixture.h"\n',
+                            "digraph": b'%:include "fixture.h"\n',
+                            "splice in the keyword": b'#inc\\\nlude "fixture.h"\n',
+                            "splice after #": b'#\\\ninclude "fixture.h"\n',
+                            "splice with spaces": b'#inc\\  \nlude "fixture.h"\n',
+                            "splice before the operand": b'#include \\\n"fixture.h"\n',
+                            "comment before the operand": b'#include /*c*/ "fixture.h"\n',
+                            "form feed before #": b'\f#include "fixture.h"\n',
+                            "vertical tab after #": b'#\vinclude "fixture.h"\n',
+                            "NUL after #": b'#\0include "fixture.h"\n',
+                            "lone CR line ends": b'// c\r#include "fixture.h"\r'}.items():
+            with self.subTest(label):
+                inc = check.scan_includes(text)
+                self.assertEqual((inc.names, inc.unknown), ((('"', "fixture.h"),), False))
+
+    def test_header_names_are_lexed_as_clang_lexes_them(self):
+        # A backslash escapes the next character, in either kind.
+        self.assertEqual(check.scan_includes(b'#include "a\\"b.h"\n#include <c\\>d.h>\n').names,
+                         (('"', 'a\\"b.h'), ("<", "c\\>d.h")))
+
+    def test_comments_say_nothing(self):
+        inc = check.scan_includes(b"// #include_next GCC's limits.h\n/* try to #include_next GCC's limits.h */\n"
+                                  b"#endif /* __has_include_next */\n/* #include \"commented.h\" */\n"
+                                  b"// #define USER_H 1\n/*\n#include USER_H\n*/\n")
+        self.assertEqual((inc.names, inc.macros, inc.defines, inc.unknown), ((), (), frozenset(), False))
+
+    def test_text_clang_does_not_read_as_a_comment(self):
+        # A `/*` that is text to clang starts no comment, so the include after it is still seen.
+        for label, text in {"a string": b'const char* s = "/*";\n#include "fixture.h"\n// */\n',
+                            "a character": b"int c = '/*';\n#include \"fixture.h\"\n// */\n",
+                            "a digit separator": b"int n = 0x1'f; int c = '/*';\n#include \"fixture.h\"\n// */\n",
+                            "a raw string": b'auto s = R"(/*)";\n#include "fixture.h"\n// */\n',
+                            "a raw string over lines": b'auto s = u8R"x(\n/*)x";\n#include "fixture.h"\n// */\n',
+                            "a raw string after a kept //": b'auto s = "a // b"; auto t = R"(\n/*)";\n'
+                                                            b'#include "fixture.h"\n// */\n',
+                            # The /* after the string is kept, so the // after it may be inside a comment that ends
+                            # there, before a raw string that hides the next /*.
+                            "a // holding */": b'int x = 1; const char* q = "q"; /*\n// */ const char* s = R"(\n'
+                                               b'/* )";\n#include "fixture.h"\n*/\n',
+                            "#warning": b'#warning a /* b\n#include "fixture.h"\n*/\n',
+                            "#error": b'#error a /* b\n#include "fixture.h"\n*/\n',
+                            "a header name": b'#include <a/*b.h>\n#include "fixture.h"\n*/\n',
+                            "an escape in a header name": b'#include <a\\>/*b.h>\n#include "fixture.h"\n*/\n'}.items():
+            with self.subTest(label):
+                self.assertIn(('"', "fixture.h"), check.scan_includes(text).names)
+        # After a plain header name, a comment is one in every reading.
+        inc = check.scan_includes(b"#include <vector>  // before #include it all\n")
+        self.assertEqual((inc.names, inc.unknown), ((("<", "vector"),), False))
+
+    def test_has_include_of_anything_but_a_header_name(self):
+        for label, text in {"a macro": b'#define H "fixture.h"\n#if __has_include(H)\n#endif\n',
+                            "through a wrapper": b'#define HI(x) __has_include(x)\n#if HI("fixture.h")\n#endif\n',
+                            "split by a splice": b'#if __has_in\\\nclude(H)\n#endif\n',
+                            "_next, a macro": b'#if __has_include_next(H)\n#endif\n',
+                            "an operand on the next line": b'#if __has_include(\n"fixture.h")\n#endif\n'}.items():
+            with self.subTest(label):
+                self.assertTrue(check.scan_includes(text).unknown)
+        for label, text in {"a comment before the operand": b'#if __has_include /**/ ("fixture.h")\n#endif\n',
+                            "a comment inside": b'#if __has_include(/**/"fixture.h")\n#endif\n',
+                            "a splice": b'#if __has_inc\\\nlude("fixture.h")\n#endif\n'}.items():
+            with self.subTest(label):
+                inc = check.scan_includes(text)
+                self.assertEqual((inc.names, inc.unknown), ((('"', "fixture.h"),), False))
+        # Asking whether it is defined, or defining it, looks nothing up (libc++'s __config).
+        inc = check.scan_includes(b"#ifndef __has_include\n#define __has_include(...) 0\n#endif\n"
+                                  b"#if defined(__has_include) && defined __has_include_next\n#endif\n")
+        self.assertEqual((inc.names, inc.unknown), ((), False))
+
+    def test_defines_in_any_spelling(self):
+        for label, text in {"comment after #": b'#/**/define H "fixture.h"\n',
+                            "digraph": b'%:define H "fixture.h"\n',
+                            "splice in the keyword": b'#def\\\nine H "fixture.h"\n',
+                            "splice before the name": b'#define \\\nH "fixture.h"\n',
+                            "comment before the name": b'#define/**/H "fixture.h"\n',
+                            "BOM": b'\xef\xbb\xbf#define H "fixture.h"\n'}.items():
+            with self.subTest(label):
+                inc = check.scan_includes(text + b"#include H\n")
+                self.assertEqual((inc.macros, "H" in inc.defines), (("H",), True))
+
+    def test_pragma_dependency_is_a_lookup(self):
+        inc = check.scan_includes(b'#pragma GCC dependency "dep.txt"\n#pragma clang dependency <dep2.txt>\n'
+                                  b'_Pragma("GCC dependency \\"dep3.txt\\"")\n')
+        self.assertEqual(inc.names, (('"', "dep.txt"), ("<", "dep2.txt"), ('"', "dep3.txt")))
+
+    def test_absolute_names(self):
+        # LLVM's rule: on Windows, a drive (or a share) and then a root; `/x.h` and `\x.h` are looked for in every
+        # folder (Python's os.path.isabs counts them absolute), and the scan leaves such a name alone (plain).
+        self.assertTrue(check.plain("sub/x.h"))
+        self.assertTrue(check.plain("../x.h"))
+        if os.name == "nt":
+            for name in ("C:\\x.h", "C:/x.h", "\\\\server\\share\\x.h"):
+                self.assertTrue(check.absolute(name), name)
+            for name in ("/x.h", "\\x.h", "C:x.h"):
+                self.assertFalse(check.absolute(name), name)
+                self.assertFalse(check.plain(name), name)
+        else:
+            self.assertTrue(check.absolute("/x.h"))
+            self.assertFalse(check.absolute("\\x.h"))
+            self.assertTrue(check.plain("\\x.h"))
+
+    def test_flags_the_record_does_not_follow(self):
+        base = ["clang++", "-std=c++1z", "-c", "x.cpp"]
+        self.assertFalse(check.unmodelled(base))
+        self.assertFalse(check.unmodelled(["clang++", "-std=gnu++14"]))
+        self.assertFalse(check.unmodelled(["clang++"]))
+        for extra in (["-include", "x.h"], ["-imacros", "x.h"], ["-ftrigraphs"], ["-trigraphs"], ["-std=c++14"],
+                      ["-std=c11"], ["-fms-extensions"], ["-ivfsoverlay", "o.yaml"]):
+            with self.subTest(extra):
+                self.assertTrue(check.unmodelled([*base, *extra]))
+
+    def test_an_angle_name_is_looked_for_in_the_quoted_only_folders_too(self):
+        # `#include_next <y.h>` in a header found in the first -iquote folder goes on from the second.
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        for rel in ("q1/x.h", "inc/y.h"):
+            (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / rel).write_text("#include_next <y.h>\n" if rel == "q1/x.h" else "", encoding="utf-8")
+        (tmp / "q2").mkdir()
+        search = (("q1", "q2"), ("inc",))
+
+        def record() -> str:
+            check.new_run()
+            with mock.patch.object(check, "ROOT", tmp):
+                return check.found_by("q1/x.h", search)[0]
+        self.assertEqual(record(), "<y.h\tinc/y.h")
+        (tmp / "q2" / "y.h").write_text("", encoding="utf-8")
+        self.assertEqual(record(), "<y.h\tq2/y.h\tinc/y.h")
 
     def test_the_compiler_runs_by_its_full_path(self):
         # A compiler inside the repository is named relative to it in the key; Windows would look for a relative
@@ -298,13 +443,7 @@ class HeaderLookups(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, True)
-        self.a, self.b = self.tmp / "dread-a", self.tmp / "dread-b"
-        for root in (self.a, self.b):
-            for rel, text in self.FILES.items():
-                (root / rel).parent.mkdir(parents=True, exist_ok=True)
-                (root / rel).write_text(text, encoding="utf-8")
-        self.obj = self.tmp / "shared" / "fixture.o"   # one cache for both, as through the build/ junction
-        self.obj.parent.mkdir()
+        self.make_roots("first")
         self.extra: list[str] = []
         cxx = buildcfg.cxx_command
 
@@ -318,7 +457,20 @@ class HeaderLookups(unittest.TestCase):
             self.addCleanup(p.stop)
         check.new_run()
 
-    def build(self, root: Path, expect_compile: bool) -> bytes:
+    def make_roots(self, name: str, source: bytes | None = None) -> None:
+        """Two worktrees A and B with FILES (src/fixture.cpp `source` when given) and one cache, in a new folder."""
+        self.a, self.b = self.tmp / name / "dread-a", self.tmp / name / "dread-b"
+        for root in (self.a, self.b):
+            for rel, text in self.FILES.items():
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text(text, encoding="utf-8")
+            if source is not None:
+                (root / "src" / "fixture.cpp").write_bytes(source)
+        self.obj = self.tmp / name / "shared" / "fixture.o"   # one cache for both, as through the build/ junction
+        self.obj.parent.mkdir()
+        check.new_run()
+
+    def build(self, root: Path, expect_compile: bool) -> bytes | None:
         real = subprocess.run
         calls = []
 
@@ -330,7 +482,7 @@ class HeaderLookups(unittest.TestCase):
             obj, ran = check.compile_source("test", root / "src" / "fixture.cpp")
         self.assertEqual((bool(calls), ran), (expect_compile, expect_compile))
         check.new_run()  # a new run
-        return obj.read_bytes()
+        return obj and obj.read_bytes()
 
     def shadowed(self, rel: str, text: str) -> None:
         first = self.build(self.a, expect_compile=True)
@@ -372,6 +524,54 @@ class HeaderLookups(unittest.TestCase):
         self.build(self.a, expect_compile=True)
         self.assertFalse(check.inputs_path(self.obj).exists())
         self.build(self.a, expect_compile=True)
+
+    BODY = SOURCE.split("\n", 1)[1].encode()   # SOURCE without its first line, `#include "fixture.h"`
+    SHADOW = '#define DETAIL 11\nextern "C" int fn_7100000200(int);\n'   # src/fixture.h, taken before inc/'s
+
+    def test_spellings_clang_reads_as_an_include(self):
+        for label, first in {"BOM": b'\xef\xbb\xbf#include "fixture.h"\n',
+                             "comment after #": b'#/**/include "fixture.h"\n',
+                             "digraph": b'%:include "fixture.h"\n',
+                             "splice in the keyword": b'#inc\\\nlude "fixture.h"\n',
+                             "lone CR line ends": b'// c\r#include "fixture.h"\r'}.items():
+            with self.subTest(label):
+                self.make_roots(label.replace(" ", "-"), first + self.BODY)
+                self.shadowed("src/fixture.h", self.SHADOW)
+
+    def never_kept(self, name: str, source: bytes) -> None:
+        self.make_roots(name, source)
+        self.build(self.a, expect_compile=True)
+        self.assertFalse(check.inputs_path(self.obj).exists())
+        self.build(self.a, expect_compile=True)
+
+    def test_lookups_the_scan_cannot_name_are_never_kept(self):
+        detail = b"#undef DETAIL\n#define DETAIL 11\n"
+        cases = {
+            # Adding src/opt.h would make it 11.
+            "has_include-of-a-macro": b'#include "fixture.h"\n#define OPT "opt.h"\n#if __has_include(OPT)\n' + detail
+                                      + b"#endif\n" + self.BODY,
+            "has_include-through-a-wrapper": b'#include "fixture.h"\n#define HI(x) __has_include(x)\n'
+                                             b'#if HI("opt.h")\n' + detail + b"#endif\n" + self.BODY,
+            # Defined in a spelling a line-start pattern misses: the include takes effect.
+            "define-after-a-comment": b'#/**/define HDR "fixture.h"\n#include HDR\n' + self.BODY,
+            "define-by-digraph": b'%:define HDR "fixture.h"\n#include HDR\n' + self.BODY,
+        }
+        if os.name == "nt":   # `/fixture.h` is looked for in every folder on Windows (absolute elsewhere)
+            cases["name-with-a-root-and-no-drive"] = b'#include "/fixture.h"\n' + self.BODY
+        for label, source in cases.items():
+            with self.subTest(label):
+                self.never_kept(label, source)
+
+    def test_a_pragma_dependency_is_a_lookup(self):
+        # The file a `#pragma GCC dependency` names is looked up as an include: without it the source does not build.
+        self.make_roots("dependency", b'#include "fixture.h"\n#pragma GCC dependency "dep.txt"\n' + self.BODY)
+        (self.a / "src" / "dep.txt").write_text("", encoding="utf-8")
+        self.build(self.a, expect_compile=True)
+        self.build(self.a, expect_compile=False)
+        (self.a / "src" / "dep.txt").unlink()
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertIsNone(self.build(self.a, expect_compile=True))
+        self.assertIn("BUILD FAILED", out.getvalue())
 
     def test_the_search_path_is_clangs(self):
         cmd = check.compile_command(self.a / "src" / "fixture.cpp", self.obj, self.a)
