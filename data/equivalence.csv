@@ -227,6 +227,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71003b89c0,a3:72919775a14ef11298a672154caeb5dc,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71003c0964,a3:5f0517d9426094b04be2ace2d97bd841,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x71003c269c,a3:ac0892754c06f89caea0cded31557b71,tested,13,tested (symbolic proof refused: indirect jump: +0x1a4 br),,
+0x71003d5f44,a3:f79b23557bf08890fbdcc8de9eacb933,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71003daa70,a3:814901310977d4bd68bb2edd43f571a2,inconclusive,13,a register only the bound holds: call 1 to 0x7101173914: argument register v3 (0x0 vs 0x119ee2ed278f2c1f); whi,,
 0x71003ded50,a3:8fbc9ddb74e96272d46a84aec262b58e,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71003e8e28,a3:63b42cbbd69caaeb40763b7c99052bbb,tested,13,tested (symbolic proof refused: graph: block at +0x38: the graphs differ),,

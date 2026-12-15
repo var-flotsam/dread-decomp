@@ -21,13 +21,11 @@ struct UnkUnit1444_o0309;
 base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self);
 bool fn_7101178340(UnkAnimationComponent* self, u64 key);
 
-// An entity in the scene: its actor at +0x18.
 struct UnkEntity_l4687b0 {
     u8 pad_0x0[0x18];
     UnkActor* actor;
 };
 
-// A handle to an entity (null when empty).
 struct UnkEntityRef_l4687b0 {
     u8 pad_0x0[0x10];
     UnkEntity_l4687b0* entity;
@@ -49,11 +47,10 @@ struct UnkDashSlash_l4687b0 {
     u8 pad_0x10[0x20];
     f32 start_x;  // 0x30
     u8 pad_0x34[0xc];
-    f32 distance;  // 0x40, how far the owner moves before the request goes out
+    f32 distance;  // 0x40
     bool sent;     // 0x44
 };
 
-// A movement component: the point it heads for is at +0x17a0.
 struct UnkMovement_l4687b0 {
     u8 pad_0x0[0x17a0];
     u8 target[8];
@@ -63,30 +60,29 @@ static inline base::math::Vector3 Pos_l4687b0(UnkActor* actor) {
     return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-static inline f32 DistanceSq_l4687b0(const base::math::Vector3& a, const base::math::Vector3& b) {
+static inline f32 DistanceSq_l4687b0(base::math::Vector3 a, base::math::Vector3 b) {
     return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
 }
 
 static inline f32 Sign_l4687b0(f32 v) { return static_cast<f32>((v > 0.0f) - (v < 0.0f)); }
 
-// Sends the request (mode 0) to the character class.
-inline bool Send_l4687b0(void* target) {
-    base::reflection::UnkReflTypeIdArg mode;
-    mode.id = 0;
-    base::reflection::UnkReflTypeIdArg mask;
-    mask.id = base::global::timeline::AllLayers().bits;
-    return CAnimationComponent_SendActionToTrack(target, 0xfb7d4bc21bc9379a, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                         &g_anim_time_ref_start, &mask);
+inline bool Send_l4687b0(void* target, base::reflection::UnkReflTypeIdArg* mode,
+                         base::reflection::UnkReflTypeIdArg* mask) {
+    mode->id = 0;
+    mask->id = base::global::timeline::AllLayers().bits;
+    return CAnimationComponent_SendActionToTrack(target, 0xfb7d4bc21bc9379a, 0xf4061ff25a2163d6, mode, &g_action_blend_time_default,
+                         &g_anim_time_ref_start, mask);
 }
 
 void fn_71004687b0(UnkDashSlash_l4687b0* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     if (self->sent)
         return;
+    base::reflection::UnkReflTypeIdArg first_mode, first_mask;
     UnkActor* owner = self->owner;
     if (owner->field_0x220 && !(__builtin_fabsf(owner->field_0x44 - self->start_x) < self->distance)) {
         if (fn_7101178340(static_cast<UnkAnimationComponent*>(owner->field_0x220), 0xf4061ff25a2163d6))
-            self->sent = Send_l4687b0(self->owner->field_0x220);
+            self->sent = Send_l4687b0(self->owner->field_0x220, &first_mode, &first_mask);
         if (self->sent)
             return;
     }
@@ -102,11 +98,9 @@ void fn_71004687b0(UnkDashSlash_l4687b0* self, f32 dt) {
         if (!other)
             continue;
         UnkActor* me = self->owner;
-        base::math::Vector3 pos;
-        pos = Pos_l4687b0(me);
+        base::math::Vector3 pos = Pos_l4687b0(me);
         base::math::Vector3 other_pos = Pos_l4687b0(other);
         const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(me->field_0x38));
-        // The side the owner faces, and whether the other actor is on it and near.
         f32 facing = Sign_l4687b0(m.m[2]);
         bool near = facing == Sign_l4687b0(other_pos.x - pos.x) && DistanceSq_l4687b0(pos, other_pos) < 160000.0f;
         if (!near) {
@@ -118,6 +112,7 @@ void fn_71004687b0(UnkDashSlash_l4687b0* self, f32 dt) {
             if (!(facing == Sign_l4687b0(p.x - pos.x) && DistanceSq_l4687b0(pos, p) < 160000.0f))
                 continue;
         }
-        self->sent = Send_l4687b0(self->owner->field_0x220);
+        base::reflection::UnkReflTypeIdArg mode, mask;
+        self->sent = Send_l4687b0(self->owner->field_0x220, &mode, &mask);
     }
 }

@@ -8,6 +8,7 @@
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/CAbilityEnergyWave.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CInventoryComponent.h"
@@ -33,7 +34,6 @@ using base::global::CStrId;
 
 struct UnkRumbleParams;
 void fn_7100108b34(UnkSoundMgr* self, u32 group, bool on, f32 fade);
-void fn_7100301860(void* service, const UnkStrIdHandle& handle);
 void fn_7100daba2c();
 extern CStrId g_unk_71727bc5b0 __attribute__((visibility("hidden")));
 
