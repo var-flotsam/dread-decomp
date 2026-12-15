@@ -9,6 +9,12 @@
 
 struct UnkReflType;
 struct UnkTUHeader;
+struct UnkKeyedStrIds;
+template <class V>
+struct UnkIdMap;
+
+// Resizes the id map's table to `capacity` entries.
+void fn_7100aee918(UnkIdMap<UnkKeyedStrIds>* self, u32 capacity);
 
 void fn_7100aef674(void* self);
 void fn_7100ae963c();

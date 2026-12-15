@@ -6011,6 +6011,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100a585a8,unresolved,8,
 0x7100a5dac0,unresolved,7,
 0x7100a6c9f4,unresolved,4,
+0x7100a6ebc0,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-15; why: the guard and static of the shared inline helper refl_GetEnumZero (the empty music mode, shared with fn_7100a8756c), under the 2026-12-04 standing approval, raised by the coordinator in the free-matches PR"
 0x7100a6ed50,unresolved,8,
 0x7100a773e0,unresolved,10,
 0x7100a77790,unresolved,12,

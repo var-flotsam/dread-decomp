@@ -3520,7 +3520,7 @@ address,size,name,name_source,subsystem,status
 0x71011e2820,4,fn_71011e2820,unknown,unknown,O
 0x71011e2824,300,fn_71011e2824,unknown,game/core?,U
 0x71011e2950,860,CHUD_UpdateMissileCounterOnItemChange,inferred,unknown,O
-0x71011e2cac,308,fn_71011e2cac,unknown,game/components?,U
+0x71011e2cac,308,fn_71011e2cac,unknown,game/components?,O
 0x71011e2de0,640,fn_71011e2de0,unknown,unknown,U
 0x71011e3060,420,fn_71011e3060,unknown,unknown,m
 0x71011e3204,420,fn_71011e3204,unknown,unknown,U

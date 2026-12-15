@@ -1959,7 +1959,7 @@ address,size,name,name_source,subsystem,status
 0x710057cd48,760,fn_710057cd48,unknown,game/ai?,U
 0x710057d040,1240,fn_710057d040,unknown,game/ai?,U
 0x710057d518,472,fn_710057d518,unknown,game/ai?,U
-0x710057d6f0,360,fn_710057d6f0,unknown,game/ai?,U
+0x710057d6f0,360,fn_710057d6f0,unknown,game/ai?,O
 0x710057d858,644,fn_710057d858,unknown,game/ai?,O
 0x710057dadc,496,CFulmiteBellyMineAIComponent_PlayOrUpdateSoundVolumeAndPitch,inferred,game/ai?,O
 0x710057dccc,444,fn_710057dccc,unknown,game/ai?,U
@@ -5259,7 +5259,7 @@ address,size,name,name_source,subsystem,status
 0x71005f5c30,4,fn_71005f5c30,unknown,game/ai?,O
 0x71005f5c34,4,fn_71005f5c34,unknown,game/ai?,O
 0x71005f5c38,4,fn_71005f5c38,unknown,game/ai?,O
-0x71005f5c3c,736,fn_71005f5c3c,unknown,game/ai?,U
+0x71005f5c3c,736,fn_71005f5c3c,unknown,game/ai?,O
 0x71005f5f1c,220,fn_71005f5f1c,unknown,game/ai?,O
 0x71005f5ff8,188,fn_71005f5ff8,unknown,game/ai?,O
 0x71005f60b4,28,CKraidShockerSplashAttack::refl_GetDynamicClass,reflection,game/ai,O

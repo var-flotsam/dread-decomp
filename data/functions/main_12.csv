@@ -6,10 +6,10 @@ address,size,name,name_source,subsystem,status
 0x7101200790,1056,fn_7101200790,unknown,gui?,O
 0x7101200bb0,100,fn_7101200bb0,unknown,gui?,O
 0x7101200c14,100,fn_7101200c14,unknown,gui?,O
-0x7101200c78,764,fn_7101200c78,unknown,gui?,U
+0x7101200c78,764,fn_7101200c78,unknown,gui?,O
 0x7101200f74,112,fn_7101200f74,unknown,gui?,O
 0x7101200fe4,112,fn_7101200fe4,unknown,gui?,O
-0x7101201054,764,fn_7101201054,unknown,gui?,U
+0x7101201054,764,fn_7101201054,unknown,gui?,O
 0x7101201350,112,fn_7101201350,unknown,gui?,O
 0x71012013c0,112,fn_71012013c0,unknown,gui?,O
 0x7101201430,144,fn_7101201430,unknown,gui?,O

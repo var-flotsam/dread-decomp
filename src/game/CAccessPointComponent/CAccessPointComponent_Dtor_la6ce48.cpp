@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CAccessPointComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkTU341.h"
@@ -18,12 +19,9 @@
 using base::global::CRntVector;
 using base::global::CStrId;
 
-extern void* g_unk_7101a8fe10[];
-extern void* g_unk_7101a90320[];
 extern void* g_unk_7101a902c8[];
 void fn_7100065f0c(char* self);
 struct UnkNamedIds;
-void fn_7100a73ec8(UnkNamedIds* self);
 
 struct UnkClone_fn_7100a73fd0;
 using UnkApRegistrations_la6ce48 = base::DeferredSet<UnkClone_fn_7100a73fd0>;
