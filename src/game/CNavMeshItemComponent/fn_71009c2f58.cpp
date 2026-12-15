@@ -53,6 +53,11 @@ bool fn_71009c2e54(UnkHolder* self, UnkHolder* other) {
     return self->Equals(*other);
 }
 
+// The same code as fn_71009c2e54, at another address.
+bool fn_7100e5cd28(UnkHolder* self, UnkHolder* other) {
+    return self->Equals(*other);
+}
+
 bool fn_71009c3590(UnkHolder* self, UnkHolder* other) {
     return self->Equals(*other);
 }

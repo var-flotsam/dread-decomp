@@ -1,8 +1,11 @@
-// A state machine's pending-state switch, one instantiation per state enum (Count states, None
+// A state machine's pending-state switch, a template of the state enum (Count states, None
 // meaning no state): if a state is pending and is not the current one, the state with its id
 // (or none, for state 0 without one) is entered. The current state, if any, is left (vf_0x18)
 // and the owner told (vf_0x28), then the new state entered with the previous id (vf_0x10) and the owner
 // told again (vf_0x20). The pending state is cleared either way.
+// Only fn_7100dd8f54 is defined here. fn_7100acb14c (the file's name), fn_7100b2bb00, fn_7100b486dc and
+// fn_7100dd1250 match as instances of the same switch in src/game/UnkStateMachineUpdate_b59.cpp and
+// src/game/UnkStateMachineUpdate_2_b59.cpp.
 #include "types.h"
 
 struct UnkState_acb14c {
@@ -69,13 +72,5 @@ static inline void UpdateState(UnkStateMachine_acb14c* self) {
     self->pending = None;
 }
 
-// NON_MATCHING(minor): block layout and register allocation (see UpdateState).
-void fn_7100acb14c(UnkStateMachine_acb14c* self) { UpdateState<3, 3>(self); }
-// NON_MATCHING(minor): block layout and register allocation (see UpdateState).
-void fn_7100b2bb00(UnkStateMachine_acb14c* self) { UpdateState<7, 0x7fffffff>(self); }
-// NON_MATCHING(minor): block layout and register allocation (see UpdateState).
-void fn_7100b486dc(UnkStateMachine_acb14c* self) { UpdateState<5, 0x7fffffff>(self); }
-// NON_MATCHING(minor): block layout and register allocation (see UpdateState).
-void fn_7100dd1250(UnkStateMachine_acb14c* self) { UpdateState<4, 4>(self); }
 // NON_MATCHING(minor): block layout and register allocation (see UpdateState).
 void fn_7100dd8f54(UnkStateMachine_acb14c* self) { UpdateState<9, 9>(self); }

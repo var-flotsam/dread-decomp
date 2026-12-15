@@ -217,6 +217,10 @@ UNK_ITER_MOVE_NEW(7100267598, UnkPathRef<UnkMovedFilePathStrId>, u32)
 UNK_ITER_MOVE_NEW(7100267a00, UnkPathRef<UnkCopiedFilePathStrId>, u32)
 UNK_ITER_MOVE_NEW(710000d938, UnkWordPathRef<UnkMovedFilePathStrId>, u32)
 UNK_ITER_MOVE_NEW(710000ddb8, UnkWordPathRef<UnkCopiedFilePathStrId>, u32)
+UNK_ITER_MOVE_NEW(7100d3f91c, UnkCopiedRef, u32)
+UNK_ITER_MOVE_NEW(7100d3fcfc, UnkCopiedRef, u32)
+UNK_ITER_MOVE_NEW(7100d83988, UnkCopiedRef, u32)
+UNK_ITER_MOVE_NEW(7100d83d68, UnkCopiedRef, u32)
 
 // A string id or file path id copy-assigned as CStrId is (CStrId.h): the other's id gains a reference,
 // then the old one is released into its pool (in two steps, the count being a union member).
