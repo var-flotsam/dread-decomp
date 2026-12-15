@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# FROZEN (owner, 2026-12-15, friction audit B55): the Claude API batch tools do not run (owner, 2026-12-04), so no
+# hardening, screen spellings, reviews or refactors until API runs resume. Keep it importable; do not extend it.
 """Ask the Claude Message Batches API for candidate rewrites of functions, and keep only what a local compile proves.
 
 Model output is only ever a candidate. Each request asks for K different full replacement texts of one function;
