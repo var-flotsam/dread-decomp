@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The verifier files of a lean run: the code that decides whether a worker's text matches, and the check that
-none of it changed while the run was going.
+"""The verifier files of a lean run: the code that decides whether a worker's text matches, and the check that a
+worker did not edit it.
 
 Which files. try.py grades by running tools/trymatch.py, and coord.py land grades again through try.py; this
 module holds the check. The verifier files are those four and every tools/ module they import when they are
@@ -8,21 +8,23 @@ loaded (an import inside a function is not followed; check.py, which trymatch im
 relocation checks, brings asmdiff.py, buildcfg.py and the rest of the grading path with it). The list is
 derived from the code each time, so a new import is covered without editing a list here.
 
-Why. Agents in another project, told to make a check pass, edited the script that ran it. A worker here
-could do the same to try.py, trymatch.py or what they import, and its "match" would land. So prepare.py records
-a hash of each verifier file in build/lean/config.json, refusing to start from a tree where any of them differs
-from the commit; try.py (before it grades) and coord.py land (before it stages) refuse when one differs from
-the hash recorded or from the committed version, naming the file. tools/policy_check.py --base fails a pull
-request that changes a verifier file together with anything under src/ or drafts/: tool changes and content
-changes go in separate pull requests, unless a commit carries a `Verifier-Change: <reason>` trailer, which
-policy_check then prints with the files for the reviewer.
+Why. Agents in another project, told to make a check pass, edited the script that ran it. A worker here could do
+the same to try.py, trymatch.py or what they import, and its "match" would land. So coord.py land (before it
+grades again and stages) and coord.py finish refuse while anything under tools/ differs from the commit checked
+out (refusal(): `git status --porcelain -- tools/`), naming the files; land's regrade then runs the committed
+tools. A committed tool change is the run's to use: a run may merge main and grade with the new tools (2026-12-15
+audit, A58; until then prepare.py recorded each verifier file's hash and try.py and land refused when one changed,
+which stopped a run after every merge of main that touched the grading path). tools/policy_check.py --base fails
+a pull request that changes a verifier file together with anything under src/ or drafts/ (mixed()).
+
+closure() is the same walk from any starting files, optionally following imports inside functions too:
+coord.py finish keys its proof verdicts by tools/equiv_test.py's own closure that way.
 
 Standard library only (tools/policy_check.py imports it on the hosted runner).
 """
 from __future__ import annotations
 
 import ast
-import hashlib
 import subprocess
 from pathlib import Path
 
@@ -31,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[3]
 STARTS = ("tools/batch/lean/try.py", "tools/batch/lean/coord.py", "tools/batch/lean/verifiers.py",
           "tools/trymatch.py")
 CONTENT = ("src/", "drafts/")   # what a pull request that changes a verifier file may not also change
+GUARDED = "tools/"              # what land and finish refuse to run beside an uncommitted change of
 
 
 def _module_files(name: str, roots: list[Path]) -> list[Path]:
@@ -59,6 +62,20 @@ def _added_roots(path: Path, tree: ast.Module) -> list[Path]:
     return out
 
 
+def _names(node) -> list[str]:
+    """The module names one import statement may load."""
+    names = []
+    if isinstance(node, ast.Import):
+        for a in node.names:
+            parts = a.name.split(".")
+            names += [".".join(parts[:k]) for k in range(1, len(parts) + 1)]
+    elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+        parts = node.module.split(".")
+        names += [".".join(parts[:k]) for k in range(1, len(parts) + 1)]
+        names += [f"{node.module}.{a.name}" for a in node.names]
+    return names
+
+
 def _load_time_imports(tree: ast.Module) -> list[str]:
     """The module names a file imports when it is loaded: its top-level statements (inside `if` and `try` too),
     not the bodies of its functions and classes."""
@@ -68,26 +85,26 @@ def _load_time_imports(tree: ast.Module) -> list[str]:
         node = todo.pop()
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             continue
-        if isinstance(node, ast.Import):
-            for a in node.names:
-                parts = a.name.split(".")
-                names += [".".join(parts[:k]) for k in range(1, len(parts) + 1)]
-        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
-            parts = node.module.split(".")
-            names += [".".join(parts[:k]) for k in range(1, len(parts) + 1)]
-            names += [f"{node.module}.{a.name}" for a in node.names]
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            names += _names(node)
         else:
             todo += [c for c in ast.iter_child_nodes(node) if isinstance(c, ast.stmt)]
     return names
 
 
-def files(root: Path = ROOT) -> list[str]:
-    """The verifier files, repository-relative with forward slashes, sorted."""
+def _every_import(tree: ast.Module) -> list[str]:
+    """The module names a file imports anywhere, inside its functions too."""
+    return [n for node in ast.walk(tree) for n in _names(node)]
+
+
+def closure(starts, root: Path = ROOT, every_import: bool = False) -> list[str]:
+    """The files `starts` (repository-relative) load, themselves included, repository-relative with forward slashes,
+    sorted: the imports run when each is loaded, or with `every_import` every import it has."""
     root = Path(root).resolve()
     tools = root / "tools"
     seen: dict[Path, None] = {}
     extra: list[Path] = []
-    todo = [root / s for s in STARTS if (root / s).is_file()]
+    todo = [root / s for s in starts if (root / s).is_file()]
     while todo:
         p = todo.pop().resolve()
         if p in seen:
@@ -96,24 +113,20 @@ def files(root: Path = ROOT) -> list[str]:
         tree = ast.parse(p.read_text(encoding="utf-8"), str(p))
         extra += [r for r in _added_roots(p, tree) if r not in extra]
         roots = [p.parent, tools, *extra]
-        for name in _load_time_imports(tree):
+        for name in (_every_import if every_import else _load_time_imports)(tree):
             todo += _module_files(name, roots)
     return sorted(p.relative_to(root).as_posix() for p in seen)
 
 
-def digest(path: Path) -> str:
-    """sha256 of a file's bytes, line endings as checked out."""
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def record(root: Path = ROOT) -> dict[str, str]:
-    """{verifier file: its sha256}: what prepare.py writes into config.json."""
-    return {f: digest(Path(root) / f) for f in files(root)}
+def files(root: Path = ROOT) -> list[str]:
+    """The verifier files, repository-relative with forward slashes, sorted."""
+    return closure(STARTS, root)
 
 
 def uncommitted(paths: list[str], root: Path = ROOT) -> list[str]:
-    """The paths among `paths` whose working copy differs from the commit checked out (modified, staged, deleted
-    or untracked), by `git status`, so line-ending conversion is not taken for a change."""
+    """The paths among `paths` (files or folders) whose working copy differs from the commit checked out
+    (modified, staged, deleted or untracked), by `git status`, so line-ending conversion is not taken for a
+    change."""
     if not paths:
         return []
     r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--no-renames", "--", *paths],
@@ -123,38 +136,16 @@ def uncommitted(paths: list[str], root: Path = ROOT) -> list[str]:
     return sorted({line[3:].strip().strip('"') for line in r.stdout.splitlines() if len(line) > 3})
 
 
-def problems(recorded: dict[str, str], root: Path = ROOT) -> list[str]:
-    """One line for each verifier file that is not as recorded at prepare time or not as committed."""
-    root = Path(root)
-    out = []
-    now = files(root)
-    for f in sorted(recorded):
-        p = root / f
-        if not p.is_file():
-            out.append(f"{f}: missing (prepare.py recorded it)")
-        elif digest(p) != recorded[f]:
-            out.append(f"{f}: differs from the hash prepare.py recorded")
-    for f in now:
-        if f not in recorded:
-            out.append(f"{f}: a verifier file prepare.py did not record (a new import)")
-    for f in uncommitted(sorted(set(now) | set(recorded)), root):
-        out.append(f"{f}: differs from the committed version")
-    return out
-
-
-def refusal(cfg: dict, root: Path = ROOT) -> str | None:
-    """Why grading or landing is refused for the run whose config.json is `cfg`, or None."""
-    recorded = cfg.get("verifiers")
-    if not isinstance(recorded, dict) or not recorded:
-        return ("VERIFIER CHECK: build/lean/config.json records no verifier hashes (a run prepared before the "
-                "check, or the file was edited). Nothing graded. Run prepare.py again from a clean tree.")
-    found = problems(recorded, root)
+def refusal(root: Path = ROOT) -> str | None:
+    """Why landing is refused, or None: a file under tools/ that differs from the commit checked out (an edit a
+    worker may have made to what grades its text)."""
+    found = uncommitted([GUARDED], root)
     if not found:
         return None
-    return ("VERIFIER CHANGED: nothing graded or landed. A file that grades matches is not as it was when the run "
-            "was prepared:\n" + "\n".join(f"  {x}" for x in found) +
-            "\nRestore it (git checkout -- <file>) and grade again; a change to the verifier is its own pull "
-            "request, and a run started after it is merged prepares again.")
+    return ("TOOLS CHANGED: nothing graded or landed. Files under tools/ differ from the commit checked out, and "
+            "land grades with them:\n" + "\n".join(f"  {x}" for x in found) +
+            "\nRestore them (git checkout -- <file>, or delete an untracked one) and land again; a change to the "
+            "tools is its own pull request, which a run may merge and use once it is on main.")
 
 
 def mixed(changed: list[str], verifier_files: list[str]) -> list[str]:

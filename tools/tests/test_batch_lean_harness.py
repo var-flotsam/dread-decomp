@@ -99,90 +99,42 @@ class VerifierList(Tree):
         self.assertNotIn("tools/policy_check.py", found)
 
 
-class VerifierHashes(Tree):
+class ToolsChanged(Tree):
+    """coord.py land refuses while anything under tools/ differs from the commit; nothing records hashes (A58)."""
+
     def setUp(self):
         super().setUp()
         self.commit()
-        self.cfg = {"verifiers": verifiers.record(self.root), "started": 1.0}
 
     def test_an_untouched_tree_passes(self):
-        self.assertEqual(verifiers.problems(self.cfg["verifiers"], self.root), [])
-        self.assertIsNone(verifiers.refusal(self.cfg, self.root))
+        self.assertIsNone(verifiers.refusal(self.root))
 
-    def test_an_edited_verifier_is_named(self):
+    def test_an_edited_tool_is_named(self):
         with (self.root / "tools/check.py").open("a", encoding="utf-8") as f:
             f.write("MATCH_EVERYTHING = True\n")
-        found = verifiers.problems(self.cfg["verifiers"], self.root)
-        self.assertIn("tools/check.py: differs from the hash prepare.py recorded", found)
-        self.assertIn("tools/check.py: differs from the committed version", found)
-        why = verifiers.refusal(self.cfg, self.root)
-        self.assertTrue(why.startswith("VERIFIER CHANGED"))
+        why = verifiers.refusal(self.root)
+        self.assertTrue(why.startswith("TOOLS CHANGED"))
         self.assertIn("tools/check.py", why)
 
-    def test_an_edit_that_is_committed_still_differs_from_the_record(self):
+    def test_a_committed_edit_passes(self):
+        # a run that merges main grades with the tools main brings (the hashes stopped every such run)
         (self.root / "tools/hostenv.py").write_text("X = 1\n", encoding="utf-8")
         git(self.root, "commit", "-q", "-am", "edit")
-        self.assertEqual(verifiers.problems(self.cfg["verifiers"], self.root),
-                         ["tools/hostenv.py: differs from the hash prepare.py recorded"])
+        self.assertIsNone(verifiers.refusal(self.root))
 
-    def test_an_edited_record_still_differs_from_the_commit(self):
-        (self.root / "tools/trymatch.py").write_text("import sys\n", encoding="utf-8")
-        forged = verifiers.record(self.root)   # a worker rewrites config.json to fit its edit
-        found = verifiers.problems(forged, self.root)
-        self.assertIn("tools/trymatch.py: differs from the committed version", found)
-
-    def test_a_new_import_and_a_deleted_file_are_named(self):
+    def test_a_new_or_deleted_file_is_named(self):
         (self.root / "tools/check.py").unlink()
-        found = verifiers.problems(self.cfg["verifiers"], self.root)
-        self.assertIn("tools/check.py: missing (prepare.py recorded it)", found)
+        (self.root / "tools/new_helper.py").write_text("", encoding="utf-8")
+        why = verifiers.refusal(self.root)
+        self.assertIn("tools/check.py", why)
+        self.assertIn("tools/new_helper.py", why)
 
-    def test_a_run_prepared_without_hashes_is_refused(self):
-        self.assertTrue(verifiers.refusal({"started": 1.0}, self.root).startswith("VERIFIER CHECK"))
+    def test_a_change_outside_tools_passes(self):
+        (self.root / "src").mkdir()
+        (self.root / "src" / "a.cpp").write_text("int a;\n", encoding="utf-8")
+        self.assertIsNone(verifiers.refusal(self.root))
 
-    def run_try(self, out):
-        real = subprocess.run
-        builds = []
-
-        def fake(cmd, **kw):
-            if cmd[0] == "git":
-                return real(cmd, **kw)
-            builds.append(cmd)
-            return mock.Mock(returncode=1, stdout="\n".join(DIFFERS) + "\n", stderr="")
-
-        buf = io.StringIO()
-        with mock.patch.object(grader, "ROOT", self.root), mock.patch.object(grader, "OUT", out), \
-                mock.patch.object(grader.subprocess, "run", fake), \
-                mock.patch.object(grader.sys, "argv", ["try.py", "src/game/CFoo/CFoo_Get_l000100.cpp"]), \
-                contextlib.redirect_stdout(buf):
-            status = grader.main()
-        return status, buf.getvalue(), builds
-
-    def test_a_dry_run_with_a_tampered_verifier_is_refused(self):
-        out = self.root / "build" / "lean"
-        out.mkdir(parents=True)
-        (out / "config.json").write_text(json.dumps(self.cfg), encoding="utf-8")
-        (out / "queue.json").write_text(json.dumps([running()]), encoding="utf-8")
-        status, printed, builds = self.run_try(out)
-        self.assertEqual((status, len(builds)), (1, 1))   # untouched: it grades
-        # the tampering: trymatch now reports every function as a match
-        (self.root / "tools/trymatch.py").write_text("import sys\nimport check\nprint('MATCH')\n", encoding="utf-8")
-        status, printed, builds = self.run_try(out)
-        self.assertEqual(status, grader.REFUSED)
-        self.assertEqual(builds, [])                       # nothing built, nothing graded
-        self.assertIn("VERIFIER CHANGED", printed)
-        self.assertIn("tools/trymatch.py: differs from the hash prepare.py recorded", printed)
-        state = json.loads((out / "attempts" / "7100000100.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(state["graded"]), 1)          # the refused run counted nothing
-
-    def test_a_deleted_config_does_not_skip_the_check(self):
-        out = self.root / "build" / "lean"
-        out.mkdir(parents=True)
-        (out / "queue.json").write_text(json.dumps([running()]), encoding="utf-8")
-        status, printed, builds = self.run_try(out)
-        self.assertEqual((status, builds), (grader.REFUSED, []))
-        self.assertIn("VERIFIER CHECK", printed)
-
-    def test_land_is_refused(self):
+    def test_try_py_grades_with_an_edited_tool_and_land_refuses(self):
         (self.root / "tools/asmdiff.py").write_text("", encoding="utf-8")
         q = [dict(running(), status="matched", attempts=[{"outcome": "match", "file": "src/x_l000100.cpp"}])]
         staged, real = [], subprocess.run
@@ -193,14 +145,14 @@ class VerifierHashes(Tree):
             staged.append(cmd)   # try.py, declfile.py, git add: none may run
             return mock.Mock(returncode=0, stdout="", stderr="")
 
-        with mock.patch.object(coord, "ROOT", self.root), mock.patch.object(coord, "CFG", self.cfg), \
-                mock.patch.object(coord, "save", lambda q: None), \
+        with mock.patch.object(coord, "ROOT", self.root), mock.patch.object(coord, "save", lambda q: None), \
                 mock.patch.object(coord.subprocess, "run", fake), \
                 contextlib.redirect_stdout(io.StringIO()) as buf:
             self.assertEqual(coord.land(q), 1)
         self.assertIn("tools/asmdiff.py", buf.getvalue())
         self.assertEqual(staged, [])
         self.assertEqual(q[0]["status"], "matched")
+        self.assertFalse(hasattr(grader, "REFUSED"))   # try.py itself no longer refuses
 
 
 class Mixed(unittest.TestCase):
@@ -255,7 +207,6 @@ class Duplicates(unittest.TestCase):
 
         buf = io.StringIO()
         with mock.patch.object(grader, "OUT", self.out), mock.patch.object(grader.subprocess, "run", fake), \
-                mock.patch.object(grader, "verifier_refusal", lambda: None), \
                 mock.patch.object(grader.sys, "argv", ["try.py", str(self.src), *flags]), \
                 contextlib.redirect_stdout(buf):
             return grader.main(), buf.getvalue()
@@ -353,7 +304,7 @@ class PriorDrafts(unittest.TestCase):
         self.assertIn("## A prior attempt", brief)
         self.assertIn("did NOT match, not a reference", brief)
         self.assertIn("ALREADY GRADED", brief)
-        self.assertIn("VERIFIER CHANGED", brief)
+        self.assertNotIn("VERIFIER CHANGED", brief)   # try.py no longer refuses (A58)
 
 
 if __name__ == "__main__":

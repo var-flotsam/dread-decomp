@@ -1,75 +1,71 @@
 #!/usr/bin/env python3
 """coord.py finish and coord.py body: the coordinator's steps after the workers, in one command.
 
-  coord.py finish --tag T --all-workers-back [--from N] [--accept N] [--base REF]
+  coord.py finish --tag T --all-workers-back [--from N] [--accept 10] [--base REF]
                           runs steps 5 to 11 of COORDINATOR.md in order (land, file, the permuter, promote,
                           readability, declarations, the gates). Each step's commands and their full output go to
-                          build/lean/finish/<NN>_<step>.log; the terminal gets one line a step. It stops at the first
-                          step that needs a decision, prints that step's log path and the lines to look at. Run it
+                          build/lean/finish/<NN>_<step>.log; the terminal gets one line a step. It stops only where
+                          a person must look (below), prints that step's log path and the lines to look at. Run it
                           again after the fix: it starts at the step it stopped at (build/lean/finish.json).
                           --all-workers-back: every worker started has returned; steps 5 and 6 pass `--ended` to
                           coord.py land and file, which closes every job still open, so finish refuses to run them
                           without it.
-                          --from N starts at step N: an earlier step, to run it again, or a later one only when
-                          every step before N passed on the tree as it is now.
-                          --accept N: a stop that lists findings to judge (fakematch.py --list forms at step 9,
-                          hub_migrate.py LEFT files at step 10, each from a tool that ran to its summary) was judged
-                          fine; recorded with its findings (the body lists them) when the tree is as it was at the
-                          stop, then the run goes on at N+1. No other stop can be accepted.
+                          --from N starts at step N (5 to 11; 12 writes the body only), to run it and the steps
+                          after it again; refused when a step before N has not passed in the run's record. The
+                          steps are safe to run again: after an edit of your own, run from the earliest step it
+                          touches (under src/ or include/: --from 9; anything else: --from 11).
+                          --accept 10: the files hub_migrate.py left at step 10 (LEFT) were judged fine; recorded
+                          with the files (the body lists them), then the run goes on at step 11. No other stop can
+                          be accepted.
                           When step 11 passes it writes build/lean/pr_body.md (below). --base: the branch the run
                           goes into (origin/main)
   coord.py body --tag T [--base REF]
-                          writes build/lean/pr_body.md again: the pull request's description with the template's
-                          headings, its figures from usage.py and coord.py stats (step 13), its cost line
-                          (`usage.py session`: this session and its workers), and what finish recorded of steps 5
-                          to 11. Only when steps 5 to 11 passed on the tree as it is now (a
-                          commit of that tree changes nothing). The lines marked TO FILL are the coordinator's
+                          writes build/lean/pr_body.md again: the pull request's description, final as written
+                          (matched, proved, sent back, held with the reason, drafts, the attempts, the forms the run
+                          added, progress), from what finish recorded of steps 5 to 11 and coord.py stats. Only when
+                          steps 5 to 11 passed in the record.
 
 Why: the coordinator's own session was about a quarter of a batch's cost, most of it spent reading the output of
-steps 5 to 13 (issue #1185). A step that needs nothing from the coordinator now costs it one line.
+steps 5 to 13 (issue #1185). A step that needs nothing from the coordinator costs it one line. Byte matches land
+first (the 2026-12-15 audit, package 7): nothing the batch's own work shows (a draft that does not compile when
+filed, a proof not reached, an unset read, a form that steers the compiler) stops the run. Each is a note in the
+step's log and the body, or the file goes back to drafts/ by itself.
 
-finish is an unattended runner of gates, so it fails closed: an exit status a tool does not give on success, a
-summary line it does not find, a git command that fails, output it cannot read, or a step that runs past its time
-(60 minutes; the gates 150) stops the run with the step's log and the first error lines. A step's pass is never
-taken on stale evidence. Each completed step records the tree by content: the tree id `git write-tree` gives for
-the working tree (`git add -A` into a temporary index under build/lean/finish/; the fingerprint only reads the real index),
-the submodules' commits and uncommitted changes, --base and what it names. A later run starts again
-  - at step 5 when the tag, the branch, build/lean/config.json, or build/lean/queue.json as step 6 left it changed
-    (land and file are safe to run again);
-  - at step 9 when anything under src/, include/, tools/ or lib/ (the submodules too), the --base name or the merge
-    base with it changed;
-  - at step 10 when the commit --base names moved;
-  - at step 11 when anything else in the tree changed.
-A step that sees the tree change while it runs stops (rerun), path by path (`git diff-tree` of the two trees):
-step 10 allows only the files hub_migrate.py reports writing, step 11 only what check.py --update and the prune
-write (CHECK_WRITES), its mark taken before check.py. After a full pass on an unchanged tree (a commit of it
-included), a run writes the body again and runs nothing. A finish.json that lists passes without a tree is ignored
-(the run starts at step 5).
-
-What stops a step:
-  5 land          `coord.py land` fails (declaration problems, a changed verifier file), prints `MISSING <file>` (a
-                  reported match whose file is gone), or a draft was not retired (the stop gives the commands for
-                  each case). NOT A MATCH NOW lines are listed (step 6 files them). The last mile, below
-  6 file          a draft did not compile when filed (FILING FAILED) or a worker's file was refused (REFUSED). IN SRC
-                  lines are listed (the last mile restored those files at step 5)
+What stops a step, where a person must look:
+  5 land          `coord.py land` fails (declaration problems, a changed file under tools/), prints `MISSING
+                  <file>` (a reported match whose file is gone), or a draft was not retired (the stop gives the
+                  commands for each case). NOT A MATCH NOW lines are listed (step 6 files them). The last mile, below
+  6 file          a worker's file was refused (REFUSED: outside its job's folder, or not named for its address).
+                  FILING FAILED (a draft that did not compile when filed) and IN SRC lines are listed
   7 permute       tools/permute.py or drafts.py grade fails
-  8 promote       drafts.py promote or tools/equiv_test.py fails, the moved lines do not add up to promote's own
-                  count, or a moved file that does not match has no `proved` verdict (it goes back with
-                  `drafts.py add --remove`, by hand). A draft promote holds is reported, not stopped on. The
-                  registers-only drafts are judged by one equiv_test.py run before promote (--verdicts); a verdict
-                  reached for the same text and tool release is reused, not judged again, so a rerun after a
-                  timeout judges only what was not reached (build/lean/promote_verdicts.jsonl)
-  9 readability   a read of a variable that is not set (`fakematch.py --unset --strict`, as CI runs it; never
-                  accepted), then a form `fakematch.py --list` lists, in the run's sources (acceptable)
+  8 promote       drafts.py promote, equiv_test.py or drafts.py add fails, or the moved lines do not add up to
+                  promote's own count. The matching drafts move first, with no proof run (an empty --verdicts
+                  file, so promote judges nothing). Then the registers-only ones: one `equiv_test.py --prove-only
+                  --json` run of at most PROVE_MINUTES (a verdict reached for the same text and the same
+                  equiv_test.py release is reused, build/lean/promote_verdicts.jsonl), promote --verdicts, and one
+                  `equiv_test.py --write` run on the moved files of at most WRITE_MINUTES, which records the rows.
+                  A moved file without a `proved` row goes back to drafts/ by itself (`drafts.py add <file> <addr>
+                  --from T --replace --remove`, then `git rm --cached`); a run past its minutes is a note, and its
+                  drafts stay drafts
+  9 readability   `fakematch.py --unset --strict` on the run's sources, as CI runs it: a file with an unmarked
+                  read of a variable that is not set goes back to drafts/ by itself, its queue entry `held`; the
+                  step stops only for one it cannot send (a file the merge base already has, one whose address
+                  the run does not know, one fakematch could not compile). `fakematch.py --list`'s forms on the
+                  lines the run added go into the body; never a stop
   10 declarations tools/hub_migrate.py leaves a file (LEFT: acceptable), or prints UNDONE, SKIP, BROKEN or ABORT, or
                   fails
-  11 gates        any gate fails: the gates scoped to the run's own change, each also a per-PR CI gate (gates();
-                  the whole-tree ones are CI's alone), check.py and name_check.py, policy_check.py --tree on the tree step 12 would commit (untracked
-                  files included), and the claim rows of data/equivalence.csv against the pull-request cap (over it:
-                  split the pull request); every gate runs, so one stop lists them all. EQUIV-PRUNE lines from
-                  check.py are handled (equiv_test.py --prune --write, then check.py again)
+  11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV, REFS or hand-written RELOC line), lost_matches.py
+                  --base and policy_check.py --tree on the tree step 12 would commit (untracked files included):
+                  the gates that keep a byte match honest. Every gate runs, so one stop lists them all. EQUIV-PRUNE
+                  lines from check.py are handled by equiv_test.py --prune --write (data/equivalence.csv only;
+                  check.py is not run again). The rest is CI's: it judges the pushed commit
 The run's sources (step 9) are those under src/ added or changed since the merge base with --base, staged,
 unstaged or untracked: a run commits nothing until step 12, and `fakematch.py --base` reads commits only.
+
+The record (build/lean/finish.json) is the steps that passed for the tag, and a stop. There is no fingerprint of
+the tree: a step is run again by --from (2026-12-15 audit, A81: the fingerprints, the restart rules and the
+tree-changed-while-it-ran stops cost more runs than they caught; CI judges the commit anyway). A record of
+another tag is started over.
 
 The last mile (prepare.py --from-src): after land, step 5 puts the committed text back in this run's target files
 that did not match (`git checkout -- <file>`, which writes the index's text: so only a file with nothing staged).
@@ -82,9 +78,8 @@ finish.json, does not repeat it.
 One finish at a time per build/lean (build/lean/finish.lock, tools/dread/runlock.py: a dead holder's lock is taken
 over). finish refuses to run while anything under tools/ (tracked or untracked) differs from HEAD's committed text,
 and while a merge, rebase, cherry-pick or revert is in progress or a path is unmerged. Paths are read from git
-with -z, and git runs with GIT_OPTIONAL_LOCKS=0 (`git status` never rewrites the real index). The real index's
-entries and staged texts change only by the last mile's `git checkout`; a worktree `git diff` may still refresh the
-stat data of a racily clean entry, so its bytes and mtime can change.
+with -z, and git runs with GIT_OPTIONAL_LOCKS=0 (`git status` never rewrites the real index). One generous time
+limit a step (60 minutes; the gates 150): past it the command is killed and the step stops.
 
 Not a verifier file: it grades nothing itself and runs `coord.py land` as a command.
 """
@@ -111,39 +106,34 @@ STEPS = (5, 6, 7, 8, 9, 10, 11)
 NAMES = {5: "land", 6: "file", 7: "permute", 8: "promote", 9: "readability", 10: "declarations", 11: "gates"}
 MINUTES = {11: 150}    # a step's time; the others DEFAULT_MINUTES
 DEFAULT_MINUTES = 60
+PROVE_MINUTES = 10     # step 8: the equiv_test.py --prove-only run on the registers-only drafts
+WRITE_MINUTES = 10     # step 8: the equiv_test.py --write run on the files promote moved
 CHECK_WAIT = 60        # check.py --wait: minutes to wait for another worktree's run of the shared build/check
 KILL_WAIT = 30         # seconds to wait for a killed command's process tree to go
 SHOWN = 10             # attention lines printed at a stop
-# Every tool a step runs, by name: the steps build their commands from this, and the guard refuses a run while any
-# of them, or anything in GUARDED, differs from HEAD.
+ACCEPTABLE = (10,)     # the steps whose stop may be accepted (--accept)
+# Every tool a step runs, by name: the steps build their commands from this.
 TOOLS = {name: f"tools/{name}.py" for name in (
-    "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "decl_check",
-    "struct_check", "name_check", "policy_check", "lost_matches", "fnlist_check", "ceiling_check", "source_debt",
-    "family_read", "rename", "rename_global", "gen_vtable_addresses", "equiv_audit", "verdict_runs")}
+    "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "policy_check",
+    "lost_matches")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
 GUARDED = ("tools/",)   # every tool and what it imports, tracked or not, must be HEAD's (the guard)
-SOURCES = ("src", "include", "tools", "lib")   # a change here (top-level entries) runs step 9 again
-# What step 11's own commands write: check.py --update (data/functions/, the recorded statics, the relocation
-# ceilings: check.py, tools/dread/inline_statics.py and reloc_ceiling.py) and equiv_test.py --prune --write.
-CHECK_WRITES = ("data/functions/", "data/inline_statics.csv", "data/reloc_ceiling.csv", "data/equivalence.csv")
 IN_PROGRESS = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply")
 GENERATED = ("reflection", "reflection_types", "reflection_statics", "clones", "tables", "lifted")  # progress.py
-HIT = re.compile(r"^src/\S+:\d+\s{2}\S")   # fakematch's `path:line  ...` lines (--list, --unset)
+HIT = re.compile(r"^(src/\S+):(\d+)\s{2}\S")   # fakematch's `path:line  ...` lines (--list, --unset)
 MOVED = re.compile(r"^moved\s+(0x[0-9a-fA-F]+)\s+(\S+)")
-# the files hub_migrate.py says it wrote (or wrote and put back): its per-file lines and its header lines
-HUB_WROTE = re.compile(r"^\s+(?:migrated|LEFT|MOVED|UNDONE|DROPPED)\s+(\S+)", re.M)
-HUB_HEADER = re.compile(r"^\S+: (?:canonical )?header (\S+)", re.M)
 VERDICTS = ("proved", "tested", "behaves", "fail", "inconclusive", "not registers", "contradiction", "not proved")
 VERDICT = re.compile(r"^(" + "|".join(VERDICTS) + r")\s+(?:(0x[0-9a-fA-F]+)\s+)?(\S+)")
+HUNK = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@")
 ERROR = re.compile(r"Traceback \(most recent call last\)|\berror\b|\bfailed\b|\bFAIL|REGRESSION|DUPLICATE|MISSING|"
-                   r"REFUSED|\bLEFT\b|UNDONE|BROKEN|ABORT|not retired|declaration problems|refus|verifier|"
+                   r"REFUSED|\bLEFT\b|UNDONE|BROKEN|ABORT|not retired|declaration problems|refus|TOOLS CHANGED|"
                    r"\[stderr\]|cannot|does not compile", re.I)
 TRACEBACK = "Traceback (most recent call last)"
 
 
 class Stop(Exception):
     """A step stops the run: its line and the lines to look at. `acceptable`: the lines are findings of a tool that
-    ran to its summary, which the coordinator may judge fine (--accept); nothing else is."""
+    ran to its summary, which the coordinator may judge fine (--accept; step 10 only); nothing else is."""
 
     def __init__(self, line: str, attention: list[str] | None = None, acceptable: bool = False):
         super().__init__(line)
@@ -224,7 +214,6 @@ class Context:
         self.py = py or sys.executable
         self.version = version
         self.out = root / "build" / "lean"
-        self.merge_bases: dict = {}   # (base commit, HEAD commit) -> their merge base, within one invocation
 
     def tool(self, name: str) -> Path:
         return self.root / TOOLS[name]
@@ -244,11 +233,14 @@ class Context:
     def queue(self) -> list[dict]:
         return self.json_file("queue.json", [])
 
+    def save_queue(self, queue: list[dict]):
+        (self.out / "queue.json").write_text(json.dumps(queue, indent=1), encoding="utf-8")
+
     def config(self) -> dict:
         return self.json_file("config.json", {})
 
     def git(self, *args: str, env: dict | None = None, timeout: float = 600) -> str:
-        """A git command outside a step (the fingerprint, the guard, the body's figures): its stdout, or a Stop."""
+        """A git command outside a step (the guard, the tree, the body's figures): its stdout, or a Stop."""
         code, out, err = call(self.runner, ["git", *args], self.root, timeout, env)
         if code != 0:
             raise Stop(f"`git {' '.join(args)}` failed (exit {code})", first_error(err + "\n" + out))
@@ -265,29 +257,30 @@ class Step:
         self.line = ""
         self.attention: list[str] = []
         self.acceptable = False
-        self.notes: list[str] = []   # lines shown under a step that did not stop (NOT A MATCH NOW, IN SRC)
+        self.notes: list[str] = []   # lines shown under a step that did not stop (NOT A MATCH NOW, sent back, ...)
         self.facts: dict = {}
         self.minutes = MINUTES.get(number, DEFAULT_MINUTES)
         self.deadline = time.monotonic() + self.minutes * 60
-        self.before: dict = {}        # the tree as the step found it (the record of the step before)
-        self.after: dict | None = None   # the tree after it, when the step took it itself
-        self.wrote = False   # it ran a command that may write (a tool, git checkout): the tree is looked at again
 
-    def run(self, cmd: list, ok: tuple[int, ...] | None = (0,), what: str | None = None) -> tuple[int, str]:
+    def run(self, cmd: list, ok: tuple[int, ...] | None = (0,), what: str | None = None,
+            limit: float | None = None) -> tuple[int | None, str]:
         """Run a command, logged: (exit, its output). A tool's output is stdout then its stderr (marked [stderr]);
         git's is stdout alone, its stderr logged and never parsed. An exit status not in `ok` stops the step with
         the first error lines (ok=None: the caller judges it). Past the step's time the command is killed and the
-        step stops."""
+        step stops. `limit` (seconds): the command's own budget inside the step's; past it the command is killed
+        and (None, '') returned, for the caller to note (the step goes on)."""
         cmd = [str(x) for x in cmd]
-        if cmd[0] != "git" or cmd[1:2] == ["checkout"]:
-            self.wrote = True
         shown = " ".join(cmd).replace(str(self.ctx.py), "PY")
         left = self.deadline - time.monotonic()
+        soft = limit is not None and limit < left
         try:
             if left <= 0:
                 raise subprocess.TimeoutExpired(cmd, 0)
-            code, out, err = call(self.ctx.runner, cmd, self.ctx.root, left)
+            code, out, err = call(self.ctx.runner, cmd, self.ctx.root, limit if soft else left)
         except subprocess.TimeoutExpired:
+            if soft:
+                self.records.append(f"$ {shown}\n(killed: its {limit / 60:g} minutes ran out; the step goes on)\n")
+                return None, ""
             self.records.append(f"$ {shown}\n(killed: step {self.number}'s {self.minutes} minutes ran out)\n")
             raise Stop(f"step {self.number} ran past its {self.minutes} minutes in `{shown[:120]}`: the command was "
                        "stopped" + HALF_WRITTEN.get(self.number, "") + ". Find out why it was slow (another check.py "
@@ -309,20 +302,6 @@ class Step:
             raise Stop(f"{tool} printed no summary line (looked for /{pattern}/): its output was not read, so "
                        "nothing of this step counts", first_error(text))
         return m
-
-    def unchanged_since(self, mark: dict, allowed=lambda path: False) -> dict:
-        """Stop when the tree changed while the step ran: any path that differs from `mark` (taken before the step,
-        or after its own first writes) and is not one `allowed` says the step's own commands write. The fingerprint
-        taken now is the step's record (self.after)."""
-        now = fingerprint(self.ctx)
-        changed = [p for p in tree_changes(self.ctx, mark, now) if not allowed(p)]
-        if mark.get("subs") != now.get("subs"):
-            changed += sub_changes(self.ctx, mark, now)
-        if changed:
-            raise Stop(f"the tree changed while step {self.number} ran (an edit or another command beside finish): "
-                       "what it read is not what is there now; run finish again", changed)
-        self.after = now
-        return now
 
 
 HALF_WRITTEN = {
@@ -407,7 +386,7 @@ def last_mile(s: Step) -> list[str]:
                    "checkout HEAD -- <file>`) when the change is the worker's, then run finish again", problems)
     for e in queue:
         e["last_mile_run"] = run
-    (c.out / "queue.json").write_text(json.dumps(queue, indent=1), encoding="utf-8")
+    c.save_queue(queue)
     (c.out / "last_mile.json").write_text(json.dumps({"run": run, "why": "restored at step 5", "files": files}),
                                           encoding="utf-8")
     if files:
@@ -454,7 +433,8 @@ def step_land(s: Step):
     if not (staged or nothing):
         s.summary(text, r"^(\d+ matching files staged|no matches to land)", "coord.py land")
     if missing:
-        raise Stop(f"{plural(len(missing), 'reported match')} whose file is gone (MISSING): land recorded each as "
+        raise Stop(f"{plural(len(missing), 'reported match', 'reported matches')} whose file is gone (MISSING): land "
+                   "recorded each as "
                    "failed; find out why the file went (a match lost) before running finish again, which goes on "
                    "with them as failed", missing + not_now)
     s.notes = not_now + last_mile(s)
@@ -474,16 +454,17 @@ def step_file(s: Step):
     if refused:
         raise Stop(f"{plural(len(refused), 'worker file')} refused (outside the job's folder or not named for its "
                    "address): look before filing them by hand", refused)
-    if code == 1 and failed and TRACEBACK not in text:
-        raise Stop(f"{plural(len(failed), 'draft')} did not compile when filed", failed)
     if code != 0:
         raise Stop(f"coord.py file failed (exit {code})", first_error(text))
     done = s.summary(text, r"^(\d+) drafts filed \([^)]*\); (\d+) registers-only", "coord.py file")
+    failing = [x for x in failed if not x.startswith("FILING FAILED:")]   # the per-draft lines, not the count
     s.facts = {"filed": int(done.group(1)), "registers": int(done.group(2)), "filed_grade_differs": len(differs),
-               "no_draft": len(lines_with(text, "NO DRAFT")), "in_src": len(in_src)}
-    s.notes = in_src
+               "no_draft": len(lines_with(text, "NO DRAFT")), "in_src": len(in_src),
+               "filing_failed": failing}
+    s.notes = failing + in_src
     s.line = f"{s.facts['filed']} drafts filed, {s.facts['registers']} registers-only" + \
         (f"; {len(differs)} filed with another grade than the worker's" if differs else "") + \
+        (f"; {plural(len(failing), 'draft')} did not compile when filed (FILING FAILED)" if failing else "") + \
         (f"; {len(in_src)} last-mile functions left in src/ (IN SRC)" if in_src else "")
 
 
@@ -521,26 +502,27 @@ def run_drafts(c: Context) -> list[dict]:
 
 # Step 8's verdict store (issue: promote timed out three times in batch C, re-judging every registers-only draft).
 # tools/equiv_test.py --cache (#1246) keys a judgment by a row of data/equivalence.csv, which a draft does not have,
-# so step 8 keeps its own: each verdict equiv_test.py reached on a draft, under the draft's text with the include/
-# headers it reaches and the tool release (every tools/**/*.py, which the guard holds at HEAD's text). A rerun takes
-# the verdict for the same text and release instead of judging again: a `proved` one still has to be of the code the
-# draft compiles to now (drafts.py promote --verdicts checks its digest), and any other (inconclusive, tested, fail)
-# keeps the draft where it is, as a fresh judgment would. Verdicts reached before a stop (a timeout kills
-# equiv_test.py) are kept from its progress file, so a rerun judges only what was not reached.
+# so step 8 keeps its own: each verdict the --prove-only run reached on a draft, under the draft's text with the
+# include/ headers it reaches and equiv_test.py's release (the files it imports, followed through their imports;
+# the guard holds them at HEAD's text). A rerun takes the verdict for the same text and release instead of judging
+# again: a `proved` one still has to be of the code the draft compiles to now (drafts.py promote --verdicts checks
+# its digest), and a `not proved` one keeps the draft where it is, as a fresh judgment would.
 PROMOTE_STORE = "promote_verdicts.jsonl"     # under build/lean: one {"key": ..., "verdict": ...} a line
 PROMOTE_PENDING = "promote_pending.json"     # the keys of the drafts the equiv_test.py run in progress judges
 PROMOTE_JUDGED = "promote_judged.json"       # that run's --json (and its .jsonl progress, line by line)
 PROMOTE_VERDICTS = "promote_verdicts.json"   # what drafts.py promote --verdicts reads
+NO_VERDICTS = "promote_none.json"            # an empty list: promote of the matching drafts judges nothing
 
 
-def tool_release(root: Path) -> str:
-    """The tool release a verdict was reached under: a digest of every tools/**/*.py, by path and bytes."""
+def equiv_release(root: Path) -> str:
+    """The release a verdict was reached under: a digest of tools/equiv_test.py and every tools/ file it imports,
+    inside its functions too, by path and bytes (verifiers.closure)."""
+    sys.path.insert(0, str(KIT))
+    import verifiers
     h = hashlib.sha256()
-    for p in sorted((root / "tools").rglob("*.py")):
-        if "__pycache__" in p.parts:
-            continue
-        h.update(p.relative_to(root).as_posix().encode() + b"\0")
-        h.update(p.read_bytes() + b"\0")
+    for rel in verifiers.closure(("tools/equiv_test.py",), root, every_import=True):
+        h.update(rel.encode() + b"\0")
+        h.update((root / rel).read_bytes() + b"\0")
     return h.hexdigest()
 
 
@@ -625,22 +607,19 @@ def promote_store(c: Context) -> dict[tuple, dict]:
     return out
 
 
-def promote_verdicts(s: Step, rows: list[dict]) -> Path | None:
+def promote_verdicts(s: Step, rows: list[dict]) -> Path:
     """The verdicts of this run's registers-only drafts, for drafts.py promote --verdicts: from the store for a draft
-    whose text and tool release it holds a verdict for, from one equiv_test.py run for the others. None when no
-    draft needs one (every row matches)."""
+    whose text and equiv_test.py release it holds a verdict for, from one `equiv_test.py --prove-only` run of at
+    most PROVE_MINUTES for the others (past it: a note, and the drafts it did not reach stay drafts)."""
     c = s.ctx
-    unproved = [r for r in rows if r.get("difference") != "match"]
-    if not unproved:
-        return None
     c.out.mkdir(parents=True, exist_ok=True)
     promote_keep(c)   # (what a stopped run of this step reached)
-    release = tool_release(c.root)
+    release = equiv_release(c.root)
     store = promote_store(c)
     keys = {r["file"]: {"address": f"{int(r['address'], 16):#x}", "text": text_key(c.root, r["file"]),
-                        "release": release} for r in unproved}
+                        "release": release} for r in rows}
     found, todo = {}, []
-    for r in unproved:
+    for r in rows:
         k = keys[r["file"]]
         hit = store.get((k["address"], k["text"], k["release"])) if k["text"] else None
         if hit is not None:
@@ -649,15 +628,20 @@ def promote_verdicts(s: Step, rows: list[dict]) -> Path | None:
             todo.append(r["file"])
     s.facts["verdicts_reused"] = len(found)
     s.facts["judged"] = len(todo)
-    s.records.append(f"step 8's verdict store: {len(found)} reused (same text and tool release), {len(todo)} to "
-                     "judge\n")
+    s.records.append(f"step 8's verdict store: {len(found)} reused (same text and equiv_test.py release), "
+                     f"{len(todo)} to judge\n")
     if todo:
         (c.out / PROMOTE_PENDING).write_text(json.dumps({f: keys[f] for f in todo if keys[f]["text"]}),
                                              encoding="utf-8")
         try:
-            _, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *todo, "--json",
-                            c.out / PROMOTE_JUDGED], ok=(0, 1), what="tools/equiv_test.py")
-            s.summary(out, r"^equiv_test: \d+ proved", "tools/equiv_test.py")
+            code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *todo, "--prove-only", "--json",
+                               c.out / PROMOTE_JUDGED], ok=(0, 1), what="tools/equiv_test.py --prove-only",
+                              limit=PROVE_MINUTES * 60)
+            if code is None:
+                s.notes.append(f"the proofs ran past their {PROVE_MINUTES} minutes: the registers-only drafts they "
+                               "did not reach stay drafts (a later finish --from 8 takes up the rest)")
+            else:
+                s.summary(out, r"^equiv_test: \d+ proved", "tools/equiv_test.py --prove-only")
         finally:
             promote_keep(c)
         store = promote_store(c)
@@ -670,65 +654,137 @@ def promote_verdicts(s: Step, rows: list[dict]) -> Path | None:
     return path
 
 
+def promote(s: Step, rows: list[dict], verdicts: Path, what: str) -> tuple[list[tuple[int, str]], int, int]:
+    """drafts.py promote --write of `rows` with the verdicts in `verdicts`: (moved, as (address, file in src/); held;
+    not ready)."""
+    c = s.ctx
+    _, text = s.run([c.py, c.tool("drafts"), "--version", c.version, "promote", *[r["file"] for r in rows],
+                     "--write", "--verdicts", verdicts], what=what)
+    said = s.summary(text, r"^drafts: (\d+) moved to src/, (\d+) held", "drafts.py promote")
+    moved = [(int(m.group(1), 16), m.group(2)) for m in map(MOVED.match, text.splitlines()) if m]
+    if len(moved) != int(said.group(1)):
+        raise Stop(f"drafts.py promote says {said.group(1)} moved but {len(moved)} `moved` lines were read: the "
+                   "moved files are not known, so none is judged", lines_with(text, "moved", "drafts:"))
+    asked = {int(r["address"], 16) for r in rows}
+    stray = [f"0x{a:x} {rel}" for a, rel in moved if a not in asked]
+    if stray:
+        raise Stop("drafts.py promote moved a function that is not among this run's drafts", stray)
+    return moved, int(said.group(2)), len(lines_with(text, "not yet "))
+
+
+def send_back(s: Step, rel: str, address: int, why: str):
+    """Put a file of this run back in drafts/ (drafts.py add --replace --remove: graded there, with `why` as its
+    note) and take it out of the index, so the commit holds no text of it under src/."""
+    c = s.ctx
+    s.run([c.py, c.tool("drafts"), "--version", c.version, "add", rel, f"0x{address:x}", "--from", c.tag, "--note",
+           " ".join(why.split())[:100], "--replace", "--remove"], what="drafts.py add --remove")
+    s.git("rm", "-q", "--cached", "--ignore-unmatch", "--", rel)
+
+
 def step_promote(s: Step, rows: list[dict] | None = None):
     c = s.ctx
     rows = run_drafts(c) if rows is None else rows
     if not rows:
         s.status, s.line = "skipped", "no draft of this run matches or is registers-only"
         return
-    given = promote_verdicts(s, rows)
-    _, text = s.run([c.py, c.tool("drafts"), "--version", c.version, "promote", *[r["file"] for r in rows],
-                     "--write", *(["--verdicts", given] if given else [])], what="drafts.py promote")
-    said = s.summary(text, r"^drafts: (\d+) moved to src/, (\d+) held", "drafts.py promote")
-    moved = [(int(m.group(1), 16), m.group(2)) for m in map(MOVED.match, text.splitlines()) if m]
-    if len(moved) != int(said.group(1)):
-        raise Stop(f"drafts.py promote says {said.group(1)} moved but {len(moved)} `moved` lines were read: the "
-                   "moved files are not known, so none is judged", lines_with(text, "moved", "drafts:"))
-    by_address = {int(r["address"], 16): r for r in rows}
-    stray = [f"0x{a:x} {rel}" for a, rel in moved if a not in by_address]
-    if stray:
-        raise Stop("drafts.py promote moved a function that is not among this run's drafts", stray)
-    unproved = [(a, rel) for a, rel in moved if by_address[a].get("difference") != "match"]
-    held = len(lines_with(text, "held "))
-    not_yet = len(lines_with(text, "not yet "))
-    s.facts.update({"moved": len(moved), "moved_matching": len(moved) - len(unproved), "moved_proved": 0,
-                    "held": held, "not_ready": not_yet})
-    if unproved:
-        code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *[r for _, r in unproved],
-                           "--write"], ok=(0, 1), what="tools/equiv_test.py")
-        s.summary(out, r"^equiv_test: \d+ proved", "tools/equiv_test.py")
+    matches = [r for r in rows if r.get("difference") == "match"]
+    registers = [r for r in rows if r.get("difference") != "match"]
+    s.facts.update({"moved_matching": [], "proved": [], "sent_back": [], "moved_files": {}, "held": 0,
+                    "not_ready": 0})
+    if matches:   # first, and with no proof run: a byte match never waits on one
+        none = c.out / NO_VERDICTS
+        c.out.mkdir(parents=True, exist_ok=True)
+        none.write_text("[]", encoding="utf-8")
+        moved, held, not_yet = promote(s, matches, none, "drafts.py promote (the matching drafts)")
+        s.facts["moved_matching"] = [f"0x{a:x}" for a, _ in moved]
+        s.facts["moved_files"].update({rel: f"0x{a:x}" for a, rel in moved})
+        s.facts["held"] += held
+        s.facts["not_ready"] += not_yet
+    if registers:
+        given = promote_verdicts(s, registers)
+        moved, held, not_yet = promote(s, registers, given, "drafts.py promote (the registers-only drafts)")
+        s.facts["moved_files"].update({rel: f"0x{a:x}" for a, rel in moved})
+        s.facts["held"] += held
+        s.facts["not_ready"] += not_yet
         verdicts: dict[str, list[str]] = {}
-        for m in map(VERDICT.match, out.splitlines()):
-            if m:
-                verdicts.setdefault(m.group(3), []).append(m.group(1))
-        back = [(a, rel, ", ".join(verdicts.get(rel, [])) or "no verdict read") for a, rel in unproved
-                if not verdicts.get(rel) or any(v != "proved" for v in verdicts[rel])]
-        s.facts["moved_proved"] = len(unproved) - len(back)
-        if back:
-            one = len(back) == 1
-            raise Stop(f"{plural(len(back), 'moved file')} that {'does' if one else 'do'} not match "
-                       f"{'has' if one else 'have'} no `proved` verdict: each goes back to drafts/ (tools/drafts.py, "
-                       f"after promote): `PY tools/drafts.py --version {c.version} add <file> <addr> --from {c.tag} "
-                       "--remove`, then run finish again",
-                       [f"{rel}  0x{a:x}  ({why})" for a, rel, why in back])
-    s.line = f"{len(moved)} moved to src/ ({s.facts['moved_proved']} proved, verdicts written), {held} held, " \
-             f"{not_yet} not ready"
+        if moved:
+            code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *[r for _, r in moved],
+                               "--write"], ok=(0, 1), what="tools/equiv_test.py --write", limit=WRITE_MINUTES * 60)
+            if code is None:
+                s.notes.append(f"equiv_test.py --write ran past its {WRITE_MINUTES} minutes: nothing it judged was "
+                               "recorded, so the files promote moved go back to drafts/ (`git diff "
+                               "data/equivalence.csv` shows whether it was stopped while writing)")
+            else:
+                s.summary(out, r"^equiv_test: \d+ proved", "tools/equiv_test.py --write")
+                for m in map(VERDICT.match, out.splitlines()):
+                    if m:
+                        verdicts.setdefault(m.group(3), []).append(m.group(1))
+        for a, rel in moved:
+            found = verdicts.get(rel, [])
+            if found and all(v == "proved" for v in found):
+                s.facts["proved"].append(f"0x{a:x}")
+                continue
+            why = ", ".join(found) or "no verdict"
+            send_back(s, rel, a, f"registers or order; equiv_test.py: {why}")
+            s.facts["sent_back"].append(f"0x{a:x} {rel} (equiv_test.py: {why})")
+            s.facts["moved_files"].pop(rel, None)
+        s.notes += [f"sent back to drafts/: {x}" for x in s.facts["sent_back"]]
+    s.line = (f"{len(s.facts['moved_matching'])} matching drafts moved to src/, {len(s.facts['proved'])} proved and "
+              f"moved, {len(s.facts['sent_back'])} sent back to drafts/ (no `proved` row), {s.facts['held']} held, "
+              f"{s.facts['not_ready']} not ready")
 
 
-def run_sources(c: Context, s: Step) -> list[str]:
-    """The run's sources: under src/, added or changed since the merge base with c.base (staged or not), or new."""
-    since = [s.before["merge_base"]] if (s.before or {}).get("merge_base") else \
-        s.git("merge-base", c.base, "HEAD").strip().splitlines()
+def merge_base(s: Step) -> str:
+    since = s.git("merge-base", s.ctx.base, "HEAD").strip().splitlines()
     if not since:
-        raise Stop(f"`git merge-base {c.base} HEAD` printed nothing")
-    changed = s.git("diff", "--no-renames", "--name-only", "-z", "--diff-filter=AM", since[0], "--", "src/")
+        raise Stop(f"`git merge-base {s.ctx.base} HEAD` printed nothing")
+    return since[0].strip()
+
+
+def run_sources(c: Context, s: Step, base: str) -> tuple[list[str], set[str]]:
+    """The run's sources: under src/, added or changed since the merge base `base` (staged or not), or new; and the
+    new ones (untracked)."""
+    changed = s.git("diff", "--no-renames", "--name-only", "-z", "--diff-filter=AM", base, "--", "src/")
     new = s.git("ls-files", "-z", "--others", "--exclude-standard", "--", "src/")
     out = []
     for p in changed.split("\0") + new.split("\0"):
         if p.startswith("src/") and not p.startswith(tuple(f"src/{d}/" for d in GENERATED)) and p not in out \
                 and (c.root / p).is_file():
             out.append(p)
+    return out, {p for p in new.split("\0") if p}
+
+
+def added_lines(s: Step, base: str, files: list[str], untracked: set[str]) -> dict[str, set[int] | None]:
+    """For each file, the line numbers the run added or changed since `base` (`git diff -U0`); None for an untracked
+    file (every line is the run's)."""
+    out: dict[str, set[int] | None] = {f: None for f in files if f in untracked}
+    tracked = [f for f in files if f not in untracked]
+    if not tracked:
+        return out
+    text = s.git("-c", "core.quotePath=false", "diff", "-U0", "--no-renames", "--no-color", "--no-ext-diff", base,
+                 "--", *tracked)
+    cur = None
+    for line in text.splitlines():
+        if line.startswith("+++ "):
+            path = line[4:]
+            cur = path[2:] if path.startswith("b/") else None
+            if cur is not None:
+                out.setdefault(cur, set())
+        elif cur is not None and (m := HUNK.match(line)):
+            start, n = int(m.group(1)), 1 if m.group(2) is None else int(m.group(2))
+            out[cur].update(range(start, start + n))
     return out
+
+
+def address_of(c: Context, rel: str, queue: list[dict], state: dict) -> int | None:
+    """The function a file of this run is for: its queue entry's (the last attempt's file, or a last-mile target),
+    else the one step 8 moved it for."""
+    for e in queue:
+        last = e["attempts"][-1] if e.get("attempts") else {}
+        if last.get("file") == rel or (e.get("in_src") and e.get("file") == rel):
+            return int(e["addr"], 16)
+    moved = (((state.get("steps") or {}).get("8") or {}).get("facts") or {}).get("moved_files") or {}
+    return int(moved[rel], 16) if rel in moved else None
 
 
 def step_readability(s: Step):
@@ -737,47 +793,69 @@ def step_readability(s: Step):
     if c.json_file("last_mile.json", {}).get("run") != run:   # never a last-mile restore once step 9 has started
         (c.out / "last_mile.json").write_text(json.dumps({"run": run, "why": "step 9 had started"}),
                                               encoding="utf-8")
-    files = run_sources(c, s)
+    base = merge_base(s)
+    files, untracked = run_sources(c, s, base)
     s.records.append("the run's sources: " + (" ".join(files) or "none") + "\n")
+    s.facts = {"files": len(files), "sent_back": [], "forms": [], "forms_elsewhere": 0}
     if not files:
         s.status, s.line = "skipped", "no source of this run under src/"
         return
     fm = c.tool("fakematch")
-    _, barriers = s.run([c.py, fm, "--unneeded-barriers", "--version", c.version, "--write", *files],
-                        what="fakematch.py --unneeded-barriers")
-    removed = s.summary(barriers, r"^\d+ barriers: (\d+) not needed", "fakematch.py --unneeded-barriers")
-    mark = fingerprint(c)   # after step 9's own writes
     code, unset = s.run([c.py, fm, "--unset", "--strict", *files], ok=(0, 1), what="fakematch.py --unset --strict")
     s.summary(unset, r"^\d+ files: \d+ reads of a variable that is not set", "fakematch.py --unset --strict")
     reads = [x for x in unset.splitlines() if HIT.match(x) and "(unset in the original)" not in x]
-    reads += lines_with(unset, "UNSET-NOT-COMPILED")
-    if code == 1 and not reads:
+    uncompiled = lines_with(unset, "UNSET-NOT-COMPILED")
+    if code == 1 and not reads and not uncompiled:
         raise Stop("fakematch.py --unset --strict failed (exit 1) with no unmarked read or uncompiled file listed",
                    first_error(unset))
-    s.facts = {"files": len(files), "barriers_removed": int(removed.group(1)), "unset": len(reads)}
-    if reads:   # a CI gate (build.yml): never accepted
-        raise Stop(f"{plural(len(reads), 'unset read')} in the run's {plural(len(files), 'source')}: give the callee "
-                   "the parameters it has, set the variable, or send the file back (drafts.py add ... --remove); "
-                   "CI fails these, so they cannot be accepted", reads)
-    code, listed = s.run([c.py, fm, "--list", *files], what="fakematch.py --list")
-    unread = [x for x in listed.splitlines() if x.strip() and not HIT.match(x)]
-    if unread:   # --list prints hits only: a line of another shape is output this step cannot judge
-        raise Stop(f"fakematch.py --list printed {plural(len(unread), 'line')} that {'is' if len(unread) == 1 else 'are'}"
-                   " not a `path:line  kind` hit: its output was not read", unread)
+    by_file: dict[str, list[str]] = {}
+    for x in reads:
+        by_file.setdefault(HIT.match(x).group(1), []).append(x)
+    queue = c.queue()
+    cannot = list(uncompiled)
+    for rel, hits in by_file.items():
+        address = address_of(c, rel, queue, s.state)
+        at_base = s.run(["git", "cat-file", "-e", f"{base}:{rel}"], ok=None)[0] == 0
+        if address is None or at_base:
+            cannot += [f"{x}  ({'the merge base has this file' if at_base else 'no function of this run names it'})"
+                       for x in hits]
+            continue
+        send_back(s, rel, address, "unset read: " + hits[0].split("  ", 1)[-1])
+        s.facts["sent_back"].append(f"0x{address:x} {rel} ({plural(len(hits), 'unset read')})")
+        for e in queue:
+            last = e["attempts"][-1] if e.get("attempts") else {}
+            if int(e["addr"], 16) == address and last.get("file") == rel and e.get("status") == "matched":
+                e["status"], e["held"] = "held", f"sent back to drafts/: {plural(len(hits), 'unset read')}"
+    if s.facts["sent_back"]:
+        c.save_queue(queue)
+        files = [f for f in files if (c.root / f).is_file()]
+    s.notes = [f"sent back to drafts/: {x}" for x in s.facts["sent_back"]]
+    if cannot:   # a CI gate (build.yml) on a file finish cannot send back by itself
+        raise Stop(f"{plural(len(cannot), 'unset read')} (or uncompiled file) in the run's sources that finish cannot "
+                   "send back to drafts/ by itself: give the callee the parameters it has, set the variable, or send "
+                   "the file back (drafts.py add ... --remove); CI fails these", cannot)
+    if not files:
+        s.line = f"{len(s.facts['sent_back'])} sent back to drafts/ (unset read); no source of this run left in src/"
+        return
+    code, listed = s.run([c.py, fm, "--list", *files], ok=None, what="fakematch.py --list")
     hits = [x for x in listed.splitlines() if HIT.match(x)]
-    s.facts["forms"] = len(hits)
-    s.unchanged_since(mark)
-    if hits:
-        raise Stop(f"{plural(len(hits), 'form')} to judge in the run's {plural(len(files), 'source')}: take out what "
-                   "was added only to match, then grade the file again (drafts.py add ... --remove if it no longer "
-                   "matches)", hits, acceptable=True)
-    s.line = f"{len(files)} sources: no unset read, no form listed; {s.facts['barriers_removed']} unneeded barriers removed"
+    if code != 0:   # a report: its failure is a note, never a stop
+        s.notes.append(f"fakematch.py --list failed (exit {code}): the forms were not listed")
+    else:
+        added = added_lines(s, base, files, untracked)
+        for x in hits:
+            m = HIT.match(x)
+            lines = added.get(m.group(1), set())
+            if lines is None or int(m.group(2)) in lines:
+                s.facts["forms"].append(x.strip())
+            else:
+                s.facts["forms_elsewhere"] += 1
+    s.line = f"{len(files)} sources: {len(s.facts['sent_back'])} sent back to drafts/ (unset read); " \
+             f"{plural(len(s.facts['forms']), 'form')} on lines the run added (in the body)"
 
 
 def step_declarations(s: Step):
     c = s.ctx
-    mark = s.before or fingerprint(c)   # what hub_migrate reports writing aside, the tree stays as it is
-    written: set[str] = set()
     _, text = s.run([c.py, c.tool("decl_plan"), "--write", "--grown", c.base], what="tools/decl_plan.py")
     plan = s.summary(text, r"^plan: (\d+) symbols", "tools/decl_plan.py")
     folder = c.root / "build" / "decl_plans"
@@ -794,7 +872,6 @@ def step_declarations(s: Step):
         code, out = s.run([c.py, c.tool("hub_migrate"), "--version", c.version, "--plan", c.rel(p)], ok=None)
         if TRACEBACK in out or code not in (0, 1, 2):   # a crash first: its lines are not findings
             raise Stop(f"tools/hub_migrate.py failed on {p.name} (exit {code})", first_error(out))
-        written |= set(HUB_WROTE.findall(out)) | set(HUB_HEADER.findall(out))
         if not re.search(r"^\s*\d+ rebuild round", out, re.M) and not (
                 code == 0 and all(x.strip().startswith("DONE ") for x in out.splitlines() if x.strip())):
             raise Stop(f"tools/hub_migrate.py printed no summary line on {p.name}: its output was not read",
@@ -808,7 +885,6 @@ def step_declarations(s: Step):
             raise Stop(f"tools/hub_migrate.py failed on {p.name} (exit {code})", first_error(out))
         left += found
     s.facts = {"planned": int(plan.group(1)), "left": len(left), "chunks": len(chunks)}
-    s.unchanged_since(mark, allowed=lambda path: path in written)   # any other changed file stops
     if left:
         raise Stop(f"{plural(len(left), 'file')} left by hub_migrate: edit them by hand, or send a file whose copied "
                    "symbol cannot be planned back to drafts/ with the reason as its note", left, acceptable=True)
@@ -836,149 +912,80 @@ def check_problems(code: int, text: str) -> list[str]:
     return bad
 
 
-def summary_gate(pattern: str | None, fails: str | None = None):
-    """A gate judged by its exit status and a summary line: exit 0 with the line passes. pattern None: a tool that
-    prints nothing on success (gen_classes.py --check), which then must print nothing."""
+def summary_gate(pattern: str, fails: str | None = None):
+    """A gate judged by its exit status and a summary line: exit 0 with the line passes."""
     def judge(code: int, text: str) -> list[str]:
         if code != 0:
             return [f"exit {code}"] + (lines_with(text, fails)[:6] if fails else []) + first_error(text, 4)
-        if pattern is None:
-            return [f"printed output where it prints none on success: {first_error(text, 1)}"] if text.strip() else []
         if not re.search(pattern, text, re.M):
             return [f"no summary line (/{pattern}/): the output was not read"]
         return []
     return judge
 
 
-def equiv_cap(c: Context) -> int:
-    """The claim rows a pull request may add or change (tools/equiv_audit.py's CAP, which check-local.yml's
-    `equiv_audit.py pr-rows` applies)."""
-    m = re.search(r"^CAP = (\d+)", c.tool("equiv_audit").read_text(encoding="utf-8"), re.M)
-    if not m:
-        raise Stop("tools/equiv_audit.py has no `CAP = N` line: the claim-row cap is not known")
-    return int(m.group(1))
+def commit_tree(c: Context) -> str:
+    """The id of the tree `git add -A` would commit (the tree step 12's commit holds, untracked files included),
+    built in a copy of the real index under build/lean/finish/: the real index is only read."""
+    folder = c.out / "finish"
+    folder.mkdir(parents=True, exist_ok=True)
+    index = folder / "commit.index"
+    real = Path(c.git("rev-parse", "--git-path", "index").strip() or ".git/index")
+    real = real if real.is_absolute() else c.root / real
+    if real.is_file():
+        # The copy keeps the real index's time. git trusts an entry whose stat matches the file unless the entry is
+        # not older than the index file (its racy check), and Git for Windows compares times to the second: a copy
+        # dated now made git trust an entry written in the same second as a same-size edit, so the tree held the
+        # old blob until the second had passed.
+        times = real.stat()
+        shutil.copyfile(real, index)
+        os.utime(index, ns=(times.st_atime_ns, times.st_mtime_ns))
+    elif index.exists():
+        index.unlink()
+    env = {**os.environ, "GIT_INDEX_FILE": str(index)}
+    c.git("add", "-A", env=env)
+    return c.git("write-tree", env=env).strip()
 
 
-def cap_judge(cap: int):
-    """equiv_audit.py changed against the merge base: claim rows added or changed, and format-only ones (counted as
-    changed, as pr-rows does unless it verifies the restamp), at most `cap`."""
-    def judge(code: int, text: str) -> list[str]:
-        pattern = r"^equiv_audit: (\d+) claim rows added or changed, and (\d+) whose digest format alone"
-        found = summary_gate(pattern)(code, text)
-        if found:
-            return found
-        m = re.search(pattern, text, re.M)
-        n = int(m.group(1)) + int(m.group(2))
-        if n > cap:
-            return [f"{n} claim rows of data/equivalence.csv added or changed ({m.group(2)} of them format-only), over "
-                    f"the cap of {cap} a pull request's check judges (tools/equiv_audit.py CAP): split the pull "
-                    "request"]
-        return []
-    return judge
-
-
-def equiv_base(c: Context, fp: dict) -> Path:
-    """data/equivalence.csv at the merge base, under build/lean/finish/, for the claim-row count (empty when the merge
-    base has none: every row then counts as added, never fewer)."""
-    path = c.out / "finish" / "equivalence_base.csv"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    code, out, _ = call(c.runner, ["git", "show", f"{fp.get('merge_base')}:data/equivalence.csv"], c.root, 600)
-    path.write_text(out if code == 0 else "", encoding="utf-8", newline="")
-    return path
-
-
-def gates(c: Context, fp: dict) -> list[tuple[str, list, object]]:
-    """Step 11's gates after check.py, on `fp`, the tree as check.py left it: policy_check --tree reads what step 12's
-    commit would hold. Only gates scoped to what a run changes (its diff against the base, or the dump against
-    data/functions/), each one CI also runs on every pull request (tools/tests/test_batch_lean_finish.py holds the
-    lists together). The whole-tree gates whose inputs a run cannot change are left to CI (2026-12-14, the CI cuts:
-    step 11 took 23 to 27 minutes, about 20 of them repeating CI): the tool tests and gen_commands (finish refuses
-    to run while tools/ differs from HEAD), abi_facts, unflippable and gen_vtable_classes (the dump and data a run
-    does not write), gen_classes, doc_sizes and documented_unknowns, the whole-tree policy_check (--tree, --base and
-    --commits cover the change), the whole-tree fakematch --unset (step 9 ran it on the run's sources), and the two
-    x86-64 compiles (the port sweep and one_definition)."""
-    py, b, v = c.py, c.base, c.version
-    t = c.tool
+def gates(c: Context, tree: str) -> list[tuple[str, list, object]]:
+    """Step 11's gates after check.py: the two that keep a byte match honest beside it (2026-12-15 audit, A77-A86:
+    step 11 ran 19 gates, 23 to 27 minutes, most of them repeating CI). lost_matches.py: no function that matched
+    on the base matches no longer. policy_check.py --tree: what step 12's commit would hold (no game data, no
+    excerpt, no home path)."""
+    py, b = c.py, c.base
     return [
-        ("policy_check --tree", [py, t("policy_check"), "--tree", fp.get("tree") or "HEAD", "--against", b],
+        ("lost_matches", [py, c.tool("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
+        ("policy_check --tree", [py, c.tool("policy_check"), "--tree", tree, "--against", b],
          summary_gate(r"^policy: \d+ files of tree \S+ changed since \S+ checked, 0 problems", "policy:")),
-        ("policy_check --base", [py, t("policy_check"), "--base", b],
-         summary_gate(r"^policy: \d+ files checked, 0 problems", "policy:")),
-        ("policy_check --commits", [py, t("policy_check"), "--commits", f"{b}..HEAD"],
-         summary_gate(r"^policy: \d+ blobs .* checked, 0 problems", "policy:")),
-        ("decl_check", [py, t("decl_check"), "--strict", "--base", b], summary_gate(r"^PASS decl_check", "FAIL")),
-        ("struct_check", [py, t("struct_check"), "--base", b], summary_gate(r"^PASS struct_check", "WORSE")),
-        ("fakematch --ratchet", [py, t("fakematch"), "--ratchet", "--base", b],
-         summary_gate(r"^PASS fakematch ratchet", "FAIL")),
-        ("lost_matches", [py, t("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
-        ("fnlist_check", [py, t("fnlist_check"), "--base", b], summary_gate(r"^counted \(not L\): ")),
-        ("ceiling_check", [py, t("ceiling_check"), "--base", b], summary_gate(r"^data/reloc_ceiling\.csv: \d+ rows")),
-        ("source_debt", [py, t("source_debt"), "--base", b, "--enforce"],
-         summary_gate(r"^(PASS|FAIL) source debt", "FAIL source debt")),
-        ("family_read", [py, t("family_read"), "check", "--base", b], summary_gate(r"^data/family_reads\.csv: ok")),
-        ("verdict_runs", [py, t("verdict_runs"), "check", "--base", b],
-         summary_gate(r"^verdict_runs: \d+ rows, .*; 0 problems$", "verdict_runs:")),
-        ("rename", [py, t("rename"), "--check"], summary_gate(r"^rename --check: .*, 0 problems")),
-        ("rename_global", [py, t("rename_global"), "--check"], summary_gate(r"^rename_global --check: .*, 0 problems")),
-        ("name_check", [py, t("name_check"), "--version", v, "--strict"],
-         summary_gate(r"^name_check: \d+ references under")),
-        ("fnlist_check --version", [py, t("fnlist_check"), "--version", v],
-         summary_gate(r"^data/functions/ agrees with the dump")),
-        ("gen_vtable_addresses --check-form", [py, t("gen_vtable_addresses"), "--check-form"],
-         summary_gate(r"^data/vtable_addresses\.csv: in form", "FAIL")),
-        ("gen_vtable_addresses", [py, t("gen_vtable_addresses"), "--version", v, "--check"],
-         summary_gate(r"^data/vtable_addresses\.csv: up to date", "FAIL")),
-        ("equivalence cap", [py, t("equiv_audit"), "changed", "--base", c.rel(c.out / "finish" / "equivalence_base.csv"),
-                             "--head", "data/equivalence.csv"], cap_judge(equiv_cap(c))),
     ]
-
-
-# Warnings a gate prints that never stop the batch: shown under step 11 (source debt's count of placeholder types
-# per new match, owner 2026-12-14, docs/reference.md, "Source debt").
-WARNINGS = {"source_debt": "WARNING source debt"}
 
 
 def step_gates(s: Step):
     c = s.ctx
     problems: list[tuple[str, list[str]]] = []
-    texts: dict[str, str] = {}
 
     def gate(name: str, cmd: list, judge) -> str:
         code, text = s.run(cmd, ok=None)
         found = judge(code, text)
         if found:
             problems.append((name, found))
-        if name in WARNINGS:
-            s.notes += lines_with(text, WARNINGS[name])
-        texts[name] = text
         return text
 
-    mark = s.before or fingerprint(c)   # before check.py: after it, only what it and the prune write may differ
     check = [c.py, c.tool("check"), "--version", c.version, "--update", "--wait", str(CHECK_WAIT)]
     text = gate("check", check, check_problems)
     prune = lines_with(text, "EQUIV-PRUNE")
-    if prune and not problems:
+    if prune and not problems:   # data/equivalence.csv only, which no status reads: check.py is not run again
         gate("equiv_test --prune", [c.py, c.tool("equiv_test"), "--version", c.version, "--prune", "--write"],
              summary_gate(r"^equiv_test --prune: "))
-        if not problems:
-            gate("check (after --prune)", check, check_problems)
-    after = s.unchanged_since(mark, allowed=lambda path: path.startswith(CHECK_WRITES))
-    equiv_base(c, after)
-    for name, cmd, judge in gates(c, after):
+    listed = gates(c, commit_tree(c))
+    for name, cmd, judge in listed:
         gate(name, cmd, judge)
-    s.unchanged_since(after)   # the gates write nothing the commit would hold
-    before = c.out / "decl_before.txt"
     failed = [n for n, _ in problems]
-    s.facts = {"pruned": len(prune), "failed": failed, "gates": 1 + len(gates(c, after)),
-               "decl_before": (before.read_text(encoding="utf-8", errors="replace").splitlines() or [""])[0].strip()
-               if before.exists() else "",
-               "decl_after": next((x.strip() for x in texts.get("decl_check", "").splitlines()
-                                   if x.startswith("decl_check:")), "")}
+    s.facts = {"pruned": len(prune), "failed": failed, "gates": 1 + len(listed)}
     if problems:
         firsts = [f"{n}: {found[0]}" for n, found in problems]
         rest = [f"{n}: {x}" for n, found in problems for x in found[1:]]
         raise Stop(f"{plural(len(failed), 'gate')} failed: {', '.join(failed)}", firsts + rest)
-    s.line = f"check.py and {len(gates(c, after))} more gates pass (the run's own; CI runs the whole-tree ones)" + \
+    s.line = f"check.py, {' and '.join(n for n, _, _ in listed)} pass (CI runs the rest)" + \
         (f"; {len(prune)} equivalence rows pruned" if prune else "")
 
 
@@ -986,155 +993,7 @@ RUNNERS = {5: step_land, 6: step_file, 7: step_permute, 8: step_promote, 9: step
            11: step_gates}
 
 
-# --- the fingerprint, state, lock and logs -----------------------------------------------------------------------
-
-
-def digest(*parts: str) -> str:
-    h = hashlib.sha256()
-    for p in parts:
-        h.update(p.encode("utf-8", "replace"))
-        h.update(b"\0")
-    return h.hexdigest()[:20]
-
-
-def fingerprint(c: Context) -> dict:
-    """The tree by content: the id of the tree `git add -A` would commit (into a temporary index, a copy of the real
-    one, under build/lean/finish/; the real index is only read; the tree step 12's commit would hold), the
-    submodules (their commits and uncommitted changes), --base, what it names and the merge base with it, and the
-    branch."""
-    said = c.git("rev-parse", *[a for n in IN_PROGRESS for a in ("--git-path", n)], "--git-path", "index",
-                 c.base + "^{commit}", "HEAD", "--abbrev-ref", "HEAD").splitlines()
-    if len(said) != len(IN_PROGRESS) + 4:
-        raise Stop(f"`git rev-parse` printed {len(said)} lines for {len(IN_PROGRESS)} paths, the index, {c.base}, "
-                   f"HEAD and the branch, not {len(IN_PROGRESS) + 4}")
-    *busy, index, base_rev, head, branch = (x.strip() for x in said)
-    busy = [n for n, p in zip(IN_PROGRESS, busy) if (c.root / p).exists()]
-    if busy:
-        raise Stop(f"a merge, rebase, cherry-pick or revert is in progress ({', '.join(busy)}): finish it or abort it "
-                   "before running finish")
-    tree, subs = content_tree(c, "", index)
-    if c.merge_bases.get((base_rev, head)) is None:   # the same two commits have the same merge base
-        c.merge_bases[(base_rev, head)] = c.git("merge-base", c.base, "HEAD").strip()
-    return {"tree": tree, "subs": digest(*subs), "sub_trees": dict(x.rpartition(" ")[::2] for x in subs),
-            "base": c.base, "base_rev": base_rev, "head": head,
-            "merge_base": c.merge_bases[(base_rev, head)], "branch": branch}
-
-
-def content_tree(c: Context, sub: str, real_index: str | None = None) -> tuple[str, list[str]]:
-    """The tree id `git add -A` would commit in the repository at `sub` ('' the worktree, else a submodule's path),
-    built in a copy of its index under build/lean/finish/; and `path tree` for each submodule in it, recursively
-    (`git add -A` records a submodule's commit, not its uncommitted changes)."""
-    folder = c.out / "finish"
-    folder.mkdir(parents=True, exist_ok=True)
-    index = folder / ("fingerprint" + re.sub(r"[^\w]+", "_", sub) + ".index")
-    at = ["-C", sub] if sub else []
-    if real_index is None:
-        real_index = c.git(*at, "rev-parse", "--git-path", "index")
-    real = Path(real_index.strip() or ".git/index")
-    real = real if real.is_absolute() else c.root / sub / real
-    if real.is_file():
-        # The copy keeps the real index's time. git trusts an entry whose stat matches the file unless the entry is
-        # not older than the index file (its racy check), and Git for Windows compares times to the second: a copy
-        # dated now made git trust an entry written in the same second as a same-size edit, so the tree held the
-        # old blob until the second had passed, and two reads with no edit between them differed.
-        times = real.stat()
-        shutil.copyfile(real, index)
-        os.utime(index, ns=(times.st_atime_ns, times.st_mtime_ns))
-    elif index.exists():
-        index.unlink()
-    env = {**os.environ, "GIT_INDEX_FILE": str(index)}
-    c.git(*at, "add", "-A", env=env)
-    tree = c.git(*at, "write-tree", env=env).strip()
-    subs = []
-    if (c.root / sub / ".gitmodules").is_file():
-        code, out, _ = call(c.runner, ["git", *at, "config", "-f", ".gitmodules", "--get-regexp", r"\.path$"],
-                            c.root, 600)
-        if code not in (0, 1):   # 1 is "no submodule path"; any other failure (a locked file) is not an empty list:
-            raise Stop(f"`git config -f .gitmodules` failed (exit {code}) in {sub or '.'}: the submodules could not "
-                       "be listed, so the fingerprint would silently leave them out; run finish again")
-        for line in out.splitlines() if code == 0 else []:
-            path = line.partition(" ")[2].strip()
-            inner = f"{sub}/{path}" if sub else path
-            if path and (c.root / inner / ".git").exists():
-                t, deeper = content_tree(c, inner)
-                subs += [f"{inner} {t}", *deeper]
-    return tree, subs
-
-
-UNKNOWN = "(paths not known: a tree of the record is gone)"
-
-
-def tree_changes(c: Context, old: dict | None, new: dict | None) -> list[str]:
-    """The paths that differ between two fingerprints' trees (`git diff-tree -z`), submodules aside; [UNKNOWN] when
-    git cannot compare them."""
-    a, b = (old or {}).get("tree"), (new or {}).get("tree")
-    if a == b:
-        return []
-    code, out, _ = call(c.runner, ["git", "diff-tree", "-r", "-z", "--name-only", "--no-renames", str(a), str(b)],
-                        c.root, 600)
-    if code != 0 or not a or not b:
-        return [UNKNOWN]
-    return [p for p in out.split("\0") if p.strip()]
-
-
-def sub_changes(c: Context, old: dict, new: dict) -> list[str]:
-    """What differs in the submodules between two fingerprints: each changed path, named with its submodule; the
-    submodule and both trees when git cannot list the paths; '(a submodule)' when a record has no trees (an older
-    finish.json)."""
-    a, b = old.get("sub_trees"), new.get("sub_trees")
-    if not isinstance(a, dict) or not isinstance(b, dict):
-        return ["(a submodule)"]
-    out = []
-    for path in sorted(set(a) | set(b)):
-        if a.get(path) == b.get(path):
-            continue
-        if path not in a or path not in b:
-            out.append(f"{path} (a submodule {'no longer' if path in a else 'newly'} listed)")
-            continue
-        code, text, _ = call(c.runner, ["git", "-C", path, "diff-tree", "-r", "-z", "--name-only", "--no-renames",
-                                        a[path], b[path]], c.root, 600)
-        paths = [p for p in text.split("\0") if p.strip()] if code == 0 else []
-        out += [f"{path}/{p} (in the submodule {path})" for p in paths] or \
-            [f"{path} (a submodule: tree {a[path][:12]}, then {b[path][:12]})"]
-    return out or ["(a submodule)"]
-
-
-def run_context(c: Context, fp: dict) -> dict:
-    """What, when it changes, starts the run again at step 5: the tag, the branch, config.json, and queue.json (as
-    step 6 left it: compared once step 6 passed)."""
-    q = c.out / "queue.json"
-    cfg = c.out / "config.json"
-    return {"tag": c.tag, "branch": fp.get("branch"), "config": sha_of(cfg) if cfg.exists() else None,
-            "queue": sha_of(q) if q.exists() else None}
-
-
-def restart_at(c: Context, state: dict, fp: dict, ctx: dict) -> tuple[int | None, str]:
-    """The earliest step the record no longer holds for, and why; (None, '') when it holds."""
-    old_ctx, old = state.get("context") or {}, state.get("fingerprint")
-    if old_ctx:
-        for k in ("tag", "branch", "config"):
-            if old_ctx.get(k) != ctx.get(k):
-                return 5, {"tag": "the tag", "branch": "the branch", "config": "build/lean/config.json"}[k] + \
-                    " changed"
-        if 6 in state.get("passed", []) and old_ctx.get("queue") and old_ctx.get("queue") != ctx.get("queue"):
-            return 5, "build/lean/queue.json changed since step 6"
-    if not old:
-        return None, ""
-    changed = tree_changes(c, old, fp)
-    if UNKNOWN in changed:
-        return 9, "the tree changed (" + UNKNOWN.strip("()") + ")"
-    for name in SOURCES:
-        if any(p.startswith(name + "/") for p in changed):
-            return 9, f"{name}/ changed"
-    if old.get("subs") != fp.get("subs"):
-        return 9, "a submodule changed"
-    if old.get("base") != fp.get("base") or old.get("merge_base") != fp.get("merge_base"):
-        return 9, "--base or the merge base with it changed"
-    if old.get("base_rev") != fp.get("base_rev"):
-        return 10, f"{fp.get('base')} moved"
-    if changed:
-        return 11, "the tree changed"
-    return None, ""
+# --- the state, lock, guard and logs -----------------------------------------------------------------------------
 
 
 def load_state(c: Context) -> dict:
@@ -1145,12 +1004,13 @@ def load_state(c: Context) -> dict:
         state = {}
     except (OSError, ValueError) as e:
         raise Stop(f"build/lean/finish.json cannot be read ({e}): delete it to start over at step 5")
-    if state.get("tag") != c.tag or not isinstance(state.get("passed"), list) or \
-            (state["passed"] and not (isinstance(state.get("fingerprint"), dict) and "tree" in state["fingerprint"])):
-        # another run's record, the first, or one that lists passes with no tree to hold them to: start over
-        state = {"tag": c.tag, "steps": {}, "passed": [], "accepted": {}}
+    if not isinstance(state, dict) or state.get("tag") != c.tag or not isinstance(state.get("passed"), list) \
+            or not isinstance(state.get("steps"), dict):
+        state = {"tag": c.tag, "steps": {}, "passed": [], "accepted": {}}   # another run's record, or the first
     if not isinstance(state.get("accepted"), dict):
         state["accepted"] = {}
+    for old in ("fingerprint", "context"):   # an older finish's record of the tree: not read any more
+        state.pop(old, None)
     return state
 
 
@@ -1184,8 +1044,15 @@ def lock(c: Context):
 
 
 def guard(c: Context):
-    """The files finish runs or relies on as HEAD has them: an edit in the worktree would run untested code
-    unattended."""
+    """No merge, rebase, cherry-pick or revert in progress, and the files finish runs or relies on as HEAD has
+    them: an edit in the worktree would run untested code unattended."""
+    said = c.git("rev-parse", *[a for n in IN_PROGRESS for a in ("--git-path", n)]).splitlines()
+    if len(said) != len(IN_PROGRESS):
+        raise Stop(f"`git rev-parse --git-path` printed {len(said)} lines for {len(IN_PROGRESS)} paths")
+    busy = [n for n, p in zip(IN_PROGRESS, said) if p.strip() and (c.root / p.strip()).exists()]
+    if busy:
+        raise Stop(f"a merge, rebase, cherry-pick or revert is in progress ({', '.join(busy)}): finish it or abort it "
+                   "before running finish")
     entries = [x for x in c.git("status", "--porcelain", "-z", "--no-renames", "--untracked-files=all").split("\0")
                if x.strip()]
     changed = [x for x in entries if x[3:].startswith(GUARDED)]
@@ -1194,7 +1061,7 @@ def guard(c: Context):
                    "commit the change (a kit or tool fix is its own pull request), or restore or remove it, before "
                    "running finish", changed)
     unmerged = sorted(x[3:] for x in entries if x[:2] in ("DD", "AU", "UD", "UA", "DU", "AA", "UU"))
-    if unmerged:   # a merge, rebase or cherry-pick in progress without unmerged paths stops at the fingerprint
+    if unmerged:
         raise Stop(f"{plural(len(unmerged), 'unmerged path')}: a merge, rebase, cherry-pick or revert is in progress; "
                    "finish it or abort it before running finish", unmerged)
 
@@ -1216,41 +1083,24 @@ def show_lines(say, lines: list[str], path: str):
         say(f"       ... {len(lines) - SHOWN} more in {path}")
 
 
-def plan_start(c: Context, state: dict, fp: dict, ctx: dict, start: int | None, accept: int | None, say) -> int:
-    """Where this invocation starts, after taking stale passes out of the record; a Stop when --from or --accept
-    asks for what the record does not allow."""
+def plan_start(c: Context, state: dict, start: int | None, accept: int | None, say) -> int:
+    """Where this invocation starts; a Stop when --from or --accept asks for what the record does not allow."""
     if accept is not None and start is not None:
         raise Stop("give --accept or --from, not both")
-    again, why = restart_at(c, state, fp, ctx)
-    if again is not None:
-        stale = [n for n in state["passed"] if n >= again]
-        drop_from(state, again)
-        stopped = state.get("stopped") or {}
-        if stopped.get("step", 0) >= again and (stopped.get("fingerprint") != fp or stopped.get("context") != ctx):
-            state.pop("stopped")   # what that stop listed was another tree's (a stop on this tree stays: --accept)
-        if stale:
-            say(f"  {why} since step {max(stale)} passed: steps {again} to 11 run again")
     if accept is not None:
         stopped = state.get("stopped") or {}
         if stopped.get("step") != accept:
             raise Stop(f"--accept {accept}: the run did not stop at step {accept}"
                        + (f" (it stopped at step {stopped['step']})" if stopped.get("step") else ""))
-        if not stopped.get("acceptable"):
+        if accept not in ACCEPTABLE or not stopped.get("acceptable"):
             raise Stop(f"--accept {accept}: that stop lists no findings to judge (a tool that failed or was not "
-                       "read, a CI gate, a timeout): fix it and run finish again")
-        if stopped.get("fingerprint") != fp or stopped.get("context") != ctx:
-            raise Stop(f"--accept {accept}: the tree changed since step {accept} stopped, so what it listed is not "
-                       "what is there now: run finish again and judge its new stop")
+                       "read, a gate, a timeout): fix it and run finish again")
         missing = [n for n in STEPS if n < accept and n not in state["passed"]]
-        if accept == 10 and missing == [9]:   # step 10 itself wrote under src/ or include/, which step 9 reads
-            raise Stop("--accept 10: step 10 changed the run's sources, so step 9 has not passed on the tree it left: "
-                       "run finish once more (steps 9 and 10 rerun on the tree step 10 left), then --accept 10")
         if missing:
-            raise Stop(f"--accept {accept}: a step before it has not passed on this tree")
+            raise Stop(f"--accept {accept}: step {missing[0]} before it has not passed")
         state["steps"].setdefault(str(accept), {})["status"] = "accepted"
         state["passed"] = sorted(set(state["passed"]) | {accept})
         state["accepted"][str(accept)] = stopped.get("findings", [])
-        state["fingerprint"], state["context"] = fp, ctx
         state.pop("stopped", None)
         say(f"  {accept:>2} {NAMES[accept]:<13} accepted: the {plural(len(state['accepted'][str(accept)]), 'finding')}"
             " it stopped on stay as they are (listed in the body)")
@@ -1261,7 +1111,7 @@ def plan_start(c: Context, state: dict, fp: dict, ctx: dict, start: int | None, 
         raise Stop(f"--from {start}: no such step (5 to 11; 12 writes the body only)")
     skipped = [n for n in STEPS if n < start and n not in state["passed"]]
     if skipped:
-        raise Stop(f"--from {start} would skip step {skipped[0]}, which has not passed on the tree as it is now "
+        raise Stop(f"--from {start} would skip step {skipped[0]}, which has not passed in this run's record "
                    f"(passed: {', '.join(map(str, state['passed'])) or 'none'}): run `coord.py finish --tag {c.tag}` "
                    f"(it starts at step {next_step(state)})")
     drop_from(state, start)
@@ -1269,7 +1119,7 @@ def plan_start(c: Context, state: dict, fp: dict, ctx: dict, start: int | None, 
 
 
 def finish(c: Context, start: int | None = None, stats_of=None, say=print, accept: int | None = None,
-           workers_back: bool = False, stop_default: float | None = None) -> int:
+           workers_back: bool = False) -> int:
     """Steps from `start` (where the record says, when None) to 11; 0 when all pass (the body is written), 2 at a
     stop, 1 when the run is refused before any step."""
     try:
@@ -1280,7 +1130,7 @@ def finish(c: Context, start: int | None = None, stats_of=None, say=print, accep
         except busy as e:
             raise Stop(f"another coord.py finish is running on build/lean: {e}")
         try:
-            return _finish(c, start, stats_of, say, accept, workers_back, stop_default)
+            return _finish(c, start, stats_of, say, accept, workers_back)
         finally:
             held.release()
     except Stop as e:
@@ -1289,13 +1139,9 @@ def finish(c: Context, start: int | None = None, stats_of=None, say=print, accep
         return 1
 
 
-def _finish(c, start, stats_of, say, accept, workers_back, stop_default) -> int:
+def _finish(c, start, stats_of, say, accept, workers_back) -> int:
     state = load_state(c)
-    old = state.get("fingerprint") or {}
-    if old.get("head") and old.get("base_rev") and old.get("merge_base"):   # two commits' merge base stays theirs
-        c.merge_bases[(old["base_rev"], old["head"])] = old["merge_base"]
-    fp = fingerprint(c)
-    first = plan_start(c, state, fp, run_context(c, fp), start, accept, say)
+    first = plan_start(c, state, start, accept, say)
     todo = [n for n in STEPS if n >= first]
     if (5 in todo or 6 in todo) and not workers_back:
         save_state(c, state)
@@ -1303,14 +1149,13 @@ def _finish(c, start, stats_of, say, accept, workers_back, stop_default) -> int:
                    "--all-workers-back once every worker you started has returned (COORDINATOR.md, step 4)")
     if not todo:
         save_state(c, state)
-        body = write_body(c, state, stats_of, stop_default)
-        say(f"coord.py finish --tag {c.tag}: steps 5 to 11 passed on this tree; nothing run. Pull request body "
-            f"written again: {c.rel(body)}")
+        body = write_body(c, state, stats_of)
+        say(f"coord.py finish --tag {c.tag}: steps 5 to 11 passed; nothing run (--from N runs a step again). Pull "
+            f"request body written again: {c.rel(body)}")
         return 0
     say(f"coord.py finish --tag {c.tag}: steps {first} to 11; full output in {c.rel(c.out / 'finish')}/")
     for n in todo:
         s = Step(c, n, state)
-        s.before = fp
         try:
             RUNNERS[n](s)
         except Stop as e:
@@ -1319,40 +1164,29 @@ def _finish(c, start, stats_of, say, accept, workers_back, stop_default) -> int:
             s.status, s.line = "stop", f"finish.py failed in step {n}: {type(e).__name__}: {e}"
             s.records.append(traceback.format_exc())
         path = c.rel(write_log(c, s))
-        try:
-            # the step's own last look at the tree, when it took one; the tree as the step found it when it ran
-            # nothing that writes (a skipped step); else a new look
-            fp = s.after or (fp if not s.wrote and s.status != "stop" else fingerprint(c))
-            ctx = run_context(c, fp)
-        except Stop as e:
-            s.status, s.line, s.attention, s.acceptable = "stop", f"after the step: {e.line}", e.attention, False
-            fp = ctx = None
         state["steps"][str(n)] = {"status": s.status, "line": s.line, "facts": s.facts, "log": path}
         say(f"  {n:>2} {NAMES[n]:<13} {s.status}: {s.line}")
         if s.status == "stop":
-            # the record stays the last passed step's tree, so a change made before the stop (an edit under src/
-            # while the gates ran) still sends the next run back to the step it needs
-            state["stopped"] = {"step": n, "fingerprint": fp, "context": ctx, "acceptable": s.acceptable,
-                                "findings": s.attention if s.acceptable else []}
+            acceptable = s.acceptable and n in ACCEPTABLE
+            state["stopped"] = {"step": n, "acceptable": acceptable, "findings": s.attention if acceptable else []}
             save_state(c, state)
             say(f"       log: {path}")
             show_lines(say, s.attention, path)
             say(f"STOPPED at step {n} ({NAMES[n]}). Fix it and run `coord.py finish --tag {c.tag}` again (it starts "
-                f"at step {n})" + (f"; if every listed finding is fine as it is, `--accept {n}`" if s.acceptable
+                f"at step {n})" + (f"; if every listed finding is fine as it is, `--accept {n}`" if acceptable
                                    else "") + f". COORDINATOR.md, step {n}, says what to do.")
             return 2
         show_lines(say, s.notes, path)
         state["passed"] = sorted(set(state["passed"]) | {n})
         state["accepted"].pop(str(n), None)   # passed on its own this time
-        state["fingerprint"], state["context"] = fp, ctx
         state.pop("stopped", None)
         save_state(c, state)
-    body = write_body(c, state, stats_of, stop_default)
-    say(f"steps 5 to 11 done. Pull request body: {c.rel(body)} (fill the lines marked TO FILL), then step 12.")
+    body = write_body(c, state, stats_of)
+    say(f"steps 5 to 11 done. Pull request body: {c.rel(body)} (final as written), then step 12.")
     return 0
 
 
-# --- the pull request body (step 13's figures) ---------------------------------------------------------------------
+# --- the pull request body ------------------------------------------------------------------------------------------
 
 
 def o_count(rows) -> tuple[int, float]:
@@ -1389,16 +1223,29 @@ def function_rows(c: Context, ref: str | None) -> list[dict]:
     return rows
 
 
-def recommendation(cfg: dict, stats: dict) -> str:
-    """One recommendation for the next batch's attempt budget, from the attempt each match came on."""
+def cap_bound(queue: list[dict]) -> int:
+    """The matches that came on their job's last allowed attempt (try.py's count: `matched_on` equal to the job's
+    `budget`): where the cap, not the function, may have ended the job."""
+    return sum(1 for e in queue for a in e.get("attempts") or [] if a.get("outcome") == "match"
+               and a.get("matched_on") and a.get("budget") and int(a["matched_on"]) >= int(a["budget"]))
+
+
+def recommendation(cfg: dict, stats: dict, bound: int = 0) -> str:
+    """One recommendation for the next batch's attempt budget, from the attempt each match came on. A match on the
+    cap's own attempt says the cap may have bound (2026-12-15 audit, A90: "keep the budget" repeated the cap
+    whenever it bound)."""
     on = {int(k): v for k, v in (stats.get("matched_on_attempt") or {}).items()}
     budget = cfg.get("budget")
     if not on:
         return "nothing matched on a counted attempt, so this run says nothing about the budget"
     last = max(on)
+    if bound or (budget and last >= int(budget)):
+        n = bound or on.get(last, 0)
+        return (f"{plural(n, 'match', 'matches')} came on the cap's own attempt: the cap bound, raise it once to measure"
+                + (f" (`prepare.py --budget {int(budget) + 1}`)" if budget else ""))
     if budget and last < int(budget):
         return f"every match came by attempt {last} of {budget}: try `prepare.py --budget {last}`"
-    return f"matches came up to attempt {last}" + (f" of {budget}" if budget else "") + ": keep the budget"
+    return f"matches came by attempt {last}, under each job's cap: keep the budget"
 
 
 def kit_notes(queue: list[dict]) -> list[str]:
@@ -1415,80 +1262,17 @@ def kit_notes(queue: list[dict]) -> list[str]:
     return out
 
 
-def cost_of(c: Context, queue: list[dict], cfg: dict) -> dict:
-    """usage.py's report lines and the stop line's figure (`usd_per_kb`, None when nothing matched; `known`: False
-    when no worker transcript is tied to the queue on this machine)."""
-    sys.path.insert(0, str(KIT))
-    import usage
-    jobs = usage.tied_jobs(queue, usage.transcripts())
-    if not jobs:
-        return {"known": False, "lines": ["no worker transcripts tied to the queue on this machine (usage.py): "
-                                          "TO FILL the cost figures"]}
-    s = usage.summary(queue, jobs)
-    return {"known": True, "usd_per_kb": s["usd_per_kb"], "usd": (s.get("usd") or {}).get("total", 0.0),
-            "matched": s.get("matched"), "lines": usage.report(s, cfg.get("stop_usd_per_kb")).splitlines()}
-
-
-def session_line(c: Context) -> str:
-    """The body's cost line (issue #1186): this coordinator's session, its workers included (they are its
-    subagents), priced by usage.py session, and what the tree bought against --base."""
-    sys.path.insert(0, str(KIT))
-    import usage
-    return usage.session_cost_line(kind="matching", base=c.base, root=c.root)
-
-
-def stop_line_lines(cfg: dict, cost: dict, record: dict, matched: int, stop_default: float | None) -> list[str]:
-    """The stop line, what wave recorded of it for this run (build/lean/stop_line.json, kept by config.json
-    `started`: a halt at the line, a wave that went on past it with --past-stop-line), the figure after land, and
-    whether the run ended past the line: yes when wave halted or went past it, or when nothing matched, or when the
-    figure is over the line; no only when the figure is known and at or under it. No record for this run: whether
-    wave halted is not known (never "no halt")."""
-    line = cfg.get("stop_usd_per_kb", stop_default)
-    shown = f"${float(line):.2f} per matched KB" + ("" if "stop_usd_per_kb" in cfg else " (coord.py's default)") \
-        if line is not None else "not known (no stop_usd_per_kb in build/lean/config.json)"
-    if not isinstance(record, dict) or "run" not in record or record.get("run") != cfg.get("started"):
-        record = None
-    waves = []
-    if record is None:
-        pass
-    elif record.get("halted"):
-        waves.append(f"`coord.py wave` halted at the stop line {record['halted']} time"
-                     f"{'s' if record['halted'] != 1 else ''} ({record.get('last_halt', '')})")
-    if record and record.get("past_stop_line"):
-        waves.append(f"{plural(record['past_stop_line'], 'wave')} went on past it (`--past-stop-line`)")
-    rate = cost.get("usd_per_kb") if cost.get("known") else None
-    figure = (f"${rate:.2f} per matched KB" if rate is not None else "nothing matched") if cost.get("known") \
-        else "cost not known"
-    if waves:
-        past = "yes (wave recorded it)"
-    elif not matched:
-        past = "yes (nothing matched)"
-    elif not cost.get("known") or line is None:
-        past = "not known"
-    elif rate is None:
-        past = "yes (nothing matched)"
-    else:
-        past = "yes" if rate > float(line) else "no"
-    said = "; ".join(waves) + ". " if waves else (
-        "Waves: not known whether wave halted at the stop line (build/lean/stop_line.json has no record of this run). "
-        if record is None else f"Wave did not halt at it ({plural(record.get('waves', 0), 'wave')} recorded). ")
-    return [f"Stop line: {shown}. " + said + f"Figure after land: {figure}. Ended past the stop line: {past}."]
-
-
 def require_passed(c: Context, state: dict):
-    """The body is written only from steps 5 to 11 passed on the tree as it is now."""
+    """The body is written only from steps 5 to 11 passed in the record."""
     missing = [n for n in STEPS if n not in state.get("passed", [])]
     if missing:
         raise Stop(f"steps 5 to 11 have not all passed (step {missing[0]} has not): run `coord.py finish --tag "
                    f"{c.tag}` first")
-    fp = fingerprint(c)
-    again, why = restart_at(c, state, fp, run_context(c, fp))
-    if again is not None:
-        raise Stop(f"{why} since step 11 passed: run `coord.py finish --tag {c.tag}` (it runs the steps the change "
-                   "needs and writes the body)")
 
 
-def write_body(c: Context, state: dict | None = None, stats_of=None, stop_default: float | None = None) -> Path:
+def write_body(c: Context, state: dict | None = None, stats_of=None) -> Path:
+    """build/lean/pr_body.md: the pull request's description, final as written (2026-12-15 audit, A86: no lines
+    left to fill, no checklist, no cost line)."""
     state = load_state(c) if state is None else state
     require_passed(c, state)
     queue = c.queue()
@@ -1509,65 +1293,60 @@ def write_body(c: Context, state: dict | None = None, stats_of=None, stop_defaul
          f"{status.get('failed', 0)} did not match" +
          (f", {status.get('held', 0)} held" if status.get("held") else "") + ".", ""]
     if matched:
-        w.append("- Matched: " + ", ".join(f"0x{e['addr']}" for e in matched) + ".")
+        w.append("- Matched (byte-identical, in `src/`): " + ", ".join(f"0x{e['addr']}" for e in matched) + ".")
     p, pr = fact(7), fact(8)
-    if p or pr:
-        w.append(f"- Registers-only and filed matches: the permuter tried {p.get('tried', 0)} and matched "
-                 f"{p.get('matched', 0)}; `drafts.py promote` moved {pr.get('moved', 0)} into `src/` "
-                 f"({pr.get('moved_proved', 0)} proved by `tools/equiv_test.py`), held {pr.get('held', 0)}, "
-                 f"{pr.get('not_ready', 0)} not ready (reasons in their rows of `drafts/INDEX.csv`).")
+    if pr.get("moved_matching"):
+        w.append("- Drafts that match, moved into `src/`: " + ", ".join(pr["moved_matching"]) + ".")
+    if pr.get("proved"):
+        w.append("- Proved (registers or order; `tools/equiv_test.py` recorded `proved`), moved into `src/` as "
+                 "`NON_MATCHING(minor)`: " + ", ".join(pr["proved"]) + ".")
+    if p:
+        w.append(f"- Permuter: tried {p.get('tried', 0)}, matched {p.get('matched', 0)}, closer {p.get('closer', 0)}.")
+    back = [*(pr.get("sent_back") or []), *(fact(9).get("sent_back") or [])]
+    if back:
+        w.append("- Sent back to `drafts/`: " + "; ".join(back) + ".")
+    if stats.get("held"):
+        w.append("- Held: " + "; ".join(f"{a} ({why})" for a, why in stats["held"].items()) + ".")
     f6 = fact(6)
     if f6:
         w.append(f"- Did not match: {f6.get('filed', 0)} drafts filed in `drafts/` with graded rows (`from` = "
                  f"`{c.tag}`)" + (f"; {f6['filed_grade_differs']} filed with another grade than the worker reported"
-                                  if f6.get("filed_grade_differs") else "") + ".")
+                                  if f6.get("filed_grade_differs") else "") +
+                 (f"; {plural(len(f6['filing_failed']), 'draft')} did not compile when filed"
+                  if f6.get("filing_failed") else "") + ".")
+    if pr.get("held") or pr.get("not_ready"):
+        w.append(f"- Promote held {pr.get('held', 0)} and found {pr.get('not_ready', 0)} not ready (the reasons are in "
+                 "their rows of `drafts/INDEX.csv`).")
     if stats:
         w.append(f"- Attempts: matches by the attempt they came on {json.dumps(stats.get('matched_on_attempt', {}))}; "
                  f"{stats.get('graded_attempts', 0)} graded attempts; reference matches "
                  f"{json.dumps(stats.get('references', {}))}." +
                  (f" Filed as match but not landed: {', '.join(stats['filed_as_match_not_landed'])}."
                   if stats.get("filed_as_match_not_landed") else ""))
-        if stats.get("held"):
-            w.append("- Held: " + "; ".join(f"{a} ({why})" for a, why in stats["held"].items()) + ".")
-    cost = cost_of(c, queue, cfg)
-    w.append("- Cost (`tools/batch/lean/usage.py`; API-equivalent dollars, no bill):")
-    w += [f"  - {x.strip()}" for x in cost["lines"]]
-    w += [f"  - {x}" for x in stop_line_lines(cfg, cost, c.json_file("stop_line.json", {}), len(matched),
-                                              stop_default)]
-    g = fact(11)
-    if g.get("decl_before") or g.get("decl_after"):
-        w.append(f"- Declarations (`tools/decl_check.py`): before: {g.get('decl_before') or 'not recorded'}; "
-                 f"after: {g.get('decl_after') or 'not recorded'}.")
-    f9 = fact(9)
-    if f9.get("barriers_removed"):
-        w.append(f"- `fakematch.py --unneeded-barriers` removed {f9['barriers_removed']} barriers.")
+    forms = fact(9).get("forms") or []
+    if forms:
+        w.append(f"- Forms `fakematch.py --list` lists on lines this run added ({len(forms)}; a function with one is "
+                 "not clean in form until it goes):")
+        w += [f"  - `{x}`" for x in forms]
     for n, findings in sorted((state.get("accepted") or {}).items(), key=lambda kv: int(kv[0])):
-        w.append(f"- Step {n} ({NAMES[int(n)]}) stopped on {plural(len(findings), 'finding')} the coordinator "
-                 "accepted as they are (TO FILL: why each stays):")
+        w.append(f"- Step {n} ({NAMES[int(n)]}): {plural(len(findings), 'finding')} left as they are:")
         w += [f"  - `{x.strip()}`" for x in findings]
     notes = kit_notes(queue)
     w.append("- Kit notes: " + ("; ".join(notes) if notes else "no worker ended without its result file") + ".")
-    w.append(f"- Next batch: {recommendation(cfg, stats)}. TO FILL: anything else the run taught.")
+    w.append(f"- Next batch: {recommendation(cfg, stats, cap_bound(queue))}.")
     o0, p0 = o_count(function_rows(c, c.base))
     o1, p1 = o_count(function_rows(c, None))
     w += ["", "## Progress", "",
           f"- Matching (O), from `data/functions/`: {o0:,} functions, {p0:.4f}% of code on `{c.base}` -> "
-          f"{o1:,}, {p1:.4f}% on this branch.", "", "## Cost", "", session_line(c), ""]
-    template = c.root / ".github" / "pull_request_template.md"
-    if template.exists():
-        text = template.read_text(encoding="utf-8")
-        at = text.find("## Checklist")
-        if at >= 0:
-            w.append(text[at:].rstrip())
+          f"{o1:,}, {p1:.4f}% on this branch.", ""]
     path = c.out / "pr_body.md"
     c.out.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(w) + "\n", encoding="utf-8", newline="\n")
+    path.write_text("\n".join(w), encoding="utf-8", newline="\n")
     return path
 
 
-def main(argv: list[str], stats_of=None, stop_default: float | None = None) -> int:
-    """argv: ['finish' | 'body', ...] as coord.py received it; stats_of: coord.py's stats_data; stop_default:
-    coord.py's STOP_USD_PER_KB (the line when config.json has none)."""
+def main(argv: list[str], stats_of=None) -> int:
+    """argv: ['finish' | 'body', ...] as coord.py received it; stats_of: coord.py's stats_data."""
     cmd = argv[0]
     if "--tag" not in argv:
         sys.exit(f"coord.py {cmd} --tag <run name>")
@@ -1575,7 +1354,7 @@ def main(argv: list[str], stats_of=None, stop_default: float | None = None) -> i
     c = Context(ROOT, opt("--tag"), opt("--base", "origin/main"))
     if cmd == "body":
         try:
-            print(c.rel(write_body(c, None, stats_of, stop_default)))
+            print(c.rel(write_body(c, None, stats_of)))
         except Stop as e:
             print(f"coord.py body: {e.line}")
             return 1
@@ -1585,8 +1364,7 @@ def main(argv: list[str], stats_of=None, stop_default: float | None = None) -> i
         accept = int(opt("--accept")) if "--accept" in argv else None
     except (TypeError, ValueError):
         sys.exit("coord.py finish: --from and --accept take a step number")
-    return finish(c, start, stats_of, accept=accept, workers_back="--all-workers-back" in argv,
-                  stop_default=stop_default)
+    return finish(c, start, stats_of, accept=accept, workers_back="--all-workers-back" in argv)
 
 
 if __name__ == "__main__":

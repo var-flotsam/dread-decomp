@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Lean run coordinator helper (all state in build/lean/queue.json; runs in place from tools/batch/lean/).
 
-  coord.py wave <n> [--per-worker K] [--past-stop-line] [--ended]
+  coord.py wave <n> [--per-worker K] [--ended]
                           record finished results, then print the next n jobs as JSON lines
                           {"addr", "addrs", "model", "prompt"}: one Agent call each (subagent_type lean-worker,
                           model = the Agent tool's model). A job holds up to K functions of one unit that get the
                           same model (K from --per-worker, else prepare.py --per-worker, else 1); each keeps its
-                          own budget. Hands out nothing, and exits 3, once the run is over its stop line (below)
+                          own budget. A unit gets at most one job a wave, and none while a job of it is still
+                          running, so its worker may edit the unit's own header (worker.md). Prints the run's
+                          spend figure first (below; standard error), never a reason to stop
   coord.py record [--ended]
                           fold build/lean/results/*.json into the queue (wave, land and file do this first).
                           --ended (on record, wave, land and file): the coordinator says every worker it started
@@ -22,13 +24,13 @@
                           (a row there), is `held` (with its reason), not `failed`; stats counts it apart. An entry
                           an earlier run of a continued queue handled (`landed_by` another tag, or a function the
                           function list says src/ defines) is skipped, one SKIP line each. Refuses (exit 1,
-                          naming the file) when a verifier file differs from the hash prepare.py recorded in
-                          config.json or from the committed version (verifiers.py)
+                          naming the files, nothing graded) while anything under tools/ differs from the commit
+                          checked out (verifiers.py: a worker's edit of what grades it)
   coord.py file --tag T   every function that did not match goes to drafts/ with a graded row of
                           drafts/INDEX.csv (tools/drafts.py), `from` = T; the registers-only ones are listed in
                           build/lean/registers.txt (LF line ends) for tools/permute.py and tools/equiv_test.py;
                           a draft is graded as the worker graded it (its includes written for its src/ folder);
-                          one that does not compile is reported as FILING FAILED, counted, and exits 1; a function
+                          one that does not compile is reported as FILING FAILED and counted, a note (exit 0); a function
                           prepare.py --from-src took from src/ is never filed (it stays as committed). Each filed
                           row's grade is kept in the queue (`filed`) and is the one stats and usage.py count: a
                           worker whose budget was spent may leave a final text try.py never graded. A row whose
@@ -40,13 +42,12 @@
                           rates; the attempt each match came on (try.py's count; "after the budget" for a
                           filed match), which is what the attempt budget is set from
   coord.py reset-running  requeue jobs left "running" by an interrupted wave
-  coord.py finish --tag T --all-workers-back [--from N] [--accept N] [--base REF]
+  coord.py finish --tag T --all-workers-back [--from N] [--accept 10] [--base REF]
                           COORDINATOR.md's steps 5 to 11 in one command (finish.py), once every worker is back
                           (--all-workers-back: steps 5 and 6 pass --ended): each step's full output to
-                          build/lean/finish/, one line a step on the terminal, a stop at the first step that needs
-                          a decision (run it again after the fix: it starts there, or earlier when the tree changed
-                          since a step passed), and once step 11 passes the pull request body,
-                          build/lean/pr_body.md, from usage.py and stats
+                          build/lean/finish/, one line a step on the terminal, a stop only where a person must look
+                          (run it again after the fix: it starts there; --from N runs from step N), and once step
+                          11 passes the pull request body, build/lean/pr_body.md, final as written
   coord.py body --tag T [--base REF]
                           write build/lean/pr_body.md again (finish.py)
 
@@ -78,16 +79,13 @@ The budget is a cap, not advice: wave writes it into the job's queue entry, and 
 against it, shows the worker how many are left after each one and stops grading when they are spent. record
 takes try.py's count (not the worker's own) into the attempt: `graded` (each run's score) and `matched_on`.
 
-The stop line is checked before every wave, not after the batch: once `stop_after` functions (config.json,
-prepare.py; 20 by default) have a recorded attempt, the run's API-equivalent dollars per matched KB
-(usage.py, from the worker transcripts) must stay at or under `stop_usd_per_kb` (5.00 by default: of the
-nine runs with matches whose transcripts were read on 2026-12-01, it makes the same call as the 250,000
-tokens a match the briefs used until then on seven, and the other two sat within 6% of a line;
-tools/batch/README.md). Over it, wave
-says so and hands out nothing; going on is the owner's call (--past-stop-line). Without transcripts to read
-it warns and goes on. Every wave is counted in build/lean/stop_line.json for the run (config.json `started`): the
-waves, those that halted at the line, and those that went on past it with --past-stop-line when the line would
-have halted them. The pull request body (finish.py) reports it.
+The spend figure. Once `stop_after` functions (config.json, prepare.py; 20 by default) have a recorded attempt,
+each wave prints the run's API-equivalent dollars per matched KB (usage.py, from the worker transcripts) beside
+the reference line `stop_usd_per_kb` (5.00 by default), on standard error. It is a figure for the coordinator's
+pacing (the weekly allowance is the real limit), never a halt: until 2026-12-15 a wave over the line handed out
+nothing and exited 3 until the owner said to go on (--past-stop-line, now accepted and ignored), which idled
+batches and dropped queue tails (the 2026-12-15 audit, A87; the owner's decision 2). Without transcripts to read
+it prints nothing.
 """
 import json
 import subprocess
@@ -107,8 +105,8 @@ PY = sys.executable
 RETRY_AT = 75           # a sonnet best at least this gets one opus retry (config.json `retry_at` overrides)
 MAX_REQUEUES = 1         # recover: times a job its worker never graded goes back in the queue
 VERSION = "2.1.0"
-STOP_USD_PER_KB = 5.00   # the default line, API-equivalent dollars per matched KB (module docstring)
-STOP_AFTER = 20          # functions with a recorded attempt before the line applies
+STOP_USD_PER_KB = 5.00   # the default reference line, API-equivalent dollars per matched KB (module docstring)
+STOP_AFTER = 20          # functions with a recorded attempt before wave prints the spend figure
 def load_config(out=None):
     """The run's build/lean/config.json (prepare.py), or {} before there is one."""
     path = (out or OUT) / "config.json"
@@ -200,7 +198,7 @@ def prompt(e, model, budget, cfg=None):
     if cfg.get("refs"):
         lines.append("The context ends with the reference matches: functions that already match and look most like "
                      "this one, with their source. Read them before you write.")
-    if cfg.get("ghidra"):
+    if cfg.get("ghidra") and (OUT / "ghidra" / f"{e['addr']}.txt").is_file():
         lines.append(f"Ghidra's view of the function is in build/lean/ghidra/{e['addr']}.txt: read it for the control "
                      "flow and the order of calls only. Never copy its text, names or types into any file; write your "
                      "own readable source per worker.md. Don't run tools/ghidra yourself.")
@@ -329,10 +327,13 @@ def recover(q):
 
 def wave(q, k, per_worker=None, cfg=None):
     """Up to k jobs. A job takes up to per_worker queued functions of one unit that get the same model, in queue
-    order; with per_worker 1 (the default) it is one function, as before."""
+    order; with per_worker 1 (the default) it is one function, as before. A unit gets at most one job a wave, and
+    none while a job of it is still running (2026-12-15 audit, A92): its worker may then edit the unit's own header
+    with no other worker in it. Its other functions wait for a later wave."""
     cfg = CFG if cfg is None else cfg
     per = max(1, int(per_worker or cfg.get("per_worker") or 1))
-    groups, open_group = [], {}
+    busy = {e.get("unit") for e in q if e["status"] == "running"}
+    groups, by_unit = [], {}
     for e in q:
         if e["status"] != "queued":
             continue
@@ -340,13 +341,17 @@ def wave(q, k, per_worker=None, cfg=None):
         if not pl:
             e["status"] = "failed"
             continue
-        key = (e.get("unit"), pl[0])
-        g = open_group.get(key)
-        if g is None or len(g["entries"]) >= per:
+        unit = e.get("unit")
+        if unit in busy:
+            continue
+        g = by_unit.get(unit)
+        if g is None:
             if len(groups) >= k:
                 continue
-            g = open_group[key] = {"model": pl[0], "entries": []}
+            g = by_unit[unit] = {"model": pl[0], "entries": []}
             groups.append(g)
+        elif g["model"] != pl[0] or len(g["entries"]) >= per:
+            continue
         e["status"], e["running_model"], e["budget"] = "running", pl[0], pl[1]
         g["entries"].append(e)
     jobs = []
@@ -360,55 +365,26 @@ def wave(q, k, per_worker=None, cfg=None):
     return jobs
 
 
-def stop_line(q, cfg=None, jobs=None):
-    """Why the run stops here, or None to go on. `jobs`: the run's transcripts tied to the queue (usage.tied_jobs),
-    read from the transcripts when not given. The line reads usage.summary's `usd_per_kb`, which counts as it did
-    before 2026-12-05: every tied transcript, the coordinator's included when it is tied, over the KB of the queue's
-    `matched` functions (a rebuilt match not yet graded again by land, and a filed draft, are not among them)."""
+def spend_line(q, cfg=None, jobs=None):
+    """The run's spend figure (module docstring), or None before `stop_after` functions have an attempt or without
+    transcripts to read. `jobs`: the run's transcripts tied to the queue (usage.tied_jobs), read from the transcripts
+    when not given. The figure is usage.summary's `usd_per_kb`: every tied transcript over the KB of the queue's
+    `matched` functions. A figure, never a halt."""
     cfg = CFG if cfg is None else cfg
     line = float(cfg.get("stop_usd_per_kb", STOP_USD_PER_KB))
-    after = int(cfg.get("stop_after", STOP_AFTER))
     finished = sum(1 for e in q if e["attempts"])
-    if finished < after:
+    if finished < int(cfg.get("stop_after", STOP_AFTER)):
         return None
     if jobs is None:
         jobs = usage.tied_jobs(q, usage.transcripts())
     if not jobs:
-        print(f"coord: no worker transcripts tied to the queue, so the stop line (${line:.2f} per matched KB) "
-              "is not applied to this wave", file=sys.stderr)
         return None
     s = usage.summary(q, jobs)
-    spent = s["usd"].get("total", 0.0)
-    if s["usd_per_kb"] is not None and s["usd_per_kb"] <= line:
-        return None
-    rate = "nothing matched" if s["usd_per_kb"] is None else f"${s['usd_per_kb']:.2f} per matched KB"
-    return (f"STOP LINE: {finished} functions finished, {s['matched']} matched ({s['matched_kb']:.1f} KB), "
-            f"${spent:.2f} API-equivalent: {rate}, over the line of ${line:.2f} (build/lean/config.json). "
-            "No jobs handed out; going on is the owner's call (wave --past-stop-line)."
-            + "".join(f"\n  {x}" for x in usage.beside_the_line(s)))
-
-
-def note_stop_line(run, halt, past, out=None):
-    """Record one wave in build/lean/stop_line.json, for finish.py's body: the run (config.json `started`; a record
-    of another run is started over), the waves, those that halted at the stop line (`halt`: its STOP LINE line, the
-    last kept) and those that went on past it with --past-stop-line (only when the line would have halted them)."""
-    path = (out or OUT) / "stop_line.json"
-    try:
-        rec = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        rec = {}
-    if not isinstance(rec, dict) or rec.get("run") != run:
-        rec = {"run": run}
-    rec["waves"] = rec.get("waves", 0) + 1
-    rec.setdefault("halted", 0)
-    rec.setdefault("past_stop_line", 0)
-    if halt and past:
-        rec["past_stop_line"] += 1
-    elif halt:
-        rec["halted"] += 1
-    if halt:
-        rec["last_halt"] = halt
-    path.write_text(json.dumps(rec), encoding="utf-8")
+    rate = "nothing matched yet" if s["usd_per_kb"] is None else f"${s['usd_per_kb']:.2f} per matched KB"
+    side = "" if s["usd_per_kb"] is None else (" (over" if s["usd_per_kb"] > line else " (at or under") + \
+        f" the reference line of ${line:.2f})"
+    return (f"SPEND: {finished} functions finished, {s['matched']} matched ({s['matched_kb']:.1f} KB), "
+            f"${s['usd'].get('total', 0.0):.2f} API-equivalent: {rate}{side}. A figure for pacing, not a stop.")
 
 
 TREE_DONE = ("O", "m", "M")   # function-list statuses of a function defined in src/
@@ -419,6 +395,13 @@ def tree_status():
     sys.path.insert(0, str(ROOT / "tools"))
     from dread import functions as function_list
     return {int(r["address"], 16): r["status"] for r in function_list.rows()}
+
+
+def changed_headers():
+    """The headers under include/ that differ from the commit checked out (a worker may edit its own unit's)."""
+    r = subprocess.run(["git", "-c", "core.quotePath=false", "status", "--porcelain", "--", "include/"], cwd=ROOT,
+                       capture_output=True, text=True)
+    return [ln[3:].strip() for ln in r.stdout.splitlines() if ln[3:].strip()] if r.returncode == 0 else []
 
 
 def draft_addresses():
@@ -447,16 +430,16 @@ def earlier_run(e, marker, tag, tree):
 
 def land(q, tag=None, tree=None):
     """Grade again every file a worker reported as a match; stage the ones that still are and whose
-    declarations fit the tree. Refused, with nothing graded or staged, when a verifier file (verifiers.py) is not as
-    prepare.py recorded it or not as committed. An entry an earlier run already landed is skipped (`earlier_run`);
+    declarations fit the tree. Refused, with nothing graded or staged, while anything under tools/ differs from the
+    commit checked out (verifiers.refusal). An entry an earlier run already landed is skipped (`earlier_run`);
     a match whose file is gone because it was moved to drafts/ (a row there) is `held`, with the reason, and so is
     one the declaration check names."""
-    refused = verifiers.refusal(CFG, ROOT)
+    refused = verifiers.refusal(ROOT)
     if refused:
         print(refused)
         return 1
     tree = tree_status() if tree is None else tree
-    drafted = None
+    drafted = headers = None
     ok, entries = [], {}
     for e in q:
         last = e["attempts"][-1] if e["attempts"] else {}
@@ -485,6 +468,11 @@ def land(q, tag=None, tree=None):
             last["regraded"] = True   # a rebuilt (RECOVERED) match counts as matched from here (usage.summary)
         else:
             print("NOT A MATCH NOW (it will be filed as a draft):", f, r.stdout.strip().splitlines()[0:1])
+            headers = changed_headers() if headers is None else headers
+            if headers:   # a worker may edit its own unit's header (worker.md), and this file may include it
+                print(f"  headers under include/ changed this run ({', '.join(headers[:5])}"
+                      f"{', ...' if len(headers) > 5 else ''}): if one is the cause, its draft matches again "
+                      "once the header is right, and finish's promote step lands it")
             e["status"], last["outcome"] = "failed", "differs"
     if not ok:
         save(q)
@@ -623,10 +611,9 @@ def file_drafts(q, tag, tree=None):
     with open(OUT / "registers.txt", "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(registers) + ("\n" if registers else ""))
     print(f"{filed} drafts filed ({tag}); {len(registers)} registers-only, listed in build/lean/registers.txt")
-    if failed:
+    if failed:   # a note, not a stop (2026-12-15 audit, A82): the draft is filed as `build fails`, or the one there kept
         print(f"FILING FAILED: {failed} draft{'s' if failed != 1 else ''} did not compile when filed "
               "(see the FILING FAILED lines above; a draft already filed was kept)")
-        return 1
     return 0
 
 
@@ -730,7 +717,7 @@ def main():
         sys.exit("coord.py file --tag <run name>")
     if cmd in ("finish", "body"):   # steps 5 to 11 and the pull request body: finish.py, not a verifier file
         import finish
-        return finish.main(sys.argv[1:], stats_data, STOP_USD_PER_KB)
+        return finish.main(sys.argv[1:], stats_data)
     q = load()
     if cmd in ("record", "wave", "land", "file"):
         n = record(q)
@@ -742,18 +729,17 @@ def main():
             return 0
     if cmd == "wave":
         per = int(sys.argv[sys.argv.index("--per-worker") + 1]) if "--per-worker" in sys.argv else None
-        past = "--past-stop-line" in sys.argv
-        stop = stop_line(q)   # also under --past-stop-line, so the record says whether that wave went past it
-        note_stop_line(CFG.get("started"), stop.splitlines()[0] if stop else None, past)
-        if stop and not past:
-            print(stop)
-            return 3
+        spent = spend_line(q)   # (--past-stop-line, of the old halting line, is accepted and ignored)
+        if spent:
+            print(spent, file=sys.stderr)
         jobs = wave(q, int(sys.argv[2]), per)
         save(q)
         for j in jobs:
             print(json.dumps(j))
+        waiting = sum(1 for e in q if e["status"] == "queued")
         if not jobs:
-            print("QUEUE EMPTY")
+            print(f"NO JOB NOW: {waiting} queued functions wait on units with a job still running" if waiting
+                  else "QUEUE EMPTY")
     elif cmd == "reset-running":
         for e in q:
             if e["status"] == "running":

@@ -37,7 +37,9 @@ prints), counted after the verified statics, instance calls, destructors and reg
 out. Each counts as not matching. A static's address data/inline_statics.csv does not record yet is judged
 as `check.py --update` judges it and printed as `STATIC-NEW` (not a failure: the pull request commits the
 row). An index written before these rows existed prints a `CHECKS` line: only this object was compared.
-check.py's run stays the judge of a source before it is committed.
+These checks run only when a function of the object matches byte for byte, since they judge matches alone and
+read the whole tree's index (2026-12-15 audit, B40: about 70% of a call's time, on every attempt that did not
+match). check.py's run stays the judge of a source before it is committed.
 
 A function that differs gets a `KIND` line saying what to fix first (asmdiff.classify): calls, control
 flow, operations, or registers only. Work on them in that order; only a registers-only difference is
@@ -49,7 +51,12 @@ not a different function; a slot count that differs is a spill or a local held i
 Every compile has a time limit and a memory limit (tools/dread/limited.py; --compile-timeout, --compile-memory),
 past which its process tree is stopped: a `LIMIT` line says which, and the run ends as a build failure. The time
 limit is limited.COMPILE_TIMEOUT for a person's text and limited.MODEL_COMPILE_TIMEOUT with --model-output, which
-tools/batch/lean/try.py passes for a worker's text. The strict-aliasing probe compiles under the same limits.
+tools/batch/lean/try.py passes for a worker's text.
+
+--alias-probe builds a function that does not match a second time with strict aliasing and prints an `ALIAS` line
+when it gets closer (alias_probe()), under the same limits. Off by default since 2026-12-15 (the audit's B32: a
+second compile on every miss, and no draft has reached a match with the flag); --no-alias-probe is accepted and
+changes nothing.
 
 Usage:
   python tools/trymatch.py --version 2.1.0 src/flag_id/fn_7100227448.cpp
@@ -80,8 +87,9 @@ def main() -> int:
     ap.add_argument("-v", "--verbose", action="store_true", help="print side-by-side disassembly of mismatches")
     ap.add_argument("--no-reloc", action="store_true", help="skip the relocation target check")
     ap.add_argument("--obj-dir", type=Path, help="where the object goes (default build/trymatch/<version>/)")
-    ap.add_argument("--no-alias-probe", action="store_true",
-                    help="skip the second build with strict aliasing for functions that do not match")
+    ap.add_argument("--alias-probe", action="store_true",
+                    help="build the functions that do not match again with strict aliasing and say which get closer")
+    ap.add_argument("--no-alias-probe", action="store_true", help="the default (kept for older command lines)")
     ap.add_argument("--model-output", action="store_true",
                     help="the text is a model's, not yet read: the shorter time limit "
                          f"(default {limited.MODEL_COMPILE_TIMEOUT:g} s; tools/dread/limited.py)")
@@ -125,8 +133,10 @@ def main() -> int:
     tags, known_tags = check.object_tag_findings(src, entries, index, check.sample_dirs())
     origin = check.tag_index_origin(index) if index is not None else None
     # check.py's tree-wide checks of matching functions, run on this object with the index's rows of the rest
-    # (issue #1255): instance calls, destructors, the statics' agreement and the UNCHECKED ceiling.
-    tree = None if args.no_reloc else check.object_checks(src, entries, index, check.sample_dirs(), original.region)
+    # (issue #1255): instance calls, destructors, the statics' agreement and the UNCHECKED ceiling. Only when a
+    # function matches byte for byte: they judge matches alone, and read the whole tree's index.
+    tree = None if args.no_reloc or not any(r.bytes_match for r in results) else \
+        check.object_checks(src, entries, index, check.sample_dirs(), original.region)
     mismatched = tagged = refused = 0
     for i, (res, e) in enumerate(zip(results, entries)):
         status = "MATCH" if res.matching else f"{res.score:5.1%}"
@@ -168,7 +178,7 @@ def main() -> int:
     elif not index.get("complete"):
         print(f"TAGS  the tag index is incomplete ({origin}): a source failed to compile in that run, so a conflict "
               "with a function it left out is not seen here; check.py is the judge")
-    if not args.no_alias_probe:
+    if args.alias_probe and not args.no_alias_probe:
         alias_probe(src, obj, args.flags, results, original, by_name, source, names, limits)
     unmapped = len(funcs) - len(results)
     matched = sum(r.matching for r in results) - mismatched - tagged - refused
