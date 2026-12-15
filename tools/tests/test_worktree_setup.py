@@ -110,12 +110,19 @@ class Remove(unittest.TestCase):
         ws.link_dir(self.main / "build", self.tree / "build")
         ws.link_dir(self.main / "elsewhere", self.tree / "src" / "deep")   # one more, below the top
         self.status = ""
+        self.listed = [f"worktree {self.main.as_posix()}\nHEAD 1111\nbranch refs/heads/main\n",
+                       f"worktree {self.tree.as_posix()}\nHEAD 2222\nbranch refs/heads/topic\n"]
+        self.holders = ""   # what for-each-ref --contains lists
         self.calls: list[list[str]] = []
 
     def fake_git(self, cmd, cwd):
         self.calls.append(cmd)
         if cmd[1] == "status":
             return subprocess.CompletedProcess(cmd, 0, self.status, "")
+        if cmd[1:3] == ["worktree", "list"]:
+            return subprocess.CompletedProcess(cmd, 0, "\n".join(self.listed), "")
+        if cmd[1] == "for-each-ref":
+            return subprocess.CompletedProcess(cmd, 0, self.holders, "")
         if cmd[1:3] == ["worktree", "remove"]:
             reckless_delete(Path(cmd[-1]))
             return subprocess.CompletedProcess(cmd, 0, "", "")
@@ -158,6 +165,46 @@ class Remove(unittest.TestCase):
             self.assertEqual(self.remove(), 1)
         self.assertNotIn(["worktree", "remove"], [c[1:3] for c in self.calls])
         self.assertEqual(self.kept(), {"orig": True, "build": True, "elsewhere": True})
+
+    def refused(self) -> None:
+        self.assertEqual(self.remove(), 1)
+        self.assertNotIn(["worktree", "remove"], [c[1:3] for c in self.calls])
+        self.assertTrue((self.tree / "build" / "keep.txt").is_file(), "links stay when nothing is removed")
+        self.assertIn("nothing removed", self.out)
+
+    def test_a_detached_head_no_branch_holds_is_refused(self):
+        self.listed[1] = f"worktree {self.tree.as_posix()}\nHEAD 3333abc\ndetached\n"
+        self.refused()
+        self.assertIn("3333abc", self.out)
+        self.holders = "refs/heads/topic\n"          # a branch holds it: nothing is lost
+        self.assertEqual(self.remove(), 0)
+
+    def test_a_locked_worktree_is_refused_before_its_links_go(self):
+        self.listed[1] += "locked on a removable drive\n"
+        self.refused()
+
+    def test_a_folder_git_does_not_list_is_refused(self):
+        del self.listed[1]                            # another repository's worktree, or none
+        self.refused()
+
+    def test_a_file_behind_a_link_is_not_a_change(self):
+        self.status = "?? orig/keep.txt\n?? src/deep/keep.txt\n"   # git lists an un-ignored junction's files
+        self.assertEqual(self.remove(), 0)
+        self.assertEqual(self.kept(), {"orig": True, "build": True, "elsewhere": True})
+
+    def test_a_file_beside_a_link_is_a_change(self):
+        self.status = "?? original.txt\n"
+        self.refused()
+
+    def test_a_folder_it_cannot_look_in_stops_it(self):
+        real = os.scandir
+
+        def scandir(path):
+            if Path(path) == self.tree / "src":
+                raise PermissionError(13, "Access is denied", str(path))
+            return real(path)
+        with mock.patch.object(ws.os, "scandir", scandir):
+            self.refused()
 
     def test_the_main_checkout_is_refused(self):
         with mock.patch.object(ws, "run", self.fake_git), contextlib.redirect_stdout(io.StringIO()):

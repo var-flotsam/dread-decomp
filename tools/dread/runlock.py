@@ -17,7 +17,8 @@ A takeover is safe only when the dead run's children are dead too: a check.py ki
 TerminateProcess) used to leave its compilers running, writing objects into the cache the next holder took over
 (the venv's python.exe launcher lets its child's children break away from its own job). contain_children() puts
 the calling process in a job object of its own that Windows closes when the process ends, however it ends, killing
-every process still in it; children join it on creation. tools/check.py calls it before it takes the lock.
+every process still in it; children join it on creation. tools/check.py and tools/verify.py call it before they
+take the lock.
 
 The same lock guards other shared files under another name (`name`, `export=False`): tools/equiv_test.py holds
 `data/equivalence.csv.lock` while it reads, changes and rewrites the table, so two writers do not lose each other's

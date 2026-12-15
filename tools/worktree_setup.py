@@ -15,8 +15,10 @@ A directory link is a junction on Windows (no privilege needed; Git Bash's `ln -
 12.6 GB once) and a symbolic link elsewhere. Nothing that exists in the worktree is replaced or
 removed. Remove a link with `rmdir` (Windows) or `rm` (elsewhere), never with a recursive delete.
 
---remove takes a worktree away without reaching through its links: it refuses a worktree with changes git
-reports (commit or discard them first) and the main checkout; it removes every link in the tree (orig, build,
+--remove takes a worktree away without reaching through its links: it refuses the main checkout, a folder git does
+not list as this repository's worktree, a locked worktree, a detached one whose HEAD no branch or tag holds (its
+commits would be lost), one with a folder it cannot look in, and one with changes git reports (commit or discard
+them first; a link git lists, or a file behind one, is not a change); it removes every link in the tree (orig, build,
 .venv, build/ghidra_export or any other: a junction or a symbolic link, found without following one), each
 as a link, never what it points to; it looks again and stops if one is left; only then `git worktree remove
 --force` (forced because a worktree with submodules is otherwise refused; git's own check of changes is the
@@ -107,22 +109,19 @@ def run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
 
 
 def is_link(entry: os.DirEntry) -> bool:
-    """A symbolic link or a junction (on Windows any reparse point): never followed, removed as a link."""
-    try:
-        st = entry.stat(follow_symlinks=False)
-    except OSError:
-        return False
+    """A symbolic link or a junction (on Windows any reparse point): never followed, removed as a link. OSError when
+    the entry cannot be looked at."""
+    st = entry.stat(follow_symlinks=False)
     return stat.S_ISLNK(st.st_mode) or bool(getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
 
 
 def links_in(tree: Path) -> list[Path]:
-    """Every link under `tree`, sorted, found without following any (what lies behind a link is not looked at)."""
+    """Every link under `tree`, sorted, found without following any (what lies behind a link is not looked at).
+    OSError when a folder or an entry cannot be looked at: a link there could not be ruled out."""
     out, todo = [], [tree]
     while todo:
-        try:
-            entries = list(os.scandir(todo.pop()))
-        except OSError:
-            continue
+        with os.scandir(todo.pop()) as it:
+            entries = list(it)
         for e in entries:
             if is_link(e):
                 out.append(Path(e.path))
@@ -143,21 +142,67 @@ def remove_link(link: Path) -> None:
     os.unlink(link)
 
 
+def worktree_record(dest: Path, main: Path) -> dict[str, str] | str:
+    """git's record of the linked worktree `dest` (`git worktree list --porcelain`: HEAD, branch or detached,
+    locked), or why there is none: git failed, it is not this repository's, or it is the main checkout."""
+    r = run(["git", "worktree", "list", "--porcelain"], main)
+    if r.returncode != 0:
+        return f"git worktree list failed: {r.stderr.strip()[-300:]}"
+    for i, block in enumerate(r.stdout.replace("\r\n", "\n").split("\n\n")):
+        fields = dict((ln.split(" ", 1) + [""])[:2] for ln in block.splitlines() if ln)
+        if "worktree" in fields and Path(fields["worktree"]).resolve() == dest.resolve():
+            return "the main checkout" if i == 0 else fields
+    return "not a worktree of this repository"
+
+
+def unheld_head(record: dict[str, str], main: Path) -> str | None:
+    """The commit a detached worktree's HEAD names when no branch, tag or remote branch holds it (removing the
+    worktree would lose it and every commit only it reaches; its HEAD's reflog goes with it); None otherwise."""
+    if "detached" not in record:
+        return None
+    head = record.get("HEAD", "")
+    r = run(["git", "for-each-ref", "--contains", head, "--format=%(refname)", "refs/heads", "refs/tags",
+             "refs/remotes"], main)
+    return head if not head or r.returncode != 0 or not r.stdout.strip() else None
+
+
 def remove_worktree(dest: Path, main: Path) -> int:
     """--remove (the module docstring): 0 when the worktree is gone, 1 when it was refused or failed (what is left
     is said)."""
     if dest == main or not (dest / ".git").is_file():
         print(f"{dest}: not a linked worktree (its .git is not a file); nothing removed")
         return 1
-    links = links_in(dest)
-    rel = {p.relative_to(dest).as_posix() for p in links}
+    record = worktree_record(dest, main)
+    if isinstance(record, str):
+        print(f"{dest}: {record}; nothing removed")
+        return 1
+    if "locked" in record:
+        print(f"{dest}: locked{': ' + record['locked'] if record['locked'] else ''} (`git worktree unlock` it first); "
+              "nothing removed")
+        return 1
+    head = unheld_head(record, main)
+    if head is not None:
+        print(f"{dest}: its HEAD {head or '(unknown)'} is detached and no branch or tag holds it, so its commits would "
+              f"be lost: keep them with `git branch <name> {head or 'HEAD'}` first; nothing removed")
+        return 1
+    try:
+        links = links_in(dest)
+    except OSError as e:
+        print(f"{dest}: cannot look in {e.filename} ({e.strerror}), so a link there cannot be ruled out; "
+              "nothing removed")
+        return 1
+    rel = [p.relative_to(dest).as_posix() for p in links]
     r = run(["git", "status", "--porcelain", "--untracked-files=all"], dest)
     if r.returncode != 0:
         print(f"git status failed: {r.stderr.strip()[-300:]}; nothing removed")
         return 1
-    # A link git lists as untracked (a symbolic link that a `build/` pattern does not ignore) is not a change.
+
+    def behind_a_link(path: str) -> bool:
+        return any(path == link or path.startswith(link + "/") for link in rel)
+    # A link git lists as untracked, or a file behind it (git lists the files behind an un-ignored junction, not the
+    # junction), is not a change: a symbolic link or a junction that a `build/` pattern does not ignore.
     changes = [ln for ln in r.stdout.splitlines()
-               if ln.strip() and not (ln.startswith("?? ") and ln[3:].strip('"').rstrip("/") in rel)]
+               if ln.strip() and not (ln.startswith("?? ") and behind_a_link(ln[3:].strip('"').rstrip("/")))]
     if changes:
         print(f"{dest}: {len(changes)} change(s) git reports, e.g. `{changes[0]}`: commit or discard them first; "
               "nothing removed")
@@ -165,7 +210,11 @@ def remove_worktree(dest: Path, main: Path) -> int:
     for link in links:
         remove_link(link)
         print(f"unlinked   {link.relative_to(dest).as_posix()}")
-    left = links_in(dest)
+    try:
+        left = links_in(dest)
+    except OSError as e:
+        print(f"cannot look in {e.filename} again ({e.strerror}); git worktree remove not run")
+        return 1
     if left:
         print(f"{len(left)} link(s) still in the worktree ({', '.join(p.relative_to(dest).as_posix() for p in left)}); "
               "git worktree remove not run")

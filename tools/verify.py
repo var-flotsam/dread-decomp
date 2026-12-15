@@ -296,4 +296,5 @@ def run_steps(args: argparse.Namespace) -> int:
 
 
 if __name__ == "__main__":
+    runlock.contain_children()   # its check.py and that one's compilers die with it (Windows), as check.py's do
     sys.exit(main())

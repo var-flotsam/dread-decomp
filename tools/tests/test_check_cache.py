@@ -127,19 +127,20 @@ class Caches(unittest.TestCase):
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
-        check._input_digests.clear()
+        check.new_run()
 
     def build(self, expect_compile: bool) -> Path:
         real = subprocess.run
         calls = []
 
         def run(cmd, *a, **kw):
-            calls.append(cmd)
+            if "-c" in cmd:   # a compile, not search_path's `clang -v`
+                calls.append(cmd)
             return real(cmd, *a, **kw)
         with mock.patch.object(check.subprocess, "run", run):
             obj = check.build("test", self.src)
         self.assertEqual(bool(calls), expect_compile)
-        check._input_digests.clear()  # a new run
+        check.new_run()  # a new run
         return obj
 
     def test_object_cache(self):
@@ -204,19 +205,20 @@ class SharedRoots(unittest.TestCase):
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
-        check._input_digests.clear()
+        check.new_run()
 
     def build(self, root: Path, expect_compile: bool, cache: bool = True) -> bytes:
         real = subprocess.run
         calls = []
 
         def run(cmd, *a, **kw):
-            calls.append(cmd)
+            if "-c" in cmd:   # a compile, not search_path's `clang -v`
+                calls.append(cmd)
             return real(cmd, *a, **kw)
         with mock.patch.object(check, "ROOT", root), mock.patch.object(check.subprocess, "run", run):
             obj, ran = check.compile_source("test", root / "src" / "fixture.cpp", cache)
         self.assertEqual((bool(calls), ran), (expect_compile, expect_compile))
-        check._input_digests.clear()  # a new run
+        check.new_run()  # a new run
         return obj.read_bytes()
 
     def test_second_root_takes_the_object(self):
@@ -251,6 +253,163 @@ class SharedRoots(unittest.TestCase):
         keys = json.loads(check.inputs_path(self.obj).read_text(encoding="utf-8"))
         self.assertIn("src/fixture.h", keys["inputs"])
         self.assertNotIn("inc/fixture.h", keys["inputs"])
+
+
+@unittest.skipUnless(check, "needs pyelftools")
+class IncludeDirectives(unittest.TestCase):
+    def test_names_macros_and_defines(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        f = tmp / "a.h"
+        f.write_bytes(b'#include "q.h"  // a comment\r\n  #  include <sub/a.h>\n#include_next <n.h>\n#import "i.h"\n'
+                      b"#if __has_include(<h.h>)\n#endif\n#if defined(USER_H)\n#include USER_H\n#endif\n"
+                      b"#include MAKE(x)\n#define LOCAL 1\n// #include \"commented.h\"\n#includex \"no.h\"\n")
+        check.new_run()
+        inc = check.includes_of(str(f))
+        self.assertEqual(inc.names, (('"', "q.h"), ("<", "sub/a.h"), ("<", "n.h"), ('"', "i.h"), ("<", "h.h")))
+        self.assertEqual(inc.macros, ("USER_H", ""))
+        self.assertEqual(inc.defines, frozenset({"LOCAL"}))
+        self.assertIsNone(check.includes_of(str(tmp / "missing.h")))
+
+    def test_the_compiler_runs_by_its_full_path(self):
+        # A compiler inside the repository is named relative to it in the key; Windows would look for a relative
+        # program from this process's folder, not from cwd.
+        with mock.patch.object(check.subprocess, "run") as run:
+            check.run_compiler(["bin/clang++", "-c", "src/x.cpp"])
+        self.assertEqual(run.call_args.kwargs["executable"], os.path.join(str(check.ROOT), "bin/clang++"))
+        self.assertEqual(run.call_args.kwargs["cwd"], check.ROOT)
+
+
+@unittest.skipUnless(check and fetch_toolchains.clang_path(buildcfg.COMPILER).is_file(),
+                     "needs the project compiler and pyelftools")
+class HeaderLookups(unittest.TestCase):
+    """The dependency list names the files clang opened, not where it looked and found none. A header added under the
+    same name earlier in the search order (beside the source, beside an including header, in an earlier -I folder)
+    changes what compiles, in another worktree sharing the cache and in the same one."""
+
+    SOURCE = ('#include "fixture.h"\n#include <angle.h>\n'
+              'extern "C" int fn_7100000100(int x) { return fn_7100000200(x + 1) * ANGLE * DETAIL; }\n'
+              'extern "C" int fn_7100000200(int x) { return x ^ 0x55; }\n')
+    FILES = {"src/fixture.cpp": SOURCE,
+             "inc/fixture.h": '#include "detail.h"\nextern "C" int fn_7100000200(int);\n',
+             "inc2/detail.h": "#define DETAIL 3\n",
+             "inc2/angle.h": "#define ANGLE 5\n"}
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.a, self.b = self.tmp / "dread-a", self.tmp / "dread-b"
+        for root in (self.a, self.b):
+            for rel, text in self.FILES.items():
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text(text, encoding="utf-8")
+        self.obj = self.tmp / "shared" / "fixture.o"   # one cache for both, as through the build/ junction
+        self.obj.parent.mkdir()
+        self.extra: list[str] = []
+        cxx = buildcfg.cxx_command
+
+        def command(src, obj, extra=None):
+            root = src.parents[1]
+            return [*cxx(src, obj, extra), "-I", str(root / "inc"), "-I", str(root / "inc2"), *self.extra]
+        patches = [mock.patch.object(check, "object_path", lambda version, src: self.obj),
+                   mock.patch.object(buildcfg, "cxx_command", command)]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+        check.new_run()
+
+    def build(self, root: Path, expect_compile: bool) -> bytes:
+        real = subprocess.run
+        calls = []
+
+        def run(cmd, *a, **kw):
+            if "-c" in cmd:
+                calls.append(cmd)
+            return real(cmd, *a, **kw)
+        with mock.patch.object(check, "ROOT", root), mock.patch.object(check.subprocess, "run", run):
+            obj, ran = check.compile_source("test", root / "src" / "fixture.cpp")
+        self.assertEqual((bool(calls), ran), (expect_compile, expect_compile))
+        check.new_run()  # a new run
+        return obj.read_bytes()
+
+    def shadowed(self, rel: str, text: str) -> None:
+        first = self.build(self.a, expect_compile=True)
+        self.build(self.b, expect_compile=False)                  # the same files: shared
+        (self.b / rel).write_text(text, encoding="utf-8")
+        self.assertNotEqual(self.build(self.b, expect_compile=True), first)   # the new header is the one taken
+        self.build(self.b, expect_compile=False)
+        self.assertEqual(self.build(self.a, expect_compile=True), first)      # and A has none
+        (self.a / rel).write_text(text, encoding="utf-8")                   # the same root, after its own build
+        self.build(self.a, expect_compile=True)
+        self.build(self.a, expect_compile=False)
+
+    def test_a_header_beside_the_source(self):
+        self.shadowed("src/fixture.h", '#define DETAIL 11\nextern "C" int fn_7100000200(int);\n')
+
+    def test_a_header_beside_an_including_header(self):
+        self.shadowed("inc/detail.h", "#define DETAIL 7\n")
+
+    def test_a_header_in_an_earlier_include_folder(self):
+        self.shadowed("inc/angle.h", "#define ANGLE 9\n")
+
+    def test_another_name_changes_nothing(self):
+        self.build(self.a, expect_compile=True)
+        for rel in ("src/other.h", "src/other.cpp", "inc/other.h", "inc2/sub/angle.h"):
+            (self.a / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.a / rel).write_text("#define OTHER 1\n", encoding="utf-8")
+        self.build(self.a, expect_compile=False)
+        keys = json.loads(check.inputs_path(self.obj).read_text(encoding="utf-8"))
+        self.assertNotIn(str(self.a), json.dumps(keys))           # the record names no worktree
+
+    def test_an_include_named_by_a_macro(self):
+        # Not defined anywhere: the directive cannot take effect, and the object is kept.
+        (self.a / "inc2" / "detail.h").write_text("#define DETAIL 3\n#if defined(USER_H)\n#include USER_H\n#endif\n",
+                                                  encoding="utf-8")
+        self.build(self.a, expect_compile=True)
+        self.build(self.a, expect_compile=False)
+        # Defined by the command: where it looks is not known, so the object is never kept.
+        self.extra = ["-DUSER_H=<angle.h>"]
+        self.build(self.a, expect_compile=True)
+        self.assertFalse(check.inputs_path(self.obj).exists())
+        self.build(self.a, expect_compile=True)
+
+    def test_the_search_path_is_clangs(self):
+        cmd = check.compile_command(self.a / "src" / "fixture.cpp", self.obj, self.a)
+        with mock.patch.object(check, "ROOT", self.a):
+            quote, angle = check.search_path(cmd)
+        self.assertEqual(quote, ())
+        self.assertEqual(angle[angle.index("inc"):angle.index("inc") + 2], ("inc", "inc2"))   # in the root: relative
+        self.assertTrue(all(os.path.isabs(d) for d in angle if d not in ("inc", "inc2")))      # the rest is not
+
+    def test_threads_asking_at_once_get_one_answer(self):
+        from concurrent.futures import ThreadPoolExecutor
+        cmd = check.compile_command(self.a / "src" / "fixture.cpp", self.obj, self.a)
+        asked = []
+        real = check.run_compiler
+
+        def run_compiler(args, **kw):
+            asked.append(args)
+            return real(args, **kw)
+        with mock.patch.object(check, "ROOT", self.a), mock.patch.object(check, "run_compiler", run_compiler):
+            with ThreadPoolExecutor(8) as pool:
+                answers = list(pool.map(lambda _: check.search_path(cmd), range(32)))
+        self.assertEqual(len(asked), 1)
+        self.assertIsNotNone(answers[0])
+        self.assertEqual(set(answers), {answers[0]})
+
+    def test_an_answer_it_cannot_read_is_none(self):
+        def answer(stderr, rc=0):
+            check.new_run()
+            with mock.patch.object(check, "run_compiler",
+                                   lambda args, **kw: subprocess.CompletedProcess(args, rc, "", stderr)):
+                return check.search_path(["clang++", "-c", "x.cpp", "-o", "x.o"])
+        here = str(self.a / "inc")
+        good = f'#include "..." search starts here:\n#include <...> search starts here:\n {here}\nEnd of search list.\n'
+        self.assertEqual(answer(good), ((), (check.key_path(here),)))
+        self.assertIsNone(answer(good, rc=1))
+        self.assertIsNone(answer(good.replace(here, here + " (framework directory)")))
+        self.assertIsNone(answer(good.replace("End of search list.\n", "")))
+        self.assertIsNone(answer("#include <...> search starts here:\n /no/such/folder\nEnd of search list.\n"))
 
 
 if __name__ == "__main__":

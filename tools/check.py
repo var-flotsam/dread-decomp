@@ -111,10 +111,14 @@ empty. `--no-reloc` skips the check.
 Caches (build/check/<version>/, next to each object): a source is recompiled only when its
 compile command, the compiler's own bytes, or the content of any file in its dependency list (clang -MD: the
 source and every header it includes, system headers too) or of the object itself differs from the last
-build (`<obj>.inputs.json`). The key is the same in every worktree that has the same files, since worktrees
-share build/ (a junction): clang runs in the repository's root, every path inside the repository it is given
-or reports is written relative to that root (compile_command, key_path), so neither the key nor the object
-names the worktree; a path outside the repository (the compiler, libc++'s headers) stays absolute and exact.
+build, or a file is added or taken away under a name one of those files includes, in a folder clang looks in for
+it (the dependency list names only the files clang opened, not the lookups that found none, such as a header added
+beside the source under a name found in include/ until then: include_key) (`<obj>.inputs.json`). An object whose
+lookups cannot be recorded (include_key) is compiled every time. The key is the same in every worktree that has
+the same files, since worktrees share build/ (a junction): clang runs in the repository's root, every path inside
+the repository it is given or reports is written relative to that root (compile_command, key_path), so neither
+the key nor the object names the worktree; a path outside the repository (the compiler, libc++'s headers) stays
+absolute and exact.
 DREAD_CHECK_CACHE=<folder> puts the caches (and the lock) in <folder>/<version>/ instead of build/check/
 (tests and one-off measurements only: such a run shares nothing with the others). An object's diff is reused
 only when the object's bytes and every
@@ -183,6 +187,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 from collections import Counter
 from pathlib import Path
@@ -206,7 +211,8 @@ DEFINITION = re.compile(r"^[A-Za-z_][\w:<>,\*& ]*?\b([A-Za-z_][\w:]*)\s*\(")
 # since 2026-10-24: the generators verify relocation targets themselves and the Phase 3 samples
 # were corrected. Name a directory here only as a temporary measure while a generator is fixed.
 REPORT_ONLY: tuple[str, ...] = ()
-# Bump when the layout of <obj>.inputs.json or <obj>.diff.json changes (3: root-relative paths, the compiler's digest).
+# Bump when the layout of <obj>.inputs.json or <obj>.diff.json changes (3: root-relative paths, the compiler's digest,
+# the header lookups).
 CACHE_VERSION = 3   # (a change to this file invalidates every <obj>.diff.json already: diff_inputs)
 CACHE_ENV = "DREAD_CHECK_CACHE"   # the folder that holds the per-version caches instead of build/check (cache_dir)
 DIFF_CHUNK = 256  # objects diffed per llvm-cxxfilt call
@@ -300,11 +306,26 @@ def digest(path: Path) -> str | None:
 _input_digests: dict[str, str | None] = {}
 
 
-def input_digest(path: str) -> str | None:
+def new_run() -> None:
+    """Forget what this run has read of the compile inputs (input_digest, includes_of, search_path, found_by): the
+    tests' next `run`."""
+    for cache in (_input_digests, _input_includes, _search_paths, _is_file, _found):
+        cache.clear()
+
+
+def input_digest(path: str, scan: bool = True) -> str | None:
     """digest() of a compile input (a file's own path: input_file), computed once per run: sources, headers and the
-    compiler do not change while check.py runs (objects do, and use digest())."""
+    compiler do not change while check.py runs (objects do, and use digest()). With `scan` (not for the compiler),
+    the same read gives includes_of."""
     if path not in _input_digests:
-        _input_digests[path] = digest(Path(path))
+        try:
+            data = Path(path).read_bytes()
+        except OSError:
+            _input_digests[path] = None
+        else:
+            if scan and path not in _input_includes:
+                _input_includes[path] = scan_includes(data)
+            _input_digests[path] = hashlib.sha256(data).hexdigest()
     return _input_digests[path]
 
 
@@ -341,7 +362,168 @@ def compile_command(src: Path, obj: Path, root: Path | None = None) -> list[str]
 
 def compiler_digest(cmd: list[str], root: Path | None = None) -> str | None:
     """The digest of the compiler a command runs (its first word): the key's compiler identity besides its path."""
-    return input_digest(input_file(cmd[0], root))
+    return input_digest(input_file(cmd[0], root), scan=False)
+
+
+def run_compiler(args: list[str], **kw) -> subprocess.CompletedProcess:
+    """subprocess.run in the repository's root, with the compiler (args[0], a key_path) named by its full path: a
+    relative program path would be found from this process's folder on Windows, not from cwd."""
+    return subprocess.run(args, executable=input_file(args[0]), cwd=ROOT, capture_output=True, text=True, **kw)
+
+
+# Where a compile looked for a header and found none: the dependency list names only the files clang opened, so the
+# key also holds where each include directive finds its file (include_key).
+INCLUDE_DIRECTIVE = re.compile(rb"^[ \t]*#[ \t]*(?:include_next|include|import)\b[ \t]*([^\r\n]*)", re.M)
+HAS_INCLUDE = re.compile(rb"\b__has_include(?:_next)?[ \t]*\([ \t]*(<[^>\r\n]*>|\"[^\"\r\n]*\")")
+DEFINE_DIRECTIVE = re.compile(rb"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", re.M)
+MACRO_NAME = re.compile(rb"[A-Za-z_]\w*")
+
+
+@dataclasses.dataclass(frozen=True)
+class Includes:
+    """The include directives of one compile input, every one in the text (in a disabled #if branch too)."""
+    names: tuple[tuple[str, str], ...]   # (`"` or `<`, the name as written): #include, #include_next, #import,
+    #                                       __has_include
+    macros: tuple[str, ...]              # `#include NAME`: the macro that names the file ("" when not one identifier)
+    defines: frozenset[str]              # the macros it #defines
+
+
+_input_includes: dict[str, Includes | None] = {}
+
+
+def scan_includes(text: bytes) -> Includes:
+    """The Includes of a file's content."""
+    names, macros = [], []
+    for operand in [m.group(1).strip() for m in INCLUDE_DIRECTIVE.finditer(text)] + HAS_INCLUDE.findall(text):
+        close = {b'"': b'"', b"<": b">"}.get(operand[:1])
+        end = operand.find(close, 1) if close else -1
+        if end > 0:
+            names.append((operand[:1].decode(), operand[1:end].decode("utf-8", "surrogateescape")))
+        else:
+            name = MACRO_NAME.match(operand)
+            macros.append(name.group(0).decode() if name and name.end() == len(operand) else "")
+    return Includes(tuple(names), tuple(macros), frozenset(m.decode() for m in DEFINE_DIRECTIVE.findall(text)))
+
+
+def includes_of(path: str) -> Includes | None:
+    """The Includes of a compile input (a file's own path), read once per run (input_digest's read, when it read
+    it); None when it cannot be read."""
+    if path not in _input_includes:
+        try:
+            _input_includes[path] = scan_includes(Path(path).read_bytes())
+        except OSError:
+            _input_includes[path] = None
+    return _input_includes[path]
+
+
+SearchPath = tuple[tuple[str, ...], tuple[str, ...]]
+_search_paths: dict[tuple[str, ...], SearchPath | None] = {}
+_search_lock = threading.Lock()   # compile_all's threads ask at once: one asks clang, the others wait for its answer
+
+
+def search_path(cmd: list[str]) -> SearchPath | None:
+    """The folders clang looks in for an included file under this command (compile_command), as key_path names them:
+    (those for a quoted name only, then those for either name), from `clang -v`, asked once per run per command
+    without its source and object. A quoted name is looked for in the including file's own folder first (not the
+    whole include stack: no MSVC compatibility for this target). None when clang does not say, or a folder it
+    names is not one."""
+    args, it = [], iter(cmd)
+    for a in it:
+        if a in ("-c", "-o"):
+            next(it, None)
+        else:
+            args.append(a)
+    key = tuple(args)
+    with _search_lock:
+        if key not in _search_paths:
+            _search_paths[key] = _ask_search_path(args)
+    return _search_paths[key]
+
+
+def _ask_search_path(args: list[str]) -> SearchPath | None:
+    """search_path's question to clang."""
+    r = run_compiler([*args, "-x", "c++", "-E", "-v", "-"], input="", encoding="utf-8", errors="replace")
+    lists: dict[str, list[str]] = {}
+    current = None
+    for line in r.stderr.splitlines():
+        if line.startswith("#include ") and line.endswith("search starts here:"):
+            current = lists.setdefault(line.split()[1], [])
+        elif line.startswith("End of search list."):
+            quote = [key_path(d) for d in lists.get('"..."', [])]
+            either = [key_path(d) for d in lists.get("<...>", [])]
+            if r.returncode == 0 and "<...>" in lists and all(os.path.isdir(input_file(d)) for d in quote + either):
+                return tuple(quote), tuple(either)
+            return None
+        elif current is not None and line.startswith(" "):
+            current.append(line[1:])   # (a framework folder's " (framework directory)" is then not a folder)
+    return None
+
+
+_is_file: dict[tuple[str, str], str] = {}
+_found: dict[tuple[SearchPath, str], tuple[str, Includes] | None] = {}
+
+
+def file_in(folder: str, name: str) -> str:
+    """The file `name` names in `folder` (key_paths), as a key_path; "" when there is none. Once per run."""
+    if (folder, name) not in _is_file:
+        c = key_path(os.path.join(folder, name))
+        _is_file[folder, name] = c if os.path.isfile(input_file(c)) else ""
+    return _is_file[folder, name]
+
+
+def found_by(key: str, search: SearchPath) -> tuple[str, Includes] | None:
+    """For each name an input (a key_path) includes (includes_of), every file clang could take for it, in search
+    order: the input's own folder (a quoted name), then the search path's folders; each a key_path, kept when it
+    exists. More than the first is kept, so `#include_next` is covered too. With the input's Includes; None when it
+    cannot be read. Computed once per run per input."""
+    if (search, key) not in _found:
+        includes = includes_of(input_file(key))
+        if includes is None:
+            _found[search, key] = None
+            return None
+        here = os.path.dirname(key)
+        lines = []
+        for kind, name in includes.names:
+            folders = [""] if os.path.isabs(name) else [here, *search[0], *search[1]] if kind == '"' else search[1]
+            lines.append("\t".join([kind + name, *filter(None, (file_in(d, name) for d in folders))]))
+        _found[search, key] = ("\n".join(lines), includes)
+    return _found[search, key]
+
+
+FORCED_INCLUDE = ("-include", "-imacros")
+
+
+def include_key(cmd: list[str], inputs) -> str | None:
+    """The key's record of the header lookups (found_by) of every input (key_paths): its digest. A header added under
+    a name an input includes, earlier in the search order than the file it found (a miss when the object was built:
+    beside the source or an including header, or in an earlier -I folder), changes it, and so does one taken away.
+    The digest names no worktree. None (the object is not kept) when the search path is unknown, an input cannot be
+    read, the command forces an include (-include, -imacros), or an input has `#include NAME` where NAME is not one
+    identifier, is reserved (_...), or is defined by the command (-D) or by any input; otherwise that directive
+    cannot take effect (an undefined NAME there fails the build), so it needs no record."""
+    if any(a.startswith(FORCED_INCLUDE) for a in cmd):
+        return None
+    search = search_path(cmd)
+    if search is None:
+        return None
+    h = hashlib.sha256()
+    found: list[Includes] = []
+    for key in sorted(inputs):
+        lookups = found_by(key, search)
+        if lookups is None:
+            return None
+        found.append(lookups[1])
+        h.update(f"{key}\n{lookups[0]}\n\n".encode("utf-8", "surrogateescape"))
+    macros = {m for includes in found for m in includes.macros}
+    if macros:
+        defined = set().union(*(includes.defines for includes in found))
+        it = iter(cmd)
+        for a in it:
+            if a.startswith("-D"):
+                defined.add((a[2:] or next(it, "")).split("=")[0])
+        if any(not m or m.startswith("_") or m in defined for m in macros):
+            return None
+    return h.hexdigest()
 
 
 DEP_TOKEN = re.compile(r"(?:\\[ #]|\S)+")
@@ -364,7 +546,8 @@ def inputs_path(obj: Path) -> Path:
 
 def up_to_date(obj: Path, cmd: list[str]) -> bool:
     """True when obj was built by cmd (compile_command) with the same compiler from inputs that are all unchanged
-    (<obj>.inputs.json, whose paths are key_path's)."""
+    and found where they were, with no new file under a name they include earlier in the search order
+    (<obj>.inputs.json, whose paths are key_path's; include_key)."""
     try:
         m = json.loads(inputs_path(obj).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -375,7 +558,9 @@ def up_to_date(obj: Path, cmd: list[str]) -> bool:
         return False
     if m.get("object") is None or digest(obj) != m["object"]:
         return False
-    return all(d is not None and input_digest(input_file(p)) == d for p, d in m["inputs"].items())
+    if not all(d is not None and input_digest(input_file(p)) == d for p, d in m["inputs"].items()):
+        return False
+    return m.get("includes") is not None and include_key(cmd, m["inputs"]) == m["includes"]
 
 
 def build(version: str, src: Path, cache: bool = True) -> Path | None:
@@ -396,7 +581,7 @@ def compile_source(version: str, src: Path, cache: bool = True) -> tuple[Path | 
     dep = obj.with_suffix(".d")
     inputs_path(obj).unlink(missing_ok=True)
     # -MD -MF only writes the dependency list; the object is the same as without them.
-    r = subprocess.run([*cmd, "-MD", "-MF", str(dep)], capture_output=True, text=True, cwd=ROOT)
+    r = run_compiler([*cmd, "-MD", "-MF", str(dep)])
     if r.returncode != 0:
         print(f"BUILD FAILED {repo_rel(src)}\n{r.stderr}")
         return None, True
@@ -408,8 +593,10 @@ def compile_source(version: str, src: Path, cache: bool = True) -> tuple[Path | 
         inputs = {}
     compiler = compiler_digest(cmd)
     if inputs and compiler is not None and all(d is not None for d in inputs.values()):
-        write_json(inputs_path(obj), {"cache": CACHE_VERSION, "cmd": cmd, "compiler": compiler, "object": digest(obj),
-                                      "inputs": inputs})
+        includes = include_key(cmd, inputs)
+        if includes is not None:
+            write_json(inputs_path(obj), {"cache": CACHE_VERSION, "cmd": cmd, "compiler": compiler,
+                                          "object": digest(obj), "inputs": inputs, "includes": includes})
     return obj, True
 
 
