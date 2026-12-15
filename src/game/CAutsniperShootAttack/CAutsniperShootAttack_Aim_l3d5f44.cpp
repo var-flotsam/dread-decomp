@@ -9,6 +9,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAutsniperShootAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/PropertyBag.h"
@@ -22,7 +23,6 @@ using base::reflection::ReflectedObject;
 struct UnkGrappleAnswer_b50;
 struct UnkAutsniperTimeline_b60a2;
 
-extern u8 g_unk_71016492a8;  // reached through the GOT
 // The string ids of the two aim values, reached PC-relative.
 extern char g_unk_71726bf820[] __attribute__((visibility("hidden")));
 
@@ -53,7 +53,7 @@ static inline bool IsNear_l3d5f44(f32 value, f32 center, f32 eps) {
     return value >= center - eps && value <= center + eps;
 }
 
-void fn_71003d5f44(UnkAutsniperAim_l3d5f44* self, bool track, f32 dt) {
+void fn_71003d5f44(UnkAutsniperAim_l3d5f44* self, f32 dt, bool track) {
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 ux = m.m[1];
     f32 uy = m.m[5];
@@ -90,10 +90,10 @@ void fn_71003d5f44(UnkAutsniperAim_l3d5f44* self, bool track, f32 dt) {
     else
         angle = acosf(cosine);
 
+    f32 side = dx * self->side.x + dy * self->side.y + dz * self->side.z;
     const f32 max_angle = 2.36f;
     angle = fabsf(angle);
     angle = angle < max_angle ? angle : max_angle;
-    f32 side = dx * self->side.x + dy * self->side.y + dz * self->side.z;
     angle *= side >= 0.0f ? 1.0f : -1.0f;
     self->aim_target = angle;
     if (!IsNear_l3d5f44(angle, self->aim, 0.2f))
@@ -102,7 +102,11 @@ void fn_71003d5f44(UnkAutsniperAim_l3d5f44* self, bool track, f32 dt) {
     ReflectedObject* movement = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
     bool locked = movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) &&
                   fn_71010cc3a4(movement) == 4;
-    f32 speed = (!locked && track) ? 3.14159265f : 6.28318531f;
+    f32 speed;
+    if (!locked && track)
+        speed = 3.14159265f;
+    else
+        speed = 6.28318531f;
 
     f32 aim = self->aim;
     if (aim > angle) {
@@ -122,15 +126,12 @@ void fn_71003d5f44(UnkAutsniperAim_l3d5f44* self, bool track, f32 dt) {
     }
 
     self->aim_last = aim;
-    f32 limit;
     if (aim > 1.83f) {
-        limit = 1.83f;
-        aim = limit;
-        self->aim = limit;
+        self->aim = 1.83f;
+        aim = 1.83f;
     } else if (aim < -2.36f) {
-        limit = -2.36f;
-        aim = limit;
-        self->aim = limit;
+        self->aim = -2.36f;
+        aim = -2.36f;
     }
 
     if (IsNear_l3d5f44(angle, aim, 0.08f))

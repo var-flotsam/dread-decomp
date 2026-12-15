@@ -22,7 +22,6 @@ struct UnkActorTarget;
 struct UnkGrappleAnswer_b50;
 struct UnkAutsniperSend_b58;
 
-extern u8 g_unk_71016492a8;  // reached through the GOT
 
 
 struct UnkAutsniperAI_l3d3a74 {
