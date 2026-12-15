@@ -144,8 +144,7 @@
 # build\equiv-ci, build\equiv-nightly, build\equiv-cache, build\ci-records and copies of the P-code caches, so two
 # jobs never share a build cache, with one exception: the verdict times (build\equiv-times.csv), which pr-rows reads
 # and the re-judge writes. The `heavy` runner's .env sets DREAD_EQUIV_TIMES to the `dread` runner's file and the
-# re-judge step passes it as --times, so the two keep one history; a pull request's verdicts step on `heavy` reads
-# and writes that checkout's own file. The ledger of steps that already passed is per runner too, so a pull request
+# re-judge step and a pull request's verdicts step pass it as --times, so both runners keep one history. The ledger of steps that already passed is per runner too, so a pull request
 # whose runs move between runners runs a slow step once more. Shared read-only: orig\, build\recon,
 # build\ghidra_export, build\cache (junctions), the toolchain cache and DREAD_PYTHON.
 
@@ -670,12 +669,16 @@ jobs:
           # @( ) keeps $accept an array: a one-element result of a bare `if` is unrolled to a string, and splatting a
           # string into a native command passes its characters one by one (#1216).
           $accept = @(if ($env:ACCEPTED -eq 'true') { '--over-cap-label' })
-          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --sampled-out 'build\equiv-ci\sampled.txt' --recorded 'build\equiv-ci\sample_recorded.txt' --limit 240 --head $env:PR_HEAD --repo $env:REPO @accept
+          # One history of verdict times for both runners: the heavy runner's .env names the dread runner's file
+          # (header, "Runners"), so a disagreement recorded on one is seen on the other and the row is never passed
+          # over (the review of #1248). Without it, this checkout's own build\equiv-times.csv.
+          $times = @(if ($env:DREAD_EQUIV_TIMES) { '--times', $env:DREAD_EQUIV_TIMES })
+          & $py tools/equiv_audit.py pr-rows --version 2.1.0 --rows 'build\equiv-ci\changed.txt' --formats 'build\equiv-ci\formats.txt' --sample 'build\equiv-ci\sample.txt' --out 'build\equiv-ci\rows.txt' --sampled-out 'build\equiv-ci\sampled.txt' --recorded 'build\equiv-ci\sample_recorded.txt' --limit 240 --head $env:PR_HEAD --repo $env:REPO @accept @times
           if ($LASTEXITCODE -ne 0) {
             Write-Output "::error::pr-rows refused (the lines above): more verdict rows changed than a pull request's check judges, or too few sampled rows left; a full re-judge by hand is required (docs/maintaining.md, 'The nightly re-judge')"
             exit 1
           }
-          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --sampled '@build\equiv-ci\sampled.txt' --budget 40 --limit 240 --work 'build\equiv-ci' --agreed-out 'build\equiv-ci\agreed.txt'
+          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --sampled '@build\equiv-ci\sampled.txt' --budget 40 --limit 240 --work 'build\equiv-ci' --agreed-out 'build\equiv-ci\agreed.txt' @times
           $rc = $LASTEXITCODE
           & $py tools/ci_records.py record verdict --rows 'build\equiv-ci\agreed.txt'
           exit $rc

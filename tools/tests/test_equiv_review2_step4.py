@@ -3,6 +3,7 @@ nothing is recorded without today's rules or from --prove-only), R2-17 (the smal
 calls no helper of its own file), the emulator half of R2-16 (a function-local static's initial value: in the digest,
 "a3", and compared with the original's before a verdict) and R2-4 (the re-judge's two halves). No game files: objects
 are written by hand, the original is mocked."""
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -546,6 +547,14 @@ class PullRequestRows(unittest.TestCase):
         # (granted by job, never to the whole workflow: the `changes` job has it too since 2026-12-15, for the record
         # of the pull request a push merged, friction audit A16)
         self.assertNotIn("actions: read", text[text.index("\npermissions:"):text.index("\njobs:")])
+        granted, job = set(), None
+        for ln in text[text.index("\njobs:"):].splitlines():
+            m = re.fullmatch(r"  ([\w-]+):\s*", ln)
+            if m:
+                job = m.group(1)
+            elif ln.strip() == "actions: read":
+                granted.add(job)
+        self.assertEqual(granted, {"changes", "check"})
         self.assertIn("--head $env:PR_HEAD --repo $env:REPO", check)
         self.assertIn("GH_TOKEN: ${{ github.token }}", check)
         self.assertNotIn("--over-cap-accepted", text)

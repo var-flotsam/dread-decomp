@@ -14,6 +14,7 @@ a made-up repository (skipped where no bash is found).
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -125,6 +126,18 @@ class Triggers(unittest.TestCase):
         self.assertEqual(pull_request_types(src), ["opened", "edited"])
         self.assertIsNone(pull_request_types("on:\n  pull_request:\n  push:\n    branches: [main]\n"))
         self.assertEqual(cancel_in_progress(src), "${{ x }}")
+
+    def test_the_tool_tests_follow_their_paths_and_run_when_the_decision_failed(self):
+        src = text("build.yml")
+        run = "needs.docs-only.result != 'success' || needs.docs-only.outputs.tools == 'true'"
+        # a failed `docs-only` runs them, and so does a skipped one: that is how they run on a push, the nightly run
+        # and a manual run, where `docs-only` does not run
+        steps = step_conditions(src)
+        self.assertEqual(steps["Tool tests (tools/tests, with the project compiler)"], run)
+        self.assertEqual(steps["Tool tests not run (no path they read changed)"],
+                         "needs.docs-only.result == 'success' && needs.docs-only.outputs.tools != 'true'")
+        # the Linux step only: the Windows job runs on a push, the nightly run and a manual run (friction audit A74)
+        self.assertEqual(src.count(run), 1)
 
     def test_the_required_compile_job_does_not_follow_the_tool_tests(self):
         # the required compile job still reports: the Linux tool tests are a step, never the job's own condition
@@ -549,8 +562,12 @@ class MergedPullRequest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             (t / "fake_gh.py").write_text(FAKE_GH, encoding="utf-8")
-            (t / "gh").write_text(f'#!/bin/sh\nexec "{Path(sys.executable).as_posix()}" "{(t / "fake_gh.py").as_posix()}" '
-                                  '"$@"\n', encoding="utf-8", newline="\n")
+            gh = t / "gh"
+            gh.write_text(f'#!/bin/sh\nexec "{Path(sys.executable).as_posix()}" "{(t / "fake_gh.py").as_posix()}" '
+                          '"$@"\n', encoding="utf-8", newline="\n")
+            # executable, or bash's PATH lookup on Linux passes over it to the runner's real gh (Git Bash runs any
+            # file that starts with #!)
+            os.chmod(gh, os.stat(gh).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
             (t / "step.sh").write_text(step_run(self.wf, marker), encoding="utf-8", newline="\n")
             out, log = t / "output.txt", t / "gh.log"
             out.write_text("", encoding="utf-8")
@@ -558,6 +575,10 @@ class MergedPullRequest(unittest.TestCase):
             full = {**os.environ, "GITHUB_OUTPUT": str(out), "FAKE_GH_LOG": str(log), "GH_TOKEN": "x",
                     "REPO": "owner/repo", "AFTER": "c" * 40, "KEY": self.KEY, **env}
             full["PATH"] = t.as_posix() + os.pathsep + full["PATH"]
+            # the step must reach the stand-in, never a real gh (which would call GitHub from a unit test)
+            found = subprocess.run([self.bash, "-c", "command -v gh"], cwd=t, env=full, capture_output=True,
+                                   text=True).stdout.strip()
+            self.assertTrue(found.endswith(f"/{t.name}/gh"), f"bash resolves gh to {found!r}, not the stand-in")
             r = subprocess.run([self.bash, "-e", (t / "step.sh").as_posix()], cwd=t, env=full, capture_output=True)
             return (r.returncode, dict(ln.split("=", 1) for ln in out.read_text(encoding="utf-8").splitlines()
                                        if "=" in ln), log.read_text(encoding="utf-8"))
@@ -573,14 +594,21 @@ class MergedPullRequest(unittest.TestCase):
         self.assertIn(f"repos/owner/repo/actions/caches?ref=refs/pull/17/merge&key={self.KEY}", log)
 
     def test_no_record_or_a_failed_lookup_runs_the_check(self):
-        for env in ({"FAKE_PULLS": "17\n", "FAKE_CACHES": "{}"},            # no pass recorded with these inputs
-                    {"FAKE_PULLS": ""},                                     # no pull request (a direct push)
-                    {"FAKE_PULLS_FAIL": "1"},                               # the API failed
-                    {"FAKE_PULLS": "17\n", "FAKE_CACHES_FAIL": "1"},
-                    {"FAKE_PULLS": "17x\n", "FAKE_CACHES": '{"17x": 1}'}):  # not a number: never looked up
+        pulls = "api repos/owner/repo/commits/" + "c" * 40 + "/pulls"
+        caches = "api repos/owner/repo/actions/caches?ref=refs/pull/"
+        # (the environment, whether the record is looked up)
+        for env, looked_up in (({"FAKE_PULLS": "17\n", "FAKE_CACHES": "{}"}, True),   # no pass with these inputs
+                               ({"FAKE_PULLS": ""}, False),                           # no pull request (a direct push)
+                               ({"FAKE_PULLS_FAIL": "1"}, False),                     # the API failed
+                               ({"FAKE_PULLS": "17\n", "FAKE_CACHES_FAIL": "1"}, True),
+                               ({"FAKE_PULLS": "17x\n", "FAKE_CACHES": '{"17x": 1}'}, False)):  # not a number
             with self.subTest(env=env):
-                rc, hit, _ = self.merged(**env)
+                rc, hit, log = self.merged(**env)
                 self.assertEqual((rc, hit), (0, "false"))
+                # the stand-in answered: the lookup that failed or found nothing is the one this case makes
+                calls = log.splitlines()
+                self.assertTrue(calls and calls[0].startswith(pulls), log)
+                self.assertEqual(any(c.startswith(caches) for c in calls), looked_up, log)
 
     def test_the_lookup_takes_only_this_repositorys_pull_request_merged_here_and_the_exact_key(self):
         script = step_run(self.wf, "- id: merged")
@@ -621,6 +649,52 @@ class Alarm(unittest.TestCase):
         for conclusion in ("failure", "timed_out", "startup_failure"):
             self.assertIn(f"github.event.workflow_run.conclusion == '{conclusion}'", src)
         self.assertNotIn("conclusion == 'cancelled'", src)
+
+
+class Runners(unittest.TestCase):
+    """A pull request's or a push's check runs on either runner (friction audit A15), so a pull request's verdicts step
+    must read and write the one history of verdict times both runners keep: a disagreement recorded on one runner
+    keeps the row from being passed over on the other (the review of #1248)."""
+
+    VERDICTS = "- name: Verdicts this pull request adds or changes (tools/equiv_audit.py)"
+
+    def test_a_pull_request_or_push_check_takes_either_runner(self):
+        lines = text("check-local.yml").splitlines()
+        at = next(i for i, ln in enumerate(lines) if ln.strip() == "check:")
+        runs_on = next(ln.strip() for ln in lines[at:] if ln.strip().startswith("runs-on:"))
+        self.assertEqual(runs_on, "runs-on: ${{ (github.event_name == 'schedule' || github.event_name == "
+                                  "'workflow_dispatch') && fromJSON('[\"self-hosted\", \"heavy\"]') || "
+                                  "fromJSON('[\"self-hosted\"]') }}")
+
+    def test_both_commands_of_the_verdicts_step_take_the_shared_times(self):
+        script = step_run(text("check-local.yml"), self.VERDICTS)
+        for command in ("tools/equiv_audit.py pr-rows ", "tools/equiv_audit.py run "):
+            line = next(ln for ln in script.splitlines() if command in ln)
+            self.assertTrue(line.rstrip().endswith("@times"), line)
+
+    def test_the_shared_times_reach_the_script_as_two_arguments_or_none(self):
+        # (as with @accept: a bare `if` yielding one string is unrolled, and splatting a string passes its characters)
+        script = step_run(text("check-local.yml"), self.VERDICTS)
+        line = next(ln.strip() for ln in script.splitlines() if ln.strip().startswith("$times = "))
+        self.assertIn("@(if ($env:DREAD_EQUIV_TIMES)", line)
+        ps = shutil.which("powershell.exe")
+        if ps is None:
+            self.skipTest("powershell.exe is not available")
+        with tempfile.TemporaryDirectory() as tmp:
+            # a native stub: a PowerShell function would bind a splatted string whole and hide the bug
+            stub = Path(tmp) / "stub.py"
+            stub.write_text("import sys\nfor a in sys.argv[1:]:\n    print('arg=' + a)\n", encoding="ascii")
+            ps1 = Path(tmp) / "times.ps1"
+            ps1.write_text(f"$py = '{sys.executable}'\n{line}\n& $py '{stub}' one @times\n", encoding="ascii")
+            shared = r"D:\other runner\build\equiv-times.csv"
+            for value, want in ((shared, ["arg=one", "arg=--times", "arg=" + shared]), ("", ["arg=one"])):
+                env = {k: v for k, v in os.environ.items() if k != "DREAD_EQUIV_TIMES"}
+                if value:
+                    env["DREAD_EQUIV_TIMES"] = value
+                done = subprocess.run([ps, "-NoProfile", "-NonInteractive", "-File", str(ps1)],
+                                      capture_output=True, text=True, env=env)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(done.stdout.splitlines(), want)
 
 
 if __name__ == "__main__":
