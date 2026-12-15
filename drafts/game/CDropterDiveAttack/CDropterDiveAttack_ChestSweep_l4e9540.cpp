@@ -200,11 +200,9 @@ bool fn_71004e9540(UnkDropterDive_l4e9540* self) {
         return false;
     UnkDiveHitOwner_l4e9540* hit_owner = query.hit.object.ptr->owner;
     u32 count = hit_owner->count;
-    if (count == 0)
-        return false;
-    void** first = hit_owner->bodies;
-    void** last = first + count;
-    if (std::find(first, last, body) == last)
-        return false;
-    return true;
+    void** last = hit_owner->bodies + count;
+    void** it = hit_owner->bodies;
+    while (it != last && *it != body)
+        ++it;
+    return it != last;
 }

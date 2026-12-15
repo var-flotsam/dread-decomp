@@ -58,6 +58,14 @@ struct UnkSegment_l0dc54c {
     UnkVec3_l0dc54c end;    // 0x1c
     f32 t;                  // 0x28
     f32 field_0x2c;
+
+    // Copies the segment word by word.
+    void CopyFrom(const UnkSegment_l0dc54c& other) {
+        const u32* from = reinterpret_cast<const u32*>(&other);
+        u32* to = reinterpret_cast<u32*>(this);
+        for (int i = 0; i < 12; ++i)
+            to[i] = from[i];
+    }
 };
 
 struct UnkCollision_l0dc54c : base::reflection::ReflectedObject {
@@ -123,7 +131,8 @@ void fn_71010dc54c(UnkMove_b152* movement, UnkSpanArg_b152* span) {
     if (!modeA && !modeB)
         return;
     auto* contacts = static_cast<const UnkContact_l0dc54c*>(span->data);
-    for (const UnkContact_l0dc54c* contact = contacts; contact != contacts + span->count; ++contact) {
+    const UnkContact_l0dc54c* contacts_end = contacts + span->count;
+    for (const UnkContact_l0dc54c* contact = contacts; contact != contacts_end; ++contact) {
         UnkContactLink_l0dc54c* link = contact->Link();
         if (!link)
             continue;
@@ -137,7 +146,7 @@ void fn_71010dc54c(UnkMove_b152* movement, UnkSpanArg_b152* span) {
             continue;
         UnkWeakTarget* frozen = fn_71006f4a30(actor);
         auto* life = static_cast<UnkFrozenLife_l0dc54c*>(fn_71007bb940(reinterpret_cast<UnkEntity_b0165*>(actor)));
-        if (!life || !frozen)
+        if (!frozen || !life)
             continue;
         if (life->state == 2)
             continue;
@@ -149,14 +158,13 @@ void fn_71010dc54c(UnkMove_b152* movement, UnkSpanArg_b152* span) {
         UnkFrozenRequest_l0dc54c request;
         // The contact seen from the other side.
         const UnkSegment_l0dc54c& from = contact->segment;
-        request.segment = from;
-        request.segment.start.x = from.end.x;
-        request.segment.start.y = from.end.y;
-        request.segment.start.z = from.end.z;
-        request.segment.end.x = from.start.x;
-        request.segment.end.y = from.start.y;
-        request.segment.end.z = from.start.z;
-        request.segment.t = 1.0f - from.t;
+        const UnkVec3_l0dc54c start = from.start;
+        const UnkVec3_l0dc54c finish = from.end;
+        const f32 t = from.t;
+        request.segment.CopyFrom(from);
+        request.segment.start = finish;
+        request.segment.end = start;
+        request.segment.t = 1.0f - t;
         request.link = contact->Link();
         request.shape = fn_7100976588(reinterpret_cast<UnkFlagged*>(self));
         AssignRef(&request.source, fn_7100d78378(self->owner));

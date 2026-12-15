@@ -76,47 +76,49 @@ static inline UnkListButton_l200094* AsButton(UnkGuiDisplayObject* item) {
 static inline bool InputBlocked() { return fn_710002fb70(&g_unk_717271e8f8->field_0xca8); }
 
 void fn_7101200094(UnkList_l200094* self) {
-    while (self->count != 0 && !InputBlocked()) {
+    UnkListButton_l200094* button;
+    for (;;) {
+        if (self->count == 0 || InputBlocked())
+            return;
         if (self->selected < 0)
             self->selected = 0;
-        UnkListButton_l200094* button = AsButton(self->LinkAt(self->selected)->item);
+        button = AsButton(self->LinkAt(self->selected)->item);
         if (button && Selectable(button))
             self->previous = self->selected;
-        if (self->selected - 1 < 0) {
-            if (button && button->label.data != &g_string_pool->empty) {
-                fn_71011bf744(reinterpret_cast<UnkGuiButtonIds*>(button), 0);
+        s32 prev = self->selected - 1;
+        if (prev >= 0) {
+            self->selected = prev;
+            if (Selectable(self->LinkAt(prev)->item)) {
+                self->Apply(true);
+                if (self->selected >= self->first)
+                    return;
+                fn_71011cdc30(self->LinkAt(self->last)->item, false);
+                self->first--;
+                self->last--;
+                fn_71012004ac(reinterpret_cast<UnkList_ovb0059*>(self));
                 return;
             }
-            self->selected = self->count - 1;
-            while (self->selected >= 0 && !Selectable(self->LinkAt(self->selected)->item))
-                self->selected--;
-            self->Apply(self->selected != self->previous);
-            if (self->selected > self->last) {
-                UnkListLink_l200094* link = self->FindLink(self->first);
-                for (s32 i = self->first; i <= self->last; ++i) {
-                    fn_71011cdc30(link->item, false);
-                    link = link->next;
-                }
-                self->last = self->selected;
-                s32 first = self->selected - self->visible + 1;
-                self->first = first < 0 ? 0 : first;
-            }
-            else {
-                return;
-            }
-            fn_71012004ac(reinterpret_cast<UnkList_ovb0059*>(self));
-            return;
+            continue;
         }
-        self->selected = self->selected - 1;
-        if (Selectable(self->LinkAt(self->selected)->item)) {
-            self->Apply(true);
-            if (self->selected >= self->first)
-                return;
-            fn_71011cdc30(self->LinkAt(self->last)->item, false);
-            self->first--;
-            self->last--;
-            fn_71012004ac(reinterpret_cast<UnkList_ovb0059*>(self));
-            return;
-        }
+        break;
     }
+    if (button && button->label.data != &g_string_pool->empty) {
+        fn_71011bf744(reinterpret_cast<UnkGuiButtonIds*>(button), 0);
+        return;
+    }
+    self->selected = self->count - 1;
+    while (self->selected >= 0 && !Selectable(self->LinkAt(self->selected)->item))
+        self->selected--;
+    self->Apply(self->selected != self->previous);
+    if (self->selected <= self->last)
+        return;
+    UnkListLink_l200094* link = self->FindLink(self->first);
+    for (s32 i = self->first; i <= self->last; ++i) {
+        fn_71011cdc30(link->item, false);
+        link = link->next;
+    }
+    self->last = self->selected;
+    s32 first = self->selected - self->visible + 1;
+    self->first = first < 0 ? 0 : first;
+    fn_71012004ac(reinterpret_cast<UnkList_ovb0059*>(self));
 }

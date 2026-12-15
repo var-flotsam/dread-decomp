@@ -60,6 +60,12 @@ struct UnkEnergyWavePlayer_l304c84 {
     UnkSamusGunComponent* gun;  // 0x2a8
 };
 
+// The wave's timer, which the layout header hides in padding.
+struct UnkEnergyWaveTimer_l304c84 {
+    u8 pad_0x0[0x3c8];
+    u32 field_0x3c8;
+};
+
 struct UnkWaveTunable_l304c84 {
     u8 pad_0x0[0x28];
     u32 field_0x28;
@@ -109,6 +115,7 @@ void fn_7100304c84(CAbilityEnergyWave* self, s32 reason) {
     if (UnkSamusGunComponent* gun = local->gun) {
         auto* typed = reinterpret_cast<UnkEnergyWaveGun*>(gun);
         gun = fn_710009d50c(typed->GetClass(), fn_7100857564()) ? gun : nullptr;  // CSamusGunComponent
+        auto* beam_gun = reinterpret_cast<UnkSamusGunComponent_b50*>(gun);
         fn_710085ab38(gun);
         self->gun_id = fn_7100840844(gun);
         lockon = MultiLockon();
@@ -117,15 +124,16 @@ void fn_7100304c84(CAbilityEnergyWave* self, s32 reason) {
 
         if (fn_7101142928(local->inventory, ItemId(g_unk_717275ac18)) > 0.0f &&
             fn_7101142928(local->inventory, ItemId(g_unk_717275ac58)) <= 0.0f) {
-            fn_710083f32c(gun, &GameManagerIdTable().field_0x1850, true, true, false);
-            fn_710083f32c(gun, &g_unk_71726af0d0, false, true, false);
+            fn_710083f32c(beam_gun, reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x0 + 0x1850),
+                          true, true, false);
+            fn_710083f32c(beam_gun, &g_unk_71726af0d0, false, true, false);
         } else if (fn_7101142928(local->inventory, ItemId(g_unk_717275ac58)) > 0.0f &&
                    reinterpret_cast<UnkGunItem_l304c84*>(
                        fn_710083e9d4(reinterpret_cast<UnkStruct_710083e9d4*>(gun),
                                      reinterpret_cast<const u64*>(&g_unk_71726af0d0), false))
                        ->vf_0x30()) {
-            fn_710083f32c(gun, &g_unk_71726af0d0, false, true, false);
+            fn_710083f32c(beam_gun, &g_unk_71726af0d0, false, true, false);
         }
     }
-    self->field_0x3c8 = g_unk_7172728150.field_0x28;
+    reinterpret_cast<UnkEnergyWaveTimer_l304c84*>(self)->field_0x3c8 = g_unk_7172728150.field_0x28;
 }

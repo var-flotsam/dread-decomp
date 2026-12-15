@@ -107,9 +107,10 @@ void fn_71005c14cc(UnkHydrogigaAI_l5c14cc* self) {
         mask2.id = base::global::timeline::AllLayers().bits;
         if (CAnimationComponent_SendActionToTrack(target, 0x455ffe40f48e5f6d, 0x2b145cf4efb3d2c6, &mode2, &g_action_blend_time_default,
                                                   &g_anim_time_ref_start, &mask2)) {
-            self->listener.owner = self;
+            WeakHandle* old = self->listener.handle;
             self->listener.callback = reinterpret_cast<void*>(&fn_71005c49b8);
-            if (WeakHandle* old = self->listener.handle) {
+            self->listener.owner = self;
+            if (old) {
                 if (old->target)
                     fn_710117b3f0(old->target, &self->listener);
             }

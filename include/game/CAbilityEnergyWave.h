@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkStrIdHandle;
 struct CAbilityComponent;
 struct CAbility;  // game/CAbilityLayout.h
 struct CAbilityComponent;  // game/CAbilityLayout.h
@@ -44,3 +45,4 @@ extern char g_unk_7101648d28[];
 // The timeline key that selecting the ability plays on its owner.
 extern const u64 g_unk_7101648d18;
 extern void* g_unk_7101a22898[];  // CAbilityEnergyWave's vtable
+void fn_7100301860(void* service, const UnkStrIdHandle& handle);

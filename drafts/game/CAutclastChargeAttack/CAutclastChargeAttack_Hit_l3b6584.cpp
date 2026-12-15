@@ -112,7 +112,7 @@ struct UnkHit_l3b6584 {
     UnkHitInfo_l3b6584 info;  // 0x18
     u32 field_0x48;
 
-    UnkHit_l3b6584() : field_0x48(0) { vtable = g_unk_7101a20ed8 + 2; }
+    UnkHit_l3b6584() : vtable(g_unk_7101a20ed8 + 2), field_0x48(0) {}
     ~UnkHit_l3b6584() { vtable = g_unk_7101a20ed8 + 2; }
 };
 static_assert(sizeof(UnkHit_l3b6584) == 0x50, "UnkHit_l3b6584 layout");

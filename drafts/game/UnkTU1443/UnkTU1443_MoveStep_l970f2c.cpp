@@ -4,6 +4,7 @@
 // placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "base/math/CVectorOps.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
@@ -13,6 +14,7 @@
 #include <float.h>
 
 using base::math::CVector3D;
+using base::math::Vector3;
 
 // The action request handed to the movement and to the animation player.
 struct UnkActionRequest_970f2c {
@@ -40,8 +42,8 @@ struct UnkMovement_970f2c {
     u32 state;  // 0x6f8
 
     // Casts from `from` to `to`; `hit` gets where it stopped. True when nothing was in the way.
-    bool Cast(const CVector3D* from, const CVector3D* to, CVector3D* hit) {
-        typedef bool (*Fn)(UnkMovement_970f2c*, const CVector3D*, const CVector3D*, CVector3D*);
+    bool Cast(const Vector3* from, const Vector3* to, Vector3* hit) {
+        typedef bool (*Fn)(UnkMovement_970f2c*, const Vector3*, const Vector3*, Vector3*);
         return reinterpret_cast<Fn>(vtable[0x390 / 8])(this, from, to, hit);
     }
 };
@@ -82,7 +84,7 @@ struct UnkMoveState_970f2c {
     u8 block_0x78[0x40];
     u8 block_0xb8[0x8];
 
-    CVector3D Translation() const { return CVector3D{transform[0][3], transform[1][3], transform[2][3]}; }
+    Vector3 Translation() const { return Vector3{transform[0][3], transform[1][3], transform[2][3]}; }
 };
 static_assert(__builtin_offsetof(UnkMoveState_970f2c, block_0xb8) == 0xb8, "UnkMoveState_970f2c layout");
 
@@ -94,7 +96,8 @@ void fn_71010c98ec(UnkMovement_970f2c* movement, u32* state, UnkActionRequest_97
 static constexpr u64 kEmptyKey = 0xf4061ff25a2163d6ull;
 
 // Whether two points are within `tolerance` of each other on every axis.
-inline bool IsNear(const CVector3D& a, const CVector3D& b, f32 tolerance) {
+template <class A, class B>
+inline bool IsNear(const A& a, const B& b, f32 tolerance) {
     return a.x + tolerance >= b.x && a.x - tolerance <= b.x && a.y + tolerance >= b.y &&
            a.y - tolerance <= b.y && a.z + tolerance >= b.z && a.z - tolerance <= b.z;
 }
@@ -119,10 +122,11 @@ void fn_7100970f2c(UnkMover_970f2c* self, UnkMoveState_970f2c* state, void* out)
         UnkMovement_970f2c* movement = self->movement;
         fn_71010c98ec(movement, &movement->state, &request);
         if (request.id != -1) {
-            CVector3D from = state->Translation();
-            CVector3D to = from;
-            to = state->velocity + to;
-            CVector3D hit = to;
+            Vector3 from;
+            from = state->Translation();
+            const CVector3D& v = state->velocity;
+            Vector3 to(v.x + from.x, v.y + from.y, v.z + from.z);
+            Vector3 hit(to.x, to.y, to.z);
             const CVector3D zero = {0.0f, 0.0f, 0.0f};
             if (!IsNear(state->velocity, zero, 0.1f) && !self->movement->Cast(&from, &to, &hit) &&
                 IsNear(from, hit, 0.1f)) {
@@ -150,7 +154,7 @@ void fn_7100970f2c(UnkMover_970f2c* self, UnkMoveState_970f2c* state, void* out)
     f32 length = base::math::Length(velocity);
     if (length > 0.0f && self->clamp_speed && self->max_speed < FLT_MAX && length > self->max_speed) {
         CVector3D clamped = velocity * self->max_speed * (1.0f / length);
-        state->motion = clamped;
         state->velocity = clamped;
+        state->motion = clamped;
     }
 }

@@ -135,8 +135,6 @@ static inline UnkGroundMovement_ovb0138* Movement_l9ed058(UnkJumpMovement_l9ed05
     return reinterpret_cast<UnkGroundMovement_ovb0138*>(self);
 }
 
-static void SetImpulse_l9ed058(UnkJumpMovement_l9ed058* self, UnkJumpParams_l9ed058* params, bool facing);
-
 bool fn_71009ed058(UnkJumpMovement_l9ed058* self, UnkJumpParams_l9ed058* params) {
     if (!fn_71009e9bb8(reinterpret_cast<UnkSamusMovement_l9e13b4*>(self)))
         return params->request.action != -1;
@@ -153,19 +151,13 @@ bool fn_71009ed058(UnkJumpMovement_l9ed058* self, UnkJumpParams_l9ed058* params)
             UnkJumpAim_l9ed058* aim = self->owner->aim;
             if (aim && aim->field_0x360 && !fn_710034f8dc(reinterpret_cast<UnkAimComponent_34f8dc*>(aim)))
                 aiming = !fn_71010d1598(Ground_l9ed058(self));
-            bool chosen = false;
-            if (!(self->field_0x7c <= 0.0f && !facing)) {
-                UnkJumpLink_l9ed058* link = self->owner->link;
-                if (!IsSpinJumping_l9ed058(self->owner->animation) && !self->field_0x7e4 && !aiming &&
-                    !(link->field_0x134 == 2 && link->field_0x194)) {
-                    const UnkJumpIds_l9ed058& ids =
-                        reinterpret_cast<const UnkJumpIds_l9ed058&>(GameManagerIdTable());
-                    params->request.action = IdKey_l9ed058(ids.field_0x21a0);
-                    params->request.insertFlags.bits |= 8;
-                    chosen = true;
-                }
-            }
-            if (!chosen && !IsSpinJumping_l9ed058(self->owner->animation)) {
+            UnkJumpLink_l9ed058* link = self->owner->link;
+            if (!(!(self->field_0x7c > 0.0f) && !facing) && !IsSpinJumping_l9ed058(self->owner->animation) &&
+                !self->field_0x7e4 && !aiming && !(link->field_0x134 == 2 && link->field_0x194)) {
+                const UnkJumpIds_l9ed058& ids = reinterpret_cast<const UnkJumpIds_l9ed058&>(GameManagerIdTable());
+                params->request.action = IdKey_l9ed058(ids.field_0x21a0);
+                params->request.insertFlags.bits |= 8;
+            } else if (!IsSpinJumping_l9ed058(self->owner->animation)) {
                 if (aiming)
                     params->request.action = 0x3bd70b0741e799c2;
                 else
@@ -173,50 +165,49 @@ bool fn_71009ed058(UnkJumpMovement_l9ed058* self, UnkJumpParams_l9ed058* params)
             }
         }
     }
-    if (params->request.action != -1)
-        SetImpulse_l9ed058(self, params, facing);
-    return params->request.action != -1;
-}
-
-// Fills in the jump's impulse from the input, the facing and the impulse track.
-static void SetImpulse_l9ed058(UnkJumpMovement_l9ed058* self, UnkJumpParams_l9ed058* params, bool facing) {
-    UnkWordFloat direction = self->direction;
-    if (fn_71010d1598(Ground_l9ed058(self)) || fn_71010d15ac(Movement_l9ed058(self))) {
-        UnkJumpState_l9ed058* state = self->state;
-        if (state && state->field_0x10 == 3) {
-            direction = Sign_l9ed058(fn_71010d1598(Ground_l9ed058(self)) ? self->field_0x154 : self->field_0x1a4);
-        } else if (facing) {
-            direction = Sign_l9ed058(fn_710002614c(&self->owner->transform).m[2]);
+    if (params->request.action != -1) {
+        UnkWordFloat direction = self->direction;
+        if (fn_71010d1598(Ground_l9ed058(self)) || fn_71010d15ac(Movement_l9ed058(self))) {
+            UnkJumpState_l9ed058* state = self->state;
+            if (state && state->field_0x10 == 3) {
+                const f32* axis =
+                    fn_71010d1598(Ground_l9ed058(self)) ? &self->field_0x154 : &self->field_0x1a4;
+                direction = Sign_l9ed058(*axis);
+            } else if (facing) {
+                direction = Sign_l9ed058(fn_710002614c(&self->owner->transform).m[2]);
+            }
+        } else {
+            bool facing_now = fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
+            if (direction.value == 0.0f && facing_now)
+                direction = Sign_l9ed058(fn_710002614c(&self->owner->transform).m[2]);
         }
-    } else {
-        bool facing_now = fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
-        if (direction.value == 0.0f && facing_now)
-            direction = Sign_l9ed058(fn_710002614c(&self->owner->transform).m[2]);
-    }
 
-    UnkTrackQuery impulse = {fn_7100c5c6a8(), nullptr, -1.0f};
-    f32 scale_x = 1.0f;
-    f32 scale_y = 1.0f;
-    bool override_x = false;
-    bool override_y = false;
-    UnkAnimationComponent* animation = self->owner->animation;
-    if (animation && (fn_710117b08c(animation, &impulse), impulse.result)) {
-        const UnkImpulseTrack_l9ed058* track = reinterpret_cast<const UnkImpulseTrack_l9ed058*>(impulse.result);
-        override_x = track->override_x;
-        scale_x = track->scale_x;
-        scale_y = track->scale_y;
-        override_y = track->override_y;
-    }
+        UnkTrackQuery impulse = {fn_7100c5c6a8(), nullptr, -1.0f};
+        f32 scale_x = 1.0f;
+        f32 scale_y = 1.0f;
+        bool override_x = false;
+        bool override_y = false;
+        UnkAnimationComponent* impulse_animation = self->owner->animation;
+        if (impulse_animation && (fn_710117b08c(impulse_animation, &impulse), impulse.result)) {
+            const UnkImpulseTrack_l9ed058* track =
+                reinterpret_cast<const UnkImpulseTrack_l9ed058*>(impulse.result);
+            override_x = track->override_x;
+            scale_x = track->scale_x;
+            scale_y = track->scale_y;
+            override_y = track->override_y;
+        }
 
-    UnkWordFloat value = self->field_0x1e0;
-    UnkSamusInputSample input = {};
-    bool stop = !fn_71010d1598(Ground_l9ed058(self)) && !fn_71010d15ac(Movement_l9ed058(self)) && !facing;
-    fn_71009ecf34(reinterpret_cast<UnkSamusInputMovement*>(self), &input, stop);
-    f32 x = override_x ? self->field_0x1d8 : scale_x * (input.x * direction.value);
-    f32 y = override_y ? self->field_0x1dc : scale_y * input.y.value;
-    params->field_0x38 = 1;
-    params->impulse_x = x;
-    params->impulse_y = y;
-    params->field_0x44 = value;
-    params->request.insertFlags.bits |= 1;
+        UnkWordFloat value = self->field_0x1e0;
+        UnkSamusInputSample input = {};
+        bool stop = !fn_71010d1598(Ground_l9ed058(self)) && !fn_71010d15ac(Movement_l9ed058(self)) && !facing;
+        fn_71009ecf34(reinterpret_cast<UnkSamusInputMovement*>(self), &input, stop);
+        f32 x = override_x ? self->field_0x1d8 : scale_x * (input.x * direction.value);
+        f32 y = override_y ? self->field_0x1dc : scale_y * input.y.value;
+        params->field_0x38 = 1;
+        params->impulse_x = x;
+        params->impulse_y = y;
+        params->field_0x44 = value;
+        params->request.insertFlags.bits |= 1;
+    }
+    return params->request.action != -1;
 }

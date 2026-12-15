@@ -2,6 +2,7 @@
 // (fn_7100ae986c) and, unless the id is empty, passes the handle to three services of the
 // global registry (fn_71011437bc, fn_7100301860, fn_7100b30454).
 #include "base/global/CStrId.h"
+#include "game/CAbilityEnergyWave.h"
 #include "game/CInventoryComponent.h"
 #include "game/GUI/CIngameMenu.h"
 #include "game/UnkGameManager.h"
@@ -9,8 +10,6 @@
 #include "game/UnkTU2553.h"
 
 using base::global::CStrId;
-
-void fn_7100301860(void* service, const UnkStrIdHandle& handle);
 
 struct UnkSubject_3afca0 {
     u8 pad_0x0[0x518];

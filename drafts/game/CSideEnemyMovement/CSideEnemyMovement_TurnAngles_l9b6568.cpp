@@ -51,7 +51,10 @@ base::math::Vector3 fn_71009b6568(UnkSideEnemyMovement_l9b6568* self, f32 dt, co
     const base::math::Matrix44* ownerMatrix = reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38);
     base::math::Vector3 fwd = self->dir * Sign(Dot(Column(fn_710002614c(ownerMatrix), 2), self->dir));
     base::math::Vector3 up = Column(rot, 1);
-    base::math::Vector3 side = Cross(up, fwd);
+    base::math::Vector3 side;
+    side.x = up.y * fwd.z - fwd.y * up.z;
+    side.y = fwd.x * up.z - up.x * fwd.z;
+    side.z = up.x * fwd.y - up.y * fwd.x;
 
     base::math::Vector3 facing = Column(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)), 2);
     f32 angle = AngleBetween(facing, fwd);
@@ -65,7 +68,11 @@ base::math::Vector3 fn_71009b6568(UnkSideEnemyMovement_l9b6568* self, f32 dt, co
     } else {
         up = Cross(fwd, side);
         if (fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)) && up.y < -0.01f)
-            up = -up;
+        {
+            up.y = -up.y;
+            up.z = -up.z;
+            up.x = -up.x;
+        }
         up.z = 0.0f;
         f32 inv = InvLengthEps(up);
         up.x *= inv;

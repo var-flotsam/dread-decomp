@@ -73,7 +73,7 @@ bool fn_7100010274(CRntFile* file, UnkTypedRef* value) {
                                       base::reflection::attr::sBinaryDeserialize());
     bool ok = false;
     if (cls && attr.type) {
-        CStrId name(base::global::StrIdInline{}, nullptr, false);
+        CStrId name;
         if (Holds<base::reflection::ValueType<CStrId>>(attr)) {
             name = *base::reflection::refl_ArgValue<CStrId>(&attr);
             auto* func = static_cast<UnkReflFunction_l010274*>(

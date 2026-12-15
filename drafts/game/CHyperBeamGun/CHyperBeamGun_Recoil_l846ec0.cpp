@@ -33,16 +33,6 @@ struct UnkHyperBeamGun_l846ec0 {
 };
 static_assert(__builtin_offsetof(UnkHyperBeamGun_l846ec0, recoil_id) == 0x1918, "layout");
 
-struct UnkRecoilDesc_l846ec0 {
-    u64 words[2];
-};
-
-struct UnkRecoilBlend_l846ec0 {
-    u64 kind;
-    u32 value;
-};
-
-// A local blend descriptor: a null pointer and a float.
 struct UnkRecoilParams_l846ec0 {
     void* ptr;
     f32 value;
@@ -57,7 +47,6 @@ struct UnkRecoilRequest_l846ec0 {
     u32 mask;         // 0x28
 };
 
-// The fire-action track that fills the request in.
 struct UnkRecoilTrack_l846ec0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -65,26 +54,23 @@ struct UnkRecoilTrack_l846ec0 {
     virtual void vf_0x18(UnkRecoilRequest_l846ec0* request);
 };
 
-static constexpr u64 kEmptyKey_l846ec0 = 0xf4061ff25a2163d6ull;
-
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
-    // The recoil request's mode and mask live through the whole function (they get slots of their own).
+    const u64 track = 0xf4061ff25a2163d6ull;
     base::reflection::UnkReflTypeIdArg recoil_mode;
     base::reflection::UnkReflTypeIdArg recoil_mask;
     UnkAnimationComponent* animation = self->owner->animation;
     if (animation) {
         if (self->recoil_id != -1) {
             if (fn_710117ae38(animation, self->recoil_id, false) && fn_710117b348(animation, CCharClassHyperBeamRecoilTrack::refl_GetClass())) {
-                if (fn_7101177f58(animation, kEmptyKey_l846ec0) > 3.0f) {
+                if (fn_7101177f58(animation, track) > 3.0f) {
                     s64 id = self->recoil_id;
                     recoil_mode.id = 2;
                     UnkRecoilParams_l846ec0 params;
                     params.ptr = nullptr;
                     params.value = 1.0f;
                     recoil_mask.id = base::global::timeline::AllLayers().bits;
-                    CAnimationComponent_SendActionToTrack(animation, id, kEmptyKey_l846ec0, &recoil_mode, &g_action_blend_time_default, &params,
-                                  &recoil_mask);
+                    CAnimationComponent_SendActionToTrack(animation, id, track, &recoil_mode, &g_action_blend_time_default, &params,
+                                                          &recoil_mask);
                 }
             } else {
                 self->recoil_id = -1;
@@ -95,21 +81,15 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
             fn_710117b08c(animation, &query);
             if (static_cast<UnkTrackRecord*>(query.result)->sAction.data != &g_string_pool->empty) {
                 UnkRecoilRequest_l846ec0 request;
-                const UnkRecoilDesc_l846ec0* desc = reinterpret_cast<const UnkRecoilDesc_l846ec0*>(&g_action_blend_time_default);
-                u64 desc0 = desc->words[0];
-                u64 desc1 = desc->words[1];
-                const UnkRecoilBlend_l846ec0* blend_desc =
-                    reinterpret_cast<const UnkRecoilBlend_l846ec0*>(&g_anim_time_ref_start);
-                u64 kind = blend_desc->kind;
-                u32 value = blend_desc->value;
-                u32 all = base::global::timeline::AllLayers().bits;
                 request.id = -1;
-                request.desc[0] = desc0;
-                request.desc[1] = desc1;
-                request.blend_kind = kind;
-                request.blend_value = value;
+                const u64* desc = reinterpret_cast<const u64*>(&g_action_blend_time_default);
+                const u64* blend = reinterpret_cast<const u64*>(&g_anim_time_ref_start);
+                request.desc[0] = desc[0];
+                request.desc[1] = desc[1];
+                request.blend_kind = blend[0];
+                request.blend_value = reinterpret_cast<const u32*>(&g_anim_time_ref_start)[2];
                 request.flags = 0;
-                request.mask = all;
+                request.mask = base::global::timeline::AllLayers().bits;
                 reinterpret_cast<UnkRecoilTrack_l846ec0*>(query.result)->vf_0x18(&request);
 
                 base::reflection::UnkReflTypeIdArg mode;
@@ -119,7 +99,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
                 params.value = 2.0f;
                 base::reflection::UnkReflTypeIdArg mask;
                 mask.id = base::global::timeline::AllLayers().bits;
-                CAnimationComponent_SendActionToTrack(animation, request.id, kEmptyKey_l846ec0, &mode, &g_action_blend_time_default, &params, &mask);
+                CAnimationComponent_SendActionToTrack(animation, request.id, track, &mode, &g_action_blend_time_default, &params, &mask);
                 self->recoil_id = request.id;
             }
         }
