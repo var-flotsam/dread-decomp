@@ -18,8 +18,9 @@ classes of different shapes and a class's `refl_AddFields` can register function
                          its functions sit in a namespace and its fields at bare offsets.
   reflection-functions   the class is declared, and the function's own text registers a reflected function or a
                          property (DREAD_REFLECTED_FUNCTION..., DREAD_REFLECTED_...PROPERTY, AddReflectedFunction).
-  reflection-open        a placeholder is in reach of the function's own text: in the text itself, in what
-                         it names, or in what that brings in turn, to any depth (below).
+  reflection-open        a placeholder is in reach of the function's own text: in the text itself, or one step
+                         from it, in its own class's declaration (bases included) and what else the text names
+                         (below).
   reflection-untyped-pointee
                          a class in the function's class reach has a member whose pointee's class is not known
                          yet and not recorded: a row of data/class_members.csv whose note starts "Pointee's class
@@ -43,10 +44,15 @@ A function's own text is its definition (`... T::refl_<Role>(...) { ... }`); for
 macro makes (T::refl_GetClass and the descriptor constructor) it is the macro's line and the class's
 `struct T::refl_Description { ... };`. A function whose definition is not found is judged on its file.
 
-In reach, so that the rule agrees with a strict reader (the read of 2026-11-30 in data/family_reads.csv, which
-failed on what the rule then did not follow): each identifier of the text is looked up in the source and the
-headers it includes (under include/ and beside the source, followed through their own includes). A macro's
-definition is text of the same step. What a name brings, one step on, and what that brings, to any depth:
+In reach, so that the rule agrees with the reader (.claude/agents/family-reader.md): each identifier of the text is
+looked up in the source and the headers it includes (under include/ and beside the source, followed through their
+own includes). A macro's definition is text of the same step. The rule looks one step from the function's own text
+(DEPTH; the owner, 2026-12-15, the friction audit's 2.14: a generated function is judged by its own text and its own
+class's declaration, one level deep, base classes included): what the text names is in reach, a type with its whole
+block and its bases all the way up, but what that brings in turn (the type of a member held by value, the types a
+declaration names, what a body it brings names) is not. Until 2026-12-15 the rule followed every step (DEPTH None,
+which --census and --why still show). What a name brings, one step on (and, for --census, what that brings, to any
+depth):
   - a declaration: the statement that declares a function, member, variable or alias of that name (with its
     `asm(...)` label), and the types it names (a return or parameter type, a variable's type);
   - a function a header defines (in its class's block or out of it, inline or a template): its head and body,
@@ -97,6 +103,11 @@ for every file up front, so no tie depends on which function is classified first
 lists it, the census counts the functions whose reach takes in one, and --sample marks them, so the reader expects the neutral name
 and its comment. The same name on another class stays a placeholder.
 
+A sub-family's sampled read (tools/family_read.py) is keyed on the sub-family's text and membership (family_keys:
+each function's address, name, file and own text, as own_text_hash hashes it; owner, 2026-12-15, the friction
+audit's 2.8): the read stands until one of them changes. classes() gives what the key is made of, for every function
+of src/reflection/; classes_memo() is the same, memoised by tools/progress.py's memoised() on every input it reads.
+
 Usage: python tools/refl_families.py [--version 2.1.0]                      # the sub-families: functions, bytes
        python tools/refl_families.py --census                               # placeholders in reach, by how far
        python tools/refl_families.py --why <file.cpp> <function name>       # one function's sub-family and why
@@ -106,6 +117,7 @@ Usage: python tools/refl_families.py [--version 2.1.0]                      # th
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -130,7 +142,7 @@ SUBFAMILIES = {
     "reflection-undeclared": "class not declared to its source (namespace form, fields at bare offsets)",
     "reflection-other": "not a described class's function (type getters and descriptors, names by address)",
 }
-DEPTH = None   # the rule follows every step (reach)
+DEPTH = 1   # the rule looks one step from the function's own text (reach; owner, 2026-12-15, the audit's 2.14)
 
 # A placeholder name in any case (`UNK_X`, `Unk_x`, `FN_<addr>`), beside progress.PLACEHOLDER's own spellings.
 _ANY_CASE = (r"(?i:\b(?:g_)?unk(?:_\w*)?\b|\bfn_[0-9a-f]{6,}\b|\bfield_(?:0x)?[0-9a-f]+\b"
@@ -614,7 +626,8 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
     """The placeholders in reach of a function's own text (`text`, stripped; `raw`, the same span unstripped,
     for the type names DREAD_REFLECTED_FIELD_OF gives as strings): [(step, token, the name that led to it)],
     nearest first, then by token and name (a total order, so "the first" is a function of the tree), step 0 being
-    the text itself. `depth` bounds the steps (None, the rule: no bound; the census also tries 0, 1 and 2). `first` stops after the first step that finds one, which is enough to decide.
+    the text itself. `depth` bounds the steps (DEPTH, the rule: 1; None: no bound; the census tries 0, 1, 2 and
+    None). `first` stops after the first step that finds one, which is enough to decide.
     `documented` receives the documented unknowns met on the way, as (step, `Class::member`, name), in the
     steps looked at (with `first`, up to the step that decides). `cls` is the class whose function the text is
     (its last name), where a bare name of the text is looked up first. A name reached by a lookup the text does
@@ -968,11 +981,95 @@ def classified(version: str, depth: int = DEPTH):
         yield src, a, name, fam, why, sorted({d for _, d, _ in documented})
 
 
+_COMMENT_LINE = re.compile(r"\s*(//|/\*|\*)")
+_ENDS_BLOCK = re.compile(r"\*/\s*(//.*)?$")   # a line that closes a block comment, a `//` comment after it or not
+TEXT_FORMAT = "own-text 1"   # hashed first: a change of what own_text_hash covers is a new format, not a silent one
+KEY_FORMAT = "family-key 1"   # the same for family_keys
+
+
+def _with_comments(text: str, start: int) -> int:
+    """`start` moved back over the comment lines right above it, none blank between: `//` lines, and `/* */` blocks
+    whole (from the line their `/*` is on)."""
+    line_start = text.rfind("\n", 0, start) + 1
+    while line_start > 0:
+        prev = text.rfind("\n", 0, line_start - 1) + 1
+        line = text[prev:line_start - 1]
+        if _ENDS_BLOCK.search(line):
+            opened = text.rfind("/*", 0, prev + line.rindex("*/"))
+            if opened == -1:
+                break
+            line_start = text.rfind("\n", 0, opened) + 1
+            continue
+        if not line.strip() or not _COMMENT_LINE.match(line):
+            break
+        line_start = prev
+    return min(line_start, start)
+
+
+def own_text_hash(raw: str, name: str, src: Path, headers: Headers) -> str:
+    """The SHA-256 (hex) of the function `name`'s own text in the generated source `src` (whose text is `raw`), as a
+    reader reads it: each piece own_text finds (its definition; for refl_GetClass and the descriptor constructor the
+    class macro's line and the `refl_Description` block), unstripped, with the comment lines right above it; the
+    whole file when its class macro or definition is not found. Line ends are `\\n`. The headers are not hashed: a
+    change there counts for a read only through the sub-family it puts the function in (family_keys)."""
+    text, code, macros = headers.source(src, raw)
+    who = class_of(name)
+    macro = next((m for m in macros if who and m.group(2) == who[0]), None)
+    spans = None
+    if macro is not None:
+        line_end = code.find("\n", macro.start())
+        spans = own_text(code, who[0], who[1], (macro.start(), len(code) if line_end == -1 else line_end))
+    pieces = [text[_with_comments(text, a):b] for a, b in spans] if spans else [text]
+    h = hashlib.sha256()
+    for piece in [TEXT_FORMAT, *pieces]:
+        h.update(piece.encode("utf-8") + b"\0")
+    return h.hexdigest()
+
+
+def classes(version: str, depth: int | None = DEPTH) -> list[tuple[str, int, str, str, str]]:
+    """(source relative to the repository, address, name, sub-family, own_text_hash) of each function of functions(),
+    sorted by address: what a sub-family's key (family_keys) and its sample (tools/family_read.py) are made of."""
+    headers, texts, out = Headers(progress.ROOT), {}, []
+    for src, a, name in functions(version):
+        if src not in texts:
+            texts[src] = src.read_text(encoding="utf-8", errors="replace") if src.is_file() else ""
+        fam = classify(texts[src], name, src, headers, depth, first=True)[0]
+        out.append((src.relative_to(progress.ROOT).as_posix(), a, name, fam,
+                    own_text_hash(texts[src], name, src, headers)))
+    return out
+
+
+def classes_memo(version: str) -> list[tuple[str, int, str, str, str]]:
+    """classes(version), memoised on every input it reads (tools/progress.py's memoised: the tree's files and
+    check.py's cache), so a second run on an unchanged tree reads it back."""
+    got = progress.memoised(version, "refl-classes", lambda: [list(c) for c in classes(version)])
+    return [tuple(c) for c in got]
+
+
+def family_keys(rows: list[tuple[str, int, str, str, str]]) -> dict[str, str]:
+    """{sub-family: its key}: the SHA-256 (hex) of the sub-family's functions (classes()' rows), each its address,
+    name, source and own text hash, in address order. A sampled read of a sub-family stands while its key is the
+    same (owner, 2026-12-15, the friction audit's 2.8: until the family's generated text or its membership changes):
+    a function's own text changing, a function joining or leaving (by a generator, or by a header or data change
+    that moves it to another sub-family), renamed or moved to another file each change it; nothing else does."""
+    members: dict[str, list[tuple[int, str, str, str]]] = {}
+    for rel, a, name, fam, digest in rows:
+        members.setdefault(fam, []).append((a, name, rel, digest))
+    out = {}
+    for fam, found in sorted(members.items()):
+        h = hashlib.sha256(f"{KEY_FORMAT}\0{fam}\0".encode("utf-8"))
+        for a, name, rel, digest in sorted(found):
+            h.update(f"{a:#x}\t{name}\t{rel}\t{digest}\n".encode("utf-8"))
+        out[fam] = h.hexdigest()
+    return out
+
+
 # Printed by --sample: a seed given by hand reproduces a sample, it does not make one that counts (owner,
 # 2026-12-09: each read's seed is drawn once, by tools/family_read.py draw).
 HAND_SEED_WARNING = ("warning: --seed {seed} is a seed given by hand; this sample is not a recorded read. A read of "
                      "{family} that counts is drawn by `python tools/family_read.py draw {family}`, which derives its "
-                     "seed and records it once in data/family_reads.csv")
+                     "seed from the sub-family's key (its text and membership) and records it with the read in "
+                     "data/family_reads.csv")
 
 
 def main() -> int:
@@ -1038,9 +1135,10 @@ def main() -> int:
         print(f"\nOf the {len(mine):,} functions ({size:,} bytes) of a declared class that register nothing, those "
               "with a placeholder (each counted once, under its first: the nearest step, then the token's name, then the "
               "name that led to it; the list sums to its total, the top ten shown):")
-        labels = {0: "in their own text", 1: "or in a declaration it names (or its body, or a type it names)",
+        labels = {0: "in their own text", 1: "or in a declaration it names (or its body, or a type it names, its bases "
+                                                 "included; the rule: these are reflection-open)",
                   2: "or one step further (a type such a declaration names, a member of a type named)",
-                  None: "or anywhere in reach (the rule: these are reflection-open)"}
+                  None: "or anywhere in reach (the rule until 2026-12-15)"}
         for depth in (0, 1, 2, None):
             n = b = 0
             tokens: dict[tuple[str, str], list[int]] = {}
@@ -1061,7 +1159,7 @@ def main() -> int:
               "functions it is first for:")
         where: dict[str, list] = {}
         for src, a, name, *_ in mine:
-            fam, why = classify(texts[src], name, src, headers, None, first=True)
+            fam, why = classify(texts[src], name, src, headers, DEPTH, first=True)
             if fam == "reflection-open":
                 w = where.setdefault(why[0][2].split(" : ")[-1] or "its own text", [0, 0, set()])
                 w[0] += 1

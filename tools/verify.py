@@ -239,7 +239,7 @@ def run_steps(args: argparse.Namespace) -> int:
                       f"{short(lines[-1] if lines else '(no output)')}")
                 nexts.append(f"run `python tools/check.py --version {v} --update` alone and read the end of its output")
 
-    rc, lines, _ = run("tools/progress.py")
+    rc, lines, _ = run("tools/progress.py", "--status", "--no-headline")
     m = next((m for m in map(PROGRESS_LINE.match, lines) if m), None)
     if rc == 0 and m:
         print(f"PASS progress: {m.group(2)}% of game code matching (O {m.group(1)} in data/functions/)")

@@ -135,9 +135,8 @@ def now_row(version: str) -> dict:
         progress.TESTED = progress.tested_addresses()
         progress.FUNCTIONAL = progress.functional_addresses()
         counted = [x for x in rows if x["status"] != "L"]
-        qa = progress.quality_by_address(version, counted)
-        h = progress.headline(progress.quality_report(version, counted, qa=qa),
-                              progress.names_report(version, counted, qa))
+        _, quality, names = progress.quality_names(version, counted)   # memoised: a second run on this tree is quick
+        h = progress.headline(quality, names)
         r.update(finished_pct=100 * h["bytes"] / r["total_bytes"],
                  finished_functions=h["functions"], finished_as_of="computed now")
     else:

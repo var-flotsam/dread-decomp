@@ -269,12 +269,14 @@ NAMES = {
     "CGood::refl_Copy": "reflection-declared",         # a member whose type's block is clean (CVec)
     "CGood::refl_Hash": "reflection-declared",         # calls a function of its own source (not followed)
     "CPointing::refl_Hash": "reflection-declared",     # members that point to (or refer to) a type with unk_
-    "CGood::refl_AddAttributes": "reflection-open",    # TypeAttributes returns Attributes, whose bytes are unk_0x0
-    "CBlobby::refl_Hash": "reflection-open",           # a member's type has an asm label, though the text never
-    "CBlobby::refl_AddFields": "reflection-open",      # touches the member; and a text that names it
-    "CDeep::refl_Hash": "reflection-open",             # member types, transitively, through its base
-    "CBuilt::refl_Hash": "reflection-open",            # its base's constructor names a global under an asm label
-    "CGood::refl_Name": "reflection-open",             # a temporary's inline destructor names one
+    # Two steps or more from the text: out of reach since 2026-12-15 (DEPTH 1; the friction audit's 2.14), so
+    # declared. test_why shows each one's placeholder at the full reach.
+    "CGood::refl_AddAttributes": "reflection-declared",   # TypeAttributes returns Attributes, whose bytes are unk_0x0
+    "CBlobby::refl_Hash": "reflection-declared",       # a member's type has an asm label, though the text never
+    "CBlobby::refl_AddFields": "reflection-declared",  # touches the member; and a text that names it
+    "CDeep::refl_Hash": "reflection-declared",         # member types, transitively, through its base
+    "CBuilt::refl_Hash": "reflection-declared",        # its base's constructor names a global under an asm label
+    "CGood::refl_Name": "reflection-declared",         # a temporary's inline destructor names one
     "CGood::refl_Key": "reflection-open",              # an inline getter returns a global named by address
     "CGood::refl_Mode": "reflection-open",             # the type object the name stands for is by address
     "CGood::refl_Raw": "reflection-open",              # an offset cast in its own text
@@ -318,7 +320,14 @@ class Classify(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             src = tree(Path(d))
             headers = rf.Headers(Path(d))
-            why = lambda n, depth=rf.DEPTH: rf.classify(SOURCE, n, src, headers, depth)  # noqa: E731
+            # at the full reach (DEPTH None, the rule until 2026-12-15), to show each placeholder's step
+            why = lambda n, depth=None: rf.classify(SOURCE, n, src, headers, depth)  # noqa: E731
+            self.assertEqual(rf.DEPTH, 1)   # the rule: one step from the text (owner, 2026-12-15, the audit's 2.14)
+            for n in ("CGood::refl_AddAttributes", "CBlobby::refl_Hash", "CDeep::refl_Hash", "CGood::refl_Name"):
+                self.assertEqual(why(n, rf.DEPTH), ("reflection-declared", []), n)
+                self.assertEqual(why(n)[0], "reflection-open", n)
+            for n in ("CGood::refl_Key", "CPadded::refl_Hash", "CChild::refl_Hash", "CGood::refl_GetClass"):
+                self.assertEqual(why(n, rf.DEPTH)[0], "reflection-open", n)   # one step: its class, bases, names
             self.assertEqual(why("CGood::refl_Equals"), ("reflection-declared", []))
             self.assertEqual(why("CGood::refl_AddAttributes")[1], [(2, "unk_0x0", "Attributes")])
             self.assertEqual(why("CGood::refl_Hash"), ("reflection-declared", []))
@@ -347,7 +356,7 @@ class Classify(unittest.TestCase):
             self.assertEqual(why("CBlobby::refl_Hash", 1)[0], "reflection-declared")
             self.assertEqual(why("CDeep::refl_Hash", 2)[0], "reflection-declared")
             # the first placeholder is enough to decide, and is one of the nearest
-            self.assertEqual(rf.classify(SOURCE, "CDeep::refl_Hash", src, headers, first=True)[1],
+            self.assertEqual(rf.classify(SOURCE, "CDeep::refl_Hash", src, headers, None, first=True)[1],
                              [(3, "unk_0x0", "Entry")])
             self.assertEqual(why("CPadded::refl_Hash", 0)[0], "reflection-declared")
             self.assertEqual(why("CGood::refl_Raw", 0)[0], "reflection-open")
@@ -462,7 +471,12 @@ class Declarations(unittest.TestCase):
                     "void CNamed::refl_A() { CNamed c; }\nvoid CClean::refl_A() { CClean c; }\n")
             src.write_text(text, encoding="utf-8")
             headers = rf.Headers(root)
-            fam = {n: rf.classify(text, f"void {n}::refl_A()", src, headers) for n in ("CHolder", "CNamed", "CClean")}
+            # at the full reach (--why and --census still follow it): the forms are in the members' types, a step
+            # beyond the rule's (DEPTH 1), which keeps the three declared
+            fam = {n: rf.classify(text, f"void {n}::refl_A()", src, headers, None)
+                   for n in ("CHolder", "CNamed", "CClean")}
+            rule = {n: rf.classify(text, f"void {n}::refl_A()", src, headers)[0] for n in ("CHolder", "CNamed", "CClean")}
+        self.assertEqual(set(rule.values()), {"reflection-declared"})
         self.assertEqual(fam["CHolder"][0], "reflection-open")
         self.assertIn("UNK_GROW_ATTR", [t for _, t, _ in fam["CHolder"][1]])
         self.assertEqual(fam["CNamed"][0], "reflection-open")
@@ -495,16 +509,19 @@ class Declarations(unittest.TestCase):
                     "void CTypedef::refl_A() {}\nvoid CPlain::refl_A() {}\n")
             src.write_text(text, encoding="utf-8")
             headers = rf.Headers(root)
-            fam = {n: rf.classify(text, f"void {n}::refl_A()", src, headers) for n in ("CUsing", "CTypedef", "CPlain")}
+            # at the full reach: the alias is in a member's type, a step beyond the rule's (DEPTH 1)
+            fam = {n: rf.classify(text, f"void {n}::refl_A()", src, headers, None)
+                   for n in ("CUsing", "CTypedef", "CPlain")}
         self.assertEqual(fam["CUsing"][0], "reflection-open")
         self.assertIn("UnkSource", [t for _, t, _ in fam["CUsing"][1]])
         self.assertEqual(fam["CTypedef"][0], "reflection-open")
         self.assertEqual(fam["CPlain"], ("reflection-declared", []))
 
 
-def classified_in(headers: dict[str, str], bodies: dict[str, str]) -> dict[str, tuple[str, list]]:
+def classified_in(headers: dict[str, str], bodies: dict[str, str], depth=None) -> dict[str, tuple[str, list]]:
     """Each class of `bodies` (class name -> the body of its refl_A) classified, in a made-up tree: the headers, and
-    a source that includes them all and defines each refl_A, with each class declared by a header of its own."""
+    a source that includes them all and defines each refl_A, with each class declared by a header of its own. At the
+    full reach by default (`depth` None, which --why and --census follow): the lookups are what is tested."""
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         (root / "src" / "reflection").mkdir(parents=True)
@@ -517,7 +534,7 @@ def classified_in(headers: dict[str, str], bodies: dict[str, str]) -> dict[str, 
         text += "".join(f"void {c}::refl_A(base::reflection::CClass* cls) {{\n{b}\n}}\n" for c, b in bodies.items())
         src.write_text(text, encoding="utf-8")
         h = rf.Headers(root)
-        return {c: rf.classify(text, f"void {c}::refl_A(base::reflection::CClass*)", src, h) for c in bodies}
+        return {c: rf.classify(text, f"void {c}::refl_A(base::reflection::CClass*)", src, h, depth) for c in bodies}
 
 
 class Lookups(unittest.TestCase):
@@ -775,11 +792,12 @@ class DocumentedUnknown(unittest.TestCase):
                     "void CHolder::refl_A() { CHolder h; }\nvoid CMixed::refl_A() { CMixed m; }\n")
             src.write_text(text, encoding="utf-8")
             table = {"CFunc": frozenset({"field_0xb1", "vf_0x20"})}
+            # at the full reach (a member's type, a step beyond the rule's DEPTH 1), as --why and --census follow it
             with mock.patch.object(rf.du, "_DEFAULT", table):
                 docs = {"CHolder": [], "CMixed": []}
-                fam = {n: rf.classify(text, f"void {n}::refl_A()", src, rf.Headers(root), documented=docs[n])
+                fam = {n: rf.classify(text, f"void {n}::refl_A()", src, rf.Headers(root), None, documented=docs[n])
                        for n in docs}
-            without = {n: rf.classify(text, f"void {n}::refl_A()", src, rf.Headers(root))[0] for n in docs}
+            without = {n: rf.classify(text, f"void {n}::refl_A()", src, rf.Headers(root), None)[0] for n in docs}
         self.assertEqual(fam["CHolder"], ("reflection-declared", []))
         self.assertEqual(sorted({t for _, t, _ in docs["CHolder"]}), ["CFunc::field_0xb1", "CFunc::vf_0x20"])
         self.assertEqual(fam["CMixed"][0], "reflection-open")
@@ -801,10 +819,10 @@ class DocumentedUnknown(unittest.TestCase):
             text = ('#include "C.h"\nDREAD_REFLECTED_DECLARED_CLASS(CHolder, X)\n'
                     "void CHolder::refl_A() { CHolder h; }\n")
             src.write_text(text, encoding="utf-8")
-            with mock.patch.object(rf.du, "_DEFAULT", {"base::CFunc": frozenset({"field_0xb1"})}):
-                fam = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root))
+            with mock.patch.object(rf.du, "_DEFAULT", {"base::CFunc": frozenset({"field_0xb1"})}):   # full reach
+                fam = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root), None)
             with mock.patch.object(rf.du, "_DEFAULT", {"game::CFunc": frozenset({"field_0xb1"})}):
-                ok = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root))
+                ok = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root), None)
         self.assertEqual(fam[0], "reflection-open")
         self.assertEqual([t for _, t, _ in fam[1]], ["field_0xb1"])
         self.assertEqual(ok, ("reflection-declared", []))
@@ -872,10 +890,6 @@ class DocumentedUnknown(unittest.TestCase):
         self.assertIn("Members: CHolder::thing.", line)
 
 
-CURRENT = lambda row: ("current", "")  # noqa: E731
-CHANGED = lambda row: ("changed", f"1 commit to tools/refl_families.py since {row['generator_commit']}")  # noqa: E731
-
-
 SEED_SCRIPT = r'''
 import json, sys, tempfile
 from pathlib import Path
@@ -914,15 +928,17 @@ class Deterministic(unittest.TestCase):
 
 
 class Counted(unittest.TestCase):
-    """names_report over the made-up tree: a directory read as sub-families counts by their reads alone."""
+    """names_report over the made-up tree: a directory read as sub-families counts by their reads alone, each read
+    while its key is the sub-family's key (owner, 2026-12-15)."""
 
-    def report(self, rows: list[str], state=CURRENT) -> dict:
+    def report(self, rows: list[tuple], edit=None) -> dict:
+        """`rows`: (family, date, verdict, failed, key), key "now" for the family's key in the tree, "" for none, or
+        any other text; `edit`, a change made to the source after the keys of the rows are taken."""
+        import family_read
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            tree(root)
+            src = tree(root)
             reads = root / "family_reads.csv"
-            reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\n" + "".join(r + "\n" for r in rows),
-                             encoding="utf-8")
             names = list(NAMES)
             table = [{"address": f"{0x100 + i:x}", "size": "8", "name": n} for i, n in enumerate(names)]
             qa = {0x100 + i: ("match_generated", False) for i in range(len(names))}
@@ -932,7 +948,17 @@ class Counted(unittest.TestCase):
             old = progress.ROOT
             progress.ROOT = root
             try:
-                return progress.names_report("made", table, qa, reads, state)
+                keys = progress.split_keys(progress.split_classes("made"))
+                lines = []
+                for family, date, verdict, failed, key in rows:
+                    key = keys.get(family, "") if key == "now" else key
+                    seed = family_read.derive_seed(family, key) if key else 1
+                    lines.append(f"{family},src/reflection/*.cpp,abc,{date},20,{verdict},reader,n,{failed},{seed},{key}")
+                reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\n" + "".join(ln + "\n" for ln in lines),
+                                 encoding="utf-8")
+                if edit:
+                    src.write_text(edit(SOURCE), encoding="utf-8")
+                return progress.names_report("made", table, qa, reads)
             finally:
                 progress.ROOT = old
                 del progress._CACHE_OBJECTS["made"]
@@ -942,7 +968,7 @@ class Counted(unittest.TestCase):
         subs = n["subfamilies"]["reflection"]
         self.assertEqual(list(subs), list(rf.SUBFAMILIES))
         self.assertEqual({s: v["functions"] for s, v in subs.items()},
-                         {"reflection-declared": 4, "reflection-open": 13, "reflection-untyped-pointee": 0,
+                         {"reflection-declared": 10, "reflection-open": 7, "reflection-untyped-pointee": 0,
                           "reflection-functions": 1, "reflection-undeclared": 2, "reflection-other": 3})
         self.assertEqual(sum(v["functions"] for v in subs.values()), n["generated"]["reflection"]["matching"]["functions"])
         self.assertEqual({v["state"] for v in subs.values()}, {"not read"})
@@ -950,17 +976,17 @@ class Counted(unittest.TestCase):
         self.assertEqual(n["generated"]["reflection"]["clean"]["functions"], 0)
 
     def test_a_sub_family_s_passing_read_counts_its_functions_only(self):
-        # one read of 40 with none failed bounds the share at 7.2%, under the owner's 10%
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,"])
-        self.assertEqual(n["read_passed"], {"functions": 4, "bytes": 32})
+        # one clean read of 20 is enough (owner, 2026-12-15)
+        n = self.report([("reflection-declared", "2026-12-16", "pass", 0, "now")])
+        self.assertEqual(n["read_passed"], {"functions": 10, "bytes": 80})
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "passed")
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-open"]["state"], "not read")
         q = {k: {"functions": 0, "bytes": 0} for k in progress.QUALITIES}
-        self.assertEqual(progress.headline(q, n), {"functions": 4, "bytes": 32})
+        self.assertEqual(progress.headline(q, n), {"functions": 10, "bytes": 80})
 
     def test_untyped_pointee_never_counts_whatever_a_row_says(self):
         # #1167: the sub-family is uncounted by rule, not only for want of a read
-        n = self.report(["reflection-untyped-pointee,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,"])
+        n = self.report([("reflection-untyped-pointee", "2026-12-16", "pass", 0, "x" * 64)])
         sub = n["subfamilies"]["reflection"]["reflection-untyped-pointee"]
         self.assertEqual(sub["state"], "not read")
         self.assertIn("pointees", sub["detail"])
@@ -968,55 +994,100 @@ class Counted(unittest.TestCase):
         self.assertNotIn("reflection-untyped-pointee", n["read_passed_families"])
         self.assertEqual(n["read_passed"]["functions"], 0)
 
-    def test_a_read_of_the_whole_directory_is_history(self):
-        for family in ("reflection", "refl"):   # by its name or by its scope
-            n = self.report([f"{family},src/reflection/*.cpp,abc,2026-11-28,20,pass,reader,"])
+    def test_history_counts_nothing(self):
+        for family in ("reflection", "refl"):   # a read of the whole directory, by any name
+            n = self.report([(family, "2026-11-28", "pass", 0, "")])
             self.assertEqual(n["read_passed"]["functions"], 0, family)
             self.assertEqual(n["read_history"], [family])
             self.assertEqual(n["read_failed"], {})
             self.assertEqual(n["read_stale"], {})
-        # and it does not take a later sub-family read's place, nor the other way round
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,",
-                         "reflection,src/reflection/*.cpp,abc,2026-11-30,20,fail,reader,"])
-        self.assertEqual(n["read_passed"]["functions"], 4)
+        # a sub-family's read before reads were keyed: shown, not counted
+        n = self.report([("reflection-declared", "2026-12-15", "pass", 0, "")])
+        self.assertEqual(n["read_passed"]["functions"], 0)
+        self.assertEqual(n["read_stale"]["reflection-declared"]["functions"], 10)
+        self.assertIn("read before reads were keyed", n["subfamilies"]["reflection"]["reflection-declared"]["detail"])
+        # and a whole-directory row does not take a sub-family read's place, nor the other way round
+        n = self.report([("reflection-declared", "2026-12-16", "pass", 0, "now"),
+                         ("reflection", "2026-12-17", "fail", 3, "")])
+        self.assertEqual(n["read_passed"]["functions"], 10)
 
-    def test_a_failed_or_stale_sub_family_read_does_not_count(self):
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-28,20,pass,reader,",
-                         "reflection-declared,src/reflection/*.cpp,def,2026-11-29,20,fail,reader,3 of 20"])
+    def test_a_failed_read_or_one_of_another_key_does_not_count(self):
+        n = self.report([("reflection-declared", "2026-12-16", "fail", 3, "now")])
         self.assertEqual(n["read_passed"]["functions"], 0)
-        self.assertEqual(n["read_failed"]["reflection-declared"]["functions"], 4)
+        self.assertEqual(n["read_failed"]["reflection-declared"]["functions"], 10)
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "failed")
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,"], CHANGED)
+        n = self.report([("reflection-declared", "2026-12-16", "pass", 0, "e" * 64)])
         self.assertEqual(n["read_passed"]["functions"], 0)
-        self.assertEqual(n["read_stale"]["reflection-declared"]["functions"], 4)
+        self.assertEqual(n["read_stale"]["reflection-declared"]["functions"], 10)
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "changed")
 
+    def test_a_read_lapses_when_its_family_s_text_changes_and_no_other_s(self):
+        rows = [("reflection-declared", "2026-12-16", "pass", 0, "now"),
+                ("reflection-open", "2026-12-16", "pass", 0, "now")]
+        # a comment directly above a declared function's definition is its own text
+        n = self.report(rows, lambda s: s.replace("bool CGood::refl_Equals",
+                                                  "// equal by value\nbool CGood::refl_Equals", 1))
+        subs = n["subfamilies"]["reflection"]
+        self.assertEqual((subs["reflection-declared"]["state"], subs["reflection-open"]["state"]), ("changed", "passed"))
+        # a blank line elsewhere in the file is no function's own text
+        n = self.report(rows, lambda s: s.replace("\n\n", "\n\n\n", 1))
+        subs = n["subfamilies"]["reflection"]
+        self.assertEqual((subs["reflection-declared"]["state"], subs["reflection-open"]["state"]), ("passed", "passed"))
+
     def test_the_table_has_a_row_per_sub_family_with_its_read(self):
-        n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,40,pass,reader,",
-                         "reflection-open,src/reflection/*.cpp,abc,2026-11-29,20,fail,reader,",
-                         "reflection,src/reflection/*.cpp,abc,2026-11-24,20,fail,reader,"])
+        n = self.report([("reflection-declared", "2026-12-16", "pass", 0, "now"),
+                         ("reflection-open", "2026-12-16", "fail", 2, "now"),
+                         ("reflection", "2026-11-24", "fail", 12, "")])
         q = {k: {"functions": 0, "bytes": 0} for k in progress.QUALITIES}
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             progress.print_names(n, q, {"bytes": 800, "functions": 100})
         text = out.getvalue()
         self.assertIn("sub-family `reflection-declared` (class declared to its source, no function registration, no "
-                      "placeholder in reach; matching): read and passed (1 read, last 2026-11-29: 0 of 40 failed; "
-                      "one-sided 95% upper bound (Clopper-Pearson) 7.2%, passing at most 10%), counted | 4 | "
-                      "0.00 MB | 4.00% |", text)
+                      "placeholder in reach; matching): read and passed (2026-12-16: 0 of 20 failed), counted | 10 | "
+                      "0.00 MB | 10.00% |", text)
         self.assertIn("sub-family `reflection-open`", text)
-        self.assertIn("read and failed (1 read, last 2026-11-29: an unrecorded number of 20 failed; one-sided 95% "
-                      "upper bound (Clopper-Pearson) 100.0%, passing at most 10%), not counted | 13 |", text)
+        self.assertIn("read and failed (2026-12-16: 2 of 20 failed), not counted until its text or membership changes "
+                      "and a new read passes | 7 |", text)
         self.assertIn("matching): not read, not counted | 3 |", text)
         self.assertNotIn("Generated `src/reflection/`, clean, not yet read", text)
-        self.assertNotIn("Generated, read and failed: `reflection", text)   # each is in its sub-family's row
         self.assertIn("are history (`reflection`)", text)
 
-    def test_the_rule_is_part_of_the_release_a_read_is_about(self):
-        self.assertIn("tools/refl_families.py", progress.GENERATORS["reflection"])
-        row = {"family": "reflection-declared", "scope": "src/reflection/*.cpp"}
-        self.assertEqual(progress.family_dir(row), "reflection")
+    def test_the_sub_families_are_split_by_the_rule(self):
         self.assertEqual(set(progress.SPLIT), {rf.DIR})
+        self.assertEqual(set(progress.subfamilies()), set(rf.SUBFAMILIES))
+
+
+class Keys(unittest.TestCase):
+    """family_keys and own_text_hash: what a read's key is made of."""
+
+    def test_own_text_with_its_comments_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = tree(Path(d))
+            headers = rf.Headers(Path(d))
+            h = lambda raw, n="CGood::refl_Equals": rf.own_text_hash(raw, n, src, headers)  # noqa: E731
+            base = h(SOURCE)
+            self.assertRegex(base, r"^[0-9a-f]{64}$")
+            self.assertEqual(h(SOURCE.replace("\n\n", "\n\n\n", 1)), base)
+            self.assertNotEqual(h(SOURCE.replace("bool CGood::refl_Equals", "// x\nbool CGood::refl_Equals", 1)),
+                                base)
+            self.assertNotEqual(h(SOURCE, "CGood::refl_Hash"), base)
+            # a function whose class macro is not found: its whole file
+            self.assertEqual(h(SOURCE, "CMissing::refl_Equals"), h(SOURCE, "CMissing::refl_Hash"))
+
+    def test_family_keys(self):
+        rows = [("src/reflection/a.cpp", 0x20, "B::refl_Hash", "reflection-declared", "2" * 64),
+                ("src/reflection/a.cpp", 0x10, "A::refl_Hash", "reflection-declared", "1" * 64),
+                ("src/reflection/b.cpp", 0x30, "C::refl_Hash", "reflection-open", "3" * 64)]
+        keys = rf.family_keys(rows)
+        self.assertEqual(sorted(keys), ["reflection-declared", "reflection-open"])
+        self.assertEqual(rf.family_keys(list(reversed(rows))), keys)   # the order rows come in does not matter
+        for i, change in ((0, (None, None, None, None, "4" * 64)), (0, (None, None, "B::refl_Equals", None, None)),
+                          (0, ("src/reflection/c.cpp", None, None, None, None)), (0, (None, 0x21, None, None, None))):
+            changed = list(rows)
+            changed[i] = tuple(c if n is None else n for c, n in zip(rows[i], change))
+            self.assertNotEqual(rf.family_keys(changed)["reflection-declared"], keys["reflection-declared"], change)
+            self.assertEqual(rf.family_keys(changed)["reflection-open"], keys["reflection-open"])
 
 
 if __name__ == "__main__":

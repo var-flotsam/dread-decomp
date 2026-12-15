@@ -1,8 +1,12 @@
 """tools/progress.py --quality: the name figures, generated code that reads as source, and data/family_reads.csv
-(made-up sources, no game data)."""
+(made-up sources, no game data); its default output and its memo."""
+import contextlib
+import io
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 import progress
@@ -100,269 +104,85 @@ class Definitions(unittest.TestCase):
         self.assertEqual(progress.short_name("CThing::~CThing"), "~CThing")
 
 
-CURRENT = lambda row: ("current", "")  # noqa: E731
-CHANGED = lambda row: ("changed", f"tools/gen_reflection.py changed since {row['generator_commit']}")  # noqa: E731
+FAM = "reflection-declared"
+KEY_A, KEY_B = "a" * 64, "b" * 64
+
+
+def read(date: str = "2026-12-16", verdict: str = "pass", failed: str = "0", key: str = KEY_A,
+         family: str = FAM) -> dict:
+    return {"family": family, "scope": "src/reflection/*.cpp", "generator_commit": "c0ffee000000", "date": date,
+            "sample_size": "20", "verdict": verdict, "reader": "r", "notes": "n", "failed": failed, "seed": "1",
+            "key": key}
 
 
 class FamilyReads(unittest.TestCase):
-    def write(self, root: Path, rows: list[str]) -> Path:
-        p = root / "family_reads.csv"
-        p.write_text(",".join(progress.FAMILY_COLUMNS) + "\n" + "".join(r + "\n" for r in rows), encoding="utf-8")
-        return p
+    """A read stands until its sub-family's text or membership changes (owner, 2026-12-15, the friction audit's
+    2.8): family_states on the keys now."""
 
     def test_the_tracked_file_has_the_header_and_rows_that_read(self):
         lines = progress.FAMILY_READS.read_text(encoding="utf-8").splitlines()
         self.assertEqual(lines[0], ",".join(progress.FAMILY_COLUMNS))
         for row in progress.read_family_reads():
             self.assertTrue(row["family"] and row["scope"] and row["date"])
-            self.assertIn(row["verdict"], ("pass", "fail", "pending"))
+            self.assertIn(row["verdict"], ("pass", "fail"))
             self.assertTrue(row["sample_size"].isdigit())
             # every recorded read says how many functions failed, and the verdict agrees
-            if row["verdict"] != "pending":
-                self.assertTrue(row["failed"].isdigit(), row["date"])
-                self.assertEqual(row["verdict"] == "pass", int(row["failed"]) == 0, row["date"])
+            self.assertTrue(row["failed"].isdigit(), row["date"])
+            self.assertEqual(row["verdict"] == "pass", int(row["failed"]) == 0, row["date"])
 
-    def test_upper_bound_clopper_pearson(self):
-        # one-sided 95%: 0 of n is 1 - 0.05 ** (1/n); the review's 5 of 160 is 6.5%
-        self.assertAlmostEqual(progress.upper_bound(0, 20), 1 - 0.05 ** (1 / 20), places=6)
-        self.assertAlmostEqual(progress.upper_bound(0, 40), 0.0722, places=4)
-        self.assertAlmostEqual(progress.upper_bound(5, 160), 0.0646, places=4)
-        self.assertAlmostEqual(progress.upper_bound(1, 20), 0.2161, places=4)
-        self.assertEqual(progress.upper_bound(None, 20), 1.0)
-        self.assertEqual(progress.upper_bound(0, 0), 1.0)
-        self.assertEqual(progress.upper_bound(20, 20), 1.0)
-        # the owner's 10% (2026-12-10): with no failure it needs 29 functions, so one clean read of 20 is not enough
-        # and two are
-        self.assertEqual(progress.READ_THRESHOLD, 0.10)
-        self.assertGreater(progress.upper_bound(0, 20), progress.READ_THRESHOLD)
-        self.assertGreater(progress.upper_bound(0, 28), progress.READ_THRESHOLD)
-        self.assertLessEqual(progress.upper_bound(0, 29), progress.READ_THRESHOLD)
-        self.assertLessEqual(progress.upper_bound(0, 40), progress.READ_THRESHOLD)
+    def test_a_read_counts_while_its_key_is_the_family_s_key(self):
+        st = progress.family_states([read()], {FAM: KEY_A})[FAM]
+        self.assertEqual((st["state"], st["sampled"], st["failed"], st["key"]), ("passed", 20, 0, KEY_A))
+        self.assertEqual(progress.read_state({**st, "date": st["date"]}),
+                         "read and passed (2026-12-16: 0 of 20 failed), counted")
+        st = progress.family_states([read()], {FAM: KEY_B})[FAM]
+        self.assertEqual(st["state"], "changed")
+        self.assertIn("generated text or membership changed since", st["detail"])
+        self.assertIn("not counted", progress.read_state(st))
 
-    def test_reads_of_a_release_are_pooled_up_to_the_first_failed_one(self):
-        row = lambda date, size, verdict, failed="": {  # noqa: E731
-            "family": "lifted", "scope": "src/lifted/*", "generator_commit": "abc", "date": date,
-            "sample_size": str(size), "verdict": verdict, "failed": failed}
-        p = progress.pooled([row("1", 20, "pass", "0"), row("2", 20, "pass"), row("3", 20, "pending"),
-                             row("4", 20, "fail", "1"), row("5", 20, "pass", "0")])
-        self.assertEqual([r["date"] for r in p["counted"]], ["1", "2", "4"])
-        self.assertEqual([(r["date"], why) for r, why in p["uncounted"]],
-                         [("3", "drawn, not recorded yet"), ("5", "after a failed read of the same release")])
-        self.assertEqual((p["sampled"], p["failed"]), (60, 1))
-        self.assertAlmostEqual(p["bound"], progress.upper_bound(1, 60))
-        # a fail that does not record its count bounds nothing
-        self.assertEqual(progress.pooled([row("1", 20, "fail")])["bound"], 1.0)
-        # family_states: three clean reads of the current release pass, a re-read after a fail does not save it
-        reads = [row("1", 20, "pass", "0"), row("2", 20, "fail", "3"), row("3", 20, "pass", "0")]
-        st = progress.family_states(reads, state=CURRENT)["lifted"]
-        self.assertEqual((st["state"], st["sampled"], st["failed"], st["reads"], st["date"]),
-                         ("failed", 40, 3, 2, "2"))
-        clean = [row(str(i), 20, "pass", "0") for i in range(3)]
-        st = progress.family_states(clean, state=CURRENT)["lifted"]
-        self.assertEqual((st["state"], st["sampled"]), ("passed", 60))
-        # reads of an earlier release do not pool with the current one's
-        older = {**row("0", 20, "fail", "9"), "generator_commit": "old"}
-        st = progress.family_states([older, *clean], state=lambda r: (
-            ("changed", "x") if r["generator_commit"] == "old" else ("current", "")))["lifted"]
-        self.assertEqual((st["state"], st["sampled"]), ("passed", 60))
-        # a pending draw alone is no read
-        self.assertEqual(progress.family_states([row("1", 20, "pending")], state=CURRENT), {})
-        # the review's two cases: [pass 0/20, fail 1/20] fails (1 of 40, bound 11.3%), and so does [fail 1/20, pass
-        # 0/20] (the pass after the fail does not count); main's rule (the latest read decides) failed the first too
-        for reads in ([row("1", 20, "pass", "0"), row("2", 20, "fail", "1")],
-                      [row("1", 20, "fail", "1"), row("2", 20, "pass", "0")]):
-            st = progress.family_states(reads, state=CURRENT)["lifted"]
-            self.assertEqual(st["state"], "failed", [r["verdict"] for r in reads])
-        self.assertAlmostEqual(progress.upper_bound(1, 40), 0.1130, places=3)
-        # one clean read of 20 (13.9%) is not enough at 10%, and says so rather than calling the read failed
-        st = progress.family_states([row("1", 20, "pass", "0")], state=CURRENT)["lifted"]
-        self.assertEqual(st["state"], "failed")
-        self.assertTrue(progress.read_state(st).startswith("read, none failed, too few sampled (1 read"))
-        # every read passed but the bound is above the threshold (0 of 10 bounds the share at 25.9%): failed
-        self.assertEqual(progress.family_states([row("1", 10, "pass", "0")], state=CURRENT)["lifted"]["state"],
-                         "failed")
+    def test_one_clean_read_of_20_is_enough(self):
+        # the pooled bound of 2026-12-10 wanted two; a read now stands on its own
+        self.assertEqual(progress.family_states([read()], {FAM: KEY_A})[FAM]["state"], "passed")
 
-    def test_a_cleared_failed_read_restarts_the_pool(self):
-        # owner, 2026-12-12: a failed read whose cause file changed is cleared; it stays recorded, and it and the reads
-        # before it leave the pool, so the release needs its usual two clean reads after it
-        row = lambda date, verdict, failed, cause="": {  # noqa: E731
-            "family": "lifted", "scope": "src/lifted/*", "generator_commit": "abc", "date": date,
-            "sample_size": "20", "verdict": verdict, "failed": failed, "cause": cause}
-        moved = lambda r: ["include/x.h"] if "include/x.h" in progress.cause_paths(r) else []  # noqa: E731
-        reads = [row("1", "pass", "0"), row("2", "fail", "1", "include/x.h"), row("3", "pass", "0")]
-        p = progress.pooled(reads, moved)
-        self.assertEqual([r["date"] for r in p["counted"]], ["3"])
-        self.assertEqual([(r["date"], why) for r, why in p["uncounted"]],
-                         [("1", "before a cleared failed read of the same release"),
-                          ("2", "a failed read cleared: include/x.h changed since abc")])
-        self.assertEqual([(r["date"], files) for r, files in p["cleared"]], [("2", ["include/x.h"])])
-        self.assertEqual((p["sampled"], p["failed"]), (20, 0))
-        # one clean read after it is too few; two pass
-        st = progress.family_states(reads, state=CURRENT, cleared=moved)["lifted"]
-        self.assertEqual((st["state"], st["sampled"], st["reads"], st["cleared"]),
-                         ("failed", 20, 1, [("2", ["include/x.h"])]))
-        self.assertIn("the failed read of 2 cleared (include/x.h changed)", progress.pool_text(st))
-        st = progress.family_states([*reads, row("4", "pass", "0")], state=CURRENT, cleared=moved)["lifted"]
-        self.assertEqual((st["state"], st["sampled"], st["failed"]), ("passed", 40, 0))
-        # no read since it: the family is "cleared", waiting for a new read
-        st = progress.family_states(reads[:2], state=CURRENT, cleared=moved)["lifted"]
-        self.assertEqual((st["state"], st["date"], st["sampled"]), ("cleared", "2", 0))
-        self.assertIn("include/x.h changed since abc", st["detail"])
-        self.assertTrue(st["detail"].endswith("a new read of this release counts"))   # no failed functions recorded
-        # with them recorded, the detail names them: the new read re-judges them first (tools/family_read.py)
-        named = [reads[0], {**reads[1], "failed_functions": "C1::refl_Equals | C2::refl_Hash"}]
-        st = progress.family_states(named, state=CURRENT, cleared=moved)["lifted"]
-        self.assertIn("a new read of this release counts, and passes only if it re-judges first, and passes, the "
-                      "failed functions C1::refl_Equals, C2::refl_Hash", st["detail"])
-        self.assertTrue(progress.read_state(st).startswith("read and failed, cleared, not counted until a new read"))
-        # the cause unchanged (or changed and taken back): the fail stands, and nothing after it counts
-        st = progress.family_states(reads, state=CURRENT, cleared=lambda r: [])["lifted"]
-        self.assertEqual((st["state"], st["sampled"], st["failed"]), ("failed", 40, 1))
-        # a fail with no cause keeps the old rule (cause_changed gives nothing for it; asks nothing of git)
-        st = progress.family_states([row("1", "fail", "1"), row("2", "pass", "0")], state=CURRENT)["lifted"]
-        self.assertEqual((st["state"], st["failed"]), ("failed", 1))
-        # a cleared read after a fail that stands clears nothing: the first fail still counts
-        later = [row("1", "fail", "1", "include/y.h"), row("2", "fail", "1", "include/x.h"), row("3", "pass", "0")]
-        p = progress.pooled(later, moved)
-        self.assertEqual(([r["date"] for r in p["counted"]], p["cleared"]), (["1"], []))
+    def test_a_failed_read_stands_until_the_key_changes(self):
+        reads = [read(verdict="fail", failed="2")]
+        st = progress.family_states(reads, {FAM: KEY_A})[FAM]
+        self.assertEqual((st["state"], st["failed"]), ("failed", 2))
+        self.assertIn("not counted until its text or membership changes", progress.read_state(st))
+        self.assertEqual(progress.family_states(reads, {FAM: KEY_B})[FAM]["state"], "changed")
+        # the next key's read decides for it; the failed read still decides for its own key
+        reads.append(read("2026-12-17", key=KEY_B))
+        self.assertEqual(progress.family_states(reads, {FAM: KEY_B})[FAM]["state"], "passed")
+        self.assertEqual(progress.family_states(reads, {FAM: KEY_A})[FAM]["state"], "failed")
 
-    def test_the_release_includes_the_generators_data(self):
-        import sys
-        sys.path.insert(0, str(progress.ROOT / "tools" / "tests"))
-        from test_decomp_paths import data_files
-        self.assertEqual(set(progress.GENERATOR_DATA), set(progress.GENERATORS))
-        for d, gens in progress.GENERATORS.items():
-            named = {f for g in gens for f in data_files(progress.ROOT / g)
-                     if not f.startswith("data/functions/") and f != "data/family_reads.csv"}
-            self.assertEqual(sorted(named - set(progress.GENERATOR_DATA[d])), [], d)
-            for f in progress.GENERATOR_DATA[d]:
-                self.assertTrue((progress.ROOT / f).is_file(), f)
-        self.assertIn("data/class_members.csv", progress.release_paths({"family": "reflection-declared",
-                                                                         "scope": "src/reflection/*.cpp"}))
+    def test_history_counts_nothing(self):
+        # a row with no key (the reads before 2026-12-15), a pending draw of the old columns, a whole directory
+        old = read("2026-12-14", key="")
+        st = progress.family_states([old], {FAM: KEY_A})[FAM]
+        self.assertEqual(st["state"], "changed")
+        self.assertIn("read before reads were keyed", st["detail"])
+        self.assertEqual(progress.family_states([read(verdict="pending", failed="")], {FAM: KEY_A}), {})
+        states, history = progress.split_states(progress.family_states(
+            [read(family="reflection", key=""), read()], {FAM: KEY_A}))
+        self.assertEqual((sorted(states), history), ([FAM], ["reflection"]))
+        self.assertEqual(progress.family_states([], {FAM: KEY_A}), {})
 
-    def test_the_release_includes_the_modules_the_reflection_generators_import(self):
-        # every module of tools/ (or tools/recon/, tools/dread/) that gen_reflection.py or gen_classes.py imports,
-        # at the top or inside a function, shapes their output, so it is part of the release
-        # (GENERATOR_IMPORTS), with the data files those modules name
-        import ast
-        import sys
-        sys.path.insert(0, str(progress.ROOT / "tools" / "tests"))
-        from test_decomp_paths import data_files
-        tools = progress.ROOT / "tools"
-        listed = set(progress.GENERATORS["reflection"]) | set(progress.GENERATOR_IMPORTS["reflection"])
-        modules = set()
-        for gen in ("gen_reflection.py", "gen_classes.py"):
-            for node in ast.walk(ast.parse((tools / gen).read_text(encoding="utf-8"))):
-                names = ([a.name for a in node.names] if isinstance(node, ast.Import)
-                         else [node.module] if isinstance(node, ast.ImportFrom) and node.module and not node.level
-                         else [])
-                for name in names:
-                    rel = name.replace(".", "/") + ".py"
-                    found = [f"tools/{d}{rel}" for d in ("", "recon/") if (tools / d / rel).is_file()]
-                    if found:
-                        self.assertIn(found[0], listed, f"{gen} imports {name}")
-                        modules.add(found[0])
-        self.assertIn("tools/refl_attrs.py", modules)
-        named = {f for m in modules for f in data_files(progress.ROOT / m)
-                 if not f.startswith("data/functions/") and f != "data/family_reads.csv"}
-        self.assertEqual(sorted(named - listed - set(progress.GENERATOR_DATA["reflection"])), [])
-        for f in progress.GENERATOR_IMPORTS["reflection"]:
-            self.assertTrue((progress.ROOT / f).is_file(), f)
-        # the release a row is about lists them; a seed drawn before they joined is derived without them
-        row = {"family": "reflection-declared", "scope": "src/reflection/*.cpp"}
-        self.assertIn("tools/refl_attrs.py", progress.release_paths(row))
-        self.assertNotIn("tools/refl_attrs.py", progress.release_paths(row, imports=False))
+    def test_the_sub_families_are_the_rule_s(self):
+        import refl_families
+        self.assertEqual(progress.subfamilies(), {s: "reflection" for s in refl_families.SUBFAMILIES})
 
-    def test_a_failed_read_of_the_release_fails_the_family(self):
-        # counted rows with their counts: lifted's 1 failed of 80 bounds the share at 5.8%, under the threshold, and
-        # still fails, because one of its reads failed (never looser than the latest read alone); the others' two
-        # clean reads of 20 pass
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            (root / "list.txt").write_text("# sampled\nsrc/tables/a.cpp\n0x7100000010\n", encoding="utf-8")
-            p = self.write(root, [
-                "reflection,src/reflection/*,abc123,2026-11-20,20,pass,reader,,0,1",
-                "reflection,src/reflection/*,abc123,2026-11-20,20,pass,reader,,0,11",
-                "lifted,src/lifted/*,abc123,2026-11-20,20,pass,reader,,0,2",
-                "lifted,src/lifted/*,abc123,2026-11-20,20,pass,reader,,0,21",
-                "lifted,src/lifted/*,abc123,2026-11-20,20,pass,reader,,0,22",
-                "lifted,src/lifted/*,abc123,2026-11-21,20,fail,reader,one reads as machine code,1,3",
-                "tables,list.txt,abc123,2026-11-21,20,pass,reader,,0,4",
-                "tables,list.txt,abc123,2026-11-21,20,pass,reader,,0,41"])
-            reads = progress.read_family_reads(p)
-            states = progress.family_states(reads, root, CURRENT)
-            scopes = progress.passed_scopes(reads, root, CURRENT)
-        self.assertLess(states["lifted"]["bound"], progress.READ_THRESHOLD)
-        self.assertEqual((states["lifted"]["state"], states["lifted"]["sampled"], states["lifted"]["failed"]),
-                         ("failed", 80, 1))
-        self.assertTrue(progress.covered(scopes, "src/reflection/x/y.cpp", 1))
-        self.assertFalse(progress.covered(scopes, "src/lifted/z.cpp", 1))             # one of its reads failed
-        self.assertTrue(progress.covered(scopes, "src/tables/a.cpp", 1))
-        self.assertTrue(progress.covered(scopes, "src/tables/b.cpp", 0x7100000010))   # by address
-        self.assertFalse(progress.covered(scopes, "src/tables/b.cpp", 0x7100000011))
-
-    def test_no_reads_cover_nothing(self):
-        self.assertEqual(progress.passed_scopes([]), [])
-
-    def test_a_pass_counts_only_while_its_generator_is_unchanged(self):
-        reads = [{"family": "lifted", "scope": "src/lifted/*", "generator_commit": "abc123", "date": "2026-11-20",
-                  "sample_size": "40", "verdict": "pass"},
-                 {"family": "reflection", "scope": "src/reflection/*", "generator_commit": "def456",
-                  "date": "2026-11-21", "sample_size": "20", "verdict": "fail"}]
-        states = progress.family_states(reads, state=CHANGED)
-        self.assertEqual(states["lifted"]["state"], "changed")
-        self.assertEqual(states["reflection"]["state"], "failed")     # a fail asks nothing of git
-        self.assertEqual(progress.passed_scopes(reads, state=CHANGED), [])
-        self.assertEqual(progress.passed_scopes(reads, state=CURRENT), [(["src/lifted/*"], set())])
-
-    def test_the_family_s_generator(self):
-        row = lambda fam, scope: {"family": fam, "scope": scope}  # noqa: E731
-        self.assertEqual(progress.family_dir(row("reflection", "list.txt")), "reflection")
-        self.assertEqual(progress.family_dir(row("refl", "src/reflection_types/*.cpp")), "reflection_types")
-        self.assertIsNone(progress.family_dir(row("refl", "list.txt")))
-        self.assertIsNone(progress.family_dir(row("game", "src/game/*.cpp")))
-        self.assertEqual(set(progress.GENERATORS), progress.GENERATED_DIRS)
-        for gens in progress.GENERATORS.values():
-            for g in gens:
-                self.assertTrue((progress.ROOT / g).is_file(), g)
-
-    def test_generator_state_asks_git_what_differs_since(self):
-        calls = []
-
-        def git(*args, changed="", known=True):
-            calls.append(args)
-            if args[0] == "rev-parse":
-                return (0, "x") if known else (1, "")
-            return 0, changed
-        row = {"family": "lifted", "scope": "src/lifted/*", "generator_commit": "abc123"}
-        self.assertEqual(progress.generator_state(row, git=git), ("current", ""))
-        self.assertEqual(calls[-1], ("diff", "--no-renames", "--name-only", "abc123", "HEAD", "--",
-                                     "tools/gen_lift.py"))
-        self.assertEqual(progress.generator_state(row, git=lambda *a: git(*a, changed="tools/gen_lift.py")),
-                         ("changed", "tools/gen_lift.py changed since abc123"))
-        # the data a generator reads is part of the release
-        refl = {"family": "reflection-declared", "scope": "src/reflection/*.cpp", "generator_commit": "abc123"}
-        progress.generator_state(refl, git=git)
-        self.assertIn("data/reflection_fields.csv", calls[-1])
-        self.assertEqual(progress.generator_state(refl, git=lambda *a: git(*a, changed="data/class_members.csv")),
-                         ("changed", "data/class_members.csv changed since abc123"))
-        st, why = progress.generator_state(row, git=lambda *a: git(*a, known=False))
-        self.assertEqual((st, why), ("unchecked", "generator commit abc123 is not in this clone"))
-        self.assertEqual(progress.generator_state({**row, "generator_commit": ""}, git=git)[0], "unchecked")
-        self.assertEqual(progress.generator_state({"family": "x", "scope": "x.txt", "generator_commit": "abc"},
-                                                  git=git), ("unchecked", "no generator known for this family"))
-
-    def test_generator_state_on_this_repository(self):
-        head = progress._git("rev-parse", "HEAD")
-        if head[0] != 0:
-            self.skipTest("no git here")
-        row = {"family": "lifted", "scope": "src/lifted/*", "generator_commit": head[1][:12]}
-        self.assertEqual(progress.generator_state(row), ("current", ""))
+    def test_keys_by_directory(self):
+        rows = [("src/reflection/a.cpp", 0x10, "C::refl_Equals", FAM, "h" * 64),
+                ("src/reflection/a.cpp", 0x20, "C::refl_Hash", "reflection-open", "i" * 64)]
+        keys = progress.split_keys(rows)
+        self.assertEqual(sorted(keys), [FAM, "reflection-open"])
+        self.assertNotEqual(keys[FAM], keys["reflection-open"])
+        self.assertEqual(progress.split_keys(rows[:1])[FAM], keys[FAM])   # another family's change: the same key
 
 
 class Report(unittest.TestCase):
-    """names_report over a made-up cache and tree. Its generated directory is one read whole (`tables`): a
-    directory read as sub-families (`reflection`, progress.SPLIT) is in tools/tests/test_refl_families.py."""
+    """names_report over a made-up cache and tree. Its generated directory is one not read as sub-families (`tables`):
+    a directory read as sub-families (`reflection`, progress.SPLIT) is in tools/tests/test_refl_families.py."""
 
     def test_rows(self):
         with tempfile.TemporaryDirectory() as d:
@@ -392,14 +212,10 @@ class Report(unittest.TestCase):
             progress.ROOT = root
             try:
                 n = progress.names_report("test", rows, qa, reads)
+                # a read of a directory not read as sub-families: history, it counts nothing
                 reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\nrefl,src/tables/Clean.cpp,abc,2026-11-23,"
-                                 "40,pass,reader,\n", encoding="utf-8")   # 0 of 40: 7.2%, under 10%
-                passed = progress.names_report("test", rows, qa, reads, CURRENT)
-                changed = progress.names_report("test", rows, qa, reads, CHANGED)
-                reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\nrefl,src/tables/Clean.cpp,abc,2026-11-23,"
-                                 "20,pass,reader,\nrefl,src/tables/*.cpp,def,2026-11-24,12,fail,reader,\n",
-                                 encoding="utf-8")
-                failed = progress.names_report("test", rows, qa, reads, CURRENT)
+                                 "40,pass,reader,,0,,\n", encoding="utf-8")
+                after = progress.names_report("test", rows, qa, reads)
             finally:
                 progress.ROOT = old
                 del progress._CACHE_OBJECTS["test"]
@@ -408,59 +224,33 @@ class Report(unittest.TestCase):
         self.assertEqual(n["generated"]["tables"]["matching"]["functions"], 2)
         self.assertEqual(n["generated"]["tables"]["clean"], {"functions": 1, "bytes": 16})
         self.assertEqual(n["read_passed"]["functions"], 0)
-        self.assertEqual(passed["read_passed"], {"functions": 1, "bytes": 16})
-        self.assertEqual(passed["generated"]["tables"]["clean"]["functions"], 0)
-        # a pass whose generator changed since: its own row, not counted, not "not yet read" either
-        self.assertEqual(changed["read_passed"]["functions"], 0)
-        self.assertEqual(changed["generated"]["tables"]["clean"]["functions"], 0)
-        self.assertEqual(changed["read_stale"]["refl"]["functions"], 1)
-        self.assertEqual(changed["read_stale"]["refl"]["state"], "changed")
-        # the family's later read failed: its own row with the pooled reads (the pass of 20 and the fail of 12, whose
-        # count is not recorded), out of "not yet read"
-        self.assertEqual(failed["read_passed"]["functions"], 0)
-        self.assertEqual(failed["generated"]["tables"]["clean"]["functions"], 0)
-        self.assertEqual({k: failed["read_failed"]["refl"][k] for k in ("functions", "bytes", "date", "sample_size",
-                                                                         "reads", "bound")},
-                         {"functions": 1, "bytes": 16, "date": "2026-11-24", "sample_size": "32", "reads": 2,
-                          "bound": 1.0})
-        self.assertEqual(failed["read_stale"], {})
-        # every other figure is the one the report gave before
+        self.assertEqual(after["read_history"], ["refl"])
         for k in n:
-            if k not in ("generated", "read_failed", "read_stale", "read_passed", "read_passed_families"):
-                self.assertEqual((k, failed[k]), (k, n[k]))
-                self.assertEqual((k, changed[k]), (k, n[k]))
-        self.assertEqual(failed["generated"]["tables"]["matching"], n["generated"]["tables"]["matching"])
+            if k != "read_history":
+                self.assertEqual((k, after[k]), (k, n[k]))
         self.assertEqual(n["named_sourced"], {"functions": 1, "bytes": 16})
         self.assertEqual(n["named_inferred"], {"functions": 1, "bytes": 16})
         self.assertEqual(n["named_unlisted"]["functions"], 0)
         self.assertEqual(progress.named(n), {"functions": 2, "bytes": 32})
         q = {k: {"functions": 0, "bytes": 0} for k in progress.QUALITIES}
         q["complete"] = {"functions": 2, "bytes": 32}
-        self.assertEqual(progress.headline(q, passed), {"functions": 3, "bytes": 48})
-        self.assertIn("matching and clean in form **12.50%** (3 functions;",
-                      progress.quality_line(q, {"bytes": 384}, passed))
-        line = progress.names_line(passed, q, {"bytes": 384})
+        self.assertEqual(progress.headline(q, after), {"functions": 2, "bytes": 32})
+        self.assertIn("matching and clean in form **8.33%** (2 functions;",
+                      progress.quality_line(q, {"bytes": 384}, after))
+        line = progress.names_line(n, q, {"bytes": 384})
         self.assertTrue(line.startswith("Names, whole binary"))
         self.assertIn("named **8.33%** (2 functions) = own name from a source 4.17% (1) + own name inferred 4.17% (1)",
                       line)
         self.assertNotIn("readable and matching", line.lower())
         self.assertIn("Names are a floor a tool can see, not a reading.", line)
         self.assertIn("**8.33%** (2 functions) = from a source 4.17% (1) + inferred 4.17% (1)",
-                      progress.named_line(passed, {"bytes": 384}))
-        self.assertIn("generated, clean, not yet read 0.00% (0); generated, read and failed (refl, 2026-11-24: ? of 32 "
-                      "failed over 2 reads, 95% upper bound 100.0% against 10%) 4.17% (1); "
-                      "generated, read and passed 0.00% (0).", progress.names_line(failed, q, {"bytes": 384}))
-        self.assertIn("generated, read and passed 4.17% (1; refl, 2026-11-23: 0 of 40 failed over 1 read, 95% upper "
-                      "bound 7.2% against 10%)", progress.names_line(passed, q, {"bytes": 384}))
-        self.assertIn("read and passed, not counted (refl: tools/gen_reflection.py changed since abc) 4.17% (1).",
-                      progress.names_line(changed, q, {"bytes": 384}))
-        self.assertEqual(progress.headline(q, changed), progress.headline(q, n))
+                      progress.named_line(n, {"bytes": 384}))
+        self.assertIn("generated, clean, not yet read 4.17% (1); generated, read and passed 0.00% (0).", line)
 
     def test_documented_unknowns(self):
         """A member data/documented_unknowns.csv lists for its class is not a placeholder (owner, 2026-12-05), and
         the loose functions that touch one are their own figure; the same name elsewhere still fails. Made-up
         table."""
-        from unittest import mock
         code = ("using ns::CVar;\n"
                 "void CThing::Set(CVar* v) {\n    v->field_0xa9 = true;\n}\n"
                 "void CThing::Other(COther* o) {\n    o->field_0xa9 = true;\n}\n"
@@ -533,6 +323,133 @@ class Report(unittest.TestCase):
                          encoding="utf-8")
             progress.update_handoff(p, overall, None)
             self.assertIn("\nReadable and matching, whole binary z\n", p.read_text(encoding="utf-8"))
+
+
+ROWS = [{"address": "7100000000", "size": "100", "status": "O", "subsystem": "game", "name": "a", "name_source": "rtti"},
+        {"address": "7100000100", "size": "50", "status": "m", "subsystem": "game", "name": "b", "name_source": "rtti"},
+        {"address": "7100000200", "size": "30", "status": "U", "subsystem": "gui?", "name": "c", "name_source": "rtti"},
+        {"address": "7100000300", "size": "20", "status": "M", "subsystem": "gui", "name": "d", "name_source": "rtti"},
+        {"address": "7100000400", "size": "10", "status": "L", "subsystem": "nn", "name": "e", "name_source": "library"}]
+
+
+class DefaultOutput(unittest.TestCase):
+    """The default output leads with done, the headline and U left (owner, 2026-12-15, the friction audit's 2.10);
+    the rest is behind flags."""
+
+    def run_main(self, *argv: str) -> str:
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("sys.argv", ["progress.py", "--version", "9.9.9", *argv]), \
+                mock.patch.object(progress, "ROOT", Path(d)), \
+                mock.patch.object(progress, "load", return_value=ROWS), \
+                mock.patch.object(progress, "verified_addresses", return_value=frozenset({0x7100000100})), \
+                mock.patch.object(progress, "tested_addresses", return_value=frozenset()), \
+                mock.patch.object(progress, "functional_addresses", return_value=frozenset()), \
+                mock.patch.object(progress, "VERIFIED", frozenset()), mock.patch.object(progress, "TESTED", frozenset()), \
+                mock.patch.object(progress, "FUNCTIONAL", frozenset()), \
+                mock.patch.object(progress, "CROSSCHECK_APART", {}), \
+                mock.patch("equiv_test.crosscheck_apart", return_value={}), contextlib.redirect_stdout(out):
+            self.assertEqual(progress.main(), 0)
+        return out.getvalue()
+
+    def test_three_figures_by_default(self):
+        lines = self.run_main().splitlines()
+        self.assertEqual(len(lines), 4, lines)
+        self.assertTrue(lines[0].startswith("main: 5 functions; 1 library (L, excluded); 4 counted, 200 bytes"))
+        self.assertEqual(lines[1], "done (O, or m proved equivalent): 75.0000% of code (2 functions)")
+        self.assertEqual(lines[2], "headline: not computed (no check.py cache for 9.9.9: run tools/check.py --version "
+                                   "9.9.9)")
+        self.assertEqual(lines[3], "U left (not decompiled): 1 functions, 30 bytes, 15.0000% of code")
+
+    def test_the_rest_behind_flags(self):
+        out = self.run_main("--no-headline")
+        self.assertIn("headline: not computed (--no-headline)", out)
+        self.assertNotIn("matching (O):", out)
+        self.assertNotIn("| Subsystem |", out)
+        out = self.run_main("--status", "--no-headline")
+        self.assertIn("matching (O): 1 functions, 50.0000% of code; usable (O+m): 75.0000%", out)
+        self.assertIn("| `U` not decompiled | 1 | 30 |", out)
+        self.assertNotIn("| Subsystem |", out)
+        out = self.run_main("--subsystems", "--top", "1")
+        self.assertIn("| Subsystem | Functions | Bytes | O | m+M+W |", out)
+        self.assertIn("| game | 2 | 150 | 1 | 1 |", out)
+        self.assertNotIn("| gui |", out)
+
+    def test_summary_lines_with_a_headline(self):
+        overall = progress.tally([r for r in ROWS if r["status"] != "L"], verified=frozenset(), tested=frozenset())
+        lines = progress.summary_lines(overall, {"functions": 1, "bytes": 50})
+        self.assertEqual(lines[0], "done (O, or m proved equivalent): 50.0000% of code (1 functions)")
+        self.assertTrue(lines[1].startswith("headline (matching and clean in form: "))
+        self.assertTrue(lines[1].endswith("25.0000% of code (1 functions)"))
+
+
+class Memo(unittest.TestCase):
+    """The memo of the expensive figures: read back on an unchanged tree, computed again when any input changes
+    (package 11 of the friction audit)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.calls = 0
+        progress._DIGESTS.clear()
+        self.addCleanup(progress._DIGESTS.clear)
+
+    def git(self, *args: str) -> None:
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=self.root, check=True,
+                       capture_output=True)
+
+    def compute(self):
+        self.calls += 1
+        return {"n": self.calls, "list": [1, (2, 3)]}
+
+    def memo(self, label: str = "t"):
+        progress._DIGESTS.clear()   # a new run
+        return progress.memoised("9.9.9", label, self.compute, root=self.root)
+
+    def test_read_back_until_an_input_changes(self):
+        self.git("init", "-q")
+        (self.root / ".gitignore").write_text("build/\n", encoding="utf-8")
+        (self.root / "src").mkdir()
+        (self.root / "src" / "a.cpp").write_text("int a;\n", encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "one")
+        first = self.memo()
+        self.assertEqual(first, {"n": 1, "list": [1, [2, 3]]})   # as JSON has it, both ways
+        self.assertEqual(self.memo(), first)
+        self.assertEqual(self.calls, 1)
+        self.assertEqual(self.memo("other")["n"], 2)   # another label is another value
+        # a tracked file edited, then committed (the index's content hash); an untracked file
+        (self.root / "src" / "a.cpp").write_text("int a = 1;\n", encoding="utf-8")
+        self.assertEqual(self.memo()["n"], 3)
+        self.assertEqual(self.memo()["n"], 3)
+        self.git("commit", "-q", "-am", "two")
+        self.assertEqual(self.memo()["n"], 4)
+        (self.root / "src" / "b.cpp").write_text("int b;\n", encoding="utf-8")
+        self.assertEqual(self.memo()["n"], 5)
+        # check.py's cached diff of a source this tree has, though build/ is ignored
+        cache = self.root / "build" / "check" / "9.9.9"
+        cache.mkdir(parents=True)
+        (cache / "a.o.diff.json").write_text('{"entries": []}', encoding="utf-8")
+        self.assertEqual(self.memo()["n"], 6)
+        (cache / "a.o.diff.json").write_text('{"entries": [{}]}', encoding="utf-8")
+        self.assertEqual(self.memo()["n"], 7)
+        (cache / "gone.o.diff.json").write_text("{}", encoding="utf-8")   # no source here: not read, not keyed
+        self.assertEqual(self.memo()["n"], 7)
+        # --fresh computes again
+        with mock.patch.object(progress, "FRESH", True):
+            self.assertEqual(self.memo()["n"], 8)
+        self.assertEqual(self.memo()["n"], 8)
+
+    def test_no_memo_outside_git_and_a_bounded_folder(self):
+        self.assertIsNone(progress.inputs_digest("9.9.9", self.root))
+        self.assertEqual([self.memo()["n"], self.memo()["n"]], [1, 2])
+        self.git("init", "-q")
+        (self.root / "f").write_text("x", encoding="utf-8")
+        with mock.patch.object(progress, "MEMO_KEEP", 2):
+            for label in ("a", "b", "c"):
+                self.memo(label)
+        self.assertEqual(len(list((self.root / "build" / "progress_memo" / "9.9.9").glob("*.json"))), 2)
 
 
 if __name__ == "__main__":
