@@ -482,7 +482,9 @@ class TypeNames(unittest.TestCase):
                  (3, it.format("base::global::CRntVector<CFoo::SItem>"), 13, None),
                  (4, it.format("base::global::CRntVector<CBar, false>"), 14, None),
                  (5, it.format("base::global::CRntVector<CBaz>"), 15, None)]
-        with mock.patch.object(gt, "pointer_slots", return_value={0x28: 1}):
+        # (no hand-written source defines the made-up slot, so the scan of src/ is left out: friction audit B49)
+        with mock.patch.object(gt, "pointer_slots", return_value={0x28: 1}), \
+                mock.patch.object(gt, "defined_by_hand", return_value=set()):
             out = gt.named_pointers(None, pairs)
         self.assertEqual(sorted(out), [1, 2, 5])
 

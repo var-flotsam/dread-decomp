@@ -61,15 +61,8 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/struct_check.py --base "origin/$BASE_REF"
-      # Barriers and gotos (review of 2026-12-01, Q7): CLAUDE.md wants a one-line comment directly above each one
-      # that stays. The total written without it in the hand-written sources (generated ones not counted) may not
-      # grow against the base; when a file's count rose, each file whose count changed is listed
-      # (tools/fakematch.py --ratchet).
-      - name: Uncommented barriers and gotos (vs base branch)
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: python tools/fakematch.py --ratchet --base "origin/$BASE_REF"
+      # (No barrier-and-goto ratchet: readability form only, 0 failures ever; tools/progress.py --quality and
+      # tools/fakematch.py --list still count them. Friction audit A61, 2026-12-15.)
       # Source debt (#1169, R2-13), blocked narrowly (owner, 2026-12-14, docs/reference.md, "Source debt"): fails a
       # pull request that adds an address-named file or directory (fn_<addr>, game_s<N>) to hand-written src/ or
       # include/, or adds placeholder types (`Unk...`) or address-named files there without newly matching or
@@ -165,18 +158,20 @@ jobs:
       - name: Vtable addresses in form (tools/gen_vtable_addresses.py --check-form)
         if: github.event_name != 'pull_request'
         run: python tools/gen_vtable_addresses.py --check-form
-      - name: Command index current (docs/commands.md)
-        if: github.event_name != 'pull_request'
-        run: python tools/gen_commands.py --check
-      - name: Reflected class headers current (include/reflected/)
-        if: github.event_name != 'pull_request'
-        run: python tools/gen_classes.py --check
+      # (docs/commands.md is no longer tracked: `python tools/gen_commands.py` writes it locally. Friction audit A66,
+      # B57, 2026-12-15.)
+      # The reflected class headers against their generator: a warning on the nightly and manual runs, never a failure
+      # (friction audit A67): check.py compiles what is committed, so a stale header costs no match, and a hand edit a
+      # later regeneration loses shows as a REGRESSION on the pull request that regenerates.
+      - name: Reflected class headers current (include/reflected/; a warning)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python tools/gen_classes.py --check || echo "::warning::include/reflected/ differs from tools/gen_classes.py's output; regenerate it with tools/verify.py --version 2.1.0 --regen gen_classes"
       # The documents a session reads before its first command (CLAUDE.md, the handoff, the follow-ups index), with
-      # their sizes in the job summary, and the handoff's limit of about 100 lines (#1187; tools/doc_sizes.py). Over
-      # its limit, the handoff fails the job: its detail goes to the journal or a follow-ups item.
-      - name: Document sizes (job summary; the handoff's limit)
+      # their sizes in the job summary (#1187; tools/doc_sizes.py). A summary only, never a failure (friction audit
+      # A68).
+      - name: Document sizes (job summary)
         if: github.event_name != 'pull_request'
-        run: python tools/doc_sizes.py --check --summary "$GITHUB_STEP_SUMMARY"
+        run: python tools/doc_sizes.py --summary "$GITHUB_STEP_SUMMARY"
       # The README's status card (tools/status_card.py) for this commit, in the job summary. Tracked files only,
       # never fails the job.
       - name: Status card (job summary)

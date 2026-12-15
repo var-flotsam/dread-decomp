@@ -28,6 +28,21 @@ with runlock.RunLock(sys.argv[1], "holder", wait=0):
     time.sleep(float(sys.argv[2]))
 """
 
+# A run that is killed: contains its children (runlock.contain_children), starts one that sleeps, says whether it is
+# contained and the child's own pid (see HOLDER), and when the test writes a line, terminates itself as a cancelled
+# task is (TerminateProcess on Windows: no cleanup, no atexit, no handle closed by hand).
+DOOMED = """
+import os, signal, subprocess, sys
+sys.path.insert(0, {tools!r})
+from dread import runlock
+contained = runlock.contain_children()
+child = subprocess.Popen([sys.executable, "-c", "import os, time; print(os.getpid(), flush=True); time.sleep(120)"],
+                         stdout=subprocess.PIPE, text=True)
+print(contained, child.stdout.readline().strip(), flush=True)
+sys.stdin.readline()
+os.kill(os.getpid(), signal.SIGTERM)
+"""
+
 
 class RunLockTest(unittest.TestCase):
     def setUp(self):
@@ -163,6 +178,34 @@ class RunLockTest(unittest.TestCase):
         dead = subprocess.Popen([sys.executable, "-c", "pass"])
         dead.wait()
         self.assertFalse(runlock.process_alive(dead.pid))
+
+
+class ContainChildren(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == "win32", "a Windows job object")
+    def test_children_die_with_a_killed_run(self):
+        p = subprocess.Popen([sys.executable, "-c", DOOMED.format(tools=str(TOOLS))], stdin=subprocess.PIPE,
+                             stdout=subprocess.PIPE, text=True)
+        self.addCleanup(lambda: (p.kill(), p.wait(), p.stdin.close(), p.stdout.close()))
+        contained, pid = p.stdout.readline().split()
+        pid = int(pid)
+
+        def orphan():   # whatever the test found, leave no sleeper behind
+            if runlock.process_alive(pid):
+                os.kill(pid, 15)   # TerminateProcess on Windows
+        self.addCleanup(orphan)
+        self.assertEqual(contained, "True")
+        self.assertTrue(runlock.process_alive(pid), "the child runs while its parent does")
+        p.stdin.write("\n")
+        p.stdin.flush()
+        p.wait(30)
+        deadline = time.monotonic() + 10
+        while runlock.process_alive(pid) and time.monotonic() < deadline:
+            time.sleep(0.1)
+        self.assertFalse(runlock.process_alive(pid), "the child of a killed run is still running")
+
+    @unittest.skipIf(sys.platform == "win32", "elsewhere only")
+    def test_nothing_elsewhere(self):
+        self.assertFalse(runlock.contain_children())
 
 
 try:

@@ -10,24 +10,25 @@
 #  - one definition: every src/ file again at -O0 for x86-64 Linux, the IR and objects read back; fails when a name
 #    the linker sees has two bodies or two types, or a function two signatures (`tools/one_definition.py`, R2-12),
 #    and when data/one_definition_known.csv gains a row against the pull request's base.
-#  - tool tests: tools/tests (unittest), including the ones that need the project compiler.
+#  - tool tests: tools/tests (unittest), including the ones that need the project compiler. The tests that run a
+#    tool over the whole repository or fuzz it run only where DREAD_WHOLE_TREE_TESTS is set: a push to main, the
+#    nightly run and a manual run (friction audit B49; tools/tests/_whole_tree.py).
+#    A second job runs them on Windows, without the compiler (those tests skip there), on a push to main, the
+#    nightly run and a manual run only (friction audit A74, B48).
 #  - unset reads: no hand-written source reads a variable before it is set, unless its declaration
 #    says the original program leaves it unset (`tools/fakematch.py --unset --strict`; CLAUDE.md,
 #    "No unset values"). The project compiler's own warnings, syntax only, the whole tree.
-#    A second job runs them on Windows, without the compiler (those tests skip there).
-#  - drafts: how many drafts/ do not build, in the job summary (`tools/drafts.py build-check`, the project
-#    compiler, syntax only). A report, never a failure.
 #
 # Per pull request (2026-12-14, the CI cuts): the port sweep, the unset reads of the sources it changes, and the
-# tool tests when it changes a path they read. On a push to main, the nightly run and a manual run: all of the
-# above on the whole tree, with one definition and the drafts report.
+# Linux tool tests when it changes a path they read. On a push to main, the nightly run and a manual run: all of the
+# above on the whole tree, with one definition and the Windows tool tests. (The drafts build report is run by hand:
+# `tools/drafts.py build-check`; friction audit A72.)
 #
 # A pull request that changes only documentation (every changed path under docs/, CLAUDE.md, or a .md
-# under port/) skips the compile job; a required check counts the skipped job as passing. The tool tests run on a
-# pull request only when it changes a path they read (TOOL_TEST_PATHS below; documents under docs/ and CLAUDE.md
-# among them, so a documents-only pull request runs the Windows tests: issue #1173); the compile job then reports
-# a no-op step in their place. The `docs-only` job decides both, and if it fails everything runs. Pushes to main,
-# the nightly run and manual runs always compile and test.
+# under port/) skips the compile job; a required check counts the skipped job as passing. The Linux tool tests run
+# on a pull request only when it changes a path they read (TOOL_TEST_PATHS below); the compile job then reports a
+# no-op step in their place. The `docs-only` job decides both, and if it fails everything runs. Pushes to main, the
+# nightly run and manual runs always compile and test.
 #
 # Downloads are open-source releases only (LLVM, libc++ headers), hash-pinned and cached. Nothing
 # from orig/ or build/ is read or uploaded. Read-only token; no secrets.
@@ -151,9 +152,11 @@ jobs:
       - name: Tool tests (tools/tests, with the project compiler)
         if: needs.docs-only.result != 'success' || needs.docs-only.outputs.tools == 'true'
         # (all three slices of the operand-roles sweep on a push to main or a manual run, about 30 s more; a pull
-        # request checks slice 1: tools/tests/test_roles_sweep.py)
+        # request checks slice 1: tools/tests/test_roles_sweep.py. The whole-repository and fuzz tests likewise:
+        # tools/tests/_whole_tree.py)
         env:
           DREAD_ROLES_SWEEP: ${{ github.event_name != 'pull_request' && 'all' || '' }}
+          DREAD_WHOLE_TREE_TESTS: ${{ github.event_name != 'pull_request' && '1' || '' }}
         run: python -m unittest discover -s tools/tests -t . -v
       # On a pull request, the hand-written sources under src/ it adds or changes (against HEAD^1, the base side of
       # the merge commit the checkout holds: fetch-depth 2 above); on a push, the nightly run and a manual run, the
@@ -167,13 +170,6 @@ jobs:
           else
             python tools/fakematch.py --unset --strict
           fi
-      # Drafts (drafts/) are built by nothing else, so a header move or rename breaks them silently. A report,
-      # not a gate: how many drafts do not build, in the job summary. On a push, the nightly run and a manual run only
-      # (the CI cuts: a report that never fails). The tool exits 0 whatever it finds and fails only when it cannot
-      # run; `drafts.py build-check --base <ref>` lists the drafts a branch stops building, run by hand.
-      - name: Drafts that do not build (tools/drafts.py build-check, a report)
-        if: github.event_name != 'pull_request'
-        run: python tools/drafts.py build-check --jobs 4 --summary "$GITHUB_STEP_SUMMARY"
       - name: Matching build (tools/check.py --compile-only)
         if: >-
           vars.SELF_HOSTED_CHECK != 'true' ||
@@ -268,16 +264,15 @@ jobs:
 
   # The tools are written and mostly run on Windows, and the job above tests them on Linux only. This runs
   # the same tests on Windows without the project compiler: the tests that need it skip here (they run above).
-  # Not a required check, so it is skipped as a whole on a pull request that changes no TOOL_TEST_PATHS file; it
-  # runs on a documents-only pull request that changes one (the tests read docs/ and CLAUDE.md; issue #1173), where
-  # the compile job is skipped.
+  # On a push to main, the nightly run and a manual run only, never on a pull request (friction audit A74, B48: 8.8
+  # to 14 minutes of a hosted runner per tools pull request, and a flaky failure made the pull request UNSTABLE; the
+  # self-hosted check already runs check.py and its gates on Windows for every pull request). A failure on main
+  # opens or updates the issue "CI failure on main" (nightly.yml); fix forward.
   tool-tests-windows:
     name: tool tests (Windows)
-    needs: docs-only
-    if: >-
-      !cancelled() && (needs.docs-only.result != 'success' || needs.docs-only.outputs.tools == 'true')
+    if: github.event_name != 'pull_request'
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
@@ -288,4 +283,6 @@ jobs:
       - name: Python packages
         run: python -m pip install --quiet pyelftools capstone==5.0.7 lz4
       - name: Tool tests (tools/tests)
+        env:
+          DREAD_WHOLE_TREE_TESTS: "1"
         run: python -m unittest discover -s tools/tests -t .

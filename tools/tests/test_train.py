@@ -626,7 +626,7 @@ class Text(unittest.TestCase):
         text = (ROOT / WF).read_text(encoding="utf-8")
         import re
         pats = {k: re.compile(equiv_audit.workflow_pattern(text, k))
-                for k in ("DECOMP_PATHS", "EQUIV_TOOLS", "ABI_PATHS", "FNLIST_PATHS")}
+                for k in ("DECOMP_PATHS", "EQUIV_TOOLS", "ABI_PATHS")}
         self.assertTrue(ci_records.proof_tool("tools/check.py", pats))
         for paths, lane in ((["src/a.cpp", "include/a.h", "data/functions/main_00.csv", "drafts/INDEX.csv"], "matching"),
                             (["data/equivalence.csv", "data/names.csv", "docs/x.md"], "matching"),

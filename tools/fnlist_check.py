@@ -16,13 +16,15 @@ The table itself (every mode; no game data):
 REF's tip, which may hold rows the change never saw), the set of (address, size) is the same and no row moved into
 or out of L. Such a change is legal only
   - together with a change to a file the generator reads (GENERATOR_INPUTS: the generator, the tools/ modules it
-    loads and the data files those name), and only when the self-hosted check regenerates the list for this pull
-    request and fails a row the generator does not write (--derived). That job runs for a pull request from this
-    repository only, so the waiver needs --regenerated, which the policy job passes for such a pull request alone;
-    a fork's fails here, and the maintainer runs `--version VER --derived` locally (review of 2026-12-08, R2-5).
-    GENERATOR_INPUTS is a list of exact paths: tools/tests/test_decomp_paths.py derives the generator's load-time
-    import closure and the data files it names, and fails when this list, or the self-hosted job's FNLIST_PATHS,
-    differs from that; or
+    loads and the data files those name, data/names.csv excepted), for a pull request from this repository: the
+    self-hosted check's nightly run regenerates the list and fails a row the generator does not write (--derived;
+    on pull requests until 2026-12-15, friction audit A39), so a wrong row is caught within a day. The waiver needs
+    --regenerated, which the policy job passes for such a pull request alone; a fork's fails here, and the
+    maintainer runs `--version VER --derived` locally (review of 2026-12-08, R2-5). data/names.csv is no waiver
+    (friction audit B46): a name decides no address or size, and its inferred names cannot move a row into or out
+    of L, so a names-only change that does fails here. GENERATOR_INPUTS is a list of exact paths:
+    tools/tests/test_decomp_paths.py derives the generator's load-time import closure and the data files it names,
+    and fails when this list differs from that, data/names.csv apart; or
   - with a row of data/function_list_changes.csv (address,change,reason) that the same change adds, one per
     address, so it shows in the diff for review (a re-export of Ghidra's analysis, which no tracked file records:
     the recon and Ghidra export scripts write untracked files under build/, so a change to one waives nothing).
@@ -71,10 +73,11 @@ BASE = 0x7100000000
 ALLOWANCES = "data/function_list_changes.csv"
 # Tracked files that change what tools/gen_functions_csv.py writes: the generator, the tools/ modules it loads (its
 # load-time import closure) and the data files those name, data/functions/ itself excepted. A pull request that
-# changes one of them may change the address, size and L columns when the self-hosted check regenerates the list for
-# it (--regenerated). Exact paths: tools/tests/test_decomp_paths.py derives the set and fails when this one differs.
+# changes one of them may change the address, size and L columns (--regenerated; the nightly run regenerates the list).
+# data/names.csv is left out on purpose (friction audit B46): it changes names only. Exact paths:
+# tools/tests/test_decomp_paths.py derives the set and fails when this one differs, data/names.csv apart.
 GENERATOR_INPUTS = (
-    "data/library_symbols.csv", "data/names.csv", "data/tu_map.csv",
+    "data/library_symbols.csv", "data/tu_map.csv",
     "tools/dread/__init__.py", "tools/dread/library.py", "tools/dread/names.py", "tools/dread/paths.py",
     "tools/gen_functions_csv.py", "tools/hostenv.py", "tools/nso.py", "tools/nso2elf.py",
     "tools/recon/image.py", "tools/recon/reflection.py")
@@ -92,7 +95,7 @@ def _git(*args: str) -> str:
 
 
 # A control character in a file name (tools/changed_paths.py's CONTROL, which tools/policy_check.py refuses too;
-# repeated here so the check loads no more modules than FNLIST_PATHS lists).
+# repeated here so the check loads no more modules than it needs).
 CONTROL = re.compile("[\x00-\x1f\x7f-\x9f\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 
 
