@@ -34,7 +34,8 @@ A switch's value lookup table (the constants a switch whose cases each yield one
 `.rodata` under the project's flags) is checked on the owner's three conditions of 2026-12-08 (value_table,
 compare_value_table, kind `valuetable`): it is the compiler's private table for the function (no symbol, no
 relocation of its own, no other section of our object points into it, and the dispatch that reads it is
-decoded: a compare and an out-of-range branch, then an indexed load from the adrp + add's register), the
+decoded: a compare and an out-of-range branch, then an indexed load from the adrp + add's register, its index
+scaled to the entry by the load itself or by a shift after the branch), the
 original's bytes at the address its instructions encode, in its read-only data, equal ours over every entry
 the compare allows, and nothing else of the original forms or holds an address in it (Original.reaches_into:
 every `adrp` to its page followed through its function, every `adr`, literal load and relocated data cell).
@@ -1289,6 +1290,19 @@ def _bitmask(n: int, immr: int, imms: int, bits: int) -> int | None:
     return out
 
 
+def _shift_left(w: int) -> tuple[int, int, bool, int] | None:
+    """(source register, shift, signed, bits taken from the source) of an `lsl`, `ubfiz` or `sbfiz` by an immediate
+    (UBFM or SBFM placing its field above bit 0: imms < immr), else None. The result is the source's low `bits` bits,
+    zero- or sign-extended, shifted left by `shift`; the 32-bit form clears the upper half."""
+    if w & 0x1F800000 != 0x13000000 or (w >> 29) & 3 not in (0, 2) or w >> 31 != (w >> 22) & 1:
+        return None
+    size = 64 if w >> 31 else 32
+    immr, imms = (w >> 16) & 0x3F, (w >> 10) & 0x3F
+    if immr >= size or imms >= size or imms >= immr:
+        return None
+    return (w >> 5) & 31, size - immr, not (w >> 29) & 3, imms + 1
+
+
 @dataclass(frozen=True)
 class ValueTable:
     """A switch's value lookup table as the load that reads it decodes (value_table): `data` is our table's bytes over
@@ -1326,7 +1340,14 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
 
     where xT is the add's result from the adrp's page. A 64-bit index (lsl, sxtx) must be bounded in all 64 bits:
     a 64-bit compare, a 32-bit write of the index just before a 32-bit compare, or an `and` that clears the upper
-    half. Our table must hold the `count` entries the compare allows."""
+    half. The load may instead take an index scaled before it (Clang scales it once when several loads use it):
+
+        lsl|ubfiz|sbfiz  xS|wS, I, #log2(width)[, #bits]     (after the branch, the last write of S before the load)
+        ldr ...  Rt, [xT, S, uxtw|sxtw|lsl|sxtx]              (no shift of its own)
+
+    where I is the compared index; the shift takes from I bits the compare bounds (its low 32, or all 64 when they
+    are bounded as above), and a sign-extending one a field whose sign bit the compare keeps clear. Our table must
+    hold the `count` entries the compare allows."""
     if not res.section.startswith(".text.") or not res.bytes_match:
         return "not in a function section of its own, or its bytes differ"
     page, lo = res.relocs[page_off], res.relocs[lo_off]
@@ -1367,7 +1388,7 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
     else:
         width = 1 << size
     option, scaled, index = (w >> 13) & 7, (w >> 12) & 1, (w >> 16) & 31
-    if option not in (2, 3, 6, 7) or (width > 1 and not scaled) or index in (31, table_reg):
+    if option not in (2, 3, 6, 7) or index in (31, table_reg):
         return "the load's index is not scaled to the entry, or is the table register"
 
     # The compare: the nearest `b.hi`/`b.hs` before the load, directly after a compare of the index.
@@ -1375,8 +1396,21 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
     cond_off = next((o for o in range(load_off - 4, first - 4, -4) if _is_branch(at(o))), None)
     if cond_off is None or cond_off < 4 or at(cond_off) & 0xFF00001F not in (0x54000008, 0x54000002):
         return "the nearest branch before the load is not a b.hi or b.hs"
+    # An index the load does not scale: the last write of it before the load must be a shift of the compared index
+    # by the entry's width, after the b.hi or b.hs (so in the code the compare guards).
+    compared, scale_off, shift = index, None, None
+    if width > 1 and not scaled:
+        scale_off = next((o for o in range(load_off - 4, cond_off, -4) if index in _writes(at(o))), None)
+        shift = None if scale_off is None else _shift_left(at(scale_off))
+        if shift is None:
+            return "the load's index is not scaled to the entry, in the load or by a shift after the compare"
+        if 1 << shift[1] != width:
+            return f"the shift before the load scales the index by {1 << shift[1]}, not the entry's {width} bytes"
+        if shift[0] in (31, table_reg):
+            return "the shift before the load scales the zero register or the table register"
+        compared = shift[0]
     cmp = at(cond_off - 4)
-    if cmp & 0x7F80001F != 0x7100001F or (cmp >> 5) & 31 != index:
+    if cmp & 0x7F80001F != 0x7100001F or (cmp >> 5) & 31 != compared:
         return "the b.hi or b.hs does not follow a compare of the load's index with an immediate"
     cmp_off = cond_off - 4
     k = (cmp >> 10) & 0xFFF
@@ -1395,12 +1429,13 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
         known = _regs(prev)
         dp = prev & 0x1F800000 in (0x11000000, 0x12000000, 0x12800000, 0x13000000) \
             or prev & 0x1F000000 in (0x0A000000, 0x0B000000)
-        if dp and known is not None and not prev >> 31 and prev & 31 == index:
+        if dp and known is not None and not prev >> 31 and prev & 31 == compared:
             full, start = True, min(start, cmp_off - 4)
 
     # Straight-line from `start` to the load: no branch but the compare's, nothing a branch lands on, the table
     # register written by its add only, the index only by an `and`, a `ubfx #0`, a `mov wI, wI` or a sign extension
-    # that keeps it after the compare.
+    # that keeps it after the compare (up to the shift that scales it, when the load does not: nothing writes the
+    # shift's result after it, as it is the last write of the load's index).
     for o in range(start + 4, load_off, 4):
         v = at(o)
         if o == cond_off:
@@ -1410,25 +1445,39 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
         writes = _writes(v)
         if o > lo_off and table_reg in writes or page_off < o < lo_off and adrp & 31 in writes:
             return "the table register is written between the add and the load"
-        if o > cmp_off and index in writes:
-            if v & 0x7F800000 == 0x12000000 and v & 31 == index and (v >> 5) & 31 == index:   # AND (immediate)
+        if scale_off is not None and o >= scale_off:
+            continue
+        if o > cmp_off and compared in writes:
+            i = compared
+            if v & 0x7F800000 == 0x12000000 and v & 31 == i and (v >> 5) & 31 == i:   # AND (immediate)
                 mask = _bitmask((v >> 22) & 1, (v >> 16) & 0x3F, (v >> 10) & 0x3F, 64 if v >> 31 else 32)
                 if mask is None:
                     return "an and of the index with a mask that does not decode"
                 full = full or not v >> 31 or mask < 1 << 32
-            elif v == 0x2A0003E0 | index << 16 | index:   # MOV wI, wI: zero-extends
+            elif v == 0x2A0003E0 | i << 16 | i:           # MOV wI, wI: zero-extends
                 full = True
-            elif v & 0x7F800000 == 0x53000000 and v & 31 == index and (v >> 5) & 31 == index \
+            elif v & 0x7F800000 == 0x53000000 and v & 31 == i and (v >> 5) & 31 == i \
                     and not (v >> 16) & 0x3F:             # UBFX wI|xI, I, #0, #n (UXTB, UXTH): the low n bits
                 full = full or not v >> 31 or (v >> 10) & 0x3F < 32
-            elif v & 0x7F800000 == 0x13000000 and v & 31 == index and (v >> 5) & 31 == index \
+            elif v & 0x7F800000 == 0x13000000 and v & 31 == i and (v >> 5) & 31 == i \
                     and not (v >> 16) & 0x3F and (v >> 10) & 0x3F < 32 and count - 1 < 1 << ((v >> 10) & 0x3F):
                 full = True                               # SXTB, SXTH, SXTW: the low n bits, whose sign bit the
                                                           # compare keeps clear, so the index itself, in all 64 bits
             else:
                 return ("the index is changed between the compare and the load other than by and, ubfx, mov or a "
                         "sign extension")
-    if option in (3, 7) and not full:
+    if shift is not None:
+        # The shift's result is the entry's offset when what it takes from the index is the bounded index: bits past
+        # the low 32 only when all 64 are bounded, and, sign-extended, a field whose sign bit the compare keeps clear
+        # (a narrower unsigned field only masks the index, which makes it smaller). An offset under 2^31 then reads
+        # the same through every extension the load may apply.
+        if shift[3] > 32 and not full:
+            return "a 64-bit index whose upper half nothing bounds"
+        if shift[2] and count - 1 >= 1 << (shift[3] - 1):
+            return "the shift sign-extends a field whose sign bit the compare does not keep clear"
+        if (count - 1) * width >= 1 << 31:
+            return "the scaled index may not fit the load's 32-bit extension"
+    elif option in (3, 7) and not full:
         return "a 64-bit index whose upper half nothing bounds"
     landing = set()
     for o in range(0, len(code) - 3, 4):

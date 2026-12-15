@@ -106,6 +106,45 @@ LLVM9 = [0x79401808, 0x12844009, 0x0B090108, 0x7100091F, 0x540000C8, 0x93403D08,
          0xB8687920, RET, 0x2A1F03E0, RET]
 LLVM9_PAGE, LLVM9_LO = 24, 28
 
+# DISPATCH with the index scaled before the load instead of in it, into another register, which the load then adds
+# unshifted: the form Clang emits when the scaled index has more than one use (SHARED below). Page at 20, load at 32.
+PRESCALED = [
+    0x79401808,              # 0  ldrh w8, [x0, #12]
+    0x12844009,              # 4  mov  w9, #-0x2201
+    0x0B090108,              # 8  add  w8, w8, w9       (a 32-bit write of the index: its upper half is clear)
+    0x7100091F,              # 12 cmp  w8, #2
+    0x540000C8,              # 16 b.hi 40
+    adrp(9),                 # 20 adrp x9, table
+    add(9, 9, 0),            # 24 add  x9, x9, :lo12:table
+    0x937E7D0A,              # 28 sbfiz x10, x8, #2, #32
+    0xB86A6920,              # 32 ldr  w0, [x9, x10]
+    RET,                     # 36
+    0x2A1F03E0,              # 40 mov  w0, wzr
+    RET,                     # 44
+]
+
+# A switch whose cases each yield three values: one table each, read with one index (the case less 2, compared
+# unsigned with 3), scaled once in place for the three loads, two into float registers and one into an integer one.
+SHARED = [
+    0x51000828,              # 0  sub  w8, w1, #2
+    0x71000D1F,              # 4  cmp  w8, #3
+    0x54000182,              # 8  b.hs 56
+    adrp(9),                 # 12 adrp x9, first
+    add(9, 9, 0),            # 16 add  x9, x9, :lo12:first
+    adrp(10),                # 20 adrp x10, second
+    add(10, 10, 0),          # 24 add  x10, x10, :lo12:second
+    0x937E7D08,              # 28 sbfiz x8, x8, #2, #32
+    adrp(11),                # 32 adrp x11, third
+    add(11, 11, 0),          # 36 add  x11, x11, :lo12:third
+    0xBC686920,              # 40 ldr  s0, [x9, x8]
+    0xBC686941,              # 44 ldr  s1, [x10, x8]
+    0xB8686968,              # 48 ldr  w8, [x11, x8]
+    RET,                     # 52
+    RET,                     # 56
+]
+SHARED_TABLES = [(12, 16, struct.pack("<3f", 1.5, 0.25, 8.0)), (20, 24, struct.pack("<3f", 2.0, -1.0, 0.5)),
+                 (32, 36, struct.pack("<3i", 7, -3, 9))]
+
 
 def ours(words=DISPATCH, table=VALUES, users=1, table_relocs=None, symbol=".rodata", diff=(), page_off=PAGE_OFF,
          lo_off=LO_OFF):
@@ -115,6 +154,17 @@ def ours(words=DISPATCH, table=VALUES, users=1, table_relocs=None, symbol=".roda
               lo_off: asmdiff.ObjReloc(277, symbol, 0x10, section=True)}
     n = 4 * len(words)
     return asmdiff.FunctionResult("fn_7100001000", TEXT, n, n, list(diff), relocs, data, ".text.fn_7100001000")
+
+
+def ours_tables(words, tables):
+    """ours() with several private tables: `tables` lists (page offset, low-half offset, table)."""
+    data = tuple(asmdiff.ObjData((page_off,), table, {}, 1) for page_off, _lo_off, table in tables)
+    relocs = {}
+    for i, (page_off, lo_off, _table) in enumerate(tables):
+        relocs[page_off] = asmdiff.ObjReloc(275, ".rodata", 0x10 * (i + 1), section=True)
+        relocs[lo_off] = asmdiff.ObjReloc(277, ".rodata", 0x10 * (i + 1), section=True)
+    n = 4 * len(words)
+    return asmdiff.FunctionResult("fn_7100001000", TEXT, n, n, [], relocs, data, ".text.fn_7100001000")
 
 
 class ModuleOriginal:
@@ -268,6 +318,79 @@ class Decode(unittest.TestCase):
         self.assertIsNone(self.table(symbol=".data"))
         self.assertIsNone(self.table(diff=[1]))          # bytes that differ: equiv_test's to judge
 
+    def test_an_index_scaled_before_the_load_decodes(self):
+        t = self.table(PRESCALED)
+        self.assertEqual((t.width, t.count, t.load, t.data), (4, 3, 32, VALUES))
+        for shift in (0xD37E7D0A,                         # ubfiz x10, x8, #2, #32
+                      0x531E750A,                         # lsl w10, w8, #2
+                      0xD37EF50A):                        # lsl x10, x8, #2 (x8 bounded in all 64 bits: the add at 8)
+            words = list(PRESCALED)
+            words[7] = shift
+            self.assertEqual(self.table(words).count, 3, f"{shift:#x}")
+        words = list(PRESCALED)
+        words[8] = 0xBC6A6920                             # ldr s0, [x9, x10]
+        self.assertEqual(self.table(words).width, 4)
+        words[8] = 0xB86A4920                             # ldr w0, [x9, w10, uxtw]
+        self.assertEqual(self.table(words).width, 4)
+        words[7], words[8] = 0x937E7D08, 0xB8686920       # in place: sbfiz x8, x8, #2, #32; ldr w0, [x9, x8]
+        self.assertEqual(self.table(words).count, 3)
+
+    def test_one_index_scaled_once_for_three_tables(self):
+        res = ours_tables(SHARED, SHARED_TABLES)
+        found = [asmdiff.value_table(res, code(SHARED), page_off, lo_off) for page_off, lo_off, _ in SHARED_TABLES]
+        self.assertEqual([(t.width, t.count, t.load, t.data) for t in found],
+                         [(4, 3, load, table) for load, (_, _, table) in zip((40, 44, 48), SHARED_TABLES)])
+
+    def test_a_shift_other_than_the_entry_width_is_not_decoded(self):
+        def why(words, **kw):
+            return asmdiff.value_table_why(ours(words, **kw), code(words), PAGE_OFF, LO_OFF)
+        words = list(PRESCALED)
+        words[7] = 0x937D7D0A                             # sbfiz x10, x8, #3, #32: 8 bytes a step, entries of 4
+        self.assertIn("scales the index by 8, not the entry's 4 bytes", why(words))
+        words[7] = 0xD37FF90A                             # lsl x10, x8, #1
+        self.assertIn("scales the index by 2, not the entry's 4 bytes", why(words))
+        words[7], words[8] = 0xD37EF50A, 0xF86A6920       # lsl x10, x8, #2; ldr x0, [x9, x10]: entries of 8
+        self.assertIn("scales the index by 4, not the entry's 8 bytes", why(words, table=VALUES * 2))
+        words[8] = 0x786A6920                             # ldrh w0, [x9, x10]: entries of 2
+        self.assertIn("scales the index by 4, not the entry's 2 bytes", why(words))
+        words[7], words[8] = 0x937E7D0A, 0xB86A7920       # sbfiz, then the load's own lsl #2 too: scaled twice
+        self.assertIn("does not follow a compare of the load's index", why(words))
+
+    def test_a_scaled_index_keeps_the_other_conditions(self):
+        def why(words, page_off=PAGE_OFF, lo_off=LO_OFF, **kw):
+            res = ours(words, page_off=page_off, lo_off=lo_off, **kw)
+            return asmdiff.value_table_why(res, code(words), page_off, lo_off)
+        words = list(PRESCALED)
+        words[2], words[7] = 0x937E7D0A, NOP              # the shift before the compare
+        self.assertIn("by a shift after the compare", why(words))
+        words = list(PRESCALED)
+        words[7] = 0x937E7D6A                             # sbfiz x10, x11: not the compared index
+        self.assertIn("does not follow a compare of the load's index", why(words))
+        words[7] = 0x937E7D2A                             # sbfiz x10, x9: the table register
+        self.assertIn("the zero register or the table register", why(words))
+        words = list(PRESCALED)
+        words[2], words[7] = NOP, 0xD37EF50A              # lsl x10, x8, #2 takes all 64 bits; nothing bounds the top
+        self.assertIn("upper half nothing bounds", why(words))
+        words[7] = 0x937E7D0A                             # sbfiz #2, #32 takes the low 32, which the compare bounds
+        self.assertEqual(why(words).count, 3)
+        words[7], words[3] = 0xD37EF50A, 0xF100091F       # lsl x10 after a 64-bit compare
+        self.assertEqual(why(words).count, 3)
+        words = list(PRESCALED)
+        words[7] = 0x937E050A                             # sbfiz x10, x8, #2, #2: entry 2 sets the field's sign bit
+        self.assertIn("sign bit the compare does not keep clear", why(words))
+        words[7] = 0xD37E050A                             # ubfiz x10, x8, #2, #2: entries 0-2 fit in two bits
+        self.assertEqual(why(words).count, 3)
+        words = list(PRESCALED)
+        words[11] = b(-4)                                 # at 44: b 28, onto the shift
+        self.assertIn("a branch of the function lands", why(words))
+        # Between the shift and the third table's load: the index rewritten, or the table register
+        words = list(SHARED)
+        words[10] = 0x11000508                            # add w8, w8, #1 after the shift
+        self.assertIn("not scaled to the entry", why(words, 32, 36, table=SHARED_TABLES[2][2]))
+        words = list(SHARED)
+        words[11] = mov_x(11, 0)                          # mov x11, x0
+        self.assertIn("table register is written", why(words, 32, 36, table=SHARED_TABLES[2][2]))
+
 
 @unittest.skipUnless(asmdiff, "needs pyelftools")
 class Compare(unittest.TestCase):
@@ -284,6 +407,14 @@ class Compare(unittest.TestCase):
 
     def test_the_same_table_nobody_else_reaches_is_checked(self):
         self.assertChecked(self.report())
+
+    def test_an_index_scaled_before_the_load_meets_the_same_three_conditions(self):
+        self.assertChecked(self.report(res=ours(PRESCALED), words=PRESCALED))
+        rep = self.report(res=ours(PRESCALED), words=PRESCALED, table=struct.pack("<3I", 2, 4, 1))
+        self.assertEqual([(m.kind, m.actual) for m in rep.mismatches], [("valuetable", TABLE)])
+        same = lambda at: [adrp(8, at, TABLE), add(8, 8, TABLE & 0xFFF), 0xB8605900, RET]   # ldr w0, [x8, w0, uxtw #2]
+        self.assertUnchecked(self.report(res=ours(PRESCALED), words=PRESCALED, others=[same]))
+        self.assertUnchecked(self.report(res=ours(PRESCALED, users=2), words=PRESCALED))
 
     def test_a_different_entry_fails(self):
         rep = self.report(table=struct.pack("<3I", 2, 4, 1))
@@ -486,6 +617,19 @@ extern "C" int fn_7100000300(int x) {
     switch (x) { case 10: return 1; case 11: return -3; case 12: return 9; case 13: return 4; case 14: return 7;
                  case 15: return 2; default: return 5; }
 }
+struct V { float a; float b; int c; };
+extern "C" void fn_7100000400(V* v, int id) {
+    float a, b; int c;
+    switch (id) {
+    case 2: a = 1.5f; b = 2.0f; c = 7; break;
+    case 3: a = 0.25f; b = -1.0f; c = 3; break;
+    case 4: a = 8.0f; b = 0.5f; c = 9; break;
+    case 5: a = 3.0f; b = 6.0f; c = 1; break;
+    case 6: a = 0.75f; b = 4.0f; c = 2; break;
+    default: return;
+    }
+    v->a = a; v->b = b; v->c = c;
+}
 """
 
 
@@ -542,6 +686,21 @@ class Compiled(unittest.TestCase):
             self.assertEqual([d.users for d in fn.rodata], [2], symbol)
             self.assertIsNone(asmdiff.value_table(res, fn.code, page_off, lo_off))
         self.assertEqual(len(addends), 1)   # one table, at one place in .rodata
+
+    def test_three_tables_read_with_one_scaled_index(self):
+        # the compiler scales the index once for the three loads (the scaled index has several uses), which then add
+        # it unshifted
+        fn, res, _, _ = self.decode("fn_7100000400")
+        found = []
+        for page_off, r in sorted(fn.relocs.items()):
+            if r.section and r.type == 275:
+                lo_off = next(o for o, r2 in sorted(fn.relocs.items()) if o > page_off and r2.type == 277
+                              and r2.addend == r.addend)
+                found.append(asmdiff.value_table_why(res, fn.code, page_off, lo_off))
+        self.assertEqual(sorted((t.width, t.count, t.data) for t in found if isinstance(t, asmdiff.ValueTable)),
+                         sorted([(4, 5, struct.pack("<5f", 1.5, 0.25, 8.0, 3.0, 0.75)),
+                                 (4, 5, struct.pack("<5f", 2.0, -1.0, 0.5, 6.0, 4.0)),
+                                 (4, 5, struct.pack("<5i", 7, 3, 9, 1, 2))]), found)
 
 
 if __name__ == "__main__":

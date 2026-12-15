@@ -392,7 +392,8 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   range (`switch.table.*`), and since #1172 `check.py` verifies it instead of a raise allowing it (kind
   `valuetable`, `asmdiff.value_table`): no symbol of our object covers it, it carries no relocation, only the
   function's own section points into it, and the dispatch that reads it is decoded (a compare, an out-of-range
-  branch, an indexed load from the adrp + add's register, in straight-line code no branch lands in); the
+  branch, an indexed load from the adrp + add's register, its index scaled to the entry by the load or by an `lsl`,
+  `ubfiz` or `sbfiz` after the branch, in straight-line code no branch lands in); the
   original's bytes at the address its instructions encode, in its read-only data, equal ours over every entry the
   compare allows (else a `RELOC ... valuetable` line); and nothing else of the original forms or holds an address
   in it: every `adrp` to its page in another function is followed through that function's code until the page
