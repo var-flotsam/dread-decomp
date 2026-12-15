@@ -383,8 +383,8 @@ def claim(a, verdict="proved", digest="a3:x"):
 
 
 class Halves(unittest.TestCase):
-    """R2-4: a pull request that changes a proof tool judges a bounded sample of unchanged rows; the nightly judges
-    one part in seven; the workflow has a switch for each."""
+    """R2-4: a pull request that changes a proof tool judges a bounded sample of unchanged rows, behind its own
+    switch. (The nightly half, one part in seven, is gone since 2026-12-15: the owner's decision 6.)"""
 
     def test_the_unchanged_sample_is_bounded_seeded_and_unchanged_only(self):
         base = {a: claim(a) for a in range(0x100, 0x100 + 100 * 4, 4)}
@@ -396,15 +396,6 @@ class Halves(unittest.TestCase):
         self.assertEqual(got, equiv_audit.unchanged_sample(head, base, 12, "abc"))
         self.assertNotEqual(set(got), set(equiv_audit.unchanged_sample(head, base, 12, "def")))
 
-    def test_the_rotation_covers_every_claim_once(self):
-        table = {a: claim(a) for a in range(0x7100000000, 0x7100000000 + 300 * 4, 4)}
-        table[1] = claim(1, "inconclusive")
-        parts = [equiv_audit.rotation(table, p, 7) for p in range(7)]
-        self.assertEqual(sum(len(p) for p in parts), 300)
-        self.assertEqual(set().union(*parts), {a for a in table if a != 1})
-        self.assertTrue(all(parts))
-        self.assertEqual({equiv_audit.todays_part(7, d) for d in range(700000, 700007)}, set(range(7)))
-
     def test_tools_changed_needs_a_seed(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch("sys.stderr"), mock.patch("builtins.print"), \
                 mock.patch("sys.argv", [
@@ -414,31 +405,18 @@ class Halves(unittest.TestCase):
                 equiv_audit.main()
             self.assertEqual(e.exception.code, 2)
 
-    def test_rotate_judges_tonight_s_part_only(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            table = Path(tmp) / "eq.csv"
-            rows = {a: claim(a) for a in range(0x7100000000, 0x7100000000 + 70 * 4, 4)}
-            equiv_test.write_table(rows, table)
-            seen = []
-            with mock.patch.object(equiv_audit, "run", lambda v, t, only, *a: seen.append(only) or 0), \
-                    mock.patch("builtins.print"), mock.patch("sys.argv", [
-                        "equiv_audit.py", "run", "--version", "2.1.0", "--table", str(table), "--rotate", "7",
-                        "--day", "700003"]):
-                self.assertEqual(equiv_audit.main(), 0)
-        part = equiv_audit.todays_part(7, 700003)
-        self.assertEqual(seen, [equiv_audit.rotation(rows, part, 7)])
-
-    def test_the_workflow_has_a_switch_for_each_half(self):
+    def test_the_workflow_has_the_pull_request_s_switch_and_no_other_re_judge(self):
         text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
             encoding="utf-8")
         self.assertIn("vars.SELF_HOSTED_EQUIV_PR == 'true'", text)
-        self.assertIn("vars.SELF_HOSTED_EQUIV_NIGHTLY == 'true'", text)
+        # (the owner, 2026-12-15, decision 6: no nightly or full re-judge, no rotation, no by-hand dispatch of one)
+        self.assertNotIn("SELF_HOSTED_EQUIV_NIGHTLY", text)
+        self.assertNotIn("--rotate", text)
+        self.assertNotRegex(text, r"(?m)^  rejudge:")
+        self.assertNotRegex(text, r"(?m)^      rejudge\w*:")
         self.assertNotRegex(text, r"vars\.SELF_HOSTED_EQUIV\b(?!_)")
         self.assertIn("EQUIV_TOOLS:", text)
         self.assertIn("--tools-changed --seed", text)
-        self.assertIn("--rotate 7", text)
-        nightly = text.index("vars.SELF_HOSTED_EQUIV_NIGHTLY == 'true'")
-        self.assertIn("github.event_name == 'schedule'", text[nightly - 80:nightly])
         self.assertIn("--seed $base:$PR_NUMBER", text)                      # (not the head commit)
         self.assertIn("pr-rows", text)
         self.assertIn(f"--budget {equiv_audit.PR_BUDGET:g} --limit {equiv_audit.PR_LIMIT:g}", text)
@@ -447,18 +425,30 @@ class Halves(unittest.TestCase):
         self.assertNotIn("equiv_rows != ''", text[step:step + 300])         # (runs with no changed row too)
 
     def test_the_worst_case_fits_the_step_s_timeout(self):
+        # (no cap since 2026-12-15: the `changes` job computes both timeouts for the rows it lists, timeouts())
         text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
             encoding="utf-8")
         step = text[text.index("- name: Verdicts this pull request adds or changes"):]
-        minutes = int(step.split("timeout-minutes:", 1)[1].split()[0])
-        rows = equiv_audit.CAP + equiv_audit.SAMPLE
-        worst = rows * (equiv_audit.PR_LIMIT + 2 * equiv_audit.PR_LIMIT) / 60
-        self.assertLessEqual(worst + 10, minutes)                           # (10: pr-rows' build)
+        self.assertEqual(step.split("timeout-minutes:", 1)[1].split("\n", 1)[0].strip(),
+                         "${{ fromJSON(needs.changes.outputs.equiv_minutes || '210') }}")
+        check = text[text.index("\n  check:"):text.index("\n  record:")]
+        self.assertIn("timeout-minutes: ${{ fromJSON(needs.changes.outputs.equiv_job_minutes || '390') }}", check)
+        changes = text[text.index("\n  changes:"):text.index("\n  check:")]
+        self.assertIn("equiv_minutes: ${{ steps.equiv.outputs.minutes }}", changes)
+        self.assertIn("equiv_job_minutes: ${{ steps.equiv.outputs.job_minutes }}", changes)
+        self.assertIn('--timeouts-out "$RUNNER_TEMP/eq_timeouts.txt"', changes)
+        self.assertIn('cat "$RUNNER_TEMP/eq_timeouts.txt" >> "$GITHUB_OUTPUT"', changes)
+        for rows in (0, 1, 16, 100, 1000):
+            step_minutes, job_minutes = equiv_audit.timeouts(rows)
+            worst = rows * (equiv_audit.PR_LIMIT + 2 * equiv_audit.PR_LIMIT) / 60
+            self.assertLessEqual(worst + 10, step_minutes)                  # (10: pr-rows' build)
+            self.assertLessEqual(step_minutes + 60, job_minutes)            # (the check itself: an hour or so)
+            self.assertGreaterEqual(job_minutes, 390)
         self.assertLess(5 * equiv_audit.PR_BUDGET, equiv_audit.PR_LIMIT)    # (the cross-check stops first)
 
 
 class PullRequestRows(unittest.TestCase):
-    """R2-4, fail-closed (the review of #1163): past the cap the pull-request half fails; a row counts as unchanged
+    """R2-4 and the review of #1163: every changed row is judged (no cap since 2026-12-15); a row counts as unchanged
     only when its change is format-only and the restamp is verified on the code."""
 
     def test_format_only(self):
@@ -474,28 +464,7 @@ class PullRequestRows(unittest.TestCase):
         head = {1: dict(b, digest="a3:y"), 2: dict(base[2], detail="new")}
         self.assertEqual(equiv_audit.changed(base, head), ([2], [1]))
 
-    HEAD = "0123456789abcdef0123456789abcdef01234567"
-
-    def run_of(self, head=HEAD, conclusion="success", event="workflow_dispatch", job="success"):
-        return {"databaseId": 7, "headSha": head, "event": event, "conclusion": conclusion,
-                "jobs": [{"name": "check", "conclusion": "success"},
-                         {"name": equiv_audit.REJUDGE_JOB, "conclusion": job}]}
-
-    def test_the_label_counts_only_with_a_full_re_judge_of_the_head(self):
-        ok = equiv_audit.over_cap_accepted
-        self.assertTrue(ok(self.HEAD, True, [self.run_of()])[0])
-        self.assertFalse(ok(self.HEAD, False, [self.run_of()])[0])                    # (no label)
-        self.assertFalse(ok(self.HEAD, True, [])[0])                                  # (no run)
-        other = "f" * 40
-        self.assertFalse(ok(other, True, [self.run_of()])[0])                         # (a push after the label)
-        self.assertFalse(ok(self.HEAD, True, [self.run_of(job="skipped")])[0])        # (`rejudge` not ticked)
-        self.assertFalse(ok(self.HEAD, True, [self.run_of(job="failure")])[0])
-        self.assertFalse(ok(self.HEAD, True, [self.run_of(conclusion="failure")])[0])
-        self.assertFalse(ok(self.HEAD, True, [self.run_of(event="pull_request")])[0])
-        self.assertFalse(ok(self.HEAD, True, [dict(self.run_of(), jobs=None)])[0])
-        self.assertFalse(ok("", True, [self.run_of(head="")])[0])                    # (no head to tie it to)
-
-    def pr_rows(self, changed, formats=None, verified=(), accepted=False, sample=(), runs=None):
+    def pr_rows(self, changed, formats=None, verified=(), sample=()):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             table = t / "eq.csv"
@@ -505,47 +474,40 @@ class PullRequestRows(unittest.TestCase):
             equiv_audit.write_addresses(t / "sample.txt", list(sample))
             argv = ["equiv_audit.py", "pr-rows", "--version", "2.1.0", "--table", str(table), "--rows",
                     str(t / "rows.txt"), "--formats", str(t / "formats.txt"), "--sample", str(t / "sample.txt"),
-                    "--out", str(t / "out.txt"), "--head", self.HEAD, "--repo", "o/r"] + \
-                (["--over-cap-label"] if accepted else [])
-            runs = [self.run_of()] if runs is None else runs
+                    "--out", str(t / "out.txt")]
             with mock.patch("sys.argv", argv), mock.patch("builtins.print") as out, \
-                    mock.patch.object(equiv_audit, "restamp_verified", lambda v, pairs, head: set(verified)), \
-                    mock.patch.object(equiv_audit, "dispatch_runs", lambda repo, head, branch="": runs), \
-                    mock.patch.object(equiv_audit, "older_head_clean",     # (no git here: an earlier commit refused)
-                                      lambda *a: (False, "not an ancestor (test)")), \
-                    mock.patch.object(equiv_audit, "same_inputs", lambda *a: (True, "same (test)")):
+                    mock.patch.object(equiv_audit, "restamp_verified", lambda v, pairs, head: set(verified)):
                 rc = equiv_audit.main()
             got = sorted(equiv_audit.read_addresses([f"@{t / 'out.txt'}"])) if (t / "out.txt").is_file() else None
         return rc, got, " ".join(str(c[0][0]) for c in out.call_args_list if c[0])
 
-    def test_at_the_cap_every_row_is_judged(self):
+    def test_every_changed_row_is_judged_with_no_cap(self):
         rc, got, _ = self.pr_rows(list(range(1, 13)), sample=[50])
         self.assertEqual((rc, got), (0, list(range(1, 13)) + [50]))
+        rc, got, _ = self.pr_rows(list(range(1, 90)), sample=[95])        # (it was 12: the owner, 2026-12-15)
+        self.assertEqual((rc, got), (0, list(range(1, 90)) + [95]))
 
-    def test_past_the_cap_it_fails_and_samples_nothing(self):
-        rc, got, said = self.pr_rows(list(range(1, 14)))
-        self.assertEqual((rc, got), (1, None))
-        self.assertIn("a full re-judge is required", said)
-        self.assertIn(equiv_audit.OVER_CAP_LABEL, said)
+    def test_pr_rows_takes_no_head_repo_or_label_any_more(self):
+        for gone in (["--cap", "12"], ["--over-cap-label"], ["--head", "f" * 40], ["--repo", "o/r"],
+                     ["--branch", "b"], ["--base-commit", "f" * 40]):
+            with tempfile.TemporaryDirectory() as tmp, mock.patch("sys.stderr"), mock.patch("builtins.print"), \
+                    mock.patch("sys.argv", ["equiv_audit.py", "pr-rows", "--version", "2.1.0", "--rows",
+                                            str(Path(tmp) / "r.txt"), "--out", str(Path(tmp) / "o.txt"), *gone]):
+                with self.assertRaises(SystemExit) as e:
+                    equiv_audit.main()
+                self.assertEqual(e.exception.code, 2, gone)
 
-    def test_with_the_label_past_the_cap_a_fixed_sample_is_still_judged(self):
-        rc, got, _ = self.pr_rows(list(range(1, 30)), accepted=True)
-        self.assertEqual((rc, len(got)), (0, equiv_audit.CAP))
-
-    def test_with_the_label_but_no_re_judge_of_the_head_it_still_fails(self):
-        rc, got, said = self.pr_rows(list(range(1, 30)), accepted=True, runs=[self.run_of(head="e" * 40)])
-        self.assertEqual((rc, got), (1, None))
-        self.assertIn("not accepted", said)
-        rc, _, _ = self.pr_rows(list(range(1, 30)), accepted=True, runs=[self.run_of(job="skipped")])
-        self.assertEqual(rc, 1)
-
-    def test_the_workflow_ties_the_label_to_the_head(self):
+    def test_the_check_job_reads_no_run_and_no_label(self):
         text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
             encoding="utf-8")
-        check = text[text.index("\n  check:"):text.index("\n  rejudge:")]
-        self.assertIn("actions: read", check)
-        # (granted by job, never to the whole workflow: the `changes` job has it too since 2026-12-15, for the record
-        # of the pull request a push merged, friction audit A16)
+        check = text[text.index("\n  check:"):text.index("\n  record:")]
+        self.assertNotIn("actions: read", check)
+        self.assertNotIn("GH_TOKEN", check)
+        self.assertNotIn("--over-cap", text)
+        self.assertNotIn("equiv-full-rejudge-read", text)
+        self.assertNotIn("equiv_accepted", text)
+        # (granted by job, never to the whole workflow: the `changes` job has it, for the record of the pull request
+        # a push merged, friction audit A16)
         self.assertNotIn("actions: read", text[text.index("\npermissions:"):text.index("\njobs:")])
         granted, job = set(), None
         for ln in text[text.index("\njobs:"):].splitlines():
@@ -554,17 +516,13 @@ class PullRequestRows(unittest.TestCase):
                 job = m.group(1)
             elif ln.strip() == "actions: read":
                 granted.add(job)
-        self.assertEqual(granted, {"changes", "check"})
-        self.assertIn("--head $env:PR_HEAD --repo $env:REPO", check)
-        self.assertIn("GH_TOKEN: ${{ github.token }}", check)
-        self.assertNotIn("--over-cap-accepted", text)
-        self.assertIn(f"name: {equiv_audit.REJUDGE_JOB}", text)
+        self.assertEqual(granted, {"changes"})
 
     def test_the_step_clears_its_inputs_and_writes_them_from_arrays(self):
         # Set-Content fed nothing leaves the file of the last run on the persistent runner (#1216 over #1218).
         text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
             encoding="utf-8")
-        check = text[text.index("\n  check:"):text.index("\n  rejudge:")]
+        check = text[text.index("\n  check:"):text.index("\n  record:")]
         step = check[check.index("Verdicts this pull request adds or changes"):]
         self.assertIn("'changed.txt', 'formats.txt', 'sample.txt', 'rows.txt'", step)
         self.assertIn("Remove-Item -Force -ErrorAction SilentlyContinue", step)
@@ -572,7 +530,7 @@ class PullRequestRows(unittest.TestCase):
             self.assertRegex(step, rf"Set-Content [^\n]*{name}\.txt' -Value @\(")
         self.assertNotRegex(step, r"\| Set-Content")
 
-    def test_the_over_cap_label_reaches_the_script_as_one_argument(self):
+    def test_the_times_file_reaches_the_script_as_its_arguments(self):
         # A bare `if` yielding one string is unrolled, and splatting a string passes its characters (#1216).
         import os
         import re
@@ -581,9 +539,9 @@ class PullRequestRows(unittest.TestCase):
         import sys
         text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "check-local.yml").read_text(
             encoding="utf-8")
-        check = text[text.index("\n  check:"):text.index("\n  rejudge:")]
+        check = text[text.index("\n  check:"):text.index("\n  record:")]
         step = check[check.index("Verdicts this pull request adds or changes"):]
-        line = re.search(r"^\s*(\$accept = [^\n]*)$", step, re.M).group(1)
+        line = re.search(r"^\s*(\$times = [^\n]*)$", step, re.M).group(1)
         self.assertIn("@(if", line)
         ps = shutil.which("powershell.exe")
         if ps is None:
@@ -592,12 +550,14 @@ class PullRequestRows(unittest.TestCase):
             # A native stub: a PowerShell function would bind a splatted string whole and hide the bug.
             stub = Path(tmp) / "stub.py"
             stub.write_text("import sys\nfor a in sys.argv[1:]:\n    print('arg=' + a)\n", encoding="ascii")
-            script = Path(tmp) / "accept.ps1"
+            script = Path(tmp) / "times.ps1"
             script.write_text(
-                f"$py = '{sys.executable}'\n" + line + f"\n& $py '{stub}' one @accept two\n", encoding="ascii")
-            for accepted, want in (("true", ["arg=one", "arg=--over-cap-label", "arg=two"]),
-                                   ("false", ["arg=one", "arg=two"])):
-                env = dict(os.environ, ACCEPTED=accepted)
+                f"$py = '{sys.executable}'\n" + line + f"\n& $py '{stub}' one @times two\n", encoding="ascii")
+            for value, want in (("t.csv", ["arg=one", "arg=--times", "arg=t.csv", "arg=two"]),
+                                ("", ["arg=one", "arg=two"])):
+                env = {k: v for k, v in os.environ.items() if k != "DREAD_EQUIV_TIMES"}
+                if value:
+                    env["DREAD_EQUIV_TIMES"] = value
                 done = subprocess.run([ps, "-NoProfile", "-NonInteractive", "-File", str(script)],
                                       capture_output=True, text=True, env=env)
                 self.assertEqual(done.returncode, 0, done.stderr)
@@ -619,8 +579,8 @@ class PullRequestRows(unittest.TestCase):
         self.assertEqual((rc, got), (0, [1, 2]))
         rc, got, _ = self.pr_rows([1, 2], formats=list(range(10, 30)), verified=range(10, 25))
         self.assertEqual((rc, got), (0, [1, 2, 25, 26, 27, 28, 29]))
-        rc, _, _ = self.pr_rows([1, 2], formats=list(range(10, 30)), verified=())
-        self.assertEqual(rc, 1)
+        rc, got, _ = self.pr_rows([1, 2], formats=list(range(10, 30)), verified=())   # (22 rows: no cap now)
+        self.assertEqual((rc, got), (0, [1, 2, *range(10, 30)]))
 
     def test_restamp_verified_takes_only_an_older_format_of_today_s_code(self):
         f = SimpleNamespace(code=CODE, relocs={}, rodata=(), statics=())

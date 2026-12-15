@@ -57,7 +57,7 @@ env:
   # them; a push to main and the nightly run always do, so a test that reads src/ and breaks is caught there. One
   # line, as in check-local.yml.
   TOOL_TEST_PATHS: >-
-    ^tools/|^\.github/|^\.claude/|^docs/|^(CLAUDE|CONTRIBUTING|README)\.md$|^lib/|^\.git(modules|attributes)$|^data/(?!functions/|(inline_statics|reloc_ceiling|equivalence|verdict_runs)\.csv$)
+    ^tools/|^\.github/|^\.claude/|^docs/|^(CLAUDE|CONTRIBUTING|README)\.md$|^lib/|^\.git(modules|attributes)$|^data/(?!functions/|(inline_statics|reloc_ceiling|equivalence)\.csv$)
 
 # A newer run of the same ref cancels the running one.
 concurrency:

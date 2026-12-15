@@ -204,8 +204,8 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
    verdict, or whose verdict `equiv_test.py` did not record (a `not recorded:` line), goes back to `drafts/` by
    itself (`drafts.py add <file> <addr> --from <run> --replace --remove`); one that runs out of minutes stays a
    draft, and the step says so. Promote keeps the draft's file name, and holds a draft whose name is taken there
-   already. A `--write` run killed at its minutes (or the step's) rewrites `data/equivalence.csv` and
-   `data/verdict_runs.csv` in place, so `finish` puts both back as they were before it ran and says so.
+   already. A `--write` run killed at its minutes (or the step's) rewrites `data/equivalence.csv` in place, so
+   `finish` puts it back as it was before it ran and says so.
 9. **Readability**, on the run's sources: the files under `src/` added or changed since the merge base with
    `origin/main`, staged, unstaged or untracked, generated folders aside. `PY tools/fakematch.py --unset --strict
    <the run's sources>` (as CI runs it) lists every read of a variable that is not set; `finish` sends each such
@@ -225,14 +225,16 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
     trees `git add -A` would commit before and after it). This step is as it was before the 2026-12-15 audit: the
     owner's decision on the declaration and layout gates is still open.
 11. **The gates**, on the finished tree: the ones that keep a byte match honest, `PY tools/check.py --version
-    2.1.0 --update` (no `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line; `EQUIV-PRUNE`
+    2.1.0 --update` (no `REGRESSION`, `DUPLICATE`, `EQUIV` or hand-written `RELOC` line; `REFS`, `EQUIV-STALE` and
+    `EQUIV-DEMOTE` lines are warnings since 2026-12-15, and a demoted row, written `stale` into
+    `data/equivalence.csv` by `--update`, is committed with the rest; `EQUIV-PRUNE`
     lines are handled by `equiv_test.py --prune --write`, and check.py is not run again), `PY
     tools/lost_matches.py --base origin/main`, and `PY tools/policy_check.py --tree <the tree step 12 would commit>
     --against origin/main` (untracked and modified files included); and the declaration and layout gates, kept
     while the owner's decision on them is open, `PY tools/decl_check.py --strict --base origin/main` (PASS) and
     `PY tools/struct_check.py --base origin/main` (PASS: no type name gained a second, different definition).
-    Every gate runs, so one stop lists them all. The rest is CI's: it judges the pushed commit. A `REFS` line on a registers-only function is a wrong callee
-    or global: fix it or send the file back. A check.py that runs past the step's time may leave
+    Every gate runs, so one stop lists them all. The rest is CI's: it judges the pushed commit. A `REFS` line on a
+    registers-only function is a wrong callee or global, which no proof will pass: fix it or send the file back. A check.py that runs past the step's time may leave
     `data/functions/` half-written: `git checkout -- data/functions` by hand.
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
     and open the pull request with `build/lean/pr_body.md` as `finish` wrote it, as soon as the batch is done:

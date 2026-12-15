@@ -17,11 +17,16 @@ second (tools/dread/branch_ranges.py, from #1233) runs forward from the entry ov
 jump tables. A row's `argument` names the one that proved it, and every reader runs that one.
   --check                    every row: well formed, its digest the original's code, its proof holding with the
                              argument it records; and every verdict of data/equivalence.csv that notes it rests on
-                             rows ("unflippable <key>" in its detail) still rests on exactly those (the check job)
+                             rows ("unflippable <key>" in its detail) still rests on exactly those (the check job's
+                             nightly and manual runs). A report: it lists the problems and exits 0, and exits 1
+                             only when the table cannot be read (owner, 2026-12-15, decision 7: the rows serve
+                             tier-3 coverage alone, which no done figure counts; tools/equiv_test.py, "Accepted
+                             gaps")
 
 A row is never written by hand (the proof is what makes it a row, and --check runs it again). It is deleted when
-its function no longer needs it, and must be when its proof stops holding. `add` takes no lock: two at once in
-one checkout can lose a row (the later write drops the other's), never add an unproved one; run them one at a time.
+its function no longer needs it, and should be when its proof stops holding (--check lists it). `add` takes no
+lock: two at once in one checkout can lose a row (the later write drops the other's), never add an unproved one;
+run them one at a time.
 
 Usage:
   python tools/unflippable.py --version 2.1.0 prove 0x71005571e0 [--all]
@@ -116,8 +121,9 @@ def main(argv: list[str] | None = None) -> int:
         found = check(orig, rows, notes())
         for f in found:
             print(f)
-        print(f"{len(rows)} rows, {len(found)} problems")
-        return 1 if found else 0
+        print(f"{len(rows)} rows, {len(found)} problems" + (" (a report: tier-3 coverage only, nothing done rests on "
+                                                            "them)" if found else ""))
+        return 0
     if args.cmd == "prove":
         for text in args.functions:
             fa = int(text, 16)

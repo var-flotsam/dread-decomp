@@ -435,30 +435,28 @@ class Promote(Base):
         self.assertEqual(len(self.facts(8)["sent_back"]), 1)
 
     def killed_while_writing(self, cmd):
-        """equiv_test.py --write killed inside record(): the table cut short, the ledger begun."""
+        """equiv_test.py --write killed inside record(): the table cut short."""
         (self.root / "data" / "equivalence.csv").write_text("address,digest,verd", encoding="utf-8")
-        (self.root / "data" / "verdict_runs.csv").write_text("addr", encoding="utf-8")
         raise subprocess.TimeoutExpired(cmd, 600)
 
-    def test_a_write_killed_while_writing_puts_the_tables_back(self):
+    def test_a_write_killed_while_writing_puts_the_table_back(self):
         table = b"address,digest,verdict\n0x7100000900,d,proved\n"
-        (self.root / "data" / "equivalence.csv").write_bytes(table)   # data/verdict_runs.csv: none before
+        (self.root / "data" / "equivalence.csv").write_bytes(table)
         self.answers["equiv_test --write"] = self.killed_while_writing
         for minutes, code_, said in (   # killed at its own minutes (a note); at the step's 60 (a stop)
-                (finish.WRITE_MINUTES, 0, "data/equivalence.csv and data/verdict_runs.csv put back as before it ran"),
+                (finish.WRITE_MINUTES, 0, "data/equivalence.csv put back as before it ran"),
                 (10 ** 6, 2, "data/equivalence.csv: put back as it was before equiv_test.py --write ran")):
             with self.subTest(minutes=minutes), mock.patch.object(finish, "WRITE_MINUTES", minutes):
                 (self.out / "finish.json").unlink(missing_ok=True)
                 code, out = self.finish()
                 self.assertEqual(code, code_, out)
                 self.assertEqual((self.root / "data" / "equivalence.csv").read_bytes(), table)
-                self.assertFalse((self.root / "data" / "verdict_runs.csv").exists())
                 self.assertIn(said, out)
 
     def test_a_proved_verdict_that_was_not_recorded_goes_back(self):
         self.answers["equiv_test --write"] = (1, "proved        0x7100000300  src/game/CFoo_Regs_l000300.cpp  x\n"
-                                                 "not recorded: 0x7100000300 (proved): its run stamp names another "
-                                                 "source\nequiv_test: 1 proved\n")
+                                                 "not recorded: 0x7100000300 (proved): a proved verdict without its "
+                                                 "proof\nequiv_test: 1 proved\n")
         code, out = self.finish()
         self.assertEqual(code, 0, out)
         f = self.facts(8)
@@ -620,8 +618,10 @@ class Lines(unittest.TestCase):
         ok = "1 functions in src/: O 1\n"
         self.assertEqual(p(0, "RELOC  0x71  a -> original b  +0  own  src/reflection/x.cpp\n" + ok), [])
         self.assertEqual(len(p(0, "RELOC  0x71  a -> original b  +0  own  src/game/x.cpp\n" + ok)), 1)
-        self.assertEqual(p(0, "EQUIV-TESTED  0x71  why\nEQUIV-UNJUDGED  0x72\n" + ok), [])
-        self.assertEqual(len(p(0, "EQUIV  0x71  stale\nREFS  0x72  a: b\nDUPLICATE  0x73  a b\n" + ok)), 3)
+        self.assertEqual(p(0, "EQUIV-STALE  0x71  why\nEQUIV-UNJUDGED  0x72\nEQUIV-DEMOTE  0x73  why\n" + ok), [])
+        # (REFS is a warning since 2026-12-15; EQUIV is a row still saying `pass`)
+        self.assertEqual(p(0, "REFS  0x72  a: b\n" + ok), [])
+        self.assertEqual(len(p(0, "EQUIV  0x71  pass\nREFS  0x72  a: b\nDUPLICATE  0x73  a b\n" + ok)), 2)
         self.assertEqual(p(1, "boom\n" + ok)[0], "exit 1")
         self.assertIn("no summary line", p(0, "boom\n")[0])
 

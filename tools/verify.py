@@ -28,7 +28,7 @@ Prints PASS/FAIL per step, the O count before -> after, regressions (count and u
 addresses), game-code progress and, on failure, the next action. Exit status 0 only if every
 step passes, no function that was O is lost and no function is defined in two files. A step
 passes only when its tool exits 0: check.py's lines (BUILD FAILED, REGRESSION, DUPLICATE, EQUIV,
-REFS, UNCHECKED) name why it failed, and a failing exit that none of them explains fails too.
+UNCHECKED) name why it failed, and a failing exit that none of them explains fails too.
 
 "Before" is the set of O functions from the last passing run, kept in
 build/verify/<version>/baseline.txt; the first run builds it with tools/check.py (no --update)
@@ -67,11 +67,10 @@ PROGRESS_LINE = re.compile(r"^matching \(O\): (\d+) functions, ([\d.]+)% of code
 # check.py's exit status decides whether it failed; these only name why. A failing exit with none of the lines
 # known here fails too, so a kind check.py learns later needs no change in this file to stop the gate.
 CHECK_KINDS = {
-    "EQUIV": ("rows of data/equivalence.csv that do not describe the tree",
-              "judge those functions again (`python tools/equiv_test.py --version <ver> <file.cpp> --write`) or take "
-              "their rows out of data/equivalence.csv"),
-    "REFS": ("wrong callees or globals in functions that do not match",
-             "`python tools/ref_check.py --version <ver> <file.cpp>` shows each function's whole comparison"),
+    "EQUIV": ("rows of data/equivalence.csv that still say `pass` or carry an older digest format",
+              "restamp them (`python tools/equiv_test.py --version <ver> --restamp --write`), judge those functions "
+              "again (`python tools/equiv_test.py --version <ver> <file.cpp> --write`) or take their rows out of "
+              "data/equivalence.csv"),
     "UNCHECKED": ("references check.py cannot check, above their ceiling",
                   "see the UNCHECKED lines of `python tools/check.py --version <ver>`"),
 }
@@ -99,7 +98,7 @@ def short(text: str, width: int = 100) -> str:
 
 
 def check_kinds(lines: list[str]) -> dict[str, list[str]]:
-    """check.py's EQUIV, REFS and UNCHECKED lines, by kind: the field after the kind (an address or a scope)."""
+    """check.py's EQUIV and UNCHECKED lines, by kind: the field after the kind (an address or a scope)."""
     found: dict[str, list[str]] = {}
     for ln in lines:
         kind, _, rest = ln.partition(" ")
@@ -166,7 +165,7 @@ def run_steps(args: argparse.Namespace) -> int:
         if rc != 0:
             # The O set is whole (check.py ran to its summary); whatever made it exit non-zero is still there when
             # step 2 runs it again, and fails the gate there.
-            kinds = ", ".join(f"{k} {len(a)}" for k, a in check_kinds(lines).items()) or "no EQUIV, REFS or UNCHECKED"
+            kinds = ", ".join(f"{k} {len(a)}" for k, a in check_kinds(lines).items()) or "no EQUIV or UNCHECKED"
             print(f"NOTE baseline: check.py exited {rc} ({kinds}); the check.py --update step below decides")
 
     if "gen_types" in wanted:

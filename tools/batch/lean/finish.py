@@ -47,8 +47,8 @@ What stops a step, where a person must look:
                   A moved file without a `proved` verdict, or whose verdict equiv_test.py did not record (`not
                   recorded:`), goes back to drafts/ by itself (`drafts.py add <file> <addr> --from T --replace
                   --remove`, then `git rm --cached`); a run past its minutes is a note, and its drafts stay drafts.
-                  A --write run that is killed (its minutes, or the step's) has data/equivalence.csv and
-                  data/verdict_runs.csv put back as they were before it ran: it rewrites them in place
+                  A --write run that is killed (its minutes, or the step's) has data/equivalence.csv put back
+                  as it was before it ran: it rewrites it in place
   9 readability   `fakematch.py --unset --strict` on the run's sources, as CI runs it: a file with an unmarked
                   read of a variable that is not set goes back to drafts/ by itself, its queue entry `held`; the
                   step stops only for one it cannot send (a file the merge base already has, one whose address
@@ -59,7 +59,10 @@ What stops a step, where a person must look:
                   fails; or a file hub_migrate does not report writing changed while the step ran (the trees
                   `git add -A` would commit before and after it). As the step was before the 2026-12-15 audit: the
                   owner's decision 5 on the declaration and layout gates is open
-  11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV, REFS or hand-written RELOC line), lost_matches.py
+  11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV (a row still saying `pass`, or of an older
+                  digest format) or hand-written
+                  RELOC line; REFS, EQUIV-STALE and EQUIV-DEMOTE are warnings, and --update writes a demoted row
+                  `stale` into data/equivalence.csv, which step 12 commits), lost_matches.py
                   --base and policy_check.py --tree on the tree step 12 would commit (untracked files included):
                   the gates that keep a byte match honest; and decl_check.py --strict --base and struct_check.py
                   --base, the declaration and layout gates, kept as they were while decision 5 is open. Every gate
@@ -136,7 +139,7 @@ MOVED = re.compile(r"^moved\s+(0x[0-9a-fA-F]+)\s+(\S+)")
 VERDICTS = ("proved", "tested", "behaves", "fail", "inconclusive", "not registers", "contradiction", "not proved")
 VERDICT = re.compile(r"^(" + "|".join(VERDICTS) + r")\s+(?:(0x[0-9a-fA-F]+)\s+)?(\S+)")
 NOT_RECORDED = re.compile(r"^not recorded: (0x[0-9a-fA-F]+)", re.M)   # equiv_test.py record()'s refusal of a verdict
-TABLES = ("data/equivalence.csv", "data/verdict_runs.csv")   # what equiv_test.py --write rewrites in place
+TABLES = ("data/equivalence.csv",)   # what equiv_test.py --write rewrites in place
 # hub_migrate.py's lines naming a file it wrote (step 10: the files it may change)
 HUB_WROTE = re.compile(r"^\s+(?:migrated|LEFT|MOVED|UNDONE|DROPPED)\s+(\S+)", re.M)
 HUB_HEADER = re.compile(r"^\S+: (?:canonical )?header (\S+)", re.M)
@@ -326,7 +329,7 @@ class Step:
 HALF_WRITTEN = {
     8: "; drafts.py promote may have left data/functions/, drafts/INDEX.csv or a moved file half-written: look at "
        "`git status`, and put back by hand what is (e.g. `git checkout -- data/functions`); finish does not (it puts "
-       "back only data/equivalence.csv and data/verdict_runs.csv after a killed equiv_test.py --write)",
+       "back only data/equivalence.csv after a killed equiv_test.py --write)",
     11: "; check.py --update may have left data/functions/ half-written: `git checkout -- data/functions` by hand "
         "puts it back (finish does not)",
 }
@@ -758,7 +761,7 @@ def step_promote(s: Step, rows: list[dict] | None = None):
         verdicts: dict[str, list[str]] = {}
         refused: set[int] = set()
         if moved:
-            saved = snapshot(c.root, TABLES)   # --write rewrites both in place: a kill may leave them cut short
+            saved = snapshot(c.root, TABLES)   # --write rewrites the table in place: a kill may leave it cut short
             try:
                 code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *[r for _, r in moved],
                                    "--write"], ok=(0, 1), what="tools/equiv_test.py --write",
@@ -980,12 +983,13 @@ def step_declarations(s: Step):
 
 
 def check_problems(code: int, text: str) -> list[str]:
-    """check.py's lines that fail step 11: REGRESSION, DUPLICATE, EQUIV, REFS and a RELOC line in a hand-written
-    source; its exit status, and a missing summary line, otherwise."""
+    """check.py's lines that fail step 11: REGRESSION, DUPLICATE, EQUIV (a `pass` row, or an older digest format)
+    and a RELOC line in a hand-written source; its exit status, and a missing summary line, otherwise. REFS lines and
+    the EQUIV- warnings do not (check.py's docstring, since 2026-12-15)."""
     bad = []
     for x in text.splitlines():
         y = x.strip()
-        if "REGRESSION" in y or y.startswith(("DUPLICATE ", "EQUIV ", "REFS ")):
+        if "REGRESSION" in y or y.startswith(("DUPLICATE ", "EQUIV ")):
             bad.append(y)
         elif y.startswith("RELOC ") and not any(f"src/{d}/" in y for d in GENERATED):
             bad.append(y)

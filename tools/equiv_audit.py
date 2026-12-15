@@ -4,20 +4,17 @@
 A `proved`, `tested` or `behaves` row is a claim tools/check.py takes on trust: it checks only the row's rules and
 digest. This tool has tools/equiv_test.py judge the rows again (--rejudge, a dry run: nothing is written) and
 compares each fresh verdict with the committed one. The self-hosted check (.github/workflows/check-local.yml) runs
-it in two halves, each switched on by its own repository variable (the second review's R2-4, 2026-12-10):
-  - a pull request (SELF_HOSTED_EQUIV_PR): the claims it adds or changes, and when it changes a proof tool, SAMPLE
-    more of the claims it did not change, by a seed (its merge base and number), so that a tool change is tried on
-    rows it did not touch without judging the whole table inside a pull request's check. Past CAP changed rows it
-    fails closed (pr-rows): a full re-judge by hand is required, and a maintainer who has read it labels the pull
-    request OVER_CAP_LABEL (over_cap_accepted(): only with a successful full re-judge of the pull request's head,
-    or since 2026-12-13 of an earlier commit of its history when no verdict input changed since: older_head_clean()).
-    A row whose digest format alone changed (format_only(): its empty evidence columns may be filled, once; a
-    changed proof or cross-check is a change) counts as changed unless pr-rows verifies on the code that the old
-    digest is an older format's digest of it (restamp_verified());
-    each function is stopped at PR_LIMIT seconds (--limit), so the worst case fits the job (CAP's comment);
-  - nightly (SELF_HOSTED_EQUIV_NIGHTLY): one part in ROTATION of the claims, by the sha256 of the address and the
-    day (rotation()), so every row is judged once a week at a seventh of a full pass's cost.
-A full pass is by hand: workflow_dispatch with `rejudge` ticked.
+it on a pull request when the repository variable SELF_HOSTED_EQUIV_PR is on: every claim the pull request adds or
+changes, with no cap (owner, 2026-12-15, decision 6), and when it changes a proof tool, SAMPLE more of the claims it
+did not change, by a seed (its merge base and number), so that a tool change is tried on rows it did not touch
+without judging the whole table inside a pull request's check. A row whose digest format alone changed
+(format_only(): its empty evidence columns may be filled, once; a changed proof or cross-check is a change) counts
+as changed unless pr-rows verifies on the code that the old digest is an older format's digest of it
+(restamp_verified()). Each function is stopped at PR_LIMIT seconds (--limit), so one row costs at most PR_LIMIT in
+pass 1 and twice that in pass 2 (PR_LIMIT's comment). No run judges the whole table again, nightly or by hand (the
+same decision: the nightly rotation, the full re-judge by hand, the cap and the label that let a pull request past it
+are gone); `run` with no --only still judges every claim, for a person on their own machine. A row whose code
+changed since it was judged is not this tool's: tools/check.py --update makes it `stale`, which nothing counts.
 
 The order of verdicts: proved > tested = behaves > inconclusive > fail (`contradiction`, `not registers` and any
 other word rank with fail). `proved` with "cross-check not completed" in its detail is `proved`: the proof is what
@@ -32,8 +29,8 @@ A row stopped at --limit's time limit (the verdict's "limit" is "time") has no v
 TIMED OUT with its time, never as a disagreement, whatever its committed verdict (a `proved` row included): the
 limit says what the run could afford, not what the function does (#1241 and #1243, 2026-12-13: a sampled `behaves`
 row that needs about 300 s failed both as DISAGREES). It is judged once more in pass 2 (twice the limit) like a row
-not reproduced. Still timed out then, it fails the run, asking for the by-hand re-judge (check-local.yml's dispatch
-with `rejudge`, and `rejudge_limit` for a larger limit), unless it is one of --sampled (rows a pull request did not
+not reproduced. Still timed out then, it fails the run (BY_HAND: since no longer limit runs anywhere, a row the
+check cannot reproduce in time does not land), unless it is one of --sampled (rows a pull request did not
 change, judged because it changes a proof tool) and at least half of the sampled rows judged agree, and at least
 one does: then it is a warning. With fewer agreeing, every sampled time-out fails too, since the changed proof tool
 may be what hangs (the review of #1248). A row stopped at the memory limit, or whose worker ended, is still not
@@ -47,7 +44,8 @@ always fails. pr-rows draws the sample past a row only when the latest entry wri
 dispatched on main: fills_main_store(); never a pull request's check, whose proof tool may be the changed one)
 agreed, at most TIMES_DAYS old and not dated ahead, near the limit (NEAR_LIMIT), taking the next row of the seed's
 order in its place (sample_order()); a time-out never passes a row over, and fewer rows left than --sample-size
-fails pr-rows (the review of #1248, blocker 1).
+fails pr-rows (the review of #1248, blocker 1). (Since 2026-12-15 no run on main judges verdicts, so no entry of
+main's is written and no row is passed over: the rule stands for a run on main someone starts by hand.)
 A committed `proved` row has no budget exception: both proofs (the renaming walk and the symbolic proof) are
 deterministic and unbounded by --budget, run before the emulator, and a stopped cross-check keeps the verdict
 `proved`, so a `proved` row that comes back anything else lost its proof. The one exception is the time limit
@@ -62,21 +60,17 @@ details may quote values the emulator saw, goes to files under --work (build/, n
   changed    the claim rows a pull request adds or changes (BASE and HEAD tables), the format-only ones apart; with
              --tools-changed, --sample of the unchanged claims, seeded by --seed, and --sample-out lists that order
              with --spare rows after the sample (no game files)
-  pr-rows    the rows a pull request's check judges: the changed ones and the format-only ones not verified,
-             exit 1 past --cap (unless --over-cap-label and a successful full re-judge of --head, or of an earlier
-             commit of it on --branch with no verdict input changed since, found by the gh CLI in --repo:
-             over_cap_accepted()), and the first --sample-size rows of the sample's order that main's runs in
-             --times did not record as near --limit, exit 1 when fewer are left; a row of --recorded (judged
-             already on the runner: tools/ci_records.py) keeps its place in the sample and is not judged (builds
-             src/)
+  pr-rows    the rows a pull request's check judges: every changed one and every format-only one not verified (no
+             cap), and the first --sample-size rows of the sample's order that main's runs in --times did not
+             record as near --limit, exit 1 when fewer are left; a row of --recorded (judged already on the runner:
+             tools/ci_records.py) keeps its place in the sample and is not judged (builds src/)
   compare    fresh verdicts (equiv_test.py --json files or their .jsonl companions) against the table
   run        pass 1 (sequential --shard parts, one equiv_test.py process at a time), compare, pass 2 with twice the
              budget for the rows not reproduced or timed out, the final comparison; exit 1 on a disagreement or on
              a row still timed out that is not one of --sampled, that is while fewer than half of --sampled (or
              none) agree, or whose --times history holds a disagreement. --agreed-out lists the rows reproduced,
              which the check job records (tools/ci_records.py) so that the next run of the pull request, or of a
-             train that carries it, judges only the rest; `pr-rows` then counts its cap over the rows still to
-             judge. With --cache, a claim whose fingerprint
+             train that carries it, judges only the rest. With --cache, a claim whose fingerprint
              is unchanged since its last successful judgment by a run on main takes that judgment (the judgment
              cache's section; --refresh takes none; --cache-local: this machine's own store), and
              with --parallel-gb the claims of a small recorded peak memory are judged first, --jobs processes at
@@ -91,8 +85,7 @@ Usage:
       --sampled-out K.txt --limit 240 --recorded SR.txt
   python tools/equiv_audit.py run --version 2.1.0 --only @J.txt --sampled @K.txt --budget 40 --limit 240 \
       --work build/equiv-ci --agreed-out A.txt
-  python tools/equiv_audit.py run --version 2.1.0 --rotate 7 --work build/equiv-nightly    # tonight's seventh
-  python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (by hand)
+  python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-full    # every claim (one's own)
   python tools/equiv_audit.py run --version 2.1.0 --shards 4 --cache --parallel-gb 24 --jobs 4    # the same, faster
   python tools/equiv_audit.py same build/rj-scratch build/rj-cached    # the order check
 """
@@ -117,14 +110,13 @@ ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "data" / "equivalence.csv"
 CLAIMS = ("proved", "tested", "behaves")
 RANK = {"proved": 3, "tested": 2, "behaves": 2, "inconclusive": 1, "fail": 0}
-# The pull-request half's bounds (the second review's R2-4 and the review of #1163). Its worst case must fit in the
-# check job: CAP + SAMPLE = 16 rows, each stopped at PR_LIMIT seconds in pass 1 (--budget PR_BUDGET, whose
-# cross-check stops at 5 x the budget, 200 s, before the limit) and at twice that in pass 2: 16 x (240 + 480) s =
-# 11,520 s = 192 minutes, the step's timeout in check-local.yml with the restamp check's build before it. Passing
-# over a sampled row recorded near the limit (NEAR_LIMIT) takes the next row of the order in its place, so the sample
-# stays SAMPLE rows and the worst case is the same: a row with no recorded time, or one that has slowed since, can
-# still run to both limits.
-CAP = 12              # the claim rows a pull request may add or change and be judged in its check; past it, it fails
+# The pull-request half's bounds (the second review's R2-4 and the review of #1163). Each row is stopped at PR_LIMIT
+# seconds in pass 1 (--budget PR_BUDGET, whose cross-check stops at 5 x the budget, 200 s, before the limit) and at
+# twice that in pass 2: 12 minutes a row at worst; most take seconds. There is no cap on the rows since 2026-12-15
+# (owner, decision 6; it was 12), so the worst case grows with them: `changed --timeouts-out` gives check-local.yml
+# the verdicts step's timeout and the check job's for the rows listed (timeouts()). Passing over a sampled row
+# recorded near the limit (NEAR_LIMIT) takes the next row of the order in its place, so the sample stays SAMPLE rows:
+# a row with no recorded time, or one that has slowed since, can still run to both limits.
 SAMPLE = 4            # unchanged rows a pull request that changes a proof tool judges as well (unchanged_sample())
 BUDGET = 60.0         # equiv_test.py's default --budget, seconds per function
 PR_BUDGET = 40.0      # the pull-request half's --budget
@@ -134,6 +126,18 @@ SPARE = 12            # rows after the sample, in the seed's order, that take a 
 TIMES = ROOT / "build" / "equiv-times.csv"   # each run's seconds per row (record(); never tracked)
 TIMES_DAYS = 14       # a recorded time older than this many days no longer passes a row over
 AGREED = ("agrees", "better")
+STEP_MINUTES = 30     # the verdicts step besides judging: pr-rows' build of the marked sources (about 10 minutes)
+OTHER_MINUTES = 180   # the check job's other steps (the check itself takes minutes to an hour or so)
+JOB_MINUTES = 390     # the check job's timeout at least (a run with no verdicts step, or few rows)
+
+
+def timeouts(rows: int, limit: float = PR_LIMIT) -> tuple[int, int]:
+    """(the verdicts step's timeout, the check job's) in minutes for a pull request's check that judges `rows` rows
+    (changed, format-only and sampled), each at its worst: stopped at `limit` seconds in pass 1 and at twice that in
+    pass 2. With no cap (owner, 2026-12-15) the step's worst case is not bounded otherwise; the job's is the step's
+    and OTHER_MINUTES, never under JOB_MINUTES."""
+    step = STEP_MINUTES + math.ceil(rows * 3 * limit / 60)
+    return step, max(JOB_MINUTES, OTHER_MINUTES + step)
 
 
 def rank(verdict: str) -> int:
@@ -260,7 +264,7 @@ def format_only(b: dict | None, h: dict) -> bool:
     """Whether row `h` differs from its base `b` only in the format of its digest (another "aN:" prefix) and, once,
     in the evidence columns `proof` and `crosscheck`: the one-time fill of 2026-12-10, where the base row has both
     empty; verdict, rules, detail and every other column alike. A changed proof or cross-check of a row that had
-    either is a changed row (the review of #1163). Such a row is not counted as changed for the cap only once
+    either is a changed row (the review of #1163). Such a row is not judged as a changed row only once
     restamp_verified() has verified, on the code src/ compiles to, that the base digest is an older format's digest
     of the code the head digest is of; until then (and when that fails) it is judged like a changed row."""
     if b is None or b.get("verdict") != h.get("verdict"):
@@ -277,43 +281,20 @@ def format_only(b: dict | None, h: dict) -> bool:
 
 def changed(base: dict[int, dict], head: dict[int, dict]) -> tuple[list[int], list[int]]:
     """(the claim rows of `head` that `base` lacks or holds otherwise, those of them whose change is format_only()),
-    each sorted and apart. Neither is capped here: past the cap the pull-request half fails (main())."""
+    each sorted and apart. Neither is capped (owner, 2026-12-15: pr-rows judges them all)."""
     rows = [a for a, r in head.items() if r["verdict"] in CLAIMS and base.get(a) != r]
     formats = [a for a in rows if format_only(base.get(a), head[a])]
     return sorted(set(rows) - set(formats)), sorted(formats)
 
 
-def over_cap_sample(rows: list[int], cap: int = CAP) -> list[int]:
-    """`cap` of `rows` by the sha256 of the address: what a pull request past the cap whose full re-judge a
-    maintainer has read (the label OVER_CAP_LABEL) still judges in its own check."""
-    return sorted(sorted(rows, key=lambda a: hashlib.sha256(f"{a:#x}".encode()).hexdigest())[:cap])
-
-
-OVER_CAP_LABEL = "equiv-full-rejudge-read"   # docs/maintaining.md, "The nightly re-judge": past the cap
-WORKFLOW = "check-local.yml"                 # the workflow whose dispatch run with `rejudge` is the full re-judge
-REJUDGE_JOB = "re-judge verdicts"            # its job that judges every claim (the `name:` of `rejudge`)
+WORKFLOW = "check-local.yml"                 # the workflow whose pull-request check judges the rows
 WORKFLOW_PATH = ROOT / ".github" / "workflows" / WORKFLOW
-# A full re-judge of an earlier commit of the branch counts for the head when the tree has changed since in no path a
-# verdict depends on (the owner, 2026-12-13: "Build option 2"). Those paths are defined once, in the workflow:
-# DECOMP_PATHS (what the matching build compiles and reads, check.py and every module it imports, and with it
-# equiv_test.py's whole import closure and the data/ files they name; tools/tests/test_decomp_paths.py and
-# test_equiv_audit.py keep it so) and EQUIV_TOOLS (the proofs, the emulator test and what feeds them, the P-code
-# scripts run as a subprocess included). verdict_inputs() reads both from the head's copy of the workflow AND the base
-# branch's (the review of #1228: a pull request cannot narrow the lists it is judged by), and uses their union.
+# The paths a verdict depends on, defined once, in the workflow: DECOMP_PATHS (what the matching build compiles and
+# reads, check.py and every module it imports, and with it equiv_test.py's whole import closure and the data/ files
+# they name; tools/tests/test_decomp_paths.py and test_equiv_audit.py keep it so) and EQUIV_TOOLS (the proofs, the
+# emulator test and what feeds them, the P-code scripts run as a subprocess included). The judgment cache
+# (cache_context()) and tools/ci_records.py key on them.
 INPUT_KEYS = ("DECOMP_PATHS", "EQUIV_TOOLS")
-# Of what those match, the two files that decide how a full re-judge is run and compared and whether one is accepted.
-# Each is a verdict input like any other UNLESS its whole change since the run's commit R came from the base branch
-# (from_base()): its entry at the head is the base's, and its entry at R is the one at the merge base of R and the
-# base. That is the update-branch case (main's own copy, reviewed when it merged there, replaces the one main had when
-# R was made). Anything else, a copy weakened at R and restored at the head, or a push after the label that changes
-# only these files, is code nobody reviewed for this run, and needs a new run (the review of #1228).
-COMPARATOR = ("tools/equiv_audit.py", ".github/workflows/check-local.yml")
-# A full re-judge's REJUDGE_JOB conclusions that are no evidence either way: a job cancelled (by hand, or a runner
-# restart) or skipped (`rejudge` not ticked) judged nothing to the end, and an attempt with no such job at all (None:
-# a run that failed to start, startup_failure, has no jobs) judged nothing either. Any other job conclusion than
-# `success` (failure, timed_out, ...) is a failed re-judge, and one in an attempt newer than the accepted one, on the
-# head or on a commit with the same verdict inputs, refuses (over_cap_accepted()).
-NO_EVIDENCE = ("cancelled", "skipped", "neutral", "", None)
 
 
 def workflow_pattern(text: str, key: str) -> str:
@@ -336,18 +317,11 @@ def workflow_pattern(text: str, key: str) -> str:
 
 
 def verdict_inputs(*texts: str) -> re.Pattern:
-    """The paths a verdict depends on: what any of INPUT_KEYS matches in any of `texts` (copies of the workflow: the
-    head's and the base branch's, so the union). verdict_input_paths() leaves COMPARATOR out. Raises ValueError when
-    a copy lacks a list."""
+    """The paths a verdict depends on: what any of INPUT_KEYS matches in any of `texts` (copies of the workflow; with
+    several, the union). Raises ValueError when a copy lacks a list."""
     if not texts:
         raise ValueError("no copy of the workflow to read the verdict inputs from")
     return re.compile("|".join(f"(?:{workflow_pattern(t, k)})" for t in texts for k in INPUT_KEYS))
-
-
-def verdict_input_paths(paths: list[str], inputs: re.Pattern) -> list[str]:
-    """Those of `paths` (repository paths) a verdict depends on: matched by `inputs`, COMPARATOR excepted (from_base()
-    judges those)."""
-    return [p for p in paths if inputs.search(p) and p not in COMPARATOR]
 
 
 # A graft file that can never exist (a path under this regular file): git() points GIT_GRAFT_FILE at it, so
@@ -380,24 +354,6 @@ def git_ok(cwd: Path, *args: str) -> str:
     return r.stdout
 
 
-def ensure_commits(cwd: Path, shas: list[str]) -> None:
-    """Make `shas` and their whole history present in the checkout at `cwd`, fetching from `origin` when one is
-    missing or the checkout is shallow (the check job's checkout is the merge commit alone, fetch-depth 1, so the
-    head, the base and the run's commit are all absent there, and a shallow history could hide an ancestry or a
-    merge base). Submodules are never fetched. Raises RuntimeError when git cannot."""
-    missing = [s for s in shas if git(cwd, "cat-file", "-e", f"{s}^{{commit}}").returncode]
-    shallow = git_ok(cwd, "rev-parse", "--is-shallow-repository").strip() == "true"
-    if not missing and not shallow:
-        return
-    r = git(cwd, "fetch", "--no-tags", "--no-recurse-submodules", "--quiet", *(["--unshallow"] if shallow else []),
-            "origin", *shas)
-    if r.returncode:
-        raise RuntimeError(f"git fetch of {', '.join(s[:12] for s in shas)} failed: {r.stderr.strip()[:200]}")
-    still = [s for s in shas if git(cwd, "cat-file", "-e", f"{s}^{{commit}}").returncode]
-    if still:
-        raise RuntimeError(f"not in the checkout after a fetch: {', '.join(s[:12] for s in still)}")
-
-
 def tree_changes(cwd: Path, a: str, b: str) -> list[str]:
     """Every path whose entry differs between the trees of commits `a` and `b`, recursively, as git stores it:
     `git diff-tree` (plumbing: no diff.* configuration), -z (no quoting: a non-ASCII path is itself),
@@ -405,264 +361,6 @@ def tree_changes(cwd: Path, a: str, b: str) -> list[str]:
     .gitmodules' `ignore` says), so a merge counts by its content."""
     out = git_ok(cwd, "diff-tree", "-r", "-z", "--no-renames", "--name-only", "--ignore-submodules=none", a, b)
     return sorted({p for p in out.split("\0") if p})
-
-
-def tree_entry(cwd: Path, commit: str, path: str) -> str | None:
-    """`path`'s mode and object at `commit` (None when absent); RuntimeError when git fails."""
-    out = git_ok(cwd, "ls-tree", "-z", "--full-tree", commit, "--", path)
-    for rec in out.split("\0"):
-        meta, _, name = rec.partition("\t")
-        if name == path:
-            mode, _, oid = meta.split(" ")
-            return f"{mode} {oid}"
-    return None
-
-
-def workflow_inputs(cwd: Path, *commits: str) -> re.Pattern:
-    """verdict_inputs() of the workflow's copies at `commits` (`git cat-file blob`, no filters); RuntimeError or
-    ValueError when one cannot be read."""
-    rel = WORKFLOW_PATH.relative_to(ROOT).as_posix()
-    return verdict_inputs(*(git_ok(cwd, "cat-file", "blob", f"{c}:{rel}") for c in commits))
-
-
-def first_parents(cwd: Path, base: str) -> set[str]:
-    """The commits of `base`'s first-parent chain: the base branch's own states (each a merge of a reviewed pull
-    request, or a direct commit), not the side commits of the branches merged into it."""
-    return set(git_ok(cwd, "rev-list", "--first-parent", base).split())
-
-
-def from_base(cwd: Path, path: str, commit: str, head: str, base: str, chain: set[str] | None = None) -> bool:
-    """Whether `path`'s whole change between `commit` and `head` came from the base branch: its entry at `head` is
-    its entry at `base`, every merge base of `commit` and `base` lies on `base`'s first-parent chain (`chain`, from
-    first_parents(); so it was a state of the base branch itself: pull requests merge with --merge, so a work in
-    progress commit of a merged branch is reachable from the base though the base never had its tree; the second
-    review of #1228), and `path`'s entry at `commit` is its entry at every such merge base (so the branch had not
-    changed it either). A branch stacked on another unmerged branch fails this. RuntimeError when git cannot tell."""
-    bases = git_ok(cwd, "merge-base", "--all", commit, base).split()
-    if not bases:
-        raise RuntimeError(f"{commit[:12]} and the base {base[:12]} have no merge base")
-    if chain is None:
-        chain = first_parents(cwd, base)
-    if any(m not in chain for m in bases):
-        return False
-    at_run = tree_entry(cwd, commit, path)
-    return (tree_entry(cwd, head, path) == tree_entry(cwd, base, path)
-            and all(tree_entry(cwd, m, path) == at_run for m in bases))
-
-
-def older_head_clean(commit: str, head: str, base: str, cwd: Path = ROOT) -> tuple[bool, str]:
-    """Whether a full re-judge of `commit` stands for `head`, and why: `commit` is an ancestor of `head`
-    (`git merge-base --is-ancestor`: a commit a force-push left out of the head's history never counts), and the
-    tree diff between the two (tree_changes()) touches no verdict input (the union of the head's and `base`'s lists,
-    workflow_inputs()) and no COMPARATOR file whose change did not wholly come from `base` (from_base()). Prints the
-    paths it checked. Any doubt (git missing or failing, a commit not fetched, a copy of the lists unreadable)
-    refuses."""
-    for name, sha in (("run", commit), ("head", head), ("base", base)):
-        if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
-            return False, f"no {name} commit to compare ({sha!r})"
-    try:
-        ensure_commits(cwd, [commit, head, base])
-        r = git(cwd, "merge-base", "--is-ancestor", commit, head)
-        if r.returncode == 1:
-            return False, f"{commit[:12]} is not in the history of the head {head[:12]}"
-        if r.returncode:
-            return False, f"git merge-base failed: {r.stderr.strip()[:200]}"
-        inputs = workflow_inputs(cwd, head, base)
-        paths = tree_changes(cwd, commit, head)
-        bad = verdict_input_paths(paths, inputs)
-        touched = [p for p in paths if p in COMPARATOR]
-        chain = first_parents(cwd, base) if touched else set()
-        unreviewed = [p for p in touched if not from_base(cwd, p, commit, head, base, chain)]
-    except (OSError, RuntimeError, ValueError) as e:
-        return False, f"cannot compare {commit[:12]} with the head ({e})"
-    print(f"equiv_audit: {len(paths)} paths changed between {commit[:12]} and the head {head[:12]}:")
-    for p in paths:
-        mark = ("VERDICT INPUT" if p in bad else "COMPARATOR, NOT FROM THE BASE BRANCH" if p in unreviewed else
-                "comparator, from the base branch" if p in COMPARATOR else "not a verdict input")
-        print(f"  {p}  ({mark})")
-    bad += unreviewed
-    if bad:
-        return False, (f"{len(bad)} verdict input(s) changed since {commit[:12]}: " + ", ".join(bad[:10])
-                       + (" ..." if len(bad) > 10 else ""))
-    return True, f"{len(paths)} paths changed since, none a verdict input"
-
-
-def same_inputs(commit: str, head: str, base: str, cwd: Path = ROOT) -> tuple[bool, str]:
-    """Whether `commit` has the verdict inputs `head` has (no path of the union of lists differs, the COMPARATOR
-    files ignored, whatever the ancestry), for a failed full re-judge of `commit`: on the same inputs it refuses an
-    older success. When git cannot tell, it counts as the same (fail closed)."""
-    try:
-        ensure_commits(cwd, [commit, head, base])
-        bad = verdict_input_paths(tree_changes(cwd, commit, head), workflow_inputs(cwd, head, base))
-    except (OSError, RuntimeError, ValueError) as e:
-        return True, f"cannot compare it with the head ({e}), so taken as the same"
-    if bad:
-        return False, f"{len(bad)} verdict input(s) differ from the head's"
-    return True, "the same verdict inputs as the head"
-
-
-def run_key(r: dict) -> tuple[str, int, int]:
-    """The order of attempts: by when the attempt started (`startedAt`; a re-run keeps the run's `createdAt`, which
-    stands in only when no start is known), then by the run's id and the attempt's number."""
-    try:
-        n, k = int(r.get("databaseId") or 0), int(r.get("attempt") or 1)
-    except (TypeError, ValueError):
-        n, k = 0, 1
-    return str(r.get("startedAt") or r.get("createdAt") or ""), n, k
-
-
-def rejudge_conclusion(r: dict) -> str | None:
-    """The conclusion of a run's REJUDGE_JOB job (None when it has none)."""
-    for j in r.get("jobs") or ():
-        if j.get("name") == REJUDGE_JOB:
-            return j.get("conclusion")
-    return None
-
-
-def over_cap_accepted(head: str, labelled: bool, runs: list[dict], older=None, same=None) -> tuple[bool, str]:
-    """Whether a pull request past the cap may pass, and why (the review of #1163: the label alone is tied to no
-    commit). Only when the label OVER_CAP_LABEL is on it AND `runs` (dispatch_runs(): completed runs, any conclusion)
-    holds a workflow_dispatch run of WORKFLOW that concluded `success`, whose REJUDGE_JOB job concluded `success`
-    (not skipped: a dispatch without `rejudge` ticked skips it), on either
-      - exactly `head`, the pull request's head commit; or
-      - (since 2026-12-13, the owner's "Build option 2") an earlier commit for which `older(commit)` (in pr-rows:
-        older_head_clean()) says yes: an ancestor of the head with no verdict input changed since, as when
-        `gh pr update-branch` merges a main that brought in none.
-    Each element of `runs` is one ATTEMPT of a run (dispatch_runs(): a re-run is another attempt of the same run, and
-    `gh run view` without --attempt shows only the latest, so a failed attempt re-run and then cancelled would read as
-    cancelled; the second review of #1228), ordered by the attempt's start (`startedAt`; a re-run does not change the
-    run's `createdAt`). The newest such attempt counts, unless an attempt that started after it failed its
-    REJUDGE_JOB (a job conclusion outside NO_EVIDENCE) on the head, or on a commit for which `same(commit)`
-    (same_inputs()) says it has the head's verdict inputs, or a later attempt of the same run failed: then nothing is
-    accepted (the review of #1228). A dispatch run not completed (a record whose `status` is not `completed`: queued
-    or in progress, a re-run of a failed attempt included) refuses too while it lasts: on the head, any acceptance;
-    on a commit with the head's verdict inputs, an earlier commit's run (an exact-head success waits only for a run
-    on the head itself; the final review of #1228). A failure older than the accepted attempt does not count against
-    it, as on one head before. With no `same`, a newer failure anywhere but on the head refuses too. A push that changes a verdict
-    input after the run fails the check again until a full re-judge of a commit after it passes. What the run judged
-    is still the maintainer's to read (docs/maintaining.md)."""
-    if not labelled:
-        return False, f"the pull request has no label {OVER_CAP_LABEL}"
-    if not re.fullmatch(r"[0-9a-f]{40}", head or ""):
-        return False, f"no head commit to tie the label to ({head!r})"
-
-    def failed_rejudge(r: dict) -> bool:
-        job = rejudge_conclusion(r)
-        return job not in NO_EVIDENCE and job != "success"
-
-    def name(r: dict) -> str:
-        return f"run {r.get('databaseId')} attempt {r.get('attempt') or 1}"
-
-    def running(r: dict) -> bool:
-        return r.get("event") == "workflow_dispatch" and (r.get("status") or "completed") != "completed"
-    pending = [r for r in runs if running(r)]
-    refused, failed = [], []
-    for r in sorted((r for r in runs if not running(r)), key=run_key, reverse=True):
-        if r.get("event") != "workflow_dispatch":
-            continue
-        sha = r.get("headSha") or ""
-        if failed_rejudge(r):
-            failed.append(r)
-            continue
-        if rejudge_conclusion(r) != "success" or r.get("conclusion") != "success":
-            continue
-        if sha == head:
-            why = f"{name(r)} re-judged every claim on {head[:12]} and passed"
-        elif older is not None and re.fullmatch(r"[0-9a-f]{40}", sha):
-            ok, detail = older(sha)
-            if not ok:
-                refused.append(f"{name(r)} on {sha[:12]}: {detail}")
-                continue
-            why = (f"{name(r)} re-judged every claim on {sha[:12]}, an earlier commit of the head {head[:12]}, and "
-                   f"passed; {detail}")
-        else:
-            continue
-        later = [x for x in runs if x.get("databaseId") == r.get("databaseId")
-                 and int(x.get("attempt") or 1) > int(r.get("attempt") or 1) and failed_rejudge(x)]
-        for f in later + failed:
-            fsha = f.get("headSha") or ""
-            if f.get("databaseId") == r.get("databaseId"):
-                alike, detail = True, "a later attempt of the same run"
-            elif fsha == head:
-                alike, detail = True, "the head itself"
-            elif same is None:
-                alike, detail = True, "its inputs not compared"
-            else:
-                alike, detail = same(fsha)
-            if alike:
-                return False, (f"{name(f)} on {fsha[:12]}, newer than {name(r)}, concluded "
-                               f"{rejudge_conclusion(f)} in {REJUDGE_JOB!r} ({detail}): a full re-judge of these "
-                               "verdict inputs failed after the one that passed")
-        # A dispatch run not completed (queued or running: a re-run of a failed attempt is one, and its finished
-        # attempts are already above) may yet fail: on the head it refuses any acceptance; on another commit with the
-        # head's verdict inputs it refuses an earlier commit's run (the final review of #1228).
-        for p in pending:
-            psha = p.get("headSha") or ""
-            if psha == head:
-                alike, detail = True, "the head itself"
-            elif sha == head:
-                continue                              # (an exact-head success: only a run on the head itself waits)
-            elif same is None:
-                alike, detail = True, "its inputs not compared"
-            else:
-                alike, detail = same(psha)
-            if alike:
-                return False, (f"{name(p)} on {psha[:12]} is {p.get('status')} ({detail}): a full re-judge is "
-                               "still running: wait for it")
-        return True, why
-    return False, (f"no successful workflow_dispatch run of {WORKFLOW} on {head[:12]}, or on an earlier commit of its "
-                   f"history with no verdict input changed since, whose job {REJUDGE_JOB!r} passed (dispatch it with "
-                   "`rejudge` ticked on this branch)" + "".join(f"; {x}" for x in refused))
-
-
-def dispatch_runs(repo: str, head: str, branch: str = "") -> list[dict]:
-    """Every attempt of the workflow_dispatch runs of WORKFLOW in `repo`, of any status and conclusion (a failed full
-    re-judge counts against an older success, and one still running may yet fail: over_cap_accepted()), on commit
-    `head` and, with `branch`, on that branch (the pull request's head branch: runs of its earlier commits), by the
-    gh CLI (GH_TOKEN with actions: read). One dict per finished attempt (`gh run view --attempt N`): the run's id,
-    commit and event, with that attempt's number, conclusion, start (`startedAt`), jobs and `status` `completed`. A
-    run not completed (a run's status is its latest attempt's: a queued or running re-run hides nothing here) gives
-    its finished attempts and one more dict for the running one, with the run's `status`. Any failure gives none, so
-    over_cap_accepted() refuses."""
-    def gh(*args: str) -> object:
-        out = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
-        if out.returncode:
-            raise RuntimeError(out.stderr.strip()[:200])
-        return json.loads(out.stdout or "null")
-    common = ("--repo", repo, "--workflow", WORKFLOW, "--event", "workflow_dispatch", "--limit", "50",
-              "--json", "databaseId,headSha,headBranch,event,status,conclusion,createdAt,attempt")
-    try:
-        found = {}
-        for where in (("--commit", head),) + ((("--branch", branch),) if branch else ()):
-            for r in gh("run", "list", *where, *common) or []:
-                found[r["databaseId"]] = r
-        attempts = []
-        for r in found.values():
-            n = int(r["attempt"])
-            if n < 1 or not r.get("status"):
-                raise ValueError(f"run {r['databaseId']} has attempt {n}, status {r.get('status')!r}")
-            done = n if r["status"] == "completed" else n - 1
-            if done < n:
-                attempts.append({**r, "attempt": n, "jobs": []})
-            for k in range(1, done + 1):
-                view = gh("run", "view", str(r["databaseId"]), "--repo", repo, "--attempt", str(k),
-                          "--json", "attempt,conclusion,startedAt,jobs") or {}
-                if int(view.get("attempt") or k) != k:
-                    raise ValueError(f"run {r['databaseId']}: asked for attempt {k}, got {view.get('attempt')}")
-                attempts.append({**r, "attempt": k, "status": "completed", "conclusion": view.get("conclusion"),
-                                 "startedAt": view.get("startedAt") or "", "jobs": view.get("jobs") or []})
-        return attempts
-    except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as e:
-        print(f"equiv_audit: the dispatch runs could not be read ({e}): none counted")
-        return []
-
-
-def over_cap_message(n: int, cap: int = CAP) -> str:
-    return (f"equiv_audit: {n} claim rows added or changed, more than the {cap} a pull request's check judges: a full "
-            f"re-judge is required. Run the workflow ({WORKFLOW}) by hand on this branch with `rejudge` ticked; when "
-            f"it passes, a maintainer who has read that run adds the label {OVER_CAP_LABEL} and runs this check again; "
-            "a later push that changes a verdict input needs a new run (docs/maintaining.md, \"The nightly "
-            "re-judge\").")
 
 
 def restamp_verified(version: str, pairs: dict[int, str], head: dict[int, dict]) -> set[int]:
@@ -693,28 +391,6 @@ def unchanged_sample(head: dict[int, dict], base: dict[int, dict], n: int, seed:
     inside a pull request's check). The seed is the pull request's merge base and number, so a push of more
     commits does not draw it anew."""
     return sorted(sample_order(head, base, seed)[:n])
-
-
-ROTATION = 7   # the nightly half judges one part in ROTATION of the claims (a night's part; every row once a week)
-
-
-def rotation_part(address: int, parts: int = ROTATION) -> int:
-    """The part (0 .. parts-1) of the nightly rotation a row belongs to, by the sha256 of its address: fixed, so
-    every row is judged once in `parts` nights."""
-    return int(hashlib.sha256(f"{address:#x}".encode()).hexdigest(), 16) % parts
-
-
-def todays_part(parts: int = ROTATION, day: int | None = None) -> int:
-    """The part of the rotation the night of `day` (a proleptic Gregorian ordinal, UTC; today's by default) judges."""
-    import datetime
-    if day is None:
-        day = datetime.datetime.now(datetime.timezone.utc).date().toordinal()
-    return day % parts
-
-
-def rotation(table: dict[int, dict], part: int, parts: int = ROTATION) -> set[int]:
-    """The claim rows of `table` in the rotation's part `part`."""
-    return {a for a, r in table.items() if r["verdict"] in CLAIMS and rotation_part(a, parts) == part}
 
 
 def write_addresses(path: Path, addresses: list[int]) -> None:
@@ -1033,11 +709,12 @@ def write_agreed(path: Path, *passes: list[Finding]) -> None:
 
 
 # --- the judgment cache and the scheduler of a full re-judge (the owner's go-ahead of 2026-12-13) -----------------
+# (Since 2026-12-15 no run on main judges verdicts, so nothing fills the store a check reads: `run --cache` stays for
+# a full pass someone starts on main by hand, and for --cache-local.)
 # `run --cache` skips a claim whose fingerprint is the one its last successful judgment by a run on main was reached
 # on (provenance: MAIN_REF's comment below).
 # A fingerprint has two halves. This module's, cache_context(), is what every row of the run shares: the paths a
-# verdict depends on as the workflow lists them (verdict_inputs(), DECOMP_PATHS and EQUIV_TOOLS: the same list a
-# full re-judge of an earlier commit is accepted by, older_head_clean()), each file's content, except src/ and
+# verdict depends on as the workflow lists them (verdict_inputs(), DECOMP_PATHS and EQUIV_TOOLS), each file's content, except src/ and
 # include/ (each row's half covers its own code, text, headers and IR), data/equivalence.csv (each row's half holds its
 # committed row) and data/functions/, whose address, size and name columns only are read for a verdict (the status
 # a match changes is not); a submodule by its recorded commit; and the files under orig/ and build/ that equiv_test.py
@@ -1049,7 +726,7 @@ def write_agreed(path: Path, *passes: list[Finding]) -> None:
 # committed verdict (compare(): agrees or better), on today's digest, no limit reached. A row judged otherwise loses
 # its entry. An entry is used only under today's context and for CACHE_DAYS after the judgment it carries was made
 # (a cached verdict carried forward keeps its first date), so every claim is judged anew at least that often even if
-# nothing changes; `--refresh` judges everything and records it (the nightly half: every row anew once a week). A
+# nothing changes; `--refresh` judges everything and records it. A
 # missing, unreadable or malformed store, or an entry that is not well formed, is no entry: the row is judged.
 # The scheduler: with --parallel-gb, the claims whose recorded peak memory (equiv_test.py --cache's "peak_mb", the
 # most the judging process held while it proved and judged them) is at most GB / --jobs are judged first in --jobs
@@ -1504,9 +1181,9 @@ def annotate(kind: str, text: str) -> None:
         print(f"::{kind}::{text}", flush=True)
 
 
-BY_HAND = ("judge it by hand with the re-judge dispatch: check-local.yml's workflow_dispatch with `rejudge` "
-           "ticked, and `rejudge_limit` larger than this limit or empty for none (docs/maintaining.md, "
-           "'The nightly re-judge')")
+BY_HAND = ("no run judges it with a larger limit (owner, 2026-12-15: no full re-judge), so it does not land: "
+           "a row the pull request adds or changes comes out of it (its function stays unproved), and a proof "
+           "tool that makes the rows it did not change time out is fixed first")
 
 
 def timed_out(final: list[Finding], sampled: set[int], outcomes: dict[int, str], doubt: set[int] = frozenset()
@@ -1517,8 +1194,8 @@ def timed_out(final: list[Finding], sampled: set[int], outcomes: dict[int, str],
     #1248, blocker 1); with fewer, the changed proof tool may be what hangs, so it fails too. A row of `doubt` (its
     recorded history holds a disagreement or a "not reproduced" within TIMES_DAYS by main's runs or this pull
     request's: doubted()) fails too: a time-out
-    never hides an earlier disagreement (blocker 2). Any other row has to reach its verdict, so it fails and asks for
-    the by-hand re-judge."""
+    never hides an earlier disagreement (blocker 2). Any other row has to reach its verdict, so it fails (BY_HAND
+    says what then)."""
     judged = [a for a in sampled if a in outcomes]
     agreeing = sum(1 for a in judged if outcomes[a] in AGREED)
     enough = agreeing > 0 and 2 * agreeing >= len(judged)
@@ -1548,7 +1225,7 @@ def timed_out(final: list[Finding], sampled: set[int], outcomes: dict[int, str],
 def safe_output(*streams) -> None:
     """Never fail on printing: a character the stream's encoding lacks (a non-ASCII path under the runner's
     PowerShell, cp1252) is written as a backslash escape instead of raising UnicodeEncodeError, which would end
-    pr-rows with a traceback the step reports as an over-cap refusal (the second review of #1228)."""
+    pr-rows with a traceback the step reports as a refusal (the second review of #1228)."""
     for s in streams or (sys.stdout, sys.stderr):
         try:
             s.reconfigure(errors="backslashreplace")
@@ -1574,7 +1251,10 @@ def main() -> int:
     c.add_argument("--spare", type=int, default=SPARE,
                    help=f"rows after the sample that --sample-out also lists, in order (default {SPARE})")
     c.add_argument("--seed", default="", help="the sample's seed (the pull request's merge base and number)")
-    p = sub.add_parser("pr-rows", help="the rows a pull request's check judges, or exit 1 past the cap (builds src/)")
+    c.add_argument("--timeouts-out", type=Path,
+                   help="write the verdicts step's timeout and the check job's here, in minutes, for the rows listed "
+                        "(timeouts()), as the lines `minutes=N` and `job_minutes=M` (a GITHUB_OUTPUT fragment)")
+    p = sub.add_parser("pr-rows", help="the rows a pull request's check judges, all of them (builds src/)")
     p.add_argument("--version", required=True)
     p.add_argument("--table", type=Path, default=TABLE)
     p.add_argument("--rows", type=Path, required=True, help="`changed --out`")
@@ -1582,21 +1262,6 @@ def main() -> int:
     p.add_argument("--sample", type=Path, help="`changed --sample-out`: the sample's order, with its spare rows")
     p.add_argument("--sample-size", type=int, default=SAMPLE,
                    help=f"rows of that order to judge, past those near the limit (default {SAMPLE})")
-    p.add_argument("--cap", type=int, default=CAP)
-    p.add_argument("--over-cap-label", action="store_true",
-                   help=f"the pull request has the label {OVER_CAP_LABEL}: past the cap, with a successful full "
-                        "re-judge of --head or of an earlier commit of it with no verdict input changed since "
-                        "(over_cap_accepted()), judge a fixed sample of --cap rows instead of failing")
-    p.add_argument("--head", default="", help="the pull request's head commit (the full re-judge must be of it, or "
-                                              "of an earlier commit of its history: older_head_clean())")
-    p.add_argument("--repo", default="", help="OWNER/NAME, where dispatch_runs() looks for that run")
-    p.add_argument("--branch", default=os.environ.get("PR_BRANCH", ""),
-                   help="the pull request's head branch, whose dispatch runs of earlier commits count too (default: "
-                        "the environment's PR_BRANCH, which the workflow sets)")
-    p.add_argument("--base-commit", default=os.environ.get("PR_BASE", ""),
-                   help="the base branch's commit the pull request is checked against: its copy of the workflow's "
-                        "lists joins the head's, and a comparator file may differ from the run's only as the base "
-                        "changed it (default: the environment's PR_BASE, which the workflow sets)")
     p.add_argument("--out", type=Path, required=True, help="the rows to judge, one per line")
     p.add_argument("--sampled-out", type=Path,
                    help="write here the sampled rows it kept (run --sampled: a time-out of one is a warning)")
@@ -1622,10 +1287,6 @@ def main() -> int:
     r.add_argument("--version", required=True)
     r.add_argument("--table", type=Path, default=TABLE)
     r.add_argument("--only", nargs="+", metavar="ADDR", help="these rows only (0x... or @FILE); default every claim")
-    r.add_argument("--rotate", type=int, metavar="N",
-                   help="only tonight's part of N (rotation_part(): every row once in N nights; the nightly half "
-                        "uses 7)")
-    r.add_argument("--day", type=int, help=argparse.SUPPRESS)   # (a test's: the day --rotate takes, as an ordinal)
     r.add_argument("--shards", type=int, default=1, help="pass 1 in this many sequential parts (memory)")
     r.add_argument("--work", type=Path, default=ROOT / "build" / "equiv-audit")
     r.add_argument("--budget", type=float, default=BUDGET)
@@ -1682,6 +1343,12 @@ def main() -> int:
             order = sample_order(head, base, args.seed)[:args.sample + args.spare] if args.tools_changed else []
             args.sample_out.parent.mkdir(parents=True, exist_ok=True)
             args.sample_out.write_text("".join(f"{a:#x}\n" for a in order), encoding="utf-8")
+        if args.timeouts_out:
+            # (every row listed, the format-only ones as if none were verified: an upper bound)
+            step, job = timeouts(len(rows) + len(formats) + (args.sample if args.tools_changed else 0))
+            args.timeouts_out.parent.mkdir(parents=True, exist_ok=True)
+            args.timeouts_out.write_text(f"minutes={step}\njob_minutes={job}\n", encoding="utf-8")
+            print(f"equiv_audit: the verdicts step's timeout {step} minutes, the check job's {job}")
         print(" ".join(f"{a:#x}" for a in rows + more))
         return 0
     if args.cmd == "pr-rows":
@@ -1698,18 +1365,6 @@ def main() -> int:
         print(f"equiv_audit: {len(verified)} of {len(pairs)} format-only rows verified as a restamp of today's code; "
               f"{len(unverified)} counted as changed")
         rows |= unverified
-        if len(rows) > args.cap:
-            runs = dispatch_runs(args.repo, args.head, args.branch) if args.over_cap_label and args.repo else []
-            ok, why = over_cap_accepted(args.head, args.over_cap_label, runs,
-                                        older=lambda sha: older_head_clean(sha, args.head, args.base_commit),
-                                        same=lambda sha: same_inputs(sha, args.head, args.base_commit))
-            if not ok:
-                print(over_cap_message(len(rows), args.cap))
-                print(f"equiv_audit: not accepted: {why}")
-                return 1
-            print(f"equiv_audit: {len(rows)} claim rows changed, past the cap of {args.cap}; the label "
-                  f"{OVER_CAP_LABEL} and {why}: judging a fixed sample of {args.cap} here")
-            rows = set(over_cap_sample(sorted(rows), args.cap))
         order = read_ordered(args.sample) if args.sample else []
         times = read_times(args.times)
         day = today()
@@ -1735,8 +1390,9 @@ def main() -> int:
         need = min(args.sample_size, len(candidates))
         if len(sample) < need:
             print(f"equiv_audit: only {len(sample)} sampled rows left of the {args.sample_size} asked for, after "
-                  f"passing over {len(slow)} rows main's runs judged near the limit: the sample's order ran out; "
-                  "judge the pull request by hand (docs/maintaining.md, 'The nightly re-judge')")
+                  f"passing over {len(slow)} rows main's runs judged near the limit: the sample's order ran out, "
+                  "and nothing else tries the changed proof tool on rows it did not change (a longer order: "
+                  "`changed --spare`)")
             return 1
         already = sample & recorded
         if already:
@@ -1768,12 +1424,6 @@ def main() -> int:
     if args.shards < 1:
         ap.error("--shards: at least 1")
     only = read_addresses(args.only) if args.only else None
-    if args.rotate is not None:
-        if args.rotate < 1 or args.only:
-            ap.error("--rotate N: N at least 1, and not with --only")
-        part = todays_part(args.rotate, args.day)
-        only = rotation(read_table(args.table), part, args.rotate)
-        print(f"equiv_audit: part {part + 1} of {args.rotate} of the rotation: {len(only)} claims")
     if (args.refresh or args.parallel_gb or args.cache_local or args.cache_take != 100.0) and args.cache is None:
         ap.error("--refresh, --parallel-gb, --cache-local and --cache-take go with --cache")
     if args.cache_local and in_actions():

@@ -2,7 +2,7 @@
 
 - R2-19, then the CI cuts (2026-12-14): no workflow runs on `edited` (a title or description edit re-ran all three);
   a base change is followed by a push or a re-run by hand, and no job reads a value a person edits after the push
-  from the event (the re-judge label is read from the API when the job runs).
+  from the event.
 - R2-20: a push run of the self-hosted check decides from the tree, not from the pushed range (the filter sets
   `paths=true` for a push, so the recorded-pass lookup decides), and a push run is never cancelled.
 - R2-3: after `check.py --update` the self-hosted job compares every file it derives with the committed one.
@@ -27,7 +27,7 @@ from tools.tests.test_decomp_paths import decomp_paths
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT / ".github" / "workflows"
 PULL_REQUEST_WORKFLOWS = ("check-local.yml", "build.yml", "policy.yml")
-DERIVED = ("data/functions", "data/inline_statics.csv", "data/reloc_ceiling.csv")
+DERIVED = ("data/functions", "data/inline_statics.csv", "data/reloc_ceiling.csv", "data/equivalence.csv")
 
 
 def text(name: str) -> str:
@@ -114,11 +114,11 @@ class Triggers(unittest.TestCase):
             code = "\n".join(ln for ln in text(name).splitlines() if not ln.lstrip().startswith("#"))
             self.assertNotRegex(code, r"github\.event\.pull_request\.(title|body|labels)", name)
 
-    def test_the_rejudge_label_is_read_when_the_job_runs(self):
+    def test_no_label_is_read_any_more(self):
+        # (the over-cap label went with the cap, 2026-12-15: the owner's decision 6)
         script = step_run(text("check-local.yml"), "- id: equiv")
-        self.assertIn('gh api "repos/$REPO/issues/$PR_NUMBER/labels"', script)
-        self.assertIn("grep -qx 'equiv-full-rejudge-read'", script)
-        self.assertIn("ACCEPTED=false", script)   # a failed lookup is no label
+        self.assertNotIn("labels", script)
+        self.assertNotIn("equiv-full-rejudge-read", text("check-local.yml"))
 
     def test_reader(self):
         src = ("on:\n  pull_request:\n    # a comment\n    types: [opened, edited]\n  push:\n    branches: [main]\n"
@@ -183,13 +183,12 @@ class MovedGates(unittest.TestCase):
                        "Declaration consistency (vs base branch)", "Type definitions (vs base branch)",
                        "Source debt (vs base branch)",
                        "No lost matches (vs base branch)", "Function list (vs base branch)",
-                       "Relocation ceiling (vs base branch)", "Family reads", "Verdict run records", "Name map",
-                       "Global name map"),
+                       "Relocation ceiling (vs base branch)", "Family reads", "Name map", "Global name map"),
         "build.yml": ("Port sweep, x86-64 Linux (tools/port_sweep.py)",
                       "No unset reads (tools/fakematch.py --unset --strict)"),
         "check-local.yml": ("Build check (tools/check.py --update)", "Unresolved names (tools/name_check.py --strict)",
                             "Committed derived files match (data/functions, data/inline_statics.csv, "
-                            "data/reloc_ceiling.csv)", "Function list (tools/fnlist_check.py)"),
+                            "data/reloc_ceiling.csv, data/equivalence.csv)", "Function list (tools/fnlist_check.py)"),
     }
 
     def test_the_protecting_gates_run_on_every_pull_request(self):
@@ -214,7 +213,7 @@ class DerivedFiles(unittest.TestCase):
     def test_the_comparison_after_update_names_every_derived_file(self):
         script = step_run(text("check-local.yml"),
                           "- name: Committed derived files match (data/functions, data/inline_statics.csv, "
-                          "data/reloc_ceiling.csv)")
+                          "data/reloc_ceiling.csv, data/equivalence.csv)")
         self.assertIn("git diff --stat --exit-code", script)
         missing = [p for p in DERIVED if f"'{p}'" not in script]
         self.assertEqual(missing, [], "compare these after check.py --update as well")
@@ -476,7 +475,7 @@ class PushFilter(unittest.TestCase):
             self.assertEqual(tools(nested, source), "false")
             matching = commit({"include/game/A.h": "int a;\n", "data/functions/main_00.csv": "x\n",
                                "data/equivalence.csv": "e\n", "data/inline_statics.csv": "i\n",
-                               "data/reloc_ceiling.csv": "r\n", "data/verdict_runs.csv": "v\n"})
+                               "data/reloc_ceiling.csv": "r\n"})
             self.assertEqual(tools(source, matching), "false")
             for path in ("tools/x.py", ".github/workflows/x.yml", ".claude/agents/w.md", "data/names.csv",
                          "lib/sub2/x.h", "CONTRIBUTING.md"):
