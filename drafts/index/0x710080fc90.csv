@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710080fc90,588,drafts/game/CStandaloneFXComponent/fn_710080fc90.cpp,operations,72.3,40,lean-r2kf,original reloads the string pool g_string_pool after each *out store (store aliases the pool pointer); a u3

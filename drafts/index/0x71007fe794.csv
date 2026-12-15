@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007fe794,988,drafts/game/CAreaFXComponent/fn_71007fe794.cpp,registers or order,93.9,15,lean-r2kh,owner reload for pos hoisted into the angle-computing path; track null test scheduled before the state==4 comp

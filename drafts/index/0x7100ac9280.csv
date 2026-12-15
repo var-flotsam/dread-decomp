@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ac9280,284,drafts/game/CWeightActivablePropComponent/CWeightActivablePropComponent_Init_lac9280.cpp,registers or order,83.1,12,ready-20261215e,same instructions; compiler places the +0x138 store and GOT loads in another order

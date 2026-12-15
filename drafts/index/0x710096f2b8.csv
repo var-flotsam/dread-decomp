@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710096f2b8,1192,drafts/game/UnkTU1442/UnkTU1442_Face_l96f2b8.cpp,operations,14.4,253,lean-y,2 instructions short somewhere past the dir flip (opcodes 93.9% in order); rest of diff not seen

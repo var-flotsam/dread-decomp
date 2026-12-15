@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101211c20,272,drafts/game/UnkTU2772/UnkTU2772_LoadRange_l211c20.cpp,registers or order,97.1,2,lean-j,range.first loaded into w8 instead of w1 for the -1 check

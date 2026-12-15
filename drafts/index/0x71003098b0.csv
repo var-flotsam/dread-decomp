@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003098b0,1832,drafts/game/CAbilityGhostAura/fn_71003098b0.cpp,calls,0.2,155,sib-cloud-1,only the outer flow written; the segment query (fn_7100d5c518 with an inline 0x9c-byte visitor on the stack) a

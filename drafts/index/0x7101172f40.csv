@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101172f40,872,drafts/game/CModelUpdaterComponent/fn_7101172f40.cpp,registers or order,80.7,42,lean-ob3,original reloads the curve pointer after the use-count increment (needs a non-TBAA count; a union in the refs)

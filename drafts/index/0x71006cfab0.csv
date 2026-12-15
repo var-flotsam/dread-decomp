@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006cfab0,508,drafts/game/CTakumakuDashAttack/CTakumakuDashAttack_Begin_l6cfab0.cpp,registers or order,30.7,88,lean-e,early-return block placed before body (epilogue first) and cbz anim/tbz ready order swapped; same instructions

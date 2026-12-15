@@ -7,7 +7,7 @@ Pure logic over plain data, so tools/tests/ can drive it with made-up rows and a
 piece that reads the user's dump is BinaryListing; everything else takes its data as arguments.
 
 A function is *never attempted* when data/functions has it at status U, it is not an import stub, and
-drafts/INDEX.csv has no row for it. It is *ready* (tools/hubs.py --ready) when every direct callee is matched,
+drafts/index/ has no row for it. It is *ready* (tools/hubs.py --ready) when every direct callee is matched,
 library or an import. It *uses a local static* when the original calls __cxa_guard_acquire: the guard of an
 inline function's local static, which tools/equiv_test.py cannot settle, so a draft of it could never be
 verified (--no-local-static leaves those out).

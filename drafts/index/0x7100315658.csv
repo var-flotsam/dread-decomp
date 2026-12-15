@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100315658,960,drafts/game/CAbilityGhostAura/fn_7100315658.cpp,operations,68.8,73,lean-r2kh,original reloads the remaining pointer after the length store and copies the normal from the stack at the appe

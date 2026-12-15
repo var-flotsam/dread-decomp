@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b86b84,536,drafts/game/GUI/CText/CText_Layout_lb86b84.cpp,operations,53.3,61,lean-c2,fn_71011b7ec0 takes a third arg (w2=1) the header lacks; object reload/order around root-scale copy and positi

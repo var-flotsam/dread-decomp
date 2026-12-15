@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710009d3b8,340,drafts/base/reflection/CType/CType_CollectDerived_l09d3b8.cpp,control flow,12.9,72,ready-20261215f,control flow: original loads the pushed element after PushBack's grow (late load; data reloaded per iteration)

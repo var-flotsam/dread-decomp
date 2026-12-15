@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006cbb58,2188,drafts/game/CSunnapAIComponent/fn_71006cbb58.cpp,calls,0.4,343,sib-cloud-a,calls 34 vs 44 (original keeps both aim branches separate; we merge the common prefix; sqrtf slow paths missin

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710018c4c8,1352,drafts/game/UnkTU210/UnkTU210_Billboards_l18c4c8.cpp,operations,53.0,159,lean-band4k-20261214,frame 0x110 vs 0x120: original spills three null-case pointers and hoisted uv values; register pressure differ

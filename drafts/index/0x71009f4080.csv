@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009f4080,1036,drafts/game/CShockWaveComponent/fn_71009f4080.cpp,operations,12.4,227,sib-cloud-1,opcodes 95% in order but frame 0x100 vs 0x120 (stack slot layout; unused x28) and spawn-loop induction variabl

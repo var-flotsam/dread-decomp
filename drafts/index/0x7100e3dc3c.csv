@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e3dc3c,1140,drafts/game/UnkTU2563/fn_7100e3dc3c.cpp,calls,7.0,232,lean-r2ki,the final node-list walk uses an iterator kept in memory (sp+0..0x20; state 0/2; first element peeled; 2 push

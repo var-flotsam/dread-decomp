@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002c58cc,720,drafts/game/UnkTU392/UnkTU392_AddRecord_l2c58cc.cpp,operations,98.9,2,lean-v,grow-at test on count-1 emits sub+cbnz instead of subs+b.hs (usubo form); 2 insns

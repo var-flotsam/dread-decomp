@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010482d4,332,drafts/game/CBlackboard/fn_71010482d4.cpp,registers or order,67.5,27,lean-sib2,key and slot swap callee-saved registers (x19/x20); end held in x22

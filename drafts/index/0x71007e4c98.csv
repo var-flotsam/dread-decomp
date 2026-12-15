@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007e4c98,348,drafts/game/CCharClassEventScenarioComponent/CCharClassEventScenarioComponent_Contains_l7e4c98.cpp,control flow,32.2,59,lean-c,block layout: last y-bound check inverts (b.ls to body) so the return-false epilogue lands before the circle/s

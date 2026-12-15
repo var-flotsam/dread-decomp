@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006589cc,1608,drafts/game/CRedenkiSwarmControllerComponent/fn_71006589cc.cpp,control flow,22.4,309,lean-r2kh,constant 1.0 hoisted/shared across branches (original rematerializes per branch); shifting registers and sched

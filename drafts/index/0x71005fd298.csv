@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005fd298,820,drafts/game/CKraidAIComponent/fn_71005fd298.cpp,operations,14.6,172,lean-r2ki,control flow matches; frame 0x60 vs 0x70 (head-point temp shares mode's slot) and the in-reach flag address ke

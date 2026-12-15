@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100aeba74,448,drafts/game/CGameBlackboard/fn_7100aeba74.cpp,operations,19.5,90,lean-sib2,one fewer callee-saved register: original keeps &value.element (sp+0x20) live across the loop in x21; opcodes

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710107bc60,400,drafts/game/UnkTU2666/UnkTU2666_SetMaxLife_l07bc60.cpp,registers or order,64.0,36,ready-20261215g,GOT register choice (x20/x21 swapped) and the final fn_7100dffd48 call comes before the key/section id release

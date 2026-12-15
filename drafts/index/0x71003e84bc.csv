@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003e84bc,508,drafts/game/CBigFistAIComponent/CBigFistAIComponent_Turn_l3e84bc.cpp,control flow,7.9,117,lean-f,null test of nav emitted as separate cbz instead of one cmp/ccmp chain; picked offset table kept in float regs

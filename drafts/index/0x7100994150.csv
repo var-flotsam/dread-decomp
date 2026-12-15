@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100994150,580,drafts/game/CSamusFloorSlideMovementState/CParams/CParams_Slide_l994150.cpp,operations,53.8,65,lean-g,state-3 branch copies the from-player AnimTimeRef as a whole struct into request+0x18; typing that member Anim

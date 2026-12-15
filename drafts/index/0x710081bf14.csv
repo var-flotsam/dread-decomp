@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710081bf14,528,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_ShouldRelease_l81bf14.cpp,operations,46.3,70,lean-c2,dy (other_pos.y - self_pos.y) computed late; original loads both positions' y with ldp next to dx; so compute

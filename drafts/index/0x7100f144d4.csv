@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100f144d4,168,drafts/game/UnkTU2595/UnkTU2595_EnterInGame_lf144d4.cpp,operations,38.1,25,lean-h,control flow fixed; CRntString temporary should likely be a named local (original keeps &str in x19; one extra

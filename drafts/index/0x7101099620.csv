@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101099620,652,drafts/game/lua_bind/lua_bind_FrameSize_l099620.cpp,match,100.0,0,lean-nt1k-b,matches; held: copies CGUIManager_FindInEntryListByKey from src/game/GUI/CLabel.cpp; which decl_plan cannot plan (UnkLabelSource and UnkGuiRoot are per-file types); needs a shared header for them first

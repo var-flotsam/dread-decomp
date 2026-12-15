@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d87d90,400,drafts/game/UnkTU2523/UnkTU2523_CopySlot_ld87d90.cpp,calls,44.9,52,ready-20261215g,calls: original 5 (one shared fn_710023b29c tail for both kinds); ours 4; kind-2 path load order and tail merg

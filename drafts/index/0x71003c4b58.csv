@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003c4b58,780,drafts/game/CAutoolAIComponent/CAutoolAIComponent_RayHit_l3c4b58.cpp,operations,67.7,63,lean-nt1k-b,stack slot layout off by 8 (use position at fp-0x78 vs -0x70; path copy at sp+0x68 vs 0x70) and register swaps

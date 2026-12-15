@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dcd78c,1164,drafts/game/UnkTU2544/UnkTU2544_Start_ldcd78c.cpp,operations,84.5,45,lean-p,stack frame 0x60 vs 0x70: locals share slots differently (vec at sp vs sp+0x18); rest follows

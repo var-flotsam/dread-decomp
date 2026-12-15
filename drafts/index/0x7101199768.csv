@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101199768,176,drafts/game/UnkTU2730/UnkTU2730_RemoveEntry_l199768.cpp,operations,9.1,39,lean-nt400,original indexes via element-end pointer (offsets -8/-0x10); ours uses base+8

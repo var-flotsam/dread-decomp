@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710010d148,272,drafts/game/UnkTU106/UnkTU106_Distance_l10d148.cpp,control flow,5.9,54,lean-u12-20261214,control flow: original loads point y as int (ldr w8) and keeps clamped y in an int reg via csel/fcsel; one bra

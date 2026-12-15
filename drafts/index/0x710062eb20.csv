@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710062eb20,452,drafts/game/CObsydomithonAIComponent/CObsydomithonAIComponent_SpawnFx_l62eb20.cpp,operations,23.0,86,lean-h,empty-list check: original tests count*24 (unfolded) after the call; ours folds it to count==0 hoisted before

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710118d308,1088,drafts/game/UnkTU2726/UnkTU2726_Escape_l18d308.cpp,registers or order,98.9,3,lean-band4k-20261214,flag store (mov w8;1; strb) vs load of game manager ptr order before fn_71000303c0

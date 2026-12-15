@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003d4864,396,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_CheckBlocked_l3d4864.cpp,operations,71.7,28,ready-20261215g,distance fsub/fmul scheduling and translation store order (z via str; x/y via stp) differ; frame matches 0x150

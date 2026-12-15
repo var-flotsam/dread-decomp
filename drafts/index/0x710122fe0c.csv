@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710122fe0c,232,drafts/game/UnkTU2772/fn_710122fe0c.cpp,control flow,6.5,54,lean-b3,pointer layout order (slots address computed from pool fields vs held in registers) and slot loop strength red; any-kind test (RULES 11; 2026-12-03): fail; the original writes a byte that it leaves unwritten by the return; not to be promoted unchanged

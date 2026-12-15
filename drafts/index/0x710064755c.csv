@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710064755c,772,drafts/game/behaviortree/CQuetzoaFollowPathAction/CQuetzoaFollowPathAction_Start_l64755c.cpp,control flow,17.6,157,lean-m,class-check null path threaded into a branch (original keeps csel + separate null block); rest of diff unseen

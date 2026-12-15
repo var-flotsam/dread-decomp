@@ -16,9 +16,11 @@ with its description and discussion as they were. `status` checks that this happ
 
 What boards (`plan`, and `build` before it merges anything). A pull request that is open, not a draft, on a claude/*
 branch of this repository, based on main, with no conflict against main, no unresolved review thread (the ruleset
-requires them resolved, and a train would otherwise carry one past that rule), and whose policy, compile and check
-finished on its current head: SUCCESS, or SKIPPED for compile and check, since the train runs both on the whole;
-no review that requests changes (reviewDecision CHANGES_REQUESTED); and whose head contains the head of no other
+requires them resolved, and a train would otherwise carry one past that rule), and whose policy finished SUCCESS on
+its current head; compile and check need not have run or finished there, since the train runs both on the whole
+(friction audit A05, 2026-12-15: one check.py on the final tree), but one that finished in anything but SUCCESS or
+SKIPPED keeps it behind; no review that requests changes (reviewDecision CHANGES_REQUESTED); and whose head contains
+the head of no other
 open pull request that is not boarding too (carried(): landing it would land that one's work, unreviewed in this
 train; checked again after the lane, the size and each conflict take members off). It need not be up to date with
 main: that is the wait a train removes. Anything else stays behind with its reason.
@@ -182,7 +184,9 @@ def boardable(pr: dict, threads: int | None) -> tuple[bool, str]:
     if TRAIN.match(pr.get("headRefName") or ""):
         return False, "it is a train itself"
     if merge_state == "DIRTY":
-        return False, "it conflicts with main; resolve that on the branch first"
+        return False, (f"it conflicts with main by GitHub's line merge: python tools/merge_main.py update "
+                       f"{pr.get('number', 'N')} --expect {sha} merges main into it with the table driver, or its "
+                       "session settles the conflict")
     if str(pr.get("reviewDecision") or "").upper() == "CHANGES_REQUESTED":
         return False, "a review requests changes"
     try:
@@ -190,11 +194,18 @@ def boardable(pr: dict, threads: int | None) -> tuple[bool, str]:
     except merge_ready.Malformed as e:
         return False, f"its checks cannot be read: {e}"
     for name, r in runs.items():
-        if r is None:
-            return False, f"no run of {name} on its head"
-        if r[0] != "COMPLETED":
-            return False, f"{name} has not finished on its head"
-        if r[1] == "SUCCESS" or (r[1] == "SKIPPED" and name != "policy"):
+        if name == "policy":
+            # the one check a member must have passed itself: the train's own run does not judge its commits alone
+            if r is None:
+                return False, "no run of policy on its head"
+            if r[0] != "COMPLETED":
+                return False, "policy has not finished on its head"
+            if r[1] != "SUCCESS":
+                return False, f"policy finished {r[1] or 'with no conclusion'} on its head"
+            continue
+        # compile and check run on the train's whole tree (friction audit A05): not run, running or skipped on the
+        # member's head is no reason to wait; a finished failure is
+        if r is None or r[0] != "COMPLETED" or r[1] in ("SUCCESS", "SKIPPED"):
             continue
         return False, f"{name} finished {r[1] or 'with no conclusion'} on its head"
     if threads is None:
@@ -430,7 +441,8 @@ def train_branch(subject: str) -> str | None:
 def members_of(root: Path, tip: str, base: str) -> list[tuple[str, int, str]]:
     """(merge commit, pull request number, branch) of each member of the train whose tip is `tip`, cut from (or
     merged into) `base`, oldest first: the merges on the train's own first-parent line that `base` does not hold and
-    that carry GitHub's merge subject. A merge of main into the train (`gh pr update-branch`) is not one."""
+    that carry GitHub's merge subject. A merge of main into the train (merge.sh's tools/merge_main.py update, which
+    writes GitHub's own subject for it, `Merge branch 'main' into <branch>`) is not one."""
     out = []
     log = git(root, "log", "--first-parent", "--reverse", "--merges", "--format=%H%x09%s", f"{base}..{tip}").stdout
     for line in log.splitlines():

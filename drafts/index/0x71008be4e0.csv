@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008be4e0,1916,drafts/game/CChozoCommanderXLifeComponent/CChozoCommanderXLifeComponent_Defeat_l8be4e0.cpp,operations,88.3,56,lean-w5-20261205,stack layout: original keeps owner request/mask above the temp strings and others below; frame 0xf0 vs 0xe0. N

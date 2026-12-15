@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710028055c,580,drafts/game/navmesh/CNavMesh/CNavMesh_CollectCell_l28055c.cpp,operations,46.2,76,lean-h,side count read as a u32 word & 0xff before the centroid divide; vertices base load order

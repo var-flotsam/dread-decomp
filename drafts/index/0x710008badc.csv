@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710008badc,1348,drafts/game/UnkTU67/fn_710008badc.cpp,control flow,7.9,310,lean-r2kg,frame 0x10 larger (extra spills); loop/branch layout differs; callees and layout right

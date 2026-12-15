@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009a2060,1784,drafts/game/CSamusHangMovementState/CParams/fn_71009a2060.cpp,calls,33.4,253,sib-cloud-c,original has 3 copies of the id-table guard init (one per id branch); ours 1; sx==sy check orn vs and; zero-in

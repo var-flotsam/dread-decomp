@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006a0c08,372,drafts/game/UnkTU1036/UnkTU1036_Aim_l6a0c08.cpp,registers or order,97.8,2,lean-j,x22/x24 swapped between the movement (+0x218) and char class (+0x220) locals in the null checks

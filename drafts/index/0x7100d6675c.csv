@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d6675c,376,drafts/game/logic/collision/CPolygonCollectionShape/fn_7100d6675c.cpp,control flow,19.1,70,lean-ob2,frame 0x10 larger (edge and hit share a slot in the original); loop shape; any-kind test (RULES 11; 2026-12-03): fail; call 1 gets another value in argument x2; not to be promoted unchanged

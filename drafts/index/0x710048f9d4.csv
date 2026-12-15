@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710048f9d4,464,drafts/game/CChozoWarriorXAIComponent/CChozoWarriorXAIComponent_SetTargets_l48f9d4.cpp,operations,41.4,66,lean-nt1k-b,first pos.x copy store is dead-store-eliminated in ours (original stores x as u32 then fmov); rest same shape

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e9dc0c,960,drafts/game/UnkTU2566/fn_7100e9dc0c.cpp,control flow,35.4,152,lean-ob3,original reloads icon->def after the record stores (float stores alias it: likely engine vector/rect types wit

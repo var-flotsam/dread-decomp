@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100c71c04,728,drafts/game/UnkTU2177/fn_7100c71c04.cpp,operations,23.6,139,lean-r2ki,same length; original addresses entries from an items base (list+4) instead of list+4 offsets; plus register c

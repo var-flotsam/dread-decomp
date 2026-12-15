@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b7c598,176,drafts/game/GUI/CSlotOptionsComposition/CSlotOptionsComposition_IsEmpty_lb7c598.cpp,operations,93.2,3,lean-g,slot index: original sign-extends the s8 (sxtb) then bfi into x(4i|1); ours masks with and #0xff and uses sbfi

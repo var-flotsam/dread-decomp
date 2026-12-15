@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007744d0,1284,drafts/game/UnkTU1176/fn_71007744d0.cpp,operations,41.6,187,sib-cloud-1,stack slot layout (ref/vec/buffer at sp+8; loop CStrId at sp+0); hidden-vs-GOT globals; early branch order; op

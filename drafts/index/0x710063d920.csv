@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710063d920,1096,drafts/game/CQuetzoaXMultiTargetAttack/fn_710063d920.cpp,operations,84.7,42,lean-r2ki,stack layout: def-type word at 0x10 not 0x88; aim at 0x80 not 0x78; then normalize fmul operand order

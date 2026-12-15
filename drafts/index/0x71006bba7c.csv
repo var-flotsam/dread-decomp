@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006bba7c,1248,drafts/game/CShelmitAIComponent/fn_71006bba7c.cpp,control flow,13.8,260,lean-sib3,identity-matrix copy (g_unk_7101a1a680) loads/stores paired differently; one jump more; opcodes 92% in order

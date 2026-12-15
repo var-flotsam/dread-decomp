@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b29530,596,drafts/game/GUI/CGlobalMapComposition/CGlobalMapComposition_Update_lb29530.cpp,operations,2.0,142,lean-f,original keeps x23 (one more callee-saved reg; 4 more instrs; tail check dup'd); opcodes 95.9% in order; likel

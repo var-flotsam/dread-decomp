@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b868b0,388,drafts/game/GUI/CText/CText_SetText_lb868b0.cpp,control flow,4.1,93,lean-nt400-b,control flow: 5 branches vs 4 and one fewer callee-saved register pair; opcodes 91.8% same order; loop/inline-

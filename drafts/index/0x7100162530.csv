@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100162530,1104,drafts/game/UnkTU182/UnkTU182_BindInstanced_l162530.cpp,operations,46.4,144,lean-y,stride phi: original loads stride into w8 then mov w1;w8 (we load w1 directly); shifting all later insns; else

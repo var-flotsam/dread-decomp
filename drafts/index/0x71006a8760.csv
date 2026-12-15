@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006a8760,596,drafts/game/CShakernautPiercingLaserAttack/CShakernautPiercingLaserAttack_Aim_l6a8760.cpp,operations,94.0,9,lean-nt1k-b,fadd operand order (origin + dir*4000 vs dir*4000 + origin) and segment start stored as float vs int; store or

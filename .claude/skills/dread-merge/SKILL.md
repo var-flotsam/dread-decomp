@@ -1,6 +1,6 @@
 ---
 name: dread-merge
-description: Use when the operator types /dread-merge <pr number> [allowskip] to merge one dread-decomp pull request the session coordinates.
+description: Use when the operator types /dread-merge <pr number> to merge one dread-decomp pull request the session coordinates.
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,8 @@ request" and "Bypass"). The ruleset's admin bypass merges a pull request that is
 have not passed, without saying so, so the merge is made only when GitHub itself says `CLEAN`, and only at the
 head commit that was checked.
 
-Arguments: `$ARGUMENTS` (the pull request's number, then optionally `allowskip`).
+Arguments: `$ARGUMENTS` (the pull request's number; a trailing `allowskip` from an older habit is accepted and
+changes nothing).
 
 Several ready pull requests can land together with one run of the checks: /dread-train builds the train, and this
 procedure then merges the train's own pull request like any other.
@@ -20,19 +21,21 @@ procedure then merges the train's own pull request like any other.
 
 1. **Is it yours to merge?** The coordinator of a piece of work merges it; the owner merges major, sweeping
    revisions of `main`. When unsure whether a change is sweeping, ask, and do not run the script.
-2. **Skips.** `gh pr checks <n>`. A skipped required check counts as passing on GitHub, but the merging session
-   confirms the reason first (docs/maintaining.md, "Merging a pull request"):
-   - `check` SKIPPED: open the `changes` job's log (`gh run view <run id> --log`, the run of the
-     `check (self-hosted)` workflow on the head) and confirm it is the documented case: no input of the matching
-     build changed, or a check with the same inputs already passed on this pull request or on `main` (after an
-     `update-branch` of a stacked branch, find that earlier passing `check` run). Anything else (the job failed,
-     the log says something else, you cannot read it): do not pass `allowskip`; run the check by hand
+2. **Skips** need no reading of logs (friction audit A04, 2026-12-15). `tools/merge_ready.py` counts one only where
+   neither the repository variable nor the pull request's own copy of a workflow can have caused it (GitHub runs
+   the pull request's copy; review of #1277):
+   - `compile` SKIPPED counts when every path the pull request changes (GitHub's list, a rename's old path too) is
+     documentation by `build`'s `docs-only` rule: under `docs/`, `CLAUDE.md`, or a `.md` under `port/`.
+   - `check` SKIPPED counts when the job `check not needed` of `check (self-hosted)` succeeded on the head (it runs
+     exactly when the check is skipped by its own rule; the variable `SELF_HOSTED_CHECK` unset leaves it skipped),
+     the pull request is not a fork's, and it changes none of the files that decide that skip (`check-local.yml`,
+     `tools/changed_paths.py` and what it loads). On a fork's pull request, run the check by hand
      (`check-local.yml`, workflow_dispatch on the branch) or ask.
-   - `compile` SKIPPED: the docs-only case (only `docs/` and Markdown files changed). `allowskip` covers it, and
-     `tools/merge_ready.py` also refuses it unless every changed path gh lists is documentation by the
-     `docs-only` job's own rule, the list is complete and holds no rename.
    - `policy` SKIPPED never counts.
-   Pass `allowskip` only after that confirmation, and say in your reply what you read.
+   The script fetches the changed files (GitHub's files API, once per head) only when a skip needs them. A pull
+   request whose checks ran before `check not needed` existed stops on its skipped check: merging `main` into it
+   (`python tools/merge_main.py update <n> --expect <sha>`, which the script does by itself while it is `BEHIND`)
+   runs the workflows again.
 3. **A changed base.** After changing a stacked pull request's base to `main`, wait for the new runs; the script
    reads only the current head's checks.
 
@@ -42,38 +45,41 @@ From a checkout of var-flotsam/dread-decomp (any worktree on any branch; it refu
 background command, since it polls every minute for up to six hours:
 
 ```sh
-bash .claude/skills/dread-merge/merge.sh <n> [allowskip]
+bash .claude/skills/dread-merge/merge.sh <n>
 ```
 
-The decision is `tools/merge_ready.py` (tested in `tools/tests/test_merge_ready.py`) as **origin/main** has it:
-the script fetches `main` and runs that copy, never the checkout's, so a branch cannot change the rule that merges
-it; it refuses while `origin/main` has no such file. One run at a time per clone: a lock folder
-`dread-merge.lock` in the git common directory (a stale one is reported with its pid; remove it by hand once no
-run is alive). Each round reads the changed files before deciding, and just before `gh pr merge` it reads the
-state again and goes on only if it is still `CLEAN` at the same head.
+The decision is `tools/merge_ready.py` (tested in `tools/tests/test_merge_ready.py`), and the branch update and the
+fast-forward are `tools/merge_main.py` (`tools/tests/test_merge_main.py`), as **origin/main** has them: the script
+fetches `main` and runs those copies, never the checkout's, so a branch cannot change the rule that merges it; it
+refuses while `origin/main` has no `merge_ready.py`. One run at a time per clone: a lock folder `dread-merge.lock`
+in the git common directory (a stale one is reported with its pid; remove it by hand once no run is alive). Just
+before `gh pr merge` it reads the state again and goes on only if it is still `CLEAN` at the same head.
 
 | State | Action |
 |---|---|
-| policy, compile and check finished SUCCESS on the head (or a confirmed skip), `CLEAN` | `gh pr merge <n> --merge --match-head-commit <sha>`; prints `MERGED` |
-| a required check failed, was cancelled or is missing (even when `BEHIND`) | stops |
-| `BEHIND`, on a `claude/*` branch of var-flotsam/dread-decomp | `gh pr update-branch <n>`, then waits for the new runs |
-| `BEHIND`, on a fork's branch or any other branch | stops: ask the owner |
+| policy, compile and check finished SUCCESS on the head (or a skip that counts), `CLEAN` | `gh pr merge <n> --merge --match-head-commit <sha>`; prints `MERGED`; then the main checkout fast-forwarded if safe |
+| a required check failed, was cancelled or is missing (even when `BEHIND`), a skip that does not count (unless `BEHIND` or `DIRTY` on a `claude/*` branch of this repository: then the update below) | stops |
+| `BEHIND` or `DIRTY`, on a `claude/*` branch of var-flotsam/dread-decomp | `merge_main.py update`: `main` merged into the branch in a scratch worktree with the table driver and pushed, then waits for the new runs; a conflict the driver cannot settle stops, naming the files |
+| `BEHIND` or `DIRTY`, on a fork's branch or any other branch | stops: ask the owner |
 | a required check running or not yet queued | waits |
 | `UNKNOWN` with every check finished | waits, at most 10 minutes |
 | `BLOCKED` with every check finished | stops: check review threads and the latest runs |
-| `DIRTY`, a skip without `allowskip`, a draft, closed, a head that is not a commit id, malformed output, any other state | stops: `NOT MERGED: <reason>` |
+| a draft, closed, a head that is not a commit id, malformed output, any other state | stops: `NOT MERGED: <reason>` |
 
-It never passes `--admin` and never force-pushes. Its one write besides the merge is `gh pr update-branch`, which
-makes GitHub add a merge commit of `main` to the pull request's own `claude/*` branch. If it stops, report the
-reason; fix nothing on someone else's branch. If the head moved, run the script again: it checks the new head
-from the start.
+It never passes `--admin` and never force-pushes. Its one write besides the merge is the update: a merge commit of
+`main` (subject `Merge branch 'main' into <branch>`, as GitHub writes it) pushed to the pull request's own
+`claude/*` branch, only while the branch is still at the head it decided on; git runs the hooks for it. The update
+needs this clone's `merge.table.driver` (`python tools/table_merge.py --check`); without it the keyed tables merge
+by line and the update says so. If it stops, report the reason; fix nothing on someone else's branch. If the head
+moved, run the script again: it checks the new head from the start.
 
 ## After a merge
 
-- If the pull request changed anything under `.claude/`, fast-forward the main checkout
-  (`git -C <main checkout> pull --ff-only` on `main`): desktop worktree sessions load `.claude/` from there.
+- The script fast-forwards the main checkout to `origin/main` (desktop worktree sessions load `.claude/` from
+  there) only when it is on `main`, no tracked file in it is changed and no `check.py` of its own holds the check
+  lock; otherwise it prints why and the command (`git -C <main checkout> merge --ff-only origin/main`) for later.
+  It never resets or checks out anything. `python tools/merge_main.py fast-forward` does the same by hand.
 - After a round of merges comes the merging session's refresh, as docs/maintaining.md, "Merging a pull
   request", describes it (`tools/refresh.py`: the journal, the handoff, the status card and `data/tu_status.csv`;
   then the journal's findings index by hand).
-- Report: the pull request, the merged head, the merge commit (`gh pr view <n> --json mergeCommit`), and any
-  skip you accepted with what you read to accept it.
+- Report: the pull request, the merged head and the merge commit (`gh pr view <n> --json mergeCommit`).

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710063a7ec,792,drafts/game/UnkTU958/fn_710063a7ec.cpp,operations,19.2,156,lean-r2ki,result kept in an extra callee-saved register (x25); shifting every stack offset by 0x10; early returns merge

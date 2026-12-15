@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005421d8,1968,drafts/game/UnkTU811/fn_71005421d8.cpp,calls,2.2,481,sib-cloud-1,51 calls vs 50 (one extra inlined timeline-mask guard copy or similar); part-base register use differs; budget

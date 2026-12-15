@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710021eed0,664,drafts/game/UnkTU324/UnkTU324_Start_l21eed0.cpp,conditions,92.2,13,lean-l,track loop guard tests count (cbz w8) where original tests count*0xa0 bytes; vector PushBack count/capacity lo

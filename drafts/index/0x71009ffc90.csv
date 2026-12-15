@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009ffc90,428,drafts/game/CShotVariableSpeedLaunchConfig/CShotVariableSpeedLaunchConfig_Launch_l9ffc90.cpp,conditions,58.9,44,lean-x,min/max speed swapped in registers (ldp s14;s13); dx*tan operand order; x21/x22 swap; same length; mostly regi

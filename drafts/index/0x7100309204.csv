@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100309204,868,drafts/game/CAbilityGhostAura/CAbilityGhostAura_CanStart_l309204.cpp,control flow,69.6,55,lean-m,everything up to the anim-track check lines up; the movement-mode kind-3 search loop (original tests count*8 b

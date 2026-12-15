@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710087e378,720,drafts/game/CCharClassFanComponent/CCharClassFanComponent_Missiles_l87e378.cpp,operations,24.4,129,lean-nt1k-b,0.0001/-0.2 constants not hoisted; 3 fewer stack slots (vector copies around GetAngle); 7 insns short

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100c08704,500,drafts/game/SCameraRailNode/fn_7100c08704.cpp,calls,45.8,65,lean-r2kg,original calls fn_710023b29c once (bl; shared by both cases; no tail call); ours tail-calls it in each case; r

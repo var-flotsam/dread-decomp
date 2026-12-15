@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100718238,336,drafts/game/CCharClassSoundTriggerComponent/CCharClassSoundTriggerComponent_SetActive_l718238.cpp,operations,81.0,16,lean-c,original keeps 4 separate 8-byte mask slots (no stack coloring; likely unmarked by-value arg temps); ours merg

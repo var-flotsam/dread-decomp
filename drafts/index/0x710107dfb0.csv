@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710107dfb0,676,drafts/game/UnkTU2666/UnkTU2666_Teleport_l07dfb0.cpp,operations,55.6,72,lean-i,snap vf_0x198 result is a plain 3-float struct returned in s0-s2; original returns it in x8 (non-trivial Vecto

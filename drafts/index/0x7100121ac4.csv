@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100121ac4,92,drafts/game/UnkTU108/UnkTU108_Erase_l121ac4.cpp,operations,17.4,18,lean-z,data pointer: original loads it once before the loop and again in the latch (PRE); ours loads it at loop top;
