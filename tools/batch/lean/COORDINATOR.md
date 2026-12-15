@@ -225,7 +225,8 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
    above its definition (`worker.md`, "Readable first, then the match"). `tools/progress.py` counts a marked
    function as steered wherever its form sits; the scan finds a form in the function's own file, but does not
    follow a header under `include/` to its users, so for a form there the mark is what keeps them out of the
-   headline. `PY tools/fakematch.py --cleanup --base origin/main` lists the run's functions with a steering form
+   headline. `PY tools/fakematch.py --cleanup <the run's sources and headers>` (or, once step 12 has committed
+   them, `--cleanup --base origin/main`, which reads commits only) lists the run's functions with a steering form
    or padding statics, `marked` or `UNMARKED`, and the forms in the headers it changed: before step 12, add the
    mark to every function that uses a form a header listed under "Forms on added lines" holds; a missing mark
    on a form in the function's own file may wait for the readability pass that takes the forms out later.

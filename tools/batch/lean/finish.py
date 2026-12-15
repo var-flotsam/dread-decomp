@@ -1428,8 +1428,8 @@ def write_body(c: Context, state: dict | None = None, stats_of=None) -> Path:
                  "until the form goes. The function that needs one is to carry `// CLEANUP(steering): <the form>: "
                  "<what it reproduces>` above its definition, which nothing here checks; for a form in a header "
                  "the mark is what counts its users outside the headline, since the scan does not follow a header "
-                 "under `include/` to them (`fakematch.py --cleanup --base` lists the forms, and the functions "
-                 "marked or not):")
+                 "under `include/` to them (`fakematch.py --cleanup` on these files, or `--cleanup --base` once "
+                 "they are committed, lists the forms, and the functions marked or not):")
         w += [f"  - `{x}`" for x in forms]
     left = fact(10).get("report") or []
     if left:
