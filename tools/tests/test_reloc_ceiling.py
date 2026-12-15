@@ -157,8 +157,8 @@ class Classify(unittest.TestCase):
         table = reloc_ceiling.read_classes()
         self.assertEqual(set(table), set(reloc_ceiling.CLASSES))
         approved = {c for c, v in table.items() if v["approved"]}
-        # the owner's standing approvals of 2026-12-04 and 2026-12-08, and nothing else
-        self.assertEqual(approved, {"inline-static", "own-static", "own-table"})
+        # the owner's standing approvals of 2026-12-04, 2026-12-08 and 2026-12-15, and nothing else
+        self.assertEqual(approved, {"inline-static", "own-static", "own-table", "inline-static-dtor"})
 
     def test_own_table_needs_the_coordinator_s_evidence(self):
         t = Counter({"own-table": 1})
