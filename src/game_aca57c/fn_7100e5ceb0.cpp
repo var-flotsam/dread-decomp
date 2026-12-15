@@ -50,12 +50,6 @@ static inline bool Equal(const UnkIdVecIterValue<Key>* a, const UnkIdVecIterValu
 bool fn_7100e5c63c(const UnkIdVecIterValue<UnkMovedStrId>* a, const UnkIdVecIterValue<UnkMovedStrId>* b) {
     return Equal(a, b);
 }
-// NON_MATCHING(minor): as fn_7100e5c63c.
-bool fn_7100e5cd28(const UnkIdVecIterValue<UnkMovedStrId>* a, const UnkIdVecIterValue<UnkMovedStrId>* b) {
-    return Equal(a, b);
-}
 // NON_MATCHING(minor): as fn_7100e5c63c, and the first key is loaded after the second state's
 // test.
 bool fn_7100d42e94(const UnkIdVecIterValue<u32>* a, const UnkIdVecIterValue<u32>* b) { return Equal(a, b); }
-// NON_MATCHING(minor): as fn_7100d42e94.
-bool fn_7100d43390(const UnkIdVecIterValue<u32>* a, const UnkIdVecIterValue<u32>* b) { return Equal(a, b); }

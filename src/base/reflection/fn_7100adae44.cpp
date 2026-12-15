@@ -270,43 +270,12 @@ struct UnkWeakHandle_adae44 {
     }
 };
 
-// Copy-construction that always holds the values in place: from in-place values (state 1) or
-// from the referents (state 2).
-template <class X, class Y>
-static inline void Emplace(UnkValuePairRef<X, Y>* self, const X& x, const Y& y) {
-    self->state = 1;
-    new (&self->values.x) X(x);
-    new (&self->values.y) Y(y);
-}
-
-template <class X, class Y>
-static inline void CopyConstruct(UnkValuePairRef<X, Y>* self, const UnkValuePairRef<X, Y>* other) {
-    self->state = 0;
-    switch (other->state) {
-    case 1:
-        Emplace(self, other->values.x, other->values.y);
-        break;
-    case 2:
-        Emplace(self, *other->refs.x, *other->refs.y);
-        break;
-    }
-}
-
 using UnkU32HandlePair = UnkValuePairRef<u32, UnkWeakHandle_adae44>;
 
 bool fn_7100d3f840(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }
 bool fn_7100d3fc20(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }
 bool fn_7100d838ac(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }
 bool fn_7100d83c8c(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }
-// NON_MATCHING(minor): the original returns separately from each path (the epilogue is
-// duplicated) and lays the release call out after the returns; ours shares one exit.
-void fn_7100d3f91c(UnkU32HandlePair* self, const UnkU32HandlePair* other) { CopyConstruct(self, other); }
-// NON_MATCHING(minor): as fn_7100d3f91c.
-void fn_7100d3fcfc(UnkU32HandlePair* self, const UnkU32HandlePair* other) { CopyConstruct(self, other); }
-// NON_MATCHING(minor): as fn_7100d3f91c.
-void fn_7100d83988(UnkU32HandlePair* self, const UnkU32HandlePair* other) { CopyConstruct(self, other); }
-// NON_MATCHING(minor): as fn_7100d3f91c.
-void fn_7100d83d68(UnkU32HandlePair* self, const UnkU32HandlePair* other) { CopyConstruct(self, other); }
 
 void fn_7100e483a0(UnkIdVectorsPair* self) { self->Reset(); }
 void fn_7100e4886c(UnkIdVectorsPair* self) { self->Reset(); }
