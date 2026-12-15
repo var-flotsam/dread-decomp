@@ -1008,7 +1008,7 @@ address,size,name,name_source,subsystem,status
 0x7100224b00,204,fn_7100224b00,unknown,media?,O
 0x7100224bcc,136,fn_7100224bcc,unknown,media?,O
 0x7100224c54,24,fn_7100224c54,unknown,media?,O
-0x7100224c70,212,fn_7100224c70,unknown,media?,U
+0x7100224c70,212,fn_7100224c70,unknown,media?,O
 0x7100224d44,92,fn_7100224d44,unknown,media?,O
 0x7100224da0,68,fn_7100224da0,unknown,media?,O
 0x7100224de4,104,fn_7100224de4,unknown,media?,O
