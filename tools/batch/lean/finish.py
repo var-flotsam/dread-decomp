@@ -55,7 +55,10 @@ What stops a step:
   7 permute       tools/permute.py or drafts.py grade fails
   8 promote       drafts.py promote or tools/equiv_test.py fails, the moved lines do not add up to promote's own
                   count, or a moved file that does not match has no `proved` verdict (it goes back with
-                  `drafts.py add --remove`, by hand). A draft promote holds is reported, not stopped on
+                  `drafts.py add --remove`, by hand). A draft promote holds is reported, not stopped on. The
+                  registers-only drafts are judged by one equiv_test.py run before promote (--verdicts); a verdict
+                  reached for the same text and tool release is reused, not judged again, so a rerun after a
+                  timeout judges only what was not reached (build/lean/promote_verdicts.jsonl)
   9 readability   a read of a variable that is not set (`fakematch.py --unset --strict`, as CI runs it; never
                   accepted), then a form `fakematch.py --list` lists, in the run's sources (acceptable)
   10 declarations tools/hub_migrate.py leaves a file (LEFT: acceptable), or prints UNDONE, SKIP, BROKEN or ABORT, or
@@ -516,14 +519,166 @@ def run_drafts(c: Context) -> list[dict]:
             and r.get("difference") in ("match", drafts.REGISTERS)]
 
 
+# Step 8's verdict store (issue: promote timed out three times in batch C, re-judging every registers-only draft).
+# tools/equiv_test.py --cache (#1246) keys a judgment by a row of data/equivalence.csv, which a draft does not have,
+# so step 8 keeps its own: each verdict equiv_test.py reached on a draft, under the draft's text with the include/
+# headers it reaches and the tool release (every tools/**/*.py, which the guard holds at HEAD's text). A rerun takes
+# the verdict for the same text and release instead of judging again: a `proved` one still has to be of the code the
+# draft compiles to now (drafts.py promote --verdicts checks its digest), and any other (inconclusive, tested, fail)
+# keeps the draft where it is, as a fresh judgment would. Verdicts reached before a stop (a timeout kills
+# equiv_test.py) are kept from its progress file, so a rerun judges only what was not reached.
+PROMOTE_STORE = "promote_verdicts.jsonl"     # under build/lean: one {"key": ..., "verdict": ...} a line
+PROMOTE_PENDING = "promote_pending.json"     # the keys of the drafts the equiv_test.py run in progress judges
+PROMOTE_JUDGED = "promote_judged.json"       # that run's --json (and its .jsonl progress, line by line)
+PROMOTE_VERDICTS = "promote_verdicts.json"   # what drafts.py promote --verdicts reads
+
+
+def tool_release(root: Path) -> str:
+    """The tool release a verdict was reached under: a digest of every tools/**/*.py, by path and bytes."""
+    h = hashlib.sha256()
+    for p in sorted((root / "tools").rglob("*.py")):
+        if "__pycache__" in p.parts:
+            continue
+        h.update(p.relative_to(root).as_posix().encode() + b"\0")
+        h.update(p.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def text_key(root: Path, rel: str) -> str | None:
+    """A draft's text with the include/ headers it reaches, as a digest (what equiv_test.py's with_headers() reads),
+    or None when the file cannot be read (it is judged)."""
+    try:
+        text = (root / rel).read_bytes()
+    except OSError:
+        return None
+    h = hashlib.sha256(text)
+    seen: set[Path] = set()
+    todo = re.findall(rb'^#include "([^"]+)"', text, re.M)
+    while todo:
+        hdr = root / "include" / todo.pop().decode("utf-8", "replace")
+        if hdr in seen or not hdr.is_file():
+            continue
+        seen.add(hdr)
+        body = hdr.read_bytes()
+        h.update(b"\0" + hdr.relative_to(root).as_posix().encode() + b"\0" + body)
+        todo += re.findall(rb'^#include "([^"]+)"', body, re.M)
+    return h.hexdigest()
+
+
+def promote_keep(c: Context) -> int:
+    """Move the verdicts an earlier equiv_test.py run of step 8 reached (its --json, or the .jsonl progress a stopped
+    run left) into the store, under the keys recorded before it started; then forget that run. Returns how many."""
+    pending_path = c.out / PROMOTE_PENDING
+    judged = c.out / PROMOTE_JUDGED
+    progress = judged.with_suffix(".jsonl")
+    try:
+        pending = json.loads(pending_path.read_text(encoding="utf-8")) if pending_path.is_file() else {}
+    except (OSError, ValueError):
+        pending = {}
+    objs = []
+    for path in (progress, judged):
+        try:
+            text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        except OSError:
+            continue
+        if text.lstrip().startswith("["):
+            try:
+                objs += json.loads(text)
+            except ValueError:
+                pass
+        else:
+            for line in text.splitlines():
+                try:
+                    objs.append(json.loads(line))
+                except ValueError:
+                    pass
+    kept, seen = [], set()
+    for o in objs:
+        if not isinstance(o, dict) or not o.get("address") or not o.get("verdict") or o.get("limit"):
+            continue
+        key = pending.get(o.get("file", ""))
+        if not key or key.get("address") != o["address"] or (o["file"], o["address"]) in seen:
+            continue
+        seen.add((o["file"], o["address"]))
+        kept.append(json.dumps({"key": key, "verdict": o}) + "\n")
+    if kept:
+        with (c.out / PROMOTE_STORE).open("a", encoding="utf-8") as fh:
+            fh.writelines(kept)
+    for path in (pending_path, judged, progress):
+        path.unlink(missing_ok=True)
+    return len(kept)
+
+
+def promote_store(c: Context) -> dict[tuple, dict]:
+    """(address, text, release) -> the verdict the store holds for it (a later line wins)."""
+    out = {}
+    path = c.out / PROMOTE_STORE
+    if not path.is_file():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            o = json.loads(line)
+            k = o["key"]
+            out[(k["address"], k["text"], k["release"])] = o["verdict"]
+        except (ValueError, KeyError, TypeError):
+            continue
+    return out
+
+
+def promote_verdicts(s: Step, rows: list[dict]) -> Path | None:
+    """The verdicts of this run's registers-only drafts, for drafts.py promote --verdicts: from the store for a draft
+    whose text and tool release it holds a verdict for, from one equiv_test.py run for the others. None when no
+    draft needs one (every row matches)."""
+    c = s.ctx
+    unproved = [r for r in rows if r.get("difference") != "match"]
+    if not unproved:
+        return None
+    c.out.mkdir(parents=True, exist_ok=True)
+    promote_keep(c)   # (what a stopped run of this step reached)
+    release = tool_release(c.root)
+    store = promote_store(c)
+    keys = {r["file"]: {"address": f"{int(r['address'], 16):#x}", "text": text_key(c.root, r["file"]),
+                        "release": release} for r in unproved}
+    found, todo = {}, []
+    for r in unproved:
+        k = keys[r["file"]]
+        hit = store.get((k["address"], k["text"], k["release"])) if k["text"] else None
+        if hit is not None:
+            found[r["file"]] = hit
+        else:
+            todo.append(r["file"])
+    s.facts["verdicts_reused"] = len(found)
+    s.facts["judged"] = len(todo)
+    s.records.append(f"step 8's verdict store: {len(found)} reused (same text and tool release), {len(todo)} to "
+                     "judge\n")
+    if todo:
+        (c.out / PROMOTE_PENDING).write_text(json.dumps({f: keys[f] for f in todo if keys[f]["text"]}),
+                                             encoding="utf-8")
+        try:
+            _, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *todo, "--json",
+                            c.out / PROMOTE_JUDGED], ok=(0, 1), what="tools/equiv_test.py")
+            s.summary(out, r"^equiv_test: \d+ proved", "tools/equiv_test.py")
+        finally:
+            promote_keep(c)
+        store = promote_store(c)
+        for f in todo:
+            k = keys[f]
+            if k["text"] and (hit := store.get((k["address"], k["text"], k["release"]))) is not None:
+                found[f] = hit
+    path = c.out / PROMOTE_VERDICTS
+    path.write_text(json.dumps(list(found.values()), indent=1), encoding="utf-8")
+    return path
+
+
 def step_promote(s: Step, rows: list[dict] | None = None):
     c = s.ctx
     rows = run_drafts(c) if rows is None else rows
     if not rows:
         s.status, s.line = "skipped", "no draft of this run matches or is registers-only"
         return
+    given = promote_verdicts(s, rows)
     _, text = s.run([c.py, c.tool("drafts"), "--version", c.version, "promote", *[r["file"] for r in rows],
-                     "--write"], what="drafts.py promote")
+                     "--write", *(["--verdicts", given] if given else [])], what="drafts.py promote")
     said = s.summary(text, r"^drafts: (\d+) moved to src/, (\d+) held", "drafts.py promote")
     moved = [(int(m.group(1), 16), m.group(2)) for m in map(MOVED.match, text.splitlines()) if m]
     if len(moved) != int(said.group(1)):
@@ -536,8 +691,8 @@ def step_promote(s: Step, rows: list[dict] | None = None):
     unproved = [(a, rel) for a, rel in moved if by_address[a].get("difference") != "match"]
     held = len(lines_with(text, "held "))
     not_yet = len(lines_with(text, "not yet "))
-    s.facts = {"moved": len(moved), "moved_matching": len(moved) - len(unproved), "moved_proved": 0,
-               "held": held, "not_ready": not_yet}
+    s.facts.update({"moved": len(moved), "moved_matching": len(moved) - len(unproved), "moved_proved": 0,
+                    "held": held, "not_ready": not_yet})
     if unproved:
         code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *[r for _, r in unproved],
                            "--write"], ok=(0, 1), what="tools/equiv_test.py")
