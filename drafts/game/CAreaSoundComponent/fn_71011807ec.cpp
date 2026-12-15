@@ -17,7 +17,7 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "../../game_s7/PropertyBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
