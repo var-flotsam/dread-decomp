@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100260fb8,100,drafts/base/reflection/reflection_Erase_l260fb8.cpp,operations,0.0,18,lean-g,original keeps index*0xc8 then exact div by 0xc8 (lsr+inverse mul); our build folds the pointer round trip

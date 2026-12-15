@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010fee24,796,drafts/game/UnkTU2702/fn_71010fee24.cpp,control flow,48.2,97,lean-r2kh,insert path: original keeps the bucket_count==0 null bucket and loads through it; ours folds the check away

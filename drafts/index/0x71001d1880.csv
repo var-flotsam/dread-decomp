@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001d1880,976,drafts/game/UnkTU259/fn_71001d1880.cpp,operations,10.2,218,lean-callee1,list-count addresses hoisted to the top and a 32-bit loop compare in the original; ours widens the first loop

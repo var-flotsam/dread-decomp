@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100495a84,1452,drafts/game/CChozoWarriorGlaiveWalljumpAttack/fn_7100495a84.cpp,control flow,24.5,274,sib-cloud-b,one branch/jump extra in the facing/height flag code; opcodes 96% in order; frame and slots match; the directi

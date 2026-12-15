@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710087ee04,440,drafts/game/CCharClassFanComponent/fn_710087ee04.cpp,operations,37.3,69,lean-fam0a,float load/op scheduling (same 110 insns; opcodes 90% in order); max_distance squared and constants placed dif; any-kind test (RULES 11; 2026-12-03): fail; on an input found by the mutation search: call 2 gets another value in argument v0; not to be promoted unchanged

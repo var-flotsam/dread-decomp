@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008d65d0,1124,drafts/game/UnkTU1376/fn_71008d65d0.cpp,control flow,0.7,266,lean-sib3,original keeps &hit->damage in x23 (5th callee-saved reg; shifts all); side-test block layout; opcodes 71.8% s

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710027e18c,176,drafts/game/navmesh/CNavMesh/fn_710027e18c.cpp,control flow,38.6,21,lean-b5,find loop indexed vs pointer-stepped; erase-after-find shape (idx vs end compare) not reproduced

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100aa0b04,1084,drafts/game/CUsableComponent/CUsableComponent_Start_laa0b04.cpp,match,100.0,0,ready-20261215i,0 differing instructions; 12 unresolved references to the AllLayers/NoLayers guard statics of the shared timeline header; needs a relocation ceiling row or those guards named in the header

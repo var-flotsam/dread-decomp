@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003cb864,568,drafts/game/CAutsharpAIComponent/CAutsharpAIComponent_Turn_l3cb864.cpp,registers or order,89.4,15,lean-h,kind-5 params block store order before fn_71006f4b0c; draft also copies UnkAutsharpAI_b0117 from Patrol file (

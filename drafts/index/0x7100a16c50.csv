@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a16c50,1344,drafts/game/CCaterzillaSpawnPointComponent/fn_7100a16c50.cpp,operations,89.0,37,lean-r2ki,first actor pick (next ? link target's actor : owner) loads through a selected address instead of one load per

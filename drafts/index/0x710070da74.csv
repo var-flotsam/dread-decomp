@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710070da74,536,drafts/game/UnkTU1134/UnkTU1134_Start_l70da74.cpp,operations,61.9,43,lean-j,def->field_0x34 read as byte (bitfield) not word; field_0x14/bit-1 test not merged into cmp+ccmp; guarded-stat

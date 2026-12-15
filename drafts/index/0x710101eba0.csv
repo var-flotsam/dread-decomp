@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710101eba0,840,drafts/game/UnkTU2645/fn_710101eba0.cpp,operations,49.0,107,lean-r2kf,pointer loops: != gives an LSR down-counter; < gives the original shape but b.hs/b.lo for b.eq/b.ne; UnkSound

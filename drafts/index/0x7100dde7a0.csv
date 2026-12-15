@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dde7a0,900,drafts/game/UnkTU2550/UnkTU2550_Blend_ldde7a0.cpp,control flow,20.4,178,lean-m,control flow: was_active (+0x58) read as cset eq instead of kept byte compared to 1; one extra jump; f48/f4c/f

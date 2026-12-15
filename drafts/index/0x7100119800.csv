@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100119800,904,drafts/game/UnkTU108/UnkTU108_Walk_l119800.cpp,operations,90.7,21,lean-c2,register choice only in the normal check (s0/s1 swapped) and &seg.end spill kept in x28; corner pointer in x27

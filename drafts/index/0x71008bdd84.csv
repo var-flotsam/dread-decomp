@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008bdd84,1040,drafts/game/CChozoCommanderXLifeComponent/fn_71008bdd84.cpp,calls,17.7,170,lean-w1c-20261204,4 guard calls for local statics missing; frame 0x70 vs 0x90

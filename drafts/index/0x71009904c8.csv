@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009904c8,440,drafts/game/CSamusCrouchMovementState/CParams/fn_71009904c8.cpp,operations,65.5,38,verdict-followups,behaves fell to inconclusive in two runs; 2026-12-14 (a body mutant; then a helper mutant)

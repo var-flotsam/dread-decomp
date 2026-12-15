@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003200b8,436,drafts/game/CAbilityOpticCamouflage/CAbilityOpticCamouflage_Nearest_l3200b8.cpp,operations,2.8,100,lean-nt1k,sret x8 kept in callee-saved x19/x20 instead of spilled around the cold guard call; logic and opcodes (92.5% i

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710097ba30,180,drafts/game/UnkTU1448/UnkTU1448_Approach_l97ba30.cpp,operations,60.0,18,lean-c2,fcmp operands swapped (target vs lo/hi/cur) in all three clamps; condition forms gt/mi/le come out mi/gt/ge

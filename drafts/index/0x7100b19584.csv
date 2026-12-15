@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b19584,84,drafts/game/GUI/IDisplayObjectTrack/IDisplayObjectTrack_Erase_lb19584.cpp,operations,38.1,13,lean-z,original indexes fresh data each iteration with index start (i<<3)>>3 and data reloaded in the loop latch; poi

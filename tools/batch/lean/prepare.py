@@ -100,7 +100,7 @@ build/lean/ctx/<addr>.txt (annotated disassembly + headers that already declare 
 reference matches). The kit runs in place from tools/batch/lean/; everything it writes is under build/lean/ of the
 worktree.
 
-A prior attempt. By default a function with a row in drafts/INDEX.csv gets that draft's text in its context,
+A prior attempt. By default a function with a draft (a row in drafts/index/) gets that draft's text in its context,
 headed by its recorded difference (operations, control flow, calls, registers or order, build fails), its
 similarity and its note, and marked as a non-matching attempt to improve on, not a reference (the run of
 2026-12-01 queued 98 functions, 94 of which had a draft their workers never saw). The text is bounded: at most
@@ -259,16 +259,13 @@ def live_queues(root=ROOT, base="origin/main", git=None):
 
 
 def draft_index(root=ROOT):
-    """{address: its drafts/INDEX.csv row}, or {} without the file."""
-    path = Path(root) / "drafts" / "INDEX.csv"
-    if not path.is_file():
-        return {}
-    with path.open(newline="", encoding="utf-8") as fh:
-        return {int(r["address"], 16): r for r in csv.DictReader(fh) if r.get("address")}
+    """{address: its draft's row} (drafts/index/, tools/dread/drafts_index.py), or {} without the folder."""
+    from dread import drafts_index
+    return {int(r["address"], 16): r for r in drafts_index.read(drafts_index.directory(root)) if r.get("address")}
 
 
 def prior_draft(row, root=ROOT, limit=PRIOR_DRAFT_CHARS):
-    """(context lines, the queue entry's `draft`) for a drafts/INDEX.csv row, or ([], None) when its file is
+    """(context lines, the queue entry's `draft`) for a draft's row (drafts/index/), or ([], None) when its file is
     missing. The text is cut at a line boundary to at most `limit` characters."""
     path = Path(root) / row["file"]
     try:
@@ -405,7 +402,7 @@ def main():
                     help="with --from-src: also status m functions without a proved verdict (the minors' line, "
                          "parked: the owner's call)")
     ap.add_argument("--no-prior-drafts", action="store_true",
-                    help="leave a function's drafts/INDEX.csv draft out of its context")
+                    help="leave a function's draft (a row in drafts/index/) out of its context")
     ap.add_argument("--prior-draft-chars", type=int, default=PRIOR_DRAFT_CHARS,
                     help="the most characters of a prior attempt's text in a context")
     ap.add_argument("--seed", type=int, default=1109)

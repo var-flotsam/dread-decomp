@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710121212c,288,drafts/game/UnkTU2772/UnkTU2772_ReadEntry_l21212c.cpp,control flow,60.8,27,lean-ready-20261214,block layout: original has chunked loop first; one shared 'size = 0' failure block; whole-read block after; cs

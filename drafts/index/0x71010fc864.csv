@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010fc864,1172,drafts/game/UnkTU2702/fn_71010fc864.cpp,operations,56.3,123,lean-r2kh,offset loops: original keeps a loop-carried flag (cset hi; and with i<n) and 32-bit index compares; mine unswi

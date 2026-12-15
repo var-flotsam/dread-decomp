@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100675a28,812,drafts/game/behaviortree/CSabotoruIsFarFromCornerCondition/fn_7100675a28.cpp,operations,1.9,199,lean-fam0a,one extra callee-saved register (x26) shifts frame by 0x10; ai kept live for follower/home address; opcodes 96

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100de917c,364,drafts/game/UnkTU2553/UnkTU2553_InitIdLists_lde917c.cpp,operations,33.7,60,ready-20261215f,element init order (original zero-inits the 0x28-byte list then sets step/flag/allocator; draft uses field sto

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100802244,428,drafts/game/CAreaFXComponent/fn_7100802244.cpp,calls,1.7,105,lean-r2kf,Clang threads the null-animation path through the scope constructor (one extra ctor call; &scope kept in x21);

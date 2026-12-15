@@ -27,7 +27,7 @@ import train
 
 ROOT = Path(__file__).resolve().parents[2]
 WF = ".github/workflows/check-local.yml"
-INDEX = "drafts/INDEX.csv"
+INDEX = "data/equivalence.csv"   # a keyed table (tools/table_merge.py)
 OWNER = merge_ready.REPOSITORY[0]
 
 
@@ -41,7 +41,7 @@ def pr(number=1, sha="a" * 40, branch="claude/a", **over):
            "mergeStateStatus": "BEHIND", "headRefOid": sha, "headRefName": branch, "baseRefName": "main",
            "isCrossRepository": False, "headRepositoryOwner": {"login": OWNER},
            "headRepository": {"name": merge_ready.REPOSITORY[1]},
-           "statusCheckRollup": [run("policy"), run("compile"), run("check")], "files": [], "changedFiles": 0}
+           "statusCheckRollup": [run("policy"), run("compile"), run("check")]}
     out.update(over)
     return out
 
@@ -57,6 +57,13 @@ class Boardable(unittest.TestCase):
             rollup = [run(n, "SKIPPED" if n == name else "SUCCESS") for n in ("policy", "compile", "check")]
             self.assertEqual(train.boardable(pr(statusCheckRollup=rollup), 0)[0], ok, name)
 
+    def test_policy_green_boards_whatever_compile_and_check_have_not_done_yet(self):
+        # (friction audit A05: the train's own compile and check run on the whole tree)
+        for rollup in ([run("policy")],
+                       [run("policy"), run("compile", "", "IN_PROGRESS"), run("check", "", "QUEUED")],
+                       [run("policy"), run("compile"), run("check", "", "IN_PROGRESS")]):
+            self.assertEqual(train.boardable(pr(statusCheckRollup=rollup), 0), (True, ""), rollup)
+
     def test_what_stays_behind(self):
         cases = {
             "closed": pr(state="CLOSED"),
@@ -70,8 +77,9 @@ class Boardable(unittest.TestCase):
             "conflicts with main": pr(mergeStateStatus="DIRTY"),
             "check finished FAILURE": pr(statusCheckRollup=[run("policy"), run("compile"), run("check", "FAILURE")]),
             "compile finished CANCELLED": pr(statusCheckRollup=[run("policy"), run("compile", "CANCELLED"), run("check")]),
-            "check has not finished": pr(statusCheckRollup=[run("policy"), run("compile"), run("check", "", "IN_PROGRESS")]),
-            "no run of check": pr(statusCheckRollup=[run("policy"), run("compile")]),
+            "policy has not finished": pr(statusCheckRollup=[run("policy", "", "IN_PROGRESS"), run("compile"), run("check")]),
+            "no run of policy": pr(statusCheckRollup=[run("compile"), run("check")]),
+            "policy finished FAILURE": pr(statusCheckRollup=[run("policy", "FAILURE")]),
             "cannot be read": pr(statusCheckRollup="nothing"),
             "not a commit id": pr(sha="abc"),
         }
@@ -79,6 +87,7 @@ class Boardable(unittest.TestCase):
             ok, got = train.boardable(case, 0)
             self.assertFalse(ok, why)
             self.assertIn(why, got)
+        self.assertIn(f"merge_main.py update 1 --expect {'a' * 40}", train.boardable(pr(mergeStateStatus="DIRTY"), 0)[1])
         self.assertFalse(train.boardable(None, 0)[0])
         self.assertFalse(train.boardable([], 0)[0])
 
@@ -340,7 +349,7 @@ class Members(Repos):
 
     def test_the_members_of_a_landed_train(self):
         name = self.train()
-        # main moved while the train waited, and `gh pr update-branch` merged it into the train
+        # main moved while the train waited, and merge.sh (tools/merge_main.py update) merged it into the train
         self.seed.commit({"docs/other.md": "x\n"}, "Merge pull request #9 from x/claude/other")
         self.seed("push", "-q", "origin", "main")
         self.clone("fetch", "-q", "origin")
@@ -628,7 +637,7 @@ class Text(unittest.TestCase):
         pats = {k: re.compile(equiv_audit.workflow_pattern(text, k))
                 for k in ("DECOMP_PATHS", "EQUIV_TOOLS", "ABI_PATHS")}
         self.assertTrue(ci_records.proof_tool("tools/check.py", pats))
-        for paths, lane in ((["src/a.cpp", "include/a.h", "data/functions/main_00.csv", "drafts/INDEX.csv"], "matching"),
+        for paths, lane in ((["src/a.cpp", "include/a.h", "data/functions/main_00.csv", "drafts/index/0x7100000100.csv"], "matching"),
                             (["data/equivalence.csv", "data/names.csv", "docs/x.md"], "matching"),
                             (["tools/batch/lean/try.py", "tools/journal_sync.py", "tools/train.py"], "matching"),
                             (["src/a.cpp", "tools/equiv_test.py"], "tools"),

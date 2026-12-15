@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004eddc8,1644,drafts/game/CDropterAIComponent/fn_71004eddc8.cpp,calls,6.8,355,pilot14s,calls 49 vs 48; loop/helper inlining and spill layout differ; early shift

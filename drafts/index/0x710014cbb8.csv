@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710014cbb8,676,drafts/game/UnkTU151/UnkTU151_AddUniform_l14cbb8.cpp,operations,59.4,68,lean-nt1k-b,slot address in the push: original bases it on self+0x148 (str [base;idx]); ours folds 0x144/0x148 differently

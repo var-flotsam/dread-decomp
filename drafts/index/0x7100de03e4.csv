@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100de03e4,992,drafts/game/CExplosionGfx/fn_7100de03e4.cpp,operations,8.1,224,verdict-followups,behaves fell to inconclusive under the helper mutation gate (#1171; R2-17); 2026-12-14

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100499a88,932,drafts/game/CChozoWarriorAIComponent/fn_7100499a88.cpp,operations,27.0,169,lean-r2kh,block layout: original keeps the 0x8000 impact path contiguous and returns 0 from !anim/!life straight to the

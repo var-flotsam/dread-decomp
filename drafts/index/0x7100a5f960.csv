@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a5f960,876,drafts/game/CTriggerComponent/fn_7100a5f960.cpp,control flow,58.2,91,lean-r2k,find_if empty check on count not on byte size (records base not kept); all/any loop block layout (jumps 8 vs 1

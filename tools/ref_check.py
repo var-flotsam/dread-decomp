@@ -38,7 +38,7 @@ Needs the dump (the original's code); compiles with the project compiler like to
 Usage:
   python tools/ref_check.py --version 2.1.0                    # every NON_MATCHING file under src/
   python tools/ref_check.py --version 2.1.0 FILE.cpp [...]     # the non-matching functions of these files
-  python tools/ref_check.py --version 2.1.0 --drafts           # every draft of drafts/INDEX.csv
+  python tools/ref_check.py --version 2.1.0 --drafts           # every draft with a row in drafts/index/
   ... --json OUT       # every finding
   ... --all            # also list functions with nothing to report
 What fails (exit 1 here, a `REFS` line in tools/check.py): a `slot` finding anywhere; a `call` or `global`
@@ -53,7 +53,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import csv
 import json
 import re
 import subprocess
@@ -349,8 +348,8 @@ def ranges(original) -> tuple[tuple[int, int], tuple[int, int]]:
 
 def sources(args) -> list[Path]:
     if args.drafts:
-        with (ROOT / "drafts" / "INDEX.csv").open(newline="", encoding="utf-8") as fh:
-            return sorted({ROOT / r["file"] for r in csv.DictReader(fh)})
+        from dread import drafts_index
+        return sorted({ROOT / r["file"] for r in drafts_index.read(drafts_index.directory(ROOT))})
     if args.files:
         return [p.resolve() for p in args.files]
     r = subprocess.run(["git", "grep", "-l", "NON_MATCHING", "--", "src"], cwd=ROOT, capture_output=True, text=True)
@@ -361,7 +360,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
     ap.add_argument("files", nargs="*", type=Path)
-    ap.add_argument("--drafts", action="store_true", help="every draft of drafts/INDEX.csv")
+    ap.add_argument("--drafts", action="store_true", help="every draft with a row in drafts/index/")
     ap.add_argument("--json", type=Path, help="write every finding")
     ap.add_argument("--all", action="store_true", help="also list the functions with nothing to report")
     args = ap.parse_args()

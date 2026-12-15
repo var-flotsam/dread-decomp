@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007061e0,1252,drafts/game/UnkTU1128/UnkTU1128_Steer_l7061e0.cpp,operations,18.4,255,lean-y,control flow now right (86.6% opcodes in order; last run 18.4%); the segment normal needs its own slot (frame

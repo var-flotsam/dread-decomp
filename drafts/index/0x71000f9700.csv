@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71000f9700,1568,drafts/game/UnkTU99/fn_71000f9700.cpp,calls,3.1,373,lean-r2ke,early-return block placed last (original lays it out first; 14% only with __builtin_expect; 3% readable; draft

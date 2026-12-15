@@ -823,11 +823,9 @@ def retire_drafts(landed: list[Plan]) -> list[str]:
 
 
 def draft_files() -> dict[int, str]:
-    path = ROOT / "drafts" / "INDEX.csv"
-    if not path.is_file():
-        return {}
-    with path.open(newline="", encoding="utf-8") as fh:
-        return {int(r["address"], 16): r["file"] for r in csv.DictReader(fh)}
+    """{address: its draft's file} from the drafts' rows (drafts/index/); {} without them."""
+    from dread import drafts_index
+    return {int(r["address"], 16): r["file"] for r in drafts_index.read(drafts_index.directory(ROOT))}
 
 
 def cmd_land(a, orig) -> int:

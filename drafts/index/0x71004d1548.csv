@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004d1548,1520,drafts/game/CCooldownXBossAIComponent/fn_71004d1548.cpp,operations,16.1,316,lean-fam0a,97.5% opcodes in order; original loads each entity ref's +0x10 twice (test; then argument) and pairs the track

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007ba60c,1832,drafts/game/CDroppableComponent/fn_71007ba60c.cpp,calls,12.9,348,sib-cloud-1,first reading only: owner position read as integer words then used as floats; branch layout of the near/far te

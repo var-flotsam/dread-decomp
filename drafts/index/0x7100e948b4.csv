@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e948b4,440,drafts/game/UnkTU2566/fn_7100e948b4.cpp,operations,63.4,39,functional-r1,behaves; held: declares a shared symbol that no unit header can take yet; behaves under the any-kind test (RULES 11; 2026-12-03) but held: a local type shares its name with a different definition elsewhere (struct_check)

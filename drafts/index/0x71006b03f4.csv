@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006b03f4,1036,drafts/game/CShakernautAIComponent/CShakernautAIComponent_FindSpotNear_l6b03f4.cpp,control flow,5.3,245,ready-20261215h,control flow (jumps 4 vs 5); frame 0x1b0 vs 0x1a0; extra stack slots; EARLY STOP

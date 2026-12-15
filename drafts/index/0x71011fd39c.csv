@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011fd39c,1028,drafts/game/GUI/CSpriteGrid/fn_71011fd39c.cpp,operations,80.2,51,lean-r2ki,one extra 0x10 stack slot below the placed position (stack coloring of pos/edge/middle) shifts all sp offsets;

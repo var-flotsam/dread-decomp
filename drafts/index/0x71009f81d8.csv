@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009f81d8,632,drafts/game/CShockWavePoolComponent/CShockWavePoolComponent_Spawn_l9f81d8.cpp,operations,93.0,11,lean-i,stack slot layout only: original shares the def-type slot (sp+0x30) with the fn_7100079b18 angle temporary and

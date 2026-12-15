@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b8b0dc,736,drafts/game/UnkTU1728/fn_7100b8b0dc.cpp,control flow,13.0,144,lean-callee1,entry now matches; loop body: 100.0f hoisted and length kept live (extra d13); IsNear constants/compare order

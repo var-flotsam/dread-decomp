@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003d6be0,832,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_Recover_l3d6be0.cpp,calls,76.9,43,lean-n,fn_71003db12c is a tail call in the original but a bl in ours: the stack vector passed to fn_71003d5450 counts

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006920f8,1704,drafts/game/CScorpiusAIComponent/fn_71006920f8.cpp,operations,97.2,12,lean-w3-20261205,12 insns differ (operations); likely list removal/count tail

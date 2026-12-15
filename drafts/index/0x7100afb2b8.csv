@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100afb2b8,344,drafts/game/GUI/CCopySlotButton/CCopySlotButton_Copy_lafb2b8.cpp,operations,54.5,38,lean-o,slot index math: original keeps (u32)(s8)idx < 3 compare unnarrowed and selects 4*idx+1 vs 1 (csinc) before on

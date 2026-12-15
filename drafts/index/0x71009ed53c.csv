@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009ed53c,1152,drafts/game/UnkTU1501/fn_71009ed53c.cpp,control flow,51.2,140,lean-r2ki,scheduling of the query's origin copy and the sweep/dot loads; register choice; structure and calls line up

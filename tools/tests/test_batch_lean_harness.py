@@ -240,7 +240,8 @@ class Duplicates(unittest.TestCase):
 
 
 class PriorDrafts(unittest.TestCase):
-    """prepare.py puts a function's drafts/INDEX.csv draft in its context by default; coord.py says what it is."""
+    """prepare.py puts a function's draft (its row in drafts/index/) in its context by default; coord.py says what it
+    is."""
 
     @classmethod
     def setUpClass(cls):
@@ -254,7 +255,8 @@ class PriorDrafts(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         (self.root / "drafts" / "game").mkdir(parents=True)
-        (self.root / "drafts" / "INDEX.csv").write_text(
+        (self.root / "drafts" / "index").mkdir(parents=True)
+        (self.root / "drafts" / "index" / "0x7100000100.csv").write_text(
             "address,size,file,difference,similarity,differing_instructions,from,note\n"
             "0x7100000100,200,drafts/game/fn_7100000100.cpp,control flow,61.5,12,lean-r1,loop shape\n",
             encoding="utf-8")

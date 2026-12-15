@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710096f05c,472,drafts/game/UnkTU1442/UnkTU1442_CanReach_l96f05c.cpp,operations,45.8,63,lean-nt1k,stack layout: original's search-out object is 0x14 bytes (overlaps UnkAIPathSearchOut tail); but a 0x14 struct

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002fe5f8,536,drafts/game/CAbilityEnergyWave/CAbilityEnergyWave_Refresh_l2fe5f8.cpp,control flow,56.7,46,lean-f,sub-area manager ready flag (+0x110) is folded into a branch; original keeps cset w21 and orr it with the trac

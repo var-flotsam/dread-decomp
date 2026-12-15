@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710044450c,456,drafts/game/CChozoCommanderZeroLaserAttack/CChozoCommanderZeroLaserAttack_Aim_l44450c.cpp,operations,81.6,21,lean-f,g_unk_7101649670/688 should be hidden (PC-relative) not GOT; rest is store scheduling of the params block

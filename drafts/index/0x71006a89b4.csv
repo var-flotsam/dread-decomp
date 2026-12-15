@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006a89b4,992,drafts/game/CShakernautPiercingLaserAttack/CShakernautPiercingLaserAttack_Sweep_l6a89b4.cpp,calls,10.4,220,lean-m,one extra call (27 vs 26) and frame 0x2b0 vs 0x280 (31 vs 23 stack slots); the vector math now lines up

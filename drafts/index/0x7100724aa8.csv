@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100724aa8,1060,drafts/game/CBillboardCollisionComponent/CBillboardCollisionComponent_Touching_l724aa8.cpp,registers or order,92.5,20,ready-20261215h,loop index and vector data pointer use swapped registers (x23/x24)

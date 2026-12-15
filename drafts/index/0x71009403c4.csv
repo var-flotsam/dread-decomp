@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009403c4,204,drafts/game/UnkTU1428/UnkTU1428_SpeedLimit_l9403c4.cpp,operations,34.0,33,ready-20261215,switch compiled to merged address select instead of jump table with 4 distinct loads; case-to-field mapping un

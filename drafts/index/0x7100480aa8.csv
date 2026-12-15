@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100480aa8,1084,drafts/game/CChozoWarriorXChangeWallAttack/fn_7100480aa8.cpp,control flow,61.6,100,lean-w2-20261205,control flow: original keeps warrior class-check result in w8 with w0=1 preset (no csel in first path); warrio

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009265e0,660,drafts/game/CMaterialFXComponent/fn_71009265e0.cpp,control flow,30.3,115,lean-r2ki,curve choice: original computes all three eases and picks with fcsel; ours branches on curve 3 and threads the

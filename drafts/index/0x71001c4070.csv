@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001c4070,936,drafts/game/UnkTU257/UnkTU257_LayoutGlyphs_l1c4070.cpp,operations,36.6,147,lean-c2,one extra stack slot (9 vs 8) and the tint table addresses hoisted into x27 across the loop; 2-4 extra instruc

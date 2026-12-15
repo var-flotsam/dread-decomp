@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710031526c,1004,drafts/game/CAbilityGhostAura/fn_710031526c.cpp,operations,20.7,196,lean-r2kh,1.0f kept in d11 across sqrtf; two extra branches; register order

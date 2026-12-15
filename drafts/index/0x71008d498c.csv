@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008d498c,1160,drafts/game/UnkTU1376/fn_71008d498c.cpp,calls,15.9,207,lean-w2-20261205,call count 21 vs 25 (guard slow paths for the mask statics are merged; not duplicated per branch); frame 0x50

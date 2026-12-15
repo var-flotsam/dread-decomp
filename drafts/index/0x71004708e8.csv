@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004708e8,964,drafts/game/CChozoRobotSoldierAIComponent/CChozoRobotSoldierAIComponent_PickTarget_l4708e8.cpp,control flow,60.2,80,lean-x,block layout of the non-focus pick (picker 1 then 2; select) and the no-candidate reset; src and draft hold th
