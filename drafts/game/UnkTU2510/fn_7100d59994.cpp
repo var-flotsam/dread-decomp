@@ -88,7 +88,7 @@ static inline void Append(UnkSlotArray_d59994<Tag>* self, const UnkRefPtr& value
     Reserve(self, c);
     WeakHandle** slot = &self->data[self->count];
     *slot = nullptr;
-    AssignRef(reinterpret_cast<UnkRefObject**>(slot), value.field_0x0);
+    AssignRef(reinterpret_cast<UnkRefObject**>(slot), value.ptr);
     ++self->count;
 }
 
@@ -98,7 +98,7 @@ void fn_7100d59994(UnkOwner_d59994* self, UnkActor_d59994* actor) {
         WeakHandle* handle = GetWeakHandle(actor);
         if (handle)
             ++handle->ref_count;
-        ref.field_0x0 = handle;
+        ref.ptr = handle;
         Append<UnkTagA_d59994, fn_71007ed25c>(&self->first, ref);
     }
     if (!actor->linked) {
@@ -130,6 +130,6 @@ void fn_7100d59994(UnkOwner_d59994* self, UnkActor_d59994* actor) {
     WeakHandle* handle = GetWeakHandle(actor);
     if (handle)
         ++handle->ref_count;
-    ref.field_0x0 = handle;
+    ref.ptr = handle;
     Append<UnkTagB_d59994, fn_7100864cec>(&self->second, ref);
 }
