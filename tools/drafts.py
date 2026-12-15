@@ -1055,8 +1055,8 @@ def cmd_index(args) -> int:
     changed = drafts_index.write(list(rows.values()), INDEX) if (put or gone) else 0
     print(f"drafts: {len(put)} rows of {args.import_.as_posix()} written into drafts/index/"
           + (f" (what it changes against {args.base})" if args.base else "")
-          + f", {len(gone)} removed; {changed} files changed. Next: git rm {args.import_.as_posix()} and "
-          "git add drafts/index")
+          + f", {len(gone)} removed; {changed} files changed. Next: git add drafts/index, and git rm "
+          f"{drafts_index.LEGACY} while git still tracks it")
     return 0
 
 
