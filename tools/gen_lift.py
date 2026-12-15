@@ -170,6 +170,13 @@ GUARDS = {
 # hand-written helper's, which tools/check.py verifies only while no other name of the tree has its address
 # (tools/dread/inline_statics.py).
 UNNAMED_GUARDS = frozenset({0x7101cbbb20})
+# The id table itself (GameManagerIdTable()'s static). A function that checks its guard reads the table's
+# address through the helper's result (ID_TABLE_VAR), never through a declaration of its own: in a file that
+# includes the header, `extern char g_unk_7101d552d0[]` and the helper's static are two objects of one name,
+# and Clang renames the static (g_unk_7101d552d0.1), so each such file had a table of its own.
+ID_TABLE = 0x7101d552d0
+ID_TABLE_GUARD = 0x7101cbbb20
+ID_TABLE_VAR = "id_table"
 
 
 class Unsupported(Exception):
@@ -498,6 +505,7 @@ class Lifter:
         self.blocks: list[Block] = []
         self.rets: list[tuple[int, str, tuple | None]] = []  # (line, "value"|"tail", payload)
         self.phis = 0
+        self.id_table_read = False  # global_ref named the id table through ID_TABLE_VAR
         self.sret = False
         self.ret_ptrs = {"(char*)&ret"}  # semantic mode: expressions holding this function's own result address
         self.last_call: tuple[str | None, str] = (None, "")  # (callee or None, argument types)
@@ -773,6 +781,10 @@ class Lifter:
             ns = "fp" if through_got else "hf"
             self.decls.add(f"namespace {ns} {{ {'' if through_got else 'HIDDEN '}void fn_{a:x}(); }}")
             return f"(char*)&{ns}::fn_{a:x}"
+        if through_got and a == ID_TABLE and \
+                any(s == GUARDS[ID_TABLE_GUARD][0] for s, _ in getattr(self, "guard", {}).values()):
+            self.id_table_read = True  # (signature: the variable the guard statements set)
+            return ID_TABLE_VAR
         if through_got:
             self.decls.add(f"extern char g_unk_{a:x}[];")
             return f"(char*)g_unk_{a:x}"
@@ -1840,6 +1852,11 @@ class Lifter:
         ints += [f"u64 st{i}" for i in range(stack)]  # stack arguments, after all eight
         floats = [f"{self.params.get(100 + n, 'f32')} f{n}"
                   for n in range(max([k - 100 for k in self.params if k >= 100], default=-1) + 1)]
+        if self.id_table_read:
+            # The table's address is what each guard statement's GameManagerIdTable() returns (ID_TABLE).
+            stmt = GUARDS[ID_TABLE_GUARD][0]
+            body = [ln.replace(stmt, f"{ID_TABLE_VAR} = (char*)&GameManagerIdTable();") for ln in body]
+            body = [f"    char* {ID_TABLE_VAR} = nullptr;"] + body
         if self.frame and self.frame["size"]:
             f = self.frame
             body = [f"    alignas({f['align']}) char stk[{f['size']:#x}];"] + body

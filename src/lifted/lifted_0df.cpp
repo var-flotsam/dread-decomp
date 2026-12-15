@@ -399,12 +399,12 @@ u32 fn_7100df59a8(char* p0) {
     return r12_0;
 }
 
-extern char g_unk_7101d552d0[];
 namespace bret { bool fn_710009d50c(char*, char*); }
 namespace callee { char* fn_710009d50c(char*, char*); }
 namespace callee { char* fn_71003013ec(u64, char*); }
 namespace callee { char* fn_7100303134(); }
 u32 fn_7100df5b00(char* p0) {
+    char* id_table = nullptr;
     u64 X0 = (u64)p0;
     u64 X1;
     u64 X8;
@@ -416,9 +416,9 @@ u32 fn_7100df5b00(char* p0) {
     if (!((u64)(u64)(X8) != 0)) goto L_7100df5b9c;
     X0 = (u64)((u64)*(u64*)((char*)(X8) + 736));
     if (!((u64)(u64)(X0) != 0)) goto L_7100df5b90;
-    (void)GameManagerIdTable();
+    id_table = (char*)&GameManagerIdTable();
 L_7100df5b34:;
-    X8 = (u64)((char*)g_unk_7101d552d0);
+    X8 = (u64)(id_table);
     X1 = (u64)((((char*)X8)) + 3864);
     X0 = (u64)(callee::fn_71003013ec(X0, ((char*)X1)));
     if (!((u64)(u64)(((char*)X0)) != 0)) goto L_7100df5b90;
@@ -545,7 +545,6 @@ char* fn_7100df6d3c(char* p0, char* p1, f32 f0, f32 f1) {
     return r8_0;
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_710007e704(char*, char*); }
 namespace callee { char* fn_710007ea60(char*, u64); }
 namespace callee { char* fn_710007eaa0(char*, char*); }
@@ -555,6 +554,7 @@ namespace callee { char* fn_7101047ea8(char*); }
 namespace callee { char* fn_71011919a0(u64, char*); }
 void fn_7100df7fc0(char* p0, char* p1) {
     alignas(16) char stk[0x30];
+    char* id_table = nullptr;
     u64 X0 = (u64)p0;
     u64 X1 = (u64)p1;
     u64 X8;
@@ -596,10 +596,10 @@ L_7100df8044:;
 L_7100df804c:;
     return;
 L_7100df8060:;
-    (void)GameManagerIdTable();
+    id_table = (char*)&GameManagerIdTable();
     X20 = (u64)(((char*)X1));
 L_7100df8074:;
-    X8 = (u64)((char*)g_unk_7101d552d0);
+    X8 = (u64)(id_table);
     X9 = (u64)((u64)*(u64*)((char*)(((char*)X8)) + 5800));
     X10 = (u64)((u32)*(u32*)((char*)(X9) + 68));
     X10 = (u64)((u32)(u64)((u32)X10) + (u32)(1));
@@ -946,20 +946,20 @@ u32 fn_7100dfedd0(char* p0) {
     return r9_0;
 }
 
-extern char g_unk_7101d552d0[];
 namespace bret { bool fn_710009d50c(char*, char*); }
 namespace callee { char* fn_710009d50c(char*, char*); }
 namespace callee { char* fn_710083e9d4(u64, char*, u32); }
 namespace callee { char* fn_71008556fc(); }
 void fn_7100dfee18(char* p0) {
+    char* id_table = nullptr;
     u64 r0_8 = (u64)*(u64*)((char*)(p0) + 10656);
     if ((u64)(u64)(r0_8) != 0) {
         u64 r2_8 = (u64)*(u64*)((char*)(r0_8) + 16);
         if ((u64)(u64)(r2_8) != 0) {
             u64 r4_0 = (u64)*(u64*)((char*)(r2_8) + 680);
             if ((u64)(u64)(r4_0) != 0) {
-                (void)GameManagerIdTable();
-                char* r7_8 = (char*)g_unk_7101d552d0;
+                id_table = (char*)&GameManagerIdTable();
+                char* r7_8 = id_table;
                 char* r8_1 = (r7_8) + 1224;
                 u32 r9_2 = (u32)(u64)(0);
                 char* r10_0 = callee::fn_710083e9d4(r4_0, r8_1, r9_2);

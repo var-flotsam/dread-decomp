@@ -2,7 +2,7 @@
 // off, clears its seven flags when the cue asks for it, and plays the owner's animation for its state. Then it
 // registers the owner in its list (+0x848) and notifies the unit's listeners with the door.
 // Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
 #include "game/CInputComponent.h"

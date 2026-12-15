@@ -450,16 +450,16 @@ char* fn_71009f2980() {
 
 extern char g_unk_7101a8a6a8[];
 extern char g_unk_7101d47108[];
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_71010c4148(char*); }
 char* fn_71009f3108(char* p0) {
+    char* id_table = nullptr;
     char* r0_19 = p0;
     char* r1_0 = callee::fn_71010c4148(p0);
     char* r2_8 = (char*)g_unk_7101a8a6a8;
     char* r3_8 = (r2_8) + 16;
     *(u64*)((char*)(r0_19) + 0) = (u64)(u64)(r3_8);
-    (void)GameManagerIdTable();
-    char* r6_8 = (char*)g_unk_7101d552d0;
+    id_table = (char*)&GameManagerIdTable();
+    char* r6_8 = id_table;
     u64 r7_8 = (u64)*(u64*)((char*)(r6_8) + 3464);
     *(u64*)((char*)(r0_19) + 64) = (u64)(u64)(r7_8);
     char* r9_9 = (char*)g_unk_7101d47108;

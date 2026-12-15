@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
-#include "../../../src/game_5821e4/UnkStaticInit.h"
+#include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

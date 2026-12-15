@@ -384,15 +384,15 @@ void fn_71010e5344(char* p0, char* p1) {
     return;
 }
 
-extern char g_unk_7101d552d0[];
 bool fn_71010e5cfc(char* p0) {
+    char* id_table = nullptr;
     u64 r0_8 = (u64)*(u64*)((char*)(p0) + 96);
     if ((u64)(u64)(r0_8) != 0) {
         u64 r2_19 = (u64)*(u64*)((char*)(r0_8) + 0);
         if ((u64)(u64)(r2_19) != 0) {
-            (void)GameManagerIdTable();
+            id_table = (char*)&GameManagerIdTable();
             u64 r5_8 = (u64)*(u64*)((char*)(r2_19) + 32);
-            char* r6_9 = (char*)g_unk_7101d552d0;
+            char* r6_9 = id_table;
             u64 r7_9 = (u64)*(u64*)((char*)(r6_9) + 1992);
             bool r8_0 = (u64)(u64)(r5_8) == (u64)(r7_9);
             return r8_0;

@@ -161,12 +161,6 @@ static_assert(__builtin_offsetof(UnkLockon_l317808, states) == 0x4a0, "layout");
 static_assert(__builtin_offsetof(UnkLockon_l317808, name) == 0x5f8, "layout");
 static_assert(__builtin_offsetof(UnkLockon_l317808, table_b) == 0x700, "layout");
 
-inline void UnkEnsureFilePathPool_l317808() {
-    static base::global::StringPoolStorage s_holder asm("g_unk_7101d47208")(
-        FilePathPool_Capacity(), &g_file_path_pool);
-    StringPool_InitHeap();
-}
-
 static inline void InitState(UnkLockonState_l317808* state, u32 id) {
     state->machine = nullptr;
     state->id = id;
@@ -196,7 +190,7 @@ void fn_7100317808(UnkLockon_l317808* self) {
     self->field_0x390 = 0;
     self->path.data = nullptr;
     if (!g_file_path_pool)
-        UnkEnsureFilePathPool_l317808();
+        base::global::EnsureFilePathPool();
     self->path.data = &g_file_path_pool->empty;
 
     for (u64& slot : self->table_a)

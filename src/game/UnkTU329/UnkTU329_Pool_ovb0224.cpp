@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU182.h"
+#include "game/UnkTU329Statics.h"
 #include "types.h"
 
 // A pooled slot (0x18 bytes): the object it holds, a two-word key and an in-use flag.
@@ -64,17 +65,6 @@ void DestroyMovieDecoderEventHandler(UnkMovieUnit327_b50* self);
 void fn_710021c808(UnkMovieUnit322_b50* self);
 void fn_7100081378(void* allocator);
 extern char g_unk_7101a20630[];  // the pool owner's vtable base
-
-// The unit's statics: the "in use" flag, the mutex and two sub-allocators.
-struct UnkPoolStatics_ovb0224 {
-    u8 in_use;
-    u8 unk_0x1[0x17];
-    nn::os::MutexType mutex;  // 0x18
-    base::UnkSubAllocator allocator_a;  // 0x38, "VideoNX_Big"
-    base::UnkSubAllocator allocator_b;  // 0x70, "VideoNX_Small"
-};
-static_assert(__builtin_offsetof(UnkPoolStatics_ovb0224, allocator_b) == 0x70, "statics layout");
-extern UnkPoolStatics_ovb0224 g_unk_7172699f08 __attribute__((visibility("hidden")));
 
 
 // The destructor: finishes the thread and queue, releases every pooled object and the statics,

@@ -109,15 +109,15 @@ u32 fn_71009a1414(char* p0) {
     return wret::fn_710117ae38(r18_0, r17_1, r19_2);
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_7100c5b63c(); }
 namespace callee { char* fn_710117b08c(u64, char*); }
 u32 fn_71009a1480(char* p0, char* p1) {
     alignas(8) char stk[0x18];
-    (void)GameManagerIdTable();
+    char* id_table = nullptr;
+    id_table = (char*)&GameManagerIdTable();
     char* r1_19 = p1;
     char* r2_20 = p0;
-    char* r3_8 = (char*)g_unk_7101d552d0;
+    char* r3_8 = id_table;
     u64 r4_8 = (u64)*(u64*)((char*)(r3_8) + 4056);
     u64 r5_8 = (u64)*(u64*)((char*)(r4_8) + 48);
     *(u64*)((char*)(r1_19) + 0) = (u64)(u64)(r5_8);
@@ -369,12 +369,12 @@ char* fn_71009a3674(char* p0) {
     return callee::fn_7100083c00(r2_0);
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_710030c5fc(u64, char*); }
 namespace callee { char* fn_710081b510(u64); }
 namespace callee { char* fn_71009b0c74(char*); }
 namespace callee { char* fn_7101176a88(u64, u32); }
 void fn_71009a3698(char* p0) {
+    char* id_table = nullptr;
     char* r0_19 = p0;
     char* r1_0 = callee::fn_71009b0c74(p0);
     u64 r2_8 = (u64)*(u64*)((char*)(r0_19) + 48);
@@ -388,8 +388,8 @@ void fn_71009a3698(char* p0) {
     }
     u64 r11_0 = (u64)*(u64*)((char*)(m0) + 680);
     if ((u64)(u64)(r11_0) != 0) {
-        (void)GameManagerIdTable();
-        char* r14_8 = (char*)g_unk_7101d552d0;
+        id_table = (char*)&GameManagerIdTable();
+        char* r14_8 = id_table;
         u32 r15_9 = 0x1240;
         char* r16_1 = (r14_8) + r15_9;
         char* r17_0 = callee::fn_710030c5fc(r11_0, r16_1);

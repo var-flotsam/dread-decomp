@@ -109,10 +109,10 @@ char* fn_71009906c0(char* p0, char* p1) {
     return callee::fn_71009b16c0(r4_0);
 }
 
-extern char g_unk_7101d552d0[];
 u32 fn_7100990d7c(char* p0, char* p1) {
-    (void)GameManagerIdTable();
-    char* r1_8 = (char*)g_unk_7101d552d0;
+    char* id_table = nullptr;
+    id_table = (char*)&GameManagerIdTable();
+    char* r1_8 = id_table;
     u64 r2_8 = (u64)*(u64*)((char*)(r1_8) + 3248);
     u64 r3_8 = (u64)*(u64*)((char*)(r2_8) + 48);
     *(u64*)((char*)(p1) + 0) = (u64)(u64)(r3_8);
@@ -566,8 +566,8 @@ u32 fn_71009949d4(char* p0) {
     return r15_0;
 }
 
-extern char g_unk_7101d552d0[];
 u64 fn_7100994b5c(char* p0) {
+    char* id_table = nullptr;
     u32 r0_8 = (u32)*(u32*)((char*)(p0) + 408);
     u32 r1_8 = (u32)(u64)(r0_8) - (u32)(5);
     if ((u32)(u64)(r1_8) < (u32)(2)) {
@@ -577,8 +577,8 @@ u64 fn_7100994b5c(char* p0) {
         u64 r6_0 = 0x7bb06e029d509d2b;
         return r6_0;
     }
-    (void)GameManagerIdTable();
-    char* r10_8 = (char*)g_unk_7101d552d0;
+    id_table = (char*)&GameManagerIdTable();
+    char* r10_8 = id_table;
     u64 r11_8 = (u64)*(u64*)((char*)(r10_8) + 7600);
     u64 r12_0 = (u64)*(u64*)((char*)(r11_8) + 48);
     return r12_0;
@@ -1240,10 +1240,10 @@ u32 fn_710099cbe8(char* p0) {
     return r5_0;
 }
 
-extern char g_unk_7101d552d0[];
 u32 fn_710099cc00(char* p0, char* p1) {
-    (void)GameManagerIdTable();
-    char* r1_8 = (char*)g_unk_7101d552d0;
+    char* id_table = nullptr;
+    id_table = (char*)&GameManagerIdTable();
+    char* r1_8 = id_table;
     u64 r2_8 = (u64)*(u64*)((char*)(r1_8) + 4056);
     u64 r3_8 = (u64)*(u64*)((char*)(r2_8) + 48);
     *(u64*)((char*)(p1) + 0) = (u64)(u64)(r3_8);
