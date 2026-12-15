@@ -402,8 +402,8 @@ static inline void Append(UnkSlotArray<UnkTag_71007ed25c>* self, const UnkRefPtr
         }
     fn_71007ed25c(self, c);
     UnkRefPtr* slot = &self->data[self->count];
-    slot->field_0x0 = nullptr;
-    AssignRef(&slot->field_0x0, value.field_0x0);
+    slot->ptr = nullptr;
+    AssignRef(&slot->ptr, value.ptr);
     ++self->count;
 }
 
@@ -426,7 +426,7 @@ void fn_71011a224c(UnkGameManagerSub_0x608* self, const char* path) {
         WeakHandle* handle = GetWeakHandle(object);
         if (handle)
             ++handle->ref_count;
-        ref.field_0x0 = handle;
+        ref.ptr = handle;
         Append(colliders, ref);
     }
     fn_71011a2500(self);

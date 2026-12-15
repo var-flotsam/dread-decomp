@@ -7,6 +7,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkRefObject.h"
+#include "game_s2/UnkRefPtr.h"
 #include "types.h"
 
 extern void* g_unk_7101a209e0[];
@@ -86,19 +87,6 @@ static inline void CopyWeakRef(WeakHandle** slot, WeakHandle* other) {
     WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(slot, handle);
 }
-
-// A counted reference to an object (what the constructors that return one by value hand out);
-// dropping the last one calls vf_0x10.
-struct UnkRefPtr {
-    UnkRefObject* field_0x0;
-
-    ~UnkRefPtr() {
-        if (field_0x0) {
-            if (--field_0x0->ref_count == 0)
-                field_0x0->vf_0x10();
-        }
-    }
-};
 
 // The counted reference to the weak handle of the actor that the reflected property `member` reads
 // as (directly or through a pointer value), or null (fn_7100ad7cc0 reads the property). Returned in

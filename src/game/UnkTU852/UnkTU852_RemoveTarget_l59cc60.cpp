@@ -15,10 +15,10 @@ static_assert(__builtin_offsetof(UnkTargetRecord_59cc60, targets) == 0x78, "layo
 static inline UnkRefPtr WeakRefTo(UnkWeakTarget* actor) {
     WeakHandle* handle = GetWeakHandle(actor);
     UnkRefPtr ref;
-    ref.field_0x0 = nullptr;
+    ref.ptr = nullptr;
     if (handle) {
         ++handle->ref_count;
-        ref.field_0x0 = handle;
+        ref.ptr = handle;
     }
     return ref;
 }

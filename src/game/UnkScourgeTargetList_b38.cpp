@@ -10,10 +10,10 @@ struct UnkHandleList;
 
 static inline UnkRefPtr MakeRef(WeakHandle* handle) {
     UnkRefPtr ref;
-    ref.field_0x0 = nullptr;
+    ref.ptr = nullptr;
     if (handle) {
         ++handle->ref_count;
-        ref.field_0x0 = handle;
+        ref.ptr = handle;
     }
     return ref;
 }

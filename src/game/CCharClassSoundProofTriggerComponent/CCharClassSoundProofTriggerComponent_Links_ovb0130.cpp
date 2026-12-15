@@ -78,12 +78,11 @@ void fn_7100a30a9c(UnkTargetLink_ovb0130* self, UnkWeakTarget* target) {
     self->state = 0;
     self->vtable = &g_unk_7101a20950[2];
     self->handle = nullptr;
-    UnkRefPtr ref;
     WeakHandle* h = GetWeakHandle(target);
-    ref.field_0x0 = nullptr;
+    UnkRefPtr ref;
     if (h) {
         ++h->ref_count;
-        ref.field_0x0 = h;
+        ref.ptr = h;
     }
     fn_7100234f78(reinterpret_cast<base::CountedRef*>(&self->handle), reinterpret_cast<const base::CountedRef*>(&ref));
     self->state = 2;
