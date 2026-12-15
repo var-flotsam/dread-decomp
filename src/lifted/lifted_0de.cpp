@@ -11,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -21,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -364,7 +363,6 @@ char* fn_7100de8df4(char* p0) {
 extern char g_unk_7101d470e0[];
 extern char g_unk_7101d47108[];
 extern char g_unk_7101d47310[];
-extern char g_unk_7101d552d0[];
 extern char g_unk_7172759ad0[];
 namespace bret { bool fn_710006d11c(char*, char*, char*); }
 namespace callee { char* fn_710006d11c(char*, char*, char*); }
@@ -372,6 +370,7 @@ namespace callee { char* fn_7100ae9a10(char*, char*, char*); }
 namespace callee { char* fn_7101047270(u64, char*); }
 bool fn_7100de99d4() {
     alignas(4) char stk[0x4];
+    char* id_table = nullptr;
     u64 X0;
     u64 X1;
     u64 X2;
@@ -383,7 +382,7 @@ bool fn_7100de99d4() {
     X8 = (u64)((u64)*(u64*)((char*)(((char*)X8)) + 0));
     *(u8*)(stk + 0x0) = (u8)(u64)(0);
     X19 = (u64)((u64)(u64)(X8) + (u64)(2080));
-    (void)GameManagerIdTable();
+    id_table = (char*)&GameManagerIdTable();
 L_7100de9a08:;
     X20 = (u64)((char*)g_unk_7172759ad0);
     X8 = (u64)((u64)*(u64*)((char*)(((char*)X20)) + 16));
@@ -396,7 +395,7 @@ L_7100de9a08:;
     X1 = (u64)(((char*)X20));
     X0 = (u64)(callee::fn_7100ae9a10(((char*)X0), ((char*)X1), ((char*)X2)));
 L_7100de9a40:;
-    X8 = (u64)((char*)g_unk_7101d552d0);
+    X8 = (u64)(id_table);
     X9 = (u64)(0x2050);
     X1 = (u64)((((char*)X8)) + ((u32)X9));
     X0 = (u64)(X19);

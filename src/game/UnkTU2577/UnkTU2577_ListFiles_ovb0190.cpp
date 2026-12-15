@@ -1,5 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee7e74: appends the file-path ids that the file device lists for the id at +0x20 of the source (fn_7100089eec) to the list. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
+#include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkResPathVec.h"
 #include "base/file/CPackManagerDevice.h"
@@ -9,29 +10,8 @@
 #include "game/UnkTU23.h"
 #include "game/UnkTU63.h"
 #include "types.h"
-#include "base/UnkVtableList.h"
 
 using base::global::CFilePathStrId;
-
-struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
-    UnkFilePathList() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath* n = head; n;) {
-            UnkListedPath* next = n->next;
-            n->id.~UnkStrIdMemberOf();
-            allocator->Free(n);
-            n = next;
-        }
-    }
-};
 
 // Appends a counted copy of `id` (PushBack's growth, including its hang).
 static inline void Append(UnkResPathVec* v, const base::UnkStrIdMemberOf<g_file_path_pool>& id) {

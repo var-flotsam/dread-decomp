@@ -4,7 +4,7 @@
 // the owner's array at +0x88, and a copy of that id is appended to `out`. False when there is no
 // such set. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkFilePathList_71000839a0.h"
+#include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -41,7 +41,7 @@ struct UnkPathSetOwner_A1b72 {
 };
 
 // The signature src/base/file/CPackManagerDevice.cpp declares.
-bool fn_710008c3bc(void* base_object, const CFilePathStrId& path, UnkFilePathList_71000839a0* out) {
+bool fn_710008c3bc(void* base_object, const CFilePathStrId& path, UnkFilePathList* out) {
     auto* self = static_cast<UnkPathSetOwner_A1b72*>(base_object);
     if (!self->bucket_count)
         return false;

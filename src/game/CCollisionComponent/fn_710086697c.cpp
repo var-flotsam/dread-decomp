@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkColliderNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
@@ -15,28 +16,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// A collider group or a collider as far as the link touches them: the groups a collider is in, the
-// colliders a group holds, a flag word the members' vf_0x58 adds to and two flags passed on.
-struct UnkColliderNode {
-    void** vtable;
-    u8 pad_0x8[0x20];
-    u8 field_0x28;
-    u8 pad_0x29[0x3b];
-    u32 flags;  // 0x64
-    u8 pad_0x68[3];
-    bool field_0x6b;
-    u8 pad_0x6c[0xb8];
-    u32 child_count;  // 0x124
-    UnkColliderNode* children[7];  // 0x128
-    u32 pad_0x160;
-    u32 parent_count;  // 0x164 (in a collider)
-    UnkColliderNode* parents[1];   // 0x168
-
-    u32 vf_0x58() { return reinterpret_cast<u32 (*)(UnkColliderNode*)>(vtable[0x58 / 8])(this); }
-};
-static_assert(__builtin_offsetof(UnkColliderNode, child_count) == 0x124, "UnkColliderNode placeholder layout");
-static_assert(__builtin_offsetof(UnkColliderNode, parent_count) == 0x164, "UnkColliderNode placeholder layout");
 
 // The collision manager (src/game/CCollisionComponent/fn_7100863a8c.cpp) and the group it creates
 // for an owner under a name.

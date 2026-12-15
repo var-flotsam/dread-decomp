@@ -20,7 +20,7 @@ UnkBreakableTarget** fn_71002a76a4(UnkBreakablePart* part) {
     case 1: {
         UnkRefPtr ref = fn_710023b580(&self->property);
         if (static_cast<void*>(&self->target) != &ref)
-            CopyWeakRef(&self->target, static_cast<WeakHandle*>(ref.field_0x0));
+            CopyWeakRef(&self->target, static_cast<WeakHandle*>(ref.ptr));
     }
         self->state = 2;
         return reinterpret_cast<UnkBreakableTarget**>(&self->target);

@@ -11,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -21,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -1929,11 +1928,11 @@ char* fn_71007ae59c(char* p0, char* p1, char* p2) {
 }
 
 extern char g_unk_7101a700c8[];
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_7100000850(char*, u64, u32); }
 namespace callee { char* fn_7100083990(); }
 namespace callee { char* fn_71010c4148(char*); }
 char* fn_71007aee88(char* p0) {
+    char* id_table = nullptr;
     char* r0_19 = p0;
     char* r1_0 = callee::fn_71010c4148(p0);
     char* r2_8 = (char*)g_unk_7101a700c8;
@@ -1941,8 +1940,8 @@ char* fn_71007aee88(char* p0) {
     char* r4_0 = r0_19;
     char* r5_0 = (char*)(r4_0) + 64;
     *(u64*)((char*)(r4_0) + 0) = (u64)(u64)(r3_8);
-    (void)GameManagerIdTable();
-    char* r8_8 = (char*)g_unk_7101d552d0;
+    id_table = (char*)&GameManagerIdTable();
+    char* r8_8 = id_table;
     u64 r9_9 = (u64)*(u64*)((char*)(r8_8) + 2424);
     u32 r10_10 = (u32)*(u32*)((char*)(r9_9) + 68);
     u32 r11_10 = (u32)(u64)(r10_10) + (u32)(1);

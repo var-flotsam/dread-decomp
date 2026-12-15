@@ -4,6 +4,7 @@
 // fn_71000f3db8) or switch players (fn_71000f3df4). Names and layouts are placeholders.
 #include "base/math/UnkSimd.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2771.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
 
@@ -93,9 +94,6 @@ void fn_71000f3e30(UnkSoundControl98* self, bool on, f32 time) {
     else
         fn_7101206678(self->field_0x38, on, Frames(time));
 }
-
-// nn::atk: a 3D position (in a 4-lane vector with w = 0) for the player.
-void fn_71012053d4(UnkAtkPlayer98* player, const base::math::simd::Vec4& position);
 
 // Passes `position` scaled from centimetres to metres to the first player, when it is in use
 // (fn_71000f3c7c and its identical twin fn_71000f3ce4).

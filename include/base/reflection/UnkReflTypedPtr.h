@@ -60,3 +60,7 @@ UnkReflTypedPtr refl_PointeeTyped(void* const* p) {
 }
 
 }  // namespace base::reflection
+
+struct UnkReflField;
+// The member object a field of `obj` holds.
+base::reflection::UnkReflTypedPtr GetReflectedFieldTypedPtr(UnkReflField* field, const base::reflection::UnkReflTypedPtr* obj);

@@ -4,10 +4,8 @@
 // (+0xd0 min, +0xd8 max) are moved by the transform's translation, with its z for both depths.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "game/UnkTU109.h"
 #include "types.h"
-
-struct UnkPolygonCollection2D;
-void fn_71001243d4(UnkPolygonCollection2D* self);
 
 using base::math::CVector3D;
 

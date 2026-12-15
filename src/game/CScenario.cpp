@@ -402,19 +402,17 @@ static inline void Append(UnkSlotArray<UnkTag_71007ed25c>* self, const UnkRefPtr
         }
     fn_71007ed25c(self, c);
     UnkRefPtr* slot = &self->data[self->count];
-    slot->field_0x0 = nullptr;
-    AssignRef(&slot->field_0x0, value.field_0x0);
+    slot->ptr = nullptr;
+    AssignRef(&slot->ptr, value.ptr);
     ++self->count;
 }
-
-void fn_71011a1d00();
 
 // Clears the scenario's collision objects, reads those of the file at `path` and keeps a weak
 // reference to each, then switches to the active collider (fn_71011a2500).
 // NON_MATCHING(minor): registers and scheduling (the original reloads the array's count before each
 // increment and keeps one more callee-saved register).
 void fn_71011a224c(UnkGameManagerSub_0x608* self, const char* path) {
-    fn_71011a1d00();
+    fn_71011a1d00(self);
     UnkCollisionFileReader reader;
     fn_7100d45fc4(&reader, self);
     base::global::CRntVector<UnkCollisionRecord> records(7);
@@ -426,7 +424,7 @@ void fn_71011a224c(UnkGameManagerSub_0x608* self, const char* path) {
         WeakHandle* handle = GetWeakHandle(object);
         if (handle)
             ++handle->ref_count;
-        ref.field_0x0 = handle;
+        ref.ptr = handle;
         Append(colliders, ref);
     }
     fn_71011a2500(self);

@@ -11,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -21,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -248,16 +247,16 @@ char* fn_7100545b90(char* p0) {
     return callee::fn_7100544a34(r3_0, r2_1, r4_2);
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_710051d464(char*, char*, char*); }
 namespace callee { char* fn_7101047270(char*, char*); }
 namespace h { extern HIDDEN char g_unk_71726e20a8[]; }
 char* fn_7100545bc0(char* p0, char* p1) {
+    char* id_table = nullptr;
     u32 r0_8 = 0x1260;
     char* r1_0 = (p0) + r0_8;
-    (void)GameManagerIdTable();
+    id_table = (char*)&GameManagerIdTable();
     char* r3_19 = p1;
-    char* r4_8 = (char*)g_unk_7101d552d0;
+    char* r4_8 = id_table;
     u32 r5_9 = 0x1b58;
     char* r6_1 = (r4_8) + r5_9;
     char* r7_0 = callee::fn_7101047270(r1_0, r6_1);

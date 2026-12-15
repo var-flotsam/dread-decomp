@@ -9,6 +9,7 @@ struct UnkDef_7100fc4b34;
 struct UnkReserveTankInfo_b49a6;
 bool fn_7100f10960(UnkReserveTankInfo_b49a6* self);
 bool fn_7100f10a2c(UnkReserveTankInfo_b49a6* self);
+void fn_7100f10bf4(void* part);  // the info, or the part of an object that holds it
 extern char g_unk_7101caa4d0[];
 extern UnkDef_7100fc4b34 g_unk_71729dbc00;
 extern UnkDef_7100fc4b34 g_unk_71729dbc40;

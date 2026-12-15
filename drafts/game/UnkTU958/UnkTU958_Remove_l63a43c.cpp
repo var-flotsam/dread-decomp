@@ -60,10 +60,10 @@ void fn_710063a43c(UnkAIList_63a43c* self, void* item) {
     {
         UnkHandleList* handles = &self->handles;
         WeakHandle* handle = GetWeakHandle(actor);
-        UnkRefPtr ref = {nullptr};
+        UnkRefPtr ref;
         if (handle) {
             ++handle->ref_count;
-            ref.field_0x0 = handle;
+            ref.ptr = handle;
         }
         fn_710059cecc(handles, ref);
     }

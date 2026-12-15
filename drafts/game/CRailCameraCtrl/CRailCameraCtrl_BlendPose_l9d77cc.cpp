@@ -2,39 +2,38 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
+#include "base/math/Vector3.h"
 #include "types.h"
 
-struct UnkRailVec_l9d77cc {
-    f32 v[3];
-};
-
 struct UnkRailPose_l9d77cc {
-    UnkRailVec_l9d77cc pos;
-    f32 dir[3];
+    base::math::Vector3 pos;
+    base::math::Vector3 dir;
+    UnkRailPose_l9d77cc() : pos(0.0f, 0.0f, 0.0f), dir(0.0f, 0.0f, 0.0f) {}
 };
 
 UnkRailPose_l9d77cc fn_71009d77cc(f32 t, const UnkRailPose_l9d77cc* a, const UnkRailPose_l9d77cc* b) {
-    UnkRailPose_l9d77cc r = {};
-    f32 inv = 1.0f - t;
-    UnkRailVec_l9d77cc p;
+    UnkRailPose_l9d77cc r;
+    base::math::Vector3 p;
     if (t < 1.0f) {
-        p.v[0] = inv * a->pos.v[0] + b->pos.v[0] * t;
-        p.v[1] = inv * a->pos.v[1] + b->pos.v[1] * t;
-        p.v[2] = inv * a->pos.v[2] + b->pos.v[2] * t;
+        f32 keep = 1.0f - t;
+        p.x = keep * a->pos.x + b->pos.x * t;
+        p.y = keep * a->pos.y + b->pos.y * t;
+        p.z = keep * a->pos.z + b->pos.z * t;
     } else {
         p = b->pos;
     }
     r.pos = p;
-    f32 px = a->dir[0] * b->dir[0];
-    f32 py = a->dir[1] * b->dir[1];
-    f32 pz = a->dir[2] * b->dir[2];
+    f32 inv = 1.0f - t;
+    f32 px = a->dir.x * b->dir.x;
+    f32 py = a->dir.y * b->dir.y;
+    f32 pz = a->dir.z * b->dir.z;
     f32 w = sqrtf(px * px + py * py + pz * pz) >= 0.0f ? t : -t;
-    f32 x = inv * a->dir[0] + w * b->dir[0];
-    f32 y = inv * a->dir[1] + w * b->dir[1];
-    f32 z = inv * a->dir[2] + w * b->dir[2];
+    f32 x = inv * a->dir.x + w * b->dir.x;
+    f32 y = inv * a->dir.y + w * b->dir.y;
+    f32 z = inv * a->dir.z + w * b->dir.z;
     f32 s = 1.0f / (sqrtf(x * x + y * y + z * z) + 0.0001f);
-    r.dir[0] = x * s;
-    r.dir[1] = y * s;
-    r.dir[2] = z * s;
+    r.dir.x = x * s;
+    r.dir.y = y * s;
+    r.dir.z = z * s;
     return r;
 }

@@ -39,10 +39,10 @@ struct Unk2_71006a20a0 {
 // Takes a counted reference to a weak handle.
 static inline UnkRefPtr MakeRef(WeakHandle* handle) {
     UnkRefPtr ref;
-    ref.field_0x0 = nullptr;
+    ref.ptr = nullptr;
     if (handle) {
         ++handle->ref_count;
-        ref.field_0x0 = handle;
+        ref.ptr = handle;
     }
     return ref;
 }
@@ -54,7 +54,7 @@ static inline void PushBack(Unk2_71006a20a0* self, UnkRefPtr ref) {
     if (!node)
         return;
     node->field_0x0 = nullptr;
-    AssignRef(&node->field_0x0, ref.field_0x0);
+    AssignRef(&node->field_0x0, ref.ptr);
     node->field_0x8 = nullptr;
     if (self->field_0x268 == 0) {
         self->field_0x270 = self->field_0x278 = node;

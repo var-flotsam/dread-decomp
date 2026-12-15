@@ -56,9 +56,6 @@ struct UnkTablePool_ld46804 {
 
 // The array at +0xc8 as fn_7100d4ae50 reserves it (src/game/UnkTU2506/UnkTU2506_Reserve_ld4ae50.cpp): groups of
 // handles rather than records, under the same array header.
-struct UnkHandleGroup_ld4ae50;
-using UnkHandleGroupArray_ld4ae50 = base::global::CRntSmallDictionary<UnkRefCountedU_ovb0244*, UnkHandleGroup_ld4ae50>;
-void fn_7100d4ae50(UnkHandleGroupArray_ld4ae50* self, u32 capacity);
 
 static inline void InitGroupArray(UnkGroupArray_ovb0244* array) {
     array->groups = nullptr;

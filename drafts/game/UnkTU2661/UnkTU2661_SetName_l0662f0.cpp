@@ -1,5 +1,6 @@
-// Unit 2661 (CCutscene::CTunableCutscene): when the entry's key is the given one, stores the argument's
-// string id into the entry and creates its object. Names and layouts are placeholders.
+// Unit 2661 (CCutscene::CTunableCutscene): when the entry's key is the given one and the source's char
+// class has a name, stores the source's string id into the entry and creates the object.
+// Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -12,17 +13,19 @@ struct UnkNamedEntry_l0662f0 {
     u8 pad_0x0[0x10];
     u64 key;  // 0x10
     CStrId name;  // 0x18
-    void* object;  // 0x20
 };
 
 struct UnkNamedHolder_l0662f0 {
     u8 pad_0x0[0x10];
     UnkNamedEntry_l0662f0* entry;  // 0x10
+    u8 pad_0x18[0x8];
+    void* object;  // 0x20
 };
 
 struct UnkNameSource_l0662f0 {
     u8 pad_0x0[0x28];
     ReflectedObject* char_class;  // 0x28
+    u8 pad_0x30_[0x0];
     CStrId name;  // 0x30
 };
 
@@ -44,7 +47,7 @@ bool fn_71010662f0(UnkNamedHolder_l0662f0* self, UnkNameSource_l0662f0* src, con
         CStrId id(cc->field_0x98);
         if (id.data != &g_string_pool->empty) {
             self->entry->name = src->name;
-            self->entry->object = fn_7101066438(self);
+            self->object = fn_7101066438(self);
             done = true;
         }
     }

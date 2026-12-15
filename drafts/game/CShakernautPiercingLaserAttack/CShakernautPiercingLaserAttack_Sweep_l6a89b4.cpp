@@ -71,7 +71,7 @@ struct UnkLaserHit_l6a89b4 {
     u32 field_0x40;
 
     UnkLaserHit_l6a89b4()
-        : object{nullptr}, field_0x8{nullptr}, id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f),
+        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f),
           normal(0.0f, 0.0f, 0.0f), field_0x38(0), flags(0), field_0x40(0) {}
 };
 static_assert(sizeof(UnkLaserHit_l6a89b4) == 0x48, "UnkLaserHit_l6a89b4 layout");

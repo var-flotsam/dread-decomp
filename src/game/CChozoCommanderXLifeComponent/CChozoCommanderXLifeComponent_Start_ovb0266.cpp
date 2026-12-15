@@ -18,6 +18,7 @@
 #include "game/UnkCountedA5_b76.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkItemProperties.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2730.h"
@@ -37,7 +38,6 @@ extern __attribute__((visibility("hidden"))) char g_unk_71727302a0[];
 using UnkRef = base::UnkRefPtrMember;
 
 const UnkSubId_7100fc4b34& fn_71008c0004(UnkQualifiedName* self, const char* name);
-extern UnkPropertyEx<0x160> g_unk_7172759848;
 
 struct UnkCommanderOwner_b0266 {
     u8 pad_0x0[0x1b4];
@@ -56,7 +56,7 @@ struct UnkCommanderLife_b0266 {
 static_assert(__builtin_offsetof(UnkCommanderLife_b0266, handle) == 0x2e8, "layout");
 
 static inline UnkSubId_7100fc4b34 SubId(const char* name) {
-    UnkQualifiedName* qualified = reinterpret_cast<UnkQualifiedName*>(reinterpret_cast<char*>(&g_unk_7172759848) + 0x10);
+    UnkQualifiedName* qualified = reinterpret_cast<UnkQualifiedName*>(g_unk_7172759848.field_0x10);
     if (!qualified->str || !qualified->str[0])
         fn_7100ae9d7c(qualified, reinterpret_cast<GameBBPropDef*>(&g_unk_7172759848), base::global::CStrId::Empty());
     return fn_71008c0004(qualified, name);

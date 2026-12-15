@@ -9,6 +9,7 @@ void fn_7100e211cc(void* self);
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 
+struct UnkEntry_le2fa5c;
 struct UnkDropTarget_ovb0208;
 struct UnkDroppableTunable;
 // Hands the billboard singleton a drop request for `target`. The second argument register is never read
@@ -33,3 +34,4 @@ __attribute__((visibility("hidden"))) extern base::global::CRntString g_unk_7172
 // The billboard tunable's vtable (game/UnkDroppableTunable.h) and its destructor without the delete.
 extern void* g_unk_7101aa9cc8[];
 void fn_7100e20ba0(UnkDroppableTunable* self);
+void fn_7100e2f4bc(UnkEntry_le2fa5c* dst, UnkEntry_le2fa5c* src);

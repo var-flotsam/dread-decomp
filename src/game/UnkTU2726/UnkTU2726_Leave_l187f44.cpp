@@ -30,20 +30,6 @@ void fn_7100df6c48(UnkGameManager* manager);
 void fn_7100defe10(UnkGameManager* self);
 void fn_71011a5648(UnkObj_71011a50cc* self);
 
-// A menu item with its visibility toggle at +0x18.
-struct UnkMenuItem_l187f44 {
-    u8 pad_0x0[0x18];
-    UnkToggle toggle;  // 0x18
-};
-
-// The in-game menu's GUI objects: two added to the GUI root and two toggled items.
-struct UnkMenuObjects_l187f44 {
-    void* field_0x0;
-    void* field_0x8;
-    UnkMenuItem_l187f44* items[2];  // 0x10
-};
-__attribute__((visibility("hidden"))) extern UnkMenuObjects_l187f44 g_unk_7172a0b8e0;
-
 struct UnkGameManagerView_l187f44 {
     u8 pad_0x0[0x600];
     u32 field_0x600;

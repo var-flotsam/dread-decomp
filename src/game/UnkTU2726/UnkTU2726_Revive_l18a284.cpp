@@ -12,6 +12,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2726.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU39.h"
@@ -22,16 +23,9 @@ using base::DeferredSet;
 
 struct UnkAudioComponent_ovb0015;
 struct UnkRush_b0195;
-struct UnkMenu_l18a284;
 
 void CAudioComponent_ClearSoundSlots(UnkAudioComponent_ovb0015* self, bool flag);
 void fn_7100dcc110(UnkRush_b0195* self);
-void fn_7101189cdc(UnkMenu_l18a284* self);
-
-struct UnkMenu_l18a284 {
-    u8 pad_0x0[0x250];
-    s32 field_0x250;
-};
 
 struct UnkLife_l18a284;
 struct UnkLifeVtbl_l18a284 {

@@ -721,11 +721,11 @@ void CSubAreaManager_LoadColliders(CSubAreaManager* self, const char* path) {
         auto* object = reinterpret_cast<UnkSubAreaCollision*>(records.data[i].field_0x28);
         object->owner = reinterpret_cast<u8*>(self) + 0x920;
         const CStrId& name = object->name;
-        UnkRefPtr ref;
         WeakHandle* handle = GetWeakHandle(object);
         if (handle)
             ++handle->ref_count;
-        ref.field_0x0 = handle;
+        UnkRefPtr ref;
+        ref.ptr = handle;
         fn_7100d41b00(reinterpret_cast<UnkRefPtrMap*>(&self->field_0x8d8), name, ref);
     }
     records.Free();

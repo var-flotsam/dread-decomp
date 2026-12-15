@@ -3,43 +3,9 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkRef.h"
+#include "game/UnkTU322.h"
 #include "types.h"
-
-struct UnkRefObj_l21d238 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-static inline void RefAdd(UnkRefObj_l21d238* o) { __atomic_fetch_add(&o->ref_count, 1, __ATOMIC_SEQ_CST); }
-static inline void RefRelease(UnkRefObj_l21d238* o) {
-    __atomic_fetch_sub(&o->ref_count, 1, __ATOMIC_SEQ_CST);
-    if (__atomic_load_n(&o->ref_count, __ATOMIC_SEQ_CST) == 0)
-        o->vf_0x10();
-}
-
-struct UnkRef {
-    UnkRefObj_l21d238* ptr;
-    UnkRef() : ptr(nullptr) {}
-    UnkRef(const UnkRef& o) : ptr(o.ptr) {
-        if (ptr)
-            RefAdd(ptr);
-    }
-    ~UnkRef() {
-        if (ptr)
-            RefRelease(ptr);
-    }
-    UnkRef& operator=(const UnkRef& o) {
-        UnkRefObj_l21d238* p = o.ptr;
-        if (p)
-            RefAdd(p);
-        if (ptr)
-            RefRelease(ptr);
-        ptr = p;
-        return *this;
-    }
-};
 
 void fn_710021d238(base::global::CRntVector<UnkRef>* vec, u32 n) {
     if (vec->capacity < n) {

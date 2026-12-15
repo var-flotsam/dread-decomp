@@ -2392,9 +2392,9 @@ address,size,name,name_source,subsystem,status
 0x7100d40444,48,fn_7100d40444,unknown,engine/reflection?,O
 0x7100d40474,212,fn_7100d40474,unknown,engine/reflection?,O
 0x7100d40548,276,fn_7100d40548,unknown,engine/reflection?,O
-0x7100d4065c,356,fn_7100d4065c,unknown,engine/reflection?,m
-0x7100d407c0,480,fn_7100d407c0,unknown,engine/reflection?,m
-0x7100d409a0,480,fn_7100d409a0,unknown,engine/reflection?,m
+0x7100d4065c,356,fn_7100d4065c,unknown,engine/reflection?,O
+0x7100d407c0,480,fn_7100d407c0,unknown,engine/reflection?,O
+0x7100d409a0,480,fn_7100d409a0,unknown,engine/reflection?,O
 0x7100d40b80,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::global::CWeakPtr<game::logic::collision::CCollider>>>::Begin,reflection,engine/reflection,O
 0x7100d40b8c,20,fn_7100d40b8c,unknown,engine/reflection?,O
 0x7100d40ba0,296,fn_7100d40ba0,unknown,engine/reflection?,O
@@ -2639,7 +2639,7 @@ address,size,name,name_source,subsystem,status
 0x7100d4b8c0,4,fn_7100d4b8c0,unknown,unknown,O
 0x7100d4b8c4,4,operator.delete,symbol,unknown,O
 0x7100d4b8c8,44,fn_7100d4b8c8,unknown,unknown,O
-0x7100d4b8f4,352,fn_7100d4b8f4,unknown,unknown,U
+0x7100d4b8f4,352,fn_7100d4b8f4,unknown,unknown,O
 0x7100d4ba54,280,fn_7100d4ba54,unknown,unknown,O
 0x7100d4bb70,140,fn_7100d4bb70,unknown,unknown,O
 0x7100d4bc00,1264,fn_7100d4bc00,unknown,game/characters?,U
@@ -3974,9 +3974,9 @@ address,size,name,name_source,subsystem,status
 0x7100d84420,144,fn_7100d84420,unknown,engine/reflection?,O
 0x7100d844b0,48,fn_7100d844b0,unknown,engine/reflection?,O
 0x7100d844e0,212,fn_7100d844e0,unknown,engine/reflection?,O
-0x7100d845b4,356,fn_7100d845b4,unknown,engine/reflection?,m
-0x7100d84718,480,fn_7100d84718,unknown,engine/reflection?,m
-0x7100d848f8,480,fn_7100d848f8,unknown,engine/reflection?,m
+0x7100d845b4,356,fn_7100d845b4,unknown,engine/reflection?,O
+0x7100d84718,480,fn_7100d84718,unknown,engine/reflection?,O
+0x7100d848f8,480,fn_7100d848f8,unknown,engine/reflection?,O
 0x7100d84ad8,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::global::CWeakPtr<CEntity>>>::Begin,reflection,engine/reflection,O
 0x7100d84ae4,20,fn_7100d84ae4,unknown,engine/reflection?,O
 0x7100d84af8,296,fn_7100d84af8,unknown,engine/reflection?,O

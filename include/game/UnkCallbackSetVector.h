@@ -8,11 +8,8 @@
 // fn_7101114d10.cpp, fn_7101114f80.cpp and fn_71011150bc.cpp. Names are placeholders.
 //
 // The set class here is UnkCallbackSet_7101a20950 (game/UnkCallbackSet_7101a20950.h): other arrays
-// hold sets of other classes, which the files that define them name apart (UnkCallbackSet, vtable
-// 0x7101a33fa0 and move constructor fn_71007b1928, in
-// src/game/CCharClassWaterPoolComponent/fn_710090dbb4.cpp and its copies).
-// CCharClassWaterPoolComponent_Assign.cpp uses this header for the array layout alone, which the
-// two classes share.
+// hold sets of other classes: the sets of vtable 0x7101a33fa0 are in game/UnkCallbackSet_7101a33fa0.h
+// with their element and array (UnkCallbackSetElem_7101a33fa0, UnkCallbackSetVector_7101a33fa0).
 
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"

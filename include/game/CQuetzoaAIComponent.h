@@ -1,0 +1,11 @@
+#pragma once
+
+// CQuetzoaAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 973,
+// 0x710064962c-0x710064bf78). One declaration per symbol: include this instead of declaring one.
+// Names and layouts are placeholders.
+#include "types.h"
+extern void* g_unk_7101a5a240[];
+
+struct UnkQuetzoaAI_l649b44;
+// The constructor without the final virtual call; derived components call it as their base's.
+void fn_7100649b44(UnkQuetzoaAI_l649b44* self);

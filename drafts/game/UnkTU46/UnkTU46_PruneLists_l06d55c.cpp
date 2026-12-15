@@ -1,12 +1,15 @@
 // Unit 46: walks a dictionary of u32 lists and drops, from each list, the entries the owner's check rejects
 // (swap-with-last removal, scanning backwards). Names and layouts are placeholders.
+#include "UnkClone.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-using UnkU32List = base::global::CRntVector<u32>;
-u32& fn_710006d688(UnkU32List* list, u32 index);
+struct UnkClone_fn_710006d688;
+using UnkListEntry_l06d55c = UnkCloneElem<UnkClone_fn_710006d688, 4>;
+using UnkU32List = base::global::CRntVector<UnkListEntry_l06d55c>;
+extern template UnkListEntry_l06d55c& base::global::CRntVector<UnkListEntry_l06d55c>::GrowAt(u32);
 
 struct UnkListOwner_l06d55c {
     virtual void vf_0x0();
@@ -31,8 +34,9 @@ void fn_710006d55c(UnkListOwner_l06d55c* self) {
         return;
     do {
         UnkU32List& list = current.Element();
-        for (s32 i = list.count - 1; i >= 0; --i) {
-            if (self->ShouldDrop(fn_710006d688(&list, i), 0xfd)) {
+        for (u32 i = list.count - 1; (s32)i >= 0; --i) {
+            UnkListEntry_l06d55c& entry = list.GrowAt(i);
+            if (self->ShouldDrop(*reinterpret_cast<u32*>(entry.data), 0xfd)) {
                 if (i < list.count) {
                     u32 last = list.count - 1;
                     if (i < last)

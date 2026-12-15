@@ -108,7 +108,11 @@ struct UnkGameManager {
     s32 field_0xc8;
     u8 pad_0xcc[0x40];
     bool field_0x10c;
-    u8 pad_0x10d[0x38b];
+    u8 pad_0x10d[0x7b];
+    // An embedded object of unit 2593 (CReserveTankInfo's, include/game/CReserveTankInfo.h); its
+    // functions (fn_7100f10960, fn_7100f10bf4) take its address.
+    u8 field_0x188[1];
+    u8 pad_0x189[0x30f];
     void* field_0x498;  // an object set up through its vf_0x70 unless its vf_0x68 says it is (fn_7100b2de48)
     u8 pad_0x4a0[0x168];
     UnkGameManagerSub_0x608* field_0x608;

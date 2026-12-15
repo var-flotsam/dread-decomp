@@ -12,6 +12,7 @@ struct UnkScenarioLayer_ovb0032;
 struct UnkGameManagerSub_0x608;
 
 void fn_71011a2a24(UnkGameManagerSub_0x608* scenario, void* object);  // Takes an object off the scenario's lists.
+void fn_71011a1d00(UnkGameManagerSub_0x608* self);  // Removes the scenario's collision handles from the manager and empties the array.
 void fn_71011a2770(UnkGameManagerSub_0x608* points, void* object);
 // Reads the string id under the property `name` names (refl_GetKeyedValue for CStrId).
 void fn_71011a2fd0(UnkGameManagerSub_0x608* self, const base::global::CStrId& id, bool arg2);

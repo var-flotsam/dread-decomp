@@ -1,6 +1,6 @@
 // From unit 108 of data/tu_map.csv (0x7100110c54-0x71001239b0, initialiser fn_7100122e30, no class
 // hint), next to base::spatial::CPolygonCollection2D's: the nearest edge of a 2D polygon (its
-// 0x48-byte layout is the one in src/base/spatial/CPolygonCollection2D.cpp) to a point, with an
+// 0x48-byte layout is in include/base/spatial/UnkPolygon2D.h) to a point, with an
 // optional filter on the closest points and a callback for every edge measured.
 // Holds fn_7100117f98 (the distance) and fn_7100117ba0 (the squared distance), and the bounding box
 // update fn_7100119b88.
@@ -10,30 +10,13 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU108.h"
 #include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkPolygonVertex {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D {
-    UnkPolygonVertex* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;
-    bool box_dirty;  // 0x2d: the box below is stale
-    u8 unk_0x2e[0x2];
-    CVector2D box_min;  // 0x30
-    CVector2D box_max;  // 0x38
-    u8 unk_0x40[0x8];
-};
-static_assert(sizeof(UnkPolygon2D) == 0x48, "UnkPolygon2D layout");
 
 // A filter on a candidate closest point, and a callback for each edge (its index and segment).
 
@@ -106,6 +89,39 @@ void fn_7100117f98(const UnkPolygon2D* polygon, const CVector2D* point, s32* edg
     fn_7100117ba0(polygon, point, edge, t, closest, distance, flag, filter, visit);
     if (distance)
         *distance = sqrtf(*distance);
+}
+
+// Finds the edge nearest `point` and, when the closest point is at an edge's end, reports the neighbouring
+// edge that shares it (`out_edge`) and which of its ends that is (`out_end`, 1 for its end, 0 for its start).
+// The empty callbacks need no destruction after the call: the query is in this unit, so the compiler
+// knows it leaves them empty.
+bool FindNearestPolygonEdgeAndAdjacentEdgeAtVertex(const UnkPolygon2D* polygon, const CVector2D* point, s32* edge,
+                                                   f32* t, CVector2D* closest, f32* distance, s32* out_edge,
+                                                   f32* out_end) {
+    CVector2D found = {};
+    fn_7100117ba0(polygon, point, edge, t, &found, distance, false, nullptr, nullptr);
+    if (closest)
+        closest->x = found.x, closest->y = found.y;
+    if (!out_edge || !out_end)
+        return false;
+    f32 lo = *t - 0.001f;
+    f32 hi = *t + 0.001f;
+    if (hi >= 0.0f && lo <= 0.0f) {
+        s32 e = *edge;
+        if (e == 0)
+            e = EdgeCount(polygon);
+        *out_edge = e - 1;
+        const u32 one = 0x3f800000;
+        __builtin_memcpy(out_end, &one, 4);
+    } else {
+        if (!(hi >= 1.0f && lo <= 1.0f))
+            return false;
+        s32 e = *edge;
+        *out_edge = (EdgeCount(polygon) - 1 == e) ? 0 : e + 1;
+        const u32 zero = 0;
+        __builtin_memcpy(out_end, &zero, 4);
+    }
+    return true;
 }
 
 // Recomputes the polygon's bounding box from its vertices (an empty polygon gets an inverted one) and

@@ -5,7 +5,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CChangeStateDoorsLogicAction.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
-#include "game/UnkCallbackSetVector.h"
+#include "game/UnkCallbackSet_7101a33fa0.h"
 
 struct Unk0_7100a3ba90 {
     virtual void vf_0x0();
@@ -14,10 +14,8 @@ struct Unk0_7100a3ba90 {
     s32 field_0x8;  // 0x8
 };
 
-// This array's element: its set is of the class with the vtable g_unk_7101a33fa0, not the
-// UnkCallbackSet_7101a20950 that UnkCallbackSetElem (game/UnkCallbackSetVector.h) holds. That header stands
-// for the array's layout alone here, as it says (a copy constructed as UnkCallbackSetElem compiles to the
-// same code and names the other class's vtable). The same function for another array of these sets is
+// This array's element (UnkCallbackSetElem_7101a33fa0, game/UnkCallbackSet_7101a33fa0.h) as this function
+// builds it: an empty set first, then assigned. The same function for another array of these sets is
 // src/game/CCharClassWaterPoolComponent/fn_710090d1bc.cpp.
 struct UnkSetElem_7100a3ba90 {
     void* vtable;                 // 0x0
@@ -64,7 +62,7 @@ static inline void AssignSet(UnkSetElem_7100a3ba90* e, const UnkSetElem_7100a3ba
 }
 
 // Appends a copy of `value`, growing the array to the next multiple of its step when it is full.
-void fn_7100a3ba90(UnkCallbackSetVector* v, const UnkCallbackSetElem* value) {
+void fn_7100a3ba90(UnkCallbackSetVector_7101a33fa0* v, const UnkCallbackSetElem_7101a33fa0* value) {
     const UnkSetElem_7100a3ba90* src = reinterpret_cast<const UnkSetElem_7100a3ba90*>(value);
     u32 n = v->count;
     u32 new_capacity = v->capacity;

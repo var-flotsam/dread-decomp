@@ -2,8 +2,9 @@
 // loaded resources: a chained hash set of scene objects at +8 (the iteration state at +0x30/+0x38
 // and a change count at +0x50, as base/UnkHashMap.h's chained sets have them), another container
 // at +0x58, the file-path ids of files it loaded at +0xa8 and a directory path at +0xd0 whose files
-// it loaded. The types of the file device's list repeat src/game/CGameManager.cpp's.
+// it loaded. The file device lists a folder into an UnkFilePathList (base/UnkFilePathList.h).
 // Holds fn_7100ecb00c (releases everything). Names and layouts are placeholders.
+#include "base/UnkFilePathList.h"
 #include "base/global/CRntVector.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
@@ -57,36 +58,11 @@ static inline void ResetPath(CFilePathStrId* id) {
     }
 }
 
-static inline const char* IdText(UnkPathIdTwoStep& id) {
+static inline const char* IdText(base::UnkStrIdMemberOf<g_file_path_pool>& id) {
     ++reinterpret_cast<UnkIdTextData_ecb00c*>(id.data)->reads;
     const CRntString& str = reinterpret_cast<UnkIdTextData_ecb00c*>(id.data)->str;
     return str.data ? str.data : g_empty_text;
 }
-
-struct UnkListedPath {
-    UnkPathIdTwoStep id;
-    UnkListedPath* next;
-};
-// A list of path ids (its destructor is fn_7100087cf8).
-struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
-    UnkFilePathList() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath* n = head; n;) {
-            UnkListedPath* next = n->next;
-            n->id.~UnkPathIdTwoStep();
-            allocator->Free(n);
-            n = next;
-        }
-    }
-};
 
 // A scene object of the set: the render manager's node is its base at +8.
 struct UnkItemBase_71011a91c4;

@@ -7,6 +7,7 @@
 #include "game/UnkFadeTarget.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU2557.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -25,7 +26,6 @@ struct UnkScreenFade {
 };
 static_assert(__builtin_offsetof(UnkScreenFade, field_0x28) == 0x28, "UnkScreenFade placeholder layout");
 
-void fn_7100e13abc(UnkRenderPool* pool, const CFilePathStrId* path, UnkFadeTarget** out, const CStrId* name);
 void fn_710020a094(void* node, u32 layer);
 
 

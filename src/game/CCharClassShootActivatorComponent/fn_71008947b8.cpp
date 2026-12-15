@@ -9,6 +9,7 @@
 #include "game/CBeamBoxComponent.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/UnkCallbackSetVector.h"
+#include "game/UnkCallbackSet_7101a33fa0.h"
 #include "game/UnkId.h"
 #include "game/UnkMovedPairRef.h"
 
@@ -16,51 +17,8 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkCallbackSet : UnkCallbackBase {
-    virtual void vf8();
-    base::CountedRef owner;
-
-    __attribute__((always_inline)) UnkCallbackSet& operator=(UnkCallbackSet&& other) {
-        fn_710031d208(&owner, &other.owner);
-        field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
-        other.field_0x30 = 0;
-        fn_7100ad3588(&other.callbacks);
-        if (base::RefCounted* p = other.owner.ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-            other.owner.ptr = nullptr;
-        }
-        return *this;
-    }
-
-    __attribute__((always_inline)) ~UnkCallbackSet() {
-        if (base::RefCounted* p = owner.ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-
-    UnkCallbackSet(UnkCallbackSet&& other);  // fn_71007b1928
-
-    __attribute__((always_inline)) UnkCallbackSet& operator=(const UnkCallbackSet& other) {
-        const base::CountedRef* from = &other.owner;  // evaluated first, as `owner = other.owner` would be
-        fn_710031d208(&owner, from);
-        field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
-        return *this;
-    }
-
-    UnkCallbackSet(const UnkCallbackSet& other) {
-        owner.ptr = nullptr;
-        owner.Set(other.owner.ptr);
-        field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
-    }
-};
-
 struct UnkEntry {
-    UnkCallbackSet set;
+    UnkCallbackSet_7101a33fa0 set;
     UnkId id;
 
     UnkEntry(const UnkEntry& other) = default;
@@ -71,7 +29,7 @@ struct UnkEntry {
     }
     __attribute__((always_inline)) ~UnkEntry() {}
     __attribute__((always_inline)) UnkEntry& operator=(UnkEntry&& other) {
-        set = static_cast<UnkCallbackSet&&>(other.set);
+        set = static_cast<UnkCallbackSet_7101a33fa0&&>(other.set);
         id = static_cast<UnkId&&>(other.id);
         return *this;
     }
@@ -127,7 +85,7 @@ void fn_71008aa61c(UnkHolder_71008947b8* self, const UnkHolder_71008947b8* other
 
 
 struct UnkMovedEntry {
-    UnkCallbackSet set;
+    UnkCallbackSet_7101a33fa0 set;
     base::UnkStrIdMember id;
 };
 

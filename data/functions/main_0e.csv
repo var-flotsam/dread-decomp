@@ -354,7 +354,7 @@ address,size,name,name_source,subsystem,status
 0x7100e0eb30,152,fn_7100e0eb30,unknown,unknown,O
 0x7100e0ebc8,12,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CFilePathStrId, CLightsDef>>::Begin",reflection,engine/reflection,O
 0x7100e0ebd4,8,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CFilePathStrId, CLightsDef>>::End",reflection,engine/reflection,O
-0x7100e0ebdc,144,fn_7100e0ebdc,unknown,unknown,U
+0x7100e0ebdc,144,fn_7100e0ebdc,unknown,unknown,O
 0x7100e0ec6c,64,fn_7100e0ec6c,unknown,unknown,O
 0x7100e0ecb0,888,fn_7100e0ecb0,unknown,engine/reflection?,O
 0x7100e0f028,1196,fn_7100e0f028,unknown,engine/reflection?,O
@@ -388,7 +388,7 @@ address,size,name,name_source,subsystem,status
 0x7100e13900,20,base::reflection::ValueOps<ELoadingScreen>::CopyAssign,reflection,engine/reflection,O
 0x7100e13914,20,base::reflection::ValueOps<ELoadingScreen>::MoveAssign,reflection,engine/reflection,O
 0x7100e13928,404,fn_7100e13928,unknown,engine/reflection?,M
-0x7100e13abc,328,fn_7100e13abc,unknown,engine/reflection?,U
+0x7100e13abc,328,fn_7100e13abc,unknown,engine/reflection?,O
 0x7100e13c10,760,fn_7100e13c10,unknown,engine/reflection?,O
 0x7100e13f10,432,fn_7100e13f10,unknown,engine/reflection?,O
 0x7100e140c0,120,fn_7100e140c0,unknown,game?,O
@@ -567,7 +567,7 @@ address,size,name,name_source,subsystem,status
 0x7100e2f1ec,28,CLogicDroppedItemManager::CTunableDroppableBillboard::refl_GetDynamicClass,reflection,game,O
 0x7100e2f208,132,fn_7100e2f208,unknown,game?,O
 0x7100e2f28c,268,fn_7100e2f28c,unknown,game?,O
-0x7100e2f398,292,fn_7100e2f398,unknown,game?,U
+0x7100e2f398,292,fn_7100e2f398,unknown,game?,O
 0x7100e2f4bc,504,fn_7100e2f4bc,unknown,game?,O
 0x7100e2f6b4,8,CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Equals,reflection,game,O
 0x7100e2f6bc,8,CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Hash,reflection,game,O
@@ -1766,7 +1766,7 @@ address,size,name,name_source,subsystem,status
 0x7100e5edec,20,fn_7100e5edec,unknown,engine/reflection?,O
 0x7100e5ee00,108,fn_7100e5ee00,unknown,engine/reflection?,O
 0x7100e5ee6c,204,fn_7100e5ee6c,unknown,engine/reflection?,O
-0x7100e5ef38,400,fn_7100e5ef38,unknown,engine/reflection?,U
+0x7100e5ef38,400,fn_7100e5ef38,unknown,engine/reflection?,O
 0x7100e5f0c8,12,fn_7100e5f0c8,unknown,engine/reflection?,O
 0x7100e5f0d4,8,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SMagnetSurfaceData>>::Hash",reflection,engine/reflection,O
 0x7100e5f0dc,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SMagnetSurfaceData>>::TypeOf",reflection,engine/reflection,O
@@ -2991,7 +2991,7 @@ address,size,name,name_source,subsystem,status
 0x7100eae334,524,fn_7100eae334,unknown,engine/reflection?,O
 0x7100eae540,572,fn_7100eae540,unknown,engine/reflection?,M
 0x7100eae77c,524,fn_7100eae77c,unknown,engine/reflection?,O
-0x7100eae988,400,fn_7100eae988,unknown,engine/reflection?,U
+0x7100eae988,400,fn_7100eae988,unknown,engine/reflection?,O
 0x7100eaeb18,12,fn_7100eaeb18,unknown,engine/reflection?,O
 0x7100eaeb24,24,fn_7100eaeb24,unknown,engine/reflection?,O
 0x7100eaeb3c,100,fn_7100eaeb3c,unknown,engine/reflection?,O
@@ -3185,7 +3185,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb7358,280,fn_7100eb7358,unknown,engine/reflection?,M
 0x7100eb7470,192,fn_7100eb7470,unknown,engine/reflection?,O
 0x7100eb7530,96,fn_7100eb7530,unknown,engine/reflection?,O
-0x7100eb7590,240,fn_7100eb7590,unknown,engine/reflection?,U
+0x7100eb7590,240,fn_7100eb7590,unknown,engine/reflection?,O
 0x7100eb7680,128,fn_7100eb7680,unknown,engine/reflection?,O
 0x7100eb7700,1464,fn_7100eb7700,unknown,engine/reflection?,U
 0x7100eb7cb8,548,fn_7100eb7cb8,unknown,engine/reflection?,U

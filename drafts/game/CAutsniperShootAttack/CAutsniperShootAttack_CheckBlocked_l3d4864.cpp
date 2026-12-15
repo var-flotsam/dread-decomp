@@ -35,7 +35,7 @@ struct UnkAutsniperAttack_l3d4864 {
 
 struct UnkAutsniperShape_l3d4864 {
     u8 pad_0x0[0x8];
-    u8 body[0xc8];
+    u8 body[0xd0];
 
     UnkAutsniperShape_l3d4864(const UnkRotatedShapeDesc_a48fe0& desc) {
         fn_7100d68324(reinterpret_cast<UnkRotatedShape_a48fe0*>(this), &desc);

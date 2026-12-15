@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "base/UnkDefaultAllocator.h"
+#include "game/UnkTU329Statics.h"
 #include "game/UnkTU58.h"
 #include "types.h"
 
@@ -12,16 +13,6 @@ using base::UnkSubAllocator;
 
 bool fn_71000814d4(UnkSubAllocator* self, void* ptr);
 
-// The unit's statics: the "in use" flag, the mutex and two sub-allocators.
-struct UnkPoolStatics_ovb0224 {
-    u8 in_use;
-    u8 unk_0x1[0x17];
-    nn::os::MutexType mutex;  // 0x18
-    base::UnkSubAllocator allocator_a;  // 0x38, "VideoNX_Big"
-    base::UnkSubAllocator allocator_b;  // 0x70, "VideoNX_Small"
-};
-static_assert(__builtin_offsetof(UnkPoolStatics_ovb0224, allocator_b) == 0x70, "statics layout");
-extern UnkPoolStatics_ovb0224 g_unk_7172699f08 __attribute__((visibility("hidden")));
 
 // The sub-allocator a block of this size comes from.
 static inline UnkSubAllocator* AllocatorFor(u64 size) {

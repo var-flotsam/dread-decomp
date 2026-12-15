@@ -50,11 +50,11 @@ void fn_7100d5c888(UnkMaskContainer* self, UnkMaskTarget* target, u32 maskA, u32
         u32 a = e->mask & maskA;
         u32 b = e->mask & maskB;
         UnkWeakTarget* t = reinterpret_cast<UnkWeakTarget*>(target);
-        if ((a == 0 && b == 0) || !fn_7100c77e78(reinterpret_cast<UnkHandleList_c782d0*>(e), t)) {
+        if (a != 0 || b == 0 || fn_7100c77e78(reinterpret_cast<UnkHandleList_c782d0*>(e), t)) {
+            if (b == 0 && a != 0)
+                fn_7100c787ec(e, t);
+        } else {
             fn_7100c782d0(e, t);
-            continue;
         }
-        if (b == 0 && a != 0)
-            fn_7100c787ec(e, t);
     }
 }

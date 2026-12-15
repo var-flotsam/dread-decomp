@@ -82,7 +82,7 @@ UnkRefPtr fn_7101052a30(void* member) {
         handle = GetWeakHandle(camera);
     }
     UnkRefPtr result;
-    result.field_0x0 = handle;
+    result.ptr = handle;
     if (handle && ++handle->ref_count == 0)
         handle->vf_0x10();
     return result;

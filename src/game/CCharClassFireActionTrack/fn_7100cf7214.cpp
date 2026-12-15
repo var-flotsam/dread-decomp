@@ -19,6 +19,7 @@
 #include "game/CCharClassModifyColliderStateBaseTrack.h"
 #include "game/CCharClassModifyDamageTrack.h"
 #include "game/CCharClassToRunNearWallTrack.h"
+#include "game/UnkRootFourIds.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -27,27 +28,6 @@ extern void* g_unk_7101aa8110[];
 extern void* g_unk_7101aa6cd8[];
 extern void* g_unk_7101aa6d08[];
 extern void* g_unk_7101aa7b70[];
-extern void* g_unk_7101aa7c88[];
-
-struct UnkWords2 {
-    u64 field_0x0;
-    u64 field_0x8;
-};
-
-struct UnkClass;
-struct UnkRoot;
-void fn_710006afb8(UnkRoot* self, UnkClass* cls);  // the root's constructor
-
-struct UnkRoot {
-    void** vtable;
-    UnkWords2 words;
-
-    explicit UnkRoot(UnkClass* cls) { fn_710006afb8(this, cls); }
-
-    UnkRoot(const UnkRoot& other) : words((SetVtable(g_unk_7101a1a138), other.words)) {}
-    // A plain pointer store, as the compiler emits for a real class's vtable.
-    void SetVtable(void** v) { *reinterpret_cast<void***>(this) = v + 2; }
-};
 
 // The vtables are set before the members are copied, as the compiler does for a real class.
 template <void** Vtable>
@@ -111,17 +91,7 @@ struct UnkThreeGroups : UnkRoot {
 void fn_7100d189a0(UnkThreeGroups* self, const UnkThreeGroups* other) { new (self) UnkThreeGroups(*other); }
 void fn_7100d18aa4(UnkThreeGroups* self, const UnkThreeGroups* other) { new (self) UnkThreeGroups(*other); }
 
-// Another class on the same root (vtable 0x7101aa7c88) with four string ids from 0x18.
-struct UnkRootFourIds : UnkRoot {
-    CStrId ids[4];
-
-    UnkRootFourIds(const UnkRootFourIds& other)
-        : UnkRoot(other), ids{(SetVtable(g_unk_7101aa7c88), other.ids[0]), other.ids[1], other.ids[2], other.ids[3]} {}
-    explicit UnkRootFourIds(UnkClass* cls)
-        : UnkRoot(cls), ids{(SetVtable(g_unk_7101aa7c88), CStrId("", true)), CStrId("", true), CStrId("", true),
-                            CStrId("", true)} {}
-};
-
+// Another class on the same root (vtable 0x7101aa7c88, game/UnkRootFourIds.h) with four string ids from 0x18.
 void fn_7100d1b954(UnkRootFourIds* self, const UnkRootFourIds* other) { new (self) UnkRootFourIds(*other); }
 void fn_7100d1ba00(UnkRootFourIds* self, const UnkRootFourIds* other) { new (self) UnkRootFourIds(*other); }
 
@@ -328,7 +298,8 @@ void fn_7100c44cb4(UnkRootIdFlag<g_unk_7101aa41a8>* self) {
     new (self) UnkRootIdFlag<g_unk_7101aa41a8>(&g_unk_717278a718);
 }
 
-// fn_7100d1b8c4, the default constructor of UnkRootFourIds, is in drafts/ since its verdict under rules 14.
+// fn_7100d1b8c4, the default constructor of UnkRootFourIds, is in drafts/ (it matches; held on the
+// generated class getter's relocation ceiling).
 
 // More root classes: an empty string id and two cleared flags; two empty ids, two set flags and
 // an empty id; and two pairs of an empty id and an empty array (flags 5).

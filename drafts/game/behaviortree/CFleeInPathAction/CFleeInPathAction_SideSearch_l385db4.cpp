@@ -27,7 +27,6 @@ struct UnkFleeMovement_l385db4 {
     UnkFleeState_l385db4 state;  // 0x8e8
 };
 
-
 struct UnkFleeOwner_l385db4 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;  // 0x38
@@ -76,18 +75,21 @@ void fn_7100385db4(UnkFleeAction_l385db4* self, CVector2D* point, const CVector3
     s32 edge_to = -1;
     f32 distance = -1.0f;
     UnkAIPathSearchOut out;
-
-    CVector3D pos = UnkTranslation(self->owner);
     CVector2D from;
-    fn_710007b430(&from, &pos);
     CVector2D to;
-    fn_710007b430(&to, target);
     CVector2D dir;
-    fn_710007b430(&dir, &movement->dir);
-    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     CVector2D facing;
-    CVector3D axis = UnkAxisZ(m);
-    fn_710007b430(&facing, &axis);
+    {
+        CVector3D pos = UnkTranslation(self->owner);
+        fn_710007b430(&from, &pos);
+    }
+    fn_710007b430(&to, target);
+    fn_710007b430(&dir, &movement->dir);
+    {
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
+        CVector3D axis = UnkAxisZ(m);
+        fn_710007b430(&facing, &axis);
+    }
 
     fn_710035e8d8(follower, &from, &to, &dir, &facing, flag, point, &out_0x7, 0.0f, &blocked,
                   reinterpret_cast<f32*>(&edge_from), reinterpret_cast<f32*>(&edge_to),

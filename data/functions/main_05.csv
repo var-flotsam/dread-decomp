@@ -901,7 +901,7 @@ address,size,name,name_source,subsystem,status
 0x710054b44c,84,fn_710054b44c,unknown,ai/behaviortree?,O
 0x710054b4a0,8,fn_710054b4a0,unknown,game/ai?,O
 0x710054b4a8,8,fn_710054b4a8,unknown,unknown,O
-0x710054b4b0,324,fn_710054b4b0,unknown,engine/reflection?,U
+0x710054b4b0,324,fn_710054b4b0,unknown,engine/reflection?,O
 0x710054b5f4,840,fn_710054b5f4,unknown,ai/behaviortree?,U
 0x710054b93c,748,fn_710054b93c,unknown,unknown,O
 0x710054bc28,144,fn_710054bc28,unknown,ai/behaviortree?,O
@@ -980,7 +980,7 @@ address,size,name,name_source,subsystem,status
 0x7100557998,24,fn_7100557998,unknown,unknown,O
 0x71005579b0,308,fn_71005579b0,unknown,unknown,O
 0x7100557ae4,2224,fn_7100557ae4,unknown,unknown,U
-0x7100558394,1024,fn_7100558394,unknown,unknown,U
+0x7100558394,1024,fn_7100558394,unknown,unknown,O
 0x7100558794,164,fn_7100558794,unknown,unknown,O
 0x7100558838,272,fn_7100558838,unknown,game/components?,m
 0x7100558948,644,fn_7100558948,unknown,unknown,U
@@ -1690,7 +1690,7 @@ address,size,name,name_source,subsystem,status
 0x7100573594,36,fn_7100573594,unknown,unknown,O
 0x71005735b8,380,fn_71005735b8,unknown,unknown,O
 0x7100573734,484,fn_7100573734,unknown,unknown,U
-0x7100573918,328,fn_7100573918,unknown,unknown,U
+0x7100573918,328,fn_7100573918,unknown,unknown,O
 0x7100573a60,756,fn_7100573a60,unknown,unknown,U
 0x7100573d54,380,fn_7100573d54,unknown,unknown,O
 0x7100573ed0,32,fn_7100573ed0,unknown,unknown,O
@@ -2108,7 +2108,7 @@ address,size,name,name_source,subsystem,status
 0x7100581d30,172,fn_7100581d30,unknown,game/ai?,O
 0x7100581ddc,4,fn_7100581ddc,unknown,game/ai?,O
 0x7100581de0,424,CGobblerAIComponent_ApplyFacingToSpawnPointLinks,inferred,game/ai?,O
-0x7100581f88,252,fn_7100581f88,unknown,game/ai?,U
+0x7100581f88,252,fn_7100581f88,unknown,game/ai?,O
 0x7100582084,64,fn_7100582084,unknown,game/ai?,O
 0x71005820c4,284,fn_71005820c4,unknown,game/ai?,O
 0x71005821e0,4,fn_71005821e0,unknown,game/ai?,O

@@ -5,8 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkCallbackSetElem;
-struct UnkCallbackSetVector;
-void fn_7100a3b8e0(UnkCallbackSetVector* v, u32 n);
+struct UnkCallbackSetElem_7101a33fa0;
+struct UnkCallbackSetVector_7101a33fa0;
+void fn_7100a3b8e0(UnkCallbackSetVector_7101a33fa0* v, u32 n);
 void fn_7100a39fec(void* self);
-void fn_7100a3ba90(UnkCallbackSetVector* v, const UnkCallbackSetElem* value);
+void fn_7100a3ba90(UnkCallbackSetVector_7101a33fa0* v, const UnkCallbackSetElem_7101a33fa0* value);

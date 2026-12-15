@@ -11,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -21,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -474,16 +473,16 @@ L_7101081ea8:;
 }
 
 extern char g_unk_7101d47310[];
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_71010472e0(u64, char*); }
 namespace callee { char* fn_71010c0b40(char*, char*, char*); }
 char* fn_7101081ec0(char* p0) {
+    char* id_table = nullptr;
     char* r0_8 = (char*)g_unk_7101d47310;
     u64 r1_8 = (u64)*(u64*)((char*)(r0_8) + 0);
     char* r2_19 = p0;
     u64 r3_0 = (u64)(u64)(r1_8) + (u64)(2408);
-    (void)GameManagerIdTable();
-    char* r5_8 = (char*)g_unk_7101d552d0;
+    id_table = (char*)&GameManagerIdTable();
+    char* r5_8 = id_table;
     u32 r6_9 = 0x22e0;
     char* r7_1 = (r5_8) + r6_9;
     char* r8_0 = callee::fn_71010472e0(r3_0, r7_1);
@@ -604,7 +603,6 @@ u32 fn_7101082dc0() {
 }
 
 extern char g_unk_7101d47310[];
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_7100defcec(u64); }
 namespace callee { char* fn_71010c0270(char*, char*, char*, char*, char*, char*, char*, char*, f64, f64, f64, f64, f64, f64, f64, f64); }
 namespace callee { char* fn_71010e389c(char*, char*); }
@@ -612,6 +610,7 @@ namespace callee { char* fn_71010eee94(); }
 namespace callee { char* fn_71010f014c(char*, u8); }
 u32 fn_7101083030(char* p0, char* p1, char* p2, char* p3, char* p4, char* p5, char* p6, char* p7, f64 f0, f64 f1, f64 f2, f64 f3, f64 f4, f64 f5, f64 f6, f64 f7) {
     alignas(4) char stk[0x4];
+    char* id_table = nullptr;
     char* r0_1 = (char*)"b";
     *(u8*)(stk + 0x0) = (u8)(u64)(0);
     char* r2_2 = (stk + 0x0);
@@ -623,8 +622,8 @@ u32 fn_7101083030(char* p0, char* p1, char* p2, char* p3, char* p4, char* p5, ch
         char* r7_0 = callee::fn_7100defcec(r6_0);
         char* m2 = r7_0;
         if ((u64)(u64)(r7_0) != 0) {
-            (void)GameManagerIdTable();
-            char* r10_8 = (char*)g_unk_7101d552d0;
+            id_table = (char*)&GameManagerIdTable();
+            char* r10_8 = id_table;
             u32 r11_9 = 0x1080;
             char* r12_1 = (r10_8) + r11_9;
             char* r13_0 = callee::fn_71010e389c(r7_0, r12_1);
@@ -654,12 +653,12 @@ u32 fn_7101083030(char* p0, char* p1, char* p2, char* p3, char* p4, char* p5, ch
 }
 
 extern char g_unk_7101d47310[];
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_7100defcec(u64); }
 namespace callee { char* fn_71010c0b40(char*, char*, u32); }
 namespace callee { char* fn_71010e389c(char*, char*); }
 namespace callee { char* fn_71010eee94(); }
 char* fn_7101083130(char* p0) {
+    char* id_table = nullptr;
     u64 X0 = (u64)p0;
     u64 X1;
     u64 X2;
@@ -673,9 +672,9 @@ char* fn_7101083130(char* p0) {
     X0 = (u64)((u64)*(u64*)((char*)(((char*)X8)) + 0));
     X0 = (u64)(callee::fn_7100defcec(X0));
     if (!((u64)(u64)(((char*)X0)) != 0)) goto L_71010831a0;
-    (void)GameManagerIdTable();
+    id_table = (char*)&GameManagerIdTable();
 L_7101083168:;
-    X8 = (u64)((char*)g_unk_7101d552d0);
+    X8 = (u64)(id_table);
     X9 = (u64)(0x1080);
     X1 = (u64)((((char*)X8)) + ((u32)X9));
     X0 = (u64)(callee::fn_71010e389c(((char*)X0), ((char*)X1)));

@@ -18,7 +18,6 @@ using base::global::CStrId;
 // src/game_aca57c/fn_7100eae77c.cpp define them.
 struct UnkKeyed118Array_b49;
 struct UnkRecord118Table;
-void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
 void fn_7100eae77c(UnkRecord118Table* self);
 
 

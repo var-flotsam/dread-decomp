@@ -18,6 +18,7 @@
 #include "game/UnkGuiHandle.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkIdPair_b49.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkMapNamedDef_ovb0203.h"
 #include "game/UnkTU1600.h"
@@ -506,20 +507,6 @@ void fn_7100b42148(UnkMapMenuController_ovb0203* self, void* arg) {
 
 // ---- fn_7100b46fec
 // Two ids of the map menu's target (its +0x548 and +0x550).
-struct UnkIdPair_7100a8e07c;
-struct UnkIdPair_b49 {
-    union {
-        CStrId first;
-    };
-    union {
-        CStrId second;
-    };
-    UnkIdPair_b49() { fn_7100a8e07c(reinterpret_cast<UnkIdPair_7100a8e07c*>(this)); }
-    ~UnkIdPair_b49() {
-        second.Reset();
-        first.~CStrId();
-    }
-};
 struct UnkMapTarget_ovb0203 {
     u8 pad_0x0[0x548];
     CStrId first;   // 0x548

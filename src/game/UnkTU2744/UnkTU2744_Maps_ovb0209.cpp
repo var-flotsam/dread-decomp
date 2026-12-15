@@ -346,10 +346,10 @@ UnkRefPtr fn_71011b685c(void* self, const char* const* path, CRntString* name, v
     UnkWeakTarget* target = fn_71011b5f5c(loaded, path, name, arg);
     WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     UnkRefPtr out;
-    out.field_0x0 = nullptr;
+    out.ptr = nullptr;
     if (handle) {
         ++handle->ref_count;
-        out.field_0x0 = handle;
+        out.ptr = handle;
     }
     return out;
 }

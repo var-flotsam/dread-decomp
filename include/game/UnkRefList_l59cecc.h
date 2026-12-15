@@ -10,7 +10,7 @@
 
 // The object a counted weak-handle reference points at, or null.
 static inline UnkWeakTarget* RefTarget(const UnkRefPtr& ref) {
-    auto* handle = static_cast<WeakHandle*>(ref.field_0x0);
+    auto* handle = static_cast<WeakHandle*>(ref.ptr);
     return handle ? handle->target : nullptr;
 }
 
@@ -55,7 +55,7 @@ struct UnkRefList_l59cecc : base::UnkVtableList<UnkRefNode_l59cecc> {
             tail = nullptr;
         }
         // Drop the node's reference.
-        if (UnkRefObject* obj = node->ref.field_0x0) {
+        if (UnkRefObject* obj = node->ref.ptr) {
             if (--obj->ref_count == 0)
                 obj->vf_0x10();
         }

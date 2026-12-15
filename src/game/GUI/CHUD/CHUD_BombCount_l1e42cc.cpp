@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CInventoryComponent.h"
+#include "game/GUI/CHUD.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -117,5 +118,12 @@ bool fn_71011e42cc(UnkHud_42cc* self, const UnkItemChange_42cc* change) {
         self->vtable->SendEvent(self, "OnBombFill", false);
     if (current <= 0)
         self->vtable->SendEvent(self, "OnBombEmpty", false);
+    return false;
+}
+
+// The bomb-change callback: passes a copy of the item-change message to the counter update.
+bool fn_71011e7cbc(UnkHud_42cc* self, const UnkItemChange_42cc* change) {
+    UnkItemChange_42cc copy = *change;
+    fn_71011e42cc(self, &copy);
     return false;
 }

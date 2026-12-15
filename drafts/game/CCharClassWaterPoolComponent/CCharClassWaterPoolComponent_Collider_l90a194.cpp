@@ -37,6 +37,10 @@ struct UnkWaterVertices {
     u32 capacity;
     u8 pad_0x10[0x10];
     base::IAllocator* allocator;  // 0x20
+
+    UnkWaterVertices(const UnkWaterVertices& other) {
+        fn_710011d8b4(reinterpret_cast<UnkPart0*>(this), reinterpret_cast<const UnkPart0*>(&other));
+    }
 };
 
 // A 2D polygon with a lazily updated bounding box (a 0x48-byte pool slot).
@@ -52,10 +56,9 @@ struct UnkWaterPolygon {
     u32 field_0x40;
 
     UnkWaterPolygon(const UnkWaterPolygon& other)
-        : field_0x28(other.field_0x28), closed(other.closed), box_dirty(true), min_x(3.4028235e38f),
-          min_y(3.4028235e38f), max_x(-3.4028235e38f), max_y(-3.4028235e38f), field_0x40(other.field_0x40) {
-        fn_710011d8b4(reinterpret_cast<UnkPart0*>(&vertices), reinterpret_cast<const UnkPart0*>(&other.vertices));
-    }
+        : vertices(other.vertices), field_0x28(other.field_0x28), closed(other.closed), box_dirty(true),
+          min_x(3.4028235e38f), min_y(3.4028235e38f), max_x(-3.4028235e38f), max_y(-3.4028235e38f),
+          field_0x40(other.field_0x40) {}
     ~UnkWaterPolygon() {
         if (vertices.data) {
             vertices.count = 0;
@@ -191,7 +194,11 @@ void fn_710090a194(UnkWaterPoolCmp* self) {
     base::math::CVector2D size = polygon.GetSize();
     base::math::CVector2D center = polygon.GetCenter();
     UnkManager_7100863a8c* manager = Manager();
-    self->collider = CreateCollider(manager, self, base::global::CStrId(self->owner->name));
+    {
+        base::global::CStrId name(self->owner->name);
+        self->collider = reinterpret_cast<UnkWaterPoolCollider*>(
+            fn_71007e44b8(reinterpret_cast<UnkStruct_71007e44b8*>(manager), self, &name, 0));
+    }
     self->collider->vf_0x60(0);
     self->collider->vf_0x30(true);
 

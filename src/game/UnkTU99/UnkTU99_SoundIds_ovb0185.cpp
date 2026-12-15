@@ -21,6 +21,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU58.h"
+#include "game/UnkTU98.h"
 #include "game/UnkTU99.h"
 #include "game/operator_new.h"
 #include "base/snd/SoundHandle.h"
@@ -242,8 +243,6 @@ struct UnkSndKeyUse_b0185 {
     u8 pad_0x0[0x14];
     u32 users;
 };
-
-void fn_71000f3768(UnkSndSound_b0185* sound);
 
 // Takes the id out of the first map, dropping its sound's use of its key (the map at +0x400878).
 void fn_7100101fb0(UnkSndSys_b0185* self, const u32* id) {

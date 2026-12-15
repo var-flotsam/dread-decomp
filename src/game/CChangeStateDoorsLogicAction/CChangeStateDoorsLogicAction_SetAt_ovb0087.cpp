@@ -51,7 +51,7 @@ struct UnkDoorSetElem_ovb0087 {
 };
 static_assert(sizeof(UnkDoorSetElem_ovb0087) == 0x48, "layout");
 
-struct UnkCallbackSetVector;
+struct UnkCallbackSetVector_7101a33fa0;
 
 struct UnkDoorSetVector_ovb0087 {
     UnkDoorSetElem_ovb0087* data;
@@ -67,8 +67,8 @@ struct UnkDoorSetVector_ovb0087 {
             u32 n = capacity;
             if (n <= index && step != 0)
                 n = (index / step + 1) * step;
-            fn_7100a3b8e0(reinterpret_cast<UnkCallbackSetVector*>(this), n);
-            fn_7100a3b8e0(reinterpret_cast<UnkCallbackSetVector*>(this), index + 1);
+            fn_7100a3b8e0(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(this), n);
+            fn_7100a3b8e0(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(this), index + 1);
             for (u32 i = count; i < index + 1; ++i)
             {
                 UnkDoorSetElem_ovb0087* e = &data[i];

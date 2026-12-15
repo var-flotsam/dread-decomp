@@ -3834,7 +3834,7 @@ address,size,name,name_source,subsystem,status
 0x7100f90b14,48,CEnvironmentSoundData::SSound::refl_MoveConstruct,reflection,game,O
 0x7100f90b44,104,CEnvironmentSoundData::SSound::refl_Destroy,reflection,game,O
 0x7100f90bac,164,CEnvironmentSoundData::SSound::refl_CopyAssign,reflection,game,O
-0x7100f90c50,164,CEnvironmentSoundData::SSound::refl_MoveAssign,reflection,game,U
+0x7100f90c50,164,CEnvironmentSoundData::SSound::refl_MoveAssign,reflection,game,O
 0x7100f90cf4,12,CEnvironmentSoundData::refl_Equals,reflection,game,O
 0x7100f90d00,8,CEnvironmentSoundData::refl_Hash,reflection,game,O
 0x7100f90d08,12,CEnvironmentSoundData::refl_TypeOf,reflection,game,O
@@ -4340,7 +4340,7 @@ address,size,name,name_source,subsystem,status
 0x7100fa5c1c,36,fn_7100fa5c1c,unknown,engine/reflection?,O
 0x7100fa5c40,2172,fn_7100fa5c40,unknown,engine/reflection?,U
 0x7100fa64bc,1176,fn_7100fa64bc,unknown,engine/reflection?,U
-0x7100fa6954,380,fn_7100fa6954,unknown,engine/reflection?,U
+0x7100fa6954,380,fn_7100fa6954,unknown,engine/reflection?,O
 0x7100fa6ad0,620,fn_7100fa6ad0,unknown,engine/reflection?,O
 0x7100fa6d3c,364,base::reflection::refl_InitType<CSubareaInfo*>,reflection,engine/reflection,O
 0x7100fa6ea8,96,fn_7100fa6ea8,unknown,engine/reflection?,O
@@ -4918,7 +4918,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbde20,76,fn_7100fbde20,unknown,script/bindings?,O
 0x7100fbde70,96,fn_7100fbde70,unknown,script/bindings?,O
 0x7100fbded0,72,fn_7100fbded0,unknown,engine/reflection?,O
-0x7100fbdf20,176,fn_7100fbdf20,unknown,engine/reflection?,U
+0x7100fbdf20,176,fn_7100fbdf20,unknown,engine/reflection?,O
 0x7100fbdfd0,1448,fn_7100fbdfd0,unknown,unknown,U
 0x7100fbe580,556,fn_7100fbe580,unknown,engine/reflection?,U
 0x7100fbe7b0,1080,fn_7100fbe7b0,unknown,engine/reflection?,U
@@ -5123,7 +5123,7 @@ address,size,name,name_source,subsystem,status
 0x7100fcbde4,352,fn_7100fcbde4,unknown,audio?,O
 0x7100fcbf50,5160,fn_7100fcbf50,unknown,audio?,O
 0x7100fcd380,912,fn_7100fcd380,unknown,game?,O
-0x7100fcd710,224,fn_7100fcd710,unknown,unknown,U
+0x7100fcd710,224,fn_7100fcd710,unknown,unknown,O
 0x7100fcd7f0,836,fn_7100fcd7f0,unknown,unknown,U
 0x7100fcdb34,132,fn_7100fcdb34,unknown,unknown,O
 0x7100fcdbb8,840,fn_7100fcdbb8,unknown,engine/reflection?,U

@@ -9,6 +9,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CDoorShieldLifeComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkGobblerAI_l581de0.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTU1376.h"
@@ -29,28 +30,6 @@ struct UnkGobblerSpawnPoint_l581de0 {
     u8 door_link[0x40];   // 0x3b8
     u8 model_link[0x40];  // 0x3f8
 };
-
-struct UnkGobblerSlot_l581de0 {
-    u8 pad_0x0[0x10];
-    UnkGobblerSpawnPoint_l581de0* object;
-};
-
-struct UnkGobblerOwner_l581de0 {
-    u8 pad_0x0[0x38];
-    base::math::Matrix44 transform;  // 0x38
-    u8 pad_0x78[0x1b0];
-    UnkFlagTarget* model;  // 0x228
-    u8 pad_0x230[0x168];
-    UnkGobblerSlot_l581de0* field_0x398;
-};
-static_assert(__builtin_offsetof(UnkGobblerOwner_l581de0, field_0x398) == 0x398, "layout");
-
-struct UnkGobblerAI_l581de0 {
-    u8 pad_0x0[0x30];
-    UnkGobblerOwner_l581de0* owner;
-};
-
-void fn_7100581f88(UnkGobblerAI_l581de0* self);
 
 static inline UnkGobblerLinkTarget_l581de0* LinkTarget(u8* link) {
     return reinterpret_cast<UnkGobblerLinkTarget_l581de0*>(

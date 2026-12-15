@@ -38,10 +38,10 @@ static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
 static inline UnkRefPtr WeakRefTo(UnkWeakTarget* actor) {
     WeakHandle* handle = GetWeakHandle(actor);
     UnkRefPtr ref;
-    ref.field_0x0 = nullptr;
+    ref.ptr = nullptr;
     if (handle) {
         ++handle->ref_count;
-        ref.field_0x0 = handle;
+        ref.ptr = handle;
     }
     return ref;
 }
@@ -68,7 +68,7 @@ void fn_710059d3ec(void* member, UnkGooplotOwner* owner) {
     if (TargetOf(*current) == actor && list->count != 0) {
         UnkRefNode_l59cecc* first = list->head;
         if (current != reinterpret_cast<WeakHandle**>(&first->ref))
-            CopyWeakRef(current, static_cast<WeakHandle*>(first->ref.field_0x0));
+            CopyWeakRef(current, static_cast<WeakHandle*>(first->ref.ptr));
     } else if (list->count == 0) {
         ResetRef(current);
     }

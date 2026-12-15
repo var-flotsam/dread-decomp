@@ -56,14 +56,14 @@ struct UnkDoorVector_la3bd30 {
 
 void fn_7100a3bd30(UnkDoorVector_la3bd30* self, const UnkDoorEntry_la3bd30* value, u32 index) {
     if (index == self->count) {
-        fn_7100a3ba90(reinterpret_cast<UnkCallbackSetVector*>(self),
-                      reinterpret_cast<const UnkCallbackSetElem*>(value));
+        fn_7100a3ba90(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(self),
+                      reinterpret_cast<const UnkCallbackSetElem_7101a33fa0*>(value));
         return;
     }
     u32 n = self->capacity;
     if (n <= self->count && self->step != 0)
         n = (self->count / self->step + 1) * self->step;
-    fn_7100a3b8e0(reinterpret_cast<UnkCallbackSetVector*>(self), n);
+    fn_7100a3b8e0(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(self), n);
     for (u32 i = self->count - 1; i >= index; --i) {
         UnkDoorEntry_la3bd30* from = &self->data[i];
         UnkDoorEntry_la3bd30* to = from + 1;

@@ -11,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -21,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -497,11 +496,11 @@ void fn_7100a05c9c() {
     return;
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_71001c28f8(u64, u64, u32, char*, u32); }
 namespace callee { char* fn_71001c2bac(u64, u64, u32, char*, u32); }
 char* fn_7100a05ca0(char* p0) {
     alignas(16) char stk[0x10];
+    char* id_table = nullptr;
     u64 r0_8 = (u64)*(u64*)((char*)(p0) + 48);
     u64 r1_8 = (u64)*(u64*)((char*)(r0_8) + 552);
     char* m1 = p0;
@@ -512,8 +511,8 @@ char* fn_7100a05ca0(char* p0) {
             u64 r5_8 = 0x3f8000003f800000;
             *(u64*)((stk + 0x0) + 0) = (u64)(u64)(r5_8);
             *(u64*)((stk + 0x0) + 8) = (u64)(u64)(r5_8);
-            (void)GameManagerIdTable();
-            char* r9_21 = (char*)g_unk_7101d552d0;
+            id_table = (char*)&GameManagerIdTable();
+            char* r9_21 = id_table;
             u64 r10_8 = (u64)*(u64*)((char*)(r9_21) + 6376);
             u64 r11_1 = (u64)*(u64*)((char*)(r10_8) + 48);
             u64 r12_0 = (u64)*(u64*)((char*)(r3_19) + 312);
@@ -522,7 +521,7 @@ char* fn_7100a05ca0(char* p0) {
             u32 r15_4 = 0x1;
             char* r16_0 = callee::fn_71001c2bac(r12_0, r11_1, r14_2, r13_3, r15_4);
             *(u32*)(stk + 0xc) = (u32)(u64)(0);
-            (void)GameManagerIdTable();
+            id_table = (char*)&GameManagerIdTable();
             u64 r19_8 = (u64)*(u64*)((char*)(r9_21) + 6376);
             char* r20_3 = (stk + 0x0);
             u32 r21_2 = (u32)(u64)(0);
@@ -530,7 +529,7 @@ char* fn_7100a05ca0(char* p0) {
             u64 r23_0 = (u64)*(u64*)((char*)(r3_19) + 312);
             u32 r24_4 = 0x1;
             char* r25_0 = callee::fn_71001c28f8(r23_0, r22_1, r21_2, r20_3, r24_4);
-            (void)GameManagerIdTable();
+            id_table = (char*)&GameManagerIdTable();
             u64 r27_8 = (u64)*(u64*)((char*)(r9_21) + 6384);
             char* r28_3 = (stk + 0x0);
             u32 r29_2 = (u32)(u64)(0);
@@ -539,7 +538,7 @@ char* fn_7100a05ca0(char* p0) {
             u32 r32_4 = 0x1;
             char* r33_0 = callee::fn_71001c2bac(r31_0, r30_1, r29_2, r28_3, r32_4);
             *(u32*)(stk + 0xc) = (u32)(u64)(0);
-            (void)GameManagerIdTable();
+            id_table = (char*)&GameManagerIdTable();
             u64 r36_8 = (u64)*(u64*)((char*)(r9_21) + 6384);
             char* r37_3 = (stk + 0x0);
             u32 r38_2 = (u32)(u64)(0);
@@ -586,12 +585,12 @@ char* fn_7100a062cc() {
 }
 
 extern char g_unk_7101d47310[];
-extern char g_unk_7101d552d0[];
 namespace bret { bool fn_710117ae38(u64, u64, u32); }
 namespace callee { char* fn_7100dec788(u64); }
 namespace callee { char* fn_710117ae38(u64, u64, u32); }
 namespace wret { u32 fn_710117ae38(u64, u64, u32); }
 u32 fn_7100a06334(char* p0, u32 p1) {
+    char* id_table = nullptr;
     u64 X0;
     u64 X1 = (u64)p1;
     u64 X2;
@@ -605,9 +604,9 @@ u32 fn_7100a06334(char* p0, u32 p1) {
     if (!((u64)(u64)(((char*)X0)) != 0)) goto L_7100a06394;
     X19 = (u64)((u64)*(u64*)((char*)(((char*)X0)) + 544));
     if (!((u64)(u64)(X19) != 0)) goto L_7100a06394;
-    (void)GameManagerIdTable();
+    id_table = (char*)&GameManagerIdTable();
 L_7100a06374:;
-    X21 = (u64)((char*)g_unk_7101d552d0);
+    X21 = (u64)(id_table);
     X8 = (u64)((u64)*(u64*)((char*)(((char*)X21)) + 8888));
     X1 = (u64)((u64)*(u64*)((char*)(X8) + 48));
     X0 = (u64)(X19);
@@ -618,7 +617,7 @@ L_7100a06394:;
     X0 = (u64)(0x1);
     return ((u32)X0);
 L_7100a063a8:;
-    (void)GameManagerIdTable();
+    id_table = (char*)&GameManagerIdTable();
 L_7100a063b0:;
     X8 = (u64)((u64)*(u64*)((char*)(((char*)X21)) + 8896));
     X0 = (u64)(X19);
@@ -951,16 +950,16 @@ char* fn_7100a07de0() {
 
 extern char g_unk_7101a8b358[];
 extern char g_unk_7101d47108[];
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_71011acd10(char*); }
 char* fn_7100a08480(char* p0) {
+    char* id_table = nullptr;
     char* r0_19 = p0;
     char* r1_0 = callee::fn_71011acd10(p0);
     char* r2_8 = (char*)g_unk_7101a8b358;
     char* r3_8 = (r2_8) + 16;
     *(u64*)((char*)(r0_19) + 0) = (u64)(u64)(r3_8);
-    (void)GameManagerIdTable();
-    char* r6_8 = (char*)g_unk_7101d552d0;
+    id_table = (char*)&GameManagerIdTable();
+    char* r6_8 = id_table;
     u64 r7_8 = (u64)*(u64*)((char*)(r6_8) + 4288);
     *(u64*)((char*)(r0_19) + 88) = (u64)(u64)(r7_8);
     char* r9_9 = (char*)g_unk_7101d47108;

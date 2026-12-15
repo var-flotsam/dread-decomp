@@ -159,7 +159,7 @@ static inline CVector3D Translation(const UnkActor* actor) {
 static inline void BindFilters(UnkPlanNavQuery& query, void* component) {
     UnkBind(&query.field_0x0, component, reinterpret_cast<void (*)()>(&fn_7100708034));
     UnkBind(&query.filter, component, reinterpret_cast<void (*)()>(&fn_71003809ec));
-    UnkBind(&query.field_0x20, component, &fn_7100380a04);
+    UnkBind(&query.field_0x20, component, reinterpret_cast<void (*)()>(&fn_7100380a04));
     UnkBind(&query.field_0x30, component, reinterpret_cast<void (*)()>(&fn_7100380a10));
     UnkBind(&query.verdict, component, &fn_71003809f8);
 }

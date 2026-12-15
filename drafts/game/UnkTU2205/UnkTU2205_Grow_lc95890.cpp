@@ -4,16 +4,20 @@
 
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
-#include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkHead_7100c95890 {
+    u64 a;
+    u64 b;
+    u64 c;
+};
+
 struct UnkEntry_7100c95890 {
-    u32 field_0x0[6];
+    UnkHead_7100c95890 field_0x0;
     base::core::CAsset* res;
     u64 field_0x20;
 
-    UnkEntry_7100c95890(const UnkEntry_7100c95890& o)
-        : field_0x0{o.field_0x0[0], o.field_0x0[1], o.field_0x0[2], o.field_0x0[3], o.field_0x0[4], o.field_0x0[5]}, res(nullptr) {
+    UnkEntry_7100c95890(const UnkEntry_7100c95890& o) : field_0x0(o.field_0x0), res(nullptr) {
         base::core::CAsset* r = o.res;
         if (r) {
             ++r->ref_count;
@@ -36,8 +40,7 @@ void fn_7100c95890(base::global::CRntVector<UnkEntry_7100c95890>* self, u32 n) {
         self->allocator->Allocate((u64)n * sizeof(UnkEntry_7100c95890), 8, self->flags));
     if (UnkEntry_7100c95890* src = self->data) {
         UnkEntry_7100c95890* dst = p;
-        for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
-            {
+        for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkEntry_7100c95890(*src);
             src->~UnkEntry_7100c95890();
         }

@@ -45,7 +45,7 @@ struct UnkWaterLevelVector {
     u32 flags;
     base::IAllocator* allocator;
 
-    void Reserve(u32 n) { fn_710090d00c(reinterpret_cast<UnkCallbackSetVector*>(this), n); }
+    void Reserve(u32 n) { fn_710090d00c(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(this), n); }
 
     // Declared `inline` as CRntVector::GrowAt is: the hint inlines it.
     inline UnkWaterLevelEntry& GrowAt(u64 index) {

@@ -29,7 +29,8 @@ struct UnkChild_3ad8e4 {
     void* field_0x10;
 };
 
-struct UnkHolder {
+// A view of UnkLifeHolder (include/game/UnkLifeHolder.h): its weak handle at +0x48, whose +0x10 is the object.
+struct UnkLifeHolderView_3ad8e4 {
     u8 pad_0x0[0x48];
     UnkChild_3ad8e4* field_0x48;
 };
@@ -38,7 +39,7 @@ struct UnkOwner_71003ad8e4 {
     u8 pad_0x0[0x28];
     UnkActor_3ad8e4* field_0x28;
     u8 pad_0x30[0x188];
-    UnkHolder* field_0x1b8;
+    UnkLifeHolderView_3ad8e4* field_0x1b8;
 };
 
 struct UnkSelf_71003ad8e4 {
@@ -60,7 +61,7 @@ void fn_71003ad8e4(UnkSelf_71003ad8e4* self) {
             cast = reinterpret_cast<char*>(object);
         fn_7100df5cec(manager, cast + 0x98);
     }
-    UnkHolder* holder = self->field_0x30->field_0x1b8;
+    UnkLifeHolderView_3ad8e4* holder =self->field_0x30->field_0x1b8;
     if (!holder)
         return;
     if (!holder->field_0x48 || !holder->field_0x48->field_0x10) {

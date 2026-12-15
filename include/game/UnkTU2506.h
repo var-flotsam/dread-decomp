@@ -3,10 +3,17 @@
 // UnkTU2506: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2506,
 // 0x7100d46804-0x7100d4bbfc). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkGroupArray_ovb0244;
+struct UnkRefCountedU_ovb0244;
+struct UnkHandleGroup_ld4ae50;
+// The array of handle groups, keyed by handle.
+using UnkHandleGroupArray_ld4ae50 = base::global::CRntSmallDictionary<UnkRefCountedU_ovb0244*, UnkHandleGroup_ld4ae50>;
+// Reserves room for capacity groups.
+void fn_7100d4ae50(UnkHandleGroupArray_ld4ae50* self, u32 capacity);
 struct UnkCollisionObject;
 struct UnkManager_7100863a8c;
 struct UnkStruct_71007e44b8;

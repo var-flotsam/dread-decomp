@@ -6,16 +6,16 @@
 // layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CQuetzoaAIComponent.h"
 #include "game/CQuetzoaXAIComponent.h"
+#include "game/UnkQuetzoaAI.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
-void fn_7100649b44(void* self);
 void fn_710063d620(void* member);
 
-struct UnkQuetzoaXAIComponent {
-    void** vtable;
-    u8 pad_0x8[0x14b28 - 8];
+struct UnkQuetzoaXAIComponent : UnkQuetzoaAI_l649b44 {
+    u8 pad_0x14b20[8];
     u8 field_0x14b28[0x60];
     void** field_0x14b88;
     u64 field_0x14b90;

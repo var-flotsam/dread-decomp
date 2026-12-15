@@ -11,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -21,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -579,8 +578,8 @@ u32 fn_7100726580(char* p0, char* p1) {
 
 extern char g_unk_7101d47108[];
 extern char g_unk_7101d471f8[];
-extern char g_unk_7101d552d0[];
 void fn_710072676c(char* p0) {
+    char* id_table = nullptr;
     *(u64*)((char*)(p0) + 0) = (u64)(u64)(0);
     char* r1_20 = (char*)g_unk_7101d47108;
     u64 r2_8 = (u64)*(u64*)((char*)(r1_20) + 0);
@@ -594,8 +593,8 @@ void fn_710072676c(char* p0) {
     }
     u64 r11_8 = (u64)(u64)(m0) + (u64)(16);
     *(u64*)((char*)(r3_19) + 0) = (u64)(u64)(r11_8);
-    (void)GameManagerIdTable();
-    char* r14_9 = (char*)g_unk_7101d552d0;
+    id_table = (char*)&GameManagerIdTable();
+    char* r14_9 = id_table;
     u64 r15_10 = (u64)*(u64*)((char*)(r14_9) + 6560);
     *(u64*)((char*)(r3_19) + 8) = (u64)(u64)(r15_10);
     u64 r17_11 = (u64)*(u64*)((char*)(r1_20) + 0);
@@ -605,7 +604,7 @@ void fn_710072676c(char* p0) {
         u32 r21_11 = (u32)(u64)(r20_11) + (u32)(1);
         *(u32*)((char*)(r15_10) + 8) = (u32)(u64)(r21_11);
     }
-    (void)GameManagerIdTable();
+    id_table = (char*)&GameManagerIdTable();
     u64 r25_8 = (u64)*(u64*)((char*)(r14_9) + 3392);
     *(u64*)((char*)(r3_19) + 16) = (u64)(u64)(r25_8);
     u64 r27_9 = (u64)*(u64*)((char*)(r1_20) + 0);

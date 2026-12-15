@@ -11,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -21,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -804,12 +803,12 @@ char* fn_7101133e98(char* p0) {
     return p0;
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_710113420c(char*, char*); }
 namespace callee { char* fn_7101137928(); }
 char* fn_7101134118(char* p0, char* p1) {
-    (void)GameManagerIdTable();
-    char* r1_8 = (char*)g_unk_7101d552d0;
+    char* id_table = nullptr;
+    id_table = (char*)&GameManagerIdTable();
+    char* r1_8 = id_table;
     u64 r2_9 = (u64)*(u64*)((char*)(r1_8) + 8080);
     u32 r3_10 = (u32)*(u32*)((char*)(r2_9) + 68);
     u32 r4_10 = (u32)(u64)(r3_10) + (u32)(1);
@@ -1172,14 +1171,14 @@ L_7101137910:;
     return;
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_710007cb4c(char*, char*, u8); }
 namespace callee { char* fn_71010c4250(char*, char*); }
 char* fn_7101137928(char* p0, char* p1) {
+    char* id_table = nullptr;
     u8 r0_8 = (u8)*(u8*)((char*)(p1) + 120);
     if ((u32)(u64)((u32)(u64)(r0_8)) == 0) {
-        (void)GameManagerIdTable();
-        char* r3_8 = (char*)g_unk_7101d552d0;
+        id_table = (char*)&GameManagerIdTable();
+        char* r3_8 = id_table;
         u64 r4_9 = (u64)*(u64*)((char*)(r3_8) + 2040);
         u32 r5_10 = (u32)*(u32*)((char*)(r4_9) + 68);
         u32 r6_10 = (u32)(u64)(r5_10) + (u32)(1);

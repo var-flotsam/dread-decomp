@@ -263,7 +263,7 @@ address,size,name,name_source,subsystem,status
 0x7100316aec,2272,CAbilityMultiLockon::CTunableAbilityMultiLockon::refl_AddFields,reflection,game,O
 0x71003173cc,388,CAbilityMultiLockon::CTunableAbilityMultiLockon::refl_InitClass,reflection,game,O
 0x7100317550,696,fn_7100317550,unknown,game?,O
-0x7100317808,1148,fn_7100317808,unknown,game?,U
+0x7100317808,1148,fn_7100317808,unknown,game?,O
 0x7100317c84,1196,fn_7100317c84,unknown,game?,O
 0x7100318130,328,fn_7100318130,unknown,game?,O
 0x7100318278,32,fn_7100318278,unknown,game?,O
@@ -2195,7 +2195,7 @@ address,size,name,name_source,subsystem,status
 0x71003809e4,8,behaviortree::CGoToPointAction::refl_MoveAssign,reflection,ai/behaviortree,O
 0x71003809ec,12,fn_71003809ec,unknown,ai/behaviortree?,O
 0x71003809f8,12,fn_71003809f8,unknown,ai/behaviortree?,O
-0x7100380a04,12,fn_7100380a04,unknown,ai/behaviortree?,U
+0x7100380a04,12,fn_7100380a04,unknown,ai/behaviortree?,O
 0x7100380a10,12,fn_7100380a10,unknown,ai/behaviortree?,O
 0x7100380a1c,4,fn_7100380a1c,unknown,ai/behaviortree?,O
 0x7100380a20,160,fn_7100380a20,unknown,ai/behaviortree?,O
@@ -3786,7 +3786,7 @@ address,size,name,name_source,subsystem,status
 0x71003b02e8,4,fn_71003b02e8,unknown,game/ai?,O
 0x71003b02ec,4,fn_71003b02ec,unknown,game/ai?,O
 0x71003b02f0,16,fn_71003b02f0,unknown,game/ai?,O
-0x71003b0300,1108,fn_71003b0300,unknown,game/ai?,U
+0x71003b0300,1108,fn_71003b0300,unknown,game/ai?,O
 0x71003b0754,724,CBossAIComponent_OnStartCombat,inferred,game/ai?,O
 0x71003b0a28,220,CBossAIComponent_StartDamageFX,inferred,game/ai?,O
 0x71003b0b04,28,CBossAIComponent::refl_GetDynamicClass,reflection,game/ai,O
@@ -3921,7 +3921,7 @@ address,size,name,name_source,subsystem,status
 0x71003b50c4,136,fn_71003b50c4,unknown,game/ai?,O
 0x71003b514c,2248,fn_71003b514c,unknown,game/ai?,U
 0x71003b5a14,776,fn_71003b5a14,unknown,game/ai?,U
-0x71003b5d1c,84,fn_71003b5d1c,unknown,game/ai?,U
+0x71003b5d1c,84,fn_71003b5d1c,unknown,game/ai?,O
 0x71003b5d70,128,fn_71003b5d70,unknown,game/ai?,O
 0x71003b5df0,448,fn_71003b5df0,unknown,game/ai?,m
 0x71003b5fb0,904,fn_71003b5fb0,unknown,game/ai?,U
@@ -4535,7 +4535,7 @@ address,size,name,name_source,subsystem,status
 0x71003d5a14,152,fn_71003d5a14,unknown,game/ai?,m
 0x71003d5aac,464,fn_71003d5aac,unknown,game/ai?,U
 0x71003d5c7c,712,fn_71003d5c7c,unknown,game/ai?,U
-0x71003d5f44,1028,fn_71003d5f44,unknown,game/ai?,U
+0x71003d5f44,1028,fn_71003d5f44,unknown,game/ai?,O
 0x71003d6348,940,fn_71003d6348,unknown,game/ai?,U
 0x71003d66f4,416,fn_71003d66f4,unknown,game/ai?,O
 0x71003d6894,284,CAutsniperShootAttack_UpdateBlockeableWarningTimers,inferred,game/ai?,O
