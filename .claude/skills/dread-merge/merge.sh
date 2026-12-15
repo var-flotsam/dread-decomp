@@ -63,19 +63,34 @@ poll=${MERGE_POLL_SEC:-60}
 start=$(date +%s)
 unknown_since=""
 last=""
+failing=""
+
+# A poll step failed: say why the first time it fails (and when the reason changes), so a stuck run is visible.
+step_failed() {
+  last="$1"
+  msg="$1: $(tr '\n' ' ' < "$tmp/err" | cut -c1-300)"
+  if [ "$msg" != "$failing" ]; then echo "$(date +%H:%M) #$n $msg" >&2; fi
+  failing=$msg
+}
 
 while :; do
   now=$(date +%s)
   if [ $(( now - start )) -ge "$max_wait" ]; then
     echo "NOT MERGED: still waiting after ${MERGE_MAX_WAIT_MIN:-360} minutes (last: $last)"; exit 1
   fi
-  if ! json=$(gh pr view "$n" -R "$REPO" --json "$fields"); then
-    last="gh pr view failed"; sleep "$poll"; continue
+  if ! json=$(gh pr view "$n" -R "$REPO" --json "$fields" 2>"$tmp/err"); then
+    step_failed "gh pr view failed"; sleep "$poll"; continue
   fi
-  # The changed files, read before the decision, so what is printed is what was decided on.
-  if ! files=$(gh pr diff "$n" -R "$REPO" --name-only); then
-    last="gh pr diff failed"; sleep "$poll"; continue
+  # The changed files, read before the decision, so what is printed is what was decided on. The paginated files
+  # API, not the pull request diff: the diff answers HTTP 406 above 300 files. The API stops at 3000 files, so a list that
+  # long may be cut short and is refused.
+  if ! files=$(gh api --paginate "repos/$REPO/pulls/$n/files" -q '.[].filename' 2>"$tmp/err"); then
+    step_failed "gh api pulls/$n/files failed"; sleep "$poll"; continue
   fi
+  if [ "$(printf '%s\n' "$files" | grep -c .)" -ge 3000 ]; then
+    echo "NOT MERGED: the pull request lists 3000 files or more, where the files API stops; split it"; exit 1
+  fi
+  failing=""
   line=$(printf '%s' "$json" | decide ${flag[@]+"${flag[@]}"}) || { echo "merge.sh: merge_ready.py failed" >&2; exit 2; }
   verdict=${line%% *}
   rest=${line#* }

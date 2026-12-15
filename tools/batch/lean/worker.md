@@ -46,7 +46,8 @@ form, or stop and report. The full list is in `.claude/skills/dread-worker-setup
    last one prints `BUDGET SPENT` and grades nothing more. So make each attempt a considered one: read the
    whole diff and fix everything it shows before you run again, not one line per run. A build failure is not
    an attempt (a few are free), and neither is a run try.py reports as `RUN CRASHED` (the tool failed: rerun
-   the same command). Ending a job is try.py's call, never yours: keep going while it grades, even on
+   the same command); a `RETRIED` line means try.py ran the build again itself after a file vanished under
+   it, and only the second run counts. Ending a job is try.py's call, never yours: keep going while it grades, even on
    a low score, since one extra or missing instruction near the top shifts everything after it and can make a
    near-match score under 50%. When the budget is spent, go to step 5 with what you have: no other way of
    grading, and no further edits. A run may also end a job sooner: try.py prints `EARLY STOP` when the best
