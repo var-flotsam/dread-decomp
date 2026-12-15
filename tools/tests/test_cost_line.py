@@ -119,12 +119,10 @@ class Sessions(unittest.TestCase):
             usage.find_sessions([], self.root, self.projects, env, self.root)
         self.assertIn("--list", str(e.exception.code))
         with contextlib.redirect_stderr(io.StringIO()) as err:
-            line = usage.session_cost_line([], None, "origin/main", self.root, self.projects, env, self.root,
-                                           ledger=self.root / "ledger.json")
+            line = usage.session_cost_line([], None, "origin/main", self.root, self.projects, env, self.root)
         self.assertTrue(line.startswith("Cost: not known (this shell's session is another's"), line)
         self.assertIn("--list", err.getvalue())
         self.assertIsNone(shared.read("## Cost\n\n" + line))
-        self.assertFalse((self.root / "ledger.json").exists())
         # the session itself, in its own folder, is priced
         here = self.root.parent / "x"
         self.assertEqual(usage.find_sessions([], here, self.projects, env, here), [parent / "p1.jsonl"])
@@ -177,8 +175,7 @@ class Sessions(unittest.TestCase):
 
     def test_the_line_of_a_session_in_a_folder_with_no_base(self):
         write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
-        line = usage.session_cost_line([], "tools", "origin/main", self.root, self.projects, {},
-                                       ledger=self.root / "ledger.json", start=START)
+        line = usage.session_cost_line([], "tools", "origin/main", self.root, self.projects, {}, start=START)
         self.assertTrue(line.startswith("Cost: $"), line)
         self.assertIn("(kind: tools; opus-5-5 $", line)
         self.assertIn("Bought: not known", line)
@@ -186,24 +183,8 @@ class Sessions(unittest.TestCase):
     def test_no_not_known_line_names_a_path(self):
         """A "not known" line goes into a public pull request body: a short fixed reason, the details on stderr."""
         s1 = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
-        bad = self.root / "bad" / "ledger.json"
-        bad.parent.mkdir()
-        bad.write_text("{not json", encoding="utf-8")
         write_transcript(self.projects / "pf" / "p1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)],
                          cwd=str(self.root.parent / "elsewhere"))
-
-        held = f"lock held by a run in {self.root}"
-
-        class Busy:
-            def __init__(self, *a, **k):
-                pass
-
-            def __enter__(self):
-                raise usage.runlock.Busy(held)
-
-            def __exit__(self, *a):
-                return False
-        ledger = self.root / "ledger.json"
         line = lambda *a, **k: usage.session_cost_line(*a, **k)   # noqa: E731
         lines = {}
         with contextlib.redirect_stderr(io.StringIO()) as err:
@@ -211,203 +192,55 @@ class Sessions(unittest.TestCase):
             lines["missing id"] = line(["no-such-session"], root=self.root, projects=self.projects, env={})
             lines["parent"] = line([], root=self.root, projects=self.projects, env={"CLAUDE_CODE_SESSION_ID": "p1"},
                                    here=self.root)
-            lines["unreadable"] = line([str(s1)], root=self.root, projects=self.projects, env={}, ledger=bad,
-                                       start=START)
-            lines["no start"] = line([str(s1)], root=self.root, projects=self.projects, env={}, ledger=ledger,
-                                     start=None)
-            with mock.patch.object(usage.runlock, "RunLock", Busy):
-                lines["busy"] = line([str(s1)], root=self.root, projects=self.projects, env={}, ledger=ledger,
-                                     start=START)
+            lines["no start"] = line([str(s1)], root=self.root, projects=self.projects, env={}, start=None)
         self.assertIn(str(self.projects), err.getvalue())   # the details are on stderr
         for why, text in lines.items():
             self.assertTrue(text.startswith("Cost: not known ("), (why, text))
             self.assertIsNone(re.search(r"[\\/~]|users|home|projects|\.jsonl", text.lower()), (why, text))
         self.assertIn("(no branch start)", lines["no start"])
-        self.assertIn("(ledger busy)", lines["busy"])
-        self.assertIn("(ledger unreadable)", lines["unreadable"])
 
 
-class Ledger(unittest.TestCase):
-    """Each request is priced in one line only, so the merged lines add up to the true cost."""
+class Pricing(unittest.TestCase):
+    """usage.py session prices on demand from the branch's start and records nothing (the ledger went with the
+    per-PR cost line, 2026-12-15, the audit's A101)."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name)
-        self.ledger = self.dir / "build" / "cost_line" / "ledger.json"
         self.folder = self.dir / "projects" / "f"
 
-    def line(self, paths, owner, kind="matching"):
-        """The figures and the body of a pull request with this line, as usage.py session would price it for
-        `owner` (the made-up folder is no git repository: the branch's start is START)."""
-        p = usage.priced_line(paths, root=self.dir, ledger=self.ledger, owner=owner, start=START)
-        return p, f"## What this changes\n\nx\n\n## Cost\n\n{usage.cost_line(p, None, kind)}\n\n## Checklist\n"
-
-    def weekly_sum(self, bodies):
-        pulls = [{"number": n, "merged": "2027-01-05", "body": b} for n, b in enumerate(bodies)]
-        return daily.weekly(pulls, ["2027-01-04"], say=lambda m: None)["2027-01-04"]["usd"]
-
-    def test_two_pull_requests_of_one_session_count_each_request_once(self):
+    def test_a_line_priced_twice_is_the_same_and_writes_nothing(self):
         s = self.folder / "s1.jsonl"
-        sub = self.folder / "s1" / "subagents" / "agent-a.jsonl"
-        first = [("m1", "claude-opus-5-5", OPUS, 2), ("m2", "claude-opus-5-5", OPUS, 1)]
-        write_transcript(s, first)
-        write_transcript(sub, [("w1", "claude-sonnet-5-5", SONNET, 1, T0 + 1)])
-        a, body_a = self.line([s], "claude/pr-a")
-        self.assertEqual(a["requests"], 3)
-        again, _ = self.line([s], "claude/pr-a")   # run again on the same branch: the same line
-        self.assertAlmostEqual(again["usd"], a["usd"])
-        # the session goes on: a second pull request
-        write_transcript(s, first + [("m3", "claude-opus-5-5", OPUS, 1), ("m4", "claude-sonnet-5-5", SONNET, 1)])
-        write_transcript(sub, [("w1", "claude-sonnet-5-5", SONNET, 1, T0 + 1),
-                               ("w2", "claude-sonnet-5-5", SONNET, 1, T0 + 5)])
-        b, body_b = self.line([s], "claude/pr-b")
-        self.assertEqual(b["requests"], 3)
-        self.assertEqual(b["left_out"], {"another line": 3})
-        self.assertIsNotNone(b["since"])
-        self.assertIn(" since ", usage.cost_line(b, None))
-        true = 3 * price("claude-opus-5-5", OPUS) + 3 * price("claude-sonnet-5-5", SONNET)
-        self.assertAlmostEqual(a["usd"] + b["usd"], true)
-        self.assertAlmostEqual(self.weekly_sum([body_a, body_b]), true, delta=0.02)
-        b2, _ = self.line([s], "claude/pr-b")
-        self.assertAlmostEqual(b2["usd"], b["usd"])
-
-    def test_a_coordinator_leaves_out_what_its_worker_priced(self):
-        coord = self.folder / "c1.jsonl"
-        worker = self.folder / "c1" / "subagents" / "agent-w.jsonl"
-        write_transcript(coord, [("c1", "claude-opus-5-5", OPUS, 1)])
-        write_transcript(worker, [("w1", "claude-sonnet-5-5", SONNET, 1), ("w2", "claude-sonnet-5-5", SONNET, 1)])
-        w, body_w = self.line([worker], "claude/worker-pr")
-        self.assertEqual((w["requests"], w["since"]), (2, None))
-        # the worker reports after its line; the coordinator goes on
-        write_transcript(worker, [("w1", "claude-sonnet-5-5", SONNET, 1), ("w2", "claude-sonnet-5-5", SONNET, 1),
-                                  ("w3", "claude-sonnet-5-5", SONNET, 1)])
-        write_transcript(coord, [("c1", "claude-opus-5-5", OPUS, 1), ("c2", "claude-opus-5-5", OPUS, 1)])
-        c, body_c = self.line([coord], "claude/coordinator-pr")
-        self.assertEqual(c["requests"], 3)   # c1, c2 and the worker's w3
-        true = 2 * price("claude-opus-5-5", OPUS) + 3 * price("claude-sonnet-5-5", SONNET)
-        self.assertAlmostEqual(w["usd"] + c["usd"], true)
-        self.assertAlmostEqual(self.weekly_sum([body_w, body_c]), true, delta=0.02)
-        led = json.loads(self.ledger.read_text(encoding="utf-8"))["owners"]
-        self.assertEqual(led["claude/worker-pr"]["keys"], ["w1", "w2"])
-        self.assertEqual(sorted(led["claude/coordinator-pr"]["transcripts"]), sorted([str(usage.canonical(coord)),
-                                                                                str(usage.canonical(worker))]))
-
-    def test_a_fix_worker_s_line_is_the_branch_s_total(self):
-        first = self.folder / "c1" / "subagents" / "agent-1.jsonl"
-        fix = self.folder / "c1" / "subagents" / "agent-2.jsonl"
-        write_transcript(first, [("w1", "claude-opus-5-5", OPUS, 1), ("w2", "claude-sonnet-5-5", SONNET, 1)])
-        one, _ = self.line([first], "claude/pr")
-        write_transcript(fix, [("f1", "claude-opus-5-5", OPUS, 1), ("f2", "claude-opus-5-5", OPUS, 1)])
-        two, body = self.line([fix], "claude/pr")
-        true = 3 * price("claude-opus-5-5", OPUS) + price("claude-sonnet-5-5", SONNET)
-        self.assertAlmostEqual(two["usd"], true)
-        self.assertEqual((two["requests"], two["files"]), (4, 2))
-        self.assertAlmostEqual(self.weekly_sum([body]), true, delta=0.01)
-        # the first worker's transcript is gone: its stored dollars still count
-        first.unlink()
-        three, _ = self.line([fix], "claude/pr")
-        self.assertAlmostEqual(three["usd"], true)
-        self.assertEqual((three["requests"], three["files"], three["stored"]), (4, 2, [str(usage.canonical(first))]))
-        # another branch's line still leaves all of them out
-        write_transcript(fix, [("f1", "claude-opus-5-5", OPUS, 1), ("f2", "claude-opus-5-5", OPUS, 1),
-                               ("f3", "claude-sonnet-5-5", SONNET, 1)])
-        other, _ = self.line([fix], "claude/other")
-        self.assertAlmostEqual(other["usd"], price("claude-sonnet-5-5", SONNET))
-
-    def test_a_transcript_typed_two_ways_is_one_transcript(self):
-        worker = write_transcript(self.folder / "c1" / "subagents" / "agent-1.jsonl",
-                                  [("w1", "claude-sonnet-5-5", SONNET, 1)])
-        elsewhere = self.dir / "elsewhere"
-        elsewhere.mkdir()
-        here = os.getcwd()
-        self.addCleanup(os.chdir, here)
-        os.chdir(worker.parent)
-        by_relative, _ = self.line([Path(worker.name)], "claude/pr")
-        os.chdir(elsewhere)
-        by_absolute, _ = self.line([worker], "claude/pr")
-        typed_again, _ = self.line([Path("..") / "projects" / "f" / "c1" / "subagents" / worker.name], "claude/pr")
-        self.assertAlmostEqual(by_relative["usd"], price("claude-sonnet-5-5", SONNET))
-        self.assertAlmostEqual(by_absolute["usd"], by_relative["usd"])
-        self.assertAlmostEqual(typed_again["usd"], by_relative["usd"])
-        self.assertEqual(list(json.loads(self.ledger.read_text(encoding="utf-8"))["owners"]["claude/pr"]
-                              ["transcripts"]), [str(usage.canonical(worker))])
-
-    def test_a_relative_key_of_an_older_ledger_is_made_absolute_where_it_resolves(self):
-        worker = write_transcript(self.folder / "c1" / "subagents" / "agent-1.jsonl",
-                                  [("w1", "claude-sonnet-5-5", SONNET, 1)])
-        fig = {"models": {"sonnet-5-5": price("claude-sonnet-5-5", SONNET)}, "requests": 1, "unpriced": []}
-        gone = {"models": {"opus-5-5": 1.0}, "requests": 1, "unpriced": []}
-        self.ledger.parent.mkdir(parents=True)
-        self.ledger.write_text(json.dumps({"owners": {"claude/pr": {
-            "keys": ["w1", "g1"], "transcripts": {worker.name: fig, "gone/agent-9.jsonl": gone}}}}),
-            encoding="utf-8")
-        here = os.getcwd()
-        self.addCleanup(os.chdir, here)
-        os.chdir(worker.parent)
-        got = usage.read_ledger(self.ledger)["owners"]["claude/pr"]["transcripts"]
-        self.assertEqual(set(got), {str(usage.canonical(worker)), "gone/agent-9.jsonl"})
-        os.chdir(self.dir)
-        p = usage.priced_line([worker], root=self.dir, ledger=self.ledger, owner="claude/pr", start=START,
-                              write=False)
-        # from another folder the relative key does not resolve, but it ends the path of a transcript being priced:
-        # the worker counts once, by its file; the key that names no such transcript, by its stored dollars
-        self.assertAlmostEqual(p["usd"], price("claude-sonnet-5-5", SONNET) + 1.0)
-        self.assertEqual(p["stored"], ["gone/agent-9.jsonl"])
-        os.chdir(worker.parent)
-        p = usage.priced_line([worker], root=self.dir, ledger=self.ledger, owner="claude/pr", start=START,
-                              write=False)
-        self.assertAlmostEqual(p["usd"], price("claude-sonnet-5-5", SONNET) + 1.0)
-
-    def test_an_unreadable_ledger_is_left_alone_and_nothing_is_priced(self):
-        s = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
-        self.ledger.parent.mkdir(parents=True)
-        for text in ("{\"owners\": {", "[]", "{\"owners\": []}", "{\"owners\": {\"b\": {\"keys\": 3}}}"):
-            self.ledger.write_text(text, encoding="utf-8")
-            with self.assertRaises(usage.NotKnown) as e:
-                usage.priced_line([s], root=self.dir, ledger=self.ledger, owner="claude/x", start=START)
-            self.assertEqual(e.exception.short, "ledger unreadable")
-            self.assertIn("left as it is", str(e.exception))
-            self.assertEqual(self.ledger.read_text(encoding="utf-8"), text)
-            with contextlib.redirect_stderr(io.StringIO()) as err:
-                line = usage.session_cost_line([str(s)], root=self.dir, env={}, ledger=self.ledger, start=START)
-            self.assertTrue(line.startswith("Cost: not known (ledger unreadable)"), line)
-            self.assertIn("unreadable", err.getvalue())
-            self.assertEqual(self.ledger.read_text(encoding="utf-8"), text)
-
-    def test_a_ledger_of_the_first_version_is_read(self):
-        s = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
-        self.ledger.parent.mkdir(parents=True)
-        self.ledger.write_text(json.dumps({"owners": {"claude/x": {"keys": ["m1"], "transcripts": [str(s)]}}}),
-                               encoding="utf-8")
-        p = usage.priced_line([s], root=self.dir, ledger=self.ledger, owner="claude/x", start=START)
-        self.assertAlmostEqual(p["usd"], price("claude-opus-5-5", OPUS))
+        write_transcript(s, [("m1", "claude-opus-5-5", OPUS, 2), ("m2", "claude-opus-5-5", OPUS, 1)])
+        write_transcript(self.folder / "s1" / "subagents" / "agent-a.jsonl",
+                         [("w1", "claude-sonnet-5-5", SONNET, 1, T0 + 1)])
+        before = sorted(self.dir.rglob("*"))
+        a = usage.priced_line([s], root=self.dir, start=START)
+        b = usage.priced_line([s], root=self.dir, start=START)
+        self.assertEqual((a["requests"], a["files"]), (3, 2))
+        self.assertAlmostEqual(a["usd"], b["usd"])
+        self.assertAlmostEqual(a["usd"], 2 * price("claude-opus-5-5", OPUS) + price("claude-sonnet-5-5", SONNET))
+        self.assertEqual(sorted(self.dir.rglob("*")), before)
+        self.assertFalse(hasattr(usage, "ledger_path"))
 
     def test_a_first_line_starts_at_the_branch_and_since_overrides(self):
         s = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1, T0 + 10),
                                                          ("m2", "claude-opus-5-5", OPUS, 1, T0 + 20)])
-        p = usage.price_session([s], {}, "claude/x", None, (T0 + 15, "branch created"))
+        p = usage.price_session([s], None, (T0 + 15, "branch created"))
         self.assertEqual((p["requests"], p["left_out"]), (1, {"before": 1}))
         self.assertNotIn("first commit", usage.cost_line(p, None))
-        p = usage.price_session([s], {}, "claude/x", None, (T0 + 15, "first commit"))
+        p = usage.price_session([s], None, (T0 + 15, "first commit"))
         self.assertIn(" since first commit (", usage.cost_line(p, None))
-        p = usage.price_session([s], {}, "claude/x", T0 + 5, (T0 + 15, "branch created"))
+        p = usage.price_session([s], T0 + 5, (T0 + 15, "branch created"))
         self.assertEqual(p["requests"], 2)
         with self.assertRaises(usage.NotKnown) as e:   # no start known: refused, not the whole session
-            usage.price_session([s], {}, "claude/x", None, None)
+            usage.price_session([s], None, None)
         self.assertEqual(e.exception.short, "no branch start")
         # a subagent's transcript named alone needs no branch start
         sub = write_transcript(self.folder / "s1" / "subagents" / "agent-a.jsonl",
                                [("w1", "claude-opus-5-5", OPUS, 1, T0 + 10)])
-        self.assertEqual(usage.price_session([sub], {}, "claude/x", None, None)["requests"], 1)
-
-    def test_no_record_makes_no_folder_and_takes_no_lock(self):
-        s = write_transcript(self.folder / "s1.jsonl", [("m1", "claude-opus-5-5", OPUS, 1)])
-        with mock.patch.object(usage.runlock, "RunLock", side_effect=AssertionError("lock taken")):
-            p = usage.priced_line([s], root=self.dir, ledger=self.ledger, owner="claude/x", write=False,
-                                  start=START)
-        self.assertEqual(p["requests"], 1)
-        self.assertFalse(self.ledger.parent.exists())
+        self.assertEqual(usage.price_session([sub], None, None)["requests"], 1)
 
     def test_the_branch_starts_at_its_reflog_entry_else_its_first_commit(self):
         root = self.dir / "repo"
@@ -430,21 +263,6 @@ class Ledger(unittest.TestCase):
                        cwd=root, check=True, capture_output=True, env=later)
         t, how = usage.branch_start(root, "main")
         self.assertEqual((how, t), ("first commit", dt.datetime(2002, 2, 2, tzinfo=dt.timezone.utc).timestamp()))
-
-    def test_the_owner_is_the_upstream_other_than_the_base_else_the_branch(self):
-        root = self.dir / "repo"
-        root.mkdir()
-        for args in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"), ("config", "user.name", "t"),
-                     ("remote", "add", "origin", "https://example.invalid/none.git"),
-                     ("commit", "-q", "--allow-empty", "-m", "base"), ("update-ref", "refs/remotes/origin/main",
-                                                                        "HEAD"),
-                     ("update-ref", "refs/remotes/origin/claude/pr", "HEAD"),
-                     ("checkout", "-q", "-b", "claude/local", "--track", "origin/main")):
-            git(root, *args)
-        self.assertEqual(usage.owner_of(root, "origin/main"), "claude/local")
-        git(root, "branch", "-q", "--set-upstream-to", "origin/claude/pr")
-        self.assertEqual(usage.owner_of(root, "origin/main"), "claude/pr")
-        self.assertIsNotNone(usage.branch_start(root, "origin/main"))
 
 
 def git(root, *args):
