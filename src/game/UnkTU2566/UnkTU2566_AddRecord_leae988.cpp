@@ -3,18 +3,18 @@
 // placeholders.
 #include <new>
 
-#include "../../../src/game_aca57c/UnkBufferString.h"
+#include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkTU2566.h"
 #include "types.h"
 
 using base::global::CRntString;
 
 // As src/game/CMinimapManager/CTunableMinimapManager_Reserve118_b49.cpp defines it.
 struct UnkKeyed118Array_b49;
-void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
 
 // A string moved by its move constructor (fn_710007eab4).
 struct UnkMovedString_leae988 {
@@ -85,14 +85,19 @@ struct UnkRecordArray_leae988 {
     u32 count;
     u32 capacity;
     u32 step;
+
+    // Appends `record` (moved) under `key`; returns the new last record.
+    UnkRecord118_leae988* AddMove(const u32* key, UnkRecord118_leae988* record) {
+        if (count == capacity)
+            fn_7100eae334(reinterpret_cast<UnkKeyed118Array_b49*>(this), step + count);
+        u32* slot = &keys[count];
+        *slot = *key;
+        new (&values[count]) UnkRecord118_leae988(static_cast<UnkRecord118_leae988&&>(*record));
+        u32 n = ++count;
+        return n != 0 ? &values[n] - 1 : values;
+    }
 };
 
 UnkRecord118_leae988* fn_7100eae988(UnkRecordArray_leae988* self, const u32* key, UnkRecord118_leae988* record) {
-    if (self->count == self->capacity)
-        fn_7100eae334(reinterpret_cast<UnkKeyed118Array_b49*>(self), self->step + self->count);
-    self->keys[self->count] = *key;
-    new (&self->values[self->count]) UnkRecord118_leae988(static_cast<UnkRecord118_leae988&&>(*record));
-    u32 n = ++self->count;
-    UnkRecord118_leae988* end = &self->values[n];
-    return n ? end - 1 : end;
+    return self->AddMove(key, record);
 }

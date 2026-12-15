@@ -1,7 +1,7 @@
 // CGooplotAIComponent (tools/tu_map.py unit 851): fades the owner's model, setting the first colour
 // component of each of its meshes from the remaining count at +0x147f8 against the tunable's
-// (+0x2c), then reapplies the colour of the "gooplottail" part's first mesh. Names and layouts are
-// placeholders.
+// (+0x2c), then reapplies the colour of the "gooplottail" part's first mesh. Names and layouts
+// are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CCharClassGooplotAIComponent.h"
@@ -81,10 +81,9 @@ void fn_7100599ec4(UnkGooplotAI_l599ec4* self) {
     const UnkGooplotTunable_l599ec4& tunable = reinterpret_cast<UnkGooplotTunable_l599ec4&>(g_unk_71726e72b8);
     f32 alpha = 1.0f - (f32)(self->field_0x147f8 - 1) / (f32)tunable.field_0x2c;
     for (u32 i = 0; i < count; ++i) {
-        UnkGooplotMesh_l599ec4* mesh = model->data->meshes->meshes[i];
-        base::math::UnkVector4D color(mesh->color);
+        base::math::UnkVector4D color(model->data->meshes->meshes[i]->color);
         color.x = alpha;
-        mesh->SetColor(color);
+        model->data->meshes->meshes[i]->SetColor(color);
     }
 
     UnkObject* parts = self->owner->parts;
@@ -92,9 +91,13 @@ void fn_7100599ec4(UnkGooplotAI_l599ec4* self) {
         return;
     UnkGooplotPart_l599ec4* part = reinterpret_cast<UnkGooplotPart_l599ec4*>(
         fn_7101152b90(reinterpret_cast<UnkWorld*>(parts), StringCrc64("gooplottail", 11)));
-    if (part)
-        part = fn_710114e680(parts, part->kind) ? part : nullptr;
-    UnkGooplotMesh_l599ec4* mesh = part->data->meshes->meshes[0];
-    base::math::UnkVector4D color(mesh->color);
-    mesh->SetColor(color);
+    UnkGooplotPart_l599ec4* found = nullptr;
+    if (part) {
+        bool shown = fn_710114e680(parts, part->kind);
+        found = shown ? part : nullptr;
+    }
+    part = found;
+    UnkGooplotMeshList_l599ec4* list = part->data->meshes;
+    base::math::UnkVector4D color(list->meshes[0]->color);
+    list->meshes[0]->SetColor(color);
 }

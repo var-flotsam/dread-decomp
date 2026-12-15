@@ -40,10 +40,30 @@ struct UnkNozzleCallbackList_l8a2864 {
     u32 flags;
     base::IAllocator* allocator;
     u32 count;
+    u8 pad_0x34[4];
     u64 data;
+    u8 pad_0x40[8];
     u16 field_0x48;
     u32 field_0x4c;
+
+    void InitBase() {
+        vtable = g_unk_7101a20998 + 2;
+        field_0x8 = 0;
+        field_0x10 = 0;
+        capacity = 10;
+        field_0x1c = true;
+        flags = 15;
+        allocator = GetDefaultAllocator();
+    }
+    void InitDerived() {
+        vtable = g_unk_7101a33fa0 + 2;
+        count = 0;
+        data = 0;
+        field_0x48 = 0;
+        field_0x4c = 0;
+    }
 };
+static_assert(__builtin_offsetof(UnkNozzleCallbackList_l8a2864, field_0x48) == 0x48, "layout");
 
 struct UnkWaterNozzleComponent_l8a2864 {
     void** vtable;
@@ -90,23 +110,11 @@ void fn_71008a2864(UnkWaterNozzleComponent_l8a2864* self) {
     self->field_0xe8 = 0;
     InitHolder(&self->holders[0], 1);
     InitHolder(&self->holders[1], 2);
-    InitHolder(&self->holders[3], 3);
     InitHolder(&self->holders[2], 4);
+    InitHolder(&self->holders[3], 3);
 
+    self->list.InitBase();
+    self->list.InitDerived();
 
-    self->list.vtable = g_unk_7101a20998 + 2;
-    self->list.field_0x8 = 0;
-    self->list.field_0x10 = 0;
-    self->list.capacity = 10;
-    self->list.field_0x1c = true;
-    self->list.flags = 15;
-    self->list.allocator = GetDefaultAllocator();
-    self->list.vtable = g_unk_7101a33fa0 + 2;
-    self->list.count = 0;
-    self->list.data = 0;
-    self->list.field_0x48 = 0;
-    self->list.field_0x4c = 0;
-
-    void (*fn)(void*) = reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void***>(self))[3];
-    fn(self);
+    reinterpret_cast<void (*)(void*)>(self->vtable[3])(self);
 }

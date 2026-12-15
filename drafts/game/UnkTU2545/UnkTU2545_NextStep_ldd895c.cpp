@@ -7,6 +7,10 @@
 struct UnkPanel_b0277;
 void fn_7100dd60fc(UnkPanel_b0277* self);
 
+__attribute__((visibility("hidden"))) extern const f32 g_unk_710164bcb8[5];
+__attribute__((visibility("hidden"))) extern const f32 g_unk_710164bccc[5];
+__attribute__((visibility("hidden"))) extern const s32 g_unk_710164bce0[5];
+
 struct UnkFlowState_ldd895c {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -72,39 +76,24 @@ static_assert(__builtin_offsetof(UnkFlow_ldd895c, time) == 0xb0, "layout");
 static_assert(__builtin_offsetof(UnkFlow_ldd895c, skip) == 0x269, "layout");
 static_assert(__builtin_offsetof(UnkFlowMachine_ldd895c, pending) == 0xa4, "layout");
 
-// The state that follows each one and how long to stay in it first; a near-zero speed (field_0xb8)
-// skips the first two waits.
-struct UnkStep_ldd895c {
-    s32 next;
-    f32 wait;
-};
-
-static inline UnkStep_ldd895c NextStep(s32 id, bool quick) {
-    if (quick) {
-        switch (id) {
-        case 2: return {3, 0.0f};
-        case 3: return {4, 0.0f};
-        case 4: return {5, 0.5f};
-        case 5: return {6, 0.5f};
-        case 6: return {1, 0.5f};
-        }
-    } else {
-        switch (id) {
-        case 2: return {3, 1.0f};
-        case 3: return {4, 0.5f};
-        case 4: return {5, 0.5f};
-        case 5: return {6, 0.5f};
-        case 6: return {1, 0.5f};
-        }
-    }
-    return {8, 0.0f};
-}
-
 void fn_7100dd895c(UnkFlow_ldd895c* self, f32 dt) {
     self->time += dt;
-    bool quick = self->field_0xb8 < 0.001f;
-    UnkStep_ldd895c step = NextStep(self->previous ? self->previous->id : UnkFlow_ldd895c::kNoState, quick);
+    f32 speed = self->field_0xb8;
+    s32 index = self->previous ? self->previous->id - 2 : 7;
+    f32 wait = 0.0f;
+    s32 next = 8;
+    if (speed < 0.001f) {
+        if ((u32)index < 5) {
+            wait = g_unk_710164bcb8[index];
+            next = g_unk_710164bce0[index];
+        }
+    } else {
+        if ((u32)index < 5) {
+            wait = g_unk_710164bccc[index];
+            next = g_unk_710164bce0[index];
+        }
+    }
     fn_7100dd60fc(reinterpret_cast<UnkPanel_b0277*>(self));
-    if (self->time >= step.wait || self->skip)
-        self->RequestState(step.next);
+    if (self->time >= wait || self->skip)
+        self->RequestState(next);
 }

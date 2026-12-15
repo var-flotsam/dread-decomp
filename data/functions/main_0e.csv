@@ -1766,7 +1766,7 @@ address,size,name,name_source,subsystem,status
 0x7100e5edec,20,fn_7100e5edec,unknown,engine/reflection?,O
 0x7100e5ee00,108,fn_7100e5ee00,unknown,engine/reflection?,O
 0x7100e5ee6c,204,fn_7100e5ee6c,unknown,engine/reflection?,O
-0x7100e5ef38,400,fn_7100e5ef38,unknown,engine/reflection?,U
+0x7100e5ef38,400,fn_7100e5ef38,unknown,engine/reflection?,O
 0x7100e5f0c8,12,fn_7100e5f0c8,unknown,engine/reflection?,O
 0x7100e5f0d4,8,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SMagnetSurfaceData>>::Hash",reflection,engine/reflection,O
 0x7100e5f0dc,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SMagnetSurfaceData>>::TypeOf",reflection,engine/reflection,O
@@ -2991,7 +2991,7 @@ address,size,name,name_source,subsystem,status
 0x7100eae334,524,fn_7100eae334,unknown,engine/reflection?,O
 0x7100eae540,572,fn_7100eae540,unknown,engine/reflection?,M
 0x7100eae77c,524,fn_7100eae77c,unknown,engine/reflection?,O
-0x7100eae988,400,fn_7100eae988,unknown,engine/reflection?,U
+0x7100eae988,400,fn_7100eae988,unknown,engine/reflection?,O
 0x7100eaeb18,12,fn_7100eaeb18,unknown,engine/reflection?,O
 0x7100eaeb24,24,fn_7100eaeb24,unknown,engine/reflection?,O
 0x7100eaeb3c,100,fn_7100eaeb3c,unknown,engine/reflection?,O

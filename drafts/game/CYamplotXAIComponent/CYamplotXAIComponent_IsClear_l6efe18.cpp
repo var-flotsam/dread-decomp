@@ -86,12 +86,12 @@ bool fn_71006efe18(UnkYamplot_l6efe18* self) {
         placement.m[7] = at.m[7];
         placement.m[11] = at.m[11];
     }
-    UnkBounds_l6efe18* bounds = reinterpret_cast<UnkBoundsObject_l6efe18*>(object)->field_0x158;
+    UnkBoundsObject_l6efe18* boundsObject = reinterpret_cast<UnkBoundsObject_l6efe18*>(object);
     {
+        UnkBounds_l6efe18* bounds = boundsObject->field_0x158;
         UnkBox3_l6efe18 first = bounds->vf_0x28(&bounds->field_0x8);
         fn_710007b430(&lo, &first.min);
-    }
-    {
+        bounds = boundsObject->field_0x158;
         UnkBox3_l6efe18 second = bounds->vf_0x28(&bounds->field_0x8);
         fn_710007b430(&hi, &second.max);
     }
