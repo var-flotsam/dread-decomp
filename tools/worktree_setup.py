@@ -15,11 +15,19 @@ A directory link is a junction on Windows (no privilege needed; Git Bash's `ln -
 12.6 GB once) and a symbolic link elsewhere. Nothing that exists in the worktree is replaced or
 removed. Remove a link with `rmdir` (Windows) or `rm` (elsewhere), never with a recursive delete.
 
+--remove takes a worktree away without reaching through its links: it refuses a worktree with changes git
+reports (commit or discard them first) and the main checkout; it removes every link in the tree (orig, build,
+.venv, build/ghidra_export or any other: a junction or a symbolic link, found without following one), each
+as a link, never what it points to; it looks again and stops if one is left; only then `git worktree remove
+--force` (forced because a worktree with submodules is otherwise refused; git's own check of changes is the
+first step's). The branch stays.
+
 Usage:
   python tools/worktree_setup.py ../dread-decomp-topic --new claude/topic   # git worktree add -b <branch> <path> origin/main, then set it up
   python tools/worktree_setup.py ../dread-decomp-topic                      # set up a worktree that exists
   python tools/worktree_setup.py ../dread-decomp-topic --oracle             # also the oracle's caches
   python tools/worktree_setup.py ../dread-decomp-topic --check              # only report; exit 1 if something is missing
+  python tools/worktree_setup.py ../dread-decomp-topic --remove             # unlink orig, build and the rest, then remove it
 """
 
 from __future__ import annotations
@@ -27,6 +35,7 @@ from __future__ import annotations
 import argparse
 import os
 import shutil
+import stat
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -97,6 +106,78 @@ def run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
 
 
+def is_link(entry: os.DirEntry) -> bool:
+    """A symbolic link or a junction (on Windows any reparse point): never followed, removed as a link."""
+    try:
+        st = entry.stat(follow_symlinks=False)
+    except OSError:
+        return False
+    return stat.S_ISLNK(st.st_mode) or bool(getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+
+def links_in(tree: Path) -> list[Path]:
+    """Every link under `tree`, sorted, found without following any (what lies behind a link is not looked at)."""
+    out, todo = [], [tree]
+    while todo:
+        try:
+            entries = list(os.scandir(todo.pop()))
+        except OSError:
+            continue
+        for e in entries:
+            if is_link(e):
+                out.append(Path(e.path))
+            elif e.is_dir(follow_symlinks=False):
+                todo.append(Path(e.path))
+    return sorted(out)
+
+
+def remove_link(link: Path) -> None:
+    """Remove a link itself: rmdir for a junction or a directory link on Windows (it fails on a real folder that
+    holds anything), unlink for a file link and for any link elsewhere. Never a recursive delete."""
+    if hostenv.WINDOWS:
+        try:
+            os.rmdir(link)
+            return
+        except NotADirectoryError:
+            pass
+    os.unlink(link)
+
+
+def remove_worktree(dest: Path, main: Path) -> int:
+    """--remove (the module docstring): 0 when the worktree is gone, 1 when it was refused or failed (what is left
+    is said)."""
+    if dest == main or not (dest / ".git").is_file():
+        print(f"{dest}: not a linked worktree (its .git is not a file); nothing removed")
+        return 1
+    links = links_in(dest)
+    rel = {p.relative_to(dest).as_posix() for p in links}
+    r = run(["git", "status", "--porcelain", "--untracked-files=all"], dest)
+    if r.returncode != 0:
+        print(f"git status failed: {r.stderr.strip()[-300:]}; nothing removed")
+        return 1
+    # A link git lists as untracked (a symbolic link that a `build/` pattern does not ignore) is not a change.
+    changes = [ln for ln in r.stdout.splitlines()
+               if ln.strip() and not (ln.startswith("?? ") and ln[3:].strip('"').rstrip("/") in rel)]
+    if changes:
+        print(f"{dest}: {len(changes)} change(s) git reports, e.g. `{changes[0]}`: commit or discard them first; "
+              "nothing removed")
+        return 1
+    for link in links:
+        remove_link(link)
+        print(f"unlinked   {link.relative_to(dest).as_posix()}")
+    left = links_in(dest)
+    if left:
+        print(f"{len(left)} link(s) still in the worktree ({', '.join(p.relative_to(dest).as_posix() for p in left)}); "
+              "git worktree remove not run")
+        return 1
+    r = run(["git", "worktree", "remove", "--force", str(dest)], main)
+    if r.returncode != 0:
+        print(f"git worktree remove failed: {r.stderr.strip()[-300:]}")
+        return 1
+    print(f"removed    {dest} (its branch stays)")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("worktree", type=Path)
@@ -106,10 +187,17 @@ def main() -> int:
     ap.add_argument("--oracle", action="store_true", help="also copy the P-code oracle's caches (build/port)")
     ap.add_argument("--check", action="store_true", help="report only; exit 1 if a required input is missing")
     ap.add_argument("--no-proof", action="store_true", help="skip grading the known match")
+    ap.add_argument("--remove", action="store_true",
+                    help="remove the worktree: refuse one with changes, unlink every link in it (never through one), "
+                         "then git worktree remove --force")
     args = ap.parse_args()
+    if args.remove and (args.new or args.check or args.oracle):
+        ap.error("--remove goes alone (not with --new, --check or --oracle)")
     dest = args.worktree.resolve()
     if dest == ROOT:
         ap.error("the worktree is this checkout")
+    if args.remove:
+        return remove_worktree(dest, ROOT)
 
     if args.new and not args.check:
         r = run(["git", "worktree", "add", "-b", args.new, str(dest), args.base], ROOT)

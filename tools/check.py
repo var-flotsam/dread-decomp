@@ -109,9 +109,15 @@ the output). REPORT_ONLY below can exempt top-level src/ directories temporarily
 empty. `--no-reloc` skips the check.
 
 Caches (build/check/<version>/, next to each object): a source is recompiled only when its
-compile command or the content of any file in its dependency list (clang -MD: the source and
-every header it includes, system headers too) or of the object itself differs from the last
-build (`<obj>.inputs.json`). An object's diff is reused only when the object's bytes and every
+compile command, the compiler's own bytes, or the content of any file in its dependency list (clang -MD: the
+source and every header it includes, system headers too) or of the object itself differs from the last
+build (`<obj>.inputs.json`). The key is the same in every worktree that has the same files, since worktrees
+share build/ (a junction): clang runs in the repository's root, every path inside the repository it is given
+or reports is written relative to that root (compile_command, key_path), so neither the key nor the object
+names the worktree; a path outside the repository (the compiler, libc++'s headers) stays absolute and exact.
+DREAD_CHECK_CACHE=<folder> puts the caches (and the lock) in <folder>/<version>/ instead of build/check/
+(tests and one-off measurements only: such a run shares nothing with the others). An object's diff is reused
+only when the object's bytes and every
 input of the diff (this file, asmdiff.py, the original module and its function sizes, the names
 in data/functions/, --no-reloc) are the same as when it was computed (`<obj>.diff.json`).
 Statuses are always derived afresh from the diff and the source's annotations. `--no-cache`
@@ -122,7 +128,9 @@ then deletes the cached results of sources that exist in no worktree sharing the
 One run at a time: a run holds build/check/<version>/check.lock (tools/dread/runlock.py) from start to end, since
 two checkouts can share build/ (a junction or link) and two runs writing one cache corrupt it. Another run waits,
 saying every 30 seconds who holds it, and exits with status 3 after --wait minutes (default 30). A lock whose
-process is gone is taken over with a note. Cache files are written to a temporary file and replaced, and the
+process is gone is taken over with a note. On Windows a run's compilers die with it (runlock.contain_children, a
+kill-on-close job object), so a run that was killed leaves none writing into the cache that the next run took
+over. Cache files are written to a temporary file and replaced, and the
 replace is retried for a few seconds while another process has the file open (Windows).
 
 Verified equivalence (tier 2 of CLAUDE.md's completion): data/equivalence.csv holds the verdicts of
@@ -198,8 +206,9 @@ DEFINITION = re.compile(r"^[A-Za-z_][\w:<>,\*& ]*?\b([A-Za-z_][\w:]*)\s*\(")
 # since 2026-10-24: the generators verify relocation targets themselves and the Phase 3 samples
 # were corrected. Name a directory here only as a temporary measure while a generator is fixed.
 REPORT_ONLY: tuple[str, ...] = ()
-# Bump when the layout of <obj>.inputs.json or <obj>.diff.json changes.
-CACHE_VERSION = 2   # (a change to this file invalidates every <obj>.diff.json already: diff_inputs)
+# Bump when the layout of <obj>.inputs.json or <obj>.diff.json changes (3: root-relative paths, the compiler's digest).
+CACHE_VERSION = 3   # (a change to this file invalidates every <obj>.diff.json already: diff_inputs)
+CACHE_ENV = "DREAD_CHECK_CACHE"   # the folder that holds the per-version caches instead of build/check (cache_dir)
 DIFF_CHUNK = 256  # objects diffed per llvm-cxxfilt call
 # The Phase 3 identification samples (under src/) overlap other sources by design: not counted as definitions,
 # duplicates or tag conflicts (run(), tag_findings; tools/trymatch.py leaves them out the same way).
@@ -257,7 +266,9 @@ strip_params = asmdiff.strip_params
 
 
 def cache_dir(version: str) -> Path:
-    return ROOT / "build" / "check" / version
+    """build/check/<version>, or <DREAD_CHECK_CACHE>/<version> (a relative folder is under the repository)."""
+    other = os.environ.get(CACHE_ENV)
+    return ROOT / other / version if other else ROOT / "build" / "check" / version   # (ROOT / an absolute path: the path)
 
 
 def object_path(version: str, src: Path) -> Path:
@@ -290,11 +301,47 @@ _input_digests: dict[str, str | None] = {}
 
 
 def input_digest(path: str) -> str | None:
-    """digest() of a compile input, computed once per run: sources and headers do not change
-    while check.py runs (objects do, and use digest())."""
+    """digest() of a compile input (a file's own path: input_file), computed once per run: sources, headers and the
+    compiler do not change while check.py runs (objects do, and use digest())."""
     if path not in _input_digests:
         _input_digests[path] = digest(Path(path))
     return _input_digests[path]
+
+
+def key_path(path: str, root: Path | None = None) -> str:
+    """A path as the compile cache's key names it: inside the repository (`root`, default ROOT), relative to it with
+    forward slashes, so that two worktrees with the same files give the same key; outside it, absolute and exact
+    but for normalization (os.path.normpath). A relative path is relative to the root, where clang runs
+    (compile_command). Lexical: orig/ and build/, links in a worktree, are inside it; a sibling folder whose name
+    begins with the root's (dread-decomp-other beside dread-decomp) is not."""
+    base = os.path.normpath(str(root or ROOT))
+    full = os.path.normpath(os.path.join(base, path))
+    head = os.path.normcase(base).rstrip(os.sep) + os.sep
+    if os.path.normcase(full).startswith(head):
+        return full[len(head):].replace(os.sep, "/")
+    return full
+
+
+def input_file(key: str, root: Path | None = None) -> str:
+    """The file a key_path names."""
+    return key if os.path.isabs(key) else os.path.join(str(root or ROOT), key)
+
+
+def compile_command(src: Path, obj: Path, root: Path | None = None) -> list[str]:
+    """buildcfg.cxx_command as check.py runs it, in the repository's root: every argument that is an absolute path
+    inside the repository (the source, the object, the include folders under include/ and lib/) is written
+    relative to the root (key_path), so that the command, the dependency list clang writes and the object (which
+    holds a path only through __FILE__) are the same in every worktree. Every other argument stays as it is."""
+    out = []
+    for a in buildcfg.cxx_command(src, obj):
+        k = key_path(a, root) if os.path.isabs(a) else a
+        out.append(a if os.path.isabs(k) else k)
+    return out
+
+
+def compiler_digest(cmd: list[str], root: Path | None = None) -> str | None:
+    """The digest of the compiler a command runs (its first word): the key's compiler identity besides its path."""
+    return input_digest(input_file(cmd[0], root))
 
 
 DEP_TOKEN = re.compile(r"(?:\\[ #]|\S)+")
@@ -302,12 +349,13 @@ DEP_TOKEN = re.compile(r"(?:\\[ #]|\S)+")
 
 def depfile_inputs(text: str) -> list[str]:
     """The prerequisites of a clang -MD depfile (one Make rule; backslash-newline continuations,
-    `\\ ` and `\\#` escapes, `$$`), as absolute paths. Windows paths keep their backslashes."""
+    `\\ ` and `\\#` escapes, `$$`), as clang wrote them: a relative one is relative to the folder clang ran in
+    (key_path makes them keys). Windows paths keep their backslashes."""
     body = text.replace("\\\r\n", " ").replace("\\\n", " ")
     _, sep, deps = body.partition(": ")
     if not sep:
         return []
-    return [os.path.abspath(re.sub(r"\\([ #])", r"\1", t).replace("$$", "$")) for t in DEP_TOKEN.findall(deps)]
+    return [re.sub(r"\\([ #])", r"\1", t).replace("$$", "$") for t in DEP_TOKEN.findall(deps)]
 
 
 def inputs_path(obj: Path) -> Path:
@@ -315,16 +363,19 @@ def inputs_path(obj: Path) -> Path:
 
 
 def up_to_date(obj: Path, cmd: list[str]) -> bool:
-    """True when obj was built by cmd from inputs that are all unchanged (<obj>.inputs.json)."""
+    """True when obj was built by cmd (compile_command) with the same compiler from inputs that are all unchanged
+    (<obj>.inputs.json, whose paths are key_path's)."""
     try:
         m = json.loads(inputs_path(obj).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return False
     if m.get("cache") != CACHE_VERSION or m.get("cmd") != cmd or not m.get("inputs"):
         return False
+    if m.get("compiler") is None or compiler_digest(cmd) != m["compiler"]:
+        return False
     if m.get("object") is None or digest(obj) != m["object"]:
         return False
-    return all(d is not None and input_digest(p) == d for p, d in m["inputs"].items())
+    return all(d is not None and input_digest(input_file(p)) == d for p, d in m["inputs"].items())
 
 
 def build(version: str, src: Path, cache: bool = True) -> Path | None:
@@ -332,26 +383,34 @@ def build(version: str, src: Path, cache: bool = True) -> Path | None:
 
     With cache, an object whose command and inputs are unchanged is not rebuilt (see the docstring).
     """
+    return compile_source(version, src, cache)[0]
+
+
+def compile_source(version: str, src: Path, cache: bool = True) -> tuple[Path | None, bool]:
+    """build(), and whether the compiler ran (False: the cached object was taken)."""
     obj = object_path(version, src)
     obj.parent.mkdir(parents=True, exist_ok=True)
-    cmd = buildcfg.cxx_command(src, obj)
+    cmd = compile_command(src, obj)
     if cache and up_to_date(obj, cmd):
-        return obj
+        return obj, False
     dep = obj.with_suffix(".d")
     inputs_path(obj).unlink(missing_ok=True)
     # -MD -MF only writes the dependency list; the object is the same as without them.
-    r = subprocess.run([*cmd, "-MD", "-MF", str(dep)], capture_output=True, text=True)
+    r = subprocess.run([*cmd, "-MD", "-MF", str(dep)], capture_output=True, text=True, cwd=ROOT)
     if r.returncode != 0:
-        print(f"BUILD FAILED {src.relative_to(ROOT)}\n{r.stderr}")
-        return None
+        print(f"BUILD FAILED {repo_rel(src)}\n{r.stderr}")
+        return None, True
     try:
-        inputs = {p: input_digest(p) for p in depfile_inputs(dep.read_text(encoding="utf-8"))}
+        inputs = {k: input_digest(input_file(k)) for k in
+                  (key_path(p) for p in depfile_inputs(dep.read_text(encoding="utf-8")))}
         dep.unlink()
     except OSError:
         inputs = {}
-    if inputs and all(d is not None for d in inputs.values()):
-        write_json(inputs_path(obj), {"cache": CACHE_VERSION, "cmd": cmd, "object": digest(obj), "inputs": inputs})
-    return obj
+    compiler = compiler_digest(cmd)
+    if inputs and compiler is not None and all(d is not None for d in inputs.values()):
+        write_json(inputs_path(obj), {"cache": CACHE_VERSION, "cmd": cmd, "compiler": compiler, "object": digest(obj),
+                                      "inputs": inputs})
+    return obj, True
 
 
 def write_json(path: Path, data) -> None:
@@ -1326,18 +1385,20 @@ def diff_all(pairs: list[tuple[Path, Path]], original: asmdiff.Original, by_name
     return out, reused
 
 
-def compile_all(version: str, srcs: list[Path], jobs: int, cache: bool) -> list[Path | None]:
+def compile_all(version: str, srcs: list[Path], jobs: int, cache: bool) -> tuple[list[Path | None], int]:
+    """(the object of each source, None where it failed; how many the compiler ran for, the rest from the cache)."""
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(jobs) as pool:
-        return list(pool.map(lambda s: build(version, s, cache), srcs))
+        built = list(pool.map(lambda s: compile_source(version, s, cache), srcs))
+    return [obj for obj, _ in built], sum(1 for _, ran in built if ran)
 
 
 def compile_only(version: str, jobs: int, cache: bool = True) -> int:
     """Build every source and report failures; nothing is read from orig/ or written to data/."""
     srcs = sources()
-    objects = compile_all(version, srcs, jobs, cache)
+    objects, ran = compile_all(version, srcs, jobs, cache)
     failed = sum(1 for o in objects if o is None)
-    print(f"{len(srcs)} sources compiled, {failed} failed")
+    print(f"{len(srcs)} sources compiled, {failed} failed ({ran} by the compiler, {len(srcs) - ran} from the cache)")
     return 1 if failed else 0
 
 
@@ -1917,6 +1978,7 @@ def main() -> int:
         ap.error("--reloc-class, --raise-why, --raised-by and --own-table-compared go with --raise-reloc-ceiling")
     if ";" in (args.own_table_compared or "") or ";" in (args.raised_by or ""):
         ap.error("--own-table-compared and --raised-by may not contain `;` (it separates the reason's parts)")
+    runlock.contain_children()   # the compilers die with this run (Windows), before a takeover of its lock
     try:
         with runlock.RunLock(cache_dir(args.version or "compile-only"), "check.py", wait=max(0.0, args.wait) * 60,
                              worktree=ROOT):
@@ -1959,7 +2021,7 @@ def run(args: argparse.Namespace) -> int:
     unresolved_of: dict[str, list[str]] = {}  # hand-written function's address -> `use name` of each unresolved one
     notes_of: dict[str, list[str]] = {}  # hand-written function's address -> why each value table stayed unchecked
     srcs = sources()
-    objects = compile_all(args.version, srcs, args.jobs, cache)
+    objects, compiled = compile_all(args.version, srcs, args.jobs, cache)
     failed = any(o is None for o in objects)
     pairs = [(src, obj) for src, obj in zip(srcs, objects) if obj is not None]
     entries, reused = diff_all(pairs, original, by_name, diff_inputs(args.version, rows, args.no_reloc),
@@ -2033,7 +2095,8 @@ def run(args: argparse.Namespace) -> int:
                 noted[addr] = (kind, src.relative_to(ROOT).as_posix())
             defined_in.setdefault(addr, set()).add(src)
             where.setdefault(addr, []).append((obj, e["symbol"]))
-    print(f"cache: {len(pairs) - reused} of {len(pairs)} objects diffed, {reused} reused")
+    print(f"cache: {compiled} of {len(srcs)} sources compiled, {len(srcs) - compiled} reused; "
+          f"{len(pairs) - reused} of {len(pairs)} objects diffed, {reused} reused")
 
     lines, regressions = status_report(results, rows, reloc_lines, args.all)
     for line in lines:

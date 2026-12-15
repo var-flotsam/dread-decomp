@@ -13,6 +13,12 @@ or the process running under that pid started after the lock was taken (Windows 
 from another host is never judged stale. A process that holds the lock exports its token in DREAD_RUN_LOCK, so
 the check.py that verify.py starts runs under verify.py's lock instead of waiting for it.
 
+A takeover is safe only when the dead run's children are dead too: a check.py killed on Windows (a cancelled task,
+TerminateProcess) used to leave its compilers running, writing objects into the cache the next holder took over
+(the venv's python.exe launcher lets its child's children break away from its own job). contain_children() puts
+the calling process in a job object of its own that Windows closes when the process ends, however it ends, killing
+every process still in it; children join it on creation. tools/check.py calls it before it takes the lock.
+
 The same lock guards other shared files under another name (`name`, `export=False`): tools/equiv_test.py holds
 `data/equivalence.csv.lock` while it reads, changes and rewrites the table, so two writers do not lose each other's
 rows. Such a lock exports no token.
@@ -167,6 +173,66 @@ def is_stale(h: Holder) -> bool:
         return True
     started = process_started(h.pid)
     return started is not None and started > h.started + 2.0  # 2 s: clock tick and rounding slack
+
+
+_JOB = None   # the handle contain_children() keeps open for the life of the process
+
+
+def contain_children() -> bool:
+    """On Windows, put this process in a new job object with JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE: the job closes when
+    the process ends (its handle is never closed, and not inherited), and Windows then kills every process still in
+    it. The processes it starts from then on join the job (nested inside any job it is in already; one created with
+    CREATE_BREAKAWAY_FROM_JOB may leave). True when done; False elsewhere or when Windows refuses, which changes
+    nothing. Once per process; a second call returns True and does nothing."""
+    global _JOB
+    if _JOB is not None:
+        return True
+    if sys.platform != "win32":
+        return False
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class IoCounters(ctypes.Structure):
+            _fields_ = [(n, ctypes.c_ulonglong) for n in ("ReadOperationCount", "WriteOperationCount",
+                                                          "OtherOperationCount", "ReadTransferCount",
+                                                          "WriteTransferCount", "OtherTransferCount")]
+
+        class BasicLimits(ctypes.Structure):   # JOBOBJECT_BASIC_LIMIT_INFORMATION
+            _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64),
+                        ("LimitFlags", wintypes.DWORD), ("MinimumWorkingSetSize", ctypes.c_size_t),
+                        ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                        ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD),
+                        ("SchedulingClass", wintypes.DWORD)]
+
+        class ExtendedLimits(ctypes.Structure):   # JOBOBJECT_EXTENDED_LIMIT_INFORMATION
+            _fields_ = [("BasicLimitInformation", BasicLimits), ("IoInfo", IoCounters),
+                        ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t),
+                        ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.CreateJobObjectW.restype = wintypes.HANDLE
+        k32.CreateJobObjectW.argtypes = (ctypes.c_void_p, wintypes.LPCWSTR)
+        k32.SetInformationJobObject.restype = wintypes.BOOL
+        k32.SetInformationJobObject.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD)
+        k32.AssignProcessToJobObject.restype = wintypes.BOOL
+        k32.AssignProcessToJobObject.argtypes = (wintypes.HANDLE, wintypes.HANDLE)
+        k32.GetCurrentProcess.restype = wintypes.HANDLE
+        k32.CloseHandle.argtypes = (wintypes.HANDLE,)
+        job = k32.CreateJobObjectW(None, None)   # no security attributes: the handle is not inheritable
+        if not job:
+            return False
+        info = ExtendedLimits()
+        # KILL_ON_JOB_CLOSE 0x2000; BREAKAWAY_OK 0x800 (only a child created to break away leaves; never silently)
+        info.BasicLimitInformation.LimitFlags = 0x2000 | 0x800
+        if not (k32.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info))   # extended limits
+                and k32.AssignProcessToJobObject(job, k32.GetCurrentProcess())):
+            k32.CloseHandle(job)
+            return False
+        _JOB = job
+        return True
+    except (OSError, AttributeError):
+        return False
 
 
 def _unlink(path: Path, tries: int = 20) -> None:

@@ -1,11 +1,17 @@
-"""tools/worktree_setup.py: which inputs a worktree gets, and that nothing existing is replaced.
+"""tools/worktree_setup.py: which inputs a worktree gets, that nothing existing is replaced, and that --remove never
+deletes through a link.
 
-Everything happens between two temporary folders standing in for the checkouts; no git, no dump.
+Everything happens between two temporary folders standing in for the checkouts; no git (a fake one), no dump.
 """
 
+import contextlib
+import io
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 import worktree_setup as ws
@@ -68,6 +74,96 @@ class Provide(unittest.TestCase):
         for p in (self.src / "build" / "port").glob("abi_facts_*"):
             p.unlink()
         self.assertEqual(self.states(oracle=True)["build/port/abi_facts_v*.pickle"], "no source")
+
+
+def reckless_delete(tree: Path) -> None:
+    """The worst `git worktree remove` there could be: a recursive delete that follows every link it meets."""
+    for here, dirs, files in os.walk(tree, topdown=False, followlinks=True):
+        for f in files:
+            os.chmod(os.path.join(here, f), 0o666)
+            os.unlink(os.path.join(here, f))
+        for d in dirs:
+            p = os.path.join(here, d)
+            if os.path.islink(p):
+                os.unlink(p)
+            else:
+                os.rmdir(p)
+    os.rmdir(tree)
+
+
+class Remove(unittest.TestCase):
+    """--remove unlinks every link of the worktree before git deletes it, so nothing behind a link is deleted."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.main, self.tree = base / "main", base / "tree"
+        for d in ("orig", "build", "elsewhere"):
+            (self.main / d).mkdir(parents=True)
+            (self.main / d / "keep.txt").write_text(d)
+        (self.main / ".git").mkdir()
+        (self.tree / "src").mkdir(parents=True)
+        (self.tree / "src" / "a.cpp").write_text("int a;")
+        (self.tree / ".git").write_text("gitdir: elsewhere")
+        ws.link_dir(self.main / "orig", self.tree / "orig")
+        ws.link_dir(self.main / "build", self.tree / "build")
+        ws.link_dir(self.main / "elsewhere", self.tree / "src" / "deep")   # one more, below the top
+        self.status = ""
+        self.calls: list[list[str]] = []
+
+    def fake_git(self, cmd, cwd):
+        self.calls.append(cmd)
+        if cmd[1] == "status":
+            return subprocess.CompletedProcess(cmd, 0, self.status, "")
+        if cmd[1:3] == ["worktree", "remove"]:
+            reckless_delete(Path(cmd[-1]))
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        raise AssertionError(f"unexpected command {cmd}")
+
+    def remove(self) -> int:
+        with mock.patch.object(ws, "run", self.fake_git), contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = ws.remove_worktree(self.tree, self.main)
+        self.out = out.getvalue()
+        return rc
+
+    def kept(self) -> dict[str, bool]:
+        return {d: (self.main / d / "keep.txt").is_file() for d in ("orig", "build", "elsewhere")}
+
+    def test_finds_every_link_without_following_one(self):
+        self.assertEqual([p.relative_to(self.tree).as_posix() for p in ws.links_in(self.tree)],
+                         ["build", "orig", "src/deep"])
+
+    def test_never_deletes_through_a_link(self):
+        self.assertEqual(self.remove(), 0)
+        self.assertFalse(self.tree.exists())
+        self.assertEqual(self.kept(), {"orig": True, "build": True, "elsewhere": True})
+        self.assertIn("unlinked   orig", self.out)
+        self.assertEqual(self.calls[-1][:4], ["git", "worktree", "remove", "--force"])
+
+    def test_a_worktree_with_changes_is_refused(self):
+        self.status = " M src/a.cpp\n"
+        self.assertEqual(self.remove(), 1)
+        self.assertTrue((self.tree / "orig" / "keep.txt").is_file(), "links stay when nothing is removed")
+        self.assertNotIn(["worktree", "remove"], [c[1:3] for c in self.calls])
+        self.assertIn("nothing removed", self.out)
+
+    def test_a_link_git_lists_is_not_a_change(self):
+        self.status = "?? build\n?? orig\n"   # symbolic links a `build/` pattern does not ignore
+        self.assertEqual(self.remove(), 0)
+        self.assertEqual(self.kept(), {"orig": True, "build": True, "elsewhere": True})
+
+    def test_a_link_that_stays_stops_it(self):
+        with mock.patch.object(ws, "remove_link", lambda link: None):
+            self.assertEqual(self.remove(), 1)
+        self.assertNotIn(["worktree", "remove"], [c[1:3] for c in self.calls])
+        self.assertEqual(self.kept(), {"orig": True, "build": True, "elsewhere": True})
+
+    def test_the_main_checkout_is_refused(self):
+        with mock.patch.object(ws, "run", self.fake_git), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(ws.remove_worktree(self.main, self.main), 1)
+            self.assertEqual(ws.remove_worktree(self.main, self.tree), 1)   # its .git is a folder
+        self.assertEqual(self.calls, [])
 
 
 if __name__ == "__main__":

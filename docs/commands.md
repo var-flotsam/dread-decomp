@@ -68,6 +68,7 @@ python tools/worktree_setup.py ../dread-decomp-topic --new claude/topic   # git 
 python tools/worktree_setup.py ../dread-decomp-topic                      # set up a worktree that exists
 python tools/worktree_setup.py ../dread-decomp-topic --oracle             # also the oracle's caches
 python tools/worktree_setup.py ../dread-decomp-topic --check              # only report; exit 1 if something is missing
+python tools/worktree_setup.py ../dread-decomp-topic --remove             # unlink orig, build and the rest, then remove it
 ```
 
 ## Reconnaissance
