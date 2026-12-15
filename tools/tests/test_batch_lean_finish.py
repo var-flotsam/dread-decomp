@@ -1,5 +1,5 @@
 """tools/batch/lean/finish.py (coord.py finish and body): steps 5 to 11 in order, byte matches first, a stop only
-where a person must look, a log per step, a resume at the stopped step, --from and --accept 10, fail-closed reading
+where a person must look, a log per step, a resume at the stopped step, --from (no --accept), fail-closed reading
 of every tool's output, the last mile on a real git repository, the guard, and the final pull request body
 (stand-ins for the tools; no game data)."""
 import contextlib
@@ -75,7 +75,7 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "check": (0, "O  0x7100000100  100  a\n1 functions in src/: O 1\n"),
     "lost_matches": (0, "no matched function lost against origin/main (0 allowed demotion(s))\n"),
     "policy_check": (0, "policy: 3 files of tree tree1 changed since origin/main checked, 0 problems\n"),
-    "decl_check": (0, "PASS decl_check: vs origin/main: conflicting 0 -> 0\n"),
+    "decl_check": (0, "PASS decl_check: vs origin/main: no conflict new, 0 copies reported; conflicting 0 -> 0\n"),
     "struct_check": (0, "PASS struct_check: 0 names with more different definitions than at origin/main\n"),
     "equiv_test --prune": (0, "equiv_test --prune: 1 rows pruned\n"),
 }
@@ -167,13 +167,13 @@ class Base(unittest.TestCase):
 
     # --- running finish --------------------------------------------------------------------------------------------
 
-    def finish(self, start=None, stats=None, accept=None, back=True, base="origin/main"):
+    def finish(self, start=None, stats=None, back=True, base="origin/main"):
         self.calls.clear()
         c = finish.Context(self.root, "T", base=base, runner=self.runner, py="PY")
         with contextlib.redirect_stdout(io.StringIO()) as out, \
                 mock.patch.object(finish, "run_drafts", lambda c: list(self.rows)), \
                 mock.patch.object(finish, "equiv_release", lambda root: "release-1"):
-            code = finish.finish(c, start, stats or (lambda q: {}), accept=accept, workers_back=back)
+            code = finish.finish(c, start, stats or (lambda q: {}), workers_back=back)
         self.last = out.getvalue()
         return code, self.last
 
@@ -298,25 +298,27 @@ class Stops(Base):
         out = self.stop("coord file", (0, "something else\n"), 6)
         self.assertIn("printed no summary line", out)
 
-    def test_a_left_file_stops_at_declarations_and_only_accept_10_goes_on(self):
+    def test_a_left_file_at_declarations_is_a_note_in_the_body(self):
+        # The owner's decision 5 (2026-12-15, "split"): a copied declaration is reported, never failed.
         folder = self.root / "build" / "decl_plans"
         folder.mkdir(parents=True)
         (folder / "chunk_1.tsv").write_text("fn_1\tinclude/game/A.h\n", encoding="utf-8")
         self.answers["decl_plan"] = (0, "plan: 1 symbols, 1 local copies, 1 headers\n")
         self.answers["hub_migrate"] = (1, "LEFT src/game/A.cpp: a copy hub_migrate cannot move\n1 rebuild rounds\n")
-        out = self.stop("decl_plan", self.answers["decl_plan"], 10)
-        self.assertIn("--accept 10", out)
-        code, out = self.finish(accept=9)
-        self.assertEqual(code, 1)
-        code, out = self.finish(accept=10)
+        code, out = self.finish()
         self.assertEqual(code, 0, out)
-        self.assertEqual(self.tools(), GATES)
-        self.assertIn("Step 10 (declarations): 1 finding left as they are", self.body())
+        self.assertIn("1 file left as they are", out)
+        self.assertEqual(self.tools()[-5:], GATES)
+        body = self.body()
+        self.assertIn("Copied declarations `hub_migrate.py` left in 1 file", body)
+        self.assertIn("chunk_1.tsv: LEFT src/game/A.cpp", body)
 
     def test_a_gate_stop_offers_no_way_past(self):
         out = self.stop("lost_matches", (1, "LOST 0x7100000100\n"), 11)
         self.assertNotIn("--accept", out)
-        self.assertEqual(self.finish(accept=11)[0], 1)
+        with mock.patch.object(finish, "ROOT", self.root), self.assertRaises(SystemExit) as gone:
+            finish.main(["finish", "--tag", "T", "--accept", "11"])
+        self.assertIn("there is no --accept", str(gone.exception))
 
     def test_every_gate_runs_and_the_stop_names_each(self):
         self.answers["check"] = (1, "REGRESSION 0x7100000100\n1 functions in src/: O 0\n")
@@ -344,25 +346,32 @@ class Gates(Base):
         self.assertEqual(self.tools()[-5:], GATES)
         policy = next(c for c in self.calls if key(c) == "policy_check")
         self.assertEqual(policy[2:], ["--tree", "tree1", "--against", "origin/main"])
-        # decision 5 (the declaration and layout gates) is open: step 11 runs them as it did before the audit
-        self.assertEqual(next(c for c in self.calls if key(c) == "decl_check")[2:], ["--strict", "--base", "origin/main"])
+        # decision 5 (2026-12-15, "split"): the conflicting-declaration gate and struct_check; copies are CI's report
+        self.assertEqual(next(c for c in self.calls if key(c) == "decl_check")[2:],
+                         ["--conflicts", "--base", "origin/main"])
         self.assertEqual(next(c for c in self.calls if key(c) == "struct_check")[2:], ["--base", "origin/main"])
         for gone in ("fakematch --ratchet", "fnlist_check", "source_debt", "equiv_audit", "name_check", "rename",
                      "family_read"):
             self.assertNotIn(gone, self.tools())
 
     def test_a_declaration_gate_that_fails_or_is_not_read_stops(self):
-        for gate, answer, shown in (("decl_check", (1, "FAIL decl_check: 1 conflicting\n"), "exit 1"),
+        for gate, answer, shown in (("decl_check", (1, "CONFLICT decl_check: conflicting symbols 0 -> 1\nFAIL "
+                                                       "decl_check: vs origin/main: 1 conflicts new\n"), "exit 1"),
+                                    ("decl_check", (0, "REPORT decl_check: vs origin/main: 0 conflicts\n"),
+                                     "no summary line"),
                                     ("decl_check", (0, "something else\n"), "no summary line"),
                                     ("struct_check", (0, "FAIL struct_check: 1 names\n"), "no summary line")):
+            name = "decl_check --conflicts" if gate == "decl_check" else gate
             with self.subTest(gate=gate, answer=answer):
                 (self.out / "finish.json").unlink(missing_ok=True)
                 self.answers[gate] = answer
-                code, out = self.finish()
+                try:
+                    code, out = self.finish()
+                finally:
+                    self.answers[gate] = PASSING[gate]
                 self.assertEqual(code, 2, out)
-                self.assertIn(f"1 gate failed: {gate}", out)
-                self.assertIn(f"{gate}: {shown}", out)
-                self.answers[gate] = PASSING[gate]
+                self.assertIn(f"1 gate failed: {name}\n", out)
+                self.assertIn(f"{name}: {shown}", out)
 
     def test_equiv_prune_lines_are_pruned_and_check_is_not_run_again(self):
         self.answers["check"] = (0, "EQUIV-PRUNE 0x7100000100 matches now\n1 functions in src/: O 1\n")
@@ -605,7 +614,6 @@ class Declarations(Base):
         self.assertIn("the tree changed while step 10 ran", out)
         self.assertIn("src/game/Other.cpp", out)
         self.assertNotIn("--accept", out)
-        self.assertEqual(self.finish(accept=10)[0], 1)
 
     def test_paths_git_cannot_list_stop(self):
         self.answers["git diff-tree"] = (128, "")

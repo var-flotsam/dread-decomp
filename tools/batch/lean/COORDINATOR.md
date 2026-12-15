@@ -153,8 +153,8 @@ it does not find, a failing git command, a step past its time: 60 minutes, the g
 log path and the lines to look at: do what that step says, then run it again; it starts at the step it stopped at
 (`build/lean/finish.json`, which records the steps that passed). There is no fingerprint of the tree: after an edit
 of your own, `--from N` runs step N and the ones after it again (under `src/` or `include/`: `--from 9`; anything
-else: `--from 11`); it is refused when a step before N has not passed. The only stop that can be accepted is the
-files `hub_migrate.py` leaves at step 10 (`--accept 10`, when you judge each fine as it is); the body lists them.
+else: `--from 11`); it is refused when a step before N has not passed. No stop can be accepted: the files
+`hub_migrate.py` leaves at step 10 are notes, and the body lists them (the owner's decision 5, 2026-12-15).
 When step 11 passes, `finish` writes the pull request's description, `build/lean/pr_body.md`, final as written:
 what matched, what was proved, sent back and held, the attempts, the forms the run added, the progress line. Run
 again once every step has passed, it runs nothing and writes the body again, as `coord.py body --tag <run>` does.
@@ -219,17 +219,18 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
 10. **Declarations.** `PY tools/decl_plan.py --write --grown origin/main`, then, for every chunk it wrote that
     is not empty, in order (`build/decl_plans/chunk_1.tsv`, `chunk_2.tsv`, ...),
     `PY tools/hub_migrate.py --version 2.1.0 --plan build/decl_plans/chunk_<N>.tsv` moves what the new files
-    copied into unit headers. This step is not only mechanical: expect files to edit by hand (`LEFT` lines),
-    and send back to `drafts/` a file whose copied symbol cannot be planned, with the reason as its note.
-    `finish` stops when a file other than those `hub_migrate.py` reports writing changed while the step ran (the
-    trees `git add -A` would commit before and after it). This step is as it was before the 2026-12-15 audit: the
-    owner's decision on the declaration and layout gates is still open.
+    copied into unit headers. A file it leaves (`LEFT`) is a note, listed in the body: since the owner's
+    decision 5 (2026-12-15, "split") a copied declaration is reported, never failed; a copy with other types
+    than the header's fails step 11's `decl_check.py --conflicts`. `finish` stops when a file other than those
+    `hub_migrate.py` reports writing changed while the step ran (the trees `git add -A` would commit before and
+    after it).
 11. **The gates**, on the finished tree: the ones that keep a byte match honest, `PY tools/check.py --version
     2.1.0 --update` (no `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line; `EQUIV-PRUNE`
     lines are handled by `equiv_test.py --prune --write`, and check.py is not run again), `PY
     tools/lost_matches.py --base origin/main`, and `PY tools/policy_check.py --tree <the tree step 12 would commit>
-    --against origin/main` (untracked and modified files included); and the declaration and layout gates, kept
-    while the owner's decision on them is open, `PY tools/decl_check.py --strict --base origin/main` (PASS) and
+    --against origin/main` (untracked and modified files included); and the declaration and layout gates the
+    owner's decision 5 keeps, `PY tools/decl_check.py --conflicts --base origin/main` (PASS: no symbol newly
+    declared or defined with other types than elsewhere; copies are reported only) and
     `PY tools/struct_check.py --base origin/main` (PASS: no type name gained a second, different definition).
     Every gate runs, so one stop lists them all. The rest is CI's: it judges the pushed commit. A `REFS` line on a registers-only function is a wrong callee
     or global: fix it or send the file back. A check.py that runs past the step's time may leave

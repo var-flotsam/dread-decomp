@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """coord.py finish and coord.py body: the coordinator's steps after the workers, in one command.
 
-  coord.py finish --tag T --all-workers-back [--from N] [--accept 10] [--base REF]
+  coord.py finish --tag T --all-workers-back [--from N] [--base REF]
                           runs steps 5 to 11 of COORDINATOR.md in order (land, file, the permuter, promote,
                           readability, declarations, the gates). Each step's commands and their full output go to
                           build/lean/finish/<NN>_<step>.log; the terminal gets one line a step. It stops only where
@@ -13,10 +13,9 @@
                           --from N starts at step N (5 to 11; 12 writes the body only), to run it and the steps
                           after it again; refused when a step before N has not passed in the run's record. The
                           steps are safe to run again: after an edit of your own, run from the earliest step it
-                          touches (under src/ or include/: --from 9; anything else: --from 11).
-                          --accept 10: the files hub_migrate.py left at step 10 (LEFT) were judged fine; recorded
-                          with the files (the body lists them), then the run goes on at step 11. No other stop can
-                          be accepted.
+                          touches (under src/ or include/: --from 9; anything else: --from 11). No stop can be
+                          accepted: there is no --accept since the owner's decision 5 (2026-12-15), which made a
+                          copied declaration a report, so step 10's files left (LEFT) are notes.
                           When step 11 passes it writes build/lean/pr_body.md (below). --base: the branch the run
                           goes into (origin/main)
   coord.py body --tag T [--base REF]
@@ -55,17 +54,17 @@ What stops a step, where a person must look:
                   the run does not know, one fakematch could not compile), and when fakematch counts more unmarked
                   reads than finish read lines of. `fakematch.py --list`'s forms on the lines the run added go into
                   the body; never a stop
-  10 declarations tools/hub_migrate.py leaves a file (LEFT: acceptable), or prints UNDONE, SKIP, BROKEN or ABORT, or
-                  fails; or a file hub_migrate does not report writing changed while the step ran (the trees
-                  `git add -A` would commit before and after it). As the step was before the 2026-12-15 audit: the
-                  owner's decision 5 on the declaration and layout gates is open
+  10 declarations tools/hub_migrate.py prints UNDONE, SKIP, BROKEN or ABORT, or fails; or a file hub_migrate does
+                  not report writing changed while the step ran (the trees `git add -A` would commit before and after
+                  it). A file it leaves (LEFT: a copied declaration it cannot move into a header) is a note, listed
+                  in the body: the owner's decision 5 (2026-12-15, "split") made a copy a report, never a failure
   11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV, REFS or hand-written RELOC line), lost_matches.py
                   --base and policy_check.py --tree on the tree step 12 would commit (untracked files included):
-                  the gates that keep a byte match honest; and decl_check.py --strict --base and struct_check.py
-                  --base, the declaration and layout gates, kept as they were while decision 5 is open. Every gate
-                  runs, so one stop lists them all. EQUIV-PRUNE lines from check.py are handled by equiv_test.py
-                  --prune --write (data/equivalence.csv only; check.py is not run again). The rest is CI's: it
-                  judges the pushed commit
+                  the gates that keep a byte match honest; and the two declaration and layout gates decision 5
+                  keeps, decl_check.py --conflicts --base (a symbol declared with other types than elsewhere) and
+                  struct_check.py --base. Every gate runs, so one stop lists them all. EQUIV-PRUNE lines from
+                  check.py are handled by equiv_test.py --prune --write (data/equivalence.csv only; check.py is not
+                  run again). The rest is CI's: it judges the pushed commit
 The run's sources (step 9) are those under src/ added or changed since the merge base with --base, staged,
 unstaged or untracked: a run commits nothing until step 12, and `fakematch.py --base` reads commits only.
 
@@ -120,7 +119,6 @@ WRITE_MINUTES = 10     # step 8: the equiv_test.py --write run on the files prom
 CHECK_WAIT = 60        # check.py --wait: minutes to wait for another worktree's run of the shared build/check
 KILL_WAIT = 30         # seconds to wait for a killed command's process tree to go
 SHOWN = 10             # attention lines printed at a stop
-ACCEPTABLE = (10,)     # the steps whose stop may be accepted (--accept)
 # Every tool a step runs, by name: the steps build their commands from this.
 TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "policy_check",
@@ -148,12 +146,11 @@ TRACEBACK = "Traceback (most recent call last)"
 
 
 class Stop(Exception):
-    """A step stops the run: its line and the lines to look at. `acceptable`: the lines are findings of a tool that
-    ran to its summary, which the coordinator may judge fine (--accept; step 10 only); nothing else is."""
+    """A step stops the run: its line and the lines to look at."""
 
-    def __init__(self, line: str, attention: list[str] | None = None, acceptable: bool = False):
+    def __init__(self, line: str, attention: list[str] | None = None):
         super().__init__(line)
-        self.line, self.acceptable = line, acceptable
+        self.line = line
         self.attention = [a.rstrip() for a in attention or [] if a.strip()]
 
 
@@ -272,7 +269,6 @@ class Step:
         self.status = "done"
         self.line = ""
         self.attention: list[str] = []
-        self.acceptable = False
         self.notes: list[str] = []   # lines shown under a step that did not stop (NOT A MATCH NOW, sent back, ...)
         self.facts: dict = {}
         self.killed = False   # the last command run was killed at its time (its own, or the step's)
@@ -932,9 +928,11 @@ def tree_changes(c: Context, a: str, b: str) -> list[str]:
 
 
 def step_declarations(s: Step):
-    """As before the 2026-12-15 audit (decision 5 on the declaration and layout gates is open): decl_plan.py and
-    hub_migrate.py, and a stop on any file that changed while the step ran other than those hub_migrate.py reports
-    writing (the trees `git add -A` would commit before and after; a submodule's uncommitted edit is not seen)."""
+    """decl_plan.py and hub_migrate.py, and a stop on any file that changed while the step ran other than those
+    hub_migrate.py reports writing (the trees `git add -A` would commit before and after; a submodule's uncommitted
+    edit is not seen). A file hub_migrate.py leaves (LEFT) is a note, in the body: since the owner's decision 5
+    (2026-12-15, "split") a copied declaration is reported, never failed, and step 11's decl_check.py --conflicts
+    fails a copy with other types."""
     c = s.ctx
     before = commit_tree(c)
     written: set[str] = set()
@@ -967,16 +965,17 @@ def step_declarations(s: Step):
         if code != 0 and not found:
             raise Stop(f"tools/hub_migrate.py failed on {p.name} (exit {code})", first_error(out))
         left += found
-    s.facts = {"planned": int(plan.group(1)), "left": len(left), "chunks": len(chunks)}
+    s.facts = {"planned": int(plan.group(1)), "left": len(left), "left_files": [x.strip() for x in left],
+               "chunks": len(chunks)}
     changed = [p for p in tree_changes(c, before, commit_tree(c)) if p not in written]
     if changed:   # any other changed file stops
         raise Stop("the tree changed while step 10 ran, in files hub_migrate.py does not report writing (an edit or "
                    "another command beside finish): look at them, then run finish again", changed)
-    if left:
-        raise Stop(f"{plural(len(left), 'file')} left by hub_migrate: edit them by hand, or send a file whose copied "
-                   "symbol cannot be planned back to drafts/ with the reason as its note", left, acceptable=True)
+    s.notes += left
     s.line = f"{s.facts['planned']} copied symbols planned and moved into unit headers ({plural(len(chunks), 'chunk')})" \
         if chunks else "nothing copied to move"
+    if left:
+        s.line += f"; {plural(len(left), 'file')} left as they are (copies, reported only; in the body)"
 
 
 def check_problems(code: int, text: str) -> list[str]:
@@ -1037,14 +1036,17 @@ def gates(c: Context, tree: str) -> list[tuple[str, list, object]]:
     """Step 11's gates after check.py (2026-12-15 audit, A77-A86: step 11 ran 19 gates, 23 to 27 minutes, most of
     them repeating CI). The two that keep a byte match honest beside it: lost_matches.py, no function that matched
     on the base matches no longer; policy_check.py --tree, what step 12's commit would hold (no game data, no
-    excerpt, no home path). And the declaration and layout gates, decl_check.py --strict and struct_check.py, as
-    step 11 ran them before the audit: the owner's decision 5 on them is open, so they stay until it is made."""
+    excerpt, no home path). And the two declaration and layout gates the owner's decision 5 (2026-12-15, "split")
+    keeps: decl_check.py --conflicts, no symbol newly declared or defined with other types than elsewhere (an
+    identical copy is reported, never failed), and struct_check.py, no type name with a second, different
+    definition."""
     py, b = c.py, c.base
     return [
         ("lost_matches", [py, c.tool("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
         ("policy_check --tree", [py, c.tool("policy_check"), "--tree", tree, "--against", b],
          summary_gate(r"^policy: \d+ files of tree \S+ changed since \S+ checked, 0 problems", "policy:")),
-        ("decl_check", [py, c.tool("decl_check"), "--strict", "--base", b], summary_gate(r"^PASS decl_check", "FAIL")),
+        ("decl_check --conflicts", [py, c.tool("decl_check"), "--conflicts", "--base", b],
+         summary_gate(r"^PASS decl_check", "CONFLICT")),
         ("struct_check", [py, c.tool("struct_check"), "--base", b], summary_gate(r"^PASS struct_check", "WORSE")),
     ]
 
@@ -1096,10 +1098,8 @@ def load_state(c: Context) -> dict:
         raise Stop(f"build/lean/finish.json cannot be read ({e}): delete it to start over at step 5")
     if not isinstance(state, dict) or state.get("tag") != c.tag or not isinstance(state.get("passed"), list) \
             or not isinstance(state.get("steps"), dict):
-        state = {"tag": c.tag, "steps": {}, "passed": [], "accepted": {}}   # another run's record, or the first
-    if not isinstance(state.get("accepted"), dict):
-        state["accepted"] = {}
-    for old in ("fingerprint", "context"):   # an older finish's record of the tree: not read any more
+        state = {"tag": c.tag, "steps": {}, "passed": []}   # another run's record, or the first
+    for old in ("fingerprint", "context", "accepted"):   # an older finish's record: not read any more
         state.pop(old, None)
     return state
 
@@ -1115,9 +1115,8 @@ def next_step(state: dict) -> int:
 
 
 def drop_from(state: dict, n: int):
-    """Steps n.. no longer passed, nor their acceptances."""
+    """Steps n.. no longer passed."""
     state["passed"] = [x for x in state.get("passed", []) if x < n]
-    state["accepted"] = {k: v for k, v in (state.get("accepted") or {}).items() if int(k) < n}
 
 
 def log_path(c: Context, n: int) -> Path:
@@ -1185,28 +1184,8 @@ def show_lines(say, lines: list[str], path: str):
         say(f"       ... {len(lines) - SHOWN} more in {path}")
 
 
-def plan_start(c: Context, state: dict, start: int | None, accept: int | None, say) -> int:
-    """Where this invocation starts; a Stop when --from or --accept asks for what the record does not allow."""
-    if accept is not None and start is not None:
-        raise Stop("give --accept or --from, not both")
-    if accept is not None:
-        stopped = state.get("stopped") or {}
-        if stopped.get("step") != accept:
-            raise Stop(f"--accept {accept}: the run did not stop at step {accept}"
-                       + (f" (it stopped at step {stopped['step']})" if stopped.get("step") else ""))
-        if accept not in ACCEPTABLE or not stopped.get("acceptable"):
-            raise Stop(f"--accept {accept}: that stop lists no findings to judge (a tool that failed or was not "
-                       "read, a gate, a timeout): fix it and run finish again")
-        missing = [n for n in STEPS if n < accept and n not in state["passed"]]
-        if missing:
-            raise Stop(f"--accept {accept}: step {missing[0]} before it has not passed")
-        state["steps"].setdefault(str(accept), {})["status"] = "accepted"
-        state["passed"] = sorted(set(state["passed"]) | {accept})
-        state["accepted"][str(accept)] = stopped.get("findings", [])
-        state.pop("stopped", None)
-        say(f"  {accept:>2} {NAMES[accept]:<13} accepted: the {plural(len(state['accepted'][str(accept)]), 'finding')}"
-            " it stopped on stay as they are (listed in the body)")
-        return accept + 1
+def plan_start(c: Context, state: dict, start: int | None) -> int:
+    """Where this invocation starts; a Stop when --from asks for what the record does not allow."""
     if start is None:
         return next_step(state)
     if start not in STEPS and start != 12:
@@ -1220,8 +1199,7 @@ def plan_start(c: Context, state: dict, start: int | None, accept: int | None, s
     return start
 
 
-def finish(c: Context, start: int | None = None, stats_of=None, say=print, accept: int | None = None,
-           workers_back: bool = False) -> int:
+def finish(c: Context, start: int | None = None, stats_of=None, say=print, workers_back: bool = False) -> int:
     """Steps from `start` (where the record says, when None) to 11; 0 when all pass (the body is written), 2 at a
     stop, 1 when the run is refused before any step."""
     try:
@@ -1232,7 +1210,7 @@ def finish(c: Context, start: int | None = None, stats_of=None, say=print, accep
         except busy as e:
             raise Stop(f"another coord.py finish is running on build/lean: {e}")
         try:
-            return _finish(c, start, stats_of, say, accept, workers_back)
+            return _finish(c, start, stats_of, say, workers_back)
         finally:
             held.release()
     except Stop as e:
@@ -1241,9 +1219,9 @@ def finish(c: Context, start: int | None = None, stats_of=None, say=print, accep
         return 1
 
 
-def _finish(c, start, stats_of, say, accept, workers_back) -> int:
+def _finish(c, start, stats_of, say, workers_back) -> int:
     state = load_state(c)
-    first = plan_start(c, state, start, accept, say)
+    first = plan_start(c, state, start)
     todo = [n for n in STEPS if n >= first]
     if (5 in todo or 6 in todo) and not workers_back:
         save_state(c, state)
@@ -1261,7 +1239,7 @@ def _finish(c, start, stats_of, say, accept, workers_back) -> int:
         try:
             RUNNERS[n](s)
         except Stop as e:
-            s.status, s.line, s.attention, s.acceptable = "stop", e.line, e.attention, e.acceptable
+            s.status, s.line, s.attention = "stop", e.line, e.attention
         except Exception as e:   # a bug or an unreadable file: fail closed, with the traceback in the log
             s.status, s.line = "stop", f"finish.py failed in step {n}: {type(e).__name__}: {e}"
             s.records.append(traceback.format_exc())
@@ -1269,18 +1247,15 @@ def _finish(c, start, stats_of, say, accept, workers_back) -> int:
         state["steps"][str(n)] = {"status": s.status, "line": s.line, "facts": s.facts, "log": path}
         say(f"  {n:>2} {NAMES[n]:<13} {s.status}: {s.line}")
         if s.status == "stop":
-            acceptable = s.acceptable and n in ACCEPTABLE
-            state["stopped"] = {"step": n, "acceptable": acceptable, "findings": s.attention if acceptable else []}
+            state["stopped"] = {"step": n}
             save_state(c, state)
             say(f"       log: {path}")
             show_lines(say, s.attention, path)
             say(f"STOPPED at step {n} ({NAMES[n]}). Fix it and run `coord.py finish --tag {c.tag}` again (it starts "
-                f"at step {n})" + (f"; if every listed finding is fine as it is, `--accept {n}`" if acceptable
-                                   else "") + f". COORDINATOR.md, step {n}, says what to do.")
+                f"at step {n}). COORDINATOR.md, step {n}, says what to do.")
             return 2
         show_lines(say, s.notes, path)
         state["passed"] = sorted(set(state["passed"]) | {n})
-        state["accepted"].pop(str(n), None)   # passed on its own this time
         state.pop("stopped", None)
         save_state(c, state)
     body = write_body(c, state, stats_of)
@@ -1430,9 +1405,11 @@ def write_body(c: Context, state: dict | None = None, stats_of=None) -> Path:
         w.append(f"- Forms `fakematch.py --list` lists on lines this run added ({len(forms)}; a function with one is "
                  "not clean in form until it goes):")
         w += [f"  - `{x}`" for x in forms]
-    for n, findings in sorted((state.get("accepted") or {}).items(), key=lambda kv: int(kv[0])):
-        w.append(f"- Step {n} ({NAMES[int(n)]}): {plural(len(findings), 'finding')} left as they are:")
-        w += [f"  - `{x.strip()}`" for x in findings]
+    left = fact(10).get("left_files") or []
+    if left:
+        w.append(f"- Copied declarations `hub_migrate.py` left in {plural(len(left), 'file')} (reported, never "
+                 "failed: the owner's decision 5, 2026-12-15):")
+        w += [f"  - `{x}`" for x in left]
     notes = kit_notes(queue)
     w.append("- Kit notes: " + ("; ".join(notes) if notes else "no worker ended without its result file") + ".")
     w.append(f"- Next batch: {recommendation(cfg, stats, cap_bound(queue))}.")
@@ -1461,12 +1438,14 @@ def main(argv: list[str], stats_of=None) -> int:
             print(f"coord.py body: {e.line}")
             return 1
         return 0
+    if "--accept" in argv:
+        sys.exit("coord.py finish: there is no --accept: step 10's files left are notes since the owner's decision 5 "
+                 "(2026-12-15), and no other stop can be accepted; fix what a stop names and run finish again")
     try:
         start = int(opt("--from")) if "--from" in argv else None
-        accept = int(opt("--accept")) if "--accept" in argv else None
     except (TypeError, ValueError):
-        sys.exit("coord.py finish: --from and --accept take a step number")
-    return finish(c, start, stats_of, accept=accept, workers_back="--all-workers-back" in argv)
+        sys.exit("coord.py finish: --from takes a step number")
+    return finish(c, start, stats_of, workers_back="--all-workers-back" in argv)
 
 
 if __name__ == "__main__":

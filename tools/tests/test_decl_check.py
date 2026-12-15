@@ -50,6 +50,65 @@ class Counting(unittest.TestCase):
         self.assertEqual(r.counts()["declared"], 2)
 
 
+class Split(unittest.TestCase):
+    """The owner's decision 5 (2026-12-15, "split"): against a base, a symbol declared with other types than
+    elsewhere is a conflict (`--conflicts` fails on it); one more identical copy is reported only."""
+    BASE = {"include/game/A.h": "struct UnkA;\nvoid fn_7100000080(UnkA*);\n",
+            "src/game/a.cpp": "struct UnkB;\nvoid fn_7100000090(UnkB*);\n",
+            "src/game/b.cpp": "struct UnkB;\nvoid fn_7100000090(UnkB*);\n"}
+
+    def judged(self, added: dict[str, str]):
+        cur = {**self.BASE, **added}
+        r, b = decl_check.Report(cur), decl_check.Report(self.BASE)
+        return decl_check.judge(r, b, "base", decl_check.definition_mismatches(cur, r), {},
+                                decl_check.definition_type_differences(cur, r), {})
+
+    def test_copies_are_reported(self):
+        conflicts, copies = self.judged({"src/game/c.cpp": "struct UnkA;\nvoid fn_7100000080(UnkA*);\n"
+                                                          "struct UnkB;\nvoid fn_7100000090(UnkB*);\n"})
+        self.assertEqual(conflicts, [])
+        self.assertEqual(len(copies), 2)
+        self.assertIn("extra copies 1 -> 3", copies[0])
+        self.assertIn("1 new copies of declarations that include/ has: fn_7100000080 in src/game/c.cpp", copies[1])
+
+    def test_other_types_are_conflicts(self):
+        conflicts, copies = self.judged({"src/game/c.cpp": "struct UnkC;\nvoid fn_7100000080(UnkC*);\n"})
+        self.assertEqual(len(conflicts), 2)
+        self.assertIn("conflicting symbols 0 -> 1", conflicts[0])
+        self.assertIn("with other types than the header's: fn_7100000080 in src/game/c.cpp", conflicts[1])
+        conflicts, _ = self.judged({"src/game/c.cpp": "struct UnkC;\nvoid fn_7100000090(UnkC* self) {\n}\n"})
+        self.assertEqual(len(conflicts), 1)
+        self.assertIn("newly name a type differently", conflicts[0])
+
+    def test_only_conflicts_fail_and_only_with_conflicts(self):
+        from unittest import mock
+        trees = {None: {**self.BASE, "src/game/c.cpp": "struct UnkA;\nvoid fn_7100000080(UnkA*);\n"},
+                 "base": self.BASE}
+        conflicting = {**self.BASE, "src/game/c.cpp": "struct UnkC;\nvoid fn_7100000080(UnkC*);\n"}
+
+        def run(argv, tree):
+            with mock.patch.object(decl_check, "tree_files", lambda ref: tree if ref is None else self.BASE), \
+                    mock.patch.object(decl_check, "base_names", lambda ref, path="data/names.csv": []), \
+                    mock.patch("sys.argv", ["decl_check.py", *argv]), \
+                    mock.patch("builtins.print") as said:
+                code = decl_check.main()
+            return code, "\n".join(" ".join(map(str, c.args)) for c in said.call_args_list)
+        code, out = run(["--strict", "--base", "base"], trees[None])
+        self.assertEqual(code, 0)
+        self.assertIn("COPY decl_check:", out)
+        self.assertIn("REPORT decl_check: vs base: 0 conflicts and 2 copies new", out)
+        code, out = run(["--conflicts", "--base", "base"], trees[None])
+        self.assertEqual(code, 0)
+        self.assertIn("PASS decl_check: vs base: no conflict new, 2 copies reported", out)
+        self.assertEqual(run(["--base", "base"], conflicting)[0], 0)
+        self.assertEqual(run(["--strict", "--base", "base"], conflicting)[0], 0)
+        code, out = run(["--conflicts", "--base", "base"], conflicting)
+        self.assertEqual(code, 1)
+        self.assertIn("CONFLICT decl_check:", out)
+        self.assertIn("FAIL decl_check: vs base: 2 conflicts new", out)
+        self.assertEqual(run(["--conflicts", "--base", "base", "--json"], conflicting)[0], 1)
+
+
 class Definitions(unittest.TestCase):
     def mismatches(self, files):
         return {s: v[0] for s, v in decl_check.definition_mismatches(files, decl_check.Report(files)).items()}
@@ -183,9 +242,13 @@ class FileProblems(unittest.TestCase):
                                        "struct UnkA;\nbool fn_7100000030(UnkA* a, const s32* n);\n"), [])
 
     def test_a_symbol_a_header_declares(self):
-        found = self.problems("struct UnkA;\nvoid fn_7100000010(UnkA* self);\n")
+        # An identical copy of the header's declaration is no problem (decision 5, 2026-12-15: copies are
+        # reported, never failed); other types than the header's are a conflict.
+        self.assertEqual(self.problems("struct UnkA;\nvoid fn_7100000010(UnkA* self);\n"), [])
+        found = self.problems("struct UnkC;\nvoid fn_7100000010(UnkC* self);\n")
         self.assertEqual(len(found), 1)
-        self.assertIn("declared in include/game/UnkA.h: include that header", found[0])
+        self.assertIn("declared in include/game/UnkA.h with other types: include that header", found[0])
+        self.assertIn("void fn_7100000010(UnkA*)", found[0])
 
     def test_a_declaration_with_other_types_than_the_definition(self):
         found = self.problems("void fn_7100000030();\n")
