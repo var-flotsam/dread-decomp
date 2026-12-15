@@ -41,16 +41,16 @@ bool fn_71006a22b0(void* list, UnkActor* actor) {
     UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(actor);
     {
         UnkRefPtr ref;
-        ref.field_0x0 = nullptr;
+        ref.ptr = nullptr;
         if (WeakHandle* handle = fn_7100d78378(target)) {
             ++handle->ref_count;
-            ref.field_0x0 = handle;
+            ref.ptr = handle;
         }
         Unk1_71006a22b0* node =
             static_cast<Unk1_71006a22b0*>(self->field_0x2f8->vf_0x40(0x10, 8, self->field_0x300));
         if (node) {
             node->field_0x0 = nullptr;
-            AssignRef(&node->field_0x0, ref.field_0x0);
+            AssignRef(&node->field_0x0, ref.ptr);
             node->field_0x8 = nullptr;
             if (self->field_0x2e0 == 0) {
                 self->field_0x2f0 = node;

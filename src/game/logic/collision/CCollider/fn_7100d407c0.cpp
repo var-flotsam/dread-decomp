@@ -4,32 +4,8 @@
 // old one. Two array types (one Reserve each) have two Insert copies each.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU432.h"
-#include "game_s2/UnkRefObject.h"
+#include "game_s2/UnkRefPtr.h"
 #include "types.h"
-
-struct UnkRefPtr {
-    UnkRefObject* ptr = nullptr;
-
-    UnkRefPtr() = default;
-    UnkRefPtr(const UnkRefPtr& other) { *this = other; }
-    UnkRefPtr& operator=(const UnkRefPtr& other) {
-        UnkRefObject* p = other.ptr;
-        if (p)
-            ++p->ref_count;
-        if (UnkRefObject* old = ptr) {
-            if (--old->ref_count == 0)
-                old->vf_0x10();
-        }
-        ptr = p;
-        return *this;
-    }
-    ~UnkRefPtr() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
 
 template <class Tag>
 struct UnkSlotArray {
@@ -103,38 +79,26 @@ struct UnkTag_71007ed25c;
 struct UnkTag_710031da18;
 void fn_71007ed25c(UnkSlotArray<UnkTag_71007ed25c>* self, u32 capacity);
 
-// NON_MATCHING(minor): in the shifting loop the release call is laid out after the loop, not
-// inline as in the original.
 void fn_7100d407c0(UnkSlotArray<UnkTag_71007ed25c>* self, const UnkRefPtr& value, u32 index) {
     Insert<UnkTag_71007ed25c, fn_71007ed25c>(self, value, index);
 }
 
-// NON_MATCHING(minor): in the shifting loop the release call is laid out after the loop, not
-// inline as in the original.
 void fn_7100d409a0(UnkSlotArray<UnkTag_71007ed25c>* self, const UnkRefPtr& value, u32 index) {
     Insert<UnkTag_71007ed25c, fn_71007ed25c>(self, value, index);
 }
 
-// NON_MATCHING(minor): in the shifting loop the release call is laid out after the loop, not
-// inline as in the original.
 void fn_7100d84718(UnkSlotArray<UnkTag_710031da18>* self, const UnkRefPtr& value, u32 index) {
     Insert<UnkTag_710031da18, fn_710031da18>(self, value, index);
 }
 
-// NON_MATCHING(minor): in the shifting loop the release call is laid out after the loop, not
-// inline as in the original.
 void fn_7100d848f8(UnkSlotArray<UnkTag_710031da18>* self, const UnkRefPtr& value, u32 index) {
     Insert<UnkTag_710031da18, fn_710031da18>(self, value, index);
 }
 
-// NON_MATCHING(minor): when the source slot is null the original branches past the store of
-// null into the new slot (already null); ours branches to the store.
 UnkSlotArray<UnkTag_71007ed25c>* fn_7100d4065c(UnkSlotArray<UnkTag_71007ed25c>* self, const UnkSlotArray<UnkTag_71007ed25c>& other) {
     return Assign<UnkTag_71007ed25c, fn_71007ed25c>(self, other);
 }
 
-// NON_MATCHING(minor): when the source slot is null the original branches past the store of
-// null into the new slot (already null); ours branches to the store.
 UnkSlotArray<UnkTag_710031da18>* fn_7100d845b4(UnkSlotArray<UnkTag_710031da18>* self, const UnkSlotArray<UnkTag_710031da18>& other) {
     return Assign<UnkTag_710031da18, fn_710031da18>(self, other);
 }

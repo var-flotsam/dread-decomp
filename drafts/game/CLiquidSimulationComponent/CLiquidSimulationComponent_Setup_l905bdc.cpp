@@ -54,10 +54,10 @@ void fn_7100905bdc(UnkWaterPoolPlatform_b0086* platform, f32 value, s32 preset) 
 
     UnkRefPtrArray* manager = static_cast<UnkRefPtrArray*>(Manager());
     WeakHandle* handle = GetWeakHandle(platform);
-    UnkRefPtr ref = {nullptr};
+    UnkRefPtr ref;
     if (handle) {
         ++handle->ref_count;
-        ref.field_0x0 = handle;
+        ref.ptr = handle;
     }
-    fn_7100da27f4(manager, &ref.field_0x0);
+    fn_7100da27f4(manager, &ref.ptr);
 }

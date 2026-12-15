@@ -7,45 +7,8 @@
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 #include "base/UnkLinkedList.h"
-
-struct UnkRefObj_7100f00af4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-    u8 pad_0xc[0x14];
-    base::global::CStrId field_0x20;
-    u8 pad_0x28[0x4];
-    u32 field_0x2c;
-};
-
-static inline void RefAdd(UnkRefObj_7100f00af4* o) { __atomic_fetch_add(&o->ref_count, 1, __ATOMIC_SEQ_CST); }
-static inline void RefRelease(UnkRefObj_7100f00af4* o) {
-    __atomic_fetch_sub(&o->ref_count, 1, __ATOMIC_SEQ_CST);
-    if (__atomic_load_n(&o->ref_count, __ATOMIC_SEQ_CST) == 0)
-        o->vf_0x10();
-}
-
-struct UnkRef {
-    UnkRefObj_7100f00af4* ptr;
-    UnkRef() : ptr(nullptr) {}
-    UnkRef(const UnkRef& o) : ptr(o.ptr) {
-        if (ptr)
-            RefAdd(ptr);
-    }
-    ~UnkRef() {
-        if (ptr)
-            RefRelease(ptr);
-    }
-    UnkRef& operator=(const UnkRef& o) {
-        if (o.ptr)
-            RefAdd(o.ptr);
-        if (ptr)
-            RefRelease(ptr);
-        ptr = o.ptr;
-        return *this;
-    }
-};
+#include "game/UnkRef.h"
+#include "game/UnkTU322.h"
 
 struct UnkListNode_f00af4 {
     u32 key;
@@ -155,10 +118,6 @@ struct UnkStruct_0x128 {
         return state != 0xa && state != 0xc;
     }
 };
-
-struct UnkPlayer;
-
-UnkRef fn_710021cab8(UnkPlayer*, const UnkPathKey&, u32, u32);
 
 // NON_MATCHING(minor): when the started instance is null after the name release, the original
 // skips re-storing the (still null) node pointer and re-tests the null flag before the second

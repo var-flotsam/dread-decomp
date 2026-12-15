@@ -44,7 +44,7 @@ UnkRefPtr fn_710023b580(void* member) {
     UnkReflValue& value = read.value;
     ValueGuard guard = {&value};
     UnkRefPtr result;
-    result.field_0x0 = nullptr;
+    result.ptr = nullptr;
     UnkWeakTarget* object = nullptr;
     if (value.type) {
         const ReflectedObject* type = reinterpret_cast<const ReflectedObject*>(value.type);
@@ -80,7 +80,7 @@ UnkRefPtr fn_710023b580(void* member) {
             object = static_cast<UnkWeakTarget*>(pointee.ptr);
         }
         if (WeakHandle* handle = GetWeakHandle(object)) {
-            result.field_0x0 = handle;
+            result.ptr = handle;
             if (++handle->ref_count == 0)
                 handle->vf_0x10();
         }

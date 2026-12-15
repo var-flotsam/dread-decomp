@@ -5,32 +5,11 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game_s2/UnkRefObject.h"
+#include "game_s2/UnkRefPtr.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkRefPtr {
-    UnkRefObject* ptr = nullptr;
-
-    UnkRefPtr() = default;
-    // Copies by assignment into an empty pointer.
-    UnkRefPtr(const UnkRefPtr& other) { *this = other; }
-
-    UnkRefPtr& operator=(const UnkRefPtr& other) {
-        UnkRefObject* p = other.ptr;
-        if (p != ptr) {
-            if (p)
-                ++p->ref_count;
-            if (UnkRefObject* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            ptr = p;
-        }
-        return *this;
-    }
-};
 
 // The dictionaries of reference-counted pointers and of vectors by string id; the inserts copy the
 // pointer in and move the vector in.
