@@ -109,9 +109,9 @@ KEY_A, KEY_B = "a" * 64, "b" * 64
 
 
 def read(date: str = "2026-12-16", verdict: str = "pass", failed: str = "0", key: str = KEY_A,
-         family: str = FAM) -> dict:
+         family: str = FAM, size: str = "20") -> dict:
     return {"family": family, "scope": "src/reflection/*.cpp", "generator_commit": "c0ffee000000", "date": date,
-            "sample_size": "20", "verdict": verdict, "reader": "r", "notes": "n", "failed": failed, "seed": "1",
+            "sample_size": size, "verdict": verdict, "reader": "r", "notes": "n", "failed": failed, "seed": "1",
             "key": key}
 
 
@@ -143,6 +143,28 @@ class FamilyReads(unittest.TestCase):
     def test_one_clean_read_of_20_is_enough(self):
         # the pooled bound of 2026-12-10 wanted two; a read now stands on its own
         self.assertEqual(progress.family_states([read()], {FAM: KEY_A})[FAM]["state"], "passed")
+
+    def test_a_smaller_pass_counts_only_when_it_is_the_whole_family(self):
+        # decision 8 replaced the pooled bound with one read of 20, not with one read of any size
+        for size, whole, state in (("1", None, "short"), ("5", 13177, "short"), ("19", 20, "short"),
+                                   ("5", 5, "passed"), ("20", 13177, "passed"), ("25", None, "passed")):
+            sizes = None if whole is None else {FAM: whole}
+            st = progress.family_states([read(size=size)], {FAM: KEY_A}, sizes)[FAM]
+            self.assertEqual(st["state"], state, (size, whole))
+        st = progress.family_states([read(size="1")], {FAM: KEY_A}, {FAM: 13177})[FAM]
+        self.assertIn("a pass of 1 of its 13177 functions: a pass counts only on 20 or on all of them", st["detail"])
+        self.assertIn("not counted", progress.read_state(st))
+        # a smaller pass beside one of 20 of the same key: the read of 20 counts
+        reads = [read(size="5"), read("2026-12-17")]
+        self.assertEqual(progress.family_states(reads, {FAM: KEY_A}, {FAM: 30})[FAM]["state"], "passed")
+
+    def test_any_fail_of_today_s_key_decides(self):
+        # fail-closed: a later pass of the same key never hides a fail (check refuses the second read, but two read
+        # pull requests can each pass it alone)
+        for reads in ([read(verdict="fail", failed="1"), read("2026-12-17")],
+                      [read(), read("2026-12-17", verdict="fail", failed="1")]):
+            st = progress.family_states(reads, {FAM: KEY_A}, {FAM: 30})[FAM]
+            self.assertEqual((st["state"], st["failed"]), ("failed", 1))
 
     def test_a_failed_read_stands_until_the_key_changes(self):
         reads = [read(verdict="fail", failed="2")]
@@ -374,6 +396,27 @@ class DefaultOutput(unittest.TestCase):
         self.assertIn("| Subsystem | Functions | Bytes | O | m+M+W |", out)
         self.assertIn("| game | 2 | 150 | 1 | 1 |", out)
         self.assertNotIn("| gui |", out)
+        # `--top N` alone (the form before 2026-12-15) still asks for the table
+        self.assertEqual(self.run_main("--top", "1", "--no-headline"), self.run_main("--subsystems", "--top", "1",
+                                                                                      "--no-headline"))
+        self.assertIn("| gui |", self.run_main("--subsystems", "--no-headline"))   # 15 rows by default
+
+    def test_run_as_a_script_it_is_the_progress_the_tools_it_imports_see(self):
+        # refl_families imports progress: run as __main__, it must find this run's module (its FRESH, its memo
+        # digest), not import a second copy whose --fresh stays off
+        import runpy
+        import sys
+        out = io.StringIO()
+        with mock.patch.dict(sys.modules), mock.patch("sys.argv", ["progress.py", "--help"]), \
+                contextlib.redirect_stdout(out):
+            sys.modules.pop("progress", None)
+            with self.assertRaises(SystemExit):
+                runpy.run_path(progress.__file__, run_name="__main__")
+            ran = sys.modules["progress"]
+            self.assertIsNot(ran, progress)
+            self.assertEqual(ran.__name__, "__main__")
+            self.assertTrue(hasattr(ran, "FRESH"))
+        self.assertIn("--fresh", out.getvalue())
 
     def test_summary_lines_with_a_headline(self):
         overall = progress.tally([r for r in ROWS if r["status"] != "L"], verified=frozenset(), tested=frozenset())

@@ -11,9 +11,10 @@ independent reader the read requires (CLAUDE.md, "Purpose and completion"). Your
 sub-family `tools/family_read.py` draws for, such as `reflection-declared`) and your worktree or job name.
 
 A read stands until the family's generated text or its membership changes (owner, 2026-12-15, the friction audit's
-2.8): `tools/family_read.py` keys each read on the family's functions (address, name, file and own text), derives
-the seed from that key, and allows one read per key. A pass counts toward the headline while the key is the same;
-a fail stands until a merged change gives the family another key, and then a new read decides.
+2.8): `tools/family_read.py` keys each read on the family's functions (address, name, file, and the text you judge:
+the own text and what is in reach as "What you judge" says, comments included), derives the seed from that key, and
+allows one read per key. A pass of 20 (or of the whole family, when it has fewer) counts toward the headline while
+the key is the same; a fail stands until a merged change gives the family another key, and then a new read decides.
 
 Read `.claude/skills/dread-worker-setup/SKILL.md` first and follow it for the worktree, the junctions (the draw
 reads check.py's cache under `build/check/`), the gates and the pull request. `PY` below is the main checkout's

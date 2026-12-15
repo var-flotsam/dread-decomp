@@ -1059,13 +1059,13 @@ class Counted(unittest.TestCase):
 
 
 class Keys(unittest.TestCase):
-    """family_keys and own_text_hash: what a read's key is made of."""
+    """family_keys and text_hash: what a read's key is made of."""
 
-    def test_own_text_with_its_comments_only(self):
+    def test_own_text_with_its_comments(self):
         with tempfile.TemporaryDirectory() as d:
             src = tree(Path(d))
             headers = rf.Headers(Path(d))
-            h = lambda raw, n="CGood::refl_Equals": rf.own_text_hash(raw, n, src, headers)  # noqa: E731
+            h = lambda raw, n="CGood::refl_Equals": rf.text_hash(raw, n, src, headers)  # noqa: E731
             base = h(SOURCE)
             self.assertRegex(base, r"^[0-9a-f]{64}$")
             self.assertEqual(h(SOURCE.replace("\n\n", "\n\n\n", 1)), base)
@@ -1074,6 +1074,63 @@ class Keys(unittest.TestCase):
             self.assertNotEqual(h(SOURCE, "CGood::refl_Hash"), base)
             # a function whose class macro is not found: its whole file
             self.assertEqual(h(SOURCE, "CMissing::refl_Equals"), h(SOURCE, "CMissing::refl_Hash"))
+
+    def test_the_headers_in_reach_comments_included(self):
+        # the review of #1276: a false comment, or a member renamed or retyped to another real-looking name, in the
+        # class's block or a base's moves no function to another sub-family; it must still change the key
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            src = tree(root)
+
+            def h(name: str = "CGood::refl_Equals") -> str:
+                return rf.text_hash(SOURCE, name, src, rf.Headers(root))
+
+            def edited(rel: str, old: str, new: str, name: str = "CGood::refl_Equals") -> str:
+                p = root / rel
+                text = p.read_text(encoding="utf-8")
+                self.assertIn(old, text)
+                p.write_text(text.replace(old, new, 1), encoding="utf-8")
+                try:
+                    self.assertEqual(rf.classify(SOURCE, name, src, rf.Headers(root))[0], NAMES[name])   # no move
+                    return h(name)
+                finally:
+                    p.write_text(text, encoding="utf-8")
+            base = h()
+            good, shared = "include/reflected/CGood.h", "include/shared.h"
+            changes = {"a note on a member of its class": (good, "    f32 fSpeed;", "    f32 fSpeed;  // a false note"),
+                       "a comment directly above its class": (good, "class CGood", "// a false comment\nclass CGood"),
+                       "a comment inside its class's block": (good, "public:\n    static bool",
+                                                              "public:\n    // x\n    static bool"),
+                       "a base's member renamed": (good, "u32 nCount;", "u32 nTotal;"),
+                       "a base's member retyped": (good, "u32 nCount;", "s64 nCount;")}
+            for what, (rel, old, new) in changes.items():
+                self.assertNotEqual(edited(rel, old, new), base, what)
+            # out of reach: a member's type (one step further), a declaration the text does not name, the file's
+            # own comment above its first include
+            self.assertEqual(edited("include/math/CVec.h", "f32 x, y;", "f32 x, y;  // the axes"), base)
+            self.assertEqual(edited(shared, "struct ClassDescription {", "// a note\nstruct ClassDescription {"), base)
+            self.assertEqual(edited(good, '#include "reflected/CBase.h"', '// a header\n#include "reflected/CBase.h"'),
+                             base)
+            # what the text names is in reach: a member type it names, a macro it uses (its comment above too)
+            copy = h("CGood::refl_Copy")
+            self.assertNotEqual(edited("include/math/CVec.h", "f32 x, y;", "f32 x, y;  // the axes",
+                                       "CGood::refl_Copy"), copy)
+            fields = h("CGood::refl_AddFields")
+            self.assertNotEqual(edited(shared, "#define DREAD_REFLECTED_FIELD(",
+                                       "// a note\n#define DREAD_REFLECTED_FIELD(", "CGood::refl_AddFields"), fields)
+
+    def test_classify_s_reach_serves_the_hash_unchanged(self):
+        # classes() hands classify's pieces to text_hash for the sub-families reach decides: the same hash as its own
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            src = tree(root)
+            shared, alone = rf.Headers(root), rf.Headers(root)
+            for name in NAMES:
+                pieces: list = []
+                fam = rf.classify(SOURCE, name, src, shared, first=True, pieces=pieces)[0]
+                self.assertEqual(fam, NAMES[name], name)
+                got = rf.text_hash(SOURCE, name, src, shared, pieces if fam in rf.REACH_DECIDES else None)
+                self.assertEqual(got, rf.text_hash(SOURCE, name, src, alone), name)
 
     def test_family_keys(self):
         rows = [("src/reflection/a.cpp", 0x20, "B::refl_Hash", "reflection-declared", "2" * 64),

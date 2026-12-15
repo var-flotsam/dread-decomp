@@ -70,11 +70,13 @@ A generated directory is read as sub-families (owner, 2026-11-29; SPLIT): `src/r
 tools/refl_families.py, which puts each function in exactly one of them from its generated text. A sampled read of a
 sub-family (data/family_reads.csv, tools/family_read.py) stands until the sub-family's generated text or its
 membership changes (owner, 2026-12-15, the friction audit's 2.8): a row records the sub-family's key at the read
-(refl_families.family_keys: each function's address, name, file and own text), and the read counts while that is
-the sub-family's key now. Of a sub-family's reads, the latest with today's key decides: a pass counts its matching
-functions toward the headline ("read and passed"), a fail does not, and a later read of the same key is never drawn
-(tools/family_read.py refuses it). With no read of today's key, the sub-family's latest read is shown as one that no
-longer counts. Each sub-family has a row with its matching functions, bytes and read state. Rows about anything
+(refl_families.family_keys: each function's address, name, file and the text a reader judges, its own and what is in
+its reach), and the read counts while that is the sub-family's key now. Of a sub-family's reads of today's key, a
+fail decides if there is one (fail-closed: a later pass never hides it); else a pass of STANDARD_READ functions or
+more, or of the whole sub-family, counts its matching functions toward the headline ("read and passed"); a smaller
+pass is shown and does not count. A second read of the same key is never drawn (tools/family_read.py refuses it).
+With no read of today's key, the sub-family's latest read is shown as one that no longer counts. Each sub-family has
+a row with its matching functions, bytes and read state. Rows about anything
 that is not a sub-family (the whole of src/reflection/, read before the split) and rows with no key (the reads
 before 2026-12-15, counted by generator release) stay in the file as history and count for nothing; a generated
 directory not read as sub-families has no read that counts.
@@ -700,9 +702,9 @@ def read_family_reads(path: Path = FAMILY_READS) -> list[dict]:
 
 # The generated directories read as sub-families (owner, 2026-11-29; docs/reference.md, "Decisions made"), and
 # the module whose `classify` puts each function in one of its SUBFAMILIES by a rule on the generated text, whose
-# `classes` lists every function with its sub-family and own text hash, and whose `family_keys` makes each
-# sub-family's key of them. A read counts only as a row whose `family` is a sub-family and whose `key` is its key now;
-# any other row is history.
+# `classes` lists every function with its sub-family and text hash (its own text and what is in its reach), and whose
+# `family_keys` makes each sub-family's key of them. A read counts only as a row whose `family` is a sub-family and
+# whose `key` is its key now; any other row is history.
 SPLIT = {"reflection": "refl_families"}
 
 # Sub-families that never count, whatever rows of data/family_reads.csv say about them, with why (#1167, 2026-12-14; the owner left
@@ -870,14 +872,27 @@ def failures(row: dict) -> int | None:
     return 0 if verdict(row) == "pass" else None
 
 
-def family_states(reads: list[dict], keys: dict[str, str]) -> dict[str, dict]:
+STANDARD_READ = 20   # CLAUDE.md: a sampled read is of 20 random functions (tools/family_read.py's STANDARD_SIZE)
+
+
+def sampled(row: dict) -> int:
+    """A recorded read's sample size (0 when the row has none)."""
+    size = (row.get("sample_size") or "").strip()
+    return int(size) if size.isdigit() else 0
+
+
+def family_states(reads: list[dict], keys: dict[str, str], sizes: dict[str, int] | None = None) -> dict[str, dict]:
     """Per family with a recorded read, what its reads mean now: {family: {"row", "state", "detail", "date",
-    "sampled", "failed", "key"}}. `keys` is each sub-family's key now (refl_families.family_keys). The read that
-    counts is the latest recorded one whose `key` is the family's key now (owner, 2026-12-15: a read stands until the
-    family's generated text or its membership changes): state "passed" or "failed" by its verdict ("row" is that
-    read). With none, the family keeps its latest recorded read, as "changed" (detail: why it no longer counts): its
-    key is another (the text or membership changed since), or it has none (a read made before reads were keyed, or of
-    no sub-family). A `pending` row (a draw recorded before 2026-12-15) is no read."""
+    "sampled", "failed", "key"}}. `keys` is each sub-family's key now (refl_families.family_keys), `sizes` its number
+    of functions now (the same at every read of today's key: membership is in the key). Only the reads whose `key` is
+    the family's key now count (owner, 2026-12-15: a read stands until the family's generated text or its membership
+    changes), and of those: any fail decides, state "failed" (the latest fail; fail-closed, so a later pass of the
+    same key never hides it); else the latest pass of STANDARD_READ functions or more, or of all of the family's
+    functions (`sizes`; unknown, only STANDARD_READ or more), state "passed"; else the latest pass, state "short"
+    (detail: a smaller sample does not count). "row" is that read. With none, the family keeps its latest recorded
+    read, as "changed" (detail: why it no longer counts): its key is another (the text or membership changed since),
+    or it has none (a read made before reads were keyed, or of no sub-family). A `pending` row (a draw recorded before
+    2026-12-15) is no read."""
     by_family: dict[str, list[tuple[int, dict]]] = {}
     for i, r in enumerate(reads):
         by_family.setdefault(r["family"].strip(), []).append((i, r))
@@ -889,9 +904,19 @@ def family_states(reads: list[dict], keys: dict[str, str]) -> dict[str, dict]:
             continue
         now = keys.get(f)
         same = [r for r in recorded if now and (r.get("key") or "").strip() == now]
-        if same:
-            r = same[-1]
-            st, detail = ("passed" if verdict(r) == "pass" else "failed"), ""
+        whole = (sizes or {}).get(f)
+        enough = [r for r in same if verdict(r) == "pass"
+                  and (sampled(r) >= STANDARD_READ or (whole is not None and sampled(r) >= whole))]
+        fails = [r for r in same if verdict(r) == "fail"]
+        if fails:
+            r, st, detail = fails[-1], "failed", ""
+        elif enough:
+            r, st, detail = enough[-1], "passed", ""
+        elif same:
+            r, st = same[-1], "short"
+            of = whole if whole is not None else "unknown number of"
+            detail = (f"a pass of {sampled(r)} of its {of} functions: a pass counts only on {STANDARD_READ} or on all "
+                      "of them")
         else:
             r = recorded[-1]
             had = (r.get("key") or "").strip()
@@ -900,10 +925,8 @@ def family_states(reads: list[dict], keys: dict[str, str]) -> dict[str, dict]:
                       else "read before reads were keyed on the family's text and membership (2026-12-15); a new "
                            "read counts" if now
                       else "not a sub-family read now")
-        size = (r.get("sample_size") or "").strip()
         out[f] = {"row": r, "state": st, "detail": detail, "date": (r.get("date") or "").strip(),
-                  "sampled": int(size) if size.isdigit() else 0, "failed": failures(r),
-                  "key": (r.get("key") or "").strip()}
+                  "sampled": sampled(r), "failed": failures(r), "key": (r.get("key") or "").strip()}
     return out
 
 
@@ -921,7 +944,7 @@ def read_fields(v: dict | None) -> dict:
 
 
 def split_classes(version: str, memo: bool = False) -> list[tuple[str, int, str, str, str]]:
-    """Every function of the directories read as sub-families, with its sub-family and own text hash (the module's
+    """Every function of the directories read as sub-families, with its sub-family and text hash (the module's
     `classes`; with `memo`, its `classes_memo`)."""
     out: list = []
     for d in sorted(SPLIT):
@@ -936,6 +959,14 @@ def split_keys(classes: list[tuple[str, int, str, str, str]]) -> dict[str, str]:
     for d in sorted(SPLIT):
         keys.update(split_module(d).family_keys([c for c in classes if c[0].startswith(f"src/{d}/")]))
     return keys
+
+
+def split_sizes(classes: list[tuple[str, int, str, str, str]]) -> dict[str, int]:
+    """Each sub-family's number of functions now (split_classes' rows; family_states' `sizes`)."""
+    sizes: dict[str, int] = {}
+    for c in classes:
+        sizes[c[3]] = sizes.get(c[3], 0) + 1
+    return sizes
 
 
 def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]],
@@ -959,7 +990,8 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
     classes = split_classes(version) if classes is None else classes
     keys = split_keys(classes)
     family_of = {(c[0], c[1]): c[3] for c in classes}
-    states, out["read_history"] = split_states(family_states(read_family_reads(reads_path), keys))
+    states, out["read_history"] = split_states(family_states(read_family_reads(reads_path), keys,
+                                                             split_sizes(classes)))
     states = {f: v for f, v in states.items() if f not in UNCOUNTED_SUBFAMILIES}
     sorters: dict[str, tuple] = {}
     for d in sorted(SPLIT):
@@ -1303,7 +1335,8 @@ def main() -> int:
     ap.add_argument("--status", action="store_true",
                     help="also the matching, usable, done and tested lines and the table by status")
     ap.add_argument("--subsystems", action="store_true", help="also the table by subsystem (--top rows)")
-    ap.add_argument("--top", type=int, default=15, help="rows of the --subsystems table (default 15)")
+    ap.add_argument("--top", type=int, help="rows of the --subsystems table (default 15; given alone, it asks for the "
+                                            "table)")
     ap.add_argument("--no-headline", action="store_true",
                     help="leave the headline out (it needs check.py's cache; the rest is quick)")
     ap.add_argument("--fresh", action="store_true",
@@ -1326,6 +1359,9 @@ def main() -> int:
     args = ap.parse_args()
     if args.handoff and args.slice_from:
         ap.error("--handoff takes the boot slice or none, not --slice-from")
+    if args.top is not None:
+        args.subsystems = True   # `--top N` alone, as before 2026-12-15, still prints the table
+    args.top = 15 if args.top is None else args.top
     FRESH = args.fresh
 
     global VERIFIED, FUNCTIONAL, TESTED, CROSSCHECK_APART
@@ -1424,4 +1460,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Run as a script, this module is __main__; the tools it imports (refl_families, equiv_test) `import progress`.
+    # Make that this module, so --fresh (FRESH) and the memo's digest reach them, not a second copy's.
+    sys.modules.setdefault("progress", sys.modules[__name__])
     raise SystemExit(main())

@@ -51,8 +51,8 @@ own includes). A macro's definition is text of the same step. The rule looks one
 class's declaration, one level deep, base classes included): what the text names is in reach, a type with its whole
 block and its bases all the way up, but what that brings in turn (the type of a member held by value, the types a
 declaration names, what a body it brings names) is not. Until 2026-12-15 the rule followed every step (DEPTH None,
-which --census and --why still show). What a name brings, one step on (and, for --census, what that brings, to any
-depth):
+which --census still shows, and --why with --depth all). What a name brings, one step on (and, for --census, what
+that brings, to any depth):
   - a declaration: the statement that declares a function, member, variable or alias of that name (with its
     `asm(...)` label), and the types it names (a return or parameter type, a variable's type);
   - a function a header defines (in its class's block or out of it, inline or a template): its head and body,
@@ -104,13 +104,15 @@ lists it, the census counts the functions whose reach takes in one, and --sample
 and its comment. The same name on another class stays a placeholder.
 
 A sub-family's sampled read (tools/family_read.py) is keyed on the sub-family's text and membership (family_keys:
-each function's address, name, file and own text, as own_text_hash hashes it; owner, 2026-12-15, the friction
-audit's 2.8): the read stands until one of them changes. classes() gives what the key is made of, for every function
-of src/reflection/; classes_memo() is the same, memoised by tools/progress.py's memoised() on every input it reads.
+each function's address, name, file and the text a reader judges, as text_hash hashes it: its own text and what
+reach() brings at DEPTH, whether or not that holds a placeholder, comments included; owner, 2026-12-15, the friction
+audit's 2.8, and 2026-12-11 for the headers in reach): the read stands until one of them changes. classes() gives
+what the key is made of, for every function of src/reflection/; classes_memo() is the same, memoised by
+tools/progress.py's memoised() on every input it reads.
 
 Usage: python tools/refl_families.py [--version 2.1.0]                      # the sub-families: functions, bytes
        python tools/refl_families.py --census                               # placeholders in reach, by how far
-       python tools/refl_families.py --why <file.cpp> <function name>       # one function's sub-family and why
+       python tools/refl_families.py --why <file.cpp> <function name> [--depth all]   # a function's sub-family, why
        python tools/refl_families.py --sample reflection-declared --seed N [--count 20]   # a read's sample
 """
 
@@ -496,6 +498,11 @@ class Headers:
         self._own: dict[str, frozenset[str]] = {}
         self._uses: dict[str, dict[str, frozenset[tuple[str, str]]]] = {}
         self._doc_skip: dict[str, dict[int, str]] | None = None   # a piece of a file -> its documented unknowns
+        self._texts: dict[Path, tuple[str, str, str]] = {}   # a file -> (its text, stripped, directives blanked too)
+        self._raw: dict[tuple[Path, str, str], str] = {}
+        self._reached: dict[tuple, list[tuple[str, str]]] = {}   # in_reach's: (source, own text, class) -> its pieces
+        self._rels: dict[Path, str] = {}
+        self._owners: dict[tuple[Path, str], list] = {}   # reach()'s decl_owners, per declaration
 
     def parsed(self, path: Path) -> tuple:
         if path not in self._parsed:
@@ -589,6 +596,48 @@ class Headers:
             self._sources[src] = (raw, text, code, list(_CLASS_MACRO.finditer(code)))
         return self._sources[src][1:]
 
+    def relative(self, path: Path) -> str:
+        """`path` relative to the repository (`/`-separated), worked out once per path."""
+        if path not in self._rels:
+            self._rels[path] = path.as_posix()
+            for base in (self.root.resolve(), self.root):
+                try:
+                    self._rels[path] = path.relative_to(base).as_posix()
+                    break
+                except ValueError:
+                    pass
+        return self._rels[path]
+
+    def raw_piece(self, path: Path, kind: str, piece: str) -> str:
+        """A piece reach() brings from `path`, as a reader reads it: for kind "piece" (a declaration, a type's block,
+        a function a header defines, as parsed() files it, stripped) each place the file has it, unstripped, from the
+        comment lines directly above it to the end of its last line (a `//` note after it); for kind "macro" (a
+        macro's name) each `#define` of it, the same way; kind "raw" is the text itself. Places are joined by NUL;
+        line ends are `\\n`. A piece not found is itself (it is still hashed)."""
+        key = (path, kind, piece)
+        if key not in self._raw:
+            spans: list[tuple[int, int]] = []
+            text = piece
+            if kind != "raw":
+                if path not in self._texts:
+                    text = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n") \
+                        if path.is_file() else ""
+                    plain = strip(text)
+                    self._texts[path] = (text, plain, _DIRECTIVE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)),
+                                                                     plain))
+                text, plain, code = self._texts[path]
+                if kind == "macro":
+                    spans = [(m.start(), m.end()) for m in _DIRECTIVE.finditer(plain)
+                             if (d := _DEFINE.match(m.group(0))) and d.group(1) == piece]
+                else:
+                    i = code.find(piece) if piece else -1
+                    while i != -1:
+                        spans.append((i, i + len(piece)))
+                        i = code.find(piece, i + 1)
+            self._raw[key] = ("\0".join(text[_with_comments(text, a):_line_end(text, b)] for a, b in spans)
+                              if spans else piece)
+        return self._raw[key]
+
     def resolve(self, name: str, beside: Path) -> Path | None:
         for base in (beside.parent, self.root / "include", self.root / "src", self.root / "src" / DIR):
             if (base / name).is_file():
@@ -622,7 +671,8 @@ class Headers:
 
 
 def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = DEPTH,
-          first: bool = False, documented: list | None = None, cls: str = "") -> list[tuple[int, str, str]]:
+          first: bool = False, documented: list | None = None, cls: str = "",
+          pieces: list | None = None) -> list[tuple[int, str, str]]:
     """The placeholders in reach of a function's own text (`text`, stripped; `raw`, the same span unstripped,
     for the type names DREAD_REFLECTED_FIELD_OF gives as strings): [(step, token, the name that led to it)],
     nearest first, then by token and name (a total order, so "the first" is a function of the tree), step 0 being
@@ -631,7 +681,10 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
     `documented` receives the documented unknowns met on the way, as (step, `Class::member`, name), in the
     steps looked at (with `first`, up to the step that decides). `cls` is the class whose function the text is
     (its last name), where a bare name of the text is looked up first. A name reached by a lookup the text does
-    not decide (pick()), and all it brings, is marked BARE after the name that led to it."""
+    not decide (pick()), and all it brings, is marked BARE after the name that led to it. `pieces` receives each
+    piece of the headers the steps looked at bring (as Headers.raw_piece takes it: (file, kind, piece)), every
+    place it is found, whether or not an earlier place already brought the same text: what text_hash hashes
+    (in_reach)."""
     found: list[tuple[int, str, str]] = []
 
     def take(step: int, facts: tuple, via: str, bare: bool = False) -> None:
@@ -640,6 +693,10 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
         if documented is not None:
             documented.extend((step, d, via) for d in facts[2])
 
+    def held(path: Path, kind: str, piece: str) -> None:   # (not `keep`: pick() has a local of that name)
+        if pieces is not None:
+            pieces.append((path, kind, piece))
+
     take(0, headers.facts(text), "")
     visible = headers.visible(src)
     own = src.resolve()
@@ -647,10 +704,14 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
     extra = [(n, headers.type_named(n)) for n in _FIELD_OF.findall(raw)] if limit else []
     for n, s in extra:
         take(1, headers.facts(s), n)
+        held(headers.root / "src" / DIR / "ReflectedTypes.h", "raw", s)
     seen: set[tuple[str, str]] = set()
 
+    def typed(name: str) -> list[tuple[Path, str]]:
+        return [(path, d) for path, is_type, d in headers.decls.get(name, ()) if is_type and path in visible]
+
     def types_named(name: str):
-        return [d for path, is_type, d in headers.decls.get(name, ()) if is_type and path in visible]
+        return [d for _, d in typed(name)]
 
     lineages: dict[str, set[str]] = {}
 
@@ -711,11 +772,14 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
         return [(cands[i], keep[i]) for i in sorted(keep)]
 
     def decl_owners(c) -> list[tuple[str, str | None, str | None]]:
-        out = []
-        for sc in headers.scopes.get((c[0], c[2]), [()]):
-            inner, _, args = (sc[-1][1] if sc else "").partition("<")
-            out.append((inner.strip(), member_of(sc), args or None))
-        return out
+        key = (c[0], c[2])   # a parsed file's scopes are final: worked out once per declaration
+        if key not in headers._owners:
+            out = []
+            for sc in headers.scopes.get(key, [()]):
+                inner, _, args = (sc[-1][1] if sc else "").partition("<")
+                out.append((inner.strip(), member_of(sc), args or None))
+            headers._owners[key] = out
+        return headers._owners[key]
 
     def def_owners(c) -> list[tuple[str, str | None, str | None]]:
         return [(c[1], c[1], None)] if c[1] else [("*", None, None)]   # a free function's namespace is not recorded
@@ -754,11 +818,13 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
                  and (owner is None or c[1] == owner)]
         for (path, o, body), b in ([(c, False) for c in cands] if owner is not None
                                    else pick(hows, ctx, cands, def_owners) if cands else []):
+            held(path, "piece", body)
             if ("def", body) not in seen:
                 seen.add(("def", body))
                 take(step, headers.facts(body), via, bare or b)
                 nxt.append((body, "all", headers.own_names(body) | (fields_of(o) if o else set()), o, bare or b))
-                for block in types_named(o) if o else ():
+                for where, block in typed(o) if o else ():
+                    held(where, "piece", block)
                     if ("type", block) not in seen:
                         seen.add(("type", block))
                         code_of_type(step, o, block, nxt, bare or b)
@@ -777,7 +843,8 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
             for key in (tname, "~" + tname):
                 bodies(key, tname, step, f"{via}::{key}", nxt, bare)
             for base in base_names(block):
-                for b in types_named(base):
+                for where, b in typed(base):
+                    held(where, "piece", b)
                     if ("type", b) not in seen:
                         seen.add(("type", b))
                         todo.append((f"{tname} : {base}", base, b))
@@ -799,12 +866,14 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
                         seen.add(("macro", name))
                         for path, body in headers.macros[name]:
                             if path in visible:
+                                held(path, "macro", name)
                                 take(step - 1, headers.facts(body), name, bare)
                                 todo.append((body, "all", (), ctx, bare))
                     continue
                 hows = named.get(name, frozenset({("bare", "")}))
                 cands = [c for c in headers.decls.get(name, ()) if c[0] in visible and (mode == "all" or c[1])]
                 for (path, is_type, d), b in pick(hows, ctx, cands, decl_owners) if cands else ():
+                    held(path, "piece", d)
                     key = ("type" if is_type else "decl", d)
                     if key in seen:
                         continue
@@ -867,13 +936,15 @@ def own_text(code: str, cls: str, role: str, macro_line: tuple[int, int]) -> lis
 
 
 def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None = DEPTH,
-             first: bool = False, documented: list | None = None) -> tuple[str, list]:
+             first: bool = False, documented: list | None = None, pieces: list | None = None) -> tuple[str, list]:
     """(sub-family, why) of the function `name` (as check.py's cache names it) of the source `src` whose text
     is `raw`. `why` is the placeholders in reach for reflection-open and reflection-declared (empty for the
     latter; with `first`, those of the nearest step that has any), for reflection-untyped-pointee the members
     whose pointee's class is not known yet and not recorded in its class reach, else a one-line reason.
     `documented` receives the documented unknowns in reach (reach()'s), for the sub-families reach decides, and for
-    reflection-declared also the recorded unknown pointees of its class reach, as `Class::member (pointee)`."""
+    reflection-declared also the recorded unknown pointees of its class reach, as `Class::member (pointee)`.
+    `pieces` receives reach()'s pieces for the sub-families reach decides (REACH_DECIDES); reach then follows every
+    step to `depth`, `first` or not (the sub-family is the same, and `why` lists every step's)."""
     raw, code, macros = headers.source(src, raw)
     who = class_of(name)
     macro = None
@@ -891,8 +962,8 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None
     m = _REGISTERS.search(text)
     if m:
         return "reflection-functions", [m.group(0)]
-    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first, documented,
-                  _IDENT.findall(re.sub(r"<.*?>", "", who[0]))[-1])
+    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first and pieces is None,
+                  documented, _IDENT.findall(re.sub(r"<.*?>", "", who[0]))[-1], pieces)
     if found:
         return "reflection-open", found
     held = untyped_in_reach(who[0])
@@ -983,7 +1054,7 @@ def classified(version: str, depth: int = DEPTH):
 
 _COMMENT_LINE = re.compile(r"\s*(//|/\*|\*)")
 _ENDS_BLOCK = re.compile(r"\*/\s*(//.*)?$")   # a line that closes a block comment, a `//` comment after it or not
-TEXT_FORMAT = "own-text 1"   # hashed first: a change of what own_text_hash covers is a new format, not a silent one
+TEXT_FORMAT = "read-text 2"   # hashed first: a change of what text_hash covers is a new format, not a silent one
 KEY_FORMAT = "family-key 1"   # the same for family_keys
 
 
@@ -1006,12 +1077,15 @@ def _with_comments(text: str, start: int) -> int:
     return min(line_start, start)
 
 
-def own_text_hash(raw: str, name: str, src: Path, headers: Headers) -> str:
-    """The SHA-256 (hex) of the function `name`'s own text in the generated source `src` (whose text is `raw`), as a
-    reader reads it: each piece own_text finds (its definition; for refl_GetClass and the descriptor constructor the
-    class macro's line and the `refl_Description` block), unstripped, with the comment lines right above it; the
-    whole file when its class macro or definition is not found. Line ends are `\\n`. The headers are not hashed: a
-    change there counts for a read only through the sub-family it puts the function in (family_keys)."""
+def _line_end(text: str, end: int) -> int:
+    """The end of the line `end` is on (the offset of its `\\n`, or of the text's end)."""
+    i = text.find("\n", end)
+    return len(text) if i == -1 else i
+
+
+def _own(raw: str, name: str, src: Path, headers: Headers) -> tuple[str, str, tuple[str, str] | None, list | None]:
+    """(text with `\\n` line ends, the same stripped, class_of(name), the spans of its own text or None when its class
+    macro or definition is not found) of the function `name` of the source `src` whose text is `raw`."""
     text, code, macros = headers.source(src, raw)
     who = class_of(name)
     macro = next((m for m in macros if who and m.group(2) == who[0]), None)
@@ -1019,23 +1093,63 @@ def own_text_hash(raw: str, name: str, src: Path, headers: Headers) -> str:
     if macro is not None:
         line_end = code.find("\n", macro.start())
         spans = own_text(code, who[0], who[1], (macro.start(), len(code) if line_end == -1 else line_end))
-    pieces = [text[_with_comments(text, a):b] for a, b in spans] if spans else [text]
+    return text, code, who, spans
+
+
+REACH_DECIDES = ("reflection-open", "reflection-untyped-pointee", "reflection-declared")   # classify runs reach()
+
+
+def in_reach(raw: str, name: str, src: Path, headers: Headers, pieces: list | None = None) -> list[tuple[str, str]]:
+    """What a reader judges beyond the function's own text (.claude/agents/family-reader.md; the friction audit's 2.14):
+    each piece reach() brings at DEPTH from its own text (its definition, as classify takes it; its whole file when
+    that is not found), whether or not it holds a placeholder: its class's block and its bases', the declarations,
+    types, inline bodies and macros the text names. [(file relative to the repository, the piece as
+    Headers.raw_piece gives it: comments in it and directly above it included)], each once, sorted. `pieces` is
+    reach()'s at DEPTH when the caller has them (classify's, for REACH_DECIDES), so reach need not run again."""
+    text, code, who, spans = _own(raw, name, src, headers)
+    spans = spans or [(0, len(code))]
+    names = _IDENT.findall(re.sub(r"<.*?>", "", who[0])) if who else []
+    key = (src, tuple(spans), names[-1] if names else "")
+    if key not in headers._reached:
+        if pieces is None:
+            pieces = []
+            reach("\n".join(code[a:b] for a, b in spans), "\n".join(text[a:b] for a, b in spans), src, headers,
+                  DEPTH, cls=key[2], pieces=pieces)
+        headers._reached[key] = sorted({(headers.relative(p), headers.raw_piece(p, kind, s))
+                                        for p, kind, s in set(pieces)})
+    return headers._reached[key]
+
+
+def text_hash(raw: str, name: str, src: Path, headers: Headers, pieces: list | None = None) -> str:
+    """The SHA-256 (hex) of the text a reader judges for the function `name` of the generated source `src` (whose
+    text is `raw`; the owner, 2026-12-11: the definition plus the class headers in its reach, comments included; the
+    reach is DEPTH's since 2026-12-15): its own text, each piece own_text finds (its definition; for refl_GetClass
+    and the descriptor constructor the class macro's line and the `refl_Description` block), unstripped, with the
+    comment lines right above it, the whole file when its class macro or definition is not found; then what is in
+    its reach (in_reach: its class's block and its bases', the declarations, bodies and macros its text names, each
+    with its comments). Line ends are `\\n`. So a comment, a member's name or type, or a note on a member in reach
+    changes it, as a change of the function's own text does. `pieces`: in_reach's."""
+    text, _, _, spans = _own(raw, name, src, headers)
     h = hashlib.sha256()
-    for piece in [TEXT_FORMAT, *pieces]:
+    for piece in [TEXT_FORMAT, *([text[_with_comments(text, a):b] for a, b in spans] if spans else [text])]:
         h.update(piece.encode("utf-8") + b"\0")
+    h.update(b"in reach\0")
+    for rel, piece in in_reach(raw, name, src, headers, pieces):
+        h.update(rel.encode("utf-8") + b"\0" + piece.encode("utf-8") + b"\0")
     return h.hexdigest()
 
 
 def classes(version: str, depth: int | None = DEPTH) -> list[tuple[str, int, str, str, str]]:
-    """(source relative to the repository, address, name, sub-family, own_text_hash) of each function of functions(),
+    """(source relative to the repository, address, name, sub-family, text_hash) of each function of functions(),
     sorted by address: what a sub-family's key (family_keys) and its sample (tools/family_read.py) are made of."""
     headers, texts, out = Headers(progress.ROOT), {}, []
     for src, a, name in functions(version):
         if src not in texts:
             texts[src] = src.read_text(encoding="utf-8", errors="replace") if src.is_file() else ""
-        fam = classify(texts[src], name, src, headers, depth, first=True)[0]
+        pieces: list | None = [] if depth == DEPTH else None   # classify's reach serves the hash's when it runs one
+        fam = classify(texts[src], name, src, headers, depth, first=True, pieces=pieces)[0]
         out.append((src.relative_to(progress.ROOT).as_posix(), a, name, fam,
-                    own_text_hash(texts[src], name, src, headers)))
+                    text_hash(texts[src], name, src, headers, pieces if fam in REACH_DECIDES else None)))
     return out
 
 
@@ -1048,10 +1162,12 @@ def classes_memo(version: str) -> list[tuple[str, int, str, str, str]]:
 
 def family_keys(rows: list[tuple[str, int, str, str, str]]) -> dict[str, str]:
     """{sub-family: its key}: the SHA-256 (hex) of the sub-family's functions (classes()' rows), each its address,
-    name, source and own text hash, in address order. A sampled read of a sub-family stands while its key is the
+    name, source and text hash, in address order. A sampled read of a sub-family stands while its key is the
     same (owner, 2026-12-15, the friction audit's 2.8: until the family's generated text or its membership changes):
-    a function's own text changing, a function joining or leaving (by a generator, or by a header or data change
-    that moves it to another sub-family), renamed or moved to another file each change it; nothing else does."""
+    a function's own text or the text in its reach changing (text_hash: a header the reader judges, comments
+    included, the generated headers of include/reflected/ among them), a function joining or leaving (by a
+    generator, or by a header or data change that moves it to another sub-family), renamed or moved to another file
+    each change it; nothing else does."""
     members: dict[str, list[tuple[int, str, str, str]]] = {}
     for rel, a, name, fam, digest in rows:
         members.setdefault(fam, []).append((a, name, rel, digest))
@@ -1079,6 +1195,9 @@ def main() -> int:
                     help="of a declared class's functions that register nothing: placeholders in reach, by how far "
                          "the rule looks")
     ap.add_argument("--why", nargs=2, metavar=("FILE", "NAME"))
+    ap.add_argument("--depth", type=lambda s: None if s == "all" else int(s), default=DEPTH, metavar="N|all",
+                    help=f"with --why: how many steps the reach follows (default {DEPTH}, the rule; `all`, every step, "
+                         "the rule until 2026-12-15)")
     ap.add_argument("--sample", metavar="SUBFAMILY")
     ap.add_argument("--seed", type=int)
     ap.add_argument("--count", type=int, default=20)
@@ -1088,7 +1207,7 @@ def main() -> int:
         src = Path(args.why[0]).resolve()
         documented: list = []
         fam, why = classify(src.read_text(encoding="utf-8", errors="replace"), args.why[1], src, Headers(),
-                            documented=documented)
+                            args.depth, documented=documented)
         print(fam)
         for w in why[:40]:
             print("  ", w)

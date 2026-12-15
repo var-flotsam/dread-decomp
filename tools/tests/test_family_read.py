@@ -159,19 +159,31 @@ class DrawAndRecord(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "a read's key must be a commit's"):
             self.record(got["seed"], git=FakeGit(["include/a.h"]))
 
-    def test_another_size_needs_a_reason_and_says_so(self):
+    def test_a_smaller_sample_is_never_drawn_and_a_larger_needs_a_reason(self):
+        # decision 8: one read of 20, not one read of any size; a reason in the notes does not make a short read count
+        for count in (1, 5, 19):
+            with self.assertRaisesRegex(SystemExit, "fewer than 20, never counts"):
+                self.draw(count=count, size_why="a test")
         with self.assertRaisesRegex(SystemExit, "needs --size-why"):
-            self.draw(count=5)
-        got = self.draw(count=5, size_why="a test")
-        row = self.record(got["seed"], count=5, size_why="a test")
-        self.assertIn("sample size 5 because a test", row["notes"])
+            self.draw(count=25)
+        got = self.draw(count=25, size_why="a test")
+        row = self.record(got["seed"], count=25, size_why="a test")
+        self.assertIn("sample size 25 because a test", row["notes"])
         self.assertEqual(fr.problems(self.path), [])
-        # a family smaller than the sample: all of it, and the notes say so
+        states = progress.family_states(progress.read_family_reads(self.path), progress.split_keys(self.classes),
+                                        progress.split_sizes(self.classes))
+        self.assertEqual(states[FAM]["state"], "passed")
+
+    def test_a_smaller_family_is_read_whole_and_counts(self):
         small = classes(7)
         got = self.draw(small)
-        self.assertEqual(len(got["sample"]), 7)
+        self.assertEqual((len(got["sample"]), got["population"]), (7, 7))
         row = self.record(got["seed"], cls=small, today="2026-12-17")
         self.assertIn("sample size 7 because the family has only 7 functions", row["notes"])
+        self.assertEqual(fr.problems(self.path), [])
+        states = progress.family_states(progress.read_family_reads(self.path), progress.split_keys(small),
+                                        progress.split_sizes(small))
+        self.assertEqual(states[FAM]["state"], "passed")
 
     def test_only_the_rule_s_counted_sub_families(self):
         with self.assertRaisesRegex(SystemExit, "not a family this tool draws for"):
@@ -215,8 +227,23 @@ class Check(unittest.TestCase):
     def test_dates_in_order_and_the_standard_size(self):
         got = self.problems(self.row(date="2026-12-17"), self.row(key="b" * 64, date="2026-12-16"))
         self.assertIn("earlier than the row above's", got[0])
-        self.assertIn("do not say why", self.problems(self.row(size="12"))[0])
-        self.assertEqual(self.problems(self.row(size="12", notes="sample size 12 because few")), [])
+        self.assertIn("do not say why", self.problems(self.row(size="25"))[0])
+        self.assertEqual(self.problems(self.row(size="25", notes="sample size 25 because more")), [])
+        # history (no key): a reason is enough, as it was
+        self.assertEqual(self.problems(self.row(size="12", key="", notes="sample size 12 because few"), legacy=1), [])
+
+    def test_a_keyed_read_smaller_than_20_is_of_the_whole_family(self):
+        # a reason alone no longer makes a short keyed read pass the check (smallread: 1 of 13,177 functions)
+        whole = ("drawn by tools/family_read.py: random.Random(1).sample over the {} functions tools/refl_families.py "
+                 "puts in reflection-declared sorted by address at key aaaaaaaaaaaa; sample size {} because {}")
+        got = self.problems(self.row(size="1", notes=whole.format(13177, 1, "a test")))
+        self.assertEqual(len(got), 1, got)
+        self.assertIn("a keyed read of 1 functions of the family's 13177: a read smaller than 20 is of the whole "
+                      "family or none", got[0])
+        got = self.problems(self.row(size="12", notes="sample size 12 because few"))
+        self.assertIn("a keyed read of 12 functions: a read smaller than 20", got[0])
+        self.assertEqual(self.problems(self.row(size="7", notes=whole.format(7, 7, "the family has only 7 "
+                                                                                    "functions"))), [])
 
     def test_a_key_its_seed_and_one_read_per_key(self):
         self.assertIn("is not the one its family and key give", self.problems(self.row(seed="12345"))[0])

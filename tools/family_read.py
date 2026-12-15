@@ -4,13 +4,16 @@
 A generated sub-family (tools/refl_families.py) counts toward the headline once a sampled read of it passes
 (CLAUDE.md, "Purpose and completion"). The owner's decision of 2026-12-15 (the friction audit's 2.8): a family's read
 stands until the family's generated text or its membership changes. Each read records the sub-family's key
-(refl_families.family_keys: the SHA-256 of each member's address, name, file and own text, as own_text_hash hashes
-it), and tools/progress.py counts the read while that is the sub-family's key. So:
+(refl_families.family_keys: the SHA-256 of each member's address, name, file and the text a reader judges, as
+text_hash hashes it: its own text and what is in its reach, comments included), and tools/progress.py counts the
+read while that is the sub-family's key. So:
 
 - one read per key: a key that has a read (passed or failed) is never drawn again. A failed read stands until the
   family's text or membership changes (a fix merged); then the key is another, and a new read of it decides;
 - the seed is derived from the family and its key (derive_seed), so a key has one sample, whoever draws it;
-- a read of STANDARD_SIZE functions passes when none of them fails, and fails when any does;
+- a read of STANDARD_SIZE functions passes when none of them fails, and fails when any does. A family of fewer
+  functions is read whole; a smaller sample of a larger family is never drawn, and tools/progress.py counts no pass
+  of one (decision 8 replaced the pooled bound with one read of 20, not with one read of any size);
 - nothing is written before the read: `draw` prints the sample, `record` checks that the read is of the key now (the
   draw's seed) and appends the complete row.
 
@@ -23,8 +26,9 @@ looks at (DEPTH 1).
                   (`tools/refl_families.py --sample FAMILY --seed SEED` draws the same). It refuses when src/,
                   include/, data/ (data/family_reads.csv aside) or tools/ differ from HEAD, untracked files included
                   (a key must be a commit's), when the key already has a read, when FAMILY is not a sub-family or
-                  never counts (progress.UNCOUNTED_SUBFAMILIES), and a sample size other than STANDARD_SIZE without
-                  --size-why. It writes nothing tracked; --json writes the sample to a file too.
+                  never counts (progress.UNCOUNTED_SUBFAMILIES), a sample smaller than STANDARD_SIZE (a smaller
+                  family is read whole at the standard size), and a larger one without --size-why. It writes
+                  nothing tracked; --json writes the sample to a file too.
   record FAMILY   --seed SEED (the draw's) --failed N, one --failed-function NAME for each failure (a name of the
                   sample), --reader, --notes: works the key out again and refuses when SEED is not its seed (the text
                   or membership changed since the draw: draw again), when the key already has a read, or on any of
@@ -33,11 +37,13 @@ looks at (DEPTH 1).
   check           the file: the header, the verdicts (pass, fail), a `failed` count within the sample and agreeing
                   with the verdict, a sample size of STANDARD_SIZE unless the notes say why (`sample size N because
                   ...`), dates that never decrease in file order, no seed used twice by one family; a keyed row has a
-                  64-hex key, the seed derive_seed gives for it, a sub-family's name, and no other read of the same
-                  family and key. A row with no key is history (the reads before 2026-12-15, counted then by
-                  generator release; tools/progress.py counts none of them): only the first LEGACY_ROWS rows may have
-                  none. With --base REF (the policy job), also that no read recorded at the merge base with REF is
-                  lost or changed in FIXED_COLUMNS (those both files have).
+                  64-hex key, the seed derive_seed gives for it, a sub-family's name, no other read of the same
+                  family and key, and a sample of STANDARD_SIZE or more unless it is the whole family (its notes, as
+                  record writes them, say it drew over as many functions as it read). A row with no key is history
+                  (the reads before 2026-12-15, counted then by generator release; tools/progress.py counts none of
+                  them): only the first LEGACY_ROWS rows may have none. With --base REF (the policy job), also that
+                  no read recorded at the merge base with REF is lost or changed in FIXED_COLUMNS (those both files
+                  have).
   status          each sub-family's key now and what its reads mean (needs check.py's cache).
   migrate         rewrites a file in the columns used before 2026-12-15 (OLD_COLUMNS) in today's: the dropped
                   columns (seed_from, cause, failed_functions, rejudge, failed_addresses) go into the row's notes, a
@@ -48,7 +54,7 @@ What this does not stop: a merged change to the family's text or membership (a r
 function to another sub-family) gives a new key and so a new sample, even when the change is trivial. A read is about
 the text it read, so that is the rule working; but it is also the only way to draw again, and it takes a merge.
 
-Usage: python tools/family_read.py draw reflection-declared [--count 20 | --count N --size-why "..."] [--json PATH]
+Usage: python tools/family_read.py draw reflection-declared [--count 20 | --count N>20 --size-why "..."] [--json PATH]
        python tools/family_read.py record reflection-declared --seed SEED --failed 0 --reader "independent subagent" \
            --notes "..."
        python tools/family_read.py record reflection-declared --seed SEED --failed 1 --reader "..." --notes "..." \
@@ -79,7 +85,7 @@ import changed_paths  # noqa: E402  (safe_console)
 
 SCOPE = "src/reflection/*.cpp"   # the scope of a sub-family's row (the rule, not the glob, decides membership)
 VERDICTS = ("pass", "fail")
-STANDARD_SIZE = 20   # CLAUDE.md: 20 random functions a read
+STANDARD_SIZE = progress.STANDARD_READ   # CLAUDE.md: 20 random functions a read
 # The rows written before reads were keyed (2026-11-23 to 2026-12-15): history, with no key. Every row after them is
 # recorded by `record`, with its key.
 LEGACY_ROWS = 29
@@ -89,6 +95,7 @@ FIXED_COLUMNS = ("scope", "sample_size", "verdict", "failed", "key")
 OLD_COLUMNS = ["family", "scope", "generator_commit", "date", "sample_size", "verdict", "reader", "notes", "failed",
                "seed", "seed_from", "cause", "failed_functions", "rejudge", "failed_addresses"]
 SIZE_WHY = re.compile(r"sample size (\d+) because \S")
+POPULATION = re.compile(r"\.sample over the (\d+) functions\b")   # record's notes: what the sample was drawn over
 KEY = re.compile(r"[0-9a-f]{64}$")
 # What a key is computed from lives under these (the generated sources, the headers the rule reads, the data the rule
 # and the generators read, the rule itself): draw and record want them as HEAD has them.
@@ -197,6 +204,14 @@ def problems(path: Path, legacy: int = LEGACY_ROWS, subfamilies: dict[str, str] 
                        "stands until the family's text or membership changes")
         else:
             keys[(family, key)] = n
+        if size.isdigit() and 0 < int(size) < STANDARD_SIZE:
+            drawn = POPULATION.search(r["notes"] or "")
+            if not drawn or drawn.group(1) != size:
+                out.append(f"{where}: a keyed read of {size} functions"
+                           + (f" of the family's {drawn.group(1)}" if drawn else "")
+                           + f": a read smaller than {STANDARD_SIZE} is of the whole family or none "
+                             "(tools/family_read.py draw reads a smaller family whole), and its notes say what it was "
+                             "drawn over")
     folder = side_dir(path)
     for p in sorted(folder.iterdir()) if folder.is_dir() else []:
         out.append(f"{folder.name}/{p.name}: side files of text hashes are no longer kept (2026-12-15: a read is "
@@ -274,6 +289,9 @@ def prepare(family: str, path: Path, count: int, version: str, size_why: str = "
         raise SystemExit(f"{family} is not a family this tool draws for: {', '.join(sorted(subs))}")
     if family in progress.UNCOUNTED_SUBFAMILIES:
         raise SystemExit(f"{family} never counts, whatever its reads say: {progress.UNCOUNTED_SUBFAMILIES[family]}")
+    if count < STANDARD_SIZE:
+        raise SystemExit(f"a sample of {count}, fewer than {STANDARD_SIZE}, never counts: a family of fewer than "
+                         f"{STANDARD_SIZE} functions is read whole by the standard draw (--count {STANDARD_SIZE})")
     if count != STANDARD_SIZE and not size_why.strip():
         raise SystemExit(f"a sample of {count}, not {STANDARD_SIZE}, needs --size-why (written into the notes)")
     changed = tree_changes(git)
@@ -400,7 +418,7 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("draw", help="work out the family's key and seed and print the sample; writes nothing tracked")
     d.add_argument("family")
     d.add_argument("--count", type=int, default=STANDARD_SIZE)
-    d.add_argument("--size-why", default="", help=f"why a sample of other than {STANDARD_SIZE} (into the notes)")
+    d.add_argument("--size-why", default="", help=f"why a sample larger than {STANDARD_SIZE} (into the notes)")
     d.add_argument("--version", default="2.1.0")
     d.add_argument("--json", type=Path, help="also write the sample here (a path under build/)")
     r = sub.add_parser("record", help="append the read of a family drawn with --seed")
@@ -443,13 +461,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "status":
         classes = progress.split_classes(args.version, memo=True)
         keys = progress.split_keys(classes)
-        states, history = progress.split_states(progress.family_states(progress.read_family_reads(path), keys))
+        sizes = progress.split_sizes(classes)
+        states, history = progress.split_states(progress.family_states(progress.read_family_reads(path), keys, sizes))
         for f in sorted(progress.subfamilies()):
             v = states.get(f)
-            n = sum(1 for c in classes if c[3] == f)
-            what = ("not read" if not v else f"{v['state']} ({progress.read_text(v)})" if v["state"] != "changed"
-                    else f"changed ({v['date']}; {v['detail']})")
-            print(f"{f}: key {keys.get(f, '(no functions)')[:12]}, {n:,} functions: {what}"
+            n = sizes.get(f, 0)
+            what = ("not read" if not v else f"changed ({v['date']}; {v['detail']})" if v["state"] == "changed"
+                    else f"{v['state']} ({progress.read_text(v)}" + (f"; {v['detail']})" if v["detail"] else ")"))
+            print(f"{f}: key {keys[f][:12] if f in keys else '(none: no functions)'}, {n:,} functions: {what}"
                   + (f"; never counts: {progress.UNCOUNTED_SUBFAMILIES[f]}" if f in progress.UNCOUNTED_SUBFAMILIES
                      else ""))
         if history:
