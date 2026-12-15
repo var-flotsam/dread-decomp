@@ -192,7 +192,12 @@ class Script(unittest.TestCase):
         self.assertNotIn("--admin", script)
         self.assertNotIn("--force", script)
         # The file list is read before the decision.
-        self.assertLess(script.index("gh pr diff"), script.index("decide ${flag"))
+        self.assertLess(script.index("/files"), script.index("decide ${flag"))
+        # Not `gh pr diff`, which fails above 300 files; the paginated files API has no such limit.
+        self.assertNotIn("gh pr diff", script)
+        self.assertIn("gh api --paginate", script)
+        # A failing poll step names its reason when it first fails, not only at the final timeout.
+        self.assertIn("step_failed", script)
 
 
 if __name__ == "__main__":
