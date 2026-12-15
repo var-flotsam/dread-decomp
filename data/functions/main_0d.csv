@@ -5309,7 +5309,7 @@ address,size,name,name_source,subsystem,status
 0x7100dd82a8,488,fn_7100dd82a8,unknown,unknown,O
 0x7100dd8490,176,fn_7100dd8490,unknown,gui?,O
 0x7100dd8540,1052,fn_7100dd8540,unknown,gui?,U
-0x7100dd895c,400,fn_7100dd895c,unknown,unknown,O
+0x7100dd895c,400,fn_7100dd895c,unknown,unknown,U
 0x7100dd8aec,328,fn_7100dd8aec,unknown,unknown,O
 0x7100dd8c34,72,fn_7100dd8c34,unknown,engine/reflection?,O
 0x7100dd8c7c,20,fn_7100dd8c7c,unknown,unknown,O
