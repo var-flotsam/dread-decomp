@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""The merging session's refresh, in one command: journal, handoff, status card, per-unit table.
+"""The merging session's refresh of the generated figures, in one command: handoff, status card, per-unit table.
 
-Runs, in this order (docs/maintaining.md, "After a round of merges"), and stops at the first that fails:
-  1. tools/journal_sync.py                      the merged pull requests' descriptions into docs/JOURNAL.md
-  2. tools/progress.py --slice boot --handoff   docs/HANDOFF.md's status table
-  3. tools/status_card.py --write               README.md's card and docs/status.svg (reads the handoff: after 2)
-  4. tools/tu_status.py --write                 data/tu_status.csv
+Runs, in this order (docs/maintaining.md, "Merging a pull request"), and stops at the first that fails:
+  1. tools/progress.py --slice boot --handoff   docs/HANDOFF.md's status table
+  2. tools/status_card.py --write               README.md's card and docs/status.svg (reads the handoff: after 1)
+  3. tools/tu_status.py --write                 data/tu_status.csv
 After each step it prints the files that step changed (`git diff --numstat` of each), or that it changed nothing.
-The journal's findings index is still kept by hand. Feature branches leave these files alone (CLAUDE.md): this is
-for the session that merges.
+Feature branches leave these files alone (CLAUDE.md): this is for the session that merges, inside a pull request it
+lands anyway. (The journal step went on 2026-12-15: a pull request's description is its record, and docs/JOURNAL.md
+is frozen history.)
 
---check changes nothing and says which of them are behind: journal_sync.py --dry-run (merges after the marker),
-progress.py --handoff into a copy of the handoff compared with it (the generation date aside), status_card.py
---check and tu_status.py --check. Each is judged against the files as they are, so a card can show as current
-while the handoff it reads is behind; run the refresh and the card follows. Exit 1 when anything is behind.
+--check changes nothing and says which of them are behind: progress.py --handoff into a copy of the handoff
+compared with it (the generation date aside), status_card.py --check and tu_status.py --check. Each is judged
+against the files as they are, so a card can show as current while the handoff it reads is behind; run the refresh
+and the card follows. Exit 1 when anything is behind.
 
-Usage: python tools/refresh.py            # run the four steps, print what each changed
+Usage: python tools/refresh.py            # run the three steps, print what each changed
        python tools/refresh.py --check    # change nothing; list what is behind (exit 1 if anything is)
 """
 
@@ -45,7 +45,6 @@ class Step:
 
 
 STEPS = (
-    Step("journal", ("tools/journal_sync.py",), None),
     Step("handoff", ("tools/progress.py", "--slice", "boot", "--handoff"), None),
     Step("status card", ("tools/status_card.py", "--write"), ("tools/status_card.py", "--check")),
     Step("unit table", ("tools/tu_status.py", "--write"), ("tools/tu_status.py", "--check")),
@@ -109,23 +108,13 @@ def refresh() -> int:
                 print(f"refresh: {step.name} changed {p} ({numstat(p)})")
         else:
             print(f"refresh: {step.name} changed nothing")
-    print("refresh: done; add the new entries' reusable findings to the journal's index by hand, then commit")
+    print("refresh: done; commit the changed files")
     return 0
 
 
 def same_handoff(a: str, b: str) -> bool:
     """Whether two handoffs are the same apart from the day their table was generated."""
     return GENERATED_ON.sub(r"\1DATE", a) == GENERATED_ON.sub(r"\1DATE", b)
-
-
-def journal_behind() -> tuple[bool | None, str]:
-    r = run(("tools/journal_sync.py", "--dry-run"), capture=True)
-    if r.returncode != 0:
-        return None, (r.stdout + r.stderr).strip()[-2000:]
-    titles = [ln for ln in r.stdout.splitlines() if re.match(r"#\d+: ", ln)]
-    if not titles:
-        return False, "docs/JOURNAL.md is current (no pull request merged since its marker)"
-    return True, f"docs/JOURNAL.md is behind by {len(titles)} merged pull requests: " + "; ".join(titles)
 
 
 def handoff_behind() -> tuple[bool | None, str]:
@@ -140,7 +129,7 @@ def handoff_behind() -> tuple[bool | None, str]:
         return True, "docs/HANDOFF.md is behind (progress.py --slice boot --handoff would change its table)"
 
 
-CHECKS = {"journal": journal_behind, "handoff": handoff_behind}
+CHECKS = {"handoff": handoff_behind}
 
 
 def check() -> int:

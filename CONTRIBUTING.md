@@ -18,8 +18,9 @@ to be purged from the history.
    game files, keys or Nintendo SDK files anywhere in the project.
 4. **Generated directories are outputs.** `src/reflection/`, `src/reflection_types/`,
    `src/reflection_statics/`, `src/clones/`, `src/tables/`, `src/lifted/`, `include/reflected/`,
-   `include/base/reflection/UnkClassGetters.h`, `docs/commands.md` and the `status` column of
+   `include/base/reflection/UnkClassGetters.h` and the `status` column of
    `data/functions/` are produced by tools (the list is `.gitattributes`). Change the tool, regenerate, and commit both.
+   `docs/commands.md` is not tracked since 2026-12-15: `tools/gen_commands.py` writes it in your clone.
 5. **No regressions.** `tools/check.py --version 2.1.0 --update` must pass with no
    `REGRESSION`, `DUPLICATE` or (on hand-written files) `RELOC` lines before you open a PR. A
    function is `O` only when its bytes match *and* every callee, global and GOT slot it names is
@@ -35,8 +36,10 @@ to be purged from the history.
    pointee's class neither a source nor its use shows.
 7. **One declaration per shared symbol.** A function or global that more than one file uses is
    declared once, in a header under `include/`, with one signature. A `.cpp` may declare only
-   what it alone uses. `tools/decl_check.py --strict --base origin/main` must not report growth
-   (CI runs it on every PR); `tools/decl_check.py --symbol fn_<addr>` shows where a symbol is
+   what it alone uses. `tools/decl_check.py --conflicts --base origin/main` must pass (CI runs it on
+   every PR): a symbol you declare or define with other types than it has elsewhere fails; one more
+   identical copy of a declaration is reported, not failed (owner, 2026-12-15), and moving it into its
+   header is still the aim. `tools/decl_check.py --symbol fn_<addr>` shows where a symbol is
    declared today. A definition counts too: when a hand-written file already defines the function
    you call, declare it with the definition's types (your own struct name for its first parameter
    is a second signature of the same function). The differences already in the tree are listed by
@@ -47,9 +50,13 @@ to be purged from the history.
    Never read a local you did not set, to leave a register alone: an argument that carries nothing is
    `UnkNoArg()` (`include/base/UnkNoArg.h`); `tools/fakematch.py --unset` lists such reads.
    An empty barrier or a `goto` you keep has its one-line comment directly above it (CLAUDE.md,
-   "Readable source"): the count of those without one may not grow
-   (`tools/fakematch.py --ratchet --base origin/main`, CI). `--unneeded-barriers --write` removes the
-   barriers that change no function's code.
+   "Readable source"; `tools/fakematch.py --ratchet --base origin/main` counts those without one, by hand:
+   CI no longer runs it since 2026-12-15). `--unneeded-barriers --write` removes the barriers that change
+   no function's code. A function whose bytes match only with a steering form (an empty barrier, an
+   inlining attribute, a union around a member) lands as matching with a `// CLEANUP(steering): <why>`
+   mark directly above it, and every other function that uses the form carries the mark too
+   (`tools/fakematch.py --cleanup` lists what still lacks it); it counts as matching, outside the clean
+   headline, until the form is gone (owner, 2026-12-15).
    A function you mark `NON_MATCHING(minor)` that calls or refers to something the original does
    not names it in the note with why it is harmless (`tools/ref_check.py` lists what differs).
    It counts as done (tier 2, verified equivalent) only when `tools/equiv_test.py --write` records
@@ -62,27 +69,25 @@ to be purged from the history.
    every file whose unit is known into `src/game/<unit>/` (2026-10-28); the ones left there move
    when `data/tu_map.csv` names their unit (rerun it, then prove the move with
    `tools/check.py --compile-only` before and after and `tools/objcompare.py`).
-9. **The pull request's description is its journal entry.** Batch notes, findings and session
-   summaries go in its "What this changes"; after the merge `tools/journal_sync.py` copies it to the
-   top of `docs/JOURNAL.md`, and the merging session adds reusable matching findings to the journal's
-   index. `docs/HANDOFF.md` holds only the current state, fits on one screen, and is edited only by
-   the session that merges a round of PRs (its numbers come from `tools/progress.py --slice boot
+9. **The pull request's description is its record.** Batch notes, findings and session
+   summaries go in its "What this changes"; nothing copies it elsewhere. `docs/JOURNAL.md` and the
+   `docs/JOURNAL_through_*.md` files are frozen history (to 2026-12-15): search them, never edit them. A
+   finding that should change how work is done goes into the skill, brief or tool it applies to, in the
+   pull request that finds it. `docs/HANDOFF.md` holds only the current state, fits on one screen, and is
+   edited only by the session that merges (its numbers come from `tools/progress.py --slice boot
    --handoff`, then `tools/status_card.py --write` for the README's status card and
-   `tools/tu_status.py --write` for `data/tu_status.csv`); feature branches leave all four files alone.
+   `tools/tu_status.py --write` for `data/tu_status.csv`; `tools/refresh.py` runs the three); feature
+   branches leave those files alone. What is next and what needs the owner is in the pinned issue.
 
 The pre-commit hook and CI enforce part of rules 1, 4 and 7 (paths, file types, sizes,
-declaration growth). The pre-push hook runs `tools/policy_check.py`'s content rules over every blob a push
+conflicting declarations). The pre-push hook runs `tools/policy_check.py`'s content rules over every blob a push
 adds, and CI over every commit of a pull request, so content added and later taken out is caught too. The
 rest is on you and on review.
 
-Tool changes and content changes go in separate pull requests when the tool is a verifier, one of the files
-that decide whether a text matches (`tools/trymatch.py`, `tools/check.py`, `tools/batch/lean/try.py` and every
-tools/ module they load; `tools/batch/lean/verifiers.py` lists them). CI's `policy_check.py --base` fails a pull
-request that changes one of them together with anything under `src/` or `drafts/`. When the two have to go
-together (a rule change in `tools/equiv_test.py` that moves `NON_MATCHING(functional)` marks, say), put a
-trailer line `Verifier-Change: <why>` in one of the pull request's commit messages. The check then passes. It
-prints the verifier files and the reason in the `policy` job's log and summary, and the reviewer reads those
-files with that in mind. An empty reason does not count, and there is no other exemption.
+A change to a verifier, one of the files that decide whether a text matches (`tools/trymatch.py`,
+`tools/check.py`, `tools/batch/lean/try.py` and every tools/ module they load; `tools/batch/lean/verifiers.py`
+lists them), is best kept in a pull request of its own, apart from `src/` and `drafts/`, so a reviewer reads it
+alone; CI no longer enforces that (the `Verifier-Change:` trailer and its check went on 2026-12-15).
 
 ## Fork procedure
 
@@ -95,7 +100,7 @@ git clone --recurse-submodules https://github.com/<you>/dread-decomp.git
 cd dread-decomp
 git remote add upstream https://github.com/var-flotsam/dread-decomp.git
 git config core.hooksPath tools/hooks      # the pre-commit and pre-push content checks; never bypass them
-git config merge.table.name "keyed table merge"   # optional: merges drafts/INDEX.csv and the data tables row by row
+git config merge.table.name "keyed table merge"   # optional: merges the data tables row by row
 git config merge.table.driver "<python> tools/table_merge.py %O %A %B %P"   # <python>: tools/table_merge.py's docstring
 ```
 
@@ -141,9 +146,9 @@ git switch -c <topic> upstream/main
 ```
 
 - Pick work with `tools/hubs.py --version 2.1.0` (the unmatched functions with the most
-  unmatched callers; the boot path has no priority while the port is on hold), or `--ready` (functions whose
-  callees are all matched). `docs/HANDOFF.md` ("Workstreams and next steps") says what is next; open
-  an issue first for anything large (a new generator, a new subsystem, a change to shared
+  unmatched callers), `--ready` (functions whose callees are all matched), or any `U` function that
+  resembles one already matched (`tools/batch/lean/similar.py`). The pinned issue says what is next;
+  open an issue first for anything large (a new generator, a new subsystem, a change to shared
   headers) so two people don't do the same thing.
 - A PR is one coherent piece of work (a class, a hub cluster, a tool change); there is no minimum size.
 - Commit messages say what changed; no phase prefix is needed.
@@ -163,8 +168,8 @@ git rebase upstream/main          # or merge, if you've already shared the branc
 then rerun `check.py --update`, which rederives every status from `src/`. If a generator's
 output conflicts, regenerate it (the order is in `CLAUDE.md`).
 
-When several machines or people work at once (the owner's workstreams are in
-`docs/HANDOFF.md`, "Workstreams and next steps"):
+When several machines or people work at once (what is next, and who works on what, is in the
+pinned issue):
 
 - Merge `main` into your branch often and keep PRs small.
 - After merging `main`, take `main`'s `data/functions/*.csv`, rerun only the generator you own,
@@ -173,7 +178,7 @@ When several machines or people work at once (the owner's workstreams are in
   duplicates.
 - Branch prefix is `claude/` (`claude/<topic>`); pushing such a branch and opening its pull request needs
   no asking.
-- A machine that changes focus updates its Workstreams row in its next PR.
+- A machine that changes focus says so in the pinned issue.
 
 ### Migrating a hub to its canonical header
 
@@ -211,11 +216,12 @@ copies to restore from) rather than one `trymatch.py` call at a time. The pilot 
 
 ### 6. Open a pull request
 
-Push to your fork and open a PR against `var-flotsam/dread-decomp:main`. Fill in the template:
-what you matched (functions and bytes; `tools/progress.py --quality` before and after), which
-tools you changed, and confirm the checklist. Hosted CI runs the content-policy and
+Push to your fork and open a PR against `var-flotsam/dread-decomp:main`. Fill in the template's one
+section, "What this changes": what you matched (functions and bytes; `tools/progress.py` before and
+after), what did not match and why, and which tools you changed. Hosted CI runs the content-policy and
 declaration checks; it can't run `check.py`, because it has no game data. The maintainer's
-self-hosted job runs `check.py` when it is enabled; otherwise reviewers rely on your report.
+self-hosted job does not run a fork's pull request by itself: the maintainer runs `check.py` on your
+branch before merging; otherwise reviewers rely on your report.
 
 ### 7. Review and merge
 
@@ -223,8 +229,9 @@ self-hosted job runs `check.py` when it is enabled; otherwise reviewers rely on 
   are blocked.
 - A maintainer reviews and merges, with a merge commit. The maintainer checks out your branch
   and runs `check.py` locally before merging generator changes.
-- Changes to `tools/hooks/`, `.github/`, `LICENSE`, `CONTRIBUTING.md` and `CLAUDE.md`'s rules
-  need the maintainer's review (see `.github/CODEOWNERS`).
+- Changes to `tools/hooks/`, `.github/`, `.claude/settings.json`, `LICENSE`, `CONTRIBUTING.md` and
+  `CLAUDE.md`'s rules need the maintainer's own review. (`.github/CODEOWNERS` was removed on
+  2026-12-15: with one maintainer, who opens every pull request, it requested no one.)
 
 ## Reporting a problem
 

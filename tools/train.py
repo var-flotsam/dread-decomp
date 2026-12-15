@@ -51,9 +51,9 @@ once its rows were recorded, which may happen in steps across its pushes (the ow
 time only), or it lands on its own. If the train's check fails, close its pull request, leave out the member
 the failure names and build the next one (a new name; a train branch is never rewritten).
 
-The journal. tools/journal_sync.py reads main's first-parent merges; a train is one of them, so it asks
-members_of() for the member merges on the train's own line and writes one entry for each member, none for the
-train itself.
+Reading a train back. A train's merge is one first-parent merge on main; members_of() gives the member merges on
+the train's own line, and `status` and `members` use it. Each member's own description stays its record (a pull
+request's description is the record since 2026-12-15; docs/JOURNAL.md is frozen history).
 
   plan [N ...]      what would board and what stays behind, by lane; changes nothing (reads GitHub through gh)
   build [N ...]     build the train of the boardable pull requests among N ... (all open ones when none is named)
@@ -417,26 +417,18 @@ def body_of(result: Result) -> str:
     them; titles are the members' own words and are quoted as code so that nothing in one is a mention or a link."""
     lines = ["## What this changes", "",
              f"A train (`tools/train.py`): {len(result.boarded)} pull requests landed together with one run of the "
-             "checks. Each keeps its own description, and `tools/journal_sync.py` writes the journal entry of each "
-             "member; this pull request has none of its own.", "",
+             "checks. Each keeps its own description, which is its record; this pull request has none of its own.", "",
              "| Pull request | Head | Title |", "|---|---|---|"]
     for m in result.boarded:
         title = m.title.replace("`", "'").replace("|", "/").strip()
         lines.append(f"| #{m.number} | `{m.sha[:12]}` | `{title}` |")
     if result.left:
         lines += ["", "Left behind:", ""] + [f"- #{n}: {why}" for n, why in result.left]
-    lines += ["", "## Progress", "", "The members' own figures."]
     return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------------------------------------------------------
 # Reading a train back
-
-def train_branch(subject: str) -> str | None:
-    """The train branch a first-parent merge subject on main names, or None when it is no train's merge."""
-    m = MERGE_SUBJECT.match(subject.strip())
-    return m.group(3) if m and TRAIN.match(m.group(3)) else None
-
 
 def members_of(root: Path, tip: str, base: str) -> list[tuple[str, int, str]]:
     """(merge commit, pull request number, branch) of each member of the train whose tip is `tip`, cut from (or

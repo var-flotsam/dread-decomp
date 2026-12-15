@@ -1,5 +1,4 @@
-"""tools/train.py: several pull requests landed with one run of the checks, and tools/journal_sync.py reading a
-train's members back.
+"""tools/train.py: several pull requests landed with one run of the checks, and a train's members read back.
 
 Real git in throwaway repositories (a bare `origin` with refs/pull/<n>/head as GitHub keeps them, and a clone); gh
 is a stand-in that answers from a table, so nothing here reaches the network. What only GitHub can show (that it
@@ -21,7 +20,6 @@ from pathlib import Path
 from unittest import mock
 
 from tools.tests import _path  # noqa: F401
-import journal_sync
 import merge_ready
 import train
 
@@ -365,40 +363,6 @@ class Members(Repos):
         # before it lands, the same from the branch's tip
         self.assertEqual([n for _, n, _ in train.members_of(self.clone.path, f"origin/{name}", self.main0)], [11, 12])
         self.assertEqual(train.members_of_merge(self.clone.path, self.main0), [])     # not a merge
-
-    def test_train_branch(self):
-        self.assertEqual(train.train_branch(f"Merge pull request #30 from {OWNER}/claude/train-20261214-1"),
-                         "claude/train-20261214-1")
-        for subject in (f"Merge pull request #30 from {OWNER}/claude/retrain-20261214-1",
-                        f"Merge pull request #30 from {OWNER}/claude/train-20261214-1-fix",
-                        "Merge branch 'main' into claude/train-20261214-1", "work"):
-            self.assertIsNone(train.train_branch(subject), subject)
-
-    def test_the_journal_reads_each_member_and_puts_the_marker_on_main(self):
-        self.branch(8, "claude/plain", {"src/p.cpp": "int p;\n"})
-        plain = self.land("claude/plain", 8)
-        merge = self.land(self.train(), 30)
-        self.clone("fetch", "-q", "origin")
-        with mock.patch("builtins.print") as printed:
-            merges, through = journal_sync.merges_after(self.main0, "origin/main", self.clone.path)
-        self.assertEqual([n for _, n, _ in merges], [8, 11, 12])       # the train's members, not #30 itself
-        self.assertEqual(merges[0][0], plain)
-        self.assertEqual(through, merge)                               # the marker: a commit of main's own line
-        self.assertEqual(len({d for _, _, d in merges}), 1)            # dated by the merge into main
-        self.assertIn("train #30: 2 pull requests", [c.args[0] for c in printed.call_args_list])
-        # a member's own merge commit says what that member changed (journal_sync.touched_journal's range)
-        with mock.patch.object(journal_sync, "ROOT", self.clone.path):
-            self.assertEqual([journal_sync.touched_journal(sha) for sha, _, _ in merges], [False, False, True])
-        # nothing new after the marker
-        self.assertEqual(journal_sync.merges_after(merge, "origin/main", self.clone.path), ([], None))
-
-    def test_a_trains_name_with_no_member_merge_is_an_ordinary_pull_request(self):
-        self.branch(40, "claude/train-20261214-9", {"src/t.cpp": "int t;\n"})
-        merge = self.land("claude/train-20261214-9", 40)
-        self.clone("fetch", "-q", "origin")
-        merges, through = journal_sync.merges_after(self.main0, "origin/main", self.clone.path)
-        self.assertEqual(merges, [(merge, 40, merges[0][2])])
-        self.assertEqual(through, merge)
 
 
 @unittest.skipIf(HOSTED_WINDOWS, SLOW)

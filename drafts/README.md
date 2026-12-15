@@ -29,6 +29,11 @@ python tools/trymatch.py --version 2.1.0 drafts/game/CAttackComponent/fn_7101136
 (`proved`; since 2026-12-01 a pass of the emulator test alone, `tested`, is tier 3 and keeps it here), and
 its declarations fit the tree; otherwise the draft stays and its row's note says why.
 
+Every night (and on a manual run), the `regrade` job of `.github/workflows/nightly.yml` grades every draft again on
+`main` (`tools/drafts_regrade.py --all`, on the self-hosted runner) and writes the drafts that would land now, with
+the command that lands them, to the run's summary. It promotes and commits nothing: landing them is the
+coordinator's step.
+
 ## The rows
 
 Each draft has a row, a file of its own: `index/<address>.csv`, the header line and the row (address, size, file,
