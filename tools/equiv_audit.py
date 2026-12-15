@@ -836,25 +836,41 @@ def timings(findings: list[Finding], seconds: dict[int, float], day: int, ident:
 def record(path: Path, times: dict[int, Timing], day: int | None = None, days: int = TIMES_DAYS) -> None:
     """Add `times` to the history in the file at `path` (each row keeps every entry: a time-out after a
     disagreement never hides it, the review of #1248, blocker 2), dropping entries more than `days` older than `day`
-    (today() when None); written whole by a replace, so a run stopped halfway leaves the old file or the new one."""
+    (today() when None); written whole by a replace, so a run stopped halfway leaves the old file or the new one.
+    The file is shared by both self-hosted runners and every worktree whose build/ is a junction to the same folder,
+    so the read, the merge and the replace happen under `<file>.lock` beside it (times_lock(), the lock check.py
+    holds over its cache under another name): a second writer waits instead of dropping the first one's entries."""
     if not times:
         return
     day = today() if day is None else day
-    merged = read_times(path)
-    for a, t in times.items():
-        merged.setdefault(a, []).append(t)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    with tmp.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(TIMES_COLUMNS)
-        for a in sorted(merged):
-            for t in merged[a]:
-                if day - t.day > days:
-                    continue
-                w.writerow([f"{a:#x}", "" if t.seconds is None else f"{t.seconds:g}", t.outcome, t.day, t.ref,
-                            t.event])
-    os.replace(tmp, path)
+    with times_lock(path):
+        merged = read_times(path)
+        for a, t in times.items():
+            merged.setdefault(a, []).append(t)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        with tmp.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(TIMES_COLUMNS)
+            for a in sorted(merged):
+                for t in merged[a]:
+                    if day - t.day > days:
+                        continue
+                    w.writerow([f"{a:#x}", "" if t.seconds is None else f"{t.seconds:g}", t.outcome, t.day, t.ref,
+                                t.event])
+        os.replace(tmp, path)
+
+
+TIMES_WAIT = 600.0    # seconds a writer of the recorded times waits for another one (record())
+
+
+def times_lock(path: Path, wait: float | None = None, **kw):
+    """`with times_lock(path):` around record()'s read, merge and replace of the recorded times: `<file>.lock`
+    beside it (tools/dread/runlock.py; a dead holder's lock is taken over), waiting up to TIMES_WAIT seconds."""
+    from dread import runlock
+    return runlock.RunLock(path.parent, "equiv_audit.py (writing " + path.name + ")",
+                           wait=TIMES_WAIT if wait is None else wait, worktree=ROOT, name=path.name + ".lock",
+                           export=False, **kw)
 
 
 PULL_REF = re.compile(r"refs/pull/(\d+)/")
