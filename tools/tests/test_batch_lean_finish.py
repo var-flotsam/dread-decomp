@@ -1241,10 +1241,92 @@ class Steps(Base):
                                          "equiv_test: 1 proved (40 bytes; walk 1, symbolic 0)\n")
         self.assertEqual(self.finish()[0], 0)
         ks = self.keys()
-        self.assertEqual(self.calls[ks.index("drafts promote")][-3:], ["drafts/game/A.cpp", "drafts/game/B.cpp",
-                                                                      "--write"])
-        self.assertEqual(self.calls[ks.index("equiv_test")][-2:], ["src/game/B.cpp", "--write"])
+        self.assertEqual(self.calls[ks.index("drafts promote")][-5:-2], ["drafts/game/A.cpp", "drafts/game/B.cpp",
+                                                                        "--write"])
+        self.assertEqual(self.calls[ks.index("drafts promote")][-2:],
+                         ["--verdicts", str(self.out / "promote_verdicts.json")])
+        # one run judges the registers-only draft before promote, one records the moved file's verdict
+        judged = [c for c, k in zip(self.calls, ks) if k == "equiv_test"]
+        self.assertEqual(judged[0][-3:-2], ["drafts/game/B.cpp"])
+        self.assertEqual(judged[-1][-2:], ["src/game/B.cpp", "--write"])
+        self.assertLess(ks.index("equiv_test"), ks.index("drafts promote"))
         self.assertEqual(self.state()["steps"]["8"]["facts"]["moved_proved"], 1)
+
+    def promote_draft(self, rel="drafts/game/B.cpp", text="int f() { return 1; }\n"):
+        """A registers-only draft on disk, its row, and a judging stand-in that counts its runs and writes a
+        verdict to the --json progress file as equiv_test.py does (`verdict`), then optionally times out."""
+        (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / rel).write_text(text, encoding="utf-8")
+        self.rows = [{"address": "0x7100000200", "file": rel, "difference": "registers or order"}]
+        self.answers["drafts promote"] = (0, "not yet  0x7100000200  " + rel + "\n       b: registers or order\n"
+                                             "drafts: 0 moved to src/, 0 held,1 not ready\n")
+        self.judged = []
+
+        def judge(cmd, verdict="inconclusive", timeout=False):
+            if "--write" in cmd:
+                return 0, "equiv_test: 0 proved\n"
+            self.judged.append(cmd)
+            out = Path(cmd[cmd.index("--json") + 1])
+            with out.with_suffix(".jsonl").open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"file": rel, "address": "0x7100000200", "digest": "d1", "verdict": verdict,
+                                     "detail": "x"}) + "\n")
+            if timeout:
+                raise subprocess.TimeoutExpired(cmd, 1)
+            return 0, f"{verdict}  0x7100000200  {rel}  x\nequiv_test: 0 proved, 1 cannot be judged\n"
+        return judge
+
+    def test_a_rerun_of_promote_reuses_verdicts_for_the_same_text_and_release(self):
+        judge = self.promote_draft()
+        self.answers["equiv_test"] = judge
+        self.assertEqual(self.finish()[0], 0)
+        self.assertEqual(len(self.judged), 1)
+        self.assertEqual(self.state()["steps"]["8"]["facts"]["judged"], 1)
+        # the same text, the same tools: the inconclusive draft is not judged again, and promote gets its verdict
+        self.finish(start=8)
+        self.assertEqual(len(self.judged), 1)
+        self.assertEqual(self.state()["steps"]["8"]["facts"]["verdicts_reused"], 1)
+        given = json.loads((self.out / "promote_verdicts.json").read_text(encoding="utf-8"))
+        self.assertEqual([(o["address"], o["verdict"]) for o in given], [("0x7100000200", "inconclusive")])
+        # an edit of the draft, or of a tool, is judged again
+        (self.root / "drafts/game/B.cpp").write_text("int f() { return 2; }\n", encoding="utf-8")
+        self.finish(start=8)
+        self.assertEqual(len(self.judged), 2)
+        (self.root / "tools" / "equiv_test.py").write_text("RULES = 99\n", encoding="utf-8")
+        self.finish(start=8)
+        self.assertEqual(len(self.judged), 3)
+
+    def test_a_header_the_draft_includes_is_part_of_its_text(self):
+        judge = self.promote_draft(text='#include "game/A.h"\nint f() { return 1; }\n')
+        (self.root / "include" / "game").mkdir(parents=True)
+        (self.root / "include" / "game" / "A.h").write_text("struct A { int x; };\n", encoding="utf-8")
+        self.answers["equiv_test"] = judge
+        self.finish()
+        self.finish(start=8)
+        self.assertEqual(len(self.judged), 1)
+        (self.root / "include" / "game" / "A.h").write_text("struct A { long x; };\n", encoding="utf-8")
+        self.finish(start=8)
+        self.assertEqual(len(self.judged), 2)
+
+    def test_verdicts_a_timed_out_promote_reached_are_kept_for_the_rerun(self):
+        judge = self.promote_draft()
+        self.answers["equiv_test"] = lambda cmd: judge(cmd, timeout=True)
+        code, out = self.finish()
+        self.assertEqual((code, self.state()["next"]), (2, 8))
+        self.assertIn("ran past its 60 minutes", out)
+        self.assertEqual(len(self.judged), 1)
+        self.answers["equiv_test"] = judge
+        self.assertEqual(self.finish()[0], 0)
+        self.assertEqual(len(self.judged), 1)   # the verdict reached before the stop was taken, not judged again
+        self.assertEqual(self.state()["steps"]["8"]["facts"]["verdicts_reused"], 1)
+
+    def test_a_reused_proved_verdict_still_goes_through_promote_s_digest_check(self):
+        judge = self.promote_draft()
+        self.answers["equiv_test"] = lambda cmd: judge(cmd, verdict="proved")
+        self.finish()
+        self.finish(start=8)
+        self.assertEqual(len(self.judged), 1)
+        ks = self.keys()
+        self.assertIn("--verdicts", self.calls[ks.index("drafts promote")])
 
     def test_a_moved_file_without_a_proof_stops_with_the_way_back(self):   # first review, scenario 4
         self.rows = [{"address": "0x7100000200", "file": "drafts/b.cpp", "difference": "registers or order"}]
@@ -1259,15 +1341,19 @@ class Steps(Base):
 
     def test_promote_output_that_does_not_add_up_stops_before_equiv_test(self):   # first review, scenario 4b
         self.rows = [{"address": "0x7100000200", "file": "drafts/b.cpp", "difference": "registers or order"}]
+        self.answers["equiv_test"] = (0, "proved  0x7100000200  drafts/b.cpp  walk\nequiv_test: 1 proved\n")
         self.answers["drafts promote"] = (0, "moved 7100000200 src/game/b.cpp\n")
-        self.assertEqual(self.finish()[0], 2)
-        self.assertNotIn("equiv_test", self.keys())
+        code, out = self.finish()
+        self.assertEqual(code, 2)
+        self.assertIn("drafts.py promote printed no summary line", out)
+        writes = lambda: [c for c, k in zip(self.calls, self.keys()) if k == "equiv_test" and "--write" in c]
+        self.assertEqual(writes(), [])
         self.answers["drafts promote"] = (0, "moved 7100000200 src/game/b.cpp\ndrafts: 1 moved to src/, 0 held,0 not "
                                              "ready\n")
         code, out = self.finish()
         self.assertEqual(code, 2)
         self.assertIn("says 1 moved but 0", out)
-        self.assertNotIn("equiv_test", self.keys())
+        self.assertEqual(writes(), [])
 
     def test_a_held_draft_is_reported_not_stopped_on(self):
         self.rows = [{"address": "0x7100000100", "file": "drafts/game/A.cpp", "difference": "match"}]
