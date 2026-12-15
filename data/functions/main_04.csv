@@ -1160,7 +1160,7 @@ address,size,name,name_source,subsystem,status
 0x7100436eb4,188,CChozoCommanderKiStrikeAttack::refl_CopyConstruct,reflection,game/ai,O
 0x7100436f70,188,CChozoCommanderKiStrikeAttack::refl_MoveConstruct,reflection,game/ai,O
 0x710043702c,12,CChozoCommanderKiStrikeAttack::refl_Destroy,reflection,game/ai,O
-0x7100437038,132,CChozoCommanderKiStrikeAttack::refl_CopyAssign,reflection,game/ai,U
+0x7100437038,132,CChozoCommanderKiStrikeAttack::refl_CopyAssign,reflection,game/ai,O
 0x71004370bc,132,CChozoCommanderKiStrikeAttack::refl_MoveAssign,reflection,game/ai,O
 0x7100437140,200,fn_7100437140,unknown,game/ai?,O
 0x7100437208,4,CChozoCommanderLandingSlamAttack::refl_AddAttributes,reflection,game/ai,O
@@ -2118,7 +2118,7 @@ address,size,name,name_source,subsystem,status
 0x7100466a1c,356,fn_7100466a1c,unknown,game/ai?,O
 0x7100466b80,248,fn_7100466b80,unknown,game/ai?,U
 0x7100466c78,220,fn_7100466c78,unknown,game/ai?,O
-0x7100466d54,644,fn_7100466d54,unknown,game/ai?,U
+0x7100466d54,644,fn_7100466d54,unknown,game/ai?,O
 0x7100466fd8,720,fn_7100466fd8,unknown,game/ai?,O
 0x71004672a8,560,fn_71004672a8,unknown,game/ai?,O
 0x71004674d8,684,fn_71004674d8,unknown,game/ai?,O
