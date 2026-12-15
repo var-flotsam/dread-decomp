@@ -462,7 +462,7 @@ def rules_current(row: dict, kept: dict[str, frozenset[int]] | None = None) -> b
 
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
 STALE = "stale"   # a claim whose code changed since it was judged (tools/check.py --update: demoted()); counts nowhere
-PROOFS ={"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
+PROOFS = {"walk":"the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
 WORK = ROOT / "build" / "equiv"
 MIN_COMPARED = 4         # inputs whose comparison reached a verdict, at least, for a pass
