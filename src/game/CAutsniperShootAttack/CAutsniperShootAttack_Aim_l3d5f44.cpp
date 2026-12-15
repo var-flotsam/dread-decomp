@@ -9,6 +9,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAutsniperShootAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/PropertyBag.h"
@@ -22,7 +23,6 @@ using base::reflection::ReflectedObject;
 struct UnkGrappleAnswer_b50;
 struct UnkAutsniperTimeline_b60a2;
 
-extern u8 g_unk_71016492a8;  // reached through the GOT
 // The string ids of the two aim values, reached PC-relative.
 extern char g_unk_71726bf820[] __attribute__((visibility("hidden")));
 
