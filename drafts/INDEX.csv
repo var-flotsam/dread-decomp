@@ -608,7 +608,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71003b4c7c,1096,drafts/game/CAutclastChargeAttack/fn_71003b4c7c.cpp,control flow,13.5,229,lean-r2ki,original keeps a keep-going flag after the corner step (ours threads it away); stack slot order of the side-pa
 0x71003b514c,2248,drafts/game/CAutclastChargeAttack/fn_71003b514c.cpp,calls,15.8,464,lean-callee1,calls 48 vs 46: original keeps three copies of the probe-box destructor (break and two returns; one storing an
 0x71003b5a14,776,drafts/game/CAutclastChargeAttack/fn_71003b5a14.cpp,operations,58.8,80,lean-r2ki,stack layout: the two side-pair temporaries share a slot in ours (frame 0xd0 vs 0xe0); tunable field load orde
-0x71003b5d1c,84,drafts/game/CAutclastChargeAttack/fn_71003b5d1c.cpp,conditions,95.2,1,lean-b6,final csel arm order and condition (pl vs mi); only compare select differs
 0x71003b5fb0,904,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_SetState_l3b5fb0.cpp,operations,3.5,213,lean-m,original keeps the movement point (+0x8c/+0x90) in integer registers x23/x24 (bit copies); ours in s8/s9; fram
 0x71003b6584,1068,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_Hit_l3b6584.cpp,operations,47.6,139,lean-t,contact struct (vtable g_unk_7101a20ed8) construction order/registers differ; 2 extra insns; rest of tail unch
 0x71003b6da4,604,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_Charge_l3b6da4.cpp,registers or order,88.7,17,lean-m,float register choice for the facing vector and loop counter order in the entry-construct loop
