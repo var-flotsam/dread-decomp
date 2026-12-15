@@ -325,11 +325,12 @@ python tools/asmdiff.py --version 2.1.0 build/obj/foo.o [-v] [--no-reloc]
 
 ### `tools/nearcopy.py`
 
-Rank U functions in an address range by how close they are to an O function of the same size.
+Find functions whose code is a matched function's under other targets, and land the exact copies.
 
 ```sh
-python tools/nearcopy.py --version 2.1.0 LO HI [--min 36] [--top 200]
+python tools/nearcopy.py --version 2.1.0 LO HI [--min 4] [--top 200] [--status U,m,M,W] [--partners O]
 python tools/nearcopy.py --version 2.1.0 --refs U O
+python tools/nearcopy.py --version 2.1.0 --land [ADDR ...] [--write] [--no-family] [--over-ceiling] [--json OUT]
 ```
 
 ### `tools/idiom.py`
@@ -698,6 +699,14 @@ python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--writ
 python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write] [--verdicts JSON ...]
 python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
 python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
+```
+
+### `tools/drafts_regrade.py`
+
+Regrade the held byte matches of drafts/ and list the ones that would land now, promoting nothing.
+
+```sh
+python tools/drafts_regrade.py --version 2.1.0 [--all] [--jobs N] [--json OUT]
 ```
 
 ### `tools/fakematch.py`
