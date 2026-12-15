@@ -371,6 +371,35 @@ class Index(unittest.TestCase):
             drafts.read_index()
         self.assertIn("its header is address,size", str(e.exception))
 
+    def test_anything_but_a_row_file_in_the_folder_is_refused(self):
+        # (review of #1277: a reader that skipped one lost its row, and `git add drafts/index` would track it)
+        drafts.write_index([index_row("0x7100000100")])
+        good = (self.dir / "0x7100000100.csv").read_text(encoding="utf-8")
+        for name in ("0x7100000200.CSV", "0x7100000200.csv.tmp", "7100000200.csv", "0x07100000200.csv",
+                     "0x7100000A00.csv", "notes.txt"):
+            with self.subTest(name=name):
+                (self.dir / name).write_text(good.replace("0x7100000100", "0x7100000200"), encoding="utf-8")
+                try:
+                    with self.assertRaises(SystemExit) as e:
+                        drafts.read_index()
+                    self.assertIn(f"drafts/index/{name}: not a row file", str(e.exception))
+                finally:
+                    (self.dir / name).unlink()
+        (self.dir / "0x7100000300.csv").mkdir()
+        with self.assertRaises(SystemExit) as e:
+            drafts.read_index()
+        self.assertIn("0x7100000300.csv: not a row file", str(e.exception))
+        (self.dir / "0x7100000300.csv").rmdir()
+        for written in ("7100000100", " 0x7100000100", "0X7100000100", "0x07100000100"):
+            with self.subTest(address=written):
+                (self.dir / "0x7100000100.csv").write_text(good.replace("\n0x7100000100,", f"\n{written},"),
+                                                           encoding="utf-8")
+                with self.assertRaises(SystemExit) as e:
+                    drafts.read_index()
+                self.assertIn(f"its address is written {written!r}", str(e.exception))
+        (self.dir / "0x7100000100.csv").write_text(good, encoding="utf-8")
+        self.assertEqual([r["address"] for r in drafts.read_index()], ["0x7100000100"])
+
     def test_no_folder_is_no_rows(self):
         self.assertEqual(drafts.read_index(), [])
 
@@ -438,6 +467,60 @@ class LegacyImport(unittest.TestCase):
                                "0x7100000500": ""})   # 0x...300 the branch removed; main's own changes kept
         self.assertIn("2 rows of", out.getvalue())
         self.assertIn("1 removed", out.getvalue())
+
+    def test_a_row_both_sides_changed_is_a_conflict(self):
+        # (review of #1277: the import wrote the branch's row over main's change, and brought back a row main had
+        # removed, where the table driver conflicts)
+        base = [index_row("0x7100000100"), index_row("0x7100000200"), index_row("0x7100000300"),
+                index_row("0x7100000600"), index_row("0x7100000700")]
+        current = [index_row("0x7100000100"), index_row("0x7100000200", note="main's"),   # main changed 200,
+                   index_row("0x7100000500", note="main's"), index_row("0x7100000600", note="both"),  # removed 300,
+                   index_row("0x7100000700", note="main's")]                          # added 500, changed 600, 700
+        mine = [index_row("0x7100000100", note="mine"), index_row("0x7100000200", note="mine"),
+                index_row("0x7100000300", note="mine"), index_row("0x7100000400"),
+                index_row("0x7100000500", note="mine"), index_row("0x7100000600", note="both")]   # removed 700
+        put, removed = drafts_index.legacy_changes(mine, base)
+        self.assertEqual(drafts_index.legacy_conflicts(put, removed, base, current), [
+            "0x7100000200: main changed it, this branch changed it",
+            "0x7100000300: main removed it, this branch changed it",
+            "0x7100000500: main added it, this branch added it",
+            "0x7100000700: main changed it, this branch removed it"])   # 100 and 400 the branch alone; 600 the same
+        self.assertEqual(drafts_index.legacy_conflicts(put, removed, base, base), [])   # main changed nothing
+
+    def test_the_command_stops_on_a_conflict_and_writes_nothing(self):
+        # the review's import_case2: main regraded B and removed C (promoted); the branch changed A, B and C, added D
+        with tempfile.TemporaryDirectory() as tmp:
+            old = drafts.INDEX
+            drafts.INDEX = Path(tmp) / "index"
+            try:
+                drafts_index.write([index_row("0x7100000100"), index_row("0x7100000200", note="b-main-note")],
+                                   drafts.INDEX)
+                before = {p.name: p.read_bytes() for p in drafts.INDEX.iterdir()}
+                legacy = Path(tmp) / "INDEX.csv"
+                legacy.write_text(drafts_index.table_text([
+                    index_row("0x7100000100", note="a"), index_row("0x7100000200", note="b"),
+                    index_row("0x7100000300", note="c-branch"), index_row("0x7100000400", note="d")]),
+                    encoding="utf-8")
+                base = drafts_index.table_text([index_row("0x7100000100"), index_row("0x7100000200"),
+                                                index_row("0x7100000300")])
+                args = type("A", (), {"import_": legacy, "base": "BASE", "out": None})()
+                real = drafts.subprocess.run
+                drafts.subprocess.run = lambda cmd, **kw: type("R", (), {"returncode": 0, "stdout": base,
+                                                                         "stderr": ""})()
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(SystemExit) as e:
+                        drafts.cmd_index(args)
+                finally:
+                    drafts.subprocess.run = real
+                after = {p.name: p.read_bytes() for p in drafts.INDEX.iterdir()}
+            finally:
+                drafts.INDEX = old
+        self.assertEqual(after, before)   # nothing written: not A's or D's rows either
+        self.assertIn("CONFLICT  0x7100000200: main changed it, this branch changed it", out.getvalue())
+        self.assertIn("CONFLICT  0x7100000300: main removed it, this branch changed it", out.getvalue())
+        self.assertNotIn("0x7100000100", out.getvalue())
+        self.assertIn("2 rows", str(e.exception))
+        self.assertIn("nothing was written", str(e.exception))
 
     def test_the_view_command_writes_the_table(self):
         with tempfile.TemporaryDirectory() as tmp:

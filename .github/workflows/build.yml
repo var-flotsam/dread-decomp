@@ -61,11 +61,12 @@ env:
   TOOL_TEST_PATHS: >-
     ^tools/|^\.github/|^\.claude/|^docs/|^(CLAUDE|CONTRIBUTING|README)\.md$|^lib/|^\.git(modules|attributes)$|^data/(?!functions/|(inline_statics|reloc_ceiling|equivalence|verdict_runs)\.csv$)
   # Changed paths that run the compile steps on a pull request (the unset reads, the matching build, the port sweep):
-  # what they compile (src/, include/, lib/ and its submodules, port/), the toolchain pins, this workflow, and every
-  # tools/ module those steps load (check.py, port_sweep.py, fakematch.py, fetch_toolchains.py, fetch_sources.py and
-  # what they import when loaded; tools/tests/test_workflow_triggers.py keeps the list whole). One line.
+  # what they compile (src/, include/, lib/ and its submodules, port/), the toolchain pins, .gitattributes (which can
+  # change the bytes a checkout writes), this workflow, and every tools/ module those steps load (check.py,
+  # port_sweep.py, fakematch.py, fetch_toolchains.py, fetch_sources.py and what they import when loaded;
+  # tools/tests/test_workflow_triggers.py keeps the list whole). One line.
   COMPILE_PATHS: >-
-    ^(src|include|lib|port)/|^data/(toolchains|sources)\.json$|^\.gitmodules$|^\.github/workflows/build\.yml$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|buildcfg|fakematch|hostenv|asmdiff|changed_paths|equiv_test|equiv_audit|ref_check|progress|nso|nso2elf)\.py$|^tools/port_sweep|^tools/fetch_
+    ^(src|include|lib|port)/|^data/(toolchains|sources)\.json$|^\.git(modules|attributes)$|^\.github/workflows/build\.yml$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|buildcfg|fakematch|hostenv|asmdiff|changed_paths|equiv_test|equiv_audit|ref_check|progress|nso|nso2elf)\.py$|^tools/port_sweep|^tools/fetch_
 
 # A newer run of the same ref cancels the running one.
 concurrency:

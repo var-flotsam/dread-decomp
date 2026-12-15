@@ -163,7 +163,8 @@ class Triggers(unittest.TestCase):
                                       "fetch_sources.py", "buildcfg.py")]
         loaded = {p.relative_to(ROOT).as_posix() for p in closure(*starts, at_load=True)}
         inputs = loaded | {"src/game/a.cpp", "include/game/a.h", "lib/lua/x.c", "lib/nnsdk", "port/CMakeLists.txt",
-                           "data/toolchains.json", "data/sources.json", ".gitmodules", ".github/workflows/build.yml"}
+                           "data/toolchains.json", "data/sources.json", ".gitmodules", ".gitattributes",
+                           ".github/workflows/build.yml"}
         missing = sorted(p for p in inputs if not pattern.search(p))
         self.assertEqual(missing, [], "add these to COMPILE_PATHS in .github/workflows/build.yml: a pull request that "
                                       "changes them would compile nothing")
@@ -206,6 +207,82 @@ def step_conditions(src: str) -> dict[str, str]:
                 break
         out[m.group(2)] = cond
     return out
+
+
+def jobs_of(src: str) -> dict[str, dict[str, str]]:
+    """job id -> {'if': its condition (a folded one's lines joined), 'name', 'needs', 'runs-on'} ('' when absent)."""
+    lines = src.splitlines()
+    at = next(i for i, ln in enumerate(lines) if ln.rstrip() == "jobs:")
+    out = {}
+    for i, ln in enumerate(lines[at + 1:], at + 1):
+        m = re.fullmatch(r"  ([A-Za-z0-9_-]+):\s*", ln)
+        if not m:
+            continue
+        body = block(lines, i)
+        job = {"if": "", "name": "", "needs": "", "runs-on": ""}
+        for j, b in enumerate(body):
+            k = re.fullmatch(r"    (if|name|needs|runs-on):\s*(.*?)\s*", b)
+            if not k:
+                continue
+            value = k.group(2)
+            if value == ">-":
+                value = " ".join(x.strip() for x in block(body, j) if x.strip())
+            job[k.group(1)] = value
+        out[m.group(1)] = job
+    return out
+
+
+class SkipRules(unittest.TestCase):
+    """What tools/merge_ready.py counts a skip by is what the workflows do (review of #1277): a skip counts only where
+    neither the repository variable nor the pull request's own copy of a workflow can have caused it."""
+
+    # The check job's condition and the witness's: the same first three clauses, then opposite ones.
+    COMMON = ("!cancelled() && vars.SELF_HOSTED_CHECK == 'true' && "
+              "(github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == "
+              "github.repository) && ")
+    RUNS = "(needs.changes.result != 'success' || needs.changes.outputs.decomp == 'true')"
+    SKIPS = "(needs.changes.result == 'success' && needs.changes.outputs.decomp != 'true')"
+
+    def test_the_check_job_s_condition(self):
+        jobs = jobs_of(text("check-local.yml"))
+        self.assertEqual(jobs["check"]["name"], "check")
+        self.assertEqual(jobs["check"]["needs"], "changes")
+        self.assertEqual(jobs["check"]["if"], self.COMMON + self.RUNS)
+
+    def test_the_witness_runs_exactly_when_the_check_is_skipped_by_its_rule(self):
+        import merge_ready
+        src = text("check-local.yml")
+        name, workflow = merge_ready.CHECK_WITNESS
+        self.assertEqual(next(ln for ln in src.splitlines() if ln.startswith("name:")), f"name: {workflow}")
+        witness = [j for j in jobs_of(src).values() if j["name"] == name]
+        self.assertEqual(len(witness), 1, f"one job named {name!r} in check-local.yml")
+        self.assertEqual(witness[0]["if"], self.COMMON + self.SKIPS)
+        self.assertEqual(witness[0]["needs"], "changes")
+        self.assertEqual(witness[0]["runs-on"], "ubuntu-latest")   # it holds no self-hosted runner
+
+    def test_the_files_that_decide_the_check_skip(self):
+        import merge_ready
+        from tools.tests.test_decomp_paths import closure
+        helper = ROOT / "tools" / "changed_paths.py"
+        src = text("check-local.yml")
+        self.assertIn("python3 tools/changed_paths.py", src)
+        deciding = {".github/workflows/check-local.yml"} | {
+            p.relative_to(ROOT).as_posix() for p in closure(helper, at_load=True)}
+        self.assertEqual(sorted(deciding - merge_ready.CHECK_RULES), [],
+                         "add these to CHECK_RULES in tools/merge_ready.py: they decide whether the check is skipped")
+        # each is an input of the check, so a pull request that changes one runs it, and refusing its skip costs nothing
+        pattern = re.compile(decomp_paths(src))
+        self.assertEqual(sorted(p for p in merge_ready.CHECK_RULES if not pattern.search(p)), [])
+
+    def test_documentation_is_build_s_docs_only_rule(self):
+        import merge_ready
+        script = step_run(text("build.yml"), "- id: diff")
+        m = re.search(r"changed_paths\.py match --invert --list \"\$RUNNER_TEMP/changed\.txt\" '([^']+)'", script)
+        self.assertIsNotNone(m, "build.yml's docs-only step no longer matches documentation as it did")
+        self.assertEqual(merge_ready.DOCS.pattern, m.group(1))
+        self.assertEqual(jobs_of(text("build.yml"))["compile"]["if"],
+                         "!cancelled() && (needs.docs-only.result != 'success' || "
+                         "needs.docs-only.outputs.docs_only != 'true')")
 
 
 class MovedGates(unittest.TestCase):
@@ -272,22 +349,7 @@ class Nightly(unittest.TestCase):
 
     def jobs(self) -> dict[str, str]:
         """job id -> its `if:` (folded lines joined), read from nightly.yml."""
-        lines = text("nightly.yml").splitlines()
-        at = next(i for i, ln in enumerate(lines) if ln.rstrip() == "jobs:")
-        out = {}
-        for i, ln in enumerate(lines[at + 1:], at + 1):
-            m = re.fullmatch(r"  ([A-Za-z0-9_-]+):\s*", ln)
-            if not m:
-                continue
-            body = block(lines, i)
-            cond = next((j for j, b in enumerate(body) if b.strip().startswith("if:")), None)
-            if cond is None:
-                out[m.group(1)] = ""
-                continue
-            first = body[cond].strip()[len("if:"):].strip()
-            rest = [b.strip() for b in block(body, cond)] if first == ">-" else []
-            out[m.group(1)] = " ".join([first] if first != ">-" else rest)
-        return out
+        return {job: j["if"] for job, j in jobs_of(text("nightly.yml")).items()}
 
     def test_every_trigger_starts_a_job(self):
         # (until package 9 the schedule and the manual trigger started none: friction audit, "empty triggers")
@@ -313,6 +375,24 @@ class Nightly(unittest.TestCase):
         self.assertIn("--summary $env:GITHUB_STEP_SUMMARY", script)
         for never in ("--write", "git push", "git commit", "promote"):
             self.assertNotIn(never, script)
+
+    def test_the_regrade_leaves_no_untracked_source(self):
+        # (review of #1277: a stopped promote dry run left its copy in src/, which the next check on that runner,
+        # clean: false, compiled)
+        conds = step_conditions(text("nightly.yml"))
+        self.assertEqual(conds["Untracked files under src/ removed (before)"], "")
+        self.assertEqual(conds["Untracked files under src/ removed (after)"], "always()")
+        lines = text("nightly.yml").splitlines()
+        order = [ln.strip() for ln in lines if ln.strip().startswith("- name: ")]
+        self.assertEqual(order[-3:], ["- name: Untracked files under src/ removed (before)",
+                                      "- name: Drafts that would land now (tools/drafts_regrade.py --all)",
+                                      "- name: Untracked files under src/ removed (after)"])
+        for when in ("before", "after"):
+            script = step_run(text("nightly.yml"), f"- name: Untracked files under src/ removed ({when})")
+            self.assertIn("ls-files --others --exclude-standard -- src", script)   # untracked, not ignored, src/ only
+            self.assertIn("Remove-Item -LiteralPath $f -Force", script)
+            self.assertNotIn("-Recurse", script)
+            self.assertNotIn("clean", script)
 
 
 class PushFilter(unittest.TestCase):

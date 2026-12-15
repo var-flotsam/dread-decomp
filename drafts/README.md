@@ -45,7 +45,11 @@ python tools/drafts.py index --import OLD.csv --base REF   # a branch cut before
 
 A branch cut before the split that still changes `INDEX.csv` resolves its merge of `main` by taking `main`'s
 deletion of `INDEX.csv`, after `python tools/drafts.py index --import drafts/INDEX.csv --base <merge base>` has
-written its own changes into `index/` (only the rows it added, changed or removed against the merge base).
+written its own changes into `index/` (only the rows it added, changed or removed against the merge base). A row
+that `main` changed or removed too since the merge base stops the import, which names it and writes nothing, as the
+table driver conflicts on a row both sides changed: make that row of the old table `main`'s (its file in `index/`
+as it is now, or no row where `main` removed it), run the import again, then make the branch's own change in the
+row's file.
 
 ## When a draft stops building
 
@@ -54,8 +58,8 @@ A header move or rename in `src/` and `include/` that does not reach `drafts/` b
 
 - `python tools/drafts.py build-check [--base origin/main]` compiles every draft (syntax only, no dump) and
   lists the ones that do not build with their first error; with `--base`, the ones the branch breaks and
-  repairs. The hosted `compile` job runs it on every pull request and puts "this pull request breaks N
-  drafts" in the job summary. A report, not a gate.
+  repairs. It is run by hand (friction audit A72: the hosted `compile` job no longer runs it); `--summary FILE`
+  writes the report as Markdown. A report, not a gate.
 - The rewriting tools take drafts along: `tools/rename.py` and `tools/rename_global.py` rewrite them;
   `tools/hub_migrate.py` and `tools/struct_migrate.py` give a draft the edit `src/` got and keep it where the
   draft compiles to the same code; `tools/gen_class_getters.py` keeps a getter a draft still calls.

@@ -21,14 +21,21 @@ procedure then merges the train's own pull request like any other.
 
 1. **Is it yours to merge?** The coordinator of a piece of work merges it; the owner merges major, sweeping
    revisions of `main`. When unsure whether a change is sweeping, ask, and do not run the script.
-2. **Skips** need no reading of logs (friction audit A04, 2026-12-15). Each skip is its workflow's own rule, and
-   `tools/merge_ready.py` counts one only by the job that decides it, finished `SUCCESS` on the same head:
-   - `check` SKIPPED counts when the `changes` job of `check (self-hosted)` succeeded (no input of the matching
-     build changed, or a check with the same inputs already passed) and the pull request is not a fork's. On a
-     fork's pull request, run the check by hand (`check-local.yml`, workflow_dispatch on the branch) or ask.
-   - `compile` SKIPPED counts when `build`'s `docs-only` job succeeded (it skips compile only when every changed
-     path is documentation).
+2. **Skips** need no reading of logs (friction audit A04, 2026-12-15). `tools/merge_ready.py` counts one only where
+   neither the repository variable nor the pull request's own copy of a workflow can have caused it (GitHub runs
+   the pull request's copy; review of #1277):
+   - `compile` SKIPPED counts when every path the pull request changes (GitHub's list, a rename's old path too) is
+     documentation by `build`'s `docs-only` rule: under `docs/`, `CLAUDE.md`, or a `.md` under `port/`.
+   - `check` SKIPPED counts when the job `check not needed` of `check (self-hosted)` succeeded on the head (it runs
+     exactly when the check is skipped by its own rule; the variable `SELF_HOSTED_CHECK` unset leaves it skipped),
+     the pull request is not a fork's, and it changes none of the files that decide that skip (`check-local.yml`,
+     `tools/changed_paths.py` and what it loads). On a fork's pull request, run the check by hand
+     (`check-local.yml`, workflow_dispatch on the branch) or ask.
    - `policy` SKIPPED never counts.
+   The script fetches the changed files (GitHub's files API, once per head) only when a skip needs them. A pull
+   request whose checks ran before `check not needed` existed stops on its skipped check: merging `main` into it
+   (`python tools/merge_main.py update <n> --expect <sha>`, which the script does by itself while it is `BEHIND`)
+   runs the workflows again.
 3. **A changed base.** After changing a stacked pull request's base to `main`, wait for the new runs; the script
    reads only the current head's checks.
 
@@ -51,7 +58,7 @@ before `gh pr merge` it reads the state again and goes on only if it is still `C
 | State | Action |
 |---|---|
 | policy, compile and check finished SUCCESS on the head (or a skip that counts), `CLEAN` | `gh pr merge <n> --merge --match-head-commit <sha>`; prints `MERGED`; then the main checkout fast-forwarded if safe |
-| a required check failed, was cancelled or is missing (even when `BEHIND`), a skip that does not count | stops |
+| a required check failed, was cancelled or is missing (even when `BEHIND`), a skip that does not count (unless `BEHIND` or `DIRTY` on a `claude/*` branch of this repository: then the update below) | stops |
 | `BEHIND` or `DIRTY`, on a `claude/*` branch of var-flotsam/dread-decomp | `merge_main.py update`: `main` merged into the branch in a scratch worktree with the table driver and pushed, then waits for the new runs; a conflict the driver cannot settle stops, naming the files |
 | `BEHIND` or `DIRTY`, on a fork's branch or any other branch | stops: ask the owner |
 | a required check running or not yet queued | waits |

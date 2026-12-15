@@ -39,8 +39,8 @@ python tools/train.py status <the train's number>                  # after MERGE
 `claude/train-<date>-<k>` branch, and never forces anything. A member boards once its own policy passed: its
 compile and check need not have run, since the train's run covers the whole tree (one check.py on the final tree;
 a member whose compile or check finished failing stays behind). `merge.sh` merges the train's pull request only
-when policy, compile and check finished on the train's head and GitHub says `CLEAN`; a skip there counts by the job
-that decides it, as for any pull request (/dread-merge, "Skips").
+when policy, compile and check finished on the train's head and GitHub says `CLEAN`; a skip there counts by the
+same rule as for any pull request (/dread-merge, "Skips").
 
 | What happens | What to do |
 |---|---|

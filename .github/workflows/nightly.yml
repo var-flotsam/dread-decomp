@@ -81,6 +81,18 @@ jobs:
         with:
           submodules: true
           clean: false
+      # The promote dry run (tools/drafts.py promote, which drafts_regrade.py runs) puts each draft's copy into src/
+      # and takes it off again; a run stopped in between (cancelled, or the time limit) would leave an untracked file
+      # under src/ in this checkout, which a check on this runner (clean: false) would then compile (review of
+      # #1277). So the files under src/ that git neither tracks nor ignores are removed before the run and after it,
+      # whatever happened; nothing outside src/.
+      - name: Untracked files under src/ removed (before)
+        shell: powershell
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $left = @(git -c core.quotepath=off ls-files --others --exclude-standard -- src)
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          foreach ($f in $left) { if ($f) { Remove-Item -LiteralPath $f -Force; Write-Output "removed $f" } }
       - name: Drafts that would land now (tools/drafts_regrade.py --all)
         shell: powershell
         run: |
@@ -90,3 +102,11 @@ jobs:
           $jobs = if ($env:NUMBER_OF_PROCESSORS) { $env:NUMBER_OF_PROCESSORS } else { '8' }
           & $py tools/drafts_regrade.py --version 2.1.0 --all --jobs $jobs --summary $env:GITHUB_STEP_SUMMARY
           exit $LASTEXITCODE
+      - name: Untracked files under src/ removed (after)
+        if: always()
+        shell: powershell
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $left = @(git -c core.quotepath=off ls-files --others --exclude-standard -- src)
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          foreach ($f in $left) { if ($f) { Remove-Item -LiteralPath $f -Force; Write-Output "removed $f" } }

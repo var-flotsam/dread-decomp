@@ -11,7 +11,8 @@ conflict only where both change one draft's row.
 
 The whole table is a view, generated and never tracked: `python tools/drafts.py index` writes it to
 build/drafts/INDEX.csv. A branch cut before the split that still changes drafts/INDEX.csv carries its rows across
-with `python tools/drafts.py index --import drafts/INDEX.csv --base <the merge base>` (legacy_changes()).
+with `python tools/drafts.py index --import drafts/INDEX.csv --base <the merge base>` (legacy_changes()); a row that
+main changed too since the merge base stops it, as the table driver conflicts on one (legacy_conflicts()).
 
 Standard library only.
 """
@@ -21,11 +22,13 @@ from __future__ import annotations
 import csv
 import io
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FIELDS = ["address", "size", "file", "difference", "similarity", "differing_instructions", "from", "note"]
 DIR = ROOT / "drafts" / "index"
+ROW_FILE = re.compile(r"0x(?:0|[1-9a-f][0-9a-f]*)\.csv")   # file_name()'s form: lower-case hex, no leading zero
 LEGACY = "drafts/INDEX.csv"   # the one table the rows were before the split (read by --import and by tools/daily.py)
 
 
@@ -89,17 +92,19 @@ def parse_file(text: str, where: str) -> dict:
 
 
 def read(folder: Path | None = None) -> list[dict]:
-    """Every row, in address order ([] when there is no folder). Each file must be named for its row's address
-    (file_name()); a file of another name or a malformed one is refused (Malformed), before a caller changes
-    anything."""
+    """Every row, in address order ([] when there is no folder). The folder holds row files only, each named for its
+    row's address (file_name()) and that address written the same way in the row; anything else in it (another name,
+    `.CSV`, a leftover `.tmp` of an interrupted put(), a folder) or a malformed file is refused (Malformed), before a
+    caller changes anything: a reader that skipped it would lose a row, and `git add drafts/index` would track it."""
     folder = DIR if folder is None else Path(folder)
     if not folder.is_dir():
         return []
     rows = []
     for entry in sorted(os.scandir(folder), key=lambda e: e.name):
-        if not entry.name.endswith(".csv") or not entry.is_file():
-            continue
         where = f"drafts/index/{entry.name}"
+        if not ROW_FILE.fullmatch(entry.name) or not entry.is_file():
+            raise Malformed(f"{where}: not a row file (drafts/index/0x<address in lower-case hex>.csv, a file; a "
+                            "<name>.tmp is left by an interrupted write: remove it)")
         with open(entry.path, encoding="utf-8", newline="") as fh:
             row = parse_file(fh.read(), where)
         try:
@@ -108,6 +113,8 @@ def read(folder: Path | None = None) -> list[dict]:
             raise Malformed(f"{where}: its address {row['address']!r} is not a hexadecimal number") from None
         if want != entry.name:
             raise Malformed(f"{where}: its row is of {row['address']}, whose file is drafts/index/{want}")
+        if row["address"] != want[:-len(".csv")]:
+            raise Malformed(f"{where}: its address is written {row['address']!r}, not {want[:-len('.csv')]!r}")
         rows.append(row)
     return sorted(rows, key=lambda r: int(r["address"], 16))
 
@@ -162,3 +169,26 @@ def legacy_changes(mine: list[dict], base: list[dict] | None) -> tuple[list[dict
     put_rows = [r for name, r in now.items() if name not in before or text_of(before[name]) != text_of(r)]
     removed = [before[name]["address"] for name in before if name not in now]
     return put_rows, removed
+
+
+def legacy_conflicts(put_rows: list[dict], removed: list[str], base: list[dict],
+                     current: list[dict]) -> list[str]:
+    """The rows both sides changed since `base`, as a three-way merge (tools/table_merge.py) conflicts on them: of
+    the rows a branch's old table changes (legacy_changes(): `put_rows` to write, `removed` addresses), each whose
+    row file now (`current`, main's rows after the merge) differs from the base's row and from the branch's. One line
+    each, `<address>: main <added|changed|removed> it, this branch <added|changed|removed> it`, in address order.
+    The same change on both sides is no conflict."""
+    before = {file_name(r["address"]): text_of(r) for r in base}
+    now = {file_name(r["address"]): text_of(r) for r in current}
+    mine: dict[str, tuple[str, str | None]] = {file_name(r["address"]): (r["address"], text_of(r)) for r in put_rows}
+    mine.update({file_name(a): (a, None) for a in removed})
+
+    def did(old: str | None, new: str | None) -> str:
+        return "added" if old is None else "removed" if new is None else "changed"
+
+    out = []
+    for name, (address, want) in sorted(mine.items(), key=lambda kv: int(kv[0][2:-4], 16)):
+        b, m = before.get(name), now.get(name)
+        if m != b and m != want:
+            out.append(f"{address}: main {did(b, m)} it, this branch {did(b, want)} it")
+    return out

@@ -24,7 +24,10 @@ A14, B59).
       --ff-only`, never a reset or a checkout.
 
 Self-contained (the standard library, git and gh), so merge.sh can run origin/main's copy, as it runs
-tools/merge_ready.py's: a branch cannot change what is done to it.
+tools/merge_ready.py's: a branch cannot change which branch is updated, or when. The merge itself runs in a worktree
+of the branch's head, and the clone's table driver and hooks are configured by relative paths
+(`python tools/table_merge.py ...`, core.hooksPath tools/hooks), so git runs the branch's own copies of those there.
+That is no way around a check: what is pushed is a new head, which every workflow checks again before a merge.
 
 Usage:
   python tools/merge_main.py update N --expect SHA [--no-push]

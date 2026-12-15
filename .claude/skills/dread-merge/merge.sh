@@ -8,12 +8,13 @@
 #
 # The decision is tools/merge_ready.py as origin/main has it (tested in tools/tests/test_merge_ready.py), and the
 # update and the fast-forward are origin/main's tools/merge_main.py (tools/tests/test_merge_main.py), never the
-# current checkout's copies, so a branch cannot change the rule that merges it. This script only polls and acts.
-# One run at a time per clone: a lock folder in the git common directory.
+# current checkout's copies, so a branch cannot change the rule that merges it. This script only polls and acts;
+# when a skip needs the pull request's changed files (verdict FILES), it fetches GitHub's list once per head and asks
+# again. One run at a time per clone: a lock folder in the git common directory.
 #
 # usage: bash merge.sh <pr number> [allowskip]
-#   allowskip  accepted and ignored: a skipped compile or check counts by the job that decides the skip
-#              (merge_ready.py, "Skips"); the word is kept so an older command line still runs
+#   allowskip  accepted and ignored: a skipped compile or check counts by merge_ready.py's rule alone ("Skips");
+#              the word is kept so an older command line still runs
 # env:   MERGE_MAX_WAIT_MIN (default 360), MERGE_POLL_SEC (default 60)
 # exit:  0 merged, 1 not merged, 2 usage, setup or lock error
 set -u
@@ -26,7 +27,7 @@ if [ -n "$allow" ] && [ "$allow" != allowskip ]; then
   echo "usage: bash merge.sh <pr number> [allowskip]  (the second word may only be allowskip)" >&2; exit 2
 fi
 if [ -n "$allow" ]; then
-  echo "merge.sh: allowskip changes nothing now: a skip counts by the job that decides it (merge_ready.py)" >&2
+  echo "merge.sh: allowskip changes nothing now: a skip counts by merge_ready.py's rule alone" >&2
 fi
 
 common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || {
@@ -76,6 +77,7 @@ start=$(date +%s)
 unknown_since=""
 last=""
 failing=""
+files_for=""
 
 # A poll step failed: say why the first time it fails (and when the reason changes), so a stuck run is visible.
 step_failed() {
@@ -93,11 +95,26 @@ while :; do
   if ! json=$(gh pr view "$n" -R "$REPO" --json "$fields" 2>"$tmp/err"); then
     step_failed "gh pr view failed"; sleep "$poll"; continue
   fi
-  failing=""
   line=$(printf '%s' "$json" | decide) || { echo "merge.sh: merge_ready.py failed" >&2; exit 2; }
   verdict=${line%% *}
   rest=${line#* }
   sha=${rest%% *}
+  if [ "$verdict" = FILES ]; then
+    # A skipped compile or check counts only by the pull request's changed files (merge_ready.py, "Skips"): GitHub's
+    # list from the paginated files API (it stops at 3000; merge_ready.py checks the count), fetched once per head.
+    if [ "$files_for" != "$sha" ]; then
+      if ! gh api --paginate "repos/$REPO/pulls/$n/files" -q '.[] | [.filename, .previous_filename] | tojson' \
+          > "$tmp/files" 2>"$tmp/err"; then
+        step_failed "gh api pulls/$n/files failed"; sleep "$poll"; continue
+      fi
+      files_for=$sha
+    fi
+    line=$(printf '%s' "$json" | decide --files "$tmp/files") || { echo "merge.sh: merge_ready.py failed" >&2; exit 2; }
+    verdict=${line%% *}
+    rest=${line#* }
+    sha=${rest%% *}
+  fi
+  failing=""
   reason=${rest#* }
   if [ "$line" != "$last" ]; then echo "$(date +%H:%M) #$n $line"; fi
   last=$line

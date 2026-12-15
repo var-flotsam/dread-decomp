@@ -1048,7 +1048,19 @@ def cmd_index(args) -> int:
                              f"{r.stderr.strip()[-300:]}")
         base = legacy_rows(r.stdout, f"{args.base}:{drafts_index.LEGACY}")
     put, removed = drafts_index.legacy_changes(mine, base)
-    rows = {drafts_index.file_name(r["address"]): r for r in read_index()}
+    current = read_index()
+    both = drafts_index.legacy_conflicts(put, removed, base, current) if base is not None else []
+    if both:
+        # as tools/table_merge.py conflicts on a row both sides changed: never one side's row over the other's
+        for line in both:
+            print(f"CONFLICT  {line}")
+        raise SystemExit(
+            f"drafts: {len(both)} row{'s' if len(both) > 1 else ''} of {args.import_.as_posix()} changed on main too "
+            f"since {args.base} (above); nothing was written. In {args.import_.as_posix()}, make each such row "
+            "main's (drafts/index/<address>.csv as it is now, or no row where main removed it), run this again, and "
+            "then make the branch's own change to that row in its file under drafts/index/ (or with tools/drafts.py "
+            "grade --write)")
+    rows = {drafts_index.file_name(r["address"]): r for r in current}
     for r in put:
         rows[drafts_index.file_name(r["address"])] = r
     gone = [a for a in removed if rows.pop(drafts_index.file_name(a), None) is not None]
@@ -1109,7 +1121,8 @@ def main() -> int:
     x.add_argument("--import", dest="import_", type=Path, metavar="FILE",
                    help="write the rows of this table of the old one-file form (drafts/INDEX.csv) into drafts/index/")
     x.add_argument("--base", metavar="REF",
-                   help="with --import: only what FILE changes against REF's drafts/INDEX.csv (a merge base)")
+                   help="with --import: only what FILE changes against REF's drafts/INDEX.csv (a merge base); a row "
+                        "main changed too since REF stops it, naming the rows, and nothing is written")
     args = ap.parse_args()
     _state["compile_timeout"] = args.compile_timeout
     _state["compile_memory"] = args.compile_memory
