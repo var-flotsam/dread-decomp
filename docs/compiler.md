@@ -61,12 +61,14 @@ section layout is not observable after linking.
    functions: constructors, deleting-destructor shape, copy assignment, virtual calls, loops with
    calls, GOT globals, string literals, the `sqrtf` errno path, struct return through `x8`, and the
    `CActor` reflection getter) and `src/atk_id/` (6 `nn::atk` functions).
-3. `tools/compiler_matrix.py --set leaf|nonleaf|atk` compiles each set under every compiler and
-   flag combination and scores it with `tools/asmdiff.py` (relocated fields masked).
+3. `tools/compiler_matrix.py --set leaf|nonleaf|atk` compiled each set under every compiler and
+   flag combination and scored it with `tools/asmdiff.py` (relocated fields masked). The tool was
+   deleted on 2026-12-15 with the friction audit's dead tools (#1267); it is in git history.
 4. The binary itself was checked for each candidate flag's fingerprint (GOT use, frame records,
    vector instructions, zeroing idioms) before adopting it.
 
-Full matrices: `build/compiler_matrix/2.1.0/<set>/results.json`, `build/libcheck/lua/2.1.0/results.json`.
+Full matrices: `build/compiler_matrix/2.1.0/<set>/results.json` (from the deleted tool's runs, where a
+checkout still has them), `build/libcheck/lua/2.1.0/results.json`.
 
 ## Remaining differences (final flags)
 
