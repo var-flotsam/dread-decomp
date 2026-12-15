@@ -2,7 +2,13 @@
 """Lean run: work queue and per-function context (run once in the run's worktree, from origin/main).
 
   prepare.py --sample 50            stratified test sample (seeded)
-  prepare.py --all [--max 2000]     every remaining status-U function from 24 B up to --max bytes
+  prepare.py --all [--min 24] [--max 2000] [--order nearest] [--top N]
+                                    the pool: every remaining status-U function from --min up to --max bytes
+                                    (--max 0: no upper bound), any unit, past the admission line (below); with
+                                    --top N only the first N in the queue's order. `--all --order nearest --top
+                                    100` is a batch: the 100 functions most like matched code, of any size the
+                                    band allows (the owner's decision 2 of 2026-12-15: any U function, ranked
+                                    by similarity; no unit or class of its own, no 400-byte shape)
   prepare.py --addrs FILE [--model sonnet --budget 3]
                                     exactly the addresses in FILE (one hex address per line, or a CSV with an
                                     `address` column, such as a ranking's top40.csv; still-U functions not
@@ -19,8 +25,11 @@
                                     each draft is copied to build/lean/drafts/ and the worker starts from it
   --effort high                     the Agent effort for every job (config.json)
   --ghidra                          save Ghidra's view of each function to build/lean/ghidra/<addr>.txt (read-only
-                                    reference for the worker; build/ is never committed). Sequential: Ghidra's
-                                    project admits one process, so workers must not run tools/ghidra themselves
+                                    reference for the worker; build/ is never committed). Off by default. Sequential:
+                                    Ghidra's project admits one process, so workers must not run tools/ghidra
+                                    themselves. Each function has GHIDRA_SECONDS; one that fails or runs past them
+                                    is left without a view, with a line saying so, and prepare goes on (batch D's
+                                    prepare waited 68 minutes on a decompiler that could not start)
   --prior GLOB                      results/*.json files of an earlier run: its best score and blocker go into
                                     the brief of a function it did not match
   --refs N                          reference matches per function (default 3; 0: none): the hand-written functions
@@ -34,13 +43,15 @@
   --no-prior-drafts                 leave out the prior attempts below
   --prior-draft-chars N             the most characters of a prior attempt's text in a context (default 6000)
   --stop-usd-per-kb X --stop-after N
-                                    coord.py wave's stop line (default 5.00 API-equivalent dollars per matched KB,
-                                    applied once 20 functions have an attempt); config.json also records when the
-                                    run started, which is where usage.py starts reading worker transcripts
-  --admit-lined X                   the admission line (below; default 0.35); a value under the default is
-                                    refused: a lower line is the owner's call
-  --admit-all                       queue every function asked for, past the admission line (the owner's call:
-                                    tools/batch/README.md, "Batches")
+                                    the reference line coord.py wave prints the run's spend figure beside (default
+                                    5.00 API-equivalent dollars per matched KB, once 20 functions have an attempt);
+                                    a figure, never a halt. config.json also records when the run started, which
+                                    is where usage.py starts reading worker transcripts
+  --admit-lined X                   the admission line (below; default 0.35); the coordinator's choice, lower or
+                                    higher
+  --admit-all                       queue every function asked for, past the admission line
+  --base REF                        the branch the run goes into (default origin/main): another worktree's run
+                                    whose work is not in it yet is live (below)
   --retry-at S                      coord.py's Opus retry goes to a Sonnet non-match whose best is at least S%
                                     (default 75; config.json `retry_at`)
   --early-stop-after N --early-stop-under S
@@ -60,13 +71,19 @@ nothing matched took 56% of the money in the runs that report it, and these are 
 of. The default is set from the runs' own record (outcomes.py over 26 local run folders, 2026-12-10): functions
 with no reference match and a score under 0.30 matched 0 of 113; a line at 0.35 would have kept out 160
 functions, lost 3 matches and saved 514 graded attempts, where 0.50 would have lost 43 (of 187). The config
-records the line used (`admission`). A line under the default is refused: a lower one is the owner's call, as is
---admit-all. Each function kept out is listed in build/lean/refused.csv (address, size, unit, lined, the nearest
-matched function), and prepare.py's last line counts them. A queue smaller than asked stays that size: it is not
-topped up from further down a ranked pool, whose tail is what the line keeps out (journal, 2026-12-08: "Pool
-tails are poor value"). Not applied to --from-src or --drafts, which start from a text that already exists.
-outcomes.py, "Admission", shows what each line would have kept out of the recorded runs and the matches among
-them; move the default when it says so.
+records the line used (`admission`). The coordinator may pass any line, or --admit-all, and may top a short queue
+up from further down a ranked pool (--top counts the functions admitted; the 2026-12-15 audit, A91). Each
+function kept out is listed in build/lean/refused.csv (address, size, unit, lined, the nearest matched function),
+and prepare.py's last line counts them. Not applied to --from-src or --drafts, which start from a text that
+already exists. outcomes.py, "Admission", shows what each line would have kept out of the recorded runs and the
+matches among them; move the default when it says so.
+
+Another run's functions (the 2026-12-15 audit, A94: seven functions were worked by two runs at once). A function
+in the build/lean/queue.json of another worktree of this repository (`git worktree list`) whose run is live is
+left out, with a line for each one an --addrs file names and a count otherwise. A run is live while its queue
+has a function queued or running, its worktree has uncommitted changes, or its HEAD is not in --base yet (its
+pull request not merged). The same file reached through two worktrees (a build/ junction) is read once, and this
+worktree's own queue, which this run replaces, is not read.
 
 Writes build/lean/queue.json (one entry per function: addr, size, tier, target file, prior attempt) and
 build/lean/ctx/<addr>.txt (annotated disassembly + headers that already declare its symbols + a prior attempt +
@@ -80,15 +97,16 @@ similarity and its note, and marked as a non-matching attempt to improve on, not
 --prior-draft-chars characters (default 6000, about 1,500 tokens), cut at a line with a note saying how much
 was left out; the file's own path is given for the rest. Not for a function --drafts already starts from.
 
-The verifiers. prepare.py refuses to start when a verifier file (verifiers.py: try.py, trymatch.py and what they
-load) differs from the commit, and records each one's sha256 in config.json (`verifiers`); try.py and coord.py
-land refuse when one no longer matches.
+The tools. A run grades with the committed tools, whatever commit it is on: coord.py land and finish refuse while
+anything under tools/ differs from the commit (verifiers.py). prepare.py no longer records the verifier files'
+hashes, so a run may merge main and grade with the tools it brings (the 2026-12-15 audit, A58).
 """
 import argparse
 import csv
 import glob
 import importlib
 import json
+import os
 import random
 import re
 import subprocess
@@ -103,11 +121,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 import context  # noqa: E402  (this folder)
 import similar  # noqa: E402  (this folder)
 import tu_map  # noqa: E402
-import verifiers  # noqa: E402  (this folder)
 import vtables  # noqa: E402
 
 PRIOR_DRAFT_CHARS = 6000
-ADMIT_LINED = 0.35   # the admission line (module docstring, "Admission"); a lower one is the owner's call
+ADMIT_LINED = 0.35   # the default admission line (module docstring, "Admission")
+GHIDRA_SECONDS = 120   # --ghidra: the most one function's Ghidra view may take
+LIVE = ("queued", "running")   # queue statuses that keep another worktree's run live
 
 
 ORDERS = ("size", "nearest", "given")
@@ -171,6 +190,62 @@ def write_refused(out, path):
             n = e.get("nearest") or {}
             w.writerow([f"0x{e['addr']}", e["size"], e["unit"], n.get("lined", 0.0),
                         f"0x{n['ref']}" if n.get("ref") else ""])
+
+
+def worktrees(text):
+    """[(path, HEAD commit or None)] from `git worktree list --porcelain`."""
+    out = []
+    for block in text.replace("\r\n", "\n").split("\n\n"):
+        path = head = None
+        for line in block.splitlines():
+            if line.startswith("worktree "):
+                path = Path(line[len("worktree "):].strip())
+            elif line.startswith("HEAD "):
+                head = line[len("HEAD "):].strip()
+        if path is not None:
+            out.append((path, head))
+    return out
+
+
+def live_queues(root=ROOT, base="origin/main", git=None):
+    """{address: the worktree's folder name} of the functions in another live run's queue (module docstring,
+    "Another run's functions"). `git(args, cwd)`: (exit status, stdout), subprocess by default."""
+    def run_git(args, cwd):
+        # GIT_OPTIONAL_LOCKS=0: `git status` in another session's worktree never takes its index.lock to refresh it
+        r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
+                           env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
+        return r.returncode, r.stdout
+    git = git or run_git
+    code, listed = git(["worktree", "list", "--porcelain"], root)
+    if code != 0:
+        return {}
+    seen = {(Path(root) / "build" / "lean" / "queue.json").resolve()}
+    out = {}
+    for path, head in worktrees(listed):
+        queue = path / "build" / "lean" / "queue.json"
+        try:
+            if not queue.is_file() or queue.resolve() in seen:
+                continue
+            seen.add(queue.resolve())
+            entries = json.loads(queue.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(entries, list):
+            continue
+        live = any(isinstance(e, dict) and e.get("status") in LIVE for e in entries)
+        if not live and head:
+            live = git(["merge-base", "--is-ancestor", head, base], root)[0] != 0
+        if not live:
+            code, dirty = git(["status", "--porcelain", "--untracked-files=no"], path)
+            live = code != 0 or bool(dirty.strip())
+        if not live:
+            continue
+        for e in entries:
+            try:
+                out.setdefault(int(str(e["addr"]), 16), path.name)
+            except (KeyError, TypeError, ValueError):
+                continue
+    return out
 
 
 def draft_index(root=ROOT):
@@ -260,11 +335,18 @@ def main():
                     help="one model for every job (no retries unless --escalate-at); default: coord.py's tiers. Workers are Sonnet or "
                          "Opus, not Fable (owner, 2026-12-01)")
     ap.add_argument("--stop-usd-per-kb", type=float, default=5.00,
-                    help="coord.py wave's stop line: API-equivalent dollars per matched KB (usage.py)")
+                    help="the reference line coord.py wave prints the spend figure beside: API-equivalent dollars "
+                         "per matched KB (usage.py); never a halt")
     ap.add_argument("--stop-after", type=int, default=20,
-                    help="functions with a recorded attempt before the stop line applies")
+                    help="functions with a recorded attempt before wave prints the spend figure")
     ap.add_argument("--budget", type=int, default=3)
-    ap.add_argument("--max", type=int, default=2000)
+    ap.add_argument("--min", type=int, default=24, help="with --all: the smallest function, in bytes (default 24)")
+    ap.add_argument("--max", type=int, default=2000,
+                    help="with --all: the largest function, in bytes (default 2000; 0: no upper bound)")
+    ap.add_argument("--top", type=int, help="keep only the first N admitted functions in the queue's order")
+    ap.add_argument("--base", default="origin/main",
+                    help="the branch the run goes into: another worktree's run not in it yet is live (default "
+                         "origin/main)")
     ap.add_argument("--prior", default="")
     ap.add_argument("--refs", type=int, default=3, help="reference matches per function (0: none)")
     ap.add_argument("--order", choices=ORDERS, default="size",
@@ -281,9 +363,9 @@ def main():
                     help="functions of one unit per worker (coord.py wave); 1 for one worker per function")
     ap.add_argument("--admit-lined", type=float, default=ADMIT_LINED,
                     help="a function with no reference match enters the queue only with a best lined score at least "
-                         f"this (default {ADMIT_LINED:g}; a lower value is refused: the owner's call)")
+                         f"this (default {ADMIT_LINED:g})")
     ap.add_argument("--admit-all", action="store_true",
-                    help="no admission line: every function asked for is queued (the owner's call)")
+                    help="no admission line: every function asked for is queued")
     ap.add_argument("--retry-at", type=float, default=75,
                     help="coord.py's Opus retry goes to a Sonnet non-match whose best is at least this (default 75)")
     ap.add_argument("--early-stop-after", type=int,
@@ -305,14 +387,8 @@ def main():
                      "gives a close Sonnet non-match one Opus job: --retry-at)")
         if not 0 < a.escalate_at <= 100 or a.escalate_budget < 1:
             sys.exit("prepare: --escalate-at is a score over 0 and at most 100, --escalate-budget at least 1")
-    if a.admit_lined < ADMIT_LINED:
-        sys.exit(f"prepare: --admit-lined {a.admit_lined:g} is under the default line ({ADMIT_LINED:g}); a lower line "
-                 "is the owner's call (tools/batch/README.md, \"Batches\"), as is --admit-all")
-
-    changed = verifiers.uncommitted(verifiers.files())
-    if changed:
-        sys.exit("prepare: these verifier files differ from the commit, so their hashes would not be the committed "
-                 "ones; commit or restore them first:\n  " + "\n  ".join(changed))
+    if a.top is not None and a.top < 1:
+        sys.exit("prepare: --top is at least 1")
     OUT.mkdir(parents=True, exist_ok=True)
     funcs = context.load_functions()
     if a.from_src and not a.addrs:
@@ -357,13 +433,19 @@ def main():
         else:
             work = [x for x in want if funcs.get(x, (0, 0, ""))[2] == "U" and x not in defined]
     else:
-        work = [x for x, (sz, _, st) in funcs.items() if st == "U" and 24 <= sz <= a.max and x not in defined]
+        work = [x for x, (sz, _, st) in funcs.items() if st == "U" and a.min <= sz and (not a.max or sz <= a.max)
+                and x not in defined]
+    taken = live_queues(ROOT, a.base)
+    shared = [x for x in work if x in taken]
+    if shared:
+        for x in sorted(shared) if a.addrs or a.drafts else []:
+            print(f"prepare: 0x{x:x} left out: the live run in {taken[x]} has it in its queue")
+        work = [x for x in work if x not in taken]
     cfg = ({"model": a.model, "budget": a.budget, "effort": a.effort, "ghidra": a.ghidra, "refs": a.refs} if a.model
            else {"effort": a.effort, "ghidra": a.ghidra, "refs": a.refs})
     cfg["per_worker"], cfg["order"] = a.per_worker, a.order
     cfg["stop_usd_per_kb"], cfg["stop_after"] = a.stop_usd_per_kb, a.stop_after
     cfg["started"] = time.time()   # usage.py reads the worker transcripts written after this
-    cfg["verifiers"] = verifiers.record(ROOT)   # try.py and coord.py land refuse when one of these changes
     cfg["prior_drafts"] = not a.no_prior_drafts
     cfg["from_src"] = a.from_src
     off = "admit-all" if a.admit_all else "from-src" if a.from_src else "drafts" if a.drafts else None
@@ -417,6 +499,9 @@ def main():
         entries, refused = admit(entries, found, a.admit_lined)
         write_refused(refused, OUT / "refused.csv")
     sort_entries(entries, a.order, listed)
+    beyond = 0
+    if a.top is not None and len(entries) > a.top:
+        beyond, entries = len(entries) - a.top, entries[:a.top]
 
     (OUT / "ctx").mkdir(parents=True, exist_ok=True)
     hidx = context.header_index()
@@ -459,11 +544,9 @@ def main():
     if a.ghidra:
         (OUT / "ghidra").mkdir(parents=True, exist_ok=True)
         for e in entries:
-            r = subprocess.run([sys.executable, str(ROOT / "tools" / "ghidra" / "decompile.py"), "--version", "2.1.0",
-                                e["addr"]], cwd=ROOT, capture_output=True, text=True)
-            if "Ghidra decompilation" not in r.stdout:
-                sys.exit(f"prepare: no Ghidra view for {e['addr']}: {(r.stdout or r.stderr).strip()[:200]}")
-            (OUT / "ghidra" / f"{e['addr']}.txt").write_text(r.stdout, encoding="utf-8")
+            why = ghidra_view(e["addr"], OUT / "ghidra" / f"{e['addr']}.txt")
+            if why:
+                print(f"prepare: no Ghidra view for {e['addr']} ({why}); its worker goes without one")
     for e in entries:
         e["status"] = "queued"
         e["attempts"] = []
@@ -475,7 +558,22 @@ def main():
           + (f"; already in src/, edited in place {len(entries)} (matching as they are: "
              f"{sum(1 for e in entries if e['in_src']['match'])})" if a.from_src else "")
           + (f"; kept out by admission {len(refused)} (no reference match and lined under {a.admit_lined:g}: "
-             "build/lean/refused.csv)" if admission else "; admission off"))
+             "build/lean/refused.csv)" if admission else "; admission off")
+          + (f"; in another live run's queue, left out {len(shared)}" if shared else "")
+          + (f"; past --top {a.top}, left out {beyond}" if beyond else ""))
+
+
+def ghidra_view(addr, path, seconds=GHIDRA_SECONDS):
+    """Ghidra's view of one function into `path`; why there is none (a failure, or past `seconds`), else None."""
+    cmd = [sys.executable, str(ROOT / "tools" / "ghidra" / "decompile.py"), "--version", "2.1.0", addr]
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=seconds)
+    except subprocess.TimeoutExpired:
+        return f"Ghidra ran past {seconds} s"
+    if "Ghidra decompilation" not in r.stdout:
+        return (r.stdout or r.stderr).strip()[:200] or f"exit {r.returncode}"
+    path.write_text(r.stdout, encoding="utf-8")
+    return None
 
 
 if __name__ == "__main__":

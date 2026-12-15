@@ -53,14 +53,12 @@ form, or stop and report. The full list is in `.claude/skills/dread-worker-setup
    grading, and no further edits. A run may also end a job sooner: try.py prints `EARLY STOP` when the best
    score after the first attempts is under the run's line, and then grades nothing more. Treat it as a spent
    budget (step 5, the outcome by the last KIND line).
-   If try.py prints `VERIFIER CHANGED` or `VERIFIER CHECK`, stop: write the result as `skipped` with that line
-   as the blocker. Never edit try.py, tools/trymatch.py or any other tool.
+   Never edit try.py, tools/trymatch.py or any other tool: coord.py land grades every match again and refuses
+   while anything under tools/ differs from the commit.
    The game was built without strict aliasing, and so is our build: every store may alias a later load, so
    write plain stores (no unions, `memcpy` or `may_alias` to force a reload). Where the original keeps a
    value in a register across a store, our text should read it once too: a local, a member function that
-   uses `this`, or one value stored to two fields in one statement. An `ALIAS` line means the function gets
-   closer (or matches) with strict aliasing; look for that local first, and report the ALIAS line in your
-   result if you find none.
+   uses `this`, or one value stored to two fields in one statement.
 4. Declarations: before declaring a callee or global, `git grep -n "fn_XXXX\|g_unk_XXXX" -- include src | head -3`.
    Include the header if include/ declares it; otherwise copy an existing signature exactly (forward-declare
    its struct names, cast at the call site). If a file under src/ DEFINES the callee (a line `... fn_XXXX(...) {`),
@@ -191,8 +189,13 @@ Foo"). Inline asm with instructions in it is never allowed.
   each listed target a name that carries its address (`fn_<addr>`, `g_unk_<addr>`, a declaration in
   include/). Both are not a match. A `STATIC-NEW` line is not a failure: the coordinator's `check.py --update`
   records that address. A `CHECKS` line means these were compared within your file only: say so in the result.
-- try.py runs check.py's own checks on your file against the last check.py run's index; the coordinator's
-  check.py run is still the judge; do not run it yourself.
+- When a function matches, try.py runs check.py's own checks on your file against the last check.py run's index
+  (the RELOC, TAG, STATIC and UNCHECKED lines); a run that does not match skips them. The coordinator's check.py
+  run is still the judge; do not run it yourself.
 - If the function you DEFINE is declared elsewhere (git grep), use that parameter list exactly.
-- Write only your target files (plus the draft/result files above). Never edit any other file, a header
-  included: parallel workers share them, and the coordinator moves shared declarations to headers afterwards.
+- Write only your target files (plus the draft/result files above), with two exceptions: your own unit's header
+  under include/ (the header named for the unit your job names: no other job works on your unit in this wave),
+  and the declaration of your own function where a caller declares it. Add or correct declarations there; never
+  remove or change one another source uses (`git grep` it first). Never edit another unit's header or any other
+  file: parallel workers share them, and the coordinator moves shared declarations to headers afterwards. Never
+  run a script under build/.
