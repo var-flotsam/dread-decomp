@@ -16,3 +16,4 @@ void fn_7100123f1c(void* self, const void* other);
 void fn_7100123f58(void* self, void* other);
 void fn_7100123fb0(UnkTileOutlineList* self);
 UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* self, u32 handle);
+void fn_71001243d4(UnkPolygonCollection2D* self);

@@ -2,28 +2,11 @@
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkTU109.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkPolygonVertex {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D {
-    UnkPolygonVertex* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;
-    bool box_dirty;  // 0x2d: the box below is stale
-    u8 unk_0x2e[0x2];
-    CVector2D box_min;  // 0x30
-    CVector2D box_max;  // 0x38
-    u8 unk_0x40[0x8];
-};
-static_assert(sizeof(UnkPolygon2D) == 0x48, "UnkPolygon2D layout");
 
 static inline u32 EdgeCount(const UnkPolygon2D* p) {
     return p->count - (!p->closed & (p->count != 0));

@@ -80,3 +80,5 @@ void fn_710120e5b8(void* sound, f32 value);
 void fn_71012304b4(UnkAtkBankView_b0148* view, void* data);
 bool fn_7101230604(UnkAtkBankView_b0148* view, UnkAtkLookup_b0148* out, u32 id, u32 flags);
 void* fn_7101213640(UnkAtkTable* self);
+// nn::atk (library): stops a sound and a player, with a fade, and releases them.
+void fn_7101206444(u8* player, void* target);

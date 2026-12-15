@@ -40,3 +40,5 @@ void fn_7100e09330(UnkReflType* self, const base::global::CStrId& name, void* a,
 void fn_7100e08aec(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100e090d0(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100e0da38(void*);
+// Signature as src/clones/ declares it.
+void fn_7100e0ccf8(char*);

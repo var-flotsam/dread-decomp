@@ -10,7 +10,6 @@ struct UnkSoundCommand;
 // nn::atk (library): stopping a sound and a player, with a fade of `frames`, and releasing them.
 void fn_7101209300(void** handle);
 void fn_7101206578(u8* player);
-void fn_7101206444(u8* player, void* target);
 
 namespace {
 

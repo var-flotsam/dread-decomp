@@ -228,7 +228,7 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
         void* component = self->owner->field_0x240;
         UnkBind(&query.field_0x0, component, reinterpret_cast<void (*)()>(&fn_7100708034));
         UnkBind(&query.filter, component, reinterpret_cast<void (*)()>(&fn_71003809ec));
-        UnkBind(&query.field_0x20, component, &fn_7100380a04);
+        UnkBind(&query.field_0x20, component, reinterpret_cast<void (*)()>(&fn_7100380a04));
         UnkBind(&query.field_0x30, component, reinterpret_cast<void (*)()>(&fn_7100380a10));
         UnkBind(&query.verdict, component, &fn_71003809f8);
         u16 cell;

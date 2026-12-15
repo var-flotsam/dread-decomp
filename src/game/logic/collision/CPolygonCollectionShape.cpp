@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU109.h"
@@ -51,35 +52,16 @@ struct UnkContact2D : UnkContactPoint {};
 bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
                    f32 tolerance);
 
-// A polygon's vertex (as in src/base/spatial/CPolygonCollection2D.cpp).
-struct UnkPolygonVertex {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D_710012be70 {
-    UnkPolygonVertex* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;
-    u8 unk_0x2d[0x1b];
-};
-static_assert(sizeof(UnkPolygon2D_710012be70) == 0x48, "UnkPolygon2D_710012be70 layout");
-
+// The polygons and their collection: base/spatial/UnkPolygon2D.h.
 // The number of edges: an open polygon has none from its last vertex back to the first.
-static inline u32 EdgeCount(const UnkPolygon2D_710012be70& p) {
+static inline u32 EdgeCount(const UnkPolygon2D& p) {
     return p.count - (!p.closed & (p.count != 0));
 }
-
-struct UnkPolygonCollection2D {
-    UnkPolygon2D_710012be70* polygons;
-    u32 count;
-};
 
 // What the sink gets for a hit: the polygon, the edge's handle (the polygon's index in bits 16 to
 // 30, the edge's in the low bits) and the contact.
 struct UnkPolygonHit {
-    const UnkPolygon2D_710012be70* polygon;
+    const UnkPolygon2D* polygon;
     u32 handle;
     UnkContactPoint point;
 };
@@ -101,9 +83,8 @@ struct UnkShape {
 
 // The polygon collection shape (type 0x10).
 struct UnkShape10 : UnkShape {
-    UnkPolygonCollection2D polygons;
-    u8 unk_0xb8[0x30];
-    bool has_tree;
+    UnkPolygonCollection2D polygons;  // 0xa8
+    bool has_tree;                    // 0xe8
     UnkTreeNode_d636d8* nodes;
     u32 node_count;
 };
@@ -234,7 +215,7 @@ UnkColliderResult fn_7100d636d8(UnkShape10* self, const UnkSegment2D* seg, UnkLo
 UnkColliderResult fn_7100d644d0(UnkPolygonCollection2D* self, const UnkSegment2D* seg, UnkLocalQuery* query) {
     UnkColliderResult result = NoContact();
     u64 base = 0;
-    for (const UnkPolygon2D_710012be70 *p = self->polygons, *end = p + self->count; p != end && !(result.bits & 2);
+    for (const UnkPolygon2D *p = self->polygons, *end = p + self->count; p != end && !(result.bits & 2);
          ++p, base += 0x10000) {
         for (u64 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
             const UnkPolygonVertex* v = &p->vertices[i];
@@ -339,7 +320,7 @@ bool fn_7100d668d4(UnkLeafVisitor<UnkShape8Geometry, bool>* self, const UnkTreeN
                 self->result.bits |= 3;
             } else {
                 auto* pool = reinterpret_cast<UnkPool_0x48*>(const_cast<void*>(query->field_0x18));
-                const auto* polygon = reinterpret_cast<const UnkPolygon2D_710012be70*>(ResolveHandleToPoolSlot(pool, LeafHandle(node)));
+                const auto* polygon = reinterpret_cast<const UnkPolygon2D*>(ResolveHandleToPoolSlot(pool, LeafHandle(node)));
                 UnkPolygonHit h{polygon, LeafHandle(node), *p};
                 self->result.bits |= query->vf_0x10(h).bits;
             }
@@ -478,7 +459,7 @@ static inline UnkColliderResult SweepEdges(UnkPolygonCollection2D* self, const S
     UnkColliderResult result = NoContact();
     UnkVec2Result step(dir->x, dir->y);
     u64 base = 0;
-    for (const UnkPolygon2D_710012be70 *p = self->polygons, *end = p + self->count; p != end && !(result.bits & 2);
+    for (const UnkPolygon2D *p = self->polygons, *end = p + self->count; p != end && !(result.bits & 2);
          ++p, base += 0x10000) {
         for (u64 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
             const UnkPolygonVertex* v = &p->vertices[i];

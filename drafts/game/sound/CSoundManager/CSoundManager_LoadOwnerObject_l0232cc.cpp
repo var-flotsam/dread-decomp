@@ -1,13 +1,12 @@
-// sound::CSoundManager unit (tools/tu_map.py, unit 2646): creates the sound owner object (a 0xa8-byte object
-// with an array of owning pointers at +0x58 and a table at +0x80), runs its post-construction slot, loads it
-// from a key and destroys it again when the load fails.
+// sound::CSoundManager unit: creates the sound owner object (a 0xa8-byte object with an array of owning
+// pointers at +0x58 and a table at +0x80), runs its post-construction slot, loads it from a key and
+// destroys it again when the load fails.
 // Names and layouts are placeholders.
 #include "base/UnkCache.h"
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"
-
 
 void fn_7101028988(void* self, u32 capacity, u32 flags);
 
@@ -22,10 +21,21 @@ struct UnkSoundOwner_l0232cc {
     u32 table_step;      // 0x98
     u32 table_flags;     // 0x9c
     base::IAllocator* table_allocator;  // 0xa0
+
+    void PostConstruct() { reinterpret_cast<void (*)(UnkSoundOwner_l0232cc*)>(vtable[3])(this); }
+    void Destroy() { reinterpret_cast<void (*)(UnkSoundOwner_l0232cc*)>(vtable[2])(this); }
 };
 
-static inline void CallSlot_l0232cc(UnkSoundOwner_l0232cc* self, u32 slot) {
-    reinterpret_cast<void (*)(UnkSoundOwner_l0232cc*)>(self->vtable[slot])(self);
+static inline UnkSoundOwner_l0232cc* LoadOwner_l0232cc(UnkSoundOwner_l0232cc* self, const char* key) {
+    if (self)
+        self->PostConstruct();
+    UnkSoundOwner_l0232cc* owner = self;
+    bool loaded = fn_71000171a0(owner, key, nullptr);
+    if (loaded)
+        return owner;
+    if (owner)
+        owner->Destroy();
+    return nullptr;
 }
 
 void* fn_71010232cc(const char* key) {
@@ -40,12 +50,5 @@ void* fn_71010232cc(const char* key) {
     self->table_step = 10;
     self->table_flags = 0xe;
     self->table_allocator = GetDefaultAllocator();
-    if (self)
-        CallSlot_l0232cc(self, 3);
-    bool loaded = fn_71000171a0(self, key, nullptr);
-    if (!loaded && self) {
-        CallSlot_l0232cc(self, 2);
-        self = nullptr;
-    }
-    return self;
+    return LoadOwner_l0232cc(self, key);
 }

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CInventoryComponent.h"
+#include "game/GUI/CHUD.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -113,5 +114,12 @@ bool CHUD_UpdateMissileCounterOnItemChange(UnkHud_2950* self, const UnkItemChang
         self->vtable->SendEvent(self, "OnMissileFill", false);
     if (current <= 0)
         self->vtable->SendEvent(self, "OnMissileEmpty", false);
+    return false;
+}
+
+// The missile-change callback: passes a copy of the item-change message to the counter update.
+bool fn_71011e7c18(UnkHud_2950* self, const UnkItemChange_2950* change) {
+    UnkItemChange_2950 copy = *change;
+    CHUD_UpdateMissileCounterOnItemChange(self, &copy);
     return false;
 }

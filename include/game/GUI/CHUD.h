@@ -8,6 +8,13 @@
 
 struct UnkAeionIdList_ovb0017;
 struct UnkHudOwnedPtr;
+struct UnkHud_2950;
+struct UnkItemChange_2950;
+struct UnkHud_42cc;
+struct UnkItemChange_42cc;
+// The missile-change and bomb-change callbacks (CHUD_MissileCount_l1e2950.cpp, CHUD_BombCount_l1e42cc.cpp).
+bool fn_71011e7c18(UnkHud_2950* self, const UnkItemChange_2950* change);
+bool fn_71011e7cbc(UnkHud_42cc* self, const UnkItemChange_42cc* change);
 void fn_71011e7700(base::global::CRntVector<UnkHudOwnedPtr>* self, UnkHudOwnedPtr* value);
 extern void* g_unk_7101cb6040[];
 void fn_71011df1b0();

@@ -58,8 +58,6 @@ struct UnkGuiObject_71011df648 {
 void fn_71011e7f14();
 void fn_71011e7bf8();
 void fn_71011e7c10();
-void fn_71011e7c18();
-void fn_71011e7cbc();
 u32 CHUD_ForwardChangeToAeionGaugeReset(void* self, const void* event);
 void fn_71011e7e10();
 void fn_71011e7e2c();
@@ -95,8 +93,8 @@ void fn_71011df648(UnkGuiObject_71011df648* self) {
     Bind(&self->field_0x380, self, fn_71011e7c10);
     for (s32 i = 0; i < 9; ++i)
         self->field_0x398[i] = nullptr;
-    Bind(&self->field_0x3e0, self, fn_71011e7c18);
-    Bind(&self->field_0x3f8, self, fn_71011e7cbc);
+    Bind(&self->field_0x3e0, self, reinterpret_cast<void (*)()>(&fn_71011e7c18));
+    Bind(&self->field_0x3f8, self, reinterpret_cast<void (*)()>(&fn_71011e7cbc));
     Bind(&self->field_0x410, self, reinterpret_cast<void (*)()>(&CHUD_ForwardChangeToAeionGaugeReset));
     Bind(&self->field_0x428, self, fn_71011e7e10);
     Bind(&self->field_0x440, self, fn_71011e7e2c);

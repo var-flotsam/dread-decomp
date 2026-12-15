@@ -354,7 +354,7 @@ address,size,name,name_source,subsystem,status
 0x7100e0eb30,152,fn_7100e0eb30,unknown,unknown,O
 0x7100e0ebc8,12,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CFilePathStrId, CLightsDef>>::Begin",reflection,engine/reflection,O
 0x7100e0ebd4,8,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CFilePathStrId, CLightsDef>>::End",reflection,engine/reflection,O
-0x7100e0ebdc,144,fn_7100e0ebdc,unknown,unknown,U
+0x7100e0ebdc,144,fn_7100e0ebdc,unknown,unknown,O
 0x7100e0ec6c,64,fn_7100e0ec6c,unknown,unknown,O
 0x7100e0ecb0,888,fn_7100e0ecb0,unknown,engine/reflection?,O
 0x7100e0f028,1196,fn_7100e0f028,unknown,engine/reflection?,O

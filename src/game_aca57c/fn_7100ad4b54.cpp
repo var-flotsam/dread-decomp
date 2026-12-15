@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBossAIComponent.h"
+#include "game/CReserveTankInfo.h"
 #include "game/UnkArgument.h"
 #include "game/UnkDefIterValue.h"
 #include "game/UnkTU0.h"
@@ -219,8 +220,6 @@ static inline UnkReflValue CallSlotGetOne(UnkArgument<UnkFlagSource>* argument) 
     s32 value = 1;
     return MakeValue(base::reflection::ValueType<s32>(), &value);
 }
-
-void fn_7100f10bf4(void* part);
 
 template <u32 Offset>
 static inline UnkReflValue CallPartGetOne(UnkArgument<bool>* argument) {

@@ -2603,7 +2603,7 @@ address,size,name,name_source,subsystem,status
 0x7100a63a60,112,fn_7100a63a60,unknown,unknown,O
 0x7100a63ad0,4,fn_7100a63ad0,unknown,unknown,O
 0x7100a63ad4,16,fn_7100a63ad4,unknown,unknown,O
-0x7100a63ae4,200,fn_7100a63ae4,unknown,unknown,U
+0x7100a63ae4,200,fn_7100a63ae4,unknown,unknown,O
 0x7100a63bac,12,"base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CTriggerComponent::SActivationCondition, std::__1::default_delete<CTriggerComponent::SActivationCondition>>>>::At",reflection,engine/reflection,O
 0x7100a63bb8,36,"base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CTriggerComponent::SActivationCondition, std::__1::default_delete<CTriggerComponent::SActivationCondition>>>>::Find",reflection,engine/reflection,O
 0x7100a63bdc,4,fn_7100a63bdc,unknown,unknown,O

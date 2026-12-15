@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Matrix44.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkHangableGrappleSurface.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/logic/collision/CCollider.h"
@@ -17,26 +18,6 @@ using base::global::CRntVector;
 using base::global::StringPoolEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The polygon layout of src/base/spatial/UnkPolygon2D.cpp.
-struct UnkPolygonVertex {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D {
-    UnkPolygonVertex* vertices;
-    u32 count;
-    u8 unk_0xc[0x3c];
-
-    // The edge from vertex i to the next one (the first after the last).
-    __attribute__((always_inline)) UnkSegment2D Edge(u32 i) const {
-        UnkPolygonVertex* v = vertices;
-        const UnkPolygonVertex* next = count - 1 == i ? v : &v[i + 1];
-        return UnkSegment2D(v[i].pos, next->pos);
-    }
-};
-static_assert(sizeof(UnkPolygon2D) == 0x48, "UnkPolygon2D layout");
 
 void CCollisionComponent_CollectObjectsByMask(UnkCollisionContainer_l864654* self, u32 mask,
                    base::global::CRntVector<UnkCollisionShape_l864654*>* out, bool all);
