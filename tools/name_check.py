@@ -23,6 +23,9 @@ Usage:
   python tools/name_check.py --version 2.1.0            # the report; exit 0
   python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address, or
                                                         # a target is read through an unrecorded GOT cell (GOT-SLOTS)
+  python tools/name_check.py --version 2.1.0 --base origin/main
+                                                        # the report, and each shared static (below) that a source
+                                                        # changed since the merge base references (SHARED-STATIC)
 --strict fails on every such name but a static of an inline function referenced from more than one source at
 different addresses, which is reported only (`INLINE-STATIC`); a static whose references all lie in one source,
 a function's own included, fails. The other way (issue #1173): one address of the original's writable data that two
@@ -30,8 +33,12 @@ different statics or guards point to (shared) is two objects of our link where t
 symbol in two sources (a file-local static of a header's function compiled into both) is one name there. The tree
 had 350 such addresses when this was added (2026-12-13), most of them one helper's static spelled in two scopes or
 reflection templates' statics. They are counted, never failed: a concern of the port's link, which is on hold (the
-2026-12-15 friction audit, A31; the ratchet data/shared_statics.csv and its `SHARED-STATIC` failure are gone, having
-failed one pull request and caught nothing). One target, one GOT slot (issue #1172): a target that matching functions reach through
+2026-12-15 friction audit, A31; the ratchet data/shared_statics.csv and its failure are gone, having failed one pull
+request and caught nothing). With `--base REF` the addresses one of whose statics or guards a source changed since
+the merge base of REF and HEAD references (committed, staged, unstaged or untracked) are listed, `SHARED-STATIC`
+with each static and its references: the ones the change may have added, to read and name once (one function's
+static, or one shared helper whose static it is). A header's change reaches the sources that include it unseen, so
+this is a list to read, never a failure. One target, one GOT slot (issue #1172): a target that matching functions reach through
 more than one GOT cell (slot_conflicts) fails --strict (`GOT-SLOTS`) unless KNOWN_GOT_SLOTS records it with exactly
 those cells and why (`GOT-SLOTS-KNOWN`): the original has five such targets in 2.1.0, each cell inside its GOT and
 relocated to the target, recorded on 2026-12-14; check.py holds every cell to the GOT's bounds.
@@ -161,6 +168,21 @@ def shared(uses: dict[tuple[str, str], list[tuple[int, str, int]]],
     return out
 
 
+def touched(found: list[tuple[int, list[tuple[str, list]]]], changed: set[str]) -> list[tuple[int, list]]:
+    """shared()'s addresses one of whose statics or guards a source in `changed` (paths from the repository's top)
+    references: the ones a change to those sources may have added."""
+    return [(a, syms) for a, syms in found if any(src in changed for _s, refs in syms for _t, src, _f in refs)]
+
+
+def changed_since(ref: str) -> set[str]:
+    """The paths the working tree changes against the merge base of `ref` and HEAD, the untracked ones under src/
+    included; RuntimeError when git cannot say."""
+    import changed_paths
+    from equiv_audit import git_ok
+    base = git_ok(ROOT, "merge-base", ref, "HEAD").strip()
+    return set(changed_paths.worktree_changes(ROOT, base)) | set(changed_paths.untracked(ROOT, ("src",)))
+
+
 def slot_conflicts(slots: dict) -> list[tuple[object, list[int]]]:
     """[(what a GOT cell holds, the cells)] for each target matched code reaches through more than one GOT cell
     (`slots`: target -> set of cell addresses, collect's `slots`). A linker gives a symbol one slot, but two
@@ -268,7 +290,16 @@ def main() -> int:
     ap.add_argument("--version", required=True)
     ap.add_argument("--strict", action="store_true", help="exit 1 when a name points to more than one address, or a "
                     "target is read through more than one GOT cell and KNOWN_GOT_SLOTS does not record those cells")
+    ap.add_argument("--base", metavar="REF", help="also list each shared static that a source changed since the merge "
+                    "base of REF and HEAD references (reported only)")
     args = ap.parse_args()
+    changed: set[str] = set()
+    if args.base:
+        try:
+            changed = changed_since(args.base)
+        except RuntimeError as e:
+            print(f"FAIL name_check: --base {args.base}: {e}")
+            return 2
     slots: dict = {}
     regions: dict = {}
     uses, names, code_of = collect(args.version, slots=slots, regions=regions)
@@ -305,8 +336,18 @@ def main() -> int:
     # The other way (issue #1173): one object of the original's writable data, two statics or guards of ours;
     # counted, never failed (see the docstring).
     doubled_statics = shared(uses, regions.get("of"))
+    near = touched(doubled_statics, changed)
     print(f"name_check: {len(doubled_statics)} addresses of writable data that more than one static or guard points "
-          "to (reported only: the port's link, on hold)")
+          "to (reported only: the port's link, on hold)"
+          + (f"; {len(near)} of them referenced from a source changed since {args.base} (SHARED-STATIC below)"
+             if args.base else "; `--base <ref>` lists the ones a change since <ref> touches"))
+    for address, symbols in near:
+        print(f"SHARED-STATIC  0x{address:x}  {len(symbols)} statics or guards (reported only)")
+        for symbol, refs in symbols:
+            print(f"    {names.get(symbol, symbol)}: " + ", ".join(f"fn_{f:x} {src}" for _t, src, f in refs))
+    if near:
+        print("one object of the original is two statics of ours: name it once (one function's static, or one shared "
+              "helper whose static it is)")
     if slot_fails:
         print("a target read through a GOT cell KNOWN_GOT_SLOTS does not record (GOT-SLOTS) is two of our names for "
               "one object, or a cell that is not the target's slot: read it through the cell the original's function "

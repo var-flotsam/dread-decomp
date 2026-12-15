@@ -68,13 +68,14 @@ is defined once now fails (STALE). A unit the row does not list *joins* the know
 type it brings (JOINED, printed with the finding): while the port is on hold a byte match that inlines a known
 name is never held for it (the 2026-12-15 friction audit, package 14; B30: three matches, 4.9 KB, and
 0x710059de30 were held so). Add the unit to the row when convenient; nothing fails until then. A name not in the
-list still fails. --base REF compares the list with REF's and fails when a row was added (a new name: fix the
-source instead), or when the units a row listed at REF are counted more ways than REF counted them (a listed
-unit's body or type changed); a row that gains units, with the ways they bring, passes (JOINED), and so does a
-renamed unit. A revision git cannot read fails, and only a revision without the file passes as having nothing to
-compare. With --only, only the files named are compiled, so the rows' lower counts, missing units and stale rows
-are not judged (a row whose listed units the subset finds more ways, or groups otherwise, still fails). A source
-that does not compile fails the run.
+list still fails, and so does a row that lists no units (it would pass every unit). --base REF compares the list
+with REF's and fails when a row was added (a new name: fix the source instead), when the units a row listed at
+REF are counted more ways than REF counted them (a listed unit's body or type changed), or when a row's count is
+raised by more than the ways the units that joined it bring (a group of their own each); a row that gains units,
+with the ways they bring, passes (JOINED), and so does a renamed unit. A revision git cannot read fails, and only
+a revision without the file passes as having nothing to compare. With --only, only the files named are compiled,
+so the rows' lower counts, missing units and stale rows are not judged (a row whose listed units the subset finds
+more ways, or groups otherwise, still fails). A source that does not compile fails the run.
 
 Objects and IR go to build/port/one_definition/<worktree>-<hash of its path>/ (one folder per worktree, so two
 worktrees sharing build/ through a junction never read each other's objects; with --objects, elsewhere), the
@@ -989,11 +990,15 @@ def format_groups(groups) -> str:
 def parse_known(text: str) -> dict[tuple[str, str], dict]:
     """data/one_definition_known.csv's text: (kind, name) -> {count, sources, groups, reason}. `groups` are the
     units the finding involves, grouped by what they agree on (format_groups); `sources` their union. Both are
-    None for a list written before the column."""
+    None for a list written before the column. A row that lists no units is refused (SystemExit): every unit would
+    join it (judge), so it would pass any finding of its name."""
     out = {}
     for r in csv.DictReader(io.StringIO(text)):
         field_ = r.get("sources")
         groups = None if field_ is None else [frozenset(g.split()) for g in field_.split("|") if g.strip()]
+        if groups == []:
+            raise SystemExit(f"one definition: {KNOWN_REL}: the row {r['kind']} {r['name']} lists no units; list the "
+                             "units that define it (`sources`), or delete the row")
         out[(r["kind"], r["name"])] = {"count": int(r["count"]), "reason": r["reason"], "groups": groups,
                                        "sources": None if groups is None else set().union(*groups)}
     return out
@@ -1043,7 +1048,9 @@ def judge(findings: list[dict], rows: dict[tuple[str, str], dict], partial: bool
             continue
         listed = row["sources"]
         n, groups = restricted(f["kind"], finding_groups(f), listed)
-        if n > row["count"]:
+        if not listed:   # parse_known refuses such a row; one built otherwise is no wildcard either
+            out.append("its row lists no units: list the units that define it")
+        elif n > row["count"]:
             out.append(f"the units its row lists define it {n} ways now, the known list says {row['count']}")
         elif listed - set(f["sources"]) and not partial:
             out.append("take off its row: " + " ".join(sorted(listed - set(f["sources"]))))
@@ -1078,12 +1085,21 @@ def stale_rows(rows: dict[tuple[str, str], dict], findings: list[dict], partial:
     return sorted(key for key in rows if key not in found)
 
 
+def brought(kind: str, groups: list[frozenset[str]], listed: set[str]) -> int:
+    """How many ways the units a row gained bring to it: its groups with none of the units it `listed` before
+    (a body, type or signature of their own), or for a STRONG row its objects beyond the listed ones."""
+    if kind == "STRONG":
+        return len(set().union(*groups) - listed)
+    return sum(1 for g in groups if not g & listed)
+
+
 def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict]) -> tuple[list[str], list[str]]:
     """(failures, joins) of the known list against the base's. A new row fails (a new name: fix the source instead),
     and so does a row whose units the base's row listed are counted more ways now than the base counted them (one
-    of them defines the name another way). A row that gains units, with whatever ways they bring, is a join and
-    passes: a renamed unit is one too (the module docstring). A row on either side written before the `sources`
-    column is judged by its count."""
+    of them defines the name another way), or whose count is above the base's by more than the ways its joining
+    units bring (brought(); the count is read as written, never only from the groups). A row that gains units, with
+    whatever ways they bring, is a join and passes: a renamed unit is one too (the module docstring). A row on
+    either side written before the `sources` column is judged by its count."""
     failures, joins = [], []
     for key, row in sorted(head.items()):
         old = base.get(key)
@@ -1095,9 +1111,13 @@ def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict]
                 failures.append(f"{key[0]} {key[1]}: count raised from {old['count']} to {row['count']}")
             continue
         ways, _ = restricted(key[0], row["groups"] or [], old["sources"])
+        allowed = old["count"] + brought(key[0], row["groups"] or [], old["sources"])
         if ways > old["count"]:
             failures.append(f"{key[0]} {key[1]}: the units it listed are counted {ways} ways now, {old['count']} at "
                             "the base (one of them defines it another way)")
+        elif row["count"] > allowed:
+            failures.append(f"{key[0]} {key[1]}: count raised from {old['count']} to {row['count']}, and the units "
+                            f"that joined it bring {allowed - old['count']} ways (at most {allowed})")
         added = sorted(row["sources"] - old["sources"])
         if added:
             joins.append(f"{key[0]} {key[1]}: joined by {' '.join(added)}"

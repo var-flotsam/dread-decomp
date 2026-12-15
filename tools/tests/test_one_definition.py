@@ -431,6 +431,46 @@ class Known(unittest.TestCase):
         self.assertEqual(od.ratchet(base, head("a p | b", "a | p")),
                          ([], ["BODIES _Z1gf: joined by p", "BODIES _Z1hf: joined by p"]))
 
+    def test_a_count_is_raised_only_by_the_ways_joining_units_bring(self):
+        # The count is read as written: groups unchanged under a higher count are no join.
+        base = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1gf,2,a q | b,r\nSTRONG,g_x,2,a b,r\n")
+
+        def head(gf, gf_count, x="a b", x_count=2):
+            return od.parse_known(f"kind,name,count,sources,reason\nBODIES,_Z1gf,{gf_count},{gf},r\n"
+                                  f"STRONG,g_x,{x_count},{x},r\n")
+        # R2: the count raised, the groups as they were
+        failures, joins = od.ratchet(base, head("a q | b", 3))
+        self.assertEqual(failures, ["BODIES _Z1gf: count raised from 2 to 3, and the units that joined it bring 0 "
+                                    "ways (at most 2)"])
+        self.assertEqual(joins, [])
+        # R2b: one unit joins with a body of its own (one way) and the count goes up by two
+        failures, joins = od.ratchet(base, head("a q | b | d", 4))
+        self.assertEqual(failures, ["BODIES _Z1gf: count raised from 2 to 4, and the units that joined it bring 1 "
+                                    "ways (at most 3)"])
+        self.assertEqual(joins, ["BODIES _Z1gf: joined by d (count 2 -> 4)"])
+        # a unit that joins a listed body brings no way
+        self.assertIn("count raised from 2 to 3", od.ratchet(base, head("a q d | b", 3))[0][0])
+        # J5: one unit with a body of its own, the count up by one: a join
+        self.assertEqual(od.ratchet(base, head("a q | b | d", 3)), ([], ["BODIES _Z1gf: joined by d (count 2 -> 3)"]))
+        # two units joining, each with a body of its own, and one with a listed body
+        self.assertEqual(od.ratchet(base, head("a q e | b | d | f", 4))[0], [])
+        # a STRONG row counts objects: each unit that joins brings one
+        self.assertEqual(od.ratchet(base, head("a q | b", 2, "a b c", 3)),
+                         ([], ["STRONG g_x: joined by c (count 2 -> 3)"]))
+        self.assertIn("STRONG g_x: count raised from 2 to 4", od.ratchet(base, head("a q | b", 2, "a b c", 4))[0][0])
+        self.assertIn("STRONG g_x: count raised from 2 to 3", od.ratchet(base, head("a q | b", 2, "a b", 3))[0][0])
+
+    def test_a_row_that_lists_no_units_is_refused(self):
+        # With no units every unit would join the row, so it would pass any finding of its name.
+        for sources in ("", " | ", '""'):
+            with self.assertRaises(SystemExit) as caught:
+                od.parse_known(f"kind,name,count,sources,reason\nBODIES,_Z1gf,0,{sources},r\n")
+            self.assertIn("BODIES _Z1gf lists no units", str(caught.exception))
+        rows = {("BODIES", "_Z1gf"): {"count": 0, "sources": set(), "groups": [], "reason": "r"}}
+        found = {"kind": "BODIES", "name": "_Z1gf", "sources": ["a", "b"], "groups": [["a"], ["b"]]}
+        self.assertEqual(od.judge([found], rows), ["its row lists no units: list the units that define it"])
+        self.assertEqual(od.judge([found], rows, partial=True), ["its row lists no units: list the units that define it"])
+
     def test_an_old_list_without_sources(self):
         old = od.parse_known("kind,name,count,reason\nBODIES,_Z1gf,2,r\n")
         self.assertEqual((old[("BODIES", "_Z1gf")]["sources"], old[("BODIES", "_Z1gf")]["groups"]), (None, None))

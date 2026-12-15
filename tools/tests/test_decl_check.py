@@ -74,16 +74,56 @@ class Split(unittest.TestCase):
     def test_other_types_are_conflicts(self):
         conflicts, copies = self.judged({"src/game/c.cpp": "struct UnkC;\nvoid fn_7100000080(UnkC*);\n"})
         self.assertEqual(len(conflicts), 2)
-        self.assertIn("conflicting symbols 0 -> 1", conflicts[0])
+        self.assertIn("1 symbols declared with a signature they had no declaration with at base (conflicting "
+                      "symbols 0 -> 1, extra signatures 0 -> 1): fn_7100000080 (+ void fn_7100000080(UnkC*))",
+                      conflicts[0])
         self.assertIn("with other types than the header's: fn_7100000080 in src/game/c.cpp", conflicts[1])
         conflicts, _ = self.judged({"src/game/c.cpp": "struct UnkC;\nvoid fn_7100000090(UnkC* self) {\n}\n"})
         self.assertEqual(len(conflicts), 1)
         self.assertIn("newly name a type differently", conflicts[0])
 
-    def test_only_conflicts_fail_and_only_with_conflicts(self):
+    def test_conflicts_are_judged_symbol_by_symbol_never_by_the_totals(self):
+        """A pull request that ends one conflict and starts another keeps both totals; so does one that swaps one of
+        a conflicting symbol's two signatures for a third. Both add a signature a symbol did not have."""
+        base = {**self.BASE, "src/game/c.cpp": "struct UnkC;\nvoid fn_7100000090(UnkC*);\n"}   # fn_..90: B and C
+
+        def judged(changes: dict[str, str]):
+            cur = {**base, **changes}
+            r, b = decl_check.Report(cur), decl_check.Report(base)
+            return decl_check.compare(r, b, "base")
+        # offset_fix_one_add_one: c.cpp's conflict on fn_..90 ends, d.cpp starts one on fn_..80
+        conflicts, _ = judged({"src/game/c.cpp": "struct UnkB;\nvoid fn_7100000090(UnkB*);\n",
+                               "src/game/d.cpp": "struct UnkD;\nvoid fn_7100000080(UnkD*);\n"})
+        self.assertEqual(len(conflicts), 2)
+        self.assertIn("1 symbols declared with a signature they had no declaration with at base (conflicting "
+                      "symbols 1 -> 1, extra signatures 1 -> 1): fn_7100000080 (+ void fn_7100000080(UnkD*))",
+                      conflicts[0])
+        self.assertIn("with other types than the header's: fn_7100000080 in src/game/d.cpp", conflicts[1])
+        # offset_swap_signature_same_symbol: fn_..90 had UnkB and UnkC, now UnkB and UnkE
+        conflicts, _ = judged({"src/game/c.cpp": "struct UnkE;\nvoid fn_7100000090(UnkE*);\n"})
+        self.assertEqual(conflicts, ["1 symbols declared with a signature they had no declaration with at base "
+                                     "(conflicting symbols 1 -> 1, extra signatures 1 -> 1): "
+                                     "fn_7100000090 (+ void fn_7100000090(UnkE*))"])
+        # ending a conflict, or giving a symbol one new signature everywhere, adds none
+        self.assertEqual(judged({"src/game/c.cpp": "struct UnkB;\nvoid fn_7100000090(UnkB*);\n"})[0], [])
+        self.assertEqual(judged({f"src/game/{f}.cpp": "struct UnkF;\nvoid fn_7100000090(UnkF*);\n"
+                                 for f in "abc"})[0], [])
+
+    def test_strict_names_every_symbol(self):
+        cur = {**self.BASE, **{f"src/game/n{i}.cpp": f"struct UnkN;\nvoid fn_71000001{i:02x}(UnkN*);\n"
+                               f"void fn_71000001{i:02x}(int);\n" for i in range(7)}}
+        r, b = decl_check.Report(cur), decl_check.Report(self.BASE)
+        few = decl_check.compare(r, b, "base")[0][0]
+        every = decl_check.compare(r, b, "base", None)[0][0]
+        self.assertEqual(few.count("fn_71000001"), 5 * 3)
+        self.assertTrue(few.endswith(" ..."))
+        self.assertEqual(every.count("fn_71000001"), 7 * 3)
+        self.assertFalse(every.endswith(" ..."))
+
+    def test_base_fails_on_a_conflict_and_never_on_a_copy(self):
         from unittest import mock
-        trees = {None: {**self.BASE, "src/game/c.cpp": "struct UnkA;\nvoid fn_7100000080(UnkA*);\n"},
-                 "base": self.BASE}
+        copied = {**self.BASE, "src/game/c.cpp": "struct UnkA;\nvoid fn_7100000080(UnkA*);\n"
+                                                 "struct UnkB;\nvoid fn_7100000090(UnkB*);\n"}
         conflicting = {**self.BASE, "src/game/c.cpp": "struct UnkC;\nvoid fn_7100000080(UnkC*);\n"}
 
         def run(argv, tree):
@@ -93,20 +133,22 @@ class Split(unittest.TestCase):
                     mock.patch("builtins.print") as said:
                 code = decl_check.main()
             return code, "\n".join(" ".join(map(str, c.args)) for c in said.call_args_list)
-        code, out = run(["--strict", "--base", "base"], trees[None])
-        self.assertEqual(code, 0)
-        self.assertIn("COPY decl_check:", out)
-        self.assertIn("REPORT decl_check: vs base: 0 conflicts and 2 copies new", out)
-        code, out = run(["--conflicts", "--base", "base"], trees[None])
-        self.assertEqual(code, 0)
-        self.assertIn("PASS decl_check: vs base: no conflict new, 2 copies reported", out)
-        self.assertEqual(run(["--base", "base"], conflicting)[0], 0)
-        self.assertEqual(run(["--strict", "--base", "base"], conflicting)[0], 0)
-        code, out = run(["--conflicts", "--base", "base"], conflicting)
-        self.assertEqual(code, 1)
-        self.assertIn("CONFLICT decl_check:", out)
-        self.assertIn("FAIL decl_check: vs base: 2 conflicts new", out)
-        self.assertEqual(run(["--conflicts", "--base", "base", "--json"], conflicting)[0], 1)
+        for flags in ([], ["--conflicts"], ["--strict"]):
+            code, out = run([*flags, "--base", "base"], copied)
+            self.assertEqual(code, 0, flags)
+            self.assertIn("COPY decl_check:", out)
+            self.assertIn("PASS decl_check: vs base: no conflict new, 2 copies reported", out)
+            code, out = run([*flags, "--base", "base"], conflicting)
+            self.assertEqual(code, 1, flags)
+            self.assertIn("CONFLICT decl_check:", out)
+            self.assertIn("FAIL decl_check: vs base: 2 conflicts new", out)
+            self.assertEqual(run([*flags, "--base", "base", "--json"], conflicting)[0], 1, flags)
+            self.assertEqual(run([*flags, "--base", "base", "--json"], copied)[0], 0, flags)
+        # without a base it reports and passes; --conflicts without one is refused
+        self.assertEqual(run([], conflicting)[0], 0)
+        code, out = run(["--conflicts"], conflicting)
+        self.assertEqual(code, 2)
+        self.assertIn("--conflicts compares with a base and needs --base <ref>", out)
 
 
 class Definitions(unittest.TestCase):

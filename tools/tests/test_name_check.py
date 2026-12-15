@@ -83,6 +83,27 @@ class Inconsistent(unittest.TestCase):
         self.assertFalse((name_check.ROOT / "data" / "shared_statics.csv").exists())
         self.assertFalse(hasattr(name_check, "shared_ratchet"))
 
+    def test_base_lists_the_shared_statics_a_changed_source_references(self):
+        # --base REF: the addresses one of whose statics a source changed since REF references, to read (a report).
+        pair = [("_ZZ1fvE1s", [(0x7101d47110, "src/a.cpp", 0x7100006000)]),
+                ("_ZZ1gvE1s", [(0x7101d47110, "src/b.cpp", 0x7100007000)])]
+        other = [("_ZZ1hvE1s", [(0x7101d471f8, "src/c.cpp", 0x7100008000)]),
+                 ("_ZZ1kvE1s", [(0x7101d471f8, "src/d.cpp", 0x7100009000)])]
+        found = [(0x7101d47110, pair), (0x7101d471f8, other)]
+        self.assertEqual(name_check.touched(found, {"src/b.cpp", "include/x.h"}), [(0x7101d47110, pair)])
+        self.assertEqual(name_check.touched(found, {"src/c.cpp", "src/a.cpp"}), found)
+        self.assertEqual(name_check.touched(found, set()), [])
+
+    def test_an_unreadable_base_stops_before_collecting(self):
+        from unittest import mock
+        with mock.patch.object(name_check, "changed_since", side_effect=RuntimeError("git merge-base failed")), \
+                mock.patch.object(name_check, "collect") as collect, \
+                mock.patch("sys.argv", ["name_check.py", "--version", "2.1.0", "--base", "no-such-ref"]), \
+                mock.patch("builtins.print") as said:
+            self.assertEqual(name_check.main(), 2)
+        collect.assert_not_called()
+        self.assertIn("FAIL name_check: --base no-such-ref: git merge-base failed", said.call_args.args[0])
+
     def test_a_thunk_counts_as_its_target(self):
         words = {0x7100001000: 0x14000004, 0x7100001010: 0xD65F03C0, 0x7100002000: 0x17FFFC00}
         sizes = {0x7100001000: 4, 0x7100001010: 4, 0x7100002000: 12}

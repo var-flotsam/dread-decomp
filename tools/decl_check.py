@@ -49,21 +49,21 @@ when it is not); what differs is the name of a pointed-to struct, the result's t
 out in one place and not the other. Such a function has two mangled names, which the port's link joins with
 an alias (tools/port_link.py), and the file that defines it cannot include the header that declares it. The
 conflicting-signature count does not include these: it compares declarations with each other. The ones
-already in the tree stay; `--conflicts --base` fails when a function is added to them (a namespace written
-out on one side is the same type and never fails).
+already in the tree stay; `--base` fails when a function is added to them (a namespace written out on one
+side is the same type and never fails).
 
 Against a base (`--base REF`) the findings are of two kinds (the owner's decision 5 of 2026-12-15, "split"):
-  conflicts   one symbol declared with different types in two places, new since <ref>: the conflicting-symbol
-              count or the extra signatures grew (one more divergent signature of an already conflicting symbol
-              counts too); a file newly declares a symbol include/ declares, with types the header does not
-              give it; a definition newly differs from a declaration of the same function in another file, in
-              how it is called or in a type's name. Such sources cannot link into one program. `--conflicts`
-              fails on them (CI's gate on pull requests, and the lean kit's finish).
+  conflicts   one symbol declared with different types in two places, new since <ref>: a symbol declared
+              with more than one signature has one its declarations at <ref> did not have (judged symbol by
+              symbol, so ending one conflict does not pay for another, and a third signature swapped in for one
+              of two still counts); a file newly declares a symbol include/ declares, with types the header
+              does not give it; a definition newly differs from a declaration of the same function in another
+              file, in how it is called or in a type's name. Such sources cannot link into one program. `--base`
+              fails on them (CI's gate on pull requests, spelled `--conflicts --base`, and the lean kit's finish).
   copies      one more identical copy of a declaration: the symbols declared in more than one file or their
               extra copies grew, or a file newly re-declares a symbol include/ declares with the header's own
               types. Reported, never failed: one declaration per shared symbol is reconciled by cleanup batches
               (tools/decl_plan.py, tools/hub_migrate.py), with one sweep before the port resumes.
-Without `--conflicts` both are reported and the exit is 0.
 
 Usage:
   python tools/decl_check.py                        # counts and the top conflicting symbols; exit 0 (report)
@@ -72,12 +72,16 @@ Usage:
   python tools/decl_check.py --json                 # the counts as JSON (tools/verify.py prints them)
   python tools/decl_check.py --definitions          # every definition called differently than a declaration says
   python tools/decl_check.py --definition-types     # every definition whose types are not a declaration's
-  python tools/decl_check.py --base origin/main     # the same counts for the tree at <ref>, and every conflict
-                                                    # and copy new since <ref> (above); exit 0 (report)
+  python tools/decl_check.py --base origin/main     # the same counts for the tree at <ref>; every conflict and
+                                                    # copy new since <ref> (above); exit 1 when there is a
+                                                    # conflict, copies are only reported
   python tools/decl_check.py --conflicts --base origin/main
-                                                    # the same, and exit 1 when there is a conflict (CI runs this
-                                                    # on pull requests); copies are still only reported
-`--strict` is accepted so that old command lines run, and changes nothing: before decision 5 it failed the copies.
+                                                    # the same (CI's spelling); `--conflicts` without `--base`
+                                                    # is refused (exit 2)
+  python tools/decl_check.py --strict --base origin/main
+                                                    # the same, naming every symbol on each CONFLICT and COPY line
+                                                    # instead of the first five; before decision 5 it failed the
+                                                    # copies, and now fails on nothing more
 <ref>'s files are read with today's names for the functions data/names.csv and the globals
 data/global_names.csv have named, renamed or taken back since (tools/rename.py, tools/rename_global.py), so a
 rename or a revert by itself adds and removes nothing.
@@ -639,37 +643,58 @@ def base_names(ref: str, path: str = "data/names.csv") -> list[dict]:
     return list(csv.DictReader(io.StringIO(text, newline="")))
 
 
-def grown(cur_by: dict[str, list[str]], base_by: dict[str, list[str]]) -> str:
-    """The symbols with more signatures (or files) than at the base, beyond the first: `sym (b -> c)`."""
+def first_few(items: list, text, limit: int | None, sep: str = " ") -> str:
+    """`text(item)` for the first `limit` items (all with None), and ` ...` when some are left out."""
+    some = items if limit is None else items[:limit]
+    return sep.join(map(text, some)) + (" ..." if len(some) < len(items) else "")
+
+
+def grown(cur_by: dict[str, list[str]], base_by: dict[str, list[str]], limit: int | None = 8) -> str:
+    """The symbols with more signatures (or files) than at the base, beyond the first: `sym (b -> c)`; the first
+    `limit` of them (all with None)."""
     syms = sorted(s for s, v in cur_by.items() if len(v) > max(len(base_by.get(s, [])), 1))
-    return (" ".join(f"{s} ({len(base_by.get(s, []))} -> {len(cur_by[s])})" for s in syms[:8])
-            + (" ..." if len(syms) > 8 else ""))
+    return first_few(syms, lambda s: f"{s} ({len(base_by.get(s, []))} -> {len(cur_by[s])})", limit)
 
 
-def compare(cur: Report, base: Report, ref: str) -> tuple[list[str], list[str]]:
+def new_signatures(cur: Report, base: Report) -> dict[str, list[str]]:
+    """{symbol: its signatures the base did not have} for every symbol declared with more than one signature now
+    that has one the base's declarations of it lacked. Judged symbol by symbol, so a pull request that ends one
+    conflict and starts another, or swaps one of a conflicting symbol's signatures for a third, is still seen."""
+    out = {}
+    for s in cur.conflicting:
+        added = sorted(set(cur.sigs[s]) - set(base.sigs.get(s, [])))
+        if added:
+            out[s] = added
+    return out
+
+
+def compare(cur: Report, base: Report, ref: str, limit: int | None = 5) -> tuple[list[str], list[str]]:
     """(conflicts, copies) of the current tree's declarations against the base tree's (the module docstring).
 
-    Conflicts: the conflicting-symbol count or the extra signatures summed over all symbols grew (one more
-    divergent signature of an already conflicting symbol counts too), or a symbol that include/ declares is
-    declared in a file where the base had no declaration of it, with types no header gives it. Those are what
-    stop the sources from linking. Copies: the multi-file count or the extra copies grew (one more local copy of
-    an identical signature), or such a new declaration has the header's own types."""
+    Conflicts: a symbol declared with more than one signature has a signature its declarations at the base did not
+    have (new_signatures: symbol by symbol, never by the totals), or a symbol that include/ declares is declared in
+    a file where the base had no declaration of it, with types no header gives it. Those are what stop the sources
+    from linking. Copies: the multi-file count or the extra copies grew (one more local copy of an identical
+    signature), or such a new declaration has the header's own types. Each line names the first `limit` symbols
+    (all with None: `--strict`)."""
     conflicts, copies = [], []
     c, b = cur.counts(), base.counts()
-    if c["conflicting"] > b["conflicting"] or c["extra_signatures"] > b["extra_signatures"]:
-        conflicts.append(f"conflicting symbols {b['conflicting']} -> {c['conflicting']}, extra signatures "
-                         f"{b['extra_signatures']} -> {c['extra_signatures']}; more signatures than at {ref}: "
-                         + grown(cur.sigs, base.sigs))
+    added = new_signatures(cur, base)
+    if added:
+        conflicts.append(f"{len(added)} symbols declared with a signature they had no declaration with at {ref} "
+                         f"(conflicting symbols {b['conflicting']} -> {c['conflicting']}, extra signatures "
+                         f"{b['extra_signatures']} -> {c['extra_signatures']}): "
+                         + first_few(sorted(added), lambda s: f"{s} (+ {' | '.join(added[s])})", limit, "; "))
     if c["multi_file"] > b["multi_file"] or c["extra_files"] > b["extra_files"]:
         copies.append(f"symbols in more than one file {b['multi_file']} -> {c['multi_file']}, extra copies "
                       f"{b['extra_files']} -> {c['extra_files']}; declared in more files than at {ref}: "
-                      + grown(cur.paths, base.paths))
+                      + grown(cur.paths, base.paths, limit))
     new_pairs = sorted(cur.redeclared - base.redeclared)
     other = [(s, p) for s, p in new_pairs if cur.differs_from_header(s, p)]
     same = [pair for pair in new_pairs if pair not in other]
 
     def listed(pairs: list[tuple[str, str]]) -> str:
-        return " ".join(f"{s} in {p}" for s, p in pairs[:5]) + (" ..." if len(pairs) > 5 else "")
+        return first_few(pairs, lambda sp: f"{sp[0]} in {sp[1]}", limit)
     if other:
         conflicts.append(f"{len(other)} new declarations of symbols that include/ declares, with other types than "
                          "the header's: " + listed(other))
@@ -820,21 +845,24 @@ def new_type_differences(cur: dict[str, tuple[str, str, str, str]],
 
 
 def judge(cur: Report, base: Report, ref: str, cur_defs: dict, base_defs: dict, cur_types: dict,
-          base_types: dict) -> tuple[list[str], list[str]]:
+          base_types: dict, limit: int | None = 5) -> tuple[list[str], list[str]]:
     """(conflicts, copies) of the current tree against the base: compare()'s, and as conflicts the definitions that
     newly differ from a declaration of the same function in another file, in how it is called (definition_mismatches)
-    or in a type's name (definition_type_differences; a namespace written out never counts)."""
-    conflicts, copies = compare(cur, base, ref)
+    or in a type's name (definition_type_differences; a namespace written out never counts). Each line names the
+    first `limit` symbols (all with None)."""
+    conflicts, copies = compare(cur, base, ref, limit)
     new_defs = sorted(set(cur_defs) - set(base_defs))
     if new_defs:
         conflicts.append(f"{len(new_defs)} definitions newly differ from a declaration of the same function in how it "
-                         "is called: " + "; ".join(f"{s} in {cur_defs[s][1]} ({cur_defs[s][0]})" for s in new_defs[:5])
-                         + (" ..." if len(new_defs) > 5 else "") + " (`--definitions` shows both signatures)")
+                         "is called: " + first_few(new_defs, lambda s: f"{s} in {cur_defs[s][1]} ({cur_defs[s][0]})",
+                                                   limit, "; ")
+                         + " (`--definitions` shows both signatures)")
     new_types = new_type_differences(cur_types, base_types)
     if new_types:
         conflicts.append(f"{len(new_types)} definitions newly name a type differently than a declaration of the same "
-                         "function: " + "; ".join(f"{s} in {cur_types[s][1]} ({cur_types[s][0]})" for s in new_types[:5])
-                         + (" ..." if len(new_types) > 5 else "") + " (`--definition-types` shows both signatures; "
+                         "function: " + first_few(new_types, lambda s: f"{s} in {cur_types[s][1]} ({cur_types[s][0]})",
+                                                  limit, "; ")
+                         + " (`--definition-types` shows both signatures; "
                          "give the callers the definition's types, or the definition the header's)")
     return conflicts, copies
 
@@ -937,12 +965,13 @@ def print_definitions(found: dict[str, tuple[str, str, str, str]]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--base", metavar="REF", help="also count the tree at REF and report every conflict and copy new "
-                    "since REF (exit 0 unless --conflicts)")
-    ap.add_argument("--conflicts", action="store_true", help="with --base: exit 1 when a symbol is newly declared or "
-                    "defined with other types than elsewhere (copies are still only reported)")
-    ap.add_argument("--strict", action="store_true", help="accepted so that old command lines run; changes nothing "
-                    "(the owner's decision 5, 2026-12-15: a copy is reported, never failed)")
+    ap.add_argument("--base", metavar="REF", help="also count the tree at REF, report every identical copy new since "
+                    "REF, and exit 1 when a symbol is newly declared or defined with other types than elsewhere")
+    ap.add_argument("--conflicts", action="store_true", help="with --base: what --base does (CI's spelling: it fails "
+                    "on a conflict, never on a copy); without --base it is refused")
+    ap.add_argument("--strict", action="store_true", help="with --base: name every symbol on each CONFLICT and COPY "
+                    "line, not the first few; fails on nothing more (the owner's decision 5, 2026-12-15: a copy is "
+                    "reported, never failed)")
     ap.add_argument("--list", action="store_true", help="list every multiply-declared symbol and its signatures")
     ap.add_argument("--symbol", metavar="NAME", help="list every declaration of NAME with file:line")
     ap.add_argument("--definitions", action="store_true",
@@ -953,6 +982,10 @@ def main() -> int:
     ap.add_argument("--top", type=int, default=10, help="how many conflicting symbols to show (default 10)")
     args = ap.parse_args()
     changed_paths.safe_console()   # a path inside a FAIL line never raises
+    if args.conflicts and not args.base:
+        print("FAIL decl_check: --conflicts compares with a base and needs --base <ref> "
+              "(`python tools/decl_check.py --conflicts --base origin/main`)")
+        return 2
 
     start = time.time()
     try:
@@ -993,13 +1026,14 @@ def main() -> int:
     conflicts: list[str] = []
     copies: list[str] = []
     if base is not None:
-        conflicts, copies = judge(cur, base, args.base, cur_defs, base_defs, cur_types, base_types)
+        conflicts, copies = judge(cur, base, args.base, cur_defs, base_defs, cur_types, base_types,
+                                  None if args.strict else 5)
         result["base"] = {"ref": args.base, **base.counts(), "definition_mismatches": len(base_defs),
                           "definition_type_differences": len(base_types)}
-        result["result"] = ("FAIL" if conflicts else "PASS") if args.conflicts else "REPORT"
+        result["result"] = "FAIL" if conflicts else "PASS"
         result["conflicts"] = conflicts
         result["copies"] = copies
-    failing = bool(args.conflicts and conflicts)
+    failing = bool(conflicts)
     if args.json:
         print(json.dumps(result, indent=2))
         return 1 if failing else 0
@@ -1009,7 +1043,7 @@ def main() -> int:
           "says (`--definitions` lists them)")
     print(f"decl_check: {len(cur_types)} definitions have types that are not a declaration's elsewhere, "
           f"{beyond_namespace(cur_types)} beyond a namespace written out (`--definition-types` lists them; "
-          "`--conflicts --base` fails on a new one)")
+          "`--base` fails on a new one)")
     if base is not None:
         print(base.line(args.base))
     if args.list:
@@ -1019,8 +1053,8 @@ def main() -> int:
         for s, n, f in cur.top(args.top):
             print(f"  {s}  {n}/{f}")
     if base is None:
-        print("NOTE decl_check: report only; `--base <ref>` reports every conflicting signature and identical copy new "
-              "since <ref>, `--conflicts --base <ref>` fails on a conflicting one (CI runs it on pull requests), "
+        print("NOTE decl_check: report only; `--base <ref>` fails on a conflicting signature new since <ref> (CI runs "
+              "`--conflicts --base`, the same, on pull requests) and reports every identical copy new since it, "
               "`--symbol <name>` lists one symbol's declarations")
         return 0
     for x in conflicts:
@@ -1034,10 +1068,6 @@ def main() -> int:
               f"{b['header_redeclared']} -> {c['header_redeclared']}, definitions that differ from a declaration "
               f"{len(base_defs)} -> {len(cur_defs)}, definitions that name a type differently "
               f"{beyond_namespace(base_types)} -> {beyond_namespace(cur_types)}")
-    if not args.conflicts:
-        print(f"REPORT decl_check: vs {args.base}: {len(conflicts)} conflicts and {len(copies)} copies new, reported "
-              f"only (`--conflicts` fails on a conflict); {counts}")
-        return 0
     if conflicts:
         print(f"FAIL decl_check: vs {args.base}: {len(conflicts)} conflicts new (CONFLICT lines above); {counts}")
         print("NEXT: give every declaration of a symbol the types of its definition or of its header: include the "
