@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkManager_7100863a8c.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -16,9 +17,6 @@ using base::global::CStrId;
 
 struct UnkTracker_7100863a8c;
 
-struct UnkManager_7100863a8c {
-    u8 unk_0x0[0x6b0];
-};
 
 static inline UnkManager_7100863a8c* GetManager() {
     if (!g_unk_71726a4788) {
