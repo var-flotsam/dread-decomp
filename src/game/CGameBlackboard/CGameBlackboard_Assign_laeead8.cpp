@@ -5,6 +5,7 @@
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/CGameBlackboard.h"
 #include "game/UnkTU83.h"
 #include "types.h"
 
@@ -12,7 +13,6 @@ using base::global::CStrId;
 
 template <class V>
 struct UnkIdMap;
-void fn_7100aee918(UnkIdMap<UnkKeyedStrIds>* self, u32 capacity);
 
 // Floats keyed by string ids, in UnkKeyedStrIds' layout.
 struct UnkFloatsById_laeead8 {

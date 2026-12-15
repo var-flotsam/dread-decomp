@@ -3,6 +3,7 @@
 // machine for state 3. Names and layouts are placeholders.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
+#include "game/CRinkaUnitComponent.h"
 #include "game/UnkSlots.h"
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkSmState_b61.h"
@@ -14,7 +15,6 @@
 #include "types.h"
 
 extern CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent g_unk_71726fc9f8;
-extern const base::math::CVector4D g_unk_7101647634;  // the bright colour
 
 struct UnkRinkaModel_l6604a8 {
     u8 pad_0x0[0x138];

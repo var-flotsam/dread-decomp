@@ -2552,7 +2552,7 @@ address,size,name,name_source,subsystem,status
 0x710078d144,772,fn_710078d144,unknown,game/characters?,O
 0x710078d448,36,fn_710078d448,unknown,game/characters?,O
 0x710078d46c,184,fn_710078d46c,unknown,game/characters?,U
-0x710078d524,560,fn_710078d524,unknown,game/characters?,U
+0x710078d524,560,fn_710078d524,unknown,game/characters?,O
 0x710078d754,28,CCharClassAttackComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x710078d770,28,CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x710078d78c,36,fn_710078d78c,unknown,game/characters?,O

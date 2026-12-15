@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/CAccessPointComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -79,7 +80,6 @@ struct UnkAp_la6ebc0 {
 static_assert(__builtin_offsetof(UnkAp_la6ebc0, field_0x914) == 0x914, "layout");
 
 struct UnkMusicMode;
-extern const u64 g_unk_710164b548;
 
 void fn_7100a6ebc0(UnkAp_la6ebc0* self) {
     void* fx = g_unk_7101d47310->field_0x1040;

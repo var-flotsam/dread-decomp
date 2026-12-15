@@ -2261,7 +2261,7 @@ address,size,name,name_source,subsystem,status
 0x7100660198,268,CRinkaUnitComponent_ClearKindAndRequestState1,inferred,game/components?,O
 0x71006602a4,200,fn_71006602a4,unknown,game/components?,O
 0x710066036c,316,fn_710066036c,unknown,game/components?,O
-0x71006604a8,548,fn_71006604a8,unknown,game/components?,U
+0x71006604a8,548,fn_71006604a8,unknown,game/components?,O
 0x71006606cc,676,fn_71006606cc,unknown,game/components?,U
 0x7100660970,1008,fn_7100660970,unknown,game/components?,U
 0x7100660d60,28,CRinkaUnitComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -3806,7 +3806,7 @@ address,size,name,name_source,subsystem,status
 0x71006935a4,1176,fn_71006935a4,unknown,game/ai?,O
 0x7100693a3c,1616,fn_7100693a3c,unknown,game/ai?,U
 0x710069408c,16,fn_710069408c,unknown,game/ai?,O
-0x710069409c,788,fn_710069409c,unknown,game/ai?,U
+0x710069409c,788,fn_710069409c,unknown,game/ai?,O
 0x71006943b0,8,fn_71006943b0,unknown,game/ai?,O
 0x71006943b8,8,fn_71006943b8,unknown,game/ai?,O
 0x71006943c0,2560,fn_71006943c0,unknown,game/ai?,U

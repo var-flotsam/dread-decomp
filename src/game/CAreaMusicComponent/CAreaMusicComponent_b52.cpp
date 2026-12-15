@@ -2,13 +2,12 @@
 // +0x1b5 is set, asks the music manager (g_unk_71726bc560, created on first use, game/sound/CMusicManager.h)
 // for fn_7100fd7b44 with the values 10 and 8 and the component's fade time. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CAreaSoundComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 #include "game/UnkMask.h"
-
-void fn_7100718388(void* self, void* arg);
 
 struct UnkAreaMusicOwner {
     u8 unk_0x0[0x1b5];

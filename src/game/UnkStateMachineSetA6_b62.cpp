@@ -2,6 +2,7 @@
 // src/game/UnkStateMachineSet_b61.cpp, copied here: the machine of src/game/UnkStateMachineUpdate_b59.cpp
 // embedded at some offset, followed by a "busy" flag at +0xa8). One template per (last state, "none"
 // value), instantiated per component and machine offset. Names are placeholders.
+#include "game/CAccessPointComponent.h"
 #include "game/UnkSaveGamePair_b54.h"
 #include "game/UnkUsableKeys.h"
 #include "base/global/CRntString.h"
@@ -469,8 +470,6 @@ static inline void SetKey_A6_b62(UnkSaveLink_A6_b62* link, const u64* key) {
             fn_7100d7c828(actor, key, false);
     }
 }
-
-extern const u64 g_unk_710164b548;
 
 struct UnkSaveAccessPoint2_A6_b62 : UnkSaveUsable_A6_b62 {
     UnkSaveLink_A6_b62* link;

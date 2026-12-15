@@ -8,6 +8,7 @@
 #include "base/math/CVector4D.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
+#include "game/CRinkaUnitComponent.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
@@ -171,7 +172,6 @@ struct UnkColorFade1159;
 void StartColorFadeFromToOverTime(UnkColorFade1159* self, const base::color::CColor4F* from, const base::color::CColor4F* to,
                    bool mark_dirty, bool flag, f32 time);
 // As src/game/CRinkaUnitComponent/CRinkaUnitComponent_b39.cpp declares it.
-extern const base::math::CVector4D g_unk_7101647634;
 
 struct UnkSwarmFade_b0012 {
     u8 pad_0x0[0x118];

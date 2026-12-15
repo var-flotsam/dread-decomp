@@ -15,8 +15,6 @@ struct UnkRinkaEntry_ruc {
 
 struct UnkRinkaControl_ruc;
 
-extern const base::math::CVector4D g_unk_7101647634;
-
 struct UnkRinkaTarget_ruc {
     u8 pad_0x0[0x138];
     UnkSlots* slots;  // 0x138

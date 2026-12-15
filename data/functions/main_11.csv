@@ -1903,8 +1903,8 @@ address,size,name,name_source,subsystem,status
 0x71011806b0,4,fn_71011806b0,unknown,game/components?,O
 0x71011806b4,160,fn_71011806b4,unknown,game/components?,O
 0x7101180754,152,fn_7101180754,unknown,game/components?,O
-0x71011807ec,2216,fn_71011807ec,unknown,game/components?,U
-0x7101181094,1096,fn_7101181094,unknown,game/components?,U
+0x71011807ec,2216,fn_71011807ec,unknown,game/components?,O
+0x7101181094,1096,fn_7101181094,unknown,game/components?,O
 0x71011814dc,68,fn_71011814dc,unknown,game/components?,O
 0x7101181520,68,fn_7101181520,unknown,game/components?,O
 0x7101181564,68,fn_7101181564,unknown,game/components?,O
@@ -3520,7 +3520,7 @@ address,size,name,name_source,subsystem,status
 0x71011e2820,4,fn_71011e2820,unknown,unknown,O
 0x71011e2824,300,fn_71011e2824,unknown,game/core?,U
 0x71011e2950,860,CHUD_UpdateMissileCounterOnItemChange,inferred,unknown,O
-0x71011e2cac,308,fn_71011e2cac,unknown,game/components?,U
+0x71011e2cac,308,fn_71011e2cac,unknown,game/components?,O
 0x71011e2de0,640,fn_71011e2de0,unknown,unknown,U
 0x71011e3060,420,fn_71011e3060,unknown,unknown,m
 0x71011e3204,420,fn_71011e3204,unknown,unknown,U
