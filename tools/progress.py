@@ -2,8 +2,21 @@
 """Whole-binary decompilation progress, from the status column of data/functions/.
 
 Library functions (status L: nn::atk, SDK, runtime, Lua standard library) are excluded
-from the totals, like BotW's "library function" status. Reports function counts and
-code bytes by status, overall and per subsystem (inferred '?' subsystems are folded in).
+from the totals, like BotW's "library function" status.
+
+The default output is three figures (owner, 2026-12-15, the friction audit's 2.10: work is steered by done):
+done (`O`, or `m` proved equivalent), the headline (matching and clean in form, below; it needs check.py's
+cache) and `U` left. Every other figure is behind a flag: `--status` (matching, usable, done, tested and the
+table by status), `--subsystems` (the table by subsystem, `--top` rows; inferred '?' subsystems are folded in),
+`--quality`, `--fuzzy`, `--origin`, `--units` and the slices. `--no-headline` leaves the headline out (a quick
+run: tools/verify.py).
+
+The expensive figures (the headline's parts, `--quality`, and the reflection sub-families) are memoised under
+build/progress_memo/<version>/ (memoised, inputs_digest): keyed on every input they read (each tracked file's
+content as git's index has it, the content of every file that differs from it or is untracked, check.py's cached
+diffs, the interpreter's version and the demangler's identity), so a second run on an unchanged tree reads them
+back. A tree the key cannot describe (a submodule with changes in it, no git) is never memoised. `--fresh`
+computes them again.
 
 objdiff's report (tools/objdiff_gen.py, then `objdiff-cli report generate`) covers only
 the units in src/; this report covers the whole of main.
@@ -11,8 +24,7 @@ the units in src/; this report covers the whole of main.
 A slice adds the same status table for one part of the call graph (tools/callgraph.py, from
 the Ghidra export, so it needs build/ghidra_export/<version>/): `--slice boot` is everything
 reachable from nnMain, `--slice-from NAME|ADDR` everything reachable from that function. The
-graph has direct calls only, so a slice is a lower bound; the output says so. Without a slice
-the output is unchanged (docs quote it).
+graph has direct calls only, so a slice is a lower bound; the output says so.
 
 `--handoff` rewrites the status table between the `progress:begin` and `progress:end` markers of
 docs/HANDOFF.md, so the page's numbers are generated, never typed. Without a slice it replaces only
@@ -50,36 +62,24 @@ placeholder name, `name_source` unknown) is shown apart and not counted as named
 records it with its source (tools/rename.py). A documented unknown (owner, 2026-12-05: "yes to the documented
 unknown tier"), a member data/documented_unknowns.csv lists where the text ties it to its class
 (tools/dread/documented_unknowns.py), is not a placeholder; the loose functions that touch one are their own figure.
-Per generated directory, the matching functions whose file has no
-placeholder ("clean, not yet read"), and those of them a family's passing sampled read covers ("read and passed").
-A family's reads are counted all together per generator release (owner, 2026-12-09, the second review's R2-6): a
-release is the content of the family's generator (GENERATORS), of the data it reads (GENERATOR_DATA) and of the
-modules it imports (GENERATOR_IMPORTS), so a read
-belongs to the current release while none of those files differs between the row's `generator_commit` and HEAD.
-The reads of the current release are pooled, the functions sampled and failed summed, up to and including the first
-read that failed (a read with a failing function: after it no re-read of the same release counts, so a read cannot
-be repeated until a sample passes); a `pending` row (a draw not yet recorded: tools/family_read.py) counts for
-nothing. A failed read names in `cause` the files its failures were caused by, and it is cleared once one of them
-differs by content from the read's commit (owner, 2026-12-12; cause_changed): it stays recorded, it and the reads
-before it leave the pool, and the release needs its usual clean reads after it (state "cleared" until one is
-recorded); a failed read with no cause is cleared only by a release change. A read drawn after a cleared one judges
-that read's failed functions first (`rejudge`) and passes only if they pass too. The family passes when no counted
-read of the release failed (a failed read fails the family until it is cleared or the generator or its data
-changes: never looser than the latest read alone) and the one-sided 95% upper bound on its
-failing share (Clopper-Pearson, upper_bound) is at most READ_THRESHOLD; a read whose failures are not recorded
-bounds nothing (1). A family with no read of the
-current release keeps its latest read's state: failed, or a pass that does not count ("generator or its data
-changed since", or "not checked" when this clone cannot tell). `scope` is a path glob relative to the repository or
-a list file of globs and addresses, the latest counted read's. A failing family has a row of its own ("generated,
-read and failed", with the pooled count and bound) and is not in "not yet read". The names line goes under the
-handoff's table with --handoff. The name and placeholder scans are a floor a tool can see, not a reading.
+Per generated directory, the matching functions whose file has no placeholder ("clean, not yet read"). The names
+line goes under the handoff's table with --handoff. The name and placeholder scans are a floor a tool can see, not a
+reading.
 
-A generated directory may be read as sub-families (owner, 2026-11-29; SPLIT): `src/reflection/` is, by the rule in
-tools/refl_families.py, which puts each function in exactly one of them from its generated text. A read row whose
-`family` is a sub-family covers the functions the rule puts there, and the headline counts them only while that
-sub-family's latest read is a pass for the current release (the rule's module is among the directory's
-GENERATORS). Each sub-family has a row with its matching functions, bytes and read state; rows about the whole of
-such a directory stay in the file as history and count for nothing.
+A generated directory is read as sub-families (owner, 2026-11-29; SPLIT): `src/reflection/` is, by the rule in
+tools/refl_families.py, which puts each function in exactly one of them from its generated text. A sampled read of a
+sub-family (data/family_reads.csv, tools/family_read.py) stands until the sub-family's generated text or its
+membership changes (owner, 2026-12-15, the friction audit's 2.8): a row records the sub-family's key at the read
+(refl_families.family_keys: each function's address, name, file and the text a reader judges, its own and what is in
+its reach), and the read counts while that is the sub-family's key now. Of a sub-family's reads of today's key, a
+fail decides if there is one (fail-closed: a later pass never hides it); else a pass of STANDARD_READ functions or
+more, or of the whole sub-family, counts its matching functions toward the headline ("read and passed"); a smaller
+pass is shown and does not count. A second read of the same key is never drawn (tools/family_read.py refuses it).
+With no read of today's key, the sub-family's latest read is shown as one that no longer counts. Each sub-family has
+a row with its matching functions, bytes and read state. Rows about anything
+that is not a sub-family (the whole of src/reflection/, read before the split) and rows with no key (the reads
+before 2026-12-15, counted by generator release) stay in the file as history and count for nothing; a generated
+directory not read as sub-families has no read that counts.
 
 A function marked `// NON_MATCHING(functional)` with a current `behaves` verdict of tools/equiv_test.py
 --any-kind (tier 3, owner 2026-11-19) has a row of its own in --quality: the same results on every input tried,
@@ -94,7 +94,8 @@ table with --handoff when it is computed.
 `--units` adds the translation units by state (matched, done, partial, untouched), from tools/tu_status.py,
 which has the rest: one unit's functions, the units nearest to matched, data/tu_status.csv.
 
-Usage: python tools/progress.py [--json build/progress.json] [--top 15]
+Usage: python tools/progress.py [--json build/progress.json] [--no-headline] [--fresh]
+       python tools/progress.py --status [--subsystems --top 15]
        python tools/progress.py --slice boot [--version 2.1.0] [--json build/progress.json]
        python tools/progress.py --slice boot --handoff
        python tools/progress.py --slice-from CGameBlackboard::refl_GetClass
@@ -108,7 +109,9 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -116,7 +119,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dread import documented_unknowns, functions  # noqa: E402
-import changed_paths  # noqa: E402  (unquoted_lines: a non-ASCII name in git's text output read as itself)
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUSES = ["O", "m", "M", "W", "U"]
@@ -521,25 +523,13 @@ def name_tier(row: dict) -> str:
     src = row.get("name_source", "")
     return "named_sourced" if src in SOURCED else "named_inferred" if src == "inferred" else "named_unlisted"
 FAMILY_READS = ROOT / "data" / "family_reads.csv"
-# `failed`: the functions of the random sample that failed the read; `seed`: the seed the sample was drawn with, once
-# (tools/family_read.py draw); verdict `pending` for a draw not recorded yet; `cause`: for a failed read, the
-# repository paths its failures were caused by (owner, 2026-12-12: the read clears when one of them changes by
-# content; cause_changed); `failed_functions`: for a failed read, the functions that failed it, by the name the
-# sample gives; `rejudge`: for a read drawn after a failed read of the family (cleared by its cause, or by a release
-# change), that read's failed functions, judged first (the coordinator's application of 2026-12-12: the read passes
-# only if every one of them now passes too, so a verdict is `pass` exactly when `failed` is 0 and none of them is
-# among its own `failed_functions`); `failed_addresses`: the address of each of `failed_functions`, in order (a
-# function renamed later is found again by it; tools/family_read.py). The four list columns separate their items
-# with LIST_SEP.
+# The sampled reads of the sub-families (tools/family_read.py; owner, 2026-12-15, the friction audit's 2.8: a read
+# stands until the family's generated text or its membership changes). `generator_commit`: the commit the read was
+# made at; `failed`: the sampled functions that failed (verdict `pass` exactly when none did); `seed`: the sample's
+# seed, derived from the family and its key (tools/family_read.py derive_seed); `key`: the sub-family's key at the
+# read (refl_families.family_keys), empty on the rows written before 2026-12-15, which are history.
 FAMILY_COLUMNS = ["family", "scope", "generator_commit", "date", "sample_size", "verdict", "reader", "notes", "failed",
-                  "seed", "seed_from", "cause", "failed_functions", "rejudge", "failed_addresses"]
-LIST_SEP = " | "
-CAUSE_SEP = LIST_SEP
-# A family's pooled reads pass when none failed and the one-sided upper bound on its failing share, at
-# READ_CONFIDENCE, is at most READ_THRESHOLD (passes). The owner set it at 10% (2026-12-10, R2-6): with no failure
-# that needs 29 functions sampled (0 of 28 bounds the share at 10.1%, 0 of 29 at 9.8%), so two clean reads of 20.
-READ_THRESHOLD = 0.10
-READ_CONFIDENCE = 0.95
+                  "seed", "key"]
 
 
 def code_only(text: str) -> str:
@@ -719,39 +709,11 @@ def read_family_reads(path: Path = FAMILY_READS) -> list[dict]:
         return [r for r in csv.DictReader(fh) if (r.get("family") or "").strip()]
 
 
-# The generator of each generated directory (the "Generated by" line its files carry). A family's read belongs to the
-# current release only while neither these files nor the directory's GENERATOR_DATA differ from the row's
-# `generator_commit` (module docstring, --quality).
-GENERATORS = {"reflection": ["tools/gen_reflection.py", "tools/gen_classes.py", "tools/refl_families.py"],
-              "reflection_types": ["tools/gen_types.py"],
-              "reflection_statics": ["tools/gen_statics.py", "tools/gen_lift.py"], "clones": ["tools/gen_clones.py"],
-              "tables": ["tools/gen_tables.py"], "lifted": ["tools/gen_lift.py"]}
-# The data each directory's generator (and, for a directory read as sub-families, its rule) reads, part of the
-# release a read is about (review of 2026-12-08, R2-6: a change to the layout data changed the generated text and the
-# read stood). tools/tests/test_progress_names.py fails when a GENERATORS file names a data file missing here. Not
-# included: data/functions/, which every match rewrites (its names reach the generated text; the per-function hash
-# of the review's R2-6 step 1 is the fix for that, not yet built), and the headers under include/ the rule follows.
-GENERATOR_DATA = {"reflection": ["data/reflection_types.csv", "data/reflection_fields.csv",
-                                 "data/reflection_enum_values.csv", "data/class_members.csv",
-                                 "data/class_member_types.csv", "data/class_methods.csv", "data/class_scope.csv",
-                                 "data/documented_unknowns.csv"],
-                  "reflection_types": ["data/reflection_enum_values.csv"],
-                  "reflection_statics": [], "clones": [], "tables": [], "lifted": []}
-# The modules of tools/ (tools/recon/, tools/dread/) a directory's generators import, at the top or inside a function,
-# and the data files those modules name: they shape the output too, so they are part of the release (since
-# 2026-12-10; tools/family_read.py derives the seeds of rows drawn before then without them, IMPORTS_FROM_ROW).
-# Listed for the reflection generators, gen_reflection.py and gen_classes.py (tools/tests/test_progress_names.py
-# checks that every module they import is here, and every data file those modules name); the modules those modules
-# import in turn, and the other directories' generators' imports, are not.
-GENERATOR_IMPORTS = {"reflection": ["tools/refl_attrs.py", "tools/asmdiff.py", "tools/buildcfg.py", "tools/sigmatch.py",
-                                    "tools/recon/image.py", "tools/gen_types.py", "tools/gen_fields.py",
-                                    "tools/gen_lift.py", "tools/struct_check.py", "tools/dread/declared_class.py",
-                                    "data/got_bounds.csv", "data/library_symbols.csv"]}
 # The generated directories read as sub-families (owner, 2026-11-29; docs/reference.md, "Decisions made"), and
-# the module whose `classify` puts each function in one of its SUBFAMILIES by a rule on the generated text. A
-# read of such a directory counts only as a row whose `family` is a sub-family; a row about the whole directory
-# is history. The rule is part of the release a read is about, so its module and the generator of the class
-# headers it reads are among the directory's GENERATORS.
+# the module whose `classify` puts each function in one of its SUBFAMILIES by a rule on the generated text, whose
+# `classes` lists every function with its sub-family and text hash (its own text and what is in its reach), and whose
+# `family_keys` makes each sub-family's key of them. A read counts only as a row whose `family` is a sub-family and
+# whose `key` is its key now; any other row is history.
 SPLIT = {"reflection": "refl_families"}
 
 # Sub-families that never count, whatever rows of data/family_reads.csv say about them, with why (#1167, 2026-12-14; the owner left
@@ -770,22 +732,18 @@ def split_module(d: str):
     return importlib.import_module(SPLIT[d])
 
 
+def subfamilies() -> dict[str, str]:
+    """Sub-family -> the generated directory it is of, for every directory read as sub-families (SPLIT)."""
+    return {s: d for d in SPLIT for s in split_module(d).SUBFAMILIES}
+
+
 def split_states(states: dict[str, dict]) -> tuple[dict[str, dict], list[str]]:
-    """`states` (family_states) without the rows about a whole directory that is read as sub-families, and the
-    names of those dropped: (states, history)."""
-    history = [f for f, v in states.items()
-               if family_dir(v["row"]) in SPLIT and f not in split_module(family_dir(v["row"])).SUBFAMILIES]
+    """`states` (family_states) without the families that are not sub-families (rows about the whole of a directory,
+    read before the split, or of a directory not read as sub-families), and the names of those dropped:
+    (states, history)."""
+    subs = subfamilies()
+    history = [f for f in states if f not in subs]
     return {f: v for f, v in states.items() if f not in history}, history
-
-
-def family_dir(row: dict) -> str | None:
-    """The generated directory a family's row is about: its family name when that is one of GENERATED_DIRS, else
-    the src/<dir>/ its scope names; None when neither says."""
-    family = (row.get("family") or "").strip()
-    if family in GENERATED_DIRS:
-        return family
-    m = re.match(r"src/([^/*?\[]+)/", (row.get("scope") or "").strip())
-    return m.group(1) if m and m.group(1) in GENERATED_DIRS else None
 
 
 REPO = ROOT  # where git runs (ROOT may stand for a made-up tree in tests; the history is this clone's)
@@ -794,7 +752,7 @@ REPO = ROOT  # where git runs (ROOT may stand for a made-up tree in tests; the h
 def _git(*args: str, root: Path = REPO) -> tuple[int, str]:
     import subprocess
     # core.quotePath=true, git's default, whatever the checkout's configuration says: a listed name is then ASCII,
-    # which the locale's decoding cannot garble, and changed_paths.unquoted_lines reads it back.
+    # which the locale's decoding cannot garble (tools/changed_paths.py's unquoted_lines reads it back).
     try:
         r = subprocess.run(["git", "-c", "core.quotePath=true", *args], cwd=root, capture_output=True, text=True)
     except OSError as e:
@@ -802,299 +760,235 @@ def _git(*args: str, root: Path = REPO) -> tuple[int, str]:
     return r.returncode, r.stdout.strip()
 
 
-def release_paths(row: dict, imports: bool = True) -> list[str]:
-    """The files a family's release is made of: its directory's GENERATORS, GENERATOR_DATA and, with `imports`,
-    GENERATOR_IMPORTS (none when unknown)."""
-    d = family_dir(row) or ""
-    return [*GENERATORS.get(d, []), *GENERATOR_DATA.get(d, []), *(GENERATOR_IMPORTS.get(d, []) if imports else [])]
+def _git_bytes(*args: str, root: Path = REPO) -> tuple[int, bytes]:
+    """git's exit code and raw standard output (for `-z` listings: names as git stores them, unquoted)."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", *args], cwd=root, capture_output=True)
+    except OSError:
+        return 1, b""
+    return r.returncode, r.stdout
 
 
-def generator_state(row: dict, git=None) -> tuple[str, str]:
-    """Whether a read is of the current release: ("current", "") when no file of the family's release
-    (release_paths: the generator and the data it reads) differs between the row's `generator_commit` and HEAD,
-    ("changed", which files differ), or ("unchecked", why) when that cannot be told here (no generator known for
-    the family, no commit recorded, or the commit is not in this clone). Compared by content, not by counting
-    commits, so a change taken back again leaves the release as it was."""
-    git = git or _git
-    paths = release_paths(row)
-    if not paths:
-        return "unchecked", "no generator known for this family"
-    commit = (row.get("generator_commit") or "").strip()
-    if not commit:
-        return "unchecked", "no generator commit recorded"
-    code, _ = git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
-    if code != 0:
-        return "unchecked", f"generator commit {commit} is not in this clone"
-    code, out = git("diff", "--no-renames", "--name-only", commit, "HEAD", "--", *paths)
-    if code != 0:
-        return "unchecked", f"git could not compare {commit} with HEAD"
-    changed = changed_paths.unquoted_lines(out)   # quoted (a non-ASCII name), or with a space: still one path
-    if changed:
-        return "changed", f"{', '.join(changed)} changed since {commit}"
-    return "current", ""
+# The memo of the expensive figures (module docstring): MEMO_FORMAT is hashed into every key, so a change of what is
+# kept (or of how the key is made) is a new format; the folder keeps its MEMO_KEEP newest entries (worktrees share
+# build/ through a junction, so several trees' entries live side by side).
+MEMO_FORMAT = "progress-memo 1"
+MEMO_KEEP = 24
+_DIGESTS: dict[tuple[str, Path], str | None] = {}
+FRESH = False   # main sets it from --fresh: compute again, and write the result over the memo
+
+
+def _demangler_identity() -> str:
+    """What the memo knows of llvm-cxxfilt (alias_names runs it): its path, size and modification time, or why
+    there is none."""
+    try:
+        import shutil
+        import asmdiff
+        name = asmdiff.cxxfilt()
+        p = Path(shutil.which(name) or name)
+        st = p.stat()
+        return f"{p}\t{st.st_size}\t{st.st_mtime_ns}"
+    except Exception as e:   # noqa: BLE001 (any failure to find it is part of the key, not an error here)
+        return f"none: {type(e).__name__}"
+
+
+def inputs_digest(version: str, root: Path | None = None) -> str | None:
+    """The key of the memo (SHA-256, hex): everything the memoised figures read. The tracked files as git's index has
+    them (`git ls-files -s`: each one's mode and content hash, submodules' commits included); every file that differs
+    from the index or is untracked and not ignored (`git status`), by its content, and a deleted one as deleted; each
+    of check.py's cached diffs this tree counts (cached_diffs) by its path and content; the version; the
+    interpreter's version; the demangler's identity. None when the tree cannot be described that way (git fails, or a
+    submodule has changes inside it): then nothing is memoised. `root` is the tree read (ROOT by default). Worked out
+    once per run."""
+    root = ROOT if root is None else root
+    if (version, root) in _DIGESTS:
+        return _DIGESTS[(version, root)]
+    h = hashlib.sha256(f"{MEMO_FORMAT}\0{version}\0{sys.version}\0{_demangler_identity()}\0".encode("utf-8"))
+    digest: str | None = None
+    code, listed = _git_bytes("ls-files", "-s", "-z", root=root)
+    code2, status = _git_bytes("status", "--porcelain=v1", "-z", "--untracked-files=all", "--ignore-submodules=none",
+                               root=root)
+    if code == 0 and code2 == 0:
+        h.update(listed + b"\0\0")
+        entries, i, ok = status.split(b"\0"), 0, True
+        while i < len(entries):
+            entry = entries[i]
+            i += 1
+            if len(entry) < 4:
+                continue
+            if entry[:1] in (b"R", b"C"):
+                i += 1   # the path it was renamed or copied from follows; the new one is hashed
+            name = entry[3:]
+            p = root / os.fsdecode(name)
+            if p.is_dir():
+                ok = False   # a submodule with changes inside: its files are not described here
+                break
+            h.update(name + b"\0" + (hashlib.sha256(p.read_bytes()).digest() if p.is_file() else b"deleted") + b"\0")
+        if ok:
+            cache = root / "build" / "check" / version
+            for p in cached_diffs(cache, root / "src") if cache.is_dir() else []:
+                h.update(p.relative_to(cache).as_posix().encode("utf-8") + b"\0" + hashlib.sha256(p.read_bytes()).digest())
+            digest = h.hexdigest()
+    _DIGESTS[(version, root)] = digest
+    return digest
+
+
+def memoised(version: str, label: str, compute, root: Path | None = None):
+    """compute()'s value (JSON: lists, dicts with string keys, strings, numbers), memoised under
+    build/progress_memo/<version>/ on inputs_digest and `label` (which must name everything else the value depends
+    on). Read back when the key is the same; computed, written and returned otherwise (as read back from JSON, so
+    both ways give the same value). Not memoised when the tree cannot be described (inputs_digest is None); FRESH
+    computes again and writes over it."""
+    root = ROOT if root is None else root
+    digest = inputs_digest(version, root)
+    if digest is None:
+        return json.loads(json.dumps(compute()))
+    folder = root / "build" / "progress_memo" / version
+    path = folder / f"{label}-{digest[:32]}.json"
+    if not FRESH and path.is_file():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if data.get("label") == label and data.get("digest") == digest:
+                return data["value"]
+        except (OSError, ValueError, KeyError):
+            pass
+    text = json.dumps({"label": label, "digest": digest, "value": compute()})
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        tmp = folder / f"{path.name}.{os.getpid()}.tmp"
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, path)
+        for old in sorted(folder.glob("*.json"), key=lambda q: q.stat().st_mtime, reverse=True)[MEMO_KEEP:]:
+            old.unlink(missing_ok=True)
+    except OSError:
+        pass   # an unwritable memo costs the next run its time, nothing else
+    return json.loads(text)["value"]
 
 
 def verdict(row: dict) -> str:
-    """A read's verdict: `pass`, `fail` or `pending` (lower case, as the file has it)."""
+    """A read's verdict: `pass` or `fail` (lower case, as the file has it; `pending` on a draw recorded before
+    2026-12-15, which counts for nothing)."""
     return (row.get("verdict") or "").strip().lower()
-
-
-def cause_paths(row: dict) -> list[str]:
-    """The paths a failed read names as its cause (the `cause` column, split at CAUSE_SEP); [] when none."""
-    return list_items(row, "cause")
-
-
-def list_items(row: dict, column: str) -> list[str]:
-    """The items of one of the list columns (`cause`, `failed_functions`, `rejudge`, `failed_addresses`), split at `|`; [] when empty."""
-    return [p.strip() for p in (row.get(column) or "").split("|") if p.strip()]
-
-
-def cause_changed(row: dict, git=None, target: str = "HEAD") -> list[str]:
-    """The cause files of a failed read (cause_paths) whose content differs between the row's `generator_commit`
-    (the commit the read was drawn at) and `target`: the read is cleared when any does (owner, 2026-12-12). Compared
-    by content, as generator_state compares a release, so a change taken back again clears nothing; the paths go to
-    git as literal pathspecs. [] for a row that is not a failed read, names no cause (then only a release change
-    clears it), or whose commit git cannot name."""
-    paths = cause_paths(row)
-    commit = (row.get("generator_commit") or "").strip()
-    if verdict(row) != "fail" or not paths or not commit:
-        return []
-    git = git or _git
-    code, out = git("--literal-pathspecs", "diff", "--no-renames", "--name-only", commit, target, "--", *paths)
-    if code != 0:
-        return []
-    return changed_paths.unquoted_lines(out)   # git's quoted form of a non-ASCII name, back to the name
 
 
 def failures(row: dict) -> int | None:
     """The functions a recorded read failed: its `failed` column; 0 for a pass that does not record it; None for a
-    fail that does not (a count that bounds nothing)."""
+    fail that does not."""
     text = (row.get("failed") or "").strip()
     if text.isdigit():
         return int(text)
     return 0 if verdict(row) == "pass" else None
 
 
-def upper_bound(failed: int | None, sampled: int, confidence: float = READ_CONFIDENCE) -> float:
-    """The one-sided Clopper-Pearson upper bound, at `confidence`, on the failing share of a population of which a
-    random sample of `sampled` had `failed` failing: the share p at which `failed` or fewer failures would happen
-    with probability 1 - confidence. 1.0 when nothing was sampled, every function failed or the count is unknown.
-    (For 0 failures it is 1 - (1 - confidence) ** (1 / sampled): 13.9% for 20, 7.2% for 40, 3.7% for 80.)"""
-    if failed is None or sampled <= 0 or failed >= sampled:
-        return 1.0
-    from math import comb
-    alpha = 1.0 - confidence
-
-    def at_most(p: float) -> float:   # P(X <= failed) for X ~ Binomial(sampled, p)
-        return sum(comb(sampled, k) * p ** k * (1 - p) ** (sampled - k) for k in range(failed + 1))
-    lo, hi = failed / sampled, 1.0
-    for _ in range(100):   # at_most falls as p rises: bisect for at_most(p) = alpha
-        mid = (lo + hi) / 2
-        if at_most(mid) > alpha:
-            lo = mid
-        else:
-            hi = mid
-    return hi
+STANDARD_READ = 20   # CLAUDE.md: a sampled read is of 20 random functions (tools/family_read.py's STANDARD_SIZE)
 
 
-def pooled(rows: list[dict], cleared=None, unread=None) -> dict:
-    """The reads of one release (`rows`, oldest first) counted together: {"counted", "uncounted", "cleared",
-    "sampled", "failed", "bound"}. Counted: every recorded read up to and including the first that failed; after it,
-    no read of the same release counts (owner, 2026-12-09), and a `pending` draw never does. `uncounted` is
-    [(row, why)].
-    `cleared(row)` (cause_changed, or None for no clearing) gives the cause files of a failed read that changed: such
-    a read, met before any failed read that is not cleared, is cleared (owner, 2026-12-12). It stays recorded and
-    is listed in `cleared` as (row, files), and it and every read before it are left out of the pool, so the
-    release starts afresh and needs its usual clean reads after it (the choice of tools/family_read.py's first
-    cleared read, 2026-12-12). A cleared read after a failed read that still stands clears nothing.
-    `unread(row)` (read_hash.changed, or None for no hashes) gives the functions of a read whose text changed since
-    its draw, within the release (None for a read with no side file): each is taken out of a passed counted read's
-    sampled count, as unread (owner, 2026-12-11, R2-6 step 1), and listed in `unread` as (row, functions). A failed
-    read keeps its count: it fails the release until it is cleared.
-    `failed` is None when a counted read does not record its count; the bound is then 1."""
-    counted, uncounted, done, failed_seen = [], [], [], False
-    for r in rows:
-        v = verdict(r)
-        changed = cleared(r) if cleared and v == "fail" and not failed_seen else []
-        if v == "pending":
-            uncounted.append((r, "drawn, not recorded yet"))
-        elif failed_seen:
-            uncounted.append((r, "after a failed read of the same release"))
-        elif changed:
-            uncounted += [(c, "before a cleared failed read of the same release") for c in counted]
-            uncounted.append((r, f"a failed read cleared: {', '.join(changed)} changed since "
-                                 f"{(r.get('generator_commit') or '').strip()}"))
-            counted = []
-            done.append((r, changed))
-        else:
-            counted.append(r)
-            failed_seen = v != "pass"
-    gone = [(r, names) for r in counted if verdict(r) == "pass" and unread and (names := unread(r))]
-    sampled = (sum(int((r.get("sample_size") or "0").strip() or 0) for r in counted)
-               - sum(len(names) for _, names in gone))
-    fails = [failures(r) for r in counted]
-    failed = None if None in fails else sum(fails)
-    return {"counted": counted, "uncounted": uncounted, "cleared": done, "sampled": max(sampled, 0), "failed": failed,
-            "bound": upper_bound(failed, max(sampled, 0)), "unread": gone}
+def sampled(row: dict) -> int:
+    """A recorded read's sample size (0 when the row has none)."""
+    size = (row.get("sample_size") or "").strip()
+    return int(size) if size.isdigit() else 0
 
 
-def passes(pool: dict) -> bool:
-    """Whether a release's pooled reads (pooled) pass: no counted read failed (a failed read fails the family until
-    it is cleared, a file named as its cause changing, or the generator or its data changes, so pooling is never
-    looser than the latest read alone), and the upper bound on the failing share is at most READ_THRESHOLD."""
-    return (bool(pool["counted"]) and all(verdict(r) == "pass" for r in pool["counted"])
-            and pool["bound"] <= READ_THRESHOLD)
-
-
-def family_states(reads: list[dict], root: Path = ROOT, state=None, cleared=None, unread=None) -> dict[str, dict]:
-    """Per family, what its reads mean now: {family: {"row", "state", "detail", "globs", "addrs", "date", "sampled",
-    "failed", "bound", "reads", "uncounted", "cleared"}}. The reads of the current release (`state`, generator_state,
-    says "current") are pooled (pooled, with `cleared`, cause_changed by default): state "passed" when none of them
-    failed and the bound is at most READ_THRESHOLD (passes), else "failed"; "row"
-    is the latest counted read. A family whose current release has no counted read since a cleared failed read is
-    "cleared" ("row" that read; "detail" what changed): it waits for a new read. A family with no counted read of the
-    current release keeps its latest recorded
-    read: "failed" when that failed, else "changed" or "unchecked" (a pass that does not count). A scope is a path
-    glob relative to the repository, or the path of a list file (`.txt`, `.csv`, `.lst`) with one glob or function
-    address per line (`#` comments). "cleared" lists (date, files) of the cleared failed reads of the release;
-    "still_failing" the re-judged functions a counted read failed again (still_failing); "unread" (date, functions)
-    for each counted read with functions whose text changed since its draw (`unread`, read_hash.changed on the side
-    files under `root`'s data/family_reads/ by default; pooled takes them out of the count)."""
-    state = state or generator_state
-    cleared = cleared or cause_changed
-    if unread is None:
-        unread = _text_changed(root)
+def family_states(reads: list[dict], keys: dict[str, str], sizes: dict[str, int] | None = None) -> dict[str, dict]:
+    """Per family with a recorded read, what its reads mean now: {family: {"row", "state", "detail", "date",
+    "sampled", "failed", "key"}}. `keys` is each sub-family's key now (refl_families.family_keys), `sizes` its number
+    of functions now (the same at every read of today's key: membership is in the key). Only the reads whose `key` is
+    the family's key now count (owner, 2026-12-15: a read stands until the family's generated text or its membership
+    changes), and of those: any fail decides, state "failed" (the latest fail; fail-closed, so a later pass of the
+    same key never hides it); else the latest pass of STANDARD_READ functions or more, or of all of the family's
+    functions (`sizes`; unknown, only STANDARD_READ or more), state "passed"; else the latest pass, state "short"
+    (detail: a smaller sample does not count). "row" is that read. With none, the family keeps its latest recorded
+    read, as "changed" (detail: why it no longer counts): its key is another (the text or membership changed since),
+    or it has none (a read made before reads were keyed, or of no sub-family). A `pending` row (a draw recorded before
+    2026-12-15) is no read."""
     by_family: dict[str, list[tuple[int, dict]]] = {}
     for i, r in enumerate(reads):
         by_family.setdefault(r["family"].strip(), []).append((i, r))
     out = {}
     for f, rows in by_family.items():
         rows = [r for _, r in sorted(rows, key=lambda t: ((t[1].get("date") or ""), t[0]))]   # oldest first
-        recorded = [r for r in rows if verdict(r) != "pending"]
+        recorded = [r for r in rows if verdict(r) in ("pass", "fail")]
         if not recorded:
             continue
-        states = [state(r) for r in rows]
-        current = [r for r, (st, _) in zip(rows, states) if st == "current"]
-        pool = pooled(current, cleared, unread)
-        if pool["counted"]:
-            r = pool["counted"][-1]
-            st = "passed" if passes(pool) else "failed"
-            detail = ""
-        elif pool["cleared"]:
-            r, files = pool["cleared"][-1]
-            st = "cleared"
-            again = list_items(r, "failed_functions")
-            detail = (f"its failed read of {(r.get('date') or '').strip()} is cleared: {', '.join(files)} changed "
-                      f"since {(r.get('generator_commit') or '').strip()}; a new read of this release counts"
-                      + (f", and passes only if it re-judges first, and passes, the failed "
-                         f"function{'s' if len(again) != 1 else ''} {', '.join(again)}" if again else ""))
+        now = keys.get(f)
+        same = [r for r in recorded if now and (r.get("key") or "").strip() == now]
+        whole = (sizes or {}).get(f)
+        enough = [r for r in same if verdict(r) == "pass"
+                  and (sampled(r) >= STANDARD_READ or (whole is not None and sampled(r) >= whole))]
+        fails = [r for r in same if verdict(r) == "fail"]
+        if fails:
+            r, st, detail = fails[-1], "failed", ""
+        elif enough:
+            r, st, detail = enough[-1], "passed", ""
+        elif same:
+            r, st = same[-1], "short"
+            of = whole if whole is not None else "unknown number of"
+            detail = (f"a pass of {sampled(r)} of its {of} functions: a pass counts only on {STANDARD_READ} or on all "
+                      "of them")
         else:
             r = recorded[-1]
-            pool = pooled([r])
-            if verdict(r) == "pass":
-                st, detail = states[rows.index(r)]
-            else:
-                st, detail = "failed", ""
-        scope = (r.get("scope") or "").strip()
-        items = [scope]
-        listed = root / scope
-        if scope and listed.suffix in (".txt", ".csv", ".lst") and listed.is_file():
-            items = [ln.split("#")[0].strip() for ln in listed.read_text(encoding="utf-8").splitlines()]
-        globs, addrs = [], set()
-        for it in filter(None, items):
-            try:
-                addrs.add(int(it, 16))
-            except ValueError:
-                globs.append(it)
-        out[f] = {"row": r, "state": st, "detail": detail, "globs": globs, "addrs": addrs,
-                  "date": (r.get("date") or "").strip(), "sampled": pool["sampled"], "failed": pool["failed"],
-                  "bound": pool["bound"], "reads": len(pool["counted"]), "uncounted": pool["uncounted"],
-                  "cleared": [((c.get("date") or "").strip(), files) for c, files in pool.get("cleared", [])],
-                  "still_failing": still_failing(pool["counted"]),
-                  "unread": [((c.get("date") or "").strip(), names) for c, names in pool.get("unread", [])]}
+            had = (r.get("key") or "").strip()
+            st = "changed"
+            detail = ("its generated text or membership changed since; a new read counts" if had and now
+                      else "read before reads were keyed on the family's text and membership (2026-12-15); a new "
+                           "read counts" if now
+                      else "not a sub-family read now")
+        out[f] = {"row": r, "state": st, "detail": detail, "date": (r.get("date") or "").strip(),
+                  "sampled": sampled(r), "failed": failures(r), "key": (r.get("key") or "").strip()}
     return out
 
 
-def _text_changed(root: Path):
-    """unread for family_states: read_hash.changed over `root`'s side files, one refl_families.Headers shared by all
-    of them, made only when a read has a side file."""
-    folder = root / "data" / "family_reads"
-    shared: list = []
-
-    def unread(row: dict) -> list[str] | None:
-        import read_hash
-        side = read_hash.side_file(row, folder)
-        if side is None or not side.is_file():
-            return None
-        if not shared:
-            import refl_families
-            shared.append(refl_families.Headers(root))
-        return read_hash.changed(row, folder, root, shared[0])
-    return unread
-
-
-def still_failing(rows: list[dict]) -> list[str]:
-    """The re-judged functions (`rejudge`) that failed again in `rows`: a read with any fails, whatever its sample."""
-    return [fn for r in rows for fn in list_items(r, "rejudge") if fn in list_items(r, "failed_functions")]
-
-
-def pool_text(v: dict) -> str:
-    """A family's pooled reads in words (family_states' entry, or names_report's): `n read(s) of this release, x of
-    N failed, bound b%` with the method and the threshold."""
+def read_text(v: dict) -> str:
+    """A family's read in words (family_states' entry, or names_report's): `date: x of N failed`."""
     failed = "an unrecorded number" if v.get("failed") is None else f"{v['failed']}"
-    reads = v.get("reads", 0)
-    late = len(v.get("uncounted") or [])
-    done = v.get("cleared") or []
-    return (f"{reads} read{'s' if reads != 1 else ''}, last {v.get('date', '')}: {failed} of {v.get('sampled', 0)} "
-            f"failed; one-sided {READ_CONFIDENCE:.0%} upper bound (Clopper-Pearson) {100 * v.get('bound', 1.0):.1f}%, "
-            f"passing at most {READ_THRESHOLD:.0%}" + (f"; {late} read{'s' if late != 1 else ''} not counted" if late
-                                                        else "")
-            + "".join(f"; the failed read of {d} cleared ({', '.join(files)} changed)" for d, files in done)
-            + (f"; re-judged and failing again: {', '.join(v['still_failing'])}" if v.get("still_failing") else "")
-            + "".join(f"; {len(names)} function{'s' if len(names) != 1 else ''} of the read of {d} changed since and "
-                      f"counted as unread ({', '.join(names)})" for d, names in v.get("unread") or []))
+    return f"{v.get('date', '')}: {failed} of {v.get('sampled', 0)} failed"
 
 
-def short_pool(v: dict) -> str:
-    """pool_text, short, for the one-line summaries: `x of N failed over n reads, bound b% (at most t%)`."""
-    failed = "?" if v.get("failed") is None else v["failed"]
-    reads = v.get("reads", 0)
-    return (f"{v.get('date', '')}: {failed} of {v.get('sampled', 0)} failed over {reads} read{'s' if reads != 1 else ''}"
-            f", {READ_CONFIDENCE:.0%} upper bound {100 * v.get('bound', 1.0):.1f}% against {READ_THRESHOLD:.0%}")
-
-
-def pool_fields(v: dict | None) -> dict:
-    """The pooled figures of a family_states entry that names_report carries (none for a family not read)."""
+def read_fields(v: dict | None) -> dict:
+    """The figures of a family_states entry that names_report carries (none for a family not read)."""
     if not v:
         return {}
-    return {**{k: v[k] for k in ("sampled", "failed", "bound", "reads")},
-            "uncounted": [((r.get("date") or "").strip(), why) for r, why in v["uncounted"]],
-            "cleared": list(v.get("cleared") or []), "still_failing": list(v.get("still_failing") or []),
-            "unread": list(v.get("unread") or [])}
+    return {"sampled": v["sampled"], "failed": v["failed"], "read_key": v["key"]}
 
 
-def passed_scopes(reads: list[dict], root: Path = ROOT, state=None) -> list[tuple[list[str], set[int]]]:
-    """The scopes of the families whose pooled reads of the current release pass (family_states)."""
-    return [(v["globs"], v["addrs"]) for v in family_states(reads, root, state).values() if v["state"] == "passed"]
+def split_classes(version: str, memo: bool = False) -> list[tuple[str, int, str, str, str]]:
+    """Every function of the directories read as sub-families, with its sub-family and text hash (the module's
+    `classes`; with `memo`, its `classes_memo`)."""
+    out: list = []
+    for d in sorted(SPLIT):
+        mod = split_module(d)
+        out += mod.classes_memo(version) if memo else mod.classes(version)
+    return out
 
 
-def covered(scopes: list[tuple[list[str], set[int]]], path: str, address: int) -> bool:
-    import fnmatch
-    return any(address in addrs or any(fnmatch.fnmatchcase(path, g) for g in globs) for globs, addrs in scopes)
+def split_keys(classes: list[tuple[str, int, str, str, str]]) -> dict[str, str]:
+    """Each sub-family's key now (the module's family_keys over split_classes' rows of its directory)."""
+    keys: dict[str, str] = {}
+    for d in sorted(SPLIT):
+        keys.update(split_module(d).family_keys([c for c in classes if c[0].startswith(f"src/{d}/")]))
+    return keys
+
+
+def split_sizes(classes: list[tuple[str, int, str, str, str]]) -> dict[str, int]:
+    """Each sub-family's number of functions now (split_classes' rows; family_states' `sizes`)."""
+    sizes: dict[str, int] = {}
+    for c in classes:
+        sizes[c[3]] = sizes.get(c[3], 0) + 1
+    return sizes
 
 
 def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]],
-                 reads_path: Path = FAMILY_READS, state=None) -> dict:
+                 reads_path: Path = FAMILY_READS, classes: list | None = None) -> dict:
     """The figures CLAUDE.md, "Purpose and completion", defines and the completeness table does not: the names of
     the byte-matching, hand-written functions with no steering form (`complete`), loose and strict, tested on each
     function's own text (by file when the tool does not find its definition), and the loose ones by where the
-    function list's name comes from (NAME_TIERS); per generated directory, the matching functions whose file has no
-    placeholder ("clean, not yet read"); and those of them a family whose pooled reads pass covers ("read and
-    passed"; family_states, `read_passed_families` with each one's count and bound). Those a failing family covers
-    are taken out of "not yet read" and shown per family ("read and failed", `read_failed`), and so are those of a
-    pass whose generator or data changed since, or cannot be checked (`read_stale`); neither counts. `state` stands
-    in for generator_state (tests).
-    Reporting only."""
+    function list's name comes from (NAME_TIERS); per generated directory not read as sub-families, the matching
+    functions whose file has no placeholder ("clean, not yet read"); per sub-family, its matching functions and its
+    read (family_states, on the keys now: split_keys over `classes`, split_classes(version) when not given). Those of
+    a sub-family whose read of today's key passed are "read and passed" (`read_passed`, and `read_passed_families`
+    with each one's figures); those of one whose read failed (`read_failed`) or no longer counts (`read_stale`) are
+    shown per sub-family and do not count. Reporting only."""
     by_addr = {int(r["address"], 16): r for r in rows}
     zero = lambda: {"functions": 0, "bytes": 0}  # noqa: E731
     out = {"loose": zero(), "strict": zero(), "by_file": zero(), "loose_fails": {k: zero() for k in LOOSE_REASONS}, "own_name_listed": zero(),
@@ -1102,31 +996,31 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
            **{k: zero() for k in NAME_TIERS},
            "generated": {d: {"matching": zero(), "clean": zero()} for d in sorted(GENERATED_DIRS)},
            "read_passed": zero(), "read_failed": {}, "read_stale": {}, "subfamilies": {}, "read_history": []}
-    states, out["read_history"] = split_states(family_states(read_family_reads(reads_path), ROOT, state))
+    classes = split_classes(version) if classes is None else classes
+    keys = split_keys(classes)
+    family_of = {(c[0], c[1]): c[3] for c in classes}
+    states, out["read_history"] = split_states(family_states(read_family_reads(reads_path), keys,
+                                                             split_sizes(classes)))
     states = {f: v for f, v in states.items() if f not in UNCOUNTED_SUBFAMILIES}
-    subs: dict[str, str] = {}   # sub-family -> its directory
     sorters: dict[str, tuple] = {}
     for d in sorted(SPLIT):
         mod = split_module(d)
-        sorters[d] = (mod, mod.Headers(ROOT), {})
+        sorters[d] = (mod, None, {})
         out["subfamilies"][d] = {}
         for s, what in mod.SUBFAMILIES.items():
-            subs[s] = d
             v = states.get(s)
             out["subfamilies"][d][s] = {**zero(), "what": what, "state": v["state"] if v else "not read",
                                         "date": v["date"] if v else "",
                                         "sample_size": str(v["sampled"]) if v else "",
                                         "detail": v["detail"] if v else UNCOUNTED_SUBFAMILIES.get(s, ""),
-                                        **pool_fields(v)}
-    # a sub-family's read covers the functions the rule puts in it, whatever its scope says
-    scopes = [(v["globs"], v["addrs"]) for f, v in states.items() if v["state"] == "passed" and f not in subs]
-    out["read_passed_families"] = {f: {"date": v["date"], **pool_fields(v)} for f, v in states.items()
+                                        "key": keys.get(s, ""), **read_fields(v)}
+    out["read_passed_families"] = {f: {"date": v["date"], **read_fields(v)} for f, v in states.items()
                                    if v["state"] == "passed"}
     for f, v in states.items():
         if v["state"] != "passed":
-            key = "read_failed" if v["state"] == "failed" else "read_stale"
-            out[key][f] = {**zero(), "date": v["date"], "sample_size": str(v["sampled"]), "state": v["state"],
-                           "detail": v["detail"], "subfamily": f in subs, **pool_fields(v)}
+            bucket = "read_failed" if v["state"] == "failed" else "read_stale"
+            out[bucket][f] = {**zero(), "date": v["date"], "sample_size": str(v["sampled"]), "state": v["state"],
+                              "detail": v["detail"], "subfamily": True, **read_fields(v)}
     files: dict[Path, str | None] = {}
 
     def scan(src: Path) -> str | None:
@@ -1161,10 +1055,15 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
                 if s is None:
                     continue
                 if gen in SPLIT:   # by sub-family: its rule is the floor, its own read decides
-                    mod, headers, raws = sorters[gen]
-                    if src not in raws:
-                        raws[src] = src.read_text(encoding="utf-8", errors="replace")
-                    sub = mod.classify(raws[src], e.get("name", ""), src, headers)[0]
+                    sub = family_of.get((src.relative_to(ROOT).as_posix(), a))
+                    if sub is None:   # not in `classes` (a test's made-up list): the rule, here
+                        mod, headers, raws = sorters[gen]
+                        if headers is None:
+                            headers = mod.Headers(ROOT)
+                            sorters[gen] = (mod, headers, raws)
+                        if src not in raws:
+                            raws[src] = src.read_text(encoding="utf-8", errors="replace")
+                        sub = mod.classify(raws[src], e.get("name", ""), src, headers)[0]
                     add(out["subfamilies"][gen][sub], a)
                     st = out["subfamilies"][gen][sub]["state"]
                     if st == "passed":
@@ -1174,18 +1073,8 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
                     continue
                 if src not in clean_file:
                     clean_file[src] = not placeholders(s)
-                if not clean_file[src]:
-                    continue
-                path = src.relative_to(ROOT).as_posix()
-                if covered(scopes, path, a):
-                    add(out["read_passed"], a)
-                    continue
-                other = next((f for f, v in states.items() if v["state"] != "passed" and f not in subs
-                              and covered([(v["globs"], v["addrs"])], path, a)), None)
-                if other is None:
+                if clean_file[src]:
                     add(out["generated"][gen]["clean"], a)
-                else:
-                    add(out["read_failed" if states[other]["state"] == "failed" else "read_stale"][other], a)
                 continue
             if s is None:
                 continue
@@ -1206,21 +1095,38 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
     return out
 
 
+def quality_names(version: str, rows: list[dict], memo: bool = True) -> tuple[dict[int, tuple[str, bool]], dict, dict]:
+    """(quality_by_address, quality_report, names_report) of `rows`, the three expensive figures together, memoised
+    (memoised: on the tree, check.py's cache, and here `rows` and the VERIFIED, TESTED and FUNCTIONAL sets they are
+    judged with) unless `memo` is false. The sub-families come from refl_families' own memo (split_classes)."""
+    def compute() -> dict:
+        qa = quality_by_address(version, rows)
+        return {"qa": [[a, k, s] for a, (k, s) in sorted(qa.items())],
+                "quality": quality_report(version, rows, qa=qa),
+                "names": names_report(version, rows, qa, classes=split_classes(version, memo=memo))}
+    if memo:
+        h = hashlib.sha256()
+        for r in rows:
+            h.update(f"{r['address']},{r['size']},{r['status']},{r.get('name', '')},{r.get('name_source', '')}\n"
+                     .encode("utf-8"))
+        for among in (VERIFIED, TESTED, FUNCTIONAL):
+            h.update((",".join(f"{a:x}" for a in sorted(among)) + "\n").encode("utf-8"))
+        got = memoised(version, f"quality-{h.hexdigest()[:16]}", compute, root=ROOT)
+    else:
+        got = json.loads(json.dumps(compute()))
+    return {a: (k, s) for a, k, s in got["qa"]}, got["quality"], got["names"]
+
+
 def read_state(v: dict) -> str:
     """A sub-family's read, in words (names_report's `subfamilies`)."""
     st = v["state"]
     if st == "not read":
         return f"not counted ({v['detail']})" if v.get("detail") else "not read, not counted"
     if st == "passed":
-        return f"read and passed ({pool_text(v)}), counted"
-    if st == "failed" and v.get("failed") == 0 and not v.get("still_failing"):
-        # every read passed; too few functions sampled for the bound
-        return f"read, none failed, too few sampled ({pool_text(v)}), not counted"
+        return f"read and passed ({read_text(v)}), counted"
     if st == "failed":
-        return f"read and failed ({pool_text(v)}), not counted"
-    if st == "cleared":
-        return f"read and failed, cleared, not counted until a new read: {v['detail']}"
-    return f"read and passed ({v['date']}), not counted: {v['detail']}"
+        return f"read and failed ({read_text(v)}), not counted until its text or membership changes and a new read passes"
+    return f"read ({read_text(v)}), not counted: {v['detail']}"
 
 
 def print_names(n: dict, q: dict, overall: dict) -> None:
@@ -1243,20 +1149,11 @@ def print_names(n: dict, q: dict, overall: dict) -> None:
             continue
         row(f"Generated `src/{d}/`, clean, not yet read (matching, file free of placeholders; "
             f"{g['matching']['functions']:,} match)", g["clean"])
-    for f, v in n.get("read_failed", {}).items():
-        if not v.get("subfamily"):
-            row(f"Generated, read and failed: `{f}` ({pool_text(v)}; `data/family_reads.csv`)", v)
     row("Generated, read and passed (`data/family_reads.csv`)", n["read_passed"])
-    for f, v in n.get("read_stale", {}).items():
-        if not v.get("subfamily") and v["state"] == "cleared":
-            row(f"Generated, read and failed, cleared: `{f}` ({v['detail']}; not counted until a new read)", v)
-        elif not v.get("subfamily"):
-            why = "generator or its data changed since" if v["state"] == "changed" else "generator not checked"
-            row(f"Generated, read and passed, {why}: `{f}` ({v['date']}; {v['detail']}; not counted)", v)
     if n.get("read_history"):
-        print("(a directory read as sub-families counts by their reads alone: the rows of `data/family_reads.csv` about "
-              f"the whole of it are history ({', '.join('`' + f + '`' for f in n['read_history'])}). Each sub-family's "
-              "rule is in its tool's docstring, tools/refl_families.py.)")
+        print("(only a sub-family's read counts: the rows of `data/family_reads.csv` about anything else are history "
+              f"({', '.join('`' + f + '`' for f in n['read_history'])}). Each sub-family's rule is in its tool's "
+              "docstring, tools/refl_families.py.)")
     print()
     print("| Hand-written clean in form, failing loose, by the first reason | Functions | Bytes | Share of code |")
     print("|---|---|---|---|")
@@ -1308,12 +1205,11 @@ def names_line(n: dict, q: dict, overall: dict) -> str:
             f"{d['functions']:,}), names strict {pct(n['strict'])} "
             f"({n['strict']['functions']:,}), per function ({n['by_file']['functions']:,} by file); generated, clean, "
             f"not yet read {pct(clean)} ({clean['functions']:,}); "
-            + "".join(f"generated, read and failed ({f}, {short_pool(v)}) {pct(v)} ({v['functions']:,}); "
+            + "".join(f"generated, read and failed ({f}, {read_text(v)}) {pct(v)} ({v['functions']:,}); "
                       for f, v in n.get("read_failed", {}).items())
             + f"generated, read and passed {pct(n['read_passed'])} ({n['read_passed']['functions']:,}"
-            + "".join(f"; {f}, {short_pool(v)}" for f, v in n.get("read_passed_families", {}).items()) + ")"
-            + "".join(f"; read and {'failed, cleared' if v.get('state') == 'cleared' else 'passed'}, not counted "
-                      f"({f}: {v['detail']}) {pct(v)} ({v['functions']:,})"
+            + "".join(f"; {f}, {read_text(v)}" for f, v in n.get("read_passed_families", {}).items()) + ")"
+            + "".join(f"; read, not counted ({f}: {v['detail']}) {pct(v)} ({v['functions']:,})"
                       for f, v in n.get("read_stale", {}).items())
             + ". Names are a floor a tool can see, not a reading.")
 
@@ -1421,10 +1317,36 @@ def update_handoff(path: Path, overall: dict, boot: dict | None, quality_text: s
     path.write_text(head + BEGIN + "\n" + "\n".join(lines) + "\n" + END + tail, encoding="utf-8", newline="\n")
 
 
+def summary_lines(overall: dict, h: dict | None, why_not: str = "") -> list[str]:
+    """The default output's three figures (module docstring): done, the headline (`h`, headline(); None with
+    `why_not` when it was not computed) and `U` left."""
+    total = overall["bytes"] or 1
+    o, u, v = overall["by_status"]["O"], overall["by_status"]["U"], overall["verified"]
+    out = [f"done (O, or m proved equivalent): {overall['done_bytes_pct']:.4f}% of code "
+           f"({o['functions'] + v['functions']:,} functions)"]
+    if h is not None:
+        out.append(f"headline ({HEADLINE.lower()}: hand-written with no steering form, or generated and read): "
+                   f"{100 * h['bytes'] / total:.4f}% of code ({h['functions']:,} functions)")
+    else:
+        out.append(f"headline: not computed ({why_not})")
+    out.append(f"U left (not decompiled): {u['functions']:,} functions, {u['bytes']:,} bytes, "
+               f"{100 * u['bytes'] / total:.4f}% of code")
+    return out
+
+
 def main() -> int:
+    global FRESH
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", type=Path, help="also write the report as JSON")
-    ap.add_argument("--top", type=int, default=15)
+    ap.add_argument("--status", action="store_true",
+                    help="also the matching, usable, done and tested lines and the table by status")
+    ap.add_argument("--subsystems", action="store_true", help="also the table by subsystem (--top rows)")
+    ap.add_argument("--top", type=int, help="rows of the --subsystems table (default 15; given alone, it asks for the "
+                                            "table)")
+    ap.add_argument("--no-headline", action="store_true",
+                    help="leave the headline out (it needs check.py's cache; the rest is quick)")
+    ap.add_argument("--fresh", action="store_true",
+                    help="compute the memoised figures again (build/progress_memo/), and write them over the memo")
     ap.add_argument("--version", default="2.1.0", help="dump version whose Ghidra export a slice uses (default 2.1.0)")
     sl = ap.add_mutually_exclusive_group()
     sl.add_argument("--slice", choices=["boot"], help="also report the functions reachable from nnMain")
@@ -1443,6 +1365,10 @@ def main() -> int:
     args = ap.parse_args()
     if args.handoff and args.slice_from:
         ap.error("--handoff takes the boot slice or none, not --slice-from")
+    if args.top is not None:
+        args.subsystems = True   # `--top N` alone, as before 2026-12-15, still prints the table
+    args.top = 15 if args.top is None else args.top
+    FRESH = args.fresh
 
     global VERIFIED, FUNCTIONAL, TESTED, CROSSCHECK_APART
     VERIFIED = verified_addresses()
@@ -1459,18 +1385,30 @@ def main() -> int:
         by_sub[r["subsystem"].rstrip("?")].append(r)
     subs = {k: tally(v) for k, v in by_sub.items()}
 
+    report = {"overall": overall, "library_functions": len(library), "subsystems": subs}
+    cache = (ROOT / "build" / "check" / args.version).is_dir()
+    if args.quality and not cache:
+        cache_objects(args.version)   # says what is missing and stops
+    if cache and (args.quality or args.handoff or not args.no_headline):
+        _, report["quality"], report["names"] = quality_names(args.version, game)
+        report["headline"] = headline(report["quality"], report["names"])
+
     print(f"main: {len(rows)} functions; {len(library)} library (L, excluded); "
           f"{overall['functions']} counted, {overall['bytes']:,} bytes")
-    print_status(overall)
-    print()
-    print("| Subsystem | Functions | Bytes | O | m+M+W |")
-    print("|---|---|---|---|---|")
-    for name, t in sorted(subs.items(), key=lambda kv: -kv[1]["bytes"])[:args.top]:
-        b = t["by_status"]
-        print(f"| {name} | {t['functions']:,} | {t['bytes']:,} | {b['O']['functions']} | "
-              f"{b['m']['functions'] + b['M']['functions'] + b['W']['functions']} |")
-
-    report = {"overall": overall, "library_functions": len(library), "subsystems": subs}
+    why_not = ("--no-headline" if args.no_headline else
+               f"no check.py cache for {args.version}: run tools/check.py --version {args.version}")
+    print("\n".join(summary_lines(overall, report.get("headline"), why_not)))
+    if args.status:
+        print()
+        print_status(overall)
+    if args.subsystems:
+        print()
+        print("| Subsystem | Functions | Bytes | O | m+M+W |")
+        print("|---|---|---|---|---|")
+        for name, t in sorted(subs.items(), key=lambda kv: -kv[1]["bytes"])[:args.top]:
+            b = t["by_status"]
+            print(f"| {name} | {t['functions']:,} | {t['bytes']:,} | {b['O']['functions']} | "
+                  f"{b['m']['functions'] + b['M']['functions'] + b['W']['functions']} |")
     if args.slice or args.slice_from:
         s = slice_report(args.version, rows, args.slice == "boot", args.slice_from)
         report["slice"] = s
@@ -1489,11 +1427,6 @@ def main() -> int:
         print("matched bytes by origin of the source (hand-typed code is the completion metric):")
         print_origin(report["origin"], overall)
 
-    cache = (ROOT / "build" / "check" / args.version).is_dir()
-    if args.quality or (args.handoff and cache):
-        qa = quality_by_address(args.version, game)
-        report["quality"] = quality_report(args.version, game, qa=qa)
-        report["names"] = names_report(args.version, game, qa)
     if args.quality:
         print()
         print("completeness by the qualities each function needs, byte-matching and clean in form (whole binary):")
@@ -1533,4 +1466,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Run as a script, this module is __main__; the tools it imports (refl_families, equiv_test) `import progress`.
+    # Make that this module, so --fresh (FRESH) and the memo's digest reach them, not a second copy's.
+    sys.modules.setdefault("progress", sys.modules[__name__])
     raise SystemExit(main())
