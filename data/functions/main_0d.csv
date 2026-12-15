@@ -4135,7 +4135,7 @@ address,size,name,name_source,subsystem,status
 0x7100d88548,276,fn_7100d88548,unknown,engine/reflection?,O
 0x7100d8865c,456,fn_7100d8865c,unknown,engine/reflection?,O
 0x7100d88824,328,fn_7100d88824,unknown,engine/reflection?,O
-0x7100d8896c,564,fn_7100d8896c,unknown,engine/reflection?,U
+0x7100d8896c,564,fn_7100d8896c,unknown,engine/reflection?,O
 0x7100d88ba0,596,fn_7100d88ba0,unknown,engine/reflection?,m
 0x7100d88df4,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<CGameLink<CEntity>>>::Begin,reflection,engine/reflection,O
 0x7100d88e00,20,fn_7100d88e00,unknown,engine/reflection?,O

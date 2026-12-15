@@ -8,9 +8,25 @@
 #include "game/UnkCallbackSetVector.h"
 #include "types.h"
 
+static inline void Grow_l113f5c(UnkCallbackSetVector* self, u32 index) {
+    u32 capacity = self->capacity;
+    if (capacity <= index && self->step != 0)
+        capacity = (index / self->step + 1) * self->step;
+    fn_71011143d8(self, capacity);
+    u32 n = index + 1;
+    fn_71011143d8(self, n);
+    u32 i = self->count;
+    if (i < n) {
+        do {
+            new (&self->data[i]) UnkCallbackSetElem();
+        } while (++i < n);
+    }
+    self->count = n;
+}
+
 // The element's move assignment: shares the owner, copies the callbacks and empties the source,
 // then copies the word.
-inline void MoveAssign(UnkCallbackSetElem& dst, UnkCallbackSetElem& src) {
+static inline void MoveAssign_l113f5c(UnkCallbackSetElem& dst, UnkCallbackSetElem& src) {
     fn_7100234f78(reinterpret_cast<base::CountedRef*>(&dst.set.owner),
                   reinterpret_cast<const base::CountedRef*>(&src.set.owner));
     ErasedValueVector* list = &src.set.callbacks;
@@ -26,18 +42,9 @@ inline void MoveAssign(UnkCallbackSetElem& dst, UnkCallbackSetElem& src) {
     dst.field_0x40 = src.field_0x40;
 }
 
-void fn_7101113f5c(UnkCallbackSetVector* v, const u32* index, UnkCallbackSetElem* value) {
+void fn_7101113f5c(UnkCallbackSetVector* self, const u32* index, UnkCallbackSetElem* value) {
     u32 i = *index;
-    if (v->field_0x14 && v->count <= i) {
-        u32 capacity = v->capacity;
-        if (capacity <= i && v->step != 0)
-            capacity = (i / v->step + 1) * v->step;
-        fn_71011143d8(v, capacity);
-        u32 n = i + 1;
-        fn_71011143d8(v, n);
-        for (u32 k = v->count; k < n; ++k)
-            new (&v->data[k]) UnkCallbackSetElem();
-        v->count = n;
-    }
-    MoveAssign(v->data[i], *value);
+    if (self->field_0x14 && self->count <= i)
+        Grow_l113f5c(self, i);
+    MoveAssign_l113f5c(self->data[i], *value);
 }
