@@ -2195,7 +2195,7 @@ address,size,name,name_source,subsystem,status
 0x71003809e4,8,behaviortree::CGoToPointAction::refl_MoveAssign,reflection,ai/behaviortree,O
 0x71003809ec,12,fn_71003809ec,unknown,ai/behaviortree?,O
 0x71003809f8,12,fn_71003809f8,unknown,ai/behaviortree?,O
-0x7100380a04,12,fn_7100380a04,unknown,ai/behaviortree?,U
+0x7100380a04,12,fn_7100380a04,unknown,ai/behaviortree?,O
 0x7100380a10,12,fn_7100380a10,unknown,ai/behaviortree?,O
 0x7100380a1c,4,fn_7100380a1c,unknown,ai/behaviortree?,O
 0x7100380a20,160,fn_7100380a20,unknown,ai/behaviortree?,O

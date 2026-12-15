@@ -88,7 +88,7 @@ bool fn_710047494c(UnkSoldierAIRef* self, UnkActor* from, const UnkNavMeshHit* g
     }
     {
         void* component = ai->owner->field_0x240;
-        UnkBind(&query.field_0x20, component, &fn_7100380a04);
+        UnkBind(&query.field_0x20, component, reinterpret_cast<void (*)()>(&fn_7100380a04));
         UnkBind(&query.field_0x30, component, reinterpret_cast<void (*)()>(&fn_7100380a10));
     }
     {

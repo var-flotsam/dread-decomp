@@ -1,6 +1,6 @@
 // From unit 108 of data/tu_map.csv (0x7100110c54-0x71001239b0, initialiser fn_7100122e30, no class
 // hint), next to base::spatial::CPolygonCollection2D's: the nearest edge of a 2D polygon (its
-// 0x48-byte layout is the one in src/base/spatial/CPolygonCollection2D.cpp) to a point, with an
+// 0x48-byte layout is in include/base/spatial/UnkPolygon2D.h) to a point, with an
 // optional filter on the closest points and a callback for every edge measured.
 // Holds fn_7100117f98 (the distance) and fn_7100117ba0 (the squared distance), and the bounding box
 // update fn_7100119b88.
@@ -10,30 +10,13 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU108.h"
 #include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkPolygonVertex {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D {
-    UnkPolygonVertex* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;
-    bool box_dirty;  // 0x2d: the box below is stale
-    u8 unk_0x2e[0x2];
-    CVector2D box_min;  // 0x30
-    CVector2D box_max;  // 0x38
-    u8 unk_0x40[0x8];
-};
-static_assert(sizeof(UnkPolygon2D) == 0x48, "UnkPolygon2D layout");
 
 // A filter on a candidate closest point, and a callback for each edge (its index and segment).
 

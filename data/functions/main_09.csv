@@ -2274,7 +2274,7 @@ address,size,name,name_source,subsystem,status
 0x710097a564,8,fn_710097a564,unknown,game/characters?,O
 0x710097a56c,32,fn_710097a56c,unknown,game/characters?,O
 0x710097a58c,132,CCharacterMovement_SetWeakTarget,inferred,game/characters?,O
-0x710097a610,84,fn_710097a610,unknown,game/characters?,U
+0x710097a610,84,fn_710097a610,unknown,game/characters?,O
 0x710097a664,4,fn_710097a664,unknown,game/characters?,O
 0x710097a668,4,fn_710097a668,unknown,game/characters?,O
 0x710097a66c,28,CCharacterMovement::refl_GetDynamicClass,reflection,game/characters,O
@@ -2972,7 +2972,7 @@ address,size,name,name_source,subsystem,status
 0x71009a2a84,224,fn_71009a2a84,unknown,game/player?,U
 0x71009a2b64,48,fn_71009a2b64,unknown,game/player?,O
 0x71009a2b94,4,fn_71009a2b94,unknown,game/player?,O
-0x71009a2b98,168,fn_71009a2b98,unknown,game/player?,U
+0x71009a2b98,168,fn_71009a2b98,unknown,game/player?,O
 0x71009a2c40,24,fn_71009a2c40,unknown,game/player?,O
 0x71009a2c58,112,CSamusHangMovementState_Destroy,inferred,game/player?,O
 0x71009a2cc8,104,fn_71009a2cc8,unknown,game/player?,O

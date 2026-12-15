@@ -5,6 +5,10 @@
 
 extern void* g_unk_7101a1eae8[];
 
+struct UnkQuad {
+    f32 x = 0, y = 0, z = 0, w = 0;
+};
+
 struct UnkTU264Object {
     void** vtable;  // 0x0
     bool field_0x8;
@@ -28,12 +32,8 @@ struct UnkTU264Object {
     f32 field_0x6c;
     u64 field_0x70;
     u64 field_0x78;
-    f32 field_0x80;
-    u32 field_0x84;
-    u64 field_0x88;
-    u32 field_0x90;
-    f32 field_0x94;
-    u64 field_0x98;
+    UnkQuad field_0x80;
+    UnkQuad field_0x90;
     u64 field_0xa0;
     f32 field_0xa8;
     u8 pad_0xac[4];
@@ -69,14 +69,10 @@ void fn_71001e5284(UnkTU264Object* self) {
     self->field_0x60 = 0;
     self->field_0x70 = 0;
     self->field_0x78 = 0;
-    self->field_0x80 = 0;
-    self->field_0x84 = 0;
-    self->field_0x88 = 0;
-    self->field_0x90 = 0;
-    self->field_0x94 = 0;
-    self->field_0x98 = 0;
-    self->field_0x80 = 1.0f;
-    self->field_0x94 = 1.0f;
+    self->field_0x80 = UnkQuad();
+    self->field_0x80.x = 1.0f;
+    self->field_0x90 = UnkQuad();
+    self->field_0x90.y = 1.0f;
     self->vtable = g_unk_7101a1eae8 + 2;
     self->field_0xc8 = false;
     self->field_0xd0 = 0;

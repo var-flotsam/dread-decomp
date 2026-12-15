@@ -4704,7 +4704,7 @@ address,size,name,name_source,subsystem,status
 0x71006c3b9c,12,CSluggerSpitAttack::refl_Equals,reflection,game/ai,O
 0x71006c3ba8,8,CSluggerSpitAttack::refl_Hash,reflection,game/ai,O
 0x71006c3bb0,28,CSluggerSpitAttack::refl_TypeOf,reflection,game/ai,O
-0x71006c3bcc,144,CSluggerSpitAttack::refl_Construct,reflection,game/ai,U
+0x71006c3bcc,144,CSluggerSpitAttack::refl_Construct,reflection,game/ai,O
 0x71006c3c5c,4,CSluggerSpitAttack::refl_CopyConstruct,reflection,game/ai,O
 0x71006c3c60,4,CSluggerSpitAttack::refl_MoveConstruct,reflection,game/ai,O
 0x71006c3c64,12,CSluggerSpitAttack::refl_Destroy,reflection,game/ai,O

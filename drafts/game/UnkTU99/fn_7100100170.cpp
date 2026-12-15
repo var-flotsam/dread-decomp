@@ -12,6 +12,8 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "game/UnkTU2772.h"
+#include "game/UnkTU98.h"
 #include "game/UnkTU99.h"
 
 using base::global::CFilePathStrId;
@@ -202,8 +204,6 @@ struct UnkSndKeyUse_b0185 {
     u8 pad_0x0[0x14];
     u32 users;
 };
-
-void fn_71000f3768(UnkSndSound_b0185* sound);
 
 
 // ---- fn_7100103210: counting a sound against a key ----
@@ -455,7 +455,6 @@ void fn_710120d54c(void* sound, u32 frames);
 void fn_7101209300(void** handle);
 void fn_7101206630(u8* player, u32 frames);
 void fn_7101206578(u8* player);
-void fn_7101206444(u8* player, void* target);
 
 struct UnkSndRestart_b0185 {
     u8 pad_0x0[0x28];

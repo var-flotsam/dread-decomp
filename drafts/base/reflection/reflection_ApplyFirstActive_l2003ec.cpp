@@ -53,12 +53,14 @@ void fn_71002003ec(UnkApplyList_l2003ec* self) {
         if (!e->active)
             continue;
         fn_71001ee904(self->record, e->object);
+        UnkApplyRecord_ovb0108* record = self->record;
         UnkApplyObject_ovb0108* top = self->stackCount ? self->stack[self->stackCount - 1] : nullptr;
-        const UnkApplyQuad_l2003ec* vec = &e->vec;
-        if (e->vec.x == 0 && e->vec.y == 0 && e->vec.z == 0 && e->vec.w == 0)
-            vec = &self->defaultVec;
-        fn_71001ef898(self->record, top, nullptr, (void*)vec, flag, self->field_0x144,
-                      (const UnkApplyVec_ovb0108*)self->field_0xd8, self->field_0xe4);
+        if (e->vec.z != 0 || e->vec.w != 0 || e->vec.x != 0 || e->vec.y != 0)
+            fn_71001ef898(record, top, nullptr, (void*)&e->vec, flag, self->field_0x144,
+                          (const UnkApplyVec_ovb0108*)self->field_0xd8, self->field_0xe4);
+        else
+            fn_71001ef898(record, top, nullptr, (void*)&self->defaultVec, flag, self->field_0x144,
+                          (const UnkApplyVec_ovb0108*)self->field_0xd8, self->field_0xe4);
         return;
     }
 }

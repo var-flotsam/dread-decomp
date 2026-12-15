@@ -17,7 +17,7 @@ address,size,name,name_source,subsystem,status
 0x71002027a8,244,fn_71002027a8,unknown,engine/reflection?,U
 0x710020289c,40,fn_710020289c,unknown,engine/reflection?,O
 0x71002028c4,168,fn_71002028c4,unknown,engine/reflection?,O
-0x710020296c,148,fn_710020296c,unknown,engine/reflection?,U
+0x710020296c,148,fn_710020296c,unknown,engine/reflection?,O
 0x7100202a00,20,fn_7100202a00,unknown,engine/reflection?,O
 0x7100202a14,172,fn_7100202a14,unknown,engine/reflection?,O
 0x7100202ac0,172,fn_7100202ac0,unknown,engine/reflection?,O
@@ -1008,7 +1008,7 @@ address,size,name,name_source,subsystem,status
 0x7100224b00,204,fn_7100224b00,unknown,media?,O
 0x7100224bcc,136,fn_7100224bcc,unknown,media?,O
 0x7100224c54,24,fn_7100224c54,unknown,media?,O
-0x7100224c70,212,fn_7100224c70,unknown,media?,U
+0x7100224c70,212,fn_7100224c70,unknown,media?,O
 0x7100224d44,92,fn_7100224d44,unknown,media?,O
 0x7100224da0,68,fn_7100224da0,unknown,media?,O
 0x7100224de4,104,fn_7100224de4,unknown,media?,O
@@ -5979,7 +5979,7 @@ address,size,name,name_source,subsystem,status
 0x71002f6d18,420,fn_71002f6d18,unknown,unknown,O
 0x71002f6ebc,388,fn_71002f6ebc,unknown,unknown,O
 0x71002f7040,8,fn_71002f7040,unknown,unknown,O
-0x71002f7048,104,fn_71002f7048,unknown,unknown,U
+0x71002f7048,104,fn_71002f7048,unknown,unknown,O
 0x71002f70b0,512,fn_71002f70b0,unknown,script/bindings?,U
 0x71002f72b0,4,fn_71002f72b0,unknown,unknown,O
 0x71002f72b4,112,fn_71002f72b4,unknown,unknown,O
