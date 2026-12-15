@@ -3,25 +3,12 @@
 // (+0x110 clear): fn_7100facf04 sets or clears it; when it was set and the sub-area is the current one (+0x3f0)
 // the mask is applied to it (fn_7100fac120), otherwise it is applied with the current sub-area as the other
 // one. Names and layouts are placeholders.
-#include <algorithm>
-
 #include "base/global/CStrId.h"
-#include "../../../src/game_s7/UnkIter.h"
 #include "game/UnkMask.h"
 #include "game/UnkTU2611.h"
-#include "game/UnkTU2577.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// A bit mask passed by value (copied into a temporary), as in
-// src/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Lifecycle_ovb0101.cpp.
-struct UnkCamMask_b0101 {
-    u32 bits;
-    UnkCamMask_b0101() : bits(0) {}
-    UnkCamMask_b0101(u32 b) : bits(b) {}
-    UnkCamMask_b0101(const UnkCamMask_b0101& o) : bits(o.bits) {}
-};
 
 // The pooled string a CStrId points to, as far as its hash at +0x30.
 struct UnkStrIdData_led3a4 {
@@ -44,27 +31,29 @@ struct UnkSubAreaMgr_led3a4 {
     u8 pad_0x3f8[0x468];
     UnkSubAreaEntry_led3a4* entries;  // 0x860
     u32 count;                        // 0x868
-
 };
 static_assert(__builtin_offsetof(UnkSubAreaMgr_led3a4, current) == 0x3f0, "layout");
 static_assert(__builtin_offsetof(UnkSubAreaMgr_led3a4, entries) == 0x860, "layout");
 
-void fn_7100eed3a4(void* manager, const CStrId* id, UnkCamMask_b0101 mask, bool flag) {
-    UnkSubAreaMgr_led3a4* self = static_cast<UnkSubAreaMgr_led3a4*>(manager);
+void fn_7100eed3a4(UnkSubAreaMgr_led3a4* self, const CStrId* id, UnkMask mask, bool flag) {
     if (self->field_0x110 != 0)
         return;
-    UnkIter<UnkSubAreaEntry_led3a4> first{self->entries};
-    UnkIter<UnkSubAreaEntry_led3a4> last{self->entries + self->count};
-    UnkSubAreaEntry_led3a4* found =
-        std::find_if(first, last, [id](const UnkSubAreaEntry_led3a4& e) { return HashOf(e.id) == HashOf(*id); }).p;
-    if (found == self->entries + self->count)
+    UnkSubAreaEntry_led3a4* found = self->entries;
+    UnkSubAreaEntry_led3a4* end = found + self->count;
+    if (found != end && HashOf(found->id) != HashOf(*id)) {
+        do {
+            ++found;
+        } while (found != end && HashOf(found->id) != HashOf(*id));
+    }
+    if (found == end)
         return;
+    u32 bits = mask.bits;
     UnkSubArea* area = reinterpret_cast<UnkSubArea*>(found);
-    fn_7100facf04(area, UnkMask(mask.bits), flag);
+    fn_7100facf04(area, UnkMask(bits), flag);
     if (flag)
         return;
     if (self->current == found)
-        fn_7100fac120(area, UnkMask(mask.bits), true, false, nullptr, false);
+        fn_7100fac120(area, UnkMask(bits), true, false, nullptr, false);
     else
-        fn_7100fac120(area, UnkMask(mask.bits), false, false, reinterpret_cast<UnkSubArea*>(self->current), false);
+        fn_7100fac120(area, UnkMask(bits), false, false, self->current, false);
 }

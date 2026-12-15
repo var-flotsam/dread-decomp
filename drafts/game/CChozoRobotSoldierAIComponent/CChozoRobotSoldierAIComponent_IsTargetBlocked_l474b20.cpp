@@ -38,15 +38,6 @@ inline CVector3D Pos_l474b20(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-inline UnkEntryHolder_l474b20* Holder_l474b20(UnkEntry_l474b20* entry) {
-    return entry ? entry->holder : nullptr;
-}
-
-// The position of a holder's actor.
-inline CVector3D Pos_l474b20(const UnkEntryHolder_l474b20* holder) {
-    return Pos_l474b20(holder->actor);
-}
-
 bool fn_7100474b20(UnkChozoRobotSoldierAI_l474b20* self) {
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!target)
@@ -57,12 +48,16 @@ bool fn_7100474b20(UnkChozoRobotSoldierAI_l474b20* self) {
     UnkEntryList_l474b20* list = fn_7100479420();
     UnkEntry_l474b20** end = list->data + list->count;
     for (UnkEntry_l474b20** it = list->data; it != end; ++it) {
+        UnkEntry_l474b20* entry = *it;
+        UnkEntryHolder_l474b20* holder = nullptr;
+        if (entry)
+            holder = entry->holder;
         CVector2D to_entry;
-        offset = Pos_l474b20(Holder_l474b20(*it)) - Pos_l474b20(self->owner);
+        offset = Pos_l474b20(holder->actor) - Pos_l474b20(self->owner);
         fn_710007b430(&to_entry, &offset);
         if (Length(to_entry) < 150.0f)
             return true;
-        if (!(Dot(to_target, to_entry) > 0.0f))
+        if (Dot(to_target, to_entry) <= 0.0f)
             return true;
     }
     return false;

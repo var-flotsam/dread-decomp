@@ -452,7 +452,6 @@ struct UnkReflField;
 struct UnkReflFieldObject;
 struct UnkReflValueArg;
 // The member object a field of `obj` holds.
-UnkReflTypedPtr GetReflectedFieldTypedPtr(UnkReflField* field, const UnkReflTypedPtr* obj);
 // The field's attribute `key` as a value (an empty value when the field has none).
 // Reads `size` bytes (fn_710007c714 with one element).
 

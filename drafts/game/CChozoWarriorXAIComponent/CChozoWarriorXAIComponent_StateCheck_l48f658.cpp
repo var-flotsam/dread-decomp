@@ -11,16 +11,13 @@ struct UnkChozoStateNode_l48f658 {
     UnkChozoStateNode_l48f658* prev;  // 0x18
     UnkChozoStateNode_l48f658* next;  // 0x20
 
-    // The entry at `index`, walked from whichever end is nearer.
-    UnkChozoStateNode_l48f658* At(u32 index) {
+    // The second-last entry: from the tail in a long list, from the head in a short one.
+    UnkChozoStateNode_l48f658* SecondLast() {
+        if (count >= 4)
+            return prev->prev;
         UnkChozoStateNode_l48f658* node = this;
-        if (index < count - index) {
-            for (u32 steps = index + 1; steps != 0; --steps)
-                node = node->next;
-        } else {
-            for (u32 steps = count - index; steps != 0; --steps)
-                node = node->prev;
-        }
+        for (u32 steps = count - 1; steps != 0; --steps)
+            node = node->next;
         return node;
     }
 };
@@ -47,6 +44,6 @@ void fn_710048f658(UnkChozoWarriorXAI_l48f658* self, void* state) {
     UnkChozoStateNode_l48f658& states = self->states;
     if (states.count < 2)
         return;
-    if (states.At(states.count - 2)->value == state)
+    if (states.SecondLast()->value == state)
         fn_7101105e14(reinterpret_cast<UnkQuetzoaDodgeAI_A3_b76*>(self), 0.0f);
 }

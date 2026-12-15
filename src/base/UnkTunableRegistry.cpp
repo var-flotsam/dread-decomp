@@ -162,7 +162,6 @@ struct UnkEnumType;
 bool fn_71000e79a8(UnkReflField* field, const UnkReflFieldObject* obj, UnkReflValueArg* value);  // gets
 bool fn_71000e74bc(UnkReflField* field);  // whether a field without an accessor can be set
 // The member object a field of `obj` holds.
-UnkReflTypedPtr GetReflectedFieldTypedPtr(UnkReflField* field, const UnkReflTypedPtr* obj);
 UnkEnumType* fn_710009ffd4();  // base::global::TRntString256's type
 
 static inline void SetField(UnkTunableField* field, UnkReflTypedPtr* obj, UnkTunableValue_UnkTunableRegistry* value) {

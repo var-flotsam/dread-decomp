@@ -1,10 +1,7 @@
 // CCollisionComponent unit: creates a 0x330-byte record, appends it to the component's list and
 // stores an owner plus a shared string id in it. Names and layouts are placeholders.
 #include "base/UnkPooledStrId.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-
-using base::global::StringPoolEntry;
 
 char* fn_7100d45754(char* p0);
 
@@ -25,7 +22,7 @@ struct UnkRecord {
     u8 pad_0x8[8];
     void* owner;
     u64 field_0x18;
-    StringPoolEntry* name;
+    base::UnkPooledStrId<g_string_pool> name;
 };
 
 struct UnkRecordNode {
@@ -33,16 +30,9 @@ struct UnkRecordNode {
     UnkRecordNode* next;
 };
 
-struct UnkStringHolder {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
-};
-
 struct UnkCollisionOwner {
     u8 pad_0x0[0x40];
-    union {
-        u32 count;
-    };
+    u32 count;
     u8 pad_0x44[4];
     UnkRecordNode* head;
     UnkRecordNode* tail;
@@ -52,8 +42,7 @@ struct UnkCollisionOwner {
     u32 alloc_flags;
 };
 
-// NON_MATCHING(minor): same instructions; register assignment (x19/x20 swapped) and one store order differ
-UnkRecord* fn_71008625a0(UnkCollisionOwner* self, void* owner, base::UnkPooledString* name) {
+UnkRecord* fn_71008625a0(UnkCollisionOwner* self, void* owner, base::UnkPooledStrId<g_string_pool>* name) {
     UnkRecord* rec = (UnkRecord*)AllocateObject(0x330, self->alloc_flags);
     fn_7100d45754((char*)rec);
     if (rec) {
@@ -75,21 +64,7 @@ UnkRecord* fn_71008625a0(UnkCollisionOwner* self, void* owner, base::UnkPooledSt
         }
     }
     rec->owner = owner;
-    StringPoolEntry* cur = rec->name;
-    if (cur != name->data) {
-        StringPoolEntry* incoming = name->data;
-        StringPoolEntry* empty = &g_string_pool->empty;
-        if (incoming != empty) {
-            incoming->ref_count++;
-            cur = rec->name;
-        }
-        if (cur != empty) {
-            cur->ref_count--;
-            if (rec->name->ref_count == 0)
-                StringPool_Release(g_string_pool, rec->name);
-        }
-        __builtin_memcpy(&rec->name, &incoming, sizeof(incoming));
-    }
-    rec->field_0x18 = (*(UnkStringHolder* const*)name)->field_0x30;
+    rec->name = *name;
+    rec->field_0x18 = name->data->Key();
     return rec;
 }

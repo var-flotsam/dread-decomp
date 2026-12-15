@@ -1,6 +1,7 @@
 // Unit 818: tests whether a target point lies inside a view cone of an owner and has a clear line to it.
 // Names and layouts are placeholders.
 #include <math.h>
+#include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "types.h"
@@ -24,9 +25,19 @@ struct UnkSegment_l573918 {
     UnkVec2_l573918 a;
     UnkVec2_l573918 b;
     UnkVec2_l573918 delta;
+
+    UnkSegment_l573918(const UnkVec2_l573918& start, const UnkVec2_l573918& end) {
+        a = start;
+        b = end;
+        delta.x = end.x - start.x;
+        delta.y = end.y - start.y;
+    }
 };
 
-bool fn_7100573918(UnkCone_l573918* self, f32 dist, f32 angle, const UnkVec2_l573918* target) {
+struct UnkEmmyNearPart_A3_b64;
+
+bool fn_7100573918(UnkEmmyNearPart_A3_b64* part, const base::math::CVector2D* target, f32 dist, f32 angle) {
+    UnkCone_l573918* self = reinterpret_cast<UnkCone_l573918*>(part);
     if (!self->active) {
         return false;
     }
@@ -46,12 +57,7 @@ bool fn_7100573918(UnkCone_l573918* self, f32 dist, f32 angle, const UnkVec2_l57
     }
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? (UnkTree*)sub->field_0x820 : nullptr;
-    UnkSegment_l573918 seg;
-    seg.a.x = self->origin.x - dx * 20.0f;
-    seg.a.y = self->origin.y - dy * 20.0f;
-    seg.b.x = target->x - dx;
-    seg.b.y = target->y - dy;
-    seg.delta.x = seg.b.x - seg.a.x;
-    seg.delta.y = seg.b.y - seg.a.y;
+    UnkSegment_l573918 seg(UnkVec2_l573918{self->origin.x - dx * 20.0f, self->origin.y - dy * 20.0f},
+                           UnkVec2_l573918{target->x - dx, target->y - dy});
     return !fn_7100d5c518(tree, 3, (const UnkBox*)&seg, nullptr, 2);
 }

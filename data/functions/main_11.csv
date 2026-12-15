@@ -2288,7 +2288,7 @@ address,size,name,name_source,subsystem,status
 0x71011a1174,316,fn_71011a1174,unknown,game/world?,O
 0x71011a12b0,1780,fn_71011a12b0,unknown,game/world?,U
 0x71011a19a4,860,fn_71011a19a4,unknown,game/world?,O
-0x71011a1d00,272,fn_71011a1d00,unknown,game/world?,U
+0x71011a1d00,272,fn_71011a1d00,unknown,game/world?,O
 0x71011a1e10,36,fn_71011a1e10,unknown,game/world?,O
 0x71011a1e34,860,CScenario_ClearActorLists,inferred,game/world?,O
 0x71011a2190,92,fn_71011a2190,unknown,game/world?,O
@@ -2840,11 +2840,11 @@ address,size,name,name_source,subsystem,status
 0x71011cc1e8,380,fn_71011cc1e8,unknown,gui?,O
 0x71011cc364,380,fn_71011cc364,unknown,gui?,O
 0x71011cc4e0,380,fn_71011cc4e0,unknown,gui?,O
-0x71011cc65c,236,fn_71011cc65c,unknown,gui?,U
+0x71011cc65c,236,fn_71011cc65c,unknown,gui?,O
 0x71011cc748,252,fn_71011cc748,unknown,unknown,m
 0x71011cc844,252,fn_71011cc844,unknown,unknown,m
 0x71011cc940,252,fn_71011cc940,unknown,unknown,m
-0x71011cca3c,236,fn_71011cca3c,unknown,gui?,U
+0x71011cca3c,236,fn_71011cca3c,unknown,gui?,O
 0x71011ccb28,252,fn_71011ccb28,unknown,gui?,m
 0x71011ccc24,252,fn_71011ccc24,unknown,unknown,m
 0x71011ccd20,252,fn_71011ccd20,unknown,gui?,m

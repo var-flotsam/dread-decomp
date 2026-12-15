@@ -6,6 +6,7 @@
 #include "base/math/CVector4D.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkEmmyAI_l54b93c.h"
 #include "game/UnkEmmyLabAI_A2_b70.h"
 #include "game/UnkEmmyLabMark_A2_b70.h"
 #include "game/UnkTU134.h"
@@ -77,19 +78,6 @@ struct UnkFxPart_l54b93c {
     u8 pad_0xc[0x160 - 0xc];
     UnkMaterialSet_l54b93c* materials;  // 0x160
 };
-
-struct UnkEmmyAI_l54b93c {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-    u8 pad_0x38[0x14b84 - 0x38];
-    base::math::Vector3 effectPos;  // 0x14b84
-    u8 pad_0x14b90[0x2a010 - 0x14b90];
-    u32 material;  // 0x2a010
-    u8 pad_0x2a014[0xc];
-    CVector4D color;  // 0x2a020
-    u32 material2;  // 0x2a030
-};
-static_assert(__builtin_offsetof(UnkEmmyAI_l54b93c, color) == 0x2a020, "UnkEmmyAI_l54b93c layout");
 
 const CVector4D* fn_7100572130(s32 state);
 extern const u64* g_unk_7101a48c70[] __attribute__((visibility("hidden")));

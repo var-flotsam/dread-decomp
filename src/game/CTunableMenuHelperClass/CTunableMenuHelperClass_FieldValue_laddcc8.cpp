@@ -13,8 +13,14 @@ using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
-struct UnkReflField_laddcc8;
-UnkReflValue fn_71000e77dc(UnkReflField_laddcc8* field, const UnkReflTypedPtr* obj);
+// An object seen through its type: the descriptor and a pointer to the object.
+struct UnkReflRef {
+    const CType* type;
+    void* data;
+};
+
+struct UnkReflField_ovb0221;
+UnkReflValue fn_71000e77dc(UnkReflField_ovb0221* field, const UnkReflTypedPtr* obj);
 
 struct UnkClassField_laddcc8 {
     u8 pad_0x0[0xb0];
@@ -27,13 +33,13 @@ struct UnkFieldClass_laddcc8 {
     u32 count;                      // 0xf8
 
     UnkClassField_laddcc8* End() { return fields + count; }
-    UnkClassField_laddcc8* Find(u64 key) {
+    UnkClassField_laddcc8* Find(const u64* key) {
         for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key)
+            if (keys[i] == *key)
                 return &fields[i];
         return End();
     }
-    UnkClassField_laddcc8* FindField(u64 key) {
+    UnkClassField_laddcc8* FindField(const u64* key) {
         UnkClassField_laddcc8* it = Find(key);
         return it != End() ? it : nullptr;
     }
@@ -43,7 +49,7 @@ struct UnkTypeObject_laddcc8 {
     virtual const CType* GetType();
 };
 
-UnkReflValue fn_7100addcc8(const UnkTypedRef* self, const u64* key) {
+UnkReflValue fn_7100addcc8(const UnkReflRef* self, const u64* key) {
     UnkFieldClass_laddcc8* cls = nullptr;
     const CType* type = nullptr;
     if (self->type) {
@@ -54,9 +60,9 @@ UnkReflValue fn_7100addcc8(const UnkTypedRef* self, const u64* key) {
             cls = reinterpret_cast<UnkFieldClass_laddcc8*>(obj);
     }
     UnkTypedRef ref;
-    fn_71000a16e0(&ref, type, self->ptr);
-    if (UnkClassField_laddcc8* field = cls->FindField(*key))
-        return fn_71000e77dc(reinterpret_cast<UnkReflField_laddcc8*>(field), reinterpret_cast<const UnkReflTypedPtr*>(&ref));
+    fn_71000a16e0(&ref, type, self->data);
+    if (UnkClassField_laddcc8* field = cls->FindField(key))
+        return fn_71000e77dc(reinterpret_cast<UnkReflField_ovb0221*>(field), reinterpret_cast<const UnkReflTypedPtr*>(&ref));
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;

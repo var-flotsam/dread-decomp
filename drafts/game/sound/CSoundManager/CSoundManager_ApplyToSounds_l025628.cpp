@@ -32,16 +32,16 @@ struct UnkSoundHolder_l025628 {
     u32 count;                     // 0x78
 
     UnkSoundSlot_l025628* End() { return &values[count]; }
-    UnkSoundSlot_l025628* Find(u64 key) {
-        for (u64* k = keys; k != keys + count; ++k)
-            if (*k == key)
-                return values + (k - keys);
+    UnkSoundSlot_l025628* Find(UnkSoundKeyed_l025628* owner) {
+        for (u32 i = 0; i < count; ++i)
+            if (keys[i] == owner->key)
+                return &values[i];
         return End();
     }
-    bool Has(u64 key) { return Find(key) != End(); }
-    UnkSoundSlot_l025628& At(u64 key) {
+    bool Has(UnkSoundKeyed_l025628* owner) { return Find(owner) != End(); }
+    UnkSoundSlot_l025628& At(UnkSoundKeyed_l025628* owner) {
         u64 i = 0;
-        while (i < count && keys[i] != key)
+        while (i < count && keys[i] != owner->key)
             ++i;
         return values[i];
     }
@@ -50,9 +50,9 @@ struct UnkSoundHolder_l025628 {
 void fn_7101025628(UnkSoundHolder_l025628* self, UnkSoundKeyed_l025628* owner, f32 value, f32 limit) {
     if (!owner)
         return;
-    if (!self->Has(owner->key))
+    if (!self->Has(owner))
         return;
-    UnkSoundSlot_l025628& slot = self->At(owner->key);
+    UnkSoundSlot_l025628& slot = self->At(owner);
     if (slot.count == 0)
         return;
     UnkSoundRef_l025628* end = slot.refs + slot.count;

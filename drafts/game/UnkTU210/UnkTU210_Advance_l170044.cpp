@@ -1,6 +1,8 @@
 // A unit with no known name (unit 210): advances a GPU particle emitter by one step, retires the particles
 // whose lifetime is over, releases its buffers once none are left and updates its children.
 // Names and layouts are placeholders.
+#include "game/UnkSlot_b0235.h"
+#include "game/UnkTU210.h"
 #include "types.h"
 
 struct UnkEmitterChild_l170044 {
@@ -20,21 +22,18 @@ struct UnkEmitter_l170044 {
     u8 pad_0x68[0x210 - 0x68];
     UnkEmitterChild_l170044** children;  // 0x210
     u8 pad_0x218[4];
-    u32 child_count;  // 0x21c
+    s32 child_count;  // 0x21c
     u8 pad_0x220[0x370 - 0x220];
     f32 time;  // 0x370
     u8 pad_0x374[0x390 - 0x374];
     u32 count;  // 0x390
     u8 pad_0x394[4];
     u32* indices;  // 0x398
-    void* field_0x3a0;
-    void* field_0x3a8;
+    UnkSlot_b0235* field_0x3a0;
+    UnkSlot_b0235* field_0x3a8;
     u8 pad_0x3b0[0x43b - 0x3b0];
     u8 dirty;  // 0x43b
 };
-
-extern u32 g_unk_716e352430;
-extern void* g_unk_716e34e430[];
 
 void fn_7100170044(UnkEmitter_l170044* self, f32 dt) {
     self->time += dt;
@@ -71,8 +70,8 @@ void fn_7100170044(UnkEmitter_l170044* self, f32 dt) {
         }
         self->field_0x3a8 = nullptr;
     }
-    u32 child_count = self->child_count;
-    for (u64 c = 0; c != child_count; ++c) {
+    s32 child_count = self->child_count;
+    for (s32 c = 0; c < child_count; ++c) {
         UnkEmitterChild_l170044* child = self->children[c];
         child->vf_0x18(self->indices, self->count);
     }

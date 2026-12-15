@@ -13,6 +13,7 @@ struct UnkByteArray {
     u32 step;
     bool field_0x14;
     u32 flags;
+    u8 pad_0x1c[4];
     base::IAllocator* allocator;
 
     UnkByteArray(UnkByteArray&& other)
@@ -47,9 +48,10 @@ void fn_7100d437dc(UnkByteArrays* self, const u32* it) {
     u32 index = (u32)(reinterpret_cast<UnkByteArray*>(reinterpret_cast<char*>(base) + offset) - base);
     if (index < self->count) {
         self->data[index].~UnkByteArray();
-        for (u32 i = index; i < self->count - 1; ++i) {
-            new (&self->data[i]) UnkByteArray(static_cast<UnkByteArray&&>(self->data[i + 1]));
-            self->data[i + 1].~UnkByteArray();
+        for (u64 i = index; i < self->count - 1; ++i) {
+            UnkByteArray* src = &self->data[i] + 1;
+            new (src - 1) UnkByteArray(static_cast<UnkByteArray&&>(*src));
+            (&self->data[i] + 1)->~UnkByteArray();
         }
         self->count = self->count - 1;
     }
