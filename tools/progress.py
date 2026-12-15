@@ -277,8 +277,13 @@ def print_origin(o: dict, overall: dict) -> None:
 # True: it stands for member stores the text does not name, as an offset form does. Those of a variable size (a
 # block copy, the original's own memcpy call) never are; `untyped-store`, which has both, is reported, not counted.
 COUNT_FIXED_STORES = True
+# `padding` (padding statics standing in for a unit's statics not reconstructed yet, tools/fakematch.py): allowed in
+# a hand-written file since the 2026-12-15 audit (section 2.12), and counted like a steering form, outside the clean
+# headline, until the statics it stands for are written. A byte match that needs a steering form lands as O with the
+# cleanup mark (fakematch.py --cleanup lists both); this row keeps it out of the headline until the form goes, and so
+# does the mark itself (quality_by_address), for a form the scan does not see.
 STEERING = ("offset-cast", "offset-form", "offset-helper", "volatile", "empty-block", "barrier", "barrier-no-comment",
-            "goto-no-comment", "inlining", "union", "tag") + (("fixed-store",) if COUNT_FIXED_STORES else ())
+            "goto-no-comment", "inlining", "union", "tag", "padding") + (("fixed-store",) if COUNT_FIXED_STORES else ())
 # "complete" is the key of the hand-written part of the headline (matching and clean in form); the key keeps its
 # old spelling for tools/tu_status.py and the JSON report, the label says what the row tests.
 QUALITIES = {
@@ -383,6 +388,9 @@ def quality_by_address(version: str, rows: list[dict], verified: frozenset[int] 
         text = src.read_text(encoding="utf-8", errors="replace")
         flagged = {h.function.split("::")[-1] for h in fakematch.scan_text(src.relative_to(ROOT).as_posix(), text)
                    if h.kind in STEERING and h.function}
+        # The cleanup mark counts on its own (fakematch.py, "The cleanup mark"): a form the scan cannot attribute
+        # (a union in a layout, an inline helper, in a header under include/) still keeps the function steered.
+        flagged |= {name.split("::")[-1] for _, name in fakematch.marked_definitions(text)}
         if not flagged:
             continue
         target = alias_names(text)   # a function the cache knows by an alias (fn_<addr>) the source sets
@@ -409,10 +417,11 @@ def quality_report(version: str, rows: list[dict], verified: frozenset[int] | No
     COUNT_FIXED_STORES says so, inlining attributes and unions that wrap a member, attributed
     to the function they sit in, or for a union in a type of the file, the functions that reach it, and for a form
     in an inline function of the file or of a header beside it under src/, the functions of the file that call
-    it); generated code is clean in form once its family's sampled read passed (names_report). It cannot
-    see a wrong comment, a meaningless name, a struct private to one file or a form inside a shared inline
-    helper under include/: reading does (tools/sample_review.py). Needs check.py's diff cache for where each function is
-    defined."""
+    it), and a function whose definition carries the cleanup mark (`// CLEANUP(steering): ...`; fakematch.py,
+    "The cleanup mark") wherever its form sits; generated code is clean in form once its family's sampled read
+    passed (names_report). It cannot see a wrong comment, a meaningless name, a struct private to one file or an
+    unmarked form inside a shared inline helper or a layout under include/: reading does (tools/sample_review.py).
+    Needs check.py's diff cache for where each function is defined."""
     by_addr = {int(r["address"], 16): r for r in rows}
     out = {k: {"functions": 0, "bytes": 0} for k in QUALITIES}
     out["equivalent_readable"] = {"functions": 0, "bytes": 0}
