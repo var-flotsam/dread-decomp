@@ -16,8 +16,6 @@
 using base::global::CRntString;
 
 extern void* g_unk_7101cb50f8[];
-// The two render items the in-game menu shows on layer 2.
-__attribute__((visibility("hidden"))) extern UnkItemBase_71011a91c4* g_unk_7172a0b8f0[2];
 
 // A callback registered with a deferred set: unregistered when destroyed.
 struct UnkIngameCallback_l186d7c {
@@ -60,7 +58,7 @@ static inline void Release(WeakHandle* handle) {
 
 void fn_7101186d7c(UnkIngameMenu_l186d7c* self) {
     self->vtable = &g_unk_7101cb50f8[2];
-    for (UnkItemBase_71011a91c4*& item : g_unk_7172a0b8f0) {
+    for (UnkMenuItem_l187f44*& item : g_unk_7172a0b8f0) {
         fn_71002199d8(g_unk_7101d47300, item, 2);
         item = nullptr;
     }

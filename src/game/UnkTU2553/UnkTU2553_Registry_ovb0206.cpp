@@ -820,7 +820,6 @@ struct UnkMgr_0xf18;
 void fn_7101198c0c(void* gui);
 void fn_7100dfe560(UnkGameManager* self, bool flag);
 void fn_7100ec7364(u8* self);
-void fn_7100fdd250(UnkMgr_0xf18* manager, u32 kind, f32 time);
 
 // The members of the game manager this step touches that the shared layout leaves as padding.
 struct UnkGameManagerIngame_dfe36c {

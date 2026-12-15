@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFXPool/CDefinition.h"
+#include "game/UnkItemBase_71011a91c4.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
@@ -34,10 +35,6 @@ struct UnkMapNode_71011a91c4 {
     UnkHandler_71011a91c4* value;
     u8 unk_0x10[0x10];
     UnkMapNode_71011a91c4* next;
-};
-
-struct UnkItemBase_71011a91c4 {
-    void* vtable;
 };
 
 struct UnkItem_71011a91c4 {
