@@ -6,14 +6,14 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-struct UnkCallbackSetElem;
-struct UnkCallbackSetVector;
+struct UnkCallbackSetElem_7101a33fa0;
+struct UnkCallbackSetVector_7101a33fa0;
 struct UnkFreezeList_ovb0106;
 struct UnkFreezeRoom_ovb0106;
 void fn_710090b1c8(void* self);
 UnkFreezeList_ovb0106* fn_71009088a0(UnkFreezeRoom_ovb0106* self);
 extern void* g_unk_7101a80ed8[];  // CCharClassWaterPoolComponent's vtable.
-void fn_710090d00c(UnkCallbackSetVector* v, u32 n);
-void fn_710090d1bc(UnkCallbackSetVector* v, const UnkCallbackSetElem* value);
-void fn_710090d2f4(UnkCallbackSetVector* v, u32 size);  // Truncate.
+void fn_710090d00c(UnkCallbackSetVector_7101a33fa0* v, u32 n);
+void fn_710090d1bc(UnkCallbackSetVector_7101a33fa0* v, const UnkCallbackSetElem_7101a33fa0* value);
+void fn_710090d2f4(UnkCallbackSetVector_7101a33fa0* v, u32 size);  // Truncate.
 extern UnkPropertyEx<> g_unk_7172734660;

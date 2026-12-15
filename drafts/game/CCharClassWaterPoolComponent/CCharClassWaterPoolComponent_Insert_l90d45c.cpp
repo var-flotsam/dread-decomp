@@ -48,13 +48,13 @@ using UnkPoolEntryVector_l90d45c = base::global::CRntVector<UnkPoolEntry_l90d45c
 
 void fn_710090d45c(UnkPoolEntryVector_l90d45c* v, const UnkPoolEntry_l90d45c* value, u32 index) {
     if (index == v->count) {
-        fn_710090d1bc(reinterpret_cast<UnkCallbackSetVector*>(v), reinterpret_cast<const UnkCallbackSetElem*>(value));
+        fn_710090d1bc(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(v), reinterpret_cast<const UnkCallbackSetElem_7101a33fa0*>(value));
         return;
     }
     u32 n = v->capacity;
     if (n <= v->count && v->step != 0)
         n = (v->count / v->step + 1) * v->step;
-    fn_710090d00c(reinterpret_cast<UnkCallbackSetVector*>(v), n);
+    fn_710090d00c(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(v), n);
     // The entries from the last down to the index move up one place (the index runs through -1 when it is 0).
     for (u32 i = v->count - 1; i >= index; --i) {
         UnkPoolEntry_l90d45c* from = &v->data[i];

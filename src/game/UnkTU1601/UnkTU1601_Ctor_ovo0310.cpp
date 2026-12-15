@@ -11,12 +11,12 @@
 
 using base::global::CStrId;
 
-struct UnkCallbackSetElem;
+struct UnkCallbackSetElem_7101a33fa0;
 
 struct UnkThermalComp_b0237_a946ec {
     void** vtable;
     u8 pad_0x8[0x540];
-    UnkCallbackSetElem* devices_data;  // 0x548
+    UnkCallbackSetElem_7101a33fa0* devices_data;  // 0x548
     u32 devices_count;
     u32 devices_capacity;
     u32 devices_step;
