@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007faec0,352,drafts/game/CFrozenComponent/CFrozenComponent_EnterFrozen_l7faec0.cpp,control flow,4.5,77,lean-nt400,control flow: original threads null-current id=5 phi and owner checks differently (17 vs 14 branches)

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008e6a5c,100,drafts/game/UnkTU1383/UnkTU1383_ApplyColor_l8e6a5c.cpp,operations,73.1,6,lean-nt400,Assign emitted as a call to a local out-of-line copy plus an extra mov x0;x8; instruction order otherwise clos

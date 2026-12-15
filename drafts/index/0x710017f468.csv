@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710017f468,1312,drafts/game/UnkTU210/UnkTU210_Billboards_l17f468.cpp,operations,60.4,130,lean-k,loop counter now fixed; pre-loop loads of size/corners differ (ldp vs two ldr; which corners spill)

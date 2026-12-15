@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003da7a4,716,drafts/game/CAutsniperAIComponent/fn_71003da7a4.cpp,operations,75.0,44,lean-sib2,relink tail: handle slot kept in its own register (pre-index ldr) and callback fn address loaded after the lin

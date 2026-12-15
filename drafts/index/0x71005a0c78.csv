@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005a0c78,648,drafts/game/CGroundShockerAttack/fn_71005a0c78.cpp,operations,82.1,29,lean-sib2,stack slots only: original keeps 5 slots (frame 0x50; the two shock-flag words unshared; key shares with the c

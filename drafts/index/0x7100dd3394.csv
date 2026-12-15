@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dd3394,396,drafts/game/UnkTU2545/UnkTU2545_ApplySettings_ldd3394.cpp,operations,65.7,29,lean-f,6-word copy loop merged into 64-bit loads (write six separate u32 stores); first fadd operand order (max+total

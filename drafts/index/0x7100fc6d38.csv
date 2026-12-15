@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100fc6d38,212,drafts/game/UnkTU2621/UnkTU2621_SaveBlackboard_lfc6d38.cpp,operations,71.7,15,lean-e,mounted flag phi: ours reuses the loaded flag (busy; tbnz) where the original keeps a mounted bool with consta

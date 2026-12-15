@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a166d4,872,drafts/game/CCaterzillaSpawnPointComponent/fn_7100a166d4.cpp,operations,78.0,48,lean-sib4,register allocation only (self x20 vs x19; result w19 vs w23); opcodes 100% in order

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710007d788,2060,drafts/game/UnkTU56/fn_710007d788.cpp,control flow,1.0,498,lean-r6k,frame/regalloc like sibling fn_710007cf30: original keeps &position; table base and 0x20 in callee-saved regs

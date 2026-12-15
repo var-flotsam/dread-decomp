@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710033dec8,960,drafts/game/CAbilitySpeedBooster/fn_710033dec8.cpp,build fails,,,lean-r2ke,"branch layout of the allowed/samus-speed test (original keeps a cset flag merged with the samus check); every | B3 (2026-12-01): still does not build: it reads field_0xc6 of UnkGameManager, which the shared declaration does not have"

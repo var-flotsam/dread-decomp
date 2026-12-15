@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005c6da0,604,drafts/game/CInfesterShootAttack/CInfesterShootAttack_Probe_l5c6da0.cpp,calls,31.1,100,lean-nt1k-b,one call short: original duplicates the shape-dtor tail after the hit-ref Delete; muzzle+owner load order diff

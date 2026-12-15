@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710108bdd0,700,drafts/game/UnkTU2666/fn_710108bdd0.cpp,operations,85.1,24,lean-r2kc,only the static params init differs: guard-to-object offset 0x1c0 in the original (unit GlobalMerge of statics

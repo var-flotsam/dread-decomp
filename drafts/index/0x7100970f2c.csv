@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100970f2c,1068,drafts/game/UnkTU1443/UnkTU1443_MoveStep_l970f2c.cpp,registers or order,86.1,37,ready-20261215h,same instructions; scheduling of the 0.1 constant loads and the near-check compare registers differ

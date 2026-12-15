@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b266d4,1236,drafts/game/GUI/CGlobalMapComposition/fn_7100b266d4.cpp,build fails,,,lean-sib3,opcodes 86% in order; frame/regs differ (orig keeps a separate found-bool in x24 in the inlined state change; | B3 (2026-12-01): still does not build: type UnkGlobalMapComposition is no longer declared

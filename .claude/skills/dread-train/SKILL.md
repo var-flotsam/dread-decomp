@@ -36,15 +36,18 @@ python tools/train.py status <the train's number>                  # after MERGE
 ```
 
 `build` works in a scratch worktree (this session's checkout is not touched), pushes only the new
-`claude/train-<date>-<k>` branch, and never forces anything. `merge.sh` is unchanged: it merges the train's pull
-request only when policy, compile and check finished on its head and GitHub says `CLEAN`. A skipped `check` on the
-train is confirmed as for any pull request (/dread-merge, "Skips") before `allowskip`.
+`claude/train-<date>-<k>` branch, and never forces anything. A member boards once its own policy passed: its
+compile and check need not have run, since the train's run covers the whole tree (one check.py on the final tree;
+a member whose compile or check finished failing stays behind). `merge.sh` merges the train's pull request only
+when policy, compile and check finished on the train's head and GitHub says `CLEAN`; a skip there counts by the
+same rule as for any pull request (/dread-merge, "Skips").
 
 | What happens | What to do |
 |---|---|
 | a member stays behind with "it conflicts with the train so far" | nothing now: after the train lands, its own session merges `main` and it boards the next train |
+| a member stays behind with "it conflicts with main by GitHub's line merge" | `python tools/merge_main.py update <n> --expect <sha>` (the command the reason prints) merges `main` into it with the table driver and pushes; a real conflict stops there and is its session's |
 | the train's check fails | close the train's pull request, say which member the failure names, and build the next train without it (`build ... N ...` with the numbers to board). Never rewrite or force-push a train branch |
-| `main` moved while the train waited | `merge.sh` updates the train once and waits for the new run; find out what merged and why |
+| `main` moved while the train waited | `merge.sh` merges `main` into the train once (here, with the table driver) and waits for the new run; find out what merged and why |
 | `status` says a member is not merged | its branch was pushed after it boarded: what was pushed since is still open and lands later; or GitHub has not caught up, so look again in a minute; "closed, not merged": someone closed it, and its work is in `main` through the train: say so to its session |
 | a member stays behind with "its head contains the head of #N" | board #N with it, or land #N first: landing it alone would land #N's work unreviewed |
 | `build` refuses: the lock exists or another train is open | wait for that merge run or train; a stale lock (no live pid) is removed by hand |
@@ -52,6 +55,6 @@ train is confirmed as for any pull request (/dread-merge, "Skips") before `allow
 ## After the train lands
 
 - The round's refresh (`tools/refresh.py`): the journal gets one entry per member, none for the train.
-- If a member changed anything under `.claude/`, fast-forward the main checkout.
-- Report: the train's number and merge commit, the members that landed, each one left behind with its reason, and
-  any skip you accepted with what you read to accept it.
+- `merge.sh` fast-forwards the main checkout when that is safe; if it printed why not, run the command it printed
+  once the reason is gone (or `python tools/merge_main.py fast-forward`).
+- Report: the train's number and merge commit, the members that landed, and each one left behind with its reason.

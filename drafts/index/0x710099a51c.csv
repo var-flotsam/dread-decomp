@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710099a51c,408,drafts/game/UnkTU1461/fn_710099a51c.cpp,calls,6.9,62,lean-r2ke,original duplicates the switch on busy (+0x230) with identical branches; matches 100% only as if(busy) SwitchS

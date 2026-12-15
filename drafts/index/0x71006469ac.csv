@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006469ac,408,drafts/game/behaviortree/CQuetzoaFollowInPathAction/CQuetzoaFollowInPathAction_Start_l6469ac.cpp,operations,24.3,76,lean-f,original computes ai+0x14ac0 into a register once before the block stores; ours folds it into ldr [x22;x8] aft

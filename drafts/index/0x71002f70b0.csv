@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002f70b0,512,drafts/game/UnkTU426/UnkTU426_IsLoadable_l2f70b0.cpp,conditions,75.8,29,lean-h,original re-tests the call result (cmp/cset) after the path id's destructor; ours keeps the cset bool directly

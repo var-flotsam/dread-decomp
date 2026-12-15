@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710001ab7c,380,drafts/game/UnkTU25/fn_710001ab7c.cpp,registers or order,97.9,2,lean-b4,load of count/values after key retain is split across the two paths (extra branch); address of pool and a few

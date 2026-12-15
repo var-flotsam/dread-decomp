@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005d21c0,372,drafts/game/CInfesterBallAIComponent/CInfesterBallAIComponent_CanCross_l5d21c0.cpp,control flow,12.9,80,ready-20261215f,constant 1 for *handled store kept in callee-saved reg and reused for returns (extra saved reg; different prol

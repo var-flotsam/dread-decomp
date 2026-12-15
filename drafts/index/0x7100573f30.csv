@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100573f30,4444,drafts/game/UnkTU818/fn_7100573f30.cpp,calls,13.9,923,lean-r6kb,one indirect call short (original frees the index array's old data after Reserve(120); ours knows it is null);

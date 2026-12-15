@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006b5c00,528,drafts/game/CShelmitPlasmaRayAttack/CShelmitPlasmaRayAttack_LineOfSight_l6b5c00.cpp,operations,69.7,38,lean-nt1k,hit result folds to cset; original keeps a found flag ANDed with actor==target

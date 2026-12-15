@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100c99be8,888,drafts/game/CSamusAction/fn_7100c99be8.cpp,control flow,15.3,183,equiv-guard-reach-20261205,lost behaves under rules 12: 99% coverage; the branches left are pointer-equality compares the input search does not make equal

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002a2304,648,drafts/game/UnkTU365/UnkTU365_PolygonCollider_l2a2304.cpp,operations,56.8,65,lean-n,CStrId temp shares the outline's stack slot (orig own slot at fp-0x38); edge-count bool reads count before clo

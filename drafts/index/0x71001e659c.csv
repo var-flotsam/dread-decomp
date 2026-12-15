@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001e659c,272,drafts/game/UnkTU265/UnkTU265_Ctor_l1e659c.cpp,operations,9.9,61,ready-20261215e,original keeps stp xzr at 0x80/0x90 then str 1.0f over it; ours merges into constants and moves vtable/vector

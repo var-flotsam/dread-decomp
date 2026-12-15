@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710017a4fc,1336,drafts/game/UnkTU210/fn_710017a4fc.cpp,operations,21.9,248,lean-r2kh,pre-loop load/spill order (sizeA split; angle early); loop: original reloads per-iteration pointers and index

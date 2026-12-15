@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006f9980,456,drafts/game/UnkTU1115/UnkTU1115_RemoveObject_l6f9980.cpp,operations,96.5,4,lean-r,erase swap: original compares the found index with count-1 in 32 bits (cmp w8;w10; values[count-1] via uxtw) b

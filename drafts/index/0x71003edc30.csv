@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003edc30,116,drafts/game/UnkTU596/UnkTU596_EraseAt_l3edc30.cpp,operations,48.3,14,lean-nt400-b,loop rotation: original reloads data at loop bottom and keeps count-1 in w11; ours hoists differently

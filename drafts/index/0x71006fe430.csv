@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006fe430,1124,drafts/game/UnkTU1118/UnkTU1118_Step_l6fe430.cpp,calls,45.6,144,ready-20261215i,one call fewer than original (36 vs 37; likely a wrap/bounce tail merged); list/next registers swapped (x20/x2

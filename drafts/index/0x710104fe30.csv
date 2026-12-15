@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710104fe30,308,drafts/game/CFXPool/CDefinition/fn_710104fe30.cpp,registers or order,90.9,7,fd-run2,first draft: Erase-at-index of the unit's file-path entry array (id + word; 0x10 bytes): destroy the entry; move-construct each later

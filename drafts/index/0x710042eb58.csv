@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710042eb58,848,drafts/game/CChozoCommanderKiCounterAttack/CChozoCommanderKiCounterAttack_Bounds_l42eb58.cpp,operations,11.3,177,lean-nt1k,owner load hoisted above the cooldown branch; player x/y not kept as words in x23/x24 (Vector3 copy form); 11

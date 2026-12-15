@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008a1fac,1104,drafts/game/CWaterNozzleComponent/CWaterNozzleComponent_Update_l8a1fac.cpp,control flow,41.3,162,ready-20261215i,control flow (jumps 6 vs 7); opcodes 94% in order; extra x22 save; UnkRef temp at sp+8 not sp+0x18; early-exit

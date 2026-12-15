@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004ee590,448,drafts/game/CDropterAIComponent/CDropterAIComponent_Face_l4ee590.cpp,operations,72.3,31,lean-e,params block store order and owner->animation load placed late; WrapAngles input/result stack slots swapped

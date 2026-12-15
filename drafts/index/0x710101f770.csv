@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710101f770,236,drafts/game/UnkTU2645/UnkTU2645_Remove_l01f770.cpp,control flow,6.8,50,lean-c,first loop form: original iterates pointer with lagging found-ptr and byte countdown; ours uses offset inducti

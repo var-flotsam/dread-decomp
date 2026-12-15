@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710027adc0,536,drafts/game/navmesh/CNavMesh/CNavMesh_QueryTree_l27adc0.cpp,calls,10.4,62,lean-f,original unswitches the loop on the bool arg (w3) into two identical copies; ours has one loop body (body itse

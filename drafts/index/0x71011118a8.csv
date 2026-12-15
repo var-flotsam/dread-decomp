@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011118a8,892,drafts/game/UnkTU2702/fn_71011118a8.cpp,operations,7.2,197,lean-r2kh,frame 0x10 larger; 10 fewer insns; original keeps distance in a GPR; fn_710035e8d8 declared param types (u32*/

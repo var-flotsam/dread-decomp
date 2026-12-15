@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009482b0,476,drafts/game/UnkTU1428/UnkTU1428_Unstick_l9482b0.cpp,operations,25.2,88,lean-o,original keeps the probe result's handle pointers in registers across calls (callee fn_710094848c likely nocap

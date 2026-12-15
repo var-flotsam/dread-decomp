@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009778e8,140,drafts/game/CCharacterMovement/CCharacterMovement_SlideOff_l9778e8.cpp,registers or order,62.9,13,lean-j,float register choice for normal/vz loads; draft is attempt 3 (registers); attempt 4 (src file) reordered load

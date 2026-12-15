@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006a249c,516,drafts/game/UnkTU1038/UnkTU1038_Nearby_l6a249c.cpp,control flow,18.0,102,lean-nt1k-b,control flow: keep-going flag and found bool laid out differently in the unswitched loops (lambda for-each ove

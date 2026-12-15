@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002a1bbc,1084,drafts/game/UnkTU365/UnkTU365_RegisterKeys_l2a1bbc.cpp,control flow,8.1,233,ready-20261215i,early stop; control flow: first key lookup loop shape (original walks values by 0x28 stride) and prologue diff

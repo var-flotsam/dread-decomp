@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b6575c,1080,drafts/game/GUI/CRumbleTunableButton/fn_7100b6575c.cpp,operations,96.3,10,lean-r2kf,code identical; only the local statics layout differs: original has 0x10 bytes (another static at 0x7172765b50

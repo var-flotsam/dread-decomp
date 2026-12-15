@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100482aec,1072,drafts/game/CChozoWarriorXLandAttack/CChozoWarriorXLandAttack_Shockwaves_l482aec.cpp,registers or order,99.6,1,lean-w,fallback-effect id in x22 not x21; empty-id cmp operands swapped and csel scheduled after an add

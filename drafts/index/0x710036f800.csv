@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710036f800,312,drafts/game/behaviortree/CSetAnimDependsOnDirAction/fn_710036f800.cpp,control flow,0.0,75,lean-fam0a,branch layout of the two movement-state checks and the done/waiting tail; original keeps a cast flag and &self

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011e2824,300,drafts/game/GUI/CHUD/fn_71011e2824.cpp,calls,53.3,28,lean-measure,original destroys the stack item id from its register (x19) after the call; ours reloads it from the stack; any-kind test (RULES 11; 2026-12-03): fail; it returns where the original makes a call; not to be promoted unchanged

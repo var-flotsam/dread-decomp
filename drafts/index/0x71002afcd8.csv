@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002afcd8,392,drafts/game/UnkTU367/fn_71002afcd8.cpp,operations,63.3,36,lean-ob2,original keeps and of open flag after open guard (no fold); door loop end hoist

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003fbf60,328,drafts/game/CCentralUnitCannonAIComponent/fn_71003fbf60.cpp,operations,34.1,52,lean-fam0a,state array base rebased on the machine pointer (+0x24) where the original rebuilds self+0x1499c; 2 insns shor

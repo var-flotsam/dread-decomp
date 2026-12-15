@@ -177,7 +177,8 @@ class Order(unittest.TestCase):
 
 class Tables(unittest.TestCase):
     def test_only_listed_tables_have_a_key(self):
-        self.assertEqual(tm.key_columns("drafts/INDEX.csv"), 1)
+        self.assertEqual(tm.key_columns("data/equivalence.csv"), 1)
+        self.assertIsNone(tm.key_columns("drafts/INDEX.csv"))   # one file a row since 2026-12-15: no driver
         self.assertEqual(tm.key_columns("data/functions/main_07.csv"), 1)
         self.assertEqual(tm.key_columns("data/class_members.csv"), 2)
         for path in ("data/tu_map.csv", "data/family_reads.csv", "data/reloc_classes.csv", "data/got_bounds.csv",
@@ -226,11 +227,11 @@ class Driver(unittest.TestCase):
 
     def test_a_clean_merge_writes_ours_and_exits_zero(self):
         code, text, _ = self.run_driver(BASE, BASE + "0x40,4,ours\n", H + "0x05,4,theirs\n" + BASE[len(H):],
-                                        "drafts/INDEX.csv")
+                                        "data/equivalence.csv")
         self.assertEqual((code, text), (0, H + "0x05,4,theirs\n" + BASE[len(H):] + "0x40,4,ours\n"))
 
     def test_a_conflict_exits_one_and_names_the_row(self):
-        code, text, err = self.run_driver(BASE, BASE.replace("b", "x"), BASE.replace("b", "y"), "drafts/INDEX.csv")
+        code, text, err = self.run_driver(BASE, BASE.replace("b", "x"), BASE.replace("b", "y"), "data/equivalence.csv")
         self.assertEqual(code, 1)
         self.assertIn(tm.OURS, text)
         self.assertIn("0x20", err)
@@ -241,21 +242,21 @@ class Driver(unittest.TestCase):
 
     def test_a_table_with_a_repeated_key_is_merged_by_line(self):
         code, text, err = self.run_driver(BASE, BASE + "0x10,4,again\n", H + "0x05,4,t\n" + BASE[len(H):],
-                                          "drafts/INDEX.csv")
+                                          "data/equivalence.csv")
         self.assertEqual(code, 0)
         self.assertIn("merged by line", err)
         self.assertEqual(text, H + "0x05,4,t\n" + BASE[len(H):] + "0x10,4,again\n")
 
     def test_a_column_added_against_an_appended_row_is_a_conflict(self):
         wider = "address,size,note,extra\n0x10,4,a,\n0x20,4,b,\n0x30,4,c,\n"
-        code, text, err = self.run_driver(BASE, wider, BASE + "0x40,4,new\n", "drafts/INDEX.csv")
+        code, text, err = self.run_driver(BASE, wider, BASE + "0x40,4,new\n", "data/equivalence.csv")
         self.assertEqual(code, 1)
         self.assertIn("merged by line", err)
         self.assertIn("<<<<<<<", text)
 
     def test_text_that_is_not_utf8_is_merged_by_line(self):
         latin = lambda s: s.encode("latin-1")   # noqa: E731
-        code, _, err = self.run_driver(BASE, BASE + "0x40,4,café\n", BASE, "drafts/INDEX.csv", latin)
+        code, _, err = self.run_driver(BASE, BASE + "0x40,4,café\n", BASE, "data/equivalence.csv", latin)
         self.assertEqual(code, 0)
         self.assertIn("merged by line", err)
 
@@ -273,7 +274,7 @@ class Git(unittest.TestCase):
                                       cwd=d, capture_output=True, text=True)
             git("init", "-q", "-b", "main")
             (Path(d) / ".gitattributes").write_text("*.csv merge=table\n", newline="\n")
-            table = Path(d) / "drafts" / "INDEX.csv"
+            table = Path(d) / "data" / "equivalence.csv"
             table.parent.mkdir()
             for branch, text in (("main", base), ("theirs", theirs), ("main", ours)):
                 if branch == "theirs":
@@ -299,7 +300,7 @@ class Git(unittest.TestCase):
         code, text, unmerged = self.merge("no-such-python-table-merge tools/table_merge.py %O %A %B %P",
                                           ours, H + "0x05,4,theirs\n" + BASE[len(H):])
         self.assertNotEqual(code, 0)
-        self.assertIn("drafts/INDEX.csv", unmerged)        # git leaves the file unmerged, never takes a side
+        self.assertIn("data/equivalence.csv", unmerged)        # git leaves the file unmerged, never takes a side
         self.assertEqual(text, ours)                       # with our side in it and no markers: check it by hand
 
 

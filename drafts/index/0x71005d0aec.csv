@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005d0aec,1372,drafts/game/CInfesterBallAIComponent/fn_71005d0aec.cpp,control flow,1.9,336,sib-cloud-b,control flow: dot products of the edge normal get sunk past the 0x4c spot check (extra spills; 11 vs 6 slots);

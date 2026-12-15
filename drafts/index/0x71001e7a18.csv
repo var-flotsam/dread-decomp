@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001e7a18,1196,drafts/game/UnkTU266/fn_71001e7a18.cpp,operations,19.1,225,pilot14s,matrix copies/stack shuffling (75 vs 69 slots); fn_71000797b4 call target reloc; load order of dir/eye

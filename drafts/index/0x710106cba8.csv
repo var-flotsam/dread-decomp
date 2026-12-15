@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710106cba8,424,drafts/game/UnkTU2661/UnkTU2661_Position_l06cba8.cpp,calls,3.8,92,lean-nt1k,original peels the search loop's first fn_71010661a0 call (two call sites; madd vs umaddl ends); ours keeps on

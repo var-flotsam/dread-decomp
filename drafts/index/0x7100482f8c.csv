@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100482f8c,724,drafts/game/CChozoWarriorXLandAttack/CChozoWarriorXLandAttack_OnEvent_l482f8c.cpp,operations,78.5,39,lean-i,stack frame 0x80 vs 0x90 (10 vs 12 slots: query/mode/mask offsets differ) and dot-product scheduling; calls an

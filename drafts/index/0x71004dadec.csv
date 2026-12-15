@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004dadec,396,drafts/game/CCoreXAIComponent/fn_71004dadec.cpp,control flow,11.9,87,lean-fam0a,stack slot layout of the three vectors; &ai+0x14724 hoisted into x21; tail block layout (two returns)

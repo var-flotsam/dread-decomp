@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100759440,1780,drafts/game/CBreakableTileGroupComponent/fn_7100759440.cpp,calls,2.5,420,lean-r2kb,full structure written (read MINIMAP_TILES map; rebuild owner entry; store back); frame 0x10 larger (extra spi

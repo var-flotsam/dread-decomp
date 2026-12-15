@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101060300,92,drafts/game/SLogicPathNode/SLogicPathNode_EraseAt_l060300.cpp,operations,17.4,18,lean-ready-20261214,opcodes 88.9% same order; original loads data pointer at loop tail (after count) and orders data load/add/shif
