@@ -56,15 +56,15 @@ struct UnkSetVector_la95b08 {
 
 void fn_7100a95b08(UnkSetVector_la95b08* self, const UnkSetElem_la95b08* value, u32 index) {
     if (index == self->count) {
-        fn_7100a95868(reinterpret_cast<UnkCallbackSetVector*>(self),
-                      reinterpret_cast<const UnkCallbackSetElem*>(value));
+        fn_7100a95868(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(self),
+                      reinterpret_cast<const UnkCallbackSetElem_7101a33fa0*>(value));
         return;
     }
     u32 n = self->count;
     u32 new_capacity = self->capacity;
     if (new_capacity <= n && self->step != 0)
         new_capacity = (n / self->step + 1) * self->step;
-    fn_7100a956b8(reinterpret_cast<UnkCallbackSetVector*>(self), new_capacity);
+    fn_7100a956b8(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(self), new_capacity);
     for (u32 i = self->count - 1; i >= index; --i) {
         UnkSetElem_la95b08* e = &self->data[i];
         fn_71007b1928(&e[1].set, &e->set);

@@ -129,7 +129,7 @@ void fn_7100909368(UnkWaterPoolComponent_b0086* self) {
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkCallbackSetVector;
+struct UnkCallbackSetVector_7101a33fa0;
 
 // The collision manager, created on first use (as src/game/CSubAreaManager.cpp declares it).
 struct UnkManager_7100863a8c;
@@ -198,7 +198,7 @@ void fn_7100908424(UnkWaterPoolComponent2_b0086* self) {
     self->field_0xcd0.~UnkOwnedStrIdTable();
     ReleaseId(&self->field_0xcc8);
     if (self->callbacks.data) {
-        fn_710090d2f4(reinterpret_cast<UnkCallbackSetVector*>(&self->callbacks), 0);
+        fn_710090d2f4(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(&self->callbacks), 0);
         self->callbacks.allocator->Free(self->callbacks.data);
         self->callbacks.capacity = 0;
     }

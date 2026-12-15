@@ -44,7 +44,7 @@ struct UnkSetElem_A4_b72 {
 };
 static_assert(sizeof(UnkSetElem_A4_b72) == 0x48, "layout");
 
-struct UnkCallbackSetVector;
+struct UnkCallbackSetVector_7101a33fa0;
 
 struct UnkSetVector_A4_b72 {
     UnkSetElem_A4_b72* data;
@@ -60,8 +60,8 @@ struct UnkSetVector_A4_b72 {
             u32 n = capacity;
             if (n <= index && step != 0)
                 n = (index / step + 1) * step;
-            fn_710090d00c(reinterpret_cast<UnkCallbackSetVector*>(this), n);
-            fn_710090d00c(reinterpret_cast<UnkCallbackSetVector*>(this), index + 1);
+            fn_710090d00c(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(this), n);
+            fn_710090d00c(reinterpret_cast<UnkCallbackSetVector_7101a33fa0*>(this), index + 1);
             for (u32 i = count; i < index + 1; ++i)
             {
                 UnkSetElem_A4_b72* e = &data[i];

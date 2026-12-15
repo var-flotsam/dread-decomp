@@ -1,43 +1,14 @@
 // A copy of fn_71002475b0 (src/game_71001e2acc/fn_71002475b0.cpp) with its own sync function and set
 // class: Begin of a reflected array of callback sets without the value after each set, whose sets are
-// UnkCallbackSet (vtable 0x7101a33fa0, as in src/game/CCharClassWaterPoolComponent/fn_710090dbb4.cpp;
-// fn_7100d88e14). Names are placeholders.
+// UnkCallbackSet_7101a33fa0 (game/UnkCallbackSet_7101a33fa0.h; fn_7100d88e14). Names are placeholders.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackBase.h"
+#include "game/UnkCallbackSet_7101a33fa0.h"
 #include "game/UnkTU2523.h"
 
-struct UnkCallbackSet : UnkCallbackBase {
-    virtual void vf8();
-    UnkRefCounted* owner;
-
-    UnkCallbackSet(const UnkCallbackSet& other) : owner(nullptr) {
-        UnkRefCounted* p = other.owner;
-        if (p != owner) {
-            if (p)
-                ++p->ref_count;
-            if (UnkRefCounted* old = owner) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            owner = p;
-        }
-        field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
-    }
-
-    UnkCallbackSet(UnkCallbackSet&& other);  // fn_71007b1928
-
-    __attribute__((always_inline)) ~UnkCallbackSet() {
-        if (UnkRefCounted* p = owner) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
 struct UnkCallbackSetElem_7100d88e14 {
-    UnkCallbackSet set;
+    UnkCallbackSet_7101a33fa0 set;
 };
 
 // The cached (index, element) value: empty (0), owned (1) or referring to the iterator's (2).
