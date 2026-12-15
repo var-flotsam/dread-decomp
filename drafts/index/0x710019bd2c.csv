@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710019bd2c,652,drafts/game/UnkTU223/UnkTU223_Construct_l19bd2c.cpp,operations,19.6,122,lean-c2,matched with typed param UnkDrawObj_710019bd2c*; header declares void*; and void* + cast graded 19.6% (0x10c-0

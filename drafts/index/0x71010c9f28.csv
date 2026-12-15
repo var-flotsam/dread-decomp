@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010c9f28,1652,drafts/game/CEnemyMovement/fn_71010c9f28.cpp,calls,4.1,396,lean-sib3,one extra call; loop exit compare (eq 10 vs hi 9); state-change block layout and early address hoisting shift

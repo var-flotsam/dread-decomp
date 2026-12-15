@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010949c0,736,drafts/game/UnkTU2666/UnkTU2666_AppendMenuInfo_l0949c0.cpp,match,100.0,0,lean-n,matches; held: fn_71001336f0 and fn_7100ade544 are declared with return types (an iterator with a destructor; a value-array table) that differ from their matched definitions' types; needs one shared type for each

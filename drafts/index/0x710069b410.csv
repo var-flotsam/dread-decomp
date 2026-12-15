@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710069b410,1168,drafts/game/CScourgeTongueSlashAttack/fn_710069b410.cpp,build fails,,,pilot14o,our build threads the null-AI path straight to return (the original rechecks owner and char class on each cast

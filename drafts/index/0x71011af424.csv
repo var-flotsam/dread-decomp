@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011af424,448,drafts/game/UnkTU2742/fn_71011af424.cpp,control flow,5.4,92,lean-r2kc,linear search loop shape (original peels the first compare and keeps a byte counter); growth part likely match; any-kind test (RULES 11; 2026-12-03): fail; it writes a byte that the original leaves unwritten before a call; not to be promoted unchanged

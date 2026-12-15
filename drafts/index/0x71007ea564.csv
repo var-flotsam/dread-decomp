@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007ea564,1108,drafts/game/CForcedMovementAreaComponent/CForcedMovementAreaComponent_Register_l7ea564.cpp,control flow,61.0,104,ready-20261215i,csel operand order after record append (sub/csel hs); static guard code for AllLayers ~4 insns shorter; param1

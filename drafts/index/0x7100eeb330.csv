@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100eeb330,360,drafts/game/UnkTU2577/UnkTU2577_SetEntry_leeb330.cpp,registers or order,82.2,16,lean-nt400,load order of key b and post-call load order; same instructions

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100801b78,1068,drafts/game/CAreaFXComponent/fn_7100801b78.cpp,registers or order,88.0,32,sib-cloud-b,an extra phi for the movement pointer after the owner checks (bitcast between fn_71010d0e38's param type and t

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101164cc0,304,drafts/game/CPlayerLifeComponent/fn_7101164cc0.cpp,operations,39.5,45,fd-run2,first draft: Hypothesis: one flag saying whether the warning may show; set from the hyper-suit check and then cleared when the grab c

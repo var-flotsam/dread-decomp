@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008e9c78,660,drafts/game/UnkTU1387/fn_71008e9c78.cpp,operations,59.6,66,lean-sib2,stack slot assignment in the node path plus one extra instruction; best (74.1) had the scale in a local; the s

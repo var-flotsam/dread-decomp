@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100274df0,860,drafts/game/navmesh/CNavMesh/fn_7100274df0.cpp,operations,80.5,41,lean-oc2,first 28 insns match; original reloads the map values/count after storing a slot list count (the two u32 field

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b422a8,2360,drafts/game/UnkTU1689/fn_7100b422a8.cpp,operations,35.1,371,pilot14o,original re-reads it.Area() for each area compare (no area local); one extra 16-byte stack slot (iterator at s

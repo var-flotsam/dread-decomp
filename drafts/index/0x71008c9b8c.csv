@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008c9b8c,1324,drafts/game/CDoorCentralUnitLifeComponent/fn_71008c9b8c.cpp,control flow,20.8,262,lean-w2-20261205,state-1 request block placed hot instead of out of line (branch layout); stack slots 3 vs 2

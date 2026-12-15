@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100858818,3372,drafts/game/CSamusGunComponent/fn_7100858818.cpp,calls,19.7,661,lean-r6k,"stack layout (emit temporaries share slots; frame 0x360 vs 0x380); block placement; one tail-duplicated fn_710 | 2026-12-08: builds since UnkGameManagerIdTable has field_0x2180 (id table fold); does not match (calls, 19.7%)"

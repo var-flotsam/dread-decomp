@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100c0a828,732,drafts/game/SCameraRailNode/fn_7100c0a828.cpp,operations,78.1,38,lean-r2kb,default-element loop: original addresses each element from +0x34 (LSR base); so stores do not pair; same in 71

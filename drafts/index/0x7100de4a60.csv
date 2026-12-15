@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100de4a60,312,drafts/game/UnkTU2553/fn_7100de4a60.cpp,calls,65.8,26,lean-b1,tail shape of the last or-chain and one call count differ; any-kind test (RULES 11; 2026-12-03): fail; its integer or pointer result (x0) differs from the original's; not to be promoted unchanged

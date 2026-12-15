@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710087eba4,428,drafts/game/CCharClassFanComponent/CCharClassFanComponent_PushBombs_l87eba4.cpp,registers or order,80.4,21,lean-nt1k-b,push vector arithmetic: fan dir*1000 computed for all three components first; fadd operand order

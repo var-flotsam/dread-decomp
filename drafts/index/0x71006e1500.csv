@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006e1500,900,drafts/game/UnkTU1094/fn_71006e1500.cpp,operations,75.6,54,sib-cloud-1,final point math order (sub-vector add/mul order; register use) differs; also area=node null-path form needed

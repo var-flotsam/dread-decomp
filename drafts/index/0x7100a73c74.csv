@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a73c74,148,drafts/game/CAccessPointComponent/CAccessPointComponent_OnId_la73c74.cpp,operations,5.4,33,lean-g,original keeps the copied id's entry in x19 across the call to fn_7100a6e05c (no reload of the temp); likely r

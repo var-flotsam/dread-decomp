@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010d0fc8,572,drafts/game/CMovementComponent/fn_71010d0fc8.cpp,operations,86.7,19,lean-fam0a,regraded 2026-12-11: as many instructions as the original; 19 differ in operations

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010232cc,172,drafts/game/sound/CSoundManager/CSoundManager_LoadOwnerObject_l0232cc.cpp,operations,71.1,11,ready-20261215,compiler threads the null check on the failed-load path into a csel and a second null test; original tests the

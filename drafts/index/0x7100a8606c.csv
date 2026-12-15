@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a8606c,204,drafts/game/CMapAcquisitionComponent/CMapAcquisitionComponent_Hook_la8606c.cpp,operations,15.4,43,lean-nt400,compiler hoists &listener->link into an extra callee-saved reg (x22 vs x19); original reloads [x19+0x838]; glo

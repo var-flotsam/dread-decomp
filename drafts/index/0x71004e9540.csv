@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004e9540,1056,drafts/game/CDropterDiveAttack/CDropterDiveAttack_ChestSweep_l4e9540.cpp,calls,20.5,193,ready-20261215h,calls 19 vs 18 (likely tail-duplicated shape dtor/release path); load order of aim/from before the sqrt; EARLY

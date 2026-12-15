@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010973c0,440,drafts/game/UnkTU2666/UnkTU2666_Spawn_l0973c0.cpp,operations,76.4,26,lean-nt1k,in-use list removal: original reloads list head before the unlink loop (ldr [x8]) where ours reuses it (mov);

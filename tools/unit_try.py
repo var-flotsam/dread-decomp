@@ -45,7 +45,6 @@ Exit status: 0 when every function of the draft matches in the unit, 1 otherwise
 from __future__ import annotations
 
 import argparse
-import csv
 import dataclasses
 import json
 import os
@@ -56,10 +55,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dread import limited  # noqa: E402
+from dread import drafts_index, limited  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX = ROOT / "drafts" / "INDEX.csv"
+INDEX = drafts_index.directory(ROOT)   # the drafts' rows, one file each
 QUIET = ["-Wno-unused-command-line-argument"]
 NOPASSES = ["-Xclang", "-disable-llvm-passes"]
 LIMITS = [limited.COMPILE_TIMEOUT, limited.COMPILE_MEMORY]   # (seconds, MiB) of every compile; main() sets them
@@ -295,8 +294,7 @@ def keeps_whole(addresses: list[int | None], start: int, end: int) -> bool:
 
 
 def draft_rows() -> list[dict]:
-    with INDEX.open(newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+    return drafts_index.read(INDEX)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -415,7 +413,7 @@ def main() -> int:
         else:
             hit = next((s for s, a in by_source.items() if subject_addr in a), None)
             if hit is None:
-                print(f"0x{subject_addr:x}: no draft in drafts/INDEX.csv and no source in the check cache")
+                print(f"0x{subject_addr:x}: no draft in drafts/index/ and no source in the check cache")
                 return 2
             subject = ROOT / hit
 

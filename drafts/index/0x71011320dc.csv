@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011320dc,596,drafts/game/UnkTU2704/fn_71011320dc.cpp,registers or order,97.3,4,spawnpoint,"proved by tools/equiv_test.py; held: 1 declaration problem: src/game/UnkTU2704/fn_71011320dc.cpp:12 fn_710111fd80: UnkEntry_l1320dc(UnkEntry_l1320dc&&) asm(""fn_710111fd80"") -> declared in include/game/CSpawnGroupComponent.h: include t..."

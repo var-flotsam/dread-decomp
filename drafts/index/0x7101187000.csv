@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101187000,1604,drafts/game/UnkTU2726/UnkTU2726_Setup_l187000.cpp,operations,63.8,145,lean-w5-20261205,operations: opcodes 97.5% same order; globals/function address (g_unk_7172a0b8e0; fn_710118f948) not reached t

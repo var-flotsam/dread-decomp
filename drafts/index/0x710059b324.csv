@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710059b324,1224,drafts/game/CGooplotAIComponent/fn_710059b324.cpp,build fails,,,sib-cloud-b,effect params store order (0x3e/0x3f set as strh 0x101 after field_0x38; likely write them after field_0x38) a

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011b7c28,588,drafts/game/UnkTU2744/UnkTU2744_Drag_l1b7c28.cpp,operations,85.8,20,lean-h,anchor x/y read with ldr/ldr around the offset_y store (aliasing): read both into locals first; plus fmul regi

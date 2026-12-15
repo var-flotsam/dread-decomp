@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71000937a8,680,drafts/game/UnkTU70/fn_71000937a8.cpp,operations,45.3,93,lean-r2kf,ours forwards the iterator kind (2) into the first loop pass and reloads it in the latch; original reloads kin

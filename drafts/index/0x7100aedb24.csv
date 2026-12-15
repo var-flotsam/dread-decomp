@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100aedb24,288,drafts/game/CGameBlackboard/CGameBlackboard_IdFloatsEqual_laedb24.cpp,operations,70.8,21,lean-ready-20261214,inner key search comes out pointer-strength-reduced instead of index with neg count; id-compare branch polarit

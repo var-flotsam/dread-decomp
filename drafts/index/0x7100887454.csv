@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100887454,1788,drafts/game/CMorphBallLauncherComponent/fn_7100887454.cpp,calls,1.6,432,lean-w4-20261205,calls 47 vs 51 (two separate id-table guard sites merged); frame 0xa0 vs 0x90 with extra x25

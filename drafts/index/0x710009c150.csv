@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710009c150,616,drafts/base/reflection/CPointerType/fn_710009c150.cpp,operations,51.3,74,lean-sib2,loop preheader: original loads out->count and capacity separately around the trip-count lsl; ours pairs them (

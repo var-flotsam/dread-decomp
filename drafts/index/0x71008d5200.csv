@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008d5200,1100,drafts/game/UnkTU1376/fn_71008d5200.cpp,operations,31.6,186,lean-w4-20261205,stack slot layout: original keeps the first empty id in its own slot (3 slots; frame 0x70); ours merges slots

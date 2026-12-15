@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006b0800,384,drafts/game/CShakernautAIComponent/CShakernautAIComponent_ProbeSegment_l6b0800.cpp,operations,61.5,37,lean-nt400-b,stack layout of segment/temp vectors and load order of query origin (early ldr) differ

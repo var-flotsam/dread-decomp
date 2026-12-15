@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004dd3d8,596,drafts/game/behaviortree/CDaivoBackToPositionAction/CDaivoBackToPositionAction_Start_l4dd3d8.cpp,operations,24.8,103,lean-h,goal copied as one struct (ldr x/stur x) instead of per-component csel loads; original keeps a pointer to para

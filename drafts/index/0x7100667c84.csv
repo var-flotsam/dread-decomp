@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100667c84,92,drafts/game/CCharClassRodomithonXAIComponent/fn_7100667c84.cpp,operations,26.1,15,twin-reharvest,twin fn_71011d1cf0 at 16-byte elements: original keeps a 36-bit mask on the scaled index; ours folds it into the address add

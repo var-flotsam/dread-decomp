@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002a2160,420,drafts/game/UnkTU365/UnkTU365_FindOrAddPoint_l2a2160.cpp,operations,93.3,7,lean-z,search loop: pointer/byte-counter roles swapped (add vs subs); append uses w8 uxtw vs x8 lsl

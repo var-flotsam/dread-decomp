@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710042d044,2120,drafts/game/CChozoCommanderHypersparkAttack/fn_710042d044.cpp,operations,83.0,90,sib-cloud-a,control flow 48 vs 49 branches; sign/fabs compare not fused into fccmp (draft has later ungraded fixes: local

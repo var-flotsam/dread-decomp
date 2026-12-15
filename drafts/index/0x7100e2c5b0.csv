@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e2c5b0,3564,drafts/game/UnkTU2562/fn_7100e2c5b0.cpp,calls,0.1,89,pilot14s,partial draft only; 3.5KB function; no reference; layouts unknown; tail movement/sound logic not written

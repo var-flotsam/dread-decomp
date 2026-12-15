@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710122f5f8,312,drafts/game/UnkTU2772/fn_710122f5f8.cpp,operations,12.5,68,lean-b3,sample-mode branch layout (mode 2 first; buffer and size zeroed in the else) not reproduced; the return of Acq; any-kind test (RULES 11; 2026-12-03): fail; on an input where the original faults; its calls or stores part from the original's before that fault; not to be promoted unchanged

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002ae2f0,464,drafts/game/navmesh/SNavMeshPath/fn_71002ae2f0.cpp,operations,47.4,61,lean-r2kg,push-back loop: original hoists records base (self+4) and indexes dest by count with umaddl; ours folds +4 int

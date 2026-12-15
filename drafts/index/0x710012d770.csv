@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710012d770,484,drafts/game/malloc/malloc_BoxVsOrientedBox_l12d770.cpp,operations,80.2,24,lean-f,local box from size: fmul/stp schedule differs; stack slots of step/flat/world results swapped

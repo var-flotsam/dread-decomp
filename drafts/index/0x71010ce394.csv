@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010ce394,596,drafts/game/CEnemyMovement/fn_71010ce394.cpp,operations,8.1,127,lean-r2kf,139 vs 149 insns: original keeps a separate entered flag and next copy (x20/x22; two more saved regs) in each

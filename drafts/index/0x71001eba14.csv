@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001eba14,288,drafts/game/UnkTU270/fn_71001eba14.cpp,control flow,4.2,64,lean-b1,guard order: original loads the disabled flag before the range checks; with a separate return for an empty slo

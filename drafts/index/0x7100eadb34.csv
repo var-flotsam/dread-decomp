@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100eadb34,448,drafts/game/UnkTU2566/fn_7100eadb34.cpp,operations,64.3,39,lean-o1,record copy from +0x40: original addresses dst as rec+0x40 but src from rec base; nested tail rebases both; fl

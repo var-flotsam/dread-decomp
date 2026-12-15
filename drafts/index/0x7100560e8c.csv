@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100560e8c,988,drafts/game/UnkTU811/fn_7100560e8c.cpp,control flow,13.8,204,lean-r2kh,finds test byte size not count; original keeps dead cost/estimate copy stores (64 bytes longer); declared else

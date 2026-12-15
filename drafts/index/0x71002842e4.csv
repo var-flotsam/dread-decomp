@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002842e4,1216,drafts/game/UnkTU356/UnkTU356_OpenLinks_l2842e4.cpp,operations,88.5,35,lean-t,control flow and opcodes match 100%; cell-links loop uses other registers (x22/x24 swap) and the latch branch

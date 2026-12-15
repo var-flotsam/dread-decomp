@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009549c0,1620,drafts/game/UnkTU1434/fn_71009549c0.cpp,control flow,17.3,332,lean-r2ki,entry checks merged (flag and movement null tests fold into one branch); state-chain jump layout (jumps 12 vs

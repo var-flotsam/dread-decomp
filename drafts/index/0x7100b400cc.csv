@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b400cc,872,drafts/game/UnkTU1689/UnkTU1689_Show_lb400cc.cpp,conditions,23.4,165,lean-u,visibility arg: original tests the read flag as an int (ldurb; cmp #0; cset) before state!=2 and ANDs; ours dr

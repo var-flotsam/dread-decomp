@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100184e20,1360,drafts/game/UnkTU210/UnkTU210_BuildQuads_l184e20.cpp,registers or order,97.6,8,lean-d,loop IV fixed (countdown exit beside i); 8 insns order in width/height; symbolic proof fails (v0 at sinf)

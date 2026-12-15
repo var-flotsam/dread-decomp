@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100188c98,1296,drafts/game/UnkTU210/UnkTU210_Billboards_l188c98.cpp,registers or order,78.1,71,lean-k,hoisted UV-term and size-factor block scheduled in another order; size_x/size_y swapped s-registers

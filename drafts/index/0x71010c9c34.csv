@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010c9c34,596,drafts/game/CEnemyMovement/fn_71010c9c34.cpp,operations,96.0,6,lean-z,loop counter i++ > 8 gets LFTR (add/cmp #10/b.eq) instead of cmp #8/add/b.hi

@@ -1,11 +1,14 @@
 """tools/drafts.py: the text side (includes for a new folder, the tier-2 note, the index). No compiler and no
 game data."""
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
 
 from tools.tests import _path  # noqa: F401
 import drafts
+from dread import drafts_index
 
 SRC = """// Unit 7: sets the thing up. Names and layouts are placeholders.
 #include "types.h"
@@ -304,43 +307,152 @@ class FileVerdicts(unittest.TestCase):
         self.assertIn(f"tools/equiv_test.py says {drafts.STALE}", out.getvalue())
 
 
+def index_row(address, file="drafts/a.cpp", difference="match", note="", size="12"):
+    return {"address": address, "size": size, "file": file, "difference": difference, "similarity": "100.0",
+            "differing_instructions": "0", "from": "t", "note": note}
+
+
 class Index(unittest.TestCase):
-    def test_rows_are_written_by_address_with_the_table_s_columns(self):
-        rows = [{"address": "0x7100000200", "size": "8", "file": "drafts/b.cpp", "difference": "operations",
-                 "similarity": "50.0", "differing_instructions": "1", "from": "t", "note": ""},
-                {"address": "0x7100000100", "size": "12", "file": "drafts/a.cpp", "difference": "match",
-                 "similarity": "100.0", "differing_instructions": "0", "from": "t", "note": "held: x"}]
-        with tempfile.TemporaryDirectory() as tmp:
-            old, drafts.INDEX = drafts.INDEX, Path(tmp) / "INDEX.csv"
-            try:
-                drafts.write_index(rows)
-                text = drafts.INDEX.read_bytes().decode("utf-8")
-                back = drafts.read_index()
-            finally:
-                drafts.INDEX = old
-        self.assertEqual(text.split("\n")[0], ",".join(drafts.FIELDS))
-        self.assertNotIn("\r", text)
+    """The drafts' rows, one file each under drafts/index/ (tools/dread/drafts_index.py)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name) / "index"
+        old = drafts.INDEX
+        drafts.INDEX = self.dir
+        self.addCleanup(setattr, drafts, "INDEX", old)
+
+    def test_rows_are_written_one_file_each_with_the_table_s_columns(self):
+        rows = [index_row("0x7100000200", "drafts/b.cpp", "operations"), index_row("0x7100000100", note="held: x")]
+        drafts.write_index(rows)
+        self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ["0x7100000100.csv", "0x7100000200.csv"])
+        text = (self.dir / "0x7100000100.csv").read_bytes().decode("utf-8")
+        self.assertEqual(text, ",".join(drafts.FIELDS) + "\n0x7100000100,12,drafts/a.cpp,match,100.0,0,t,held: x\n")
+        back = drafts.read_index()
         self.assertEqual([r["address"] for r in back], ["0x7100000100", "0x7100000200"])
         self.assertEqual(back[0]["note"], "held: x")
 
-    def test_a_row_with_an_unquoted_comma_is_refused_naming_its_line(self):
+    def test_only_changed_rows_are_written_and_removed_rows_go(self):
+        drafts.write_index([index_row("0x7100000100"), index_row("0x7100000200"), index_row("0x7100000300")])
+        stamp = (self.dir / "0x7100000100.csv").stat().st_mtime_ns
+        changed = drafts_index.write([index_row("0x7100000100"), index_row("0x7100000200", note="new")], self.dir)
+        self.assertEqual(changed, 2)                        # one rewritten, one removed
+        self.assertEqual((self.dir / "0x7100000100.csv").stat().st_mtime_ns, stamp)
+        self.assertFalse((self.dir / "0x7100000300.csv").exists())
+        self.assertEqual([r["note"] for r in drafts.read_index()], ["", "new"])
+        self.assertEqual([p.name for p in self.dir.iterdir() if p.suffix == ".tmp"], [])
+
+    def test_two_rows_of_one_address_are_refused_before_anything_is_written(self):
+        with self.assertRaises(SystemExit) as e:
+            drafts.write_index([index_row("0x7100000100"), index_row("0x7100000100", "drafts/b.cpp")])
+        self.assertIn("two rows of 0x7100000100", str(e.exception))
+        self.assertFalse(self.dir.exists())
+
+    def test_a_malformed_row_file_is_refused_naming_it(self):
         head = ",".join(drafts.FIELDS)
-        good = "0x7100000100,12,drafts/a.cpp,match,100.0,0,t,held"
+        self.dir.mkdir()
+        cases = (("0x7100000200,8,drafts/b.cpp,operations,50.0,1,t,one, two", "9 fields where the header has 8"),
+                 ("0x7100000200,8,drafts/b.cpp", "3 fields where the header has 8"),
+                 ("0x7100000300,8,drafts/b.cpp,operations,50.0,1,t,x", "whose file is drafts/index/0x7100000300.csv"),
+                 ("0x7100000200,8,drafts/b.cpp,operations,50.0,1,t,x\n0x7100000200,8,c,d,1,1,t,y", "2 rows"))
+        for body, why in cases:
+            with self.subTest(why=why):
+                (self.dir / "0x7100000200.csv").write_text(f"{head}\n{body}\n", encoding="utf-8")
+                with self.assertRaises(SystemExit) as e:
+                    drafts.read_index()
+                self.assertIn("drafts/index/0x7100000200.csv", str(e.exception))
+                self.assertIn(why, str(e.exception))
+        (self.dir / "0x7100000200.csv").write_text(f'{head}\n0x7100000200,8,drafts/b.cpp,operations,50.0,1,t,"one, two"\n',
+                                                   encoding="utf-8")
+        self.assertEqual(drafts.read_index()[0]["note"], "one, two")   # quoted: fine
+        (self.dir / "0x7100000200.csv").write_text("address,size\n0x7100000200,8\n", encoding="utf-8")
+        with self.assertRaises(SystemExit) as e:
+            drafts.read_index()
+        self.assertIn("its header is address,size", str(e.exception))
+
+    def test_no_folder_is_no_rows(self):
+        self.assertEqual(drafts.read_index(), [])
+
+    def test_the_view_is_the_old_table(self):
+        rows = [index_row("0x7100000200", "drafts/b.cpp", "operations", note="a, b"), index_row("0x7100000100")]
+        text = drafts_index.table_text(rows)
+        self.assertEqual(text.splitlines()[1:], ["0x7100000100,12,drafts/a.cpp,match,100.0,0,t,",
+                                                 '0x7100000200,12,drafts/b.cpp,operations,100.0,0,t,"a, b"'])
+        self.assertEqual(drafts_index.parse_table(text, "view"), sorted(rows, key=lambda r: r["address"]))
+
+    def test_the_committed_rows_read_and_name_their_files(self):
+        rows = drafts_index.read()
+        self.assertGreater(len(rows), 0)
+        self.assertEqual(len({r["address"] for r in rows}), len(rows))
+        self.assertFalse((drafts_index.ROOT / drafts_index.LEGACY).exists())   # the one table is gone
+
+
+class LegacyImport(unittest.TestCase):
+    """A table of the old one-file form carried into the row files (the split, and a branch cut before it)."""
+
+    def test_without_a_base_every_row_is_written(self):
+        mine = [index_row("0x7100000100"), index_row("0x7100000200")]
+        self.assertEqual(drafts_index.legacy_changes(mine, None), (mine, []))
+
+    def test_with_a_base_only_what_the_branch_changed(self):
+        base = [index_row("0x7100000100"), index_row("0x7100000200"), index_row("0x7100000300")]
+        mine = [index_row("0x7100000100"), index_row("0x7100000200", note="graded again"),
+                index_row("0x7100000400", "drafts/d.cpp")]
+        put, removed = drafts_index.legacy_changes(mine, base)
+        self.assertEqual([r["address"] for r in put], ["0x7100000200", "0x7100000400"])
+        self.assertEqual(removed, ["0x7100000300"])
+
+    def test_the_command_applies_them_to_the_row_files(self):
         with tempfile.TemporaryDirectory() as tmp:
-            old, drafts.INDEX = drafts.INDEX, Path(tmp) / "INDEX.csv"
+            old = drafts.INDEX
+            drafts.INDEX = Path(tmp) / "index"
             try:
-                for bad, n in (("0x7100000200,8,drafts/b.cpp,operations,50.0,1,t,one, two", 9),
-                               ("0x7100000200,8,drafts/b.cpp", 3)):
-                    drafts.INDEX.write_text(f"{head}\n{good}\n{bad}\n", encoding="utf-8")
-                    with self.assertRaises(SystemExit) as e:
-                        drafts.read_index()
-                    self.assertIn("line 3:", str(e.exception))
-                    self.assertIn(f"{n} fields where the header has 8", str(e.exception))
-                drafts.INDEX.write_text(f'{head}\n{good}\n0x7100000200,8,drafts/b.cpp,operations,50.0,1,t,"one, two"\n',
-                                        encoding="utf-8")
-                self.assertEqual(drafts.read_index()[1]["note"], "one, two")   # quoted: fine
+                # main moved since the branch was cut: it changed 0x...100 and added 0x...500
+                drafts_index.write([index_row("0x7100000100", note="main's"), index_row("0x7100000200"),
+                                    index_row("0x7100000300"), index_row("0x7100000500")], drafts.INDEX)
+                legacy = Path(tmp) / "INDEX.csv"
+                legacy.write_text(drafts_index.table_text([index_row("0x7100000100"),
+                                                          index_row("0x7100000200", note="mine"),
+                                                          index_row("0x7100000400")]), encoding="utf-8")
+                base = drafts_index.table_text([index_row("0x7100000100"), index_row("0x7100000200"),
+                                                index_row("0x7100000300")])
+                args = type("A", (), {"import_": legacy, "base": "BASE", "out": None})()
+                ran = []
+
+                def show(cmd, **kw):
+                    ran.append(cmd)
+                    return type("R", (), {"returncode": 0, "stdout": base, "stderr": ""})()
+                real = drafts.subprocess.run
+                drafts.subprocess.run = show
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()) as out:
+                        self.assertEqual(drafts.cmd_index(args), 0)
+                finally:
+                    drafts.subprocess.run = real
+                got = {r["address"]: r["note"] for r in drafts.read_index()}
             finally:
                 drafts.INDEX = old
+        self.assertEqual(ran, [["git", "show", "BASE:drafts/INDEX.csv"]])
+        self.assertEqual(got, {"0x7100000100": "main's", "0x7100000200": "mine", "0x7100000400": "",
+                               "0x7100000500": ""})   # 0x...300 the branch removed; main's own changes kept
+        self.assertIn("2 rows of", out.getvalue())
+        self.assertIn("1 removed", out.getvalue())
+
+    def test_the_view_command_writes_the_table(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old = drafts.INDEX
+            drafts.INDEX = Path(tmp) / "index"
+            try:
+                drafts_index.write([index_row("0x7100000200"), index_row("0x7100000100")], drafts.INDEX)
+                out_path = Path(tmp) / "view.csv"
+                args = type("A", (), {"import_": None, "base": None, "out": out_path})()
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(drafts.cmd_index(args), 0)
+                text = out_path.read_text(encoding="utf-8")
+            finally:
+                drafts.INDEX = old
+        self.assertEqual([ln.split(",")[0] for ln in text.splitlines()], ["address", "0x7100000100", "0x7100000200"])
 
     def test_the_kinds_are_the_table_s_words(self):
         self.assertEqual(drafts.KINDS["registers"], "registers or order")
@@ -448,7 +560,7 @@ u32 CLookup::Find(UnkA* self,
 
     def test_a_file_without_a_row_and_a_target_outside_src(self):
         _, problems, _, _ = self.run_absorb(["drafts/game/UnkTU180/missing.cpp"], {}, True)
-        self.assertIn("no row of drafts/INDEX.csv", problems[0])
+        self.assertIn("no row in drafts/index/", problems[0])
         done, problems, rows, _ = self.run_absorb(["drafts/game/UnkTU180/fn_710015dc04.cpp"], {}, True,
                                                   into="drafts/game/UnkTU180/fn_710015dc04.cpp")
         self.assertEqual(done, [])

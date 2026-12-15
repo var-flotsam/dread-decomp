@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710002ffb4,372,drafts/game/UnkTU39/fn_710002ffb4.cpp,registers or order,84.9,14,pilot50,list unlink loop and tail layout differ (operations)

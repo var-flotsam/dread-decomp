@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101196284,1096,drafts/game/UnkTU2730/UnkTU2730_Construct_l196284.cpp,operations,56.6,117,lean-w5-20261205,opcodes 96% same order; 2 insns short; register choice differs (w22/w24 vs w20/w23); struct layout guessed; ca

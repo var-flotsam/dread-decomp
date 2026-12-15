@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006f86c4,640,drafts/game/UnkTU1115/UnkTU1115_LinkNeighbors_l6f86c4.cpp,operations,6.2,142,lean-nt1k-b,8 fewer insns; original keeps the pair list in x20 with smaller frame; pool reload paths differ; shape 92.9%

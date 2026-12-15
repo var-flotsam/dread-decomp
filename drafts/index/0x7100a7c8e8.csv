@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a7c8e8,1064,drafts/game/CElectricGeneratorComponent/fn_7100a7c8e8.cpp,conditions,97.4,7,lean-w3-20261205,mode switch: original tests mode==1 first (cmp/b.eq/cbnz); ours emits cbz first and swaps x/y store order

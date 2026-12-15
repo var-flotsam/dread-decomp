@@ -29,6 +29,24 @@ python tools/trymatch.py --version 2.1.0 drafts/game/CAttackComponent/fn_7101136
 (`proved`; since 2026-12-01 a pass of the emulator test alone, `tested`, is tier 3 and keeps it here), and
 its declarations fit the tree; otherwise the draft stays and its row's note says why.
 
+## The rows
+
+Each draft has a row, a file of its own: `index/<address>.csv`, the header line and the row (address, size, file,
+what separates it from the original, similarity, the number of differing instructions, the run it came from, a
+note). `tools/drafts.py` writes them; nothing else should. Until 2026-12-15 the rows were one table,
+`INDEX.csv`, which every pull request that filed or retired a draft changed, so GitHub reported two of them as
+conflicting although they changed different rows (friction audit B59). Now two pull requests conflict only where
+both change one draft's row.
+
+```sh
+python tools/drafts.py index                    # the rows as one table, in build/drafts/INDEX.csv (never tracked)
+python tools/drafts.py index --import OLD.csv --base REF   # a branch cut before the split: carry its rows across
+```
+
+A branch cut before the split that still changes `INDEX.csv` resolves its merge of `main` by taking `main`'s
+deletion of `INDEX.csv`, after `python tools/drafts.py index --import drafts/INDEX.csv --base <merge base>` has
+written its own changes into `index/` (only the rows it added, changed or removed against the merge base).
+
 ## When a draft stops building
 
 A header move or rename in `src/` and `include/` that does not reach `drafts/` breaks drafts silently (#615,
@@ -46,9 +64,8 @@ A header move or rename in `src/` and `include/` that does not reach `drafts/` b
 
 ## What is here (graded 2026-11-11)
 
-`INDEX.csv` has one row per draft: address, size, file, what separates it from the original, similarity,
-the number of differing instructions, and the run it came from. It is a record of the day a row was graded,
-not a generated file: `tools/drafts.py grade` says what is true now.
+Each row (`index/`) is a record of the day it was graded, not a generated file: `tools/drafts.py grade` says
+what is true now.
 
 | What separates the draft from the original | Drafts | Bytes |
 |---|---|---|
@@ -57,16 +74,16 @@ not a generated file: `tools/drafts.py grade` says what is true now.
 | Control flow | 27 | 27.4 KB |
 | Compare or branch form only | 17 | 6.9 KB |
 | Number of calls | 4 | 7.8 KB |
-| Nothing: it matches, but is held back (see its note in `INDEX.csv`) | 2 | 0.9 KB |
+| Nothing: it matches, but is held back (see its row's note) | 2 | 0.9 KB |
 | Total | 197 | 99.5 KB |
 
-A pilot batch on 2026-11-12 added 42 more (`from` = `pilot50` in `INDEX.csv`; not in the table above): 10 registers
+A pilot batch on 2026-11-12 added 42 more (`from` = `pilot50` in their rows; not in the table above): 10 registers
 or order only, 20 other instructions, 7 control flow, 5 number of calls; 6 of the 42 at 90% or better.
 
 154 of the 197 are at 90% similarity or better. Two more drafts matched cleanly and went to `src/`
 (`fn_7100ad3404`, `fn_7100df81fc`). The two held back then (`fn_7100df31b8`, `fn_7100eeaed0`) went to `src/` on 2026-11-12, once the
 declarations they disagreed with were settled; so did four of the five matches the 40-function test
-left here. One match is still held: `fn_71008c3dcc` (see its note in `INDEX.csv`).
+left here. One match is still held: `fn_71008c3dcc` (see its row's note).
 
 The first row is what the "verified equivalent" tier and a permuter are for. A registers-only difference is
 a strong sign of equivalence but not proof of it: an inconsistent register swap changes behaviour, so

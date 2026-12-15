@@ -139,12 +139,47 @@ class Triggers(unittest.TestCase):
         # the Linux step only: the Windows job runs on a push, the nightly run and a manual run (friction audit A74)
         self.assertEqual(src.count(run), 1)
 
+    def test_the_compile_steps_follow_their_paths_and_run_when_the_decision_failed(self):
+        steps = step_conditions(text("build.yml"))
+        run = "needs.docs-only.result != 'success' || needs.docs-only.outputs.compile == 'true'"
+        for name in ("No unset reads (tools/fakematch.py --unset --strict)",
+                     "Compiler cache for the port sweep (ccache)", "Port sweep, x86-64 Linux (tools/port_sweep.py)"):
+            with self.subTest(step=name):
+                self.assertEqual(steps[name], run)
+        self.assertEqual(steps["Compile steps not run (no compile input changed)"],
+                         "needs.docs-only.result == 'success' && needs.docs-only.outputs.compile != 'true'")
+        self.assertIn(f"({run})", steps["Compiler cache statistics"])
+        lines = text("build.yml").splitlines()
+        at = next(i for i, ln in enumerate(lines) if ln.strip() == "- name: Matching build (tools/check.py --compile-only)")
+        matching = " ".join(ln.strip() for ln in block(lines, at)[:4])
+        self.assertIn(f"({run}) &&", matching)
+        self.assertIn("vars.SELF_HOSTED_CHECK != 'true'", matching)
+
+    def test_compile_paths_cover_what_the_compile_steps_load_and_compile(self):
+        from tools.tests.test_decomp_paths import closure, decomp_paths
+        pattern = re.compile(decomp_paths(text("build.yml"), "COMPILE_PATHS"))
+        tools = ROOT / "tools"
+        starts = [tools / n for n in ("check.py", "port_sweep.py", "fakematch.py", "fetch_toolchains.py",
+                                      "fetch_sources.py", "buildcfg.py")]
+        loaded = {p.relative_to(ROOT).as_posix() for p in closure(*starts, at_load=True)}
+        inputs = loaded | {"src/game/a.cpp", "include/game/a.h", "lib/lua/x.c", "lib/nnsdk", "port/CMakeLists.txt",
+                           "data/toolchains.json", "data/sources.json", ".gitmodules", ".github/workflows/build.yml"}
+        missing = sorted(p for p in inputs if not pattern.search(p))
+        self.assertEqual(missing, [], "add these to COMPILE_PATHS in .github/workflows/build.yml: a pull request that "
+                                      "changes them would compile nothing")
+        for p in ("docs/a.md", "data/functions/main_00.csv", "data/names.csv", "tools/train.py", "tools/drafts.py",
+                  "drafts/game/a.cpp", "drafts/index/0x7100000100.csv", ".claude/skills/x.md"):
+            with self.subTest(path=p):
+                self.assertIsNone(pattern.search(p))
+
     def test_the_required_compile_job_does_not_follow_the_tool_tests(self):
         # the required compile job still reports: the Linux tool tests are a step, never the job's own condition
         lines = text("build.yml").splitlines()
         at = next(i for i, ln in enumerate(lines) if ln.strip() == "compile:")
         cond = next(ln for ln in lines[at:] if ln.strip().startswith("if:"))
         self.assertNotIn("tools", " ".join(lines[lines.index(cond, at):lines.index(cond, at) + 3]))
+        # nor the compile steps': a pull request that compiles nothing still gets a compile result (package 9)
+        self.assertNotIn("outputs.compile", " ".join(lines[lines.index(cond, at):lines.index(cond, at) + 3]))
 
     def test_a_newer_compile_cancels_the_running_one(self):
         self.assertEqual(cancel_in_progress(text("build.yml")), "true")
@@ -176,7 +211,8 @@ def step_conditions(src: str) -> dict[str, str]:
 class MovedGates(unittest.TestCase):
     """2026-12-14, the CI cuts: the gates that never failed a pull request run on a push to main, the nightly run and
     a manual run only; the ones that protect the project stay on every pull request. (Which steps moved is not
-    asserted, only that the protecting ones stay: friction audit B51.)"""
+    asserted, only that the protecting ones stay: friction audit B51.) build.yml's two run on every pull request that
+    changes what they compile (COMPILE_PATHS, package 9: Triggers above)."""
 
     KEPT = {
         "policy.yml": ("Content policy (whole tree)", "Content policy (changed files)", "Content policy (every commit)",
@@ -233,6 +269,50 @@ class Nightly(unittest.TestCase):
         self.assertIn("github.event.workflow_run.conclusion == 'failure'", src)
         self.assertIn("issues: write", src)
         self.assertEqual(src.count('gh issue create --title "$title"'), 1)
+
+    def jobs(self) -> dict[str, str]:
+        """job id -> its `if:` (folded lines joined), read from nightly.yml."""
+        lines = text("nightly.yml").splitlines()
+        at = next(i for i, ln in enumerate(lines) if ln.rstrip() == "jobs:")
+        out = {}
+        for i, ln in enumerate(lines[at + 1:], at + 1):
+            m = re.fullmatch(r"  ([A-Za-z0-9_-]+):\s*", ln)
+            if not m:
+                continue
+            body = block(lines, i)
+            cond = next((j for j, b in enumerate(body) if b.strip().startswith("if:")), None)
+            if cond is None:
+                out[m.group(1)] = ""
+                continue
+            first = body[cond].strip()[len("if:"):].strip()
+            rest = [b.strip() for b in block(body, cond)] if first == ">-" else []
+            out[m.group(1)] = " ".join([first] if first != ">-" else rest)
+        return out
+
+    def test_every_trigger_starts_a_job(self):
+        # (until package 9 the schedule and the manual trigger started none: friction audit, "empty triggers")
+        on = "\n".join(top_level(text("nightly.yml"), "on"))
+        events = re.findall(r"^  ([a-z_]+):", on, re.M)
+        self.assertEqual(sorted(events), ["schedule", "workflow_dispatch", "workflow_run"])
+        conds = " ".join(self.jobs().values())
+        for event in events:
+            with self.subTest(event=event):
+                self.assertIn(f"github.event_name == '{event}'", conds)
+
+    def test_the_regrade_job_reports_the_drafts_that_would_land(self):
+        jobs = self.jobs()
+        self.assertIn("regrade", jobs)
+        self.assertIn("vars.SELF_HOSTED_CHECK == 'true'", jobs["regrade"])
+        self.assertNotIn("pull_request", jobs["regrade"])
+        lines = text("nightly.yml").splitlines()
+        at = next(i for i, ln in enumerate(lines) if ln.rstrip() == "  regrade:")
+        body = "\n".join(block(lines, at))
+        self.assertIn("runs-on: [self-hosted, heavy]", body)
+        script = step_run(text("nightly.yml"), "- name: Drafts that would land now (tools/drafts_regrade.py --all)")
+        self.assertIn("tools/drafts_regrade.py --version 2.1.0 --all", script)
+        self.assertIn("--summary $env:GITHUB_STEP_SUMMARY", script)
+        for never in ("--write", "git push", "git commit", "promote"):
+            self.assertNotIn(never, script)
 
 
 class PushFilter(unittest.TestCase):
@@ -441,10 +521,14 @@ class PushFilter(unittest.TestCase):
                 return git("rev-parse", "HEAD")
 
             tool_paths = decomp_paths(text("build.yml"), "TOOL_TEST_PATHS")
+            compile_paths = decomp_paths(text("build.yml"), "COMPILE_PATHS")
 
             def step(base: str, head: str, **env) -> tuple[int, dict]:
                 return self.run_step(script, repo, check=False, BASE=base, HEAD=head, TOOL_TEST_PATHS=tool_paths,
-                                     **env)
+                                     **{"COMPILE_PATHS": compile_paths, **env})
+
+            def compiles(base: str, head: str) -> str | None:
+                return step(base, head)[1].get("compile")
 
             def docs_only(base: str, head: str, **env) -> tuple[int, str | None]:
                 rc, got = step(base, head, **env)
@@ -483,6 +567,18 @@ class PushFilter(unittest.TestCase):
                 with self.subTest(path=path):
                     before = git("rev-parse", "HEAD")
                     self.assertEqual(tools(before, commit({path: path + "\n"})), "true")
+            # the compile steps (package 9): a source compiles, a matching pull request's data and a tool the
+            # compile steps do not load do not; nothing listed compiles anyway
+            self.assertEqual(compiles(nested, source), "true")
+            self.assertEqual(compiles(first, docs), "false")
+            self.assertEqual(compiles(source, source), "true")
+            for path, want in (("tools/train.py", "false"), ("data/functions/main_01.csv", "false"),
+                               ("drafts/index/0x7100000100.csv", "false"), ("tools/buildcfg.py", "true"),
+                               ("tools/dread/new.py", "true"), ("port/x.h", "true"), ("data/toolchains.json", "true"),
+                               (".github/workflows/build.yml", "true")):
+                with self.subTest(path=path):
+                    before = git("rev-parse", "HEAD")
+                    self.assertEqual(compiles(before, commit({path: path + "\n"})), want)
             # a submodule bump `ignore = all` hides from git diff
             git("config", "-f", ".gitmodules", "submodule.lib/sub.path", "lib/sub")
             git("config", "-f", ".gitmodules", "submodule.lib/sub.url", "./sub")

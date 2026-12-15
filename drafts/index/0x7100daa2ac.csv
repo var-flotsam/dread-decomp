@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100daa2ac,592,drafts/game/CAIManager/CTunableAIManager/fn_7100daa2ac.cpp,operations,99.3,1,lean-r2k,only the static list object address differs: original at guard+0x50 (g_unk_71727bc610); ours guard+8; unit dat

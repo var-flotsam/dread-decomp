@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710018f654,1180,drafts/game/UnkTU210/UnkTU210_Billboards_l18f654.cpp,registers or order,77.6,66,lean-band4k-20261214,uv corner math scheduling and scale load register order
