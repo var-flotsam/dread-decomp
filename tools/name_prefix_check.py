@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# FROZEN (owner, 2026-12-15, friction audit B55): this is the class-prefix gate of tools/name_batch.py, which does
+# not run (owner, 2026-12-04). No further hardening until API runs resume. Keep it importable; do not extend it.
 """Is a function named `Class_Method` shown to be a method of `Class`?
 
 The audits of the inferred names (PR #708 and the one after it) found one failure above all others: a class
