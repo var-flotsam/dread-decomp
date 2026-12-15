@@ -1,6 +1,6 @@
 // CAutsniperShootAttack unit (tools/tu_map.py unit 576): turns the aim toward the target. Picks the target
 // (the AI's check or the actor's position), measures the signed angle between the owner's up axis and the
-// direction to it, steps the current aim angle (+0xac) toward it and writes it into the animation values.
+// direction to it, steps the current aim angle (+0xac) toward it and writes both into the animation values.
 // Names and layouts are placeholders.
 #include <math.h>
 
@@ -53,8 +53,7 @@ static inline bool IsNear_l3d5f44(f32 value, f32 center, f32 eps) {
     return value >= center - eps && value <= center + eps;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71003d5f44(UnkAutsniperAim_l3d5f44* self, bool track, f32 dt) {
+void fn_71003d5f44(UnkAutsniperAim_l3d5f44* self, f32 dt, bool track) {
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 ux = m.m[1];
     f32 uy = m.m[5];
