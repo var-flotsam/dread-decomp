@@ -763,6 +763,40 @@ def int_compare(w: int, x) -> tuple[int, int, int] | None:
     return first, ((-y) & mask) if cmn else y & mask, size
 
 
+def load_target(w: int) -> tuple[int, int] | None:
+    """(register key, bytes) of a load of one register from one address: `ldr`, `ldrb`, `ldrh`, `ldrsb`, `ldrsh`,
+    `ldrsw` and `ldur`.. into a general register (key n, 0 to 30) and `ldr`/`ldur` of an s or d register (key
+    100 + n), in their unsigned-offset, unscaled, pre- and post-index and register-offset forms; None for any other
+    word (a store, a pair, a prefetch, an exclusive or acquire load, a load into the zero register, a q register).
+    Machine.load_regs: the address a compared register's value was loaded from (Machine.note_sides)."""
+    got = _one_register(w)
+    return got[:2] if got is not None and got[2] else None
+
+
+def store_source(w: int) -> tuple[int, int] | None:
+    """(register key, bytes) of a store of one register to one address (`str`, `strb`, `strh`, `stur`.., of a general
+    register or an s or d register), the forms load_target() reads; None for any other word. Machine.carry_load: a
+    loaded value spilled to the stack and loaded back keeps the address it was first loaded from."""
+    got = _one_register(w)
+    return got[:2] if got is not None and not got[2] else None
+
+
+def _one_register(w: int) -> tuple[int, int, bool] | None:
+    """(register key, bytes, a load) of the one-register loads and stores of load_target() and store_source()."""
+    if (w & 0x3B000000) == 0x39000000:          # unsigned offset
+        pass
+    elif (w & 0x3B200000) == 0x38000000 or (w & 0x3B200C00) == 0x38200800:   # unscaled, pre/post, register
+        pass
+    else:
+        return None
+    size, opc, rt = 1 << (w >> 30), (w >> 22) & 3, w & 31
+    if (w >> 26) & 1:                           # an s or d register: opc 00 stores, 01 loads (1x: a q register)
+        return (100 + rt, size, opc == 1) if opc in (0, 1) and size in (4, 8) else None
+    if rt == 31 or (size == 8 and opc >= 2) or (size == 4 and opc == 3):
+        return None                             # (the zero register, a prefetch, unallocated)
+    return rt, size, opc != 0
+
+
 def fcmp_regs(w: int) -> tuple[int, int | None, int] | None:
     """(n, m, size) of an `fcmp`/`fcmpe` (m None: against #0.0) or an `fccmp`/`fccmpe` on s or d registers;
     None for any other instruction word."""
@@ -997,6 +1031,17 @@ class Machine:
         # (at most OCOMPARES_PER_PC of each instruction: a loop's counter would fill the list on its own)
         self.ocompares: list[tuple[int, int, int, int]] = []
         self._ocount: dict[int, int] = {}
+        # The input a compared side was loaded from, when tracked: (list, index, side) -> (input key, byte offset in its
+        # value, bytes; input_at), list "c" (compares), "o" (ocompares, the first side) or "f" (fcompares); a side whose
+        # register still holds what a one-register load (load_target) put there, directly or through a spill
+        # (Machine.note_sides, carry_load). What equiv_test's operand phase sets to make a null check or a flag test of
+        # a word read late in a run go the other way (load_variants).
+        self.side_loads: dict[tuple[str, int, int], tuple[tuple, int, int]] = {}
+        self.load_regs: dict[int, tuple] = {}   # register key -> (input key, byte offset, bytes, value loaded)
+        self.spills: dict[int, tuple] = {}      # address stored to -> what load_regs held for the register stored
+        self.out_bytes: dict[int, tuple] = {}   # byte -> ((call, argument, offset), word start, bytes): out words filled
+        self._step_load: tuple | None = None
+        self._step_store: tuple | None = None
         self.reloads: list[tuple[int, int, int]] = []
         self._reload_seen: set = set()
         self._first_read: dict[int, int] = {}  # word -> the call count when it was first read
@@ -1197,8 +1242,13 @@ class Machine:
                 first.setdefault(w, calls)
         o = a % PAGE
         if o + size <= PAGE:
-            return int.from_bytes(self.page(a // PAGE)[o:o + size], "little")
-        return int.from_bytes(bytes(self.page((a + i) // PAGE)[(a + i) % PAGE] for i in range(size)), "little")
+            v = int.from_bytes(self.page(a // PAGE)[o:o + size], "little")
+        else:
+            v = int.from_bytes(bytes(self.page((a + i) // PAGE)[(a + i) % PAGE] for i in range(size)), "little")
+        if self.track:
+            # (the step's one load, or False after a second: run() keeps it for the register load_target names)
+            self._step_load = (a, size, v) if getattr(self, "_step_load", None) is None else False
+        return v
 
     def peek(self, a: int, size: int) -> int:
         """Memory as load reads it, recording nothing: the oracle's repairs look at a finished run's
@@ -1212,6 +1262,16 @@ class Machine:
         a &= 0xFFFFFFFFFFFFFFFF
         if a < NULL_PAGE:
             raise Fault(a, "store", size)
+        if self.track and track:
+            # (a spill of a loaded register, run() keeps it for the register store_source names; any other store
+            # there ends the last)
+            spills = self.__dict__.setdefault("spills", {})
+            spills.pop(a, None)
+            outs = self.__dict__.setdefault("out_bytes", {})
+            if outs:
+                for x in range(a, a + size):
+                    outs.pop(x, None)
+            self._step_store = (a, size, v) if getattr(self, "_step_store", None) is None else False
         b = (v & ((1 << (8 * size)) - 1)).to_bytes(size, "little")
         prior = [self.page(x // PAGE)[x % PAGE] for x in range(a, a + size)]
         for i in range(size):
@@ -1356,6 +1416,61 @@ class Machine:
 
     def x(self, n: int) -> int:
         return self.reg(X0 + 8 * n, 8)
+
+    def input_at(self, a: int, n: int) -> tuple[tuple, int] | None:
+        """(the input key that sets the n bytes a load at `a` reads now, their byte offset in its 8-byte value), as
+        the run stands at the load: ("o", (call, argument, offset)) for an out-parameter word a modelled call filled
+        (out_bytes), ("m", word) for a word outside the stack the run first read at this call count before anything
+        wrote it (the input's word), ("w", (calls, word)) for another word outside the stack once a call was made
+        (what the last call leaves there); None for a local or a word the function wrote before any call."""
+        got = self.out_bytes.get(a)
+        if got is not None:
+            key, start, size = got
+            return (("o", key), a - start) if a + n <= start + size else None
+        w = a & ~7
+        if (a & 7) + n > 8 or STACK_LO <= w < STACK_TOP:
+            return None
+        if w in self.read_at and self._first_read.get(w) == self.calls:
+            return ("m", w), a & 7
+        return (("w", (self.calls, w)), a & 7) if self.calls else None
+
+    def carry_load(self, w: int) -> None:
+        """After a step that made one load or one store (tracked runs): a one-register load (load_target) records
+        in load_regs the input its register's value came from (input_at), or, when the address it read holds a
+        spill of a loaded register (spills), the input that register's value came from; a one-register store
+        (store_source) of a register whose load_regs entry it still holds records the spill."""
+        ld, st = self._step_load, self._step_store
+        if ld and not st and (lt := load_target(w)) is not None and lt[1] == ld[1]:
+            a, n, v = ld
+            first = self.spills.get(a)
+            mask = (1 << 8 * min(n, first[2])) - 1 if first else 0
+            if first and first[3] & mask == v & mask:
+                self.load_regs[lt[0]] = first
+            elif (src := self.input_at(a, n)) is not None:
+                self.load_regs[lt[0]] = (*src, n, v)
+            else:
+                self.load_regs.pop(lt[0], None)
+        elif st and not ld and (ss := store_source(w)) is not None and ss[1] == st[1]:
+            got = self.load_regs.get(ss[0])
+            if got is not None:
+                mask = (1 << 8 * min(got[2], st[1])) - 1
+                if st[2] & mask == got[3] & mask:
+                    self.spills[st[0]] = got
+
+    def note_sides(self, kind: str, index: int, regs: tuple, values: tuple, size: int) -> None:
+        """side_loads for the compare just recorded (kind, index): each side's register (a key of load_target, None
+        for an immediate) whose last one-register load is still what it holds, in the load's bytes, and whose compared
+        value is that load's value (a register loaded and then changed, or a side computed from it, is not)."""
+        for side, (k, v) in enumerate(zip(regs, values)):
+            got = self.load_regs.get(k) if k is not None else None
+            if got is None:
+                continue
+            key, off, n, loaded = got
+            n = min(n, size)   # (an 8-byte load compared as 4 bytes: its low half, at the same address)
+            mask = (1 << 8 * n) - 1
+            now = self.x(k) if k < 100 else self.reg(Q0 + QSTRIDE * (k - 100), 8)
+            if now & mask == loaded & mask and v & mask == loaded & mask:
+                self.side_loads[(kind, index, side)] = (key, off, n)
 
     def read(self, vn) -> int:
         sp, off, size = vn
@@ -1643,6 +1758,8 @@ class Machine:
                     w = min(8, size - j)  # (the low bytes of the word, at the object's end)
                     self.store(p + j, w, v)
                     self.out_at.update((p + j + i, p) for i in range(w))
+                    if self.track:   # (the input that sets it: Machine.input_at)
+                        self.out_bytes.update((p + j + i, ((n, k, j), p + j, w)) for i in range(w))
                     if self.count_track:
                         t = {(n, k, j): 0}
                         for i in range(w):
@@ -1951,6 +2068,7 @@ class Machine:
         self.before, self._loaded, self._all_loads, self.putback, self.stale = {}, None, set(), {}, set()
         self._ckpt, self._touched, self._loaded_before, self.unsure = {}, set(), set(), set()
         self._reload_seen, self._first_read = set(), {}
+        self.load_regs, self.spills, self.out_bytes = {}, {}, {}   # (side_loads stays: it names inputs)
         self.track = False  # (a later load, a repair's look at a word, must not move read_at: peek)
         self.__dict__.pop("exec", None)  # (track_counts' binding: the run is over)
 
@@ -2025,23 +2143,32 @@ class Machine:
                     return
                 self.visited.add(pc)
                 w = self.code_word(pc)
+                if self.track:
+                    self._step_load = self._step_store = None
                 if (w & 0x7FE0FC1F) == 0x6B00001F and self.track and len(self.compares) < MAX_COMPARES:
                     # cmp wN/xN, wM/xM (subs to the zero register, no shift): both values, as they are now
                     n, m = (w >> 5) & 31, (w >> 16) & 31
                     if n != 31 and m != 31:
                         size = 8 if w >> 31 else 4
                         self.compares.append((pc, self.reg(X0 + 8 * n, size), self.reg(X0 + 8 * m, size)))
+                        self.note_sides("c", len(self.compares) - 1, (n, m), self.compares[-1][1:], size)
                 elif (w >> 24) == 0x1E and self.track and len(self.fcompares) < MAX_COMPARES:
                     f = fcmp_regs(w)
                     if f is not None:  # fcmp, fccmp: both sides' bits, as they are now (#0.0: zero)
                         n, m, size = f
                         self.fcompares.append((pc, self.reg(Q0 + QSTRIDE * n, size),
                                                0 if m is None else self.reg(Q0 + QSTRIDE * m, size), size))
+                        self.note_sides("f", len(self.fcompares) - 1, (100 + n, None if m is None else 100 + m),
+                                        self.fcompares[-1][1:3], size)
                 elif self.track and len(self.ocompares) < MAX_OCOMPARES and maybe_int_compare(w) \
                         and self._ocount.get(pc, 0) < OCOMPARES_PER_PC \
                         and (c := int_compare(w, lambda k: self.reg(SP, 8) if k == 31 else self.x(k))) is not None:
                     self._ocount[pc] = self._ocount.get(pc, 0) + 1
                     self.ocompares.append((pc, *c))
+                    # (the first side's register: Rt of cbz, cbnz, tbz and tbnz, Rn of the others)
+                    self.note_sides("o", len(self.ocompares) - 1,
+                                    ((w & 31) if (w & 0x7C000000) == 0x34000000 else (w >> 5) & 31,),
+                                    c[:1], c[2])
                 elif (w & 0x3FFFFC00) == 0x08DFFC00 and self.track and len(self.acquire_loads) < MAX_RESULTS_KEPT:
                     # ldarb/ldarh/ldar (a load-acquire): the address it reads, a guard variable's check
                     # (tools/equiv_test.py, guard_addresses)
@@ -2050,6 +2177,8 @@ class Machine:
                     self.finish("trap")  # (an end both runs must reach after the same events)
                     return
                 kind, target = self.step(pc, w, BRANCH, CBRANCH, BRANCHIND, CALL, CALLIND, RETURN)
+                if self.track and (self._step_load or self._step_store):
+                    self.carry_load(w)
                 if kind == "jump" and target == pc and w == 0x14000000:
                     # b . (a container's overflow check spins forever: 71001e7ec4): an end too, the
                     # lift's `L: goto L;` compiles to the same. (The target as resolved: a lift's
