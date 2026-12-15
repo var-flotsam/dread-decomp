@@ -388,7 +388,7 @@ address,size,name,name_source,subsystem,status
 0x7100e13900,20,base::reflection::ValueOps<ELoadingScreen>::CopyAssign,reflection,engine/reflection,O
 0x7100e13914,20,base::reflection::ValueOps<ELoadingScreen>::MoveAssign,reflection,engine/reflection,O
 0x7100e13928,404,fn_7100e13928,unknown,engine/reflection?,M
-0x7100e13abc,328,fn_7100e13abc,unknown,engine/reflection?,U
+0x7100e13abc,328,fn_7100e13abc,unknown,engine/reflection?,O
 0x7100e13c10,760,fn_7100e13c10,unknown,engine/reflection?,O
 0x7100e13f10,432,fn_7100e13f10,unknown,engine/reflection?,O
 0x7100e140c0,120,fn_7100e140c0,unknown,game?,O
@@ -567,7 +567,7 @@ address,size,name,name_source,subsystem,status
 0x7100e2f1ec,28,CLogicDroppedItemManager::CTunableDroppableBillboard::refl_GetDynamicClass,reflection,game,O
 0x7100e2f208,132,fn_7100e2f208,unknown,game?,O
 0x7100e2f28c,268,fn_7100e2f28c,unknown,game?,O
-0x7100e2f398,292,fn_7100e2f398,unknown,game?,U
+0x7100e2f398,292,fn_7100e2f398,unknown,game?,O
 0x7100e2f4bc,504,fn_7100e2f4bc,unknown,game?,O
 0x7100e2f6b4,8,CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Equals,reflection,game,O
 0x7100e2f6bc,8,CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Hash,reflection,game,O
@@ -3185,7 +3185,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb7358,280,fn_7100eb7358,unknown,engine/reflection?,M
 0x7100eb7470,192,fn_7100eb7470,unknown,engine/reflection?,O
 0x7100eb7530,96,fn_7100eb7530,unknown,engine/reflection?,O
-0x7100eb7590,240,fn_7100eb7590,unknown,engine/reflection?,U
+0x7100eb7590,240,fn_7100eb7590,unknown,engine/reflection?,O
 0x7100eb7680,128,fn_7100eb7680,unknown,engine/reflection?,O
 0x7100eb7700,1464,fn_7100eb7700,unknown,engine/reflection?,U
 0x7100eb7cb8,548,fn_7100eb7cb8,unknown,engine/reflection?,U

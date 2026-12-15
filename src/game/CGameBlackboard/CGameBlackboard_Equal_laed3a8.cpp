@@ -20,12 +20,12 @@ static inline const f32* FindWide(const UnkKeyedFloats_laed3a8* self, const u64&
 }
 
 struct UnkIdFloats_laed3a8 {
-    u64 id;
+    const void* id;
     UnkKeyedFloats_laed3a8 floats;
 };
 
 struct UnkIdFloatsRef_laed3a8 {
-    u64* id;
+    const void** id;
     UnkKeyedFloats_laed3a8* floats;
 };
 
@@ -36,13 +36,13 @@ struct UnkIdFloatsHolder_laed3a8 {
     UnkIdFloats_laed3a8& Value() { return *reinterpret_cast<UnkIdFloats_laed3a8*>(storage); }
     UnkIdFloatsRef_laed3a8& Ref() { return *reinterpret_cast<UnkIdFloatsRef_laed3a8*>(storage); }
 
-    u64& Id() { return kind == 2 ? *Ref().id : Value().id; }
-    UnkKeyedFloats_laed3a8& Floats() { return kind == 2 ? *Ref().floats : Value().floats; }
+    const void*& Id() { return kind == 2 ? *Ref().id : Value().id; }
+    UnkKeyedFloats_laed3a8& Floats() { return kind != 2 ? Value().floats : *Ref().floats; }
 };
 
 static inline bool Equal(UnkIdFloatsHolder_laed3a8* self, UnkIdFloatsHolder_laed3a8* other) {
-    u64& x = self->Id();
-    u64& y = other->Id();
+    const void*& x = self->Id();
+    const void*& y = other->Id();
     if (x != y)
         return false;
     UnkKeyedFloats_laed3a8& a = self->Floats();

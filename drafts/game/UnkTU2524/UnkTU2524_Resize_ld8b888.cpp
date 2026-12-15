@@ -5,10 +5,10 @@
 #include "types.h"
 
 struct UnkSlotTable_d8b888 {
-    u32 id;                                // 0x0
-    f32 total_time;                        // 0x4
-    base::global::CRntVector<void*> all;   // 0x8
-    u32 slot_count;                        // 0x30
+    u32 id;                                    // 0x0
+    f32 total_time;                            // 0x4
+    base::global::CRntVector<void*> all;       // 0x8
+    u32 slot_count;                            // 0x30
     base::global::CRntVector<void*> slots[1];  // 0x34, inline
 } __attribute__((packed, aligned(4)));
 
@@ -18,10 +18,11 @@ void fn_7100d8b888(UnkSlotTable_d8b888* self, u32 id, u32 n) {
     self->id = id;
     u32 count = self->slot_count;
     if (count < n) {
-        for (u32 i = count; i < n; ++i)
-            new (&self->slots[i]) base::global::CRntVector<void*>(0xf);
+        base::global::CRntVector<void*>* slot = &self->slots[count];
+        for (u32 i = count; i < n; ++i, ++slot)
+            new (slot) base::global::CRntVector<void*>(0xf);
     } else if (count > n) {
-        for (u32 i = n; i < self->slot_count; ++i)
+        for (u64 i = n; i < self->slot_count; ++i)
             self->slots[i].Free();
     }
     self->slot_count = n;

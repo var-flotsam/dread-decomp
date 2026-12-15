@@ -11,7 +11,6 @@ using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkTypedRef;
 
 struct UnkReflField;
-UnkReflTypedPtr GetReflectedFieldTypedPtr(UnkReflField* field, const UnkReflTypedPtr* obj);
 
 struct UnkField_l0ee8f0 {
     u8 pad_0x0[0xb0];

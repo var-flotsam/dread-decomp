@@ -5371,7 +5371,7 @@ address,size,name,name_source,subsystem,status
 0x7100add688,380,fn_7100add688,unknown,game?,O
 0x7100add810,808,fn_7100add810,unknown,game?,O
 0x7100addb40,392,fn_7100addb40,unknown,game?,O
-0x7100addcc8,276,fn_7100addcc8,unknown,game?,U
+0x7100addcc8,276,fn_7100addcc8,unknown,game?,O
 0x7100addddc,232,CTunableMenuHelperClass_SetIdPairAndFlag,inferred,game?,O
 0x7100addec4,1664,fn_7100addec4,unknown,game?,U
 0x7100ade544,284,fn_7100ade544,unknown,game?,O
@@ -5614,7 +5614,7 @@ address,size,name,name_source,subsystem,status
 0x7100aed304,112,CGameBlackboard::refl_Construct,reflection,game/core,O
 0x7100aed374,12,CGameBlackboard::refl_Destroy,reflection,game/core,O
 0x7100aed380,40,fn_7100aed380,unknown,engine/reflection?,O
-0x7100aed3a8,288,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Equals",reflection,engine/reflection,U
+0x7100aed3a8,288,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Equals",reflection,engine/reflection,O
 0x7100aed4c8,8,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Hash",reflection,engine/reflection,O
 0x7100aed4d0,12,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_TypeOf",reflection,engine/reflection,O
 0x7100aed4dc,8,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Construct",reflection,engine/reflection,O

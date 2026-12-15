@@ -5609,7 +5609,7 @@ address,size,name,name_source,subsystem,status
 0x71000ee3d8,248,fn_71000ee3d8,unknown,engine/reflection?,U
 0x71000ee4d0,24,fn_71000ee4d0,unknown,engine/reflection?,O
 0x71000ee4e8,1032,fn_71000ee4e8,unknown,engine/reflection?,U
-0x71000ee8f0,268,fn_71000ee8f0,unknown,engine/reflection?,U
+0x71000ee8f0,268,fn_71000ee8f0,unknown,engine/reflection?,O
 0x71000ee9fc,232,fn_71000ee9fc,unknown,engine/reflection?,O
 0x71000eeae4,588,fn_71000eeae4,unknown,engine/reflection?,U
 0x71000eed30,332,fn_71000eed30,unknown,engine/reflection?,O

@@ -25,37 +25,41 @@ struct UnkWeakList2 {
     u32 count;
 
     void RemoveKey(u64 key) {
-        u32 i = 0;
-        for (; i < count; ++i) {
+        u32 n = count;
+        if (n == 0)
+            return;
+        UnkWeakHandle2* e = entries;
+        u64 i = 0;
+        for (; i != n; ++i, ++e) {
             if (keys[i] == key)
                 break;
         }
-        if (i == count)
+        if (i == n)
             return;
-        if (i == count - 1) {
-            count = i;
+        u32 last = n - 1;
+        if (last == (u32)i) {
+            count = (u32)i;
             return;
         }
-        entries[i] = entries[count - 1];
+        *e = entries[last];
         keys[i] = keys[count - 1];
         count--;
-    }
-
-    void Remove(void* obj) {
-        UnkWeakHandle2* end = entries + count;
-        UnkWeakHandle2* it = entries;
-        for (; it != end; ++it) {
-            if (it->Get() == obj)
-                break;
-        }
-        if (it == end)
-            return;
-        RemoveKey(keys[(u32)(it - entries)]);
     }
 };
 
 void fn_710101f680(UnkWeakList2* list, void* obj) {
     if (obj == nullptr)
         return;
-    list->Remove(obj);
+    u32 n = list->count;
+    if (n == 0)
+        return;
+    UnkWeakHandle2* it = list->entries;
+    UnkWeakHandle2* next = it + 1;
+    for (u32 left = n; left != 0; --left) {
+        if (it->Get() == obj) {
+            list->RemoveKey(list->keys[(u32)(it - list->entries)]);
+            return;
+        }
+        it = next++;
+    }
 }

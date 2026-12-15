@@ -9,7 +9,6 @@
 
 struct UnkSortedObj_7100248e50;
 
-// The value an iterator refers to (state 2), or a moved-out key and value (state 1).
 using UnkSortValue_7100248e50 = base::UnkIterValue<UnkSortedObj_7100248e50*, base::UnkStrIdMember>;
 
 // As src/game/CActor.cpp defines it.
@@ -50,7 +49,6 @@ struct UnkSortIter_7100248e50 {
         current.ref.element += n;
         return *this;
     }
-    // A new iterator at the position, not a copy that is moved.
     UnkSortIter_7100248e50 operator+(s64 n) const {
         return UnkSortIter_7100248e50(current.ref.index + n, current.ref.element + n);
     }
@@ -62,7 +60,6 @@ struct UnkSortIter_7100248e50 {
     bool operator>=(const UnkSortIter_7100248e50& o) const { return current.ref.index >= o.current.ref.index; }
 };
 
-// std::sort over the array (src/game/CActor.cpp).
 extern "C" void fn_7100248e50(UnkSortIter_7100248e50 first, UnkSortIter_7100248e50 last);
 
 // The actor's keyed array of parts.
@@ -71,21 +68,16 @@ struct UnkSortedParts_l2323e0 {
     UnkSortedObj_7100248e50** values;  // 0xa0
     base::UnkStrIdMember* keys;        // 0xa8
     u32 count;                         // 0xb0
-
-    UnkSortIter_7100248e50 Begin() { return UnkSortIter_7100248e50(keys, values); }
-    UnkSortIter_7100248e50 End() { return UnkSortIter_7100248e50(keys + count, values + count); }
 };
-
-// Sorts a range, as std::sort hands its iterators on.
-inline void SortRange_l2323e0(UnkSortIter_7100248e50 first, UnkSortIter_7100248e50 last) {
-    fn_7100248e50(first, last);
-}
 
 struct UnkActor_710023259c;
 
 // Signature as src/game/CEntity_2.cpp declares it.
 void fn_71002323e0(UnkActor_710023259c* self, bool sort) {
     auto* parts = reinterpret_cast<UnkSortedParts_l2323e0*>(self);
-    if (sort)
-        SortRange_l2323e0(parts->Begin(), parts->End());
+    if (sort) {
+        UnkSortIter_7100248e50 first(parts->keys, parts->values);
+        UnkSortIter_7100248e50 last(parts->keys + parts->count, parts->values + parts->count);
+        fn_7100248e50(first, last);
+    }
 }

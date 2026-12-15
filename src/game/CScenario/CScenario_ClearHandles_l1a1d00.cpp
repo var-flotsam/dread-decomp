@@ -1,5 +1,6 @@
 // CScenario's unit: every handle in the array at +0x828 that still has a target has it removed from the
 // manager, then all the handles are released and the array emptied. Names and layouts are placeholders.
+#include "game/CScenario.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
 #include "game_s2/WeakHandle.h"
@@ -21,7 +22,8 @@ static inline UnkManager_7100863a8c* Manager() {
     return m;
 }
 
-void fn_71011a1d00(UnkScenario_l1a1d00* self) {
+void fn_71011a1d00(UnkGameManagerSub_0x608* scenario) {
+    auto* self = reinterpret_cast<UnkScenario_l1a1d00*>(scenario);
     for (WeakHandle** it = self->handles, **end = self->handles + self->handle_count; it != end; ++it) {
         if (*it && (*it)->target)
             fn_7100d46c60(Manager(), reinterpret_cast<UnkCollisionObject*>(*it ? (*it)->target : nullptr));
