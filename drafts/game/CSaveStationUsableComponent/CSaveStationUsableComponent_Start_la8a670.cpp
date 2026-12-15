@@ -120,14 +120,15 @@ static inline void RequestMovement_la8a670(UnkSaveMovement_la8a670* movement, Un
         return;
     u32 id = reinterpret_cast<UnkSaveParamsVtable_la8a670*>(params->vtable)->vf_0x18(params);
     UnkSmMachine_A5_b73* machine = &movement->machine;
-    if (id > 14) {
-        RequestState_A5_b73<14, 15>(machine, id);
-        return;
+    if (id <= 14) {
+        UnkSmState_A5_b73* found;
+        if (FindState_A5_b73(machine, id, found))
+            reinterpret_cast<UnkMoveState_la8a670*>(found)->Configure(params);
     }
-    UnkSmState_A5_b73* found;
-    if (FindState_A5_b73(machine, id, found) )
-        reinterpret_cast<UnkMoveState_la8a670*>(found)->Configure(params);
-    RequestState_A5_b73<14, 15>(machine, id);
+    machine->pending = id;
+    if (machine->busy || id > 14)
+        return;
+    SwitchState_A5_b73<15>(machine, id, machine->current);
 }
 
 bool fn_7100a8a670(UnkSave_la8a670* self, UnkSaveUser_la8a670* user) {

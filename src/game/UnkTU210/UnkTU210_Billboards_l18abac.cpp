@@ -66,44 +66,34 @@ void fn_710018abac(UnkParticleEmitter* self, const base::math::Vector3& directio
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
+        u32 particle = indices[i];
         UnkParticleQuad& q = quads[i];
 
-        const CVector3D& p = self->position.values[indices[i]];
-        const CVector3D& a = self->sizeA.Get(indices[i]);
-        const CVector3D& b = self->sizeB.Get(indices[i]);
-        f32 sumY = a.y + b.y;
-        f32 productY = a.y * b.y;
+        // The four corners: the particle's position moved along the two axes by its own size.
+        const CVector3D& p = self->position.values[particle];
+        const CVector3D& a = self->sizeA.Get(particle);
+        const CVector3D& b = self->sizeB.Get(particle);
         f32 sumX = a.x + b.x;
-        f32 productX = a.x * b.x;
-        f32 sumPartY = addY * sumY;
+        f32 sumPartY = addY * (a.y + b.y);
         f32 sumPartX = addX * sumX;
-        f32 productPartX = mulX * productX;
+        f32 productPartX = mulX * (a.x * b.x);
+        f32 productPartY = mulY * (a.y * b.y);
         f32 width = sumPartX + productPartX;
-        f32 productPartY = mulY * productY;
         f32 height = sumPartY + productPartY;
-        f32 rx = fwd.x * width;
-        f32 ry = width * fwd.y;
-        f32 rz = width * fwd.z;
-        f32 ux = height * side.x;
-        f32 uy = height * side.y;
-        f32 uz = height * side.z;
+        f32 acrossX = fwd.x * width;
+        f32 acrossY = width * fwd.y;
+        f32 acrossZ = width * fwd.z;
+        f32 upX = height * side.x;
+        f32 upY = height * side.y;
+        f32 upZ = height * side.z;
+        for (u32 k = 0; k < 4; ++k) {
+            q.v[k].x = p.x + acrossX * self->corners[k].x + upX * self->corners[k].y;
+            q.v[k].y = p.y + acrossY * self->corners[k].x + upY * self->corners[k].y;
+            q.v[k].z = p.z + acrossZ * self->corners[k].x + upZ * self->corners[k].y;
+        }
 
-        // The four corners: the particle's position moved along the two quad axes.
-        q.v[0].x = p.x + rx * self->corners[0].x + ux * self->corners[0].y;
-        q.v[0].y = p.y + ry * self->corners[0].x + uy * self->corners[0].y;
-        q.v[0].z = p.z + rz * self->corners[0].x + uz * self->corners[0].y;
-        q.v[1].x = p.x + rx * self->corners[1].x + ux * self->corners[1].y;
-        q.v[1].y = p.y + ry * self->corners[1].x + uy * self->corners[1].y;
-        q.v[1].z = p.z + rz * self->corners[1].x + uz * self->corners[1].y;
-        q.v[2].x = p.x + rx * self->corners[2].x + ux * self->corners[2].y;
-        q.v[2].y = p.y + ry * self->corners[2].x + uy * self->corners[2].y;
-        q.v[2].z = p.z + rz * self->corners[2].x + uz * self->corners[2].y;
-        q.v[3].x = p.x + rx * self->corners[3].x + ux * self->corners[3].y;
-        q.v[3].y = p.y + ry * self->corners[3].x + uy * self->corners[3].y;
-        q.v[3].z = p.z + rz * self->corners[3].x + uz * self->corners[3].y;
-
-        const u32& alpha = self->alpha.Get(indices[i]);
         const UnkParticleColor& color = self->color.value;
+        const u32& alpha = self->alpha.Get(indices[i]);
         q.v[0].color[0] = q.v[1].color[0] = q.v[2].color[0] = q.v[3].color[0] = color.rgb[0];
         q.v[0].color[1] = q.v[1].color[1] = q.v[2].color[1] = q.v[3].color[1] = color.rgb[1];
         q.v[0].color[2] = q.v[1].color[2] = q.v[2].color[2] = q.v[3].color[2] = color.rgb[2];

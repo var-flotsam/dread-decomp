@@ -5626,7 +5626,7 @@ address,size,name,name_source,subsystem,status
 0x7100aed78c,784,fn_7100aed78c,unknown,engine/reflection?,O
 0x7100aeda9c,80,fn_7100aeda9c,unknown,engine/reflection?,O
 0x7100aedaec,56,fn_7100aedaec,unknown,engine/reflection?,O
-0x7100aedb24,288,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Equals",reflection,engine/reflection,U
+0x7100aedb24,288,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Equals",reflection,engine/reflection,O
 0x7100aedc44,8,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Hash",reflection,engine/reflection,O
 0x7100aedc4c,12,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_TypeOf",reflection,engine/reflection,O
 0x7100aedc58,8,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Construct",reflection,engine/reflection,O
