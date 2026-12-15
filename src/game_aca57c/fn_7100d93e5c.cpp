@@ -1,6 +1,7 @@
 // Constructors of a hash map with 11 buckets: a bucket array of node pointers (an engine array
 // with growth step 10) and the node allocator and flags, both taking the given allocator or the
-// default one. The buckets are resized to 11 empty ones (fn_7100d93e5c and its copies).
+// default one. The buckets are resized to 11 empty ones (fn_7100db2fb4 and its copies). fn_7100d93e5c (the
+// file's name), fn_7100d94bb0 and fn_7100d95904 match through src/base/UnkUnit27/UnkBucketTable_Ctor_b41.cpp.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,7 +1,8 @@
 // A container of two parallel arrays (arrays of string ids with two values each, and string
 // ids) sharing a count and capacity: its clear (destroys the ids, then destroys and frees each
-// inner array), shrink-to-fit and reserve. Both reallocations move the inner arrays over; the
-// shrink copies the ids and destroys the old ones, the reserve moves them.
+// inner array) and reserve, which moves the inner arrays and the ids over. Its shrink-to-fit,
+// fn_7100eb166c, is the same code as fn_7100760bf0 and matches beside it in
+// src/game/CBreakableTileGroupComponent/CBreakableTileGroupComponent_Containers_ovb0028.cpp.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

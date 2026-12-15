@@ -4875,7 +4875,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbb9e0,196,lua_bind::AddSpawneableCharClassInFINAL,string,script/bindings,O
 0x7100fbbaa4,312,fn_7100fbbaa4,unknown,script/bindings?,O
 0x7100fbbbdc,412,fn_7100fbbbdc,unknown,script/bindings?,O
-0x7100fbbd78,624,fn_7100fbbd78,unknown,script/bindings?,O
+0x7100fbbd78,624,fn_7100fbbd78,unknown,script/bindings?,U
 0x7100fbbfe8,308,fn_7100fbbfe8,unknown,script/bindings?,O
 0x7100fbc120,140,fn_7100fbc120,unknown,script/bindings?,O
 0x7100fbc1ac,480,base::reflection::refl_GetType<luaGameObject>,reflection,engine/reflection,O

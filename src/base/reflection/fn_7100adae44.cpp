@@ -270,28 +270,6 @@ struct UnkWeakHandle_adae44 {
     }
 };
 
-// Copy-construction that always holds the values in place: from in-place values (state 1) or
-// from the referents (state 2).
-template <class X, class Y>
-static inline void Emplace(UnkValuePairRef<X, Y>* self, const X& x, const Y& y) {
-    self->state = 1;
-    new (&self->values.x) X(x);
-    new (&self->values.y) Y(y);
-}
-
-template <class X, class Y>
-static inline void CopyConstruct(UnkValuePairRef<X, Y>* self, const UnkValuePairRef<X, Y>* other) {
-    self->state = 0;
-    switch (other->state) {
-    case 1:
-        Emplace(self, other->values.x, other->values.y);
-        break;
-    case 2:
-        Emplace(self, *other->refs.x, *other->refs.y);
-        break;
-    }
-}
-
 using UnkU32HandlePair = UnkValuePairRef<u32, UnkWeakHandle_adae44>;
 
 bool fn_7100d3f840(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }

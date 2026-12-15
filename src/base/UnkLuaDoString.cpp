@@ -3,13 +3,11 @@
 // printed: it runs as "print(...)"), with a scratch array pushed for the length of the run, and
 // reports an error message through a callback; fn_710109c9e0 pops that array again. The start-up settings hand it to the engine
 // (src/engine/HostArguments.cpp). Names and layouts are placeholders.
-#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 
 #include "../../lib/lua/lua.h"
 #include "../../lib/lua/lauxlib.h"
-#include "base/UnkFormat.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2668.h"

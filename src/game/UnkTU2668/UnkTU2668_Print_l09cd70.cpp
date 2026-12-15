@@ -6,8 +6,6 @@
 #include "game/UnkTU2668.h"
 #include "types.h"
 
-s32 fn_710109d4f0(const char* format, ...);
-
 // One text for fn_710109cd70 and its exact copy fn_710109ce10, the same code at other addresses:
 #define COPIES_OF_FN_710109CD70(addr, ref1)             \
     void fn_##addr(const char* format, ...) {           \
