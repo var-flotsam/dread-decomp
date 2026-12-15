@@ -307,13 +307,13 @@ char* fn_71007d1650(char* p0) {
     return callee::fn_71010c4228(p0);
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_710024fb2c(char*); }
 namespace callee { char* fn_71007d229c(u64); }
 namespace callee { char* fn_7100803394(char*); }
 namespace callee { char* fn_7100863a8c(u64, char*); }
 namespace callee { char* fn_71008640a4(u64, char*); }
 void fn_71007d17d4(char* p0) {
+    char* id_table = nullptr;
     u32 r0_8 = 0x100;
     char* r1_19 = p0;
     *(u32*)((char*)(p0) + 136) = (u32)(u64)(0);
@@ -327,14 +327,14 @@ void fn_71007d17d4(char* p0) {
         char* r10_20 = r9_0;
         char* m1 = r9_0;
         if ((u64)(u64)(r8_21) != 0) {
-            (void)GameManagerIdTable();
-            char* r13_23 = (char*)g_unk_7101d552d0;
+            id_table = (char*)&GameManagerIdTable();
+            char* r13_23 = id_table;
             char* r14_1 = (r13_23) + 3784;
             u64 r15_0 = r8_21;
             char* r16_0 = callee::fn_71008640a4(r15_0, r14_1);
             char* m0 = r16_0;
             if ((u64)(u64)(r16_0) != 0) {
-                (void)GameManagerIdTable();
+                id_table = (char*)&GameManagerIdTable();
                 char* r19_1 = (r13_23) + 3784;
                 u64 r20_0 = r8_21;
                 char* r21_0 = callee::fn_7100863a8c(r20_0, r19_1);
@@ -413,7 +413,6 @@ bool fn_71007d21f0(char* p0, char* p1) {
     return (bool)(u64)(r31_0);
 }
 
-extern char g_unk_7101d552d0[];
 namespace bret { bool fn_710024fb2c(char*); }
 namespace callee { char* fn_710024fb2c(char*); }
 namespace callee { char* fn_71007d229c(u64); }
@@ -421,19 +420,20 @@ namespace callee { char* fn_7100803394(char*); }
 namespace callee { char* fn_71008640a4(u64, char*); }
 namespace callee { char* fn_7100d35a98(char*, u32); }
 void fn_71007d29d4(char* p0) {
+    char* id_table = nullptr;
     u64 r0_8 = (u64)*(u64*)((char*)(p0) + 48);
     char* r1_19 = p0;
     u64 r2_0 = (u64)*(u64*)((char*)(r0_8) + 672);
     if ((u64)(u64)(r2_0) != 0) {
-        (void)GameManagerIdTable();
-        char* r5_21 = (char*)g_unk_7101d552d0;
+        id_table = (char*)&GameManagerIdTable();
+        char* r5_21 = id_table;
         char* r6_1 = (r5_21) + 3784;
         char* r7_0 = callee::fn_71008640a4(r2_0, r6_1);
         char* m0 = r7_0;
         if ((u64)(u64)(r7_0) != 0) {
             u64 r9_8 = (u64)*(u64*)((char*)(r1_19) + 48);
             u64 r10_0 = (u64)*(u64*)((char*)(r9_8) + 672);
-            (void)GameManagerIdTable();
+            id_table = (char*)&GameManagerIdTable();
             char* r12_1 = (r5_21) + 3784;
             char* r13_0 = callee::fn_71008640a4(r10_0, r12_1);
             u32 r14_1 = (u32)(u64)(0);

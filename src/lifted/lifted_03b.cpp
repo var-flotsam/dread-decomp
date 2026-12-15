@@ -83,10 +83,10 @@ u32 fn_71003b0bb0() {
     return r0_0;
 }
 
-extern char g_unk_7101d552d0[];
 char* fn_71003b0bb8() {
-    (void)GameManagerIdTable();
-    char* r1_8 = (char*)g_unk_7101d552d0;
+    char* id_table = nullptr;
+    id_table = (char*)&GameManagerIdTable();
+    char* r1_8 = id_table;
     char* r2_0 = (r1_8) + 1952;
     return r2_0;
 }
@@ -578,10 +578,10 @@ void fn_71003b2734() {
     return;
 }
 
-extern char g_unk_7101d552d0[];
 char* fn_71003b2738() {
-    (void)GameManagerIdTable();
-    char* r1_8 = (char*)g_unk_7101d552d0;
+    char* id_table = nullptr;
+    id_table = (char*)&GameManagerIdTable();
+    char* r1_8 = id_table;
     char* r2_0 = (r1_8) + 4072;
     return r2_0;
 }

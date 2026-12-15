@@ -70,10 +70,10 @@ char* fn_710071025c(char* p0, char* p1) {
 extern char g_unk_7101a6c068[];
 extern char g_unk_7101d470e0[];
 extern char g_unk_7101d47108[];
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_710001a270(char*, u64, u32); }
 namespace callee { char* fn_71011acd10(char*); }
 char* fn_7100711208(char* p0) {
+    char* id_table = nullptr;
     char* r0_19 = p0;
     char* r1_0 = callee::fn_71011acd10(p0);
     char* r2_8 = (char*)g_unk_7101a6c068;
@@ -90,8 +90,8 @@ char* fn_7100711208(char* p0) {
         u32 r13_10 = (u32)(u64)(r12_10) + (u32)(1);
         *(u32*)((char*)(r6_9) + 8) = (u32)(u64)(r13_10);
     }
-    (void)GameManagerIdTable();
-    char* r17_9 = (char*)g_unk_7101d552d0;
+    id_table = (char*)&GameManagerIdTable();
+    char* r17_9 = id_table;
     u64 r18_9 = (u64)*(u64*)((char*)(r17_9) + 7544);
     *(u64*)((char*)(r0_19) + 96) = (u64)(u64)(r18_9);
     u64 r20_8 = (u64)*(u64*)((char*)(r8_8) + 0);

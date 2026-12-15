@@ -2105,14 +2105,14 @@ char* fn_71009cd190(char* p0) {
     return callee::fn_7100083c00(r2_0);
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_710007cf30(char*, char*, char*); }
 namespace callee { char* fn_71010c4250(char*, char*); }
 char* fn_71009cd1b4(char* p0, char* p1) {
+    char* id_table = nullptr;
     u8 r0_8 = (u8)*(u8*)((char*)(p1) + 120);
     if ((u32)(u64)((u32)(u64)(r0_8)) != 0) {
-        (void)GameManagerIdTable();
-        char* r3_8 = (char*)g_unk_7101d552d0;
+        id_table = (char*)&GameManagerIdTable();
+        char* r3_8 = id_table;
         u64 r4_9 = (u64)*(u64*)((char*)(r3_8) + 5720);
         u32 r5_10 = (u32)*(u32*)((char*)(r4_9) + 68);
         u32 r6_10 = (u32)(u64)(r5_10) + (u32)(1);

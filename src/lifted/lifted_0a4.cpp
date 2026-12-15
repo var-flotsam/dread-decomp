@@ -1337,11 +1337,11 @@ char* fn_7100a4c368(char* p0) {
     return callee::fn_7100a5e758(r2_0);
 }
 
-extern char g_unk_7101d552d0[];
 namespace callee { char* fn_71010c4250(); }
 char* fn_7100a4c5a4(char* p0, char* p1) {
-    (void)GameManagerIdTable();
-    char* r1_8 = (char*)g_unk_7101d552d0;
+    char* id_table = nullptr;
+    id_table = (char*)&GameManagerIdTable();
+    char* r1_8 = id_table;
     u64 r2_9 = (u64)*(u64*)((char*)(r1_8) + 8048);
     u32 r3_10 = (u32)*(u32*)((char*)(r2_9) + 68);
     u32 r4_10 = (u32)(u64)(r3_10) + (u32)(1);

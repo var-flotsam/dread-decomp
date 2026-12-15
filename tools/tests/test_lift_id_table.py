@@ -22,6 +22,8 @@ BASE = 0x7100000000
 ADDR = 0x7100001000
 SLOT = 0x7101cbbb20   # the id table guard's GOT slot (GUARDS)
 GUARD = 0x7101d57848  # the guard the slot points to
+TABLE = 0x7101d552d0  # the table itself (ID_TABLE)
+TABLE_SLOT = 0x7101cbbb28  # a stand-in GOT slot holding the table's address
 RET, MOV_X0_X1 = 0xD65F03C0, 0xAA0103E0
 
 
@@ -64,9 +66,13 @@ class _Reloc:
     type, addend = 1027, GUARD - BASE  # R_AARCH64_RELATIVE
 
 
+class _TableReloc:
+    type, addend = 1027, TABLE - BASE
+
+
 class _Img:
     data, symbols = b"", []
-    relocs = {SLOT - BASE: _Reloc()}
+    relocs = {SLOT - BASE: _Reloc(), TABLE_SLOT - BASE: _TableReloc()}
 
     def pointer(self, a):
         r = self.relocs.get(a)
@@ -147,6 +153,36 @@ class UnnamedGuard(unittest.TestCase):
 
     def test_only_the_id_table(self):
         self.assertEqual(gen_lift.UNNAMED_GUARDS, frozenset({SLOT}))
+
+
+def table_load(pc: int) -> list[int]:
+    """x0 = the table's address, through its GOT slot, then ret."""
+    return [adrp(0, pc, TABLE_SLOT), ldr(0, 0, TABLE_SLOT & 0xFFF), RET]
+
+
+@unittest.skipIf(gen_lift is None, "gen_lift needs pyelftools and capstone")
+class TableAddress(unittest.TestCase):
+    """A function that checks the id table's guard reads the table's address through the helper's result,
+    never through a declaration of its own: `extern char g_unk_7101d552d0[]` beside the header's static would
+    make Clang rename the static, giving each such file a table of its own (data/one_definition_known.csv)."""
+
+    def test_through_the_helper(self):
+        for cls in (gen_lift.Lifter, gen_lift.FlatLifter):
+            with self.subTest(lifter=cls.__name__):
+                lifter, r = lift(cls, guarded(1, table_load(ADDR + 16)), "value")
+                self.assertIsNotNone(r, getattr(lifter, "reason", None))
+                text = r[0] + "\n".join(r[1])
+                self.assertNotIn(f"g_unk_{TABLE:x}", text)
+                self.assertNotIn("(void)GameManagerIdTable();", r[0])
+                self.assertIn(f"char* {gen_lift.ID_TABLE_VAR} = nullptr;", r[0])
+                self.assertIn(f"{gen_lift.ID_TABLE_VAR} = (char*)&GameManagerIdTable();", r[0])
+                self.assertTrue(gen_lift.uses_id_table(r[0]))
+
+    def test_without_the_guard_a_declaration(self):
+        lifter, r = lift(gen_lift.Lifter, table_load(ADDR), "value")
+        self.assertIsNotNone(r, getattr(lifter, "reason", None))
+        self.assertIn(f"extern char g_unk_{TABLE:x}[];", r[1])
+        self.assertNotIn(gen_lift.ID_TABLE_VAR, r[0])
 
 
 @unittest.skipIf(gen_lift is None, "gen_lift needs pyelftools and capstone")
