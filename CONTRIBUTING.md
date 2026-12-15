@@ -220,8 +220,8 @@ Push to your fork and open a PR against `var-flotsam/dread-decomp:main`. Fill in
 section, "What this changes": what you matched (functions and bytes; `tools/progress.py` before and
 after), what did not match and why, and which tools you changed. Hosted CI runs the content-policy and
 declaration checks; it can't run `check.py`, because it has no game data. The maintainer's
-self-hosted job does not run a fork's pull request by itself: the maintainer runs `check.py` on your
-branch before merging; otherwise reviewers rely on your report.
+self-hosted job does not run a fork's pull request by itself: the maintainer runs it on your branch by
+hand, or `check.py` locally, before merging.
 
 ### 7. Review and merge
 
