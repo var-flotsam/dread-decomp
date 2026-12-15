@@ -4798,7 +4798,7 @@ address,size,name,name_source,subsystem,status
 0x7100acb140,4,fn_7100acb140,unknown,game/components?,O
 0x7100acb144,4,fn_7100acb144,unknown,game/components?,O
 0x7100acb148,4,fn_7100acb148,unknown,game/components?,O
-0x7100acb14c,264,fn_7100acb14c,unknown,game/components?,m
+0x7100acb14c,264,fn_7100acb14c,unknown,game/components?,O
 0x7100acb254,60,fn_7100acb254,unknown,game/components?,O
 0x7100acb290,536,fn_7100acb290,unknown,game/components?,O
 0x7100acb4a8,4,CWorldGraph::refl_AddAttributes,reflection,game/world,O
@@ -5626,7 +5626,7 @@ address,size,name,name_source,subsystem,status
 0x7100aed78c,784,fn_7100aed78c,unknown,engine/reflection?,O
 0x7100aeda9c,80,fn_7100aeda9c,unknown,engine/reflection?,O
 0x7100aedaec,56,fn_7100aedaec,unknown,engine/reflection?,O
-0x7100aedb24,288,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Equals",reflection,engine/reflection,U
+0x7100aedb24,288,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Equals",reflection,engine/reflection,O
 0x7100aedc44,8,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Hash",reflection,engine/reflection,O
 0x7100aedc4c,12,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_TypeOf",reflection,engine/reflection,O
 0x7100aedc58,8,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_Construct",reflection,engine/reflection,O
@@ -5967,7 +5967,7 @@ address,size,name,name_source,subsystem,status
 0x7100afe1a0,12,GUI::CCustomMarkersDialog::refl_Destroy,reflection,gui,O
 0x7100afe1ac,32,fn_7100afe1ac,unknown,gui?,O
 0x7100afe1cc,4,fn_7100afe1cc,unknown,gui?,O
-0x7100afe1d0,328,fn_7100afe1d0,unknown,gui?,m
+0x7100afe1d0,328,fn_7100afe1d0,unknown,gui?,O
 0x7100afe318,4,fn_7100afe318,unknown,gui?,O
 0x7100afe31c,100,fn_7100afe31c,unknown,gui?,O
 0x7100afe380,4,fn_7100afe380,unknown,gui?,O

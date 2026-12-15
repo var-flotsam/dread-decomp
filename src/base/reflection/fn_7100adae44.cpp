@@ -298,15 +298,6 @@ bool fn_7100d3f840(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, 
 bool fn_7100d3fc20(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }
 bool fn_7100d838ac(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }
 bool fn_7100d83c8c(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }
-// NON_MATCHING(minor): the original returns separately from each path (the epilogue is
-// duplicated) and lays the release call out after the returns; ours shares one exit.
-void fn_7100d3f91c(UnkU32HandlePair* self, const UnkU32HandlePair* other) { CopyConstruct(self, other); }
-// NON_MATCHING(minor): as fn_7100d3f91c.
-void fn_7100d3fcfc(UnkU32HandlePair* self, const UnkU32HandlePair* other) { CopyConstruct(self, other); }
-// NON_MATCHING(minor): as fn_7100d3f91c.
-void fn_7100d83988(UnkU32HandlePair* self, const UnkU32HandlePair* other) { CopyConstruct(self, other); }
-// NON_MATCHING(minor): as fn_7100d3f91c.
-void fn_7100d83d68(UnkU32HandlePair* self, const UnkU32HandlePair* other) { CopyConstruct(self, other); }
 
 void fn_7100e483a0(UnkIdVectorsPair* self) { self->Reset(); }
 void fn_7100e4886c(UnkIdVectorsPair* self) { self->Reset(); }

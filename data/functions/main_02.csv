@@ -4569,7 +4569,7 @@ address,size,name,name_source,subsystem,status
 0x71002cae8c,160,fn_71002cae8c,unknown,unknown,O
 0x71002caf2c,64,fn_71002caf2c,unknown,unknown,O
 0x71002caf6c,64,fn_71002caf6c,unknown,unknown,O
-0x71002cafac,336,fn_71002cafac,unknown,unknown,U
+0x71002cafac,336,fn_71002cafac,unknown,unknown,O
 0x71002cb0fc,364,fn_71002cb0fc,unknown,unknown,O
 0x71002cb268,60,fn_71002cb268,unknown,engine/reflection?,O
 0x71002cb2a4,4,fn_71002cb2a4,unknown,unknown,O

@@ -66,29 +66,6 @@ static inline void MoveRecords(UnkIdValuesArrays* self, UnkMovedIdValuesVector* 
     }
 }
 
-// NON_MATCHING(minor): in the ids loop the original steps a pointer to the old id alongside the
-// index; ours addresses it by the index.
-void fn_7100eb166c(UnkIdValuesArrays* self) {
-    if (self->count == self->capacity)
-        return;
-    auto* records = static_cast<UnkMovedIdValuesVector*>(
-        self->allocator->Allocate((u64)self->count * sizeof(UnkMovedIdValuesVector), 8, self->flags));
-    auto* ids = static_cast<UnkReleasedStrId_eb1824*>(
-        self->allocator->Allocate((u64)self->count * sizeof(UnkReleasedStrId_eb1824), 8, self->flags));
-    MoveRecords(self, records);
-    if (UnkReleasedStrId_eb1824* old = self->keys) {
-        UnkReleasedStrId_eb1824* dst = ids;
-        for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-            new (dst) UnkReleasedStrId_eb1824(*old);
-            old->~UnkReleasedStrId_eb1824();
-        }
-        self->allocator->Free(self->keys);
-    }
-    self->values = reinterpret_cast<base::global::CRntVector<UnkIdValues_eb1824>*>(records);
-    self->keys = ids;
-    self->capacity = self->count;
-}
-
 void fn_7100b48944(UnkIdValuesArrays* self, u32 n) {
     if (self->capacity >= n)
         return;

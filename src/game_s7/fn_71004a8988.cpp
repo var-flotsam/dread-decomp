@@ -59,6 +59,11 @@ bool fn_71004a84c8(const void* a, const void* b) {
     return Equal(a, b);
 }
 
+// The same code as fn_71004a84c8, at another address.
+bool fn_7100d43390(const void* a, const void* b) {
+    return Equal(a, b);
+}
+
 bool fn_71005e306c(const void* a, const void* b) {
     return Equal(a, b);
 }

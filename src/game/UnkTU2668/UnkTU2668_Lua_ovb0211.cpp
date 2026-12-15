@@ -118,13 +118,17 @@ void fn_710109c64c(UnkLuaScratchStack* stack) {
 
 extern char g_unk_7172a01d68[0x400] __attribute__((visibility("hidden")));
 
-s32 fn_710109d450(const char* format, ...) {
-    va_list args;
-    va_start(args, format);
-    fn_710007ba20(g_unk_7172a01d68, sizeof(g_unk_7172a01d68), format, args);
-    va_end(args);
-    return sprintf(g_unk_7172a01d68 + 0x400, "%s\n", g_unk_7172a01d68);
-}
+// One text for fn_710109d450 and its exact copy fn_710109d4f0, the same code at other addresses:
+#define COPIES_OF_FN_710109D450(addr)                                            \
+    s32 fn_##addr(const char* format, ...) {                                     \
+        va_list args;                                                            \
+        va_start(args, format);                                                  \
+        fn_710007ba20(g_unk_7172a01d68, sizeof(g_unk_7172a01d68), format, args); \
+        va_end(args);                                                            \
+        return sprintf(g_unk_7172a01d68 + 0x400, "%s\n", g_unk_7172a01d68);      \
+    }
+COPIES_OF_FN_710109D450(710109d450)
+COPIES_OF_FN_710109D450(710109d4f0)
 
 using base::global::CRntString;
 

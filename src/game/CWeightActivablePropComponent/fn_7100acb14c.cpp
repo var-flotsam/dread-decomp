@@ -70,12 +70,4 @@ static inline void UpdateState(UnkStateMachine_acb14c* self) {
 }
 
 // NON_MATCHING(minor): block layout and register allocation (see UpdateState).
-void fn_7100acb14c(UnkStateMachine_acb14c* self) { UpdateState<3, 3>(self); }
-// NON_MATCHING(minor): block layout and register allocation (see UpdateState).
-void fn_7100b2bb00(UnkStateMachine_acb14c* self) { UpdateState<7, 0x7fffffff>(self); }
-// NON_MATCHING(minor): block layout and register allocation (see UpdateState).
-void fn_7100b486dc(UnkStateMachine_acb14c* self) { UpdateState<5, 0x7fffffff>(self); }
-// NON_MATCHING(minor): block layout and register allocation (see UpdateState).
-void fn_7100dd1250(UnkStateMachine_acb14c* self) { UpdateState<4, 4>(self); }
-// NON_MATCHING(minor): block layout and register allocation (see UpdateState).
 void fn_7100dd8f54(UnkStateMachine_acb14c* self) { UpdateState<9, 9>(self); }

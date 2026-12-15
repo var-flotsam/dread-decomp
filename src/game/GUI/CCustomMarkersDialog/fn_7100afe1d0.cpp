@@ -28,19 +28,7 @@ static inline void Reserve(UnkRefPtrArray* self, u32 capacity) {
 
 // NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
 // the loop latch; ours shares one latch.
-void fn_7100afe1d0(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
-
-// NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
-// the loop latch; ours shares one latch.
-void fn_7100d5cb38(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
-
-// NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
-// the loop latch; ours shares one latch.
 void fn_7100da2900(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
-
-// NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
-// the loop latch; ours shares one latch.
-void fn_7100e169a4(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
 
 // Destructor: releases each pointer and frees the storage. Four identical copies.
 static inline void Free(UnkRefPtrArray* self) {

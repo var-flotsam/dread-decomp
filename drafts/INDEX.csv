@@ -96,7 +96,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710008de50,1316,drafts/base/file/CThreadSafeDevice/fn_710008de50.cpp,operations,30.7,220,lean-r2kg,block layout: the original places the empty-id branch of dir/ext right after the built-id branch and remateria
 0x710008ef70,1040,drafts/game/UnkTU69/fn_710008ef70.cpp,calls,18.0,213,lean-r2kg,first loop (element fields; XmlAttribute) is rotated: the key getter call is duplicated into the latch and the
 0x71000937a8,680,drafts/game/UnkTU70/fn_71000937a8.cpp,operations,45.3,93,lean-r2kf,ours forwards the iterator kind (2) into the first loop pass and reloads it in the latch; original reloads kin
-0x71000943c0,984,drafts/game/UnkTU71/fn_71000943c0.cpp,calls,0.4,94,lean-r2kf,matches 100% with UNK_VECTOR_GROW_AT_ATTR always_inline on CRntVector::GrowAt (copy in build/lean/scratch/7100
 0x7100094fc0,1732,drafts/base/reflection/CClass/fn_7100094fc0.cpp,operations,17.3,354,lean-r2ke,4 insns short: original hoists &attrs+0x28 (pair copy base) into a spilled pointer; stack slots and registers
 0x71000958c8,516,drafts/base/reflection/CClass/CClass_FillArgs_l0958c8.cpp,control flow,20.9,101,lean-nt1k,loop form: the original reloads data in the skip-filled-slots loop; ours strength-reduces it
 0x7100097378,472,drafts/base/reflection/CClass/CClass_AddField_l097378.cpp,operations,30.5,78,lean-g,_EditorOnly default bool is promoted to a register in ours (cset); the original keeps it at [sp] sharing the i
@@ -166,7 +165,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710011faa0,300,drafts/game/UnkTU108/fn_710011faa0.cpp,operations,44.0,41,lean-b3,loop pointer based at element+0x40 in original; element base in mine
 0x7100120280,116,drafts/game/UnkTU108/UnkTU108_EraseAtIter_l120280.cpp,operations,48.3,14,lean-ready-20261214,data pointer loaded before the loop and in the latch (PRE) in original; ours loads at loop top; opcodes 91% sa
 0x7100121ac4,92,drafts/game/UnkTU108/UnkTU108_Erase_l121ac4.cpp,operations,17.4,18,lean-z,data pointer: original loads it once before the loop and again in the latch (PRE); ours loads it at loop top;
-0x7100124170,428,drafts/game/UnkTU109/UnkTU109_AddPolygon_l124170.cpp,match,100.0,0,lean-nt1k,matches; held: copies the Reserve declaration of fn_710011f1ec (the polygon array struct has no header yet)
 0x71001244ac,796,drafts/game/UnkTU109/fn_71001244ac.cpp,calls,1.4,196,verdict-followups,behaves fell to inconclusive under the helper mutation gate (#1171; R2-17); 2026-12-14
 0x71001247c8,1980,drafts/game/UnkTU109/fn_71001247c8.cpp,control flow,10.3,396,lean-callee1,control flow: box-check compare order (max first); seg endpoints kept in registers across calls; tie-branch co
 0x7100124f84,604,drafts/game/UnkTU109/UnkTU109_HasEdge_l124f84.cpp,control flow,48.3,77,lean-nt1k,one branch fewer than the original in the either_way path; it reloads values the original keeps in registers
@@ -702,7 +700,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71004351c0,488,drafts/game/CChozoCommanderKiStrikeAttack/fn_71004351c0.cpp,calls,27.9,82,lean-sib2,original keeps the commander AI in two registers (x20 for the distance calls; x23 for the +0x15d08 state) with
 0x710043559c,2060,drafts/game/CChozoCommanderKiStrikeAttack/fn_710043559c.cpp,control flow,26.2,376,sib-cloud-a,control flow 86% opcode order; effect-sink params land at sp+8 not sp+0 (stack slot sharing); flag/ready regis
 0x7100436c80,376,drafts/game/CChozoCommanderKiStrikeAttack/fn_7100436c80.cpp,operations,35.1,61,lean-sib2,y must be held as an integer (x21) across both calls and the spot base kept as one pointer (+0x15d1c); a UnkVe
-0x7100437038,132,drafts/game/CChozoCommanderKiStrikeAttack/fn_7100437038.cpp,operations,93.9,2,review2-step4-r14,rules 14: inconclusive; 3 mutants rejected (at least 4); calls Assign of its own file
 0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/fn_7100438a44.cpp,conditions,23.1,40,lean,
 0x710043bdd4,688,drafts/game/CChozoCommanderTriComboAttack/fn_710043bdd4.cpp,registers or order,97.1,5,lean-r2ki,float register choice in the reach offset (s3 vs s0); five instructions
 0x710043de14,976,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043de14.cpp,operations,7.8,206,lean-r2ke,property list at +0x88: original stores count and INT_MAX capacity separately (capacity via list pointer); sto
@@ -1882,7 +1879,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100aeb1e4,1448,drafts/game/CGameBlackboard/fn_7100aeb1e4.cpp,operations,17.0,300,sib-cloud-b,3 extra insns (362 vs 365); property-iterator end check uses lsl not uxtw; find loop shapes and register alloc
 0x7100aeb78c,744,drafts/game/CGameBlackboard/CGameBlackboard_AddName_laeb78c.cpp,calls,24.2,112,lean-l,new set's construction: original keeps the zero stores of count/buckets (merged stur xzr) that ours drops when
 0x7100aeba74,448,drafts/game/CGameBlackboard/fn_7100aeba74.cpp,operations,19.5,90,lean-sib2,one fewer callee-saved register: original keeps &value.element (sp+0x20) live across the loop in x21; opcodes
-0x7100aedb24,288,drafts/game/CGameBlackboard/CGameBlackboard_IdFloatsEqual_laedb24.cpp,operations,70.8,21,lean-ready-20261214,inner key search comes out pointer-strength-reduced instead of index with neg count; id-compare branch polarit
 0x7100aee42c,272,drafts/game/CGameBlackboard/fn_7100aee42c.cpp,operations,4.4,64,lean-b5,loop shape/hoisting (ldp of other dict) and index widening differ
 0x7100af0030,500,drafts/game/UnkTU1648/fn_7100af0030.cpp,operations,65.9,42,lean-ob2,count is PRE-d across the id copy store (original reloads it after the merge: its id store aliases u32); later
 0x7100af2f80,240,drafts/game/GUI/CArchivesInspectorComposition/CArchivesInspectorComposition_Ctor_laf2f80.cpp,operations,17.5,49,lean-nt400,array flag stored via base+0x14 not flat; frame saves differ; no tail call through vtable slot 3
@@ -2272,7 +2268,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100faa3d8,1556,drafts/game/UnkTU2611/fn_7100faa3d8.cpp,operations,40.6,226,fable1,
 0x7100fadb10,1576,drafts/game/UnkTU2612/UnkTU2612_FromList_lfadb10.cpp,control flow,10.7,330,lean-band4k-20261214,control flow: ours has 2 fewer branches and 88 fewer bytes; pool register choice (x0 vs x8) and the copy loop
 0x7100fb5058,424,drafts/base/reflection/reflection_FindOrAdd_lfb5058.cpp,match,100.0,0,lean-g,matches; held: check.py needs its reloc ceiling raised (1 unresolved call to the template instance CRntVector<UnkCloneOwner<...>>::GrowAt); not raised in this run
-0x7100fbbd78,624,drafts/game/lua_bind/lua_bind_Copy_lfbbd78.cpp,match,100.0,0,lean-nt1k,matches; held: copies the declaration of CopyConstructNestedRntVector (its UnkOuterVec type has no header yet)
 0x7100fbd434,572,drafts/game/lua_lib/fn_7100fbd434.cpp,control flow,46.2,68,lean-r2kc,original reloads the pool before the ids at +0x8 and +0x0 (ours keeps it in a register across all seven); +0x1
 0x7100fbd670,1964,drafts/game/lua_lib/fn_7100fbd670.cpp,calls,5.7,460,lean-r2kc,60 calls vs 57: original shares one push-method tail (lua_pushstring/pushcclosure) and one visitor push betwee | B2 (2026-12-01): builds again: CTypedValue's flag at +0x14 is by_reference now
 0x7100fbe580,556,drafts/game/lua_lib/fn_7100fbe580.cpp,operations,31.7,94,lean-r2kc,type element loaded after lua_type (original loads it first; one more spill slot); range-for loads it first bu
@@ -2395,7 +2390,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71010971fc,452,drafts/game/UnkTU2666/fn_71010971fc.cpp,control flow,23.0,82,lean-oc2,grow loop copies 24 bytes (original 20 bytes field-wise with count reload); exhausted-search block placed inli
 0x71010973c0,440,drafts/game/UnkTU2666/UnkTU2666_Spawn_l0973c0.cpp,operations,76.4,26,lean-nt1k,in-use list removal: original reloads list head before the unlink loop (ldr [x8]) where ours reuses it (mov);
 0x71010981d0,1156,drafts/game/lua_bind/lua_bind_AddPanel_l0981d0.cpp,calls,13.9,247,lean-w5-20261205,calls 45 vs 46; function prologue differs (g_empty_text local setup order and CStrId/name stack slots); opcode
-0x7101099620,652,drafts/game/lua_bind/lua_bind_FrameSize_l099620.cpp,match,100.0,0,lean-nt1k-b,matches; held: copies CGUIManager_FindInEntryListByKey from src/game/GUI/CLabel.cpp; which decl_plan cannot plan (UnkLabelSource and UnkGuiRoot are per-file types); needs a shared header for them first
 0x710109b3c0,968,drafts/game/lua_bind/lua_bind_LogProfessor_l09b3c0.cpp,calls,68.2,24,lean-i,message struct's destructor (args.Free + text release) stays out of line in ours; original inlines it after fn
 0x710109fc60,576,drafts/game/lua_bind/lua_bind_KeepArchiveSections_l09fc60.cpp,operations,77.1,33,lean-nt1k-b,loop shape matches only with an inline helper (AppendIds); its inlined CStrId temporary then takes the top sta
 0x71010befe0,620,drafts/game/UnkTU2677/UnkTU2677_ReadProperties_l0befe0.cpp,conditions,84.5,24,lean-n,block layout: original puts integer call as fallthrough and float (checknumber) block after the isstring block

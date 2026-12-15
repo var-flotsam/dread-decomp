@@ -960,7 +960,7 @@ address,size,name,name_source,subsystem,status
 0x7100123fb0,164,fn_7100123fb0,unknown,engine/base?,O
 0x7100124054,48,fn_7100124054,unknown,engine/base?,O
 0x7100124084,236,fn_7100124084,unknown,engine/base?,O
-0x7100124170,428,fn_7100124170,unknown,engine/base?,U
+0x7100124170,428,fn_7100124170,unknown,engine/base?,O
 0x710012431c,40,ResolveHandleToPoolSlot,inferred,engine/base?,O
 0x7100124344,40,fn_7100124344,unknown,engine/base?,O
 0x710012436c,64,fn_710012436c,unknown,engine/base?,m

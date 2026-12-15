@@ -2491,7 +2491,7 @@ address,size,name,name_source,subsystem,status
 0x71000942ec,20,base::reflection::ValueOps<base::reflection::EAttributeTarget>::MoveAssign,reflection,engine/reflection,O
 0x7100094300,188,RegisterEAttributeTargetEnumType,inferred,engine/reflection?,O
 0x71000943bc,4,fn_71000943bc,unknown,unknown,O
-0x71000943c0,984,fn_71000943c0,unknown,unknown,U
+0x71000943c0,984,fn_71000943c0,unknown,unknown,O
 0x7100094798,60,fn_7100094798,unknown,unknown,O
 0x71000947d4,16,fn_71000947d4,unknown,engine/reflection?,O
 0x71000947e4,152,fn_71000947e4,unknown,unknown,O
