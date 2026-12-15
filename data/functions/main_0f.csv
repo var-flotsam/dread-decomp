@@ -5312,7 +5312,7 @@ address,size,name,name_source,subsystem,status
 0x7100fdc7e0,584,fn_7100fdc7e0,unknown,audio?,U
 0x7100fdca28,96,fn_7100fdca28,unknown,audio?,O
 0x7100fdca88,704,fn_7100fdca88,unknown,audio?,O
-0x7100fdcd48,484,fn_7100fdcd48,unknown,audio?,U
+0x7100fdcd48,484,fn_7100fdcd48,unknown,audio?,O
 0x7100fdcf2c,804,fn_7100fdcf2c,unknown,audio?,O
 0x7100fdd250,100,fn_7100fdd250,unknown,audio?,O
 0x7100fdd2b4,500,fn_7100fdd2b4,unknown,audio?,O
