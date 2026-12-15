@@ -8,6 +8,7 @@
 
 struct UnkTreeNode_ovb0254;
 struct UnkViewBox_b0247;
+
 struct UnkUnit300Object_b65a1;
 
 base::math::Vector3 fn_7100211a84(UnkUnit300Object_b65a1* self);

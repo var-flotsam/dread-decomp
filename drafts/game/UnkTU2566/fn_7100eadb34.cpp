@@ -6,6 +6,7 @@
 #include "../../../src/game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2566.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -43,7 +44,6 @@ static_assert(sizeof(UnkRecord118_adb34) == 0x118, "UnkRecord118_adb34 layout");
 
 // As src/game/CMinimapManager/CTunableMinimapManager_Reserve118_b49.cpp defines it.
 struct UnkKeyed118Array_b49;
-void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
 
 struct UnkKeyed118Array_adb34 {
     UnkRecord118_adb34* values;

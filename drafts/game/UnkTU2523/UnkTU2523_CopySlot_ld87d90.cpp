@@ -11,25 +11,21 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-struct UnkOwnedSet_ld87d90 {
-    virtual ~UnkOwnedSet_ld87d90();
+struct UnkSetBase_ld87d90 {
+    char* vtable;
     OwnedErasedValueVector callbacks;  // 0x8
     u32 state;                       // 0x30
-    base::CountedRef owner;        // 0x38
 
-    // Makes this (just constructed) a copy of `other`.
-    void CopyFrom(const UnkOwnedSet_ld87d90& other) {
-        state = 0;
-        *reinterpret_cast<char**>(this) = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
+    UnkSetBase_ld87d90() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), state(0) {}
+};
+
+struct UnkOwnedSet_ld87d90 : UnkSetBase_ld87d90 {
+    base::CountedRef owner;  // 0x38
+
+    inline UnkOwnedSet_ld87d90(const UnkOwnedSet_ld87d90& other) {
+        vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         owner.ptr = nullptr;
-        if (base::RefCounted* p = other.owner.ptr) {
-            ++p->ref_count;
-            if (base::RefCounted* old = owner.ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            owner.ptr = p;
-        }
+        owner.Set(other.owner.ptr);
         state = other.state;
         fn_710023b29c(&callbacks, &other.callbacks);
     }
@@ -53,15 +49,13 @@ void fn_7100d87d90(UnkSlot_ld87d90* self, const UnkSlot_ld87d90* src) {
     case 1:
         self->kind = 1;
         self->id = src->id;
-        new (&self->set) UnkOwnedSet_ld87d90;
-        self->set.CopyFrom(src->set);
+        new (&self->set) UnkOwnedSet_ld87d90(src->set);
         break;
     case 2: {
         auto* refs = reinterpret_cast<const UnkSlotRefs_ld87d90*>(src);
         self->kind = 1;
         self->id = *refs->id;
-        new (&self->set) UnkOwnedSet_ld87d90;
-        self->set.CopyFrom(*refs->set);
+        new (&self->set) UnkOwnedSet_ld87d90(*refs->set);
         break;
     }
     }

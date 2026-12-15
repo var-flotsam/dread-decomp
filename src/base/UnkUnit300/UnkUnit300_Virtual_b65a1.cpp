@@ -1,6 +1,7 @@
 // Unit 300 of tools/tu_map.py (no reflected class): returns what the receiver's own virtual at slot
-// 0x48 returns, a position (three floats, returned in s0-s2: fn_7100212794 reads it there). Names are
-// placeholders.
+// 0x48 returns, a three-float vector returned through x8 (its callers fn_7100212794, fn_71002128f4 and
+// fn_7100213380 read it as one). The tail call passes x8 through, so this function's own code does not
+// show the type. Names are placeholders.
 #include "base/math/Vector3.h"
 #include "types.h"
 

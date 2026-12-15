@@ -1,5 +1,6 @@
 // base::reflection's unit (tools/tu_map.py, unit 2610): builds the lower-case file-path id
 // "subarea_<a>_<b>[_<c>]" from three named ids (fn_7100fa6ad0). Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/UnkPathId_lfa6ad0.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -71,7 +72,8 @@ static inline void CopyLower_lfa6ad0(char* dst, const char* src) {
     }
 }
 
-UnkPathId_lfa6ad0 fn_7100fa6ad0(void* self, const UnkNamedId_lfa6ad0* area, const UnkNamedId_lfa6ad0* first,
+// The first argument register carries nothing: the caller fn_7100fa6954 leaves x0 unloaded.
+UnkPathId_lfa6ad0 fn_7100fa6ad0(UnkNoArg, const UnkNamedId_lfa6ad0* area, const UnkNamedId_lfa6ad0* first,
                                 const UnkNamedId_lfa6ad0* second) {
     char lower[0x100];  // declared first: it sits above both strings in the frame
     UnkInlineString_lfa6ad0 text("SubArea_");

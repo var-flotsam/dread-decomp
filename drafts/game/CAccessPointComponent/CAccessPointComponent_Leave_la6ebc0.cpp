@@ -79,7 +79,6 @@ struct UnkAp_la6ebc0 {
 static_assert(__builtin_offsetof(UnkAp_la6ebc0, field_0x914) == 0x914, "layout");
 
 struct UnkMusicMode;
-void CSoundSystem_SetGroupsMuted(UnkSoundSystemMasks_ovb0074* self, bool on, const u32* mask);
 extern const u64 g_unk_710164b548;
 
 void fn_7100a6ebc0(UnkAp_la6ebc0* self) {
@@ -98,8 +97,9 @@ void fn_7100a6ebc0(UnkAp_la6ebc0* self) {
         const CRntString* name = &char_class->music->name;
         UnkMask mode(MusicModeNone_la6ebc0());
         fn_7100fd90d8(-1.0f, -1.0f, music, name, 4, reinterpret_cast<const UnkMusicMode*>(&mode), 0, 0, nullptr);
+        UnkSoundSystemMasks_ovb0074* sound = reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820);
         alignas(8) u32 mask = 1;
-        CSoundSystem_SetGroupsMuted(reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820), true, &mask);
+        CSoundSystem_SetGroupsMuted(sound, true, &mask);
         self->field_0x914 = 0;
         if (self->user && self->user->target)
             fn_7100d7c828(reinterpret_cast<UnkActor*>(self->user->target), &g_unk_710164b548, false);
