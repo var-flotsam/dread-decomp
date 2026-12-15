@@ -2201,7 +2201,7 @@ address,size,name,name_source,subsystem,status
 0x7100b74b04,68,fn_7100b74b04,unknown,gui?,O
 0x7100b74b48,84,fn_7100b74b48,unknown,gui?,O
 0x7100b74b9c,320,fn_7100b74b9c,unknown,gui?,O
-0x7100b74ce0,696,fn_7100b74ce0,unknown,gui?,U
+0x7100b74ce0,696,fn_7100b74ce0,unknown,gui?,O
 0x7100b74fa0,188,fn_7100b74fa0,unknown,gui?,O
 0x7100b7505c,4,GUI::CScrollMenuEntryItemRenderer::refl_AddAttributes,reflection,gui,O
 0x7100b75060,244,GUI::CScrollMenuEntryItemRenderer::refl_GetClass,reflection,gui,O

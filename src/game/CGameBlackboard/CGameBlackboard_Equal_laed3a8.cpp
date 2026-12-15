@@ -60,6 +60,3 @@ static inline bool Equal(UnkIdFloatsHolder_laed3a8* self, UnkIdFloatsHolder_laed
 }
 
 bool fn_7100aed3a8(UnkIdFloatsHolder_laed3a8* self, UnkIdFloatsHolder_laed3a8* other) { return Equal(self, other); }
-
-// The same code as fn_7100aed3a8, at another address.
-bool fn_7100aedb24(UnkIdFloatsHolder_laed3a8* self, UnkIdFloatsHolder_laed3a8* other) { return Equal(self, other); }

@@ -1,6 +1,7 @@
 // CCharClassMushroomPlatformComponent unit (tools/tu_map.py unit 1345): binds the four states' callbacks to
 // the object, registers each on the state machine (+0x260) once by id, then requests state 1.
 // Names and layouts are placeholders.
+#include "game/UnkStateMachineFind.h"
 #include "types.h"
 
 void fn_710088cfd4();
@@ -26,10 +27,10 @@ struct UnkMushDelegate_l88ab10 {
 struct UnkMushState_l88ab10 {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
+    virtual void Enter(u32 previous_id);
+    virtual void Exit(u32 next_id);
     UnkMushMachine_l88ab10* machine;
-    s32 id;
+    u32 id;
     u8 pad_0x14[0x30 - 0x14];
     UnkMushDelegate_l88ab10 field_0x30;
     UnkMushDelegate_l88ab10 field_0x40;
@@ -48,15 +49,15 @@ struct UnkMushMachine_l88ab10 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkMushState_l88ab10* previous, UnkMushState_l88ab10* next);  // after entering
-    virtual void vf_0x28(UnkMushState_l88ab10* current, UnkMushState_l88ab10* next);   // after leaving
+    virtual void OnEntered(UnkMushState_l88ab10* previous, UnkMushState_l88ab10* next);
+    virtual void OnLeaving(UnkMushState_l88ab10* current, UnkMushState_l88ab10* next);
 
     void* owner;
     UnkMushState_l88ab10* current;
     UnkMushState_l88ab10* previous;
     u32 count;
     u32 states[0x20];  // UnkMushState_l88ab10* entries, 4-byte aligned
-    s32 pending;
+    u32 pending;
     bool busy;
 
     UnkMushState_l88ab10** States() { return reinterpret_cast<UnkMushState_l88ab10**>(states); }
@@ -73,33 +74,33 @@ struct UnkMushMachine_l88ab10 {
         ++count;
     }
 
-    UnkMushState_l88ab10* Find(s32 id) {
-        UnkMushState_l88ab10** end = States() + count;
-        UnkMushState_l88ab10** p = States();
-        for (; p != end; ++p)
-            if ((*p)->id == id)
-                break;
-        return p != end ? *p : nullptr;
+    UnkMushState_l88ab10* Find(u32 state_id) {
+        return FindStateById(States(), count, state_id);
     }
 
     // Switches to the state `id` now unless the machine is busy, in which case it stays pending.
-    void Request(s32 id) {
-        pending = id;
-        if (busy)
+    void ChangeState(u32 state_id) {
+        if (current && current->id == state_id)
             return;
-        if (!current || current->id != id) {
-            if (UnkMushState_l88ab10* next = Find(id)) {
-                if (current) {
-                    current->vf_0x18(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->vf_0x10(previous ? previous->id : 0x7fffffff);
-                vf_0x20(previous, next);
-            }
+        UnkMushState_l88ab10* next = Find(state_id);
+        if (!next)
+            return;
+        if (current) {
+            current->Exit(state_id);
+            OnLeaving(current, next);
         }
-        pending = 0x7fffffff;
+        previous = current;
+        current = next;
+        next->Enter(previous ? previous->id : 0x7fffffff);
+        OnEntered(previous, next);
+    }
+
+    void Request(u32 state_id) {
+        pending = state_id;
+        if (!busy) {
+            ChangeState(state_id);
+            pending = 0x7fffffff;
+        }
     }
 };
 static_assert(__builtin_offsetof(UnkMushMachine_l88ab10, pending) == 0xa4, "layout");

@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 from tools.tests import _path  # noqa: F401
+from tools.tests._whole_tree import whole_tree
 from dread import documented_unknowns as du
 import documented_unknowns as tool
 
@@ -107,6 +108,7 @@ class PinnedUses(unittest.TestCase):
         self.assertIn("is not a source file", du.row_problems([dict(ROW, uses="orig/x.cpp")])[0])
         self.assertEqual(du.row_problems([dict(ROW, uses="src/a.cpp include/b.h")]), [])
 
+    @whole_tree
     def test_the_real_uses(self):   # item E: the two acknowledged files tie through the real path
         import progress
         for rel, fn in (("src/game/CDaivoAIComponent/CDaivoAIComponent_Fields_l4ded68.cpp", "fn_71004ded68"),
@@ -901,6 +903,7 @@ class QualifiedNamesReview(unittest.TestCase):
             self.assertEqual(self.run_on(files, focus, rows), ([], [1]), name)
 
 
+@whole_tree   # (both read every source of the repository; documented_unknowns.py --check runs on main and nightly)
 class Tool(unittest.TestCase):
     def test_the_table_in_this_repository_agrees_with_the_source(self):
         self.assertEqual(du.problems(), [])

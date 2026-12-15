@@ -6,14 +6,13 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2602.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkNamedSlots_lf89e44;
-void fn_7100f89e44(UnkNamedSlots_lf89e44* self);
-void fn_7100fee558(void*, void*);
 
 // The 0x50-byte value the dictionary keeps under a name: a string id and a slots layout, built, moved and
 // destroyed out of line.

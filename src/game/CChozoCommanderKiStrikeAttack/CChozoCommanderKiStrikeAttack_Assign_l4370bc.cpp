@@ -43,8 +43,3 @@ struct UnkRecord_4370bc {
 void fn_71004370bc(UnkRecord_4370bc* self, const UnkRecord_4370bc* other) {
     *self = *other;
 }
-
-// The same code as fn_71004370bc, at another address.
-void fn_7100437038(UnkRecord_4370bc* self, const UnkRecord_4370bc* other) {
-    *self = *other;
-}

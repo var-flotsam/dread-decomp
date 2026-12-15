@@ -3,16 +3,16 @@
 
 The problem. The check job (.github/workflows/check-local.yml) skips as a whole when a run with the same inputs
 already passed, by one hash over every DECOMP_PATHS file. Any change to one of those files, on the branch or on
-main, makes it a new run, and its three slow steps were decided by the pull request's own diff, so they ran again
-every time the branch merged main: the result-used facts (about six minutes), the function list's regeneration
-(about two) and the re-judge of the verdict rows the pull request changes (up to four minutes a row in pass 1). A
-branch that waited behind three merges paid for them four times, with nothing they read having changed.
+main, makes it a new run, and its slow steps were decided by the pull request's own diff, so they ran again
+every time the branch merged main: the result-used facts (about six minutes) and the re-judge of the verdict rows
+the pull request changes (up to four minutes a row in pass 1). A branch that waited behind three merges paid for
+them four times, with nothing they read having changed. (The function list's regeneration, once a third, runs on the
+nightly and manual runs only since 2026-12-15, friction audit A39, so it keeps no record.)
 
 The record. Each of those steps has an input set of its own, and a step that passed writes one line here, keyed by
 the hash of that set at the commit under test:
 
   abi       the result-used facts: the tracked files ABI_PATHS matches
-  fnlist    the function list's regeneration: the tracked files FNLIST_PATHS matches
   verdict   one claim row of data/equivalence.csv judged again: the proof tools (below), the row's address and the
             hash of the whole row (tools/dread/verdict_runs.py row_hash(): digest, verdict, rules, detail, proof,
             cross-check), and for a `tested` or `behaves` row the path and git blob of the source file it was judged
@@ -66,8 +66,8 @@ Everything is printed to standard output: Windows PowerShell 5.1 turns a native 
 error records, which ends a step that sets $ErrorActionPreference to stop.
 
 Usage:
-  python tools/ci_records.py have abi|fnlist
-  python tools/ci_records.py record abi|fnlist
+  python tools/ci_records.py have abi
+  python tools/ci_records.py record abi
   python tools/ci_records.py judged --rows R.txt [--formats F.txt] [--sample S.txt --sample-recorded SR.txt]
   python tools/ci_records.py record verdict --rows AGREED.txt
   python tools/ci_records.py list
@@ -96,7 +96,7 @@ LEDGER = Path("build") / "ci-records" / "passed.tsv"
 FORMAT = "c2"            # the key's format: raise it when a record's meaning changes (c2: the source of tested/behaves)
 MAX_AGE_DAYS = 14        # a record older than this does not count
 KEEP = 20_000            # lines kept when the ledger is trimmed (at twice this)
-STEPS = {"abi": "ABI_PATHS", "fnlist": "FNLIST_PATHS"}   # kind -> the workflow's list of that step's inputs
+STEPS = {"abi": "ABI_PATHS"}   # kind -> the workflow's list of that step's inputs
 SOURCE_VERDICTS = ("tested", "behaves")   # verdicts whose judge (the mutation gate) reads the source text
 SKIPPING_EVENTS = ("pull_request", "push")
 KEY = re.compile(r"^[0-9a-f]{64}$")
@@ -181,7 +181,7 @@ def patterns(root: Path, rev: str = "HEAD") -> dict[str, re.Pattern]:
     """The workflow's path lists at `rev`, read from the committed file (not the working tree's copy)."""
     text = equiv_audit.git_ok(root, "show", f"{rev}:{WORKFLOW}")
     return {k: re.compile(equiv_audit.workflow_pattern(text, k))
-            for k in ("DECOMP_PATHS", "EQUIV_TOOLS", "ABI_PATHS", "FNLIST_PATHS")}
+            for k in ("DECOMP_PATHS", "EQUIV_TOOLS", *STEPS.values())}
 
 
 def proof_tool(path: str, pats: dict[str, re.Pattern]) -> bool:

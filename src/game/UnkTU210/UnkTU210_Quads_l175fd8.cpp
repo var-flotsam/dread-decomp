@@ -1,6 +1,6 @@
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
-// into the frame's vertex buffer. This variant has one rotation, alpha and texture pivot for all
-// particles, and a per-particle size, colour, texture scale and texture angle.
+// into the frame's vertex buffer. This variant has one rotation, alpha and texture scale for all
+// particles, and a per-particle size, colour, texture pivot and texture angle. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
@@ -13,7 +13,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-void fn_7100181eb0(UnkParticleEmitter* self, const base::math::Vector3& direction) {
+void fn_7100175fd8(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
     side.x = 0.0f;
@@ -36,8 +36,8 @@ void fn_7100181eb0(UnkParticleEmitter* self, const base::math::Vector3& directio
     // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     s32 flags = self->sizeFlags;
     f32 add = flags & 2;
-    f32 addX = add * self->scale.x;
-    f32 addY = add * self->scale.y;
+    f32 addX = self->scale.x * add;
+    f32 addY = self->scale.y * add;
     f32 mul = flags & 1;
     f32 mulX = self->scale.x * mul;
     f32 mulY = self->scale.y * mul;
@@ -50,8 +50,13 @@ void fn_7100181eb0(UnkParticleEmitter* self, const base::math::Vector3& directio
         const CVector3D& p = self->position.values[particle];
         const CVector3D& a = self->sizeA.Get(particle);
         const CVector3D& b = self->sizeB.Get(particle);
-        f32 height = addY * (a.y + b.y) + mulY * (a.y * b.y);
-        f32 width = addX * (a.x + b.x) + mulX * (a.x * b.x);
+        f32 sumX = a.x + b.x;
+        f32 sumPartY = addY * (a.y + b.y);
+        f32 sumPartX = addX * sumX;
+        f32 productPartX = mulX * (a.x * b.x);
+        f32 productPartY = mulY * (a.y * b.y);
+        f32 width = sumPartX + productPartX;
+        f32 height = sumPartY + productPartY;
         f32 acrossX = fwd.x * width;
         f32 acrossY = width * fwd.y;
         f32 acrossZ = width * fwd.z;
@@ -70,8 +75,8 @@ void fn_7100181eb0(UnkParticleEmitter* self, const base::math::Vector3& directio
         q.v[0].color[2] = q.v[1].color[2] = q.v[2].color[2] = q.v[3].color[2] = color.rgb[2];
         q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = self->alpha.value;
 
-        // The texture's corners (+-0.5, +-0.5), turned by the particle's angle about the pivot.
-        const CVector2D& uvScale = self->uvScale.Get(indices[i]);
+        // The texture's corners (+-0.5, +-0.5), turned by the particle's angle about its pivot.
+        const CVector2D& pivot = self->uvPivot.Get(indices[i]);
         f32 angle = self->angle.Get(indices[i]);
         f32 s = sinf(angle);
         f32 c = cosf(angle);
@@ -79,8 +84,8 @@ void fn_7100181eb0(UnkParticleEmitter* self, const base::math::Vector3& directio
         f32 sinNegHalf = s * -0.5f;
         f32 cosHalf = c * 0.5f;
         f32 cosNegHalf = c * -0.5f;
-        const CVector2D& pivot = self->uvPivot.value;
-        q.v[0].u = uvScale.x * (cosHalf - sinHalf - pivot.x) + 0.5f;
+        const CVector2D& uvScale = self->uvScale.value;
+        q.v[0].u = (cosHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
         q.v[0].v = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
         q.v[1].u = (cosNegHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
         q.v[1].v = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
