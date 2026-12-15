@@ -1,32 +1,29 @@
-// CAreaFXComponent unit (tools/tu_map.py unit 1263): the point a target is drawn to within a rectangle
-// record: the target's point clamped into the rectangle, then the first collision hit on the segment from
-// there to the target, or the target's own point when nothing is hit. Names and layouts are placeholders.
+// CAreaFXComponent unit: the point a target is drawn to within a rectangle: the target's point clamped into
+// the rectangle, then the first collision hit on the segment from there to the target, or the target's own
+// point when nothing is hit. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
-#include "game/CAreaFXComponent.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-// The rectangle: its low corner, then its high corner.
-struct UnkAreaFXRecord_A5_b66_l7fdc30 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
+struct UnkAreaFXRect_l7fdc30 {
+    f32 lo_x;
+    f32 lo_y;
+    f32 hi_x;
+    f32 hi_y;
 
-    UnkAreaFXRecord_A5_b66_l7fdc30(const UnkAreaFXRecord_A5_b66_l7fdc30& other)
-        : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8),
-          field_0xc(other.field_0xc) {}
+    UnkAreaFXRect_l7fdc30(const UnkAreaFXRect_l7fdc30& other)
+        : lo_x(other.lo_x), lo_y(other.lo_y), hi_x(other.hi_x), hi_y(other.hi_y) {}
 };
 
-struct UnkAreaFXResult_A5_b66 {
+struct UnkAreaFXPoint_l7fdc30 {
     f32 x, y;
 
-    UnkAreaFXResult_A5_b66(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkAreaFXResult_A5_b66(const UnkAreaFXResult_A5_b66& other);
+    UnkAreaFXPoint_l7fdc30(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkAreaFXPoint_l7fdc30(const UnkAreaFXPoint_l7fdc30& other) : x(other.x), y(other.y) {}
 };
 
 struct UnkAreaFXTarget_l7fdc30 {
@@ -84,24 +81,23 @@ struct UnkHitSegment_l7fdc30 {
 };
 
 // v moved into [lo, hi].
-static inline f32 ClampInto_l7fdc30(f32 v, f32 lo, const f32& hi) {
+static inline f32 ClampInto_l7fdc30(f32 v, const f32& lo, const f32& hi) {
+    f32 r = v;
     if (lo > v)
-        return lo;
-    if (hi < v)
-        return hi;
-    return v;
+        r = lo;
+    else if (hi < v)
+        r = hi;
+    return r;
 }
 
-UnkAreaFXResult_A5_b66 fn_71007fdc30(UnkAreaFXRecord_A5_b66_l7fdc30 record, void* a, void* b) {
-    UnkTree* tree = static_cast<UnkTree*>(a);
-    const UnkAreaFXTarget_l7fdc30* target = static_cast<const UnkAreaFXTarget_l7fdc30*>(b);
+UnkAreaFXPoint_l7fdc30 fn_71007fdc30(UnkAreaFXRect_l7fdc30 rect, UnkTree* tree, const UnkAreaFXTarget_l7fdc30* target) {
     f32 x = target->x;
     f32 y = target->y;
-    f32 nx = ClampInto_l7fdc30(x, record.field_0x0, record.field_0x8);
-    f32 ny = ClampInto_l7fdc30(y, record.field_0x4, record.field_0xc);
+    f32 nx = ClampInto_l7fdc30(x, rect.lo_x, rect.hi_x);
+    f32 ny = ClampInto_l7fdc30(y, rect.lo_y, rect.hi_y);
     UnkHitSegment_l7fdc30 segment(nx, ny, x, y);
     UnkHitQuery_l7fdc30 query;
     if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
-        return UnkAreaFXResult_A5_b66(query.hit.point.x, query.hit.point.y);
-    return UnkAreaFXResult_A5_b66(x, y);
+        return UnkAreaFXPoint_l7fdc30(query.hit.point.x, query.hit.point.y);
+    return UnkAreaFXPoint_l7fdc30(x, y);
 }

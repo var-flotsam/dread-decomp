@@ -2,14 +2,14 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
+#include "game/UnkTU270.h"
+#include "game/UnkTU301.h"
 #include "types.h"
 
 struct UnkTreeNode_ovb0254;
 struct UnkViewBox_b0247;
 struct UnkUnit300Object_b65a1;
 
-void fn_71001ec680(base::global::CRntVector<UnkTreeNode_ovb0254>* self, u32 n);
-void fn_710021234c(UnkViewBox_b0247* self);
 base::math::Vector3 fn_7100211a84(UnkUnit300Object_b65a1* self);
 
 struct UnkBoxSlot_l212794 {
@@ -42,7 +42,7 @@ static inline UnkBoxSlot_l212794* SlotAt(UnkBoxArray_l212794* v, u32 index) {
 base::math::Vector3 fn_7100212794(void* unused, UnkBoxArray_l212794* boxes, u32 first, u32 last) {
     base::math::Vector3 sum(0.0f, 0.0f, 0.0f);
     for (u32 i = first; i < last; ++i) {
-        base::math::Vector3 p = fn_7100211a84(reinterpret_cast<UnkUnit300Object_b65a1*>(SlotAt(boxes, i)));
+        base::math::Vector3 p =fn_7100211a84(reinterpret_cast<UnkUnit300Object_b65a1*>(SlotAt(boxes, i)));
         sum.x += p.x;
         sum.y += p.y;
         sum.z += p.z;

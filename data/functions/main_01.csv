@@ -3159,7 +3159,7 @@ address,size,name,name_source,subsystem,status
 0x71001946c0,156,fn_71001946c0,unknown,unknown,O
 0x710019475c,4,operator.delete,symbol,unknown,O
 0x7100194760,304,fn_7100194760,unknown,unknown,m
-0x7100194890,372,fn_7100194890,unknown,unknown,U
+0x7100194890,372,fn_7100194890,unknown,unknown,O
 0x7100194a10,140,fn_7100194a10,unknown,unknown,O
 0x7100194a9c,264,fn_7100194a9c,unknown,unknown,O
 0x7100194ba4,344,fn_7100194ba4,unknown,unknown,O

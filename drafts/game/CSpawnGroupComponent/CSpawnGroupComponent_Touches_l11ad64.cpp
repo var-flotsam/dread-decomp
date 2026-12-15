@@ -46,7 +46,7 @@ struct UnkSpawnCollider_11ad64 {
     u8 pad_0x61[0xf7];
     void* owner;  // 0x158
 
-    UnkSpawnBounds_11ad64 GetBounds() {
+    const UnkSpawnBounds_11ad64& GetBounds() {
         if (dirty)
             UpdateBounds();
         return bounds;
@@ -65,13 +65,16 @@ struct UnkSpawnGroup_11ad64 {
 };
 
 static inline UnkShapeTester_A5_b68* Tester() {
-    UnkShapeTester_A5_b68* t = g_unk_71726a47a0;
-    if (!t) {
-        t = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
+    if (!g_unk_71726a47a0) {
+        UnkShapeTester_A5_b68* t = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
         fn_7100d5134c(t);
         g_unk_71726a47a0 = t;
     }
-    return t;
+    return g_unk_71726a47a0;
+}
+
+static inline base::math::Matrix44 Transform(UnkSpawnCollider_11ad64* shape) {
+    return fn_7100d36a2c(reinterpret_cast<UnkShape*>(shape));
 }
 
 // Two placed shapes against each other, with no filter.
@@ -82,32 +85,27 @@ static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* 
 
 struct UnkSpawnGroupUpdate_ovb0065;
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_710111ad64(UnkSpawnGroupUpdate_ovb0065* group) {
     UnkSpawnGroup_11ad64* self = reinterpret_cast<UnkSpawnGroup_11ad64*>(group);
     UnkSpawnPlayer_11ad64* player = reinterpret_cast<UnkSpawnPlayer_11ad64*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player)
-        return false;
-    if (self->collider) {
-        UnkSpawnCollider_11ad64* other =
-            reinterpret_cast<UnkSpawnCollider_11ad64*>(fn_7100976588(player->movement));
-        if (!other)
-            return false;
-        UnkSpawnBounds_11ad64 mine = self->collider->GetBounds();
-        UnkSpawnBounds_11ad64 theirs = other->GetBounds();
-        if (!(mine.minX <= theirs.maxX && mine.maxX >= theirs.minX && mine.minY <= theirs.maxY &&
-              mine.maxY >= theirs.minY))
-            return false;
-
-        UnkShapeTester_A5_b68* tester = Tester();
-        UnkSpawnCollider_11ad64* collider = self->collider;
-        if (TestShapes(tester, collider->owner, fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider)), other->owner,
-                       fn_7100d36a2c(reinterpret_cast<UnkShape*>(other)))
-                .bits &
-            1)
+    if (player) {
+        if (self->collider) {
+            UnkSpawnCollider_11ad64* other =
+                reinterpret_cast<UnkSpawnCollider_11ad64*>(fn_7100976588(player->movement));
+            if (other) {
+                UnkSpawnBounds_11ad64 a = self->collider->GetBounds();
+                const UnkSpawnBounds_11ad64& b = other->GetBounds();
+                if (b.maxX >= a.minX && ((b.minY <= a.maxY) & (b.maxY >= a.minY) & (b.minX <= a.maxX))) {
+                    UnkShapeTester_A5_b68* tester = Tester();
+                    UnkColliderResult result = TestShapes(tester, self->collider->owner, Transform(self->collider),
+                                                          other->owner, Transform(other));
+                    if (result.bits & 1)
+                        return true;
+                }
+            }
+        } else if (!fn_7100deabe4(g_unk_7101d47310)) {
             return true;
-    } else if (!fn_7100deabe4(g_unk_7101d47310)) {
-        return true;
+        }
     }
     return false;
 }

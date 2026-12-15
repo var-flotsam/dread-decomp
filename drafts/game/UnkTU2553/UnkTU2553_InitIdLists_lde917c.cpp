@@ -7,6 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
+using base::global::StringPoolEntry;
 
 struct UnkRefRegistry {
     u32 count;
@@ -26,10 +27,14 @@ template <class V>
 struct UnkIdMap;
 void fn_7100e06048(UnkIdMap<UnkOwnedList>* self, u32 capacity);
 
+struct UnkKeyId {
+    StringPoolEntry* data;
+};
+
 struct UnkTU2553Manager {
     u8 pad_0x0[0x2450];
     UnkOwnedList* values;
-    CStrId* keys;
+    UnkKeyId* keys;
     u32 count;
     u32 capacity;
     u32 step;
@@ -40,10 +45,21 @@ void fn_7100de917c(UnkTU2553Manager* self) {
     for (CStrId *it = registry.begin(), *e = registry.end(); it != e; ++it) {
         if (self->count == self->capacity)
             fn_7100e06048(reinterpret_cast<UnkIdMap<UnkOwnedList>*>(&self->values), self->step + self->count);
-        CStrId* key = &self->keys[self->count];
-        new (key) CStrId(*it);
+        StringPoolEntry* p = it->data;
+        self->keys[self->count].data = p;
+        if (&g_string_pool->empty != p)
+            ++p->ref_count;
         UnkOwnedList* list = &self->values[self->count];
-        new (list) UnkOwnedList();
+        list->data = nullptr;
+        list->count = 0;
+        list->capacity = 0;
+        list->step = 0;
+        list->field_0x14 = false;
+        list->flags = 0xf;
+        list->allocator = nullptr;
+        list->step = 10;
+        list->field_0x14 = true;
+        list->allocator = GetDefaultAllocator();
         ++self->count;
     }
 }

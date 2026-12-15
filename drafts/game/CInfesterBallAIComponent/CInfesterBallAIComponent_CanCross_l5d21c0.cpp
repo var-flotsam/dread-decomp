@@ -19,22 +19,14 @@ inline bool NormalXIsNear(const UnkSegment2D* seg, f32 target) {
     return IsNear(fn_7100125e78(seg).x, target);
 }
 
-bool fn_71005d21c0(void* self, void* a1, void* a2, bool a3, void* a4, void* a5, void* a6, void* a7, void* a8) {
-    UnkInfesterBallAI_l5d21c0* ai = static_cast<UnkInfesterBallAI_l5d21c0*>(self);
-    const UnkSegment2D* to = static_cast<const UnkSegment2D*>(a2);
-    *static_cast<bool*>(a8) = true;
-    if (fn_71001263bc(static_cast<char*>(a1), static_cast<char*>(a2), 0.001f))
+bool fn_71005d21c0(UnkInfesterBallAI_l5d21c0* self, char* from, char* to, bool check, void* a4, void* a5, void* a6,
+                   void* a7, u8* handled) {
+    *handled = 1;
+    if (fn_71001263bc(from, to, 0.001f))
         return true;
-    if (a3) {
-        if (!ai->field_0x1470d)
-            return false;
-        if (NormalXIsNear(to, -1.0f) || NormalXIsNear(to, 1.0f))
-            return false;
-    } else {
-        if (ai->field_0x1470d)
-            return false;
-        if (NormalXIsNear(to, 1.0f) || NormalXIsNear(to, -1.0f))
-            return false;
+    const UnkSegment2D* seg = reinterpret_cast<const UnkSegment2D*>(to);
+    if (check) {
+        return self->field_0x1470d && !(NormalXIsNear(seg, -1.0f) || NormalXIsNear(seg, 1.0f));
     }
-    return true;
+    return !self->field_0x1470d && !(NormalXIsNear(seg, 1.0f) || NormalXIsNear(seg, -1.0f));
 }
