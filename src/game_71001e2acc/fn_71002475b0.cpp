@@ -11,43 +11,43 @@
 #include "game/UnkTU1601.h"
 #include "game/UnkTU341.h"
 
-struct UnkCallbackSetElem {
+struct UnkCallbackSetElem_71002475b0 {
     UnkCallbackSet_7101a20950 set;
 };
 
 // The cached (index, element) value: empty (0), owned (1) or referring to the iterator's (2).
-struct UnkIterValue {
+struct UnkIterValue_71002475b0 {
     struct Value {
         u32 index;
-        UnkCallbackSetElem element;
+        UnkCallbackSetElem_71002475b0 element;
     };
     alignas(8) u8 storage[sizeof(Value)];
     u32 state;
 
     struct Ref {
         u32* index;
-        UnkCallbackSetElem* element;
+        UnkCallbackSetElem_71002475b0* element;
     };
 
-    UnkIterValue() : state(0) {}
+    UnkIterValue_71002475b0() : state(0) {}
     // An owned value either way: a reference's element is moved into a value of its own.
-    __attribute__((always_inline)) void MoveFrom(UnkIterValue& other) {
+    __attribute__((always_inline)) void MoveFrom(UnkIterValue_71002475b0& other) {
         state = 0;
         Value* value = reinterpret_cast<Value*>(storage);
         if (other.state == 1) {
             state = 1;
             Value* from = reinterpret_cast<Value*>(other.storage);
             value->index = from->index;
-            new (&value->element) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(from->element));
+            new (&value->element) UnkCallbackSetElem_71002475b0(static_cast<UnkCallbackSetElem_71002475b0&&>(from->element));
         } else if (other.state == 2) {
             state = 1;
             const Ref* ref = reinterpret_cast<const Ref*>(other.storage);
-            UnkCallbackSetElem* element = ref->element;
+            UnkCallbackSetElem_71002475b0* element = ref->element;
             value->index = *ref->index;
-            new (&value->element) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(*element));
+            new (&value->element) UnkCallbackSetElem_71002475b0(static_cast<UnkCallbackSetElem_71002475b0&&>(*element));
         }
     }
-    ~UnkIterValue() {
+    ~UnkIterValue_71002475b0() {
         if (state == 2) {
         } else if (state == 1) {
             reinterpret_cast<Value*>(storage)->~Value();
@@ -63,10 +63,10 @@ struct UnkIterValue {
 template <void (*Sync)(void*)>
 struct UnkIter {
     u32 index;
-    UnkCallbackSetElem* element;
-    UnkIterValue current;
+    UnkCallbackSetElem_71002475b0* element;
+    UnkIterValue_71002475b0 current;
 
-    UnkIter(u32 index, UnkCallbackSetElem* element);
+    UnkIter(u32 index, UnkCallbackSetElem_71002475b0* element);
     inline UnkIter& operator=(const UnkIter& other) {
         if (this != &other) {
             index = other.index;
@@ -78,7 +78,7 @@ struct UnkIter {
 };
 
 template <void (*Sync)(void*)>
-inline UnkIter<Sync>::UnkIter(u32 index, UnkCallbackSetElem* element) : index(index), element(element) {
+inline UnkIter<Sync>::UnkIter(u32 index, UnkCallbackSetElem_71002475b0* element) : index(index), element(element) {
     Sync(this);
 }
 
@@ -86,7 +86,7 @@ inline UnkIter<Sync>::UnkIter(u32 index, UnkCallbackSetElem* element) : index(in
 struct UnkCallbackSetVector_71002475b0;
 // PushBack of a copy (one per array type)
 struct UnkCallbackSetVector_71002475b0 {
-    UnkCallbackSetElem* data;
+    UnkCallbackSetElem_71002475b0* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -95,7 +95,7 @@ struct UnkCallbackSetVector_71002475b0 {
     base::IAllocator* allocator;
 
     template <void (*Reserve)(UnkCallbackSetVector_71002475b0*, u32),
-              void (*PushBack)(UnkCallbackSetVector_71002475b0*, const UnkCallbackSetElem*)>
+              void (*PushBack)(UnkCallbackSetVector_71002475b0*, const UnkCallbackSetElem_71002475b0*)>
     void CopyConstruct(const UnkCallbackSetVector_71002475b0& other) {
         data = nullptr;
         count = 0;
@@ -105,21 +105,21 @@ struct UnkCallbackSetVector_71002475b0 {
         flags = other.flags;
         allocator = other.allocator;
         Reserve(this, other.capacity);
-        for (const UnkCallbackSetElem *p = other.data, *end = p + other.count; p != end; ++p)
+        for (const UnkCallbackSetElem_71002475b0 *p = other.data, *end = p + other.count; p != end; ++p)
             PushBack(this, p);
     }
 
     void Reserve(u32 n) {
         if (capacity >= n)
             return;
-        UnkCallbackSetElem* p =
-            static_cast<UnkCallbackSetElem*>(allocator->Allocate((u64)n * sizeof(UnkCallbackSetElem), 8, flags));
+        UnkCallbackSetElem_71002475b0* p =
+            static_cast<UnkCallbackSetElem_71002475b0*>(allocator->Allocate((u64)n * sizeof(UnkCallbackSetElem_71002475b0), 8, flags));
         if (data) {
-            UnkCallbackSetElem* src = data;
-            UnkCallbackSetElem* dst = p;
+            UnkCallbackSetElem_71002475b0* src = data;
+            UnkCallbackSetElem_71002475b0* dst = p;
             for (u32 i = 0; i < count; ++i, ++dst, ++src) {
-                new (dst) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(*src));
-                src->~UnkCallbackSetElem();
+                new (dst) UnkCallbackSetElem_71002475b0(static_cast<UnkCallbackSetElem_71002475b0&&>(*src));
+                src->~UnkCallbackSetElem_71002475b0();
             }
             allocator->Free(data);
         }
@@ -130,11 +130,11 @@ struct UnkCallbackSetVector_71002475b0 {
     void Erase(u32 index) {
         if (index >= count)
             return;
-        data[index].~UnkCallbackSetElem();
+        data[index].~UnkCallbackSetElem_71002475b0();
         for (u64 i = index; i < count - 1; ++i) {
-            UnkCallbackSetElem* e = &data[i];
-            new (e) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(e[1]));
-            (&data[i])[1].~UnkCallbackSetElem();  // not data[i + 1], which indexes differently
+            UnkCallbackSetElem_71002475b0* e = &data[i];
+            new (e) UnkCallbackSetElem_71002475b0(static_cast<UnkCallbackSetElem_71002475b0&&>(e[1]));
+            (&data[i])[1].~UnkCallbackSetElem_71002475b0();  // not data[i + 1], which indexes differently
         }
         --count;
     }
@@ -148,7 +148,7 @@ struct UnkCallbackSetVector_71002475b0 {
 
     // Reserve is this array type's out-of-line copy of Reserve.
     template <void (*Reserve)(UnkCallbackSetVector_71002475b0*, u32)>
-    void Insert(UnkCallbackSetElem&& value, u32 index) {
+    void Insert(UnkCallbackSetElem_71002475b0&& value, u32 index) {
         if (index == count) {
             u32 n = count;
             u32 new_capacity = capacity;
@@ -158,24 +158,24 @@ struct UnkCallbackSetVector_71002475b0 {
                 for (;;) {
                 }
             Reserve(this, new_capacity);
-            new (&data[count]) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(value));
+            new (&data[count]) UnkCallbackSetElem_71002475b0(static_cast<UnkCallbackSetElem_71002475b0&&>(value));
         } else {
             Reserve(this, GrownCapacity());
             for (u32 i = count - 1; i >= index; --i) {
-                UnkCallbackSetElem* e = &data[i];
-                new (&e[1]) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(*e));
-                data[i].~UnkCallbackSetElem();
+                UnkCallbackSetElem_71002475b0* e = &data[i];
+                new (&e[1]) UnkCallbackSetElem_71002475b0(static_cast<UnkCallbackSetElem_71002475b0&&>(*e));
+                data[i].~UnkCallbackSetElem_71002475b0();
                 if (i == 0)
                     break;
             }
-            new (&data[index]) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(value));
+            new (&data[index]) UnkCallbackSetElem_71002475b0(static_cast<UnkCallbackSetElem_71002475b0&&>(value));
         }
         ++count;
     }
 
     void Truncate(u32 size) {
         for (u64 i = size; i < count; ++i)
-            data[i].~UnkCallbackSetElem();
+            data[i].~UnkCallbackSetElem_71002475b0();
         count = size;
     }
 };
