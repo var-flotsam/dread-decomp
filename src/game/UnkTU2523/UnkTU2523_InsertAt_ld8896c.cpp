@@ -12,16 +12,21 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-struct UnkOwnedSet_ld8865c {
-    virtual ~UnkOwnedSet_ld8865c();
+// A callback set (0x40 bytes). Its vtable is the callback base's (g_unk_7101a20998) while the base part is
+// built and the set's own (g_unk_7101a33fa0) after; the first slot of either is the destructor.
+struct UnkOwnedSet_ld8896c {
+    void** vtable;                     // 0x0
     OwnedErasedValueVector callbacks;  // 0x8
-    u32 state;                       // 0x30
-    base::CountedRef owner;        // 0x38
+    u32 state;                         // 0x30
+    base::CountedRef owner;            // 0x38
 
-    // Makes this (just constructed) a copy of `other`.
-    void CopyFrom(const UnkOwnedSet_ld8865c& other) {
+    // Builds the base part: the callback base's vtable and an empty callback vector.
+    UnkOwnedSet_ld8896c() : vtable(&g_unk_7101a20998[2]) {}
+
+    // Makes this (just constructed) a copy of `other`, with the set's own vtable.
+    void CopyFrom(const UnkOwnedSet_ld8896c& other) {
         state = 0;
-        *reinterpret_cast<char**>(this) = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
+        vtable = &g_unk_7101a33fa0[2];
         owner.ptr = nullptr;
         if (base::RefCounted* p = other.owner.ptr) {
             ++p->ref_count;
@@ -34,12 +39,15 @@ struct UnkOwnedSet_ld8865c {
         state = other.state;
         fn_710023b29c(&callbacks, &other.callbacks);
     }
+
+    // Destroys this through its vtable.
+    void Destroy() { reinterpret_cast<void (*)(UnkOwnedSet_ld8896c*)>(vtable[0])(this); }
 };
-static_assert(sizeof(UnkOwnedSet_ld8865c) == 0x40, "layout");
+static_assert(sizeof(UnkOwnedSet_ld8896c) == 0x40, "layout");
 
 void fn_7100d8896c(base::global::CRntVector<UnkEntry_b43a3>* vector, const UnkEntry_b43a3* entry, u32 index) {
-    auto* self = reinterpret_cast<base::global::CRntVector<UnkOwnedSet_ld8865c>*>(vector);
-    auto* value = reinterpret_cast<const UnkOwnedSet_ld8865c*>(entry);
+    auto* self = reinterpret_cast<base::global::CRntVector<UnkOwnedSet_ld8896c>*>(vector);
+    auto* value = reinterpret_cast<const UnkOwnedSet_ld8896c*>(entry);
     u32 n = self->count;
     if (n == index) {
         fn_7100d8865c(vector, entry);
@@ -48,13 +56,13 @@ void fn_7100d8896c(base::global::CRntVector<UnkEntry_b43a3>* vector, const UnkEn
     if (self->capacity <= n && self->step != 0) {
         u32 capacity = self->GrownCapacity(n);
         if (self->capacity < capacity) {
-            UnkOwnedSet_ld8865c* fresh = static_cast<UnkOwnedSet_ld8865c*>(
-                self->allocator->Allocate((u64)capacity * sizeof(UnkOwnedSet_ld8865c), 8, self->flags));
-            if (UnkOwnedSet_ld8865c* src = self->data) {
-                UnkOwnedSet_ld8865c* dst = fresh;
+            UnkOwnedSet_ld8896c* fresh = static_cast<UnkOwnedSet_ld8896c*>(
+                self->allocator->Allocate((u64)capacity * sizeof(UnkOwnedSet_ld8896c), 8, self->flags));
+            if (UnkOwnedSet_ld8896c* src = self->data) {
+                UnkOwnedSet_ld8896c* dst = fresh;
                 for (u32 i = 0; i < self->count; ++i) {
                     fn_71007b1928(dst, src);
-                    (src++)->~UnkOwnedSet_ld8865c();
+                    (src++)->Destroy();
                     ++dst;
                 }
                 self->allocator->Free(self->data);
@@ -66,14 +74,14 @@ void fn_7100d8896c(base::global::CRntVector<UnkEntry_b43a3>* vector, const UnkEn
     }
     // The entries from the last down to the index move up one place (the index runs through -1 when it is 0).
     for (u32 i = n - 1; i >= index; --i) {
-        UnkOwnedSet_ld8865c* from = &self->data[i];
+        UnkOwnedSet_ld8896c* from = &self->data[i];
         fn_71007b1928(from + 1, from);
-        self->data[i].~UnkOwnedSet_ld8865c();
+        self->data[i].Destroy();
         if (i == 0)
             break;
     }
-    UnkOwnedSet_ld8865c* e = &self->data[index];
-    new (e) UnkOwnedSet_ld8865c;
+    UnkOwnedSet_ld8896c* e = &self->data[index];
+    new (e) UnkOwnedSet_ld8896c;
     e->CopyFrom(*value);
     ++self->count;
 }

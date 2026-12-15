@@ -35,7 +35,8 @@ build/verify/<version>/baseline.txt; the first run builds it with tools/check.py
 before anything else. A function counts as a regression when it was O there and is not O now
 (it no longer matches, or nothing in src/ defines it any more).
 
-verify.py holds check.py's lock (build/check/<version>/check.lock, tools/dread/runlock.py) for its whole run, so
+verify.py holds check.py's lock (build/check/<version>/check.lock, or under DREAD_CHECK_CACHE as check.py's;
+tools/dread/runlock.py) for its whole run, so
 no other check.py or verify.py, from this checkout or one sharing build/, runs between its steps; the check.py it
 starts runs under that lock. --wait is how long to wait for another run that holds it (minutes, default 30).
 
@@ -46,6 +47,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -113,6 +115,13 @@ def policy_files() -> list[str]:
     return sorted(set(policy_check.tracked(None)) | set(changed_paths.untracked(ROOT)))
 
 
+def check_cache_dir(version: str) -> Path:
+    """The folder whose lock check.py takes (check.cache_dir): build/check/<version>, or
+    <DREAD_CHECK_CACHE>/<version>, so that this run's lock guards the cache its check.py uses."""
+    other = os.environ.get("DREAD_CHECK_CACHE")
+    return ROOT / other / version if other else ROOT / "build" / "check" / version
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
@@ -121,7 +130,7 @@ def main() -> int:
                     help="how long to wait for another run that holds build/check/<version>/ (default 30)")
     args = ap.parse_args()
     try:
-        with runlock.RunLock(ROOT / "build" / "check" / args.version, "verify.py", wait=max(0.0, args.wait) * 60,
+        with runlock.RunLock(check_cache_dir(args.version), "verify.py", wait=max(0.0, args.wait) * 60,
                              worktree=ROOT):
             return run_steps(args)
     except runlock.Busy as e:
@@ -295,4 +304,5 @@ def run_steps(args: argparse.Namespace) -> int:
 
 
 if __name__ == "__main__":
+    runlock.contain_children()   # its check.py and that one's compilers die with it (Windows), as check.py's do
     sys.exit(main())

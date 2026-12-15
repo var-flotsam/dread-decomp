@@ -82,7 +82,9 @@ class Main(unittest.TestCase):
         }
         self.calls = []
         self.problems = {}
+        env = {k: v for k, v in os.environ.items() if k != "DREAD_CHECK_CACHE"}
         for p in (mock.patch.object(verify, "ROOT", self.root),
+                  mock.patch.dict(os.environ, env, clear=True),
                   mock.patch.object(verify, "run", self.fake_run),
                   mock.patch.object(verify.policy_check, "tracked", lambda base: ["a.txt"]),
                   mock.patch.object(verify.policy_check, "problems", lambda f: self.problems.get(f, [])),
@@ -225,6 +227,21 @@ class Main(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(seen, [("verify.py", True)] * 2)
         self.assertFalse((self.root / "build" / "check" / "9.9.9" / runlock.LOCK_NAME).exists())
+
+    def test_the_lock_moves_with_the_cache(self):
+        # DREAD_CHECK_CACHE moves check.py's cache and lock; verify.py's lock goes with them.
+        seen = []
+        real = self.fake_run
+
+        def run(script, *args):
+            if script == "tools/check.py":
+                seen.append(runlock.read_holder(self.root / "other-cache" / "9.9.9" / runlock.LOCK_NAME).command)
+            return real(script, *args)
+        with mock.patch.dict(os.environ, {"DREAD_CHECK_CACHE": "other-cache"}), mock.patch.object(verify, "run", run):
+            rc, _ = self.run_main()
+        self.assertEqual(rc, 0)
+        self.assertEqual(seen, ["verify.py"] * 2)
+        self.assertFalse((self.root / "build" / "check" / "9.9.9").exists())
 
     def test_duplicates_fail(self):
         self.outputs[("tools/check.py", True)] = (0, status("0x7100000100") + ["DUPLICATE 0x7100000100 a.cpp b.cpp"])
