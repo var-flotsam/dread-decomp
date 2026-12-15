@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CAccessPointComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkTU341.h"
@@ -17,8 +18,6 @@
 using base::global::CRntVector;
 using base::global::CStrId;
 
-extern void* g_unk_7101a8fe10[];
-extern void* g_unk_7101a90320[];
 extern void* g_unk_7101a90270[];
 void fn_7100a73c74();
 void fn_7100a72a28(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones

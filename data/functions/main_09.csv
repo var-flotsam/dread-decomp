@@ -2502,7 +2502,7 @@ address,size,name,name_source,subsystem,status
 0x71009832e4,368,fn_71009832e4,unknown,unknown,O
 0x7100983454,72,fn_7100983454,unknown,unknown,O
 0x710098349c,1236,fn_710098349c,unknown,game/player?,U
-0x7100983970,488,fn_7100983970,unknown,engine/reflection?,U
+0x7100983970,488,fn_7100983970,unknown,engine/reflection?,O
 0x7100983b58,680,fn_7100983b58,unknown,game/player?,U
 0x7100983e00,1252,fn_7100983e00,unknown,game/player?,U
 0x71009842e4,640,fn_71009842e4,unknown,game/player?,U

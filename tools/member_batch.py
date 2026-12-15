@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# FROZEN (owner, 2026-12-15, friction audit B55): the Claude API batch tools do not run (owner, 2026-12-04), so no
+# hardening, reviews or refactors until API runs resume. Keep it importable; do not extend it.
 """Give hand-written view structs' placeholder members (`field_0x..`) the names the game's reflection already has,
 through the Claude Message Batches API, with a spend cap of its own.
 

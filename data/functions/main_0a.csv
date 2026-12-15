@@ -2746,7 +2746,7 @@ address,size,name,name_source,subsystem,status
 0x7100a6c5b8,388,CAccessPointComponent::CTunableAccessPointComponent::refl_InitClass,reflection,game/components,O
 0x7100a6c73c,696,fn_7100a6c73c,unknown,game/components?,O
 0x7100a6c9f4,1108,fn_7100a6c9f4,unknown,game/components?,O
-0x7100a6ce48,1380,fn_7100a6ce48,unknown,unknown,U
+0x7100a6ce48,1380,fn_7100a6ce48,unknown,unknown,O
 0x7100a6d3ac,44,fn_7100a6d3ac,unknown,engine/reflection?,O
 0x7100a6d3d8,28,fn_7100a6d3d8,unknown,unknown,O
 0x7100a6d3f4,36,fn_7100a6d3f4,unknown,unknown,O
@@ -2769,7 +2769,7 @@ address,size,name,name_source,subsystem,status
 0x7100a6e870,28,CAccessPointComponent_GetUsableInitAction,inferred,unknown,O
 0x7100a6e88c,24,fn_7100a6e88c,unknown,game/components?,O
 0x7100a6e8a4,796,fn_7100a6e8a4,unknown,game/components?,O
-0x7100a6ebc0,400,fn_7100a6ebc0,unknown,audio?,U
+0x7100a6ebc0,400,fn_7100a6ebc0,unknown,audio?,O
 0x7100a6ed50,508,fn_7100a6ed50,unknown,unknown,O
 0x7100a6ef4c,2980,fn_7100a6ef4c,unknown,unknown,U
 0x7100a6faf0,852,fn_7100a6faf0,unknown,unknown,O
@@ -5658,7 +5658,7 @@ address,size,name,name_source,subsystem,status
 0x7100aee72c,48,fn_7100aee72c,unknown,unknown,O
 0x7100aee75c,444,fn_7100aee75c,unknown,engine/reflection?,O
 0x7100aee918,448,fn_7100aee918,unknown,engine/reflection?,O
-0x7100aeead8,652,fn_7100aeead8,unknown,engine/reflection?,U
+0x7100aeead8,652,fn_7100aeead8,unknown,engine/reflection?,O
 0x7100aeed64,456,fn_7100aeed64,unknown,engine/reflection?,O
 0x7100aeef2c,324,fn_7100aeef2c,unknown,engine/reflection?,O
 0x7100aef070,360,fn_7100aef070,unknown,engine/reflection?,O

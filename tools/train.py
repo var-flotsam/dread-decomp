@@ -414,8 +414,7 @@ def body_of(result: Result) -> str:
         lines.append(f"| #{m.number} | `{m.sha[:12]}` | `{title}` |")
     if result.left:
         lines += ["", "Left behind:", ""] + [f"- #{n}: {why}" for n, why in result.left]
-    lines += ["", "## Progress", "", "The members' own figures.", "", "## Cost", "",
-              "None of its own: each member carries its line."]
+    lines += ["", "## Progress", "", "The members' own figures."]
     return "\n".join(lines) + "\n"
 
 

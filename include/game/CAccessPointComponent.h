@@ -10,3 +10,7 @@ struct UnkNamedIds;
 
 extern UnkTunable g_unk_717274ec40;
 void fn_7100a72af4(UnkNamedIds* self);
+void fn_7100a73ec8(UnkNamedIds* self);
+extern void* g_unk_7101a8fe10[];
+extern void* g_unk_7101a90320[];
+extern const u64 g_unk_710164b548;  // A read-only id the access point hands its user's target and its link.

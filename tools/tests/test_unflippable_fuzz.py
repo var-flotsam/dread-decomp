@@ -48,6 +48,7 @@ import sys
 import unittest
 
 from tools.tests import _path  # noqa: F401
+from tools.tests._whole_tree import whole_tree
 from dread import branch_ranges as br
 from dread import unflippable as uf
 
@@ -976,6 +977,7 @@ class Encodings(unittest.TestCase):
         self.assertEqual(seen, set(want))
 
 
+@whole_tree   # (the fuzz run; the encodings above still run on every pull request)
 class Fuzz(unittest.TestCase):
     def test_no_proved_outcome_is_ever_taken(self):
         stats = fuzz(FUNCTIONS, 20261213)

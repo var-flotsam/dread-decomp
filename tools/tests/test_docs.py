@@ -46,10 +46,11 @@ class Handoff(unittest.TestCase):
 
 
 class Commands(unittest.TestCase):
-    def test_every_tool_has_a_group_and_the_index_is_current(self):
+    def test_every_tool_has_a_group(self):
+        # (docs/commands.md itself is not tracked: tools/gen_commands.py writes it locally; friction audit A66)
         text, other = gen_commands.render()
         self.assertEqual(other, [])
-        self.assertEqual(gen_commands.OUT.read_text(encoding="utf-8"), text)
+        self.assertTrue(text)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ tools/rename.py --check, tools/lost_matches.py) list the files they read with fi
 than from `git ls-files` / `git ls-tree` / `git diff --name-only` text, so a non-ASCII src/ name is read like any
 other; and they refuse a name with a control character (refuse_control), as tools/policy_check.py does, since no
 project file needs one. tools/fnlist_check.py does the same with its own `-z` calls (it loads no more modules
-than the self-hosted job's FNLIST_PATHS lists).
+than it needs).
 
 The other tools that list files read them the same way (tracked(), untracked(), own_files(), dirs(),
 worktree_changes(); unquoted_lines() for a git that answers text through a stand-in): tools/progress.py,

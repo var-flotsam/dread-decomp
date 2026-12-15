@@ -1,3 +1,5 @@
+# FROZEN (owner, 2026-12-15, friction audit B55): this serves tools/match_batch.py, which does not run (owner,
+# 2026-12-04). No further hardening until API runs resume. Keep it importable; do not extend it.
 """The first-draft pool of tools/match_batch.py: which never-attempted functions to ask about, what a request
 shows of each, and the rules that decide whether to send another batch of a size band.
 

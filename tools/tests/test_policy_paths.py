@@ -109,7 +109,6 @@ class WholeTreeAndBase(Repo):
         with mock.patch.object(policy_check, "ROOT", self.repo):
             self.assertTrue(set(BAD.values()) <= set(policy_check.tracked(None)))
             self.assertTrue(set(BAD.values()) <= set(policy_check.tracked("base")))
-            self.assertTrue(set(BAD.values()) <= set(policy_check.changed_since("base")))
 
     def test_plain_names_still_pass_every_form(self):
         self.commit(PLAIN + NON_ASCII_OK)

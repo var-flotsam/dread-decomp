@@ -174,11 +174,36 @@ class Limits(Harness):
         self.objects[0] = asmdiff.ObjFunction("fn_7100000100", BL + RET, {})
         ok = subprocess.CompletedProcess([], 0, "", "")
         self.build = [ok, trymatch.limited.MemoryLimitExceeded(["clang"], 300)]
-        rc, out = self.run_main("--compile-memory", "300", str(self.src))
+        rc, out = self.run_main("--alias-probe", "--compile-memory", "300", str(self.src))
         self.assertEqual(rc, 1)
         self.assertIn("  ALIAS  not tried: exceeded the memory limit (300 MiB)", out)
         self.assertEqual(self.limits, [(30.0, 300), (30.0, 300)])
         self.assertEqual(self.commands[-1][2], ["-fstrict-aliasing"])   # the probe's compile
+
+    def test_the_alias_probe_is_off_by_default(self):
+        self.results = [res("fn_7100000100", 0x7100000100, False)]
+        self.objects[0] = asmdiff.ObjFunction("fn_7100000100", BL + RET, {})
+        for argv in ((), ("--no-alias-probe",)):
+            with self.subTest(argv=argv):
+                self.commands.clear()
+                rc, out = self.run_main(*argv, str(self.src))
+                self.assertEqual(rc, 1)
+                self.assertNotIn("ALIAS", out)
+                self.assertEqual(len(self.commands), 1)   # one compile: no probe
+
+    def test_the_tree_wide_checks_run_only_on_a_match(self):
+        calls = []
+
+        def checks(*a, **k):
+            calls.append(a)
+            return trymatch.check.ObjectChecks({}, {}, {}, {}, True)
+        with mock.patch.object(trymatch.check, "object_checks", checks):
+            self.results = [res("fn_7100000100", 0x7100000100, False)]
+            self.run_main(str(self.src))
+            self.assertEqual(calls, [])   # nothing matched: the whole tree's index is not read
+            self.results = [res("fn_7100000100", 0x7100000100)]
+            self.run_main(str(self.src))
+            self.assertEqual(len(calls), 1)
 
     def test_the_lean_kit_grades_a_worker_s_text_as_a_model_s(self):
         import importlib.util
@@ -192,7 +217,6 @@ class Limits(Harness):
             seen.append(cmd)
             return subprocess.CompletedProcess(cmd, 0, "1/1 functions match\n", "")
         with mock.patch.object(mod, "OUT", self.root / "lean"), mock.patch.object(mod.subprocess, "run", run), \
-                mock.patch.object(mod, "verifier_refusal", lambda: None), \
                 mock.patch.object(mod.sys, "argv", ["try.py", str(self.src), "--", "-fno-inline"]), \
                 contextlib.redirect_stdout(io.StringIO()):
             mod.main()

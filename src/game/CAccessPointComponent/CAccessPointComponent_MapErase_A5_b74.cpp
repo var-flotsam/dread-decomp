@@ -5,12 +5,12 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CAccessPointComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkNamedIds;
-void fn_7100a73ec8(UnkNamedIds* self);
 
 struct UnkAccessPointMap_A5_b74;
 

@@ -5,6 +5,7 @@
 
 #include "base/math/Matrix44.h"
 #include "game/CSamusGrappleMovementState.h"
+#include "game/UnkTurnTarget_l983970.h"
 #include "types.h"
 
 base::math::Matrix44 fn_7100078d1c(f32 angle);
@@ -12,13 +13,6 @@ base::math::Matrix44 fn_7100078d1c(f32 angle);
 struct UnkGrappleTunable_l983970 {
     u8 pad_0x0[0x78];
     f32 field_0x78;
-};
-
-struct UnkTurnTarget_l983970 {
-    f32 field_0x0;
-    u8 pad_0x4[0x78 - 0x4];
-    base::math::Matrix44 matrix;     // 0x78
-    base::math::Matrix44 transform;  // 0xb8
 };
 
 // The matrix with its translation column cleared.
