@@ -491,7 +491,8 @@ jobs:
           exit $rc
       # One name, one address (tools/name_check.py --strict, review of 2026-12-01, V1): the references check.py
       # cannot resolve are compared with each other, so a name that points to two places in the original fails.
-      # Reads the objects the step above built; prints counts and names only.
+      # Reads the objects the step above built, and leaves the references to virtual tables it collected in the same
+      # pass for the vtable addresses step below (friction audit B45); prints counts and names only.
       - name: Unresolved names (tools/name_check.py --strict)
         shell: powershell
         run: |

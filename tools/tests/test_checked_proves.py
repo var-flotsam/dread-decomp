@@ -133,15 +133,19 @@ class GotReferences(unittest.TestCase):
         self.assertEqual(name_check.slot_failures(known), [])
 
     def test_strict_fails_on_an_unrecorded_slot(self):
-        def collect(version, only=None, slots=None, regions=None):
+        def collect(version, only=None, slots=None, regions=None, vtables=None):
             slots[TARGET] = {PAGE + 8, PAGE + 0x2000}
             return {}, {}, lambda a: None
         out = io.StringIO()
+        written = mock.Mock()   # (the vtable references main leaves for gen_vtable_addresses: none here)
         with mock.patch.object(name_check, "collect", collect), mock.patch.object(name_check, "read_shared", dict), \
+                mock.patch.object(name_check, "collection_key", lambda version: "key"), \
+                mock.patch.object(name_check, "write_vtables", written), \
                 mock.patch("sys.argv", ["name_check.py", "--version", "9.9.9", "--strict"]), \
                 contextlib.redirect_stdout(out):
             self.assertEqual(name_check.main(), 1)
         self.assertIn(f"GOT-SLOTS  {TARGET:#x}", out.getvalue())
+        written.assert_called_once_with("9.9.9", "key", {})
 
 
 @unittest.skipIf(asmdiff is None, "pyelftools not installed")
