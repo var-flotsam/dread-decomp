@@ -172,14 +172,6 @@ python tools/abi_facts.py --version 2.1.0 --export-json build/port/abi_args.json
 python tools/abi_facts.py --version 2.1.0 --check-result-used
 ```
 
-### `tools/compiler_matrix.py`
-
-Compile a set of reconstructed functions with every candidate toolchain and flag set, and score each configuration against the original binary with tools/asmdiff.py.
-
-```sh
-python tools/compiler_matrix.py --version 2.1.0 [--set leaf|nonleaf] [--only 9.0.1,10.0.0]
-```
-
 ### `tools/libcheck_lua.py`
 
 Identify the embedded Lua 5.1 release and its build flags.
@@ -333,17 +325,6 @@ python tools/nearcopy.py --version 2.1.0 --refs U O
 python tools/nearcopy.py --version 2.1.0 --land [ADDR ...] [--write] [--no-family] [--over-ceiling] [--json OUT]
 ```
 
-### `tools/idiom.py`
-
-Find matched functions whose original code has the instructions a near-miss draft gets wrong.
-
-```sh
-python tools/idiom.py --version 2.1.0 drafts/game/Foo/fn_7101178564.cpp
-python tools/idiom.py --version 2.1.0 0x7101178564           # the draft drafts/INDEX.csv lists for it
-python tools/idiom.py --version 2.1.0 FILE.cpp --top 5 --context 3 [--address ADDR] [--no-lines]
-python tools/idiom.py --version 2.1.0 --reindex              # rebuild the index from scratch
-```
-
 ### `tools/hubs.py`
 
 Hub functions: which `U` functions to match next, from the direct-call graph.
@@ -352,15 +333,6 @@ Hub functions: which `U` functions to match next, from the direct-call graph.
 python tools/hubs.py --version 2.1.0 [--top 40] [--boot] [--min-size B] [--max-size B] [--json]
 python tools/hubs.py --version 2.1.0 --ready [--boot] [--top 40]
 python tools/hubs.py --version 2.1.0 --callers 0x7100123456 [--boot] [--top 0]
-```
-
-### `tools/shape_census.py`
-
-Shape census: group the functions nothing in src/ defines by size and mnemonic sequence.
-
-```sh
-python tools/shape_census.py --version 2.1.0 [--min 5] [--max-size 2048] [--top 30]
-python tools/shape_census.py --version 2.1.0 --family 7100123456
 ```
 
 ### `tools/objdiff_gen.py`
@@ -1039,14 +1011,6 @@ python tools/boot_distance.py --version 2.1.0 --expect fn_7100015c70
 python tools/boot_distance.py --version 2.1.0 --no-build --timeout 300   # rerun the boot only
 python tools/boot_distance.py --version 2.1.0 --no-lifted --out build/boot_nolift
 python tools/boot_distance.py --version 2.1.0 --nvn   # with the NVN shim, in the Vulkan image (lavapipe)
-```
-
-### `tools/forwarded_args.py`
-
-Matched functions whose original reads argument registers beyond the parameters they declare.
-
-```sh
-python tools/forwarded_args.py --version 2.1.0 [--calls] [--open] [--boot] [--json OUT] [--file SRC]
 ```
 
 ### `tools/recomp_trace.py`

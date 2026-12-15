@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# FROZEN (owner, 2026-12-15, friction audit B55): the Claude API batch tools do not run (owner, 2026-12-04), so no
+# hardening, reviews or refactors until API runs resume. Keep it importable; do not extend it.
 """Review, and propose, inferred function names through the Claude Message Batches API, with a hard spend stop.
 
 The inferred-names tier (CLAUDE.md, "Names") needs every name checked by a reader that did not choose it
