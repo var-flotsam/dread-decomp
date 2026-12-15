@@ -174,7 +174,7 @@ def remove_worktree(dest: Path, main: Path) -> int:
     if r.returncode != 0:
         print(f"git worktree remove failed: {r.stderr.strip()[-300:]}")
         return 1
-    print(f"removed    {dest} (its branch stays)")
+    print(f"removed    {dest} (its branch, if it had one, stays)")
     return 0
 
 
