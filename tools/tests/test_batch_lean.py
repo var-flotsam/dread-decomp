@@ -1329,6 +1329,22 @@ class LiveQueues(unittest.TestCase):
         me = self.tree("me", [{"addr": "7100000100", "status": "running"}])
         self.assertEqual(self.found([me]), {})
 
+    def test_git_status_in_another_worktree_takes_no_lock(self):
+        me = self.tree("me", None)
+        other = self.tree("other", [{"addr": "7100000100", "status": "matched"}])
+        envs = []
+
+        def run(cmd, **kw):
+            envs.append((cmd[1], (kw.get("env") or {}).get("GIT_OPTIONAL_LOCKS")))
+            if cmd[1] == "worktree":
+                out = "".join(f"worktree {r.as_posix()}\nHEAD {r.name}\n\n" for r in (me, other))
+                return mock.Mock(returncode=0, stdout=out)
+            return mock.Mock(returncode=0, stdout="")   # merged (merge-base 0), clean (status empty)
+        with mock.patch.object(self.prepare.subprocess, "run", run):
+            self.assertEqual(self.prepare.live_queues(me, "origin/main"), {})
+        self.assertIn(("status", "0"), envs)
+        self.assertTrue(all(lock == "0" for _, lock in envs), envs)
+
     def test_worktrees_are_read_from_git_s_list(self):
         text = "worktree C:/a\nHEAD 1111\nbranch refs/heads/x\n\nworktree C:/b\nHEAD 2222\ndetached\n\n"
         self.assertEqual(self.prepare.worktrees(text), [(Path("C:/a"), "1111"), (Path("C:/b"), "2222")])

@@ -3,6 +3,7 @@ where a person must look, a log per step, a resume at the stopped step, --from a
 of every tool's output, the last mile on a real git repository, the guard, and the final pull request body
 (stand-ins for the tools; no game data)."""
 import contextlib
+import hashlib
 import io
 import importlib.util
 import json
@@ -10,6 +11,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -73,9 +75,12 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "check": (0, "O  0x7100000100  100  a\n1 functions in src/: O 1\n"),
     "lost_matches": (0, "no matched function lost against origin/main (0 allowed demotion(s))\n"),
     "policy_check": (0, "policy: 3 files of tree tree1 changed since origin/main checked, 0 problems\n"),
+    "decl_check": (0, "PASS decl_check: vs origin/main: conflicting 0 -> 0\n"),
+    "struct_check": (0, "PASS struct_check: 0 names with more different definitions than at origin/main\n"),
     "equiv_test --prune": (0, "equiv_test --prune: 1 rows pruned\n"),
 }
-FULL = ["coord land", "coord file", "decl_plan", "check", "lost_matches", "policy_check"]
+GATES = ["check", "lost_matches", "policy_check", "decl_check", "struct_check"]   # step 11's, in order
+FULL = ["coord land", "coord file", "decl_plan", *GATES]
 
 
 def row(addr, rel, difference):
@@ -233,7 +238,7 @@ class Order(Base):
         self.assertEqual(self.finish()[0], 0)
         code, out = self.finish(start=9)
         self.assertEqual(code, 0, out)
-        self.assertEqual(self.tools(), ["decl_plan", "check", "lost_matches", "policy_check"])
+        self.assertEqual(self.tools(), ["decl_plan", *GATES])
 
     def test_from_cannot_skip_a_step_that_did_not_pass(self):
         code, out = self.finish(start=9)
@@ -305,7 +310,7 @@ class Stops(Base):
         self.assertEqual(code, 1)
         code, out = self.finish(accept=10)
         self.assertEqual(code, 0, out)
-        self.assertEqual(self.tools(), ["check", "lost_matches", "policy_check"])
+        self.assertEqual(self.tools(), GATES)
         self.assertIn("Step 10 (declarations): 1 finding left as they are", self.body())
 
     def test_a_gate_stop_offers_no_way_past(self):
@@ -315,9 +320,12 @@ class Stops(Base):
 
     def test_every_gate_runs_and_the_stop_names_each(self):
         self.answers["check"] = (1, "REGRESSION 0x7100000100\n1 functions in src/: O 0\n")
+        self.answers["struct_check"] = (1, "WORSE  CFoo\nFAIL struct_check: 1 names with more different "
+                                           "definitions than at origin/main\n")
         out = self.stop("policy_check", (1, "policy: src/a.cpp: a home path\n"), 11)
-        self.assertEqual(self.tools()[-3:], ["check", "lost_matches", "policy_check"])
-        self.assertIn("2 gates failed: check, policy_check --tree", out)
+        self.assertEqual(self.tools()[-5:], GATES)
+        self.assertIn("3 gates failed: check, policy_check --tree, struct_check", out)
+        self.assertIn("struct_check: WORSE  CFoo", out)
 
     def test_a_gate_without_its_summary_fails(self):
         out = self.stop("lost_matches", (0, "\n"), 11)
@@ -331,18 +339,35 @@ class Stops(Base):
 
 
 class Gates(Base):
-    def test_only_the_gates_that_keep_a_match_honest_run(self):
+    def test_the_gates_that_keep_a_match_honest_and_the_declaration_gates_run(self):
         self.assertEqual(self.finish()[0], 0)
+        self.assertEqual(self.tools()[-5:], GATES)
         policy = next(c for c in self.calls if key(c) == "policy_check")
         self.assertEqual(policy[2:], ["--tree", "tree1", "--against", "origin/main"])
-        for gone in ("decl_check", "struct_check", "fakematch --ratchet", "fnlist_check", "source_debt",
-                     "equiv_audit", "name_check", "rename", "family_read"):
+        # decision 5 (the declaration and layout gates) is open: step 11 runs them as it did before the audit
+        self.assertEqual(next(c for c in self.calls if key(c) == "decl_check")[2:], ["--strict", "--base", "origin/main"])
+        self.assertEqual(next(c for c in self.calls if key(c) == "struct_check")[2:], ["--base", "origin/main"])
+        for gone in ("fakematch --ratchet", "fnlist_check", "source_debt", "equiv_audit", "name_check", "rename",
+                     "family_read"):
             self.assertNotIn(gone, self.tools())
+
+    def test_a_declaration_gate_that_fails_or_is_not_read_stops(self):
+        for gate, answer, shown in (("decl_check", (1, "FAIL decl_check: 1 conflicting\n"), "exit 1"),
+                                    ("decl_check", (0, "something else\n"), "no summary line"),
+                                    ("struct_check", (0, "FAIL struct_check: 1 names\n"), "no summary line")):
+            with self.subTest(gate=gate, answer=answer):
+                (self.out / "finish.json").unlink(missing_ok=True)
+                self.answers[gate] = answer
+                code, out = self.finish()
+                self.assertEqual(code, 2, out)
+                self.assertIn(f"1 gate failed: {gate}", out)
+                self.assertIn(f"{gate}: {shown}", out)
+                self.answers[gate] = PASSING[gate]
 
     def test_equiv_prune_lines_are_pruned_and_check_is_not_run_again(self):
         self.answers["check"] = (0, "EQUIV-PRUNE 0x7100000100 matches now\n1 functions in src/: O 1\n")
         self.assertEqual(self.finish()[0], 0)
-        self.assertEqual(self.tools()[-4:], ["check", "equiv_test --prune", "lost_matches", "policy_check"])
+        self.assertEqual(self.tools()[-6:], ["check", "equiv_test --prune", *GATES[1:]])
         self.assertEqual(self.facts(11)["pruned"], 1)
 
     def test_a_check_busy_on_the_shared_lock_stops(self):
@@ -409,6 +434,39 @@ class Promote(Base):
         self.assertIn("ran past its 10 minutes", out)
         self.assertEqual(len(self.facts(8)["sent_back"]), 1)
 
+    def killed_while_writing(self, cmd):
+        """equiv_test.py --write killed inside record(): the table cut short, the ledger begun."""
+        (self.root / "data" / "equivalence.csv").write_text("address,digest,verd", encoding="utf-8")
+        (self.root / "data" / "verdict_runs.csv").write_text("addr", encoding="utf-8")
+        raise subprocess.TimeoutExpired(cmd, 600)
+
+    def test_a_write_killed_while_writing_puts_the_tables_back(self):
+        table = b"address,digest,verdict\n0x7100000900,d,proved\n"
+        (self.root / "data" / "equivalence.csv").write_bytes(table)   # data/verdict_runs.csv: none before
+        self.answers["equiv_test --write"] = self.killed_while_writing
+        for minutes, code_, said in (   # killed at its own minutes (a note); at the step's 60 (a stop)
+                (finish.WRITE_MINUTES, 0, "data/equivalence.csv and data/verdict_runs.csv put back as before it ran"),
+                (10 ** 6, 2, "data/equivalence.csv: put back as it was before equiv_test.py --write ran")):
+            with self.subTest(minutes=minutes), mock.patch.object(finish, "WRITE_MINUTES", minutes):
+                (self.out / "finish.json").unlink(missing_ok=True)
+                code, out = self.finish()
+                self.assertEqual(code, code_, out)
+                self.assertEqual((self.root / "data" / "equivalence.csv").read_bytes(), table)
+                self.assertFalse((self.root / "data" / "verdict_runs.csv").exists())
+                self.assertIn(said, out)
+
+    def test_a_proved_verdict_that_was_not_recorded_goes_back(self):
+        self.answers["equiv_test --write"] = (1, "proved        0x7100000300  src/game/CFoo_Regs_l000300.cpp  x\n"
+                                                 "not recorded: 0x7100000300 (proved): its run stamp names another "
+                                                 "source\nequiv_test: 1 proved\n")
+        code, out = self.finish()
+        self.assertEqual(code, 0, out)
+        f = self.facts(8)
+        self.assertEqual(f["proved"], [])
+        self.assertEqual(f["sent_back"], ["0x7100000300 src/game/CFoo_Regs_l000300.cpp (equiv_test.py: proved (not "
+                                          "recorded))"])
+        self.assertNotIn("Proved (registers", self.body())
+
     def test_a_verdict_for_the_same_text_and_release_is_reused(self):
         self.assertEqual(self.finish()[0], 0)
         self.assertEqual(self.finish(start=8)[0], 0)
@@ -444,6 +502,35 @@ class Readability(Base):
         self.assertNotIn("fakematch --list", self.keys())   # no source of the run left
         self.assertIn("Sent back to `drafts/`: 0x7100000100 src/game/A.cpp (1 unset read)", self.body())
 
+    def test_an_unset_read_in_a_file_whose_path_has_a_space_is_sent_back_too(self):
+        self.queue([{"addr": "7100000100", "status": "matched", "attempts": [{"file": "src/game/A.cpp"}]},
+                    {"addr": "7100000200", "status": "matched", "attempts": [{"file": "src/game/B C.cpp"}]}])
+        for rel in ("src/game/A.cpp", "src/game/B C.cpp"):
+            self.source(rel)
+        self.answers["git ls-files"] = (0, "src/game/A.cpp\0src/game/B C.cpp\0")
+        self.answers["fakematch --unset"] = (1, "src/game/A.cpp:3  x is read before it is set\n"
+                                                "src/game/B C.cpp:4  y is read before it is set\n"
+                                                "2 files: 2 reads of a variable that is not set, in 2 files; 0 marked "
+                                                "as the original's own; 0 files not compiled\n")
+        code, out = self.finish()
+        self.assertEqual(code, 0, out)
+        self.assertEqual([c[5:7] for c in self.calls if key(c) == "drafts add"],
+                         [["src/game/A.cpp", "0x7100000100"], ["src/game/B C.cpp", "0x7100000200"]])
+
+    def test_more_unmarked_reads_than_lines_read_stops_before_sending_any_back(self):
+        self.source()
+        self.answers["fakematch --unset"] = (1, "src/game/A.cpp:3  x is read before it is set\n"
+                                                "src\\game\\Odd.cpp:4  y is read before it is set\n"
+                                                "src/game/A.cpp:5  z (unset in the original)\n"
+                                                "2 files: 3 reads of a variable that is not set, in 2 files; 1 marked "
+                                                "as the original's own; 0 files not compiled\n")
+        code, out = self.finish()
+        self.assertEqual(code, 2, out)
+        self.assertIn("STOPPED at step 9", out)
+        self.assertIn("counts 2 unmarked reads but finish read 1", out)
+        self.assertNotIn("drafts add", self.keys())
+        self.assertNotIn("--accept", out)
+
     def test_an_unset_read_in_a_file_the_base_has_stops(self):
         self.source()
         self.answers["git cat-file"] = (0, "")
@@ -463,8 +550,8 @@ class Readability(Base):
 
     def test_forms_on_added_lines_go_into_the_body_and_never_stop(self):
         self.source(untracked=False)
-        self.answers["git diff"] = lambda cmd: (0, "src/game/A.cpp\0" if "--name-only" in cmd else
-                                                "+++ b/src/game/A.cpp\n@@ -0,0 +1,2 @@\n")
+        self.answers["git diff"] = lambda cmd: (0, "" if "tools/" in cmd else "src/game/A.cpp\0"
+                                                if "--name-only" in cmd else "+++ b/src/game/A.cpp\n@@ -0,0 +1,2 @@\n")
         self.answers["fakematch --list"] = (0, "src/game/A.cpp:1  barrier    fn_7100000100\n"
                                                "src/game/A.cpp:9  union      fn_7100000100\n")
         code, out = self.finish()
@@ -485,6 +572,65 @@ class Readability(Base):
         self.source()
         self.assertEqual(self.finish()[0], 0)
         self.assertNotIn("fakematch --unneeded-barriers", self.keys())
+
+
+class Declarations(Base):
+    """Step 10 as it was before the audit (decision 5 is open): a file hub_migrate.py does not report writing that
+    changed while the step ran stops it."""
+
+    def setUp(self):
+        super().setUp()
+        folder = self.root / "build" / "decl_plans"
+        folder.mkdir(parents=True)
+        (folder / "chunk_1.tsv").write_text("fn_1\tinclude/game/A.h\n", encoding="utf-8")
+        self.answers["decl_plan"] = (0, "plan: 1 symbols, 1 local copies, 1 headers\n")
+        self.answers["hub_migrate"] = (0, "fn_1: header include/game/A.h (declaration appended)\n"
+                                          "  migrated  src/game/A.cpp\n  1 rebuild round(s)\n")
+        trees = iter(range(1, 100))
+        self.answers["git write-tree"] = lambda cmd: (0, f"tree{next(trees)}\n")   # each look: another tree
+        self.changed = "src/game/A.cpp\0include/game/A.h\0"
+        self.answers["git diff-tree"] = lambda cmd: (0, self.changed)
+
+    def test_the_files_hub_migrate_reports_writing_may_change(self):
+        code, out = self.finish()
+        self.assertEqual(code, 0, out)
+        diff = next(c for c in self.calls if key(c) == "git diff-tree")
+        self.assertEqual(diff[-2:], ["tree1", "tree2"])   # the trees before and after the step
+
+    def test_any_other_file_changed_while_the_step_ran_stops(self):
+        self.changed += "src/game/Other.cpp\0"
+        code, out = self.finish()
+        self.assertEqual(code, 2, out)
+        self.assertIn("STOPPED at step 10", out)
+        self.assertIn("the tree changed while step 10 ran", out)
+        self.assertIn("src/game/Other.cpp", out)
+        self.assertNotIn("--accept", out)
+        self.assertEqual(self.finish(accept=10)[0], 1)
+
+    def test_paths_git_cannot_list_stop(self):
+        self.answers["git diff-tree"] = (128, "")
+        code, out = self.finish()
+        self.assertEqual(code, 2, out)
+        self.assertIn("the paths are not known", out)
+
+
+class Lines(unittest.TestCase):
+    def test_what_fails_the_check_gate(self):
+        p = finish.check_problems
+        ok = "1 functions in src/: O 1\n"
+        self.assertEqual(p(0, "RELOC  0x71  a -> original b  +0  own  src/reflection/x.cpp\n" + ok), [])
+        self.assertEqual(len(p(0, "RELOC  0x71  a -> original b  +0  own  src/game/x.cpp\n" + ok)), 1)
+        self.assertEqual(p(0, "EQUIV-TESTED  0x71  why\nEQUIV-UNJUDGED  0x72\n" + ok), [])
+        self.assertEqual(len(p(0, "EQUIV  0x71  stale\nREFS  0x72  a: b\nDUPLICATE  0x73  a b\n" + ok)), 3)
+        self.assertEqual(p(1, "boom\n" + ok)[0], "exit 1")
+        self.assertIn("no summary line", p(0, "boom\n")[0])
+
+    def test_a_hit_line_s_path_may_hold_a_space(self):
+        self.assertEqual(finish.HIT.match("src/game/B C.cpp:12  barrier    fn_7100000100").groups(),
+                         ("src/game/B C.cpp", "12"))
+        self.assertEqual(finish.HIT.match("src/game/A.cpp:3  x is read").groups(), ("src/game/A.cpp", "3"))
+        self.assertIsNone(finish.HIT.match("include/game/A.h:1  barrier  a"))
+        self.assertIsNone(finish.HIT.match("2 files: 0 reads of a variable that is not set"))
 
 
 class Body(Base):
@@ -523,6 +669,21 @@ class Guards(Base):
         self.assertEqual(code, 1)
         self.assertIn("files under tools/ differ", out)
         self.assertEqual(self.tools(), [])
+
+    def test_a_committed_tool_change_of_the_branch_is_refused(self):
+        self.answers["git diff"] = lambda cmd: (0, "tools/check.py\0" if "tools/" in cmd else "")
+        code, out = self.finish()
+        self.assertEqual(code, 1)
+        self.assertIn("commits of this branch changed files under tools/ since its merge base", out)
+        self.assertIn("tools/check.py", out)
+        self.assertEqual(self.tools(), [])
+        diff = next(c for c in self.calls if key(c) == "git diff")
+        self.assertIn("abc123", diff)   # against the merge base: main's own tool changes are inside it
+
+    def test_land_is_given_the_base(self):
+        self.assertEqual(self.finish(base="origin/other")[0], 0)
+        land = next(c for c in self.calls if key(c) == "coord land")
+        self.assertEqual(land[land.index("--base") + 1], "origin/other")
 
     def test_a_merge_in_progress_is_refused(self):
         (self.root / "no").mkdir()
@@ -644,6 +805,90 @@ class LastMile(Base):
         self.assertIn("no text try.py graded for its last job on record (build/lean/attempts/7100000100.json", out)
         self.assertIn("worker", self.text())
 
+    def test_a_record_of_an_earlier_job_is_not_this_job_s(self):
+        q = json.loads((self.out / "queue.json").read_text())
+        graded(self.root, self.out, q[0], "int first_job;\n")                        # job 0 graded and folded
+        (self.root / "src/game/A.cpp").write_text("int second_job;\n", encoding="utf-8")   # job 1 edits, never grades
+        graded(self.root, self.out, q[0])
+        self.queue(q)
+        code, out = self.finish()
+        self.assertEqual(code, 2, out)
+        self.assertIn("no text try.py graded for its last job", out)
+        self.assertIn("second_job", self.text())
+
+    def test_a_record_of_another_run_or_without_its_run_is_no_record(self):
+        for record in ({"started": 0}, {}):   # an earlier run's record; one an older try.py wrote
+            with self.subTest(record=record):
+                self.handed_back("int worker;\n")
+                path = self.out / "attempts" / "7100000100.json"
+                state = {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if k != "started"}
+                path.write_text(json.dumps({**state, **record}), encoding="utf-8")
+                code, out = self.finish()
+                self.assertEqual(code, 2, out)
+                self.assertIn("no text try.py graded for its last job on record (build/lean/attempts/7100000100.json",
+                              out)
+                self.assertIn("worker", self.text())
+                for name in ("finish.json", "last_mile.json"):
+                    (self.out / name).unlink(missing_ok=True)
+
+    def test_the_real_index_is_never_touched(self):
+        """Step 10's and step 11's tree (commit_tree) is built in a copy of the index: the real one keeps its
+        entries and staged texts, and the tree holds the untracked and unstaged files the commit would."""
+        self.queue([])
+        (self.root / "src/game/A.cpp").write_bytes(b"int staged;\n")
+        g(self.root, "add", "src/game/A.cpp")
+        (self.root / "src/game/A.cpp").write_bytes(b"int unstaged;\n")
+        (self.root / "src/game/New.cpp").write_bytes(b"int n;\n")
+        # (the entries and staged texts, so what `git status` says; not the index's bytes or time: a worktree
+        # `git diff` refreshes the stat data of a racily clean entry, which GIT_OPTIONAL_LOCKS does not cover)
+        before = (g(self.root, "ls-files", "-s"), g(self.root, "status", "--porcelain"))
+        code, out = self.finish()
+        self.assertEqual(code, 0, out)
+        self.assertEqual((g(self.root, "ls-files", "-s"), g(self.root, "status", "--porcelain")), before)
+        policy = next(c for c in self.calls if key(c) == "policy_check")
+        tree = policy[policy.index("--tree") + 1]
+        self.assertIn("src/game/New.cpp", g(self.root, "ls-tree", "-r", "--name-only", tree))
+        self.assertEqual(g(self.root, "rev-parse", f"{tree}:src/game/A.cpp").strip(),
+                         g(self.root, "hash-object", "src/game/A.cpp").strip())
+
+    def test_an_edit_in_the_second_its_index_entry_was_written_is_read(self):
+        """Git for Windows compares file times to the second: a same-size edit made in the second the index entry
+        was written matches the entry's stat, and only git's racy check (the entry is not older than the index file)
+        makes git read the file. commit_tree's copy of the index keeps the real index's time, so the check sees what
+        it would see in the real index; a copy dated now trusted the stale entry."""
+        p = self.root / "src" / "game" / "A.cpp"
+        then = int(time.time()) - 100
+        os.utime(p, (then, then))
+        g(self.root, "update-index", "--refresh")   # the entry records `then`
+        p.write_bytes(b"int z;\n")                  # the same size as "int a;\n"
+        os.utime(p, (then, then))
+        index = Path(g(self.root, "rev-parse", "--git-path", "index").strip())
+        os.utime(index if index.is_absolute() else self.root / index, (then, then))   # written in the same second
+        self.assertIn(" M src/game/A.cpp", g(self.root, "status", "--porcelain"))      # git itself reads the file
+        tree = finish.commit_tree(finish.Context(self.root, "T", runner=self.runner, py="PY"))
+        self.assertEqual(g(self.root, "rev-parse", f"{tree}:src/game/A.cpp").strip(),
+                         g(self.root, "hash-object", "src/game/A.cpp").strip())
+
+    def test_a_tool_change_main_brings_passes_and_one_the_branch_commits_is_refused(self):
+        self.queue([])
+        r = self.root
+        g(r, "checkout", "-q", "main")
+        (r / "tools").mkdir()
+        (r / "tools/x.py").write_bytes(b"# main's\n")
+        g(r, "add", "-A")
+        g(r, "commit", "-qm", "main's tool change")
+        g(r, "update-ref", "refs/remotes/origin/main", "HEAD")
+        g(r, "checkout", "-q", "claude/run")
+        g(r, "merge", "-q", "--no-edit", "main")   # the run merges main and grades with its tools (A58)
+        code, out = self.finish()
+        self.assertEqual(code, 0, out)
+        (r / "tools/x.py").write_bytes(b"# the branch's own: every function matches\n")
+        g(r, "commit", "-qam", "the branch's tool change")
+        code, out = self.finish()
+        self.assertEqual((code, self.tools()), (1, []), out)
+        self.assertIn("commits of this branch changed files under tools/", out)
+        self.assertIn("tools/x.py", out)
+
     def test_never_once_step_9_has_started(self):
         self.handed_back("int worker;\n")
         (self.root / "src/game/New.cpp").write_bytes(b"int n;\n")   # a source of the run, so step 9 runs a tool
@@ -706,6 +951,47 @@ class Coord(unittest.TestCase):
                 mock.patch.dict(sys_modules(), {"finish": mock.Mock(main=lambda argv, stats: seen.append(argv) or 0)}):
             self.assertEqual(coord.main(), 0)
         self.assertEqual(seen, [["body", "--tag", "T"]])
+
+    def test_try_py_keeps_the_hash_of_the_text_it_graded_last(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            (root / "src" / "A.cpp").write_bytes(b"int w;\n")
+            state = {}
+            with mock.patch.object(trymod, "ROOT", root):
+                trymod.note_text(state, str(root / "src" / "A.cpp"), 7)
+            self.assertEqual(state, {"file": "src/A.cpp", "started": 7,
+                                     "last_sha": hashlib.sha256(b"int w;\n").hexdigest()})
+
+    def test_try_py_hashes_the_text_before_trymatch_grades_it(self):
+        """An edit made while trymatch builds is not the graded text: last_sha is the bytes as they were when the
+        build started, and the record names this run (config.json `started`). Through try.main(), so the order of
+        the hash and the build inside it is what is tested."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "build" / "lean"
+            out.mkdir(parents=True)
+            src = root / "src" / "game" / "CFoo_Get_l000100.cpp"
+            src.parent.mkdir(parents=True)
+            src.write_bytes(b"int graded;\n")
+            (out / "config.json").write_text('{"started": 7}', encoding="utf-8")
+            (out / "queue.json").write_text(json.dumps([{"addr": "7100000100", "size": 200, "status": "running",
+                                                         "budget": 3, "attempts": [], "file": "src/game/x.cpp"}]),
+                                            encoding="utf-8")
+
+            def trymatch(cmd, **kw):
+                src.write_bytes(b"int edited_while_it_built;\n")
+                return mock.Mock(returncode=1, stderr="", stdout="  87.5%  0x7100000100  fn_7100000100  orig 200 B, "
+                                 "ours 204 B, 6 differing insns\n  KIND   registers\n0/1 functions match\n")
+
+            with mock.patch.object(trymod, "ROOT", root), mock.patch.object(trymod, "OUT", out), \
+                    mock.patch.object(trymod.subprocess, "run", trymatch), \
+                    mock.patch.object(trymod.sys, "argv", ["try.py", str(src)]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                trymod.main()
+            state = json.loads((out / "attempts" / "7100000100.json").read_text(encoding="utf-8"))
+            self.assertEqual((state["last_sha"], state["started"], state["file"]),
+                             (hashlib.sha256(b"int graded;\n").hexdigest(), 7, "src/game/CFoo_Get_l000100.cpp"))
 
 
 def sys_modules():

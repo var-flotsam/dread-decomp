@@ -40,8 +40,9 @@ attempt: try.py prints `ALREADY GRADED: <that run's result>` and the output it p
 status it had then. That covers a retry job that grades its starting draft first.
 
 The tools. try.py grades with the tools as they are on disk; coord.py land, which grades every reported
-match again through try.py, refuses while anything under tools/ differs from the commit checked out
-(verifiers.py), so a worker's edit of what grades it never lands a match. (Until 2026-12-15 try.py also
+match again through try.py, refuses while anything under tools/ differs from the commit checked out, or a
+commit of the branch changed it since its merge base with origin/main (verifiers.py), so a worker's edit of what
+grades it never lands a match. (Until 2026-12-15 try.py also
 refused, exit 4, when a verifier file differed from a hash prepare.py recorded; that stopped every run after a
 merge of main that touched the grading path: the audit's A58.)
 

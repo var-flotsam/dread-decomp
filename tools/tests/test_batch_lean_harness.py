@@ -1,5 +1,5 @@
-"""The lean kit's guards (tools/batch/lean/): prior drafts in a function's context, the verifier hashes that try.py
-and coord.py land check, and try.py's refusal to grade one text twice. Made-up trees in temporary directories;
+"""The lean kit's guards (tools/batch/lean/): prior drafts in a function's context, the check on tools/ that
+coord.py land makes (an uncommitted edit, or one the branch committed), and try.py's refusal to grade one text twice. Made-up trees in temporary directories;
 no agents, no game data."""
 import contextlib
 import importlib.util
@@ -84,6 +84,7 @@ class Tree(unittest.TestCase):
         git(self.root, "init", "-q")
         git(self.root, "add", "-A")
         git(self.root, "commit", "-q", "-m", "tree")
+        git(self.root, "update-ref", "refs/remotes/origin/main", "HEAD")   # the base the branch goes into
 
 
 class VerifierList(Tree):
@@ -116,11 +117,28 @@ class ToolsChanged(Tree):
         self.assertTrue(why.startswith("TOOLS CHANGED"))
         self.assertIn("tools/check.py", why)
 
-    def test_a_committed_edit_passes(self):
-        # a run that merges main grades with the tools main brings (the hashes stopped every such run)
+    def test_an_edit_main_brings_passes(self):
+        # a run that merges main grades with the tools main brings (the hashes stopped every such run): main's
+        # change is then inside the merge base
         (self.root / "tools/hostenv.py").write_text("X = 1\n", encoding="utf-8")
-        git(self.root, "commit", "-q", "-am", "edit")
+        git(self.root, "commit", "-q", "-am", "main's edit")
+        git(self.root, "update-ref", "refs/remotes/origin/main", "HEAD")
         self.assertIsNone(verifiers.refusal(self.root))
+
+    def test_an_edit_the_branch_commits_is_named(self):
+        # a worker that commits its edit of what grades it gains nothing (the audit's review of A58)
+        (self.root / "tools/hostenv.py").write_text("MATCH_EVERYTHING = True\n", encoding="utf-8")
+        git(self.root, "commit", "-q", "-am", "edit")
+        why = verifiers.refusal(self.root)
+        self.assertTrue(why.startswith("TOOLS CHANGED"))
+        self.assertIn("since its merge base with origin/main", why)
+        self.assertIn("tools/hostenv.py", why)
+        self.assertEqual(verifiers.committed("origin/main", self.root), ["tools/hostenv.py"])
+
+    def test_without_the_base_it_is_refused(self):
+        git(self.root, "update-ref", "-d", "refs/remotes/origin/main")
+        self.assertIsNone(verifiers.committed("origin/main", self.root))
+        self.assertIn("is not known", verifiers.refusal(self.root))
 
     def test_a_new_or_deleted_file_is_named(self):
         (self.root / "tools/check.py").unlink()

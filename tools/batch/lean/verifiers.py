@@ -12,9 +12,11 @@ Why. Agents in another project, told to make a check pass, edited the script tha
 the same to try.py, trymatch.py or what they import, and its "match" would land. So coord.py land (before it
 grades again and stages) and coord.py finish refuse while anything under tools/ differs from the commit checked
 out (refusal(): `git status --porcelain -- tools/`), naming the files; land's regrade then runs the committed
-tools. A committed tool change is the run's to use: a run may merge main and grade with the new tools (2026-12-15
-audit, A58; until then prepare.py recorded each verifier file's hash and try.py and land refused when one changed,
-which stopped a run after every merge of main that touched the grading path). tools/policy_check.py --base fails
+tools. They refuse too when a commit of the branch changed tools/ since its merge base with origin/main
+(committed()), so a worker that commits its edit gains nothing. A tool change that reached main is the run's to
+use: a run may merge main and grade with the new tools, which are then inside the merge base (2026-12-15 audit,
+A58; until then prepare.py recorded each verifier file's hash and try.py and land refused when one changed, which
+stopped a run after every merge of main that touched the grading path). tools/policy_check.py --base fails
 a pull request that changes a verifier file together with anything under src/ or drafts/ (mixed()).
 
 closure() is the same walk from any starting files, optionally following imports inside functions too:
@@ -136,16 +138,42 @@ def uncommitted(paths: list[str], root: Path = ROOT) -> list[str]:
     return sorted({line[3:].strip().strip('"') for line in r.stdout.splitlines() if len(line) > 3})
 
 
-def refusal(root: Path = ROOT) -> str | None:
-    """Why landing is refused, or None: a file under tools/ that differs from the commit checked out (an edit a
-    worker may have made to what grades its text)."""
-    found = uncommitted([GUARDED], root)
-    if not found:
+def committed(base: str = "origin/main", root: Path = ROOT) -> list[str] | None:
+    """The files under tools/ that a commit of this branch changed since its merge base with `base` (a merge of
+    main brings main's changes inside the merge base, so they are not among them), sorted; None when git cannot
+    tell (no merge base: `base` not fetched)."""
+    def git(*args: str):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace")
+    since = git("merge-base", base, "HEAD")
+    if since.returncode != 0 or not since.stdout.strip():
         return None
-    return ("TOOLS CHANGED: nothing graded or landed. Files under tools/ differ from the commit checked out, and "
-            "land grades with them:\n" + "\n".join(f"  {x}" for x in found) +
-            "\nRestore them (git checkout -- <file>, or delete an untracked one) and land again; a change to the "
-            "tools is its own pull request, which a run may merge and use once it is on main.")
+    r = git("diff", "--name-only", "-z", "--no-renames", since.stdout.split()[0], "HEAD", "--", GUARDED)
+    if r.returncode != 0:
+        return None
+    return sorted(p for p in r.stdout.split("\0") if p.strip())
+
+
+def refusal(root: Path = ROOT, base: str = "origin/main") -> str | None:
+    """Why landing is refused, or None: a file under tools/ that differs from the commit checked out (an edit a
+    worker may have made to what grades its text), or that a commit of this branch changed since its merge base
+    with `base`."""
+    found = uncommitted([GUARDED], root)
+    if found:
+        return ("TOOLS CHANGED: nothing graded or landed. Files under tools/ differ from the commit checked out, and "
+                "land grades with them:\n" + "\n".join(f"  {x}" for x in found) +
+                "\nRestore them (git checkout -- <file>, or delete an untracked one) and land again; a change to the "
+                "tools is its own pull request, which a run may merge and use once it is on main.")
+    mine = committed(base, root)
+    if mine is None:
+        return (f"TOOLS CHANGED: nothing graded or landed. The merge base of HEAD with {base} is not known, so whether "
+                f"a commit of this branch changed tools/ is not known: fetch {base} (git fetch) and land again.")
+    if mine:
+        return (f"TOOLS CHANGED: nothing graded or landed. Commits of this branch changed files under tools/ since "
+                f"its merge base with {base}, and land grades with them:\n" + "\n".join(f"  {x}" for x in mine) +
+                "\nA change to the tools is its own pull request: once it is on main, merge main into this branch "
+                "(its changes are then inside the merge base) and land again.")
+    return None
 
 
 def mixed(changed: list[str], verifier_files: list[str]) -> list[str]:

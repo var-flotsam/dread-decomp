@@ -106,6 +106,7 @@ import csv
 import glob
 import importlib
 import json
+import os
 import random
 import re
 import subprocess
@@ -210,7 +211,9 @@ def live_queues(root=ROOT, base="origin/main", git=None):
     """{address: the worktree's folder name} of the functions in another live run's queue (module docstring,
     "Another run's functions"). `git(args, cwd)`: (exit status, stdout), subprocess by default."""
     def run_git(args, cwd):
-        r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+        # GIT_OPTIONAL_LOCKS=0: `git status` in another session's worktree never takes its index.lock to refresh it
+        r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
+                           env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
         return r.returncode, r.stdout
     git = git or run_git
     code, listed = git(["worktree", "list", "--porcelain"], root)

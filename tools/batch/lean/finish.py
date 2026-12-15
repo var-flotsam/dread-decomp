@@ -44,21 +44,28 @@ What stops a step, where a person must look:
                   --json` run of at most PROVE_MINUTES (a verdict reached for the same text and the same
                   equiv_test.py release is reused, build/lean/promote_verdicts.jsonl), promote --verdicts, and one
                   `equiv_test.py --write` run on the moved files of at most WRITE_MINUTES, which records the rows.
-                  A moved file without a `proved` row goes back to drafts/ by itself (`drafts.py add <file> <addr>
-                  --from T --replace --remove`, then `git rm --cached`); a run past its minutes is a note, and its
-                  drafts stay drafts
+                  A moved file without a `proved` verdict, or whose verdict equiv_test.py did not record (`not
+                  recorded:`), goes back to drafts/ by itself (`drafts.py add <file> <addr> --from T --replace
+                  --remove`, then `git rm --cached`); a run past its minutes is a note, and its drafts stay drafts.
+                  A --write run that is killed (its minutes, or the step's) has data/equivalence.csv and
+                  data/verdict_runs.csv put back as they were before it ran: it rewrites them in place
   9 readability   `fakematch.py --unset --strict` on the run's sources, as CI runs it: a file with an unmarked
                   read of a variable that is not set goes back to drafts/ by itself, its queue entry `held`; the
                   step stops only for one it cannot send (a file the merge base already has, one whose address
-                  the run does not know, one fakematch could not compile). `fakematch.py --list`'s forms on the
-                  lines the run added go into the body; never a stop
+                  the run does not know, one fakematch could not compile), and when fakematch counts more unmarked
+                  reads than finish read lines of. `fakematch.py --list`'s forms on the lines the run added go into
+                  the body; never a stop
   10 declarations tools/hub_migrate.py leaves a file (LEFT: acceptable), or prints UNDONE, SKIP, BROKEN or ABORT, or
-                  fails
+                  fails; or a file hub_migrate does not report writing changed while the step ran (the trees
+                  `git add -A` would commit before and after it). As the step was before the 2026-12-15 audit: the
+                  owner's decision 5 on the declaration and layout gates is open
   11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV, REFS or hand-written RELOC line), lost_matches.py
                   --base and policy_check.py --tree on the tree step 12 would commit (untracked files included):
-                  the gates that keep a byte match honest. Every gate runs, so one stop lists them all. EQUIV-PRUNE
-                  lines from check.py are handled by equiv_test.py --prune --write (data/equivalence.csv only;
-                  check.py is not run again). The rest is CI's: it judges the pushed commit
+                  the gates that keep a byte match honest; and decl_check.py --strict --base and struct_check.py
+                  --base, the declaration and layout gates, kept as they were while decision 5 is open. Every gate
+                  runs, so one stop lists them all. EQUIV-PRUNE lines from check.py are handled by equiv_test.py
+                  --prune --write (data/equivalence.csv only; check.py is not run again). The rest is CI's: it
+                  judges the pushed commit
 The run's sources (step 9) are those under src/ added or changed since the merge base with --base, staged,
 unstaged or untracked: a run commits nothing until step 12, and `fakematch.py --base` reads commits only.
 
@@ -77,7 +84,9 @@ finish.json, does not repeat it.
 
 One finish at a time per build/lean (build/lean/finish.lock, tools/dread/runlock.py: a dead holder's lock is taken
 over). finish refuses to run while anything under tools/ (tracked or untracked) differs from HEAD's committed text,
-and while a merge, rebase, cherry-pick or revert is in progress or a path is unmerged. Paths are read from git
+or a commit of the branch changed it since the merge base with --base (a run grades with the tools the base has;
+after a merge of main, main's tools are inside the merge base), and while a merge, rebase, cherry-pick or revert
+is in progress or a path is unmerged. Paths are read from git
 with -z, and git runs with GIT_OPTIONAL_LOCKS=0 (`git status` never rewrites the real index). One generous time
 limit a step (60 minutes; the gates 150): past it the command is killed and the step stops.
 
@@ -115,15 +124,22 @@ ACCEPTABLE = (10,)     # the steps whose stop may be accepted (--accept)
 # Every tool a step runs, by name: the steps build their commands from this.
 TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "policy_check",
-    "lost_matches")}
+    "lost_matches", "decl_check", "struct_check")}
 TOOLS["coord"] = "tools/batch/lean/coord.py"
 GUARDED = ("tools/",)   # every tool and what it imports, tracked or not, must be HEAD's (the guard)
 IN_PROGRESS = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply")
 GENERATED = ("reflection", "reflection_types", "reflection_statics", "clones", "tables", "lifted")  # progress.py
-HIT = re.compile(r"^(src/\S+):(\d+)\s{2}\S")   # fakematch's `path:line  ...` lines (--list, --unset)
+# fakematch's `path:line  ...` lines (--list, --unset); a path may hold a space (`src/game/With Space.cpp:3  x`)
+HIT = re.compile(r"^(src/.+?):(\d+)\s{2}\S")
+UNSET_SUMMARY = r"^\d+ files: (\d+) reads of a variable that is not set(?:, in \d+ files; (\d+) marked)?"
 MOVED = re.compile(r"^moved\s+(0x[0-9a-fA-F]+)\s+(\S+)")
 VERDICTS = ("proved", "tested", "behaves", "fail", "inconclusive", "not registers", "contradiction", "not proved")
 VERDICT = re.compile(r"^(" + "|".join(VERDICTS) + r")\s+(?:(0x[0-9a-fA-F]+)\s+)?(\S+)")
+NOT_RECORDED = re.compile(r"^not recorded: (0x[0-9a-fA-F]+)", re.M)   # equiv_test.py record()'s refusal of a verdict
+TABLES = ("data/equivalence.csv", "data/verdict_runs.csv")   # what equiv_test.py --write rewrites in place
+# hub_migrate.py's lines naming a file it wrote (step 10: the files it may change)
+HUB_WROTE = re.compile(r"^\s+(?:migrated|LEFT|MOVED|UNDONE|DROPPED)\s+(\S+)", re.M)
+HUB_HEADER = re.compile(r"^\S+: (?:canonical )?header (\S+)", re.M)
 HUNK = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@")
 ERROR = re.compile(r"Traceback \(most recent call last\)|\berror\b|\bfailed\b|\bFAIL|REGRESSION|DUPLICATE|MISSING|"
                    r"REFUSED|\bLEFT\b|UNDONE|BROKEN|ABORT|not retired|declaration problems|refus|TOOLS CHANGED|"
@@ -259,6 +275,7 @@ class Step:
         self.acceptable = False
         self.notes: list[str] = []   # lines shown under a step that did not stop (NOT A MATCH NOW, sent back, ...)
         self.facts: dict = {}
+        self.killed = False   # the last command run was killed at its time (its own, or the step's)
         self.minutes = MINUTES.get(number, DEFAULT_MINUTES)
         self.deadline = time.monotonic() + self.minutes * 60
 
@@ -273,11 +290,13 @@ class Step:
         shown = " ".join(cmd).replace(str(self.ctx.py), "PY")
         left = self.deadline - time.monotonic()
         soft = limit is not None and limit < left
+        self.killed = False
         try:
             if left <= 0:
                 raise subprocess.TimeoutExpired(cmd, 0)
             code, out, err = call(self.ctx.runner, cmd, self.ctx.root, limit if soft else left)
         except subprocess.TimeoutExpired:
+            self.killed = True
             if soft:
                 self.records.append(f"$ {shown}\n(killed: its {limit / 60:g} minutes ran out; the step goes on)\n")
                 return None, ""
@@ -305,9 +324,9 @@ class Step:
 
 
 HALF_WRITTEN = {
-    8: "; drafts.py promote and equiv_test.py may have left data/functions/, data/equivalence.csv, drafts/INDEX.csv "
-       "or a moved file half-written: look at `git status`, and put back by hand what is (e.g. `git checkout -- "
-       "data/functions`); finish does not",
+    8: "; drafts.py promote may have left data/functions/, drafts/INDEX.csv or a moved file half-written: look at "
+       "`git status`, and put back by hand what is (e.g. `git checkout -- data/functions`); finish does not (it puts "
+       "back only data/equivalence.csv and data/verdict_runs.csv after a killed equiv_test.py --write)",
     11: "; check.py --update may have left data/functions/ half-written: `git checkout -- data/functions` by hand "
         "puts it back (finish does not)",
 }
@@ -412,7 +431,7 @@ def last_graded(c: Context, e: dict) -> str | None:
 
 def step_land(s: Step):
     c = s.ctx
-    code, text = s.run([c.py, c.tool("coord"), "land", "--tag", c.tag, "--ended"], ok=None)
+    code, text = s.run([c.py, c.tool("coord"), "land", "--tag", c.tag, "--ended", "--base", c.base], ok=None)
     staged = re.search(r"^(\d+) matching files staged", text, re.M)
     nothing = re.search(r"^no matches to land", text, re.M)
     missing = lines_with(text, "MISSING")
@@ -681,6 +700,36 @@ def send_back(s: Step, rel: str, address: int, why: str):
     s.git("rm", "-q", "--cached", "--ignore-unmatch", "--", rel)
 
 
+def snapshot(root: Path, rels) -> dict[str, bytes | None]:
+    """Each file's bytes (None: it does not exist)."""
+    out = {}
+    for rel in rels:
+        try:
+            out[rel] = (root / rel).read_bytes()
+        except FileNotFoundError:
+            out[rel] = None
+    return out
+
+
+def put_back(root: Path, saved: dict[str, bytes | None]) -> list[str]:
+    """Write each file back as `saved` holds it (None: delete it); the ones that had changed."""
+    changed = []
+    for rel, data in saved.items():
+        path = root / rel
+        try:
+            now = path.read_bytes()
+        except FileNotFoundError:
+            now = None
+        if now == data:
+            continue
+        changed.append(rel)
+        if data is None:
+            path.unlink()
+        else:
+            path.write_bytes(data)
+    return changed
+
+
 def step_promote(s: Step, rows: list[dict] | None = None):
     c = s.ctx
     rows = run_drafts(c) if rows is None else rows
@@ -707,24 +756,36 @@ def step_promote(s: Step, rows: list[dict] | None = None):
         s.facts["held"] += held
         s.facts["not_ready"] += not_yet
         verdicts: dict[str, list[str]] = {}
+        refused: set[int] = set()
         if moved:
-            code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *[r for _, r in moved],
-                               "--write"], ok=(0, 1), what="tools/equiv_test.py --write", limit=WRITE_MINUTES * 60)
+            saved = snapshot(c.root, TABLES)   # --write rewrites both in place: a kill may leave them cut short
+            try:
+                code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *[r for _, r in moved],
+                                   "--write"], ok=(0, 1), what="tools/equiv_test.py --write",
+                                  limit=WRITE_MINUTES * 60)
+            except Stop as e:
+                if s.killed:   # the step's own time ran out inside it
+                    e.attention += [f"{rel}: put back as it was before equiv_test.py --write ran"
+                                    for rel in put_back(c.root, saved)]
+                raise
             if code is None:
-                s.notes.append(f"equiv_test.py --write ran past its {WRITE_MINUTES} minutes: nothing it judged was "
-                               "recorded, so the files promote moved go back to drafts/ (`git diff "
-                               "data/equivalence.csv` shows whether it was stopped while writing)")
+                restored = put_back(c.root, saved)
+                s.notes.append(f"equiv_test.py --write ran past its {WRITE_MINUTES} minutes" +
+                               (f", stopped while writing: {' and '.join(restored)} put back as before it ran;"
+                                if restored else ":") +
+                               " nothing it judged counts, so the files promote moved go back to drafts/")
             else:
                 s.summary(out, r"^equiv_test: \d+ proved", "tools/equiv_test.py --write")
                 for m in map(VERDICT.match, out.splitlines()):
                     if m:
                         verdicts.setdefault(m.group(3), []).append(m.group(1))
+                refused = {int(x, 16) for x in NOT_RECORDED.findall(out)}
         for a, rel in moved:
             found = verdicts.get(rel, [])
-            if found and all(v == "proved" for v in found):
+            if found and all(v == "proved" for v in found) and a not in refused:
                 s.facts["proved"].append(f"0x{a:x}")
                 continue
-            why = ", ".join(found) or "no verdict"
+            why = (", ".join(found) or "no verdict") + (" (not recorded)" if a in refused else "")
             send_back(s, rel, a, f"registers or order; equiv_test.py: {why}")
             s.facts["sent_back"].append(f"0x{a:x} {rel} (equiv_test.py: {why})")
             s.facts["moved_files"].pop(rel, None)
@@ -802,12 +863,18 @@ def step_readability(s: Step):
         return
     fm = c.tool("fakematch")
     code, unset = s.run([c.py, fm, "--unset", "--strict", *files], ok=(0, 1), what="fakematch.py --unset --strict")
-    s.summary(unset, r"^\d+ files: \d+ reads of a variable that is not set", "fakematch.py --unset --strict")
+    said = s.summary(unset, UNSET_SUMMARY, "fakematch.py --unset --strict")
     reads = [x for x in unset.splitlines() if HIT.match(x) and "(unset in the original)" not in x]
     uncompiled = lines_with(unset, "UNSET-NOT-COMPILED")
     if code == 1 and not reads and not uncompiled:
         raise Stop("fakematch.py --unset --strict failed (exit 1) with no unmarked read or uncompiled file listed",
                    first_error(unset))
+    unmarked = int(said.group(1)) - int(said.group(2) or 0)
+    if unmarked > len(reads):   # a read whose line was not read would stay in src/ unseen: nothing is sent back
+        raise Stop(f"fakematch.py --unset --strict counts {plural(unmarked, 'unmarked read')} but finish read "
+                   f"{len(reads)} `path:line` {'line' if len(reads) == 1 else 'lines'} of them: the others were not "
+                   "read, so no file is sent back; send each file with an unmarked read back by hand (drafts.py "
+                   "add ... --remove) or fix it", [x for x in unset.splitlines() if x.strip()][:SHOWN])
     by_file: dict[str, list[str]] = {}
     for x in reads:
         by_file.setdefault(HIT.match(x).group(1), []).append(x)
@@ -854,8 +921,23 @@ def step_readability(s: Step):
              f"{plural(len(s.facts['forms']), 'form')} on lines the run added (in the body)"
 
 
+def tree_changes(c: Context, a: str, b: str) -> list[str]:
+    """The paths that differ between two trees (`git diff-tree -z`); one line saying so when git cannot list them."""
+    if a == b:
+        return []
+    code, out, _ = call(c.runner, ["git", "diff-tree", "-r", "-z", "--name-only", "--no-renames", a, b], c.root, 600)
+    if code != 0:
+        return [f"(the paths are not known: `git diff-tree {a} {b}` failed, exit {code})"]
+    return [p for p in out.split("\0") if p.strip()]
+
+
 def step_declarations(s: Step):
+    """As before the 2026-12-15 audit (decision 5 on the declaration and layout gates is open): decl_plan.py and
+    hub_migrate.py, and a stop on any file that changed while the step ran other than those hub_migrate.py reports
+    writing (the trees `git add -A` would commit before and after; a submodule's uncommitted edit is not seen)."""
     c = s.ctx
+    before = commit_tree(c)
+    written: set[str] = set()
     _, text = s.run([c.py, c.tool("decl_plan"), "--write", "--grown", c.base], what="tools/decl_plan.py")
     plan = s.summary(text, r"^plan: (\d+) symbols", "tools/decl_plan.py")
     folder = c.root / "build" / "decl_plans"
@@ -872,6 +954,7 @@ def step_declarations(s: Step):
         code, out = s.run([c.py, c.tool("hub_migrate"), "--version", c.version, "--plan", c.rel(p)], ok=None)
         if TRACEBACK in out or code not in (0, 1, 2):   # a crash first: its lines are not findings
             raise Stop(f"tools/hub_migrate.py failed on {p.name} (exit {code})", first_error(out))
+        written |= set(HUB_WROTE.findall(out)) | set(HUB_HEADER.findall(out))
         if not re.search(r"^\s*\d+ rebuild round", out, re.M) and not (
                 code == 0 and all(x.strip().startswith("DONE ") for x in out.splitlines() if x.strip())):
             raise Stop(f"tools/hub_migrate.py printed no summary line on {p.name}: its output was not read",
@@ -885,6 +968,10 @@ def step_declarations(s: Step):
             raise Stop(f"tools/hub_migrate.py failed on {p.name} (exit {code})", first_error(out))
         left += found
     s.facts = {"planned": int(plan.group(1)), "left": len(left), "chunks": len(chunks)}
+    changed = [p for p in tree_changes(c, before, commit_tree(c)) if p not in written]
+    if changed:   # any other changed file stops
+        raise Stop("the tree changed while step 10 ran, in files hub_migrate.py does not report writing (an edit or "
+                   "another command beside finish): look at them, then run finish again", changed)
     if left:
         raise Stop(f"{plural(len(left), 'file')} left by hub_migrate: edit them by hand, or send a file whose copied "
                    "symbol cannot be planned back to drafts/ with the reason as its note", left, acceptable=True)
@@ -947,15 +1034,18 @@ def commit_tree(c: Context) -> str:
 
 
 def gates(c: Context, tree: str) -> list[tuple[str, list, object]]:
-    """Step 11's gates after check.py: the two that keep a byte match honest beside it (2026-12-15 audit, A77-A86:
-    step 11 ran 19 gates, 23 to 27 minutes, most of them repeating CI). lost_matches.py: no function that matched
-    on the base matches no longer. policy_check.py --tree: what step 12's commit would hold (no game data, no
-    excerpt, no home path)."""
+    """Step 11's gates after check.py (2026-12-15 audit, A77-A86: step 11 ran 19 gates, 23 to 27 minutes, most of
+    them repeating CI). The two that keep a byte match honest beside it: lost_matches.py, no function that matched
+    on the base matches no longer; policy_check.py --tree, what step 12's commit would hold (no game data, no
+    excerpt, no home path). And the declaration and layout gates, decl_check.py --strict and struct_check.py, as
+    step 11 ran them before the audit: the owner's decision 5 on them is open, so they stay until it is made."""
     py, b = c.py, c.base
     return [
         ("lost_matches", [py, c.tool("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
         ("policy_check --tree", [py, c.tool("policy_check"), "--tree", tree, "--against", b],
          summary_gate(r"^policy: \d+ files of tree \S+ changed since \S+ checked, 0 problems", "policy:")),
+        ("decl_check", [py, c.tool("decl_check"), "--strict", "--base", b], summary_gate(r"^PASS decl_check", "FAIL")),
+        ("struct_check", [py, c.tool("struct_check"), "--base", b], summary_gate(r"^PASS struct_check", "WORSE")),
     ]
 
 
@@ -985,7 +1075,7 @@ def step_gates(s: Step):
         firsts = [f"{n}: {found[0]}" for n, found in problems]
         rest = [f"{n}: {x}" for n, found in problems for x in found[1:]]
         raise Stop(f"{plural(len(failed), 'gate')} failed: {', '.join(failed)}", firsts + rest)
-    s.line = f"check.py, {' and '.join(n for n, _, _ in listed)} pass (CI runs the rest)" + \
+    s.line = f"check.py, {', '.join(n for n, _, _ in listed)} pass (CI runs the rest)" + \
         (f"; {len(prune)} equivalence rows pruned" if prune else "")
 
 
@@ -1064,6 +1154,18 @@ def guard(c: Context):
     if unmerged:
         raise Stop(f"{plural(len(unmerged), 'unmerged path')}: a merge, rebase, cherry-pick or revert is in progress; "
                    "finish it or abort it before running finish", unmerged)
+    # A committed edit is the branch's own: land and finish grade with the tools the base has (after a merge of main,
+    # main's tool changes are inside the merge base, so a run may still merge main and use them: the audit's A58).
+    since = c.git("merge-base", c.base, "HEAD").strip().splitlines()
+    if not since:
+        raise Stop(f"`git merge-base {c.base} HEAD` printed nothing: whether a commit of this branch changed tools/ is "
+                   "not known")
+    committed = [p for p in c.git("diff", "--name-only", "-z", "--no-renames", since[0].strip(), "HEAD", "--",
+                                  *GUARDED).split("\0") if p.strip()]
+    if committed:
+        raise Stop(f"commits of this branch changed files under tools/ since its merge base with {c.base} (finish runs "
+                   "them and what they import, and land grades with them): a kit or tool fix is its own pull request; "
+                   "once it is on main, merge main into this branch", committed)
 
 
 def write_log(c: Context, s: Step):

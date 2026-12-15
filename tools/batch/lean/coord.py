@@ -17,7 +17,8 @@
                           file last graded; the outcome is the last run's grade), printed as RECOVERED; one try.py
                           never counted is requeued once (REQUEUED), then finished as failed (GAVE UP). Without
                           --ended a running job is left alone, as before (a worker may still be at work)
-  coord.py land [--tag T] grade every match again, check its declarations against the tree and `git add` it;
+  coord.py land [--tag T] [--base REF]
+                          grade every match again, check its declarations against the tree and `git add` it;
                           a file that does not match any more becomes a draft. The landed function's old draft
                           (file and drafts/INDEX.csv row) is removed and staged with it (drafts.py absorb).
                           Commits nothing. A match the declaration check names, or whose file was moved to drafts/
@@ -25,7 +26,8 @@
                           an earlier run of a continued queue handled (`landed_by` another tag, or a function the
                           function list says src/ defines) is skipped, one SKIP line each. Refuses (exit 1,
                           naming the files, nothing graded) while anything under tools/ differs from the commit
-                          checked out (verifiers.py: a worker's edit of what grades it)
+                          checked out, or a commit of this branch changed it since its merge base with --base
+                          (origin/main) (verifiers.py: a worker's edit of what grades it)
   coord.py file --tag T   every function that did not match goes to drafts/ with a graded row of
                           drafts/INDEX.csv (tools/drafts.py), `from` = T; the registers-only ones are listed in
                           build/lean/registers.txt (LF line ends) for tools/permute.py and tools/equiv_test.py;
@@ -428,13 +430,14 @@ def earlier_run(e, marker, tag, tree):
     return None
 
 
-def land(q, tag=None, tree=None):
+def land(q, tag=None, tree=None, base="origin/main"):
     """Grade again every file a worker reported as a match; stage the ones that still are and whose
     declarations fit the tree. Refused, with nothing graded or staged, while anything under tools/ differs from the
-    commit checked out (verifiers.refusal). An entry an earlier run already landed is skipped (`earlier_run`);
+    commit checked out, or a commit of this branch changed it since its merge base with `base` (verifiers.refusal).
+    An entry an earlier run already landed is skipped (`earlier_run`);
     a match whose file is gone because it was moved to drafts/ (a row there) is `held`, with the reason, and so is
     one the declaration check names."""
-    refused = verifiers.refusal(ROOT)
+    refused = verifiers.refusal(ROOT, base)
     if refused:
         print(refused)
         return 1
@@ -749,7 +752,8 @@ def main():
     elif cmd == "stats":
         stats(q)
     elif cmd == "land":
-        return land(q, sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else None)
+        return land(q, sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else None,
+                    base=sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "origin/main")
     elif cmd == "file":
         code = file_drafts(q, sys.argv[sys.argv.index("--tag") + 1])
         save(q)   # each filed row's grade (`filed`), which stats and usage.py count
