@@ -164,10 +164,6 @@ void fn_7100d86fe8(const UnkIdRecordTable<u64>* self, base::UnkIterValue<u64, Un
 void fn_7100905138(const UnkIdRecordTable<UnkTwoWords>* self, base::UnkIterValue<UnkTwoWords, UnkReleasedStrId>* out) {
     Begin(self, out);
 }
-// NON_MATCHING(minor): the two end pointers swap registers.
-void fn_7100d87080(const UnkIdRecordTable<u64>* self, base::UnkIterValue<u64, UnkReleasedStrId>* out) {
-    End(self, out);
-}
 
 // Destructor of a keyed record of three arrays.
 struct UnkKeyedThreeArrays {

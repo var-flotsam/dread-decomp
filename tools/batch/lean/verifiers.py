@@ -16,13 +16,14 @@ tools. They refuse too when a commit of the branch changed tools/ since its merg
 (committed()), so a worker that commits its edit gains nothing. A tool change that reached main is the run's to
 use: a run may merge main and grade with the new tools, which are then inside the merge base (2026-12-15 audit,
 A58; until then prepare.py recorded each verifier file's hash and try.py and land refused when one changed, which
-stopped a run after every merge of main that touched the grading path). tools/policy_check.py --base fails
-a pull request that changes a verifier file together with anything under src/ or drafts/ (mixed()).
+stopped a run after every merge of main that touched the grading path). A pull request may change a verifier file
+together with src/ or drafts/: the split and its Verifier-Change trailer went on 2026-12-15 (A57), since the agent
+that changed a verifier wrote its own trailer.
 
 closure() is the same walk from any starting files, optionally following imports inside functions too:
 coord.py finish keys its proof verdicts by tools/equiv_test.py's own closure that way.
 
-Standard library only (tools/policy_check.py imports it on the hosted runner).
+Standard library only.
 """
 from __future__ import annotations
 
@@ -34,7 +35,6 @@ ROOT = Path(__file__).resolve().parents[3]
 # Where the closure starts, relative to the repository root.
 STARTS = ("tools/batch/lean/try.py", "tools/batch/lean/coord.py", "tools/batch/lean/verifiers.py",
           "tools/trymatch.py")
-CONTENT = ("src/", "drafts/")   # what a pull request that changes a verifier file may not also change
 GUARDED = "tools/"              # what land and finish refuse to run beside an uncommitted change of
 
 
@@ -174,15 +174,3 @@ def refusal(root: Path = ROOT, base: str = "origin/main") -> str | None:
                 "\nA change to the tools is its own pull request: once it is on main, merge main into this branch "
                 "(its changes are then inside the merge base) and land again.")
     return None
-
-
-def mixed(changed: list[str], verifier_files: list[str]) -> list[str]:
-    """Policy lines for a change set that touches a verifier file and src/ or drafts/ together, else []."""
-    tools = sorted(set(changed) & set(verifier_files))
-    content = sorted(p for p in changed if p.startswith(CONTENT))
-    if not tools or not content:
-        return []
-    more = f" and {len(content) - 3} more" if len(content) > 3 else ""
-    return [f"{t}: a verifier file (tools/batch/lean/verifiers.py) changed in the same pull request as "
-            f"{', '.join(content[:3])}{more}; tool changes and src/ or drafts/ changes go in separate pull "
-            "requests" for t in tools]

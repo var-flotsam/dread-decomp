@@ -416,6 +416,11 @@ void fn_7100252194(const UnkIdTable<u64>* self, UnkIterValue<u64, UnkReleasedStr
     out->SetRef(self->keys + self->count, self->values + self->count);
 }
 
+// The same code as fn_7100252194, at another address.
+void fn_7100d87080(const UnkIdTable<u64>* self, UnkIterValue<u64, UnkReleasedStrId>* out) {
+    out->SetRef(self->keys + self->count, self->values + self->count);
+}
+
 // Identical copies: fn_710104b498, fn_71010c6ec8.
 void fn_710104b498(const UnkIdTable<u64>* self, UnkIterValue<u64, UnkReleasedStrId>* out) {
     out->SetRef(self->keys + self->count, self->values + self->count);

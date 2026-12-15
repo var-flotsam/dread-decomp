@@ -173,25 +173,12 @@ class ToolsChanged(Tree):
         self.assertFalse(hasattr(grader, "REFUSED"))   # try.py itself no longer refuses
 
 
-class Mixed(unittest.TestCase):
-    """tools/policy_check.py --base: a verifier file and src/ or drafts/ in one change set."""
+class NoSplit(unittest.TestCase):
+    """The verifier/content split went on 2026-12-15 (A57): nothing here judges a pull request's change set."""
 
-    def test_a_tool_change_alone_passes(self):
-        self.assertEqual(verifiers.mixed(["tools/check.py", "tools/tests/test_x.py"], VERIFIERS), [])
-
-    def test_a_content_change_alone_passes(self):
-        self.assertEqual(verifiers.mixed(["src/game/a.cpp", "drafts/index/0x7100000100.csv", "data/functions/main_00.csv"],
-                                         VERIFIERS), [])
-
-    def test_both_together_fail_naming_the_verifier(self):
-        for content in ("src/game/a.cpp", "drafts/game/fn_7100000100.cpp"):
-            found = verifiers.mixed(["tools/trymatch.py", content], VERIFIERS)
-            self.assertEqual(len(found), 1)
-            self.assertTrue(found[0].startswith("tools/trymatch.py: a verifier file"))
-            self.assertIn(content, found[0])
-
-    def test_a_tool_that_grades_nothing_may_go_with_content(self):
-        self.assertEqual(verifiers.mixed(["tools/permute.py", "src/game/a.cpp"], VERIFIERS), [])
+    def test_no_change_set_check_is_left(self):
+        self.assertFalse(hasattr(verifiers, "mixed"))
+        self.assertFalse(hasattr(verifiers, "CONTENT"))
 
 
 class Duplicates(unittest.TestCase):
