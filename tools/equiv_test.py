@@ -3821,7 +3821,8 @@ def operand_variants(sides, sources, limit: int = OPERAND_LIMIT) -> list[tuple[t
 
 LOAD_VARIANTS = True     # (a test, or a comparison with the phase without them, turns it off)
 LOAD_RUNS = 32           # runs each round takes these inputs from, at most (the newest that loaded such a side)
-LOAD_ROUNDS = 8          # their rounds before each round of the operand phase's other inputs, while one keeps a run
+LOAD_ROUNDS = 8          # their rounds after each round of the operand phase's other inputs, while one keeps a run
+LOAD_SHARE = 0.5         # of the phase's time left at a round's start, kept from its other inputs for these rounds
 
 
 def load_variants(base, inside, aim, tables, held, pointer: int, mutable=lambda w: True,
@@ -4140,9 +4141,7 @@ def operand_rounds(oracle, a: int) -> int:
         branch (the newest first, up to LOAD_RUNS, those `fresh` or the last round kept before them), the word it was
         loaded from, where the run says it was (load_variants). The runs kept; None out of time or done. (A null
         check of a pointer read late in a run, or of one that was null, no byte pattern finds; these inputs are few,
-        so their rounds run to the end before the many below: a chain of null checks, each behind the last, is
-        followed to its end. 0x7100a3037c, 2026-12-15: the first such input came after the first round's other
-        inputs had spent the phase's time.)"""
+        so their rounds run to the end: a chain of null checks, each behind the last, is followed to its end.)"""
         kept: list = []
         for _ in range(LOAD_ROUNDS):
             aim, found = aiming(), []
@@ -4164,23 +4163,15 @@ def operand_rounds(oracle, a: int) -> int:
             kept += found
             fresh = found
         return kept
-    for _ in range(OPERAND_ROUNDS):
-        if done():
-            break
-        found: list = []
-        if LOAD_VARIANTS:
-            more = load_rounds(fresh)
-            if more is None:
-                return state["added"]
-            found += more
-            fresh = [*more, *fresh]
-        aim = aiming()
+
+    def frontier_pass(aim: set, fresh: list, found: list, late) -> None:
+        """One round of the inputs from the frontier's runs, until `late()`."""
         for seed, ovr, base in frontier(aim, fresh):
             # (the compares deciding a one-way branch first, then the moved inputs below, then the other compares)
             srcs = sources(seed, ovr, base, unrun(seed, ovr))
             for key, v in operand_variants(operand_sides(base, inside, aim, tables, True), srcs):
-                if stop():
-                    return state["added"]
+                if late():
+                    return
                 attempt(seed, {**ovr, key: v}, found)
             # (then a side computed from an input by more than a small add: each input moved by one, and where a
             # compare deciding a one-way branch moved with it, the input set to bring it to the other side)
@@ -4188,19 +4179,42 @@ def operand_rounds(oracle, a: int) -> int:
             before = first_sides(base, aim)
             probes = [(key, v, delta) for key, v in srcs for delta in ((1, 1 << 32) if key[0] == "m" else (1,))]
             for key, v, delta in (probes[:OPERAND_PROBES] if before else ()):
-                if stop():
-                    return state["added"]
+                if late():
+                    return
                 m = attempt(seed, {**ovr, key: (v + delta) & ((1 << 64) - 1)}, found)
                 if m is None:
                     continue
                 for t in linear_variants(before, first_sides(m, aim), v, delta):
-                    if stop():
-                        return state["added"]
+                    if late():
+                        return
                     attempt(seed, {**ovr, key: t}, found)
             for key, v in operand_variants(operand_sides(base, inside, aim, tables, False), srcs):
-                if stop():
-                    return state["added"]
+                if late():
+                    return
                 attempt(seed, {**ovr, key: v}, found)
+    for _ in range(OPERAND_ROUNDS):
+        if done():
+            break
+        found: list = []
+        # (the load rounds after the other inputs, which leave them LOAD_SHARE of the time left: run first, the runs
+        # they kept, whose loaded word was set to null or all ones and so often ended soon after, took the coverage
+        # the other inputs would have built on (0x71000fec3c, 2026-12-15: 99% of its instructions without them, 75%
+        # so); run only once the others had spent the phase's time, they never ran (0x710008badc, 84% either way,
+        # 95% with them first))
+        deadline = getattr(oracle, "deadline", None)
+        soft = None if deadline is None or not LOAD_VARIANTS else \
+            deadline - LOAD_SHARE * max(0.0, deadline - port_lift._clock())
+
+        def late() -> bool:
+            return stop() or (soft is not None and port_lift._clock() > soft)
+        frontier_pass(aiming(), fresh, found, late)
+        if stop():
+            return state["added"]
+        if LOAD_VARIANTS:
+            more = load_rounds([*found, *fresh])
+            if more is None:
+                return state["added"]
+            found += more
         if not found:
             break
         fresh = found
