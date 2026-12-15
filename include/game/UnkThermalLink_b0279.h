@@ -4,9 +4,10 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkRef {
+// A counted reference to a weak handle (non-atomic count; dropping the last one calls vf_0x10).
+struct UnkWeakHandleRef {
     WeakHandle* ptr;
-    ~UnkRef() {
+    ~UnkWeakHandleRef() {
         if (ptr && --ptr->ref_count == 0)
             ptr->vf_0x10();
     }
@@ -17,7 +18,7 @@ struct UnkThermalLink_b0279 {
     u8 source[0x28];  // 0x8
     u32 state;        // 0x30
     u8 pad_0x34[4];
-    UnkRef handle;    // 0x38
+    UnkWeakHandleRef handle;  // 0x38
     u32 kind;         // 0x40
     u8 pad_0x44[4];
 };

@@ -16,43 +16,7 @@
 #include "game/UnkTU322.h"
 #include "game/UnkPathKey.h"
 
-struct UnkRefObj_ovb0246 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-static inline void RefAdd(UnkRefObj_ovb0246* o) { __atomic_fetch_add(&o->ref_count, 1, __ATOMIC_SEQ_CST); }
-static inline void RefRelease(UnkRefObj_ovb0246* o) {
-    __atomic_fetch_sub(&o->ref_count, 1, __ATOMIC_SEQ_CST);
-    if (__atomic_load_n(&o->ref_count, __ATOMIC_SEQ_CST) == 0)
-        o->vf_0x10();
-}
-
-struct UnkRef {
-    UnkRefObj_ovb0246* ptr;
-    UnkRef() : ptr(nullptr) {}
-    UnkRef(const UnkRef& o) : ptr(o.ptr) {
-        if (ptr)
-            RefAdd(ptr);
-    }
-    ~UnkRef() {
-        if (ptr)
-            RefRelease(ptr);
-    }
-    UnkRef& operator=(const UnkRef& o) {
-        UnkRefObj_ovb0246* p = o.ptr;
-        if (p)
-            RefAdd(p);
-        if (ptr)
-            RefRelease(ptr);
-        ptr = p;
-        return *this;
-    }
-};
-
-struct UnkPlayer;
+#include "game/UnkRef.h"
 
 extern void* g_unk_7101a20470[];
 extern void* g_unk_7101a20440[];
@@ -63,10 +27,9 @@ void fn_71002206fc(void* obj);
 void fn_710021d394(char*, void*, u32);
 void fn_710021ff8c(void* obj, void* pair);
 s32 fn_710021ecb4(void* obj, const UnkPathKey& path, u32 a, bool b);
-void fn_710021d238(base::global::CRntVector<UnkRef>* vec, u32 n);
 
-struct UnkCab8Obj_b0246 : UnkRefObj_ovb0246 {
-    u8 pad_0xc[0xacc];
+struct UnkCab8Obj_b0246 : UnkMediaObject {
+    u8 pad_0x30[0xaa8];
     u64 field_0xad8;
     u8 field_0xae0[0x40];
 };
@@ -95,7 +58,7 @@ UnkRef fn_710021cab8(UnkPlayer* player, const UnkPathKey& path, u32 a, u32 b) {
         base::global::CRntVector<UnkRef>& list = self->list;
         UnkRef local;
         local.ptr = obj;
-        RefAdd(obj);
+        obj->AddRef();
         u32 n = list.count;
         u32 cap = list.capacity;
         u32 new_cap = cap;
