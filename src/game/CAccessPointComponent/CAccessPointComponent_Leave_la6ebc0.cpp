@@ -6,12 +6,13 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CAccessPointComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkMask.h"
+#include "game/UnkMusicMode.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTimelineComponent.h"
@@ -33,12 +34,6 @@ static inline void* MusicManager() {
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }
     return manager;
-}
-
-// The music request's empty mode, built on first use.
-inline const UnkMask& MusicModeNone_la6ebc0() {
-    static UnkMask s_none asm("g_unk_717274f508");
-    return s_none;
 }
 
 // The game manager as this function reads it: the current mode's name at +0x438.
@@ -79,7 +74,6 @@ struct UnkAp_la6ebc0 {
 };
 static_assert(__builtin_offsetof(UnkAp_la6ebc0, field_0x914) == 0x914, "layout");
 
-struct UnkMusicMode;
 
 void fn_7100a6ebc0(UnkAp_la6ebc0* self) {
     void* fx = g_unk_7101d47310->field_0x1040;
@@ -95,8 +89,9 @@ void fn_7100a6ebc0(UnkAp_la6ebc0* self) {
         void* music = MusicManager();
         ++char_class->music->use_count;
         const CRntString* name = &char_class->music->name;
-        UnkMask mode(MusicModeNone_la6ebc0());
-        fn_7100fd90d8(-1.0f, -1.0f, music, name, 4, reinterpret_cast<const UnkMusicMode*>(&mode), 0, 0, nullptr);
+        UnkMusicMode mode;
+        mode.kind = base::reflection::refl_GetEnumZero<0x717274f508>();
+        fn_7100fd90d8(-1.0f, -1.0f, music, name, 4, &mode, 0, 0, nullptr);
         UnkSoundSystemMasks_ovb0074* sound = reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820);
         alignas(8) u32 mask = 1;
         CSoundSystem_SetGroupsMuted(sound, true, &mask);
