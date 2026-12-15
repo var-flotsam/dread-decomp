@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d7ca40,552,drafts/game/UnkTU2523/UnkTU2523_PlaySound_ld7ca40.cpp,operations,89.1,15,lean-g,static s_desc sits at guard+0x18 in original (guard+8 in ours; so the guard-init offsets differ); the stack lo

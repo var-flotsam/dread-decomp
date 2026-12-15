@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009a2758,768,drafts/game/CSamusHangMovementState/CParams/fn_71009a2758.cpp,build fails,,,lean-r2ke,"one cmp operand order in the empty-id test; needs CStrId field_0x1320 in UnkGameManagerIdTable (tested via bui | B3 (2026-12-01): still does not build: it reads vf_0x0 of base::reflection::ReflectedObject, which the shared declaration does not have"

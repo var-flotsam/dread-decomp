@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010befe0,620,drafts/game/UnkTU2677/UnkTU2677_ReadProperties_l0befe0.cpp,conditions,84.5,24,lean-n,block layout: original puts integer call as fallthrough and float (checknumber) block after the isstring block

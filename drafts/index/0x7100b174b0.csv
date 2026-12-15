@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b174b0,316,drafts/game/GUI/IDisplayObjectTrack/fn_7100b174b0.cpp,conditions,77.2,18,lean-measure,b.ge vs b.pl on prev index sign test; load order; constant materialisation order; any-kind test (RULES 11; 2026-12-03): fail; on an input found by the mutation search: its floating-point result (s0/d0) differs from the original's; not to be promoted unchanged

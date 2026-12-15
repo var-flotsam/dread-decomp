@@ -824,7 +824,7 @@ class Harvest(unittest.TestCase):
             # tools/drafts.py's own add and index, on the made-up tree, with a made-up grade (no compiler)
             mock.patch.object(drafts, "init", lambda version: None),
             mock.patch.object(drafts, "ROOT", self.tree.root),
-            mock.patch.object(drafts, "INDEX", self.tree.root / "drafts" / "INDEX.csv"),
+            mock.patch.object(drafts, "INDEX", self.tree.root / "drafts" / "index"),
             mock.patch.dict(drafts._state, {"sizes": AnySize()}),
             mock.patch.object(drafts, "grade", lambda dst, address: {
                 "difference": "registers or order", "similarity": "97.5", "differing_instructions": "2"}),
@@ -833,7 +833,7 @@ class Harvest(unittest.TestCase):
             mock.patch("sys.stdout", new_callable=io.StringIO)]
         for p in self.active:
             p.start()
-        drafts.INDEX.parent.mkdir(parents=True, exist_ok=True)
+        drafts.INDEX.mkdir(parents=True, exist_ok=True)
         drafts.write_index([])
         self.added = []
 
@@ -993,10 +993,11 @@ class Harvest(unittest.TestCase):
                          ("nothing", "has a draft already"))
         self.assertEqual((self.tree.root / "drafts/game/CFoo/fn_7100000300.cpp").read_text(encoding="utf-8"), old)
 
-    def test_the_index_is_replaced_whole(self):
+    def test_a_row_file_is_replaced_whole(self):
         drafts.write_index([{"address": "0x7100000100", "size": "8", "file": "drafts/a.cpp", "difference": "match",
                              "similarity": "100.0", "differing_instructions": "0", "from": "t", "note": ""}])
-        self.assertEqual([p.name for p in drafts.INDEX.parent.iterdir()], ["INDEX.csv"])   # no file left beside it
+        # one file for the row, and no file left beside it
+        self.assertEqual([p.name for p in drafts.INDEX.iterdir()], ["0x7100000100.csv"])
 
 
 # ------------------------------------------------------------------------------------- fetch and the stop rule

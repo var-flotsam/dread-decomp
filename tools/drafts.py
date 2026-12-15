@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """drafts/: file a function that does not match yet, regrade what is there, move a draft into src/.
 
-`drafts/` holds hand-written functions that neither match nor are verified equivalent (drafts/README.md);
-`drafts/INDEX.csv` has a row for each. Nothing there is built or counted. This is the way in and the way out:
+`drafts/` holds hand-written functions that neither match nor are verified equivalent (drafts/README.md); each has
+a row, a file of its own under `drafts/index/` (tools/dread/drafts_index.py: one file a row, so two pull requests
+that file or retire different drafts never conflict). Nothing there is built or counted. This is the way in and the
+way out:
 
   add      file a source as the draft of one function: it is copied to drafts/<unit folder>/fn_<addr>.cpp
            (the folder its function would have under src/, tools/tu_map.py), graded, and given a row. A source
@@ -42,8 +44,14 @@
            text), and it says which drafts built there and do not build here ("this branch breaks N drafts")
            and which it repairs. Only the drafts that fail here or read a file the branch changes (clang's
            dependency list) are compiled at the base: the others compile the same text on both sides
-           (--full-base compiles all). A report, never a gate: it exits 0 whatever it finds. The hosted
-           compile job runs it on every pull request against the base and writes the job summary (--summary).
+           (--full-base compiles all). A report, never a gate: it exits 0 whatever it finds; run by hand
+           (--summary writes the report as Markdown).
+  index    the rows as one table, generated and never tracked: written to build/drafts/INDEX.csv (--out). With
+           --import FILE, rows of a table in the old one-file form (drafts/INDEX.csv, before the split of
+           2026-12-15) are written into drafts/index/: with --base REF only what FILE changes against REF's
+           drafts/INDEX.csv (the rows it adds or changes are written, the rows it removes are removed), so a branch
+           cut before the split carries its own rows across a merge of main and leaves main's alone; without
+           --base every row of FILE is written. Then `git rm` the old file. No dump needed.
 
 After `promote --write`: tools/equiv_test.py --write on the moved files that do not match (the verdict is what
 makes them count), then tools/decl_plan.py and tools/hub_migrate.py for declarations they copied, then
@@ -62,13 +70,14 @@ Usage:
   limited.COMPILE_TIMEOUT and limited.COMPILE_MEMORY: tools/dread/limited.py)
   python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
   python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
-Needs the dump, but for absorb and build-check; promote needs what tools/equiv_test.py needs for a draft that does not match.
+  python tools/drafts.py index [--out FILE.csv] | index --import drafts/INDEX.csv [--base REF]
+Needs the dump, but for absorb, build-check and index; promote needs what tools/equiv_test.py needs for a draft that
+does not match.
 """
 
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
 import os
@@ -80,11 +89,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from dread import limited  # noqa: E402
+from dread import drafts_index, limited  # noqa: E402
 
-INDEX = ROOT / "drafts" / "INDEX.csv"
+INDEX = drafts_index.DIR   # the row files (tools/dread/drafts_index.py)
 OUT = ROOT / "build" / "drafts"
-FIELDS = ["address", "size", "file", "difference", "similarity", "differing_instructions", "from", "note"]
+FIELDS = drafts_index.FIELDS
 KINDS = {"registers": "registers or order", "order": "registers or order", "operations": "operations",
          "conditions": "conditions", "control": "control flow", "calls": "calls"}
 REGISTERS = KINDS["registers"]
@@ -143,31 +152,22 @@ def annotate(text: str, names: list[str], notes: dict[str, str] | None = None) -
 
 
 def read_index() -> list[dict]:
-    """The rows of drafts/INDEX.csv. A row with more or fewer fields than the header (an unquoted comma in a
-    note) is refused here, naming its line, before a caller copies anything: write_index could not write it back."""
-    with INDEX.open(newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
-        rows = []
-        for row in reader:
-            if None in row or None in row.values():
-                n = len(reader.fieldnames or []) + len(row.get(None) or []) - sum(v is None for v in row.values())
-                where = INDEX.relative_to(ROOT).as_posix() if INDEX.is_relative_to(ROOT) else INDEX.as_posix()
-                raise SystemExit(f"drafts: {where} line {reader.line_num}: {n} fields where the header has "
-                                 f"{len(reader.fieldnames or [])} (an unquoted comma?); quote that field and run again")
-            rows.append(row)
-        return rows
+    """Every draft's row, in address order (drafts/index/: tools/dread/drafts_index.py). A malformed row file (an
+    unquoted comma in a note, a file not named for its row's address) is refused here, naming it, before a caller
+    copies anything: write_index could not write it back."""
+    try:
+        return drafts_index.read(INDEX)
+    except drafts_index.Malformed as e:
+        raise SystemExit(f"drafts: {e}") from None
 
 
 def write_index(rows: list[dict]) -> None:
-    """Written beside the index, then put in its place: an interruption leaves the old index whole, never a
-    truncated one."""
-    rows = sorted(rows, key=lambda r: int(r["address"], 16))
-    tmp = INDEX.with_name(INDEX.name + ".tmp")
-    with tmp.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
-    os.replace(tmp, INDEX)
+    """Make drafts/index/ hold exactly these rows: only the files whose row changed are written (each beside itself
+    first, then put in its place) and the files of rows not among them are removed."""
+    try:
+        drafts_index.write(rows, INDEX)
+    except drafts_index.Malformed as e:
+        raise SystemExit(f"drafts: {e}") from None
 
 
 def short(text: str, n: int = 150) -> str:
@@ -354,7 +354,7 @@ def selected(rows: list[dict], files: list[Path], tag: str | None) -> list[dict]
     want = {f.resolve().relative_to(ROOT).as_posix() for f in files}
     unknown = want - {r["file"] for r in rows}
     if unknown:
-        raise SystemExit("drafts: no row of drafts/INDEX.csv for " + ", ".join(sorted(unknown)))
+        raise SystemExit("drafts: no row in drafts/index/ for " + ", ".join(sorted(unknown)))
     return [r for r in rows if (not want or r["file"] in want) and (tag is None or r["from"] == tag)]
 
 
@@ -642,10 +642,10 @@ def absorb(drafts_: list[Path], into: Path, rows: list[dict], listed: dict[int, 
         rel = d.resolve().relative_to(ROOT).as_posix() if d.resolve().is_relative_to(ROOT) else str(d)
         mine = [r for r in rows if r["file"] == rel]
         if not mine:
-            problems.append(f"{rel}: no row of drafts/INDEX.csv")
+            problems.append(f"{rel}: no row in drafts/index/")
             continue
         if len(mine) > 1:
-            problems.append(f"{rel}: {len(mine)} rows of drafts/INDEX.csv name this file; absorb takes one function a file")
+            problems.append(f"{rel}: {len(mine)} rows in drafts/index/ name this file; absorb takes one function a file")
             continue
         r = mine[0]
         address = int(r["address"], 16)
@@ -1016,6 +1016,62 @@ def cmd_build_check(args) -> int:
     return 0
 
 
+# ---- index: the rows as one table, and a table of the old form carried into the row files --------------------
+
+VIEW = OUT / "INDEX.csv"
+
+
+def legacy_rows(text: str, where: str) -> list[dict]:
+    try:
+        return drafts_index.parse_table(text, where)
+    except drafts_index.Malformed as e:
+        raise SystemExit(f"drafts: {e}") from None
+
+
+def cmd_index(args) -> int:
+    if args.base and not args.import_:
+        raise SystemExit("drafts: --base goes with --import")
+    if not args.import_:
+        rows = read_index()
+        out = args.out or VIEW
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(drafts_index.table_text(rows), encoding="utf-8", newline="\n")
+        print(f"drafts: {len(rows)} rows written to {out.as_posix()} (a view: drafts/index/ holds the rows)")
+        return 0
+    mine = legacy_rows(args.import_.read_text(encoding="utf-8"), args.import_.as_posix())
+    base = None
+    if args.base:
+        r = subprocess.run(["git", "show", f"{args.base}:{drafts_index.LEGACY}"], cwd=ROOT, capture_output=True,
+                           text=True, encoding="utf-8")
+        if r.returncode:
+            raise SystemExit(f"drafts: git show {args.base}:{drafts_index.LEGACY} failed: "
+                             f"{r.stderr.strip()[-300:]}")
+        base = legacy_rows(r.stdout, f"{args.base}:{drafts_index.LEGACY}")
+    put, removed = drafts_index.legacy_changes(mine, base)
+    current = read_index()
+    both = drafts_index.legacy_conflicts(put, removed, base, current) if base is not None else []
+    if both:
+        # as tools/table_merge.py conflicts on a row both sides changed: never one side's row over the other's
+        for line in both:
+            print(f"CONFLICT  {line}")
+        raise SystemExit(
+            f"drafts: {len(both)} row{'s' if len(both) > 1 else ''} of {args.import_.as_posix()} changed on main too "
+            f"since {args.base} (above); nothing was written. In {args.import_.as_posix()}, make each such row "
+            "main's (drafts/index/<address>.csv as it is now, or no row where main removed it), run this again, and "
+            "then make the branch's own change to that row in its file under drafts/index/ (or with tools/drafts.py "
+            "grade --write)")
+    rows = {drafts_index.file_name(r["address"]): r for r in current}
+    for r in put:
+        rows[drafts_index.file_name(r["address"])] = r
+    gone = [a for a in removed if rows.pop(drafts_index.file_name(a), None) is not None]
+    changed = drafts_index.write(list(rows.values()), INDEX) if (put or gone) else 0
+    print(f"drafts: {len(put)} rows of {args.import_.as_posix()} written into drafts/index/"
+          + (f" (what it changes against {args.base})" if args.base else "")
+          + f", {len(gone)} removed; {changed} files changed. Next: git add drafts/index, and git rm "
+          f"{drafts_index.LEGACY} while git still tracks it")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--version", help="the dump's version (every command but absorb)")
@@ -1036,7 +1092,7 @@ def main() -> int:
     g = sub.add_parser("grade", help="what separates each draft from the original now")
     g.add_argument("files", nargs="*", type=Path)
     g.add_argument("--from", dest="tag", help="only the rows of this run")
-    g.add_argument("--write", action="store_true", help="record the grades in drafts/INDEX.csv")
+    g.add_argument("--write", action="store_true", help="record the grades in the drafts' rows (drafts/index/)")
     g.add_argument("--jobs", type=int, default=8)
     p = sub.add_parser("promote", help="move drafts that match or are verified equivalent to src/")
     p.add_argument("files", nargs="+", type=Path)
@@ -1059,10 +1115,20 @@ def main() -> int:
     c.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     c.add_argument("--json", type=Path, metavar="OUT", help="write the result (every draft's first error) here")
     c.add_argument("--summary", metavar="FILE", help="append the report as Markdown (CI: $GITHUB_STEP_SUMMARY)")
+    x = sub.add_parser("index", help="the rows as one table (a view, never tracked), or a table of the old form "
+                                     "carried into drafts/index/ (no dump)")
+    x.add_argument("--out", type=Path, help=f"where the view goes (default {VIEW.relative_to(ROOT).as_posix()})")
+    x.add_argument("--import", dest="import_", type=Path, metavar="FILE",
+                   help="write the rows of this table of the old one-file form (drafts/INDEX.csv) into drafts/index/")
+    x.add_argument("--base", metavar="REF",
+                   help="with --import: only what FILE changes against REF's drafts/INDEX.csv (a merge base); a row "
+                        "main changed too since REF stops it, naming the rows, and nothing is written")
     args = ap.parse_args()
     _state["compile_timeout"] = args.compile_timeout
     _state["compile_memory"] = args.compile_memory
     os.chdir(ROOT)
+    if args.command == "index":
+        return cmd_index(args)
     if args.command in ("absorb", "build-check"):
         sys.path.insert(0, str(ROOT / "tools"))
         return cmd_absorb(args) if args.command == "absorb" else cmd_build_check(args)

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004eebd0,768,drafts/game/CDropterAIComponent/fn_71004eebd0.cpp,operations,89.1,21,lean-sib3,stack layout only: original keeps the animation request mode/mask in their own slots (frame 0x70); ours shares

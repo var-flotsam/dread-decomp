@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009e0754,1524,drafts/game/UnkTU1501/fn_71009e0754.cpp,operations,13.4,326,lean-w1c-20261204,shape 93% same order; register allocation and hoisting of machine address/count loads differ; 4 extra insns in

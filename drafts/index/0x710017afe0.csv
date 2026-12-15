@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710017afe0,1320,drafts/game/UnkTU210/UnkTU210_Billboards_l17afe0.cpp,registers or order,90.9,30,lean-k,scheduling of the hoisted UV terms vs size factors before the loop; size sums y-before-x in the loop

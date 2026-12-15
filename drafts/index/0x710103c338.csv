@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710103c338,168,drafts/game/UnkTU2647/UnkTU2647_PresetReset_l03c338.cpp,operations,9.5,37,ready-20261215,index math: original does (idx*5) then exact divide by 5 (mul by 0xcccccccd) then *0x50; frame 0x90 vs 0x80; d

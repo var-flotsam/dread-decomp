@@ -66,8 +66,8 @@ Usage:
   python tools/permute.py --version 2.1.0 FILE.cpp [...]      # every registers-only function of these files
   python tools/permute.py --version 2.1.0 FILE.cpp:ADDR       # one function
   python tools/permute.py --version 2.1.0 --minor             # every NON_MATCHING(minor) file under src/
-  python tools/permute.py --version 2.1.0 --drafts            # the `registers or order` rows of drafts/INDEX.csv
-  python tools/permute.py --version 2.1.0 --drafts FILE.cpp   # only the drafts/INDEX.csv rows of these files
+  python tools/permute.py --version 2.1.0 --drafts            # the `registers or order` rows of drafts/index/
+  python tools/permute.py --version 2.1.0 --drafts FILE.cpp   # only the drafts' rows of these files
   ... --iterations N   # tries per function (default 1500, about a tenth of a second each)
   ... --jobs N         # functions in parallel (default 8)
   ... --write          # put each match into its file: the body, without its NON_MATCHING note; a row of
@@ -96,7 +96,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import csv
 import difflib
 import itertools
 import json
@@ -846,8 +845,8 @@ def write_back(rows: list[dict]) -> None:
 
 def targets(args, index: list[dict] | None = None) -> list[tuple[str, str | None]]:
     """[(file relative to the repository, address or None for every registers-only function of the file)].
-    With --drafts, the `registers or order` rows of drafts/INDEX.csv (`index`, read when None); with --drafts
-    and files named, only the rows of those files, whatever their difference."""
+    With --drafts, the `registers or order` rows of the drafts (drafts/index/; `index`, read when None); with
+    --drafts and files named, only the rows of those files, whatever their difference."""
     out: list[tuple[str, str | None]] = []
     named: list[tuple[str, str | None]] = []
     for t in args.files:
@@ -859,8 +858,8 @@ def targets(args, index: list[dict] | None = None) -> list[tuple[str, str | None
         named.append((path.relative_to(ROOT).as_posix(), m.group(2).lower() if m else None))
     if args.drafts:
         if index is None:
-            with (ROOT / "drafts" / "INDEX.csv").open(newline="", encoding="utf-8") as fh:
-                index = list(csv.DictReader(fh))
+            from dread import drafts_index
+            index = drafts_index.read(drafts_index.directory(ROOT))
         if not named:
             out += [(r["file"], r["address"][2:]) for r in index if r["difference"] == "registers or order"]
         for path, addr in named:
@@ -880,7 +879,7 @@ def main() -> int:
     ap.add_argument("files", nargs="*", help="FILE.cpp, or FILE.cpp:ADDR for one function")
     ap.add_argument("--minor", action="store_true", help="every NON_MATCHING(minor) file under src/")
     ap.add_argument("--drafts", action="store_true",
-                    help="the `registers or order` rows of drafts/INDEX.csv; with files named, only their rows")
+                    help="the `registers or order` rows of drafts/index/; with files named, only their rows")
     ap.add_argument("--iterations", type=int, default=1500, help="tries per function (default 1500)")
     ap.add_argument("--jobs", type=int, default=8, help="functions in parallel (default 8)")
     ap.add_argument("--seed", type=int, default=1112)

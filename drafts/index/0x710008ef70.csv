@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710008ef70,1040,drafts/game/UnkTU69/fn_710008ef70.cpp,calls,18.0,213,lean-r2kg,first loop (element fields; XmlAttribute) is rotated: the key getter call is duplicated into the latch and the

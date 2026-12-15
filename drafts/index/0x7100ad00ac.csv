@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ad00ac,488,drafts/game/UnkTU1629/fn_7100ad00ac.cpp,calls,51.6,52,lean-r2kg,link loop: original tests the byte size (24*count) for empty and keeps two calls of fn_71002b37d8 (empty path

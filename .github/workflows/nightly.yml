@@ -9,6 +9,13 @@
 #
 # GitHub runs a workflow_run or schedule workflow from the default branch's copy of this file, with this
 # repository's token; no code of the reported run is checked out or executed. issues: write for the job only.
+#
+# The drafts that would land (friction audit, package 9; until then the schedule and the manual trigger below
+# started no job): every night, and on a manual run, the `regrade` job runs tools/drafts_regrade.py --all on main
+# on the self-hosted runner labelled `heavy` (it needs the dump, as the check does; check-local.yml's header has the
+# runners and why they are safe), and writes the drafts that would land now, with the command that lands them, to
+# the run's summary. It promotes nothing and commits nothing: landing them stays the coordinator's step. Inert,
+# like the self-hosted check, until the repository variable SELF_HOSTED_CHECK is 'true'.
 name: nightly report
 
 on:
@@ -58,3 +65,48 @@ jobs:
           else
             gh issue create --title "$title" --body "$body (opened by .github/workflows/nightly.yml: fix forward, then close this issue; docs/maintaining.md, \"Gate admission\")"
           fi
+
+  regrade:
+    name: drafts that would land
+    # main's tree (a schedule runs on the default branch; a manual run on the branch it names), never a pull request's
+    if: >-
+      vars.SELF_HOSTED_CHECK == 'true' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: [self-hosted, heavy]
+    # (every draft graded again and each byte match built and judged: minutes on the heavy runner; the limit is for a
+    # hung compiler)
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
+        with:
+          submodules: true
+          clean: false
+      # The promote dry run (tools/drafts.py promote, which drafts_regrade.py runs) puts each draft's copy into src/
+      # and takes it off again; a run stopped in between (cancelled, or the time limit) would leave an untracked file
+      # under src/ in this checkout, which a check on this runner (clean: false) would then compile (review of
+      # #1277). So the files under src/ that git neither tracks nor ignores are removed before the run and after it,
+      # whatever happened; nothing outside src/.
+      - name: Untracked files under src/ removed (before)
+        shell: powershell
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $left = @(git -c core.quotepath=off ls-files --others --exclude-standard -- src)
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          foreach ($f in $left) { if ($f) { Remove-Item -LiteralPath $f -Force; Write-Output "removed $f" } }
+      - name: Drafts that would land now (tools/drafts_regrade.py --all)
+        shell: powershell
+        run: |
+          # Normal priority, inherited by Python and every compiler process (check-local.yml's header, "Priority").
+          (Get-Process -Id $PID).PriorityClass = 'Normal'
+          $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          $jobs = if ($env:NUMBER_OF_PROCESSORS) { $env:NUMBER_OF_PROCESSORS } else { '8' }
+          & $py tools/drafts_regrade.py --version 2.1.0 --all --jobs $jobs --summary $env:GITHUB_STEP_SUMMARY
+          exit $LASTEXITCODE
+      - name: Untracked files under src/ removed (after)
+        if: always()
+        shell: powershell
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $left = @(git -c core.quotepath=off ls-files --others --exclude-standard -- src)
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          foreach ($f in $left) { if ($f) { Remove-Item -LiteralPath $f -Force; Write-Output "removed $f" } }

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009706a8,624,drafts/game/UnkTU1443/fn_71009706a8.cpp,operations,21.5,122,lean-sib2,the two 12-byte optional copies store through an add x10 base (+2 insns; shifts all after); one extra stack sl

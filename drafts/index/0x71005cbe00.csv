@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005cbe00,1868,drafts/game/CInfesterAIComponent/fn_71005cbe00.cpp,calls,28.3,305,lean-r2ki,stack slot sharing of temporaries; roll sign kept in a register (original spills it); cleanup-code layout of t

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710016a414,384,drafts/game/UnkTU205/UnkTU205_InitList_l16a414.cpp,match,100.0,0,lean-u12-20261214,matches; held: 11 relocations check.py cannot resolve (the local static s_instance of GetStaticInstance_710016a414 and its guard; the vtable of UnkList_710016a414; its destructor) over the ceiling of 0; which a worker batch may not raise

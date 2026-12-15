@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004469b4,2348,drafts/game/CChozoCommanderZeroLaserGroundedAttack/fn_71004469b4.cpp,calls,4.9,553,sib-cloud-a,calls 44 vs 45; opcodes 73% in order; frame/slots now match; item-lookup prefix and control-flow order differ

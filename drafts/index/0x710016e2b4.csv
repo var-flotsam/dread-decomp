@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710016e2b4,376,drafts/game/UnkTU209/fn_710016e2b4.cpp,operations,12.2,82,lean-ob1,active flag (+0x94): original loads start and duration together and tests the stored flag in both arms; ours j

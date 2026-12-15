@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009a79dc,1536,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_Extents_l9a79dc.cpp,control flow,8.9,333,lean-d,control flow: original hoists the poly->open load above the side test and has 28 branches against our 23; the

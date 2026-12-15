@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100070c40,404,drafts/game/UnkTU48/UnkTU48_Attenuate_l070c40.cpp,operations,58.4,42,lean-nt1k-b,falloff clamp select is fcsel ls (0;min) in original vs gt/hi in ours; and scheduling of the 1/(dist+1e-4) fdi

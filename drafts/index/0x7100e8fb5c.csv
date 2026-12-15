@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e8fb5c,816,drafts/game/UnkTU2566/fn_7100e8fb5c.cpp,control flow,32.2,138,lean-ob3,stack slots: original keeps six distinct slots for the tuned colours and reuses them for the area colours; hel

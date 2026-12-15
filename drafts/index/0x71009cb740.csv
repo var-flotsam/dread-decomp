@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009cb740,1668,drafts/game/CPhotoModeCameraCtrl/fn_71009cb740.cpp,calls,11.3,309,sib-cloud-1,stack temporaries and the pitch/yaw flip checks do not line up; 370 instructions differ

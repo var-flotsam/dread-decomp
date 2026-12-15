@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710059d3ec,1016,drafts/game/UnkTU852/UnkTU852_RemoveTarget_l59d3ec.cpp,operations,89.0,27,lean-nt1k,one extra reload of current (+0xe8) on the null-target path of CopyWeakRef; original reuses the earlier load

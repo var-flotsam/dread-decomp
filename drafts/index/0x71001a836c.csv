@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001a836c,1164,drafts/game/msapi/material/SAlpha/fn_71001a836c.cpp,control flow,2.7,267,lean-w2-20261205,control flow off by one branch; frame 0xa0 vs 0x90 (2 fewer stack slots); GOT loads shown as relocs; moved id

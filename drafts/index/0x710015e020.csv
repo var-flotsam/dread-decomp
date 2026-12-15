@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710015e020,228,drafts/game/UnkTU180/UnkTU180_SetBool_l15e020.cpp,conditions,78.9,12,ready-20261215,null checks emitted self-first whichever order the source uses; switch emits cbz w1 first instead of cmp 2/cmp

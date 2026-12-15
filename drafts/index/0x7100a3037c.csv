@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a3037c,940,drafts/game/CCharClassSoundProofTriggerComponent/fn_7100a3037c.cpp,registers or order,93.6,15,lean-sib4,x22/x23 swapped between the af5 flag and the link-destructor loop offset; a load scheduled earlier

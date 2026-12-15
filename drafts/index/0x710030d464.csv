@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710030d464,1004,drafts/game/CAbilityGhostAura/fn_710030d464.cpp,calls,39.0,149,lean-r2kh,ours merges the two hit-flag bit tests into one tst; so the cosf/flags tail is not duplicated (19 vs 18 calls)

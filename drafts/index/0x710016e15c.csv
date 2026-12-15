@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710016e15c,344,drafts/game/UnkTU209/UnkTU209_Emitter_l16e15c.cpp,control flow,13.8,74,ready-20261215f,active flag: original tests the stored flag (cbz) after the true-arm store; ours threads straight to the compa

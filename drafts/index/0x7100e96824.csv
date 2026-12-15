@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e96824,1084,drafts/game/UnkTU2566/fn_7100e96824.cpp,calls,1.8,89,lean-w2-20261205,calls 11 vs 18: material copy and string-pool refcount code not reproduced; view block copy shape unclear

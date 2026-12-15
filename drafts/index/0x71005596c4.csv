@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005596c4,1428,drafts/game/UnkTU811/fn_71005596c4.cpp,operations,18.2,282,lean-r2k,unit-local path globals g_unk_71726e2010/2028/2030 are GlobalMerged with the static sound desc g_unk_71726e239

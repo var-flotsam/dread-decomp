@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011fcd00,1120,drafts/game/GUI/CSpriteGrid/CSpriteGrid_SetImage_l1fcd00.cpp,operations,39.9,168,ready-20261215i,opcodes 97% in order but frame 0x1b0 vs 0x1e0: the CRntString copy for fn_71011b97bc shares the prefix buffer'

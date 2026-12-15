@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100554740,2004,drafts/game/UnkTU811/UnkTU811_Defeated_l554740.cpp,calls,37.9,258,lean-band4k-20261214,calls 47 vs 44 (record temp releases); first CStrId temp slot placement (original at x29-0x48)

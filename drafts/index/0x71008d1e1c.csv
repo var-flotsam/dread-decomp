@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008d1e1c,2132,drafts/game/UnkTU1376/fn_71008d1e1c.cpp,operations,65.5,183,sib-cloud-a,opcodes 99.5% same order; stack frame 0x80 vs 0x90 (two 16-byte typed-ref slots shared); final bool-set block

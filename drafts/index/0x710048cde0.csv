@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710048cde0,640,drafts/game/CChozoWarriorXWallClimbAttack/fn_710048cde0.cpp,control flow,45.0,85,lean-sib2,original re-tests the height limit after the cutscene call on the wall path; ours folds it (2 fewer branches)

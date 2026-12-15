@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710002a074,1192,drafts/game/UnkTU36/fn_710002a074.cpp,control flow,13.1,217,lean-r2kd,block layout: original tail-duplicates the status store + cancel-flag check into each case; ours keeps one sha

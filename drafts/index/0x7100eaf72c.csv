@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100eaf72c,152,drafts/game/UnkTU2566/UnkTU2566_PosListEqual_leaf72c.cpp,operations,71.1,11,lean-ready-20261214,loop pointers biased by 0xc in original (ours 8) and x-axis fadd operand order

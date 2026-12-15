@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006d0078,388,drafts/game/CTakumakuDashAttack/CTakumakuDashAttack_Overlap_l6d0078.cpp,control flow,37.1,60,lean-h,x=0 store placed before the target check; upper corner copied as one 64-bit load instead of two 32-bit loads;

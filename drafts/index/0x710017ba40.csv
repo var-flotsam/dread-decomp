@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710017ba40,1420,drafts/game/UnkTU210/UnkTU210_Billboards_l17ba40.cpp,operations,80.8,68,lean-k,pre-loop UV/size terms: different spill and register choice (orig keeps sin+cos half term in s14; fx in s8); l

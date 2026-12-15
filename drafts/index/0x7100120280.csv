@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100120280,116,drafts/game/UnkTU108/UnkTU108_EraseAtIter_l120280.cpp,operations,48.3,14,lean-ready-20261214,data pointer loaded before the loop and in the latch (PRE) in original; ours loads at loop top; opcodes 91% sa

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710006afd4,1544,drafts/base/global/timeline/CTrack/CTrack_ReadFields_l06afd4.cpp,calls,13.4,334,lean-w5-20261205,control flow: stack slot sharing (ours 10-11 slots vs 9; original keeps only sp+0x10/sp+0x20 address regs hois

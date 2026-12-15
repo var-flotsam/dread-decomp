@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710064c710,816,drafts/game/CQuetzoaEnergyWaveMovementComponent/fn_710064c710.cpp,operations,35.6,131,lean-sib4,state 1/2 test order reversed (put state==1 first); kill tail-call block layout; opcodes 92% in order

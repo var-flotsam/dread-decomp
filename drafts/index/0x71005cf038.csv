@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005cf038,688,drafts/game/CInfesterBallAIComponent/fn_71005cf038.cpp,control flow,52.3,80,lean-sib2,roll-direction choice: original stores reverse as constants on the near-zero path and branches; ours folds to

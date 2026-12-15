@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100427cd4,472,drafts/game/CChozoCommanderAuraScratchAttack/CChozoCommanderAuraScratchAttack_Start_l427cd4.cpp,registers or order,98.3,2,lean-w,w22/w23 swapped in the ldp/stp of area fields 0x8 and 0xc

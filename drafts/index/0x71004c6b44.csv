@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004c6b44,1504,drafts/game/CCooldownXBossLavaDropsAttack/fn_71004c6b44.cpp,registers or order,84.6,58,sib-cloud-c,instruction scheduling in the 4 switch cases (tunable store vs hash constants)

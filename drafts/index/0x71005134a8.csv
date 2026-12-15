@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005134a8,540,drafts/game/behaviortree/CEmmyChaseAction/fn_71005134a8.cpp,operations,19.1,109,lean-r2kg,query.result load hoisted above the found check (original tests the bool first); epilogue placement

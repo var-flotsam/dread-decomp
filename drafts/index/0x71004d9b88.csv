@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004d9b88,1156,drafts/game/CCoreXAIComponent/fn_71004d9b88.cpp,operations,92.7,21,lean-w3-20261205,float op scheduling: dir/aim dot load order; cross y-term fadd operand order; one extra stack slot

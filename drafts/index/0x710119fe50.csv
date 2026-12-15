@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710119fe50,4900,drafts/game/CScenario/fn_710119fe50.cpp,calls,13.6,278,lean-r6k,category name literal loaded from rodata; not built with mov immediates (buffer type unknown); 144 bytes longe

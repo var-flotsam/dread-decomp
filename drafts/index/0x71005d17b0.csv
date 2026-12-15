@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005d17b0,1076,drafts/game/CInfesterBallAIComponent/fn_71005d17b0.cpp,control flow,14.1,211,lean-r2ki,original keeps the 100-unit distance test branchy and threads the result through query destructors (23 vs 15 b

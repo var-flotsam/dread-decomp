@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710117b598,344,drafts/game/CAnimationComponent/CAnimationComponent_AverageRotated_l17b598.cpp,operations,17.4,69,lean-f,loop counter: ours starts at -1 and increments at loop top (LSR); original keeps i and i+1 separately; 4 loop

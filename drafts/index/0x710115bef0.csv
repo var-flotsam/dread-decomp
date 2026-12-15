@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710115bef0,960,drafts/game/CEnemyLifeComponent/fn_710115bef0.cpp,registers or order,95.4,11,lean-r2ki,cmp operand order of the empty-id tests and fsub scheduling; needs goto-bypassed request locals (no lifetime m

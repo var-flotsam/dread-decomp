@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ac6540,452,drafts/game/CProjectileMovement/fn_7100ac6540.cpp,operations,33.6,71,lean-sib2,97% opcodes; orig stores pos.z through a separate address phi (sp+8 per branch); ours folds it; same as 7100ac

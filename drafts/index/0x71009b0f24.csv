@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009b0f24,968,drafts/game/CSamusMovementState/CParams/fn_71009b0f24.cpp,operations,95.9,10,lean-r2ke,only the static sound desc offset from s_sound differs (0x40 vs 0x18): unit bss layout interleaves fn_71009b1e

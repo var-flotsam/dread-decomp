@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004e7c68,596,drafts/game/CDredhedAIComponent/fn_71004e7c68.cpp,operations,26.2,109,lean-sib2,instruction scheduling of the segment/query setup before fn_7100d5c518 (start stored last; call args hoisted);

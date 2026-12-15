@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e5bc9c,340,drafts/game/UnkTU2563/UnkTU2563_CopyAssign_le5bc9c.cpp,operations,71.8,24,ready-20261215f,entry copy loop: ours strength-reduces the element address with a +0x10 offset (ldur/stur; swapped registers);

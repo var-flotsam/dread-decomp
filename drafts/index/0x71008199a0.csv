@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008199a0,460,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_Reach_l8199a0.cpp,registers or order,76.5,27,lean-j,schedule of owner-position loads vs dir*distance multiplies and origin.z store; same instructions (draft is th

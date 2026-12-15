@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710002a790,1132,drafts/game/UnkTU36/fn_710002a790.cpp,operations,83.2,46,lean-r2kd,result masks done in 64 bits (fn_710002d320 likely returns a 4-byte struct/u64; scratch 43.1%); slot-state byt

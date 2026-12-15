@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010d0754,384,drafts/game/CMovementComponent/fn_71010d0754.cpp,calls,11.5,40,lean-measure,constructor store order and layout not reproduced; global addressed pc-relative instead of via GOT; any-kind test (RULES 11; 2026-12-03): fail; the original writes a byte that it leaves unwritten before a call; not to be promoted unchanged

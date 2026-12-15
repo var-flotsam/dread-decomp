@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b017fc,256,drafts/game/GUI/CDialogComposition/fn_7100b017fc.cpp,operations,59.4,26,match-fd-pilot1,first draft: Hypothesis: single kind variable; the function object is a named block-scoped local in each `if (self)` block and is pas; any-kind test (RULES 11; 2026-12-03): fail; call 2 gets another value in argument x2; not to be promoted unchanged

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ec1970,1224,drafts/game/UnkTU2568/fn_7100ec1970.cpp,control flow,28.4,214,pilot14o,control flow: tmp find loop (u32 index vs 64-bit find-index form) and GOT global hoisted out of loop; 95.9% op

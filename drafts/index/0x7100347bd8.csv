@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100347bd8,1032,drafts/game/UnkTU437/fn_7100347bd8.cpp,operations,91.9,21,lean-w3-20261205,dir.x/dir.y register swap (load order of dir components after RotateVec3AboutZ); one extra fp reg

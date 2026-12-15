@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ee9bfc,800,drafts/game/UnkTU2577/UnkTU2577_RequestFiles_lee9bfc.cpp,control flow,25.5,135,lean-i,record search folds the end compare and the device-allocation block is laid out differently; the original keep

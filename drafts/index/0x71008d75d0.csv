@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008d75d0,1208,drafts/game/UnkTU1376/UnkTU1376_Close_l8d75d0.cpp,operations,46.4,161,lean-band4k-20261214,opcodes 98% in order; slot-colour call arg load order (slot id before gfx slots; both hoisted above the branch
