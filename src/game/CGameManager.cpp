@@ -280,6 +280,7 @@ void fn_7100def678(UnkGameManager* self, const CRntString& name, const char* fmt
     }
 }
 
+#include "base/UnkFilePathList.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 
@@ -290,7 +291,6 @@ using base::global::StringPool;
 // The file device singleton (created on first use) and the sound manager.
 struct UnkSoundMgr;
 
-struct UnkFilePathList;
 // Requests the file `path` (with 0 and 9; the arguments are zeroed).
 
 static inline base::file::UnkFileDevice* FileDevice() {
@@ -310,31 +310,6 @@ static inline const CRntString& IdText(const Id& id) {
 static inline const char* CStr(const CRntString& s) {
     return s.data ? s.data : g_empty_text;
 }
-
-struct UnkListedPath {
-    UnkPathIdTwoStep id;
-    UnkListedPath* next;
-};
-// A list of path ids (its destructor is fn_7100087cf8).
-struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
-    UnkFilePathList() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath* n = head; n;) {
-            UnkListedPath* next = n->next;
-            n->id.~UnkPathIdTwoStep();
-            allocator->Free(n);
-            n = next;
-        }
-    }
-};
 
 // The copy-assignment of a path id (CStrId's, on the file-path pool).
 static inline void AssignPath(CFilePathStrId* self, const CFilePathStrId& other) {

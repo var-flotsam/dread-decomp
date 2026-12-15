@@ -7,7 +7,7 @@
 #include "base/CDeviceQueue.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkFilePathList_71000839a0.h"
+#include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkVtableList.h"
@@ -143,7 +143,7 @@ bool fn_71000898c8(UnkFileDevice* self) {
 
 // Unmounts every pack of the pack set `path` (without forcing). False when the set can't be listed.
 bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path) {
-    UnkFilePathList_71000839a0 list;
+    UnkFilePathList list;
     bool ok = fn_710008c3bc(self->base_0x8, *static_cast<const CFilePathStrId*>(path), &list);
     if (ok) {
         for (UnkListedPath* n = list.head; n; n = n->next)

@@ -10,6 +10,7 @@
 #include "base/UnkDefaultAllocator.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkLinkedList.h"
+#include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkSList.h"
@@ -306,26 +307,6 @@ void* fn_7100deb914(UnkGameManager* self, const CStrId* id) {
 using base::UnkStrIdMemberOf;
 
 struct UnkSoundMgr;
-
-struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
-    UnkFilePathList() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath* n = head; n;) {
-            UnkListedPath* next = n->next;
-            n->id.~UnkStrIdMemberOf();
-            allocator->Free(n);
-            n = next;
-        }
-    }
-};
 
 static inline base::file::UnkFileDevice* PackSets_e00b48() {
     base::file::UnkFileDevice* object = g_unk_7101d4d828;

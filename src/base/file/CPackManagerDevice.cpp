@@ -10,7 +10,7 @@
 #include "base/CDeviceQueue.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkFilePathList_71000839a0.h"
+#include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkVtableList.h"
 #include "base/file/UnkFileDevice.h"
@@ -192,7 +192,7 @@ void fn_7100089af8(void* arg) {
 
 // Queues every file of the pack set `path` (value 9, no words). False when the set can't be listed.
 bool fn_7100089cf8(UnkFileDevice* self, const CFilePathStrId& path) {
-    UnkFilePathList_71000839a0 list;
+    UnkFilePathList list;
     if (!fn_710008c3bc(self->base_0x8, path, &list))
         return false;
     for (UnkListedPath* n = list.head; n; n = n->next)
