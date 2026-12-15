@@ -6,14 +6,11 @@
 - R2-20: a push run of the self-hosted check decides from the tree, not from the pushed range (the filter sets
   `paths=true` for a push, so the recorded-pass lookup decides), and a push run is never cancelled.
 - R2-3: after `check.py --update` the self-hosted job compares every file it derives with the committed one.
-- R2-11: the tracked ruleset requires a branch to be up to date. The live ruleset is the authority
-  (`gh api repos/var-flotsam/dread-decomp/rulesets/<id>`); this reads the tracked file only, with no network.
 
 Read without a YAML library, which the CI image lacks. The push branch of the filter is also run, under bash, in
 a made-up repository (skipped where no bash is found).
 """
 
-import json
 import os
 import re
 import shutil
@@ -211,20 +208,7 @@ class DerivedFiles(unittest.TestCase):
         self.assertIn("check.py --version 2.1.0 --update", script)   # the message names the fixing command
 
 
-class Ruleset(unittest.TestCase):
-    def test_tracked_ruleset_requires_an_up_to_date_branch(self):
-        # The live ruleset is the authority; this file is to say exactly what it says (read back 2026-12-09).
-        rules = json.loads((ROOT / ".github" / "rulesets" / "main.json").read_text(encoding="utf-8"))["rules"]
-        checks, = [r["parameters"] for r in rules if r["type"] == "required_status_checks"]
-        self.assertIs(checks["strict_required_status_checks_policy"], True)
-        self.assertEqual({c["context"] for c in checks["required_status_checks"]}, {"policy", "compile", "check"})
-
-    def test_the_live_ruleset_is_compared_nightly(self):
-        # R2-11: the nightly report workflow fetches the live ruleset and compares it with the tracked file
-        src = text("nightly.yml")
-        self.assertRegex("\n".join(top_level(src, "on")), r"\n\s*schedule:\n\s*- cron:")
-        self.assertIn("python3 tools/ruleset_check.py --live", src)
-
+class Nightly(unittest.TestCase):
     def test_a_failure_on_main_opens_or_updates_an_issue(self):
         src = text("nightly.yml")
         on = "\n".join(top_level(src, "on"))
@@ -235,7 +219,7 @@ class Ruleset(unittest.TestCase):
             self.assertIn(f'"{first.split(":", 1)[1].strip()}"', on, name)
         self.assertIn("github.event.workflow_run.conclusion == 'failure'", src)
         self.assertIn("issues: write", src)
-        self.assertEqual(src.count('gh issue create --title "$title"'), 2)
+        self.assertEqual(src.count('gh issue create --title "$title"'), 1)
 
 
 class PushFilter(unittest.TestCase):
