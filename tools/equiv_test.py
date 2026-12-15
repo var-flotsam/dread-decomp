@@ -3806,6 +3806,69 @@ def operand_variants(sides, sources, limit: int = OPERAND_LIMIT) -> list[tuple[t
     return out
 
 
+# --- the word a compared side was loaded from (2026-12-15, #1183) ---------------------------------------------
+# After the phases above, the commonest branch left one way in the drafts' survey was a null check or a bit test of a
+# value loaded late in a run: a field read through a pointer read through another (cbz x24 after ldr x24, [x24,
+# #0x2b8]), a flag byte (ldrb; tbz). operand_variants finds a side by its bytes in the inputs, so a side of zero
+# (the pointer was null: both sides of `cbz` are 0, and it skips a compare of equal sides) is never flipped, and a
+# side whose bytes many inputs hold spends the limit on the wrong ones. The emulator now says where such a side came
+# from (pcode_emu Machine.side_loads: the input that set the bytes its register was loaded from, when it still holds
+# that load's value, directly or through a spill to the stack: the input's word, what the call before the load leaves
+# there, or an out-parameter word a modelled call filled), and that input is set so the side is the other side and
+# one past it either way; for a side that equals the other (a null pointer, `x == y`), also a valid object's address
+# and all ones. Only inputs: the bar for a verdict stays every instruction and both ways of every branch, over the
+# inputs compared.
+
+LOAD_VARIANTS = True     # (a test, or a comparison with the phase without them, turns it off)
+LOAD_RUNS = 32           # runs each round takes these inputs from, at most (the newest that loaded such a side)
+LOAD_ROUNDS = 8          # their rounds after each round of the operand phase's other inputs, while one keeps a run
+LOAD_SHARE = 0.5         # of the phase's time left at a round's start, kept from its other inputs for these rounds
+
+
+def load_variants(base, inside, aim, tables, held, pointer: int, mutable=lambda w: True,
+                  limit: int = OPERAND_LIMIT) -> list[tuple[tuple, int]]:
+    """(override key, value) inputs that set the word a compare's side was loaded from (Machine.side_loads) so the
+    side becomes the other side, one past it either way, or (a switch's bounds check, `tables`) each index; a side
+    equal to the other (a null check of a null pointer) also to `pointer` (a valid object's address, for an 8-byte
+    side) and all ones. Only compares at an address of `aim` (those that decide a branch still one way, the branch
+    itself for cbz, cbnz, tbz and tbnz) and inside the function. The key is the run's (Machine.input_at): ("m",
+    word) for the input's word, ("w", (calls, word)) for what the call before the load leaves there, ("o", (call,
+    argument, offset)) for an out-parameter word a modelled call filled; a "m" or "w" word not `mutable` is left alone.
+    `held(key)`: the 8 bytes the key sets now (the input's, or the run's)."""
+    lists = {"c": getattr(base, "compares", ()), "o": getattr(base, "ocompares", ()),
+             "f": getattr(base, "fcompares", ())}
+    out: list[tuple[tuple, int]] = []
+    seen: set = set()
+    for (kind, i, side), (key, off, n) in getattr(base, "side_loads", {}).items():
+        entry = lists[kind][i] if i < len(lists[kind]) else None
+        if entry is None or entry[0] not in aim or not inside(entry[0]):
+            continue
+        pc, x, y = entry[:3]
+        floating = kind == "f"
+        size = entry[3] if kind != "c" else 8 if max(x, y) >= 1 << 32 else 4
+        if floating and n != size:
+            continue
+        mine, other = (x, y) if side == 0 else (y, x)
+        if key[0] in ("m", "w") and not mutable(key[1] if key[0] == "m" else key[1][1]):
+            continue
+        mask = (1 << 8 * n) - 1
+        if kind == "o" and pc in tables:
+            targets = list(range(tables[pc] + 1))
+        else:
+            targets = neighbours(other, n, floating)
+            if not floating and mine & mask == other & mask:
+                targets += ([pointer] if n == 8 else []) + [mask]
+        full = held(key)
+        for t in targets:
+            v = (full & ~(mask << 8 * off)) | ((t & mask) << 8 * off)
+            if v != full and (key, v) not in seen:
+                seen.add((key, v))
+                out.append((key, v))
+                if len(out) >= limit:
+                    return out
+    return out
+
+
 def input_word(m, w: int) -> int:
     """The 8 bytes at w of a machine not yet run (the input, its overrides included), 0 when they cannot be read."""
     import pcode_emu
@@ -3984,6 +4047,7 @@ def operand_rounds(oracle, a: int) -> int:
     reached. Stops when every instruction ran and every branch went both ways, or out of time. Returns how many
     runs were added to the oracle's list for `a`."""
     import pcode_emu
+    import port_lift
     runs = oracle.originals(a)
     size = oracle.orig.sizes[a]
     code = oracle.orig.function(a)
@@ -4006,9 +4070,11 @@ def operand_rounds(oracle, a: int) -> int:
     def done() -> bool:
         return len(state["seen"]) * 4 >= size and not one_way(own, state["outs"])
 
-    def sources(seed, ovr, base) -> list[tuple[tuple, int]]:
-        m = oracle.machine(seed, inside, oracle.image_word, None, oracle.preset_orig, oracle.dicts.get(a, ()), ovr,
-                           False, a)
+    def unrun(seed, ovr):
+        return oracle.machine(seed, inside, oracle.image_word, None, oracle.preset_orig, oracle.dicts.get(a, ()), ovr,
+                              False, a)
+
+    def sources(seed, ovr, base, m) -> list[tuple[tuple, int]]:
         out = [(("r", k), ovr.get(("r", k), m.x(k))) for k in ints]
         out += [(("r", k), ovr.get(("r", k), m.reg(pcode_emu.Q0 + pcode_emu.QSTRIDE * (k - 100), 8))) for k in floats]
         out += [(("c", n), r) for n, r in enumerate(list(getattr(base, "results", ()))[:TARGET_CALLS], 1)]
@@ -4029,6 +4095,17 @@ def operand_rounds(oracle, a: int) -> int:
         made = [r for r in reversed(kept) if aim & {c[0] for k in ("compares", "ocompares", "fcompares")
                                                     for c in getattr(r[2], k, ())}]
         return list({id(r[2]): r for r in [*fresh, *made, *reversed(kept)]}.values())[:OPERAND_RUNS]
+
+    def loaded(aim: set, fresh: list) -> list:
+        # (the runs a side deciding a one-way branch was loaded in, Machine.side_loads; the same plain inputs only)
+        kept = [r for r in runs if not isinstance(r[2], str) and ALIAS not in r[1] and pcode_emu.CLOBBER not in r[1]]
+        out = []
+        for r in [*fresh, *reversed(kept)]:
+            lists = {k[0]: getattr(r[2], k, ()) for k in ("compares", "ocompares", "fcompares")}
+            if any(i < len(lists[kind]) and lists[kind][i][0] in aim
+                   for kind, i, _ in getattr(r[2], "side_loads", {})):
+                out.append(r)
+        return list({id(r[2]): r for r in out}.values())[:LOAD_RUNS]
     fresh: list = []
     tried = {(seed, tuple(sorted(ovr.items(), key=repr))) for seed, ovr, _ in runs}
 
@@ -4053,19 +4130,48 @@ def operand_rounds(oracle, a: int) -> int:
 
     def stop() -> bool:
         return done() or oracle.out_of_time("operand inputs")
-    for _ in range(OPERAND_ROUNDS):
-        if done():
-            break
+
+    def aiming() -> set:
         # (a branch still one way, and the compares that decide it: cbz, cbnz, tbz and tbnz test a register themselves)
         left = one_way(own, state["outs"])
-        aim = {c for b in left for c in feed.get(b, ())} | set(left)
-        found: list = []
+        return {c for b in left for c in feed.get(b, ())} | set(left)
+
+    def load_rounds(fresh: list) -> list | None:
+        """Up to LOAD_ROUNDS rounds, while one keeps a run: from every run that loaded a side deciding a one-way
+        branch (the newest first, up to LOAD_RUNS, those `fresh` or the last round kept before them), the word it was
+        loaded from, where the run says it was (load_variants). The runs kept; None out of time or done. (A null
+        check of a pointer read late in a run, or of one that was null, no byte pattern finds; these inputs are few,
+        so their rounds run to the end: a chain of null checks, each behind the last, is followed to its end.)"""
+        kept: list = []
+        for _ in range(LOAD_ROUNDS):
+            aim, found = aiming(), []
+            for seed, ovr, base in loaded(aim, fresh):
+                m0, outs = unrun(seed, ovr), dict(getattr(base, "out_words", ()))
+
+                def held(k, m0=m0, ovr=ovr, base=base, outs=outs) -> int:
+                    if k in ovr:
+                        return ovr[k]
+                    return input_word(m0, k[1]) if k[0] == "m" else whole_word(base, k[1][1]) if k[0] == "w" \
+                        else outs.get(k[1], 0)
+                for key, v in load_variants(base, inside, aim, tables, held, port_lift.repair_object(seed, len(ovr) + 1),
+                                            mutable):
+                    if stop():
+                        return None
+                    attempt(seed, {**ovr, key: v}, found)
+            if not found:
+                break
+            kept += found
+            fresh = found
+        return kept
+
+    def frontier_pass(aim: set, fresh: list, found: list, late) -> None:
+        """One round of the inputs from the frontier's runs, until `late()`."""
         for seed, ovr, base in frontier(aim, fresh):
             # (the compares deciding a one-way branch first, then the moved inputs below, then the other compares)
-            srcs = sources(seed, ovr, base)
+            srcs = sources(seed, ovr, base, unrun(seed, ovr))
             for key, v in operand_variants(operand_sides(base, inside, aim, tables, True), srcs):
-                if stop():
-                    return state["added"]
+                if late():
+                    return
                 attempt(seed, {**ovr, key: v}, found)
             # (then a side computed from an input by more than a small add: each input moved by one, and where a
             # compare deciding a one-way branch moved with it, the input set to bring it to the other side)
@@ -4073,19 +4179,42 @@ def operand_rounds(oracle, a: int) -> int:
             before = first_sides(base, aim)
             probes = [(key, v, delta) for key, v in srcs for delta in ((1, 1 << 32) if key[0] == "m" else (1,))]
             for key, v, delta in (probes[:OPERAND_PROBES] if before else ()):
-                if stop():
-                    return state["added"]
+                if late():
+                    return
                 m = attempt(seed, {**ovr, key: (v + delta) & ((1 << 64) - 1)}, found)
                 if m is None:
                     continue
                 for t in linear_variants(before, first_sides(m, aim), v, delta):
-                    if stop():
-                        return state["added"]
+                    if late():
+                        return
                     attempt(seed, {**ovr, key: t}, found)
             for key, v in operand_variants(operand_sides(base, inside, aim, tables, False), srcs):
-                if stop():
-                    return state["added"]
+                if late():
+                    return
                 attempt(seed, {**ovr, key: v}, found)
+    for _ in range(OPERAND_ROUNDS):
+        if done():
+            break
+        found: list = []
+        # (the load rounds after the other inputs, which leave them LOAD_SHARE of the time left: run first, the runs
+        # they kept, whose loaded word was set to null or all ones and so often ended soon after, took the coverage
+        # the other inputs would have built on (0x71000fec3c, 2026-12-15: 99% of its instructions without them, 75%
+        # so); run only once the others had spent the phase's time, they never ran (0x710008badc, 84% either way,
+        # 95% with them first))
+        deadline = getattr(oracle, "deadline", None)
+        soft = None if deadline is None or not LOAD_VARIANTS else \
+            deadline - LOAD_SHARE * max(0.0, deadline - port_lift._clock())
+
+        def late() -> bool:
+            return stop() or (soft is not None and port_lift._clock() > soft)
+        frontier_pass(aiming(), fresh, found, late)
+        if stop():
+            return state["added"]
+        if LOAD_VARIANTS:
+            more = load_rounds([*found, *fresh])
+            if more is None:
+                return state["added"]
+            found += more
         if not found:
             break
         fresh = found
