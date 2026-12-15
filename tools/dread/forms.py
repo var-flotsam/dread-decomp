@@ -1,3 +1,7 @@
+# PARTLY FROZEN (owner, 2026-12-15, friction audit B55): the screen-only parts (offset_forms' TABLE_CALL, TYPED_TABLE
+# and RETYPED_CALL, TOKEN_KINDS and token_forms, and their helpers) serve tools/match_batch.py, which does not run
+# (owner, 2026-12-04): no further screen spellings or reviews until API runs resume. The metric parts that
+# tools/fakematch.py uses (METRIC_KINDS, offset_spans, byte_local_spans, offset_helper_spans) stay maintained.
 """The offset forms: one definition for the batch screen (tools/match_batch.py, through tools/dread/first_draft.py)
 and the form metric (tools/fakematch.py, whose kinds tools/progress.py's headline counts).
 

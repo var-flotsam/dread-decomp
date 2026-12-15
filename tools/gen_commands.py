@@ -24,16 +24,16 @@ GROUPS: list[tuple[str, list[str]]] = [
     ("Setup and the dump", ["setup", "verify_dump", "nso2elf", "fetch_toolchains", "fetch_sources", "build_libvpx",
                             "worktree_setup"]),
     ("Reconnaissance", ["recon/run", "ghidra/analyze", "ghidra/export", "ghidra/decompile", "gen_functions_csv",
-                        "sigmatch", "tu_map", "vtables", "data_map", "callgraph", "abi_facts", "compiler_matrix", "libcheck_lua"]),
+                        "sigmatch", "tu_map", "vtables", "data_map", "callgraph", "abi_facts", "libcheck_lua"]),
     ("Generators (maintenance)", ["gen_reflection", "gen_types", "gen_statics", "gen_clones", "gen_tables",
                                   "gen_lift", "gen_class_getters", "gen_fields", "gen_classes",
                                   "gen_vtable_addresses", "gen_vtable_classes"]),
-    ("Matching", ["trymatch", "unit_try", "asmdiff", "nearcopy", "idiom", "hubs", "shape_census", "objdiff_gen"]),
+    ("Matching", ["trymatch", "unit_try", "asmdiff", "nearcopy", "hubs", "objdiff_gen"]),
     ("Checks and progress", ["check", "verify", "progress", "daily", "policy_check", "decl_check", "struct_check", "one_definition", "lost_matches", "fnlist_check", "ceiling_check", "name_check", "name_prefix_check", "rename", "rename_global", "documented_unknowns", "name_batch", "member_batch", "match_batch", "equiv_test", "equiv_audit", "verdict_runs", "unflippable", "changed_paths", "ref_check", "permute", "drafts", "fakematch", "source_debt", "sample_review", "refl_families", "family_read", "read_hash", "dashboard_export", "status_card", "tu_status", "journal_sync",
-                             "refresh", "merge_ready", "train", "ci_records", "ruleset_check", "gen_commands", "doc_sizes"]),
+                             "refresh", "merge_ready", "train", "ci_records","gen_commands", "doc_sizes"]),
     ("Refactoring (header migrations, file moves)", ["decl_plan", "hub_migrate", "struct_migrate", "baseline", "objsame", "unit_move", "objcompare", "table_merge"]),
     ("Port", ["port_sweep", "port_link", "port_lift", "port_addresses", "port_imports", "test_port_loader",
-              "boot_distance", "forwarded_args", "recomp_trace", "nvn_procs", "bshdat", "pcode_emu", "ghidra/pcode"]),
+              "boot_distance", "recomp_trace", "nvn_procs", "bshdat", "pcode_emu", "ghidra/pcode"]),
 ]
 # Modules imported by other tools, not run on their own.
 LIBRARIES = {"buildcfg", "hostenv", "nso", "refl_attrs", "ghidra/common"}
