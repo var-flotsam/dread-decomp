@@ -9,7 +9,9 @@
 #include "game/CBlackboard.h"
 #include "game/CLifeComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkBossAI_l3b0754.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkItemProperties.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLifeHolder.h"
 #include "game/UnkSubId_7100fc4b34.h"
@@ -20,7 +22,6 @@
 
 using base::global::CStrId;
 
-extern UnkPropertyEx<0x160> g_unk_7172759848;
 
 struct UnkBossLinkedActor_l3b0300 {
     u8 pad_0x0[0x30];
@@ -40,19 +41,6 @@ struct UnkBossObject_l3b0300 {
     base::CountedRef handle;  // 0x98
 };
 static_assert(__builtin_offsetof(UnkBossObject_l3b0300, handle) == 0x98, "layout");
-
-struct UnkBossOwner_l3b0300 {
-    u8 pad_0x0[0x1b8];
-    UnkLifeHolder* holder;  // 0x1b8
-};
-
-struct UnkBossAI_l3b0300 {
-    u8 pad_0x0[0x30];
-    UnkBossOwner_l3b0300* owner;  // 0x30
-    u8 pad_0x38[0x14808 - 0x38];
-    bool field_0x14808;
-};
-static_assert(__builtin_offsetof(UnkBossAI_l3b0300, field_0x14808) == 0x14808, "layout");
 
 // The game manager's three blackboards.
 struct UnkManagerBlackboards_l3b0300 {
@@ -74,16 +62,21 @@ static inline UnkSubId_7100fc4b34 SubId(const CStrId& name) {
     return fn_71003327a4(qualified, &name);
 }
 
-void fn_71003b0300(UnkBossAI_l3b0300* self) {
+void fn_71003b0300(UnkBossAI_l3b0754* self) {
     UnkLifeHolder* holder = self->owner->holder;
     if (!holder)
         return;
-    if (!holder->handle || !holder->handle->target) {
+    UnkBossObject_l3b0300* boss = nullptr;
+    if (holder->handle)
+        boss = reinterpret_cast<UnkBossObject_l3b0300*>(holder->handle->target);
+    if (!boss) {
         fn_710115fe20(holder);
-        if (!holder->handle || !holder->handle->target)
+        if (!holder->handle)
+            return;
+        boss = reinterpret_cast<UnkBossObject_l3b0300*>(holder->handle->target);
+        if (!boss)
             return;
     }
-    UnkBossObject_l3b0300* boss = reinterpret_cast<UnkBossObject_l3b0300*>(holder->handle->target);
     if (boss->state == 1) {
         {
             UnkRefPtr ref = fn_710023b580(boss->callbacks);

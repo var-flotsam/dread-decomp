@@ -35,24 +35,29 @@ struct UnkLinkNode_a564 {
     UnkLinkNode_a564* next;
 };
 
-struct UnkFmaActor_a564 : UnkWeakTarget {
-    u8 pad_0x8[0x28];
-    base::global::CStrId id;  // 0x30
-    u8 pad_0x38[0xf8];
+// The object whose link list the component hooks into.
+struct UnkFmaObject_a564 : UnkWeakTarget {
+    u8 pad_0x8[0x128];
     u32 link_count;  // 0x130
     u8 pad_0x134[4];
     UnkLinkNode_a564* link_head;  // 0x138
     UnkLinkNode_a564* link_tail;  // 0x140
     base::IAllocator* link_allocator;  // 0x148
     u32 link_flags;  // 0x150
-    u8 pad_0x154[0x84];
+};
+static_assert(__builtin_offsetof(UnkFmaObject_a564, link_count) == 0x130, "layout");
+
+// The actor the records are keyed by.
+struct UnkFmaActor_a564 {
+    u8 pad_0x0[0x30];
+    base::global::CStrId id;  // 0x30
+    u8 pad_0x38[0x1a0];
     void* field_0x1d8;
     u8 pad_0x1e0[0x20];
     void* field_0x200;
     u8 pad_0x208[0x58];
     void* field_0x260;
 };
-static_assert(__builtin_offsetof(UnkFmaActor_a564, link_count) == 0x130, "layout");
 static_assert(__builtin_offsetof(UnkFmaActor_a564, field_0x260) == 0x260, "layout");
 
 struct UnkFmaRecords_a564 {
@@ -141,7 +146,7 @@ static inline void AppendHandle(UnkHandleVec_a564& list, const UnkHandleRef_a564
     ++list.count;
 }
 
-void fn_71007ea564(UnkFmaSelf_a564* self, UnkWeakTarget* object, UnkFmaActor_a564* actor) {
+void fn_71007ea564(UnkFmaSelf_a564* self, UnkFmaObject_a564* object, UnkFmaActor_a564* actor) {
     UnkFmaRecords_a564& table = self->records;
     UnkHandleVec_a564* record = table.Find(actor->id);
     if (!actor->field_0x200 || !actor->field_0x1d8)
@@ -169,7 +174,7 @@ void fn_71007ea564(UnkFmaSelf_a564* self, UnkWeakTarget* object, UnkFmaActor_a56
         AppendHandle(*record, handle);
     }
 
-    UnkLinkNode_a564* node = actor->link_head;
+    UnkLinkNode_a564* node = object->link_head;
     if (node) {
         for (s32 i = 0; node; node = node->next, ++i) {
             if (node->link == self->link) {
@@ -179,18 +184,18 @@ void fn_71007ea564(UnkFmaSelf_a564* self, UnkWeakTarget* object, UnkFmaActor_a56
             }
         }
     }
-    auto* added = static_cast<UnkLinkNode_a564*>(actor->link_allocator->Allocate(0x10, 8, actor->link_flags));
+    auto* added = static_cast<UnkLinkNode_a564*>(object->link_allocator->Allocate(0x10, 8, object->link_flags));
     if (!added)
         return;
     added->link = self->link;
     added->next = nullptr;
-    if (actor->link_count == 0) {
-        actor->link_head = actor->link_tail = added;
-        actor->link_count = 1;
+    if (object->link_count == 0) {
+        object->link_head = object->link_tail = added;
+        object->link_count = 1;
     } else {
-        actor->link_tail->next = added;
+        object->link_tail->next = added;
         added->next = nullptr;
-        actor->link_tail = added;
-        actor->link_count = actor->link_count + 1;
+        object->link_tail = added;
+        object->link_count = object->link_count + 1;
     }
 }

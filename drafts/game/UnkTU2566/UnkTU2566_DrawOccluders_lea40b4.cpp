@@ -1,6 +1,7 @@
 // Unit 2566 (minimap manager): draws the nav-mesh occluders an entity's properties list: for each occluder
 // group, reads its collider offset, wakes the group's actor when the map is the current scenario's, and
 // adds each occluder whose box (moved by the offset) overlaps the view. Names and layouts are placeholders.
+#include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CNavMeshItemComponent.h"
@@ -8,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMapNamedDef_ovb0203.h"
 #include "game/UnkMinimapStatics.h"
+#include "game/UnkNavElemMap_ovb0100.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
@@ -61,20 +63,6 @@ struct UnkProperties_ea40b4 {
     }
 };
 
-// The occluders of one group: the ids of their shapes.
-struct UnkOccluderGroup_ea40b4 {
-    u64* ids;
-    u32 count;
-    u8 pad_0xc[0x1c];
-};
-
-// The occluder groups, by the name of their actor.
-struct UnkOccluderMap_ea40b4 {
-    UnkOccluderGroup_ea40b4* values;
-    CStrId* keys;
-    u32 count;
-};
-
 struct UnkOccluderShape_ea40b4 {
     u8 pad_0x0[0x50];
     f32 min_x, min_y, max_x, max_y;
@@ -104,6 +92,8 @@ struct UnkMinimapView_ea40b4 {
 struct UnkVector2_ea40b4 {
     f32 x, y;
 };
+
+using UnkOccluderIter_ea40b4 = base::UnkIterValue<UnkNavElemVector_ovb0100, CStrId>;
 
 static inline const CGameBBPropID& BuiltPropertyId(UnkPropertyEx<>& property) {
     CGameBBPropID& id = reinterpret_cast<CGameBBPropID&>(property.field_0x10);
@@ -135,38 +125,41 @@ void fn_7100ea40b4(UnkMinimapView_ea40b4* self, void* unused, UnkProperties_ea40
     if (!data || !is_map)
         return;
 
-    UnkOccluderMap_ea40b4* map = static_cast<UnkOccluderMap_ea40b4*>(data);
-    u64 map_scenario = reinterpret_cast<u64>(self->scenario.data);
+    UnkNavElemMap_ovb0100* map = static_cast<UnkNavElemMap_ovb0100*>(data);
     u64 current = reinterpret_cast<u64>(fn_7100de9bf8(g_unk_7101d47310)->data);
-    UnkOccluderGroup_ea40b4* group = map->values;
-    for (CStrId* name = map->keys; name != map->keys + map->count; ++name, ++group) {
+    u64 map_scenario = reinterpret_cast<u64>(self->scenario.data);
+    UnkOccluderIter_ea40b4 it;
+    it.SetRef(map->keys, map->values);
+    for (; it.ref.index != map->keys + map->count; ++it.ref.index, ++it.ref.element) {
+        UnkMarkerOffset_ea40b4 arg;
+        UnkMarkerColor_ea40b4 color;
         UnkVector2_ea40b4 offset = {};
         {
-            UnkSubId_7100fc4b34 key = SubId(g_unk_717273e258, *name);
+            UnkSubId_7100fc4b34 key = SubId(g_unk_717273e258, it.Index());
             fn_71008ac458(reinterpret_cast<char*>(properties), reinterpret_cast<const base::UnkStrIdMember*>(&key),
                           &offset);
         }
         if (map_scenario == current && !fn_710002fb70(self->timer)) {
-            u64 actor_id = name->data->string.key;
+            u64 actor_id = it.Index().data->string.key;
             u32 kind = g_unk_71727bebb8;
             if (void* actor = fn_7100deba8c(g_unk_7101d47310, &actor_id, &kind))
                 if (void* life = fn_71007fe6b8(actor))
                     fn_710088c47c(static_cast<UnkMushroomTimer_ov110*>(life));
         }
-        u64* id = group->ids;
-        for (u32 n = group->count; n != 0; --n, ++id) {
+        u64* id = it.Element().data;
+        for (u32 n = it.Element().count; n != 0; --n, ++id) {
             UnkOccluderShape_ea40b4* shape = reinterpret_cast<UnkOccluderShape_ea40b4*>(
-                fn_7100e45a14(self->shapes, reinterpret_cast<const u64*>(name), *id));
+                fn_7100e45a14(self->shapes, reinterpret_cast<const u64*>(&it.Index()), *id));
             if (!shape)
                 continue;
             if (shape->max_x + offset.x < self->bounds[0] || !(offset.x + shape->min_x <= self->bounds[2]) ||
                 shape->max_y + offset.y < self->bounds[1] || !(shape->min_y + offset.y <= self->bounds[3]))
                 continue;
-            UnkMarkerOffset_ea40b4 arg;
             arg.x = offset.x;
             arg.y = offset.y;
             arg.z = 0;
-            UnkMarkerColor_ea40b4 color = {};
+            color.field_0x0 = 0;
+            color.field_0x8 = 0;
             fn_7100eb8a20(&g_unk_71729cdaa0.lists[0], &g_unk_71729cdaa0.lists[3], &g_unk_71729cdaa0.lists[1],
                           shape, reinterpret_cast<const UnkMinimapMarkerColor&>(color),
                           reinterpret_cast<const UnkMinimapMarkerArg&>(arg));

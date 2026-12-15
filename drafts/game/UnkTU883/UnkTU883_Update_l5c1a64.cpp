@@ -30,8 +30,6 @@ struct UnkUpdState_l5c1a64 {
     u32 id;
 };
 
-typedef UnkUpdState_l5c1a64* __attribute__((aligned(4))) UnkUpdStatePtr_l5c1a64;
-
 struct UnkUpdMachine_l5c1a64 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -44,13 +42,15 @@ struct UnkUpdMachine_l5c1a64 {
     UnkUpdState_l5c1a64* current;
     UnkUpdState_l5c1a64* previous;
     u32 count;
-    UnkUpdStatePtr_l5c1a64 states[16];
+    u32 states[0x20];  // UnkUpdState_l5c1a64* entries, 4-byte aligned
     u32 pending;
     bool busy;
 
+    UnkUpdState_l5c1a64** States() { return reinterpret_cast<UnkUpdState_l5c1a64**>(states); }
+
     bool Find(u32 id, UnkUpdState_l5c1a64*& out) {
-        UnkUpdStatePtr_l5c1a64* p = states;
-        UnkUpdStatePtr_l5c1a64* end = p + count;
+        UnkUpdState_l5c1a64** p = States();
+        UnkUpdState_l5c1a64** end = p + count;
         while (p != end && (*p)->id != id)
             ++p;
         if (p == end)
@@ -140,6 +140,7 @@ struct UnkUpdName_l5c1a64 {
 };
 
 void fn_71005c1a64(UnkUpdAI_l5c1a64* self) {
+    alignas(8) u32 timeline_mask;
     char* a = fn_71005c1008(self->parts[0]->ref->id);
     char* b = fn_71005c1008(self->parts[1]->ref->id);
     f32 level;
@@ -152,8 +153,8 @@ void fn_71005c1a64(UnkUpdAI_l5c1a64* self) {
         if (self->pending) {
             self->pending = false;
             if (UnkTimelineComponent* timeline = self->owner->timeline) {
-                u32 mask = base::global::timeline::AllLayers().bits;
-                fn_7100a2cb7c(timeline, &g_unk_710164a0d8, &mask, false, -1.0f);
+                timeline_mask = base::global::timeline::AllLayers().bits;
+                fn_7100a2cb7c(timeline, &g_unk_710164a0d8, &timeline_mask, false, -1.0f);
             }
         }
         if (UnkAnimationComponent* animation = self->owner->animation) {

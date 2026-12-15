@@ -13,6 +13,9 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkTUProperty.h"
 
+// The same unit's "aBossDiscovered" (a bool per boss, by the boss's actor name), the 0x160-byte form.
+extern UnkPropertyEx<0x160> g_unk_7172759848;  // aBossDiscovered
+
 extern UnkPropertyEx<> g_unk_7172759fd8;  // ITEM_METROID_COUNT
 extern UnkPropertyEx<> g_unk_717275a018;  // ITEM_METROID_TOTAL_COUNT
 extern UnkPropertyEx<> g_unk_717275a058;  // ITEM_MAX_LIFE

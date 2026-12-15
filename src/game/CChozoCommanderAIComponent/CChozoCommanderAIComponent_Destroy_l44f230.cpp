@@ -21,7 +21,6 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-extern void* g_unk_7101a36ac0[];  // the component's vtable
 extern void* g_unk_7101a36078[];
 extern void* g_unk_7101a355b0[];
 extern void* g_unk_7101a35a10[];

@@ -67,10 +67,9 @@ static inline void Play(UnkMapWidgetRef_lb3dbe0* ref, const CStrId& anim) {
 void fn_7100b3dbe0(UnkMapScroll_lb3dbe0* self, const base::math::CVector2D* stick) {
     UnkMapBounds_lb3dbe0* bounds =
         &static_cast<UnkMapWorld_lb3dbe0*>(g_unk_7101d47310->field_0x2228)->bounds;
+    base::math::CVector2D pos;
     base::math::Vector3 world = fn_7100206154(&bounds->owner->node);
-    base::math::CVector2D projected;
-    fn_710007b430(&projected, reinterpret_cast<const base::math::CVector3D*>(&world));
-    base::math::CVector2D pos = projected;
+    fn_710007b430(&pos, reinterpret_cast<const base::math::CVector3D*>(&world));
 
     f32 min_x = bounds->min_x - 550.0f;
     f32 min_y = bounds->min_y - 550.0f;
@@ -90,7 +89,6 @@ void fn_7100b3dbe0(UnkMapScroll_lb3dbe0* self, const base::math::CVector2D* stic
     static const CStrId s_rest("OnRest", true);
     static const CStrId s_using("OnUsing", true);
     static const CStrId s_limit("OnLimitReached", true);
-    // Unused in this build.
     CStrId anim = scrolling ? s_using : s_rest;
 
     if (scrolling) {
