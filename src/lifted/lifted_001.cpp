@@ -2,6 +2,7 @@
 // Small functions lifted from their instructions, byte-identical to the original.
 // Each function follows its own declarations, so dropping one leaves the rest unchanged.
 #include "types.h"
+#include "base/global/CFilePathStrId.h"
 #define HIDDEN __attribute__((visibility("hidden")))
 // Bit casts between float and integer registers (fmov).
 inline f32 lift_f32(u32 v) { f32 f; __builtin_memcpy(&f, &v, 4); return f; }
@@ -10,8 +11,8 @@ inline u32 lift_bits(f32 f) { u32 v; __builtin_memcpy(&v, &f, 4); return v; }
 inline u64 lift_bits(f64 f) { u64 v; __builtin_memcpy(&v, &f, 8); return v; }
 // Inlined helpers on guarded statics (GUARDS).
 namespace lift_guard {
-u32 fn_7100080568(); u32 fn_7100080570(); void fn_710007fdb4();
-extern char* g_unk_7101d47108; extern char* g_unk_7101d47200;
+u32 fn_7100080568(); void fn_710007fdb4();
+extern char* g_unk_7101d47108;
 // Their constructors and destructors are the originals' (Clang 9 ignores an asm label on one; the
 // labels name the addresses for tools/check.py, tools/dread/asm_labels.py).
 struct StringPoolHolder {
@@ -20,7 +21,6 @@ struct StringPoolHolder {
     ~StringPoolHolder() asm("fn_7100080004");
 };
 inline void EnsureStringPool() { static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108); fn_710007fdb4(); }
-inline void EnsureFilePathPool() { static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200); fn_710007fdb4(); }
 struct ZeroWord { u32 value; ZeroWord() : value(0) {} };
 template <class T> struct TypeId {
     static ZeroWord& base() { static ZeroWord s_base; return s_base; }
@@ -42,6 +42,9 @@ typedef s32 __attribute__((may_alias)) a_s32;
 typedef f32 __attribute__((may_alias)) a_f32;
 typedef f64 __attribute__((may_alias)) a_f64;
 
+namespace lift_guard { using base::global::EnsureFilePathPool; }
+namespace lift_guard { using base::global::EnsureFilePathPool; }
+namespace lift_guard { using base::global::EnsureFilePathPool; }
 bool fn_71000101b0(char* p0, char* p1) {
     bool r0_0 = (u64)(u64)(p0) == (u64)(p1);
     return r0_0;
@@ -1197,7 +1200,6 @@ char* fn_7100016ad8(char* p0) {
 }
 
 extern char g_unk_7101d47200[];
-extern char g_unk_7101d472f0[];
 namespace callee { char* fn_7100083990(); }
 void fn_7100016b80(char* p0) {
     u64 r0_8 = 0xa;
@@ -1214,13 +1216,12 @@ void fn_7100016b80(char* p0) {
     u64 r11_8 = (u64)*(u64*)((char*)(r10_20) + 0);
     u64 m0 = r11_8;
     if ((u64)(u64)(r11_8) == 0) {
-        char* r13_8 = (char*)g_unk_7101d472f0;
         lift_guard::EnsureFilePathPool();
-        u64 r15_8 = (u64)*(u64*)((char*)(r10_20) + 0);
-        m0 = r15_8;
+        u64 r14_8 = (u64)*(u64*)((char*)(r10_20) + 0);
+        m0 = r14_8;
     }
-    u64 r19_8 = (u64)(u64)(m0) + (u64)(16);
-    *(u64*)((char*)(r2_19) + 40) = (u64)(u64)(r19_8);
+    u64 r18_8 = (u64)(u64)(m0) + (u64)(16);
+    *(u64*)((char*)(r2_19) + 40) = (u64)(u64)(r18_8);
     return;
 }
 
@@ -2069,7 +2070,6 @@ UnkResult fn_710001db50(char* p0, char* p1) {
 extern char g_unk_7101d47108[];
 extern char g_unk_7101d471f8[];
 extern char g_unk_7101d47200[];
-extern char g_unk_7101d472f0[];
 namespace callee { char* fn_710001a8b4(char*, char*); }
 char* fn_710001f074(char* p0, char* p1) {
     *(u64*)((char*)(p0) + 0) = (u64)(u64)(0);
@@ -2091,16 +2091,15 @@ char* fn_710001f074(char* p0, char* p1) {
     u64 r16_8 = (u64)*(u64*)((char*)(r15_21) + 0);
     u64 m1 = r16_8;
     if ((u64)(u64)(r16_8) == 0) {
-        char* r18_8 = (char*)g_unk_7101d472f0;
         lift_guard::EnsureFilePathPool();
-        u64 r20_8 = (u64)*(u64*)((char*)(r15_21) + 0);
-        m1 = r20_8;
+        u64 r19_8 = (u64)*(u64*)((char*)(r15_21) + 0);
+        m1 = r19_8;
     }
-    u64 r24_8 = (u64)(u64)(m1) + (u64)(16);
-    *(u64*)((char*)(r4_20) + 8) = (u64)(u64)(r24_8);
-    char* r26_0 = r4_20;
-    char* r27_1 = r3_19;
-    return callee::fn_710001a8b4(r26_0, r27_1);
+    u64 r23_8 = (u64)(u64)(m1) + (u64)(16);
+    *(u64*)((char*)(r4_20) + 8) = (u64)(u64)(r23_8);
+    char* r25_0 = r4_20;
+    char* r26_1 = r3_19;
+    return callee::fn_710001a8b4(r25_0, r26_1);
 }
 
 void fn_710001f300() {

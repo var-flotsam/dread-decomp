@@ -8,13 +8,6 @@
 
 using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;  // a file-path id
 
-// The same holder as EnsureFilePathPool, as the original's own copy of that static.
-inline void UnkEnsureFilePathPool_l08c174() {
-    static base::global::StringPoolStorage s_holder asm("g_unk_7101d47208")(
-        FilePathPool_Capacity(), &g_file_path_pool);
-    StringPool_InitHeap();
-}
-
 UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* list, u32 index) {
     // The grower is declared on the same layout under another name.
     UnkResPathVec* vec = reinterpret_cast<UnkResPathVec*>(list);
@@ -29,7 +22,7 @@ UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* list, 
             UnkPathIdMember* slot = &list->data[i];
             slot->data = nullptr;
             if (!g_file_path_pool)
-                UnkEnsureFilePathPool_l08c174();
+                base::global::EnsureFilePathPool();
             slot->data = &g_file_path_pool->empty;
         }
         list->count = want;
