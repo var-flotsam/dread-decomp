@@ -2996,7 +2996,7 @@ address,size,name,name_source,subsystem,status
 0x7100174fb4,1388,fn_7100174fb4,unknown,engine/reflection?,O
 0x7100175520,1336,fn_7100175520,unknown,engine/reflection?,m
 0x7100175a58,1408,fn_7100175a58,unknown,engine/reflection?,O
-0x7100175fd8,1360,fn_7100175fd8,unknown,engine/reflection?,U
+0x7100175fd8,1360,fn_7100175fd8,unknown,engine/reflection?,O
 0x7100176528,1316,fn_7100176528,unknown,engine/reflection?,m
 0x7100176a4c,1404,fn_7100176a4c,unknown,engine/reflection?,O
 0x7100176fc8,1356,fn_7100176fc8,unknown,engine/reflection?,m
@@ -3032,7 +3032,7 @@ address,size,name,name_source,subsystem,status
 0x7100180e8c,1388,fn_7100180e8c,unknown,engine/reflection?,O
 0x71001813f8,1336,fn_71001813f8,unknown,engine/reflection?,m
 0x7100181930,1408,fn_7100181930,unknown,engine/reflection?,O
-0x7100181eb0,1360,fn_7100181eb0,unknown,engine/reflection?,U
+0x7100181eb0,1360,fn_7100181eb0,unknown,engine/reflection?,O
 0x7100182400,1316,fn_7100182400,unknown,engine/reflection?,U
 0x7100182924,1404,fn_7100182924,unknown,engine/reflection?,O
 0x7100182ea0,1356,fn_7100182ea0,unknown,engine/reflection?,O
@@ -3041,7 +3041,7 @@ address,size,name,name_source,subsystem,status
 0x7100183e6c,1332,fn_7100183e6c,unknown,engine/reflection?,O
 0x71001843a0,1280,fn_71001843a0,unknown,engine/reflection?,m
 0x71001848a0,1408,fn_71001848a0,unknown,engine/reflection?,O
-0x7100184e20,1360,fn_7100184e20,unknown,engine/reflection?,U
+0x7100184e20,1360,fn_7100184e20,unknown,engine/reflection?,O
 0x7100185370,1304,fn_7100185370,unknown,engine/reflection?,m
 0x7100185888,1380,fn_7100185888,unknown,engine/reflection?,O
 0x7100185dec,1340,fn_7100185dec,unknown,engine/reflection?,m
@@ -3053,13 +3053,13 @@ address,size,name,name_source,subsystem,status
 0x7100187d08,1304,fn_7100187d08,unknown,engine/reflection?,O
 0x7100188220,1252,fn_7100188220,unknown,engine/reflection?,U
 0x7100188704,1428,fn_7100188704,unknown,engine/reflection?,m
-0x7100188c98,1296,fn_7100188c98,unknown,engine/reflection?,U
+0x7100188c98,1296,fn_7100188c98,unknown,engine/reflection?,O
 0x71001891a8,1304,fn_71001891a8,unknown,engine/reflection?,U
 0x71001896c0,1400,fn_71001896c0,unknown,engine/reflection?,m
 0x7100189c38,1276,fn_7100189c38,unknown,engine/reflection?,m
 0x710018a134,1284,fn_710018a134,unknown,engine/reflection?,U
 0x710018a638,1396,fn_710018a638,unknown,engine/reflection?,m
-0x710018abac,1272,fn_710018abac,unknown,engine/reflection?,U
+0x710018abac,1272,fn_710018abac,unknown,engine/reflection?,O
 0x710018b0a4,1284,fn_710018b0a4,unknown,engine/reflection?,U
 0x710018b5a8,1364,fn_710018b5a8,unknown,engine/reflection?,m
 0x710018bafc,1248,fn_710018bafc,unknown,engine/reflection?,O
