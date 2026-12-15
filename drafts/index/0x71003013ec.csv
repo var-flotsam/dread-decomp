@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003013ec,244,drafts/game/CAbilityEnergyWave/fn_71003013ec.cpp,control flow,45.3,32,lean-b2,same lookup as 71003012f8; loop rotation and end/result register layout differ

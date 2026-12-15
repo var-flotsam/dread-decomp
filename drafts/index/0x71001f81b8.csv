@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001f81b8,672,drafts/game/UnkTU275/fn_71001f81b8.cpp,control flow,6.5,151,lean-r2ki,same compares and memcmp; the original keeps a separate false return after each translation check (6 returns v

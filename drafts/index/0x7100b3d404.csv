@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b3d404,260,drafts/game/UnkTU1689/UnkTU1689_Update_lb3d404.cpp,operations,1.5,60,lean-h,original keeps a handle-was-null flag (x23) across the show call and tests count*8 for the empty loop; ours th

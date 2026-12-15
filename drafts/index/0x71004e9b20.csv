@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004e9b20,1508,drafts/game/CDropterDiveAttack/fn_71004e9b20.cpp,operations,77.7,84,lean-w2-20261205,operations: 84 insns differ after param-block fixes; params struct needed alignas(16) on its 16-byte member to

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710054bf1c,1512,drafts/game/UnkTU811/fn_710054bf1c.cpp,control flow,42.5,214,lean-sib3,block layout: the shared end (wait-factor check) is placed after the patrol case; not after the action chain;

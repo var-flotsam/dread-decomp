@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100797e5c,2128,drafts/game/CChozoCommanderDropCameraCtrl/fn_7100797e5c.cpp,control flow,2.1,497,sib-cloud-a,box floats kept in GPRs (csel/fmov w-regs; int ldp/stp of box) in original; 13 vs 7 stack slots; control flow

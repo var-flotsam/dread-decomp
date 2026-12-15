@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002860bc,476,drafts/game/UnkTU356/UnkTU356_SidePoint_l2860bc.cpp,control flow,5.7,112,lean-x,size.x/size.y pick on the normal folds to a select (original branches twice; loads in each arm); extra d13 and

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011afd24,480,drafts/game/UnkTU2742/fn_71011afd24.cpp,control flow,2.5,55,lean-r2kb,key search loop shape/placement (original peels first compare; 64-bit end madd); rest follows

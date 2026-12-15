@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009a7fdc,924,drafts/game/CSamusMagnetGloveMovementState/CParams/fn_71009a7fdc.cpp,control flow,16.0,179,lean-r2kh,control flow: original duplicates the closed-flag count paths and the two steepness tests (17 branches vs 14);

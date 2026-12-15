@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010d8854,1820,drafts/game/UnkTU2689/UnkTU2689_TouchesSide_l0d8854.cpp,calls,3.5,384,lean-d,one call short (19 vs 18); likely a fn_7100125b1c/e78 call merged across the next/prev-edge branches; loop hoi

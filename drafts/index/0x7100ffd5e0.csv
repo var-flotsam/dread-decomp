@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ffd5e0,616,drafts/game/UnkTU2640/fn_7100ffd5e0.cpp,control flow,7.5,142,lean-r2kb,index spilled to stack for whole function (original keeps it in w22 on the append path); one extra branch

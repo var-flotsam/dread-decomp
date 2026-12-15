@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100af550c,372,drafts/game/GUI/CChangeMenuStateButton/CChangeMenuStateButton_BossId_laf550c.cpp,operations,65.3,31,lean-c,code is right (static CStrId[12] table; return [boss-1]); only the GlobalMerge layout differs: original's merg

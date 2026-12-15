@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100362938,280,drafts/game/CAttack/CAttack_InRange_l362938.cpp,registers or order,81.4,13,lean-u12-20261214,float load/fsub scheduling in the distance compute; compare polarity fixed with !(x < 0.001f)

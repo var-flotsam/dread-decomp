@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100f035dc,572,drafts/game/CHearingSensor/fn_7100f035dc.cpp,operations,76.9,33,lean-ob3,TBAA: holder copy drops the base-vtable store and folds the old-slot reload (needs union on ref_count and memc

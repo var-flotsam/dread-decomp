@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001d6e00,548,drafts/game/UnkTU259/fn_71001d6e00.cpp,operations,67.9,44,lean-r2kc,last try is near: UnkParallelFindSlotByValue takes the key by value so *key is loaded before the count check;

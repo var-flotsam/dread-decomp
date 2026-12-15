@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006efe18,384,drafts/game/CYamplotXAIComponent/CYamplotXAIComponent_IsClear_l6efe18.cpp,operations,60.8,37,ready-20261215g,hidden-global/tree load scheduling (tree chain loaded after object call; original before it); lo/hi stack slot

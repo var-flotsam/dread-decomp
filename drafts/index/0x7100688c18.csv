@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100688c18,260,drafts/game/CScorpiusMovingPoisonousGasAttack/fn_7100688c18.cpp,operations,61.5,24,match-fd-pilot1,first draft: Same function; but the last-index helper is written as arithmetic (count minus a 0/1 term) and each branch returns its o

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100c8ea9c,368,drafts/game/UnkTU2200/fn_7100c8ea9c.cpp,operations,5.4,82,lean-measure,index scaling: original keeps mul-by-5 and inverse multiply; ours folds to plain index; 5 insns fewer

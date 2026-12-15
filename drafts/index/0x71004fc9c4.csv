@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004fc9c4,716,drafts/game/CEmmyProtoAIComponent/fn_71004fc9c4.cpp,control flow,10.1,155,lean-r2ki,start time kept in a GPR (w22) and an earlier null-return block in the original; ours keeps it in s8 and lays

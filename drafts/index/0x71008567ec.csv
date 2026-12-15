@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008567ec,940,drafts/game/CPowerBombGun/fn_71008567ec.cpp,calls,20.9,183,lean-sib4,the two fn_710119438c spawn calls (track id / id table powerbomb) merge into one tail in ours; original keeps | B2 (2026-12-01): builds again: the entry's text is its CRntString's data (string.data) now

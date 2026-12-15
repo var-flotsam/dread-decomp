@@ -327,7 +327,7 @@ class Step:
 
 
 HALF_WRITTEN = {
-    8: "; drafts.py promote may have left data/functions/, drafts/INDEX.csv or a moved file half-written: look at "
+    8: "; drafts.py promote may have left data/functions/, drafts/index/ or a moved file half-written: look at "
        "`git status`, and put back by hand what is (e.g. `git checkout -- data/functions`); finish does not (it puts "
        "back only data/equivalence.csv after a killed equiv_test.py --write)",
     11: "; check.py --update may have left data/functions/ half-written: `git checkout -- data/functions` by hand "
@@ -339,11 +339,10 @@ HALF_WRITTEN = {
 
 
 def drafts_rows(c: Context) -> list[dict]:
-    path = c.root / "drafts" / "INDEX.csv"
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
+    """The drafts' rows of the run's tree (drafts/index/, tools/dread/drafts_index.py); [] when there are none."""
+    sys.path.insert(0, str(c.root / "tools"))
+    from dread import drafts_index
+    return drafts_index.read(drafts_index.directory(c.root))
 
 
 def not_retired(c: Context, lines: list[str]) -> list[str]:
@@ -362,11 +361,11 @@ def not_retired(c: Context, lines: list[str]) -> list[str]:
         addr = here[0] if here else "<address>"
         out.append(line)
         if len(mine) > 1:
-            out.append(f"  the draft also holds another function: delete only the row of {addr} from "
-                       "drafts/INDEX.csv (the file stays), then run finish again")
+            out.append(f"  the draft also holds another function: `git rm drafts/index/{addr}.csv` (its row only; "
+                       "the file stays), then run finish again")
         else:
             out.append(f"  the draft is this function alone: once the landed file is seen to define {addr}, "
-                       f"`git rm {rel}` and delete its row from drafts/INDEX.csv, then run finish again")
+                       f"`git rm {rel} drafts/index/{addr}.csv` (the file and its row), then run finish again")
     return out
 
 
@@ -514,7 +513,7 @@ def step_permute(s: Step):
 
 
 def run_drafts(c: Context) -> list[dict]:
-    """This run's rows of drafts/INDEX.csv that promote may move: a match, or registers or order."""
+    """This run's drafts' rows (drafts/index/) that promote may move: a match, or registers or order."""
     sys.path.insert(0, str(c.root / "tools"))
     import drafts
     drafts.init(c.version)
@@ -1422,7 +1421,7 @@ def write_body(c: Context, state: dict | None = None, stats_of=None) -> Path:
                   if f6.get("filing_failed") else "") + ".")
     if pr.get("held") or pr.get("not_ready"):
         w.append(f"- Promote held {pr.get('held', 0)} and found {pr.get('not_ready', 0)} not ready (the reasons are in "
-                 "their rows of `drafts/INDEX.csv`).")
+                 "their rows, `drafts/index/<address>.csv`).")
     if stats:
         w.append(f"- Attempts: matches by the attempt they came on {json.dumps(stats.get('matched_on_attempt', {}))}; "
                  f"{stats.get('graded_attempts', 0)} graded attempts; reference matches "

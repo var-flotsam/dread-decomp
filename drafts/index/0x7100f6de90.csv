@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100f6de90,284,drafts/game/UnkTU2599/UnkTU2599_FogEraseAt_lf6de90.cpp,operations,8.5,60,lean-nt400,index (it*40)/40 folds away in ours; original keeps mul 5 and inverse mul; otherwise same shape as sibling era

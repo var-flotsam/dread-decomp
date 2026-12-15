@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710063f6e8,604,drafts/game/CQuetzoaXAIComponent/fn_710063f6e8.cpp,operations,65.2,50,verdict-followups,behaves fell to inconclusive under the helper mutation gate (#1171; R2-17); 2026-12-14

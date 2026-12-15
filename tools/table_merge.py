@@ -2,8 +2,9 @@
 """Merge a keyed table (one CSV row per line) row by row, as a git merge driver.
 
 Two branches that each add, change or remove rows of a sorted table touch neighbouring lines, so git's
-line merge stops on a conflict although no row was changed on both sides (`drafts/INDEX.csv` on nearly every
-merge of a batch). This driver merges by the row's key instead:
+line merge stops on a conflict although no row was changed on both sides (`data/class_members.csv` and
+`data/equivalence.csv` often; the drafts' rows were one such table until 2026-12-15 and are one file each now,
+tools/dread/drafts_index.py). This driver merges by the row's key instead:
 
   a row only one side added, changed or removed   that side's row
   a row both sides changed to the same text       that row
@@ -76,7 +77,6 @@ def ceiling_rank(key: tuple) -> tuple:
 # path pattern, the number of leading columns that identify a row, the order the tool that writes the table keeps
 # (None: no order, a hand-kept table)
 KEYS: list[tuple[str, int, Callable[[tuple], tuple] | None]] = [
-    ("drafts/INDEX.csv", 1, rank),                 # address
     ("data/functions/main_*.csv", 1, rank),        # address
     ("data/equivalence.csv", 1, rank),             # address
     ("data/equivalence_kept.csv", 2, rank),        # rules, address

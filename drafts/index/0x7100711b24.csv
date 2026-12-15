@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100711b24,356,drafts/game/CAlternativeActionPlayerComponent/fn_7100711b24.cpp,conditions,87.6,11,lean-fam0a,ALIAS: 16.9% -> 87.6% without strict aliasing; unit 1138 not in data/unit_flags.csv; cooldown loop pointer/cou

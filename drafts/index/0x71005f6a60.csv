@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005f6a60,1308,drafts/game/CKraidSpinningNailsAttack/fn_71005f6a60.cpp,operations,78.9,69,lean-r2ki,same instructions; stack slots of launch-point key; def type and emit args placed differently; kind-table load

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710001ead8,516,drafts/game/UnkTU25/fn_710001ead8.cpp,operations,7.0,116,lean-r2k,original tail-merges only the value move after the id store; GOT 0x7101d47200 hoisted to prologue | B2 (2026-12-01): drafts/base/global/CRntVector/AssetName_pilot.cpp instantiates InsertMove from CRntVector's template member and grades 35.6% (operations); start there

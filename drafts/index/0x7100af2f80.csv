@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100af2f80,240,drafts/game/GUI/CArchivesInspectorComposition/CArchivesInspectorComposition_Ctor_laf2f80.cpp,operations,17.5,49,lean-nt400,array flag stored via base+0x14 not flat; frame saves differ; no tail call through vtable slot 3

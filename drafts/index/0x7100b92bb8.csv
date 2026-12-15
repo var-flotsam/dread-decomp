@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b92bb8,648,drafts/game/UnkTU1734/fn_7100b92bb8.cpp,build fails,,,lean-sib2,passes tools/equiv_test.py; held: 1 declaration problem: src/game/UnkTU1734/fn_7100b92bb8.cpp:23 fn_71011ce488: void fn_71011ce488(UnkGuiDisplayObject*; UnkPanelState_lb92bb8*) -> signature differs from every existing one; copy one... | B3 (2026-12-01): still does not build: it declares g_unk_71729f0228 with another type than the tree's one declaration

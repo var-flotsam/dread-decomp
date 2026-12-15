@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710016fd48,764,drafts/game/UnkTU210/UnkTU210_Upload_l16fd48.cpp,operations,1.0,181,lean-m,8 instructions short: original spills count*36 (u64) to the stack across the calls (frame 0x70 vs 0x60); block

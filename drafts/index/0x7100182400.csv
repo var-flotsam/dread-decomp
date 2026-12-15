@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100182400,1316,drafts/game/UnkTU210/fn_7100182400.cpp,operations,46.8,172,lean-r2kh,original keeps one more callee-saved register (x27; frame 0x100 vs 0xf0) so the whole function shifts; loop in

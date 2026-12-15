@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001e6cf4,1852,drafts/game/UnkTU265/fn_71001e6cf4.cpp,operations,11.9,408,pilot14o,ours keeps pos.y/z in registers across the sphere calls; the original reloads all of pos from the stack (load

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dae000,1756,drafts/game/CAIManager/CTunableAIManager/fn_7100dae000.cpp,calls,81.5,41,lean-w4-20261205,ours 40 insns shorter; 6 calls fewer: original keeps two separate static-init guard blocks for the id table (s

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100fedc08,768,drafts/game/UnkTU2640/fn_7100fedc08.cpp,control flow,15.6,150,lean-r2k,find-or-add of an id map; last version inlines the empty record; offsets shift from register/scheduling and th

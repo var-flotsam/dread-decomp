@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005c14cc,1040,drafts/game/UnkTU883/UnkTU883_Start_l5c14cc.cpp,operations,38.3,160,ready-20261215h,opcodes 99% in order; base register x22 vs x23 and listener handle load/store order differ

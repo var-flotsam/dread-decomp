@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ddbfc4,6864,drafts/game/UnkTU2548/fn_7100ddbfc4.cpp,calls,12.9,1490,bigprobe,Every call in the original's order but one (an extra string-id constructor in one intro-page case); the string pool's lazy set-up and one caption release are laid out elsewhere; from about instruction 150 on; scheduling and register allocation differ (opcodes 92% in order; frame equal). Inlining attribute on AddLabel and NewLabel; the time label's text is destroyed and rebuilt empty out of line (fn_710007e6c4).

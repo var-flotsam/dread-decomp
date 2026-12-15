@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710062f260,560,drafts/game/CObsydomithonAIComponent/CObsydomithonAIComponent_Activate_l62f260.cpp,control flow,24.3,100,lean-e,facing sign stored via int csel in original (ours fcsel); stack layout of params/mode/mask off by 0x10-0x20; o

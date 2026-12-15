@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d5244c,1008,drafts/game/UnkTU2509/UnkTU2509_CapsuleVsPolygons_ld5244c.cpp,control flow,27.7,182,lean-i,block layout: exit after the option/result tests placed inline instead of after the loop; sret kept in x19 not

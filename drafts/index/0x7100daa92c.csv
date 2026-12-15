@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100daa92c,436,drafts/game/CAIManager/CTunableAIManager/fn_7100daa92c.cpp,control flow,31.2,65,lean-r2kd,point search: original peels the first compare and duplicates tails; ours is a plain counted loop (40 bytes sh

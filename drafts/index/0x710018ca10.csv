@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710018ca10,1248,drafts/game/UnkTU210/fn_710018ca10.cpp,operations,25.6,225,lean-r2kh,original's vertex stores alias everything (corners; positions; index and the indices pointer reload after each

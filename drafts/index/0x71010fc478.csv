@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010fc478,220,drafts/game/UnkTU2702/UnkTU2702_PathX_l0fc478.cpp,operations,64.9,18,lean-ready-20261214,segment pointer sunk past the call (add x20;sp;#8); original loads the float as integer per branch with no kep

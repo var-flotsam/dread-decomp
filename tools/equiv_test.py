@@ -234,8 +234,8 @@ Usage:
   python tools/equiv_test.py --version 2.1.0 --minor --unjudged  # only those with no row, or a `stale` one
   python tools/equiv_test.py --version 2.1.0 --rejudge --write  # every row of data/equivalence.csv again, under today's rules
   python tools/equiv_test.py --version 2.1.0 --prune --write  # drop the rows of functions that match now (no judging)
-  python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
-  python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
+  python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/index/
+  python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/index/, any difference (--any-kind)
   python tools/equiv_test.py --version 2.1.0 --restamp        # dry: which rows of an older digest format match their code now
   python tools/equiv_test.py --version 2.1.0 --restamp --write  # rewrite those rows' digests in today's format (nothing judged)
   python tools/equiv_test.py --version 2.1.0 --rejudge --only 0x7100001760 0x7100004ef0  # these rows only
@@ -5109,9 +5109,9 @@ def sources(args) -> list[Path]:
         ONLY.update({(ROOT / o["file"]).resolve(): int(o["address"], 16) for o in rows})
         return list(dict.fromkeys(ROOT / o["file"] for o in rows))
     if args.drafts or args.all_drafts:
-        with (ROOT / "drafts" / "INDEX.csv").open(newline="", encoding="utf-8") as fh:
-            rows = [r for r in csv.DictReader(fh)
-                    if r["difference"] == "registers or order" or args.all_drafts and r["difference"] != "match"]
+        from dread import drafts_index
+        rows = [r for r in drafts_index.read(drafts_index.directory(ROOT))
+                if r["difference"] == "registers or order" or args.all_drafts and r["difference"] != "match"]
         if args.shard:
             k, n = args.shard
             rows = rows[k - 1::n]
@@ -5718,9 +5718,9 @@ def main() -> int:
     ap.add_argument("--version", required=True)
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--minor", action="store_true", help="every file under src/ with NON_MATCHING(minor)")
-    ap.add_argument("--drafts", action="store_true", help="the `registers or order` rows of drafts/INDEX.csv")
+    ap.add_argument("--drafts", action="store_true", help="the `registers or order` rows of drafts/index/")
     ap.add_argument("--all-drafts", action="store_true",
-                    help="every row of drafts/INDEX.csv whatever its difference (implies --any-kind)")
+                    help="every row of drafts/index/ whatever its difference (implies --any-kind)")
     ap.add_argument("--any-kind", action="store_true",
                     help="judge functions of any difference; a pass of one whose difference is not registers or "
                          "order is `behaves`")

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009698f8,1200,drafts/game/UnkTU1441/fn_71009698f8.cpp,registers or order,92.3,23,sib-cloud-b,IsNear compare form: draft's 'b.x <= a.x + eps' flips fcmp operands; attempt 3's 'a.x + eps >= b.x' (with b.lt

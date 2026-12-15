@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100990088,1088,drafts/game/CSamusCrouchMovementState/CParams/fn_7100990088.cpp,operations,39.3,154,sib-cloud-b,opcodes 93% in order; send mode/mask slots merged (orig 4 unmarked slots; frame 0x90 vs 0x80); fn_710099d6f0 g

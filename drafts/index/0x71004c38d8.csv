@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004c38d8,1220,drafts/game/CCooldownXBossLavaCarpetAttack/fn_71004c38d8.cpp,operations,47.7,159,sib-cloud-b,case 4 keeps end-of-segments pointer (one extra add/sub; seg addressed from items[count] not from timer ptr);

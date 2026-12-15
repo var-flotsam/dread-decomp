@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008d3e44,2888,drafts/game/UnkTU1376/fn_71008d3e44.cpp,control flow,3.0,700,sib-cloud-a,opcodes 99% in same order but function-local statics (paths; sound descs) are not at the original addresses in

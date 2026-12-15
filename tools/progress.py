@@ -86,7 +86,7 @@ A function marked `// NON_MATCHING(functional)` with a current `behaves` verdict
 not proven, not counted as done.
 
 `--fuzzy` (owner, 2026-11-19) adds partial credit: the game's bytes weighted by how close each function is,
-1 for `O` and for verified equivalent (`proved`), a draft by its similarity in drafts/INDEX.csv, a non-matching
+1 for `O` and for verified equivalent (`proved`), a draft by its similarity in its row (drafts/index/), a non-matching
 source in src/ (a `tested` one too) by its diff score in check.py's cache (the higher of the two), 0 for nothing written. It also counts
 the drafts at 95% similarity or more. A figure of closeness, never of completion; it goes under the handoff's
 table with --handoff when it is computed.
@@ -1313,19 +1313,16 @@ def names_line(n: dict, q: dict, overall: dict) -> str:
 def fuzzy_report(version: str, rows: list[dict], verified: frozenset[int] | None = None) -> dict:
     """Partial credit by closeness (module docstring, --fuzzy): {score_pct, near: drafts at 95% or more,
     by_band: bytes by similarity band of the functions not yet done}."""
-    import csv
+    from dread import drafts_index
     verified = VERIFIED if verified is None else verified
     close: dict[int, float] = {}
-    index = ROOT / "drafts" / "INDEX.csv"
-    if index.is_file():
-        with index.open(newline="", encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
-                try:
-                    v = float(r["similarity"]) / 100
-                except ValueError:
-                    continue  # a draft that does not build has no similarity
-                a = int(r["address"], 16)
-                close[a] = max(close.get(a, 0.0), v)
+    for r in drafts_index.read(drafts_index.directory(ROOT)):
+        try:
+            v = float(r["similarity"]) / 100
+        except ValueError:
+            continue  # a draft that does not build has no similarity
+        a = int(r["address"], 16)
+        close[a] = max(close.get(a, 0.0), v)
     cache = ROOT / "build" / "check" / version
     if cache.is_dir():
         for p in cached_diffs(cache):
@@ -1432,7 +1429,7 @@ def main() -> int:
                     help="the functions by the qualities each needs: byte-matching, and clean in form (the headline), "
                          "with names beside it (needs build/check/<version>/)")
     ap.add_argument("--fuzzy", action="store_true",
-                    help="partial credit by similarity: drafts/INDEX.csv, and check.py's cache when it is there")
+                    help="partial credit by similarity: the drafts' rows, and check.py's cache when it is there")
     ap.add_argument("--units", action="store_true",
                     help="the translation units by state (tools/tu_status.py has the per-unit views)")
     args = ap.parse_args()

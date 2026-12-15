@@ -127,6 +127,28 @@ class Main(unittest.TestCase):
                          [(A, "match", "lands"), (B, "newly", "lands")])
         self.assertIn(f"newly lands  {B}", text)
 
+    def test_the_summary_lists_what_would_land(self):
+        rows = [row(A, note="matches; held: a | header first"), row(B)]
+        verdicts = {A: f" MATCH  {A}  fn_a  orig 12 B", B: f"  RELOC  {B}  wrong target"}
+        with tempfile.TemporaryDirectory() as tmp:
+            md = Path(tmp) / "summary.md"
+            md.write_text("before\n", encoding="utf-8")
+            self.run_main(rows, lambda v, rel: judged(verdicts[next(r["address"] for r in rows if r["file"] == rel)],
+                                                      code=0),
+                          lambda version, files: {0x7100000100: ("would move", "")}, "--summary", str(md))
+            text = md.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("before\n## Drafts that would land now"))   # appended
+        self.assertIn("**1 would land** (12 B), 1 held (1 by trymatch, 0 by promote)", text)
+        self.assertIn(f"| {A} | 12 B | `{row(A)['file']}` | match | a / header first |", text)
+        self.assertNotIn(B, text.split("To land them")[0].split("| address")[1])
+        self.assertIn(f"python tools/drafts.py --version 0.0.0 promote {row(A)['file']} --write", text)
+
+    def test_a_summary_with_nothing_to_land_has_no_command(self):
+        text = drafts_regrade.summary([], "2.1.0", True, 0, 0)
+        self.assertIn("**0 would land**", text)
+        self.assertNotIn("To land them", text)
+        self.assertNotIn("--write", text)
+
 
 if __name__ == "__main__":
     unittest.main()

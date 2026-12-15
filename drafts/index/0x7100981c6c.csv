@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100981c6c,960,drafts/game/UnkTU1452/fn_7100981c6c.cpp,control flow,20.8,186,lean-r2kb,frame 0x10 smaller and one jump fewer; the local name copy is released one-step (no reload) unlike CStrId dtor

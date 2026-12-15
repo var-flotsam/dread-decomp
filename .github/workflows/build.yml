@@ -25,10 +25,12 @@
 # `tools/drafts.py build-check`; friction audit A72.)
 #
 # A pull request that changes only documentation (every changed path under docs/, CLAUDE.md, or a .md
-# under port/) skips the compile job; a required check counts the skipped job as passing. The Linux tool tests run
-# on a pull request only when it changes a path they read (TOOL_TEST_PATHS below); the compile job then reports a
-# no-op step in their place. The `docs-only` job decides both, and if it fails everything runs. Pushes to main, the
-# nightly run and manual runs always compile and test.
+# under port/) skips the compile job; a required check counts the skipped job as passing. Any other pull request
+# runs the job, so it always reports, but its steps run only on what they read (friction audit, package 9): the
+# Linux tool tests when it changes a path they read (TOOL_TEST_PATHS below: any of tools/ among them), and the unset
+# reads, the matching build and the port sweep when it changes a compile input (COMPILE_PATHS below); a no-op step
+# says so in the place of each. The `docs-only` job decides all three, and if it fails everything runs. Pushes to
+# main, the nightly run and manual runs always compile and test.
 #
 # Downloads are open-source releases only (LLVM, libc++ headers), hash-pinned and cached. Nothing
 # from orig/ or build/ is read or uploaded. Read-only token; no secrets.
@@ -58,6 +60,13 @@ env:
   # line, as in check-local.yml.
   TOOL_TEST_PATHS: >-
     ^tools/|^\.github/|^\.claude/|^docs/|^(CLAUDE|CONTRIBUTING|README)\.md$|^lib/|^\.git(modules|attributes)$|^data/(?!functions/|(inline_statics|reloc_ceiling|equivalence)\.csv$)
+  # Changed paths that run the compile steps on a pull request (the unset reads, the matching build, the port sweep):
+  # what they compile (src/, include/, lib/ and its submodules, port/), the toolchain pins, .gitattributes (which can
+  # change the bytes a checkout writes), this workflow, and every tools/ module those steps load (check.py,
+  # port_sweep.py, fakematch.py, fetch_toolchains.py, fetch_sources.py and what they import when loaded;
+  # tools/tests/test_workflow_triggers.py keeps the list whole). One line.
+  COMPILE_PATHS: >-
+    ^(src|include|lib|port)/|^data/(toolchains|sources)\.json$|^\.git(modules|attributes)$|^\.github/workflows/build\.yml$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|buildcfg|fakematch|hostenv|asmdiff|changed_paths|equiv_test|equiv_audit|ref_check|progress|nso|nso2elf)\.py$|^tools/port_sweep|^tools/fetch_
 
 # A newer run of the same ref cancels the running one.
 concurrency:
@@ -72,6 +81,7 @@ jobs:
     outputs:
       docs_only: ${{ steps.diff.outputs.docs_only }}
       tools: ${{ steps.diff.outputs.tools }}
+      compile: ${{ steps.diff.outputs.compile }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
@@ -113,6 +123,18 @@ jobs:
           else
             echo "(none: the tool tests are not run on this pull request; a push to main and the nightly run run them)"
             echo "tools=false" >> "$GITHUB_OUTPUT"
+          fi
+          # The compile steps' inputs (COMPILE_PATHS above), the same way: 0 runs them, 1 a no-op pass, 2 fails the
+          # step (then they run), an empty list runs them.
+          echo "the ones the compile steps read:"
+          rc=0
+          python3 tools/changed_paths.py match --list "$RUNNER_TEMP/changed.txt" "$COMPILE_PATHS" || rc=$?
+          if [ "$rc" -gt 1 ]; then echo "tools/changed_paths.py failed ($rc)"; exit 1; fi
+          if [ "$rc" = 0 ] || [ "$count" = 0 ]; then
+            echo "compile=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "(none: no source is compiled on this pull request; a push to main and the nightly run compile them)"
+            echo "compile=false" >> "$GITHUB_OUTPUT"
           fi
 
   compile:
@@ -158,10 +180,17 @@ jobs:
           DREAD_ROLES_SWEEP: ${{ github.event_name != 'pull_request' && 'all' || '' }}
           DREAD_WHOLE_TREE_TESTS: ${{ github.event_name != 'pull_request' && '1' || '' }}
         run: python -m unittest discover -s tools/tests -t . -v
+      # The compile steps below run on a pull request only when it changes a compile input (COMPILE_PATHS; the
+      # `docs-only` job decides, and when that job did not succeed they run); always on a push, the nightly run and a
+      # manual run.
+      - name: Compile steps not run (no compile input changed)
+        if: needs.docs-only.result == 'success' && needs.docs-only.outputs.compile != 'true'
+        run: echo "no source compiled on this pull request (no COMPILE_PATHS file changed); main and nightly compile them"
       # On a pull request, the hand-written sources under src/ it adds or changes (against HEAD^1, the base side of
       # the merge commit the checkout holds: fetch-depth 2 above); on a push, the nightly run and a manual run, the
       # whole tree (2026-12-14, the CI cuts: 217 whole-tree runs, 0 failures, 2.8 minutes each).
       - name: No unset reads (tools/fakematch.py --unset --strict)
+        if: needs.docs-only.result != 'success' || needs.docs-only.outputs.compile == 'true'
         env:
           EVENT: ${{ github.event_name }}
         run: |
@@ -172,13 +201,15 @@ jobs:
           fi
       - name: Matching build (tools/check.py --compile-only)
         if: >-
-          vars.SELF_HOSTED_CHECK != 'true' ||
-          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)
+          (needs.docs-only.result != 'success' || needs.docs-only.outputs.compile == 'true') &&
+          (vars.SELF_HOSTED_CHECK != 'true' ||
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
         run: python tools/check.py --compile-only -j 4
       # ccache in front of the runner's clang++ for the port sweep: a clang++ link to ccache first on PATH,
       # so tools/port_sweep.py finds it as before and ccache runs the real one. The cache is saved by pushes
       # to main only and restored everywhere, so a pull request recompiles only what main has not compiled.
       - name: Compiler cache for the port sweep (ccache)
+        if: needs.docs-only.result != 'success' || needs.docs-only.outputs.compile == 'true'
         run: |
           command -v ccache >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ccache >/dev/null; }
           mkdir -p "$RUNNER_TEMP/ccache-bin"
@@ -191,11 +222,13 @@ jobs:
             echo "CCACHE_MAXSIZE=2G"
           } >> "$GITHUB_ENV"
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (v4.3.0)
+        if: needs.docs-only.result != 'success' || needs.docs-only.outputs.compile == 'true'
         with:
           path: ~/.cache/ccache
           key: ccache-port-${{ github.sha }}
           restore-keys: ccache-port-
       - name: Port sweep, x86-64 Linux (tools/port_sweep.py)
+        if: needs.docs-only.result != 'success' || needs.docs-only.outputs.compile == 'true'
         run: |
           ccache --zero-stats >/dev/null
           mkdir -p build/port   # the matching build above creates build/ when it runs
@@ -211,7 +244,7 @@ jobs:
           sys.exit(1 if files["failed"] else 0)
           EOF
       - name: Compiler cache statistics
-        if: always()
+        if: always() && (needs.docs-only.result != 'success' || needs.docs-only.outputs.compile == 'true')
         run: ccache --show-stats || true
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (v4.3.0)
         if: always() && github.event_name == 'push'

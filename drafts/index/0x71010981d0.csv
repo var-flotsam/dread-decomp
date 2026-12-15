@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010981d0,1156,drafts/game/lua_bind/lua_bind_AddPanel_l0981d0.cpp,calls,13.9,247,lean-w5-20261205,calls 45 vs 46; function prologue differs (g_empty_text local setup order and CStrId/name stack slots); opcode

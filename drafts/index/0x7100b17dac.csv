@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b17dac,84,drafts/game/GUI/IDisplayObjectTrack/IDisplayObjectTrack_Erase_lb17dac.cpp,operations,38.1,13,ready-20261215,original has lsl/lsr #3 on start index before loop and a u64 index loop compare against count-1; same bytes as

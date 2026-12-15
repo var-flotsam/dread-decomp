@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006212a8,904,drafts/game/CNailongAIComponent/fn_71006212a8.cpp,operations,69.9,67,lean-sib4,second attack pointer folded into a pre-indexed load (x21 reused; one add fewer); clamp select emits gt/swappe
