@@ -137,7 +137,7 @@ class GotReferences(unittest.TestCase):
             slots[TARGET] = {PAGE + 8, PAGE + 0x2000}
             return {}, {}, lambda a: None
         out = io.StringIO()
-        with mock.patch.object(name_check, "collect", collect), mock.patch.object(name_check, "read_shared", dict), \
+        with mock.patch.object(name_check, "collect", collect), \
                 mock.patch("sys.argv", ["name_check.py", "--version", "9.9.9", "--strict"]), \
                 contextlib.redirect_stdout(out):
             self.assertEqual(name_check.main(), 1)

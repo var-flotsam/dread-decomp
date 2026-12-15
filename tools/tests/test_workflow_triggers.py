@@ -180,7 +180,7 @@ class MovedGates(unittest.TestCase):
 
     KEPT = {
         "policy.yml": ("Content policy (whole tree)", "Content policy (changed files)", "Content policy (every commit)",
-                       "Declaration consistency (vs base branch)", "Type definitions (vs base branch)",
+                       "Conflicting declarations (vs base branch)", "Type definitions (vs base branch)",
                        "Source debt (vs base branch)",
                        "No lost matches (vs base branch)", "Function list (vs base branch)",
                        "Relocation ceiling (vs base branch)", "Family reads", "Verdict run records", "Name map",
