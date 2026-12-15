@@ -117,8 +117,9 @@ struct UnkElement {
             id = d;
         }
     }
-    UnkElement(const UnkElement& other) : field_0x0(other.field_0x0), id(other.id) {
-        RefId();
+    // The copy takes the id through CStrId's copy, the move (below) through RefId: the growth
+    // (fn_71002cd854) copies each element over and the insert and erase move them, and each matches only so.
+    UnkElement(const UnkElement& other) : field_0x0(other.field_0x0), field_0x28(other.field_0x28) {
         field_0x30 = other.field_0x30;
     }
     UnkElement(UnkElement&& other) : field_0x0(other.field_0x0), id(other.id) {
@@ -151,7 +152,25 @@ inline UnkElement::UnkElement() : id(base::global::CStrId::Empty().data) {
 }
 
 typedef base::global::CRntVector<UnkElement> UnkElements;
-void fn_71002cd854(base::global::CRntVector<UnkElement>* self, u32 capacity);
+
+// The same growth as CRntVector::Reserve, written out: the original inlines all of it.
+void fn_71002cd854(UnkElements* self, u32 capacity) {
+    if (self->capacity < capacity) {
+        UnkElement* fresh = static_cast<UnkElement*>(
+            self->allocator->Allocate((u64)capacity * sizeof(UnkElement), 8, self->flags));
+        UnkElement* dst = fresh;
+        if (self->data) {
+            UnkElement* src = self->data;
+            for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
+                new (dst) UnkElement(*src);
+                src->~UnkElement();
+            }
+            self->allocator->Free(self->data);
+        }
+        self->data = fresh;
+        self->capacity = capacity;
+    }
+}
 
 void fn_71002cd178(UnkElements* v) { v->Clear(); }
 

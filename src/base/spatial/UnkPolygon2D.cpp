@@ -108,6 +108,39 @@ void fn_7100117f98(const UnkPolygon2D* polygon, const CVector2D* point, s32* edg
         *distance = sqrtf(*distance);
 }
 
+// Finds the edge nearest `point` and, when the closest point is at an edge's end, reports the neighbouring
+// edge that shares it (`out_edge`) and which of its ends that is (`out_end`, 1 for its end, 0 for its start).
+// The empty callbacks need no destruction after the call: the query is in this unit, so the compiler
+// knows it leaves them empty.
+bool FindNearestPolygonEdgeAndAdjacentEdgeAtVertex(const UnkPolygon2D* polygon, const CVector2D* point, s32* edge,
+                                                   f32* t, CVector2D* closest, f32* distance, s32* out_edge,
+                                                   f32* out_end) {
+    CVector2D found = {};
+    fn_7100117ba0(polygon, point, edge, t, &found, distance, false, nullptr, nullptr);
+    if (closest)
+        closest->x = found.x, closest->y = found.y;
+    if (!out_edge || !out_end)
+        return false;
+    f32 lo = *t - 0.001f;
+    f32 hi = *t + 0.001f;
+    if (hi >= 0.0f && lo <= 0.0f) {
+        s32 e = *edge;
+        if (e == 0)
+            e = EdgeCount(polygon);
+        *out_edge = e - 1;
+        const u32 one = 0x3f800000;
+        __builtin_memcpy(out_end, &one, 4);
+    } else {
+        if (!(hi >= 1.0f && lo <= 1.0f))
+            return false;
+        s32 e = *edge;
+        *out_edge = (EdgeCount(polygon) - 1 == e) ? 0 : e + 1;
+        const u32 zero = 0;
+        __builtin_memcpy(out_end, &zero, 4);
+    }
+    return true;
+}
+
 // Recomputes the polygon's bounding box from its vertices (an empty polygon gets an inverted one) and
 // marks it current.
 void fn_7100119b88(UnkPolygon2D* self) {

@@ -1,87 +1,20 @@
-// Move-constructs a value-or-reference holder of a string id and an array: kind 1 holds them in
-// place, kind 2 points at them; the new holder always holds them in place (kind 1).
+// Move-constructs a value-or-reference holder of a string id and an array (include/game/UnkHolder.h).
 // fn_7100a74794 is an identical copy.
-#include <new>
-
-#include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
-#include "game/UnkArray_untyped.h"
+#include "game/UnkHolder.h"
 #include "game/UnkPairCursor.h"
-#include "game/UnkPairRef.h"
 #include "game/UnkPairRefRev.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkPair_9c2f58 {
-    UnkMovedId id;
-    UnkArray array;
-};
-
-// Untyped storage for either form.
-struct UnkHolder {
-    alignas(8) u8 storage[0x30];
-    u32 kind;
-
-    UnkPair_9c2f58& Value() { return *reinterpret_cast<UnkPair_9c2f58*>(storage); }
-    UnkPairRef& Ref() { return *reinterpret_cast<UnkPairRef*>(storage); }
-
-    UnkMovedId& Id() { return kind == 2 ? *Ref().id : Value().id; }
-    UnkArray& Array() { return kind == 2 ? *Ref().array : Value().array; }
-
-    void Reset() {
-        if (kind == 1) {
-            Value().~UnkPair_9c2f58();
-            kind = 0;
-        } else if (kind == 2) {
-            kind = 0;
-        }
-    }
-
-    UnkHolder& operator=(const UnkPairRef& ref) {
-        if (static_cast<const void*>(this) != &ref) {
-            UnkMovedId* id = ref.id;
-            UnkArray* array = ref.array;
-            Reset();
-            kind = 2;
-            Ref().id = id;
-            Ref().array = array;
-        }
-        return *this;
-    }
-
-    // Assignment from a holder that refers to its id and array (kind 2) or is empty.
-    void AssignRef(const UnkHolder& other) {
-        if (this != &other) {
-            Reset();
-            kind = other.kind;
-            Ref() = const_cast<UnkHolder&>(other).Ref();
-        }
-    }
-};
-
-static inline void MoveHolder(UnkHolder* self, UnkHolder* other) {
-    self->kind = 0;
-    if (other->kind == 1) {
-        self->kind = 1;
-        new (&self->Value().id) UnkMovedId(static_cast<UnkMovedId&&>(other->Value().id));
-        new (&self->Value().array) UnkArray(static_cast<UnkArray&&>(other->Value().array));
-    } else if (other->kind == 2) {
-        self->kind = 1;
-        UnkMovedId& id = *other->Ref().id;
-        UnkArray& array = *other->Ref().array;
-        new (&self->Value().id) UnkMovedId(static_cast<UnkMovedId&&>(id));
-        new (&self->Value().array) UnkArray(static_cast<UnkArray&&>(array));
-    }
-}
-
 void fn_71009c2f58(UnkHolder* self, UnkHolder* other) {
-    MoveHolder(self, other);
+    self->MoveFrom(*other);
 }
 
 void fn_7100a74794(UnkHolder* self, UnkHolder* other) {
-    MoveHolder(self, other);
+    self->MoveFrom(*other);
 }
 
 // Makes the holder refer to `ref`'s id and array (kind 2), destroying what it held.
@@ -107,56 +40,27 @@ UnkHolder* fn_71009c262c(UnkHolder* self, const UnkHolder* other) {
 
 // Makes `holder` refer to this id and array (kind 2), destroying what it held.
 void fn_71009c4920(const UnkPairRefRev* self, UnkHolder* holder) {
-    UnkArray* array = self->array;
-    UnkMovedId* id = self->id;
-    holder->Reset();
-    holder->kind = 2;
-    holder->Ref().id = id;
-    holder->Ref().array = array;
+    holder->SetRef(self->id, self->array);
 }
 
 // Makes `holder` refer to the cursor's id and array (kind 2), destroying what it held.
 void fn_71009c49d8(const UnkPairCursor* self, UnkHolder* holder) {
-    UnkMovedId* id = &self->ids[self->index];
-    UnkArray* array = &self->arrays[self->index];
-    holder->Reset();
-    holder->kind = 2;
-    holder->Ref().id = id;
-    holder->Ref().array = array;
+    holder->SetRef(&self->ids[self->index], &self->arrays[self->index]);
 }
 
-// Equality: the same id and the same array elements (compared as pointers). fn_71009c3590,
-// fn_7100a74690 and fn_7100a74d7c are identical copies.
-static inline bool Equal(UnkHolder* self, UnkHolder* other) {
-    UnkMovedId& x = self->Id();
-    UnkMovedId& y = other->Id();
-    if (x.data != y.data)
-        return false;
-    UnkArray& a = self->Array();
-    UnkArray& b = other->Array();
-    if (a.count != b.count)
-        return false;
-    void** p = static_cast<void**>(a.data);
-    void** q = static_cast<void**>(b.data);
-    for (u64 n = a.count; n != 0; --n, ++p, ++q) {
-        if (*q != *p)
-            return false;
-    }
-    return true;
-}
-
+// Equality. fn_71009c3590, fn_7100a74690 and fn_7100a74d7c are identical copies.
 bool fn_71009c2e54(UnkHolder* self, UnkHolder* other) {
-    return Equal(self, other);
+    return self->Equals(*other);
 }
 
 bool fn_71009c3590(UnkHolder* self, UnkHolder* other) {
-    return Equal(self, other);
+    return self->Equals(*other);
 }
 
 bool fn_7100a74690(UnkHolder* self, UnkHolder* other) {
-    return Equal(self, other);
+    return self->Equals(*other);
 }
 
 bool fn_7100a74d7c(UnkHolder* self, UnkHolder* other) {
-    return Equal(self, other);
+    return self->Equals(*other);
 }
