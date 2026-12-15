@@ -24,8 +24,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSceneComponent() override;
-    u32 layer;  // 0x40: the render layer of the component's scene nodes (the name is inferred)
-    bool visible;  // 0x44: whether the component itself is shown, before its actor's visibility (the name is inferred)
+    u32 layer;  // 0x40: zeroed by the constructor; CFXComponent passes it as the render layer of both of its scene nodes (the name is inferred from that use)
+    bool visible;  // 0x44: a flag the constructor and slot 8 set; while the owner is visible it is passed on to slot 0x168, and it is returned with the owner's visibility (the name is inferred from those uses)
 };
 static_assert(sizeof(CSceneComponent) == 0x48, "CSceneComponent size");
 #pragma GCC diagnostic push

@@ -7,6 +7,7 @@
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -90,9 +91,5 @@ struct UnkVariantHolder_b42a1 {
 void fn_710000c3dc(UnkVariantHolder_b42a1<0x10>* self) { self->Update(); }
 void fn_710000c878(UnkVariantHolder_b42a1<0x10>* self) { self->Update(); }
 
-// Signature as src/flag_id/fn_7100266c04.cpp declares it (the second argument is unused).
-struct UnkStruct_0x10;
-void fn_7100266c44(UnkStruct_0x10* self, const UnkStruct_0x10* other) {
-    reinterpret_cast<UnkVariantHolder_b42a1<0x8>*>(self)->Update();
-}
+void fn_7100266c44(void* iter) { static_cast<UnkVariantHolder_b42a1<0x8>*>(iter)->Update(); }
 void fn_71002670e0(UnkVariantHolder_b42a1<0x8>* self) { self->Update(); }

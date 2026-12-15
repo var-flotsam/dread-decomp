@@ -191,7 +191,7 @@ static inline void Project(CVector2D* out, const CVector3D& v) {
 }
 
 template <const CClass* (*GetClass)()>
-static inline UnkLaserAbility_l6a89b4* FindAbility(UnkAbilitySet* abilities, u64 id) {
+static inline UnkLaserAbility_l6a89b4* FindAbility(UnkAbilitySet* abilities, const base::global::CStrId& id) {
     UnkLaserAbility_l6a89b4* a = reinterpret_cast<UnkLaserAbility_l6a89b4*>(fn_71003012f8(abilities, id));
     if (!a)
         return nullptr;

@@ -59,7 +59,7 @@ Usage:
   python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--write] [--jobs N]
   python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write] [--verdicts JSON ...]
   (every command that compiles takes --compile-timeout SECONDS and --compile-memory MIB before it, defaults
-  60 s and limited.COMPILE_MEMORY: tools/dread/limited.py)
+  limited.COMPILE_TIMEOUT and limited.COMPILE_MEMORY: tools/dread/limited.py)
   python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
   python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
 Needs the dump, but for absorb and build-check; promote needs what tools/equiv_test.py needs for a draft that does not match.

@@ -29,6 +29,13 @@ struct UnkSubAllocator {
     UnkSubAllocator() asm("fn_7100081304");
     ~UnkSubAllocator() asm("fn_7100081328");
 
+    // The destructor as a plain function, the form a static initialiser registers with the atexit
+    // stub (C++ cannot take a destructor's address): the same function as ~UnkSubAllocator above.
+    static void (*Destructor())(void* self) {
+        void Destroy(void* self) asm("fn_7100081328");
+        return Destroy;
+    }
+
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();

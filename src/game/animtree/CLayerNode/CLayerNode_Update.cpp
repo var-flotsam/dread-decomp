@@ -15,5 +15,5 @@ void fn_710014ac2c(UnkLayerChild* child, f32 dt);
 
 void fn_71002e465c(UnkLayerNode* self, f32 dt) {
     fn_710014ac2c(self->field_0x28, dt);
-    fn_71002dfaf0(self, true, dt, true);
+    fn_71002dfaf0(self, 1, dt, true);
 }

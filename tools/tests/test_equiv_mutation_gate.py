@@ -177,6 +177,118 @@ class Gate(unittest.TestCase):
         self.assertIsNone(g.survivor)
         self.assertIn("only 0 mutants rejected", g.refusal())
 
+    # --- the helper phase (2026-12-14, #1171, R2-17 steps 1-2) ---
+    TEXT_H = ("static int Helper(int a) {\n"
+              "    return a + 1;\n"
+              "}\n"
+              "static int Unrelated(int a) {\n"
+              "    return a * 7;\n"
+              "}\n"
+              "int fn_7100000100(int a) {\n"
+              "    if (a < 3) return Helper(a) - 1;\n"
+              "    return 2;\n"
+              "}\n")
+
+    def made_h(self) -> tuple[int, int]:
+        """(body mutants, helper mutants) TEXT_H makes."""
+        span = equiv_test.body_span(self.TEXT_H, A)
+        spans = equiv_test.helper_spans(self.TEXT_H, span)
+        return len(equiv_test.mutants(self.TEXT_H, span)), \
+            len(equiv_test.helper_mutants(self.TEXT_H, spans, equiv_test.HELPER_MUTANTS))
+
+    def test_helper_spans_take_what_the_body_names(self):
+        span = equiv_test.body_span(self.TEXT_H, A)
+        self.assertEqual([n for n, _ in equiv_test.helper_spans(self.TEXT_H, span)], ["Helper"])
+        # transitively, and a function the object runs in place though the body does not spell it
+        text = self.TEXT_H.replace("return a + 1;", "return Unrelated(a) + 1;")
+        self.assertEqual([n for n, _ in equiv_test.helper_spans(text, equiv_test.body_span(text, A))],
+                         ["Helper", "Unrelated"])
+        self.assertEqual([n for n, _ in equiv_test.helper_spans(self.TEXT_H, span, {"ns::Unrelated"})],
+                         ["Helper", "Unrelated"])
+
+    def test_file_bodies_finds_members_and_skips_nested_blocks(self):
+        text = ("struct S {\n  int Get() const { return a; }\n  int a;\n};\n"
+                "S::S() : a(1) {\n  if (a) { a = 2; }\n}\n"
+                "S::~S() {}\n"
+                "int g = f(1);\n")
+        self.assertEqual([n for n, _ in equiv_test.file_bodies(text)], ["Get", "S", "S"])
+
+    def test_a_surviving_helper_mutant_refuses(self):
+        made, helpers = self.made_h()
+        self.assertGreater(helpers, 0)
+        outcomes = {n: "fail" for n in range(made)}
+        outcomes.update({made + n: "fail" for n in range(helpers)})
+        outcomes[made + 1] = "pass"
+        g = self.run_gate(outcomes, text=self.TEXT_H)
+        self.assertEqual((g.rejected, g.helper_rejected), (8, 1))
+        self.assertIn("helper mutant 1 passes too", g.refusal())
+        self.assertIn("helper mutants of Helper", g.summary())
+
+    def test_rejected_helper_mutants_leave_the_verdict_and_its_summary_as_before(self):
+        made, helpers = self.made_h()
+        outcomes = {n: "fail" for n in range(made + helpers)}
+        g = self.run_gate(outcomes, text=self.TEXT_H)
+        self.assertIsNone(g.refusal())
+        self.assertEqual((g.rejected, g.tried), (8, 8))            # (the body's counts, as before)
+        self.assertEqual(g.helper_rejected, min(helpers, equiv_test.HELPER_TRIES))
+        self.assertEqual(g.helpers, ["Helper"])
+        self.assertNotIn("helper", g.summary())
+
+    def test_helper_mutants_never_count_toward_the_minimum(self):
+        made, helpers = self.made_h()
+        outcomes = {n: "fail" if n < 2 else "inconclusive" for n in range(made)}
+        outcomes.update({made + n: "fail" for n in range(helpers)})
+        g = self.run_gate(outcomes, text=self.TEXT_H)
+        self.assertIn("only 2 mutants rejected", g.refusal())
+        self.assertEqual(g.helper_made, 0)   # (the body's refusal stands: the phase does not run)
+
+    def test_a_helper_mutant_of_the_same_code_is_no_evidence(self):
+        made, helpers = self.made_h()
+        outcomes = {n: "fail" for n in range(made)}
+        outcomes.update({made + n: "same" for n in range(helpers)})
+        g = self.run_gate(outcomes, text=self.TEXT_H)
+        self.assertIsNone(g.refusal())
+        self.assertEqual((g.helper_same_code, g.helper_tried), (helpers, 0))
+
+    def test_a_helper_mutant_a_limit_stopped_refuses(self):
+        made, helpers = self.made_h()
+        outcomes = {n: "fail" for n in range(made)}
+        outcomes[made] = "stopped"
+        g = self.run_gate(outcomes, text=self.TEXT_H)
+        self.assertIn("helper mutant 0", g.refusal())
+
+    def test_a_helper_input_is_not_counted_among_the_body_s(self):
+        made, helpers = self.made_h()
+        outcomes = {n: "fail" for n in range(made)}
+        outcomes.update({made + n: "killed" for n in range(helpers)})
+        g = self.run_gate(outcomes, text=self.TEXT_H)
+        self.assertIsNone(g.refusal())
+        self.assertEqual(g.told_apart, 0)
+        self.assertEqual(len(equiv_test.EXTRA[A]) - equiv_test.HELPER_FOUND[A], 0)
+        equiv_test.HELPER_FOUND.pop(A, None)
+
+    def test_header_helpers(self):
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (tmp / "include" / "g").mkdir(parents=True)
+        (tmp / "src").mkdir()
+        (tmp / "include" / "g" / "plain.h").write_text(
+            "#pragma once\n#ifndef PLAIN_H\n#define PLAIN_H\nstruct P { int a; int Get(); };\n#endif\n", encoding="utf-8")
+        (tmp / "include" / "g" / "code.h").write_text(
+            "#pragma once\n#include \"g/plain.h\"\ninline int Twice(int x) { return x * 2; }\n", encoding="utf-8")
+        (tmp / "include" / "g" / "macro.h").write_text("#define SCALE(x) ((x) * 3)\n", encoding="utf-8")
+        with mock.patch.object(equiv_test, "ROOT", tmp):
+            at = tmp / "src" / "a.cpp"
+            self.assertEqual(equiv_test.header_helpers('#include "g/plain.h"\n#include <cstdint>\n', at), [])
+            got = equiv_test.header_helpers('#include "g/plain.h"\n#include "g/code.h"\n', at)
+            self.assertEqual(len(got), 1)
+            self.assertIn("Twice, defined in include/g/code.h (line 3)", got[0])
+            self.assertIn("the macro SCALE", equiv_test.header_helpers('#include "g/macro.h"\n', at)[0])
+            self.assertIn("was not found", equiv_test.header_helpers('#include "g/none.h"\n', at)[0])
+        g = equiv_test.Gate(where="a", made=2, tried=2, rejected=2, exhausted=True, header_helpers=["Twice"])
+        self.assertFalse(g.small_body())
+        self.assertIn("as it includes Twice", g.refusal())
+        self.assertTrue(equiv_test.Gate(where="a", made=2, tried=2, rejected=2, exhausted=True).small_body())
+
     def test_a_mutant_told_apart_by_a_targeted_input_is_rejected(self):
         g = self.run_gate({n: "killed" for n in range(8)})
         self.assertEqual((g.rejected, g.told_apart), (8, 8))

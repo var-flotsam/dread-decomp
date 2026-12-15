@@ -345,7 +345,7 @@ UnkIdSlotPair* fn_7100d41198(UnkIdSlotPair* self, UnkIdSlotPair* other) { return
         u64 unk_0x0[size / 8];                                                    \
         name& operator=(const name& other);                                       \
     };                                                                            \
-    void assign(name* self, const name* other);                                   \
+    name* assign(name* self, const name* other);                                  \
     inline name& name::operator=(const name& other) { \
         assign(this, &other);                                                     \
         return *this;                                                             \

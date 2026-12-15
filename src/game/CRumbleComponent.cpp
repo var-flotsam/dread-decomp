@@ -107,8 +107,9 @@ struct CRumbleComponent {
 };
 
 // Starts a rumble when the manager is enabled, hands it the component's field at +0x40 and records
-// it with the two flags; returns its handle (the null handle when disabled).
-UnkHandle fn_71009dacbc(CRumbleComponent* self, const UnkRumbleParams* params, bool a, bool b) {
+// it with the two flags; returns its handle (the null handle when disabled). The callers pass a third flag
+// that it does not read.
+UnkHandle fn_71009dacbc(CRumbleComponent* self, const UnkRumbleParams* params, bool a, bool b, bool unused) {
     if (!fn_710007453c(RumbleManager()))
         return g_unk_7101d586c0;
     UnkHandle handle = fn_7100074354(RumbleManager(), params);

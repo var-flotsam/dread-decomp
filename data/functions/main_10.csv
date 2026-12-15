@@ -1242,7 +1242,7 @@ address,size,name,name_source,subsystem,status
 0x710103c1f4,168,fn_710103c1f4,unknown,audio?,O
 0x710103c29c,20,fn_710103c29c,unknown,audio?,O
 0x710103c2b0,136,fn_710103c2b0,unknown,unknown,O
-0x710103c338,168,fn_710103c338,unknown,audio?,M
+0x710103c338,168,fn_710103c338,unknown,audio?,U
 0x710103c3e0,16,fn_710103c3e0,unknown,unknown,O
 0x710103c3f0,24,fn_710103c3f0,unknown,unknown,O
 0x710103c408,60,fn_710103c408,unknown,engine/reflection?,O
@@ -2395,7 +2395,7 @@ address,size,name,name_source,subsystem,status
 0x71010694f4,1400,fn_71010694f4,unknown,unknown,U
 0x7101069a6c,2832,fn_7101069a6c,unknown,game/components?,U
 0x710106a57c,668,fn_710106a57c,unknown,unknown,O
-0x710106a818,120,fn_710106a818,unknown,unknown,M
+0x710106a818,120,fn_710106a818,unknown,unknown,U
 0x710106a890,316,CCutscene_ApplyTimeToActorsAndTrack,inferred,unknown,O
 0x710106a9cc,2232,fn_710106a9cc,unknown,unknown,U
 0x710106b284,56,fn_710106b284,unknown,game/components?,O
@@ -4497,7 +4497,7 @@ address,size,name,name_source,subsystem,status
 0x71010e3af0,1656,fn_71010e3af0,unknown,game?,U
 0x71010e4168,120,fn_71010e4168,unknown,unknown,O
 0x71010e41e0,1260,fn_71010e41e0,unknown,game?,U
-0x71010e46cc,204,fn_71010e46cc,unknown,script/bindings?,M
+0x71010e46cc,204,fn_71010e46cc,unknown,script/bindings?,U
 0x71010e4798,108,fn_71010e4798,unknown,unknown,O
 0x71010e4804,204,fn_71010e4804,unknown,unknown,O
 0x71010e48d0,200,fn_71010e48d0,unknown,unknown,O

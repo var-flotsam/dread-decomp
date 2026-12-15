@@ -2,6 +2,7 @@
 // byte at +0x20c clear, calls fn_71007a6758 unless the id at +0x148 is the empty id. Names and layouts
 // are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CCutsceneComponent.h"
 #include "types.h"
 
 struct UnkCutsceneComponent_b49a3 {
@@ -12,8 +13,6 @@ struct UnkCutsceneComponent_b49a3 {
     u8 pad_0x208[0x4];
     u8 field_0x20c;
 };
-
-void fn_71007a6758(UnkCutsceneComponent_b49a3* self);
 
 void fn_71007a9e30(UnkCutsceneComponent_b49a3* self) {
     if (self->player != nullptr || self->field_0x20c != 0)

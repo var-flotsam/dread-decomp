@@ -11,7 +11,6 @@
 #include "types.h"
 
 struct UnkQueryEntry_b50;
-void AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry);
 
 struct UnkRegistry_l6f9368;
 

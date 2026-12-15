@@ -12,6 +12,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
+#include "base/input/UnkRumbleChannels.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/reflection/CEnumType.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -202,22 +203,8 @@ s32 PlayCustomMusic(lua_State* L) {
 using base::input::UnkRumbleManager;
 struct UnkTunableRumbleManager_b0068;
 
-// A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkRumbleStaticZero_b0161 {
-    u32 value;
-    UnkRumbleStaticZero_b0161() : value(0) {}
-};
-
-inline const UnkRumbleStaticZero_b0161& UnkRumbleStaticZero() {
-    static UnkRumbleStaticZero_b0161 s_value asm("g_unk_7101d58738");
-    return s_value;
-}
-
-// The channel mask both bindings pass: the complement of that zero, limited to five bits.
-inline u32 UnkRumbleDefaultMask() {
-    static u32 s_mask asm("g_unk_7101d58748") = ~UnkRumbleStaticZero().value & 0x1f;
-    return s_mask;
-}
+// The channel mask the bindings pass: all five channels (base/input/UnkRumbleChannels.h).
+inline u32 UnkRumbleDefaultMask() { return UnkRumbleChannelsAll().bits; }
 
 namespace lua_bind {
 s32 StopPadVibration(lua_State*) {

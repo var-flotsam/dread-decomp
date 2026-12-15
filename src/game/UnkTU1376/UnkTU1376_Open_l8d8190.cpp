@@ -14,6 +14,7 @@
 #include "game/UnkDoorStateMachine_l8d0250.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkStateMachineFind.h"
+#include "game/UnkStruct_7172731438.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU437.h"
@@ -116,10 +117,6 @@ static_assert(__builtin_offsetof(UnkDoorLife_l8d8190, def) == 0x9f8, "layout");
 static_assert(__builtin_offsetof(UnkDoorLife_l8d8190, field_0xaed) == 0xaed, "layout");
 
 // The door events: opened (+0x0) and registered (+0x80).
-struct UnkStruct_7172731438 {
-    u8 opened[0x80];
-    u8 registered[0x80];
-};
 struct UnkPickList_ovb0094;
 void fn_71008d6d38(UnkDoorLife_l8d8190* self);
 

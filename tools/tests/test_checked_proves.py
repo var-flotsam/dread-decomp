@@ -9,6 +9,8 @@ R2-16: a static's initial value is compared with the original's (asmdiff.compare
 No game data: every "original" is a few instruction words and bytes written here.
 """
 
+import contextlib
+import io
 import struct
 import types
 import unittest
@@ -118,6 +120,28 @@ class GotReferences(unittest.TestCase):
         self.assertEqual(name_check.slot_conflicts({TARGET: {PAGE + 8}, "import": {PAGE + 16}}), [])
         self.assertEqual(name_check.slot_conflicts({TARGET: {PAGE + 8, PAGE + 0x2000}}),
                          [(TARGET, [PAGE + 8, PAGE + 0x2000])])
+
+    def test_an_unrecorded_second_slot_fails(self):
+        # issue #1172: --strict fails a target read through two cells unless exactly those cells are recorded
+        doubled = [(TARGET, [PAGE + 8, PAGE + 0x2000])]
+        self.assertEqual(name_check.slot_failures(doubled, {}), doubled)
+        self.assertEqual(name_check.slot_failures(doubled, {TARGET: (frozenset({PAGE + 8, PAGE + 0x2000}), "x")}), [])
+        self.assertEqual(name_check.slot_failures(doubled, {TARGET: (frozenset({PAGE + 8, PAGE + 0x10}), "x")}), doubled)
+        # the five the original has (recorded 2026-12-14) pass as recorded
+        known = [(t, sorted(cells)) for t, (cells, _why) in name_check.KNOWN_GOT_SLOTS.items()]
+        self.assertEqual(len(known), 5)
+        self.assertEqual(name_check.slot_failures(known), [])
+
+    def test_strict_fails_on_an_unrecorded_slot(self):
+        def collect(version, only=None, slots=None, regions=None):
+            slots[TARGET] = {PAGE + 8, PAGE + 0x2000}
+            return {}, {}, lambda a: None
+        out = io.StringIO()
+        with mock.patch.object(name_check, "collect", collect), mock.patch.object(name_check, "read_shared", dict), \
+                mock.patch("sys.argv", ["name_check.py", "--version", "9.9.9", "--strict"]), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(name_check.main(), 1)
+        self.assertIn(f"GOT-SLOTS  {TARGET:#x}", out.getvalue())
 
 
 @unittest.skipIf(asmdiff is None, "pyelftools not installed")
@@ -279,11 +303,13 @@ class Tags(unittest.TestCase):
                                              []), {})
 
     def test_a_recorded_share_passes_only_as_recorded(self):
-        (address, (names, _why)), = check.KNOWN_TAG_SHARES.items()
-        uses = [(n, "x.cpp") for n in sorted(names)]
-        self.assertIsNotNone(check.known_tag_share(address, uses))
-        self.assertIsNone(check.known_tag_share(address, uses + [("another()", "y.cpp")]))
-        self.assertIsNone(check.known_tag_share(FN, uses))
+        address = 0x7100005000   # a made-up share: none is recorded today
+        names = frozenset({"C::C<UnkRefl_fn_7100005000>(UnkRefl_fn_7100005000*)", "C::C<D::refl_Description>(D*)"})
+        with mock.patch.dict(check.KNOWN_TAG_SHARES, {address: (names, "made up")}):
+            uses = [(n, "x.cpp") for n in sorted(names)]
+            self.assertIsNotNone(check.known_tag_share(address, uses))
+            self.assertIsNone(check.known_tag_share(address, uses + [("another()", "y.cpp")]))
+            self.assertIsNone(check.known_tag_share(FN, uses))
 
     def test_the_identification_samples_are_left_out(self):
         ctor = {"address": FN, "name": "X", "tag": "Unk_fn_7100001000::Unk_fn_7100001000()"}

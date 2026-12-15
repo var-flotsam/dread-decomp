@@ -79,7 +79,7 @@ struct UnkLauncherPart_l887454 {
     bool field_0x5d;
 };
 
-u64 fn_7100323590();
+const base::global::CStrId& fn_7100323590();
 void* fn_7100887b50(UnkActor* object);
 UnkLauncherPart_l887454* fn_7100887c30(UnkActor* object);
 __attribute__((visibility("hidden"))) extern u8 g_unk_717272bec0[];

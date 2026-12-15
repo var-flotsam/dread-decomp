@@ -63,6 +63,10 @@ gh api repos/var-flotsam/dread-decomp/rulesets --method POST --input .github/rul
 | Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline, and reports as passing when `SELF_HOSTED_CHECK` is unset) must pass, and the branch must be up to date with `main` (`strict_required_status_checks_policy`; the live ruleset has it, and the tracked file was made to say exactly what the live one says on 2026-12-09: the live ruleset is the authority) |
 | Bypass | Repository admins, **through a pull request only**: the maintainer can merge their own PR without a second reviewer, but still can't push to `main` directly. The bypass also skips the required checks, so sessions never ask for it (`gh pr merge --admin`; `CLAUDE.md`, "Pushing and merging"): with the last-push approval off (2026-11-11) a green pull request merges without it. **It is also used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merges a pull request that is behind `main`, and GitHub records the push as a bypass of the strict rule; 40 of the 88 most recent rule evaluations on `main` were such bypasses, #782 and #800 among them, which merged into a tree that did not build. While the bypass actor stays in the ruleset, merge only when `gh pr view <n> --json mergeStateStatus` says `CLEAN` (up to date and green), with `--match-head-commit <sha>` |
 
+Since 2026-12-14 (R2-11, issue #1173) the nightly report workflow (`.github/workflows/nightly.yml`) compares the
+tracked file with the live ruleset every night (`tools/ruleset_check.py`): a difference fails the job and opens or
+updates the issue "CI failure on main". Change the live ruleset and the tracked file together.
+
 When there are other maintainers, require one approving code-owner review again and remove the bypass, so
 every change gets a second pair of eyes. Until then the required checks are the review, and the coordinator of
 a piece of work merges it; the owner merges major, sweeping revisions of `main` (`CLAUDE.md`, "Pushing and
@@ -167,6 +171,24 @@ not a security boundary. Desktop worktree sessions read `.claude/` from the main
 either takes effect only once the main checkout is fast-forwarded; if either script is missing there, the hook
 lets every command through.
 
+## Gate admission
+
+Since 2026-12-14 (the CI cuts; docs/reference.md, "Decisions made": the owner delegated the call, the coordinator
+chose) a check earns its place on every pull request by catching something:
+
+- **A new gate starts on `main` and nightly**: a step with `if: github.event_name != 'pull_request'` in
+  `policy.yml`, `build.yml` or `check-local.yml`, which run on a push to `main`, on their nightly schedule and by
+  hand. A failure there opens or updates the issue "CI failure on main" (`.github/workflows/nightly.yml`); fix
+  forward, then close the issue.
+- **It gets a per-PR slot only after it catches something** there (a real problem, not its own bug): its pull
+  request names the failure. A gate whose inputs are a few paths can run on a pull request only when they change
+  (a paths filter, as `ABI_PATHS`, `FNLIST_PATHS`, `UNFLIPPABLE_PATHS` and `TOOL_TEST_PATHS` do).
+- Never on this list: `check.py` (no lost match), the content policy (no game data, no home paths) and the compile.
+  The required checks `policy`, `compile` and `check` report on every pull request head; a step may skip, the job
+  may not where it should run (a skipped required job counts as passing).
+- The batch kit's step 11 (`tools/batch/lean/finish.py`, `gates()`) runs only gates scoped to a run's change, each
+  one a per-PR CI gate (`tools/tests/test_batch_lean_finish.py` holds the two lists together).
+
 ## Merging a pull request
 
 Hosted CI checks content policy and declaration consistency (`tools/decl_check.py --base`), blocks new source
@@ -227,6 +249,56 @@ To refresh the private dashboard as well: `tools/dashboard_export.py --now`, the
 from the main checkout, not from their own worktree, so a merged change there takes effect only once the
 main checkout has it. On 2026-12-01 the main checkout was 1,864 commits behind, so nothing merged under
 `.claude/` had been in effect.
+
+**Landing several at once: a train (`tools/train.py`).** The ruleset wants a branch up to date with `main`, and
+the self-hosted check has one runner, so every merge sends each waiting pull request back for a merge of `main`
+and another run: N waiting pull requests cost about N * N / 2 runs (2026-12-14: 2.1 merges of `main` a pull
+request, 39 minutes from a branch's last commit to its merge, against 1.3 and 9 over 2026-12-01 to 12-10). A train lands
+the ready ones with one run, as a merge queue would (GitHub offers none on a user account):
+
+```sh
+python tools/train.py plan                            # what may board, by lane, and what stays behind and why
+python tools/train.py build --lane matching --open    # cut claude/train-<date>-<k> from main, board, push, open its pull request (up to 15)
+bash .claude/skills/dread-merge/merge.sh <its number> # the usual merge: policy, compile and check on the train, CLEAN
+python tools/train.py status <its number>             # every member merged? (GitHub marks one merged when its head reaches main)
+```
+
+`build` works in a scratch worktree and merges each member's head with the subject GitHub itself writes, so
+`main`'s history reads as it does today one level down, and `tools/journal_sync.py` writes each member's entry
+(the train's own pull request only lists them). A member that conflicts with the train so far is taken off again
+and stays behind; the tables with `merge=table` merge row by row when the clone has the driver
+(`tools/table_merge.py --check`). `build --push` and `build --open` push the branch and open its pull request from
+inside Python (`git push` and `gh pr create` run by `tools/train.py` itself, not typed by the session), so the
+session's command guard does not see those two commands; the branch is always a new `claude/train-*` and nothing
+is forced. `build` refuses while `merge.sh`'s lock (`dread-merge.lock` in the git common directory) exists or
+another train's pull request is open. The rules:
+
+- **What boards:** open, not a draft, a `claude/*` branch of this repository based on `main`, no conflict with
+  `main`, no unresolved review thread, no review requesting changes, and `policy`, `compile` and `check` finished
+  on its current head (a skipped `compile` or `check` counts: the train runs both). It need not be up to date: that
+  wait is what a train removes. A pull request whose head contains the head of another open pull request that is
+  not boarding too (stacked on it, or a merge of its branch) stays behind: landing it would land the other's work
+  unreviewed in this train. Board them together, or land the other first.
+- **Past the cap.** A member that changes more verdict rows than the cap (12) has no ledger records for most of
+  them (its own check failed closed at `pr-rows`, or with the over-cap label judged only a sample), so the train's
+  check, which counts the cap over the rows no record covers, fails closed the same way. Passing the cap in steps
+  is allowed (the owner, 2026-12-14: the cap is about the step's time only): rows recorded by one push's run, or by
+  one train member's, no longer count against the next run's cap, so a pull request that adds its rows over
+  several pushes of 12 or fewer, or a train whose members each stayed under it, is judged in full without the
+  over-cap label.
+- **One lane a train.** `tools`: the pull request changes a tool the check runs (a `tools/` or `.github/` file
+  `DECOMP_PATHS` or `EQUIV_TOOLS` matches, or `EQUIV_TOOLS`' data files). `matching`: everything else. A changed
+  check tool makes every recorded verdict stale (next section), so a mixed train judges every verdict row of its
+  matching members again in one run and fails closed past 12. Land tool changes together at set times (a tools
+  train once or twice a day) and matching trains between them, on tools that stand still; `--lane all` only
+  when the verdict rows are few.
+- **While a train is open, merge nothing else into `main`:** it would put the train behind, and `merge.sh` would
+  update it and wait for a second run.
+- **A train that fails:** close its pull request, leave out the member the failure names (`build` takes the
+  numbers to board) and build the next; a train branch is never rewritten. The members' own pull requests are
+  untouched either way.
+- **Afterwards** the round's refresh as below (`tools/refresh.py`), and the fast-forward of the main checkout
+  if a member changed `.claude/`.
 
 **Size of a pull request.** One coherent piece of work per PR (a class, a hub cluster, a tool change), with
 no minimum size: the checks and the merge take minutes (2026-11-14 audit; the old "about 30 functions" floor
@@ -369,15 +441,33 @@ merging `main` into a branch. `workflow_dispatch` lets you start a run by hand
 from the Actions tab.
 
 For a stacked PR (based on another PR's branch), change its base to `main` *before* merging and
-deleting the lower branch; otherwise GitHub closes it. After changing a base, wait for the new runs of
-`policy`, `compile` and `check` (a base change is an `edited` event, which all three workflows run on since
-2026-12-09) and merge only when they are green: the earlier runs checked the branch against the old base.
-A base change cancels a running `compile` or `check` of the old base; a title or description edit (also an
-`edited` event, but with no base in the event's `changes`) waits behind a running one instead of cancelling it.
+deleting the lower branch; otherwise GitHub closes it. After changing a base, start new runs of `policy`,
+`compile` and `check` (push a commit, such as a merge of `main`, or re-run the three workflows from the Actions
+tab) and merge only when they are green: the earlier runs checked the branch against the old base. Since
+2026-12-14 no workflow runs on `edited` (a base change, a title or a description edit), so nothing starts them by
+itself; a title or description edit no longer re-runs anything.
 
 A push run of `check` on `main` decides from the tree, not from the push: it runs unless a check with exactly
 that tree's inputs already passed, and it is never cancelled by a later push (a newer one waits). A merge that
 lands while the previous push run is still going is therefore checked by the next run that finishes.
+
+**Steps that already passed (`tools/ci_records.py`, 2026-12-14).** The whole check is skipped only when every
+`DECOMP_PATHS` file is as it was in a run that passed, so a branch that merges `main` after a tool changed there
+runs again, and its three slow steps used to run again with it whatever they read: the result-used facts (about
+six minutes), the function list's regeneration (about two) and the re-judge of the verdict rows the pull request
+changes. Each now writes a record when it passes, keyed by the hash of its own inputs at the commit under test,
+into a ledger on the runner (`build\ci-records\passed.tsv` in the runner's checkout: hashes, addresses and
+times; never uploaded), and a pull request or push run whose step has that key skips it. A verdict row's key is
+the proof tools, its address and the whole row (and for a `tested` or `behaves` row the blob of the source file it
+was judged from, since its mutation gate reads the source text), and the rows with a record leave the changed lists
+before `pr-rows` counts its cap of 12, so the cap is over the rows still to judge; stepping past 12 that way, across
+pushes or train members, is allowed (the owner, 2026-12-14). A recorded row of the sample keeps its place in it
+unjudged (`pr-rows --recorded`), so records never leave the sample short of rows. The nightly and manual runs read no record, a
+record older than 14 days does not count, and a changed copy of `tools/ci_records.py` or of the workflow reads
+none of the other copy's records. On the runner, `python tools/ci_records.py list` shows what the ledger holds;
+deleting the file makes every step run once more, which is always safe. What a record leaves out is in the tool's
+docstring: a row reproduced once is not tried again when a header changes and its code stays the same, which the
+project already treats as the same row (its digest).
 
 ## The nightly re-judge
 
@@ -419,8 +509,8 @@ on by its own repository variable, and a full pass by hand:
   verified), the step fails: it does not sample. The way through: run the workflow by hand on the pull request's
   branch with `rejudge` ticked (below). The pull request must carry the rows as that run left them: the run judges
   the committed rows and passes only if each fresh verdict is at least as good. A maintainer reads that run, then
-  adds the label `equiv-full-rejudge-read` to the pull request and edits its description (an `edited` event runs
-  the check again with the label; re-running a job alone does not see a new label).
+  adds the label `equiv-full-rejudge-read` to the pull request and re-runs the `check (self-hosted)` workflow's
+  jobs (all of them: the `changes` job reads the labels from the API when it runs, since 2026-12-14).
   **What the step checks** (`equiv_audit.py`, `over_cap_accepted()`, looked up with the gh CLI under the job's
   `actions: read`): the label is on the pull request, and a `workflow_dispatch` run of `check-local.yml` concluded
   `success` with its `re-judge verdicts` job concluded `success` (not skipped, as it is when `rejudge` was not

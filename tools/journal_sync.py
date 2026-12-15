@@ -9,7 +9,13 @@ pull request's description from GitHub, puts the entries at the top of the "Sess
 first) and moves the marker to the last merge it read.
 
 A merge whose pull request edited docs/JOURNAL.md itself (one opened before 2026-11-16) is skipped: its
-entry is already there. The findings index is still kept by hand: the merging session adds a line for
+entry is already there.
+
+A train (tools/train.py: several pull requests landed through one branch, claude/train-<date>-<k>, with one run of
+the checks) is one merge on main's first-parent line. Its members are the merges on the train's own line, each with
+GitHub's merge subject; every member gets its entry, dated by the train's merge, and the train's own pull request,
+whose description only lists them, gets none. A branch with a train's name and no member merge is read as any other
+pull request. The findings index is still kept by hand: the merging session adds a line for
 each reusable finding the new entries record.
 
 GitHub token: $GH_TOKEN or $GITHUB_TOKEN, else `gh auth token`, else none (the repository is public;
@@ -39,6 +45,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import changed_paths  # noqa: E402  (unquoted file lists)
+import train  # noqa: E402  (a train's members)
 
 JOURNAL = ROOT / "docs" / "JOURNAL.md"
 REPO = "var-flotsam/dread-decomp"
@@ -52,16 +59,28 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
 
-def merges_after(last: str, ref: str) -> list[tuple[str, int, str]]:
-    """(merge commit, pull request number, date) of each pull request merged on ref's first-parent line
-    after `last`, oldest first."""
-    out = []
-    for line in git("log", "--first-parent", "--reverse", "--format=%H%x09%cs%x09%s", f"{last}..{ref}").splitlines():
+def merges_after(last: str, ref: str, root: Path | None = None) -> tuple[list[tuple[str, int, str]], str | None]:
+    """((merge commit, pull request number, date) of each pull request merged into `ref` after `last`, oldest
+    first; the last merge read on ref's first-parent line, where the marker goes: None when there is none). A
+    train's merge stands for its members: each member's own merge commit on the train's line, with the date the
+    train merged."""
+    root = root or ROOT
+    out, through = [], None
+    log = subprocess.run(["git", "log", "--first-parent", "--reverse", "--format=%H%x09%cs%x09%s", f"{last}..{ref}"],
+                         cwd=root, capture_output=True, text=True, check=True).stdout
+    for line in log.splitlines():
         sha, date, subject = line.split("\t", 2)
         m = MERGE_SUBJECT.match(subject)
-        if m:
+        if not m:
+            continue
+        through = sha
+        members = train.members_of_merge(root, sha) if train.train_branch(subject) else []
+        if members:
+            print(f"train #{m.group(1)}: {len(members)} pull requests")
+            out.extend((member, number, date) for member, number, _ in members)
+        else:
             out.append((sha, int(m.group(1)), date))
-    return out
+    return out, through
 
 
 def touched_journal(merge: str) -> bool:
@@ -174,7 +193,7 @@ def main() -> int:
     m = MARKER.search(journal)
     if not m:
         raise SystemExit("journal_sync: no '<!-- journal_sync: through <sha> -->' marker in docs/JOURNAL.md")
-    merges = merges_after(m.group(1), args.ref)
+    merges, through = merges_after(m.group(1), args.ref)
     if not merges:
         print("journal_sync: no pull request merged since the marker")
         return 0
@@ -191,8 +210,8 @@ def main() -> int:
     if args.dry_run:
         print("\n\n".join(entries))
         return 0
-    JOURNAL.write_text(insert(journal, entries, merges[-1][0]), encoding="utf-8")
-    print(f"journal_sync: {len(entries)} entries added; marker at {merges[-1][0][:12]}")
+    JOURNAL.write_text(insert(journal, entries, through), encoding="utf-8")
+    print(f"journal_sync: {len(entries)} entries added; marker at {through[:12]}")
     return 0
 
 

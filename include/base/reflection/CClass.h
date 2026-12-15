@@ -52,7 +52,10 @@ struct ReflectedObject {
 
 struct ReflectedObjectDestructorFirst {
     virtual ~ReflectedObjectDestructorFirst();
-    virtual void vf_0x10();  // not understood yet
+    // Slot 2 of the classes that put the destructor first; none of the reflection helpers calls it, and no source
+    // gives its meaning (a whole-binary search for its callers and overrides is not recorded, so it has no row in
+    // data/documented_unknowns.csv yet).
+    virtual void vf_0x10();
     virtual const CClass* refl_GetDynamicClass() const;
 };
 

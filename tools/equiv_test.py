@@ -400,6 +400,15 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            finds the parameter list as the last balanced group, not at the first `(`, which only a name with a `(`
 #            before its parameters reads differently; every import of the dump reads the same both ways (the
 #            coordinator's check of #1242: 1,017 import stubs, identical facts).)
+#            (Not raised, 2026-12-14, #1171, R2-17 steps 1-2: the mutation gate gains a helper phase after the body's
+#            mutants (survivor(), helper_spans()): mutants of the other functions of the body's file that it names or
+#            runs in place. It runs only when the body's mutants let `behaves` stand, and can only refuse: a
+#            surviving helper mutant, or one whose compile a limit stops; none counts toward MIN_REJECTED. And the
+#            small-body exception also needs no function body or macro in a project header the file includes
+#            (header_helpers()). Both only take a `behaves` away; the body's mutants, their order and every count
+#            the detail of a standing verdict gives are unchanged (the helper phase's counts are in --json only, and
+#            in the detail of the verdict it refuses). Every `behaves` row whose file has a helper the body names or
+#            runs was judged again under this change before it merged; the rows that fell were recorded.)
 # A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
 # data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
 # listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
@@ -1084,6 +1093,79 @@ def mutants(text: str, span: tuple[int, int], limit: int = 64) -> list[str]:
     return out
 
 
+_NOT_FUNCTIONS = _NOT_CALLS | {"else", "do", "try", "new", "delete", "throw", "operator"}
+
+
+def file_bodies(text: str) -> list[tuple[str, tuple[int, int]]]:
+    """(unqualified name, body span) of every function definition in `text` with a body of its own, outermost
+    only (a lambda or a local class's member inside a body is part of that body), in the file's order: a free
+    function, an out-of-line member, a member defined in its class, a constructor or destructor. Comments and
+    literals are blanked first. Textual, as body_span() is: a definition it does not see is not mutated (the
+    helper phase can only refuse, so a miss loses evidence and never grants a verdict)."""
+    clean = _SKIP.sub(lambda m: " " * len(m.group()), text)
+    out: list[tuple[str, tuple[int, int]]] = []
+    end = -1
+    for m in re.finditer(r"^[^;{}()=#\n]*?\b(?:\w+::)*(~?[A-Za-z_]\w*)\s*\(", clean, re.M):
+        if m.start() < end or m.group(1) in _NOT_FUNCTIONS:
+            continue
+        i = _close(clean, m.end() - 1)
+        if i < 0:
+            continue
+        j = clean.find("{", i)
+        if j < 0 or ";" in clean[i:j] or "}" in clean[i:j]:
+            continue
+        k = _close(clean, j)
+        if k < 0:
+            continue
+        out.append((m.group(1).lstrip("~"), (j + 1, k - 1)))
+        end = k
+    return out
+
+
+def helper_spans(text: str, span: tuple[int, int], run_in_place: set[str] = frozenset()) -> list[tuple[str, tuple[int, int]]]:
+    """The other function bodies of the file `text` that the body at `span` may run (R2-17 steps 1-2): those whose
+    name the body names (a word of its text), those it runs in place (`run_in_place`, unqualified names from the
+    object: helper_ranges()), and, transitively, those such a helper names. A body whose span holds or lies in
+    `span` is the function itself. In the file's order."""
+    bodies = [(n, s) for n, s in file_bodies(text) if not (s[0] <= span[0] and span[1] <= s[1])
+              and not (span[0] <= s[0] and s[1] <= span[1])]
+    clean = _SKIP.sub(lambda m: " " * len(m.group()), text)
+
+    def words(s: tuple[int, int]) -> set[str]:
+        return set(re.findall(r"[A-Za-z_]\w*", clean[s[0]:s[1]]))
+    want = words(span) | {member_name(n).lstrip("~") for n in run_in_place}
+    chosen: set[int] = set()
+    grew = True
+    while grew:
+        grew = False
+        for i, (n, s) in enumerate(bodies):
+            if i not in chosen and n in want:
+                chosen.add(i)
+                want |= words(s)
+                grew = True
+    return [bodies[i] for i in sorted(chosen)]
+
+
+def helper_mutants(text: str, spans: list[tuple[str, tuple[int, int]]], limit: int = 32) -> list[str]:
+    """Mutants of the helpers' bodies (mutants() of each), the helpers taking turns in the file's order, at most
+    `limit`, none alike."""
+    queues = [mutants(text, s) for _, s in spans]
+    out: list[str] = []
+    seen = {text}
+    while any(queues) and len(out) < limit:
+        for q in queues:
+            if q and len(out) < limit:
+                t = q.pop(0)
+                if t not in seen:
+                    seen.add(t)
+                    out.append(t)
+    return out
+
+
+HELPER_MUTANTS = 32   # helper mutant texts made, at most (helper_mutants())
+HELPER_TRIES = 8      # helper mutants built to other code and judged, at most (a survivor among them refuses)
+
+
 @dataclasses.dataclass
 class Gate:
     """What the mutation gate (survivor()) did with one function's mutants. Only `rejected` is evidence that the
@@ -1107,6 +1189,21 @@ class Gate:
     # why the function may run code of its own file (own_file_helpers(), fail-closed): a body whose file has any
     # gets no small-body exception (owner, 2026-12-09, R2-17)
     own_helpers: list[str] = dataclasses.field(default_factory=list)
+    # why it may run code of a project header it includes (header_helpers(); 2026-12-14, #1171): no small-body
+    # exception either. Apart from own_helpers so that summary(), and with it a standing verdict's row, is unchanged
+    header_helpers: list[str] = dataclasses.field(default_factory=list)
+    # The helper phase (2026-12-14, R2-17 steps 1-2; helper_mutants()): mutants of the other functions of the body's
+    # file that it names or runs in place, judged after the body's when those let the verdict stand. They can only
+    # refuse (a survivor, or a compile a limit stopped): none counts toward MIN_REJECTED, so the body's own
+    # requirement is unchanged and no verdict the gate refused before can stand now.
+    helpers: list[str] = dataclasses.field(default_factory=list)   # the helpers mutated, by name
+    helper_made: int = 0       # mutant texts made of them
+    helper_tried: int = 0      # of them, those that built to other code (the function's or a helper it runs) and judged
+    helper_same_code: int = 0  # built to the same code for the function and every helper it runs in place
+    helper_no_build: int = 0
+    helper_rejected: int = 0
+    helper_unjudged: int = 0
+    helper_equivalent: int = 0
 
     def summary(self) -> str:
         return (f"mutants {self.made} made, {self.tried} tried, {self.rejected} rejected, {self.unjudged} unjudged, "
@@ -1114,7 +1211,15 @@ class Gate:
                 + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else "")
                 + (f" (its own file has {'; '.join(self.own_helpers[:3])})" if self.own_helpers else "")
                 + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else "")
-                + (f" (stopped: {self.stopped})" if self.stopped else ""))
+                + (f" (stopped: {self.stopped})" if self.stopped else "")
+                + (f"; helper mutants of {', '.join(self.helpers[:3])}: {self.helper_made} made, {self.helper_tried} "
+                   f"tried, {self.helper_rejected} rejected" if self.helper_survivor else ""))
+
+    @property
+    def helper_survivor(self) -> bool:
+        """Whether the refusal came from the helper phase (the summary then gives its counts; a verdict that stands
+        keeps the summary it had before the phase existed, so its recorded row does not change)."""
+        return bool(self.survivor and self.survivor.startswith("helper "))
 
     def refusal(self) -> str | None:
         """Why the gate does not let a `behaves` stand (the verdict is `inconclusive` then), or None. It fails
@@ -1131,7 +1236,9 @@ class Gate:
         if self.rejected < MIN_REJECTED and not self.small_body():
             return f"only {self.rejected} mutants rejected (at least {MIN_REJECTED}): too few to show the test " \
                    "sees such changes" + (f"; no small-body exception, as its own file has {self.own_helpers[0]}"
-                                          if self.own_helpers else "")
+                                          if self.own_helpers else
+                                          f"; no small-body exception, as it includes {self.header_helpers[0]}"
+                                          if self.header_helpers else "")
         return None
 
     def small_body(self) -> bool:
@@ -1140,9 +1247,12 @@ class Gate:
         MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED), and whose file the tool can show
         holds no code it may run but its own (own_file_helpers(): no other function body, macro, include of a non-header,
         class with a member function, lambda or unrecognised file-scope form; owner, 2026-12-09, the second
-        review's R2-17: such code holds logic the gate does not mutate, so the full requirement stands)."""
+        review's R2-17: such code holds logic the gate does not mutate, so the full requirement stands), nor any
+        project header it includes (header_helpers(), 2026-12-14, #1171: the owner's "own file" read to cover the
+        code a header brings into it)."""
         return self.exhausted and self.tried < MIN_REJECTED and self.rejected == self.tried \
-            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers and not self.stopped
+            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor and not self.own_helpers \
+            and not self.header_helpers and not self.stopped
 
 
 _PP_LINE = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", re.M)   # a preprocessor line, with its continuations
@@ -1338,6 +1448,40 @@ def own_file_helpers(text: str, span: tuple[int, int]) -> list[str]:
     return out
 
 
+def header_helpers(text: str, at: Path) -> list[str]:
+    """Why the function in `text` (the file `at`) may run code of a project header it includes (2026-12-14, #1171:
+    the small-body exception's second half). Every header it reaches through quoted includes, directly or not
+    (include/<name>, or <name> beside the including file), is read: a function body (file_bodies()) or a `#define`
+    in one withholds the exception, as either would in the file itself (own_file_helpers() (a), (b) and (c)). A
+    quoted include that names no file found is reported too (fail-closed). System headers (<...>) are the library's
+    and are not read. Empty only when no such code is found."""
+    out: list[str] = []
+    seen: set[Path] = set()
+    todo = [(at, inc) for inc in re.findall(r'^[ \t]*#[ \t]*include[ \t]*"([^"\n]+)"', text, re.M)]
+    while todo and len(out) < 3:
+        here, inc = todo.pop(0)
+        h = next((p for p in (ROOT / "include" / inc, here.parent / inc) if p.is_file()), None)
+        if h is None:
+            out.append(f"an include of {inc}, which was not found")
+            continue
+        h = h.resolve()
+        if h in seen:
+            continue
+        seen.add(h)
+        body = h.read_text(encoding="utf-8", errors="replace")
+        root = ROOT.resolve()
+        name = h.relative_to(root).as_posix() if h.is_relative_to(root) else h.name
+        clean = _SKIP.sub(lambda m: " " * len(m.group()), body)
+        bodies = file_bodies(body)
+        if bodies:
+            out.append(f"{bodies[0][0]}, defined in {name} (line {body.count(chr(10), 0, bodies[0][1][0]) + 1})")
+        elif (d := re.search(r"^[ \t]*#[ \t]*define[ \t]+(\w+)\b(?![ \t]*$)", clean, re.M)):   # (an empty one,
+            # an include guard, holds no code)
+            out.append(f"the macro {d.group(1)}, defined in {name}")
+        todo += [(h, i) for i in re.findall(r'^[ \t]*#[ \t]*include[ \t]*"([^"\n]+)"', body, re.M)]
+    return out
+
+
 def alias_target(text: str, a: int) -> str | None:
     """The unqualified name of the function fn_<a> is an alias of (`void fn_<a>() __attribute__((alias("<mangled
     name>")))`, as a source names a library template's instance it instantiates), or None. Only the mangled
@@ -1503,7 +1647,7 @@ def gate_judging(oracle):
 
 
 def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, text: str,
-             budget: float = 60.0, own: str | None = None) -> Gate:
+             budget: float = 60.0, own: str | None = None, obj: Path | None = None) -> Gate:
     """The mutation gate for a function that behaves (the module's docstring; 2026-12-02, fail closed). Mutants
     of its body (mutants(), in their fixed order) are built one by one; one that does not build, or builds to the
     function's own code `own` (code_identity(): code and relocations; its bytes alone when `own` is None), is no evidence and
@@ -1513,7 +1657,15 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
     pass is the survivor and ends the gate; an `inconclusive` is unjudged and counts for nothing; a mutant whose
     compile a limit stops (MutantStopped) ends the gate, which then refuses (Gate.stopped). Gate.refusal()
     says whether a `behaves` stands. An input that tells a mutant apart joins EXTRA[a]: the function and every
-    later mutant are judged on it too, so the caller judges the function again when EXTRA[a] grew."""
+    later mutant are judged on it too, so the caller judges the function again when EXTRA[a] grew.
+
+    Then, when the body's mutants let the verdict stand (2026-12-14, R2-17 steps 1-2), the helper phase: mutants of
+    the other functions of the body's file that it names or runs in place (helper_spans(), helper_mutants()), the
+    same way, except that a mutant is no evidence only when it builds to the same code for the function AND for
+    every helper of its object it runs in place (in_place_identity(); `obj`, the function's own object, gives the
+    helpers it runs), and that the phase stops at HELPER_TRIES judged. A surviving helper mutant, or one whose
+    compile a limit stops, refuses; a rejected one counts apart (helper_rejected), never toward MIN_REJECTED, so
+    the phase can only take a `behaves` away."""
     import asmdiff
     gate = Gate()
     at, base, span = mutated_body(text, src, a, ctx.name_of(a))
@@ -1521,36 +1673,47 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
         return gate
     gate.where = where_label(at)
     gate.own_helpers = own_file_helpers(base, span)
-    texts = mutants(base, span)
-    gate.made = len(texts)
+    gate.header_helpers = header_helpers(base, at)
     (WORK / "mutants").mkdir(parents=True, exist_ok=True)
 
-    def built_ones(start: int):
-        """Mutants start.. built until MUTANT_BATCH of them are other code; their instruction words are then
-        given P-code (ensure_pcode()) before any is judged."""
-        out, n = [], start
-        while n < len(texts) and len(out) < MUTANT_BATCH:
-            mobj = WORK / "mutants" / f"{a:x}_{n}.o"
-            try:
-                built = compile_mutant(src, at, texts[n], mobj, n, a)
-            except MutantStopped as e:   # not a mutant that does not build: the gate stops and refuses
-                gate.stopped = f"mutant {n}: {e.args[0]}"
-                return [], n
-            mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol] if built else []
-            if not mine:
-                gate.no_build += 1
-            elif (code_identity(mine[0].code, mine[0].relocs) == own) if own else mine[0].code == code:
-                gate.same_code += 1
-            else:
-                out.append((n, texts[n], mobj, built, mine))
-            n += 1
-        ensure_pcode(ctx, oracle, a, [mobj for _, _, mobj, _, _ in out])
-        return out, n
-    queue, nxt = [], 0
-    with gate_judging(oracle):
-        while True:
-            if gate.survivor or gate.stopped or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
-                break
+    def phase(texts: list[str], first: int, same, helper: bool) -> tuple[int, list]:
+        """Judge mutants texts[...] (numbered from `first` in their file names) as the gate does; `same(mine,
+        mobj)` says a built mutant is the function's own code. Returns (the next text not built, the queue left)."""
+        pre = "helper_" if helper else ""
+
+        def bump(field: str, by: int = 1) -> None:
+            setattr(gate, pre + field, getattr(gate, pre + field) + by)
+
+        def built_ones(start: int):
+            """Mutants start.. built until MUTANT_BATCH of them are other code; their instruction words are then
+            given P-code (ensure_pcode()) before any is judged."""
+            out, n = [], start
+            while n < len(texts) and len(out) < MUTANT_BATCH:
+                mobj = WORK / "mutants" / f"{a:x}_{first + n}.o"
+                try:
+                    built = compile_mutant(src, at, texts[n], mobj, first + n, a)
+                except MutantStopped as e:   # not a mutant that does not build: the gate stops and refuses
+                    gate.stopped = f"{'helper ' if helper else ''}mutant {n}: {e.args[0]}"
+                    return [], n
+                mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol] if built else []
+                if not mine:
+                    bump("no_build")
+                elif same(mine, mobj):
+                    bump("same_code")
+                else:
+                    out.append((n, texts[n], mobj, built, mine))
+                n += 1
+            ensure_pcode(ctx, oracle, a, [mobj for _, _, mobj, _, _ in out])
+            return out, n
+
+        def done() -> bool:
+            if gate.survivor or gate.stopped:
+                return True
+            if helper:
+                return gate.helper_tried >= HELPER_TRIES
+            return gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES
+        queue, nxt = [], 0
+        while not done():
             if not queue:
                 if nxt >= len(texts):
                     break
@@ -1558,19 +1721,19 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
                 if not queue:
                     continue
             n, mtext, mobj, built, mine = queue.pop(0)
-            gate.tried += 1
+            bump("tried")
             msrc, extra = built
             SOURCES[mobj] = SOURCES.get(src, str(src))
             whole = with_headers(text)
             v, why = judge(ctx, oracle, mobj, a, whole.replace(base, mtext, 1) if at != src else with_headers(mtext),
                            budget)
             if v == "fail":
-                gate.rejected += 1
+                bump("rejected")
                 continue
             if v != "pass":
-                gate.unjudged += 1
+                bump("unjudged")
                 why = re.sub(r"\d+", "N", re.sub(r"(?:[A-Za-z]:)?[\\/][^\s;|]*[\\/][^\s;|]*", "<path>", why or v))
-                if why not in gate.why_unjudged and len(gate.why_unjudged) < 3:
+                if not helper and why not in gate.why_unjudged and len(gate.why_unjudged) < 3:
                     gate.why_unjudged.append(why)
                 continue
             diff = next((f"{y.strip()}" for x, y in zip(base.splitlines(), mtext.splitlines()) if x != y), "")
@@ -1579,18 +1742,73 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
             found = kill(ctx, oracle, a, mobj, ret, runs, values, KILL_BUDGET) if KILL else None
             if found is not None:
                 EXTRA.setdefault(a, []).append(found)
-                gate.rejected += 1
-                gate.told_apart += 1
+                bump("rejected")
+                if helper:   # (counted apart, so that a standing verdict's detail counts the body's inputs only)
+                    HELPER_FOUND[a] = HELPER_FOUND.get(a, 0) + 1
+                else:
+                    gate.told_apart += 1
                 continue
             how = same_program(src, msrc, symbol, extra) if TCE else None
             if how:
                 # the compiler makes one program of both texts: the mutant is the function, not a breakage of it
-                EQUIVALENT.setdefault(a, []).append(f"mutant {n} ({short(diff, 40)}): {how}")
-                gate.equivalent += 1
+                if not helper:   # (a helper's is counted in the gate only: the detail names the body's)
+                    EQUIVALENT.setdefault(a, []).append(f"mutant {n} ({short(diff, 40)}): {how}")
+                bump("equivalent")
                 continue
-            gate.survivor = f"mutant {n} passes too ({short(diff, 60)}), also after a targeted search"
-    gate.exhausted = nxt >= len(texts) and not queue and not gate.stopped
+            gate.survivor = f"{'helper ' if helper else ''}mutant {n} passes too ({short(diff, 60)}), also after a " \
+                            "targeted search"
+        return nxt, queue
+
+    texts = mutants(base, span)
+    gate.made = len(texts)
+
+    def body_same(mine, mobj) -> bool:
+        return (code_identity(mine[0].code, mine[0].relocs) == own) if own else mine[0].code == code
+    with gate_judging(oracle):
+        nxt, queue = phase(texts, 0, body_same, helper=False)
+        gate.exhausted = nxt >= len(texts) and not queue and not gate.stopped
+        if gate.refusal() is None:
+            places = in_place_names(ctx, obj, a) if obj is not None else set()
+            spans = helper_spans(base, span, places)
+            gate.helpers = [n for n, _ in spans]
+            htexts = helper_mutants(base, spans, HELPER_MUTANTS)
+            gate.helper_made = len(htexts)
+            if htexts:
+                ours = in_place_identity(ctx, obj, a) if obj is not None else ()
+
+                def helper_same(mine, mobj) -> bool:
+                    return body_same(mine, mobj) and (obj is None or in_place_identity(ctx, mobj, a) == ours)
+                phase(htexts, len(texts), helper_same, helper=True)
     return gate
+
+
+def in_place_names(ctx: Context, obj: Path, a: int) -> set[str]:
+    """The (demangled) names of the object's own functions that the function at `a` runs in place (helper_ranges()),
+    or an empty set when the object cannot be laid out."""
+    try:
+        lo, _ = load(ctx, obj, a)
+    except Exception:   # (laid out for judging already; a failure here only leaves the phase fewer helpers to find)
+        return set()
+    if a not in lo.functions:
+        return set()
+    return set(helper_ranges(lo, *lo.functions[a]))
+
+
+def in_place_identity(ctx: Context, obj: Path, a: int) -> tuple:
+    """What the function at `a` runs in place, as code: ((demangled name, code_identity()), ...) of every helper of
+    `obj` it runs (helper_ranges()), sorted. A helper mutant whose function code is the function's own is no
+    evidence only when this is the function object's too: a helper that the function calls and runs in place may
+    change while the function's own bytes do not. An object that cannot be laid out gives a value no other does
+    (never the same)."""
+    import asmdiff
+    try:
+        names = in_place_names(ctx, obj, a)
+        demangled = object_names(ctx, obj, a)[0]
+        funcs = asmdiff.read_object(obj)
+    except Exception:
+        return (("unreadable", str(obj)),)
+    return tuple(sorted((demangled.get(f.symbol, f.symbol), code_identity(f.code, f.relocs)) for f in funcs
+                        if demangled.get(f.symbol, f.symbol) in names))
 
 
 # --- mutants the compiler shows to be the function itself (2026-11-19) --------------------------------
@@ -1719,6 +1937,7 @@ KILL_FOCUS_WORDS = 16    # of the words where the two runs part, the first
 KILL_EXTRA = (3, 4, 5, 7, 8, 15, 16, 31, 32, 63, 64, 0xFF, 0x100, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF,
               0xFFFFFFFFFFFFFFFF)
 EXTRA: dict[int, list] = {}   # address -> [(seed, overrides)]: inputs that told one of its mutants apart
+HELPER_FOUND: dict[int, int] = {}   # address -> how many of EXTRA's inputs told a helper mutant apart (survivor())
 LAST: dict[int, tuple] = {}   # address -> (the original's runs, the result kind) of its last judge()
 
 
@@ -1954,10 +2173,16 @@ def ledger_for(path: Path = TABLE) -> Path:
 SOURCE_BLOBS: dict[str, str] = {}   # source (relative) -> its git blob id when it was read for judging (run_stamp())
 
 
-def run_stamp(rel: str) -> dict:
-    """The run record's stamp of a verdict reached now, in this process, on the source `rel` (verdict_runs.stamp())."""
+OBJECTS: dict[str, str] = {}   # source (relative) -> the SHA-256 of the object it compiled to for judging
+RECORDS_COMPILE = True   # (this version's stamps carry `compile`: tools/dread/verdict_runs.py's COMPILE_LINE, #1256)
+
+
+def run_stamp(rel: str, digest: str = "") -> dict:
+    """The run record's stamp of a verdict reached now, in this process, on the source `rel` (verdict_runs.stamp()),
+    with the compile: the object `rel` compiled to and the function's `digest` in it (#1256)."""
     from dread import verdict_runs
-    return verdict_runs.stamp(rel, SOURCE_BLOBS.get(rel, ""))
+    compiled = verdict_runs.compile_id(OBJECTS[rel], digest) if rel in OBJECTS and digest else ""
+    return verdict_runs.stamp(rel, SOURCE_BLOBS.get(rel, ""), compile=compiled)
 
 
 def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
@@ -5562,6 +5787,7 @@ def main() -> int:
             continue
         text = with_headers(src.read_text(encoding="utf-8", errors="replace"))
         SOURCE_BLOBS[rel] = verdict_runs.git_blob(src.read_bytes(), rel)   # (the source judged: run_stamp())
+        OBJECTS[rel] = hashlib.sha256(obj.read_bytes()).hexdigest()   # (the compile judged: run_stamp(), #1256)
         ll = ir_text(src)
         for res in mine:
             kind = asmdiff.classify(ctx.orig.function(res.address), codes[res.symbol]).split(" ")[0]
@@ -5599,7 +5825,7 @@ def main() -> int:
             if by_symbol[res.symbol].statics:
                 got = static_verdict(ctx, obj, res.address, by_symbol[res.symbol])
                 if got is not None:
-                    out.append({**row, "verdict": got[0], "detail": got[1], "run": run_stamp(rel)})
+                    out.append({**row, "verdict": got[0], "detail": got[1], "run": run_stamp(rel, row["digest"])})
                     continue
             proof = None
             if kind == "registers":   # the walk first, then the symbolic proof (the module's docstring)
@@ -5686,7 +5912,7 @@ def main() -> int:
                 before = len(EXTRA.get(a, ()))
                 gate = survivor(ctx, oracle, row["_src"], a, row["_symbol"], row["_code"],
                                 row["_src"].read_text(encoding="utf-8", errors="replace"), args.budget,
-                                row["_identity"])
+                                row["_identity"], obj)
                 row["mutants"] = dataclasses.asdict(gate)
                 weak = gate.refusal()
                 if not weak and len(EXTRA.get(a, ())) > before:
@@ -5699,7 +5925,7 @@ def main() -> int:
                 if v == "behaves" and weak:
                     v, d = "inconclusive", f"behaves, but {weak}; {gate.summary()}"
                 elif v == "behaves":  # how close it is says which functional functions a later pass should take first
-                    told, same = len(EXTRA.get(a, ())), len(EQUIVALENT.get(a, ()))
+                    told, same = len(EXTRA.get(a, ())) - HELPER_FOUND.get(a, 0), len(EQUIVALENT.get(a, ()))
                     d = f"{gate.rejected} of {gate.tried} mutants rejected" \
                         + (" (a small body: every mutant that builds to other code rejected)"
                            if gate.rejected < MIN_REJECTED else "") + f"; similarity {row['similarity']}%; " \
@@ -5724,7 +5950,7 @@ def main() -> int:
             if meter is not None:
                 meter.at(None)
                 row.update(meter.of(a))
-            out.append({**row, "verdict": v, "detail": d, "run": run_stamp(row["file"])})
+            out.append({**row, "verdict": v, "detail": d, "run": run_stamp(row["file"], row["digest"])})
             append_verdict(progress, out[-1])
             if worker is None:   # (its wall clock, as the supervisor prints a worker's: equiv_audit.py's --times)
                 print(f"  {a:#x}: judged in {time.time() - began:.0f} s", flush=True)
@@ -5782,7 +6008,7 @@ def release(oracle, a: int) -> None:
     oracle.orig_runs.pop(a, None)
     oracle.retry_runs.clear()
     oracle.dicts.pop(a, None)
-    for table in (LAST, EXTRA, EQUIVALENT, ALIAS_STATS, OPERAND_INPUTS):
+    for table in (LAST, EXTRA, EQUIVALENT, ALIAS_STATS, OPERAND_INPUTS, HELPER_FOUND):
         table.pop(a, None)
 
 
@@ -5799,6 +6025,23 @@ def record(out: list[dict], path: Path = TABLE, drop: dict[int, dict] | None = N
         return _record(out, path, drop)
 
 
+def stamp_mismatch(o: dict) -> str | None:
+    """Why an entry's run stamp does not belong to the entry (#1171, forged entries; beyond #1256), or None: a stamp
+    whose source is another file than the entry's, or whose compile names another digest than the entry's. Such an
+    entry was edited after its run (a --json file changed by hand, or a stamp copied from another verdict), so
+    nothing is written for it. A stamp with no compile (an older tool) is checked on its source alone; an entry with
+    no stamp is left to the record's `unstamped` mode."""
+    run = o.get("run")
+    if not isinstance(run, dict):
+        return None
+    if run.get("source") and run["source"] != o.get("file"):
+        return f"its run stamp names the source {run['source']}, not {o.get('file')}: the entry was edited after its run"
+    m = re.match(r"^o\d+:[0-9a-f]{32}@(\S+)$", str(run.get("compile") or ""))
+    if run.get("compile") and (not m or m.group(1) != o.get("digest")):
+        return "its run stamp's compile is not of the entry's digest: the entry was edited after its run"
+    return None
+
+
 def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     table = read_table(path)
     n = 0
@@ -5812,7 +6055,7 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     refused = 0
     for o in out:
         if o["file"].startswith("src/") and o["address"] and o["verdict"] in RECORDED and not o.get("limit"):
-            why = evidence_ok(o)
+            why = evidence_ok(o) or stamp_mismatch(o)
             if why is not None:   # (fails closed: nothing is written for it; see evidence_ok())
                 print(f"not recorded: {o['address']} ({o['verdict']}): {why}")
                 refused += 1

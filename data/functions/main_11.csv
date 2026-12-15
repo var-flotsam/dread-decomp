@@ -1041,7 +1041,7 @@ address,size,name,name_source,subsystem,status
 0x710113b7d0,252,CGrabComponent_RemoveFromGrabComponentList,inferred,game/components?,O
 0x710113b8cc,1680,fn_710113b8cc,unknown,game/components?,U
 0x710113bf5c,260,fn_710113bf5c,unknown,game/components?,O
-0x710113c060,676,fn_710113c060,unknown,game/components?,M
+0x710113c060,676,fn_710113c060,unknown,game/components?,U
 0x710113c304,1880,fn_710113c304,unknown,game/components?,U
 0x710113ca5c,280,fn_710113ca5c,unknown,game/components?,O
 0x710113cb74,968,fn_710113cb74,unknown,game/components?,M
@@ -2174,7 +2174,7 @@ address,size,name,name_source,subsystem,status
 0x7101197008,648,fn_7101197008,unknown,script/bindings?,U
 0x7101197290,1148,fn_7101197290,unknown,unknown,O
 0x710119770c,256,fn_710119770c,unknown,unknown,O
-0x710119780c,724,fn_710119780c,unknown,unknown,M
+0x710119780c,724,fn_710119780c,unknown,unknown,U
 0x7101197ae0,476,fn_7101197ae0,unknown,unknown,O
 0x7101197cbc,96,fn_7101197cbc,unknown,unknown,O
 0x7101197d1c,16,fn_7101197d1c,unknown,unknown,O
@@ -3506,7 +3506,7 @@ address,size,name,name_source,subsystem,status
 0x71011df8b8,1492,fn_71011df8b8,unknown,unknown,O
 0x71011dfe8c,36,fn_71011dfe8c,unknown,unknown,O
 0x71011dfeb0,5460,CHUD_BindLayoutChildren,inferred,gui?,O
-0x71011e1404,340,fn_71011e1404,unknown,gui?,M
+0x71011e1404,340,fn_71011e1404,unknown,gui?,U
 0x71011e1558,2296,fn_71011e1558,unknown,unknown,U
 0x71011e1e50,268,fn_71011e1e50,unknown,script/bindings?,M
 0x71011e1f5c,564,fn_71011e1f5c,unknown,unknown,O

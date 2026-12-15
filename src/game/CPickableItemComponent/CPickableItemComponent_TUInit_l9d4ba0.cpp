@@ -44,7 +44,6 @@ struct UnkPickLists_l9d4ba0 {
 
 extern UnkPickableItemTU g_unk_717273ffa0 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_717273fe00;
-extern UnkProperty g_unk_717273fe30;
 extern char g_unk_717273fe58;
 extern char g_unk_7101a89520[];  // the properties' vtable
 void fn_71009d3f7c(UnkProperty* p);

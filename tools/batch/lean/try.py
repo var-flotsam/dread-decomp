@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """try.py <file.cpp> [--full]: tools/trymatch.py with short output, for agents.
 
-Prints each function's summary line (MATCH / similarity / differing insns), its RELOC and TAG lines, and only
-the differing instructions with one line of context, at most 30 diff lines per function (--full: all).
+Prints each function's summary line (MATCH / similarity / differing insns), its RELOC, TAG, STATIC and
+UNCHECKED lines, and only the differing instructions with one line of context, at most 30 diff lines per function (--full: all).
 A build failure prints the first 20 error lines. Objects go under build/lean/obj/<file stem>/ so
 parallel agents never share one. Exit status as trymatch: 0 all match, 1 differs, 2 build failure.
 The text is a worker's, so trymatch compiles it with --model-output: the shorter time limit for a model's text
@@ -12,9 +12,10 @@ line and the run is a build failure.
 The attempt cap. While a function's job is running (coord.py wave gave it a budget), each run that builds
 and is graded is one attempt. try.py counts them in build/lean/attempts/<addr>.json and ends every run
 with an ATTEMPT line: how many are graded, the best score, how many are left. When the budget is spent it
-does not build any more (BUDGET SPENT, exit status 3). A MATCH with a RELOC or TAG line under it (a wrong
-relocation target or static initial value, or an address a tag shares with another function: what check.py
-refuses; trymatch.py, issue #1172) is graded as no match. What does not count: a build failure (as many as the
+does not build any more (BUDGET SPENT, exit status 3). A MATCH with a RELOC, TAG, STATIC or UNCHECKED line
+under it (a wrong relocation target, instance call, destructor or static initial value, an address a tag
+shares with another function, a static the tree names at two addresses, or unchecked references above the
+function's ceiling: what check.py refuses; trymatch.py, issues #1172 and #1255) is graded as no match. What does not count: a build failure (as many as the
 budget are free, then each one counts), CONFIRM runs after a match (declfile.py's fixes are graded again),
 and a run that crashed before grading (a traceback and no summary line for the function; the tool failed, not
 the text): it prints RUN CRASHED, charges nothing and caches nothing, so rerun it.
@@ -213,7 +214,8 @@ def grade_of(lines, addr, returncode):
                 score = 100.0 if match else float(m.group(1).rstrip("%"))
         elif own and l.startswith("  KIND"):
             kind = l.split(None, 1)[1].strip()
-        elif own and l.startswith(("  RELOC", "  TAG ")):   # not "  TAG-KNOWN", which check.py lets pass
+        # not "  TAG-KNOWN" or "  STATIC-NEW", which check.py lets pass
+        elif own and l.startswith(("  RELOC", "  TAG ", "  STATIC ", "  UNCHECKED ")):
             match = False
     return score, kind, match and returncode == 0
 
@@ -365,7 +367,7 @@ def shown(lines, returncode, full=False):
 
     for l in lines:
         if l.startswith("  ") and not any(t in l for t in ("RELOC", "KIND", "ALIAS", "SHAPE")) \
-                and not l.startswith("  TAG"):
+                and not l.startswith(("  TAG", "  STATIC", "  UNCHECKED")):
             block.append(l)
         else:
             flush()

@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/UnkResType.h"
 #include "reflected/CCharClassPlayVibrationEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -18,7 +19,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassPlayVibrationEvent
-extern CStrId* g_unk_7101d676d8[];
+extern const UnkResType g_unk_7101d676d8;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassPlayVibrationEvent::refl_AddAttributes(CClass* cls) {
@@ -26,7 +27,7 @@ void CCharClassPlayVibrationEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Vibration", true));
 }
 void CCharClassPlayVibrationEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sPath", offsetof(CCharClassPlayVibrationEvent, sPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_7101d676d8[6])));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sPath", offsetof(CCharClassPlayVibrationEvent, sPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(g_unk_7101d676d8.extensions[0])));
     DREAD_REFLECTED_FIELD(CStrId, "sNode", offsetof(CCharClassPlayVibrationEvent, sNode), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD_OF("base::input::ERumbleType", "eType", offsetof(CCharClassPlayVibrationEvent, eType), (DefaultValue, base::input::ERumbleType::Invalid));
     DREAD_REFLECTED_FIELD(f32, "fAttMaxRange", offsetof(CCharClassPlayVibrationEvent, fAttMaxRange), (DefaultValue, 2000.0f));

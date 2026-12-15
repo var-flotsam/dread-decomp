@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU36.h"
+#include "game/UnkTU58.h"
 #include "game/nn/time.h"
 #include "types.h"
 
@@ -33,7 +34,6 @@ static inline T* Singleton(T*& instance) {
     return instance;
 }
 
-void* SleepFor_b0183(u64 value) asm("_Z13fn_71000810b0j");
 void* operator new(unsigned long);
 void operator delete(void*);
 void* fn_710002cc8c(UnkUnit36Static* self);
@@ -264,7 +264,7 @@ void fn_710002bc50() {
         fn_710002d3e0(reinterpret_cast<UnkUnit36Object*>(worker), UnkUnit36RequestEvent(g_unk_7101d4f508));
         UnkUnit36Poly* poly = reinterpret_cast<UnkUnit36Poly*>(worker);
         while (poly->vf_0x0())
-            SleepFor_b0183(10);
+            fn_71000810b0(10);
     }
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (nn::os::TryWaitEvent(UnkUnit36RequestEvent(request))) {

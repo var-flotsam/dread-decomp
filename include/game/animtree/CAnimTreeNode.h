@@ -6,4 +6,5 @@
 #include "types.h"
 
 struct UnkLayerNode;
-void fn_71002dfaf0(UnkLayerNode* node, bool a, f32 dt, bool b);
+// Sets the weight of the child at `index` and, when `refresh` is set, recomputes its global weight.
+void fn_71002dfaf0(UnkLayerNode* node, u32 index, f32 weight, bool refresh);

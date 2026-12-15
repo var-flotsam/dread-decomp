@@ -15,9 +15,8 @@
 #include "game/UnkTU56.h"
 #include "game/UnkTU58.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/UnkTU99.h"
 #include "types.h"
-
-extern base::UnkSubAllocator g_unk_7108b69000;
 
 // A node of a chained hash map keyed by an 8-byte id: in the list of all nodes and in its bucket.
 template <class V>

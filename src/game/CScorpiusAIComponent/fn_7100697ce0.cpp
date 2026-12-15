@@ -33,7 +33,7 @@ inline UnkVec3_l697ce0 operator-(const UnkVec3_l697ce0& a, const UnkVec3_l697ce0
 inline f32 Dot(const UnkVec3_l697ce0& a, const UnkVec3_l697ce0& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 // The translation column of an actor's transform.
-inline UnkVec3_l697ce0 Position(const UnkActor* actor) {
+static inline UnkVec3_l697ce0 Position(const UnkActor* actor) {
     return UnkVec3_l697ce0(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 

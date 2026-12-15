@@ -17,7 +17,7 @@ struct UnkAbility;
 struct UnkGhostAura_A2_b70;
 struct UnkSelf;
 struct UnkSelf_710030c0c0;
-u64 fn_7100308c74();
+const base::global::CStrId& fn_7100308c74();  // The ability's id.
 u32 fn_7100309568(UnkAbility* ability);
 void fn_7100309fd8(UnkGhostAura_A2_b70* self, u32 a, u32 b);
 bool fn_710030b8b4(UnkSelf_710030c0c0* self, void* a2, void* zero);

@@ -8,8 +8,10 @@
 #include "base/reflection/CClass.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/UnkNoArg.h"
+#include "game/UnkPackRef_b0163.h"
 #include "types.h"
 
+struct UnkPackManager_b0163;
 struct UnkOwner_b0188;
 struct UnkObj_710119770c;
 struct UnkGameManagerNamedDef;
@@ -36,3 +38,4 @@ void fn_710119780c(UnkObj_710119770c* self, const base::global::CStrId& id);
 void fn_710119a110(void* root, const base::UnkStrIdMemberOf<g_file_path_pool>* id);
 void fn_7101196bf4(UnkOwner_b0188* self, bool release);
 void fn_7101198e88(UnkNoArg, bool a, bool b, bool c, bool d);
+UnkPackRef_b0163 fn_7101199f08(UnkPackManager_b0163* self, const base::global::CFilePathStrId& path);

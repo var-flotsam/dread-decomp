@@ -125,7 +125,7 @@ struct UnkHecathonAI_l5ab53c {
 };
 
 template <const CClass* (*GetClass)()>
-static inline UnkHecathonAbility_l5ab53c* FindAbility(UnkAbilitySet* abilities, u64 id) {
+static inline UnkHecathonAbility_l5ab53c* FindAbility(UnkAbilitySet* abilities, const base::global::CStrId& id) {
     auto* ability = reinterpret_cast<UnkHecathonAbility_l5ab53c*>(fn_71003012f8(abilities, id));
     if (!ability)
         return nullptr;

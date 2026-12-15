@@ -46,7 +46,7 @@ void fn_7100ab6bb8(UnkLockOnMovement_ovb0121* self) {
         return;
     static CStrId s_name("MultiLockon", true);
     auto* ability = reinterpret_cast<ReflectedObject*>(
-        fn_71003012f8(static_cast<UnkAbilitySet*>(abilities), reinterpret_cast<u64>(&s_name)));
+        fn_71003012f8(static_cast<UnkAbilitySet*>(abilities), s_name));
     if (!ability)
         return;
     if (!fn_710009d50c(ability->refl_GetDynamicClass(), fn_7100316638()))

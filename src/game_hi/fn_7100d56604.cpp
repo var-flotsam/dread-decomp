@@ -1,5 +1,6 @@
 // Dispatches a query against a collision shape by the shape's type, forwarding to the
 // type-specific query; one type is handled inline with the query box moved into the shape's space.
+#include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "types.h"
@@ -25,15 +26,6 @@ template <class T, u32 Type>
 static inline T* ShapeCast(UnkShape_7100d56604* s) {
     return s->GetType() == Type ? reinterpret_cast<T*>(s) : nullptr;
 }
-
-struct UnkLocalQuery {
-    virtual void vf_0x0();  // vtable at 0x7101aa8870
-    Vec3_d56604 offset;
-    u16 field_0x14;
-    void* field_0x18;
-    void* field_0x20;
-    UnkLocalQuery(const Vec3_d56604& o, void* p, void* a) : offset(o), field_0x14(0), field_0x18(p), field_0x20(a) {}
-};
 
 struct UnkWorld;
 UnkFlags_d56604 fn_7100d56cec(UnkWorld* self, const UnkQueryBox* box, UnkShape1* shape, const UnkMtx34* xf, void* arg);
@@ -66,7 +58,11 @@ UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7
         local.minY -= t.y;
         local.maxX -= t.x;
         local.maxY -= t.y;
-        UnkLocalQuery q(t, s->field_0xa8, arg);
+        base::math::CVector3D offset;
+        offset.x = t.x;
+        offset.y = t.y;
+        offset.z = t.z;
+        UnkLocalQuery q(offset, s->field_0xa8, arg);
         result = fn_7100d65b70(s, &local, &q);
         return UnkFlags_d56604(result);
     }

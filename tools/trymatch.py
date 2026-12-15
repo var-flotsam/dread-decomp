@@ -27,10 +27,17 @@ did not compile every source (`complete` false). The file is shared by every wor
 ends with where the index came from and how old it is. A share check.py records as known prints
 `TAG-KNOWN` and does not count.
 
-NOT checked here, so a MATCH is not "check.py will say O" (issue #1255 tracks closing these): calls to
-template instances and destructors that are wrong (check.py, the exit-registration and instance-call
-checks); the tree-wide agreement of function-local statics and guards (inline_statics.verify and
-verify_owned); and the UNCHECKED ceiling. check.py's run stays the judge of a source before it is committed.
+check.py's tree-wide checks of matching functions, by its own code for one object (check.object_checks,
+issue #1255), with the same index standing for the rest of the tree: a call to a template instance or a
+destructor registered at exit whose matched definition is at another address than the original's target
+(a `RELOC` line of kind `instance` or `destructor`); a guard or function-local static that the functions
+naming it disagree on (`STATIC  <name>  <reason>: <why>`, inline_statics.verify and verify_owned); and a
+function's unchecked references above its row of data/reloc_ceiling.csv (`UNCHECKED ...`, the line check.py
+prints), counted after the verified statics, instance calls, destructors and registered statics are taken
+out. Each counts as not matching. A static's address data/inline_statics.csv does not record yet is judged
+as `check.py --update` judges it and printed as `STATIC-NEW` (not a failure: the pull request commits the
+row). An index written before these rows existed prints a `CHECKS` line: only this object was compared.
+check.py's run stays the judge of a source before it is committed.
 
 A function that differs gets a `KIND` line saying what to fix first (asmdiff.classify): calls, control
 flow, operations, or registers only. Work on them in that order; only a registers-only difference is
@@ -117,8 +124,11 @@ def main() -> int:
     index = check.read_tag_index(args.version)
     tags, known_tags = check.object_tag_findings(src, entries, index, check.sample_dirs())
     origin = check.tag_index_origin(index) if index is not None else None
-    mismatched = tagged = 0
-    for res, e in zip(results, entries):
+    # check.py's tree-wide checks of matching functions, run on this object with the index's rows of the rest
+    # (issue #1255): instance calls, destructors, the statics' agreement and the UNCHECKED ceiling.
+    tree = None if args.no_reloc else check.object_checks(src, entries, index, check.sample_dirs(), original.region)
+    mismatched = tagged = refused = 0
+    for i, (res, e) in enumerate(zip(results, entries)):
         status = "MATCH" if res.matching else f"{res.score:5.1%}"
         print(f"{status:>6}  {res.address:#x}  {names.get(res.symbol, res.symbol)}  "
               f"orig {res.orig_size} B, ours {res.our_size} B, {len(res.diff_insns)} differing insns")
@@ -127,11 +137,12 @@ def main() -> int:
             print(f"  SHAPE  {asmdiff.structure(original.function(res.address), codes[res.symbol])}")
         if args.verbose and not res.matching:
             asmdiff.print_side_by_side(res, original, codes[res.symbol])
-        if res.matching and e["mismatches"]:
+        wrong = [asmdiff.RelocMismatch(**m) for m in e["mismatches"]] + (tree.wrong.get(i, []) if tree else [])
+        if res.matching and wrong:
             mismatched += 1
-            for m in e["mismatches"]:
-                sym = check.strip_params(full_names.get(m["symbol"], m["symbol"]))
-                print(f"  RELOC  {asmdiff.format_mismatch(asmdiff.RelocMismatch(**m), sym)}")
+            for m in wrong:
+                sym = check.strip_params(full_names.get(m.symbol, m.symbol))
+                print(f"  RELOC  {asmdiff.format_mismatch(m, sym)}")
         mine = sorted({e["address"]} | {address for _name, address in e["tag_refs"]})
         for address in (a for a in mine if a in known_tags):
             print(f"  TAG-KNOWN  {address:#x}  {known_tags[address]}")
@@ -139,8 +150,19 @@ def main() -> int:
         for address in shared:
             print(f"  TAG    {address:#x}  " + "  ".join(f"{name} ({where})" for name, where in tags[address])
                   + (f"  [{origin}]" if origin else ""))
-        if shared and res.matching and not e["mismatches"]:
+        if shared and res.matching and not wrong:
             tagged += 1
+        if tree is not None:
+            failing = [f"STATIC  {line}" for line in tree.statics.get(i, [])] + tree.unchecked.get(i, [])
+            for line in failing:
+                print(f"  {line}" + (f"  [{origin}]" if origin and line.startswith("STATIC") else ""))
+            for line in tree.new.get(i, []):
+                print(f"  STATIC-NEW  {line}: data/inline_statics.csv records it at check.py --update")
+            if failing and res.matching and not wrong and not shared:
+                refused += 1
+    if tree is not None and not tree.compared:
+        print("CHECKS  instance calls, destructors, statics and the UNCHECKED ceiling compared within this object only: "
+              f"no tree rows in {check.TAG_INDEX} (run check.py --version {args.version})")
     if index is None:
         print(f"TAGS  compared within this object only: no {check.TAG_INDEX} from a check.py run of {args.version}")
     elif not index.get("complete"):
@@ -149,10 +171,11 @@ def main() -> int:
     if not args.no_alias_probe:
         alias_probe(src, obj, args.flags, results, original, by_name, source, names, limits)
     unmapped = len(funcs) - len(results)
-    matched = sum(r.matching for r in results) - mismatched - tagged
+    matched = sum(r.matching for r in results) - mismatched - tagged - refused
     print(f"{matched}/{len(results)} functions match" + (f" ({unmapped} not mapped to an address)" if unmapped else "")
           + (f"; {mismatched} with a wrong relocation target" if mismatched else "")
-          + (f"; {tagged} sharing a tag's address with another function (TAG)" if tagged else ""))
+          + (f"; {tagged} sharing a tag's address with another function (TAG)" if tagged else "")
+          + (f"; {refused} failing the tree's statics or the ceiling (STATIC, UNCHECKED)" if refused else ""))
     return 0 if results and matched == len(results) else 1
 
 

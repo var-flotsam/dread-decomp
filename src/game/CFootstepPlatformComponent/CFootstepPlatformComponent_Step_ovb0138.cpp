@@ -79,7 +79,7 @@ static inline UnkStepPlayer_ovb0138* Player() {
     return reinterpret_cast<UnkStepPlayer_ovb0138*>(fn_7100dec788(g_unk_7101d47310));
 }
 
-static inline ReflectedObject* PlayerAbility(u64 (*id)()) {
+static inline ReflectedObject* PlayerAbility(const base::global::CStrId& (*id)()) {
     if (!Player()->abilities)
         return nullptr;
     UnkAbilitySet* abilities = Player()->abilities;

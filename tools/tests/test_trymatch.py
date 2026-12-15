@@ -58,7 +58,11 @@ class Harness(unittest.TestCase):
                   mock.patch.object(trymatch.check, "load_csv", lambda: ({}, {})),
                   mock.patch.object(trymatch.asmdiff, "read_object", lambda obj, statics=None: self.objects),
                   mock.patch.object(trymatch.asmdiff, "Original",
-                                    lambda v: types.SimpleNamespace(function=lambda a: RET)),
+                                    lambda v: types.SimpleNamespace(function=lambda a: RET,
+                                                                    region=lambda a, size=1: None)),
+                  # check.py's tree-wide checks find nothing here (tools/tests/test_trymatch_tree_checks.py)
+                  mock.patch.object(trymatch.check, "object_checks",
+                                    lambda *a, **k: trymatch.check.ObjectChecks({}, {}, {}, {}, True)),
                   mock.patch.object(trymatch.check, "diff_with_targets", diff_with_targets),
                   mock.patch.object(trymatch.check, "diff_entries", diff_entries),
                   mock.patch.object(trymatch.check, "read_tag_index", lambda version: {"rows": []}),
@@ -140,7 +144,7 @@ class Main(Harness):
 
 
 class Limits(Harness):
-    """#1174, T6: every compile goes through tools/dread/limited.py, a person's text under the 60 s limit and a
+    """#1174, T6: every compile goes through tools/dread/limited.py, a person's text under the 30 s limit and a
     model's (--model-output, which tools/batch/lean/try.py passes) under the 10 s one, and a limit hit is reported
     as its own reason, not as a compiler error."""
 
@@ -151,7 +155,7 @@ class Limits(Harness):
         self.assertEqual(self.limits, [(trymatch.limited.COMPILE_TIMEOUT, trymatch.limited.COMPILE_MEMORY),
                                        (trymatch.limited.MODEL_COMPILE_TIMEOUT, trymatch.limited.COMPILE_MEMORY),
                                        (5.0, 300)])
-        self.assertEqual((trymatch.limited.COMPILE_TIMEOUT, trymatch.limited.MODEL_COMPILE_TIMEOUT), (60.0, 10.0))
+        self.assertEqual((trymatch.limited.COMPILE_TIMEOUT, trymatch.limited.MODEL_COMPILE_TIMEOUT), (30.0, 10.0))
 
     def test_a_limit_hit_is_its_own_reason_and_a_build_failure(self):
         for err, reason in ((subprocess.TimeoutExpired(["clang"], 10.0), "did not compile in 10 s (killed)"),
@@ -173,7 +177,7 @@ class Limits(Harness):
         rc, out = self.run_main("--compile-memory", "300", str(self.src))
         self.assertEqual(rc, 1)
         self.assertIn("  ALIAS  not tried: exceeded the memory limit (300 MiB)", out)
-        self.assertEqual(self.limits, [(60.0, 300), (60.0, 300)])
+        self.assertEqual(self.limits, [(30.0, 300), (30.0, 300)])
         self.assertEqual(self.commands[-1][2], ["-fstrict-aliasing"])   # the probe's compile
 
     def test_the_lean_kit_grades_a_worker_s_text_as_a_model_s(self):

@@ -2715,7 +2715,7 @@ template void base::refl_PushPair<UnkClone_fn_710075d748>(char*);
 struct UnkClone_fn_710075dc8c;
 template void base::refl_IterValueDestroy<UnkClonePolyVecPad<UnkClone_fn_710075dc8c, 0x30>, UnkCloneStrIdElem<UnkClone_fn_710075dc8c, 0x18, 0x20, base::UnkStrIdMember>>(void*);
 struct UnkClone_fn_710075dd94;
-void fn_7100758388(void*, const void*);
+void* fn_7100758388(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_710075dd94> {
     static void assign(void* dst, const void* src) { fn_7100758388(dst, src); }
 };
@@ -2753,7 +2753,7 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_7100760048> {
 };
 template base::reflection::UnkReflValue base::reflection::refl_GetIterElementValue<UnkClone_fn_7100760048, UnkCloneBlock<UnkClone_fn_7100760048, 0x28>>(void*, char*);
 struct UnkClone_fn_7100760164;
-void fn_71007616e8(char*, void*);
+void* fn_71007616e8(char*, void*);
 template <> struct base::UnkKeyedFoundTraits<UnkClone_fn_7100760164> {
     static void found(char* s, void* v) { fn_71007616e8(s, v); }
 };
@@ -3311,13 +3311,13 @@ template <> struct UnkCloneMoveTraits<UnkClone_fn_71007ab9d8> {
 };
 template void base::refl_IterValueMove<UnkCloneMoveElem<UnkClone_fn_71007ab9d8, 0x88>>(void*, const void*);
 struct UnkClone_fn_71007aba58;
-void fn_71007abd58(void*, const void*);
+void* fn_71007abd58(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_71007aba58> {
     static void assign(void* dst, const void* src) { fn_71007abd58(dst, src); }
 };
 template base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_71007aba58, 0x88>, u32>& base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_71007aba58, 0x88>, u32>::operator=(const base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_71007aba58, 0x88>, u32>&);
 struct UnkClone_fn_71007abaf0;
-void fn_71007abd58(void*, const void*);
+void* fn_71007abd58(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_71007abaf0> {
     static void assign(void* dst, const void* src) { fn_71007abd58(dst, src); }
 };
@@ -3355,7 +3355,7 @@ template <> struct base::UnkPushNextTraits<UnkClone_fn_71007ae40c> {
 };
 template void base::refl_PushThenNext<UnkClone_fn_71007ae40c>(char*);
 struct UnkClone_fn_71007af1f0;
-void fn_71007aed6c(char*, const void*);
+bool fn_71007aed6c(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_71007af1f0> {
     static void call(char* t, const void* v) { fn_71007aed6c(t, v); }
@@ -4467,7 +4467,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_7100840b38> {
 };
 template base::reflection::UnkReflValue base::refl_CallArgReturnOne<UnkClone_fn_7100840b38>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_7100840bb8;
-void fn_7100840064(char*, const void*);
+bool fn_7100840064(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_7100840bb8> {
     static void call(char* t, const void* v) { fn_7100840064(t, v); }
@@ -4475,7 +4475,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_7100840bb8> {
 };
 template base::reflection::UnkReflValue base::refl_CallArgReturnOne<UnkClone_fn_7100840bb8>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_7100840c38;
-void fn_710084017c(char*, const void*);
+bool fn_710084017c(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_7100840c38> {
     static void call(char* t, const void* v) { fn_710084017c(t, v); }
@@ -4483,7 +4483,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_7100840c38> {
 };
 template base::reflection::UnkReflValue base::refl_CallArgReturnOne<UnkClone_fn_7100840c38>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_7100840cb8;
-void fn_71008402ac(char*, const void*);
+bool fn_71008402ac(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_7100840cb8> {
     static void call(char* t, const void* v) { fn_71008402ac(t, v); }
@@ -4491,7 +4491,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_7100840cb8> {
 };
 template base::reflection::UnkReflValue base::refl_CallArgReturnOne<UnkClone_fn_7100840cb8>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_7100840d38;
-void fn_71008404a4(char*, const void*);
+bool fn_71008404a4(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_7100840d38> {
     static void call(char* t, const void* v) { fn_71008404a4(t, v); }
@@ -4593,7 +4593,7 @@ template UnkCloneElem<UnkClone_fn_7100863cb4, 8>& base::global::CRntVector<UnkCl
 struct UnkClone_fn_7100865270;
 template UnkCloneElem<UnkClone_fn_7100865270, 8>& base::global::CRntVector<UnkCloneElem<UnkClone_fn_7100865270, 8>>::GrowAt(u32);
 struct UnkClone_fn_71008668fc;
-void fn_71008626bc(char*, const void*);
+bool fn_71008626bc(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008668fc> {
     static void call(char* t, const void* v) { fn_71008626bc(t, v); }

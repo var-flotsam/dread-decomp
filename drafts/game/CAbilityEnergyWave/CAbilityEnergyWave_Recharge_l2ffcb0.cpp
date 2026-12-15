@@ -101,7 +101,7 @@ void fn_71002ffcb0(CAbilityComponent* self) {
         else
             full = part->field_0x178 && part->field_0x17c >= part->field_0x174;
 
-        CAbility* lockon = fn_7100300d8c(self, reinterpret_cast<const CStrId*>(fn_71003182d8()));
+        CAbility* lockon = fn_7100300d8c(self, &fn_71003182d8());
         bool done;
         if (!lockon)
             done = false;

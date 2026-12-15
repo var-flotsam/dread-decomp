@@ -453,8 +453,9 @@ struct CFunction {  // vtable g_unk_7101a1b460
     base::global::CStrId name;
     const CType* return_type;
     // Data for the invoker: Invoke passes it as the invoker's first argument (invoker(invoker_data, object, args);
-    // the name is inferred). Every registration sets it null and every invoker ignores its first parameter
-    // (base/reflection/UnkReflValue.h), so what an invoker would keep there is not shown.
+    // the name is inferred). Untyped by design: every registration sets it null and every invoker ignores its
+    // first parameter (base/reflection/UnkReflValue.h), so no type for what an invoker would keep there is shown
+    // or can be named.
     void* invoker_data;
     FunctionInvoker invoker;  // the function that calls the accessor
     // The function's attributes (slots 8 and 9 return them) and its parameters' (slots 10 and 11 return one,

@@ -229,31 +229,29 @@ revert is in progress. Each step below says what it runs and, where it stops, wh
     `PY tools/hub_migrate.py --version 2.1.0 --plan build/decl_plans/chunk_<N>.tsv` moves what the new files
     copied into unit headers. This step is not only mechanical: expect files to edit by hand (`LEFT` lines),
     and send back to `drafts/` a file whose copied symbol cannot be planned, with the reason as its note.
-11. **The gates**, all of them, on the finished tree: `PY tools/check.py --version 2.1.0 --update` (no
-    `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line), then every gate CI's build, policy
-    and check-local jobs run that runs here (`finish.py`'s `gates()`; a tool test fails when a workflow gains a
-    gate it lacks, unless its list of exclusions says why): `PY tools/policy_check.py --tree <the tree step 12
-    would commit> --against origin/main` (what the commit will hold, untracked and modified files included, read
-    from the tree), `PY tools/policy_check.py`, with `--base origin/main` (it also fails a branch that changes a verifier
-    file together with `src/` or `drafts/`; a run's pull request never needs its `Verifier-Change:` trailer) and
-    with `--commits origin/main..HEAD`, `PY tools/decl_check.py --strict --base origin/main` (PASS; compare with
-    `decl_before.txt`), `PY tools/struct_check.py --base origin/main` (PASS: no type name gained a second,
-    different definition), `PY tools/fakematch.py --ratchet --base origin/main`, `PY tools/fakematch.py --unset
-    --strict` (the whole tree), `PY tools/lost_matches.py --base origin/main`, `PY tools/fnlist_check.py --base
-    origin/main`, `PY tools/ceiling_check.py --base origin/main`, `PY tools/source_debt.py --base origin/main --enforce` (PASS:
-    no new `fn_<addr>` file or address-named directory in `src/` or `include/`, and no placeholder types added
-    there without a new match; its WARNING about placeholder types per new match is shown under the step and never
-    stops the batch), `PY tools/family_read.py check`, `PY tools/rename.py --check`, `PY tools/rename_global.py --check`,
-    `PY tools/documented_unknowns.py --check`, `PY
-    tools/gen_commands.py --check`, `PY tools/gen_classes.py --check`, `PY tools/doc_sizes.py --check`, `PY
-    tools/name_check.py --version 2.1.0 --strict`, `PY tools/port_sweep.py --version 2.1.0 --jobs 8` (no file
-    failed), `PY tools/one_definition.py --jobs 8` (no finding beyond data/one_definition_known.csv) and `--base origin/main`
-    (no row added or raised), `PY tools/fnlist_check.py --version 2.1.0`, `PY tools/gen_vtable_classes.py --version 2.1.0
-    --check`, `PY tools/gen_vtable_addresses.py --check-form` and `--version 2.1.0 --check`, `PY tools/unflippable.py --version 2.1.0 --check`, `PY tools/abi_facts.py --version 2.1.0 --check-result-used` (about six minutes), the claim rows of
-    `data/equivalence.csv` the branch adds or changes (`PY tools/equiv_audit.py changed` against the merge base,
-    format-only rows counted) against the cap CI judges in a pull request (`equiv_audit.py`'s `CAP`): over it,
-    split the pull request; and the tool tests. A `REFS` line on a registers-only function is a wrong callee or
-    global: fix it or send the file back.
+11. **The gates** scoped to the run's own change, on the finished tree: `PY tools/check.py --version 2.1.0 --update`
+    (no `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line), then the gates of `finish.py`'s
+    `gates()`, each one a gate CI also runs on every pull request (a tool test fails when step 11 runs a gate no
+    workflow runs): `PY tools/policy_check.py --tree <the tree step 12 would commit> --against origin/main` (what
+    the commit will hold, untracked and modified files included, read from the tree), with `--base origin/main`
+    (it also fails a branch that changes a verifier file together with `src/` or `drafts/`; a run's pull request
+    never needs its `Verifier-Change:` trailer) and with `--commits origin/main..HEAD`, `PY tools/decl_check.py
+    --strict --base origin/main` (PASS; compare with `decl_before.txt`), `PY tools/struct_check.py --base
+    origin/main` (PASS: no type name gained a second, different definition), `PY tools/fakematch.py --ratchet --base
+    origin/main`, `PY tools/lost_matches.py --base origin/main`, `PY tools/fnlist_check.py --base origin/main`, `PY
+    tools/ceiling_check.py --base origin/main`, `PY tools/source_debt.py --base origin/main --enforce` (PASS: no new
+    `fn_<addr>` file or address-named directory in `src/` or `include/`, and no placeholder types added there without
+    a new match; its WARNING about placeholder types per new match is shown under the step and never stops the
+    batch), `PY tools/family_read.py check`, `PY tools/verdict_runs.py check`, `PY tools/rename.py --check`, `PY
+    tools/rename_global.py --check`, `PY tools/name_check.py --version 2.1.0 --strict`, `PY tools/fnlist_check.py
+    --version 2.1.0`, `PY tools/gen_vtable_addresses.py --check-form` and `--version 2.1.0 --check`, and the claim
+    rows of `data/equivalence.csv` the branch adds or changes (`PY tools/equiv_audit.py changed` against the merge
+    base, format-only rows counted) against the cap CI judges in a pull request (`equiv_audit.py`'s `CAP`): over
+    it, split the pull request. A `REFS` line on a registers-only function is a wrong callee or global: fix it or
+    send the file back. Not here since 2026-12-14 (the CI cuts; CI runs them): the tool tests and `gen_commands.py`
+    (a run cannot change `tools/`), `abi_facts.py`, `unflippable.py`, `gen_vtable_classes.py`, `gen_classes.py`,
+    `doc_sizes.py`, `documented_unknowns.py`, the whole-tree `policy_check.py` and `fakematch.py --unset` (step 9
+    ran it on the run's sources), and the two x86-64 compiles (`port_sweep.py`, `one_definition.py`).
     A check.py that runs past the step's time may leave `data/functions/` half-written: `git checkout --
     data/functions` by hand. `finish` cannot tell check.py's own writes (`data/functions/`,
     `data/inline_statics.csv`, `data/reloc_ceiling.csv`, `data/equivalence.csv`) from an outside write to those

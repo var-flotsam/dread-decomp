@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CSpittailMagmaBallMovementComponent.h"
 #include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
@@ -38,9 +39,7 @@ struct UnkDeletable_ovb0130 {
 };
 
 // fn_71006cae2c: the pool's factory for the magma ball's model (0x218 bytes), loaded from `path` unless it
-// is empty and filed in the pool's map under its scene node (+0x8). Declared with a void result in
-// src/game/CAreaFXComponent/CAreaFXComponent_Models_ovb0081.cpp.
-// Kept out of line: the original calls it.
+// is empty and filed in the pool's map under its scene node (+0x8). Kept out of line: the original calls it.
 __attribute__((noinline)) void* fn_71006cae2c(UnkRenderPool* pool, const CFilePathStrId& path, UnkModel** out, CStrId* name) {
     UnkModel* object = static_cast<UnkModel*>(AllocateObject(0x218, 0x38));
     fn_710014333c(reinterpret_cast<UnkTaggedSubObject127*>(object), reinterpret_cast<UnkTaggedSubArg*>(name));

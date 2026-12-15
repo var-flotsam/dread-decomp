@@ -68,7 +68,7 @@ form, or stop and report. The full list is in `.claude/skills/dread-worker-setup
    `.venv/Scripts/python tools/batch/lean/declfile.py <file>` and fix what it lists, then rerun try.py (after a
    match two confirmation runs are free).
 5. Result. Only a match stays in src/; the coordinator places everything else.
-   - MATCH (and no RELOC or TAG line): keep the file. Outcome `match`.
+   - MATCH (and no RELOC, TAG, STATIC or UNCHECKED line): keep the file. Outcome `match`.
    - The budget is spent and the last KIND line says `order` (the same instructions in another order) or
      `registers` (the same instructions with other registers): outcome `order` or `registers`, as KIND says.
      This is a good result, not a failure: a reordering search and a machine test take it from here, so do
@@ -184,9 +184,14 @@ Foo"). Inline asm with instructions in it is never allowed.
   other name is in a file that is not yours, do not edit that file: put the TAG line in your result as the
   blocker and the coordinator settles it. A `TAGS` line means try.py compared your file with less than the
   whole tree (no tag index, or an incomplete one): say so in the result when you matched.
-- A MATCH from try.py is not "check.py will say O". It does not check wrong calls to template instances or
-  destructors, the tree-wide agreement of function-local statics and guards, or the UNCHECKED ceiling
-  (issue #1255). The coordinator's check.py run is the judge; do not run it yourself.
+- A `STATIC` line means a guard or function-local static you name is named at another address elsewhere in
+  the tree (or by your own function twice): name the helper the original's way. An `UNCHECKED` line means
+  more of your function's references cannot be compared with the original's than its ceiling allows: give
+  each listed target a name that carries its address (`fn_<addr>`, `g_unk_<addr>`, a declaration in
+  include/). Both are not a match. A `STATIC-NEW` line is not a failure: the coordinator's `check.py --update`
+  records that address. A `CHECKS` line means these were compared within your file only: say so in the result.
+- try.py runs check.py's own checks on your file against the last check.py run's index; the coordinator's
+  check.py run is still the judge; do not run it yourself.
 - If the function you DEFINE is declared elsewhere (git grep), use that parameter list exactly.
 - Write only your target files (plus the draft/result files above). Never edit any other file, a header
   included: parallel workers share them, and the coordinator moves shared declarations to headers afterwards.

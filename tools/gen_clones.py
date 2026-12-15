@@ -39,6 +39,7 @@ import capstone
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
 import buildcfg  # noqa: E402
+from dread.paths import worktree_scratch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "clones"
@@ -549,15 +550,10 @@ def iter_value_destroy_strid2(orig: asmdiff.Original, addr: int, tag: str, insns
     return f"template void base::UnkIterValue<{pair}>::Reset();"
 
 
-# An element assignment whose matched definition returns the destination (a move or copy assignment written
-# as `operator=` returning `*this`); every other one is declared void. The caller ignores the result either way.
-ASSIGN_RETURNS_DST = {0x7100C8E034}
-
-
 def assign_decl(assign: int) -> str:
-    """The declaration of an element's out-of-line assignment, with the result its definition has."""
-    result = "void*" if assign in ASSIGN_RETURNS_DST else "void"
-    return f"{result} fn_{assign:x}(void*, const void*);"
+    """The declaration of an element's out-of-line assignment; main() gives it the result its definition has
+    (callee_results)."""
+    return f"void fn_{assign:x}(void*, const void*);"
 
 
 def iter_value_copy_assign_elem(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> str | None:
@@ -3023,8 +3019,48 @@ def defined_in_src() -> set[int]:
     return gen_lift.defined_outside(OUT)
 
 
+# Directories whose sources a generator writes: their declarations are not a callee's own.
+GENERATED_DIRS = ("reflection", "reflection_types", "reflection_statics", "clones", "tables", "lifted")
+RESULT_DECL_RE = re.compile(r"^\s*(?:(?:static|inline|extern|extern\s+\"C\")\s+)*"
+                            r"(?P<ret>[A-Za-z_][\w:]*(?:<[^;()]*>)?(?:\s+const)?\s*\**)\s*\bfn_(?P<a>[0-9a-f]{10})\s*\(")
+ATTRIBUTE_RE = re.compile(r"__attribute__\(\(.*?\)\)\s*")
+SCALAR_RESULTS = {"void", "bool", "u8", "u16", "u32", "u64", "s8", "s16", "s32", "s64", "int", "f32"}
+
+
+def callee_results() -> dict[int, str]:
+    """The result type each fn_<addr> has in the hand-written sources and headers (src/ outside the generated
+    directories, include/ outside include/reflected/), as a clone's declaration of it writes it: a pointer as
+    `void*`, a scalar as itself. A function declared with two results there is left out. A clone that declares
+    its callee `void` where the definition returns a value gives the linker one name with two types
+    (tools/one_definition.py, TYPES)."""
+    seen: dict[int, set[str]] = {}
+    files = [f for f in (ROOT / "src").rglob("*.cpp")
+             if not any(ROOT / "src" / d in f.parents for d in GENERATED_DIRS)]
+    files += [f for f in (ROOT / "include").rglob("*.h") if ROOT / "include" / "reflected" not in f.parents]
+    for f in files:
+        for line in f.read_text(encoding="utf-8").splitlines():
+            m = RESULT_DECL_RE.match(ATTRIBUTE_RE.sub("", line.split("//", 1)[0]))
+            if not m:
+                continue
+            ret = " ".join(m.group("ret").split())
+            if ret.endswith("*"):
+                ret = "void*"
+            elif ret not in SCALAR_RESULTS:
+                continue
+            seen.setdefault(int(m.group("a"), 16), set()).add(ret)
+    return {a: next(iter(r)) for a, r in seen.items() if len(r) == 1}
+
+
+CALLEE_DECL_RE = re.compile(r"^void fn_([0-9a-f]{10})\(", re.M)
+
+
+def with_callee_results(text: str, results: dict[int, str]) -> str:
+    """`text` with each `void fn_<addr>(...)` declaration given the result its definition has."""
+    return CALLEE_DECL_RE.sub(lambda m: f"{results.get(int(m.group(1), 16), 'void')} fn_{m.group(1)}(", text)
+
+
 PRELUDE = ['#include "UnkClone.h"']
-WORK = ROOT / "build" / "gen_clones"
+WORK = worktree_scratch("gen_clones")
 
 
 def probe_shapes() -> dict[str, tuple[int, list[str]]]:
@@ -3109,6 +3145,10 @@ def main() -> int:
                         and (line := KINDS[name].instantiate(tag, ins))]
             if variants:
                 found[a], later[a] = variants[0], variants[1:]
+    # Each callee declared with the result its definition has (a clone ignores it either way).
+    callee_types = callee_results()
+    found = {a: (k, with_callee_results(t, callee_types)) for a, (k, t) in found.items()}
+    later = {a: [(k, with_callee_results(t, callee_types)) for k, t in alts] for a, alts in later.items()}
 
     def includes(addrs: list[int]) -> list[str]:
         return PRELUDE + [f'#include "{h}"' for h in sorted({KINDS[found[a][0]].header for a in addrs})]

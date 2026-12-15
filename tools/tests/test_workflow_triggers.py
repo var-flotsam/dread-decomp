@@ -1,8 +1,8 @@
 """The workflows' triggers, concurrency and derived-file comparison (review of 2026-12-08, R2-3, R2-11, R2-19, R2-20).
 
-- R2-19: a change of a pull request's base is an `edited` event, which `pull_request` does not run on by default, so
-  every workflow lists it; a base change cancels a running check or compile on the old base, while a title or
-  description edit (also `edited`) must not, only wait behind it.
+- R2-19, then the CI cuts (2026-12-14): no workflow runs on `edited` (a title or description edit re-ran all three);
+  a base change is followed by a push or a re-run by hand, and no job reads a value a person edits after the push
+  from the event (the re-judge label is read from the API when the job runs).
 - R2-20: a push run of the self-hosted check decides from the tree, not from the pushed range (the filter sets
   `paths=true` for a push, so the recorded-pass lookup decides), and a push run is never cancelled.
 - R2-3: after `check.py --update` the self-hosted job compares every file it derives with the committed one.
@@ -102,11 +102,25 @@ def find_bash() -> str | None:
 
 
 class Triggers(unittest.TestCase):
-    def test_every_pull_request_workflow_runs_on_edited(self):
+    def test_no_pull_request_workflow_runs_on_edited(self):
+        # (2026-12-14, the CI cuts: a title or description edit re-ran all three workflows, 28% of the runs; a base
+        # change is pushed or re-run by hand instead)
         for name in PULL_REQUEST_WORKFLOWS:
             types = pull_request_types(text(name))
             self.assertIsNotNone(types, f"{name}: pull_request has no `types:`")
-            self.assertEqual(sorted(types), sorted(["opened", "synchronize", "reopened", "edited"]), name)
+            self.assertEqual(sorted(types), sorted(["opened", "synchronize", "reopened"]), name)
+
+    def test_no_job_reads_the_title_body_or_labels_from_the_event(self):
+        # without `edited`, a value of the event that a person changes after the push would be stale in a re-run
+        for name in PULL_REQUEST_WORKFLOWS:
+            code = "\n".join(ln for ln in text(name).splitlines() if not ln.lstrip().startswith("#"))
+            self.assertNotRegex(code, r"github\.event\.pull_request\.(title|body|labels)", name)
+
+    def test_the_rejudge_label_is_read_when_the_job_runs(self):
+        script = step_run(text("check-local.yml"), "- id: equiv")
+        self.assertIn('gh api "repos/$REPO/issues/$PR_NUMBER/labels"', script)
+        self.assertIn("grep -qx 'equiv-full-rejudge-read'", script)
+        self.assertIn("ACCEPTED=false", script)   # a failed lookup is no label
 
     def test_reader(self):
         src = ("on:\n  pull_request:\n    # a comment\n    types: [opened, edited]\n  push:\n    branches: [main]\n"
@@ -115,16 +129,95 @@ class Triggers(unittest.TestCase):
         self.assertIsNone(pull_request_types("on:\n  pull_request:\n  push:\n    branches: [main]\n"))
         self.assertEqual(cancel_in_progress(src), "${{ x }}")
 
-    EDITED = "github.event.action != 'edited' || github.event.changes.base != null"
+    def test_the_tool_tests_follow_their_paths_and_run_when_the_decision_failed(self):
+        src = text("build.yml")
+        run = "needs.docs-only.result != 'success' || needs.docs-only.outputs.tools == 'true'"
+        self.assertEqual(src.count(run), 2, "the Linux step and the Windows job")   # a failed `docs-only` runs them
+        # the required compile job still reports: the Linux tests are a step, never the job's own condition
+        lines = src.splitlines()
+        at = next(i for i, ln in enumerate(lines) if ln.strip() == "compile:")
+        cond = next(ln for ln in lines[at:] if ln.strip().startswith("if:"))
+        self.assertNotIn("tools", " ".join(lines[lines.index(cond, at):lines.index(cond, at) + 3]))
 
-    def test_only_a_base_change_among_edits_cancels(self):
-        # A title or description edit waits behind a running run; a base change (`changes.base` in the event's
-        # payload) cancels the run on the old base.
-        self.assertEqual(cancel_in_progress(text("build.yml")), "${{ " + self.EDITED + " }}")
+    def test_a_newer_compile_cancels_the_running_one(self):
+        self.assertEqual(cancel_in_progress(text("build.yml")), "true")
 
     def test_a_push_check_is_never_cancelled(self):
-        self.assertEqual(cancel_in_progress(text("check-local.yml")),
-                         "${{ github.event_name == 'pull_request' && (" + self.EDITED + ") }}")
+        self.assertEqual(cancel_in_progress(text("check-local.yml")), "${{ github.event_name == 'pull_request' }}")
+
+
+def step_conditions(src: str) -> dict[str, str]:
+    """`- name:` of each step -> its `if:` ('' when it has none)."""
+    lines = src.splitlines()
+    out = {}
+    for i, ln in enumerate(lines):
+        m = re.fullmatch(r"(\s*)- name:\s*(.+?)\s*", ln)
+        if not m:
+            continue
+        cond = ""
+        for nxt in lines[i + 1:]:
+            if nxt.strip() and len(nxt) - len(nxt.lstrip()) <= len(m.group(1)):
+                break
+            c = re.fullmatch(r"\s*if:\s*(.+?)\s*", nxt)
+            if c and len(nxt) - len(nxt.lstrip()) == len(m.group(1)) + 2:
+                cond = c.group(1)
+                break
+        out[m.group(2)] = cond
+    return out
+
+
+NOT_ON_PR = "github.event_name != 'pull_request'"
+
+
+class MovedGates(unittest.TestCase):
+    """2026-12-14, the CI cuts: the gates that never failed a pull request run on a push to main, the nightly run and
+    a manual run only; the ones that protect the project stay on every pull request."""
+
+    MOVED = {
+        "policy.yml": ("Documented unknowns", "Vtable addresses in form (tools/gen_vtable_addresses.py --check-form)",
+                       "Command index current (docs/commands.md)", "Reflected class headers current (include/reflected/)",
+                       "Document sizes (job summary; the handoff's limit)", "Status card (job summary)",
+                       "Translation units (job summary)"),
+        "build.yml": ("Drafts that do not build (tools/drafts.py build-check, a report)",
+                      "One definition (tools/one_definition.py)"),
+    }
+    KEPT = {
+        "policy.yml": ("Content policy (whole tree)", "Content policy (changed files)", "Content policy (every commit)",
+                       "Declaration consistency (vs base branch)", "Type definitions (vs base branch)",
+                       "Uncommented barriers and gotos (vs base branch)", "Source debt (vs base branch)",
+                       "No lost matches (vs base branch)", "Function list (vs base branch)",
+                       "Relocation ceiling (vs base branch)", "Family reads", "Verdict run records", "Name map",
+                       "Global name map"),
+        "build.yml": ("Port sweep, x86-64 Linux (tools/port_sweep.py)",
+                      "No unset reads (tools/fakematch.py --unset --strict)"),
+        "check-local.yml": ("Build check (tools/check.py --update)", "Unresolved names (tools/name_check.py --strict)",
+                            "Committed derived files match (data/functions, data/inline_statics.csv, "
+                            "data/reloc_ceiling.csv)"),
+    }
+
+    def test_moved_gates_skip_pull_requests(self):
+        for wf, names in self.MOVED.items():
+            conds = step_conditions(text(wf))
+            for name in names:
+                with self.subTest(wf=wf, step=name):
+                    self.assertEqual(conds[name], NOT_ON_PR)
+
+    def test_the_protecting_gates_run_on_every_pull_request(self):
+        for wf, names in self.KEPT.items():
+            conds = step_conditions(text(wf))
+            for name in names:
+                with self.subTest(wf=wf, step=name):
+                    self.assertNotIn("pull_request", conds[name].replace("github.event_name == 'pull_request'", ""))
+                    self.assertNotIn("!= 'pull_request'", conds[name])
+
+    def test_the_moved_gates_have_a_nightly_run(self):
+        for wf in ("policy.yml", "build.yml", "check-local.yml"):
+            self.assertRegex("\n".join(top_level(text(wf), "on")), r"\n\s*schedule:\n\s*- cron:", wf)
+
+    def test_unset_reads_on_a_pull_request_are_its_own_sources(self):
+        script = step_run(text("build.yml"), "- name: No unset reads (tools/fakematch.py --unset --strict)")
+        self.assertIn("--unset --strict --base HEAD^1", script)
+        self.assertIn("fetch-depth: 2", text("build.yml"))
 
 
 class DerivedFiles(unittest.TestCase):
@@ -145,6 +238,24 @@ class Ruleset(unittest.TestCase):
         checks, = [r["parameters"] for r in rules if r["type"] == "required_status_checks"]
         self.assertIs(checks["strict_required_status_checks_policy"], True)
         self.assertEqual({c["context"] for c in checks["required_status_checks"]}, {"policy", "compile", "check"})
+
+    def test_the_live_ruleset_is_compared_nightly(self):
+        # R2-11: the nightly report workflow fetches the live ruleset and compares it with the tracked file
+        src = text("nightly.yml")
+        self.assertRegex("\n".join(top_level(src, "on")), r"\n\s*schedule:\n\s*- cron:")
+        self.assertIn("python3 tools/ruleset_check.py --live", src)
+
+    def test_a_failure_on_main_opens_or_updates_an_issue(self):
+        src = text("nightly.yml")
+        on = "\n".join(top_level(src, "on"))
+        for wf in ('"checks"', '"build"', '"check (self-hosted)"'):
+            self.assertIn(wf, on)   # the names the three workflows give themselves
+        for name in ("policy.yml", "build.yml", "check-local.yml"):
+            first = next(ln for ln in text(name).splitlines() if ln.startswith("name:"))
+            self.assertIn(f'"{first.split(":", 1)[1].strip()}"', on, name)
+        self.assertIn("github.event.workflow_run.conclusion == 'failure'", src)
+        self.assertIn("issues: write", src)
+        self.assertEqual(src.count('gh issue create --title "$title"'), 2)
 
 
 class PushFilter(unittest.TestCase):
@@ -170,7 +281,7 @@ class PushFilter(unittest.TestCase):
         full = {**os.environ, "GITHUB_OUTPUT": str(out), "RUNNER_TEMP": str(repo.parent),
                 "DECOMP_PATHS": decomp_paths(wf), "ABI_PATHS": decomp_paths(wf, "ABI_PATHS"),
                 "FNLIST_PATHS": decomp_paths(wf, "FNLIST_PATHS"), "EQUIV_TOOLS": decomp_paths(wf, "EQUIV_TOOLS"),
-                "PR_BASE": "", "PR_HEAD": "", "BEFORE": "", "AFTER": "", **env}
+                "UNFLIPPABLE_PATHS": decomp_paths(wf, "UNFLIPPABLE_PATHS"), "PR_BASE": "", "PR_HEAD": "", "BEFORE": "", "AFTER": "", **env}
         script = repo.parent / "step.sh"
         script.write_text(script_text, encoding="utf-8", newline="\n")
         # the workflow's checkout has tools/; the made-up repository gets the helper and the module it imports
@@ -216,17 +327,25 @@ class PushFilter(unittest.TestCase):
 
             # A documents-only push still asks the recorded-pass lookup; the optional steps follow the range.
             got = self.run_filter(repo, EVENT="push", BEFORE=first, AFTER=docs)
-            self.assertEqual(got, {"paths": "true", "abi": "false", "fnlist": "false"})
+            self.assertEqual(got, {"paths": "true", "abi": "false", "fnlist": "false", "unflippable": "false"})
             got = self.run_filter(repo, EVENT="push", BEFORE=docs, AFTER=source)
             self.assertEqual(got["paths"], "true")
             # A push git cannot diff runs everything.
             got = self.run_filter(repo, EVENT="push", BEFORE="0" * 40, AFTER=source)
-            self.assertEqual(got, {"paths": "true", "abi": "true", "fnlist": "true"})
+            self.assertEqual(got, {"paths": "true", "abi": "true", "fnlist": "true", "unflippable": "true"})
             # A pull request that changes only documents still skips.
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=first, PR_HEAD=docs)
             self.assertEqual(got["paths"], "false")
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=docs, PR_HEAD=source)
             self.assertEqual(got["paths"], "true")
+            # the unflippable check follows its own paths on a pull request (the CI cuts)
+            self.assertEqual(got["unflippable"], "false")
+            (repo / "data").mkdir()
+            (repo / "data" / "unflippable_branches.csv").write_text("x\n", encoding="utf-8")
+            git("add", "data")
+            git("commit", "-qm", "a row")
+            got = self.run_filter(repo, EVENT="pull_request", PR_BASE=source, PR_HEAD=git("rev-parse", "HEAD"))
+            self.assertEqual(got["unflippable"], "true")
 
     def test_a_pull_request_sees_a_non_ascii_path_and_an_ignored_submodule(self):
         # (`git diff --name-only` quoted the first and `.gitmodules` `ignore = all` hid the second: the check skipped)
@@ -297,7 +416,7 @@ class PushFilter(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repo, _, first, _ = self.repo_with(tmp, {"docs/a.md": "a\n"})
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=first, PR_HEAD=first)
-            self.assertEqual(got, {"paths": "true", "abi": "true", "fnlist": "true"})
+            self.assertEqual(got, {"paths": "true", "abi": "true", "fnlist": "true", "unflippable": "true"})
 
     def test_a_failing_helper_fails_the_step_never_a_skip(self):
         if not self.bash:
@@ -321,7 +440,7 @@ class PushFilter(unittest.TestCase):
             rc, got = self.run_step(self.script, repo, check=False, EVENT="pull_request", PR_BASE=first,
                                     PR_HEAD=head)
             self.assertEqual((rc, got["paths"]), (0, "false"))
-            for key in ("DECOMP_PATHS", "ABI_PATHS", "FNLIST_PATHS"):
+            for key in ("DECOMP_PATHS", "ABI_PATHS", "FNLIST_PATHS", "UNFLIPPABLE_PATHS"):
                 with self.subTest(key=key):
                     rc, got = self.run_step(self.script, repo, check=False, EVENT="pull_request", PR_BASE=first,
                                             PR_HEAD=head, **{key: "("})
@@ -344,11 +463,22 @@ class PushFilter(unittest.TestCase):
                 git("commit", "-qm", "c")
                 return git("rev-parse", "HEAD")
 
+            tool_paths = decomp_paths(text("build.yml"), "TOOL_TEST_PATHS")
+
+            def step(base: str, head: str, **env) -> tuple[int, dict]:
+                return self.run_step(script, repo, check=False, BASE=base, HEAD=head, TOOL_TEST_PATHS=tool_paths,
+                                     **env)
+
             def docs_only(base: str, head: str, **env) -> tuple[int, str | None]:
-                rc, got = self.run_step(script, repo, check=False, BASE=base, HEAD=head, **env)
+                rc, got = step(base, head, **env)
                 return rc, got.get("docs_only")
+
+            def tools(base: str, head: str) -> str | None:
+                return step(base, head)[1].get("tools")
             docs = commit({"docs/b.md": "b\n", "docs/Ünk.md": "u\n"})
             self.assertEqual(docs_only(first, docs), (0, "true"))
+            # the tool tests read docs/: a documents-only pull request runs them (the Windows job; issue #1173)
+            self.assertEqual(tools(first, docs), "true")
             # only docs/, CLAUDE.md and port/'s .md files are documentation: the tool tests read documents
             # elsewhere, under tools/ and .claude/ among them (issue #1173)
             tool_doc = commit({"tools/batch/README.md": "t\n", "docs/c.md": "c\n"})
@@ -363,6 +493,18 @@ class PushFilter(unittest.TestCase):
             self.assertEqual(docs_only(nested, source), (0, "false"))
             self.assertEqual(docs_only(first, source), (0, "false"))
             self.assertEqual(docs_only(source, source), (0, "false"))   # nothing listed: compile anyway
+            self.assertEqual(tools(source, source), "true")             # and test
+            # a matching pull request (sources and the data it derives) does not run the tool tests (the CI cuts)
+            self.assertEqual(tools(nested, source), "false")
+            matching = commit({"include/game/A.h": "int a;\n", "data/functions/main_00.csv": "x\n",
+                               "data/equivalence.csv": "e\n", "data/inline_statics.csv": "i\n",
+                               "data/reloc_ceiling.csv": "r\n", "data/verdict_runs.csv": "v\n"})
+            self.assertEqual(tools(source, matching), "false")
+            for path in ("tools/x.py", ".github/workflows/x.yml", ".claude/agents/w.md", "data/names.csv",
+                         "lib/sub2/x.h", "CONTRIBUTING.md"):
+                with self.subTest(path=path):
+                    before = git("rev-parse", "HEAD")
+                    self.assertEqual(tools(before, commit({path: path + "\n"})), "true")
             # a submodule bump `ignore = all` hides from git diff
             git("config", "-f", ".gitmodules", "submodule.lib/sub.path", "lib/sub")
             git("config", "-f", ".gitmodules", "submodule.lib/sub.url", "./sub")
