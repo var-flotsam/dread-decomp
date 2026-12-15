@@ -2049,7 +2049,7 @@ address,size,name,name_source,subsystem,status
 0x710118977c,72,fn_710118977c,unknown,unknown,U
 0x71011897c4,136,fn_71011897c4,unknown,unknown,O
 0x710118984c,104,fn_710118984c,unknown,unknown,O
-0x71011898b4,1064,fn_71011898b4,unknown,unknown,U
+0x71011898b4,1064,fn_71011898b4,unknown,unknown,O
 0x7101189cdc,400,fn_7101189cdc,unknown,game?,U
 0x7101189e6c,1048,fn_7101189e6c,unknown,unknown,U
 0x710118a284,572,fn_710118a284,unknown,unknown,O
