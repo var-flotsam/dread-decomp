@@ -1,7 +1,8 @@
 """Orphaned results of tools/check.py's cache: a `<obj>.diff.json` whose source is gone.
 
 check.py keeps an object's files next to each other under build/check/<version>/, at the source's path relative to
-src/ (`src/game/Foo.cpp` -> `game/Foo.o`, `game/Foo.o.diff.json`, `game/Foo.o.inputs.json`, `game/Foo.d`). Nothing
+src/ (`src/game/Foo.cpp` -> `game/Foo.o`, `game/Foo.o.diff.json` with the older diffs `game/Foo.o.diff-1.json` and
+`game/Foo.o.diff-2.json`, `game/Foo.o.inputs.json`, `game/Foo.d`). Nothing
 else deleted them, so a source that was moved, renamed or deleted left its last diff behind, and tools/progress.py
 counted it in its origin and quality figures (review follow-up V7, 2026-12-01).
 
@@ -20,7 +21,9 @@ from typing import Callable, Iterable
 
 DIFF = ".o.diff.json"
 # the files check.py writes for one source, by suffix after the source's stem
-SIBLINGS = (".o", ".o.inputs.json", ".d", DIFF)
+# (check.slot_paths' older diffs, up to check.DIFF_SLOTS, and check.swap_path: tools/tests/test_diff_reuse.py holds
+# them to this list)
+SIBLINGS = (".o", ".o.inputs.json", ".d", ".o.diff-1.json", ".o.diff-2.json", ".o.diff-swap.json", DIFF)
 
 
 def source_rel(diff: Path, cache: Path) -> str:

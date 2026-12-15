@@ -13,20 +13,22 @@ reference to the wrong table or one name used for two classes), `shared` (anothe
 same address), `few` (too few source files to rule out one mistaken source), `table` (the address does not look like
 the class's table).
 
-`--check` is the gate (the self-hosted check job, beside tools/gen_vtable_classes.py --check): it derives the table
-again and fails on any difference from the file, a class added, removed or moved, its slots or what it was checked
-against changed, or its counts alone moved. A matching change that names a recorded class's table moves the counts,
-so, as with gen_vtable_classes.py, the pull request runs --write and commits the file; on failure --check prints
-the file as derived now, so CI's log has it. `--check-form` needs no dump and checks the shape only: the file is in
-the form this tool writes, one row per class and per address, each table agreed on by enough files (CI's policy
-job, vtable_addresses.form_problems); a changed address or count in that form passes it and fails --check.
+`--check` is the gate (the self-hosted check job): it derives the table again and fails on a class added, removed or
+moved, its slots or what it was checked against changed (vtable_addresses.KEY), or a file not in the form this tool
+writes (one row per class and per address, each table agreed on by enough files: vtable_addresses.form_problems).
+Counts that moved alone (a matching change that names a recorded class's table) are listed and pass: check.py reads
+the class and the address only (friction audit A40); --write refreshes them. On failure --check prints the file as
+derived now, so CI's log has it.
+
+The references come from tools/name_check.py's run when it collected them from the same objects and inputs
+(name_check.read_vtables: the self-hosted check runs it just before), else from the objects themselves
+(name_check.collect), which takes minutes.
 
 Usage:
   python tools/gen_vtable_addresses.py --version 2.1.0           # derive and report; writes nothing
   python tools/gen_vtable_addresses.py --version 2.1.0 --write   # also write data/vtable_addresses.csv
   python tools/gen_vtable_addresses.py --version 2.1.0 --check   # exit 1 if data/vtable_addresses.csv is stale
-  python tools/gen_vtable_addresses.py --check-form              # exit 1 if the file is not in its form (no dump)
-Reads the objects tools/check.py built (run it first) and the user's own dump; --check-form reads the file only.
+Reads the objects tools/check.py built (run it first) and the user's own dump.
 """
 
 from __future__ import annotations
@@ -34,7 +36,6 @@ from __future__ import annotations
 import argparse
 import csv
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -47,36 +48,23 @@ GENERATED_PREFIXES = tuple(f"src/{d}/" for d in ("reflection", "reflection_types
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--version")
+    ap.add_argument("--version", required=True)
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="write data/vtable_addresses.csv")
     mode.add_argument("--check", action="store_true", help="exit 1 if data/vtable_addresses.csv is stale")
-    mode.add_argument("--check-form", action="store_true",
-                      help="exit 1 if data/vtable_addresses.csv is not in the form this tool writes (no dump)")
     args = ap.parse_args(argv)
     shown = vtable_addresses.PATH.relative_to(DATA.parent).as_posix()
-    if args.check_form:
-        content = vtable_addresses.PATH.read_text(encoding="utf-8") if vtable_addresses.PATH.exists() else ""
-        found = vtable_addresses.form_problems(content)
-        for p in found:
-            print(f"{shown}: {p}")
-        if found:
-            print(f"FAIL {shown}: {len(found)} problem(s); the file is written by tools/gen_vtable_addresses.py "
-                  "--version <ver> --write")
-            return 1
-        print(f"{shown}: in form ({len(content.splitlines()) - 1} classes)")
-        return 0
-    if not args.version:
-        ap.error("--version is required unless --check-form")
 
     import asmdiff
     import check
     import name_check
 
-    uses, names, _ = name_check.collect(args.version, only=lambda n: n.startswith(vtable_addresses.PREFIX))
-    refs: dict[str, list[tuple[int, str, int]]] = defaultdict(list)
-    for (_scope, symbol), rs in uses.items():
-        refs[names.get(symbol, symbol)[len(vtable_addresses.PREFIX):]].extend(rs)
+    refs = name_check.read_vtables(args.version)
+    if refs is not None:
+        print("gen_vtable_addresses: the references tools/name_check.py collected from the same objects and inputs")
+    else:
+        uses, names, _ = name_check.collect(args.version, only=name_check.is_vtable)
+        refs = vtable_addresses.refs_from(uses, names)
     original = asmdiff.Original(args.version)
     rows, _ = check.load_csv()
     with (DATA / "class_methods.csv").open(encoding="utf-8", newline="") as f:
@@ -88,8 +76,8 @@ def main(argv: list[str] | None = None) -> int:
         return sum(1 for _a, s, _f in refs[cls] if s.startswith(GENERATED_PREFIXES))
     if args.check:
         content = vtable_addresses.PATH.read_text(encoding="utf-8") if vtable_addresses.PATH.exists() else ""
-        problems = vtable_addresses.check_problems(content, found, shown)
-        for line in problems:
+        problems, moved = vtable_addresses.check_problems(content, found, shown)
+        for line in problems + moved:
             print(line)
         if problems:
             # The whole file as derived now, so a run without the dump (CI's log) shows what --write would commit.
@@ -98,7 +86,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL {shown} is stale ({len(problems)} differences): run tools/gen_vtable_addresses.py --version "
                   f"{args.version} --write and commit it")
             return 1
-        print(f"{shown}: up to date ({len(found)} classes)")
+        print(f"{shown}: up to date ({len(found)} classes)"
+              + (f"; the counts of {len(moved)} moved (not a failure: --write refreshes them)" if moved else ""))
         return 0
     total = sum(len(v) for v in refs.values())
     agreed = sum(r["references"] for r in found)

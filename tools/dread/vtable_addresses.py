@@ -63,9 +63,11 @@ def write(rows: list[dict], path: Path | None = None) -> None:
 
 
 # The columns check.py's resolution rests on, and the derivation's verdict on the table. A regeneration that differs
-# in any column makes the committed file stale (tools/gen_vtable_addresses.py --check, the gate), the counts
-# (functions, files, references) included, so a hand edit of any field is caught (the review of #1240); stale()
-# names the differences in KEY first.
+# in one of them makes the committed file stale (tools/gen_vtable_addresses.py --check, the gate); one that differs in
+# the counts alone (functions, files, references) is listed and passes (friction audit A40: check.py reads class and
+# address only, and a class whose references stop agreeing, or come from too few files, is not derived at all, which
+# fails as REMOVED). A hand edit of a count is caught by the form (form_problems: the counts must fit together, a
+# table at least MIN_FILES files agreed on).
 KEY = ("class", "address", "slots", "checked")
 CHECKED = ("shape", "class_methods vtable")   # with `slot <n>`, the parts of `checked` table_test writes
 HEX = re.compile(r"0x71[0-9a-f]{8}")
@@ -82,8 +84,9 @@ def text(rows: list[dict]) -> str:
 
 
 def form_problems(content: str, min_files: int = MIN_FILES) -> list[str]:
-    """What is wrong with the file's text on its own, without the dump (CI's policy job, --check-form): its shape
-    only, since a changed address or count in the right form is caught by --check alone. The columns, one row per class and per address, each field in the form derive() writes, a table at least
+    """What is wrong with the file's text on its own (part of --check's verdict, check_problems): its shape only,
+    since a changed address in the right form is caught by the derivation. The columns, one row per class and per
+    address, each field in the form derive() writes, a table at least
     min_files source files agreed on, and the text exactly what write() makes of its rows (sorted by class,
     nothing hand-formatted)."""
     lines = content.splitlines()
@@ -127,8 +130,8 @@ def form_problems(content: str, min_files: int = MIN_FILES) -> list[str]:
 
 def stale(committed: list[dict], derived: list[dict]) -> tuple[list[str], list[str]]:
     """(differences that make the committed file stale, differences in the counts alone) between the file's rows and
-    the rows derive() gives today, each as a line naming the class. Both fail --check: the second only says that
-    the class's table and address agree and its counts moved (an ordinary matching change: run --write)."""
+    the rows derive() gives today, each as a line naming the class. The first fail --check; the second only say
+    that the class's table and address agree and its counts moved (an ordinary matching change), and pass."""
     have = {r["class"]: {c: str(r[c]) for c in COLUMNS} for r in committed}
     now = {r["class"]: {c: str(r[c]) for c in COLUMNS} for r in derived}
     fail, drift = [], []
@@ -146,14 +149,24 @@ def stale(committed: list[dict], derived: list[dict]) -> tuple[list[str], list[s
     return fail, drift
 
 
-def check_problems(content: str, derived: list[dict], shown: str = "data/vtable_addresses.csv") -> list[str]:
-    """--check's verdict: every difference between the committed file's text and what write() makes of the rows
-    derived now, in every column (stale(), both lists), and the text itself; empty when the file is up to date."""
+def refs_from(uses: dict, names: dict[str, str]) -> dict[str, list[tuple[int, str, int]]]:
+    """{class: [(address the original encodes, source file, function address)]} from tools/name_check.py's collection
+    of the references to `vtable for <class>` ({(scope, symbol): references}, {symbol: demangled name})."""
+    refs: dict[str, list[tuple[int, str, int]]] = defaultdict(list)
+    for (_scope, symbol), rs in uses.items():
+        refs[names.get(symbol, symbol)[len(PREFIX):]].extend(tuple(r) for r in rs)
+    return dict(refs)
+
+
+def check_problems(content: str, derived: list[dict], shown: str = "data/vtable_addresses.csv") \
+        -> tuple[list[str], list[str]]:
+    """--check's verdict, (failures, notes): a class added, removed or changed in a KEY column against the rows
+    derived now (stale()'s first list) and what is wrong with the committed file's form (form_problems), which fail;
+    the counts that moved alone (stale()'s second list), which pass. Both empty when the file is up to date."""
     committed = list(csv.DictReader(content.splitlines())) if content else []
     fail, drift = stale(committed, derived)
-    if not (fail or drift) and content != text(derived):
-        return [f"FORM     {shown} is not exactly what --write makes of the same rows"]
-    return fail + drift
+    form = [f"FORM     {shown}: {p}" for p in form_problems(content)] if content else []
+    return fail + form, drift
 
 
 def derive(refs: dict[str, list[tuple[int, str, int]]], table, min_files: int = MIN_FILES):

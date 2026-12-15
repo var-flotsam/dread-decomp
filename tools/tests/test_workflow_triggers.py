@@ -189,7 +189,8 @@ class MovedGates(unittest.TestCase):
                       "No unset reads (tools/fakematch.py --unset --strict)"),
         "check-local.yml": ("Build check (tools/check.py --update)", "Unresolved names (tools/name_check.py --strict)",
                             "Committed derived files match (data/functions, data/inline_statics.csv, "
-                            "data/reloc_ceiling.csv)", "Function list (tools/fnlist_check.py)"),
+                            "data/reloc_ceiling.csv)", "Function list (tools/fnlist_check.py)",
+                            "Vtable addresses (tools/gen_vtable_addresses.py --check)"),
     }
 
     def test_the_protecting_gates_run_on_every_pull_request(self):

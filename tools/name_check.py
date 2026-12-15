@@ -38,7 +38,10 @@ tree is now, to lower it. One target, one GOT slot (issue #1172): a target that 
 more than one GOT cell (slot_conflicts) fails --strict (`GOT-SLOTS`) unless KNOWN_GOT_SLOTS records it with exactly
 those cells and why (`GOT-SLOTS-KNOWN`): the original has five such targets in 2.1.0, each cell inside its GOT and
 relocated to the target, recorded on 2026-12-14; check.py holds every cell to the GOT's bounds.
-Reads the objects tools/check.py built (run it first) and the user's own dump.
+Reads the objects tools/check.py built (run it first) and the user's own dump. In the same pass it collects the
+references to virtual tables that tools/gen_vtable_addresses.py derives its table from, and leaves them in check.py's
+cache folder with what they were collected from (collection_key), so that the vtable check after it reads no object
+again (friction audit B45).
 """
 
 from __future__ import annotations
@@ -50,6 +53,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dread import vtable_addresses  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WHOLE = ("call26", "jump26", "adrp+lo12", "got")
@@ -223,13 +227,23 @@ def slot_failures(doubled: list[tuple[object, list[int]]],
     return [(t, cells) for t, cells in doubled if t not in known or set(cells) != set(known[t][0])]
 
 
-def collect(version: str, only=None, slots: dict | None = None, regions: dict | None = None):
+def is_vtable(name: str) -> bool:
+    """Whether a demangled name is a class's virtual table (`vtable for X`): what tools/gen_vtable_addresses.py
+    collects."""
+    return name.startswith(vtable_addresses.PREFIX)
+
+
+def collect(version: str, only=None, slots: dict | None = None, regions: dict | None = None,
+            vtables: dict | None = None):
     """({(scope, symbol): references}, {symbol: demangled name}, code_of) over every object check.py built;
     code_of(address) is the masked code of the original's function at that address, or None. With
     `only(demangled name) -> bool`, the references to the names it accepts are collected instead, whether
     check.py resolves them or not (tools/gen_vtable_addresses.py derives what check.py resolves them to).
     `slots`, when given, gets every GOT cell the matching functions read, under what the cell holds
-    (slot_conflicts). `regions`, when given, gets the original's asmdiff.Original.region under "of" (shared)."""
+    (slot_conflicts). `regions`, when given, gets the original's asmdiff.Original.region under "of" (shared).
+    `vtables`, when given, gets in the same pass what collect(only=is_vtable) returns first, the references to the
+    virtual tables (main writes it for tools/gen_vtable_addresses.py: write_vtables): the matching functions whose
+    relocations name a vtable are checked a second time, with those names left unresolved."""
     import asmdiff
     import check
 
@@ -254,10 +268,21 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
     def word_at(address: int) -> int | None:
         data = original.data_at(address, 4)
         return int.from_bytes(data, "little") if data else None
+
+    def record(rep, res, rel: str, unresolved: set[str], into: dict) -> None:
+        """Each reference of `rep` to an `unresolved` name, at the address the original encodes, into `into`."""
+        for m in rep.mismatches:
+            if m.symbol in unresolved and m.kind in WHOLE and m.actual is not None and m.expected is not None:
+                target = m.actual - (m.expected - SENTINEL)
+                if m.kind in ("call26", "jump26"):
+                    target = through_thunks(target, original.sizes.get, word_at)
+                into[(rel if file_local(m.symbol) else "", m.symbol)].append((target, rel, res.address))
+    vtable_uses: dict[tuple[str, str], list[tuple[int, str, int]]] = defaultdict(list)
     for src, functions in loaded:
         rel = src.relative_to(ROOT).as_posix()
         diffs, _n, _f, targets = check.diff_with_targets(functions, original, by_name, names)
         unresolved: set[str] = set()
+        left: set[str] = set()   # the vtables, unresolved for `vtables` (as with only=is_vtable)
 
         def resolve(symbol: str, targets=targets, unresolved=unresolved) -> int:
             if only is not None:
@@ -271,6 +296,12 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
                 return SENTINEL
             return address
 
+        def resolve_vtables(symbol: str, targets=targets, left=left) -> int:
+            if is_vtable(names.get(symbol, symbol)):
+                left.add(symbol)
+                return SENTINEL
+            return targets(symbol) or 0
+
         for res in diffs:
             if not res.bytes_match:
                 continue
@@ -278,17 +309,62 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
             if slots is not None:
                 for cell, target in rep.got_slots:
                     slots.setdefault(target, set()).add(cell)
-            for m in rep.mismatches:
-                if m.symbol in unresolved and m.kind in WHOLE and m.actual is not None and m.expected is not None:
-                    target = m.actual - (m.expected - SENTINEL)
-                    if m.kind in ("call26", "jump26"):
-                        target = through_thunks(target, original.sizes.get, word_at)
-                    uses[(rel if file_local(m.symbol) else "", m.symbol)].append((target, rel, res.address))
+            record(rep, res, rel, unresolved, uses)
+            # (check_relocs resolves the symbols of the function's own relocations only)
+            if vtables is not None and any(is_vtable(names.get(r.symbol, r.symbol)) for r in res.relocs.values()):
+                record(asmdiff.check_relocs(res, original, resolve_vtables), res, rel, left, vtable_uses)
+    if vtables is not None:
+        vtables.update(vtable_uses)
 
     def code_of(address: int) -> bytes | None:
         size = original.sizes.get(address)
         return masked(original.data_at(address, size)) if size else None
     return uses, names, code_of
+
+
+def collection_key(version: str) -> str:
+    """What a collection over check.py's objects depends on: each source with its object's bytes, what every object's
+    diff reads whole (check.diff_inputs: the original, the diff code, the declarations, the tables), every name of
+    data/functions/, and this file's code. tools/gen_vtable_addresses.py takes the vtable references name_check
+    collected (write_vtables) only when it computes the same key."""
+    import hashlib
+    import json
+    import check
+
+    rows, _ = check.load_csv()
+    objects = []
+    for src in check.sources():
+        obj = check.object_path(version, src)
+        objects.append([src.relative_to(ROOT).as_posix(), check.digest(obj) if obj.is_file() else None])
+    parts = [objects, check.diff_inputs(version, rows, False), check.names_digest(rows),
+             check.digest(Path(__file__).resolve())]
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+
+def vtables_path(version: str) -> Path:
+    """Where main leaves its collection of the vtable references for tools/gen_vtable_addresses.py: check.py's cache
+    folder, beside the objects it was collected from."""
+    import check
+    return check.cache_dir(version) / "name_check_vtables.json"
+
+
+def write_vtables(version: str, key: str, refs: dict) -> None:
+    import check
+    check.write_json(vtables_path(version), {"key": key, "refs": refs})
+
+
+def read_vtables(version: str) -> dict[str, list[tuple[int, str, int]]] | None:
+    """The vtable references name_check last collected ({class: [(address, source, function)]}), when they were
+    collected from the objects and inputs there are now (collection_key); else None."""
+    import json
+    try:
+        saved = json.loads(vtables_path(version).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(saved, dict) or saved.get("key") != collection_key(version) or \
+            not isinstance(saved.get("refs"), dict):
+        return None
+    return {cls: [tuple(r) for r in rs] for cls, rs in saved["refs"].items()}
 
 
 def main() -> int:
@@ -301,7 +377,11 @@ def main() -> int:
     args = ap.parse_args()
     slots: dict = {}
     regions: dict = {}
-    uses, names, code_of = collect(args.version, slots=slots, regions=regions)
+    vtables: dict = {}
+    key = collection_key(args.version)
+    uses, names, code_of = collect(args.version, slots=slots, regions=regions, vtables=vtables)
+    if collection_key(args.version) == key:   # (nothing changed while it read: else gen_vtable_addresses collects)
+        write_vtables(args.version, key, vtable_addresses.refs_from(vtables, names))
     doubled = slot_conflicts(slots)
     slot_fails = slot_failures(doubled)
     print(f"name_check: {sum(len(c) for c in slots.values())} GOT cells read by matching functions for "
