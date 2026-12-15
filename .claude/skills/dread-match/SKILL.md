@@ -15,8 +15,9 @@ while one runs.
 
 ## Inputs (ask once if missing)
 
-- What to match: a unit, a class, or a list from `python tools/hubs.py --version 2.1.0 --ready`
-  (functions whose callees are done; the boot path has no priority while the port is on hold).
+- What to match: a unit, a class, or a list of addresses. Any status-`U` function may be chosen, best first by
+  similarity to matched code (owner, 2026-12-15); `python tools/hubs.py --version 2.1.0 --ready` lists those whose
+  callees are done. The boot path has no priority while the port is on hold.
 - The branch: `claude/<topic>-<YYYYMMDD>`, from `origin/main`.
 
 ## Hard rules (short form)
@@ -48,6 +49,7 @@ python tools/trymatch.py --version 2.1.0 <file.cpp>       # score per function, 
 python tools/trymatch.py --version 2.1.0 <file.cpp> -v    # side by side; read only
 python tools/gen_lift.py --version 2.1.0 --best <addr>    # the closest lifted draft, as a starting point to rewrite
 python tools/nearcopy.py --version 2.1.0 <LO> <HI>        # U functions that are near copies of matched ones
+python tools/nearcopy.py --version 2.1.0 --land --write   # lands the exact copies (then check.py --update)
 python tools/ghidra/decompile.py --version 2.1.0 <addr>   # Ghidra's view; read only, never copied
 ```
 
@@ -60,12 +62,20 @@ What usually moves a function, all of it ordinary source: the type and signednes
 (`u64` loop indices), a parameter by reference or by value, the order of declarations (stack order follows
 it) and of statements, a comparison written the other way round, an inline helper the original clearly had.
 
-**Readable first.** Don't add a barrier (`asm("" : "+r"(x))`), `volatile`, an empty `if`, an inlining
-attribute, a union around a member, an untyped store or an offset cast only to change what the compiler
-emits. One of these usually stands for a missing helper, a wrong field type or two variables merged into one:
-look for that. `python tools/fakematch.py --base origin/main --list` shows what the branch added, and
-`--unneeded-barriers` which barriers change nothing when taken out (one in three did, tree-wide). Readability
-outranks a match: if the function matches only with one of them, the version without it is the one to keep.
+**Readable first.** Write without the steering forms first: a barrier (`asm("" : "+r"(x))`), `volatile`, an empty
+`if`, an inlining attribute, a union around a member, an untyped store or an offset cast used only to change what
+the compiler emits. One of these usually stands for a missing helper, a wrong field type or two variables merged
+into one: look for that. `python tools/fakematch.py --base origin/main --list` shows what the branch added, and
+`--unneeded-barriers` which barriers change nothing when taken out (one in three did, tree-wide).
+
+When nothing else matches, a byte match that needs an empty barrier, an inlining attribute or a union around a
+member keeps the form and lands as `O`, counted outside the clean headline until it is cleaned up (owner,
+2026-12-15; #1273). Every function that needs the form carries `// CLEANUP(steering): <the form>: <what it
+reproduces>` in the comment lines directly above its definition, wherever the form sits (a union may sit in the
+layout of the unit's own header, never in another header). `python tools/fakematch.py --cleanup` lists such
+functions, marked or not. `volatile`, an empty `if`, an untyped store, an offset cast and an unset local still
+never stay. Padding statics only in `tools/gen_reflection.py`'s form and names (`unk_statics_...`), with the mark
+on each function of the file.
 
 ## When it does not match (about 30 to 60 minutes a function)
 
@@ -78,8 +88,10 @@ What the last `KIND` line says decides where the function goes.
      `python tools/equiv_test.py --version 2.1.0 <file.cpp> --write`. It tries two proofs, the
      register-renaming walk and the symbolic proof, then runs the emulator test as a cross-check. Only
      `proved` makes it *verified equivalent* (owner, 2026-12-01): it stays in `src/` and counts as done (the
-     row in `data/equivalence.csv` names the proof; `check.py` fails it when the code changes). `tested` (the
-     emulator test passed, no proof held) is tier 3 and does not count.
+     row in `data/equivalence.csv` names the proof; when the code changes, `check.py --update` writes the row
+     `stale`, an `EQUIV-DEMOTE` line, and it no longer counts until proved again). `tested` (the emulator test
+     passed, no proof held) is tier 3 and does not count. The prover and tier-3 machinery is frozen (owner,
+     2026-12-15): no new provers or rule rises.
 2. **Anything else, or no `proved`:** it does not count, and it is a draft, not a source of `src/` (owner,
    2026-11-13). There is no exception for a function the port needs while the port is on hold (owner,
    2026-11-17; `CLAUDE.md`, "Purpose and completion").
@@ -88,7 +100,8 @@ What the last `KIND` line says decides where the function goes.
    files it under `drafts/` with a graded row, where nothing builds it and the work is not lost.
 3. A `NON_MATCHING(minor)` function that calls or refers to something the original does not (or lacks
    something it has) names it in its note, by address or import name, with why it is harmless.
-   `python tools/ref_check.py --version 2.1.0 <file.cpp>` lists what differs; `check.py` fails an unnamed one.
+   `python tools/ref_check.py --version 2.1.0 <file.cpp>` lists what differs; `check.py` warns on an unnamed
+   one (a `REFS` line, #1275).
 
 Reflection boilerplate (`refl_GetClass`, `refl_InitClass`) is the exception: it must match, through the
 shared template.
@@ -100,26 +113,27 @@ When the work is ready to review (a class, a hub cluster, or any coherent set):
 ```sh
 git fetch origin main && git merge origin/main
 python tools/verify.py --version 2.1.0                    # generators, check --update, progress, policy, decl_check
-python tools/decl_check.py --strict --base origin/main    # no new copy, conflict or type difference
+python tools/decl_check.py --conflicts --base origin/main # no new conflicting declaration (a copy is reported)
 python tools/name_check.py --version 2.1.0 --strict
 python tools/port_sweep.py --version 2.1.0 --jobs 8                       # the sources still compile for x86-64
 python -m unittest discover -s tools/tests -t .           # when a tool changed
 ```
 
-`verify.py` must end in PASS: no `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line. On
-a conflict in `data/functions/`, take `origin/main`'s files and let `check.py --update` derive the statuses
-again; never merge them by hand. Then:
+`verify.py` must end in PASS: no `REGRESSION`, `DUPLICATE`, `EQUIV` (a row that says `pass`, or an older digest
+format: `equiv_test.py --restamp --write` when the code is unchanged) or hand-written `RELOC` line. `REFS` and
+`EQUIV-DEMOTE` are warnings, which `verify.py` prints as `NOTE` lines: name the reference in the note, and commit
+the demoted row. On a conflict in `data/functions/`, take `origin/main`'s files and let `check.py --update` derive
+the statuses again; never merge them by hand. Then:
 
 - Commit with a message that says what changed. The pull request's "What this changes" is the journal entry (what
   matched, what did not and why, anything reusable); leave `docs/JOURNAL.md` and `docs/HANDOFF.md` alone unless
   you are the session that merges.
-- `git push -u origin <branch>`, then open the pull request with the template's headings (What this changes
-  / Progress / Cost / Checklist); give matching and done before and after from `tools/progress.py`, and the
-  cost line from `tools/batch/lean/usage.py session` (`.claude/skills/dread-worker-setup`, section 5).
-- **Who merges:** the coordinator of the work. If this session is, merge once the required checks are green
-  with `gh pr merge <n> --merge`, never `--admin`; then regenerate the handoff table and the status card
-  (`tools/progress.py --slice boot --handoff`, `tools/status_card.py --write`) on the next branch. A sweeping
-  change of `main` is the owner's to merge.
+- `git push -u origin <branch>`, then open the pull request with the template's headings, without a cost line
+  (`.claude/skills/dread-worker-setup`, section 5); give done before and after from `tools/progress.py` (done,
+  the headline and `U` left; `--status` adds the matching line and the table by status).
+- **Who merges:** the coordinator of the work, by the `/dread-merge` procedure
+  (`bash .claude/skills/dread-merge/merge.sh <n>`: `CLEAN` at the checked head, `--match-head-commit`), never
+  `--admin`. The round's refresh is the merging session's (`.claude/skills/dread-merge`, "After a merge").
 
 ## Report
 

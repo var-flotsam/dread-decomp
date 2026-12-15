@@ -15,9 +15,11 @@ Arguments: `$ARGUMENTS` (the lane, then optionally the pull requests to board; a
 
 ## Before building
 
-1. **Is it yours to land?** A train merges other sessions' pull requests. Only the merging session builds one, and
-   the owner still merges major, sweeping revisions of `main`: leave such a pull request out (name the numbers to
-   board) and ask.
+1. **Is it yours to land?** A train merges other sessions' pull requests. Only the merging session builds one. It
+   may board a sweeping revision of `main` and says so in the train's pull request (the owner's decision of
+   2026-12-15 on the friction audit's 2.9), but leaves out what stays the owner's (/dread-merge, step 1): a pull
+   request that touches `.claude/settings.json` or `tools/hooks/` before the owner reviewed it, and one that decides
+   an L or S matter or a new relocation class (name the numbers to board, and ask).
 2. **Nothing else is merging.** No other train is open and no merge.sh run is alive (it holds
    `dread-merge.lock` in the git common directory). While the train is open, merge nothing else into `main`.
 3. **The table driver.** `python tools/table_merge.py --check`. Without it two members that add rows to one

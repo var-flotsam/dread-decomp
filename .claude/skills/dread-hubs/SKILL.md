@@ -8,9 +8,11 @@ description: Run a canonical-header batch in var-flotsam/dread-decomp (one decla
 Goal: every `fn_<addr>` / `g_unk_<addr>` that more than one file uses is declared once, in a header
 under `include/`, with one real-typed signature (CLAUDE.md, "One declaration per shared symbol").
 `python tools/decl_check.py` measures the debt (`--list`, `--symbol NAME`, `--definition-types`). CI runs
-`--strict --base origin/main`, which fails a pull request that adds a conflicting signature, a local copy
-of a symbol `include/` declares, one more identical copy of any shared symbol, or a definition whose types
-are newly not its declaration's.
+`--conflicts --base origin/main` (the same as `--base`), which fails a pull request that adds a conflicting
+signature, newly declares a symbol `include/` declares with other types than the header's, or has a definition
+whose types are newly not its declaration's. An identical copy is reported, never failed (the owner's decision 5,
+2026-12-15, #1274; `--strict` lists every copy): copies pile up between batches, and a batch of this skill is the
+periodic clean-up that reconciles them.
 
 Run Python as `.venv/Scripts/python` from the repository root (Git Bash; forward slashes).
 
@@ -86,14 +88,15 @@ hand-written includers; objects go to `build/baseline/obj/`, so parallel agents 
   (`src/clones`, `src/reflection*`, `src/lifted`, `src/tables`) and a commit message.
 - The orchestrator reruns the generators named (`gen_clones.py`, `gen_statics.py`, `gen_tables.py`,
   `gen_lift.py --prune`), runs `check.py --version 2.1.0 --update` once (no `REGRESSION`, `DUPLICATE`,
-  `EQUIV`, `REFS` or `RELOC` line; an `EQUIV` line means a header change altered the code of a function
-  that was verified equivalent: run `equiv_test.py --write` on its file again), `decl_check.py --strict
-  --base origin/main` (PASS), `name_check.py --version 2.1.0 --strict`, `policy_check.py --base origin/main` and
+  `EQUIV` or `RELOC` line; an `EQUIV-DEMOTE` line means a header change altered the code of a function that
+  was verified equivalent, and `--update` wrote its row `stale`: commit that, or run `equiv_test.py --write` on
+  its file again to prove it anew; `REFS` is a warning, #1275), `decl_check.py --conflicts --base origin/main`
+  (PASS), `name_check.py --version 2.1.0 --strict`, `policy_check.py --base origin/main` and
   `port_sweep.py --version 2.1.0 --jobs 8`, and commits per step with its session's own attribution lines. After any
   `decl_plan.py --write` and `hub_migrate.py` run, the full `check.py` is not optional: the migration
   skips files that already fail to compile.
 - The orchestrator is the coordinator of the batch: it opens the pull request (the template's headings)
-  and merges it once the required checks are green, with `gh pr merge <n> --merge`, never `--admin`.
+  and merges it by the `/dread-merge` procedure (`bash .claude/skills/dread-merge/merge.sh <n>`), never `--admin`.
 
 ## 4. What to pick
 
