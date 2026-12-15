@@ -287,7 +287,7 @@ class Cap(unittest.TestCase):
         from unittest import mock
         import contextlib
         import io
-        crash = ["Traceback (most recent call last):", "FileNotFoundError: gone"]
+        crash = ["Traceback (most recent call last):", "KeyError: 'gone'"]   # (a missing file is run again: below)
         self.assertTrue(grader.crashed(crash, "7100000100", 1))
         self.assertTrue(grader.crashed([], "7100000100", 139))
         self.assertFalse(grader.crashed(DIFFERS, "7100000100", 1))
@@ -314,6 +314,61 @@ class Cap(unittest.TestCase):
             self.assertTrue(printed[0].startswith("RUN CRASHED"))
             # the same text, rerun, is graded for the first time, not replayed as ALREADY GRADED 0
             self.assertEqual(printed[1], "ATTEMPT 1 of 2 graded (best 87.5%). 1 left.")
+
+    def run_try(self, replies, budget=2, runs=1):
+        """main() `runs` times on one file against stand-in trymatch runs (`replies`: (returncode, lines) each);
+        the last line printed by each, every line of the last, and the replies left over."""
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "queue.json").write_text(json.dumps([running(budget=budget)]), encoding="utf-8")
+
+            def fake(cmd, **kw):
+                code, lines = replies.pop(0)
+                return mock.Mock(returncode=code, stdout="\n".join(lines) + "\n", stderr="")
+
+            last, codes = [], []
+            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake), \
+                    mock.patch.object(grader, "verifier_refusal", lambda: None):
+                for _ in range(runs):
+                    buf = io.StringIO()
+                    with mock.patch.object(grader.sys, "argv", ["try.py", "src/game/CFoo/CFoo_Get_l000100.cpp"]), \
+                            contextlib.redirect_stdout(buf):
+                        codes.append(grader.main())
+                    last.append(buf.getvalue().strip().splitlines())
+            state = json.loads((out / "attempts" / "7100000100.json").read_text(encoding="utf-8"))
+        return last, codes, state
+
+    def test_a_run_that_fails_on_a_file_deleted_under_it_is_run_again_and_not_charged(self):
+        # (another worker's draft under src/ deleted while trymatch's tree-wide checks read the tree)
+        gone = ["  87.5%  0x7100000100  fn_7100000100  orig 200 B, ours 204 B, 6 differing insns",
+                "Traceback (most recent call last):",
+                "FileNotFoundError: [Errno 2] No such file or directory: 'src/game/CFoo/CFoo_Set_l000200.cpp'"]
+        replies = [(1, gone), (1, DIFFERS)]
+        printed, codes, state = self.run_try(replies)
+        self.assertEqual(replies, [])                     # run once more at once
+        self.assertTrue(printed[0][0].startswith("RETRIED: the first run failed on a file that was missing"))
+        self.assertEqual(printed[0][-1], "ATTEMPT 1 of 2 graded (best 87.5%). 1 left.")
+        self.assertEqual(len(state["graded"]), 1)
+        # a build failure that names a missing file: the retry builds, and the free build failures are untouched
+        replies = [(2, ["fatal error: no such file or directory: 'src/game/CFoo/CFoo_Set_l000200.cpp'"]),
+                   (1, DIFFERS)]
+        printed, codes, state = self.run_try(replies)
+        self.assertEqual((replies, codes, state["build_failures"]), ([], [1], 0))
+        self.assertEqual(len(state["graded"]), 1)
+
+    def test_a_text_s_own_missing_include_is_graded_as_before(self):
+        own = (2, ["src/game/CFoo/CFoo_Get_l000100.cpp:1:10: fatal error: 'game/Nope.h' file not found"])
+        replies = [own, own]
+        printed, codes, state = self.run_try(replies)
+        self.assertEqual(replies, [])                      # one retry only
+        self.assertEqual((codes, state["build_failures"]), ([2], 1))
+        self.assertTrue(printed[0][-1].startswith("BUILD FAILURE 1 (not an attempt"))
+        # an ordinary differs or match run is never run twice
+        replies = [(1, DIFFERS + ["  note: file not found in the cache"]), (0, MATCH)]
+        self.run_try(replies)
+        self.assertEqual(replies, [(0, MATCH)])
 
     def test_no_early_stop_line_changes_nothing(self):
         s = self.state()

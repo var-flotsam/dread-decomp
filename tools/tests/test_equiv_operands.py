@@ -490,5 +490,217 @@ class LaterInputsKeepAFail(unittest.TestCase):
         self.assertEqual(equiv_test.OPERAND_INPUTS[self.A][0], [(42, {("r", 0): 7}), (52, {equiv_test.ALIAS: 1})])
 
 
+# --- the word a compared side was loaded from (2026-12-15, #1183) -----------------------------------------------
+
+try:
+    from tools.tests import test_equiv_guards as guards
+except Exception:  # pragma: no cover
+    guards = None
+
+
+class LoadTarget(unittest.TestCase):
+    """pcode_emu.load_target (encodings checked against capstone)."""
+
+    def test_one_register_loads(self):
+        for w, want in ((0xF9415F18, (24, 8)),     # ldr x24, [x24, #0x2b8]
+                        (0x39402003, (3, 1)),      # ldrb w3, [x0, #8]
+                        (0x79400020, (0, 2)),      # ldrh w0, [x1]
+                        (0xB9800000, (0, 4)),      # ldrsw x0, [x0]
+                        (0x39C00020, (0, 1)),      # ldrsb w0, [x1]
+                        (0x78C00020, (0, 2)),      # ldursh w0, [x1]
+                        (0xF8400000, (0, 8)),      # ldur x0, [x0]
+                        (0x38401C20, (0, 1)),      # ldrb w0, [x1, #1]!
+                        (0xB8404420, (0, 4)),      # ldr w0, [x1], #4
+                        (0xF8606800, (0, 8)),      # ldr x0, [x0, x0]
+                        (0xBD4AEE60, (100, 4)),    # ldr s0, [x19, #0xaec]
+                        (0xBC404020, (100, 4)),    # ldur s0, [x1, #4]
+                        (0xFD400660, (100, 8))):   # ldr d0, [x19, #8]
+            self.assertEqual(pcode_emu.load_target(w), want, hex(w))
+
+    def test_other_words_are_none(self):
+        for w in (0xF9000002,     # str x2, [x0]
+                  0xF9800000,     # prfm pldl1keep, [x0]
+                  0x3DC00000,     # ldr q0, [x0]
+                  0x08DFFE68,     # ldarb w8, [x19]
+                  0xF940001F,     # ldr xzr, [x0]
+                  0xA9400440,     # ldp x0, x1, [x2]
+                  0xB4000040,     # cbz x0, #8
+                  0xD503201F):    # nop
+            self.assertIsNone(pcode_emu.load_target(w), hex(w))
+
+    def test_one_register_stores(self):
+        self.assertEqual(pcode_emu.store_source(0xF9000002), (2, 8))     # str x2, [x0]
+        self.assertEqual(pcode_emu.store_source(0xB9000402), (2, 4))     # str w2, [x0, #4]
+        self.assertIsNone(pcode_emu.store_source(0xF9415F18))            # ldr x24, [x24, #0x2b8]
+        self.assertIsNone(pcode_emu.store_source(0xB900001F))            # str wzr, [x0]
+
+
+@unittest.skipIf(guards is None or guards.pcode_emu is None, "pyelftools or capstone is not installed")
+class SideLoads(unittest.TestCase):
+    """Machine.side_loads on a run: `ldr x0, [x19, #8]; cbz w0` says the null check's side came from x19 + 8."""
+
+    def setUp(self):
+        saved = dict(pcode_emu.OPNAMES)
+        pcode_emu.set_opcodes(guards.OPCODES)
+        self.addCleanup(lambda: (pcode_emu.OPNAMES.clear(), pcode_emu.OPNAMES.update(saved)))
+
+    def code(self, between=()):
+        g = guards
+        return [g.MOV_X21_LR, g.ADRP_X19, g.ADD_X19_800, g.LDR_X0_X19_8, *between, g.CBZ_W0_20,
+                g.NOP, g.NOP, g.NOP, g.NOP, g.MOV_LR_X21, g.RET]
+
+    def test_a_null_check_of_a_loaded_word_names_the_word(self):
+        m = guards.run(self.code(), 3, {("m", guards.G + 8): 0})
+        self.assertEqual(m.ocompares[0][:3], (guards.A + 16, 0, 0))
+        self.assertEqual(m.side_loads[("o", 0, 0)], (("m", guards.G + 8), 0, 4))
+
+    def test_a_spilled_and_reloaded_value_names_the_word_it_was_first_loaded_from(self):
+        g = guards
+        ldr_x2_x19_16 = 0xF9400A62   # ldr x2, [x19, #0x10]
+        ops = {ldr_x2_x19_16: [(g.OPCODES["INT_ADD"], (1, 0x100, 8), (g._x(19), (0, 16, 8))),
+                               (g.OPCODES["LOAD"], g._x(2), ((0, 3, 8), (1, 0x100, 8)))]}
+        with unittest.mock.patch.dict(g.OPS, ops):
+            m = g.run(self.code([]).copy()[:3] + [ldr_x2_x19_16, g.STR_X2_X19_8] + self.code()[3:], 3,
+                      {("m", g.G + 16): 0})
+        self.assertEqual(m.ocompares[0][1:3], (0, 0))
+        self.assertEqual(m.side_loads[("o", 0, 0)], (("m", g.G + 16), 0, 4))
+
+    def test_a_register_changed_after_its_load_names_nothing(self):
+        m = guards.run(self.code([guards.MOV_X0_X19]), 3, {("m", guards.G + 8): 0})
+        self.assertTrue(m.ocompares)
+        self.assertEqual(m.side_loads, {})
+
+
+class _At:
+    """What pcode_emu.Machine.input_at reads of a run."""
+
+    def __init__(self, calls=0, read_at=(), first=None, out_bytes=None):
+        self.calls, self.read_at, self._first_read = calls, dict.fromkeys(read_at, 0), dict(first or {})
+        self.out_bytes = dict(out_bytes or {})
+
+
+class InputAt(unittest.TestCase):
+    W = 0x5000_0000_2000
+
+    def at(self, m, a, n):
+        return pcode_emu.Machine.input_at(m, a, n)
+
+    def test_the_input_s_word_read_before_any_write(self):
+        self.assertEqual(self.at(_At(0, [self.W], {self.W: 0}), self.W + 4, 4), (("m", self.W), 4))
+
+    def test_a_word_read_first_before_the_last_call_is_what_that_call_leaves(self):
+        self.assertEqual(self.at(_At(2, [self.W], {self.W: 1}), self.W, 8), (("w", (2, self.W)), 0))
+        self.assertEqual(self.at(_At(2), self.W, 8), (("w", (2, self.W)), 0))     # (one the function wrote)
+
+    def test_an_out_parameter_word_a_call_filled(self):
+        stack = pcode_emu.STACK_LO + 0x100
+        outs = {stack + i: ((3, 1, 8), stack, 8) for i in range(8)}
+        self.assertEqual(self.at(_At(3, out_bytes=outs), stack + 2, 1), (("o", (3, 1, 8)), 2))
+        self.assertIsNone(self.at(_At(3, out_bytes=outs), stack + 4, 8))           # (past the word)
+
+    def test_no_input_for_a_local_a_word_the_function_wrote_first_or_a_split_load(self):
+        self.assertIsNone(self.at(_At(1), pcode_emu.STACK_LO + 0x100, 8))
+        self.assertIsNone(self.at(_At(0), self.W, 8))
+        self.assertIsNone(self.at(_At(0, [self.W], {self.W: 0}), self.W + 4, 8))
+
+
+class _Based:
+    def __init__(self, ocompares=(), side_loads=None, compares=(), fcompares=(), out_words=()):
+        self.ocompares, self.compares, self.fcompares = list(ocompares), list(compares), list(fcompares)
+        self.side_loads, self.out_words = dict(side_loads or {}), list(out_words)
+
+
+class LoadVariants(unittest.TestCase):
+    W = 0x5000_0000_2000
+    M = ("m", W)
+    ALL = (1 << 64) - 1
+
+    def lv(self, base, aim=frozenset({0x100}), held=lambda k: 0, pointer=0x5000_0700_0100, **kw):
+        return equiv_test.load_variants(base, lambda pc: True, aim, {}, held, pointer, **kw)
+
+    def test_a_null_pointer_takes_a_valid_object_and_other_values(self):
+        base = _Based([(0x100, 0, 0, 8)], {("o", 0, 0): (self.M, 0, 8)})
+        self.assertEqual(self.lv(base), [(self.M, 1), (self.M, self.ALL), (self.M, 0x5000_0700_0100)])
+
+    def test_a_field_in_the_high_half_keeps_the_rest_of_the_word(self):
+        base = _Based([(0x100, 0, 0, 4)], {("o", 0, 0): (self.M, 4, 4)})
+        self.assertEqual(self.lv(base, held=lambda k: 0x2222_2222),
+                         [(self.M, 0x1_2222_2222), (self.M, 0xFFFF_FFFF_2222_2222)])
+
+    def test_a_non_null_pointer_takes_null(self):
+        base = _Based([(0x100, 0x5000_1234_0000, 0, 8)], {("o", 0, 0): (self.M, 0, 8)})
+        self.assertEqual(self.lv(base, held=lambda k: 0x5000_1234_0000)[0], (self.M, 0))
+
+    def test_a_flag_bit_is_flipped_in_the_byte_it_was_loaded_from(self):
+        base = _Based([(0x100, 0x2B, 0x2A, 4)], {("o", 0, 0): (self.M, 3, 1)})
+        self.assertEqual(self.lv(base, held=lambda k: 0x2B00_0000)[0], (self.M, 0x2A00_0000))
+
+    def test_the_run_s_key_is_kept_a_callee_s_write_or_an_out_parameter(self):
+        for key in (("w", (2, self.W)), ("o", (3, 1, 0))):
+            base = _Based([(0x100, 0, 0, 8)], {("o", 0, 0): (key, 0, 8)})
+            self.assertEqual(self.lv(base)[0], (key, 1))
+
+    def test_a_register_compare_s_loaded_side_is_set_to_the_other(self):
+        base = _Based(compares=[(0x100, 7, 9)], side_loads={("c", 0, 1): (self.M, 0, 8)})
+        self.assertEqual(self.lv(base, held=lambda k: 9), [(self.M, 7), (self.M, 8), (self.M, 6)])
+
+    def test_nothing_for_a_compare_off_aim_or_a_word_not_mutable(self):
+        base = _Based([(0x100, 0, 0, 8)], {("o", 0, 0): (self.M, 0, 8)})
+        self.assertEqual(self.lv(base, aim=frozenset({0x104})), [])
+        self.assertEqual(self.lv(base, mutable=lambda w: False), [])
+        w = _Based([(0x100, 0, 0, 8)], {("o", 0, 0): (("w", (1, self.W)), 0, 8)})
+        self.assertEqual(self.lv(w, mutable=lambda w: w != self.W), [])
+
+    def test_a_switch_bound_takes_every_index(self):
+        base = _Based([(0x100, 9, 3, 4)], {("o", 0, 0): (self.M, 0, 1)})
+        got = equiv_test.load_variants(base, lambda pc: True, {0x100}, {0x100: 3}, lambda k: 9, 0)
+        self.assertEqual([v for _, v in got], [0, 1, 2, 3])
+
+
+CBZ_X8_8 = 0xB4000048   # cbz x8, #8
+
+
+class _NullOracle(_Oracle):
+    """`cbz x8, +8; nop; nop` where x8 was loaded from W, null in the only run: no byte pattern flips a null check
+    (both sides are 0), and W is read past the words the operand phase takes as sources (OPERAND_WORDS: a field
+    read late, through other pointers); the word it was loaded from does."""
+    CODE = words(CBZ_X8_8, NOP, NOP)
+    W = 0x5000_0000_2000
+    EARLIER = [0x5000_0001_0000 + 8 * i for i in range(equiv_test.OPERAND_WORDS)]
+
+    def __init__(self, base_runs):
+        super().__init__(base_runs)
+        self.orig.sizes[self.A] = 12
+
+    def machine(self, seed, inside, image_word, lift, preset, dicts, ovr, track, a):
+        return type("M", (), {"x": staticmethod(lambda k: 0), "peek": staticmethod(lambda w, n: 0),
+                              "reg": staticmethod(lambda off, n: 0)})
+
+    def run_original(self, a, seed, ovr):
+        self.tried.append(dict(ovr))
+        return self.null_run(ovr.get(("m", self.W), 0))
+
+    @classmethod
+    def null_run(cls, v):
+        a = cls.A
+        r = _Run({a, a + 8} if v == 0 else {a, a + 4, a + 8}, {(a, v == 0)}, [(a, v, 0, 8)])
+        r.side_loads, r.read_words = {("o", 0, 0): (("m", cls.W), 0, 8)}, [*cls.EARLIER, cls.W]
+        return r
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class OperandRoundsLoads(unittest.TestCase):
+    def test_a_null_check_of_a_loaded_pointer_goes_the_other_way(self):
+        oracle = _NullOracle([(0, {}, _NullOracle.null_run(0))])
+        self.assertEqual(equiv_test.operand_rounds(oracle, _NullOracle.A), 1)
+        self.assertEqual(oracle.runs[-1][1], {("m", _NullOracle.W): 1})
+        self.assertFalse(equiv_test.coverage_incomplete(oracle, _NullOracle.A))
+
+    def test_without_them_it_stays_one_way(self):
+        oracle = _NullOracle([(0, {}, _NullOracle.null_run(0))])
+        with unittest.mock.patch.object(equiv_test, "LOAD_VARIANTS", False):
+            self.assertEqual(equiv_test.operand_rounds(oracle, _NullOracle.A), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

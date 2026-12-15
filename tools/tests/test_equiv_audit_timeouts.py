@@ -353,6 +353,25 @@ class Times(unittest.TestCase):
                              {1: [M(None, "DISAGREES", TODAY - 1), M(240.0, "TIMED OUT", TODAY, PR)]})
             self.assertFalse(path.with_name(path.name + ".tmp").exists())
 
+    def test_the_times_are_written_under_a_lock_beside_the_file(self):
+        # (build/equiv-times.csv is shared by both self-hosted runners and every worktree's build junction: a second
+        # writer waits for the first instead of replacing the file with a merge that lacks the first one's entries)
+        from dread import runlock
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "build" / "equiv-times.csv"
+            equiv_audit.record(path, {1: M(10.0, "agrees", TODAY)}, TODAY)
+            self.assertFalse(path.with_name(path.name + ".lock").exists())   # (released)
+            lines = []
+            with equiv_audit.times_lock(path, wait=0, say=lines.append):
+                self.assertTrue(path.with_name(path.name + ".lock").exists())
+                with mock.patch.object(equiv_audit, "TIMES_WAIT", 0.0), redirect_stdout(io.StringIO()):
+                    with self.assertRaises(runlock.Busy):
+                        equiv_audit.record(path, {2: M(20.0, "agrees", TODAY)}, TODAY)
+            self.assertEqual(equiv_audit.read_times(path), {1: [M(10.0, "agrees", TODAY)]})
+            equiv_audit.record(path, {2: M(20.0, "agrees", TODAY)}, TODAY)
+            self.assertEqual(sorted(equiv_audit.read_times(path)), [1, 2])
+            self.assertEqual([p.name for p in path.parent.iterdir()], ["equiv-times.csv"])   # (no temporary left)
+
     def test_an_unreadable_times_file_is_no_times(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "t.csv"
