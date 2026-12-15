@@ -155,12 +155,9 @@ static inline bool TargetBehind(UnkChozoWarriorAI_l4990ac* self, UnkActor* targe
 }
 
 void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
-    UnkTrackQuery query;
     if (UnkAnimationComponent* animation = self->owner->animation) {
         if (self->waiting) {
-            query.cls = fn_7100c624f8();
-            query.result = nullptr;
-            query.value = -1.0f;
+            UnkTrackQuery query = {fn_7100c624f8(), nullptr, -1.0f};
             fn_710117b08c(animation, &query);
             if (!query.result || !reinterpret_cast<UnkTweakTrackRecord_l4990ac*>(query.result)->playing) {
                 self->waiting = false;
@@ -175,10 +172,16 @@ void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
             }
             UnkChozoWarriorGrab_l4990ac& grab = self->grab;
             if (grab.active) {
+                // The grab's start request: action 2 on all timeline layers.
+                base::reflection::UnkReflTypeIdArg action;
+                base::reflection::UnkReflTypeIdArg layers;
                 if (grab.started) {
                     grab.started = false;
-                    base::reflection::refl_EmitU32(animation, 0xc70c86aaade0d244, 0xf4061ff25a2163d6, 2,
-                                                   &g_action_blend_time_default, &g_anim_time_ref_start);
+                    action.id = 2;
+                    layers.id = base::global::timeline::AllLayers().bits;
+                    CAnimationComponent_SendActionToTrack(animation, 0xc70c86aaade0d244, 0xf4061ff25a2163d6, &action,
+                                                          &g_action_blend_time_default, &g_anim_time_ref_start,
+                                                          &layers);
                 }
                 grab.time += dt;
                 if (grab.time >= Tunable().grab_time) {
@@ -187,9 +190,7 @@ void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
                     if (UnkAnimationComponent* target_animation =
                             static_cast<UnkAnimationComponent*>(target->field_0x220)) {
                         // The target's grapple-track progress goes to the animation as "Factor".
-                        query.cls = fn_7100d001f8();
-                        query.result = nullptr;
-                        query.value = -1.0f;
+                        UnkTrackQuery query = {fn_7100d001f8(), nullptr, -1.0f};
                         fn_710117b08c(target_animation, &query);
                         if (query.result) {
                             UnkGrappleTrackRecord_l4990ac* track =

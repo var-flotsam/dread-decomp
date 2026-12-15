@@ -3786,7 +3786,7 @@ address,size,name,name_source,subsystem,status
 0x71003b02e8,4,fn_71003b02e8,unknown,game/ai?,O
 0x71003b02ec,4,fn_71003b02ec,unknown,game/ai?,O
 0x71003b02f0,16,fn_71003b02f0,unknown,game/ai?,O
-0x71003b0300,1108,fn_71003b0300,unknown,game/ai?,U
+0x71003b0300,1108,fn_71003b0300,unknown,game/ai?,O
 0x71003b0754,724,CBossAIComponent_OnStartCombat,inferred,game/ai?,O
 0x71003b0a28,220,CBossAIComponent_StartDamageFX,inferred,game/ai?,O
 0x71003b0b04,28,CBossAIComponent::refl_GetDynamicClass,reflection,game/ai,O

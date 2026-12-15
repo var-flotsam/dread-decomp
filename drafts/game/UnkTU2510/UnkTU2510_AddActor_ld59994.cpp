@@ -76,8 +76,24 @@ struct UnkOwner_d59994 {
 static_assert(__builtin_offsetof(UnkOwner_d59994, second) == 0x90, "layout");
 static_assert(__builtin_offsetof(UnkOwner_d59994, records) == 0xbc, "layout");
 
+// A counted reference to a weak handle, held for the length of a scope.
+struct UnkHeldWeakRef_d59994 {
+    WeakHandle* handle;
+
+    explicit UnkHeldWeakRef_d59994(WeakHandle* h) : handle(h) {
+        if (handle)
+            ++handle->ref_count;
+    }
+    ~UnkHeldWeakRef_d59994() {
+        if (handle) {
+            if (--handle->ref_count == 0)
+                handle->vf_0x10();
+        }
+    }
+};
+
 template <class Tag, void (*Reserve)(UnkSlotArray_d59994<Tag>*, u32)>
-static inline void Append(UnkSlotArray_d59994<Tag>* self, const UnkRefPtr& value) {
+static inline void Append(UnkSlotArray_d59994<Tag>* self, WeakHandle* value) {
     u32 n = self->count;
     u32 c = self->capacity;
     if (c <= n && self->step != 0)
@@ -88,18 +104,21 @@ static inline void Append(UnkSlotArray_d59994<Tag>* self, const UnkRefPtr& value
     Reserve(self, c);
     WeakHandle** slot = &self->data[self->count];
     *slot = nullptr;
-    AssignRef(reinterpret_cast<UnkRefObject**>(slot), value.field_0x0);
+    if (value) {
+        ++value->ref_count;
+        if (WeakHandle* old = *slot) {
+            if (--old->ref_count == 0)
+                old->vf_0x10();
+        }
+        *slot = value;
+    }
     ++self->count;
 }
 
 void fn_7100d59994(UnkOwner_d59994* self, UnkActor_d59994* actor) {
     {
-        UnkRefPtr ref;
-        WeakHandle* handle = GetWeakHandle(actor);
-        if (handle)
-            ++handle->ref_count;
-        ref.field_0x0 = handle;
-        Append<UnkTagA_d59994, fn_71007ed25c>(&self->first, ref);
+        UnkHeldWeakRef_d59994 ref(GetWeakHandle(actor));
+        Append<UnkTagA_d59994, fn_71007ed25c>(&self->first, ref.handle);
     }
     if (!actor->linked) {
         actor->owner = self;
@@ -126,10 +145,6 @@ void fn_7100d59994(UnkOwner_d59994* self, UnkActor_d59994* actor) {
             return;
         }
     }
-    UnkRefPtr ref;
-    WeakHandle* handle = GetWeakHandle(actor);
-    if (handle)
-        ++handle->ref_count;
-    ref.field_0x0 = handle;
-    Append<UnkTagB_d59994, fn_7100864cec>(&self->second, ref);
+    UnkHeldWeakRef_d59994 ref(GetWeakHandle(actor));
+    Append<UnkTagB_d59994, fn_7100864cec>(&self->second, ref.handle);
 }
