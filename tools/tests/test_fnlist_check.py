@@ -93,10 +93,12 @@ class AgainstBase(unittest.TestCase):
         # exact paths (the set itself is derived in tools/tests/test_decomp_paths.py); export scripts that write
         # untracked files under build/ waive nothing
         for p in ("tools/gen_functions_csv.py", "data/library_symbols.csv", "tools/dread/library.py",
-                  "data/names.csv", "tools/recon/reflection.py"):
+                  "tools/recon/reflection.py"):
             self.assertEqual(fc.generator_inputs([p]), [p])
+        # data/names.csv changes names only: no waiver (friction audit B46)
         for p in ("data/functions/main_00.csv", "tools/check.py", "src/foo.cpp", "tools/recon/eh_frame.py",
-                  "tools/ghidra/analyze.py", "tools/dread/library.py.orig", "tools/dread/other.py"):
+                  "tools/ghidra/analyze.py", "tools/dread/library.py.orig", "tools/dread/other.py",
+                  "data/names.csv"):
             self.assertEqual(fc.generator_inputs([p]), [], p)
 
     def test_a_generator_change_waives_nothing_without_a_regeneration(self):

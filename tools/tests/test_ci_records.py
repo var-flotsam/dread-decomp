@@ -120,12 +120,14 @@ class Case(unittest.TestCase):
 class Steps(Case):
     def test_no_record_means_the_step_runs(self):
         self.assertFalse(self.have("abi"))
-        self.assertFalse(self.have("fnlist"))
+
+    def test_only_the_result_used_step_keeps_records(self):
+        # (the function list's regeneration runs on the nightly and manual runs only: friction audit A39)
+        self.assertEqual(sorted(ci_records.STEPS), ["abi"])
 
     def test_a_recorded_step_is_skipped_while_its_inputs_stay(self):
         self.record("abi")
         self.assertTrue(self.have("abi"))
-        self.assertFalse(self.have("fnlist"))            # another step's record is not this one's
         # main moved in files the step does not read: a source, a status, a document, another tool
         self.repo.commit({"src/a.cpp": "int b;\n", "data/functions/main_00.csv": "address\n0x1\n",
                           "docs/a.md": "b\n", "tools/journal_sync.py": "# other\n",
@@ -134,12 +136,8 @@ class Steps(Case):
 
     def test_a_changed_input_runs_the_step_again(self):
         self.record("abi")
-        self.record("fnlist")
         self.repo.commit({"tools/abi_facts.py": "# abi 2\n"})
         self.assertFalse(self.have("abi"))
-        self.assertTrue(self.have("fnlist"))             # abi_facts.py is no input of the regeneration
-        self.repo.commit({"data/names.csv": "address,name\n0x1,x\n"})
-        self.assertFalse(self.have("fnlist"))
 
     def test_a_reverted_input_finds_its_record_again(self):
         self.record("abi")
@@ -150,10 +148,8 @@ class Steps(Case):
 
     def test_a_changed_copy_of_this_tool_or_of_the_workflow_reads_no_older_record(self):
         self.record("abi")
-        self.record("fnlist")
         self.repo.commit({"tools/ci_records.py": "# records 2\n"})
         self.assertFalse(self.have("abi"))
-        self.assertFalse(self.have("fnlist"))
         self.repo.commit({"tools/ci_records.py": "# records\n", WF: WF_TEXT + "# a comment\n"})
         self.assertFalse(self.have("abi"))
 

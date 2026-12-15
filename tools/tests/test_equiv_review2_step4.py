@@ -543,7 +543,9 @@ class PullRequestRows(unittest.TestCase):
             encoding="utf-8")
         check = text[text.index("\n  check:"):text.index("\n  rejudge:")]
         self.assertIn("actions: read", check)
-        self.assertNotIn("actions: read", text[:text.index("\n  check:")])          # (this job only)
+        # (granted by job, never to the whole workflow: the `changes` job has it too since 2026-12-15, for the record
+        # of the pull request a push merged, friction audit A16)
+        self.assertNotIn("actions: read", text[text.index("\npermissions:"):text.index("\njobs:")])
         self.assertIn("--head $env:PR_HEAD --repo $env:REPO", check)
         self.assertIn("GH_TOKEN: ${{ github.token }}", check)
         self.assertNotIn("--over-cap-accepted", text)

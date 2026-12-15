@@ -57,14 +57,22 @@
 #     only other files does not wait for the runner a second time (the `record` job keeps those hashes in
 #     the Actions cache, as empty markers; nothing from the runner is uploaded).
 #   - push to main: decided from the tree, not the push (review of 2026-12-08, R2-20): the check runs unless
-#     a check with exactly this tree's inputs already passed (the `record` cache entry, as above). A run that
-#     was cancelled or failed leaves no record, so the next push run checks a tree that contains its merge,
-#     whatever that push changed. The two optional steps (result-used facts, the function list's
-#     regeneration) are still decided by the pushed range (before..after); the nightly run always runs both.
-#     A push that git cannot diff (a new branch, a force push whose old commit is gone) runs all of it.
-#   - workflow_dispatch: always, with check.py's caches (build/check/2.1.0).
+#     a check with exactly this tree's inputs already passed: the `record` cache entry, as above, or the record of
+#     the pull request this push merged (the pushed commit is its merge commit; a pull request from this repository
+#     only), which this run cannot restore from the pull request's cache scope and so looks up through the API
+#     (friction audit A16). A merge whose tree is the one the pull request's check passed then skips, and the
+#     `record` job copies the record to main's scope; a tree no check passed with still runs. A run that was
+#     cancelled or failed leaves no record, so the next push run checks a tree that contains its merge, whatever
+#     that push changed. The result-used facts are still decided by the pushed range (before..after); the nightly
+#     run always runs them. A push that git cannot diff (a new branch, a force push whose old commit is gone) runs
+#     all of it.
+#   - workflow_dispatch: always, with check.py's caches (build/check/2.1.0); with the `nightly` input, as the
+#     nightly run below (a Windows scheduled task can start it at night: GitHub starts the scheduled run hours late,
+#     in the working day; friction audit A18), but for the re-judge rotation, which stays on the schedule.
 #   - nightly (schedule): always, with --no-cache, so every object is rebuilt and rediffed and a
-#     cache fault cannot hide for more than a day. It also refreshes build/check for boot-nightly.yml.
+#     cache fault cannot hide for more than a day. The nightly and manual runs alone also regenerate the function
+#     list (tools/fnlist_check.py --derived) and check the unflippable branches (friction audit A39, A42), and the
+#     nightly run alone writes the day's progress counts (A17).
 #
 # The committed verdicts of data/equivalence.csv are judged again, not taken on trust (review of 2026-12-01, V3;
 # tools/equiv_audit.py, whose docstring has the rule). Two halves, each switched on by its own repository variable
@@ -101,14 +109,12 @@
 #
 # Steps that already passed (tools/ci_records.py, whose docstring has the rule and what it leaves out). The whole
 # check is skipped by one hash over DECOMP_PATHS (above), so a change to any of those files, on the branch or on
-# main, starts a full run, and the three slow steps used to be decided by the pull request's own diff alone: a
+# main, starts a full run, and the slow steps used to be decided by the pull request's own diff alone: a
 # branch that merged main three times while it waited ran them four times with nothing they read changed. Each of
 # them now writes a record when it passes, keyed by the hash of its own inputs at the commit under test, into a
 # ledger on the runner (build\ci-records\passed.tsv; hashes, addresses and times, never uploaded), and a pull
 # request or push run whose step has that key skips it:
 #   - the result-used facts: the tracked files ABI_PATHS matches;
-#   - the function list's regeneration: the tracked files FNLIST_PATHS matches (the check against the dump still
-#     runs every time);
 #   - the verdicts step: one record per claim row judged again with a verdict at least as good, on the code its
 #     digest names: the proof tools (every tools/ and .github/ file DECOMP_PATHS or EQUIV_TOOLS matches, and
 #     EQUIV_TOOLS' data files), the address and the whole row, and for a `tested` or `behaves` row the blob of the
@@ -131,14 +137,17 @@
 # job started at.
 #
 # Runners (2026-12-14, owner: a second runner on the same PC). Two runners, each with its own folder, Task Scheduler
-# task and checkout, prepared as above: the one labelled `dread` (dread-pc) runs the check of pull requests and
-# pushes; the one labelled `heavy` (dread-pc-2) runs the nightly and manual checks, the re-judge that follows them
-# (hours) and boot-nightly.yml, so a long re-judge never holds up a pull request's check. Each checkout has its own
-# build\check (and check.lock), build\equiv-ci, build\equiv-nightly, build\equiv-cache and copies of the P-code
-# caches, so the two never write one file, with one exception: the verdict times (build\equiv-times.csv), which
-# pr-rows on the `dread` runner reads and the re-judge writes. The `heavy` runner's .env sets DREAD_EQUIV_TIMES to
-# the `dread` runner's file and the re-judge step passes it as --times, so the two keep one history. Shared
-# read-only: orig\, build\recon, build\ghidra_export, build\cache (junctions), the toolchain cache and DREAD_PYTHON.
+# task and checkout, prepared as above: dread-pc (label `dread`) and dread-pc-2 (label `heavy`). Either takes the
+# check of a pull request or a push, whichever is free (friction audit A15: the queue behind dread-pc alone had a
+# median of 24 minutes); the one labelled `heavy` alone runs the nightly and manual checks and the re-judge that
+# follows them (hours). A runner runs one job at a time and each checkout has its own build\check (and check.lock),
+# build\equiv-ci, build\equiv-nightly, build\equiv-cache, build\ci-records and copies of the P-code caches, so two
+# jobs never share a build cache, with one exception: the verdict times (build\equiv-times.csv), which pr-rows reads
+# and the re-judge writes. The `heavy` runner's .env sets DREAD_EQUIV_TIMES to the `dread` runner's file and the
+# re-judge step passes it as --times, so the two keep one history; a pull request's verdicts step on `heavy` reads
+# and writes that checkout's own file. The ledger of steps that already passed is per runner too, so a pull request
+# whose runs move between runners runs a slow step once more. Shared read-only: orig\, build\recon,
+# build\ghidra_export, build\cache (junctions), the toolchain cache and DREAD_PYTHON.
 
 name: check (self-hosted)
 
@@ -153,6 +162,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      nightly:
+        description: "Run as the nightly run: rebuild every object (--no-cache) and write the day's progress counts (for a scheduled task at night)"
+        type: boolean
+        default: false
       rejudge:
         description: "Also judge every committed verdict again (the rejudge job, about 8 hours)"
         type: boolean
@@ -166,7 +179,7 @@ on:
         type: string
         default: ""
   schedule:
-    - cron: "17 2 * * *"   # an hour before boot-nightly.yml, which reads build/check
+    - cron: "17 2 * * *"   # (GitHub starts it hours late; the `nightly` input above runs the same from a scheduled task)
 
 permissions:
   contents: read
@@ -190,19 +203,12 @@ env:
   # the modules its analysis runs. Its answer depends only on the original, the Ghidra export and these tools, never on
   # src/, so a pull request that matches functions does not pay for it. data/functions/ is left out on purpose (every
   # match changes a status there; only an address or size could change the answer), and the nightly run, which always
-  # runs the step, catches that. tools/tests/test_decomp_paths.py fails when a module the check imports at load time
-  # is missing here or from DECOMP_PATHS. One line, as above.
+  # runs the step, catches that. So are this file and the helpers that only find files and take locks
+  # (tools/dread/paths.py, tools/dread/runlock.py): they ran the step on 30 of 46 pull requests for 0 failures in 143
+  # runs (friction audit A41). tools/tests/test_decomp_paths.py fails when another module the check imports at load
+  # time is missing here, or one is missing from DECOMP_PATHS. One line, as above.
   ABI_PATHS: >-
-    ^tools/(abi_facts|asmdiff|callgraph|equiv_test|vtables|hostenv|nso|nso2elf)\.py$|^tools/recon/image\.py$|^tools/dread/(__init__|capstone_pin|functions|global_names|names|paths|renaming|runlock)\.py$|^\.github/workflows/check-local\.yml$
-  # Changed paths that also regenerate the function list and compare it (tools/fnlist_check.py --derived, about two
-  # minutes): exactly the generator's inputs (tools/fnlist_check.py's GENERATOR_INPUTS: the generator, the modules it
-  # loads, the data files they name), the modules the check loads, data/function_list_changes.csv and this file. The
-  # hosted function-list check waives a denominator change for a change to a generator input because this step then
-  # regenerates the list, so the two lists are one (review R2-5): tools/tests/test_decomp_paths.py fails when the
-  # tracked files this matches differ from that set, or when one is missing from DECOMP_PATHS. data/functions/ is
-  # left out on purpose, as for ABI_PATHS: every check run checks it against the dump in seconds
-  # (tools/fnlist_check.py --version), and the nightly run, which always regenerates, catches the rest. One line,
-  # as above.
+    ^tools/(abi_facts|asmdiff|callgraph|equiv_test|vtables|hostenv|nso|nso2elf)\.py$|^tools/recon/image\.py$|^tools/dread/(__init__|capstone_pin|functions|global_names|names|renaming)\.py$
   # Changed paths that make a pull request's verdict re-judge also take a sample of the claim rows it did not change
   # (see the header): the proofs, the emulator test and what feeds them, with tools/ghidra/pcode.py and the module it
   # loads, which port_lift.py runs as a subprocess for the P-code of words the cache lacks, and tools/dread/limited.py
@@ -213,29 +219,23 @@ env:
   # and this file only as the base branch changed them (tools/equiv_audit.py, older_head_clean()). One line, as above.
   EQUIV_TOOLS: >-
     ^tools/(equiv_test|equiv_audit|abi_facts|pcode_emu|port_lift|asmdiff|callgraph)\.py$|^tools/dread/(renaming|symbolic|capstone_pin|inline_statics|names|unflippable|branch_ranges|limited|winjob)\.py$|^tools/ghidra/(pcode|common)\.py$|^data/(equivalence_kept|unflippable_branches)\.csv$
-  # Changed paths that run the unflippable-branches check on a pull request (2026-12-14, the CI cuts: 74 runs, 0
-  # failures): its table, the verdicts that rest on it, the tool and what it loads. A push follows its range like the
-  # two optional steps above; the nightly and manual runs always run it. One line, as above.
-  UNFLIPPABLE_PATHS: >-
-    ^tools/(unflippable|asmdiff)\.py$|^tools/dread/|^tools/recon/image\.py$|^data/(unflippable_branches|equivalence)\.csv$|^\.github/workflows/check-local\.yml$
-  FNLIST_PATHS: >-
-    ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/(__init__|functions|library|names|paths)\.py$|^data/(library_symbols|function_list_changes|names|tu_map)\.csv$|^\.github/workflows/check-local\.yml$
 
 jobs:
   changes:
     name: changes
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
-    # pull-requests: read, for the label equiv-full-rejudge-read, read when the job runs (the `equiv` step)
+    # pull-requests: read, for the label equiv-full-rejudge-read, read when the job runs (the `equiv` step), and for the
+    # pull request a push merged (the `merged` step); actions: read, for that pull request's recorded pass (the same)
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     outputs:
       decomp: ${{ steps.decide.outputs.decomp }}
       abi: ${{ steps.diff.outputs.abi }}
-      fnlist: ${{ steps.diff.outputs.fnlist }}
-      unflippable: ${{ steps.diff.outputs.unflippable }}
       inputs: ${{ steps.inputs.outputs.hash }}
+      merged: ${{ steps.merged.outputs.hit }}
       equiv_rows: ${{ steps.equiv.outputs.rows }}
       equiv_formats: ${{ steps.equiv.outputs.formats }}
       equiv_sample: ${{ steps.equiv.outputs.sample }}
@@ -261,8 +261,6 @@ jobs:
             echo "the push's old commit ($BEFORE) is not in the history: the check runs"
             echo "paths=true" >> "$GITHUB_OUTPUT"
             echo "abi=true" >> "$GITHUB_OUTPUT"
-            echo "fnlist=true" >> "$GITHUB_OUTPUT"
-            echo "unflippable=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # tools/changed_paths.py: NUL-separated, never quoted (a non-ASCII path is itself), no rename detection (a
@@ -282,8 +280,6 @@ jobs:
             echo "no changed files listed: the check runs"
             echo "paths=true" >> "$GITHUB_OUTPUT"
             echo "abi=true" >> "$GITHUB_OUTPUT"
-            echo "fnlist=true" >> "$GITHUB_OUTPUT"
-            echo "unflippable=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "$count files changed; the ones the check depends on:"
@@ -302,20 +298,6 @@ jobs:
           else
             echo "(none: that step is skipped)"
             echo "abi=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "the ones the function list's regeneration depends on:"
-          if match "$FNLIST_PATHS"; then
-            echo "fnlist=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "(none: the list is checked against the dump only, not regenerated)"
-            echo "fnlist=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "the ones the unflippable-branches check depends on:"
-          if match "$UNFLIPPABLE_PATHS"; then
-            echo "unflippable=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "(none: that step is skipped)"
-            echo "unflippable=false" >> "$GITHUB_OUTPUT"
           fi
       # The claim rows (proved, tested, behaves) of data/equivalence.csv the pull request adds or changes, against
       # the merge base as the diff above, uncapped (the check job fails past the cap: tools/equiv_audit.py pr-rows);
@@ -376,13 +358,48 @@ jobs:
           path: .check-passed
           key: check-passed-${{ steps.inputs.outputs.hash }}
           lookup-only: true
+      # A push with no record in main's scope: the pull request it merged, found by its merge commit (the pushed
+      # commit) and only from this repository, recorded a pass with exactly these inputs in its own cache scope,
+      # which this run cannot restore; the API lists it (actions: read). With a branch up to date when it merged, the
+      # merge's tree is the one its check passed, so the push run does not check it a second time (friction audit
+      # A16). The record is the same hash over every DECOMP_PATHS file, so a tree no check passed with still runs. A
+      # failed lookup counts as no record, which can only run the check. (`gh` prints errors on standard error.)
+      - id: merged
+        if: github.event_name == 'push' && steps.diff.outputs.paths == 'true' && steps.passed.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          AFTER: ${{ github.event.after }}
+          KEY: check-passed-${{ steps.inputs.outputs.hash }}
+        run: |
+          hit=false
+          if prs=$(gh api "repos/$REPO/commits/$AFTER/pulls" \
+              --jq ".[] | select(.merge_commit_sha == \"$AFTER\" and .head.repo.full_name == \"$REPO\") | .number"); then
+            for n in $prs; do
+              case "$n" in ''|*[!0-9]*) continue ;; esac
+              if found=$(gh api "repos/$REPO/actions/caches?ref=refs/pull/$n/merge&key=$KEY" \
+                  --jq "[.actions_caches[] | select(.key == \"$KEY\")] | length") && [ "$found" = 1 ]; then
+                echo "pull request #$n passed a check with these exact inputs"
+                hit=true
+              else
+                echo "pull request #$n has no recorded pass with these inputs"
+              fi
+            done
+          else
+            echo "::warning::the pull request this push merged could not be looked up: the check runs"
+          fi
+          echo "hit=$hit" >> "$GITHUB_OUTPUT"
       - id: decide
         env:
           PATHS: ${{ steps.diff.outputs.paths }}
           PASSED: ${{ steps.passed.outputs.cache-hit }}
+          MERGED: ${{ steps.merged.outputs.hit }}
         run: |
           if [ "$PATHS" = true ] && [ "$PASSED" = true ]; then
             echo "a check with these exact inputs already passed: skipped, which counts as passing"
+            echo "decomp=false" >> "$GITHUB_OUTPUT"
+          elif [ "$PATHS" = true ] && [ "$MERGED" = true ]; then
+            echo "the pull request this push merged passed a check with these exact inputs: skipped"
             echo "decomp=false" >> "$GITHUB_OUTPUT"
           else
             echo "decomp=$PATHS" >> "$GITHUB_OUTPUT"
@@ -401,9 +418,9 @@ jobs:
       !cancelled() && vars.SELF_HOSTED_CHECK == 'true' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
       (needs.changes.result != 'success' || needs.changes.outputs.decomp == 'true')
-    # Two runners (header, "Runners"): a pull request's or a push's check on the one labelled dread, the nightly and
+    # Two runners (header, "Runners"): a pull request's or a push's check on either, whichever is free; the nightly and
     # manual runs, whose re-judge follows them for hours, on the one labelled heavy.
-    runs-on: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && fromJSON('["self-hosted", "heavy"]') || fromJSON('["self-hosted", "dread"]') }}
+    runs-on: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && fromJSON('["self-hosted", "heavy"]') || fromJSON('["self-hosted"]') }}
     # actions: read, for this job only: the verdicts step below looks up the full re-judge run of the pull request's
     # head commit, or of an earlier commit of its branch (tools/equiv_audit.py over_cap_accepted()), when the pull
     # request is past the cap and labelled.
@@ -446,16 +463,19 @@ jobs:
             Write-Output "::error::a toolchain path or the dump is missing in the runner's environment; see the lines above and the header of this workflow"
             exit 1
           }
+      # (a hung check.py stops at two hours, not at the job's limit; a full --no-cache run takes up to about 50
+      # minutes, the longest seen 62: friction audit A19)
       - name: Build check (tools/check.py --update)
+        timeout-minutes: 120
         shell: powershell
         env:
-          EVENT_NAME: ${{ github.event_name }}
+          NIGHTLY: ${{ github.event_name == 'schedule' || inputs.nightly == true }}
         run: |
           # Normal priority, inherited by cmd, Python and every compiler process (see the header).
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           $log = Join-Path $env:RUNNER_TEMP 'check.log'
-          $extra = if ($env:EVENT_NAME -eq 'schedule') { '--no-cache' } else { '' }
+          $extra = if ($env:NIGHTLY -eq 'true') { '--no-cache' } else { '' }
           # One compile per logical processor (check.py's default is 8).
           $jobs = if ($env:NUMBER_OF_PROCESSORS) { $env:NUMBER_OF_PROCESSORS } else { '8' }
           $sw = [Diagnostics.Stopwatch]::StartNew()
@@ -499,7 +519,7 @@ jobs:
       # ret_used asked one function at a time agrees with a whole-graph fixed point (tools/abi_facts.py
       # --check-result-used; review of 2026-12-01, follow-up (e)): a function answered "result unused" whose result a
       # caller reads would let equiv_test.py prove a pair that differs in it. Reads the dump and build\ghidra_export
-      # (a junction in the runner's checkout, as for boot-nightly.yml), not the step above's objects; about six minutes,
+      # (a junction in the runner's checkout), not the step above's objects; about six minutes,
       # so only when a pull request or push changes ABI_PATHS, and on every nightly and manual run; and not again when
       # it already passed on this runner with the same ABI_PATHS files (tools/ci_records.py `have abi` exits 0; the
       # header, "Steps that already passed"). Prints counts and addresses only.
@@ -518,32 +538,24 @@ jobs:
       # The function list, the denominator of every progress figure, against the dump (tools/fnlist_check.py; review of
       # 2026-12-01, V5): the rows' addresses and sizes are the ones .eh_frame and the Ghidra export (build\ghidra_export,
       # a junction as above) give, they lie in the text section, and the bytes no row covers are padding; seconds, on
-      # every run. With --derived it also regenerates the list into build\fnlist and compares addresses, sizes and L
-      # flags (about two minutes): when a pull request or push changes FNLIST_PATHS, and on every nightly and manual
-      # run; and not again when the regeneration already passed on this runner with the same FNLIST_PATHS files
-      # (tools/ci_records.py `have fnlist` exits 0; the header, "Steps that already passed"): the check against the
-      # dump then runs alone. Prints addresses, names and counts only.
+      # every run. On the nightly and manual runs only, --derived also regenerates the list into build\fnlist and
+      # compares addresses, sizes and L flags (2 to 7 minutes when it ran on a pull request; friction audit A39, 0
+      # failures in 117 runs). The hosted function-list check (policy.yml, --base) still fails a pull request that
+      # moves a row into or out of L or changes an extent without a generator input or an allowance row; a generator
+      # change that does is caught by the next nightly run. Prints addresses, names and counts only.
       - name: Function list (tools/fnlist_check.py)
         shell: powershell
         env:
-          DERIVE: ${{ needs.changes.result != 'success' || needs.changes.outputs.fnlist == 'true' }}
+          DERIVE: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
-          $derive = $env:DERIVE -eq 'true'
-          if ($derive) {
-            & $py tools/ci_records.py have fnlist
-            if ($LASTEXITCODE -eq 0) { $derive = $false }
-          }
-          if ($derive) {
+          if ($env:DERIVE -eq 'true') {
             & $py tools/fnlist_check.py --version 2.1.0 --derived
-            $rc = $LASTEXITCODE
-            if ($rc -eq 0) { & $py tools/ci_records.py record fnlist }
           } else {
             & $py tools/fnlist_check.py --version 2.1.0
-            $rc = $LASTEXITCODE
           }
-          exit $rc
+          exit $LASTEXITCODE
       # The classes of the virtual tables (tools/gen_vtable_classes.py --check): data/vtable_classes.csv is what the
       # dump and data/ (the function list's names, the reflection's parents) give today. Seconds; prints counts only.
       - name: Vtable classes (tools/gen_vtable_classes.py --check)
@@ -568,10 +580,10 @@ jobs:
       # branch at a time, each with a proof): every row's digest is the original's code and its proof holds again on
       # it, and every verdict of data/equivalence.csv that notes it rests on rows still rests on exactly those
       # (tools/unflippable.py --check). Needs the dump, so here and not in the policy job; seconds. Prints addresses
-      # and counts only. Only when a pull request or push changes UNFLIPPABLE_PATHS, and on every nightly and manual
-      # run (2026-12-14, the CI cuts).
+      # and counts only. On the nightly and manual runs only (friction audit A42: its rows serve the coverage of tier-3
+      # verdicts, which count in no done figure; 0 failures in 74 runs).
       - name: Unflippable branches (tools/unflippable.py --check)
-        if: needs.changes.result != 'success' || needs.changes.outputs.unflippable == 'true'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: powershell
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
@@ -668,9 +680,10 @@ jobs:
           & $py tools/ci_records.py record verdict --rows 'build\equiv-ci\agreed.txt'
           exit $rc
       # Counts only (no code): the day's matched and finished shares, computed from the cache the check just
-      # wrote, so the daily record (tools/daily.py) has a fresh "finished" figure without a commit to main.
+      # wrote, so the daily record (tools/daily.py) has a fresh "finished" figure without a commit to main. The nightly
+      # run only: on every push it took 2 to 8 minutes of the runner pull requests wait for (friction audit A17).
       - name: Daily progress (counts only)
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || inputs.nightly == true
         continue-on-error: true
         shell: powershell
         run: |
@@ -760,11 +773,15 @@ jobs:
 
   # A hosted job, so nothing from the self-hosted runner is uploaded: an empty marker whose cache key is the
   # hash of the inputs the check just passed with (see `changes`). Caches are visible to the same pull
-  # request and, from main, to every pull request.
+  # request and, from main, to every pull request. A push run that skipped because the pull request it merged
+  # passed with these inputs (`changes`, the `merged` step) writes the marker too, into main's scope, so the next
+  # push or pull request with the same inputs finds it there.
   record:
     name: record check inputs
     needs: [changes, check]
-    if: needs.check.result == 'success' && needs.changes.outputs.inputs != ''
+    if: >-
+      !cancelled() && needs.changes.outputs.inputs != '' &&
+      (needs.check.result == 'success' || (github.event_name == 'push' && needs.changes.outputs.merged == 'true'))
     runs-on: ubuntu-latest
     steps:
       - env:

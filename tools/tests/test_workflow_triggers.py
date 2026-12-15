@@ -129,12 +129,9 @@ class Triggers(unittest.TestCase):
         self.assertIsNone(pull_request_types("on:\n  pull_request:\n  push:\n    branches: [main]\n"))
         self.assertEqual(cancel_in_progress(src), "${{ x }}")
 
-    def test_the_tool_tests_follow_their_paths_and_run_when_the_decision_failed(self):
-        src = text("build.yml")
-        run = "needs.docs-only.result != 'success' || needs.docs-only.outputs.tools == 'true'"
-        self.assertEqual(src.count(run), 2, "the Linux step and the Windows job")   # a failed `docs-only` runs them
-        # the required compile job still reports: the Linux tests are a step, never the job's own condition
-        lines = src.splitlines()
+    def test_the_required_compile_job_does_not_follow_the_tool_tests(self):
+        # the required compile job still reports: the Linux tool tests are a step, never the job's own condition
+        lines = text("build.yml").splitlines()
         at = next(i for i, ln in enumerate(lines) if ln.strip() == "compile:")
         cond = next(ln for ln in lines[at:] if ln.strip().startswith("if:"))
         self.assertNotIn("tools", " ".join(lines[lines.index(cond, at):lines.index(cond, at) + 3]))
@@ -166,25 +163,15 @@ def step_conditions(src: str) -> dict[str, str]:
     return out
 
 
-NOT_ON_PR = "github.event_name != 'pull_request'"
-
-
 class MovedGates(unittest.TestCase):
     """2026-12-14, the CI cuts: the gates that never failed a pull request run on a push to main, the nightly run and
-    a manual run only; the ones that protect the project stay on every pull request."""
+    a manual run only; the ones that protect the project stay on every pull request. (Which steps moved is not
+    asserted, only that the protecting ones stay: friction audit B51.)"""
 
-    MOVED = {
-        "policy.yml": ("Documented unknowns", "Vtable addresses in form (tools/gen_vtable_addresses.py --check-form)",
-                       "Command index current (docs/commands.md)", "Reflected class headers current (include/reflected/)",
-                       "Document sizes (job summary; the handoff's limit)", "Status card (job summary)",
-                       "Translation units (job summary)"),
-        "build.yml": ("Drafts that do not build (tools/drafts.py build-check, a report)",
-                      "One definition (tools/one_definition.py)"),
-    }
     KEPT = {
         "policy.yml": ("Content policy (whole tree)", "Content policy (changed files)", "Content policy (every commit)",
                        "Declaration consistency (vs base branch)", "Type definitions (vs base branch)",
-                       "Uncommented barriers and gotos (vs base branch)", "Source debt (vs base branch)",
+                       "Source debt (vs base branch)",
                        "No lost matches (vs base branch)", "Function list (vs base branch)",
                        "Relocation ceiling (vs base branch)", "Family reads", "Verdict run records", "Name map",
                        "Global name map"),
@@ -192,15 +179,8 @@ class MovedGates(unittest.TestCase):
                       "No unset reads (tools/fakematch.py --unset --strict)"),
         "check-local.yml": ("Build check (tools/check.py --update)", "Unresolved names (tools/name_check.py --strict)",
                             "Committed derived files match (data/functions, data/inline_statics.csv, "
-                            "data/reloc_ceiling.csv)"),
+                            "data/reloc_ceiling.csv)", "Function list (tools/fnlist_check.py)"),
     }
-
-    def test_moved_gates_skip_pull_requests(self):
-        for wf, names in self.MOVED.items():
-            conds = step_conditions(text(wf))
-            for name in names:
-                with self.subTest(wf=wf, step=name):
-                    self.assertEqual(conds[name], NOT_ON_PR)
 
     def test_the_protecting_gates_run_on_every_pull_request(self):
         for wf, names in self.KEPT.items():
@@ -280,8 +260,8 @@ class PushFilter(unittest.TestCase):
         wf = text("check-local.yml")
         full = {**os.environ, "GITHUB_OUTPUT": str(out), "RUNNER_TEMP": str(repo.parent),
                 "DECOMP_PATHS": decomp_paths(wf), "ABI_PATHS": decomp_paths(wf, "ABI_PATHS"),
-                "FNLIST_PATHS": decomp_paths(wf, "FNLIST_PATHS"), "EQUIV_TOOLS": decomp_paths(wf, "EQUIV_TOOLS"),
-                "UNFLIPPABLE_PATHS": decomp_paths(wf, "UNFLIPPABLE_PATHS"), "PR_BASE": "", "PR_HEAD": "", "BEFORE": "", "AFTER": "", **env}
+                "EQUIV_TOOLS": decomp_paths(wf, "EQUIV_TOOLS"), "PR_BASE": "", "PR_HEAD": "", "BEFORE": "",
+                "AFTER": "", **env}
         script = repo.parent / "step.sh"
         script.write_text(script_text, encoding="utf-8", newline="\n")
         # the workflow's checkout has tools/; the made-up repository gets the helper and the module it imports
@@ -325,27 +305,27 @@ class PushFilter(unittest.TestCase):
             git("commit", "-qam", "a source")
             source = git("rev-parse", "HEAD")
 
-            # A documents-only push still asks the recorded-pass lookup; the optional steps follow the range.
+            # A documents-only push still asks the recorded-pass lookup; the optional step follows the range.
             got = self.run_filter(repo, EVENT="push", BEFORE=first, AFTER=docs)
-            self.assertEqual(got, {"paths": "true", "abi": "false", "fnlist": "false", "unflippable": "false"})
+            self.assertEqual(got, {"paths": "true", "abi": "false"})
             got = self.run_filter(repo, EVENT="push", BEFORE=docs, AFTER=source)
             self.assertEqual(got["paths"], "true")
             # A push git cannot diff runs everything.
             got = self.run_filter(repo, EVENT="push", BEFORE="0" * 40, AFTER=source)
-            self.assertEqual(got, {"paths": "true", "abi": "true", "fnlist": "true", "unflippable": "true"})
+            self.assertEqual(got, {"paths": "true", "abi": "true"})
             # A pull request that changes only documents still skips.
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=first, PR_HEAD=docs)
             self.assertEqual(got["paths"], "false")
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=docs, PR_HEAD=source)
             self.assertEqual(got["paths"], "true")
-            # the unflippable check follows its own paths on a pull request (the CI cuts)
-            self.assertEqual(got["unflippable"], "false")
-            (repo / "data").mkdir()
-            (repo / "data" / "unflippable_branches.csv").write_text("x\n", encoding="utf-8")
-            git("add", "data")
-            git("commit", "-qm", "a row")
+            # the result-used facts follow their own paths (a source is none of them; nor is the workflow: A41)
+            self.assertEqual(got["abi"], "false")
+            (repo / ".github" / "workflows").mkdir(parents=True)
+            (repo / ".github" / "workflows" / "check-local.yml").write_text("x\n", encoding="utf-8")
+            git("add", ".github")
+            git("commit", "-qm", "the workflow")
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=source, PR_HEAD=git("rev-parse", "HEAD"))
-            self.assertEqual(got["unflippable"], "true")
+            self.assertEqual((got["paths"], got["abi"]), ("true", "false"))
 
     def test_a_pull_request_sees_a_non_ascii_path_and_an_ignored_submodule(self):
         # (`git diff --name-only` quoted the first and `.gitmodules` `ignore = all` hid the second: the check skipped)
@@ -416,7 +396,7 @@ class PushFilter(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repo, _, first, _ = self.repo_with(tmp, {"docs/a.md": "a\n"})
             got = self.run_filter(repo, EVENT="pull_request", PR_BASE=first, PR_HEAD=first)
-            self.assertEqual(got, {"paths": "true", "abi": "true", "fnlist": "true", "unflippable": "true"})
+            self.assertEqual(got, {"paths": "true", "abi": "true"})
 
     def test_a_failing_helper_fails_the_step_never_a_skip(self):
         if not self.bash:
@@ -440,7 +420,7 @@ class PushFilter(unittest.TestCase):
             rc, got = self.run_step(self.script, repo, check=False, EVENT="pull_request", PR_BASE=first,
                                     PR_HEAD=head)
             self.assertEqual((rc, got["paths"]), (0, "false"))
-            for key in ("DECOMP_PATHS", "ABI_PATHS", "FNLIST_PATHS", "UNFLIPPABLE_PATHS"):
+            for key in ("DECOMP_PATHS", "ABI_PATHS"):
                 with self.subTest(key=key):
                     rc, got = self.run_step(self.script, repo, check=False, EVENT="pull_request", PR_BASE=first,
                                             PR_HEAD=head, **{key: "("})
@@ -477,7 +457,8 @@ class PushFilter(unittest.TestCase):
                 return step(base, head)[1].get("tools")
             docs = commit({"docs/b.md": "b\n", "docs/Ünk.md": "u\n"})
             self.assertEqual(docs_only(first, docs), (0, "true"))
-            # the tool tests read docs/: a documents-only pull request runs them (the Windows job; issue #1173)
+            # the tool tests read docs/ (issue #1173); a documents-only pull request skips the compile job, so main and
+            # the nightly run test it
             self.assertEqual(tools(first, docs), "true")
             # only docs/, CLAUDE.md and port/'s .md files are documentation: the tool tests read documents
             # elsewhere, under tools/ and .claude/ among them (issue #1173)
@@ -547,6 +528,115 @@ class PushFilter(unittest.TestCase):
                                   env={**os.environ, "DECOMP_PATHS": decomp_paths(text("check-local.yml"))})
             self.assertEqual(old2.stdout.strip(), old.stdout.strip())
             self.assertNotEqual(got2["hash"], got["hash"])
+
+
+# A stand-in for the gh CLI: logs its arguments and answers the two lookups of the `merged` step as its --jq filters
+# would (the pull request numbers, one a line; the count of caches with the exact key), from the environment.
+FAKE_GH = r'''import json, os, sys
+args = sys.argv[1:]
+with open(os.environ["FAKE_GH_LOG"], "a", encoding="utf-8") as fh:
+    fh.write(" ".join(args) + "\n")
+url = args[1]
+if "/pulls" in url and not os.environ.get("FAKE_PULLS_FAIL"):
+    sys.stdout.buffer.write(os.environ.get("FAKE_PULLS", "").encode())
+elif "/actions/caches" in url and not os.environ.get("FAKE_CACHES_FAIL"):
+    n = url.split("refs/pull/", 1)[1].split("/", 1)[0]
+    sys.stdout.buffer.write(b"%d\n" % json.loads(os.environ.get("FAKE_CACHES", "{}")).get(n, 0))
+else:
+    sys.exit(1)
+'''
+
+
+class MergedPullRequest(unittest.TestCase):
+    """A push run skips the check when the pull request it merged recorded a pass with exactly these inputs (friction
+    audit A16): the `changes` job's `merged` and `decide` steps, run under bash with a stand-in for gh."""
+
+    KEY = "check-passed-" + "ab" * 32
+
+    @classmethod
+    def setUpClass(cls):
+        cls.bash = find_bash()
+        cls.wf = text("check-local.yml")
+
+    def run_step(self, marker: str, **env) -> tuple[int, dict[str, str], str]:
+        """(exit status, GITHUB_OUTPUT lines, the gh calls logged)."""
+        if not self.bash:
+            self.skipTest("no bash")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "fake_gh.py").write_text(FAKE_GH, encoding="utf-8")
+            (t / "gh").write_text(f'#!/bin/sh\nexec "{Path(sys.executable).as_posix()}" "{(t / "fake_gh.py").as_posix()}" '
+                                  '"$@"\n', encoding="utf-8", newline="\n")
+            (t / "step.sh").write_text(step_run(self.wf, marker), encoding="utf-8", newline="\n")
+            out, log = t / "output.txt", t / "gh.log"
+            out.write_text("", encoding="utf-8")
+            log.write_text("", encoding="utf-8")
+            full = {**os.environ, "GITHUB_OUTPUT": str(out), "FAKE_GH_LOG": str(log), "GH_TOKEN": "x",
+                    "REPO": "owner/repo", "AFTER": "c" * 40, "KEY": self.KEY, **env}
+            full["PATH"] = t.as_posix() + os.pathsep + full["PATH"]
+            r = subprocess.run([self.bash, "-e", (t / "step.sh").as_posix()], cwd=t, env=full, capture_output=True)
+            return (r.returncode, dict(ln.split("=", 1) for ln in out.read_text(encoding="utf-8").splitlines()
+                                       if "=" in ln), log.read_text(encoding="utf-8"))
+
+    def merged(self, **env) -> tuple[int, str | None, str]:
+        rc, got, log = self.run_step("- id: merged", **env)
+        return rc, got.get("hit"), log
+
+    def test_the_merged_pull_requests_record_skips(self):
+        rc, hit, log = self.merged(FAKE_PULLS="17\n", FAKE_CACHES='{"17": 1}')
+        self.assertEqual((rc, hit), (0, "true"))
+        self.assertIn("repos/owner/repo/commits/" + "c" * 40 + "/pulls", log)
+        self.assertIn(f"repos/owner/repo/actions/caches?ref=refs/pull/17/merge&key={self.KEY}", log)
+
+    def test_no_record_or_a_failed_lookup_runs_the_check(self):
+        for env in ({"FAKE_PULLS": "17\n", "FAKE_CACHES": "{}"},            # no pass recorded with these inputs
+                    {"FAKE_PULLS": ""},                                     # no pull request (a direct push)
+                    {"FAKE_PULLS_FAIL": "1"},                               # the API failed
+                    {"FAKE_PULLS": "17\n", "FAKE_CACHES_FAIL": "1"},
+                    {"FAKE_PULLS": "17x\n", "FAKE_CACHES": '{"17x": 1}'}):  # not a number: never looked up
+            with self.subTest(env=env):
+                rc, hit, _ = self.merged(**env)
+                self.assertEqual((rc, hit), (0, "false"))
+
+    def test_the_lookup_takes_only_this_repositorys_pull_request_merged_here_and_the_exact_key(self):
+        script = step_run(self.wf, "- id: merged")
+        self.assertIn('.merge_commit_sha == \\"$AFTER\\"', script)
+        self.assertIn('.head.repo.full_name == \\"$REPO\\"', script)
+        self.assertIn('select(.key == \\"$KEY\\")', script)
+        # a push run only, and only when main's own scope has no record
+        lines = self.wf.splitlines()
+        at = next(i for i, ln in enumerate(lines) if ln.strip() == "- id: merged")
+        self.assertEqual(lines[at + 1].strip(), "if: github.event_name == 'push' && steps.diff.outputs.paths == 'true' "
+                                                "&& steps.passed.outputs.cache-hit != 'true'")
+
+    def test_decide(self):
+        cases = [({"PATHS": "true", "PASSED": "", "MERGED": "true"}, "false"),
+                 ({"PATHS": "true", "PASSED": "true", "MERGED": ""}, "false"),
+                 ({"PATHS": "true", "PASSED": "", "MERGED": "false"}, "true"),
+                 ({"PATHS": "true", "PASSED": "", "MERGED": ""}, "true"),
+                 ({"PATHS": "false", "PASSED": "", "MERGED": "true"}, "false")]
+        for env, decomp in cases:
+            with self.subTest(env=env):
+                rc, got, log = self.run_step("- id: decide", **env)
+                self.assertEqual((rc, got.get("decomp"), log), (0, decomp, ""))
+
+    def test_a_skipped_push_copies_the_record_to_mains_scope(self):
+        lines = self.wf.splitlines()
+        at = next(i for i, ln in enumerate(lines) if ln.strip() == "record:")
+        cond = " ".join(ln.strip() for ln in block(lines, at)[2:6])
+        self.assertIn("!cancelled()", cond)
+        self.assertIn("needs.check.result == 'success' || (github.event_name == 'push' && "
+                      "needs.changes.outputs.merged == 'true')", cond)
+
+
+class Alarm(unittest.TestCase):
+    def test_a_timed_out_or_unstarted_run_on_main_is_reported_too(self):
+        # (the push check is the guard after a merge; friction audit A22. A cancelled run is not: a newer push
+        # replaces a waiting one.)
+        src = text("nightly.yml")
+        for conclusion in ("failure", "timed_out", "startup_failure"):
+            self.assertIn(f"github.event.workflow_run.conclusion == '{conclusion}'", src)
+        self.assertNotIn("conclusion == 'cancelled'", src)
 
 
 if __name__ == "__main__":

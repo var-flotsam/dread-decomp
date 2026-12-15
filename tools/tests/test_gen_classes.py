@@ -3,6 +3,7 @@
 import unittest
 
 from tools.tests import _path  # noqa: F401
+from tools.tests._whole_tree import whole_tree
 import gen_classes as gc
 import gen_reflection as gr
 
@@ -368,6 +369,7 @@ class MemberTypeSpellings(unittest.TestCase):
         self.assertSpellingError([spelling(), {**spelling(), None: ["surplus"]}], f"{where}: extra")
 
 
+@whole_tree   # (gen_classes.py --check over the repository's reflected headers)
 class TrackedFilesOnly(unittest.TestCase):
     def test_check_runs_without_capstone(self):
         # CI's policy job runs `gen_classes.py --check` with no capstone and no game data.

@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from tools.tests import _path  # noqa: F401
+from tools.tests._whole_tree import whole_tree
 import progress
 import refl_families as rf
 
@@ -835,6 +836,7 @@ class DocumentedUnknown(unittest.TestCase):
                 self.assertEqual((f[0], f[2]), (["field_0xb1"], []))   # the game:: copy refuses for both
         self.assertEqual((tied[0], tied[2]), ([], ["ns::CFunc::field_0xb1"]))
 
+    @whole_tree
     def test_the_real_header_s_three_members(self):   # round 3, item E: a positive tie through the real path
         h = rf.Headers()
         path = (h.root / "include" / "base" / "reflection" / "ReflectedAttributes.h").resolve()

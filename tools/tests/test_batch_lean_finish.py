@@ -1480,6 +1480,7 @@ NOT_IN_STEP_11 = {
     ("gen_vtable_classes.py", "--version"): "the dump and data a run does not write; CI runs it",
     ("gen_classes.py", "--check"): "the reflected headers and their tables, which a run does not write",
     ("doc_sizes.py", "--check"): "the documents a session reads first, which a run does not write",
+    ("doc_sizes.py", "--summary"): "a report in the job summary that never fails (friction audit A68)",
     ("documented_unknowns.py", "--check"): "CI runs it on main and nightly (it never failed a pull request)",
 }
 
@@ -1505,6 +1506,8 @@ def ci_gates() -> set[tuple[str, str]]:
 LOCAL_ONLY = {
     ("policy_check.py", "--tree"): "the tree step 12 would commit, untracked files included: CI has the commit and runs "
                                    "policy_check.py on its tree, --base and --commits",
+    ("fakematch.py", "--ratchet"): "CI dropped it (friction audit A61, 2026-12-15); step 11 drops it with the lean "
+                                   "kit's own change",
 }
 
 
@@ -1519,7 +1522,7 @@ class Workflows(unittest.TestCase):
 
     def test_every_gate_of_step_11_is_a_ci_gate(self):
         ci = ci_gates()
-        for gate in (("fakematch.py", "--ratchet"), ("abi_facts.py", "--version"), ("equiv_audit.py", "pr-rows"),
+        for gate in (("lost_matches.py", "--base"), ("abi_facts.py", "--version"), ("equiv_audit.py", "pr-rows"),
                      ("gen_vtable_classes.py", "--version")):
             self.assertIn(gate, ci)   # each workflow was read
         extra = sorted(self.mine() - ci - set(LOCAL_ONLY))
