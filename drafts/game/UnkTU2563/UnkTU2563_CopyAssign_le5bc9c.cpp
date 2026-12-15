@@ -18,15 +18,12 @@ struct UnkMinimapEntry_e5bc9c {
     u32 field_0x14;
     CStrId id;  // 0x18
     u16 field_0x20;
-    u8 pad_0x22[6];
 
-    UnkMinimapEntry_e5bc9c(const UnkMinimapEntry_e5bc9c& o) : id(o.id), field_0x20(o.field_0x20) {
-        u32* d = &field_0x0;
-        const u32* s = &o.field_0x0;
-        for (int k = 0; k < 6; ++k)
-            d[k] = s[k];
+    UnkMinimapEntry_e5bc9c(const UnkMinimapEntry_e5bc9c& o)
+        : field_0x0(o.field_0x0), field_0x4(o.field_0x4), field_0x8(o.field_0x8), field_0xc(o.field_0xc),
+          field_0x10(o.field_0x10), field_0x14(o.field_0x14), id(o.id) {
+        field_0x20 = o.field_0x20;
     }
-
 };
 static_assert(sizeof(UnkMinimapEntry_e5bc9c) == 0x28, "placeholder layout");
 
@@ -37,12 +34,11 @@ struct UnkMinimapEntries_e5bc9c {
     u32 capacity;                    // 0x14
 };
 
-void fn_7100e4ee60(UnkMinimapEntries_e5bc9c* self);  // Clear.
 void fn_7100e5bdf0(UnkMinimapEntries_e5bc9c* self);  // Shrinks both arrays to the count.
 
 UnkMinimapEntries_e5bc9c* fn_7100e5bc9c(UnkMinimapEntries_e5bc9c* self, const UnkMinimapEntries_e5bc9c* other) {
     if (self != other) {
-        fn_7100e4ee60(self);
+        fn_7100e4ee60(reinterpret_cast<UnkIdRecordTable<UnkIdRecord28>*>(self));
         if (other->count != self->capacity) {
             fn_7100e5bdf0(self);
             fn_7100e5ba88(self, other->count);

@@ -1960,7 +1960,7 @@ address,size,name,name_source,subsystem,status
 0x7100649630,244,CQuetzoaAIComponent::refl_GetClass,reflection,game/ai,O
 0x7100649724,700,CQuetzoaAIComponent::refl_AddFields,reflection,game/ai,O
 0x71006499e0,356,CQuetzoaAIComponent::refl_InitClass,reflection,game/ai,O
-0x7100649b44,356,fn_7100649b44,unknown,game/ai?,U
+0x7100649b44,356,fn_7100649b44,unknown,game/ai?,O
 0x7100649ca8,700,fn_7100649ca8,unknown,game/ai?,O
 0x7100649f64,36,fn_7100649f64,unknown,game/ai?,O
 0x7100649f88,208,fn_7100649f88,unknown,game/ai?,O
@@ -1986,7 +1986,7 @@ address,size,name,name_source,subsystem,status
 0x710064bd04,8,CQuetzoaAIComponent::refl_Equals,reflection,game/ai,O
 0x710064bd0c,8,CQuetzoaAIComponent::refl_Hash,reflection,game/ai,O
 0x710064bd14,28,CQuetzoaAIComponent::refl_TypeOf,reflection,game/ai,O
-0x710064bd30,356,CQuetzoaAIComponent::refl_Construct,reflection,game/ai,U
+0x710064bd30,356,CQuetzoaAIComponent::refl_Construct,reflection,game/ai,O
 0x710064be94,12,CQuetzoaAIComponent::refl_Destroy,reflection,game/ai,O
 0x710064bea0,4,fn_710064bea0,unknown,game/ai?,O
 0x710064beb0,200,fn_710064beb0,unknown,game/ai?,O

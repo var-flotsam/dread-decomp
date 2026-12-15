@@ -584,7 +584,7 @@ address,size,name,name_source,subsystem,status
 0x710021257c,300,fn_710021257c,unknown,unknown,O
 0x71002126b0,140,fn_71002126b0,unknown,unknown,O
 0x710021273c,88,fn_710021273c,unknown,unknown,O
-0x7100212794,352,fn_7100212794,unknown,unknown,U
+0x7100212794,352,fn_7100212794,unknown,unknown,O
 0x71002128f4,396,fn_71002128f4,unknown,unknown,U
 0x7100212a80,2296,fn_7100212a80,unknown,unknown,U
 0x7100213380,3752,fn_7100213380,unknown,unknown,O
@@ -3738,7 +3738,7 @@ address,size,name,name_source,subsystem,status
 0x71002ac720,300,fn_71002ac720,unknown,ai/navmesh?,U
 0x71002ac84c,472,fn_71002ac84c,unknown,ai/navmesh?,O
 0x71002aca24,28,fn_71002aca24,unknown,ai/navmesh?,O
-0x71002aca40,364,fn_71002aca40,unknown,ai/navmesh?,U
+0x71002aca40,364,fn_71002aca40,unknown,ai/navmesh?,O
 0x71002acbac,308,fn_71002acbac,unknown,ai/navmesh?,O
 0x71002acce0,144,fn_71002acce0,unknown,ai/navmesh?,O
 0x71002acd70,4,navmesh::SNavMeshPath::refl_AddAttributes,reflection,ai/navmesh,O

@@ -4,6 +4,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGroupArray_ovb0244.h"
+#include "game/UnkTU2506.h"
 #include "types.h"
 
 // A counted reference to a handle; a new one is cleared by assigning an empty reference.
@@ -18,7 +19,6 @@ struct UnkHandleGroup_ld4ae50 {
 };
 #pragma pack(pop)
 
-using UnkHandleGroupArray_ld4ae50 = base::global::CRntSmallDictionary<UnkRefCountedU_ovb0244*, UnkHandleGroup_ld4ae50>;
 
 static inline void Release(UnkRefCountedU_ovb0244* h) {
     if (h) {

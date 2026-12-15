@@ -7,10 +7,10 @@
 #include "types.h"
 
 struct UnkMagnetSegment_l9a8a34 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
+    u32 field_0x0 = 0;
+    u32 field_0x4 = 0;
+    u32 field_0x8 = 0;
+    u32 field_0xc = 0;
     f32 field_0x10 = -1.0f;
 
     UnkMagnetSegment_l9a8a34() = default;
@@ -21,14 +21,7 @@ struct UnkMagnetSegment_l9a8a34 {
 };
 
 struct UnkMagnetPlainVec3_l9a8a34 {
-    u32 x, y, z;
-
-    UnkMagnetPlainVec3_l9a8a34& operator=(const UnkMagnetPlainVec3_l9a8a34& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
+    u32 x = 0, y = 0, z = 0;
 };
 
 struct UnkMagnetVec3_l9a8a34 {
@@ -75,10 +68,10 @@ struct UnkMagnetSlot_l9a8a34 {
 };
 
 struct UnkMagnetTarget_l9a8a34 {
-    u32 field_0x0;
+    u32 field_0x0 = 0;
     UnkMagnetPlainVec3_l9a8a34 field_0x4;
     UnkMagnetSegment_l9a8a34 field_0x10;
-    u32 field_0x24;
+    u32 field_0x24 = 0;
     UnkMagnetRef_l9a8a34 field_0x28;
     UnkMagnetSlot_l9a8a34 field_0x30;
     UnkMagnetVec3_l9a8a34 field_0x38;
@@ -94,5 +87,5 @@ static_assert(__builtin_offsetof(UnkMagnetState_l9a8a34, pending) == 0x208, "lay
 
 void fn_71009a8a34(UnkMagnetState_l9a8a34* self) {
     self->current = self->pending;
-    self->pending = UnkMagnetTarget_l9a8a34{};
+    self->pending = UnkMagnetTarget_l9a8a34();
 }

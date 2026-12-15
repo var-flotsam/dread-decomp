@@ -7,3 +7,4 @@
 
 struct UnkQuetzoaChargeAttack;
 void fn_7100644780(UnkQuetzoaChargeAttack* self);
+char* fn_7100643e98(char* p0);

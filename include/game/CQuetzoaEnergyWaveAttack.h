@@ -8,3 +8,4 @@
 struct UnkEnergyWaveAttack_ovb0102;
 struct UnkVec3_ovb0102;
 bool fn_71006457c4(UnkEnergyWaveAttack_ovb0102* self, const UnkVec3_ovb0102* pos, const UnkVec3_ovb0102* dir);
+char* fn_7100645370(char* p0);

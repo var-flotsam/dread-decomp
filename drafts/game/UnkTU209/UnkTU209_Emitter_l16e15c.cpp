@@ -9,7 +9,6 @@ extern "C" int rand();
 
 struct UnkEmitterOwner_l16e15c;
 
-// The emitter as src/game/UnkTU209/UnkTU209_Emitter_ovb0253.cpp lays it out, with its flag a bool.
 struct UnkEmitter_l16e15c {
     void** vtable;  // 0x0
     UnkEmitterOwner_l16e15c* owner;  // 0x8
@@ -56,13 +55,13 @@ void fn_710016e15c(UnkEmitter_l16e15c* self, f32 dt) {
     self->time = time;
     f32 start = self->start;
     f32 duration = self->duration;
+    bool active;
     if (start < 0.0f)
-        self->active = true;
+        active = self->active = true;
     else
-        self->active = time <= start + duration;
-    if (!self->active || !(time > duration) || !(time > self->field_0x14))
+        active = self->active = time <= start + duration;
+    if (!active ||!(time > duration) || !(time > self->field_0x14))
         return;
-    // Keep only the fraction of the accumulated steps.
     self->field_0x18 += Vary(self->field_0x7c, self->field_0x80);
     u32 whole = (u32)self->field_0x18;
     if (whole != 0)
