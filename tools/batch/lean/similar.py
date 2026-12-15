@@ -2,7 +2,7 @@
 """Reference matches for a worker: the functions that already match, hand-written, and are of most use to
 someone about to write this one. prepare.py puts them at the end of each function's context with their source.
 
-tools/nearcopy.py finds copies (the same instructions at the same places); this finds neighbours, of two kinds:
+tools/nearcopy.py finds copies (the same instructions at the same places); this finds neighbours, of these kinds:
 
   alike   its instructions line up with this function's. Registers and constants are taken out of both, and
           the measure is the share of the two sequences that pairs up in order (`lined`, 0 to 1). It shows how
@@ -15,19 +15,26 @@ tools/nearcopy.py finds copies (the same instructions at the same places); this 
           override of the function this one overrides, so it has this function's signature and often its
           outline. Given when build/vtables/<version>/slots.csv exists; the sibling whose code lines up best.
 
-The first reference is the most alike, the second the same-slot sibling, the third the one that names the
-most, the rest the next most alike; where one kind has none the others fill in. Candidates for `alike` are shortlisted by the features two
-functions share (single instructions, runs of three, callees and globals; a feature weighs more the fewer
-functions have it) and then lined up one by one.
+  copy    an exact copy: its normalised instructions are this function's (tools/nearcopy.py), so its source
+          under this function's name is most likely the match (tools/nearcopy.py --land writes it). The one
+          whose struct offsets are equal too and that names the fewest other targets.
+
+An exact copy, when there is one, is the first reference; then the most alike, the same-slot sibling, the one
+that names the most, the rest the next most alike; where one kind has none the others fill in. Candidates for
+`alike` are shortlisted by the features two functions share (single instructions, runs of three, callees and
+globals; a feature weighs more the fewer functions have it) and then lined up one by one.
 
 A reference is our own source: a function whose status is O, defined under src/ outside the generated
-directories, in a file with none of the forms worker.md rules out (a worker copies what it is shown).
+directories, in a file with none of the forms worker.md rules out (a worker copies what it is shown). An exact
+copy is shown whatever its file holds, and says so: hiding it left a worker 3.8% on a function whose copy matched
+as it stood.
 
   similar.py ADDR [ADDR...] [--refs 3]     print the references of these functions (needs the dump)
 """
 import difflib
 import math
 import re
+import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -50,7 +57,9 @@ WHOLE_FILE = 120      # a reference file up to this many lines is shown whole, a
 PAIR_BYTES = 800      # the first reference comes with its own disassembly up to this size
 MIN_BYTES = 24
 KINDS = {"alike": "alike in code", "names": "names what you name",
-         "slot": "another class's override of the virtual function yours overrides: the same signature"}
+         "slot": "another class's override of the virtual function yours overrides: the same signature",
+         "copy": "an exact copy of yours: the same instructions, other targets and offsets aside; its source under "
+                 "your function's name is most likely your match"}
 
 _REGS = [(re.compile(r"\b[xw]29\b"), "fp"), (re.compile(r"\bx30\b"), "lr"), (re.compile(r"\bx\d+\b"), "x"),
          (re.compile(r"\bw\d+\b"), "w"), (re.compile(r"\b([bhsdqv])\d+\b"), r"\1")]
@@ -105,6 +114,11 @@ def definitions(root=ROOT):
     return found
 
 
+def normal(code):
+    """A function's normalised instructions (tools/nearcopy.py norm) as one key."""
+    return struct.pack(f"<{len(code) // 4}I", *nearcopy.norm(code))
+
+
 def readable(rel, text):
     """False for a file with a form worker.md rules out: it is not shown to a worker as an example."""
     return not _INLINING.search(text) and not fakematch.scan_text(rel, text)
@@ -118,6 +132,7 @@ class Index:
         self.funcs, self.defs, self.code, self.root = funcs, defs, code, root
         self.siblings = siblings or {}
         self.toks, self.refs, self.feats, self.posting = {}, {}, {}, defaultdict(list)
+        self.norms = defaultdict(list)   # normalised code (tools/nearcopy.py) -> the references that have it
         for a in sorted(defs):
             size, _, status = funcs.get(a, (0, "", ""))
             if status != "O" or size < MIN_BYTES:
@@ -126,6 +141,7 @@ class Index:
             self.toks[a] = t = tokens(b, a)
             self.refs[a] = nearcopy.refs(a, b)
             self.feats[a] = f = features(t, self.refs[a])
+            self.norms[normal(b)].append(a)
             for x in f:
                 self.posting[x].append(a)
         n = max(len(self.feats), 1)
@@ -182,21 +198,36 @@ class Index:
                 scores[a] = difflib.SequenceMatcher(None, toks, self.toks[a], autojunk=False).ratio()
             return scores[a]
 
+        mine_masked = nearcopy.masked(addr, b)
+
+        def offsets_equal(a):
+            return nearcopy.masked(a, self.code(a, self.funcs[a][0])) == mine_masked
+
         def entry(a, how):
             share, both = named(a)
             same = None
             if len(self.toks[a]) == len(toks):
                 same = sum(x == y for x, y in zip(self.toks[a], toks)) / max(len(toks), 1)
-            return {"addr": a, "size": self.funcs[a][0], "kind": how, "lined": round(lined(a), 2),
-                    "named": round(share, 2), "shared": both, "of": len(refs), "same": same,
-                    "file": self.defs[a][0], "line": self.defs[a][1]}
+            out = {"addr": a, "size": self.funcs[a][0], "kind": how, "lined": round(lined(a), 2),
+                   "named": round(share, 2), "shared": both, "of": len(refs), "same": same,
+                   "file": self.defs[a][0], "line": self.defs[a][1]}
+            if how == "copy":   # shown whatever its file holds: say what it holds
+                out.update(offsets=offsets_equal(a), clean=self._clean(a))
+            return out
 
+        # copy: a reference with this function's normalised code, its file clean or not; offsets equal first,
+        # then the fewest targets of its own
+        mine_refs = nearcopy.refs(addr, b)
+        copy = sorted((a for a in self.norms.get(normal(b), ()) if a != addr),
+                      key=lambda a: (not offsets_equal(a), nearcopy.differing(mine_refs, self.refs[a]), a))[:1]
         # alike: shortlist by shared features over all features, then line each one up
         short = sorted(((w / (mine_total + self.total[a] - w), -abs(self.funcs[a][0] - size), -a)
                         for a, w in usable.items() if size / SIZE_RATIO <= self.funcs[a][0] <= size * SIZE_RATIO),
                        reverse=True)
-        # the best of the shortlist, every candidate counted (clean or not, under MIN_LINED or not)
+        # the best of the shortlist, every candidate counted (clean or not, under MIN_LINED or not), and the copy
         top, top_ref, seen = 0.0, None, []
+        for a in copy:
+            top, top_ref = lined(a), a
         for _, _, neg in short:
             a = -neg
             if len(seen) >= SHORTLIST:
@@ -207,7 +238,7 @@ class Index:
             if lined(a) > top:
                 top, top_ref = lined(a), a
         best = {"lined": round(top, 4), "ref": top_ref}
-        alike, seen = [], []
+        alike, seen = [], [self.toks[a] for a in copy]
         for _, _, neg in short:
             a = -neg
             if len(alike) >= SHORTLIST:
@@ -226,9 +257,9 @@ class Index:
         names = [a for _, _, a in sorted(names, key=lambda t: (-t[0], -t[1], abs(self.funcs[t[2]][0] - size), t[2]))]
         # slot: a matched override of the same virtual function, the one that lines up best of the nearest in size
         near = sorted((a for a in self.siblings.get(addr, ()) if a != addr and a in self.toks
-                       and a not in alike[:1] and self.funcs[a][0] <= size * NAMES_RATIO),
+                       and a not in alike[:1] and a not in copy and self.funcs[a][0] <= size * NAMES_RATIO),
                       key=lambda a: (abs(self.funcs[a][0] - size), a))
-        slot, seen = [], [self.toks[a] for a in alike[:1]]
+        slot, seen = [], [self.toks[a] for a in alike[:1] + copy]
         for a in near:
             if len(slot) >= SHORTLIST:
                 break
@@ -237,9 +268,11 @@ class Index:
             seen.append(self.toks[a])
             slot.append((lined(a), a))
         slot = [a for _, a in sorted(slot, key=lambda t: (-t[0], t[1]))[:1]]
-        names = next(([a] for a in names if a not in alike[:1] and a not in slot and self._clean(a)), [])
+        names = next(([a] for a in names if a not in alike[:1] and a not in slot and a not in copy
+                      and self._clean(a)), [])
 
-        picked = [(a, "alike") for a in alike[:1]] + [(a, "slot") for a in slot] + [(a, "names") for a in names]
+        picked = [(a, "copy") for a in copy]
+        picked += [(a, "alike") for a in alike[:1]] + [(a, "slot") for a in slot] + [(a, "names") for a in names]
         picked += [(a, "alike") for a in alike[1:] if a not in names and a not in slot]
         return [entry(a, how) for a, how in picked[:k]], best
 
@@ -264,7 +297,12 @@ def render(refs, name=lambda a: f"fn_{a:x}", unit_of=lambda a: None, unit=None, 
     paired = False
     for n, r in enumerate(refs, 1):
         what = [f"{r['size']} bytes", f"{r['lined']:.0%} of its instructions line up with yours"]
-        if r.get("same") is not None and r["same"] >= 0.9:
+        if r["kind"] == "copy":
+            what = [f"{r['size']} bytes", "its struct offsets equal yours too" if r.get("offsets")
+                    else "its struct offsets differ from yours"]
+            if r.get("clean") is False:
+                what.append("its file has a form worker.md rules out; shown because its code is yours")
+        elif r.get("same") is not None and r["same"] >= 0.9:
             what.append(f"{r['same']:.0%} equal place for place")
         if r["shared"]:
             what.append(f"names {len(r['shared'])} of your {r['of']} callees and globals")
