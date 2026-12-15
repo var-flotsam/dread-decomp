@@ -183,7 +183,7 @@ class Copies(unittest.TestCase):
             self.assertEqual(best, {"lined": 1.0, "ref": pc})
             text = "\n".join(similar.render(refs[:1], root=t.root))
             self.assertIn(f"[1] fn_{pc:x}, an exact copy of yours", text)
-            self.assertIn("its struct offsets equal yours too, its file has a form worker.md rules out", text)
+            self.assertIn("its struct offsets equal yours too, its file has a form worker.md writes without", text)
 
     def test_the_copy_with_equal_offsets_is_the_one_shown(self):
         with tempfile.TemporaryDirectory() as tmp:

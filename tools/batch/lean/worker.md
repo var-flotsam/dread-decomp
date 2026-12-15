@@ -56,7 +56,8 @@ form, or stop and report. The full list is in `.claude/skills/dread-worker-setup
    Never edit try.py, tools/trymatch.py or any other tool: coord.py land grades every match again and refuses
    while anything under tools/ differs from the commit.
    The game was built without strict aliasing, and so is our build: every store may alias a later load, so
-   write plain stores (no unions, `memcpy` or `may_alias` to force a reload). Where the original keeps a
+   write plain stores (no `memcpy` or `may_alias` to force a reload, and a union only as "Readable first, then
+   the match" below allows). Where the original keeps a
    value in a register across a store, our text should read it once too: a local, a member function that
    uses `this`, or one value stored to two fields in one statement.
 4. Declarations: before declaring a callee or global, `git grep -n "fn_XXXX\|g_unk_XXXX" -- include src | head -3`.
@@ -145,13 +146,13 @@ was prepared (that grade is not one of your attempts: don't grade the file befor
   `build/lean/drafts/<addr>.cpp` with the Write tool (the permuter and the proof start from it). `"file"` in
   the result is the src path.
 
-## Readable first (this outranks a match)
+## Readable first, then the match
 
-The source must read as something a person wrote for what the function does. Do not add any of these only to
-change what the compiler emits:
-- an empty barrier (`asm("" : "+r"(x))`, `asm volatile("" ::: "memory")`), `volatile`, an empty `if`;
-- an inlining attribute (`always_inline`, `flatten`, `noinline`);
-- a union around a member, a single field stored through `__builtin_memcpy`/`__builtin_memset`, an offset
+The source must read as something a person wrote for what the function does. Write it first without any of
+these, whose only job is to change what the compiler emits:
+- the steering forms: an empty barrier (`asm("" : "+r"(x))`, `asm volatile("" ::: "memory")`), an inlining
+  attribute (`always_inline`, `flatten`, `noinline`), a union around a member;
+- `volatile`, an empty `if`, a single field stored through `__builtin_memcpy`/`__builtin_memset`, an offset
   cast `*(T*)((u8*)p + off)` in place of a field;
 - a local that is never set, passed or returned so that a register stays as it was. Where the original
   leaves an argument register unloaded, the parameter is `UnkNoArg` (`#include "base/UnkNoArg.h"`) and you
@@ -159,9 +160,34 @@ change what the compiler emits:
   not have it.
 
 One of these usually stands for something real that is missing: a helper, a field's true type, two variables
-merged into one. Look for that. If the function matches only with one of them, take it out, grade again and
-report what the file then is (usually `order` or `registers`), naming the form in the blocker ("matches with flatten on
-Foo"). Inline asm with instructions in it is never allowed.
+merged into one. Look for that first.
+
+A match that needs a steering form (the 2026-12-15 audit, section 2.12). If the function matches only with an
+empty barrier, an inlining attribute or a union around a member, and you found nothing real it stands for, keep
+it: the match lands as `O`, counted outside the clean headline until the form is taken out later. Mark the
+function with one line in the comment lines directly above its definition, for example:
+
+    // CLEANUP(steering): barrier: keeps the second load of count after the call
+
+that is, `// CLEANUP(steering): <the form>: <what it reproduces>`. A barrier also keeps its own one-line comment
+directly above it.
+The mark is required on every function that needs the form, wherever the form sits. Keep the form in your target
+file where you can (a barrier in the function, a helper as a `static inline` function of the file). A union
+around a member of a struct whose layout is in your unit's header under include/ sits there, and so may a helper
+of that header: the tools do not follow a header under include/ to the functions that use it, so the mark on each
+of those functions is what counts them outside the clean headline. Never put a steering form in any other header.
+Outcome `match`, with the form and where it sits in the blocker. `tools/fakematch.py --cleanup` lists every such
+function, marked or not. Never for `volatile`, an empty `if`, an untyped store, an offset cast or an unset local:
+each stands for a wrong type or a missing helper, so take it out, grade again and report what the file then is
+(usually `order` or `registers`), naming the form in the blocker. Inline asm with instructions in it is never
+allowed.
+
+Padding statics. When the function's own static lands at its original offset only once the unit's statics that
+no one has written yet are stood in for, the file may stand them in with padding statics in exactly
+`tools/gen_reflection.py`'s form and names (`padding_lines()`: `alignas(8) char unk_statics_<n>[<size>];` and
+`char unk_statics_anchor;` in an anonymous namespace, and a `refl_UnkStaticsUse_<addr>(void** out)` that stores
+their addresses): the tools find padding by those names only. Each function of the file then carries the mark
+(`// CLEANUP(steering): padding: <what it stands in for>`).
 
 ## Conventions (CLAUDE.md, condensed)
 

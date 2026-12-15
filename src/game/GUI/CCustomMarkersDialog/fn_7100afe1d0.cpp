@@ -1,7 +1,8 @@
 // Reserve of a growable array of reference-counted pointers (base::global::CRntVector's layout): moves
 // each pointer into the new storage by copying it (taking a reference) and releasing the old
-// slot, then frees the old storage. Four array types share the same body. Also the arrays'
-// destructor and Clear.
+// slot, then frees the old storage; here for one array type, fn_7100da2900. Three more with the same body,
+// fn_7100afe1d0 (the file's name), fn_7100d5cb38 and fn_7100e169a4, match through
+// src/game/CActor/UnkRefPtrSlotReserve_b42.cpp's Reserve. Also the arrays' destructor and Clear.
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -28,19 +29,7 @@ static inline void Reserve(UnkRefPtrArray* self, u32 capacity) {
 
 // NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
 // the loop latch; ours shares one latch.
-void fn_7100afe1d0(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
-
-// NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
-// the loop latch; ours shares one latch.
-void fn_7100d5cb38(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
-
-// NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
-// the loop latch; ours shares one latch.
 void fn_7100da2900(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
-
-// NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
-// the loop latch; ours shares one latch.
-void fn_7100e169a4(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
 
 // Destructor: releases each pointer and frees the storage. Four identical copies.
 static inline void Free(UnkRefPtrArray* self) {

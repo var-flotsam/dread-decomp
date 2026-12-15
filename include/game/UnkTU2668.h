@@ -15,3 +15,4 @@ extern lua_State* g_unk_7172a01d18;  // The game's Lua state.
 s32 fn_710109cef0(lua_State* L, s32 nargs, s32 nresults, s32 errfunc);
 bool fn_710109d390(void* name, void* arg, bool a, bool b);
 s32 fn_710109d450(const char* format, ...);
+s32 fn_710109d4f0(const char* format, ...);  // the same code as fn_710109d450, at another address

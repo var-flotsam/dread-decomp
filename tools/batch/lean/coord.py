@@ -45,7 +45,7 @@
                           rates; the attempt each match came on (try.py's count; "after the budget" for a
                           filed match), which is what the attempt budget is set from
   coord.py reset-running  requeue jobs left "running" by an interrupted wave
-  coord.py finish --tag T --all-workers-back [--from N] [--accept 10] [--base REF]
+  coord.py finish --tag T --all-workers-back [--from N] [--base REF]
                           COORDINATOR.md's steps 5 to 11 in one command (finish.py), once every worker is back
                           (--all-workers-back: steps 5 and 6 pass --ended): each step's full output to
                           build/lean/finish/, one line a step on the terminal, a stop only where a person must look

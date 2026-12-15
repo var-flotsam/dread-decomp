@@ -6096,6 +6096,8 @@ generated:0x71012040c8,unresolved,3,
 0x7100cc60dc,unresolved,7,
 0x7100cde6ac,unresolved,4,
 0x7100ce4510,unresolved,18,
+0x7100cfca0c,unresolved,3,"classes: inline-static-dtor 3; by: var-flotsam; on: 2026-12-15; why: exact copies of 0x71007fcae4: three GOT references each to base::global::EnsureStringPool()'s static and its guard, a helper that registers the static's destructor, which check.py's registration check cannot verify; the partner holds the same three under its ceiling; class approved by the owner 2026-12-15 (#1279)"
+0x7100d1f764,unresolved,3,"classes: inline-static-dtor 3; by: var-flotsam; on: 2026-12-15; why: exact copies of 0x71007fcae4: three GOT references each to base::global::EnsureStringPool()'s static and its guard, a helper that registers the static's destructor, which check.py's registration check cannot verify; the partner holds the same three under its ceiling; class approved by the owner 2026-12-15 (#1279)"
 0x7100d357d8,unresolved,4,
 0x7100d400b8,unresolved,1,
 0x7100d401bc,unresolved,1,
