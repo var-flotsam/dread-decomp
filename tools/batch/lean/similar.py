@@ -25,7 +25,8 @@ that names the most, the rest the next most alike; where one kind has none the o
 globals; a feature weighs more the fewer functions have it) and then lined up one by one.
 
 A reference is our own source: a function whose status is O, defined under src/ outside the generated
-directories, in a file with none of the forms worker.md rules out (a worker copies what it is shown). An exact
+directories, in a file with none of the forms worker.md writes without (tools/fakematch.py's hits; a worker copies
+what it is shown, and a steering form a match needed is a last resort, marked for cleanup). An exact
 copy is shown whatever its file holds, and says so: hiding it left a worker 3.8% on a function whose copy matched
 as it stood.
 
@@ -120,7 +121,8 @@ def normal(code):
 
 
 def readable(rel, text):
-    """False for a file with a form worker.md rules out: it is not shown to a worker as an example."""
+    """False for a file with a form worker.md writes without (a steering form included, marked or not): it is not
+    shown to a worker as an example."""
     return not _INLINING.search(text) and not fakematch.scan_text(rel, text)
 
 
@@ -301,7 +303,7 @@ def render(refs, name=lambda a: f"fn_{a:x}", unit_of=lambda a: None, unit=None, 
             what = [f"{r['size']} bytes", "its struct offsets equal yours too" if r.get("offsets")
                     else "its struct offsets differ from yours"]
             if r.get("clean") is False:
-                what.append("its file has a form worker.md rules out; shown because its code is yours")
+                what.append("its file has a form worker.md writes without; shown because its code is yours")
         elif r.get("same") is not None and r["same"] >= 0.9:
             what.append(f"{r['same']:.0%} equal place for place")
         if r["shared"]:

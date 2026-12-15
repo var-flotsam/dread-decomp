@@ -1,7 +1,7 @@
 """tools/batch/lean/finish.py (coord.py finish and body): steps 5 to 11 in order, byte matches first, a stop only
-where a person must look, a log per step, a resume at the stopped step, --from and --accept 10, fail-closed reading
-of every tool's output, the last mile on a real git repository, the guard, and the final pull request body
-(stand-ins for the tools; no game data)."""
+where a person must look, a log per step, a resume at the stopped step, --from (no --accept: step 10's leftovers are
+a report), fail-closed reading of every tool's output, the last mile on a real git repository, the guard, and the
+final pull request body (stand-ins for the tools; no game data)."""
 import contextlib
 import hashlib
 import io
@@ -167,13 +167,13 @@ class Base(unittest.TestCase):
 
     # --- running finish --------------------------------------------------------------------------------------------
 
-    def finish(self, start=None, stats=None, accept=None, back=True, base="origin/main"):
+    def finish(self, start=None, stats=None, back=True, base="origin/main"):
         self.calls.clear()
         c = finish.Context(self.root, "T", base=base, runner=self.runner, py="PY")
         with contextlib.redirect_stdout(io.StringIO()) as out, \
                 mock.patch.object(finish, "run_drafts", lambda c: list(self.rows)), \
                 mock.patch.object(finish, "equiv_release", lambda root: "release-1"):
-            code = finish.finish(c, start, stats or (lambda q: {}), accept=accept, workers_back=back)
+            code = finish.finish(c, start, stats or (lambda q: {}), workers_back=back)
         self.last = out.getvalue()
         return code, self.last
 
@@ -298,25 +298,49 @@ class Stops(Base):
         out = self.stop("coord file", (0, "something else\n"), 6)
         self.assertIn("printed no summary line", out)
 
-    def test_a_left_file_stops_at_declarations_and_only_accept_10_goes_on(self):
+    def test_what_hub_migrate_leaves_is_a_report_and_never_a_stop(self):
+        """Decision 5 (2026-12-15, "split"): LEFT, UNDONE, SKIP, BROKEN and ABORT go into the body."""
+        folder = self.root / "build" / "decl_plans"
+        folder.mkdir(parents=True)
+        (folder / "chunk_1.tsv").write_text("fn_1\tinclude/game/A.h\n", encoding="utf-8")
+        self.answers["decl_plan"] = (0, "plan: 2 symbols, 2 local copies, 1 headers\n")
+        for code, lines in ((1, ["  LEFT  src/game/A.cpp  keeps its own declaration next to the header's"]),
+                            (1, ["  UNDONE  src/game/B.cpp  the header edit it relies on went back"]),
+                            (2, ["SKIP fn_2: include/game/A.h does not declare it; give a declaration in the plan"]),
+                            (0, ["  BROKEN  src/game/C.cpp  does not compile before the edit: x"]),
+                            (1, ["  ABORT  files differ that no symbol's edit reaches: src/game/D.cpp",
+                                 "  UNDONE  fn_1  its header edits change src/game/D.cpp"])):
+            with self.subTest(lines=lines):
+                (self.out / "finish.json").unlink(missing_ok=True)
+                self.answers["hub_migrate"] = (code, "\n".join(lines) + "\n  1 rebuild round(s)\n")
+                code_, out = self.finish()
+                self.assertEqual(code_, 0, out)
+                self.assertNotIn("STOPPED", out)
+                self.assertEqual(self.facts(10)["report"], [f"chunk_1.tsv: {x.strip()}" for x in lines])
+                self.assertIn(f"left where it is (a report, decision 5): chunk_1.tsv: {lines[0].strip()}", out)
+                body = self.body()
+                self.assertIn(f"- Declarations left where they are ({len(lines)};", body)
+                self.assertIn(f"  - `chunk_1.tsv: {lines[0].strip()}`", body)
+
+    def test_a_failure_that_names_nothing_left_still_stops(self):
         folder = self.root / "build" / "decl_plans"
         folder.mkdir(parents=True)
         (folder / "chunk_1.tsv").write_text("fn_1\tinclude/game/A.h\n", encoding="utf-8")
         self.answers["decl_plan"] = (0, "plan: 1 symbols, 1 local copies, 1 headers\n")
-        self.answers["hub_migrate"] = (1, "LEFT src/game/A.cpp: a copy hub_migrate cannot move\n1 rebuild rounds\n")
-        out = self.stop("decl_plan", self.answers["decl_plan"], 10)
-        self.assertIn("--accept 10", out)
-        code, out = self.finish(accept=9)
-        self.assertEqual(code, 1)
-        code, out = self.finish(accept=10)
-        self.assertEqual(code, 0, out)
-        self.assertEqual(self.tools(), GATES)
-        self.assertIn("Step 10 (declarations): 1 finding left as they are", self.body())
+        out = self.stop("hub_migrate", (1, "something went wrong\n  1 rebuild round(s)\n"), 10)
+        self.assertIn("named nothing it left", out)
+        out = self.stop("hub_migrate", (1, "  LEFT  src/game/A.cpp  x\n"), 10)   # no summary line: not read
+        self.assertIn("printed no summary line", out)
 
     def test_a_gate_stop_offers_no_way_past(self):
         out = self.stop("lost_matches", (1, "LOST 0x7100000100\n"), 11)
         self.assertNotIn("--accept", out)
-        self.assertEqual(self.finish(accept=11)[0], 1)
+        self.assertEqual(self.state()["stopped"], {"step": 11})
+
+    def test_accept_is_gone(self):
+        with self.assertRaises(SystemExit) as e:
+            finish.main(["finish", "--tag", "T", "--all-workers-back", "--accept", "10"])
+        self.assertIn("--accept is gone", str(e.exception))
 
     def test_every_gate_runs_and_the_stop_names_each(self):
         self.answers["check"] = (1, "REGRESSION 0x7100000100\n1 functions in src/: O 0\n")
@@ -560,6 +584,9 @@ class Readability(Base):
         self.assertEqual((len(f["forms"]), f["forms_elsewhere"]), (1, 1))
         self.assertIn("`src/game/A.cpp:1  barrier    fn_7100000100`", self.body())
         self.assertNotIn("union", self.body())
+        # section 2.12: the match lands as O with the cleanup mark, which fakematch.py --cleanup lists
+        self.assertIn("lands as O, counted outside the clean headline", self.body())
+        self.assertIn("`// CLEANUP(steering): <the form>: <what it reproduces>`", self.body())
 
     def test_a_failed_list_is_a_note(self):
         self.source()
@@ -575,7 +602,7 @@ class Readability(Base):
 
 
 class Declarations(Base):
-    """Step 10 as it was before the audit (decision 5 is open): a file hub_migrate.py does not report writing that
+    """Step 10: what hub_migrate.py leaves is a report (decision 5), but a file it does not report writing that
     changed while the step ran stops it."""
 
     def setUp(self):
@@ -605,7 +632,7 @@ class Declarations(Base):
         self.assertIn("the tree changed while step 10 ran", out)
         self.assertIn("src/game/Other.cpp", out)
         self.assertNotIn("--accept", out)
-        self.assertEqual(self.finish(accept=10)[0], 1)
+        self.assertEqual(self.finish()[0], 2)   # a rerun stops there again: no way past it but a look
 
     def test_paths_git_cannot_list_stop(self):
         self.answers["git diff-tree"] = (128, "")

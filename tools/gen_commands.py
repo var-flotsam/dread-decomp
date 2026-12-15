@@ -5,8 +5,12 @@ The command index used to be a hand-kept list in CLAUDE.md that every session lo
 went stale as tools changed. Each tool's module docstring already opens with its purpose and lists
 its `python tools/...` usage lines; this collects them by group. Edit the docstring, then rerun.
 
+docs/commands.md is not tracked (friction audit, A66, 2026-12-15): each checkout writes its own, and CI no longer
+runs --check. A tool with no group still fails the tool tests (tools/tests/test_docs.py).
+
 Usage: python tools/gen_commands.py            # rewrite docs/commands.md
-       python tools/gen_commands.py --check    # exit 1 if docs/commands.md is out of date (CI)
+       python tools/gen_commands.py --check    # exit 1 if this checkout's docs/commands.md is out of date, or a
+                                               # tool has no group
 """
 
 from __future__ import annotations

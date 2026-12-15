@@ -80,8 +80,10 @@ dread-worker-setup/SKILL.md`, "Commands that never wait for approval").
    - **The last mile** (`--from-src`, with `--addrs`): functions already in `src/` that do not match (`M`, or
      `m`), each defined in one file; choose files whose other functions all match, since try.py and `land`
      grade the whole file, and no two in one file. The worker edits the file in place (`worker.md`, "A target
-     already in src/"). After the workers: step 5 as written (it stages the matches); then `git checkout --
-     <each of the run's target files that did not match>` puts the index's text back in them, which is the
+     already in src/"). No longer parked (the 2026-12-15 audit, section 2.11, which the owner took): it is an
+     ordinary batch in the shape of `tools/batch/README.md`, "Batches", paced by `/usage` like any other, and
+     the pilot's jobs that were queued and never ran (#913: 16 of its 40) go first. After the workers: step 5 as
+     written (it stages the matches); then `git checkout -- <each of the run's target files that did not match>` puts the index's text back in them, which is the
      committed text when nothing of the file is staged (`finish` does this at most once a run, after land and never
      once step 9 has started, and only over a file under `src/` that holds exactly the text try.py last graded for
      the function's last job, whose hash try.py keeps in `build/lean/attempts/<addr>.json`; a target with a staged
@@ -153,8 +155,8 @@ it does not find, a failing git command, a step past its time: 60 minutes, the g
 log path and the lines to look at: do what that step says, then run it again; it starts at the step it stopped at
 (`build/lean/finish.json`, which records the steps that passed). There is no fingerprint of the tree: after an edit
 of your own, `--from N` runs step N and the ones after it again (under `src/` or `include/`: `--from 9`; anything
-else: `--from 11`); it is refused when a step before N has not passed. The only stop that can be accepted is the
-files `hub_migrate.py` leaves at step 10 (`--accept 10`, when you judge each fine as it is); the body lists them.
+else: `--from 11`); it is refused when a step before N has not passed. No stop can be accepted: what
+`hub_migrate.py` leaves at step 10 is a report the body lists (the owner's decision 5), and `--accept` is gone.
 When step 11 passes, `finish` writes the pull request's description, `build/lean/pr_body.md`, final as written:
 what matched, what was proved, sent back and held, the attempts, the forms the run added, the progress line. Run
 again once every step has passed, it runs nothing and writes the body again, as `coord.py body --tag <run>` does.
@@ -214,22 +216,28 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
    unmarked reads than `path:line` lines finish could read (then it sends none back): fix it or send it back by
    hand.
    Then `PY tools/fakematch.py --list <the run's sources>`: the forms on the lines the run added (a barrier, an
-   inlining attribute, a union) go into the body under "Forms on added lines", never a stop. A form a worker added
-   only to match can come out later, in a readability pass.
+   inlining attribute, a union) go into the body under "Forms on added lines", never a stop. A byte match that
+   needs a steering form lands as `O` (the 2026-12-15 audit, section 2.12): outside the clean headline until the
+   form goes, with `// CLEANUP(steering): <the form>: <what it reproduces>` directly above its definition
+   (`worker.md`, "Readable first, then the match"). `PY tools/fakematch.py --cleanup --base origin/main` lists the
+   run's functions with a steering form or padding statics, `marked` or `UNMARKED`: add a missing mark before
+   step 12, or let the readability pass that takes the forms out later find it there.
 10. **Declarations.** `PY tools/decl_plan.py --write --grown origin/main`, then, for every chunk it wrote that
     is not empty, in order (`build/decl_plans/chunk_1.tsv`, `chunk_2.tsv`, ...),
     `PY tools/hub_migrate.py --version 2.1.0 --plan build/decl_plans/chunk_<N>.tsv` moves what the new files
-    copied into unit headers. This step is not only mechanical: expect files to edit by hand (`LEFT` lines),
-    and send back to `drafts/` a file whose copied symbol cannot be planned, with the reason as its note.
-    `finish` stops when a file other than those `hub_migrate.py` reports writing changed while the step ran (the
-    trees `git add -A` would commit before and after it). This step is as it was before the 2026-12-15 audit: the
-    owner's decision on the declaration and layout gates is still open.
+    copied into unit headers. What it does not move (`LEFT`, `UNDONE`, `SKIP`, `BROKEN`, `ABORT`; it puts back
+    every edit it cannot verify) is a report the body lists under "Declarations left where they are", never a
+    stop: the owner's decision 5 (2026-12-15, "split") made the one-declaration rule a report, for later cleanup
+    batches, and kept conflicting declarations a gate (step 11). `finish` stops only where it cannot read the
+    tool's evidence, or when a file other than those `hub_migrate.py` reports writing changed while the step ran
+    (the trees `git add -A` would commit before and after it).
 11. **The gates**, on the finished tree: the ones that keep a byte match honest, `PY tools/check.py --version
     2.1.0 --update` (no `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line; `EQUIV-PRUNE`
     lines are handled by `equiv_test.py --prune --write`, and check.py is not run again), `PY
     tools/lost_matches.py --base origin/main`, and `PY tools/policy_check.py --tree <the tree step 12 would commit>
-    --against origin/main` (untracked and modified files included); and the declaration and layout gates, kept
-    while the owner's decision on them is open, `PY tools/decl_check.py --strict --base origin/main` (PASS) and
+    --against origin/main` (untracked and modified files included); and the declaration and layout gates the
+    owner's decision 5 keeps: `tools/decl_check.py --base origin/main` as `finish` runs it (`finish.py`'s
+    `gates()`, the spelling CI's policy job runs; its check of conflicting declarations, PASS) and
     `PY tools/struct_check.py --base origin/main` (PASS: no type name gained a second, different definition).
     Every gate runs, so one stop lists them all. The rest is CI's: it judges the pushed commit. A `REFS` line on a registers-only function is a wrong callee
     or global: fix it or send the file back. A check.py that runs past the step's time may leave

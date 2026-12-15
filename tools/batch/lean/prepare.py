@@ -39,7 +39,10 @@
                                     (status M or m, defined in exactly one file) instead of status-U ones. The
                                     target is that file, edited in place; the context opens with `ALREADY IN src/`,
                                     then the file's text and its difference from the original now (trymatch, graded
-                                    at prepare time), and the worker follows worker.md, "A target already in src/"
+                                    at prepare time), and the worker follows worker.md, "A target already in src/".
+                                    Kept, and no longer parked (the 2026-12-15 audit, section 2.11): a last-mile
+                                    batch is an ordinary lean batch (tools/batch/README.md, "Batches"), paced like
+                                    any other
   --no-prior-drafts                 leave out the prior attempts below
   --prior-draft-chars N             the most characters of a prior attempt's text in a context (default 6000)
   --stop-usd-per-kb X --stop-after N

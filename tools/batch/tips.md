@@ -4,8 +4,10 @@ Source forms that reproduce what Clang 9 does, gathered by the agent batches of 
 kept where they are still allowed. Every tip here is ordinary C++ a developer could have written. Tips that
 steered the compiler with forms the rules now rule out (barriers, inlining attributes, unions around a member,
 untyped stores to force a reload, byte-offset casts, macros standing in for a helper) were taken out on
-2026-11-14; git history has the old list. When the only way to match is one of those, the function is a
-registers-only or other non-match and goes by `CLAUDE.md`, "Matching standard".
+2026-11-14; git history has the old list. When the only way to match is a barrier, an inlining attribute or a
+union around a member, the match lands as `O` with the cleanup mark, outside the clean headline until the form
+goes (the 2026-12-15 audit, section 2.12; `lean/worker.md`, "Readable first, then the match"); with any of the
+others the function is a registers-only or other non-match and goes by `CLAUDE.md`, "Matching standard".
 
 ## Order of compares and branches
 - Choosing among values: Clang 9 emits compares in reverse source case order; reorder the switch cases.

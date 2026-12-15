@@ -277,8 +277,12 @@ def print_origin(o: dict, overall: dict) -> None:
 # True: it stands for member stores the text does not name, as an offset form does. Those of a variable size (a
 # block copy, the original's own memcpy call) never are; `untyped-store`, which has both, is reported, not counted.
 COUNT_FIXED_STORES = True
+# `padding` (padding statics standing in for a unit's statics not reconstructed yet, tools/fakematch.py): allowed in
+# a hand-written file since the 2026-12-15 audit (section 2.12), and counted like a steering form, outside the clean
+# headline, until the statics it stands for are written. A byte match that needs a steering form lands as O with the
+# cleanup mark (fakematch.py --cleanup lists both); this row keeps it out of the headline until the form goes.
 STEERING = ("offset-cast", "offset-form", "offset-helper", "volatile", "empty-block", "barrier", "barrier-no-comment",
-            "goto-no-comment", "inlining", "union", "tag") + (("fixed-store",) if COUNT_FIXED_STORES else ())
+            "goto-no-comment", "inlining", "union", "tag", "padding") + (("fixed-store",) if COUNT_FIXED_STORES else ())
 # "complete" is the key of the hand-written part of the headline (matching and clean in form); the key keeps its
 # old spelling for tools/tu_status.py and the JSON report, the label says what the row tests.
 QUALITIES = {
