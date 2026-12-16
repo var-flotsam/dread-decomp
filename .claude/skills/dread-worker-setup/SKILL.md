@@ -127,8 +127,9 @@ fix what fails. What CI runs, by job:
   variable `SELF_HOSTED_CHECK` is off).
 - `check` (`.github/workflows/check-local.yml`, self-hosted): `check.py --update` against the dump,
   `name_check.py --strict`, the committed derived files (`data/functions/`, `data/inline_statics.csv`,
-  `data/reloc_ceiling.csv` and `data/equivalence.csv` as `--update` writes them), and the re-judge of every
-  verdict row the pull request adds or changes, with no cap and no nightly re-judge (decision 6, #1275).
+  `data/reloc_ceiling.csv` and `data/equivalence.csv` as `--update` writes them), and, while the repository
+  variable `SELF_HOSTED_EQUIV_PR` is `true`, the re-judge of every verdict row the pull request adds or changes,
+  with no cap and no nightly re-judge (decision 6, #1275).
 
 ## 5. Commit, push, pull request
 
@@ -138,8 +139,12 @@ fix what fails. What CI runs, by job:
 - Push only your `claude/<topic>` branch: `git push -u origin claude/<topic>`.
 - Write the body to a new file under `build/<job>/` (Write tool; `build/` is gitignored) with the template's
   headings (`.github/pull_request_template.md`). "What this changes" is the pull request's record: what matched,
-  what did not and why, anything reusable. No cost line: the per-PR "Cost" line and its ledger went on 2026-12-15 (#1269),
-  so leave that heading out; `PY tools/batch/lean/usage.py session` stays as a report on demand. Then
+  what did not and why, anything reusable (until #1282 lands, `tools/journal_sync.py` also copies it into
+  `docs/JOURNAL.md` after the merge). "Cost": CLAUDE.md ("Conventions") and the template still ask for it until
+  #1283 and #1282 take it out, so give the one line `PY tools/batch/lean/usage.py session <your transcript>`
+  prints (`--list` finds a subagent's own transcript). Its ledger went with #1269, so the line prices only what
+  you pass it (one subagent's transcript, or a session with its subagents), no longer the branch's total. Once both
+  have landed, leave the heading out. Then
   `gh pr create --base main --title "<what changed>" --body-file build/<job>/pr.md`.
 - Leave `docs/JOURNAL.md`, `docs/HANDOFF.md` and `data/tu_status.csv` alone: the merging session updates them.
 - Never merge (the coordinator does), never force-push, never `--no-verify`, never `--admin`. If a hook or a

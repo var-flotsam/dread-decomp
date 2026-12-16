@@ -56,8 +56,9 @@ same rule as for any pull request (/dread-merge, "Skips").
 
 ## After the train lands
 
-- The round's refresh, as after any merge (/dread-merge, "After a merge"). Each member's description stays its
-  record; the train's own pull request only lists them.
+- The round's refresh, as after any merge (/dread-merge, "After a merge"). Until #1282 lands, its journal step
+  gives each member an entry and the train none; after it, each member's description is its record. Either way the
+  train's own pull request only lists them.
 - `merge.sh` fast-forwards the main checkout when that is safe; if it printed why not, run the command it printed
   once the reason is gone (or `python tools/merge_main.py fast-forward`).
 - Report: the train's number and merge commit, the members that landed, and each one left behind with its reason.

@@ -21,8 +21,10 @@ brief names the job; the standing procedure is in these files, read when the ste
 
 Rules of the job:
 
-- Stay in your worktree and push only your own `claude/*` branch. Never merge, force-push, `--no-verify` or
-  `--admin`, and never edit `.claude/settings.json`, `.claude/settings.local.json` or `tools/hooks/` (the owner's).
+- Before you push, `git fetch origin` and `git merge origin/main`, then run the setup skill's section 4 on the
+  merge.
+- Stay in your worktree and push only your own `claude/*` branch. Never merge a pull request, force-push,
+  `--no-verify` or `--admin`, and never edit `.claude/settings.json`, `.claude/settings.local.json` or `tools/hooks/` (the owner's).
 - Do what the brief asks and no more. Anything else you find goes in the report, one line each, not in the diff.
 - Where the brief and a skill disagree, the brief wins, except on a CLAUDE.md hard rule. When an input is missing
   (a path, a version, a branch, which pull request), stop and ask in the report; never guess one.

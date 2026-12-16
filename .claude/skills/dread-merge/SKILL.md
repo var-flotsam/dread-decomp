@@ -83,8 +83,10 @@ moved, run the script again: it checks the new head from the start.
   there) only when it is on `main`, no tracked file in it is changed and no `check.py` of its own holds the check
   lock; otherwise it prints why and the command (`git -C <main checkout> merge --ff-only origin/main`) for later.
   It never resets or checks out anything. `python tools/merge_main.py fast-forward` does the same by hand.
-- After a round of merges, the merging session refreshes the figures (`tools/refresh.py`: the handoff, the status
-  card and `data/tu_status.csv`) in a pull request it lands anyway, never in a docs-sync pull request of its own.
-  The journal sync is retired (the friction audit's package 15; #1282 takes `tools/journal_sync.py` out of
-  `refresh.py`): a pull request's description is its record, and `docs/JOURNAL.md` is history.
+- After a round of merges comes the merging session's refresh (`tools/refresh.py`). Until #1282 lands, it runs as
+  docs/maintaining.md, "Merging a pull request", describes it: `tools/journal_sync.py` first (the merged pull
+  requests' descriptions into `docs/JOURNAL.md`), then the handoff, the status card and `data/tu_status.csv`, and
+  the journal's findings index by hand after it. #1282 (the friction audit's package 15) takes the journal step out
+  of `refresh.py` and freezes the journal: from then on a pull request's description is its only record, and the
+  merging session refreshes the three figures inside a pull request it lands anyway, never in one of their own.
 - Report: the pull request, the merged head and the merge commit (`gh pr view <n> --json mergeCommit`).
