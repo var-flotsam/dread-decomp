@@ -70,6 +70,8 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import hashlib
+import io
 import json
 import re
 import struct
@@ -413,6 +415,18 @@ class Original:
         self.sizes = {int(a, 16): n for a, n in fdes}
         self.dynsym = {s["name"]: s for s in self.img.symbols if s["name"]}
 
+    def digest(self) -> str:
+        """sha256 of what this has loaded, as loaded: the module's image and the layout read with it (its segments,
+        the end of .bss, the dynamic section, the symbol table's size), its functions' sizes, and the GOT's bounds once
+        got_bounds has read them (tools/check.py's diff key, which reads no file again)."""
+        mod = self.img.mod
+        h = hashlib.sha256(self.img.data)
+        h.update(json.dumps([self.version, self.module,
+                             [[s.name, s.mem_offset, s.size] for s in (mod.text, mod.rodata, mod.data)], mod.bss_end,
+                             mod.mod0, mod.dynamic, list(mod.eh_frame_hdr), sorted(mod.dyn.items()), mod.dynsym_size,
+                             sorted(self.sizes.items()), getattr(self, "_got", None)]).encode())
+        return h.hexdigest()
+
     def function(self, address: int) -> bytes:
         size = self.sizes[address]
         off = address - BASE
@@ -574,11 +588,13 @@ def lo12_field(insn: int, rtype: int) -> int:
     return ((insn >> 10) & 0xFFF) << LO12_SCALE.get(rtype, 3)
 
 
-def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None) -> list[ObjFunction]:
+def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None, data: bytes | None = None
+                ) -> list[ObjFunction]:
     """Every defined function in an ELF object, with its code and relocations. With `statics` (a dict), also every
-    function-local static and guard the object defines (`_ZZ...`, `_ZGV...`), by symbol (ObjStatic)."""
+    function-local static and guard the object defines (`_ZZ...`, `_ZGV...`), by symbol (ObjStatic). With `data`, the
+    object is those bytes (read once by a caller that digests them: tools/check.py's diff_chunk), not the file's."""
     out = []
-    with path.open("rb") as f:
+    with (io.BytesIO(data) if data is not None else path.open("rb")) as f:
         elf = ELFFile(f)
         symtab = elf.get_section_by_name(".symtab")
         syms = list(symtab.iter_symbols())

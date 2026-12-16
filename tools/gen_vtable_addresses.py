@@ -55,18 +55,18 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     shown = vtable_addresses.PATH.relative_to(DATA.parent).as_posix()
 
-    import asmdiff
     import check
     import name_check
 
-    refs = name_check.read_vtables(args.version)
+    rows, _ = check.load_csv()
+    diffing = check.load_diffing(args.version, rows, False)   # (what name_check's collection key describes, as loaded)
+    refs = name_check.read_vtables(args.version, diffing, rows)
     if refs is not None:
         print("gen_vtable_addresses: the references tools/name_check.py collected from the same objects and inputs")
     else:
-        uses, names, _ = name_check.collect(args.version, only=name_check.is_vtable)
+        uses, names, _ = name_check.collect(args.version, only=name_check.is_vtable, diffing=diffing)
         refs = vtable_addresses.refs_from(uses, names)
-    original = asmdiff.Original(args.version)
-    rows, _ = check.load_csv()
+    original = diffing.original
     with (DATA / "class_methods.csv").open(encoding="utf-8", newline="") as f:
         known, slots = vtable_addresses.class_knowledge(list(csv.DictReader(f)), check.csv_by_name(rows))
     table = vtable_addresses.table_test(original, original.sizes, known, slots)

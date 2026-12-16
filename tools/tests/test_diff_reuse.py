@@ -13,11 +13,10 @@ data/functions/ and what it found (check.NameLookups). One input changes at a ti
 - a label in the object's own generated source, which no digest of diff_inputs holds: that object.
 
 Also: the last DIFF_SLOTS diffs of an object are kept, in the order of use, so going back to earlier inputs reuses a
-diff (and makes it the newest, which tools/progress.py reads); run() hands load_diffing's result to diff_all as it is
-(the code in between is outside the key); a worker of the pool takes the run's key or refuses; the pool is no larger
-than Windows allows; the pool's diffs are the same as this process's (needs the project compiler); a pool whose
-workers loaded other inputs leaves the work to this process; a verdict that starts while the diffs are made, or a module
-imported since the key with other bytes, stops the run before another diff is kept.
+diff (and makes it the newest, which tools/progress.py reads); run() hands load_diffing's result to diff_all as it is;
+a worker of the pool takes the run's key or refuses; the pool is no larger than Windows allows; the pool's diffs are
+the same as this process's (needs the project compiler); a pool whose workers loaded other inputs leaves the work to
+this process; a module imported since the key with other bytes stops the run before another diff is kept.
 
 Hand-made objects and a made-up original; no game data.
 """
@@ -141,7 +140,7 @@ class Fixture(unittest.TestCase):
         self.diffed: list[str] = []
         made = objects()
 
-        def read_object(path, statics=None):
+        def read_object(path, statics=None, data=None):
             self.diffed.append(Path(path).name)
             return made[Path(path).name]
         for p in (mock.patch.object(check.asmdiff, "read_object", read_object),
@@ -377,7 +376,7 @@ class VerdictInputs(RunFixture):
 
 class RunPlumbing(RunFixture):
     """run() passes load_diffing's result on to diff_all as it is (review of #1278: an edit of what reached diff_chunk
-    let a later run reuse the edited code's diffs). The key holds what run() does before diff_all since (check.SPLIT:
+    let a later run reuse the edited code's diffs). The key holds all of check.py (check.code_key:
     tools/tests/test_diff_cache_key.py), so an edit there re-diffs; this holds the hand-over itself."""
 
     def test_run_hands_load_diffing_s_result_to_diff_all_as_it_is(self):
@@ -399,32 +398,13 @@ class RunPlumbing(RunFixture):
         self.assertIs(made[0].original, self.original)
         self.assertEqual((made[0].no_reloc, made[0].inputs), (False, "inputs"))
 
-    def test_code_the_key_leaves_out_that_starts_before_the_diffs_are_kept_stops_the_run(self):
-        # Review of #1278 (finding 2): a verdict reached by no name (a registry a decorator fills, a frame's globals, a
-        # string) on the way to a diff; the key leaves its body out, so its edit would change the diff and not the key.
-        # The run stops before the diff is kept, whatever reached it.
-        made = objects()
-
-        def read_object(path, statics=None):
-            check.stale_notes   # (no call: a name is not a start)
-            if Path(path).name == "other.o":
-                getattr(check, "summary" + "_counts")({}, {})   # (reached by a string)
-            return made[Path(path).name]
-        with mock.patch.object(check.asmdiff, "read_object", read_object):
-            with self.assertRaises(loaded_code.LeftOutRan):
-                self.run_check()
-        self.assertIsNone(check.read_slot(check.diff_path(self.pairs[1][1])))   # other's: not kept
-        self.assertIsNone(check.read_slot(check.diff_path(self.pairs[0][1])))   # (nor caller's, of the same chunk)
-        self.assertEqual(self.run_check()[0], 1)   # (as before, with the verdict not reached by the diff)
-        self.assertEqual(sorted(self.diffed), ["caller.o", "other.o"])
-
     def test_code_imported_since_the_key_with_other_bytes_keeps_no_more_diffs(self):
         # Review of #1278 (finding 1): the key is of the code imported (dread/loaded_code); a module a diff imports at
         # its first call, read by the key from its file and imported after a change of it, is other code: the run
         # stops, its diffs since not kept, and says to run it again (main).
         calls = []
 
-        def verify():
+        def verify(strict=False):
             calls.append(1)
             if len(calls) > 2:   # (load_diffing's call, caller's store; then other's)
                 raise loaded_code.Changed("this process imported x.py with other bytes than its key read")
@@ -471,7 +451,7 @@ class GeneratedLabels(Fixture):
         made = objects()
         made["labeled.o"] = [asmdiff.ObjFunction(self.CTOR, struct.pack("<I", RET), {})]
 
-        def read_object(path, statics=None):
+        def read_object(path, statics=None, data=None):
             self.diffed.append(Path(path).name)
             return made[Path(path).name]
         full = {**FULL, self.CTOR: "test::DiffReuseLabeled::DiffReuseLabeled()"}
@@ -618,7 +598,7 @@ class PoolSize(Fixture):
         with mock.patch.object(check.os, "cpu_count", lambda: 64), mock.patch.object(check.sys, "platform", "win32"), \
                 mock.patch("concurrent.futures.ProcessPoolExecutor", Executor), mock.patch.object(check, "POOL_MIN", 2), \
                 mock.patch.object(check, "_pool_state", None), \
-                mock.patch.object(check.asmdiff, "read_object", lambda path, statics=None: other):
+                mock.patch.object(check.asmdiff, "read_object", lambda path, statics=None, data=None: other):
             out, _ = check.diff_all(pairs, diffing, False, 64, FixedSetup(self.original.code, diffing.by_name,
                                                                            "inputs"))
         self.assertEqual(Executor.started, [check.WINDOWS_POOL_MAX])
@@ -669,7 +649,7 @@ class Pool(unittest.TestCase):
         self.assertIn("a file changed", err.getvalue())
 
     def test_shares_put_the_largest_first(self):
-        pending = [(src, obj, None) for src, obj in self.pairs]
+        pending = list(self.pairs)
         self.pairs[2][1].write_bytes(self.pairs[2][1].read_bytes() * 50)
         chunks = check.shares(pending, 2)
         self.assertEqual(chunks[0][0][1], self.pairs[2][1])

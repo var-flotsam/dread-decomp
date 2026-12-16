@@ -13,7 +13,8 @@ from dread import loaded_code
 @contextlib.contextmanager
 def edited(edits: dict | None = None, changed=()):
     """loaded_code.data with each edit of `edits` (path -> (old, new): `old` must be in the text; replaced by `new`)
-    made, and each file of `changed` read as other bytes with the same code (a comment added)."""
+    made, and each file of `changed` read as other bytes with the same code (a comment added); no key taken before
+    is reused (loaded_code._keys)."""
     real = loaded_code.data
     edits = {Path(p).resolve(): e for p, e in (edits or {}).items()}
     changed = {Path(p).resolve() for p in changed}
@@ -30,5 +31,5 @@ def edited(edits: dict | None = None, changed=()):
         if p in changed:
             found += b"\n# changed\n"
         return found
-    with mock.patch.object(loaded_code, "data", data):
+    with mock.patch.object(loaded_code, "data", data), mock.patch.object(loaded_code, "_keys", {}):
         yield

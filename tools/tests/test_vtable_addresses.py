@@ -323,15 +323,15 @@ class SharedCollection(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "name_check_vtables.json"
             with mock.patch.object(name_check, "vtables_path", lambda version: path), \
-                    mock.patch.object(name_check, "collection_key", lambda version, left=None: "key 1"):
-                self.assertIsNone(name_check.read_vtables("2.1.0"))          # none written
+                    mock.patch.object(name_check, "collection_key", lambda version, diffing, rows: "key 1"):
+                self.assertIsNone(name_check.read_vtables("2.1.0", None, {}))          # none written
                 name_check.write_vtables("2.1.0", "key 1", refs)
-                self.assertEqual(name_check.read_vtables("2.1.0"), refs)
+                self.assertEqual(name_check.read_vtables("2.1.0", None, {}), refs)
             with mock.patch.object(name_check, "vtables_path", lambda version: path), \
-                    mock.patch.object(name_check, "collection_key", lambda version, left=None: "key 2"):
-                self.assertIsNone(name_check.read_vtables("2.1.0"))          # other objects or inputs
+                    mock.patch.object(name_check, "collection_key", lambda version, diffing, rows: "key 2"):
+                self.assertIsNone(name_check.read_vtables("2.1.0", None, {}))          # other objects or inputs
                 path.write_text("{", encoding="utf-8")
-                self.assertIsNone(name_check.read_vtables("2.1.0"))
+                self.assertIsNone(name_check.read_vtables("2.1.0", None, {}))
 
     def test_the_key_follows_every_input(self):
         with tempfile.TemporaryDirectory() as d:
@@ -343,10 +343,8 @@ class SharedCollection(unittest.TestCase):
             def key():
                 with mock.patch.object(check, "sources", lambda: state["sources"]), \
                         mock.patch.object(check, "object_path", lambda version, s: obj), \
-                        mock.patch.object(check, "load_csv", lambda: ({}, None)), \
-                        mock.patch.object(check, "diff_inputs", lambda version, rows, no_reloc: state["inputs"]), \
                         mock.patch.object(check, "names_digest", lambda rows: state["names"]):
-                    return name_check.collection_key("2.1.0")
+                    return name_check.collection_key("2.1.0", mock.Mock(inputs=state["inputs"]), {})
             before = key()
             self.assertEqual(key(), before)
             changes = []
@@ -362,21 +360,20 @@ class SharedCollection(unittest.TestCase):
             changes.append(key())
         self.assertEqual(len({before, *changes}), 1 + len(changes))
 
-    def key(self, edit: tuple[str, str] | None = None, of: str = "check.py", left: dict | None = None) -> str:
+    def key(self, edit: tuple[str, str] | None = None, of: str = "check.py") -> str:
         """collection_key with the diff's inputs fixed and the code of tools/`of`, as this process imported it (where
         the key reads it: dread/loaded_code), edited."""
         edited = (name_check.ROOT / "tools" / of).resolve()
         with mock.patch.object(check, "sources", lambda: []), \
-                mock.patch.object(check, "load_csv", lambda: ({}, None)), \
-                mock.patch.object(check, "diff_inputs", lambda version, rows, no_reloc: "inputs"), \
                 mock.patch.object(check, "names_digest", lambda rows: "names"), \
-                mock.patch.object(check, "_diff_source", None), \
+                mock.patch.object(loaded_code, "_keys", {}), \
                 _code.edited({edited: edit} if edit is not None else {}):
-            return name_check.collection_key("2.1.0", left) if left is not None else name_check.collection_key("2.1.0")
+            return name_check.collection_key("2.1.0", mock.Mock(inputs="inputs"), {})
 
-    def test_the_key_follows_the_code_of_check_py_collect_runs(self):
+    def test_the_key_follows_every_line_of_check_py(self):
         # (review of #1278: the key had covered check.py through diff_inputs only, which left out what collect runs
-        # besides the diff: load_csv, csv_by_name, sources, object_path)
+        # besides the diff: load_csv, csv_by_name, sources, object_path; the third review: nothing of it is left out,
+        # its report included)
         base = self.key()
         self.assertEqual(base, self.key())
         for old, new in (('for name in [r["name"], *asmdiff.name_aliases(r["name"])]:', 'for name in [r["name"]]:'),
@@ -384,73 +381,23 @@ class SharedCollection(unittest.TestCase):
                           'rows = {r["address"]: r for frows in list(files.values())[:1] for r in frows}'),
                          ('return sorted((ROOT / "src").rglob("*.cpp"))', 'return sorted((ROOT / "src").rglob("*.c*"))'),
                          ('src.relative_to(ROOT / "src").with_suffix(".o")', 'src.relative_to(ROOT).with_suffix(".o")'),
-                         # (review of #1278: a top-level statement that binds no name, which a key of the functions
-                         # collect calls left out)
                          ("ROOT = Path(__file__).resolve().parent.parent\n",
-                          'ROOT = Path(__file__).resolve().parent.parent\nasmdiff.MASKS.update({"x": 1})\n')):
+                          'ROOT = Path(__file__).resolve().parent.parent\nasmdiff.MASKS.update({"x": 1})\n'),
+                         ('print("statuses written to data/functions/")', 'print("statuses written")')):
             self.assertNotEqual(base, self.key((old, new)), new)
-        self.assertEqual(base, self.key(('print("statuses written to data/functions/")', 'print("statuses written")')))
 
-    def test_the_key_follows_name_check_s_own_code_but_its_report(self):
+    def test_the_key_follows_every_line_of_name_check_and_what_it_imports(self):
         base = self.key()
-        for old, new in (("target = through_thunks(target, original.sizes.get, word_at)",       # collect's
-                          "target = through_thunks(target + 4, original.sizes.get, word_at)"),
-                         ("SENTINEL = ", "SENTINEL = 1 + "),
-                         ("        write_vtables(args.version, key, vtable_addresses.refs_from(vtables, names))",
-                          "        write_vtables(args.version, key, {})")):                    # main before writing
-            self.assertNotEqual(base, self.key((old, new), "name_check.py"), new)
-        for old, new in (("    doubled = slot_conflicts(slots)", "    doubled = slot_conflicts(dict(slots))"),
-                         ("return [(a, syms) for a, syms in found if any(", "return [(a, syms) for a, syms in found if all(")):
-            self.assertEqual(base, self.key((old, new), "name_check.py"), new)        # the report, after writing
-
-    def test_the_report_name_check_leaves_out_runs_after_the_collection(self):
-        _sha, files, problems, taken, mine = name_check.own_key()
-        self.assertEqual(problems, [])
-        self.assertFalse(check._reach(taken, check._binds(check._parse(
-            Path(check.__file__).read_text(encoding="utf-8")).body)) & (check.POST_DIFF | {"run"}))
-        here = Path(name_check.__file__).resolve()
-        self.assertEqual(mine, {here: (name_check.REPORT, frozenset({"main"}))})
-        # what main watches while it collects: the report, check.py's verdicts, and no module this key holds whole (a
-        # module check.py's key only imports, equiv_test, is one here: changed_since reaches it)
-        left: dict = {}
-        self.key(left=left)
-        self.assertEqual(left[here], (name_check.REPORT, frozenset({"main"})))
-        self.assertEqual(left[Path(check.__file__).resolve()][0], check.POST_DIFF)
-        self.assertFalse(set(left) & set(files))
-        self.assertIn((name_check.ROOT / "tools" / "equiv_test.py").resolve(), files)
-
-    def test_the_key_follows_what_another_module_held_reaches_by_no_name(self):
-        # Review of #1278 (finding 2), applied here: a module this key holds that reaches code through a namespace or
-        # by a string makes it leave nothing out of name_check, unless the statement is the one reviewed (REVIEWED)
-        report = ("    doubled = slot_conflicts(slots)", "    doubled = slot_conflicts(dict(slots))")
-        base = self.key()
-        self.assertEqual(base, self.key(report, "name_check.py"))
         for of, old, new in (
-                ("equiv_audit.py", "def installed_packages() -> str:\n",               # a reviewed statement edited
-                 "def installed_packages() -> str:\n    import importlib\n    importlib.import_module('name_check')\n"),
-                ("equiv_audit.py", "def file_sha256(path: Path) -> str:\n",              # a use elsewhere
-                 "def file_sha256(path: Path) -> str:\n    import sys as system\n    system.modules.get('x')\n"),
-                ("dread/vtable_addresses.py", "\nimport ",                               # a frame's globals
-                 "\nimport inspect\nX = inspect.currentframe().f_back\nimport ")):
-            with _code.edited({(name_check.ROOT / "tools" / of).resolve(): (old, new)}):
-                problems = name_check.own_key()[2]
-            self.assertTrue(any(p.startswith(f"{of}: ") and p.endswith("so nothing is left out of name_check")
-                                for p in problems), (of, problems))
-        # (and the report's edit, with one of them, changes the key)
-        edit = ("def file_sha256(path: Path) -> str:\n",
-                "def file_sha256(path: Path) -> str:\n    import builtins\n    builtins.globals()\n")
-        audit, here = (name_check.ROOT / "tools" / "equiv_audit.py").resolve(), Path(name_check.__file__).resolve()
-
-        def key_with(*edits) -> str:
-            with mock.patch.object(check, "sources", lambda: []), \
-                    mock.patch.object(check, "load_csv", lambda: ({}, None)), \
-                    mock.patch.object(check, "diff_inputs", lambda version, rows, no_reloc: "inputs"), \
-                    mock.patch.object(check, "names_digest", lambda rows: "names"), \
-                    mock.patch.object(check, "_diff_source", None), _code.edited(dict(edits)):
-                return name_check.collection_key("2.1.0")
-        self.assertNotEqual(key_with((audit, edit)), key_with((audit, edit), (here, report)))
-        # a reviewed statement as reviewed leaves the report out
-        self.assertEqual(name_check.own_key()[2], [])
+                ("name_check.py", "target = through_thunks(target, original.sizes.get, word_at)",       # collect's
+                 "target = through_thunks(target + 4, original.sizes.get, word_at)"),
+                ("name_check.py", "SENTINEL = ", "SENTINEL = 1 + "),
+                ("name_check.py", "    doubled = slot_conflicts(slots)", "    doubled = slot_conflicts(dict(slots))"),
+                ("name_check.py", "return [(a, syms) for a, syms in found if any(",                # the report
+                 "return [(a, syms) for a, syms in found if all("),
+                ("equiv_audit.py", "def file_sha256(path: Path) -> str:\n",          # a module a function imports
+                 "def file_sha256(path: Path) -> str:\n    import sys as system\n    system.modules.get('x')\n")):
+            self.assertNotEqual(base, self.key((old, new), of), (of, new))
 
     def test_gen_takes_the_collection_or_collects(self):
         import gen_vtable_addresses as gen
@@ -469,11 +416,12 @@ class SharedCollection(unittest.TestCase):
             collected = mock.Mock(return_value=({("", "_ZTV1A"): refs["A"]}, {"_ZTV1A": "vtable for A"}, None))
             with contextlib.redirect_stdout(io.StringIO()), \
                     mock.patch.object(va, "PATH", path), mock.patch.object(gen, "DATA", Path(d)), \
-                    mock.patch.object(asmdiff, "Original", Original), \
+                    mock.patch.object(check, "load_diffing",
+                                      lambda version, rows, no_reloc: mock.Mock(original=Original(version))), \
                     mock.patch.object(check, "load_csv", lambda: ({}, None)), \
                     mock.patch.object(va, "table_test", lambda *a: good_table), \
                     mock.patch.object(name_check, "collect", collected):
-                with mock.patch.object(name_check, "read_vtables", lambda version: refs):
+                with mock.patch.object(name_check, "read_vtables", lambda version, diffing, rows: refs):
                     path.write_text(va.text([row]), encoding="utf-8")
                     self.assertEqual(gen.main(["--version", "2.1.0", "--check"]), 0)
                     path.write_text(va.text([dict(row, references=4)]), encoding="utf-8")
@@ -481,7 +429,7 @@ class SharedCollection(unittest.TestCase):
                     path.write_text(va.text([dict(row, address="0x7101a1b2e0")]), encoding="utf-8")
                     self.assertEqual(gen.main(["--version", "2.1.0", "--check"]), 1)
                     collected.assert_not_called()
-                with mock.patch.object(name_check, "read_vtables", lambda version: None):
+                with mock.patch.object(name_check, "read_vtables", lambda version, diffing, rows: None):
                     path.write_text(va.text([row]), encoding="utf-8")
                     self.assertEqual(gen.main(["--version", "2.1.0", "--check"]), 0)
                     self.assertIs(collected.call_args.kwargs["only"], name_check.is_vtable)

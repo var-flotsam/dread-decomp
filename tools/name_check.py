@@ -231,7 +231,7 @@ def is_vtable(name: str) -> bool:
 
 
 def collect(version: str, only=None, slots: dict | None = None, regions: dict | None = None,
-            vtables: dict | None = None):
+            vtables: dict | None = None, diffing=None):
     """({(scope, symbol): references}, {symbol: demangled name}, code_of) over every object check.py built;
     code_of(address) is the masked code of the original's function at that address, or None. With
     `only(demangled name) -> bool`, the references to the names it accepts are collected instead, whether
@@ -240,15 +240,18 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
     (slot_conflicts). `regions`, when given, gets the original's asmdiff.Original.region under "of" (shared).
     `vtables`, when given, gets in the same pass what collect(only=is_vtable) returns first, the references to the
     virtual tables (main writes it for tools/gen_vtable_addresses.py: write_vtables): the matching functions whose
-    relocations name a vtable are checked a second time, with those names left unresolved."""
+    relocations name a vtable are checked a second time, with those names left unresolved. `diffing`, when given
+    (check.load_diffing: what collection_key describes), is the original and the names it reads; else it loads them."""
     import asmdiff
     import check
 
-    original = asmdiff.Original(version)
+    if diffing is not None:
+        original, by_name = diffing.original, diffing.by_name
+    else:
+        rows, _ = check.load_csv()
+        original, by_name = asmdiff.Original(version), check.csv_by_name(rows)
     if regions is not None:
         regions["of"] = original.region
-    rows, _ = check.load_csv()
-    by_name = check.csv_by_name(rows)
     loaded, symbols = [], set()
     for src in check.sources():
         obj = check.object_path(version, src)
@@ -319,61 +322,24 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
     return uses, names, code_of
 
 
-# What runs only after main has written the collection (write_vtables): the report, which collection_key's key leaves
-# out with the rest of main (check.source_key; tools/tests/test_vtable_addresses.py holds this list to that), and what
-# makes, keeps or moves the collection, which nothing left out may reach. (changed_since runs before the collection,
-# so that a wrong --base stops before it: it and the modules it calls are in the key.)
-REPORT = frozenset({"inconsistent", "sources_of", "failing_and_reported", "shared", "touched", "slot_conflicts",
-                    "slot_failures"})
-SPLIT = ("main", "write_vtables")
-WRITERS = frozenset({"collect", "collection_key", "vtables_path", "write_vtables"})
-# The statements of modules this key holds that use what check.DYNAMIC lists, reviewed and pinned (check.py's
-# REVIEWED_DYNAMIC, whose form this follows): changed_since reaches equiv_audit (git_ok), which imports equiv_test.
-# installed_packages reads the installed distributions' names and versions; ghidra_version loads tools/ghidra/common.py
-# by its path and calls its find_ghidra; bounded stops the thread a cross-check runs in (ctypes.pythonapi's
-# PyThreadState_SetAsyncExc) and collects the garbage it leaves. None reaches this file's code or check.py's.
-REVIEWED = {"equiv_audit.py": {"installed_packages": "0e765f68bb44e942", "ghidra_version": "8c5b445e26341d17"},
-            "equiv_test.py": {"bounded": "34404dc59880b45f"}}
-
-
-def own_key():
-    """(the key of this file's code but the report, check.source_key, as check.py's key: every statement but the bodies
-    of REPORT and main's after write_vtables, as this process imported it, the cut failing closed as check.code_plan
-    does; the tools/ modules it holds whole, check.py aside; why it holds more than REPORT and SPLIT ask; the names that
-    code, theirs included, takes from check.py; what it leaves out, for dread/loaded_code.guard)."""
-    import check
-    here, checker = Path(__file__).resolve(), Path(check.__file__).resolve()
-    k = check.source_key(loaded_code.text(here), here, here.parent, (), REPORT, SPLIT, [checker], WRITERS,
-                         {**check.REVIEWED_DYNAMIC, **REVIEWED})
-    return k.sha, k.files, k.problems, k.away[checker], k.left
-
-
-def collection_key(version: str, left: dict | None = None) -> str:
+def collection_key(version: str, diffing, rows: dict[str, dict]) -> str:
     """What a collection over check.py's objects depends on: each source with its object's bytes, what every object's
-    diff reads whole (check.diff_inputs: the original, the declarations, the tables, the code), every name of
-    data/functions/, the code of check.py this file runs (check.key_for the names it takes from check.py: every line of
-    check.py but the verdicts and the report, which it never calls), and the code of this file but its report, with
-    every tools/ module that code calls (own_key; review of #1278: a key of the functions collect calls had left out
-    statements that bind no name), all of it as this process imported it. tools/gen_vtable_addresses.py takes the
-    vtable references name_check collected (write_vtables) only when it computes the same key. `left`, when given, gets
-    what the key leaves out of this file and of check.py, which main watches while it collects (loaded_code.guard)."""
+    diff reads whole (`diffing`, check.load_diffing: the original, the declarations, the tables, check.py's code, each
+    as loaded, which collect then reads), every name of data/functions/ (`rows`, the ones `diffing` was loaded with),
+    and the code of this file (dread/loaded_code.key: its bytes and those of every tools/ module it imports, in its
+    functions too, check.py's among them, as this process imported them; nothing of them left out). The objects' bytes
+    are read again after the collection (main): a key that changed meanwhile writes nothing.
+    tools/gen_vtable_addresses.py takes the vtable references name_check collected (write_vtables) only when it computes
+    the same key."""
     import hashlib
     import json
     import check
 
-    rows, _ = check.load_csv()
     objects = []
     for src in check.sources():
         obj = check.object_path(version, src)
         objects.append([src.relative_to(ROOT).as_posix(), check.digest(obj) if obj.is_file() else None])
-    sha, files, _problems, taken, mine = own_key()
-    tools = Path(__file__).resolve().parent
-    parts = [objects, check.diff_inputs(version, rows, False), check.names_digest(rows), check.key_for(taken, left),
-             sha, sorted([p.relative_to(tools).as_posix(), loaded_code.digest(p)] for p in files)]
-    if left is not None:
-        for p in files:   # (what check.py's key leaves out of a module this file's key holds whole is in the key)
-            left.pop(p, None)
-        left.update(mine)
+    parts = [objects, diffing.inputs, check.names_digest(rows), loaded_code.key(Path(__file__))]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
@@ -389,15 +355,16 @@ def write_vtables(version: str, key: str, refs: dict) -> None:
     check.write_json(vtables_path(version), {"key": key, "refs": refs})
 
 
-def read_vtables(version: str) -> dict[str, list[tuple[int, str, int]]] | None:
+def read_vtables(version: str, diffing, rows: dict[str, dict]) -> dict[str, list[tuple[int, str, int]]] | None:
     """The vtable references name_check last collected ({class: [(address, source, function)]}), when they were
-    collected from the objects and inputs there are now (collection_key); else None."""
+    collected from the objects and inputs there are now (collection_key, of `diffing` and `rows` as loaded); else
+    None."""
     import json
     try:
         saved = json.loads(vtables_path(version).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    if not isinstance(saved, dict) or saved.get("key") != collection_key(version) or \
+    if not isinstance(saved, dict) or saved.get("key") != collection_key(version, diffing, rows) or \
             not isinstance(saved.get("refs"), dict):
         return None
     return {cls: [tuple(r) for r in rs] for cls, rs in saved["refs"].items()}
@@ -421,19 +388,21 @@ def main() -> int:
     slots: dict = {}
     regions: dict = {}
     vtables: dict = {}
-    left: dict = {}
-    key = collection_key(args.version, left)
-    # Until the collection is written, a start of code its key leaves out (the report below, check.py's verdicts) stops
-    # the run (loaded_code.LeftOutRan), whatever reached it.
-    with loaded_code.guard(left):
-        uses, names, code_of = collect(args.version, slots=slots, regions=regions, vtables=vtables)
-        try:
-            loaded_code.verify()   # (a module a function imported since, with other bytes than the key read)
-            same = collection_key(args.version) == key
-        except loaded_code.Changed:
-            same = False
-        if same:   # (nothing changed while it read: else gen_vtable_addresses collects)
-            write_vtables(args.version, key, vtable_addresses.refs_from(vtables, names))
+    import check
+    # What the collection reads, loaded and keyed first, together (check.load_diffing): collect reads what was keyed.
+    rows, _ = check.load_csv()
+    diffing = check.load_diffing(args.version, rows, False)
+    key = collection_key(args.version, diffing, rows)
+    uses, names, code_of = collect(args.version, slots=slots, regions=regions, vtables=vtables, diffing=diffing)
+    try:
+        # (a module a function imported since, with other bytes than the key read; run as the program, any tools/
+        # module the key does not hold)
+        loaded_code.verify(strict=__name__ == "__main__")
+        same = collection_key(args.version, diffing, rows) == key
+    except loaded_code.Changed:
+        same = False
+    if same:   # (nothing changed while it read: else gen_vtable_addresses collects)
+        write_vtables(args.version, key, vtable_addresses.refs_from(vtables, names))
     doubled = slot_conflicts(slots)
     slot_fails = slot_failures(doubled)
     print(f"name_check: {sum(len(c) for c in slots.values())} GOT cells read by matching functions for "

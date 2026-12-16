@@ -276,6 +276,10 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
 - **`check.py`'s compile cache is shared across worktrees** (#1265): the key holds paths relative to the root,
   a digest of the compiler and where each include resolves, so a second worktree at the same commit compiles
   nothing. One run at a time holds its lock; `DREAD_CHECK_CACHE=<folder>` moves the cache and the lock.
+- **`check.py`'s diff cache holds its code whole** (#1278): an object's diff is reused only under the same bytes of
+  `check.py` and of every `tools/` module it imports (in functions too), with the same Python and packages, as the
+  run imported them, so any edit of that code, a comment or the report included, diffs every object again once.
+  Those modules run from the bytes keyed, never from `__pycache__` (`tools/dread/loaded_code.py`).
 - **`.claude/` comes from the main checkout:** Claude Desktop worktree sessions load settings, agents, skills
   and hooks from the main checkout, not their worktree; `merge.sh` fast-forwards it after a merge when it is
   safe (`tools/merge_main.py fast-forward`; `docs/maintaining.md`, "Merging a pull request").

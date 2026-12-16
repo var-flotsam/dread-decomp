@@ -28,23 +28,41 @@ def module_files(name: str, roots: list[Path]) -> set[Path]:
     return found
 
 
+def _scanned(tree: ast.AST) -> tuple[list[ast.Import | ast.ImportFrom], list[ast.Call]]:
+    """One walk of `tree`: its import statements and its `sys.path.insert(...)` calls, at any depth."""
+    imps, inserts = [], []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            imps.append(node)
+        elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "insert"
+                and ast.unparse(node.func.value) == "sys.path"):
+            inserts.append(node)
+    return imps, inserts
+
+
+def _roots_of(path: Path, inserts: list[ast.Call]) -> set[Path]:
+    roots = set()
+    for node in inserts:
+        for c in ast.walk(node):
+            if isinstance(c, ast.Constant) and isinstance(c.value, str) and (path.parent / c.value).is_dir():
+                roots.add((path.parent / c.value).resolve())
+    return roots
+
+
 def path_roots(path: Path, tree: ast.AST) -> set[Path]:
     """Directories a module puts on sys.path as `sys.path.insert(0, str(<its dir> / "name"))`."""
-    roots = set()
-    for node in ast.walk(tree):
-        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "insert"
-                and ast.unparse(node.func.value) == "sys.path"):
-            for c in ast.walk(node):
-                if isinstance(c, ast.Constant) and isinstance(c.value, str) and (path.parent / c.value).is_dir():
-                    roots.add((path.parent / c.value).resolve())
-    return roots
+    return _roots_of(path, _scanned(tree)[1])
 
 
 def imports(tree: ast.AST, roots: list[Path]) -> set[Path]:
     """The tools/ modules one file imports, at any depth of `tree`: function-level imports count unless the caller
     passes load_time(tree)."""
+    return _files_of(_scanned(tree)[0], roots)
+
+
+def _files_of(statements: list[ast.Import | ast.ImportFrom], roots: list[Path]) -> set[Path]:
     found = set()
-    for node in ast.walk(tree):
+    for node in statements:
         if isinstance(node, ast.Import):
             for alias in node.names:
                 parts = alias.name.split(".")
@@ -66,31 +84,38 @@ def load_time(tree: ast.Module) -> ast.Module:
                       type_ignores=[])
 
 
-def closure(*starts: Path, at_load: bool = False, tools: Path = TOOLS, skip=(),
-            trees: dict[Path, ast.AST] | None = None, read=None) -> set[Path]:
+_scans: dict[tuple[Path, str], tuple[list, list, list]] = {}   # (module, text) -> _scanned(tree), at load's imports
+
+
+def closure(*starts: Path, at_load: bool = False, tools: Path = TOOLS, read=None,
+            statements: list[ast.Import | ast.ImportFrom] | None = None) -> set[Path]:
     """`starts` and every tools/ module they import, transitively, as resolved paths. `at_load`: only the imports a
-    module makes when it is loaded, not those inside its functions. `skip`: modules neither taken nor followed
-    (tools/check.py's own, whose code its key digests apart). `trees`, when given, gets each module's syntax tree.
-    `read(path) -> str`: a module's text (tools/check.py's key: the text the process imported, dread/loaded_code.text);
-    the file's by default."""
-    skip = {s.resolve() for s in skip}
+    module makes when it is loaded, not those inside its functions. `read(path) -> str`: a module's text (the key of a
+    process's code: the text it imported, dread/loaded_code.text); the file's by default. `statements`, when given,
+    gets the import statements of every module of it that it followed. A module's text is parsed and walked once per
+    process."""
     roots = [tools.resolve()]
-    found: dict[Path, ast.AST] = {}
+    found: dict[Path, list[ast.Import | ast.ImportFrom]] = {}   # each module's import statements followed
     known: dict[Path, set[Path]] = {}   # each module's imports, resolved with the roots there are now
-    more = {s.resolve() for s in starts} - skip
+    more = {s.resolve() for s in starts}
     while more:  # until nothing changes: a root added late may resolve an import an earlier module made
         for q in more:
-            found[q] = ast.parse(read(q) if read is not None else q.read_text(encoding="utf-8"), str(q))
-            added = sorted(path_roots(q, found[q]) - set(roots))
+            text = read(q) if read is not None else q.read_text(encoding="utf-8")
+            if (q, text) not in _scans:
+                tree = ast.parse(text, str(q))
+                _scans[(q, text)] = (*_scanned(tree), _scanned(load_time(tree))[0])
+            imps, inserts, at_load_imps = _scans[(q, text)]
+            found[q] = at_load_imps if at_load else imps
+            added = sorted(_roots_of(q, inserts) - set(roots))
             if added:
                 roots += added
                 known.clear()
-        for q, t in found.items():
+        for q, imps in found.items():
             if q not in known:
-                known[q] = {p.resolve() for p in imports(load_time(t) if at_load else t, roots)}
-        more = set().union(*known.values()) - found.keys() - skip
-    if trees is not None:
-        trees.update(found)
+                known[q] = {p.resolve() for p in _files_of(imps, roots)}
+        more = set().union(*known.values()) - found.keys()
+    if statements is not None:
+        statements += [s for q in sorted(found) for s in found[q]]
     return set(found)
 
 

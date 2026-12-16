@@ -122,19 +122,18 @@ the key nor the object names the worktree; a path outside the repository (the co
 absolute and exact.
 DREAD_CHECK_CACHE=<folder> puts the caches (and the lock) in <folder>/<version>/ instead of build/check/
 (tests and one-off measurements only: such a run shares nothing with the others). An object's diff is reused
-only when the object's bytes, every input all objects' diffs read whole (diff_inputs: the code that runs before a
-diff is made, which is all of this file but the verdicts and the report (POST_DIFF, and run() after diff_all), with
-the tools/ modules that code calls and every module they import, and of a module it imports but never calls what
-importing it runs, diff_source; the original module and its function sizes; the toolchain that reads and demangles
-objects; the tables of data/ the resolution reads; the special members' declarations; --no-reloc) and every name the
-object's own diff looked up in data/functions/, with what it found there (NameLookups: a lookup that found nothing
-included), are the same as when it was computed. So a rename re-diffs only the objects that looked up the old or the
-new name, and an edit of the verdicts or the report re-diffs nothing. The code in the key is the code this process
-imported (tools/dread/loaded_code.py), not the files when the key is taken after the lock's wait, and a run that
-imports a module of the key later with other bytes keeps none of its diffs (exit 1, "run it again"). What the key
-leaves out is left out only while nothing in the key can reach it (code_plan: by a name, a decorator, a base class or
-a way of reaching code by a string, DYNAMIC), and is watched while diffs are made: a start of it before diff_all
-returns stops the run (LeftOutRan). The last DIFF_SLOTS diffs of an object are
+only when the object's bytes as read for its diff, every input all objects' diffs read whole (diff_inputs, each as
+loaded: the code, code_key, which is the bytes of this file and of every tools/ module it imports, in its functions
+too, with Python's version and the versions of the packages they import, nothing of them left out; the original module,
+its function sizes and the GOT's bounds; the toolchain that reads and demangles objects; the tables of data/ the
+resolution reads; the special members' declarations; --no-reloc) and every name the object's own diff looked up in
+data/functions/, with what it found there (NameLookups: a lookup that found nothing included), are the same as when it
+was computed. So a rename re-diffs only the objects that looked up the old or the new name, and any edit of tools/ code
+this file imports (its verdicts and report too) re-diffs every object once. The code in the key is the code this
+process imported and runs (tools/dread/loaded_code.py: each module compiled from the bytes recorded, never from
+__pycache__), not the files when the key is taken after the lock's wait, and a run that imports a tools/ module later
+with other bytes than its key read, or one its key does not hold, keeps none of its diffs (exit 1, "run it again"). The
+last DIFF_SLOTS diffs of an object are
 kept (`<obj>.diff.json`, the newest, which tools/progress.py and others read; `<obj>.diff-1.json`, `<obj>.diff-2.json`,
 the ones before it), so going back to a branch or an input reuses its diff, by renaming files. Objects still to diff
 are diffed in a pool of --jobs processes (diff_all, DiffSetup), each of which loads the function list, the original
@@ -206,8 +205,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import ast
-import copy
 import dataclasses
 import functools
 import hashlib
@@ -220,17 +217,15 @@ import threading
 import time
 from collections import Counter
 from pathlib import Path
-from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-# First: the bytes of each tools/ module as this process imports it, which the diff key holds (diff_source), not the files
-# as they are when the key is taken, after the lock's wait (review of #1278).
+# First: the bytes of each tools/ module as this process imports it, which the diff key holds (code_key), loaded from
+# those bytes, not the files as they are when the key is taken, after the lock's wait (review of #1278).
 from dread import loaded_code  # noqa: E402
 loaded_code.install()
 import asmdiff  # noqa: E402
-from dread import (asm_labels, capstone_pin, check_orphans, exit_registrations, functions, global_names,  # noqa: E402
-                   import_graph, inline_statics, reloc_ceiling, runlock, runtime_symbols, special_copies,
-                   vtable_addresses)
+from dread import (asm_labels, check_orphans, exit_registrations, functions, global_names, inline_statics,  # noqa: E402
+                   reloc_ceiling, runlock, runtime_symbols, special_copies, vtable_addresses)
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -249,9 +244,8 @@ REPORT_ONLY: tuple[str, ...] = ()
 # Bump when the layout of <obj>.inputs.json changes (3: root-relative paths, the compiler's digest, the header lookups).
 CACHE_VERSION = 3
 # Part of every diff's key (diff_inputs) and of each cached diff (read_slot): bump it to drop every cached diff at
-# once, as a change to the code that makes or judges one does already (diff_source). 1: the names an object looked
-# up, the older diffs, the key without the verdicts and the report of this file. 2: the labels of the object's own
-# generated source, which it read (asm_labels.Labels.take_outside).
+# once, as a change to the code that makes or judges one does already (code_key). 1: the names an object looked up, the
+# older diffs. 2: the labels of the object's own generated source, which it read (asm_labels.Labels.take_outside).
 DIFF_CACHE_VERSION = 2
 DIFF_SLOTS = 3    # diffs kept per object: the newest in <obj>.diff.json, the ones before it in <obj>.diff-<k>.json
 CACHE_ENV = "DREAD_CHECK_CACHE"   # the folder that holds the per-version caches instead of build/check (cache_dir)
@@ -1703,83 +1697,6 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
     return out
 
 
-# The modules whose code decides an object's diff entries (diff_entries and what it calls): asmdiff (the comparison
-# and the original's image), asm_labels (the special members' addresses), runtime_symbols and vtable_addresses (the
-# resolver's other tables, target_resolver), special_copies (recorded inline special members' copies,
-# verified_copies), inline_statics (the statics of the object's own functions, owned_statics), reloc_ceiling
-# (which unresolved calls are template-instance calls, reloc_ceiling.is_template_call), exit_registrations (the exit
-# registrations and what they pass, exit_registrations_of), capstone_pin (the capstone version it decodes with).
-# diff_inputs digests each with every tools/ module it imports, transitively, in its functions too (diff_code): a
-# cached diff made by other code is not reused (issue #1173: the key had left out tools/recon/image.py,
-# tools/dread/global_names.py and tools/dread/functions.py, which asmdiff loads).
-DIFF_MODULES = (asmdiff, asm_labels, capstone_pin, exit_registrations, inline_statics, reloc_ceiling, runtime_symbols,
-                special_copies, vtable_addresses)
-# The top-level functions and classes of this file that run only after diff_all has returned, never on the way to a
-# diff: the verdicts, the report, and the checks of one object tools/trymatch.py runs. Every other line of this file is
-# in each diff's key (diff_source; comments, docstrings and layout aside), and so is what defining these runs (a
-# decorator, a default value that is not a constant), so an edit of their bodies re-diffs nothing (friction audit
-# A35) and an edit anywhere else re-diffs everything (review of #1278: a key made of the definitions a diff names had
-# left out a statement that binds no name, and what run(), main() and compile_all run before diff_all). A function
-# not listed here is in the key. The list is held to that (code_plan; tools/tests/test_diff_cache_key.py): no code in
-# the key reaches one of them by a name, defining none of them can keep or call it (a decorator outside
-# SAFE_DECORATORS, a base outside BUILTIN_BASES, a metaclass), no code in the key reaches code by a string (DYNAMIC),
-# none of them reaches DIFF_WRITERS, and the key takes in any that breaks it; and while a run loads, compiles and diffs,
-# a start of one of them stops it (dread/loaded_code.guard, run(), the pool's workers), whatever reached it.
-POST_DIFF = frozenset({
-    # the verdicts on each object's entries and the tree's (tree_verdicts, judge_entry and what they call)
-    "annotations", "minor_notes", "instance_definitions", "with_instances", "verify_instances", "with_destructors",
-    "with_registrations", "static_uses", "owned_uses", "with_statics", "TreeVerdicts", "tree_verdicts", "EntryVerdict",
-    "judge_entry",
-    # one tag, one function, and its index (which tools/trymatch.py's checks of one object read)
-    "sample_dirs", "known_tag_share", "tag_conflicts", "tag_findings", "tag_index_rows", "index_entry",
-    "write_tag_index", "tag_index_origin", "read_tag_index", "object_tag_findings", "other_entries", "ObjectChecks",
-    "object_checks",
-    # the report: statuses, wrong references, data/equivalence.csv, the relocation ceiling, statics, orphans
-    "wrong_references", "stale_verdicts", "leftover_rows", "unjudged_minors", "status_report", "summary_counts",
-    "library_clause", "stale_notes", "unchecked_ratchet", "unchecked_line", "scope_address", "raised_by", "compared_of",
-    "raise_allowed", "report_statics", "report_owned", "prune_orphans"})
-# run() is in the key up to its statement that calls diff_all, that one included; the rest of it is the report.
-SPLIT = ("run", "diff_all")
-# What makes, keeps or moves a cached diff, or names its files: code the key leaves out never reaches one.
-DIFF_WRITERS = frozenset({"diff_all", "diff_chunk", "store_diff", "promote", "keep_as", "load_diffing", "DiffSetup",
-                          "_pool_init", "_pool_diff", "slot_paths", "diff_path", "swap_path"})
-# What reaches code by a string or through a namespace, not by its name (review of #1278: `import __main__`,
-# `from sys import modules`, `builtins.globals()`, a frame's f_globals): code the key holds that uses one makes the key
-# leave nothing out (_dynamic: these names, attributes and modules; an import of `sys` under another name or from it;
-# an import of the module keyed itself, MAIN_NAMES included).
-DYNAMIC = frozenset({"globals", "vars", "locals", "eval", "exec", "__import__", "importlib", "builtins", "__builtins__",
-                     "inspect", "gc", "pkgutil", "pydoc", "runpy", "__loader__", "__spec__"})
-DYNAMIC_ATTRIBUTES = frozenset({"modules", "_getframe", "_current_frames", "__globals__", "f_globals", "f_locals",
-                                "f_back", "tb_frame", "gi_frame", "cr_frame", "ag_frame", "__subclasses__",
-                                "get_objects", "get_referrers", "get_referents", "pythonapi", "py_object",
-                                "__builtins__", "__loader__", "__spec__"})
-DYNAMIC_MODULES = frozenset({"importlib", "builtins", "inspect", "gc", "pkgutil", "pydoc", "runpy"})
-MAIN_NAMES = ("__main__", "__mp_main__")   # a script's module (and in a spawned worker): the module keyed, run as one
-# Of DYNAMIC, what reaches only the namespace of the module that uses it or of an object it is handed: in another module
-# than the one keyed, these reach none of its code but by a route that counts on its own (an import of it, sys.modules,
-# a frame, the garbage collector's lists, a function's __globals__).
-OWN_NAMESPACE = frozenset({"globals", "vars", "locals"})
-# The top-level statements of other tools/ modules a key holds that use DYNAMIC on purpose, each reviewed and pinned
-# (file -> its name, _label -> _pin of the code reviewed): an edit of one, or any other use, counts (source_key).
-# dread/loaded_code finds a module's file through importlib's PathFinder and a left-out definition's code through
-# sys.modules, and calls none of what it finds.
-REVIEWED_DYNAMIC = {"dread/loaded_code.py": {"import importlib.machinery": "6ec2af25fd4393dd",
-                                             "_Finder": "37ebe2723c2a0d11", "install": "7a7141a4834cd2bc",
-                                             "left_codes": "5f5578f91869b9de"}}
-# Decorators known neither to call nor to keep the function or class they decorate (each returns it, or a wrapper only
-# what it decorates holds): (module, name), `builtins` for a name no import binds. Any other makes a definition stay in
-# the key (_uncuttable): `@hook` that puts the function in a list a diff calls, or calls it when the module is loaded.
-SAFE_DECORATORS = frozenset({("dataclasses", "dataclass"), ("functools", "cached_property"), ("functools", "lru_cache"),
-                             ("functools", "cache"), ("contextlib", "contextmanager"), ("builtins", "property"),
-                             ("builtins", "staticmethod"), ("builtins", "classmethod")})
-# Bases whose subclasses' definition runs nothing of theirs (type's __new__, object's __init_subclass__): any other base
-# or a keyword (a metaclass) makes a class stay in the key (a base's __init_subclass__ may keep it, Enum's metaclass
-# calls its __init__).
-BUILTIN_BASES = frozenset({"object", "Exception", "BaseException", "RuntimeError", "ValueError", "TypeError", "KeyError",
-                           "LookupError", "OSError"})
-DEFINITIONS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
-
-
 class NameLookups:
     """The function list's names (csv_by_name: name -> its addresses) as one object's diff reads them. Every name looked
     up is recorded with what it found (`seen`: the addresses, or None when no row carries the name), and the cached
@@ -1818,640 +1735,39 @@ def lookups_hold(seen: dict, table: dict[str, list[int]]) -> bool:
     return all(table.get(name) == hits for name, hits in seen.items())
 
 
-def _bound_names(stmt: ast.stmt) -> list[str]:
-    """The names a top-level statement binds: a def's or class's name, an import's, an assignment's targets, and for
-    a compound statement (if, try, with, a loop) every name bound anywhere inside it."""
-    if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-        return [stmt.name]
-    if isinstance(stmt, (ast.Import, ast.ImportFrom)):
-        return [(a.asname or a.name).split(".")[0] for a in stmt.names]
-    if isinstance(stmt, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
-        targets = stmt.targets if isinstance(stmt, ast.Assign) else [stmt.target]
-        return [n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name)]
-    out = []
-    for n in ast.walk(stmt):
-        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            out.append(n.name)
-        elif isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store):
-            out.append(n.id)
-        elif isinstance(n, ast.alias):
-            out.append((n.asname or n.name).split(".")[0])
-    return out
-
-
-def _named(node: ast.AST, memo: dict | None = None) -> set[str]:
-    """Every name a piece of code's text uses (a call, a default, a decorator, an annotation, a `global`): more than it
-    runs, never less. `memo`: node -> its names, kept by the caller while it reads one tree."""
-    if memo is not None and node in memo:
-        return memo[node]
-    out = set()
-    for n in ast.walk(node):
-        if isinstance(n, ast.Name):
-            out.add(n.id)
-        elif isinstance(n, (ast.Global, ast.Nonlocal)):
-            out.update(n.names)
-    if memo is not None:
-        memo[node] = out
-    return out
-
-
-def _names_in(nodes: list[ast.AST], memo: dict | None = None) -> set[str]:
-    return set().union(*(_named(n, memo) for n in nodes))
-
-
-def _parse(text: str) -> ast.Module:
-    """A module's syntax tree with its docstrings taken out (its own, each function's and each class's): a key holds
-    code as ast.dump of this, so that no docstring, comment or layout is in it."""
-    def strip(stmts: list[ast.stmt], documented: bool, one: bool) -> list[ast.stmt]:
-        # (definitions are statements in statements' bodies: no expression needs walking)
-        if documented and stmts and isinstance(stmts[0], ast.Expr) and isinstance(stmts[0].value, ast.Constant) and \
-                isinstance(stmts[0].value.value, str):
-            stmts = stmts[1:] or ([ast.Pass()] if one else [])
-        for s in stmts:
-            for field in ("body", "orelse", "finalbody"):
-                inner = getattr(s, field, None)
-                if isinstance(inner, list) and inner and isinstance(inner[0], ast.stmt):
-                    setattr(s, field, strip(inner, field == "body" and isinstance(s, DEFINITIONS), True))
-            for clause in (getattr(s, "handlers", None) or []) + (getattr(s, "cases", None) or []):
-                clause.body = strip(clause.body, False, True)
-        return stmts
-    tree = ast.parse(text)
-    tree.body = strip(tree.body, True, False)
-    return tree
-
-
-def _binds(body: list[ast.stmt]) -> dict[str, list[ast.stmt]]:
-    """Name -> the top-level statements that bind it (_bound_names). A `from __future__` import binds none here: it
-    directs the compiler (`annotations`, which it would bind, is this file's function)."""
-    out: dict[str, list[ast.stmt]] = {}
-    for stmt in body:
-        if not (isinstance(stmt, ast.ImportFrom) and stmt.module == "__future__"):
-            for name in _bound_names(stmt):
-                out.setdefault(name, []).append(stmt)
-    return out
-
-
-def _reach(names: set[str], binds: dict[str, list[ast.stmt]], instead: dict[int, ast.AST] | None = None,
-           memo: dict | None = None) -> set[str]:
-    """`names` and every name the top-level statements binding them use (_named), transitively. `instead`: the id of a
-    statement -> the part of it followed (run()'s statements up to diff_all, SPLIT)."""
-    seen: set[str] = set()
-    done: set[int] = set()
-    todo = list(names)
-    while todo:
-        name = todo.pop()
-        if name in seen:
-            continue
-        seen.add(name)
-        for stmt in binds.get(name, ()):
-            if id(stmt) not in done:
-                done.add(id(stmt))
-                todo.extend(_named((instead or {}).get(id(stmt), stmt), memo) - seen)
-    return seen
-
-
-def _constant(node: ast.AST) -> bool:
-    """A constant, or an operator on constants (`-1`, `1 << 16`)."""
-    if isinstance(node, ast.UnaryOp):
-        return _constant(node.operand)
-    if isinstance(node, ast.BinOp):
-        return _constant(node.left) and _constant(node.right)
-    return isinstance(node, ast.Constant)
-
-
-def _pure(node: ast.AST) -> bool:
-    """Whether evaluating an expression runs no one's code: a constant or a name, a tuple or list of those, a set of
-    constants, a dict from constants to those."""
-    if isinstance(node, (ast.Tuple, ast.List)):
-        return all(_pure(e) for e in node.elts)
-    if isinstance(node, ast.Set):
-        return all(_constant(e) for e in node.elts)
-    if isinstance(node, ast.Dict):
-        return all(k is not None and _constant(k) for k in node.keys) and all(_pure(v) for v in node.values)
-    return isinstance(node, ast.Name) or _constant(node)
-
-
-def _postponed(tree: ast.Module) -> bool:
-    """Whether a module postpones its annotations (`from __future__ import annotations`): a definition runs none."""
-    return any(isinstance(s, ast.ImportFrom) and s.module == "__future__" and any(a.name == "annotations" for a in s.names)
-               for s in tree.body)
-
-
-def _quiet(stmt: ast.AST, postponed: bool) -> bool:
-    """Whether a statement only binds names to pure values (_pure): an assignment to names, an annotated one whose
-    annotation is postponed."""
-    if isinstance(stmt, ast.Assign):
-        return all(isinstance(t, ast.Name) for t in stmt.targets) and _pure(stmt.value)
-    return isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name) and postponed and \
-        (stmt.value is None or _pure(stmt.value))
-
-
-def _defining(stmt: ast.stmt, postponed: bool) -> list[ast.AST]:
-    """What defining a function or class runs: its decorators; a function's default values that are not pure (_pure),
-    and its annotations unless they are postponed; a class's bases and keywords and its body, with each definition in
-    it taken the same way and each statement that only binds names to pure values (_quiet) left out."""
-    out = list(stmt.decorator_list)
-    if isinstance(stmt, ast.ClassDef):
-        out += stmt.bases + stmt.keywords
-        for s in stmt.body:
-            if isinstance(s, DEFINITIONS):
-                out += _defining(s, postponed)
-            elif not (_quiet(s, postponed) or isinstance(s, ast.Pass)):
-                out.append(s)
-        return out
-    a = stmt.args
-    out += [d for d in a.defaults + a.kw_defaults if d is not None and not _pure(d)]
-    if not postponed:
-        out += [x.annotation for x in (*a.posonlyargs, *a.args, a.vararg, *a.kwonlyargs, a.kwarg)
-                if x is not None and x.annotation is not None] + ([stmt.returns] if stmt.returns is not None else [])
-    return out
-
-
-def _safe_decorator(d: ast.expr, binds: dict[str, list[ast.stmt]], local: set[str], roots: list[Path]) -> bool:
-    """Whether a decorator is one of SAFE_DECORATORS, called or not: `module.name` with `module` bound only by its own
-    top-level `import module`, `name` bound only by `from module import name`, or a builtin's name nothing binds; the
-    module one of the standard library (no tools/ module of that name). `local`: the names the class bodies around it
-    bind."""
-    f = d.func if isinstance(d, ast.Call) else d
-
-    def stdlib(module: str) -> bool:
-        return not import_graph.module_files(module, roots)
-    if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name):
-        module, found = f.value.id, binds.get(f.value.id, [])
-        return (module, f.attr) in SAFE_DECORATORS and module not in local and len(found) == 1 and \
-            isinstance(found[0], ast.Import) and any(a.name == module and not a.asname for a in found[0].names) and \
-            stdlib(module)
-    if not isinstance(f, ast.Name) or f.id in local:
-        return False
-    found = binds.get(f.id, [])
-    if not found:
-        return ("builtins", f.id) in SAFE_DECORATORS
-    imp = found[0]
-    return len(found) == 1 and isinstance(imp, ast.ImportFrom) and not imp.level and \
-        (imp.module, f.id) in SAFE_DECORATORS and any(a.name == f.id and not a.asname for a in imp.names) and \
-        stdlib(imp.module)
-
-
-def _uncuttable(stmt: ast.stmt, binds: dict[str, list[ast.stmt]], roots: list[Path],
-                local: frozenset[str] = frozenset()) -> str | None:
-    """Why defining a function or class may keep or call it, so that a key cannot leave its body out though no code it
-    holds names it (review of #1278: `@hook` putting a verdict in a list a diff calls, a decorator calling the function
-    it decorates when the module is loaded); None when it cannot: every decorator a safe one (_safe_decorator), a class
-    with no keyword (a metaclass) and no base outside BUILTIN_BASES (whose __init_subclass__ may keep it), whose body
-    runs none of its members when it is defined (a statement or a default that names one), and the same of every
-    definition in a class's body."""
-    for d in stmt.decorator_list:
-        if not _safe_decorator(d, binds, local, roots):
-            return f"its decorator {ast.unparse(d)}"
-    if isinstance(stmt, ast.ClassDef):
-        if stmt.keywords:
-            return f"its keyword {ast.unparse(stmt.keywords[0])}"
-        for b in stmt.bases:
-            if not (isinstance(b, ast.Name) and b.id in BUILTIN_BASES and b.id not in binds and b.id not in local):
-                return f"its base {ast.unparse(b)}"
-        inner = local | frozenset(_binds(stmt.body))
-        members = {s.name for s in stmt.body if isinstance(s, DEFINITIONS)}
-        for s in stmt.body:
-            why = _uncuttable(s, binds, roots, inner) if isinstance(s, DEFINITIONS) else None
-            if why:
-                return f"{s.name}: {why}"
-            # (what the class's body runs when it is defined: its statements, its members' defaults)
-            runs = [s] if not isinstance(s, DEFINITIONS) else \
-                [*s.args.defaults, *(d for d in s.args.kw_defaults if d is not None)] if not isinstance(s, ast.ClassDef) \
-                else []
-            named = sorted({n.id for r in runs for n in ast.walk(r) if isinstance(n, ast.Name)} & members)
-            if named:
-                return f"its body runs {', '.join(named)} when it is defined"
-    return None
-
-
-def _dynamic(nodes: list[ast.AST]) -> set[str]:
-    """The ways of reaching code by a string or through a namespace that `nodes` use, each as a short text: a name of
-    DYNAMIC, an attribute of DYNAMIC_ATTRIBUTES, an import of DYNAMIC_MODULES, `sys` imported under another name or
-    from."""
-    found: set[str] = set()
-    for node in nodes:
-        for n in ast.walk(node):
-            if isinstance(n, ast.Name) and n.id in DYNAMIC:
-                found.add(n.id)
-            elif isinstance(n, ast.Attribute) and n.attr in DYNAMIC_ATTRIBUTES:
-                found.add(f"{n.value.id if isinstance(n.value, ast.Name) else '(...)'}.{n.attr}")
-            elif isinstance(n, ast.Import):
-                for a in n.names:
-                    if a.name.split(".")[0] in DYNAMIC_MODULES:
-                        found.add(f"import {a.name}")
-                    elif a.name == "sys" and a.asname:
-                        found.add(f"import sys as {a.asname}")
-            elif isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] in DYNAMIC_MODULES | {"sys"}:
-                found.add(f"from {n.module} import {', '.join(a.name for a in n.names)}")
-    return found
-
-
-def _label(stmt: ast.stmt) -> str:
-    """A top-level statement's name in REVIEWED_DYNAMIC: a definition's name, else its first line."""
-    return stmt.name if isinstance(stmt, DEFINITIONS) else ast.unparse(stmt).split("\n")[0]
-
-
-def _pin(stmt: ast.stmt) -> str:
-    """The pin of a statement's code in REVIEWED_DYNAMIC: of its tree as _parse makes it (no docstring, comment or
-    layout), from any tree of it."""
-    return hashlib.sha256(ast.dump(_parse(ast.unparse(stmt)).body[0]).encode()).hexdigest()[:16]
-
-
-def _unreviewed(nodes: list[ast.AST], reviewed: dict[str, str]) -> list[tuple[str, set[str], str]]:
-    """Of the top-level statements of `nodes` (a module's tree or statements of one), held in a key of another module,
-    those that use DYNAMIC but OWN_NAMESPACE and are not the code `reviewed` pins (_label -> _pin): (its _label, what it
-    uses, its _pin)."""
-    out = []
-    for node in nodes:
-        for stmt in node.body if isinstance(node, ast.Module) else [node]:
-            found = _dynamic([stmt]) - OWN_NAMESPACE
-            if found and reviewed.get(_label(stmt)) != _pin(stmt):
-                out.append((_label(stmt), found, _pin(stmt)))
-    return out
-
-
-def _imports_own(imp: ast.Import | ast.ImportFrom, own: str) -> bool:
-    """Whether an import statement imports the module `own` (by its name, as a package's submodule, relatively) or a
-    script's module (MAIN_NAMES: `own`, when it runs as one)."""
-    names = {own, *MAIN_NAMES}
-    if isinstance(imp, ast.Import):
-        return any(a.name.split(".")[-1] in names or a.name.split(".")[0] in MAIN_NAMES for a in imp.names)
-    module = (imp.module or "").split(".")
-    return module[-1] in names or module[0] in MAIN_NAMES or any(a.name in names for a in imp.names)
-
-
-def _split(stmt: ast.stmt, name: str, memo: dict | None = None) -> tuple[ast.stmt, list[ast.stmt]] | None:
-    """(a function with its statements up to the last one that names `name`, that one included; the ones after it), or
-    None when none names it."""
-    last = max((i for i, s in enumerate(stmt.body) if name in _named(s, memo)), default=None)
-    if last is None:
-        return None
-    head = copy.copy(stmt)
-    head.body = stmt.body[:last + 1]
-    return head, stmt.body[last + 1:]
-
-
-def keyed_code(tree: ast.Module, cut: frozenset[str] = frozenset(), split: tuple[str, str] | None = None,
-               memo: dict | None = None) -> tuple[list[ast.AST], list[ast.AST]]:
-    """(the code of a module (_parse) a key holds, the code it leaves out): every top-level statement, but of a
-    definition named in `cut` only what defining it runs (_defining), and of the function split[0] its statements up to
-    the last one that names split[1], that one included (_split)."""
-    postponed = _postponed(tree)
-    kept: list[ast.AST] = []
-    rest: list[ast.AST] = []
-    for stmt in tree.body:
-        parts = _split(stmt, split[1], memo) if split is not None and \
-            isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)) and stmt.name == split[0] else None
-        if isinstance(stmt, DEFINITIONS) and stmt.name in cut:
-            kept += _defining(stmt, postponed)
-            rest.append(stmt)
-        elif parts is not None:
-            kept.append(parts[0])
-            rest += parts[1]
-        else:
-            kept.append(stmt)
-    return kept, rest
-
-
-def _main_block(stmt: ast.stmt) -> bool:
-    """Whether a statement is `if __name__ == "__main__":` with no else (which importing a module never runs)."""
-    t = stmt.test if isinstance(stmt, ast.If) and not stmt.orelse else None
-    return isinstance(t, ast.Compare) and isinstance(t.left, ast.Name) and t.left.id == "__name__" and \
-        [type(o) for o in t.ops] == [ast.Eq] and isinstance(t.comparators[0], ast.Constant) and \
-        t.comparators[0].value == "__main__"
-
-
-def import_time(tree: ast.Module, memo: dict | None = None, roots: list[Path] = ()) -> tuple[list[ast.AST], set[str]]:
-    """(What importing a module (_parse) runs, as a key holds it, for a module that code in the key imports but never
-    calls; the top-level definitions it leaves out the bodies of): its top-level statements but an
-    `if __name__ == "__main__":` block, with each definition taken only as far as defining it runs (_defining) and each
-    statement that only binds names to pure values (_quiet) left out, unless what it binds is named by what is held,
-    transitively, or defining it may keep or call it (_uncuttable; `roots`, where its imports are looked for): then it
-    is held whole."""
-    postponed = _postponed(tree)
-    body = [s for s in tree.body if not _main_block(s)]
-    binds = _binds(body)
-    whole = {id(s) for s in body if isinstance(s, DEFINITIONS) and _uncuttable(s, binds, list(roots)) is not None}
-    runs: list[ast.AST] = []
-    for s in body:
-        if isinstance(s, DEFINITIONS) and id(s) not in whole:
-            runs += _defining(s, postponed)
-        elif not _quiet(s, postponed):
-            runs.append(s)
-    reached = _reach(_names_in(runs, memo), binds, memo=memo)
-    kept: list[ast.AST] = []
-    left: set[str] = set()
-    for s in body:
-        if (isinstance(s, DEFINITIONS) or _quiet(s, postponed)) and \
-                (id(s) in whole or any(n in reached for n in _bound_names(s))):
-            kept.append(s)
-        elif isinstance(s, DEFINITIONS):
-            kept += _defining(s, postponed)
-            left.add(s.name)
-        elif not _quiet(s, postponed):
-            kept.append(s)
-    return kept, left
-
-
-def _imported(imp: ast.Import | ast.ImportFrom, roots: list[Path]) -> list[tuple[str, str, set[Path]]]:
-    """(the name it binds, the module it names, the tools/ files that importing it runs: dread/import_graph's
-    resolution, a package's __init__ and a submodule too) for each name an import statement imports."""
-    def files(module: str) -> set[Path]:
-        parts = module.split(".")
-        return {p.resolve() for k in range(1, len(parts) + 1)
-                for p in import_graph.module_files(".".join(parts[:k]), roots)} if roots else set()
-    if isinstance(imp, ast.Import):
-        return [(a.asname or a.name.split(".")[0], a.name, files(a.name)) for a in imp.names]
-    if not imp.module or imp.level:
-        return []
-    return [(a.asname or a.name, imp.module, files(imp.module) | files(f"{imp.module}.{a.name}")) for a in imp.names]
-
-
-def _imports_in(nodes: list[ast.AST]) -> list[tuple[ast.Import | ast.ImportFrom, bool]]:
-    """Every import statement in `nodes`, at any depth, with whether it is one of them (a top-level import)."""
-    return [(imp, imp is node) for node in nodes for imp in ast.walk(node) if isinstance(imp, (ast.Import, ast.ImportFrom))]
-
-
-def _modules(nodes: list[ast.AST], roots: list[Path], memo: dict | None = None) -> tuple[set[Path], set[Path]]:
-    """(the tools/ modules code a key holds may call: the ones it imports below its top level (in a function) and the
-    ones whose name a top-level import binds and it uses; the ones it imports at its top level and never uses, whose
-    import alone it runs)."""
-    names = _names_in(nodes, memo)
-    used: set[Path] = set()
-    loaded: set[Path] = set()
-    for imp, top in _imports_in(nodes):
-        for bound, _module, found in _imported(imp, roots):
-            (used if not top or bound in names else loaded).update(found)
-    return used, loaded - used
-
-
-EVERYTHING = "*"
-
-
-def takes_from(modules: list[list[ast.AST]], own: str) -> set[str]:
-    """The names the code of `modules` (each a module's code) takes from the module `own`, spelled any way _imports_own
-    takes (a package's submodule, relatively, a script's module): `X` of `own.X` after an `import own [as y]` or
-    `from package import own [as y]` in the same module (y.X), and of `from own import X`; and EVERYTHING when one of
-    them uses the module otherwise (`from own import *`, `import package.own` without a name of its own, or the name the
-    import binds read but as `y.X` or in a test of it: passed on, getattr), so that what it takes is not known."""
-    out: set[str] = set()
-    names = {own, *MAIN_NAMES}
-    for nodes in modules:
-        aliases: set[str] = set()
-        for imp, _top in _imports_in(nodes):
-            if isinstance(imp, ast.Import):
-                for a in imp.names:
-                    if _imports_own(ast.Import(names=[a]), own):
-                        if a.asname or "." not in a.name:
-                            aliases.add(a.asname or a.name)
-                        else:
-                            out.add(EVERYTHING)
-            elif _imports_own(ast.ImportFrom(module=imp.module, names=[], level=imp.level), own):
-                out |= {EVERYTHING if a.name == "*" else a.name for a in imp.names}
-            else:
-                aliases |= {a.asname or a.name for a in imp.names if a.name in names}
-        if aliases:
-            known: set[int] = set()   # (the reads that pass nothing on: y.X, `y is None`, `if y`, `not y`)
-            reads: list[ast.Name] = []
-            for node in nodes:
-                for n in ast.walk(node):
-                    if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in aliases:
-                        out.add(n.attr)
-                        known.add(id(n.value))
-                    elif isinstance(n, ast.Compare) and all(isinstance(o, (ast.Is, ast.IsNot)) for o in n.ops):
-                        known.update(id(e) for e in (n.left, *n.comparators))
-                    elif isinstance(n, (ast.If, ast.While, ast.IfExp, ast.Assert)):
-                        known.add(id(n.test))
-                    elif isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
-                        known.add(id(n.operand))
-                    elif isinstance(n, ast.Name) and n.id in aliases and isinstance(n.ctx, ast.Load):
-                        reads.append(n)
-            if any(id(n) not in known for n in reads):
-                out.add(EVERYTHING)
-    return out
-
-
-def code_plan(tree: ast.Module, own: str, cut: frozenset[str] = POST_DIFF, split: tuple[str, str] | None = SPLIT,
-              memo: dict | None = None, writers: frozenset[str] = DIFF_WRITERS, roots: list[Path] = ()
-              ) -> tuple[frozenset[str], tuple[str, str] | None, list[str]]:
-    """The cut and the split (keyed_code) a key of a module's code (_parse; `own`, the module's name; `roots`, where its
-    imports are looked for) can take, and why it takes less than asked, one line each
-    (tools/tests/test_diff_cache_key.py shows them): a name of `cut` that is not one top-level definition, whose
-    definition may keep or call it (_uncuttable: a decorator, a base, a metaclass), or that code the key holds reaches,
-    stays in the key, with what it reaches; a split whose function is not one that names its call is not made; and
-    nothing is left out when the code left out reaches `writers` (what makes, keeps or moves what is keyed), or code
-    held or left out reaches code by a string or through a namespace (_dynamic), or code held imports this very module
-    (_imports_own). Fails closed: a way of reaching code this cannot follow leaves nothing out."""
-    problems: list[str] = []
-    binds = _binds(tree.body)
-
-    def one(name: str, kinds) -> ast.stmt | None:
-        found = binds.get(name, [])
-        return found[0] if len(found) == 1 and isinstance(found[0], kinds) else None
-    problems += [f"{n}: in POST_DIFF, but not one top-level function or class" for n in sorted(cut)
-                 if one(n, DEFINITIONS) is None]
-    cut = frozenset(n for n in cut if one(n, DEFINITIONS) is not None)
-    keeps = {n: why for n in sorted(cut) if (why := _uncuttable(one(n, DEFINITIONS), binds, list(roots)))}
-    problems += [f"{n}: in POST_DIFF, but defining it may keep or call it ({why}), so it is held" for n, why in keeps.items()]
-    cut -= keeps.keys()
-    instead: dict[int, ast.AST] = {}
-    if split is not None:
-        fn = one(split[0], (ast.FunctionDef, ast.AsyncFunctionDef))
-        parts = _split(fn, split[1], memo) if fn is not None and split[0] not in cut else None
-        if parts is None:
-            problems.append(f"{split[0]}: not one top-level function that calls {split[1]}, so not split")
-            split = None
-        else:
-            instead[id(fn)] = parts[0]
-    kept, _ = keyed_code(tree, cut, split, memo)
-    held = cut & _reach(_names_in(kept, memo), binds, instead, memo)
-    problems += [f"{n}: in POST_DIFF, but code in the key reaches it" for n in sorted(held)]
-    cut -= held
-    kept, rest = keyed_code(tree, cut, split, memo)
-    writers = writers & _reach(_names_in(rest, memo), binds, memo=memo)
-    dynamic = sorted(_dynamic(kept))
-    dynamic_rest = sorted(_dynamic(rest))
-    own_import = any(_imports_own(imp, own) for imp, _top in _imports_in(kept))
-    if writers:
-        problems.append(f"code the key leaves out reaches {', '.join(sorted(writers))}, so nothing is left out")
-    if dynamic:
-        problems.append(f"code in the key uses {', '.join(dynamic)}, so nothing is left out")
-    if dynamic_rest:
-        problems.append(f"code the key leaves out uses {', '.join(dynamic_rest)}, so nothing is left out")
-    if own_import:
-        problems.append(f"code in the key imports {own}, so nothing is left out")
-    if writers or dynamic or dynamic_rest or own_import:
-        return frozenset(), None, problems
-    return cut, split, problems
-
-
-class CodeKey(NamedTuple):
-    """source_key's result."""
-    sha: str                        # sha256 of the code held
-    files: list[Path]               # the tools/ modules held whole (whose bytes the caller digests)
-    problems: list[str]             # why the key holds more than asked
-    away: dict[Path, set[str]]      # for each module of `apart`, the names the code held takes from it
-    left: dict[Path, tuple[frozenset[str], frozenset[str]]]   # what it leaves out (dread/loaded_code.guard watches it)
-
-
-def source_key(text: str, path: Path, tools: Path, starts=(), cut: frozenset[str] = POST_DIFF,
-               split: tuple[str, str] | None = SPLIT, apart=(), writers: frozenset[str] = DIFF_WRITERS,
-               reviewed: dict[str, dict[str, str]] = REVIEWED_DYNAMIC) -> CodeKey:
-    """The key of a module's code (its text `text`, at `path` below `tools`: this file's) and of what it imports:
-    (sha256 of the code keyed_code holds as code_plan lets it, with what importing each tools/ module it imports but
-    never calls runs (import_time); the tools/ modules held whole: those its code in the key calls (_modules), with
-    `starts`, and every tools/ module they import, transitively, in their functions too, but this file and the modules
-    of `apart`; why the key holds more than `cut` and `split` ask: code_plan's lines, and a module the key holds (or of
-    `apart`) that takes a function of `cut` or the split one from this one, or that reaches code by a string or through
-    a namespace (_dynamic, but OWN_NAMESPACE and the statements `reviewed` pins), which makes the key leave nothing out;
-    for each module of `apart`, the names the code the key holds takes from it (takes_from), for the caller to key that
-    module by; what it leaves out: path -> (the definitions whose bodies it leaves out, the function whose rest it
-    leaves out), of this file and of each module imported and never called). Every module's text is the one this
-    process imported (dread/loaded_code.text), or the file's when it has not imported it."""
-    this, tools = path.resolve(), tools.resolve()
-    skip = {this} | {Path(a).resolve() for a in apart}
-    tree = _parse(text)
-    own = path.stem
-    memo: dict = {}
-    roots = [tools, *sorted(import_graph.path_roots(path, tree))]
-    cut, split, problems = code_plan(tree, own, cut, split, memo, writers, roots)
-    kept, _ = keyed_code(tree, cut, split, memo)
-    used, loaded = _modules(kept, roots, memo)
-    used |= {Path(s).resolve() for s in starts}
-    parts: dict[Path, list[ast.AST]] = {}
-    parts_left: dict[Path, set[str]] = {}
-    todo = sorted(loaded)
-    while todo:
-        m = todo.pop()
-        if m in parts or m in used or m in skip:
-            continue
-        mtree = _parse(loaded_code.text(m))
-        mroots = roots + sorted(import_graph.path_roots(m, mtree) - set(roots))
-        parts[m], parts_left[m] = import_time(mtree, memo, mroots)
-        mused, mloaded = _modules(parts[m], mroots, memo)
-        used |= mused
-        todo += sorted(mloaded)
-    trees: dict[Path, ast.AST] = {}
-    whole = import_graph.closure(*sorted(used), tools=tools, skip=skip, trees=trees, read=loaded_code.text)
-    parts = {m: p for m, p in parts.items() if m not in whole}
-    texts = {p: loaded_code.text(p) for p in trees}
-
-    def takers(module: str, mine: list[ast.AST]) -> set[str]:
-        """What the code the key holds takes from `module` (takes_from): `mine` (of the module keyed), the modules held
-        whole (a module whose text never names `module` or a script's module takes nothing from it) and what importing
-        the others runs."""
-        naming = re.compile(rf"\b(?:{'|'.join(re.escape(n) for n in (module, *MAIN_NAMES))})\b")
-        return takes_from([mine] + [[t] for p, t in trees.items() if naming.search(texts[p])] + list(parts.values()),
-                          module)
-
-    def name(p: Path) -> str:
-        return p.relative_to(tools).as_posix() if p.is_relative_to(tools) else str(p)
-    left = cut | ({split[0]} if split is not None else set())
-    if left:
-        taken = takers(own, [])
-        taken = left if EVERYTHING in taken else left & taken
-        lines = [f"{', '.join(sorted(taken))}: left out of the key, but another module the key holds takes it from "
-                 f"{own}"] if taken else []
-        held = [(p, [trees[p]]) for p in sorted(trees)] + sorted(parts.items()) + \
-            [(a, [_parse(loaded_code.text(a))]) for a in sorted(skip - {this})]
-        for p, nodes in held:
-            for label, found, pin in _unreviewed(nodes, reviewed.get(name(p), {})):
-                lines.append(f"{name(p)}: {label} uses {', '.join(sorted(found))} (not reviewed; its pin: {pin}), so "
-                             f"nothing is left out of {own}")
-        if lines:
-            more = source_key(text, path, tools, starts, frozenset(), None, apart, writers, reviewed)
-            return more._replace(problems=problems + lines + more.problems)
-    code = [[ast.dump(n) for n in kept],
-            [[m.relative_to(tools).as_posix(), [ast.dump(n) for n in p]] for m, p in sorted(parts.items())]]
-    away = {a: takers(a.stem, kept) for a in sorted(skip - {this})}
-    left_out = {this: (frozenset(cut), frozenset({split[0]} if split is not None else ()))}
-    left_out.update((m, (frozenset(parts_left[m]), frozenset())) for m in sorted(parts) if parts_left[m])
-    return CodeKey(hashlib.sha256(json.dumps(code).encode()).hexdigest(), sorted(whole), problems, away, left_out)
-
-
-_diff_source: CodeKey | None = None
-
-
-def code_key() -> CodeKey:
-    """source_key of this file's code (as this process imported it: dread/loaded_code), once per process."""
-    global _diff_source
-    if _diff_source is None:
-        this = Path(__file__).resolve()
-        _diff_source = source_key(loaded_code.text(this), this, this.parent, [Path(m.__file__) for m in DIFF_MODULES])
-    return _diff_source
-
-
-def diff_source() -> tuple[str, list[Path]]:
-    """(the key of this file's code and of what it imports, source_key: every line of it but the bodies of POST_DIFF
-    and the rest of run(); the tools/ modules the key holds whole, DIFF_MODULES among them), once per process."""
-    k = code_key()
-    return k.sha, k.files
-
-
-def left_out() -> dict[Path, tuple[frozenset[str], frozenset[str]]]:
-    """What diff_source's key leaves out (source_key), which dread/loaded_code.guard watches while diffs are made."""
-    return code_key().left
-
-
-def diff_code() -> list[Path]:
-    """The tools/ modules whose files the key holds whole (diff_source): DIFF_MODULES, the ones this file's code in the
-    key calls (a function's import included), and every tools/ module they import, transitively, in their functions
-    too, this file aside (its code is digested apart, diff_source); sorted by path below tools/."""
-    tools = Path(__file__).resolve().parent
-    return sorted(diff_source()[1], key=lambda p: p.relative_to(tools).as_posix())
-
-
-def key_for(names: set[str], left: dict | None = None) -> list:
-    """The key of this file's code for another tool that calls `names` of it (tools/name_check.py, takes_from), with
-    the digest of each tools/ module that key holds whole: diff_source's, but with what `names` reach of POST_DIFF and
-    run() held too (all of it for EVERYTHING), as this process imported it (dread/loaded_code). `left`, when given, gets
-    what that key leaves out (source_key), for dread/loaded_code.guard."""
-    this = Path(__file__).resolve()
-    text = loaded_code.text(this)
-    reached = POST_DIFF | {SPLIT[0]} if EVERYTHING in names else _reach(set(names), _binds(_parse(text).body))
-    k = source_key(text, this, this.parent, [Path(m.__file__) for m in DIFF_MODULES], POST_DIFF - reached,
-                   None if SPLIT[0] in reached else SPLIT)
-    if left is not None:
-        left.update(k.left)
-    return [k.sha, [[p.relative_to(this.parent).as_posix(), loaded_code.digest(p)]
-                    for p in sorted(k.files, key=lambda p: p.relative_to(this.parent).as_posix())]]
+def code_key() -> str:
+    """The key of the code a diff is made with (dread/loaded_code.key of this file): the bytes of this file and of
+    every tools/ module it imports, transitively, in their functions too, each as this process imported it (or, not
+    imported yet, as the file is now: a later import with other bytes stops the run, verify_code), with Python's version
+    and the versions of the packages outside tools/ they import (pyelftools, capstone, lz4). Nothing of any of them is
+    left out (third review of #1278: a key that left out the verdicts and the report was followed past by a class body's
+    statement, a string, an encoding declaration): an edit of the report re-diffs every object once."""
+    return loaded_code.key(Path(__file__))
 
 
 def toolchain() -> list:
-    """What reads, decodes and demangles an object besides the code of tools/: the toolchain pins
-    (data/toolchains.json), llvm-cxxfilt (its path and its bytes), the pyelftools that parses the object, the capstone
-    that decodes it and the Python that runs them."""
-    import elftools
-    try:
-        import capstone
-    except ImportError:
-        capstone = None
+    """What reads and demangles an object besides the code of tools/ and its packages (code_key): the toolchain pins
+    (data/toolchains.json) and llvm-cxxfilt (its path and its bytes)."""
     cxxfilt = asmdiff.cxxfilt()
-    return [digest(ROOT / "data" / "toolchains.json"), cxxfilt, digest(Path(cxxfilt)),
-            getattr(elftools, "__version__", None), getattr(capstone, "__version__", None), list(sys.version_info[:3])]
+    return [digest(ROOT / "data" / "toolchains.json"), cxxfilt, digest(Path(cxxfilt))]
 
 
-def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
+def diff_inputs(version: str, original, no_reloc: bool) -> str:
     """Digest of everything every object's diff reads whole, besides the object itself and the names it looks up in
-    data/functions/ (those are each object's own: NameLookups, kept with its diff)."""
-    tools = Path(__file__).resolve().parent
-    parts = [DIFF_CACHE_VERSION, diff_source()[0],
-             # the code that compares (DIFF_MODULES, what this file's diff code names, and what they load), as this
-             # process imported it
-             [[p.relative_to(tools).as_posix(), loaded_code.digest(p)] for p in diff_code()],
-             # the original, and where its functions begin and end
-             digest(ROOT / "orig" / version / "exefs" / "main"),
-             digest(ROOT / "build" / "recon" / version / "main_eh_functions.json"),
+    data/functions/ (those are each object's own: NameLookups, kept with its diff): each as this process loaded it
+    (load_diffing loads them first: preload), not the files read again."""
+    parts = [DIFF_CACHE_VERSION, version, code_key(),
+             # the original, where its functions begin and end, and the bounds a GOT reference is held to
+             # (asmdiff.Original.digest)
+             original.digest(),
              toolchain(), no_reloc, labels().digest(),
              # the resolver's tables (target_resolver): a change to one of them changes what is compared (of the
              # vtables, the classes and addresses it reads: a count that moves alone, gen_vtable_addresses --write,
              # re-diffs nothing)
-             vtable_addresses.digest(), digest(ROOT / "data" / "global_names.csv"),
-             # recorded inline special members' copies, with their functions' statuses (verified_copies)
-             special_copies.digest_rows(status_of=lambda a: rows.get(f"{a:#x}", {}).get("status")),
-             # the bounds a GOT reference is held to (asmdiff.Original.got_bounds)
-             digest(asmdiff.GOT_BOUNDS)]
+             vtable_addresses.digest(), global_names.mapped().digest(),
+             # recorded inline special members' copies, with the statuses of their functions special_copies.eligible
+             # reads (verified_copies)
+             special_copies.digest_rows()]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
@@ -2462,8 +1778,8 @@ def names_digest(rows: dict[str, dict]) -> str:
 
 def preload(original) -> None:
     """Load now what a diff reads lazily (the special members' declarations, the vtable and global name tables, the
-    recorded special copies with their statuses, the GOT's bounds), so that the digests diff_inputs takes afterwards
-    describe what the diffs read, not a later state of the files."""
+    recorded special copies with their statuses, the GOT's bounds), so that diff_inputs digests what the diffs read,
+    as loaded."""
     labels()
     vtable_addresses.address(vtable_addresses.PREFIX)
     global_names.mapped()
@@ -2582,22 +1898,25 @@ def load_diffing(version: str, rows: dict[str, dict], no_reloc: bool) -> Diffing
     pool: DiffSetup). CodeChanged when the code that key describes is not the code this process runs (verify_code)."""
     original = asmdiff.Original(version)
     preload(original)
-    diffing = Diffing(original, csv_by_name(rows), no_reloc, diff_inputs(version, rows, no_reloc))
+    diffing = Diffing(original, csv_by_name(rows), no_reloc, diff_inputs(version, original, no_reloc))
     verify_code()
     return diffing
 
 
-def diff_chunk(chunk: list[tuple[Path, Path, str | None]], diffing: Diffing, keep_older: bool) -> list[list[dict]]:
-    """For each (source, object, the object's digest) of a chunk, in order: its diff_entries, cached with the names it
-    looked up (NameLookups.seen) and the labels it read outside the scanned files (asm_labels.Labels.take_outside;
-    store_diff). One llvm-cxxfilt call for all their symbols (an object's entries read its own symbols' names only, so
-    they do not depend on the chunk). Runs in this process or in a worker of diff_all's pool. Before each is kept,
-    CodeChanged when this process has since imported a tools/ module the key read with other bytes (a module a function
-    imports at its first call: verify_code)."""
+def diff_chunk(chunk: list[tuple[Path, Path]], diffing: Diffing, keep_older: bool) -> list[list[dict]]:
+    """For each (source, object) of a chunk, in order: its diff_entries, cached under the digest of the object's bytes
+    it read (once: what was diffed, not the file read again) with the names it looked up (NameLookups.seen) and the
+    labels it read outside the scanned files (asm_labels.Labels.take_outside; store_diff). One llvm-cxxfilt call for all
+    their symbols (an object's entries read its own symbols' names only, so they do not depend on the chunk). Runs in
+    this process or in a worker of diff_all's pool. Before each is kept, CodeChanged when this process has since
+    imported a tools/ module its key did not read with those bytes (a module a function imports at its first call:
+    verify_code)."""
     loaded = []
-    for src, obj, d in chunk:
+    for src, obj in chunk:
         statics: dict[str, asmdiff.ObjStatic] = {}
-        loaded.append((src, obj, d, statics, asmdiff.read_object(obj, statics)))
+        data = obj.read_bytes()
+        d = hashlib.sha256(data).hexdigest()
+        loaded.append((src, obj, d, statics, asmdiff.read_object(obj, statics, data)))
     full_names = demangle(sorted({s for *_, fns in loaded for s in object_symbols(fns)}), strip=False)
     out = []
     for src, obj, d, statics, fns in loaded:
@@ -2617,14 +1936,17 @@ class InputsChanged(RuntimeError):
 
 class CodeChanged(InputsChanged):
     """This process imported a tools/ module with other bytes than its key of the code read (dread/loaded_code.verify):
-    a module a function imports at its first call, changed after the key was taken, or one module file imported twice.
-    A worker that raises it leaves the rest to the run's process; the run's process stops, its diffs not kept (main)."""
+    a module a function imports at its first call, changed after the key was taken, or one module file imported twice;
+    or, run as a program (a run, a worker of its pool), a tools/ module its key does not hold. A worker that raises it
+    leaves the rest to the run's process; the run's process stops, its diffs not kept (main)."""
 
 
 def verify_code() -> None:
-    """CodeChanged unless the code this process runs is the code its keys read (dread/loaded_code.verify)."""
+    """CodeChanged unless the code this process runs is the code its keys read (dread/loaded_code.verify; strict when
+    this file is the process's program, in a run and in each worker of its pool: then every tools/ module the process
+    imported is one its key holds)."""
     try:
-        loaded_code.verify()
+        loaded_code.verify(strict=__name__ in ("__main__", "__mp_main__"))
     except loaded_code.Changed as e:
         raise CodeChanged(str(e)) from None
 
@@ -2662,19 +1984,17 @@ _pool_state: Diffing | BaseException | None = None   # in a worker of diff_all's
 def _pool_init(setup) -> None:
     global _pool_state
     try:
-        with loaded_code.guard(left_out()):   # (as in run(): nothing the key leaves out may start)
-            _pool_state = setup.prepare()
+        _pool_state = setup.prepare()
     except InputsChanged as e:
         _pool_state = e
     except BaseException as e:   # (SystemExit too: returned to the run with each chunk, never a silent worker death)
         _pool_state = RuntimeError(f"a diff worker could not load what it diffs with: {e!r}")
 
 
-def _pool_diff(chunk: list[tuple[Path, Path, str | None]], keep_older: bool) -> list[list[dict]]:
+def _pool_diff(chunk: list[tuple[Path, Path]], keep_older: bool) -> list[list[dict]]:
     if isinstance(_pool_state, BaseException):
         raise _pool_state
-    with loaded_code.guard(left_out()):
-        return diff_chunk(chunk, _pool_state, keep_older)
+    return diff_chunk(chunk, _pool_state, keep_older)
 
 
 def pool_size(jobs: int, pending: int, setup: DiffSetup | None) -> int:
@@ -2687,7 +2007,7 @@ def pool_size(jobs: int, pending: int, setup: DiffSetup | None) -> int:
     return max(1, min(jobs, os.cpu_count() or 1, limit))
 
 
-def shares(pending: list[tuple[Path, Path, str | None]], workers: int) -> list[list[tuple[Path, Path, str | None]]]:
+def shares(pending: list[tuple[Path, Path]], workers: int) -> list[list[tuple[Path, Path]]]:
     """The objects to diff as a pool's chunks, largest objects first, each chunk about a (workers * 8)th of their
     bytes (at most DIFF_CHUNK objects, at least one): the work of a diff grows with the object, and a large one left
     for last would keep the run waiting on one worker."""
@@ -2734,7 +2054,7 @@ def diff_all(pairs: list[tuple[Path, Path]], diffing: Diffing, cache: bool, jobs
                     break
             if src in out:
                 continue
-        pending.append((src, obj, d))
+        pending.append((src, obj))
     reused = len(out)
     if promoted:   # renames, each waiting on the file system more than on this process: in threads
         from concurrent.futures import ThreadPoolExecutor
@@ -2755,7 +2075,7 @@ def diff_all(pairs: list[tuple[Path, Path]], diffing: Diffing, cache: bool, jobs
         try:
             with ProcessPoolExecutor(min(workers, len(chunks)), initializer=_pool_init, initargs=(setup,)) as pool:
                 for part in pool.map(functools.partial(_pool_diff, keep_older=cache), chunks):
-                    out.update((src, entries) for (src, _obj, _d), entries in zip(chunks[done], part))
+                    out.update((src, entries) for (src, _obj), entries in zip(chunks[done], part))
                     done += 1
         except InputsChanged as e:
             # This process's inputs are those of the key (run() loaded and digested them together): it diffs the rest.
@@ -2765,7 +2085,7 @@ def diff_all(pairs: list[tuple[Path, Path]], diffing: Diffing, cache: bool, jobs
                 Path(setup.handoff).unlink(missing_ok=True)
     for chunk in chunks[done:]:
         part = diff_chunk(chunk, diffing, cache)
-        out.update((src, entries) for (src, _obj, _d), entries in zip(chunk, part))
+        out.update((src, entries) for (src, _obj), entries in zip(chunk, part))
     return out, reused
 
 
@@ -3414,19 +2734,16 @@ def run(args: argparse.Namespace) -> int:
         return compile_only(args.version or "compile-only", args.jobs, cache)
 
     rows, files = load_csv()
-    # Until diff_all returns, a start of code the key leaves out (the verdicts and the report below, what a module
-    # imported and never called defines) stops the run (LeftOutRan), whatever reached it: no diff is made with it.
-    with loaded_code.guard(left_out()):
-        # What every object's diff reads, loaded and digested now, together, before the compiler runs for minutes: the
-        # key then describes what this process diffs with (load_diffing), and a pool's worker that loads anything else
-        # is refused (DiffSetup). It goes to diff_all as it is; the verdicts below read its original and names.
-        diffing = load_diffing(args.version, rows, args.no_reloc)
-        setup = DiffSetup(args.version, diffing.no_reloc, diffing.inputs, names_digest(rows), handoff_path(args.version))
-        srcs = sources()
-        objects, compiled = compile_all(args.version, srcs, args.jobs, cache)
-        failed = any(o is None for o in objects)
-        pairs = [(src, obj) for src, obj in zip(srcs, objects) if obj is not None]
-        entries, reused = diff_all(pairs, diffing, cache, args.jobs, setup)
+    # What every object's diff reads, loaded and digested now, together, before the compiler runs for minutes: the key
+    # then describes what this process diffs with (load_diffing), and a pool's worker that loads anything else is
+    # refused (DiffSetup). It goes to diff_all as it is; the verdicts below read its original and names.
+    diffing = load_diffing(args.version, rows, args.no_reloc)
+    setup = DiffSetup(args.version, diffing.no_reloc, diffing.inputs, names_digest(rows), handoff_path(args.version))
+    srcs = sources()
+    objects, compiled = compile_all(args.version, srcs, args.jobs, cache)
+    failed = any(o is None for o in objects)
+    pairs = [(src, obj) for src, obj in zip(srcs, objects) if obj is not None]
+    entries, reused = diff_all(pairs, diffing, cache, args.jobs, setup)
     original, by_name = diffing.original, diffing.by_name
 
     results = {}  # address -> (status, symbol, score)
