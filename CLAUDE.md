@@ -107,6 +107,5 @@ history: search `docs/JOURNAL.md`; forks: `CONTRIBUTING.md`; maintainer: `docs/m
 - **Files by unit.** New sources go under `src/<subsystem>/`, named for the class or unit (`tools/tu_map.py`); no
   new address-named directories. **A layout batch** is one or more classes, each in a header of its own.
 - **Pull requests.** One coherent piece of work, no minimum size; commits say what changed, no phase prefix.
-  "What this changes" is the record; the audit's package 15 ends copying it into tracked files, and its "Cost"
-  line, once #1282 lands. Leave `docs/HANDOFF.md`, `docs/JOURNAL.md` and `data/tu_status.csv` to the merging
+  "What this changes" is the record; nothing copies it into a tracked file, and there is no "Cost" line. Leave `docs/HANDOFF.md`, `docs/JOURNAL.md` and `data/tu_status.csv` to the merging
   session.

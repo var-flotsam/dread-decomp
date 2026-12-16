@@ -35,7 +35,7 @@ than it needs).
 The other tools that list files read them the same way (tracked(), untracked(), own_files(), dirs(),
 worktree_changes(); unquoted_lines() for a git that answers text through a stand-in): tools/progress.py,
 one_definition.py, dread/check_orphans.py, baseline.py, daily.py, status_card.py, sample_review.py,
-journal_sync.py, member_batch.py, rename.py, objsame.py, unit_move.py, verify.py, name_batch.py and
+member_batch.py, rename.py, objsame.py, unit_move.py, verify.py, name_batch.py and
 batch/lean/finish.py and usage.py. They refuse no name: only the gates do.
 """
 

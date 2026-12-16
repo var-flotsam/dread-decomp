@@ -80,7 +80,7 @@ reach.
    again and refuses when it changed since the draw (then draw again on a fresh branch and read the new sample).
 6. `PY tools/family_read.py check --base origin/main`, `PY tools/policy_check.py`,
    `PY tools/policy_check.py --base origin/main`, then commit `data/family_reads.csv` and push.
-7. Write the pull request's body with the Write tool (a new file under `build/<job>/`; it is the journal entry: the
+7. Write the pull request's body with the Write tool (a new file under `build/<job>/`; it is the record: the
    family, the commit, the key's first 12 digits, the seed, the count, each fail and close call) and
    `gh pr create --base main --body-file build/<job>/pr.md`. Never merge. The read counts once the pull request
    merges with no other change to the family's text or membership before it; if one lands first, the key moves

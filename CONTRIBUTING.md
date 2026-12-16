@@ -110,8 +110,8 @@ git config merge.table.driver "<python> tools/table_merge.py %O %A %B %P"   # <p
 
 Python 3.12 in a venv at `.venv`, CMake, Ninja, and the project compiler (upstream Clang 9.0.1,
 fetched by a script; the Nintendo SDK compiler is not used). Ghidra is optional (only for
-reading code). Exact versions and the install commands are in `CLAUDE.md` and
-`docs/reference.md` ("Rebuilding everything from scratch").
+reading code). Exact versions and the install commands are in `docs/reference.md`
+("Key facts" and "Rebuilding everything from scratch").
 
 ```sh
 python -m venv .venv
@@ -169,7 +169,7 @@ git rebase upstream/main          # or merge, if you've already shared the branc
 
 `data/functions/*.csv` statuses often conflict. Don't resolve them by hand: take either side,
 then rerun `check.py --update`, which rederives every status from `src/`. If a generator's
-output conflicts, regenerate it (the order is in `CLAUDE.md`).
+output conflicts, regenerate it (`tools/verify.py --regen`; the order is `GENERATORS` in that file).
 
 When several machines or people work at once (the owner's workstreams are in `docs/HANDOFF.md`,
 "Workstreams and next steps", or in the pinned issue once there is one):

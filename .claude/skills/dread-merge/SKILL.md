@@ -21,7 +21,7 @@ procedure then merges the train's own pull request like any other.
 
 1. **Is it yours to merge?** The coordinator of a piece of work merges it, a sweeping revision of `main`
    included: say in the pull request that it is one and why it merges (the owner's decision of 2026-12-15 on the
-   friction audit's 2.9; CLAUDE.md's older line, that the owner merges them, goes with #1283). Two kinds stay the
+   friction audit's 2.9). Two kinds stay the
    owner's: a pull request that touches `.claude/settings.json` or `tools/hooks/` waits for the owner's review,
    and one that decides an L or S matter (what keeps game data, keys and listings out of git and releases; the
    owner's own hooks, permission mode and deny lists) or a new relocation class is the owner's call. When unsure,
@@ -84,10 +84,8 @@ moved, run the script again: it checks the new head from the start.
   there) only when it is on `main`, no tracked file in it is changed and no `check.py` of its own holds the check
   lock; otherwise it prints why and the command (`git -C <main checkout> merge --ff-only origin/main`) for later.
   It never resets or checks out anything. `python tools/merge_main.py fast-forward` does the same by hand.
-- After a round of merges comes the merging session's refresh (`tools/refresh.py`). Until #1282 lands, it runs as
-  docs/maintaining.md, "Merging a pull request", describes it: `tools/journal_sync.py` first (the merged pull
-  requests' descriptions into `docs/JOURNAL.md`), then the handoff, the status card and `data/tu_status.csv`, and
-  the journal's findings index by hand after it. #1282 (the friction audit's package 15) takes the journal step out
-  of `refresh.py` and freezes the journal: from then on a pull request's description is its only record, and the
-  merging session refreshes the three figures inside a pull request it lands anyway, never in one of their own.
+- After a round of merges comes the merging session's refresh (`tools/refresh.py`). It refreshes the handoff, the
+  status card and `data/tu_status.csv` (docs/maintaining.md, "Merging a pull request"). The journal is frozen
+  history (the friction audit's package 15): a pull request's description is its only record, and the merging
+  session refreshes the three figures inside a pull request it lands anyway, never in one of their own.
 - Report: the pull request, the merged head and the merge commit (`gh pr view <n> --json mergeCommit`).

@@ -38,7 +38,7 @@ done: it is tier 3, a figure of its own printed beside done and in --quality, li
 
 `--origin` splits the matched (`O`, `m`) functions and bytes by where their source lives: hand-typed
 (`src/` outside the generated directories) or generated (reflection, clones, tables, byte-identical
-lifts). Hand-typed, readable code is the project's completion metric (CLAUDE.md, "Purpose"); the
+lifts). Hand-typed, readable code is the project's completion metric (CLAUDE.md, "Purpose and completion"); the
 generated share verifies correctness but does not count toward it. It reads check.py's diff cache
 (build/check/<version>/**/*.o.diff.json, the object that defines each function), so run check.py first.
 
@@ -702,7 +702,7 @@ def loose_reason(code: str, name: str, path: str | None = None) -> str | None:
 
 
 def read_family_reads(path: Path = FAMILY_READS) -> list[dict]:
-    """The rows of data/family_reads.csv: the sampled reads of generated families (CLAUDE.md, "Purpose")."""
+    """The rows of data/family_reads.csv: the sampled reads of generated families (CLAUDE.md, "Purpose and completion")."""
     import csv
     if not path.is_file():
         return []
