@@ -39,12 +39,12 @@ checks: once you are started, everything below holds in full.
 
 ## Commands that never wait for approval
 
-Your commands run unattended, so type only the shapes in `.claude/skills/dread-worker-setup/SKILL.md`, section
-"Commands that never wait for approval". The three common traps: `$PY tools/x.py` (type the interpreter's path),
-`python -c` or `python - <<EOF` (write a script file in your scratch folder and run it by literal path), and a
-variable or `$( )` in a git command (read a value first, then type it). Reviews on 2026-12-11 also stopped on
-`cat > script.py <<'EOF'` (write the file with the Write tool), `awk` (use the Grep tool) and a `for` loop
-running `cmd //c` (one literal command per path, or a script file).
+Your commands run unattended, and in a permission mode that asks, a command no rule of `.claude/settings.json`
+allows waits for the owner: type them in the forms of `.claude/skills/dread-worker-setup/SKILL.md`, section
+"Commands that never wait for approval" (there is no command guard since #1270). The three common traps:
+`$PY tools/x.py` (type the interpreter's path), `python -c` or `python - <<EOF` (put the script in a file in your
+scratch folder and run it by literal path), and a variable or `$( )` in a git command (read a value first, then
+type it). Search with the Grep tool, and run one literal command per path rather than a shell loop.
 
 ## Setting up your copy
 

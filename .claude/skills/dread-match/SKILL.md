@@ -115,7 +115,7 @@ git fetch origin main && git merge origin/main
 python tools/verify.py --version 2.1.0                    # generators, check --update, progress, policy, decl_check
 python tools/decl_check.py --conflicts --base origin/main # no new conflicting declaration (a copy is reported)
 python tools/name_check.py --version 2.1.0 --strict
-python tools/port_sweep.py --version 2.1.0 --jobs 8                       # the sources still compile for x86-64
+python tools/port_sweep.py --version 2.1.0 --jobs 8       # the sources still compile for x86-64
 python -m unittest discover -s tools/tests -t .           # when a tool changed
 ```
 
@@ -125,7 +125,7 @@ format: `equiv_test.py --restamp --write` when the code is unchanged) or hand-wr
 the demoted row. On a conflict in `data/functions/`, take `origin/main`'s files and let `check.py --update` derive
 the statuses again; never merge them by hand. Then:
 
-- Commit with a message that says what changed. The pull request's "What this changes" is the journal entry (what
+- Commit with a message that says what changed. The pull request's "What this changes" is its record (what
   matched, what did not and why, anything reusable); leave `docs/JOURNAL.md` and `docs/HANDOFF.md` alone unless
   you are the session that merges.
 - `git push -u origin <branch>`, then open the pull request with the template's headings, without a cost line
