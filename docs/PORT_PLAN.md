@@ -10,9 +10,10 @@ are in `docs/HANDOFF.md`; the day-to-day rules are in `CLAUDE.md`.
 The owner lifted that hold on 2026-12-15 (the friction audit's decision 1): port work resumes once all the
 audit's fix packages have landed, at most one port session at a time, using 10 to 15% of the weekly
 allowance, and decompilation keeps priority until it nears a dead end (`docs/reference.md`, "Decisions
-made"). The port sweep (`tools/port_sweep.py`) stays in every pull request's `compile` job. The boot run is
-by hand: `boot-nightly.yml` was deleted on 2026-12-15 (#1268). The sections below are the plan as written
-from 2026-10-24; "What this changes for the streams" is superseded where it says so.
+made"). The port sweep (`tools/port_sweep.py`) runs in a pull request's `compile` job whenever it changes a
+compile input (#1277). The boot run is by hand: `boot-nightly.yml` was deleted on 2026-12-15 (#1268). The
+sections below are the plan as written from 2026-10-24; "What this changes for the streams" is superseded where
+it says so.
 
 ## Where the matching work stands against this goal
 
@@ -289,7 +290,7 @@ structured exception handling wait until Linux reaches the title screen; that se
 - **Matching work order:** hubs first (`tools/hubs.py`, boot slice first), then "ready" functions
   whose callees are all matched, because each hub matched with a canonical header unblocks dozens
   of typed callers and replaces that many lifted ones. Choose by what the running build calls.
-  *Superseded:* since 2026-12-15 any function not done enters a batch by similarity to matched code
+  *Superseded:* since 2026-12-15 any `U` function may enter a batch by similarity to matched code
   (`prepare.py --all --order nearest`), and the boot path has no priority of its own (`CLAUDE.md`,
   "Order of work").
 - **Generators:** `gen_reflection`, `gen_clones`, `gen_statics`, `gen_tables` go into maintenance

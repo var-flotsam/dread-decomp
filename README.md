@@ -28,7 +28,7 @@ expected version (`data/hashes.json`) before using it.
 <!-- status:end -->
 
 Progress is measured over the game's own code (libraries excluded) by `tools/progress.py`, which
-prints three figures: done (matching, or a proved registers-only difference), the headline (matching
+prints three figures: done (matching, or a proved registers-or-order difference), the headline (matching
 and clean in form) and the code not yet decompiled. `--quality` reports matched and readable apart,
 and `--slice boot` the boot path (everything reachable from `nnMain`), which has no priority of its own.
 Current numbers, what each part of the tree is and what to work on next are in
