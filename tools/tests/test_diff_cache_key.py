@@ -70,17 +70,14 @@ class ImportGraph(unittest.TestCase):
 
 def check_key(text: str | None = None) -> str:
     """check.py's code key (check.code_key) with check.py's bytes, as this process imported them (where the key reads
-    them: dread/loaded_code.data), replaced by `text`. (The cache of #1278's second round, check._diff_source, and its
-    result's form are cleared and read too, so that these tests also run against that round's code.)"""
+    them: dread/loaded_code.data), replaced by `text`."""
     this = Path(check.__file__).resolve()
     real = loaded_code.data
 
     def data(path) -> bytes:
         return text.encode("utf-8") if text is not None and Path(path).resolve() == this else real(path)
-    with mock.patch.object(loaded_code, "data", data), mock.patch.dict(vars(loaded_code), {"_keys": {}}), \
-            mock.patch.dict(vars(check), {"_diff_source": None}):
-        found = check.code_key()
-    return getattr(found, "sha", found)
+    with mock.patch.object(loaded_code, "data", data), mock.patch.dict(vars(loaded_code), {"_keys": {}}):
+        return check.code_key()
 
 
 @unittest.skipUnless(check, "pyelftools missing")

@@ -286,7 +286,7 @@ class SharedCollection(unittest.TestCase):
         obj.write_bytes(b"object")
         src = name_check.ROOT / "src" / "fake" / "x.cpp"
         return [mock.patch.object(asmdiff, "Original", Original),
-                mock.patch.object(asmdiff, "read_object", lambda path: {}),
+                mock.patch.object(asmdiff, "read_object", lambda path, statics=None, data=None: {}),
                 mock.patch.object(asmdiff, "demangle",
                                   lambda syms, strip=True: {s: "vtable for CType" for s in syms if s == "_ZTV5CType"}),
                 mock.patch.object(check, "sources", lambda: [src]),

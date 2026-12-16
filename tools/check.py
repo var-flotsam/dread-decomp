@@ -123,8 +123,8 @@ absolute and exact.
 DREAD_CHECK_CACHE=<folder> puts the caches (and the lock) in <folder>/<version>/ instead of build/check/
 (tests and one-off measurements only: such a run shares nothing with the others). An object's diff is reused
 only when the object's bytes as read for its diff, every input all objects' diffs read whole (diff_inputs, each as
-loaded: the code, code_key, which is the bytes of this file and of every tools/ module it imports, in its functions
-too, with Python's version and the versions of the packages they import, nothing of them left out; the original module,
+loaded: the code, code_key, which is every byte of this file and of every tools/ module it imports, in its functions
+too, with Python's version and the versions of the packages they import (their versions, not their bytes); the original module,
 its function sizes and the GOT's bounds; the toolchain that reads and demangles objects; the tables of data/ the
 resolution reads; the special members' declarations; --no-reloc) and every name the object's own diff looked up in
 data/functions/, with what it found there (NameLookups: a lookup that found nothing included), are the same as when it
@@ -132,8 +132,12 @@ was computed. So a rename re-diffs only the objects that looked up the old or th
 this file imports (its verdicts and report too) re-diffs every object once. The code in the key is the code this
 process imported and runs (tools/dread/loaded_code.py: each module compiled from the bytes recorded, never from
 __pycache__), not the files when the key is taken after the lock's wait, and a run that imports a tools/ module later
-with other bytes than its key read, or one its key does not hold, keeps none of its diffs (exit 1, "run it again"). The
-last DIFF_SLOTS diffs of an object are
+with other bytes than its key read keeps none of its diffs (exit 1, "run it again"). No other code of the repository
+runs in a run or its workers (loaded_code's rule: a module file that is not Python source, such as a stray
+tools/<name>.pyc that would shadow a package; a file run outside the import system; a module the key's import graph
+does not reach): it is refused, naming the file and why, and the run keeps none of its diffs (exit 1; running again
+does not help until the file changes). What stays outside the rule (the packages' bytes, code compiled under another
+name than its file's) is listed in tools/dread/loaded_code.py. The last DIFF_SLOTS diffs of an object are
 kept (`<obj>.diff.json`, the newest, which tools/progress.py and others read; `<obj>.diff-1.json`, `<obj>.diff-2.json`,
 the ones before it), so going back to a branch or an input reuses its diff, by renaming files. Objects still to diff
 are diffed in a pool of --jobs processes (diff_all, DiffSetup), each of which loads the function list, the original
@@ -220,9 +224,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 # First: the bytes of each tools/ module as this process imports it, which the diff key holds (code_key), loaded from
-# those bytes, not the files as they are when the key is taken, after the lock's wait (review of #1278).
+# those bytes, not the files as they are when the key is taken, after the lock's wait (review of #1278); run as the
+# program or a worker of its pool, no other code of the repository runs (dread/loaded_code's rule).
 from dread import loaded_code  # noqa: E402
-loaded_code.install()
+loaded_code.install(strict=__name__ in ("__main__", "__mp_main__"))
 import asmdiff  # noqa: E402
 from dread import (asm_labels, check_orphans, exit_registrations, functions, global_names, inline_statics,  # noqa: E402
                    reloc_ceiling, runlock, runtime_symbols, special_copies, vtable_addresses)
@@ -1739,9 +1744,10 @@ def code_key() -> str:
     """The key of the code a diff is made with (dread/loaded_code.key of this file): the bytes of this file and of
     every tools/ module it imports, transitively, in their functions too, each as this process imported it (or, not
     imported yet, as the file is now: a later import with other bytes stops the run, verify_code), with Python's version
-    and the versions of the packages outside tools/ they import (pyelftools, capstone, lz4). Nothing of any of them is
-    left out (third review of #1278: a key that left out the verdicts and the report was followed past by a class body's
-    statement, a string, an encoding declaration): an edit of the report re-diffs every object once."""
+    and the versions of the packages outside tools/ they import (pyelftools, capstone, lz4). No byte of a tools/ module
+    is left out (third review of #1278: a key that left out the verdicts and the report was followed past by a class
+    body's statement, a string, an encoding declaration): an edit of the report re-diffs every object once. Code of the
+    repository the key cannot hold does not run in a run (dread/loaded_code's rule)."""
     return loaded_code.key(Path(__file__))
 
 
@@ -1937,18 +1943,26 @@ class InputsChanged(RuntimeError):
 class CodeChanged(InputsChanged):
     """This process imported a tools/ module with other bytes than its key of the code read (dread/loaded_code.verify):
     a module a function imports at its first call, changed after the key was taken, or one module file imported twice;
-    or, run as a program (a run, a worker of its pool), a tools/ module its key does not hold. A worker that raises it
-    leaves the rest to the run's process; the run's process stops, its diffs not kept (main)."""
+    or, run as a program (a run, a worker of its pool), code of the repository its key cannot hold (loaded_code's
+    rule). A worker that raises it leaves the rest to the run's process; the run's process stops, its diffs not kept
+    (main). `again`: whether running again can help (loaded_code.Changed.again)."""
+
+    def __init__(self, message: str, again: bool = True):
+        super().__init__(message)
+        self.again = again
+
+    def __reduce__(self):
+        return type(self), (str(self), self.again)
 
 
 def verify_code() -> None:
     """CodeChanged unless the code this process runs is the code its keys read (dread/loaded_code.verify; strict when
-    this file is the process's program, in a run and in each worker of its pool: then every tools/ module the process
-    imported is one its key holds)."""
+    this file is the process's program, in a run and in each worker of its pool: then every module of the repository
+    the process imported is one its key holds, and no code of the repository ran outside loaded_code's rule)."""
     try:
         loaded_code.verify(strict=__name__ in ("__main__", "__mp_main__"))
     except loaded_code.Changed as e:
-        raise CodeChanged(str(e)) from None
+        raise CodeChanged(str(e), e.again) from None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -1985,7 +1999,7 @@ def _pool_init(setup) -> None:
     global _pool_state
     try:
         _pool_state = setup.prepare()
-    except InputsChanged as e:
+    except (InputsChanged, loaded_code.Changed) as e:
         _pool_state = e
     except BaseException as e:   # (SystemExit too: returned to the run with each chunk, never a silent worker death)
         _pool_state = RuntimeError(f"a diff worker could not load what it diffs with: {e!r}")
@@ -2700,8 +2714,9 @@ def main() -> int:
     except runlock.Busy as e:
         print(e, flush=True)
         return runlock.EXIT_BUSY
-    except CodeChanged as e:
-        print(f"check.py: {e}; no diff made since is kept: run it again", flush=True)
+    except (CodeChanged, loaded_code.Changed) as e:
+        # (a refusal of loaded_code's rule stays until the file it names changes: running again cannot help)
+        print(f"check.py: {e}; no diff made since is kept" + (": run it again" if e.again else ""), flush=True)
         return 1
 
 

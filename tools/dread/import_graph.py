@@ -4,8 +4,8 @@ Used where a list of files must cover what a tool runs: tools/check.py's diff ca
 decides an object's diff, diff_inputs) and the tests that hold the workflows' path filters to check.py's inputs
 (tools/tests/test_decomp_paths.py). Search roots are tools/ (each tool puts it on sys.path) and every directory a
 module of the closure adds with `sys.path.insert(0, str(<its dir> / "name"))` (asmdiff.py adds tools/recon, whose
-image.py it imports as `image`). The standard library and third-party packages are not followed. Standard library
-only.
+image.py it imports as `image`); a relative import (`from . import x`) from the importing file's folder. The standard
+library and third-party packages are not followed. Standard library only.
 """
 
 from __future__ import annotations
@@ -54,13 +54,29 @@ def path_roots(path: Path, tree: ast.AST) -> set[Path]:
     return _roots_of(path, _scanned(tree)[1])
 
 
-def imports(tree: ast.AST, roots: list[Path]) -> set[Path]:
+def imports(tree: ast.AST, roots: list[Path], path: Path | None = None) -> set[Path]:
     """The tools/ modules one file imports, at any depth of `tree`: function-level imports count unless the caller
-    passes load_time(tree)."""
-    return _files_of(_scanned(tree)[0], roots)
+    passes load_time(tree). `path`, the file's: its relative imports too (`from . import x`)."""
+    return _files_of(_scanned(tree)[0], roots, path)
 
 
-def _files_of(statements: list[ast.Import | ast.ImportFrom], roots: list[Path]) -> set[Path]:
+def _relative(node: ast.ImportFrom, path: Path) -> set[Path]:
+    """The files a relative import (`from . import x`, `from ..a import b`) of the module file `path` loads: its
+    package's folder (the file's, `level - 1` folders up), that package, the module named and each name as a
+    submodule."""
+    base = path.parent
+    for _ in range(node.level - 1):
+        base = base.parent
+    found = module_files("__init__", [base])
+    parts = node.module.split(".") if node.module else []
+    for k in range(1, len(parts) + 1):
+        found |= module_files(".".join(parts[:k]), [base])
+    for alias in node.names:
+        found |= module_files(".".join([*parts, alias.name]), [base])
+    return found
+
+
+def _files_of(statements: list[ast.Import | ast.ImportFrom], roots: list[Path], path: Path | None = None) -> set[Path]:
     found = set()
     for node in statements:
         if isinstance(node, ast.Import):
@@ -68,7 +84,10 @@ def _files_of(statements: list[ast.Import | ast.ImportFrom], roots: list[Path]) 
                 parts = alias.name.split(".")
                 for k in range(1, len(parts) + 1):  # `import a.b` loads a and a.b
                     found |= module_files(".".join(parts[:k]), roots)
-        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+        elif isinstance(node, ast.ImportFrom) and node.level:
+            if path is not None:
+                found |= _relative(node, path)
+        elif isinstance(node, ast.ImportFrom) and node.module:
             parts = node.module.split(".")
             for k in range(1, len(parts) + 1):
                 found |= module_files(".".join(parts[:k]), roots)
@@ -88,12 +107,13 @@ _scans: dict[tuple[Path, str], tuple[list, list, list]] = {}   # (module, text) 
 
 
 def closure(*starts: Path, at_load: bool = False, tools: Path = TOOLS, read=None,
-            statements: list[ast.Import | ast.ImportFrom] | None = None) -> set[Path]:
-    """`starts` and every tools/ module they import, transitively, as resolved paths. `at_load`: only the imports a
-    module makes when it is loaded, not those inside its functions. `read(path) -> str`: a module's text (the key of a
-    process's code: the text it imported, dread/loaded_code.text); the file's by default. `statements`, when given,
-    gets the import statements of every module of it that it followed. A module's text is parsed and walked once per
-    process."""
+            statements: list[ast.Import | ast.ImportFrom] | None = None, search: list[Path] | None = None) -> set[Path]:
+    """`starts` and every tools/ module they import, transitively, relative imports included, as resolved paths.
+    `at_load`: only the imports a module makes when it is loaded, not those inside its functions. `read(path) -> str`: a
+    module's text (the key of a process's code: the text it imported, dread/loaded_code.text); the file's by default.
+    `statements`, when given, gets the import statements of every module of it that it followed; `search`, the roots
+    it found top-level modules in (tools/, then the folders its modules add). A module's text is parsed and walked once
+    per process."""
     roots = [tools.resolve()]
     found: dict[Path, list[ast.Import | ast.ImportFrom]] = {}   # each module's import statements followed
     known: dict[Path, set[Path]] = {}   # each module's imports, resolved with the roots there are now
@@ -112,10 +132,12 @@ def closure(*starts: Path, at_load: bool = False, tools: Path = TOOLS, read=None
                 known.clear()
         for q, imps in found.items():
             if q not in known:
-                known[q] = {p.resolve() for p in _files_of(imps, roots)}
+                known[q] = {p.resolve() for p in _files_of(imps, roots, q)}
         more = set().union(*known.values()) - found.keys()
     if statements is not None:
         statements += [s for q in sorted(found) for s in found[q]]
+    if search is not None:
+        search[:] = roots
     return set(found)
 
 
@@ -123,5 +145,5 @@ def function_imports(path: Path, tools: Path = TOOLS) -> set[Path]:
     """The tools/ modules `path` imports only inside its functions or classes (not when it is loaded)."""
     tree = ast.parse(path.read_text(encoding="utf-8"), str(path))
     roots = [tools.resolve(), *sorted(path_roots(path, tree))]
-    at_load = imports(load_time(tree), roots)
-    return {q.resolve() for q in imports(tree, roots) - at_load}
+    at_load = imports(load_time(tree), roots, path)
+    return {q.resolve() for q in imports(tree, roots, path) - at_load}

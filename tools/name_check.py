@@ -57,9 +57,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-# First: the bytes of each tools/ module as this process imports it, which collection_key holds (as check.py's key does).
+# First: the bytes of each tools/ module as this process imports it, which collection_key holds (as check.py's key does);
+# run as the program, no other code of the repository runs (dread/loaded_code's rule).
 from dread import loaded_code  # noqa: E402
-loaded_code.install()
+loaded_code.install(strict=__name__ == "__main__")
 from dread import vtable_addresses  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -231,7 +232,7 @@ def is_vtable(name: str) -> bool:
 
 
 def collect(version: str, only=None, slots: dict | None = None, regions: dict | None = None,
-            vtables: dict | None = None, diffing=None):
+            vtables: dict | None = None, diffing=None, objects: list | None = None):
     """({(scope, symbol): references}, {symbol: demangled name}, code_of) over every object check.py built;
     code_of(address) is the masked code of the original's function at that address, or None. With
     `only(demangled name) -> bool`, the references to the names it accepts are collected instead, whether
@@ -241,7 +242,10 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
     `vtables`, when given, gets in the same pass what collect(only=is_vtable) returns first, the references to the
     virtual tables (main writes it for tools/gen_vtable_addresses.py: write_vtables): the matching functions whose
     relocations name a vtable are checked a second time, with those names left unresolved. `diffing`, when given
-    (check.load_diffing: what collection_key describes), is the original and the names it reads; else it loads them."""
+    (check.load_diffing: what collection_key describes), is the original and the names it reads; else it loads them.
+    `objects`, when given, gets [source, the sha256 of its object's bytes as read, None without one] of every source,
+    in order (collection_key): each object is read once, and collected from those bytes."""
+    import hashlib
     import asmdiff
     import check
 
@@ -254,9 +258,15 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
         regions["of"] = original.region
     loaded, symbols = [], set()
     for src in check.sources():
-        obj = check.object_path(version, src)
-        if obj.is_file():
-            functions = asmdiff.read_object(obj)
+        try:
+            data = check.object_path(version, src).read_bytes()
+        except OSError:   # (no object: its source did not compile)
+            data = None
+        if objects is not None:
+            objects.append([src.relative_to(ROOT).as_posix(), hashlib.sha256(data).hexdigest() if data is not None
+                            else None])
+        if data is not None:
+            functions = asmdiff.read_object(check.object_path(version, src), data=data)
             loaded.append((src, functions))
             symbols.update(check.object_symbols(functions))
     names: dict[str, str] = {}
@@ -322,23 +332,23 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
     return uses, names, code_of
 
 
-def collection_key(version: str, diffing, rows: dict[str, dict]) -> str:
-    """What a collection over check.py's objects depends on: each source with its object's bytes, what every object's
-    diff reads whole (`diffing`, check.load_diffing: the original, the declarations, the tables, check.py's code, each
-    as loaded, which collect then reads), every name of data/functions/ (`rows`, the ones `diffing` was loaded with),
-    and the code of this file (dread/loaded_code.key: its bytes and those of every tools/ module it imports, in its
-    functions too, check.py's among them, as this process imported them; nothing of them left out). The objects' bytes
-    are read again after the collection (main): a key that changed meanwhile writes nothing.
-    tools/gen_vtable_addresses.py takes the vtable references name_check collected (write_vtables) only when it computes
-    the same key."""
+def collection_key(version: str, diffing, rows: dict[str, dict], objects: list | None = None) -> str:
+    """What a collection over check.py's objects depends on: each source with its object's bytes (`objects`, as
+    collect read them; the files' now when not given), what every object's diff reads whole (`diffing`,
+    check.load_diffing: the original, the declarations, the tables, check.py's code, each as loaded, which collect then
+    reads), every name of data/functions/ (`rows`, the ones `diffing` was loaded with), and the code of this file
+    (dread/loaded_code.key: every byte of it and of every tools/ module it imports, in its functions too, check.py's
+    among them, as this process imported them; the packages by version). tools/gen_vtable_addresses.py takes the vtable
+    references name_check collected (write_vtables) only when it computes the same key from the files."""
     import hashlib
     import json
     import check
 
-    objects = []
-    for src in check.sources():
-        obj = check.object_path(version, src)
-        objects.append([src.relative_to(ROOT).as_posix(), check.digest(obj) if obj.is_file() else None])
+    if objects is None:
+        objects = []
+        for src in check.sources():
+            obj = check.object_path(version, src)
+            objects.append([src.relative_to(ROOT).as_posix(), check.digest(obj) if obj.is_file() else None])
     parts = [objects, diffing.inputs, check.names_digest(rows), loaded_code.key(Path(__file__))]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
@@ -388,20 +398,25 @@ def main() -> int:
     slots: dict = {}
     regions: dict = {}
     vtables: dict = {}
-    import check
-    # What the collection reads, loaded and keyed first, together (check.load_diffing): collect reads what was keyed.
-    rows, _ = check.load_csv()
-    diffing = check.load_diffing(args.version, rows, False)
-    key = collection_key(args.version, diffing, rows)
-    uses, names, code_of = collect(args.version, slots=slots, regions=regions, vtables=vtables, diffing=diffing)
     try:
-        # (a module a function imported since, with other bytes than the key read; run as the program, any tools/
-        # module the key does not hold)
+        import check
+        # What the collection reads, loaded together (check.load_diffing); each object read once, keyed as read.
+        rows, _ = check.load_csv()
+        diffing = check.load_diffing(args.version, rows, False)
+        objects: list = []
+        uses, names, code_of = collect(args.version, slots=slots, regions=regions, vtables=vtables, diffing=diffing,
+                                       objects=objects)
+    except loaded_code.Changed as e:   # (run as the program: code of the repository its key cannot hold)
+        print(f"FAIL name_check: {e}")
+        return 1
+    try:
+        # (a module a function imported since, with other bytes than the key read; run as the program, code of the
+        # repository the key cannot hold)
+        key = collection_key(args.version, diffing, rows, objects)
         loaded_code.verify(strict=__name__ == "__main__")
-        same = collection_key(args.version, diffing, rows) == key
     except loaded_code.Changed:
-        same = False
-    if same:   # (nothing changed while it read: else gen_vtable_addresses collects)
+        key = None
+    if key is not None:   # (else gen_vtable_addresses collects)
         write_vtables(args.version, key, vtable_addresses.refs_from(vtables, names))
     doubled = slot_conflicts(slots)
     slot_fails = slot_failures(doubled)

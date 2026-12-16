@@ -279,7 +279,12 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
 - **`check.py`'s diff cache holds its code whole** (#1278): an object's diff is reused only under the same bytes of
   `check.py` and of every `tools/` module it imports (in functions too), with the same Python and packages, as the
   run imported them, so any edit of that code, a comment or the report included, diffs every object again once.
-  Those modules run from the bytes keyed, never from `__pycache__` (`tools/dread/loaded_code.py`).
+  Those modules run from the bytes keyed, never from `__pycache__` (`tools/dread/loaded_code.py`). Run as the program
+  (and in its pool's workers), `check.py` and `name_check.py` run no other code of the repository: a module file
+  that is not a `.py` file (a stray `tools/<name>.pyc` would shadow the package of that name), a file run by its
+  location, or a module the key's import graph does not reach stops the run with the file named, and no diff is kept;
+  running again does not help until that file is taken out or changed. The packages are keyed by version, not bytes;
+  what else stays outside the rule is listed in `loaded_code.py`'s docstring.
 - **`.claude/` comes from the main checkout:** Claude Desktop worktree sessions load settings, agents, skills
   and hooks from the main checkout, not their worktree; `merge.sh` fast-forwards it after a merge when it is
   safe (`tools/merge_main.py fast-forward`; `docs/maintaining.md`, "Merging a pull request").

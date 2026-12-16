@@ -3,6 +3,7 @@ process runs exactly those bytes (review of #1278)."""
 
 import hashlib
 import importlib
+import importlib.machinery
 import importlib.util
 import itertools
 import marshal
@@ -24,16 +25,18 @@ _names = itertools.count()
 
 
 class Fixture(unittest.TestCase):
-    """A folder standing for tools/ (loaded_code.TOOLS), on sys.path, with loaded_code's record of it empty."""
+    """A folder standing for tools/ (loaded_code.TOOLS) and for the repository (loaded_code.ROOTS), on sys.path, with
+    loaded_code's record of it empty."""
 
     def setUp(self):
         self.tools = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.tools, True)
         sys.path.insert(0, str(self.tools))
         self.addCleanup(sys.path.remove, str(self.tools))
-        for name, value in (("TOOLS", self.tools), ("_imported", {}), ("_digests", {}), ("_used", {}), ("_paths", {}),
-                            ("_keys", {}), ("_noted", 0), ("_verified", (-1, False))):
-            p = mock.patch.object(loaded_code, name, value)
+        for name, value in (("TOOLS", self.tools), ("ROOTS", (self.tools,)), ("_imported", {}), ("_digests", {}),
+                            ("_used", {}), ("_paths", {}), ("_kinds", {}), ("_refused", {}), ("_strict", False),
+                            ("_keys", {}), ("_noted", 0), ("_verified", (None, False))):
+            p = mock.patch.object(loaded_code, name, value, create=True)
             p.start()
             self.addCleanup(p.stop)
         loaded_code.install()
@@ -144,6 +147,44 @@ class Key(Fixture):
                 self.assertNotEqual(base, loaded_code.key(path), edit)
                 loaded_code._keys.clear()
 
+    def test_a_package_s_module_named_like_a_package_keeps_that_package_s_version(self):
+        # Review of #1278, round 3 (minor): every closure file's stem counted as tools/'s own, so tools/dread/capstone.py
+        # (imported as `from dread import capstone`) dropped capstone's version from the key, while `import capstone`
+        # still loaded the installed one
+        (self.tools / "pkg").mkdir()
+        (self.tools / "pkg" / "__init__.py").write_text("", encoding="utf-8")
+        (self.tools / "pkg" / "capstone.py").write_text("X = 1\n", encoding="utf-8")
+        top = self.tools / "top.py"
+        top.write_text("import capstone\nfrom pkg import capstone as ours\n", encoding="utf-8")
+        files, packages = loaded_code.code(top)
+        self.assertEqual({p.relative_to(self.tools).as_posix() for p in files},
+                         {"top.py", "pkg/__init__.py", "pkg/capstone.py"})
+        self.assertEqual([name for name, _versions in packages], ["capstone"])
+        # (a top-level module of tools/ is its own: the closure holds its bytes)
+        (self.tools / "capstone.py").write_text("Y = 1\n", encoding="utf-8")
+        files, packages = loaded_code.code(top)
+        self.assertIn("capstone.py", {p.name for p in files if p.parent == self.tools})
+        self.assertEqual(packages, [])
+
+
+class RelativeImports(unittest.TestCase):
+    def test_the_closure_follows_relative_imports(self):
+        # Review of #1278, round 3 (minor): import_graph skipped `from . import x`, so a strict verify refused every
+        # honest run whose closure had one
+        from dread import import_graph
+        d = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(shutil.rmtree, d, True)
+        (d / "pkg" / "deep").mkdir(parents=True)
+        for name, text in (("top.py", "from pkg import mod\n"), ("pkg/__init__.py", ""),
+                           ("pkg/mod.py", "from . import sib\nfrom .other import X\n\ndef late():\n"
+                                          "    from .deep import leaf\n"),
+                           ("pkg/sib.py", ""), ("pkg/other.py", "X = 1\n"), ("pkg/unused.py", ""),
+                           ("pkg/deep/__init__.py", ""), ("pkg/deep/leaf.py", "from .. import other\n")):
+            (d / name).write_text(text, encoding="utf-8")
+        found = {p.relative_to(d).as_posix() for p in import_graph.closure(d / "top.py", tools=d)}
+        self.assertEqual(found, {"top.py", "pkg/__init__.py", "pkg/mod.py", "pkg/sib.py", "pkg/other.py",
+                                 "pkg/deep/__init__.py", "pkg/deep/leaf.py"})
+
 
 CHILD = """
 import sys
@@ -152,6 +193,7 @@ sys.path.insert(0, sys.argv[1])
 sys.path.insert(0, sys.argv[2])
 from dread import loaded_code
 loaded_code.TOOLS = Path(sys.argv[2]).resolve()
+loaded_code.ROOTS = (loaded_code.TOOLS,)
 if sys.argv[3] == "install first":
     loaded_code.install()
     import probe
@@ -210,6 +252,7 @@ class Bytecode(unittest.TestCase):
             sys.path.insert(0, {str(TOOLS)!r})
             from dread import loaded_code
             loaded_code.TOOLS = here.parent.resolve()
+            loaded_code.ROOTS = (loaded_code.TOOLS,)
             try:
                 loaded_code.install()
                 print("ran", Y if "Y" in globals() else None)
@@ -219,6 +262,117 @@ class Bytecode(unittest.TestCase):
             """), encoding="utf-8")
         out = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=120)
         self.assertEqual((out.returncode, out.stdout.strip()), (0, "refused"), out.stderr)
+
+
+RULE_CHILD = """
+import importlib
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+repo = Path(sys.argv[2]).resolve()
+sys.path.insert(0, str(repo / "tools"))   # (first, as a tool puts it)
+from dread import loaded_code
+loaded_code.TOOLS = repo / "tools"
+loaded_code.ROOTS = (repo,)
+loaded_code.install()   # (this script is the program: the rule's refusals raise)
+route, name = sys.argv[3], sys.argv[4]
+if name in sys.modules:
+    print("preloaded")
+    sys.exit(0)
+try:
+    if route == "import":
+        module = importlib.import_module(name)
+    elif route == "file location":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(name, repo / "tools" / f"{name}.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    elif route == "path entry":
+        sys.path.insert(0, str(repo / "data" / "pyext"))
+        module = importlib.import_module(name)
+    elif route == "key":
+        module = importlib.import_module(name)
+        import dataclasses, collections   # (code the standard library makes and runs: not the repository's)
+        dataclasses.make_dataclass("Made", ["a"])
+        collections.namedtuple("Pair", "a b")
+        loaded_code.key(repo / "tools" / f"{name}.py")
+    loaded_code.verify(strict=True)
+    print("ran", Path(module.__file__).resolve().relative_to(repo).as_posix(), getattr(module, "WHO", ""))
+except loaded_code.Changed as e:
+    print("refused", getattr(e, "again", None), e)
+"""
+
+
+class Rule(unittest.TestCase):
+    """Run as the program, no code from a file of the repository runs unless the process recorded its bytes and
+    compiled the code from them, and no result is kept unless the key read every file recorded (review of #1278,
+    round 3: a sourceless tools/capstone.pyc, a file loaded by its location, a module under another folder of the
+    repository each ran code no key held, the key unchanged). In a child process, with a folder standing for the
+    repository and its tools/."""
+
+    def setUp(self):
+        self.repo = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(shutil.rmtree, self.repo, True)
+        (self.repo / "tools").mkdir()
+
+    def write(self, rel: str, text: str) -> Path:
+        path = self.repo / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(textwrap.dedent(text), encoding="utf-8")
+        return path
+
+    def run_child(self, route: str, name: str) -> str:
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        out = subprocess.run([sys.executable, "-c", RULE_CHILD, str(TOOLS), str(self.repo), route, name],
+                             capture_output=True, text=True, env=env, timeout=120)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        found = out.stdout.strip()
+        if found == "preloaded":
+            self.skipTest(f"{name} is imported at the interpreter's start")
+        return found
+
+    def assertRefused(self, found: str, rel: str):
+        self.assertTrue(found.startswith("refused False "), found)   # (running again does not help)
+        self.assertIn(rel, found)
+
+    def test_a_sourceless_module_in_tools_that_shadows_a_package_is_refused(self):
+        # (round 3, blocking 1: tools/capstone.pyc, compiled from a wrapper, was imported in place of capstone)
+        import py_compile
+        source = self.write("pyc_source/wrapper.py", "WHO = 'shadow'\n")
+        py_compile.compile(str(source), cfile=str(self.repo / "tools" / "capstone.pyc"), doraise=True)
+        self.assertRefused(self.run_child("import", "capstone"), "tools/capstone.pyc")
+
+    def test_an_extension_module_in_tools_is_refused(self):
+        # (the same route with an extension module: a copy of one of the standard library's, under its own name)
+        for name in ("_queue", "_bz2", "_lzma", "select", "_ctypes", "_decimal"):
+            spec = importlib.util.find_spec(name)
+            if spec is not None and isinstance(spec.loader, importlib.machinery.ExtensionFileLoader):
+                break
+        else:
+            self.skipTest("no extension module of the standard library to copy")
+        target = self.repo / "tools" / Path(spec.origin).name
+        shutil.copyfile(spec.origin, target)
+        self.assertRefused(self.run_child("import", name), f"tools/{target.name}")
+
+    def test_a_tools_file_run_from_its_location_is_refused(self):
+        # (round 3, blocking 2, route A: importlib.util.spec_from_file_location and exec_module)
+        self.write("tools/helper.py", "WHO = 'by location'\n")
+        self.assertRefused(self.run_child("file location", "helper"), "tools/helper.py")
+
+    def test_a_module_under_another_folder_of_the_repository_is_refused(self):
+        # (round 3, blocking 2, route B: a folder put on sys.path in a form the key's import graph does not follow)
+        self.write("data/pyext/helper_ext.py", "WHO = 'outside tools'\n")
+        self.assertRefused(self.run_child("path entry", "helper_ext"), "data/pyext/helper_ext.py")
+
+    def test_an_honest_program_runs(self):
+        # (its modules imported by statements the key follows, relative imports among them; the standard library
+        # making and running code of its own)
+        self.write("tools/top.py", "from pkg import mod\nWHO = mod.WHO\n")
+        self.write("tools/pkg/__init__.py", "")
+        self.write("tools/pkg/mod.py", "from . import sib\nfrom .other import X\nWHO = sib.WHO + X\n")
+        self.write("tools/pkg/sib.py", "WHO = 'honest'\n")
+        self.write("tools/pkg/other.py", "X = ''\n")
+        self.assertEqual(self.run_child("key", "top"), "ran tools/top.py honest")
 
 
 if __name__ == "__main__":
