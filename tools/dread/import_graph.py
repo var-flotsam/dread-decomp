@@ -67,10 +67,12 @@ def load_time(tree: ast.Module) -> ast.Module:
 
 
 def closure(*starts: Path, at_load: bool = False, tools: Path = TOOLS, skip=(),
-            trees: dict[Path, ast.AST] | None = None) -> set[Path]:
+            trees: dict[Path, ast.AST] | None = None, read=None) -> set[Path]:
     """`starts` and every tools/ module they import, transitively, as resolved paths. `at_load`: only the imports a
     module makes when it is loaded, not those inside its functions. `skip`: modules neither taken nor followed
-    (tools/check.py's own, whose code its key digests apart). `trees`, when given, gets each module's syntax tree."""
+    (tools/check.py's own, whose code its key digests apart). `trees`, when given, gets each module's syntax tree.
+    `read(path) -> str`: a module's text (tools/check.py's key: the text the process imported, dread/loaded_code.text);
+    the file's by default."""
     skip = {s.resolve() for s in skip}
     roots = [tools.resolve()]
     found: dict[Path, ast.AST] = {}
@@ -78,7 +80,7 @@ def closure(*starts: Path, at_load: bool = False, tools: Path = TOOLS, skip=(),
     more = {s.resolve() for s in starts} - skip
     while more:  # until nothing changes: a root added late may resolve an import an earlier module made
         for q in more:
-            found[q] = ast.parse(q.read_text(encoding="utf-8"), str(q))
+            found[q] = ast.parse(read(q) if read is not None else q.read_text(encoding="utf-8"), str(q))
             added = sorted(path_roots(q, found[q]) - set(roots))
             if added:
                 roots += added

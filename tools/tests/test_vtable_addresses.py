@@ -10,7 +10,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tools.tests import _path  # noqa: F401
+from tools.tests import _code, _path  # noqa: F401
+from dread import loaded_code
 from dread import vtable_addresses as va
 import name_check
 
@@ -322,12 +323,12 @@ class SharedCollection(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "name_check_vtables.json"
             with mock.patch.object(name_check, "vtables_path", lambda version: path), \
-                    mock.patch.object(name_check, "collection_key", lambda version: "key 1"):
+                    mock.patch.object(name_check, "collection_key", lambda version, left=None: "key 1"):
                 self.assertIsNone(name_check.read_vtables("2.1.0"))          # none written
                 name_check.write_vtables("2.1.0", "key 1", refs)
                 self.assertEqual(name_check.read_vtables("2.1.0"), refs)
             with mock.patch.object(name_check, "vtables_path", lambda version: path), \
-                    mock.patch.object(name_check, "collection_key", lambda version: "key 2"):
+                    mock.patch.object(name_check, "collection_key", lambda version, left=None: "key 2"):
                 self.assertIsNone(name_check.read_vtables("2.1.0"))          # other objects or inputs
                 path.write_text("{", encoding="utf-8")
                 self.assertIsNone(name_check.read_vtables("2.1.0"))
@@ -361,24 +362,17 @@ class SharedCollection(unittest.TestCase):
             changes.append(key())
         self.assertEqual(len({before, *changes}), 1 + len(changes))
 
-    def key(self, edit: tuple[str, str] | None = None, of: str = "check.py") -> str:
-        """collection_key with the diff's inputs fixed and the text of tools/`of`, wherever it is read, edited."""
-        real_read = Path.read_text
+    def key(self, edit: tuple[str, str] | None = None, of: str = "check.py", left: dict | None = None) -> str:
+        """collection_key with the diff's inputs fixed and the code of tools/`of`, as this process imported it (where
+        the key reads it: dread/loaded_code), edited."""
         edited = (name_check.ROOT / "tools" / of).resolve()
-
-        def read_text(path, *args, **kwargs):
-            text = real_read(path, *args, **kwargs)
-            if edit is not None and Path(path).resolve() == edited:
-                self.assertIn(edit[0], text)
-                text = text.replace(*edit)
-            return text
         with mock.patch.object(check, "sources", lambda: []), \
                 mock.patch.object(check, "load_csv", lambda: ({}, None)), \
                 mock.patch.object(check, "diff_inputs", lambda version, rows, no_reloc: "inputs"), \
                 mock.patch.object(check, "names_digest", lambda rows: "names"), \
                 mock.patch.object(check, "_diff_source", None), \
-                mock.patch.object(Path, "read_text", read_text):
-            return name_check.collection_key("2.1.0")
+                _code.edited({edited: edit} if edit is not None else {}):
+            return name_check.collection_key("2.1.0", left) if left is not None else name_check.collection_key("2.1.0")
 
     def test_the_key_follows_the_code_of_check_py_collect_runs(self):
         # (review of #1278: the key had covered check.py through diff_inputs only, which left out what collect runs
@@ -410,10 +404,53 @@ class SharedCollection(unittest.TestCase):
             self.assertEqual(base, self.key((old, new), "name_check.py"), new)        # the report, after writing
 
     def test_the_report_name_check_leaves_out_runs_after_the_collection(self):
-        _sha, _files, problems, taken = name_check.own_key()
+        _sha, files, problems, taken, mine = name_check.own_key()
         self.assertEqual(problems, [])
         self.assertFalse(check._reach(taken, check._binds(check._parse(
             Path(check.__file__).read_text(encoding="utf-8")).body)) & (check.POST_DIFF | {"run"}))
+        here = Path(name_check.__file__).resolve()
+        self.assertEqual(mine, {here: (name_check.REPORT, frozenset({"main"}))})
+        # what main watches while it collects: the report, check.py's verdicts, and no module this key holds whole (a
+        # module check.py's key only imports, equiv_test, is one here: changed_since reaches it)
+        left: dict = {}
+        self.key(left=left)
+        self.assertEqual(left[here], (name_check.REPORT, frozenset({"main"})))
+        self.assertEqual(left[Path(check.__file__).resolve()][0], check.POST_DIFF)
+        self.assertFalse(set(left) & set(files))
+        self.assertIn((name_check.ROOT / "tools" / "equiv_test.py").resolve(), files)
+
+    def test_the_key_follows_what_another_module_held_reaches_by_no_name(self):
+        # Review of #1278 (finding 2), applied here: a module this key holds that reaches code through a namespace or
+        # by a string makes it leave nothing out of name_check, unless the statement is the one reviewed (REVIEWED)
+        report = ("    doubled = slot_conflicts(slots)", "    doubled = slot_conflicts(dict(slots))")
+        base = self.key()
+        self.assertEqual(base, self.key(report, "name_check.py"))
+        for of, old, new in (
+                ("equiv_audit.py", "def installed_packages() -> str:\n",               # a reviewed statement edited
+                 "def installed_packages() -> str:\n    import importlib\n    importlib.import_module('name_check')\n"),
+                ("equiv_audit.py", "def file_sha256(path: Path) -> str:\n",              # a use elsewhere
+                 "def file_sha256(path: Path) -> str:\n    import sys as system\n    system.modules.get('x')\n"),
+                ("dread/vtable_addresses.py", "\nimport ",                               # a frame's globals
+                 "\nimport inspect\nX = inspect.currentframe().f_back\nimport ")):
+            with _code.edited({(name_check.ROOT / "tools" / of).resolve(): (old, new)}):
+                problems = name_check.own_key()[2]
+            self.assertTrue(any(p.startswith(f"{of}: ") and p.endswith("so nothing is left out of name_check")
+                                for p in problems), (of, problems))
+        # (and the report's edit, with one of them, changes the key)
+        edit = ("def file_sha256(path: Path) -> str:\n",
+                "def file_sha256(path: Path) -> str:\n    import builtins\n    builtins.globals()\n")
+        audit, here = (name_check.ROOT / "tools" / "equiv_audit.py").resolve(), Path(name_check.__file__).resolve()
+
+        def key_with(*edits) -> str:
+            with mock.patch.object(check, "sources", lambda: []), \
+                    mock.patch.object(check, "load_csv", lambda: ({}, None)), \
+                    mock.patch.object(check, "diff_inputs", lambda version, rows, no_reloc: "inputs"), \
+                    mock.patch.object(check, "names_digest", lambda rows: "names"), \
+                    mock.patch.object(check, "_diff_source", None), _code.edited(dict(edits)):
+                return name_check.collection_key("2.1.0")
+        self.assertNotEqual(key_with((audit, edit)), key_with((audit, edit), (here, report)))
+        # a reviewed statement as reviewed leaves the report out
+        self.assertEqual(name_check.own_key()[2], [])
 
     def test_gen_takes_the_collection_or_collects(self):
         import gen_vtable_addresses as gen

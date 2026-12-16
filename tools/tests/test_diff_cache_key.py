@@ -17,8 +17,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tools.tests import _path  # noqa: F401
-from dread import import_graph
+from tools.tests import _code, _path  # noqa: F401
+from dread import import_graph, loaded_code
 
 try:
     import check
@@ -93,23 +93,17 @@ class DiffCode(unittest.TestCase):
                              "closure (dread/import_graph.closure) missed them")
 
     def key(self, changed: str | None = None, root: Path = TOOLS, labels: str = "labels", rows=None,
-            no_reloc: bool = False, edit: tuple[str, str] | None = None) -> str:
-        """diff_inputs with the file `changed` (relative to `root`) read as other bytes, the labels' digest
-        `labels`, data/functions/ `rows`, and check.py's text, wherever it is read, with `edit` (old, new) made."""
-        real_digest, real_read = check.digest, Path.read_text
+            no_reloc: bool = False, edit: tuple[str, str] | None = None, edits: dict | None = None) -> str:
+        """diff_inputs with the file `changed` (relative to `root`) read as other bytes (a data file's digest, a
+        module's bytes as imported: the same code), the labels' digest `labels`, data/functions/ `rows`, and check.py's
+        code, as the process imported it, with `edit` (old, new) made (`edits`: path -> edit, of other modules)."""
+        real_digest = check.digest
         this = Path(check.__file__).resolve()
 
         def digest(path):
             if changed is not None and Path(path).resolve() == (root / changed).resolve():
                 return "changed"
             return real_digest(path)
-
-        def read_text(path, *args, **kwargs):
-            text = real_read(path, *args, **kwargs)
-            if edit is not None and Path(path).resolve() == this:
-                self.assertIn(edit[0], text)
-                text = text.replace(edit[0], edit[1])
-            return text
         found = mock.Mock()
         found.digest.return_value = labels
         recorded = {"_ZN4test1AC2Ev": (0x7100000100, "test::A::A")}
@@ -118,7 +112,8 @@ class DiffCode(unittest.TestCase):
                 mock.patch.object(check, "labels", return_value=found), \
                 mock.patch.object(check.special_copies, "rows", return_value=recorded), \
                 mock.patch.object(check, "_diff_source", None), \
-                mock.patch.object(Path, "read_text", read_text), \
+                _code.edited({**({this: edit} if edit else {}), **(edits or {})},
+                             [root / changed] if changed is not None else []), \
                 mock.patch.object(check, "digest", side_effect=digest):
             return check.diff_inputs("2.1.0", rows or {}, no_reloc)
 
@@ -160,9 +155,9 @@ class DiffCode(unittest.TestCase):
         # Review of #1278: run() before diff_all, compile_all, sources and main run between loading what a diff reads
         # and the diff, and can change it (Diffing is frozen, not its members; the diff modules' tables are open).
         base = self.key()
-        load = "    diffing = load_diffing(args.version, rows, args.no_reloc)\n"
+        load = "        diffing = load_diffing(args.version, rows, args.no_reloc)\n"
         for old, new in (
-                (load, load + "    diffing.by_name.clear()\n"),                                         # run()
+                (load, load + "        diffing.by_name.clear()\n"),                                     # run()
                 ("    with ThreadPoolExecutor(jobs) as pool:\n        built",                           # compile_all
                  "    asmdiff.MASKS.clear()\n    with ThreadPoolExecutor(jobs) as pool:\n        built"),
                 ('    return sorted((ROOT / "src").rglob("*.cpp"))',                                    # sources
@@ -190,13 +185,7 @@ class DiffCode(unittest.TestCase):
         self.assertIn("vtables.py", {p.name for p in self.edited_code(edit)})
 
     def edited_code(self, edit: tuple[str, str]) -> list[Path]:
-        real_read = Path.read_text
-        this = Path(check.__file__).resolve()
-
-        def read_text(path, *args, **kwargs):
-            text = real_read(path, *args, **kwargs)
-            return text.replace(*edit) if Path(path).resolve() == this else text
-        with mock.patch.object(check, "_diff_source", None), mock.patch.object(Path, "read_text", read_text):
+        with mock.patch.object(check, "_diff_source", None), _code.edited({check.__file__: edit}):
             return check.diff_code()
 
     def test_an_edit_of_what_hands_a_diff_its_inputs_changes_the_key(self):
@@ -211,8 +200,8 @@ class DiffCode(unittest.TestCase):
                 ("_pool_state = setup.prepare()", "_pool_state = dataclasses.replace(setup.prepare(), no_reloc=True)"),
                 ("diffing = load_diffing(self.version, rows, self.no_reloc)",          # DiffSetup.prepare
                  "diffing = load_diffing(self.version, rows, True)"),
-                ("return Diffing(original, csv_by_name(rows), no_reloc, diff_inputs(version, rows, no_reloc))",
-                 "return Diffing(original, csv_by_name(rows), True, diff_inputs(version, rows, no_reloc))"),
+                ("diffing = Diffing(original, csv_by_name(rows), no_reloc, diff_inputs(version, rows, no_reloc))",
+                 "diffing = Diffing(original, csv_by_name(rows), True, diff_inputs(version, rows, no_reloc))"),
                 ('for name in [r["name"], *asmdiff.name_aliases(r["name"])]:',     # csv_by_name, what it looks in
                  'for name in [r["name"]]:'),
                 ("POOL_MIN = 256", "POOL_MIN = 512")):                                    # the scheduling too
@@ -227,6 +216,37 @@ class DiffCode(unittest.TestCase):
     def test_a_tool_the_diff_does_not_run_leaves_the_key(self):
         self.assertEqual(self.key(), self.key("equiv_test.py"))
         self.assertEqual(self.key(), self.key("check.py"))   # the whole of check.py is not (diff_source is)
+        # (a function of a module imported and never called: what importing it runs is in the key, not its bodies)
+        self.assertEqual(self.key(), self.key(edits={TOOLS / "equiv_test.py": (
+            "    with path.open(newline=\"\", encoding=\"utf-8\") as fh:\n        return {int(r[\"address\"], 16)",
+            "    with path.open(newline=\"\", encoding=\"utf-8\") as fh:\n        return {int(r[\"address\"], 0)")}))
+
+    def test_the_key_is_of_the_code_this_process_imported(self):
+        # Review of #1278: the key was read from the files after the lock's wait, while the process runs the code it
+        # imported before it; a merge or a fast-forward of tools/ during the wait gave the new code's key to diffs the
+        # old code made. Here the files change after the import (check.py's scheduling, asmdiff's code): the key is the
+        # one of the code imported, which is what runs.
+        base = self.key()
+        on_disk = {Path(check.__file__).resolve(): ("POOL_MIN = 256", "POOL_MIN = 512"),
+                   (TOOLS / "asmdiff.py").resolve(): ("\nimport ", "\nimport os as _changed_on_disk\nimport ")}
+        real_text, real_bytes = Path.read_text, Path.read_bytes
+
+        def now(path: Path, text: str) -> str:
+            old, new = on_disk.get(path.resolve(), ("", ""))
+            return text.replace(old, new, 1) if old else text
+
+        def read_text(path, *args, **kwargs):
+            return now(path, real_text(path, *args, **kwargs))
+
+        def read_bytes(path):
+            data = real_bytes(path)
+            return now(path, data.decode("utf-8")).encode("utf-8") if path.resolve() in on_disk else data
+        with mock.patch.object(Path, "read_text", read_text), mock.patch.object(Path, "read_bytes", read_bytes):
+            for path, (old, new) in on_disk.items():
+                self.assertIn(new, path.read_text(encoding="utf-8"))   # (the files did change)
+            self.assertEqual(base, self.key())
+        # and the code imported, edited where the key reads it, changes it (the control)
+        self.assertNotEqual(base, self.key(edit=("POOL_MIN = 256", "POOL_MIN = 512")))
 
     def test_each_input_every_diff_reads_whole_changes_the_key(self):
         base = self.key()
@@ -331,8 +351,8 @@ class KeyedCode(unittest.TestCase):
 
     def key(self, text: str, cut=CUT, split=SPLIT, writers=frozenset()) -> tuple[str, list[str]]:
         d = write_tree(self, {"mod.py": text})
-        sha, _files, problems, _away = check.source_key(text, d / "mod.py", d, (), cut, split, (), writers)
-        return sha, problems
+        k = check.source_key(text, d / "mod.py", d, (), cut, split, (), writers)
+        return k[0], k[2]   # (sha, problems: CodeKey, or the tuple it replaced)
 
     def test_every_statement_but_the_cut_bodies_and_the_rest_of_the_split_is_held(self):
         tree = check._parse(self.MODULE)
@@ -382,18 +402,96 @@ class KeyedCode(unittest.TestCase):
 
     def test_code_held_that_reaches_code_by_a_string_leaves_nothing_out(self):
         for stmt in ('globals()["report"](1)', "sys.modules[__name__].report(1)", 'eval("report(1)")',
-                     'importlib.import_module("mod").report(1)'):
+                     'importlib.import_module("mod").report(1)',
+                     # review of #1278: each of these reached `report` from code in the key with no name followed
+                     'from sys import modules\n    modules["mod"].report(1)',
+                     'import sys as system\n    system.modules["mod"].report(1)',
+                     'import builtins\n    builtins.globals()["report"](1)',
+                     'import inspect\n    inspect.currentframe().f_globals["report"](1)',
+                     'sys._getframe().f_globals["report"](1)', '(lambda: 0).__globals__["report"](1)',
+                     'import gc\n    [f for f in gc.get_objects() if getattr(f, "__name__", "") == "report"][0](1)',
+                     '[c for c in object.__subclasses__() if c.__name__ == "Report"]'):
             text = self.MODULE.replace("def diff(x):\n", "def diff(x):\n    " + stmt + "\n")
             sha, problems = self.key(text)
-            self.assertEqual(len(problems), 1, stmt)
+            self.assertEqual(len(problems), 1, (stmt, problems))
             self.assertTrue(problems[0].endswith("so nothing is left out"), problems)
             self.assertNotEqual(sha, self.key(text.replace("print(os.getcwd(), x", "print(x"))[0], stmt)
+
+    def test_code_left_out_that_reaches_code_by_a_string_leaves_nothing_out(self):
+        # (it could reach what makes, keeps or moves what is keyed by no name either)
+        text = self.MODULE.replace("print(os.getcwd(), x, shown, mark)", 'globals()["diff"](x)')
+        sha, problems = self.key(text)
+        self.assertEqual(problems, ["code the key leaves out uses globals, so nothing is left out"])
+        self.assertNotEqual(sha, self.key(text.replace('globals()["diff"](x)', 'globals()["diff"](-x)'))[0])
 
     def test_code_held_that_imports_its_own_module_leaves_nothing_out(self):
         text = self.MODULE.replace("def diff(x):\n", "def diff(x):\n    import mod\n    mod.LIMIT\n")
         sha, problems = self.key(text)
         self.assertEqual(problems, ["code in the key imports mod, so nothing is left out"])
         self.assertNotEqual(sha, self.key(text.replace("print(os.getcwd(), x", "print(x"))[0])
+        # review of #1278: a script's module is this one when it runs as one; and its name in a package, or relative
+        for stmt in ("import __main__\n    __main__.report(1)", "from __main__ import report\n    report(1)",
+                     "import __mp_main__\n    __mp_main__.report(1)", "import tools.mod\n    tools.mod.report(1)",
+                     "from tools import mod\n    mod.report(1)", "from . import mod\n    mod.report(1)"):
+            text = self.MODULE.replace("def diff(x):\n", "def diff(x):\n    " + stmt + "\n")
+            sha, problems = self.key(text)
+            self.assertIn("code in the key imports mod, so nothing is left out", problems, stmt)
+            self.assertNotEqual(sha, self.key(text.replace("print(os.getcwd(), x", "print(x"))[0], stmt)
+
+    REGISTRY = ("LIMIT = 3\n", "LIMIT = 3\nHOOKS = []\n\ndef hook(f):\n    HOOKS.append(f)\n    return f\n")
+
+    def test_a_decorator_that_may_keep_a_cut_function_holds_it(self):
+        # Review of #1278: `@hook` put `report` in a list that `diff` calls; the key held the decorator, not the body,
+        # and no name led from `diff` to `report`.
+        text = self.MODULE.replace(*self.REGISTRY).replace("def report(", "@hook\ndef report(") \
+            .replace("return helper(x)  # a comment", "return [h(x) for h in HOOKS]")
+        sha, problems = self.key(text)
+        self.assertEqual(problems, ["report: in POST_DIFF, but defining it may keep or call it (its decorator hook), "
+                                    "so it is held"])
+        self.assertNotEqual(sha, self.key(text.replace("print(os.getcwd(), x", "print(x"))[0])
+        # what a decorator may do with what it decorates is not followed, so any but the safe ones holds it: one that
+        # calls it at once, one from a module of the tree, one called with arguments, one bound twice
+        for old, new in (("def report(", "@print\ndef report("), ("def report(", "@os.fspath\ndef report("),
+                         ("import json\n", "import json\nimport functools\nfunctools = json\n"),
+                         ("def report(", "@hook(1)\ndef report(")):
+            edited = self.MODULE.replace(*self.REGISTRY).replace(old, new)
+            if "functools = json" in edited:
+                edited = edited.replace("def report(", "@functools.lru_cache\ndef report(")
+            self.assertTrue(self.key(edited)[1], new)
+            self.assertNotEqual(self.key(edited)[0], self.key(edited.replace("print(os.getcwd(), x", "print(x"))[0])
+
+    def test_a_safe_decorator_leaves_a_cut_function_out(self):
+        # (the standard library's that neither call nor keep what they decorate: the verdicts' dataclasses)
+        for old, new in (("import json\n", "import json\nimport functools\n"), ("def report(", "@functools.lru_cache\n"
+                                                                                               "def report(")), \
+                ((("import json\n", "import json\nimport dataclasses\n"),
+                  ("def report(x, shown=SHOWN, mark=None):\n    print(os.getcwd(), x, shown, mark)",
+                   "@dataclasses.dataclass(frozen=True)\nclass report:\n    x: int = 0\n\n    @property\n"
+                   "    def shown(self):\n        print(os.getcwd(), self.x)"))):
+            edited = self.MODULE.replace(*old).replace(*new)
+            sha, problems = self.key(edited)
+            self.assertEqual(problems, [], new)
+            self.assertEqual(sha, self.key(edited.replace("print(os.getcwd(), ", "print("))[0], new)
+
+    def test_a_class_whose_definition_may_keep_it_is_held(self):
+        # (a base's __init_subclass__ or a metaclass runs when the class is defined, and may keep it; so may a decorator
+        # of one of its methods)
+        base = "class Base:\n    def __init_subclass__(cls):\n        HOOKS.append(cls)\n\n"
+        for cls in ("class report(Base):\n", "class report(metaclass=type):\n",
+                    "class report:\n    @hook\n",
+                    "class report:\n    @staticmethod\n    def run_it():\n        return 1\n    RAN = run_it()\n\n",
+                    "class report:\n    def run_it():\n        return 1\n\n    def other(self, x=run_it()):\n"
+                    "        return x\n\n"):
+            text = self.MODULE.replace(*self.REGISTRY).replace("LIMIT = 3\n", "LIMIT = 3\n" + base).replace(
+                "def report(x, shown=SHOWN, mark=None):\n    print(os.getcwd(), x, shown, mark)",
+                cls + "    def show(self, x):\n        print(os.getcwd(), x)")
+            sha, problems = self.key(text)
+            self.assertEqual(len(problems), 1, (cls, problems))
+            self.assertIn("so it is held", problems[0])
+            self.assertNotEqual(sha, self.key(text.replace("print(os.getcwd(), x", "print(x"))[0], cls)
+        text = self.MODULE.replace("def report(x, shown=SHOWN, mark=None):\n    print(os.getcwd(), x, shown, mark)",
+                                   "class report(Exception):\n    def show(self, x):\n        print(os.getcwd(), x)")
+        self.assertEqual(self.key(text)[1], [])   # (a builtin exception's subclass: its definition runs nothing of it)
 
     def test_a_split_or_a_cut_that_is_not_there_is_not_made(self):
         self.assertEqual(self.key(self.MODULE.replace("y = diff(x)", "y = x"))[1],
@@ -453,8 +551,8 @@ class KeyedCode(unittest.TestCase):
     def modules_key(self, files: dict[str, str]) -> tuple[str, set[str], list[str]]:
         d = write_tree(self, files)
         text = (d / "mod.py").read_text(encoding="utf-8")
-        sha, found, problems, _away = check.source_key(text, d / "mod.py", d, (), self.CUT, ("run", "diff"))
-        return sha, {p.relative_to(d).as_posix() for p in found}, problems
+        k = check.source_key(text, d / "mod.py", d, (), self.CUT, ("run", "diff"))
+        return k[0], {p.relative_to(d).as_posix() for p in k[1]}, k[2]
 
     def test_the_modules_code_in_the_key_calls_are_held_whole(self):
         sha, found, problems = self.modules_key(self.files())
@@ -485,6 +583,68 @@ class KeyedCode(unittest.TestCase):
         self.assertEqual(problems, ["report: left out of the key, but another module the key holds takes it from mod"])
         edited = files["mod.py"].replace("return loaded.k(x)", "return loaded.k(-x)")
         self.assertNotEqual(sha, self.modules_key({**files, "mod.py": edited})[0])
+        # review of #1278: a script's module is the one keyed when it runs as one (check.py, name_check.py)
+        for used in ("import __main__\ndef f(x):\n    return __main__.report(x)\n",
+                     "def f(x):\n    from __main__ import report\n    return report(x)\n",
+                     "import __mp_main__ as m\ndef f(x):\n    return m.report(x)\n"):
+            files = {**self.files(), "used.py": used}
+            sha, _found, problems = self.modules_key(files)
+            self.assertEqual(problems, ["report: left out of the key, but another module the key holds takes it from "
+                                        "mod"], used)
+            self.assertNotEqual(sha, self.modules_key({**files, "mod.py": edited})[0], used)
+
+    def test_a_module_held_that_reaches_code_by_no_name_leaves_nothing_out(self):
+        # Review of #1278: what a module the key holds reaches through a namespace or by a string (sys.modules under
+        # any name, a frame, the garbage collector, builtins, importlib, inspect) is not followed, so it counts
+        for used in ('import sys as system\ndef f(x):\n    return system.modules["mod"].report(x)\n',
+                     'from sys import modules\ndef f(x):\n    return modules["mod"].report(x)\n',
+                     'import sys\ndef f(x):\n    return sys._getframe(1).f_globals["report"](x)\n',
+                     'import inspect\ndef f(x):\n    return inspect.stack()[1].frame.f_globals["report"](x)\n',
+                     'import builtins\ndef f(x):\n    return builtins.__import__("mod").report(x)\n',
+                     'import importlib\ndef f(x):\n    return importlib.import_module("mod").report(x)\n',
+                     'import gc\ndef f(x):\n    return [o for o in gc.get_objects() if o is x]\n',
+                     'def f(x):\n    return eval("__import__(\'mod\').report")(x)\n'):
+            files = {**self.files(), "used.py": used}
+            sha, _found, problems = self.modules_key(files)
+            self.assertTrue(problems, used)
+            self.assertTrue(all(p.startswith("used.py: ") and p.endswith("so nothing is left out of mod")
+                                for p in problems), problems)
+            edited = files["mod.py"].replace("return loaded.k(x)", "return loaded.k(-x)")
+            self.assertNotEqual(sha, self.modules_key({**files, "mod.py": edited})[0], used)
+        # (its own namespace is not the module keyed's: globals(), vars(), locals() there reach none of it)
+        files = {**self.files(), "used.py": 'def f(x):\n    return globals()["f"] and vars() and locals()\n'}
+        self.assertEqual(self.modules_key(files)[2], [])
+
+    def test_a_reviewed_statement_counts_once_it_is_edited(self):
+        used = 'import sys\ndef f(x):\n    return sys.modules["json"].dumps(x)\n'
+        stmt = check._parse(used).body[1]
+        reviewed = {"used.py": {"f": check._pin(stmt)}}
+
+        def key(text: str) -> list[str]:
+            d = write_tree(self, {**self.files(), "used.py": text})
+            return check.source_key((d / "mod.py").read_text(encoding="utf-8"), d / "mod.py", d, (), self.CUT,
+                                    ("run", "diff"), reviewed=reviewed)[2]
+        self.assertEqual(key(used), [])
+        self.assertEqual(key(used.replace("def f(x):", 'def f(x):\n    """Its docstring."""')), [])   # (not code)
+        problems = key(used.replace('"json"', '"mod"'))
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("used.py: f uses sys.modules (not reviewed; its pin: ", problems[0])
+
+    def test_a_decorator_of_a_module_imported_and_never_called_holds_what_it_decorates(self):
+        # Review of #1278: a decorator that calls what it decorates when the module is loaded runs its body then; the
+        # key held the decorator and left the body out
+        loaded = self.files()["loaded.py"]
+        registry = "def hook(f):\n    f(0)\n    return f\n\n"
+        files = {**self.files(), "loaded.py": loaded.replace("def k(x):", registry + "@hook\ndef k(x):")}
+        base = self.modules_key(files)[0]
+        edited = files["loaded.py"].replace("    return x\n", "    return -x\n", 1)
+        self.assertNotEqual(base, self.modules_key({**files, "loaded.py": edited})[0])
+        # (a safe decorator, as in the module keyed, leaves its body out)
+        files = {**self.files(), "loaded.py": "import functools\n" + loaded.replace("def k(x):",
+                                                                                   "@functools.cache\ndef k(x):")}
+        base = self.modules_key(files)[0]
+        edited = files["loaded.py"].replace("    return x\n", "    return -x\n", 1)
+        self.assertEqual(base, self.modules_key({**files, "loaded.py": edited})[0])
 
 
 @unittest.skipUnless(check, "pyelftools missing")
@@ -498,11 +658,34 @@ class CheckPyKey(unittest.TestCase):
 
     def test_the_list_holds(self):
         text = self.path.read_text(encoding="utf-8")
-        sha, files, problems, away = check.source_key(text, self.path, self.path.parent,
-                                                      [Path(m.__file__) for m in check.DIFF_MODULES])
-        self.assertEqual(problems, [])
-        self.assertEqual(away, {})
-        self.assertEqual((sha, files), check.diff_source())
+        k = check.source_key(text, self.path, self.path.parent, [Path(m.__file__) for m in check.DIFF_MODULES])
+        self.assertEqual(k.problems, [])
+        self.assertEqual(k.away, {})
+        self.assertEqual((k.sha, k.files), check.diff_source())
+        # what is left out: the verdicts and the report, and the bodies of modules imported and never called
+        cut, head = k.left[self.path]
+        self.assertEqual(cut, set(check.POST_DIFF))
+        self.assertEqual(head, {"run"})
+
+    def test_what_the_key_leaves_out_does_not_run_before_the_diffs_are_kept(self):
+        # (the watch behind the static rules, loaded_code.guard: a definition the key leaves out that runs while
+        # check.run diffs stops the run before a diff is kept)
+        left = check.left_out()
+        watched = loaded_code.left_codes(left)
+        self.assertGreater(len(watched), 100)
+        verdict = check.stale_verdicts.__code__
+        self.assertIn(verdict, watched)
+        self.assertNotIn(check.diff_chunk.__code__, watched)
+        self.assertNotIn(check.diff_all.__code__, watched)
+        # (run's head is held and what follows diff_all is not: run is watched for a second start, which would run it)
+        self.assertIn(check.run.__code__, watched)
+        self.assertFalse(any(c.co_qualname.startswith("run.") for c in watched if c.co_filename == check.__file__))
+        with self.assertRaises(loaded_code.LeftOutRan):
+            with loaded_code.guard(left):
+                check.stale_verdicts({}, {}, {})
+        with loaded_code.guard(left):
+            check.digest(self.path)   # (code the key holds runs)
+        check.stale_verdicts({}, {}, {})   # (and outside the watch, what it leaves out)
 
     def test_every_statement_but_the_verdicts_and_the_report_is_held(self):
         kept, rest = check.keyed_code(self.tree, check.POST_DIFF, check.SPLIT)
@@ -533,13 +716,9 @@ class CheckPyKey(unittest.TestCase):
     def test_another_tool_s_key_holds_what_it_calls(self):
         # (key_for: name_check's collection key; what it calls of the verdicts is held, the rest left out as here)
         edit = ("    verdict = row[\"verdict\"]\n", "    verdict = row[\"verdict\"].strip()\n")
-        real_read = Path.read_text
 
         def key(names: set[str], edited: bool) -> list:
-            def read_text(path, *args, **kwargs):
-                text = real_read(path, *args, **kwargs)
-                return text.replace(*edit) if edited and Path(path).resolve() == self.path else text
-            with mock.patch.object(Path, "read_text", read_text):
+            with _code.edited({self.path: edit} if edited else {}):
                 return check.key_for(names)
         self.assertEqual(key({"load_csv"}, False), key({"load_csv"}, True))
         self.assertNotEqual(key({"stale_verdicts"}, False), key({"stale_verdicts"}, True))

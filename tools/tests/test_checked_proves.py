@@ -139,7 +139,7 @@ class GotReferences(unittest.TestCase):
         out = io.StringIO()
         written = mock.Mock()   # (the vtable references main leaves for gen_vtable_addresses: none here)
         with mock.patch.object(name_check, "collect", collect), \
-                mock.patch.object(name_check, "collection_key", lambda version: "key"), \
+                mock.patch.object(name_check, "collection_key", lambda version, left=None: "key"), \
                 mock.patch.object(name_check, "write_vtables", written), \
                 mock.patch("sys.argv", ["name_check.py", "--version", "9.9.9", "--strict"]), \
                 contextlib.redirect_stdout(out):

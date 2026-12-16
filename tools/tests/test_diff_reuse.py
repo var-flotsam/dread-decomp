@@ -16,7 +16,8 @@ Also: the last DIFF_SLOTS diffs of an object are kept, in the order of use, so g
 diff (and makes it the newest, which tools/progress.py reads); run() hands load_diffing's result to diff_all as it is
 (the code in between is outside the key); a worker of the pool takes the run's key or refuses; the pool is no larger
 than Windows allows; the pool's diffs are the same as this process's (needs the project compiler); a pool whose
-workers loaded other inputs leaves the work to this process.
+workers loaded other inputs leaves the work to this process; a verdict that starts while the diffs are made, or a module
+imported since the key with other bytes, stops the run before another diff is kept.
 
 Hand-made objects and a made-up original; no game data.
 """
@@ -36,7 +37,7 @@ from unittest import mock
 from tools.tests import _path  # noqa: F401
 import buildcfg
 import fetch_toolchains
-from dread import check_orphans, inline_statics, reloc_ceiling, special_copies
+from dread import check_orphans, inline_statics, loaded_code, reloc_ceiling, special_copies
 
 try:
     import asmdiff
@@ -397,6 +398,47 @@ class RunPlumbing(RunFixture):
         self.assertIs(given[0], made[0])
         self.assertIs(made[0].original, self.original)
         self.assertEqual((made[0].no_reloc, made[0].inputs), (False, "inputs"))
+
+    def test_code_the_key_leaves_out_that_starts_before_the_diffs_are_kept_stops_the_run(self):
+        # Review of #1278 (finding 2): a verdict reached by no name (a registry a decorator fills, a frame's globals, a
+        # string) on the way to a diff; the key leaves its body out, so its edit would change the diff and not the key.
+        # The run stops before the diff is kept, whatever reached it.
+        made = objects()
+
+        def read_object(path, statics=None):
+            check.stale_notes   # (no call: a name is not a start)
+            if Path(path).name == "other.o":
+                getattr(check, "summary" + "_counts")({}, {})   # (reached by a string)
+            return made[Path(path).name]
+        with mock.patch.object(check.asmdiff, "read_object", read_object):
+            with self.assertRaises(loaded_code.LeftOutRan):
+                self.run_check()
+        self.assertIsNone(check.read_slot(check.diff_path(self.pairs[1][1])))   # other's: not kept
+        self.assertIsNone(check.read_slot(check.diff_path(self.pairs[0][1])))   # (nor caller's, of the same chunk)
+        self.assertEqual(self.run_check()[0], 1)   # (as before, with the verdict not reached by the diff)
+        self.assertEqual(sorted(self.diffed), ["caller.o", "other.o"])
+
+    def test_code_imported_since_the_key_with_other_bytes_keeps_no_more_diffs(self):
+        # Review of #1278 (finding 1): the key is of the code imported (dread/loaded_code); a module a diff imports at
+        # its first call, read by the key from its file and imported after a change of it, is other code: the run
+        # stops, its diffs since not kept, and says to run it again (main).
+        calls = []
+
+        def verify():
+            calls.append(1)
+            if len(calls) > 2:   # (load_diffing's call, caller's store; then other's)
+                raise loaded_code.Changed("this process imported x.py with other bytes than its key read")
+        with mock.patch.object(loaded_code, "verify", verify):
+            with self.assertRaises(check.CodeChanged):
+                self.run_check()
+        self.assertIsNotNone(check.read_slot(check.diff_path(self.pairs[0][1])))
+        self.assertIsNone(check.read_slot(check.diff_path(self.pairs[1][1])))
+        out = io.StringIO()
+        with mock.patch.object(check, "run", side_effect=check.CodeChanged("x.py changed")), \
+                mock.patch.object(check.runlock, "contain_children", lambda: None), \
+                mock.patch("sys.argv", ["check.py", "--version", "2.1.0"]), contextlib.redirect_stdout(out):
+            self.assertEqual(check.main(), 1)
+        self.assertIn("run it again", out.getvalue())
 
     def test_a_handoff_file_a_killed_run_left_is_deleted(self):
         folder = check.cache_dir("2.1.0")
