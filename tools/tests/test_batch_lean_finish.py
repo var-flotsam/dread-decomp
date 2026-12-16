@@ -75,7 +75,7 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "check": (0, "O  0x7100000100  100  a\n1 functions in src/: O 1\n"),
     "lost_matches": (0, "no matched function lost against origin/main (0 allowed demotion(s))\n"),
     "policy_check": (0, "policy: 3 files of tree tree1 changed since origin/main checked, 0 problems\n"),
-    "decl_check": (0, "PASS decl_check: vs origin/main: conflicting 0 -> 0\n"),
+    "decl_check": (0, "PASS decl_check: vs origin/main: no conflict new, 0 copies reported; conflicting 0 -> 0\n"),
     "struct_check": (0, "PASS struct_check: 0 names with more different definitions than at origin/main\n"),
     "equiv_test --prune": (0, "equiv_test --prune: 1 rows pruned\n"),
 }
@@ -318,6 +318,9 @@ class Stops(Base):
                 self.assertNotIn("STOPPED", out)
                 self.assertEqual(self.facts(10)["report"], [f"chunk_1.tsv: {x.strip()}" for x in lines])
                 self.assertIn(f"left where it is (a report, decision 5): chunk_1.tsv: {lines[0].strip()}", out)
+                # step 11 ran every gate on the tree with the copy left in it: decl_check.py --conflicts fails a
+                # conflicting declaration only, so a copy is never a stop there either
+                self.assertEqual(self.tools()[-5:], GATES)
                 body = self.body()
                 self.assertIn(f"- Declarations left where they are ({len(lines)};", body)
                 self.assertIn(f"  - `chunk_1.tsv: {lines[0].strip()}`", body)
@@ -338,10 +341,14 @@ class Stops(Base):
         self.assertEqual(self.state()["stopped"], {"step": 11})
 
     def test_accept_is_gone(self):
-        for spelling in (["--accept", "10"], ["--accept=10"]):
-            with self.subTest(spelling=spelling), self.assertRaises(SystemExit) as e:
+        # Any spelling of --accept exits with the reason before a step runs: step 10's leftovers are a report since
+        # decision 5, and no other stop could ever be accepted.
+        for spelling in (["--accept", "10"], ["--accept=10"], ["--accept", "11"], ["--accept=11"]):
+            with self.subTest(spelling=spelling), mock.patch.object(finish, "ROOT", self.root), \
+                    self.assertRaises(SystemExit) as e:
                 finish.main(["finish", "--tag", "T", "--all-workers-back", *spelling])
-            self.assertIn("--accept is gone", str(e.exception))
+            self.assertIn("there is no --accept", str(e.exception))
+            self.assertIn("decision 5", str(e.exception))
 
     def test_every_gate_runs_and_the_stop_names_each(self):
         self.answers["check"] = (1, "REGRESSION 0x7100000100\n1 functions in src/: O 0\n")
@@ -369,25 +376,32 @@ class Gates(Base):
         self.assertEqual(self.tools()[-5:], GATES)
         policy = next(c for c in self.calls if key(c) == "policy_check")
         self.assertEqual(policy[2:], ["--tree", "tree1", "--against", "origin/main"])
-        # decision 5 (the declaration and layout gates) is open: step 11 runs them as it did before the audit
-        self.assertEqual(next(c for c in self.calls if key(c) == "decl_check")[2:], ["--strict", "--base", "origin/main"])
+        # decision 5 (2026-12-15, "split"): the conflicting-declaration gate and struct_check; copies are CI's report
+        self.assertEqual(next(c for c in self.calls if key(c) == "decl_check")[2:],
+                         ["--conflicts", "--base", "origin/main"])
         self.assertEqual(next(c for c in self.calls if key(c) == "struct_check")[2:], ["--base", "origin/main"])
         for gone in ("fakematch --ratchet", "fnlist_check", "source_debt", "equiv_audit", "name_check", "rename",
                      "family_read"):
             self.assertNotIn(gone, self.tools())
 
     def test_a_declaration_gate_that_fails_or_is_not_read_stops(self):
-        for gate, answer, shown in (("decl_check", (1, "FAIL decl_check: 1 conflicting\n"), "exit 1"),
+        for gate, answer, shown in (("decl_check", (1, "CONFLICT decl_check: conflicting symbols 0 -> 1\nFAIL "
+                                                       "decl_check: vs origin/main: 1 conflicts new\n"), "exit 1"),
+                                    ("decl_check", (0, "REPORT decl_check: vs origin/main: 0 conflicts\n"),
+                                     "no summary line"),
                                     ("decl_check", (0, "something else\n"), "no summary line"),
                                     ("struct_check", (0, "FAIL struct_check: 1 names\n"), "no summary line")):
+            name = "decl_check --conflicts" if gate == "decl_check" else gate
             with self.subTest(gate=gate, answer=answer):
                 (self.out / "finish.json").unlink(missing_ok=True)
                 self.answers[gate] = answer
-                code, out = self.finish()
+                try:
+                    code, out = self.finish()
+                finally:
+                    self.answers[gate] = PASSING[gate]
                 self.assertEqual(code, 2, out)
-                self.assertIn(f"1 gate failed: {gate}", out)
-                self.assertIn(f"{gate}: {shown}", out)
-                self.answers[gate] = PASSING[gate]
+                self.assertIn(f"1 gate failed: {name}\n", out)
+                self.assertIn(f"{name}: {shown}", out)
 
     def test_equiv_prune_lines_are_pruned_and_check_is_not_run_again(self):
         self.answers["check"] = (0, "EQUIV-PRUNE 0x7100000100 matches now\n1 functions in src/: O 1\n")
@@ -400,6 +414,70 @@ class Gates(Base):
         code, out = self.finish()
         self.assertEqual(code, 2)
         self.assertIn("gave up waiting", out)
+
+    WARNINGS = ("REFS  0x7100000200  fn_7100000200: calls fn_1 where the original calls fn_2\n"
+                "REFS  0x7100000200  fn_7100000200: refers to g_x, which the original does not\n"
+                "1 wrong addresses in non-matching functions (a warning: ...)\n"
+                "EQUIV-STALE  0x7100000400  its status is M, not m: the verdict belongs to other code\n"
+                "EQUIV-DEMOTE  0x7100000300  its code changed since it was judged `proved`: written `stale`\n"
+                "1 rows of data/equivalence.csv judged other code (1 written `stale`, ...)\n")
+
+    def test_the_warnings_pass_and_are_named_in_the_line_the_notes_and_the_body(self):
+        # (since 2026-12-15 they fail nothing: a batch must not lose a done function without a word)
+        self.answers["check"] = (0, self.WARNINGS + "1 functions in src/: O 1\n")
+        code, out = self.finish()
+        self.assertEqual(code, 0, out)
+        line = next(x for x in out.splitlines() if x.lstrip().startswith("11 gates"))
+        self.assertIn("DEMOTED 1 verdict row to `stale` (0x7100000300)", line)
+        self.assertIn("commit data/equivalence.csv", line)
+        self.assertIn("REFERENCES TO CHECK in 1 function (0x7100000200)", line)
+        self.assertIn("1 EQUIV-STALE line", line)
+        for shown in ("EQUIV-DEMOTE  0x7100000300", "REFS  0x7100000200  fn_7100000200: refers to g_x",
+                      "EQUIV-STALE  0x7100000400"):
+            self.assertIn(shown, out)   # (the lines themselves, under the step's line)
+        f = self.facts(11)
+        self.assertEqual((f["demoted"], f["equiv_stale"], len(f["refs"])), (["0x7100000300"], ["0x7100000400"], 2))
+        body = self.body()
+        self.assertIn("### Demoted", body)
+        self.assertRegex(body, r"(?s)### Demoted\n\n.*`stale`.*0x7100000300\.")
+        self.assertIn("### References to check", body)
+        self.assertIn("- `REFS  0x7100000200  fn_7100000200: calls fn_1 where the original calls fn_2`", body)
+        self.assertIn("`EQUIV-STALE` (check.py, a warning", body)
+        self.assertLess(body.index("### References to check"), body.index("## Progress"))
+
+    def test_no_warnings_no_sections(self):
+        self.assertEqual(self.finish()[0], 0)
+        line = next(x for x in self.last.splitlines() if x.lstrip().startswith("11 gates"))
+        self.assertNotIn("DEMOTED", line)
+        self.assertNotIn("REFERENCES", line)
+        for gone in ("### Demoted", "### References to check", "EQUIV-STALE"):
+            self.assertNotIn(gone, self.body())
+
+    def test_the_body_lists_at_most_its_share_of_refs_lines(self):
+        refs = "".join(f"REFS  0x71000{i:05x}  f: calls fn_1\n" for i in range(finish.BODY_REFS + 3))
+        self.answers["check"] = (0, refs + "1 functions in src/: O 1\n")
+        self.assertEqual(self.finish()[0], 0)
+        body = self.body()
+        self.assertEqual(body.count("- `REFS  "), finish.BODY_REFS)
+        self.assertIn("- ... 3 more in step 11's log", body)
+        self.assertIn(f"REFERENCES TO CHECK in {finish.BODY_REFS + 3} functions (0x7100000000, ", self.last)
+        self.assertIn(f"and {finish.BODY_REFS - 2} more)", self.last)
+
+    def killed_in_check(self, cmd):
+        """check.py --update killed while it wrote a demotion into the table: the table cut short."""
+        (self.root / "data" / "equivalence.csv").write_text("address,digest,verd", encoding="utf-8")
+        raise subprocess.TimeoutExpired(cmd, 600)
+
+    def test_a_check_killed_at_the_step_s_time_puts_the_table_back(self):
+        table = b"address,digest,verdict\n0x7100000900,d,proved\n"   # (a row step 8 recorded, not committed)
+        (self.root / "data" / "equivalence.csv").write_bytes(table)
+        self.answers["check"] = self.killed_in_check
+        code, out = self.finish()
+        self.assertEqual(code, 2, out)
+        self.assertEqual((self.root / "data" / "equivalence.csv").read_bytes(), table)
+        self.assertIn("data/equivalence.csv: put back as it was before the step's check.py ran", out)
+        self.assertIn("rewrite data/equivalence.csv", out)   # HALF_WRITTEN[11] names it
+        self.assertIn("data/equivalence.csv", finish.HALF_WRITTEN[11])
 
 
 class Promote(Base):
@@ -460,30 +538,28 @@ class Promote(Base):
         self.assertEqual(len(self.facts(8)["sent_back"]), 1)
 
     def killed_while_writing(self, cmd):
-        """equiv_test.py --write killed inside record(): the table cut short, the ledger begun."""
+        """equiv_test.py --write killed inside record(): the table cut short."""
         (self.root / "data" / "equivalence.csv").write_text("address,digest,verd", encoding="utf-8")
-        (self.root / "data" / "verdict_runs.csv").write_text("addr", encoding="utf-8")
         raise subprocess.TimeoutExpired(cmd, 600)
 
-    def test_a_write_killed_while_writing_puts_the_tables_back(self):
+    def test_a_write_killed_while_writing_puts_the_table_back(self):
         table = b"address,digest,verdict\n0x7100000900,d,proved\n"
-        (self.root / "data" / "equivalence.csv").write_bytes(table)   # data/verdict_runs.csv: none before
+        (self.root / "data" / "equivalence.csv").write_bytes(table)
         self.answers["equiv_test --write"] = self.killed_while_writing
         for minutes, code_, said in (   # killed at its own minutes (a note); at the step's 60 (a stop)
-                (finish.WRITE_MINUTES, 0, "data/equivalence.csv and data/verdict_runs.csv put back as before it ran"),
+                (finish.WRITE_MINUTES, 0, "data/equivalence.csv put back as before it ran"),
                 (10 ** 6, 2, "data/equivalence.csv: put back as it was before equiv_test.py --write ran")):
             with self.subTest(minutes=minutes), mock.patch.object(finish, "WRITE_MINUTES", minutes):
                 (self.out / "finish.json").unlink(missing_ok=True)
                 code, out = self.finish()
                 self.assertEqual(code, code_, out)
                 self.assertEqual((self.root / "data" / "equivalence.csv").read_bytes(), table)
-                self.assertFalse((self.root / "data" / "verdict_runs.csv").exists())
                 self.assertIn(said, out)
 
     def test_a_proved_verdict_that_was_not_recorded_goes_back(self):
         self.answers["equiv_test --write"] = (1, "proved        0x7100000300  src/game/CFoo_Regs_l000300.cpp  x\n"
-                                                 "not recorded: 0x7100000300 (proved): its run stamp names another "
-                                                 "source\nequiv_test: 1 proved\n")
+                                                 "not recorded: 0x7100000300 (proved): a proved verdict without its "
+                                                 "proof\nequiv_test: 1 proved\n")
         code, out = self.finish()
         self.assertEqual(code, 0, out)
         f = self.facts(8)
@@ -673,10 +749,26 @@ class Lines(unittest.TestCase):
         ok = "1 functions in src/: O 1\n"
         self.assertEqual(p(0, "RELOC  0x71  a -> original b  +0  own  src/reflection/x.cpp\n" + ok), [])
         self.assertEqual(len(p(0, "RELOC  0x71  a -> original b  +0  own  src/game/x.cpp\n" + ok)), 1)
-        self.assertEqual(p(0, "EQUIV-TESTED  0x71  why\nEQUIV-UNJUDGED  0x72\n" + ok), [])
-        self.assertEqual(len(p(0, "EQUIV  0x71  stale\nREFS  0x72  a: b\nDUPLICATE  0x73  a b\n" + ok)), 3)
+        self.assertEqual(p(0, "EQUIV-STALE  0x71  why\nEQUIV-UNJUDGED  0x72\nEQUIV-DEMOTE  0x73  why\n" + ok), [])
+        # (REFS is a warning since 2026-12-15; EQUIV is a row still saying `pass`)
+        self.assertEqual(p(0, "REFS  0x72  a: b\n" + ok), [])
+        self.assertEqual(len(p(0, "EQUIV  0x71  pass\nREFS  0x72  a: b\nDUPLICATE  0x73  a b\n" + ok)), 2)
         self.assertEqual(p(1, "boom\n" + ok)[0], "exit 1")
         self.assertIn("no summary line", p(0, "boom\n")[0])
+
+    def test_the_warnings_step_11_carries(self):
+        # (they fail nothing, so step 11 carries them into its line and the body instead: warnings_of)
+        w = finish.warnings_of("REFS  0x72  a: b\nREFS  0x72  a: c\n  EQUIV-DEMOTE  0x73  why: written `stale`\n"
+                               "EQUIV-STALE  0x74  why\nEQUIV-DEMOTE  0x73  again\nEQUIV-UNJUDGED  0x75\n"
+                               "2 wrong addresses in non-matching functions (a warning)\n")
+        self.assertEqual(w["demoted"], ["0x73"])
+        self.assertEqual(w["stale"], ["0x74"])
+        self.assertEqual(w["refs"], ["REFS  0x72  a: b", "REFS  0x72  a: c"])
+        self.assertEqual(len(w["lines"]), 5)
+        self.assertEqual(finish.first_fields(w["refs"]), ["0x72"])
+        self.assertEqual(finish.few(["a", "b", "c"], 2), "a, b and 1 more")
+        self.assertEqual(finish.warnings_of("1 functions in src/: O 1\n"),
+                         {"demoted": [], "stale": [], "refs": [], "lines": []})
 
     def test_a_hit_line_s_path_may_hold_a_space(self):
         self.assertEqual(finish.HIT.match("src/game/B C.cpp:12  barrier    fn_7100000100").groups(),
