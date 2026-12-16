@@ -445,6 +445,7 @@ def _shell_command(shell: str, spans: list[tuple[str, int | None]], line: str | 
     the rest of its command line as written (`line`; one pair of quotes around it taken away, as cmd does) or of its
     words; after a sh-style shell's -c (alone or among grouped letters), its next word. None when no such option comes
     among its options, before its first other word."""
+    windows = shell in ("cmd", "powershell", "pwsh")   # (options with / as well as -; a sh-style one, - or +)
     skip = False
     for k, (word, end) in enumerate(spans[1:], 1):
         if skip:
@@ -458,9 +459,9 @@ def _shell_command(shell: str, spans: list[tuple[str, int | None]], line: str | 
                 return rest[1:-1] if len(rest) > 1 and rest[0] == rest[-1] == '"' else rest
             rest = [w for w, _ in spans[k + 1:]]
             return rest[0] if len(rest) == 1 else rest
-        if shell not in ("cmd", "powershell", "pwsh") and re.fullmatch(r"-[A-Za-z]*c[A-Za-z]*", word):
+        if not windows and re.fullmatch(r"-[A-Za-z]*c[A-Za-z]*", word):
             return spans[k + 1][0] if k + 1 < len(spans) else None
-        if not word.startswith(("-", "/", "+")):
+        if not word.startswith(("-", "/") if windows else ("-", "+")):
             return None
         skip = word in ("-o", "+o", "-O", "+O")   # (a sh option's name)
     return None

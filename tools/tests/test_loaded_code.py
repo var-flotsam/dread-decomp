@@ -764,6 +764,7 @@ class Commands(Fixture):
                 ("subprocess.Popen", (None, ["llvm-cxxfilt"], t, None)),
                 ("subprocess.Popen", (None, ["cmd", "/c", "echo", f"{t}/x.py"], t, None)),
                 ("subprocess.Popen", (None, ["sh", f"{t}/x", "-c", f"python {t}/x"], t, None)),
+                ("subprocess.Popen", (None, ["sh", "/usr/local/bin/x", "-c", f"python {t}/x"], t, None)),
                 ("_winapi.CreateProcess", (ex, f'"{ex}" -c "print(1)"', t))]:
             with self.subTest(event=event, args=args):
                 self.assertFalse(self.runs(event, *args))
