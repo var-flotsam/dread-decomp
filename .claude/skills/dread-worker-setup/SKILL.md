@@ -142,10 +142,10 @@ fix what fails. What CI runs, by job:
   what did not and why, anything reusable (until #1282 lands, `tools/journal_sync.py` also copies it into
   `docs/JOURNAL.md` after the merge). "Cost": CLAUDE.md ("Conventions") and the template still ask for it until
   #1283 and #1282 take it out, so give the one line `PY tools/batch/lean/usage.py session <your transcript>`
-  prints (`--list` finds a subagent's own transcript). Its ledger went with #1269, so the line prices only what
-  you pass it (one subagent's transcript, or a session with its subagents), no longer the branch's total. Once both
-  have landed, leave the heading out. Then
-  `gh pr create --base main --title "<what changed>" --body-file build/<job>/pr.md`.
+  prints (`--list` finds a subagent's own transcript, but not a workflow subagent's, which is under
+  `<session>/subagents/workflows/`). Its ledger went with #1269, so the line prices only what you pass it (one
+  subagent's transcript, or a session with its subagents), no longer the branch's total. Once both have landed,
+  leave the heading out. Then `gh pr create --base main --title "<what changed>" --body-file build/<job>/pr.md`.
 - Leave `docs/JOURNAL.md`, `docs/HANDOFF.md` and `data/tu_status.csv` alone: the merging session updates them.
 - Never merge (the coordinator does), never force-push, never `--no-verify`, never `--admin`. If a hook or a
   check refuses, fix what it reports or stop and say so.
