@@ -21,8 +21,9 @@ working tree; when build/check/<version>/ is present its clean-in-form figure is
 With --weeks N (default 0: none, and no network), dollars by week (issue #1186): the cost line of each pull
 request merged into main in each of the last N weeks (Monday to Sunday, UTC), read from GitHub, added up by kind
 of work. A body's cost line is the first non-blank line under its "Cost" heading (written by
-tools/batch/lean/usage.py session; .github/pull_request_template.md; the pattern and the kinds are
-tools/dread/cost_line.py's); a line of an unknown kind is counted as other with a warning. Also per week: how many
+tools/batch/lean/usage.py session under the pull request template's Cost heading until 2026-12-15, when the per-PR
+cost line and that heading ended; the pattern and the kinds are tools/dread/cost_line.py's); a line of an unknown
+kind is counted as other with a warning. Also per week: how many
 of its merges had a line; the clean-in-form change over the week (HANDOFF's figure at the last first-parent commit
 of the week against the week before's, both weeks by the commit's UTC date, as the merges are) and the dollars per
 point of it. The dollars are API-equivalent and compare work, no bill; a merge without a line adds nothing.
@@ -38,6 +39,7 @@ import csv
 import datetime as dt
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -268,13 +270,23 @@ def cost_table(by_week: dict[str, dict], headline: dict[str, float | None]) -> s
     return "\n".join(out)
 
 
+def token() -> str | None:
+    for name in ("GH_TOKEN", "GITHUB_TOKEN"):
+        if os.environ.get(name):
+            return os.environ[name]
+    try:
+        t = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=20).stdout.strip()
+        return t or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def cost_report(ref: str, n: int, today: str | None = None) -> str:
     today = today or dt.datetime.now(dt.timezone.utc).date().isoformat()
     last = dt.date.fromisoformat(week_of(today))
     weeks = [(last - dt.timedelta(weeks=i)).isoformat() for i in range(n - 1, -1, -1)]
-    import journal_sync
     try:
-        pulls = merged_pulls(weeks[0], journal_sync.token())
+        pulls = merged_pulls(weeks[0], token())
     except (OSError, ValueError) as e:
         return f"Dollars by week: not read ({e.__class__.__name__}: {e})."
     return ("Dollars by week: API-equivalent (usage.py session's cost lines in the merged pull requests; no bill), "

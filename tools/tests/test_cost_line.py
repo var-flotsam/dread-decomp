@@ -350,12 +350,6 @@ class Line(unittest.TestCase):
         self.assertIs(usage.KINDS, shared.KINDS)
         self.assertIs(daily.KINDS, shared.KINDS)
 
-    def test_the_template_explains_every_kind(self):
-        template = (Path(__file__).resolve().parents[2] / ".github" / "pull_request_template.md").read_text(
-            encoding="utf-8")
-        for kind in shared.KINDS:
-            self.assertIn(kind, template.split("## Cost", 1)[1].split("## Checklist", 1)[0])
-
     def test_daily_reads_only_the_first_line_under_the_cost_heading(self):
         line = usage.cost_line(dict(self.PRICE, usd=1234.5), self.BOUGHT, "naming")
         body = ("## What this changes\n\nBefore: Cost: $5.00 API-equivalent (kind: matching; quoted)\n\n## Cost\n\n"

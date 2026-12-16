@@ -14,8 +14,8 @@ way out:
   grade    compile the drafts again and say what separates each from the original now. A row is a record
            of the day it was graded: after a header changed, or after tools/permute.py --write, this is how
            it is brought up to date (--write).
-  promote  move a draft to src/ when it has earned it (CLAUDE.md, "Completion"): every function its file
-           defines matches, or differs in registers or order only and tools/equiv_test.py says `proved` (a
+  promote  move a draft to src/ when it has earned it (CLAUDE.md, "Purpose and completion"): every function
+           its file defines matches, or differs in registers or order only and tools/equiv_test.py says `proved` (a
            `tested` verdict, the emulator test alone, is tier 3 and keeps it a draft; owner, 2026-12-01). The copy
            gets its includes rewritten for the new folder and `// NON_MATCHING(minor)` above a function
            that does not match, and is graded again where it now is. It goes to the draft's folder under

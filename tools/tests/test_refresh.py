@@ -19,7 +19,6 @@ def git(cwd: Path, *args: str) -> None:
 class Order(unittest.TestCase):
     def test_steps_in_the_documented_order(self):
         self.assertEqual([s.write for s in refresh.STEPS], [
-            ("tools/journal_sync.py",),
             ("tools/progress.py", "--slice", "boot", "--handoff"),
             ("tools/status_card.py", "--write"),
             ("tools/tu_status.py", "--write"),
@@ -30,21 +29,21 @@ class Order(unittest.TestCase):
 
         def run(args, capture=False):
             ran.append(args)
-            return SimpleNamespace(returncode=4 if args[0] == "tools/progress.py" else 0, stdout="", stderr="")
+            return SimpleNamespace(returncode=4 if args[0] == "tools/status_card.py" else 0, stdout="", stderr="")
         with mock.patch.object(refresh, "run", run), mock.patch.object(refresh, "dirty", lambda: {}), \
                 mock.patch("builtins.print"):
             self.assertEqual(refresh.refresh(), 4)
-        self.assertEqual([a[0] for a in ran], ["tools/journal_sync.py", "tools/progress.py"])
+        self.assertEqual([a[0] for a in ran], ["tools/progress.py", "tools/status_card.py"])
 
     def test_check_changes_nothing_and_reports_behind(self):
         def run(args, capture=False):
             self.assertNotIn("--write", args)
             return SimpleNamespace(returncode=1 if args[0] == "tools/tu_status.py" else 0, stdout="x", stderr="")
-        checks = {"journal": lambda: (False, "current"), "handoff": lambda: (True, "behind")}
+        checks = {"handoff": lambda: (False, "current")}
         with mock.patch.object(refresh, "run", run), mock.patch.dict(refresh.CHECKS, checks), \
                 mock.patch("builtins.print"):
             self.assertEqual(refresh.check(), 1)
-        checks = {"journal": lambda: (False, "current"), "handoff": lambda: (None, "boom")}
+        checks = {"handoff": lambda: (None, "boom")}
         with mock.patch.object(refresh, "run", run), mock.patch.dict(refresh.CHECKS, checks), \
                 mock.patch("builtins.print"):
             self.assertEqual(refresh.check(), 2)

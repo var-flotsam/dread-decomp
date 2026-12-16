@@ -6,16 +6,19 @@ go-ahead of its own since 2026-11-14; anything outside that shape is still the o
 throughout. Your own context is a cost too: don't read files you don't need, don't echo outputs back.
 
 The kit runs in place from `tools/batch/lean/`; everything it writes is under `build/lean/` of the run's
-worktree. `PY` below stands for `.venv/Scripts/python`; type that path in each command, never a `PY=` variable
-(the guard asks about a variable as the command word, and an unattended run stops there: `.claude/skills/
-dread-worker-setup/SKILL.md`, "Commands that never wait for approval").
+worktree. `PY` below stands for `.venv/Scripts/python`; type that path in each command, never a `PY=` variable:
+the allow rules in `.claude/settings.json` spell the interpreter by that literal path, so a command that starts
+with a variable matches none of them and asks for approval, and an unattended run stops there. (The command guard
+that also asked about it, `tools/hooks/bash_guard.py`, was removed on 2026-12-15, #1270.)
 
 ## Setup (once; stop and report if a step fails)
 
 1. A worktree of its own from `origin/main`: in the main checkout,
    `python tools/worktree_setup.py ../dread-decomp-<run> --new claude/<run>-<YYYYMMDD> --oracle` (the venv,
    `orig/`, the function bounds and the Ghidra export, the caches `tools/equiv_test.py` needs; it grades one
-   known match as proof). Work only in that worktree from here on.
+   known match as proof). Its `build/` is a real folder of its own: never replace it with a junction to the main
+   checkout's `build/` (`drafts.py` resolves paths through it, and a run would read and write the main checkout's
+   files). Work only in that worktree from here on.
 2. The queue. `PY tools/batch/lean/prepare.py --all --order nearest --top 100` is a batch: the 100 status-`U`
    functions most like a matched hand-written one, of any unit and any size from `--min` (24) to `--max` bytes
    (2000; 0 for no bound), ranked by the best `lined` score `similar.py` finds (recorded in each queue entry as
@@ -67,7 +70,7 @@ dread-worker-setup/SKILL.md`, "Commands that never wait for approval").
      `coord.py stats` reports the attempt each match came on: set the next batch's budget from that.
      A text try.py has already graded for a function in this run (comments and whitespace aside) is not
      graded again and costs no attempt (`ALREADY GRADED`, with the earlier result).
-   - **Prior drafts, by default.** A function with a row in `drafts/INDEX.csv` gets that draft's text in its
+   - **Prior drafts, by default.** A function with a draft row (`drafts/index/<address>.csv`) gets that draft's text in its
      context (at most `--prior-draft-chars`, 6000 by default, cut at a line), with its recorded difference
      and similarity, marked as a non-matching attempt to improve on, not a reference; the job prompt says so
      too. `--no-prior-drafts` leaves them out. The last line prepare.py prints says how many got one.
@@ -173,16 +176,16 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
    changed one: step 2). Fix what it lists (include the header, or copy the listed signature); a match you
    cannot fix waits in `drafts/` (the command it prints); `land` records a match it holds back for its
    declarations, or whose file you moved to `drafts/`, as `held` with the reason (`stats` counts it apart from
-   `failed`), and grades a held one again on the next `land`. The landed function's old draft and its row of
-   `drafts/INDEX.csv` are removed and staged with it (`drafts.py absorb`); a draft it could not retire is named
-   (`draft not retired`): when the draft holds this function alone, check that the landed file defines it, then
-   `git rm <draft>` and delete its row; when the draft also holds another function, delete only this function's
-   row and keep the file. `finish` stops on it with those commands filled in.
+   `failed`), and grades a held one again on the next `land`. The landed function's old draft and its row,
+   `drafts/index/<address>.csv`, are removed and staged with it (`drafts.py absorb`); a draft it could not retire
+   is named (`draft not retired`): when the draft holds this function alone, check that the landed file defines
+   it, then `git rm <draft>` and its row file; when the draft also holds another function, remove only this
+   function's row file and keep the draft. `finish` stops on it with those commands filled in.
    A `MISSING <file>` line is a reported match whose file is gone (recorded as failed): find out why before going
    on. `NOT A MATCH NOW` lines are filed as drafts at step 6 (with the headers under `include/` that changed this
    run, when any did: once the header is right, step 8 lands the draft).
 6. **Everything else becomes a draft.** `PY tools/batch/lean/coord.py file --tag <run> --ended` files each non-match
-   under `drafts/` with a graded row of `drafts/INDEX.csv` and lists the registers-only ones in
+   under `drafts/` with a graded row (`drafts/index/<address>.csv`) and lists the registers-only ones in
    `build/lean/registers.txt` (LF line ends). Each draft is graded as the worker graded it, its relative
    includes written for the worker's `src/` folder. A text that does not compile prints `FILING FAILED` and is
    counted in the last line: a note, never a stop (the draft already filed, if any, stays; `finish` lists them
@@ -191,8 +194,8 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
    `stats` and `usage.py` report those apart (`filed_grade_differs`, "filed as match, not landed"), never in the
    headline matched count; a filed `match` goes into `src/` at step 8. A draft keeps
    the worker's unit-named file name (`<Unit>_<What>_l<addr>.cpp`), so step 8 lands it under that name.
-   `drafts.py` refuses a malformed row of `drafts/INDEX.csv` (an unquoted comma) up front, naming its line,
-   before anything is copied: quote the field and run `file` again. A worker's file outside its job's folder,
+   `drafts.py` refuses a malformed row file under `drafts/index/` up front, naming it, before anything is
+   copied: fix the row and run `file` again. A worker's file outside its job's folder,
    or not named for its address, is refused (`REFUSED`) and stops the step.
 7. **The free try.** `PY tools/permute.py --version 2.1.0 $(cat build/lean/registers.txt) --write` reorders
    each registers-only draft's source for about two minutes of CPU; about one in nine becomes a match. Read
@@ -261,11 +264,13 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
     puts `data/equivalence.csv` back itself (not `git checkout`: that would drop the rows step 8 recorded).
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
     and open the pull request with `build/lean/pr_body.md` as `finish` wrote it, as soon as the batch is done:
-    it waits on no other pull request. Its "What this changes" is the run's journal entry (`docs/JOURNAL.md` is
-    filled from it after the merge, so the branch leaves the journal alone). You are the coordinator of this
-    work, so you merge it once the required checks are green and `gh pr view <n> --json mergeStateStatus` says
-    `CLEAN` (`gh pr merge <n> --merge --match-head-commit <sha>`, never `--admin`): a plain merge from the admin
-    account also merges a branch that is behind `main` (`docs/maintaining.md`, "Bypass").
+    it waits on no other pull request. Its description is the run's record (nothing copies it into a tracked
+    file; `docs/JOURNAL.md` is frozen history, and the branch leaves it alone). You are the coordinator of this
+    work, so you merge it with the merge script (`/dread-merge <n>`, `bash .claude/skills/dread-merge/merge.sh
+    <n>`): it merges once `policy`, `compile` and `check` finished green on the head and GitHub says `CLEAN`, with
+    `--match-head-commit`, never `--admin`, and merges `main` into the branch itself, locally with the table
+    driver, only when GitHub reports it `BEHIND` or `DIRTY` (the branch need not be up to date since 2026-12-15;
+    `docs/maintaining.md`, "Merging a pull request").
 13. **Report.** `build/lean/pr_body.md` has the run's figures; `PY tools/batch/lean/usage.py` and `coord.py stats`
     print them in full on demand: matches, registers-only results and what became of them, the attempt each match
     came on (`matched_on_attempt`; when matches came on the cap's own attempt, the body says the cap bound and to
