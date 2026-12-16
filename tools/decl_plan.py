@@ -37,9 +37,9 @@ that stood above it. --write therefore also lists what the copies say about each
 declaration in the header, and remove or re-attach the comments left in the sources.
 
 After a batch of new files: `--grown origin/main` plans exactly the symbols that are declared in more
-files than at that commit, which is what `tools/decl_check.py --strict --base` fails on, and names the ones
-it cannot plan. Those need a header by hand (tools/hub_migrate.py SYMBOL --header H --declaration D), or the
-file that copies them waits in drafts/.
+files than at that commit, which `tools/decl_check.py --base` reports (a copy; never a failure since the
+owner's decision 5, 2026-12-15), and names the ones it cannot plan. Those need a header by hand
+(tools/hub_migrate.py SYMBOL --header H --declaration D), or stay copied.
 
 Usage:
   python tools/decl_plan.py                                   # what would be planned and what is left out

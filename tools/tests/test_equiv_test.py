@@ -448,7 +448,9 @@ class DigestByAddress(unittest.TestCase):
                          equiv_test.code_identity(self.code, self.call("_Z13fn_7100000100P15ReflectedObject")))
 
 class Stale(unittest.TestCase):
-    """tools/check.py fails a `proved` row that no longer describes the tree."""
+    """tools/check.py and a claim row that no longer describes the tree (owner, 2026-12-15, the friction audit's
+    package 13 and decision 7): changed code demotes the row (--update writes it `stale`), anything else is a
+    warning, and only a row still saying `pass` fails."""
 
     def setUp(self):
         import check
@@ -460,14 +462,20 @@ class Stale(unittest.TestCase):
         return {"address": "0x7100000100", "digest": equiv_test.digest(self.code), "verdict": "proved",
                 "rules": str(equiv_test.RULES), "detail": "", **kw}
 
-    def stale(self, table, statuses, code=None, functional=frozenset(), tested=None):
+    def stale(self, table, statuses, code=None, functional=frozenset(), warned=None, demote=None):
         where = {"0x7100000100": [(self.obj, "fn_7100000100")]}
         return self.check.stale_verdicts(table, statuses, where,
                                          lambda obj, symbol: equiv_test.digest(code or self.code),
-                                         functional=functional, tested=tested)
+                                         functional=functional, warned=warned, demote=demote)
+
+    def judged(self, table, statuses, code=None, functional=frozenset()):
+        """(failures, warnings, rows to demote)"""
+        warned, demote = [], {}
+        failed = self.stale(table, statuses, code, functional, warned, demote)
+        return failed, warned, demote
 
     def test_a_proof_of_the_code_in_the_tree_is_current(self):
-        self.assertEqual(self.stale({0x7100000100: self.row()}, {"0x7100000100": "m"}), [])
+        self.assertEqual(self.judged({0x7100000100: self.row()}, {"0x7100000100": "m"}), ([], [], {}))
 
     def test_a_retired_pass_row_fails_whatever_its_rules(self):
         for rules in (str(equiv_test.RULES), "5"):
@@ -475,27 +483,36 @@ class Stale(unittest.TestCase):
             self.assertEqual(len(out), 1)
             self.assertIn("retired", out[0][1])
 
-    def test_a_stale_tested_row_is_a_warning_not_a_failure(self):
-        warned = []
-        table = {0x7100000100: self.row(verdict="tested")}
-        self.assertEqual(self.stale(table, {"0x7100000100": "m"}, words(0xD65F03C0), tested=warned), [])
-        self.assertEqual(warned, [("0x7100000100", "its code, or what it refers to, changed since it was judged")])
-        warned.clear()
-        self.assertEqual(self.stale(table, {"0x7100000100": "m"}, tested=warned), [])
-        self.assertEqual(warned, [])                                     # a current tested row: nothing to say
-        self.assertEqual(self.stale(table, {"0x7100000100": "O"}), [])   # no sink given: not looked at
-        old = {0x7100000100: self.row(verdict="tested", rules=str(equiv_test.RULES - 2))}
-        self.assertEqual(self.stale(old, {"0x7100000100": "m"}, tested=warned), [])
+    def test_changed_code_demotes_every_kind_of_claim_and_fails_nothing(self):
+        for verdict, status in (("proved", "m"), ("tested", "m"), ("behaves", "M")):
+            with self.subTest(verdict=verdict):
+                table = {0x7100000100: self.row(verdict=verdict)}
+                got = self.judged(table, {"0x7100000100": status}, words(0xD65F03C0), {"0x7100000100"})
+                self.assertEqual(got, ([], [], {0x7100000100: table[0x7100000100]}))
+
+    def test_an_older_digest_format_fails_and_is_never_demoted(self):
+        # (--restamp rewrites an older format's digest when the code is unchanged: a demotion would lose the verdict)
+        for digest in ("a2:" + "0" * 32, "0" * 32):
+            with self.subTest(digest=digest):
+                failed, warned, demote = self.judged({0x7100000100: self.row(digest=digest)}, {"0x7100000100": "m"})
+                self.assertEqual((warned, demote), ([], {}))
+                self.assertIn("not in today's format", failed[0][1])
+
+    def test_a_match_a_missing_function_and_older_rules_are_warnings(self):
+        table = {0x7100000100: self.row()}
+        failed, warned, demote = self.judged(table, {"0x7100000100": "O"})
+        self.assertEqual((failed, demote), ([], {}))
+        self.assertIn("its status is O", warned[0][1])
+        self.assertIn("no function of src/", self.judged(table, {})[1][0][1])
+        old = {0x7100000100: self.row(rules=str(equiv_test.RULES - 2))}
+        failed, warned, demote = self.judged(old, {"0x7100000100": "m"}, words(0xD65F03C0))
+        self.assertEqual((failed, demote), ([], {}))                  # (older rules: never counted, never demoted)
         self.assertIn("judged under rules", warned[0][1])
 
-    def test_changed_code_a_match_a_missing_function_and_older_rules_are_stale(self):
+    def test_without_sinks_nothing_but_a_pass_row_is_returned(self):
         table = {0x7100000100: self.row()}
-        self.assertEqual(self.stale(table, {"0x7100000100": "m"}, words(0xD65F03C0)),
-                         [("0x7100000100", "its code, or what it refers to, changed since it was judged")])
-        self.assertIn("its status is O", self.stale(table, {"0x7100000100": "O"})[0][1])
-        self.assertIn("no function of src/", self.stale(table, {})[0][1])
-        old = {0x7100000100: self.row(rules=str(equiv_test.RULES - 2))}
-        self.assertIn("judged under rules", self.stale(old, {"0x7100000100": "m"})[0][1])
+        self.assertEqual(self.stale(table, {"0x7100000100": "m"}, words(0xD65F03C0)), [])
+        self.assertEqual(self.stale(table, {"0x7100000100": "O"}), [])
 
     def test_older_rules_kept_only_at_the_addresses_the_allowlist_names(self):
         # (data/equivalence_kept.csv: 11 -> 12 changed only functions that use the guard runtime; a row under 11
@@ -529,23 +546,80 @@ class Stale(unittest.TestCase):
         self.assertFalse(equiv_test.rules_current({"address": "0x7100000d40", "rules": "11"}))
         self.assertFalse(equiv_test.rules_current({"address": "0x7100000d40", "rules": "12"}))
 
-    def test_a_behaves_row_needs_a_functional_mark_and_current_code(self):
+    def test_a_behaves_row_without_its_mark_or_its_status_is_a_warning(self):
         table = {0x7100000100: self.row(verdict="behaves")}
         marked = {"0x7100000100"}
-        self.assertEqual(self.stale(table, {"0x7100000100": "M"}, functional=marked), [])
-        self.assertIn("not marked NON_MATCHING(functional)", self.stale(table, {"0x7100000100": "M"})[0][1])
-        self.assertIn("its status is m, not M", self.stale(table, {"0x7100000100": "m"}, functional=marked)[0][1])
-        self.assertIn("changed since", self.stale(table, {"0x7100000100": "M"}, words(0xD65F03C0), marked)[0][1])
+        self.assertEqual(self.judged(table, {"0x7100000100": "M"}, functional=marked), ([], [], {}))
+        failed, warned, demote = self.judged(table, {"0x7100000100": "M"})
+        self.assertEqual((failed, demote), ([], {}))
+        self.assertIn("not marked NON_MATCHING(functional)", warned[0][1])
+        self.assertIn("its status is m, not M", self.judged(table, {"0x7100000100": "m"}, functional=marked)[1][0][1])
+        # changed code and no mark: demoted, not only warned of (the functional figure counts a behaves row)
+        self.assertEqual(self.judged(table, {"0x7100000100": "M"}, words(0xD65F03C0))[1:], ([], table))
 
-    def test_a_functional_mark_without_a_behaves_row_fails(self):
-        self.assertIn("without a `behaves` verdict",
-                      self.stale({}, {"0x7100000100": "M"}, functional={"0x7100000100"})[0][1])
+    def test_a_functional_mark_without_a_behaves_row_is_a_warning(self):
+        failed, warned, _ = self.judged({}, {"0x7100000100": "M"}, functional={"0x7100000100"})
+        self.assertEqual(failed, [])
+        self.assertIn("without a `behaves` verdict", warned[0][1])
         table = {0x7100000100: self.row(verdict="fail")}
-        self.assertEqual(len(self.stale(table, {"0x7100000100": "M"}, functional={"0x7100000100"})), 1)
+        self.assertEqual(len(self.judged(table, {"0x7100000100": "M"}, functional={"0x7100000100"})[1]), 1)
 
-    def test_rows_that_are_not_a_pass_are_not_checked(self):
-        table = {0x7100000100: self.row(verdict="inconclusive", digest="other")}
-        self.assertEqual(self.stale(table, {}), [])
+    def test_rows_that_claim_nothing_are_not_checked(self):
+        for verdict in ("inconclusive", "fail", equiv_test.STALE):
+            table = {0x7100000100: self.row(verdict=verdict, digest="other")}
+            self.assertEqual(self.judged(table, {"0x7100000100": "m"}), ([], [], {}))
+
+
+class Demote(unittest.TestCase):
+    """equiv_test.demote(): check.py --update's rewrite of a claim whose code changed, to a verdict no figure counts."""
+
+    def row(self, a, verdict="proved", digest="a3:old", **kw):
+        return {"address": f"{a:#x}", "digest": digest, "verdict": verdict, "rules": str(equiv_test.RULES),
+                "detail": "symbolic: unflippable 0123abcd; emulator test: pass", "proof": "symbolic",
+                "crosscheck": "pass", **kw}
+
+    def test_the_row_keeps_its_digest_and_rules_and_loses_its_claim(self):
+        got = equiv_test.demoted(self.row(0x100))
+        self.assertEqual(got["verdict"], equiv_test.STALE)
+        self.assertEqual((got["digest"], got["rules"], got["proof"], got["crosscheck"]),
+                         ("a3:old", str(equiv_test.RULES), "", ""))
+        self.assertIn("was proved (symbolic)", got["detail"])
+        self.assertNotIn("unflippable", got["detail"])   # (tools/unflippable.py reads the note there)
+        self.assertNotIn(",", got["detail"])
+
+    def test_no_figure_counts_a_stale_row(self):
+        import progress
+        table = {0x100: equiv_test.demoted(self.row(0x100)), 0x200: equiv_test.demoted(self.row(0x200, "tested")),
+                 0x300: equiv_test.demoted(self.row(0x300, "behaves"))}
+        for verdict in (equiv_test.PROVED, equiv_test.TESTED, equiv_test.BEHAVES):
+            self.assertEqual(equiv_test.addresses_with(verdict, table), frozenset())
+        rows = [{"address": f"{a:#x}", "status": "m", "size": "8"} for a in (0x100, 0x200)]
+        before = {0x100: self.row(0x100), 0x200: self.row(0x200, "tested")}
+        for t, counted in ((before, 1), (table, 0)):
+            got = progress.tally(rows, verified=equiv_test.addresses_with(equiv_test.PROVED, t),
+                                 tested=equiv_test.addresses_with(equiv_test.TESTED, t))
+            self.assertEqual((got["verified"]["functions"], got["tested"]["functions"]), (counted, counted))
+
+    def test_only_rows_unchanged_since_they_were_read_are_rewritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "equivalence.csv"
+            equiv_test.write_table({0x100: self.row(0x100), 0x200: self.row(0x200), 0x300: self.row(0x300)}, path)
+            seen = equiv_test.read_table(path)
+            now = equiv_test.read_table(path)
+            now[0x200] = self.row(0x200, digest="a3:new")           # judged again meanwhile
+            del now[0x300]                                          # taken out meanwhile
+            equiv_test.write_table(now, path)
+            done = equiv_test.demote({a: seen[a] for a in (0x100, 0x200, 0x300)}, path)
+            after = equiv_test.read_table(path)
+        self.assertEqual(done, [0x100])
+        self.assertEqual(after[0x100]["verdict"], equiv_test.STALE)
+        self.assertEqual(after[0x200]["verdict"], "proved")
+        self.assertNotIn(0x300, after)
+
+    def test_a_minor_with_only_a_stale_row_is_unjudged(self):
+        import check
+        table = {0x100: equiv_test.demoted(self.row(0x100)), 0x200: self.row(0x200)}
+        self.assertEqual(check.unjudged_minors(table, {"0x100": "m", "0x200": "m", "0x300": "m"}), ["0x100", "0x300"])
 
 
 class Prune(unittest.TestCase):
@@ -591,8 +665,10 @@ class Prune(unittest.TestCase):
     def test_check_warns_of_a_fail_or_inconclusive_row_only(self):
         import check
         out = check.leftover_rows(self.table(), self.STATUSES)
-        # the proved, behaves and tested rows are stale_verdicts()'s: an EQUIV failure or an EQUIV-TESTED warning
+        # the proved, behaves and tested rows are stale_verdicts()'s: an EQUIV-STALE warning or a demotion
         self.assertEqual([a for a, _ in out], ["0x100", "0x400"])
+        stale = {**self.table(), 0x700: self.row(0x700, equiv_test.STALE)}   # (a stale row claims nothing)
+        self.assertEqual([a for a, _ in check.leftover_rows(stale, self.STATUSES)], ["0x100", "0x400", "0x700"])
         self.assertEqual(check.leftover_rows(self.table(), {"0x100": "m", "0x300": "m", "0x400": "m"}), [])
 
     def test_check_warns_of_a_minor_function_with_no_row(self):

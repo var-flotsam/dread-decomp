@@ -1,9 +1,7 @@
 """tools/name_check.py: which names point to more than one address. Made-up references; no game data."""
 
 import struct
-import tempfile
 import unittest
-from pathlib import Path
 
 from tools.tests import _path  # noqa: F401
 import name_check
@@ -80,32 +78,31 @@ class Inconsistent(unittest.TestCase):
         # one static at one address, whoever references it, is fine
         self.assertEqual(name_check.shared({("", a): uses[("", a)] * 2}, region), [])
 
-    def test_shared_statics_are_a_ratchet(self):
-        pair = [("_ZZ1fvE1s", []), ("_ZZ1gvE1s", [])]
-        found = [(0x7101d47110, pair), (0x7101d471f8, pair + [("_ZZ1hvE1s", [])])]
-        known = {0x7101d47110: 2, 0x7101d471f8: 2, 0x7101d58740: 3}
-        grown, fewer = name_check.shared_ratchet(found, known)
-        # the known pair passes; one more static at a recorded address fails; a new address fails
-        self.assertEqual([(x, len(s), was) for x, s, was in grown], [(0x7101d471f8, 3, 2)])
-        self.assertEqual(fewer, [(0x7101d58740, 0, 3)])
-        grown, _ = name_check.shared_ratchet(found + [(0x7101d4e558, pair)], known)
-        self.assertEqual([x for x, _s, _w in grown], [0x7101d471f8, 0x7101d4e558])
-        self.assertEqual(name_check.shared_ratchet(found, {0x7101d47110: 2, 0x7101d471f8: 3}), ([], []))
-        # --write-shared's file reads back as the counts it was written from
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "shared_statics.csv"
-            path.write_text(name_check.shared_text(found), encoding="utf-8")
-            self.assertEqual(name_check.read_shared(path), {0x7101d47110: 2, 0x7101d471f8: 3})
-            self.assertEqual(name_check.read_shared(Path(tmp) / "none.csv"), {})
+    def test_shared_statics_are_counted_never_recorded(self):
+        # The 2026-12-15 friction audit, A31: the ratchet file data/shared_statics.csv and its failure are gone.
+        self.assertFalse((name_check.ROOT / "data" / "shared_statics.csv").exists())
+        self.assertFalse(hasattr(name_check, "shared_ratchet"))
 
-    def test_the_recorded_shared_statics_are_in_form(self):
-        text = name_check.SHARED_PATH.read_text(encoding="utf-8")
-        known = name_check.read_shared()
-        self.assertTrue(known)
-        self.assertTrue(all(n >= 2 for n in known.values()))
-        lines = text.splitlines()
-        self.assertEqual(lines[0], "address,symbols")
-        self.assertEqual(lines[1:], [f"0x{x:x},{n}" for x, n in sorted(known.items())])
+    def test_base_lists_the_shared_statics_a_changed_source_references(self):
+        # --base REF: the addresses one of whose statics a source changed since REF references, to read (a report).
+        pair = [("_ZZ1fvE1s", [(0x7101d47110, "src/a.cpp", 0x7100006000)]),
+                ("_ZZ1gvE1s", [(0x7101d47110, "src/b.cpp", 0x7100007000)])]
+        other = [("_ZZ1hvE1s", [(0x7101d471f8, "src/c.cpp", 0x7100008000)]),
+                 ("_ZZ1kvE1s", [(0x7101d471f8, "src/d.cpp", 0x7100009000)])]
+        found = [(0x7101d47110, pair), (0x7101d471f8, other)]
+        self.assertEqual(name_check.touched(found, {"src/b.cpp", "include/x.h"}), [(0x7101d47110, pair)])
+        self.assertEqual(name_check.touched(found, {"src/c.cpp", "src/a.cpp"}), found)
+        self.assertEqual(name_check.touched(found, set()), [])
+
+    def test_an_unreadable_base_stops_before_collecting(self):
+        from unittest import mock
+        with mock.patch.object(name_check, "changed_since", side_effect=RuntimeError("git merge-base failed")), \
+                mock.patch.object(name_check, "collect") as collect, \
+                mock.patch("sys.argv", ["name_check.py", "--version", "2.1.0", "--base", "no-such-ref"]), \
+                mock.patch("builtins.print") as said:
+            self.assertEqual(name_check.main(), 2)
+        collect.assert_not_called()
+        self.assertIn("FAIL name_check: --base no-such-ref: git merge-base failed", said.call_args.args[0])
 
     def test_a_thunk_counts_as_its_target(self):
         words = {0x7100001000: 0x14000004, 0x7100001010: 0xD65F03C0, 0x7100002000: 0x17FFFC00}

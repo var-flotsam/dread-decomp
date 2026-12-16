@@ -16,7 +16,7 @@ from pathlib import Path
 
 from tools.tests import _path  # noqa: F401
 from dread import import_graph
-from dread.import_graph import imports  # noqa: F401  (tools/tests/test_equiv_audit_older_head.py reads it here)
+from dread.import_graph import imports  # noqa: F401  (tools/tests/test_equiv_audit_inputs.py reads it here)
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = ROOT / "tools"

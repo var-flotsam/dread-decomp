@@ -60,20 +60,22 @@ also defines. A listed file that no longer duplicates any definition fails the c
 what it says.
 
 The findings already on main are listed in data/one_definition_known.csv (kind, name, count, sources, reason),
-to be fixed in src/ and then deleted. A listed finding passes when it defines its name exactly `count` ways
-(bodies, types, signatures or objects) in exactly the units `sources` lists, grouped as it groups them (the
-units of one body, type or signature space-separated, the groups separated by ` | `); more ways or a unit the row
-does not list fails (a new unit repeating a known body or type), and fewer of either fails until the row is
-lowered, as does a unit now in another group; a row whose name is defined once now fails (STALE). --base REF
-compares the list with REF's and fails when a row was added, a count raised or a unit added to a row, except a
-real rename: a unit new since REF that takes the place of one the row lost whose file is gone from the tree, with
-the same body or type (in the lost unit's group beside the same other units, or, alone in its group, with the
-lost file's bytes); so fixing one listed unit and adding another file that repeats the known body fails, and
-the list only shrinks (CI runs it against a pull request's base). A revision git cannot read fails, and only a
-revision without the file passes as having nothing to compare. With --only, only the files named are compiled,
-so the rows' lower counts, missing units and stale rows are not judged (a row whose name the subset defines more
-ways, or in a unit the row does not list or groups otherwise, still fails). A source that does not compile
-fails the run.
+to be fixed in src/ and then deleted. A listed finding passes when the units `sources` lists define its name
+exactly `count` ways (bodies, types, signatures or objects), grouped as the row groups them (the units of one
+body, type or signature space-separated, the groups separated by ` | `); a listed unit that now defines it
+another way, a listed unit gone, or fewer ways fail until the row is corrected or lowered, and a row whose name
+is defined once now fails (STALE). A unit the row does not list *joins* the known row and passes, whatever body or
+type it brings (JOINED, printed with the finding): while the port is on hold a byte match that inlines a known
+name is never held for it (the 2026-12-15 friction audit, package 14; B30: three matches, 4.9 KB, and
+0x710059de30 were held so). Add the unit to the row when convenient; nothing fails until then. A name not in the
+list still fails, and so does a row that lists no units (it would pass every unit). --base REF compares the list
+with REF's and fails when a row was added (a new name: fix the source instead), when the units a row listed at
+REF are counted more ways than REF counted them (a listed unit's body or type changed), or when a row's count is
+raised by more than the ways the units that joined it bring (a group of their own each); a row that gains units,
+with the ways they bring, passes (JOINED), and so does a renamed unit. A revision git cannot read fails, and only
+a revision without the file passes as having nothing to compare. With --only, only the files named are compiled,
+so the rows' lower counts, missing units and stale rows are not judged (a row whose listed units the subset finds
+more ways, or groups otherwise, still fails). A source that does not compile fails the run.
 
 Objects and IR go to build/port/one_definition/<worktree>-<hash of its path>/ (one folder per worktree, so two
 worktrees sharing build/ through a junction never read each other's objects; with --objects, elsewhere), the
@@ -988,11 +990,15 @@ def format_groups(groups) -> str:
 def parse_known(text: str) -> dict[tuple[str, str], dict]:
     """data/one_definition_known.csv's text: (kind, name) -> {count, sources, groups, reason}. `groups` are the
     units the finding involves, grouped by what they agree on (format_groups); `sources` their union. Both are
-    None for a list written before the column."""
+    None for a list written before the column. A row that lists no units is refused (SystemExit): every unit would
+    join it (judge), so it would pass any finding of its name."""
     out = {}
     for r in csv.DictReader(io.StringIO(text)):
         field_ = r.get("sources")
         groups = None if field_ is None else [frozenset(g.split()) for g in field_.split("|") if g.strip()]
+        if groups == []:
+            raise SystemExit(f"one definition: {KNOWN_REL}: the row {r['kind']} {r['name']} lists no units; list the "
+                             "units that define it (`sources`), or delete the row")
         out[(r["kind"], r["name"])] = {"count": int(r["count"]), "reason": r["reason"], "groups": groups,
                                        "sources": None if groups is None else set().union(*groups)}
     return out
@@ -1006,30 +1012,52 @@ def known(path: Path | None = None) -> dict[tuple[str, str], dict]:
     return parse_known(path.read_text(encoding="utf-8"))
 
 
+def restricted(kind: str, groups: list[frozenset[str]], units: set[str]) -> tuple[int, list[frozenset[str]]]:
+    """(how many ways, their groups) of a finding's or a row's groups seen through `units` alone: what the units a
+    known row lists do, whatever units joined it since (a STRONG finding counts its objects)."""
+    kept = [g & units for g in groups if g & units]
+    return (len(set().union(*kept)) if kind == "STRONG" else len(kept)), kept
+
+
+def joined(finding: dict, rows: dict[tuple[str, str], dict]) -> list[str]:
+    """The units of a finding that its known row does not list: they join the row and pass (none for a name not in
+    the list, or a row written before the `sources` column)."""
+    row = rows.get((finding["kind"], finding["name"]))
+    if row is None or row.get("sources") is None:
+        return []
+    return sorted(set(finding["sources"]) - row["sources"])
+
+
 def judge(findings: list[dict], rows: dict[tuple[str, str], dict], partial: bool = False) -> list[str]:
-    """Per finding, why it fails ("" when its row in the known list covers it exactly). A row's count is the
-    number of ways the name is defined and its sources the units involved; a finding with more ways, or with a
-    unit the row does not list (a new unit repeating a known body or type), fails, and so does one with fewer
-    of either, so that the row is lowered and no slack is left for another copy. `partial` (a run over some of
-    the sources) passes fewer."""
+    """Per finding, why it fails ("" when its row in the known list covers it). A row's count is the number of ways
+    the units it lists define the name and its groups how they agree; the units it lists defining the name more
+    ways, or grouped otherwise, fails, and so do fewer ways or a listed unit gone, so that the row is lowered and no
+    slack is left. A unit the row does not list joins it and passes (joined(); the module docstring). `partial` (a
+    run over some of the sources) passes fewer. A row written before the `sources` column is judged by its count."""
     out = []
     for f in findings:
         row = rows.get((f["kind"], f["name"]))
-        n = count(f)
-        srcs = set(f["sources"])
-        listed = row["sources"] if row and row.get("sources") is not None else srcs
         if row is None:
             out.append("not in the known list")
+            continue
+        if row.get("sources") is None:
+            n = count(f)
+            out.append(f"{n} now, the known list says {row['count']}" if n > row["count"] else
+                       f"{n} now: lower its row's count from {row['count']} to {n}" if n < row["count"] and not partial
+                       else "")
+            continue
+        listed = row["sources"]
+        n, groups = restricted(f["kind"], finding_groups(f), listed)
+        if not listed:   # parse_known refuses such a row; one built otherwise is no wildcard either
+            out.append("its row lists no units: list the units that define it")
         elif n > row["count"]:
-            out.append(f"{n} now, the known list says {row['count']}")
-        elif srcs - listed:
-            out.append("units its row does not list: " + " ".join(sorted(srcs - listed)))
+            out.append(f"the units its row lists define it {n} ways now, the known list says {row['count']}")
+        elif listed - set(f["sources"]) and not partial:
+            out.append("take off its row: " + " ".join(sorted(listed - set(f["sources"]))))
         elif n < row["count"] and not partial:
             out.append(f"{n} now: lower its row's count from {row['count']} to {n}")
-        elif listed - srcs and not partial:
-            out.append("take off its row: " + " ".join(sorted(listed - srcs)))
-        elif row.get("groups") is not None and not grouped_alike(finding_groups(f), row["groups"], partial):
-            out.append("its units are grouped otherwise now: " + format_groups(finding_groups(f)))
+        elif row.get("groups") is not None and not grouped_alike(groups, row["groups"], partial):
+            out.append("its listed units are grouped otherwise now: " + format_groups(groups))
         else:
             out.append("")
     return out
@@ -1057,69 +1085,44 @@ def stale_rows(rows: dict[tuple[str, str], dict], findings: list[dict], partial:
     return sorted(key for key in rows if key not in found)
 
 
-class Tree:
-    """What the ratchet asks git about a rename: a path at the base, a path now, and two files' contents."""
-
-    def __init__(self, base: str):
-        self.base = base
-
-    def existed(self, path: str) -> bool:
-        return _git("cat-file", "-e", f"{self.base}:{path}").returncode == 0
-
-    def exists(self, path: str) -> bool:
-        return (ROOT / path).is_file()
-
-    def same_content(self, old: str, new: str) -> bool:
-        """Whether `new` in the working tree has the bytes `old` had at the base (git's blob ids)."""
-        a = _git("rev-parse", "--verify", "--quiet", f"{self.base}:{old}")
-        b = _git("hash-object", "--", new)
-        return a.returncode == 0 and b.returncode == 0 and a.stdout.strip() == b.stdout.strip()
+def brought(kind: str, groups: list[frozenset[str]], listed: set[str]) -> int:
+    """How many ways the units a row gained bring to it: its groups with none of the units it `listed` before
+    (a body, type or signature of their own), or for a STRONG row its objects beyond the listed ones."""
+    if kind == "STRONG":
+        return len(set().union(*groups) - listed)
+    return sum(1 for g in groups if not g & listed)
 
 
-def renamed(p: str, old: dict, row: dict, lost: list[str], tree: Tree | None) -> str | None:
-    """The unit a row lost that `p` (a unit the row gained) is a rename of, or None. It must be a real rename:
-    `p` new since the base, the lost unit's file gone from the tree (not merely fixed), and the same body or type
-    as the lost unit had, shown by the groups: `p` stands in the lost unit's group with the same other units
-    (whose bodies or types the full run checked equal), or, a group of its own, `p` has the lost file's bytes."""
-    if tree is None or tree.existed(p) or not old.get("groups") or not row.get("groups"):
-        return None
-    now_group = next(g for g in row["groups"] if p in g)
-    for q in lost:
-        if tree.exists(q):
-            continue
-        was = next(g for g in old["groups"] if q in g)
-        if now_group - {p} == was - {q} and (len(was) > 1 or tree.same_content(q, p)):
-            return q
-    return None
-
-
-def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict], tree: Tree | None = None
-            ) -> list[str]:
-    """The known list's rows that are new, counted higher, or list a unit the base's row does not: each fails,
-    unless the unit is a rename of one the row lost (renamed(); `tree` answers git's part, and without it no
-    unit added passes)."""
-    out = []
+def ratchet(base: dict[tuple[str, str], dict], head: dict[tuple[str, str], dict]) -> tuple[list[str], list[str]]:
+    """(failures, joins) of the known list against the base's. A new row fails (a new name: fix the source instead),
+    and so does a row whose units the base's row listed are counted more ways now than the base counted them (one
+    of them defines the name another way), or whose count is above the base's by more than the ways its joining
+    units bring (brought(); the count is read as written, never only from the groups). A row that gains units, with
+    whatever ways they bring, is a join and passes: a renamed unit is one too (the module docstring). A row on
+    either side written before the `sources` column is judged by its count."""
+    failures, joins = [], []
     for key, row in sorted(head.items()):
         old = base.get(key)
         if old is None:
-            out.append(f"{key[0]} {key[1]}: a new row ({row['count']}); fix the source instead")
+            failures.append(f"{key[0]} {key[1]}: a new row ({row['count']}); fix the source instead")
             continue
-        if row["count"] > old["count"]:
-            out.append(f"{key[0]} {key[1]}: count raised from {old['count']} to {row['count']}")
-        if old.get("sources") is None:
+        if old.get("sources") is None or row.get("sources") is None:
+            if row["count"] > old["count"]:
+                failures.append(f"{key[0]} {key[1]}: count raised from {old['count']} to {row['count']}")
             continue
-        now = row.get("sources") or set()
-        lost = sorted(old["sources"] - now)
-        added = []
-        for p in sorted(now - old["sources"]):
-            q = renamed(p, old, row, lost, tree)
-            if q is None:
-                added.append(p)
-            else:
-                lost.remove(q)
+        ways, _ = restricted(key[0], row["groups"] or [], old["sources"])
+        allowed = old["count"] + brought(key[0], row["groups"] or [], old["sources"])
+        if ways > old["count"]:
+            failures.append(f"{key[0]} {key[1]}: the units it listed are counted {ways} ways now, {old['count']} at "
+                            "the base (one of them defines it another way)")
+        elif row["count"] > allowed:
+            failures.append(f"{key[0]} {key[1]}: count raised from {old['count']} to {row['count']}, and the units "
+                            f"that joined it bring {allowed - old['count']} ways (at most {allowed})")
+        added = sorted(row["sources"] - old["sources"])
         if added:
-            out.append(f"{key[0]} {key[1]}: units added: {' '.join(added)}")
-    return out
+            joins.append(f"{key[0]} {key[1]}: joined by {' '.join(added)}"
+                         + (f" (count {old['count']} -> {row['count']})" if row["count"] != old["count"] else ""))
+    return failures, joins
 
 
 def _git(*args: str) -> subprocess.CompletedProcess:
@@ -1154,12 +1157,14 @@ def base_check(ref: str) -> int:
         print(f"one definition --base: {KNOWN_REL} is new against {fork[:12]} ({len(head)} rows): nothing to compare")
         return 0
     base = parse_known(base_text)
-    failures = ratchet(base, head, Tree(fork))
+    failures, joins = ratchet(base, head)
     for line in failures:
         print("RAISED     " + line)
+    for line in joins:
+        print("JOINED     " + line)
     lowered = sum(1 for k, r in base.items() if k not in head or head[k]["count"] < r["count"])
-    print(f"one definition --base: {len(head)} rows, {len(failures)} added or raised, {lowered} lowered or removed,"
-          f" against {fork[:12]}")
+    print(f"one definition --base: {len(head)} rows, {len(failures)} added or raised, {len(joins)} joined, {lowered} "
+          f"lowered or removed, against {fork[:12]}")
     return 1 if failures else 0
 
 
@@ -1250,8 +1255,8 @@ def main() -> int:
     ap.add_argument("--json", default=None, help="write the findings here too")
     ap.add_argument("--time-limit", type=float, default=600, help="seconds one compile step may take (default 600)")
     ap.add_argument("--base", default=None,
-                    help="only compare data/one_definition_known.csv with REF's: fail on a row added, a count raised"
-                         " or a unit added to a row")
+                    help="only compare data/one_definition_known.csv with REF's: fail on a row added, or on the units a"
+                         " row listed counted more ways; a unit added to a row joins it and passes")
     args = ap.parse_args()
 
     if args.base:
@@ -1298,9 +1303,11 @@ def main() -> int:
     for src, why in sorted(failed.items()):
         print(f"NOT COMPILED {src}: {why}")
     for f, verdict in zip(findings, verdicts):
-        label = f["kind"] if verdict else "known"
+        joins = [] if verdict else joined(f, rows)
+        label = f["kind"] if verdict else "joined" if joins else "known"
         print(f"{label:10s} {f['kind'] + ' ' if not verdict else ''}{f['name']}  {demangled.get(f['name'], f['name'])}"
-              + (f"  ({verdict})" if verdict else ""))
+              + (f"  ({verdict})" if verdict else "")
+              + (f"  (units its row does not list, which join it: {' '.join(joins)})" if joins else ""))
         if f["kind"] == "BODIES":
             for i, group in enumerate(f["groups"], 1):
                 print(f"             body {i}: " + "  ".join(group))
@@ -1319,15 +1326,18 @@ def main() -> int:
         print(f"STALE      {src}  is listed in port/sample_duplicates.txt but duplicates no definition: take it off the list")
     failing = [f for f, v in zip(findings, verdicts) if v]
     counts = {k: sum(1 for f in failing if f["kind"] == k) for k in KINDS}
+    joins = sum(1 for f, v in zip(findings, verdicts) if not v and joined(f, rows))
     print("one definition: " + ", ".join(f"{k} {v}" for k, v in counts.items())
           + f", STALE {len(stale) + len(gone)}, NOT COMPILED {len(failed)};"
-            f" {len(findings) - len(failing)} known ({rel(KNOWN)})")
+            f" {len(findings) - len(failing)} known ({rel(KNOWN)}), {joins} of them joined by units their row does"
+            " not list")
     if args.json:
         out = Path(args.json)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"objects": len(units), "not_compiled": failed, "left_out": sorted(left_out),
                                    "partial": partial,
-                                   "findings": [dict(f, verdict=v) for f, v in zip(findings, verdicts)],
+                                   "findings": [dict(f, verdict=v, joined=[] if v else joined(f, rows))
+                                                for f, v in zip(findings, verdicts)],
                                    "stale_samples": stale, "stale_known": [list(k) for k in gone], "counts": counts},
                                   indent=1) + "\n", encoding="utf-8")
     if not args.no_compile and not args.keep and not args.objects:

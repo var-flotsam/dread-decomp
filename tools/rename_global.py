@@ -34,7 +34,7 @@ often bound to another address). A global with two readable spellings is refused
 
 Gates: a rename changes no code. After one, `python tools/check.py --version <ver> --update` reports no REGRESSION
 and no RELOC line, data/equivalence.csv's verdicts stay current (the digest spells a mapped global as its
-placeholder), and `python tools/decl_check.py --strict --base origin/main` passes. `--check` (CI's policy job)
+placeholder), and `python tools/decl_check.py --conflicts --base origin/main` passes. `--check` (CI's policy job)
 verifies the map and that no hand-written code still spells a mapped global's placeholder or label.
 
 Usage:
@@ -305,7 +305,7 @@ def rename_global(address: int, new: str, reason: str, dry_run: bool, source: st
         rename.write(p, t)
     global_names.write(rows)
     print("next: python tools/check.py --version <ver> --update (no REGRESSION, no RELOC), python "
-          "tools/decl_check.py --strict --base origin/main, python tools/rename_global.py --check")
+          "tools/decl_check.py --conflicts --base origin/main, python tools/rename_global.py --check")
     return 0
 
 
