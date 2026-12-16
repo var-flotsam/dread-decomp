@@ -21,10 +21,11 @@ procedure then merges the train's own pull request like any other.
 
 1. **Is it yours to merge?** The coordinator of a piece of work merges it, a sweeping revision of `main`
    included: say in the pull request that it is one and why it merges (the owner's decision of 2026-12-15 on the
-   friction audit's 2.9). Two kinds stay the owner's: a pull request that touches `.claude/settings.json` or
-   `tools/hooks/` waits for the owner's review, and one that decides an L or S matter (what keeps game data, keys
-   and listings out of git and releases; the owner's own hooks, permission mode and deny lists) or a new relocation
-   class is the owner's call. When unsure, ask, and do not run the script.
+   friction audit's 2.9; CLAUDE.md's older line, that the owner merges them, goes with #1283). Two kinds stay the
+   owner's: a pull request that touches `.claude/settings.json` or `tools/hooks/` waits for the owner's review,
+   and one that decides an L or S matter (what keeps game data, keys and listings out of git and releases; the
+   owner's own hooks, permission mode and deny lists) or a new relocation class is the owner's call. When unsure,
+   ask, and do not run the script.
 2. **Skips** need no reading of logs (friction audit A04, 2026-12-15). `tools/merge_ready.py` counts one only where
    neither the repository variable nor the pull request's own copy of a workflow can have caused it (GitHub runs
    the pull request's copy; review of #1277):
