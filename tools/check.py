@@ -133,16 +133,28 @@ this file imports (its verdicts and report too) re-diffs every object once. The 
 process imported and runs (tools/dread/loaded_code.py: each module compiled from the bytes recorded, never from
 __pycache__), not the files when the key is taken after the lock's wait, and a run that imports a tools/ module later
 with other bytes than its key read keeps none of its diffs (exit 1, "run it again"). A run and its workers refuse
-code of the repository the key cannot hold (loaded_code's rule): code run before loaded_code.install() besides the
-program's own imports (a module or package of the repository imported first holds at most its docstring); a module
-file that is not Python source, such as a stray tools/<name>.pyc that would shadow a package; sourceless or native code
-or a .pth file loaded by its location; a file run outside the import system; a module the key's import graph does not
-reach; a file of the repository run by a child Python process. The run stops, naming the file and why, and keeps none
-of its diffs (exit 1; running again does not help until the file changes). The key does not hold, and nothing refuses:
-a data file a diff reads that diff_inputs does not list (each is added there by hand), code made from a file's text or
-bytes and run under another name, the packages' bytes (their versions are keyed), and code that tampers with the
-process's own state; tools/dread/loaded_code.py lists these. The nightly `--no-cache` run, which rebuilds and rediffs
-everything, is the backstop for all of them. The last DIFF_SLOTS diffs of an object are
+code of the repository the key cannot hold (loaded_code's rule; its docstring says exactly what is refused): at
+loaded_code.install(), another module of the repository imported by then that holds more than its docstring, a
+module of the repository named like one imported from elsewhere and not built in, and any statement of the program
+before the call but its docstring, its imports (no `as`) of the standard library and of loaded_code and its sys.path
+line; a module file that is not Python source, such as a stray tools/<name>.pyc that would shadow a package; code
+compiled from a file of the repository and run other than by loaded_code's loader (runpy, spec_from_file_location,
+exec of a code object); the opening, other than by loaded_code, of a file of the repository named as sourceless,
+native or zipped code or a .pth file (.pyc .pyo .pyd .so .dll .zip .egg .whl .pth, as written or as Windows reads
+the name: x.zip., x.zip::$DATA); an extension module or a ctypes library loaded from the repository; a child process
+whose program, or the program after a shell's /c or -c, is a Python interpreter whose script (whatever file, folder
+or zip it names) or -m module is the repository's, or is a file of the repository with a script's suffix; a module
+the key's import graph does not reach. The run stops, naming the file and why, and keeps none of its diffs (exit 1;
+running again does not help until the file changes). The key does not hold, and nothing refuses: a data file a diff
+reads that diff_inputs does not list (each is added there by hand); code made from a file's text or bytes and run
+under another name (exec(Path(...).read_text())); a zipimporter or a sourceless loader over a file named with
+another suffix; a module of the repository that an import before install() tries and that raises ImportError after
+doing its work (a stray tools/fcntl.py, which `import subprocess` tries on Windows), or a sitecustomize.py that does
+so in a pool's worker; a child that runs code of the repository its command does not name as above (code given with
+-c, an interpreter started through another program); the packages' bytes (their versions are keyed) and a package
+imported only by a name built at run time; and code that tampers with the process's own state;
+tools/dread/loaded_code.py lists these. The nightly `--no-cache` run, which rebuilds and rediffs everything, is the
+backstop for all of them. The last DIFF_SLOTS diffs of an object are
 kept (`<obj>.diff.json`, the newest, which tools/progress.py and others read; `<obj>.diff-1.json`, `<obj>.diff-2.json`,
 the ones before it), so going back to a branch or an input reuses its diff, by renaming files. Objects still to diff
 are diffed in a pool of --jobs processes (diff_all, DiffSetup), each of which loads the function list, the original

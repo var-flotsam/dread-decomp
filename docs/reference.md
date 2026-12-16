@@ -281,15 +281,26 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   run imported them, so any edit of that code, a comment or the report included, diffs every object again once.
   Those modules run from the bytes keyed, never from `__pycache__` (`tools/dread/loaded_code.py`). Run as the program
   (and in its pool's workers), `check.py` and `name_check.py` refuse code of the repository the key cannot hold, with
-  the file named, and keep no diff: code run before `loaded_code.install()` besides the program's own imports (the
-  `dread` package holds its docstring alone), a module file that is not a `.py` file (a stray `tools/<name>.pyc`
-  would shadow the package of that name), sourceless or native code or a `.pth` file loaded by its location, a file
-  run outside the import statements, a module the key's import graph does not reach, or a file of the repository run
-  by a child Python process. Running again does not help until that file is taken out or changed. Outside the key,
-  and refused by nothing: a data file a diff reads that `diff_inputs` does not list (add each new one there), code
-  made from a file's text or bytes (`exec(Path(...).read_text())`), the packages' bytes (keyed by version), and code
-  that tampers with the process itself; `loaded_code.py`'s docstring lists them. The nightly `--no-cache` run is the
-  backstop.
+  the file named, and keep no diff (`loaded_code.py`'s docstring says exactly what): at `loaded_code.install()`,
+  another module of the repository imported by then that holds more than its docstring (the `dread` package holds
+  its docstring alone), a module of the repository named like one imported from elsewhere and not built in, and any
+  statement of the program before the call but its docstring, its imports (no `as`) of the standard library and of
+  `loaded_code`, and its `sys.path` line; a module file that is not a `.py` file (a stray `tools/<name>.pyc` would
+  shadow the package of that name); code compiled from a file of the repository and run other than through the
+  import statements (`runpy`, `spec_from_file_location`, `exec` of a code object); the opening, other than by
+  `loaded_code`, of a file of the repository named `.pyc`, `.pyo`, `.pyd`, `.so`, `.dll`, `.zip`, `.egg`, `.whl` or
+  `.pth`, as written or as Windows reads the name (`x.zip.`, `x.zip::$DATA`); an extension module or a `ctypes`
+  library loaded from the repository; a child process whose program, or the program after a shell's `/c` or `-c`,
+  is a Python interpreter running a script (any file, folder or zip) or `-m` module of the repository, or is a file
+  of the repository named `.py`, `.pyw`, `.pyc`, `.pyz` or `.zip`; and a module the key's import graph does not
+  reach. Running again does not help until that file is taken out or changed. Outside the key, and refused
+  by nothing: a data file a diff reads that `diff_inputs` does not list (add each new one there); code made from a
+  file's text or bytes (`exec(Path(...).read_text())`); a zipimporter or a sourceless loader over a file named with
+  another suffix; a module of the repository that an import before `install()` tries and that raises `ImportError`
+  after doing its work (a stray `tools/fcntl.py`), or a `sitecustomize.py` doing so in a pool's worker; a child that
+  runs code of the repository its command does not name so (`-c` text, an interpreter started through another
+  program); the packages' bytes (keyed by version) and a package imported only by a name built at run time; and code
+  that tampers with the process itself. The nightly `--no-cache` run is the backstop.
 - **`.claude/` comes from the main checkout:** Claude Desktop worktree sessions load settings, agents, skills
   and hooks from the main checkout, not their worktree; `merge.sh` fast-forwards it after a merge when it is
   safe (`tools/merge_main.py fast-forward`; `docs/maintaining.md`, "Merging a pull request").

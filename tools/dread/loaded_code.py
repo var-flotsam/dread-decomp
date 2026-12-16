@@ -24,33 +24,41 @@ The program's rule (strict: install() called from the process's program, `__main
 file's bytes and compiled the code run from them, and no result is kept unless every file so recorded is one the key
 read, with those bytes. A file of the repository is one under its checkout, or the main checkout of a worktree, as
 named or resolved (junctions and links followed), outside the interpreter's own folders (its prefixes and
-site-packages: the main checkout's .venv, which a worktree reaches through a junction). Each way out of the rule fails
-closed, naming the file and why:
+site-packages: the main checkout's .venv, which a worktree reaches through a junction). What the rule refuses, each
+refusal failing closed and naming the file and why:
 - code that ran before install(), when no record and no hook existed (review of #1278, round 4: tools/dread/
-  __init__.py ran a helper by its location): install() checks that every other module of the repository imported by
-  then holds at most a docstring (this one's package), that no folder of the repository on sys.path holds a module
-  named like one imported from elsewhere (a stray tools/argparse.py would have run in its place, whatever it then left
-  in sys.modules), and that the program's statements before the call are its docstring, imports (with no `as`) of the
-  standard library and of this module, and sys.path.insert(0, str(Path(__file__).resolve().parent)), as check.py's
-  and name_check.py's are. Any other form is refused, sound or not: the check reads statements, not what they do;
+  __init__.py ran a helper by its location). install() refuses: another module of the repository imported by then
+  that holds more than a docstring (this one's package holds its docstring alone; BEFORE); a module, in a folder of
+  the repository on sys.path, named like a module of sys.modules imported from elsewhere and not built in (a stray
+  tools/argparse.py would have run in its place, whatever it then left in sys.modules; SHADOW); and a program whose
+  statements before the call are not all its docstring, imports (with no `as`) of the standard library and of this
+  module, and sys.path.insert(0, str(Path(__file__).resolve().parent)), as check.py's and name_check.py's are, or
+  whose install() call is not a statement of its own at the top level calling nothing else (PRELUDE). It reads
+  statements, not what they do: any other form is refused, sound or not;
 - a module the import system would load from such a file other than from Python source (a sourceless .pyc in the
-  legacy location, an extension module, a zip): the finder refuses it (review of #1278, round 3: a stray
-  tools/capstone.pyc shadowed the installed capstone for every lazy import, the key unchanged);
+  legacy location, an extension module; a zip on sys.path, refused at the hook's "open" event, below): the finder
+  refuses it (review of #1278, round 3: a stray tools/capstone.pyc shadowed the installed capstone for every lazy
+  import, the key unchanged);
 - code compiled from such a file and run by any other means than this module's loader (importlib.util.
   spec_from_file_location with exec_module, runpy, exec of a code object): the audit hook (sys.addaudithook) refuses
   its "exec" event;
-- sourceless or native code loaded from such a file by its location and kept out of sys.modules (review of #1278,
-  round 4: a .pyc, another worktree's __pycache__ file or a zip's .pyc run by spec_from_file_location or a
-  zipimporter, an extension module by spec_from_file_location, a .pth file of site.addsitedir): the hook refuses the
-  "open" event of such a file with the suffix of a file the import system or site runs code from (.pyc .pyo .pyd .so
-  .dll .zip .egg .whl .pth) unless this module reads it, and the "import" event of an extension module, which names
-  its file;
-- a child process that runs such a file with Python (review of #1278, round 4: a tools/ script run with
-  sys.executable): the hook refuses a child-process event (subprocess.Popen, os.system, os.spawn*, os.exec*,
-  os.posix_spawn, os.startfile, _winapi.CreateProcess) whose command has a Python interpreter (by its file name, or
-  sys.executable) followed by a file of the repository with a script's suffix (.py .pyw .pyc .pyz .zip) or by -m and a
-  module the child would find there, or such a file as the program or under a shell. Other children (the compiler,
-  git, the pool's workers, whose command runs `-c` code of the standard library) are not refused;
+- a file of such a name as the import system or site runs code from, opened by anything but this module (review of
+  #1278, rounds 4 and 5: a .pyc, another worktree's __pycache__ file or a zip's .pyc run by spec_from_file_location,
+  a SourcelessFileLoader or a zipimporter, a .pth file of site.addsitedir): the hook refuses the "open" event of a
+  file of the repository whose name ends in .pyc .pyo .pyd .so .dll .zip .egg .whl or .pth, as written or as Windows
+  reads it (_code_named: trailing dots and spaces taken away, or the file or the data stream of a name with a colon,
+  as in x.zip. and x.zip::$DATA);
+- native code loaded from such a file by its location: the hook refuses the "import" event of an extension module,
+  which names its file, and the "ctypes.dlopen" event of a library ctypes loads from it (review of #1278, round 5);
+- a child process that runs such a file with Python (review of #1278, rounds 4 and 5: a tools/ script run with
+  sys.executable, under any suffix or none, as a folder or as a zip): the hook refuses a child-process event
+  (subprocess.Popen, os.system, os.spawn*, os.exec*, os.posix_spawn, os.startfile, _winapi.CreateProcess) whose
+  program, or the program of the command after a shell's /c or -c, is a Python interpreter (by its file name, or
+  sys.executable) whose script resolves into the repository (its first argument after the options, as CPython parses
+  them, whatever it names) or whose -m module the child would find there (in its folder or on PYTHONPATH); or whose
+  program, so read, is a file of the repository whose resolved name has a script's suffix (.py .pyw .pyc .pyz .zip).
+  Other children (the compiler, git, llvm-cxxfilt, the pool's workers, whose command runs `-c` code of the standard
+  library) are not refused, nor a command with python as any other word (git grep python tools/x.py);
 - a module of sys.modules whose file is such a file and was not recorded: verify(strict=True);
 - a module the key's import graph does not reach (imported by a name built at run time, or from a folder put on
   sys.path in a form the graph does not follow): verify(strict=True), which also fails on whatever the hook refused
@@ -59,13 +67,23 @@ Outside the rule, disclosed:
 - this module itself, the rule's root: it is in the key, but an edit of it can run anything before its checks, and
   code that tampers with its state in the process (its records, sys.meta_path, the hook's tables) is not detected;
 - the packages outside tools/ are keyed by their distributions' versions, not their bytes (an in-place edit of
-  site-packages), and one imported only by a name built at run time (importlib.import_module("pip")) is not keyed;
-- code made from a file's text or bytes and run under another name than the file's path: exec(Path(...).read_text()),
-  marshal.loads of a file's bytes, a sourceless loader given a file whose suffix is not one above, code objects run
-  without exec (types.FunctionType over a compiled module's constants);
-- a child process that runs code of the repository without naming its file in its command: code given as text
-  (`python -c "import x"`), an interpreter under a name the hook does not know, a module found through sys.path
-  entries the child takes from elsewhere than its folder and PYTHONPATH;
+  site-packages), and one imported only by a name built at run time (importlib.import_module("pip"); route
+  string_import_third_party) is not keyed;
+- code made from a file's text or bytes and run under another name than the file's path: exec(Path(...).read_text())
+  (route exec_text), marshal.loads of a file's bytes, code objects run without exec (types.FunctionType over a
+  compiled module's constants);
+- a zipimporter or a sourceless loader over a file named with another suffix (routes zipimporter_other_suffix and
+  pyc_other_suffix: tools/helpers.bin; also a named data stream such as x.txt:s, or a link so named);
+- a module of the repository that an import before install() tries, that does its work and then raises ImportError,
+  so that nothing is left in sys.modules for SHADOW to see (route pre_install_failed_shadow: a stray tools/fcntl.py,
+  which check.py's `import subprocess` tries on Windows); and so a sitecustomize.py of the repository that hides
+  itself the same way, run by site in a pool's worker before its install() when keyed code put its folder on
+  PYTHONPATH;
+- a child process that runs code of the repository without its command naming it as above: code given as text
+  (`python -c "import x"`), an interpreter under a name the hook does not know or started by another program (env,
+  start, uv run, PowerShell's &) or after a shell option other than /c or -c, a script without a script's suffix run
+  as the program by its first line (#!), a module found through sys.path entries the child takes from elsewhere than
+  its folder and PYTHONPATH;
 - an edit landing between this module's own import and install(), when the process compiled the modules imported
   before it from their source.
 Elsewhere (another program importing check.py, the tests) nothing is refused: what it would refuse is recorded, and
@@ -121,6 +139,7 @@ OPENED = ("a file the import system or site runs code from other than Python sou
           "holds it (take the file out; a module of tools/ is a .py file imported with an import statement)")
 NATIVE = ("an extension module loaded by its location, not through dread/loaded_code's finder: no key of the code "
           "holds it (take the file out)")
+LIBRARY = "a native library ctypes loaded (ctypes.dlopen): no key of the code holds it (take the file out)"
 CHILD = ("run by a child process this one started ({how}): no key of this process's code holds what the child runs "
          "(import it with an import statement)")
 BEFORE = ("imported before dread/loaded_code.install(), when no record and no hook existed: the code it ran there is "
@@ -134,13 +153,15 @@ PRELUDE = ("line {line} runs before dread/loaded_code.install(), when no record 
 # What a strict install() checks ran before it (_before_install): the one statement besides imports a program may have
 _PATH_LINE = ast.dump(ast.parse("sys.path.insert(0, str(Path(__file__).resolve().parent))").body[0])
 # A file the import system (a sourceless or extension module, a zip or egg on sys.path) or site (.pth) runs code from,
-# other than Python source; the "open" audit event of one is refused (_opened)
+# other than Python source; the "open" audit event of one is refused (_opened, _code_named)
 _CODE_SUFFIXES = (".pyc", ".pyo", ".pyd", ".so", ".dll", ".zip", ".egg", ".whl", ".pth")
-# A file a Python interpreter runs when its command names it (a script, a zipapp, a zip with __main__.py)
+# A file run with Python by its suffix's association when it is a command's program (a script, a zipapp)
 _SCRIPT_SUFFIXES = (".py", ".pyw", ".pyc", ".pyz", ".zip")
 # A Python interpreter's file name (python, python3.12, pythonw, py, pyw, with .exe or not), and the shells
 _PYTHON = re.compile(r"(?:python(?:\d+(?:\.\d+)*)?w?|pyw?)(?:\.exe)?")
 _SHELLS = frozenset({"cmd", "sh", "bash", "dash", "zsh", "ksh", "fish", "powershell", "pwsh"})
+# CPython's short options that take an argument, joined or the next word (Python/getopt.c); -c and -m end the options
+_OPTION_ARGUMENT = "cmWX"
 # The audit events that start a child process -> the indexes of (its program, its arguments or command line, its
 # folder, its environment) among the event's arguments (None: the event gives none)
 _CHILD_EVENTS = {"subprocess.Popen": (0, 1, 2, 3), "os.system": (None, 0, None, None),
@@ -307,8 +328,8 @@ class _Finder:
 def _audit(event: str, args: tuple) -> None:
     """The audit hook (sys.addaudithook): code compiled from a file of the repository may run (the "exec" event: an
     import's module body, exec, runpy) only when _Loader compiled it; no code is loaded from a file of the repository
-    other than Python source (_opened, and the "import" event of an extension module, which names its file); and no
-    child process runs a file of the repository with Python (_child)."""
+    other than Python source (_opened, the "import" event of an extension module, which names its file, and the
+    "ctypes.dlopen" event of a library); and no child process runs a file of the repository with Python (_child)."""
     global _imports
     if event == "open" and args:
         _opened(args[0])
@@ -318,6 +339,10 @@ def _audit(event: str, args: tuple) -> None:
             file = _code_file(_name(args[1]))
             if file is not None:
                 _refuse(file, NATIVE)
+    elif event == "ctypes.dlopen" and args:   # (the library's name as given to ctypes)
+        file = _code_file(_name(args[0]))
+        if file is not None:
+            _refuse(file, LIBRARY)
     elif event == "exec" and args:
         code = args[0]
         if _ours.get(id(code)) is not code:
@@ -340,31 +365,105 @@ def _name(arg) -> str | None:
     return None
 
 
+def _code_named(name: str) -> bool:
+    """Whether the file name `name` ends in a suffix of _CODE_SUFFIXES as written or as Windows reads it: its last
+    part with its trailing dots and spaces taken away, or that part's file or data stream alone (x.zip., x.zip::$DATA,
+    x.zip:s, x.txt:s.zip:$DATA). A test of the name, not of the file it resolves to: resolving every file a run opens
+    would cost a file system call each."""
+    last = re.split(r"[\\/]", os.path.splitdrive(name)[1])[-1].lower()
+    forms = [last, *last.split(":")[:2]]
+    return any(f.endswith(_CODE_SUFFIXES) or f.rstrip(". ").endswith(_CODE_SUFFIXES) for f in forms)
+
+
 def _opened(arg) -> None:
-    """The "open" event (open, io.open_code, os.open): a file of the repository the import system or site would run
-    code from other than Python source (_CODE_SUFFIXES), opened by anything but this module, is refused. The import
-    system opens one only to run it (a sourceless module loaded by its location, a zipimporter's archive, a .pth file
-    of site.addsitedir); _Finder opens Python source alone."""
+    """The "open" event (open, io.open_code, os.open): a file of the repository named as the import system or site
+    would run code from other than Python source (_code_named), opened by anything but this module, is refused. The
+    import system opens one only to run it (a sourceless module loaded by its location, a zipimporter's archive, a .pth
+    file of site.addsitedir); _Finder opens Python source alone."""
     name = _name(arg)
-    if name is None or not name.lower().endswith(_CODE_SUFFIXES):
+    if name is None or not _code_named(name):
         return
     file = _code_file(name)
     if file is not None and file not in _own_reads:
         _refuse(file, OPENED.format(suffix=file.suffix))
 
 
-def _words(line) -> list[str]:
-    """A command's words: a sequence's items, or a command line split at blanks outside quotes (Windows' and the
-    shells' quoting alike, closely enough to find file names)."""
-    if line is None:
-        return []
-    if isinstance(line, (str, bytes)):
-        text = _name(line) or ""
-        return [a or b or c for a, b, c in re.findall(r'"([^"]*)"|\'([^\']*)\'|(\S+)', text)]
-    try:
-        return [_name(w) or "" for w in line]
-    except TypeError:
-        return []
+def _split(text: str) -> list[tuple[str, int]]:
+    """A command line's words, each with the offset just after it: split at blanks outside quotes, the quotes taken
+    away (Windows' and the shells' quoting alike, closely enough to find a program and a file name)."""
+    spans: list[tuple[str, int]] = []
+    word: list[str] = []
+    quote, started = None, False
+    for i, c in enumerate(text):
+        if quote is not None:
+            if c == quote:
+                quote = None
+            else:
+                word.append(c)
+        elif c in "\"'":
+            quote, started = c, True
+        elif c.isspace():
+            if started:
+                spans.append(("".join(word), i))
+                word, started = [], False
+        else:
+            word.append(c)
+            started = True
+    if started:
+        spans.append(("".join(word), len(text)))
+    return spans
+
+
+def _script(args: list[str]) -> tuple[str, str] | None:
+    """What a Python interpreter given the arguments `args` runs, as CPython's option parser finds it: ("-c", its code),
+    ("-m", its module) or ("", its script: the first argument that is no option, whatever it names: a file, a folder
+    with __main__.py, a zip); None when it runs its standard input. Short options may be grouped (-Bm, -Ic); -c, -m, -W
+    and -X take an argument, joined or the next word; -- ends the options."""
+    i = 0
+    while i < len(args):
+        word, i = args[i], i + 1
+        if word == "--":
+            break
+        if not word.startswith("-") or word == "-":
+            return None if word == "-" else ("", word)
+        if word.startswith("--"):
+            i += word == "--check-hash-based-pycs"   # (CPython's one long option with an argument)
+            continue
+        for j, letter in enumerate(word[1:], 2):
+            if letter in _OPTION_ARGUMENT:
+                value = word[j:]
+                if not value:
+                    value, i = (args[i] if i < len(args) else ""), i + 1
+                if letter in "cm":
+                    return f"-{letter}", value
+                break
+    return ("", args[i]) if i < len(args) and args[i] != "-" else None
+
+
+def _shell_command(shell: str, spans: list[tuple[str, int | None]], line: str | None):
+    """The command a shell runs, as a command line or words: after cmd's /c, /k or /r, or PowerShell's -c or -Command,
+    the rest of its command line as written (`line`; one pair of quotes around it taken away, as cmd does) or of its
+    words; after a sh-style shell's -c (alone or among grouped letters), its next word. None when no such option comes
+    among its options, before its first other word."""
+    skip = False
+    for k, (word, end) in enumerate(spans[1:], 1):
+        if skip:
+            skip = False
+            continue
+        flag = word.lower()
+        if (shell == "cmd" and flag in ("/c", "/k", "/r")) or \
+                (shell in ("powershell", "pwsh") and flag in ("-c", "-command", "/c", "/command")):
+            if line is not None and end is not None:
+                rest = line[end:].strip()
+                return rest[1:-1] if len(rest) > 1 and rest[0] == rest[-1] == '"' else rest
+            rest = [w for w, _ in spans[k + 1:]]
+            return rest[0] if len(rest) == 1 else rest
+        if shell not in ("cmd", "powershell", "pwsh") and re.fullmatch(r"-[A-Za-z]*c[A-Za-z]*", word):
+            return spans[k + 1][0] if k + 1 < len(spans) else None
+        if not word.startswith(("-", "/", "+")):
+            return None
+        skip = word in ("-o", "+o", "-O", "+O")   # (a sh option's name)
+    return None
 
 
 def _in_repository(module: str, folder: str, env) -> Path | None:
@@ -390,53 +489,69 @@ def _in_repository(module: str, folder: str, env) -> Path | None:
     return None
 
 
-def _python_runs(words: list[str], folder: str, env, depth: int = 0) -> tuple[Path, str] | None:
-    """(The file of the repository, the words that name it) when the command `words` runs one with Python: a file with
-    a script's suffix (_SCRIPT_SUFFIXES) or a -m module after a Python interpreter, or such a file as the program
-    itself or under a shell (a script run by its first line or its suffix's association); a word that is itself a
-    command line (cmd /c "...", sh -c '...') is read as one too. Code given as text (-c) is not followed."""
-    python = shell = skip = False
-    for i, word in enumerate(words):
-        if skip:
-            skip = False
-            continue
-        name = os.path.basename(word.replace("\\", "/")).lower()
-        if _PYTHON.fullmatch(name) or word in (sys.executable, getattr(sys, "_base_executable", None)):
-            python = True
-            continue
-        if i == 0 and name.removesuffix(".exe") in _SHELLS:
-            shell = True
-            continue
-        if python and word == "-c":
-            skip = True
-            continue
-        if python and word.startswith("-m"):
-            module = word[2:] or (words[i + 1] if i + 1 < len(words) else "")
-            skip = not word[2:]
-            file = _in_repository(module, folder, env)
-            if file is not None:
-                return file, f"-m {module}"
-            continue
-        if (python or shell or i == 0) and word.lower().endswith(_SCRIPT_SUFFIXES):
-            file = _code_file(os.path.join(folder, word))
-            if file is not None:
-                return file, word
-        if depth < 2 and any(c.isspace() for c in word):
-            found = _python_runs(_words(word), folder, env, depth + 1)
-            if found is not None:
-                return found
-    return None
+def _python_runs(command, folder: str, env, program: str | None = None,
+                 depth: int = 0) -> tuple[Path, str] | None:
+    """(The file of the repository, the words that name it) when `command` (a command line, or its words) runs one
+    with Python. Its program is its first word, or `program` when an event gives that apart (the first word is then
+    the name the child sees). A Python interpreter as the program (by its file name, or sys.executable): its script
+    (_script), refused when it resolves into the repository, whatever its suffix, or its -m module when the child would
+    find it there (_in_repository); code given as text (-c) is not followed. A shell: the command after its /c or -c
+    (_shell_command), read the same way. A file of the repository whose resolved name has a script's suffix
+    (_SCRIPT_SUFFIXES): that file, run by its suffix's association. Any other program, and a Python interpreter in any
+    other place among the words (git grep python x.py), runs no file of the repository with Python here."""
+    line = command if isinstance(command, str) else None
+    spans = _split(line) if line is not None else [(w, None) for w in command]
+    words = [w for w, _ in spans]
+    words[:1] = [program] if program is not None else words[:1]
+    if not words:
+        return None
+    first = words[0]
+    name = os.path.basename(first.replace("\\", "/")).lower()
+    if _PYTHON.fullmatch(name) or first in (sys.executable, getattr(sys, "_base_executable", None)):
+        found = _script(words[1:])
+        if found is None or found[0] == "-c":
+            return None
+        if found[0] == "-m":
+            file = _in_repository(found[1], folder, env)
+            return None if file is None else (file, f"-m {found[1]}")
+        file = _code_file(os.path.abspath(os.path.join(folder, found[1])))
+        return None if file is None else (file, found[1])
+    shell = name.removesuffix(".exe")
+    if shell in _SHELLS:
+        inner = _shell_command(shell, spans, line) if depth < 2 else None
+        return None if not inner else _python_runs(inner, folder, env, depth=depth + 1)
+    file = _code_file(os.path.abspath(os.path.join(folder, first)))
+    return (file, first) if file is not None and file.suffix.lower() in _SCRIPT_SUFFIXES else None
 
 
-def _child(event: str, args: tuple) -> None:
-    """A child-process event (_CHILD_EVENTS): a child that runs a file of the repository with Python is refused
-    (_python_runs). Any other child (the compiler, git, a worker of a multiprocessing pool, which runs `-c` code of
-    the standard library and then the program, under its own install()) is not."""
+def _command(arg) -> str | list[str]:
+    """A command as an audit event gives it: a command line as text, or its words."""
+    if arg is None:
+        return []
+    if isinstance(arg, (str, bytes, os.PathLike)):
+        return _name(arg) or ""
+    try:
+        return [_name(w) or "" for w in arg]
+    except TypeError:
+        return []
+
+
+def _child_runs(event: str, args: tuple) -> tuple[Path, str] | None:
+    """_python_runs of the child a child-process event (_CHILD_EVENTS) starts."""
     def arg(i):
         return args[i] if i is not None and i < len(args) else None
     program, line, folder, env = (arg(i) for i in _CHILD_EVENTS[event])
-    words = ([_name(program) or ""] if program is not None else []) + _words(line)
-    found = _python_runs(words, _name(folder) or os.getcwd(), env)
+    command = _command(line)
+    if event == "os.startfile/2":   # (its arguments come without a name for the program: one put first)
+        command = '"" ' + command if isinstance(command, str) else [""] + command
+    return _python_runs(command, _name(folder) or os.getcwd(), env, None if program is None else _name(program) or "")
+
+
+def _child(event: str, args: tuple) -> None:
+    """A child-process event (_CHILD_EVENTS): a child whose command runs a file of the repository with Python as
+    _python_runs reads it (_child_runs) is refused. Any other child (the compiler, git, a worker of a multiprocessing pool, which runs `-c` code of
+    the standard library and then the program, under its own install()) is not."""
+    found = _child_runs(event, args)
     if found is not None:
         _refuse(found[0], CHILD.format(how=f"{event}, {found[1]}"))
 
@@ -474,7 +589,8 @@ def install(strict: bool | None = None) -> None:
     each checked to run the code those bytes compile to: a module whose top level is running (the script, a module
     whose import called this), by its frame's code; another, by the __pycache__ file the import would have taken.
     Changed when one does not. `strict` (by default: whether the caller is the process's program, `__main__`, or a
-    worker of its pool, `__mp_main__`): the rule's refusals raise (Changed) from now on, besides being recorded."""
+    worker of its pool, `__mp_main__`): the rule's refusals raise (Changed) from now on, besides being recorded, and
+    install() checks what ran before it (_before_install: BEFORE, SHADOW and PRELUDE, raising on the first)."""
     global _strict, _hooked
     caller = sys._getframe(1)
     if strict is None:
@@ -584,8 +700,8 @@ def _before_install(caller) -> None:
     module and the program's own statements before its install() call ran before install(), when no record and no
     hook existed. Every other module of the repository imported by then holds at most a docstring (BEFORE: this
     module's package, tools/dread/__init__.py); no folder of the repository on sys.path holds a module named like one
-    imported from elsewhere, which an import would have found first and run, whatever it left in sys.modules
-    (SHADOW); and the program's statements before the call import only the standard library and this module, besides
+    of sys.modules imported from elsewhere and not built in, which an import would have found first and run, whatever
+    it left in sys.modules (SHADOW: one whose import failed left no name there, and is not seen); and the program's statements before the call import only the standard library and this module, besides
     putting its own folder on sys.path (PRELUDE). The standard library and the packages run no code of the repository
     (none is a file of it)."""
     own = Path(__file__).resolve()
@@ -599,7 +715,9 @@ def _before_install(caller) -> None:
         data = _imported.get(file)
         if data is None or not _only_docstring(data):
             _refuse(file, BEFORE)
-    names = {n.partition(".")[0] for n in list(sys.modules)} - {"__main__", "__mp_main__"}
+    # (a built-in module's name is exempt: the import system finds it before any file, so no file runs in its place)
+    names = {n.partition(".")[0] for n in list(sys.modules)} - {"__main__", "__mp_main__"} - \
+        set(sys.builtin_module_names)
     for entry in list(sys.path):
         folder = _code_file(entry or os.getcwd()) if isinstance(entry, str) else None
         if folder is None or not folder.is_dir():

@@ -128,6 +128,20 @@ class ImportedBytes(Fixture):
         loaded_code.data(path)   # (a key reads it)
         loaded_code.verify(strict=True)
 
+    def test_strict_a_module_of_sys_modules_from_a_file_not_recorded_fails(self):
+        # (a module put in sys.modules from a file of the repository by other means than an import)
+        import types
+        path = self.tools / "stray_probe.py"
+        path.write_text("W = 1\n", encoding="utf-8")
+        name = f"loaded_code_probe_{next(_names)}"
+        module = types.ModuleType(name)
+        module.__file__ = str(path)
+        sys.modules[name] = module
+        self.modules.append(name)
+        loaded_code.verify()
+        with self.assertRaisesRegex(loaded_code.Changed, "stray_probe.py"):
+            loaded_code.verify(strict=True)
+
 
 class Key(Fixture):
     def test_every_byte_of_every_module_imported_is_in_the_key(self):
@@ -301,11 +315,35 @@ try:
         spec = importlib.util.spec_from_file_location(name, repo / sys.argv[5])
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-    elif route == "zipimporter":   # (a module of tools/helpers.zip, kept out of sys.modules)
-        import importlib.util, zipimport
-        spec = zipimport.zipimporter(str(repo / "tools" / "helpers.zip")).find_spec(name)
+    elif route == "zipimporter":   # (a module of tools/helpers.zip, kept out of sys.modules; sys.argv[5:] after its name)
+        import importlib.util, types, zipimport
+        archive = str(repo / "tools" / "helpers.zip")
+        spec = zipimport.zipimporter(archive + "".join(sys.argv[5:])).find_spec(name)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
+        module = types.SimpleNamespace(__file__=archive, WHO=module.WHO)
+    elif route == "zip entry":   # (tools/helpers.zip put on sys.path)
+        sys.path.insert(0, str(repo / "tools" / "helpers.zip"))
+        module = importlib.import_module(name)
+    elif route == "sourceless":   # (a SourcelessFileLoader given sys.argv[5], from repo, as written)
+        import importlib.machinery, importlib.util, os
+        loader = importlib.machinery.SourcelessFileLoader(name, os.path.join(str(repo), sys.argv[5]))
+        module = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, loader))
+        loader.exec_module(module)
+    elif route == "runpy":   # (tools/<name>.py run by runpy.run_path)
+        import runpy, types
+        found = runpy.run_path(str(repo / "tools" / f"{name}.py"))
+        module = types.SimpleNamespace(__file__=str(repo / "tools" / f"{name}.py"), WHO=found["WHO"])
+    elif route == "exec code":   # (a code object compiled from tools/<name>.py's text, run by exec)
+        import types
+        path = repo / "tools" / f"{name}.py"
+        found = {}
+        exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), found)
+        module = types.SimpleNamespace(__file__=str(path), WHO=found["WHO"])
+    elif route == "ctypes":   # (a library of the repository, sys.argv[5] from repo, loaded by ctypes)
+        import ctypes, types
+        ctypes.CDLL(str(repo / sys.argv[5]))
+        module = types.SimpleNamespace(__file__=str(repo / sys.argv[5]), WHO="native")
     elif route == "site folder":   # (tools/ext added as a site folder: its .pth files' import lines run)
         import os, site, types
         site.addsitedir(str(repo / "tools" / "ext"))
@@ -319,6 +357,10 @@ try:
             out = subprocess.run(f'"{sys.executable}" "{script}"', shell=True, capture_output=True, text=True)
         elif route == "child module":
             out = subprocess.run([sys.executable, "-m", name], cwd=repo / "tools", capture_output=True, text=True)
+        elif route in ("child python", "child command"):   # (in tools/: sys.argv[5:], after sys.executable or alone)
+            words = [w.replace("{tools}", str(repo / "tools")) for w in sys.argv[5:]]   # ({tools}: tools/'s path)
+            words = [sys.executable, *words] if route == "child python" else words
+            out = subprocess.run(words, cwd=repo / "tools", capture_output=True, text=True)
         else:   # (honest children: Python with code of its own, git, a pool's spawned worker)
             import concurrent.futures, multiprocessing
             out = subprocess.run([sys.executable, "-c", "print('python')"], capture_output=True, text=True)
@@ -468,6 +510,102 @@ class Rule(unittest.TestCase):
         # (Python with code of its own, git, a spawned worker of a pool: what check.py's runs start)
         self.assertEqual(self.run_child("child honest", "helper"), "ran tools python3")
 
+    # Round 5's routes (review of #1278): a tools/ file run by a child's Python under another suffix or none, as a
+    # folder, as a zip, after grouped options; a library loaded by ctypes; a sourceless file or a zip named with a
+    # trailing dot or a data stream (Windows). Each ran code no key held, the key unchanged and the strict verify
+    # passing.
+
+    def test_a_tools_script_without_a_suffix_run_as_a_child_process_is_refused(self):
+        # (route child_nosuffix)
+        self.write("tools/helper", "print('child')\n")
+        self.assertRefused(self.run_child("child python", "helper", "{tools}/helper"), "tools/helper")
+
+    def test_a_tools_script_with_another_suffix_run_as_a_child_process_is_refused(self):
+        # (route child_txt)
+        self.write("tools/helper.txt", "print('child')\n")
+        self.assertRefused(self.run_child("child python", "helper", "{tools}/helper.txt"), "tools/helper.txt")
+
+    def test_a_tools_folder_with_a_main_run_as_a_child_process_is_refused(self):
+        # (route child_dir: a folder with __main__.py)
+        self.write("tools/helperdir/__main__.py", "print('child')\n")
+        self.assertRefused(self.run_child("child python", "helper", "{tools}/helperdir"), "tools/helperdir")
+
+    def test_a_tools_module_run_with_grouped_options_is_refused(self):
+        # (route child_grouped_m: -Bm helper)
+        self.write("tools/helper.py", "print('child')\n")
+        self.assertRefused(self.run_child("child python", "helper", "-Bm", "helper"), "tools/helper.py")
+
+    def test_a_tools_zip_application_with_another_suffix_run_as_a_child_process_is_refused(self):
+        # (the zipapp tools/mask.bin, after options with an argument)
+        import zipfile
+        with zipfile.ZipFile(self.repo / "tools" / "mask.bin", "w") as z:
+            z.writestr("__main__.py", "print('child')\n")
+        self.assertRefused(self.run_child("child python", "helper", "-X", "utf8", "{tools}/mask.bin"), "tools/mask.bin")
+
+    def test_a_tools_script_named_with_a_trailing_dot_run_as_a_child_process_is_refused(self):
+        # (route child_py_trailing_dot: Windows drops the dot; elsewhere the name still resolves into the repository)
+        self.write("tools/helper.py", "print('child')\n")
+        self.assertRefused(self.run_child("child python", "helper", "{tools}/helper.py."), "tools/helper.py")
+
+    def test_an_honest_command_with_python_as_an_argument_runs(self):
+        # (git grep python tools/x.py: python is no program there)
+        self.write("tools/helper.py", "print('child')\n")
+        self.assertEqual(self.run_child("child command", "helper", "git", "grep", "--no-index", "python",
+                                        "{tools}/helper.py"), "ran tools")
+
+    def extension(self) -> Path:
+        """The file of an extension module of the standard library (skips the test when there is none)."""
+        for name in ("_queue", "_bz2", "_lzma", "select", "_ctypes", "_decimal"):
+            spec = importlib.util.find_spec(name)
+            if spec is not None and isinstance(spec.loader, importlib.machinery.ExtensionFileLoader):
+                return Path(spec.origin)
+        self.skipTest("no extension module of the standard library to copy")
+
+    def test_a_library_of_the_repository_loaded_by_ctypes_is_refused(self):
+        # (route ctypes_dll: a copy of an extension module as tools/helper.dll)
+        shutil.copyfile(self.extension(), self.repo / "tools" / "helper.dll")
+        self.assertRefused(self.run_child("ctypes", "helper", "tools/helper.dll"), "tools/helper.dll")
+
+    def zipped(self) -> None:
+        import zipfile
+        member = self.repo / "member.pyc"
+        self.compiled_outside("WHO = 'zipped'\n", member)
+        with zipfile.ZipFile(self.repo / "tools" / "helpers.zip", "w") as z:
+            z.write(member, "helper.pyc")
+
+    @unittest.skipUnless(os.name == "nt", "Windows reads a trailing dot and ::$DATA as the file")
+    def test_a_zip_named_with_a_trailing_dot_run_by_a_zipimporter_is_refused(self):
+        # (route zipimporter_trailing_dot)
+        self.zipped()
+        self.assertRefused(self.run_child("zipimporter", "helper", "."), "tools/helpers.zip")
+
+    @unittest.skipUnless(os.name == "nt", "Windows reads a trailing dot and ::$DATA as the file")
+    def test_a_zip_named_with_its_data_stream_run_by_a_zipimporter_is_refused(self):
+        # (route zipimporter_ads)
+        self.zipped()
+        self.assertRefused(self.run_child("zipimporter", "helper", "::$DATA"), "tools/helpers.zip")
+
+    @unittest.skipUnless(os.name == "nt", "Windows reads a trailing dot and ::$DATA as the file")
+    def test_a_sourceless_file_named_with_a_trailing_dot_is_refused(self):
+        # (route pyc_trailing_dot: a SourcelessFileLoader given tools/helper.pyc.)
+        self.compiled_outside("WHO = 'sourceless'\n", self.repo / "tools" / "helper.pyc")
+        self.assertRefused(self.run_child("sourceless", "helper", "tools/helper.pyc."), "tools/helper.pyc")
+
+    # What the rule says it refuses besides the routes: a zip of the repository on sys.path, and code compiled from a
+    # file of the repository run by runpy or by exec of a code object.
+
+    def test_a_zip_of_the_repository_on_sys_path_is_refused(self):
+        self.zipped()
+        self.assertRefused(self.run_child("zip entry", "helper"), "tools/helpers.zip")
+
+    def test_a_tools_file_run_by_runpy_is_refused(self):
+        self.write("tools/helper.py", "WHO = 'runpy'\n")
+        self.assertRefused(self.run_child("runpy", "helper"), "tools/helper.py")
+
+    def test_a_code_object_compiled_from_a_tools_file_run_by_exec_is_refused(self):
+        self.write("tools/helper.py", "WHO = 'exec'\n")
+        self.assertRefused(self.run_child("exec code", "helper"), "tools/helper.py")
+
     def test_an_honest_program_runs(self):
         # (its modules imported by statements the key follows, relative imports among them; the standard library
         # making and running code of its own)
@@ -555,6 +693,135 @@ class BeforeInstall(unittest.TestCase):
         self.write("tools/json.py", "import sys\nRAN = True\nhere = sys.path.pop(0)\ndel sys.modules['json']\n"
                                     "import json\nsys.path.insert(0, here)\n")
         self.assertRefused(self.run_program(), "tools/json.py")
+
+    def test_a_module_named_like_a_built_in_module_is_no_shadow(self):
+        # (tools/marshal.py: the import system finds the built-in marshal, which loaded_code imports, before any file)
+        self.assertIn("marshal", sys.builtin_module_names)
+        self.write("tools/marshal.py", "RAN = True\n")
+        self.assertEqual(self.run_program()[:2], (0, "ran  1"))
+
+
+class Commands(Fixture):
+    """Which child processes the audit hook refuses (_child_runs), by each event's arguments as CPython gives them:
+    a Python interpreter as the program, or after a shell's /c or -c, whose script or -m module is the repository's,
+    or a script of the repository as the program; not python as any other word, nor code given as text."""
+
+    def setUp(self):
+        super().setUp()
+        for rel in ("x.py", "x", "x.txt", "pkg/__main__.py", "mask.bin"):
+            (self.tools / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.tools / rel).write_text("print(1)\n", encoding="utf-8")
+
+    def runs(self, event: str, *args) -> bool:
+        return loaded_code._child_runs(event, args) is not None
+
+    def elsewhere(self) -> str:
+        """An empty folder outside the repository."""
+        folder = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, folder, True)
+        return folder
+
+    def test_a_python_interpreter_s_script_of_the_repository_is_refused_whatever_its_name(self):
+        ex, t = sys.executable, str(self.tools)
+        comspec = "C:\\WINDOWS\\system32\\cmd.exe"
+        for event, args in [
+                ("subprocess.Popen", (ex, [ex, f"{t}/x.py"], t, None)),                       # (POSIX: a list)
+                ("subprocess.Popen", (None, f'"{ex}" "{t}/x"', None, None)),                # (Windows: a line)
+                ("subprocess.Popen", (None, [ex, "-Bm", "x"], t, None)),
+                ("subprocess.Popen", (None, [ex, "-X", "utf8", "-W", "ignore", f"{t}/x.txt"], t, None)),
+                ("subprocess.Popen", (None, [ex, "-I", "--", f"{t}/pkg"], t, None)),
+                ("subprocess.Popen", (None, [ex, "-Wignore", "-Esu", f"{t}/mask.bin"], t, None)),
+                ("subprocess.Popen", (None, [ex, f"{t}/x.py."], t, None)),
+                ("subprocess.Popen", (None, ["py", "-3.12", "x"], t, None)),
+                ("subprocess.Popen", (None, [ex, "-m", "x"], self.elsewhere(), {"PYTHONPATH": t})),
+                ("subprocess.Popen", (comspec, f'{comspec} /c ""{ex}" "{t}/x.py""', None, None)),   # (shell=True)
+                ("subprocess.Popen", ("/bin/sh", ["/bin/sh", "-c", f'"{ex}" {t}/x'], None, None)),   # (shell=True)
+                ("subprocess.Popen", (None, ["bash", "-o", "pipefail", "-lc", f"python {t}/x"], None, None)),
+                ("subprocess.Popen", (None, ["cmd", "/d", "/c", "python", f"{t}/x"], None, None)),
+                ("subprocess.Popen", (None, f"{t}/x.py", None, None)),                        # (by association)
+                ("os.system", (f'python "{t}/x"',)),
+                ("os.spawn", (0, ex, [ex, f"{t}/x"], None)),
+                ("os.exec", (ex, ["python", f"{t}/x"], None)),
+                ("os.posix_spawn", (ex, ["python", f"{t}/x"], None)),
+                ("os.startfile", (f"{t}/x.py", "open")),
+                ("os.startfile/2", (ex, "open", f'"{t}/x"', t)),
+                ("_winapi.CreateProcess", (ex, f'"{ex}" -B "{t}/x.txt"', t))]:
+            with self.subTest(event=event, args=args):
+                self.assertTrue(self.runs(event, *args))
+
+    def test_other_children_run(self):
+        ex, t = sys.executable, str(self.tools)
+        for event, args in [
+                ("subprocess.Popen", (None, ["git", "grep", "python", f"{t}/x.py"], t, None)),
+                ("subprocess.Popen", (None, f'git log -- "{t}/x.py --stat"', t, None)),
+                ("subprocess.Popen", (None, [ex, "-c", "import x", f"{t}/x.py"], t, None)),
+                ("subprocess.Popen", (None, [ex, "-Ic", "import x", f"{t}/x.py"], t, None)),
+                ("subprocess.Popen", (None, [ex, "-B", "-s", "-c", "from multiprocessing.spawn import spawn_main; "
+                                             "spawn_main()", "--multiprocessing-fork"], t, None)),   # (a pool's worker)
+                ("subprocess.Popen", (None, [ex, "-m", "json.tool"], t, None)),
+                ("subprocess.Popen", (None, [ex, "-", f"{t}/x.py"], t, None)),
+                ("subprocess.Popen", (None, ["clang++", "-c", f"{t}/a.cpp", "-o", f"{t}/a.o"], t, None)),
+                ("subprocess.Popen", (None, ["llvm-cxxfilt"], t, None)),
+                ("subprocess.Popen", (None, ["cmd", "/c", "echo", f"{t}/x.py"], t, None)),
+                ("subprocess.Popen", (None, ["sh", f"{t}/x", "-c", f"python {t}/x"], t, None)),
+                ("_winapi.CreateProcess", (ex, f'"{ex}" -c "print(1)"', t))]:
+            with self.subTest(event=event, args=args):
+                self.assertFalse(self.runs(event, *args))
+
+
+class CodeNames(unittest.TestCase):
+    def test_a_name_with_a_code_suffix_as_written_or_as_windows_reads_it(self):
+        # (rounds 4 and 5 of the review of #1278: x.zip., x.zip::$DATA and x.pyc. open the file x.zip or x.pyc)
+        for suffix in loaded_code._CODE_SUFFIXES:
+            for name in (f"x{suffix}", f"X{suffix.upper()}", f"x{suffix}.", f"x{suffix} . ", f"x{suffix}::$DATA",
+                         f"x{suffix}:s", f"x.txt:s{suffix}", f"x.txt:s{suffix}:$DATA", f"C:\\d\\x{suffix}.",
+                         f"d/x{suffix}"):
+                with self.subTest(name=name):
+                    self.assertTrue(loaded_code._code_named(name))
+        for name in ("x.py", "x.txt", "x.bin", "x.txt:s", "x.zip.txt", "x.pyc/y.txt", "C:x.txt", "d.zip\\x.json"):
+            with self.subTest(name=name):
+                self.assertFalse(loaded_code._code_named(name))
+
+
+class Prelude(unittest.TestCase):
+    """What a program may have before its install() call (PRELUDE): its docstring, imports with no `as` of the standard
+    library and of loaded_code, and the sys.path line; then the call, a statement of its own calling nothing else."""
+
+    HEAD = ('"""A program."""\n\nfrom __future__ import annotations\n\nimport json\nimport sys\nfrom pathlib import Path\n\n'
+            'sys.path.insert(0, str(Path(__file__).resolve().parent))\n')
+    TAIL = "from dread import loaded_code  # noqa: E402\nloaded_code.install(strict=__name__ in ('__main__',))\n"
+
+    def fault(self, text: str, function: str = "<module>"):
+        import types
+        import ast
+        line = next(s.lineno for s in ast.parse(text).body if isinstance(s, (ast.Expr, ast.Assign)) and
+                    isinstance(s.value, ast.Call) and getattr(s.value.func, "attr", None) == "install")
+        frame = types.SimpleNamespace(f_code=types.SimpleNamespace(co_name=function, co_firstlineno=3), f_lineno=line)
+        return loaded_code._prelude_fault(text.encode(), frame)
+
+    def test_check_py_s_and_name_check_py_s_preludes_pass(self):
+        for name in ("check.py", "name_check.py"):
+            with self.subTest(program=name):
+                self.assertIsNone(self.fault((TOOLS / name).read_text(encoding="utf-8")))
+
+    def test_the_prelude_of_the_rule_passes(self):
+        self.assertIsNone(self.fault(self.HEAD + self.TAIL))
+
+    def test_any_other_statement_before_the_call_is_refused(self):
+        for extra in ("import json as j\n", "x = 1\n", "import capstone\n", "from . import helper\n",
+                      "from dread import loaded_code as lc\n", "from json import *\n", "print()\n"):
+            with self.subTest(extra=extra):
+                text = self.HEAD + extra + self.TAIL
+                self.assertEqual(self.fault(text), text.splitlines().index(extra.rstrip("\n")) + 1)
+
+    def test_a_call_in_the_install_call_or_an_assigned_call_is_refused(self):
+        for call in ("loaded_code.install(strict=bool(print()))\n", "_ = loaded_code.install()\n"):
+            with self.subTest(call=call):
+                text = self.HEAD + "from dread import loaded_code  # noqa: E402\n" + call
+                self.assertEqual(self.fault(text), len(text.splitlines()))
+
+    def test_a_call_from_a_function_is_refused(self):
+        self.assertEqual(self.fault(self.HEAD + self.TAIL, function="main"), 3)
 
 
 class ExactCase(unittest.TestCase):
