@@ -1,4 +1,4 @@
-"""The code a process runs, and the key of it: the bytes of each tools/ module as the process imported it.
+r"""The code a process runs, and the key of it: the bytes of each tools/ module as the process imported it.
 
 A key of code read from the files when it is computed describes the files, not the code the process imported earlier:
 tools/check.py imports its modules, waits for the lock (up to --wait minutes) and only then takes its diff key, so a
@@ -74,16 +74,30 @@ Outside the rule, disclosed:
   compiled module's constants);
 - a zipimporter or a sourceless loader over a file named with another suffix (routes zipimporter_other_suffix and
   pyc_other_suffix: tools/helpers.bin; also a named data stream such as x.txt:s, or a link so named);
+- a library ctypes is not given by a path into the repository: one found by its bare name (ctypes.CDLL("helper.dll")
+  after os.add_dll_directory on a folder of the repository, or with such a folder on PATH: the "ctypes.dlopen" event
+  names only helper.dll, which _code_file looks for from the current folder), or one loaded by kernel32's LoadLibraryW
+  and handed to ctypes.CDLL as a handle (no event names its file);
+- a file of the repository named in a form Path.resolve keeps as written, so that _code_file does not take it for the
+  repository's: a \\?\ or \\?\GLOBALROOT\??\ prefix, or an admin share (\\localhost\C$\...). Each refusal above that
+  goes by a file's place passes under such a name;
 - a module of the repository that an import before install() tries, that does its work and then raises ImportError,
   so that nothing is left in sys.modules for SHADOW to see (route pre_install_failed_shadow: a stray tools/fcntl.py,
   which check.py's `import subprocess` tries on Windows); and so a sitecustomize.py of the repository that hides
   itself the same way, run by site in a pool's worker before its install() when keyed code put its folder on
   PYTHONPATH;
 - a child process that runs code of the repository without its command naming it as above: code given as text
-  (`python -c "import x"`), an interpreter under a name the hook does not know or started by another program (env,
-  start, uv run, PowerShell's &) or after a shell option other than /c or -c, a script without a script's suffix run
-  as the program by its first line (#!), a module found through sys.path entries the child takes from elsewhere than
-  its folder and PYTHONPATH;
+  (`python -c "import x"`); an interpreter under a name the hook does not know (python3.12t), or started by another
+  program or a launcher prefix (env, nice, timeout, start, uv run, PowerShell's &); a shell command whose first word
+  is not the interpreter: a compound one (cmd /c "cd tools && python x.py") or one behind a VAR=1 prefix, call or
+  exec; a shell's command in a form _shell_command does not follow (bash -c -- <cmd>, bash -c -x <cmd>, cmd /c
+  joined to its program, PowerShell with a prefix of -Command such as -Comm or with no -Command) or after a shell
+  option other than /c or -c; a Windows command line with a quotation mark or an apostrophe inside an option's value
+  (-X a"), which _split reads otherwise than Windows does (an apostrophe as a quote, list2cmdline's backslash escape
+  not read); a script without a script's suffix run as the program by its first line (#!), or a .pyzw file run by its
+  association (pyw.exe; .pyzw is not among _SCRIPT_SUFFIXES); a -m module found through PYTHONPATH given in a mapping
+  other than a dict (env=os.environ) or under another case of its name (PythonPath, the same variable on Windows), or
+  through sys.path entries the child takes from elsewhere than its folder and PYTHONPATH;
 - an edit landing between this module's own import and install(), when the process compiled the modules imported
   before it from their source.
 Elsewhere (another program importing check.py, the tests) nothing is refused: what it would refuse is recorded, and
@@ -326,10 +340,13 @@ class _Finder:
 
 
 def _audit(event: str, args: tuple) -> None:
-    """The audit hook (sys.addaudithook): code compiled from a file of the repository may run (the "exec" event: an
-    import's module body, exec, runpy) only when _Loader compiled it; no code is loaded from a file of the repository
-    other than Python source (_opened, the "import" event of an extension module, which names its file, and the
-    "ctypes.dlopen" event of a library); and no child process runs a file of the repository with Python (_child)."""
+    """The audit hook (sys.addaudithook). It refuses: the "exec" event of code compiled from a file of the repository
+    (an import's module body, exec, runpy) that _Loader did not compile; the "open" event of a file of the repository
+    named as code, opened by anything but this module (_opened); the "import" event of an extension module whose file,
+    as the event names it, is the repository's; the "ctypes.dlopen" event of a library whose name, as given to ctypes,
+    resolves into the repository (_code_file); and a child-process event (_CHILD_EVENTS) whose command runs a file of
+    the repository with Python in a form _child_runs reads (_child). Code loaded, and children started, any other way
+    pass it: the module docstring lists those known."""
     global _imports
     if event == "open" and args:
         _opened(args[0])

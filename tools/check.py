@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build every source in src/ with the project toolchain and check it against the original.
+r"""Build every source in src/ with the project toolchain and check it against the original.
 
 Function status codes follow zeldaret/botw (nx-decomp-tools); see docs/references.md:
   O  matching                 (byte-identical, relocated fields masked)
@@ -135,24 +135,32 @@ __pycache__), not the files when the key is taken after the lock's wait, and a r
 with other bytes than its key read keeps none of its diffs (exit 1, "run it again"). A run and its workers refuse
 code of the repository the key cannot hold (loaded_code's rule; its docstring says exactly what is refused): at
 loaded_code.install(), another module of the repository imported by then that holds more than its docstring, a
-module of the repository named like one imported from elsewhere and not built in, and any statement of the program
-before the call but its docstring, its imports (no `as`) of the standard library and of loaded_code and its sys.path
-line; a module file that is not Python source, such as a stray tools/<name>.pyc that would shadow a package; code
-compiled from a file of the repository and run other than by loaded_code's loader (runpy, spec_from_file_location,
-exec of a code object); the opening, other than by loaded_code, of a file of the repository named as sourceless,
-native or zipped code or a .pth file (.pyc .pyo .pyd .so .dll .zip .egg .whl .pth, as written or as Windows reads
-the name: x.zip., x.zip::$DATA); an extension module or a ctypes library loaded from the repository; a child process
-whose program, or the program after a shell's /c or -c, is a Python interpreter whose script (whatever file, folder
-or zip it names) or -m module is the repository's, or is a file of the repository with a script's suffix; a module
-the key's import graph does not reach. The run stops, naming the file and why, and keeps none of its diffs (exit 1;
-running again does not help until the file changes). The key does not hold, and nothing refuses: a data file a diff
-reads that diff_inputs does not list (each is added there by hand); code made from a file's text or bytes and run
-under another name (exec(Path(...).read_text())); a zipimporter or a sourceless loader over a file named with
-another suffix; a module of the repository that an import before install() tries and that raises ImportError after
+module in a repository folder on sys.path named like one imported from elsewhere and not built in, and any statement
+of the program before the call but its docstring, its imports (no `as`) of the standard library and of loaded_code
+and its sys.path line; a module file that is not Python source, such as a stray tools/<name>.pyc that would shadow a
+package; code compiled from a file of the repository and run other than by loaded_code's loader (runpy,
+spec_from_file_location, exec of a code object); the opening, other than by loaded_code, of a file of the repository
+named as sourceless, native or zipped code or a .pth file (.pyc .pyo .pyd .so .dll .zip .egg .whl .pth, as written
+or as Windows reads the name: x.zip., x.zip::$DATA); an extension module loaded from the repository, or a ctypes
+library named by a path that resolves into it; a child process whose program, or the program after a shell's /c or
+-c, is a Python interpreter whose script (whatever file, folder or zip it names) or -m module is the repository's, or
+is a file of the repository with a script's suffix; a module the key's import graph does not reach. The run stops,
+naming the file and why, and keeps none of its diffs (exit 1; running again does not help until the file changes).
+The key does not hold, and nothing refuses: a data file a diff reads that diff_inputs does not list (each is added
+there by hand); code made from a file's text or bytes and run under another name (exec(Path(...).read_text())); a
+zipimporter or a sourceless loader over a file named with another suffix; a ctypes library not named by a path into
+the repository (found by its bare name, through os.add_dll_directory on a folder of the repository or such a folder
+on PATH, or a handle from LoadLibraryW passed to ctypes.CDLL); a file of the repository named with a \\?\ or
+\\?\GLOBALROOT prefix or through an admin share, which the refusals by a file's place do not take for the
+repository's; a module of the repository that an import before install() tries and that raises ImportError after
 doing its work (a stray tools/fcntl.py, which `import subprocess` tries on Windows), or a sitecustomize.py that does
 so in a pool's worker; a child that runs code of the repository its command does not name as above (code given with
--c, an interpreter started through another program); the packages' bytes (their versions are keyed) and a package
-imported only by a name built at run time; and code that tampers with the process's own state;
+-c; an interpreter started through another program or a launcher prefix such as env, nice, timeout or start; a
+compound shell command such as cd tools && python x.py, or one behind a VAR=1 prefix; a shell option form the reader
+does not follow, such as bash -c --, bash -c -x, cmd /c joined to its program, or PowerShell with a prefix of
+-Command or none; a Windows command line with a quote inside an option's value; a -m module found through PYTHONPATH
+given as a mapping other than a dict or under another case; a .pyzw file); the packages' bytes (their versions are
+keyed) and a package imported only by a name built at run time; and code that tampers with the process's own state;
 tools/dread/loaded_code.py lists these. The nightly `--no-cache` run, which rebuilds and rediffs everything, is the
 backstop for all of them. The last DIFF_SLOTS diffs of an object are
 kept (`<obj>.diff.json`, the newest, which tools/progress.py and others read; `<obj>.diff-1.json`, `<obj>.diff-2.json`,

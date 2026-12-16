@@ -283,24 +283,33 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   (and in its pool's workers), `check.py` and `name_check.py` refuse code of the repository the key cannot hold, with
   the file named, and keep no diff (`loaded_code.py`'s docstring says exactly what): at `loaded_code.install()`,
   another module of the repository imported by then that holds more than its docstring (the `dread` package holds
-  its docstring alone), a module of the repository named like one imported from elsewhere and not built in, and any
-  statement of the program before the call but its docstring, its imports (no `as`) of the standard library and of
-  `loaded_code`, and its `sys.path` line; a module file that is not a `.py` file (a stray `tools/<name>.pyc` would
-  shadow the package of that name); code compiled from a file of the repository and run other than through the
-  import statements (`runpy`, `spec_from_file_location`, `exec` of a code object); the opening, other than by
-  `loaded_code`, of a file of the repository named `.pyc`, `.pyo`, `.pyd`, `.so`, `.dll`, `.zip`, `.egg`, `.whl` or
-  `.pth`, as written or as Windows reads the name (`x.zip.`, `x.zip::$DATA`); an extension module or a `ctypes`
-  library loaded from the repository; a child process whose program, or the program after a shell's `/c` or `-c`,
-  is a Python interpreter running a script (any file, folder or zip) or `-m` module of the repository, or is a file
-  of the repository named `.py`, `.pyw`, `.pyc`, `.pyz` or `.zip`; and a module the key's import graph does not
-  reach. Running again does not help until that file is taken out or changed. Outside the key, and refused
-  by nothing: a data file a diff reads that `diff_inputs` does not list (add each new one there); code made from a
-  file's text or bytes (`exec(Path(...).read_text())`); a zipimporter or a sourceless loader over a file named with
-  another suffix; a module of the repository that an import before `install()` tries and that raises `ImportError`
+  its docstring alone), a module in a repository folder on `sys.path` named like one imported from elsewhere and not
+  built in, and any statement of the program before the call but its docstring, its imports (no `as`) of the
+  standard library and of `loaded_code`, and its `sys.path` line; a module file that is not a `.py` file (a stray
+  `tools/<name>.pyc` would shadow the package of that name); code compiled from a file of the repository and run
+  other than through the import statements (`runpy`, `spec_from_file_location`, `exec` of a code object); the
+  opening, other than by `loaded_code`, of a file of the repository named `.pyc`, `.pyo`, `.pyd`, `.so`, `.dll`,
+  `.zip`, `.egg`, `.whl` or `.pth`, as written or as Windows reads the name (`x.zip.`, `x.zip::$DATA`); an extension
+  module loaded from the repository, or a `ctypes` library named by a path that resolves into it; a child process
+  whose program, or the program after a shell's `/c` or `-c`, is a Python interpreter running a script (any file,
+  folder or zip) or `-m` module of the repository, or is a file of the repository named `.py`, `.pyw`, `.pyc`, `.pyz`
+  or `.zip`; and a module the key's import graph does not reach. Running again does not help until that file is
+  taken out or changed. Outside the key, and refused by nothing: a data file a diff reads that `diff_inputs` does not
+  list (add each new one there); code made from a file's text or bytes (`exec(Path(...).read_text())`); a
+  zipimporter or a sourceless loader over a file named with another suffix; a `ctypes` library not named by a path
+  into the repository (found by its bare name, through `os.add_dll_directory` on a folder of the repository or such
+  a folder on `PATH`, or a handle from `LoadLibraryW` passed to `ctypes.CDLL`); a file of the repository named with
+  a `\\?\` or `\\?\GLOBALROOT` prefix or through an admin share, which the refusals by a file's place do not take for
+  the repository's; a module of the repository that an import before `install()` tries and that raises `ImportError`
   after doing its work (a stray `tools/fcntl.py`), or a `sitecustomize.py` doing so in a pool's worker; a child that
-  runs code of the repository its command does not name so (`-c` text, an interpreter started through another
-  program); the packages' bytes (keyed by version) and a package imported only by a name built at run time; and code
-  that tampers with the process itself. The nightly `--no-cache` run is the backstop.
+  runs code of the repository its command does not name so (`-c` text; an interpreter started through another
+  program or a launcher prefix such as `env`, `nice`, `timeout` or `start`; a compound shell command such as
+  `cd tools && python x.py`, or one behind a `VAR=1` prefix; a shell option form the reader does not follow, such as
+  `bash -c --`, `bash -c -x`, `cmd /c` joined to its program, or PowerShell with a prefix of `-Command` or none; a
+  Windows command line with a quote inside an option's value; a `-m` module found through `PYTHONPATH` given as a
+  mapping other than a dict or under another case; a `.pyzw` file); the packages' bytes (keyed by version) and a
+  package imported only by a name built at run time; and code that tampers with the process itself. The nightly
+  `--no-cache` run is the backstop.
 - **`.claude/` comes from the main checkout:** Claude Desktop worktree sessions load settings, agents, skills
   and hooks from the main checkout, not their worktree; `merge.sh` fast-forwards it after a merge when it is
   safe (`tools/merge_main.py fast-forward`; `docs/maintaining.md`, "Merging a pull request").
