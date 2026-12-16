@@ -6,9 +6,10 @@ go-ahead of its own since 2026-11-14; anything outside that shape is still the o
 throughout. Your own context is a cost too: don't read files you don't need, don't echo outputs back.
 
 The kit runs in place from `tools/batch/lean/`; everything it writes is under `build/lean/` of the run's
-worktree. `PY` below stands for `.venv/Scripts/python`; type that path in each command, never a `PY=` variable
-(the guard asks about a variable as the command word, and an unattended run stops there: `.claude/skills/
-dread-worker-setup/SKILL.md`, "Commands that never wait for approval").
+worktree. `PY` below stands for `.venv/Scripts/python`; type that path in each command, never a `PY=` variable:
+the allow rules in `.claude/settings.json` spell the interpreter by that literal path, so a command that starts
+with a variable matches none of them and asks for approval, and an unattended run stops there. (The command guard
+that also asked about it, `tools/hooks/bash_guard.py`, was removed on 2026-12-15, #1270.)
 
 ## Setup (once; stop and report if a step fails)
 
@@ -267,9 +268,9 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
     file; `docs/JOURNAL.md` is frozen history, and the branch leaves it alone). You are the coordinator of this
     work, so you merge it with the merge script (`/dread-merge <n>`, `bash .claude/skills/dread-merge/merge.sh
     <n>`): it merges once `policy`, `compile` and `check` finished green on the head and GitHub says `CLEAN`, with
-    `--match-head-commit`, never `--admin`, and merges `main` into the branch itself only when GitHub reports a
-    conflict (the branch need not be up to date since 2026-12-15; `docs/maintaining.md`, "Merging a pull
-    request").
+    `--match-head-commit`, never `--admin`, and merges `main` into the branch itself, locally with the table
+    driver, only when GitHub reports it `BEHIND` or `DIRTY` (the branch need not be up to date since 2026-12-15;
+    `docs/maintaining.md`, "Merging a pull request").
 13. **Report.** `build/lean/pr_body.md` has the run's figures; `PY tools/batch/lean/usage.py` and `coord.py stats`
     print them in full on demand: matches, registers-only results and what became of them, the attempt each match
     came on (`matched_on_attempt`; when matches came on the cap's own attempt, the body says the cap bound and to

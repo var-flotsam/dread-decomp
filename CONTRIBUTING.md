@@ -37,9 +37,10 @@ to be purged from the history.
 7. **One declaration per shared symbol.** A function or global that more than one file uses is
    declared once, in a header under `include/`, with one signature. A `.cpp` may declare only
    what it alone uses. `tools/decl_check.py --conflicts --base origin/main` must pass (CI runs it on
-   every PR): a symbol you declare or define with other types than it has elsewhere fails; one more
-   identical copy of a declaration is reported, not failed (owner, 2026-12-15), and moving it into its
-   header is still the aim. `tools/decl_check.py --symbol fn_<addr>` shows where a symbol is
+   every PR; plain `--base` is the same check, and `--strict` only names every symbol): a symbol you
+   declare or define with other types than it has elsewhere fails; one more identical copy of a
+   declaration is reported, not failed (owner, 2026-12-15, #1274), and moving it into its header is
+   still the aim. `tools/decl_check.py --symbol fn_<addr>` shows where a symbol is
    declared today. A definition counts too: when a hand-written file already defines the function
    you call, declare it with the definition's types (your own struct name for its first parameter
    is a second signature of the same function). The differences already in the tree are listed by
@@ -51,7 +52,7 @@ to be purged from the history.
    `UnkNoArg()` (`include/base/UnkNoArg.h`); `tools/fakematch.py --unset` lists such reads.
    An empty barrier or a `goto` you keep has its one-line comment directly above it (CLAUDE.md,
    "Readable source"; `tools/fakematch.py --ratchet --base origin/main` counts those without one, by hand:
-   CI no longer runs it since 2026-12-15). `--unneeded-barriers --write` removes the barriers that change
+   CI no longer runs it since 2026-12-15, #1268). `--unneeded-barriers --write` removes the barriers that change
    no function's code. A function whose bytes match only with a steering form (an empty barrier, an
    inlining attribute, a union around a member) lands as matching with a `// CLEANUP(steering): <why>`
    mark directly above it, and every other function that uses the form carries the mark too
@@ -87,7 +88,7 @@ rest is on you and on review.
 A change to a verifier, one of the files that decide whether a text matches (`tools/trymatch.py`,
 `tools/check.py`, `tools/batch/lean/try.py` and every tools/ module they load; `tools/batch/lean/verifiers.py`
 lists them), is best kept in a pull request of its own, apart from `src/` and `drafts/`, so a reviewer reads it
-alone; CI no longer enforces that (the `Verifier-Change:` trailer and its check went on 2026-12-15).
+alone; nothing enforces that (the `Verifier-Change:` commit trailer and its CI check went on 2026-12-15, #1268).
 
 ## Fork procedure
 
@@ -212,7 +213,8 @@ copies to restore from) rather than one `trymatch.py` call at a time. The pilot 
    you saved (not with `git checkout`, which also discards other uncommitted edits) and list it
    with the reason: a wrong-typed declaration can be load-bearing for a `NON_MATCHING` function.
 6. Finish with `tools/check.py --version 2.1.0` (no `REGRESSION` lines), `tools/policy_check.py`,
-   `decl_check.py --symbol fn_<addr>` (one declaration left) and `decl_check.py --base origin/main`.
+   `decl_check.py --symbol fn_<addr>` (one declaration left) and
+   `decl_check.py --conflicts --base origin/main`.
 
 ### 6. Open a pull request
 

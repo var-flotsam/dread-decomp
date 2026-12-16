@@ -67,7 +67,7 @@ Model and budget per job (prepare.py --model/--budget replaces the first three w
                                       of try.py's graded runs (`graded`), not the worker's reported `best`;
                                       a job try.py counted nothing for gets no retry
   a registers-only result             no further model attempt: the permuter and the machine test take it
-                                      from there (CLAUDE.md, "Completion", tier 2)
+                                      from there (CLAUDE.md, "Purpose and completion", tier 2)
   one model (prepare.py --model)      one job per function, no retry, unless the run sets an escalation line
   a --model sonnet non-match that     one opus job from its draft, of `escalate`'s budget attempts, when the
   reached the escalation line         run's config.json has `escalate`: {"at": S, "budget": M} (prepare.py

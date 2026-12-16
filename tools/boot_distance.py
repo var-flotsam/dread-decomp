@@ -20,9 +20,10 @@ addresses, names and counts are printed or saved, never game bytes (the fault ha
 word is dropped). The build's own reports go to <out>/sweep.log and <out>/link.log, the run's output to
 <out>/boot.log; all of <out> is under build/ and untracked.
 
---expect MILESTONE exits 1 unless that milestone (a key or a label from MILESTONES) was reached, for
-the nightly job (.github/workflows/boot-nightly.yml). A build that fails exits 2. Adding a milestone:
-append it to MILESTONES in boot order, then raise the nightly's --expect once the boot reaches it.
+--expect MILESTONE exits 1 unless that milestone (a key or a label from MILESTONES) was reached. The
+nightly job that passed it (.github/workflows/boot-nightly.yml) was deleted on 2026-12-15 with the port on
+hold (#1268), so run it by hand. A build that fails exits 2. Adding a milestone: append it to MILESTONES in
+boot order.
 
 On a host that is not Linux the tool runs itself inside the port's Docker image (port/docker/run.sh;
 the image needs gdb, so rebuild it after pulling: docker build -t dread-port-linux port/docker).

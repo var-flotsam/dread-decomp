@@ -62,110 +62,37 @@ compared the two were deleted on 2026-12-15 (#1266). Read it with `gh api repos/
 |---|---|
 | Restrict deletions | `main` can't be deleted |
 | Block force pushes | History on `main` can't be rewritten |
-| Require a pull request | No direct pushes; no approving review required (every PR is opened under the maintainer's account, so a code-owner approval could never be given); all review threads resolved; merge commits only |
+| Require a pull request | No direct pushes; no approving review required (every PR is opened under the maintainer's account, so a code-owner approval could never be given; `.github/CODEOWNERS`, which requested no one, was removed on 2026-12-15); all review threads resolved; merge commits only |
 | Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline) must pass. GitHub counts a skipped required check as passing; the merge script counts a skip only by its own rule ("Merging a pull request", below). **The branch need not be up to date with `main`** since 2026-12-15: "require branches to be up to date" is off (the owner's decision 4, once #1277 had split the drafts index into one file a row and given the merge script a local merge of `main`). In its place, the push checks on `main` test what merged, and a red one ("CI failure on main") is fixed or reverted before the next merge |
 | Bypass | Repository admins, **through a pull request only**: the maintainer can merge their own PR without a second reviewer, but still can't push to `main` directly. The bypass also skips the required checks, so sessions never ask for it (`gh pr merge --admin`; `CLAUDE.md`, "Pushing and merging"): with the last-push approval off (2026-11-11) a green pull request merges without it. **It is also used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merges a pull request whose required checks have not passed, and GitHub records it as a bypass; 40 of the 88 rule evaluations on `main` then were such bypasses, #782 and #800 among them, which merged into a tree that did not build. While the bypass actor stays in the ruleset, merge only through the merge script (below): `CLEAN`, the three checks finished green on the head, `--match-head-commit <sha>` |
 
 When there are other maintainers, require one approving review again and remove the bypass, so every change gets a
 second pair of eyes. Until then the required checks are the review, and the coordinator of a piece of work merges
 it. Since 2026-12-15 that includes sweeping revisions of `main`: the coordinator decides and says so in the pull
-request (the owner's decision 9; "The coordinator's practice", below). Change the ruleset in GitHub's settings.
+request (the owner's decision 9, accepting the audit's 2.9; "The coordinator's practice", below). One exception: a
+pull request that touches `.claude/settings.json` or `tools/hooks/` is not merged until the owner has reviewed it.
+Change the ruleset in GitHub's settings.
 
-Since nothing on GitHub stops the admin account's `--admin`, the agent sessions refuse it themselves. The deny
-rules in `.claude/settings.json` (for the Bash and PowerShell tools) match the dangerous flag anywhere in a
-command, not in one word order: `gh ... --admin`, `git ... --no-verify`, `git commit -n`, and `git push` with
-`--force`, `-f`, `--mirror`, a `+refspec`, a `:main` destination or the `archive` remote
-(`--force-with-lease` to a `claude/*` branch still works). A PreToolUse hook, `tools/hooks/bash_guard.py`,
-reads each command line with two readers and returns the stricter decision (deny over ask over nothing). The
-first is main's reader as it stood before the second review of #1177 (`tools/hooks/bash_guard_legacy.py`, kept
-unchanged): a floor, so nothing it refused or asked about is let through. Main's hook runs first on the same
-input, to its end as on main (odd input such as a cwd that is not a string included); the stricter of the two
-is returned on every path, a timeout or an error in the new reader included. The hook process has one deadline,
-16 seconds from the process's creation, inside the 20 seconds Claude Code allows a hook: the new reader gets 5
-seconds or what is left of them, and when nothing is left the decision is main's raised to at least ask. Once
-it has printed its decision the process ends at once, whatever a reader still running is doing. A line on which
-main's own reader takes longer than the hook is allowed is cut off as it was on main. The second only adds strictness, and it refuses only a command it parsed as a command the shell runs
-(on the line or inside a command substitution); text it does not run as a command (a here-document body, a
-comment, quoted text, a form it does not read) can make it ask, never refuse. So a line is refused when main's
-reader refuses it or when the new reader parsed a refused command in it. The new reader refuses `gh ... --admin`, `gh repo delete`, `git commit --no-verify`/`-n` (also in a cluster such as
-`-anm`), `--no-verify` on any git subcommand, `git -c core.hooksPath=` (also `--config-env`, or `GIT_CONFIG_*`
-variables naming it), `git push` with `--force`, `-f`, `--mirror`, a `+refspec`, `main` as the destination
-(also `:main`, `HEAD` on main, `--delete main`) or the archive or MPT-Decomp repository, `git send-pack` with
-`--force`, `--mirror`, a `+refspec` or `main`, and `git reset --hard` and `git clean`, in any word order and by
-any prefix git accepts of a long option (`--mirr`, `--no-veri`, `--har`; `--f` and `--force-` too). It asks
-about:
+Since nothing on GitHub stops the admin account's `--admin`, the agent sessions refuse it themselves: the deny
+rules in `.claude/settings.json` (for the Bash and PowerShell tools) refuse `gh ... --admin`, `gh repo delete`,
+`git ... --no-verify`, `git commit -n`, `git push` with `--force`, `-f`, `--mirror`, a `+refspec`, a `:main`
+destination or the `archive` remote, `git reset --hard` and `git clean` (also after `git -C <path>`, and
+`git clean` after `git -c <setting>`); `--force-with-lease` to a `claude/*` branch still works. A deny rule
+matches the command's text by pattern, so it stops the usual spellings, not every one: a convenience against
+mistakes, not a security boundary. What asks for approval is Claude Code's own permission check: a command that
+no allow rule (`.claude/settings.json`, or the user's own settings) matches asks, unless the session's
+permission mode lets it through.
 
-- a push of anything but a `claude/*` branch to `origin`; `--all`, `--tags`, `--branches`, `--prune`, a
-  wildcard refspec, `--receive-pack`, `--exec` or `--repo` on a push; `git send-pack` otherwise;
-  `git remote set-url`, `add` or `rename`; `git update-ref`; `git branch` deleting, moving or forcing `main`;
-- `git config` with two or more words that are not options, with `--add`, `--replace-all`, `--unset*`,
-  `--edit`, `--file`, `--global`, `--system` (or `-e`, `-f`), or naming an `alias.`, `remote.`, `url.`,
-  `core.`, `include`, `push.` or `credential.` key in any other shape. Exactly these shapes have no opinion,
-  whatever the key: the once-per-clone `git config core.hooksPath tools/hooks` (that value only), and the pure
-  reads `git config --get <key>`, `--get-regexp <pattern>` and `--list`/`-l`, with optional `--local` and
-  `--show-origin` and nothing else (so `git config --get core.hooksPath` has none); git configuration on the command line (`-c`, `--config-env`,
-  `--exec-path`) or in the environment (`GIT_CONFIG*`, `GIT_SSH*`, `GIT_EXEC_PATH`); 200 or more git options
-  before the subcommand;
-- `gh api` with `-X`/`--method` other than GET, any `-f`, `-F`, `--field`, `--raw-field` or `--input`, or
-  `graphql` at all (flag clusters such as `-iXDELETE` are read letter by letter);
-- a variable (of any name, PowerShell's `$1` too), parameter expansion, substitution, tilde expansion (an
-  unquoted word starting with `~`), PowerShell parenthesised expression, glob or brace expansion as the command
-  word, anywhere in a git
-  argument list, in a gh argument list (except gh's read-only `pr view/checks/diff/list/status`,
-  `run view/list/watch`, `issue view/list`; quoted or not, and as an option's value too), in a wrapper's words (`timeout`, `env`, `sudo` and the like), in
-  `find`'s arguments, or where a shell or an interpreter reads its options (`bash "$S"`). No variable is
-  expanded, not even one the same line sets;
-- what it does not read: a comment, a here-document or a `case` inside a command substitution, an escape inside
-  a backtick substitution, an unclosed one, parentheses nested more than 64 deep in one, `<( )`, `>( )`,
-  `$'...'` with a backslash in it, `find -exec` (`-execdir`, `-ok`,
-  `fd -x`), `xargs`, `awk`, inline code (`python -c`, `node -e`, `perl -e`, `bash -c`, `pwsh -Command`, an
-  encoded command, `cmd /c` unless its command line is a plain one), a shell or interpreter reading code from
-  standard input (a pipe or here-document into it with no script named, or `-` or a path under `/dev/` or
-  `/proc/` as its script, after `//`, `/./`, `..` and an fd number's leading zeros are normalised, as in
-  `bash //dev/./fd/00`), `eval`, `source`, `.`, PowerShell's `$( )`, `@( )`,
-  `Invoke-Expression`, `Start-Process`, `Invoke-Command` and `&` of an expression or a script block, `env -S`,
-  and an unclosed quote. Such a line asks (main's reader may still refuse it);
-- a command run through a wrapper whose options it does not read (`strace`, `gdb`, `watch`, `flock`, `su` and
-  the like);
-- a line whose raw text names a refused phrase more often than the parse found it in real git and gh commands
-  (`git push`, `git commit`, `git reset`, `git clean`, `git config`, `git remote`, `git send-pack`,
-  `gh pr merge`, `gh repo delete`, `gh api`, and the words `--admin`, `--no-verify` and its prefixes,
-  `hooksPath`). Nothing is subtracted: a commit message or a pull request body naming one is asked about;
-- a redirection into a path of the repository that git does not ignore, into a variable, and more than 8
-  redirections on a line;
-- a line the new reader does not finish in its time (above), an error in it, and hook input not in the
-  expected form (main's hook may still refuse);
-- a command it reads from text the shell does not run as that command (a here-document body, a comment) that
-  would be refused as a real command;
-- forms it reads and asks about all the same: `$'...'` with no backslash (read as the literal it is, so
-  `git $'reset' --hard` is refused) and a command substitution in an unquoted here-document body (whose
-  commands the shell runs, so they are judged as real ones and a refused one is refused).
-
-How it reads: a lexer reads quotes, escapes, `$name`, `${...}`, `$((...))`, comments, here-documents and
-redirections as bash does (PowerShell's quotes, here-strings, backtick escapes and `--%` for PowerShell),
-splits simple commands at every operator, grouping and reserved word (braces, `if`, loops, `case`, `select`,
-function bodies, `!`, `coproc`), and marks each word dynamic or not. A digit word is a file descriptor only
-when it touches its operator (`2>`, not `2 >`). Nothing it sets aside is dropped: each line of a here-document
-body, each comment and the inside of `(( ))` are also read as command lines, which can only ask. A command
-substitution (`$( )` or backticks, nested, inside double quotes or in an unquoted here-document body) and a
-PowerShell argument in parentheses are read strictly: every command in them is judged as a top-level one,
-and the word holding it is dynamic, which is fine as an assignment's value or an `echo` argument and asks in a
-git argument list. The raw text it counts and scans
-has only quote characters and backslashes removed, and is read both with line continuations joined and as it
-stands. The hook has no opinion on a line only when main's reader has none, the line and every command
-substitution in it were read with no form the reader does not read (a line of a here-document body, a comment
-or `(( ))` that does not tokenize is skipped and left to the raw phrase count), no check on any command it
-found asked or refused, no redirection target asked, and the raw phrase count agrees with the parse.
-
-Out of scope: what a script file runs (`bash x.sh`, `python x.py`), an alias or function defined in an earlier
-command or in git's configuration files, a variable set in an earlier command, a program that runs a command
-named in its own option (`tar --to-command`, `rsync -e`) when the text names no refused phrase, and words a
-program builds at run time. `tools/tests/test_bash_guard.py` holds the commands each must refuse, ask about and
-let through, and checks that no decision is weaker than main's reader, and over a sample of payloads, odd ones
-included, than main's hook process. Both are a convenience against mistakes,
-not a security boundary. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
-either takes effect only once the main checkout is fast-forwarded; if either script is missing there, the hook
-lets every command through.
+The command guard and the home-path hook are gone: the owner removed them, with their tests, on 2026-12-15
+(#1270). `tools/hooks/bash_guard.py` (a PreToolUse hook that read each command line and refused or asked about
+shapes beyond the deny rules, over the floor of `bash_guard_legacy.py`) and `tools/hooks/home_path_hook.py` (a
+PostToolUse hook that warned when an edited file held a home path) no longer exist, and `.claude/settings.json`
+runs no hook. `tools/hooks/` holds only the git hooks, `pre-commit` and `pre-push`; a home path is still refused
+at the push (the `pre-push` hook runs `tools/policy_check.py`) and by the `policy` job. The command forms the
+guard asked for (no variable in a git command, no inline code, a commit message from a file) are not needed for
+it any more; a command typed as an allow rule spells it still runs without asking. Desktop worktree sessions read
+`.claude/` from the main checkout, so a change to the rules takes effect only once the main checkout is
+fast-forwarded.
 
 ## Gate admission
 
@@ -192,7 +119,8 @@ chose) a check earns its place on every pull request by catching something:
 Hosted CI. The `policy` job (`.github/workflows/policy.yml`) checks the content policy (the whole tree, the changed
 files and every commit), conflicting declarations (`tools/decl_check.py --conflicts --base`: a symbol newly declared
 or defined with other types than it has elsewhere fails; one more identical copy is reported, never failed, the
-owner's decision 5 of 2026-12-15) and type definitions (`tools/struct_check.py --base`), blocks new source debt
+owner's decision 5 of 2026-12-15, #1274; plain `--base` is the same check, and `--strict` only names every
+symbol) and type definitions (`tools/struct_check.py --base`), blocks new source debt
 narrowly (`tools/source_debt.py --base --enforce`: no new `fn_<addr>` file or address-named directory in `src/` or
 `include/`, and no placeholder types added there without a new match), holds lost matches, the function list and
 the relocation ceilings to the base, and checks the family reads and the name maps (the documented unknowns, the
@@ -204,15 +132,17 @@ check does not run) and for x86-64 Linux (`tools/port_sweep.py`); the Linux tool
 read (`TOOL_TEST_PATHS`). On a push to `main`, the nightly run and a manual run it does all of that on the whole
 tree, plus a third compile at -O0 that checks that each name the linker sees has one body and one type and each
 function one signature (`tools/one_definition.py`; known cases in `data/one_definition_known.csv`, to be fixed and
-deleted; on a push, `--base` against the commit before it fails a new row, listed units counted more ways, or a
-count raised past what joining units bring: a unit may join a row) and the Windows tool tests. It can't diff or
+deleted; since #1274 a unit a known row does not list joins the row and passes, whatever it brings, while a name
+no row lists still fails; on a push, `--base` against the commit before it fails only a new row, a row whose
+listed units are counted more ways, or a count raised past what the joining units bring) and the Windows tool
+tests. It can't diff or
 match: that needs the dump. For any PR that touches `src/`, `include/`, `tools/` or `data/`, either the
 self-hosted check job (next section) is green, or run it by hand:
 
 ```sh
 gh pr checkout <number>
 .venv/Scripts/python tools/check.py --version 2.1.0 --update   # no REGRESSION, DUPLICATE or RELOC lines on hand-written files
-.venv/Scripts/python tools/decl_check.py --base origin/main     # PASS: no new conflicting declaration (copies are reported)
+.venv/Scripts/python tools/decl_check.py --conflicts --base origin/main   # PASS: no new conflicting declaration (copies are reported)
 git status --short data/functions data/equivalence.csv          # should match what the PR committed
 ```
 
@@ -291,8 +221,8 @@ train's own pull request only lists them). A member that conflicts with the trai
 and stays behind; the tables with `merge=table` merge row by row when the clone has the driver
 (`tools/table_merge.py --check`). `build --push` and `build --open` push the branch and open its pull request from
 inside Python (`git push` and `gh pr create` run by `tools/train.py` itself, not typed by the session), so the
-session's command guard does not see those two commands; the branch is always a new `claude/train-*` and nothing
-is forced. `build` refuses while `merge.sh`'s lock (`dread-merge.lock` in the git common directory) exists or
+session's allow and deny rules do not see those two commands; the branch is always a new `claude/train-*` and
+nothing is forced. `build` refuses while `merge.sh`'s lock (`dread-merge.lock` in the git common directory) exists or
 another train's pull request is open. The rules:
 
 - **What boards:** open, not a draft, a `claude/*` branch of this repository based on `main`, no conflict with
@@ -349,9 +279,9 @@ audit's.
   the pull request: the admission line (0.35 stays the default), the stop line, a re-judged row that needs more than
   480 seconds, carry predicates after a rise of `RULES`, a regeneration that reaches a static with a registered
   destructor, a batch's shape, and the merge of a sweeping pull request. What stays the owner's: game data and other
-  L matters, S matters (the owner's own machine: hooks, guards, permission mode, deny lists), new relocation ceiling
-  classes, and a review of every pull request that touches `.claude/settings.json` or `tools/hooks/` (the main
-  checkout's settings take effect as soon as it is fast-forwarded).
+  L matters, S matters (the owner's own machine: hooks, permission mode, allow and deny lists), new relocation
+  ceiling classes, and a review, before it merges, of every pull request that touches `.claude/settings.json` or
+  `tools/hooks/` (the main checkout's settings take effect as soon as it is fast-forwarded).
 - **Steer by done** (2.10): matching, plus the minors proved equivalent. The default report is three figures
   (`tools/progress.py`): done, the headline (matching and clean in form) and U left. Readability is read at
   milestones, not as a gate on progress.
@@ -363,8 +293,8 @@ audit's.
 
 ## Claude Code automations
 
-Tracked under `.claude/` (since 2026-12-10), beside the `lean-worker` agent, the earlier skills and the `bash_guard.py`
-hook above:
+Tracked under `.claude/` (since 2026-12-10), beside the `lean-worker` agent and the earlier skills (no hook since
+#1270, above):
 
 - `.claude/agents/adversarial-reviewer.md`: a read-only, independent reviewer of one pull request (Opus), on a
   `git archive` copy in a scratch folder; reports a verdict and numbered findings, fixes nothing.
@@ -376,8 +306,6 @@ hook above:
 - `.claude/skills/dread-merge/`: `/dread-merge <n>`, this page's merge procedure as `merge.sh`, deciding with
   `origin/main`'s copies of `tools/merge_ready.py` and `tools/merge_main.py`; run by the operator only (a trailing
   `allowskip` is accepted and changes nothing).
-- A PostToolUse hook on Write and Edit (`tools/hooks/home_path_hook.py`): warns the model when an edited file
-  that git does not ignore holds a home path `tools/policy_check.py` rejects; never blocks.
 
 Desktop worktree sessions load `.claude/` from the main checkout, so none of these takes effect until the main
 checkout is fast-forwarded after the merge (above).
@@ -541,11 +469,11 @@ Since 2026-12-03 (review item V3) the verdicts of `data/equivalence.csv` are jud
 `tools/equiv_audit.py` runs `tools/equiv_test.py --rejudge` as a dry run (nothing is written) and compares each
 fresh verdict with the committed one. Since 2026-12-15 (the owner's decision 6, #1275) it runs in one place: the
 self-hosted check of a pull request, the check job's last step but one, while the repository variable
-`SELF_HOSTED_EQUIV_PR` is `true` (it stays on). No run judges the whole table again, nightly or by hand: the nightly
-rotation, the full re-judge by hand, the cap of 12 rows, the label `equiv-full-rejudge-read` that let a pull
-request past it and the older-head rule are gone, and the variable `SELF_HOSTED_EQUIV_NIGHTLY` and the label are no
-longer read (the owner may delete both). `equiv_audit.py run` with no `--only` still judges every claim, for a
-person on their own machine.
+`SELF_HOSTED_EQUIV_PR` is `true` (it stays on). No CI run judges the whole table again: the nightly rotation, the
+`rejudge` job a person dispatched for a full pass, the cap of 12 rows, the label `equiv-full-rejudge-read` that let
+a pull request past it and the older-head rule are gone, and the variable `SELF_HOSTED_EQUIV_NIGHTLY` and the label
+are no longer read (the owner may delete both). `equiv_audit.py run` with no `--only` still judges every claim, for
+a person on their own machine.
 
 - **Which rows:** every claim row (`proved`, `tested`, `behaves`) the pull request adds or changes against its
   merge base (`equiv_audit.py changed`, then `pr-rows`), with no cap. A row whose verdict, rules and detail are
