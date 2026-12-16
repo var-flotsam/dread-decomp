@@ -375,9 +375,9 @@ class VerdictInputs(RunFixture):
 
 
 class RunPlumbing(RunFixture):
-    """What run() does between loading what a diff reads and diff_all is outside the key (only load_diffing, diff_all
-    and the pool's are in it: check.DIFF_ROOTS), so it must do nothing but pass load_diffing's result on (review of
-    #1278: an edit of what reached diff_chunk, outside the key, let a later run reuse the edited code's diffs)."""
+    """run() passes load_diffing's result on to diff_all as it is (review of #1278: an edit of what reached diff_chunk
+    let a later run reuse the edited code's diffs). The key holds what run() does before diff_all since (check.SPLIT:
+    tools/tests/test_diff_cache_key.py), so an edit there re-diffs; this holds the hand-over itself."""
 
     def test_run_hands_load_diffing_s_result_to_diff_all_as_it_is(self):
         made, given = [], []

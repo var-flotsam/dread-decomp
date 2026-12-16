@@ -316,16 +316,34 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
     return uses, names, code_of
 
 
-# What collect runs of check.py (review of #1278: the key had covered check.py through diff_inputs' closure only)
-COLLECT_ROOTS = ("load_csv", "csv_by_name", "sources", "object_path", "object_symbols", "diff_with_targets")
+# What runs only after main has written the collection (write_vtables): the report, which collection_key's key leaves
+# out with the rest of main (check.source_key; tools/tests/test_vtable_addresses.py holds this list to that), and what
+# makes, keeps or moves the collection, which nothing left out may reach. (changed_since runs before the collection,
+# so that a wrong --base stops before it: it and the modules it calls are in the key.)
+REPORT = frozenset({"inconsistent", "sources_of", "failing_and_reported", "shared", "touched", "slot_conflicts",
+                    "slot_failures"})
+SPLIT = ("main", "write_vtables")
+WRITERS = frozenset({"collect", "collection_key", "vtables_path", "write_vtables"})
+
+
+def own_key() -> tuple[str, list[Path], list[str], set[str]]:
+    """(the key of this file's code but the report, check.source_key; the tools/ modules it holds whole, check.py
+    aside; why it holds more than REPORT and SPLIT ask; the names that code, theirs included, takes from check.py)."""
+    import check
+    here, checker = Path(__file__).resolve(), Path(check.__file__).resolve()
+    sha, files, problems, away = check.source_key(here.read_text(encoding="utf-8"), here, here.parent, (), REPORT,
+                                                  SPLIT, [checker], WRITERS)
+    return sha, files, problems, away[checker]
 
 
 def collection_key(version: str) -> str:
     """What a collection over check.py's objects depends on: each source with its object's bytes, what every object's
-    diff reads whole (check.diff_inputs: the original, the diff code, the declarations, the tables), every name of
-    data/functions/, the code of check.py collect runs (COLLECT_ROOTS and what they name: check.diff_closure), and this
-    file's code. tools/gen_vtable_addresses.py takes the vtable references name_check collected (write_vtables) only
-    when it computes the same key."""
+    diff reads whole (check.diff_inputs: the original, the declarations, the tables, the code), every name of
+    data/functions/, the code of check.py this file runs (check.key_for the names it takes from check.py: every line of
+    check.py but the verdicts and the report, which it never calls), and the code of this file but its report, with
+    every tools/ module that code calls (own_key; review of #1278: a key of the functions collect calls had left out
+    statements that bind no name). tools/gen_vtable_addresses.py takes the vtable references name_check collected
+    (write_vtables) only when it computes the same key."""
     import hashlib
     import json
     import check
@@ -335,9 +353,10 @@ def collection_key(version: str) -> str:
     for src in check.sources():
         obj = check.object_path(version, src)
         objects.append([src.relative_to(ROOT).as_posix(), check.digest(obj) if obj.is_file() else None])
-    code, _ = check.diff_closure(Path(check.__file__).resolve().read_text(encoding="utf-8"), COLLECT_ROOTS)
-    parts = [objects, check.diff_inputs(version, rows, False), check.names_digest(rows), code,
-             check.digest(Path(__file__).resolve())]
+    sha, files, _problems, taken = own_key()
+    tools = Path(__file__).resolve().parent
+    parts = [objects, check.diff_inputs(version, rows, False), check.names_digest(rows), check.key_for(taken), sha,
+             sorted([p.relative_to(tools).as_posix(), check.digest(p)] for p in files)]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 

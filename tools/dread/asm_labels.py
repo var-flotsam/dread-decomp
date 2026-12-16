@@ -329,18 +329,19 @@ class Labels:
         self.scanned: set[str] = set()   # every file read here (repository paths), with labels or without
         self.read_outside: set[str] = set()   # the files outside it in_file has given since take_outside()
         for p in (files if files is not None else hand_written_files(root)):
-            self.scanned.add(p.relative_to(root).as_posix())
+            path = p.relative_to(root).as_posix()
+            self.scanned.add(path)
+            # Every scanned file is in by_file, with no labels too, so that in_file never reads one again: what it gives
+            # for a scanned file is what digest() covers (review of #1278: a file left out here for want of `fn_` was
+            # read afresh at lookup time, an `asm("unk_...")` or `//vtable` label in it in no digest). Every form
+            # scan_text reads holds `fn_` or `unk_`, so the test below only saves the scan of a file with neither.
             text = read_source(p)
-            if text is None or ("fn_" not in text and "// vtable" not in text):
-                continue
-            found = scan_text(text, p.relative_to(root).as_posix())
-            if found:
-                self.by_file[found[0].path] = found
+            self.by_file[path] = scan_text(text, path) if text is not None and ("fn_" in text or "unk_" in text) else []
         self.headers = [lab for path, labs in self.by_file.items() if path.endswith(".h") for lab in labs]
 
     def in_file(self, source: str) -> list[Label]:
-        """The declarations of one file; one outside the scanned set (a draft, a generated source) is read
-        when first asked, and noted (take_outside)."""
+        """The declarations of one file: a scanned one's as they were read then (the digest's), one outside the
+        scanned set (a draft, a generated source) read when first asked, and noted (take_outside)."""
         if source not in self.by_file:
             path = self.root / source
             text = read_source(path) or ""

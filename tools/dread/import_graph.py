@@ -66,19 +66,30 @@ def load_time(tree: ast.Module) -> ast.Module:
                       type_ignores=[])
 
 
-def closure(*starts: Path, at_load: bool = False, tools: Path = TOOLS) -> set[Path]:
+def closure(*starts: Path, at_load: bool = False, tools: Path = TOOLS, skip=(),
+            trees: dict[Path, ast.AST] | None = None) -> set[Path]:
     """`starts` and every tools/ module they import, transitively, as resolved paths. `at_load`: only the imports a
-    module makes when it is loaded, not those inside its functions."""
+    module makes when it is loaded, not those inside its functions. `skip`: modules neither taken nor followed
+    (tools/check.py's own, whose code its key digests apart). `trees`, when given, gets each module's syntax tree."""
+    skip = {s.resolve() for s in skip}
     roots = [tools.resolve()]
-    trees: dict[Path, ast.AST] = {}
-    more = {s.resolve() for s in starts}
+    found: dict[Path, ast.AST] = {}
+    known: dict[Path, set[Path]] = {}   # each module's imports, resolved with the roots there are now
+    more = {s.resolve() for s in starts} - skip
     while more:  # until nothing changes: a root added late may resolve an import an earlier module made
         for q in more:
-            trees[q] = ast.parse(q.read_text(encoding="utf-8"), str(q))
-            roots += sorted(path_roots(q, trees[q]) - set(roots))
-        more = {q.resolve() for t in trees.values()
-                for q in imports(load_time(t) if at_load else t, roots)} - trees.keys()
-    return set(trees)
+            found[q] = ast.parse(q.read_text(encoding="utf-8"), str(q))
+            added = sorted(path_roots(q, found[q]) - set(roots))
+            if added:
+                roots += added
+                known.clear()
+        for q, t in found.items():
+            if q not in known:
+                known[q] = {p.resolve() for p in imports(load_time(t) if at_load else t, roots)}
+        more = set().union(*known.values()) - found.keys() - skip
+    if trees is not None:
+        trees.update(found)
+    return set(found)
 
 
 def function_imports(path: Path, tools: Path = TOOLS) -> set[Path]:

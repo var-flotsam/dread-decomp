@@ -361,32 +361,59 @@ class SharedCollection(unittest.TestCase):
             changes.append(key())
         self.assertEqual(len({before, *changes}), 1 + len(changes))
 
+    def key(self, edit: tuple[str, str] | None = None, of: str = "check.py") -> str:
+        """collection_key with the diff's inputs fixed and the text of tools/`of`, wherever it is read, edited."""
+        real_read = Path.read_text
+        edited = (name_check.ROOT / "tools" / of).resolve()
+
+        def read_text(path, *args, **kwargs):
+            text = real_read(path, *args, **kwargs)
+            if edit is not None and Path(path).resolve() == edited:
+                self.assertIn(edit[0], text)
+                text = text.replace(*edit)
+            return text
+        with mock.patch.object(check, "sources", lambda: []), \
+                mock.patch.object(check, "load_csv", lambda: ({}, None)), \
+                mock.patch.object(check, "diff_inputs", lambda version, rows, no_reloc: "inputs"), \
+                mock.patch.object(check, "names_digest", lambda rows: "names"), \
+                mock.patch.object(check, "_diff_source", None), \
+                mock.patch.object(Path, "read_text", read_text):
+            return name_check.collection_key("2.1.0")
+
     def test_the_key_follows_the_code_of_check_py_collect_runs(self):
         # (review of #1278: the key had covered check.py through diff_inputs only, which left out what collect runs
         # besides the diff: load_csv, csv_by_name, sources, object_path)
-        real = check.diff_closure
-
-        def key(edit: tuple[str, str] | None = None) -> str:
-            def closure(text, roots=check.DIFF_ROOTS):
-                if edit is not None:
-                    self.assertIn(edit[0], text)
-                    text = text.replace(*edit)
-                return real(text, roots)
-            with mock.patch.object(check, "sources", lambda: []), \
-                    mock.patch.object(check, "load_csv", lambda: ({}, None)), \
-                    mock.patch.object(check, "diff_inputs", lambda version, rows, no_reloc: "inputs"), \
-                    mock.patch.object(check, "names_digest", lambda rows: "names"), \
-                    mock.patch.object(check, "diff_closure", closure):
-                return name_check.collection_key("2.1.0")
-        base = key()
-        self.assertEqual(base, key())
+        base = self.key()
+        self.assertEqual(base, self.key())
         for old, new in (('for name in [r["name"], *asmdiff.name_aliases(r["name"])]:', 'for name in [r["name"]]:'),
                          ('rows = {r["address"]: r for frows in files.values() for r in frows}',
                           'rows = {r["address"]: r for frows in list(files.values())[:1] for r in frows}'),
                          ('return sorted((ROOT / "src").rglob("*.cpp"))', 'return sorted((ROOT / "src").rglob("*.c*"))'),
-                         ('src.relative_to(ROOT / "src").with_suffix(".o")', 'src.relative_to(ROOT).with_suffix(".o")')):
-            self.assertNotEqual(base, key((old, new)), new)
-        self.assertEqual(base, key(('print("statuses written to data/functions/")', 'print("statuses written")')))
+                         ('src.relative_to(ROOT / "src").with_suffix(".o")', 'src.relative_to(ROOT).with_suffix(".o")'),
+                         # (review of #1278: a top-level statement that binds no name, which a key of the functions
+                         # collect calls left out)
+                         ("ROOT = Path(__file__).resolve().parent.parent\n",
+                          'ROOT = Path(__file__).resolve().parent.parent\nasmdiff.MASKS.update({"x": 1})\n')):
+            self.assertNotEqual(base, self.key((old, new)), new)
+        self.assertEqual(base, self.key(('print("statuses written to data/functions/")', 'print("statuses written")')))
+
+    def test_the_key_follows_name_check_s_own_code_but_its_report(self):
+        base = self.key()
+        for old, new in (("target = through_thunks(target, original.sizes.get, word_at)",       # collect's
+                          "target = through_thunks(target + 4, original.sizes.get, word_at)"),
+                         ("SENTINEL = ", "SENTINEL = 1 + "),
+                         ("        write_vtables(args.version, key, vtable_addresses.refs_from(vtables, names))",
+                          "        write_vtables(args.version, key, {})")):                    # main before writing
+            self.assertNotEqual(base, self.key((old, new), "name_check.py"), new)
+        for old, new in (("    doubled = slot_conflicts(slots)", "    doubled = slot_conflicts(dict(slots))"),
+                         ("return [(a, syms) for a, syms in found if any(", "return [(a, syms) for a, syms in found if all(")):
+            self.assertEqual(base, self.key((old, new), "name_check.py"), new)        # the report, after writing
+
+    def test_the_report_name_check_leaves_out_runs_after_the_collection(self):
+        _sha, _files, problems, taken = name_check.own_key()
+        self.assertEqual(problems, [])
+        self.assertFalse(check._reach(taken, check._binds(check._parse(
+            Path(check.__file__).read_text(encoding="utf-8")).body)) & (check.POST_DIFF | {"run"}))
 
     def test_gen_takes_the_collection_or_collects(self):
         import gen_vtable_addresses as gen

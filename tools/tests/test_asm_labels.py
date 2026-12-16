@@ -172,7 +172,7 @@ class Lookup(unittest.TestCase):
         (root / "src" / "b.cpp").unlink()   # another run's file, gone between the listing and the read
         labels = Labels(root, files=listed)
         self.assertIn("include/x.h", labels.by_file)
-        self.assertNotIn("src/b.cpp", labels.by_file)
+        self.assertEqual(labels.by_file["src/b.cpp"], [])
         self.assertEqual(labels.in_file("src/b.cpp"), [])
         self.assertEqual(labels.members_in("src/b.cpp"), [])
         self.assertIsNone(asm_labels.read_source(root / "src" / "b.cpp"))
@@ -182,6 +182,26 @@ class Lookup(unittest.TestCase):
         (Path(self.tmp.name) / "include" / "x.h").write_text(HEADER.replace("fn_710007e704", "fn_710007e708"),
                                                              encoding="utf-8")
         self.assertNotEqual(Labels(Path(self.tmp.name)).digest(), before)
+
+    def test_what_in_file_gives_for_a_scanned_file_is_what_the_digest_covers(self):
+        # (review of #1278: a scanned file with neither `fn_` nor `// vtable` was left out of the scan, but in_file read
+        # it afresh at lookup time, so a label in it that those words miss was in no digest: editing it reused diffs)
+        root = Path(self.tmp.name)
+        own = root / "src" / "c.cpp"
+        for form, edited in (('struct UnkC {\n    UnkC() asm("unk_7100000600");\n};\n', "unk_7100000604"),
+                             ("struct UnkPart : UnkBase {  //vtable g_unk_7101cb8da0\n};\n", "g_unk_7101cb8da8"),
+                             ("struct UnkPart : UnkBase {  //\tvtable g_unk_7101cb8da0\n};\n", "g_unk_7101cb8da8")):
+            old = "unk_7100000600" if "UnkC" in form else "g_unk_7101cb8da0"
+            own.write_text(form, encoding="utf-8")
+            labels = Labels(root)
+            before = labels.digest()
+            self.assertTrue(labels.in_file("src/c.cpp"), form)
+            self.assertEqual(labels.take_outside(), {})        # a scanned file: the digest's, not noted apart
+            own.write_text(form.replace(old, edited), encoding="utf-8")
+            self.assertNotEqual(Labels(root).digest(), before, form)
+            # (and the scan's labels still, not the file's new ones: what the digest taken then described)
+            self.assertEqual({lab.address for lab in labels.in_file("src/c.cpp")},
+                             {int(old.rsplit("_", 1)[1], 16)}, form)
 
     def test_a_generated_source_read_is_taken_out_of_the_digest_and_kept_apart(self):
         # (review of #1278: a generated source's label, read at lookup time, was in no digest of check.py's diff key)
