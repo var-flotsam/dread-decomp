@@ -971,7 +971,7 @@ def rename(address: int, new: str, reason: str, dry_run: bool, use_compiler: boo
             names.apply(frows, [m for m in mapped if m["address"] == addr])
             functions.write(fname, frows)
     print("next: python tools/check.py --version <ver> --update (no REGRESSION, and git diff data/functions/ shows "
-          "only this row), python tools/decl_check.py --strict --base origin/main, python tools/rename.py --check")
+          "only this row), python tools/decl_check.py --conflicts --base origin/main, python tools/rename.py --check")
     return 0
 
 
@@ -1028,7 +1028,7 @@ def revert(address: int, reason: str, dry_run: bool, use_compiler: bool = True, 
                 r["name"], r["name_source"] = placeholder, "unknown"
                 functions.write(fname, frows)
     print("next: python tools/check.py --version <ver> --update (no REGRESSION, and git diff data/functions/ shows "
-          "only this row), python tools/decl_check.py --strict --base origin/main, python tools/rename.py --check")
+          "only this row), python tools/decl_check.py --conflicts --base origin/main, python tools/rename.py --check")
     return 0
 
 

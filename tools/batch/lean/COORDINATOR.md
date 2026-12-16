@@ -159,7 +159,8 @@ log path and the lines to look at: do what that step says, then run it again; it
 (`build/lean/finish.json`, which records the steps that passed). There is no fingerprint of the tree: after an edit
 of your own, `--from N` runs step N and the ones after it again (under `src/` or `include/`: `--from 9`; anything
 else: `--from 11`); it is refused when a step before N has not passed. No stop can be accepted: what
-`hub_migrate.py` leaves at step 10 is a report the body lists (the owner's decision 5), and `--accept` is gone.
+`hub_migrate.py` leaves at step 10 is a report the body lists (the owner's decision 5, 2026-12-15), and `--accept`
+is gone (any spelling of it exits saying why).
 When step 11 passes, `finish` writes the pull request's description, `build/lean/pr_body.md`, final as written:
 what matched, what was proved, sent back and held, the attempts, the forms the run added, the progress line. Run
 again once every step has passed, it runs nothing and writes the body again, as `coord.py body --tag <run>` does.
@@ -236,18 +237,19 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
     copied into unit headers. What it does not move (`LEFT`, `UNDONE`, `SKIP`, `BROKEN`, `ABORT`; it puts back
     every edit it cannot verify) is a report the body lists under "Declarations left where they are", never a
     stop: the owner's decision 5 (2026-12-15, "split") made the one-declaration rule a report, for later cleanup
-    batches, and kept conflicting declarations a gate (step 11). `finish` stops only where it cannot read the
-    tool's evidence, or when a file other than those `hub_migrate.py` reports writing changed while the step ran
-    (the trees `git add -A` would commit before and after it).
+    batches, and kept conflicting declarations a gate (a copy with other types than the header's fails step 11's
+    `decl_check.py --conflicts`). `finish` stops only where it cannot read the tool's evidence, or when a file
+    other than those `hub_migrate.py` reports writing changed while the step ran (the trees `git add -A` would
+    commit before and after it).
 11. **The gates**, on the finished tree: the ones that keep a byte match honest, `PY tools/check.py --version
     2.1.0 --update` (no `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line; `EQUIV-PRUNE`
     lines are handled by `equiv_test.py --prune --write`, and check.py is not run again), `PY
     tools/lost_matches.py --base origin/main`, and `PY tools/policy_check.py --tree <the tree step 12 would commit>
-    --against origin/main` (untracked and modified files included); and the declaration and layout gates as
-    CI's policy job runs them: `PY tools/decl_check.py --strict --base origin/main` (PASS; the owner's decision 5
-    keeps only its check of conflicting declarations failing, and until decl_check.py makes the rest a report, a
-    copy step 10 left where it is still fails it) and `PY tools/struct_check.py --base origin/main` (PASS: no type
-    name gained a second, different definition).
+    --against origin/main` (untracked and modified files included); and the two declaration and layout gates the
+    owner's decision 5 keeps, as CI's policy job runs them: `PY tools/decl_check.py --conflicts --base origin/main`
+    (PASS: no symbol newly declared or defined with other types than elsewhere; a copy, such as one step 10 left
+    where it is, is reported only) and `PY tools/struct_check.py --base origin/main` (PASS: no type name gained a
+    second, different definition).
     Every gate runs, so one stop lists them all. The rest is CI's: it judges the pushed commit. A `REFS` line on a registers-only function is a wrong callee
     or global: fix it or send the file back. A check.py that runs past the step's time may leave
     `data/functions/` half-written: `git checkout -- data/functions` by hand.

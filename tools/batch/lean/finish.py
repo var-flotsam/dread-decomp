@@ -15,7 +15,8 @@
                           steps are safe to run again: after an edit of your own, run from the earliest step it
                           touches (under src/ or include/: --from 9; anything else: --from 11).
                           No stop can be accepted: --accept went on 2026-12-15 with step 10's one acceptable stop
-                          (the owner's decision 5 made what hub_migrate.py leaves a report).
+                          (the owner's decision 5 made what hub_migrate.py leaves a report), and any spelling of it
+                          (--accept N, --accept=N) exits saying so.
                           When step 11 passes it writes build/lean/pr_body.md (below). --base: the branch the run
                           goes into (origin/main)
   coord.py body --tag T [--base REF]
@@ -67,11 +68,10 @@ What stops a step, where a person must look:
                   step ran (the trees `git add -A` would commit before and after it)
   11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV, REFS or hand-written RELOC line), lost_matches.py
                   --base and policy_check.py --tree on the tree step 12 would commit (untracked files included):
-                  the gates that keep a byte match honest; and the declaration and layout gates, decl_check.py
-                  --strict --base (the spelling CI's policy job runs: decision 5 keeps its check of conflicting
-                  declarations a gate and makes the rest a report, which decl_check.py does not do yet, so until it
-                  does a copy step 10 left where it is still stops here) and struct_check.py --base. Every gate
-                  runs, so one stop lists them all. EQUIV-PRUNE
+                  the gates that keep a byte match honest; and the two declaration and layout gates decision 5
+                  keeps, as CI's policy job runs them: decl_check.py --conflicts --base (a symbol newly declared or
+                  defined with other types than elsewhere; a copy step 10 left where it is is reported, never
+                  failed) and struct_check.py --base. Every gate runs, so one stop lists them all. EQUIV-PRUNE
                   lines from check.py are handled by equiv_test.py --prune --write (data/equivalence.csv only;
                   check.py is not run again). The rest is CI's: it judges the pushed commit
 The run's sources (step 9) are those under src/ added or changed since the merge base with --base, staged,
@@ -950,11 +950,11 @@ def step_declarations(s: Step):
     """decl_plan.py and hub_migrate.py move the run's copied declarations into unit headers. What hub_migrate.py does
     not do (HUB_LEFT: a file it leaves, an edit it undid, a symbol it skipped, a file that did not compile before,
     a plan it aborted; it puts back every edit it cannot verify) is a report, noted and listed in the body, never a
-    stop: the owner's decision 5 (2026-12-15, "split") made the one-declaration rule a report, and step 11 keeps the
-    gate on conflicting declarations. It stops where its evidence cannot be read (a crash, no summary line, a
-    failure that names nothing it did not do) and on any file that changed while the step ran other than those
-    hub_migrate.py reports writing (the trees `git add -A` would commit before and after; a submodule's uncommitted
-    edit is not seen)."""
+    stop: the owner's decision 5 (2026-12-15, "split") made the one-declaration rule a report, and step 11's
+    decl_check.py --conflicts keeps the gate on conflicting declarations (a copy with other types fails there). It
+    stops where its evidence cannot be read (a crash, no summary line, a failure that names nothing it did not do)
+    and on any file that changed while the step ran other than those hub_migrate.py reports writing (the trees
+    `git add -A` would commit before and after; a submodule's uncommitted edit is not seen)."""
     c = s.ctx
     before = commit_tree(c)
     written: set[str] = set()
@@ -1053,16 +1053,17 @@ def gates(c: Context, tree: str) -> list[tuple[str, list, object]]:
     """Step 11's gates after check.py (2026-12-15 audit, A77-A86: step 11 ran 19 gates, 23 to 27 minutes, most of
     them repeating CI). The two that keep a byte match honest beside it: lost_matches.py, no function that matched
     on the base matches no longer; policy_check.py --tree, what step 12's commit would hold (no game data, no
-    excerpt, no home path). And the declaration and layout gates, decl_check.py --strict and struct_check.py, as
-    CI's policy job runs them. The owner's decision 5 (2026-12-15, "split") keeps struct_check.py and decl_check.py's
-    check of conflicting declarations failing and makes the rest of --strict a report; until decl_check.py does
-    that, --strict here also fails on a copy step 10 left where it is."""
+    excerpt, no home path). And the two declaration and layout gates the owner's decision 5 (2026-12-15, "split")
+    keeps, as CI's policy job runs them: decl_check.py --conflicts, no symbol newly declared or defined with other
+    types than elsewhere (an identical copy, such as one step 10 left where it is, is reported, never failed), and
+    struct_check.py, no type name with a second, different definition."""
     py, b = c.py, c.base
     return [
         ("lost_matches", [py, c.tool("lost_matches"), "--base", b], summary_gate(r"^no matched function lost")),
         ("policy_check --tree", [py, c.tool("policy_check"), "--tree", tree, "--against", b],
          summary_gate(r"^policy: \d+ files of tree \S+ changed since \S+ checked, 0 problems", "policy:")),
-        ("decl_check", [py, c.tool("decl_check"), "--strict", "--base", b], summary_gate(r"^PASS decl_check", "FAIL")),
+        ("decl_check --conflicts", [py, c.tool("decl_check"), "--conflicts", "--base", b],
+         summary_gate(r"^PASS decl_check", "CONFLICT")),
         ("struct_check", [py, c.tool("struct_check"), "--base", b], summary_gate(r"^PASS struct_check", "WORSE")),
     ]
 
@@ -1468,9 +1469,9 @@ def main(argv: list[str], stats_of=None) -> int:
             return 1
         return 0
     if any(x == "--accept" or x.startswith("--accept=") for x in argv):
-        sys.exit("coord.py finish: --accept is gone (2026-12-15): what hub_migrate.py leaves at step 10 is a report "
-                 "in the body now (the owner's decision 5), and no other stop could be accepted. Fix what the stop "
-                 "names and run finish again, or --from N")
+        sys.exit("coord.py finish: there is no --accept (it went on 2026-12-15): what hub_migrate.py leaves at step 10 "
+                 "is a report in the body now (the owner's decision 5), and no other stop can be accepted. Fix what "
+                 "the stop names and run finish again, or --from N")
     try:
         start = int(opt("--from")) if "--from" in argv else None
     except (TypeError, ValueError):
