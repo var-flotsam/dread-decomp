@@ -22,8 +22,9 @@
   coord.py body --tag T [--base REF]
                           writes build/lean/pr_body.md again: the pull request's description, final as written
                           (matched, proved, sent back, held with the reason, drafts, the attempts, the forms the run
-                          added, progress), from what finish recorded of steps 5 to 11 and coord.py stats. Only when
-                          steps 5 to 11 passed in the record.
+                          added, the verdict rows step 11 demoted, its references to check, progress), from what
+                          finish recorded of steps 5 to 11 and coord.py stats. Only when steps 5 to 11 passed in
+                          the record.
 
 Why: the coordinator's own session was about a quarter of a batch's cost, most of it spent reading the output of
 steps 5 to 13 (issue #1185). A step that needs nothing from the coordinator costs it one line. Byte matches land
@@ -47,8 +48,8 @@ What stops a step, where a person must look:
                   A moved file without a `proved` verdict, or whose verdict equiv_test.py did not record (`not
                   recorded:`), goes back to drafts/ by itself (`drafts.py add <file> <addr> --from T --replace
                   --remove`, then `git rm --cached`); a run past its minutes is a note, and its drafts stay drafts.
-                  A --write run that is killed (its minutes, or the step's) has data/equivalence.csv and
-                  data/verdict_runs.csv put back as they were before it ran: it rewrites them in place
+                  A --write run that is killed (its minutes, or the step's) has data/equivalence.csv put back
+                  as it was before it ran: it rewrites it in place
   9 readability   `fakematch.py --unset --strict` on the run's sources, as CI runs it: a file with an unmarked
                   read of a variable that is not set goes back to drafts/ by itself, its queue entry `held`; the
                   step stops only for one it cannot send (a file the merge base already has, one whose address
@@ -66,14 +67,21 @@ What stops a step, where a person must look:
                   only where its evidence cannot be read (a crash, no summary line, a failure that names no file, a
                   plan chunk that cannot be read) or a file hub_migrate does not report writing changed while the
                   step ran (the trees `git add -A` would commit before and after it)
-  11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV, REFS or hand-written RELOC line), lost_matches.py
-                  --base and policy_check.py --tree on the tree step 12 would commit (untracked files included):
-                  the gates that keep a byte match honest; and the two declaration and layout gates decision 5
-                  keeps, as CI's policy job runs them: decl_check.py --conflicts --base (a symbol newly declared or
-                  defined with other types than elsewhere; a copy step 10 left where it is is reported, never
-                  failed) and struct_check.py --base. Every gate runs, so one stop lists them all. EQUIV-PRUNE
-                  lines from check.py are handled by equiv_test.py --prune --write (data/equivalence.csv only;
-                  check.py is not run again). The rest is CI's: it judges the pushed commit
+  11 gates        check.py --update (no REGRESSION, DUPLICATE, EQUIV (a row still saying `pass`, or of an older
+                  digest format) or hand-written RELOC line; REFS, EQUIV-STALE and EQUIV-DEMOTE are warnings, and
+                  --update writes a demoted row `stale` into data/equivalence.csv, which step 12 commits),
+                  lost_matches.py --base and policy_check.py --tree on the tree step 12 would commit (untracked
+                  files included): the gates that keep a byte match honest; and the two declaration and layout
+                  gates decision 5 keeps, as CI's policy job runs them: decl_check.py --conflicts --base (a symbol
+                  newly declared or defined with other types than elsewhere; a copy step 10 left where it is is
+                  reported, never failed) and struct_check.py --base. Every gate runs, so one stop lists them all.
+                  EQUIV-PRUNE lines from check.py are handled by equiv_test.py --prune --write
+                  (data/equivalence.csv only; check.py is not run again). The warnings never stop the step, and are
+                  never hidden: the addresses of the EQUIV-DEMOTE and REFS lines go into the step's terminal line
+                  and the body ("Demoted", "References to check"), the EQUIV-STALE ones into the body (their count
+                  into the line), and the lines themselves under the step's line. A check.py or --prune killed at
+                  the step's time has data/equivalence.csv put back as it was before the step's check.py ran (both
+                  rewrite it in place). The rest is CI's: it judges the pushed commit
 The run's sources (step 9) are those under src/ added or changed since the merge base with --base, staged,
 unstaged or untracked: a run commits nothing until step 12, and `fakematch.py --base` reads commits only. Its
 headers are those under include/ found the same way; step 9 lists their forms only.
@@ -129,6 +137,7 @@ WRITE_MINUTES = 10     # step 8: the equiv_test.py --write run on the files prom
 CHECK_WAIT = 60        # check.py --wait: minutes to wait for another worktree's run of the shared build/check
 KILL_WAIT = 30         # seconds to wait for a killed command's process tree to go
 SHOWN = 10             # attention lines printed at a stop
+BODY_REFS = 20         # step 11's REFS lines listed in the body ("References to check"); the log has them all
 # Every tool a step runs, by name: the steps build their commands from this.
 TOOLS = {name: f"tools/{name}.py" for name in (
     "permute", "drafts", "equiv_test", "fakematch", "decl_plan", "hub_migrate", "check", "policy_check",
@@ -147,7 +156,7 @@ MOVED = re.compile(r"^moved\s+(0x[0-9a-fA-F]+)\s+(\S+)")
 VERDICTS = ("proved", "tested", "behaves", "fail", "inconclusive", "not registers", "contradiction", "not proved")
 VERDICT = re.compile(r"^(" + "|".join(VERDICTS) + r")\s+(?:(0x[0-9a-fA-F]+)\s+)?(\S+)")
 NOT_RECORDED = re.compile(r"^not recorded: (0x[0-9a-fA-F]+)", re.M)   # equiv_test.py record()'s refusal of a verdict
-TABLES = ("data/equivalence.csv", "data/verdict_runs.csv")   # what equiv_test.py --write rewrites in place
+TABLES = ("data/equivalence.csv",)   # what equiv_test.py --write rewrites in place
 # hub_migrate.py's lines naming a file it wrote (step 10: the files it may change)
 HUB_WROTE = re.compile(r"^\s+(?:migrated|LEFT|MOVED|UNDONE|DROPPED)\s+(\S+)", re.M)
 HUB_HEADER = re.compile(r"^\S+: (?:canonical )?header (\S+)", re.M)
@@ -337,9 +346,11 @@ class Step:
 HALF_WRITTEN = {
     8: "; drafts.py promote may have left data/functions/, drafts/index/ or a moved file half-written: look at "
        "`git status`, and put back by hand what is (e.g. `git checkout -- data/functions`); finish does not (it puts "
-       "back only data/equivalence.csv and data/verdict_runs.csv after a killed equiv_test.py --write)",
+       "back only data/equivalence.csv after a killed equiv_test.py --write)",
     11: "; check.py --update may have left data/functions/ half-written: `git checkout -- data/functions` by hand "
-        "puts it back (finish does not)",
+        "puts it back (finish does not). It and equiv_test.py --prune --write also rewrite data/equivalence.csv (a "
+        "demoted or pruned row): finish puts that back as it was before the step's check.py ran (the lines below say "
+        "so; a `git checkout` of it would drop the rows step 8 recorded)",
 }
 
 
@@ -768,7 +779,7 @@ def step_promote(s: Step, rows: list[dict] | None = None):
         verdicts: dict[str, list[str]] = {}
         refused: set[int] = set()
         if moved:
-            saved = snapshot(c.root, TABLES)   # --write rewrites both in place: a kill may leave them cut short
+            saved = snapshot(c.root, TABLES)   # --write rewrites the table in place: a kill may leave it cut short
             try:
                 code, out = s.run([c.py, c.tool("equiv_test"), "--version", c.version, *[r for _, r in moved],
                                    "--write"], ok=(0, 1), what="tools/equiv_test.py --write",
@@ -996,12 +1007,13 @@ def step_declarations(s: Step):
 
 
 def check_problems(code: int, text: str) -> list[str]:
-    """check.py's lines that fail step 11: REGRESSION, DUPLICATE, EQUIV, REFS and a RELOC line in a hand-written
-    source; its exit status, and a missing summary line, otherwise."""
+    """check.py's lines that fail step 11: REGRESSION, DUPLICATE, EQUIV (a `pass` row, or an older digest format)
+    and a RELOC line in a hand-written source; its exit status, and a missing summary line, otherwise. REFS lines and
+    the EQUIV- warnings do not (check.py's docstring, since 2026-12-15)."""
     bad = []
     for x in text.splitlines():
         y = x.strip()
-        if "REGRESSION" in y or y.startswith(("DUPLICATE ", "EQUIV ", "REFS ")):
+        if "REGRESSION" in y or y.startswith(("DUPLICATE ", "EQUIV ")):
             bad.append(y)
         elif y.startswith("RELOC ") and not any(f"src/{d}/" in y for d in GENERATED):
             bad.append(y)
@@ -1068,6 +1080,30 @@ def gates(c: Context, tree: str) -> list[tuple[str, list, object]]:
     ]
 
 
+def first_fields(lines: list[str]) -> list[str]:
+    """The field after each line's kind (an address), once each, in the order of the lines."""
+    out: list[str] = []
+    for x in lines:
+        f = x.split()
+        if len(f) > 1 and f[1] not in out:
+            out.append(f[1])
+    return out
+
+
+def few(items: list[str], n: int = 5) -> str:
+    """The first n items, and how many more there are."""
+    return ", ".join(items[:n]) + (f" and {len(items) - n} more" if len(items) > n else "")
+
+
+def warnings_of(text: str) -> dict[str, list[str]]:
+    """check.py's warnings that step 11 carries into its line and the body (they no longer fail it, since
+    2026-12-15): `demoted` and `stale`, the addresses of the EQUIV-DEMOTE and EQUIV-STALE lines; `refs`, the REFS
+    lines, each cut to 200 characters (a function may have several); `lines`, all of them as printed."""
+    demote, stale, refs = (lines_with(text, k) for k in ("EQUIV-DEMOTE ", "EQUIV-STALE ", "REFS "))
+    return {"demoted": first_fields(demote), "stale": first_fields(stale), "refs": [x[:200] for x in refs],
+            "lines": demote + refs + stale}
+
+
 def step_gates(s: Step):
     c = s.ctx
     problems: list[tuple[str, list[str]]] = []
@@ -1080,22 +1116,37 @@ def step_gates(s: Step):
         return text
 
     check = [c.py, c.tool("check"), "--version", c.version, "--update", "--wait", str(CHECK_WAIT)]
-    text = gate("check", check, check_problems)
-    prune = lines_with(text, "EQUIV-PRUNE")
-    if prune and not problems:   # data/equivalence.csv only, which no status reads: check.py is not run again
-        gate("equiv_test --prune", [c.py, c.tool("equiv_test"), "--version", c.version, "--prune", "--write"],
-             summary_gate(r"^equiv_test --prune: "))
+    saved = snapshot(c.root, TABLES)   # check.py --update (a demotion) and --prune rewrite it in place
+    try:
+        text = gate("check", check, check_problems)
+        prune = lines_with(text, "EQUIV-PRUNE")
+        if prune and not problems:   # data/equivalence.csv only, which no status reads: check.py is not run again
+            gate("equiv_test --prune", [c.py, c.tool("equiv_test"), "--version", c.version, "--prune", "--write"],
+                 summary_gate(r"^equiv_test --prune: "))
+    except Stop as e:
+        if s.killed:   # the step's own time ran out inside one of them: a kill may leave the table cut short
+            e.attention += [f"{rel}: put back as it was before the step's check.py ran"
+                            for rel in put_back(c.root, saved)]
+        raise
+    warned = warnings_of(text)
     listed = gates(c, commit_tree(c))
     for name, cmd, judge in listed:
         gate(name, cmd, judge)
     failed = [n for n, _ in problems]
-    s.facts = {"pruned": len(prune), "failed": failed, "gates": 1 + len(listed)}
+    s.facts = {"pruned": len(prune), "failed": failed, "gates": 1 + len(listed), "demoted": warned["demoted"],
+               "refs": warned["refs"], "equiv_stale": warned["stale"]}
+    s.notes = warned["lines"]   # under the step's line when it passes; the log has them either way
     if problems:
         firsts = [f"{n}: {found[0]}" for n, found in problems]
         rest = [f"{n}: {x}" for n, found in problems for x in found[1:]]
         raise Stop(f"{plural(len(failed), 'gate')} failed: {', '.join(failed)}", firsts + rest)
+    refs = first_fields(warned["refs"])
     s.line = f"check.py, {', '.join(n for n, _, _ in listed)} pass (CI runs the rest)" + \
-        (f"; {len(prune)} equivalence rows pruned" if prune else "")
+        (f"; {len(prune)} equivalence rows pruned" if prune else "") + \
+        (f"; DEMOTED {plural(len(warned['demoted']), 'verdict row')} to `stale` ({few(warned['demoted'])}): their "
+         "functions no longer count as done; commit data/equivalence.csv" if warned["demoted"] else "") + \
+        (f"; REFERENCES TO CHECK in {plural(len(refs), 'function')} ({few(refs)})" if refs else "") + \
+        (f"; {plural(len(warned['stale']), 'EQUIV-STALE line')}" if warned["stale"] else "")
 
 
 RUNNERS = {5: step_land, 6: step_file, 7: step_permute, 8: step_promote, 9: step_readability, 10: step_declarations,
@@ -1440,9 +1491,30 @@ def write_body(c: Context, state: dict | None = None, stats_of=None) -> Path:
     for n, findings in sorted((state.get("accepted") or {}).items(), key=lambda kv: int(kv[0])):
         w.append(f"- Step {n} ({NAMES[int(n)]}): {plural(len(findings), 'finding')} left as they are:")
         w += [f"  - `{x.strip()}`" for x in findings]
+    g = fact(11)
+    if g.get("equiv_stale"):
+        w.append("- `EQUIV-STALE` (check.py, a warning: a verdict row of another status or older rules, or a "
+                 "functional mark without its verdict; no figure counts it as done by that row): "
+                 + ", ".join(g["equiv_stale"]) + ".")
     notes = kit_notes(queue)
     w.append("- Kit notes: " + ("; ".join(notes) if notes else "no worker ended without its result file") + ".")
     w.append(f"- Next batch: {recommendation(cfg, stats, cap_bound(queue))}.")
+    if g.get("demoted"):
+        w += ["", "### Demoted", "",
+              "`check.py --update` wrote these rows of `data/equivalence.csv` `stale`, committed with this run: "
+              + ", ".join(g["demoted"]) + ". Their code changed since it was judged, so no figure counts the "
+              f"function as done until `tools/equiv_test.py --version {c.version} --write <file>` judges it again."]
+    if g.get("refs"):
+        refs = g["refs"]
+        w += ["", "### References to check", "",
+              f"`check.py`'s `REFS` lines ({plural(len(first_fields(refs)), 'function')}; a warning since 2026-12-15): "
+              "a call or a global the original does not have (or a global named after a GOT slot) in a "
+              "registers-only function, or in a `NON_MATCHING(minor)` one whose note does not name it. "
+              "`tools/ref_check.py --version "
+              f"{c.version} <file>` shows each function's whole comparison.", ""]
+        w += [f"- `{x.replace('`', chr(39))}`" for x in refs[:BODY_REFS]]
+        if len(refs) > BODY_REFS:
+            w.append(f"- ... {len(refs) - BODY_REFS} more in step 11's log (`build/lean/finish/11_gates.log`).")
     o0, p0 = o_count(function_rows(c, c.base))
     o1, p1 = o_count(function_rows(c, None))
     w += ["", "## Progress", "",

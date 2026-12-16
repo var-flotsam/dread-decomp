@@ -120,14 +120,15 @@ class Run(unittest.TestCase):
         self.assertEqual(calls[1], (["0x10"], 80.0, 480.0))
         self.assertNotIn("DISAGREES", text)
 
-    def test_a_changed_row_still_timed_out_fails_and_asks_for_a_judge_by_hand(self):
+    def test_a_changed_row_still_timed_out_fails_and_says_it_does_not_land(self):
         behaviour = {0x10: (lambda a: stopped(a, "time", 240), lambda a: stopped(a, "time", 480)),
                      0x20: self.ok, 0x30: (lambda a: fresh(a, "tested"),) * 2}
         bad, _, text = self.run_audit(behaviour, sampled={0x30}, env={"GITHUB_ACTIONS": "true"})
         self.assertEqual(bad, 1)
         self.assertIn("::error::0x10 (committed behaves) was stopped past 480 s in both passes", text)
-        self.assertIn("judge it by hand with the re-judge dispatch: check-local.yml's workflow_dispatch with "
-                      "`rejudge` ticked, and `rejudge_limit` larger than this limit or empty for none", text)
+        # (no full re-judge since 2026-12-15: nothing judges it with a larger limit)
+        self.assertIn("no run judges it with a larger limit (owner, 2026-12-15: no full re-judge), so it does not "
+                      "land", text)
         self.assertNotIn("DISAGREES       0x10", text)
 
     def test_a_sampled_row_still_timed_out_is_a_warning_while_half_the_sample_agrees(self):
@@ -538,14 +539,6 @@ class Times(unittest.TestCase):
                             equiv_audit.main()
                     self.assertEqual(e.exception.code, 2, (bad, cmd[0]))
             self.assertFalse((t / "o.txt").exists())
-
-    def test_the_workflow_refuses_a_nan_or_infinite_rejudge_limit(self):
-        # (minor 4, the dispatch's own parse: [double]::TryParse takes NaN and Infinity)
-        text = (Path(equiv_audit.ROOT) / ".github" / "workflows" / "check-local.yml").read_text(encoding="utf-8")
-        line = next(x for x in text.splitlines() if "[double]::TryParse($env:LIMIT" in x)
-        self.assertIn("[double]::IsNaN($sec)", line)
-        self.assertIn("[double]::IsInfinity($sec)", line)
-        self.assertIn("$sec -le 0", line)
 
     def test_pr_rows_never_leaves_out_a_changed_row(self):
         with tempfile.TemporaryDirectory() as tmp:
