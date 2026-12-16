@@ -1,8 +1,8 @@
 // Unit 2668 (no reliable name; next to src/base/UnkLuaDoString.cpp, the engine's script console and embedded Lua):
 // the scratch-array stack the script runs push (clearing it, a load wrapped in a scratch array, appending a word
-// to the top array), the console's line output (fn_710109d450), a name resolved into a string with inline storage
-// (fn_710109c6d0) and the Lua start-up that creates the state and the script manager (fn_710109cc50). Names and
-// layouts are placeholders.
+// to the top array), the console's line output (fn_710109d450 and its copy fn_710109d4f0), a name resolved into a
+// string with inline storage (fn_710109c6d0) and the Lua start-up that creates the state and the script manager
+// (fn_710109cc50). Names and layouts are placeholders.
 #include <new>
 #include <stdarg.h>
 #include <stdio.h>
@@ -116,15 +116,25 @@ void fn_710109c64c(UnkLuaScratchStack* stack) {
     stack->count = 0;
 }
 
-extern char g_unk_7172a01d68[0x400] __attribute__((visibility("hidden")));
+// The console's two line buffers, one object in the .bss: the formatted line, then its copy with a newline.
+struct UnkConsoleLines_ovb0211 {
+    char line[0x400];
+    // At least the line, its newline and the terminator; the real size is not known.
+    char with_newline[0x401];
+};
+extern UnkConsoleLines_ovb0211 g_unk_7172a01d68 __attribute__((visibility("hidden")));
 
-s32 fn_710109d450(const char* format, ...) {
-    va_list args;
-    va_start(args, format);
-    fn_710007ba20(g_unk_7172a01d68, sizeof(g_unk_7172a01d68), format, args);
-    va_end(args);
-    return sprintf(g_unk_7172a01d68 + 0x400, "%s\n", g_unk_7172a01d68);
-}
+// One text for fn_710109d450 and its exact copy fn_710109d4f0, the same code at other addresses:
+#define COPIES_OF_FN_710109D450(addr)                                                      \
+    s32 fn_##addr(const char* format, ...) {                                               \
+        va_list args;                                                                      \
+        va_start(args, format);                                                            \
+        fn_710007ba20(g_unk_7172a01d68.line, sizeof(g_unk_7172a01d68.line), format, args); \
+        va_end(args);                                                                      \
+        return sprintf(g_unk_7172a01d68.with_newline, "%s\n", g_unk_7172a01d68.line);      \
+    }
+COPIES_OF_FN_710109D450(710109d450)
+COPIES_OF_FN_710109D450(710109d4f0)
 
 using base::global::CRntString;
 

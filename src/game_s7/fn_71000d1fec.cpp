@@ -282,13 +282,6 @@ bool fn_7100240d14(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, 
 
 bool fn_71002410f4(UnkU32HandlePair* a, UnkU32HandlePair* b) { return Equals(a, b); }
 
-// NON_MATCHING(minor): the original returns separately from each path (the epilogue is
-// duplicated) and lays the release call out after the returns; ours shares one exit.
-void fn_7100d3f91c(UnkU32HandlePair* self, const UnkU32HandlePair* other);
-// NON_MATCHING(minor): as fn_7100d3f91c.
-// NON_MATCHING(minor): as fn_7100d3f91c.
-// NON_MATCHING(minor): as fn_7100d3f91c.
-
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
 static inline void MoveAssign(UnkPairReleasedStrId* self, UnkPairReleasedStrId* other) {
     self->~UnkPairReleasedStrId();

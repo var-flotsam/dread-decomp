@@ -4,8 +4,8 @@ and left" list).
 `git ls-files`, `git ls-tree --name-only` and `git diff --name-only` print a name with a non-ASCII character in quotes
 with octal escapes (`"src/game/\\303\\234nk.cpp"`), which matches no `src/` prefix and no `.csv` ending, and
 `.split()` of that text cut a name at a space. tools/test_gate_paths.py covers the gates; here each other reader that
-listed files that way is run over a temporary repository holding such names: tools/progress.py (a read's generator
-release and cause files), one_definition.py, dread/check_orphans.py, baseline.py, daily.py, status_card.py,
+listed files that way is run over a temporary repository holding such names: tools/progress.py (the memo's key, the
+changed and untracked files), one_definition.py, dread/check_orphans.py, baseline.py, daily.py, status_card.py,
 sample_review.py, journal_sync.py, member_batch.py, rename.py (tools_mentioning), objsame.py, unit_move.py,
 verify.py, name_batch.py, batch/lean/finish.py and batch/lean/usage.py, through tools/changed_paths.py's helpers.
 Each test first checks the premise: git's text output does quote the name. Plain ASCII names are read as before
@@ -168,20 +168,28 @@ class ChangedPathsListings(Repo):
 
 
 class Progress(Repo):
-    def test_cause_files_and_release_files_by_their_own_names(self):
+    def test_the_memo_s_key_reads_changed_files_by_their_own_names(self):
         self.write(NON_ASCII, "a\n")
         self.write(SPACED, "a\n")
-        before = self.commit()
-        self.write(NON_ASCII, "b\n")
-        self.write(SPACED, "b\n")
         self.commit()
-        self.assert_quoted_by_git(NON_ASCII, "diff", "--name-only", before, "HEAD")
-        row = {"verdict": "fail", "generator_commit": before, "cause": f"{NON_ASCII}|{SPACED}|src/game/Plain.cpp"}
-        self.assertEqual(progress.cause_changed(row, git=lambda *a: progress._git(*a, root=self.root)),
-                         [SPACED, NON_ASCII])
-        with mock.patch.object(progress, "release_paths", lambda r, imports=True: [NON_ASCII, SPACED]):
-            state, why = progress.generator_state(row, git=lambda *a: progress._git(*a, root=self.root))
-        self.assertEqual((state, why), ("changed", f"{SPACED}, {NON_ASCII} changed since {before}"))
+        self.assert_quoted_by_git(NON_ASCII)
+        self.addCleanup(progress._DIGESTS.clear)
+
+        def digest():
+            progress._DIGESTS.clear()   # a new run
+            return progress.inputs_digest("9.9.9", self.root)
+        first = digest()
+        self.assertIsNotNone(first)
+        self.assertEqual(digest(), first)
+        # a changed file is keyed by its content: read under a quoted name it would not be found, and two different
+        # edits would give one key
+        seen = {first}
+        for rel, text in ((NON_ASCII, "b\n"), (NON_ASCII, "c\n"), (SPACED, "b\n"), (SPACED, "c\n"),
+                          ("src/game/Ü new.cpp", "x\n"), ("src/game/Ü new.cpp", "y\n")):
+            self.write(rel, text)
+            now = digest()
+            self.assertNotIn(now, seen, (rel, text))
+            seen.add(now)
 
 
 class OneDefinition(Repo):

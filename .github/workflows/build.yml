@@ -255,11 +255,12 @@ jobs:
       # inlined, so each inline function and template instance a unit uses is emitted; each source to LLVM IR and the
       # IR to an object, both read back. Fails on a strong symbol defined twice, a name with two bodies or two types,
       # a function under two signatures, or a source that does not compile, unless data/one_definition_known.csv lists
-      # the finding exactly; port/sample_duplicates.txt's files are left out, as the port leaves them out
+      # the finding (a unit the row does not list joins it); port/sample_duplicates.txt's files are left out, as the
+      # port leaves them out
       # (tools/one_definition.py). Its own compiler cache (the IR step; ccache passes the IR-to-object step through),
       # in a directory and a cache entry of its own, so the -O0 output never evicts the port sweep's -O2 objects.
-      # First the known list against the commit before the push: it only shrinks (no row added, no count raised, no
-      # unit added to a row).
+      # First the known list against the commit before the push: no row added, and the units a row listed counted
+      # no more ways; a unit may join a known row (the 2026-12-15 friction audit, package 14).
       # Both steps run on a push to main, the nightly run and a manual run only (2026-12-14, the CI cuts: 204 and 169
       # runs on pull requests, 0 failures; the second whole-tree x86-64 compile, 2.2 minutes). A pull request compiles
       # every source for x86-64 once, in the port sweep above. A failure on main opens or updates the issue "CI

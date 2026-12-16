@@ -35,9 +35,10 @@ alone. A row is deleted when a source for a name, or for the pointee's class, tu
 shows what it is and it gets an inferred name (CLAUDE.md, "Names"): a pointee typed in data/class_members.csv is no
 longer `void*`, and --check then fails its row.
 tools/documented_unknowns.py --check holds the table to
-the source, holds the tree to one type of each listed class's name (tree_problems), pins the uses through a
-variable to the files the rows list (uses_problems) and holds each tied override to its comment
-(override_problems).
+the source, holds the tree to one type of each listed class's name (tree_problems) and holds each tied override
+to its comment (override_problems). The uses through a variable in files the rows do not list, and listed files
+without one, are a report (unlisted_uses; `documented_unknowns.py --uses`), never a failure (the 2026-12-15
+friction audit, package 14: an unlisted use is simply not tied, and the name stays a placeholder there).
 
 Every tool that tests names asks here, so the rule is written once: spans() finds the places in a text where a
 listed name is a member of its listed class, and those are not placeholders. A missed tie costs nothing (the
@@ -54,10 +55,10 @@ show the class plainly. A name is tied only:
     declaration before the use, in a region of the same function that holds the use (its parameters count as
     its body's), has the listed class as its type, when the function spells the name in no declarator the
     pattern cannot read (after `,` in a declarator list, in a structured binding's `[ ]`, after a `>` or
-    `decltype(...)` type, as a lambda's parameter), and only in a file the row's `uses` column acknowledges.
-    The uses are pinned because no pattern parses C++: tools/documented_unknowns.py --check fails on a file where
-    this rule would tie a use and the row does not acknowledge it, and on an acknowledged file that no longer
-    has one, so a person has looked at each variable's type.
+    `decltype(...)` type, as a lambda's parameter), and only in a file the row's `uses` column acknowledges,
+    because no pattern parses C++: a person has looked at each variable's type there. A use in a file the row
+    does not list is not tied (the name stays a placeholder there) and fails nothing; `documented_unknowns.py
+    --uses` lists those files, and acknowledged files that no longer have one, for a person to add or remove.
   - where a class D that derives from the listed class C declares, directly in its own block, a function of a
     listed slot's name (`vf_0x..`, `vf_<n>`) marked `override`: the override of that slot is the same
     documented unknown (the coordinator's reading of the owner's 2026-12-05 decision: a derived class declares
@@ -1009,7 +1010,7 @@ def _variable_ties(code: str, scopes: Scopes, usings, q: str, members: frozenset
 def variable_ties(code: str, table: dict[str, frozenset[str]] | None = None,
                   tree: Hierarchy | None = None) -> dict[int, str]:
     """{offset: "qualified::member"} of the uses in `code` (comments and strings already blanked) the variable
-    rule would tie in any file, acknowledged or not: what tools/documented_unknowns.py --check pins. `tree` gives
+    rule would tie in any file, acknowledged or not: what tools/documented_unknowns.py --uses lists. `tree` gives
     a listed class's family (by default the repository's with the default table, else the text's own only)."""
     if tree is None:
         tree = default_hierarchy() if table is None else Hierarchy(None)
@@ -1474,9 +1475,9 @@ def tree_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = 
     return out
 
 
-def uses_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = None) -> list[str]:
-    """The pinned uses: each place the variable rule would tie a use in a file its row does not acknowledge, and
-    each acknowledged file that has no such use (stale)."""
+def unlisted_uses(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = None) -> list[str]:
+    """A report, never a failure (the module docstring): each place the variable rule would tie a use in a file its
+    row does not acknowledge (not tied there), and each acknowledged file that has no such use (stale)."""
     table, acknowledged = index(rows), uses_index(rows)
     found: dict[tuple[str, str], set[str]] = {}
     out, tree = [], tree or Hierarchy(root)
@@ -1487,7 +1488,8 @@ def uses_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = 
             found.setdefault((q, m), set()).add(rel)
             if rel not in acknowledged.get((q, m), ()):
                 out.append(f"{rel}:{code.count(chr(10), 0, o) + 1}: a use of {name} through a variable, in a file "
-                           "its row's `uses` does not list: check the variable's type, then add the file")
+                           "its row's `uses` does not list (not tied): to tie it, check the variable's type, then "
+                           "add the file")
     for (q, m), files in sorted(acknowledged.items()):
         for f in sorted(files - found.get((q, m), set())):
             out.append(f"data/documented_unknowns.csv: {q}::{m} lists {f} in `uses`, which has no use of it "
@@ -1496,12 +1498,13 @@ def uses_problems(rows: list[dict], root: Path = ROOT, tree: Hierarchy | None = 
 
 
 def problems(rows: list[dict] | None = None, root: Path = ROOT) -> list[str]:
-    """Every problem of the table: on its own, against its header, against the tree and its pinned uses. The passes
-    about the tree and the uses hold the name ties, so they read the rows of kind `name` only."""
+    """Every problem of the table: on its own, against its header and against the tree (the uses through a variable
+    are a report, unlisted_uses). The passes about the tree hold the name ties, so they read the rows of kind `name`
+    only."""
     rows = read() if rows is None else rows
-    tree = Hierarchy(root)   # one index of the tree for the three passes that read it
+    tree = Hierarchy(root)   # one index of the tree for the passes that read it
     tied = name_rows(rows)
     return (row_problems(rows) + source_problems(rows, root) + tree_problems(tied, root, tree)
-            + uses_problems(tied, root, tree) + override_problems(tied, root, tree)
+            + override_problems(tied, root, tree)
             + undecided_problems(tied, root, tree) + qualified_problems(tied, root, tree)
             + define_problems(tied, root))

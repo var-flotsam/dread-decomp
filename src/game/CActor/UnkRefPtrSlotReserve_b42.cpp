@@ -1,5 +1,6 @@
 // Reserve of a growable array of refcounted pointers (base::global::CRntVector's layout), one copy per unit
-// (CActor's, CAimComponent's and one more): when the capacity is below the request, a new array is
+// (CActor's, CAimComponent's, one more, and fn_7100afe1d0, fn_7100d5cb38 and fn_7100e169a4, the same code at
+// other addresses): when the capacity is below the request, a new array is
 // allocated, each pointer moved over (the new slot cleared, then assigned: the object's count
 // raised, the slot's previous one released; then the old slot released) and the old array freed.
 // Names and layouts are placeholders.
@@ -61,10 +62,13 @@ struct RefSlotArray_b42a1 {
 };
 
 // Signatures as src/game_s1/fn_710024158c.cpp and src/game/logic/collision/CCollider/fn_7100d400b8.cpp
-// declare them.
+// declare the ones they call.
 template <class Tag>
 struct UnkSlotArray;
 struct UnkTag_7100241b30;
+struct UnkTag_7100afe1d0;
+struct UnkTag_7100d5cb38;
+struct UnkTag_7100e169a4;
 struct UnkTag_710031da18;
 struct UnkTag_7100336b54;
 
@@ -76,3 +80,6 @@ struct UnkTag_7100336b54;
 UNK_REF_SLOT_RESERVE_B42A1(7100241b30)
 UNK_REF_SLOT_RESERVE_B42A1(710031da18)
 UNK_REF_SLOT_RESERVE_B42A1(7100336b54)
+UNK_REF_SLOT_RESERVE_B42A1(7100afe1d0)
+UNK_REF_SLOT_RESERVE_B42A1(7100d5cb38)
+UNK_REF_SLOT_RESERVE_B42A1(7100e169a4)

@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 import fakematch
@@ -334,6 +335,151 @@ class ScanTest(unittest.TestCase):
         src = ("__attribute__((visibility(\"hidden\"))) void fn_7100000100(void* p) {\n"
                "    *(u8*)((u8*)p + 3) = 0;\n}\n")
         self.assertEqual(kinds(src), [(2, "offset-cast", "fn_7100000100")])
+
+
+# gen_reflection.py's padding_lines() form, in a hand-written file (the 2026-12-15 audit, section 2.12).
+PADDED = ("// Statics of this TU that aren't reconstructed: padding.\n"
+          "namespace {\n"
+          "alignas(8) char unk_statics_0[0x90];\n"
+          "char unk_statics_anchor;\n"
+          "}  // namespace\n"
+          "void refl_UnkStaticsUse_7100000100(void** out) {\n"
+          "    out[0] = unk_statics_0;\n"
+          "    out[1] = &unk_statics_anchor;\n"
+          "}\n"
+          "u32 fn_7100000200(u32 a) {\n    static u32 s_count;\n    return s_count += a;\n}\n"
+          "void CFoo::Update() {\n    Tick();\n}\n")
+
+
+class Padding(unittest.TestCase):
+    def test_padding_is_a_hit_in_each_function_of_the_file_but_its_use_function(self):
+        self.assertEqual(kinds(PADDED), [(3, "padding", "fn_7100000200"), (3, "padding", "CFoo::Update")])
+
+    def test_a_file_without_padding_has_none(self):
+        self.assertEqual(kinds("u32 fn_7100000200(u32 a) {\n    char unk_buffer[4];\n    return a;\n}\n"), [])
+
+    def test_padding_in_any_spelling_of_its_names_is_found(self):
+        use = "u32 fn_7100000200(u32 a) {\n    return a;\n}\n"
+        for decl in ("u8 unk_statics_0[0x10];", "char unk_statics_0[0x10] = {};", "char unk_statics_0[2][8];",
+                     "char unk_statics_0[0x10], unk_statics_anchor;", "alignas(8) u64 unk_statics_0[2];",
+                     "static char unk_statics_tail;"):
+            with self.subTest(decl=decl):
+                self.assertEqual(kinds(f"namespace {{\n{decl}\n}}\n" + use), [(2, "padding", "fn_7100000200")])
+        # the use function alone is the form too; a name in a comment is not
+        self.assertEqual(kinds("void refl_UnkStaticsUse_7100000100(void** out) {\n    out[0] = g_x;\n}\n" + use),
+                         [(1, "padding", "fn_7100000200")])
+        self.assertEqual(kinds("// no unk_statics_0 here\n" + use), [])
+
+    def test_padding_steers_the_headline_but_is_no_pattern_refl_families_reads(self):
+        import progress
+        self.assertIn("padding", fakematch.KINDS)
+        self.assertIn("padding", progress.STEERING)
+        self.assertNotIn("padding", fakematch.PATTERNS)   # every generated reflection source has padding
+
+
+class Cleanup(unittest.TestCase):
+    """--cleanup (section 2.12): every function with a steering form or padding statics, marked or not."""
+
+    def rows(self, text, path="x.cpp"):
+        return fakematch.cleanup_rows(path, text, fakematch.scan_text(path, text))
+
+    def test_marked_and_unmarked(self):
+        src = ("// CLEANUP(steering): barrier: keeps the second load of n\n"
+               "void fn_7100000100(u64 n) {\n    // keeps n live\n    asm(\"\" : \"+r\"(n));\n}\n"
+               "\n"
+               "// Reads the count.\n"
+               "void fn_7100000200(u64 n) {\n    // keeps n live\n    asm(\"\" : \"+r\"(n));\n}\n"
+               "u32 fn_7100000300(u32 a) {\n    return a;\n}\n")
+        self.assertEqual(self.rows(src), [(2, "fn_7100000100", ["barrier"], True),
+                                          (8, "fn_7100000200", ["barrier"], False)])
+
+    def test_the_mark_may_stand_above_an_attribute_or_template_line(self):
+        src = ("// CLEANUP(steering): inlining: the caller keeps its own copy\n"
+               "// NON_MATCHING(minor): registers\n"
+               "__attribute__((noinline))\n"
+               "u32 fn_7100000100(u32 a) {\n    return a + 1;\n}\n")
+        self.assertEqual(self.rows(src), [(4, "fn_7100000100", ["inlining"], True)])
+
+    def test_a_blank_line_or_code_between_ends_the_comment_above(self):
+        raw = ["// CLEANUP(steering): barrier", "", "void f() {"]
+        self.assertFalse(fakematch.cleanup_marked(raw, 3))
+        raw = ["// CLEANUP(steering): barrier", "int x;", "void f() {"]
+        self.assertFalse(fakematch.cleanup_marked(raw, 3))
+        self.assertTrue(fakematch.cleanup_marked(["void f() {  // CLEANUP(steering): union"], 1))
+
+    def test_the_mark_may_stand_above_a_return_type_or_specifier_line(self):
+        self.assertTrue(fakematch.cleanup_marked(["// CLEANUP(steering): union", "static inline u32", "f() {"], 3))
+        self.assertTrue(fakematch.cleanup_marked(["// CLEANUP(steering): union", "inline", "const CFoo*",
+                                                  "CBar::Get() {"], 4))
+        # a label or an access specifier is no part of a definition's head
+        self.assertFalse(fakematch.cleanup_marked(["// CLEANUP(steering): union", "public:", "void f() {"], 3))
+        self.assertFalse(fakematch.cleanup_marked(["// CLEANUP(steering): union", "g(x)", "void f() {"], 3))
+        # a long line that is no head is refused in one pass (a pattern of alternatives backtracked for minutes)
+        self.assertFalse(fakematch.cleanup_marked(["// CLEANUP(steering): union", "a" * 4000 + " b(", "void f() {"], 3))
+
+    def test_a_mark_with_no_form_in_the_file_is_listed_and_found(self):
+        # the form sits in a header under include/ (a union in the class's layout): the scan of this file cannot
+        # see it, so the mark is what counts the function (progress.quality_by_address)
+        src = ('#include "game/CZzThing.h"\n'
+               "// CLEANUP(steering): union: CZzThing::count, in its header, keeps the reload\n"
+               "s32 fn_7100000100(CZzThing* t) {\n    return t->count + t->count;\n}\n"
+               "s32 fn_7100000200(CZzThing* t) {\n    return t->kind;\n}\n")
+        self.assertEqual(self.rows(src), [(3, "fn_7100000100", [], True)])
+        self.assertEqual(fakematch.marked_definitions(src), [(3, "fn_7100000100")])
+        self.assertEqual(fakematch.marked_definitions(src.replace("CLEANUP(steering)", "Reads")), [])
+
+    def test_padding_puts_each_function_of_the_file_in_the_list(self):
+        rows = self.rows(PADDED)
+        self.assertEqual([(fn, ks, mark) for _, fn, ks, mark in rows],
+                         [("fn_7100000200", ["padding"], False), ("CFoo::Update", ["padding"], False)])
+        self.assertEqual([line for line, *_ in rows], [10, 14])   # each definition's line, not the padding's
+
+    def test_a_goto_with_its_comment_is_not_listed(self):
+        src = ("void fn_7100000100(u32 a) {\n    if (a)\n        // the original's early exit\n"
+               "        goto out;\n    Tick();\nout:\n    return;\n}\n")
+        self.assertEqual(self.rows(src), [])
+
+    def test_the_report_never_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            p = root / "src" / "game" / "a.cpp"
+            p.parent.mkdir(parents=True)
+            p.write_text("void fn_7100000100(u64 n) {\n    // keeps n\n    asm(\"\" : \"+r\"(n));\n}\n",
+                         encoding="utf-8")
+            with mock.patch.object(fakematch, "ROOT", root), mock.patch.object(fakematch, "_HEADER_TAGS", {}), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(fakematch.report_cleanup([p]), 0)
+        lines = out.getvalue().splitlines()
+        self.assertEqual(lines[0], "src/game/a.cpp:1  UNMARKED  fn_7100000100  barrier")
+        self.assertTrue(lines[-1].startswith("1 functions with a steering form, padding statics or the cleanup mark, "
+                                             "and 0 types with a steering form, in 1 files: of the functions 0 "
+                                             "marked (0 with no form in their file), 1 UNMARKED"), lines[-1])
+
+    def test_the_report_reads_include_counts_types_apart_and_skips_generated_headers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            header = root / "include" / "game" / "CZzThing.h"
+            header.parent.mkdir(parents=True)
+            header.write_text("struct CZzThing {\n    s32 kind;\n    union {\n        s32 count;\n    };\n};\n",
+                              encoding="utf-8")
+            generated = root / "include" / "reflected" / "R.h"
+            generated.parent.mkdir(parents=True)
+            generated.write_text(header.read_text(encoding="utf-8"), encoding="utf-8")
+            src = root / "src" / "game" / "zz.cpp"
+            src.parent.mkdir(parents=True)
+            src.write_text('#include "game/CZzThing.h"\n// CLEANUP(steering): union: the count in CZzThing.h\n'
+                           "s32 fn_7100000100(CZzThing* t) {\n    return t->count;\n}\n", encoding="utf-8")
+            argv = ["fakematch.py", "--cleanup"]
+            with mock.patch.object(fakematch, "ROOT", root), mock.patch.object(fakematch.sys, "argv", argv), \
+                    mock.patch.object(fakematch, "_HEADER_TAGS", {}), contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(fakematch.main(), 0)
+        lines = out.getvalue().splitlines()
+        self.assertIn("include/game/CZzThing.h:1  UNMARKED  CZzThing::(member)  union", lines)
+        self.assertIn(f"src/game/zz.cpp:3  marked    fn_7100000100  {fakematch.NO_FORM_HERE}", lines)
+        self.assertFalse(any("reflected" in x for x in lines), lines)
+        self.assertTrue(lines[-1].startswith("1 functions with a steering form, padding statics or the cleanup mark, "
+                                             "and 1 types with a steering form, in 2 files: of the functions 1 marked "
+                                             "(1 with no form in their file), 0 UNMARKED"), lines[-1])
 
 
 class InliningRemoval(unittest.TestCase):

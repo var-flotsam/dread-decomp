@@ -122,6 +122,9 @@ class Main(unittest.TestCase):
         self.assertIn("RESULT: PASS", out)
         self.assertEqual(self.baseline_file.read_text().split(), ["0x7100000100", "0x7100000200"])
         self.assertIn(("tools/gen_lift.py", "--prune"), self.calls)
+        # the matching line is behind --status since 2026-12-15 (the friction audit's 2.10); the headline is not needed
+        self.assertIn(("tools/progress.py", "--status", "--no-headline"), self.calls)
+        self.assertIn("PASS progress: 0.01% of game code matching (O 2", out)
 
     def test_regen_runs_in_generator_order(self):
         self.run_main("--regen", "gen_lift.py, gen_statics,gen_class_getters")

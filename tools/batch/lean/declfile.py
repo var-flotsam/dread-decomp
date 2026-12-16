@@ -2,7 +2,8 @@
 """declfile.py <file.cpp>...: decl_check problems for the fn_/g_unk_ symbols these files declare or define.
 
 Problems: a declaration whose signature is not one that another file already uses for that symbol
-(copy one of the listed ones exactly), a symbol that a header in include/ declares (include it), a
+(copy one of the listed ones exactly), a symbol that a header in include/ declares with other types
+(include it; an identical copy is no problem since the owner's decision 5, 2026-12-15), a
 declaration of a function that another file defines with other types (copy the definition's signature;
 not reported when another file already declares it the same way, which a worker cannot settle), or
 a definition here whose types are not those of a declaration elsewhere (use that parameter list). A

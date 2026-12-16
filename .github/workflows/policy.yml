@@ -45,15 +45,17 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/policy_check.py --commits "origin/$BASE_REF..HEAD"
-      # Hand-written sources must not add fn_/g_unk_ declarations that conflict with existing ones:
-      # the conflicting-signature counts may not grow vs the base branch, and no symbol that include/
-      # declares may gain a local prototype (tools/decl_check.py; CONTRIBUTING.md rule 7). With --strict
-      # (owner, 2026-11-12) one more identical local copy of a declaration fails too: it goes in a header.
-      - name: Declaration consistency (vs base branch)
+      # Hand-written sources must not declare a fn_/g_unk_ symbol with other types than it has elsewhere: the
+      # conflicting-signature counts may not grow vs the base branch, no file may newly declare a symbol include/
+      # declares with other types than the header's, and no definition may newly differ from a declaration of it
+      # (tools/decl_check.py --conflicts). An identical local copy of a declaration is reported, never failed (the
+      # owner's decision 5, 2026-12-15, "split": the one-declaration rule is a report; headers are reconciled by
+      # cleanup batches).
+      - name: Conflicting declarations (vs base branch)
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: python tools/decl_check.py --strict --base "origin/$BASE_REF"
+        run: python tools/decl_check.py --conflicts --base "origin/$BASE_REF"
       # Types the same way (owner, 2026-11-13): a struct, class or union name must not gain a second,
       # different definition in another file (tools/struct_check.py). Identical copies are counted, not failed.
       - name: Type definitions (vs base branch)
@@ -112,11 +114,10 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/ceiling_check.py --base "origin/$BASE_REF"
-      # The sampled reads of generated families (data/family_reads.csv; owner, 2026-12-09, R2-6): verdicts,
-      # counts that agree with them, one pending draw per family, no seed drawn twice (tools/family_read.py). On a
-      # pull request also against the base: no recorded read lost, and its verdict, counts, cause and failed
-      # functions unchanged (a failed read's cause cannot be edited later; 2026-12-12). Each read's side file of
-      # text hashes (data/family_reads/, tools/read_hash.py) is there and in form, and unchanged against the base.
+      # The sampled reads of the generated sub-families (data/family_reads.csv; owner, 2026-12-15: a read stands
+      # until the family's text or membership changes): verdicts, counts that agree with them, each read's key and
+      # the seed it gives, one read per key (tools/family_read.py). On a pull request also against the base: no
+      # recorded read lost, and its verdict, counts and key unchanged.
       - name: Family reads
         env:
           BASE_REF: ${{ github.base_ref }}

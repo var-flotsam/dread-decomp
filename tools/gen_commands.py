@@ -5,8 +5,12 @@ The command index used to be a hand-kept list in CLAUDE.md that every session lo
 went stale as tools changed. Each tool's module docstring already opens with its purpose and lists
 its `python tools/...` usage lines; this collects them by group. Edit the docstring, then rerun.
 
+docs/commands.md is not tracked (friction audit, A66, 2026-12-15): each checkout writes its own, and CI no longer
+runs --check. A tool with no group still fails the tool tests (tools/tests/test_docs.py).
+
 Usage: python tools/gen_commands.py            # rewrite docs/commands.md
-       python tools/gen_commands.py --check    # exit 1 if docs/commands.md is out of date (CI)
+       python tools/gen_commands.py --check    # exit 1 if this checkout's docs/commands.md is out of date, or a
+                                               # tool has no group
 """
 
 from __future__ import annotations
@@ -29,7 +33,7 @@ GROUPS: list[tuple[str, list[str]]] = [
                                   "gen_lift", "gen_class_getters", "gen_fields", "gen_classes",
                                   "gen_vtable_addresses", "gen_vtable_classes"]),
     ("Matching", ["trymatch", "unit_try", "asmdiff", "nearcopy", "hubs", "objdiff_gen"]),
-    ("Checks and progress", ["check", "verify", "progress", "daily", "policy_check", "decl_check", "struct_check", "one_definition", "lost_matches", "fnlist_check", "ceiling_check", "name_check", "name_prefix_check", "rename", "rename_global", "documented_unknowns", "name_batch", "member_batch", "match_batch", "equiv_test", "equiv_audit", "unflippable", "changed_paths", "ref_check", "permute", "drafts", "drafts_regrade", "fakematch", "source_debt", "sample_review", "refl_families", "family_read", "read_hash", "dashboard_export", "status_card", "tu_status", "journal_sync",
+    ("Checks and progress", ["check", "verify", "progress", "daily", "policy_check", "decl_check", "struct_check", "one_definition", "lost_matches", "fnlist_check", "ceiling_check", "name_check", "name_prefix_check", "rename", "rename_global", "documented_unknowns", "name_batch", "member_batch", "match_batch", "equiv_test", "equiv_audit", "unflippable", "changed_paths", "ref_check", "permute", "drafts", "drafts_regrade", "fakematch", "source_debt", "sample_review", "refl_families", "family_read", "dashboard_export", "status_card", "tu_status", "journal_sync",
                              "refresh", "merge_ready", "merge_main", "train", "ci_records","gen_commands", "doc_sizes"]),
     ("Refactoring (header migrations, file moves)", ["decl_plan", "hub_migrate", "struct_migrate", "baseline", "objsame", "unit_move", "objcompare", "table_merge"]),
     ("Port", ["port_sweep", "port_link", "port_lift", "port_addresses", "port_imports", "test_port_loader",

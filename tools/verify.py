@@ -19,8 +19,8 @@ Runs, in order:
   4. the tools/policy_check.py rules, on tracked and untracked (not ignored) files;
   5. tools/decl_check.py in report mode: how many fn_/g_unk_ symbols the hand-written sources
      declare in more than one file or with conflicting signatures (informational: the counts never
-     fail this gate, CI enforces no growth per pull request with `decl_check.py --base`; the tool
-     exiting non-zero does);
+     fail this gate; CI fails a pull request on a new conflict with `decl_check.py --conflicts --base`
+     and reports new copies; the tool exiting non-zero does);
   6. tools/name_check.py --strict: every name that is not an address points to one address of the
      original in all the matching functions that use it.
 
@@ -285,7 +285,7 @@ def run_steps(args: argparse.Namespace) -> int:
         for note in warning_notes(lines, v):
             print(note)
 
-    rc, lines, _ = run("tools/progress.py")
+    rc, lines, _ = run("tools/progress.py", "--status", "--no-headline")
     m = next((m for m in map(PROGRESS_LINE.match, lines) if m), None)
     if rc == 0 and m:
         print(f"PASS progress: {m.group(2)}% of game code matching (O {m.group(1)} in data/functions/)")
@@ -304,7 +304,8 @@ def run_steps(args: argparse.Namespace) -> int:
         print(f"PASS policy: {len(files)} files, 0 problems")
 
     # Informational: declaration consistency of the hand-written sources. Its counts never fail this gate;
-    # CI enforces no growth per pull request with `tools/decl_check.py --base <ref>`. Without --base,
+    # CI fails a pull request on a new conflict with `tools/decl_check.py --conflicts --base <ref>` and reports new
+    # copies (the owner's decision 5, 2026-12-15). Without --base,
     # `decl_check.py --json` exits 0 whatever it counts, so a failing exit is the tool itself failing, and fails.
     rc, lines, _ = run("tools/decl_check.py", "--json")
     if rc != 0:
@@ -317,8 +318,8 @@ def run_steps(args: argparse.Namespace) -> int:
             print(f"PASS decl_check (info): {d['declared']} fn_/g_unk_ symbols declared in {d['files']} hand-written "
                   f"files, {d['multi_file']} in more than one file ({d['extra_files']} extra copies), "
                   f"{d['conflicting']} with conflicting signatures ({d['extra_signatures']} extra), "
-                  f"{d['header_redeclared']} declared in include/ and again in src/ (no growth enforced by "
-                  "`decl_check.py --base <ref>`)")
+                  f"{d['header_redeclared']} declared in include/ and again in src/ (a new conflict fails "
+                  "`decl_check.py --conflicts --base <ref>`)")
         except (ValueError, KeyError):
             print(f"NOTE decl_check: no counts (exit {rc}): {short(lines[-1] if lines else '')}")
 
