@@ -45,7 +45,7 @@ tools/objdiff_gen.py             objdiff targets + objdiff.json (gitignored) for
 tools/sigmatch.py                names vendored-library functions in main -> data/library_symbols.csv
 tools/gen_reflection.py, refl_attrs.py, gen_types.py, gen_statics.py, gen_clones.py, gen_tables.py, gen_lift.py
                                  generators; regenerate, never hand-edit their output
-tools/policy_check.py, hooks/    content rules (CI, pre-commit and pre-push); hooks/bash_guard.py, the agents' command guard (PreToolUse)
+tools/policy_check.py, hooks/    content rules (CI, pre-commit and pre-push); the agents' denied commands are rules in .claude/settings.json (#1270)
 tools/merge_ready.py, merge_main.py, train.py   the merge decision; main merged into a branch locally, the main checkout fast-forwarded; trains
 tools/batch/                     lean/: the batch kit (COORDINATOR.md, worker.md; runs in place); tips.md; README.md
 .github/                         CI: policy (content, declaration conflicts, layouts ...), compile + tool tests (hosted); check-local.yml (self-hosted check.py: "Known issues")
