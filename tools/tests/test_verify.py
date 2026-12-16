@@ -295,10 +295,11 @@ class Main(unittest.TestCase):
         self.assertIn("FAIL name_check: 2 names", out)
 
     def test_check_kinds(self):
-        lines = ["EQUIV  0x7100000100  verdict is for other bytes", "REFS  0x7100000200  fn: calls 0x1",
-                 "UNCHECKED  generated  got 9 > ceiling 3", "O  0x7100000300  100.0%  x", "EQUIVALENT words"]
-        self.assertEqual(verify.check_kinds(lines), {"EQUIV": ["0x7100000100"], "REFS": ["0x7100000200"],
-                                                     "UNCHECKED": ["generated"]})
+        # (REFS and the EQUIV- lines are warnings since 2026-12-15: no kind of failure)
+        lines = ["EQUIV  0x7100000100  a `pass` verdict", "REFS  0x7100000200  fn: calls 0x1",
+                 "EQUIV-STALE  0x7100000400  why", "UNCHECKED  generated  got 9 > ceiling 3",
+                 "O  0x7100000300  100.0%  x", "EQUIVALENT words"]
+        self.assertEqual(verify.check_kinds(lines), {"EQUIV": ["0x7100000100"], "UNCHECKED": ["generated"]})
 
 
 class StandInCheck(unittest.TestCase):
@@ -342,21 +343,54 @@ class StandInCheck(unittest.TestCase):
         self.assertIn("RESULT: PASS", out)
 
     def test_exit_1_with_only_equiv_lines_fails_and_names_them(self):
-        rc, out = self.run_with_check(1, "EQUIV  0x7100000100  the verdict is for other bytes",
-                                      "EQUIV  0x7100000200  no source defines it",
-                                      "2 rows of data/equivalence.csv do not describe the tree")
+        rc, out = self.run_with_check(1, "EQUIV  0x7100000100  a `pass` verdict, retired with rules 6",
+                                      "EQUIV  0x7100000200  a `pass` verdict, retired with rules 6",
+                                      "2 rows of data/equivalence.csv still say `pass`")
         self.assertEqual(rc, 1, out)
-        self.assertIn("FAIL EQUIV: 2 rows of data/equivalence.csv that do not describe the tree: "
-                      "0x7100000100 0x7100000200", out)
-        self.assertIn("NEXT: judge those functions again", out)
+        self.assertIn("FAIL EQUIV: 2 rows of data/equivalence.csv that still say `pass` or carry an older digest "
+                      "format: 0x7100000100 0x7100000200", out)
+        self.assertIn("NEXT: restamp them", out)
         self.assertIn("RESULT: FAIL", out)
 
-    def test_exit_1_with_refs_and_unchecked_names_both(self):
+    def test_exit_1_with_unchecked_names_it_and_not_a_refs_warning(self):
         rc, out = self.run_with_check(1, "REFS  0x7100000200  fn_7100000200: calls fn_1 where the original calls fn_2",
                                       "UNCHECKED  generated  got 9 > ceiling 3")
         self.assertEqual(rc, 1, out)
-        self.assertIn("FAIL REFS: 1 wrong callees", out)
+        self.assertNotIn("FAIL REFS", out)
         self.assertIn("FAIL UNCHECKED: 1 references", out)
+
+    def test_exit_0_with_refs_and_equiv_warnings_passes_and_names_them(self):
+        # (warnings since 2026-12-15: they fail nothing, so NOTE lines name them rather than nothing at all)
+        rc, out = self.run_with_check(0, "REFS  0x7100000200  fn_7100000200: calls fn_1 where the original calls fn_2",
+                                      "REFS  0x7100000200  fn_7100000200: refers to g_x, which the original does not",
+                                      "EQUIV-STALE  0x7100000300  its status is M, not m",
+                                      "EQUIV-DEMOTE  0x7100000100  its code changed since it was judged `proved`: "
+                                      "written `stale`",
+                                      "EQUIV-DEMOTE  0x7100000400  its code changed since it was judged `tested`: "
+                                      "left as it is (judged again meanwhile)")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("RESULT: PASS", out)
+        self.assertIn("NOTE demoted: 1 rows of data/equivalence.csv written `stale`", out)
+        self.assertIn("): 0x7100000100. data/equivalence.csv changed: commit it", out)
+        self.assertNotIn("0x7100000400", out)   # (judged again meanwhile: the table kept its row)
+        self.assertIn("NOTE references to check (REFS, a warning): 1 functions: 0x7100000200;", out)
+        self.assertIn("NOTE EQUIV-STALE (a warning): 1 verdict rows or functional marks do not describe the tree: "
+                      "0x7100000300", out)
+
+    def test_no_warning_no_note(self):
+        rc, out = self.run_with_check(0)
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("NOTE", out)
+
+    def test_warning_notes_list_five_and_count_the_rest(self):
+        lines = [f"EQUIV-DEMOTE  0x71000{i:05x}  its code changed since it was judged `proved`: written `stale`"
+                 for i in range(7)]
+        notes = verify.warning_notes(lines, "9.9.9")
+        self.assertEqual(len(notes), 1)
+        self.assertIn("NOTE demoted: 7 rows", notes[0])
+        self.assertIn("0x7100000004 and 2 more.", notes[0])
+        self.assertIn("--version 9.9.9 --write", notes[0])
+        self.assertEqual(verify.warning_notes(["7 rows of data/equivalence.csv judged other code"], "9.9.9"), [])
 
     def test_exit_1_with_nothing_recognisable_fails(self):
         rc, out = self.run_with_check(1, "something new went wrong")

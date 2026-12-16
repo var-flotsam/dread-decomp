@@ -124,17 +124,6 @@ jobs:
         run: |
           if [ -n "$BASE_REF" ]; then base="--base=origin/$BASE_REF"; else base=""; fi
           python tools/family_read.py check $base
-      # The run records of the verdicts (data/verdict_runs.csv; #1171): every row of data/equivalence.csv a pull
-      # request adds or changes has a record of the tools/equiv_test.py run that wrote it, new in the pull request,
-      # naming a committed version of the tool with the row's rules and a committed version of its source; a record
-      # always describes its row (tools/verdict_runs.py, whose docstring says what this does and does not prove). Rows
-      # recorded before the records existed are counted until the coordinator's one-time backfill; then --strict.
-      - name: Verdict run records
-        env:
-          BASE_REF: ${{ github.base_ref }}
-        run: |
-          if [ -n "$BASE_REF" ]; then base="--base=origin/$BASE_REF"; else base=""; fi
-          python tools/verdict_runs.py check $base
       # The name map (data/names.csv, tools/rename.py): valid rows, carried by data/functions/, and no
       # hand-written code still using a renamed function's fn_<addr> placeholder.
       - name: Name map

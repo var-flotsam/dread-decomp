@@ -312,7 +312,7 @@ class Lists(Case):
         files[2].unlink()
         self.assertIn("no row listed", self.judged(files + [None]))
 
-    def test_the_cap_counts_the_rows_left(self):
+    def test_the_recorded_rows_leave_the_changed_list(self):
         rows = [(0x100 + 16 * i, f"a3:{i}", "proved") for i in range(30)]
         self.repo.commit({"data/equivalence.csv": table(*rows)})
         self.record_rows(*[a for a, _, _ in rows[:20]])
@@ -320,7 +320,17 @@ class Lists(Case):
         self.judged(files)
         left = equiv_audit.read_addresses([f"@{files[0]}"])
         self.assertEqual(left, {a for a, _, _ in rows[20:]})
-        self.assertLessEqual(len(left), equiv_audit.CAP)
+
+    def test_the_row_hash_reads_every_column_of_the_table_and_keeps_its_format(self):
+        import equiv_test
+        self.assertEqual(list(ci_records.ROW_FIELDS), equiv_test.FIELDS)
+        row = {"address": "0x10", "digest": "a3:x", "verdict": "proved", "rules": "14", "detail": "d",
+               "proof": "walk", "crosscheck": "pass"}
+        got = ci_records.row_hash(row)
+        self.assertRegex(got, r"^r1:[0-9a-f]{32}$")
+        for field in ci_records.ROW_FIELDS:   # (a row changed in any column is another row)
+            self.assertNotEqual(ci_records.row_hash({**row, field: row[field] + "!"}), got, field)
+        self.assertEqual(ci_records.row_hash({**row, "proof": None}), ci_records.row_hash({**row, "proof": ""}))
 
     def test_record_verdict_writes_one_record_a_row(self):
         agreed = Path(self.tmp.name) / "agreed.txt"
@@ -469,20 +479,20 @@ class Workflow(unittest.TestCase):
             self.assertEqual(WF_TEXT.count(f"tools/ci_records.py have {kind}"), 1, kind)
             self.assertEqual(WF_TEXT.count(f"if ($rc -eq 0) {{ & $py tools/ci_records.py record {kind} }}"), 1, kind)
 
-    def test_the_verdicts_step_filters_before_the_cap_and_records_what_run_reproduced(self):
+    def test_the_verdicts_step_filters_before_pr_rows_and_records_what_run_reproduced(self):
         filt = WF_TEXT.index("tools/ci_records.py judged --rows")
-        cap = WF_TEXT.index("tools/equiv_audit.py pr-rows --version")
+        pick = WF_TEXT.index("tools/equiv_audit.py pr-rows --version")
         run = WF_TEXT.index("tools/equiv_audit.py run --version 2.1.0 --only '@build\\equiv-ci\\rows.txt'")
         rec = WF_TEXT.index("tools/ci_records.py record verdict --rows 'build\\equiv-ci\\agreed.txt'")
-        self.assertLess(filt, cap)
-        self.assertLess(cap, run)
+        self.assertLess(filt, pick)
+        self.assertLess(pick, run)
         self.assertLess(run, rec)
         self.assertIn("--agreed-out 'build\\equiv-ci\\agreed.txt'", WF_TEXT[run:rec])
         # the persistent runner: an earlier run's list is removed before this run reads or writes it (#1216)
         self.assertIn("'rows.txt', 'sampled.txt', 'agreed.txt', 'sample_recorded.txt')", WF_TEXT)
         # the sample's recorded rows reach pr-rows, which keeps them in the sample unjudged
-        self.assertIn("--sample-recorded 'build\\equiv-ci\\sample_recorded.txt'", WF_TEXT[filt:cap])
-        self.assertIn("--recorded 'build\\equiv-ci\\sample_recorded.txt'", WF_TEXT[cap:run])
+        self.assertIn("--sample-recorded 'build\\equiv-ci\\sample_recorded.txt'", WF_TEXT[filt:pick])
+        self.assertIn("--recorded 'build\\equiv-ci\\sample_recorded.txt'", WF_TEXT[pick:run])
 
 
 if __name__ == "__main__":

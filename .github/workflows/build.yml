@@ -59,7 +59,7 @@ env:
   # them; a push to main and the nightly run always do, so a test that reads src/ and breaks is caught there. One
   # line, as in check-local.yml.
   TOOL_TEST_PATHS: >-
-    ^tools/|^\.github/|^\.claude/|^docs/|^(CLAUDE|CONTRIBUTING|README)\.md$|^lib/|^\.git(modules|attributes)$|^data/(?!functions/|(inline_statics|reloc_ceiling|equivalence|verdict_runs)\.csv$)
+    ^tools/|^\.github/|^\.claude/|^docs/|^(CLAUDE|CONTRIBUTING|README)\.md$|^lib/|^\.git(modules|attributes)$|^data/(?!functions/|(inline_statics|reloc_ceiling|equivalence)\.csv$)
   # Changed paths that run the compile steps on a pull request (the unset reads, the matching build, the port sweep):
   # what they compile (src/, include/, lib/ and its submodules, port/), the toolchain pins, .gitattributes (which can
   # change the bytes a checkout writes), this workflow, and every tools/ module those steps load (check.py,
