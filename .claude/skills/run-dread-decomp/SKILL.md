@@ -41,7 +41,7 @@ Everything at once (about 40 s; exit 0 = PASS):
 | `check` | `tools/check.py`: builds all of `src/` (~36 s), fails on any `REGRESSION` line, prints the `O/m/M/W` totals |
 | `try FILE [-v] [-- flags]` | `tools/trymatch.py` on one source (in `src/` or a scratch file) |
 | `objdiff UNIT` | `objdiff-cli` one-shot diff of one unit; match % per function |
-| `progress` | `tools/progress.py` headline (game code only, `L` excluded) |
+| `progress` | `tools/progress.py --no-headline`: the count, done and `U` left (game code only, `L` excluded). `tools/progress.py` alone adds the headline, which needs check.py's cache and takes minutes when its memo is stale; `--status` adds the matching line and the table by status |
 
 The inner loop when matching one function:
 

@@ -283,8 +283,9 @@ These techniques are part of systematic debugging and available in this director
 
 ## In this repository
 
-The process above, mapped onto dread-decomp's tools. Commands are in `docs/commands.md`; how each run
-works is in `port/README.md`.
+The process above, mapped onto dread-decomp's tools. Command usage is in each tool's docstring (`--help`;
+`tools/gen_commands.py` writes them all into the untracked `docs/commands.md`); how each run works is in
+`port/README.md`.
 
 **Phase 1, reproduce on the cheapest run that shows it.** A full boot or a full lift pass costs minutes
 to over an hour, so reproduce at the smallest scale first:

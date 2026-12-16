@@ -15,9 +15,11 @@ Arguments: `$ARGUMENTS` (the lane, then optionally the pull requests to board; a
 
 ## Before building
 
-1. **Is it yours to land?** A train merges other sessions' pull requests. Only the merging session builds one, and
-   the owner still merges major, sweeping revisions of `main`: leave such a pull request out (name the numbers to
-   board) and ask.
+1. **Is it yours to land?** A train merges other sessions' pull requests. Only the merging session builds one. It
+   may board a sweeping revision of `main` and says so in the train's pull request (the owner's decision of
+   2026-12-15 on the friction audit's 2.9), but leaves out what stays the owner's (/dread-merge, step 1): a pull
+   request that touches `.claude/settings.json` or `tools/hooks/` before the owner reviewed it, and one that decides
+   an L or S matter or a new relocation class (name the numbers to board, and ask).
 2. **Nothing else is merging.** No other train is open and no merge.sh run is alive (it holds
    `dread-merge.lock` in the git common directory). While the train is open, merge nothing else into `main`.
 3. **The table driver.** `python tools/table_merge.py --check`. Without it two members that add rows to one
@@ -54,7 +56,9 @@ same rule as for any pull request (/dread-merge, "Skips").
 
 ## After the train lands
 
-- The round's refresh (`tools/refresh.py`): the journal gets one entry per member, none for the train.
+- The round's refresh, as after any merge (/dread-merge, "After a merge"). Until #1282 lands, its journal step
+  gives each member an entry and the train none; after it, each member's description is its record. Either way the
+  train's own pull request only lists them.
 - `merge.sh` fast-forwards the main checkout when that is safe; if it printed why not, run the command it printed
   once the reason is gone (or `python tools/merge_main.py fast-forward`).
 - Report: the train's number and merge commit, the members that landed, and each one left behind with its reason.
