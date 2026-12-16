@@ -48,8 +48,8 @@
   --minors                          with --from-src: status m functions too, but never one with a `proved` verdict
                                     (verified equivalent: its match is the permuter's, tools/permute.py, not a
                                     model's). The minors' line is still parked, with its own recipe and stop rule
-                                    (docs/reference.md, "The parked lines and the minors' last mile"): a run
-                                    with --minors is the owner's call, not a batch of the "Batches" shape
+                                    (docs/reference.md, "The minors' last mile"): a run with --minors is the
+                                    owner's call, not a batch of the "Batches" shape
   --no-prior-drafts                 leave out the prior attempts below
   --prior-draft-chars N             the most characters of a prior attempt's text in a context (default 6000)
   --stop-usd-per-kb X --stop-after N

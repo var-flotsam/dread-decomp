@@ -62,18 +62,19 @@ compared the two were deleted on 2026-12-15 (#1266). Read it with `gh api repos/
 |---|---|
 | Restrict deletions | `main` can't be deleted |
 | Block force pushes | History on `main` can't be rewritten |
-| Require a pull request | No direct pushes; no approving review required (every PR is opened under the maintainer's account, so a code-owner approval could never be given; `.github/CODEOWNERS`, which requested no one, was removed on 2026-12-15); all review threads resolved; merge commits only |
+| Require a pull request | No direct pushes; no approving review required (every PR is opened under the maintainer's account, so a code-owner approval could never be given; `.github/CODEOWNERS`, which requested no one, was removed on 2026-12-15); review threads need not be resolved; merge commits only |
 | Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline) must pass. GitHub counts a skipped required check as passing; the merge script counts a skip only by its own rule ("Merging a pull request", below). **The branch need not be up to date with `main`** since 2026-12-15: "require branches to be up to date" is off (the owner's decision 4, once #1277 had split the drafts index into one file a row and given the merge script a local merge of `main`). In its place, the push checks on `main` test what merged, and a red one ("CI failure on main") is fixed or reverted before the next merge |
-| Bypass | Repository admins, **through a pull request only**: the maintainer can merge their own PR without a second reviewer, but still can't push to `main` directly. The bypass also skips the required checks, so sessions never ask for it (`gh pr merge --admin`; `CLAUDE.md`, "Pushing and merging"): with the last-push approval off (2026-11-11) a green pull request merges without it. **It is also used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merges a pull request whose required checks have not passed, and GitHub records it as a bypass; 40 of the 88 rule evaluations on `main` then were such bypasses, #782 and #800 among them, which merged into a tree that did not build. While the bypass actor stays in the ruleset, merge only through the merge script (below): `CLEAN`, the three checks finished green on the head, `--match-head-commit <sha>` |
+| Bypass | **None**: the live ruleset lists no bypass actor (read on 2026-12-15, after that day's change to it: `bypass_actors` is empty and `current_user_can_bypass` is `never` for the admin account), so no one can push to `main` directly or merge a pull request whose required checks have not passed. Until then repository admins could, through a pull request only, and the bypass was **used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merged a pull request whose required checks had not passed, and GitHub recorded it as a bypass; 40 of the 88 rule evaluations on `main` then were such bypasses, #782 and #800 among them, which merged into a tree that did not build. Merge only through the merge script (below): `CLEAN`, the three checks finished green on the head, `--match-head-commit <sha>`, never `--admin` (`CLAUDE.md`, "Pushing and merging") |
 
-When there are other maintainers, require one approving review again and remove the bypass, so every change gets a
-second pair of eyes. Until then the required checks are the review, and the coordinator of a piece of work merges
-it. Since 2026-12-15 that includes sweeping revisions of `main`: the coordinator decides and says so in the pull
-request (the owner's decision 9, accepting the audit's 2.9; "The coordinator's practice", below). One exception: a
-pull request that touches `.claude/settings.json` or `tools/hooks/` is not merged until the owner has reviewed it.
-Change the ruleset in GitHub's settings.
+When there are other maintainers, require one approving review again, so every change gets a second pair of eyes.
+Until then the required checks are the review, and the coordinator of a piece of work merges it. Since 2026-12-15
+that includes sweeping revisions of `main`: the coordinator decides and says so in the pull request (the owner's
+decision 9, accepting the audit's 2.9; "The coordinator's practice", below). One exception: a pull request that
+touches `.claude/settings.json` or `tools/hooks/` is not merged until the owner has reviewed it. Nothing enforces
+that exception (no code-owner rule in the ruleset, no `.github/CODEOWNERS`, no test in the merge script), so the
+coordinator reads the pull request's changed files before merging it. Change the ruleset in GitHub's settings.
 
-Since nothing on GitHub stops the admin account's `--admin`, the agent sessions refuse it themselves: the deny
+Whatever the ruleset's bypass list says, the agent sessions refuse `--admin` themselves: the deny
 rules in `.claude/settings.json` (for the Bash and PowerShell tools) refuse `gh ... --admin`, `gh repo delete`,
 `git ... --no-verify`, `git commit -n`, `git push` with `--force`, `-f`, `--mirror`, a `+refspec`, a `:main`
 destination or the `archive` remote, `git reset --hard` and `git clean` (also after `git -C <path>`, and
@@ -182,8 +183,11 @@ what was found before 2026-12-15, and edit none of them. `tools/journal_sync.py`
 separate docs-sync pull requests ended that day (the friction audit's package 15); a finding that should change how
 work is done goes into the brief, skill or tool it applies to, in the pull request that finds it.
 
-**"Next" and "Needs the owner"** live in one pinned issue, which the coordinator keeps current as work lands;
-`docs/HANDOFF.md` holds only the current state and its figures. The figures are generated: `docs/HANDOFF.md`'s table
+**"Next" and "Needs the owner"** are to live in one pinned issue, which the coordinator keeps current as work
+lands. None is open yet (2026-12-15): until the coordinator opens and pins it, they stay in `docs/HANDOFF.md`
+("Workstreams and next steps", and the "Needs the owner" line of "Start here"). Once the issue holds them, the
+merging session takes them out of `docs/HANDOFF.md` in the next pull request that refreshes the figures, and from
+then on `docs/HANDOFF.md` holds only the current state and its figures. The figures are generated: `docs/HANDOFF.md`'s table
 (`tools/progress.py --slice boot --handoff`), the README's status card and `docs/status.svg`
 (`tools/status_card.py --write`, which reads the handoff, so it runs second) and the per-unit table
 `data/tu_status.csv` (`tools/tu_status.py --write`). `tools/refresh.py` runs the three in that order, stops at the
@@ -226,7 +230,8 @@ nothing is forced. `build` refuses while `merge.sh`'s lock (`dread-merge.lock` i
 another train's pull request is open. The rules:
 
 - **What boards:** open, not a draft, a `claude/*` branch of this repository based on `main`, no conflict with
-  `main`, no unresolved review thread, no review requesting changes, and `policy` green on its current head; a
+  `main`, no unresolved review thread (the train's own test: the ruleset does not require threads resolved, but a
+  train would land one unanswered), no review requesting changes, and `policy` green on its current head; a
   `compile` or `check` that finished failing keeps it behind, one still running does not (the train runs both on
   its own head; #1277). It need not be up to date. A pull request whose head contains the head of another open
   pull request that is not boarding too (stacked on it, or a merge of its branch) stays behind: landing it would
@@ -288,8 +293,9 @@ audit's.
 - **State between sessions** is one file under the main checkout's `build/`, overwritten each time; there are no
   handover notes.
 - **Jobs for a cloud session** go through comments on an issue, not through the owner relaying messages.
-- **"Next" and "Needs the owner"** are the pinned issue ("Merging a pull request", above). Briefs name the job and
-  its inputs and carry no process rules: those live in the skills, the kit's documents and this page.
+- **"Next" and "Needs the owner"** go to one pinned issue, and stay in `docs/HANDOFF.md` until it is open
+  ("Merging a pull request", above). Briefs name the job and its inputs and carry no process rules: those live in
+  the skills, the kit's documents and this page.
 
 ## Claude Code automations
 

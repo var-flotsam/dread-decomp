@@ -19,8 +19,8 @@ workers to another unit's header) is still the owner's call:
   `lean/COORDINATOR.md`, step 2). It was parked by the pilot's stop rule (#913) and is unparked since the
   2026-12-15 audit (section 2.11): the pilot's 16 queued jobs that never ran go first. The minors (`m`) are not in
   this shape: a proved one owes its match to the permuter (`tools/permute.py`), and the minors' line, with its own
-  recipe and stop rule (`docs/reference.md`, "The parked lines and the minors' last mile"), stays parked
-  (`prepare.py --minors` is the owner's call);
+  recipe and stop rule (`docs/reference.md`, "The minors' last mile"), stays parked (`prepare.py --minors` is the
+  owner's call);
 - admitted by `prepare.py`: a function with no reference match and a best `lined` score under the line (0.35 by
   default) is kept out (#1184; listed in `build/lean/refused.csv`). The line, `--admit-all`, and topping a short
   queue up from lower in the ranking are the coordinator's call. The default is the record's (26 local run

@@ -78,7 +78,8 @@ to be purged from the history.
    edited only by the session that merges (its numbers come from `tools/progress.py --slice boot
    --handoff`, then `tools/status_card.py --write` for the README's status card and
    `tools/tu_status.py --write` for `data/tu_status.csv`; `tools/refresh.py` runs the three); feature
-   branches leave those files alone. What is next and what needs the owner is in the pinned issue.
+   branches leave those files alone. What is next and what needs the owner is in `docs/HANDOFF.md`
+   ("Workstreams and next steps"), or in the pinned issue once there is one (`docs/maintaining.md`).
 
 The pre-commit hook and CI enforce part of rules 1, 4 and 7 (paths, file types, sizes,
 conflicting declarations). The pre-push hook runs `tools/policy_check.py`'s content rules over every blob a push
@@ -148,9 +149,10 @@ git switch -c <topic> upstream/main
 
 - Pick work with `tools/hubs.py --version 2.1.0` (the unmatched functions with the most
   unmatched callers), `--ready` (functions whose callees are all matched), or any `U` function that
-  resembles one already matched (`tools/batch/lean/similar.py`). The pinned issue says what is next;
-  open an issue first for anything large (a new generator, a new subsystem, a change to shared
-  headers) so two people don't do the same thing.
+  resembles one already matched (`tools/batch/lean/similar.py`). `docs/HANDOFF.md` ("Workstreams and
+  next steps"), or the pinned issue once there is one, says what is next; open an issue first for
+  anything large (a new generator, a new subsystem, a change to shared headers) so two people don't
+  do the same thing.
 - A PR is one coherent piece of work (a class, a hub cluster, a tool change); there is no minimum size.
 - Commit messages say what changed; no phase prefix is needed.
 - Keep commits focused: a tool change and its regenerated output belong together; unrelated
@@ -169,8 +171,8 @@ git rebase upstream/main          # or merge, if you've already shared the branc
 then rerun `check.py --update`, which rederives every status from `src/`. If a generator's
 output conflicts, regenerate it (the order is in `CLAUDE.md`).
 
-When several machines or people work at once (what is next, and who works on what, is in the
-pinned issue):
+When several machines or people work at once (the owner's workstreams are in `docs/HANDOFF.md`,
+"Workstreams and next steps", or in the pinned issue once there is one):
 
 - Merge `main` into your branch often and keep PRs small.
 - After merging `main`, take `main`'s `data/functions/*.csv`, rerun only the generator you own,
@@ -179,7 +181,8 @@ pinned issue):
   duplicates.
 - Branch prefix is `claude/` (`claude/<topic>`); pushing such a branch and opening its pull request needs
   no asking.
-- A machine that changes focus says so in the pinned issue.
+- A machine that changes focus updates its Workstreams row in its next PR, or says so in the pinned
+  issue once there is one.
 
 ### Migrating a hub to its canonical header
 

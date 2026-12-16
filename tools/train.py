@@ -15,11 +15,12 @@ merges, each member's head commit is in main, and GitHub marks a pull request wh
 with its description and discussion as they were. `status` checks that this happened.
 
 What boards (`plan`, and `build` before it merges anything). A pull request that is open, not a draft, on a claude/*
-branch of this repository, based on main, with no conflict against main, no unresolved review thread (the ruleset
-requires them resolved, and a train would otherwise carry one past that rule), and whose policy finished SUCCESS on
-its current head; compile and check need not have run or finished there, since the train runs both on the whole
-(friction audit A05, 2026-12-15: one check.py on the final tree), but one that finished in anything but SUCCESS or
-SKIPPED keeps it behind; no review that requests changes (reviewDecision CHANGES_REQUESTED); and whose head contains
+branch of this repository, based on main, with no conflict against main, no unresolved review thread (this tool's
+own test: the ruleset does not require threads resolved, but a train would land one unanswered), and whose policy
+finished SUCCESS on its current head; compile and check need not have run or finished there, since the train
+runs both on the whole (friction audit A05, 2026-12-15: one check.py on the final tree), but one that finished in
+anything but SUCCESS or SKIPPED keeps it behind; no review that requests changes (reviewDecision
+CHANGES_REQUESTED); and whose head contains
 the head of no other
 open pull request that is not boarding too (carried(): landing it would land that one's work, unreviewed in this
 train; checked again after the lane, the size and each conflict take members off). It need not be up to date with
