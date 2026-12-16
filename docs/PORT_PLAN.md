@@ -5,6 +5,16 @@ a few months**. This page says what a running build needs, which of two routes c
 that time, what each milestone is gated on, and which decisions are the owner's. Current numbers
 are in `docs/HANDOFF.md`; the day-to-day rules are in `CLAUDE.md`.
 
+**Status, 2026-12-15.** Port work was on hold from 2026-11-17 until 95% of the code matched (from
+2026-11-19: matched, verified equivalent and functional together at 95%, matched and verified equivalent at 85%).
+The owner lifted that hold on 2026-12-15 (the friction audit's decision 1): port work resumes once all the
+audit's fix packages have landed, at most one port session at a time, using 10 to 15% of the weekly
+allowance, and decompilation keeps priority until it nears a dead end (`docs/reference.md`, "Decisions
+made"). The port sweep (`tools/port_sweep.py`) runs in a pull request's `compile` job whenever it changes a
+compile input (#1277). The boot run is by hand: `boot-nightly.yml` was deleted on 2026-12-15 (#1268). The
+sections below are the plan as written from 2026-10-24; "What this changes for the streams" is superseded where
+it says so.
+
 ## Where the matching work stands against this goal
 
 | Measure (2026-10-24) | Value |
@@ -91,7 +101,10 @@ the port can run before matching catches up. It stays fenced (outside `src/`, ne
 progress), is measured on every handoff as "lifted code still in the port" (functions and bytes, from
 the lift manifests) and is expected to shrink release by release. Lifter work past "the boot runs" is
 not on the route: the remaining lifts go away by hand matching, not by better lifting. The completion
-metric is hand-typed, readable code (`tools/progress.py --origin`).
+metric is hand-typed, readable code (`tools/progress.py --origin`). (Since 2026-11-17 the metric is
+readable, matching code whoever or whatever wrote it, and `--origin` only reports who wrote what;
+since 2026-12-07 lifted code may be fixed where that is cheaper than other work: `docs/reference.md`,
+"Decisions made".)
 
 **Decision (owner, 2026-10-24): Route B.** The port lives in `port/` on `main`, not on a
 long-lived branch: it must track every header and matched function as they land, and a side
@@ -277,9 +290,14 @@ structured exception handling wait until Linux reaches the title screen; that se
 - **Matching work order:** hubs first (`tools/hubs.py`, boot slice first), then "ready" functions
   whose callees are all matched, because each hub matched with a canonical header unblocks dozens
   of typed callers and replaces that many lifted ones. Choose by what the running build calls.
+  *Superseded:* since 2026-12-15 any `U` function may enter a batch, ranked by similarity to matched
+  code (`prepare.py --all --order nearest`), not by hubs or what the running build calls
+  (`docs/reference.md`, "The batch pool and its pacing").
 - **Generators:** `gen_reflection`, `gen_clones`, `gen_statics`, `gen_tables` go into maintenance
   (regenerate when needed). `gen_lift` becomes the coverage tool of Route B and gets the only new
-  generator work.
+  generator work. *Superseded:* a generator is finished by making its output readable (owner,
+  2026-11-17), and lifted code is fixed where that is cheaper and faster than other work (owner,
+  2026-12-07; `docs/reference.md`, "Readability of generated and lifted code").
 - **New stream, port layer:** `port/` with its own CMake build for x86-64, the `nn::` runtime, the
   NVN shim, audio. It starts now; it does not wait for matching.
 - **Readability:** new files go under `src/<subsystem>/` named by the owning class or translation

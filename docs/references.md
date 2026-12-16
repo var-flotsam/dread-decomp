@@ -1,7 +1,7 @@
 # External references
 
-Every outside project this repo uses, copies conventions from, or has evaluated. Last checked
-2026-10-15. Licenses are as reported by GitHub or the package metadata at that time. Re-check
+The outside projects this repo uses, copies conventions from, or has evaluated, as recorded (since
+2026-12-15 no rule requires a row for each new one). Last checked 2026-10-15. Licenses are as reported by GitHub or the package metadata at that time. Re-check
 before vendoring anything.
 
 ## Projects we model ourselves on
@@ -64,7 +64,7 @@ before vendoring anything.
 | [libc++ `std::__sort`](https://github.com/llvm/llvm-project/blob/llvmorg-9.0.1/libcxx/include/algorithm) (`libcxx/include/algorithm`, `llvmorg-9.0.1`) | adapted copy vendored in `lib/libcxx/` (owner-approved, 2026-10-22; changes in its README) | Body of the game's `std::__sort` instantiation (`fn_710117c430`) | Apache-2.0 with LLVM exception |
 | [dlmalloc 2.8.4](https://gee.cs.oswego.edu/pub/misc/malloc-2.8.4.c) (Doug Lea), fetched from the [DenizThatMenace/dlmalloc](https://github.com/DenizThatMenace/dlmalloc) mirror of every release at commit `c48293b6` (the author's site is blocked here) | vendored unmodified in `lib/dlmalloc/` (owner-approved, 2026-10-22), sha256 pinned in `data/sources.json` | The game's sub-allocator heaps: mspaces built without locks or system memory (`lib/dlmalloc/README.md`); named by `tools/sigmatch.py --library dlmalloc` | Public domain (CC0) |
 | [webmproject/libvpx](https://github.com/webmproject/libvpx) | 1.14.1 (tag archive pinned in `data/sources.json`, kept outside the repo; `tools/fetch_sources.py libvpx-1.14.1`, built by `tools/build_libvpx.py` as a static VP9-decoder-only library) | The port's movie runtime decodes the game's VP9 WebM videos (title background, cutscenes) with it (`port/runtime/src/movie.cpp`); the WebM container is read by the runtime's own `webm.cpp` | BSD-3-Clause (plus its PATENTS grant) |
-| [capstone-engine/capstone](https://github.com/capstone-engine/capstone) | 5.0.9 (PyPI) | AArch64 disassembly in tools; register liveness for `tools/abi_facts.py` | BSD |
+| [capstone-engine/capstone](https://github.com/capstone-engine/capstone) | 5.0.7 (PyPI; pinned by `tools/dread/capstone_pin.py`, the proofs refuse another version) | AArch64 disassembly in tools; register liveness for `tools/abi_facts.py` | BSD |
 | [eliben/pyelftools](https://github.com/eliben/pyelftools) | 0.33 | Reading compiled objects | Public domain |
 | [python-lz4/python-lz4](https://github.com/python-lz4/python-lz4) | 4.4.5 | NSO segment decompression | BSD |
 | Python 3.12, Temurin JDK 21, CMake 4.4, Ninja 1.13, 7-Zip | winget | Toolchain | various |
