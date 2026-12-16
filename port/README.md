@@ -7,6 +7,11 @@ this directory's first state, is the skeleton: the build configures, the runtime
 source under `src/` compiles for x86-64, and the list of what does not port is known (nothing but
 the SDK headers; see [What M0 found](#what-m0-found-2026-10-24)).
 
+Port work is on hold (`CLAUDE.md`, "Purpose and completion"). The owner's decision of 2026-12-15 lifts the hold
+once the friction audit's fix packages have all landed, and then only for one port session at a time on 10 to 15%
+of the weekly allowance, with port fixes in `port/` or `build/` only; matching keeps priority
+(`docs/maintaining.md`, "The coordinator's practice").
+
 Rules that apply here as everywhere: no game data in git (the port reads the user's own dump at
 build time), our own code only, and nothing copied from `lib/nnsdk`. The port does not depend on
 that submodule: `runtime/include/nn/` is written from the game's own uses in `src/` and the
@@ -148,9 +153,9 @@ prints the furthest of an ordered list of milestones (`nninitStartup` done, the 
 `nnMain`, the RomFS mount, the system start-up, the game's main function, `fn_7100015c70`, ...),
 the distinct traps and how many of the linked lifts ran; one-shot breakpoints see all of it, so the
 game and the runtime log nothing extra. From Windows it runs itself in the image (which needs gdb:
-rebuild it). `--expect <milestone>` fails a run that falls short, which the nightly job
-(`.github/workflows/boot-nightly.yml`, the self-hosted runner) uses, with `--nvn` and the lift set
-`build/port/lifted_all14` (the default `build/port/lifted` is a smaller set). `run.sh` mounts junctions
+rebuild it). `--expect <milestone>` fails a run that falls short; the nightly boot job that used it,
+with `--nvn` and the lift set `build/port/lifted_all14` (the default `build/port/lifted` is a smaller set), was
+deleted on 2026-12-15 with the port on hold (`.github/workflows/boot-nightly.yml`, #1268), so run it by hand. `run.sh` mounts junctions
 inside `build/` read-only, so a worktree can junction another checkout's `build/ghidra_export`,
 `build/recon`, `build/cache` and `build/port/lifted` and keep its outputs in its own `build/`.
 First run (2026-10-28, `main` plus the tools round, lifts of 2026-10-25, addresses from

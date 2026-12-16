@@ -6,8 +6,8 @@ with octal escapes (`"src/game/\\303\\234nk.cpp"`), which matches no `src/` pref
 `.split()` of that text cut a name at a space. tools/test_gate_paths.py covers the gates; here each other reader that
 listed files that way is run over a temporary repository holding such names: tools/progress.py (the memo's key, the
 changed and untracked files), one_definition.py, dread/check_orphans.py, baseline.py, daily.py, status_card.py,
-sample_review.py, journal_sync.py, member_batch.py, rename.py (tools_mentioning), objsame.py, unit_move.py,
-verify.py, name_batch.py, batch/lean/finish.py and batch/lean/usage.py, through tools/changed_paths.py's helpers.
+member_batch.py, rename.py (tools_mentioning), objsame.py, unit_move.py, verify.py, name_batch.py,
+batch/lean/finish.py and batch/lean/usage.py, through tools/changed_paths.py's helpers.
 Each test first checks the premise: git's text output does quote the name. Plain ASCII names are read as before
 (ChangedPathsListings compares each new helper with git's own text listing on them).
 """
@@ -24,7 +24,6 @@ from tools.tests import _path  # noqa: F401
 import baseline
 import changed_paths
 import daily
-import journal_sync
 import member_batch
 import name_batch
 import objsame
@@ -32,7 +31,6 @@ import one_definition
 import policy_check
 import progress
 import rename
-import sample_review
 import status_card
 import unit_move
 import verify
@@ -227,7 +225,7 @@ class Baseline(Repo):
 
 
 class FunctionListAtRef(Repo):
-    """daily.py, status_card.py, sample_review.py, batch/lean/finish.py and batch/lean/usage.py read the function list
+    """daily.py, status_card.py, batch/lean/finish.py and batch/lean/usage.py read the function list
     at a commit: every data/functions/*.csv directly in the folder, by its own name."""
 
     def setUp(self):
@@ -250,28 +248,12 @@ class FunctionListAtRef(Repo):
         self.patch(status_card, "ROOT", self.root)
         self.assertEqual(self.names(status_card.rows_at(self.head)), ["f_0", "f_1", "f_2"])
 
-    def test_sample_review(self):
-        self.patch(sample_review, "ROOT", self.root)
-        self.assertEqual(sample_review.statuses_at(self.head),
-                         {0x7100000000: "O", 0x7100000010: "M", 0x7100000020: "U"})
-
     def test_finish(self):
         c = types.SimpleNamespace(git=text_git(self.root), root=self.root)
         self.assertEqual(self.names(finish.function_rows(c, self.head)), ["f_0", "f_1", "f_2"])
 
     def test_usage(self):
         self.assertEqual(self.names(usage.function_rows_at(self.root, self.head)), ["f_0", "f_1", "f_2"])
-
-
-class JournalSync(Repo):
-    def test_only_the_journal_itself_counts(self):
-        self.patch(journal_sync, "ROOT", self.root)
-        self.write("x docs/JOURNAL.md")   # split at its space, this name read as docs/JOURNAL.md
-        self.write("docs/Ü.md")
-        spaced = self.commit()
-        self.assertFalse(journal_sync.touched_journal(spaced))
-        self.write("docs/JOURNAL.md")
-        self.assertTrue(journal_sync.touched_journal(self.commit()))
 
 
 class MemberBatch(Repo):

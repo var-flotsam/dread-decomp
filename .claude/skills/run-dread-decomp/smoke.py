@@ -9,7 +9,7 @@ Subcommands:
   check     tools/check.py: builds all of src/, fails on any REGRESSION line
   try FILE  tools/trymatch.py on one source (extra args after FILE go to trymatch)
   objdiff UNIT  objdiff-cli one-shot diff of one objdiff.json unit (needs tools/objdiff_gen.py first)
-  progress  tools/progress.py summary
+  progress  tools/progress.py --no-headline: the count, done and U left
   all       env, selftest, check, progress
 Exit status: 0 when every step passed. Prints no game code or data.
 """
@@ -139,8 +139,11 @@ def objdiff_unit(unit: str) -> bool:
 
 
 def progress() -> bool:
-    r = run(["tools/progress.py"])
-    print("\n".join("  " + l for l in r.stdout.splitlines()[:3]))
+    # The default output is four lines: the count, done, the headline and U left. The headline needs check.py's
+    # cache and, when its memo is stale, minutes of scanning, so the smoke run leaves it out (its line then says
+    # "not computed").
+    r = run(["tools/progress.py", "--no-headline"])
+    print("\n".join("  " + l for l in r.stdout.splitlines()[:4]))
     return r.returncode == 0
 
 
