@@ -280,11 +280,16 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   `check.py` and of every `tools/` module it imports (in functions too), with the same Python and packages, as the
   run imported them, so any edit of that code, a comment or the report included, diffs every object again once.
   Those modules run from the bytes keyed, never from `__pycache__` (`tools/dread/loaded_code.py`). Run as the program
-  (and in its pool's workers), `check.py` and `name_check.py` run no other code of the repository: a module file
-  that is not a `.py` file (a stray `tools/<name>.pyc` would shadow the package of that name), a file run by its
-  location, or a module the key's import graph does not reach stops the run with the file named, and no diff is kept;
-  running again does not help until that file is taken out or changed. The packages are keyed by version, not bytes;
-  what else stays outside the rule is listed in `loaded_code.py`'s docstring.
+  (and in its pool's workers), `check.py` and `name_check.py` refuse code of the repository the key cannot hold, with
+  the file named, and keep no diff: code run before `loaded_code.install()` besides the program's own imports (the
+  `dread` package holds its docstring alone), a module file that is not a `.py` file (a stray `tools/<name>.pyc`
+  would shadow the package of that name), sourceless or native code or a `.pth` file loaded by its location, a file
+  run outside the import statements, a module the key's import graph does not reach, or a file of the repository run
+  by a child Python process. Running again does not help until that file is taken out or changed. Outside the key,
+  and refused by nothing: a data file a diff reads that `diff_inputs` does not list (add each new one there), code
+  made from a file's text or bytes (`exec(Path(...).read_text())`), the packages' bytes (keyed by version), and code
+  that tampers with the process itself; `loaded_code.py`'s docstring lists them. The nightly `--no-cache` run is the
+  backstop.
 - **`.claude/` comes from the main checkout:** Claude Desktop worktree sessions load settings, agents, skills
   and hooks from the main checkout, not their worktree; `merge.sh` fast-forwards it after a merge when it is
   safe (`tools/merge_main.py fast-forward`; `docs/maintaining.md`, "Merging a pull request").

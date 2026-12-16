@@ -11,6 +11,7 @@ library and third-party packages are not followed. Standard library only.
 from __future__ import annotations
 
 import ast
+import os
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent.parent
@@ -18,14 +19,38 @@ TOOLS = Path(__file__).resolve().parent.parent
 
 def module_files(name: str, roots: list[Path]) -> set[Path]:
     """<root>/<name>.py or <root>/<name>/__init__.py for a dotted module name under any search root; empty for
-    the standard library and third-party packages."""
+    the standard library and third-party packages. Each part of the name matches a folder's entry in its exact case,
+    as the import system's FileFinder takes it (Path.is_file alone ignores case on Windows: a stray tools/Capstone.py
+    made `capstone` tools/'s, review of #1278, round 4); a file's suffix in any case, as FileFinder takes it there."""
     found = set()
+    parts = name.split(".")
     for root in roots:
-        base = root.joinpath(*name.split("."))
+        base = root.joinpath(*parts)
         for p in (base.with_suffix(".py"), base / "__init__.py"):
-            if p.is_file():
+            if p.is_file() and _exact(root, parts, p.name == "__init__.py"):
                 found.add(p)
     return found
+
+
+def _entries(folder: Path) -> set[str]:
+    """`folder`'s entries, each file's suffix in lower case (FileFinder's cache on Windows)."""
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return set()
+    return {f"{stem}{dot}{rest.lower()}" for stem, dot, rest in (n.partition(".") for n in names)}
+
+
+def _exact(root: Path, parts: list[str], package: bool) -> bool:
+    """Whether every folder of `parts` below `root`, and the module itself (<last>.py, or the folder <last> of a
+    package), is an entry of its folder in exactly that case."""
+    folder = root
+    for i, part in enumerate(parts):
+        last = i == len(parts) - 1
+        if (part if package or not last else f"{part}.py") not in _entries(folder):
+            return False
+        folder = folder / part
+    return True
 
 
 def _scanned(tree: ast.AST) -> tuple[list[ast.Import | ast.ImportFrom], list[ast.Call]]:

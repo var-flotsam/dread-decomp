@@ -104,6 +104,36 @@ class Inconsistent(unittest.TestCase):
         collect.assert_not_called()
         self.assertIn("FAIL name_check: --base no-such-ref: git merge-base failed", said.call_args.args[0])
 
+    def test_a_refusal_while_reading_the_base_fails_with_the_file(self):
+        # (review of #1278, round 4: loaded_code.Changed is a RuntimeError, so it was taken for git's failure, exit 2)
+        from unittest import mock
+        from dread import loaded_code
+        refusal = loaded_code.Changed("tools/helper.py: why", again=False)
+        with mock.patch.object(name_check, "changed_since", side_effect=refusal), \
+                mock.patch.object(name_check, "collect") as collect, \
+                mock.patch("sys.argv", ["name_check.py", "--version", "2.1.0", "--base", "origin/main"]), \
+                mock.patch("builtins.print") as said:
+            self.assertEqual(name_check.main(), 1)
+        collect.assert_not_called()
+        self.assertEqual(said.call_args.args[0], "FAIL name_check: tools/helper.py: why")
+
+    def test_a_refusal_only_the_last_verify_sees_fails_with_the_file(self):
+        # (review of #1278, round 4: a refusal a caller swallowed during the collection set the key to None silently)
+        from unittest import mock
+        from dread import loaded_code
+        check = mock.Mock(load_csv=mock.Mock(return_value=({}, None)))
+        refusal = loaded_code.Changed("this process ran code ...: tools/helper.py: why", again=False)
+        with mock.patch.dict("sys.modules", {"check": check}), \
+                mock.patch.object(name_check, "collect", return_value=({}, {}, lambda a: None)), \
+                mock.patch.object(name_check, "collection_key", return_value="key"), \
+                mock.patch.object(name_check.loaded_code, "verify", side_effect=refusal), \
+                mock.patch.object(name_check, "write_vtables") as write, \
+                mock.patch("sys.argv", ["name_check.py", "--version", "2.1.0"]), \
+                mock.patch("builtins.print") as said:
+            self.assertEqual(name_check.main(), 1)
+        write.assert_not_called()
+        self.assertEqual(said.call_args.args[0], "FAIL name_check: this process ran code ...: tools/helper.py: why")
+
     def test_a_thunk_counts_as_its_target(self):
         words = {0x7100001000: 0x14000004, 0x7100001010: 0xD65F03C0, 0x7100002000: 0x17FFFC00}
         sizes = {0x7100001000: 4, 0x7100001010: 4, 0x7100002000: 12}

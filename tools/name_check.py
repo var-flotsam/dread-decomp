@@ -392,6 +392,9 @@ def main() -> int:
     if args.base:
         try:
             changed = changed_since(args.base)
+        except loaded_code.Changed as e:   # (run as the program: code of the repository its key cannot hold)
+            print(f"FAIL name_check: {e}")
+            return 1
         except RuntimeError as e:
             print(f"FAIL name_check: --base {args.base}: {e}")
             return 2
@@ -410,12 +413,13 @@ def main() -> int:
         print(f"FAIL name_check: {e}")
         return 1
     try:
-        # (a module a function imported since, with other bytes than the key read; run as the program, code of the
-        # repository the key cannot hold)
         key = collection_key(args.version, diffing, rows, objects)
         loaded_code.verify(strict=__name__ == "__main__")
-    except loaded_code.Changed:
-        key = None
+    except loaded_code.Changed as e:
+        if not e.again:   # (run as the program: code of the repository the key cannot hold, a refusal swallowed)
+            print(f"FAIL name_check: {e}")
+            return 1
+        key = None   # (a module a function imported since, with other bytes than the key read: nothing is kept)
     if key is not None:   # (else gen_vtable_addresses collects)
         write_vtables(args.version, key, vtable_addresses.refs_from(vtables, names))
     doubled = slot_conflicts(slots)
