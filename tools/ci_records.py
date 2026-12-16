@@ -14,8 +14,8 @@ the hash of that set at the commit under test:
 
   abi       the result-used facts: the tracked files ABI_PATHS matches
   verdict   one claim row of data/equivalence.csv judged again: the proof tools (below), the row's address and the
-            hash of the whole row (tools/dread/verdict_runs.py row_hash(): digest, verdict, rules, detail, proof,
-            cross-check), and for a `tested` or `behaves` row the path and git blob of the source file it was judged
+            hash of the whole row (row_hash(): digest, verdict, rules, detail, proof, cross-check), and for a
+            `tested` or `behaves` row the path and git blob of the source file it was judged
             from (SOURCE_VERDICTS; the record's note names the path, so a later run can find the key again)
 
 A later run whose step has the same key skips it. The steps still run only where they ran before (the workflow's
@@ -32,8 +32,8 @@ its statics (tools/equiv_test.py digest()), and the project's own rule is that a
 the code's (current()). The one exception: the mutation gate of a `tested` or `behaves` row mutates the source
 text, so for those rows the key also holds the source file's blob, and a change to that file (one that still compiles
 to the same code, say) judges the row again; a row with no source named (equiv_test.py's entry had no file) or one
-not tracked is never recorded. What that leaves out: a header the source includes. The nightly rotation and a full
-re-judge by hand judge every row whatever is recorded.
+not tracked is never recorded. What that leaves out: a header the source includes. Since 2026-12-15 (owner's
+decision 6) no run judges every row again, nightly or by hand: a recorded row is judged again when its key changes.
 
 Where. One text file on the runner, build/ci-records/passed.tsv under the checkout (build/ is gitignored and the
 job checks out with clean: false, so it survives between runs; $DREAD_CI_RECORDS names another file). It never
@@ -87,7 +87,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import changed_paths  # noqa: E402  (tree_lines, quote_path: the hash of tracked entries, as the workflow's)
 import equiv_audit  # noqa: E402    (workflow_pattern, read_table, read_addresses)
-from dread import verdict_runs  # noqa: E402  (row_hash)
 
 SELF = "tools/ci_records.py"
 WORKFLOW = ".github/workflows/check-local.yml"
@@ -98,6 +97,10 @@ MAX_AGE_DAYS = 14        # a record older than this does not count
 KEEP = 20_000            # lines kept when the ledger is trimmed (at twice this)
 STEPS = {"abi": "ABI_PATHS"}   # kind -> the workflow's list of that step's inputs
 SOURCE_VERDICTS = ("tested", "behaves")   # verdicts whose judge (the mutation gate) reads the source text
+# The columns of data/equivalence.csv, in order: tools/equiv_test.py's FIELDS (tools/tests/test_ci_records.py keeps
+# the two the same; not imported, as equiv_test.py loads the whole engine).
+ROW_FIELDS = ("address", "digest", "verdict", "rules", "detail", "proof", "crosscheck")
+ROW_FORMAT = "r1"
 SKIPPING_EVENTS = ("pull_request", "push")
 KEY = re.compile(r"^[0-9a-f]{64}$")
 
@@ -204,11 +207,19 @@ def step_key(kind: str, root: Path = ROOT, rev: str = "HEAD") -> str:
     return key(kind, tree, hash_of(tree, lambda p: changed_paths.hits(p, rx)))
 
 
+def row_hash(row: dict) -> str:
+    """The hash of a whole row of data/equivalence.csv: every column in ROW_FIELDS order (a missing one as empty).
+    The same text and format as the run records of #1171 hashed it (that ledger is gone since 2026-12-15), so a
+    record the runner already holds keeps its key."""
+    text = "\x1f".join(str(row.get(f) or "") for f in ROW_FIELDS)
+    return f"{ROW_FORMAT}:{hashlib.sha256(text.encode('utf-8')).hexdigest()[:32]}"
+
+
 def verdict_key(tree: list[tuple[str, str]], tools: str, address: int, row: dict, source: str = "") -> str | None:
     """One verdict record's key, or None when the row cannot have one: a SOURCE_VERDICTS row whose source file is
     not named or not tracked at the commit under test (its mutation gate reads the source text, so the key holds
     the file's path and blob: the module's docstring)."""
-    more = [f"{address:#x}", verdict_runs.row_hash(row)]
+    more = [f"{address:#x}", row_hash(row)]
     if str(row.get("verdict", "")) in SOURCE_VERDICTS:
         if not source:
             return None

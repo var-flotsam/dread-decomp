@@ -786,6 +786,25 @@ class Table(unittest.TestCase):
         bad = uf.Row(A, A + 0x4, "taken", "value", r.digest)
         self.assertTrue(cli.check(Orig, [bad], {}))                             # a row whose proof fails
 
+    def test_the_check_is_a_report(self):
+        # (owner, 2026-12-15, decision 7: the problems are listed and the run exits 0; an unreadable table, 1)
+        from unittest import mock
+        import unflippable as cli
+        with mock.patch.object(cli, "original", lambda version: None), \
+                mock.patch.object(cli, "notes", lambda: {}), \
+                mock.patch.object(cli, "check", lambda orig, rows, verdicts: ["0x1000: a problem"]), \
+                mock.patch.object(uf, "read_table", lambda: []), mock.patch("builtins.print") as out:
+            self.assertEqual(cli.main(["--check"]), 0)
+        said = [c[0][0] for c in out.call_args_list if c[0]]
+        self.assertIn("0x1000: a problem", said)
+        self.assertIn("a report", said[-1])
+
+        def unreadable():
+            raise ValueError("bad row")
+        with mock.patch.object(cli, "original", lambda version: None), \
+                mock.patch.object(uf, "read_table", unreadable), mock.patch("builtins.print"):
+            self.assertEqual(cli.main(["--check"]), 1)
+
 
 
 class Spills(unittest.TestCase):

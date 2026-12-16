@@ -139,31 +139,40 @@ over. Cache files are written to a temporary file and replaced, and the
 replace is retried for a few seconds while another process has the file open (Windows).
 
 Verified equivalence (tier 2 of CLAUDE.md's completion): data/equivalence.csv holds the verdicts of
-tools/equiv_test.py, each with the digest of the code it judged. Every `proved` row (tier 2, owner 2026-12-01:
-only a proof grants it) must still describe the tree: its function is defined in src/ as NON_MATCHING(minor)
-and its code has that digest. A row that does not prints `EQUIV  <addr>  <why>` and the check fails: run
-tools/equiv_test.py --write on the file again, or take the row out (a function that now matches needs none). The
-same holds for a `behaves` row (tools/equiv_test.py --any-kind) and a function marked NON_MATCHING(functional): the
-row must be current and the function M, and a function so marked must have such a row, since the mark claims it.
-A row that still says `pass` (the verdict before RULES 6, tier 2 whether proved or only tested) fails too. A
-`tested` row (the emulator test alone: tier 3, counted as no more than written) that no longer describes the tree
-prints `EQUIV-TESTED  <addr>  <why>` and does not fail the check: it claims nothing done, so a stale one
-misleads only the tested figure, which tools/progress.py counts from current rows' rules alone. A `fail` or
-`inconclusive` row of a function that is a byte match now, or that no source defines, prints
+tools/equiv_test.py, each with the digest of the code it judged. A `proved` row (tier 2, owner 2026-12-01: only a
+proof grants it), a `tested` row (the emulator test alone) or a `behaves` row (tools/equiv_test.py --any-kind)
+whose function is still defined in src/ with the row's status (m, or M for `behaves`) and rules, but whose code no
+longer has that digest, prints `EQUIV-DEMOTE  <addr>  <why>`, and --update rewrites it as `stale`
+(equiv_test.demote(); owner, 2026-12-15, the friction audit's package 13): tools/progress.py counts a row by its
+verdict and rules, not its digest, so a warning alone would leave it counted. Neither line fails the check; the
+self-hosted check compares the committed data/equivalence.csv with what --update writes, as it does data/functions/.
+Judge the function again (tools/equiv_test.py --write <file>) to win the verdict back. Every other way a claim row
+does not describe the tree (its function's status is another, it was judged under rules no longer current, a
+current `behaves` row's function is not marked NON_MATCHING(functional)), and a function marked
+NON_MATCHING(functional) without a `behaves` row, prints `EQUIV-STALE  <addr>  <why>` and does not fail the check
+(owner, 2026-12-15, decision 7: the functional lines are reports): none counts as done, and of them only the
+unmarked current `behaves` row counts in a figure, the functional one, its verdict being about today's code. A row
+that still says `pass` (the verdict before RULES 6, tier 2 whether proved or only tested), and a claim row whose
+digest is of an older format (equiv_test.DIGEST) and not of today's code, print `EQUIV  <addr>  <why>` and fail
+the check: `tools/equiv_test.py --restamp --write` rewrites the second when its code is unchanged, which a demotion
+would lose. A `fail`,
+`inconclusive` or `stale` row of a function that is a byte match now, or that no source defines, prints
 `EQUIV-PRUNE  <addr>  <why>` and does not fail the check (it claims nothing): tools/equiv_test.py --prune --write
-takes such rows out without judging anything. A function marked NON_MATCHING(minor) with no row at all prints
-`EQUIV-UNJUDGED  <addr>` (the first 10, then a count of them all) and does not fail the check: older minors were
-never judged, and the mark alone counts as tier 3 (tools/equiv_test.py --minor --unjudged --write judges them).
+takes such rows out without judging anything. A function marked NON_MATCHING(minor) with no row at all, or only a
+`stale` one, prints `EQUIV-UNJUDGED  <addr>` (the first 10, then a count of them all) and does not fail the check:
+the mark alone counts as tier 3 (tools/equiv_test.py --minor --unjudged --write judges them).
 A function that matches (O) but still carries a `// NON_MATCHING(...)` note prints `NOTE-STALE  <addr>` and does
 not fail the check: the note says something the source no longer is; take it out (a comment-only change).
 
 Wrong addresses in functions that do not match (tools/ref_check.py): the relocation check above needs
 matching bytes, so a non-matching function is compared as a set: what it calls and refers to against what
 the original function calls and refers to. A global named after a GOT slot, and a call or a global the
-original never has in a function whose difference is registers-only, print `REFS  <addr>  <what>` and the
-check fails. So does such a call or global in any function marked NON_MATCHING(minor) unless its note names it
-(the address or the import's name): `minor` claims the same behaviour, and the difference has to be accounted
-for in words. Other differences of the sets are for `python tools/ref_check.py` to list.
+original never has in a function whose difference is registers-only, print `REFS  <addr>  <what>`, as does such
+a call or global in any function marked NON_MATCHING(minor) unless its note names it (the address or the import's
+name): `minor` claims the same behaviour, and the difference has to be accounted for in words. A warning since
+2026-12-15 (the friction audit's package 13), not a failure: a non-matching function counts as done only by a
+`proved` verdict, whose proofs need each call and reference to name the original's target. Other differences of
+the sets are for `python tools/ref_check.py` to list.
 
 Usage:
   python tools/check.py --version 2.1.0            # report; exit 1 if an O function regressed or a function is defined in two files
@@ -1782,14 +1791,17 @@ def wrong_references(original: asmdiff.Original, by_name: dict[str, list[int]],
 
 def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict[str, list[tuple[Path, str]]],
                    digest_of=None, functional: set[str] | frozenset[str] = frozenset(),
-                   tested: list[tuple[str, str]] | None = None) -> list[tuple[str, str]]:
-    """[(address, why)] for the `proved` and `behaves` rows of data/equivalence.csv that no longer describe the
-    tree, for a row that still says `pass` (retired with RULES 6), and for the functions marked
-    NON_MATCHING(functional) (`functional`, addresses) without a current `behaves` row. `statuses` maps an address
-    to its status in src/, `where` to the (object, symbol) pairs defining it; `digest_of(object, symbol)` returns
-    equiv_test.digests of that function, the digests a current row may carry (today's format only; the objects are
-    read by default). The `tested` rows that no longer describe the tree go to `tested`, when given: a warning,
-    not a failure (the module's docstring)."""
+                   warned: list[tuple[str, str]] | None = None,
+                   demote: dict[int, dict] | None = None) -> list[tuple[str, str]]:
+    """[(address, why)] for the rows of data/equivalence.csv that still say `pass` (retired with RULES 6), and for a
+    claim row whose digest is of an older format that no longer matches (--restamp's to decide): the verdict
+    problems that fail the check. A `proved`, `tested` or `behaves` row whose function has the row's status
+    and rules but whose code changed goes to `demote` (address -> the row), which --update rewrites `stale`; every
+    other way such a row no longer describes the tree, and a function marked NON_MATCHING(functional) (`functional`,
+    addresses) without a `behaves` row, goes to `warned` as (address, why) (the module's docstring). `statuses` maps
+    an address to its status in src/, `where` to the (object, symbol) pairs defining it; `digest_of(object, symbol)`
+    returns equiv_test.digests of that function, the digests a current row may carry (today's format only; the
+    objects are read by default)."""
     objects: dict[Path, dict[str, tuple[str, ...]]] = {}
 
     def read(obj: Path, symbol: str) -> tuple[str, ...] | None:
@@ -1798,6 +1810,8 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
         return objects[obj].get(symbol)
 
     digest_of = digest_of or read
+    warned = [] if warned is None else warned
+    demote = {} if demote is None else demote
     out = []
     for a in sorted(table):
         row = table[a]
@@ -1809,36 +1823,39 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
             continue
         if verdict not in (equiv_test.PROVED, equiv_test.BEHAVES, equiv_test.TESTED):
             continue
-        sink = tested if verdict == equiv_test.TESTED else out
-        if sink is None:
-            continue
         status = statuses.get(addr)
         want = "M" if verdict == equiv_test.BEHAVES else "m"
-        if status != want:
-            sink.append((addr, "no function of src/ is defined at it" if status is None else
-                         f"its status is {status}, not {want}: the verdict belongs to other code"))
+        if status != want:   # (no figure counts it: a proved or tested row counts for an m, a behaves row for an M)
+            warned.append((addr, "no function of src/ is defined at it" if status is None else
+                           f"its status is {status}, not {want}: the verdict belongs to other code"))
             continue
-        if verdict == equiv_test.BEHAVES and addr not in functional:
-            out.append((addr, "a `behaves` verdict, but the function is not marked NON_MATCHING(functional)"))
-            continue
-        if not equiv_test.rules_current(row):
-            sink.append((addr, f"judged under rules {row['rules']}, the test is at {equiv_test.RULES}"))
+        if not equiv_test.rules_current(row):   # (no figure counts it: equiv_test.addresses_with() reads the rules)
+            warned.append((addr, f"judged under rules {row['rules']}, the test is at {equiv_test.RULES}"))
             continue
         digests = [digest_of(obj, symbol) for obj, symbol in where.get(addr, [])]
         if not any(d is not None and equiv_test.current(row, d, verdict) for d in digests):
-            sink.append((addr, "its code, or what it refers to, changed since it was judged"))
+            if not row["digest"].startswith(f"{equiv_test.DIGEST}:"):
+                # (an older format's digest may still be of this code: --restamp decides, never a demotion)
+                out.append((addr, f"its digest is not in today's format ({equiv_test.DIGEST}): `tools/equiv_test.py "
+                                  "--restamp --write` rewrites it when its code is unchanged"))
+                continue
+            demote[a] = row
+            continue
+        if verdict == equiv_test.BEHAVES and addr not in functional:   # (current: the functional figure counts it)
+            warned.append((addr, "a current `behaves` verdict, but the function is not marked "
+                                 "NON_MATCHING(functional): mark it"))
     for addr in sorted(functional):
         row = table.get(int(addr, 16))
         if statuses.get(addr) == "M" and (row is None or row["verdict"] != equiv_test.BEHAVES):
-            out.append((addr, "marked NON_MATCHING(functional) without a `behaves` verdict "
-                              "(tools/equiv_test.py --any-kind --write <file>)"))
+            warned.append((addr, "marked NON_MATCHING(functional) without a `behaves` verdict "
+                                 "(tools/equiv_test.py --any-kind --write <file>)"))
     return out
 
 
 def leftover_rows(table: dict[int, dict], statuses: dict[str, str]) -> list[tuple[str, str]]:
     """[(address, why)] for the rows of data/equivalence.csv that stale_verdicts() says nothing of (any verdict but
-    proved, behaves, tested and pass: `fail`, `inconclusive`) and whose function is a byte match now or is defined
-    by no source (equiv_test.prunable). A row of such a function claims nothing, so this is a warning."""
+    proved, behaves, tested and pass: `fail`, `inconclusive`, `stale`) and whose function is a byte match now or is
+    defined by no source (equiv_test.prunable). A row of such a function claims nothing, so this is a warning."""
     kept = {a: r for a, r in table.items() if r["verdict"] not in ("pass", equiv_test.PROVED, equiv_test.BEHAVES,
                                                                    equiv_test.TESTED)}
     return [(f"{a:#x}", why) for a, why in equiv_test.prunable(kept, statuses)]
@@ -1848,10 +1865,11 @@ UNJUDGED_SHOWN = 10   # EQUIV-UNJUDGED lines printed before the count; there are
 
 
 def unjudged_minors(table: dict[int, dict], statuses: dict[str, str]) -> list[str]:
-    """The addresses of the functions of src/ marked NON_MATCHING(minor) (status m) that have no row at all in
-    data/equivalence.csv: a minor mark no test or proof has judged. A warning, not a failure (the module's
-    docstring): older minors were never judged."""
-    return sorted((a for a, s in statuses.items() if s == "m" and int(a, 16) not in table), key=lambda a: int(a, 16))
+    """The addresses of the functions of src/ marked NON_MATCHING(minor) (status m) that have no row in
+    data/equivalence.csv, or only a `stale` one: a minor mark no test or proof backs today. A warning, not a failure
+    (the module's docstring): older minors were never judged."""
+    return sorted((a for a, s in statuses.items() if s == "m" and table.get(int(a, 16), {}).get("verdict") in
+                   (None, equiv_test.STALE)), key=lambda a: int(a, 16))
 
 
 def status_report(results: dict, rows: dict, reloc_lines: dict, show_all: bool = False) -> tuple[list[str], int]:
@@ -2531,24 +2549,36 @@ def run(args: argparse.Namespace) -> int:
 
     refs = wrong_references(original, by_name, where, {a for a, v in results.items() if v[0] != "O"}, demoted,
                             note_of)
-    for addr, name, text in refs:
+    for addr, name, text in refs:   # a warning since 2026-12-15 (the module's docstring)
         print(f"REFS  {addr}  {name}: {text}")
     if refs:
-        print(f"{len(refs)} wrong addresses in non-matching functions (`python tools/ref_check.py --version "
-              f"{args.version} <file>` shows each function's whole comparison)")
+        print(f"{len(refs)} wrong addresses in non-matching functions (a warning: `python tools/ref_check.py "
+              f"--version {args.version} <file>` shows each function's whole comparison)")
 
-    tested_stale: list[tuple[str, str]] = []
+    warned: list[tuple[str, str]] = []
+    to_demote: dict[int, dict] = {}
     stale = stale_verdicts(equiv_test.read_table(), {a: v[0] for a, v in results.items()}, where,
-                           functional=functional, tested=tested_stale)
-    for addr, why in tested_stale:   # a warning: a `tested` row claims nothing done (the module's docstring)
-        print(f"EQUIV-TESTED  {addr}  {why}")
-    if tested_stale:
-        print(f"{len(tested_stale)} `tested` rows of data/equivalence.csv do not describe the tree (a warning: "
-              "tier 3, nothing counted as done rests on them)")
+                           functional=functional, warned=warned, demote=to_demote)
+    for addr, why in warned:   # a warning: nothing done rests on such a row (the module's docstring)
+        print(f"EQUIV-STALE  {addr}  {why}")
+    if warned:
+        print(f"{len(warned)} rows of data/equivalence.csv or NON_MATCHING(functional) marks do not describe the tree "
+              "(a warning: none counts as done; judge the function again, mark it, or take the row out)")
+    if to_demote and not failed:   # (a failed compile leaves objects out: nothing is demoted on it)
+        done = equiv_test.demote(to_demote) if args.update else []
+        for a in sorted(to_demote):
+            print(f"EQUIV-DEMOTE  {a:#x}  its code changed since it was judged `{to_demote[a]['verdict']}`: "
+                  + ("written `stale`" if a in done else "left as it is (judged again meanwhile)" if args.update
+                     else "--update writes it `stale`"))
+        print(f"{len(to_demote)} rows of data/equivalence.csv judged other code "
+              + (f"({len(done)} written `stale`, which no figure counts; commit data/equivalence.csv)" if args.update
+                 else "(a warning: --update writes them `stale`, which no figure counts)")
+              + f"; `python tools/equiv_test.py --version {args.version} --write <file>` judges one again")
     for addr, why in stale:
         print(f"EQUIV  {addr}  {why}")
     if stale:
-        print(f"{len(stale)} rows of data/equivalence.csv do not describe the tree: judge those functions again "
+        print(f"{len(stale)} rows of data/equivalence.csv still say `pass` or carry an older digest format: restamp "
+              "or judge those functions again "
               "(tools/equiv_test.py --write <file>) or take the rows out (--prune --write does, for the functions "
               "that match now)")
     if not failed:   # a failed compile leaves functions out of `results`: they would all look undefined
@@ -2561,10 +2591,11 @@ def run(args: argparse.Namespace) -> int:
                   f"--version {args.version} --prune --write` takes them out)")
         unjudged = unjudged_minors(equiv_test.read_table(), {a: v[0] for a, v in results.items()})
         for addr in unjudged[:UNJUDGED_SHOWN]:   # a warning: a minor mark no verdict backs (the module's docstring)
-            print(f"EQUIV-UNJUDGED  {addr}  marked NON_MATCHING(minor) with no row in data/equivalence.csv")
+            print(f"EQUIV-UNJUDGED  {addr}  marked NON_MATCHING(minor) with no current row in data/equivalence.csv")
         if unjudged:
             more = f", the first {UNJUDGED_SHOWN} listed above" if len(unjudged) > UNJUDGED_SHOWN else ""
-            print(f"{len(unjudged)} functions marked NON_MATCHING(minor) have no row in data/equivalence.csv{more} "
+            print(f"{len(unjudged)} functions marked NON_MATCHING(minor) have no row in data/equivalence.csv, or a "
+                  f"`stale` one{more} "
                   "(a warning: tier 3 until judged; `python tools/equiv_test.py "
                   f"--version {args.version} --minor --unjudged --write` judges them)")
     stale_marks = stale_notes({a: v[0] for a, v in results.items()}, noted)
@@ -2590,7 +2621,7 @@ def run(args: argparse.Namespace) -> int:
         print("statuses written to data/functions/")
     if not failed:   # a full run: every source compiled, so the cache's other results are known orphans or not
         prune_orphans(args.version)
-    return 1 if failed or regressions or duplicates or tags or stale or refs or rises or static_failures else 0
+    return 1 if failed or regressions or duplicates or tags or stale or rises or static_failures else 0
 
 
 if __name__ == "__main__":

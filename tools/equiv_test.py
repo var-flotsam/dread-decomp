@@ -116,7 +116,8 @@ across a load through another pointer, passed the rules before):
                      data/unflippable_branches.csv records it and its proof holds on the original's code, proved
                      again here (tools/dread/unflippable.py), and the instructions only such outcomes lead to need
                      not run (unflippable_exemption); a pass that rests on them notes "unflippable <key>" at the
-                     start of its detail, and tools/unflippable.py --check fails the note when the rows change.
+                     start of its detail, and tools/unflippable.py --check reports the note when the rows change
+                     (a report, not a gate, since 2026-12-15: "Accepted gaps", below).
 
 What a tested pass still assumes (RULES 5, after the reviews of #830 and #838): a callee changes only memory
 outside the stack, its own arguments' stack objects and stack objects whose address escaped before it (not the
@@ -141,14 +142,17 @@ emulator test), `behaves` (tier 3, below), `fail` (a run differed: the detail na
 and `inconclusive` (coverage, a name with no known address, an instruction the emulator does not know, time). Not
 recorded: `not registers` and a contradiction. `pass` is the emulator's own word (judge()); since RULES 6 it is
 never a verdict in the table (before, it was, and meant tier 2 whether proved or only tested), and tools/check.py
-fails a row that still says it.
+fails a row that still says it. `stale` (STALE, since 2026-12-15) is written by tools/check.py --update, never by
+this tool: a `proved`, `tested` or `behaves` row whose function's code changed since it was judged (demoted();
+the detail keeps what it was). No figure counts it, and --minor --unjudged judges its function again.
 
 `--any-kind` (owner, 2026-11-19) also runs a function whose difference is not registers only, under every other
 rule above, and calls a pass of one `behaves`, never `tested` or `proved`: the calibration's warning stands (outside the
 registers class the test accepted an off-by-one), so `behaves` is tier 3 with a figure of its own, *functional*:
 correct on every input tried, with full coverage, and owing a match. A function under src/ with such a verdict
-is marked `// NON_MATCHING(functional): <reason>` (status M); tools/check.py fails one without a current
-`behaves` row, as it fails a stale `proved`. Before a `behaves` is recorded, the test must reject small breakages
+is marked `// NON_MATCHING(functional): <reason>` (status M); tools/check.py reports one without a current
+`behaves` row (a warning since 2026-12-15), and its --update makes a `behaves` row whose code changed `stale`, as
+it does a `proved` one. Before a `behaves` is recorded, the test must reject small breakages
 of the function's own text (mutants(): an integer constant one up or down, a comparison flipped or loosened, the
 operands of a subtraction swapped; up to MUTANTS of them that compile to other code). A mutant that also
 passes means the inputs cannot tell such a change apart, and the verdict is `inconclusive` instead: this
@@ -227,7 +231,7 @@ tools/ghidra/pcode.py, one process at a time.
 Usage:
   python tools/equiv_test.py --version 2.1.0 FILE.cpp [...]   # the non-matching functions these files define
   python tools/equiv_test.py --version 2.1.0 --minor          # every file under src/ with NON_MATCHING(minor)
-  python tools/equiv_test.py --version 2.1.0 --minor --unjudged  # only those with no row in data/equivalence.csv
+  python tools/equiv_test.py --version 2.1.0 --minor --unjudged  # only those with no row, or a `stale` one
   python tools/equiv_test.py --version 2.1.0 --rejudge --write  # every row of data/equivalence.csv again, under today's rules
   python tools/equiv_test.py --version 2.1.0 --prune --write  # drop the rows of functions that match now (no judging)
   python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/index/
@@ -270,18 +274,26 @@ Since 2026-12-10 (RULES 14, the second review's R2-16) a function-local static o
 at the original's object must start with the original's value (static_verdict(), before either proof): the test
 itself reads the original's bytes there and never ours.
 
-Since 2026-12-14 (#1171) every row written (--write, --write-from, --restamp --write, --evidence-from --write) gets a
-run record in data/verdict_runs.csv beside it (tools/dread/verdict_runs.py: the row's hash, this tool's blob, the
-source's blob, the run), and the policy job refuses a row a pull request adds or changes without one
-(tools/verdict_runs.py check). A verdict carries its record's stamp from the process that judged it ("run" in --json
-and the .jsonl), so --write-from and --resume record the judging run; an entry with no stamp is written `unstamped`,
-which the policy job refuses. The record is written after the table, under the same lock, and changes nothing the
-table holds. --write-from takes the stamp as its file has it, so a --json file edited by hand gives a record the
-policy job accepts; that, like a record computed by hand, only the pull request's re-judge catches.
+The committed verdicts are judged again (tools/equiv_audit.py, which also says when a fresh verdict counts as a
+disagreement): a pull request's check judges every claim row it adds or changes, with no cap, when the repository
+variable SELF_HOSTED_EQUIV_PR is on (.github/workflows/check-local.yml). Since 2026-12-15 (owner's decision 6) no
+run judges the whole table again, nightly or by hand, and a row carries no run record (#1171's ledger,
+data/verdict_runs.csv, is gone): what keeps a counted row honest is that re-judge of the rows a pull request adds
+and tools/check.py --update, which makes a row whose code changed `stale` (above).
 
-The committed verdicts can be judged again (tools/equiv_audit.py, which also says when a fresh verdict counts as a
-disagreement): a pull request's rows it adds or changes, and a seventh of the table each night, each half switched
-on by its own repository variable (.github/workflows/check-local.yml).
+Accepted gaps (owner, 2026-12-15, decision 7: the proof and tier-3 machinery is frozen; no new prover, rule rise
+or promotion round unless a counted row is shown wrong). Known, recorded here, and not fixed:
+  - the result registers a proof and the emulator compare come from an estimate (abi_facts' ret_used, the
+    passed-on result of result_main), not from a bound on what every caller reads (#1170). Measured against a
+    bound: the return case exposes 26 `proved` rows and the call case 117, none of them shown wrong; no fix.
+  - a self-recursive call is compared on our function's parameters only (pcode_emu.SELF_ARGS), not on every
+    register the original passes it (#1170).
+  - a bound-only difference (pcode_emu.BOUND_ONLY): since #1242 the judgment compares the inputs after it, but the
+    mutation gate still counts such a mutant unjudged (gate_judging()), so a `behaves` it leaves short of
+    MIN_REJECTED is `inconclusive`, never a pass (#1170).
+  - #1170's independent P-code comparison of operand roles, and #1183's further coverage work, are parked.
+  - tools/unflippable.py --check and tools/check.py's lines on `behaves` rows and NON_MATCHING(functional) marks
+    are reports, not gates: tier 3, counted in no done figure.
 """
 
 from __future__ import annotations
@@ -384,7 +396,7 @@ RULES = 14  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            (unflippable_exemption(), coverage_verdict). It changes only coverage_verdict, and only for a function
 #            with a proved row: no other function's runs, inputs, comparisons or verdict change. No row of
 #            data/equivalence.csv had one when the table began, so every row stays current; a verdict judged later
-#            that rests on rows notes their key, and tools/unflippable.py --check fails it when they change. A
+#            that rests on rows notes their key, and tools/unflippable.py --check reports it when they change. A
 #            `fail` is never turned into a pass by it: it only drops a coverage requirement no input could meet.)
 #            (Not raised, 2026-12-14, the coordinator's decision on #1247: for a function with a proved row whose
 #            argument names `callee`, the made-up result of a call to a callee whose own code bounds it is drawn
@@ -449,6 +461,7 @@ def rules_current(row: dict, kept: dict[str, frozenset[int]] | None = None) -> b
 
 
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
+STALE = "stale"   # a claim whose code changed since it was judged (tools/check.py --update: demoted()); counts nowhere
 PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
 WORK = ROOT / "build" / "equiv"
@@ -2165,24 +2178,29 @@ def table_lock(path: Path = TABLE, wait: float | None = -1.0, **kw):
                            name=path.name + ".lock", export=False, **kw)
 
 
-def ledger_for(path: Path = TABLE) -> Path:
-    """The run records of a table (tools/dread/verdict_runs.py): data/verdict_runs.csv beside data/equivalence.csv."""
-    return path.with_name("verdict_runs.csv")
+def demoted(row: dict) -> dict:
+    """A claim row (`proved`, `tested` or `behaves`) whose function's code changed since it was judged, as
+    tools/check.py --update rewrites it (owner, 2026-12-15, the friction audit's package 13: a plain warning would
+    leave it counted, since tools/progress.py counts a row by its verdict and rules, not its digest): verdict STALE,
+    which nothing counts; digest and rules as they were; the evidence columns empty; the detail saying only what it
+    was, so a note that it rested on unflippable rows goes with the old detail."""
+    was = row["verdict"] + (f" ({row['proof']})" if row.get("proof") else "")
+    return {**row, "verdict": STALE, "proof": "", "crosscheck": "",
+            "detail": short(f"was {was}; its code changed since it was judged: judge it again")}
 
 
-SOURCE_BLOBS: dict[str, str] = {}   # source (relative) -> its git blob id when it was read for judging (run_stamp())
-
-
-OBJECTS: dict[str, str] = {}   # source (relative) -> the SHA-256 of the object it compiled to for judging
-RECORDS_COMPILE = True   # (this version's stamps carry `compile`: tools/dread/verdict_runs.py's COMPILE_LINE, #1256)
-
-
-def run_stamp(rel: str, digest: str = "") -> dict:
-    """The run record's stamp of a verdict reached now, in this process, on the source `rel` (verdict_runs.stamp()),
-    with the compile: the object `rel` compiled to and the function's `digest` in it (#1256)."""
-    from dread import verdict_runs
-    compiled = verdict_runs.compile_id(OBJECTS[rel], digest) if rel in OBJECTS and digest else ""
-    return verdict_runs.stamp(rel, SOURCE_BLOBS.get(rel, ""), compile=compiled)
+def demote(rows: dict[int, dict], path: Path = TABLE) -> list[int]:
+    """Make STALE (demoted()) each of `rows` (address -> the row as it was read when it was found stale) that the
+    table still holds unchanged, under table_lock(): a row judged again in the meantime is left as it now is. Returns
+    the addresses rewritten."""
+    with table_lock(path):
+        table = read_table(path)
+        done = [a for a in sorted(rows) if table.get(a) == rows[a]]
+        for a in done:
+            table[a] = demoted(table[a])
+        if done:
+            write_table(table, path)
+    return done
 
 
 def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
@@ -2242,7 +2260,8 @@ def prune(version: str, write: bool, path: Path = TABLE) -> int:
 
 def addresses_with(verdict: str, table: dict[int, dict] | None = None) -> frozenset[int]:
     """The addresses whose row has this verdict under today's rules (tools/progress.py and tools/tu_status.py
-    count from these; tools/check.py keeps the digests true to the tree)."""
+    count from these). The digest is not read here: tools/check.py --update makes a claim whose code changed STALE,
+    and the self-hosted check fails a branch whose committed table differs from what --update writes."""
     table = read_table() if table is None else table
     return frozenset(a for a, r in table.items() if r["verdict"] == verdict and rules_current(r))
 
@@ -2562,13 +2581,9 @@ def evidence_from(paths: list[Path], write: bool, path: Path = TABLE) -> int:
         for a in sorted(set(open_rows) - set(plan)):
             print(f"left: {a:#x} (no entry is exactly this row)")
         if write and plan:
-            from dread import verdict_runs
-            priors = {a: dict(table[a]) for a in plan}
             for a, (proof, crosscheck) in plan.items():
                 table[a]["proof"], table[a]["crosscheck"] = proof, crosscheck
             write_table(table, path)
-            verdict_runs.sync(table, verdict_runs.record_for_rows({a: table[a] for a in plan}, "evidence", priors),
-                              ledger_for(path))
     return 0
 
 
@@ -5561,16 +5576,11 @@ def restamp(version: str, write: bool, path: Path = TABLE) -> int:
         # (the code was compiled with the table unlocked: under the lock, read it again and stamp only the rows that
         # still carry the digest this run judged)
         with table_lock(path):
-            from dread import verdict_runs
             now = read_table(path)
-            priors = {}
             for a, d in new.items():
                 if a in now and now[a]["digest"] == table[a]["digest"]:
-                    priors[a] = dict(now[a])
                     now[a]["digest"] = d
             write_table(now, path)
-            verdict_runs.sync(now, verdict_runs.record_for_rows({a: now[a] for a in priors}, "restamp", priors),
-                              ledger_for(path))
     return 1 if refused else 0
 
 
@@ -5770,7 +5780,7 @@ def main() -> int:
                          "(status O in data/functions/) or defined by no source; with --write, take them out. "
                          "Run tools/check.py --update first so the statuses are current")
     ap.add_argument("--unjudged", action="store_true",
-                    help="with --minor: only the functions that have no row in data/equivalence.csv")
+                    help="with --minor: only the functions that have no row in data/equivalence.csv, or a `stale` one")
     ap.add_argument("--work", type=Path, help="objects, IR and mutants under this directory (default build/equiv/)")
     ap.add_argument("--write-from", type=Path, nargs="+", metavar="JSON",
                     help="judge nothing: record the verdicts of src/ functions these --json runs hold (parallel shards)")
@@ -5858,7 +5868,7 @@ def main() -> int:
         TARGETS = set(TARGETS)
     elif args.unjudged:
         TARGETS = None
-        UNJUDGED.update(read_table())
+        UNJUDGED.update(a for a, r in read_table().items() if r["verdict"] != STALE)   # (a stale row is judged)
     files = sources(args)
     if not files:
         ap.error("no files: name some, or --minor, or --drafts")
@@ -5884,8 +5894,6 @@ def main() -> int:
     import asmdiff
     import check
     import port_lift
-    from dread import verdict_runs
-    verdict_runs.begin()   # (the run and this tool's blob, read before anything is judged: its records' stamp)
     ctx = Context(args.version)
     meter = committed = None
     if CACHE is not None:   # (the original's side of each fingerprint, before anything is judged)
@@ -5915,8 +5923,6 @@ def main() -> int:
         if not mine:
             continue
         text = with_headers(src.read_text(encoding="utf-8", errors="replace"))
-        SOURCE_BLOBS[rel] = verdict_runs.git_blob(src.read_bytes(), rel)   # (the source judged: run_stamp())
-        OBJECTS[rel] = hashlib.sha256(obj.read_bytes()).hexdigest()   # (the compile judged: run_stamp(), #1256)
         ll = ir_text(src)
         for res in mine:
             kind = asmdiff.classify(ctx.orig.function(res.address), codes[res.symbol]).split(" ")[0]
@@ -5954,7 +5960,7 @@ def main() -> int:
             if by_symbol[res.symbol].statics:
                 got = static_verdict(ctx, obj, res.address, by_symbol[res.symbol])
                 if got is not None:
-                    out.append({**row, "verdict": got[0], "detail": got[1], "run": run_stamp(rel, row["digest"])})
+                    out.append({**row, "verdict": got[0], "detail": got[1]})
                     continue
             proof = None
             if kind == "registers":   # the walk first, then the symbolic proof (the module's docstring)
@@ -6065,7 +6071,7 @@ def main() -> int:
             used = UNFLIPPABLE_USED.pop(a, None)
             if used and v in (PROVED, TESTED, BEHAVES):
                 # (a pass whose coverage rests on rows of data/unflippable_branches.csv says so, at the start of its
-                # detail where short() keeps it, with the rows' key: tools/unflippable.py --check fails it when the
+                # detail where short() keeps it, with the rows' key: tools/unflippable.py --check reports it when the
                 # function's proved rows are no longer those; "unflippable" in --json)
                 row["unflippable"] = used
                 note = f"unflippable {used}"
@@ -6079,7 +6085,7 @@ def main() -> int:
             if meter is not None:
                 meter.at(None)
                 row.update(meter.of(a))
-            out.append({**row, "verdict": v, "detail": d, "run": run_stamp(row["file"], row["digest"])})
+            out.append({**row, "verdict": v, "detail": d})
             append_verdict(progress, out[-1])
             if worker is None:   # (its wall clock, as the supervisor prints a worker's: equiv_audit.py's --times)
                 print(f"  {a:#x}: judged in {time.time() - began:.0f} s", flush=True)
@@ -6154,23 +6160,6 @@ def record(out: list[dict], path: Path = TABLE, drop: dict[int, dict] | None = N
         return _record(out, path, drop)
 
 
-def stamp_mismatch(o: dict) -> str | None:
-    """Why an entry's run stamp does not belong to the entry (#1171, forged entries; beyond #1256), or None: a stamp
-    whose source is another file than the entry's, or whose compile names another digest than the entry's. Such an
-    entry was edited after its run (a --json file changed by hand, or a stamp copied from another verdict), so
-    nothing is written for it. A stamp with no compile (an older tool) is checked on its source alone; an entry with
-    no stamp is left to the record's `unstamped` mode."""
-    run = o.get("run")
-    if not isinstance(run, dict):
-        return None
-    if run.get("source") and run["source"] != o.get("file"):
-        return f"its run stamp names the source {run['source']}, not {o.get('file')}: the entry was edited after its run"
-    m = re.match(r"^o\d+:[0-9a-f]{32}@(\S+)$", str(run.get("compile") or ""))
-    if run.get("compile") and (not m or m.group(1) != o.get("digest")):
-        return "its run stamp's compile is not of the entry's digest: the entry was edited after its run"
-    return None
-
-
 def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     table = read_table(path)
     n = 0
@@ -6184,7 +6173,7 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     refused = 0
     for o in out:
         if o["file"].startswith("src/") and o["address"] and o["verdict"] in RECORDED and not o.get("limit"):
-            why = evidence_ok(o) or stamp_mismatch(o)
+            why = evidence_ok(o)
             if why is not None:   # (fails closed: nothing is written for it; see evidence_ok())
                 print(f"not recorded: {o['address']} ({o['verdict']}): {why}")
                 refused += 1
@@ -6195,34 +6184,22 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
         for a in gone:
             print(f"row taken out: {a:#x} (was {table[a]['verdict']} under rules {table[a]['rules']})")
             del table[a]
-    runs = {}   # address -> the stamp of the verdict written (verdict_runs.record(): none makes it `unstamped`)
     for o in out:
         if int(o["address"] or "0", 16) in kept:
             proved = o["verdict"] == PROVED
-            # (the stamp is taken as the file has it: --write-from cannot tell a stamp this tool wrote from one
-            # edited into the --json file by hand, so an edited file gives a `judge` record the policy job accepts.
-            # Like a hand-computed record, only the pull request's re-judge catches that: tools/dread/verdict_runs.py)
-            runs[int(o["address"], 16)] = o.get("run")
             table[int(o["address"], 16)] = {"address": o["address"], "digest": o["digest"], "verdict": o["verdict"],
                                              "rules": str(RULES), "detail": short(o["detail"]),
                                              "proof": o["proof"] if proved else "",
                                              "crosscheck": short(o["crosscheck"]) if proved else ""}
             n += 1
     write_table(table, path)
-    from dread import verdict_runs
-    records = {a: verdict_runs.record(table[a], "judge", run) for a, run in runs.items()}
-    verdict_runs.sync(table, records, ledger_for(path))
-    unstamped = sum(1 for r in records.values() if r["mode"] == "unstamped")
-    if unstamped:
-        print(f"{unstamped} rows written with no run stamp (judged by an older equiv_test.py, or taken from a file no "
-              "run of it wrote): their records say `unstamped`, which the policy job refuses; judge them again")
     print(f"{n} rows written to {path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path} "
           f"({len(table)} in all)" + (f"; {refused} not recorded (see above)" if refused else ""))
     return 1 if refused else 0
 
 
 TARGETS: set[int] | None = None   # --rejudge: the only addresses judged
-UNJUDGED: set[int] = set()        # --minor --unjudged: the addresses with a row already, not judged
+UNJUDGED: set[int] = set()        # --minor --unjudged: the addresses with a row other than `stale`, not judged
 SIGNATURES: dict[int, tuple] = {}  # address -> ir_signature() of our function (judge(): the result's shape)
 PARAMS: dict[int, frozenset] = {}  # address -> our function's argument registers, every attribute skipped (strict())
 RESULT_SIZES: dict[int, int] = {}  # address -> result_size() of our function: its x8 result object (rule H)

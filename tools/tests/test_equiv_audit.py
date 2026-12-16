@@ -1,8 +1,12 @@
 """tools/equiv_audit.py: which fresh verdict disagrees with a committed one, which is only "not reproduced", and
 which rows a pull request's run judges (no game files)."""
+import csv
+import io
 import json
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
@@ -108,9 +112,33 @@ class Changed(unittest.TestCase):
     def test_changed_is_not_capped(self):
         head = {a: row(a, "proved") for a in range(0x7100000000, 0x7100000000 + 100 * 16, 16)}
         self.assertEqual(len(equiv_audit.changed({}, head)[0]), 100)
-        sample = equiv_audit.over_cap_sample(sorted(head), 12)
-        self.assertEqual(len(sample), 12)
-        self.assertEqual(equiv_audit.over_cap_sample(sorted(head, reverse=True), 12), sample)
+
+    def test_the_timeouts_grow_with_the_rows_and_the_job_s_never_falls_under_390(self):
+        # (no cap since 2026-12-15: 12 minutes a row at its worst, 240 s in pass 1 and 480 in pass 2)
+        self.assertEqual(equiv_audit.timeouts(0), (30, 390))
+        self.assertEqual(equiv_audit.timeouts(16), (30 + 192, 180 + 30 + 192))   # (the old cap: 210 and 390)
+        self.assertEqual(equiv_audit.timeouts(100), (30 + 1200, 180 + 30 + 1200))
+        self.assertEqual(equiv_audit.timeouts(1, limit=250), (30 + 13, 390))        # (rounded up)
+
+    def test_changed_writes_the_timeouts_for_the_rows_it_lists(self):
+        base = {1: row(1, "proved", "a2:old")}
+        head = {1: row(1, "proved", "a3:new"), 2: row(2, "tested"), 3: row(3, "proved"), 4: row(4, "proved")}
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            with open(t / "b.csv", "w", newline="", encoding="utf-8") as f, \
+                    open(t / "h.csv", "w", newline="", encoding="utf-8") as g:
+                for fh, table in ((f, base), (g, head)):
+                    w = csv.DictWriter(fh, fieldnames=list(row(0, "proved")))
+                    w.writeheader()
+                    w.writerows(table.values())
+            for extra, n in (([], 4), (["--tools-changed", "--seed", "s:1"], 4 + equiv_audit.SAMPLE)):
+                argv = ["equiv_audit.py", "changed", "--base", str(t / "b.csv"), "--head", str(t / "h.csv"),
+                        "--timeouts-out", str(t / "out" / "timeouts.txt"), *extra]
+                with mock.patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()):
+                    self.assertEqual(equiv_audit.main(), 0)
+                step, job = equiv_audit.timeouts(n)
+                self.assertEqual((t / "out" / "timeouts.txt").read_text(encoding="utf-8"),
+                                 f"minutes={step}\njob_minutes={job}\n", extra)
 
     def test_a_missing_base_table_is_empty(self):
         self.assertEqual(equiv_audit.read_table(Path("does/not/exist.csv")), {})

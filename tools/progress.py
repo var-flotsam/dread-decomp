@@ -31,8 +31,8 @@ docs/HANDOFF.md, so the page's numbers are generated, never typed. Without a sli
 the whole-binary row and keeps the boot row it finds there.
 
 "Done" is the second figure of CLAUDE.md's completion: matching, or `m` with a `proved` verdict of
-tools/equiv_test.py in data/equivalence.csv (tools/check.py fails a verdict that is not about the code in
-the tree any more). It is printed beside "matching" and written under the handoff's table. Since 2026-12-01
+tools/equiv_test.py in data/equivalence.csv (tools/check.py --update rewrites a verdict that is not about the
+code in the tree any more as `stale`, which no figure counts). It is printed beside "matching" and written under the handoff's table. Since 2026-12-01
 (owner: only a proof grants "verified equivalent") an `m` that only passed the emulator test (`tested`) is not
 done: it is tier 3, a figure of its own printed beside done and in --quality, like functional.
 
@@ -138,14 +138,15 @@ CROSSCHECK_APART: dict[str, frozenset[int]] = {}  # equiv_test.crosscheck_apart(
 def verified_addresses() -> frozenset[int]:
     """The functions tools/equiv_test.py verified equivalent (tier 2): the `proved` rows of data/equivalence.csv
     under the test's current rules (owner, 2026-12-01: only a proof grants the tier). tools/check.py keeps the
-    table true to the tree (a stale row fails it)."""
+    table true to the tree (--update makes a row whose code changed `stale`, and the self-hosted check fails a
+    branch that does not commit that)."""
     import equiv_test
     return equiv_test.addresses_with(equiv_test.PROVED)
 
 
 def tested_addresses() -> frozenset[int]:
     """The functions only the emulator test passed (tier 3, `tested`): the `tested` rows under the test's current
-    rules. Not done; tools/check.py warns on a stale one."""
+    rules. Not done; tools/check.py --update makes one whose code changed `stale`, as for `proved`."""
     import equiv_test
     return equiv_test.addresses_with(equiv_test.TESTED)
 

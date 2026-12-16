@@ -29,9 +29,10 @@ Lanes. A pull request that changes a tool the check runs (tools/ci_records.py pr
 files DECOMP_PATHS or EQUIV_TOOLS match, and EQUIV_TOOLS' data files, by main's copy of the workflow) is in the
 `tools` lane; every other one is in `matching`. A train takes one lane (`--lane`), because a changed check tool
 makes every recorded verdict stale: a train that mixed the two would judge every verdict row of its matching
-members again in one run, and past 12 rows that run fails closed (tools/equiv_audit.py CAP). A matching train's
-rows were judged in their own pull requests' runs, which the runner's ledger remembers (tools/ci_records.py), so
-its run judges only what none of them did. `--lane all` mixes them when the operator knows the rows are few.
+members again in one run, 12 minutes a row at worst (there is no cap since 2026-12-15: the run takes as long as
+its rows do). A matching train's rows were judged in their own pull requests' runs, which the runner's ledger
+remembers (tools/ci_records.py), so its run judges only what none of them did. `--lane all` mixes them when the
+operator knows the rows are few.
 
 Building (`build`). In a scratch worktree, never the session's own: fetch main and each member's head (the head
 GitHub reported: a branch pushed since is refused), then merge them in order of number, a head that another
@@ -44,12 +45,10 @@ Nothing else is pushed, and nothing is ever forced. `build` refuses while merge.
 git common directory) exists or another train's pull request is open.
 
 While a train is open, merge nothing else into main: a merge would put the train behind, and merge.sh would
-then update it and wait for a second run. A member that changes more verdict rows than the cap (12) has no ledger
-records for most of them: its own check failed closed at pr-rows, or with the over-cap label judged only a sample. The
-train's check counts the cap over the rows no record covers, so it fails closed the same way; such a member boards
-once its rows were recorded, which may happen in steps across its pushes (the owner, 2026-12-14: the cap is about
-time only), or it lands on its own. If the train's check fails, close its pull request, leave out the member
-the failure names and build the next one (a new name; a train branch is never rewritten).
+then update it and wait for a second run. A member whose own check has not recorded its verdict rows (a check
+that failed or was cancelled before it judged them) has the train's check judge them, with the time that takes. If
+the train's check fails, close its pull request, leave out the member the failure names and build the next one (a
+new name; a train branch is never rewritten).
 
 The journal. tools/journal_sync.py reads main's first-parent merges; a train is one of them, so it asks
 members_of() for the member merges on the train's own line and writes one entry for each member, none for the
