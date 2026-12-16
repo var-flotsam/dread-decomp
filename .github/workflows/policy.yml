@@ -141,13 +141,8 @@ jobs:
       - name: Documented unknowns
         if: github.event_name != 'pull_request'
         run: python tools/documented_unknowns.py --check
-      # The virtual table addresses (data/vtable_addresses.csv) in the form tools/gen_vtable_addresses.py writes: one row
-      # per class and per address, each table agreed on by enough source files, sorted, nothing edited by hand. The
-      # regeneration needs the dump and runs in the self-hosted check on every pull request that changes the file
-      # (`--check`, which also checks the form; issue #1173).
-      - name: Vtable addresses in form (tools/gen_vtable_addresses.py --check-form)
-        if: github.event_name != 'pull_request'
-        run: python tools/gen_vtable_addresses.py --check-form
+      # (The form of data/vtable_addresses.csv is checked by tools/gen_vtable_addresses.py --check in the self-hosted
+      # check, with the dump; the step that checked the form alone here went with friction audit A40.)
       # (docs/commands.md is no longer tracked: `python tools/gen_commands.py` writes it locally. Friction audit A66,
       # B57, 2026-12-15.)
       # The reflected class headers against their generator: a warning on the nightly and manual runs, never a failure

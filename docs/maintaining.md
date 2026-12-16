@@ -346,7 +346,19 @@ input needs no second check), and since 2026-12-15 (#1268) a push skips the chec
 own check already passed on exactly the same inputs. Manual runs always run it, and a nightly run at 02:17 UTC (or a
 manual run with `nightly` ticked, which a Windows scheduled task can start, since GitHub starts the cron run hours
 late) runs `check.py --no-cache`, rebuilding and rediffing every source, so a fault in `check.py`'s caches
-(`build/check/2.1.0/*.inputs.json`, `*.diff.json`) shows up within a day; the nightly run also writes the daily
+(`build/check/2.1.0/*.inputs.json`; `*.diff.json` and the older `*.diff-1.json`, `*.diff-2.json`, each kept under
+every byte of the `tools/` code `check.py` imports and its packages' versions, what every diff reads and the names
+the object looked up; and `name_check_vtables.json`, the vtable references `name_check.py` collected for
+`gen_vtable_addresses.py --check`) shows up within a day; a run that stops with `CodeChanged` ("run it again") kept
+no diff made after the code changed, and one that names a file of the repository its key cannot hold (what
+`tools/dread/loaded_code.py`'s docstring lists as refused: among them a module file that is not a `.py` file, a
+module of the repository imported before `loaded_code.install()` that holds more than its docstring, code compiled
+from a file of the repository and run other than through the import statements the key follows, and a script or
+`-m` module of the repository that a child process's program, a Python interpreter, runs) kept none either and
+stops again until that file is taken out or changed. What the key does not hold and nothing refuses is what the
+nightly run is for: a data file a diff reads that `diff_inputs` does not list, code made from a file's text or bytes,
+the rest of what that docstring lists as outside the rule, the packages' bytes (keyed by version), code that tampers
+with the process itself. The nightly run also writes the daily
 progress figures. The `check.py` step stops at two hours. `tools/tests/test_decomp_paths.py` derives what `check.py`
 depends on (every `tools/` module it imports, transitively, and the `data/` files they name) and
 fails when one is missing from `DECOMP_PATHS`; a file `check.py` reads some other way still has to be

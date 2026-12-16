@@ -475,7 +475,8 @@ jobs:
           exit $rc
       # One name, one address (tools/name_check.py --strict, review of 2026-12-01, V1): the references check.py
       # cannot resolve are compared with each other, so a name that points to two places in the original fails.
-      # Reads the objects the step above built; prints counts and names only.
+      # Reads the objects the step above built, and leaves the references to virtual tables it collected in the same
+      # pass for the vtable addresses step below (friction audit B45); prints counts and names only.
       - name: Unresolved names (tools/name_check.py --strict)
         shell: powershell
         run: |
@@ -543,7 +544,10 @@ jobs:
           exit $LASTEXITCODE
       # The classes of the virtual tables (tools/gen_vtable_classes.py --check): data/vtable_classes.csv is what the
       # dump and data/ (the function list's names, the reflection's parents) give today. Seconds; prints counts only.
+      # On the nightly and manual runs only (friction audit A40: the file feeds a drafting helper and the generator,
+      # not check.py's resolution; it never failed a pull request but the one that added it).
       - name: Vtable classes (tools/gen_vtable_classes.py --check)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: powershell
         run: |
           (Get-Process -Id $PID).PriorityClass = 'Normal'
@@ -551,9 +555,11 @@ jobs:
           & $py tools/gen_vtable_classes.py --version 2.1.0 --check
           exit $LASTEXITCODE
       # The virtual table addresses check.py resolves `vtable for X` to (data/vtable_addresses.csv): derived again from
-      # the matching functions' references and the dump, a class added, removed or moved, or a table checked
-      # differently, fails; counts that moved alone are listed (tools/gen_vtable_addresses.py --check; issue #1173). After
-      # the build check, whose objects it reads. Prints classes, addresses and counts only.
+      # the matching functions' references and the dump, a class added, removed or moved, a table checked differently,
+      # or a file not in the form the tool writes, fails; counts that moved alone are listed and pass (friction audit
+      # A40; tools/gen_vtable_addresses.py --check; issue #1173). After the build check, whose objects it reads, and
+      # the unresolved names step, whose collection of the references it reads instead of reading every object again
+      # when the objects and names are the same (friction audit B45). Prints classes, addresses and counts only.
       - name: Vtable addresses (tools/gen_vtable_addresses.py --check)
         shell: powershell
         run: |

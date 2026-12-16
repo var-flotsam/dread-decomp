@@ -2,13 +2,16 @@
 of them: a class is recorded only when all its references agree, from enough files, on a table no other class
 claims; once recorded, a reference that names the wrong class's table is a mismatch. No game data or compiler."""
 
+import contextlib
+import io
 import struct
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from tools.tests import _path  # noqa: F401
+from tools.tests import _code, _path  # noqa: F401
+from dread import loaded_code
 from dread import vtable_addresses as va
 import name_check
 
@@ -170,10 +173,13 @@ ROW = {"class": "A", "address": "0x7101a1b540", "functions": 4, "files": 3, "ref
        "checked": "shape"}
 
 
+B_ROW = dict(ROW, **{"class": "B", "address": "0x7101a1b2e0", "checked": "shape+class_methods vtable+slot 2"})
+
+
 class Form(unittest.TestCase):
-    """--check-form (the policy job, no dump): the file is what the tool writes, in its form."""
+    """The form part of --check (form_problems): the file is what the tool writes, in its form."""
     def good(self):
-        return va.text([ROW, dict(ROW, **{"class": "B", "address": "0x7101a1b2e0", "checked": "shape+class_methods vtable+slot 2"})])
+        return va.text([ROW, B_ROW])
 
     def test_the_tools_own_output_passes(self):
         self.assertEqual(va.form_problems(self.good()), [])
@@ -193,20 +199,23 @@ class Form(unittest.TestCase):
         self.assertTrue(va.form_problems("class,address\nA,0x7101a1b540\n"))
         self.assertTrue(va.form_problems(""))
 
-    def test_main_check_form(self):
-        import gen_vtable_addresses as gen
-        with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / "vtable_addresses.csv"
-            path.write_text(self.good(), encoding="utf-8")
-            with mock.patch.object(va, "PATH", path), mock.patch.object(gen, "DATA", Path(d)):
-                self.assertEqual(gen.main(["--check-form"]), 0)
-                path.write_text(self.good().replace("shape+", "Shape+"), encoding="utf-8")
-                self.assertEqual(gen.main(["--check-form"]), 1)
+    def test_check_fails_on_the_form_with_the_same_rows(self):
+        lines = self.good().splitlines(keepends=True)
+        problems, moved = va.check_problems(lines[0] + lines[2] + lines[1], [ROW, B_ROW])
+        self.assertEqual(moved, [])
+        self.assertEqual(len(problems), 1)
+        self.assertTrue(problems[0].startswith("FORM"), problems)
+        self.assertIn("regenerate it", problems[0])
+        # A count edited by hand so that the counts no longer fit together, or fewer files than MIN_FILES.
+        for change in ({"references": 2}, {"files": 2}):
+            problems, _ = va.check_problems(va.text([dict(ROW, **change)]), [ROW])
+            self.assertTrue(any(p.startswith("FORM") for p in problems), change)
 
 
 class Stale(unittest.TestCase):
-    """--check (the self-hosted check job, the gate): a regeneration that differs in any column fails; stale() names
-    a difference in the counts alone apart (the review of #1240: a count-only hand edit must fail)."""
+    """--check (the self-hosted check job, the gate): a regeneration that differs in a KEY column (class, address,
+    slots, checked) fails; one that differs in the counts alone is listed and passes (friction audit A40: check.py
+    reads the class and the address only)."""
     def committed(self):
         return list(__import__("csv").DictReader(va.text([ROW]).splitlines()))
 
@@ -220,14 +229,19 @@ class Stale(unittest.TestCase):
         for column in ("functions", "files", "references"):
             self.assertNotEqual(va.stale(self.committed(), [dict(ROW, **{column: 99})]), ([], []), column)
 
-    def test_check_fails_on_any_difference(self):
+    def test_check_fails_on_the_key_and_the_form_only(self):
         text = va.text([ROW])
-        self.assertEqual(va.check_problems(text, [ROW]), [])
-        for change in ({"functions": 5}, {"files": 4}, {"references": 9}, {"address": "0x7101a1b600"}):
-            self.assertTrue(va.check_problems(text, [dict(ROW, **change)]), change)
-        self.assertTrue(va.check_problems(text.replace("\n", "\r\n"), [ROW]))   # the text itself
-        self.assertTrue(va.check_problems("", [ROW]))                              # no file
-        self.assertTrue(va.check_problems(text, []))
+        self.assertEqual(va.check_problems(text, [ROW]), ([], []))
+        for change in ({"functions": 5}, {"files": 4}, {"references": 9}, {"functions": 5, "files": 4}):
+            problems, moved = va.check_problems(text, [dict(ROW, **change)])
+            self.assertEqual(problems, [], change)          # counts that moved alone pass,
+            self.assertEqual(len(moved), 1, change)         # and are listed
+        for change in ({"address": "0x7101a1b600"}, {"slots": 9}, {"checked": "shape+slot 1"},
+                       {"class": "C"}):
+            self.assertTrue(va.check_problems(text, [dict(ROW, **change)])[0], change)
+        self.assertTrue(va.check_problems(text.replace("\n", "\r\n"), [ROW])[0])   # the text itself
+        self.assertTrue(va.check_problems("", [ROW])[0])                              # no file
+        self.assertTrue(va.check_problems(text, [])[0])                               # a class no longer derived
 
     def test_added_removed_or_changed_fails(self):
         b = dict(ROW, **{"class": "B", "address": "0x7101a1b2e0"})
@@ -239,20 +253,210 @@ class Stale(unittest.TestCase):
             self.assertIn("CHANGED", fail[0])
 
 
+@unittest.skipIf(asmdiff is None, "pyelftools not installed")
+class SharedCollection(unittest.TestCase):
+    """name_check collects the vtable references in its own pass and leaves them for gen_vtable_addresses, which takes
+    them only when they were collected from the same objects and inputs (friction audit B45)."""
+    FN = 0x7100001000
+
+    def fake_tree(self, d: Path, loads: int):
+        """One source, one matching function storing CType's table where the original loads the table at `loads`."""
+        imm = ((loads >> 12) - (self.FN >> 12)) & 0x1FFFFF
+        adrp = 0x90000000 | ((imm & 3) << 29) | ((imm >> 2) << 5)
+        add = 0x91000000 | (((loads + 16) & 0xFFF) << 10)
+
+        class Original:
+            code = struct.pack("<III", adrp, add, 0xD65F03C0)
+            sizes: dict = {}
+
+            def __init__(self, version):
+                pass
+
+            def function(self, address):
+                return self.code
+
+            def plt_import(self, address):
+                return None
+
+            def region(self, address):
+                return None
+        relocs = {0: asmdiff.ObjReloc(275, "_ZTV5CType", 16), 4: asmdiff.ObjReloc(277, "_ZTV5CType", 16)}
+        res = asmdiff.FunctionResult("fn_7100001000", self.FN, 12, 12, relocs=relocs)
+        obj = d / "x.o"
+        obj.write_bytes(b"object")
+        src = name_check.ROOT / "src" / "fake" / "x.cpp"
+        return [mock.patch.object(asmdiff, "Original", Original),
+                mock.patch.object(asmdiff, "read_object", lambda path, statics=None, data=None: {}),
+                mock.patch.object(asmdiff, "demangle",
+                                  lambda syms, strip=True: {s: "vtable for CType" for s in syms if s == "_ZTV5CType"}),
+                mock.patch.object(check, "sources", lambda: [src]),
+                mock.patch.object(check, "object_path", lambda version, s: obj),
+                mock.patch.object(check, "object_symbols", lambda functions: {"_ZTV5CType"}),
+                mock.patch.object(check, "load_csv", lambda: ({}, None)),
+                mock.patch.object(check, "diff_with_targets", lambda *a: ([res], 0, 0, lambda symbol: None))]
+
+    def run_patched(self, patches, fn):
+        for p in patches:
+            p.start()
+        try:
+            return fn()
+        finally:
+            for p in reversed(patches):
+                p.stop()
+
+    def test_the_shared_pass_collects_what_the_vtable_pass_does(self):
+        with tempfile.TemporaryDirectory() as d:
+            patches = self.fake_tree(Path(d), A)
+
+            def both():
+                alone, names, _ = name_check.collect("2.1.0", only=name_check.is_vtable)
+                shared: dict = {}
+                everything, _n, _c = name_check.collect("2.1.0", slots={}, regions={}, vtables=shared)
+                return alone, names, shared, everything
+            alone, names, shared, everything = self.run_patched(patches, both)
+        self.assertEqual(dict(alone), shared)
+        self.assertEqual(va.refs_from(shared, names), {"CType": [(A, "src/fake/x.cpp", self.FN)]})
+        self.assertEqual(dict(everything), shared)   # (unresolved by check.py as well: no table recorded here)
+
+    def test_written_collection_is_read_only_under_the_same_key(self):
+        refs = {"CType": [(A, "src/f0.cpp", 0x7100000000)]}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "name_check_vtables.json"
+            with mock.patch.object(name_check, "vtables_path", lambda version: path), \
+                    mock.patch.object(name_check, "collection_key", lambda version, diffing, rows: "key 1"):
+                self.assertIsNone(name_check.read_vtables("2.1.0", None, {}))          # none written
+                name_check.write_vtables("2.1.0", "key 1", refs)
+                self.assertEqual(name_check.read_vtables("2.1.0", None, {}), refs)
+            with mock.patch.object(name_check, "vtables_path", lambda version: path), \
+                    mock.patch.object(name_check, "collection_key", lambda version, diffing, rows: "key 2"):
+                self.assertIsNone(name_check.read_vtables("2.1.0", None, {}))          # other objects or inputs
+                path.write_text("{", encoding="utf-8")
+                self.assertIsNone(name_check.read_vtables("2.1.0", None, {}))
+
+    def test_the_key_follows_every_input(self):
+        with tempfile.TemporaryDirectory() as d:
+            obj = Path(d) / "x.o"
+            obj.write_bytes(b"object")
+            src = name_check.ROOT / "src" / "fake" / "x.cpp"
+            state = {"sources": [src], "inputs": "inputs", "names": "names"}
+
+            def key():
+                with mock.patch.object(check, "sources", lambda: state["sources"]), \
+                        mock.patch.object(check, "object_path", lambda version, s: obj), \
+                        mock.patch.object(check, "names_digest", lambda rows: state["names"]):
+                    return name_check.collection_key("2.1.0", mock.Mock(inputs=state["inputs"]), {})
+            before = key()
+            self.assertEqual(key(), before)
+            changes = []
+            obj.write_bytes(b"other object")
+            changes.append(key())
+            state["sources"] = [src, src.with_name("y.cpp")]
+            changes.append(key())
+            state["inputs"] = "other inputs"
+            changes.append(key())
+            state["names"] = "a renamed function"
+            changes.append(key())
+            obj.unlink()
+            changes.append(key())
+        self.assertEqual(len({before, *changes}), 1 + len(changes))
+
+    def key(self, edit: tuple[str, str] | None = None, of: str = "check.py") -> str:
+        """collection_key with the diff's inputs fixed and the code of tools/`of`, as this process imported it (where
+        the key reads it: dread/loaded_code), edited."""
+        edited = (name_check.ROOT / "tools" / of).resolve()
+        with mock.patch.object(check, "sources", lambda: []), \
+                mock.patch.object(check, "names_digest", lambda rows: "names"), \
+                mock.patch.object(loaded_code, "_keys", {}), \
+                _code.edited({edited: edit} if edit is not None else {}):
+            return name_check.collection_key("2.1.0", mock.Mock(inputs="inputs"), {})
+
+    def test_the_key_follows_every_line_of_check_py(self):
+        # (review of #1278: the key had covered check.py through diff_inputs only, which left out what collect runs
+        # besides the diff: load_csv, csv_by_name, sources, object_path; the third review: nothing of it is left out,
+        # its report included)
+        base = self.key()
+        self.assertEqual(base, self.key())
+        for old, new in (('for name in [r["name"], *asmdiff.name_aliases(r["name"])]:', 'for name in [r["name"]]:'),
+                         ('rows = {r["address"]: r for frows in files.values() for r in frows}',
+                          'rows = {r["address"]: r for frows in list(files.values())[:1] for r in frows}'),
+                         ('return sorted((ROOT / "src").rglob("*.cpp"))', 'return sorted((ROOT / "src").rglob("*.c*"))'),
+                         ('src.relative_to(ROOT / "src").with_suffix(".o")', 'src.relative_to(ROOT).with_suffix(".o")'),
+                         ("ROOT = Path(__file__).resolve().parent.parent\n",
+                          'ROOT = Path(__file__).resolve().parent.parent\nasmdiff.MASKS.update({"x": 1})\n'),
+                         ('print("statuses written to data/functions/")', 'print("statuses written")')):
+            self.assertNotEqual(base, self.key((old, new)), new)
+
+    def test_the_key_follows_every_line_of_name_check_and_what_it_imports(self):
+        base = self.key()
+        for of, old, new in (
+                ("name_check.py", "target = through_thunks(target, original.sizes.get, word_at)",       # collect's
+                 "target = through_thunks(target + 4, original.sizes.get, word_at)"),
+                ("name_check.py", "SENTINEL = ", "SENTINEL = 1 + "),
+                ("name_check.py", "    doubled = slot_conflicts(slots)", "    doubled = slot_conflicts(dict(slots))"),
+                ("name_check.py", "return [(a, syms) for a, syms in found if any(",                # the report
+                 "return [(a, syms) for a, syms in found if all("),
+                ("equiv_audit.py", "def file_sha256(path: Path) -> str:\n",          # a module a function imports
+                 "def file_sha256(path: Path) -> str:\n    import sys as system\n    system.modules.get('x')\n")):
+            self.assertNotEqual(base, self.key((old, new), of), (of, new))
+
+    def test_gen_takes_the_collection_or_collects(self):
+        import gen_vtable_addresses as gen
+        refs = {"A": [(A, f"src/f{i}.cpp", 0x7100000000 + i) for i in range(3)]}
+        row = {"class": "A", "address": "0x7101a1b540", "functions": 3, "files": 3, "references": 3, "slots": 4,
+               "checked": "shape"}
+
+        class Original:
+            sizes: dict = {}
+
+            def __init__(self, version):
+                pass
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "vtable_addresses.csv"
+            (Path(d) / "class_methods.csv").write_text("class,kind,declaration,address\n", encoding="utf-8")
+            collected = mock.Mock(return_value=({("", "_ZTV1A"): refs["A"]}, {"_ZTV1A": "vtable for A"}, None))
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    mock.patch.object(va, "PATH", path), mock.patch.object(gen, "DATA", Path(d)), \
+                    mock.patch.object(check, "load_diffing",
+                                      lambda version, rows, no_reloc: mock.Mock(original=Original(version))), \
+                    mock.patch.object(check, "load_csv", lambda: ({}, None)), \
+                    mock.patch.object(va, "table_test", lambda *a: good_table), \
+                    mock.patch.object(name_check, "collect", collected):
+                with mock.patch.object(name_check, "read_vtables", lambda version, diffing, rows: refs):
+                    path.write_text(va.text([row]), encoding="utf-8")
+                    self.assertEqual(gen.main(["--version", "2.1.0", "--check"]), 0)
+                    path.write_text(va.text([dict(row, references=4)]), encoding="utf-8")
+                    self.assertEqual(gen.main(["--version", "2.1.0", "--check"]), 0)   # a count alone
+                    path.write_text(va.text([dict(row, address="0x7101a1b2e0")]), encoding="utf-8")
+                    self.assertEqual(gen.main(["--version", "2.1.0", "--check"]), 1)
+                    collected.assert_not_called()
+                with mock.patch.object(name_check, "read_vtables", lambda version, diffing, rows: None):
+                    path.write_text(va.text([row]), encoding="utf-8")
+                    self.assertEqual(gen.main(["--version", "2.1.0", "--check"]), 0)
+                    self.assertIs(collected.call_args.kwargs["only"], name_check.is_vtable)
+
+
 class Wiring(unittest.TestCase):
-    """The form check runs in the policy job; the regeneration in the self-hosted check job, after the build check whose
-    objects it reads, and a change to the tool runs that job (DECOMP_PATHS)."""
-    def test_both_checks_run_in_ci(self):
+    """The regeneration runs in the self-hosted check job on every run, after the build check whose objects it reads
+    and after name_check, whose collection it reads, and a change to the tool runs that job (DECOMP_PATHS); the form
+    is part of it (no separate step in the policy job); the classes' check runs on the nightly and manual runs."""
+    def test_the_checks_run_in_ci(self):
         import re
         from tools.tests import test_decomp_paths as dp
+        from tools.tests import test_workflow_triggers as wt
         wf = Path(__file__).resolve().parents[2] / ".github" / "workflows"
         policy = (wf / "policy.yml").read_text(encoding="utf-8")
-        self.assertIn("run: python tools/gen_vtable_addresses.py --check-form", policy)
+        self.assertNotIn("--check-form", policy)
         local = (wf / "check-local.yml").read_text(encoding="utf-8")
         build = local.index("tools/check.py --version 2.1.0 --update")
+        names = local.index("tools/name_check.py --version 2.1.0 --strict")
         regen = local.index("tools/gen_vtable_addresses.py --version 2.1.0 --check")
-        self.assertLess(build, regen)
+        self.assertLess(build, names)
+        self.assertLess(names, regen)
         self.assertTrue(re.search(dp.decomp_paths(local), "tools/gen_vtable_addresses.py"))
+        conds = wt.step_conditions(local)
+        self.assertEqual(conds["Vtable classes (tools/gen_vtable_classes.py --check)"],
+                         "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'")
+        self.assertEqual(conds["Vtable addresses (tools/gen_vtable_addresses.py --check)"], "")
 
 
 if __name__ == "__main__":

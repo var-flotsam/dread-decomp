@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build every source in src/ with the project toolchain and check it against the original.
+r"""Build every source in src/ with the project toolchain and check it against the original.
 
 Function status codes follow zeldaret/botw (nx-decomp-tools); see docs/references.md:
   O  matching                 (byte-identical, relocated fields masked)
@@ -122,11 +122,56 @@ the key nor the object names the worktree; a path outside the repository (the co
 absolute and exact.
 DREAD_CHECK_CACHE=<folder> puts the caches (and the lock) in <folder>/<version>/ instead of build/check/
 (tests and one-off measurements only: such a run shares nothing with the others). An object's diff is reused
-only when the object's bytes and every
-input of the diff (this file, asmdiff.py, the original module and its function sizes, the names
-in data/functions/, --no-reloc) are the same as when it was computed (`<obj>.diff.json`).
-Statuses are always derived afresh from the diff and the source's annotations. `--no-cache`
-rebuilds and rediffs everything (the nightly run does), refreshing both caches. A run in which every source compiled
+only when the object's bytes as read for its diff, every input all objects' diffs read whole (diff_inputs, each as
+loaded: the code, code_key, which is every byte of this file and of every tools/ module it imports, in its functions
+too, with Python's version and the versions of the packages they import (their versions, not their bytes); the original module,
+its function sizes and the GOT's bounds; the toolchain that reads and demangles objects; the tables of data/ the
+resolution reads; the special members' declarations; --no-reloc) and every name the object's own diff looked up in
+data/functions/, with what it found there (NameLookups: a lookup that found nothing included), are the same as when it
+was computed. So a rename re-diffs only the objects that looked up the old or the new name, and any edit of tools/ code
+this file imports (its verdicts and report too) re-diffs every object once. The code in the key is the code this
+process imported and runs (tools/dread/loaded_code.py: each module compiled from the bytes recorded, never from
+__pycache__), not the files when the key is taken after the lock's wait, and a run that imports a tools/ module later
+with other bytes than its key read keeps none of its diffs (exit 1, "run it again"). A run and its workers refuse
+code of the repository the key cannot hold (loaded_code's rule; its docstring says exactly what is refused): at
+loaded_code.install(), another module of the repository imported by then that holds more than its docstring, a
+module in a repository folder on sys.path named like one imported from elsewhere and not built in, and any statement
+of the program before the call but its docstring, its imports (no `as`) of the standard library and of loaded_code
+and its sys.path line; a module file that is not Python source, such as a stray tools/<name>.pyc that would shadow a
+package; code compiled from a file of the repository and run other than by loaded_code's loader (runpy,
+spec_from_file_location, exec of a code object); the opening, other than by loaded_code, of a file of the repository
+named as sourceless, native or zipped code or a .pth file (.pyc .pyo .pyd .so .dll .zip .egg .whl .pth, as written
+or as Windows reads the name: x.zip., x.zip::$DATA); an extension module loaded from the repository, or a ctypes
+library named by a path that resolves into it; a child process whose program, or the program after a shell's /c or
+-c, is a Python interpreter whose script (whatever file, folder or zip it names) or -m module is the repository's, or
+is a file of the repository with a script's suffix; a module the key's import graph does not reach. The run stops,
+naming the file and why, and keeps none of its diffs (exit 1; running again does not help until the file changes).
+The key does not hold, and nothing refuses: a data file a diff reads that diff_inputs does not list (each is added
+there by hand); code made from a file's text or bytes and run under another name (exec(Path(...).read_text())); a
+zipimporter or a sourceless loader over a file named with another suffix; a ctypes library not named by a path into
+the repository (found by its bare name, through os.add_dll_directory on a folder of the repository or such a folder
+on PATH, or a handle from LoadLibraryW passed to ctypes.CDLL); a file of the repository named with a \\?\ or
+\\?\GLOBALROOT prefix or through an admin share, which the refusals by a file's place do not take for the
+repository's; a module of the repository that an import before install() tries and that raises ImportError after
+doing its work (a stray tools/fcntl.py, which `import subprocess` tries on Windows), or a sitecustomize.py that does
+so in a pool's worker; a child that runs code of the repository its command does not name as above (code given with
+-c; an interpreter started through another program or a launcher prefix such as env, nice, timeout or start; a
+compound shell command such as cd tools && python x.py, or one behind a VAR=1 prefix; a shell option form the reader
+does not follow, such as bash -c --, bash -c -x, cmd /c joined to its program, or PowerShell with a prefix of
+-Command or none; a Windows command line with a quote inside an option's value; a -m module found through PYTHONPATH
+given as a mapping other than a dict or under another case; a .pyzw file); the packages' bytes (their versions are
+keyed) and a package imported only by a name built at run time; and code that tampers with the process's own state;
+tools/dread/loaded_code.py lists these. The nightly `--no-cache` run, which rebuilds and rediffs everything, is the
+backstop for all of them. The last DIFF_SLOTS diffs of an object are
+kept (`<obj>.diff.json`, the newest, which tools/progress.py and others read; `<obj>.diff-1.json`, `<obj>.diff-2.json`,
+the ones before it), so going back to a branch or an input reuses its diff, by renaming files. Objects still to diff
+are diffed in a pool of --jobs processes (diff_all, DiffSetup), each of which loads the function list, the original
+and the tables itself and refuses to work unless they give this run's key. Everything a verdict reads besides the
+object's own diff
+(statuses, annotations, the relocation ceiling, data/equivalence.csv, data/inline_statics.csv, the other
+objects' diffs for the tree-wide checks) is read again by every run: statuses are always derived afresh from the
+diff and the source's annotations. `--no-cache` rebuilds and rediffs everything (the nightly run does), refreshing
+both caches and dropping the older diffs. A run in which every source compiled
 then deletes the cached results of sources that exist in no worktree sharing the cache and not in origin/main
 (tools/dread/check_orphans.py), and prints `orphans: <n> cached results pruned`.
 
@@ -203,9 +248,14 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# First: the bytes of each tools/ module as this process imports it, which the diff key holds (code_key), loaded from
+# those bytes, not the files as they are when the key is taken, after the lock's wait (review of #1278); run as the
+# program or a worker of its pool, no other code of the repository runs (dread/loaded_code's rule).
+from dread import loaded_code  # noqa: E402
+loaded_code.install(strict=__name__ in ("__main__", "__mp_main__"))
 import asmdiff  # noqa: E402
-from dread import (asm_labels, capstone_pin, check_orphans, exit_registrations, functions, import_graph,  # noqa: E402
-                   inline_statics, reloc_ceiling, runlock, runtime_symbols, special_copies, vtable_addresses)
+from dread import (asm_labels, check_orphans, exit_registrations, functions, global_names, inline_statics,  # noqa: E402
+                   reloc_ceiling, runlock, runtime_symbols, special_copies, vtable_addresses)
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -221,11 +271,19 @@ DEFINITION = re.compile(r"^[A-Za-z_][\w:<>,\*& ]*?\b([A-Za-z_][\w:]*)\s*\(")
 # since 2026-10-24: the generators verify relocation targets themselves and the Phase 3 samples
 # were corrected. Name a directory here only as a temporary measure while a generator is fixed.
 REPORT_ONLY: tuple[str, ...] = ()
-# Bump when the layout of <obj>.inputs.json or <obj>.diff.json changes (3: root-relative paths, the compiler's digest,
-# the header lookups).
-CACHE_VERSION = 3   # (a change to this file invalidates every <obj>.diff.json already: diff_inputs)
+# Bump when the layout of <obj>.inputs.json changes (3: root-relative paths, the compiler's digest, the header lookups).
+CACHE_VERSION = 3
+# Part of every diff's key (diff_inputs) and of each cached diff (read_slot): bump it to drop every cached diff at
+# once, as a change to the code that makes or judges one does already (code_key). 1: the names an object looked up, the
+# older diffs. 2: the labels of the object's own generated source, which it read (asm_labels.Labels.take_outside).
+DIFF_CACHE_VERSION = 2
+DIFF_SLOTS = 3    # diffs kept per object: the newest in <obj>.diff.json, the ones before it in <obj>.diff-<k>.json
 CACHE_ENV = "DREAD_CHECK_CACHE"   # the folder that holds the per-version caches instead of build/check (cache_dir)
-DIFF_CHUNK = 256  # objects diffed per llvm-cxxfilt call
+DIFF_CHUNK = 256  # objects diffed per llvm-cxxfilt call (at most; diff_all makes them smaller to share a pool's work)
+POOL_MIN = 256    # fewer objects to diff than this are diffed in this process: a pool's workers each load the function
+#                   list, the original and the tables first (DiffSetup), several seconds
+WINDOWS_POOL_MAX = 61   # the most processes ProcessPoolExecutor takes on Windows (pool_size)
+HANDOFF = "diff-handoff.*.pickle"   # in cache_dir(version): a run's labels for its pool's workers (DiffSetup.handoff)
 # The Phase 3 identification samples (under src/) overlap other sources by design: not counted as definitions,
 # duplicates or tag conflicts (run(), tag_findings; tools/trymatch.py leaves them out the same way).
 SAMPLE_DIRS = ("compiler_id", "flag_id", "atk_id")
@@ -1669,85 +1727,404 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
     return out
 
 
-# The modules whose code decides an object's diff entries (diff_entries and what it calls): asmdiff (the comparison
-# and the original's image), asm_labels (the special members' addresses), runtime_symbols and vtable_addresses (the
-# resolver's other tables, target_resolver), special_copies (recorded inline special members' copies,
-# verified_copies), inline_statics (the statics of the object's own functions, owned_statics), reloc_ceiling
-# (which unresolved calls are template-instance calls, reloc_ceiling.is_template_call), exit_registrations (the exit
-# registrations and what they pass, exit_registrations_of), capstone_pin (the capstone version it decodes with).
-# diff_inputs digests each with every tools/ module it loads (diff_code): a cached diff made by other code is not
-# reused (issue #1173: the key had left out tools/recon/image.py, tools/dread/global_names.py and
-# tools/dread/functions.py, which asmdiff loads).
-DIFF_MODULES = (asmdiff, asm_labels, capstone_pin, exit_registrations, inline_statics, reloc_ceiling, runtime_symbols,
-                special_copies, vtable_addresses)
+class NameLookups:
+    """The function list's names (csv_by_name: name -> its addresses) as one object's diff reads them. Every name looked
+    up is recorded with what it found (`seen`: the addresses, or None when no row carries the name), and the cached
+    diff is reused only while every one of those lookups finds the same (lookups_hold): a rename re-diffs the objects
+    that looked up the old name or the new one, and no other. Reading the table any other way (iterating it, its
+    length, whether it is empty) would make the diff depend on every row, and is refused."""
+
+    def __init__(self, table: dict[str, list[int]]):
+        self._table = table
+        self.seen: dict[str, list[int] | None] = {}
+
+    def get(self, name: str, default=None):
+        hits = self._table.get(name)
+        self.seen[name] = None if hits is None else list(hits)
+        return default if hits is None else hits
+
+    def __getitem__(self, name: str) -> list[int]:
+        hits = self.get(name)
+        if hits is None:
+            raise KeyError(name)
+        return hits
+
+    def __contains__(self, name: str) -> bool:
+        return self.get(name) is not None
+
+    def _whole(self, *_args, **_kwargs):
+        raise TypeError("a diff looks names up one at a time (check.NameLookups): reading the whole function list "
+                        "would make every object's cached diff depend on every row")
+
+    __iter__ = __len__ = keys = values = items = _whole
 
 
-def diff_code() -> list[Path]:
-    """DIFF_MODULES' files and every tools/ module they load when imported (dread/import_graph.closure at load time:
-    the imports their functions make are of modules already loaded, or of check.py itself, asmdiff.main's), sorted
-    by path below tools/. check.py itself is digested apart, first."""
-    tools = Path(__file__).resolve().parent
-    mods = import_graph.closure(*(Path(m.__file__) for m in DIFF_MODULES), at_load=True, tools=tools)
-    return sorted(mods - {Path(__file__).resolve()}, key=lambda p: p.relative_to(tools).as_posix())
+def lookups_hold(seen: dict, table: dict[str, list[int]]) -> bool:
+    """Whether every name an object's diff looked up (NameLookups.seen, as cached) finds the same addresses in `table`
+    now, or still finds none."""
+    return all(table.get(name) == hits for name, hits in seen.items())
 
 
-def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
-    """Digest of everything an object's diff depends on besides the object itself."""
-    names = hashlib.sha256("\n".join(f"{a},{r['name']}" for a, r in sorted(rows.items())).encode()).hexdigest()
-    tools = Path(__file__).resolve().parent
-    parts = [CACHE_VERSION, digest(Path(__file__).resolve()),
-             # the code that compares (DIFF_MODULES and what they load), by path below tools/
-             [[p.relative_to(tools).as_posix(), digest(p)] for p in diff_code()],
-             digest(ROOT / "orig" / version / "exefs" / "main"),
-             digest(ROOT / "build" / "recon" / version / "main_eh_functions.json"),
-             names, asmdiff.cxxfilt(), no_reloc, labels().digest(),
-             # the resolver's tables (target_resolver): a change to one of them changes what is compared
-             digest(vtable_addresses.PATH), digest(ROOT / "data" / "global_names.csv"),
-             # recorded inline special members' copies, with their functions' statuses (verified_copies)
-             special_copies.digest_rows(status_of=lambda a: rows.get(f"{a:#x}", {}).get("status")),
-             # the bounds a GOT reference is held to (asmdiff.Original.got_bounds)
-             digest(asmdiff.GOT_BOUNDS)]
+def code_key() -> str:
+    """The key of the code a diff is made with (dread/loaded_code.key of this file): the bytes of this file and of
+    every tools/ module it imports, transitively, in their functions too, each as this process imported it (or, not
+    imported yet, as the file is now: a later import with other bytes stops the run, verify_code), with Python's version
+    and the versions of the packages outside tools/ they import (pyelftools, capstone, lz4). No byte of a tools/ module
+    is left out (third review of #1278: a key that left out the verdicts and the report was followed past by a class
+    body's statement, a string, an encoding declaration): an edit of the report re-diffs every object once. Code of the
+    repository the key cannot hold does not run in a run (dread/loaded_code's rule)."""
+    return loaded_code.key(Path(__file__))
+
+
+def toolchain() -> list:
+    """What reads and demangles an object besides the code of tools/ and its packages (code_key): the toolchain pins
+    (data/toolchains.json) and llvm-cxxfilt (its path and its bytes)."""
+    cxxfilt = asmdiff.cxxfilt()
+    return [digest(ROOT / "data" / "toolchains.json"), cxxfilt, digest(Path(cxxfilt))]
+
+
+def diff_inputs(version: str, original, no_reloc: bool) -> str:
+    """Digest of everything every object's diff reads whole, besides the object itself and the names it looks up in
+    data/functions/ (those are each object's own: NameLookups, kept with its diff): each as this process loaded it
+    (load_diffing loads them first: preload), not the files read again."""
+    parts = [DIFF_CACHE_VERSION, version, code_key(),
+             # the original, where its functions begin and end, and the bounds a GOT reference is held to
+             # (asmdiff.Original.digest)
+             original.digest(),
+             toolchain(), no_reloc, labels().digest(),
+             # the resolver's tables (target_resolver): a change to one of them changes what is compared (of the
+             # vtables, the classes and addresses it reads: a count that moves alone, gen_vtable_addresses --write,
+             # re-diffs nothing)
+             vtable_addresses.digest(), global_names.mapped().digest(),
+             # recorded inline special members' copies, with the statuses of their functions special_copies.eligible
+             # reads (verified_copies)
+             special_copies.digest_rows()]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+
+def names_digest(rows: dict[str, dict]) -> str:
+    """sha256 of every (address, name) of data/functions/: what all objects' diffs may look up (DiffSetup)."""
+    return hashlib.sha256("\n".join(f"{a},{r['name']}" for a, r in sorted(rows.items())).encode()).hexdigest()
+
+
+def preload(original) -> None:
+    """Load now what a diff reads lazily (the special members' declarations, the vtable and global name tables, the
+    recorded special copies with their statuses, the GOT's bounds), so that diff_inputs digests what the diffs read,
+    as loaded."""
+    labels()
+    vtable_addresses.address(vtable_addresses.PREFIX)
+    global_names.mapped()
+    special_copies.rows()
+    special_copies.status(0)
+    if hasattr(original, "got_bounds"):
+        original.got_bounds()
 
 
 def diff_path(obj: Path) -> Path:
     return obj.with_name(obj.name + ".diff.json")
 
 
-def cached_diff(obj: Path, obj_digest: str | None, inputs: str) -> list[dict] | None:
+def slot_paths(obj: Path) -> list[Path]:
+    """Where an object's last DIFF_SLOTS diffs are kept, newest first, one file each: <obj>.diff.json (the newest, which
+    tools/progress.py and the others read), then <obj>.diff-1.json, <obj>.diff-2.json, ..."""
+    return [diff_path(obj)] + [obj.with_name(f"{obj.name}.diff-{k}.json") for k in range(1, DIFF_SLOTS)]
+
+
+def swap_path(obj: Path) -> Path:
+    """Where promote() puts an older diff aside for a moment (a sibling tools/dread/check_orphans.py prunes too)."""
+    return obj.with_name(obj.name + ".diff-swap.json")
+
+
+def read_slot(path: Path) -> dict | None:
+    """The cached diff a slot file holds when it is of this layout (DIFF_CACHE_VERSION; an older check.py's file, a
+    file cut short or none at all: None)."""
     try:
-        c = json.loads(diff_path(obj).read_text(encoding="utf-8"))
+        s = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    if obj_digest is None or c.get("object") != obj_digest or c.get("inputs") != inputs:
-        return None
-    return c.get("entries")
+    ok = isinstance(s, dict) and s.get("cache") == DIFF_CACHE_VERSION and isinstance(s.get("object"), str) and \
+        isinstance(s.get("inputs"), str) and isinstance(s.get("names"), dict) and \
+        isinstance(s.get("labels"), dict) and isinstance(s.get("entries"), list)
+    return s if ok else None
 
 
-def diff_all(pairs: list[tuple[Path, Path]], original: asmdiff.Original, by_name: dict[str, list[int]],
-             inputs: str, no_reloc: bool, cache: bool) -> tuple[dict[Path, list[dict]], int]:
-    """diff_entries for every (source, object), reusing cached diffs; the rest are diffed in
-    chunks with one llvm-cxxfilt call each. Returns (source -> entries, number reused)."""
+def slot_holds(slot: dict | None, obj_digest: str | None, inputs: str, by_name: dict[str, list[int]]) -> bool:
+    """Whether a cached diff's key holds now: the object's bytes and `inputs` (diff_inputs) the same as when it was
+    diffed, every name it looked up finding the same (lookups_hold), and every file outside the labels' scanned set
+    whose declarations it read (its own generated source: asm_labels.Labels.take_outside) declaring the same."""
+    return slot is not None and obj_digest is not None and slot["object"] == obj_digest and \
+        slot["inputs"] == inputs and lookups_hold(slot["names"], by_name) and labels().holds(slot["labels"])
+
+
+def keep_as(src: Path, dst: Path) -> None:
+    """dst becomes another name for src's content (a hard link, a copy where links are refused), replacing it; a later
+    write_json of src replaces src's name only, so dst keeps what src held."""
+    dst.unlink(missing_ok=True)
+    try:
+        os.link(src, dst)
+    except OSError:
+        import shutil
+        shutil.copyfile(src, dst)
+
+
+def promote(obj: Path, k: int, slot: dict) -> None:
+    """Make an object's older diff in slot k (`slot`, as read) its newest, and move the ones that were newer back a
+    slot each (the order stays the order of use: the diff a run used last is dropped last). Renames and a link, so
+    that no file is written again (a run that goes back to an earlier state promotes every object's diff), with
+    <obj>.diff.json in place throughout (tools/progress.py may read it meanwhile). When a step fails, the newest is
+    written whole: it must be the diff this run used."""
+    paths, swap = slot_paths(obj), swap_path(obj)
+    try:
+        replace(paths[k], swap)
+        for j in range(k - 1, 0, -1):
+            if paths[j].exists():
+                replace(paths[j], paths[j + 1])
+        if paths[0].exists():
+            keep_as(paths[0], paths[1])
+        replace(swap, paths[0])
+    except OSError:
+        swap.unlink(missing_ok=True)
+        write_json(paths[0], slot)
+
+
+def store_diff(obj: Path, obj_digest: str | None, inputs: str, seen: dict, read: dict, entries: list[dict],
+               keep_older: bool) -> None:
+    """Cache a new diff of an object (its bytes' digest, `inputs`, the names it looked up, the labels it read outside
+    the scanned files, its entries) as its newest, the ones before it moved back a slot by renames and a link (the
+    oldest dropped), or all dropped when not `keep_older` (--no-cache). An object that could not be read (no digest)
+    is not cached."""
+    if obj_digest is None:
+        return
+    paths = slot_paths(obj)
+    try:
+        if keep_older:
+            for k in range(len(paths) - 1, 1, -1):
+                if paths[k - 1].exists():
+                    replace(paths[k - 1], paths[k])
+            if len(paths) > 1 and paths[0].exists():
+                keep_as(paths[0], paths[1])
+        else:
+            for p in paths[1:]:
+                p.unlink(missing_ok=True)
+    except OSError:
+        pass   # an older diff not kept costs a later run time only
+    write_json(paths[0], {"cache": DIFF_CACHE_VERSION, "object": obj_digest, "inputs": inputs, "names": seen,
+                          "labels": read, "entries": entries})
+
+
+@dataclasses.dataclass(frozen=True)
+class Diffing:
+    """What every object's diff is made with, and the key that describes it: the original, the function list's names
+    (csv_by_name), --no-reloc, and `inputs` (diff_inputs over the same). Made by load_diffing only, and handed whole
+    from there to diff_chunk, so that no diff is made with anything its key does not describe."""
+    original: asmdiff.Original
+    by_name: dict[str, list[int]]
+    no_reloc: bool
+    inputs: str
+
+
+def load_diffing(version: str, rows: dict[str, dict], no_reloc: bool) -> Diffing:
+    """Load what every object's diff reads (the original, and what preload loads) and digest it with the rest
+    (diff_inputs), together: the key then describes what this process diffs with (run(), and each worker of diff_all's
+    pool: DiffSetup). CodeChanged when the code that key describes is not the code this process runs (verify_code)."""
+    original = asmdiff.Original(version)
+    preload(original)
+    diffing = Diffing(original, csv_by_name(rows), no_reloc, diff_inputs(version, original, no_reloc))
+    verify_code()
+    return diffing
+
+
+def diff_chunk(chunk: list[tuple[Path, Path]], diffing: Diffing, keep_older: bool) -> list[list[dict]]:
+    """For each (source, object) of a chunk, in order: its diff_entries, cached under the digest of the object's bytes
+    it read (once: what was diffed, not the file read again) with the names it looked up (NameLookups.seen) and the
+    labels it read outside the scanned files (asm_labels.Labels.take_outside; store_diff). One llvm-cxxfilt call for all
+    their symbols (an object's entries read its own symbols' names only, so they do not depend on the chunk). Runs in
+    this process or in a worker of diff_all's pool. Before each is kept, CodeChanged when this process has since
+    imported a tools/ module its key did not read with those bytes (a module a function imports at its first call:
+    verify_code)."""
+    loaded = []
+    for src, obj in chunk:
+        statics: dict[str, asmdiff.ObjStatic] = {}
+        data = obj.read_bytes()
+        d = hashlib.sha256(data).hexdigest()
+        loaded.append((src, obj, d, statics, asmdiff.read_object(obj, statics, data)))
+    full_names = demangle(sorted({s for *_, fns in loaded for s in object_symbols(fns)}), strip=False)
+    out = []
+    for src, obj, d, statics, fns in loaded:
+        names = NameLookups(diffing.by_name)
+        labels().take_outside()   # (what an earlier diff of this process read is not this one's)
+        entries = diff_entries(src, fns, full_names, diffing.original, names, diffing.no_reloc, statics)
+        verify_code()
+        store_diff(obj, d, diffing.inputs, names.seen, labels().take_outside(), entries, keep_older)
+        out.append(entries)
+    return out
+
+
+class InputsChanged(RuntimeError):
+    """A worker of diff_all's pool loaded other inputs than the run's key describes: a file changed during the run
+    (diff_all then diffs in its own process, whose inputs are the key's)."""
+
+
+class CodeChanged(InputsChanged):
+    """This process imported a tools/ module with other bytes than its key of the code read (dread/loaded_code.verify):
+    a module a function imports at its first call, changed after the key was taken, or one module file imported twice;
+    or, run as a program (a run, a worker of its pool), code of the repository its key cannot hold (loaded_code's
+    rule). A worker that raises it leaves the rest to the run's process; the run's process stops, its diffs not kept
+    (main). `again`: whether running again can help (loaded_code.Changed.again)."""
+
+    def __init__(self, message: str, again: bool = True):
+        super().__init__(message)
+        self.again = again
+
+    def __reduce__(self):
+        return type(self), (str(self), self.again)
+
+
+def verify_code() -> None:
+    """CodeChanged unless the code this process runs is the code its keys read (dread/loaded_code.verify; strict when
+    this file is the process's program, in a run and in each worker of its pool: then every module of the repository
+    the process imported is one its key holds, and no code of the repository ran outside loaded_code's rule)."""
+    try:
+        loaded_code.verify(strict=__name__ in ("__main__", "__mp_main__"))
+    except loaded_code.Changed as e:
+        raise CodeChanged(str(e), e.again) from None
+
+
+@dataclasses.dataclass(frozen=True)
+class DiffSetup:
+    """How a worker of diff_all's pool gets what diff_chunk reads (picklable). The special members' declarations, the
+    slowest to read, come from the run, through a file (`handoff`: diff_all writes the run's labels() there, since an
+    initializer's arguments larger than a pipe's buffer hold up the start of every worker on Windows); the function
+    list, the original and the other tables it loads itself (load_diffing; the original is too large to send), and it
+    refuses to work (InputsChanged) unless they give the run's key (`inputs`, diff_inputs) and the run's names
+    (`names`, names_digest), so that no diff made from a file changed during the run is cached under the run's key."""
+    version: str
+    no_reloc: bool
+    inputs: str
+    names: str
+    handoff: str | None = None
+
+    def prepare(self) -> Diffing:
+        global _labels
+        if self.handoff is not None:
+            import pickle
+            _labels = pickle.loads(Path(self.handoff).read_bytes())
+        rows, _ = load_csv()
+        diffing = load_diffing(self.version, rows, self.no_reloc)
+        if diffing.inputs != self.inputs or names_digest(rows) != self.names:
+            raise InputsChanged("a file the diff reads (data/functions/, a table of data/, the code of tools/ or the "
+                                "dump) changed after check.py began")
+        return diffing
+
+
+_pool_state: Diffing | BaseException | None = None   # in a worker of diff_all's pool: DiffSetup.prepare's result
+
+
+def _pool_init(setup) -> None:
+    global _pool_state
+    try:
+        _pool_state = setup.prepare()
+    except (InputsChanged, loaded_code.Changed) as e:
+        _pool_state = e
+    except BaseException as e:   # (SystemExit too: returned to the run with each chunk, never a silent worker death)
+        _pool_state = RuntimeError(f"a diff worker could not load what it diffs with: {e!r}")
+
+
+def _pool_diff(chunk: list[tuple[Path, Path]], keep_older: bool) -> list[list[dict]]:
+    if isinstance(_pool_state, BaseException):
+        raise _pool_state
+    return diff_chunk(chunk, _pool_state, keep_older)
+
+
+def pool_size(jobs: int, pending: int, setup: DiffSetup | None) -> int:
+    """How many processes diff_all diffs `pending` objects in: up to `jobs`, at most one per processor and at most
+    WINDOWS_POOL_MAX on Windows (ProcessPoolExecutor refuses more there, before any diff); 1, this process alone,
+    without a `setup` or with fewer than POOL_MIN to diff."""
+    if setup is None or pending < POOL_MIN:
+        return 1
+    limit = WINDOWS_POOL_MAX if sys.platform == "win32" else jobs
+    return max(1, min(jobs, os.cpu_count() or 1, limit))
+
+
+def shares(pending: list[tuple[Path, Path]], workers: int) -> list[list[tuple[Path, Path]]]:
+    """The objects to diff as a pool's chunks, largest objects first, each chunk about a (workers * 8)th of their
+    bytes (at most DIFF_CHUNK objects, at least one): the work of a diff grows with the object, and a large one left
+    for last would keep the run waiting on one worker."""
+    def size(obj: Path) -> int:
+        try:
+            return obj.stat().st_size
+        except OSError:
+            return 0
+    sized = sorted(((size(item[1]), n, item) for n, item in enumerate(pending)), reverse=True)
+    target = max(1, sum(s for s, _, _ in sized) // (workers * 8))
+    chunks, chunk, held = [], [], 0
+    for s, _, item in sized:
+        chunk.append(item)
+        held += s
+        if held >= target or len(chunk) >= DIFF_CHUNK:
+            chunks.append(chunk)
+            chunk, held = [], 0
+    if chunk:
+        chunks.append(chunk)
+    return chunks
+
+
+def diff_all(pairs: list[tuple[Path, Path]], diffing: Diffing, cache: bool, jobs: int = 1,
+             setup: DiffSetup | None = None) -> tuple[dict[Path, list[dict]], int]:
+    """diff_entries for every (source, object), made with `diffing` (load_diffing). The first of an object's cached
+    diffs whose key holds (slot_holds: its bytes, diffing.inputs, the names it looked up, the labels it read) is reused,
+    and becomes its newest (promote); the rest are diffed in chunks (diff_chunk), in a pool of processes (pool_size)
+    when `setup` (DiffSetup) says how a worker loads what it diffs with and at least POOL_MIN are left, else in this
+    process (and in this process also when the pool's workers loaded other inputs than `setup` describes:
+    InputsChanged), and each new diff becomes its object's newest, the older ones kept up to DIFF_SLOTS. Without
+    `cache` (--no-cache) nothing is reused and the older diffs are dropped. Returns (source -> entries, number
+    reused)."""
     out: dict[Path, list[dict]] = {}
-    pending = []
+    pending, promoted = [], []
     for src, obj in pairs:
         d = digest(obj)
-        hit = cached_diff(obj, d, inputs) if cache else None
-        if hit is not None:
-            out[src] = hit
-        else:
-            pending.append((src, obj, d))
+        if cache and d is not None:
+            for k, path in enumerate(slot_paths(obj)):
+                slot = read_slot(path)
+                if slot_holds(slot, d, diffing.inputs, diffing.by_name):
+                    out[src] = slot["entries"]
+                    if k:
+                        promoted.append((obj, k, slot))
+                    break
+            if src in out:
+                continue
+        pending.append((src, obj))
     reused = len(out)
-    for i in range(0, len(pending), DIFF_CHUNK):
-        chunk = []
-        for src, obj, d in pending[i:i + DIFF_CHUNK]:
-            statics: dict[str, asmdiff.ObjStatic] = {}
-            chunk.append((src, obj, d, statics, asmdiff.read_object(obj, statics)))
-        full_names = demangle(sorted({s for *_, fns in chunk for s in object_symbols(fns)}), strip=False)
-        for src, obj, d, statics, fns in chunk:
-            out[src] = diff_entries(src, fns, full_names, original, by_name, no_reloc, statics)
-            if d is not None:
-                write_json(diff_path(obj), {"object": d, "inputs": inputs, "entries": out[src]})
+    if promoted:   # renames, each waiting on the file system more than on this process: in threads
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max(1, jobs)) as pool:
+            list(pool.map(lambda p: promote(*p), promoted))
+    if not pending:
+        return out, reused
+    workers = pool_size(jobs, len(pending), setup)
+    chunks = shares(pending, workers) if workers > 1 else \
+        [pending[i:i + DIFF_CHUNK] for i in range(0, len(pending), DIFF_CHUNK)]
+    done = 0   # chunks diffed
+    if workers > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        if setup.handoff is not None:
+            import pickle
+            Path(setup.handoff).parent.mkdir(parents=True, exist_ok=True)
+            Path(setup.handoff).write_bytes(pickle.dumps(labels()))
+        try:
+            with ProcessPoolExecutor(min(workers, len(chunks)), initializer=_pool_init, initargs=(setup,)) as pool:
+                for part in pool.map(functools.partial(_pool_diff, keep_older=cache), chunks):
+                    out.update((src, entries) for (src, _obj), entries in zip(chunks[done], part))
+                    done += 1
+        except InputsChanged as e:
+            # This process's inputs are those of the key (run() loaded and digested them together): it diffs the rest.
+            print(f"note: {e}; the rest are diffed in this process, with what it loaded at the start", file=sys.stderr)
+        finally:
+            if setup.handoff is not None:
+                Path(setup.handoff).unlink(missing_ok=True)
+    for chunk in chunks[done:]:
+        part = diff_chunk(chunk, diffing, cache)
+        out.update((src, entries) for (src, _obj), entries in zip(chunk, part))
     return out, reused
 
 
@@ -2316,7 +2693,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", help="dump version to diff against (required unless --compile-only)")
     ap.add_argument("--update", action="store_true", help="write statuses into data/functions/")
-    ap.add_argument("-j", "--jobs", type=int, default=8, help="parallel compiles")
+    ap.add_argument("-j", "--jobs", type=int, default=8,
+                    help="parallel compiles, and processes that diff (at most one per processor; diff_all)")
     ap.add_argument("--all", action="store_true",
                     help="list every function's status line; by default only those that do not match (O lines left out)")
     ap.add_argument("--no-reloc", action="store_true", help="skip the relocation target check")
@@ -2361,6 +2739,10 @@ def main() -> int:
     except runlock.Busy as e:
         print(e, flush=True)
         return runlock.EXIT_BUSY
+    except (CodeChanged, loaded_code.Changed) as e:
+        # (a refusal of loaded_code's rule stays until the file it names changes: running again cannot help)
+        print(f"check.py: {e}; no diff made since is kept" + (": run it again" if e.again else ""), flush=True)
+        return 1
 
 
 def prune_orphans(version: str) -> int:
@@ -2375,6 +2757,16 @@ def prune_orphans(version: str) -> int:
     return n
 
 
+def handoff_path(version: str) -> str:
+    """Where this run hands its labels to its pool's workers (DiffSetup.handoff), after deleting any other run's: one
+    run at a time holds cache_dir(version) (main's lock), so a handoff file there is one a run killed before its end
+    left behind."""
+    folder = cache_dir(version)
+    for stale in folder.glob(HANDOFF):
+        stale.unlink(missing_ok=True)
+    return str(folder / HANDOFF.replace("*", str(os.getpid())))
+
+
 def run(args: argparse.Namespace) -> int:
     """The run itself, under the lock."""
     cache = not args.no_cache
@@ -2382,8 +2774,17 @@ def run(args: argparse.Namespace) -> int:
         return compile_only(args.version or "compile-only", args.jobs, cache)
 
     rows, files = load_csv()
-    by_name = csv_by_name(rows)
-    original = asmdiff.Original(args.version)
+    # What every object's diff reads, loaded and digested now, together, before the compiler runs for minutes: the key
+    # then describes what this process diffs with (load_diffing), and a pool's worker that loads anything else is
+    # refused (DiffSetup). It goes to diff_all as it is; the verdicts below read its original and names.
+    diffing = load_diffing(args.version, rows, args.no_reloc)
+    setup = DiffSetup(args.version, diffing.no_reloc, diffing.inputs, names_digest(rows), handoff_path(args.version))
+    srcs = sources()
+    objects, compiled = compile_all(args.version, srcs, args.jobs, cache)
+    failed = any(o is None for o in objects)
+    pairs = [(src, obj) for src, obj in zip(srcs, objects) if obj is not None]
+    entries, reused = diff_all(pairs, diffing, cache, args.jobs, setup)
+    original, by_name = diffing.original, diffing.by_name
 
     results = {}  # address -> (status, symbol, score)
     defined_in: dict[str, set[Path]] = {}  # address -> source files that define it
@@ -2395,12 +2796,6 @@ def run(args: argparse.Namespace) -> int:
     unchecked: Counter = Counter()  # (scope, kind) -> unchecked relocations (tools/dread/reloc_ceiling.py)
     unresolved_of: dict[str, list[str]] = {}  # hand-written function's address -> `use name` of each unresolved one
     notes_of: dict[str, list[str]] = {}  # hand-written function's address -> why each value table stayed unchecked
-    srcs = sources()
-    objects, compiled = compile_all(args.version, srcs, args.jobs, cache)
-    failed = any(o is None for o in objects)
-    pairs = [(src, obj) for src, obj in zip(srcs, objects) if obj is not None]
-    entries, reused = diff_all(pairs, original, by_name, diff_inputs(args.version, rows, args.no_reloc),
-                               args.no_reloc, cache)
     # The Phase 3 identification samples overlap other sources by design: not counted as definitions or duplicates.
     samples = sample_dirs()
     every = [(src, e) for src, _ in pairs for e in entries[src]]

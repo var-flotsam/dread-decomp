@@ -25,6 +25,8 @@ Standard library only (CI's policy job reads it).
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -102,6 +104,10 @@ class GlobalNames:
     def __init__(self, rows: list[dict]):
         self.by_name = {r["name"]: int(r["address"], 16) for r in rows}
         self.by_address = {a: n for n, a in self.by_name.items()}
+
+    def digest(self) -> str:
+        """sha256 of the names and addresses as loaded (tools/check.py's diff key, which reads no file again)."""
+        return hashlib.sha256(json.dumps(sorted(self.by_name.items())).encode()).hexdigest()
 
     def address(self, name: str) -> int | None:
         """The address a qualified name (a demangled symbol, parameters already left out) stands for."""

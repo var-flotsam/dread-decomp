@@ -167,19 +167,21 @@ class Caches(unittest.TestCase):
         fns = asmdiff.read_object(obj)
         original = FakeOriginal({int(f.symbol[3:], 16): f.code for f in fns})
         pairs = [(self.src, obj)]
-        first, reused = check.diff_all(pairs, original, {}, "inputs-a", True, cache=True)
+        def diffing(inputs: str, made_with=original) -> check.Diffing:
+            return check.Diffing(made_with, {}, True, inputs)
+        first, reused = check.diff_all(pairs, diffing("inputs-a"), cache=True)
         self.assertEqual(reused, 0)
         self.assertTrue(all(e["matching"] for e in first[self.src]))
-        again, reused = check.diff_all(pairs, original, {}, "inputs-a", True, cache=True)
+        again, reused = check.diff_all(pairs, diffing("inputs-a"), cache=True)
         self.assertEqual((again, reused), (first, 1))
-        _, reused = check.diff_all(pairs, original, {}, "inputs-b", True, cache=True)   # other inputs
+        _, reused = check.diff_all(pairs, diffing("inputs-b"), cache=True)   # other inputs
         self.assertEqual(reused, 0)
-        _, reused = check.diff_all(pairs, original, {}, "inputs-b", True, cache=False)  # --no-cache
+        _, reused = check.diff_all(pairs, diffing("inputs-b"), cache=False)  # --no-cache
         self.assertEqual(reused, 0)
         # The cache is keyed on the object's bytes: a different object is diffed again.
         changed = {a: bytes([c[0] ^ 1]) + c[1:] for a, c in original.code.items()}
         obj.write_bytes(obj.read_bytes() + b"\0")
-        fresh, reused = check.diff_all(pairs, FakeOriginal(changed), {}, "inputs-b", True, cache=True)
+        fresh, reused = check.diff_all(pairs, diffing("inputs-b", FakeOriginal(changed)), cache=True)
         self.assertEqual(reused, 0)
         self.assertFalse(any(e["matching"] for e in fresh[self.src]))
 
