@@ -20,8 +20,8 @@ that also asked about it, `tools/hooks/bash_guard.py`, was removed on 2026-12-15
    checkout's `build/` (`drafts.py` resolves paths through it, and a run would read and write the main checkout's
    files). Work only in that worktree from here on.
 2. The queue. `PY tools/batch/lean/prepare.py --all --order nearest --top 100` is a batch: the 100 status-`U`
-   functions most like a matched hand-written one, of any unit and any size from `--min` (24) to `--max` bytes
-   (2000; 0 for no bound), ranked by the best `lined` score `similar.py` finds (recorded in each queue entry as
+   functions most like a matched hand-written one, of any unit, sized from `--min` (24) to `--max` bytes
+   (2000; 0 for no bound; larger functions open one similarity slice at a time, each with its own stop rule), ranked by the best `lined` score `similar.py` finds (recorded in each queue entry as
    `nearest`; the owner's decision of 2026-12-15: any U function, ranked by similarity, no unit or class of its own
    and no 400-byte shape). `--addrs FILE` takes a list instead (one hex address per line, or a CSV with an
    `address` column, such as a ranking's output), and `--sample N` a seeded sample. The tiered recipe

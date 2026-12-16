@@ -1,6 +1,6 @@
 """The function list, data/functions/main_XX.csv: one loader for every tool.
 
-Columns: address,size,name,name_source,subsystem,status (CLAUDE.md, "Conventions"). Rows come back
+Columns: address,size,name,name_source,subsystem,status (docs/reference.md, "Status codes and the function list"). Rows come back
 as the csv module reads them (all values strings) in file and row order, so callers that convert
 `address` or `size` keep doing it themselves and their output is unchanged.
 """

@@ -12,7 +12,7 @@ The hold on bulk runs (owner, 2026-11-11) was lifted on 2026-11-14. A batch need
 it keeps this shape (the owner's decisions of 2026-12-15 widened it); anything else (another kit, a change by
 workers to another unit's header) is still the owner's call:
 - any status-`U` functions, ranked by similarity to matched code (`prepare.py --all --order nearest --top N`, or
-  a list of your own with `--addrs`), of any unit and size; a function another live run has in its queue is
+  a list of your own with `--addrs`), of any unit (functions of 4 KB and more one similarity slice at a time, each with its own stop rule); a function another live run has in its queue is
   left out;
 - or the last mile of the majors: functions already in `src/` with status `M`, outside the generated directories,
   each in a file whose other functions all match, no two in one file (`prepare.py --from-src --addrs`;
