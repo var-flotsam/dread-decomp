@@ -75,7 +75,7 @@ PASSING = {   # key -> (exit, output) of a run where every step passes; a callab
     "check": (0, "O  0x7100000100  100  a\n1 functions in src/: O 1\n"),
     "lost_matches": (0, "no matched function lost against origin/main (0 allowed demotion(s))\n"),
     "policy_check": (0, "policy: 3 files of tree tree1 changed since origin/main checked, 0 problems\n"),
-    "decl_check": (0, "PASS decl_check: vs origin/main: conflicting 0 -> 0\n"),
+    "decl_check": (0, "PASS decl_check: vs origin/main: no conflict new, 0 copies reported; conflicting 0 -> 0\n"),
     "struct_check": (0, "PASS struct_check: 0 names with more different definitions than at origin/main\n"),
     "equiv_test --prune": (0, "equiv_test --prune: 1 rows pruned\n"),
 }
@@ -318,6 +318,9 @@ class Stops(Base):
                 self.assertNotIn("STOPPED", out)
                 self.assertEqual(self.facts(10)["report"], [f"chunk_1.tsv: {x.strip()}" for x in lines])
                 self.assertIn(f"left where it is (a report, decision 5): chunk_1.tsv: {lines[0].strip()}", out)
+                # step 11 ran every gate on the tree with the copy left in it: decl_check.py --conflicts fails a
+                # conflicting declaration only, so a copy is never a stop there either
+                self.assertEqual(self.tools()[-5:], GATES)
                 body = self.body()
                 self.assertIn(f"- Declarations left where they are ({len(lines)};", body)
                 self.assertIn(f"  - `chunk_1.tsv: {lines[0].strip()}`", body)
@@ -338,10 +341,14 @@ class Stops(Base):
         self.assertEqual(self.state()["stopped"], {"step": 11})
 
     def test_accept_is_gone(self):
-        for spelling in (["--accept", "10"], ["--accept=10"]):
-            with self.subTest(spelling=spelling), self.assertRaises(SystemExit) as e:
+        # Any spelling of --accept exits with the reason before a step runs: step 10's leftovers are a report since
+        # decision 5, and no other stop could ever be accepted.
+        for spelling in (["--accept", "10"], ["--accept=10"], ["--accept", "11"], ["--accept=11"]):
+            with self.subTest(spelling=spelling), mock.patch.object(finish, "ROOT", self.root), \
+                    self.assertRaises(SystemExit) as e:
                 finish.main(["finish", "--tag", "T", "--all-workers-back", *spelling])
-            self.assertIn("--accept is gone", str(e.exception))
+            self.assertIn("there is no --accept", str(e.exception))
+            self.assertIn("decision 5", str(e.exception))
 
     def test_every_gate_runs_and_the_stop_names_each(self):
         self.answers["check"] = (1, "REGRESSION 0x7100000100\n1 functions in src/: O 0\n")
@@ -369,25 +376,32 @@ class Gates(Base):
         self.assertEqual(self.tools()[-5:], GATES)
         policy = next(c for c in self.calls if key(c) == "policy_check")
         self.assertEqual(policy[2:], ["--tree", "tree1", "--against", "origin/main"])
-        # decision 5 (the declaration and layout gates) is open: step 11 runs them as it did before the audit
-        self.assertEqual(next(c for c in self.calls if key(c) == "decl_check")[2:], ["--strict", "--base", "origin/main"])
+        # decision 5 (2026-12-15, "split"): the conflicting-declaration gate and struct_check; copies are CI's report
+        self.assertEqual(next(c for c in self.calls if key(c) == "decl_check")[2:],
+                         ["--conflicts", "--base", "origin/main"])
         self.assertEqual(next(c for c in self.calls if key(c) == "struct_check")[2:], ["--base", "origin/main"])
         for gone in ("fakematch --ratchet", "fnlist_check", "source_debt", "equiv_audit", "name_check", "rename",
                      "family_read"):
             self.assertNotIn(gone, self.tools())
 
     def test_a_declaration_gate_that_fails_or_is_not_read_stops(self):
-        for gate, answer, shown in (("decl_check", (1, "FAIL decl_check: 1 conflicting\n"), "exit 1"),
+        for gate, answer, shown in (("decl_check", (1, "CONFLICT decl_check: conflicting symbols 0 -> 1\nFAIL "
+                                                       "decl_check: vs origin/main: 1 conflicts new\n"), "exit 1"),
+                                    ("decl_check", (0, "REPORT decl_check: vs origin/main: 0 conflicts\n"),
+                                     "no summary line"),
                                     ("decl_check", (0, "something else\n"), "no summary line"),
                                     ("struct_check", (0, "FAIL struct_check: 1 names\n"), "no summary line")):
+            name = "decl_check --conflicts" if gate == "decl_check" else gate
             with self.subTest(gate=gate, answer=answer):
                 (self.out / "finish.json").unlink(missing_ok=True)
                 self.answers[gate] = answer
-                code, out = self.finish()
+                try:
+                    code, out = self.finish()
+                finally:
+                    self.answers[gate] = PASSING[gate]
                 self.assertEqual(code, 2, out)
-                self.assertIn(f"1 gate failed: {gate}", out)
-                self.assertIn(f"{gate}: {shown}", out)
-                self.answers[gate] = PASSING[gate]
+                self.assertIn(f"1 gate failed: {name}\n", out)
+                self.assertIn(f"{name}: {shown}", out)
 
     def test_equiv_prune_lines_are_pruned_and_check_is_not_run_again(self):
         self.answers["check"] = (0, "EQUIV-PRUNE 0x7100000100 matches now\n1 functions in src/: O 1\n")

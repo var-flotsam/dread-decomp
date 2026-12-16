@@ -19,14 +19,17 @@ its listed header or twice in it, aliases the name or uses it as a template para
 another namespace: the rule ties names by what a text shows, so the tree must hold one type of that name in
 reach of the class's own scope. A class matches its row by its qualified name: another class of the short name
 strictly inside the row's scope (a class or namespace there holds it, as `CCutSceneDef::CActorDef` beside
-`CActorDef`) is a different class, not a clash, unless a `using` brings it into a scope. And it pins
-the uses through a variable: it fails, naming the file and line, where the variable rule would tie a use in a
-file the row's `uses` column does not list, and on a listed file that no longer has such a use (stale), so a new
-use, true or false, waits for a person to check the variable's type and add the file. It fails, too, on an
+`CActorDef`) is a different class, not a clash, unless a `using` brings it into a scope. It fails, too, on an
 override of a listed slot that the rule ties in a derived class when the comment directly above it does not say
 "Documented unknown" and name the row as `Class::member`. A row is added by a pull request that records a
 whole-binary search for the member's readers and writers, and deleted when a source for a name turns up
 (CLAUDE.md, "Names").
+
+A use through a variable ties only in a file the row's `uses` column lists (a person checked the variable's
+type there); elsewhere it is not tied, and the name stays a placeholder in that function. `--check` no longer
+fails on such a use, nor on a listed file without one (the 2026-12-15 friction audit, package 14, dropped the
+pinning): `--uses` lists both, naming the file and line, and exits 0, for a person who wants the tie to check
+the type and add the file.
 
 A row of kind `pointee` (owner, 2026-12-11: "recorded unknown pointees count as readable") records instead a pointer
 member whose pointee's class nothing in the binary names, after a whole-binary search for the objects stored in it,
@@ -39,6 +42,8 @@ deleted when the pointee gets a class: typed, the member is no longer `void*`, a
 
 Usage: python tools/documented_unknowns.py            # the rows
        python tools/documented_unknowns.py --check    # the table against the source (CI)
+       python tools/documented_unknowns.py --uses     # uses through a variable the `uses` column does not list,
+                                                      # and listed files without one (a report; exit 0)
 """
 
 from __future__ import annotations
@@ -54,8 +59,17 @@ from dread import documented_unknowns as du  # noqa: E402
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true", help="fail on a malformed row or one the source contradicts")
+    ap.add_argument("--uses", action="store_true", help="list the uses through a variable in files the rows' `uses` "
+                    "column does not list (not tied), and listed files without one; exit 0")
     args = ap.parse_args(argv)
     rows = du.read()
+    if args.uses:
+        found = du.unlisted_uses(du.name_rows(rows))
+        for p in found:
+            print(p)
+        print(f"data/documented_unknowns.csv: {len(found)} use(s) through a variable not listed, or listed and gone "
+              "(reported only)")
+        return 0
     if args.check:
         found = du.problems(rows)
         for p in found:
