@@ -315,13 +315,21 @@ def split_member(demangled: str) -> tuple[str, tuple | None, str, str]:
     return m.group(1), (_targ_key(m.group(2)) if m.group(2) is not None else None), member, params
 
 
+def _labels_digest(labs) -> str:
+    rows = sorted(repr((lab.path, lab.cls, lab.kind, lab.params, lab.address, lab.targs)) for lab in labs)
+    return hashlib.sha256("\n".join(rows).encode()).hexdigest()
+
+
 class Labels:
     """Every special member's address that a hand-written declaration names (see the module docstring)."""
 
     def __init__(self, root: Path = ROOT, files: list[Path] | None = None):
         self.root = root
         self.by_file: dict[str, list[Label]] = {}
+        self.scanned: set[str] = set()   # every file read here (repository paths), with labels or without
+        self.read_outside: set[str] = set()   # the files outside it in_file has given since take_outside()
         for p in (files if files is not None else hand_written_files(root)):
+            self.scanned.add(p.relative_to(root).as_posix())
             text = read_source(p)
             if text is None or ("fn_" not in text and "// vtable" not in text):
                 continue
@@ -332,18 +340,31 @@ class Labels:
 
     def in_file(self, source: str) -> list[Label]:
         """The declarations of one file; one outside the scanned set (a draft, a generated source) is read
-        when first asked."""
+        when first asked, and noted (take_outside)."""
         if source not in self.by_file:
             path = self.root / source
             text = read_source(path) or ""
             self.by_file[source] = scan_text(text, source)
+        if source not in self.scanned:
+            self.read_outside.add(source)
         return self.by_file[source]
 
     def digest(self) -> str:
-        """Changes whenever a label does (an object's bytes do not, so the check's diff cache needs it)."""
-        rows = sorted(repr((lab.path, lab.cls, lab.kind, lab.params, lab.address, lab.targs))
-                      for labs in self.by_file.values() for lab in labs)
-        return hashlib.sha256("\n".join(rows).encode()).hexdigest()
+        """Changes whenever a label of the scanned files does (an object's bytes do not, so the check's diff cache
+        needs it). A file outside them that in_file read is not in it: whoever read one keeps it (take_outside)."""
+        return _labels_digest(lab for path, labs in self.by_file.items() if path in self.scanned for lab in labs)
+
+    def take_outside(self) -> dict[str, str]:
+        """{file: the digest of its labels as in_file gave them} for each file outside the scanned set that in_file
+        gave since the last call (a generated source, a draft: digest() leaves them out), and forget them.
+        tools/check.py keeps them with an object's diff and reuses it only while they hold (holds)."""
+        out = {s: _labels_digest(self.by_file[s]) for s in sorted(self.read_outside)}
+        self.read_outside.clear()
+        return out
+
+    def holds(self, taken: dict[str, str]) -> bool:
+        """Whether each file of `taken` (take_outside) declares the same labels now, read afresh."""
+        return all(_labels_digest(scan_text(read_source(self.root / s) or "", s)) == d for s, d in taken.items())
 
     def lookup(self, symbol: str, demangled: str, source: str | None) -> tuple[int | None, str]:
         """(address, "") for a constructor or destructor symbol whose declaration names one, else

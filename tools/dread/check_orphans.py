@@ -20,10 +20,11 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 DIFF = ".o.diff.json"
+# the cached diffs of one source besides DIFF (check.slot_paths' older diffs, up to check.DIFF_SLOTS, and
+# check.swap_path: tools/tests/test_diff_reuse.py holds them to this list)
+OLDER_DIFFS = (".o.diff-1.json", ".o.diff-2.json", ".o.diff-swap.json")
 # the files check.py writes for one source, by suffix after the source's stem
-# (check.slot_paths' older diffs, up to check.DIFF_SLOTS, and check.swap_path: tools/tests/test_diff_reuse.py holds
-# them to this list)
-SIBLINGS = (".o", ".o.inputs.json", ".d", ".o.diff-1.json", ".o.diff-2.json", ".o.diff-swap.json", DIFF)
+SIBLINGS = (".o", ".o.inputs.json", ".d", *OLDER_DIFFS, DIFF)
 
 
 def source_rel(diff: Path, cache: Path) -> str:
@@ -32,14 +33,22 @@ def source_rel(diff: Path, cache: Path) -> str:
 
 
 def orphans(cache: Path, alive: Callable[[str], bool]) -> list[Path]:
-    """The `.o.diff.json` files under `cache` whose source (relative to src/) `alive` says is gone, sorted."""
+    """The `.o.diff.json` paths under `cache` whose source (relative to src/) `alive` says is gone, sorted: of every
+    source with a cached diff, the newest or an older one (a pruner that knew only the newest, a check.py of before the
+    older diffs, left them behind without it; the path is then that of the missing newest)."""
     if not cache.is_dir():
         return []
-    return sorted(p for p in cache.rglob("*" + DIFF) if not alive(source_rel(p, cache)))
+    found = set()
+    for suffix in (DIFF, *OLDER_DIFFS):
+        for p in cache.rglob("*" + suffix):
+            d = p.with_name(p.name[:-len(suffix)] + DIFF)
+            if d not in found and not alive(source_rel(d, cache)):
+                found.add(d)
+    return sorted(found)
 
 
 def siblings(diff: Path) -> list[Path]:
-    """The diff and the other files check.py writes for the same source (those that exist)."""
+    """The diff and the other files check.py writes for the same source (those that exist, the diff too)."""
     stem = diff.name[:-len(DIFF)]
     return [q for q in (diff.with_name(stem + s) for s in SIBLINGS) if q.exists()]
 

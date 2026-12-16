@@ -42,6 +42,16 @@ class Orphans(unittest.TestCase):
         self.assertTrue(all(p.exists() for p in live))
         self.assertFalse(any(p.exists() for p in dead))
 
+    def test_older_diffs_left_without_the_newest_are_orphans(self):
+        # (an older pruner deleted only .o, .o.inputs.json, .d and .o.diff.json; review of #1278)
+        left = [touch(self.cache / "game_old" / ("Left" + s)) for s in check_orphans.OLDER_DIFFS]
+        live = cached(self.cache, "game/Live")
+        found = check_orphans.orphans(self.cache, {"game/Live.cpp"}.__contains__)
+        self.assertEqual(found, [self.cache / "game_old" / "Left.o.diff.json"])
+        self.assertEqual(check_orphans.prune(self.cache, found), 1)
+        self.assertFalse(any(p.exists() for p in left))
+        self.assertTrue(all(p.exists() for p in live))
+
     def test_an_object_without_a_diff_is_not_an_orphan(self):
         # (only a .o.diff.json is counted by progress.py; a lone object is check.py's to rebuild)
         touch(self.cache / "game" / "Lone.o")

@@ -118,10 +118,30 @@ class DiffCode(unittest.TestCase):
                                                  "defined = {f.symbol for f in functions if f.code}")))
         self.assertNotEqual(base, self.key(edit=("self.seen[name] = None if hits is None else list(hits)",
                                                  "self.seen[name] = None if hits is None else list(hits)[:1]")))
-        # its reporting, its verdicts and its scheduling are not diff code
+        # its reporting and its verdicts are not diff code
         self.assertEqual(base, self.key(edit=("print(\"statuses written to data/functions/\")",
                                               "print(\"statuses written\")")))
-        self.assertEqual(base, self.key(edit=("POOL_MIN = 256", "POOL_MIN = 512")))
+        self.assertEqual(base, self.key(edit=("UNJUDGED_SHOWN = 10", "UNJUDGED_SHOWN = 20")))
+        self.assertEqual(base, self.key(edit=("STATIC_UNVERIFIED_SHOWN = 10", "STATIC_UNVERIFIED_SHOWN = 20")))
+
+    def test_an_edit_of_what_hands_a_diff_its_inputs_changes_the_key(self):
+        # Review of #1278: the key had left out diff_all, the pool and run()'s loading, so an edit there that changed
+        # what reached diff_chunk (here: --no-reloc taken as set) let the next run reuse the edited code's diffs.
+        base = self.key()
+        for old, new in (
+                ("part = diff_chunk(chunk, diffing, cache)",                            # diff_all, in this process
+                 "part = diff_chunk(chunk, dataclasses.replace(diffing, no_reloc=True), cache)"),
+                ("return diff_chunk(chunk, _pool_state, keep_older)",                  # a worker of the pool
+                 "return diff_chunk(chunk, dataclasses.replace(_pool_state, no_reloc=True), keep_older)"),
+                ("_pool_state = setup.prepare()", "_pool_state = dataclasses.replace(setup.prepare(), no_reloc=True)"),
+                ("diffing = load_diffing(self.version, rows, self.no_reloc)",          # DiffSetup.prepare
+                 "diffing = load_diffing(self.version, rows, True)"),
+                ("return Diffing(original, csv_by_name(rows), no_reloc, diff_inputs(version, rows, no_reloc))",
+                 "return Diffing(original, csv_by_name(rows), True, diff_inputs(version, rows, no_reloc))"),
+                ('for name in [r["name"], *asmdiff.name_aliases(r["name"])]:',     # csv_by_name, what it looks in
+                 'for name in [r["name"]]:'),
+                ("POOL_MIN = 256", "POOL_MIN = 512")):                                    # the scheduling too
+            self.assertNotEqual(base, self.key(edit=(old, new)), new)
 
     def test_a_change_to_a_module_asmdiff_loads_changes_the_key(self):
         base = self.key()
@@ -137,13 +157,29 @@ class DiffCode(unittest.TestCase):
         base = self.key()
         for path in ("orig/2.1.0/exefs/main",                    # the reference ELF
                      "build/recon/2.1.0/main_eh_functions.json",  # where its functions begin and end
-                     "data/vtable_addresses.csv",                 # the resolver's tables
-                     "data/global_names.csv",
+                     "data/global_names.csv",                     # the resolver's tables (the vtables': below)
                      "data/got_bounds.csv",                       # the bounds a GOT reference is held to
                      "data/toolchains.json"):                     # the toolchain pins (and llvm-cxxfilt's bytes)
             self.assertNotEqual(base, self.key(path, root=ROOT), path)
         self.assertNotEqual(base, self.key(labels="other labels"))     # the special members' declarations
         self.assertNotEqual(base, self.key(no_reloc=True))
+
+    def test_the_vtables_classes_and_addresses_change_the_key_and_their_counts_do_not(self):
+        # (the diff reads class and address only; gen_vtable_addresses --write refreshes counts that move alone)
+        va = check.vtable_addresses
+        head = "class,address,functions,files,references,slots,checked\n"
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "vtable_addresses.csv"
+
+            def key_with(rows: str) -> str:
+                path.write_text(head + rows, encoding="utf-8")
+                with mock.patch.object(va, "PATH", path), mock.patch.object(va, "_cache", None):
+                    return self.key()
+            base = key_with("A,0x7101000000,3,3,5,4,shape\n")
+            self.assertEqual(base, key_with("A,0x7101000000,4,3,9,4,shape\n"))
+            self.assertNotEqual(base, key_with("A,0x7101000010,3,3,5,4,shape\n"))
+            self.assertNotEqual(base, key_with("B,0x7101000000,3,3,5,4,shape\n"))
+            self.assertNotEqual(base, key_with("A,0x7101000000,3,3,5,4,shape\nB,0x7101000100,3,3,5,4,shape\n"))
 
     def test_a_recorded_special_copy_and_its_function_s_status_change_the_key(self):
         row = {"0x7100000100": {"address": "0x7100000100", "name": "test::A::A", "status": "O"}}
@@ -223,10 +259,13 @@ class DiffClosure(unittest.TestCase):
         reached = {name for stmt in ast.parse(text).body if ast.dump(check._without_docstrings(stmt)) in code
                    for name in check._bound_names(stmt)}
         for name in ("diff_chunk", "diff_entries", "diff_with_targets", "target_resolver", "verified_copies",
-                     "NameLookups", "store_diff", "read_slot", "slot_holds", "lookups_hold", "promote"):
+                     "NameLookups", "store_diff", "read_slot", "slot_holds", "lookups_hold", "promote",
+                     # what hands a diff its inputs (review of #1278), and what that names
+                     "diff_all", "DiffSetup", "_pool_init", "_pool_diff", "load_diffing", "Diffing", "pool_size",
+                     "shares", "load_csv", "csv_by_name", "preload", "diff_inputs", "names_digest"):
             self.assertIn(name, reached)
-        for name in ("run", "main", "diff_all", "tree_verdicts", "wrong_references", "unchecked_ratchet",
-                     "stale_verdicts", "status_report", "diff_inputs"):
+        for name in ("run", "main", "tree_verdicts", "judge_entry", "wrong_references", "unchecked_ratchet",
+                     "stale_verdicts", "status_report", "write_tag_index", "prune_orphans", "handoff_path"):
             self.assertNotIn(name, reached)
         self.assertIn("asmdiff", imported)
         self.assertNotIn("equiv_test", imported)

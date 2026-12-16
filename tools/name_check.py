@@ -322,11 +322,16 @@ def collect(version: str, only=None, slots: dict | None = None, regions: dict | 
     return uses, names, code_of
 
 
+# What collect runs of check.py (review of #1278: the key had covered check.py through diff_inputs' closure only)
+COLLECT_ROOTS = ("load_csv", "csv_by_name", "sources", "object_path", "object_symbols", "diff_with_targets")
+
+
 def collection_key(version: str) -> str:
     """What a collection over check.py's objects depends on: each source with its object's bytes, what every object's
     diff reads whole (check.diff_inputs: the original, the diff code, the declarations, the tables), every name of
-    data/functions/, and this file's code. tools/gen_vtable_addresses.py takes the vtable references name_check
-    collected (write_vtables) only when it computes the same key."""
+    data/functions/, the code of check.py collect runs (COLLECT_ROOTS and what they name: check.diff_closure), and this
+    file's code. tools/gen_vtable_addresses.py takes the vtable references name_check collected (write_vtables) only
+    when it computes the same key."""
     import hashlib
     import json
     import check
@@ -336,7 +341,8 @@ def collection_key(version: str) -> str:
     for src in check.sources():
         obj = check.object_path(version, src)
         objects.append([src.relative_to(ROOT).as_posix(), check.digest(obj) if obj.is_file() else None])
-    parts = [objects, check.diff_inputs(version, rows, False), check.names_digest(rows),
+    code, _ = check.diff_closure(Path(check.__file__).resolve().read_text(encoding="utf-8"), COLLECT_ROOTS)
+    parts = [objects, check.diff_inputs(version, rows, False), check.names_digest(rows), code,
              check.digest(Path(__file__).resolve())]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 

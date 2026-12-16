@@ -9,11 +9,14 @@ data/functions/ and what it found (check.NameLookups). One input changes at a ti
 - what every diff reads whole (diff_inputs; tools/tests/test_diff_cache_key.py shows each file and tool changes it):
   every object;
 - what a verdict reads besides the diffs (a status in data/functions/, data/reloc_ceiling.csv, data/equivalence.csv):
-  no object, and the verdict follows the change all the same (check.run, its cache warm).
+  no object, and the verdict follows the change all the same (check.run, its cache warm);
+- a label in the object's own generated source, which no digest of diff_inputs holds: that object.
 
-Also: the last DIFF_SLOTS diffs of an object are kept, so going back to earlier inputs reuses a diff (and makes it the
-newest, which tools/progress.py reads); the pool's diffs are the same as this process's (needs the project compiler);
-a pool whose workers loaded other inputs leaves the work to this process.
+Also: the last DIFF_SLOTS diffs of an object are kept, in the order of use, so going back to earlier inputs reuses a
+diff (and makes it the newest, which tools/progress.py reads); run() hands load_diffing's result to diff_all as it is
+(the code in between is outside the key); a worker of the pool takes the run's key or refuses; the pool is no larger
+than Windows allows; the pool's diffs are the same as this process's (needs the project compiler); a pool whose
+workers loaded other inputs leaves the work to this process.
 
 Hand-made objects and a made-up original; no game data.
 """
@@ -83,6 +86,12 @@ class NoLabels:
     def digest(self) -> str:
         return "no labels"
 
+    def take_outside(self) -> dict:
+        return {}
+
+    def holds(self, taken: dict) -> bool:
+        return True
+
 
 def objects() -> dict[str, list]:
     """caller.o: test::DiffReuseCaller, which calls test::DiffReuseCallee (a name data/functions/ gives CALLEE) and
@@ -145,7 +154,8 @@ class Fixture(unittest.TestCase):
     def diff(self, table: dict[str, dict] | None = None, inputs: str = "inputs", cache: bool = True) -> dict:
         """One run's diff of both objects; self.diffed says which were diffed (not reused)."""
         self.diffed = []
-        out, _ = check.diff_all(self.pairs, self.original, check.csv_by_name(table or rows()), inputs, False, cache)
+        diffing = check.Diffing(self.original, check.csv_by_name(table or rows()), False, inputs)
+        out, _ = check.diff_all(self.pairs, diffing, cache)
         return {src.stem: entries for src, entries in out.items()}
 
 
@@ -264,9 +274,14 @@ class Slots(Fixture):
         self.diff(inputs="b")
         self.assertEqual(sorted(self.diffed), ["caller.o", "other.o"])
         self.assertEqual(self.slots(), ["b", "d", "c"])
-        self.diff(inputs="c")                               # the oldest, taken back: it trades places with b
+        self.diff(inputs="c")                               # the oldest, taken back: the newer two move back a slot
         self.assertEqual(self.diffed, [])
-        self.assertEqual(self.slots(), ["c", "d", "b"])
+        self.assertEqual(self.slots(), ["c", "b", "d"])     # in the order of use (review of #1278: b was last)
+        self.diff(inputs="a")                               # so d, the least recent, is the one dropped
+        self.assertEqual(self.slots(), ["a", "c", "b"])
+        self.diff(inputs="b")
+        self.assertEqual(self.diffed, [])
+        self.assertEqual(self.slots(), ["b", "a", "c"])
         self.assertFalse(check.swap_path(self.pairs[0][1]).exists())
 
     def test_an_older_check_py_file_is_not_a_slot(self):
@@ -282,11 +297,11 @@ class Slots(Fixture):
         suffixes.add(check.swap_path(self.pairs[0][1]).name[len("caller"):])
         self.assertLessEqual(suffixes, set(check_orphans.SIBLINGS))
         self.assertEqual(check_orphans.DIFF, check.diff_path(self.pairs[0][1]).name[len("caller"):])
+        self.assertEqual(set(check_orphans.OLDER_DIFFS), suffixes - {check_orphans.DIFF})
 
 
-class VerdictInputs(Fixture):
-    """check.run with every diff cached: a status in data/functions/, a row of data/reloc_ceiling.csv and a row of
-    data/equivalence.csv each change the verdict, and no object is diffed again."""
+class RunFixture(Fixture):
+    """check.run over the two made-up objects, the compiler and the slow loads left out."""
 
     def setUp(self):
         super().setUp()
@@ -321,6 +336,11 @@ class VerdictInputs(Fixture):
             code = check.run(args)
         return code, out.getvalue()
 
+
+class VerdictInputs(RunFixture):
+    """check.run with every diff cached: a status in data/functions/, a row of data/reloc_ceiling.csv and a row of
+    data/equivalence.csv each change the verdict, and no object is diffed again."""
+
     def test_a_status_in_data_functions(self):
         code, text = self.run_check()
         self.assertEqual(sorted(self.diffed), ["caller.o", "other.o"])
@@ -354,6 +374,135 @@ class VerdictInputs(Fixture):
         self.assertEqual(code2, 1)
 
 
+class RunPlumbing(RunFixture):
+    """What run() does between loading what a diff reads and diff_all is outside the key (only load_diffing, diff_all
+    and the pool's are in it: check.DIFF_ROOTS), so it must do nothing but pass load_diffing's result on (review of
+    #1278: an edit of what reached diff_chunk, outside the key, let a later run reuse the edited code's diffs)."""
+
+    def test_run_hands_load_diffing_s_result_to_diff_all_as_it_is(self):
+        made, given = [], []
+        real_load, real_all = check.load_diffing, check.diff_all
+
+        def load_diffing(version, table, no_reloc):
+            made.append(real_load(version, table, no_reloc))
+            return made[-1]
+
+        def diff_all(pairs, diffing, *args, **kwargs):
+            given.append(diffing)
+            return real_all(pairs, diffing, *args, **kwargs)
+        with mock.patch.object(check, "load_diffing", load_diffing), mock.patch.object(check, "diff_all", diff_all):
+            self.run_check()
+        self.assertEqual(len(made), 1)
+        self.assertEqual(len(given), 1)
+        self.assertIs(given[0], made[0])
+        self.assertIs(made[0].original, self.original)
+        self.assertEqual((made[0].no_reloc, made[0].inputs), (False, "inputs"))
+
+    def test_a_handoff_file_a_killed_run_left_is_deleted(self):
+        folder = check.cache_dir("2.1.0")
+        stale = folder / check.HANDOFF.replace("*", "99999")
+        stale.write_bytes(b"left by a killed run")
+        other = folder / "diff-handoff-notes.txt"   # (not a handoff file)
+        other.write_text("kept", encoding="utf-8")
+        self.run_check()
+        self.assertFalse(stale.exists())
+        self.assertTrue(other.exists())
+
+
+class GeneratedLabels(Fixture):
+    """A generated source's declarations are not in the labels' digest (asm_labels.Labels.digest scans the
+    hand-written files), so the diff of an object whose lookups read its own generated source keeps that source's
+    labels, and a change to them re-diffs that object (review of #1278: the cached diff had outlived the label)."""
+
+    CTOR = "_ZN4test16DiffReuseLabeledC2Ev"
+    ELSE = MINOR + 0x100   # a function of the original the label may name instead, which the object does not match
+
+    def setUp(self):
+        super().setUp()
+        self.root = self.tmp.resolve()
+        gen = self.root / "src" / "reflection" / "test"
+        gen.mkdir(parents=True)
+        self.source = gen / "labeled.cpp"
+        self.label(CALLEE)
+        (self.cache / "labeled.o").write_bytes(b"labeled")
+        self.pairs = [(self.source, self.cache / "labeled.o"), self.pairs[1]]
+        made = objects()
+        made["labeled.o"] = [asmdiff.ObjFunction(self.CTOR, struct.pack("<I", RET), {})]
+
+        def read_object(path, statics=None):
+            self.diffed.append(Path(path).name)
+            return made[Path(path).name]
+        full = {**FULL, self.CTOR: "test::DiffReuseLabeled::DiffReuseLabeled()"}
+        for p in (mock.patch.object(check, "ROOT", self.root),
+                  mock.patch.object(check.asmdiff, "read_object", read_object),
+                  mock.patch.object(check, "demangle", lambda names, strip=True: {n: full.get(n, n) for n in names}),
+                  mock.patch.object(check, "labels", lambda: self.labels)):
+            p.start()
+            self.addCleanup(p.stop)
+        self.original.code[self.ELSE] = struct.pack("<I", NOP)
+        self.original.sizes[self.ELSE] = 4
+
+    def diff(self, *args, **kwargs) -> dict:
+        self.labels = check.asm_labels.Labels(self.root, files=[])   # each run reads the declarations afresh
+        return super().diff(*args, **kwargs)
+
+    def label(self, address: int) -> None:
+        self.source.write_text("struct DiffReuseLabeled {\n"
+                               f"    DiffReuseLabeled();  // fn_{address:x}\n"
+                               "};\n", encoding="utf-8")
+
+    def entry(self, out: dict) -> dict:
+        return next(e for e in out["labeled"] if e["symbol"] == self.CTOR)
+
+    def test_a_changed_label_in_its_generated_source_rediffs_the_object(self):
+        first = self.diff()
+        self.assertEqual((self.entry(first)["address"], self.entry(first)["matching"]), (CALLEE, True))
+        slot = check.read_slot(check.diff_path(self.pairs[0][1]))
+        self.assertEqual(list(slot["labels"]), ["src/reflection/test/labeled.cpp"])
+        self.assertEqual(check.read_slot(check.diff_path(self.pairs[1][1]))["labels"], {})
+        self.diff()
+        self.assertEqual(self.diffed, [])
+        self.label(self.ELSE)      # the label names another function; the object's bytes are the same
+        again = self.diff()
+        self.assertEqual(self.diffed, ["labeled.o"])
+        self.assertEqual((self.entry(again)["address"], self.entry(again)["matching"]), (self.ELSE, False))
+        self.diff()
+        self.assertEqual(self.diffed, [])
+
+
+class SetupInAWorker(Fixture):
+    """DiffSetup.prepare, as a worker of the pool runs it (here in this process): it loads what the run loaded
+    (load_diffing) and is taken only when that gives the run's key and names."""
+
+    def setup_for(self, inputs: str, names: str) -> "check.DiffSetup":
+        handoff = self.tmp / "handoff.pickle"
+        import pickle
+        handoff.write_bytes(pickle.dumps(NoLabels()))
+        return check.DiffSetup("2.1.0", False, inputs, names, str(handoff))
+
+    def prepare(self, setup) -> object:
+        table = rows()
+        with mock.patch.object(check, "load_csv", lambda: (table, {})), \
+                mock.patch.object(check.asmdiff, "Original", lambda version: self.original), \
+                mock.patch.object(check, "preload", lambda original: None), \
+                mock.patch.object(check, "diff_inputs", lambda version, t, no_reloc: f"inputs {version} {no_reloc}"), \
+                mock.patch.object(check, "_labels", None), mock.patch.object(check, "_pool_state", None):
+            check._pool_init(setup)
+            return check._pool_state
+
+    def test_the_run_s_key_is_taken(self):
+        names = check.names_digest(rows())
+        state = self.prepare(self.setup_for("inputs 2.1.0 False", names))
+        self.assertIsInstance(state, check.Diffing)
+        self.assertEqual((state.original, state.by_name, state.no_reloc, state.inputs),
+                         (self.original, check.csv_by_name(rows()), False, "inputs 2.1.0 False"))
+
+    def test_another_key_or_other_names_are_refused(self):
+        names = check.names_digest(rows())
+        self.assertIsInstance(self.prepare(self.setup_for("inputs 2.1.0 True", names)), check.InputsChanged)
+        self.assertIsInstance(self.prepare(self.setup_for("inputs 2.1.0 False", "other names")), check.InputsChanged)
+
+
 FIXTURE = """
 extern "C" int fn_7100000{n}00(int x) {{ return x * {n} + 1; }}
 extern "C" int fn_7100000{n}40(int x) {{ return x ^ {n}; }}
@@ -379,7 +528,59 @@ class FixedSetup:
     def prepare(self):
         if self.fail:
             raise check.InputsChanged("a file changed")
-        return FakeOriginal(self.code), self.by_name, True, self.inputs
+        return check.Diffing(FakeOriginal(self.code), self.by_name, True, self.inputs)
+
+
+class PoolSize(Fixture):
+    """At most one process per processor, and on Windows at most the 61 ProcessPoolExecutor takes there (review of
+    #1278: -j 64 on a 64-processor Windows runner had stopped check.py before any diff)."""
+
+    def test_pool_size(self):
+        setup = FixedSetup({}, {}, "inputs")
+        with mock.patch.object(check.os, "cpu_count", lambda: 64):
+            with mock.patch.object(check.sys, "platform", "win32"):
+                self.assertEqual(check.pool_size(64, 1000, setup), check.WINDOWS_POOL_MAX)
+                self.assertEqual(check.pool_size(8, 1000, setup), 8)
+            with mock.patch.object(check.sys, "platform", "linux"):
+                self.assertEqual(check.pool_size(64, 1000, setup), 64)
+                self.assertEqual(check.pool_size(99, 1000, setup), 64)
+            self.assertEqual(check.pool_size(64, check.POOL_MIN - 1, setup), 1)
+            self.assertEqual(check.pool_size(64, 1000, None), 1)
+
+    def test_a_windows_pool_starts_with_more_processors_than_it_takes(self):
+        class Executor:
+            """ProcessPoolExecutor as on Windows (more than 61 processes refused), the work done here."""
+            started: list[int] = []
+
+            def __init__(self, max_workers, initializer, initargs):
+                if max_workers > 61:
+                    raise ValueError("max_workers must be <= 61")
+                Executor.started.append(max_workers)
+                initializer(*initargs)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def map(self, fn, items):
+                return [fn(i) for i in items]
+        other = objects()["other.o"]
+        pairs = []
+        for i in range(200):   # (one chunk each: more chunks than processes)
+            obj = self.cache / f"o{i}.o"
+            obj.write_bytes(obj.name.encode())
+            pairs.append((self.src / "other.cpp", obj))
+        diffing = check.Diffing(self.original, check.csv_by_name(rows()), True, "inputs")
+        with mock.patch.object(check.os, "cpu_count", lambda: 64), mock.patch.object(check.sys, "platform", "win32"), \
+                mock.patch("concurrent.futures.ProcessPoolExecutor", Executor), mock.patch.object(check, "POOL_MIN", 2), \
+                mock.patch.object(check, "_pool_state", None), \
+                mock.patch.object(check.asmdiff, "read_object", lambda path, statics=None: other):
+            out, _ = check.diff_all(pairs, diffing, False, 64, FixedSetup(self.original.code, diffing.by_name,
+                                                                           "inputs"))
+        self.assertEqual(Executor.started, [check.WINDOWS_POOL_MAX])
+        self.assertEqual(len(out), 1)   # (one source: all 200 objects are other.cpp's)
 
 
 @unittest.skipUnless(check and fetch_toolchains.clang_path(buildcfg.COMPILER).is_file(),
@@ -406,7 +607,7 @@ class Pool(unittest.TestCase):
         self.addCleanup(p.stop)
 
     def run_diff(self, jobs: int, setup=None, cache: bool = False) -> dict:
-        out, reused = check.diff_all(self.pairs, self.original, {}, "inputs", True, cache, jobs, setup)
+        out, reused = check.diff_all(self.pairs, check.Diffing(self.original, {}, True, "inputs"), cache, jobs, setup)
         return out, reused
 
     def test_the_pool_diffs_as_this_process_does(self):

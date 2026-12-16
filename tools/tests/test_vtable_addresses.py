@@ -361,6 +361,33 @@ class SharedCollection(unittest.TestCase):
             changes.append(key())
         self.assertEqual(len({before, *changes}), 1 + len(changes))
 
+    def test_the_key_follows_the_code_of_check_py_collect_runs(self):
+        # (review of #1278: the key had covered check.py through diff_inputs only, which left out what collect runs
+        # besides the diff: load_csv, csv_by_name, sources, object_path)
+        real = check.diff_closure
+
+        def key(edit: tuple[str, str] | None = None) -> str:
+            def closure(text, roots=check.DIFF_ROOTS):
+                if edit is not None:
+                    self.assertIn(edit[0], text)
+                    text = text.replace(*edit)
+                return real(text, roots)
+            with mock.patch.object(check, "sources", lambda: []), \
+                    mock.patch.object(check, "load_csv", lambda: ({}, None)), \
+                    mock.patch.object(check, "diff_inputs", lambda version, rows, no_reloc: "inputs"), \
+                    mock.patch.object(check, "names_digest", lambda rows: "names"), \
+                    mock.patch.object(check, "diff_closure", closure):
+                return name_check.collection_key("2.1.0")
+        base = key()
+        self.assertEqual(base, key())
+        for old, new in (('for name in [r["name"], *asmdiff.name_aliases(r["name"])]:', 'for name in [r["name"]]:'),
+                         ('rows = {r["address"]: r for frows in files.values() for r in frows}',
+                          'rows = {r["address"]: r for frows in list(files.values())[:1] for r in frows}'),
+                         ('return sorted((ROOT / "src").rglob("*.cpp"))', 'return sorted((ROOT / "src").rglob("*.c*"))'),
+                         ('src.relative_to(ROOT / "src").with_suffix(".o")', 'src.relative_to(ROOT).with_suffix(".o")')):
+            self.assertNotEqual(base, key((old, new)), new)
+        self.assertEqual(base, key(('print("statuses written to data/functions/")', 'print("statuses written")')))
+
     def test_gen_takes_the_collection_or_collects(self):
         import gen_vtable_addresses as gen
         refs = {"A": [(A, f"src/f{i}.cpp", 0x7100000000 + i) for i in range(3)]}

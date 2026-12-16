@@ -183,6 +183,29 @@ class Lookup(unittest.TestCase):
                                                              encoding="utf-8")
         self.assertNotEqual(Labels(Path(self.tmp.name)).digest(), before)
 
+    def test_a_generated_source_read_is_taken_out_of_the_digest_and_kept_apart(self):
+        # (review of #1278: a generated source's label, read at lookup time, was in no digest of check.py's diff key)
+        root = Path(self.tmp.name)
+        gen = root / "src" / "reflection" / "g.cpp"
+        gen.parent.mkdir(parents=True)
+        gen.write_text("struct UnkGen {\n    UnkGen();  // fn_7100000500\n};\n", encoding="utf-8")
+        labels = Labels(root)
+        before = labels.digest()
+        self.assertEqual(labels.take_outside(), {})
+        self.assertEqual(labels.lookup("_ZN6UnkGenC1Ev", "UnkGen::UnkGen()", "src/reflection/g.cpp")[0], 0x7100000500)
+        self.assertEqual(labels.lookup("_ZN6UnkDupC1Ej", "UnkDup::UnkDup(unsigned int)", "src/a.cpp")[0], 0x7100000200)
+        self.assertEqual(labels.digest(), before)            # what a lookup read later is not in it
+        taken = labels.take_outside()
+        self.assertEqual(list(taken), ["src/reflection/g.cpp"])   # src/a.cpp was scanned, and is in the digest
+        self.assertEqual(labels.take_outside(), {})
+        self.assertTrue(labels.holds(taken))
+        gen.write_text("struct UnkGen {\n    UnkGen();  // fn_7100000504\n};\n", encoding="utf-8")
+        self.assertFalse(labels.holds(taken))
+        gen.write_text("struct UnkGen {\n    UnkGen();  // fn_7100000500\n};\n// a comment\n", encoding="utf-8")
+        self.assertTrue(labels.holds(taken))
+        gen.unlink()
+        self.assertFalse(labels.holds(taken))
+
 
 def bl(at: int, target: int) -> bytes:
     return struct.pack("<I", 0x94000000 | (((target - at) >> 2) & 0x3FFFFFF))

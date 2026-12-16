@@ -58,6 +58,15 @@ def address(name: str) -> int | None:
     return _cache.get(name[len(PREFIX):])
 
 
+def digest() -> str:
+    """sha256 of what address() reads, as loaded (each class with its address), not of the file: tools/check.py's diff
+    key (diff_inputs), which a count that moves alone leaves as it was."""
+    import hashlib
+    import json
+    address(PREFIX)
+    return hashlib.sha256(json.dumps(sorted(_cache.items())).encode()).hexdigest()
+
+
 def write(rows: list[dict], path: Path | None = None) -> None:
     (path or PATH).write_text(text(rows), encoding="utf-8", newline="\n")
 
