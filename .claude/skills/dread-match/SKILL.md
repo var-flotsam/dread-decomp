@@ -134,8 +134,8 @@ the statuses again; never merge them by hand. Then:
   you are the session that merges.
 - `git push -u origin <branch>`, then open the pull request with the template's headings, with the "Cost" line
   while CLAUDE.md and the template still ask for it (`.claude/skills/dread-worker-setup`, section 5, says until
-  when and how); give done before and after from `tools/progress.py` (done,
-  the headline and `U` left; `--status` adds the matching line and the table by status).
+  when and how); give done before and after from `tools/progress.py` (done, the headline and `U` left;
+  `--status` adds the matching line and the table by status).
 - **Who merges:** the coordinator of the work, by the `/dread-merge` procedure
   (`bash .claude/skills/dread-merge/merge.sh <n>`: `CLEAN` at the checked head, `--match-head-commit`), never
   `--admin`. The round's refresh is the merging session's (`.claude/skills/dread-merge`, "After a merge").
