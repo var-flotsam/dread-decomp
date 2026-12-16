@@ -352,7 +352,9 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   callee is. A label on the declaration would not do: it maps every unit's weak copy as a definition. A class's vtable resolves when `data/vtable_addresses.csv`
   records it: `tools/gen_vtable_addresses.py` derives it from the original's targets at every reference,
   only when all agree, from three source files or more, on a table no other class name reaches (rerun it
-  with `--write` after `check.py` when vtable references change). The unchecked count is a ratchet since 2026-12-01
+  with `--write` after `check.py` when a class comes or goes or its address, slots or check change; `--check`
+  lists counts that moved alone and passes them, and reads the references `name_check.py` collected from the same
+  objects when it can). The unchecked count is a ratchet since 2026-12-01
   (`data/reloc_ceiling.csv`, per function and kind; since 2026-12-10 a generated function has its own
   `generated:<addr>` row, so a rise in one generated function no longer nets against a fall in another): a rise
   prints `UNCHECKED <addr> <name> <kind> <n> > ceiling <c>: <use> <target>, ...` and fails `check.py`;

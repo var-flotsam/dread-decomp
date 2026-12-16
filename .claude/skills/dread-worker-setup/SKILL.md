@@ -118,15 +118,15 @@ fix what fails. What CI runs, by job:
   `--commits`), `decl_check.py --conflicts --base`, `struct_check.py --base`, `source_debt.py --base --enforce`,
   `lost_matches.py --base`, `fnlist_check.py --base`, `ceiling_check.py --base`, `family_read.py check --base`,
   `rename.py --check`, `rename_global.py --check`. On a push to main, the nightly run and a manual run only:
-  `documented_unknowns.py --check` and `gen_vtable_addresses.py --check-form`; on the nightly and manual runs,
-  `gen_classes.py --check` as a warning.
+  `documented_unknowns.py --check`; on the nightly and manual runs, `gen_classes.py --check` as a warning.
 - `compile` (`.github/workflows/build.yml`): the Linux tool tests when a path they read changes (any of `tools/`;
   the Windows ones run on main); when a compile input changes, `fakematch.py --unset --strict` on the sources the
   pull request changes, the port sweep, `port_sweep.py --version 2.1.0` (every source compiled for x86-64 Linux),
   and `check.py --compile-only` where the self-hosted check does not run (a fork's pull request, or while the
   variable `SELF_HOSTED_CHECK` is off).
 - `check` (`.github/workflows/check-local.yml`, self-hosted): `check.py --update` against the dump,
-  `name_check.py --strict`, the committed derived files (`data/functions/`, `data/inline_statics.csv`,
+  `name_check.py --strict`, `gen_vtable_addresses.py --check` (the file's form too; `gen_vtable_classes.py --check`
+  on the nightly and manual runs only), the committed derived files (`data/functions/`, `data/inline_statics.csv`,
   `data/reloc_ceiling.csv` and `data/equivalence.csv` as `--update` writes them), and, while the repository
   variable `SELF_HOSTED_EQUIV_PR` is `true`, the re-judge of every verdict row the pull request adds or changes,
   with no cap and no nightly re-judge (decision 6, #1275).

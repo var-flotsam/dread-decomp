@@ -346,7 +346,11 @@ input needs no second check), and since 2026-12-15 (#1268) a push skips the chec
 own check already passed on exactly the same inputs. Manual runs always run it, and a nightly run at 02:17 UTC (or a
 manual run with `nightly` ticked, which a Windows scheduled task can start, since GitHub starts the cron run hours
 late) runs `check.py --no-cache`, rebuilding and rediffing every source, so a fault in `check.py`'s caches
-(`build/check/2.1.0/*.inputs.json`, `*.diff.json`) shows up within a day; the nightly run also writes the daily
+(`build/check/2.1.0/*.inputs.json`; `*.diff.json` and the older `*.diff-1.json`, `*.diff-2.json`, each kept under
+every byte of the code `check.py` imports, what every diff reads and the names the object looked up; and
+`name_check_vtables.json`, the vtable references `name_check.py` collected for `gen_vtable_addresses.py --check`)
+shows up within a day; a run that stops with `CodeChanged` ("run it again") kept no diff made after the code
+changed. The nightly run also writes the daily
 progress figures. The `check.py` step stops at two hours. `tools/tests/test_decomp_paths.py` derives what `check.py`
 depends on (every `tools/` module it imports, transitively, and the `data/` files they name) and
 fails when one is missing from `DECOMP_PATHS`; a file `check.py` reads some other way still has to be
