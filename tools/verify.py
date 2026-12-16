@@ -2,7 +2,7 @@
 """One-command gate: regenerate, check, report progress and the content rules, in a few lines.
 
 Runs, in order:
-  1. the generators named with --regen, in the order CLAUDE.md lists them
+  1. the generators named with --regen, in the order of GENERATORS below
      (gen_class_getters, gen_fields, gen_classes, gen_reflection, gen_types, gen_statics, gen_clones,
      gen_tables, gen_lift; gen_class_getters writes include/base/reflection/UnkClassGetters.h from
      data/functions/ alone; gen_fields writes data/reflection_fields.csv, which gen_classes reads;

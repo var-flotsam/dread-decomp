@@ -294,7 +294,7 @@ MINOR = "m"                    # only with --minors, and never a proved one (las
 
 def proved_addresses() -> frozenset[int]:
     """The functions with a `proved` verdict under today's rules (tools/equiv_test.py's addresses_with): verified
-    equivalent, tier 2, whose match is the permuter's to find, not a model's (CLAUDE.md, "Proof tiers")."""
+    equivalent, tier 2, whose match is the permuter's to find, not a model's (CLAUDE.md, "Purpose and completion", proof tiers)."""
     import equiv_test
     return equiv_test.addresses_with(equiv_test.PROVED)
 

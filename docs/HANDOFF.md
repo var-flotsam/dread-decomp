@@ -5,8 +5,8 @@ The current state in one screen, for the next developer, human or AI. Rules: `CL
 findings: `docs/JOURNAL.md` and its rolled-over parts (`docs/JOURNAL_through_*.md`; a tracked file may not pass
 1 MB). Open work in detail: the follow-ups index, `docs/reviews/2026-12-01/followups.md` (one line an item).
 
-**Who edits this page:** only the session that merges a round of pull requests, after the merge. Feature
-branches add a journal entry instead. Keep it to about 100 lines (the `policy` job fails it past 110 lines or
+**Who edits this page:** only the session that merges a round of pull requests, after the merge. A feature
+branch's pull request description is its record. Keep it to about 100 lines (the `policy` job fails it past 110 lines or
 12 KB, `tools/doc_sizes.py`): detail goes in the journal or a follow-ups item, with a pointer from here.
 
 Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151AF2CEF93DC1`.
@@ -25,7 +25,7 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   Nearest first: the generated sources' opening comment ((bn), in progress), a targeted read of what #1053
   moved ((bu)), names for the members that hold `reflection-open` ((bm), (ac), (bb), (bh)), #1054's layout
   disagreements ((bt)), the unreconciled `O` counts ((bv)); the rest of the queue heads the index. The lean
-  line is parked below `lined` 0.4871 for 1 to 4 KB functions, and large functions are parked as model work. The
+  line is parked below `lined` 0.4871 for 1 to 4 KB functions; larger functions open one similarity slice at a time (decision 2 of 2026-12-15). The
   #935 minors' last mile stops at 3 attempts a function or 15 tries in a row without a match. Lean admission
   (no reference match and `lined` under 0.50 is not queued) and Sonnet-first plans are merged (#1189);
   `coord.py finish` (#1190) is merged but not yet run on a real batch.
