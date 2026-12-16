@@ -87,22 +87,29 @@ class PinnedUses(unittest.TestCase):
         self.assertEqual(found(self.CODE, uses={}), ["ns::CVar::field_0xa9"])
         self.assertEqual(list(du.variable_ties(du.strip(self.CODE), TABLE).values()), ["ns::CVar::field_0xa9"])
 
-    def files(self, files: dict[str, str], uses: str) -> list[str]:
+    def files(self, files: dict[str, str], uses: str, check: bool = False) -> list[str]:
         with tree(HEADER, files) as d:
-            return du.uses_problems([dict(ROW, uses=uses)], Path(d))
+            if check:
+                return du.problems([dict(ROW, uses=uses)], Path(d))
+            return du.unlisted_uses([dict(ROW, uses=uses)], Path(d))
 
-    def test_a_use_in_a_file_not_acknowledged_fails(self):
-        got = self.files({"src/a.cpp": "void f(ns::CVar* v) {\n    v->field_0xa9 = 1;\n}\n",
-                          "src/b.cpp": "void g(Other* v) { v->field_0xa9 = 1; }\n"}, "")
+    def test_a_use_in_a_file_not_acknowledged_is_reported(self):
+        files = {"src/a.cpp": "void f(ns::CVar* v) {\n    v->field_0xa9 = 1;\n}\n",
+                 "src/b.cpp": "void g(Other* v) { v->field_0xa9 = 1; }\n"}
+        got = self.files(files, "")
         self.assertEqual(len(got), 1, got)
         self.assertTrue(got[0].startswith("src/a.cpp:2: a use of ns::CVar::field_0xa9 through a variable"), got)
         self.assertEqual(self.files({"src/a.cpp": "void f(ns::CVar* v) { v->field_0xa9 = 1; }\n"}, "src/a.cpp"), [])
+        # the 2026-12-15 friction audit, package 14: reported, never a --check failure
+        self.assertEqual(self.files(files, "", check=True), [])
 
-    def test_a_stale_acknowledgement_fails(self):
-        got = self.files({"src/a.cpp": "void f(Other* v) { v->field_0xa9 = 1; }\n"}, "src/a.cpp src/gone.cpp")
+    def test_a_stale_acknowledgement_is_reported(self):
+        files = {"src/a.cpp": "void f(Other* v) { v->field_0xa9 = 1; }\n"}
+        got = self.files(files, "src/a.cpp src/gone.cpp")
         self.assertEqual(len(got), 2, got)
         self.assertTrue(all("stale" in g for g in got), got)
         self.assertTrue(any("lists src/a.cpp" in g for g in got) and any("lists src/gone.cpp" in g for g in got))
+        self.assertEqual(self.files(files, "src/a.cpp src/gone.cpp", check=True), [])
 
     def test_the_column_s_form(self):
         self.assertIn("is not a source file", du.row_problems([dict(ROW, uses="orig/x.cpp")])[0])
@@ -590,8 +597,10 @@ class QualifiedNames(unittest.TestCase):
         files = {"src/reflection/k.cpp": self.GENERATED + "void f(CCutSceneDef::CActorDef* a);\n",
                  "include/reflected/CCutSceneDef.h": "#pragma once\n" + self.NESTED,
                  "src/game/a.cpp": "void f(CActorDef* a) { a->field_0x68 = 1; }\n"}
-        got = self.check(files)
-        self.assertEqual(len(got), 1, got)   # the use through a variable is pinned as before
+        self.assertEqual(self.check(files), [])   # the use through a variable is reported only (unlisted_uses)
+        with tree(None, dict({self.HEADER: self.DEF}, **files)) as d:
+            got = du.unlisted_uses([self.ROW], Path(d))
+        self.assertEqual(len(got), 1, got)
         self.assertTrue(got[0].startswith("src/game/a.cpp:1: a use of CActorDef::field_0x68 through a variable"), got)
         self.assertEqual(self.check(files, [dict(self.ROW, uses="src/game/a.cpp")]), [])
         with tree(None, dict({self.HEADER: self.DEF}, **files)) as d:
@@ -655,7 +664,7 @@ class QualifiedNames(unittest.TestCase):
         self.assertEqual(self.ties(code), ["CActorDef::field_0x68"])   # no tree: nothing shows the other class
         self.assertEqual(self.ties(code, files={"src/reflection/k.cpp": self.GENERATED}), [])
         with tree(None, {self.HEADER: self.DEF, "src/reflection/k.cpp": self.GENERATED, "src/a.cpp": code}) as d:
-            self.assertEqual(du.uses_problems([self.ROW], Path(d)), [])   # nothing tied, nothing to pin
+            self.assertEqual(du.unlisted_uses([self.ROW], Path(d)), [])   # nothing tied, nothing to report
 
     def test_and_vice_versa(self):
         code = self.DEF + self.NESTED + "void f(CActorDef* a, CCutSceneDef::CActorDef* b) { a->field_0x68 = 1; }\n" \

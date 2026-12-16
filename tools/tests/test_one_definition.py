@@ -331,12 +331,36 @@ class Known(unittest.TestCase):
         rows = {("BODIES", "_Z1kf"): {"count": 2, "sources": {"a", "b", "c"}, "reason": "r"}}
         found = {"kind": "BODIES", "name": "_Z1kf", "sources": ["a", "b", "c"], "groups": [["a", "b"], ["c"]]}
         self.assertEqual(od.judge([found], rows), [""])
-        more = dict(found, sources=["a", "b", "c", "d"], groups=[["a", "b", "d"], ["c"]])
-        self.assertIn("units its row does not list: d", od.judge([more], rows)[0])
-        self.assertIn("units its row does not list: d", od.judge([more], rows, partial=True)[0])
+        self.assertEqual(od.joined(found, rows), [])
         fewer = dict(found, sources=["a", "c"], groups=[["a"], ["c"]])
         self.assertIn("take off its row: b", od.judge([fewer], rows)[0])
         self.assertEqual(od.judge([fewer], rows, partial=True), [""])
+
+    def test_a_unit_the_row_does_not_list_joins_it(self):
+        # The 2026-12-15 friction audit, package 14: a new unit repeating a known body, or bringing another body,
+        # joins the known row and passes; a name not in the list still fails.
+        rows = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1kf,2,a b | c,r\n")
+        found = {"kind": "BODIES", "name": "_Z1kf", "sources": ["a", "b", "c"], "groups": [["a", "b"], ["c"]]}
+        same = dict(found, sources=["a", "b", "c", "d"], groups=[["a", "b", "d"], ["c"]])
+        other = dict(found, sources=["a", "b", "c", "d"], groups=[["a", "b"], ["c"], ["d"]])
+        for joining in (same, other):
+            self.assertEqual(od.judge([joining], rows), [""])
+            self.assertEqual(od.judge([joining], rows, partial=True), [""])
+            self.assertEqual(od.joined(joining, rows), ["d"])
+        # a listed unit that now defines the name another way is no join
+        split = dict(found, groups=[["a"], ["b"], ["c"]])
+        self.assertIn("the units its row lists define it 3 ways now", od.judge([split], rows)[0])
+        moved = dict(found, sources=["a", "b", "c", "d"], groups=[["a", "d"], ["b", "c"]])
+        self.assertIn("grouped otherwise", od.judge([moved], rows)[0])
+        # a listed unit gone still lowers the row, joins or not
+        gone = dict(found, sources=["a", "c", "d"], groups=[["a", "d"], ["c"]])
+        self.assertIn("take off its row: b", od.judge([gone], rows)[0])
+        self.assertEqual(od.judge([dict(found, name="_Z1gf")], rows), ["not in the known list"])
+        self.assertEqual(od.joined(dict(found, name="_Z1gf"), rows), [])
+        strong = od.parse_known("kind,name,count,sources,reason\nSTRONG,g_x,2,a b,r\n")
+        both = {"kind": "STRONG", "name": "g_x", "sources": ["a", "b", "c"]}
+        self.assertEqual(od.judge([both], strong), [""])
+        self.assertEqual(od.joined(both, strong), ["c"])
 
     def test_judge_by_groups(self):
         rows = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1kf,2,a b | c,r\n")
@@ -379,59 +403,81 @@ class Known(unittest.TestCase):
             return {"count": count, "sources": set().union(*groups), "groups": groups, "reason": "r"}
 
         lowered = {("BODIES", "_Z1kf"): row("a | b")}
-        self.assertEqual(od.ratchet(base, lowered), [])
-        raised = {**base, ("BODIES", "_Z1gf"): row("a | b", 3)}
-        self.assertEqual(len(od.ratchet(base, raised)), 1)
-        self.assertIn("raised from 2 to 3", od.ratchet(base, raised)[0])
+        self.assertEqual(od.ratchet(base, lowered), ([], []))
         added = {**base, ("TYPES", "g_x"): row("a | b")}
-        self.assertIn("a new row", od.ratchet(base, added)[0])
-        # a new unit repeating a known body, at the same count
-        unit_added = {**base, ("BODIES", "_Z1gf"): row("a d | b")}
-        self.assertEqual(od.ratchet(base, unit_added), ["BODIES _Z1gf: units added: d"])
-        swapped = {**base, ("BODIES", "_Z1gf"): row("a | d")}
-        self.assertEqual(len(od.ratchet(base, swapped)), 1)  # no git to ask: no rename
+        self.assertIn("a new row", od.ratchet(base, added)[0][0])
+        # a count raised by a new unit with its own body is a join
+        joined = {**base, ("BODIES", "_Z1gf"): row("a | b | c", 3)}
+        self.assertEqual(od.ratchet(base, joined), ([], ["BODIES _Z1gf: joined by c (count 2 -> 3)"]))
+        # a listed unit that defines the name another way now: the base's units counted more ways
+        was = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1gf,2,a b | c,r\n")
+        split = {("BODIES", "_Z1gf"): row("a | b | c", 3)}
+        self.assertIn("counted 3 ways now, 2 at the base", od.ratchet(was, split)[0][0])
 
-    def test_the_rename_exception(self):
+    def test_units_join_a_known_row(self):
+        # The 2026-12-15 friction audit, package 14: a row may gain units, at the same count or with the ways they
+        # bring; a renamed unit is a join too (the old unit lost, the new one added).
         base = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1gf,2,a q | b,r\nBODIES,_Z1hf,2,a | q,r\n")
 
-        def head(gf, hf):
-            text = f"kind,name,count,sources,reason\nBODIES,_Z1gf,2,{gf},r\nBODIES,_Z1hf,2,{hf},r\n"
+        def head(gf, hf, gf_count=2):
+            text = f"kind,name,count,sources,reason\nBODIES,_Z1gf,{gf_count},{gf},r\nBODIES,_Z1hf,2,{hf},r\n"
             return od.parse_known(text)
 
-        class FakeTree:
-            def __init__(self, files, same=()):
-                self.files, self.same = set(files), set(same)
+        self.assertEqual(od.ratchet(base, head("a q | b", "a | q")), ([], []))
+        self.assertEqual(od.ratchet(base, head("a q d | b", "a | q")), ([], ["BODIES _Z1gf: joined by d"]))
+        self.assertEqual(od.ratchet(base, head("a q | b | d", "a | q", 3)),
+                         ([], ["BODIES _Z1gf: joined by d (count 2 -> 3)"]))
+        # q renamed to p in both rows
+        self.assertEqual(od.ratchet(base, head("a p | b", "a | p")),
+                         ([], ["BODIES _Z1gf: joined by p", "BODIES _Z1hf: joined by p"]))
 
-            def existed(self, path):
-                return path in {"a", "b", "q"}
+    def test_a_count_is_raised_only_by_the_ways_joining_units_bring(self):
+        # The count is read as written: groups unchanged under a higher count are no join.
+        base = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1gf,2,a q | b,r\nSTRONG,g_x,2,a b,r\n")
 
-            def exists(self, path):
-                return path in self.files
+        def head(gf, gf_count, x="a b", x_count=2):
+            return od.parse_known(f"kind,name,count,sources,reason\nBODIES,_Z1gf,{gf_count},{gf},r\n"
+                                  f"STRONG,g_x,{x_count},{x},r\n")
+        # R2: the count raised, the groups as they were
+        failures, joins = od.ratchet(base, head("a q | b", 3))
+        self.assertEqual(failures, ["BODIES _Z1gf: count raised from 2 to 3, and the units that joined it bring 0 "
+                                    "ways (at most 2)"])
+        self.assertEqual(joins, [])
+        # R2b: one unit joins with a body of its own (one way) and the count goes up by two
+        failures, joins = od.ratchet(base, head("a q | b | d", 4))
+        self.assertEqual(failures, ["BODIES _Z1gf: count raised from 2 to 4, and the units that joined it bring 1 "
+                                    "ways (at most 3)"])
+        self.assertEqual(joins, ["BODIES _Z1gf: joined by d (count 2 -> 4)"])
+        # a unit that joins a listed body brings no way
+        self.assertIn("count raised from 2 to 3", od.ratchet(base, head("a q d | b", 3))[0][0])
+        # J5: one unit with a body of its own, the count up by one: a join
+        self.assertEqual(od.ratchet(base, head("a q | b | d", 3)), ([], ["BODIES _Z1gf: joined by d (count 2 -> 3)"]))
+        # two units joining, each with a body of its own, and one with a listed body
+        self.assertEqual(od.ratchet(base, head("a q e | b | d | f", 4))[0], [])
+        # a STRONG row counts objects: each unit that joins brings one
+        self.assertEqual(od.ratchet(base, head("a q | b", 2, "a b c", 3)),
+                         ([], ["STRONG g_x: joined by c (count 2 -> 3)"]))
+        self.assertIn("STRONG g_x: count raised from 2 to 4", od.ratchet(base, head("a q | b", 2, "a b c", 4))[0][0])
+        self.assertIn("STRONG g_x: count raised from 2 to 3", od.ratchet(base, head("a q | b", 2, "a b", 3))[0][0])
 
-            def same_content(self, old, new):
-                return (old, new) in self.same
-
-        # q renamed to p: q is gone, p beside the same unit (a q -> a p) and, alone in its group, with q's bytes
-        renamed = FakeTree({"a", "b", "p"}, same={("q", "p")})
-        self.assertEqual(od.ratchet(base, head("a p | b", "a | p"), renamed), [])
-        # the same bytes are needed where p is alone in its group
-        self.assertEqual(od.ratchet(base, head("a p | b", "a | p"), FakeTree({"a", "b", "p"})),
-                         ["BODIES _Z1hf: units added: p"])
-        # p in another group than q was (another body)
-        self.assertEqual(od.ratchet(base, head("a | b p", "a | p"), renamed), ["BODIES _Z1gf: units added: p"])
-        # the trade: q fixed (still in the tree, off the row) and a new file p repeating the known body
-        traded = FakeTree({"a", "b", "q", "p"}, same={("q", "p")})
-        self.assertEqual(od.ratchet(base, head("a p | b", "a | p"), traded),
-                         ["BODIES _Z1gf: units added: p", "BODIES _Z1hf: units added: p"])
-        # a path that existed at the base is never a rename
-        self.assertEqual(od.ratchet(base, head("a | b", "a | b"), FakeTree({"a", "b"}, same={("q", "b")})),
-                         ["BODIES _Z1hf: units added: b"])
+    def test_a_row_that_lists_no_units_is_refused(self):
+        # With no units every unit would join the row, so it would pass any finding of its name.
+        for sources in ("", " | ", '""'):
+            with self.assertRaises(SystemExit) as caught:
+                od.parse_known(f"kind,name,count,sources,reason\nBODIES,_Z1gf,0,{sources},r\n")
+            self.assertIn("BODIES _Z1gf lists no units", str(caught.exception))
+        rows = {("BODIES", "_Z1gf"): {"count": 0, "sources": set(), "groups": [], "reason": "r"}}
+        found = {"kind": "BODIES", "name": "_Z1gf", "sources": ["a", "b"], "groups": [["a"], ["b"]]}
+        self.assertEqual(od.judge([found], rows), ["its row lists no units: list the units that define it"])
+        self.assertEqual(od.judge([found], rows, partial=True), ["its row lists no units: list the units that define it"])
 
     def test_an_old_list_without_sources(self):
         old = od.parse_known("kind,name,count,reason\nBODIES,_Z1gf,2,r\n")
         self.assertEqual((old[("BODIES", "_Z1gf")]["sources"], old[("BODIES", "_Z1gf")]["groups"]), (None, None))
         head = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1gf,2,a d | b,r\n")
-        self.assertEqual(od.ratchet(old, head), [])
+        self.assertEqual(od.ratchet(old, head), ([], []))
+        raised = od.parse_known("kind,name,count,sources,reason\nBODIES,_Z1gf,3,a | d | b,r\n")
+        self.assertIn("raised from 2 to 3", od.ratchet(old, raised)[0][0])
 
     def test_known_at(self):
         # The list is looked for with changed_paths.files (unquoted names) and read with `git show`.

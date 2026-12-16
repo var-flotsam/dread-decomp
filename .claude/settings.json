@@ -171,6 +171,10 @@
       "Bash(gh repo delete *)",
       "Bash(git reset --hard *)",
       "Bash(git clean *)",
+      "Bash(git reset --hard)",
+      "Bash(git -C * reset --hard*)",
+      "Bash(git -C * clean *)",
+      "Bash(git -c * clean *)",
       "PowerShell(gh *--admin*)",
       "PowerShell(git *--no-verify*)",
       "PowerShell(git commit -n*)",
@@ -185,26 +189,15 @@
       "PowerShell(git push * archive *)",
       "PowerShell(gh repo delete *)",
       "PowerShell(git reset --hard *)",
+      "PowerShell(git reset --hard)",
+      "PowerShell(git -C * reset --hard*)",
+      "PowerShell(git -C * clean *)",
+      "PowerShell(git -c * clean *)",
       "PowerShell(git clean *)"
-    ]
-  },
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "f=\"${CLAUDE_PROJECT_DIR:-.}/tools/hooks/home_path_hook.py\"; [ -f \"$f\" ] || exit 0; py=$(command -v python || command -v python3) || exit 0; \"$py\" \"$f\" || exit 0",
-            "timeout": 10
-          }
-        ]
-      }
     ]
   },
   "disableClaudeAiConnectors": true,
   "enabledPlugins": {
-    "claude-code-setup@claude-plugins-official": false,
     "claude-security@claude-plugins-official": false,
     "desktop-commander@claude-plugins-official": false
   }
