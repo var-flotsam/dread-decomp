@@ -290,9 +290,9 @@ structured exception handling wait until Linux reaches the title screen; that se
 - **Matching work order:** hubs first (`tools/hubs.py`, boot slice first), then "ready" functions
   whose callees are all matched, because each hub matched with a canonical header unblocks dozens
   of typed callers and replaces that many lifted ones. Choose by what the running build calls.
-  *Superseded:* since 2026-12-15 any `U` function may enter a batch by similarity to matched code
-  (`prepare.py --all --order nearest`), and the boot path has no priority of its own (`CLAUDE.md`,
-  "Order of work").
+  *Superseded:* since 2026-12-15 any `U` function may enter a batch, ranked by similarity to matched
+  code (`prepare.py --all --order nearest`), not by hubs or what the running build calls
+  (`docs/reference.md`, "The batch pool and its pacing").
 - **Generators:** `gen_reflection`, `gen_clones`, `gen_statics`, `gen_tables` go into maintenance
   (regenerate when needed). `gen_lift` becomes the coverage tool of Route B and gets the only new
   generator work. *Superseded:* a generator is finished by making its output readable (owner,
