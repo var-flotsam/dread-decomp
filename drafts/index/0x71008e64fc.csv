@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008e64fc,716,drafts/game/UnkTU1383/UnkTU1383_Place_l8e64fc.cpp,operations,87.7,22,lean-m,only stack slot assignment differs in the attachment branch (76cec scale result; 6254 temps share other slots)
+0x71008e64fc,716,drafts/game/UnkTU1383/UnkTU1383_Place_l8e64fc.cpp,operations,95.0,9,anyu1220,stack slots now match; fn_710020ca64 gets node+0x20 (a member of node at 0x20); not node itself; so the final

@@ -2830,8 +2830,8 @@ address,size,name,name_source,subsystem,status
 0x71006710f4,60,fn_71006710f4,unknown,unknown,O
 0x7100671130,204,fn_7100671130,unknown,unknown,O
 0x71006711fc,76,fn_71006711fc,unknown,unknown,O
-0x7100671248,504,fn_7100671248,unknown,unknown,U
-0x7100671440,504,fn_7100671440,unknown,unknown,U
+0x7100671248,504,fn_7100671248,unknown,unknown,O
+0x7100671440,504,fn_7100671440,unknown,unknown,O
 0x7100671638,352,fn_7100671638,unknown,unknown,O
 0x7100671798,12,fn_7100671798,unknown,unknown,O
 0x71006717a4,24,fn_71006717a4,unknown,unknown,O

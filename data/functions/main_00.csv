@@ -2657,7 +2657,7 @@ address,size,name,name_source,subsystem,status
 0x710009a520,148,fn_710009a520,unknown,engine/reflection?,O
 0x710009a5b4,300,fn_710009a5b4,unknown,engine/reflection?,O
 0x710009a6e0,368,fn_710009a6e0,unknown,engine/reflection?,O
-0x710009a850,664,fn_710009a850,unknown,engine/reflection?,U
+0x710009a850,664,fn_710009a850,unknown,engine/reflection?,O
 0x710009aae8,272,fn_710009aae8,unknown,engine/reflection?,O
 0x710009abf8,304,fn_710009abf8,unknown,engine/reflection?,O
 0x710009ad28,36,fn_710009ad28,unknown,engine/reflection?,O
@@ -4565,7 +4565,7 @@ address,size,name,name_source,subsystem,status
 0x71000ce19c,356,fn_71000ce19c,unknown,engine/reflection?,O
 0x71000ce300,412,fn_71000ce300,unknown,engine/reflection?,O
 0x71000ce49c,360,fn_71000ce49c,unknown,engine/reflection?,O
-0x71000ce604,316,fn_71000ce604,unknown,engine/reflection?,U
+0x71000ce604,316,fn_71000ce604,unknown,engine/reflection?,O
 0x71000ce740,344,fn_71000ce740,unknown,engine/reflection?,O
 0x71000ce898,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::global::CStrId>>::Begin,reflection,engine/reflection,O
 0x71000ce8a4,20,fn_71000ce8a4,unknown,engine/reflection?,O
@@ -4664,7 +4664,7 @@ address,size,name,name_source,subsystem,status
 0x71000d0958,356,fn_71000d0958,unknown,engine/reflection?,O
 0x71000d0abc,412,fn_71000d0abc,unknown,engine/reflection?,O
 0x71000d0c58,360,fn_71000d0c58,unknown,engine/reflection?,O
-0x71000d0dc0,316,fn_71000d0dc0,unknown,engine/reflection?,U
+0x71000d0dc0,316,fn_71000d0dc0,unknown,engine/reflection?,O
 0x71000d0efc,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::global::CFilePathStrId>>::Begin,reflection,engine/reflection,O
 0x71000d0f08,20,fn_71000d0f08,unknown,engine/reflection?,O
 0x71000d0f1c,216,fn_71000d0f1c,unknown,engine/reflection?,O

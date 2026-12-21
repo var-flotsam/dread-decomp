@@ -44,16 +44,32 @@ struct UnkLightPlacer_8e64fc {
 static_assert(__builtin_offsetof(UnkLightPlacer_8e64fc, offset) == 0x1c, "");
 static_assert(__builtin_offsetof(UnkLightPlacer_8e64fc, node) == 0x120, "");
 
-// The position a light of this kind takes from a transform matrix.
-static inline base::math::Vector3 LightPosition(const base::math::Matrix44& m, s32 kind) {
-    base::math::Vector3 translation(m.m[3], m.m[7], m.m[11]);
+// The translation column of a transform matrix.
+static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
+    return base::math::Vector3(m.m[3], m.m[7], m.m[11]);
+}
+
+// The position a light of this kind takes from a translation.
+static inline base::math::Vector3 PositionFor(const base::math::Vector3& translation, s32 kind) {
     return fn_71008e6254(&translation, kind);
 }
 
-// The rotation a light of this kind takes from a matrix with no scale.
-static inline UnkVec3_b42 LightRotation(const base::math::Matrix44& unscaled, s32 kind) {
-    base::math::Vector3 angles = fn_7100076acc(reinterpret_cast<const Transform*>(&unscaled));
+static inline base::math::Vector3 AnglesOf(const base::math::Matrix44& m) {
+    return fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+}
+
+// The rotation a light of this kind takes from rotation angles.
+static inline UnkVec3_b42 ForKind(const base::math::Vector3& angles, s32 kind) {
     return fn_71008e62b8(reinterpret_cast<const UnkVec3_b42*>(&angles), kind);
+}
+
+// A point turned by a rotation matrix.
+static inline base::math::Vector3 Turn(const base::math::Matrix44& rotation, const base::math::Vector3& v) {
+    return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &v);
+}
+
+static inline base::math::Vector3 Add(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
 // The target's rotation matrix: its matrix without translation, the scale divided out.
@@ -82,8 +98,8 @@ void fn_71008e64fc(UnkLightPlacer_8e64fc* self) {
 
     base::math::Vector3 offset = self->offset;
     s32 kind = self->source->kind;
-    base::math::Vector3 pos = LightPosition(self->target->matrix, kind);
-    UnkVec3_b42 rot = LightRotation(Unscaled(self->target), kind);
+    base::math::Vector3 pos = PositionFor(Translation(self->target->matrix), kind);
+    UnkVec3_b42 rot = ForKind(AnglesOf(Unscaled(self->target)), kind);
 
     const base::global::CStrId& name = self->source->name;
     UnkEntity* entity;
@@ -93,15 +109,12 @@ void fn_71008e64fc(UnkLightPlacer_8e64fc* self) {
             base::math::Vector3 scale = fn_7100076cec(reinterpret_cast<Transform*>(&world));
             if (scale.x != 0.0f && scale.y != 0.0f && scale.z != 0.0f)
                 fn_71000774fc(reinterpret_cast<Transform*>(&world));
-            pos = LightPosition(world, kind);
-            rot = LightRotation(fn_7100076e30(world), kind);
+            pos = PositionFor(Translation(world), kind);
+            rot = ForKind(AnglesOf(fn_7100076e30(world)), kind);
         }
     }
 
     UnkMatrixNode* node = self->node;
-    base::math::Matrix44 rotation = fn_7100078e54(rot.x, rot.y, rot.z);
-    base::math::Vector3 turned =
-        TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &offset);
-    base::math::Vector3 placed(pos.x + turned.x, pos.y + turned.y, pos.z + turned.z);
+    base::math::Vector3 placed = Add(pos, Turn(fn_7100078e54(rot.x, rot.y, rot.z), offset));
     fn_710020ca64(node, &placed);
 }

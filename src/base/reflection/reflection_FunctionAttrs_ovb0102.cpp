@@ -16,7 +16,6 @@
 #include "types.h"
 
 // An attribute container's destructor (0x38 bytes; base/UnkCloneHelpers.h).
-void fn_710009abf8(void* attrs);
 
 // A reflected function's parameter attribute container: a keyed array of values with its growth
 // settings, and two more words.

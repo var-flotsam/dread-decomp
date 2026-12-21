@@ -19,3 +19,5 @@ extern base::global::CStrId g_unk_71726c4118 __attribute__((visibility("hidden")
 extern base::global::CStrId g_unk_71726c4120 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726c4130 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726c4140 __attribute__((visibility("hidden")));
+void* fn_7100405ba0(void* object);
+void* fn_7100405c7c(void* object);

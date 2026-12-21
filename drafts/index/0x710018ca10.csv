@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710018ca10,1248,drafts/game/UnkTU210/fn_710018ca10.cpp,operations,25.6,225,lean-r2kh,original's vertex stores alias everything (corners; positions; index and the indices pointer reload after each
+0x710018ca10,1248,drafts/game/UnkTU210/UnkTU210_Billboards_l18ca10.cpp,match,100.0,0,anyu1220,matches; held: 1 declaration problem: src/game/UnkTU210/UnkTU210_Billboards_l18ca10.cpp:17 fn_710016fa84: void fn_710016fa84(UnkOwner_710016fa84*; const CVector3D*; const CVector3D*; CVector3D*; CVector3D*) -> de...

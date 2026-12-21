@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100afb024,660,drafts/game/GUI/CCopySlotButton/fn_7100afb024.cpp,operations,24.6,124,lean-sib2,slot entry index: original is a 64-bit (slot*4+1; default 1) form with csinc after bfi; draft frame and rest l
+0x7100afb024,660,drafts/game/GUI/CCopySlotButton/CCopySlotButton_Press_lafb024.cpp,operations,24.7,124,anyu1220,slot index expr (sxtb w8; bfi x9 #2; csinc) not reproduced; compiler narrows s8 slot to and 0xff/sbfiz; early

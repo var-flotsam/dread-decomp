@@ -1,29 +1,12 @@
 // sound::CMusicManager::CTunableMusicManager's unit: resets the manager's tuning fields, registers its states with
 // its two state machines, then asks both machines for state 1 and stores the flag it is given.
 // Names and layouts are placeholders.
+#include "game/UnkMusicState.h"
 #include "game/UnkStateMachineFind.h"
 #include "types.h"
 
 void fn_7100fd51a0();
 struct UnkMusicMachine_lfd4db8;
-struct UnkMusicState_lfd4db8;
-
-void fn_7100fcfe14(UnkMusicState_lfd4db8* state);
-
-struct UnkMusicState_lfd4db8 {
-    void** vtable;
-    UnkMusicMachine_lfd4db8* machine;
-    u32 id;
-    u8 pad_0x14[0x30 - 0x14];
-
-    void Enter(u32 previous_id) {
-        reinterpret_cast<void (*)(UnkMusicState_lfd4db8*, u32)>(vtable[0x10 / 8])(this, previous_id);
-    }
-    void Leave(bool changing) {
-        reinterpret_cast<void (*)(UnkMusicState_lfd4db8*, bool)>(vtable[0x18 / 8])(this, changing);
-    }
-};
-static_assert(sizeof(UnkMusicState_lfd4db8) == 0x30, "layout");
 
 static const u32 kNoState_lfd4db8 = 0x7fffffff;
 

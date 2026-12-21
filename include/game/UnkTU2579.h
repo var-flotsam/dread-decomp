@@ -5,3 +5,6 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern char g_unk_7101caa278[];
+
+struct UnkHearingStimulusDefs;
+void fn_7100f02c84(UnkHearingStimulusDefs* self);  // the base class's constructor

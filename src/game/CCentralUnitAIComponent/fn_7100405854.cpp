@@ -8,14 +8,13 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"
+#include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCentralUnitPart_l405854;
 struct UnkRinkaUnit_b61;
-void* fn_7100405ba0(void* object);
-void* fn_7100405c7c(void* object);
 void CRinkaUnitComponent_RequestState2WithOwnRinkaType(UnkRinkaUnit_b61* self, u32 a);
 template <u32 Offset>
 struct UnkSmOwner_A2_b63;

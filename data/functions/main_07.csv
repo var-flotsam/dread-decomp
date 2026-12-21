@@ -3680,7 +3680,7 @@ address,size,name,name_source,subsystem,status
 0x71007b7ef8,112,fn_71007b7ef8,unknown,game/components?,O
 0x71007b7f68,172,fn_71007b7f68,unknown,game/components?,O
 0x71007b8014,260,fn_71007b8014,unknown,game/components?,O
-0x71007b8118,476,fn_71007b8118,unknown,game/components?,U
+0x71007b8118,476,fn_71007b8118,unknown,game/components?,O
 0x71007b82f4,604,fn_71007b82f4,unknown,game/components?,O
 0x71007b8550,556,fn_71007b8550,unknown,game/components?,O
 0x71007b877c,472,fn_71007b877c,unknown,game/components?,O
@@ -4521,7 +4521,7 @@ address,size,name,name_source,subsystem,status
 0x71007d5b40,36,fn_71007d5b40,unknown,game/components?,O
 0x71007d5b64,120,fn_71007d5b64,unknown,game/components?,O
 0x71007d5bdc,216,fn_71007d5bdc,unknown,game/components?,U
-0x71007d5cb4,216,fn_71007d5cb4,unknown,game/components?,U
+0x71007d5cb4,216,fn_71007d5cb4,unknown,game/components?,O
 0x71007d5d8c,300,CEscapeSequenceExplosionComponent_GetObjectListForExplosionType,inferred,game/components?,O
 0x71007d5eb8,28,CEscapeSequenceExplosionComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71007d5ed4,132,fn_71007d5ed4,unknown,game/components?,O

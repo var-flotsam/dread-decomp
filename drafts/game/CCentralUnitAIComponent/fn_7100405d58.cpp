@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"
+#include "game/CCentralUnitAIComponent.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -14,7 +15,6 @@
 
 struct UnkCentralUnitPart_l405d58;
 struct UnkRinkaUnit_b61;
-void* fn_7100405ba0(void* object);
 void CRinkaUnitComponent_SetKindAndRequestState2(UnkRinkaUnit_b61* self, u32 a, u32 b);
 
 // The central unit's tunable (CTunableCharClassCentralUnitAIComponent).

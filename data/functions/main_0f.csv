@@ -20,7 +20,7 @@ address,size,name,name_source,subsystem,status
 0x7100f025c0,152,fn_7100f025c0,unknown,unknown,O
 0x7100f02660,224,fn_7100f02660,unknown,unknown,O
 0x7100f02740,1348,fn_7100f02740,unknown,game?,m
-0x7100f02c84,340,fn_7100f02c84,unknown,unknown,U
+0x7100f02c84,340,fn_7100f02c84,unknown,unknown,O
 0x7100f02dd8,120,fn_7100f02dd8,unknown,unknown,O
 0x7100f02e50,488,fn_7100f02e50,unknown,unknown,O
 0x7100f03038,36,fn_7100f03038,unknown,unknown,O
@@ -76,7 +76,7 @@ address,size,name,name_source,subsystem,status
 0x7100f04434,100,fn_7100f04434,unknown,game?,O
 0x7100f04498,68,fn_7100f04498,unknown,game?,O
 0x7100f044dc,68,fn_7100f044dc,unknown,game?,O
-0x7100f04520,432,fn_7100f04520,unknown,game?,U
+0x7100f04520,432,fn_7100f04520,unknown,game?,O
 0x7100f046d0,140,fn_7100f046d0,unknown,game?,O
 0x7100f0475c,108,fn_7100f0475c,unknown,game?,O
 0x7100f047c8,88,fn_7100f047c8,unknown,game?,U
@@ -3559,7 +3559,7 @@ address,size,name,name_source,subsystem,status
 0x7100f84b94,412,fn_7100f84b94,unknown,unknown,O
 0x7100f84d30,636,fn_7100f84d30,unknown,unknown,O
 0x7100f84fac,980,fn_7100f84fac,unknown,unknown,O
-0x7100f85380,816,fn_7100f85380,unknown,unknown,U
+0x7100f85380,816,fn_7100f85380,unknown,unknown,m
 0x7100f856b0,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentMusicData::SMusicTransition>>::Begin,reflection,engine/reflection,O
 0x7100f856bc,20,fn_7100f856bc,unknown,unknown,O
 0x7100f856d0,232,fn_7100f856d0,unknown,unknown,O
@@ -3703,7 +3703,7 @@ address,size,name,name_source,subsystem,status
 0x7100f8db84,284,fn_7100f8db84,unknown,unknown,O
 0x7100f8dca0,1292,fn_7100f8dca0,unknown,engine/reflection?,O
 0x7100f8e1ac,1244,fn_7100f8e1ac,unknown,engine/reflection?,O
-0x7100f8e688,624,fn_7100f8e688,unknown,unknown,U
+0x7100f8e688,624,fn_7100f8e688,unknown,unknown,O
 0x7100f8e8f8,600,fn_7100f8e8f8,unknown,unknown,O
 0x7100f8eb50,660,fn_7100f8eb50,unknown,unknown,U
 0x7100f8ede4,456,fn_7100f8ede4,unknown,unknown,O
@@ -5207,7 +5207,7 @@ address,size,name,name_source,subsystem,status
 0x7100fcfc24,36,fn_7100fcfc24,unknown,unknown,O
 0x7100fcfc50,140,fn_7100fcfc50,unknown,unknown,O
 0x7100fcfcdc,312,ConstructMusicChannelWithEightEntries,inferred,audio?,O
-0x7100fcfe14,812,fn_7100fcfe14,unknown,audio?,U
+0x7100fcfe14,812,fn_7100fcfe14,unknown,audio?,O
 0x7100fd0140,144,fn_7100fd0140,unknown,audio?,O
 0x7100fd01d0,148,fn_7100fd01d0,unknown,unknown,O
 0x7100fd0264,152,fn_7100fd0264,unknown,unknown,O

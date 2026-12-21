@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710017fef4,1272,drafts/game/UnkTU210/UnkTU210_Billboards_l17fef4.cpp,registers or order,88.7,36,lean-band4k-20261214,hoisted uv-corner and size-factor constants scheduled in another order; position load placement in loop
+0x710017fef4,1272,drafts/game/UnkTU210/UnkTU210_Billboards_l17fef4.cpp,match,100.0,0,anyu1220,matches; held: 1 declaration problem: src/game/UnkTU210/UnkTU210_Billboards_l17fef4.cpp:17 fn_710016fa84: void fn_710016fa84(UnkOwner_710016fa84*; const CVector3D*; const CVector3D*; CVector3D*; CVector3D*) -> de...
