@@ -2,7 +2,8 @@
 
 You coordinate one batch: worker agents that each take several functions of one unit, then the steps that turn
 their results into a pull request. A batch that keeps the shape in `tools/batch/README.md` ("Batches") needs no
-go-ahead of its own since 2026-11-14; anything outside that shape is still the owner's call. `CLAUDE.md`'s hard rules apply
+go-ahead of its own since 2026-11-14; anything outside that shape is the coordinator's call, reported in
+the pull request (`docs/maintaining.md`, "The coordinator's practice"). `CLAUDE.md`'s hard rules apply
 throughout. Your own context is a cost too: don't read files you don't need, don't echo outputs back.
 
 The kit runs in place from `tools/batch/lean/`; everything it writes is under `build/lean/` of the run's
@@ -103,16 +104,17 @@ that also asked about it, `tools/hooks/bash_guard.py`, was removed on 2026-12-15
 
 ## Workers
 
-4. `PY tools/batch/lean/coord.py wave 8` (`wave 8 --ended` for every wave after the first: below) prints up to 8 JSON jobs `{addr, addrs, model, prompt}`, each with up to
-   `--per-worker` functions of one unit (`prepare.py`'s value unless given here). In ONE message,
-   start one Agent per job (subagent_type lean-worker, model = the job's model, prompt = the job's
-   prompt verbatim, description "lean <addr>"), all in the foreground so the wave returns together. Don't
-   inspect their work. Then the next wave, until it prints QUEUE EMPTY. After an interrupted wave:
-   `coord.py reset-running`.
+4. `PY tools/batch/lean/coord.py wave 8` prints up to 8 JSON jobs `{addr, addrs, model, prompt}`, each with up to
+   `--per-worker` functions of one unit (`prepare.py`'s value unless given here). In one message,
+   start one background Agent per job (subagent_type lean-worker, model = the job's model, prompt = the job's
+   prompt verbatim, description "lean <addr>"). Don't inspect their work. As workers return, refill the free slots
+   with `wave <free slots>`, without `--ended` while any worker runs, until it prints QUEUE EMPTY. Start an Opus
+   retry only once the Sonnet worker on the same file has reported back. When the last worker is back, hand steps 5
+   to 12 to a `dread-job` and start the next batch's workers at once, in a worktree of their own.
    - `--ended` (on `wave`, `land`, `file` or `record`) says every worker you started has returned. Pass it
-     only then: the next `wave` after a wave whose Agent calls all came back (foreground, as above), and `land`
-     and `file` once the last wave is back. Never pass it while any worker may still be running (a background
-     agent, a wave you did not wait for): a live job would be closed under its worker, lose try.py's budget cap,
+     only then: the first `wave` after a restart, which no worker survives, and `land` and `file` once the last
+     worker is back. Never pass it while any worker may still be running (compaction does not
+     stop one): a live job would be closed under its worker, lose try.py's budget cap,
      and have its own result dropped. Without it, a running job is left alone, as before. With it, a function
      whose worker ended without its result file (a stall, a worker that stopped early) gets one rebuilt from
      try.py's count, printed as `RECOVERED 0x<addr>` (the grade of the last graded run, best score, graded runs
