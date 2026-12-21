@@ -6075,6 +6075,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100b8a428,unresolved,4,
 0x7100b8b964,unresolved,4,
 0x7100b8be4c,unresolved,4,
+0x7100ba8f08,unresolved,15,"classes: inline-static-dtor 12, own-static 3; by: var-flotsam; on: 2026-12-20; why: standing classes: own local statics s_path/s_name and guards (own-static 3); EnsureStringPool s_holder and UnkMaskOf<UnkMusicMaskTag> All/None statics and guards in a destructor-registering function (inline-static-dtor 12); 0 differing instructions"
 0x7100badbf0,unresolved,6,
 0x7100baedc0,unresolved,6,
 0x7100bb2894,unresolved,7,

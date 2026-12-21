@@ -19,6 +19,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2517.h"
 #include "game/UnkTU2553.h"
+#include "game/sound/CSoundManager.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -57,8 +58,6 @@ static_assert(__builtin_offsetof(UnkDroppedItemManager_71010247e4, field_0xa0c8)
               "UnkDroppedItemManager_71010247e4 placeholder layout");
 
 struct UnkPlayer;
-void fn_71010247e4(UnkDropTarget* self, UnkDropEntry* entry, UnkPlayer* player, const base::math::CVector3D* pos,
-                   void* arg4, u32 arg5);
 void fn_7100e2ae2c(UnkDroppedItem* self);
 UnkDroppedItem* fn_7100e2f398(UnkDroppedItems* self, UnkDroppedItem* item);
 
@@ -79,7 +78,8 @@ void fn_7100e2d39c(UnkDroppedItemManager_71010247e4* self) {
         sum.x = sum.x * inv;
         sum.y = inv * sum.y;
         sum.z = inv * sum.z;
-        fn_71010247e4(g_unk_7101d47318, &self->field_0xa020[tier], player, &sum, nullptr, 0);
+        fn_71010247e4(g_unk_7101d47318, &self->field_0xa020[tier], reinterpret_cast<UnkEntityWithSound*>(player),
+                      &sum.x, nullptr, 0);
         self->field_0xa01c = 0;
         sum.x = g_unk_710164779c.x;
         sum.y = g_unk_710164779c.y;
