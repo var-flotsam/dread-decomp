@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b46a4c,960,drafts/game/UnkTU1689/UnkTU1689_PlatformRefresh_lb46a4c.cpp,control flow,18.3,195,nodraft1220b,control flow 6 vs 7 jumps; one stack slot short (area id shares line slot); early stop

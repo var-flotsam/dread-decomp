@@ -48,7 +48,7 @@ address,size,name,name_source,subsystem,status
 0x7100b01c08,244,fn_7100b01c08,unknown,gui?,O
 0x7100b01cfc,196,fn_7100b01cfc,unknown,gui?,O
 0x7100b01dc0,160,fn_7100b01dc0,unknown,gui?,O
-0x7100b01e60,924,fn_7100b01e60,unknown,gui?,U
+0x7100b01e60,924,fn_7100b01e60,unknown,gui?,O
 0x7100b021fc,392,fn_7100b021fc,unknown,gui?,O
 0x7100b02384,128,fn_7100b02384,unknown,gui?,O
 0x7100b02404,300,CDialogComposition_ClosePage,inferred,gui?,O
@@ -1558,7 +1558,7 @@ address,size,name,name_source,subsystem,status
 0x7100b46f48,164,fn_7100b46f48,unknown,gui?,O
 0x7100b46fec,420,fn_7100b46fec,unknown,game/components?,O
 0x7100b47190,240,fn_7100b47190,unknown,game/components?,O
-0x7100b47280,624,fn_7100b47280,unknown,gui?,U
+0x7100b47280,624,fn_7100b47280,unknown,gui?,O
 0x7100b474f0,104,fn_7100b474f0,unknown,gui?,O
 0x7100b47558,4,fn_7100b47558,unknown,unknown,O
 0x7100b4755c,120,fn_7100b4755c,unknown,unknown,O

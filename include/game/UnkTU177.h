@@ -53,3 +53,5 @@ void fn_7100159ac0();
 void fn_7100159bf0(s32 a, s32 b);
 void fn_710015bd90(s32 x, s32 y, s32 width, s32 height);
 bool PushStencilStateAndApply(UnkFlags_b0237* request);
+void fn_710015a0e0(u32 value);
+void fn_710015a7d0(u32 value);

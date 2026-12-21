@@ -36,6 +36,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTU811.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
 #include "../../game_s2/UnkSpitSend.h"
@@ -394,8 +395,6 @@ void fn_7100773ed0(UnkCentralFollow_b0230* self) {
 }
 
 struct UnkCentralUnit_b49;
-void fn_7100541e34(char* self, bool value);
-void fn_7100541690(char* self, bool value);
 struct UnkManager;
 
 struct UnkCentralLinkEntity_b0230 {
@@ -487,7 +486,6 @@ void fn_7100772eb0(UnkSource_b0230* self, UnkWeakTarget* target) {
 }
 
 struct UnkCentralUnit;
-void fn_71007754b8(UnkCentralUnit_b49* unit);
 void fn_71007727f0(UnkCentralUnit* unit);
 struct UnkMapData;
 

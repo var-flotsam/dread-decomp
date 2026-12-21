@@ -23,8 +23,6 @@ struct UnkSabotoruAttack_ovb0118 {
     UnkSabotoruOwner_ovb0118* owner;  // 0x8
 };
 
-void fn_71006737fc(UnkSabotoruAttack_ovb0118* self, u64 animation);
-
 // Whether `v` is within 0.05 of `target`.
 static inline bool IsNear(f32 v, f32 target) {
     return v - 0.05f <= target && v + 0.05f >= target;

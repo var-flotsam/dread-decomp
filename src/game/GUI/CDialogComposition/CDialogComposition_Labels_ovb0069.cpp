@@ -29,7 +29,6 @@ using base::global::CStrId;
 using UnkGuiObj = UnkGuiDisplayObject;
 struct UnkWideStr_0x20;
 
-extern UnkDlgId_ovb0069 g_unk_717275db78 __attribute__((visibility("hidden")));
 extern UnkDlgId_ovb0069 g_unk_717275db90 __attribute__((visibility("hidden")));
 
 struct UnkDlgLabel_ovb0069 {

@@ -46,3 +46,5 @@ void fn_71008d1944(UnkDoor_b0251* self, bool on);
 // The key the door's light colour is set under (fn_71008e7e98); read by both of this unit's light resets.
 extern u64 g_unk_710164b098 __attribute__((visibility("hidden")));
 void fn_71008d07f8(UnkDoorLife_l8d0250* self);
+bool fn_71008d5e08(UnkDoorLock* lock);
+extern const u64 g_unk_7172731788 __attribute__((visibility("hidden")));

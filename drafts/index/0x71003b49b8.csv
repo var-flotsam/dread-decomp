@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003b49b8,708,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_NearTarget_l3b49b8.cpp,operations,51.7,85,nodraft1220b,operations: load order of target/owner coordinates; cmp #9 b.lo vs #8 b.hi on the type size; one extra instruc

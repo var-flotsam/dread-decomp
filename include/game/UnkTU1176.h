@@ -37,3 +37,4 @@ extern char g_unk_710164aa98[];
 extern char g_unk_710164aaa0[];
 void fn_7100778228(UnkPair_7100778228* self);
 void fn_71007717c0(UnkCentralUnit_b49* self);
+void fn_71007754b8(UnkCentralUnit_b49* self);
