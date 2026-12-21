@@ -2718,7 +2718,7 @@ address,size,name,name_source,subsystem,status
 0x710059dd08,36,fn_710059dd08,unknown,game/characters?,O
 0x710059dd2c,164,fn_710059dd2c,unknown,game/characters?,O
 0x710059ddd0,96,fn_710059ddd0,unknown,game/characters?,O
-0x710059de30,164,fn_710059de30,unknown,game/characters?,U
+0x710059de30,164,fn_710059de30,unknown,game/characters?,m
 0x710059ded4,28,CCharClassGooshockerAIComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x710059def0,8,CCharClassGooshockerAIComponent::refl_Equals,reflection,game/characters,O
 0x710059def8,8,CCharClassGooshockerAIComponent::refl_Hash,reflection,game/characters,O
