@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710006c76c,472,drafts/game/nn/time/fn_710006c76c.cpp,control flow,0.0,118,lean-ob1,count reload after unlink needs union around count (UnkSList form; not allowed); add folded into pre-index ldp
+0x710006c76c,472,drafts/game/nn/time/time_Remove_l06c76c.cpp,control flow,9.3,107,anyu1220,control flow: point copy/hoisted hidden global (adrp x21) and frame 0x50 vs 0x40; original loads second copy a

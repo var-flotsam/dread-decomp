@@ -16,6 +16,7 @@
 #include "game/UnkMusicMode.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU223.h"
+#include "game/UnkTU2544.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU2726.h"
@@ -28,7 +29,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkRush_b0195;
-void fn_7100dcd070(UnkRush_b0195* self);
 // Returns a flag: the caller tests it as a bool (the lifted scaffolding gives it a u32 result).
 bool fn_7100dcc0c8(char* p0, u32 p1);
 char* fn_710118fd20(char* p0);

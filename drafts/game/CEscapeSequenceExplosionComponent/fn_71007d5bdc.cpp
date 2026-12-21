@@ -3,14 +3,11 @@
 // placeholders.
 #include "base/global/CStrId.h"
 #include "game/CComponent.h"
+#include "game/CEscapeSequenceExplosionComponent.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-extern CStrId g_unk_717271e2d0 __attribute__((visibility("hidden")));
-extern CStrId g_unk_717271e2d8 __attribute__((visibility("hidden")));
-extern CStrId g_unk_717271e2e0 __attribute__((visibility("hidden")));
 
 struct UnkEscapeExplosion_l7d5bdc {
     u8 pad_0x0[0x40];

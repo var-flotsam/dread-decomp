@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710105f468,936,drafts/game/SLogicPathNode/fn_710105f468.cpp,operations,94.4,12,lean-r2kd,only the final copy: zeroing of +0x34..0x4c folds into a pre-index str; original keeps add x8;#0x34 separate
+0x710105f468,936,drafts/game/SLogicPathNode/SLogicPathNode_Insert_l05f468.cpp,operations,99.1,2,anyu1220,final emplace zeroing of +0x34 words: draft (kept) gives stp [x8] then str [x8;#0x10]; a 16-byte pair member s

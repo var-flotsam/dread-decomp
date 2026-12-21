@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005f6920,320,drafts/game/CKraidSpinningNailsAttack/fn_71005f6920.cpp,operations,60.0,32,lean-sib2,original keeps (current attack != self) as the returned value (cset w8) instead of folding to 1; constant mate
+0x71005f6920,320,drafts/game/CKraidSpinningNailsAttack/CKraidSpinningNailsAttack_CanStart_l5f6920.cpp,operations,66.2,27,anyu1220,original keeps (current attack != self) as cset w8 before the b.eq and the loop constants use w12-w14; ours fo

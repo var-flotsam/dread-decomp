@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710086bd4c,532,drafts/game/CHeatableShieldComponent/fn_710086bd4c.cpp,operations,92.5,10,lean-r2ke,only merged-global offsets differ: the unit statics (path 0x398; guard 0x3b8; params 0x430; another 0x70 stati
+0x710086bd4c,532,drafts/game/CHeatableShieldComponent/CHeatableShieldComponent_PlaySound_l86bd4c.cpp,match,100.0,0,anyu1220,matches byte-identical; held: 2 unchecked references (class other) and 5 own-static over the ceiling
