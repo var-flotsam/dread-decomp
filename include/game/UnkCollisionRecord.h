@@ -45,9 +45,13 @@ static_assert(sizeof(UnkCollisionRecord) == 0x30, "UnkCollisionRecord placeholde
 // (CRntVector::GrowAt, out of line). Defined in src/game/CBillboardCollisionComponent/fn_71007253b8.cpp.
 UnkCollisionRecord& fn_71007253b8(base::global::CRntVector<UnkCollisionRecord>* self, u32 index);
 
+struct UnkCollisionOwner;
+
 // The container as fn_7100863a8c sees it: the records at +0x48 and the registered objects at +0x98.
 struct UnkCollisionContainer {
-    u8 unk_0x0[0x48];
+    u8 unk_0x0[0x30];
+    UnkCollisionOwner* owner;  // 0x30: the owner's transform node (src/game/CCollisionComponent/CCollisionComponent_Orient_l860c64.cpp)
+    u8 unk_0x38[0x10];
     base::global::CRntVector<UnkCollisionRecord> records;
     u8 unk_0x70[0x28];
     base::global::CRntVector<UnkCollisionObject*> objects;

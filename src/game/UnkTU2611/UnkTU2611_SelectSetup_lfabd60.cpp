@@ -36,7 +36,8 @@ struct UnkSetupState_lfabd60 {
 static_assert(__builtin_offsetof(UnkSetupState_lfabd60, sub) == 0x38, "sub");
 static_assert(__builtin_offsetof(UnkSetupState_lfabd60, kinds) == 0x150, "kinds");
 
-bool fn_7100fabd60(UnkSetupState_lfabd60* self, const CStrId* id, bool refresh, bool handOver) {
+bool fn_7100fabd60(UnkSubareaSetupState* state, const CStrId* id, bool refresh, bool handOver) {
+    UnkSetupState_lfabd60* self = reinterpret_cast<UnkSetupState_lfabd60*>(state);
     if (id->data == &g_string_pool->empty)
         return false;
     const CStrId& key = GameManagerIdTable().field_0xd80;
@@ -64,10 +65,10 @@ bool fn_7100fabd60(UnkSetupState_lfabd60* self, const CStrId* id, bool refresh, 
     self->kinds.PushBack(*id);
     if (handOver) {
         for (u32 kind = 0; kind < 9; ++kind) {
-            fn_7100facbe8(reinterpret_cast<UnkSubareaSetupState*>(self), kind,
+            fn_7100facbe8(state, kind,
                           reinterpret_cast<const UnkSubareaSetup*>(self->sub),
                           reinterpret_cast<const UnkSubareaSetup*>(entry), true);
-            fn_7100facbe8(reinterpret_cast<UnkSubareaSetupState*>(self), kind,
+            fn_7100facbe8(state, kind,
                           reinterpret_cast<const UnkSubareaSetup*>(self->sub),
                           reinterpret_cast<const UnkSubareaSetup*>(entry), false);
         }

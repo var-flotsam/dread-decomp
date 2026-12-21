@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
+#include "game/CCollisionComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -20,24 +21,17 @@ using base::global::CStrId;
 struct UnkTracker_7100863a8c;
 struct UnkStruct_7100861148_Collider;
 
-struct UnkFacingOwner_l860c64 {
+struct UnkCollisionOwner {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
 };
-static_assert(__builtin_offsetof(UnkFacingOwner_l860c64, xform.flags) == 0x90, "layout");
+static_assert(__builtin_offsetof(UnkCollisionOwner, xform.flags) == 0x90, "layout");
 
 struct UnkFacingObject_l860c64 : UnkCollisionObject {
     virtual void vf_0x48();
     virtual void vf_0x50();
     virtual void vf_0x58();
     virtual void vf_0x60(s32 value);
-};
-
-struct UnkFacingComponent_l860c64 {
-    u8 pad_0x0[0x30];
-    UnkFacingOwner_l860c64* owner;  // 0x30
-    u8 pad_0x38[0x10];
-    base::global::CRntVector<UnkCollisionRecord> records;  // 0x48
 };
 
 struct UnkFacingString_l860c64 {
@@ -58,7 +52,7 @@ static inline void AssignName(CRntString* str, const CStrId& id) {
     CRntString_Assign(str, &id.data->string);
 }
 
-void fn_7100860c64(UnkFacingComponent_l860c64* self) {
+void fn_7100860c64(UnkCollisionContainer* self) {
     UnkFacingString_l860c64 buf;
     fn_710007e6c4(&buf);
     CRntString* name = reinterpret_cast<CRntString*>(&buf);

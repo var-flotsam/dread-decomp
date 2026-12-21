@@ -4512,7 +4512,7 @@ address,size,name,name_source,subsystem,status
 0x7100fab838,72,fn_7100fab838,unknown,game/components?,O
 0x7100fab880,484,fn_7100fab880,unknown,engine/reflection?,O
 0x7100faba64,764,fn_7100faba64,unknown,unknown,O
-0x7100fabd60,960,fn_7100fabd60,unknown,engine/reflection?,U
+0x7100fabd60,960,fn_7100fabd60,unknown,engine/reflection?,O
 0x7100fac120,436,fn_7100fac120,unknown,unknown,O
 0x7100fac2d4,1348,fn_7100fac2d4,unknown,game/world?,m
 0x7100fac818,12,fn_7100fac818,unknown,game/components?,O

@@ -46,7 +46,6 @@ using base::global::CRntString;
 
 // Refreshing every record through vf_0x170 (or clearing its +0x1c) and resetting every registered object.
 struct UnkColliderNode_A6_b70;
-void fn_7100860c64(UnkCollisionContainer* self);
 
 typedef void (*UnkCollisionRefresh_ovb0107)(UnkCollisionContainer* self, UnkCollisionRecord* record, s32 mode);
 typedef u32 (*UnkCollisionQuery_ovb0107)(UnkCollisionObject* object);
