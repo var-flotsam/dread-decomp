@@ -12,6 +12,7 @@ struct UnkSubareaIdLists;
 struct UnkSubareaNamedEntry;
 struct UnkSubareaNamedList;
 struct UnkSubArea;
+struct UnkSubareaSetupState;
 struct UnkSetupNamedDef;
 struct UnkGeneratorRecord_ovb0120;
 void fn_7100fa99bc(UnkGeneratorRecord_ovb0120* self);
@@ -22,6 +23,9 @@ extern UnkSetupNamedDef g_unk_71729ee018;  // The definition the setup chain is 
 UnkSubareaNamedEntry* fn_7100fab838(UnkSubareaNamedList* self, const base::global::CStrId* id);
 bool fn_7100fad66c(UnkSubareaIdLists* self, const base::global::CStrId* id);
 const base::global::CStrId* fn_7100fac818(UnkSubArea*, u32);
+// Makes the setup named by `id` the current one of a setup state (false when it is empty, already the last one, or
+// unknown).
+bool fn_7100fabd60(UnkSubareaSetupState* self, const base::global::CStrId* id, bool refresh, bool handOver);
 // Destroys a 0x188-byte sub-area record.
 void fn_7100faa3d8(UnkSubAreaRecord_0x188* self);
 void fn_7100facf04(UnkSubArea* area, UnkMask mask, bool on);

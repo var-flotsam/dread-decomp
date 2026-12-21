@@ -346,8 +346,6 @@ struct UnkSetupPartId {
     ~UnkSetupPartId() { id.~CStrId(); }
 };
 
-void fn_7100fabd60(UnkSubareaSetupState* self, const CStrId& id, bool a, bool b);
-
 // Reads the string under `key` in the section `section` names; false when there is none.
 static inline bool ReadString(CBlackboard* blackboard, const CStrId& section, const UnkSubId_7100fc4b34& key,
                               CRntString* out) {
@@ -373,7 +371,7 @@ void fn_7100faba64(UnkSubareaSetupState* self, CBlackboard* blackboard) {
     fn_71000730a0(chain.str.data, ">", &parts);
     for (UnkListNode<0x30>* node = parts.field_0x10; node; node = node->next) {
         UnkSetupPartId id(*reinterpret_cast<const CRntString*>(node));
-        fn_7100fabd60(self, id.id, false, false);
+        fn_7100fabd60(self, &id.id, false, false);
     }
     fn_71000732d4(&parts);
 }
