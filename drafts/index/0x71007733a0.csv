@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007733a0,748,drafts/game/UnkTU1176/UnkTU1176_Message_l7733a0.cpp,operations,27.8,134,nodraft1220,opcodes 99.7% in order but one instruction off: original reloads the part pointer (+0x240) twice; early stop

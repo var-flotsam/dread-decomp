@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005c33b0,1556,drafts/game/UnkTU883/UnkTU883_Event_l5c33b0.cpp,control flow,1.5,377,nodraft1220,control flow and stack frame: vec constants and branch layout of the kind 2 path; the draft's last version (fi

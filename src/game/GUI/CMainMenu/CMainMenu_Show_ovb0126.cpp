@@ -4,13 +4,12 @@
 // display object at +0x268 (fn_71011cf2a4) and, unless the flag at +0xb4 of the object at +0x540 is set,
 // gives it the root's focus (fn_71011b6bbc). Returns true. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/GUI/CMainMenu.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-extern CStrId g_unk_7172763718 __attribute__((visibility("hidden")));
 
 struct UnkMainMenuComposition_ovb0126 {
     u8 pad_0x0[0x130];

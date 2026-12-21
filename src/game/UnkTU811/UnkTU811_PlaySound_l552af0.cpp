@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkTU101.h"
+#include "game/UnkTU2523.h"
 #include "game/sound/SoundPathCopyTag.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "base/snd/SoundHandle.h"
@@ -12,7 +13,6 @@
 using base::global::CFilePathStrId;
 
 struct UnkEntityWithSound;
-base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726e2058;
 

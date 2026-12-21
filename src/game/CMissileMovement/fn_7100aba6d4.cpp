@@ -18,9 +18,6 @@
 
 using base::reflection::ReflectedObject;
 
-u32 fn_71001c14fc(char* self, const void* name);
-base::math::Matrix44 fn_71000793c0(const base::math::Vector3& translation, const base::math::Vector3& angle);
-
 struct UnkMissileSoundObject_laba6d4 {
     u8 pad_0x0[0x10];
     ReflectedObject* component;  // 0x10

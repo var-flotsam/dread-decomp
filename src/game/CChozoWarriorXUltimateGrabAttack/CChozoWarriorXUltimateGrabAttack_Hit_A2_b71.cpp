@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU2544.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -22,7 +23,6 @@ struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
 
 struct UnkModeFlags;
-void fn_7100dcdc18(void* self);
 
 struct UnkGrabRequest_A2_b71 {
     u8 pad_0x0[0x8];

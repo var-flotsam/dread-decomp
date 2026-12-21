@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "base/snd/SoundHandle.h"
+#include "game/UnkTU2523.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -15,7 +16,6 @@ using base::global::CStrId;
 using base::global::StrIdInline;
 
 struct UnkEntityWithSound;
-base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 
 // The sound description the entity plays, with its defaults (as in
 // src/game/UnkTU811/UnkTU811_PlaySound_l552af0.cpp).

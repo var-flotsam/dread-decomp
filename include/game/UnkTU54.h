@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"
+#include "base/math/Vector3.h"
 #include "types.h"
 
 struct UnkMatrix44_7100078c9c;
@@ -37,3 +38,4 @@ void fn_710007839c(base::math::Matrix44* m);
 bool fn_7100076a5c(const base::math::Matrix44* m);
 base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 base::math::Matrix44 fn_7100076e30(const base::math::Matrix44& src);
+base::math::Matrix44 fn_71000793c0(const base::math::Vector3& translation, const base::math::Vector3& angle);

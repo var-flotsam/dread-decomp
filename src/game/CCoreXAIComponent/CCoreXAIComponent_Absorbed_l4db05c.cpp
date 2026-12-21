@@ -1,0 +1,159 @@
+// CCoreXAIComponent's unit (tools/tu_map.py unit 759): the Core-X absorbed step. Unless the mode flag is set,
+// it passes the tuning's id to the three services, tells the owner's script "OnBigXAbsorbed", mutes the
+// sound manager's group, plays the power-up vibration and the power-up jingle, then runs the owner's
+// follow-up. Names and layouts are placeholders.
+#include "base/global/CFilePathStrId.h"
+#include "base/global/CRntString.h"
+#include "base/global/CRntVector.h"
+#include "base/input/UnkRumbleManager.h"
+#include "base/math/UnkZeroVector3.h"
+#include "base/snd/CSoundSystem.h"
+#include "game/UnkHandle.h"
+#include "game/CAbilityEnergyWave.h"
+#include "game/CBossAIComponent.h"
+#include "game/CInventoryComponent.h"
+#include "game/GUI/CIngameMenu.h"
+#include "game/UnkGameManager.h"
+#include "game/UnkModeFlags.h"
+#include "game/UnkMusicMode.h"
+#include "game/UnkStrIdHandle.h"
+#include "game/UnkTU23.h"
+#include "game/UnkTU2553.h"
+#include "game/UnkTU341.h"
+#include "game/sound/CMusicManager.h"
+#include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "types.h"
+
+using base::global::CFilePathStrId;
+using base::global::CRntString;
+using base::global::StringPool;
+using base::global::StringPoolEntry;
+using base::input::UnkRumbleManager;
+
+struct UnkRush_b0195;
+struct UnkMgr_0xf18;
+struct UnkRumbleParams;
+void fn_7100dcdc2c(UnkRush_b0195* self);
+__attribute__((visibility("hidden"))) void fn_71004db710();
+
+static inline UnkRumbleManager* RumbleManager() {
+    if (!g_unk_7101d47348) {
+        UnkRumbleManager* m = static_cast<UnkRumbleManager*>(AllocateObject(sizeof(UnkRumbleManager), 0x3f));
+        fn_71000733e4(m);
+        g_unk_7101d47348 = m;
+    }
+    return g_unk_7101d47348;
+}
+
+static inline void* MusicManager() {
+    void* manager = g_unk_71726bc560;
+    if (!manager) {
+        manager = AllocateObject(0xf18, 0x3f);
+        fn_7100fd3804(manager);
+        g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
+    }
+    return manager;
+}
+
+struct UnkRumbleWords_l4db05c {
+    u32 x, y, z;
+};
+
+// What a rumble is played from (0x48 bytes), with its defaults.
+struct UnkRumbleParams_l4db05c {
+    CFilePathStrId path;
+    u64 field_0x8;
+    s32 field_0x10;
+    UnkRumbleWords_l4db05c field_0x14;
+    u64 field_0x20;
+    f32 field_0x28;
+    f32 field_0x2c;
+    f32 field_0x30;
+    f32 field_0x34;
+    f32 field_0x38;
+    f32 field_0x3c;
+    u16 field_0x40;
+
+    UnkRumbleParams_l4db05c()
+        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff),
+          field_0x14(reinterpret_cast<const UnkRumbleWords_l4db05c&>(g_unk_710164779c)), field_0x20(0),
+          field_0x28(1.0f), field_0x2c(1.0f), field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
+          field_0x3c(1.0f), field_0x40(0) {}
+
+    void SetPath(const CFilePathStrId& other) {
+        StringPoolEntry* old = path.data;
+        StringPoolEntry* d = other.data;
+        if (d != old) {
+            StringPool* pool = g_file_path_pool;
+            if (d != &pool->empty)
+                ++d->ref_count;
+            if (old != &pool->empty) {
+                if (--old->ref_count == 0)
+                    StringPool_Release(pool, old);
+            }
+            path.data = d;
+        }
+    }
+};
+
+struct UnkCoreXTuning_l4db05c {
+    u8 pad_0x0[0x558];
+    base::global::CStrId field_0x558;
+};
+
+struct UnkCoreXOwner_l4db05c {
+    u8 pad_0x0[0x1e0];
+    UnkScriptCaller* script;  // 0x1e0
+};
+
+struct UnkCoreXAI_l4db05c {
+    u8 pad_0x0[0x30];
+    UnkCoreXOwner_l4db05c* owner;  // 0x30
+    u8 pad_0x38[0x149a0 - 0x38];
+    UnkCoreXTuning_l4db05c* settings;  // 0x149a0
+};
+
+// Statics of this TU that aren't reconstructed: padding that puts the descriptors at
+// their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
+namespace {
+alignas(8) char unk_statics_0[0x10];
+char unk_statics_anchor;
+}  // namespace
+// CLEANUP(steering): padding: the unit's unwritten 16 bytes of statics between the jingle name's guard and the name
+void refl_UnkStaticsUse_71004db05c(void** out) {
+    out[0] = unk_statics_0;
+    out[1] = &unk_statics_anchor;
+}
+
+// CLEANUP(steering): padding: the unit's unwritten 16 bytes of statics between the jingle name's guard and the name
+void fn_71004db05c(UnkCoreXAI_l4db05c* self) {
+    if (g_unk_71726bc570->field_0xb8) {
+        fn_7100dcdc2c(reinterpret_cast<UnkRush_b0195*>(g_unk_71726bc570));
+        return;
+    }
+    UnkStrIdHandle handle(self->settings->field_0x558);
+    if (handle.id.data != &g_string_pool->empty) {
+        fn_71011437bc(fn_7100df55e4(g_unk_7101d47310), handle);
+        fn_7100301860(fn_7100df5440(g_unk_7101d47310), handle);
+        fn_7100b30454(fn_7100deac84(g_unk_7101d47310), handle);
+    }
+    if (UnkScriptCaller* script = self->owner->script) {
+        fn_7100305088(script, "OnBigXAbsorbed", g_empty_text);
+        fn_7100108b34(g_unk_7101d4d820, 5, true, 0.2f);
+        alignas(8) u32 mask = 0x20;
+        fn_7100108464(reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820), true, &mask);
+        static CFilePathStrId s_path("streams/music/s_jingle_powerupget.bnvib", true);
+        UnkRumbleParams_l4db05c params;
+        params.SetPath(s_path);
+        params.field_0x10 = 4;
+        params.field_0x28 = 1.0f;
+        params.field_0x34 = 0.1f;
+        fn_7100074354(RumbleManager(), reinterpret_cast<const UnkRumbleParams*>(&params));
+        static CRntString s_name("powerup_jingle");
+        void* music = MusicManager();
+        UnkMusicMode mode;
+        mode.kind = 0x62;
+        fn_7100fd90d8(-1.0f, -1.0f, music, &s_name, 4, &mode, 0, 0, reinterpret_cast<void*>(fn_71004db710));
+    }
+    fn_7100232c68(self->owner);
+}

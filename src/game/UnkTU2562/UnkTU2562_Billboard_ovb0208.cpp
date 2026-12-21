@@ -12,6 +12,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "base/snd/UnkSound.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/CCharClassFakeDropEvent.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CDropLayout.h"
 #include "game/CInventoryComponent.h"
@@ -330,7 +331,6 @@ struct UnkDropPlayerSub2_ovb0208 {
     void* field_0x2a8;
 };
 void* fn_71006eb3a8(void* h);
-void* fn_7100bab1e8(void* owner, void* key);
 
 struct UnkDropManager4_ovb0208 {
     u8 pad_0x0[0xa098];

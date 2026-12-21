@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006993e0,928,drafts/game/CScorpiusPoisonousSpitMovementComponent/CScorpiusPoisonousSpitMovementComponent_Burst_l6993e0.cpp,operations,1.3,224,nodraft1220,early stop at 1.3%: 227 vs 232 instructions; prologue saves x26 less (opcodes 91% in order); position pointer

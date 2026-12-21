@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100f173d0,836,drafts/game/UnkTU2596/UnkTU2596_RewardsSprites_lf173d0.cpp,calls,10.5,184,nodraft1220,extra call (30 vs 29); 948 vs 836 B; loop/sprite-slot structure and i==1/i==2 tail differ; early stop

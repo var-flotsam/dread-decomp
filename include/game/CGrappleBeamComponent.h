@@ -15,3 +15,4 @@ struct UnkGrappleBeam_b50;
 // Defined in src/game/CGrappleBeamComponent/CGrappleBeamComponent_b50.cpp.
 UnkGrappleAnswer_b50 fn_710081b920(UnkGrappleBeam_b50* self);
 bool fn_710081b0d0(UnkTarget1449* self, bool flag);
+void fn_710081b510(UnkTarget1449* self);

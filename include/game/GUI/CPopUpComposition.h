@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkPopUpComposition_ovb0085;
+struct UnkPopUpEvent_ovb0085;
 struct UnkAmiiboCallback_laf0d38;
 struct UnkAmiiboMessages_laf0d38;
 struct UnkGuiComposition_ovb0090;
@@ -14,3 +16,4 @@ bool CPopUpComposition_ShowAcceptBackPrompt(UnkGuiComposition_ovb0090* gui, cons
 void fn_7100b5fd6c(void* object, base::global::StringPoolEntry** name, void* block, bool a, bool b);
 extern u8* g_unk_71727653a8 __attribute__((visibility("hidden")));
 void fn_7100b5fd9c(UnkAmiiboMessages_laf0d38* self, const base::global::CStrId& text, UnkAmiiboCallback_laf0d38 callback, bool a, bool b);
+void fn_7100b5ed84(UnkPopUpComposition_ovb0085* self, UnkPopUpEvent_ovb0085* event);

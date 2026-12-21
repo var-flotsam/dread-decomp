@@ -8,6 +8,7 @@
 #include "base/global/CRntDictionary.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU204.h"
+#include "game/UnkTU211.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU225.h"
 #include "game/UnkTU226.h"
@@ -17,7 +18,6 @@ struct UnkRangeOwner;
 
 // The definition of fn_710019190c is generated (src/lifted/); its declaration is copied from there.
 u64 fn_710019190c(char* p0, char* p1);
-void fn_7100192f6c(char* model, f32 step, bool flag);
 void fn_7100192994(void* p);
 void fn_7100216b00(UnkRangeOwner* self, const f32* p, f32 margin);
 

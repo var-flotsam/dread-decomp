@@ -8,3 +8,4 @@
 namespace base::math { struct Vector3; }
 struct UnkXformHolder_0x84;
 void SetXformTranslationFacingNewPosition(UnkXformHolder_0x84* self, const base::math::Vector3* v);
+void fn_71001bc69c(UnkXformHolder_0x84* self);

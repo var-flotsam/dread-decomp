@@ -553,13 +553,13 @@ address,size,name,name_source,subsystem,status
 0x7101023e7c,24,fn_7101023e7c,unknown,unknown,O
 0x7101023e94,4,fn_7101023e94,unknown,unknown,O
 0x7101023e98,108,fn_7101023e98,unknown,audio?,O
-0x7101023f04,824,fn_7101023f04,unknown,unknown,U
+0x7101023f04,824,fn_7101023f04,unknown,unknown,O
 0x710102423c,620,fn_710102423c,unknown,unknown,U
 0x71010244a8,828,fn_71010244a8,unknown,game/components?,U
 0x71010247e4,836,fn_71010247e4,unknown,unknown,U
 0x7101024b28,768,fn_7101024b28,unknown,unknown,U
 0x7101024e28,740,CSoundManager_PlayPresetFromIdPath,inferred,unknown,O
-0x710102510c,768,fn_710102510c,unknown,unknown,U
+0x710102510c,768,fn_710102510c,unknown,unknown,O
 0x710102540c,340,fn_710102540c,unknown,unknown,O
 0x7101025560,200,fn_7101025560,unknown,unknown,O
 0x7101025628,324,fn_7101025628,unknown,unknown,U
@@ -1279,8 +1279,8 @@ address,size,name,name_source,subsystem,status
 0x710103ec08,220,"base::reflection::refl_GetType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>*>",reflection,engine/reflection,O
 0x710103ece4,220,"base::reflection::refl_GetType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset> const*>",reflection,engine/reflection,O
 0x710103edc0,896,fn_710103edc0,unknown,unknown,U
-0x710103f140,860,fn_710103f140,unknown,unknown,U
-0x710103f49c,872,fn_710103f49c,unknown,unknown,U
+0x710103f140,860,fn_710103f140,unknown,unknown,O
+0x710103f49c,872,fn_710103f49c,unknown,unknown,m
 0x710103f804,376,fn_710103f804,unknown,audio?,O
 0x710103f97c,276,fn_710103f97c,unknown,unknown,O
 0x710103fa90,236,fn_710103fa90,unknown,audio?,O

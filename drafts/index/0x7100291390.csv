@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100291390,856,drafts/game/UnkTU365/UnkTU365_MergeChanges_l291390.cpp,operations,14.5,180,nodraft1220,early stop; frame 0x130 vs 0x140; string pool/GOT registers and slot offsets shifted; opcodes 93% in order

@@ -25,3 +25,4 @@ extern char g_unk_7101a1dcc8[];
 extern char g_unk_7101a1dcf0[];
 extern void* g_unk_7101a1dc70[];
 void fn_7100192df4(void* member);
+void fn_7100192f6c(char* model, f32 step, bool flag);

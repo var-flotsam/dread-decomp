@@ -17,6 +17,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU39.h"
@@ -34,7 +35,6 @@ using base::global::CStrId;
 using base::global::StrIdInline;
 
 struct UnkEntityWithSound;
-base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 void* fn_7100df6d84(UnkGameManager* gm);
 
 // The property as a blackboard definition (game/UnkGameBlackboard.h): its qualified id at +0x10.

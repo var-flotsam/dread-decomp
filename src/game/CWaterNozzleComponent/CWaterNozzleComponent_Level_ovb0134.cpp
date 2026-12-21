@@ -8,6 +8,7 @@
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassLiquidPoolComponent.h"
+#include "game/CWaterNozzleComponent.h"
 #include "game/UnkCountedWater_b51.h"
 #include "game/UnkEntityBox.h"
 #include "game/UnkTU2523.h"
@@ -19,7 +20,6 @@
 using UnkRef = base::UnkRefPtrMember;
 
 struct UnkEntityBounds;
-void* fn_71008a1ed0(void* target);
 extern u64 g_unk_710164af50;
 
 struct UnkNozzleTarget_ovb0134 {

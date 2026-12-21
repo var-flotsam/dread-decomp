@@ -1409,7 +1409,7 @@ address,size,name,name_source,subsystem,status
 0x7100b35ec4,140,fn_7100b35ec4,unknown,gui?,O
 0x7100b35f50,1116,fn_7100b35f50,unknown,gui?,U
 0x7100b363ac,304,fn_7100b363ac,unknown,gui?,O
-0x7100b364dc,660,fn_7100b364dc,unknown,gui?,U
+0x7100b364dc,660,fn_7100b364dc,unknown,gui?,O
 0x7100b36770,92,fn_7100b36770,unknown,gui?,O
 0x7100b367cc,28,GUI::CMainMenu::refl_GetDynamicClass,reflection,gui,O
 0x7100b367e8,4,operator.delete,symbol,gui?,O
@@ -1764,11 +1764,11 @@ address,size,name,name_source,subsystem,status
 0x7100b52550,292,fn_7100b52550,unknown,unknown,O
 0x7100b52674,1036,fn_7100b52674,unknown,unknown,U
 0x7100b52a80,468,fn_7100b52a80,unknown,gui?,O
-0x7100b52c54,688,fn_7100b52c54,unknown,gui?,U
-0x7100b52f04,924,fn_7100b52f04,unknown,unknown,U
+0x7100b52c54,688,fn_7100b52c54,unknown,gui?,O
+0x7100b52f04,924,fn_7100b52f04,unknown,unknown,O
 0x7100b532a0,424,StepTitleScreenPhasesByState,inferred,gui?,O
 0x7100b53448,1128,fn_7100b53448,unknown,gui?,U
-0x7100b538b0,660,fn_7100b538b0,unknown,unknown,U
+0x7100b538b0,660,fn_7100b538b0,unknown,unknown,O
 0x7100b53b44,532,fn_7100b53b44,unknown,gui?,O
 0x7100b53d58,584,fn_7100b53d58,unknown,gui?,O
 0x7100b53fa0,560,fn_7100b53fa0,unknown,unknown,O
@@ -3915,7 +3915,7 @@ address,size,name,name_source,subsystem,status
 0x7100baadb4,388,CCharClassFakeDropEvent::refl_InitClass,reflection,game/characters,O
 0x7100baaf38,4,fn_7100baaf38,unknown,game/characters?,O
 0x7100baaf3c,36,fn_7100baaf3c,unknown,game/characters?,O
-0x7100baaf60,648,fn_7100baaf60,unknown,game/characters?,U
+0x7100baaf60,648,fn_7100baaf60,unknown,game/characters?,O
 0x7100bab1e8,428,fn_7100bab1e8,unknown,game/characters?,U
 0x7100bab394,28,CCharClassFakeDropEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bab3b0,12,CCharClassFakeDropEvent::refl_Equals,reflection,game/characters,O
@@ -5098,7 +5098,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd1984,388,CCharClassSetCurrentCubemapIntensityEvent::refl_InitClass,reflection,game/characters,O
 0x7100bd1b08,4,fn_7100bd1b08,unknown,game/characters?,O
 0x7100bd1b0c,36,fn_7100bd1b0c,unknown,game/characters?,O
-0x7100bd1b30,836,fn_7100bd1b30,unknown,game/characters?,U
+0x7100bd1b30,836,fn_7100bd1b30,unknown,game/characters?,O
 0x7100bd1e74,28,CCharClassSetCurrentCubemapIntensityEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd1e90,12,CCharClassSetCurrentCubemapIntensityEvent::refl_Equals,reflection,game/characters,O
 0x7100bd1e9c,8,CCharClassSetCurrentCubemapIntensityEvent::refl_Hash,reflection,game/characters,O

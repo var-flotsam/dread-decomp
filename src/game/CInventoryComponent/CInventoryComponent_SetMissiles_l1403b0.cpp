@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/CMissileBaseGun.h"
 #include "game/UnkGameBlackboard.h"
@@ -24,7 +25,6 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
 
-char* fn_7100840884(char* p0);
 extern CType g_unk_7172a09558 __attribute__((visibility("hidden")));  // CInventoryComponent's type
 
 struct UnkMissileState_l1403b0 {

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100473b24,900,drafts/game/CChozoRobotSoldierAIComponent/CChozoRobotSoldierAIComponent_Explode_l473b24.cpp,operations,67.6,72,nodraft1220,operations: stack address of desc.damage computed earlier and elite/non-elite string id branches ordered diffe

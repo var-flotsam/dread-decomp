@@ -174,7 +174,7 @@ address,size,name,name_source,subsystem,status
 0x7100f0bc50,520,fn_7100f0bc50,unknown,game/player?,O
 0x7100f0be58,184,fn_7100f0be58,unknown,game/player?,O
 0x7100f0bf10,572,fn_7100f0bf10,unknown,game/player?,m
-0x7100f0c14c,252,fn_7100f0c14c,unknown,game/player?,U
+0x7100f0c14c,252,fn_7100f0c14c,unknown,game/player?,m
 0x7100f0c248,1856,fn_7100f0c248,unknown,game/player?,U
 0x7100f0c988,260,CPlayerInfo_TickTimedEntries,inferred,game/player?,O
 0x7100f0ca8c,8,fn_7100f0ca8c,unknown,game/player?,O
@@ -5231,7 +5231,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd10cc,284,fn_7100fd10cc,unknown,unknown,O
 0x7100fd11e8,624,fn_7100fd11e8,unknown,engine/reflection?,O
 0x7100fd1458,36,fn_7100fd1458,unknown,unknown,O
-0x7100fd147c,624,fn_7100fd147c,unknown,audio?,U
+0x7100fd147c,624,fn_7100fd147c,unknown,audio?,O
 0x7100fd16ec,1004,fn_7100fd16ec,unknown,audio?,O
 0x7100fd1ad8,196,fn_7100fd1ad8,unknown,audio?,O
 0x7100fd1b9c,4,fn_7100fd1b9c,unknown,unknown,O

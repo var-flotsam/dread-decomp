@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100012450,888,drafts/game/UnkTU19/UnkTU19_ScoreAimAngle_l012450.cpp,registers or order,90.1,22,nodraft1220,dir.x/dir.y register swap (s9/s10) and fadd operand order in mirror branch

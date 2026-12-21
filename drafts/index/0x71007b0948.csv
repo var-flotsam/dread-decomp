@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007b0948,1212,drafts/game/CDemolitionBlockComponent/CDemolitionBlockComponent_Activate_l7b0948.cpp,calls,41.2,168,nodraft1220,second link loop (disabled list) compiles 100 bytes larger than original: 44 calls vs 40; first loop and tail

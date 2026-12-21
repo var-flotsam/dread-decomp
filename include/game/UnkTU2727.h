@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkMenuSoundOwner_l191198;
+
 namespace base::global {
 class CRntString;
 }
@@ -15,3 +17,4 @@ struct UnkNamedUser;
 UnkNamedUser* fn_7101190890(UnkNamedObject* self, base::global::CRntString name);
 extern void* g_unk_7101cb51b8[];
 char* fn_7101192390(char* p0);
+void fn_7101191198(UnkMenuSoundOwner_l191198* self, f32 value);

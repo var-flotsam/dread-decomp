@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100df7c68,856,drafts/game/UnkTU2553/UnkTU2553_ResetSlot_ldf7c68.cpp,operations,57.0,91,nodraft1220,stack slot order of the CRntString locals (none/first/second/temp) and the index select after the compare chai

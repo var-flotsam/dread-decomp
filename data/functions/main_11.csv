@@ -1130,7 +1130,7 @@ address,size,name,name_source,subsystem,status
 0x7101144178,296,fn_7101144178,unknown,game/components?,O
 0x71011442a0,156,fn_71011442a0,unknown,game/components?,O
 0x710114433c,1088,fn_710114433c,unknown,game/components?,U
-0x710114477c,736,fn_710114477c,unknown,game/components?,U
+0x710114477c,736,fn_710114477c,unknown,game/components?,O
 0x7101144a5c,11788,fn_7101144a5c,unknown,game/components?,U
 0x7101147868,4868,CInventoryComponent_AppendSamusInventoryRecord,inferred,game/components?,O
 0x7101148b6c,1388,fn_7101148b6c,unknown,game/components?,O
@@ -1723,7 +1723,7 @@ address,size,name,name_source,subsystem,status
 0x7101173c48,24,fn_7101173c48,unknown,game/components?,O
 0x7101173c60,380,CModelUpdaterComponent_QueueProceduralNodeMove,inferred,game/components?,O
 0x7101173ddc,280,fn_7101173ddc,unknown,game/components?,O
-0x7101173ef4,724,fn_7101173ef4,unknown,game/components?,U
+0x7101173ef4,724,fn_7101173ef4,unknown,game/components?,O
 0x71011741c8,332,fn_71011741c8,unknown,game/components?,O
 0x7101174314,168,CModelUpdaterComponent_ReleaseModelAndApplyPath,inferred,game/components?,O
 0x71011743bc,92,CModelUpdaterComponent_ModelHasPartWithId,inferred,game/components?,O
@@ -1985,7 +1985,7 @@ address,size,name,name_source,subsystem,status
 0x71011841b4,540,fn_71011841b4,unknown,game?,O
 0x71011843d0,816,fn_71011843d0,unknown,game?,U
 0x7101184700,8,fn_7101184700,unknown,game?,O
-0x7101184708,704,fn_7101184708,unknown,game?,U
+0x7101184708,704,fn_7101184708,unknown,game?,O
 0x71011849c8,724,fn_71011849c8,unknown,game?,O
 0x7101184c9c,2484,fn_7101184c9c,unknown,game?,U
 0x7101185650,208,fn_7101185650,unknown,game?,O
@@ -2054,11 +2054,11 @@ address,size,name,name_source,subsystem,status
 0x7101189e6c,1048,fn_7101189e6c,unknown,unknown,U
 0x710118a284,572,fn_710118a284,unknown,unknown,O
 0x710118a4c0,260,fn_710118a4c0,unknown,gui?,O
-0x710118a5c4,780,fn_710118a5c4,unknown,unknown,U
+0x710118a5c4,780,fn_710118a5c4,unknown,unknown,O
 0x710118a8d0,388,fn_710118a8d0,unknown,unknown,O
 0x710118aa54,104,fn_710118aa54,unknown,script/bindings?,O
 0x710118aabc,308,fn_710118aabc,unknown,game?,O
-0x710118abf0,656,fn_710118abf0,unknown,unknown,U
+0x710118abf0,656,fn_710118abf0,unknown,unknown,O
 0x710118ae80,1284,fn_710118ae80,unknown,unknown,O
 0x710118b384,260,fn_710118b384,unknown,unknown,O
 0x710118b488,1556,fn_710118b488,unknown,unknown,U

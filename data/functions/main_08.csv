@@ -3522,7 +3522,7 @@ address,size,name,name_source,subsystem,status
 0x71008a1598,332,fn_71008a1598,unknown,game/components?,O
 0x71008a16e4,604,fn_71008a16e4,unknown,game/components?,O
 0x71008a1940,512,fn_71008a1940,unknown,game/components?,O
-0x71008a1b40,912,fn_71008a1b40,unknown,game/components?,U
+0x71008a1b40,912,fn_71008a1b40,unknown,game/components?,O
 0x71008a1ed0,220,fn_71008a1ed0,unknown,game/components?,O
 0x71008a1fac,1104,fn_71008a1fac,unknown,game/components?,U
 0x71008a23fc,452,fn_71008a23fc,unknown,game/components?,O

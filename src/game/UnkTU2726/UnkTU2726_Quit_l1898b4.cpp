@@ -89,7 +89,6 @@ struct UnkColor4_l1898b4 {
 struct UnkColorStore_l1898b4 {
     f32 r, g, b, a;
 };
-extern UnkColorStore_l1898b4 g_unk_7172a0b7f8;
 extern UnkColorStore_l1898b4 g_unk_710164d1cc;
 
 static inline UnkStruct_0x128* Scene() {

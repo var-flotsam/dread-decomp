@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101211438,564,drafts/game/UnkTU2772/UnkTU2772_LoadByKind_l211438.cpp,calls,15.6,112,nodraft1220,switch has 6 jump-table cases (mine 5); early-exit check order and call count (17 vs 16) differ

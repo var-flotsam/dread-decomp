@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710028f780,468,drafts/game/UnkTU365/UnkTU365_ReleaseEntry_l28f780.cpp,operations,52.1,53,nodraft1220,opcodes 96% in order; entry load and list-construction store order; argument register order of fn_7100290b20 c

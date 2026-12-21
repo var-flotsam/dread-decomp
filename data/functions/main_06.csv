@@ -2262,7 +2262,7 @@ address,size,name,name_source,subsystem,status
 0x71006602a4,200,fn_71006602a4,unknown,game/components?,O
 0x710066036c,316,fn_710066036c,unknown,game/components?,O
 0x71006604a8,548,fn_71006604a8,unknown,game/components?,O
-0x71006606cc,676,fn_71006606cc,unknown,game/components?,U
+0x71006606cc,676,fn_71006606cc,unknown,game/components?,O
 0x7100660970,1008,fn_7100660970,unknown,game/components?,U
 0x7100660d60,28,CRinkaUnitComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100660d7c,132,fn_7100660d7c,unknown,game/components?,O
@@ -3090,7 +3090,7 @@ address,size,name,name_source,subsystem,status
 0x710067a06c,240,CSabotoruAIComponent_SetRequestDirectionFromSpawnPointLink,inferred,game/ai?,O
 0x710067a15c,40,fn_710067a15c,unknown,game/ai?,O
 0x710067a184,116,fn_710067a184,unknown,game/ai?,O
-0x710067a1f8,776,fn_710067a1f8,unknown,game/ai?,U
+0x710067a1f8,776,fn_710067a1f8,unknown,game/ai?,O
 0x710067a500,28,CSabotoruAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x710067a51c,132,fn_710067a51c,unknown,game/ai?,O
 0x710067a5a0,8,CSabotoruAIComponent::refl_Equals,reflection,game/ai,O
@@ -3719,7 +3719,7 @@ address,size,name,name_source,subsystem,status
 0x710068ccac,388,behaviortree::CScorpiusRegereratingMaskAction::refl_InitClass,reflection,ai/behaviortree,O
 0x710068ce30,284,fn_710068ce30,unknown,ai/behaviortree?,O
 0x710068cf4c,260,fn_710068cf4c,unknown,ai/behaviortree?,O
-0x710068d050,872,fn_710068d050,unknown,ai/behaviortree?,U
+0x710068d050,872,fn_710068d050,unknown,ai/behaviortree?,O
 0x710068d3b8,1516,fn_710068d3b8,unknown,ai/behaviortree?,U
 0x710068d9a4,8,fn_710068d9a4,unknown,ai/behaviortree?,O
 0x710068d9ac,28,behaviortree::CScorpiusRegereratingMaskAction::refl_GetDynamicClass,reflection,ai/behaviortree,O

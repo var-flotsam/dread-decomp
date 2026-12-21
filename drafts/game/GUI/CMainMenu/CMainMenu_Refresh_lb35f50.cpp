@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/CMainMenu.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2747.h"
@@ -14,8 +15,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-extern CStrId g_unk_7172763718 __attribute__((visibility("hidden")));
 
 struct UnkClone_fn_7100b34974;
 using UnkMenuStateSlot_lb35f50 = UnkCloneElem<UnkClone_fn_7100b34974, 8>;

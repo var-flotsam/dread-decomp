@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b4b26c,456,drafts/game/UnkTU1691/UnkTU1691_BossRushUpdate_lb4b26c.cpp,operations,58.8,47,nodraft1220,operations: callback struct built at top (stp x19;fn) instead of before the final call; callee/global externs

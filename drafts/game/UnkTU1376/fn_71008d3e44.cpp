@@ -11,6 +11,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1376.h"
+#include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
@@ -19,7 +20,6 @@ using base::color::CColor4F;
 using base::global::CFilePathStrId;
 
 struct UnkEntityWithSound;
-base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 struct UnkInterp_7100105d34;
 extern CColor4F g_unk_7172731404[3];
 

@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CCubeMapComponent.h"
 #include "game/CElectricGeneratorComponent.h"
 #include "game/CScenario.h"
 #include "game/CUsableComponent.h"
@@ -37,7 +38,6 @@ struct UnkSwitchable_la7d13c {
     }
 };
 UnkSwitchable_la7d13c* fn_7100a7cee8(void* object);
-void fn_710079fc24(UnkLight_la7d13c* light, bool flag, f32 a, f32 b);
 
 // A record as this function reads it: its sub-area id first.
 struct UnkGeneratorRecordView_la7d13c {

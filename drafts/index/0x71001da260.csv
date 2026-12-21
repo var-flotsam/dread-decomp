@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001da260,644,drafts/game/UnkTU260/UnkTU260_Render_l1da260.cpp,registers or order,94.4,9,nodraft1220,block ctor store order: zero stores and kind store come before the fn_710015abd0 call in the original

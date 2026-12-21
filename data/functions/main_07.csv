@@ -2046,7 +2046,7 @@ address,size,name,name_source,subsystem,status
 0x7100772cb0,72,fn_7100772cb0,unknown,game/ai?,O
 0x7100772cf8,440,fn_7100772cf8,unknown,unknown,O
 0x7100772eb0,360,fn_7100772eb0,unknown,game?,O
-0x7100773018,620,fn_7100773018,unknown,unknown,U
+0x7100773018,620,fn_7100773018,unknown,unknown,O
 0x7100773284,284,fn_7100773284,unknown,unknown,O
 0x71007733a0,748,fn_71007733a0,unknown,unknown,U
 0x710077368c,220,fn_710077368c,unknown,unknown,O
@@ -2061,9 +2061,9 @@ address,size,name,name_source,subsystem,status
 0x7100774318,440,fn_7100774318,unknown,unknown,O
 0x71007744d0,1284,fn_71007744d0,unknown,unknown,U
 0x71007749d4,336,fn_71007749d4,unknown,unknown,O
-0x7100774b24,608,fn_7100774b24,unknown,unknown,U
-0x7100774d84,580,fn_7100774d84,unknown,unknown,U
-0x7100774fc8,896,fn_7100774fc8,unknown,unknown,U
+0x7100774b24,608,fn_7100774b24,unknown,unknown,O
+0x7100774d84,580,fn_7100774d84,unknown,unknown,O
+0x7100774fc8,896,fn_7100774fc8,unknown,unknown,O
 0x7100775348,16,fn_7100775348,unknown,unknown,O
 0x7100775358,352,fn_7100775358,unknown,game/components?,O
 0x71007754b8,344,fn_71007754b8,unknown,unknown,O
@@ -3137,7 +3137,7 @@ address,size,name,name_source,subsystem,status
 0x710079ff50,280,fn_710079ff50,unknown,game/components?,O
 0x71007a0068,680,fn_71007a0068,unknown,game/components?,U
 0x71007a0310,280,fn_71007a0310,unknown,game/components?,O
-0x71007a0428,604,fn_71007a0428,unknown,game/components?,U
+0x71007a0428,604,fn_71007a0428,unknown,game/components?,O
 0x71007a0684,28,CCubeMapComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71007a06a0,132,fn_71007a06a0,unknown,game/components?,O
 0x71007a0724,8,CCubeMapComponent::refl_Equals,reflection,game/components,O
@@ -3207,7 +3207,7 @@ address,size,name,name_source,subsystem,status
 0x71007a6758,1024,fn_71007a6758,unknown,game/components?,O
 0x71007a6b58,532,fn_71007a6b58,unknown,game/components?,m
 0x71007a6d6c,172,fn_71007a6d6c,unknown,game/components?,O
-0x71007a6e18,720,fn_71007a6e18,unknown,game/components?,U
+0x71007a6e18,720,fn_71007a6e18,unknown,game/components?,O
 0x71007a70e8,2904,fn_71007a70e8,unknown,game/components?,U
 0x71007a7c40,1036,fn_71007a7c40,unknown,game/components?,O
 0x71007a804c,564,fn_71007a804c,unknown,game/components?,O
