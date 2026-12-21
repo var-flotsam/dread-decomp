@@ -5,7 +5,12 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "types.h"
+
+struct UnkMusicEntry_b0166;
+struct UnkMusicList_b0166;
+
 void fn_7100ec65fc(u8* self);
 extern base::global::CStrId g_unk_71729ce198 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71729ce1a0[3] __attribute__((visibility("hidden")));
 f32 fn_7100ec73b4(u8* self);
+UnkMusicEntry_b0166* fn_7100ec9780(UnkMusicList_b0166* self, u32 index);

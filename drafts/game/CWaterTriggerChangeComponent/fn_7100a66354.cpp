@@ -10,6 +10,7 @@
 #include "game/CActorComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/CGameLink.h"
+#include "game/CWaterNozzleComponent.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU437.h"
@@ -22,7 +23,6 @@ struct CActor;
 struct UnkWaterPool1396;
 struct UnkLiquidPoolSet_ovb0075;
 
-void* fn_71008a1ed0(void* target);
 f32 fn_7100909ca4(UnkWaterPool1396* self);
 f32 fn_7100909e08(UnkWaterPool1396* self);
 UnkLiquidPoolSet_ovb0075* fn_71009c7480(void* target);

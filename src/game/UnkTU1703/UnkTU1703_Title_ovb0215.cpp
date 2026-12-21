@@ -12,8 +12,10 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
+#include "game/UnkTU1703.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2578.h"
+#include "game/UnkTU2727.h"
 #include "game/UnkTitleScreenB.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
@@ -32,7 +34,6 @@ static inline void FadeOut(base::snd::SoundHandle* handle) {
 }
 
 struct UnkStruct_0x128;
-bool fn_7100f00778(UnkStruct_0x128* self);
 
 static inline UnkStruct_0x128* Music() {
     UnkStruct_0x128* m = g_unk_7101d47320;
@@ -92,7 +93,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkMenuSoundOwner_l191198;
-void fn_7101191198(UnkMenuSoundOwner_l191198* self, f32 value);
 
 void fn_7100b53fa0(UnkTitleScreenA* self) {
     if (!fn_7100f00778(Music()))
@@ -112,7 +112,6 @@ void fn_7100b53fa0(UnkTitleScreenA* self) {
 
 struct UnkTitleTarget;
 void fn_7100b53448(UnkTitleScreenA* self);
-void fn_7100b538b0(UnkTitleScreenA* self, UnkTitleTarget* target);
 void fn_7100b53b44(UnkTitleScreenA* self, UnkTitleTarget* target, f32 dt);
 struct UnkTitleScreenB;
 void fn_7100b53d58(UnkTitleScreenB* self, f32 dt);

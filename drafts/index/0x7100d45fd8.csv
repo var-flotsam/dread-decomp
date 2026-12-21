@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100d45fd8,732,drafts/game/UnkTU2505/UnkTU2505_ReadCollider_ld45fd8.cpp,calls,52.6,80,nodraft1220,first name CStrId: original has no lifetime end/own slot and no final dtor; ours emits an extra CStrId release

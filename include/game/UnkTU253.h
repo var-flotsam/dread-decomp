@@ -25,3 +25,4 @@ bool fn_71001c2ec0(void* target, u32 a, u32 b, base::math::CVector4D* colour, u3
 u32 fn_71001c1440(UnkPowerBombPartList_ovb0127* list);
 UnkPowerBombPart_ovb0127* fn_71001c1450(UnkPowerBombPartList_ovb0127* list, u32 index);
 bool fn_71001c1694(char* self, const void* name, f32* transform);
+u32 fn_71001c14fc(char* self, const void* name);

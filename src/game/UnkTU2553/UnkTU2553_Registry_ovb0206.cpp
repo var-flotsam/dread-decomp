@@ -34,6 +34,7 @@
 #include "game/CDroppableLifeComponent.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/GUI/CLoadCheckPointButton.h"
+#include "game/GUI/CPopUpComposition.h"
 #include "game/GUI/CTutorialComposition.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -904,7 +905,6 @@ struct UnkPopUpComposition_ovb0085;
 struct UnkPopUpEvent_ovb0085;
 struct UnkTutorialComposition;
 struct UnkTutorialRequest;
-void fn_7100b5ed84(UnkPopUpComposition_ovb0085* self, UnkPopUpEvent_ovb0085* event);
 
 // A blackboard seen through its vtable (called through a pointer, so the call stays virtual).
 struct UnkBoardCall_dfa010 {

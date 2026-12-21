@@ -4,6 +4,7 @@
 // 0x7100f06628-0x7100f0fdb8). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
 struct UnkPlayerInfo_ovb0071;
@@ -19,3 +20,5 @@ extern base::global::CFilePathStrId g_unk_71729db988 __attribute__((visibility("
 void fn_7100f0e4e4(void* a, void* b, void* c, void* d);
 void fn_7100f0dd3c(UnkPlayerInfo_ovb0071* self);
 void fn_7100f0e238(void* target, bool on);
+void fn_7100f0c248(UnkPlayerInfo_ovb0071* self, const base::math::CVector3D* pos, f32 time);
+void CPlayerInfo_TickTimedEntries(UnkPlayerInfo_ovb0071* self, f32 dt);

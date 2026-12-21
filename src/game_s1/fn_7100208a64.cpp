@@ -9,7 +9,6 @@
 
 struct UnkXformHolder_0x84;
 void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const base::math::Vector3* v);
-void fn_71001bc69c(UnkXformHolder_0x84* self);
 
 struct UnkLinkedXformNode;
 

@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CGrappleBeamComponent.h"
+#include "game/CGunComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
@@ -13,8 +14,6 @@ struct UnkAuraGunOwner;
 struct CGrappleBeamGun;
 
 struct UnkTarget1449;
-void fn_7100839ae8(UnkAuraGunOwner* self, bool flag);
-void fn_710081b510(UnkTarget1449* self);
 
 struct UnkActor1449;
 UnkTarget1449* fn_710099b5b8(UnkActor1449* self, bool flag);

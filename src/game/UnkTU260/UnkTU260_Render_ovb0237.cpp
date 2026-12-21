@@ -31,9 +31,7 @@ extern u32 g_unk_716e596050[16] __attribute__((visibility("hidden")));
 extern u8 g_unk_7101a1e970 __attribute__((visibility("hidden")));
 
 void fn_71001d6b94(UnkRenderTargetA1* target);
-void fn_71001d0ae4(UnkRenderTargetA1* target);
 void fn_71001d0c84(UnkRenderTargetA1* target, void* p, u32 n, s32 a, s32 b);
-void fn_71001d1880(UnkRenderTargetA1* target, void* p, u32 n, u32 a);
 void fn_71001d1c50(UnkRenderTargetA1* target, void* p, u32 n);
 void fn_71001d09fc(UnkRenderTargetA1* target, u8 value);
 void fn_71001d54e0(UnkRenderTargetA1* target, void* a, void* b, void** c, u32 n);

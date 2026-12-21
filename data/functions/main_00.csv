@@ -179,8 +179,8 @@ address,size,name,name_source,subsystem,status
 0x71000075dc,92,fn_71000075dc,unknown,engine/base?,O
 0x7100007638,228,fn_7100007638,unknown,engine/base?,O
 0x710000771c,520,fn_710000771c,unknown,engine/base?,U
-0x7100007924,640,fn_7100007924,unknown,engine/base?,U
-0x7100007ba4,672,fn_7100007ba4,unknown,engine/base?,U
+0x7100007924,640,fn_7100007924,unknown,engine/base?,m
+0x7100007ba4,672,fn_7100007ba4,unknown,engine/base?,O
 0x7100007e44,28,base::animation::CBlendSpace1D::refl_GetDynamicClass,reflection,engine/base,O
 0x7100007e60,4,fn_7100007e60,unknown,unknown,O
 0x7100007e64,8,fn_7100007e64,unknown,unknown,O
@@ -1679,7 +1679,7 @@ address,size,name,name_source,subsystem,status
 0x71000737d8,180,fn_71000737d8,unknown,engine/base?,O
 0x710007388c,116,fn_710007388c,unknown,engine/base?,O
 0x7100073900,504,fn_7100073900,unknown,engine/base?,O
-0x7100073af8,680,fn_7100073af8,unknown,engine/base?,U
+0x7100073af8,680,fn_7100073af8,unknown,engine/base?,O
 0x7100073da0,424,fn_7100073da0,unknown,engine/base?,O
 0x7100073f48,652,fn_7100073f48,unknown,engine/base?,O
 0x71000741d4,384,fn_71000741d4,unknown,engine/base?,O

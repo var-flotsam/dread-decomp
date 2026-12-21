@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkAuraGunOwner;
 struct UnkGunComponent;
 struct UnkGunComponent_l838f20;  // the component as its destructor reads it
 void fn_7100838f20(UnkGunComponent_l838f20* self);  // the destructor; derived guns end in it
@@ -34,3 +35,5 @@ base::reflection::ReflectedObject* fn_71008407d8(UnkGunComponent* self);
 extern void* g_unk_7101a77bc0[];
 extern void* g_unk_7101a77dc8[];
 void fn_710083b0b4(void*, void*);
+void fn_7100839ae8(UnkAuraGunOwner* self, bool flag);
+char* fn_7100840884(char* p0);

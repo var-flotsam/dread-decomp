@@ -33,3 +33,4 @@ extern f32 g_unk_7101aa949c;
 extern f32 g_unk_7101aa94a0;
 extern f32 g_unk_7101aa94a8;
 void fn_7100dcd070(UnkRush_b0195* self);
+void fn_7100dcdc18(void* self);

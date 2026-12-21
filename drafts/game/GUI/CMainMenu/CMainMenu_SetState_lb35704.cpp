@@ -15,8 +15,6 @@
 
 using base::global::CStrId;
 
-extern CStrId g_unk_7172763718 __attribute__((visibility("hidden")));
-
 struct UnkClone_fn_7100b34974;
 using UnkMenuStateSlot_lb35704 = UnkCloneElem<UnkClone_fn_7100b34974, 8>;
 extern template UnkMenuStateSlot_lb35704& base::global::CRntVector<UnkMenuStateSlot_lb35704>::GrowAt(u32);

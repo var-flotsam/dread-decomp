@@ -73,7 +73,6 @@ struct UnkMusicList_b0166 {
     bool field_0x59;
 };
 
-UnkMusicEntry_b0166* fn_7100ec9780(UnkMusicList_b0166* self, u32 index);
 using UnkGuiObj = UnkGuiDisplayObject;
 
 void fn_7100ec9a24(UnkMusicList_b0166* self) {

@@ -2,12 +2,12 @@
 // (fn_7100193350), marks the byte at 0x82, then looks up the unit's key g_unk_716e5547c0 in the model
 // (fn_710019190c) and steps the model (fn_7100192f6c, by its step at +0x80) as many times as the first
 // value of the pair found divided by the second. Names and layouts are placeholders.
+#include "game/UnkTU211.h"
 #include "types.h"
 
 // The definitions of these two are generated (src/lifted/); their declarations are copied from there.
 char* fn_7100193350(char* p0);
 u64 fn_710019190c(char* p0, char* p1);
-void fn_7100192f6c(char* model, f32 step, bool flag);
 
 extern char g_unk_716e5547c0[] __attribute__((visibility("hidden")));
 

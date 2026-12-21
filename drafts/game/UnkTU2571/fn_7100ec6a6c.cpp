@@ -14,6 +14,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkTU2571.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "types.h"
@@ -74,7 +75,6 @@ struct UnkMusicList_b0166 {
     bool field_0x59;
 };
 
-UnkMusicEntry_b0166* fn_7100ec9780(UnkMusicList_b0166* self, u32 index);
 void fn_71011ec424(UnkGuiDisplayObject* label, const CRntString& text);
 
 void fn_7100ec9a24(UnkMusicList_b0166* self) {

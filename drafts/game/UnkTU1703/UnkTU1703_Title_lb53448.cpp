@@ -17,7 +17,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-bool fn_7100f00778(UnkStruct_0x128* self);
 bool fn_7100f0220c(UnkStruct_0x128*, u32);
 void fn_7100b53fa0(UnkTitleScreenA* self);
 void fn_7101190700(void* menu);

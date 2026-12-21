@@ -17,7 +17,6 @@
 using base::global::CStrId;
 
 void* fn_71007bad34(void* object);
-char* fn_7100840884(char* p0);
 char* fn_710084087c(char* p0);
 
 // The keys the table is written under.

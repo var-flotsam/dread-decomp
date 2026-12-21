@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011a3a5c,792,drafts/game/CScenario/CScenario_Merge_l1a3a5c.cpp,control flow,12.1,167,nodraft1220,control flow: original hoists layer loads and walks both entry lookups differently; merge loop shape differs

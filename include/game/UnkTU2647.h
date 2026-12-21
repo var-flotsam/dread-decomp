@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkAudioPresetBank_b0192;
 struct UnkSoundDef;
 struct UnkInlineSoundDesc;
 struct UnkPathIdListPair_710103a240;
@@ -16,3 +17,4 @@ extern char g_unk_7101cac748[];
 extern u32 g_unk_710164c2d4[16];
 void fn_7101036fb8(void* value, const void* arg);
 void fn_71010396a8(char*);
+void fn_7101037664(UnkAudioPresetBank_b0192* self);

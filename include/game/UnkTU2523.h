@@ -56,3 +56,4 @@ base::snd::SoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b,
 extern void* g_unk_7101aa8e80[];
 base::math::Vector3 fn_7100d7c7a0(const UnkEntityCollided* self);
 void* fn_7100d7c214(char* self);
+base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710068a200,1144,drafts/game/CScorpiusPoisonousGasAttack/CScorpiusPoisonousGasAttack_Start_l68a200.cpp,operations,55.9,125,nodraft1220,stack frame 2 slots too large and operation order near the shock wave desc fills; fn_71009f51f8 returns a poin

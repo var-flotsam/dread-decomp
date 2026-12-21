@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e14908,900,drafts/game/CArenaManager/CTunableArenaManager/CTunableArenaManager_Refresh_le14908.cpp,calls,43.6,123,nodraft1220,key-table scan loads keys before the property global in original; exit/epilogue block layout differs (early re

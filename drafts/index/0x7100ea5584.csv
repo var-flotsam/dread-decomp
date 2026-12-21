@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ea5584,364,drafts/game/UnkTU2566/UnkTU2566_AddMarker_lea5584.cpp,operations,68.1,27,nodraft1220,operations: pos floats reloaded after stores (original loads pair once); fadd order

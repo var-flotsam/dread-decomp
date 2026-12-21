@@ -9,11 +9,13 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassLiquidPoolComponent.h"
+#include "game/CWaterNozzleComponent.h"
 #include "game/UnkCountedWater_b51.h"
 #include "game/UnkEntityBox.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU399.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTU54.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkWaterEntry_b57.h"
 #include "game/UnkWaterSub_b57.h"
@@ -27,8 +29,6 @@ using UnkRef = base::UnkRefPtrMember;
 
 struct UnkEntityBounds;
 struct UnkLegNode;
-void* fn_71008a1ed0(void* target);
-base::math::Matrix44 fn_71000793c0(const base::math::Vector3& translation, const base::math::Vector3& angle);
 extern u64 g_unk_710164af50;
 extern u64 g_unk_710164af68;
 extern char g_unk_717272dc00[];

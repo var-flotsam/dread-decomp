@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004d3318,664,drafts/game/CCooldownXBossAIComponent/CCooldownXBossAIComponent_Link_l4d3318.cpp,calls,25.4,118,nodraft1220,calls 21 vs 18: a lazy-link Resolve is inlined where the original reuses an earlier one; early stop

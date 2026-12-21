@@ -34,7 +34,6 @@ void fn_71001d2ea4(UnkRenderTargetA1* target, u32 a, u32* b, base::math::CVector
 void fn_71001d09a8(UnkRenderTargetA1* target, const base::math::CVector4D& v);
 void fn_71001d09b8(UnkRenderTargetA1* target, f32 a, f32 b);
 void fn_71001d09d0(UnkGfxA_b0154* self, f32 v);
-void fn_71001d1ec8(UnkRenderTargetA1* target, f32 value);
 void fn_71001e8a20(UnkOwner_71001e8670* self, UnkRect_71001e8670* rect);
 
 void fn_71001e8670(UnkOwner_71001e8670* self, u32, f32 value, bool a, bool b, const base::math::CVector4D* color) {
