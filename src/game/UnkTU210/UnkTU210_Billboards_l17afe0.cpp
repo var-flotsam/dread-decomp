@@ -1,6 +1,6 @@
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
-// into the frame's vertex buffer, for emitters with one rotation, alpha and angle, and a per-particle size,
-// colour, texture pivot and scale. Names and layouts are placeholders.
+// into the frame's vertex buffer, with a per-particle size, alpha, texture pivot and texture scale
+// and one colour and texture angle. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
@@ -13,11 +13,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkOwner_710016fa84;
-void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot, CVector3D* side,
-                   CVector3D* fwd);
-
-void fn_7100179fd0(UnkParticleEmitter* self, const base::math::Vector3& direction) {
+void fn_710017afe0(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
     side.x = 0.0f;
@@ -56,8 +52,8 @@ void fn_7100179fd0(UnkParticleEmitter* self, const base::math::Vector3& directio
     // The texture's corners (+-0.5, +-0.5), turned by the angle (the pivot comes off per particle).
     f32 cosHalf = c * 0.5f;
     f32 sinHalf = s * 0.5f;
-    f32 sinNegHalf = s * -0.5f;
     f32 u0 = cosHalf - sinHalf;
+    f32 sinNegHalf = s * -0.5f;
     f32 cosNegHalf = c * -0.5f;
     f32 v0 = sinNegHalf + cosNegHalf;
     f32 u1 = cosNegHalf - sinHalf;
@@ -94,11 +90,12 @@ void fn_7100179fd0(UnkParticleEmitter* self, const base::math::Vector3& directio
             q.v[k].z = p.z + acrossZ * self->corners[k].x + upZ * self->corners[k].y;
         }
 
-        const UnkParticleColor& color = self->color.Get(indices[i]);
+        const UnkParticleColor& color = self->color.value;
+        const u32& alpha = self->alpha.Get(indices[i]);
         q.v[0].color[0] = q.v[1].color[0] = q.v[2].color[0] = q.v[3].color[0] = color.rgb[0];
         q.v[0].color[1] = q.v[1].color[1] = q.v[2].color[1] = q.v[3].color[1] = color.rgb[1];
         q.v[0].color[2] = q.v[1].color[2] = q.v[2].color[2] = q.v[3].color[2] = color.rgb[2];
-        q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = self->alpha.value;
+        q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = alpha;
 
         const CVector2D& pivot = self->uvPivot.Get(indices[i]);
         const CVector2D& uvScale = self->uvScale.Get(indices[i]);
