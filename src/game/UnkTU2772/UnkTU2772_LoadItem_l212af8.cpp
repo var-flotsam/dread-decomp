@@ -18,7 +18,6 @@ struct UnkAtkLookup_b0148 {
 };
 
 struct UnkAtkHeap_b0150;
-bool fn_7101211e48(UnkAtkLoader* self, u32 id, u32 index, UnkAtkHeap_b0150* heap, void* arg);
 
 bool fn_7101212af8(UnkAtkLoader* self, void* data, u32 id, void* heap) {
     if (data) {

@@ -47,7 +47,6 @@ void fn_7100dea774(UnkGameManager* manager, void* object);
 void fn_71002337c4(void* entity, bool value);
 void fn_71002324f0(void* entity);
 void fn_71002325f8(void* entity);
-void fn_7100233a38(void* object, ComponentMessage* command);
 
 struct UnkEntityComponentSlot {
     u8 pad_0x0[0x10];

@@ -39,6 +39,7 @@
 #include "game/UnkTU2704.h"
 #include "game/UnkTU2728.h"
 #include "game/UnkTU315.h"
+#include "game/UnkTU341.h"
 #include "game/UnkTU426.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU785.h"
@@ -601,7 +602,6 @@ inline void* FindByName_b0163(UnkGameManager* manager, const char* name) {
 
 void fn_71010c7284(ComponentMessage* self, const CStrId* id, const CRntString* text, bool set, void* extra);
 int fn_71010bf250(lua_State* L, s32 kind, const char* name, base::global::CRntFile* file);
-void fn_7100233a38(void* object, ComponentMessage* command);
 
 namespace lua_bind {
 s32 SendMsgToEntity(lua_State* L) {

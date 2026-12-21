@@ -17,7 +17,7 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 using UnkPathMember_l551588 = base::UnkStrIdMemberOf<g_file_path_pool>;
-static UnkPathMember_l551588 s_path_l551588;
+static UnkPathMember_l551588 s_path_l551588 asm("g_unk_71726e2048");
 
 inline const UnkGameManagerIdTable& IdTable_l551588() {
     static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
@@ -69,6 +69,101 @@ struct UnkRangedSoundDesc_l551588 {
 };
 static_assert(sizeof(UnkRangedSoundDesc_l551588) == 0x70, "layout");
 
+namespace {
+alignas(8) char unk_statics_0[8];
+alignas(8) char unk_statics_1[8];
+alignas(8) char unk_statics_2[8];
+alignas(8) char unk_statics_3[8];
+alignas(8) char unk_statics_4[8];
+alignas(8) char unk_statics_5[8];
+alignas(8) char unk_statics_6[8];
+alignas(8) char unk_statics_7[8];
+alignas(8) char unk_statics_8[8];
+alignas(8) char unk_statics_9[8];
+alignas(8) char unk_statics_10[8];
+alignas(8) char unk_statics_11[8];
+alignas(8) char unk_statics_12[8];
+alignas(8) char unk_statics_13[8];
+alignas(8) char unk_statics_14[8];
+alignas(8) char unk_statics_15[8];
+alignas(8) char unk_statics_16[8];
+alignas(8) char unk_statics_17[8];
+alignas(8) char unk_statics_18[8];
+alignas(8) char unk_statics_19[8];
+alignas(8) char unk_statics_20[8];
+alignas(8) char unk_statics_21[8];
+alignas(8) char unk_statics_22[8];
+alignas(8) char unk_statics_23[8];
+alignas(8) char unk_statics_24[8];
+alignas(8) char unk_statics_25[8];
+alignas(8) char unk_statics_26[8];
+alignas(8) char unk_statics_27[8];
+alignas(8) char unk_statics_28[8];
+alignas(8) char unk_statics_29[8];
+alignas(8) char unk_statics_30[8];
+alignas(8) char unk_statics_31[8];
+alignas(8) char unk_statics_32[8];
+alignas(8) char unk_statics_33[8];
+alignas(8) char unk_statics_34[8];
+alignas(8) char unk_statics_35[8];
+alignas(8) char unk_statics_36[8];
+alignas(8) char unk_statics_37[8];
+alignas(8) char unk_statics_38[8];
+alignas(8) char unk_statics_39[8];
+alignas(8) char unk_statics_40[0x38];
+alignas(8) char unk_statics_41[0x70];
+alignas(8) char unk_statics_42[0x70];
+alignas(8) char unk_statics_43[0x70];
+char unk_statics_anchor;
+}  // namespace
+void refl_UnkStaticsUse_7100551588(void** out) {
+    out[0] = unk_statics_0;
+    out[1] = unk_statics_1;
+    out[2] = unk_statics_2;
+    out[3] = unk_statics_3;
+    out[4] = unk_statics_4;
+    out[5] = unk_statics_5;
+    out[6] = unk_statics_6;
+    out[7] = unk_statics_7;
+    out[8] = unk_statics_8;
+    out[9] = unk_statics_9;
+    out[10] = unk_statics_10;
+    out[11] = unk_statics_11;
+    out[12] = unk_statics_12;
+    out[13] = unk_statics_13;
+    out[14] = unk_statics_14;
+    out[15] = unk_statics_15;
+    out[16] = unk_statics_16;
+    out[17] = unk_statics_17;
+    out[18] = unk_statics_18;
+    out[19] = unk_statics_19;
+    out[20] = unk_statics_20;
+    out[21] = unk_statics_21;
+    out[22] = unk_statics_22;
+    out[23] = unk_statics_23;
+    out[24] = unk_statics_24;
+    out[25] = unk_statics_25;
+    out[26] = unk_statics_26;
+    out[27] = unk_statics_27;
+    out[28] = unk_statics_28;
+    out[29] = unk_statics_29;
+    out[30] = unk_statics_30;
+    out[31] = unk_statics_31;
+    out[32] = unk_statics_32;
+    out[33] = unk_statics_33;
+    out[34] = unk_statics_34;
+    out[35] = unk_statics_35;
+    out[36] = unk_statics_36;
+    out[37] = unk_statics_37;
+    out[38] = unk_statics_38;
+    out[39] = unk_statics_39;
+    out[40] = unk_statics_40;
+    out[41] = unk_statics_41;
+    out[42] = unk_statics_42;
+    out[43] = unk_statics_43;
+    out[44] = &unk_statics_anchor;
+}
+
 struct UnkEntity_l551588 {
     u8 pad_0x0[0x220];
     void* animation;  // 0x220
@@ -95,6 +190,7 @@ struct UnkEmmyAI_l551588 {
 };
 static_assert(__builtin_offsetof(UnkEmmyAI_l551588, field_0x2a6f0) == 0x2a6f0, "layout");
 
+// CLEANUP(steering): padding: stands in for the unit's unwritten statics between the sound statics
 bool fn_7100551588(UnkEmmyAI_l551588* self, const CStrId* message) {
     if (*message == IdTable_l551588().field_0x18c0) {
         if (self->state != 1) {
@@ -103,7 +199,7 @@ bool fn_7100551588(UnkEmmyAI_l551588* self, const CStrId* message) {
         }
         if (void* animation = self->entity->animation)
             UnkSpitSend(animation, 0x76df0a29ce276deaull, 0x7c5476647f60cdaaull);
-        static UnkRangedSoundDesc_l551588 s_sound;
+        static UnkRangedSoundDesc_l551588 s_sound asm("g_unk_71726e2320");
         s_sound.kind.field_0x0 = 6;
         s_sound.path = reinterpret_cast<const CFilePathStrId&>(s_path_l551588);
         s_sound.field_0x38 = 2.0f;

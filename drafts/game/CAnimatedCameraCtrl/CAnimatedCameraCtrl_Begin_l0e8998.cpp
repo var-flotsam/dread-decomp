@@ -93,8 +93,13 @@ void fn_71010e8998(UnkAnimatedCameraBegin_l0e8998* self) {
         u8 flag = self->field_0x498;
         self->field_0xa4 = 0;
         self->field_0x4dc = flag ^ 1;
-        self->field_0x9c = flag ? 1 : 2;
-        self->field_0xc4 = static_cast<bool>(flag);
+        if (flag == 0) {
+            self->field_0x9c = 2;
+            self->field_0xc4 = 0.0f;
+        } else {
+            self->field_0x9c = 1;
+            self->field_0xc4 = 1.0f;
+        }
         if (self->field_0x2e0.data && *self->field_0x2e0.data) {
             const char* args = g_empty_rnt_string.data;
             fn_7100000790(self->field_0x2e0.data, args ? args : g_empty_text);

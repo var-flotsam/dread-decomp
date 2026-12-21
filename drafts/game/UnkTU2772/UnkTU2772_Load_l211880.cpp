@@ -31,7 +31,6 @@ struct UnkAtkHeap_b0150 {
     virtual void vf_0x8() = 0;
     virtual void* Alloc(u64 size) = 0;  // 0x10
 };
-bool fn_7101211e48(UnkAtkLoader* self, u32 id, u32 index, UnkAtkHeap_b0150* heap, void* arg);
 
 struct UnkAtkRefs_b0150 {
     u32 count;

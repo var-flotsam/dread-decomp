@@ -4334,7 +4334,7 @@ address,size,name,name_source,subsystem,status
 0x71008ce35c,1228,fn_71008ce35c,unknown,game/components?,O
 0x71008ce828,1032,fn_71008ce828,unknown,game/components?,O
 0x71008cec30,368,fn_71008cec30,unknown,game/components?,O
-0x71008ceda0,1548,fn_71008ceda0,unknown,game/components?,U
+0x71008ceda0,1548,fn_71008ceda0,unknown,game/components?,O
 0x71008cf3ac,988,fn_71008cf3ac,unknown,game/components?,O
 0x71008cf788,44,fn_71008cf788,unknown,game/components?,O
 0x71008cf7b4,28,fn_71008cf7b4,unknown,game/components?,O
@@ -4726,7 +4726,7 @@ address,size,name,name_source,subsystem,status
 0x71008e63bc,220,fn_71008e63bc,unknown,game/components?,O
 0x71008e6498,16,fn_71008e6498,unknown,unknown,O
 0x71008e64a8,84,fn_71008e64a8,unknown,game/components?,O
-0x71008e64fc,716,fn_71008e64fc,unknown,engine/reflection?,U
+0x71008e64fc,716,fn_71008e64fc,unknown,engine/reflection?,m
 0x71008e67c8,660,fn_71008e67c8,unknown,engine/reflection?,O
 0x71008e6a5c,100,fn_71008e6a5c,unknown,unknown,U
 0x71008e6ac0,24,fn_71008e6ac0,unknown,unknown,O

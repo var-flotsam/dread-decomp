@@ -9,6 +9,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "types.h"
 
+struct UnkNode_71002b5698;
 struct UnkNavTablesE5a0;
 struct UnkElem;
 struct UnkNavMesh;
@@ -41,3 +42,4 @@ bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const base
 bool fn_710027df74(void* obj, UnkElem* elem);
 // The table clears (CNavMesh_Misc_ovb0018.cpp, UnkNavLoadMapClear_A1_b76.cpp, src/clones/).
 void fn_710027e5a0(UnkNavTablesE5a0* self);
+void fn_710027e18c(UnkNavMesh* navmesh, UnkNode_71002b5698* link);

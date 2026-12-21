@@ -48,3 +48,5 @@ extern u64 g_unk_710164b098 __attribute__((visibility("hidden")));
 void fn_71008d07f8(UnkDoorLife_l8d0250* self);
 bool fn_71008d5e08(UnkDoorLock* lock);
 extern const u64 g_unk_7172731788 __attribute__((visibility("hidden")));
+extern void* g_unk_7101a7e840[];
+extern void* g_unk_7101a7ebb8[];

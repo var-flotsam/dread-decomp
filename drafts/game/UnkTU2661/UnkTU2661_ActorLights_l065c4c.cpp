@@ -27,20 +27,21 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-// A word set to zero on first use.
-struct UnkRegistryZeroWord {
+// A zero whose constructor isn't constexpr, so the static is guarded.
+struct UnkQueryZero_l01a39c {
     u32 value;
-    UnkRegistryZeroWord() { value = 0; }
+    UnkQueryZero_l01a39c() : value(0) {}
 };
-inline UnkRegistryZeroWord& UnkRegistryDefaultWord() {
-    static UnkRegistryZeroWord s_word;
-    return s_word;
+
+inline const UnkQueryZero_l01a39c& UnkQueryZero() {
+    static UnkQueryZero_l01a39c s_value asm("g_unk_7101d4e560");
+    return s_value;
 }
 
-// The lookup's flags: the low five bits the default word leaves clear.
-inline u32 RegistryLookupFlags_l0774b0() {
-    static u32 s_flags = ~UnkRegistryDefaultWord().value & 0x1f;
-    return s_flags;
+// The complement of that zero's low five bits.
+inline u32 UnkQueryDefaultMask() {
+    static u32 s_mask asm("g_unk_7101d4e550") = ~UnkQueryZero().value & 0x1f;
+    return s_mask;
 }
 
 // What the registry's lookup (vf_0x20) fills in.
@@ -89,8 +90,14 @@ struct UnkAnimFactory_l065c4c;
 
 UnkActorDefRef_l065c4c fn_71011934b0(UnkActorDefFactory* self, const CFilePathStrId& path);
 UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);
+// The creation flags, passed by value (the caller's copy goes by address: the class is not trivially copyable).
+struct UnkCreateFlags_l065c4c {
+    u32 bits;
+    explicit UnkCreateFlags_l065c4c(u32 value) : bits(value) {}
+    UnkCreateFlags_l065c4c(const UnkCreateFlags_l065c4c& other) : bits(other.bits) {}
+};
 ReflectedObject* fn_7101193f88(UnkActorDefFactory* self, const CRntString* name, base::core::CAsset* char_class,
-                               const u32& flags, void* extra);
+                               UnkCreateFlags_l065c4c flags, void* extra);
 bool fn_710117617c(UnkAnimComponent_617c* self, UnkAnimFactory_l065c4c* factory);
 void fn_71002d589c(UnkAnimTreeNode_ovb0097* self, void* entity);
 void fn_71002df844(UnkAnimTreeNode_ovb0097* self);
@@ -199,15 +206,17 @@ void fn_7101065c4c(UnkHolder_b0181* slot, void* a, void* b) {
         UnkRegistryLookup_l0774b0 result;
         result.found = false;
         result.field_0x4 = 0;
-        alignas(8) u32 flags = RegistryLookupFlags_l0774b0();
+        alignas(8) u32 flags = UnkQueryDefaultMask();
         entry->vtable->find(entry, &path, &result, &flags);
         if (result.found)
             lighting->lights_path = path;
     }
 
+    UnkActorDefFactory* factory = g_unk_71726a0220;
+    const CRntString* actor_string = CountedString(self->actor->name);
+    base::core::CAsset* char_class = AsCharClass(def.def);
     ReflectedObject* created =
-        fn_7101193f88(g_unk_71726a0220, CountedString(self->actor->name),
-                      AsCharClass(def.def), 0x13c, nullptr);
+        fn_7101193f88(factory, actor_string, char_class, UnkCreateFlags_l065c4c(0x13c), nullptr);
     if (created && IsKindOf<fn_7100d70c20>(created)) {
         self->entity = static_cast<UnkEntity_l065c4c*>(created);
         if (UnkAnimation_l065c4c* animation = self->entity->animation) {
