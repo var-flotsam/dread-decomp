@@ -556,7 +556,7 @@ address,size,name,name_source,subsystem,status
 0x7101023f04,824,fn_7101023f04,unknown,unknown,O
 0x710102423c,620,fn_710102423c,unknown,unknown,U
 0x71010244a8,828,fn_71010244a8,unknown,game/components?,U
-0x71010247e4,836,fn_71010247e4,unknown,unknown,U
+0x71010247e4,836,fn_71010247e4,unknown,unknown,O
 0x7101024b28,768,fn_7101024b28,unknown,unknown,U
 0x7101024e28,740,CSoundManager_PlayPresetFromIdPath,inferred,unknown,O
 0x710102510c,768,fn_710102510c,unknown,unknown,O
