@@ -3366,7 +3366,7 @@ address,size,name,name_source,subsystem,status
 0x71010994a0,140,lua_bind::SpriteSetFilterEnabled,string,script/bindings,O
 0x7101099530,192,lua_bind::SetHierarchyProperties,string,script/bindings,O
 0x71010995f0,40,lua_bind::ForceRedraw,string,script/bindings,O
-0x7101099620,652,lua_bind::GetSpriteSheetItemProps,string,script/bindings,U
+0x7101099620,652,lua_bind::GetSpriteSheetItemProps,string,script/bindings,O
 0x71010998b0,156,lua_bind::SetTextText,string,script/bindings,O
 0x7101099950,160,lua_bind::SetLabelText,string,script/bindings,O
 0x71010999f0,8,lua_bind::ForceIdleCinematicControlledOn,string,script/bindings,O

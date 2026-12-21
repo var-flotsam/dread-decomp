@@ -1,6 +1,6 @@
-// A unit with no known name (unit 210): writes one quad per live particle of an emitter into the frame's
-// vertex buffer, for emitters with a per-particle size, colour and texture pivot, with one rotation, alpha,
-// angle and texture scale. Names and layouts are placeholders.
+// A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
+// into the frame's vertex buffer, for emitters with one rotation, alpha, angle, texture pivot and scale,
+// and a per-particle size and colour. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
@@ -13,11 +13,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkOwner_710016fa84;
-void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot, CVector3D* side,
-                   CVector3D* fwd);
-
-void fn_710017df98(UnkParticleEmitter* self, const base::math::Vector3& direction) {
+void fn_710018d8fc(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
     side.x = 0.0f;
@@ -43,8 +39,6 @@ void fn_710017df98(UnkParticleEmitter* self, const base::math::Vector3& directio
     s32 flags = self->sizeFlags;
     f32 s = sinf(angle);
     f32 c = cosf(angle);
-    if (self->count == 0)
-        return;
 
     // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     f32 add = flags & 2;
@@ -53,19 +47,21 @@ void fn_710017df98(UnkParticleEmitter* self, const base::math::Vector3& directio
     f32 addY = scaleY * add;
     f32 mulX = scaleX * mul;
     f32 mulY = scaleY * mul;
-    // The texture's corners (+-0.5, +-0.5), turned by the angle (the pivot comes off per particle).
+    // The texture's corners (+-0.5, +-0.5), turned by the angle about the pivot, then scaled.
     f32 cosHalf = c * 0.5f;
     f32 sinHalf = s * 0.5f;
-    f32 u0 = cosHalf - sinHalf;
     f32 sinNegHalf = s * -0.5f;
     f32 cosNegHalf = c * -0.5f;
-    f32 v0 = sinNegHalf + cosNegHalf;
-    f32 u1 = cosNegHalf - sinHalf;
-    f32 v1 = sinHalf + cosNegHalf;
-    f32 u2 = cosHalf - sinNegHalf;
-    f32 v2 = sinNegHalf + cosHalf;
-    f32 u3 = cosNegHalf - sinNegHalf;
-    f32 v3 = sinHalf + cosHalf;
+    const CVector2D& pivot = self->uvPivot.value;
+    const CVector2D& uvScale = self->uvScale.value;
+    f32 u0 = (cosHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
+    f32 v0 = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u1 = uvScale.x * (cosNegHalf - sinHalf - pivot.x) + 0.5f;
+    f32 v1 = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u2 = uvScale.x * (cosHalf - sinNegHalf - pivot.x) + 0.5f;
+    f32 v2 = (sinNegHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u3 = uvScale.x * (cosNegHalf - sinNegHalf - pivot.x) + 0.5f;
+    f32 v3 = (sinHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
@@ -100,15 +96,13 @@ void fn_710017df98(UnkParticleEmitter* self, const base::math::Vector3& directio
         q.v[0].color[2] = q.v[1].color[2] = q.v[2].color[2] = q.v[3].color[2] = color.rgb[2];
         q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = self->alpha.value;
 
-        const CVector2D& pivot = self->uvPivot.Get(indices[i]);
-        const CVector2D& uvScale = self->uvScale.value;
-        q.v[0].u = (u0 - pivot.x) * uvScale.x + 0.5f;
-        q.v[0].v = (v0 - pivot.y) * uvScale.y + 0.5f;
-        q.v[1].u = (u1 - pivot.x) * uvScale.x + 0.5f;
-        q.v[1].v = (v1 - pivot.y) * uvScale.y + 0.5f;
-        q.v[2].u = (u2 - pivot.x) * uvScale.x + 0.5f;
-        q.v[2].v = (v2 - pivot.y) * uvScale.y + 0.5f;
-        q.v[3].u = (u3 - pivot.x) * uvScale.x + 0.5f;
-        q.v[3].v = (v3 - pivot.y) * uvScale.y + 0.5f;
+        q.v[0].u = u0;
+        q.v[0].v = v0;
+        q.v[1].u = u1;
+        q.v[1].v = v1;
+        q.v[2].u = u2;
+        q.v[2].v = v2;
+        q.v[3].u = u3;
+        q.v[3].v = v3;
     }
 }

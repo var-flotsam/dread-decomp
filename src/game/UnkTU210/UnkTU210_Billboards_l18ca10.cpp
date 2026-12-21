@@ -1,6 +1,6 @@
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
-// into the frame's vertex buffer, for emitters with one rotation, alpha, angle, texture pivot and scale,
-// and a per-particle size and colour. Names and layouts are placeholders.
+// into the frame's vertex buffer, with one rotation, texture pivot, texture scale and angle for all
+// particles and a per-particle size, colour and alpha. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
@@ -13,11 +13,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkOwner_710016fa84;
-void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot, CVector3D* side,
-                   CVector3D* fwd);
-
-void fn_710018d8fc(UnkParticleEmitter* self, const base::math::Vector3& direction) {
+void fn_710018ca10(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
     side.x = 0.0f;
@@ -95,10 +91,11 @@ void fn_710018d8fc(UnkParticleEmitter* self, const base::math::Vector3& directio
         }
 
         const UnkParticleColor& color = self->color.Get(indices[i]);
+        const u32& alpha = self->alpha.Get(indices[i]);
         q.v[0].color[0] = q.v[1].color[0] = q.v[2].color[0] = q.v[3].color[0] = color.rgb[0];
         q.v[0].color[1] = q.v[1].color[1] = q.v[2].color[1] = q.v[3].color[1] = color.rgb[1];
         q.v[0].color[2] = q.v[1].color[2] = q.v[2].color[2] = q.v[3].color[2] = color.rgb[2];
-        q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = self->alpha.value;
+        q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = alpha;
 
         q.v[0].u = u0;
         q.v[0].v = v0;

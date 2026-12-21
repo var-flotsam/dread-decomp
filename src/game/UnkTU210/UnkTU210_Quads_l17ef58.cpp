@@ -1,6 +1,6 @@
-// A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
-// into the frame's vertex buffer, with a per-particle size, alpha, texture pivot and texture scale
-// and one colour and texture angle. Names and layouts are placeholders.
+// A unit with no known name (unit 210): writes one quad per live particle of an emitter into the frame's
+// vertex buffer, for emitters with a per-particle size, alpha and texture pivot, with one rotation, colour,
+// angle and texture scale. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
@@ -13,11 +13,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkOwner_710016fa84;
-void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot, CVector3D* side,
-                   CVector3D* fwd);
-
-void fn_710017afe0(UnkParticleEmitter* self, const base::math::Vector3& direction) {
+void fn_710017ef58(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
     side.x = 0.0f;
@@ -48,9 +44,9 @@ void fn_710017afe0(UnkParticleEmitter* self, const base::math::Vector3& directio
 
     // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     f32 add = flags & 2;
-    f32 mul = flags & 1;
     f32 addX = scaleX * add;
     f32 addY = scaleY * add;
+    f32 mul = flags & 1;
     f32 mulX = scaleX * mul;
     f32 mulY = scaleY * mul;
     // The texture's corners (+-0.5, +-0.5), turned by the angle (the pivot comes off per particle).
@@ -102,7 +98,7 @@ void fn_710017afe0(UnkParticleEmitter* self, const base::math::Vector3& directio
         q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = alpha;
 
         const CVector2D& pivot = self->uvPivot.Get(indices[i]);
-        const CVector2D& uvScale = self->uvScale.Get(indices[i]);
+        const CVector2D& uvScale = self->uvScale.value;
         q.v[0].u = (u0 - pivot.x) * uvScale.x + 0.5f;
         q.v[0].v = (v0 - pivot.y) * uvScale.y + 0.5f;
         q.v[1].u = (u1 - pivot.x) * uvScale.x + 0.5f;
