@@ -59,7 +59,6 @@ struct UnkGroundState_ovb0138 {
 
 bool fn_71009ed058(UnkGroundMovement_ovb0138* movement, UnkGroundRequest_ovb0138* req);
 struct UnkGroundPlayer_b52;
-bool fn_71010d15ac(UnkGroundMovement_ovb0138* movement);
 
 struct UnkStandState_ovb0103;
 

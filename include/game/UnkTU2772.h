@@ -5,6 +5,9 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkAtkHeap_b0150;
+struct UnkAtkCursor_b0150;
+struct UnkAtkGroup_b0150;
 struct UnkAtkTable;
 struct UnkAtkBankView_b0148;
 struct UnkAtkLookup_b0148;
@@ -82,3 +85,6 @@ bool fn_7101230604(UnkAtkBankView_b0148* view, UnkAtkLookup_b0148* out, u32 id, 
 void* fn_7101213640(UnkAtkTable* self);
 // nn::atk (library): stops a sound and a player, with a fade, and releases them.
 void fn_7101206444(u8* player, void* target);
+bool fn_7101211e48(UnkAtkLoader* self, u32 id, u32 index, UnkAtkHeap_b0150* heap, void* arg);
+void fn_7101215788(UnkAtkCursor_b0150* cursor, void* data);
+UnkAtkGroup_b0150* fn_7101215a38(UnkAtkCursor_b0150* cursor);

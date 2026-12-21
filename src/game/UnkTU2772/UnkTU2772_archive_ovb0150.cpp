@@ -207,8 +207,6 @@ struct UnkAtkCursor_b0150 {
     u8 pad_0x0[0x18];
 };
 
-void fn_7101215788(UnkAtkCursor_b0150* cursor, void* data);
-UnkAtkGroup_b0150* fn_7101215a38(UnkAtkCursor_b0150* cursor);
 UnkAtkRefs_b0150* fn_7101207090(UnkAtkArchive* archive, u32 id);
 
 bool fn_7101211a64(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg) {

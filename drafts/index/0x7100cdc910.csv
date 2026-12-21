@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100cdc910,908,drafts/game/CCharClassSoundBaseEvent/fn_7100cdc910.cpp,operations,96.5,8,lean-r2ki,only the static desc's offset from its guard differs (orig guard 0x78 below the desc: another 0x70-byte static
+0x7100cdc910,908,drafts/game/CCharClassSoundBaseEvent/CCharClassSoundBaseEvent_PlaySound_lcdc910.cpp,match,100.0,0,nearmiss1220,match; held: unchecked references above ceiling

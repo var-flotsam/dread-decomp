@@ -10,6 +10,7 @@
 #include "game/CBlackboard.h"
 #include "game/CCollisionComponent.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/CPowerBombBlockLifeComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
@@ -60,8 +61,6 @@ void CPowerBombBlockLifeComponent_SwitchModelToBreakParts(UnkPowerBombBlockLifeP
 bool fn_7101176e78(UnkStruct_7101176ea8* self, void* key, void** out);
 void fn_710116064c(UnkLifeBase_A5_b63* self, UnkLifeArg_A5_b63* arg, UnkHitInfo_A5_b63* info);
 
-extern UnkProperty g_unk_71727325b0;  // "Dead"
-extern CStrId g_unk_7172732638 __attribute__((visibility("hidden")));  // "destroyed"
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164b1a0;
 
 struct UnkPowerBombDieOwner_l8e3a28 {

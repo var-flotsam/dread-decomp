@@ -5128,7 +5128,7 @@ address,size,name,name_source,subsystem,status
 0x7100fcdb34,132,fn_7100fcdb34,unknown,unknown,O
 0x7100fcdbb8,840,fn_7100fcdbb8,unknown,engine/reflection?,U
 0x7100fcdf00,652,fn_7100fcdf00,unknown,unknown,U
-0x7100fce18c,512,fn_7100fce18c,unknown,unknown,U
+0x7100fce18c,512,fn_7100fce18c,unknown,unknown,O
 0x7100fce38c,240,fn_7100fce38c,unknown,unknown,U
 0x7100fce47c,236,fn_7100fce47c,unknown,unknown,U
 0x7100fce568,128,fn_7100fce568,unknown,unknown,O

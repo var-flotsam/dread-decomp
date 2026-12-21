@@ -33,3 +33,4 @@ void fn_7100066698(nn::os::LightEventType* event);  // Signals a light event (a 
 void fn_710006669c(nn::os::LightEventType* event);  // Waits on a light event (the engine's wrapper).
 // The empty wide string in .rodata that this unit's wide-text functions fall back to and compare against.
 extern const wchar_t g_unk_7101647684[] __attribute__((visibility("hidden")));
+void fn_7100066d4c(UnkLayoutText* self, const UnkLayoutText* other);

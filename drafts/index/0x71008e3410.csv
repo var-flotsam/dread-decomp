@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008e3410,704,drafts/game/CPowerBombBlockLifeComponent/fn_71008e3410.cpp,operations,97.2,5,lean-r2kf,stack slots only: the bool out-flag should share the scenario CStrId temp slot (sp+0x18) and the send mode sit
+0x71008e3410,704,drafts/game/CPowerBombBlockLifeComponent/CPowerBombBlockLifeComponent_Restore_l8e3410.cpp,match,100.0,0,nearmiss1220,match; held: unchecked references above ceiling

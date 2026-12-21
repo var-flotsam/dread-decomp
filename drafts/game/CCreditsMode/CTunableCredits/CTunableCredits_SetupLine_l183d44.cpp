@@ -13,7 +13,6 @@
 #include "types.h"
 
 struct UnkLayoutText;
-void fn_7100066d4c(UnkLayoutText* self, const UnkLayoutText* other);
 void fn_71011eec50(UnkGuiDisplayObject* label, f32 scale);
 
 // A credits line's style: its x position, font, delay and alignment.

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710038ce9c,712,drafts/game/behaviortree/CInPathPatrolAction/fn_710038ce9c.cpp,operations,97.2,5,equiv-guard-reach-20261205,lost behaves under rules 12: a branch on a byte a callee writes into a stack out-parameter goes one way (not a guard)
+0x710038ce9c,712,drafts/game/behaviortree/CInPathPatrolAction/CInPathPatrolAction_Update_l38ce9c.cpp,match,100.0,0,nearmiss1220,match; held: unchecked references above ceiling

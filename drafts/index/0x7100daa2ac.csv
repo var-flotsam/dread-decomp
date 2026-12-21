@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100daa2ac,592,drafts/game/CAIManager/CTunableAIManager/fn_7100daa2ac.cpp,operations,99.3,1,lean-r2k,only the static list object address differs: original at guard+0x50 (g_unk_71727bc610); ours guard+8; unit dat
+0x7100daa2ac,592,drafts/game/CAIManager/CTunableAIManager/CTunableAIManager_InputLink_ldaa2ac.cpp,match,100.0,0,nearmiss1220,matches; held: 1 declaration problem: src/game/CAIManager/CTunableAIManager/CTunableAIManager_InputLink_ldaa2ac.cpp:86 fn_7100daa2ac: defined as void fn_7100daa2ac(UnkInputLink_daa2ac*; bool) -> declared elsewher...

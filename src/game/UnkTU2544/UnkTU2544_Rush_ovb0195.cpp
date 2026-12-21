@@ -422,7 +422,6 @@ struct UnkRushBoard_b0195 {
 };
 struct UnkSettings_b0158;
 
-extern CStrId g_unk_71727bdb88 __attribute__((visibility("hidden")));
 struct UnkSoundMgr;
 
 void fn_7100dcc2cc(UnkRush_b0195* self) {

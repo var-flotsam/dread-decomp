@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010e8998,716,drafts/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Begin_l0e8998.cpp,operations,95.0,9,nodraft1220,float fcsel setup and 0xa4 store scheduling order near the flag at 0x498
+0x71010e8998,716,drafts/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Begin_l0e8998.cpp,registers or order,96.6,6,nearmiss1220,str wzr to 0xa4 scheduled after the cinc instead of right after the fmovs near the flag at 0x498
