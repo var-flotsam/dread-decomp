@@ -272,7 +272,7 @@ address,size,name,name_source,subsystem,status
 0x71003182d8,12,fn_71003182d8,unknown,game?,O
 0x71003182e4,48,fn_71003182e4,unknown,game?,O
 0x7100318314,40,fn_7100318314,unknown,game?,O
-0x710031833c,1052,fn_710031833c,unknown,game?,O
+0x710031833c,1052,fn_710031833c,unknown,game?,U
 0x7100318758,112,fn_7100318758,unknown,game?,O
 0x71003187c8,64,fn_71003187c8,unknown,game?,O
 0x7100318808,3668,fn_7100318808,unknown,game?,U
