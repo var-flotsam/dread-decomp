@@ -24,8 +24,6 @@ using base::global::CStrId;
 
 struct UnkFlagTarget;
 
-extern const u64 g_unk_7172731788 __attribute__((visibility("hidden")));
-
 struct UnkDoorIdHolder_l8d0250 {
     u8 pad_0x0[0x30];
     u64 hash;

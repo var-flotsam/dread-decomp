@@ -390,7 +390,6 @@ void fn_710016eae4();
 void fn_7100160bd0(u32 a, f32 value, u32 c);
 void fn_7100160c90(u32 a, f32 value, u32 c);
 void fn_7100160e50(s32 a, s32 b, bool c);
-void fn_710015a0e0(u32 value);
 void fn_710015a760(bool);
 void* fn_710015db80();
 void BindProgramAndUniformBlocks(void* a, bool b, bool c);
@@ -1308,7 +1307,6 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
 }
 
 // The draw modes (fn_71001cb604).
-void fn_710015a7d0(u32 value);
 // The location of the uniform named `name` of a program's stage, 0 when it has none.
 // Sets `count` matrices of a uniform at `location` of a program state.
 struct UnkGfx_l1ccdd8;  // the graphics system's layout in game/UnkTU259/fn_71001ccdd8.cpp
@@ -1319,7 +1317,6 @@ extern __attribute__((visibility("hidden"))) u8 g_unk_716e595ba0[];
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595ba8[];
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595bd0[];
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595be8[];
-extern __attribute__((visibility("hidden"))) u8 g_unk_716e595bf8[];
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595c10[];
 
 // A light of the four at +0xd8 (their count at +0xf8): a position at +0x38 and a colour at +0x7c.

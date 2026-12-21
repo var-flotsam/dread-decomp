@@ -12,12 +12,12 @@
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
 #include "game/sound/CMusicManager.h"
+#include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkSoundSystemMasks_ovb0074;
-bool fn_7100fd63b0(UnkMusicManager* self, u32 index, bool flag);
 
 struct UnkSamusMenuComposition_b6fa64 {
     u8 pad_0x0[0x238];

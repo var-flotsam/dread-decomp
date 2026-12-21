@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e9b1f8,620,drafts/game/UnkTU2566/UnkTU2566_Refresh_le9b1f8.cpp,registers or order,96.1,6,nodraft1220b,float register order of the two centre computations (s8/s9 swap; fadd/fmul order)

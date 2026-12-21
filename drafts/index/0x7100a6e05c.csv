@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100a6e05c,760,drafts/game/CAccessPointComponent/CAccessPointComponent_BindDoors_la6e05c.cpp,operations,16.3,159,nodraft1220b,early stop; string pool/empty id globals not hoisted; frame 0x70 vs 0x80; guard/id table form differs

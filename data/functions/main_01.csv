@@ -3979,7 +3979,7 @@ address,size,name,name_source,subsystem,status
 0x71001ce514,496,fn_71001ce514,unknown,engine/reflection?,m
 0x71001ce704,360,fn_71001ce704,unknown,unknown,O
 0x71001ce86c,436,fn_71001ce86c,unknown,unknown,U
-0x71001cea20,608,fn_71001cea20,unknown,engine/reflection?,U
+0x71001cea20,608,fn_71001cea20,unknown,engine/reflection?,O
 0x71001cec80,136,fn_71001cec80,unknown,unknown,O
 0x71001ced08,20,fn_71001ced08,unknown,unknown,O
 0x71001ced1c,612,fn_71001ced1c,unknown,engine/reflection?,U

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710109a920,1204,drafts/game/lua_bind/lua_bind_ShowMessageAndPlayJingle_l09a920.cpp,operations,13.2,261,nodraft1220b,early stop at 13.2%; opcodes 98% same order; flag byte passed as bool needs plain u8 pass (no cmp/cset); likel

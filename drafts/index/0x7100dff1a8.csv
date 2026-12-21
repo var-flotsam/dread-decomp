@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100dff1a8,1940,drafts/game/UnkTU2553/UnkTU2553_LoadSave_ldff1a8.cpp,calls,3.1,259,nodraft1220b,only the main path written; file-scan loop and inlined vector destruction missing; early stop

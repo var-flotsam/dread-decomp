@@ -85,7 +85,7 @@ struct UnkDialogHolder_fb89b4 {
     u8 unk_0x0[0x10];
     void* target;
 };
-void fn_7100b01e60(void* target, const UnkDialogText* text, void* arg2, const CStrId& arg3,
+bool fn_7100b01e60(void* target, const UnkDialogText* text, void* arg2, const CStrId& arg3,
                    const UnkDialogCallback* on_close, const CStrId* id, const UnkDialogCallback* on_open);
 
 // Opens a page with the text `key` names on the dialog target, when the blackboard's dialog mode

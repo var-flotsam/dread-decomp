@@ -2891,7 +2891,7 @@ address,size,name,name_source,subsystem,status
 0x7100673248,96,fn_7100673248,unknown,game/ai?,O
 0x71006732a8,12,fn_71006732a8,unknown,game/ai?,O
 0x71006732b4,376,CSabotoruTurnInDoorAttack_BeginAttack,inferred,game/ai?,O
-0x710067342c,968,fn_710067342c,unknown,game/ai?,U
+0x710067342c,968,fn_710067342c,unknown,game/ai?,O
 0x71006737f4,8,fn_71006737f4,unknown,game/ai?,O
 0x71006737fc,268,fn_71006737fc,unknown,game/ai?,O
 0x7100673908,268,CSabotoruTurnInDoorAttack_SelectIdByOwnerOrientation,inferred,game/ai?,O

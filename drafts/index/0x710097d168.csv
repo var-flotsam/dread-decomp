@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710097d168,656,drafts/game/UnkTU1449/UnkTU1449_Approach_l97d168.cpp,operations,14.5,140,nodraft1220b,early stop; sret Vector3 slot and delta/point stack placement differ (point should share the setup slot at fp-

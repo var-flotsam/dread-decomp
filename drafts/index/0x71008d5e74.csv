@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71008d5e74,1196,drafts/game/UnkTU1376/UnkTU1376_Power_l8d5e74.cpp,operations,49.8,149,nodraft1220b,stack slot order of key/mask swapped (declare key first); slot-colour arg load order; off-path layout; budget

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006ca5d4,1316,drafts/game/CSpittailMagmaBallMovementComponent/CSpittailMagmaBallMovementComponent_Shockwave_l6ca5d4.cpp,control flow,17.8,270,nodraft1220b,early stop at 17.8%; weak-handle fetch/store order at top and extra branch (38 vs 39); 95% opcodes in same ord

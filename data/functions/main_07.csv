@@ -2070,7 +2070,7 @@ address,size,name,name_source,subsystem,status
 0x7100775610,12,fn_7100775610,unknown,game/characters?,O
 0x710077561c,764,fn_710077561c,unknown,unknown,O
 0x7100775918,424,fn_7100775918,unknown,unknown,O
-0x7100775ac0,1312,fn_7100775ac0,unknown,unknown,U
+0x7100775ac0,1312,fn_7100775ac0,unknown,unknown,O
 0x7100775fe0,616,fn_7100775fe0,unknown,game/components?,O
 0x7100776248,280,fn_7100776248,unknown,unknown,O
 0x7100776360,28,CCentralUnitWeightedEdges::refl_GetDynamicClass,reflection,game,O
