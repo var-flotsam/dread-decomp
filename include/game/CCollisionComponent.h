@@ -46,6 +46,9 @@ struct UnkStruct_71008651c8;
 struct UnkStruct_71008651c8_Entry;
 using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
 void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self, void* const* key, UnkOut_71008651c8* out);
-UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollisionContainer* self, const base::global::CStrId* id, const u32* extra);
+// The original's unit defines both, so the compiler knows they don't keep the flags' address; noescape says so here.
+UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollisionContainer* self, const base::global::CStrId* id,
+                                                                    const u32* __attribute__((noescape)) extra);
+void fn_71008639a8(UnkCollisionContainer* self, const base::global::CStrId* id, const u32* __attribute__((noescape)) extra);
 char* fn_7100861048(char* p0);
 void fn_7100864cec(base::global::CRntVector<WeakHandle*>* self, u32 capacity);
