@@ -27,8 +27,6 @@ void CEmmyProtoAIComponent_SendDefeatMlogMessage(void* self, void* arg) {
     fn_7100554740(self, arg);
 }
 
-void fn_71004fd510(base::DeferredSet<void>* set, void* item);
-
 // The callback record: an id, a state word, and the registration in a set (the set, the
 // component and the function).
 struct UnkProtoCallback_ovb0003 {

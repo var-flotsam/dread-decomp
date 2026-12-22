@@ -1477,7 +1477,7 @@ address,size,name,name_source,subsystem,status
 0x7100b3d1cc,252,fn_7100b3d1cc,unknown,unknown,O
 0x7100b3d2c8,316,fn_7100b3d2c8,unknown,engine/reflection?,m
 0x7100b3d404,260,fn_7100b3d404,unknown,unknown,U
-0x7100b3d508,432,fn_7100b3d508,unknown,unknown,U
+0x7100b3d508,432,fn_7100b3d508,unknown,unknown,O
 0x7100b3d6b8,1320,fn_7100b3d6b8,unknown,audio?,U
 0x7100b3dbe0,1088,fn_7100b3dbe0,unknown,unknown,U
 0x7100b3e020,1084,fn_7100b3e020,unknown,engine/reflection?,U

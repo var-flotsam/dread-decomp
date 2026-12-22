@@ -4,6 +4,7 @@
 
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkRumbleManagerState.h"
 #include "types.h"
 
 struct UnkRumbleTable_ovb0219;
@@ -16,7 +17,6 @@ void fn_7100073684(char* p0);
 
 struct UnkRumbleEffectState_l073af8;
 void fn_7100072038(UnkRumbleEffectState_l073af8* effect, f32 dt, void* arg);
-struct UnkRumbleManagerState_l073af8;
 void fn_710006f680(UnkRumbleManagerState_l073af8* self, f32 dt, void* arg);
 
 struct UnkRumbleEffectState_l073af8 {
@@ -27,19 +27,6 @@ struct UnkRumbleEffectState_l073af8 {
     bool finished;  // 0xa3
 };
 static_assert(__builtin_offsetof(UnkRumbleEffectState_l073af8, finished) == 0xa3, "finished");
-
-struct UnkRumbleManagerState_l073af8 {
-    u8 pad_0x0[0x20c8];
-    f32 scale;  // 0x20c8
-    u8 pad_0x20cc[0x8c];
-    base::global::CRntVector<UnkRumbleEffectState_l073af8*> effects;  // 0x2158
-    u8 pad_0x2180[0x68];
-    u8 field_0x21e8[0x20];
-    bool scale_pending;  // 0x2208
-};
-static_assert(__builtin_offsetof(UnkRumbleManagerState_l073af8, effects) == 0x2158, "effects");
-static_assert(__builtin_offsetof(UnkRumbleManagerState_l073af8, field_0x21e8) == 0x21e8, "field_0x21e8");
-static_assert(__builtin_offsetof(UnkRumbleManagerState_l073af8, scale_pending) == 0x2208, "scale_pending");
 
 struct UnkTunable_l073af8 {
     u8 pad_0x0[0x24];

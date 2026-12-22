@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710107f0a0,488,drafts/game/UnkTU2666/fn_710107f0a0.cpp,operations,78.7,26,fd-r3d,first draft: Written from the listing: entity looked up by the CRC of the name; its animation component gets the action via refl_Emit

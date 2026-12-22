@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e40c3c,1004,drafts/game/UnkTU2563/UnkTU2563_Rooms_le40c3c.cpp,operations,14.3,214,lean-l,FLT_MAX min reset must be i32 IR stores to hoist w24 (27.1% with __builtin_memcpy of the bits; not kept); fn_7
+0x7100e40c3c,1004,drafts/game/UnkTU2563/UnkTU2563_Rooms_le40c3c.cpp,registers or order,88.8,28,anyu1222c,both bounds loops: original loads the projected point before rec->min/max (Min/Max argument load order); try r

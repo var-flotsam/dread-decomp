@@ -2,6 +2,7 @@
 // owner's model fully on, fading over the time (+0x28) of the player's +0x22b8 entry, or over 2.5 when
 // the player has none. Names and layouts are placeholders.
 #include "base/color/CColor4F.h"
+#include "game/CAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkReturnAreaOwner_ovb0123.h"
@@ -37,8 +38,6 @@ struct UnkReturnAreaEntries_la064c4 {
     UnkReturnAreaEntry_la064c4* items[8];
 };
 #pragma pack(pop)
-
-bool fn_7101176ce8(UnkStruct_7101176ea8* self, UnkReturnAreaEntries_la064c4* out, void* key);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100a064c4(UnkReturnAreaSmartObject_la064c4* self) {

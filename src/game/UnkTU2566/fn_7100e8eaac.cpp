@@ -7,8 +7,10 @@
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
+#include "game/UnkTU131.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU223.h"
+#include "game/UnkTU244.h"
 #include "game/UnkTU252.h"
 #include "game/UnkTU254.h"
 #include "game/UnkTU2557.h"
@@ -19,8 +21,6 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-void fn_710014543c(void* scene, bool enabled);
-void fn_71001bab1c(void* sub, f32 scale);
 void fn_7100148130(void* scene, u32 slot, u32 a, u32 b, u32 c);
 
 // The part of a scene object at +0x130.

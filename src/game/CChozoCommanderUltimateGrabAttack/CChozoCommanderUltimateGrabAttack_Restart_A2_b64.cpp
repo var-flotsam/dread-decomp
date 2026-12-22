@@ -38,7 +38,7 @@ struct UnkGrabAttack_b64a2 {
     f32 field_0x140[4];
 };
 
-template <void (*Timing)(UnkEffect*, u32, f32), u32 Shift>
+template <auto Timing, u32 Shift>
 static inline void Restart(UnkGrabAttack_b64a2<Shift>* self) {
     UnkEffect* effect = reinterpret_cast<UnkEffect*>(self);
     if (self->field_0x13d) {

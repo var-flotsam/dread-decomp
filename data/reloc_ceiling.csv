@@ -6027,6 +6027,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100b23090,unresolved,4,
 0x7100b38610,unresolved,4,
 0x7100b3874c,unresolved,4,
+0x7100b3d508,unresolved,4,"classes: inline-static-dtor 4; by: var-flotsam; on: 2026-12-22; why: statics of inlined helpers and the function's own local statics, byte-identical"
 0x7100b48ca0,unresolved,4,
 0x7100b4af98,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222d: the string pools' inline statics, the guarded mask statics and each function's own sound description"
 0x7100b5ea20,unresolved,2,
@@ -6167,6 +6168,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100fd8404,unresolved,7,
 0x7100fed7b0,unresolved,4,
 0x7100fed9dc,unresolved,4,
+0x7100fedc08,unresolved,4,"classes: inline-static-dtor 4; by: var-flotsam; on: 2026-12-22; why: statics of inlined helpers and the function's own local statics, byte-identical"
 0x7100feee0c,unresolved,4,
 0x71010027ac,unresolved,4,
 0x7101005c20,unresolved,2,
